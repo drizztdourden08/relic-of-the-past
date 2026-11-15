@@ -12,13 +12,14 @@ const readState = (file: string): Record<string, unknown> | null => {
   }
 };
 
-const putFullscreen = (file: string, isFullscreen: boolean): void => {
+const putFullscreen = (file: string, isFullscreen: boolean): boolean => {
   const state = readState(file);
-  if (state === null) return;
+  if (state === null) return false;
   try {
     writeFileSync(file, JSON.stringify({ ...state, isFullscreen }, null, 2), 'utf-8');
+    return true;
   } catch {
-    return;
+    return false;
   }
 };
 

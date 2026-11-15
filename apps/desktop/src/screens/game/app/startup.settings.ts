@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind config */
 import type { ScreenMeta, Section } from '@drizztdourden08/brock-react';
 
-const meta: ScreenMeta = { title: 'Startup', icon: 'power', order: 2, requiresProfile: false, keywords: ['startup', 'launch', 'profile', 'fullscreen', 'steam', 'save', 'load'] };
+const meta: ScreenMeta = { title: 'Startup', icon: 'house', order: 2, requiresProfile: false, keywords: ['startup', 'launch', 'profile', 'fullscreen', 'steam', 'save', 'load'] };
 
 const sections: Section[] = [
   {
