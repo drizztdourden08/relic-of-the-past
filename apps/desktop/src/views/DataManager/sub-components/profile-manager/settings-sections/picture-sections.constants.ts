@@ -12,7 +12,6 @@ const DISPLAY_SECTION: SettingsSection = {
     { key: 'widescreenVisualFixes', label: 'Widescreen fixes' },
     { key: 'windowMode', label: 'Window mode', format: (v) => capitalizeSetting(v, 'windowed') },
     { key: 'displayMonitor', label: 'Screen', format: (v) => (v ? String(v) : 'Current') },
-    { key: 'startFullscreen', label: 'Start fullscreen' },
     { key: 'viewportConstraint', label: 'Viewport constraint', format: (v) => capitalizeSetting(v, 'none') },
     { key: 'pixelPerfect', label: 'Pixel perfect' },
     { key: 'syncedRateInFullscreen', label: 'Synced refresh rate (fullscreen)' },

@@ -10,7 +10,6 @@ interface GraphicsSettings {
   displayMonitor: string;
   syncedRateInFullscreen: boolean;
   syncedRateTargetHz: number;
-  startFullscreen: boolean;
   viewportConstraint: 'none' | 'fit' | 'fill';
   pixelPerfect: boolean;
   pictureAlign: 'center' | 'top' | 'bottom' | 'left' | 'right';

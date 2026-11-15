@@ -40,7 +40,6 @@ const DEFAULT_SETTINGS: GameSettings = {
   linkSprite: null,
 
   ...DEFAULT_DISPLAY_SETTINGS,
-  startFullscreen: false,
   viewportConstraint: 'none',
   pixelPerfect: false,
   pictureAlign: 'center',
