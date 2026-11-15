@@ -8,12 +8,13 @@ import { DEFAULT_STARTUP_OPTIONS } from './startup-options.constants';
 import type { EffectiveStartup, StartupOptions } from './startup-options.type';
 
 const effectiveStartup = (options: StartupOptions): EffectiveStartup => {
-  if (isAutomationLaunch()) return DEFAULT_STARTUP_OPTIONS;
-  const load = startStateFlag() ?? options.load;
+  const automation = isAutomationLaunch();
+  const saved = automation ? DEFAULT_STARTUP_OPTIONS : options;
+  const load = startStateFlag() ?? saved.load;
   return {
-    profile: startProfileFlag() ?? options.profile,
-    startGame: isStartGame() || options.startGame || load.kind !== 'none',
-    fullscreen: isStartFullscreen() || options.fullscreen,
+    profile: startProfileFlag() ?? saved.profile,
+    startGame: isStartGame() || saved.startGame || load.kind !== 'none',
+    fullscreen: !automation && (isStartFullscreen() || saved.fullscreen),
     load,
   };
 };
