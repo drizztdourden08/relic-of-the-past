@@ -29,5 +29,5 @@ The same options are under Settings, Game, App, Startup:
 In the game's Steam properties, set the launch options to:
 
 ```
---start-profile="Johnny" --start-state=auto
+--start-profile="Player 1" --start-state=auto
 ```
