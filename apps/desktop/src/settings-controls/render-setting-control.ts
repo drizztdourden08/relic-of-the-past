@@ -9,6 +9,7 @@ import { renderGraphicsControl } from './graphics/render-graphics-control';
 import { renderHapticsControl } from './haptics/render-haptics-control';
 import { renderHudControl } from './hud/render-hud-control';
 import { renderContributingControl } from './contributing/render-contributing-control';
+import { renderNotificationsControl } from './notifications/render-notifications-control';
 import { renderOnlineControl } from './online/render-online-control';
 import { isSettingDisabled } from './is-setting-disabled';
 import type { SettingsPatch } from './settings-controls.type';
@@ -23,6 +24,7 @@ const renderSettingControl = (key: string, settings: GameSettings, onChange: Set
     ?? renderHapticsControl(key, ctx)
     ?? renderBugFixControl(key, ctx)
     ?? renderOnlineControl(key, ctx)
+    ?? renderNotificationsControl(key, ctx)
     ?? renderContributingControl(key);
 };
 

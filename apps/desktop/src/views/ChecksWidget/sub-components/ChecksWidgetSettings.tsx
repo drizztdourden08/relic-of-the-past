@@ -1,18 +1,19 @@
 /* @layer renderer-widgets @kind component */
 import { SegmentedControl, Toggle } from '@drizztdourden08/tessera/primitives';
 import { ControlMenuRow } from '@drizztdourden08/tessera/composites';
-import { useWidgetPref } from '@drizztdourden08/brock-react';
+import { useSettings, useWidgetPref } from '@drizztdourden08/brock-react';
+import type { AppSettings } from '@app/settings.type';
 import type { ViewMode } from '@app/compounds/ChecksTracker';
 import { useStickyHeader } from '../behavior/useStickyHeader';
 import {
-  CHECKS_PREF_KEY, NOTIFY_PREF, NOTIFY_WHEN_CLOSED_PREF, VIEW_MODE_DEFAULT, VIEW_MODE_PREF, VIEW_OPTIONS,
+  CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, VIEW_MODE_DEFAULT, VIEW_MODE_PREF, VIEW_OPTIONS,
 } from '../ChecksWidget.constants';
-import { NOTIFY_HINT, NOTIFY_WHEN_CLOSED_HINT, PIN_HEADER_HINT } from './ChecksWidgetSettings.constants';
+import { NOTIFY_WHEN_CLOSED_HINT, PIN_HEADER_HINT } from './ChecksWidgetSettings.constants';
 
 const ChecksWidgetSettings = () => {
   const [sticky, setSticky] = useStickyHeader();
   const [viewMode, setViewMode] = useWidgetPref<ViewMode>(CHECKS_PREF_KEY, VIEW_MODE_PREF, VIEW_MODE_DEFAULT);
-  const [notify, setNotify] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_PREF, true);
+  const { settings } = useSettings<AppSettings>();
   const [notifyWhenClosed, setNotifyWhenClosed] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, true);
 
   return (
@@ -23,11 +24,8 @@ const ChecksWidgetSettings = () => {
       <ControlMenuRow label="Pin header" hint={PIN_HEADER_HINT}>
         <Toggle checked={sticky} onChange={setSticky} />
       </ControlMenuRow>
-      <ControlMenuRow label="Notifications" hint={NOTIFY_HINT}>
-        <Toggle checked={notify} onChange={setNotify} />
-      </ControlMenuRow>
       <ControlMenuRow label="While closed" hint={NOTIFY_WHEN_CLOSED_HINT}>
-        <Toggle checked={notifyWhenClosed} onChange={setNotifyWhenClosed} disabled={!notify} />
+        <Toggle checked={notifyWhenClosed} onChange={setNotifyWhenClosed} disabled={!settings.notifyCheckFound} />
       </ControlMenuRow>
     </>
   );

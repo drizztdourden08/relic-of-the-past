@@ -7,8 +7,9 @@ import {
   buildPlacementView, getSessionState, runKindOfSession, subscribeSessionStore,
 } from '@app/game/randomizer-client';
 import { CheckCard } from '@app/compounds/ChecksTracker';
-import { CHECKS_PREF_KEY, NOTIFY_PREF, NOTIFY_WHEN_CLOSED_PREF } from '@app/views/ChecksWidget/ChecksWidget.constants';
-import { useWidgetPref } from '@drizztdourden08/brock-react';
+import { CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF } from '@app/views/ChecksWidget/ChecksWidget.constants';
+import { useSettings, useWidgetPref } from '@drizztdourden08/brock-react';
+import type { AppSettings } from '@app/settings.type';
 import { useTrackerPresenceStore } from '@app/stores/tracker-presence-store';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
@@ -20,7 +21,8 @@ import type { CheckToastsProps } from './CheckToasts.type';
 import './CheckToasts.css';
 
 const CheckToasts = ({ width, height }: CheckToastsProps) => {
-  const [notify] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_PREF, true);
+  const { settings } = useSettings<AppSettings>();
+  const notify = settings.notifyCheckFound;
   const [notifyWhenClosed] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, true);
   const trackerOpen = useTrackerPresenceStore((state) => state.open);
   const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));

@@ -3,7 +3,6 @@ import type { SegmentOption } from '@drizztdourden08/tessera/primitives';
 import type { ViewMode } from '@app/compounds/ChecksTracker';
 
 const CHECKS_PREF_KEY = 'checks';
-const NOTIFY_PREF = 'notify';
 const NOTIFY_WHEN_CLOSED_PREF = 'notifyWhenClosed';
 const STICKY_HEADER_PREF = 'stickyHeader';
 const STICKY_HEADER_DEFAULT = true;
@@ -16,6 +15,6 @@ const VIEW_OPTIONS: SegmentOption<ViewMode>[] = [
 ];
 
 export {
-  CHECKS_PREF_KEY, NOTIFY_PREF, NOTIFY_WHEN_CLOSED_PREF, STICKY_HEADER_DEFAULT, STICKY_HEADER_PREF,
+  CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, STICKY_HEADER_DEFAULT, STICKY_HEADER_PREF,
   VIEW_MODE_DEFAULT, VIEW_MODE_PREF, VIEW_OPTIONS,
 };

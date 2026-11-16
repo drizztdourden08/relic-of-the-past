@@ -1,0 +1,21 @@
+/* @layer renderer-app @kind component */
+import { useMemo } from 'react';
+import { ToggleGroup } from '@drizztdourden08/tessera/primitives';
+import { KeyedControlRow } from '../KeyedControlRow';
+import { isOnlineProfile } from '../host-lock-cause';
+import type { ControlContext } from '../settings-controls.type';
+import { NOTIFICATION_OPTIONS } from './notifications.constants';
+import type { NotificationKey } from './notifications.type';
+
+const NotificationsRow = ({ settings, onChange, disabled }: ControlContext) => {
+  const options = useMemo(
+    () => NOTIFICATION_OPTIONS.filter((option) => !option.online || isOnlineProfile()).map(({ key, label }) => ({ value: key, label })),
+    [],
+  );
+  const value = options.map((option) => option.value).filter((key) => settings[key]);
+  const handleChange = (next: NotificationKey[]) => onChange(Object.fromEntries(options.map(({ value: key }) => [key, next.includes(key)])));
+  const control = <ToggleGroup<NotificationKey> value={value} options={options} onChange={handleChange} disabled={disabled} />;
+  return <KeyedControlRow settingKey="notifications" input={{ kind: 'custom', control }} disabled={disabled} />;
+};
+
+export { NotificationsRow };

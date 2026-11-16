@@ -15,4 +15,4 @@ const hostLockCause = (key: string): SettingLockCause | null => {
   return null;
 };
 
-export { hostLockCause };
+export { hostLockCause, isOnlineProfile };
