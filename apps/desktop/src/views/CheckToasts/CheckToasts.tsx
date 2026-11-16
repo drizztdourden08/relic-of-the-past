@@ -57,7 +57,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   })), [notices.entries]);
 
   const allToasts = useMemo(() => [...toasts, ...noticeToasts], [toasts, noticeToasts]);
-  const { dismiss: dismissNotice, settings } = notices;
+  const { dismiss: dismissNotice } = notices;
   const dismissAny = useCallback((id: string) => {
     dismiss(id);
     dismissNotice(id);

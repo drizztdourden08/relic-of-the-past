@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { ToggleGroup } from '@drizztdourden08/tessera/primitives';
 import { KeyedControlRow } from '../KeyedControlRow';
-import { isOnlineProfile } from '../host-lock-cause';
+import { isOnlineProfile } from '../is-online-profile';
 import type { ControlContext } from '../settings-controls.type';
 import { NOTIFICATION_OPTIONS } from './notifications.constants';
 import type { NotificationKey } from './notifications.type';

@@ -8,7 +8,7 @@ const sections: Section[] = [
     id: 'notifications',
     title: 'Notifications',
     items: [
-      { key: 'notifications', label: 'Show', keywords: 'notification toast popup check found item received sent hint connection join goal release collect death deathlink chat archipelago online mobile' },
+      { key: 'notifications', label: 'Show', noDescription: true, keywords: 'notification toast popup check found item received sent hint connection join goal release collect death deathlink chat archipelago online mobile' },
     ],
   },
 ];
