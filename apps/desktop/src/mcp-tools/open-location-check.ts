@@ -1,0 +1,27 @@
+/* @layer renderer-app @kind logic */
+import { getCheck } from '@rotp/game-data';
+import { isCoreReady } from '@rotp/game-core';
+import { isWritable, markPlanOf } from '@rotp/randomizer';
+import { checkIdOfApName, isApName, nearMatches } from './ap-location-lookup';
+
+type OpenLocationResult = { ok: true; name: string; checkId: string } | { ok: false; error: string };
+
+const unknownName = (name: string): OpenLocationResult => {
+  const near = nearMatches(name);
+  const hint = near.length === 0 ? 'no near matches' : `near matches: ${near.map((label) => `"${label}"`).join(', ')}`;
+  return { ok: false, error: `"${name}" is not an Archipelago location name; ${hint}` };
+};
+
+const openLocationCheck = (name: string): OpenLocationResult => {
+  if (!isApName(name)) return unknownName(name);
+  const checkId = checkIdOfApName(name);
+  if (checkId === undefined) return { ok: false, error: `"${name}" is a location with no chest or event to open` };
+  if (!isCoreReady()) return { ok: false, error: 'the game core is not running; load a game first' };
+  const plan = markPlanOf(getCheck(checkId));
+  if (!isWritable(plan)) return { ok: false, error: `"${name}" cannot be opened: ${plan.refusal}` };
+  plan.write();
+  return { ok: true, name, checkId };
+};
+
+export { openLocationCheck };
+export type { OpenLocationResult };

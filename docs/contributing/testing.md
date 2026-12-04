@@ -177,3 +177,15 @@ Playwright specs are **throwaway by default**. The app changes quickly and specs
 A spec becomes permanent only when the maintainer asks for it. Those live in `apps/desktop/tests/e2e/` with a `.keep.spec.ts` suffix and are documented in that folder's README, which records what each one guards against. Don't add one, or move a spec there, on your own initiative. If a throwaway looks worth keeping, say so and ask.
 
 A few files make up the test harness and shouldn't be changed casually: `apps/desktop/electron/handlers/test-handlers.ts` and `apps/desktop/src/views/GameSession/behavior/useAutoTest.ts`. If you think one needs to change, check with the maintainer first.
+
+## Opening an Archipelago location by name
+
+A running automation launch (hidden, `--no-focus --muted`) exposes the app tool `rotp_check_location` on Brock's MCP bridge (the `brock-mcp` helper; discovery file `bridge.<instance>.json` in `%AppData%/relic-of-the-past`). It opens the chest or event behind an Archipelago location, as if the player had collected it; the connected session then reports it to the AP server through the normal location poll.
+
+Call it with the MCP `tools/call` request, as many times as needed while the app runs:
+
+```json
+{ "name": "rotp_check_location", "arguments": { "name": "Blind's Hideout - Top" } }
+```
+
+The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. Load a game and connect first.
