@@ -2,9 +2,10 @@
 import { getCheck } from '@rotp/game-data';
 import { isCoreReady } from '@rotp/game-core';
 import { isWritable, markPlanOf } from '@rotp/randomizer';
-import { checkIdOfApName, isApName, nearMatches } from './ap-location-lookup';
-
-type OpenLocationResult = { ok: true; name: string; checkId: string } | { ok: false; error: string };
+import { checkIdOfApName } from './ap-location-lookup';
+import { isApName } from './is-ap-name';
+import { nearMatches } from './near-matches';
+import type { OpenLocationResult } from './open-location-check.type';
 
 const unknownName = (name: string): OpenLocationResult => {
   const near = nearMatches(name);
@@ -24,4 +25,3 @@ const openLocationCheck = (name: string): OpenLocationResult => {
 };
 
 export { openLocationCheck };
-export type { OpenLocationResult };
