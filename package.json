@@ -105,7 +105,7 @@
     "vitest": "catalog:"
   },
   "brock": {
-    "version": "0.123.0",
+    "version": "0.124.2",
     "tessera": "0.93.2"
   },
   "bin": {

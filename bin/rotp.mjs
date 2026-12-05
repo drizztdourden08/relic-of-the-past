@@ -6,11 +6,13 @@ import { createInterface } from 'node:readline/promises';
 
 const NAME = 'rotp';
 const PACKAGE = '@drizztdourden08/brock';
+const GLOBAL_BIN = PACKAGE.split('/').pop();
+const LOCAL_BIN = join('node_modules', '@drizztdourden08', 'standards', 'bin', 'thread.mjs');
 const REGISTRY = 'https://npm.pkg.github.com';
 const TOKEN_KEY = '//npm.pkg.github.com/:_authToken';
 const IS_WINDOWS = process.platform === 'win32';
 const CHECKOUT = dirname(import.meta.dirname).replace(/\\/g, '/');
-const OVERRIDE = process.env.BROCK_GLOBAL_PREFIX ?? '';
+const OVERRIDE = process.env.THREAD_GLOBAL_PREFIX ?? process.env.BROCK_GLOBAL_PREFIX ?? '';
 
 const say = (line) => process.stderr.write(`${line}\n`);
 const quote = (arg) => (/^[\w@:/.=+-]+$/.test(arg) ? arg : `"${arg.replace(/"/g, '\\"')}"`);
@@ -26,11 +28,11 @@ const npmOut = (args) => {
 const globalPrefix = () => OVERRIDE || npmOut(['prefix', '-g']);
 const binDir = (prefix) => (IS_WINDOWS ? prefix : join(prefix, 'bin'));
 const rootDir = (prefix) => (IS_WINDOWS ? join(prefix, 'node_modules') : join(prefix, 'lib', 'node_modules'));
-const brockIn = (root) => join(root, PACKAGE, 'bin', 'brock.mjs');
+const brockIn = (root) => join(root, PACKAGE, 'bin', `${GLOBAL_BIN}.mjs`);
 const existing = (file) => (file && existsSync(file) ? file : null);
 const fromPath = () => {
-  if (OVERRIDE || NAME === 'brock') return null;
-  const shimName = IS_WINDOWS ? 'brock.cmd' : 'brock';
+  if (OVERRIDE || NAME === GLOBAL_BIN) return null;
+  const shimName = IS_WINDOWS ? `${GLOBAL_BIN}.cmd` : GLOBAL_BIN;
   const dir = (process.env.PATH ?? '').split(delimiter).find((entry) => entry && existsSync(join(entry, shimName)));
   if (!dir) return null;
   return existing(brockIn(rootDir(IS_WINDOWS ? dir : dirname(dir)))) ?? join(dir, shimName);
@@ -41,7 +43,12 @@ const fromNpmRoot = () => {
   return root ? existing(brockIn(root)) : null;
 };
 
-const findBrock = () => (OVERRIDE ? existing(brockIn(rootDir(OVERRIDE))) : (fromPath() ?? fromNpmRoot()));
+const findLocal = () => existing(join(CHECKOUT, LOCAL_BIN));
+const findGlobal = () => {
+  if (!PACKAGE) return null;
+  return OVERRIDE ? existing(brockIn(rootDir(OVERRIDE))) : (fromPath() ?? fromNpmRoot());
+};
+const findBrock = () => findLocal() ?? findGlobal();
 
 const insideCheckout = (dir) => {
   const rel = relative(CHECKOUT, dir);
@@ -131,11 +138,15 @@ const prepareRegistry = async () => {
 };
 
 const install = async (args) => {
-  if (!process.stdin.isTTY) {
-    say(`${NAME}: Brock is not installed on this machine. Install it once: npm install -g ${PACKAGE} --@drizztdourden08:registry=${REGISTRY}`);
+  if (!PACKAGE) {
+    say(`${NAME}: the thread tool is not installed here. Run pnpm install.`);
     return 1;
   }
-  if (!(await ask(`Brock is not installed on this machine. Install ${PACKAGE} globally from GitHub Packages now?`))) return 1;
+  if (!process.stdin.isTTY) {
+    say(`${NAME}: ${PACKAGE} is not installed on this machine. Install it once: npm install -g ${PACKAGE} --@drizztdourden08:registry=${REGISTRY}`);
+    return 1;
+  }
+  if (!(await ask(`${PACKAGE} is not installed on this machine. Install ${PACKAGE} globally from GitHub Packages now?`))) return 1;
   if (!(await prepareRegistry())) return 1;
   const prefix = OVERRIDE ? ['--prefix', OVERRIDE] : [];
   const installed = exec('npm', ['install', '-g', PACKAGE, ...prefix], 'inherit');
