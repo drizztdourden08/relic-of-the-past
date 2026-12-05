@@ -44,7 +44,10 @@ const fromNpmRoot = () => {
 };
 
 const findLocal = () => existing(join(CHECKOUT, LOCAL_BIN));
-const findGlobal = () => (!PACKAGE ? null : OVERRIDE ? existing(brockIn(rootDir(OVERRIDE))) : (fromPath() ?? fromNpmRoot()));
+const findGlobal = () => {
+  if (!PACKAGE) return null;
+  return OVERRIDE ? existing(brockIn(rootDir(OVERRIDE))) : (fromPath() ?? fromNpmRoot());
+};
 const findBrock = () => findLocal() ?? findGlobal();
 
 const insideCheckout = (dir) => {
