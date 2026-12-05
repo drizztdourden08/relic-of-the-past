@@ -454,6 +454,12 @@ jobs:
         shell: bash
         run: "pnpm run ensure-apworld"
 
+      - name: "Put a bash with globstar on the macOS path for the attest step"
+        shell: bash
+        run: |
+          brew install bash
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+
       - name: "Fetch the private dataset"
         shell: bash
         env:
