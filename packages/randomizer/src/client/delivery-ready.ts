@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import { getGameState, getModule, subscribeGameState } from '@rotp/game-core';
+import { getGameState, getModule, isCoreReady, subscribeGameState } from '@rotp/game-core';
 import { size as queueSize } from '../delivery-queue/size';
 import { subscribe as subscribeQueue } from '../delivery-queue/subscribe';
+import { CORE_READY_RETRY_MS } from './delivery-ready.constants';
 
 const onDeliveryReady = (listener: () => void): (() => void) => {
   let done = false;
@@ -14,6 +15,10 @@ const onDeliveryReady = (listener: () => void): (() => void) => {
   };
   const check = (): void => {
     if (done || !running || !queueIdle || getModule() === null) return;
+    if (!isCoreReady()) {
+      setTimeout(check, CORE_READY_RETRY_MS);
+      return;
+    }
     dispose();
     listener();
   };
@@ -25,6 +30,7 @@ const onDeliveryReady = (listener: () => void): (() => void) => {
     queueIdle = state.pending.length === 0 && state.delivering === null;
     check();
   }));
+  queueMicrotask(check);
   return dispose;
 };
 
