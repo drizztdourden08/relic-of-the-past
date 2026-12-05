@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind logic */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { openLayouts, sentriSvg, highlightSvg } from './build/compose.mjs';
 import { crisp, ico, icon } from './build/raster.mjs';
