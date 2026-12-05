@@ -6,6 +6,7 @@ import { checkIdOfApName } from './ap-location-lookup';
 import { isApName } from './is-ap-name';
 import { nearMatches } from './near-matches';
 import type { OpenLocationResult } from './open-location-check.type';
+import { reportStandingCheck } from './report-standing-check';
 
 const unknownName = (name: string): OpenLocationResult => {
   const near = nearMatches(name);
@@ -21,6 +22,7 @@ const openLocationCheck = (name: string): OpenLocationResult => {
   const plan = markPlanOf(getCheck(checkId));
   if (!isWritable(plan)) return { ok: false, error: `"${name}" cannot be opened: ${plan.refusal}` };
   plan.write();
+  reportStandingCheck(checkId);
   return { ok: true, name, checkId };
 };
 

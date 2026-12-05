@@ -11,7 +11,7 @@ export { destroyTransitionEventsBridge, initTransitionEventsBridge } from '../..
 export { liveGameStates } from '../../live-game-states';
 export { transitionsFromCrossings } from '../../observations/crossing-transitions';
 export type { TransitionScope } from '../../observations/real-transitions.type';
-export { armOverrideFiredEvents, disarmOverrideFiredEvents } from '../../override-fired';
+export { armOverrideFiredEvents, disarmOverrideFiredEvents, emitOverrideFired } from '../../override-fired';
 export type { CrossingClass, CrossingOrigin, CrossingSpan, CrossingTarget, ScreenCrossing, ScreenCrossings } from '../../pathfinding/crossing.type';
 export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFillResult, GridPos, LedgeDir, LedgeTraversal, Map32Tables, OverworldEntrance, ReachState, ScreenVariant, TilePassability, TransitionPoint, WorldPos } from '../../pathfinding/types';
 export type { ChestObservation, GrantedItemObservation, LiveDoorBoundaryTile, LiveDungeonMapPosition, LiveSpriteObservation, LiveWalkBoundary, ObservedCrossing, ObservedDestKind, ObservedTransition, SpriteCombatObservation } from '../../recommendations/detection-types/observation.type';
