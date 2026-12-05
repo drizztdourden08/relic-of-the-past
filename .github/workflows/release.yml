@@ -203,24 +203,30 @@ jobs:
 
       - name: "List the release files to attest"
         id: brock-attest-files
-        shell: bash
+        shell: node {0}
         env:
           ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
         run: |
-          shopt -s globstar nullglob
-          declare -A seen
-          files=()
-          while IFS= read -r pattern; do
-            for file in $pattern; do
-              case "$file" in *.sigstore.json) continue ;; esac
-              if [ -f "$file" ] && [ -z "${seen[$file]:-}" ]; then seen[$file]=1; files+=("$file"); fi
-            done
-          done <<< "$ATTEST_PATHS"
-          if [ "${#files[@]}" -eq 0 ]; then echo "::error::No file matches workflows.attest.paths."; exit 1; fi
-          if [ "${#files[@]}" -gt 16 ]; then echo "::error::workflows.attest.perFile attests up to 16 files, and ${#files[@]} match."; exit 1; fi
-          printf '%s\n' "${files[@]}" > "$RUNNER_TEMP/brock-attest-files.txt"
-          i=0
-          for file in "${files[@]}"; do i=$((i + 1)); echo "file-$i=$file" >> "$GITHUB_OUTPUT"; done
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const files = matches();
+          const stop = (message) => { console.log('::error::' + message); process.exit(1); };
+          if (files.length === 0) stop('No file matches workflows.attest.paths.');
+          if (files.length > 16) stop('workflows.attest.perFile attests up to 16 files, and ' + files.length + ' match.');
+          writeFileSync(LIST, files.map((file) => file + '\n').join(''));
+          appendFileSync(process.env.GITHUB_OUTPUT, files.map((file, at) => 'file-' + (at + 1) + '=' + file + '\n').join(''));
 
       - name: "Attest release file 1"
         id: brock-attest-1
@@ -335,7 +341,7 @@ jobs:
           subject-path: "${{ steps.brock-attest-files.outputs.file-16 }}"
 
       - name: "Write the attestation bundles"
-        shell: bash
+        shell: node {0}
         env:
           BUNDLE_1: "${{ steps.brock-attest-1.outputs.bundle-path }}"
           BUNDLE_2: "${{ steps.brock-attest-2.outputs.bundle-path }}"
@@ -354,12 +360,22 @@ jobs:
           BUNDLE_15: "${{ steps.brock-attest-15.outputs.bundle-path }}"
           BUNDLE_16: "${{ steps.brock-attest-16.outputs.bundle-path }}"
         run: |
-          i=0
-          while IFS= read -r file; do
-            i=$((i + 1))
-            var="BUNDLE_$i"
-            cp "${!var}" "$file.sigstore.json"
-          done < "$RUNNER_TEMP/brock-attest-files.txt"
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const listed = readFileSync(LIST, 'utf8').split('\n').filter(Boolean);
+          listed.forEach((file, at) => copyFileSync(process.env['BUNDLE_' + (at + 1)], file + SUFFIX));
 
       - name: "Bundle the world proof beside each shipped apworld"
         shell: bash
@@ -454,12 +470,6 @@ jobs:
         shell: bash
         run: "pnpm run ensure-apworld"
 
-      - name: "Put a bash with globstar on the macOS path for the attest step"
-        shell: bash
-        run: |
-          brew install bash
-          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
-
       - name: "Fetch the private dataset"
         shell: bash
         env:
@@ -474,24 +484,30 @@ jobs:
 
       - name: "List the release files to attest"
         id: brock-attest-files
-        shell: bash
+        shell: node {0}
         env:
           ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
         run: |
-          shopt -s globstar nullglob
-          declare -A seen
-          files=()
-          while IFS= read -r pattern; do
-            for file in $pattern; do
-              case "$file" in *.sigstore.json) continue ;; esac
-              if [ -f "$file" ] && [ -z "${seen[$file]:-}" ]; then seen[$file]=1; files+=("$file"); fi
-            done
-          done <<< "$ATTEST_PATHS"
-          if [ "${#files[@]}" -eq 0 ]; then echo "::error::No file matches workflows.attest.paths."; exit 1; fi
-          if [ "${#files[@]}" -gt 16 ]; then echo "::error::workflows.attest.perFile attests up to 16 files, and ${#files[@]} match."; exit 1; fi
-          printf '%s\n' "${files[@]}" > "$RUNNER_TEMP/brock-attest-files.txt"
-          i=0
-          for file in "${files[@]}"; do i=$((i + 1)); echo "file-$i=$file" >> "$GITHUB_OUTPUT"; done
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const files = matches();
+          const stop = (message) => { console.log('::error::' + message); process.exit(1); };
+          if (files.length === 0) stop('No file matches workflows.attest.paths.');
+          if (files.length > 16) stop('workflows.attest.perFile attests up to 16 files, and ' + files.length + ' match.');
+          writeFileSync(LIST, files.map((file) => file + '\n').join(''));
+          appendFileSync(process.env.GITHUB_OUTPUT, files.map((file, at) => 'file-' + (at + 1) + '=' + file + '\n').join(''));
 
       - name: "Attest release file 1"
         id: brock-attest-1
@@ -606,7 +622,7 @@ jobs:
           subject-path: "${{ steps.brock-attest-files.outputs.file-16 }}"
 
       - name: "Write the attestation bundles"
-        shell: bash
+        shell: node {0}
         env:
           BUNDLE_1: "${{ steps.brock-attest-1.outputs.bundle-path }}"
           BUNDLE_2: "${{ steps.brock-attest-2.outputs.bundle-path }}"
@@ -625,12 +641,22 @@ jobs:
           BUNDLE_15: "${{ steps.brock-attest-15.outputs.bundle-path }}"
           BUNDLE_16: "${{ steps.brock-attest-16.outputs.bundle-path }}"
         run: |
-          i=0
-          while IFS= read -r file; do
-            i=$((i + 1))
-            var="BUNDLE_$i"
-            cp "${!var}" "$file.sigstore.json"
-          done < "$RUNNER_TEMP/brock-attest-files.txt"
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const listed = readFileSync(LIST, 'utf8').split('\n').filter(Boolean);
+          listed.forEach((file, at) => copyFileSync(process.env['BUNDLE_' + (at + 1)], file + SUFFIX));
 
       - name: "Bundle the world proof beside each shipped apworld"
         shell: bash
@@ -760,24 +786,30 @@ jobs:
 
       - name: "List the release files to attest"
         id: brock-attest-files
-        shell: bash
+        shell: node {0}
         env:
           ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
         run: |
-          shopt -s globstar nullglob
-          declare -A seen
-          files=()
-          while IFS= read -r pattern; do
-            for file in $pattern; do
-              case "$file" in *.sigstore.json) continue ;; esac
-              if [ -f "$file" ] && [ -z "${seen[$file]:-}" ]; then seen[$file]=1; files+=("$file"); fi
-            done
-          done <<< "$ATTEST_PATHS"
-          if [ "${#files[@]}" -eq 0 ]; then echo "::error::No file matches workflows.attest.paths."; exit 1; fi
-          if [ "${#files[@]}" -gt 16 ]; then echo "::error::workflows.attest.perFile attests up to 16 files, and ${#files[@]} match."; exit 1; fi
-          printf '%s\n' "${files[@]}" > "$RUNNER_TEMP/brock-attest-files.txt"
-          i=0
-          for file in "${files[@]}"; do i=$((i + 1)); echo "file-$i=$file" >> "$GITHUB_OUTPUT"; done
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const files = matches();
+          const stop = (message) => { console.log('::error::' + message); process.exit(1); };
+          if (files.length === 0) stop('No file matches workflows.attest.paths.');
+          if (files.length > 16) stop('workflows.attest.perFile attests up to 16 files, and ' + files.length + ' match.');
+          writeFileSync(LIST, files.map((file) => file + '\n').join(''));
+          appendFileSync(process.env.GITHUB_OUTPUT, files.map((file, at) => 'file-' + (at + 1) + '=' + file + '\n').join(''));
 
       - name: "Attest release file 1"
         id: brock-attest-1
@@ -892,7 +924,7 @@ jobs:
           subject-path: "${{ steps.brock-attest-files.outputs.file-16 }}"
 
       - name: "Write the attestation bundles"
-        shell: bash
+        shell: node {0}
         env:
           BUNDLE_1: "${{ steps.brock-attest-1.outputs.bundle-path }}"
           BUNDLE_2: "${{ steps.brock-attest-2.outputs.bundle-path }}"
@@ -911,12 +943,22 @@ jobs:
           BUNDLE_15: "${{ steps.brock-attest-15.outputs.bundle-path }}"
           BUNDLE_16: "${{ steps.brock-attest-16.outputs.bundle-path }}"
         run: |
-          i=0
-          while IFS= read -r file; do
-            i=$((i + 1))
-            var="BUNDLE_$i"
-            cp "${!var}" "$file.sigstore.json"
-          done < "$RUNNER_TEMP/brock-attest-files.txt"
+          const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+          const { join, sep } = require('node:path');
+          const SUFFIX = ".sigstore.json";
+          const LIST = join(process.env.RUNNER_TEMP ?? '.', "brock-attest-files.txt");
+          const matches = () => {
+            const found = [];
+            for (const pattern of (process.env.ATTEST_PATHS ?? '').split('\n').filter(Boolean)) {
+              for (const hit of globSync(pattern).sort()) {
+                const file = hit.split(sep).join('/');
+                if (!file.endsWith(SUFFIX) && !found.includes(file) && statSync(file).isFile()) found.push(file);
+              }
+            }
+            return found;
+          };
+          const listed = readFileSync(LIST, 'utf8').split('\n').filter(Boolean);
+          listed.forEach((file, at) => copyFileSync(process.env['BUNDLE_' + (at + 1)], file + SUFFIX));
 
       - name: "Bundle the world proof beside each shipped apworld"
         shell: bash

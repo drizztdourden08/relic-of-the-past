@@ -16,7 +16,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-msu": "^0.124.2",
+    "@drizztdourden08/brock-msu": "^0.124.3",
     "@drizztdourden08/tessera": "catalog:",
     "@iconify-icons/logos": "^1.2.37",
     "@iconify-icons/lucide": "^1.2.135",

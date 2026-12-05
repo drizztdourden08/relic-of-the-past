@@ -55,14 +55,6 @@ const bundleWorldProof: WorkflowStep = {
 done`,
 };
 
-const macosModernBash: WorkflowStep = {
-  name: 'Put a bash with globstar on the macOS path for the attest step',
-  platforms: ['macos'],
-  shell: 'bash',
-  run: `brew install bash
-echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"`,
-};
-
 const linuxSdl3Soname: WorkflowStep = {
   name: 'Make the Linux SDL3 runtime loadable',
   platforms: ['linux'],
@@ -127,7 +119,7 @@ export default defineBrockConfig({
           { name: 'Check the save state format', run: 'node tooling/state-format/check-state-format.mjs' },
           { name: 'Analyze every file type', run: 'node tooling/analyze/analyze.mjs --ci' },
         ],
-        beforePackage: [...wasmCoreSteps, linuxSdl3Soname, macosModernBash, ...releaseInputSteps],
+        beforePackage: [...wasmCoreSteps, linuxSdl3Soname, ...releaseInputSteps],
         afterPackage: [publishStateFormat, shipArchipelagoBuilds],
       },
     },
