@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { LobbySetup } from '@app/compounds/LobbySetup';
 import {
-  browseServersOf, connectModeOf, lobbyRefOf, lobbyServerOf, useBrowsedLobbies, useBundledVersions, useLanServers, useLobbyCheck,
-  useNetworkAccess,
+  browseServersOf, connectModeOf, lobbyRefOf, lobbyServerOf, sameLobbyCheck, useBrowsedLobbies, useBundledVersions, useLanServers,
+  useLobbyCheck, useNetworkAccess,
 } from '@app/hooks/randomizer/lobby-setup';
 import { lobbyLineOf } from './lobby-line-of';
 import { lobbyRowsOf } from './lobby-rows-of';
@@ -20,7 +20,7 @@ const ArchipeliaFields = ({ value, onChange, joining = false }: ArchipeliaFields
   const check = useLobbyCheck(lobbyServerOf(draft), lobbyRefOf(draft));
 
   useEffect(() => {
-    if (value.lobbyCheck !== check) onChange({ lobbyCheck: check });
+    if (!sameLobbyCheck(value.lobbyCheck, check)) onChange({ lobbyCheck: check });
   }, [check, value.lobbyCheck, onChange]);
 
   const onRefresh = (): void => {
