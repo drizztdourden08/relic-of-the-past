@@ -15,7 +15,7 @@
   "haptics.damage-taken.description": "ダメージを受けたとき、ダメージ量に応じた振動（大きいほど強く）",
   "section.haptics-actions.title": "アイテムと移動",
   "haptics.item-use.label": "アイテム使用",
-  "haptics.item-use.description": "アイテム（ハンマー、フックショット、ばくだん、メダル、ロッドなど）を使ったときの振動",
+  "haptics.item-use.description": "アイテム（ハンマー、フックショット、爆弾、メダル、ロッドなど）を使ったときの振動",
   "haptics.dash-vibration.label": "ダッシュの振動",
   "haptics.dash-vibration.description": "ペガサスのくつで走っている間の、リズムのある足音の振動",
   "haptics.environmental-effects.label": "環境効果",

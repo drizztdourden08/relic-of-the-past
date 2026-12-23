@@ -15,9 +15,9 @@
   "haptics.damage-taken.description": "Vibração proporcional ao dano quando o jogador se fere (mais forte com mais dano)",
   "section.haptics-actions.title": "Itens e movimento",
   "haptics.item-use.label": "Uso de item",
-  "haptics.item-use.description": "Vibração ao usar itens (martelo, hookshot, bombas, medalhões, varinhas etc.)",
+  "haptics.item-use.description": "Vibração ao usar itens (martelo, gancho, bombas, medalhões, cajados etc.)",
   "haptics.dash-vibration.label": "Vibração da corrida",
   "haptics.dash-vibration.description": "Vibração rítmica dos passos ao correr com as Botas de Pégaso",
   "haptics.environmental-effects.label": "Efeitos do ambiente",
-  "haptics.environmental-effects.description": "Vibração para eventos do mundo: cair em buracos, pousar de degraus, entrar na água, teletransporte do espelho, abrir baús, explosões de bombas"
+  "haptics.environmental-effects.description": "Vibração para eventos do mundo: cair em buracos, pousar de beiradas, entrar na água, teletransporte do espelho, abrir baús, explosões de bombas"
 }

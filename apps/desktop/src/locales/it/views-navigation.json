@@ -167,7 +167,7 @@
   "overlay.collision.pit": "buco",
   "overlay.collision.water": "acqua",
   "overlay.collision.obstacle": "ostacolo · richiede {req}",
-  "overlay.collision.ledge": "cornice ({dir})",
+  "overlay.collision.ledge": "sporgenza ({dir})",
   "overlay.interactable": "{kind} · {state}",
   "overlay.state.open": "aperto",
   "overlay.state.shut": "chiuso",

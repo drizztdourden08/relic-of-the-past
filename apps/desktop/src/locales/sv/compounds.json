@@ -189,7 +189,7 @@
   "tracker.show.both": "Båda",
   "tracker.show.both-title": "Allt",
   "tracker.show.events": "Händelser",
-  "tracker.show.events-title": "Berättelse-, grott-, fé- och områdeshändelser",
+  "tracker.show.events-title": "Berättelse-, grott-, fe- och områdeshändelser",
   "tracker.show.items": "Föremål",
   "tracker.show.items-title": "Föremålskontrollerna",
   "tracker.status.blocked": "Fortfarande utom räckhåll",
@@ -265,7 +265,7 @@
   "checks-tracker.available": "{count} tillgängliga",
   "checks-tracker.left": "{count} kvar",
   "hub-account-card.waiting": "Din webbläsare öppnade {siteHost}. Bekräfta den här enheten där. Koden gäller i 10 min.",
-  "pond-status-note.title": "vad dammen kommer att göra",
+  "pond-status-note.title": "vad fontänen kommer att göra",
   "reporting-as-line.label": "rapporterar som",
   "save-row-actions.load": "Läs in {name}",
   "save-row-actions.overwrite": "Skriv över {name}",
@@ -293,7 +293,7 @@
   "shop-slots-block.position.left": "Vänster",
   "shop-slots-block.position.center": "Mitten",
   "shop-slots-block.position.right": "Höger",
-  "shop-slots-block.shop.big-bomb-shop": "Bombbutik",
+  "shop-slots-block.shop.big-bomb-shop": "Butik för stora bomben",
   "shop-slots-block.shop.cave-shop-dark-death-mountain": "Grottbutik (Dödsberget)",
   "shop-slots-block.shop.cave-shop-lake-hylia": "Grottbutik (Hylia-sjön)",
   "shop-slots-block.shop.dark-lake-hylia-shop": "Butik vid Hylia-sjön",
@@ -303,5 +303,5 @@
   "shop-slots-block.shop.light-world-death-mountain-shop": "Butik på Dödsberget",
   "shop-slots-block.shop.potion-shop": "Dryckesförsäljerskans stuga",
   "shop-slots-block.shop.red-shield-shop": "Röda sköldbutiken",
-  "shop-slots-block.shop.village-of-outcasts-shop": "Butik i Utstötta byn"
+  "shop-slots-block.shop.village-of-outcasts-shop": "Butik i De utstöttas by"
 }

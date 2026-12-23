@@ -167,7 +167,7 @@
   "overlay.collision.pit": "trou",
   "overlay.collision.water": "eau",
   "overlay.collision.obstacle": "obstacle · requis {req}",
-  "overlay.collision.ledge": "rebord ({dir})",
+  "overlay.collision.ledge": "corniche ({dir})",
   "overlay.interactable": "{kind} · {state}",
   "overlay.state.open": "ouvert",
   "overlay.state.shut": "fermé",
