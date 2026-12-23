@@ -4457,6 +4457,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.glyph.press.note': Record<never, never>;
     'hud:schema.repeat.list': Record<never, never>;
     'hud:schema.repeat.list.note': Record<never, never>;
+    'hud:schema.part.part': Record<never, never>;
+    'hud:schema.part.part.note': Record<never, never>;
+    'hud:schema.part-use.name': Record<never, never>;
+    'hud:schema.part-use.with': Record<never, never>;
     'hud:schema.part.page': Record<never, never>;
     'hud:schema.part.page.note': Record<never, never>;
     'hud:schema.part.link': Record<never, never>;

@@ -256,5 +256,9 @@
   "text.slot-name.note": "このアイテムを割り当てたボタンの名前。",
   "text.dungeon-name.note": "今いるダンジョンの名前。外では空。",
   "text.notice-title.note": "お知らせの1行目。",
-  "text.notice-detail.note": "お知らせの2行目。なければ空。"
+  "text.notice-detail.note": "お知らせの2行目。なければ空。",
+  "schema.part.part": "再利用パーツ",
+  "schema.part.part.note": "このレイアウトのパーツを、ここだけの設定で表示します。",
+  "schema.part-use.name": "パーツ",
+  "schema.part-use.with": "設定"
 }

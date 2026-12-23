@@ -256,5 +256,9 @@
   "text.slot-name.note": "Le nom du bouton où se trouve cet objet.",
   "text.dungeon-name.note": "Le nom du donjon où tu es, vide dehors.",
   "text.notice-title.note": "La première ligne de l'annonce.",
-  "text.notice-detail.note": "La deuxième ligne de l'annonce, vide s'il n'y en a pas."
+  "text.notice-detail.note": "La deuxième ligne de l'annonce, vide s'il n'y en a pas.",
+  "schema.part.part": "Élément réutilisable",
+  "schema.part.part.note": "Un des éléments de cette disposition, dessiné ici avec ses propres réglages.",
+  "schema.part-use.name": "élément",
+  "schema.part-use.with": "réglages"
 }

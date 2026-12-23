@@ -256,5 +256,9 @@
   "text.slot-name.note": "Nazwa przycisku, na którym leży ten przedmiot.",
   "text.dungeon-name.note": "Nazwa lochu, w którym jesteś, na zewnątrz pusta.",
   "text.notice-title.note": "Pierwszy wiersz powiadomienia.",
-  "text.notice-detail.note": "Drugi wiersz powiadomienia, pusty gdy go nie ma."
+  "text.notice-detail.note": "Drugi wiersz powiadomienia, pusty gdy go nie ma.",
+  "schema.part.part": "Część wielokrotnego użytku",
+  "schema.part.part.note": "Jedna z własnych części tego układu, rysowana tutaj z własnymi ustawieniami.",
+  "schema.part-use.name": "część",
+  "schema.part-use.with": "ustawienia"
 }

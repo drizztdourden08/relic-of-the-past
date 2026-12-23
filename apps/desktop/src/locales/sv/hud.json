@@ -256,5 +256,9 @@
   "text.slot-name.note": "Namnet på knappen det här föremålet ligger på.",
   "text.dungeon-name.note": "Namnet på grottan du är i, tomt utanför.",
   "text.notice-title.note": "Första raden i meddelandet.",
-  "text.notice-detail.note": "Andra raden i meddelandet, tom när den saknas."
+  "text.notice-detail.note": "Andra raden i meddelandet, tom när den saknas.",
+  "schema.part.part": "Återanvändbar del",
+  "schema.part.part.note": "En av layoutens egna delar, ritad här med egna inställningar.",
+  "schema.part-use.name": "del",
+  "schema.part-use.with": "inställningar"
 }

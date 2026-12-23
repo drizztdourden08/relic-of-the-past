@@ -256,5 +256,9 @@
   "text.slot-name.note": "Il nome del pulsante su cui si trova questo oggetto.",
   "text.dungeon-name.note": "Il nome del dungeon in cui sei, vuoto fuori.",
   "text.notice-title.note": "La prima riga dell'avviso.",
-  "text.notice-detail.note": "La seconda riga dell'avviso, vuota se non c'è."
+  "text.notice-detail.note": "La seconda riga dell'avviso, vuota se non c'è.",
+  "schema.part.part": "Parte riutilizzabile",
+  "schema.part.part.note": "Una delle parti di questo layout, disegnata qui con le sue impostazioni.",
+  "schema.part-use.name": "parte",
+  "schema.part-use.with": "impostazioni"
 }

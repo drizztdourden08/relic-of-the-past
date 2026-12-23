@@ -256,5 +256,9 @@
   "text.slot-name.note": "De naam van de knop waar dit voorwerp op staat.",
   "text.dungeon-name.note": "De naam van de kerker waar je bent, buiten leeg.",
   "text.notice-title.note": "De eerste regel van de melding.",
-  "text.notice-detail.note": "De tweede regel van de melding, leeg als er geen is."
+  "text.notice-detail.note": "De tweede regel van de melding, leeg als er geen is.",
+  "schema.part.part": "Herbruikbaar onderdeel",
+  "schema.part.part.note": "Een van de eigen onderdelen van deze indeling, hier getekend met eigen instellingen.",
+  "schema.part-use.name": "onderdeel",
+  "schema.part-use.with": "instellingen"
 }

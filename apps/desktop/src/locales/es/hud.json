@@ -256,5 +256,9 @@
   "text.slot-name.note": "El nombre del botón en el que está este objeto.",
   "text.dungeon-name.note": "El nombre de la mazmorra en la que estás, vacío fuera.",
   "text.notice-title.note": "La primera línea del aviso.",
-  "text.notice-detail.note": "La segunda línea del aviso, vacía si no hay."
+  "text.notice-detail.note": "La segunda línea del aviso, vacía si no hay.",
+  "schema.part.part": "Pieza reutilizable",
+  "schema.part.part.note": "Una de las piezas de este diseño, dibujada aquí con sus propios ajustes.",
+  "schema.part-use.name": "pieza",
+  "schema.part-use.with": "ajustes"
 }

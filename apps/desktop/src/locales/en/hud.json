@@ -256,5 +256,9 @@
   "text.slot-name.note": "The name of the button this item is on.",
   "text.dungeon-name.note": "The name of the dungeon you are in, empty outside.",
   "text.notice-title.note": "The first line of the notice.",
-  "text.notice-detail.note": "The second line of the notice, empty when there is none."
+  "text.notice-detail.note": "The second line of the notice, empty when there is none.",
+  "schema.part.part": "Reusable part",
+  "schema.part.part.note": "One of this layout's own parts, drawn here with its own settings.",
+  "schema.part-use.name": "part",
+  "schema.part-use.with": "settings"
 }

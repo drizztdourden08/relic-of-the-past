@@ -256,5 +256,9 @@
   "text.slot-name.note": "Der Name der Taste, auf der dieses Objekt liegt.",
   "text.dungeon-name.note": "Der Name des Dungeons, in dem du bist, draußen leer.",
   "text.notice-title.note": "Die erste Zeile der Meldung.",
-  "text.notice-detail.note": "Die zweite Zeile der Meldung, leer wenn es keine gibt."
+  "text.notice-detail.note": "Die zweite Zeile der Meldung, leer wenn es keine gibt.",
+  "schema.part.part": "Wiederverwendbares Teil",
+  "schema.part.part.note": "Eines der eigenen Teile dieses Layouts, hier mit eigenen Einstellungen gezeichnet.",
+  "schema.part-use.name": "Teil",
+  "schema.part-use.with": "Einstellungen"
 }
