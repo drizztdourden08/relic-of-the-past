@@ -8,11 +8,18 @@ export { stopAutoSave } from '../../auto-save/stop-auto-save';
 export { createMemFileStore } from '../../mem-file-store';
 export * as store from '../../profile-data';
 export { blockOffsetOf } from '../../save-file/block-offset-of';
+export { encodePlayerName } from '../../save-file/encode-player-name';
 export * as mirror from '../../save-file/hook-save-bytes';
 export { SRM_EVENT_LEDGER, SRM_POND_THROWS } from '../../save-file/hook-save-bytes';
 export { INVENTORY_OFFSETS } from '../../save-file/offline-inventory.constants';
 export { offlinePlayerName } from '../../save-file/offline-player-name';
+export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
+export {
+  BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SLOT_BYTES, SRAM_BYTES, copySlot, copySlotBetween, eraseSlot,
+  fixBlockChecksum, mirrorMatches, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock,
+} from '../../save-file/sram-codec';
+export type { SlotStatus, SramSlot } from '../../save-file/sram-codec';
 export { SRAM_SLOT_COUNT, slotBlockOffset, validSramSlots } from '../../save-file/sram-slots';
 export { MSU_SIDECAR_SUFFIX, kindDir, msuSidecarPath, saveStem } from '../../save-paths';
 export type { SaveKind } from '../../save-paths';
