@@ -1,11 +1,11 @@
 /* @layer renderer-app @kind types */
-import type { CSSProperties } from 'react';
+import type { RefObject } from 'react';
 import type { HudContainer, HudLayout } from '@rotp/hud';
 
 interface StreamerPanel {
+  rootRef: RefObject<HTMLDivElement | null>;
   layout: HudLayout;
   panel: HudContainer | undefined;
-  style: CSSProperties | undefined;
   onWidth: (width: number) => void;
 }
 

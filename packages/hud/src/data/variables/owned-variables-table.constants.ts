@@ -1,4 +1,4 @@
-/* @layer shared-hud @kind data */
+/* @layer shared-hud @kind constants */
 import {
   BOTTLE_VARIABLES, CRYSTAL_VARIABLES, GEAR_VARIABLES, ITEM_VARIABLES, PENDANT_VARIABLES,
 } from './owned-variables.constants';

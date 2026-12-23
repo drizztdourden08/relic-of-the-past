@@ -1,11 +1,10 @@
 /* @layer renderer-components @kind logic */
 import { matchesQuery } from './matches-query';
+import { NONE } from './matching-rows.constants';
 import { nodeKind } from './new-node';
 import { outlineRows } from './outline-rows';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import type { OutlineRowModel } from '@app/views/HudLayoutEditor/sub-components/OutlinePanel.type';
-
-const NONE: ReadonlySet<string> = new Set();
 
 const matchingRows = (doc: HudLayout, query: string, titleOf: (node: HudNode) => string): OutlineRowModel[] => {
   const isHit = ({ node }: OutlineRowModel): boolean =>

@@ -17,7 +17,7 @@ const gridTarget = (input: StageDropInput, host: PlacedNode, source: PlacedNode)
   const cell = gridCellRects(node, host.rect, host.scale, ctx).find((entry) => rectHolds(entry.rect, point));
   if (!cell) return null;
   const onto = node.children.find((child) =>
-    child.id !== sourceId && child.place?.column === cell.column && child.place?.row === cell.row);
+    child.id !== sourceId && child.place?.column === cell.column && child.place.row === cell.row);
   const place = { ...source.node.place, column: cell.column, row: cell.row };
   return {
     intent: { kind: 'grid', parentId: host.id, place, onto: onto?.id ?? null },

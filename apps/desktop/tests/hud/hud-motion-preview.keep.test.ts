@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement as h, Fragment, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { I18nProvider } from '@drizztdourden08/brock-react';
 import { ScreenWindow } from '@drizztdourden08/tessera/composites';
 import { useEscapeStack } from '@drizztdourden08/tessera/primitives';
 import type { EscapeStack } from '@drizztdourden08/tessera/primitives';
@@ -13,6 +14,7 @@ import {
 import {
   useReducedMotion,
 } from '@app/compounds/HudNodeRenderer/behavior/useReducedMotion';
+import { i18n } from './test-i18n';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -51,7 +53,7 @@ const mount = (node: ReactNode): void => {
   host.id = 'root';
   document.body.appendChild(host);
   const root = createRoot(host);
-  act(() => { root.render(node); });
+  act(() => { root.render(h(I18nProvider, { i18n, document: false, children: node })); });
   mounted = { root, host };
 };
 

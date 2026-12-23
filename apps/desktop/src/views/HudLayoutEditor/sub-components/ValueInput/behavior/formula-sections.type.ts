@@ -25,4 +25,4 @@ interface FormulaSectionsParams {
   text: (text: Text) => string;
 }
 
-export type { FormulaMenuRow, FormulaMenuSection, FormulaSectionsParams };
+export type { FormulaMenuSection, FormulaSectionsParams };

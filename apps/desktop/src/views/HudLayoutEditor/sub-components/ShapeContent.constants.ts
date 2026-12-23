@@ -33,12 +33,20 @@ const SHAPE_COLOR_LABELS: Readonly<Record<ShapeColorKey, MessageKey>> = {
   rim: 'hud-editor:shape-color.rim',
 };
 
+const HEART_FILL = '#e0283c';
+const HEART_EMPTY = 'rgba(20, 4, 7, 0.45)';
+const HEART_RIM = '#140407';
+const MAGIC_FILL = '#00d800';
+const MAGIC_EMPTY = 'rgba(16, 16, 16, 0.45)';
+const MAGIC_RIM = '#101010';
+const FIRST_STEP_COLOR = '#ffffff';
+
 const BASE_COLORS: Readonly<Record<HudShapeKind, ShapeColors>> = {
-  heart: { fill: '#e0283c', empty: 'rgba(20, 4, 7, 0.45)', rim: '#140407' },
-  'magic-bar': { fill: '#00d800', empty: 'rgba(16, 16, 16, 0.45)', rim: '#101010' },
+  heart: { fill: HEART_FILL, empty: HEART_EMPTY, rim: HEART_RIM },
+  'magic-bar': { fill: MAGIC_FILL, empty: MAGIC_EMPTY, rim: MAGIC_RIM },
 };
 
-const FIRST_STEP: ShapeOutlineStep = { from: 0, color: '#ffffff' };
+const FIRST_STEP: ShapeOutlineStep = { from: 0, color: FIRST_STEP_COLOR };
 
 const STEP_GAP = 25;
 
