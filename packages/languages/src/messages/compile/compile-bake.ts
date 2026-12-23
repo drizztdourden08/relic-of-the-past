@@ -8,7 +8,7 @@ import { nameOptionsOf } from './name-options-of';
 import { setFontOf } from './set-font-of';
 
 const isRomSet = (input: SetBakeInput, rom: SetBakeInput): boolean =>
-  input.set.id === rom.set.id && input.set.base === rom.set.base;
+  input.code === undefined && input.set.id === rom.set.id && input.set.base === rom.set.base;
 
 const compileBase = (stored: SetBakeInput | undefined, rom: SetBakeInput, onWarn: (message: string) => void): PackedLangEntry => {
   if (stored === undefined) return compileSet(rom.set, setFontOf(rom));

@@ -31,6 +31,13 @@ const repointOne = async (profile: Profile, pack: SelectedPack, replacement: str
     await writeJsonFile(profileFile(profile.id), { ...profile, language: value });
     return true;
   }
+  if (kind === 'names') {
+    const packs = profile.namePacks ?? [];
+    if (!packs.includes(installedName)) return false;
+    const next = packs.flatMap((id) => (id === installedName ? (replacement === null ? [] : [replacement]) : [id]));
+    await writeJsonFile(profileFile(profile.id), { ...profile, namePacks: next.length > 0 ? next : undefined });
+    return true;
+  }
   const config = await readJsonFile<Record<string, unknown> | null>(configFile(profile.id), null);
   if (config?.linkSprite !== installedName) return false;
   await writeJsonFile(configFile(profile.id), { ...config, linkSprite: replacement });

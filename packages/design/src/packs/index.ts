@@ -26,6 +26,8 @@ export { EntryFacts, EntryListItem } from './language/compounds/entry';
 export type { EntryFactsProps } from './language/compounds/entry';
 export { CELL_W, useGlyphCanvas } from './language/compounds/glyph';
 export { PreviewView } from './language/compounds/preview';
+export { NamesPackViewer } from './names/NamesPackViewer';
+export type { NamesPackViewerProps } from './names/NamesPackViewer';
 export {
   ConversionTable, FitReport, NameCategoryNav, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
   filterNameRows, nameRowsOf,

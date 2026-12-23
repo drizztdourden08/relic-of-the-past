@@ -16,6 +16,7 @@ type SetBakeInput = {
   fontData: Uint8Array;
   fontWidth: Uint8Array;
   namePacks?: PackNames[];
+  code?: string;
 };
 
 type NameBake = { index: NameIndex; rules: GrammarRules };

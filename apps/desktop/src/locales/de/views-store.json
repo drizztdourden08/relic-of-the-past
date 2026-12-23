@@ -36,5 +36,6 @@
   "kind.language": "Sprache",
   "account.lookupFailed": "Dein Sanctuary-Konto konnte nicht abgefragt werden.",
   "screen.group.catalogue": "Katalog",
-  "screen.group.mine": "Auf diesem Computer"
+  "screen.group.mine": "Auf diesem Computer",
+  "kind.names": "Namenspaket"
 }

@@ -88,5 +88,7 @@
   "vanilla-safe.label": "Original sécurisé",
   "vanilla-safe.description": "Désactive de force toute fonction, tout réglage de confort, correctif de bug, triche, remplacement d'objet, sprite de joueur personnalisé et remplacement de HUD, pour que le jeu corresponde exactement à la cartouche d'origine. Les écarts inoffensifs et sans risque sont aussi inclus ; il n'y a aucune exception.",
   "dialog-speed.instant": "Instantané",
-  "dialog-speed.original": "D'origine"
+  "dialog-speed.original": "D'origine",
+  "names-in-trackers.label": "Packs de noms dans les trackers",
+  "names-in-trackers.description": "Les trackers, les notifications et le menu pause affichent les noms des packs de noms de ce profil, quand un nom existe dans la langue de l'application. Désactivé affiche les noms habituels."
 }

@@ -10,6 +10,7 @@ declare global {
     lastPlayed: number;
     language?: string;
     msuPack?: string;
+    namePacks?: string[];
     automation?: boolean;
     randomizer?: ProfileRandomizerConfig;
   }

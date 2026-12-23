@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { readLanguageSets } from './assets/read-language-sets';
 export { defaultPauseNames } from './data/pause-names';
-export { MAX_NAME_GLYPHS, ROWS_PER_BOX, ROW_WIDTH_PX, STRUCTURE_MODES, advanceForNewLine, buildGroups, buildVariableIndex, codeInfoFor, compileBake, compileScreens, encodableParams, glyphIndexOf, isGlyphName, joinLines, layoutPlan, lineMetrics, measureRows, mergeVariableMeta, namesFromScreens, resolve, resolveInherited, serializeTokens, splitBlocks, splitLines, splitScreens, structuralEntry, validateEntry, variablesFromNameTables, widthOf } from './messages';
+export { MAX_NAME_GLYPHS, ROWS_PER_BOX, ROW_WIDTH_PX, STRUCTURE_MODES, advanceForNewLine, buildGroups, buildVariableIndex, codeInfoFor, compileBake, compileScreens, screensWithNames, encodableParams, glyphIndexOf, isGlyphName, joinLines, layoutPlan, lineMetrics, measureRows, mergeVariableMeta, namesFromScreens, resolve, resolveInherited, serializeTokens, splitBlocks, splitLines, splitScreens, structuralEntry, validateEntry, variablesFromNameTables, widthOf } from './messages';
 export type { BakedLanguages, Block, BlockDoc, DecodedLine, DialogueEntry, DialogueLineView, EntryIssue, GlossaryTerm, GlyphMetrics, GlyphSheet, LanguageScript, LanguageSet, LayoutOptions, LineAdvance, NameTable, PauseLabelKey, RowFit, SetBakeInput, SetStructure, StructureMode, TextGroup, TextGroupId, TextOverrides, TextLimit, TextSlot, Token } from './messages';
 export type { ScreenFit } from './messages/layout/types';
 export { breakLine } from './messages/structure';
@@ -14,6 +14,7 @@ export { extractRomPack, keepRomLanguage, romSetInput } from './sets/rom-languag
 export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
+export { rnamesInstaller } from './store/install/install-rnames';
 export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
@@ -31,6 +32,13 @@ export {
   RNAMES_EXTENSION, isNamePack, packFromSet, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type { NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope } from './names-pack';
+export {
+  NAMES_DIR, assertValidPackId, exportNamesPack, getNamesPack, importNamesPack, isValidPackId, listNamesPacks, loadPackNames,
+  namesPackDir, pickFreePackId, removeNamesPack, saveNamesPack, slugPackId, summaryOfPack,
+} from './names-pack/store';
+export type { NamePackSummary } from './names-pack/store';
+export { addNameVariants, nameVariantOf, setIdOfCode } from './names-pack/variants';
+export type { NamePackUse, NameVariant } from './names-pack/variants';
 export { parseRef } from './messages/tokens/parse-ref';
 export type { RefToken } from './messages/tokens/parse-ref';
 export { parseTokens } from './messages/tokens/parse-tokens';
@@ -41,3 +49,5 @@ export type {
   NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
 } from './messages';
 export type { NameBakeOptions } from './messages';
+export { layerReport, packCoverage, packWithSetValues, setWithPackNames } from './names-pack/layers';
+export type { LayerReport, PackCoverage } from './names-pack/layers';

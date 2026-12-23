@@ -16,6 +16,7 @@ import { useProfileManagement } from './useProfileManagement';
 import { useRandomizerRuntime } from './useRandomizerRuntime';
 import { useSaveOverlay } from './useSaveOverlay';
 import { useSaveStateSettings } from './useSaveStateSettings';
+import { useActiveNames } from '@app/game/record-text';
 import { useSettingsBridge } from './useSettingsBridge';
 import { useShellBridges } from './useShellBridges';
 import { useStartupVolume } from './useStartupVolume';
@@ -39,6 +40,7 @@ const useGameSessionValue = (): GameSessionValue => {
   const screenOpen = useNavigationStore((s) => s.active !== null);
   const profileId = profileMgmt.activeProfile?.id ?? null;
 
+  useActiveNames();
   useSettingsBridge({
     isGameRunning: game.isRunning,
     callbacks: {

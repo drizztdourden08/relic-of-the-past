@@ -16,6 +16,7 @@ import { ensureProfileAssets } from './ensure-profile-assets';
 import { loadInputProfile } from './load-input-profile';
 import { loadPlayerSprite } from './load-player-sprite';
 import { loadLanguageScreens } from './load-language-screens';
+import { profileNames } from './profile-names';
 import { loadJapaneseGraphics } from './load-japanese-graphics';
 
 const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) =>
@@ -37,7 +38,6 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     await loadPlayerSprite(settings);
     await loadJapaneseGraphics();
 
-    const ini = serializeToIni(settings, undefined, profile.language);
     log.app(`Loaded profile settings (aspect: ${settings.aspectRatio}, viewport: ${settings.viewportConstraint}, renderer: ${settings.newRenderer ? 'new' : 'old'}, language: ${profile.language ?? 'us'})`);
 
     setAutoSaveConfig({
@@ -47,12 +47,14 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
       saveOnQuit: settings.saveOnQuit,
     });
 
-    const buffer = await ensureProfileAssets(profile.romFile);
-    if (!buffer) {
+    const cached = await ensureProfileAssets(profile.romFile);
+    if (!cached) {
       setLoadingProfile(null);
       return;
     }
-    await loadLanguageScreens(profile.language);
+    const { buffer, language, namePacks } = await profileNames(profile, cached);
+    const ini = serializeToIni(settings, undefined, language);
+    await loadLanguageScreens(profile.language, namePacks);
 
     resetSession();
 

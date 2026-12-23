@@ -11,9 +11,10 @@ const compileSets = (inputs: SetBakeInput[], onWarn: (message: string) => void):
 
   for (const input of inputs) {
     try {
-      packed.push(compileSet(input.set, setFontOf(input), nameOptionsOf(input, onWarn)));
+      const entry = compileSet(input.set, setFontOf(input), nameOptionsOf(input, onWarn));
+      packed.push(input.code === undefined ? entry : { ...entry, code: input.code });
     } catch (err) {
-      onWarn(`Language set "${input.set.id}" failed to compile and was skipped: ${messageOf(err)}`);
+      onWarn(`Language set "${input.code ?? input.set.id}" failed to compile and was skipped: ${messageOf(err)}`);
     }
   }
 

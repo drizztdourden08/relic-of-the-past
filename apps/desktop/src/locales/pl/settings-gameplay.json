@@ -88,5 +88,7 @@
   "vanilla-safe.label": "Bezpieczny oryginalny",
   "vanilla-safe.description": "Wyłącza każdą funkcję, flagę wygody, poprawkę błędu, kod, nadpisanie przedmiotu, własny sprite gracza i nadpisanie HUD, więc gra dokładnie odpowiada oryginalnemu cartridge'owi. Niegroźne, mało ryzykowne odstępstwa są też objęte; nie ma wyjątków.",
   "dialog-speed.instant": "Natychmiast",
-  "dialog-speed.original": "Oryginalny"
+  "dialog-speed.original": "Oryginalny",
+  "names-in-trackers.label": "Pakiety nazw w trackerach",
+  "names-in-trackers.description": "Trackery, powiadomienia i menu pauzy pokazują nazwy z pakietów nazw tego profilu, gdy nazwa istnieje w języku aplikacji. Wyłączone pokazuje zwykłe nazwy."
 }

@@ -2,9 +2,9 @@
 import type { FileVersion } from '../../sanctuary/file-types';
 import type { ListingEditState, Review } from '../review-types';
 
-type StoreKind = 'music' | 'character' | 'language';
+type StoreKind = 'music' | 'character' | 'language' | 'names';
 
-type Container = 'msul' | 'rsp' | 'rlang';
+type Container = 'msul' | 'rsp' | 'rlang' | 'rnames';
 
 type Person = { userId: string; displayName: string };
 
@@ -20,7 +20,8 @@ type MusicFacts = {
 };
 type CharacterFacts = { kind: 'character'; title: string; author: string };
 type LanguageFacts = { kind: 'language'; title: string; base: string; origin: 'rom' | 'patch' | 'custom' };
-type KindFacts = MusicFacts | CharacterFacts | LanguageFacts;
+type NamesFacts = { kind: 'names'; title: string; languages: string[]; count: number };
+type KindFacts = MusicFacts | CharacterFacts | LanguageFacts | NamesFacts;
 
 type RemovalReason = 'deleted' | 'rejected-expired' | 'ready-expired' | 'pruned';
 
@@ -82,6 +83,7 @@ export type {
   Person,
   MediaRef,
   KindFacts,
+  NamesFacts,
   RemovalReason,
   FileRemoval,
   StoreVersion,

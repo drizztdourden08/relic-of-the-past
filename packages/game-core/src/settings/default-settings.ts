@@ -50,6 +50,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   autoSkipDialog: false,
   prefillFileName: false,
   extendedLetters: true,
+  namesInTrackers: false,
   jaFileSelectStyle: false,
   langMenuScreens: true,
   langPauseWords: true,

@@ -98,6 +98,7 @@ const sections: SectionDef[] = [
         title: msg('settings-gameplay:section.dialog-letters.title'),
         items: [
           { key: 'extendedLetters', label: msg('settings-gameplay:extended-letters.label'), description: msg('settings-gameplay:extended-letters.description'), keywords: 'dialog accent accented letters latin translation language name font diacritic' },
+          { key: 'namesInTrackers', label: msg('settings-gameplay:names-in-trackers.label'), description: msg('settings-gameplay:names-in-trackers.description'), keywords: 'names pack rename tracker notification item place check language variable' },
         ],
       },
     ],
