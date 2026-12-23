@@ -11,12 +11,17 @@ then open **HUD packs** in its title bar.
 ## Import a HUD
 
 1. In the HUD editor, open **HUD packs** and choose **Import a HUD pack**. Opening a `.rhud` file from
-   your computer, or installing one from the Hookshop, does the same.
+   your computer, or installing one from the Hookshop, does the same. A file that cannot be imported
+   gives a message with the reason.
 2. Pick it under **Use in game**, in the group **Imported**. The list shows its author and the parts it
    has: play HUD, notices, start menu, quick menu.
 
 An imported HUD never replaces one of yours. It is read only. Choose **Make a copy** to change it. A part
 the pack does not have keeps its usual look.
+
+The licence of the pack decides if you may copy it. With "All rights reserved" the button is off, and the
+list says why. Your copy keeps the name, the author and the licence of the HUD it came from, and so does
+the file when you export it.
 
 Delete it from the same list. A profile that used it goes back to the default HUD.
 
@@ -27,8 +32,8 @@ Delete it from the same list. A profile that used it goes back to the default HU
    and a description.
 3. Choose **Export** and pick where the file goes. Nothing is uploaded.
 
-A pack needs its own styled notices. When they are missing, **Add notices** puts a set in the HUD and
-opens it, ready for you to style. The start menu and the quick menu are optional.
+A pack needs its own styled notices. When they are missing, **Add notices** puts in the set
+of the built-in HUD yours started from and opens it, ready for you to style. The start menu and the quick menu are optional.
 
 Pictures from the game are not in the file. The pack names them, and each player sees the ones from
 their own ROM. The button pictures you imported are in the file, so share only pictures you may share.

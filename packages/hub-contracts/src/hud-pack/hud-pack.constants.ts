@@ -14,7 +14,7 @@ const HUD_PACK_FILES = {
 
 const HUD_PACK_PARTS: readonly HudPackPart[] = ['play', 'notices', 'startMenu', 'quickMenu'];
 
-const HUD_PACK_TEXT_LIMITS = { short: 80, description: 2000 } as const;
+const HUD_PACK_TEXT_LIMITS = { short: 80, credit: 200, description: 2000 } as const;
 
 const MAX_GLYPH_SETS = 16;
 

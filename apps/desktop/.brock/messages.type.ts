@@ -4310,6 +4310,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:packs.copied': { name: string | number };
     'hud-editor:packs.deleted': { name: string | number };
     'hud-editor:packs.delete-failed': { name: string | number };
+    'hud-editor:packs.open-failed': { name: string | number; reason: string | number };
     'hud-editor:packs.exported': { name: string | number };
     'hud-editor:packs.export-title': Record<never, never>;
     'hud-editor:packs.export-message': Record<never, never>;
@@ -4342,6 +4343,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:packs.problem.bad-layout': { detail: string | number };
     'hud-editor:packs.problem.notices-missing': Record<never, never>;
     'hud-editor:packs.problem.missing': Record<never, never>;
+    'hud-editor:packs.problem.unknown': Record<never, never>;
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;

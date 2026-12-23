@@ -619,6 +619,7 @@
   "packs.copied": "Utworzono {name}. Możesz go teraz edytować.",
   "packs.deleted": "Usunięto {name}.",
   "packs.delete-failed": "Nie udało się usunąć {name}.",
+  "packs.open-failed": "Nie zaimportowano {name}. {reason}",
   "packs.exported": "Wyeksportowano {name}.",
   "packs.export-title": "Eksportuj ten HUD",
   "packs.export-message": "Plik zawiera układ, jego ostylowane powiadomienia i obrazki przycisków. Nic nie jest wysyłane do sieci.",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "Ten pakiet HUD zawiera link lub skrypt, a to jest niedozwolone: {detail}",
   "packs.problem.bad-layout": "Układ w tym pakiecie HUD jest nieprawidłowy: {detail}",
   "packs.problem.notices-missing": "Ten pakiet HUD nie ma własnych powiadomień, więc nie można go użyć.",
-  "packs.problem.missing": "Tego pakietu HUD już nie ma."
+  "packs.problem.missing": "Tego pakietu HUD już nie ma.",
+  "packs.problem.unknown": "Aplikacja nie mogła odczytać pliku lub zapisać HUD."
 }

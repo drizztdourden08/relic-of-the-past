@@ -619,6 +619,7 @@
   "packs.copied": "Made {name}. You can edit it now.",
   "packs.deleted": "Deleted {name}.",
   "packs.delete-failed": "{name} could not be deleted.",
+  "packs.open-failed": "{name} was not imported. {reason}",
   "packs.exported": "Exported {name}.",
   "packs.export-title": "Export this HUD",
   "packs.export-message": "The file holds the layout, its styled notices and its button pictures. Nothing is uploaded.",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "This HUD pack holds a link or a script, which is not allowed: {detail}",
   "packs.problem.bad-layout": "The layout in this HUD pack is not valid: {detail}",
   "packs.problem.notices-missing": "This HUD pack has no notices of its own, so it cannot be used.",
-  "packs.problem.missing": "This HUD pack is no longer there."
+  "packs.problem.missing": "This HUD pack is no longer there.",
+  "packs.problem.unknown": "The app could not read the file or store the HUD."
 }

@@ -1,5 +1,6 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
+import type { BasedOn } from '@rotp/game-data';
 import { HUD_PACK_FILES, HUD_PACK_TEXT_LIMITS } from '@rotp/hub-contracts';
 import { checkLayout } from '../archive/check-layout';
 import { checkManifest } from '../archive/check-manifest';
@@ -12,7 +13,7 @@ import { saveHudPack } from './save-hud-pack';
 
 const COPY_WORD = ' copy';
 
-const duplicateHudPack = async (files: FileStore, sourceId: string): Promise<string> => {
+const duplicateHudPack = async (files: FileStore, sourceId: string, basedOn: BasedOn): Promise<string> => {
   const bytesOf = async (file: string): Promise<Uint8Array> => {
     const bytes = await files.readBytes(hudPackPath(sourceId, file));
     if (!bytes) throw new HudPackError('missing', sourceId);
@@ -26,7 +27,7 @@ const duplicateHudPack = async (files: FileStore, sourceId: string): Promise<str
   const id = await pickFreeHudPackId(files, `${sourceId}-copy`);
   const name = `${manifest.name.slice(0, HUD_PACK_TEXT_LIMITS.short - COPY_WORD.length)}${COPY_WORD}`;
   const license = await files.readText(hudPackPath(sourceId, HUD_PACK_FILES.license)) ?? '';
-  await saveHudPack(files, id, { manifest: { ...manifest, name }, layout, pictures, license });
+  await saveHudPack(files, id, { manifest: { ...manifest, name, basedOn }, layout, pictures, license });
   return id;
 };
 

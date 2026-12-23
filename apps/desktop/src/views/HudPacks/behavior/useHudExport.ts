@@ -5,6 +5,7 @@ import { LICENSES } from '@rotp/hub-contracts';
 import type { HudPackMeta } from '@rotp/hub-contracts';
 import { checkShippable, DEFAULT_LAYOUT } from '@rotp/hud';
 import { RHUD_EXTENSION, layoutRefsOf, slugHudPackId } from '@rotp/packs';
+import { fallbackLayout } from '@app/hud/layout-document-io';
 import { exportHud } from '@app/hud/hud-pack-actions';
 import { FIRST_VERSION, NOTICES_ROOT } from '../HudPacks.constants';
 import type { HudPacksHost } from '../HudPacks.type';
@@ -34,9 +35,10 @@ const useHudExport = (host: HudPacksHost, onLeave: () => void) => {
   }, [onLeave, root]);
 
   const addNotices = useCallback(() => {
-    draft.apply((doc) => ({ ...doc, notices: structuredClone(DEFAULT_LAYOUT.notices) }));
+    const notices = fallbackLayout(layout).notices ?? DEFAULT_LAYOUT.notices;
+    draft.apply((doc) => ({ ...doc, notices: structuredClone(notices) }));
     goTo(NOTICES_ROOT);
-  }, [draft, goTo]);
+  }, [draft, goTo, layout]);
 
   const save = useCallback(() => run(async () => {
     const bytes = await exportHud(layout, facts);

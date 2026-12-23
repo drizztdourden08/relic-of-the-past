@@ -619,6 +619,7 @@
   "packs.copied": "{name} gemaakt. Je kunt deze nu bewerken.",
   "packs.deleted": "{name} verwijderd.",
   "packs.delete-failed": "{name} kon niet worden verwijderd.",
+  "packs.open-failed": "{name} is niet geïmporteerd. {reason}",
   "packs.exported": "{name} geëxporteerd.",
   "packs.export-title": "Deze HUD exporteren",
   "packs.export-message": "Het bestand bevat de indeling, de vormgegeven meldingen en de knopafbeeldingen. Er wordt niets geüpload.",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "Dit HUD-pakket bevat een link of een script, en dat is niet toegestaan: {detail}",
   "packs.problem.bad-layout": "De indeling in dit HUD-pakket is ongeldig: {detail}",
   "packs.problem.notices-missing": "Dit HUD-pakket heeft geen eigen meldingen en kan dus niet worden gebruikt.",
-  "packs.problem.missing": "Dit HUD-pakket is er niet meer."
+  "packs.problem.missing": "Dit HUD-pakket is er niet meer.",
+  "packs.problem.unknown": "De app kon het bestand niet lezen of de HUD niet opslaan."
 }

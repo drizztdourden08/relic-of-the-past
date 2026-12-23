@@ -1,4 +1,6 @@
 /* @layer shared-storage @kind types */
+import type { BasedOn } from '@rotp/game-data';
+
 type HudPackPart = 'play' | 'notices' | 'startMenu' | 'quickMenu';
 
 type HudPackGlyphSet = {
@@ -20,6 +22,7 @@ type HudPackManifest = {
   parts: HudPackPart[];
   glyphSets: HudPackGlyphSet[];
   gameSprites: string[];
+  basedOn?: BasedOn;
 };
 
 type HudPackMeta = Pick<HudPackManifest, 'id' | 'name' | 'author' | 'version' | 'license' | 'description'>;

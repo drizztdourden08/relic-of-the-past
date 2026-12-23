@@ -619,6 +619,7 @@
   "packs.copied": "Se creó {name}. Ya puedes editarlo.",
   "packs.deleted": "Se eliminó {name}.",
   "packs.delete-failed": "No se pudo eliminar {name}.",
+  "packs.open-failed": "No se importó {name}. {reason}",
   "packs.exported": "Se exportó {name}.",
   "packs.export-title": "Exportar este HUD",
   "packs.export-message": "El archivo contiene el diseño, sus avisos con estilo y sus imágenes de botones. No se sube nada.",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "Este paquete de HUD contiene un enlace o un script, y eso no está permitido: {detail}",
   "packs.problem.bad-layout": "El diseño de este paquete de HUD no es válido: {detail}",
   "packs.problem.notices-missing": "Este paquete de HUD no tiene avisos propios, así que no se puede usar.",
-  "packs.problem.missing": "Este paquete de HUD ya no está."
+  "packs.problem.missing": "Este paquete de HUD ya no está.",
+  "packs.problem.unknown": "La aplicación no pudo leer el archivo o guardar el HUD."
 }

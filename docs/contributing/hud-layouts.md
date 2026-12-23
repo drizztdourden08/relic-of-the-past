@@ -195,6 +195,11 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
   The layout answers to `hud-pack-<id>`, so it never meets the id of a player's own layout.
 - An imported layout is read only, like a built-in one. **Make a copy** forks it into the profile and
   copies its button pictures into a custom glyph pack.
+- `apps/desktop/src/hud/hud-copy/` holds the copy rule. `copyRefusal` reads the licence, the same check
+  the Hookshop does. The copy names its source in `credit`, and an export writes that as `basedOn` in
+  `hud.json`. A Hookshop duplicate writes `basedOn` too.
+- A `.rhud` opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
+  The main window takes the failure and shows it in a toast. The other pack files only log theirs.
 - Deleting a pack points each control profile that used it back at the default layout.
 
 ## Adding a new HUD element

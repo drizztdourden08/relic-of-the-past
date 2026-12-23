@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
+import { validateCredit } from './validate-credit';
 import { validateNotices } from './validate-notices';
 import { validateRoot } from './validate-root';
 import { validateStreamer } from './validate-streamer';
@@ -55,6 +56,7 @@ const validateLayout = (value: unknown): ValidationResult => {
   const errors: Issues = [];
   if (!isRecord(value)) return { doc: null, errors: ['expected a layout document object'], warnings: [] };
   const { id, name, reveal } = checkHeader(value, errors);
+  const credit = value.credit === undefined ? null : validateCredit(value.credit, errors);
   const { screen, ...others } = rootsAt(value, errors);
   if (!screen || errors.length) return { doc: null, errors, warnings: [] };
 
@@ -68,7 +70,7 @@ const validateLayout = (value: unknown): ValidationResult => {
   }
 
   return {
-    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen, ...others },
+    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), ...(credit ? { credit } : {}), screen, ...others },
     errors,
     warnings: collectReflowWarnings(screen),
   };

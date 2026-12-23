@@ -619,6 +619,7 @@
   "packs.copied": "{name} erstellt. Du kannst es jetzt bearbeiten.",
   "packs.deleted": "{name} gelöscht.",
   "packs.delete-failed": "{name} konnte nicht gelöscht werden.",
+  "packs.open-failed": "{name} wurde nicht importiert. {reason}",
   "packs.exported": "{name} exportiert.",
   "packs.export-title": "Dieses HUD exportieren",
   "packs.export-message": "Die Datei enthält das Layout, seine gestalteten Hinweise und seine Tastenbilder. Nichts wird hochgeladen.",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "Dieses HUD-Paket enthält einen Link oder ein Skript, was nicht erlaubt ist: {detail}",
   "packs.problem.bad-layout": "Das Layout in diesem HUD-Paket ist ungültig: {detail}",
   "packs.problem.notices-missing": "Dieses HUD-Paket hat keine eigenen Hinweise und kann daher nicht verwendet werden.",
-  "packs.problem.missing": "Dieses HUD-Paket ist nicht mehr vorhanden."
+  "packs.problem.missing": "Dieses HUD-Paket ist nicht mehr vorhanden.",
+  "packs.problem.unknown": "Die App konnte die Datei nicht lesen oder das HUD nicht speichern."
 }

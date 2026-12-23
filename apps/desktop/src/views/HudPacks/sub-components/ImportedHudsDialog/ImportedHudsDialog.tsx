@@ -47,6 +47,7 @@ const ImportedHudsDialog = (props: HudPacksPanelProps) => {
               open={hud.summary.layoutId === host.layout.id}
               busy={shelf.busy}
               fromHookshop={shelf.isInstalled(hud.summary.id)}
+              copyRefusal={shelf.refusalOf(hud)}
               onOpen={() => { host.actions.open(hud.layout); close(); }}
               onCopy={() => { void shelf.copy(hud); }}
               onDelete={() => { void shelf.remove(hud); }}

@@ -8,6 +8,7 @@ export { formatInstallLink } from '../../store/deep-link/format-install-link';
 export { cardViewOf } from '../../store/home-types/card-view-of';
 export type { HomeSettings, HomeView, ItemCardView } from '../../store/home-types/home-types.type';
 export type { InstallProgress, PackInstaller } from '../../store/install/installer.type';
+export { basedOnOfPack } from '../../store/installed-types/based-on-of-pack';
 export type { InstalledOrigin, InstalledPack } from '../../store/installed-types/installed-types.type';
 export { isInstalledOrigin } from '../../store/installed-types/is-installed-origin';
 export { isStoreKind } from '../../store/installed-types/is-store-kind';

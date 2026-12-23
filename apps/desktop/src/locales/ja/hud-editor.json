@@ -619,6 +619,7 @@
   "packs.copied": "{name}を作りました。編集できます。",
   "packs.deleted": "{name}を削除しました。",
   "packs.delete-failed": "{name}を削除できませんでした。",
+  "packs.open-failed": "{name}を読み込めませんでした。{reason}",
   "packs.exported": "{name}を書き出しました。",
   "packs.export-title": "このHUDを書き出す",
   "packs.export-message": "ファイルには、レイアウト、デザイン済みのお知らせ、ボタンの画像が入ります。アップロードは行われません。",
@@ -650,5 +651,6 @@
   "packs.problem.unsafe": "このHUDパックには許可されていないリンクかスクリプトが入っています：{detail}",
   "packs.problem.bad-layout": "このHUDパックのレイアウトは正しくありません：{detail}",
   "packs.problem.notices-missing": "このHUDパックには専用のお知らせがないため、使えません。",
-  "packs.problem.missing": "このHUDパックはもうありません。"
+  "packs.problem.missing": "このHUDパックはもうありません。",
+  "packs.problem.unknown": "ファイルを読み取れないか、HUDを保存できませんでした。"
 }

@@ -3,6 +3,7 @@ import { isRecord } from '../validation/is-record';
 import {
   HUD_PACK_FORMAT, HUD_PACK_PARTS, HUD_PACK_TEXT_LIMITS, MAX_GAME_SPRITES, MAX_GLYPH_SETS, PACK_KEY_RE, SPRITE_NAME_RE,
 } from './hud-pack.constants';
+import { isBasedOn } from './is-based-on';
 import { isHudGlyphSet } from './is-hud-glyph-set';
 import type { HudPackManifest } from './hud-pack.type';
 
@@ -26,6 +27,7 @@ const isHudPackManifest = (value: unknown): value is HudPackManifest => {
   if (!isRecord(value) || value.format !== HUD_PACK_FORMAT || !Number.isInteger(value.formatVersion)) return false;
   return typeof value.id === 'string' && PACK_KEY_RE.test(value.id)
     && hasTexts(value)
+    && (value.basedOn === undefined || isBasedOn(value.basedOn))
     && isListOf(value.parts, HUD_PACK_PARTS.length, isPart)
     && isListOf(value.glyphSets, MAX_GLYPH_SETS, isHudGlyphSet)
     && isListOf(value.gameSprites, MAX_GAME_SPRITES, isSpriteName);

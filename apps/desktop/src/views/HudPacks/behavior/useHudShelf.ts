@@ -1,11 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
 import { confirmDelete, getPlatform, useT } from '@drizztdourden08/brock-react';
+import { copyRefusal } from '@rotp/hub-contracts';
 import { DEFAULT_LAYOUT } from '@rotp/hud';
 import { RHUD_EXTENSION } from '@rotp/packs';
 import type { InstalledHudPack } from '@rotp/packs';
-import { adoptGlyphSets, afterHudRemoved, importHud, removeImportedHud } from '@app/hud/hud-pack-actions';
-import { forkLayout, saveCustomLayout } from '@app/hud/layout-document-io';
+import { copyLayout } from '@app/hud/hud-copy';
+import { afterHudRemoved, importHud, removeImportedHud } from '@app/hud/hud-pack-actions';
+import { saveCustomLayout } from '@app/hud/layout-document-io';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { useInstalledActions } from '@app/hooks/useInstalledActions';
 import { useInstalledKind } from '@app/hooks/useInstalledKind';
@@ -35,7 +37,7 @@ const useHudShelf = (host: HudPacksHost) => {
 
   const copy = useCallback((hud: InstalledHudPack) => run(async () => {
     const name = freeCopyName(t('hud-editor:inspector.copy-name', { name: hud.summary.name }), draft.layouts);
-    const saved = await saveCustomLayout(await adoptGlyphSets(forkLayout(hud.layout, name)));
+    const saved = await saveCustomLayout(await copyLayout(hud.layout, name));
     await reload();
     actions.open(saved);
     return t('hud-editor:packs.copied', { name });
@@ -55,7 +57,9 @@ const useHudShelf = (host: HudPacksHost) => {
     return t('hud-editor:packs.deleted', { name });
   }), [draft, inUse, layout.id, packFor, reload, run, t, uninstall]);
 
-  return { busy, notice, importFile, copy, remove, isInstalled: (id: string) => packFor(id) !== null };
+  const refusalOf = (hud: InstalledHudPack) => copyRefusal(packFor(hud.summary.id)?.origin.license ?? hud.summary.license);
+
+  return { busy, notice, importFile, copy, refusalOf, remove, isInstalled: (id: string) => packFor(id) !== null };
 };
 
 export { useHudShelf };

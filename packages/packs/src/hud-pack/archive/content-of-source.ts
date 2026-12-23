@@ -25,7 +25,7 @@ const packedSet = (set: HudPackPictureSet, id: string, files: Map<string, Uint8A
 
 const contentOfSource = ({ meta, layout, glyphSets }: HudPackSource): HudPackContent => {
   const names = new Map(glyphSets.map((set, at) => [set.id, `set-${at + 1}`]));
-  const { basedOn, ...own } = withGlyphPacks(layout, names);
+  const { basedOn, credit, ...own } = withGlyphPacks(layout, names);
   const checked = checkLayout({
     ...own,
     id: meta.id,
@@ -42,6 +42,7 @@ const contentOfSource = ({ meta, layout, glyphSets }: HudPackSource): HudPackCon
     parts: partsOfLayout(checked),
     glyphSets: glyphSets.map((set, at) => packedSet(set, `set-${at + 1}`, pictures)),
     gameSprites: layoutRefsOf(checked).sprites,
+    ...(credit ? { basedOn: credit } : {}),
   });
   return { manifest, layout: checked, pictures, license: '' };
 };
