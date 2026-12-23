@@ -1,16 +1,13 @@
 /* @layer renderer-components @kind logic */
-import type { LanguageSet } from '@rotp/languages';
-import type { NameEdit } from '../../language-editor.type';
+import type { LanguageSet, NameDeclaration, NameValue } from '@rotp/languages';
 
-const withNameValue = (set: LanguageSet, edit: NameEdit): LanguageSet => {
-  const { names } = set;
-  if (edit.group === 'items') {
-    return { ...set, names: { ...names, items: { ...names.items, [edit.key]: edit.value } } };
+/* Stores a name's value in the set. A name with no row yet gets one, and keeps its original as the baseline. */
+const withNameValue = (set: LanguageSet, declaration: NameDeclaration, value: NameValue): LanguageSet => {
+  const rows = set.nameVariables ?? [];
+  if (rows.some((row) => row.key === declaration.key)) {
+    return { ...set, nameVariables: rows.map((row) => (row.key === declaration.key ? { ...row, value } : row)) };
   }
-  if (edit.group === 'bottles') {
-    return { ...set, names: { ...names, bottles: { ...names.bottles, [edit.key]: edit.value } } };
-  }
-  return { ...set, names: { ...names, labels: { ...names.labels, [edit.key]: edit.value } } };
+  return { ...set, nameVariables: [...rows, { ...declaration, kind: 'name', value }] };
 };
 
 export { withNameValue };

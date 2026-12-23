@@ -13,19 +13,29 @@ export { WearingBar } from './character/compounds/WearingBar';
 export { countVariableUses, filterEntriesByHits } from './language/behavior/entry-selectors';
 export { setFontAssets } from './language/behavior/set-font-assets';
 export type { SetFontAssets } from './language/behavior/set-font-assets';
-export { literalTermsOf, variablesOf } from './language/behavior/set-variables';
+export { setNamesOf, withNameVariables } from './language/behavior/set-names';
+export type { SetNames } from './language/behavior/set-names';
+export { filterVariables, literalTermsOf, variablesOf } from './language/behavior/set-variables';
 export { useEntryLayout } from './language/behavior/useEntryLayout';
 export type { LayoutLookup } from './language/behavior/useEntryLayout';
 export { useEntryView } from './language/behavior/useEntryView';
+export { useSetNames } from './language/behavior/useSetNames';
 export type { EntryViewMode, EntryViewState } from './language/behavior/useEntryView';
 export { useTranslationSearch } from './language/behavior/useTranslationSearch';
 export { EntryFacts, EntryListItem } from './language/compounds/entry';
 export type { EntryFactsProps } from './language/compounds/entry';
 export { CELL_W, useGlyphCanvas } from './language/compounds/glyph';
 export { PreviewView } from './language/compounds/preview';
-export { VariablesTable } from './language/compounds/variables';
-export { filterVariables } from './language/compounds/variables/variable-groups';
-export type { VariableFilter } from './language/compounds/variables/variable-groups';
+export {
+  ConversionTable, FitReport, NameCategoryNav, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
+  filterNameRows, nameRowsOf,
+} from './language/compounds/names';
+export type {
+  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords, FitReportRow, FitReportWords,
+  NameCategoryNavWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
+  NameFormsCardWords, NameListRow, NameNavOption, NameNavToggle, NameRowFilter, NameRowState,
+  NameValuesGridWords, NamesListWords,
+} from './language/compounds/names';
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';
 export type { Audition } from './music/behavior/file-audition';

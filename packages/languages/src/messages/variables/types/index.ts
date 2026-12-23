@@ -1,7 +1,6 @@
 /* @layer shared-game @kind barrel */
 export type { LegacyVariable, LegacyVariableIndex, LegacyVariableKind } from './legacy-variables.type';
 export type {
-  Candidate,
   EngineVariable,
   FormId,
   NameCategory,
@@ -10,7 +9,6 @@ export type {
   NameTableData,
   NameValue,
   NameVariable,
-  Occurrence,
   RecordLink,
   ResolveOptions,
   RunScan,

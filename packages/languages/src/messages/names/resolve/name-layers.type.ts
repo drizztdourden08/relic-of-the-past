@@ -9,6 +9,10 @@ type PackNames = {
   values: Partial<Record<LanguageFamily, Record<string, NameValue>>>;
 };
 
-type NameLayers = { catalog: NameDeclaration[]; set: LanguageSet; packs: PackNames[] };
+type NameLayers = {
+  catalog: NameDeclaration[];
+  set: Pick<LanguageSet, 'base' | 'nameVariables'>;
+  packs: PackNames[];
+};
 
 export type { NameLayers, PackNames };

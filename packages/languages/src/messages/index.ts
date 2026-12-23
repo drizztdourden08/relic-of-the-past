@@ -30,7 +30,6 @@ export { codeInfoFor, encodableParams, isGlyphName, structuralEntry } from './co
 export {
   buildVariableIndex,
   engineVariables,
-  findHardcoded,
   nameTablesFromVariables,
   mergeVariableMeta,
   resolve,
@@ -47,7 +46,6 @@ export type {
   NameGrammar,
   NameValue,
   NameVariable,
-  Occurrence,
   RecordLink,
   SetNameVariable,
   Variable,

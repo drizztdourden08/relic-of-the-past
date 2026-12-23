@@ -37,23 +37,7 @@ type Variable = EngineVariable | NameVariable;
 
 type SetNameVariable = NameVariable & { authored?: NameValue };
 
-type Occurrence = {
-  entryId: number;
-  tokenIndex: number;
-  at: number;
-  text: string;
-  variableKey: string;
-  exists: boolean;
-  match: 'exact' | 'case';
-};
-
 type Span = { from: number; to: number };
-
-type Candidate = {
-  variableKey: string;
-  phrase: string;
-  exists: boolean;
-};
 
 type NameTableData = {
   glossary: GlossaryTerm[];
@@ -73,7 +57,6 @@ type RunScan = {
 };
 
 export type {
-  Candidate,
   EngineVariable,
   FormId,
   NameCategory,
@@ -82,7 +65,6 @@ export type {
   NameTableData,
   NameValue,
   NameVariable,
-  Occurrence,
   RecordLink,
   ResolveOptions,
   RunScan,

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Center, EmptyState, Spinner } from '@drizztdourden08/tessera/primitives';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
@@ -7,7 +7,7 @@ import { STUDIO_EDITOR_MIN_WIDTH, StudioPane, StudioPanelContent } from '@app/st
 import { useLanguageEditor } from './behavior/useLanguageEditor';
 import { useDialogueView } from './behavior/useDialogueView';
 import { useEditorTabs } from './behavior/useEditorTabs';
-import { useVariablesTab } from './behavior/useVariablesTab';
+import { useNamesView } from './behavior/useNamesView';
 import { useSetExport } from './behavior/useSetExport';
 import { useTextGroups } from './behavior/useTextGroups';
 import { useStudioActions } from './behavior/studio-frame/useStudioActions';
@@ -17,7 +17,7 @@ import { LanguageProperties } from './sub-components/studio-frame/LanguageProper
 import { sectionToolGroups } from './sub-components/studio-frame/section-tool-groups';
 import { StudioStatus } from './sub-components/studio-frame/StudioStatus';
 import { PROPERTIES_PANEL } from './sub-components/studio-frame/studio-frame.constants';
-import { FindHardcodedDialog } from './sub-components/variables';
+import { ConversionReview } from './sub-components/names';
 import type { LanguageEditorProps } from './LanguageEditor.type';
 import './LanguageEditor.css';
 
@@ -29,12 +29,16 @@ const LanguageEditor = (props: LanguageEditorProps) => {
 
   const [tab, setTab] = useState('dialogue');
   const { dialogue, selection, find, tabProps } = useDialogueView({ id, set, issues, variables, terms, setEntryTokens: editor.setEntryTokens });
-  const variablesTab = useVariablesTab({ dialogue, variables, onRewrite: editor.setManyEntryTokens });
+  const names = useNamesView({ editor, dialogue, metrics: tabProps.metrics });
   const { exporting, exportStatus, exportSet } = useSetExport({ id, dirty, saveNow });
   const text = useTextGroups(set, editor.setTextValue);
-  const tabs = useEditorTabs({ dialogueCount: dialogue.length, variableCount: variables.length, groups: text.groups });
+  const tabs = useEditorTabs({ dialogueCount: dialogue.length, nameCount: editor.names.index.size, issueCount: names.report.total, groups: text.groups });
   const warnings = useMemo(() => Object.values(issues).filter((entry) => entry.length > 0).length, [issues]);
   const actions = useStudioActions({ readOnly, dirty, saving, exporting, onSave: saveNow, onExport: exportSet });
+
+  const { onOpen } = tabProps;
+  const openEntry = useCallback((entryId: number) => { setTab('dialogue'); onOpen(entryId); }, [onOpen]);
+  const { blocking, pending } = names.check;
 
   if (loading) return <Center><Spinner /></Center>;
   if (error || !set) return <EmptyState message={error ?? t('language-editor:studio.unreadable')} />;
@@ -53,7 +57,7 @@ const LanguageEditor = (props: LanguageEditorProps) => {
     <StudioPane
       label={t('language-editor:studio.label')}
       actions={actions}
-      status={<StudioStatus exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} />}
+      status={<StudioStatus blocking={blocking} checking={pending} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} />}
       banner={<><StaleGameNotice />{origin}</>}
       className="language-studio"
     >
@@ -72,15 +76,10 @@ const LanguageEditor = (props: LanguageEditorProps) => {
         })}
         end={{ ...PROPERTIES_PANEL, title: t('language-editor:studio.properties'), content: <StudioPanelContent>{properties}</StudioPanelContent> }}
       >
-        <EditorPanes tab={tab} readOnly={readOnly} editor={editor} dialogue={tabProps} variablesTab={variablesTab} text={text} />
+        <EditorPanes tab={tab} readOnly={readOnly} editor={editor} dialogue={tabProps} names={names} text={text} onOpenEntry={openEntry} />
       </StudioLayout>
 
-      <FindHardcodedDialog
-        open={variablesTab.scanOpen}
-        groups={variablesTab.groups}
-        onApply={variablesTab.applyScan}
-        onClose={variablesTab.closeScan}
-      />
+      <ConversionReview conversion={names.conversion} />
     </StudioPane>
   );
 };

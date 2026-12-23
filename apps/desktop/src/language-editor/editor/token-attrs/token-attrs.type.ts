@@ -8,6 +8,8 @@ type DialogueTokenAttrs = {
   row: 1 | 2 | 3 | null;
   slot: number | null;
   key: string | null;
+  form: string | null;
+  casing: string | null;
 };
 
 export type { DialogueTokenAttrs };
