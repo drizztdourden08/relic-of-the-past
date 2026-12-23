@@ -1,18 +1,8 @@
 /* @layer renderer-other @kind types */
-import type { ProfileRandomizerConfig } from '@app/profiles/types';
+import type { Profile as AppProfile } from '@app/profiles/types';
 
 declare global {
-  interface Profile {
-    id: string;
-    name: string;
-    romFile: string;
-    created: number;
-    lastPlayed: number;
-    language?: string;
-    msuPack?: string;
-    automation?: boolean;
-    randomizer?: ProfileRandomizerConfig;
-  }
+  type Profile = AppProfile;
 
   interface AppState {
     lastProfileId: string | null;

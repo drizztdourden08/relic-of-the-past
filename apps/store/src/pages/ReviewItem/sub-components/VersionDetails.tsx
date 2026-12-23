@@ -26,6 +26,11 @@ const factRows = (facts: KindFacts): FactRow[] => {
       { label: 'base', value: facts.base },
       { label: 'origin', value: facts.origin },
     ];
+    case 'names': return [
+      { label: 'title', value: facts.title },
+      { label: 'names', value: String(facts.count) },
+      { label: 'languages', value: facts.languages.join(', ') || '-' },
+    ];
     default: return [];
   }
 };

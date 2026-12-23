@@ -14,6 +14,7 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   countLayout: 'centered',
   countdownStyle: 'pixel',
   showMaxInYellow: false,
+  pauseWords: true,
   setHudSettings: (patch) => set(patch),
 }));
 

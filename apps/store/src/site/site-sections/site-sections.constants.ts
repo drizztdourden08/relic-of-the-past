@@ -19,6 +19,7 @@ const STORE_SECTIONS: Record<StoreSectionId, SiteSection> = {
   music: { id: 'music', label: KIND_PLURALS.music, path: `/${KIND_SECTIONS.music}`, icon: KIND_ICONS.music },
   characters: { id: 'characters', label: KIND_PLURALS.character, path: `/${KIND_SECTIONS.character}`, icon: KIND_ICONS.character },
   languages: { id: 'languages', label: KIND_PLURALS.language, path: `/${KIND_SECTIONS.language}`, icon: KIND_ICONS.language },
+  names: { id: 'names', label: KIND_PLURALS.names, path: `/${KIND_SECTIONS.names}`, icon: KIND_ICONS.names },
   publications: { id: 'publications', label: 'My publications', path: '/publications', icon: packageIcon },
   account: { id: 'account', label: 'Account', path: '/account', icon: userIcon },
   review: { id: 'review', label: 'Reviewer Hub', path: '/review', icon: reviewIcon, permission: REVIEW_PERMISSION },
@@ -29,7 +30,7 @@ const STORE_HOME: StoreSectionId = 'home';
 
 const STORE_NAV_GROUPS: SiteNavGroup[] = [
   { id: 'store', label: 'Hookshop', sections: ['browse'] },
-  { id: 'kinds', label: 'Kinds', sections: ['music', 'characters', 'languages'] },
+  { id: 'kinds', label: 'Kinds', sections: ['music', 'characters', 'languages', 'names'] },
   { id: 'you', label: 'You', sections: ['publications', 'account'] },
   { id: 'review', label: 'Reviewer', sections: ['review', 'admin'] },
 ];

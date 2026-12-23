@@ -1,17 +1,17 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../primitives/HudBox';
 import { PAUSE_FOCUS_COLOR, PauseText } from '../../../composites/PauseText';
-import { ACTIONS, ACTIONS_Y, ACTION_GLYPH, ACTION_PAD, ACTION_PITCH, ACTION_X } from '../PauseStatusScreen.constants';
+import { ACTIONS, ACTIONS_Y, ACTION_FIT, ACTION_GLYPH, ACTION_PAD, ACTION_PITCH, ACTION_X } from '../PauseStatusScreen.constants';
 import type { StatusActionsProps } from '../PauseStatusScreen.type';
 
-const StatusActions = ({ cursor, scale, spritesBase, onFocusAction, onConfirm }: StatusActionsProps) => {
+const StatusActions = ({ labels, cursor, scale, spritesBase, onFocusAction, onConfirm }: StatusActionsProps) => {
   const px = (n: number): number => n * scale;
 
   return (
     <>
       {ACTIONS.map((action, index) => (
         <HudBox
-          key={action.id}
+          key={action}
           onClick={() => { onFocusAction(index); onConfirm(); }}
           style={{
             position: 'absolute',
@@ -23,9 +23,10 @@ const StatusActions = ({ cursor, scale, spritesBase, onFocusAction, onConfirm }:
           }}
         >
           <PauseText
-            text={action.label}
+            text={labels[action]}
             scale={scale}
             size={ACTION_GLYPH}
+            fit={ACTION_FIT}
             dim={index !== cursor}
             spritesBase={spritesBase}
           />

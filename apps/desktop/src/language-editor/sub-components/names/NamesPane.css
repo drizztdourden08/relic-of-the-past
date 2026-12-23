@@ -1,0 +1,42 @@
+/* @layer renderer-components @kind style */
+.names-pane {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: var(--panel-w-sm) minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-2xs);
+}
+
+.names-pane__main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.name-editor {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.name-editor__key {
+  color: var(--c-text-dim);
+}
+
+.new-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.conversion-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

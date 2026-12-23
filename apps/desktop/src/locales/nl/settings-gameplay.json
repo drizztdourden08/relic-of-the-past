@@ -93,5 +93,7 @@
   "vanilla-safe.label": "Origineel veilig",
   "vanilla-safe.description": "Zet elke functie, gebruiksgemakvlag, bugfix, cheat, itemoverschrijving, eigen spelersprite en HUD-overschrijving uit, zodat het spel exact overeenkomt met de originele cartridge. Ook onschuldige afwijkingen met laag risico zijn inbegrepen; er zijn geen uitzonderingen.",
   "dialog-speed.instant": "Direct",
-  "dialog-speed.original": "Origineel"
+  "dialog-speed.original": "Origineel",
+  "names-in-trackers.label": "Namenpakketten in trackers",
+  "names-in-trackers.description": "Trackers, meldingen en het pauzemenu tonen de namen uit de namenpakketten van dit profiel, als er een naam bestaat in de taal van de app. Uit toont de gewone namen."
 }

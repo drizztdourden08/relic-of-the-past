@@ -4,4 +4,9 @@ interface ArchiveEntry {
   bytes: Uint8Array;
 }
 
-export type { ArchiveEntry };
+interface WalkZipOptions {
+  accept?: (name: string) => boolean;
+  onEntry: (entry: ArchiveEntry, position: number, total: number) => void | Promise<void>;
+}
+
+export type { ArchiveEntry, WalkZipOptions };

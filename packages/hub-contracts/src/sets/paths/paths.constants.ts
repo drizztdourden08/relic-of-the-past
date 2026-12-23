@@ -15,4 +15,9 @@ const ROM_FONT_FILES = {
   fontWidth: 'font-width.bin',
 } as const;
 
-export { ROM_FONT_FILES, SET_FILES };
+const NAMES_FILES = {
+  names: 'names.json',
+  license: 'LICENSE.txt',
+} as const;
+
+export { NAMES_FILES, ROM_FONT_FILES, SET_FILES };

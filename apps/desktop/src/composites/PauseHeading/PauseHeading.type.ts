@@ -1,0 +1,13 @@
+/* @layer renderer-hud @kind types */
+type PauseHeadingWords = Readonly<Partial<Record<string, string>>>;
+
+interface PauseHeadingProps {
+  name: string;
+  tiles: number;
+  word?: string;
+  fit: number;
+  scale: number;
+  spritesBase: string;
+}
+
+export type { PauseHeadingProps, PauseHeadingWords };
