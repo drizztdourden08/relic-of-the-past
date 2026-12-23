@@ -56,6 +56,7 @@ bool GameHook_GiftOverrideArmed(uint8 vanilla_item);
 uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
+#include "mushroom_held.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla

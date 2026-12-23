@@ -38,6 +38,7 @@ interface RawInventoryState {
   bombCapacity: number;
   bombsEverHeld: boolean;
   swordAtSmiths: number;
+  mushroomHeld: boolean;
 }
 
 export type { RawInventoryState };
