@@ -1,0 +1,41 @@
+/* @layer shared-hud @kind logic */
+import { act, assign, endAssigning, leave, stay } from '../actions';
+import { findAddress, stepToward, withFocus } from '../cursor';
+import { DIRECTIONS } from '../menu.constants';
+import { findPress } from '../presses';
+import type { HudFocusNeighbours, HudMenuPress } from '../../types/hud-interact';
+import type { HudMenuStep } from '../menu-event.type';
+import type { PressCandidate, PressStep } from '../moment.type';
+
+const isDirection = (on: HudMenuPress): on is keyof HudFocusNeighbours => DIRECTIONS.has(on);
+
+const moveCursor = ({ moment, view }: PressStep, on: keyof HudFocusNeighbours): HudMenuStep => {
+  const named = moment.located?.node.focus?.neighbours?.[on];
+  const target = named === undefined ? null : findAddress(named, view);
+  return stay(withFocus(moment.state, target ?? stepToward(view.focused, view.focusables, on)));
+};
+
+const placeOnButton = (step: PressStep, match: PressCandidate | null): HudMenuStep => (
+  match ? act(step, match) : assign(step, step.slot)
+);
+
+const placeAtOnce = (step: PressStep): HudMenuStep => {
+  const { moment, slot } = step;
+  const place = findPress('slot-any', moment);
+  if (place) return act(step, place);
+  const held = findPress('confirm', moment);
+  return held?.press.act.do === 'pick' ? assign(step, slot) : stay(moment.state);
+};
+
+const reducePress = (step: PressStep): HudMenuStep => {
+  const { moment, on, slot } = step;
+  const { state } = moment;
+  if (on === 'pause') return state.picked ? stay(endAssigning(step)) : leave(state);
+  if (state.picked && slot > 0) return placeOnButton(step, findPress('slot-any', moment));
+  const match = findPress(on, moment);
+  if (match) return act(step, match);
+  if (slot > 0) return placeAtOnce(step);
+  return isDirection(on) ? moveCursor(step, on) : stay(state);
+};
+
+export { reducePress };

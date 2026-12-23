@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr, compileExprCacheSize, hudDataScope, hudOwnedScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, resolveValue, suggestVariableName } from './data';
 export type { HudCountdownSource, HudOwnedSource, HudVitalsSource } from './data';
-export { TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, expand, gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar, textIntrinsicSize } from './engine';
+export { TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, expand, fillWords, gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveStates, resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar, textIntrinsicSize, withPalette } from './engine';
 export type { MeasureContext, PlacedNode } from './engine';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
@@ -12,6 +12,7 @@ export { BUILT_IN_LAYOUTS, COUNTDOWN_SIZE, DEFAULT_LAYOUT, FLAT_MAGIC_SIZE, HUD_
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';
 export type { Issues } from './layouts/validate-box';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
+export { layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress } from './menu';
 export type { FillWords, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette } from './menu';
 export { checkShippable, noticeDocument, noticeScope, splitNotice } from './notices';
 export { HUD_PRESETS, instantiatePreset } from './presets';
