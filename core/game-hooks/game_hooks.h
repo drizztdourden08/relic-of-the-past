@@ -710,6 +710,9 @@ int GameHook_PitFallViewModule(int effectiveModule);
 // ─── How far the wide view reaches inside a room (view_gates.c, room_clear_reach.c): room_view_reach.h ───
 #include "room_view_reach.h"
 
+// ─── The overworld map in a wide view (world_map_view.c): world_map_view.h ───
+#include "world_map_view.h"
+
 // ─── Custom player sprite sheets (player_sprite.c) ───
 
 // Overwrite the player gfx asset from a ZSPR sheet and take its palette into the PPU's private player
