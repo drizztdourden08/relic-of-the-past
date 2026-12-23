@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind constants */
 import { HUD_BAR_WAYS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_POSES, HUD_SIDES } from '../choices.constants';
 import type { HudHeroPoseRule } from '../../types';
-import type { HudFieldTable, HudPartTable } from '../schema.type';
+import type { HudFieldTable, HudElementTable } from '../schema.type';
 
 const POSE_TABLE: HudFieldTable<HudHeroPoseRule> = {
   pose: {
@@ -11,7 +11,7 @@ const POSE_TABLE: HudFieldTable<HudHeroPoseRule> = {
   when: { type: 'expr', group: 'when', label: { key: 'hud:schema.press.when' } },
 };
 
-const LINK_PART: HudPartTable['link'] = {
+const LINK_PART: HudElementTable['link'] = {
   family: 'menu',
   label: { key: 'hud:schema.part.link' },
   note: { key: 'hud:schema.part.link.note' },
@@ -27,7 +27,7 @@ const LINK_PART: HudPartTable['link'] = {
   },
 };
 
-const BAR_PART: HudPartTable['bar'] = {
+const BAR_PART: HudElementTable['bar'] = {
   family: 'menu',
   label: { key: 'hud:schema.part.bar' },
   note: { key: 'hud:schema.part.bar.note' },
@@ -44,7 +44,7 @@ const BAR_PART: HudPartTable['bar'] = {
   },
 };
 
-const HERO_PART: HudPartTable['hero'] = {
+const HERO_PART: HudElementTable['hero'] = {
   family: 'menu',
   label: { key: 'hud:schema.part.hero' },
   note: { key: 'hud:schema.part.hero.note' },
@@ -62,7 +62,7 @@ const HERO_PART: HudPartTable['hero'] = {
   },
 };
 
-const MENU_PARTS: Pick<HudPartTable, 'page' | 'link' | 'bar' | 'hero' | 'snapshot'> = {
+const MENU_PARTS: Pick<HudElementTable, 'page' | 'link' | 'bar' | 'hero' | 'snapshot'> = {
   page: {
     family: 'menu',
     label: { key: 'hud:schema.part.page' },

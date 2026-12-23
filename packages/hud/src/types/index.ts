@@ -29,6 +29,7 @@ export type {
   HudSwitchCase,
   HudSwitchSpec,
 } from './hud-node';
+export type { HudInputKind, HudInputValue, HudPart, HudPartInput, HudPartSpec, HudPartTree } from './hud-part';
 export type {
   HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
   HudTint, HudTintMode,

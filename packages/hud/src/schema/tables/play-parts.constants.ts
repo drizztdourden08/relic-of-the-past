@@ -1,9 +1,9 @@
 /* @layer shared-hud @kind constants */
 import { HUD_PRESSES } from '../choices.constants';
 import { customField } from './custom-field';
-import type { HudPartTable } from '../schema.type';
+import type { HudElementTable } from '../schema.type';
 
-const SHAPE_PART: HudPartTable['shape'] = {
+const SHAPE_PART: HudElementTable['shape'] = {
   family: 'art',
   label: { key: 'hud-editor:shape-content.label.shape' },
   fields: {
@@ -17,7 +17,7 @@ const SHAPE_PART: HudPartTable['shape'] = {
   },
 };
 
-const TEXT_PART: HudPartTable['text'] = {
+const TEXT_PART: HudElementTable['text'] = {
   family: 'text',
   label: { key: 'hud-editing:toolbar.text' },
   fields: {
@@ -36,8 +36,18 @@ const TEXT_PART: HudPartTable['text'] = {
 };
 
 const PLAY_PARTS: Pick<
-  HudPartTable, 'glyph' | 'slot' | 'sprite' | 'spacer' | 'text' | 'button' | 'shape' | 'countdown' | 'repeat' | 'switch'
+  HudElementTable,
+  'glyph' | 'slot' | 'sprite' | 'spacer' | 'text' | 'button' | 'shape' | 'countdown' | 'repeat' | 'switch' | 'part'
 > = {
+  part: {
+    family: 'logic',
+    label: { key: 'hud:schema.part.part' },
+    note: { key: 'hud:schema.part.part.note' },
+    fields: {
+      name: customField({ key: 'hud:schema.part-use.name' }, true),
+      with: customField({ key: 'hud:schema.part-use.with' }),
+    },
+  },
   glyph: {
     family: 'art',
     label: { key: 'hud-editor:insert-menus.label.glyph' },

@@ -9,7 +9,7 @@ import type { StreamerPanel } from '../GameView.type';
 const useStreamerPanel = (isRunning: boolean): StreamerPanel => {
   const [width, setWidth] = useState(0);
   const streaming = useStreamerMode();
-  const layout = withPalette(useHudLayoutStore((s) => s.layout));
+  const layout = useHudLayoutStore((s) => withPalette(s.layout));
   const panel = isRunning && streaming ? layout.streamer : undefined;
   const style = useMemo(
     () => (width > 0 ? { '--game-view-panel': `${width}px` } as CSSProperties : undefined),

@@ -31,19 +31,19 @@ interface HudField extends HudFieldDef { name: string }
 
 type HudFieldTable<T extends object> = Readonly<Record<keyof T & string, HudFieldDef>>;
 
-type HudPartType = HudElementSpec['type'];
+type HudElementType = HudElementSpec['type'];
 
-type HudPartFamily = 'art' | 'text' | 'logic' | 'menu';
+type HudElementFamily = 'art' | 'text' | 'logic' | 'menu';
 
-interface HudPartDef { family: HudPartFamily; label: Message; note?: Message }
+interface HudElementDef { family: HudElementFamily; label: Message; note?: Message }
 
-type HudPartTable = {
-  readonly [K in HudPartType]: HudPartDef & {
+type HudElementTable = {
+  readonly [K in HudElementType]: HudElementDef & {
     fields: HudFieldTable<Omit<Extract<HudElementSpec, { type: K }>, 'type'>>;
   };
 };
 
-interface HudPart extends HudPartDef { type: HudPartType; fields: readonly HudField[] }
+interface HudElementKind extends HudElementDef { type: HudElementType; fields: readonly HudField[] }
 
 type HudActionName = HudAction['do'];
 
@@ -59,5 +59,5 @@ interface HudActionEntry { do: HudActionName; label: Message; note?: Message; fi
 
 export type {
   HudActionEntry, HudActionName, HudActionTable, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable,
-  HudFieldType, HudPart, HudPartDef, HudPartFamily, HudPartTable, HudPartType, HudTableName,
+  HudFieldType, HudElementKind, HudElementDef, HudElementFamily, HudElementTable, HudElementType, HudTableName,
 };

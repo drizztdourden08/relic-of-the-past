@@ -9,13 +9,13 @@ import { MENU_TABLE, PAGE_TABLE, QUICK_TABLE, VEIL_TABLE } from './tables/menu-t
 import { NODE_TABLE } from './tables/node-table.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
 import type {
-  HudActionEntry, HudActionName, HudField, HudPart, HudPartTable, HudPartType, HudTableName,
+  HudActionEntry, HudActionName, HudField, HudElementKind, HudElementTable, HudElementType, HudTableName,
 } from './schema.type';
 
-const PART_TABLE: HudPartTable = { ...PLAY_PARTS, ...MENU_PARTS };
+const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...MENU_PARTS };
 
-const HUD_PARTS: readonly HudPart[] = (Object.keys(PART_TABLE) as HudPartType[])
-  .map((type) => ({ ...PART_TABLE[type], type, fields: fieldsOf(PART_TABLE[type].fields) }));
+const HUD_ELEMENT_KINDS: readonly HudElementKind[] = (Object.keys(ELEMENT_TABLE) as HudElementType[])
+  .map((type) => ({ ...ELEMENT_TABLE[type], type, fields: fieldsOf(ELEMENT_TABLE[type].fields) }));
 
 const HUD_ACTIONS: readonly HudActionEntry[] = (Object.keys(ACTION_TABLE) as HudActionName[])
   .map((name) => ({ ...ACTION_TABLE[name], do: name, fields: fieldsOf(ACTION_TABLE[name].fields) }));
@@ -42,4 +42,4 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   pose: fieldsOf(POSE_TABLE),
 };
 
-export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_NODE_FIELDS, HUD_PARTS, HUD_TABLES };
+export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_NODE_FIELDS, HUD_ELEMENT_KINDS, HUD_TABLES };
