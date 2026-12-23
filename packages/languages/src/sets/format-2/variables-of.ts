@@ -1,5 +1,5 @@
 /* @layer shared-storage @kind logic */
-import type { LanguageSet, Variable } from '../../messages';
+import type { LanguageSet, LegacyVariable as Variable } from '../../messages';
 import { mergeVariableMeta, variablesFromNameTables } from '../../messages';
 
 const variablesOf = (set: LanguageSet): Variable[] =>

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { StructureMode, Token, Variable } from '@rotp/languages';
+import type { StructureMode, Token, LegacyVariable as Variable } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 import type { GlyphFont } from './editor-ui.type';
 

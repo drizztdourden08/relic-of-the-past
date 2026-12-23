@@ -1,0 +1,12 @@
+/* @layer renderer-components @kind style */
+.name-fit-preview {
+  min-width: 0;
+}
+
+.name-fit-preview__menu {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--border-width-thin) solid var(--c-border);
+  border-radius: var(--radius-sm);
+}

@@ -93,5 +93,7 @@
   "vanilla-safe.label": "Original säker",
   "vanilla-safe.description": "Tvingar av alla funktioner, bekvämlighetsflaggor, buggfixar, fusk, föremålsåsidosättningar, egna spelarsprites och HUD-åsidosättningar, så att spelet matchar originalkassetten exakt. Ofarliga avvikelser med låg risk ingår också; inga undantag finns.",
   "dialog-speed.instant": "Direkt",
-  "dialog-speed.original": "Original"
+  "dialog-speed.original": "Original",
+  "names-in-trackers.label": "Namnpaket i trackers",
+  "names-in-trackers.description": "Trackers, aviseringar och pausmenyn visar namnen från profilens namnpaket, när ett namn finns på appens språk. Av visar de vanliga namnen."
 }

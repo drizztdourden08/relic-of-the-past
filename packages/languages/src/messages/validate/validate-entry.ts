@@ -44,6 +44,7 @@ const validateEntry = (
   tokens: Token[],
   cfg: LanguageConfig,
   glossaryKeys: ReadonlySet<string>,
+  formIds?: ReadonlySet<string>,
 ): EntryIssue[] => {
   const alphabet = new Set(cfg.alphabet);
   const seenChars = new Set<string>();
@@ -54,6 +55,8 @@ const validateEntry = (
       issues.push(...newCharIssues(token.v, alphabet, seenChars));
     } else if (token.t === 'ref' && !glossaryKeys.has(token.key)) {
       issues.push({ kind: 'ref-unresolved', key: token.key });
+    } else if (token.t === 'ref' && token.form !== undefined && formIds && !formIds.has(token.form)) {
+      issues.push({ kind: 'ref-unknown-form', key: token.key, form: token.form });
     }
   }
 

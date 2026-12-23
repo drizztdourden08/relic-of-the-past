@@ -3,7 +3,8 @@ import type { TextGroup } from '@rotp/languages';
 
 type EditorTabsParams = {
   dialogueCount: number;
-  variableCount: number;
+  nameCount: number;
+  issueCount: number;
   groups: TextGroup[];
 };
 

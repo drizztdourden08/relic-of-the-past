@@ -11,7 +11,7 @@ const extensionOf = (name: string) => name.slice(name.lastIndexOf('.') + 1).toLo
 const checkPack = (file: File | null, required: StoreKind | null): PackCheck => {
   if (!file) return { container: null, kind: null, problem: null };
   const ext = extensionOf(file.name);
-  if (!isContainer(ext)) return { container: null, kind: null, problem: `"${file.name}" is not a pack. Drop a .msul, .rsp or .rlang file.` };
+  if (!isContainer(ext)) return { container: null, kind: null, problem: `"${file.name}" is not a pack. Drop a .msul, .rsp, .rlang or .rnames file.` };
   const kind = CONTAINER_KIND[ext];
   if (required && kind !== required) return { container: ext, kind, problem: `This file is a ${KIND_LABELS[kind]} pack. Drop a ${KIND_LABELS[required]} pack for this item.` };
   const cap = STORE_LIMITS.packBytes[kind];

@@ -34,7 +34,7 @@ const ToolbarInserts = (props: ToolbarInsertsProps) => {
         label={variableLabel}
         disabled={disabled}
         open={open === VARIABLE}
-        popover={<VariablePopover label={variableLabel} variables={variables} onInsert={onInsert} />}
+        popover={<VariablePopover label={variableLabel} language={cfg.id} variables={variables} onInsert={onInsert} />}
         onPress={onPress}
       />
       <PresetInsertButton

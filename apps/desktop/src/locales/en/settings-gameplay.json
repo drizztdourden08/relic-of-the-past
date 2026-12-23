@@ -93,5 +93,7 @@
   "vanilla-safe.label": "Vanilla Safe",
   "vanilla-safe.description": "Forces off every feature, quality-of-life flag, bug fix, cheat, item override, custom player sprite and HUD override, so the game matches the original cartridge exactly. Harmless, low-risk divergences are included too; there are no exemptions.",
   "dialog-speed.instant": "Instant",
-  "dialog-speed.original": "Original"
+  "dialog-speed.original": "Original",
+  "names-in-trackers.label": "Names Packs In Trackers",
+  "names-in-trackers.description": "Trackers, notifications and the pause menu show the names of this profile's names packs, when a name exists in the app's language. Off shows the usual names."
 }

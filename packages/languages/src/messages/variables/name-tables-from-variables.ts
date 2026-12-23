@@ -1,7 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { GlossaryTerm, NameTable, PauseLabelKey } from '../types';
 import { emptyNameTable } from '../pack-set/empty-name-table';
-import type { NameTableData, Variable } from './types';
+import type { LegacyVariable as Variable, NameTableData } from './types';
 import { BOTTLE_PREFIX, LABEL_PREFIX } from './variables.constants';
 import { withNote } from './with-note';
 

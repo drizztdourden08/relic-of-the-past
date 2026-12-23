@@ -1,9 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { NOTICE_PICTURE_MARK, NOTICE_TEXT_MARKS } from './notices.constants';
-import type { HudContainer, HudElementSpec, HudNode } from '../types/hud-node';
+import type { HudContainer, HudElementSpec } from '../types/hud-node';
 import type { HudNoticeValues } from '../types/hud-notices';
-
-type Bind = (node: HudNode) => HudNode;
+import type { Bind } from './bind-notice.type';
 
 const filled = (text: string, values: HudNoticeValues): string => NOTICE_TEXT_MARKS.reduce(
   (out, mark) => out.split(`{${mark}}`).join(values[mark] ?? ''),

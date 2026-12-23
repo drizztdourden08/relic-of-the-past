@@ -4,8 +4,6 @@ import type { HudContainer } from '../hud-node';
 import type { HudNotices } from '../hud-notices';
 import type { HudPart } from '../hud-part';
 
-type HudScreenRoot = HudContainer;
-
 type HudClusterReveal = 'always' | 'on-change' | 'never';
 
 interface HudLayout {
@@ -15,7 +13,7 @@ interface HudLayout {
   basedOn?: string;
   glyphPack?: string;
   inGameplay?: HudClusterReveal;
-  screen: HudScreenRoot;
+  screen: HudContainer;
   notices?: HudNotices;
   streamer?: HudContainer;
   menu?: HudMenu;
@@ -24,4 +22,4 @@ interface HudLayout {
   parts?: Record<string, HudPart>;
 }
 
-export type { HudClusterReveal, HudLayout, HudScreenRoot };
+export type { HudClusterReveal, HudLayout };

@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../types';
 import { BRACKET_RE, PARAM_RE } from './parse-tokens.constants';
+import { parseRef } from './parse-ref';
 
 const kPlayerNameCommand = 'Name';
 const kNumberCommand = 'Number';
@@ -17,6 +18,9 @@ const paramlessToken = (name: string): Token => {
 };
 
 const codeToken = (inner: string): Token => {
+  const ref = parseRef(inner);
+  if (ref) return ref;
+
   const [, name, digits] = PARAM_RE.exec(inner) ?? [];
   if (name === undefined || digits === undefined) return paramlessToken(inner);
 

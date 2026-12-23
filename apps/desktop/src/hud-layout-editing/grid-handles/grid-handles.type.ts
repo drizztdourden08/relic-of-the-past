@@ -44,4 +44,4 @@ interface GridHandles {
   startSpan: (event: ReactPointerEvent) => void;
 }
 
-export type { GridHandles, GridHandlesInput, HandleDrag, SpanInput, SpanTarget, TrackAxis, TrackHandle };
+export type { GridHandles, GridHandlesInput, HandleDrag, SpanInput, SpanTarget, TrackHandle };

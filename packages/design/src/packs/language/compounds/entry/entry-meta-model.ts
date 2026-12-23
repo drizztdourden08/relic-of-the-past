@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { variableKeyOf } from '../../behavior/variable-key-of';
 import { summarizeEntry } from './entry-summary';
-import type { BlockDoc, Token, VariableIndex } from '@rotp/languages';
+import type { BlockDoc, Token, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 import { BLOCK_END_WORDS } from './entry.constants';
 import type { MetaParams, MetaRow, TriggerFacts } from './entry.type';
 

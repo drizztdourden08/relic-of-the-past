@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry, GlossaryTerm, SetStructure, Variable, VariableIndex, GlyphMetrics, GlyphSheet } from '@rotp/languages';
+import type { DialogueEntry, GlossaryTerm, SetStructure, LegacyVariable as Variable, LegacyVariableIndex as VariableIndex, GlyphMetrics, GlyphSheet } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 import type { EntryIssueMap } from '../language-editor.type';
 import type { EntryDraftState } from '../behavior/entry-draft.type';

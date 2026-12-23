@@ -1,0 +1,15 @@
+/* @layer renderer-components @kind style */
+.name-category-nav {
+  min-width: 0;
+}
+
+.name-category-nav__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.name-category-nav__option {
+  justify-content: space-between;
+  width: 100%;
+}

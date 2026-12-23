@@ -13,6 +13,7 @@ interface Profile {
   lastPlayed: number;
   language?: string;
   msuPack?: string;
+  namePacks?: string[];
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
 }
@@ -34,6 +35,7 @@ interface ProfilePatch {
   name?: string;
   language?: string | null;
   msuPack?: string | null;
+  namePacks?: string[] | null;
   randomizerConnection?: RandomizerConnectionPatch;
 }
 
