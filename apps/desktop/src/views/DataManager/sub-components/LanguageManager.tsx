@@ -14,6 +14,7 @@ import { useLanguageManagerDisplay } from './language-manager/useLanguageManager
 import { useLanguageSets } from './language-manager/useLanguageSets';
 import { useNamesPackActions } from './language-manager/useNamesPackActions';
 import { useNamesPacks } from './language-manager/useNamesPacks';
+import { useNewNamesPack } from './language-manager/useNewNamesPack';
 import type { LanguageManagerProps } from './LanguageManager.type';
 import { LanguageEditor } from '../../../language-editor';
 import { LanguageSetList } from './LanguageSetList';
@@ -40,6 +41,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
     packs, selectedPack, setSelectedPack, setSelected, refreshPacks, confirmUninstall, onDeleteConfirm,
   });
 
+  const { createPack, createError } = useNewNamesPack(handlePackSaved);
   const { setLabel, isInstalled, ownSets } = useLanguageManagerDisplay({ languages, packFor });
 
   const origin = installedOriginOf(installed, refreshThenSelect, handleUninstalled);
@@ -54,8 +56,8 @@ const LanguageManager = (props: LanguageManagerProps) => {
 
   const packList = (
     <NamesPackList packs={packs} selected={flow.creating ? null : selectedPack} canPackage={languages.length > 0}
-      isInstalled={(id) => namesPackFor(id) !== null} onSelect={selectPack} onDelete={handlePackDelete} onPackage={() => setPackaging(true)}
-      onFromPatch={() => setFromPatch(true)} onImport={() => { void importPack(); }} importError={importError} />
+      isInstalled={(id) => namesPackFor(id) !== null} onSelect={selectPack} onDelete={handlePackDelete} onNew={createPack} onPackage={() => setPackaging(true)}
+      onFromPatch={() => setFromPatch(true)} onImport={() => { void importPack(); }} importError={createError ?? importError} />
   );
 
   const editor = selected && <LanguageEditor key={selected} id={selected} readOnly={installed !== null} origin={origin} />;

@@ -2,6 +2,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { filterNameRows, nameRowsOf } from '@rotp/design/packs';
 import { withNewName } from '../language-set-edits';
+import { nameKeyOf } from './name-key-of';
 import { ALL_CATEGORIES, CATEGORIES, NEW_KEY_PATTERN } from './names.constants';
 import { NO_TOGGLES } from './names-tab.constants';
 import type { Toggles } from './names-tab.type';
@@ -38,6 +39,11 @@ const useNamesTab = (params: NamesTabParams) => {
     return names.index.has(key) ? 'taken' : 'ok';
   }, [names]);
 
+  const keyFor = useCallback(
+    (text: string): string => nameKeyOf(text, (key) => names.index.has(key)),
+    [names],
+  );
+
   const create = useCallback((key: string, text: string) => {
     apply((from) => withNewName(from, key, text));
     setSelectedKey(key);
@@ -48,7 +54,7 @@ const useNamesTab = (params: NamesTabParams) => {
 
   return {
     rows: shown, total: rows.length, counts, query, category, toggles, selectedKey: selected,
-    setQuery, setCategory, toggle, select: setSelectedKey, back, keyState, create,
+    setQuery, setCategory, toggle, select: setSelectedKey, back, keyFor, keyState, create,
   };
 };
 

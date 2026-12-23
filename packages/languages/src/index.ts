@@ -57,3 +57,5 @@ export type {
 export type { NameBakeOptions } from './messages';
 export { layerReport, packCoverage, packWithSetValues, setWithPackNames } from './names-pack/layers';
 export type { LayerReport, PackCoverage } from './names-pack/layers';
+export { nameTextIssue } from './names-pack/name-text-issue';
+export type { NameTextIssue } from './names-pack/name-text-issue.type';

@@ -4,12 +4,16 @@ import type { EntryFactsProps } from '@rotp/design/packs';
 import type { TabItem } from '@drizztdourden08/tessera/primitives';
 import type { SaveStatusBadgeProps } from '../SaveStatusBadge.type';
 import type { EntryFilter } from '../DialogueTab.type';
+import type { NameIssue } from '../../behavior/names';
+import type { NamesView } from '../names/names-pane.type';
 
 type StudioStatusProps = SaveStatusBadgeProps & {
   exportStatus: string | null;
-  blocking: number;
-  checking: boolean;
+  check: NamesView['check'];
+  nameIssues: NameIssue[];
 };
+
+type BakeStatus = { tone: 'danger' | 'warning' | 'success'; text: string };
 
 type SetPropertiesProps = {
   set: LanguageSet;
@@ -39,5 +43,5 @@ type SectionToolGroupsProps = {
 };
 
 export type {
-  EntryPropertiesProps, LanguagePropertiesProps, SectionToolGroupsProps, SetPropertiesProps, StudioStatusProps,
+  BakeStatus, EntryPropertiesProps, LanguagePropertiesProps, SectionToolGroupsProps, SetPropertiesProps, StudioStatusProps,
 };

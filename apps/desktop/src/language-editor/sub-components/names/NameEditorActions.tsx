@@ -5,7 +5,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import type { NameEditorActionsProps } from './names-pane.type';
 
 const NameEditorActions = (props: NameEditorActionsProps) => {
-  const { name, used } = props;
+  const { name, label, used } = props;
   const t = useT();
   const { inline } = name;
   const handleInline = useCallback(() => { void inline(); }, [inline]);
@@ -14,7 +14,7 @@ const NameEditorActions = (props: NameEditorActionsProps) => {
     <Flex gap="sm" wrap>
       {name.removable ? (
         <Button variant="danger" size="sm" disabled={used} onClick={name.reset}>
-          {t('language-editor:names.remove')}
+          {t('language-editor:names.remove', { name: label })}
         </Button>
       ) : (
         <Button variant="secondary" size="sm" disabled={!name.canReset} onClick={name.reset}>

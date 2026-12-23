@@ -9,7 +9,7 @@ import type { NamesPackListProps } from './NamesPackList.type';
 
 const NamesPackList = (props: NamesPackListProps) => {
   const t = useT();
-  const { packs, selected, canPackage, isInstalled, onSelect, onDelete, onPackage, onFromPatch, onImport, importError } = props;
+  const { packs, selected, canPackage, isInstalled, onSelect, onDelete, onNew, onPackage, onFromPatch, onImport, importError } = props;
 
   const chipOf = (pack: NamePackSummary): ReactNode => {
     if (pack.builtin) return <Tag>{t('data-manager:names-packs.builtin')}</Tag>;
@@ -31,7 +31,9 @@ const NamesPackList = (props: NamesPackListProps) => {
           <IconButton
             variant="ghost"
             size="sm"
-            label={isInstalled(pack.id) ? t('data-manager:language-set-list.uninstall') : t('data-manager:language-set-list.delete')}
+            label={isInstalled(pack.id)
+              ? t('data-manager:language-set-list.uninstall', { name: pack.title })
+              : t('data-manager:language-set-list.delete', { name: pack.title })}
             onClick={(e) => { e.stopPropagation(); onDelete(pack.id); }}
           >
             <Icon name="x" />
@@ -43,6 +45,7 @@ const NamesPackList = (props: NamesPackListProps) => {
 
   return (
     <Stack gap="xs">
+      <Button variant="secondary" fullWidth icon={<Icon name="plus" />} onClick={onNew}>{t('language-names:page.new-pack')}</Button>
       <Button variant="secondary" fullWidth icon={<Icon name="package" />} disabled={!canPackage} onClick={onPackage}>
         {t('data-manager:names-packs.package')}
       </Button>

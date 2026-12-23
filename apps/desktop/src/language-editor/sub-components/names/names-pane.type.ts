@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind types */
+import type { ReactNode } from 'react';
 import type { GlossaryTerm, GlyphMetrics, GlyphSheet } from '@rotp/languages';
 import type { useNamesView } from '../../behavior/useNamesView';
 
@@ -15,19 +16,31 @@ type NamesPaneProps = PreviewFont & {
   readOnly: boolean;
 };
 
-type NameEditorPaneProps = PreviewFont & Pick<NamesView, 'name' | 'preview' | 'uses' | 'found'> & {
-  readOnly: boolean;
-  onBack: () => void;
+type NameEditorPaneProps = NamesPaneProps & { showUnlinked: boolean };
+
+type NameEditorHeadProps = {
+  label: string;
+  nameKey: string;
+  onClose: () => void;
 };
 
 type NameEditorActionsProps = Pick<NamesView, 'name'> & {
+  label: string;
   used: boolean;
 };
 
-type AddNameFormProps = {
-  keyState: NamesView['list']['keyState'];
-  onCreate: (key: string, text: string) => void;
-  onCancel: () => void;
+type NamesToolbarProps = Pick<NamesView, 'list'> & {
+  readOnly: boolean;
+  onNew: () => void;
+  onConvert: () => void;
+};
+
+type PackSelectProps = Pick<NamesView, 'pack'>;
+
+type LinkNoticeProps = {
+  children: ReactNode;
+  readOnly: boolean;
+  onConvert: () => void;
 };
 
 type ChangeNoticeProps = Pick<NamesView, 'snapshot'> & {
@@ -43,6 +56,6 @@ type IssuesPaneProps = Pick<NamesView, 'check' | 'report'> & {
 };
 
 export type {
-  AddNameFormProps, ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, NameEditorActionsProps,
-  NameEditorPaneProps, NamesPaneProps, NamesView,
+  ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, LinkNoticeProps, NameEditorActionsProps,
+  NameEditorHeadProps, NameEditorPaneProps, NamesPaneProps, NamesToolbarProps, NamesView, PackSelectProps,
 };

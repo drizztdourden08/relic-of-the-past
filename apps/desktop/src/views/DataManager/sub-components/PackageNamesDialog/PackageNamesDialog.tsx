@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Button, Callout, Checkbox, Field, Inline, SegmentedControl, Select, Stack, Status, Tag, Text, TextInput } from '@drizztdourden08/tessera/primitives';
+import { Button, Callout, Checkbox, Field, Inline, RadioGroup, Select, Stack, Status, Tag, Text, TextInput } from '@drizztdourden08/tessera/primitives';
 import { packLanguageOf } from '@rotp/languages';
 import type { PackScope } from '@rotp/languages';
 import { NamesPackDialog } from '../NamesPackDialog';
@@ -25,7 +25,8 @@ const PackageNamesDialog = ({ open, sets, initialSetId, onClose, onSaved }: Pack
       <Field label={t('data-manager:package-names.pack-title')}>
         <TextInput value={form.title} onChange={(e) => form.setTitle(e.target.value)} />
       </Field>
-      <SegmentedControl value={scope} options={scopes} onChange={form.setScope} label={t('data-manager:package-names.scope')} />
+      <RadioGroup value={scope} options={scopes} onChange={form.setScope} direction="vertical"
+        label={t('data-manager:package-names.scope')} />
       {counts.own > 0 && (
         <Checkbox checked={form.includeOwn} onChange={form.setIncludeOwn}
           label={t('data-manager:package-names.own', { count: counts.own })} />

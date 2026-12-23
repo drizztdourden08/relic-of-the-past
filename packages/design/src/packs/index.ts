@@ -22,21 +22,21 @@ export { useEntryView } from './language/behavior/useEntryView';
 export { useSetNames } from './language/behavior/useSetNames';
 export type { EntryViewMode, EntryViewState } from './language/behavior/useEntryView';
 export { useTranslationSearch } from './language/behavior/useTranslationSearch';
-export { EntryFacts, EntryListItem } from './language/compounds/entry';
+export { EntryListItem, factsForEntry } from './language/compounds/entry';
 export type { EntryFactsProps } from './language/compounds/entry';
 export { CELL_W, useGlyphCanvas } from './language/compounds/glyph';
 export { PreviewView } from './language/compounds/preview';
 export { NamesPackViewer } from './names/NamesPackViewer';
 export type { NamesPackViewerProps } from './names/NamesPackViewer';
 export {
-  ConversionTable, FitReport, NameCategoryNav, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
-  filterNameRows, nameRowsOf,
+  ConversionTable, FitReport, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
+  NewNameForm, filterNameRows, nameRowsOf,
 } from './language/compounds/names';
 export type {
   ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords, FitReportRow, FitReportWords,
-  NameCategoryNavWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
-  NameFormsCardWords, NameListRow, NameNavOption, NameNavToggle, NameRowFilter, NameRowState,
-  NameValuesGridWords, NamesListWords,
+  NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
+  NameFormsCardWords, NameListRow, NameRowFilter, NameRowState,
+  NameValuesGridWords, NamesListWords, NewNameFormWords,
 } from './language/compounds/names';
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';

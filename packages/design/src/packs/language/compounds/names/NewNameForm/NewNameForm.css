@@ -1,0 +1,11 @@
+/* @layer renderer-components @kind style */
+.new-name-form {
+  display: grid;
+  align-items: start;
+  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-224), 1fr));
+}
+
+.new-name-form__actions {
+  grid-column: 1 / -1;
+}

@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
-import { SectionHeader, Stack } from '@drizztdourden08/tessera/primitives';
+import { Grid, SectionHeader, Stack } from '@drizztdourden08/tessera/primitives';
 import { NameFormField } from './NameFormField';
+import { FORM_COLUMN_WIDTH } from './NameFormsCard.constants';
 import type { NameFormsCardProps } from './NameFormsCard.type';
 
 const NameFormsCard = (props: NameFormsCardProps) => {
@@ -9,9 +10,11 @@ const NameFormsCard = (props: NameFormsCardProps) => {
   return (
     <Stack gap="xs">
       <SectionHeader title={words.title} subtitle={words.hint} />
-      {forms.map((form) => (
-        <NameFormField key={form.id} form={form} readOnly={readOnly} words={words} onOverride={onOverride} />
-      ))}
+      <Grid minColWidth={FORM_COLUMN_WIDTH} gap="sm">
+        {forms.map((form) => (
+          <NameFormField key={form.id} form={form} readOnly={readOnly} words={words} onOverride={onOverride} />
+        ))}
+      </Grid>
     </Stack>
   );
 };

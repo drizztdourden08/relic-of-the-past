@@ -8,6 +8,7 @@ interface NamesPackListProps {
   isInstalled: (id: string) => boolean;
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
+  onNew: () => void;
   onPackage: () => void;
   onFromPatch: () => void;
   onImport: () => void;

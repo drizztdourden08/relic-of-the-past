@@ -6,19 +6,22 @@ import type { NameFormFieldProps } from './NameFormsCard.type';
 
 const NameFormField = (props: NameFormFieldProps) => {
   const { form, readOnly, words, onOverride } = props;
+  const { override, problem } = form;
   const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     onOverride(form.id, event.currentTarget.value);
   }, [form.id, onOverride]);
-  const overridden = form.override !== null;
+
   return (
     <Field
       label={form.label}
-      inline
-      hint={<Status tone={overridden ? 'info' : 'neutral'}>{overridden ? words.overridden : words.derived}</Status>}
+      width="full"
+      error={problem}
+      hint={override === null ? words.derived : <Status tone="info">{words.overridden}</Status>}
     >
       <TextInput
-        value={form.override ?? ''}
+        value={override ?? ''}
         placeholder={form.derived}
+        invalid={problem !== undefined}
         disabled={readOnly}
         onChange={handleChange}
       />

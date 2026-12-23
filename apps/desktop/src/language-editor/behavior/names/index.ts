@@ -1,5 +1,10 @@
 /* @layer renderer-components @kind barrel */
 export { fitStatusText } from './fit-status-text';
+export type { NameIssue } from './name-drafts.type';
+export { nameProblemOf } from './name-problem-of';
+export { nameProblemText } from './name-problem-text';
+export { useNameDrafts } from './useNameDrafts';
+export { useNameIssues } from './useNameIssues';
 export { namePresence } from './name-presence';
 export type { NamePresence } from './name-presence.type';
 export { ALL_CATEGORIES, CATEGORIES, FIT_TONES } from './names.constants';

@@ -11,6 +11,7 @@ type NameListRow = {
   category: NameCategory;
   value: string;
   was: string | null;
+  note?: string;
   menu: string | null;
   lines: number;
   slots: number;

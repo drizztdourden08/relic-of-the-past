@@ -5,8 +5,6 @@ export type {
 } from './ConversionTable';
 export { FitReport } from './FitReport';
 export type { FitReportRow, FitReportWords } from './FitReport';
-export { NameCategoryNav } from './NameCategoryNav';
-export type { NameCategoryNavWords, NameNavOption, NameNavToggle } from './NameCategoryNav';
 export { NameFitPreview } from './NameFitPreview';
 export type { NameFitLine, NameFitPreviewWords } from './NameFitPreview';
 export { NameFormsCard } from './NameFormsCard';
@@ -15,6 +13,8 @@ export { NameValuesGrid } from './NameValuesGrid';
 export type { NameFieldHint, NameValuesGridWords } from './NameValuesGrid';
 export { NamesList } from './NamesList';
 export type { NamesListWords } from './NamesList';
+export { NewNameForm } from './NewNameForm';
+export type { NewNameFormWords } from './NewNameForm';
 export { filterNameRows, nameRowsOf } from './name-rows';
 export type { NameRowFilter } from './name-rows';
 export type { NameFitTone, NameListRow, NameRowState } from './names.type';
