@@ -57,5 +57,6 @@
   "sprite.original": "Originale",
   "sprite.hint": "Gestisci gli sprite in Dati > Studio personaggi. Si applica subito.",
   "sprite.loading": "Caricamento sprite...",
-  "disabled.language-graphics": "Richiede l'importazione di una ROM in questa lingua"
+  "disabled.language-graphics": "Richiede l'importazione di una ROM in questa lingua",
+  "hud.layout.edit": "Modifica layout"
 }

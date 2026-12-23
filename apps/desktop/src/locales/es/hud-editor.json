@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Cambios sin guardar",
   "titlebar.state.saved": "Guardado",
   "titlebar.state.built-in": "Diseño incluido",
-  "shelf.delete": "Eliminar {name}"
+  "shelf.delete": "Eliminar {name}",
+  "in-use.label": "Usar en el juego",
+  "in-use.tip": "El diseño que muestra el juego con el perfil de controles {scheme}",
+  "in-use.no-scheme": "Ningún perfil de controles tiene ranuras modernas todavía, así que el juego muestra el diseño predeterminado",
+  "in-use.group.built-in": "Incluidos",
+  "in-use.group.own": "Tus diseños"
 }

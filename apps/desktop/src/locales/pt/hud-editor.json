@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Alterações não guardadas",
   "titlebar.state.saved": "Guardado",
   "titlebar.state.built-in": "Esquema incluído",
-  "shelf.delete": "Eliminar {name}"
+  "shelf.delete": "Eliminar {name}",
+  "in-use.label": "Usar no jogo",
+  "in-use.tip": "O layout que o jogo mostra com o perfil de controles {scheme}",
+  "in-use.no-scheme": "Nenhum perfil de controles tem slots modernos ainda, então o jogo mostra o layout padrão",
+  "in-use.group.built-in": "Integrados",
+  "in-use.group.own": "Seus layouts"
 }

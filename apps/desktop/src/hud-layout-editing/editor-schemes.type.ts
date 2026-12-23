@@ -12,6 +12,14 @@ interface EditorScheme {
 interface EditorSchemes {
   selected: EditorScheme | null;
   assignLayout: (schemeId: string, layoutId: string) => Promise<void>;
+  reassign: (fromLayoutId: string, toLayoutId: string) => Promise<void>;
 }
 
-export type { EditorScheme, EditorSchemes };
+interface LayoutInUse {
+  layoutId: string | null;
+  schemeName: string | null;
+  choose: (layoutId: string) => void;
+  afterSave: (saved: string, openedFrom: string | null) => void;
+}
+
+export type { EditorScheme, EditorSchemes, LayoutInUse };

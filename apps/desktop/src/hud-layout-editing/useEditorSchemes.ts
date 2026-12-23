@@ -32,9 +32,18 @@ const useEditorSchemes = (): EditorSchemes => {
       scheme.id === schemeId ? { ...scheme, layoutId: nextLayoutId } : scheme)));
   }, []);
 
+  const reassign = useCallback(async (fromLayoutId: string, toLayoutId: string) => {
+    const holders = schemes.filter((scheme) => scheme.layoutId === fromLayoutId);
+    await holders.reduce(
+      (done, scheme) => done.then(() => assignLayout(scheme.id, toLayoutId)),
+      Promise.resolve(),
+    );
+  }, [assignLayout, schemes]);
+
   return {
     selected: schemes.find((scheme) => scheme.id === selectedId) ?? null,
     assignLayout,
+    reassign,
   };
 };
 

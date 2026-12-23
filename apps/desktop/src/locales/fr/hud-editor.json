@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Modifications non enregistrées",
   "titlebar.state.saved": "Enregistrée",
   "titlebar.state.built-in": "Disposition fournie",
-  "shelf.delete": "Supprimer {name}"
+  "shelf.delete": "Supprimer {name}",
+  "in-use.label": "Utiliser en jeu",
+  "in-use.tip": "La disposition affichée en jeu avec le profil de commandes {scheme}",
+  "in-use.no-scheme": "Aucun profil de commandes n'a encore d'emplacements modernes, le jeu affiche donc la disposition par défaut",
+  "in-use.group.built-in": "Intégrées",
+  "in-use.group.own": "Vos dispositions"
 }

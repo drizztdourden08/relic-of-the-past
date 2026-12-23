@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Niezapisane zmiany",
   "titlebar.state.saved": "Zapisano",
   "titlebar.state.built-in": "Układ wbudowany",
-  "shelf.delete": "Usuń {name}"
+  "shelf.delete": "Usuń {name}",
+  "in-use.label": "Użyj w grze",
+  "in-use.tip": "Układ pokazywany w grze z profilem sterowania {scheme}",
+  "in-use.no-scheme": "Żaden profil sterowania nie ma jeszcze nowoczesnych slotów, więc gra pokazuje układ domyślny",
+  "in-use.group.built-in": "Wbudowane",
+  "in-use.group.own": "Twoje układy"
 }

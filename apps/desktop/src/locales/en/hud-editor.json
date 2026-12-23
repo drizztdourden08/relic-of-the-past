@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Unsaved changes",
   "titlebar.state.saved": "Saved",
   "titlebar.state.built-in": "Built-in layout",
-  "shelf.delete": "Delete {name}"
+  "shelf.delete": "Delete {name}",
+  "in-use.label": "Use in game",
+  "in-use.tip": "The layout the game shows with the control profile {scheme}",
+  "in-use.no-scheme": "No control profile has modern slots yet, so the game shows the default layout",
+  "in-use.group.built-in": "Built-in",
+  "in-use.group.own": "Your layouts"
 }

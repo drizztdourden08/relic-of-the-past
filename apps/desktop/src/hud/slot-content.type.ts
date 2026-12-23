@@ -14,6 +14,14 @@ interface SlotContentInput {
   family: DeviceFamily;
 }
 
+interface PackSlotGlyphInput {
+  slot: ModernSlot;
+  order: number;
+  packId: string;
+  packs: readonly GlyphPack[];
+  family: DeviceFamily;
+}
+
 interface SlotContent {
   slots: Record<SlotIndex, HudSlotContent>;
   filledSlots: number[];
@@ -21,4 +29,4 @@ interface SlotContent {
   signature: string;
 }
 
-export type { SlotContent, SlotContentInput };
+export type { PackSlotGlyphInput, SlotContent, SlotContentInput };

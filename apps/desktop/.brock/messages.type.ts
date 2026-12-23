@@ -4162,6 +4162,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:titlebar.state.saved': Record<never, never>;
     'hud-editor:titlebar.state.built-in': Record<never, never>;
     'hud-editor:shelf.delete': { name: string | number };
+    'hud-editor:in-use.label': Record<never, never>;
+    'hud-editor:in-use.tip': { scheme: string | number };
+    'hud-editor:in-use.no-scheme': Record<never, never>;
+    'hud-editor:in-use.group.built-in': Record<never, never>;
+    'hud-editor:in-use.group.own': Record<never, never>;
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;
@@ -7099,6 +7104,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-controls:sprite.hint': Record<never, never>;
     'settings-controls:sprite.loading': Record<never, never>;
     'settings-controls:disabled.language-graphics': Record<never, never>;
+    'settings-controls:hud.layout.edit': Record<never, never>;
     'settings-gameplay:section.game-flow.title': Record<never, never>;
     'settings-gameplay:section.save-auto.title': Record<never, never>;
     'settings-gameplay:auto-save-enabled.label': Record<never, never>;
@@ -7406,6 +7412,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:lang-map-labels.description': Record<never, never>;
     'settings-hud:lang-ending-credits.label': Record<never, never>;
     'settings-hud:lang-ending-credits.description': Record<never, never>;
+    'settings-hud:hud-layout.label': Record<never, never>;
+    'settings-hud:hud-layout.description': Record<never, never>;
     'settings-mobile:section.mobile.title': Record<never, never>;
     'settings-mobile:render-into-notch.label': Record<never, never>;
     'settings-mobile:render-into-notch.description': Record<never, never>;

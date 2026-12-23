@@ -5,6 +5,7 @@ import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { HudBox } from '../../primitives/HudBox';
 import { HudNodeRenderer } from '../../compounds/HudNodeRenderer';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
+import { useLayoutInUse } from '@app/hud/layout-in-use';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useClusterVisibility } from './behavior/useClusterVisibility';
 import { useCountdownContent } from './behavior/useCountdownContent';
@@ -18,6 +19,7 @@ import type { HudLayoutViewProps } from './HudLayoutView.type';
 const HudLayoutView = (props: HudLayoutViewProps = {}) => {
   const { showAllChips = false, slideTransform, slideTransition } = props;
 
+  useLayoutInUse();
   const layout = useHudLayoutStore((s) => s.layout);
   const menuHolding = useGameUIStore((s) => s.hostMenu.holding && s.mode === 'paused_menu');
   const { containerRef, scale, view } = useHudViewport();

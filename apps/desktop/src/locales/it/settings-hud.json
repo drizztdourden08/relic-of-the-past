@@ -160,5 +160,7 @@
   "lang-map-labels.label": "Etichette delle mappe",
   "lang-map-labels.description": "Etichette della mappa del dungeon e dei piani nella lingua. Se disattivato, mostra la grafica US.",
   "lang-ending-credits.label": "Finale e titoli di coda",
-  "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US."
+  "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo comandi attivo."
 }

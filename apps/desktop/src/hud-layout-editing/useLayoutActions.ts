@@ -9,8 +9,9 @@ import { useLeaveGuard } from './useLeaveGuard';
 import type { HudLayout } from '@rotp/hud';
 import type { LayoutDraft } from './layout-draft.type';
 import type { LayoutActions } from './layout-actions.type';
+import type { EditorSchemes } from './editor-schemes.type';
 
-const useLayoutActions = (draft: LayoutDraft): LayoutActions => {
+const useLayoutActions = (draft: LayoutDraft, reassign: EditorSchemes['reassign']): LayoutActions => {
   const t = useT();
   const naming = useLayoutNaming(draft);
   const { askSaveAs } = naming;
@@ -33,10 +34,13 @@ const useLayoutActions = (draft: LayoutDraft): LayoutActions => {
 
   const remove = useCallback((layout: HudLayout) => {
     void (async () => {
-      const consequence = t('hud-editor:delete.consequence', { base: layoutLabel(fallbackLayout(layout), t) });
-      if (await confirmDelete({ what: layout.name, consequence })) await deleteLayout(layout.id);
+      const fallback = fallbackLayout(layout);
+      const consequence = t('hud-editor:delete.consequence', { base: layoutLabel(fallback, t) });
+      if (!(await confirmDelete({ what: layout.name, consequence }))) return;
+      await reassign(layout.id, fallback.id);
+      await deleteLayout(layout.id);
     })();
-  }, [deleteLayout, t]);
+  }, [deleteLayout, reassign, t]);
 
   const leave = useLeaveGuard({ dirty, save });
 

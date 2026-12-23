@@ -8,6 +8,7 @@ import { targetLabel } from '@app/hud-layout-editing/node-name';
 import { EDITOR_GROUNDS, INSPECTOR_PANEL, OUTLINE_PANEL } from './HudLayoutEditor.constants';
 import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
+import { InUsePicker } from './sub-components/InUsePicker';
 import { InspectorRail } from './sub-components/InspectorRail';
 import { LayoutNameDialog } from './sub-components/LayoutNameDialog';
 import { OutlinePanel } from './sub-components/OutlinePanel';
@@ -41,7 +42,9 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 onRename={() => actions.naming.askRename(layout)}
                 onSave={() => { void actions.save(); }}
                 onSaveAs={actions.naming.askSaveAs}
-              />
+              >
+                <InUsePicker inUse={editor.inUse} layouts={draft.layouts} />
+              </EditorTitleBar>
               <LayoutNameDialog naming={actions.naming} />
               <EditorToolbar
                 insert={edits.insert}

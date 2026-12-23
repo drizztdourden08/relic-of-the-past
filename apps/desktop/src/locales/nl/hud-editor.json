@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Niet-opgeslagen wijzigingen",
   "titlebar.state.saved": "Opgeslagen",
   "titlebar.state.built-in": "Ingebouwde indeling",
-  "shelf.delete": "{name} verwijderen"
+  "shelf.delete": "{name} verwijderen",
+  "in-use.label": "In het spel gebruiken",
+  "in-use.tip": "De lay-out die het spel toont met het besturingsprofiel {scheme}",
+  "in-use.no-scheme": "Nog geen besturingsprofiel heeft moderne slots, dus het spel toont de standaardlay-out",
+  "in-use.group.built-in": "Ingebouwd",
+  "in-use.group.own": "Je eigen lay-outs"
 }

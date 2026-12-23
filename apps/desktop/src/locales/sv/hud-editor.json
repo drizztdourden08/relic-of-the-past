@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Osparade ändringar",
   "titlebar.state.saved": "Sparad",
   "titlebar.state.built-in": "Inbyggd layout",
-  "shelf.delete": "Ta bort {name}"
+  "shelf.delete": "Ta bort {name}",
+  "in-use.label": "Använd i spelet",
+  "in-use.tip": "Layouten som spelet visar med kontrollprofilen {scheme}",
+  "in-use.no-scheme": "Ingen kontrollprofil har moderna platser än, så spelet visar standardlayouten",
+  "in-use.group.built-in": "Inbyggda",
+  "in-use.group.own": "Dina layouter"
 }

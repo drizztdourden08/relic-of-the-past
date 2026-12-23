@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "未保存の変更あり",
   "titlebar.state.saved": "保存済み",
   "titlebar.state.built-in": "内蔵レイアウト",
-  "shelf.delete": "{name}を削除"
+  "shelf.delete": "{name}を削除",
+  "in-use.label": "ゲームで使う",
+  "in-use.tip": "操作プロファイル「{scheme}」でゲームに表示されるレイアウト",
+  "in-use.no-scheme": "モダンスロットを持つ操作プロファイルがまだないため、ゲームは標準レイアウトを表示します",
+  "in-use.group.built-in": "内蔵",
+  "in-use.group.own": "自作レイアウト"
 }

@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Modifiche non salvate",
   "titlebar.state.saved": "Salvato",
   "titlebar.state.built-in": "Layout incluso",
-  "shelf.delete": "Elimina {name}"
+  "shelf.delete": "Elimina {name}",
+  "in-use.label": "Usa nel gioco",
+  "in-use.tip": "Il layout mostrato dal gioco con il profilo comandi {scheme}",
+  "in-use.no-scheme": "Nessun profilo comandi ha ancora slot moderni, quindi il gioco mostra il layout predefinito",
+  "in-use.group.built-in": "Integrati",
+  "in-use.group.own": "I tuoi layout"
 }

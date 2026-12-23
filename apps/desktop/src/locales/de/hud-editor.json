@@ -534,5 +534,10 @@
   "titlebar.state.unsaved": "Ungespeicherte Änderungen",
   "titlebar.state.saved": "Gespeichert",
   "titlebar.state.built-in": "Mitgeliefertes Layout",
-  "shelf.delete": "{name} löschen"
+  "shelf.delete": "{name} löschen",
+  "in-use.label": "Im Spiel verwenden",
+  "in-use.tip": "Das Layout, das das Spiel mit dem Steuerungsprofil {scheme} zeigt",
+  "in-use.no-scheme": "Noch kein Steuerungsprofil hat moderne Slots, daher zeigt das Spiel das Standardlayout",
+  "in-use.group.built-in": "Mitgeliefert",
+  "in-use.group.own": "Eigene Layouts"
 }

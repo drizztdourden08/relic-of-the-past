@@ -160,5 +160,7 @@
   "lang-map-labels.label": "Kartenbeschriftungen",
   "lang-map-labels.description": "Beschriftungen der Dungeonkarte und der Etagen in der Sprache. Aus zeigt die US-Grafiken.",
   "lang-ending-credits.label": "Abspann und Credits",
-  "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken."
+  "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Das Layout des modernen HUD im Spiel. Es wird mit dem aktiven Steuerungsprofil gespeichert."
 }

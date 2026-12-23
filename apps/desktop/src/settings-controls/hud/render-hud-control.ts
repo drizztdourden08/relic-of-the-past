@@ -7,6 +7,7 @@ import { DIALOG_FONT_SCALES, DIALOG_STROKE_WIDTHS } from '@rotp/game-data';
 import type { GameSettings } from '@rotp/features';
 import { HudStyleControl } from '../HudStyleControl';
 import { stopSliderRow } from '../IndexSliderRow';
+import { HudLayoutRow } from './HudLayoutRow';
 import { HudRatioRow } from './HudRatioRow';
 import { TitleSwordRow } from './TitleSwordRow';
 import { colorRow } from './color-row';
@@ -43,6 +44,7 @@ const renderHudControl = (key: string, ctx: ControlContext): ReactNode | null =>
   switch (key) {
     case 'hudStyle': return styleRow(ctx);
     case 'hudRatio': return createElement(HudRatioRow, ctx);
+    case 'hudLayout': return createElement(HudLayoutRow, ctx);
     case 'titleSword': return createElement(TitleSwordRow, ctx);
     default: return sliderRow(key, ctx);
   }
