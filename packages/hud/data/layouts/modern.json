@@ -148,118 +148,17 @@
         "place": {"column": 1, "row": 1}
       }
     },
-    "slot-glyph": {
-      "inputs": {"slot": {"kind": "value"}},
-      "node": {
-        "kind": "element",
-        "id": "slot-glyph",
-        "element": {"type": "glyph", "slot": "@slot"},
-        "size": {"w": {"px": 8}, "h": {"px": 8}}
-      }
-    },
     "slot-badge": {
-      "inputs": {
-        "slot": {"kind": "expression"},
-        "glyphSize": {"kind": "setting", "default": null},
-        "glyphPlace": {"kind": "setting", "default": {"column": 1, "row": 1}},
-        "glyphMargin": {"kind": "setting", "default": {"left": 1, "top": 1}}
-      },
+      "inputs": {"slot": {"kind": "expression"}},
       "node": {
         "kind": "element",
         "id": "slot-badge",
-        "element": {
-          "type": "switch",
-          "cases": [
-            {
-              "when": "@slot == 1",
-              "node": {
-                "kind": "element",
-                "id": "button-1",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 1}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 2",
-              "node": {
-                "kind": "element",
-                "id": "button-2",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 2}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 3",
-              "node": {
-                "kind": "element",
-                "id": "button-3",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 3}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 4",
-              "node": {
-                "kind": "element",
-                "id": "button-4",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 4}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 5",
-              "node": {
-                "kind": "element",
-                "id": "button-5",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 5}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 6",
-              "node": {
-                "kind": "element",
-                "id": "button-6",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 6}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 7",
-              "node": {
-                "kind": "element",
-                "id": "button-7",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 7}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            },
-            {
-              "when": "@slot == 8",
-              "node": {
-                "kind": "element",
-                "id": "button-8",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 8}},
-                "size": "@glyphSize",
-                "place": "@glyphPlace",
-                "margin": "@glyphMargin"
-              }
-            }
-          ]
-        }
+        "$comment": "The button something is on.",
+        "element": {"type": "glyph", "slot": {"from": "data", "expr": "@slot"}},
+        "size": {"w": {"px": 8}, "h": {"px": 8}},
+        "margin": {"left": 1, "top": 1},
+        "place": {"column": 1, "row": 1},
+        "visible": {"from": "data", "expr": "@slot > 0"}
       }
     },
     "item-page": {
@@ -3054,7 +2953,8 @@
                     "value": "{focus.text}",
                     "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
                     "color": "$ink",
-                    "wrap": true
+                    "wrap": true,
+                    "lines": 4
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
                   "margin": {"left": 8.2, "top": 63},
@@ -3266,16 +3166,9 @@
                                 {
                                   "kind": "element",
                                   "id": "card-button",
-                                  "element": {
-                                    "type": "part",
-                                    "name": "slot-badge",
-                                    "with": {
-                                      "slot": "focus_slot",
-                                      "glyphSize": {"w": {"px": 9}, "h": {"px": 9}},
-                                      "glyphPlace": null,
-                                      "glyphMargin": null
-                                    }
-                                  }
+                                  "element": {"type": "part", "name": "slot-badge", "with": {"slot": "focus_slot"}},
+                                  "size": {"w": {"px": 9}, "h": {"px": 9}},
+                                  "margin": {"left": 0, "top": 0}
                                 },
                                 {
                                   "kind": "element",
@@ -4783,16 +4676,9 @@
             {
               "kind": "element",
               "id": "quick-button",
-              "element": {
-                "type": "part",
-                "name": "slot-badge",
-                "with": {
-                  "slot": "focus_slot",
-                  "glyphSize": {"w": {"px": 10}, "h": {"px": 10}},
-                  "glyphPlace": null,
-                  "glyphMargin": null
-                }
-              }
+              "element": {"type": "part", "name": "slot-badge", "with": {"slot": "focus_slot"}},
+              "size": {"w": {"px": 10}, "h": {"px": 10}},
+              "margin": {"left": 0, "top": 0}
             }
           ]
         },

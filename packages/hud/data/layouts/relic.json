@@ -13,8 +13,7 @@
     "text": "#ffffff",
     "text-dim": "#a9b8ab",
     "missing": "#5d655f",
-    "veil": "#04120a",
-    "clear": "rgba(11, 33, 23, 0)"
+    "veil": "#04120a"
   },
   "parts": {
     "hint": {
@@ -55,154 +54,6 @@
         }
       }
     },
-    "slot-glyph": {
-      "inputs": {"slot": {"kind": "value"}},
-      "node": {
-        "kind": "element",
-        "id": "slot-glyph",
-        "element": {"type": "glyph", "slot": "@slot"},
-        "size": {"w": {"px": 8}, "h": {"px": 8}}
-      }
-    },
-    "slot-badge": {
-      "node": {
-        "kind": "element",
-        "id": "slot-badge",
-        "element": {
-          "type": "switch",
-          "cases": [
-            {
-              "when": "slot == 1",
-              "node": {
-                "kind": "element",
-                "id": "badge-1",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 1}}
-              }
-            },
-            {
-              "when": "slot == 2",
-              "node": {
-                "kind": "element",
-                "id": "badge-2",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 2}}
-              }
-            },
-            {
-              "when": "slot == 3",
-              "node": {
-                "kind": "element",
-                "id": "badge-3",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 3}}
-              }
-            },
-            {
-              "when": "slot == 4",
-              "node": {
-                "kind": "element",
-                "id": "badge-4",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 4}}
-              }
-            },
-            {
-              "when": "slot == 5",
-              "node": {
-                "kind": "element",
-                "id": "badge-5",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 5}}
-              }
-            },
-            {
-              "when": "slot == 6",
-              "node": {
-                "kind": "element",
-                "id": "badge-6",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 6}}
-              }
-            },
-            {
-              "when": "slot == 7",
-              "node": {
-                "kind": "element",
-                "id": "badge-7",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 7}}
-              }
-            },
-            {
-              "when": "slot == 8",
-              "node": {
-                "kind": "element",
-                "id": "badge-8",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 8}}
-              }
-            },
-            {
-              "when": "slot == 9",
-              "node": {
-                "kind": "element",
-                "id": "badge-9",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 9}}
-              }
-            },
-            {
-              "when": "slot == 10",
-              "node": {
-                "kind": "element",
-                "id": "badge-10",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 10}}
-              }
-            },
-            {
-              "when": "slot == 11",
-              "node": {
-                "kind": "element",
-                "id": "badge-11",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 11}}
-              }
-            },
-            {
-              "when": "slot == 12",
-              "node": {
-                "kind": "element",
-                "id": "badge-12",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 12}}
-              }
-            },
-            {
-              "when": "slot == 13",
-              "node": {
-                "kind": "element",
-                "id": "badge-13",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 13}}
-              }
-            },
-            {
-              "when": "slot == 14",
-              "node": {
-                "kind": "element",
-                "id": "badge-14",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 14}}
-              }
-            },
-            {
-              "when": "slot == 15",
-              "node": {
-                "kind": "element",
-                "id": "badge-15",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 15}}
-              }
-            },
-            {
-              "when": "slot == 16",
-              "node": {
-                "kind": "element",
-                "id": "badge-16",
-                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 16}}
-              }
-            }
-          ]
-        }
-      }
-    },
     "missing-picture": {
       "node": {
         "kind": "element",
@@ -226,40 +77,14 @@
         "style": {"background": "$gold"}
       }
     },
-    "diamond-flat": {
+    "diamond": {
       "node": {
         "kind": "element",
-        "id": "diamond-flat",
+        "id": "diamond",
         "element": {"type": "spacer"},
-        "size": {"w": {"px": 2.4}, "h": {"px": 25}},
-        "margin": {"left": 13.8, "top": 1},
+        "size": {"w": {"px": 2.4}, "h": {"px": 2.4}},
         "place": {"column": 1, "row": 1},
-        "style": {
-          "border": {
-            "width": 0.8,
-            "color": "$gold",
-            "sides": {"top": true, "right": false, "bottom": true, "left": false}
-          }
-        },
-        "visible": {"from": "data", "expr": "worn == 1"}
-      }
-    },
-    "diamond-tall": {
-      "node": {
-        "kind": "element",
-        "id": "diamond-tall",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 0.8}, "h": {"px": 26.6}},
-        "margin": {"left": 14.6, "top": 0.2},
-        "place": {"column": 1, "row": 1},
-        "style": {
-          "border": {
-            "width": 2.4,
-            "color": "$gold",
-            "sides": {"top": true, "right": false, "bottom": true, "left": false}
-          }
-        },
-        "visible": {"from": "data", "expr": "worn == 1"}
+        "style": {"background": "$gold", "radius": 1.2, "corner": "cut"}
       }
     },
     "tier-row": {
@@ -349,8 +174,20 @@
                       }
                     ]
                   },
-                  {"kind": "element", "id": "diamond-flat", "element": {"type": "part", "name": "diamond-flat"}},
-                  {"kind": "element", "id": "diamond-tall", "element": {"type": "part", "name": "diamond-tall"}},
+                  {
+                    "kind": "element",
+                    "id": "mark-top",
+                    "element": {"type": "part", "name": "diamond"},
+                    "margin": {"left": 13.8, "top": 0.2},
+                    "visible": {"from": "data", "expr": "worn == 1"}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "mark-bottom",
+                    "element": {"type": "part", "name": "diamond"},
+                    "margin": {"left": 13.8, "top": 24.4},
+                    "visible": {"from": "data", "expr": "worn == 1"}
+                  },
                   {"kind": "element", "id": "picture", "element": {"type": "part", "name": "missing-picture"}}
                 ]
               }
@@ -620,62 +457,14 @@
         "place": {"column": 1, "row": 1}
       }
     },
-    "panel-plate-wide": {
+    "panel-plate": {
       "node": {
         "kind": "element",
-        "id": "panel-plate-wide",
+        "id": "panel-plate",
         "element": {"type": "spacer"},
-        "margin": {"left": 0, "top": 5},
+        "size": {"w": "fill", "h": "fill"},
         "place": {"column": 1, "row": 1},
-        "style": {
-          "background": "$panel",
-          "border": {
-            "width": 0.7,
-            "color": "$gold",
-            "sides": {"top": false, "right": true, "bottom": false, "left": true}
-          }
-        }
-      }
-    },
-    "panel-plate-tall": {
-      "node": {
-        "kind": "element",
-        "id": "panel-plate-tall",
-        "element": {"type": "spacer"},
-        "margin": {"left": 5, "top": 0},
-        "place": {"column": 1, "row": 1},
-        "style": {
-          "background": "$panel",
-          "border": {
-            "width": 0.7,
-            "color": "$gold",
-            "sides": {"top": true, "right": false, "bottom": true, "left": false}
-          }
-        }
-      }
-    },
-    "panel-corner": {
-      "inputs": {"angle": {"kind": "value"}},
-      "node": {
-        "kind": "element",
-        "id": "panel-corner",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 5}, "h": {"px": 5}},
-        "place": {"column": 1, "row": 1},
-        "style": {
-          "background": {
-            "gradient": "linear",
-            "angle": "@angle",
-            "stops": [
-              {"at": 0, "color": "$clear"},
-              {"at": 0.5, "color": "$clear"},
-              {"at": 0.5, "color": "$gold"},
-              {"at": 0.6, "color": "$gold"},
-              {"at": 0.6, "color": "$panel"},
-              {"at": 1, "color": "$panel"}
-            ]
-          }
-        }
+        "style": {"background": "$panel", "border": {"width": 0.7, "color": "$gold"}, "radius": 5, "corner": "cut"}
       }
     },
     "rule-line": {
@@ -687,34 +476,33 @@
         "style": {"background": "$gold"}
       }
     },
-    "rule-ends-flat": {
+    "rule": {
       "node": {
-        "kind": "element",
-        "id": "rule-ends-flat",
-        "element": {"type": "spacer"},
+        "kind": "container",
+        "id": "rule",
+        "$comment": "A thin line with a diamond at each end.",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "start",
+        "alignItems": "center",
         "place": {"column": 1, "row": 1},
-        "style": {
-          "border": {
-            "width": 2.4,
-            "color": "$gold",
-            "sides": {"top": false, "right": true, "bottom": false, "left": true}
+        "children": [
+          {
+            "kind": "element",
+            "id": "line",
+            "element": {"type": "part", "name": "rule-line"},
+            "size": {"w": "fill", "h": {"px": 0.5}}
+          },
+          {"kind": "element", "id": "start", "element": {"type": "part", "name": "diamond"}},
+          {
+            "kind": "element",
+            "id": "end",
+            "element": {"type": "part", "name": "diamond"},
+            "justifySelf": "end",
+            "alignSelf": "center"
           }
-        }
-      }
-    },
-    "rule-ends-tall": {
-      "node": {
-        "kind": "element",
-        "id": "rule-ends-tall",
-        "element": {"type": "spacer"},
-        "place": {"column": 1, "row": 1},
-        "style": {
-          "border": {
-            "width": 0.8,
-            "color": "$gold",
-            "sides": {"top": false, "right": true, "bottom": false, "left": true}
-          }
-        }
+        ]
       }
     },
     "heart-pieces": {
@@ -860,19 +648,14 @@
             "visible": {"from": "data", "expr": "has_amount == 1 and picked == 0"}
           },
           {
-            "kind": "container",
-            "id": "badge-box",
-            "$comment": "The button this is on: one case per button, because a glyph takes a fixed button number.",
-            "layout": "grid",
-            "columns": [{"px": 8}],
-            "rows": [{"px": 8}],
-            "justifyItems": "start",
-            "alignItems": "start",
+            "kind": "element",
+            "id": "badge",
+            "$comment": "The button this is on.",
+            "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
             "size": {"w": {"px": 8}, "h": {"px": 8}},
             "margin": {"left": 0, "top": 0},
             "place": {"column": 1, "row": 1},
-            "visible": {"from": "data", "expr": "assigning == 0"},
-            "children": [{"kind": "element", "id": "badge", "element": {"type": "part", "name": "slot-badge"}}]
+            "visible": {"from": "data", "expr": "assigning == 0 and slot > 0"}
           }
         ]
       }
@@ -9002,43 +8785,9 @@
                     {
                       "kind": "element",
                       "id": "tab-line",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 36}, "h": {"px": 0.6}},
-                      "margin": {"left": 5, "top": 12.7},
-                      "place": {"column": 1, "row": 1},
-                      "style": {"background": "$gold"},
-                      "visible": {"from": "data", "expr": "active == 1"}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "tab-ends-flat",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 36}, "h": {"px": 0.8}},
-                      "margin": {"left": 5, "top": 12.6},
-                      "place": {"column": 1, "row": 1},
-                      "style": {
-                        "border": {
-                          "width": 2.4,
-                          "color": "$gold",
-                          "sides": {"top": false, "right": true, "bottom": false, "left": true}
-                        }
-                      },
-                      "visible": {"from": "data", "expr": "active == 1"}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "tab-ends-tall",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 34.4}, "h": {"px": 2.4}},
-                      "margin": {"left": 5.8, "top": 11.8},
-                      "place": {"column": 1, "row": 1},
-                      "style": {
-                        "border": {
-                          "width": 0.8,
-                          "color": "$gold",
-                          "sides": {"top": false, "right": true, "bottom": false, "left": true}
-                        }
-                      },
+                      "element": {"type": "part", "name": "rule"},
+                      "size": {"w": {"px": 36}, "h": {"px": 2.4}},
+                      "margin": {"left": 5, "top": 11.8},
                       "visible": {"from": "data", "expr": "active == 1"}
                     }
                   ]
@@ -9128,42 +8877,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 180}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "items-left-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 180}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-left-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 170}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-left-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-left-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 175, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-left-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 175, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-left-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "items-left-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "container",
                   "id": "items-grid",
@@ -9258,42 +8972,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 126}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "items-right-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 126}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-right-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 116}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-right-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-right-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 121, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-right-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 121, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "items-right-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "items-right-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "container",
                   "id": "about-item",
@@ -9335,7 +9014,8 @@
                         "face": {"from": "font", "family": "sans", "size": 5.6, "weight": 500},
                         "color": "$text",
                         "align": "center",
-                        "wrap": true
+                        "wrap": true,
+                        "lines": 2
                       },
                       "size": {"w": {"px": 114}, "h": {"px": 14}},
                       "margin": {"left": 6, "top": 39.5},
@@ -9396,7 +9076,9 @@
                         },
                         "face": {"from": "font", "family": "sans", "size": 5.6, "weight": 500},
                         "color": "$text",
-                        "align": "start"
+                        "align": "start",
+                        "wrap": true,
+                        "lines": 2
                       },
                       "max": {"w": 86},
                       "margin": {"left": 34, "top": 29},
@@ -9689,42 +9371,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 180}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "gear-left-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 180}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-left-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 170}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-left-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-left-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 175, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-left-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 175, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-left-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "gear-left-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "element",
                   "id": "sword-label",
@@ -9843,24 +9490,10 @@
                 },
                 {
                   "kind": "element",
-                  "id": "gear-rule-line",
-                  "element": {"type": "part", "name": "rule-line"},
-                  "size": {"w": {"px": 164}, "h": {"px": 0.5}},
-                  "margin": {"left": 8, "top": 116.75}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-rule-ends-flat",
-                  "element": {"type": "part", "name": "rule-ends-flat"},
-                  "size": {"w": {"px": 164}, "h": {"px": 0.8}},
-                  "margin": {"left": 8, "top": 116.6}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-rule-ends-tall",
-                  "element": {"type": "part", "name": "rule-ends-tall"},
-                  "size": {"w": {"px": 162.4}, "h": {"px": 2.4}},
-                  "margin": {"left": 8.8, "top": 115.8}
+                  "id": "gear-rule",
+                  "element": {"type": "part", "name": "rule"},
+                  "size": {"w": {"px": 164}, "h": {"px": 2.4}},
+                  "margin": {"left": 8, "top": 115.8}
                 },
                 {
                   "kind": "element",
@@ -9918,42 +9551,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 126}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "gear-right-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 126}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-right-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 116}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-right-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-right-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 121, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-right-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 121, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-right-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "gear-right-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "element",
                   "id": "about-gear-picture",
@@ -9984,24 +9582,10 @@
                 },
                 {
                   "kind": "element",
-                  "id": "about-gear-rule-line",
-                  "element": {"type": "part", "name": "rule-line"},
-                  "size": {"w": {"px": 95}, "h": {"px": 0.5}},
-                  "margin": {"left": 15.5, "top": 75.75}
-                },
-                {
-                  "kind": "element",
-                  "id": "about-gear-rule-ends-flat",
-                  "element": {"type": "part", "name": "rule-ends-flat"},
-                  "size": {"w": {"px": 95}, "h": {"px": 0.8}},
-                  "margin": {"left": 15.5, "top": 75.6}
-                },
-                {
-                  "kind": "element",
-                  "id": "about-gear-rule-ends-tall",
-                  "element": {"type": "part", "name": "rule-ends-tall"},
-                  "size": {"w": {"px": 93.4}, "h": {"px": 2.4}},
-                  "margin": {"left": 16.3, "top": 74.8}
+                  "id": "about-gear-rule",
+                  "element": {"type": "part", "name": "rule"},
+                  "size": {"w": {"px": 95}, "h": {"px": 2.4}},
+                  "margin": {"left": 15.5, "top": 74.8}
                 },
                 {
                   "kind": "element",
@@ -10012,7 +9596,8 @@
                     "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
                     "color": "$text",
                     "align": "start",
-                    "wrap": true
+                    "wrap": true,
+                    "lines": 3
                   },
                   "size": {"w": {"px": 98}, "h": {"px": 24}},
                   "margin": {"left": 14, "top": 82},
@@ -10135,42 +9720,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 180}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "status-left-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 180}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-left-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 170}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-left-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-left-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 175, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-left-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 175, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-left-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "status-left-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "element",
                   "id": "pendants-label",
@@ -10463,24 +10013,10 @@
                 },
                 {
                   "kind": "element",
-                  "id": "status-rule-line",
-                  "element": {"type": "part", "name": "rule-line"},
-                  "size": {"w": {"px": 164}, "h": {"px": 0.5}},
-                  "margin": {"left": 8, "top": 100.75}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-rule-ends-flat",
-                  "element": {"type": "part", "name": "rule-ends-flat"},
-                  "size": {"w": {"px": 164}, "h": {"px": 0.8}},
-                  "margin": {"left": 8, "top": 100.6}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-rule-ends-tall",
-                  "element": {"type": "part", "name": "rule-ends-tall"},
-                  "size": {"w": {"px": 162.4}, "h": {"px": 2.4}},
-                  "margin": {"left": 8.8, "top": 99.8}
+                  "id": "status-rule",
+                  "element": {"type": "part", "name": "rule"},
+                  "size": {"w": {"px": 164}, "h": {"px": 2.4}},
+                  "margin": {"left": 8, "top": 99.8}
                 },
                 {
                   "kind": "element",
@@ -10666,42 +10202,7 @@
               "alignItems": "start",
               "size": {"w": {"px": 126}, "h": {"px": 158}},
               "children": [
-                {
-                  "kind": "element",
-                  "id": "status-right-plate-wide",
-                  "element": {"type": "part", "name": "panel-plate-wide"},
-                  "size": {"w": {"px": 126}, "h": {"px": 148}}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-right-plate-tall",
-                  "element": {"type": "part", "name": "panel-plate-tall"},
-                  "size": {"w": {"px": 116}, "h": {"px": 158}}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-right-corner-top-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 135}},
-                  "margin": {"left": 0, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-right-corner-top-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 225}},
-                  "margin": {"left": 121, "top": 0}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-right-corner-bottom-right",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 315}},
-                  "margin": {"left": 121, "top": 153}
-                },
-                {
-                  "kind": "element",
-                  "id": "status-right-corner-bottom-left",
-                  "element": {"type": "part", "name": "panel-corner", "with": {"angle": 45}},
-                  "margin": {"left": 0, "top": 153}
-                },
+                {"kind": "element", "id": "status-right-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "element",
                   "id": "about-crystals-picture",
@@ -10739,24 +10240,10 @@
                 },
                 {
                   "kind": "element",
-                  "id": "about-crystals-rule-line",
-                  "element": {"type": "part", "name": "rule-line"},
-                  "size": {"w": {"px": 91}, "h": {"px": 0.5}},
-                  "margin": {"left": 17.5, "top": 57.75}
-                },
-                {
-                  "kind": "element",
-                  "id": "about-crystals-rule-ends-flat",
-                  "element": {"type": "part", "name": "rule-ends-flat"},
-                  "size": {"w": {"px": 91}, "h": {"px": 0.8}},
-                  "margin": {"left": 17.5, "top": 57.6}
-                },
-                {
-                  "kind": "element",
-                  "id": "about-crystals-rule-ends-tall",
-                  "element": {"type": "part", "name": "rule-ends-tall"},
-                  "size": {"w": {"px": 89.4}, "h": {"px": 2.4}},
-                  "margin": {"left": 18.3, "top": 56.8}
+                  "id": "about-crystals-rule",
+                  "element": {"type": "part", "name": "rule"},
+                  "size": {"w": {"px": 91}, "h": {"px": 2.4}},
+                  "margin": {"left": 17.5, "top": 56.8}
                 },
                 {
                   "kind": "element",

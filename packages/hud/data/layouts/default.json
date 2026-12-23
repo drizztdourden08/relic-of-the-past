@@ -4,13 +4,6 @@
   "builtIn": true,
   "$comment": "The game art, kept small: flat hearts and magic top left with no box, the counts in one row bottom left, the buttons top right.",
   "palette": {
-    "frame-items": "#21c629",
-    "frame-bottles": "#4a73d6",
-    "frame-gear": "#e7ad00",
-    "frame-status": "#6b6b73",
-    "frame-inner": "#ffffff",
-    "frame-status-inner": "#dcdcdc",
-    "frame-outline": "#000000",
     "panel": "rgba(0, 0, 0, 0.86)",
     "veil": "#000000",
     "focus": "#00d800",
@@ -284,21 +277,15 @@
       }
     },
     "panel-frame": {
-      "inputs": {"borderColor": {"kind": "color"}, "shadowColor": {"kind": "color", "default": "$frame-inner"}},
+      "inputs": {"art": {"kind": "setting"}},
       "node": {
         "kind": "element",
         "id": "panel-frame",
+        "$comment": "One of the game's own menu frames: green, blue, yellow, grey or red.",
         "element": {"type": "spacer"},
         "size": {"w": "fill", "h": "fill"},
-        "style": {
-          "background": "$panel",
-          "border": {"width": 2, "color": "@borderColor"},
-          "radius": 3,
-          "shadow": [
-            {"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "@shadowColor", "inset": true},
-            {"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "$frame-outline"}
-          ]
-        },
+        "margin": {"left": -1, "right": -1, "top": -1, "bottom": -1},
+        "style": {"background": "$panel", "frame": {"art": "@art"}},
         "place": {"column": 1, "row": 1}
       }
     },
@@ -312,36 +299,36 @@
       }
     },
     "info-panel": {
-      "inputs": {"borderColor": {"kind": "color"}},
+      "inputs": {"art": {"kind": "setting"}},
       "node": {
         "kind": "container",
         "id": "info-panel",
-        "$comment": "What is under the cursor: its name and what it does.",
+        "$comment": "What is under the cursor: its name and what it does. The box grows with the text, up to four lines.",
         "layout": "grid",
         "columns": ["fill"],
-        "rows": ["fill"],
+        "rows": ["auto"],
         "justifyItems": "center",
         "alignItems": "center",
-        "size": {"w": {"px": 121}, "h": {"px": 38}},
+        "size": {"w": {"px": 121}},
         "visible": {"from": "data", "expr": "has_focus"},
         "justifySelf": "end",
-        "alignSelf": "start",
-        "margin": {"right": 8.4, "top": 120},
+        "alignSelf": "center",
+        "margin": {"right": 8.4, "top": 66},
         "children": [
           {
             "kind": "element",
             "id": "info-frame",
-            "element": {"type": "part", "name": "panel-frame", "with": {"borderColor": "@borderColor"}}
+            "element": {"type": "part", "name": "panel-frame", "with": {"art": "@art"}}
           },
           {
             "kind": "container",
             "id": "info-words",
             "direction": "column",
-            "size": {"w": "fill", "h": "fill"},
+            "size": {"w": "fill"},
             "justify": "center",
             "align": "center",
             "gap": {"y": 1},
-            "padding": {"left": 6, "right": 6, "top": 2},
+            "padding": {"left": 6, "right": 6, "top": 7, "bottom": 5},
             "children": [
               {
                 "kind": "element",
@@ -373,9 +360,11 @@
                           "color": "$text",
                           "stroke": {"width": 0.6, "color": "$text-stroke"},
                           "align": "center",
-                          "letterCase": "upper"
+                          "letterCase": "upper",
+                          "wrap": true,
+                          "lines": 4
                         },
-                        "size": {"w": "fill", "h": {"px": 14}}
+                        "size": {"w": {"px": 109}}
                       }
                     }
                   ],
@@ -3262,16 +3251,17 @@
         {
           "kind": "element",
           "id": "link",
-          "$comment": "Link himself, four times his size, wearing what he wears. The first pose whose test holds is played.",
+          "$comment": "Link himself, four times his size, wearing what he wears. He walks on the spot, holds an item up while it is being put on a button, and swings his sword now and then on a piece of gear.",
           "element": {
             "type": "hero",
             "place": "here",
             "zoom": 4,
             "facing": "right",
             "poses": [
-              {"when": "assigning", "pose": "use"},
-              {"when": "focus_tier > 0", "pose": "swing"},
-              {"pose": "walk"}
+              {"when": "assigning", "pose": "use", "step": 90},
+              {"when": "focus_tier > 0", "pose": "swing", "time": 450, "step": 50},
+              {"when": "focus_tier > 0", "pose": "stand", "time": 900},
+              {"pose": "walk", "step": 70}
             ]
           },
           "size": {"w": {"px": 120}, "h": {"px": 120}},
@@ -3447,7 +3437,7 @@
                 {
                   "kind": "element",
                   "id": "items-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"borderColor": "$frame-items"}}
+                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "green"}}
                 },
                 {
                   "kind": "container",
@@ -3493,7 +3483,7 @@
                 {
                   "kind": "element",
                   "id": "bottles-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"borderColor": "$frame-bottles"}}
+                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "blue"}}
                 },
                 {
                   "kind": "container",
@@ -3524,7 +3514,7 @@
             {
               "kind": "element",
               "id": "items-info",
-              "element": {"type": "part", "name": "info-panel", "with": {"borderColor": "$frame-items"}}
+              "element": {"type": "part", "name": "info-panel", "with": {"art": "green"}}
             }
           ]
         }
@@ -3571,7 +3561,7 @@
                 {
                   "kind": "element",
                   "id": "gear-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"borderColor": "$frame-gear"}}
+                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "yellow"}}
                 },
                 {
                   "kind": "container",
@@ -3831,7 +3821,7 @@
             {
               "kind": "element",
               "id": "gear-info",
-              "element": {"type": "part", "name": "info-panel", "with": {"borderColor": "$frame-gear"}}
+              "element": {"type": "part", "name": "info-panel", "with": {"art": "yellow"}}
             }
           ]
         }
@@ -3878,11 +3868,7 @@
                 {
                   "kind": "element",
                   "id": "status-panel-frame",
-                  "element": {
-                    "type": "part",
-                    "name": "panel-frame",
-                    "with": {"borderColor": "$frame-status", "shadowColor": "$frame-status-inner"}
-                  }
+                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}
                 },
                 {
                   "kind": "container",
@@ -4280,11 +4266,7 @@
                 {
                   "kind": "element",
                   "id": "actions-panel-frame",
-                  "element": {
-                    "type": "part",
-                    "name": "panel-frame",
-                    "with": {"borderColor": "$frame-status", "shadowColor": "$frame-status-inner"}
-                  }
+                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}
                 },
                 {
                   "kind": "container",
