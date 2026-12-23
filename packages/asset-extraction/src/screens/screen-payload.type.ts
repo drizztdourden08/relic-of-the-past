@@ -43,6 +43,7 @@ interface ScreenPayload {
   readonly floorLabels?: Uint8Array;
   readonly copyScreen?: Uint8Array;
   readonly hudLifeRow?: Uint16Array;
+  readonly hudExtraTiles?: Uint8Array;
 }
 
 interface TableRegion {
@@ -88,13 +89,13 @@ interface CopyScreenSource {
 }
 
 /**
- * A 2bpp HUD tile the cartridge loads outside its three HUD sheets. `address` holds its 16 bytes, the
- * cartridge's pause words name it as BG3 tile `from`, and it lands in `to`, a BG3 tile the HUD sheets leave empty.
+ * The 2bpp HUD tiles a cartridge loads past its three HUD sheets: `count` tiles of 16 bytes at `address`,
+ * which its pause words name from BG3 tile `firstTile` on.
  */
-interface HudTileMove {
+interface HudExtraTilesSource {
   readonly address: number;
-  readonly from: number;
-  readonly to: number;
+  readonly count: number;
+  readonly firstTile: number;
 }
 
 interface ScreenAddressTable {
@@ -115,10 +116,10 @@ interface ScreenAddressTable {
   readonly floorLabels?: FloorLabelTiles;
   readonly copyScreen?: CopyScreenSource;
   readonly hudLifeRow?: TableRegion;
-  readonly hudTileMoves?: readonly HudTileMove[];
+  readonly hudExtraTiles?: HudExtraTilesSource;
 }
 
 export type {
-  CopyScreenSource, FloorLabelTiles, HudTileMove, PauseHeaderSource, PauseTable, ScreenAddressTable,
+  CopyScreenSource, FloorLabelTiles, HudExtraTilesSource, PauseHeaderSource, PauseTable, ScreenAddressTable,
   ScreenPayload, SelectFileTable, SheetKind, SheetOverride, SheetPatch, SheetPatchSource, TableRegion, TilemapRebase,
 };

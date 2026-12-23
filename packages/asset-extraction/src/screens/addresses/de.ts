@@ -21,8 +21,8 @@ const DE_SCREEN_ADDRESSES: ScreenAddressTable = {
   nameGrid: { address: 0x8e9838, count: 128 },
   ...FR_DE_PAUSE,
   hudLifeRow: { address: 0x8dfdcb, count: 6 },
-  // The equipment header ends on tile 0x200, the first of the 96 tiles the cartridge loads past its HUD sheets.
-  hudTileMoves: [{ address: 0x8efa00, from: 0x200, to: 0x08 }],
+  // Letters of the item names, of the ability, bottle, mushroom and bow texts and of the equipment header.
+  hudExtraTiles: { address: 0x8efa00, count: 96, firstTile: 0x200 },
   dungeonMapLabels: { address: 0x8af024, count: 744 },
   creditsDigits: { address: 0x8eebbb, count: 2 },
   endingCaptions: {

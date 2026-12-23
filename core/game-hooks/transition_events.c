@@ -24,6 +24,8 @@ void GameHook_ModuleFrameEnd(void) {
   // whose baked side columns are padding. No-op everywhere else.
   GbaAlttp_PinCameraBounds();
   JaGraphics_FrameEnd();
+  // A set's extra HUD tiles while the item menu is open (kLangGfx_Pause, language_screens_hud_extra.c).
+  LanguageScreens_HudExtraTilesFrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its

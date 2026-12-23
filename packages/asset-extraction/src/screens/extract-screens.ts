@@ -4,7 +4,7 @@ import { kFontTypes } from '../text/data/font-data';
 import { readByteRegion } from './read-byte-region';
 import { readWordRegion } from './read-word-region';
 import { extractEndText } from './end-text/extract-end-text';
-import { placeHudTiles } from './hud-tile-moves/place-hud-tiles';
+import { readHudExtraTiles } from './hud-extra-tiles/read-hud-extra-tiles';
 import { readSheet } from './read-sheet';
 import { readCopyScreen } from './read-copy-screen';
 import { readPauseHeaders } from './read-pause-headers';
@@ -16,7 +16,7 @@ import type { FloorLabelTiles, ScreenAddressTable, ScreenPayload, SelectFileTabl
 import { OWN_FONT_INDEX, SELECT_FILE_TABLES, TILEMAP_FONT_BYTES } from './screens.constants';
 
 const readSheets = (rom: RomData, table: ScreenAddressTable): ScreenPayload['sheets'] => [
-  ...table.sheets.spr.map((index) => placeHudTiles(rom, table, readSheet(rom, table, 'spr', index))),
+  ...table.sheets.spr.map((index) => readSheet(rom, table, 'spr', index)),
   ...table.sheets.bg.map((index) => readSheet(rom, table, 'bg', index)),
 ];
 
@@ -44,6 +44,7 @@ const extractScreens = (rom: RomData, table: ScreenAddressTable): ScreenPayload 
   floorLabels: floorLabelBytes(table.floorLabels),
   copyScreen: readCopyScreen(rom, table.copyScreen),
   hudLifeRow: table.hudLifeRow ? readWordRegion(rom, table.hudLifeRow) : undefined,
+  hudExtraTiles: readHudExtraTiles(rom, table.hudExtraTiles),
 });
 
 export { extractScreens };
