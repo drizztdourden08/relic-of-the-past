@@ -5,7 +5,7 @@ import { applyLiveWrites } from '@app/game/save-studio-live';
 import { NO_WRITES } from './live-apply.constants';
 import type { LiveApply, LiveApplyParams, LiveOutcome } from './live-apply.type';
 
-const useLiveApply = ({ target, draft, live }:LiveApplyParams): LiveApply => {
+const useLiveApply = ({ target, draft, live }: LiveApplyParams): LiveApply => {
   const [outcome, setOutcome] = useState<LiveOutcome | null>(null);
   const { offer, key, block, refresh } = live;
   const writes = useMemo(() => (draft === null || block === null ? NO_WRITES : pendingWrites(draft)), [draft, block]);

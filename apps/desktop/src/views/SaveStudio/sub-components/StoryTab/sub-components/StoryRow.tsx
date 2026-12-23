@@ -1,19 +1,17 @@
 /* @layer renderer-components @kind component */
 import { Button, Checkbox, Flex, TableCell, TableRow, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import type { ChangeRequest } from '@rotp/game-core';
 import { checksChange } from '../../../behavior/checks-change';
 import { refusalText } from '../../../behavior/refusal-text';
 import { toggleChange } from '../../../behavior/toggle-change';
+import { useApplyChange } from '../../../behavior/useApplyChange';
 import { FILL_KEY, UP_TO_KEY } from '../StoryTab.constants';
 import type { StoryRowProps } from '../StoryTab.type';
 
 const StoryRow = ({ row, upTo, block, readOnly, change }: StoryRowProps) => {
   const t = useT();
   const { check, name, done, refusal, needs, met, missing } = row;
-  const apply = (next: ChangeRequest | null): void => {
-    if (next !== null) change(next);
-  };
+  const apply = useApplyChange({ change });
   const labelArgs = { name };
 
   return (

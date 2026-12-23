@@ -21,7 +21,7 @@ const clearScreenTool = defineMcpTool({
     + 'console, then runs 60 frames so the deaths play out and the normal drops appear. The reply lists killed and '
     + 'survivors (slot, sprite type, world position, health, immune, boss) and the drops now on the ground. A boss and '
     + 'every part of it is never killed, so its fight ends the way the game ends it and its prize drops. Fight a survivor '
-    + 'with rotp_action and rotp_use_item, with rotp_invincible on if needed. It needs the cheats and their '
+    + 'with rotp_action and rotp_use_item, with rotp_invincible on when Link is in danger. It needs the cheats and their '
     + 'combat category turned on for the profile, and fails with that reason when they are off.',
   destructive: true,
   args: {},

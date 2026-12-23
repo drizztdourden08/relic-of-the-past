@@ -21,6 +21,7 @@
   "table.value": "Wartość",
   "table.owner": "Właściciel",
   "table.empty": "Żadne pole nie pasuje do filtra",
+  "table.empty-hint": "Zmień wyszukiwanie lub filtr powyżej.",
   "byte.title": "Wybrany bajt",
   "byte.none": "Wybierz bajt, aby zobaczyć, co zawiera",
   "byte.value": "Wartość",

@@ -9,7 +9,7 @@ interface SlotDialogsProps {
   onClose: () => void;
 }
 
-interface NewFileDialogProps {
+interface CreateFileDialogProps {
   file: number;
   onCreate: (name: string) => void;
   onClose: () => void;
@@ -20,6 +20,16 @@ interface DuplicateDialogProps {
   groups: readonly ProfileSlots[];
   onDuplicate: (target: SlotRef) => void;
   onClose: () => void;
+}
+
+interface DuplicateTarget {
+  group: ProfileSlots | null;
+  target: SlotRef | null;
+  chosen: SlotEntry | null;
+  profileOptions: { value: string; label: string }[];
+  slotOptions: { value: string; label: string }[];
+  pickProfile: (id: string) => void;
+  pickSlot: (value: string) => void;
 }
 
 interface ImportDialogProps {
@@ -38,4 +48,4 @@ interface ConfirmDialogsProps {
   onClose: () => void;
 }
 
-export type { ConfirmDialogsProps, DuplicateDialogProps, ImportDialogProps, NewFileDialogProps, SlotDialogsProps };
+export type { ConfirmDialogsProps, CreateFileDialogProps, DuplicateDialogProps, DuplicateTarget, ImportDialogProps, SlotDialogsProps };

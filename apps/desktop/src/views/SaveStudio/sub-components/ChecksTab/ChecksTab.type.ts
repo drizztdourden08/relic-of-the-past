@@ -37,4 +37,4 @@ interface CheckWriteCellProps {
   onGoTo: (fieldId: string) => void;
 }
 
-export type { CheckRowModel, CheckState, CheckStateCellProps, CheckWorld, CheckWrite, CheckWriteCellProps, ChecksBulkBarProps };
+export type { CheckRowModel, CheckState, CheckStateCellProps, CheckWorld, CheckWriteCellProps, ChecksBulkBarProps };

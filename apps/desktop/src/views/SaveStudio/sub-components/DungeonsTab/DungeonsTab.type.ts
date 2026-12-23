@@ -1,10 +1,19 @@
 /* @layer renderer-components @kind types */
-import type { ChangeRequest, SaveField } from '@rotp/game-core';
+import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import type { LabelArgs, SaveField } from '@rotp/game-core';
 import type { CheckRecord, DungeonRecord } from '@rotp/game-data';
+import type { DungeonPlanMode } from '@rotp/navigation';
+import type { FieldEditProps } from '../../behavior/studio-tab.type';
 
 type WorldFilter = 'all' | 'light' | 'dark';
 
 type DungeonPart = 'small-keys' | 'big-key' | 'map' | 'compass';
+
+interface FlagPart {
+  part: DungeonPart;
+  item: 'bigKey' | 'map' | 'compass';
+  labelKey: MessageKey;
+}
 
 interface DungeonRowModel {
   dungeon: DungeonRecord;
@@ -17,33 +26,37 @@ interface DungeonRowModel {
   checksTotal: number;
 }
 
-interface DungeonEditProps {
+interface RowsPlanParams {
+  rows: readonly DungeonRowModel[];
+  mode: DungeonPlanMode;
   block: Uint8Array;
-  readOnly: boolean;
-  change: (change: ChangeRequest) => void;
+  labelKey: string;
+  labelArgs?: LabelArgs;
 }
 
-interface DungeonToolbarProps extends DungeonEditProps {
+interface DungeonToolbarProps extends FieldEditProps {
   rows: readonly DungeonRowModel[];
   filter: WorldFilter;
   onFilter: (filter: WorldFilter) => void;
 }
 
-interface DungeonRowProps extends DungeonEditProps {
+interface DungeonRowProps extends FieldEditProps {
   row: DungeonRowModel;
 }
 
-interface DungeonFlagCellProps extends DungeonEditProps {
+interface DungeonFieldProps extends FieldEditProps {
   fieldId: string | null;
+}
+
+interface DungeonFlagCellProps extends DungeonFieldProps {
   label: string;
 }
 
-interface DungeonKeysCellProps extends DungeonEditProps {
-  fieldId: string | null;
+interface DungeonKeysCellProps extends DungeonFieldProps {
   total: number;
 }
 
 export type {
-  DungeonEditProps, DungeonFlagCellProps, DungeonKeysCellProps, DungeonPart, DungeonRowModel, DungeonRowProps, DungeonToolbarProps,
-  WorldFilter,
+  DungeonFieldProps, DungeonFlagCellProps, DungeonKeysCellProps, DungeonPart, DungeonRowModel, DungeonRowProps, DungeonToolbarProps, FlagPart,
+  RowsPlanParams, WorldFilter,
 };

@@ -21,6 +21,7 @@
   "table.value": "Valeur",
   "table.owner": "Propriétaire",
   "table.empty": "Aucun champ ne correspond au filtre",
+  "table.empty-hint": "Modifiez la recherche ou le filtre ci-dessus.",
   "byte.title": "Octet sélectionné",
   "byte.none": "Choisissez un octet pour voir ce qu'il contient",
   "byte.value": "Valeur",

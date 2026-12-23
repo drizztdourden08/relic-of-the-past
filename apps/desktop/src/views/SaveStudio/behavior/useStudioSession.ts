@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useMemo } from 'react';
-import { STUDIO_SETTLE, STUDIO_WARN } from '../SaveStudio.wiring';
+import { STUDIO_SETTLE, STUDIO_WARN } from './studio-wiring.constants';
 import { draftSource } from './draft-source';
 import { liveDraftSource } from './live-draft-source';
 import { useLiveApply } from './useLiveApply';

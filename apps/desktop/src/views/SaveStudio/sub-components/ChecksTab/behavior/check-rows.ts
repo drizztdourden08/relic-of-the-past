@@ -4,9 +4,8 @@ import type { CheckId, CheckRecord } from '@rotp/game-data';
 import { isCountedCheck } from '@rotp/navigation';
 import type { WriteRefusal } from '@rotp/navigation';
 import { checkName, placeName } from '@app/game/record-text';
+import { NO_PLACE } from '../ChecksTab.constants';
 import type { CheckRowModel } from '../ChecksTab.type';
-
-const NO_PLACE = '';
 
 const rowOf = (check: CheckRecord, completed: ReadonlySet<CheckId>, refusals: ReadonlyMap<CheckId, WriteRefusal>): CheckRowModel => {
   const region = check.regionId === undefined ? null : getRegion(check.regionId);

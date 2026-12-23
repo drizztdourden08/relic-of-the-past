@@ -1,26 +1,19 @@
 /* @layer renderer-components @kind component */
-import { useMemo } from 'react';
 import { Box, Stack } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { fieldById, readField } from '@rotp/game-core';
-import type { SaveWarning } from '@rotp/game-core';
 import { StudioSection } from '@app/studio';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
+import { useOwnWarnings } from '../../behavior/useOwnWarnings';
 import { RangeCallouts } from '../RangeCallouts';
-import { DEATH_FIELDS } from './behavior/death-fields';
 import { ownsWorldField } from './behavior/owns-world-field';
 import { FollowerNotice } from './sub-components/FollowerNotice';
 import { WorldChoice } from './sub-components/WorldChoice';
 import { WorldCount } from './sub-components/WorldCount';
 import {
-  DARK_WORLD_ID, FINAL_DEATHS_ID, FOLLOWER_ID, MAP_ICONS_ID, NOT_FINISHED, SAVES_AND_DEATHS_ID, START_POINT_ID,
+  DARK_WORLD_ID, DEATH_FIELDS, FINAL_DEATHS_ID, FOLLOWER_ID, MAP_ICONS_ID, NOT_FINISHED, SAVES_AND_DEATHS_ID, START_POINT_ID,
 } from './WorldTab.constants';
 import './WorldTab.css';
-
-const isOwn = ({ fieldId }: SaveWarning): boolean => {
-  const field = fieldId === null ? null : fieldById(fieldId);
-  return field !== null && ownsWorldField(field);
-};
 
 const isNotFinished = (block: Uint8Array): boolean => {
   const field = fieldById(FINAL_DEATHS_ID);
@@ -29,7 +22,7 @@ const isNotFinished = (block: Uint8Array): boolean => {
 
 const WorldTab = ({ block, readOnly, warnings, change, onGoTo, tabOf }: StudioTabProps) => {
   const t = useT();
-  const own = useMemo(() => warnings.filter(isOwn), [warnings]);
+  const own = useOwnWarnings(warnings, ownsWorldField);
   const edit = { block, readOnly, change };
 
   return (

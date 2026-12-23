@@ -1,12 +1,11 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useState } from 'react';
 import { listSramBackups } from '@app/storage/sram-backups';
-import type { SramBackup } from '@app/storage/sram-backups';
-
-const NO_BACKUPS: readonly SramBackup[] = [];
+import type { SramCopy } from '@app/storage/sram-backups';
+import { NO_BACKUPS } from '../SaveStudio.constants';
 
 const useSlotBackups = (profileId: string | null, version: number) => {
-  const [backups, setBackups] = useState<readonly SramBackup[]>(NO_BACKUPS);
+  const [backups, setBackups] = useState<readonly SramCopy[]>(NO_BACKUPS);
 
   useEffect(() => {
     if (profileId === null) {

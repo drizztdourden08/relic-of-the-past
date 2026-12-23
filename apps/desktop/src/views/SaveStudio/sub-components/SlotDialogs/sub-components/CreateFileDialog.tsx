@@ -4,9 +4,9 @@ import { Field, TextInput } from '@drizztdourden08/tessera/primitives';
 import { Dialog } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
 import { NAME_LENGTH, encodePlayerName } from '@rotp/game-core';
-import type { NewFileDialogProps } from '../SlotDialogs.type';
+import type { CreateFileDialogProps } from '../SlotDialogs.type';
 
-const NewFileDialog = ({ file, onCreate, onClose }: NewFileDialogProps) => {
+const CreateFileDialog = ({ file, onCreate, onClose }: CreateFileDialogProps) => {
   const t = useT();
   const [name, setName] = useState('');
   const valid = encodePlayerName(name) !== null;
@@ -43,4 +43,4 @@ const NewFileDialog = ({ file, onCreate, onClose }: NewFileDialogProps) => {
   );
 };
 
-export { NewFileDialog };
+export { CreateFileDialog };

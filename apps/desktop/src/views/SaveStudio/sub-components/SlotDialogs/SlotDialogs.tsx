@@ -1,16 +1,16 @@
 /* @layer renderer-components @kind component */
 import { findSlot } from '../../behavior/find-slot';
 import { ConfirmDialogs } from './sub-components/ConfirmDialogs';
+import { CreateFileDialog } from './sub-components/CreateFileDialog';
 import { DuplicateDialog } from './sub-components/DuplicateDialog';
 import { ImportDialog } from './sub-components/ImportDialog';
-import { NewFileDialog } from './sub-components/NewFileDialog';
 import type { SlotDialogsProps } from './SlotDialogs.type';
 
 const SlotDialogs = ({ dialog, groups, actions, onClose }: SlotDialogsProps) => {
   if (dialog.type === 'create') {
     const { target } = dialog;
     return (
-      <NewFileDialog
+      <CreateFileDialog
         file={target.slot + 1}
         onCreate={(name) => { onClose(); void actions.createFile(target, name); }}
         onClose={onClose}
@@ -50,7 +50,7 @@ const SlotDialogs = ({ dialog, groups, actions, onClose }: SlotDialogsProps) => 
       onErase={(target) => { onClose(); void actions.eraseFile(target); }}
       onRestore={() => {
         onClose();
-        if (dialog.type === 'restore') void actions.restoreBackup(dialog.profileId, dialog.backup);
+        if (dialog.type === 'restore') void actions.restoreCopy(dialog.profileId, dialog.backup);
       }}
       onClose={onClose}
     />

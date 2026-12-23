@@ -1,15 +1,7 @@
 /* @layer renderer-components @kind logic */
-import type { LabelArgs, ChangeRequest } from '@rotp/game-core';
-import type { CheckRecord } from '@rotp/game-data';
+import type { ChangeRequest } from '@rotp/game-core';
 import { checksPlan } from '@rotp/navigation';
-
-interface ChecksChangeParams {
-  checks: readonly CheckRecord[];
-  done: boolean;
-  block: Uint8Array;
-  labelKey: string;
-  labelArgs?: LabelArgs;
-}
+import type { ChecksChangeParams } from './studio-tab.type';
 
 const checksChange = ({ checks, done, block, labelKey, labelArgs }: ChecksChangeParams): ChangeRequest | null => {
   const { writes } = checksPlan(checks, done, block);

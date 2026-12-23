@@ -1,43 +1,39 @@
 /* @layer renderer-components @kind component */
-import { Button, Checkbox, Flex, TableCell, TableRow, Text } from '@drizztdourden08/tessera/primitives';
+import { Button, Checkbox, Flex, TableCell, TableRow } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { readField } from '@rotp/game-core';
-import type { ChangeRequest } from '@rotp/game-core';
 import { fieldName } from '../../../behavior/field-name';
 import { setField } from '../../../behavior/set-field';
+import { useApplyChange } from '../../../behavior/useApplyChange';
 import { bossChange } from '../behavior/boss-change';
 import { dungeonFieldId } from '../behavior/dungeon-field-id';
 import { namedDungeonPlan } from '../behavior/named-dungeon-plan';
+import { FLAG_PARTS } from '../DungeonsTab.constants';
 import type { DungeonRowProps } from '../DungeonsTab.type';
 import { DungeonFlagCell } from './DungeonFlagCell';
 import { DungeonKeysCell } from './DungeonKeysCell';
+import { NoneText } from './NoneText';
 
 const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
   const t = useT();
+  const apply = useApplyChange({ change });
   const { dungeon, name, boss, bossDone, prize, checksDone, checksTotal } = row;
+  const { items } = dungeon;
   const edit = { block, readOnly, change };
-  const { smallKey, smallKeyCount, bigKey, map, compass } = dungeon.items;
-  const apply = (next: ChangeRequest | null): void => {
-    if (next !== null) change(next);
-  };
 
   return (
     <TableRow>
       <TableCell header>{name}</TableCell>
       <TableCell>
-        <DungeonKeysCell {...edit} fieldId={smallKey === null ? null : dungeonFieldId(dungeon, 'small-keys')} total={smallKeyCount} />
+        <DungeonKeysCell {...edit} fieldId={items.smallKey === null ? null : dungeonFieldId(dungeon, 'small-keys')} total={items.smallKeyCount} />
       </TableCell>
+      {FLAG_PARTS.map(({ part, item, labelKey }) => (
+        <TableCell key={part} align="center">
+          <DungeonFlagCell {...edit} fieldId={items[item] === null ? null : dungeonFieldId(dungeon, part)} label={t(labelKey)} />
+        </TableCell>
+      ))}
       <TableCell align="center">
-        <DungeonFlagCell {...edit} fieldId={bigKey === null ? null : dungeonFieldId(dungeon, 'big-key')} label={t('save-studio-dungeons:column.big-key')} />
-      </TableCell>
-      <TableCell align="center">
-        <DungeonFlagCell {...edit} fieldId={map === null ? null : dungeonFieldId(dungeon, 'map')} label={t('save-studio-dungeons:column.map')} />
-      </TableCell>
-      <TableCell align="center">
-        <DungeonFlagCell {...edit} fieldId={compass === null ? null : dungeonFieldId(dungeon, 'compass')} label={t('save-studio-dungeons:column.compass')} />
-      </TableCell>
-      <TableCell align="center">
-        {boss === null ? <Text variant="caption" tone="muted">{t('save-studio-dungeons:cell.none')}</Text> : (
+        {boss === null ? <NoneText /> : (
           <Checkbox
             checked={bossDone}
             disabled={readOnly}
@@ -47,7 +43,7 @@ const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
         )}
       </TableCell>
       <TableCell>
-        {prize === null ? <Text variant="caption" tone="muted">{t('save-studio-dungeons:cell.none')}</Text> : (
+        {prize === null ? <NoneText /> : (
           <Checkbox
             checked={readField(block, prize) !== 0}
             disabled={readOnly}

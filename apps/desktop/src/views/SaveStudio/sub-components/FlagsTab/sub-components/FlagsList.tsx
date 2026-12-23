@@ -34,7 +34,7 @@ const FlagsList = ({ rows, block, base, current, onPick }: FlagsListProps) => {
         <Box className="save-studio__flags-cell">{t('save-studio-flags:list.value')}</Box>
       </Box>
       <Box className="save-studio__flags-rows">
-        {rows.length === 0 && <EmptyState title={t('save-studio-flags:list.empty')} />}
+        {rows.length === 0 && <EmptyState title={t('save-studio-flags:list.empty')} message={t('save-studio-flags:list.empty-hint')} />}
         {rows.length > 0 && (
           <VirtualList
             ref={list}

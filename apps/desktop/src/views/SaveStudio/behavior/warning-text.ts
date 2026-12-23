@@ -1,12 +1,10 @@
 /* @layer renderer-components @kind logic */
 import { OUT_OF_RANGE, fieldById } from '@rotp/game-core';
 import type { SaveWarning } from '@rotp/game-core';
-import { WARNING_KEYS } from '../SaveStudio.constants';
+import { KEY_MARK, WARNING_KEYS } from '../SaveStudio.constants';
 import { dynamicText } from './dynamic-text';
 import { fieldName } from './field-name';
 import { hexOffset } from './hex-offset';
-
-const KEY_MARK = ':';
 
 const warningText = ({ fieldId, offset, code, args }: SaveWarning): string => {
   const field = fieldId === null ? null : fieldById(fieldId);

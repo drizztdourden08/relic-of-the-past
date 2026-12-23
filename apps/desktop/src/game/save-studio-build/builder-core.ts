@@ -1,22 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import { createGameCore } from '@drizztdourden08/brock-port-kit/renderer';
 import type { CoreLog } from '@drizztdourden08/brock-port-kit/renderer';
-import { FEATURES_BY_ID } from '@rotp/features';
 import type { EmscriptenModule } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import { coreConfigIni } from '../core-config-ini';
 import { isGameModule } from '../lifecycle/is-game-module';
 import { rotpPort } from '../port';
 import { loadGlueScript, precompiledCore } from '../wasm-warmup';
-import { DEVELOPER_GATE_WORD } from './build.constants';
+import { DEVELOPER_BIT, DEVELOPER_GATE_WORD } from './build.constants';
+import type { BuilderCore } from './build.type';
 import { withQuietHooks } from './quiet-hooks';
-
-const DEVELOPER_BIT = FEATURES_BY_ID.developerToolsEnabled?.bit ?? 0;
-
-interface BuilderCore {
-  module: EmscriptenModule;
-  stop: () => void;
-}
 
 const errorsOnly: CoreLog = (text, level) => {
   if (level === 'error') log.core(text, 'error');
@@ -44,4 +37,3 @@ const bootBuilderCore = async (assets: Uint8Array, sram: Uint8Array): Promise<Bu
 };
 
 export { bootBuilderCore };
-export type { BuilderCore };

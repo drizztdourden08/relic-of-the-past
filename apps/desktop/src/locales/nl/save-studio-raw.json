@@ -21,6 +21,7 @@
   "table.value": "Waarde",
   "table.owner": "Eigenaar",
   "table.empty": "Geen veld komt overeen met het filter",
+  "table.empty-hint": "Wijzig de zoekopdracht of het filter hierboven.",
   "byte.title": "Geselecteerde byte",
   "byte.none": "Kies een byte om te zien wat erin staat",
   "byte.value": "Waarde",

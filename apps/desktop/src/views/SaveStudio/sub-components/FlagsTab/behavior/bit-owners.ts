@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { all } from '@rotp/game-data';
 import type { CheckRecord } from '@rotp/game-data';
+import { NO_OWNERS } from '../FlagsTab.constants';
 import type { BitOwners, FlagRow, FlagSource } from '../FlagsTab.type';
 import { spotOfCheck } from './spot-of-check';
 
@@ -22,8 +23,6 @@ const build = (): BitOwners => {
   });
   return owners;
 };
-
-const NO_OWNERS: ReadonlyMap<number, CheckRecord> = new Map();
 
 const bitOwners = ({ source, index }: Pick<FlagRow, 'source' | 'index'>): ReadonlyMap<number, CheckRecord> => {
   state.owners ??= build();

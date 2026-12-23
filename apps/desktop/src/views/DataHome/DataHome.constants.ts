@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import type { DataSectionGroup } from '@app/compounds/DataSections';
+import type { DataSectionGroup, DataSectionItem } from '@app/compounds/DataSections';
 
 const DATA_BUCKET = 'data';
 
@@ -16,15 +16,17 @@ const library = (t: I18n['t']): DataSectionGroup => ({
 
 const EXPERIMENTAL_STUDIOS: readonly string[] = ['saves'];
 
+const studioItems = (t: I18n['t']): readonly DataSectionItem[] => [
+  { id: 'characters', title: t('views-data-home:studios.characters.title'), icon: 'user', description: t('views-data-home:studios.characters.description') },
+  { id: 'languages', title: t('views-data-home:studios.languages.title'), icon: 'globe', description: t('views-data-home:studios.languages.description') },
+  { id: 'msu', title: t('views-data-home:studios.msu.title'), icon: 'headphones', description: t('views-data-home:studios.msu.description') },
+  { id: 'saves', title: t('views-data-home:studios.saves.title'), icon: 'save', description: t('views-data-home:studios.saves.description') },
+];
+
 const studios = (t: I18n['t'], experimental: boolean): DataSectionGroup => ({
   id: 'studios',
   label: t('views-data-home:studios.label'),
-  items: [
-    { id: 'characters', title: t('views-data-home:studios.characters.title'), icon: 'user', description: t('views-data-home:studios.characters.description') },
-    { id: 'languages', title: t('views-data-home:studios.languages.title'), icon: 'globe', description: t('views-data-home:studios.languages.description') },
-    { id: 'msu', title: t('views-data-home:studios.msu.title'), icon: 'headphones', description: t('views-data-home:studios.msu.description') },
-    { id: 'saves', title: t('views-data-home:studios.saves.title'), icon: 'save', description: t('views-data-home:studios.saves.description') },
-  ].filter(({ id }) => experimental || !EXPERIMENTAL_STUDIOS.includes(id)),
+  items: studioItems(t).filter(({ id }) => experimental || !EXPERIMENTAL_STUDIOS.includes(id)),
 });
 
 const folder = (t: I18n['t']): DataSectionGroup => ({

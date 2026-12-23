@@ -7,7 +7,7 @@ const sameBytes = (a: Uint8Array, b: Uint8Array): boolean => a.length === b.leng
 
 const sessionFor = (current: DraftSession | null, source: DraftSource | null, settle: SettleLinks): DraftSession | null => {
   if (source === null) return null;
-  if (current === null || current.key !== source.key) return { key: source.key, draft: createDraft(source.block) };
+  if (current?.key !== source.key) return { key: source.key, draft: createDraft(source.block) };
   if (sameBytes(current.draft.base, source.block)) return current;
   return { key: source.key, draft: rebaseDraft(current.draft, source.block, settle) };
 };

@@ -32,7 +32,7 @@ const RawTable = ({ entries, block, base, marked, current, onPick }: RawTablePro
     <Box className="save-studio__raw-table">
       <RawTableHead />
       <Box className="save-studio__raw-rows">
-        {entries.length === 0 && <EmptyState title={t('save-studio-raw:table.empty')} />}
+        {entries.length === 0 && <EmptyState title={t('save-studio-raw:table.empty')} message={t('save-studio-raw:table.empty-hint')} />}
         {entries.length > 0 && (
           <VirtualList
             ref={list}

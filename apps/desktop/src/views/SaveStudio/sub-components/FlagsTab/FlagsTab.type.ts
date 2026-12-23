@@ -33,6 +33,14 @@ interface FlagBlocks {
   base: Uint8Array;
 }
 
+interface FlagChangeParams {
+  block: Uint8Array;
+  field: SaveField;
+  value: number;
+  labelKey: string;
+  bit?: string;
+}
+
 interface FlagSpot {
   source: FlagSource;
   index: number;
@@ -70,6 +78,6 @@ interface FlagsDetailProps extends FlagBlocks {
 }
 
 export type {
-  BitOwners, FlagBlocks, FlagFilter, FlagMode, FlagRow, FlagSource, FlagSpot, FlagsDetailProps, FlagsListProps, FlagsListRowProps, FlagsTabParams,
-  FlagsToolbarProps, LineWords,
+  BitOwners, FlagBlocks, FlagChangeParams, FlagFilter, FlagMode, FlagRow, FlagSource, FlagSpot, FlagsDetailProps, FlagsListProps, FlagsListRowProps,
+  FlagsTabParams, FlagsToolbarProps, LineWords,
 };

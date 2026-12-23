@@ -4,7 +4,7 @@ import type { SramSlot } from '@rotp/game-core';
 type SramBackupReason =
   | 'before-create' | 'before-rename' | 'before-duplicate' | 'before-erase' | 'before-import' | 'before-restore' | 'before-save';
 
-interface SramBackup {
+interface SramCopy {
   id: string;
   savedAt: number;
   reason: SramBackupReason;
@@ -22,7 +22,7 @@ interface SramCommit {
 type SramCommitFailure = 'refused' | 'locked' | 'mismatch' | 'not-restored';
 
 type SramCommitResult =
-  | { ok: true; bytes: Uint8Array; backup: SramBackup }
+  | { ok: true; bytes: Uint8Array; backup: SramCopy }
   | { ok: false; failure: SramCommitFailure };
 
-export type { SramBackup, SramBackupReason, SramCommit, SramCommitFailure, SramCommitResult };
+export type { SramBackupReason, SramCommit, SramCommitFailure, SramCommitResult, SramCopy };

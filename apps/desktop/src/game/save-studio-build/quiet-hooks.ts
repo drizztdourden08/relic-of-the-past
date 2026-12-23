@@ -1,18 +1,19 @@
 /* @layer bridge-wasm @kind logic */
-const HOOK_PREFIX = '__on';
+import { HOOK_PREFIX } from './build.constants';
 
 const silent = (): void => undefined;
 
+const hookOf = (key: string): unknown => Reflect.get(window, key);
+
 const withQuietHooks = <T>(run: () => T): T => {
-  const page = window as unknown as Record<string, unknown>;
-  const saved = Object.keys(page)
-    .filter((key) => key.startsWith(HOOK_PREFIX) && typeof page[key] === 'function')
-    .map((key) => [key, page[key]] as const);
-  saved.forEach(([key]) => { page[key] = silent; });
+  const saved = Object.keys(window)
+    .filter((key) => key.startsWith(HOOK_PREFIX) && typeof hookOf(key) === 'function')
+    .map((key) => ({ key, hook: hookOf(key) }));
+  saved.forEach(({ key }) => { Reflect.set(window, key, silent); });
   try {
     return run();
   } finally {
-    saved.forEach(([key, hook]) => { page[key] = hook; });
+    saved.forEach(({ key, hook }) => { Reflect.set(window, key, hook); });
   }
 };
 

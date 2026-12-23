@@ -17,7 +17,13 @@ const FlagsDetail = ({ row, block, base, readOnly, onToggle, onFill, onReset }: 
   const owned = useCallback((mask: number) => row !== null && bitOwners(row).has(mask), [row]);
   const flip = useCallback((mask: number) => { if (row !== null) onToggle(row, mask); }, [row, onToggle]);
 
-  if (row === null) return <Box className="save-studio__flags-detail"><EmptyState title={t('save-studio-flags:detail.none')} /></Box>;
+  if (row === null) {
+    return (
+      <Box className="save-studio__flags-detail">
+        <EmptyState title={t('save-studio-flags:detail.none')} message={t('save-studio-flags:detail.none-hint')} />
+      </Box>
+    );
+  }
   const { field, bits, source, id, name, place } = row;
   const value = readField(block, field);
 

@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { ChangeRequest } from '@rotp/game-core';
-import type { CheckRecord } from '@rotp/game-data';
+import type { CheckId, CheckRecord, ItemId } from '@rotp/game-data';
 import type { WriteRefusal } from '@rotp/navigation';
+import type { CheckRefusals, FieldEditProps } from '../../behavior/studio-tab.type';
 
 type StoryGroup = 'all' | 'story' | 'dungeon' | 'area' | 'held' | 'fairy' | 'other';
 
@@ -16,13 +16,13 @@ interface StoryRowModel {
   missing: readonly CheckRecord[];
 }
 
-interface StoryEditProps {
-  block: Uint8Array;
-  readOnly: boolean;
-  change: (change: ChangeRequest) => void;
+interface StoryState {
+  completed: ReadonlySet<CheckId>;
+  inventory: ReadonlySet<ItemId>;
+  refusals: CheckRefusals;
 }
 
-interface StoryRowProps extends StoryEditProps {
+interface StoryRowProps extends FieldEditProps {
   row: StoryRowModel;
   upTo: readonly CheckRecord[] | null;
 }
@@ -34,4 +34,4 @@ interface StoryToolbarProps {
   onGroup: (group: StoryGroup) => void;
 }
 
-export type { StoryEditProps, StoryGroup, StoryRowModel, StoryRowProps, StoryToolbarProps };
+export type { StoryGroup, StoryRowModel, StoryRowProps, StoryState, StoryToolbarProps };

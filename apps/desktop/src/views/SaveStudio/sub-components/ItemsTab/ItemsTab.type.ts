@@ -46,5 +46,5 @@ interface CounterRowProps extends FieldEditProps {
 }
 
 export type {
-  CounterRowProps, DraftInventoryProps, FieldTarget, MenuPoint, MenuTier, OpenMenu, TierMenuProps,
+  CounterRowProps, DraftInventoryProps, FieldTarget, MenuTier, OpenMenu, TierMenuProps,
 };

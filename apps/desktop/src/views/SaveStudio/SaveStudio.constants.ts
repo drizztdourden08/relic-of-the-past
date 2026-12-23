@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message, MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { StatusTone } from '@drizztdourden08/tessera/primitives';
 import type { SaveWarning, SlotStatus, SramSlot } from '@rotp/game-core';
-import type { SramBackupReason } from '@app/storage/sram-backups';
+import type { SramBackupReason, SramCopy } from '@app/storage/sram-backups';
 import type { SlotDialog } from './SaveStudio.type';
 
 const LIST_STORAGE_KEY = 'save-studio.list';
@@ -11,6 +11,18 @@ const LIST_STORAGE_KEY = 'save-studio.list';
 const SIDE_PANEL = { storageKey: 'save-studio.side', width: 320, minWidth: 256, maxWidth: 480 };
 
 const NO_WARNINGS: readonly SaveWarning[] = [];
+
+const NO_BACKUPS: readonly SramCopy[] = [];
+
+const ROOM_WORD_BYTES = 2;
+
+const KEY_MARK = ':';
+
+const REFUSAL_KEY_PREFIX = 'save-studio-checks:refusal.';
+
+const CHECK_DONE_KEY: MessageKey = 'save-studio-checks:change.done';
+
+const CHECK_NOT_DONE_KEY: MessageKey = 'save-studio-checks:change.not-done';
 
 const DUNGEON_NUMBER_KEY: MessageKey = 'save-fields:dungeon.number';
 
@@ -64,7 +76,7 @@ const BACKUP_REASONS: Record<SramBackupReason, Message> = {
 };
 
 export {
-  BACKUP_REASONS, CAPACITY_FIELD_ID, DUNGEON_NUMBER_KEY, EXPORT_EXTENSION, EXPORT_SLOT, HEART_UNITS, HEX_RADIX, LINKED_KEY,
-  LIST_STORAGE_KEY, NO_DIALOG, NO_WARNINGS, OFFSET_DIGITS, OFF_KEY, ON_KEY, PALACE_STEP, RUPEES_FIELD_ID, SIDE_PANEL, SLOT_STATUS,
-  SRAM_FILE_EXTENSIONS, WARNING_KEYS,
+  BACKUP_REASONS, CAPACITY_FIELD_ID, CHECK_DONE_KEY, CHECK_NOT_DONE_KEY, DUNGEON_NUMBER_KEY, EXPORT_EXTENSION, EXPORT_SLOT,
+  HEART_UNITS, HEX_RADIX, KEY_MARK, LINKED_KEY, LIST_STORAGE_KEY, NO_BACKUPS, NO_DIALOG, NO_WARNINGS, OFFSET_DIGITS, OFF_KEY, ON_KEY,
+  PALACE_STEP, REFUSAL_KEY_PREFIX, ROOM_WORD_BYTES, RUPEES_FIELD_ID, SIDE_PANEL, SLOT_STATUS, SRAM_FILE_EXTENSIONS, WARNING_KEYS,
 };

@@ -2,8 +2,8 @@
 import { useCallback } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import type { ByteWrite, SramSlot } from '@rotp/game-core';
-import { commitSram, restoreSramBackup } from '@app/storage/sram-backups';
-import type { SramBackup, SramBackupReason } from '@app/storage/sram-backups';
+import { commitSram, restoreSramCopy } from '@app/storage/sram-backups';
+import type { SramBackupReason, SramCopy } from '@app/storage/sram-backups';
 import type { ImportSource, SlotActions, SlotRef, SramChange, SramTaskParams } from '../SaveStudio.type';
 import { readSramImage } from './read-sram-image';
 import { slotChanges } from './slot-changes';
@@ -55,13 +55,13 @@ const useSlotActions = (params: SramTaskParams): SlotActions => {
     target, 'before-save', slotChanges.patch(target.slot, writes), t('save-studio:notice.saved', { file: fileNumber(target.slot) }),
   ), [commit, t]);
 
-  const restoreBackup = useCallback((profileId: string, backup: SramBackup) => run(
-    profileId, (isLocked) => restoreSramBackup(profileId, backup.id, isLocked), t('save-studio:notice.restored'),
+  const restoreCopy = useCallback((profileId: string, backup: SramCopy) => run(
+    profileId, (isLocked) => restoreSramCopy(profileId, backup.id, isLocked), t('save-studio:notice.restored'),
   ), [run, t]);
 
   const clearNotice = useCallback(() => setNotice(null), [setNotice]);
 
-  return { busy, notice, clearNotice, createFile, renameFile, duplicateFile, eraseFile, importFile, exportFile, saveFile, restoreBackup };
+  return { busy, notice, clearNotice, createFile, renameFile, duplicateFile, eraseFile, importFile, exportFile, saveFile, restoreCopy };
 };
 
 export { useSlotActions };

@@ -1,11 +1,9 @@
 /* @layer renderer-components @kind component */
-import { useMemo } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import { fieldById } from '@rotp/game-core';
-import type { SaveWarning } from '@rotp/game-core';
 import { StudioSection } from '@app/studio';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
+import { useOwnWarnings } from '../../behavior/useOwnWarnings';
 import { RangeCallouts } from '../RangeCallouts';
 import { ownsItemField } from './behavior/owns-item-field';
 import { BottleFields } from './sub-components/BottleFields';
@@ -14,14 +12,9 @@ import { CounterFields } from './sub-components/CounterFields';
 import { DraftInventory } from './sub-components/DraftInventory';
 import './ItemsTab.css';
 
-const isOwn = ({ fieldId }: SaveWarning): boolean => {
-  const field = fieldId === null ? null : fieldById(fieldId);
-  return field !== null && ownsItemField(field);
-};
-
 const ItemsTab = ({ block, readOnly, warnings, change, spritesBase, focus }: StudioTabProps) => {
   const t = useT();
-  const own = useMemo(() => warnings.filter(isOwn), [warnings]);
+  const own = useOwnWarnings(warnings, ownsItemField);
   const edit = { block, readOnly, change };
 
   return (

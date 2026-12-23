@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ByteWrite, SaveDraft, SlotStatus, SramSlot } from '@rotp/game-core';
 import type { Profile } from '@app/profiles/types';
-import type { SramBackup, SramCommitResult } from '@app/storage/sram-backups';
+import type { SramCommitResult, SramCopy } from '@app/storage/sram-backups';
 
 interface SaveStudioProps {
   profiles: readonly Profile[];
@@ -105,7 +105,7 @@ interface SlotActions {
   importFile: (target: SlotRef, source: ImportSource, from: SramSlot) => Promise<boolean>;
   exportFile: (source: SlotRef, name: string | null) => Promise<void>;
   saveFile: (target: SlotRef, writes: readonly ByteWrite[]) => Promise<boolean>;
-  restoreBackup: (profileId: string, backup: SramBackup) => Promise<boolean>;
+  restoreCopy: (profileId: string, backup: SramCopy) => Promise<boolean>;
 }
 
 type SramChange = (current: Uint8Array) => Uint8Array | null;
@@ -119,7 +119,7 @@ type SlotDialog =
   | { type: 'erase'; target: SlotRef }
   | { type: 'import'; target: SlotRef; source: ImportSource }
   | { type: 'invalid'; detail: string }
-  | { type: 'restore'; profileId: string; backup: SramBackup };
+  | { type: 'restore'; profileId: string; backup: SramCopy };
 
 export type {
   ExportResult, FoundSlot, ImportSource, ProfileSlots, RunningLockParams, SaveCommitParams, SaveStudioProps, SlotActions,

@@ -1,7 +1,9 @@
 /* @layer renderer-components @kind types */
 import type { ComponentType } from 'react';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { ChangeRequest, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
+import type { ChangeRequest, LabelArgs, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
+import type { CheckId, CheckRecord } from '@rotp/game-data';
+import type { WriteRefusal } from '@rotp/navigation';
 import type { FoundSlot, SlotActions, SlotMove, SlotRef } from '../SaveStudio.type';
 
 interface StudioTabRef {
@@ -84,7 +86,17 @@ interface StudioSessionParams {
   onMove: (move: SlotMove) => void;
 }
 
+type CheckRefusals = ReadonlyMap<CheckId, WriteRefusal>;
+
+interface ChecksChangeParams {
+  checks: readonly CheckRecord[];
+  done: boolean;
+  block: Uint8Array;
+  labelKey: string;
+  labelArgs?: LabelArgs;
+}
+
 export type {
-  DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
-  StudioTabRef,
+  CheckRefusals, ChecksChangeParams, DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveDraftParams, SaveSession,
+  StudioSessionParams, StudioTabDef, StudioTabProps, StudioTabRef,
 };

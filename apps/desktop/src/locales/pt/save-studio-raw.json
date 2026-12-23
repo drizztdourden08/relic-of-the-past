@@ -21,6 +21,7 @@
   "table.value": "Valor",
   "table.owner": "Proprietário",
   "table.empty": "Nenhum campo corresponde ao filtro",
+  "table.empty-hint": "Mude a busca ou o filtro acima.",
   "byte.title": "Byte selecionado",
   "byte.none": "Escolha um byte para ver o que contém",
   "byte.value": "Valor",

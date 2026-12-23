@@ -21,6 +21,7 @@
   "table.value": "値",
   "table.owner": "所有者",
   "table.empty": "フィルターに合うフィールドはありません",
+  "table.empty-hint": "上の検索またはフィルターを変えてください。",
   "byte.title": "選択中のバイト",
   "byte.none": "バイトを選ぶと内容が表示されます",
   "byte.value": "値",

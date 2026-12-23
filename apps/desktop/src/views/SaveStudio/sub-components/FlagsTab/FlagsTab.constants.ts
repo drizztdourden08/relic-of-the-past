@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import type { CheckRecord } from '@rotp/game-data';
 import type { FlagFilter, FlagMode, FlagSource } from './FlagsTab.type';
 
 const FLAGS_TAB_ID = 'flags';
@@ -62,6 +63,8 @@ const NO_FILTER: FlagFilter = { source: 'rooms', text: '', mode: 'all' };
 
 const NO_PICKS: Record<FlagSource, string | null> = { rooms: null, overworld: null, ledger: null };
 
+const NO_OWNERS: ReadonlyMap<number, CheckRecord> = new Map();
+
 const BYTE_BITS = 8;
 
 const WORD_BITS = 16;
@@ -80,6 +83,6 @@ const AREA_BIT = { overlay: 1, event: 5, item: 6 };
 
 export {
   AREA_BIT, BIT_KEY, BYTE_BITS, CHANGE_KEY, CHEST_SLOT_BASE, DARK_WORLD_FIRST_AREA, FIELD_PREFIX, FLAGS_TAB_ID, FLAGS_TAB_ORDER, FLAG_MODES,
-  FLAG_SOURCES, HEX_RADIX, MODE_KEY, NIBBLE_BITS, NO_FILTER, NO_PICKS, RESET_KEY, ROOM_BIT, SOURCE_KEY, VALUE_KEY, WORD_BITS,
-  WORLD_KEY,
+  FLAG_SOURCES, HEX_RADIX, MODE_KEY, NIBBLE_BITS, NO_FILTER, NO_OWNERS, NO_PICKS, RESET_KEY, ROOM_BIT, SOURCE_KEY, VALUE_KEY,
+  WORD_BITS, WORLD_KEY,
 };

@@ -21,6 +21,7 @@
   "table.value": "Värde",
   "table.owner": "Ägare",
   "table.empty": "Inget fält matchar filtret",
+  "table.empty-hint": "Ändra sökningen eller filtret ovan.",
   "byte.title": "Vald byte",
   "byte.none": "Välj en byte för att se vad den innehåller",
   "byte.value": "Värde",

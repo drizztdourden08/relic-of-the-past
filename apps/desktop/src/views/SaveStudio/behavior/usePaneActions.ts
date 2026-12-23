@@ -38,7 +38,7 @@ const usePaneActions = ({ found, actions, session, onSave, onPresets }: PaneActi
       id: 'export',
       label: t('save-studio:actions.export'),
       disabled: busy || entry.facts === null,
-      onSelect: () => exportFile({ profileId: profile.id, slot: entry.slot }, entry.name),
+      onSelect: () => { void exportFile({ profileId: profile.id, slot: entry.slot }, entry.name); },
     }],
   }], [t, entry, profile.id, locked, readOnly, busy, exportFile, canUndo, canRedo, dirty, pending, undo, redo, revert, onSave, hasDraft, onPresets]);
 };

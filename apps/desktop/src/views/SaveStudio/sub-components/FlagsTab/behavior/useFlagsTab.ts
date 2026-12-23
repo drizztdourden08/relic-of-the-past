@@ -32,7 +32,7 @@ const useFlagsTab = ({ block, base, readOnly, focus, change }: FlagsTabParams) =
   const current = useMemo(() => rows.find(({ key }) => key === picks[source]) ?? null, [rows, picks, source]);
 
   const write = useCallback((row: FlagRow, value: number, labelKey: string, bit?: string) => {
-    const next = readOnly ? null : flagChange(block, row.field, value, labelKey, bit);
+    const next = readOnly ? null : flagChange({ block, field: row.field, value, labelKey, bit });
     if (next !== null) change(next);
   }, [readOnly, block, change]);
 

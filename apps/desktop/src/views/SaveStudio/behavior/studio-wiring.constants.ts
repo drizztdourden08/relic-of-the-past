@@ -3,15 +3,15 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { rangeMarks, settleAbilities, settleBottles } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
 import { crossWarnings, settleLinks } from '@rotp/navigation';
-import { ownsNoField } from './behavior/owns-no-field';
-import type { StudioTabDef } from './behavior/studio-tab.type';
-import { CHECKS_TAB_ID, CHECKS_TAB_ORDER, ChecksTab } from './sub-components/ChecksTab';
-import { DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, DungeonsTab, ownsDungeonField } from './sub-components/DungeonsTab';
-import { FLAGS_TAB_ID, FLAGS_TAB_ORDER, FlagsTab, ownsFlagField } from './sub-components/FlagsTab';
-import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
-import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from './sub-components/RawTab';
-import { STORY_TAB_ID, STORY_TAB_ORDER, StoryTab } from './sub-components/StoryTab';
-import { WORLD_TAB_ID, WORLD_TAB_ORDER, WorldTab, ownsWorldField } from './sub-components/WorldTab';
+import { CHECKS_TAB_ID, CHECKS_TAB_ORDER, ChecksTab } from '../sub-components/ChecksTab';
+import { DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, DungeonsTab, ownsDungeonField } from '../sub-components/DungeonsTab';
+import { FLAGS_TAB_ID, FLAGS_TAB_ORDER, FlagsTab, ownsFlagField } from '../sub-components/FlagsTab';
+import { ItemsTab, ownsItemField } from '../sub-components/ItemsTab';
+import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from '../sub-components/RawTab';
+import { STORY_TAB_ID, STORY_TAB_ORDER, StoryTab } from '../sub-components/StoryTab';
+import { WORLD_TAB_ID, WORLD_TAB_ORDER, WorldTab, ownsWorldField } from '../sub-components/WorldTab';
+import { ownsNoField } from './owns-no-field';
+import type { StudioTabDef } from './studio-tab.type';
 
 const FILE_TAB_ID = 'file';
 

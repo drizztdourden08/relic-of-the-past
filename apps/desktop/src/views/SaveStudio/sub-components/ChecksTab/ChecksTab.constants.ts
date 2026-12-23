@@ -12,6 +12,8 @@ const STATE_PATH = 'state';
 
 const WRITE_PATH = 'write';
 
+const NO_PLACE = '';
+
 const WORLD_KEYS: Record<CheckWorld, MessageKey> = {
   light: 'game-labels:group.lightWorld',
   dark: 'game-labels:group.darkWorld',
@@ -34,8 +36,8 @@ const REFUSAL_NAME_KEYS: Record<WriteRefusal, MessageKey> = {
   'still-held': 'save-studio-checks:refusal-name.still-held',
 };
 
-const optionsOf = <T extends string>(keys: Record<T, MessageKey>, t: I18n['t']) => (
-  (Object.keys(keys) as T[]).map((value) => ({ value, label: t(keys[value]) }))
+const optionsOf = (keys: Readonly<Record<string, MessageKey>>, t: I18n['t']) => (
+  Object.entries(keys).map(([value, key]) => ({ value, label: t(key) }))
 );
 
 const checksSchemaConfig = (t: I18n['t']): SchemaConfig => ({
@@ -71,5 +73,5 @@ const MARK_DONE_KEY: MessageKey = 'save-studio-checks:change.mark-done';
 const MARK_OPEN_KEY: MessageKey = 'save-studio-checks:change.mark-open';
 
 export {
-  CHECKS_COLUMNS, CHECKS_TAB_ID, CHECKS_TAB_ORDER, MARK_DONE_KEY, MARK_OPEN_KEY, STATE_KEYS, STATE_PATH, WRITE_PATH, checksSchemaConfig,
+  CHECKS_COLUMNS, CHECKS_TAB_ID, CHECKS_TAB_ORDER, MARK_DONE_KEY, MARK_OPEN_KEY, NO_PLACE, STATE_KEYS, STATE_PATH, WRITE_PATH, checksSchemaConfig,
 };

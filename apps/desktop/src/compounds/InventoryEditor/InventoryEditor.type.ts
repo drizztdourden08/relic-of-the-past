@@ -186,8 +186,8 @@ type SlotCellLookParams = {
 };
 
 export type {
-  AbilityTextGridProps, DungeonItem, DungeonItemsRowProps, EquipmentBytes, Flash, GearKey, GearSlot, HintKind, InventoryDungeon,
-  InventoryEditorProps, InventoryEquipment, InventoryView, ItemGridCellProps, ItemGridEditorProps, ItemNamePanelProps, OpenSlot, OpenVia,
-  PanelProps, ProgressKind, ProgressView, SlotCellLook, SlotCellLookParams, SlotCellProps, SlotClickParams, SlotHint, SlotKind, SlotName,
-  SlotPanelProps, SlotPlace, SlotSpec, SlotWrite, TierOption, WritePanelProps,
+  AbilityTextGridProps, DungeonItem, DungeonItemsRowProps, Flash, GearKey, GearSlot, HintKind, InventoryEditorProps, InventoryView,
+  ItemGridCellProps, ItemGridEditorProps, ItemNamePanelProps, OpenSlot, OpenVia, ProgressKind, ProgressView, SlotCellLook,
+  SlotCellLookParams, SlotCellProps, SlotClickParams, SlotHint, SlotName, SlotPanelProps, SlotPlace, SlotSpec, SlotWrite, TierOption,
+  WritePanelProps,
 };

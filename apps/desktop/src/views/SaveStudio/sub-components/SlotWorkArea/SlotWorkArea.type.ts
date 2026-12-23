@@ -1,13 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { ComponentType } from 'react';
-import type { SramBackup } from '@app/storage/sram-backups';
+import type { SramCopy } from '@app/storage/sram-backups';
 import type { LiveApply } from '../../behavior/live-apply.type';
 import type { SaveSession, StudioTabProps } from '../../behavior/studio-tab.type';
 import type { FoundSlot, SlotActions, SlotDialog, SlotNotice, SlotRef } from '../../SaveStudio.type';
 
 interface SlotWorkAreaProps {
   found: FoundSlot;
-  backups: readonly SramBackup[];
+  backups: readonly SramCopy[];
   actions: SlotActions;
   session: SaveSession;
   live: LiveApply;
@@ -30,10 +30,10 @@ interface SlotBodyProps {
 
 interface SidePanelBodyProps {
   session: SaveSession;
-  backups: readonly SramBackup[];
+  backups: readonly SramCopy[];
   locked: boolean;
   busy: boolean;
-  onRestore: (backup: SramBackup) => void;
+  onRestore: (backup: SramCopy) => void;
   onGoTo: (fieldId: string) => void;
 }
 

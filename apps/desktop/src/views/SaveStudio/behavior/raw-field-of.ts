@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { fieldsAtOffset, OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
-
-const ROOM_WORD_BYTES = 2;
+import { ROOM_WORD_BYTES } from '../SaveStudio.constants';
 
 const offsetOf = ({ gameId }: CheckRecord): number | null => {
   const { roomId, roomFlag, owScreen, bufferIndex } = gameId;

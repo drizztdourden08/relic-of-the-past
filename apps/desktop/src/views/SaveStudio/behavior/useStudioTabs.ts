@@ -2,7 +2,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useText } from '@drizztdourden08/brock-react';
 import type { SaveWarning } from '@rotp/game-core';
-import { FILE_TAB_ID, STUDIO_TABS } from '../SaveStudio.wiring';
+import { FILE_TAB_ID, STUDIO_TABS } from './studio-wiring.constants';
 import { tabOfField } from './tab-of-field';
 
 const warningsOf = (tabId: string, warnings: readonly SaveWarning[]): number => warnings

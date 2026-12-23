@@ -1,21 +1,14 @@
 /* @layer renderer-components @kind component */
-import { Checkbox, Text } from '@drizztdourden08/tessera/primitives';
-import { useT } from '@drizztdourden08/brock-react';
-import { fieldById, readField } from '@rotp/game-core';
-import { setField } from '../../../behavior/set-field';
+import { Checkbox } from '@drizztdourden08/tessera/primitives';
+import { useDungeonField } from '../behavior/useDungeonField';
 import type { DungeonFlagCellProps } from '../DungeonsTab.type';
+import { NoneText } from './NoneText';
 
-const DungeonFlagCell = ({ block, readOnly, change, fieldId, label }: DungeonFlagCellProps) => {
-  const t = useT();
-  const field = fieldId === null ? null : fieldById(fieldId);
-  if (field === null) return <Text variant="caption" tone="muted">{t('save-studio-dungeons:cell.none')}</Text>;
+const DungeonFlagCell = ({ label, ...edit }: DungeonFlagCellProps) => {
+  const held = useDungeonField(edit);
+  if (held === null) return <NoneText />;
 
-  const toggle = (checked: boolean): void => {
-    const next = setField(block, field.id, checked ? 1 : 0);
-    if (next !== null) change(next);
-  };
-
-  return <Checkbox checked={readField(block, field) !== 0} disabled={readOnly} ariaLabel={label} onChange={toggle} />;
+  return <Checkbox checked={held.value !== 0} disabled={edit.readOnly} ariaLabel={label} onChange={(checked) => held.set(checked ? 1 : 0)} />;
 };
 
 export { DungeonFlagCell };
