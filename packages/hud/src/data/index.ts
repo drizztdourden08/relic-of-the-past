@@ -1,8 +1,8 @@
 /* @layer shared-hud @kind barrel */
 export {
-  HUD_SCOPE_EXTRAS, HUD_VARIABLES, hudDataScope, hudOwnedScope, hudVariableNamesFor, isHudScopeExtra,
-  isHudVariableName, suggestVariableName,
+  HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES, HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES,
+  hudDataScope, hudMenuNamesFor, hudOwnedScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, suggestVariableName,
 } from './variables';
-export type { HudCountdownSource, HudOwnedSource, HudVitalsSource } from './variables';
+export type { HudCountdownSource, HudMenuNames, HudOwnedSource, HudVariableDef, HudVitalsSource } from './variables';
 export { compileExpr, compileExprCacheSize, MAX_EXPR_LENGTH } from './compile-expr';
 export { clampFinite, MAX_SAFE_RESULT, resolveValue } from './resolve-value';
