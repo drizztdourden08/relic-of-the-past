@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Indicatore chiavi",
   "preset.magic-bar.name": "Barra della magia",
   "preset.wallet.name": "Portafoglio",
+  "variable.armor-percent.note": "0-100 - quanto danno tolgono la cotta e il trucco dell'armatura extra. Guida il contorno dei cuori piatti.",
   "variable.armor.note": "0-2 - verde, blu, rossa. Guida la tinta dei cuori.",
   "variable.arrow-current.note": "Da 0 a arrow_max.",
   "variable.arrow-max.note": "30-70.",

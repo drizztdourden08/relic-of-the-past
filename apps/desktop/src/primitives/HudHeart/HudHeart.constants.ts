@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-import type { HeartTint } from './HudHeart.type';
+import type { ArmorOutlineStep, HeartTint } from './HudHeart.type';
 
 const HEART_TILE = 8;
 
@@ -29,10 +29,18 @@ const HEART_SHADE_OPACITY = 0.55;
 
 const FLAT_EMPTY_BODY = '#140407';
 const FLAT_EMPTY_BODY_OPACITY = 0.45;
-const FLAT_EMPTY_LINE = '#f4ecec';
-const FLAT_EMPTY_LINE_WIDTH = 0.9;
-const FLAT_EMPTY_UNDERLINE_WIDTH = 1.8;
-const FLAT_RIM_WIDTH = 1.1;
+const FLAT_OUTLINE_WIDTH = 1.1;
+const FLAT_BACKING_WIDTH = 2.4;
+
+const PLAIN_OUTLINE = '#ffffff';
+
+const ARMOR_OUTLINE_STEPS: readonly ArmorOutlineStep[] = [
+  { from: 100, color: '#c98bff' },
+  { from: 75, color: '#ffc83d' },
+  { from: 50, color: '#4f9dff' },
+  { from: 25, color: '#a9d4ff' },
+  { from: 0, color: PLAIN_OUTLINE },
+];
 
 const HEART_FILL_MS = 200;
 
@@ -43,12 +51,11 @@ const HEART_TINTS: readonly HeartTint[] = [
 ];
 
 export {
+  ARMOR_OUTLINE_STEPS,
+  FLAT_BACKING_WIDTH,
   FLAT_EMPTY_BODY,
   FLAT_EMPTY_BODY_OPACITY,
-  FLAT_EMPTY_LINE,
-  FLAT_EMPTY_LINE_WIDTH,
-  FLAT_EMPTY_UNDERLINE_WIDTH,
-  FLAT_RIM_WIDTH,
+  FLAT_OUTLINE_WIDTH,
   HEART_EMPTY,
   HEART_FILL,
   HEART_FILL_MS,
@@ -64,4 +71,5 @@ export {
   HEART_TILE,
   HEART_TINTS,
   HEART_VIEW,
+  PLAIN_OUTLINE,
 };

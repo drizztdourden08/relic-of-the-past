@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { checkKeys, oneOf, reportMissing } from './validate-box';
 import { validateValue } from './validate-value';
-import { SHAPE_KEYS, SHAPE_LOOKS, SHAPES } from './validate-shape-node.constants';
+import { HEART_ONLY_KEYS, SHAPE_KEYS, SHAPE_LOOKS, SHAPES } from './validate-shape-node.constants';
 import type { Issues, ValueSite } from './validate-box';
 import type { HudShapeKind, HudShapeSpec } from '../types/hud-shape';
 
@@ -9,14 +9,17 @@ const isHudShapeKind = (value: string): value is HudShapeKind => (SHAPES as read
 
 const shapeExtras = (
   value: Record<string, unknown>, shape: HudShapeKind, site: ValueSite,
-): Pick<HudShapeSpec, 'armor' | 'bands'> => {
+): Pick<HudShapeSpec, 'armor' | 'armorPercent' | 'bands'> => {
   const { path, issues, context } = site;
   const armor = validateValue(value.armor, `${path}.armor`, issues, context);
+  const armorPercent = validateValue(value.armorPercent, `${path}.armorPercent`, issues, context);
   const bands = validateValue(value.bands, `${path}.bands`, issues, context);
   if (shape === 'heart' && value.bands !== undefined) issues.push(`${path}.bands: only 'magic-bar' takes bands`);
-  if (shape === 'magic-bar' && value.armor !== undefined) issues.push(`${path}.armor: only 'heart' takes armor`);
+  HEART_ONLY_KEYS.filter((key) => shape === 'magic-bar' && value[key] !== undefined)
+    .forEach((key) => issues.push(`${path}.${key}: only 'heart' takes ${key}`));
   return {
     ...(armor !== undefined && shape === 'heart' ? { armor } : {}),
+    ...(armorPercent !== undefined && shape === 'heart' ? { armorPercent } : {}),
     ...(bands !== undefined && shape === 'magic-bar' ? { bands } : {}),
   };
 };

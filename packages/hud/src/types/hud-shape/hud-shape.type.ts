@@ -10,6 +10,7 @@ interface HudShapeSpec {
   shape: HudShapeKind;
   fill: Value;
   armor?: Value;
+  armorPercent?: Value;
   bands?: Value;
   look?: HudShapeLook;
 }

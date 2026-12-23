@@ -4150,6 +4150,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:preset.key-indicator.name': Record<never, never>;
     'hud:preset.magic-bar.name': Record<never, never>;
     'hud:preset.wallet.name': Record<never, never>;
+    'hud:variable.armor-percent.note': Record<never, never>;
     'hud:variable.armor.note': Record<never, never>;
     'hud:variable.arrow-current.note': Record<never, never>;
     'hud:variable.arrow-max.note': Record<never, never>;

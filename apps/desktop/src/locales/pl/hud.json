@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Wskaźnik kluczy",
   "preset.magic-bar.name": "Pasek magii",
   "preset.wallet.name": "Portfel",
+  "variable.armor-percent.note": "0-100 - ile obrażeń odejmują kolczuga i kod dodatkowego pancerza. Steruje obrysem płaskich serc.",
   "variable.armor.note": "0-2 - zielona, niebieska, czerwona. Steruje odcieniem serc.",
   "variable.arrow-current.note": "Od 0 do arrow_max.",
   "variable.arrow-max.note": "30-70.",

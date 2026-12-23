@@ -15,6 +15,7 @@ interface HudVitalsSource {
   magic: number;
   halfMagic: boolean;
   armor: number;
+  extraArmorPct?: number;
   arrows: number;
   maxArrows: number;
   bombs: number;

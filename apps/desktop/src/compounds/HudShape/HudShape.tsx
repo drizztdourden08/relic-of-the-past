@@ -18,7 +18,12 @@ const HudShape = (props: HudShapeProps) => {
   if (spec.shape === 'heart') {
     const armor = resolveValue(spec.armor ?? 0, scope);
     const drawn = heartMode === 'original' ? quantiseHeartFill(fill) : Math.min(Math.max(fill, 0), 1);
-    return <HudHeart fill={drawn} mode={heartMode} armor={armor} scale={scale} look={spec.look} />;
+    const armorPercent = resolveValue(spec.armorPercent ?? 0, scope);
+    return (
+      <HudHeart
+        fill={drawn} mode={heartMode} armor={armor} armorPercent={armorPercent} scale={scale} look={spec.look}
+      />
+    );
   }
 
   if (spec.look === 'flat') {

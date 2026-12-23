@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { armorPercent } from '../armor-percent';
 import { FULL_MAGIC, IDLE_COUNTDOWN } from './variables-table.constants';
 import type { HudCountdownSource, HudVitalsSource } from './variables.type';
 
@@ -11,6 +12,7 @@ const hudDataScope = (
   magic_max: FULL_MAGIC,
   half_magic: vitals.halfMagic ? 1 : 0,
   armor: vitals.armor,
+  armor_percent: armorPercent(vitals.armor, vitals.extraArmorPct),
   arrow_current: vitals.arrows,
   arrow_max: vitals.maxArrows,
   bomb_current: vitals.bombs,

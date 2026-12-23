@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Schlüsselanzeige",
   "preset.magic-bar.name": "Magieleiste",
   "preset.wallet.name": "Geldbörse",
+  "variable.armor-percent.note": "0-100 - wie viel Schaden Rüstung und Zusatzrüstungs-Cheat abziehen. Steuert den Umriss der flachen Herzen.",
   "variable.armor.note": "0-2 - grün, blau, rot. Steuert die Herztönung.",
   "variable.arrow-current.note": "0 bis arrow_max.",
   "variable.arrow-max.note": "30-70.",

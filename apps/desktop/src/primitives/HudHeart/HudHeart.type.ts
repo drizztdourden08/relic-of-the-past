@@ -7,6 +7,7 @@ interface HudHeartProps {
   fill: number;
   mode: HeartMode;
   armor?: number;
+  armorPercent?: number;
   scale: number;
   look?: HeartLook;
 }
@@ -17,9 +18,15 @@ interface HeartTint {
   shade: string;
 }
 
+interface ArmorOutlineStep {
+  from: number;
+  color: string;
+}
+
 interface HeartLayersProps {
   clipId: string;
   tint: HeartTint;
+  outline: string;
 }
 
-export type { HeartLayersProps, HeartMode, HeartTint, HudHeartProps };
+export type { ArmorOutlineStep, HeartLayersProps, HeartMode, HeartTint, HudHeartProps };

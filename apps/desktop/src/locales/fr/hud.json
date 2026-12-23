@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Indicateur de clés",
   "preset.magic-bar.name": "Jauge de magie",
   "preset.wallet.name": "Bourse",
+  "variable.armor-percent.note": "0-100 : part des dégâts retirée par la cotte et le code d'armure supplémentaire. Pilote le contour des cœurs plats.",
   "variable.armor.note": "0-2 : vert, bleu, rouge. Pilote la teinte des cœurs.",
   "variable.arrow-current.note": "De 0 à arrow_max.",
   "variable.arrow-max.note": "30-70.",
