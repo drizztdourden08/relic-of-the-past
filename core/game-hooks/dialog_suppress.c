@@ -23,8 +23,10 @@
 static bool g_decided;
 static bool g_hidden;
 static bool g_borderless;
+static bool g_hidden_for_host;
 
 enum { kRenderState_Tilemap = 2,
+       kRenderState_Characters = 3,
        kPackedHidden = 1,
        kPackedBorderless = 2 };
 
@@ -33,6 +35,7 @@ enum { kRenderState_Tilemap = 2,
 // pass through, the game-over menu and the story crawl included.
 void DialogSuppress_MessageStarted(void) {
   g_decided = false;
+  g_hidden_for_host = false;
   g_borderless = text_render_state >= kRenderState_Tilemap;
 }
 
@@ -41,14 +44,25 @@ bool GameHook_DialogSuppressDraw(bool wanted) {
     bool withheld = DialogSuppress_NativeHidden() && !DialogMirror_Stale();
     g_decided = true;
     g_hidden = false;
+    g_hidden_for_host = false;
     if (withheld) DialogShowNative_Repaint(!g_borderless);
     return false;
   }
   if (!g_decided) {
     g_decided = true;
     g_hidden = true;
+    g_hidden_for_host = GameHook_DialogNativeHidden();
   }
   return g_hidden;
+}
+
+void DialogSuppress_GameOverFrameEnd(void) {
+  if (!g_hidden_for_host || HudOverride_DialogHidden()) return;
+  if (main_module_index != MODULE_GAME_OVER || !DialogPresence_Active()) return;
+  if (text_render_state != kRenderState_Characters || nmi_load_bg_from_vram != 0) return;
+  g_hidden_for_host = false;
+  g_borderless = true;
+  RenderText_Refresh();
 }
 
 bool DialogSuppress_NativeHidden(void) {
@@ -67,6 +81,7 @@ void DialogSuppress_Unpack(const uint8 *in) {
   g_decided = in[0] != 0;
   g_hidden = in[1] != 0;
   g_borderless = (in[1] & kPackedBorderless) != 0;
+  g_hidden_for_host = DialogSuppress_NativeHidden();
 }
 
 // ─── Repair ───
