@@ -4,10 +4,8 @@ import type { NameDeclaration, NameValue, SetNameVariable } from '../variables/t
 import { nameCatalog } from './catalog/name-catalog';
 import { originalValue } from './catalog/original-value';
 import { userDeclaration } from './catalog/user-declaration';
-import { languageFamily } from './grammar/language-family';
+import { MENU_FORM, languageFamily } from './grammar';
 import { readMenuSlot } from './menu/menu-slot';
-
-const MENU_FORM = 'menu';
 
 const rowOf = (declaration: NameDeclaration, value: NameValue): SetNameVariable => ({
   ...declaration,

@@ -52,8 +52,6 @@ export type {
   SetNameVariable,
   Variable,
 } from './variables';
-export { foldLegacyVariables, languageFamily, nameCatalog, originalValue } from './names';
-export type { LanguageFamily } from './names';
 export {
   STRUCTURE_MODES,
 } from './structure';

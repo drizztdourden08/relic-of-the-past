@@ -15,8 +15,12 @@ export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
 export { factsFor } from './store/manifest/facts-for';
-export { engineVariables, foldLegacyVariables, languageFamily, nameCatalog, originalValue } from './messages';
+export { engineVariables } from './messages';
+export {
+  BASE_FORM, MENU_FORM, PLURAL_FORM, foldLegacyVariables, languageFamily, nameCatalog, originalValue, rulesFor,
+} from './messages/names';
+export type { FormSpec, GrammarRules, LanguageFamily } from './messages/names';
 export type {
-  EngineVariable, FormId, LanguageFamily, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
+  EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
   NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
 } from './messages';

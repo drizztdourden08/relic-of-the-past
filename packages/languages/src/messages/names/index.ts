@@ -1,5 +1,5 @@
 /* @layer shared-game @kind barrel */
 export { nameCatalog, originalValue } from './catalog';
 export { foldLegacyVariables } from './fold-legacy-variables';
-export type { LanguageFamily } from './grammar/grammar.type';
-export { languageFamily } from './grammar/language-family';
+export { BASE_FORM, MENU_FORM, PLURAL_FORM, languageFamily, rulesFor } from './grammar';
+export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
