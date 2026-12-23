@@ -1,15 +1,10 @@
 /* @layer renderer-app @kind types */
-import type { DevCore } from '@rotp/game-core';
-import type { HandExit, WalkDirection } from '@rotp/navigation';
-import type { LiveScreen, Pad } from './hand-play.type';
+import type { WalkDirection } from '@rotp/navigation';
+import type { ExitVisit } from './hand-play.type';
 
 type CrossStop = 'changed' | 'passed' | 'dialogue' | 'blocked' | 'frame-limit' | 'core-stopped';
 
-interface CrossRequest {
-  core: DevCore;
-  pad: Pad;
-  live: LiveScreen;
-  exit: HandExit;
+interface CrossRequest extends ExitVisit {
   walk: WalkDirection;
   limit: number;
 }

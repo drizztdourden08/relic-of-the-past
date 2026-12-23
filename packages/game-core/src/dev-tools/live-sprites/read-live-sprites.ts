@@ -6,8 +6,7 @@ import {
   SPRITE_RAM, SPRITE_SLOTS,
 } from './live-sprites.constants';
 import type { LiveSprite } from './live-sprites.type';
-
-type SpriteTable = Record<keyof typeof SPRITE_RAM, Uint8Array>;
+import type { SpriteTable } from './read-live-sprites.type';
 
 const readTable = (core: DevCore): SpriteTable => {
   const column = (address: number): Uint8Array => devMemory.readRange(core, 'ram', address, SPRITE_SLOTS);

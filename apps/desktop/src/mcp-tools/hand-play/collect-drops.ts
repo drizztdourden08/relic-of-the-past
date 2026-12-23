@@ -1,18 +1,12 @@
 /* @layer renderer-app @kind logic */
 import type { DevCore } from '@rotp/game-core';
+import { ENDING_STOPS } from './collect-drops.constants';
+import type { CollectedDrop } from './collect-drops.type';
 import { SETTLE_FRAMES } from './hand-play.constants';
-import type { LiveScreen, MoveMethod, Pad, WalkStop } from './hand-play.type';
+import type { LiveScreen, Pad } from './hand-play.type';
 import { liveDrops } from './live-drops';
-import type { GroundDrop } from './live-drops';
+import type { GroundDrop } from './live-drops.type';
 import { moveToPoint } from './move-to-point';
-
-interface CollectedDrop extends GroundDrop {
-  picked: boolean;
-  method: MoveMethod;
-  stop: WalkStop;
-}
-
-const ENDING_STOPS: readonly WalkStop[] = ['screen-changed', 'dialogue', 'not-in-play', 'core-stopped'];
 
 const isStillThere = (core: DevCore, drop: GroundDrop): boolean =>
   liveDrops(core).some((left) => left.slot === drop.slot && left.kind === drop.kind);

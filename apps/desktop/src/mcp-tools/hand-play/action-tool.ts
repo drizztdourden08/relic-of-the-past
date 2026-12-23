@@ -4,13 +4,12 @@ import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
-import { buttonMask } from './direction-mask';
-import { ACTIONS, FACE_TAP_FRAMES } from './ground-items.constants';
+import { ACTION_NAMES } from './action-tool.constants';
+import { ACTIONS } from './ground-items.constants';
 import { CORE_STOPPED, DIRECTION_OPTIONS } from './hand-play.constants';
 import { openReport } from './open-report';
+import { playButton } from './play-button';
 import { withPad } from './with-pad';
-
-const ACTION_NAMES = Object.keys(ACTIONS);
 
 const actionTool = defineMcpTool({
   name: MCP_TOOL_NAMES.action,
@@ -37,8 +36,7 @@ const actionTool = defineMcpTool({
     const direction = toolArg.word(args.direction, DIRECTION_OPTIONS);
     const frames = toolArg.number(args.frames) ?? recipe.frames;
     const then = toolArg.number(args.then) ?? recipe.then;
-    const played = (direction === undefined || await pad.hold(buttonMask(direction), FACE_TAP_FRAMES))
-      && (await pad.hold(buttonMask(recipe.button), frames)) && (await pad.hold(0, then));
+    const played = await playButton(pad, { direction, button: recipe.button, frames, idle: then });
     return played
       ? { ok: true, action, button: recipe.button, direction: direction ?? null, frames, then }
       : { ok: false, error: CORE_STOPPED };

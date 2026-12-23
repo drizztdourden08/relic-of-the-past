@@ -3,8 +3,7 @@ import type { GridPos, ReachState } from '@rotp/game-core';
 import { GRID, NEIGHBOUR_STEPS, STAND_RING } from './hand-play.constants';
 import { isReached } from './is-reached';
 import { nearestReached } from './nearest-reached';
-
-const NO_PARENT = -1;
+import { NO_PARENT } from './tile-path.constants';
 
 const tileOf = (index: number): GridPos => ({ row: Math.floor(index / GRID), col: index % GRID });
 
@@ -19,8 +18,7 @@ const search = (reachable: readonly ReachState[][], start: number, goal: number)
   const parents = new Int32Array(GRID * GRID).fill(NO_PARENT);
   parents[start] = start;
   const queue = [start];
-  for (let head = 0; head < queue.length; head++) {
-    const at = queue[head] ?? start;
+  for (const at of queue) {
     if (at === goal) return parents;
     const { row, col } = tileOf(at);
     for (const [rowStep, colStep] of NEIGHBOUR_STEPS) {

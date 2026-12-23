@@ -3,15 +3,13 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { readGameState } from '@rotp/game-core';
 import type { DevGameState } from '@rotp/game-core';
 import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
-import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
-import { findExit } from './find-exit';
+import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
 import { DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
-import { readLiveScreen } from './read-live-screen';
-import { withPad } from './with-pad';
+import { withExit } from './with-exit';
 
 const placeOf = ({ screenId, screenName, gameId, position }: DevGameState): object =>
   ({ screenId, screenName, gameId, world: position.world });
@@ -31,11 +29,7 @@ const goThroughExitTool = defineMcpTool({
     direction: { type: 'string', label: 'pad direction to hold, the walk of the exit by default', optional: true, options: DIRECTION_OPTIONS },
     frames: { type: 'number', label: `frame limit, ${EXIT_FRAME_LIMIT} by default`, optional: true, min: 1, max: MAX_PRESS_FRAMES },
   },
-  run: (args) => runDevTool((core) => withPad(async (pad) => {
-    const live = readLiveScreen(core);
-    const found = findExit(live, toolArg.text(args.id));
-    if ('refusal' in found) return found.refusal;
-    const { exit } = found;
+  run: (args) => withExit(args.id, async ({ core, pad, live, exit }) => {
     const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
     const from = placeOf(readGameState(core));
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
@@ -43,12 +37,8 @@ const goThroughExitTool = defineMcpTool({
     const after = readGameState(core);
     const matched = crossed.reason === 'passed' || (crossed.reason === 'changed' && matchesTarget(exit.target, after));
     const result = { from, to: placeOf(after), expected: exit.target, ...crossed, matched, exitState: exit.state };
-    if (matched) return { ok: true, ...result };
-    const error = crossed.reason === 'changed'
-      ? `the game went to ${after.screenId ?? 'an unknown screen'}, not to the expected ${exit.target.screenId ?? exit.target.name ?? 'target'}`
-      : `no screen change: ${crossed.reason} after ${crossed.frames} frames (exit state ${exit.state})`;
-    return { ok: false, error, ...result };
-  })),
+    return matched ? { ok: true, ...result } : { ok: false, error: crossMissText(crossed, exit, after), ...result };
+  }),
 });
 
 export { goThroughExitTool };

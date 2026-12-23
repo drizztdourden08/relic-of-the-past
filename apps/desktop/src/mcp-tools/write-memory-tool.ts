@@ -5,9 +5,8 @@ import {
   BYTE_MAX, HIGH_BYTE_SHIFT, SPACE_OPTIONS, WIDTH_OPTIONS, WORD_BYTES, WORD_MAX,
 } from './dev-tools/dev-tools.constants';
 import { hexBytes } from './dev-tools/hex-bytes';
-import { memoryTarget } from './dev-tools/memory-target';
-import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
+import { withMemoryTarget } from './dev-tools/with-memory-target';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 
 const bytesOf = (bytesText: string | undefined, value: number | undefined, width: number): number[] | string => {
@@ -32,10 +31,7 @@ const writeMemoryTool = defineMcpTool({
     width: { type: 'number', label: 'bytes of value, 1 by default', optional: true, options: WIDTH_OPTIONS },
     bytes: { type: 'string', label: 'bytes to write as hex pairs, in place of value', optional: true },
   },
-  run: (args) => runDevTool((core) => {
-    const target = memoryTarget(args);
-    if ('error' in target) return { ok: false, error: target.error };
-    const { space, address } = target;
+  run: (args) => withMemoryTarget(args, (core, { space, address }) => {
     const wanted = bytesOf(toolArg.text(args.bytes), toolArg.number(args.value), toolArg.number(args.width) ?? 1);
     if (typeof wanted === 'string') return { ok: false, error: wanted };
     const before = hexBytes.format(devMemory.readRange(core, space, address, wanted.length));

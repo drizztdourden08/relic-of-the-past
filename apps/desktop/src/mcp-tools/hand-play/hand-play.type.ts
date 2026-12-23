@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
-import type { Point, TeleportReport } from '@rotp/game-core';
-import type { HandScreen } from '@rotp/navigation';
+import type { DevCore, Point, TeleportReport } from '@rotp/game-core';
+import type { HandExit, HandScreen } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
@@ -29,4 +29,20 @@ interface MoveOutcome {
   placeRefusal?: string;
 }
 
-export type { LiveScreen, MoveMethod, MoveOutcome, Pad, WalkOutcome, WalkStop };
+interface ExitVisit {
+  core: DevCore;
+  pad: Pad;
+  live: LiveScreen;
+  exit: HandExit;
+}
+
+interface ButtonPlay {
+  direction: string | undefined;
+  button: string;
+  frames: number;
+  idle: number;
+}
+
+export type {
+  ButtonPlay, ExitVisit, LiveScreen, MoveMethod, MoveOutcome, Pad, WalkOutcome, WalkStop,
+};

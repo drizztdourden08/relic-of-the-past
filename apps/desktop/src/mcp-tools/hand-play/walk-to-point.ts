@@ -12,7 +12,7 @@ const walkToPoint = async (core: DevCore, pad: Pad, live: LiveScreen, point: Poi
   const path = tilePath(reachable, worldTile(origin, from), goal);
   if (!path) return { reason: 'no-path', frames: 0, end: from };
   const last = path[path.length - 1];
-  const exact = last && last.row === goal.row && last.col === goal.col ? [point] : [];
+  const exact = last?.row === goal.row && last.col === goal.col ? [point] : [];
   return walkPoints(core, pad, [...pathCorners(path).map((tile) => tilePixel(origin, tile)), ...exact]);
 };
 

@@ -1,4 +1,4 @@
-/* @layer renderer-app @kind logic */
+/* @layer renderer-app @kind constants */
 import { devMemory, devTeleport, readGameState, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
 import { ITEM_POSE_RAM } from './hand-play.constants';

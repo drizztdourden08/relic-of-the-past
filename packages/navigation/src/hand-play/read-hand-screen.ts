@@ -7,13 +7,10 @@ import { floodOneOverworld } from '../simulator/flood-screen';
 import { getRoomDoors } from '../simulator/interactables';
 import { usableCrossings } from '../usable-crossings';
 import { handFloodItems } from './hand-flood-items';
-import { SCREEN_MASK, SCREEN_ROW_SHIFT, SCREEN_SHIFT } from './hand-play.constants';
-import type { HandScreen, HandScreenQuery, WorldPoint } from './hand-play.type';
+import type { HandScreen, HandScreenQuery } from './hand-play.type';
+import { overworldScreenOf } from './overworld-screen-of';
 import { toHandExit } from './to-hand-exit';
 import { worldTile } from './world-tile';
-
-const overworldScreenOf = ({ x, y }: WorldPoint): number =>
-  (((y >> SCREEN_SHIFT) & SCREEN_MASK) << SCREEN_ROW_SHIFT) | ((x >> SCREEN_SHIFT) & SCREEN_MASK);
 
 const readHandScreen = ({ indoors, index, world }: HandScreenQuery): HandScreen | null => {
   const screenIndex = indoors ? index : overworldScreenOf(world);
@@ -51,4 +48,4 @@ const readHandScreen = ({ indoors, index, world }: HandScreenQuery): HandScreen 
   };
 };
 
-export { overworldScreenOf, readHandScreen };
+export { readHandScreen };

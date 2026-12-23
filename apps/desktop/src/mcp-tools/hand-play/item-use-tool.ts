@@ -5,18 +5,17 @@ import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
-import { buttonMask } from './direction-mask';
 import {
-  FACE_TAP_FRAMES, ITEM_SLOTS, ITEM_Y_RAM, USE_FRAMES, USE_IDLE_FRAMES,
+  ITEM_SLOTS, ITEM_Y_RAM, USE_FRAMES, USE_IDLE_FRAMES,
 } from './ground-items.constants';
 import { CORE_STOPPED, DIRECTION_OPTIONS } from './hand-play.constants';
+import { ITEM_NAMES } from './item-use-tool.constants';
 import { openReport } from './open-report';
+import { playButton } from './play-button';
 import { selectItem } from './select-item';
 import { withPad } from './with-pad';
 
-const ITEM_NAMES = Object.keys(ITEM_SLOTS);
-
-const useItemTool = defineMcpTool({
+const itemUseTool = defineMcpTool({
   name: MCP_TOOL_NAMES.useItem,
   description: `Uses a Y item the way a player does. item is one of ${ITEM_NAMES.join(', ')}. When it is not the selected `
     + 'item the tool opens the item menu with Start, moves the cursor with Right until the game reports that item, and '
@@ -44,10 +43,9 @@ const useItemTool = defineMcpTool({
     const direction = toolArg.word(args.direction, DIRECTION_OPTIONS);
     const frames = toolArg.number(args.frames) ?? USE_FRAMES;
     const then = toolArg.number(args.then) ?? USE_IDLE_FRAMES;
-    const played = (direction === undefined || await pad.hold(buttonMask(direction), FACE_TAP_FRAMES))
-      && (await pad.hold(buttonMask('Y'), frames)) && (await pad.hold(0, then));
+    const played = await playButton(pad, { direction, button: 'Y', frames, idle: then });
     return played ? { ok: true, item, slot, direction: direction ?? null, frames, then } : { ok: false, error: CORE_STOPPED };
   })),
 });
 
-export { useItemTool };
+export { itemUseTool };

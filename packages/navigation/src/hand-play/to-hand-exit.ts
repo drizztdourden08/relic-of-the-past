@@ -1,21 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { CrossingTarget, ReachState, ScreenCrossing } from '@rotp/game-core';
+import type { CrossingTarget, ScreenCrossing } from '@rotp/game-core';
 import { gameIdLabel } from '@rotp/game-data';
-import type { SimDoor } from '../simulation/types/interactable.type';
 import { exitState } from './exit-state';
 import { exitWalk } from './exit-walk';
 import { HOP_STEPS } from './hand-play.constants';
-import type { HandExit, HandExitTarget, WorldPoint } from './hand-play.type';
+import type { HandExit, HandExitTarget } from './hand-play.type';
 import { standSpot } from './stand-spot';
 import { tilePixel } from './tile-pixel';
-
-interface ExitPass {
-  origin: WorldPoint;
-  reachable: readonly ReachState[][];
-  distances: Uint16Array;
-  doors: readonly SimDoor[];
-  usableIds: ReadonlySet<string>;
-}
+import type { ExitPass } from './to-hand-exit.type';
 
 const targetOf = ({ screenId, native }: CrossingTarget): HandExitTarget => ({
   screenId,
@@ -51,4 +43,3 @@ const toHandExit = (crossing: ScreenCrossing, pass: ExitPass): HandExit => {
 };
 
 export { toHandExit };
-export type { ExitPass };
