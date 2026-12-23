@@ -4,6 +4,7 @@ import { rangeMarks, settleAbilities, settleBottles } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
 import { crossWarnings, settleLinks } from '@rotp/navigation';
 import type { StudioTabDef } from './behavior/studio-tab.type';
+import { DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, DungeonsTab, ownsDungeonField } from './sub-components/DungeonsTab';
 import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
 import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from './sub-components/RawTab';
 
@@ -15,11 +16,15 @@ const ITEMS_TAB: StudioTabDef = {
   id: 'items', label: msg('save-studio-items:tab.label'), order: 1, Component: ItemsTab, owns: ownsItemField,
 };
 
+const DUNGEONS_TAB: StudioTabDef = {
+  id: DUNGEONS_TAB_ID, label: msg('save-studio-dungeons:tab.label'), order: DUNGEONS_TAB_ORDER, Component: DungeonsTab, owns: ownsDungeonField,
+};
+
 /** Every field has a line in the Raw tab, so a jump to a field no other tab edits lands there. */
 const RAW_TAB: StudioTabDef = {
   id: RAW_TAB_ID, label: msg('save-studio-raw:tab.label'), order: RAW_TAB_ORDER, Component: RawTab, owns: () => true,
 };
-const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, RAW_TAB];
+const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, DUNGEONS_TAB, RAW_TAB];
 
 /**
  * The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the
