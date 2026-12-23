@@ -23,9 +23,9 @@ const startProfileServices = (): void => {
   if (config?.enabled) startAutoSave(config.intervalSeconds, config.maxEntries);
 };
 
-const startSessionServices = (profileId: string | null): void => {
+const startSessionServices = (): void => {
   reassertLiveFlagsAfterLoad();
-  startHostSubscriptions(profileId);
+  startHostSubscriptions();
   const inputMgr = getInputManager();
   inputMgr.setWasmBridge(setInput);
   inputMgr.start();

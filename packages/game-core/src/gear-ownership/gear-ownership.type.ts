@@ -3,6 +3,4 @@ import type { GearLadderKind } from '@rotp/game-data';
 
 type GearTiers = Record<GearLadderKind, number>;
 
-type SlotRecord = Record<string, GearTiers>;
-
-export type { GearTiers, SlotRecord };
+export type { GearTiers };

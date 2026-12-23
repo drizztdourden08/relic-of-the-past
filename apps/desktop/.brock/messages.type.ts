@@ -4214,7 +4214,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:outline-name.title.no-such-button': { slots: string | number };
     'hud-editor:formula-menu.search': Record<never, never>;
     'hud-editor:data-section.text.variables': Record<never, never>;
-    'hud-editor:section-accordion.bound': Record<never, never>;
+    'hud-editor:section-accordion.bound': { count: number };
     'hud-editor:read-only-content.note': { kind: string | number };
     'hud-editor:shape-content.label.look': Record<never, never>;
     'hud-editor:shape-look.glossy': Record<never, never>;

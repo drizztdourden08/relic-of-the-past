@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF45D-0xF4FD) are free.
+// 0xF41F, 0xF461-0xF4FD) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -119,6 +119,14 @@
 #define SRM_AP_ROOM_HASH 0xF459
 #define SRM_AP_ROOM_HASH_COUNT 4
 
+// ─── 0xF45D-0xF460: host_menu_gear.c, the best gear this file has held ───
+// One byte per gear kind of WasmHostSetGear, in its order: sword, shield, mail, arrow type.
+// The host menu lets the player wear less than the best, so the worn tier cannot say what the
+// file owns. Only raised, and only while the host's takeover is in force. Zero on a new file
+// and on any file the host menu never opened on.
+#define SRM_GEAR_OWNED 0xF45D
+#define SRM_GEAR_OWNED_COUNT 4
+
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end
 // of the one before it" is exactly the no-overlap property; the first and last bounds keep
@@ -149,7 +157,9 @@ _Static_assert(SRM_AP_RECEIVED_INDEX >= SRM_EVENT_LEDGER + SRM_EVENT_LEDGER_COUN
                "online received index overlaps the event ledger");
 _Static_assert(SRM_AP_ROOM_HASH >= SRM_AP_RECEIVED_INDEX + SRM_AP_RECEIVED_INDEX_COUNT,
                "online room hash overlaps the online received index");
-_Static_assert(SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT - 1 <= HOOK_SAVE_LAST,
+_Static_assert(SRM_GEAR_OWNED >= SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT,
+               "owned gear overlaps the online room hash");
+_Static_assert(SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT - 1 <= HOOK_SAVE_LAST,
                "hook save bytes must end at or before 0xF4FD");
 
 #endif  // GAME_HOOKS_SAVE_BYTES_H
