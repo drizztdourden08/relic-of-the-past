@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { zipEntries } from './archive/archive-write';
 export type { ZipEntry } from './archive/archive-write';
-export { isZip, unzip } from './archive';
+export { isZip, unzip, walkZip } from './archive';
 export type { ArchiveEntry } from './archive';
 export * as assets from './assets';
 export { datName } from './assets';
