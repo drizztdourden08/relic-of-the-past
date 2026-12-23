@@ -4,7 +4,7 @@ import type { HudMenuScope } from './menu-data.type';
 
 const ENTRY_NUMBERS: HudMenuScope['numbers'] = {
   index: 0, count: 0, owned: 0, worn: 0, picked: 0, amount: 0, tier: 0, tiers: 0, slot: 0, focused: 0, active: 0,
-  has_amount: 0,
+  has_amount: 0, magic: 0, magic_drain: 0,
 };
 
 const FOCUS_PREFIX = 'focus';

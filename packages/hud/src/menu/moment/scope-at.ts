@@ -17,7 +17,8 @@ const pickedEntry = ({ state: { picked }, data }: MenuGround): HudMenuEntry | un
 
 const scopeAt = (ground: MenuGround, located: LocatedNode | null): HudMenuScope => {
   const { data, words, chain, numbers } = ground;
-  const focus = prefixed(located?.entry, FOCUS_PREFIX);
+  const under = located?.entry;
+  const focus = prefixed(under && { ...under, numbers: { ...under.numbers, focused: 1 } }, FOCUS_PREFIX);
   const picked = prefixed(pickedEntry(ground), PICKED_PREFIX);
   const all = { ...focus.numbers, ...picked.numbers, ...numbers, has_focus: located ? 1 : 0 };
   const texts = { ...data.texts, ...focus.texts, ...picked.texts };
