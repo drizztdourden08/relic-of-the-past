@@ -218,6 +218,17 @@ void WasmHostMenuSaveAndQuit(void) {
   index_of_changable_dungeon_objs[1] = 0;
 }
 
+// GATE: HostMenu. Writes the save file without leaving the game: the same store the save-and-quit
+// path ends in, with the current dungeon's key count put back first, since the running count lives
+// outside the saved block until the dungeon is left. A file that has not started yet is not written.
+EMSCRIPTEN_KEEPALIVE
+void WasmHostMenuSave(void) {
+  if (!HostMenuGate() || !HostMenu_InPauseModule() || !sram_progress_indicator)
+    return;
+  SaveDungeonKeys();
+  SaveGameFile();
+}
+
 // GATE: ModernControls. The whole of the modern control scheme, on the C side. There is no lane
 // table and no player.c change: the game has exactly one equipped-item register, and
 // Hud_UpdateEquippedItem is what turns it into current_item_y and the bottle index. So the host

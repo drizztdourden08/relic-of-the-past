@@ -110,6 +110,7 @@ const UI_BUFFER = {
   countdownFrames: 130,
   hostMenuHolding: 131,
   hostMenuActiveItem: 132,
+  fileNumber: 133,
 } as const;
 
 export {

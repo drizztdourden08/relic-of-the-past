@@ -17,6 +17,7 @@ interface HUDState {
   healthCapacity: number;
   magicPower: number;
   halfMagic: boolean;
+  magicLevel: number;
   rupees: number;
   rupeeTarget: number;
   bombs: number;
@@ -105,6 +106,7 @@ interface SaveMenuState {
   cursorPosition: number;
   sourceModule: number;
   progressIndicator: number;
+  fileNumber: number;
 }
 
 interface HostMenuState {
