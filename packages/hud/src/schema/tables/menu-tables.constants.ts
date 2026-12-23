@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind constants */
-import { HUD_GAME_SPEEDS, HUD_RELEASES } from '../choices.constants';
+import { HUD_GAME_SPEEDS, HUD_PRESSES, HUD_RELEASES } from '../choices.constants';
 import type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from '../../types';
 import type { HudFieldDef, HudFieldTable } from '../schema.type';
 
@@ -61,7 +61,10 @@ const MENU_TABLE: HudFieldTable<HudMenu> = {
 };
 
 const QUICK_TABLE: HudFieldTable<HudQuickMenu> = {
-  list: { type: 'object', of: 'list', group: 'content', required: true, label: { key: 'hud:schema.quick.list' } },
+  list: {
+    type: 'lists', of: 'list', group: 'content', required: true,
+    label: { key: 'hud:schema.quick.list' }, note: { key: 'hud:schema.quick.list.note' },
+  },
   onRelease: {
     type: 'choice', group: 'buttons', required: true, choices: HUD_RELEASES, default: 'use',
     label: { key: 'hud:schema.quick.on-release' }, note: { key: 'hud:schema.quick.on-release.note' },
@@ -69,6 +72,22 @@ const QUICK_TABLE: HudFieldTable<HudQuickMenu> = {
   game: {
     type: 'choice', group: 'look', required: true, choices: HUD_GAME_SPEEDS, default: 'stop',
     label: { key: 'hud:schema.quick.game' },
+  },
+  slowStep: {
+    type: 'value', group: 'look', min: 16, default: 100, label: { key: 'hud:schema.quick.slow-step' },
+    note: { key: 'hud:schema.quick.slow-step.note' },
+  },
+  cancel: {
+    type: 'choice', group: 'buttons', choices: HUD_PRESSES, default: 'cancel',
+    label: { key: 'hud:schema.quick.cancel' }, note: { key: 'hud:schema.quick.cancel.note' },
+  },
+  repeatDelay: {
+    type: 'value', group: 'buttons', min: 0, default: 350, label: { key: 'hud:schema.quick.repeat-delay' },
+    note: { key: 'hud:schema.quick.repeat-delay.note' },
+  },
+  repeatEvery: {
+    type: 'value', group: 'buttons', min: 0, default: 120, label: { key: 'hud:schema.quick.repeat-every' },
+    note: { key: 'hud:schema.quick.repeat-every.note' },
   },
   veil: VEIL_FIELD,
   playHud: PLAY_HUD_FIELD,

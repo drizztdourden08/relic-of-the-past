@@ -23,7 +23,7 @@ const flexSlotAt = (
   host: PlacedNode, placed: readonly PlacedNode[], point: StagePoint, sourceId: string,
 ): FlexSlotAt => {
   const node = host.node as HudContainer;
-  const isRow = node.layout !== 'grid' && node.direction === 'row';
+  const isRow = 'direction' in node && node.direction === 'row';
   const spans = spansOf(node, placed, sourceId, isRow);
   const along = isRow ? point.x : point.y;
   const passed = spans.filter((span) => (span.start + span.end) / 2 < along);

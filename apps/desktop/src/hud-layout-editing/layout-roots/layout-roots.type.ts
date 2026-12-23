@@ -8,7 +8,6 @@ interface LayoutRoot {
   key: string;
   path: RootPath;
   label: MessageKey;
-  name: string;
   node: HudContainer;
 }
 
@@ -21,6 +20,7 @@ type LayoutChange = (doc: HudLayout) => HudLayout;
 
 interface CurrentRoot {
   key: string;
+  picked: string;
   roots: readonly LayoutRoot[];
   doc: HudLayout;
   open: (key: string) => void;

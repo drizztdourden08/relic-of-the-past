@@ -2,8 +2,7 @@
 import { SCREEN_KEY } from './layout-roots.constants';
 import { focusRoot } from './focus-root';
 import { layoutRootsOf } from './layout-roots-of';
-import { valueAt } from './value-at';
-import { withValueAt } from './with-value-at';
+import { withLayoutValue } from './with-layout-value';
 import type { HudLayout } from '@rotp/hud';
 import type { LayoutChange } from './layout-roots.type';
 
@@ -12,9 +11,7 @@ const editRoot = (layout: HudLayout, key: string, change: LayoutChange): HudLayo
   if (!root || root.key === SCREEN_KEY) return change(layout);
   const focused = focusRoot(layout, key);
   const next = change(focused);
-  if (next.screen === focused.screen) return layout;
-  const [top = SCREEN_KEY, ...rest] = root.path;
-  return { ...layout, [top]: withValueAt(valueAt(layout, [top]), rest, next.screen) };
+  return next.screen === focused.screen ? layout : withLayoutValue(layout, root.path, next.screen);
 };
 
 export { editRoot };

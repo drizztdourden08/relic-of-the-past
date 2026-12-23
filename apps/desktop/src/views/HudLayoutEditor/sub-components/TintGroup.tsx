@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Field, Select } from '@drizztdourden08/tessera/primitives';
-import { swatchOf, tintSummary } from '@app/hud-layout-editing/appearance-summary';
+import { tintSummary } from '@app/hud-layout-editing/appearance-summary';
+import { usePaintSwatch } from '@app/hud-layout-editing/palette';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
 import { PaintField } from './PaintField';
 import { SubsectionGroup } from './SubsectionGroup';
@@ -11,6 +12,7 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const TintGroup = (props: StyleGroupProps) => {
   const t = useT();
+  const swatchOf = usePaintSwatch();
   const { style, setStyle, open, onToggle, onEnable, scope, insideRepeat } = props;
   const { tint } = style;
 

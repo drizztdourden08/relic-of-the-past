@@ -1,16 +1,18 @@
 /* @layer shared-hud @kind types */
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { HudAction, HudElementSpec } from '../types';
+import type { HudAction, HudElementSpec, HudInputKind } from '../types';
 
 type HudFieldType =
   | 'value' | 'expr' | 'integer' | 'step' | 'flag' | 'choice' | 'text' | 'words' | 'paint' | 'style' | 'motion'
-  | 'node' | 'page' | 'list-ref' | 'picture' | 'names' | 'play-hud' | 'action' | 'object' | 'objects' | 'root' | 'custom';
+  | 'node' | 'page' | 'app-page' | 'list-ref' | 'picture' | 'names' | 'play-hud' | 'action' | 'object' | 'objects'
+  | 'lists' | 'root' | 'custom';
 
 type HudFieldGroup =
   | 'identity' | 'placement' | 'size' | 'look' | 'motion' | 'content' | 'cursor' | 'buttons' | 'when' | 'tree';
 
 type HudTableName =
-  | 'focus' | 'neighbours' | 'press' | 'state' | 'list' | 'sort' | 'menu' | 'page' | 'quick' | 'veil' | 'pose';
+  | 'focus' | 'neighbours' | 'press' | 'state' | 'list' | 'sort' | 'menu' | 'page' | 'quick' | 'veil' | 'pose' | 'frame'
+  | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing';
 
 interface HudFieldChoice<T extends string = string> { value: T; label: Message }
 
@@ -45,6 +47,12 @@ type HudElementTable = {
 
 interface HudElementKind extends HudElementDef { type: HudElementType; fields: readonly HudField[] }
 
+type HudInputDef = Pick<HudFieldDef, 'type' | 'label' | 'choices'>;
+
+type HudInputTable = Readonly<Record<HudInputKind, HudInputDef>>;
+
+interface HudInputEntry extends HudInputDef { kind: HudInputKind }
+
 type HudActionName = HudAction['do'];
 
 type HudActionTable = {
@@ -58,6 +66,7 @@ type HudActionTable = {
 interface HudActionEntry { do: HudActionName; label: Message; note?: Message; fields: readonly HudField[] }
 
 export type {
-  HudActionEntry, HudActionName, HudActionTable, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable,
-  HudFieldType, HudElementKind, HudElementDef, HudElementFamily, HudElementTable, HudElementType, HudTableName,
+  HudActionEntry, HudActionName, HudActionTable, HudElementDef, HudElementFamily, HudElementKind, HudElementTable,
+  HudElementType, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable, HudFieldType, HudInputEntry,
+  HudInputTable, HudTableName,
 };

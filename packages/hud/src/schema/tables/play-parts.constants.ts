@@ -32,6 +32,13 @@ const TEXT_PART: HudElementTable['text'] = {
       type: 'choice', group: 'content', label: { key: 'hud:schema.text.letter-case' },
       choices: [{ value: 'upper', label: { key: 'hud:schema.letter-case.upper' } }],
     },
+    wrap: {
+      type: 'flag', group: 'content', label: { key: 'hud:schema.text.wrap' }, note: { key: 'hud:schema.text.wrap.note' },
+    },
+    lines: {
+      type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.text.lines' },
+      note: { key: 'hud:schema.text.lines.note' },
+    },
   },
 };
 
@@ -72,6 +79,10 @@ const PLAY_PARTS: Pick<
     fields: {
       file: customField({ key: 'hud-editor:paint-body.label.file' }, true),
       box: customField({ key: 'hud-editor:box-model-field.label.box' }),
+      outline: {
+        type: 'flag', group: 'content', label: { key: 'hud:schema.sprite.outline' },
+        note: { key: 'hud:schema.sprite.outline.note' },
+      },
     },
   },
   spacer: { family: 'logic', label: { key: 'hud-editing:toolbar.spacer' }, fields: {} },

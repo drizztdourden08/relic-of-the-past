@@ -7,6 +7,7 @@ import type { HudContainer, HudNode } from '../../types/hud-node';
 
 const isFlowContainer = (node: HudNode): boolean => (
   node.kind === 'container'
+  && node.layout !== 'ring'
   && (node.layout !== 'grid' || !isOverlay(node))
 );
 

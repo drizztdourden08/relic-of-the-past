@@ -1,13 +1,14 @@
 /* @layer shared-hud @kind logic */
 import { validateValue } from '../validate-value';
 import type { Issues } from '../validate-box';
+import type { ValueContext } from '../validate-value.type';
 
-const exprAt = (value: unknown, path: string, issues: Issues, insideRepeat: boolean): string | undefined => {
+const exprAt = (value: unknown, path: string, issues: Issues, context: ValueContext): string | undefined => {
   if (typeof value !== 'string' || !value.trim()) {
     issues.push(`${path}: expected a non-empty expression string`);
     return undefined;
   }
-  const checked = validateValue({ from: 'data', expr: value }, path, issues, { insideRepeat });
+  const checked = validateValue({ from: 'data', expr: value }, path, issues, context);
   return checked === undefined ? undefined : value;
 };
 

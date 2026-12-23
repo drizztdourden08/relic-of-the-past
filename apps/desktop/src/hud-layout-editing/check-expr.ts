@@ -15,7 +15,7 @@ const readExpr = (source: string, context: ExprContext): ExprReading => {
 
   const unknown = compiled.expr.variables.find((name) => !knownIn(name, context));
   if (unknown !== undefined) {
-    const suggestion = suggestVariableName(unknown, context.insideRepeat);
+    const suggestion = suggestVariableName(unknown, context.insideRepeat, context.extraNames);
     return { problem: explainUnknownName(source, unknown, suggestion), reads: compiled.expr.variables };
   }
   return { problem: null, reads: compiled.expr.variables };

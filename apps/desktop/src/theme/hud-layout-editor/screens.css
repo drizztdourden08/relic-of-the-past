@@ -1,0 +1,43 @@
+/* @layer renderer-components @kind style */
+
+.hud-screens,
+.hud-palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hud-screens__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.hud-palette__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  border: var(--border-width-thin) solid var(--c-border);
+  border-radius: var(--radius-sm);
+}
+
+.hud-palette__head,
+.hud-part-input__foot {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-part-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-left: var(--space-xs);
+  border-left: var(--border-width-thick) solid var(--c-border);
+}
+
+.hud-part-input[data-own='true'] {
+  border-left-color: var(--c-primary);
+}

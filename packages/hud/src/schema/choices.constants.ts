@@ -1,6 +1,9 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
-import type { HudBarSpec, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudQuickMenu } from '../types';
+import type {
+  HudBarSpec, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudNoticeAnchor,
+  HudNoticeStack, HudQuickMenu,
+} from '../types';
 
 const HUD_SIDES = choicesOf<'up' | 'down' | 'left' | 'right'>({
   up: { key: 'hud:schema.side.up' },
@@ -87,7 +90,34 @@ const HUD_SCROLLS = choicesOf<'x' | 'y'>({
   y: { key: 'hud:schema.scroll.y' },
 });
 
+const HUD_CORNERS = choicesOf<HudCorner>({
+  round: { key: 'hud:schema.corner.round' },
+  cut: { key: 'hud:schema.corner.cut' },
+});
+
+const HUD_FRAMES = choicesOf<HudFrameArt>({
+  green: { key: 'hud:schema.frame.green' },
+  blue: { key: 'hud:schema.frame.blue' },
+  yellow: { key: 'hud:schema.frame.yellow' },
+  grey: { key: 'hud:schema.frame.grey' },
+  red: { key: 'hud:schema.frame.red' },
+});
+
+const HUD_NOTICE_ANCHORS = choicesOf<HudNoticeAnchor>({
+  'top-left': { key: 'hud:schema.anchor.top-left' },
+  top: { key: 'hud:schema.anchor.top' },
+  'top-right': { key: 'hud:schema.anchor.top-right' },
+  'bottom-left': { key: 'hud:schema.anchor.bottom-left' },
+  bottom: { key: 'hud:schema.anchor.bottom' },
+  'bottom-right': { key: 'hud:schema.anchor.bottom-right' },
+});
+
+const HUD_NOTICE_STACKS = choicesOf<HudNoticeStack>({
+  down: { key: 'hud:schema.side.down' },
+  up: { key: 'hud:schema.side.up' },
+});
+
 export {
-  HUD_BAR_WAYS, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS, HUD_POSES, HUD_PRESSES, HUD_RELEASES,
-  HUD_SCROLLS, HUD_SIDES,
+  HUD_BAR_WAYS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
+  HUD_NOTICE_ANCHORS, HUD_NOTICE_STACKS, HUD_POSES, HUD_PRESSES, HUD_RELEASES, HUD_SCROLLS, HUD_SIDES,
 };

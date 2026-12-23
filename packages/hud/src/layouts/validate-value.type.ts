@@ -2,6 +2,7 @@
 interface ValueContext {
   insideRepeat?: boolean;
   extraNames?: readonly string[];
+  texts?: readonly string[];
 }
 
 export type { ValueContext };

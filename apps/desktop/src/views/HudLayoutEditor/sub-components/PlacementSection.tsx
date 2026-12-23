@@ -9,8 +9,11 @@ import type { PlacementSectionProps } from './PlacementSection.type';
 import { useT } from '@drizztdourden08/brock-react';
 import type { Translate } from '@app/hud-layout-editing/translate.type';
 
-const engineOf = (parent: HudContainer, t: Translate): string =>
-  (parent.layout === 'grid' ? t('hud-editor:placement.engine.grid') : t('hud-editor:placement.engine.flex', { direction: parent.direction }));
+const engineOf = (parent: HudContainer, t: Translate): string => {
+  if (parent.layout === 'grid') return t('hud-editor:placement.engine.grid');
+  if (parent.layout === 'ring') return t('hud-editor:placement.engine.ring');
+  return t('hud-editor:placement.engine.flex', { direction: parent.direction });
+};
 
 const reasonOf = (parent: HudContainer | null, t: Translate): string =>
   (parent

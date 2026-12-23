@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind types */
-import type { GlyphPack } from '@rotp/input-mapping';
 import type { HudElementSpec } from '@rotp/hud';
+import type { SlotValueFieldProps } from './SlotValueField.type';
 
-interface SlotContentProps {
-  spec: Extract<HudElementSpec, { type: 'slot' }>;
-  onChange: (patch: Partial<Extract<HudElementSpec, { type: 'slot' }>>) => void;
-  glyphPacks: readonly GlyphPack[];
+type SlotSpec = Extract<HudElementSpec, { type: 'slot' }>;
+
+interface SlotContentProps extends Pick<SlotValueFieldProps, 'glyphPacks' | 'scope' | 'insideRepeat'> {
+  spec: SlotSpec;
+  onChange: (patch: Partial<SlotSpec>) => void;
 }
 
 export type { SlotContentProps };
