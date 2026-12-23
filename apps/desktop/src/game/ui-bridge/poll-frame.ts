@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameUIState } from '@rotp/game-data';
 import { wasmGetGameUIState, pollHapticState, parseGameUIBuffer, stateChanged, pollDialogFrame, reassertAfterSaveLoad, uiBridgeState } from '@rotp/game-core';
-import { observeGear } from '../gear-ownership';
 
 const repairAfterSaveFileLoad = (prev: GameUIState | null, next: GameUIState): void => {
   const leftTitle = prev?.mode === 'title' && next.mode !== 'title';
@@ -18,7 +17,6 @@ const pollFrame = (): void => {
     const { prevState } = uiBridgeState;
     if (!prevState || stateChanged(prevState, state)) {
       repairAfterSaveFileLoad(prevState, state);
-      observeGear(state, prevState);
       uiBridgeState.prevState = state;
       uiBridgeState.storeUpdater?.(state);
     }

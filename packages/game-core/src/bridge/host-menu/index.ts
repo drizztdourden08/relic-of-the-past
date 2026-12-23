@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { wasmHostGearOwned } from './wasm-host-gear-owned';
 export { wasmHostMenuClose } from './wasm-host-menu-close';
 export { wasmHostMenuIsHolding } from './wasm-host-menu-is-holding';
 export { wasmHostMenuSave } from './wasm-host-menu-save';

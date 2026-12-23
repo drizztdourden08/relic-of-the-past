@@ -1,8 +1,13 @@
 /* @layer bridge-wasm @kind logic */
+import { wasmHostGearOwned } from '../bridge/host-menu';
+import { GEAR_KIND_ARG } from '../host-menu/host-menu.constants';
 import type { GearTiers } from './gear-ownership.type';
-import { NO_GEAR, PINNED_SLOT_KEY } from './gear-ownership.constants';
-import { gearOwnershipState } from './gear-ownership-state';
 
-const ownedMax = (): GearTiers => ({ ...NO_GEAR, ...gearOwnershipState.record[PINNED_SLOT_KEY] });
+const ownedMax = (): GearTiers => ({
+  sword: wasmHostGearOwned(GEAR_KIND_ARG.sword),
+  shield: wasmHostGearOwned(GEAR_KIND_ARG.shield),
+  mail: wasmHostGearOwned(GEAR_KIND_ARG.mail),
+  bow: wasmHostGearOwned(GEAR_KIND_ARG.bow),
+});
 
 export { ownedMax };
