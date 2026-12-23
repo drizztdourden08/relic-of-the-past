@@ -88,10 +88,6 @@ interface CopyScreenSource {
   readonly targetDigits: number;
 }
 
-/**
- * The 2bpp HUD tiles a cartridge loads past its three HUD sheets: `count` tiles of 16 bytes at `address`,
- * which its pause words name from BG3 tile `firstTile` on.
- */
 interface HudExtraTilesSource {
   readonly address: number;
   readonly count: number;
