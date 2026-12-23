@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DEFAULT_TURBO_SPEED, formatTurboSpeed } from '@rotp/game-core';
 import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog-speed';
+import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';
 
@@ -31,11 +32,13 @@ const SAVING_SECTION: SettingsSection = {
 const GAMEPLAY_SECTION: SettingsSection = {
   title: msg('data-manager:settings-sections.title.gameplay'),
   keys: [
+    { key: 'walkSpeed', label: msg('data-manager:settings-sections.label.walk-speed'), format: (v) => formatWalkSpeed(Number(v ?? 1)) },
     { key: 'turnWhileDashing', label: msg('data-manager:settings-sections.label.turn-while-dashing') },
     { key: 'allowDiving', label: msg('data-manager:settings-sections.label.allow-diving') },
     { key: 'mirrorToDarkworld', label: msg('data-manager:settings-sections.label.mirror-to-darkworld') },
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
     { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
+    { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
     { key: 'disableLowHealthBeep', label: msg('data-manager:settings-sections.label.disable-low-health-beep') },
     { key: 'skipIntroOnKeypress', label: msg('data-manager:settings-sections.label.skip-intro-on-keypress') },
     { key: 'showMaxItemsInYellow', label: msg('data-manager:settings-sections.label.show-max-items-in-yellow') },

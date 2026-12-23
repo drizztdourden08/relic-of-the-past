@@ -1,21 +1,24 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useEffect, useState } from 'react';
-import type { NameTable, PauseLabelKey } from '@rotp/languages';
+import type { PauseLabelKey } from '@rotp/languages';
 import { defaultPauseNames } from '@rotp/languages';
 import { getActiveProfileId } from '@app/game';
 import { loadNameTable } from './load-name-table';
-import type { LocalizedNames } from '../PauseMenuView.type';
+import { ABILITY_SLOT_PREFIX, LABEL_SLOT_PREFIX } from '../PauseMenuView.constants';
+import type { LocalizedNames, SetPauseNames } from '../PauseMenuView.type';
 
 const pick = (value: string | undefined, fallback: string): string =>
   (value?.trim() ? value : fallback);
 
 const useLocalizedNames = (): LocalizedNames => {
   const profileId = getActiveProfileId();
-  const [table, setTable] = useState<NameTable | null>(null);
+  const [names, setNames] = useState<SetPauseNames | null>(null);
+  const table = names?.table;
+  const typed = names?.typed;
 
   useEffect(() => {
     let live = true;
-    void loadNameTable(profileId).then((next) => { if (live) setTable(next); });
+    void loadNameTable(profileId).then((next) => { if (live) setNames(next); });
     return () => { live = false; };
   }, [profileId]);
 
@@ -31,9 +34,12 @@ const useLocalizedNames = (): LocalizedNames => {
     pick(table?.bottles[content], defaultPauseNames.bottles[content] ?? ''), [table]);
 
   const label = useCallback((key: PauseLabelKey): string =>
-    pick(table?.labels[key], defaultPauseNames.labels[key]), [table]);
+    pick(typed?.[`${LABEL_SLOT_PREFIX}${key}`], pick(table?.labels[key], defaultPauseNames.labels[key])), [table, typed]);
 
-  return { itemName, bottleName, label };
+  const ability = useCallback((id: string): string =>
+    pick(typed?.[`${ABILITY_SLOT_PREFIX}${id}`], ''), [typed]);
+
+  return { itemName, bottleName, label, ability };
 };
 
 export { useLocalizedNames };

@@ -18,7 +18,6 @@ interface SettingsEffectDeps extends ParentCallbacks {
   changedKeys: (keyof GameSettings)[];
   restartToastShownRef: React.RefObject<boolean>;
   restartMessage: string;
-  setFullscreen: (on: boolean) => void;
 }
 
 interface SettingsBridgeDeps {

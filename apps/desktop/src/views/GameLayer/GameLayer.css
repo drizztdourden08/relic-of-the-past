@@ -8,6 +8,7 @@
   background: var(--c-bg);
   z-index: 0;
   overflow: hidden;
+  outline: none;
 }
 
 .game-layer__canvas {

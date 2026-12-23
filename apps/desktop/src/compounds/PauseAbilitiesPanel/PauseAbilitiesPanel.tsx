@@ -3,13 +3,14 @@ import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
 import { PauseButtonLabel } from '../../composites/PauseButtonLabel';
 import { PauseEquipSlot } from '../../composites/PauseEquipSlot';
-import { PauseLabel } from '../../primitives/PauseLabel';
-import { INNER_COLS, INNER_ROWS } from './PauseAbilitiesPanel.constants';
+import { PauseHeading } from '../../composites/PauseHeading';
+import { GLYPH_SIZE } from '../../composites/PauseText';
+import { HEADING_INSET, INNER_COLS, INNER_ROWS } from './PauseAbilitiesPanel.constants';
 import type { PauseAbilitiesPanelProps } from './PauseAbilitiesPanel.type';
 import { AbilityGrid } from './sub-components/AbilityGrid';
 
 const PauseAbilitiesPanel = (props: PauseAbilitiesPanelProps) => {
-  const { gloves, boots, flippers, moonPearl, abilityFlags, scale, spritesBase, className } = props;
+  const { gloves, boots, flippers, moonPearl, abilityFlags, headings, abilityWords, scale, spritesBase, className } = props;
   const tile = 8 * scale;
 
   return (
@@ -19,7 +20,10 @@ const PauseAbilitiesPanel = (props: PauseAbilitiesPanelProps) => {
         <PauseButtonLabel button="a" scale={scale} spritesBase={spritesBase} />
       </HudBox>
 
-      <AbilityGrid abilityFlags={abilityFlags} liftLevel={gloves + 1} tile={tile} spritesBase={spritesBase} />
+      <AbilityGrid
+        abilityFlags={abilityFlags} abilityWords={abilityWords} liftLevel={gloves + 1}
+        tile={tile} spritesBase={spritesBase}
+      />
 
       <HudBox style={{
         position: 'absolute',
@@ -35,8 +39,11 @@ const PauseAbilitiesPanel = (props: PauseAbilitiesPanelProps) => {
         <PauseEquipSlot type="moonPearl" level={moonPearl} scale={scale} spritesBase={spritesBase} />
       </HudBox>
     </PauseBorderBox>
-    <HudBox style={{ position: 'absolute', top: 0, left: tile * 2, zIndex: 1, background: 'black' }}>
-      <PauseLabel name="do" tiles={2} scale={scale} spritesBase={spritesBase} />
+    <HudBox style={{ position: 'absolute', top: 0, left: tile * HEADING_INSET, zIndex: 1, background: 'black' }}>
+      <PauseHeading
+        name="do" tiles={2} word={headings?.do} fit={(INNER_COLS - HEADING_INSET) * GLYPH_SIZE}
+        scale={scale} spritesBase={spritesBase}
+      />
     </HudBox>
     </HudBox>
   );

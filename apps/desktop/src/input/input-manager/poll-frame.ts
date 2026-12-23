@@ -3,8 +3,11 @@ import { routeInputFrame } from '../frame-router';
 import { isAutomationLaunch } from '@drizztdourden08/brock-react';
 import type { InputManager } from './input-manager';
 import { notifyQuietly } from '@rotp/input-mapping';
+import { liveSettingsNow } from '@app/game/live-settings';
 
-const inputEligible = (): boolean => document.hasFocus() || isAutomationLaunch();
+const windowHasFocus = (): boolean => document.hasFocus() || isAutomationLaunch();
+
+const unfocusedInputAllowed = (): boolean => liveSettingsNow()?.inputWhileUnfocused === true;
 
 const publishStates = (m: InputManager): void => {
   if (m.stateListeners.size === 0) return;
@@ -18,9 +21,10 @@ const publishStates = (m: InputManager): void => {
 const pollFrame = (m: InputManager): void => {
   if (!m.running) return;
 
-  const windowFocused = inputEligible();
+  const windowFocused = windowHasFocus();
+  const gameInputLive = !m.inputSuppressed && (windowFocused || unfocusedInputAllowed());
 
-  if (windowFocused && !m.pauseManager.isPaused && !m.inputSuppressed) {
+  if (gameInputLive && !m.pauseManager.isPaused) {
     routeInputFrame(m);
   }
 
@@ -28,7 +32,7 @@ const pollFrame = (m: InputManager): void => {
     m.rawDispatcher.emitHidEvents(m.hidStates);
   }
 
-  if (windowFocused && !m.inputSuppressed && m.functionActions.hasMappedGamepadButtons) {
+  if (gameInputLive && m.functionActions.hasMappedGamepadButtons) {
     m.functionActions.checkGamepads(m.hidStates, m.allowed);
   }
 

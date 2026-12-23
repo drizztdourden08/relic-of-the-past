@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "引き伸ばし",
   "option.viewport-modes.fill.hint": "ウィンドウ全体を埋めるように映像を引き伸ばします。",
   "section.window.title": "ウィンドウ",
-  "start-fullscreen.label": "全画面で開始",
-  "start-fullscreen.description": "ゲーム開始時に自動で全画面にします",
   "viewport-constraint.label": "ビューポート",
   "viewport-constraint.description": "ゲームキャンバスとウィンドウの関係を設定します",
   "pixel-perfect.label": "ピクセルパーフェクト",

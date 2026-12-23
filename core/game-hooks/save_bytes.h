@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41E-0xF41F, 0xF45D-0xF4FD) are free.
+// 0xF41F, 0xF45D-0xF4FD) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -84,6 +84,13 @@
 // so this is the one place it survives until the pickup.
 #define SRM_SWORD_AT_SMITHS 0xF41D
 
+// ─── 0xF41E: mushroom_held.c, the Mushroom behind the Magic Powder ───
+// 1 while a Mushroom is held together with the Magic Powder, 0 otherwise. Both items live in
+// one native byte (0xF344: 1 Mushroom, 2 Powder), so a byte that reads Powder has no room to
+// say a Mushroom is held too. Read only while that byte reads Powder, and written only while
+// a randomizer grant seam is open. Zero on a vanilla file.
+#define SRM_MUSHROOM_BEHIND_POWDER 0xF41E
+
 // ─── 0xF420-0xF43E: shop_table.c, sold counters ───
 // One byte per canonical shelf slot: how many of that slot's armed steps have been
 // bought. A plain byte, not a bit dance, so a counter read is one load.
@@ -132,8 +139,10 @@ _Static_assert(SRM_WISH_POND_THROWS >= SRM_POND_THROWS + 1,
                "wish pond throw counters overlap the rupee pond throw counter");
 _Static_assert(SRM_SWORD_AT_SMITHS >= SRM_WISH_POND_THROWS + SRM_WISH_POND_THROWS_COUNT,
                "the smiths' sword overlaps the wish pond throw counters");
-_Static_assert(SRM_SHOP_SOLD >= SRM_SWORD_AT_SMITHS + 1,
-               "shelf sold counters overlap the smiths' sword");
+_Static_assert(SRM_MUSHROOM_BEHIND_POWDER >= SRM_SWORD_AT_SMITHS + 1,
+               "the Mushroom behind the Powder overlaps the smiths' sword");
+_Static_assert(SRM_SHOP_SOLD >= SRM_MUSHROOM_BEHIND_POWDER + 1,
+               "shelf sold counters overlap the Mushroom behind the Powder");
 _Static_assert(SRM_EVENT_LEDGER >= SRM_SHOP_SOLD + SRM_SHOP_SOLD_COUNT,
                "event ledger overlaps the shelf sold counters");
 _Static_assert(SRM_AP_RECEIVED_INDEX >= SRM_EVENT_LEDGER + SRM_EVENT_LEDGER_COUNT,

@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind barrel */
 export { PauseText } from './PauseText';
+export { hasRaisedMark } from './behavior/has-raised-mark';
 export {
   GLYPH_SIZE,
   PAUSE_FOCUS_COLOR,

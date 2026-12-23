@@ -7,6 +7,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   ...DEFAULT_BASE_SETTINGS,
   ...GAME_DEFAULTS,
   syncedRateInFullscreen: detectHost() === 'capacitor',
+  notifyCheckFound: detectHost() !== 'capacitor',
 };
 
 export { DEFAULT_SETTINGS };

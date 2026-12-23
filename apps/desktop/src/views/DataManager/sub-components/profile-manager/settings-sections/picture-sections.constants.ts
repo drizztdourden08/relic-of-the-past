@@ -13,7 +13,6 @@ const DISPLAY_SECTION: SettingsSection = {
     { key: 'widescreenVisualFixes', label: msg('data-manager:settings-sections.label.widescreen-visual-fixes') },
     { key: 'windowMode', label: msg('data-manager:settings-sections.label.window-mode'), format: (v, t) => capitalizeSetting(v, 'windowed', t) },
     { key: 'displayMonitor', label: msg('data-manager:settings-sections.label.display-monitor'), format: (v, t) => (v ? String(v) : t('data-manager:settings-sections.value.current')) },
-    { key: 'startFullscreen', label: msg('data-manager:settings-sections.label.start-fullscreen') },
     { key: 'viewportConstraint', label: msg('data-manager:settings-sections.label.viewport-constraint'), format: (v, t) => capitalizeSetting(v, 'none', t) },
     { key: 'pixelPerfect', label: msg('data-manager:settings-sections.label.pixel-perfect') },
     { key: 'syncedRateInFullscreen', label: msg('data-manager:settings-sections.label.synced-rate-in-fullscreen') },

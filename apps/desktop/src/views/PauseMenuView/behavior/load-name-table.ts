@@ -5,10 +5,12 @@ import type { LanguageSet, NameTable } from '@rotp/languages';
 import { listProfiles } from '@app/storage/profile-store';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { platformFiles } from '@app/storage/platform-files';
+import { PAUSE_NAMES_GROUP } from '../PauseMenuView.constants';
+import type { SetPauseNames } from '../PauseMenuView.type';
 import type { ProfileText } from './load-name-table.type';
 
 const textByProfile = new Map<string, Promise<ProfileText | null>>();
-const tableByText = new Map<string, Promise<NameTable | null>>();
+const namesByText = new Map<string, Promise<SetPauseNames | null>>();
 
 const readProfileText = (profileId: string): Promise<ProfileText | null> => {
   const cached = textByProfile.get(profileId);
@@ -35,21 +37,26 @@ const withPackNames = async (set: LanguageSet, namePacks: string[]): Promise<Nam
   }
 };
 
-const readTable = ({ languageId, namePacks }: ProfileText): Promise<NameTable | null> => {
+const readSetNames = async (set: LanguageSet, namePacks: string[]): Promise<SetPauseNames> => ({
+  table: await withPackNames(set, namePacks),
+  typed: set.text?.[PAUSE_NAMES_GROUP] ?? {},
+});
+
+const readNames = ({ languageId, namePacks }: ProfileText): Promise<SetPauseNames | null> => {
   const key = [languageId, ...namePacks].join('\n');
-  const cached = tableByText.get(key);
+  const cached = namesByText.get(key);
   if (cached) return cached;
   const pending = getLanguageSet(languageId)
-    .then((set) => (set ? withPackNames(set, namePacks) : null))
+    .then((set) => (set ? readSetNames(set, namePacks) : null))
     .catch(() => null);
-  tableByText.set(key, pending);
+  namesByText.set(key, pending);
   return pending;
 };
 
-const loadNameTable = async (profileId: string | null): Promise<NameTable | null> => {
+const loadNameTable = async (profileId: string | null): Promise<SetPauseNames | null> => {
   if (!profileId) return null;
   const text = await readProfileText(profileId);
-  return text ? readTable(text) : null;
+  return text ? readNames(text) : null;
 };
 
 export { loadNameTable };

@@ -10,6 +10,7 @@ import { useCanvasDisplaySize } from './behavior/useCanvasDisplaySize';
 import { useCanvasBufferSize } from './behavior/useCanvasBufferSize';
 import { useEdgeGlowLoop } from './behavior/useEdgeGlowLoop';
 import { useGameBoot } from './behavior/useGameBoot';
+import { useGameViewFocus } from './behavior/useGameViewFocus';
 import { usePauseWhenAway } from './behavior/usePauseWhenAway';
 import { usePublishFitSize } from './behavior/usePublishFitSize';
 import { useShadowCastingLoop } from './behavior/useShadowCastingLoop';
@@ -49,9 +50,10 @@ const GameLayer = (props: GameLayerProps) => {
   useShadowCastingLoop({ status, canvasKey, canvasRef, shadowCanvasRef, shadowRendererRef, shadowProjectRef, shadowCastingRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
+  useGameViewFocus(containerRef, status);
 
   return (
-    <Box className="game-layer" ref={containerRef} data-align={align}>
+    <Box className="game-layer" ref={containerRef} data-align={align} tabIndex={-1}>
       {status === 'error' && (
         <Box className="game-layer__status-overlay">
           <Text className="game-layer__status-text game-layer__status-text--error">{t('views-game-layer:status.error', { error: text(error ?? '') })}</Text>

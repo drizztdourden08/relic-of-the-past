@@ -42,8 +42,10 @@ import app_nl_settings_graphics from '../../src/locales/nl/settings-graphics.jso
 import app_nl_settings_haptics from '../../src/locales/nl/settings-haptics.json';
 import app_nl_settings_hud from '../../src/locales/nl/settings-hud.json';
 import app_nl_settings_mobile from '../../src/locales/nl/settings-mobile.json';
+import app_nl_settings_notifications from '../../src/locales/nl/settings-notifications.json';
 import app_nl_settings_online from '../../src/locales/nl/settings-online.json';
 import app_nl_settings_picture from '../../src/locales/nl/settings-picture.json';
+import app_nl_settings_startup from '../../src/locales/nl/settings-startup.json';
 import app_nl_settings_window from '../../src/locales/nl/settings-window.json';
 import app_nl_tessera from '../../src/locales/nl/tessera.json';
 import app_nl_tools from '../../src/locales/nl/tools.json';
@@ -114,8 +116,10 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'settings-haptics', kind: 'app', messages: app_nl_settings_haptics },
   { locale: 'nl', namespace: 'settings-hud', kind: 'app', messages: app_nl_settings_hud },
   { locale: 'nl', namespace: 'settings-mobile', kind: 'app', messages: app_nl_settings_mobile },
+  { locale: 'nl', namespace: 'settings-notifications', kind: 'app', messages: app_nl_settings_notifications },
   { locale: 'nl', namespace: 'settings-online', kind: 'app', messages: app_nl_settings_online },
   { locale: 'nl', namespace: 'settings-picture', kind: 'app', messages: app_nl_settings_picture },
+  { locale: 'nl', namespace: 'settings-startup', kind: 'app', messages: app_nl_settings_startup },
   { locale: 'nl', namespace: 'settings-window', kind: 'app', messages: app_nl_settings_window },
   { locale: 'nl', namespace: 'tessera', kind: 'app', messages: app_nl_tessera },
   { locale: 'nl', namespace: 'tools', kind: 'app', messages: app_nl_tools },

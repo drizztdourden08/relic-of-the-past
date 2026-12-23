@@ -4,6 +4,7 @@ import { BUNDLE_FIXES } from '@rotp/features';
 import { offscreenEnemyMode } from '../settings';
 import { rendersExtended } from '../ratio-capability';
 import { LANG_GRAPHICS_KEYS } from '../live-settings-feature-words.constants';
+import { walkSpeedMode } from '../walk-speed';
 import { GAME_CHANGING_FIX_BUNDLE, RAW_FEATURE_KEYS, WIDESCREEN_FIX_BUNDLE } from './live-settings-gate.constants';
 
 const derivedFeatureIds = (s: GameSettings): string[] => {
@@ -14,6 +15,7 @@ const derivedFeatureIds = (s: GameSettings): string[] => {
   if (s.titleScreen === 'original' && s.originalTitle === 'ja') ids.push('jaTitleScreen');
   if (LANG_GRAPHICS_KEYS.some((key) => s[key] === true)) ids.push('languageScreens');
   if (s.widescreenPlayArea === true) ids.push('widescreenPlayArea');
+  if (walkSpeedMode(s.walkSpeed) !== 0) ids.push('walkSpeed');
   return ids;
 };
 

@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind test */
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, mergeSettings } from '@rotp/game-core';
+import { mergeSettings } from '@rotp/game-core';
+import { DEFAULT_SETTINGS } from '@app/settings.constants';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import { transformSettingsPatch } from '@app/settings-effects/transform-settings-patch';
 import { buildRandomizerConfig, freshRandomizerForm } from '@app/views/DataManager/sub-components/profile-manager/build-randomizer-config';

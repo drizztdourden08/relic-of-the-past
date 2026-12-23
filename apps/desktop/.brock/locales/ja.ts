@@ -42,8 +42,10 @@ import app_ja_settings_graphics from '../../src/locales/ja/settings-graphics.jso
 import app_ja_settings_haptics from '../../src/locales/ja/settings-haptics.json';
 import app_ja_settings_hud from '../../src/locales/ja/settings-hud.json';
 import app_ja_settings_mobile from '../../src/locales/ja/settings-mobile.json';
+import app_ja_settings_notifications from '../../src/locales/ja/settings-notifications.json';
 import app_ja_settings_online from '../../src/locales/ja/settings-online.json';
 import app_ja_settings_picture from '../../src/locales/ja/settings-picture.json';
+import app_ja_settings_startup from '../../src/locales/ja/settings-startup.json';
 import app_ja_settings_window from '../../src/locales/ja/settings-window.json';
 import app_ja_tessera from '../../src/locales/ja/tessera.json';
 import app_ja_tools from '../../src/locales/ja/tools.json';
@@ -114,8 +116,10 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'settings-haptics', kind: 'app', messages: app_ja_settings_haptics },
   { locale: 'ja', namespace: 'settings-hud', kind: 'app', messages: app_ja_settings_hud },
   { locale: 'ja', namespace: 'settings-mobile', kind: 'app', messages: app_ja_settings_mobile },
+  { locale: 'ja', namespace: 'settings-notifications', kind: 'app', messages: app_ja_settings_notifications },
   { locale: 'ja', namespace: 'settings-online', kind: 'app', messages: app_ja_settings_online },
   { locale: 'ja', namespace: 'settings-picture', kind: 'app', messages: app_ja_settings_picture },
+  { locale: 'ja', namespace: 'settings-startup', kind: 'app', messages: app_ja_settings_startup },
   { locale: 'ja', namespace: 'settings-window', kind: 'app', messages: app_ja_settings_window },
   { locale: 'ja', namespace: 'tessera', kind: 'app', messages: app_ja_tessera },
   { locale: 'ja', namespace: 'tools', kind: 'app', messages: app_ja_tools },

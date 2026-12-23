@@ -9,21 +9,24 @@ import { renderGraphicsControl } from './graphics/render-graphics-control';
 import { renderHapticsControl } from './haptics/render-haptics-control';
 import { renderHudControl } from './hud/render-hud-control';
 import { renderContributingControl } from './contributing/render-contributing-control';
+import { renderStartupControl } from './startup/render-startup-control';
+import { renderNotificationsControl } from './notifications/render-notifications-control';
 import { renderOnlineControl } from './online/render-online-control';
 import { isSettingDisabled } from './is-setting-disabled';
 import type { SettingsPatch } from './settings-controls.type';
 
 const renderSettingControl = (key: string, settings: GameSettings, onChange: SettingsPatch): ReactNode | null => {
   const ctx = { settings, onChange, disabled: isSettingDisabled(key, settings) };
-  return renderDisplayControl(key, ctx)
-    ?? renderGraphicsControl(key, ctx)
-    ?? renderGameplayControl(key, ctx)
-    ?? renderAudioControl(key, ctx)
-    ?? renderHudControl(key, ctx)
-    ?? renderHapticsControl(key, ctx)
-    ?? renderBugFixControl(key, ctx)
-    ?? renderOnlineControl(key, ctx)
-    ?? renderContributingControl(key);
+  const renderers = [
+    renderDisplayControl, renderGraphicsControl, renderGameplayControl, renderAudioControl,
+    renderHudControl, renderHapticsControl, renderBugFixControl, renderOnlineControl,
+    renderNotificationsControl, renderContributingControl, renderStartupControl,
+  ];
+  for (const render of renderers) {
+    const control = render(key, ctx);
+    if (control !== null && control !== undefined) return control;
+  }
+  return null;
 };
 
 export { renderSettingControl };

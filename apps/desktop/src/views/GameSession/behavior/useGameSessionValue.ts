@@ -19,6 +19,8 @@ import { useSaveStateSettings } from './useSaveStateSettings';
 import { useActiveNames } from '@app/game/record-text';
 import { useSettingsBridge } from './useSettingsBridge';
 import { useShellBridges } from './useShellBridges';
+import { useStartupFullscreen } from './useStartupFullscreen';
+import { useStartupLaunch } from './useStartupLaunch';
 import { useStartupVolume } from './useStartupVolume';
 import { useStoreLinks } from './useStoreLinks';
 
@@ -54,6 +56,8 @@ const useGameSessionValue = (): GameSessionValue => {
     },
   });
   useDebugLaunchHooks({ activeProfile: profileMgmt.activeProfile, loadProfileForGame: profileMgmt.loadProfileForGame, openNavWidget });
+  useStartupLaunch({ activeProfile: profileMgmt.activeProfile, loadProfileForGame: profileMgmt.loadProfileForGame });
+  useStartupFullscreen();
   useRandomizerRuntime();
   useLobbyWatchBoot(profileMgmt.profiles);
   useMsulOpen();

@@ -533,6 +533,7 @@
   "windows.moveWindow": "Flytta fönstret",
   "windows.moveHint": "Dra det, eller tryck på piltangenterna",
   "windows.view": "Visa",
+  "windows.peekHint": "Håll pekaren här eller tryck på Alt för att visa menyn",
   "views.group": "Gruppera",
   "views.groupBy": "Gruppera efter",
   "views.groupedBy": "Gruppering: {label}",

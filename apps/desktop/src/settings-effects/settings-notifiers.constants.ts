@@ -5,7 +5,6 @@ import type { SettingsNotifier } from './settings-notifiers.type';
 
 const SETTINGS_NOTIFIERS: readonly SettingsNotifier[] = [
   { keys: ['windowMode'], run: (next, deps) => deps.onWindowModeChange?.(next.windowMode) },
-  { keys: ['startFullscreen'], run: (next, deps) => deps.setFullscreen(Boolean(next.startFullscreen)) },
   {
     keys: ['viewportConstraint', 'aspectRatio'],
     run: (next, deps) => deps.onConstraintSettingsChange?.(next.viewportConstraint, next.aspectRatio),

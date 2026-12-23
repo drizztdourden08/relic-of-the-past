@@ -21,6 +21,7 @@ const DE_SCREEN_ADDRESSES: ScreenAddressTable = {
   nameGrid: { address: 0x8e9838, count: 128 },
   ...FR_DE_PAUSE,
   hudLifeRow: { address: 0x8dfdcb, count: 6 },
+  hudExtraTiles: { address: 0x8efa00, count: 96, firstTile: 0x200 },
   dungeonMapLabels: { address: 0x8af024, count: 744 },
   creditsDigits: { address: 0x8eebbb, count: 2 },
   endingCaptions: {

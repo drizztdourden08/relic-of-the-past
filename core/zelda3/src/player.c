@@ -5856,7 +5856,7 @@ void Link_HandleVelocity() {  // 87e245
 
   static const uint8 kSpeedMod[27] = { 24, 16, 10, 24, 16, 8, 8, 4, 12, 16, 9, 25, 20, 13, 16, 8, 64, 42, 16, 8, 4, 2, 48, 24, 32, 21, 0 };
 
-  uint8 vel = link_speed_modifier + kSpeedMod[r0];
+  uint8 vel = GameHook_WalkSpeed(link_speed_modifier + kSpeedMod[r0]);
   if (link_direction & 3)
     link_actual_vel_x = (link_direction & 2) ? -vel : vel;
   if (link_direction & 0xC)

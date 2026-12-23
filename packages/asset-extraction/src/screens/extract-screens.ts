@@ -4,6 +4,7 @@ import { kFontTypes } from '../text/data/font-data';
 import { readByteRegion } from './read-byte-region';
 import { readWordRegion } from './read-word-region';
 import { extractEndText } from './end-text/extract-end-text';
+import { readHudExtraTiles } from './hud-extra-tiles/read-hud-extra-tiles';
 import { readSheet } from './read-sheet';
 import { readCopyScreen } from './read-copy-screen';
 import { readPauseHeaders } from './read-pause-headers';
@@ -43,6 +44,7 @@ const extractScreens = (rom: RomData, table: ScreenAddressTable): ScreenPayload 
   floorLabels: floorLabelBytes(table.floorLabels),
   copyScreen: readCopyScreen(rom, table.copyScreen),
   hudLifeRow: table.hudLifeRow ? readWordRegion(rom, table.hudLifeRow) : undefined,
+  hudExtraTiles: readHudExtraTiles(rom, table.hudExtraTiles),
 });
 
 export { extractScreens };

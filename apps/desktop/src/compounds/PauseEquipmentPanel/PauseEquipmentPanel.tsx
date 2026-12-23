@@ -1,22 +1,27 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
-import { PauseLabel } from '../../primitives/PauseLabel';
+import { PauseHeading } from '../../composites/PauseHeading';
 import { PauseEquipSlot } from '../../composites/PauseEquipSlot';
+import { GLYPH_SIZE } from '../../composites/PauseText';
+import { PANEL_COLS } from './PauseEquipmentPanel.constants';
 import { dungeonFlags } from './behavior/dungeon-flags';
 import type { PauseEquipmentPanelProps } from './PauseEquipmentPanel.type';
 import { EquipDots } from './sub-components/EquipDots';
 import { EquipFooter } from './sub-components/EquipFooter';
 
 const PauseEquipmentPanel = (props: PauseEquipmentPanelProps) => {
-  const { sword, shield, armor, heartPieces, isInDungeon, scale, spritesBase, className } = props;
+  const { sword, shield, armor, heartPieces, isInDungeon, headings, scale, spritesBase, className } = props;
   const tile = 8 * scale;
   const flags = dungeonFlags(props);
 
   return (
-    <PauseBorderBox color="yellow" cols={8} rows={7} scale={scale} spritesBase={spritesBase} className={className}>
+    <PauseBorderBox color="yellow" cols={PANEL_COLS} rows={7} scale={scale} spritesBase={spritesBase} className={className}>
       <HudBox layout="at-origin">
-        <PauseLabel name="equipment" tiles={5} scale={scale} spritesBase={spritesBase} />
+        <PauseHeading
+          name="equipment" tiles={5} word={headings?.equipment} fit={PANEL_COLS * GLYPH_SIZE}
+          scale={scale} spritesBase={spritesBase}
+        />
       </HudBox>
 
       <HudBox style={{ position: 'absolute', top: tile, left: 0 }}>
@@ -36,6 +41,7 @@ const PauseEquipmentPanel = (props: PauseEquipmentPanelProps) => {
         hasMap={flags.hasMap}
         hasCompass={flags.hasCompass}
         hasBigKey={flags.hasBigKey}
+        headingWord={headings?.['dungeon-item']}
         scale={scale}
         spritesBase={spritesBase}
       />

@@ -3877,7 +3877,7 @@ void Ancilla29_MilestoneItemReceipt(int k) {  // 88ca8c
         link_player_handler_state = 0;
       }
       item_receipt_method = 3;
-      Link_ReceiveItem(ancilla_item_to_link[k], 0);
+      Link_ReceiveItem(GameHook_FallingPrizeGrantId(ancilla_item_to_link[k]), 0);
       return;
     }
 

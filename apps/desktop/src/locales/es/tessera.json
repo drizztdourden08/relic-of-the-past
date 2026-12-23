@@ -533,6 +533,7 @@
   "windows.moveWindow": "Mover la ventana",
   "windows.moveHint": "Arrástrala o pulsa las teclas de flecha",
   "windows.view": "Ver",
+  "windows.peekHint": "Pasa el cursor por aquí o pulsa Alt para mostrar el menú",
   "views.group": "Agrupar",
   "views.groupBy": "Agrupar por",
   "views.groupedBy": "Agrupar: {label}",

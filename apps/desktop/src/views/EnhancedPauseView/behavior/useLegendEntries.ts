@@ -5,20 +5,20 @@ import { declaredDeviceFamily } from '../../HudLayoutView/behavior/declared-fami
 import { deviceFamilyOf } from '../../HudLayoutView/behavior/device-family';
 import { useGlyphPacks } from '../../HudLayoutView/behavior/useGlyphPacks';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
-import { ANY_BUTTON, CONFIRM_VERBS, LEGEND_VERBS, STICK_OF_AXIS } from '../EnhancedPauseView.constants';
+import { STICK_OF_AXIS } from '../EnhancedPauseView.constants';
 import type { NavLegendEntry } from '../../../compounds/PauseNavLegend';
 import type { PauseCursorActions } from '@app/stores/pause-menu-store';
 import type { SdlPosition, GlyphPack, GlyphSource } from '@rotp/input-mapping';
 import type { ModernBindings, DeviceFamily, InputBinding } from '@rotp/game-data';
-import type { LegendRow } from '../EnhancedPauseView.type';
+import type { LegendRow, LegendWords } from '../EnhancedPauseView.type';
 
-const rowsFor = (actions: PauseCursorActions): LegendRow[] => [
-  { id: 'screen', verb: LEGEND_VERBS.screen, verbs: ['prevScreen', 'nextScreen'] },
-  { id: 'move', verb: LEGEND_VERBS.move, verbs: ['up', 'down', 'left', 'right'] },
-  ...(actions.confirm ? [{ id: 'confirm', verb: CONFIRM_VERBS[actions.confirm], verbs: ['confirm' as const] }] : []),
-  ...(actions.assign ? [{ id: 'assign', verb: LEGEND_VERBS.assign, verbs: [], text: ANY_BUTTON }] : []),
-  ...(actions.back ? [{ id: 'cancel', verb: LEGEND_VERBS.cancel, verbs: ['cancel' as const] }] : []),
-  { id: 'close', verb: LEGEND_VERBS.close, verbs: ['pause'] },
+const rowsFor = (actions: PauseCursorActions, words: LegendWords): LegendRow[] => [
+  { id: 'screen', verb: words.screen, verbs: ['prevScreen', 'nextScreen'] },
+  { id: 'move', verb: words.move, verbs: ['up', 'down', 'left', 'right'] },
+  ...(actions.confirm ? [{ id: 'confirm', verb: words[actions.confirm], verbs: ['confirm' as const] }] : []),
+  ...(actions.assign ? [{ id: 'assign', verb: words.assign, verbs: [], text: words.any }] : []),
+  ...(actions.back ? [{ id: 'cancel', verb: words.cancel, verbs: ['cancel' as const] }] : []),
+  { id: 'close', verb: words.close, verbs: ['pause'] },
 ];
 
 const positionFor = (binding: InputBinding): SdlPosition | null => {
@@ -65,6 +65,7 @@ const useLegendEntries = (
   bindings: ModernBindings | null,
   glyphPack: string,
   canConfirm: boolean,
+  words: LegendWords,
 ): NavLegendEntry[] => {
   const packs = useGlyphPacks();
   const cursorActions = usePauseMenuStore((s) => s.cursorActions);
@@ -74,13 +75,13 @@ const useLegendEntries = (
     const { core, slots } = bindings;
     const family = deviceFamilyOf(slots, declaredDeviceFamily());
 
-    return rowsFor(heldActions(cursorActions, canConfirm)).map((row) => {
+    return rowsFor(heldActions(cursorActions, canConfirm), words).map((row) => {
       const held = row.verbs.map((verb) => core[verb]);
       const glyphs = dedupe(held.map((b) => glyphFor(b, glyphPack, family, packs)).filter((g): g is GlyphSource => Boolean(g)));
       const fallback = row.text ?? held.map(textFor).find((text) => text.length > 0) ?? '';
       return { id: row.id, glyphs, fallback, verb: row.verb };
     }).filter((entry) => entry.glyphs.length > 0 || entry.fallback.length > 0);
-  }, [bindings, glyphPack, canConfirm, cursorActions, packs]);
+  }, [bindings, glyphPack, canConfirm, cursorActions, packs, words]);
 };
 
 export { useLegendEntries };
