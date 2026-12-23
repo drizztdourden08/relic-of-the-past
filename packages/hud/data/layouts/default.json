@@ -3318,7 +3318,19 @@
                       "id": "items-each",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "where": "index < 7"},
+                        "list": {
+                          "from": "items",
+                          "only": [
+                            "bow",
+                            "boomerang",
+                            "hookshot",
+                            "bombs",
+                            "magic-powder",
+                            "mushroom",
+                            "fire-rod",
+                            "ice-rod"
+                          ]
+                        },
                         "child": {
                           "kind": "element",
                           "id": "item",
@@ -3344,7 +3356,21 @@
                       "id": "items-each-after",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "where": "index >= 7"},
+                        "list": {
+                          "from": "items",
+                          "only": [
+                            "lamp",
+                            "hammer",
+                            "flute",
+                            "bug-net",
+                            "book",
+                            "shovel",
+                            "somaria",
+                            "byrna",
+                            "cape",
+                            "mirror"
+                          ]
+                        },
                         "child": {
                           "kind": "element",
                           "id": "item-after",

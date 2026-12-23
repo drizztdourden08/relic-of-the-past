@@ -811,7 +811,7 @@
       }
     },
     "owned-item": {
-      "inputs": {"item": {"kind": "value"}, "file": {"kind": "picture"}},
+      "inputs": {"item": {"kind": "expression"}, "file": {"kind": "picture"}},
       "node": {
         "kind": "element",
         "id": "owned-item",
@@ -823,7 +823,7 @@
     },
     "owned-pair": {
       "inputs": {
-        "item": {"kind": "value"},
+        "item": {"kind": "expression"},
         "better": {"kind": "value"},
         "file": {"kind": "picture"},
         "betterFile": {"kind": "picture"}
@@ -853,7 +853,7 @@
       }
     },
     "owned-bottle": {
-      "inputs": {"item": {"kind": "value"}},
+      "inputs": {"item": {"kind": "expression"}},
       "node": {
         "kind": "element",
         "id": "owned-bottle",
@@ -953,7 +953,7 @@
     },
     "prize": {
       "inputs": {
-        "prize": {"kind": "value"},
+        "prize": {"kind": "expression"},
         "found": {"kind": "picture"},
         "missing": {"kind": "picture"},
         "width": {"kind": "value"},
@@ -4721,7 +4721,19 @@
                       "id": "items-each",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "where": "index < 7"},
+                        "list": {
+                          "from": "items",
+                          "only": [
+                            "bow",
+                            "boomerang",
+                            "hookshot",
+                            "bombs",
+                            "magic-powder",
+                            "mushroom",
+                            "fire-rod",
+                            "ice-rod"
+                          ]
+                        },
                         "child": {
                           "kind": "element",
                           "id": "item-cell",
@@ -4771,7 +4783,21 @@
                       "id": "items-each-after",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "where": "index >= 7"},
+                        "list": {
+                          "from": "items",
+                          "only": [
+                            "lamp",
+                            "hammer",
+                            "flute",
+                            "bug-net",
+                            "book",
+                            "shovel",
+                            "somaria",
+                            "byrna",
+                            "cape",
+                            "mirror"
+                          ]
+                        },
                         "child": {
                           "kind": "element",
                           "id": "item-cell-after",
