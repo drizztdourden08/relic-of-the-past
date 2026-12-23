@@ -2,6 +2,7 @@
 export { HUD_EDGE_INSET, PAUSE_LEGEND_HEIGHT, PAUSE_LEGEND_LEFT_RESERVE } from './chrome-reserve.constants';
 export {
   COUNTDOWN_SIZE,
+  FLAT_MAGIC_SIZE,
 } from './element-sizes';
 export { VITALS_RESERVE } from './vitals-reserve';
 export { unionOf } from './union-of';

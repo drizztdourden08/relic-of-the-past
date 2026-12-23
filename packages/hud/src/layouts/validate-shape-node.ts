@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind logic */
-import { checkKeys, reportMissing } from './validate-box';
+import { checkKeys, oneOf, reportMissing } from './validate-box';
 import { validateValue } from './validate-value';
-import { SHAPE_KEYS, SHAPES } from './validate-shape-node.constants';
+import { SHAPE_KEYS, SHAPE_LOOKS, SHAPES } from './validate-shape-node.constants';
 import type { Issues, ValueSite } from './validate-box';
 import type { HudShapeKind, HudShapeSpec } from '../types/hud-shape';
 
@@ -38,7 +38,8 @@ const shapeSpec = (
     return null;
   }
 
-  return { type: 'shape', shape, fill, ...shapeExtras(value, shape, site) };
+  const look = oneOf(value.look, SHAPE_LOOKS, `${path}.look`, issues);
+  return { type: 'shape', shape, fill, ...shapeExtras(value, shape, site), ...(look ? { look } : {}) };
 };
 
 export { shapeSpec };
