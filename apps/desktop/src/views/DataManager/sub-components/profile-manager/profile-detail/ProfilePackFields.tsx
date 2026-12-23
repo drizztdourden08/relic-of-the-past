@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Field, Select } from '@drizztdourden08/tessera/primitives';
+import { EMPTY_CHOICE, fromChoice, toChoice } from '@app/empty-choice';
 import { reloadMsuForProfile } from '@app/game/msu-pack-loader';
 import { updateProfile } from '@app/storage/profile-store';
 import { languageOptions } from '../../language-options';
@@ -25,17 +26,16 @@ const ProfilePackFields = (props: ProfileEditSectionProps) => {
       </Field>
       <Field label={t('data-manager:profile-manager.profile-pack-fields.msu-pack')}>
         <Select
-          value={profile.msuPack ?? ''}
+          value={toChoice(profile.msuPack)}
           onChange={async (val) => {
-            await updateProfile(profile.id, { msuPack: val || null });
+            await updateProfile(profile.id, { msuPack: fromChoice(val) || null });
             await reloadMsuForProfile(profile.id);
             onRefresh();
           }}
           options={[
-            { value: '', label: t('data-manager:profile-manager.profile-pack-fields.none') },
+            { value: EMPTY_CHOICE, label: t('data-manager:profile-manager.profile-pack-fields.none') },
             ...msuPacks.map((p) => ({ value: p.name, label: p.name })),
           ]}
-          placeholder={t('data-manager:profile-manager.profile-pack-fields.none')}
         />
       </Field>
     </>

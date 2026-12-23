@@ -11,7 +11,7 @@ const RomStep = ({ values, update, roms, extractedMap }: RomStepProps) => {
       <Select
         value={values.romFile}
         onChange={(romFile) => update({ romFile })}
-        options={[{ value: '', label: t('wizards:sprite.rom.select-a-rom') }, ...roms.map((r) => ({ value: r.romFile, label: extractedMap[r.romFile]?.extracted ? t('wizards:sprite.rom.has-sprites', { name: r.romFile }) : r.romFile }))]}
+        options={roms.map((r) => ({ value: r.romFile, label: extractedMap[r.romFile]?.extracted ? t('wizards:sprite.rom.has-sprites', { name: r.romFile }) : r.romFile }))}
         placeholder={t('wizards:sprite.rom.select-a-rom')}
       />
     ) : (
