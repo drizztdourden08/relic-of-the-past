@@ -1,0 +1,21 @@
+/* @layer shared-hud @kind data */
+import type { HudVariableDef } from './variables.type';
+
+const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
+  { name: 'owned', note: { key: 'hud:variable.owned.note' } },
+  { name: 'worn', note: { key: 'hud:variable.worn.note' } },
+  { name: 'picked', note: { key: 'hud:variable.picked.note' } },
+  { name: 'focused', note: { key: 'hud:variable.focused.note' } },
+  { name: 'active', note: { key: 'hud:variable.active.note' } },
+  { name: 'amount', note: { key: 'hud:variable.amount.note' } },
+  { name: 'has_amount', note: { key: 'hud:variable.has-amount.note' } },
+  { name: 'tier', note: { key: 'hud:variable.tier.note' } },
+  { name: 'tiers', note: { key: 'hud:variable.tiers.note' } },
+  { name: 'slot', note: { key: 'hud:variable.slot.note' } },
+  { name: 'magic', note: { key: 'hud:variable.magic.note' } },
+  { name: 'magic_drain', note: { key: 'hud:variable.magic-drain.note' } },
+];
+
+const CURSOR_NAMES = ['owned', 'worn', 'picked', 'focused'] as const;
+
+export { CURSOR_NAMES, HUD_ENTRY_VARIABLES };
