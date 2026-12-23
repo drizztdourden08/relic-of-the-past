@@ -16,6 +16,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turboEnabled: false,
   turboSpeed: DEFAULT_TURBO_SPEED,
   pauseWhenAway: true,
+  notifyCheckFound: true,
 
   extendedRendering: false,
   aspectRatio: '16:9',
@@ -40,7 +41,6 @@ const DEFAULT_SETTINGS: GameSettings = {
   linkSprite: null,
 
   ...DEFAULT_DISPLAY_SETTINGS,
-  startFullscreen: false,
   viewportConstraint: 'none',
   pixelPerfect: false,
   pictureAlign: 'center',
@@ -57,6 +57,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   langEndingCredits: true,
   turnWhileDashing: false,
   allowDiving: false,
+  wallmastersStayDefeated: false,
+  walkSpeed: 1,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,
@@ -170,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
     environmentalEffects: true,
   },
   hapticsEnabled: true,
+  inputWhileUnfocused: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,

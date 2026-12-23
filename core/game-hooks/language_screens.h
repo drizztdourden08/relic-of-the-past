@@ -15,7 +15,7 @@
 // assets, sheets, patches and fonts goes through LanguageScreens_PieceOn.
 enum {
   kLangGfx_Menus = 1u << 14,   // file select, name entry, copy and erase: stripes, name grid, copy columns and digits, menu tilemaps (assets 99-104), file-select font, Japanese menu layout, background sheets
-  kLangGfx_Pause = 1u << 15,   // pause menu words (every kLangTbl_Hud* table), pause box headers, the HUD label above the hearts (kLangTbl_HudLifeRow), the HUD sheets 105-107, the Japanese pause words
+  kLangGfx_Pause = 1u << 15,   // pause menu words (every kLangTbl_Hud* table), pause box headers, the HUD label above the hearts (kLangTbl_HudLifeRow), the HUD sheets 105-107, the extra HUD tiles (kLangTbl_HudExtraTiles), the Japanese pause words
   kLangGfx_Maps = 1u << 17,    // dungeon map labels (kLangTbl_DungMapTab23), floor labels (kLangTbl_FloorLabels) and the floor letter sheet
   kLangGfx_Ending = 1u << 18,  // ending captions and credits (assets 74-78, credits digits, scroll Y, line offsets), the credits font, the ending word sheet
 };
@@ -50,6 +50,7 @@ enum {
   kLangTbl_FloorLabels,        // language_screens_latin.c floor label tiles uint8[4]
   kLangTbl_CopyScreen,         // language_screens_copy.c copy screen columns and digits uint8[15]
   kLangTbl_HudLifeRow,         // language_screens_latin.c the HUD's label above the hearts uint16[6]
+  kLangTbl_HudExtraTiles,      // language_screens_hud_extra.c the 2bpp tiles a cartridge keeps past its HUD sheets uint8[1536]
   kLangTbl_Count
 };
 
@@ -129,6 +130,9 @@ const uint8 *AssetSheet_Baked(int asset, int idx);
 const uint8 *LanguageScreensAssets_SetSheet(int kind, int index);
 // Puts the HUD sheets now chosen into VRAM where it holds another known HUD sheet (language_screens_hud_tiles.c).
 void LanguageScreens_RefreshHudTiles(void);
+// Frame end: while the item menu is open, puts the set's extra HUD tiles (kLangTbl_HudExtraTiles) where its
+// pause words name them (language_screens_hud_extra.c).
+void LanguageScreens_HudExtraTilesFrameEnd(void);
 enum { kLangSheetMax = 256 };
 
 // Whether an override of sheet kind |kind| (0 sprite, 1 background) is read this frame. The background

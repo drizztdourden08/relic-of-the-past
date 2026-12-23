@@ -130,6 +130,8 @@ The game layer stacks three canvases of the same size: the game canvas SDL draws
 
 A fresh canvas element (a new `canvasKey`) is made when the game returns to idle after it has run once (a crash or a reset), never on first mount. Docked widgets shrink the game area through the exclusive insets store. The controller presence check waits `CONTROLLER_PRESENCE_DELAY_MS` after the game starts, so HID enumeration and gamepad activation have a moment to fill in. A pause whose name is empty or `Manual pause` shows the plain pause icon; any other name is a disconnected controller.
 
+The layer's own box takes keyboard focus (`tabIndex` -1), because the game canvas is hidden and a hidden element cannot hold focus. `useGameViewFocus` moves focus there when the game starts running, when a screen closes over a running game and when a pause ends, and a click on the picture does the same natively. A title bar button that kept focus would otherwise receive the arrow keys during play and open its menu. Focus stays where it is while a text field holds it.
+
 ## apps/desktop/src/views/GameLayer/sub-components/NavigationOverlay/sub-components/DotLegend.tsx
 
 The ring of a dot says which layer or layers the flood reached the tile on; the fill says what kind of result it was. Arrows have their own legend box because an arrow is an edge between tiles, not a property of one.

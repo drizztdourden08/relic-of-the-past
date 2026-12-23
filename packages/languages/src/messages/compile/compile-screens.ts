@@ -2,7 +2,7 @@
 import type { ScreenPayload, ScreenTable } from '@rotp/asset-extraction';
 import {
   COPY_SCREEN_ID, CREDITS_DIGITS_ID, CREDITS_MAP_ID, CREDITS_OFFSETS_ID, CREDITS_SCROLL_Y_ID, CREDITS_TEXT_ID, DUNGEON_MAP_LABELS_ID,
-  ENDING_CAPTION_DATA_ID, ENDING_CAPTION_OFFSETS_ID, FLOOR_LABELS_ID, HUD_LIFE_ROW_ID, NAME_GRID_ID, PAUSE_HEADERS_ID,
+  ENDING_CAPTION_DATA_ID, ENDING_CAPTION_OFFSETS_ID, FLOOR_LABELS_ID, HUD_EXTRA_TILES_ID, HUD_LIFE_ROW_ID, NAME_GRID_ID, PAUSE_HEADERS_ID,
   PAUSE_TABLES, SELECT_FILE_TABLES, TILEMAP_FONT_DATA_ID, TILEMAP_FONT_ID, menuTilemapId, pauseTableId, selectFileTableId, sheetPatchTableId, sheetTableId,
 } from '@rotp/asset-extraction';
 
@@ -37,6 +37,7 @@ const latinTables = (screens: ScreenPayload): ScreenTable[] => [
   ...(screens.floorLabels ? [{ id: FLOOR_LABELS_ID, bytes: screens.floorLabels }] : []),
   ...(screens.copyScreen ? [{ id: COPY_SCREEN_ID, bytes: screens.copyScreen }] : []),
   ...(screens.hudLifeRow ? [{ id: HUD_LIFE_ROW_ID, bytes: bytesOfWords(screens.hudLifeRow) }] : []),
+  ...(screens.hudExtraTiles ? [{ id: HUD_EXTRA_TILES_ID, bytes: screens.hudExtraTiles }] : []),
 ];
 
 const compileScreens = (screens?: ScreenPayload): ScreenTable[] => {

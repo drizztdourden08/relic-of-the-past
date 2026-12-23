@@ -533,6 +533,7 @@
   "windows.moveWindow": "Déplacer la fenêtre",
   "windows.moveHint": "Faites-la glisser, ou utilisez les flèches du clavier",
   "windows.view": "Affichage",
+  "windows.peekHint": "Survolez ici ou appuyez sur Alt pour afficher le menu",
   "views.group": "Groupe",
   "views.groupBy": "Regrouper par",
   "views.groupedBy": "Groupe : {label}",

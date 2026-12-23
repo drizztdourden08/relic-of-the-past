@@ -15,7 +15,6 @@ const sections: SectionDef[] = [
     id: 'window',
     title: msg('settings-window:section.window.title'),
     items: [
-      { key: 'startFullscreen', label: msg('settings-window:start-fullscreen.label'), description: msg('settings-window:start-fullscreen.description'), keywords: 'fullscreen launch start' },
       { key: 'viewportConstraint', label: msg('settings-window:viewport-constraint.label'), description: msg('settings-window:viewport-constraint.description'), keywords: 'ratio lock constrain aspect black bars stretch fill fit viewport', control: { kind: 'choice', options: viewportModes } },
       { key: 'pixelPerfect', label: msg('settings-window:pixel-perfect.label'), description: msg('settings-window:pixel-perfect.description'), hint: msg('settings-window:pixel-perfect.hint'), keywords: 'pixel perfect integer scale scaling sharp crisp shimmer wobble ripple tearing nearest' },
     ],

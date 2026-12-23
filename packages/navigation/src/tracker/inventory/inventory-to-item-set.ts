@@ -4,7 +4,7 @@ import {
   addBits, addByValue, addLadder, addNative,
   BIG_KEY_BITS, BOTTLE_SLOT, BY_VALUE, CRYSTAL_BITS, LADDERS, MIRROR, PENDANT_BITS, SIMPLE,
 } from '../item-ids';
-import { TOP_FLUTE_VALUE, UPGRADED_MIRROR_VALUE } from './inventory.constants';
+import { MUSHROOM_SLOT_VALUE, TOP_FLUTE_VALUE, UPGRADED_MIRROR_VALUE } from './inventory.constants';
 import { swordLevelOwned } from './sword-level-owned';
 import type { RawInventoryState } from './inventory.type';
 
@@ -19,6 +19,11 @@ const addBottles = (items: Set<ItemId>, raw: RawInventoryState): void => {
     addNative(items, BOTTLE_SLOT);
     addByValue(items, BY_VALUE.bottle, slot);
   }
+};
+
+const addMushroomSlot = (items: Set<ItemId>, raw: RawInventoryState): void => {
+  addByValue(items, BY_VALUE.mushroom, raw.mushroom);
+  if (raw.mushroomHeld) addByValue(items, BY_VALUE.mushroom, MUSHROOM_SLOT_VALUE);
 };
 
 const addSimpleFlags = (items: Set<ItemId>, raw: RawInventoryState): void => {
@@ -41,7 +46,7 @@ const inventoryToItemSet = (raw: RawInventoryState): Set<ItemId> => {
   if (raw.mirror >= UPGRADED_MIRROR_VALUE) addNative(items, MIRROR);
 
   addByValue(items, BY_VALUE.boomerang, raw.boomerang);
-  addByValue(items, BY_VALUE.mushroom, raw.mushroom);
+  addMushroomSlot(items, raw);
   addByValue(items, BY_VALUE.flute, Math.min(raw.flute, TOP_FLUTE_VALUE));
 
   addBottles(items, raw);

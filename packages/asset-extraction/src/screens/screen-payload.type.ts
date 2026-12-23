@@ -43,6 +43,7 @@ interface ScreenPayload {
   readonly floorLabels?: Uint8Array;
   readonly copyScreen?: Uint8Array;
   readonly hudLifeRow?: Uint16Array;
+  readonly hudExtraTiles?: Uint8Array;
 }
 
 interface TableRegion {
@@ -87,6 +88,12 @@ interface CopyScreenSource {
   readonly targetDigits: number;
 }
 
+interface HudExtraTilesSource {
+  readonly address: number;
+  readonly count: number;
+  readonly firstTile: number;
+}
+
 interface ScreenAddressTable {
   readonly id: 'us' | 'de' | 'fr' | 'fr-c' | 'en' | 'ja-v1.0' | 'ja-rev1';
   readonly menuTilemaps: readonly number[];
@@ -105,9 +112,10 @@ interface ScreenAddressTable {
   readonly floorLabels?: FloorLabelTiles;
   readonly copyScreen?: CopyScreenSource;
   readonly hudLifeRow?: TableRegion;
+  readonly hudExtraTiles?: HudExtraTilesSource;
 }
 
 export type {
-  CopyScreenSource, FloorLabelTiles, PauseHeaderSource, PauseTable, ScreenAddressTable,
+  CopyScreenSource, FloorLabelTiles, HudExtraTilesSource, PauseHeaderSource, PauseTable, ScreenAddressTable,
   ScreenPayload, SelectFileTable, SheetKind, SheetOverride, SheetPatch, SheetPatchSource, TableRegion, TilemapRebase,
 };

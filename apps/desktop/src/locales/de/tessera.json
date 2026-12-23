@@ -533,6 +533,7 @@
   "windows.moveWindow": "Fenster verschieben",
   "windows.moveHint": "Ziehen oder die Pfeiltasten drücken",
   "windows.view": "Ansicht",
+  "windows.peekHint": "Hierher zeigen oder Alt antippen, um das Menü einzublenden",
   "views.group": "Gruppe",
   "views.groupBy": "Gruppieren nach",
   "views.groupedBy": "Gruppe: {label}",

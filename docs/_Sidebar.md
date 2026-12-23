@@ -25,6 +25,7 @@
 - [Controls](user-guide/input-controllers.md)
 - [Controller Calibration](user-guide/controller-calibration.md)
 - [Haptics](user-guide/haptics.md)
+- [Launch Options](user-guide/startup-options.md)
 
 **Data Manager**
 

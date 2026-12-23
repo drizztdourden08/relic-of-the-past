@@ -34,10 +34,7 @@ const useDisplaySettings = (params: { isGameRunning: boolean }) => {
     setOverworldEdgeEffect(settings.overworldEdgeEffect);
     setPostProcessingShadows(settings.postProcessingShadows);
     setPixelPerfect(settings.pixelPerfect);
-    if (settings.startFullscreen) {
-      win.setFullscreen(true);
-    }
-  }, [win]);
+  }, []);
 
   return {
     windowMode,

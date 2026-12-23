@@ -533,6 +533,7 @@
   "windows.moveWindow": "ウィンドウを移動",
   "windows.moveHint": "ドラッグするか、矢印キーを押してください",
   "windows.view": "表示",
+  "windows.peekHint": "ここにカーソルを合わせるか、Alt キーを押すとメニューが表示されます",
   "views.group": "グループ",
   "views.groupBy": "グループ化の条件",
   "views.groupedBy": "グループ: {label}",

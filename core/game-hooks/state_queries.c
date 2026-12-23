@@ -108,6 +108,9 @@ int WasmGetInventoryState(void) {
   g_inventory_buf[37] = GameHook_HasEvent(kEvent_BombsFirstHeld) ? 1 : 0;
   // The sword the smiths keep while byte 23 reads 255: 0x80 | level, or 0 (smith_sword.c).
   g_inventory_buf[38] = GameHook_SwordAtSmithsRecord();
+  // Whether a Mushroom is held: byte 4 reading 1, or one kept behind the Powder while byte 4
+  // reads 2 (mushroom_held.c).
+  g_inventory_buf[39] = GameHook_MushroomHeld(link_item_mushroom == 1) ? 1 : 0;
   return (int)g_inventory_buf;
 }
 

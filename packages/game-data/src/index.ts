@@ -129,6 +129,7 @@ export { isDungeonPalace } from './logic/queries/dungeon-values/is-dungeon-palac
 export { gameIdLabel } from './logic/queries/game-id/game-id-label';
 export type { GameScreenId } from './logic/queries/game-id/game-id.type';
 export { gameScreenIdOf } from './logic/queries/game-id/game-screen-id-of';
+export { screenForGameId } from './logic/queries/game-id/screen-for-game-id';
 export { screenIdForGameId } from './logic/queries/game-id/screen-id-for-game-id';
 export { isDuplicated } from './logic/queries/item-duplicates/is-duplicated';
 export { itemLabel } from './logic/queries/item-duplicates/item-label';

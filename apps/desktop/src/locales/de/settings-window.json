@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Strecken",
   "option.viewport-modes.fill.hint": "Streckt das Bild über das ganze Fenster.",
   "section.window.title": "Fenster",
-  "start-fullscreen.label": "Im Vollbild starten",
-  "start-fullscreen.description": "Beim Spielstart automatisch in den Vollbildmodus wechseln",
   "viewport-constraint.label": "Ansichtsbereich",
   "viewport-constraint.description": "Legt fest, wie die Spielfläche zum Fenster steht",
   "pixel-perfect.label": "Pixelgenau",

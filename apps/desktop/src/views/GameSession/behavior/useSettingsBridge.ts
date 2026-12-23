@@ -1,6 +1,6 @@
 /* @layer renderer-appshell @kind hook */
 import { useEffect, useRef } from 'react';
-import { usePlatform, useProfilesStore, useSettingsStore, useT } from '@drizztdourden08/brock-react';
+import { useProfilesStore, useSettingsStore, useT } from '@drizztdourden08/brock-react';
 import { toast } from '@drizztdourden08/tessera/composites';
 import type { GameSettings } from '@rotp/features';
 import { pushLiveSettings, LIVE_SETTINGS } from '@app/game';
@@ -29,7 +29,6 @@ const useSettingsBridge = (deps: SettingsBridgeDeps): void => {
   const store = useSettingsStore<AppSettings>();
   const hydrated = store((s) => s.hydrated);
   const profileId = useProfilesStore((s) => s.active?.id ?? null);
-  const { window: win } = usePlatform();
   const depsRef = useRef(deps);
   depsRef.current = deps;
   const restartToastShownRef = useRef(false);
@@ -57,9 +56,8 @@ const useSettingsBridge = (deps: SettingsBridgeDeps): void => {
       changedKeys: Object.keys(patch) as (keyof GameSettings)[],
       restartToastShownRef,
       restartMessage: t('views-game-session:toast.restartNeeded'),
-      setFullscreen: win.setFullscreen,
     });
-  }), [store, win, t]);
+  }), [store, t]);
 
   useEffect(() => {
     if (!wasRunningRef.current && isGameRunning) pushLiveSettings(store.getState().settings);

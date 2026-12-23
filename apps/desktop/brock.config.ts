@@ -105,6 +105,7 @@ export default defineBrockConfig({
       rlang: { role: 'Editor' },
     },
     velopackIcons: { windows: 'build/icons/icon.ico', linux: 'build/icons/png/icon-256.png' },
+    portableZip: true,
   },
   gate: { scripts: ['generate:check', 'state-format', 'generate:gba-asset-index:check'], clangFormat: ['core/game-hooks'] },
   workflows: {

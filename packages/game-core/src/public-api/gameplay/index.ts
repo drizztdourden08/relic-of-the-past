@@ -15,6 +15,15 @@ export { armOverrideFiredEvents, disarmOverrideFiredEvents, emitOverrideFired } 
 export type { CrossingClass, CrossingOrigin, CrossingSpan, CrossingTarget, ScreenCrossing, ScreenCrossings } from '../../pathfinding/crossing.type';
 export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFillResult, GridPos, LedgeDir, LedgeTraversal, Map32Tables, OverworldEntrance, ReachState, ScreenVariant, TilePassability, TransitionPoint, WorldPos } from '../../pathfinding/types';
 export type { ChestObservation, GrantedItemObservation, LiveDoorBoundaryTile, LiveDungeonMapPosition, LiveSpriteObservation, LiveWalkBoundary, ObservedCrossing, ObservedDestKind, ObservedTransition, SpriteCombatObservation } from '../../recommendations/detection-types/observation.type';
+export {
+  devMemory, devTeleport, MEMORY_RANGE_CAP, MEMORY_SPACE_SIZE, readGameState, resolveScreen, STATUS_ENTRIES, statusGet,
+  statusSet, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, teleportInFront, teleportTo,
+} from '../../dev-tools';
+export type {
+  DevCore, DevGameState, Facing, FrontOutcome, FrontRequest, FrontSpot, MemorySpace, Point, RefusalReason, ScreenLookup,
+  ScreenTarget, StatusEntry, StatusGetOutcome, StatusSetOutcome, StatusValue, TeleportOutcome, TeleportReport,
+  TeleportRequest,
+} from '../../dev-tools';
 export type { RoomSectionSplit } from '../../simulation/types/room-section.type';
 export { readMapState } from '../../simulator/read-game-state';
 export type { EmscriptenFS, EmscriptenModule, GameState, GameStatus } from '../../types';

@@ -69,6 +69,10 @@ const FEATURE_FLAGS_3 = {
   dialogControls:        2147483648,
 } as const;
 
+const FEATURE_FLAGS_4 = {
+  wallmastersStayDefeated: 16384,
+} as const;
+
 const CHEAT_PERMISSION_BITS =
   FEATURE_FLAGS_3.cheatsEnabled |
   FEATURE_FLAGS_3.cheatIgnoreCollision |
@@ -98,6 +102,7 @@ export {
   CHEAT_PERMISSION_BITS,
   FEATURE_FLAGS,
   FEATURE_FLAGS_3,
+  FEATURE_FLAGS_4,
   NATIVE_MESSAGE_SESSION_GATES,
   PARITY_SESSION_GATES,
   UNREGISTERED_QUALITY_OF_LIFE_KEYS,

@@ -2,6 +2,7 @@
 import type { BrowserWindow } from 'electron';
 import { rotpAutomationFlags } from '../automation/rotp-automation-flags';
 import { registerDevicePermissions } from '../input';
+import { keepSavedFullscreen } from './keep-saved-fullscreen';
 
 const forwardDumpLayersConsole = (win: BrowserWindow): void => {
   if (!process.argv.some((arg) => arg.startsWith('--dump-layers='))) return;
@@ -19,6 +20,7 @@ const onWindow = (win: BrowserWindow): void => {
   silenceHiddenLaunch(win);
   forwardDumpLayersConsole(win);
   registerDevicePermissions(win);
+  keepSavedFullscreen(win, process.argv);
 };
 
 export { onWindow };
