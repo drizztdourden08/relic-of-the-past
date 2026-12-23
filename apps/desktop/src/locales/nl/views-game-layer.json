@@ -115,5 +115,11 @@
   "pause.status.crystals": "KRISTAL",
   "pause.status.dungeon": "KERKER",
   "pause.action.continue": "VERDER",
-  "pause.action.saveQuit": "OPSLAAN & STOP"
+  "pause.action.saveQuit": "OPSLAAN & STOP",
+  "boot.engine": "Engine laden...",
+  "boot.core": "Spelkern laden...",
+  "boot.core-percent": "Spelkern laden... {percent}%",
+  "boot.compile": "Spelkern voorbereiden...",
+  "boot.ready": "Klaar",
+  "boot.failed": "Spelkern kon niet worden geladen"
 }

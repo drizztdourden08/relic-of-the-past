@@ -439,5 +439,6 @@
   "package-names.save": "Lägg till i mina namnpaket",
   "package-names.default-title": "Namn från {name}",
   "package-names.exported": "Exporterade {name}.",
-  "package-names.saved": "Lade till \"{name}\" i namnpaketen."
+  "package-names.saved": "Lade till \"{name}\" i namnpaketen.",
+  "lobby.seats-free": "{free} av {total} platser lediga"
 }

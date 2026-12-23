@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Wie sollen wir den Bericht nennen?",
   "user.additionalInfo": "Zusatzinfos",
   "user.additionalHint": "Was ist passiert? Welche Tasten oder Sticks sind betroffen?",
-  "user.debugNote": "Dieselben App-/Betriebssystem-/Hardware-Debug-Infos wie bei normalen Fehlerberichten werden automatisch angehängt."
+  "user.debugNote": "Dieselben App-/Betriebssystem-/Hardware-Debug-Infos wie bei normalen Fehlerberichten werden automatisch angehängt.",
+  "card.report": "Diesen Controller als defekt melden",
+  "rumble.sword-hit": "Schwerttreffer"
 }

@@ -284,5 +284,7 @@
   "option-tag.not-used": "används inte här",
   "option-tag.fixed": "fast",
   "shop-prices-block.blocked-content": "{label} är inte till salu: kitteln innehåller ett blandat föremål.",
-  "studio-pane.actions": "{label}: åtgärder"
+  "studio-pane.actions": "{label}: åtgärder",
+  "ffmpeg-install-step.hint-linux": "Ingen ffmpeg i PATH. Installera paketet \"ffmpeg\" med din pakethanterare och öppna dialogrutan igen.",
+  "ffmpeg-install-step.hint-other": "ffmpeg finns inte på den här plattformen."
 }

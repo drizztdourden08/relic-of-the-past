@@ -439,5 +439,6 @@
   "package-names.save": "自分の名前パックに追加",
   "package-names.default-title": "{name} の名前",
   "package-names.exported": "{name} をエクスポートしました。",
-  "package-names.saved": "「{name}」を名前パックに追加しました。"
+  "package-names.saved": "「{name}」を名前パックに追加しました。",
+  "lobby.seats-free": "{total}席中{free}席空き"
 }

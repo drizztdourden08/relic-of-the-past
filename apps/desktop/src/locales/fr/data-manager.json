@@ -439,5 +439,6 @@
   "package-names.save": "Ajouter à mes packs de noms",
   "package-names.default-title": "Noms de {name}",
   "package-names.exported": "{name} exporté.",
-  "package-names.saved": "\"{name}\" ajouté aux packs de noms."
+  "package-names.saved": "\"{name}\" ajouté aux packs de noms.",
+  "lobby.seats-free": "{free} places libres sur {total}"
 }

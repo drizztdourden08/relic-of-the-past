@@ -262,5 +262,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Shift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Ten plik nie jest zapisem stanu.",
+  "home.load.reason.unknown-format": "Ten zapis stanu powstał w wersji, która używała innego formatu zapisu.",
+  "home.load.reason.other-format": "Ten zapis stanu powstał w {app}, gdzie używano innego formatu zapisu."
 }

@@ -284,5 +284,7 @@
   "option-tag.not-used": "no se usa aquí",
   "option-tag.fixed": "fijo",
   "shop-prices-block.blocked-content": "{label} no está a la venta: su caldero tiene un objeto mezclado.",
-  "studio-pane.actions": "{label}: acciones"
+  "studio-pane.actions": "{label}: acciones",
+  "ffmpeg-install-step.hint-linux": "No hay ffmpeg en el PATH. Instala el paquete \"ffmpeg\" con tu gestor de paquetes y vuelve a abrir este diálogo.",
+  "ffmpeg-install-step.hint-other": "ffmpeg no está disponible en esta plataforma."
 }

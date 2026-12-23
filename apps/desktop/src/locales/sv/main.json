@@ -33,5 +33,6 @@
   "storage.installedLocked": "\"{name}\" är installerad från Hookshop och skrivskyddad. Duplicera den för att ändra den.",
   "ffmpeg.lookupFailed": "Det gick inte att slå upp ffmpeg-utgåvan (HTTP {status}).",
   "ffmpeg.assetMissing": "ffmpeg-utgåvan publicerar inte längre {asset}.",
-  "ffmpeg.digestMissing": "Ingen sha256-kontrollsumma har publicerats för {asset}."
+  "ffmpeg.digestMissing": "Ingen sha256-kontrollsumma har publicerats för {asset}.",
+  "hookshop.unreachable": "Det går inte att nå Hookshop just nu. Kontrollera anslutningen och försök igen."
 }

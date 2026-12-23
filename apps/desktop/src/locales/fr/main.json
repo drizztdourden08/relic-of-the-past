@@ -33,5 +33,6 @@
   "storage.installedLocked": "« {name} » est installé depuis le Hookshop et en lecture seule. Dupliquez-le pour le modifier.",
   "ffmpeg.lookupFailed": "Impossible de consulter la version de ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "La version de ffmpeg ne publie plus {asset}.",
-  "ffmpeg.digestMissing": "Aucune empreinte sha256 publiée pour {asset}."
+  "ffmpeg.digestMissing": "Aucune empreinte sha256 publiée pour {asset}.",
+  "hookshop.unreachable": "Impossible de joindre le Hookshop pour le moment. Vérifiez votre connexion et réessayez."
 }

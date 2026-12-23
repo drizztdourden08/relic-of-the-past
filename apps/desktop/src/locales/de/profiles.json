@@ -262,5 +262,8 @@
   "key-label.page-down": "Bild ab",
   "key-label.ctrl": "Strg",
   "key-label.shift": "Umschalt",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Diese Datei ist kein Speicherstand.",
+  "home.load.reason.unknown-format": "Dieser Speicherstand stammt aus einer Version mit einem anderen Speicherstandformat.",
+  "home.load.reason.other-format": "Dieser Speicherstand wurde mit {app} erstellt, das ein anderes Speicherstandformat verwendete."
 }

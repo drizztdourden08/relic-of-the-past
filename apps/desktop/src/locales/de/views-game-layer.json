@@ -115,5 +115,11 @@
   "pause.status.crystals": "KRISTALLE",
   "pause.status.dungeon": "VERLIES",
   "pause.action.continue": "WEITER",
-  "pause.action.saveQuit": "SICHERN & ENDE"
+  "pause.action.saveQuit": "SICHERN & ENDE",
+  "boot.engine": "Engine wird geladen...",
+  "boot.core": "Spielkern wird geladen...",
+  "boot.core-percent": "Spielkern wird geladen... {percent} %",
+  "boot.compile": "Spielkern wird vorbereitet...",
+  "boot.ready": "Bereit",
+  "boot.failed": "Spielkern konnte nicht geladen werden"
 }

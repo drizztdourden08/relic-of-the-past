@@ -284,5 +284,7 @@
   "option-tag.not-used": "hier nicht verwendet",
   "option-tag.fixed": "fest",
   "shop-prices-block.blocked-content": "{label} steht nicht zum Verkauf: Im Kessel liegt ein gemischter Gegenstand.",
-  "studio-pane.actions": "{label}: Aktionen"
+  "studio-pane.actions": "{label}: Aktionen",
+  "ffmpeg-install-step.hint-linux": "Kein ffmpeg im PATH. Installiere das Paket \"ffmpeg\" mit deiner Paketverwaltung und öffne diesen Dialog erneut.",
+  "ffmpeg-install-step.hint-other": "ffmpeg ist auf dieser Plattform nicht verfügbar."
 }

@@ -284,5 +284,7 @@
   "option-tag.not-used": "tu nieużywane",
   "option-tag.fixed": "stałe",
   "shop-prices-block.blocked-content": "{label} nie jest na sprzedaż: w kociołku jest potasowany przedmiot.",
-  "studio-pane.actions": "{label}: akcje"
+  "studio-pane.actions": "{label}: akcje",
+  "ffmpeg-install-step.hint-linux": "Brak ffmpeg w PATH. Zainstaluj pakiet \"ffmpeg\" menedżerem pakietów, a potem otwórz to okno ponownie.",
+  "ffmpeg-install-step.hint-other": "ffmpeg nie jest dostępny na tej platformie."
 }

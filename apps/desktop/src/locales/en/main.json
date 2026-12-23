@@ -33,5 +33,6 @@
   "storage.installedLocked": "\"{name}\" is installed from the Hookshop and read only. Duplicate it to change it.",
   "ffmpeg.lookupFailed": "Could not look up the ffmpeg release (HTTP {status}).",
   "ffmpeg.assetMissing": "The ffmpeg release no longer publishes {asset}.",
-  "ffmpeg.digestMissing": "No sha256 digest published for {asset}."
+  "ffmpeg.digestMissing": "No sha256 digest published for {asset}.",
+  "hookshop.unreachable": "Can't reach the Hookshop right now. Check your connection and try again."
 }

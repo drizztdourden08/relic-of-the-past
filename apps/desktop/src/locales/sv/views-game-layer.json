@@ -115,5 +115,11 @@
   "pause.status.crystals": "KRISTALL",
   "pause.status.dungeon": "TEMPEL",
   "pause.action.continue": "FORTSÄTT",
-  "pause.action.saveQuit": "SPARA & SLUTA"
+  "pause.action.saveQuit": "SPARA & SLUTA",
+  "boot.engine": "Laddar motorn...",
+  "boot.core": "Laddar spelkärnan...",
+  "boot.core-percent": "Laddar spelkärnan... {percent} %",
+  "boot.compile": "Förbereder spelkärnan...",
+  "boot.ready": "Klar",
+  "boot.failed": "Det gick inte att ladda spelkärnan"
 }

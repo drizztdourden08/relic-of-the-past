@@ -33,5 +33,6 @@
   "storage.installedLocked": "「{name}」はフックショップからインストールされた読み取り専用です。変更するには複製してください。",
   "ffmpeg.lookupFailed": "ffmpeg のリリースを確認できませんでした(HTTP {status})。",
   "ffmpeg.assetMissing": "ffmpeg のリリースに {asset} が含まれなくなりました。",
-  "ffmpeg.digestMissing": "{asset} の sha256 ダイジェストが公開されていません。"
+  "ffmpeg.digestMissing": "{asset} の sha256 ダイジェストが公開されていません。",
+  "hookshop.unreachable": "現在フックショップに接続できません。接続を確認して、もう一度お試しください。"
 }

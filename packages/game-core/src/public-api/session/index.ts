@@ -40,4 +40,4 @@ export type { CombatTables, DoorBoundaryTile, DungeonMapPosition, FallHole, Live
 export { getCompiledModule } from '../../wasm-warmup/get-compiled-module';
 export { loadGlueScript } from '../../wasm-warmup/load-glue-script';
 export { warmupState } from '../../wasm-warmup/warmup-state';
-export type { ByteProgress, WarmReport } from '../../wasm-warmup/wasm-warmup.type';
+export type { ByteProgress, WarmPhase, WarmReport } from '../../wasm-warmup/wasm-warmup.type';

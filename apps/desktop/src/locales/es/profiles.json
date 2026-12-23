@@ -262,5 +262,8 @@
   "key-label.page-down": "Av Pág",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Mayús",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Este archivo no es un guardado.",
+  "home.load.reason.unknown-format": "Este guardado se hizo con una versión que usaba otro formato de guardado.",
+  "home.load.reason.other-format": "Este guardado se hizo con {app}, que usaba otro formato de guardado."
 }

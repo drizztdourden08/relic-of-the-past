@@ -33,5 +33,6 @@
   "storage.installedLocked": "\"{name}\" stammt aus dem Hookshop und ist schreibgeschützt. Dupliziere es, um es zu ändern.",
   "ffmpeg.lookupFailed": "Die ffmpeg-Version konnte nicht abgefragt werden (HTTP {status}).",
   "ffmpeg.assetMissing": "Die ffmpeg-Version veröffentlicht {asset} nicht mehr.",
-  "ffmpeg.digestMissing": "Für {asset} wurde keine sha256-Prüfsumme veröffentlicht."
+  "ffmpeg.digestMissing": "Für {asset} wurde keine sha256-Prüfsumme veröffentlicht.",
+  "hookshop.unreachable": "Der Hookshop ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
 }

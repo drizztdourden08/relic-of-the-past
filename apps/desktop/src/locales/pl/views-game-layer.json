@@ -115,5 +115,11 @@
   "pause.status.crystals": "KRYSZTAŁY",
   "pause.status.dungeon": "LOCH",
   "pause.action.continue": "DALEJ",
-  "pause.action.saveQuit": "ZAPISZ & WYJDŹ"
+  "pause.action.saveQuit": "ZAPISZ & WYJDŹ",
+  "boot.engine": "Ładowanie silnika...",
+  "boot.core": "Ładowanie rdzenia gry...",
+  "boot.core-percent": "Ładowanie rdzenia gry... {percent}%",
+  "boot.compile": "Przygotowywanie rdzenia gry...",
+  "boot.ready": "Gotowe",
+  "boot.failed": "Nie udało się załadować rdzenia gry"
 }

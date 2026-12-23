@@ -284,5 +284,7 @@
   "option-tag.not-used": "not used here",
   "option-tag.fixed": "fixed",
   "shop-prices-block.blocked-content": "{label} is not for sale: its cauldron holds a shuffled item.",
-  "studio-pane.actions": "{label} actions"
+  "studio-pane.actions": "{label} actions",
+  "ffmpeg-install-step.hint-linux": "No ffmpeg on PATH. Install the \"ffmpeg\" package with your package manager, then reopen this dialog.",
+  "ffmpeg-install-step.hint-other": "ffmpeg is not available on this platform."
 }

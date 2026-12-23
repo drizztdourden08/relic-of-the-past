@@ -439,5 +439,6 @@
   "package-names.save": "Toevoegen aan mijn namenpakketten",
   "package-names.default-title": "Namen van {name}",
   "package-names.exported": "{name} geëxporteerd.",
-  "package-names.saved": "\"{name}\" toegevoegd aan de namenpakketten."
+  "package-names.saved": "\"{name}\" toegevoegd aan de namenpakketten.",
+  "lobby.seats-free": "{free} van {total} plekken vrij"
 }

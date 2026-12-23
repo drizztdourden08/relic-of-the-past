@@ -284,5 +284,7 @@
   "option-tag.not-used": "hier niet gebruikt",
   "option-tag.fixed": "vast",
   "shop-prices-block.blocked-content": "{label} is niet te koop: in de ketel zit een gehusseld voorwerp.",
-  "studio-pane.actions": "{label}: acties"
+  "studio-pane.actions": "{label}: acties",
+  "ffmpeg-install-step.hint-linux": "Geen ffmpeg in PATH. Installeer het pakket \"ffmpeg\" met je pakketbeheerder en open dit venster opnieuw.",
+  "ffmpeg-install-step.hint-other": "ffmpeg is niet beschikbaar op dit platform."
 }

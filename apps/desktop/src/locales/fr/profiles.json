@@ -262,5 +262,8 @@
   "key-label.page-down": "Page suiv.",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Maj",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Ce fichier n'est pas une sauvegarde.",
+  "home.load.reason.unknown-format": "Cette sauvegarde vient d'une version qui utilisait un autre format de sauvegarde.",
+  "home.load.reason.other-format": "Cette sauvegarde a été faite avec {app}, qui utilisait un autre format de sauvegarde."
 }

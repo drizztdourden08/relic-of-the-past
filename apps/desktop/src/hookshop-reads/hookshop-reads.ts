@@ -2,20 +2,20 @@
 import { catalogApi } from '@drizztdourden08/brock-catalog/renderer';
 import type { CatalogResult } from '@drizztdourden08/brock-catalog/renderer';
 import type { HomeResponse, ItemResponse, ItemCardView } from '@rotp/hub-contracts';
-import { NO_CATALOG } from './hookshop-reads.constants';
+import { noCatalog } from './no-catalog';
 
 const hookshopReads = {
   home: async (): Promise<CatalogResult<HomeResponse>> => {
     const api = catalogApi();
-    return api ? (await api.home()) as CatalogResult<HomeResponse> : NO_CATALOG;
+    return api ? (await api.home()) as CatalogResult<HomeResponse> : noCatalog();
   },
   items: async (): Promise<CatalogResult<ItemCardView[]>> => {
     const api = catalogApi();
-    return api ? (await api.list()) as CatalogResult<ItemCardView[]> : NO_CATALOG;
+    return api ? (await api.list()) as CatalogResult<ItemCardView[]> : noCatalog();
   },
   item: async (itemId: string): Promise<CatalogResult<ItemResponse>> => {
     const api = catalogApi();
-    return api ? (await api.item(itemId)) as CatalogResult<ItemResponse> : NO_CATALOG;
+    return api ? (await api.item(itemId)) as CatalogResult<ItemResponse> : noCatalog();
   },
 };
 

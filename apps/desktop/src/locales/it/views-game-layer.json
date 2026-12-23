@@ -115,5 +115,11 @@
   "pause.status.crystals": "CRISTALLI",
   "pause.status.dungeon": "LABIRINTO",
   "pause.action.continue": "CONTINUA",
-  "pause.action.saveQuit": "SALVA & ESCI"
+  "pause.action.saveQuit": "SALVA & ESCI",
+  "boot.engine": "Caricamento del motore...",
+  "boot.core": "Caricamento del core di gioco...",
+  "boot.core-percent": "Caricamento del core di gioco... {percent}%",
+  "boot.compile": "Preparazione del core di gioco...",
+  "boot.ready": "Pronto",
+  "boot.failed": "Impossibile caricare il core di gioco"
 }

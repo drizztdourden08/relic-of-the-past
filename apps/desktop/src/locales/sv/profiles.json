@@ -262,5 +262,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Skift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Den här filen är inte en sparning.",
+  "home.load.reason.unknown-format": "Den här sparningen gjordes av en version som använde ett annat sparformat.",
+  "home.load.reason.other-format": "Den här sparningen gjordes i {app}, som använde ett annat sparformat."
 }

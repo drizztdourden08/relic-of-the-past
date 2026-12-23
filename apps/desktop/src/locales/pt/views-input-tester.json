@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Como devemos creditar o relatório?",
   "user.additionalInfo": "Informações adicionais",
   "user.additionalHint": "O que aconteceu? Quais botões ou analógicos são afetados?",
-  "user.debugNote": "As mesmas informações de depuração de app/SO/hardware anexadas aos relatórios de bug comuns são incluídas automaticamente."
+  "user.debugNote": "As mesmas informações de depuração de app/SO/hardware anexadas aos relatórios de bug comuns são incluídas automaticamente.",
+  "card.report": "Reportar que este controle não funciona",
+  "rumble.sword-hit": "Golpe de espada"
 }
