@@ -223,6 +223,7 @@ static void BuildOverworldWorldTilemap(bool specialArea) {
   if (lastRow >= 0)
     for (int ry = lastRow + 1; ry < h; ry++)
       memcpy(bg->world + (size_t)ry * w, bg->world + (size_t)lastRow * w, (size_t)w * sizeof(uint16));
+  GameHook_WorldRowsPastCameraRange(bg->world, w, h);  // world_range_rows.c
   bg->worldW = w, bg->worldH = h;
   // The overworld BG scroll wraps at the 1024px tilemap, so the PPU hScroll/vScroll carry only the low 10
   // bits. worldOff re-adds the 1024-aligned high part minus the area origin, so the fetch's local (x,y)
