@@ -283,6 +283,11 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item);
 // dungeon whose own prize is a pendant.
 uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
 
+// The receive id the falling prize's pickup passes to Link_ReceiveItem: this dungeon's own
+// vanilla prize id, the key its substitution entry is armed under, whatever family the assigned
+// prize falls as.
+uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
+
 // The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
 // assigned to a dungeon that has no crystal layout of its own.
 int GameHook_CrystalCutsceneSlot(int vanilla_slot);

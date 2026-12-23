@@ -17,7 +17,8 @@ const giverRoomOf = (check: CheckRecord): number | null => {
   if (rowCarriesOnlyArenaRoom && roomId !== undefined) return roomId;
   if (check.screenId === undefined) return null;
   const screen = getScreen(check.screenId);
-  if (screen.kind !== 'interior') return null;
+  const prizeFallsInItsArena = check.kind === 'prize' && screen.kind === 'dungeon';
+  if (screen.kind !== 'interior' && !prizeFallsInItsArena) return null;
   return screen.gameId.roomIndex ?? null;
 };
 
