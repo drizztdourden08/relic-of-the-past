@@ -24,7 +24,7 @@ interface HudSwitchSpec { type: 'switch'; cases: HudSwitchCase[]; otherwise?: Hu
 type HudElementSpec =
   | { type: 'glyph'; position?: HudGlyphPosition; slot?: number; press?: HudMenuPress; pack?: string }
   | { type: 'slot'; index: number }
-  | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number } }
+  | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number }; outline?: boolean }
   | { type: 'spacer' }
   | HudTextSpec
   | HudButtonSpec
