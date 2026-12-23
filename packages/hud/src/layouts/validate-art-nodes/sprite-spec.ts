@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind logic */
-import { fieldNames, partOf } from '../../schema';
+import { elementKindOf, fieldNames } from '../../schema';
 import { checkKeys, isRecord, nonEmptyText, numberAt } from '../validate-box';
 import { readFields } from '../validate-fields';
 import type { HudDataPicture, HudElementSpec } from '../../types/hud-node';
@@ -8,7 +8,7 @@ import type { SpecReader } from '../validate-node.type';
 
 type SpriteSpec = Extract<HudElementSpec, { type: 'sprite' }>;
 
-const SPRITE_FIELDS = partOf('sprite')?.fields ?? [];
+const SPRITE_FIELDS = elementKindOf('sprite')?.fields ?? [];
 
 const boxSizeAt = (value: unknown, path: string, { issues }: NodeContext): SpriteSpec['box'] => {
   if (value === undefined) return undefined;

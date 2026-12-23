@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind logic */
-import { fieldNames, partOf } from '../../schema';
+import { elementKindOf, fieldNames } from '../../schema';
 import { checkKeys, isRecord } from '../validate-box';
 import { entryContext, readFields } from '../validate-fields';
 import { validateValue } from '../validate-value';
@@ -7,7 +7,7 @@ import { exprAt } from './expr-at';
 import type { NodeContext, NodeValidator } from '../validate-container';
 import type { HudRepeatSpec } from '../../types/hud-node';
 
-const REPEAT_FIELDS = partOf('repeat')?.fields ?? [];
+const REPEAT_FIELDS = elementKindOf('repeat')?.fields ?? [];
 
 type RepeatSource = Pick<HudRepeatSpec, 'count' | 'list'>;
 

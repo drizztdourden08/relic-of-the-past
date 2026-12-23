@@ -280,5 +280,18 @@
   "schema.corner.shape": "hoeken",
   "schema.corner.shape.note": "Afgesneden hoeken zijn recht, ronde zijn gebogen. De grootte is de hoekstraal.",
   "schema.corner.round": "Rond",
-  "schema.corner.cut": "Afgesneden"
+  "schema.corner.cut": "Afgesneden",
+  "schema.part.part": "Herbruikbaar onderdeel",
+  "schema.part.part.note": "Een van de eigen onderdelen van deze indeling, hier getekend met eigen instellingen.",
+  "schema.part-use.name": "onderdeel",
+  "schema.part-use.with": "instellingen",
+  "schema.input-kind.value": "Getal",
+  "schema.input-kind.expression": "Formule",
+  "schema.input-kind.text": "Tekst",
+  "schema.input-kind.picture": "Afbeelding",
+  "schema.input-kind.color": "Kleur",
+  "schema.input-kind.press": "Knop",
+  "schema.input-kind.list": "Lijst",
+  "schema.input-kind.setting": "Instelling",
+  "warning.unused-input": "Het onderdeel {part} gebruikt zijn invoer {input} nooit."
 }

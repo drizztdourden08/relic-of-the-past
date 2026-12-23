@@ -10,11 +10,11 @@ import { buttonSpec } from './validate-button-node';
 import { menuPartSpec } from './validate-menu-part';
 import { textSpec } from './validate-text-node';
 import type { HudElement, HudElementSpec, HudNode } from '../types/hud-node';
-import type { HudPartType } from '../schema';
+import type { HudElementType } from '../schema';
 import type { NodeContext } from './node-context.type';
 import type { SpecReader } from './validate-node.type';
 
-const SPEC_READERS: Readonly<Record<HudPartType, SpecReader>> = {
+const SPEC_READERS: Readonly<Record<HudElementType, SpecReader>> = {
   spacer: (value, path, { issues }) => { checkKeys(value, ['type'], path, issues); return { type: 'spacer' }; },
   glyph: glyphSpec,
   slot: slotSpec,
@@ -30,6 +30,7 @@ const SPEC_READERS: Readonly<Record<HudPartType, SpecReader>> = {
   bar: menuPartSpec('bar'),
   hero: menuPartSpec('hero'),
   snapshot: menuPartSpec('snapshot'),
+  part: (_, path, { issues }) => { issues.push(`${path}: a part works only inside a layout that holds it`); return null; },
 };
 
 const specReaders = new Map<unknown, SpecReader>(Object.entries(SPEC_READERS));

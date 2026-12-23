@@ -280,5 +280,18 @@
   "schema.corner.shape": "coins",
   "schema.corner.shape.note": "Les coins coupés sont droits, les coins ronds sont courbes. La taille est le rayon du coin.",
   "schema.corner.round": "Ronds",
-  "schema.corner.cut": "Coupés"
+  "schema.corner.cut": "Coupés",
+  "schema.part.part": "Élément réutilisable",
+  "schema.part.part.note": "Un des éléments de cette disposition, dessiné ici avec ses propres réglages.",
+  "schema.part-use.name": "élément",
+  "schema.part-use.with": "réglages",
+  "schema.input-kind.value": "Nombre",
+  "schema.input-kind.expression": "Formule",
+  "schema.input-kind.text": "Texte",
+  "schema.input-kind.picture": "Image",
+  "schema.input-kind.color": "Couleur",
+  "schema.input-kind.press": "Bouton",
+  "schema.input-kind.list": "Liste",
+  "schema.input-kind.setting": "Réglage",
+  "warning.unused-input": "L'élément {part} n'utilise jamais son entrée {input}."
 }

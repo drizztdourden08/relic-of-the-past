@@ -1,15 +1,15 @@
 /* @layer shared-hud @kind logic */
-import { fieldNames, partOf } from '../schema';
+import { elementKindOf, fieldNames } from '../schema';
 import { checkKeys } from './validate-box';
 import { readFields } from './validate-fields';
 import type { HudElementSpec } from '../types/hud-node';
-import type { HudPartType } from '../schema';
+import type { HudElementType } from '../schema';
 import type { SpecReader } from './validate-node.type';
 
-const MENU_ONLY: readonly HudPartType[] = ['page', 'snapshot'];
+const MENU_ONLY: readonly HudElementType[] = ['page', 'snapshot'];
 
-const menuPartSpec = (type: HudPartType): SpecReader => {
-  const fields = partOf(type)?.fields ?? [];
+const menuPartSpec = (type: HudElementType): SpecReader => {
+  const fields = elementKindOf(type)?.fields ?? [];
   return (value, path, ctx) => {
     checkKeys(value, ['type', ...fieldNames(fields)], path, ctx.issues);
     if (MENU_ONLY.includes(type) && !ctx.menu) {

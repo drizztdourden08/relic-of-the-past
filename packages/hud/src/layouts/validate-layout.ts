@@ -4,6 +4,7 @@ import { layoutRootsAt } from './layout-roots-at';
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
 import { collectReflowWarnings } from './validate-motion-warnings';
 import { paletteAt } from './validate-palette';
+import { readParts } from './validate-parts';
 import { validateReferences } from './validate-references';
 import { sizeProblemOf } from './validate-size';
 import { LAYOUT_KEYS, REVEALS } from './validate-layout.constants';
@@ -37,6 +38,14 @@ const optionalFields = (value: Record<string, unknown>, reveal: HudClusterReveal
   ...(reveal ? { inGameplay: reveal } : {}),
 });
 
+const writtenRoots = ({ screen, notices, streamer, menu, quick, parts }: HudLayout): Partial<HudLayout> => ({
+  screen, parts,
+  ...(notices ? { notices } : {}),
+  ...(streamer ? { streamer } : {}),
+  ...(menu ? { menu } : {}),
+  ...(quick ? { quick } : {}),
+});
+
 const refused = (errors: string[]): ValidationResult => ({ doc: null, errors, warnings: [] });
 
 const validateLayout = (value: unknown): ValidationResult => {
@@ -45,9 +54,14 @@ const validateLayout = (value: unknown): ValidationResult => {
   if (tooBig) return refused([tooBig]);
   const errors: Issues = [];
   const { id, name, reveal } = checkHeader(value, errors);
-  const { screen, ...others } = layoutRootsAt(value, errors);
-  const palette = paletteAt(value.palette, errors);
-  validateReferences(value, errors);
+  const reading = readParts(value, errors);
+  if (!reading) return refused(errors);
+  const { plain, warnings, toSource } = reading;
+  const problems: Issues = [];
+  const { screen, ...others } = layoutRootsAt(plain, problems);
+  const palette = paletteAt(value.palette, problems);
+  validateReferences(plain, problems);
+  errors.push(...toSource(problems));
   if (!screen || errors.length) return refused(errors);
   const overBudget = budgetProblemsOf({ screen, ...others });
   if (overBudget.length) return refused(overBudget);
@@ -55,10 +69,11 @@ const validateLayout = (value: unknown): ValidationResult => {
   return {
     doc: {
       id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen, ...others,
+      ...(value.parts === undefined ? {} : writtenRoots(value as unknown as HudLayout)),
       ...(palette ? { palette } : {}),
     },
     errors,
-    warnings: collectReflowWarnings(screen),
+    warnings: [...warnings, ...collectReflowWarnings(screen)],
   };
 };
 

@@ -280,5 +280,18 @@
   "schema.corner.shape": "rogi",
   "schema.corner.shape.note": "Ścięte rogi są proste, okrągłe są łukami. Rozmiar to promień rogu.",
   "schema.corner.round": "Okrągłe",
-  "schema.corner.cut": "Ścięte"
+  "schema.corner.cut": "Ścięte",
+  "schema.part.part": "Część wielokrotnego użytku",
+  "schema.part.part.note": "Jedna z własnych części tego układu, rysowana tutaj z własnymi ustawieniami.",
+  "schema.part-use.name": "część",
+  "schema.part-use.with": "ustawienia",
+  "schema.input-kind.value": "Liczba",
+  "schema.input-kind.expression": "Formuła",
+  "schema.input-kind.text": "Tekst",
+  "schema.input-kind.picture": "Obraz",
+  "schema.input-kind.color": "Kolor",
+  "schema.input-kind.press": "Przycisk",
+  "schema.input-kind.list": "Lista",
+  "schema.input-kind.setting": "Ustawienie",
+  "warning.unused-input": "Część {part} nigdy nie używa swojego wejścia {input}."
 }

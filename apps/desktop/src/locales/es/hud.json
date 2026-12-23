@@ -280,5 +280,18 @@
   "schema.corner.shape": "esquinas",
   "schema.corner.shape.note": "Las esquinas cortadas son rectas, las redondas son curvas. El tamaño es el radio de la esquina.",
   "schema.corner.round": "Redondas",
-  "schema.corner.cut": "Cortadas"
+  "schema.corner.cut": "Cortadas",
+  "schema.part.part": "Pieza reutilizable",
+  "schema.part.part.note": "Una de las piezas de este diseño, dibujada aquí con sus propios ajustes.",
+  "schema.part-use.name": "pieza",
+  "schema.part-use.with": "ajustes",
+  "schema.input-kind.value": "Número",
+  "schema.input-kind.expression": "Fórmula",
+  "schema.input-kind.text": "Texto",
+  "schema.input-kind.picture": "Imagen",
+  "schema.input-kind.color": "Color",
+  "schema.input-kind.press": "Botón",
+  "schema.input-kind.list": "Lista",
+  "schema.input-kind.setting": "Ajuste",
+  "warning.unused-input": "La pieza {part} nunca usa su entrada {input}."
 }

@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind types */
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { HudAction, HudElementSpec } from '../types';
+import type { HudAction, HudElementSpec, HudInputKind } from '../types';
 
 type HudFieldType =
   | 'value' | 'expr' | 'integer' | 'step' | 'flag' | 'choice' | 'text' | 'words' | 'paint' | 'style' | 'motion'
@@ -31,19 +31,25 @@ interface HudField extends HudFieldDef { name: string }
 
 type HudFieldTable<T extends object> = Readonly<Record<keyof T & string, HudFieldDef>>;
 
-type HudPartType = HudElementSpec['type'];
+type HudElementType = HudElementSpec['type'];
 
-type HudPartFamily = 'art' | 'text' | 'logic' | 'menu';
+type HudElementFamily = 'art' | 'text' | 'logic' | 'menu';
 
-interface HudPartDef { family: HudPartFamily; label: Message; note?: Message }
+interface HudElementDef { family: HudElementFamily; label: Message; note?: Message }
 
-type HudPartTable = {
-  readonly [K in HudPartType]: HudPartDef & {
+type HudElementTable = {
+  readonly [K in HudElementType]: HudElementDef & {
     fields: HudFieldTable<Omit<Extract<HudElementSpec, { type: K }>, 'type'>>;
   };
 };
 
-interface HudPart extends HudPartDef { type: HudPartType; fields: readonly HudField[] }
+interface HudElementKind extends HudElementDef { type: HudElementType; fields: readonly HudField[] }
+
+type HudInputDef = Pick<HudFieldDef, 'type' | 'label' | 'choices'>;
+
+type HudInputTable = Readonly<Record<HudInputKind, HudInputDef>>;
+
+interface HudInputEntry extends HudInputDef { kind: HudInputKind }
 
 type HudActionName = HudAction['do'];
 
@@ -58,6 +64,7 @@ type HudActionTable = {
 interface HudActionEntry { do: HudActionName; label: Message; note?: Message; fields: readonly HudField[] }
 
 export type {
-  HudActionEntry, HudActionName, HudActionTable, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable,
-  HudFieldType, HudPart, HudPartDef, HudPartFamily, HudPartTable, HudPartType, HudTableName,
+  HudActionEntry, HudActionName, HudActionTable, HudElementDef, HudElementFamily, HudElementKind, HudElementTable,
+  HudElementType, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable, HudFieldType, HudInputEntry,
+  HudInputTable, HudTableName,
 };

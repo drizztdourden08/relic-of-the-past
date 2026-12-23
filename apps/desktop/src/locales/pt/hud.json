@@ -280,5 +280,18 @@
   "schema.corner.shape": "cantos",
   "schema.corner.shape.note": "Cantos cortados são retos, os redondos são curvos. O tamanho é o raio do canto.",
   "schema.corner.round": "Redondos",
-  "schema.corner.cut": "Cortados"
+  "schema.corner.cut": "Cortados",
+  "schema.part.part": "Peça reutilizável",
+  "schema.part.part.note": "Uma das peças deste layout, desenhada aqui com as próprias definições.",
+  "schema.part-use.name": "peça",
+  "schema.part-use.with": "definições",
+  "schema.input-kind.value": "Número",
+  "schema.input-kind.expression": "Fórmula",
+  "schema.input-kind.text": "Texto",
+  "schema.input-kind.picture": "Imagem",
+  "schema.input-kind.color": "Cor",
+  "schema.input-kind.press": "Botão",
+  "schema.input-kind.list": "Lista",
+  "schema.input-kind.setting": "Definição",
+  "warning.unused-input": "A peça {part} nunca usa a sua entrada {input}."
 }

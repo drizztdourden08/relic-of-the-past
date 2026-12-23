@@ -5,9 +5,8 @@ interface Visit { value: unknown; path: string; depth: number }
 
 const problemAt = ({ value, path, depth }: Visit): string | null => {
   if (depth > MAX_DEPTH) return `${path.slice(0, MAX_DEPTH)}: nested more than ${MAX_DEPTH} levels deep`;
-  if (Array.isArray(value) && value.length > MAX_ENTRIES) {
-    return `${path}: ${value.length} entries, over the ${MAX_ENTRIES} limit`;
-  }
+  const entries = typeof value === 'object' && value !== null ? Object.keys(value).length : 0;
+  if (entries > MAX_ENTRIES) return `${path}: ${entries} entries, over the ${MAX_ENTRIES} limit`;
   if (typeof value === 'string' && value.length > MAX_TEXT_LENGTH) {
     return `${path}: a text of ${value.length} characters, over the ${MAX_TEXT_LENGTH} limit`;
   }

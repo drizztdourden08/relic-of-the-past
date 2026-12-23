@@ -280,5 +280,18 @@
   "schema.corner.shape": "Ecken",
   "schema.corner.shape.note": "Geschnittene Ecken sind gerade, runde sind gebogen. Die Größe ist der Eckenradius.",
   "schema.corner.round": "Rund",
-  "schema.corner.cut": "Geschnitten"
+  "schema.corner.cut": "Geschnitten",
+  "schema.part.part": "Wiederverwendbares Teil",
+  "schema.part.part.note": "Eines der eigenen Teile dieses Layouts, hier mit eigenen Einstellungen gezeichnet.",
+  "schema.part-use.name": "Teil",
+  "schema.part-use.with": "Einstellungen",
+  "schema.input-kind.value": "Zahl",
+  "schema.input-kind.expression": "Formel",
+  "schema.input-kind.text": "Text",
+  "schema.input-kind.picture": "Bild",
+  "schema.input-kind.color": "Farbe",
+  "schema.input-kind.press": "Taste",
+  "schema.input-kind.list": "Liste",
+  "schema.input-kind.setting": "Einstellung",
+  "warning.unused-input": "Das Teil {part} benutzt seine Eingabe {input} nie."
 }

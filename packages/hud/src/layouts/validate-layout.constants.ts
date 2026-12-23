@@ -11,7 +11,7 @@ const STREAMER_LOCKED = SCREEN_LOCKED.filter((key) => key !== 'size');
 
 const LAYOUT_KEYS = [
   'id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen', 'notices', 'streamer', 'menu', 'quick',
-  'palette',
+  'palette', 'parts',
 ] as const;
 
 export { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED, STREAMER_LOCKED };

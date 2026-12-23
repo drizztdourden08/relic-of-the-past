@@ -280,5 +280,18 @@
   "schema.corner.shape": "corners",
   "schema.corner.shape.note": "Cut corners are straight lines, round ones are curves. The size is the corner radius.",
   "schema.corner.round": "Round",
-  "schema.corner.cut": "Cut"
+  "schema.corner.cut": "Cut",
+  "schema.part.part": "Reusable part",
+  "schema.part.part.note": "One of this layout's own parts, drawn here with its own settings.",
+  "schema.part-use.name": "part",
+  "schema.part-use.with": "settings",
+  "schema.input-kind.value": "Number",
+  "schema.input-kind.expression": "Formula",
+  "schema.input-kind.text": "Text",
+  "schema.input-kind.picture": "Picture",
+  "schema.input-kind.color": "Colour",
+  "schema.input-kind.press": "Button",
+  "schema.input-kind.list": "List",
+  "schema.input-kind.setting": "Setting",
+  "warning.unused-input": "The part {part} never uses its input {input}."
 }

@@ -280,5 +280,18 @@
   "schema.corner.shape": "角",
   "schema.corner.shape.note": "切り落とした角は直線、丸い角は曲線です。大きさは角の半径で決まります。",
   "schema.corner.round": "丸",
-  "schema.corner.cut": "切り落とし"
+  "schema.corner.cut": "切り落とし",
+  "schema.part.part": "再利用パーツ",
+  "schema.part.part.note": "このレイアウトのパーツを、ここだけの設定で表示します。",
+  "schema.part-use.name": "パーツ",
+  "schema.part-use.with": "設定",
+  "schema.input-kind.value": "数値",
+  "schema.input-kind.expression": "数式",
+  "schema.input-kind.text": "テキスト",
+  "schema.input-kind.picture": "画像",
+  "schema.input-kind.color": "色",
+  "schema.input-kind.press": "ボタン",
+  "schema.input-kind.list": "リスト",
+  "schema.input-kind.setting": "設定",
+  "warning.unused-input": "パーツ「{part}」は入力「{input}」を使っていません。"
 }

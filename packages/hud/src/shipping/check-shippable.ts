@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { withParts } from '../engine/with-parts';
 import { validateLayout } from '../layouts/validate-layout';
 import { menuProblemsOf } from './menu-problems-of';
 import { MENU_MISSING, NOTICES_MISSING } from './shipping.constants';
@@ -17,7 +18,7 @@ const missingIn = ({ notices, menu }: HudLayout): HudShipProblem[] => [
 
 const checkShippable = (layout: unknown): HudShipProblem[] => {
   const { doc, errors } = validateLayout(layout);
-  return [...errors.map(problemOf), ...(doc ? missingIn(doc) : [])];
+  return [...errors.map(problemOf), ...(doc ? missingIn(withParts(doc)) : [])];
 };
 
 export { checkShippable };

@@ -280,5 +280,18 @@
   "schema.corner.shape": "hörn",
   "schema.corner.shape.note": "Snedskurna hörn är raka, runda är böjda. Storleken är hörnradien.",
   "schema.corner.round": "Runda",
-  "schema.corner.cut": "Snedskurna"
+  "schema.corner.cut": "Snedskurna",
+  "schema.part.part": "Återanvändbar del",
+  "schema.part.part.note": "En av layoutens egna delar, ritad här med egna inställningar.",
+  "schema.part-use.name": "del",
+  "schema.part-use.with": "inställningar",
+  "schema.input-kind.value": "Tal",
+  "schema.input-kind.expression": "Formel",
+  "schema.input-kind.text": "Text",
+  "schema.input-kind.picture": "Bild",
+  "schema.input-kind.color": "Färg",
+  "schema.input-kind.press": "Knapp",
+  "schema.input-kind.list": "Lista",
+  "schema.input-kind.setting": "Inställning",
+  "warning.unused-input": "Delen {part} använder aldrig sin indata {input}."
 }
