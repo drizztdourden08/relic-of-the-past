@@ -1,5 +1,6 @@
 /* @layer electron-main @kind entry */
 import { bootstrapApp } from '@drizztdourden08/brock-electron/main';
+import { createUpdaterMain } from '@drizztdourden08/brock-updater/main';
 import { mainModules } from '../.brock/modules.main';
 import { mainBootTasks } from '../.brock/boot.main';
 import { mainHandlers } from '../.brock/handlers.main';
@@ -14,8 +15,12 @@ import { sanctuaryBugReport } from './sanctuary/bug-report';
 import { onReady } from './lifecycle/on-ready';
 import { onWindow } from './lifecycle/on-window';
 
+const LAUNCHER_UPDATES_ENV = ['RECOMPLAUNCHER'];
+const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });
+const modules = mainModules.map((module) => (module.id === updater.id ? updater : module));
+
 bootstrapApp(product, {
-  modules: mainModules,
+  modules,
   bootTasks: mainBootTasks,
   handlers: mainHandlers,
   locales: mainLocales,
