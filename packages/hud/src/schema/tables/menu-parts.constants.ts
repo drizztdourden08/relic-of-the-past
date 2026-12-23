@@ -9,6 +9,14 @@ const POSE_TABLE: HudFieldTable<HudHeroPoseRule> = {
     label: { key: 'hud:schema.hero.pose' },
   },
   when: { type: 'expr', group: 'when', label: { key: 'hud:schema.press.when' } },
+  time: {
+    type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.hero.time' },
+    note: { key: 'hud:schema.hero.time.note' },
+  },
+  step: {
+    type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.hero.step' },
+    note: { key: 'hud:schema.hero.step.note' },
+  },
 };
 
 const LINK_PART: HudPartTable['link'] = {
@@ -41,6 +49,7 @@ const BAR_PART: HudPartTable['bar'] = {
       type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.bar.segments' },
       note: { key: 'hud:schema.bar.segments.note' },
     },
+    gap: { type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.bar.gap' } },
   },
 };
 

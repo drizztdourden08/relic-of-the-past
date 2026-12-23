@@ -1,6 +1,8 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
-import type { HudBarSpec, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudQuickMenu } from '../types';
+import type {
+  HudBarSpec, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudQuickMenu,
+} from '../types';
 
 const HUD_SIDES = choicesOf<'up' | 'down' | 'left' | 'right'>({
   up: { key: 'hud:schema.side.up' },
@@ -87,7 +89,20 @@ const HUD_SCROLLS = choicesOf<'x' | 'y'>({
   y: { key: 'hud:schema.scroll.y' },
 });
 
+const HUD_CORNERS = choicesOf<HudCorner>({
+  round: { key: 'hud:schema.corner.round' },
+  cut: { key: 'hud:schema.corner.cut' },
+});
+
+const HUD_FRAMES = choicesOf<HudFrameArt>({
+  green: { key: 'hud:schema.frame.green' },
+  blue: { key: 'hud:schema.frame.blue' },
+  yellow: { key: 'hud:schema.frame.yellow' },
+  grey: { key: 'hud:schema.frame.grey' },
+  red: { key: 'hud:schema.frame.red' },
+});
+
 export {
-  HUD_BAR_WAYS, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS, HUD_POSES, HUD_PRESSES, HUD_RELEASES,
-  HUD_SCROLLS, HUD_SIDES,
+  HUD_BAR_WAYS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS, HUD_POSES,
+  HUD_PRESSES, HUD_RELEASES, HUD_SCROLLS, HUD_SIDES,
 };

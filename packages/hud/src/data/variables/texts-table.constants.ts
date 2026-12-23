@@ -11,7 +11,10 @@ const ENTRY_TEXTS = [
 const textsOf = (subject: string): readonly HudVariableDef[] =>
   ENTRY_TEXTS.map(({ name, note }) => ({ name: `${subject}.${name}`, note }));
 
-const HUD_ENTRY_TEXTS: readonly HudVariableDef[] = textsOf('item');
+const HUD_ENTRY_TEXTS: readonly HudVariableDef[] = [
+  ...textsOf('item'),
+  { name: 'item.button', note: { key: 'hud:text.button.note' } },
+];
 
 const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
   ...textsOf('focus'),

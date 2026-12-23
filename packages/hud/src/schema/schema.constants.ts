@@ -8,6 +8,7 @@ import { MENU_PARTS, POSE_TABLE } from './tables/menu-parts.constants';
 import { MENU_TABLE, PAGE_TABLE, QUICK_TABLE, VEIL_TABLE } from './tables/menu-tables.constants';
 import { NODE_TABLE } from './tables/node-table.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
+import { FRAME_TABLE } from './tables/style-tables.constants';
 import type {
   HudActionEntry, HudActionName, HudField, HudPart, HudPartTable, HudPartType, HudTableName,
 } from './schema.type';
@@ -40,6 +41,7 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   quick: fieldsOf(QUICK_TABLE),
   veil: fieldsOf(VEIL_TABLE),
   pose: fieldsOf(POSE_TABLE),
+  frame: fieldsOf(FRAME_TABLE),
 };
 
 export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_NODE_FIELDS, HUD_PARTS, HUD_TABLES };
