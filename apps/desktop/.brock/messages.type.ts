@@ -7210,6 +7210,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-checks:refusal-name.derived': Record<never, never>;
     'save-studio-checks:refusal-name.item-byte': Record<never, never>;
     'save-studio-checks:refusal-name.not-saved': Record<never, never>;
+    'save-studio-checks:refusal-name.still-held': Record<never, never>;
     'save-studio-checks:refusal.no-detection': Record<never, never>;
     'save-studio-checks:refusal.counter': Record<never, never>;
     'save-studio-checks:refusal.shop-or-pond': Record<never, never>;
@@ -7217,6 +7218,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-checks:refusal.derived': Record<never, never>;
     'save-studio-checks:refusal.item-byte': Record<never, never>;
     'save-studio-checks:refusal.not-saved': Record<never, never>;
+    'save-studio-checks:refusal.still-held': Record<never, never>;
     'save-studio-checks:bulk.mark-done': Record<never, never>;
     'save-studio-checks:bulk.mark-open': Record<never, never>;
     'save-studio-checks:bulk.scope': { count: string | number };
@@ -7274,7 +7276,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-flags:list.place': Record<never, never>;
     'save-studio-flags:list.value': Record<never, never>;
     'save-studio-flags:list.empty': Record<never, never>;
+    'save-studio-flags:list.empty-hint': Record<never, never>;
     'save-studio-flags:detail.none': Record<never, never>;
+    'save-studio-flags:detail.none-hint': Record<never, never>;
     'save-studio-flags:detail.word': { value: string | number; offset: string | number };
     'save-studio-flags:detail.byte': { value: string | number; offset: string | number };
     'save-studio-flags:detail.set-all': Record<never, never>;
@@ -7318,6 +7322,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-live:refused': Record<never, never>;
     'save-studio-live:hint.other-file': Record<never, never>;
     'save-studio-live:hint.cheats-off': Record<never, never>;
+    'save-studio-live:hint.values-off': Record<never, never>;
     'save-studio-live:hint.tools-off': Record<never, never>;
     'save-studio-live:hint.not-in-play': Record<never, never>;
     'save-studio-manual:open': Record<never, never>;
@@ -7425,6 +7430,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-raw:table.value': Record<never, never>;
     'save-studio-raw:table.owner': Record<never, never>;
     'save-studio-raw:table.empty': Record<never, never>;
+    'save-studio-raw:table.empty-hint': Record<never, never>;
     'save-studio-raw:byte.title': Record<never, never>;
     'save-studio-raw:byte.none': Record<never, never>;
     'save-studio-raw:byte.value': Record<never, never>;
@@ -7581,6 +7587,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio:notice.locked': Record<never, never>;
     'save-studio:notice.refused': Record<never, never>;
     'save-studio:notice.mismatch': Record<never, never>;
+    'save-studio:notice.not-restored': Record<never, never>;
     'save-studio:notice.failed': { reason: string | number };
     'screen-editor:pair.rolledBack': { message: string | number };
     'screen-editor:pair.notRolledBack': { message: string | number };
