@@ -444,7 +444,7 @@ static void ConfigurePpuSideSpace() {
   // the wide/tall view through the crossing instead of collapsing to the base frame for its duration.
   mod = GameHook_PitFallViewModule(mod);
   if (mod == 9 || isSpecialArea) {
-    if (main_module_index == 14 && submodule_index == 7 && overworld_map_state >= 4) {
+    if (GameHook_WorldMapPictureIsUp()) {
       // World map
       extra_left = kPpuExtraLeftRight, extra_right = kPpuExtraLeftRight;
       extra_bottom = 16;
