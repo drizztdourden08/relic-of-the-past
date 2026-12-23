@@ -160,5 +160,7 @@
   "lang-map-labels.label": "Kartetiketter",
   "lang-map-labels.description": "Etiketter på dungeonkartan och våningarna på språket. Av visar USA-grafiken.",
   "lang-ending-credits.label": "Slut och eftertexter",
-  "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken."
+  "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Layouten för det moderna HUD:et som spelet visar. Den sparas med den aktiva kontrollprofilen."
 }

@@ -1,4 +1,6 @@
 /* @layer renderer-components @kind constants */
 const NUMERAL = /^-?(\d+\.?\d*|\.\d+)$/;
 
-export { NUMERAL };
+const STRIDE = 8;
+
+export { NUMERAL, STRIDE };

@@ -7,6 +7,7 @@ import { valueErrorOf } from './behavior/value-error-of';
 import { useValueInput } from './behavior/useValueInput';
 import { FormulaMenu } from './sub-components/FormulaMenu';
 import { ValueInputFeedback } from './sub-components/ValueInputFeedback';
+import { ScrubLabel } from './sub-components/ScrubLabel';
 import { ValueInputRow } from './sub-components/ValueInputRow';
 import type { ValueInputProps } from './ValueInput.type';
 import { useText } from '@drizztdourden08/brock-react';
@@ -28,7 +29,7 @@ const ValueInput = (props: ValueInputProps) => {
   return (
     <Field
       size="sm"
-      label={label}
+      label={label === undefined ? undefined : <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />}
       hint={hint ?? (readOnly ? derivedFrom : undefined)}
       error={error}
       className={`hud-value-field ${className}${promote.className}`}

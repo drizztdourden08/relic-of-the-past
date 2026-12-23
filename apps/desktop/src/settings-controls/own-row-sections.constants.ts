@@ -9,7 +9,7 @@ const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
   'aspectRatio', 'vsync', 'linkSprite',
   'turboSpeed', 'walkSpeed', 'dialogSpeed', 'dialogHoldToAccelerate', 'saveHoldDuration',
   'enableMSU', ...DEVICE_KEYS, ...Object.keys(VOLUME_ROWS),
-  'hudStyle', 'hudRatio', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,
+  'hudStyle', 'hudLayout', 'hudRatio', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,
   ...Object.keys(SESSION_ITEMS),
   'sanctuaryAccount', 'notifications', ...STARTUP_ROW_KEYS,
   ...BUNDLE_FIXES.map((fix) => fix.id),

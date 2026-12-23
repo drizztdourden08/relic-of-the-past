@@ -160,5 +160,7 @@
   "lang-map-labels.label": "マップの表示",
   "lang-map-labels.description": "ダンジョンマップと階数の表示が言語に合います。オフにすると米国版の画像になります。",
   "lang-ending-credits.label": "エンディングとスタッフロール",
-  "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。"
+  "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
+  "hud-layout.label": "レイアウト",
+  "hud-layout.description": "ゲームに表示されるモダンHUDのレイアウトです。使用中の操作プロファイルに保存されます。"
 }

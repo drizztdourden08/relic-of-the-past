@@ -145,3 +145,28 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.hud-stage__pick[data-dragging] {
+  opacity: var(--opacity-muted);
+  cursor: grabbing;
+}
+
+.hud-stage__mark {
+  position: absolute;
+  pointer-events: none;
+  border: var(--border-width-thin) dashed var(--c-primary-bright);
+}
+
+.hud-stage__mark[data-tone='line'] {
+  border: none;
+  outline: var(--border-width-thick) solid var(--c-primary-bright);
+}
+
+.hud-stage__mark[data-tone='cell'] {
+  border-style: solid;
+  background: var(--c-primary-soft);
+}
+
+.hud-stage__mark[data-tone='refused'] {
+  border-color: var(--c-danger);
+}

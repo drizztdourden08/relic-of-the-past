@@ -33,13 +33,13 @@ const useValueInput = (params: UseValueInputParams) => {
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
-  const handleKeyDown = (key: string, prevent: () => void): void => {
+  const handleKeyDown = (key: string, prevent: () => void, stride = 1): void => {
     const intent = keyIntentOf(key, menuOpen, text);
     if (intent === 'none') return;
     if (intent === 'cancel') { setDraft(null); setPrefix(''); }
     if (intent === 'commit') { commit(text); setMenuOpen(false); }
-    if (intent === 'up') stepBy(1);
-    if (intent === 'down') stepBy(-1);
+    if (intent === 'up') stepBy(stride);
+    if (intent === 'down') stepBy(-stride);
     prevent();
   };
 

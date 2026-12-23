@@ -160,5 +160,7 @@
   "lang-map-labels.label": "Podpisy map",
   "lang-map-labels.description": "Podpisy map lochów i pięter w danym języku. Wyłączone pokazuje grafiki US.",
   "lang-ending-credits.label": "Zakończenie i napisy końcowe",
-  "lang-ending-credits.description": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US."
+  "lang-ending-credits.description": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US.",
+  "hud-layout.label": "Układ",
+  "hud-layout.description": "Układ nowoczesnego HUD pokazywany w grze. Jest zapisywany z aktywnym profilem sterowania."
 }

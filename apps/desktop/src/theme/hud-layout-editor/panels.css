@@ -11,10 +11,6 @@
   border-radius: var(--radius-sm);
 }
 
-.hud-toolbar__spacer {
-  flex: 1;
-}
-
 .hud-toolbar__button {
   display: flex;
   gap: var(--space-2xs);

@@ -3,9 +3,9 @@ import type { HudNodeContent } from '@app/compounds/HudNodeRenderer';
 import type { ModernSlot } from '@rotp/game-data';
 import type { GlyphPack } from '@rotp/input-mapping';
 import type { Size } from '@rotp/hud';
+import type { EditorPreview } from './preview';
 
 interface EditorSampleState {
-  live: boolean;
   slots: readonly ModernSlot[];
   content: HudNodeContent;
   filledSlots: number[];
@@ -19,7 +19,7 @@ interface SampleStateArgs {
   packId: string;
   packs: readonly GlyphPack[];
   slots: readonly ModernSlot[];
-  view: Size;
+  preview: EditorPreview;
 }
 
 export type { EditorSampleState, SampleStateArgs };
