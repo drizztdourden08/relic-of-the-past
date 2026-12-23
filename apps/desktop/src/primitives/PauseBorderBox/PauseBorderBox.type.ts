@@ -8,6 +8,7 @@ interface PauseBorderBoxProps {
   scale: number;
   spritesBase: string;
   atOrigin?: boolean;
+  fill?: CSSProperties;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;

@@ -1,35 +1,14 @@
 /* @layer renderer-hud @kind logic */
 import { resolveValue } from '@rotp/hud';
 import type { CSSProperties } from 'react';
-import type { HudBorder, HudBoxStyle, HudRadius, HudShadow, Paint } from '@rotp/hud';
+import type { HudBorder, HudBoxStyle, HudShadow } from '@rotp/hud';
+import { backgroundCss } from './background-css';
 import { BORDER_SIDE_CAPS, BORDER_SIDES } from './hud-node-style.constants';
+import { paintToCss } from './paint-to-css';
+import { radiusCss } from './radius-css';
 import type { StyleScope } from './hud-node-style.type';
 
 const num = (value: Parameters<typeof resolveValue>[0], scope: StyleScope): number => resolveValue(value, scope);
-
-const paintToCss = (paint: Paint | undefined, scope: StyleScope): string | undefined => {
-  if (paint === undefined) return undefined;
-  if (typeof paint === 'string') return paint;
-  if ('gradient' in paint) {
-    const stops = paint.stops.map((stop) => `${stop.color} ${stop.at * 100}%`).join(', ');
-    if (paint.gradient === 'linear') return `linear-gradient(${num(paint.angle ?? 0, scope)}deg, ${stops})`;
-    return `radial-gradient(circle, ${stops})`;
-  }
-  return `url("${paint.image}")`;
-};
-
-const backgroundCss = (paint: Paint | undefined, scope: StyleScope): CSSProperties => {
-  const css = paintToCss(paint, scope);
-  if (css === undefined) return {};
-  if (typeof paint === 'object' && 'image' in paint) {
-    return {
-      backgroundImage: css,
-      backgroundRepeat: paint.repeat === 'none' || paint.repeat === undefined ? 'no-repeat' : paint.repeat,
-      backgroundSize: paint.size === 'tile' || paint.size === undefined ? 'auto' : paint.size,
-    };
-  }
-  return { background: css };
-};
 
 const borderCss = (border: HudBorder | undefined, scope: StyleScope, unit: number): CSSProperties => {
   if (border === undefined) return {};
@@ -45,15 +24,6 @@ const borderCss = (border: HudBorder | undefined, scope: StyleScope, unit: numbe
     (css as Record<string, string>)[`border${cap}Color`] = color;
   });
   return css;
-};
-
-const radiusCss = (radius: HudRadius | undefined, scope: StyleScope, unit: number): CSSProperties => {
-  if (radius === undefined) return {};
-  if (Array.isArray(radius)) {
-    const [tl, tr, br, bl] = radius.map((corner) => num(corner, scope) * unit);
-    return { borderRadius: `${tl}px ${tr}px ${br}px ${bl}px` };
-  }
-  return { borderRadius: `${num(radius, scope) * unit}px` };
 };
 
 const shadowCss = (shadow: readonly HudShadow[] | undefined, scope: StyleScope, unit: number): CSSProperties => {
