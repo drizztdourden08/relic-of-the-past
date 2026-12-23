@@ -8,7 +8,7 @@ import type { ReduceMenu } from '../menu-engine.type';
 const reduceMenu: ReduceMenu = (state, event, view) => {
   if (!state.open) return stay(state);
   const held = withFocus(state, view.focused);
-  if (event.kind === 'closed') return leave(held);
+  if (event.kind === 'closed') return stay(leave(held).state);
   if (event.kind === 'point') {
     return stay(view.focusables.some(({ id }) => id === event.at) ? withFocus(held, event.at) : held);
   }

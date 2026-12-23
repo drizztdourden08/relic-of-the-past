@@ -1,7 +1,6 @@
 /* @layer shared-hud @kind constants */
 import type { HudFocusNeighbours } from '../../types/hud-interact';
-
-interface Heading { along: 'x' | 'y'; sign: 1 | -1 }
+import type { Heading } from './cursor.type';
 
 const HEADINGS: Record<keyof HudFocusNeighbours, Heading> = {
   up: { along: 'y', sign: -1 },
@@ -15,4 +14,3 @@ const SIDEWAYS_WEIGHT = 2;
 const TIE_WEIGHT = 0.001;
 
 export { HEADINGS, SAME_LINE, SIDEWAYS_WEIGHT, TIE_WEIGHT };
-export type { Heading };

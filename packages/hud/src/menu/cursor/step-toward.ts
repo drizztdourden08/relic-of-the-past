@@ -1,11 +1,9 @@
 /* @layer shared-hud @kind logic */
 import { HEADINGS, SAME_LINE, SIDEWAYS_WEIGHT, TIE_WEIGHT } from './cursor.constants';
-import type { Heading } from './cursor.constants';
+import type { Heading, Measured } from './cursor.type';
 import type { HudFocusNeighbours } from '../../types/hud-interact';
 import type { Rect } from '../../layouts/geometry.type';
 import type { HudMenuFocusable } from '../menu-view.type';
-
-interface Measured { target: HudMenuFocusable; ahead: number; cost: number }
 
 const middle = (rect: Rect, axis: 'x' | 'y'): number => (axis === 'x' ? rect.x + rect.w / 2 : rect.y + rect.h / 2);
 
@@ -16,7 +14,7 @@ const measured = (from: Rect, target: HudMenuFocusable, { along, sign }: Heading
   const ahead = (middle(target.rect, along) - middle(from, along)) * sign;
   const aside = Math.abs(middle(target.rect, across) - middle(from, across));
   const overlaps = aside < reach(target.rect, across) + reach(from, across) - SAME_LINE;
-  return { target, ahead, cost: ahead + aside * (overlaps ? TIE_WEIGHT : SIDEWAYS_WEIGHT) };
+  return { target, ahead, overlaps, cost: ahead + aside * (overlaps ? TIE_WEIGHT : SIDEWAYS_WEIGHT) };
 };
 
 const cheapest = (options: readonly Measured[]): string | null => (
@@ -31,8 +29,10 @@ const stepToward = (
   const options = focusables
     .filter((one) => one !== from)
     .map((one) => measured(from.rect, one, HEADINGS[direction]));
+  const behind = options.filter(({ ahead }) => ahead < -SAME_LINE);
   return cheapest(options.filter(({ ahead }) => ahead > SAME_LINE))
-    ?? cheapest(options.filter(({ ahead }) => ahead < -SAME_LINE));
+    ?? cheapest(behind.filter(({ overlaps }) => overlaps))
+    ?? cheapest(behind);
 };
 
 export { stepToward };
