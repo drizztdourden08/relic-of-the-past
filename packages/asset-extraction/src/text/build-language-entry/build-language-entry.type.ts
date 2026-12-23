@@ -21,14 +21,18 @@ interface ExtractedLangEntry extends PackedLangEntry {
   lines: DialogueLine[];
 }
 
-interface PackedEntryParams {
+interface LangDataOptions {
+  glyphs?: GlyphMap;
+  letters?: readonly string[];
+  templates?: readonly string[];
+}
+
+interface PackedEntryParams extends LangDataOptions {
   code: string;
   texts: string[];
   fontData: Buffer;
   fontWidth: Buffer;
   index: number;
-  glyphs?: GlyphMap;
-  letters?: readonly string[];
 }
 
-export type { ExtractedLangEntry, PackedEntryParams, PackedLangEntry };
+export type { ExtractedLangEntry, LangDataOptions, PackedEntryParams, PackedLangEntry };

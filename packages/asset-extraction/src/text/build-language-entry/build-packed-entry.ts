@@ -5,11 +5,11 @@ import { buildLangData } from './build-lang-data';
 import { dialogueFlags } from './dialogue-flags';
 
 const buildPackedEntry = (params: PackedEntryParams): PackedLangEntry => {
-  const { code, texts, fontData, fontWidth, index, glyphs, letters } = params;
+  const { code, texts, fontData, fontWidth, index, ...options } = params;
   return {
     code,
     base: code,
-    langData: buildLangData(texts, code, glyphs, letters),
+    langData: buildLangData(texts, code, options),
     fontPacked: buildFontPacked(fontData, fontWidth),
     flags: dialogueFlags(code, index),
   };

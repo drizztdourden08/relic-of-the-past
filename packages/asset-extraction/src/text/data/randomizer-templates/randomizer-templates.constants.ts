@@ -1,7 +1,7 @@
 /* @layer shared-asset-extraction @kind verbatim @source the randomizer's own receipt and shop messages, written in the game's dialogue format */
 const RANDOMIZER_MSG_BASE = 397;
 
-const RANDOMIZER_DIALOGUE_TEMPLATES: readonly string[] = [
+const RANDOMIZER_DIALOGUE_TEMPLATES = [
   'A shuffled treasure!',
   'Your equipment improves!',
   'A tool of this palace!',
@@ -17,7 +17,7 @@ const RANDOMIZER_DIALOGUE_TEMPLATES: readonly string[] = [
   'Sorry, but you do not seem[2]to have a bottled fairy.',
   'Sorry, but you do not seem[2]to have a bottled bee.',
   'Thank you very much.[2]Please come again.',
-];
+] as const;
 
 const RANDOMIZER_RECEIPT_MSG = {
   generic: RANDOMIZER_MSG_BASE + 0,
@@ -27,11 +27,8 @@ const RANDOMIZER_RECEIPT_MSG = {
   online: RANDOMIZER_MSG_BASE + 4,
 } as const;
 
-const TEMPLATE_TRANSLATIONS: Readonly<Record<string, readonly string[]>> = {};
-
 export {
   RANDOMIZER_DIALOGUE_TEMPLATES,
   RANDOMIZER_MSG_BASE,
   RANDOMIZER_RECEIPT_MSG,
-  TEMPLATE_TRANSLATIONS,
 };
