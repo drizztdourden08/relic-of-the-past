@@ -562,5 +562,12 @@
   "preview.state.menu": "Menu otwarte",
   "preview.armor": "Pancerz",
   "preview.armor.hint": "Zbroja Linka i dodatkowy pancerz w procentach, aby serca pokazały kolory pancerza.",
-  "preview.extra-armor": "Dodatkowy pancerz w procentach"
+  "preview.extra-armor": "Dodatkowy pancerz w procentach",
+  "root.aria": "Ekran do edycji",
+  "root.screen": "HUD gry",
+  "root.notices": "Powiadomienia",
+  "root.streamer": "Widok streamera",
+  "root.menu-shell": "Ramka menu",
+  "root.quick": "Szybkie menu",
+  "root.page": "Strona menu: {name}"
 }

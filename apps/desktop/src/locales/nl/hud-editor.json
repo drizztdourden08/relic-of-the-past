@@ -562,5 +562,12 @@
   "preview.state.menu": "Menu open",
   "preview.armor": "Pantser",
   "preview.armor.hint": "De tuniek die Link draagt en het extra pantser in procent, zodat de harten hun pantserkleuren tonen.",
-  "preview.extra-armor": "Extra pantser in procent"
+  "preview.extra-armor": "Extra pantser in procent",
+  "root.aria": "Scherm om te bewerken",
+  "root.screen": "Speel-HUD",
+  "root.notices": "Meldingen",
+  "root.streamer": "Streamerweergave",
+  "root.menu-shell": "Menukader",
+  "root.quick": "Snelmenu",
+  "root.page": "Menupagina: {name}"
 }

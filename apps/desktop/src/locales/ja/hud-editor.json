@@ -562,5 +562,12 @@
   "preview.state.menu": "メニュー表示中",
   "preview.armor": "防御",
   "preview.armor.hint": "リンクの服と追加防御(%)です。ハートの防御色を確かめられます。",
-  "preview.extra-armor": "追加防御(%)"
+  "preview.extra-armor": "追加防御(%)",
+  "root.aria": "編集する画面",
+  "root.screen": "プレイ中のHUD",
+  "root.notices": "お知らせ",
+  "root.streamer": "配信用の表示",
+  "root.menu-shell": "メニューの枠",
+  "root.quick": "クイックメニュー",
+  "root.page": "メニューページ: {name}"
 }

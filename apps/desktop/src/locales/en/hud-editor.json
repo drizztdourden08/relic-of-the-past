@@ -562,5 +562,12 @@
   "preview.state.menu": "Menu open",
   "preview.armor": "Armor",
   "preview.armor.hint": "The mail Link wears and the extra armor in percent, so hearts show their armor colors.",
-  "preview.extra-armor": "Extra armor in percent"
+  "preview.extra-armor": "Extra armor in percent",
+  "root.aria": "Screen to edit",
+  "root.screen": "Play HUD",
+  "root.notices": "Notices",
+  "root.streamer": "Streamer view",
+  "root.menu-shell": "Menu frame",
+  "root.quick": "Quick menu",
+  "root.page": "Menu page: {name}"
 }

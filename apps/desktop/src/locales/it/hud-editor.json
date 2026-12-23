@@ -562,5 +562,12 @@
   "preview.state.menu": "Menu aperto",
   "preview.armor": "Armatura",
   "preview.armor.hint": "La cotta che indossa Link e l'armatura extra in percentuale, così i cuori mostrano i colori dell'armatura.",
-  "preview.extra-armor": "Armatura extra in percentuale"
+  "preview.extra-armor": "Armatura extra in percentuale",
+  "root.aria": "Schermata da modificare",
+  "root.screen": "HUD di gioco",
+  "root.notices": "Avvisi",
+  "root.streamer": "Vista streamer",
+  "root.menu-shell": "Cornice del menu",
+  "root.quick": "Menu rapido",
+  "root.page": "Pagina del menu: {name}"
 }

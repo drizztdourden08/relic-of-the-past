@@ -25,7 +25,7 @@ const StageColumn = (props: StageColumnProps) => {
         drawn={preview.sample.isMenuOpen ? placed.rest : placed.all}
         sample={sample}
         ground={ground}
-        doc={editor.layout}
+        doc={editor.root.doc}
         edits={edits}
         zoom={zoom}
         showGrid={showGrid}

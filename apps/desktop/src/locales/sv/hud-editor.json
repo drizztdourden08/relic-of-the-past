@@ -562,5 +562,12 @@
   "preview.state.menu": "Meny öppen",
   "preview.armor": "Rustning",
   "preview.armor.hint": "Rustningen Link bär och extra rustning i procent, så att hjärtana visar sina rustningsfärger.",
-  "preview.extra-armor": "Extra rustning i procent"
+  "preview.extra-armor": "Extra rustning i procent",
+  "root.aria": "Skärm att redigera",
+  "root.screen": "Spel-HUD",
+  "root.notices": "Meddelanden",
+  "root.streamer": "Strömningsvy",
+  "root.menu-shell": "Menyram",
+  "root.quick": "Snabbmeny",
+  "root.page": "Menysida: {name}"
 }

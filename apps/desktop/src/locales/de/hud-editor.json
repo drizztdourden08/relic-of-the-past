@@ -562,5 +562,12 @@
   "preview.state.menu": "Menü offen",
   "preview.armor": "Rüstung",
   "preview.armor.hint": "Die Rüstung, die Link trägt, und die Zusatzrüstung in Prozent, damit die Herzen ihre Rüstungsfarben zeigen.",
-  "preview.extra-armor": "Zusatzrüstung in Prozent"
+  "preview.extra-armor": "Zusatzrüstung in Prozent",
+  "root.aria": "Bildschirm zum Bearbeiten",
+  "root.screen": "Spiel-HUD",
+  "root.notices": "Hinweise",
+  "root.streamer": "Streamer-Ansicht",
+  "root.menu-shell": "Menürahmen",
+  "root.quick": "Schnellmenü",
+  "root.page": "Menüseite: {name}"
 }

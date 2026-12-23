@@ -4190,6 +4190,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:preview.armor': Record<never, never>;
     'hud-editor:preview.armor.hint': Record<never, never>;
     'hud-editor:preview.extra-armor': Record<never, never>;
+    'hud-editor:root.aria': Record<never, never>;
+    'hud-editor:root.screen': Record<never, never>;
+    'hud-editor:root.notices': Record<never, never>;
+    'hud-editor:root.streamer': Record<never, never>;
+    'hud-editor:root.menu-shell': Record<never, never>;
+    'hud-editor:root.quick': Record<never, never>;
+    'hud-editor:root.page': { name: string | number };
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;

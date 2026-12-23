@@ -562,5 +562,12 @@
   "preview.state.menu": "Menu ouvert",
   "preview.armor": "Armure",
   "preview.armor.hint": "La tunique que porte Link et l'armure en plus en pour cent, pour voir les couleurs d'armure des cœurs.",
-  "preview.extra-armor": "Armure en plus en pour cent"
+  "preview.extra-armor": "Armure en plus en pour cent",
+  "root.aria": "Écran à modifier",
+  "root.screen": "HUD de jeu",
+  "root.notices": "Avis",
+  "root.streamer": "Vue de streaming",
+  "root.menu-shell": "Cadre du menu",
+  "root.quick": "Menu rapide",
+  "root.page": "Page du menu : {name}"
 }

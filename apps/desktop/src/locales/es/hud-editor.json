@@ -562,5 +562,12 @@
   "preview.state.menu": "Menú abierto",
   "preview.armor": "Armadura",
   "preview.armor.hint": "La cota que lleva Link y la armadura extra en porcentaje, para que los corazones muestren sus colores de armadura.",
-  "preview.extra-armor": "Armadura extra en porcentaje"
+  "preview.extra-armor": "Armadura extra en porcentaje",
+  "root.aria": "Pantalla que se edita",
+  "root.screen": "HUD de juego",
+  "root.notices": "Avisos",
+  "root.streamer": "Vista de streamer",
+  "root.menu-shell": "Marco del menú",
+  "root.quick": "Menú rápido",
+  "root.page": "Página del menú: {name}"
 }

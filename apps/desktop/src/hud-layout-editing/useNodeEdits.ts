@@ -7,8 +7,10 @@ import type { DropIntent } from './drop-intent';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import type { NodeEdits } from './node-edits.type';
 
-const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): NodeEdits => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, rootKey: string): NodeEdits => {
+  const [held, setHeld] = useState<{ rootKey: string; id: string | null }>({ rootKey, id: null });
+  const selectedId = held.rootKey === rootKey ? held.id : null;
+  const select = useCallback((id: string | null) => setHeld({ rootKey, id }), [rootKey]);
 
   const targetId = useCallback(
     (doc: HudLayout | null) => (doc ? insertSite(doc, selectedId).parentId || null : null),
@@ -20,12 +22,12 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): N
       const { parentId, at } = insertSite(doc, selectedId);
       return parentId ? insertNode(doc, parentId, node, at) : doc;
     });
-    setSelectedId(node.id);
-  }, [apply, selectedId]);
+    select(node.id);
+  }, [apply, select, selectedId]);
 
   const remove = useCallback((id: string) => {
     apply((doc) => removeNode(doc, id));
-    setSelectedId((current) => (current === id ? null : current));
+    setHeld((current) => (current.id === id ? { ...current, id: null } : current));
   }, [apply]);
 
   const drop = useCallback((ids: readonly string[], intent: DropIntent) => {
@@ -36,7 +38,7 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): N
     apply((doc) => patchNode(doc, id, next));
   }, [apply]);
 
-  return { selectedId, select: setSelectedId, targetId, insert, remove, drop, patch };
+  return { selectedId, select, targetId, insert, remove, drop, patch };
 };
 
 export { useNodeEdits };
