@@ -235,6 +235,7 @@
   "settings-sections.label.hud-mode": "ステータス表示",
   "settings-sections.label.hud-ratio": "ステータス表示の比率",
   "settings-sections.label.hud-style": "ステータス表示スタイル",
+  "settings-sections.label.input-while-unfocused": "非アクティブ時のコントローラー入力",
   "settings-sections.label.item-sheen": "アイテムの輝き",
   "settings-sections.label.ja-file-select-style": "日本版のファイル選択スタイル",
   "settings-sections.label.linear-filtering": "リニアフィルタリング",

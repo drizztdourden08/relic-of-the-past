@@ -13,6 +13,7 @@ interface ControlSettings {
   saveHoldDuration: number;
   haptics: HapticSettings;
   hapticsEnabled: boolean;
+  inputWhileUnfocused: boolean;
   cheatsEnabled: boolean;
   vanillaSafe: boolean;
   touchControls: TouchControlsSettings;

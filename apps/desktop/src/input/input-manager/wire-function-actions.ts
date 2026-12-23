@@ -40,7 +40,9 @@ const wireTurboAction = (m: InputManager): void => {
     if (action === 'turbo') setTurboHeld(false);
   });
   if (typeof window !== 'undefined') {
-    window.addEventListener('blur', () => setTurboHeld(false));
+    window.addEventListener('blur', () => {
+      if (liveSettingsNow()?.inputWhileUnfocused !== true) setTurboHeld(false);
+    });
   }
 };
 

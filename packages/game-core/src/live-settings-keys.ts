@@ -105,6 +105,7 @@ const LIVE_SETTING_KEYS = [
   'activeInputProfileId',
   'modernScheme',
   'mapOnSelect',
+  'inputWhileUnfocused',
   'overworldEdgeEffect',
   'hideSpaceBeyondWalls',
   'hudMode',
