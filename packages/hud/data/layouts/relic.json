@@ -13,7 +13,8 @@
     "text": "#ffffff",
     "text-dim": "#a9b8ab",
     "missing": "#5d655f",
-    "veil": "#04120a"
+    "veil": "#04120a",
+    "trim": "#e8a33d"
   },
   "parts": {
     "hint": {
@@ -672,6 +673,328 @@
           "color": "@color"
         },
         "size": {"w": {"px": 114}, "h": {"px": 8}}
+      }
+    },
+    "cross-wide": {
+      "node": {
+        "kind": "element",
+        "id": "cross-wide",
+        "element": {"type": "spacer"},
+        "size": {"w": {"px": 2.4}, "h": {"px": 0.8}},
+        "style": {"background": "$trim"},
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "start",
+        "alignSelf": "center"
+      }
+    },
+    "cross-tall": {
+      "node": {
+        "kind": "element",
+        "id": "cross-tall",
+        "element": {"type": "spacer"},
+        "size": {"w": {"px": 0.8}, "h": {"px": 2.4}},
+        "margin": {"left": 0.8, "right": 0.8},
+        "style": {"background": "$trim"},
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "start",
+        "alignSelf": "center"
+      }
+    },
+    "streamer-rule": {
+      "node": {
+        "kind": "container",
+        "id": "streamer-rule",
+        "$comment": "A line across the streamer panel, with a mark at each end and in the middle.",
+        "layout": "grid",
+        "columns": [{"px": 74}],
+        "rows": [{"px": 2.4}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "children": [
+          {
+            "kind": "element",
+            "id": "line",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 74}, "h": {"px": 0.4}},
+            "style": {"background": "rgba(232, 163, 61, 0.75)"},
+            "place": {"column": 1, "row": 1},
+            "alignSelf": "center"
+          },
+          {"kind": "element", "id": "start-wide", "element": {"type": "part", "name": "cross-wide"}},
+          {"kind": "element", "id": "start-tall", "element": {"type": "part", "name": "cross-tall"}},
+          {
+            "kind": "element",
+            "id": "center-wide",
+            "element": {"type": "part", "name": "cross-wide"},
+            "justifySelf": "center"
+          },
+          {
+            "kind": "element",
+            "id": "center-tall",
+            "element": {"type": "part", "name": "cross-tall"},
+            "justifySelf": "center"
+          },
+          {
+            "kind": "element",
+            "id": "end-wide",
+            "element": {"type": "part", "name": "cross-wide"},
+            "justifySelf": "end"
+          },
+          {
+            "kind": "element",
+            "id": "end-tall",
+            "element": {"type": "part", "name": "cross-tall"},
+            "justifySelf": "end"
+          }
+        ]
+      }
+    },
+    "pill-frame": {
+      "node": {
+        "kind": "element",
+        "id": "pill-frame",
+        "element": {"type": "spacer"},
+        "size": {"w": "fill", "h": "fill"},
+        "place": {"column": 1, "row": 1},
+        "style": {"border": {"width": 0.5, "color": "$trim"}, "radius": 3}
+      }
+    },
+    "pill-count": {
+      "inputs": {"amount": {"kind": "expression"}},
+      "node": {
+        "kind": "element",
+        "id": "pill-count",
+        "element": {
+          "type": "text",
+          "value": {"from": "data", "expr": "@amount"},
+          "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+          "color": "$text",
+          "stroke": {"width": 0.75, "color": "#000000"}
+        }
+      }
+    },
+    "streamer-slot": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "streamer-slot",
+        "$comment": "One button: its ring, its item and its button picture.",
+        "layout": "grid",
+        "columns": [{"px": 13}],
+        "rows": [{"px": 13}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 13}, "h": {"px": 13}},
+        "visible": {"from": "data", "expr": "slot_count >= @slot"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "plate",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 11}, "h": {"px": 11}},
+            "margin": {"left": 2, "top": 2},
+            "style": {"border": {"width": 0.5, "color": "$trim"}, "radius": 999},
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "item",
+            "element": {"type": "slot", "index": "@slot"},
+            "size": {"w": {"px": 8}, "h": {"px": 8}},
+            "margin": {"left": 3.5, "top": 3.5},
+            "dimWhenEmpty": ["@slot"],
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "cap",
+            "element": {"type": "glyph", "slot": "@slot"},
+            "size": {"w": {"px": 6}, "h": {"px": 6}},
+            "dimWhenEmpty": ["@slot"],
+            "place": {"column": 1, "row": 1}
+          }
+        ]
+      }
+    },
+    "owned-item": {
+      "inputs": {"item": {"kind": "value"}, "file": {"kind": "picture"}},
+      "node": {
+        "kind": "element",
+        "id": "owned-item",
+        "$comment": "A picture that shows once the item is owned.",
+        "element": {"type": "sprite", "file": "@file"},
+        "size": {"w": {"px": 10}, "h": {"px": 10}},
+        "visible": {"from": "data", "expr": "@item > 0"}
+      }
+    },
+    "owned-pair": {
+      "inputs": {
+        "item": {"kind": "value"},
+        "better": {"kind": "value"},
+        "file": {"kind": "picture"},
+        "betterFile": {"kind": "picture"}
+      },
+      "node": {
+        "kind": "element",
+        "id": "owned-pair",
+        "$comment": "An item with a second picture from the level in better.",
+        "element": {
+          "type": "switch",
+          "cases": [
+            {
+              "when": "@item >= @better",
+              "node": {
+                "kind": "element",
+                "id": "second",
+                "element": {"type": "part", "name": "owned-item", "with": {"item": "@item", "file": "@betterFile"}}
+              }
+            }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "first",
+            "element": {"type": "part", "name": "owned-item", "with": {"item": "@item", "file": "@file"}}
+          }
+        }
+      }
+    },
+    "owned-bottle": {
+      "inputs": {"item": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "owned-bottle",
+        "$comment": "A bottle, with the picture of what is in it.",
+        "element": {
+          "type": "switch",
+          "cases": [
+            {
+              "when": "@item == 3",
+              "node": {
+                "kind": "element",
+                "id": "red",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-red"}
+                }
+              }
+            },
+            {
+              "when": "@item == 4",
+              "node": {
+                "kind": "element",
+                "id": "green",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-green"}
+                }
+              }
+            },
+            {
+              "when": "@item == 5",
+              "node": {
+                "kind": "element",
+                "id": "blue",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-blue"}
+                }
+              }
+            },
+            {
+              "when": "@item == 6",
+              "node": {
+                "kind": "element",
+                "id": "fairy",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-fairy"}
+                }
+              }
+            },
+            {
+              "when": "@item == 7",
+              "node": {
+                "kind": "element",
+                "id": "bee",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-bee"}
+                }
+              }
+            },
+            {
+              "when": "@item == 8",
+              "node": {
+                "kind": "element",
+                "id": "good-bee",
+                "element": {
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "@item", "file": "hud-bottle-good-bee"}
+                }
+              }
+            }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "plain",
+            "element": {"type": "part", "name": "owned-item", "with": {"item": "@item", "file": "hud-bottle"}}
+          }
+        }
+      }
+    },
+    "prize-picture": {
+      "inputs": {"file": {"kind": "picture"}, "width": {"kind": "value"}, "height": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "prize-picture",
+        "element": {"type": "sprite", "file": "@file"},
+        "size": {"w": {"px": "@width"}, "h": {"px": "@height"}}
+      }
+    },
+    "prize": {
+      "inputs": {
+        "prize": {"kind": "value"},
+        "found": {"kind": "picture"},
+        "missing": {"kind": "picture"},
+        "width": {"kind": "value"},
+        "height": {"kind": "value"}
+      },
+      "node": {
+        "kind": "element",
+        "id": "prize",
+        "$comment": "A pendant or crystal: one picture once it is won, another before.",
+        "element": {
+          "type": "switch",
+          "cases": [
+            {
+              "when": "@prize > 0",
+              "node": {
+                "kind": "element",
+                "id": "won",
+                "element": {
+                  "type": "part",
+                  "name": "prize-picture",
+                  "with": {"file": "@found", "width": "@width", "height": "@height"}
+                }
+              }
+            }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "open",
+            "element": {
+              "type": "part",
+              "name": "prize-picture",
+              "with": {"file": "@missing", "width": "@width", "height": "@height"}
+            }
+          }
+        }
       }
     }
   },
@@ -3436,92 +3759,47 @@
     "id": "panel",
     "kind": "container",
     "layout": "grid",
-    "size": {
-      "w": {
-        "px": 86
-      }
-    },
-    "columns": [
-      "fill"
-    ],
-    "rows": [
-      "fill"
-    ],
+    "size": {"w": {"px": 86}},
+    "columns": ["fill"],
+    "rows": ["fill"],
     "justifyItems": "start",
     "alignItems": "start",
     "children": [
       {
         "kind": "element",
         "id": "panel-plate",
-        "element": {
-          "type": "spacer"
-        },
-        "size": {
-          "w": "fill",
-          "h": "fill"
-        },
+        "element": {"type": "spacer"},
+        "size": {"w": "fill", "h": "fill"},
         "style": {
           "background": "#07130e",
-          "border": {
-            "width": 1,
-            "color": "#e8a33d",
-            "sides": {
-              "top": false,
-              "right": false,
-              "bottom": false
-            }
-          }
+          "border": {"width": 1, "color": "$trim", "sides": {"top": false, "right": false, "bottom": false}}
         },
-        "place": {
-          "column": 1,
-          "row": 1
-        }
+        "place": {"column": 1, "row": 1}
       },
       {
         "kind": "container",
         "id": "panel-column",
         "direction": "column",
         "align": "center",
-        "gap": {
-          "x": 2.5,
-          "y": 2.5
-        },
-        "padding": {
-          "top": 4,
-          "bottom": 3
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "size": {
-          "w": "fill"
-        },
+        "gap": {"x": 2.5, "y": 2.5},
+        "padding": {"top": 4, "bottom": 3},
+        "place": {"column": 1, "row": 1},
+        "size": {"w": "fill"},
         "children": [
           {
             "kind": "container",
             "id": "panel-hearts",
             "direction": "row",
             "wrap": true,
-            "gap": {
-              "x": 1,
-              "y": 1
-            },
-            "size": {
-              "w": {
-                "px": 70
-              }
-            },
+            "gap": {"x": 1, "y": 1},
+            "size": {"w": {"px": 70}},
             "children": [
               {
                 "kind": "element",
                 "id": "panel-heart",
                 "element": {
                   "type": "repeat",
-                  "count": {
-                    "from": "data",
-                    "expr": "ceil(life_max / 8)"
-                  },
+                  "count": {"from": "data", "expr": "ceil(life_max / 8)"},
                   "item": "min(max(life_current - index * 8, 0), 8) / 8",
                   "child": {
                     "kind": "element",
@@ -3530,54 +3808,22 @@
                       "type": "shape",
                       "shape": "heart",
                       "look": "flat",
-                      "fill": {
-                        "from": "data",
-                        "expr": "item"
-                      },
-                      "colors": {
-                        "fill": "#e0283c",
-                        "empty": "rgba(20, 4, 7, 0.45)",
-                        "rim": "#140407"
-                      },
+                      "fill": {"from": "data", "expr": "item"},
+                      "colors": {"fill": "#e0283c", "empty": "rgba(20, 4, 7, 0.45)", "rim": "#140407"},
                       "outline": {
                         "width": 0.55,
                         "rimWidth": 1.2,
-                        "of": {
-                          "from": "data",
-                          "expr": "armor_percent"
-                        },
+                        "of": {"from": "data", "expr": "armor_percent"},
                         "steps": [
-                          {
-                            "from": 0,
-                            "color": "#ffffff"
-                          },
-                          {
-                            "from": 25,
-                            "color": "#a9d4ff"
-                          },
-                          {
-                            "from": 50,
-                            "color": "#4f9dff"
-                          },
-                          {
-                            "from": 75,
-                            "color": "#ffc83d"
-                          },
-                          {
-                            "from": 100,
-                            "color": "#c98bff"
-                          }
+                          {"from": 0, "color": "#ffffff"},
+                          {"from": 25, "color": "#a9d4ff"},
+                          {"from": 50, "color": "#4f9dff"},
+                          {"from": 75, "color": "#ffc83d"},
+                          {"from": 100, "color": "#c98bff"}
                         ]
                       }
                     },
-                    "size": {
-                      "w": {
-                        "px": 6
-                      },
-                      "h": {
-                        "px": 6
-                      }
-                    }
+                    "size": {"w": {"px": 6}, "h": {"px": 6}}
                   }
                 }
               }
@@ -3590,320 +3836,49 @@
               "type": "shape",
               "shape": "magic-bar",
               "look": "flat",
-              "fill": {
-                "from": "data",
-                "expr": "magic_current / magic_max"
-              },
-              "colors": {
-                "fill": "#00d800",
-                "empty": "rgba(16, 16, 16, 0.45)",
-                "rim": "#101010"
-              },
-              "outline": {
-                "width": 0.5,
-                "steps": [
-                  {
-                    "from": 0,
-                    "color": "#e8a33d"
-                  }
-                ]
-              }
+              "fill": {"from": "data", "expr": "magic_current / magic_max"},
+              "colors": {"fill": "#00d800", "empty": "rgba(16, 16, 16, 0.45)", "rim": "#101010"},
+              "outline": {"width": 0.5, "steps": [{"from": 0, "color": "$trim"}]}
             },
-            "size": {
-              "w": {
-                "px": 69
-              }
-            }
+            "size": {"w": {"px": 69}}
           },
-          {
-            "kind": "container",
-            "id": "panel-rule-row-1",
-            "layout": "grid",
-            "columns": [
-              {
-                "px": 74
-              }
-            ],
-            "rows": [
-              {
-                "px": 2.4
-              }
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "children": [
-              {
-                "kind": "element",
-                "id": "panel-rule-1",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 74
-                  },
-                  "h": {
-                    "px": 0.4
-                  }
-                },
-                "style": {
-                  "background": "rgba(232, 163, 61, 0.75)"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-start-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-start-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-center-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-center-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-end-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-1-end-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              }
-            ]
-          },
+          {"kind": "element", "id": "panel-rule-row-1", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
             "id": "panel-pills",
             "layout": "grid",
-            "columns": [
-              {
-                "px": 35
-              },
-              {
-                "px": 35
-              }
-            ],
-            "rows": [
-              {
-                "px": 10
-              },
-              {
-                "px": 10
-              }
-            ],
+            "columns": [{"px": 35}, {"px": 35}],
+            "rows": [{"px": 10}, {"px": 10}],
             "justifyItems": "start",
             "alignItems": "start",
-            "gap": {
-              "x": 4,
-              "y": 2
-            },
+            "gap": {"x": 4, "y": 2},
             "children": [
               {
                 "kind": "container",
                 "id": "panel-pill-rupees",
                 "layout": "grid",
-                "columns": [
-                  {
-                    "px": 35
-                  }
-                ],
-                "rows": [
-                  {
-                    "px": 10
-                  }
-                ],
+                "columns": [{"px": 35}],
+                "rows": [{"px": 10}],
                 "justifyItems": "center",
                 "alignItems": "center",
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
+                "place": {"column": 1, "row": 1},
                 "children": [
                   {
                     "kind": "element",
                     "id": "panel-pill-rupees-frame",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {
-                      "w": "fill",
-                      "h": "fill"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "style": {
-                      "border": {
-                        "width": 0.5,
-                        "color": "#e8a33d"
-                      },
-                      "radius": 3
-                    }
+                    "element": {"type": "part", "name": "pill-frame"}
                   },
                   {
                     "kind": "container",
                     "id": "panel-wallet",
                     "direction": "row",
                     "align": "center",
-                    "size": {
-                      "w": {
-                        "px": 30
-                      },
-                      "h": {
-                        "px": 9
-                      }
-                    },
+                    "size": {"w": {"px": 30}, "h": {"px": 9}},
                     "children": [
                       {
                         "kind": "element",
                         "id": "panel-wallet-icon",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-wallet"
-                        }
+                        "element": {"type": "sprite", "file": "hud-wallet"}
                       },
                       {
                         "kind": "element",
@@ -3917,22 +3892,9 @@
                                 "kind": "element",
                                 "id": "panel-wallet-count-4",
                                 "element": {
-                                  "type": "text",
-                                  "value": {
-                                    "from": "data",
-                                    "expr": "rupee_current"
-                                  },
-                                  "face": {
-                                    "from": "font",
-                                    "family": "sans",
-                                    "size": 8,
-                                    "weight": 700
-                                  },
-                                  "color": "#ffffff",
-                                  "stroke": {
-                                    "width": 0.75,
-                                    "color": "#000000"
-                                  }
+                                  "type": "part",
+                                  "name": "pill-count",
+                                  "with": {"amount": "rupee_current"}
                                 }
                               }
                             }
@@ -3940,34 +3902,14 @@
                           "otherwise": {
                             "kind": "element",
                             "id": "panel-wallet-count-3",
-                            "element": {
-                              "type": "text",
-                              "value": {
-                                "from": "data",
-                                "expr": "rupee_current"
-                              },
-                              "face": {
-                                "from": "font",
-                                "family": "sans",
-                                "size": 8,
-                                "weight": 700
-                              },
-                              "color": "#ffffff",
-                              "stroke": {
-                                "width": 0.75,
-                                "color": "#000000"
-                              }
-                            }
+                            "element": {"type": "part", "name": "pill-count", "with": {"amount": "rupee_current"}}
                           }
                         }
                       }
                     ],
                     "justify": "between",
                     "scale": 0.62,
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
+                    "place": {"column": 1, "row": 1}
                   }
                 ]
               },
@@ -3975,44 +3917,16 @@
                 "kind": "container",
                 "id": "panel-pill-bombs",
                 "layout": "grid",
-                "columns": [
-                  {
-                    "px": 35
-                  }
-                ],
-                "rows": [
-                  {
-                    "px": 10
-                  }
-                ],
+                "columns": [{"px": 35}],
+                "rows": [{"px": 10}],
                 "justifyItems": "center",
                 "alignItems": "center",
-                "place": {
-                  "column": 2,
-                  "row": 1
-                },
+                "place": {"column": 2, "row": 1},
                 "children": [
                   {
                     "kind": "element",
                     "id": "panel-pill-bombs-frame",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {
-                      "w": "fill",
-                      "h": "fill"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "style": {
-                      "border": {
-                        "width": 0.5,
-                        "color": "#e8a33d"
-                      },
-                      "radius": 3
-                    }
+                    "element": {"type": "part", "name": "pill-frame"}
                   },
                   {
                     "kind": "container",
@@ -4023,97 +3937,38 @@
                       {
                         "kind": "container",
                         "id": "panel-bomb-gutter",
-                        "size": {
-                          "w": {
-                            "px": 12
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
+                        "size": {"w": {"px": 12}, "h": {"px": 8}},
                         "layout": "grid",
-                        "columns": [
-                          "auto"
-                        ],
-                        "rows": [
-                          "auto"
-                        ],
+                        "columns": ["auto"],
+                        "rows": ["auto"],
                         "justifyItems": "start",
                         "alignItems": "start",
                         "children": [
                           {
                             "kind": "element",
                             "id": "panel-bomb-icon",
-                            "margin": {
-                              "left": 1
-                            },
-                            "element": {
-                              "type": "sprite",
-                              "file": "hud-bomb-icon",
-                              "box": {
-                                "w": 16,
-                                "h": 8
-                              }
-                            },
-                            "place": {
-                              "column": 1,
-                              "row": 1
-                            }
+                            "margin": {"left": 1},
+                            "element": {"type": "sprite", "file": "hud-bomb-icon", "box": {"w": 16, "h": 8}},
+                            "place": {"column": 1, "row": 1}
                           }
                         ]
                       },
                       {
                         "kind": "element",
                         "id": "panel-bomb-gap",
-                        "size": {
-                          "w": {
-                            "px": 2
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "element": {
-                          "type": "spacer"
-                        }
+                        "size": {"w": {"px": 2}, "h": {"px": 8}},
+                        "element": {"type": "spacer"}
                       },
                       {
                         "kind": "element",
                         "id": "panel-bomb-count",
-                        "element": {
-                          "type": "text",
-                          "value": {
-                            "from": "data",
-                            "expr": "bomb_current"
-                          },
-                          "face": {
-                            "from": "font",
-                            "family": "sans",
-                            "size": 8,
-                            "weight": 700
-                          },
-                          "color": "#ffffff",
-                          "stroke": {
-                            "width": 0.75,
-                            "color": "#000000"
-                          }
-                        }
+                        "element": {"type": "part", "name": "pill-count", "with": {"amount": "bomb_current"}}
                       }
                     ],
-                    "size": {
-                      "w": {
-                        "px": 30
-                      },
-                      "h": {
-                        "px": 9
-                      }
-                    },
+                    "size": {"w": {"px": 30}, "h": {"px": 9}},
                     "justify": "between",
                     "scale": 0.62,
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
+                    "place": {"column": 1, "row": 1}
                   }
                 ]
               },
@@ -4121,44 +3976,16 @@
                 "kind": "container",
                 "id": "panel-pill-arrows",
                 "layout": "grid",
-                "columns": [
-                  {
-                    "px": 35
-                  }
-                ],
-                "rows": [
-                  {
-                    "px": 10
-                  }
-                ],
+                "columns": [{"px": 35}],
+                "rows": [{"px": 10}],
                 "justifyItems": "center",
                 "alignItems": "center",
-                "place": {
-                  "column": 1,
-                  "row": 2
-                },
+                "place": {"column": 1, "row": 2},
                 "children": [
                   {
                     "kind": "element",
                     "id": "panel-pill-arrows-frame",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {
-                      "w": "fill",
-                      "h": "fill"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "style": {
-                      "border": {
-                        "width": 0.5,
-                        "color": "#e8a33d"
-                      },
-                      "radius": 3
-                    }
+                    "element": {"type": "part", "name": "pill-frame"}
                   },
                   {
                     "kind": "container",
@@ -4169,21 +3996,10 @@
                       {
                         "kind": "container",
                         "id": "panel-arrow-gutter",
-                        "size": {
-                          "w": {
-                            "px": 12
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
+                        "size": {"w": {"px": 12}, "h": {"px": 8}},
                         "layout": "grid",
-                        "columns": [
-                          "auto"
-                        ],
-                        "rows": [
-                          "auto"
-                        ],
+                        "columns": ["auto"],
+                        "rows": ["auto"],
                         "justifyItems": "start",
                         "alignItems": "start",
                         "children": [
@@ -4198,16 +4014,11 @@
                                   "node": {
                                     "kind": "element",
                                     "id": "panel-arrow-icon-silver",
-                                    "margin": {
-                                      "left": -2
-                                    },
+                                    "margin": {"left": -2},
                                     "element": {
                                       "type": "sprite",
                                       "file": "hud-silver-arrow-icon",
-                                      "box": {
-                                        "w": 16,
-                                        "h": 8
-                                      }
+                                      "box": {"w": 16, "h": 8}
                                     }
                                   }
                                 }
@@ -4215,78 +4026,30 @@
                               "otherwise": {
                                 "kind": "element",
                                 "id": "panel-arrow-icon-normal",
-                                "margin": {
-                                  "left": -2
-                                },
-                                "element": {
-                                  "type": "sprite",
-                                  "file": "hud-arrow-icon",
-                                  "box": {
-                                    "w": 16,
-                                    "h": 8
-                                  }
-                                }
+                                "margin": {"left": -2},
+                                "element": {"type": "sprite", "file": "hud-arrow-icon", "box": {"w": 16, "h": 8}}
                               }
                             },
-                            "place": {
-                              "column": 1,
-                              "row": 1
-                            }
+                            "place": {"column": 1, "row": 1}
                           }
                         ]
                       },
                       {
                         "kind": "element",
                         "id": "panel-arrow-gap",
-                        "size": {
-                          "w": {
-                            "px": 2
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "element": {
-                          "type": "spacer"
-                        }
+                        "size": {"w": {"px": 2}, "h": {"px": 8}},
+                        "element": {"type": "spacer"}
                       },
                       {
                         "kind": "element",
                         "id": "panel-arrow-count",
-                        "element": {
-                          "type": "text",
-                          "value": {
-                            "from": "data",
-                            "expr": "arrow_current"
-                          },
-                          "face": {
-                            "from": "font",
-                            "family": "sans",
-                            "size": 8,
-                            "weight": 700
-                          },
-                          "color": "#ffffff",
-                          "stroke": {
-                            "width": 0.75,
-                            "color": "#000000"
-                          }
-                        }
+                        "element": {"type": "part", "name": "pill-count", "with": {"amount": "arrow_current"}}
                       }
                     ],
-                    "size": {
-                      "w": {
-                        "px": 30
-                      },
-                      "h": {
-                        "px": 9
-                      }
-                    },
+                    "size": {"w": {"px": 30}, "h": {"px": 9}},
                     "justify": "between",
                     "scale": 0.62,
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
+                    "place": {"column": 1, "row": 1}
                   }
                 ]
               },
@@ -4294,44 +4057,16 @@
                 "kind": "container",
                 "id": "panel-pill-keys",
                 "layout": "grid",
-                "columns": [
-                  {
-                    "px": 35
-                  }
-                ],
-                "rows": [
-                  {
-                    "px": 10
-                  }
-                ],
+                "columns": [{"px": 35}],
+                "rows": [{"px": 10}],
                 "justifyItems": "center",
                 "alignItems": "center",
-                "place": {
-                  "column": 2,
-                  "row": 2
-                },
+                "place": {"column": 2, "row": 2},
                 "children": [
                   {
                     "kind": "element",
                     "id": "panel-pill-keys-frame",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {
-                      "w": "fill",
-                      "h": "fill"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "style": {
-                      "border": {
-                        "width": 0.5,
-                        "color": "#e8a33d"
-                      },
-                      "radius": 3
-                    }
+                    "element": {"type": "part", "name": "pill-frame"}
                   },
                   {
                     "kind": "container",
@@ -4342,763 +4077,77 @@
                       {
                         "kind": "container",
                         "id": "panel-key-gutter",
-                        "size": {
-                          "w": {
-                            "px": 12
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
+                        "size": {"w": {"px": 12}, "h": {"px": 8}},
                         "layout": "grid",
-                        "columns": [
-                          "auto"
-                        ],
-                        "rows": [
-                          "auto"
-                        ],
+                        "columns": ["auto"],
+                        "rows": ["auto"],
                         "justifyItems": "start",
                         "alignItems": "start",
                         "children": [
                           {
                             "kind": "element",
                             "id": "panel-key-icon",
-                            "margin": {
-                              "left": 5
-                            },
-                            "element": {
-                              "type": "sprite",
-                              "file": "hud-key-icon",
-                              "box": {
-                                "w": 8,
-                                "h": 8
-                              }
-                            },
-                            "place": {
-                              "column": 1,
-                              "row": 1
-                            }
+                            "margin": {"left": 5},
+                            "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 8, "h": 8}},
+                            "place": {"column": 1, "row": 1}
                           }
                         ]
                       },
                       {
                         "kind": "element",
                         "id": "panel-key-gap",
-                        "size": {
-                          "w": {
-                            "px": 2
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "element": {
-                          "type": "spacer"
-                        }
+                        "size": {"w": {"px": 2}, "h": {"px": 8}},
+                        "element": {"type": "spacer"}
                       },
                       {
                         "kind": "element",
                         "id": "panel-key-count",
-                        "element": {
-                          "type": "text",
-                          "value": {
-                            "from": "data",
-                            "expr": "key_current % 255"
-                          },
-                          "face": {
-                            "from": "font",
-                            "family": "sans",
-                            "size": 8,
-                            "weight": 700
-                          },
-                          "color": "#ffffff",
-                          "stroke": {
-                            "width": 0.75,
-                            "color": "#000000"
-                          }
-                        }
+                        "element": {"type": "part", "name": "pill-count", "with": {"amount": "key_current % 255"}}
                       }
                     ],
-                    "size": {
-                      "w": {
-                        "px": 30
-                      },
-                      "h": {
-                        "px": 9
-                      }
-                    },
+                    "size": {"w": {"px": 30}, "h": {"px": 9}},
                     "justify": "between",
                     "scale": 0.62,
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
+                    "place": {"column": 1, "row": 1}
                   }
                 ]
               }
             ]
           },
-          {
-            "kind": "container",
-            "id": "panel-rule-row-2",
-            "layout": "grid",
-            "columns": [
-              {
-                "px": 74
-              }
-            ],
-            "rows": [
-              {
-                "px": 2.4
-              }
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "children": [
-              {
-                "kind": "element",
-                "id": "panel-rule-2",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 74
-                  },
-                  "h": {
-                    "px": 0.4
-                  }
-                },
-                "style": {
-                  "background": "rgba(232, 163, 61, 0.75)"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-start-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-start-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-center-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-center-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-end-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-2-end-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              }
-            ]
-          },
+          {"kind": "element", "id": "panel-rule-row-2", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
             "id": "panel-panel-buttons",
             "direction": "column",
             "align": "center",
-            "gap": {
-              "x": 1,
-              "y": 1
-            },
+            "gap": {"x": 1, "y": 1},
             "children": [
               {
                 "kind": "container",
                 "id": "panel-shoulders",
                 "direction": "row",
-                "gap": {
-                  "x": 1,
-                  "y": 1
-                },
+                "gap": {"x": 1, "y": 1},
                 "scale": 1.15,
                 "children": [
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-5",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 5"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-5-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-5-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 5
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          5
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-5-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 5
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          5
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 5}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-6",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 6"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-6-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-6-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 6
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          6
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-6-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 6
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          6
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 6}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-7",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 7"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-7-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-7-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 7
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          7
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-7-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 7
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          7
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 7}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-8",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 8"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-8-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-8-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 8
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          8
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-8-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 8
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          8
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 8}}
                   }
                 ]
               },
@@ -5106,498 +4155,35 @@
                 "kind": "container",
                 "id": "panel-faces",
                 "layout": "grid",
-                "columns": [
-                  {
-                    "px": 10
-                  },
-                  {
-                    "px": 10
-                  },
-                  {
-                    "px": 13
-                  }
-                ],
-                "rows": [
-                  {
-                    "px": 10
-                  },
-                  {
-                    "px": 10
-                  },
-                  {
-                    "px": 13
-                  }
-                ],
+                "columns": [{"px": 10}, {"px": 10}, {"px": 13}],
+                "rows": [{"px": 10}, {"px": 10}, {"px": 13}],
                 "justifyItems": "start",
                 "alignItems": "start",
-                "size": {
-                  "w": {
-                    "px": 33
-                  },
-                  "h": {
-                    "px": 33
-                  }
-                },
+                "size": {"w": {"px": 33}, "h": {"px": 33}},
                 "children": [
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-1",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 1"
-                    },
-                    "place": {
-                      "column": 2,
-                      "row": 1
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-1-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-1-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 1
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          1
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-1-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 1
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          1
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 1}},
+                    "place": {"column": 2, "row": 1}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-2",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 2"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 2
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-2-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-2-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 2
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          2
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-2-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 2
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          2
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 2}},
+                    "place": {"column": 1, "row": 2}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-3",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 3"
-                    },
-                    "place": {
-                      "column": 3,
-                      "row": 2
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-3-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-3-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 3
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          3
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-3-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 3
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          3
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 3}},
+                    "place": {"column": 3, "row": 2}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-4",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 4"
-                    },
-                    "place": {
-                      "column": 2,
-                      "row": 3
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-4-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-4-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 4
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          4
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-4-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 4
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          4
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 4}},
+                    "place": {"column": 2, "row": 3}
                   }
                 ]
               },
@@ -5605,1223 +4191,84 @@
                 "kind": "container",
                 "id": "panel-others",
                 "direction": "row",
-                "gap": {
-                  "x": 1,
-                  "y": 1
-                },
+                "gap": {"x": 1, "y": 1},
                 "scale": 0.62,
-                "visible": {
-                  "from": "data",
-                  "expr": "slot_count >= 9"
-                },
+                "visible": {"from": "data", "expr": "slot_count >= 9"},
                 "children": [
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-9",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 9"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-9-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-9-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 9
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          9
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-9-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 9
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          9
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 9}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-10",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 10"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-10-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-10-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 10
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          10
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-10-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 10
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          10
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 10}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-11",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 11"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-11-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-11-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 11
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          11
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-11-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 11
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          11
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 11}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-12",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 12"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-12-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-12-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 12
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          12
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-12-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 12
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          12
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 12}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-13",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 13"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-13-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-13-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 13
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          13
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-13-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 13
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          13
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 13}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-14",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 14"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-14-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-14-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 14
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          14
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-14-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 14
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          14
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 14}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-15",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 15"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-15-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-15-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 15
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          15
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-15-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 15
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          15
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 15}}
                   },
                   {
-                    "kind": "container",
+                    "kind": "element",
                     "id": "panel-slot-16",
-                    "layout": "grid",
-                    "columns": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "rows": [
-                      {
-                        "px": 13
-                      }
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "slot_count >= 16"
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-16-plate",
-                        "element": {
-                          "type": "spacer"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 11
-                          },
-                          "h": {
-                            "px": 11
-                          }
-                        },
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "style": {
-                          "border": {
-                            "width": 0.5,
-                            "color": "#e8a33d"
-                          },
-                          "radius": 999
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-16-item",
-                        "element": {
-                          "type": "slot",
-                          "index": 16
-                        },
-                        "size": {
-                          "w": {
-                            "px": 8
-                          },
-                          "h": {
-                            "px": 8
-                          }
-                        },
-                        "margin": {
-                          "left": 3.5,
-                          "top": 3.5
-                        },
-                        "dimWhenEmpty": [
-                          16
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      },
-                      {
-                        "kind": "element",
-                        "id": "panel-slot-16-cap",
-                        "element": {
-                          "type": "glyph",
-                          "slot": 16
-                        },
-                        "size": {
-                          "w": {
-                            "px": 6
-                          },
-                          "h": {
-                            "px": 6
-                          }
-                        },
-                        "dimWhenEmpty": [
-                          16
-                        ],
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
+                    "element": {"type": "part", "name": "streamer-slot", "with": {"slot": 16}}
                   }
                 ]
               }
             ]
           },
-          {
-            "kind": "container",
-            "id": "panel-rule-row-3",
-            "layout": "grid",
-            "columns": [
-              {
-                "px": 74
-              }
-            ],
-            "rows": [
-              {
-                "px": 2.4
-              }
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "children": [
-              {
-                "kind": "element",
-                "id": "panel-rule-3",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 74
-                  },
-                  "h": {
-                    "px": 0.4
-                  }
-                },
-                "style": {
-                  "background": "rgba(232, 163, 61, 0.75)"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-start-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-start-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-center-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-center-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-end-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-3-end-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              }
-            ]
-          },
+          {"kind": "element", "id": "panel-rule-row-3", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
             "id": "panel-items",
             "direction": "row",
-            "gap": {
-              "x": 2.4,
-              "y": 2.4
-            },
+            "gap": {"x": 2.4, "y": 2.4},
             "wrap": true,
             "justify": "center",
-            "size": {
-              "w": {
-                "px": 74
-              }
-            },
+            "size": {"w": {"px": 74}},
             "children": [
               {
                 "kind": "element",
                 "id": "panel-item-bow",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "item_bow >= 3",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-item-bow-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-silver-bow"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "item_bow > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-item-bow-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bow"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "item_bow > 0"
-                    }
-                  }
+                  "type": "part",
+                  "name": "owned-pair",
+                  "with": {"item": "item_bow", "better": 3, "file": "hud-bow", "betterFile": "hud-silver-bow"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-boomerang",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "item_boomerang >= 2",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-item-boomerang-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-red-boomerang"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "item_boomerang > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-item-boomerang-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-blue-boomerang"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "item_boomerang > 0"
-                    }
+                  "type": "part",
+                  "name": "owned-pair",
+                  "with": {
+                    "item": "item_boomerang",
+                    "better": 2,
+                    "file": "hud-blue-boomerang",
+                    "betterFile": "hud-red-boomerang"
                   }
                 }
               },
@@ -6829,91 +4276,31 @@
                 "kind": "element",
                 "id": "panel-item-hookshot",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-hookshot"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_hookshot > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_hookshot", "file": "hud-hookshot"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-bombs",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-bombs"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_bombs > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_bombs", "file": "hud-bombs"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-mushroom",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "item_mushroom >= 2",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-item-mushroom-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-magic-powder"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "item_mushroom > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-item-mushroom-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-mushroom"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "item_mushroom > 0"
-                    }
+                  "type": "part",
+                  "name": "owned-pair",
+                  "with": {
+                    "item": "item_mushroom",
+                    "better": 2,
+                    "file": "hud-mushroom",
+                    "betterFile": "hud-magic-powder"
                   }
                 }
               },
@@ -6921,1051 +4308,168 @@
                 "kind": "element",
                 "id": "panel-item-fire-rod",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-fire-rod"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_fire_rod > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_fire_rod", "file": "hud-fire-rod"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-ice-rod",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-ice-rod"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_ice_rod > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_ice_rod", "file": "hud-ice-rod"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-bombos",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-bombos"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_bombos > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_bombos", "file": "hud-bombos"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-ether",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-ether"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_ether > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_ether", "file": "hud-ether"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-quake",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-quake"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_quake > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_quake", "file": "hud-quake"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-lamp",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-lamp"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_lamp > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_lamp", "file": "hud-lamp"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-hammer",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-hammer"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_hammer > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_hammer", "file": "hud-hammer"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-flute",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "item_flute >= 2",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-item-flute-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-flute"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "item_flute > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-item-flute-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-shovel"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "item_flute > 0"
-                    }
-                  }
+                  "type": "part",
+                  "name": "owned-pair",
+                  "with": {"item": "item_flute", "better": 2, "file": "hud-shovel", "betterFile": "hud-flute"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-bug-net",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-bug-net"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_bug_net > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_bug_net", "file": "hud-bug-net"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-book",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-book-of-mudora"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_book > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_book", "file": "hud-book-of-mudora"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-bottle-1",
-                "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "bottle_1 == 3",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-red"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_1 == 4",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-2",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-green"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_1 == 5",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-3",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-blue"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_1 == 6",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-4",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-fairy"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_1 == 7",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-5",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_1 == 8",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-1-6",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-good-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_1 > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-bottle-1-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bottle"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "bottle_1 > 0"
-                    }
-                  }
-                }
+                "element": {"type": "part", "name": "owned-bottle", "with": {"item": "bottle_1"}}
               },
               {
                 "kind": "element",
                 "id": "panel-bottle-2",
-                "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "bottle_2 == 3",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-red"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_2 == 4",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-2",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-green"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_2 == 5",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-3",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-blue"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_2 == 6",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-4",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-fairy"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_2 == 7",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-5",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_2 == 8",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-2-6",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-good-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_2 > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-bottle-2-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bottle"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "bottle_2 > 0"
-                    }
-                  }
-                }
+                "element": {"type": "part", "name": "owned-bottle", "with": {"item": "bottle_2"}}
               },
               {
                 "kind": "element",
                 "id": "panel-bottle-3",
-                "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "bottle_3 == 3",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-red"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_3 == 4",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-2",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-green"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_3 == 5",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-3",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-blue"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_3 == 6",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-4",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-fairy"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_3 == 7",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-5",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_3 == 8",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-3-6",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-good-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_3 > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-bottle-3-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bottle"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "bottle_3 > 0"
-                    }
-                  }
-                }
+                "element": {"type": "part", "name": "owned-bottle", "with": {"item": "bottle_3"}}
               },
               {
                 "kind": "element",
                 "id": "panel-bottle-4",
-                "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "bottle_4 == 3",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-red"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_4 == 4",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-2",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-green"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_4 == 5",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-3",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-blue"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_4 == 6",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-4",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-fairy"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_4 == 7",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-5",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    },
-                    {
-                      "when": "bottle_4 == 8",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-bottle-4-6",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bottle-good-bee"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "bottle_4 > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-bottle-4-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bottle"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "bottle_4 > 0"
-                    }
-                  }
-                }
+                "element": {"type": "part", "name": "owned-bottle", "with": {"item": "bottle_4"}}
               },
               {
                 "kind": "element",
                 "id": "panel-item-somaria",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-cane-of-somaria"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_somaria > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_somaria", "file": "hud-cane-of-somaria"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-byrna",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-cane-of-byrna"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_byrna > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_byrna", "file": "hud-cane-of-byrna"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-cape",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-cape"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_cape > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_cape", "file": "hud-cape"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-mirror",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-magic-mirror"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_mirror > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_mirror", "file": "hud-magic-mirror"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-boots",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-pegasus-boots"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_boots > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_boots", "file": "hud-pegasus-boots"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-gloves",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "item_gloves >= 2",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-item-gloves-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-titans-mitts"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 10
-                          }
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "item_gloves > 0"
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-item-gloves-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-power-glove"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 10
-                      }
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "item_gloves > 0"
-                    }
+                  "type": "part",
+                  "name": "owned-pair",
+                  "with": {
+                    "item": "item_gloves",
+                    "better": 2,
+                    "file": "hud-power-glove",
+                    "betterFile": "hud-titans-mitts"
                   }
                 }
               },
@@ -7973,292 +4477,41 @@
                 "kind": "element",
                 "id": "panel-item-flippers",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-flippers"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_flippers > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_flippers", "file": "hud-flippers"}
                 }
               },
               {
                 "kind": "element",
                 "id": "panel-item-moon-pearl",
                 "element": {
-                  "type": "sprite",
-                  "file": "hud-moon-pearl"
-                },
-                "size": {
-                  "w": {
-                    "px": 10
-                  },
-                  "h": {
-                    "px": 10
-                  }
-                },
-                "visible": {
-                  "from": "data",
-                  "expr": "item_moon_pearl > 0"
+                  "type": "part",
+                  "name": "owned-item",
+                  "with": {"item": "item_moon_pearl", "file": "hud-moon-pearl"}
                 }
               }
             ]
           },
-          {
-            "kind": "container",
-            "id": "panel-rule-row-4",
-            "layout": "grid",
-            "columns": [
-              {
-                "px": 74
-              }
-            ],
-            "rows": [
-              {
-                "px": 2.4
-              }
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "children": [
-              {
-                "kind": "element",
-                "id": "panel-rule-4",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 74
-                  },
-                  "h": {
-                    "px": 0.4
-                  }
-                },
-                "style": {
-                  "background": "rgba(232, 163, 61, 0.75)"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-start-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-start-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "start",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-center-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-center-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "center",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-end-wide",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 2.4
-                  },
-                  "h": {
-                    "px": 0.8
-                  }
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              },
-              {
-                "kind": "element",
-                "id": "panel-rule-4-end-tall",
-                "element": {
-                  "type": "spacer"
-                },
-                "size": {
-                  "w": {
-                    "px": 0.8
-                  },
-                  "h": {
-                    "px": 2.4
-                  }
-                },
-                "margin": {
-                  "left": 0.8,
-                  "right": 0.8
-                },
-                "style": {
-                  "background": "#e8a33d"
-                },
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "justifySelf": "end",
-                "alignSelf": "center"
-              }
-            ]
-          },
+          {"kind": "element", "id": "panel-rule-row-4", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
             "id": "panel-pendants",
             "direction": "row",
-            "gap": {
-              "x": 9,
-              "y": 9
-            },
+            "gap": {"x": 9, "y": 9},
             "children": [
               {
                 "kind": "element",
                 "id": "panel-pendant-green",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "pendant_green > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-pendant-green-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-pendant-green"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 13
-                          },
-                          "h": {
-                            "px": 13
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-pendant-green-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-pendant-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "pendant_green",
+                    "found": "pause-pendant-green",
+                    "missing": "pause-pendant-empty",
+                    "width": 13,
+                    "height": 13
                   }
                 }
               },
@@ -8266,43 +4519,14 @@
                 "kind": "element",
                 "id": "panel-pendant-blue",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "pendant_blue > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-pendant-blue-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-pendant-blue"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 13
-                          },
-                          "h": {
-                            "px": 13
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-pendant-blue-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-pendant-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "pendant_blue",
+                    "found": "pause-pendant-blue",
+                    "missing": "pause-pendant-empty",
+                    "width": 13,
+                    "height": 13
                   }
                 }
               },
@@ -8310,43 +4534,14 @@
                 "kind": "element",
                 "id": "panel-pendant-red",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "pendant_red > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-pendant-red-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-pendant-red"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 13
-                          },
-                          "h": {
-                            "px": 13
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-pendant-red-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-pendant-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 13
-                      },
-                      "h": {
-                        "px": 13
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "pendant_red",
+                    "found": "pause-pendant-red",
+                    "missing": "pause-pendant-empty",
+                    "width": 13,
+                    "height": 13
                   }
                 }
               }
@@ -8356,52 +4551,20 @@
             "kind": "container",
             "id": "panel-crystals",
             "direction": "row",
-            "gap": {
-              "x": 0.6,
-              "y": 0.6
-            },
+            "gap": {"x": 0.6, "y": 0.6},
             "children": [
               {
                 "kind": "element",
                 "id": "panel-crystal-1",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_1 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-1-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-1-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_1",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8409,43 +4572,14 @@
                 "kind": "element",
                 "id": "panel-crystal-2",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_2 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-2-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-2-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_2",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8453,43 +4587,14 @@
                 "kind": "element",
                 "id": "panel-crystal-3",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_3 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-3-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-3-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_3",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8497,43 +4602,14 @@
                 "kind": "element",
                 "id": "panel-crystal-4",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_4 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-4-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-4-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_4",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8541,43 +4617,14 @@
                 "kind": "element",
                 "id": "panel-crystal-5",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_5 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-5-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-5-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_5",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8585,43 +4632,14 @@
                 "kind": "element",
                 "id": "panel-crystal-6",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_6 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-6-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-6-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_6",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               },
@@ -8629,43 +4647,14 @@
                 "kind": "element",
                 "id": "panel-crystal-7",
                 "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "crystal_7 > 0",
-                      "node": {
-                        "kind": "element",
-                        "id": "panel-crystal-7-1",
-                        "element": {
-                          "type": "sprite",
-                          "file": "pause-crystal-filled"
-                        },
-                        "size": {
-                          "w": {
-                            "px": 10
-                          },
-                          "h": {
-                            "px": 5
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "otherwise": {
-                    "kind": "element",
-                    "id": "panel-crystal-7-0",
-                    "element": {
-                      "type": "sprite",
-                      "file": "pause-crystal-empty"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 10
-                      },
-                      "h": {
-                        "px": 5
-                      }
-                    }
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "crystal_7",
+                    "found": "pause-crystal-filled",
+                    "missing": "pause-crystal-empty",
+                    "width": 10,
+                    "height": 5
                   }
                 }
               }
