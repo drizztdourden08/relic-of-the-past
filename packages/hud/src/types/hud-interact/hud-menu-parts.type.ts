@@ -26,7 +26,7 @@ interface HudBarSpec {
 
 type HudHeroPose = 'stand' | 'swing' | 'use' | 'walk';
 
-interface HudHeroPoseRule { when?: string; pose: HudHeroPose }
+interface HudHeroPoseRule { when?: string; pose: HudHeroPose; time?: Value; step?: Value }
 
 interface HudHeroSpec {
   type: 'hero';
