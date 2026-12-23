@@ -1,6 +1,10 @@
 /* @layer renderer-hud @kind types */
 import type { RefObject } from 'react';
-import type { PauseLabelKey } from '@rotp/languages';
+import type { NameTable, PauseLabelKey } from '@rotp/languages';
+import type { GearLadderKind, PauseScreen } from '@rotp/game-data';
+import type { PauseHeadingWords } from '../../composites/PauseHeading';
+import type { PauseAbilityWords } from '../../compounds/PauseAbilitiesPanel';
+import type { PauseStatusLabels } from '../../compounds/PauseStatusScreen';
 import type { PauseMenuData } from '../../hooks/hooks.type';
 
 type ItemNameKey = { recordId: string; tier: number };
@@ -9,7 +13,28 @@ type LocalizedNames = {
   itemName: (recordId: string, tier: number) => string;
   bottleName: (content: number) => string;
   label: (key: PauseLabelKey) => string;
+  ability: (id: string) => string;
 };
+
+type SetPauseNames = { table: NameTable; typed: Readonly<Record<string, string>> };
+
+type PauseHintId = 'assign' | 'refuse' | 'gear' | 'assignBlade' | 'assignAction';
+
+type PauseLegendId = 'screen' | 'move' | 'cancel' | 'close' | 'assign' | 'equip' | 'unequip' | 'exit' | 'any';
+
+interface PauseScreenWords {
+  tabs: readonly { id: PauseScreen; label: string }[];
+  gear: Readonly<Record<GearLadderKind | 'passive', string>>;
+  hints: Readonly<Record<PauseHintId, string>>;
+  legend: Readonly<Record<PauseLegendId, string>>;
+  status: PauseStatusLabels;
+}
+
+interface PauseWords {
+  headings: PauseHeadingWords;
+  abilities: PauseAbilityWords | undefined;
+  screen: PauseScreenWords;
+}
 
 type NameGrid = { maxCols: number; maxLines: number };
 
@@ -52,11 +77,13 @@ interface BottleColumnProps {
 
 interface StatusPanelsProps {
   data: PauseMenuData;
+  headings: PauseHeadingWords;
   scale: number;
   spritesBase: string;
 }
 
 export type {
   BottleColumnProps, BottlePhase, BottlePhaseState, ItemNameKey, LocalizedNames, MenuScale, MenuSelection, NameGrid,
-  PauseMenuViewProps, StatusPanelsProps,
+  PauseHintId, PauseMenuViewProps, PauseScreenWords, PauseWords,
+  SetPauseNames, StatusPanelsProps,
 };

@@ -5,17 +5,17 @@ import { PauseCrystalIcon } from '../../../composites/PauseCrystalIcon';
 import { PausePendantIcon } from '../../../composites/PausePendantIcon';
 import {
   CRYSTALS_Y, CRYSTAL_COUNT, CRYSTAL_DROP, CRYSTAL_PITCH, DUNGEON_Y, ICON_PITCH, ICON_SIZE,
-  PENDANT_VARIANTS, PENDANTS_Y, ROW_LABELS,
+  PENDANT_VARIANTS, PENDANTS_Y,
 } from '../PauseStatusScreen.constants';
 import type { StatusIconRowsProps } from '../PauseStatusScreen.type';
 import { PauseStatusRow } from './PauseStatusRow';
 
-const StatusIconRows = ({ pendants, crystals, dungeonItems, scale, spritesBase }: StatusIconRowsProps) => {
+const StatusIconRows = ({ pendants, crystals, dungeonItems, labels, scale, spritesBase }: StatusIconRowsProps) => {
   const px = (n: number): number => n * scale;
 
   return (
     <>
-      <PauseStatusRow label={ROW_LABELS.pendants} top={PENDANTS_Y} scale={scale} spritesBase={spritesBase}>
+      <PauseStatusRow label={labels.pendants} top={PENDANTS_Y} scale={scale} spritesBase={spritesBase}>
         {PENDANT_VARIANTS.map((variant, bit) => (
           <HudBox key={variant} style={{ width: px(ICON_PITCH) }}>
             <PausePendantIcon
@@ -28,7 +28,7 @@ const StatusIconRows = ({ pendants, crystals, dungeonItems, scale, spritesBase }
       </PauseStatusRow>
 
       <PauseStatusRow
-        label={ROW_LABELS.crystals} top={CRYSTALS_Y} valueTop={CRYSTAL_DROP}
+        label={labels.crystals} top={CRYSTALS_Y} valueTop={CRYSTAL_DROP}
         scale={scale} spritesBase={spritesBase}
       >
         {Array.from({ length: CRYSTAL_COUNT }, (_, bit) => (
@@ -38,7 +38,7 @@ const StatusIconRows = ({ pendants, crystals, dungeonItems, scale, spritesBase }
         ))}
       </PauseStatusRow>
 
-      <PauseStatusRow label={ROW_LABELS.dungeon} top={DUNGEON_Y} scale={scale} spritesBase={spritesBase}>
+      <PauseStatusRow label={labels.dungeon} top={DUNGEON_Y} scale={scale} spritesBase={spritesBase}>
         {dungeonItems.map((item) => (
           <HudBox key={item.sprite} style={{ width: px(ICON_PITCH) }}>
             <HudSprite

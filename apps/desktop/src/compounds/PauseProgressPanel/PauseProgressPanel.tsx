@@ -1,28 +1,28 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
-import { PauseLabel } from '../../primitives/PauseLabel';
+import { PauseHeading } from '../../composites/PauseHeading';
+import { GLYPH_SIZE } from '../../composites/PauseText';
 import { PausePendantIcon } from '../../composites/PausePendantIcon';
 import { PauseCrystalIcon } from '../../composites/PauseCrystalIcon';
+import { CRYSTAL_POSITIONS } from './PauseProgressPanel.constants';
 import type { PauseProgressPanelProps } from './PauseProgressPanel.type';
 
-const PauseProgressPanel = ({ pendants, crystals, showCrystals, scale, spritesBase, className }: PauseProgressPanelProps) => {
+const PauseProgressPanel = (props: PauseProgressPanelProps) => {
+  const { pendants, crystals, showCrystals, headings, scale, spritesBase, className } = props;
   const tile = 8 * scale;
   const innerCols = 8;
   const innerRows = 7;
 
   if (showCrystals) {
-    const crystalPositions = [
-      { x: 2, y: 2 }, { x: 4, y: 2 },
-      { x: 1, y: 4 }, { x: 3, y: 4 }, { x: 5, y: 4 },
-      { x: 2, y: 6 }, { x: 4, y: 6 },
-    ];
-
     return (
       <PauseBorderBox color="yellow" cols={innerCols} rows={innerRows} scale={scale} spritesBase={spritesBase} className={className}>
-        <PauseLabel name="crystals" tiles={5} scale={scale} spritesBase={spritesBase} />
+        <PauseHeading
+          name="crystals" tiles={5} word={headings?.crystals} fit={innerCols * GLYPH_SIZE}
+          scale={scale} spritesBase={spritesBase}
+        />
 
-        {crystalPositions.map((pos, idx) => (
+        {CRYSTAL_POSITIONS.map((pos, idx) => (
           <HudBox key={idx} style={{
             position: 'absolute',
             left: pos.x * tile,
@@ -41,7 +41,10 @@ const PauseProgressPanel = ({ pendants, crystals, showCrystals, scale, spritesBa
 
   return (
     <PauseBorderBox color="yellow" cols={innerCols} rows={innerRows} scale={scale} spritesBase={spritesBase} className={className}>
-      <PauseLabel name="pendants" tiles={5} scale={scale} spritesBase={spritesBase} />
+      <PauseHeading
+        name="pendants" tiles={5} word={headings?.pendants} fit={innerCols * GLYPH_SIZE}
+        scale={scale} spritesBase={spritesBase}
+      />
 
       <HudBox style={{ position: 'absolute', left: 3 * tile, top: 2 * tile }}>
         <PausePendantIcon

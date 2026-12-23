@@ -12,7 +12,7 @@ const PauseStatusRow = (props: PauseStatusRowProps) => {
   return (
     <>
       <HudBox style={{ position: 'absolute', left: 0, top: px(top) }}>
-        <PauseText text={label} scale={scale} size={LABEL_GLYPH} spritesBase={spritesBase} />
+        <PauseText text={label} scale={scale} size={LABEL_GLYPH} fit={VALUE_X} spritesBase={spritesBase} />
       </HudBox>
       <HudBox style={{
         position: 'absolute',

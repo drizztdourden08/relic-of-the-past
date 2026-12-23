@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind types */
+import type { PauseHeadingWords } from '../../composites/PauseHeading';
+
 interface PauseEquipmentPanelProps {
   sword: number;
   shield: number;
@@ -9,6 +11,7 @@ interface PauseEquipmentPanelProps {
   maps: number;
   compasses: number;
   palaceIndex: number;
+  headings?: PauseHeadingWords;
   scale: number;
   spritesBase: string;
   className?: string;
@@ -25,6 +28,7 @@ interface EquipFooterProps {
   hasMap: boolean;
   hasCompass: boolean;
   hasBigKey: boolean;
+  headingWord?: string;
   scale: number;
   spritesBase: string;
 }
