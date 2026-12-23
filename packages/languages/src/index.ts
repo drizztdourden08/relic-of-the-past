@@ -17,9 +17,17 @@ export { rlangInstaller } from './store/install/install-rlang';
 export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
-  BASE_FORM, MENU_FORM, PLURAL_FORM, foldLegacyVariables, languageFamily, nameCatalog, originalValue, rulesFor,
+  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, foldLegacyVariables, languageFamily, nameCatalog, nameText,
+  originalValue, resolveNames, rulesFor, valueText,
 } from './messages/names';
-export type { FormSpec, GrammarRules, LanguageFamily } from './messages/names';
+export type {
+  FormSpec, GrammarRules, LanguageFamily, NameEntry, NameIndex, NameLayer, NameSource,
+} from './messages/names';
+export { parseRef } from './messages/tokens/parse-ref';
+export type { RefToken } from './messages/tokens/parse-ref';
+export { parseTokens } from './messages/tokens/parse-tokens';
+export { printRef } from './messages/tokens/print-ref';
+export type { RefCasing } from './messages/types';
 export type {
   EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
   NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
