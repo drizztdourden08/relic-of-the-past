@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta } from '@drizztdourden08/brock-react';
 import { getProfileId } from '@rotp/game-core';
+import { isExperimental } from '@app/shell/show-rules';
 import { SaveStudio } from '@app/views/SaveStudio';
 import { useDataLibrary } from '@app/views/DataManager/behavior/useDataLibrary';
 
@@ -11,6 +12,7 @@ const meta: ScreenMeta = {
   showHeader: true,
   order: 4,
   fill: true,
+  when: isExperimental,
   keywords: ['save', 'file', 'sram', 'srm', 'slot', 'backup', 'import', 'export'],
 };
 
