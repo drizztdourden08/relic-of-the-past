@@ -83,4 +83,12 @@ bool GameHook_HdmaWaitsForPicture(void);
 // |frameDone| (the last line) takes the carry back out. Gated: off, the offsets are never touched.
 void GameHook_WorldFetchFollowsScroll(bool frameDone);
 
+// ─── The entrance that fades in on BG1 (entrance_fade_view.c) ───
+
+// Called at the end of ConfigurePpuSideSpace, once the frame's world tilemap is built and the camera
+// lock's shift is final. While the medallion entrance on screen 0x47 fades in on BG1, puts the block
+// BG2's tilemap still shows back into the world tilemap and gives BG1 the lock's shift for this frame's
+// draw. Gated: off, and on every other frame, nothing is touched.
+void GameHook_EntranceFadeView(void);
+
 #endif  // GAME_HOOKS_GAME_OVER_VIEW_H
