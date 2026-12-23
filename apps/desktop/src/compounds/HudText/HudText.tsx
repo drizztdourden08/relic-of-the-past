@@ -4,12 +4,14 @@ import { HudBox } from '../../primitives/HudBox';
 import { JUSTIFY_BY_ALIGN } from './HudText.constants';
 import type { HudTextProps } from './HudText.type';
 import { FontText } from './sub-components/FontText';
-import { SpriteGlyphs } from './sub-components/SpriteGlyphs';
+import { SpriteText } from './sub-components/SpriteText';
+import { WrappedText } from './sub-components/WrappedText';
 
 const HudText = (props: HudTextProps) => {
-  const { spec, scope, scale, spritesBase } = props;
+  const { spec, scope, scale, spritesBase, room } = props;
   const text = resolveTextContent(spec, scope);
-  const natural = textIntrinsicSize(text, spec.face);
+  if (spec.wrap && room) return <WrappedText {...props} text={text} room={room} />;
+  const natural = room ?? textIntrinsicSize(text, spec.face);
 
   return (
     <HudBox
@@ -19,7 +21,7 @@ const HudText = (props: HudTextProps) => {
       }}
     >
       {spec.face.from === 'sprite'
-        ? <SpriteGlyphs text={text} face={spec.face} scale={scale} spritesBase={spritesBase} />
+        ? <SpriteText text={text} face={spec.face} scale={scale} spritesBase={spritesBase} />
         : <FontText text={text} spec={spec} face={spec.face} scope={scope} scale={scale} />}
     </HudBox>
   );
