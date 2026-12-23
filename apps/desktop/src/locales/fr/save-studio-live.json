@@ -8,6 +8,7 @@
   "refused": "Le jeu n'a pas pris toutes les modifications.",
   "hint.other-file": "Le jeu joue un autre fichier de ce profil. Tant que le jeu tourne, seul le fichier en jeu peut être modifié.",
   "hint.cheats-off": "Pour modifier d'ici le fichier en jeu, activez « Activer la triche » pour ce profil.",
+  "hint.values-off": "Pour modifier d'ici le fichier en jeu, activez les triches d'objets ou les triches de statistiques pour ce profil.",
   "hint.tools-off": "Pour modifier d'ici le fichier en jeu, activez le Mode développeur pour ce profil et relancez le jeu.",
   "hint.not-in-play": "Aucun fichier n'est encore en jeu. Chargez ce fichier dans le jeu pour le modifier d'ici."
 }

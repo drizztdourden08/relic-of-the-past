@@ -8,6 +8,7 @@
   "refused": "O jogo não aceitou todas as alterações.",
   "hint.other-file": "O jogo usa outro arquivo deste perfil. Enquanto o jogo está em execução, só o arquivo em jogo pode ser alterado.",
   "hint.cheats-off": "Para alterar daqui o arquivo em jogo, ligue \"Ativar cheats\" neste perfil.",
+  "hint.values-off": "Para alterar daqui o arquivo em jogo, ligue os cheats de itens ou os cheats de atributos neste perfil.",
   "hint.tools-off": "Para alterar daqui o arquivo em jogo, ligue o Modo desenvolvedor neste perfil e inicie o jogo de novo.",
   "hint.not-in-play": "Nenhum arquivo está em jogo ainda. Carregue este arquivo no jogo para alterá-lo daqui."
 }

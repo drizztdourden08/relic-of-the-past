@@ -8,6 +8,7 @@
   "refused": "Het spel heeft niet elke wijziging overgenomen.",
   "hint.other-file": "Het spel speelt een ander bestand van dit profiel. Terwijl het spel loopt, kan alleen het bestand in het spel worden gewijzigd.",
   "hint.cheats-off": "Schakel voor dit profiel \"Cheats inschakelen\" in om het bestand in het spel van hieruit te wijzigen.",
+  "hint.values-off": "Schakel voor dit profiel itemcheats of statistiekcheats in om het bestand in het spel van hieruit te wijzigen.",
   "hint.tools-off": "Schakel voor dit profiel de Ontwikkelaarsmodus in en start het spel opnieuw om het bestand in het spel van hieruit te wijzigen.",
   "hint.not-in-play": "Er is nog geen bestand in het spel. Laad dit bestand in het spel om het van hieruit te wijzigen."
 }

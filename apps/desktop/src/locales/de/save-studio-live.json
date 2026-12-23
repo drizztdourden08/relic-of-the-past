@@ -8,6 +8,7 @@
   "refused": "Das Spiel hat nicht jede Änderung übernommen.",
   "hint.other-file": "Das Spiel spielt eine andere Datei dieses Profils. Während das Spiel läuft, lässt sich nur die Datei im Spiel ändern.",
   "hint.cheats-off": "Um die Datei im Spiel von hier aus zu ändern, schalte für dieses Profil \"Cheats aktivieren\" ein.",
+  "hint.values-off": "Um die Datei im Spiel von hier aus zu ändern, schalte für dieses Profil Gegenstands-Cheats oder Werte-Cheats ein.",
   "hint.tools-off": "Um die Datei im Spiel von hier aus zu ändern, schalte für dieses Profil den Entwicklermodus ein und starte das Spiel neu.",
   "hint.not-in-play": "Noch ist keine Datei im Spiel. Lade diese Datei im Spiel, um sie von hier aus zu ändern."
 }

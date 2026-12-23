@@ -8,6 +8,7 @@
   "refused": "Gra nie przyjęła wszystkich zmian.",
   "hint.other-file": "Gra używa innego pliku tego profilu. Gdy gra jest uruchomiona, można zmieniać tylko plik w grze.",
   "hint.cheats-off": "Aby zmieniać stąd plik w grze, włącz w tym profilu opcję \"Włącz kody\".",
+  "hint.values-off": "Aby zmieniać stąd plik w grze, włącz w tym profilu kody przedmiotów lub kody statystyk.",
   "hint.tools-off": "Aby zmieniać stąd plik w grze, włącz w tym profilu Tryb deweloperski i uruchom grę ponownie.",
   "hint.not-in-play": "Żaden plik nie jest jeszcze w grze. Wczytaj ten plik w grze, aby zmieniać go stąd."
 }
