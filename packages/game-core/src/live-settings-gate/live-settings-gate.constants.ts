@@ -6,7 +6,7 @@ const RAW_FEATURE_KEYS = [
   'widescreenSprites', 'widescreenVisualFixes', 'cameraLockToViewport', 'smoothTransitions',
   'perGroupVolume', 'autoSkipDialog',
   'prefillFileName', 'extendedLetters',
-  'coloredRupees', 'itemSheen', 'archeryNeedsBow',
+  'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'wallmastersStayDefeated',
   'jaFileSelectStyle',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
 ] as const satisfies readonly (keyof GameSettings)[];

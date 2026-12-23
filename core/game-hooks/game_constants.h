@@ -13,6 +13,8 @@
 #define MODULE_DUNGEON 7   // indoor gameplay (house / cave / palace)
 #define MODULE_OVERWORLD 9   // outdoor gameplay
 #define MODULE_MENU 14  // text / inventory / map overlay
+#define MENU_SUB_WORLD_MAP 7  // Messaging_OverworldMap: the overworld map the player opens outdoors
+#define MENU_SUB_FLUTE_MAP 10  // Module0E_0A_FluteMenu: the same map picture, opened by the flute to pick a landing spot
 #define MODULE_SPOTLIGHT_CLOSE 15  // transient spotlight (iris closing)
 #define MODULE_SPOTLIGHT_OPEN 16  // transient spotlight (iris opening)
 #define MODULE_ATTRACT 20  // Module14_Attract: the title demo, no live room behind it

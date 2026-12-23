@@ -727,6 +727,7 @@ void AncillaAdd_ItemReceipt(uint8 ain, uint8 yin, int chest_pos) {  // 8985e8
     g_ram[kMemoryLocationToGiveItemTo[4]] = kValueToGiveItemTo[0];
   }
 
+  GameHook_MushroomSlotReceipt((uint8)j);
   uint8 v = kValueToGiveItemTo[j];
   uint8 *p = GameHook_ReceiptTargetByte(j, &g_ram[kMemoryLocationToGiveItemTo[j]]);
   if (!sign8(v))

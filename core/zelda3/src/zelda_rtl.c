@@ -223,6 +223,7 @@ static void BuildOverworldWorldTilemap(bool specialArea) {
   if (lastRow >= 0)
     for (int ry = lastRow + 1; ry < h; ry++)
       memcpy(bg->world + (size_t)ry * w, bg->world + (size_t)lastRow * w, (size_t)w * sizeof(uint16));
+  GameHook_WorldRowsPastCameraRange(bg->world, w, h);  // world_range_rows.c
   bg->worldW = w, bg->worldH = h;
   // The overworld BG scroll wraps at the 1024px tilemap, so the PPU hScroll/vScroll carry only the low 10
   // bits. worldOff re-adds the 1024-aligned high part minus the area origin, so the fetch's local (x,y)
@@ -444,7 +445,7 @@ static void ConfigurePpuSideSpace() {
   // the wide/tall view through the crossing instead of collapsing to the base frame for its duration.
   mod = GameHook_PitFallViewModule(mod);
   if (mod == 9 || isSpecialArea) {
-    if (main_module_index == 14 && submodule_index == 7 && overworld_map_state >= 4) {
+    if (GameHook_WorldMapPictureIsUp()) {
       // World map
       extra_left = kPpuExtraLeftRight, extra_right = kPpuExtraLeftRight;
       extra_bottom = 16;
@@ -668,6 +669,7 @@ static void ConfigurePpuSideSpace() {
   g_render_extra_right = (int)g_zenv.ppu->extraRightCur;
   g_render_extra_top = (int)g_zenv.ppu->extraTopCur;
   g_render_extra_bottom = (int)g_zenv.ppu->extraBottomCur;
+  GameHook_EntranceFadeView();
 }
 
 // Hands the renderer the iris edges for the next content row, moved with the camera lock so the circle
@@ -731,6 +733,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // frame, like the hide above, because PpuBeginDrawing just cleared the request.
   PpuSetEdgeTiles(g_zenv.ppu, GameHook_FixedPictureEdgeLayers());
   GameHook_TitleMaskLayers(g_zenv.ppu);
+  GameHook_WorldMapSidePlane(g_zenv.ppu);  // the overworld map's sides in a wide view (world_map_view.c)
 
   // Total physical buffer rows = base 224 + top budget + bottom budget. The top budget is the tall extra
   // per side (extraTopBottom); the bottom budget matches it for tall, else the legacy +16 (extend_y). This
@@ -1353,13 +1356,15 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures3_PondPlan | kFeatures3_GearArt | kFeatures3_DungeonItemGrants | kFeatures3_RetroBow |
   kFeatures3_ArcheryNeedsBow | kFeatures3_DialogControls,
 
-  // features4 — the item-power switches, and the wish ponds' plan. Every bit is a divergence from the
-  // unmodified game, so all of them are stripped by Vanilla Safe.
+  // features4: the item-power switches, the wish ponds' plan, and the gameplay settings that share
+  // the word. Every bit is a divergence from the unmodified game, so all of them are stripped by
+  // Vanilla Safe.
   kFeatures4_NoFairyCatching | kFeatures4_NoByrnaBarrierGuard | kFeatures4_CapeDoubleMagic |
   kFeatures4_SilverArrowsBossOnly | kFeatures4_NoPowderFairy | kFeatures4_HammerWakesTablets |
   kFeatures4_SwordlessMedallions | kFeatures4_PullableCurtains | kFeatures4_HammerHurtsLastFight |
   kFeatures4_HammerBreaksSeal | kFeatures4_RodLightsDarkRoom | kFeatures4_MedallionLightsDarkRoom |
-  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan,
+  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan | kFeatures4_WallmastersStayDefeated |
+  kFeatures4_WalkSpeedMask,
 
   // features5: the capacity pickup bonus rewrites what a borrowed receipt pays out, and every story
   // field makes a gate read a recorded event instead of the item the game reads, so Vanilla Safe

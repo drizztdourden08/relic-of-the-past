@@ -21,7 +21,6 @@ interface DisplayInit {
   displayPerfInTitle: boolean;
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
-  startFullscreen: boolean;
   pixelPerfect: boolean;
 }
 

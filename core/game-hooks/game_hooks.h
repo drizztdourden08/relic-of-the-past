@@ -56,6 +56,7 @@ bool GameHook_GiftOverrideArmed(uint8 vanilla_item);
 uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
+#include "mushroom_held.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla
@@ -101,6 +102,13 @@ bool GameHook_MedallionBlockedBySword(void);
 // the word clear this returns exactly the vendored expression, so the lamp stays the only light.
 // Carrying a ticked item is the whole test, so a light costs no meter and needs no activation.
 bool GameHook_CarriesDarkRoomLight(void);
+
+// ─── Walking speed (walk_speed.c) ───
+
+// The velocity Link_HandleVelocity built from its speed table (vanilla: the argument). Scaled by
+// the two-bit kFeatures4_WalkSpeedMask field only while the player walks on foot under his own
+// control; a clear field, the dash, stairs, door frames and scripted walks return it untouched.
+uint8 GameHook_WalkSpeed(uint8 vel);
 
 // ─── Swordless paths (swordless_paths.c) ───
 //
@@ -282,6 +290,11 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item);
 // The kind Ancilla_SpawnFallingPrize drops, so an assigned crystal falls as a crystal even in a
 // dungeon whose own prize is a pendant.
 uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
+
+// The receive id the falling prize's pickup passes to Link_ReceiveItem: this dungeon's own
+// vanilla prize id, the key its substitution entry is armed under, whatever family the assigned
+// prize falls as.
+uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
 
 // The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
 // assigned to a dungeon that has no crystal layout of its own.
@@ -709,6 +722,9 @@ int GameHook_PitFallViewModule(int effectiveModule);
 
 // ─── How far the wide view reaches inside a room (view_gates.c, room_clear_reach.c): room_view_reach.h ───
 #include "room_view_reach.h"
+
+// ─── The overworld map in a wide view (world_map_view.c): world_map_view.h ───
+#include "world_map_view.h"
 
 // ─── Custom player sprite sheets (player_sprite.c) ───
 

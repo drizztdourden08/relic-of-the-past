@@ -8,8 +8,6 @@
   "view.visual.title": "Gegenstandskarten",
   "pin.label": "Kopfzeile fixieren",
   "pin.description": "Zusammenfassung und Filter bleiben an Ort und Stelle",
-  "notify.label": "Benachrichtigungen",
-  "notify.description": "Eine Karte über dem Spiel für jeden abgeschlossenen Check oder jedes Ereignis",
   "closed.label": "Wenn geschlossen",
   "closed.description": "Weiter benachrichtigen, auch wenn dieser Tracker geschlossen ist"
 }

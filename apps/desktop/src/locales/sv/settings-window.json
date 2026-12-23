@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Sträck ut",
   "option.viewport-modes.fill.hint": "Sträcker bilden så att den fyller hela fönstret.",
   "section.window.title": "Fönster",
-  "start-fullscreen.label": "Starta i helskärm",
-  "start-fullscreen.description": "Gå automatiskt till helskärm när spelet startar",
   "viewport-constraint.label": "Vyport",
   "viewport-constraint.description": "Styr hur spelytan förhåller sig till fönstret",
   "pixel-perfect.label": "Pixelperfekt",

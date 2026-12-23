@@ -1008,11 +1008,14 @@ static void PpuDrawMode7Upsampled(Ppu *ppu, uint y) {
 
     uint8 *dst = dst_curline;
     uint8 *dst_end = dst_curline + draw_width * 16;
+    // The top bit of x is the half of the plane past column 63, which a large field leaves undrawn. A
+    // plane that repeats (m7largeField clear) draws it.
+    uint32 outside_x = ppu->m7largeField ? 0x80000000 : 0;
 
 #define DRAW_PIXEL(mode) \
     tile = ppu->vram[(ycur >> 25 & 0x7f) * 128 + (xcur >> 25 & 0x7f)] & 0xff;  \
     pixel = ppu->vram[tile * 64 + (ycur >> 22 & 7) * 8 + (xcur >> 22 & 7)] >> 8; \
-    pixel = (xcur & 0x80000000) ? 0 : pixel; \
+    pixel = (xcur & outside_x) ? 0 : pixel; \
     *(uint32*)dst = (mode ? (ppu->colorMapRgb[pixel] & 0xfefefe) >> 1 : ppu->colorMapRgb[pixel]); \
     xcur += m0, ycur += m2, dst += 4;
 

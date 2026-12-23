@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Esticar",
   "option.viewport-modes.fill.hint": "Estica a imagem para preencher toda a janela.",
   "section.window.title": "Janela",
-  "start-fullscreen.label": "Iniciar em tela cheia",
-  "start-fullscreen.description": "Entra automaticamente em tela cheia quando o jogo inicia",
   "viewport-constraint.label": "Área de exibição",
   "viewport-constraint.description": "Controla como a tela do jogo se relaciona com a janela",
   "pixel-perfect.label": "Pixel perfeito",

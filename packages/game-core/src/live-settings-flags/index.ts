@@ -3,6 +3,7 @@ export { buildPpuFlags } from '../live-settings-ppu-flags';
 export { buildFeatureWords } from '../live-settings-feature-words';
 export { buildFeatureFlags } from './build-feature-flags';
 export { buildFeatureWord3 } from './build-feature-word-3';
+export { buildFeatureWord4 } from './build-feature-word-4';
 export { setAutoSkipDialogOverride } from './set-auto-skip-dialog-override';
 export { setDeveloperToolsOverride } from './set-developer-tools-override';
 export {

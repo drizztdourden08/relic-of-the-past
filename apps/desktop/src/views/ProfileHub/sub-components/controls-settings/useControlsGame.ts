@@ -21,13 +21,13 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
   const cheatsOffMessage = text(DISABLED_SETTING_MESSAGES.cheatsEnabled ?? '');
   const scheme = controlSchemeOf(settings);
   const experimental = experimentalFeaturesEnabled(settings);
-  const { cheatsEnabled, hapticsEnabled, touchControls: touch } = settings;
+  const { cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touchControls: touch } = settings;
   const t = useT();
   const mobile = isMobileHost();
   const assignments = settings.modernScheme.assignments;
 
   return useMemo(() => ({
-    tabs: buildControlsTabs({ scheme, experimental, cheatsEnabled, hapticsEnabled, touch, mobile, assignments, onChange, cheatsOffMessage, t, text }),
+    tabs: buildControlsTabs({ scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, onChange, cheatsOffMessage, t, text }),
     verbs: coreVerbDefs(t),
     labels: controlsLabels(t),
     keyboardDefaults: KEYBOARD_DEFAULTS,
@@ -36,7 +36,7 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
     listenerExtra: mobile ? touchListenerExtra(t, text) : undefined,
     listenerFullscreen: mobile ? touchListenerFullscreen : undefined,
     extraDevices: mobile ? touchExtraDevices(t) : undefined,
-  }), [scheme, experimental, cheatsEnabled, hapticsEnabled, touch, mobile, assignments, onChange, cheatsOffMessage, t]);
+  }), [scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, onChange, cheatsOffMessage, t]);
 };
 
 export { useControlsGame };

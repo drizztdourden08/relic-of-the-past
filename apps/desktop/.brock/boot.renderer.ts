@@ -3,6 +3,7 @@ import type { RendererBootTask } from '@drizztdourden08/brock-react';
 import controllerHooksTask from '../src/boot/controller-hooks.task';
 import randomizerTask from '../src/boot/randomizer.task';
 import screenshotHoldTask from '../src/boot/screenshot-hold.task';
+import startupProfileTask from '../src/boot/startup-profile.task';
 import testBridgesTask from '../src/boot/test-bridges.task';
 import wasmWarmupTask from '../src/boot/wasm-warmup.task';
 
@@ -10,6 +11,7 @@ const rendererBootTasks: RendererBootTask[] = [
   { ...controllerHooksTask, id: 'controller-hooks' },
   { ...randomizerTask, id: 'randomizer' },
   { ...screenshotHoldTask, id: 'screenshot-hold' },
+  { ...startupProfileTask, id: 'startup-profile' },
   { ...testBridgesTask, id: 'test-bridges' },
   { ...wasmWarmupTask, id: 'wasm-warmup' },
 ];

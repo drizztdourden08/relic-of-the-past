@@ -8,6 +8,7 @@ import { DIALOG_LANGUAGE_FEATURES } from './dialog-language.constants';
 import { LANGUAGE_GRAPHICS_FEATURES } from './language-graphics.constants';
 import { DISPLAY_FEATURES } from './display.constants';
 import { GAMEPLAY_FEATURES } from './gameplay.constants';
+import { GAMEPLAY_RULE_FEATURES } from './gameplay-rules.constants';
 import { HOST_QUERY_FEATURES } from './host-query.constants';
 import { INPUT_FEATURES } from './input.constants';
 import { REWARD_RULE_FEATURES } from './reward-rules.constants';
@@ -17,6 +18,7 @@ const FEATURES: FeatureDef[] = [
   ...AUDIO_FEATURES,
   ...INPUT_FEATURES,
   ...GAMEPLAY_FEATURES,
+  ...GAMEPLAY_RULE_FEATURES,
   ...REWARD_RULE_FEATURES,
   ...DIALOG_LANGUAGE_FEATURES,
   ...LANGUAGE_GRAPHICS_FEATURES,

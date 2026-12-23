@@ -43,6 +43,7 @@ const parseInventoryBuffer = (heapU8: Uint8Array, ptr: number): RawInventoryStat
     bombCapacity: at(36),
     bombsEverHeld: at(37) !== 0,
     swordAtSmiths: at(38),
+    mushroomHeld: at(39) !== 0,
   };
 };
 
