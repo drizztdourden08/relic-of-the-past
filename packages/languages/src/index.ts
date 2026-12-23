@@ -31,12 +31,13 @@ export type {
   NamedText, NameMatch, NameSource, PackNames, PackValues, TextChange, WrapContext,
 } from './messages/names';
 export {
-  LANGUAGE_NAMES, MAX_NAME_LENGTH, RNAMES_EXTENSION, buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,
+  LANGUAGE_NAMES, MAX_NAME_LENGTH, NamesPackError, RNAMES_EXTENSION, buildPresetPacks, isNamePack,
+  languageOfCode, namesFromPatchedSet,
   packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
   FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackLanguage, PackScope, PatchNames,
-  PresetPackFile,
+  NamesPackProblem, PresetPackFile,
 } from './names-pack';
 export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {

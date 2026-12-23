@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { MENU_FORM, applyConversion, nameCatalog, planConversion } from '@rotp/languages';
+import { applyConversion, nameCatalog, planConversion } from '@rotp/languages';
 import type { ConversionPlan } from '@rotp/languages';
 import type { ConversionFilter } from '@rotp/design/packs';
 import { CONVERT_REASON, NO_CHOICES } from './conversion.constants';
 import type { ConversionOutcome, ConversionParams } from './names.type';
 import { useConversionGroups } from './useConversionGroups';
+import { useFormOptions } from './useFormOptions';
 
 const useConversion = (params: ConversionParams) => {
   const { set, names, snapshot } = params;
@@ -43,10 +44,7 @@ const useConversion = (params: ConversionParams) => {
 
   const groups = useConversionGroups({ plan, set, names, accept, forms, filter });
 
-  const formOptions = useMemo(
-    () => names.rules.forms.filter((spec) => spec.id !== MENU_FORM).map((spec) => ({ value: spec.id, label: spec.label })),
-    [names],
-  );
+  const formOptions = useFormOptions(names.rules);
   const chosen = useMemo(() => Object.values(accept).filter(Boolean).length, [accept]);
 
   const { change } = snapshot;

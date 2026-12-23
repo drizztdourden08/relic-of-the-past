@@ -7,6 +7,7 @@ import { SetSelectField } from '../../SetSelectField';
 import { useNamesFromPatch } from './behavior/useNamesFromPatch';
 import { DIALOG_TEXT } from './NamesFromPatch.constants';
 import type { NamesFromPatchProps } from './NamesFromPatch.type';
+
 const NamesFromPatch = ({ open, sets, onClose, onSaved }: NamesFromPatchProps) => {
   const t = useT();
   const form = useNamesFromPatch({ open, onSaved });
@@ -16,7 +17,8 @@ const NamesFromPatch = ({ open, sets, onClose, onSaved }: NamesFromPatchProps) =
   const patches = sets.filter((one) => one.origin === 'patch' && base !== undefined && sameLanguage(one.base, base.base));
 
   return (
-    <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!form.ready || form.busy} onConfirm={form.save} onClose={onClose}>
+    <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!form.ready || form.busy} reason={form.reason}
+      question={form.question} onConfirm={form.save} onClose={onClose}>
       <SetSelectField sets={bases} label={t('data-manager:names-from-patch.base')} value={form.baseId} onChange={form.setBaseId} />
       <SetSelectField sets={patches} label={t('data-manager:names-from-patch.patch')} hint={t('data-manager:names-from-patch.no-patch')}
         value={form.patchId} onChange={form.setPatchId} />

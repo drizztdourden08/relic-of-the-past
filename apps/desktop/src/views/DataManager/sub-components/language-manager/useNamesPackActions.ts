@@ -13,9 +13,9 @@ const useNamesPackActions = (params: NamesPackActionsParams) => {
     packs, selected: selectedPack, setSelected: selectPack, refresh: refreshPacks, packFor, confirmUninstall, onDeleteConfirm,
   });
   const handlePackSaved = useCallback((id: string) => { void refreshPacks().then(() => selectPack(id)); }, [refreshPacks, selectPack]);
-  const { importPack, importError } = useNamesPackImport(handlePackSaved);
+  const importing = useNamesPackImport(handlePackSaved);
 
-  return { selectPack, namesPackFor: packFor, handlePackDelete: handleDelete, handlePackSaved, importPack, importError };
+  return { selectPack, namesPackFor: packFor, handlePackDelete: handleDelete, handlePackSaved, importing };
 };
 
 export { useNamesPackActions };

@@ -1,7 +1,9 @@
 /* @layer renderer-lib @kind barrel */
 export { exportNamesPack } from './export-names-pack';
-export { importNamesPack } from './import-names-pack';
+export { keepNamesPack } from './keep-names-pack';
 export { listNamesPacks } from './list-names-packs';
+export type { AskReplace, ReplaceChoice } from './names-packs-store.type';
+export { packErrorText } from './pack-error-text';
 export { readNamesPack } from './read-names-pack';
 export { removeNamesPack } from './remove-names-pack';
 export { writeNamesPack } from './write-names-pack';

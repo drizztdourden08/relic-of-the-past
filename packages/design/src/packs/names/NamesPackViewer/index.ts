@@ -1,3 +1,3 @@
 /* @layer renderer-components @kind barrel */
 export { NamesPackViewer } from './NamesPackViewer';
-export type { NamesPackViewerProps } from './NamesPackViewer.type';
+export type { NamesPackViewerProps, NamesPackViewerWords } from './NamesPackViewer.type';

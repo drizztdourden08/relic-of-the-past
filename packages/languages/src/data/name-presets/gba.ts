@@ -1,6 +1,6 @@
 /* @layer shared-game @kind data */
 import type { NamePack } from '../../names-pack/names-pack.type';
-import { PRESET_AUTHOR, PRESET_LANGUAGES, PRESET_VERSION } from './name-presets.constants';
+import { PRESET_AUTHOR, PRESET_ENGLISH, PRESET_VERSION } from './name-presets.constants';
 
 const GBA_NAMES: NamePack = {
   format: 1,
@@ -9,7 +9,7 @@ const GBA_NAMES: NamePack = {
   author: PRESET_AUTHOR,
   version: PRESET_VERSION,
   description: 'The names the Game Boy Advance release changed. Names only, no dialogue.',
-  languages: PRESET_LANGUAGES,
+  languages: [PRESET_ENGLISH],
   declares: [],
   values: {
     en: {

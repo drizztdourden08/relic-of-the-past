@@ -16,6 +16,7 @@ const renameGroups = (pack: NamePack): RenameGroup[] => {
         label: declared.get(key) ?? nameCatalog.find(key)?.label ?? key,
         value: value.base,
         original: originalValue(key, familyOf(language))?.base ?? null,
+        isNew: declared.has(key) && !nameCatalog.find(key),
       })),
     }))
     .filter(({ rows }) => rows.length > 0);

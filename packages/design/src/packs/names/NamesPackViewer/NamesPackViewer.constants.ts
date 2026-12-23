@@ -1,6 +1,13 @@
 /* @layer renderer-components @kind constants */
-import type { ListItemShape } from '@drizztdourden08/tessera/composites';
+import type { NamesPackViewerWords } from './NamesPackViewer.type';
 
-const ROW_SHAPE: ListItemShape = { icon: false, columns: 1, action: false };
+const ENGLISH_WORDS: NamesPackViewerWords = {
+  list: 'Names',
+  language: 'Language',
+  empty: 'This names pack holds no names.',
+  same: 'same as the game',
+  added: (label) => `${label}, a new name`,
+  changed: (original) => `was ${original}`,
+};
 
-export { ROW_SHAPE };
+export { ENGLISH_WORDS };

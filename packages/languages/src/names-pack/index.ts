@@ -8,6 +8,8 @@ export type { PresetPackFile } from './build-preset-packs.type';
 export type { NameProposal, PatchNames } from './from-patch/from-patch.type';
 export { isNamePack } from './is-name-pack';
 export { namesFromPatchedSet } from './names-from-patched-set';
+export { NamesPackError } from './names-pack-error';
+export type { NamesPackProblem } from './names-pack-error.type';
 export { packFromProposals } from './pack-from-proposals';
 export { packFromSet } from './pack-from-set';
 export { LANGUAGE_NAMES, languageOfCode, packLanguageOf } from './pack-languages';
