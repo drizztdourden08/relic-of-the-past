@@ -1,9 +1,8 @@
 /* @layer renderer-components @kind logic */
 import type { VerbDef } from '@drizztdourden08/brock-input/renderer';
-import { extraVerbHolder, slotName } from '@rotp/input-mapping';
+import { EXTRA_VERBS, extraVerbHolder, slotName } from '@rotp/input-mapping';
 import type { ControlHolder } from '@rotp/input-mapping';
 import { functionBindings } from '@app/input/function-bindings';
-import { EXTRA_VERBS } from './extra-verbs.constants';
 import type { NotedVerbDefsArgs } from './noted-verb-defs.type';
 
 const holderName = (holder: ControlHolder, { functions, nameOf }: NotedVerbDefsArgs): string => {

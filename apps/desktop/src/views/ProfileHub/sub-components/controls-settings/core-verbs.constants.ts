@@ -24,6 +24,12 @@ const coreVerbDefs = (t: I18n['t']): readonly VerbDef[] => [
   { id: 'quickMenu', label: t('profiles:controls.verbs.quick-menu'), position: 'RIGHT_STICK', keyboard: KEYBOARD_EXTRA_VERBS.quickMenu, claimsSlot: true },
   { id: 'triggerLeft', label: t('profiles:controls.verbs.trigger-left'), position: { axis: 'LEFT_TRIGGER', direction: '+' }, keyboard: KEYBOARD_EXTRA_VERBS.triggerLeft },
   { id: 'triggerRight', label: t('profiles:controls.verbs.trigger-right'), position: { axis: 'RIGHT_TRIGGER', direction: '+' }, keyboard: KEYBOARD_EXTRA_VERBS.triggerRight },
+  { id: 'faceTop', label: t('profiles:controls.verbs.face-top'), position: 'NORTH', keyboard: KEYBOARD_EXTRA_VERBS.faceTop },
+  { id: 'faceLeft', label: t('profiles:controls.verbs.face-left'), position: 'WEST', keyboard: KEYBOARD_EXTRA_VERBS.faceLeft },
+  { id: 'quickUp', label: t('profiles:controls.verbs.quick-up'), position: { axis: 'RIGHT_Y', direction: '-' }, keyboard: KEYBOARD_EXTRA_VERBS.quickUp },
+  { id: 'quickDown', label: t('profiles:controls.verbs.quick-down'), position: { axis: 'RIGHT_Y', direction: '+' }, keyboard: KEYBOARD_EXTRA_VERBS.quickDown },
+  { id: 'quickLeft', label: t('profiles:controls.verbs.quick-left'), position: { axis: 'RIGHT_X', direction: '-' }, keyboard: KEYBOARD_EXTRA_VERBS.quickLeft },
+  { id: 'quickRight', label: t('profiles:controls.verbs.quick-right'), position: { axis: 'RIGHT_X', direction: '+' }, keyboard: KEYBOARD_EXTRA_VERBS.quickRight },
 ];
 
 const coreVerbGroups = (t: I18n['t'], extraVerbs: readonly ExtraVerb[]): readonly VerbGroupDef[] => [

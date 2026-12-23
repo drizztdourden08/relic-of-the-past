@@ -34,8 +34,16 @@ const EXTRA_VERB_POSITIONS: Record<ExtraVerb, CorePosition> = {
   quickMenu: 'RIGHT_STICK',
   triggerLeft: { axis: 'LEFT_TRIGGER', direction: '+' },
   triggerRight: { axis: 'RIGHT_TRIGGER', direction: '+' },
+  faceTop: 'NORTH',
+  faceLeft: 'WEST',
+  quickUp: { axis: 'RIGHT_Y', direction: '-' },
+  quickDown: { axis: 'RIGHT_Y', direction: '+' },
+  quickLeft: { axis: 'RIGHT_X', direction: '-' },
+  quickRight: { axis: 'RIGHT_X', direction: '+' },
 };
 
 const CORE_VERBS = Object.keys(DEFAULT_CORE_POSITIONS) as CoreVerb[];
 
-export { CORE_VERBS, DEFAULT_CORE_POSITIONS, EXTRA_VERB_POSITIONS, KEYBOARD_CORE_SOURCE, UNBOUND };
+const EXTRA_VERBS = Object.keys(EXTRA_VERB_POSITIONS) as ExtraVerb[];
+
+export { CORE_VERBS, DEFAULT_CORE_POSITIONS, EXTRA_VERB_POSITIONS, EXTRA_VERBS, KEYBOARD_CORE_SOURCE, UNBOUND };

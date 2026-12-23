@@ -5350,12 +5350,18 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.verbs.cancel': Record<never, never>;
     'profiles:controls.verbs.confirm': Record<never, never>;
     'profiles:controls.verbs.down': Record<never, never>;
+    'profiles:controls.verbs.face-left': Record<never, never>;
+    'profiles:controls.verbs.face-top': Record<never, never>;
     'profiles:controls.verbs.left': Record<never, never>;
     'profiles:controls.verbs.map': Record<never, never>;
     'profiles:controls.verbs.next-screen': Record<never, never>;
     'profiles:controls.verbs.pause': Record<never, never>;
     'profiles:controls.verbs.prev-screen': Record<never, never>;
+    'profiles:controls.verbs.quick-down': Record<never, never>;
+    'profiles:controls.verbs.quick-left': Record<never, never>;
     'profiles:controls.verbs.quick-menu': Record<never, never>;
+    'profiles:controls.verbs.quick-right': Record<never, never>;
+    'profiles:controls.verbs.quick-up': Record<never, never>;
     'profiles:controls.verbs.right': Record<never, never>;
     'profiles:controls.verbs.taken': { label: string | number; name: string | number };
     'profiles:controls.verbs.trigger-left': Record<never, never>;

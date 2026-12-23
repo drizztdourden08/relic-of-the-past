@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { EXTRA_VERBS } from './extra-verbs.constants';
+import { EXTRA_VERBS } from '@rotp/input-mapping';
 import type { ExtraVerbBindings } from './extra-verbs.type';
 
 const keptExtraVerbs = (from: ExtraVerbBindings): ExtraVerbBindings => {

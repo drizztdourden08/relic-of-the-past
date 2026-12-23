@@ -2,14 +2,19 @@
 import { extraVerbBinding, holdUntilRelease, isBindingDown } from '@rotp/input-mapping';
 import { cancelDown } from './cancel-down';
 import { playSteps } from './play-steps';
-import { PICK_STICK, QUICK_STEPS } from './quick-menu.constants';
+import { PICK_VERBS, QUICK_STEPS, UNBOUND } from './quick-menu.constants';
 import { quickMenuState } from './quick-menu-state';
 import type { InputBinding } from '@rotp/game-data';
+import type { ExtraVerb } from '@rotp/input-mapping';
 import type { QuickMenuFrame, QuickMenuListener, QuickMenuPlay, QuickStep } from './quick-menu.type';
 
-const stepsDown = ({ sample, bindings }: QuickMenuFrame, withMoves: boolean): QuickStep[] =>
-  QUICK_STEPS.filter(step =>
-    isBindingDown(PICK_STICK[step], sample) || (withMoves && isBindingDown(bindings.core[step], sample)));
+const boundTo = (verb: ExtraVerb, frame: QuickMenuFrame): InputBinding => extraVerbBinding(verb, frame) ?? UNBOUND;
+
+const stepsDown = (frame: QuickMenuFrame, withMoves: boolean): QuickStep[] => {
+  const { sample, bindings } = frame;
+  return QUICK_STEPS.filter(step =>
+    isBindingDown(boundTo(PICK_VERBS[step], frame), sample) || (withMoves && isBindingDown(bindings.core[step], sample)));
+};
 
 const openedNow = (down: boolean, listener: QuickMenuListener): boolean =>
   down && !quickMenuState.wasDown && listener.onOpen();
@@ -38,7 +43,7 @@ const routeOpen = (frame: QuickMenuFrame, listener: QuickMenuListener, held: Inp
 const routeQuickMenu = (frame: QuickMenuFrame): QuickMenuPlay => {
   const { listener } = quickMenuState;
   if (!listener) return 'free';
-  const held = extraVerbBinding('quickMenu', frame) ?? { type: 'none' };
+  const held = boundTo('quickMenu', frame);
   if (quickMenuState.open) return routeOpen(frame, listener, held);
   const down = isBindingDown(held, frame.sample);
   const opens = openedNow(down, listener);

@@ -21,6 +21,7 @@ export type { SdlPosition } from '../../scheme/core-positions/core-positions.typ
 export { positionOfBinding } from '../../scheme/core-positions/position-of-binding';
 export { defaultCoreBindings } from '../../scheme/default-modern-bindings/default-core-bindings';
 export { defaultModernBindings } from '../../scheme/default-modern-bindings/default-modern-bindings';
+export { CORE_VERBS, EXTRA_VERBS } from '../../scheme/default-modern-bindings/default-modern-bindings.constants';
 export type { CoreVerb, ExtraVerb } from '../../scheme/default-modern-bindings/default-modern-bindings.type';
 export { keyboardModernBindings } from '../../scheme/default-modern-bindings/keyboard-modern-bindings';
 export { defaultSlotList } from '../../scheme/derive-slots/default-slot-list';
