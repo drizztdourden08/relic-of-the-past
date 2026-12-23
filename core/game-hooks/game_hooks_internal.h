@@ -201,6 +201,7 @@ bool HudOverride_DialogHidden(void);
 // and true while the native box is the one being withheld.
 void DialogSuppress_MessageStarted(void);
 bool DialogSuppress_NativeHidden(void);
+void DialogShowNative_Repaint(bool bordered);
 // Takes down a box left on the text layer by a state that was saved with one stranded.
 void DialogSuppress_RepairStrandedBox(void);
 // What each dialog file hands to a save and takes back from one (dialog_hook_state.c). A pack writes

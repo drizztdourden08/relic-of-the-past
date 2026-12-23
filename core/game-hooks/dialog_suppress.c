@@ -16,24 +16,32 @@
 // it. Every later message is hidden too, so nothing ever repaints there and the frame sits in the
 // scene for the rest of the session.
 //
-// Hiding therefore waits for the next message. Showing takes effect at once: a box that starts
-// being drawn part way through is still torn down by that same message's tear-down.
+// Hiding therefore waits for the next message. Showing takes effect at once: the parts already
+// withheld are painted then (dialog_show_native.c), and that same message's tear-down clears them.
 
 // Whether the decision for the message now open has been taken, and what it was.
 static bool g_decided;
 static bool g_hidden;
+static bool g_borderless;
+
+enum { kRenderState_Tilemap = 2,
+       kPackedHidden = 1,
+       kPackedBorderless = 2 };
 
 // Called from GameHook_DialogCleared, before the mirror's own gate, so every message resets this
 // whatever the feature words say. Text_Initialize_initModuleStateLoop is the one point all of them
 // pass through, the game-over menu and the story crawl included.
 void DialogSuppress_MessageStarted(void) {
   g_decided = false;
+  g_borderless = text_render_state >= kRenderState_Tilemap;
 }
 
 bool GameHook_DialogSuppressDraw(bool wanted) {
   if (!wanted) {
+    bool withheld = DialogSuppress_NativeHidden() && !DialogMirror_Stale();
     g_decided = true;
     g_hidden = false;
+    if (withheld) DialogShowNative_Repaint(!g_borderless);
     return false;
   }
   if (!g_decided) {
@@ -52,12 +60,13 @@ bool DialogSuppress_NativeHidden(void) {
 // that decision, so the rest of the message keeps it.
 void DialogSuppress_Pack(uint8 *out) {
   out[0] = g_decided;
-  out[1] = g_hidden;
+  out[1] = g_hidden ? kPackedHidden | (g_borderless ? kPackedBorderless : 0) : 0;
 }
 
 void DialogSuppress_Unpack(const uint8 *in) {
   g_decided = in[0] != 0;
   g_hidden = in[1] != 0;
+  g_borderless = (in[1] & kPackedBorderless) != 0;
 }
 
 // ─── Repair ───
