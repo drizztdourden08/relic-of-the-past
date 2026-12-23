@@ -87,6 +87,16 @@ interface CopyScreenSource {
   readonly targetDigits: number;
 }
 
+/**
+ * A 2bpp HUD tile the cartridge loads outside its three HUD sheets. `address` holds its 16 bytes, the
+ * cartridge's pause words name it as BG3 tile `from`, and it lands in `to`, a BG3 tile the HUD sheets leave empty.
+ */
+interface HudTileMove {
+  readonly address: number;
+  readonly from: number;
+  readonly to: number;
+}
+
 interface ScreenAddressTable {
   readonly id: 'us' | 'de' | 'fr' | 'fr-c' | 'en' | 'ja-v1.0' | 'ja-rev1';
   readonly menuTilemaps: readonly number[];
@@ -105,9 +115,10 @@ interface ScreenAddressTable {
   readonly floorLabels?: FloorLabelTiles;
   readonly copyScreen?: CopyScreenSource;
   readonly hudLifeRow?: TableRegion;
+  readonly hudTileMoves?: readonly HudTileMove[];
 }
 
 export type {
-  CopyScreenSource, FloorLabelTiles, PauseHeaderSource, PauseTable, ScreenAddressTable,
+  CopyScreenSource, FloorLabelTiles, HudTileMove, PauseHeaderSource, PauseTable, ScreenAddressTable,
   ScreenPayload, SelectFileTable, SheetKind, SheetOverride, SheetPatch, SheetPatchSource, TableRegion, TilemapRebase,
 };
