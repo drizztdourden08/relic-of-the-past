@@ -11,7 +11,7 @@ const buildPlayFacts = ({ sessions }: ProfileData, t: I18n['t'], dates: DateForm
   const latest = sessions[0];
   return [
     { label: t('data-manager:profile-detail.play.sessions'), value: String(sessions.length) },
-    { label: t('data-manager:profile-detail.play.time'), value: sessions.length === 0 ? t('data-manager:profile-detail.play.none-yet') : formatDuration(played) },
+    { label: t('data-manager:profile-detail.play.time'), value: sessions.length === 0 ? t('data-manager:profile-detail.play.none-yet') : formatDuration(played, t) },
     { label: t('data-manager:profile-detail.play.last'), value: latest ? formatDate(latest.startedAt, 'datetime', { ...dates, length: 'medium' }) : t('data-manager:profile-detail.play.never') },
   ];
 };

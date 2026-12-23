@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} não está à venda: o caldeirão tem um item misturado.",
   "studio-pane.actions": "{label}: ações",
   "ffmpeg-install-step.hint-linux": "Nenhum ffmpeg no PATH. Instale o pacote \"ffmpeg\" com seu gerenciador de pacotes e reabra esta janela.",
-  "ffmpeg-install-step.hint-other": "O ffmpeg não está disponível nesta plataforma."
+  "ffmpeg-install-step.hint-other": "O ffmpeg não está disponível nesta plataforma.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} h",
+  "play-session-card.hours-minutes": "{hours} h {minutes} min",
+  "shop-slots-block.position.left": "Esquerda",
+  "shop-slots-block.position.center": "Centro",
+  "shop-slots-block.position.right": "Direita",
+  "shop-slots-block.shop.big-bomb-shop": "Loja da bomba grande",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Loja da caverna (Monte da Morte)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Loja da caverna (Lago Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Loja do Lago Hylia",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Loja do lenhador",
+  "shop-slots-block.shop.dark-world-potion-shop": "Loja de poções",
+  "shop-slots-block.shop.kakariko-shop": "Loja de Kakariko",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Loja do Monte da Morte",
+  "shop-slots-block.shop.potion-shop": "Cabana da vendedora de poções",
+  "shop-slots-block.shop.red-shield-shop": "Loja do escudo vermelho",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Loja da Vila dos Excluídos"
 }

@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} n'est pas en vente : son chaudron contient un objet mélangé.",
   "studio-pane.actions": "{label} : actions",
   "ffmpeg-install-step.hint-linux": "Aucun ffmpeg dans le PATH. Installez le paquet « ffmpeg » avec votre gestionnaire de paquets, puis rouvrez cette fenêtre.",
-  "ffmpeg-install-step.hint-other": "ffmpeg n'est pas disponible sur cette plateforme."
+  "ffmpeg-install-step.hint-other": "ffmpeg n'est pas disponible sur cette plateforme.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} h",
+  "play-session-card.hours-minutes": "{hours} h {minutes} min",
+  "shop-slots-block.position.left": "Gauche",
+  "shop-slots-block.position.center": "Centre",
+  "shop-slots-block.position.right": "Droite",
+  "shop-slots-block.shop.big-bomb-shop": "Boutique de la grosse bombe",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Boutique de grotte (Montagne de la Mort)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Boutique de grotte (Lac Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Boutique du lac Hylia",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Boutique du bûcheron",
+  "shop-slots-block.shop.dark-world-potion-shop": "Boutique de potions",
+  "shop-slots-block.shop.kakariko-shop": "Boutique de Cocorico",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Boutique de la Montagne de la Mort",
+  "shop-slots-block.shop.potion-shop": "Cabane de la marchande de potions",
+  "shop-slots-block.shop.red-shield-shop": "Boutique du bouclier rouge",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Boutique du Village des Parias"
 }

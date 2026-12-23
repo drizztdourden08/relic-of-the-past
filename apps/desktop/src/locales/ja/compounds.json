@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label}は販売されません。釜にシャッフル済みアイテムが入っています。",
   "studio-pane.actions": "{label}の操作",
   "ffmpeg-install-step.hint-linux": "PATH に ffmpeg がありません。パッケージマネージャーで「ffmpeg」パッケージをインストールしてから、このダイアログを開き直してください。",
-  "ffmpeg-install-step.hint-other": "このプラットフォームでは ffmpeg を利用できません。"
+  "ffmpeg-install-step.hint-other": "このプラットフォームでは ffmpeg を利用できません。",
+  "play-session-card.minutes": "{minutes}分",
+  "play-session-card.hours": "{hours}時間",
+  "play-session-card.hours-minutes": "{hours}時間{minutes}分",
+  "shop-slots-block.position.left": "左",
+  "shop-slots-block.position.center": "中央",
+  "shop-slots-block.position.right": "右",
+  "shop-slots-block.shop.big-bomb-shop": "爆弾屋",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "洞窟の店(デスマウンテン)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "洞窟の店(ハイリア湖)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "ハイリア湖の店",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "木こりの店",
+  "shop-slots-block.shop.dark-world-potion-shop": "魔法の薬屋",
+  "shop-slots-block.shop.kakariko-shop": "カカリコ村の店",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "デスマウンテンの店",
+  "shop-slots-block.shop.potion-shop": "魔法の薬売りの小屋",
+  "shop-slots-block.shop.red-shield-shop": "赤い盾の店",
+  "shop-slots-block.shop.village-of-outcasts-shop": "アウトキャスト村の店"
 }

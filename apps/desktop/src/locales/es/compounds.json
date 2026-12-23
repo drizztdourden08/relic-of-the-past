@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} no está a la venta: su caldero tiene un objeto mezclado.",
   "studio-pane.actions": "{label}: acciones",
   "ffmpeg-install-step.hint-linux": "No hay ffmpeg en el PATH. Instala el paquete \"ffmpeg\" con tu gestor de paquetes y vuelve a abrir este diálogo.",
-  "ffmpeg-install-step.hint-other": "ffmpeg no está disponible en esta plataforma."
+  "ffmpeg-install-step.hint-other": "ffmpeg no está disponible en esta plataforma.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} h",
+  "play-session-card.hours-minutes": "{hours} h {minutes} min",
+  "shop-slots-block.position.left": "Izquierda",
+  "shop-slots-block.position.center": "Centro",
+  "shop-slots-block.position.right": "Derecha",
+  "shop-slots-block.shop.big-bomb-shop": "Tienda de la bomba grande",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Tienda de cueva (Monte de la Muerte)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Tienda de cueva (Lago Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Tienda del Lago Hylia",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Tienda del leñador",
+  "shop-slots-block.shop.dark-world-potion-shop": "Tienda de pociones",
+  "shop-slots-block.shop.kakariko-shop": "Tienda de Kakariko",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Tienda del Monte de la Muerte",
+  "shop-slots-block.shop.potion-shop": "Cabaña de la vendedora de pociones",
+  "shop-slots-block.shop.red-shield-shop": "Tienda del escudo rojo",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Tienda de la Aldea de los Marginados"
 }

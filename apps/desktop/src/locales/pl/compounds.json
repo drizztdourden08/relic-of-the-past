@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} nie jest na sprzedaż: w kociołku jest potasowany przedmiot.",
   "studio-pane.actions": "{label}: akcje",
   "ffmpeg-install-step.hint-linux": "Brak ffmpeg w PATH. Zainstaluj pakiet \"ffmpeg\" menedżerem pakietów, a potem otwórz to okno ponownie.",
-  "ffmpeg-install-step.hint-other": "ffmpeg nie jest dostępny na tej platformie."
+  "ffmpeg-install-step.hint-other": "ffmpeg nie jest dostępny na tej platformie.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} godz.",
+  "play-session-card.hours-minutes": "{hours} godz. {minutes} min",
+  "shop-slots-block.position.left": "Po lewej",
+  "shop-slots-block.position.center": "Pośrodku",
+  "shop-slots-block.position.right": "Po prawej",
+  "shop-slots-block.shop.big-bomb-shop": "Sklep z bombami",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Sklep w jaskini (Góra Śmierci)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Sklep w jaskini (Jezioro Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Sklep nad Jeziorem Hylia",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Sklep drwala",
+  "shop-slots-block.shop.dark-world-potion-shop": "Sklep z miksturami",
+  "shop-slots-block.shop.kakariko-shop": "Sklep w Kakariko",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Sklep na Górze Śmierci",
+  "shop-slots-block.shop.potion-shop": "Chata sprzedawczyni mikstur",
+  "shop-slots-block.shop.red-shield-shop": "Sklep z czerwoną tarczą",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Sklep Wioski Wyrzutków"
 }

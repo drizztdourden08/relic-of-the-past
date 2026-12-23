@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-kąt",
   "elements.pointLight": "Światło punktowe",
   "elements.areaLight": "Światło powierzchniowe",
-  "elements.empty": "Brak elementów na tym ekranie"
+  "elements.empty": "Brak elementów na tym ekranie",
+  "heightLevels.low": "Niski",
+  "heightLevels.mid": "Średni",
+  "heightLevels.high": "Wysoki",
+  "heightLevels.wall": "Ściana"
 }

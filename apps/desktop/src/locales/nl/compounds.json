@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} is niet te koop: in de ketel zit een gehusseld voorwerp.",
   "studio-pane.actions": "{label}: acties",
   "ffmpeg-install-step.hint-linux": "Geen ffmpeg in PATH. Installeer het pakket \"ffmpeg\" met je pakketbeheerder en open dit venster opnieuw.",
-  "ffmpeg-install-step.hint-other": "ffmpeg is niet beschikbaar op dit platform."
+  "ffmpeg-install-step.hint-other": "ffmpeg is niet beschikbaar op dit platform.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} u",
+  "play-session-card.hours-minutes": "{hours} u {minutes} min",
+  "shop-slots-block.position.left": "Links",
+  "shop-slots-block.position.center": "Midden",
+  "shop-slots-block.position.right": "Rechts",
+  "shop-slots-block.shop.big-bomb-shop": "Bommenwinkel",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Grotwinkel (Dodenberg)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Grotwinkel (Hylia-meer)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Winkel aan het Hylia-meer",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Houthakkerswinkel",
+  "shop-slots-block.shop.dark-world-potion-shop": "Toverdrankwinkel",
+  "shop-slots-block.shop.kakariko-shop": "Kakariko-winkel",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Winkel op de Dodenberg",
+  "shop-slots-block.shop.potion-shop": "Hut van de toverdrankverkoopster",
+  "shop-slots-block.shop.red-shield-shop": "Rodeschildwinkel",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Winkel in het Dorp der Verstotenen"
 }

@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} non è in vendita: il suo calderone contiene un oggetto mescolato.",
   "studio-pane.actions": "{label}: azioni",
   "ffmpeg-install-step.hint-linux": "Nessun ffmpeg nel PATH. Installa il pacchetto \"ffmpeg\" con il tuo gestore di pacchetti, poi riapri questa finestra.",
-  "ffmpeg-install-step.hint-other": "ffmpeg non è disponibile su questa piattaforma."
+  "ffmpeg-install-step.hint-other": "ffmpeg non è disponibile su questa piattaforma.",
+  "play-session-card.minutes": "{minutes} min",
+  "play-session-card.hours": "{hours} h",
+  "play-session-card.hours-minutes": "{hours} h {minutes} min",
+  "shop-slots-block.position.left": "Sinistra",
+  "shop-slots-block.position.center": "Centro",
+  "shop-slots-block.position.right": "Destra",
+  "shop-slots-block.shop.big-bomb-shop": "Negozio della bomba grande",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Negozio della grotta (Monte Morte)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Negozio della grotta (Lago Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Negozio del Lago Hylia",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Negozio del boscaiolo",
+  "shop-slots-block.shop.dark-world-potion-shop": "Negozio di pozioni",
+  "shop-slots-block.shop.kakariko-shop": "Negozio di Kakariko",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Negozio del Monte Morte",
+  "shop-slots-block.shop.potion-shop": "Capanna della venditrice di pozioni",
+  "shop-slots-block.shop.red-shield-shop": "Negozio dello scudo rosso",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Negozio del Villaggio dei Reietti"
 }

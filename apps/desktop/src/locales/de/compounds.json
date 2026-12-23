@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} steht nicht zum Verkauf: Im Kessel liegt ein gemischter Gegenstand.",
   "studio-pane.actions": "{label}: Aktionen",
   "ffmpeg-install-step.hint-linux": "Kein ffmpeg im PATH. Installiere das Paket \"ffmpeg\" mit deiner Paketverwaltung und öffne diesen Dialog erneut.",
-  "ffmpeg-install-step.hint-other": "ffmpeg ist auf dieser Plattform nicht verfügbar."
+  "ffmpeg-install-step.hint-other": "ffmpeg ist auf dieser Plattform nicht verfügbar.",
+  "play-session-card.minutes": "{minutes} Min.",
+  "play-session-card.hours": "{hours} Std.",
+  "play-session-card.hours-minutes": "{hours} Std. {minutes} Min.",
+  "shop-slots-block.position.left": "Links",
+  "shop-slots-block.position.center": "Mitte",
+  "shop-slots-block.position.right": "Rechts",
+  "shop-slots-block.shop.big-bomb-shop": "Großer Bombenladen",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Höhlenladen (Todesberg)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Höhlenladen (Hylia-See)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Laden am Hylia-See",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Holzfällerladen",
+  "shop-slots-block.shop.dark-world-potion-shop": "Zaubertrankladen",
+  "shop-slots-block.shop.kakariko-shop": "Laden von Kakariko",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Laden am Todesberg",
+  "shop-slots-block.shop.potion-shop": "Hütte der Trankhändlerin",
+  "shop-slots-block.shop.red-shield-shop": "Laden für den roten Schild",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Laden im Dorf der Ausgestoßenen"
 }
