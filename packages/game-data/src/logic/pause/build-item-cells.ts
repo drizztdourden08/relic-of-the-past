@@ -4,7 +4,8 @@ import { spriteFilename } from '../queries/item-sprites';
 import type { ItemCell, PauseNameKey } from './pause.type';
 import {
   BASE_RECORDS, BOTTLE_COUNT, BOTTLE_RECORDS, BOTTLE_SAVE_INDEX, FIRST_BOTTLE_HUD_ITEM, ITEM_SLOT_COUNT,
-  NEW_STYLE_SAVE_SLOTS, PLAIN_BOTTLE_RECORD, RECORD_SPRITE_FALLBACKS, SPLIT_SAVE_INDEX, TOOL_HUD_ITEM, VALUE_RECORDS,
+  NEW_STYLE_SAVE_SLOTS, PLAIN_BOTTLE_RECORD, RECORD_SPRITE_FALLBACKS, SPLIT_SAVE_INDEX, TOOL_HUD_ITEM,
+  VALUE_NAMES, VALUE_RECORDS,
 } from './item-cells.constants';
 
 const spriteOf = (recordId: string): string =>
@@ -15,9 +16,7 @@ const isSplitCellOwned = (hudItem: number, value: number): boolean =>
 
 const nameKeyFor = (saveIndex: number, base: string, value: number, owned: boolean): PauseNameKey => {
   if (!owned) return { kind: 'item', recordId: base, tier: 1 };
-  if (saveIndex === 0 && value >= 4) return { kind: 'item', recordId: 'item-012', tier: 2 };
-  if (saveIndex === 4 && value >= 2) return { kind: 'item', recordId: 'item-014', tier: 1 };
-  return { kind: 'item', recordId: base, tier: 1 };
+  return VALUE_NAMES[saveIndex]?.[value] ?? { kind: 'item', recordId: base, tier: 1 };
 };
 
 const inventorySlot = (index: number): { saveIndex: number; base: string } => {
