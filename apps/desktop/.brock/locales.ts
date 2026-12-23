@@ -10,6 +10,7 @@ import app_en_game_states from '../src/locales/en/game-states.json';
 import app_en_hub_contracts from '../src/locales/en/hub-contracts.json';
 import app_en_hud_editing from '../src/locales/en/hud-editing.json';
 import app_en_hud_editor from '../src/locales/en/hud-editor.json';
+import app_en_hud_items from '../src/locales/en/hud-items.json';
 import app_en_hud from '../src/locales/en/hud.json';
 import app_en_language_editor from '../src/locales/en/language-editor.json';
 import app_en_msu_studio from '../src/locales/en/msu-studio.json';
@@ -72,6 +73,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'hub-contracts', kind: 'app', messages: app_en_hub_contracts },
   { locale: 'en', namespace: 'hud-editing', kind: 'app', messages: app_en_hud_editing },
   { locale: 'en', namespace: 'hud-editor', kind: 'app', messages: app_en_hud_editor },
+  { locale: 'en', namespace: 'hud-items', kind: 'app', messages: app_en_hud_items },
   { locale: 'en', namespace: 'hud', kind: 'app', messages: app_en_hud },
   { locale: 'en', namespace: 'language-editor', kind: 'app', messages: app_en_language_editor },
   { locale: 'en', namespace: 'msu-studio', kind: 'app', messages: app_en_msu_studio },
