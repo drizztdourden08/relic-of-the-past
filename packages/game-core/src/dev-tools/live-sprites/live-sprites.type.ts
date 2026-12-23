@@ -1,0 +1,18 @@
+/* @layer bridge-wasm @kind types */
+import type { Point } from '../dev-tools.type';
+
+interface LiveSprite {
+  slot: number;
+  type: number;
+  state: number;
+  world: Point;
+  health: number;
+  floor: 'upper' | 'lower';
+  hostile: boolean;
+  immune: boolean;
+  boss: boolean;
+  drop: string | null;
+  timer: number;
+}
+
+export type { LiveSprite };

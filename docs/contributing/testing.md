@@ -259,3 +259,67 @@ const { dialogueOpen, messageIndex } = readGameState(core);
 ```
 
 `core` is the Emscripten module (the object with `ccall` and `HEAPU8`). `devTeleport` holds one method per core export (`playState`, `wait`, `checkPosition`, `placeLink`, `toOverworld`, `toRoom`, `findSprite`, `frontOfSprite`, `frontOfChest`, `runFrames`), and `devMemory` has `read`, `write`, `readRange` and `writeRange`.
+
+## Playing a seed by hand through the tools
+
+Twelve more app tools let a player on the bridge finish a whole seed with the game's own moves: walk to an exit, go through it, clear the screen, pick up what dropped, open each check. None of them loads another screen. A screen changes only because Link walked into a door, a stair, a hole or a screen edge and the game ran its transition, so a broken transition shows as a failed call.
+
+All positions are world pixels, the same frame as `position.world` of `rotp_game_state`. Every reply carries `ok` and the `state` object of `rotp_game_state`; a refusal carries `error`, and `nearMatches` when a name was close.
+
+| Tool | Arguments | Reply |
+|------|-----------|-------|
+| `rotp_list_exits` | none | `screen` (`indoors`, `index`, `screenIndex`, `origin`), `link` (`world`, `tile`), `exits` |
+| `rotp_stand_at_exit` | `id`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit` |
+| `rotp_go_through_exit` | `id`, `direction`, `frames` | `from`, `to`, `expected`, `frames`, `transitions`, `reason`, `matched`, `exitState` |
+| `rotp_walk_to` | `x`, `y`, `place` | `target`, `method`, `walk` (`reason`, `frames`, `end`) |
+| `rotp_list_items` | none | `drops`, `checks`, `chests` |
+| `rotp_collect_items` | `place` | `drops` (each with `picked`, `method`, `stop`), `left`, `before`, `after` |
+| `rotp_clear_screen` | none | `killed`, `survivors`, `drops` |
+| `rotp_use_item` | `item`, `direction`, `frames`, `then` | `item`, `slot`, `direction`, `frames`, `then` |
+| `rotp_action` | `action`, `direction`, `frames`, `then` | `action`, `button`, `direction`, `frames`, `then` |
+| `rotp_invincible` | `on` | `invincible`, `extraArmorPct` |
+| `rotp_screenshot` | `name` | the game frame as a PNG image, `path`, `inline` |
+| `rotp_wait_until` | `condition`, `frames` | `condition`, `met`, `frames` |
+
+### Exits
+
+`rotp_list_exits` lists every way out of the screen Link stands on: screen edges, doors, stairs, cave and house entrances, holes and warp tiles. Each exit has:
+
+- `id`, stable for the screen, and `label`.
+- `kind` and `origin`, which say what the exit is, `side`, and `walk`, the pad direction that takes it.
+- `tile` and `position`, where the exit is, and `standTile` and `standPosition`, a free spot a few tiles before it.
+- `target`: `screenId`, `name`, `room`, `overworld`, `palace`. A field the data does not know is null.
+- `state`: `open`, `locked-small-key`, `locked-big-key`, `bombable`, `shutter`, `switch-door`, `trap-door`, `needs-item` or `blocked`, with `requirements` naming the items.
+- `reachable`, true when Link can walk there now, `steps`, the walking distance in tiles, and `needsLedgeHop`, true when the only way is a ledge jump.
+- `sameRoom`, true for a door between two parts of one room.
+
+The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `blocked`, `frame-limit` or `core-stopped`.
+
+### Walking
+
+`rotp_walk_to`, `rotp_stand_at_exit` and `rotp_collect_items` walk with real pad input along the pathfinder route. `walk.reason` is `arrived`, `blocked`, `no-path`, `screen-changed`, `dialogue`, `not-in-play`, `frame-limit` or `core-stopped`. The walker takes no ledge jumps. `place: true` is the fallback: it sets the position on the same screen, after the game's own position check, and refuses a point on another screen.
+
+### Items and enemies
+
+`rotp_list_items` reads the live pickups from the sprite table (`slot`, `kind`, `world`, `standAt`, `timer`, `floor`), the randomizer locations of the screen (`checkId`, `kind`, `name`, `apName`, `opened`, `tile`, `position`, `reachable`) and the room's chests. `rotp_collect_items` moves Link onto each pickup, so the game's pickup code runs. `rotp_clear_screen` uses the kill-all cheat, then runs 60 frames so the drops appear. `rotp_invincible` sets the damage-taken rule of the cheat console to full armor; the rule holds until it is turned off.
+
+### Buttons
+
+- `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, then holds Y.
+- `rotp_action` is for a named move: `sword`, `spin`, `dash`, `lift`, `throw`, `interact`.
+- `rotp_press` is for any other button sequence.
+- `rotp_wait_until` runs frames until `play`, `dialogue`, `dialogue-closed`, `transition-done` or `item-text` holds, 600 frames at most unless `frames` says otherwise.
+
+### Pictures
+
+`rotp_screenshot` returns the game frame as an image while the window stays hidden, and saves the whole window as `<name>.png` under `Data/screenshots` of the instance's user data. The bridge's built-in `screenshot` tool returns the whole window as an image.
+
+### What each tool needs
+
+| Tools | Needs |
+|-------|-------|
+| all twelve | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
+| `rotp_list_exits`, `rotp_stand_at_exit`, `rotp_go_through_exit`, `rotp_walk_to`, `rotp_list_items`, `rotp_collect_items` | the navigation data option of the developer tools |
+| `rotp_clear_screen`, `rotp_invincible` | cheats on with their combat category |
+
+With an option off the tool answers with the reason and changes nothing.

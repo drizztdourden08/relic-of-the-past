@@ -33,6 +33,8 @@ const devMemory = {
     const code = coreNumberCall(core, 'WasmDevMemWriteRange', MEMORY_SPACE_INDEX[space], address, bytes.length);
     if (code < 0) refused(code);
   },
+
+  refreshHud: (core: DevCore): boolean => coreNumberCall(core, 'WasmDevRefreshHud') === 1,
 };
 
 export { devMemory };

@@ -9,8 +9,13 @@ interface DevToolResult {
   nearMatches?: readonly string[];
 }
 
-type MemoryTarget =
-  | { space: 'ram' | 'save'; address: number }
-  | { error: string };
+interface MemoryPlace {
+  space: 'ram' | 'save';
+  address: number;
+}
 
-export type { DevToolResult, MemoryTarget, ToolArg };
+type MemoryTarget = MemoryPlace | { error: string };
+
+export type {
+  DevToolResult, MemoryPlace, MemoryTarget, ToolArg,
+};

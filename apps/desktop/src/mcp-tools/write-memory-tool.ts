@@ -5,9 +5,9 @@ import {
   BYTE_MAX, HIGH_BYTE_SHIFT, SPACE_OPTIONS, WIDTH_OPTIONS, WORD_BYTES, WORD_MAX,
 } from './dev-tools/dev-tools.constants';
 import { hexBytes } from './dev-tools/hex-bytes';
-import { memoryTarget } from './dev-tools/memory-target';
-import { runDevTool } from './dev-tools/run-dev-tool';
+import { showsOnHud } from './dev-tools/shows-on-hud';
 import { toolArg } from './dev-tools/tool-arg';
+import { withMemoryTarget } from './dev-tools/with-memory-target';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 
 const bytesOf = (bytesText: string | undefined, value: number | undefined, width: number): number[] | string => {
@@ -23,7 +23,9 @@ const writeMemoryTool = defineMcpTool({
   description: 'Writes bytes of the game\'s memory, with no linked effect: a status with a rule of its own goes through '
     + 'rotp_status_set. space is ram or save, address an offset in it (decimal or 0x hex). Pass value with width 1 or 2, '
     + 'or bytes as hex pairs. A range outside the space is refused and nothing is written. The reply holds the bytes '
-    + 'before and after, read back from the core.',
+    + 'before and after, read back from the core. When the range holds a value the HUD shows (items, rupees, hearts, '
+    + 'magic, keys, arrows, the held item) the HUD is redrawn once after the write; hudRefreshed says whether it was, '
+    + 'and it is false outside normal play.',
   destructive: true,
   args: {
     space: { type: 'string', label: 'memory space', options: SPACE_OPTIONS },
@@ -32,16 +34,14 @@ const writeMemoryTool = defineMcpTool({
     width: { type: 'number', label: 'bytes of value, 1 by default', optional: true, options: WIDTH_OPTIONS },
     bytes: { type: 'string', label: 'bytes to write as hex pairs, in place of value', optional: true },
   },
-  run: (args) => runDevTool((core) => {
-    const target = memoryTarget(args);
-    if ('error' in target) return { ok: false, error: target.error };
-    const { space, address } = target;
+  run: (args) => withMemoryTarget(args, (core, { space, address }) => {
     const wanted = bytesOf(toolArg.text(args.bytes), toolArg.number(args.value), toolArg.number(args.width) ?? 1);
     if (typeof wanted === 'string') return { ok: false, error: wanted };
     const before = hexBytes.format(devMemory.readRange(core, space, address, wanted.length));
     devMemory.writeRange(core, space, address, wanted);
     const after = hexBytes.format(devMemory.readRange(core, space, address, wanted.length));
-    return { ok: true, space, address, length: wanted.length, before, after };
+    const hudRefreshed = showsOnHud({ space, address }, wanted.length) && devMemory.refreshHud(core);
+    return { ok: true, space, address, length: wanted.length, before, after, hudRefreshed };
   }),
 });
 

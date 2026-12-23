@@ -33,6 +33,12 @@ const WIDTH_OPTIONS = [
   { value: 2, label: 'a little-endian word' },
 ] as const;
 
+const HUD_SPANS = [
+  { space: 'ram', first: 0x202, last: 0x202 },
+  { space: 'ram', first: 0xf340, last: 0xf37b },
+  { space: 'save', first: 0x340, last: 0x37b },
+] as const;
+
 const MAX_PRESS_FRAMES = 3600;
 const MAX_READ_BYTES = 0x1000;
 const BYTE_MAX = 0xff;
@@ -51,7 +57,7 @@ const NO_SPACE = 'space is ram or save';
 const NO_ADDRESS = 'address is a number, decimal or 0x hex, such as 0x10';
 
 export {
-  BUTTON_NAMES, BYTE_HEX_DIGITS, BYTE_MAX, CORE_NOT_RUNNING, FACING_OPTIONS, HEX_PAIR, HIGH_BYTE_SHIFT, LAYER_OPTIONS,
-  MAX_PRESS_FRAMES, MAX_READ_BYTES, NO_ADDRESS, NO_SPACE, NO_TARGET, NUMBER_TEXT, SPACE_OPTIONS, UNIT_OPTIONS,
-  WIDTH_OPTIONS, WORD_BYTES, WORD_MAX, WORLD_OPTIONS,
+  BUTTON_NAMES, BYTE_HEX_DIGITS, BYTE_MAX, CORE_NOT_RUNNING, FACING_OPTIONS, HEX_PAIR, HIGH_BYTE_SHIFT, HUD_SPANS,
+  LAYER_OPTIONS, MAX_PRESS_FRAMES, MAX_READ_BYTES, NO_ADDRESS, NO_SPACE, NO_TARGET, NUMBER_TEXT, SPACE_OPTIONS,
+  UNIT_OPTIONS, WIDTH_OPTIONS, WORD_BYTES, WORD_MAX, WORLD_OPTIONS,
 };

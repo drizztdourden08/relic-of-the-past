@@ -1,0 +1,66 @@
+/* @layer renderer-app @kind constants */
+import type { WalkStop } from './hand-play.type';
+
+const SCREEN_PX = 512;
+const TILE_PX = 8;
+const HITBOX_TOP_PX = 8;
+
+const ARRIVE_PX = 2;
+const STEER_PX = 1;
+const STEER_STALLS = 2;
+const PX_PER_HOLD_FRAME = 2;
+const MAX_HOLD_FRAMES = 8;
+const STALL_LIMIT = 6;
+const WALK_FRAME_BASE = 240;
+const WALK_FRAMES_PER_TILE = 24;
+const FACE_FRAMES = 1;
+const SETTLE_FRAMES = 4;
+const PLACE_SETTLE_FRAMES = 12;
+const PLACE_STOPS: readonly WalkStop[] = ['nearest', 'no-path', 'blocked', 'frame-limit'];
+const OPEN_SPOT = 'open';
+const STEP_REFUSAL = 'trigger-tile';
+
+const EXIT_CHUNK_FRAMES = 4;
+const EXIT_FRAME_LIMIT = 600;
+const EXIT_STALL_FRAMES = 60;
+const EXIT_PASS_TILES = 3;
+
+const KILL_SETTLE_FRAMES = 60;
+const FULL_ARMOR_PCT = 100;
+
+const WAIT_CHUNK_FRAMES = 2;
+const WAIT_FRAME_LIMIT = 600;
+const MAX_WAIT_FRAMES = 3600;
+const ITEM_POSE_RAM = 0x2da;
+const EFFECT_TYPES_RAM = 0xc4a;
+const EFFECT_SLOTS = 10;
+const ITEM_RECEIPT_EFFECT = 0x22;
+
+const NO_FLOOD = 'the reachability flood gave nothing for this screen: wait for normal play (rotp_wait_until play), then '
+  + 'call again';
+const NO_NAVIGATION_DATA = 'navigation data is off: turn on "Navigation data reads" under Developer Tools for the '
+  + 'profile, then call again';
+const NO_COMBAT_CHEATS = 'the combat cheats are off: turn on cheats and the combat category for the profile, then call again';
+const CORE_STOPPED = 'the core stopped taking frame steps: check that a game is loaded and the app window is alive';
+const PLACE_HINT = 'pass place:true to set the position on this same screen';
+const PLACE_STARTED_CHANGE = 'the position was set, then the game started a screen change from it';
+const STAND_STARTED_CHANGE = 'Link reached the stand tile, then the game started a screen change, so he is not '
+  + 'standing at the exit: read rotp_game_state for where he is now';
+const NO_STAND_TILE = 'no tile in front of this exit both holds Link and is reached by the flood from where he '
+  + 'stands';
+
+const DIRECTION_OPTIONS = [
+  { value: 'up', label: 'up' },
+  { value: 'down', label: 'down' },
+  { value: 'left', label: 'left' },
+  { value: 'right', label: 'right' },
+] as const;
+
+export {
+  ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
+  EXIT_PASS_TILES, EXIT_STALL_FRAMES, FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, ITEM_RECEIPT_EFFECT,
+  KILL_SETTLE_FRAMES, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_STAND_TILE,
+  OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME, SCREEN_PX,
+  SETTLE_FRAMES, STALL_LIMIT, STAND_STARTED_CHANGE, STEER_PX, STEER_STALLS, STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES,
+  WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
+};
