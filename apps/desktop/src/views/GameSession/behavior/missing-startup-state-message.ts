@@ -1,10 +1,12 @@
 /* @layer renderer-appshell @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { StartupLoad } from '@app/startup-options';
 
-const missingStartupStateMessage = (load: StartupLoad): string => {
-  if (load.kind === 'quick') return `Quick save ${load.slot + 1} was not found`;
-  if (load.kind === 'named') return `The save "${load.name}" was not found`;
-  return 'No auto-save was found';
+const missingStartupStateMessage = (load: StartupLoad): Message => {
+  if (load.kind === 'quick') return msg('settings-startup:missing.quick', { number: load.slot + 1 });
+  if (load.kind === 'named') return msg('settings-startup:missing.named', { name: load.name });
+  return msg('settings-startup:missing.auto');
 };
 
 export { missingStartupStateMessage };

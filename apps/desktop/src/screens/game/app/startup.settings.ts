@@ -1,25 +1,26 @@
 /* @layer renderer-app @kind config */
-import type { ScreenMeta, Section } from '@drizztdourden08/brock-react';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 
-const meta: ScreenMeta = { title: 'Startup', icon: 'house', order: 2, requiresProfile: false, keywords: ['startup', 'launch', 'profile', 'fullscreen', 'steam', 'save', 'load'] };
+const meta: ScreenMeta = { title: msg('settings-startup:screen.title'), icon: 'house', order: 2, requiresProfile: false, keywords: ['startup', 'launch', 'profile', 'fullscreen', 'steam', 'save', 'load'] };
 
-const sections: Section[] = [
+const sections: SectionDef[] = [
   {
     id: 'startup-launch',
-    title: 'Launch',
+    title: msg('settings-startup:section.launch.title'),
     items: [
-      { key: 'startupProfile', label: 'Profile at startup', description: 'The profile the app opens on.', keywords: 'startup profile launch last used' },
-      { key: 'startupStartGame', label: 'Start in the game', description: 'Skip the hub and start the game right away.', keywords: 'startup start game skip hub launch' },
-      { key: 'startupFullscreen', label: 'Fullscreen on start', description: 'Open in fullscreen.', keywords: 'startup fullscreen window launch' },
+      { key: 'startupProfile', label: msg('settings-startup:startup-profile.label'), description: msg('settings-startup:startup-profile.description'), keywords: 'startup profile launch last used' },
+      { key: 'startupStartGame', label: msg('settings-startup:startup-start-game.label'), description: msg('settings-startup:startup-start-game.description'), keywords: 'startup start game skip hub launch' },
+      { key: 'startupFullscreen', label: msg('settings-startup:startup-fullscreen.label'), description: msg('settings-startup:startup-fullscreen.description'), keywords: 'startup fullscreen window launch' },
     ],
   },
   {
     id: 'startup-load',
-    title: 'Load at startup',
+    title: msg('settings-startup:section.load.title'),
     items: [
-      { key: 'startupLoad', label: 'Load at startup', description: 'A save to load once the game starts.', keywords: 'startup load save state quick auto' },
-      { key: 'startupQuickSlot', label: 'Quick save', description: 'The quick save slot to load.', keywords: 'startup quick save slot' },
-      { key: 'startupSaveName', label: 'Save name', description: 'The manual save to load.', keywords: 'startup manual save name' },
+      { key: 'startupLoad', label: msg('settings-startup:startup-load.label'), description: msg('settings-startup:startup-load.description'), keywords: 'startup load save state quick auto' },
+      { key: 'startupQuickSlot', label: msg('settings-startup:startup-quick-slot.label'), description: msg('settings-startup:startup-quick-slot.description'), keywords: 'startup quick save slot' },
+      { key: 'startupSaveName', label: msg('settings-startup:startup-save-name.label'), description: msg('settings-startup:startup-save-name.description'), keywords: 'startup manual save name' },
     ],
   },
 ];

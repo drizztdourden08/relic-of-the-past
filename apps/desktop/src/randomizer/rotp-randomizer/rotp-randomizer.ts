@@ -1,8 +1,8 @@
 /* @layer renderer-app @kind logic */
-import { PLACEMENT_SCHEMAS, rotpWorldGame } from '@rotp/randomizer';
+import { PLACEMENT_SCHEMAS, queueDeliverer, rotpWorldGame } from '@rotp/randomizer';
 import type { DeliveryAction, Placement } from '@rotp/randomizer';
 import { defineRandomizerGame } from '@drizztdourden08/brock-randomizer';
-import './rotp-randomizer.augment.type';
+import './rotp-randomizer-augment.type';
 import { rotpCatalog } from '../options/rotp-catalog';
 import { ROTP_LABELS, ROTP_MODES } from './rotp-modes.constants';
 import { rotpApplier } from './rotp-applier';
@@ -25,6 +25,7 @@ const rotpRandomizer = defineRandomizerGame<Placement, DeliveryAction>({
   world: rotpWorldGame,
   placementSchemas: PLACEMENT_SCHEMAS,
   core: rotpCoreSignal,
+  deliverer: queueDeliverer,
   roll: rollRotpPlacement,
   onJoined: onRotpJoined,
   describe: describePlacement,

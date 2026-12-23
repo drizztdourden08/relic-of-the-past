@@ -47,6 +47,14 @@ const shipArchipelagoBuilds: WorkflowStep = {
   run: 'cp build/archipelago/* upload/',
 };
 
+const bundleWorldProof: WorkflowStep = {
+  name: 'Bundle the world proof beside each shipped apworld',
+  shell: 'bash',
+  run: `for dir in apps/desktop/public/archipelago/*/; do
+  cp build/archipelago/relic_of_the_past.apworld.sigstore.json "\${dir}relic_of_the_past.apworld.sigstore.json"
+done`,
+};
+
 const linuxSdl3Soname: WorkflowStep = {
   name: 'Make the Linux SDL3 runtime loadable',
   platforms: ['linux'],
@@ -78,10 +86,17 @@ export default defineBrockConfig({
     schemes: [{ scheme: 'app-sprite', dir: 'sprites' }, { scheme: 'app-debug-capture', stream: true }],
   },
   targets: ['desktop', 'android', 'web'],
-  modules: ['updater', 'secrets', 'display', 'tools', 'catalog', 'port-kit', 'input', 'mcp', 'randomizer'],
+  modules: ['updater', 'secrets', 'display', 'tools', 'catalog', 'port-kit', 'input', 'mcp', 'randomizer', 'i18n'],
   build: {
     nodePolyfills: { globals: { Buffer: true, process: true } },
-    optimizeDeps: { worker: ['fs', 'crypto', 'path', 'js-yaml'] },
+    optimizeDeps: {
+      include: [
+        'vite-plugin-node-polyfills/shims/buffer',
+        'vite-plugin-node-polyfills/shims/process',
+        'vite-plugin-node-polyfills/shims/global',
+      ],
+      worker: ['fs', 'crypto', 'path', 'js-yaml'],
+    },
   },
   packaging: {
     fileAssociations: {
@@ -109,5 +124,6 @@ export default defineBrockConfig({
       },
     },
     attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json'], perFile: true },
+    afterAttest: [bundleWorldProof],
   },
 });

@@ -1,9 +1,11 @@
 /* @layer renderer-app @kind types */
+import type { Message } from '@drizztdourden08/brock-core/i18n';
+
 type StartupRowKey = 'startupProfile' | 'startupStartGame' | 'startupFullscreen' | 'startupLoad' | 'startupQuickSlot' | 'startupSaveName';
 
 interface StartupRowText {
-  label: string;
-  description: string;
+  label: Message;
+  description: Message;
 }
 
 interface StartupRowProps {

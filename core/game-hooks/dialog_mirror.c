@@ -20,7 +20,8 @@ enum { kDialogRows = 3,
 // The text area is 21 tiles wide; a pen past it is a row the engine itself would not show.
 enum { kTextAreaWidthPx = 168 };
 enum { kCellWidthMask = 0x0f,
-       kCellHighlightShift = 4 };
+       kCellHighlightShift = 4,
+       kCellGlyphBitShift = 7 };
 
 typedef struct DialogCell {
   uint8 glyph, x, w;
@@ -50,25 +51,9 @@ enum {
   kCmd_Selchg = 8,
   kCmd_Choose3 = 10,
   kCmd_Choose2 = 11,
-  kCmd_Scroll = 12,
-  kCmd_Line1 = 13,
-  kCmd_Line3 = 15,
   kCmd_Waitkey = 23,
   kCmd_EndMessage = 24,
-  kCmd_IsLetter = 25,
 };
-
-// The decoder's packed word, as messaging.c's TEXTCMD_* macros unpack it: bit 0 says the command took
-// a second byte, bits 1-5 are the command, the rest its parameter.
-static uint8 CmdOf(uint32 packed) { return (packed >> 1) & 0x1f; }
-static uint8 ParamOf(uint32 packed) { return (uint8)(packed >> 6); }
-static uint8 MultibyteOf(uint32 packed) { return packed & 1; }
-
-// Where RenderText_DrawSelectedYItem blits the 16 px item the picker shows, on the last row.
-enum { kItemPickX = 104,
-       kItemPickW = 16 };
-// The loaded buffer is at most this long (Text_Initialize_initModuleStateLoop clears 0x7e0 bytes).
-enum { kTextBufferBytes = 0x7e0 };
 
 // The attract/story module drives the engine directly (attract.c) instead of module 14.
 enum { kModule_Attract = 20 };
@@ -109,14 +94,22 @@ static void EvictOverlap(int line, int x, int w) {
 }
 
 // A cell's width byte carries the glyph's highlight span in its high nibble (dialog_highlight.c); a
-// glyph is at most 8 px wide, so the low nibble is the width and a plain cell reads as before.
-void GameHook_DialogGlyph(uint8 c, uint8 line, uint8 x, uint8 w) {
+// glyph is at most 11 px wide, so the low nibble is the width and a plain cell reads as before. The
+// highlight kind takes bits 4-5; bit 7 is the glyph's ninth bit, for a Japanese sheet of 512 glyphs.
+void GameHook_DialogGlyph(uint16 c, uint8 line, uint8 x, uint8 w) {
   DialogHighlight_GlyphAt(line, x, w);
   if (!DialogMirror_Recording() || line >= kDialogRows || x >= kTextAreaWidthPx) return;
   EvictOverlap(line, x, w);
   if (g_mirror.count[line] >= kDialogCells) return;
-  uint8 marked = (uint8)(w | DialogHighlight_Kind() << kCellHighlightShift);
-  g_mirror.rows[line][g_mirror.count[line]++] = (DialogCell){c, x, marked};
+  uint8 marked = (uint8)(w | DialogHighlight_Kind() << kCellHighlightShift | (c >> 8) << kCellGlyphBitShift);
+  g_mirror.rows[line][g_mirror.count[line]++] = (DialogCell){(uint8)c, x, marked};
+}
+
+bool DialogMirror_ShowsGlyph(uint8 glyph) {
+  for (int r = 0; r < kDialogRows; r++)
+    for (int i = 0; i < g_mirror.count[r]; i++)
+      if (g_mirror.rows[r][i].glyph == glyph) return true;
+  return false;
 }
 
 void GameHook_DialogScrolled(void) {
@@ -129,45 +122,9 @@ void GameHook_DialogScrolled(void) {
   g_mirror.count[kDialogRows - 1] = 0;
 }
 
-// A dry run of the message: the pen the engine will drive, without drawing. Letters advance the pen by
-// the font's width table, a line command moves it to that row, a scroll pushes every row up one and
-// parks the pen on the last, the item picker lands its sprite on the last row. Nothing else moves it.
-// Rows are never cleared by a key wait, so the most rows on screen is the most rows ever reached.
-// The engine's command decoder (messaging.c, not in its header): the same call the pump makes.
-uint32 Text_DecodeCmd(uint8 a, const uint8 *src);
-
-void GameHook_DialogMeasure(void) {
-  if (!DialogMirror_Recording()) return;
-  const uint8 *widths = FindIndexInMemblk(g_zenv.dialogue_font_blk, 1).ptr;
-  const uint8 *buf = messaging_text_buffer;
-  int pos = 0, line = 0, rows = 1, widest = 0;
-  int pen[kDialogRows] = {0, 0, 0};
-  while (pos < kTextBufferBytes) {
-    uint32 packed = Text_DecodeCmd(buf[pos], &buf[pos + 1]);
-    uint8 cmd = CmdOf(packed);
-    if (cmd == kCmd_EndMessage) break;
-    if (cmd == kCmd_IsLetter) {
-      int c = ParamOf(packed);
-      pen[line] += widths[c & 0x7f];
-      if (pen[line] > widest) widest = pen[line];
-    } else if (cmd >= kCmd_Line1 && cmd <= kCmd_Line3) {
-      line = cmd - kCmd_Line1;
-      pen[line] = 0;
-      if (line + 1 > rows) rows = line + 1;
-    } else if (cmd == kCmd_Scroll) {
-      pen[0] = pen[1];
-      pen[1] = pen[2];
-      pen[2] = 0;
-      line = kDialogRows - 1;
-      rows = kDialogRows;
-    } else if (cmd == kCmd_Item) {
-      if (kItemPickX + kItemPickW > widest) widest = kItemPickX + kItemPickW;
-      rows = kDialogRows;
-    }
-    pos += 1 + MultibyteOf(packed);
-  }
-  g_mirror.msg_width = (uint8)(widest > kTextAreaWidthPx ? kTextAreaWidthPx : widest);
-  g_mirror.msg_rows = (uint8)rows;
+void DialogMirror_SetExtent(uint8 width, uint8 rows) {
+  g_mirror.msg_width = width;
+  g_mirror.msg_rows = rows;
 }
 
 void GameHook_DialogCleared(void) {

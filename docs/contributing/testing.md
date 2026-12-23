@@ -90,7 +90,7 @@ timer triforce_pieces_available triforce_pieces_extra triforce_pieces_mode trifo
 triforce_pieces_required turtle_rock_medallion
 ```
 
-Two more families are generated rather than listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`).
+Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`).
 
 **`--lobby-join`** uses an Archipelia profile, picked the same way as for `--ap-connect`: `--profile-name=NAME` names it exactly; without that the active profile when it is an Archipelia profile, otherwise the one called `RotP-` plus the first four characters of the lobby code. A missing profile is created and joins the lobby through the code the profile form runs. Its name is also its slot name, so it must be a valid slot name (at most 16 characters, no braces). The lobby's `lobby.info` reply fixes the server, code and Archipelago build; it carries no per-slot options, so a created profile starts from the form's default options. The host and port are the lobby's, and the code is the eight-character lobby code, written with or without its dash. The port is optional and defaults to the lobby port. The launch waits (up to 15 minutes) for the lobby to start its room; when that happens the profile becomes an online profile for the room, and the game boots connected to it. A profile that already joined this lobby (same server and code) resumes its saved membership instead of joining again, also after the room started, so a relaunch with the same `--lobby-join` rejoins the same session; a profile that belongs to another lobby stops the launch with the reason. A relaunch without `--lobby-join` resumes the membership too, and the game reconnects to the room the profile points at. `--ap-connect` and `--lobby-join` cannot be combined, and neither boots the game by itself: add `--auto-state=NAME` or `--auto-start` (without one, `--lobby-join` only joins and waits).
 
@@ -177,3 +177,15 @@ Playwright specs are **throwaway by default**. The app changes quickly and specs
 A spec becomes permanent only when the maintainer asks for it. Those live in `apps/desktop/tests/e2e/` with a `.keep.spec.ts` suffix and are documented in that folder's README, which records what each one guards against. Don't add one, or move a spec there, on your own initiative. If a throwaway looks worth keeping, say so and ask.
 
 A few files make up the test harness and shouldn't be changed casually: `apps/desktop/electron/handlers/test-handlers.ts` and `apps/desktop/src/views/GameSession/behavior/useAutoTest.ts`. If you think one needs to change, check with the maintainer first.
+
+## Opening an Archipelago location by name
+
+A running automation launch (hidden, `--no-focus --muted`) exposes the app tool `rotp_check_location` on Brock's MCP bridge (the `brock-mcp` helper; discovery file `bridge.<instance>.json` in `%AppData%/relic-of-the-past`). It opens the chest or event behind an Archipelago location, as if the player had collected it; the connected session then reports it to the AP server through the normal location poll.
+
+Call it with the MCP `tools/call` request, as many times as needed while the app runs:
+
+```json
+{ "name": "rotp_check_location", "arguments": { "name": "Blind's Hideout - Top" } }
+```
+
+The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. Load a game and connect first.

@@ -1,5 +1,5 @@
 /* @layer renderer-appshell @kind hook */
-import { nav, useBootStore } from '@drizztdourden08/brock-react';
+import { nav, useBootStore, useText } from '@drizztdourden08/brock-react';
 import { toast } from '@drizztdourden08/tessera/composites';
 import { log } from '@app/log-bus';
 import { effectiveStartup } from '@app/startup-options';
@@ -12,6 +12,7 @@ import { waitForGameRunning } from './wait-for-game-running';
 import type { StartupLaunchDeps } from './useStartupLaunch.type';
 
 const useStartupLaunch = ({ activeProfile, loadProfileForGame }: StartupLaunchDeps) => {
+  const text = useText();
   const ready = useBootStore((s) => s.phase === 'ready');
   useLaunchTask(ready ? activeProfile : null, async ({ isCancelled, markRan }) => {
     if (!activeProfile) return;
@@ -25,7 +26,7 @@ const useStartupLaunch = ({ activeProfile, loadProfileForGame }: StartupLaunchDe
     await waitForGameRunning(isCancelled);
     if (isCancelled()) return;
     if (await loadStartupState(activeProfile.id, startup.load)) await settleRender();
-    else toast({ message: missingStartupStateMessage(startup.load), variant: 'warning' });
+    else toast({ message: text(missingStartupStateMessage(startup.load)), variant: 'warning' });
   });
 };
 
