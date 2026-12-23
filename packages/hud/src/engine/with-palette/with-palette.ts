@@ -1,10 +1,11 @@
 /* @layer shared-hud @kind logic */
+import { withParts } from '../with-parts';
 import { PALETTE_MARK, TEXT_FIELDS } from './with-palette.constants';
 import type { HudLayout } from '../../types/hud-layout';
 
 type Palette = NonNullable<HudLayout['palette']>;
 
-const painted = new WeakMap<HudLayout, HudLayout>();
+const ready = new WeakMap<HudLayout, HudLayout>();
 
 const paintAny = (value: unknown, palette: Palette): unknown => {
   if (typeof value === 'string') {
@@ -17,11 +18,16 @@ const paintAny = (value: unknown, palette: Palette): unknown => {
   );
 };
 
+const paintLayout = (layout: HudLayout): HudLayout => {
+  const { palette, ...plain } = layout;
+  return palette ? paintAny(plain, palette) as HudLayout : layout;
+};
+
 const withPalette = (layout: HudLayout): HudLayout => {
-  if (!layout.palette) return layout;
-  const ready = painted.get(layout) ?? paintAny(layout, layout.palette) as HudLayout;
-  painted.set(layout, ready);
-  return ready;
+  if (!layout.palette && !layout.parts) return layout;
+  const done = ready.get(layout) ?? paintLayout(withParts(layout));
+  ready.set(layout, done);
+  return done;
 };
 
 export { withPalette };
