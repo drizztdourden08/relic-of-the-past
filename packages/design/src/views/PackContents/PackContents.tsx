@@ -9,15 +9,15 @@ import type { PackContentsProps } from './PackContents.type';
 import './PackContents.css';
 
 const PackContents = (props: PackContentsProps) => {
-  const { kind, source, className } = props;
+  const { kind, source, words, className } = props;
 
   return (
     <Box className={`pack-contents${className ? ` ${className}` : ''}`}>
-      {kind === 'music' ? <MusicContents source={source} /> : null}
-      {kind === 'character' ? <CharacterContents source={source} /> : null}
-      {kind === 'language' ? <LanguageContents source={source} /> : null}
-      {kind === 'names' ? <NamesContents source={source} /> : null}
-      {kind === 'hud' ? <HudContents source={source} /> : null}
+      {kind === 'music' ? <MusicContents source={source} words={words} /> : null}
+      {kind === 'character' ? <CharacterContents source={source} words={words} /> : null}
+      {kind === 'language' ? <LanguageContents source={source} words={words} /> : null}
+      {kind === 'names' ? <NamesContents source={source} words={words} /> : null}
+      {kind === 'hud' ? <HudContents source={source} words={words} /> : null}
     </Box>
   );
 };

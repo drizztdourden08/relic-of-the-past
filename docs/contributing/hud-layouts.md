@@ -189,7 +189,8 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
 - `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. It refuses a layout
   without notices of its own. A sprite from the ROM is listed by name in `gameSprites` and never packed.
 - `readHudPack(bytes)` treats the file as untrusted. It checks the size, the file names, the format
-  version, the picture signatures and the layout. The patterns in `refs/unsafe-text.constants.ts` refuse
+  version, the picture signatures and the layout. A picture that the manifest does not name is refused as
+  damaged. The patterns in `refs/unsafe-text.constants.ts` refuse
   markup and addresses in the layout, the name and the author. A description may hold an `https` address.
   The formulas under `expr` and `when` skip the markup check, because they compare with `<`. Every refusal
   is a `HudPackError` with a code; `apps/desktop/src/hud/hud-pack-actions/` turns the code into a sentence.

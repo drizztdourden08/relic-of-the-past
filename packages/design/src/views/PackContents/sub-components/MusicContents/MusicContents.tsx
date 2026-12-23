@@ -1,25 +1,29 @@
 /* @layer renderer-components @kind component */
+import { useMemo } from 'react';
 import { TrackList } from '../../../../packs/music/compounds/TrackList';
 import { readMusicPack } from '../../behavior/read-music-pack';
 import { usePackRead } from '../../behavior/usePackRead';
 import { usePackAudition } from '../../behavior/usePackAudition';
 import { ContentsStatus } from '../ContentsStatus';
-import type { PackSourceProps } from '../../PackContents.type';
+import type { PackKindProps } from '../../PackContents.type';
 
-const MusicContents = (props: PackSourceProps) => {
-  const { source } = props;
-  const { data, error } = usePackRead(source, readMusicPack);
-  const audition = usePackAudition(source, data);
+const MusicContents = (props: PackKindProps) => {
+  const { source, words } = props;
+  const { data, failure } = usePackRead(source, readMusicPack);
+  const { playing, loading, audition, failures, toggle } = usePackAudition(source, data);
+  const { playProblem, tracks } = words;
+  const notes = useMemo(() => new Map([...failures].map(([name, cause]) => [name, playProblem(cause)])), [failures, playProblem]);
 
-  if (!data) return <ContentsStatus error={error} />;
+  if (!data) return <ContentsStatus failure={failure} words={words} />;
   return (
     <TrackList
       manifest={data.manifest}
-      playing={audition.playing}
-      loading={audition.loading}
-      audition={audition.audition}
-      notes={audition.notes}
-      onPlay={audition.toggle}
+      playing={playing}
+      loading={loading}
+      audition={audition}
+      notes={notes}
+      words={tracks}
+      onPlay={toggle}
     />
   );
 };

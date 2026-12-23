@@ -3,13 +3,13 @@ import { DialogueBrowser } from '../../../../packs/language/compounds/DialogueBr
 import { readLanguagePack } from '../../behavior/read-language-pack';
 import { usePackRead } from '../../behavior/usePackRead';
 import { ContentsStatus } from '../ContentsStatus';
-import type { PackSourceProps } from '../../PackContents.type';
+import type { PackKindProps } from '../../PackContents.type';
 
-const LanguageContents = (props: PackSourceProps) => {
-  const { source } = props;
-  const { data, error } = usePackRead(source, readLanguagePack);
+const LanguageContents = (props: PackKindProps) => {
+  const { source, words } = props;
+  const { data, failure } = usePackRead(source, readLanguagePack);
 
-  if (!data) return <ContentsStatus error={error} />;
+  if (!data) return <ContentsStatus failure={failure} words={words} />;
   return <DialogueBrowser set={data.set} font={data.font} />;
 };
 

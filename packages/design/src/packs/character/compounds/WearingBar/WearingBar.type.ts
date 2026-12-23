@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { OutfitId, GloveLevel } from '@rotp/game-data';
-import type { PoseLabelsProp } from '../../behavior/pose-labels';
+import type { PoseLabelsProp } from '../../behavior/pose-labels.type';
 
 interface WearingBarProps extends PoseLabelsProp {
   outfit: OutfitId;

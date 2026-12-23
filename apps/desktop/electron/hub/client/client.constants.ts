@@ -1,5 +1,7 @@
 /* @layer electron-main @kind constants */
-const HUB_UNREACHABLE_MESSAGE = "Can't reach the Hookshop right now. Check your connection and try again.";
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const HUB_UNREACHABLE_MESSAGE = msg('main:hub.unreachable');
 const HUB_UNREACHABLE_STATUS = 0;
 
 export { HUB_UNREACHABLE_MESSAGE, HUB_UNREACHABLE_STATUS };

@@ -2,6 +2,8 @@
   "account.signIn": "Logga in",
   "account.openSite": "Öppna på webbplatsen",
   "signIn.lead": "Logga in för att bläddra bland och installera paket.",
+  "catalog.unavailable": "Hookshop är inte tillgängligt i den här versionen av appen.",
+  "highlight.label": "Sentri, maskoten i Relic of the Past, drar till sig en butikskasse med sin änterhake",
   "signIn.waitingLink": "Logga in för att installera paketet du valde.",
   "signIn.browser": "Logga in med webbläsaren",
   "signIn.openSite": "Öppna Hookshop-webbplatsen",
