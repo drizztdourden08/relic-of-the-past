@@ -14,6 +14,7 @@ export type { MenuSlotRef } from './menu';
 export { BASE_FORM, MENU_FORM, PLURAL_FORM, languageFamily, rulesFor } from './grammar';
 export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
 export {
-  applyCasing, baselineText, canLower, layerNames, lowerNames, nameText, resolveBaselineNames, resolveNames, valueText,
+  applyCasing, baselineText, canLower, layerNames, lowerNames, nameText, resolveBaselineNames, resolveNames,
+  setHasChangedName, valueText,
 } from './resolve';
 export type { NameEntry, NameIndex, NameLayer, NameLayers, NameSource, PackNames } from './resolve';

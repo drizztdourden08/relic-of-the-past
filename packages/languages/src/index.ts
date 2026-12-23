@@ -21,7 +21,7 @@ export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, checkGlyphs, fitEntry, fitMenuName, fitSet,
   foldLegacyVariables, inlineName, languageFamily, layerNames, menuNames, nameCatalog, nameText, originalValue,
   planConversion,
-  resolveNames, rewrapEntry, rulesFor, valueText,
+  resolveNames, rewrapEntry, rulesFor, setHasChangedName, valueText,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,
@@ -29,9 +29,13 @@ export type {
   NameSource, PackNames, WrapContext,
 } from './messages/names';
 export {
-  RNAMES_EXTENSION, isNamePack, packFromSet, readNamePack, validateNamesPack, writeNamePack,
+  RNAMES_EXTENSION, buildPresetPacks, isNamePack, namesFromPatchedSet, packFromProposals, packFromSet, readNamePack,
+  validateNamesPack, writeNamePack,
 } from './names-pack';
-export type { NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope } from './names-pack';
+export type {
+  NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackScope, PatchNames, PresetPackFile,
+} from './names-pack';
+export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {
   NAMES_DIR, assertValidPackId, exportNamesPack, getNamesPack, importNamesPack, isValidPackId, listNamesPacks, loadPackNames,
   namesPackDir, pickFreePackId, removeNamesPack, saveNamesPack, slugPackId, summaryOfPack,

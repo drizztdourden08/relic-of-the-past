@@ -9,6 +9,9 @@ interface NamesPackListProps {
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
   onPackage: () => void;
+  onFromPatch: () => void;
+  onImport: () => void;
+  importError: string | null;
 }
 
 export type { NamesPackListProps };

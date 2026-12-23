@@ -87,6 +87,7 @@ const SPELLINGS_EN: Record<string, NameValue> = {
   'ganons-tower': { base: "Ganon's Tower" },
   triforce: { base: 'Triforce' },
   rupee: { base: 'Rupee' },
+  'wise-men': { base: 'Wise Men', grammar: { number: 'pl' } },
 };
 
 export { SPELLINGS_EN };

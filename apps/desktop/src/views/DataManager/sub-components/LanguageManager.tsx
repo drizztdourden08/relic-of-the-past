@@ -8,10 +8,12 @@ import { useCreateFlow } from '@app/hooks/useCreateFlow';
 import { useInstalledKind } from '@app/hooks/useInstalledKind';
 import { installedOriginOf, uninstallNoticeOf, useConfirmUninstall } from '@app/views/InstalledOriginBar';
 import { LanguageCreateWizard } from './language-manager/LanguageCreateWizard';
+import { NamesFromPatch } from './language-manager/NamesFromPatch';
 import { useLanguageDelete } from './language-manager/useLanguageDelete';
 import { useLanguageManagerDisplay } from './language-manager/useLanguageManagerDisplay';
 import { useLanguageSets } from './language-manager/useLanguageSets';
 import { useNamesPackDelete } from './language-manager/useNamesPackDelete';
+import { useNamesPackImport } from './language-manager/useNamesPackImport';
 import { useNamesPacks } from './language-manager/useNamesPacks';
 import type { LanguageManagerProps } from './LanguageManager.type';
 import { LanguageEditor } from '../../../language-editor';
@@ -26,6 +28,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
   const { languages, loading, selected, setSelected, refresh, refreshThenSelect } = useLanguageSets();
   const { packs, selectedPack, setSelectedPack, refreshPacks } = useNamesPacks();
   const [packaging, setPackaging] = useState(false);
+  const [fromPatch, setFromPatch] = useState(false);
   const selectSet = useCallback((id: string | null) => { setSelectedPack(null); setSelected(id); }, [setSelectedPack, setSelected]);
   const selectPack = useCallback((id: string | null) => { if (id) setSelected(null); setSelectedPack(id); }, [setSelectedPack, setSelected]);
   const flow = useCreateFlow({ onSelect: selectSet });
@@ -40,6 +43,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
     packs, selected: selectedPack, setSelected: selectPack, refresh: refreshPacks, packFor: namesPackFor, confirmUninstall, onDeleteConfirm,
   });
   const handlePackSaved = useCallback((id: string) => { void refreshPacks().then(() => selectPack(id)); }, [refreshPacks, selectPack]);
+  const { importPack, importError } = useNamesPackImport(handlePackSaved);
 
   const { setLabel, isInstalled, ownSets } = useLanguageManagerDisplay({ languages, packFor });
 
@@ -55,7 +59,8 @@ const LanguageManager = (props: LanguageManagerProps) => {
 
   const packList = (
     <NamesPackList packs={packs} selected={flow.creating ? null : selectedPack} canPackage={languages.length > 0}
-      isInstalled={(id) => namesPackFor(id) !== null} onSelect={selectPack} onDelete={handlePackDelete} onPackage={() => setPackaging(true)} />
+      isInstalled={(id) => namesPackFor(id) !== null} onSelect={selectPack} onDelete={handlePackDelete} onPackage={() => setPackaging(true)}
+      onFromPatch={() => setFromPatch(true)} onImport={() => { void importPack(); }} importError={importError} />
   );
 
   const editor = selected && <LanguageEditor key={selected} id={selected} readOnly={installed !== null} origin={origin} />;
@@ -81,6 +86,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
         detailLabel={t('data-manager:language-manager.editor')}
       />
       <PackageNamesDialog open={packaging} sets={languages} initialSetId={selected} onClose={() => setPackaging(false)} onSaved={handlePackSaved} />
+      <NamesFromPatch open={fromPatch} sets={languages} onClose={() => setFromPatch(false)} onSaved={handlePackSaved} />
     </>
   );
 };
