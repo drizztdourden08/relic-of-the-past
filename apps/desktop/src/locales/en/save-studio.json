@@ -91,5 +91,6 @@
   "notice.locked": "This profile is running. Its files are read only.",
   "notice.refused": "Nothing was changed: the file is not in the expected state.",
   "notice.mismatch": "The written file did not read back the same. The previous image was put back.",
+  "notice.not-restored": "The write failed and the previous image could not be put back. Restore the newest backup.",
   "notice.failed": "The change failed: {reason}"
 }

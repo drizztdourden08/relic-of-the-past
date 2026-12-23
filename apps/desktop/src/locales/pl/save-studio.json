@@ -91,5 +91,6 @@
   "notice.locked": "Ten profil jest uruchomiony. Jego pliki są tylko do odczytu.",
   "notice.refused": "Nic nie zmieniono: plik nie jest w oczekiwanym stanie.",
   "notice.mismatch": "Zapisany plik nie odczytał się identycznie. Przywrócono poprzedni obraz.",
+  "notice.not-restored": "Zapis się nie powiódł i nie udało się przywrócić poprzedniego obrazu. Przywróć najnowszą kopię zapasową.",
   "notice.failed": "Zmiana nie powiodła się: {reason}"
 }

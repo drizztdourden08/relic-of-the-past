@@ -6,6 +6,8 @@ const CHEAT_CATEGORIES: readonly CheatCategory[] = ['collision', 'items', 'stats
 
 const FILE_IN_PLAY_OFFSET = 0x1ffe;
 
+const HUD_RETRY_MS = 500;
+
 const NO_GAME: LiveStatus = { state: 'no-game', profileId: null, slot: null };
 
-export { CHEAT_CATEGORIES, FILE_IN_PLAY_OFFSET, NO_GAME };
+export { CHEAT_CATEGORIES, FILE_IN_PLAY_OFFSET, HUD_RETRY_MS, NO_GAME };

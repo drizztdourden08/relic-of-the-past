@@ -91,5 +91,6 @@
   "notice.locked": "Este perfil está em execução. Seus arquivos são somente leitura.",
   "notice.refused": "Nada foi alterado: o arquivo não está no estado esperado.",
   "notice.mismatch": "O arquivo gravado não foi lido de volta igual. A imagem anterior foi restaurada.",
+  "notice.not-restored": "A gravação falhou e a imagem anterior não pôde ser restaurada. Restaure o backup mais recente.",
   "notice.failed": "A alteração falhou: {reason}"
 }

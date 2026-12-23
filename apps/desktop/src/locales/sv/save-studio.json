@@ -91,5 +91,6 @@
   "notice.locked": "Den här profilen körs. Dess filer är skrivskyddade.",
   "notice.refused": "Inget ändrades: filen är inte i det förväntade tillståndet.",
   "notice.mismatch": "Den skrivna filen lästes inte tillbaka likadant. Den tidigare avbilden lades tillbaka.",
+  "notice.not-restored": "Skrivningen misslyckades och den tidigare avbilden kunde inte läggas tillbaka. Återställ den senaste säkerhetskopian.",
   "notice.failed": "Ändringen misslyckades: {reason}"
 }

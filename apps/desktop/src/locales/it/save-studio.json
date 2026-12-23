@@ -91,5 +91,6 @@
   "notice.locked": "Questo profilo è in esecuzione. I suoi file sono in sola lettura.",
   "notice.refused": "Non è stato modificato nulla: il file non è nello stato previsto.",
   "notice.mismatch": "Il file scritto non è stato riletto identico. L'immagine precedente è stata ripristinata.",
+  "notice.not-restored": "La scrittura non è riuscita e l'immagine precedente non è stata ripristinata. Ripristina il backup più recente.",
   "notice.failed": "La modifica non è riuscita: {reason}"
 }

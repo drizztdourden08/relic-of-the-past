@@ -9,9 +9,14 @@ interface LiveStatus {
   slot: SramSlot | null;
 }
 
+interface LiveTarget {
+  profileId: string;
+  slot: SramSlot;
+}
+
 interface LiveWrite {
   offset: number;
   after: number;
 }
 
-export type { LiveState, LiveStatus, LiveWrite };
+export type { LiveState, LiveStatus, LiveTarget, LiveWrite };

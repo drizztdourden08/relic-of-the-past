@@ -91,5 +91,6 @@
   "notice.locked": "Dieses Profil läuft gerade. Seine Dateien sind schreibgeschützt.",
   "notice.refused": "Nichts wurde geändert: Die Datei ist nicht im erwarteten Zustand.",
   "notice.mismatch": "Die geschriebene Datei ließ sich nicht identisch zurücklesen. Das vorherige Abbild wurde zurückgeschrieben.",
+  "notice.not-restored": "Das Schreiben ist fehlgeschlagen und das vorherige Abbild konnte nicht zurückgeschrieben werden. Stelle die neueste Sicherung wieder her.",
   "notice.failed": "Die Änderung ist fehlgeschlagen: {reason}"
 }

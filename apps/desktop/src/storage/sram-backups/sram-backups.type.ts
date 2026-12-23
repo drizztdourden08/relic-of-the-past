@@ -16,9 +16,10 @@ interface SramCommit {
   reason: SramBackupReason;
   slot: SramSlot | null;
   change: (current: Uint8Array) => Uint8Array | null;
+  isLocked: () => boolean;
 }
 
-type SramCommitFailure = 'refused' | 'mismatch';
+type SramCommitFailure = 'refused' | 'locked' | 'mismatch' | 'not-restored';
 
 type SramCommitResult =
   | { ok: true; bytes: Uint8Array; backup: SramBackup }

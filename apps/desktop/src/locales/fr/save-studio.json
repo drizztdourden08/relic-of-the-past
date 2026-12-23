@@ -91,5 +91,6 @@
   "notice.locked": "Ce profil est en cours de jeu. Ses fichiers sont en lecture seule.",
   "notice.refused": "Rien n'a été modifié : le fichier n'est pas dans l'état attendu.",
   "notice.mismatch": "Le fichier écrit n'a pas été relu à l'identique. L'image précédente a été remise en place.",
+  "notice.not-restored": "L'écriture a échoué et l'image précédente n'a pas pu être remise en place. Restaurez la copie de secours la plus récente.",
   "notice.failed": "La modification a échoué : {reason}"
 }

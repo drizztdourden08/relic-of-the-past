@@ -19,7 +19,7 @@ const useSlotActions = (params: SramTaskParams): SlotActions => {
 
   const commit = useCallback((target: SlotRef, reason: SramBackupReason, change: SramChange, done: string) => run(
     target.profileId,
-    () => commitSram({ profileId: target.profileId, reason, slot: target.slot, change }),
+    (isLocked) => commitSram({ profileId: target.profileId, reason, slot: target.slot, change, isLocked }),
     done,
   ), [run]);
 
@@ -56,7 +56,7 @@ const useSlotActions = (params: SramTaskParams): SlotActions => {
   ), [commit, t]);
 
   const restoreBackup = useCallback((profileId: string, backup: SramBackup) => run(
-    profileId, () => restoreSramBackup(profileId, backup.id), t('save-studio:notice.restored'),
+    profileId, (isLocked) => restoreSramBackup(profileId, backup.id, isLocked), t('save-studio:notice.restored'),
   ), [run, t]);
 
   const clearNotice = useCallback(() => setNotice(null), [setNotice]);

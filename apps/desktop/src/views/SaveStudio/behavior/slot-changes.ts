@@ -11,7 +11,7 @@ const holdsFile = (sram: Uint8Array, slot: SramSlot): boolean => {
 const create = (slot: SramSlot, name: string): SramChange => (current) => {
   if (slotStatus(current, slot) !== 'empty') return null;
   const block = newFileBlock(name);
-  return block === null ? null : writeSlotBlock(current, slot, block);
+  return block === null ? null : writeSlotBlock(eraseSlot(current, slot), slot, block);
 };
 
 const rename = (slot: SramSlot, name: string): SramChange => (current) => {

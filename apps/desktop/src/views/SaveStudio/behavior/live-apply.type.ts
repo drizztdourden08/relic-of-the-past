@@ -23,6 +23,7 @@ interface LiveFileParams {
 type LiveOutcome = { ok: true; bytes: number } | { ok: false; reason: string };
 
 interface LiveApplyParams {
+  target: SlotRef | null;
   draft: SaveDraft | null;
   live: LiveFile;
 }

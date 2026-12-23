@@ -91,5 +91,6 @@
   "notice.locked": "Este perfil está en ejecución. Sus archivos son de solo lectura.",
   "notice.refused": "No se cambió nada: el archivo no está en el estado esperado.",
   "notice.mismatch": "El archivo escrito no se leyó igual. Se restauró la imagen anterior.",
+  "notice.not-restored": "La escritura falló y no se pudo restaurar la imagen anterior. Restaura la copia de seguridad más reciente.",
   "notice.failed": "El cambio falló: {reason}"
 }

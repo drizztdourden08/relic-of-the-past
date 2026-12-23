@@ -91,5 +91,6 @@
   "notice.locked": "Dit profiel is actief. De bestanden zijn alleen-lezen.",
   "notice.refused": "Er is niets gewijzigd: het bestand is niet in de verwachte toestand.",
   "notice.mismatch": "Het geschreven bestand werd niet identiek teruggelezen. Het vorige beeld is teruggezet.",
+  "notice.not-restored": "Het schrijven is mislukt en het vorige beeld kon niet worden teruggezet. Zet de nieuwste back-up terug.",
   "notice.failed": "De wijziging is mislukt: {reason}"
 }
