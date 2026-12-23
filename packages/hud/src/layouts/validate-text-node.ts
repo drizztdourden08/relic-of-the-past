@@ -2,7 +2,7 @@
 import { checkKeys, isRecord, numberAt, oneOf } from './validate-box';
 import { paintAt, widthColorAt } from './validate-style';
 import { validateValue } from './validate-value';
-import { ALIGN, FONT_FAMILIES, PAD, SPRITE_SETS, TEXT_KEYS } from './validate-text-node.constants';
+import { ALIGN, FONT_FAMILIES, LETTER_CASES, PAD, SPRITE_SETS, TEXT_KEYS } from './validate-text-node.constants';
 import type { Issues } from './validate-box';
 import type { HudTextFace, HudTextFormat, HudTextSpec } from '../types/hud-text';
 import type { Paint, Value } from '../types/hud-value';
@@ -55,11 +55,12 @@ const strokeAt = (
   value: unknown, path: string, issues: Issues, insideRepeat: boolean,
 ): { width: Value; color: Paint } | undefined => widthColorAt(value, path, issues, insideRepeat);
 
-const paintParts = ({ color, stroke, align, tracking }: TextPaintParts): TextPaintFragment => ({
+const paintParts = ({ color, stroke, align, tracking, letterCase }: TextPaintParts): TextPaintFragment => ({
   ...(color !== undefined ? { color } : {}),
   ...(stroke ? { stroke } : {}),
   ...(align ? { align } : {}),
   ...(tracking !== undefined ? { tracking } : {}),
+  ...(letterCase ? { letterCase } : {}),
 });
 
 const textSpec = (value: Record<string, unknown>, path: string, issues: Issues, insideRepeat = false): HudTextSpec | null => {
@@ -77,12 +78,13 @@ const textSpec = (value: Record<string, unknown>, path: string, issues: Issues, 
   const stroke = strokeAt(value.stroke, `${path}.stroke`, issues, insideRepeat);
   const align: 'start' | 'center' | 'end' | undefined = oneOf(value.align, ALIGN, `${path}.align`, issues);
   const tracking = numberAt(value.tracking, `${path}.tracking`, issues);
+  const letterCase: 'upper' | undefined = oneOf(value.letterCase, LETTER_CASES, `${path}.letterCase`, issues);
   return {
     type: 'text',
     value: textValue,
     ...(format && Object.keys(format).length ? { format } : {}),
     face,
-    ...paintParts({ color, stroke, align, tracking }),
+    ...paintParts({ color, stroke, align, tracking, letterCase }),
   };
 };
 

@@ -22,9 +22,14 @@
   "variable.life-max.note": "Capacidade, também em oitavos. 8-160 (20 recipientes = 160).",
   "variable.magic-current.note": "Poder mágico bruto. 0-128, barra cheia.",
   "variable.magic-max.note": "Constante 128 hoje; existe para que um layout nunca a fixe no código.",
+  "variable.notice-has-detail.note": "1 quando o aviso tem uma segunda linha.",
+  "variable.notice-has-picture.note": "1 quando o aviso tem uma imagem.",
+  "variable.notice-kind.note": "1 item, 2 verificação, 3 ligação, 4 local. Definido para cada aviso; 0 no ecrã.",
+  "variable.notice-tone.note": "0 neutro, 1 bom, 2 aviso, 3 mau. Definido para cada aviso.",
   "variable.rupee-current.note": "0 até rupee_max.",
   "variable.rupee-max.note": "Nível da carteira: 99, 999 ou 9999.",
   "variable.silver-arrows.note": "0 ou 1.",
   "variable.slot-count.note": "Quantos slots o esquema ativo tem.",
+  "variable.streamer.note": "1 enquanto o modo streamer está ativo.",
   "warning.reflow": "{id}: animar ''{property}'' pode reorganizar os elementos vizinhos no contêiner de fluxo ''{parent}''; as outras seis propriedades (scale, opacity, x, y, rotate, tint) nunca podem"
 }

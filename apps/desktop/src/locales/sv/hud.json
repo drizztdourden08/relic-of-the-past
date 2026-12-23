@@ -22,9 +22,14 @@
   "variable.life-max.note": "Kapacitet, också i åttondelar. 8-160 (20 behållare = 160).",
   "variable.magic-current.note": "Rå magikraft. 0-128, en full stapel.",
   "variable.magic-max.note": "Konstant 128 i dag; finns så att en layout aldrig hårdkodar det.",
+  "variable.notice-has-detail.note": "1 när aviseringen har en andra rad.",
+  "variable.notice-has-picture.note": "1 när aviseringen har en bild.",
+  "variable.notice-kind.note": "1 föremål, 2 kontroll, 3 anslutning, 4 plats. Sätts för varje avisering; 0 på skärmen.",
+  "variable.notice-tone.note": "0 neutral, 1 bra, 2 varning, 3 dålig. Sätts för varje avisering.",
   "variable.rupee-current.note": "0 till rupee_max.",
   "variable.rupee-max.note": "Plånbokens nivå: 99, 999 eller 9999.",
   "variable.silver-arrows.note": "0 eller 1.",
   "variable.slot-count.note": "Hur många platser det aktiva schemat har.",
+  "variable.streamer.note": "1 medan streamerläget är på.",
   "warning.reflow": "{id}: att animera ''{property}'' kan flytta syskon i flödescontainern ''{parent}'' - de andra sex egenskaperna (scale, opacity, x, y, rotate, tint) kan aldrig det"
 }

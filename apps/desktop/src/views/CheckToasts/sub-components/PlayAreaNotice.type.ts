@@ -11,6 +11,7 @@ interface PlayAreaNoticeProps {
   item: PlayAreaNoticeItem;
   duration: number;
   onDismiss: (id: string) => void;
+  bare?: boolean;
 }
 
 export type { PlayAreaNoticeItem, PlayAreaNoticeProps };

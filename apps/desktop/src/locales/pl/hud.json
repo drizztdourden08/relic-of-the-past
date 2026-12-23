@@ -22,9 +22,14 @@
   "variable.life-max.note": "Pojemność, także w ósemkach. 8-160 (20 pojemników = 160).",
   "variable.magic-current.note": "Surowa moc magii. 0-128, pełny pasek.",
   "variable.magic-max.note": "Dziś stałe 128; jest po to, aby układ nigdy nie wpisywał go na sztywno.",
+  "variable.notice-has-detail.note": "1, gdy powiadomienie ma drugi wiersz.",
+  "variable.notice-has-picture.note": "1, gdy powiadomienie ma obrazek.",
+  "variable.notice-kind.note": "1 przedmiot, 2 sprawdzenie, 3 połączenie, 4 miejsce. Ustawiane dla każdego powiadomienia; 0 na ekranie.",
+  "variable.notice-tone.note": "0 zwykły, 1 dobry, 2 ostrzeżenie, 3 zły. Ustawiane dla każdego powiadomienia.",
   "variable.rupee-current.note": "Od 0 do rupee_max.",
   "variable.rupee-max.note": "Poziom portfela: 99, 999 lub 9999.",
   "variable.silver-arrows.note": "0 lub 1.",
   "variable.slot-count.note": "Ile slotów ma aktywny schemat.",
+  "variable.streamer.note": "1, gdy tryb streamera jest włączony.",
   "warning.reflow": "{id}: animowanie ''{property}'' może przesunąć sąsiednie elementy w kontenerze przepływu ''{parent}'' - pozostałe sześć właściwości (scale, opacity, x, y, rotate, tint) nigdy tego nie robi"
 }

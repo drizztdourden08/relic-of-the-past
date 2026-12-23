@@ -22,9 +22,14 @@
   "variable.life-max.note": "Capacity, also in eighths. 8-160 (20 containers = 160).",
   "variable.magic-current.note": "Raw magic power. 0-128, a full bar.",
   "variable.magic-max.note": "Constant 128 today; present so a layout never hard-codes it.",
+  "variable.notice-has-detail.note": "1 when the notice has a second line.",
+  "variable.notice-has-picture.note": "1 when the notice has a picture.",
+  "variable.notice-kind.note": "1 item, 2 check, 3 connection, 4 place. Set for each notice; 0 on the screen.",
+  "variable.notice-tone.note": "0 plain, 1 good, 2 warning, 3 bad. Set for each notice.",
   "variable.rupee-current.note": "0 to rupee_max.",
   "variable.rupee-max.note": "Wallet tier: 99, 999 or 9999.",
   "variable.silver-arrows.note": "0 or 1.",
   "variable.slot-count.note": "How many slots the active scheme has.",
+  "variable.streamer.note": "1 while streamer mode is on.",
   "warning.reflow": "{id}: animating ''{property}'' can reflow siblings in flow container ''{parent}'' - the other six properties (scale, opacity, x, y, rotate, tint) never can"
 }

@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
 import { validateNode } from './validate-node';
+import { validateNotices } from './validate-notices';
 import { collectReflowWarnings } from './validate-motion-warnings';
 import { worstCaseNodeCount } from './validate-expand-budget';
 import { MAX_EXPANDED_NODES } from '../data/expand-limits.constants';
@@ -57,11 +58,13 @@ const validateLayout = (value: unknown): ValidationResult => {
   const errors: Issues = [];
   if (!isRecord(value)) return { doc: null, errors: ['expected a layout document object'], warnings: [] };
   const { id, name, reveal } = checkHeader(value, errors);
-  const screen = value.screen === undefined ? null : validateScreen(value.screen, errors, new Set<string>());
+  const seen = new Set<string>();
+  const screen = value.screen === undefined ? null : validateScreen(value.screen, errors, seen);
+  const notices = value.notices === undefined ? null : validateNotices(value.notices, errors, seen);
   if (value.screen === undefined) errors.push('layout.screen: a layout with no screen draws nothing');
   if (!screen || errors.length) return { doc: null, errors, warnings: [] };
 
-  const worstCase = worstCaseNodeCount(screen);
+  const worstCase = worstCaseNodeCount(screen) + (notices ? worstCaseNodeCount(notices.node) : 0);
   if (worstCase > MAX_EXPANDED_NODES) {
     errors.push(
       `layout.screen: worst-case expansion is ${worstCase} nodes, over the ${MAX_EXPANDED_NODES} limit - `
@@ -71,7 +74,10 @@ const validateLayout = (value: unknown): ValidationResult => {
   }
 
   return {
-    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen },
+    doc: {
+      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen,
+      ...(notices ? { notices } : {}),
+    },
     errors,
     warnings: collectReflowWarnings(screen),
   };

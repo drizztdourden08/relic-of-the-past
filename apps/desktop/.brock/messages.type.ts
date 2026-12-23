@@ -4165,10 +4165,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.life-max.note': Record<never, never>;
     'hud:variable.magic-current.note': Record<never, never>;
     'hud:variable.magic-max.note': Record<never, never>;
+    'hud:variable.notice-has-detail.note': Record<never, never>;
+    'hud:variable.notice-has-picture.note': Record<never, never>;
+    'hud:variable.notice-kind.note': Record<never, never>;
+    'hud:variable.notice-tone.note': Record<never, never>;
     'hud:variable.rupee-current.note': Record<never, never>;
     'hud:variable.rupee-max.note': Record<never, never>;
     'hud:variable.silver-arrows.note': Record<never, never>;
     'hud:variable.slot-count.note': Record<never, never>;
+    'hud:variable.streamer.note': Record<never, never>;
     'hud:warning.reflow': { id: string | number; property: string | number; parent: string | number };
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;

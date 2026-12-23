@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind types */
+import type { HudNotices } from '@rotp/hud';
+
 interface HudData {
   healthCurrent: number;
   healthCapacity: number;
@@ -62,4 +64,18 @@ interface UsePauseMenuResult {
   spriteUrl: (filename: string) => string;
 }
 
-export type { HudConfig, HudData, PauseMenuConfig, PauseMenuData, UseHudResult, UsePauseMenuResult };
+interface HudDrawChoice {
+  mode: 'original' | 'enhanced';
+  style: 'vanilla' | 'modern';
+  enhancedParts: readonly ('main' | 'pause')[];
+}
+
+interface LayoutNoticeSkin {
+  design: HudNotices;
+  scale: number;
+  spritesBase: string;
+}
+
+export type {
+  HudConfig, HudData, HudDrawChoice, LayoutNoticeSkin, PauseMenuConfig, PauseMenuData, UseHudResult, UsePauseMenuResult,
+};

@@ -1,6 +1,10 @@
 /* @layer shared-types @kind barrel */
 export type { HudClusterReveal, HudLayout } from './hud-layout';
 export type {
+  HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
+  HudNoticeValues, HudNotices, HudShipProblem,
+} from './hud-notices';
+export type {
   Edges,
   Extent,
   HudAlignSelf,
