@@ -2,11 +2,9 @@
 import { HudBox } from '../../../primitives/HudBox';
 import { HudImage } from '../../../primitives/HudImage';
 import { GLYPH_SIZE, PauseText } from '../../../composites/PauseText';
-import { GRID_COLS, GRID_COLUMNS } from '../PauseAbilitiesPanel.constants';
+import { CELL_FIT } from '../PauseAbilitiesPanel.constants';
 import type { AbilityCellProps } from '../PauseAbilitiesPanel.type';
 import './AbilityCell.css';
-
-const CELL_FIT = Math.floor((GRID_COLS / GRID_COLUMNS) * GLYPH_SIZE);
 
 const AbilityCell = ({ label, word, levelled, owned, liftLevel, tile, spritesBase }: AbilityCellProps) => (
   <HudBox className="pause-ability-cell">

@@ -2,20 +2,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { GEAR_HINTS, REFUSE_MS } from '../EnhancedPauseView.constants';
-import type { PauseScreenWords } from '../../PauseMenuView';
 import type { PauseScreen, PauseSection, SlotIndex } from '@rotp/game-data';
-import type { PauseAssign } from '../EnhancedPauseView.type';
+import type { HintWords, PauseAssign } from '../EnhancedPauseView.type';
 import { wrapHint } from './wrap-hint';
 
-type Hints = PauseScreenWords['hints'];
-
-const standingHint = (screen: PauseScreen, section: PauseSection, hints: Hints): string => {
+const standingHint = (screen: PauseScreen, section: PauseSection, hints: HintWords): string => {
   if (screen === 'items') return hints.assign;
   if (screen === 'gear') return hints[GEAR_HINTS[section] ?? 'gear'];
   return '';
 };
 
-const usePauseAssign = (screen: PauseScreen, section: PauseSection, hints: Hints): PauseAssign => {
+const usePauseAssign = (screen: PauseScreen, section: PauseSection, hints: HintWords): PauseAssign => {
   const refusals = usePauseMenuStore((s) => s.refusals);
   const [flashing, setFlashing] = useState(false);
 

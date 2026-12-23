@@ -5,6 +5,7 @@ import { PauseHeading } from '../../composites/PauseHeading';
 import { GLYPH_SIZE } from '../../composites/PauseText';
 import { PausePendantIcon } from '../../composites/PausePendantIcon';
 import { PauseCrystalIcon } from '../../composites/PauseCrystalIcon';
+import { CRYSTAL_POSITIONS } from './PauseProgressPanel.constants';
 import type { PauseProgressPanelProps } from './PauseProgressPanel.type';
 
 const PauseProgressPanel = (props: PauseProgressPanelProps) => {
@@ -14,12 +15,6 @@ const PauseProgressPanel = (props: PauseProgressPanelProps) => {
   const innerRows = 7;
 
   if (showCrystals) {
-    const crystalPositions = [
-      { x: 2, y: 2 }, { x: 4, y: 2 },
-      { x: 1, y: 4 }, { x: 3, y: 4 }, { x: 5, y: 4 },
-      { x: 2, y: 6 }, { x: 4, y: 6 },
-    ];
-
     return (
       <PauseBorderBox color="yellow" cols={innerCols} rows={innerRows} scale={scale} spritesBase={spritesBase} className={className}>
         <PauseHeading
@@ -27,7 +22,7 @@ const PauseProgressPanel = (props: PauseProgressPanelProps) => {
           scale={scale} spritesBase={spritesBase}
         />
 
-        {crystalPositions.map((pos, idx) => (
+        {CRYSTAL_POSITIONS.map((pos, idx) => (
           <HudBox key={idx} style={{
             position: 'absolute',
             left: pos.x * tile,

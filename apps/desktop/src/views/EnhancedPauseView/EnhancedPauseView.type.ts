@@ -35,6 +35,10 @@ interface ItemModel {
   nameLines: readonly string[];
 }
 
+type LegendWords = PauseScreenWords['legend'];
+
+type HintWords = PauseScreenWords['hints'];
+
 interface LegendRow {
   id: string;
   verb: string;
@@ -102,6 +106,7 @@ interface PauseButtonClusterProps {
 }
 
 export type {
-  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HeroWearing, ItemModel, LegendRow, PauseAssign,
+  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HeroWearing, HintWords, ItemModel, LegendRow,
+  LegendWords, PauseAssign,
   PauseButtonClusterProps, PauseCursor, PauseNavigation, PauseScreenLayerProps, PauseVitals, ScreenPoint,
 };

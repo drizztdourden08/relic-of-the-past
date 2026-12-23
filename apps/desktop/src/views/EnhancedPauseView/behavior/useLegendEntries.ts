@@ -10,10 +10,7 @@ import type { NavLegendEntry } from '../../../compounds/PauseNavLegend';
 import type { PauseCursorActions } from '@app/stores/pause-menu-store';
 import type { SdlPosition, GlyphPack, GlyphSource } from '@rotp/input-mapping';
 import type { ModernBindings, DeviceFamily, InputBinding } from '@rotp/game-data';
-import type { PauseScreenWords } from '../../PauseMenuView';
-import type { LegendRow } from '../EnhancedPauseView.type';
-
-type LegendWords = PauseScreenWords['legend'];
+import type { LegendRow, LegendWords } from '../EnhancedPauseView.type';
 
 const rowsFor = (actions: PauseCursorActions, words: LegendWords): LegendRow[] => [
   { id: 'screen', verb: words.screen, verbs: ['prevScreen', 'nextScreen'] },
