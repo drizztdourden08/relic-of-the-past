@@ -36,6 +36,13 @@ interface HudTint {
   amount?: Value;
 }
 
+type HudFrameArt = 'green' | 'blue' | 'yellow' | 'grey' | 'red';
+
+interface HudFrame {
+  art: HudFrameArt;
+  size?: Value;
+}
+
 interface HudBoxStyle {
   background?: Paint;
   border?: HudBorder;
@@ -44,8 +51,10 @@ interface HudBoxStyle {
   outline?: HudOutline;
   tint?: HudTint;
   clip?: boolean;
+  frame?: HudFrame;
 }
 
 export type {
-  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint, HudTintMode,
+  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow, HudTint,
+  HudTintMode,
 };
