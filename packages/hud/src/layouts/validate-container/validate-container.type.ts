@@ -1,12 +1,6 @@
 /* @layer shared-hud @kind types */
 import type { HudNode } from '../../types/hud-node';
-import type { Issues } from '../validate-box';
-
-interface NodeContext {
-  issues: Issues;
-  seen: Set<string>;
-  insideRepeat: boolean;
-}
+import type { NodeContext } from '../node-context.type';
 
 type NodeValidator = (value: unknown, path: string, ctx: NodeContext) => HudNode | null;
 

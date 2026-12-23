@@ -7,10 +7,10 @@ import type { Issues } from '../validate-box';
 import type { HudSwitchCase, HudSwitchSpec } from '../../types/hud-node';
 
 const caseAt = (value: unknown, path: string, ctx: NodeContext, validateNode: NodeValidator): HudSwitchCase | null => {
-  const { issues, insideRepeat } = ctx;
+  const { issues, context } = ctx;
   if (!isRecord(value)) { issues.push(`${path}: expected { when, node }`); return null; }
   checkKeys(value, ['when', 'node'], path, issues);
-  const when = exprAt(value.when, `${path}.when`, issues, insideRepeat);
+  const when = exprAt(value.when, `${path}.when`, issues, context);
   const node = isRecord(value.node) ? validateNode(value.node, `${path}.node`, ctx) : null;
   if (!isRecord(value.node)) issues.push(`${path}.node: a case needs a node`);
   if (when === undefined || !node) return null;

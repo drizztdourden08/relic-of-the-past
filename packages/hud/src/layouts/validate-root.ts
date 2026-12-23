@@ -4,8 +4,8 @@ import type { HudContainer } from '../types/hud-node';
 import type { RootRules } from './validate-layout.type';
 
 const validateRoot = (value: unknown, rules: RootRules): HudContainer | null => {
-  const { path, locked, box, issues, seen } = rules;
-  const node = validateNode(value, path, { issues, seen, insideRepeat: false });
+  const { path, locked, box, issues, seen, context = {}, menu } = rules;
+  const node = validateNode(value, path, { issues, seen, context, ...(menu ? { menu } : {}) });
   if (!node) return null;
   if (node.kind !== 'container') {
     issues.push(`${path}: the ${box} is a container - it is the box everything in it sits inside`);

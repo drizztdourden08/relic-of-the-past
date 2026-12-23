@@ -2,6 +2,7 @@
 import { validateValue } from '../validate-value';
 import { isRecord } from './is-record';
 import type { Extent } from '../../types/hud-node';
+import type { ValueContext } from '../validate-value.type';
 import type { ValueSite, Issues } from './validate-box.type';
 
 const isBareExpression = (value: Record<string, unknown>): boolean => 'from' in value || 'expr' in value;
@@ -23,11 +24,11 @@ const bareExtent = (value: Record<string, unknown>, site: ValueSite): Extent | u
   return v === undefined || typeof v === 'number' ? undefined : v;
 };
 
-const extentAt = (value: unknown, path: string, issues: Issues, insideRepeat = false): Extent | undefined => {
+const extentAt = (value: unknown, path: string, issues: Issues, context: ValueContext = {}): Extent | undefined => {
   if (value === undefined) return undefined;
   if (value === 'auto' || value === 'fill') return value;
   if (isRecord(value)) {
-    const site: ValueSite = { path, issues, context: { insideRepeat } };
+    const site: ValueSite = { path, issues, context };
     const unit = unitOf(value);
     if (unit) return unitExtent(value[unit], unit, site);
     if (isBareExpression(value)) return bareExtent(value, site);
