@@ -6,9 +6,10 @@ import { usePackFilter } from './behavior/usePackFilter';
 import { usePackForms } from './behavior/usePackForms';
 import type { PackNamesPaneProps } from './NamesPackPage.type';
 import { LanguageMenu } from './sub-components/LanguageMenu';
+import { PackIssues } from './sub-components/PackIssues';
 import { PackTable } from './sub-components/PackTable';
 
-const PackNamesPane = ({ pack, sets, readOnly, onChange }: PackNamesPaneProps) => {
+const PackNamesPane = ({ pack, sets, cells, readOnly, onChange }: PackNamesPaneProps) => {
   const t = useT();
   const { rows, query, setQuery, category, setCategory, options, reset } = usePackFilter(pack);
   const { form, open, words, handlers } = usePackForms(pack, onChange, reset);
@@ -30,7 +31,8 @@ const PackNamesPane = ({ pack, sets, readOnly, onChange }: PackNamesPaneProps) =
       {form === 'none' ? null : <NewNameForm key={form} words={words} {...handlers} />}
       {form === 'name' ? <Text variant="caption" tone="faint">{t('language-names:page.new-hint')}</Text> : null}
       {readOnly ? null : <Text variant="caption" tone="faint">{t('language-names:page.hint')}</Text>}
-      <PackTable pack={pack} rows={rows} sets={sets} readOnly={readOnly} onChange={onChange} />
+      <PackTable pack={pack} rows={rows} sets={sets} cells={cells} readOnly={readOnly} onChange={onChange} />
+      {cells.issues.length === 0 ? null : <PackIssues issues={cells.issues} />}
     </Box>
   );
 };

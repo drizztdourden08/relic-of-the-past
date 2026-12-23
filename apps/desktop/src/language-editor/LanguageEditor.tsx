@@ -57,7 +57,7 @@ const LanguageEditor = (props: LanguageEditorProps) => {
     <StudioPane
       label={t('language-editor:studio.label')}
       actions={actions}
-      status={<StudioStatus check={names.check} nameIssues={names.nameIssues} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} unsavedLines={unsavedLines} unkept={unkept} />}
+      status={<StudioStatus check={names.check} nameIssues={names.nameIssues} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty || names.waiting} unsavedLines={unsavedLines} unkept={unkept} />}
       banner={<><StaleGameNotice />{origin}</>}
       className="language-studio"
     >

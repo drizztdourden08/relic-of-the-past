@@ -8,8 +8,8 @@ import { PackNotice } from './sub-components/PackNotice';
 import { PackUsers } from './sub-components/PackUsers';
 import './PackHeader.css';
 
-const PackHeader = ({ draft, pack, readOnly, builtin, onCopy }: PackHeaderProps) => {
-  const reason = usePackReason(pack);
+const PackHeader = ({ draft, pack, issues, readOnly, builtin, onCopy }: PackHeaderProps) => {
+  const reason = usePackReason(pack, issues);
 
   return (
     <Box className="pack-header">

@@ -1,6 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useState } from 'react';
 import { useInstalledKind } from '@app/hooks/useInstalledKind';
+import { packJournal } from '../NamesPackPage/behavior/pack-journal';
+import { NOTHING_KEPT } from '../NamesPackPage/NamesPackPage.constants';
 import type { NamesPackActionsParams } from './names-pack-actions.type';
 import { useNamesPackDelete } from './useNamesPackDelete';
 import { useNamesPackImport } from './useNamesPackImport';
@@ -14,6 +16,7 @@ const useNamesPackActions = (params: NamesPackActionsParams) => {
     packs, selected: selectedPack, setSelected: selectPack, refresh: refreshPacks, packFor, confirmUninstall, onDeleteConfirm,
   });
   const handlePackSaved = useCallback((id: string) => {
+    packJournal.write(id, NOTHING_KEPT);
     void refreshPacks().then(() => {
       selectPack(id);
       setRevision((current) => current + 1);

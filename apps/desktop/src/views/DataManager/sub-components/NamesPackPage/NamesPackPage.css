@@ -25,6 +25,18 @@
   gap: var(--space-sm);
 }
 
+.pack-names__issues {
+  flex: none;
+}
+
+.pack-names__issue-list {
+  display: flex;
+  max-block-size: var(--size-96);
+  flex-direction: column;
+  gap: var(--space-2xs);
+  overflow: auto;
+}
+
 .pack-names__search {
   inline-size: var(--size-320);
 }

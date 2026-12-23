@@ -26,7 +26,9 @@ const useNamesView = (params: NamesViewParams) => {
   const conversion = useConversion({ set, names, snapshot });
   const report = useIssueRows(issues, check.fits, names);
 
-  return { uses, found, reader, nameIssues, check, snapshot, pack, list, name, preview, conversion, report };
+  const waiting = Object.values(drafts.drafts).some(({ key }) => names.index.has(key));
+
+  return { uses, found, reader, waiting, nameIssues, check, snapshot, pack, list, name, preview, conversion, report };
 };
 
 export { useNamesView };

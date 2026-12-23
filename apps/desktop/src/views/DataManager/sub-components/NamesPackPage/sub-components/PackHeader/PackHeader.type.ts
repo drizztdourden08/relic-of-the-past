@@ -1,10 +1,12 @@
 /* @layer renderer-components @kind types */
 import type { NamePack } from '@rotp/languages';
 import type { MetaField, PackDraft, PackEdit } from '../../NamesPackPage.type';
+import type { CellIssue } from '../../pack-cells.type';
 
 type PackHeaderProps = {
   draft: PackDraft;
   pack: NamePack;
+  issues: CellIssue[];
   readOnly: boolean;
   builtin: boolean;
   onCopy: (pack: NamePack) => void;

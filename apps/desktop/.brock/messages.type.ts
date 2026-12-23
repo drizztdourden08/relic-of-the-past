@@ -4571,7 +4571,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-editor:structure.off.note': Record<never, never>;
     'language-editor:studio.editor-label': Record<never, never>;
     'language-editor:studio.label': Record<never, never>;
-    'language-editor:studio.no-set': Record<never, never>;
     'language-editor:studio.properties': Record<never, never>;
     'language-editor:studio.unreadable': Record<never, never>;
     'language-editor:tabs.dialogue': Record<never, never>;

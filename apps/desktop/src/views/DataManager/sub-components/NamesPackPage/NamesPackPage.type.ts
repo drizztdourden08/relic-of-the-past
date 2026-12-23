@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { LanguageSetSummary, NameCategory, NamePack, NamePackSummary, PackLanguage } from '@rotp/languages';
+import type { CellIssue, PackCell, PackCellDrafts, PackCells } from './pack-cells.type';
 
 type MetaField = 'title' | 'author' | 'version' | 'description';
 
@@ -17,12 +18,16 @@ type PackRow = {
 
 type PackDraft = {
   pack: NamePack | null;
+  drafts: PackCellDrafts;
   loading: boolean;
   dirty: boolean;
-  blocked: boolean;
+  waiting: boolean;
+  unkept: boolean;
   saving: boolean;
   error: string | null;
   change: (edit: PackEdit) => void;
+  keep: (cell: PackCell) => void;
+  drop: (cellId: string) => void;
   undo: () => void;
   save: () => Promise<boolean>;
 };
@@ -36,6 +41,7 @@ type PackDraftParams = {
 type FlushState = {
   saved: NamePack | null;
   pack: NamePack | null;
+  drafts: PackCellDrafts;
   onSaved: () => Promise<void>;
 };
 
@@ -54,14 +60,19 @@ type NamesPackPageProps = {
   onSetCreated: () => Promise<void>;
 };
 
+type PackSheetProps = Omit<NamesPackPageProps, 'revision' | 'onSaved'> & { draft: PackDraft; pack: NamePack };
+
+type PackIssuesProps = { issues: CellIssue[] };
+
 type PackNamesPaneProps = {
   pack: NamePack;
   sets: LanguageSetSummary[];
+  cells: PackCells;
   readOnly: boolean;
   onChange: (edit: PackEdit) => void;
 };
 
 export type {
   DefaultOf, FlushState, MetaField, MetaIssue, NamesPackPageProps, PackDraft, PackDraftParams, PackEdit, PackForm,
-  PackNamesPaneProps, PackRow,
+  PackIssuesProps, PackNamesPaneProps, PackRow, PackSheetProps,
 };

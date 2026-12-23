@@ -11,7 +11,8 @@ const useNameIssues = ({ drafts, names, reader }: NameIssuesParams): NameIssue[]
     if (problem && !issues.has(key)) issues.set(key, { ...problem, key, label });
   };
   for (const draft of Object.values(drafts)) {
-    add(draft.key, draftProblemOf(draft, names.index.get(draft.key) ?? null, reader));
+    const entry = names.index.get(draft.key);
+    if (entry) add(draft.key, draftProblemOf(draft, entry, reader));
   }
   for (const [key, entry] of names.index) add(key, storedProblemOf(entry, reader));
   return [...issues.values()];

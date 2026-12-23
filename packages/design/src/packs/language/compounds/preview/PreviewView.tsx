@@ -36,7 +36,7 @@ const PreviewView = (props: PreviewViewProps) => {
   const handleAdvance = useCallback(() => setAt((current) => current + 1), []);
   const handleRestart = useCallback(() => setAt(0), []);
 
-  const { selected, advanceTick, stageRef, handleActivate, handleKeyDown } = usePreviewControls({
+  const { selected, advanceTick, handleActivate, handleKeyDown } = usePreviewControls({
     atEnd, optionCount, onAdvance: handleAdvance, onRestart: handleRestart,
   });
 
@@ -50,7 +50,6 @@ const PreviewView = (props: PreviewViewProps) => {
     <Box className="preview-view">
       <Box className="preview-view__stage">
         <Box
-          ref={stageRef}
           role="button"
           tabIndex={0}
           aria-label={words.stage({ position: shown.index + 1, total: screens.length, atEnd, hasChoice })}

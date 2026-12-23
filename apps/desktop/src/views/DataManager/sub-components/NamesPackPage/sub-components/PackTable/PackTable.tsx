@@ -13,7 +13,7 @@ import './PackTable.css';
 
 const getRowId = (row: PackRow): string => row.key;
 
-const PackTable = ({ pack, rows, sets, readOnly, onChange }: PackTableProps) => {
+const PackTable = ({ pack, rows, sets, cells, readOnly, onChange }: PackTableProps) => {
   const { languages, declares } = pack;
   const t = useT();
   const hasTools = !readOnly && declares.length > 0;
@@ -21,8 +21,9 @@ const PackTable = ({ pack, rows, sets, readOnly, onChange }: PackTableProps) => 
   const columns = useMemo(() => packColumns(languages, hasTools), [languages, hasTools]);
   const defaultOf = usePackDefaults(languages, sets);
   const renderCell = useCallback((row: PackRow, path: string) => (
-    <PackCell row={row} path={path} languages={languages} defaultOf={defaultOf} readOnly={readOnly} onChange={onChange} />
-  ), [languages, defaultOf, readOnly, onChange]);
+    <PackCell row={row} path={path} languages={languages} defaultOf={defaultOf} cells={cells} readOnly={readOnly} onChange={onChange} />
+  ), [languages, defaultOf, cells, readOnly, onChange]);
+  const rowTone = useCallback((row: PackRow) => (cells.marked.has(row.key) ? 'danger' : undefined), [cells]);
 
   return (
     <Box className="pack-table">
@@ -34,6 +35,7 @@ const PackTable = ({ pack, rows, sets, readOnly, onChange }: PackTableProps) => 
         fallbackColumns={columns}
         rowHeight="size-56"
         renderCell={renderCell}
+        rowTone={rowTone}
         footer={false}
         emptyMessage={t('language-editor:names.empty')}
       />

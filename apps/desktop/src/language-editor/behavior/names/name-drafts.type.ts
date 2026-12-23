@@ -6,6 +6,8 @@ type NameDraft = { key: string; form: string; text: string };
 
 type Drafts = Readonly<Record<string, NameDraft>>;
 
+type HeldDrafts = { setId: string | null; drafts: Drafts };
+
 type NameDrafts = {
   drafts: Drafts;
   textOf: (key: string | null, form: string) => string | null;
@@ -24,4 +26,4 @@ type NameIssuesParams = {
   reader: GlyphReader | null;
 };
 
-export type { Drafts, NameDraft, NameDrafts, NameIssue, NameIssuesParams, NameProblem };
+export type { Drafts, HeldDrafts, NameDraft, NameDrafts, NameIssue, NameIssuesParams, NameProblem };
