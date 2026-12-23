@@ -13,6 +13,7 @@ import { meta as dataStudiosCharactersPageMeta } from '../src/screens/data/studi
 import { meta as dataStudiosLanguagesPageMeta } from '../src/screens/data/studios/languages.page';
 import { meta as dataStudiosMsuPageMeta } from '../src/screens/data/studios/msu.page';
 import GameAppContributingSettings, { meta as gameAppContributingSettingsMeta } from '../src/screens/game/app/contributing.settings';
+import GameAppStartupSettings, { meta as gameAppStartupSettingsMeta } from '../src/screens/game/app/startup.settings';
 import GameExtrasBugfixesSettings, { meta as gameExtrasBugfixesSettingsMeta } from '../src/screens/game/extras/bugfixes.settings';
 import { meta as gameExtrasGbaCustomMeta } from '../src/screens/game/extras/gba.custom';
 import GameExtrasHapticsSettings, { meta as gameExtrasHapticsSettingsMeta } from '../src/screens/game/extras/haptics.settings';
@@ -22,6 +23,7 @@ import GameGameplayAudioSettings, { meta as gameGameplayAudioSettingsMeta } from
 import { meta as gameGameplayControlsCustomMeta } from '../src/screens/game/gameplay/controls.custom';
 import GameGameplayGameplaySettings, { meta as gameGameplayGameplaySettingsMeta } from '../src/screens/game/gameplay/gameplay.settings';
 import GameGameplayHudSettings, { meta as gameGameplayHudSettingsMeta } from '../src/screens/game/gameplay/hud.settings';
+import GameGameplayNotificationsSettings, { meta as gameGameplayNotificationsSettingsMeta } from '../src/screens/game/gameplay/notifications.settings';
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
@@ -48,6 +50,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'page', bucket: 'data', group: 'studios', id: 'languages', component: lazyComponent(() => import('../src/screens/data/studios/languages.page')), meta: dataStudiosLanguagesPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'msu', component: lazyComponent(() => import('../src/screens/data/studios/msu.page')), meta: dataStudiosMsuPageMeta },
   { kind: 'settings', bucket: 'game', group: 'app', id: 'contributing', sections: GameAppContributingSettings, meta: gameAppContributingSettingsMeta },
+  { kind: 'settings', bucket: 'game', group: 'app', id: 'startup', sections: GameAppStartupSettings, meta: gameAppStartupSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'extras', id: 'bugfixes', sections: GameExtrasBugfixesSettings, meta: gameExtrasBugfixesSettingsMeta },
   { kind: 'custom', bucket: 'game', group: 'extras', id: 'gba', component: lazyComponent(() => import('../src/screens/game/extras/gba.custom')), meta: gameExtrasGbaCustomMeta },
   { kind: 'settings', bucket: 'game', group: 'extras', id: 'haptics', sections: GameExtrasHapticsSettings, meta: gameExtrasHapticsSettingsMeta },
@@ -58,6 +61,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'custom', bucket: 'game', group: 'gameplay', id: 'controls', component: lazyComponent(() => import('../src/screens/game/gameplay/controls.custom')), meta: gameGameplayControlsCustomMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'gameplay', sections: GameGameplayGameplaySettings, meta: gameGameplayGameplaySettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'hud', sections: GameGameplayHudSettings, meta: gameGameplayHudSettingsMeta },
+  { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'notifications', sections: GameGameplayNotificationsSettings, meta: gameGameplayNotificationsSettingsMeta },
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },

@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Estendi",
   "option.viewport-modes.fill.hint": "Estende l'immagine per riempire tutta la finestra.",
   "section.window.title": "Finestra",
-  "start-fullscreen.label": "Avvia a schermo intero",
-  "start-fullscreen.description": "Passa automaticamente a schermo intero all'avvio del gioco",
   "viewport-constraint.label": "Area di visualizzazione",
   "viewport-constraint.description": "Controlla il rapporto tra l'area di gioco e la finestra",
   "pixel-perfect.label": "Pixel perfetti",

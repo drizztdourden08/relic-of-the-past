@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Uitrekken",
   "option.viewport-modes.fill.hint": "Rekt het beeld uit over het hele venster.",
   "section.window.title": "Venster",
-  "start-fullscreen.label": "Op volledig scherm starten",
-  "start-fullscreen.description": "Ga automatisch naar volledig scherm als het spel start",
   "viewport-constraint.label": "Kijkvenster",
   "viewport-constraint.description": "Bepaalt hoe het spelvlak zich tot het venster verhoudt",
   "pixel-perfect.label": "Pixelperfect",

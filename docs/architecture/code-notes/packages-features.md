@@ -23,6 +23,8 @@ Hiding the native HUD is not a registry feature. It runs through `g_hud_hide_mas
 
 `allowDiving` is not a Vanilla Safe casualty on purpose. It rides with the extra dungeon, which is added content and not a parity question, and the room it exists for cannot be crossed without it.
 
+`gameplay-rules.constants.ts` holds the gameplay rules that ride gate word 4 (`kFeatures4_*` from bit 14 up). They are split from `gameplay.constants.ts` only for the file length cap. Each one changes the game for every player, so each is a Vanilla Safe casualty.
+
 The two bug fix bundle masters (`miscBugFixes`, `gameChangingBugFixes`) have no active C read site. Their behaviour moved to the features1 and features2 split gates.
 
 `developerToolsEnabled` only observes, but its hook is compiled into the vendored `misc.c`. Touching vendored code is the line Vanilla Safe draws, so it counts as parity affecting.
@@ -175,6 +177,8 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `miscBugFixes` and `gameChangingBugFixes` are bundle masters that enable all split fixes of the MiscBugFixes and GameChangingBugFixes origin unless overridden.
 - `bugFixToggles` holds per-fix overrides for the 42 split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
+- `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
+- `walkSpeed` multiplies the player's own walking: 1 (the default, the game as shipped), 1.5 or 2. The dash, swimming, ice, stairs, scripted walks and the rest of the world keep their pace. It is a number and not a toggle, so the feature registry entry of the same name is requested only above 1; sharing the name is what lets Vanilla Safe lock the row.
 - `extraDungeon` says whether the optional extra dungeon carried by the second cartridge is offered. It is separate from whether its data is present: owning the cartridge and leaving this off must give an untouched overworld. Off by default, so a profile that never sets it behaves like the base game.
 
 ## packages/features/src/settings/general-settings.type.ts
@@ -186,7 +190,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 ## packages/features/src/settings/graphics-settings.type.ts
 
 - `linkSprite` is the id or filename of a custom Link sprite in the global sprite library (under %AppData%), or null for the original. At game start the bridge writes the `.zspr` to MEMFS and sets the LinkGraphics key.
-- `windowMode`, `startFullscreen`, `viewportConstraint` and `pixelPerfect` are managed by Electron.
+- `windowMode`, `viewportConstraint` and `pixelPerfect` are managed by Electron.
 - `displayMonitor`, `syncedRateInFullscreen` and `syncedRateTargetHz` are the Brock display module's keys, read and written by its Display tab: the screen to use, whether to switch to a whole multiple of 60 while in fullscreen, and the target rate (0 for the highest the display offers).
 - `pixelPerfect` snaps the canvas to a whole number of source pixels, measured in device pixels so display scaling cannot reintroduce uneven pixel sizes. It trades a little image size for a scroll that never shimmers. Renderer only (not serialized to the INI). Only meaningful when `viewportConstraint` is `none`, because the other modes bypass the fit math. It forces `linearFiltering` off while enabled.
 - `renderIntoNotch` (mobile): true (default) renders under the camera cutout, full bleed; false keeps UI and canvas inside the usable screen. Renderer only (not serialized to the INI).

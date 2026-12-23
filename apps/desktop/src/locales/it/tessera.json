@@ -533,6 +533,7 @@
   "windows.moveWindow": "Sposta la finestra",
   "windows.moveHint": "Trascinala o usa i tasti freccia",
   "windows.view": "Visualizza",
+  "windows.peekHint": "Passa qui con il puntatore o premi Alt per mostrare il menu",
   "views.group": "Raggruppa",
   "views.groupBy": "Raggruppa per",
   "views.groupedBy": "Raggruppamento: {label}",

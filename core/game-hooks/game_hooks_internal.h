@@ -193,6 +193,8 @@ void DialogPresence_MarkRendered(void);
 void DialogPresence_FrameEnd(void);
 void DialogPresence_MessageStarted(void);
 bool DialogPresence_Active(void);
+// Frame end for kFeatures4_WallmastersStayDefeated (wallmaster_gate.c).
+void WallmasterGate_FrameEnd(void);
 // Reconciled result of the host's wanted dialog hide against kFeatures3_HudOverride.
 bool HudOverride_DialogHidden(void);
 // The message box's owner for the message now open (dialog_suppress.c): reset as each one starts,

@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Stretch",
   "option.viewport-modes.fill.hint": "Stretches the picture to fill the whole window.",
   "section.window.title": "Window",
-  "start-fullscreen.label": "Start in Fullscreen",
-  "start-fullscreen.description": "Automatically enter fullscreen when the game starts",
   "viewport-constraint.label": "Viewport",
   "viewport-constraint.description": "Controls how the game canvas relates to the window",
   "pixel-perfect.label": "Pixel Perfect",

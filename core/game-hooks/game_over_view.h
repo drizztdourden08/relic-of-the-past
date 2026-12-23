@@ -83,6 +83,13 @@ bool GameHook_HdmaWaitsForPicture(void);
 // |frameDone| (the last line) takes the carry back out. Gated: off, the offsets are never touched.
 void GameHook_WorldFetchFollowsScroll(bool frameDone);
 
+// ─── World rows past the camera range (world_range_rows.c) ───
+
+// Called by BuildOverworldWorldTilemap once the area is in |world|, a |w| x |h| tile grid. Where the camera
+// range ends on a screen boundary of the packed map, the rows past it repeat the last row of the range, so
+// the bottom line of the picture continues the terrain. Gated: off, nothing changes.
+void GameHook_WorldRowsPastCameraRange(uint16 *world, int w, int h);
+
 // ─── The entrance that fades in on BG1 (entrance_fade_view.c) ───
 
 // Called at the end of ConfigurePpuSideSpace, once the frame's world tilemap is built and the camera

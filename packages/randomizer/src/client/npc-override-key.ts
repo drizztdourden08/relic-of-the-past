@@ -8,6 +8,14 @@ import type { CheckId, CheckRecord } from '@rotp/game-data';
 import { ROOMLESS_GRANT_CHECKS, SPRITE_KEY_CERTIFIED } from './npc-override-key.constants';
 import type { AmbiguousRoomlessCache, NpcOverrideKey } from './npc-override-key.type';
 
+const screenRoomOf = (check: CheckRecord): number | null => {
+  if (check.screenId === undefined) return null;
+  const screen = getScreen(check.screenId);
+  const prizeFallsInItsArena = check.kind === 'prize' && screen.kind === 'dungeon';
+  if (screen.kind !== 'interior' && !prizeFallsInItsArena) return null;
+  return screen.gameId.roomIndex ?? null;
+};
+
 const giverRoomOf = (check: CheckRecord): number | null => {
   const { room, roomFlag, roomId } = check.gameId;
   if (ROOMLESS_GRANT_CHECKS.has(check.id)) return null;
@@ -15,10 +23,7 @@ const giverRoomOf = (check: CheckRecord): number | null => {
   if (roomFlag !== undefined) return roomFlag.roomId;
   const rowCarriesOnlyArenaRoom = check.kind === 'boss' || check.kind === 'prize';
   if (rowCarriesOnlyArenaRoom && roomId !== undefined) return roomId;
-  if (check.screenId === undefined) return null;
-  const screen = getScreen(check.screenId);
-  if (screen.kind !== 'interior') return null;
-  return screen.gameId.roomIndex ?? null;
+  return screenRoomOf(check);
 };
 
 const ambiguousRoomlessCache: AmbiguousRoomlessCache = { ids: null };

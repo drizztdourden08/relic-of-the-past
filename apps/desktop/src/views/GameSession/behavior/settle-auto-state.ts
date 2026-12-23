@@ -2,7 +2,7 @@
 import { loadStateRef } from '@app/game';
 import type { TestArgs } from '@app/ipc';
 import { log } from '@app/log-bus';
-import { RENDER_SETTLE_MS } from './auto-launch.constants';
+import { settleRender } from './settle-render';
 
 const settleAutoState = async (args: TestArgs): Promise<void> => {
   if (args.autoState !== null) {
@@ -10,9 +10,7 @@ const settleAutoState = async (args: TestArgs): Promise<void> => {
     log.app(`[AutoTest] Loading ${kind} ${args.autoState}...`);
     await loadStateRef(args.autoState);
   }
-  if (args.autoState !== null || args.screenshot) {
-    await new Promise((resolve) => { setTimeout(resolve, RENDER_SETTLE_MS); });
-  }
+  if (args.autoState !== null || args.screenshot) await settleRender();
 };
 
 export { settleAutoState };

@@ -16,8 +16,6 @@ The widescreen options give you two more toggles. **Unchanged Sprites** keeps th
 
 **Window Mode:** a segmented control with Default and Borderless. It picks how the window is framed. The default is Default.
 
-**Start in Fullscreen:** a toggle, off by default. When on, the game enters fullscreen as soon as it starts.
-
 **Viewport:** a segmented control that decides how the picture fills the window. Letterbox keeps the exact aspect ratio with bars on the sides. Fit Window scales the picture to fit the window and stays close to the ratio. Stretch fills the whole window and may distort the picture. The default is Letterbox.
 
 ## Performance

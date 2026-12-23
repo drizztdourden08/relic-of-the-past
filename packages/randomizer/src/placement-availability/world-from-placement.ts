@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildFillWorld } from '../world/fill/fill-world';
+import { placementPondSpots } from './placement-pond-spots';
 import type { World } from '../world/world.type';
 import type { ActToken } from '../world/events/event-gate.type';
 import type { LocationKey } from '../world/location-key';
@@ -35,6 +36,7 @@ const worldFromPlacement = (
     dungeonItems: stats.dungeonItems,
     accessibility: stats.accessibility,
     medallions: placement.medallions,
+    deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {
     world.placedItems.set(location as LocationKey, item);

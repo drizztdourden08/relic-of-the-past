@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Étirer",
   "option.viewport-modes.fill.hint": "Étire l'image pour remplir toute la fenêtre.",
   "section.window.title": "Fenêtre",
-  "start-fullscreen.label": "Démarrer en plein écran",
-  "start-fullscreen.description": "Passe automatiquement en plein écran au lancement du jeu",
   "viewport-constraint.label": "Zone d'affichage",
   "viewport-constraint.description": "Définit le rapport entre le canevas du jeu et la fenêtre",
   "pixel-perfect.label": "Pixel parfait",

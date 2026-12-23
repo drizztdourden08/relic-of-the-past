@@ -9,6 +9,7 @@ interface GeneralSettings {
   turboEnabled: boolean;
   turboSpeed: number;
   pauseWhenAway: boolean;
+  notifyCheckFound: boolean;
 }
 
 export type { GeneralSettings };
