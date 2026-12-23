@@ -30,8 +30,10 @@ const PRESETS: EffectPreset[] = [
   },
 ];
 
+const NO_EFFECTS = 'none';
+
 const NONE_OPTION: EffectChoice = {
-  value: '',
+  value: NO_EFFECTS,
   label: msg('msu-studio:layers.effects.none'),
   description: msg('msu-studio:layers.effects.none-hint'),
 };
@@ -57,4 +59,4 @@ const MIN_HZ = 20;
 const MAX_HZ = 20000;
 const MAX_DB = 12;
 
-export { PRESETS, PRESET_OPTIONS, EFFECT_KIND_OPTIONS, DEFAULT_EFFECT, MIN_HZ, MAX_HZ, MAX_DB };
+export { NO_EFFECTS, PRESETS, PRESET_OPTIONS, EFFECT_KIND_OPTIONS, DEFAULT_EFFECT, MIN_HZ, MAX_HZ, MAX_DB };

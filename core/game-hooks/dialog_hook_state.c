@@ -19,9 +19,9 @@
 // settings the host pushes after every load. The stale mark is left out too: it describes a load, not a
 // message, and a mirror that is stale when saved is not offered at all.
 //
-// Both exports sit behind kFeatures3_HudOverride, the gate WasmGetDialogState reads through. The restore
-// also wants the bit in the word the host is asking for now, so a profile that has since turned the
-// override off loads the way it always has.
+// The save sits behind kFeatures3_HudOverride, the gate WasmGetDialogState reads through. The restore
+// also wants the bit in the word the host is asking for now. A blob whose native box was withheld is
+// taken without it too, outside Vanilla Safe: the loaded picture has no box and the engine paints it.
 
 enum { kBlobVersion = 1,
        kBlobHeader = 3 };
@@ -53,11 +53,12 @@ int WasmGetDialogHookState(void) {
   return (int)(intptr_t)g_frozen;
 }
 
-// A blob that says the native box was withheld fits only a session that draws the host box. Without one
-// the loaded picture has no words and nobody to draw them, which is the plain stale load.
-static bool OwnerFits(const uint8 *blob) {
+static bool SessionTakes(const uint8 *blob) {
   bool was_hidden = blob[kOwnerAt] != 0 && blob[kOwnerAt + 1] != 0;
-  return !was_hidden || HudOverride_DialogHidden();
+  uint32 wanted = g_wanted_gate_words[3];
+  bool host_wanted = (wanted & kFeatures3_HudOverride) != 0;
+  if (was_hidden && !(host_wanted && HudOverride_DialogHidden())) return (wanted & kFeatures3_VanillaSafe) == 0;
+  return host_wanted && HudOverride_Allowed();
 }
 
 // Call after WasmLoadState and after the settings are pushed again: the pacing push clears the step
@@ -65,10 +66,9 @@ static bool OwnerFits(const uint8 *blob) {
 // mismatch returns 0 with nothing written, and the caller marks the mirror stale as before.
 EMSCRIPTEN_KEEPALIVE
 int WasmRestoreDialogHookState(const uint8 *blob, int length) {
-  if (!HudOverride_Allowed() || !(g_wanted_gate_words[3] & kFeatures3_HudOverride)) return 0;
   if (blob == NULL || length != kBlobBytes || blob[0] != kBlobVersion) return 0;
   if (messaging_module == 0 || (blob[1] | (blob[2] << 8)) != dialogue_message_index) return 0;
-  if (!OwnerFits(blob)) return 0;
+  if (!SessionTakes(blob)) return 0;
   const uint8 *b = blob + kBlobHeader;
   DialogMirror_Unpack(b);
   b += kDialogMirrorPackBytes;

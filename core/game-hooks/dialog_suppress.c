@@ -16,31 +16,53 @@
 // it. Every later message is hidden too, so nothing ever repaints there and the frame sits in the
 // scene for the rest of the session.
 //
-// Hiding therefore waits for the next message. Showing takes effect at once: a box that starts
-// being drawn part way through is still torn down by that same message's tear-down.
+// Hiding therefore waits for the next message. Showing takes effect at once: the parts already
+// withheld are painted then (dialog_show_native.c), and that same message's tear-down clears them.
 
 // Whether the decision for the message now open has been taken, and what it was.
 static bool g_decided;
 static bool g_hidden;
+static bool g_borderless;
+static bool g_hidden_for_host;
+
+enum { kRenderState_Tilemap = 2,
+       kRenderState_Characters = 3,
+       kPackedHidden = 1,
+       kPackedBorderless = 2 };
 
 // Called from GameHook_DialogCleared, before the mirror's own gate, so every message resets this
 // whatever the feature words say. Text_Initialize_initModuleStateLoop is the one point all of them
 // pass through, the game-over menu and the story crawl included.
 void DialogSuppress_MessageStarted(void) {
   g_decided = false;
+  g_hidden_for_host = false;
+  g_borderless = text_render_state >= kRenderState_Tilemap;
 }
 
 bool GameHook_DialogSuppressDraw(bool wanted) {
   if (!wanted) {
+    bool withheld = DialogSuppress_NativeHidden() && !DialogMirror_Stale();
     g_decided = true;
     g_hidden = false;
+    g_hidden_for_host = false;
+    if (withheld) DialogShowNative_Repaint(!g_borderless);
     return false;
   }
   if (!g_decided) {
     g_decided = true;
     g_hidden = true;
+    g_hidden_for_host = GameHook_DialogNativeHidden();
   }
   return g_hidden;
+}
+
+void DialogSuppress_GameOverFrameEnd(void) {
+  if (!g_hidden_for_host || HudOverride_DialogHidden()) return;
+  if (main_module_index != MODULE_GAME_OVER || !DialogPresence_Active()) return;
+  if (text_render_state != kRenderState_Characters || nmi_load_bg_from_vram != 0) return;
+  g_hidden_for_host = false;
+  g_borderless = true;
+  RenderText_Refresh();
 }
 
 bool DialogSuppress_NativeHidden(void) {
@@ -52,12 +74,14 @@ bool DialogSuppress_NativeHidden(void) {
 // that decision, so the rest of the message keeps it.
 void DialogSuppress_Pack(uint8 *out) {
   out[0] = g_decided;
-  out[1] = g_hidden;
+  out[1] = g_hidden ? kPackedHidden | (g_borderless ? kPackedBorderless : 0) : 0;
 }
 
 void DialogSuppress_Unpack(const uint8 *in) {
   g_decided = in[0] != 0;
   g_hidden = in[1] != 0;
+  g_borderless = (in[1] & kPackedBorderless) != 0;
+  g_hidden_for_host = DialogSuppress_NativeHidden();
 }
 
 // ─── Repair ───
@@ -81,6 +105,8 @@ static const uint16 kBoxBorderTiles[8] = {
 // The fill and the span of RenderText_Draw_Finish's own tear-down stripe (0x2E42 words of 0x387F).
 enum { kBoxBlankTile = 0x387f,
        kBoxWords = 280,
+       kFirstWordTile = 0x3980,
+       kWordTiles = 126,
        kVramWords = 0x8000 };
 
 static bool IsBoxBorderTile(uint16 tile) {
@@ -89,14 +115,26 @@ static bool IsBoxBorderTile(uint16 tile) {
   return false;
 }
 
-void DialogSuppress_RepairStrandedBox(void) {
-  if (messaging_module != 0 || g_zenv.ppu == NULL) return;
+static bool IsWordTile(uint16 tile) {
+  return tile >= kFirstWordTile && tile < kFirstWordTile + kWordTiles;
+}
+
+static void ClearBox(bool words_count) {
+  if (g_zenv.ppu == NULL) return;
   if ((unsigned)text_msgbox_topleft + kBoxWords > kVramWords) return;
   uint16 *box = &g_zenv.ppu->vram[text_msgbox_topleft];
   bool stranded = false;
   for (int i = 0; i < kBoxWords && !stranded; i++)
-    stranded = IsBoxBorderTile(box[i]);
+    stranded = IsBoxBorderTile(box[i]) || (words_count && IsWordTile(box[i]));
   if (!stranded) return;
   for (int i = 0; i < kBoxWords; i++)
     box[i] = kBoxBlankTile;
+}
+
+void DialogSuppress_RepairStrandedBox(void) {
+  if (messaging_module == 0) ClearBox(false);
+}
+
+void DialogSuppress_ClearLoadedBox(void) {
+  ClearBox(true);
 }

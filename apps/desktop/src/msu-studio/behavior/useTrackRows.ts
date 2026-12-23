@@ -8,6 +8,7 @@ import type { SelectOption } from '@drizztdourden08/tessera/primitives';
 import { formatBytes } from '@drizztdourden08/brock-core';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { useT } from '@drizztdourden08/brock-react';
+import { EMPTY_CHOICE } from '@app/empty-choice';
 import { extensionOf } from './track-file-name';
 import type { MatchedTrack, MsuFile } from '../msu.type';
 
@@ -48,7 +49,7 @@ const useTrackRows = (manifest: MsuPackManifest, files: MsuFile[]) => {
   const unusedFiles = useMemo(() => files.filter((f) => !referenced.has(f.name)), [files, referenced]);
 
   const fileOptions = useMemo((): SelectOption[] => [
-    { value: '', label: t('msu-studio:track.file.none') },
+    { value: EMPTY_CHOICE, label: t('msu-studio:track.file.none') },
     ...files.map((f) => ({ value: f.name, label: f.name, description: formatBytes(f.size) })),
   ], [t, files]);
 

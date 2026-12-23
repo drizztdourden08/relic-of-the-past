@@ -14,7 +14,7 @@ const STARTUP_ROWS: Readonly<Record<StartupRowKey, StartupRowText>> = {
 
 const STARTUP_ROW_KEYS = Object.keys(STARTUP_ROWS) as StartupRowKey[];
 
-const LAST_USED_PROFILE = '';
+const LAST_USED_PROFILE = 'last-used';
 
 const LOAD_KIND_OPTIONS = [
   { value: 'none', label: msg('settings-startup:load-kind.none') },
