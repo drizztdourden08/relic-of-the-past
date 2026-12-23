@@ -5,6 +5,7 @@ import type { PauseEvent, CoreBindings, ModernBindings, ModernScheme } from '@ro
 
 interface MenuSink {
   open: boolean;
+  capturing: boolean;
   push: (events: PauseEvent[]) => void;
 }
 

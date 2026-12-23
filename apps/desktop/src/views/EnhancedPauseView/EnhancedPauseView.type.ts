@@ -62,6 +62,7 @@ interface BrowsingView {
   section: PauseSection;
   cursor: number;
   canConfirm: boolean;
+  assigning: boolean;
 }
 
 interface PauseVitals {
@@ -85,6 +86,7 @@ interface PauseNavigation {
   gear: GearModel;
   dungeonItems: readonly DungeonItemCell[];
   hintLines: readonly string[];
+  pickedSprite: string | null;
   assign: (slot: SlotIndex) => void;
   move: PauseCursor;
   legend: NavLegendEntry[];

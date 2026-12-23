@@ -18,6 +18,7 @@ interface PauseGearScreenProps {
   passiveLabel: string;
   section: GearSection;
   cursor: number;
+  picked?: boolean;
   hintLines: readonly string[];
   hero: ReactNode;
   scale: number;

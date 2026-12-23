@@ -18,9 +18,9 @@ type LocalizedNames = {
 
 type SetPauseNames = { table: NameTable; typed: Readonly<Record<string, string>> };
 
-type PauseHintId = 'assign' | 'refuse' | 'gear' | 'assignBlade' | 'assignAction';
+type PauseHintId = 'assign' | 'refuse' | 'gear' | 'assignBlade' | 'assignAction' | 'choose';
 
-type PauseLegendId = 'screen' | 'move' | 'cancel' | 'close' | 'assign' | 'equip' | 'unequip' | 'exit' | 'any';
+type PauseLegendId = 'screen' | 'move' | 'cancel' | 'close' | 'choose' | 'equip' | 'unequip' | 'exit' | 'stop';
 
 interface PauseScreenWords {
   tabs: readonly { id: PauseScreen; label: string }[];

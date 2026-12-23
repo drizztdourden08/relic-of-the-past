@@ -2,17 +2,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { GEAR_HINTS, REFUSE_MS } from '../EnhancedPauseView.constants';
-import type { PauseScreen, PauseSection, SlotIndex } from '@rotp/game-data';
-import type { HintWords, PauseAssign } from '../EnhancedPauseView.type';
+import type { SlotIndex } from '@rotp/game-data';
+import type { BrowsingView, HintWords, PauseAssign } from '../EnhancedPauseView.type';
 import { wrapHint } from './wrap-hint';
 
-const standingHint = (screen: PauseScreen, section: PauseSection, hints: HintWords): string => {
+const standingHint = ({ screen, section, assigning }: BrowsingView, hints: HintWords): string => {
+  if (assigning) return hints.choose;
   if (screen === 'items') return hints.assign;
   if (screen === 'gear') return hints[GEAR_HINTS[section] ?? 'gear'];
   return '';
 };
 
-const usePauseAssign = (screen: PauseScreen, section: PauseSection, hints: HintWords): PauseAssign => {
+const usePauseAssign = (visible: BrowsingView, hints: HintWords): PauseAssign => {
   const refusals = usePauseMenuStore((s) => s.refusals);
   const [flashing, setFlashing] = useState(false);
 
@@ -28,8 +29,8 @@ const usePauseAssign = (screen: PauseScreen, section: PauseSection, hints: HintW
   }, []);
 
   const hintLines = useMemo(
-    () => wrapHint(flashing ? hints.refuse : standingHint(screen, section, hints)),
-    [flashing, hints, screen, section],
+    () => wrapHint(flashing ? hints.refuse : standingHint(visible, hints)),
+    [flashing, hints, visible],
   );
 
   return { assign, hintLines };

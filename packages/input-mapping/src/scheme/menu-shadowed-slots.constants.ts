@@ -5,4 +5,6 @@ const MENU_CONSUMED_VERBS: readonly (keyof CoreBindings)[] = [
   'up', 'down', 'left', 'right', 'pause', 'confirm', 'cancel', 'prevScreen', 'nextScreen',
 ];
 
-export { MENU_CONSUMED_VERBS };
+const CAPTURE_CONSUMED_VERBS: readonly (keyof CoreBindings)[] = ['up', 'down', 'left', 'right', 'pause'];
+
+export { CAPTURE_CONSUMED_VERBS, MENU_CONSUMED_VERBS };

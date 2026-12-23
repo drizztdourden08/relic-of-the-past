@@ -9,7 +9,7 @@ import type { GearSection, PauseGearScreenProps } from './PauseGearScreen.type';
 
 const PauseGearScreen = (props: PauseGearScreenProps) => {
   const {
-    ladders, passives, passiveLabel, section, cursor, hintLines, hero,
+    ladders, passives, passiveLabel, section, cursor, picked = false, hintLines, hero,
     scale, spritesBase, onFocusTier, onConfirm,
   } = props;
 
@@ -37,6 +37,7 @@ const PauseGearScreen = (props: PauseGearScreenProps) => {
               label={ladder.label}
               cells={ladder.cells}
               cursor={section === ladder.section ? cursor : -1}
+              picked={picked}
               scale={scale}
               spritesBase={spritesBase}
               onPick={(index) => pick(ladder.section, index)}
@@ -49,6 +50,7 @@ const PauseGearScreen = (props: PauseGearScreenProps) => {
             label={passiveLabel}
             cells={passives}
             cursor={section === PASSIVE_SECTION ? cursor : -1}
+            picked={picked}
             scale={scale}
             spritesBase={spritesBase}
             onPick={(index) => pick(PASSIVE_SECTION, index)}

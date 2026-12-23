@@ -3,7 +3,13 @@ import type { PauseContext } from '@rotp/game-data';
 import { arrowTypeOf, buildItemCells } from '@rotp/game-data';
 import { ownedMax } from '@app/game/gear-ownership';
 import { wantedActiveItem } from '@rotp/game-core';
+import { useControlSchemeStore } from '../control-scheme-store';
 import { useGameUIStore } from '../game-ui-store';
+
+const slotCount = (): number => {
+  const { scheme, bindings } = useControlSchemeStore.getState();
+  return scheme === 'modern' ? (bindings?.slots.length ?? 0) : 0;
+};
 
 const pauseContext = (): PauseContext => {
   const ui = useGameUIStore.getState();
@@ -19,6 +25,7 @@ const pauseContext = (): PauseContext => {
     },
     ownedMax: ownedMax(),
     activeItem: wantedActiveItem() || ui.hostMenu.activeItem,
+    slotCount: slotCount(),
   };
 };
 

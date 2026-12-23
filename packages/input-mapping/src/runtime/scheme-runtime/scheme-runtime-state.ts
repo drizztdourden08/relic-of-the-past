@@ -10,7 +10,7 @@ const schemeRuntime: SchemeRuntime = {
   core: null,
   assignments: { assignments: {} },
   mapOnSelect: false,
-  menuSink: { open: false, push: noMenuListener },
+  menuSink: { open: false, capturing: false, push: noMenuListener },
   prev: emptyFunctionMask(),
   reseedPrev: false,
 };

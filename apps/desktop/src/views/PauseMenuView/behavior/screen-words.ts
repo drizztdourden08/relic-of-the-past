@@ -21,17 +21,18 @@ const screenWords = (t: I18n['t']): PauseScreenWords => ({
     gear: t('views-game-layer:pause.hint.gear'),
     assignBlade: t('views-game-layer:pause.hint.assignBlade'),
     assignAction: t('views-game-layer:pause.hint.assignAction'),
+    choose: t('views-game-layer:pause.hint.choose'),
   },
   legend: {
     screen: t('views-game-layer:pause.legend.screen'),
     move: t('views-game-layer:pause.legend.move'),
     cancel: t('views-game-layer:pause.legend.back'),
     close: t('views-game-layer:pause.legend.close'),
-    assign: t('views-game-layer:pause.legend.assign'),
+    choose: t('views-game-layer:pause.legend.choose'),
     equip: t('views-game-layer:pause.legend.equip'),
     unequip: t('views-game-layer:pause.legend.remove'),
     exit: t('views-game-layer:pause.legend.activate'),
-    any: t('views-game-layer:pause.legend.any'),
+    stop: t('views-game-layer:pause.legend.cancel'),
   },
   status: {
     rows: {

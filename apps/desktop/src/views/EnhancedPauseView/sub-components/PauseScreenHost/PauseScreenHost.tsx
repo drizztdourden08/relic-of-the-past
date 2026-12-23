@@ -2,14 +2,22 @@
 import { PauseGearScreen } from '../../../../compounds/PauseGearScreen';
 import { PauseItemsScreen } from '../../../../compounds/PauseItemsScreen';
 import { PauseStatusScreen } from '../../../../compounds/PauseStatusScreen';
+import { HudSprite } from '../../../../primitives/HudSprite';
+import { PICKED_SPRITE_SIZE } from '../../EnhancedPauseView.constants';
 import type { GearSection } from '../../../../compounds/PauseGearScreen';
 import type { PauseScreenHostProps } from './PauseScreenHost.type';
 
 const PauseScreenHost = (props: PauseScreenHostProps) => {
   const {
     screen, section, cursor, items, gear, dungeonItems, vitals, heartMode,
-    hintLines, passiveLabel, statusLabels, scale, spritesBase, onFocus, onConfirm,
+    hintLines, pickedSprite, passiveLabel, statusLabels, scale, spritesBase, onFocus, onConfirm,
   } = props;
+
+  const picked = pickedSprite !== null;
+  const liftedSize = PICKED_SPRITE_SIZE * scale;
+  const lifted = pickedSprite
+    ? <HudSprite src={`${spritesBase}${pickedSprite}.png`} width={liftedSize} height={liftedSize} scale={scale} />
+    : null;
 
   if (screen === 'gear') {
     return (
@@ -19,8 +27,9 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
         passiveLabel={passiveLabel}
         section={section as GearSection}
         cursor={cursor}
+        picked={picked}
         hintLines={hintLines}
-        hero={null}
+        hero={lifted}
         scale={scale}
         spritesBase={spritesBase}
         onFocusTier={(next, at) => onFocus('gear', next, at)}
@@ -58,9 +67,10 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
       bottles={items.bottles}
       section={section === 'bottles' ? 'bottles' : ('items')}
       cursor={cursor}
+      picked={picked}
       nameLines={items.nameLines}
       hintLines={hintLines}
-      hero={null}
+      hero={lifted}
       scale={scale}
       spritesBase={spritesBase}
       onFocusCell={(next, at) => onFocus('items', next, at)}

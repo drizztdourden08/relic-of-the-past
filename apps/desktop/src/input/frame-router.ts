@@ -23,7 +23,7 @@ const readLens = (runtime: SchemeRuntime): ModernBindings | null => {
 const routeToMenu = (m: InputManager, runtime: SchemeRuntime): void => {
   const lens = readLens(runtime);
   const pressed = lens ? pressedOf(m, lens) : NO_FUNCTIONS;
-  const shadowed = lens ? menuShadowedSlots(lens) : NO_SHADOW;
+  const shadowed = lens ? menuShadowedSlots(lens, runtime.menuSink.capturing) : NO_SHADOW;
   runtime.menuSink.push(menuEdges(pressed, edgeBaseline(pressed), shadowed));
   m.setInputFn?.(NEUTRAL_MASK);
   runtime.prev = pressed;

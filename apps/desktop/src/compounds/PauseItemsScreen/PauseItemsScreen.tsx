@@ -11,7 +11,7 @@ import type { PauseItemsScreenProps } from './PauseItemsScreen.type';
 
 const PauseItemsScreen = (props: PauseItemsScreenProps) => {
   const {
-    items, bottles, section, cursor, nameLines, hintLines, hero, scale, spritesBase, onFocusCell,
+    items, bottles, section, cursor, picked = false, nameLines, hintLines, hero, scale, spritesBase, onFocusCell,
   } = props;
 
   return (
@@ -29,6 +29,7 @@ const PauseItemsScreen = (props: PauseItemsScreenProps) => {
           columns={GRID_COLUMNS}
           cursor={cursor}
           showCursor={section === 'items'}
+          picked={picked}
           scale={scale}
           spritesBase={spritesBase}
           onPick={(index) => onFocusCell('items', index)}
@@ -48,6 +49,7 @@ const PauseItemsScreen = (props: PauseItemsScreenProps) => {
           columns={BOTTLE_COLUMNS}
           cursor={cursor}
           showCursor={section === 'bottles'}
+          picked={picked}
           scale={scale}
           spritesBase={spritesBase}
           onPick={(index) => onFocusCell('bottles', index)}

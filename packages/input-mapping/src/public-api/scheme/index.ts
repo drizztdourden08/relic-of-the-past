@@ -6,6 +6,7 @@ export { rebuildSchemeBindings } from '../../runtime/scheme-runtime/rebuild-sche
 export { schemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime-state';
 export type { SchemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime.type';
 export { setControlScheme } from '../../runtime/scheme-runtime/set-control-scheme';
+export { setMenuSinkCapturing } from '../../runtime/scheme-runtime/set-menu-sink-capturing';
 export { setMenuSinkOpen } from '../../runtime/scheme-runtime/set-menu-sink-open';
 export { setMenuSinkPush } from '../../runtime/scheme-runtime/set-menu-sink-push';
 export { setSchemeAssignments } from '../../runtime/scheme-runtime/set-scheme-assignments';

@@ -12,11 +12,15 @@ import type { SdlPosition, GlyphPack, GlyphSource } from '@rotp/input-mapping';
 import type { ModernBindings, DeviceFamily, InputBinding } from '@rotp/game-data';
 import type { LegendRow, LegendWords } from '../EnhancedPauseView.type';
 
-const rowsFor = (actions: PauseCursorActions, words: LegendWords): LegendRow[] => [
+const assigningRows = (words: LegendWords): LegendRow[] => [
+  { id: 'stop', verb: words.stop, verbs: ['pause'] },
+];
+
+const browsingRows = (actions: PauseCursorActions, words: LegendWords): LegendRow[] => [
   { id: 'screen', verb: words.screen, verbs: ['prevScreen', 'nextScreen'] },
   { id: 'move', verb: words.move, verbs: ['up', 'down', 'left', 'right'] },
   ...(actions.confirm ? [{ id: 'confirm', verb: words[actions.confirm], verbs: ['confirm' as const] }] : []),
-  ...(actions.assign ? [{ id: 'assign', verb: words.assign, verbs: [], text: words.any }] : []),
+  ...(actions.pick ? [{ id: 'choose', verb: words.choose, verbs: ['confirm' as const] }] : []),
   ...(actions.back ? [{ id: 'cancel', verb: words.cancel, verbs: ['cancel' as const] }] : []),
   { id: 'close', verb: words.close, verbs: ['pause'] },
 ];
@@ -69,19 +73,22 @@ const useLegendEntries = (
 ): NavLegendEntry[] => {
   const packs = useGlyphPacks();
   const cursorActions = usePauseMenuStore((s) => s.cursorActions);
+  const assigning = usePauseMenuStore((s) => s.state.phase === 'assigning');
 
   return useMemo(() => {
     if (!bindings?.core) return [];
     const { core, slots } = bindings;
     const family = deviceFamilyOf(slots, declaredDeviceFamily());
 
-    return rowsFor(heldActions(cursorActions, canConfirm), words).map((row) => {
+    const rows = assigning ? assigningRows(words) : browsingRows(heldActions(cursorActions, canConfirm), words);
+
+    return rows.map((row) => {
       const held = row.verbs.map((verb) => core[verb]);
       const glyphs = dedupe(held.map((b) => glyphFor(b, glyphPack, family, packs)).filter((g): g is GlyphSource => Boolean(g)));
       const fallback = row.text ?? held.map(textFor).find((text) => text.length > 0) ?? '';
       return { id: row.id, glyphs, fallback, verb: row.verb };
     }).filter((entry) => entry.glyphs.length > 0 || entry.fallback.length > 0);
-  }, [bindings, glyphPack, canConfirm, cursorActions, packs, words]);
+  }, [assigning, bindings, glyphPack, canConfirm, cursorActions, packs, words]);
 };
 
 export { useLegendEntries };
