@@ -2,7 +2,8 @@
 import type { GameSettings } from '@rotp/features';
 import { updateHapticBridgeSettings, updateHapticsProfileEnabled } from '@rotp/input-mapping';
 import { log } from '../../log-bus';
-import { buildFeatureFlags, buildFeatureWord3, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
+import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
+import { setGameplayGateBits } from '../item-power';
 import { pushDialogLive } from '../live-settings-dialog';
 import { setSettingsStoryGates } from '../story-gates';
 import type { EmscriptenModule } from '@rotp/game-core';
@@ -15,6 +16,7 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
   callIfExported(() => mod.ccall('WasmSetFeatures1', null, ['number'], [features1]));
   callIfExported(() => mod.ccall('WasmSetFeatures2', null, ['number'], [features2]));
   callIfExported(() => mod.ccall('WasmSetGateWord', null, ['number', 'number'], [FEATURES3_GATE_WORD, buildFeatureWord3(settings)]));
+  setGameplayGateBits(buildFeatureWord4(settings));
   setSettingsStoryGates(settings.vanillaSafe);
   return features;
 };

@@ -21,6 +21,7 @@ interface GameplaySettings {
   bugFixToggles?: Record<string, boolean>;
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
+  wallmastersStayDefeated: boolean;
 }
 
 export type { GameplaySettings };

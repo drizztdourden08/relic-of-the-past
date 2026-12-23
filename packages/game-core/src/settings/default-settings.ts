@@ -57,6 +57,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   langEndingCredits: true,
   turnWhileDashing: false,
   allowDiving: false,
+  wallmastersStayDefeated: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,

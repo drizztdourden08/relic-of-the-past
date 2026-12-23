@@ -69,6 +69,7 @@ const sections: SectionDef[] = [
       { key: 'collectItemsWithSword', label: msg('settings-gameplay:collect-items-with-sword.label'), description: msg('settings-gameplay:collect-items-with-sword.description'), keywords: 'sword collect slash hearts items' },
       { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
+      { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
     ],
   },
   {

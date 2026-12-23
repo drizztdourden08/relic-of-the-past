@@ -10,7 +10,7 @@ export type { EdgeGlowRenderer } from '../../edge-glow';
 export { ENHANCED_FALLBACK_EVENT, ENHANCED_FALLBACK_TOAST_ID, requestEnhancedFallback } from '../../enhanced-fallback';
 export { getFps } from '../../fps';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, setActiveItem, setGear, setTakeover, wantedActiveItem } from '../../host-menu';
-export { buildFeatureFlags, buildFeatureWord3, buildFeatureWords, buildPpuFlags, setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
+export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
 export { callIfExported } from '../../live-settings/call-if-exported';
 export { liveSettingsNow } from '../../live-settings/live-settings-now';
 export { liveSettingsState } from '../../live-settings/live-settings-state';

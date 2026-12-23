@@ -290,6 +290,11 @@ enum {
   // fairy demands for it, takes that in one throw, and hands over what the rung carries. A clear bit
   // leaves both waters on their vendored branches, which is the game exactly as it shipped.
   kFeatures4_WishPondPlan            = 8192,
+
+  // Gameplay settings that share the word (the item-power bits above come from the randomizer).
+  // Once a hand that drops from the ceiling is defeated, the room's spawners are retired until the
+  // room is left (core/game-hooks/wallmaster_gate.c).
+  kFeatures4_WallmastersStayDefeated = 16384,
 };
 
 // Enum values for kRam_Features5 — randomizer capacity extras. Same contract as word 4: every bit is a
