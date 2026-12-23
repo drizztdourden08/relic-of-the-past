@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Zwaarden van niveau 2 of hoger kunnen potten breken door ze te slaan",
   "more-active-bombs.label": "Meer actieve bommen",
   "more-active-bombs.description": "Plaats tot 4 actieve bommen tegelijk",
+  "wallmasters-stay-defeated.label": "Wallmasters blijven verslagen",
+  "wallmasters-stay-defeated.description": "Na het verslaan van een Wallmaster valt er geen nieuwe uit het plafond tot je de kamer verlaat.",
   "section.dialog.title": "Dialoog",
   "section.dialog-pacing.title": "Tempo",
   "dialog-speed.label": "Tekstsnelheid",

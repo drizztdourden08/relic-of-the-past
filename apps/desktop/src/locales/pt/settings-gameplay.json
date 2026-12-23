@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Espadas de nível 2 ou mais quebram vasos ao golpeá-los",
   "more-active-bombs.label": "Mais bombas ativas",
   "more-active-bombs.description": "Coloque até 4 bombas ativas ao mesmo tempo",
+  "wallmasters-stay-defeated.label": "Wallmasters continuam derrotados",
+  "wallmasters-stay-defeated.description": "Depois de derrotar um Wallmaster, nenhum outro cai do teto até você sair da sala.",
   "section.dialog.title": "Diálogo",
   "section.dialog-pacing.title": "Ritmo",
   "dialog-speed.label": "Velocidade do texto",

@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Dämpft helle Blitze im Spiel, um die Augen zu schonen. Eine Barrierefreiheitsoption, die das Gameplay nicht ändert.",
   "feature.allowDiving.label": "Tauchen mit Flossen erlauben",
   "feature.allowDiving.message": "Lässt dich beim Schwimmen unter allem abtauchen, was dich treffen würde. Wird vom zusätzlichen Dungeon automatisch eingeschaltet, dessen Wasserraum darauf aufbaut.",
+  "feature.wallmastersStayDefeated.label": "Wallmaster bleiben besiegt",
+  "feature.wallmastersStayDefeated.message": "Nach einem besiegten Wallmaster fällt keiner mehr von der Decke, bis du den Raum verlässt. Einer, der wieder nach oben klettert, kommt weiterhin zurück.",
   "feature.turnWhileDashing.label": "Beim Sprint drehen",
   "feature.turnWhileDashing.message": "Erlaubt, beim Sprint die Richtung zu ändern, statt auf die anfängliche festgelegt zu sein. Ändert das Bewegungsgefühl; für Original-Parität aus lassen.",
   "feature.mirrorToDarkworld.label": "Spiegel-Warp zur Dunklen Welt",

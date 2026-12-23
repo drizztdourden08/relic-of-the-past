@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Les épées de niveau 2 ou plus peuvent briser les pots en les frappant",
   "more-active-bombs.label": "Plus de bombes actives",
   "more-active-bombs.description": "Posez jusqu'à 4 bombes actives à la fois",
+  "wallmasters-stay-defeated.label": "Les Wallmasters restent vaincus",
+  "wallmasters-stay-defeated.description": "Après avoir vaincu un Wallmaster, plus aucun ne tombe du plafond tant que vous restez dans la salle.",
   "section.dialog.title": "Dialogues",
   "section.dialog-pacing.title": "Rythme",
   "dialog-speed.label": "Vitesse du texte",

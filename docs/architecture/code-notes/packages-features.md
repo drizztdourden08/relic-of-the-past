@@ -23,6 +23,8 @@ Hiding the native HUD is not a registry feature. It runs through `g_hud_hide_mas
 
 `allowDiving` is not a Vanilla Safe casualty on purpose. It rides with the extra dungeon, which is added content and not a parity question, and the room it exists for cannot be crossed without it.
 
+`gameplay-rules.constants.ts` holds the gameplay rules that ride gate word 4 (`kFeatures4_*` from bit 14 up). They are split from `gameplay.constants.ts` only for the file length cap. Each one changes the game for every player, so each is a Vanilla Safe casualty.
+
 The two bug fix bundle masters (`miscBugFixes`, `gameChangingBugFixes`) have no active C read site. Their behaviour moved to the features1 and features2 split gates.
 
 `developerToolsEnabled` only observes, but its hook is compiled into the vendored `misc.c`. Touching vendored code is the line Vanilla Safe draws, so it counts as parity affecting.
@@ -175,6 +177,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `miscBugFixes` and `gameChangingBugFixes` are bundle masters that enable all split fixes of the MiscBugFixes and GameChangingBugFixes origin unless overridden.
 - `bugFixToggles` holds per-fix overrides for the 42 split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
+- `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
 - `extraDungeon` says whether the optional extra dungeon carried by the second cartridge is offered. It is separate from whether its data is present: owning the cartridge and leaving this off must give an untouched overworld. Off by default, so a profile that never sets it behaves like the base game.
 
 ## packages/features/src/settings/general-settings.type.ts

@@ -273,6 +273,7 @@
   "settings-sections.label.vanilla-safe": "Vanilla Safe",
   "settings-sections.label.viewport-constraint": "Viewport constraint",
   "settings-sections.label.vsync": "V-Sync",
+  "settings-sections.label.wallmasters-stay-defeated": "Wallmasters stay defeated",
   "settings-sections.label.widescreen-sprites": "Widescreen sprites",
   "settings-sections.label.widescreen-visual-fixes": "Widescreen fixes",
   "settings-sections.label.window-mode": "Window mode",

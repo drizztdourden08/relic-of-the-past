@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Atténue les flashs lumineux du jeu pour réduire la fatigue oculaire. Une option d'accessibilité qui ne change pas le gameplay.",
   "feature.allowDiving.label": "Plonger avec les palmes",
   "feature.allowDiving.message": "Permet de passer sous tout ce qui vous toucherait en nageant. Activé automatiquement par le donjon supplémentaire, dont la salle d'eau est construite autour.",
+  "feature.wallmastersStayDefeated.label": "Les Wallmasters restent vaincus",
+  "feature.wallmastersStayDefeated.message": "Après avoir vaincu un Wallmaster, plus aucun ne tombe du plafond tant que vous restez dans la salle. Celui qui remonte de lui-même revient toujours.",
   "feature.turnWhileDashing.label": "Tourner en courant",
   "feature.turnWhileDashing.message": "Permet de tourner pendant la course au lieu de garder la direction initiale. Change la sensation de déplacement : laissez désactivé pour la parité vanilla.",
   "feature.mirrorToDarkworld.label": "Téléportation par le miroir vers le Monde des Ténèbres",

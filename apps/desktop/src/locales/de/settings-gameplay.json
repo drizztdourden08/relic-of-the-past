@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Schwerter ab Stufe 2 können Krüge durch Hiebe zerbrechen",
   "more-active-bombs.label": "Mehr aktive Bomben",
   "more-active-bombs.description": "Bis zu 4 aktive Bomben gleichzeitig legen",
+  "wallmasters-stay-defeated.label": "Wallmaster bleiben besiegt",
+  "wallmasters-stay-defeated.description": "Nach einem besiegten Wallmaster fällt keiner mehr von der Decke, bis du den Raum verlässt.",
   "section.dialog.title": "Dialog",
   "section.dialog-pacing.title": "Tempo",
   "dialog-speed.label": "Textgeschwindigkeit",

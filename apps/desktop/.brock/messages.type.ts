@@ -2544,6 +2544,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.vanilla-safe': Record<never, never>;
     'data-manager:settings-sections.label.viewport-constraint': Record<never, never>;
     'data-manager:settings-sections.label.vsync': Record<never, never>;
+    'data-manager:settings-sections.label.wallmasters-stay-defeated': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-sprites': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-visual-fixes': Record<never, never>;
     'data-manager:settings-sections.label.window-mode': Record<never, never>;
@@ -2700,6 +2701,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.dimFlashes.message': Record<never, never>;
     'features:feature.allowDiving.label': Record<never, never>;
     'features:feature.allowDiving.message': Record<never, never>;
+    'features:feature.wallmastersStayDefeated.label': Record<never, never>;
+    'features:feature.wallmastersStayDefeated.message': Record<never, never>;
     'features:feature.turnWhileDashing.label': Record<never, never>;
     'features:feature.turnWhileDashing.message': Record<never, never>;
     'features:feature.mirrorToDarkworld.label': Record<never, never>;
@@ -7120,6 +7123,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:break-pots-with-sword.description': Record<never, never>;
     'settings-gameplay:more-active-bombs.label': Record<never, never>;
     'settings-gameplay:more-active-bombs.description': Record<never, never>;
+    'settings-gameplay:wallmasters-stay-defeated.label': Record<never, never>;
+    'settings-gameplay:wallmasters-stay-defeated.description': Record<never, never>;
     'settings-gameplay:section.dialog.title': Record<never, never>;
     'settings-gameplay:section.dialog-pacing.title': Record<never, never>;
     'settings-gameplay:dialog-speed.label': Record<never, never>;

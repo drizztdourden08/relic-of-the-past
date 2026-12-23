@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Le spade di livello 2 o superiore possono rompere i vasi colpendoli",
   "more-active-bombs.label": "Più bombe attive",
   "more-active-bombs.description": "Piazza fino a 4 bombe attive alla volta",
+  "wallmasters-stay-defeated.label": "I Wallmaster restano sconfitti",
+  "wallmasters-stay-defeated.description": "Dopo aver sconfitto un Wallmaster, non ne cadono altri dal soffitto finché non esci dalla stanza.",
   "section.dialog.title": "Dialoghi",
   "section.dialog-pacing.title": "Ritmo",
   "dialog-speed.label": "Velocità del testo",

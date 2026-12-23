@@ -273,6 +273,7 @@
   "settings-sections.label.vanilla-safe": "オリジナルセーフ",
   "settings-sections.label.viewport-constraint": "ビューポート",
   "settings-sections.label.vsync": "垂直同期",
+  "settings-sections.label.wallmasters-stay-defeated": "ウォールマスターは倒したまま",
   "settings-sections.label.widescreen-sprites": "ワイドスクリーンスプライト",
   "settings-sections.label.widescreen-visual-fixes": "ワイドスクリーン修正",
   "settings-sections.label.window-mode": "ウィンドウモード",

@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "レベル2以上の剣でつぼを斬って壊せます",
   "more-active-bombs.label": "ばくだんの同時設置数を増やす",
   "more-active-bombs.description": "最大4個のばくだんを同時に置けます",
+  "wallmasters-stay-defeated.label": "ウォールマスターは倒したまま",
+  "wallmasters-stay-defeated.description": "ウォールマスターを倒すと、部屋を出るまで天井から新しく落ちてきません。",
   "section.dialog.title": "会話",
   "section.dialog-pacing.title": "テンポ",
   "dialog-speed.label": "テキスト速度",

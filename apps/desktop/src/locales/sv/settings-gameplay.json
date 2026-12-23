@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Svärd av nivå 2 eller högre kan krossa krukor genom att slå på dem",
   "more-active-bombs.label": "Fler aktiva bomber",
   "more-active-bombs.description": "Placera upp till 4 aktiva bomber samtidigt",
+  "wallmasters-stay-defeated.label": "Wallmasters förblir besegrade",
+  "wallmasters-stay-defeated.description": "När du har besegrat en Wallmaster faller ingen ny från taket förrän du lämnar rummet.",
   "section.dialog.title": "Dialog",
   "section.dialog-pacing.title": "Tempo",
   "dialog-speed.label": "Texthastighet",

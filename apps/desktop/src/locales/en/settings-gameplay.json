@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Level 2 or higher swords can break pots by slashing them",
   "more-active-bombs.label": "More Active Bombs",
   "more-active-bombs.description": "Place up to 4 active bombs at once",
+  "wallmasters-stay-defeated.label": "Wallmasters Stay Defeated",
+  "wallmasters-stay-defeated.description": "Once you defeat a Wallmaster, no more drop from the ceiling until you leave the room.",
   "section.dialog.title": "Dialog",
   "section.dialog-pacing.title": "Pacing",
   "dialog-speed.label": "Text Speed",

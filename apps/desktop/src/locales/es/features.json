@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Atenúa los destellos brillantes del juego para reducir la fatiga visual. Es una opción de accesibilidad que no cambia la jugabilidad.",
   "feature.allowDiving.label": "Permitir bucear con las Aletas Zora",
   "feature.allowDiving.message": "Permite sumergirte para esquivar todo lo que podría golpearte al nadar. Lo activa automáticamente la mazmorra extra, cuya sala de agua está construida en torno a esto.",
+  "feature.wallmastersStayDefeated.label": "Los Wallmaster siguen derrotados",
+  "feature.wallmastersStayDefeated.message": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala. Uno que vuelve a subir sigue regresando.",
   "feature.turnWhileDashing.label": "Girar al correr",
   "feature.turnWhileDashing.message": "Permite girar durante la carrera en vez de mantener la dirección inicial. Cambia la sensación del movimiento, así que déjalo desactivado para igualar el vanilla.",
   "feature.mirrorToDarkworld.label": "Salto del espejo al Mundo Oscuro",

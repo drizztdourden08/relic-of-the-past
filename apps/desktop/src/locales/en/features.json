@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Dims bright flashes in the game to reduce eye strain. An accessibility option that does not change gameplay.",
   "feature.allowDiving.label": "Allow diving with flippers",
   "feature.allowDiving.message": "Lets you duck under anything that would hit you while swimming. Turned on automatically by the extra dungeon, whose water room is built around it.",
+  "feature.wallmastersStayDefeated.label": "Wallmasters stay defeated",
+  "feature.wallmastersStayDefeated.message": "Once you defeat a Wallmaster, no more drop from the ceiling until you leave the room. One that climbs back up still returns.",
   "feature.turnWhileDashing.label": "Turn while dashing",
   "feature.turnWhileDashing.message": "Lets you turn while dashing instead of committing to the initial direction. Changes how movement feels, so leave off for vanilla parity.",
   "feature.mirrorToDarkworld.label": "Mirror warping to the dark world",

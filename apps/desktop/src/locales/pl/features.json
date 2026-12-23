@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Przygasza jasne błyski w grze, aby zmniejszyć zmęczenie oczu. Opcja dostępności, która nie zmienia rozgrywki.",
   "feature.allowDiving.label": "Zezwól na nurkowanie w płetwach",
   "feature.allowDiving.message": "Pozwala schować się pod wszystkim, co by cię trafiło podczas pływania. Włączane automatycznie przez dodatkowy loch, którego sala z wodą jest na tym zbudowana.",
+  "feature.wallmastersStayDefeated.label": "Wallmastery pozostają pokonane",
+  "feature.wallmastersStayDefeated.message": "Po pokonaniu Wallmastera żaden nowy nie spada z sufitu, dopóki nie wyjdziesz z sali. Ten, który sam wraca na sufit, nadal powraca.",
   "feature.turnWhileDashing.label": "Skręcaj podczas biegu",
   "feature.turnWhileDashing.message": "Pozwala skręcać podczas biegu zamiast trzymać się początkowego kierunku. Zmienia odczucie ruchu, więc zostaw wyłączone dla zgodności z oryginałem.",
   "feature.mirrorToDarkworld.label": "Teleport lustrem do Mrocznego Świata",

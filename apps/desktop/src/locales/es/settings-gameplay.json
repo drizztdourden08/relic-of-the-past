@@ -45,6 +45,8 @@
   "break-pots-with-sword.description": "Las espadas de nivel 2 o superior pueden romper vasijas al cortarlas",
   "more-active-bombs.label": "Más bombas activas",
   "more-active-bombs.description": "Coloca hasta 4 bombas activas a la vez",
+  "wallmasters-stay-defeated.label": "Los Wallmaster siguen derrotados",
+  "wallmasters-stay-defeated.description": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala.",
   "section.dialog.title": "Diálogos",
   "section.dialog-pacing.title": "Ritmo",
   "dialog-speed.label": "Velocidad del texto",
