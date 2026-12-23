@@ -25,8 +25,11 @@ import app_en_rom_loader from '../src/locales/en/rom-loader.json';
 import app_en_roms from '../src/locales/en/roms.json';
 import app_en_save_fields from '../src/locales/en/save-fields.json';
 import app_en_save_studio_changes from '../src/locales/en/save-studio-changes.json';
+import app_en_save_studio_checks from '../src/locales/en/save-studio-checks.json';
+import app_en_save_studio_dungeons from '../src/locales/en/save-studio-dungeons.json';
 import app_en_save_studio_items from '../src/locales/en/save-studio-items.json';
 import app_en_save_studio_raw from '../src/locales/en/save-studio-raw.json';
+import app_en_save_studio_story from '../src/locales/en/save-studio-story.json';
 import app_en_save_studio from '../src/locales/en/save-studio.json';
 import app_en_screen_editor from '../src/locales/en/screen-editor.json';
 import app_en_settings_audio from '../src/locales/en/settings-audio.json';
@@ -90,8 +93,11 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'roms', kind: 'app', messages: app_en_roms },
   { locale: 'en', namespace: 'save-fields', kind: 'app', messages: app_en_save_fields },
   { locale: 'en', namespace: 'save-studio-changes', kind: 'app', messages: app_en_save_studio_changes },
+  { locale: 'en', namespace: 'save-studio-checks', kind: 'app', messages: app_en_save_studio_checks },
+  { locale: 'en', namespace: 'save-studio-dungeons', kind: 'app', messages: app_en_save_studio_dungeons },
   { locale: 'en', namespace: 'save-studio-items', kind: 'app', messages: app_en_save_studio_items },
   { locale: 'en', namespace: 'save-studio-raw', kind: 'app', messages: app_en_save_studio_raw },
+  { locale: 'en', namespace: 'save-studio-story', kind: 'app', messages: app_en_save_studio_story },
   { locale: 'en', namespace: 'save-studio', kind: 'app', messages: app_en_save_studio },
   { locale: 'en', namespace: 'screen-editor', kind: 'app', messages: app_en_screen_editor },
   { locale: 'en', namespace: 'settings-audio', kind: 'app', messages: app_en_settings_audio },

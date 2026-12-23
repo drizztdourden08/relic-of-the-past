@@ -32,8 +32,11 @@ import app_ja_rom_loader from '../../src/locales/ja/rom-loader.json';
 import app_ja_roms from '../../src/locales/ja/roms.json';
 import app_ja_save_fields from '../../src/locales/ja/save-fields.json';
 import app_ja_save_studio_changes from '../../src/locales/ja/save-studio-changes.json';
+import app_ja_save_studio_checks from '../../src/locales/ja/save-studio-checks.json';
+import app_ja_save_studio_dungeons from '../../src/locales/ja/save-studio-dungeons.json';
 import app_ja_save_studio_items from '../../src/locales/ja/save-studio-items.json';
 import app_ja_save_studio_raw from '../../src/locales/ja/save-studio-raw.json';
+import app_ja_save_studio_story from '../../src/locales/ja/save-studio-story.json';
 import app_ja_save_studio from '../../src/locales/ja/save-studio.json';
 import app_ja_screen_editor from '../../src/locales/ja/screen-editor.json';
 import app_ja_secrets from '../../src/locales/ja/secrets.json';
@@ -109,8 +112,11 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'roms', kind: 'app', messages: app_ja_roms },
   { locale: 'ja', namespace: 'save-fields', kind: 'app', messages: app_ja_save_fields },
   { locale: 'ja', namespace: 'save-studio-changes', kind: 'app', messages: app_ja_save_studio_changes },
+  { locale: 'ja', namespace: 'save-studio-checks', kind: 'app', messages: app_ja_save_studio_checks },
+  { locale: 'ja', namespace: 'save-studio-dungeons', kind: 'app', messages: app_ja_save_studio_dungeons },
   { locale: 'ja', namespace: 'save-studio-items', kind: 'app', messages: app_ja_save_studio_items },
   { locale: 'ja', namespace: 'save-studio-raw', kind: 'app', messages: app_ja_save_studio_raw },
+  { locale: 'ja', namespace: 'save-studio-story', kind: 'app', messages: app_ja_save_studio_story },
   { locale: 'ja', namespace: 'save-studio', kind: 'app', messages: app_ja_save_studio },
   { locale: 'ja', namespace: 'screen-editor', kind: 'app', messages: app_ja_screen_editor },
   { locale: 'ja', namespace: 'secrets', kind: 'app', messages: app_ja_secrets },

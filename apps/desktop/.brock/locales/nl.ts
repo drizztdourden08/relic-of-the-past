@@ -32,8 +32,11 @@ import app_nl_rom_loader from '../../src/locales/nl/rom-loader.json';
 import app_nl_roms from '../../src/locales/nl/roms.json';
 import app_nl_save_fields from '../../src/locales/nl/save-fields.json';
 import app_nl_save_studio_changes from '../../src/locales/nl/save-studio-changes.json';
+import app_nl_save_studio_checks from '../../src/locales/nl/save-studio-checks.json';
+import app_nl_save_studio_dungeons from '../../src/locales/nl/save-studio-dungeons.json';
 import app_nl_save_studio_items from '../../src/locales/nl/save-studio-items.json';
 import app_nl_save_studio_raw from '../../src/locales/nl/save-studio-raw.json';
+import app_nl_save_studio_story from '../../src/locales/nl/save-studio-story.json';
 import app_nl_save_studio from '../../src/locales/nl/save-studio.json';
 import app_nl_screen_editor from '../../src/locales/nl/screen-editor.json';
 import app_nl_secrets from '../../src/locales/nl/secrets.json';
@@ -109,8 +112,11 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'roms', kind: 'app', messages: app_nl_roms },
   { locale: 'nl', namespace: 'save-fields', kind: 'app', messages: app_nl_save_fields },
   { locale: 'nl', namespace: 'save-studio-changes', kind: 'app', messages: app_nl_save_studio_changes },
+  { locale: 'nl', namespace: 'save-studio-checks', kind: 'app', messages: app_nl_save_studio_checks },
+  { locale: 'nl', namespace: 'save-studio-dungeons', kind: 'app', messages: app_nl_save_studio_dungeons },
   { locale: 'nl', namespace: 'save-studio-items', kind: 'app', messages: app_nl_save_studio_items },
   { locale: 'nl', namespace: 'save-studio-raw', kind: 'app', messages: app_nl_save_studio_raw },
+  { locale: 'nl', namespace: 'save-studio-story', kind: 'app', messages: app_nl_save_studio_story },
   { locale: 'nl', namespace: 'save-studio', kind: 'app', messages: app_nl_save_studio },
   { locale: 'nl', namespace: 'screen-editor', kind: 'app', messages: app_nl_screen_editor },
   { locale: 'nl', namespace: 'secrets', kind: 'app', messages: app_nl_secrets },

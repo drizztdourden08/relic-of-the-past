@@ -32,8 +32,11 @@ import app_pt_rom_loader from '../../src/locales/pt/rom-loader.json';
 import app_pt_roms from '../../src/locales/pt/roms.json';
 import app_pt_save_fields from '../../src/locales/pt/save-fields.json';
 import app_pt_save_studio_changes from '../../src/locales/pt/save-studio-changes.json';
+import app_pt_save_studio_checks from '../../src/locales/pt/save-studio-checks.json';
+import app_pt_save_studio_dungeons from '../../src/locales/pt/save-studio-dungeons.json';
 import app_pt_save_studio_items from '../../src/locales/pt/save-studio-items.json';
 import app_pt_save_studio_raw from '../../src/locales/pt/save-studio-raw.json';
+import app_pt_save_studio_story from '../../src/locales/pt/save-studio-story.json';
 import app_pt_save_studio from '../../src/locales/pt/save-studio.json';
 import app_pt_screen_editor from '../../src/locales/pt/screen-editor.json';
 import app_pt_secrets from '../../src/locales/pt/secrets.json';
@@ -109,8 +112,11 @@ const layers: readonly Layer[] = [
   { locale: 'pt', namespace: 'roms', kind: 'app', messages: app_pt_roms },
   { locale: 'pt', namespace: 'save-fields', kind: 'app', messages: app_pt_save_fields },
   { locale: 'pt', namespace: 'save-studio-changes', kind: 'app', messages: app_pt_save_studio_changes },
+  { locale: 'pt', namespace: 'save-studio-checks', kind: 'app', messages: app_pt_save_studio_checks },
+  { locale: 'pt', namespace: 'save-studio-dungeons', kind: 'app', messages: app_pt_save_studio_dungeons },
   { locale: 'pt', namespace: 'save-studio-items', kind: 'app', messages: app_pt_save_studio_items },
   { locale: 'pt', namespace: 'save-studio-raw', kind: 'app', messages: app_pt_save_studio_raw },
+  { locale: 'pt', namespace: 'save-studio-story', kind: 'app', messages: app_pt_save_studio_story },
   { locale: 'pt', namespace: 'save-studio', kind: 'app', messages: app_pt_save_studio },
   { locale: 'pt', namespace: 'screen-editor', kind: 'app', messages: app_pt_screen_editor },
   { locale: 'pt', namespace: 'secrets', kind: 'app', messages: app_pt_secrets },
