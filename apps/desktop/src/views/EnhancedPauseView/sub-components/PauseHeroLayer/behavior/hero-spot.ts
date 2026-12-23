@@ -4,20 +4,21 @@ import type { ScreenPoint } from '../../../EnhancedPauseView.type';
 import { CENTRE_ZOOM, HERO_BODY, MENU_RIGHT_EDGE } from '../PauseHeroLayer.constants';
 import type { HeroSpot, PauseHeroPlace } from '../PauseHeroLayer.type';
 
-const centreX = (view: Size): number => {
-  const half = (HERO_BODY.w * CENTRE_ZOOM) / 2;
-  const middle = view.w / 2;
-  const clear = MENU_RIGHT_EDGE + half;
-  return clear + half <= view.w ? Math.max(middle, clear) : middle;
-};
+const zoomBeside = (view: Size): number =>
+  Math.min(CENTRE_ZOOM, Math.floor((view.w - MENU_RIGHT_EDGE) / HERO_BODY.w));
 
-const centreSpot = (view: Size): HeroSpot => ({
-  origin: {
-    x: Math.round(centreX(view) - (HERO_BODY.w * CENTRE_ZOOM) / 2),
-    y: Math.round((view.h - HERO_BODY.h * CENTRE_ZOOM) / 2),
-  },
-  zoom: CENTRE_ZOOM,
-});
+const centreSpot = (view: Size): HeroSpot | null => {
+  const zoom = zoomBeside(view);
+  if (zoom < 1) return null;
+  const width = HERO_BODY.w * zoom;
+  return {
+    origin: {
+      x: Math.round(Math.max(view.w / 2, MENU_RIGHT_EDGE + width / 2) - width / 2),
+      y: Math.round((view.h - HERO_BODY.h * zoom) / 2),
+    },
+    zoom,
+  };
+};
 
 const heroSpot = (hero: PauseHeroPlace, anchor: ScreenPoint | null, view: Size): HeroSpot | null => {
   if (hero === 'centre') return centreSpot(view);
