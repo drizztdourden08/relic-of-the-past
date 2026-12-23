@@ -1,0 +1,25 @@
+/* @layer shared-hud @kind logic */
+import { momentEntries } from '../entries';
+import { slotName } from '../moment';
+import { pageRootAt } from '../pages';
+import type { MeasureContext } from '../../engine/engine.type';
+import type { MenuMoment } from '../moment.type';
+import type { HudMenuLayoutInput } from '../menu-view.type';
+
+const measureMenu = (moment: MenuMoment, { words, filledSlots }: HudMenuLayoutInput): MeasureContext => {
+  const { scope, located, data } = moment;
+  return {
+    scope: scope.numbers,
+    words,
+    filledSlots,
+    menu: {
+      scope,
+      cursor: { address: located?.address ?? null, list: located?.list ?? null, entry: located?.entry?.id ?? null },
+      entriesOf: (list, level) => momentEntries(list, moment, level),
+      pageAt: (level) => pageRootAt(moment, level),
+      slotName: (slot) => slotName(data, slot),
+    },
+  };
+};
+
+export { measureMenu };
