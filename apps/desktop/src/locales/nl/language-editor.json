@@ -263,6 +263,7 @@
   "row.unsaved": "Niet opgeslagen",
   "save-status.lines": "{count, plural, one {# regel niet opgeslagen} other {# regels niet opgeslagen}}",
   "save-status.not-built": "Opgeslagen, maar de speltekst kon niet worden gemaakt: {reason}",
+  "save-status.not-kept": "Geen ruimte voor een kopie van je wijzigingen. Sla op voordat je de app sluit.",
   "save-status.read-only": "Alleen-lezen",
   "save-status.saved": "Opgeslagen",
   "save-status.saving": "Opslaan...",

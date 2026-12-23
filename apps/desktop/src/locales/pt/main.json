@@ -1,4 +1,8 @@
 {
+  "unsaved.message": "O editor de idiomas tem texto que não foi salvo.",
+  "unsaved.detail": "Não havia espaço para uma cópia. Se você fechar agora, esse texto será perdido.",
+  "unsaved.stay": "Voltar",
+  "unsaved.leave": "Fechar mesmo assim",
   "documents.tooLarge": "O arquivo é maior do que um pacote permite",
   "hub.signIn.cannotStore": "Este sistema não consegue guardar um login criptografado.",
   "hub.token.noContext": "O armazenamento de login ainda não está pronto.",

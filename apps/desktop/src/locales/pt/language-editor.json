@@ -263,6 +263,7 @@
   "row.unsaved": "Não salva",
   "save-status.lines": "{count, plural, one {# linha não salva} other {# linhas não salvas}}",
   "save-status.not-built": "Salvo, mas não foi possível criar o texto do jogo: {reason}",
+  "save-status.not-kept": "Não há espaço para uma cópia das suas alterações. Salve antes de fechar o app.",
   "save-status.read-only": "Somente leitura",
   "save-status.saved": "Salvo",
   "save-status.saving": "Salvando...",

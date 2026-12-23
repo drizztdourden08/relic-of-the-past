@@ -1,4 +1,8 @@
 {
+  "unsaved.message": "Edytor języka zawiera niezapisany tekst.",
+  "unsaved.detail": "Nie było miejsca na kopię. Jeśli zamkniesz teraz, ten tekst przepadnie.",
+  "unsaved.stay": "Wróć",
+  "unsaved.leave": "Zamknij mimo to",
   "documents.tooLarge": "Plik jest większy, niż może być paczka",
   "hub.signIn.cannotStore": "Ten system nie może przechowywać logowania w postaci szyfrowanej.",
   "hub.token.noContext": "Magazyn logowania nie jest jeszcze gotowy.",

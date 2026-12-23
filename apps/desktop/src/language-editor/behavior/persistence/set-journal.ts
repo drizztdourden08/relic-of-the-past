@@ -1,37 +1,12 @@
 /* @layer renderer-components @kind logic */
 import type { LanguageSet } from '@rotp/languages';
+import { keepText } from '../kept-text';
+import { journalShapes } from './journal-shapes';
+import { setChangesOf } from './set-changes-of';
 import { SET_JOURNAL_PREFIX } from './set-journal.constants';
+import { setWithChanges } from './set-with-changes';
 
-const isLanguageSet = (value: unknown, id: string): value is LanguageSet =>
-  typeof value === 'object' && value !== null
-  && 'id' in value && value.id === id
-  && 'dialogue' in value && Array.isArray(value.dialogue);
-
-const read = (id: string): LanguageSet | null => {
-  try {
-    const raw = localStorage.getItem(`${SET_JOURNAL_PREFIX}${id}`);
-    const parsed: unknown = raw === null ? null : JSON.parse(raw);
-    return isLanguageSet(parsed, id) ? parsed : null;
-  } catch {
-    return null;
-  }
-};
-
-const write = (set: LanguageSet): void => {
-  try {
-    localStorage.setItem(`${SET_JOURNAL_PREFIX}${set.id}`, JSON.stringify(set));
-  } catch {
-    return;
-  }
-};
-
-const remove = (id: string): void => {
-  try {
-    localStorage.removeItem(`${SET_JOURNAL_PREFIX}${id}`);
-  } catch {
-    return;
-  }
-};
+const keyOf = (id: string): string => `${SET_JOURNAL_PREFIX}${id}`;
 
 const ids = (): string[] => {
   try {
@@ -42,6 +17,23 @@ const ids = (): string[] => {
     return [];
   }
 };
+
+const read = (id: string, stored: LanguageSet | null): LanguageSet | null => {
+  try {
+    const raw = localStorage.getItem(keyOf(id));
+    const parsed: unknown = raw === null ? null : JSON.parse(raw);
+    const set = stored !== null && journalShapes.isSetChanges(parsed, id) ? setWithChanges(stored, parsed) : parsed;
+    return journalShapes.isWholeSet(set, id) ? set : null;
+  } catch {
+    return null;
+  }
+};
+
+const write = (set: LanguageSet, stored: LanguageSet | null): void => {
+  keepText(keyOf(set.id), JSON.stringify(stored === null ? set : setChangesOf(set, stored)));
+};
+
+const remove = (id: string): void => { keepText(keyOf(id), null); };
 
 const setJournal = { ids, read, write, remove };
 

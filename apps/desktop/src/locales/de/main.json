@@ -1,4 +1,8 @@
 {
+  "unsaved.message": "Im Spracheditor gibt es Text, der nicht gespeichert ist.",
+  "unsaved.detail": "Es war kein Platz für eine Kopie. Wenn du jetzt schließt, geht dieser Text verloren.",
+  "unsaved.stay": "Zurück zum Editor",
+  "unsaved.leave": "Trotzdem schließen",
   "documents.tooLarge": "Die Datei ist größer als ein Paket sein darf",
   "hub.signIn.cannotStore": "Dieses System kann eine Anmeldung nicht verschlüsselt speichern.",
   "hub.token.noContext": "Der Anmeldespeicher ist noch nicht bereit.",

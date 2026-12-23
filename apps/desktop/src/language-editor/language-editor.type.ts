@@ -32,6 +32,7 @@ type LanguageEditorState = LanguageEditorActions & {
   text: EntryText;
   work: SetWork;
   unsavedLines: number;
+  unkept: boolean;
 };
 
 export type {

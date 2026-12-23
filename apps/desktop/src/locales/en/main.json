@@ -1,4 +1,8 @@
 {
+  "unsaved.message": "The language editor has text that is not saved.",
+  "unsaved.detail": "There was no room to keep a copy. Close now and that text is lost.",
+  "unsaved.stay": "Go back",
+  "unsaved.leave": "Close anyway",
   "documents.tooLarge": "The file is larger than a pack may be",
   "hub.signIn.cannotStore": "This system cannot keep a sign-in encrypted.",
   "hub.token.noContext": "The sign-in store is not ready yet.",

@@ -263,6 +263,7 @@
   "row.unsaved": "Inte sparad",
   "save-status.lines": "{count, plural, one {# rad inte sparad} other {# rader inte sparade}}",
   "save-status.not-built": "Sparat, men speltexten kunde inte skapas: {reason}",
+  "save-status.not-kept": "Det finns ingen plats för en kopia av dina ändringar. Spara innan du stänger appen.",
   "save-status.read-only": "Skrivskyddad",
   "save-status.saved": "Sparad",
   "save-status.saving": "Sparar...",

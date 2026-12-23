@@ -3,6 +3,7 @@ import { useSettings, useShowFlags } from '@drizztdourden08/brock-react';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import { GameSessionContext } from '@app/contexts/game-session-context';
 import { useLiveAspect } from '@app/hooks/useLiveAspect';
+import { useLeaveGuard } from '@app/language-editor/behavior/persistence/useLeaveGuard';
 import type { AppSettings } from '@app/settings.type';
 import { useOrientationLock } from '@app/hooks/useOrientationLock';
 import { isMobileHost } from '@app/platform/is-mobile-host';
@@ -20,6 +21,7 @@ const MainWindowSession = (props: GameSessionProps) => {
   useOrientationLock();
   useLiveAspect();
   useMarkedRebuilds();
+  useLeaveGuard();
   const value = useGameSessionValue();
   return (
     <GameSessionContext.Provider value={value}>

@@ -5,27 +5,29 @@ import { getLanguageSet } from '@app/storage/languages-store';
 import { pendingSets } from './pending-sets';
 import { setJournal } from './set-journal';
 
-const unsavedSetOf = (id: string): LanguageSet | null => {
+const unsavedSetOf = (id: string, stored: LanguageSet | null): LanguageSet | null => {
   const held = pendingSets.get(id);
   if (held) return held;
-  const kept = setJournal.read(id);
+  if (stored) pendingSets.startFrom(stored);
+  const kept = setJournal.read(id, stored);
   if (kept) pendingSets.put(kept);
   return kept;
 };
 
-const storedSetOf = async (id: string, unsaved: LanguageSet | null): Promise<LanguageSet | null> => {
+const editedSetOf = async (id: string): Promise<LanguageSet | null> => {
   try {
-    return await getLanguageSet(id);
+    const stored = await getLanguageSet(id);
+    return stored ? unsavedSetOf(id, stored) ?? stored : null;
   } catch (err) {
+    const unsaved = unsavedSetOf(id, null);
     if (unsaved) return unsaved;
     throw err;
   }
 };
 
 const loadWorkingSet = async (id: string, readOnly: boolean): Promise<LanguageSet | null> => {
-  const unsaved = readOnly ? null : unsavedSetOf(id);
-  const stored = await storedSetOf(id, unsaved);
-  return stored ? foldLegacyVariables(unsaved ?? stored) : null;
+  const set = await (readOnly ? getLanguageSet(id) : editedSetOf(id));
+  return set ? foldLegacyVariables(set) : null;
 };
 
 export { loadWorkingSet };

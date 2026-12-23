@@ -2,14 +2,13 @@
 import { pendingSets } from './pending-sets';
 import { queueSetJob } from './queue-set-job';
 import { saveFailureOf } from './save-failure-of';
-import { setJournal } from './set-journal';
 
 const saveOnce = async (id: string): Promise<string | null> => {
   const snapshot = pendingSets.get(id);
   if (snapshot === null) return null;
   const failure = await saveFailureOf(snapshot);
   if (failure === null) pendingSets.settle(snapshot);
-  else setJournal.write(pendingSets.get(id) ?? snapshot);
+  else pendingSets.keep(id);
   return failure;
 };
 

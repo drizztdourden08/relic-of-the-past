@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { Token } from '@rotp/languages';
+import { keepText } from '../kept-text';
 import { LINE_DRAFTS_PREFIX, NO_SET_WORK, NO_WORK } from './line-work.constants';
 import type { LineWork, SetWork } from './line-work.type';
 
@@ -23,12 +24,7 @@ const read = (setId: string): SetWork => {
 
 const write = (setId: string, lines: SetWork): void => {
   const unsaved = Object.entries(lines).flatMap(([id, work]) => (work.tokens === null ? [] : [[id, work.tokens]]));
-  try {
-    if (unsaved.length === 0) localStorage.removeItem(`${LINE_DRAFTS_PREFIX}${setId}`);
-    else localStorage.setItem(`${LINE_DRAFTS_PREFIX}${setId}`, JSON.stringify(Object.fromEntries(unsaved)));
-  } catch {
-    return;
-  }
+  keepText(`${LINE_DRAFTS_PREFIX}${setId}`, unsaved.length === 0 ? null : JSON.stringify(Object.fromEntries(unsaved)));
 };
 
 const lineDrafts = { read, write };

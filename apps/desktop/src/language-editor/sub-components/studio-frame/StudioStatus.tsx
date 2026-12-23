@@ -5,7 +5,7 @@ import { SaveStatusBadge } from '../SaveStatusBadge';
 import type { StudioStatusProps } from './studio-frame.type';
 
 const StudioStatus = (props: StudioStatusProps) => {
-  const { exportStatus, blocking, checking, ...save } = props;
+  const { exportStatus, blocking, checking, unkept, ...save } = props;
   const t = useT();
   const bake = blocking === 0
     ? t('language-editor:bake.ready')
@@ -17,6 +17,7 @@ const StudioStatus = (props: StudioStatusProps) => {
       <Status tone={blocking === 0 ? 'success' : 'warning'}>
         {checking ? t('language-editor:bake.checking') : bake}
       </Status>
+      {unkept && <Status tone="danger">{t('language-editor:save-status.not-kept')}</Status>}
       <SaveStatusBadge {...save} />
     </>
   );

@@ -9,6 +9,7 @@ type StudioStatusProps = SaveStatusBadgeProps & {
   exportStatus: string | null;
   blocking: number;
   checking: boolean;
+  unkept: boolean;
 };
 
 type SetPropertiesProps = {

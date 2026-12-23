@@ -263,6 +263,7 @@
   "row.unsaved": "Sin guardar",
   "save-status.lines": "{count, plural, one {# línea sin guardar} other {# líneas sin guardar}}",
   "save-status.not-built": "Guardado, pero no se pudo crear el texto del juego: {reason}",
+  "save-status.not-kept": "No hay espacio para una copia de tus cambios. Guarda antes de cerrar la aplicación.",
   "save-status.read-only": "Solo lectura",
   "save-status.saved": "Guardado",
   "save-status.saving": "Guardando...",

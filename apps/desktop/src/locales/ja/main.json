@@ -1,4 +1,8 @@
 {
+  "unsaved.message": "言語エディターに保存されていないテキストがあります。",
+  "unsaved.detail": "コピーを残す空きがありませんでした。今閉じると、そのテキストは失われます。",
+  "unsaved.stay": "戻る",
+  "unsaved.leave": "閉じる",
   "documents.tooLarge": "ファイルがパックの上限を超えています",
   "hub.signIn.cannotStore": "このシステムではサインイン情報を暗号化して保持できません。",
   "hub.token.noContext": "サインインストアの準備がまだできていません。",

@@ -263,6 +263,7 @@
   "row.unsaved": "Niezapisane",
   "save-status.lines": "{count, plural, one {# linia niezapisana} few {# linie niezapisane} many {# linii niezapisanych} other {# linii niezapisanych}}",
   "save-status.not-built": "Zapisano, ale nie udało się utworzyć tekstu gry: {reason}",
+  "save-status.not-kept": "Brak miejsca na kopię zmian. Zapisz przed zamknięciem aplikacji.",
   "save-status.read-only": "Tylko do odczytu",
   "save-status.saved": "Zapisano",
   "save-status.saving": "Zapisywanie...",

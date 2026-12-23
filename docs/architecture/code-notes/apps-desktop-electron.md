@@ -121,6 +121,10 @@ The WebHID and WebUSB choosers on the main window session. The USB device choose
 
 A Node fs `FileStore` for the main process itself, rooted at the same Data folder that the renderer reaches over IPC. It is called in process, so a domain module from `apps/desktop/src/storage` can run inside a handler with no renderer round trip.
 
+## apps/desktop/electron/lifecycle/ask-before-unload.ts
+
+The page holds a close only when unsaved text could not be stored. Electron shows no question of its own for that, so the main process asks. A hidden launch closes at once, because nobody can answer.
+
 ## apps/desktop/electron/main.ts
 
 The main process entry. Its top level runs in a fixed order, and each step depends on the ones before it:
