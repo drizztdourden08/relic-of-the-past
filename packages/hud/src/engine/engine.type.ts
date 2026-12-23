@@ -2,7 +2,7 @@
 import type { HudMenuEntry, HudMenuScope, HudWordsReader } from '../menu/menu-data.type';
 import type { HudList, HudListName } from '../types/hud-interact';
 import type { HudContainer, HudNode } from '../types/hud-node';
-import type { Rect } from '../layouts/geometry.type';
+import type { Rect, Size } from '../layouts/geometry.type';
 
 type Scope = Readonly<Record<string, number>>;
 
@@ -24,6 +24,7 @@ interface MeasureContext {
   scope?: Scope;
   words?: HudWordsReader;
   menu?: MeasureMenu;
+  sizes?: Map<HudNode, Size>;
 }
 
 interface PlacedNode {
