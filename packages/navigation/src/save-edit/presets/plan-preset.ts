@@ -11,6 +11,7 @@ import { presetOutcome } from './preset-outcome';
 import { INTRO_CHECK_IDS, PRE_RESCUE_CHECK_IDS, RESCUE_CHECK_ID } from './presets.constants';
 import { requirementClosure } from './requirement-closure';
 import { runSteps } from './run-steps';
+import { startBlock } from './start-block';
 import { targetDungeon } from './target-dungeon';
 import { targetGoals } from './target-goals';
 import type { FillMode, PlacedTarget, PresetPlan, PresetRequest, PresetWork } from './preset.type';
@@ -34,13 +35,15 @@ const planPlaced = (work: PresetWork, target: PlacedTarget, mode: FillMode): voi
  * Plans a preset as one change for the draft. Minimal hands over only what the target's
  * entrance and boss ask for; as played first collects what a normal run holds on arrival.
  * Both leave the rescue behind unless the target comes before it. A loadout sets gear only.
- * Nothing is taken away, so a file that holds more keeps it.
+ * Nothing is taken away, so a file that holds more keeps it, unless the plan starts from an
+ * empty file.
  */
-const planPreset = ({ target, mode, block }: PresetRequest): PresetPlan => {
-  const work: PresetWork = { scratch: block.slice(), refused: [], handled: new Set() };
+const planPreset = ({ target, mode, block, start = 'file' }: PresetRequest): PresetPlan => {
+  const from = startBlock(block, start);
+  const work: PresetWork = { scratch: from.slice(), refused: [], handled: new Set() };
   if (target.kind === 'loadout') LOADOUTS[target.loadoutId](work.scratch);
   else planPlaced(work, target, mode);
-  return presetOutcome(block, work);
+  return presetOutcome(block, from, work);
 };
 
 export { planPreset };

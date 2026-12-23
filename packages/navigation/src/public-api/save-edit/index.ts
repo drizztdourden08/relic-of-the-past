@@ -2,7 +2,7 @@
 export { crossWarnings, settleLinks } from '../../save-edit/linked-rules';
 export { LOADOUTS, listPresets, planPreset } from '../../save-edit/presets';
 export type {
-  FillMode, LoadoutId, PresetGroup, PresetPlan, PresetRefusal, PresetRequest, PresetTarget, SavePreset,
+  FillMode, LoadoutId, PresetGroup, PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetTarget, SavePreset,
 } from '../../save-edit/presets';
 export {
   blockCompletedChecks, blockInventory, blockReaders, checkWritesOf, checksPlan, dungeonChecks, dungeonPlan, dungeonsPlan, neededChecks,

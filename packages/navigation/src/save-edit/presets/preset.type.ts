@@ -14,6 +14,9 @@ type PresetTarget =
 /** A target with a place in the run: every one but a loadout. */
 type PlacedTarget = Exclude<PresetTarget, { kind: 'loadout' }>;
 
+/** Where a preset starts: the file as it is, or a new game, with or without the file's counters and deaths. */
+type PresetStart = 'file' | 'empty' | 'empty-kept';
+
 type FillMode = 'as-played' | 'minimal';
 
 type PresetGroup = 'light' | 'dark' | 'story' | 'loadout';
@@ -29,6 +32,7 @@ interface PresetRequest {
   target: PresetTarget;
   mode: FillMode;
   block: Uint8Array;
+  start?: PresetStart;
 }
 
 interface PresetRefusal {
@@ -80,5 +84,5 @@ interface SphereOrder {
 
 export type {
   FileState, FillMode, Granter, ItemGrant, Loadout, LoadoutId, PlacedTarget, PlayedCheck, PresetGroup, PresetPlan, PresetRefusal,
-  PresetRequest, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder,
+  PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder,
 };

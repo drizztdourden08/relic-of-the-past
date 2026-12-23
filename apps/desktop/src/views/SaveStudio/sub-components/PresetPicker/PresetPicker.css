@@ -1,0 +1,11 @@
+/* @layer renderer-components @kind style */
+.preset-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-lg);
+  min-block-size: 0;
+}
+
+.preset-picker__preview {
+  min-inline-size: 0;
+}

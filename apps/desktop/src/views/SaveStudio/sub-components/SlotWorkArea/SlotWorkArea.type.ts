@@ -35,10 +35,17 @@ interface SidePanelBodyProps {
   onGoTo: (fieldId: string) => void;
 }
 
+interface PresetsLayerProps {
+  open: boolean;
+  session: SaveSession;
+  locked: boolean;
+  onClose: () => void;
+}
+
 interface DraftStatusProps {
   pending: number;
   warnings: number;
   notice: SlotNotice | null;
 }
 
-export type { DraftStatusProps, SidePanelBodyProps, SlotBodyProps, SlotWorkAreaProps };
+export type { DraftStatusProps, PresetsLayerProps, SidePanelBodyProps, SlotBodyProps, SlotWorkAreaProps };

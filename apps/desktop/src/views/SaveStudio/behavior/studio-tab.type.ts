@@ -75,6 +75,7 @@ interface PaneActionsParams {
   actions: SlotActions;
   session: SaveSession;
   onSave: () => void;
+  onPresets: () => void;
 }
 
 interface StudioSessionParams {
