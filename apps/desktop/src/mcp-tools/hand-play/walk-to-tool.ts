@@ -6,7 +6,7 @@ import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { missText } from './miss-text';
 import { moveToPoint } from './move-to-point';
 import { onScreen } from './on-screen';
-import { readLiveScreen } from './read-live-screen';
+import { playLiveScreen } from './play-live-screen';
 import { withPad } from './with-pad';
 
 const walkToTool = defineMcpTool({
@@ -15,9 +15,9 @@ const walkToTool = defineMcpTool({
     + 'world pixels, the same frame as position.world of rotp_game_state and the positions of rotp_list_exits and '
     + 'rotp_list_items. The route only uses tiles where his body fits. The reply says where he ended (end), how far '
     + 'that is from the point in pixels (walk.distance) and why he stopped (walk.reason): arrived (within 2 pixels), '
-    + 'nearest, blocked, no-path, screen-changed, dialogue, not-in-play, frame-limit or core-stopped. nearest means '
-    + 'his body does not fit at the point, so he stands on the closest tile that holds him (walk.aim); the call is '
-    + 'ok only when that tile covers the point (walk.aim.covers). place:true sets the position on this same screen '
+    + 'nearest, blocked, no-path, screen-changed, dialogue, menu, not-in-play, frame-limit or core-stopped. '
+    + 'nearest means his body does not fit at the point, so he stands on the closest tile that holds him (walk.aim); '
+    + 'the call is ok only when that tile covers the point (walk.aim.covers). place:true sets the position on this same screen '
     + 'when the walk does not arrive.',
   destructive: true,
   args: {
@@ -29,7 +29,7 @@ const walkToTool = defineMcpTool({
     const x = toolArg.number(args.x);
     const y = toolArg.number(args.y);
     if (x === undefined || y === undefined) return { ok: false, error: 'x and y are world pixels, as numbers' };
-    const live = readLiveScreen(core);
+    const live = playLiveScreen(core);
     if (!onScreen(live, { x, y })) {
       return { ok: false, error: 'the point is not on the screen Link is on', screenOrigin: live.screen.origin };
     }

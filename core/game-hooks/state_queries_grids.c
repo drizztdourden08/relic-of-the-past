@@ -14,32 +14,14 @@ static uint8 g_nav_overworld_grid[64 * 64];
 void AttrGridState_Snapshot(void);  // attr_grid_state.c
 void AttrGridState_Restore(void);   // attr_grid_state.c
 
-EMSCRIPTEN_KEEPALIVE
-int WasmBuildOverworldAttrGrid(int screen_idx) {
-  // Use a 64-wide uint16 buffer (stride matches what DecompressAndDrawOneQuadrant expects).
-  // The function writes 32×32 Map16 tile IDs with row stride 64.
-  static uint16 nav_map16_buf[64 * 32];
-
-  if (!NavQueryGate()) {
-    memset(g_nav_overworld_grid, 0, sizeof(g_nav_overworld_grid));
-    return (int)g_nav_overworld_grid;
-  }
-
-  // The decode step below writes through a fixed WRAM scratch span (attr_grid_state.c has the
-  // full account) that a real screen load always leaves overwritten before it's read again. Even so,
-  // this query has no business leaving that decode sitting in the live run's WRAM once it's done.
-  AttrGridState_Snapshot();
-
-  map16_decode_last = 0xffff;
-  Overworld_DecompressAndDrawOneQuadrant(nav_map16_buf, screen_idx);
-
+static void WriteAttrsOfMap16(const uint16 *map16) {
   // Convert 32×32 Map16 → 64×64 collision attrs
   const uint16 *map16ToMap8 = GetMap16toMap8Table();
   const uint8 *map8ToAttr = GetMap8toTileAttr();
 
   for (int row16 = 0; row16 < 32; row16++) {
     for (int col16 = 0; col16 < 32; col16++) {
-      uint16 tile16 = nav_map16_buf[row16 * 64 + col16];
+      uint16 tile16 = map16[row16 * 64 + col16];
       int base = tile16 * 4;
       int gr = row16 * 2, gc = col16 * 2;
 
@@ -65,8 +47,39 @@ int WasmBuildOverworldAttrGrid(int screen_idx) {
       g_nav_overworld_grid[(gr + 1) * 64 + gc + 1] = a_br;
     }
   }
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmBuildOverworldAttrGrid(int screen_idx) {
+  // Use a 64-wide uint16 buffer (stride matches what DecompressAndDrawOneQuadrant expects).
+  // The function writes 32×32 Map16 tile IDs with row stride 64.
+  static uint16 nav_map16_buf[64 * 32];
+
+  if (!NavQueryGate()) {
+    memset(g_nav_overworld_grid, 0, sizeof(g_nav_overworld_grid));
+    return (int)g_nav_overworld_grid;
+  }
+
+  // The decode step below writes through a fixed WRAM scratch span (attr_grid_state.c has the
+  // full account) that a real screen load always leaves overwritten before it's read again. Even so,
+  // this query has no business leaving that decode sitting in the live run's WRAM once it's done.
+  AttrGridState_Snapshot();
+
+  map16_decode_last = 0xffff;
+  Overworld_DecompressAndDrawOneQuadrant(nav_map16_buf, screen_idx);
+
+  WriteAttrsOfMap16(nav_map16_buf);
 
   AttrGridState_Restore();
+  return (int)g_nav_overworld_grid;
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmDevLiveOverworldAttrGrid(int col16, int row16) {
+  const bool is_quarter = (col16 == 0 || col16 == 32) && (row16 == 0 || row16 == 32);
+  if (!NavQueryGate() || player_is_indoors || !is_quarter)
+    return 0;
+  WriteAttrsOfMap16(overworld_tileattr + row16 * 64 + col16);
   return (int)g_nav_overworld_grid;
 }
 

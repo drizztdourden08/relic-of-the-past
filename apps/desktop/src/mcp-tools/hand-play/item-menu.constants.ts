@@ -19,7 +19,7 @@ const BOTTLES_RAM = 0xf35c;
 const BOTTLE_COUNT = 4;
 const SHARED_SLOT_VALUES: Readonly<Record<string, readonly number[]>> = { shovel: [1], flute: [2, 3] };
 
-const MENU_NEEDS_PLAY = 'the item menu only opens in normal play: call rotp_wait_until play first';
+const MENU_NEEDS_PLAY = 'a Y item and the item menu need normal play, so nothing was pressed: call rotp_wait_until play first';
 const APP_MENU_ON = 'the Modern HUD style draws the pause menu, so this tool cannot pick an item in it: choose another HUD '
   + 'style for the profile, then call again';
 const MENU_MISSED = 'the item menu never reached that item; the menu is closed again and nothing was used';

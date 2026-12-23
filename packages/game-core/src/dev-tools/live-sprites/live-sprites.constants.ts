@@ -17,7 +17,7 @@ const SPRITE_RAM = {
   bumpDamage: 0xcd2,
 } as const;
 
-const PLACED_SPRITES = { table: 0x1df80, length: 0x1000, overlordMin: 0xf4 } as const;
+const PLACED_SPRITES = { table: 0x1df80, length: 0x1000, overlordMin: 0xf4, started: 0x1ef80, startedLength: 0x200 } as const;
 
 const ALIVE_STATES: readonly number[] = [9, 10, 11];
 const BUMP_DAMAGE_MASK = 0x0f;

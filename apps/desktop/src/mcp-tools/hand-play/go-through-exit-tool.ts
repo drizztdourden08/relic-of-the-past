@@ -19,10 +19,10 @@ const goThroughExitTool = defineMcpTool({
   description: 'Takes an exit of the screen Link is on by holding the pad direction of that exit until the game itself '
     + 'changes screen or room, or the frame limit passes. It writes no position: the game runs its own transition. Call '
     + 'rotp_stand_at_exit with the same id first. The reply has from and to (screenId, screenName, gameId, world), '
-    + 'expected (the target of the exit), frames, transitions, reason (changed, passed, dialogue, blocked, frame-limit, '
-    + 'core-stopped) and matched. matched is true when the screen reached is the expected one; for an exit inside the '
-    + 'same room (sameRoom) it is true when Link went through it. A false matched is a failed call. direction overrides '
-    + 'the pad direction; frames is the limit, 600 by default.',
+    + 'expected (the target of the exit), frames, transitions, reason (changed, passed, dialogue, menu, blocked, '
+    + 'frame-limit, core-stopped, still-loading, link-dead, not-in-play) and matched. matched is true when '
+    + 'the screen reached is the expected one; for an exit inside the same room (sameRoom) it is true when Link '
+    + 'went through it. A false matched is a failed call. direction overrides the pad direction; frames is the limit, 600 by default.',
   destructive: true,
   args: {
     id: { type: 'string', label: 'exit id from rotp_list_exits' },

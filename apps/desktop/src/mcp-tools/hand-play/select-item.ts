@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { devGates, devMemory, devTeleport, TELEPORT_CODE } from '@rotp/game-core';
+import { devGates, devMemory, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
 import { closeItemMenu } from './close-item-menu';
 import { ITEM_Y_RAM } from './ground-items.constants';
@@ -7,16 +7,16 @@ import type { ItemPick, Pad } from './hand-play.type';
 import { itemMenuState } from './item-menu-state';
 import { APP_MENU_ON, MENU_MAX_MOVES, MENU_MISSED, MENU_NEEDS_PLAY, MENU_STUCK } from './item-menu.constants';
 import { menuPad } from './menu-pad';
+import { openReport } from './open-report';
 import { ownsItem } from './owns-item';
 
 const isSelected = (core: DevCore, slot: number): boolean => devMemory.read(core, 'ram', ITEM_Y_RAM) === slot;
 
 const refusalOf = (core: DevCore, pick: ItemPick): string | null => {
+  if (openReport(core).code !== TELEPORT_CODE.ok) return MENU_NEEDS_PLAY;
   if (devGates.appMenu(core)) return APP_MENU_ON;
   if (!ownsItem(core, pick)) return `Link does not have the ${pick.item}, so the item menu was not opened`;
-  if (itemMenuState.isUp(core)) return MENU_NEEDS_PLAY;
-  if (isSelected(core, pick.slot)) return null;
-  return devTeleport.playState(core).code === TELEPORT_CODE.ok ? null : MENU_NEEDS_PLAY;
+  return null;
 };
 
 const moveCursor = async (core: DevCore, pad: Pad, slot: number): Promise<boolean> => {

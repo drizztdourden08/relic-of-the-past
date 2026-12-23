@@ -12,8 +12,8 @@ interface ItemPick {
 }
 
 type WalkStop =
-  | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'not-in-play' | 'frame-limit'
-  | 'core-stopped';
+  | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play'
+  | 'frame-limit' | 'core-stopped';
 
 interface WalkAim {
   tile: GridPos;

@@ -9,8 +9,9 @@ import {
   ITEM_SLOTS, ITEM_Y_RAM, USE_FRAMES, USE_IDLE_FRAMES,
 } from './ground-items.constants';
 import { CORE_STOPPED, DIRECTION_OPTIONS } from './hand-play.constants';
+import { itemCounters } from './item-counters';
+import { itemRefusal } from './item-refusal';
 import { ITEM_NAMES } from './item-use-tool.constants';
-import { openReport } from './open-report';
 import { playButton } from './play-button';
 import { selectItem } from './select-item';
 import { withPad } from './with-pad';
@@ -22,8 +23,10 @@ const itemUseTool = defineMcpTool({
     + 'closes the menu; the menu is closed again on a failure too. An item Link does not own fails before the menu opens, '
     + 'and so does every item while the Modern HUD style draws the pause menu. It then taps direction to face that way '
     + '(optional), holds Y for frames (3 by default; hold longer for the hookshot or the rods to finish) and runs then '
-    + 'frames with nothing held (30 by default). Sword, spin, dash, lift, throw and talking are rotp_action; a raw '
-    + 'button sequence is rotp_press.',
+    + 'frames with nothing held (30 by default). ok means that Y was pressed with the item selected; whether the '
+    + 'item hit or worked shows in before and after (hearts, magic, rupees, bombs, arrows, keys, and the bottle) and in '
+    + 'rotp_list_sprites or a picture. An empty bottle and any item a bunny cannot use are refused. Sword, spin, dash, '
+    + 'lift, throw and talking are rotp_action; a raw button sequence is rotp_press.',
   destructive: true,
   args: {
     item: { type: 'string', label: 'item name, such as hammer or hookshot' },
@@ -32,20 +35,21 @@ const itemUseTool = defineMcpTool({
     then: { type: 'number', label: `frames run afterwards, ${USE_IDLE_FRAMES} by default`, optional: true, min: 0, max: MAX_PRESS_FRAMES },
   },
   run: (args) => runDevTool((core) => withPad(async (pad) => {
-    openReport(core);
     const item = (toolArg.text(args.item) ?? '').toLowerCase();
     const slot = ITEM_SLOTS[item];
     if (slot === undefined) {
       const nearMatches = ITEM_NAMES.filter((name) => item !== '' && (name.includes(item) || item.includes(name)));
       return { ok: false, error: `unknown item "${item}": use one of ${ITEM_NAMES.join(', ')}`, nearMatches };
     }
-    const refusal = await selectItem(core, pad, { item, slot });
+    const refusal = await selectItem(core, pad, { item, slot }) ?? itemRefusal(core, item);
     if (refusal) return { ok: false, error: refusal, item, selectedSlot: devMemory.read(core, 'ram', ITEM_Y_RAM) };
     const direction = toolArg.word(args.direction, DIRECTION_OPTIONS);
     const frames = toolArg.number(args.frames) ?? USE_FRAMES;
     const then = toolArg.number(args.then) ?? USE_IDLE_FRAMES;
+    const before = itemCounters(core, item);
     const played = await playButton(pad, { direction, button: 'Y', frames, idle: then });
-    return played ? { ok: true, item, slot, direction: direction ?? null, frames, then } : { ok: false, error: CORE_STOPPED };
+    const result = { item, slot, direction: direction ?? null, frames, then, before, after: itemCounters(core, item) };
+    return played ? { ok: true, ...result } : { ok: false, error: CORE_STOPPED, ...result };
   })),
 });
 

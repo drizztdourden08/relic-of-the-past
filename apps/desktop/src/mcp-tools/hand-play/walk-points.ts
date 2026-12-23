@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { devTeleport, TELEPORT_CODE } from '@rotp/game-core';
 import type { Point, TeleportReport } from '@rotp/game-core';
+import { boxStop } from './box-stop';
 import { buttonMask } from './direction-mask';
 import {
   ARRIVE_PX, MAX_HOLD_FRAMES, PX_PER_HOLD_FRAME, STALL_LIMIT, STEER_PX, STEER_STALLS,
@@ -18,9 +19,9 @@ const settled = (run: WalkRun): TeleportReport => {
   return waited;
 };
 
-const stopOf = (report: TeleportReport, key: string): WalkStop | null => {
+const stopOf = ({ core, key }: WalkRun, report: TeleportReport): WalkStop | null => {
   if (screenKey(report) !== key) return 'screen-changed';
-  if (report.code === TELEPORT_CODE.dialogOrMenu) return 'dialogue';
+  if (report.code === TELEPORT_CODE.dialogOrMenu) return boxStop(core);
   return report.code === TELEPORT_CODE.ok ? null : 'not-in-play';
 };
 
@@ -43,7 +44,7 @@ const isSamePixel = (one: Point, other: Point): boolean => one.x === other.x && 
 const walkOne = async (run: WalkRun, point: Point): Promise<WalkStop | null> => {
   for (;;) {
     const report = settled(run);
-    const stop = stopOf(report, run.key);
+    const stop = stopOf(run, report);
     if (stop) return stop;
     const gapX = point.x - report.world.x;
     const gapY = point.y - report.world.y;

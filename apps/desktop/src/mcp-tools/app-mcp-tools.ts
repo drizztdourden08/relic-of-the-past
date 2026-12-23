@@ -4,7 +4,8 @@ import { currentScreenTool } from './current-screen-tool';
 import { gameStateTool } from './game-state-tool';
 import {
   actionTool, clearScreenTool, collectItemsTool, goThroughExitTool, invincibleTool, itemUseTool, listExitsTool,
-  listItemsTool, screenshotTool, standAtExitTool, waitUntilTool, walkToTool,
+  listItemsTool, listObjectsTool, listSpritesTool, saveStateTool, screenshotTool, standAtExitTool, waitUntilTool,
+  walkToTool,
 } from './hand-play';
 import { pressTool } from './press-tool';
 import { readMemoryTool } from './read-memory-tool';
@@ -16,7 +17,8 @@ import { writeMemoryTool } from './write-memory-tool';
 const APP_MCP_TOOLS = [
   currentScreenTool, checkLocationTool, teleportTool, gameStateTool, readMemoryTool, writeMemoryTool, statusGetTool,
   statusSetTool, pressTool, listExitsTool, standAtExitTool, goThroughExitTool, walkToTool, listItemsTool,
-  collectItemsTool, clearScreenTool, itemUseTool, actionTool, invincibleTool, screenshotTool, waitUntilTool,
+  listSpritesTool, listObjectsTool, collectItemsTool, clearScreenTool, itemUseTool, actionTool, invincibleTool,
+  screenshotTool, waitUntilTool, saveStateTool,
 ];
 
 export { APP_MCP_TOOLS };

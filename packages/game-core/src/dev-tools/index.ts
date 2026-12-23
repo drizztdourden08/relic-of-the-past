@@ -11,12 +11,14 @@ export type {
   TeleportRequest,
 } from './dev-tools.type';
 export { checkPlace } from './check-place';
+export type { LiveTiles } from './live-tiles.type';
 export { killSparingBosses } from './live-sprites/kill-sparing-bosses';
 export { readLiveSprites } from './live-sprites/read-live-sprites';
 export { readPlacedSprites } from './live-sprites/read-placed-sprites';
 export type { LiveSprite, PlacedSprite } from './live-sprites/live-sprites.type';
 export { overworldScreenOf } from './overworld-screen-of';
 export { readGameState } from './read-game-state';
+export { readLiveTiles } from './read-live-tiles';
 export { resolveScreen } from './resolve-screen';
 export { statusEntries } from './status/status-entries';
 export { statusGet } from './status/status-get';

@@ -19,6 +19,7 @@ interface LiveSprite {
 interface PlacedSprite {
   type: number;
   world: Point;
+  started: boolean;
 }
 
 export type { LiveSprite, PlacedSprite };
