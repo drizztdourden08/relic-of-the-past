@@ -29,7 +29,7 @@ const modernTab = (args: BuildControlsTabsArgs, disabledReason: string | null): 
   disabledReason,
   groups: coreVerbGroups(t),
   slots: {
-    assignmentLabel: (index) => slotRowLabel(assignmentLabel(assignments[index], t), index, clashes, nameOf, t),
+    assignmentLabel: (index) => slotRowLabel({ label: assignmentLabel(assignments[index], t), index, clashes, nameOf, t }),
     onRenumber: (renumber) => onChange({ modernScheme: { assignments: remapAssignments(assignments, renumber) } }),
     keyboardSlots,
     footer: (context) => createElement(SlotsFooter, { context, assignments, functions, onChange }),

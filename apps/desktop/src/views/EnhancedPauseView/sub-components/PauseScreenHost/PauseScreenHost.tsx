@@ -41,15 +41,8 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
   if (screen === 'status') {
     return (
       <PauseStatusScreen
-        healthCurrent={vitals.healthCurrent}
-        healthCapacity={vitals.healthCapacity}
-        armor={vitals.armor}
+        {...vitals}
         heartMode={heartMode}
-        heartPieces={vitals.heartPieces}
-        magic={vitals.magic}
-        halfMagic={vitals.halfMagic}
-        pendants={vitals.pendants}
-        crystals={vitals.crystals}
         dungeonItems={dungeonItems}
         labels={statusLabels}
         cursor={cursor}
