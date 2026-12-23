@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties } from 'react';
-import type { HudAnimation, HudBoxStyle, PlacedNode } from '@rotp/hud';
+import type { HudAnimation, HudBoxStyle, HudTransitionProperty, PlacedNode } from '@rotp/hud';
 
 type MotionScope = Readonly<Record<string, number>>;
 
@@ -38,9 +38,19 @@ interface HudNodeMotionResult {
   opacityFor: (placed: PlacedNode) => number;
 }
 
+type CssPropertyTable = Readonly<Record<HudTransitionProperty, readonly string[]>>;
+
+interface MotionInput {
+  nodes: readonly PlacedNode[];
+  dataScope: MotionScope;
+  displayScale: number;
+  clockOverrideMs?: number | null;
+  isDrawn: (placed: PlacedNode) => boolean;
+}
+
 interface NodeSnapshot { w: number; h: number; x: number; y: number; opacity: number }
 
 export type {
-  EnterExitResult, Ghost, HudNodeMotionResult, MotionScope, NodeAnimationInput, NodeAnimationResult, NodeSnapshot,
-  SampledProperties,
+  CssPropertyTable, EnterExitResult, Ghost, HudNodeMotionResult, MotionInput, MotionScope, NodeAnimationInput,
+  NodeAnimationResult, NodeSnapshot, SampledProperties,
 };

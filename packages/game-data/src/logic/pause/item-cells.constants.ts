@@ -1,4 +1,6 @@
 /* @layer shared-game @kind constants */
+import type { PauseNameKey } from './pause.type';
+
 const ITEM_SLOT_COUNT = 20;
 const BOTTLE_COUNT = 4;
 const FIRST_BOTTLE_HUD_ITEM = 21;
@@ -28,6 +30,14 @@ const VALUE_RECORDS: Record<number, Record<number, string>> = {
   4: { 2: 'item-014' },
 };
 
+const SILVER_BOW_NAME: PauseNameKey = { kind: 'item', recordId: 'item-012', tier: 2 };
+
+const VALUE_NAMES: Record<number, Record<number, PauseNameKey>> = {
+  0: { 3: SILVER_BOW_NAME, 4: SILVER_BOW_NAME },
+  1: { 2: { kind: 'item', recordId: 'item-043', tier: 1 } },
+  4: { 2: { kind: 'item', recordId: 'item-014', tier: 1 } },
+};
+
 const BOTTLE_RECORDS: Record<number, string> = {
   1: 'item-023', 2: 'item-023', 3: 'item-044', 4: 'item-045',
   5: 'item-046', 6: 'item-062', 7: 'item-061', 8: 'item-073',
@@ -51,5 +61,6 @@ export {
   RECORD_SPRITE_FALLBACKS,
   SPLIT_SAVE_INDEX,
   TOOL_HUD_ITEM,
+  VALUE_NAMES,
   VALUE_RECORDS,
 };

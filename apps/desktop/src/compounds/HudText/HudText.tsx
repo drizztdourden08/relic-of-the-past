@@ -8,8 +8,8 @@ import { SpriteText } from './sub-components/SpriteText';
 import { WrappedText } from './sub-components/WrappedText';
 
 const HudText = (props: HudTextProps) => {
-  const { spec, scope, scale, spritesBase, room } = props;
-  const text = resolveTextContent(spec, scope);
+  const { spec, scope, scale, spritesBase, words, room } = props;
+  const text = resolveTextContent(spec, scope, words);
   if (spec.wrap && room) return <WrappedText {...props} text={text} room={room} />;
   const natural = room ?? textIntrinsicSize(text, spec.face);
 

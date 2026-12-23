@@ -35,4 +35,8 @@ void HostMenu_Restore(void);
 // module has built its OAM and before the frame is rasterised, and a no-op every other frame.
 void HostMenu_HidePlayerOam(void);
 
+// Raise the file's owned gear bytes to what is worn. Called from GameHook_ModuleFrameEnd on every
+// frame, and a no-op unless the host's takeover is in force.
+void HostMenu_RecordOwnedGear(void);
+
 #endif  // GAME_HOOKS_HOST_MENU_HOOKS_H
