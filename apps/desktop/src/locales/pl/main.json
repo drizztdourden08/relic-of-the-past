@@ -1,5 +1,4 @@
 {
-  "assets.romNotFound": "Nie znaleziono pliku ROM: {file}",
   "documents.tooLarge": "Plik jest większy, niż może być paczka",
   "hub.signIn.cannotStore": "Ten system nie może przechowywać logowania w postaci szyfrowanej.",
   "hub.token.noContext": "Magazyn logowania nie jest jeszcze gotowy.",

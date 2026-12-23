@@ -262,6 +262,7 @@
   "row.unknown-source": "Origine ignota",
   "row.unsaved": "Non salvata",
   "save-status.lines": "{count, plural, one {# riga non salvata} other {# righe non salvate}}",
+  "save-status.not-built": "Salvato, ma non è stato possibile creare il testo del gioco: {reason}",
   "save-status.read-only": "Sola lettura",
   "save-status.saved": "Salvato",
   "save-status.saving": "Salvataggio...",

@@ -262,6 +262,7 @@
   "row.unknown-source": "Origen desconocido",
   "row.unsaved": "Sin guardar",
   "save-status.lines": "{count, plural, one {# línea sin guardar} other {# líneas sin guardar}}",
+  "save-status.not-built": "Guardado, pero no se pudo crear el texto del juego: {reason}",
   "save-status.read-only": "Solo lectura",
   "save-status.saved": "Guardado",
   "save-status.saving": "Guardando...",

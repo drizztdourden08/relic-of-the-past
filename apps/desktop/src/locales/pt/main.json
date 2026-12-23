@@ -1,5 +1,4 @@
 {
-  "assets.romNotFound": "Arquivo da ROM não encontrado: {file}",
   "documents.tooLarge": "O arquivo é maior do que um pacote permite",
   "hub.signIn.cannotStore": "Este sistema não consegue guardar um login criptografado.",
   "hub.token.noContext": "O armazenamento de login ainda não está pronto.",

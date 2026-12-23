@@ -5,6 +5,7 @@ import { SAVE_DEBOUNCE_MS } from './set-persistence.constants';
 import { pendingSets } from './persistence/pending-sets';
 import { savePendingSet } from './persistence/save-pending-set';
 import { useKeepOnLeave } from './persistence/useKeepOnLeave';
+import { useTextBuild } from './persistence/useTextBuild';
 
 const useSetPersistence = () => {
   const [dirty, setDirty] = useState(false);
@@ -13,6 +14,7 @@ const useSetPersistence = () => {
   const current = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const live = useRef(true);
+  const { building, buildError, build, clear } = useTextBuild();
 
   const run = useCallback(async (): Promise<void> => {
     clearTimeout(timer.current);
@@ -34,8 +36,9 @@ const useSetPersistence = () => {
   const markEdited = useCallback((next: LanguageSet) => {
     pendingSets.put(next);
     setDirty(true);
+    clear();
     arm();
-  }, [arm]);
+  }, [arm, clear]);
 
   const reset = useCallback((loaded: LanguageSet | null) => {
     clearTimeout(timer.current);
@@ -47,8 +50,15 @@ const useSetPersistence = () => {
     setDirty(waiting);
     setSaving(false);
     setSaveError(null);
+    clear();
     if (waiting) arm();
-  }, [arm]);
+  }, [arm, clear]);
+
+  const saveNow = useCallback(async (): Promise<void> => {
+    await run();
+    const id = current.current;
+    if (live.current && id !== null && pendingSets.get(id) === null) await build(id);
+  }, [run, build]);
 
   const flush = useCallback(() => { void run(); }, [run]);
   useKeepOnLeave(flush);
@@ -58,7 +68,9 @@ const useSetPersistence = () => {
     return () => { live.current = false; };
   }, []);
 
-  return { dirty, saving, saveError, markEdited, reset, saveNow: run };
+  return {
+    dirty, saving: saving || building, saveError: saveError ?? buildError, markEdited, reset, saveNow,
+  };
 };
 
 export { useSetPersistence };

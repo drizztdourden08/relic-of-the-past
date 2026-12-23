@@ -10,6 +10,7 @@ import { MobileShell } from '@app/views/MobileShell';
 import { TouchControls } from '@app/views/TouchControls';
 import { GameSessionOverlays } from './GameSessionOverlays';
 import { useGameSessionValue } from '../behavior/useGameSessionValue';
+import { useMarkedRebuilds } from '../behavior/useMarkedRebuilds';
 import type { GameSessionProps } from '../GameSession.type';
 
 const MainWindowSession = (props: GameSessionProps) => {
@@ -18,6 +19,7 @@ const MainWindowSession = (props: GameSessionProps) => {
   useShowFlags({ experimental: experimentalFeaturesEnabled(settings) });
   useOrientationLock();
   useLiveAspect();
+  useMarkedRebuilds();
   const value = useGameSessionValue();
   return (
     <GameSessionContext.Provider value={value}>

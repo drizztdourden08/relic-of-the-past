@@ -33,6 +33,16 @@ const remove = (id: string): void => {
   }
 };
 
-const setJournal = { read, write, remove };
+const ids = (): string[] => {
+  try {
+    return Object.keys(localStorage)
+      .filter((key) => key.startsWith(SET_JOURNAL_PREFIX))
+      .map((key) => key.slice(SET_JOURNAL_PREFIX.length));
+  } catch {
+    return [];
+  }
+};
+
+const setJournal = { ids, read, write, remove };
 
 export { setJournal };

@@ -1,5 +1,4 @@
 {
-  "assets.romNotFound": "ROM-filen hittades inte: {file}",
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",

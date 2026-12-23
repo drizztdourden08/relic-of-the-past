@@ -1,5 +1,4 @@
 {
-  "assets.romNotFound": "Fichier ROM introuvable : {file}",
   "documents.tooLarge": "Le fichier est plus volumineux que ce qu'un pack autorise",
   "hub.signIn.cannotStore": "Ce système ne peut pas conserver une connexion chiffrée.",
   "hub.token.noContext": "Le stockage de connexion n'est pas encore prêt.",

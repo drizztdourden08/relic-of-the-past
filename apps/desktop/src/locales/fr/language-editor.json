@@ -262,6 +262,7 @@
   "row.unknown-source": "Source inconnue",
   "row.unsaved": "Non enregistré",
   "save-status.lines": "{count, plural, one {# ligne non enregistrée} other {# lignes non enregistrées}}",
+  "save-status.not-built": "Enregistré, mais le texte du jeu n'a pas pu être créé : {reason}",
   "save-status.read-only": "Lecture seule",
   "save-status.saved": "Enregistré",
   "save-status.saving": "Enregistrement...",

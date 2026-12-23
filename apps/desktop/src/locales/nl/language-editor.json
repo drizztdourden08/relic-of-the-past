@@ -262,6 +262,7 @@
   "row.unknown-source": "Bron onbekend",
   "row.unsaved": "Niet opgeslagen",
   "save-status.lines": "{count, plural, one {# regel niet opgeslagen} other {# regels niet opgeslagen}}",
+  "save-status.not-built": "Opgeslagen, maar de speltekst kon niet worden gemaakt: {reason}",
   "save-status.read-only": "Alleen-lezen",
   "save-status.saved": "Opgeslagen",
   "save-status.saving": "Opslaan...",

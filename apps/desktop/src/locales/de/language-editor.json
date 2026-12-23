@@ -262,6 +262,7 @@
   "row.unknown-source": "Quelle unbekannt",
   "row.unsaved": "Nicht gespeichert",
   "save-status.lines": "{count, plural, one {# Zeile nicht gespeichert} other {# Zeilen nicht gespeichert}}",
+  "save-status.not-built": "Gespeichert, aber der Spieltext konnte nicht gebaut werden: {reason}",
   "save-status.read-only": "Schreibgeschützt",
   "save-status.saved": "Gespeichert",
   "save-status.saving": "Speichere...",

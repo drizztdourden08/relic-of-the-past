@@ -1,5 +1,4 @@
 {
-  "assets.romNotFound": "ROMファイルが見つかりません：{file}",
   "documents.tooLarge": "ファイルがパックの上限を超えています",
   "hub.signIn.cannotStore": "このシステムではサインイン情報を暗号化して保持できません。",
   "hub.token.noContext": "サインインストアの準備がまだできていません。",

@@ -262,6 +262,7 @@
   "row.unknown-source": "出所不明",
   "row.unsaved": "未保存",
   "save-status.lines": "{count, plural, other {#行が未保存}}",
+  "save-status.not-built": "保存しましたが、ゲームのテキストを作成できませんでした: {reason}",
   "save-status.read-only": "読み取り専用",
   "save-status.saved": "保存済み",
   "save-status.saving": "保存中...",

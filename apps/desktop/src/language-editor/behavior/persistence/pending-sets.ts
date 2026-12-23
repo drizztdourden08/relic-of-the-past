@@ -21,6 +21,8 @@ const discard = (id: string): void => {
 
 const keepAll = (): void => { waiting.forEach(setJournal.write); };
 
-const pendingSets = { get, put, settle, discard, keepAll };
+const ids = (): string[] => [...waiting.keys()];
+
+const pendingSets = { ids, get, put, settle, discard, keepAll };
 
 export { pendingSets };
