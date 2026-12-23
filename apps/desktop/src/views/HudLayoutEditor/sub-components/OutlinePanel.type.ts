@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { ModernSlot } from '@rotp/game-data';
 import type { DropIntent, DropZone } from '@app/hud-layout-editing/drop-intent';
 import type { HudLayout, HudNode } from '@rotp/hud';
 
@@ -17,8 +18,10 @@ interface OutlinePanelProps {
   doc: HudLayout;
   selectedId: string | null;
   slotNumbers: readonly number[];
+  slots?: readonly ModernSlot[];
   onSelect: (id: string) => void;
   onRemove: (id: string) => void;
+  onDuplicate?: (id: string) => void;
   onDrop: (ids: readonly string[], intent: DropIntent) => void;
 }
 

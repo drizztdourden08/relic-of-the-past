@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useState } from 'react';
-import { insertNode, patchNode, removeNode } from './node-edits';
+import { insertNode, patchNode, removeNode, siteOf, walkNodes } from './node-edits';
+import { copyNode } from './new-node';
 import { applyDrop } from './drop-intent';
 import { insertSite } from './insert-site';
 import type { DropIntent } from './drop-intent';
@@ -30,6 +31,15 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, ro
     setHeld((current) => (current.id === id ? { ...current, id: null } : current));
   }, [apply]);
 
+  const duplicate = useCallback((doc: HudLayout, id: string) => {
+    const site = siteOf(doc, id);
+    if (!site?.parent) return;
+    const parentId = site.parent.id;
+    const copy = copyNode(site.node, walkNodes(doc).map((entry) => entry.node.id));
+    apply((current) => insertNode(current, parentId, copy, site.index + 1));
+    select(copy.id);
+  }, [apply, select]);
+
   const drop = useCallback((ids: readonly string[], intent: DropIntent) => {
     apply((doc) => applyDrop(doc, ids, intent));
   }, [apply]);
@@ -38,7 +48,7 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, ro
     apply((doc) => patchNode(doc, id, next));
   }, [apply]);
 
-  return { selectedId, select, targetId, insert, remove, drop, patch };
+  return { selectedId, select, targetId, insert, remove, duplicate, drop, patch };
 };
 
 export { useNodeEdits };

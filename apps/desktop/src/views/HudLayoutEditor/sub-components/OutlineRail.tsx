@@ -5,7 +5,7 @@ import type { OutlineRailProps } from './OutlineRail.type';
 
 const OutlineRail = (props: OutlineRailProps) => {
   const { editor } = props;
-  const { edits, root, slots } = editor;
+  const { edits, root, sample } = editor;
 
   return (
     <>
@@ -13,9 +13,11 @@ const OutlineRail = (props: OutlineRailProps) => {
       <OutlinePanel
         doc={root.doc}
         selectedId={edits.selectedId}
-        slotNumbers={slots.map((slot) => slot.index)}
+        slotNumbers={sample.slots.map((slot) => slot.index)}
+        slots={sample.slots}
         onSelect={edits.select}
         onRemove={edits.remove}
+        onDuplicate={(id) => edits.duplicate(root.doc, id)}
         onDrop={edits.drop}
       />
     </>

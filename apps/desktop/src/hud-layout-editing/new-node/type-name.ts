@@ -6,6 +6,7 @@ const typeName = (t: Translate, type: string): string => {
     case 'row': return t('hud-editing:node.row');
     case 'column': return t('hud-editing:node.column');
     case 'grid': return t('hud-editing:node.grid');
+    case 'overlay': return t('hud-editing:toolbar.overlay');
     case 'text': return t('hud-editing:node.text');
     case 'repeat': return t('hud-editing:node.repeat');
     case 'switch': return t('hud-editing:node.switch');

@@ -3,7 +3,7 @@ import { Box, DensityScope } from '@drizztdourden08/tessera/primitives';
 import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
 import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-editing/motion-preview';
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
-import { targetLabel } from '@app/hud-layout-editing/node-name';
+import { targetTitle } from '@app/hud-layout-editing/node-name';
 import { EditorBody } from './sub-components/EditorBody';
 import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
@@ -16,7 +16,7 @@ import { useT } from '@drizztdourden08/brock-react';
 const HudLayoutEditor = (props: HudLayoutEditorProps) => {
   const t = useT();
   const editor = useHudLayoutEditor(props);
-  const { glyphs, draft, edits, actions, validation, layout, root, slots, target } = editor;
+  const { glyphs, draft, edits, actions, validation, layout, root, sample, target } = editor;
 
   const motionPreview = useMotionPreviewState(useReducedMotion());
 
@@ -47,9 +47,9 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 layouts={draft.layouts}
                 draftId={layout.id}
                 onStartFrom={actions.open}
-                slotNumbers={slots.map((slot) => slot.index)}
+                slotNumbers={sample.slots.map((slot) => slot.index)}
                 glyphPacks={glyphs.packs}
-                targetLabel={targetLabel(target, root.doc.screen.id, t)}
+                targetLabel={targetTitle(root.doc, target, t, sample.slots)}
               />
 
               <EditorBody editor={editor} />

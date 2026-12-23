@@ -2,6 +2,7 @@
 export { embeddedOf } from './embedded-of';
 export { insertNode } from './insert-node';
 export { isHudNode } from './is-hud-node';
+export { mapNode } from './map-node';
 export { moveNode } from './move-node';
 export { nodeById } from './node-by-id';
 export { patchNode } from './patch-node';
