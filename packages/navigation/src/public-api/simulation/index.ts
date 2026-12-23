@@ -63,5 +63,5 @@ export { spawnTile } from '../../simulator/screen-resolve/spawn-tile';
 export { usesCachedEntrance } from '../../simulator/screen-resolve/uses-cached-entrance';
 export type { SimLogWriter } from '../../simulator/sim-log-writer.type';
 export { trigger } from '../../simulator/trigger';
-export { overworldScreenOf, pathCorners, readHandScreen, tilePath, tilePixel, worldTile } from '../../hand-play';
+export { overworldScreenOf, pathCorners, readHandScreen, tilePath, tilePixel, WALK_STEP, worldTile } from '../../hand-play';
 export type { HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, StandSpot, WalkDirection, WorldPoint } from '../../hand-play';

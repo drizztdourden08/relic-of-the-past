@@ -7,19 +7,8 @@ import {
 } from './hand-play.constants';
 import type { Pad, WalkOutcome, WalkStop } from './hand-play.type';
 import { screenKey } from './screen-key';
-
-interface WalkRun {
-  core: DevCore;
-  pad: Pad;
-  key: string;
-  frames: number;
-  stalls: number;
-}
-
-const AXIS_BUTTONS = {
-  x: { back: 'Left', forth: 'Right' },
-  y: { back: 'Up', forth: 'Down' },
-} as const;
+import { AXIS_BUTTONS } from './walk-points.constants';
+import type { WalkRun } from './walk-points.type';
 
 const settled = (run: WalkRun): TeleportReport => {
   const report = devTeleport.playState(run.core);

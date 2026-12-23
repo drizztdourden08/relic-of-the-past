@@ -1,9 +1,6 @@
 /* @layer renderer-app @kind logic */
-import type { HandExit } from '@rotp/navigation';
-import type { DevToolResult } from '../dev-tools/dev-tools.type';
+import type { ExitLookup } from './find-exit.type';
 import type { LiveScreen } from './hand-play.type';
-
-type ExitLookup = { exit: HandExit } | { refusal: DevToolResult };
 
 const findExit = (live: LiveScreen, id: string | undefined): ExitLookup => {
   const { exits } = live.screen;

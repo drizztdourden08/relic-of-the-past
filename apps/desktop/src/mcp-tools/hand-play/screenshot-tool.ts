@@ -6,11 +6,9 @@ import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { openReport } from './open-report';
-
-const DEFAULT_NAME = 'rotp-shot';
-const NAME_SHAPE = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
-const BASE64_CHUNK = 0x8000;
-const PNG = 'image/png';
+import {
+  BASE64_CHUNK, DEFAULT_NAME, NAME_SHAPE, PNG,
+} from './screenshot-tool.constants';
 
 const toBase64 = async (blob: Blob): Promise<string> => {
   const bytes = new Uint8Array(await blob.arrayBuffer());

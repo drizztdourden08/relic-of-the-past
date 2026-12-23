@@ -7,10 +7,9 @@ import {
   CORE_STOPPED, MAX_WAIT_FRAMES, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT,
 } from './hand-play.constants';
 import { openReport } from './open-report';
-import { WAIT_CONDITIONS } from './wait-conditions';
+import { WAIT_CONDITIONS } from './wait-conditions.constants';
+import { CONDITION_NAMES } from './wait-until-tool.constants';
 import { withPad } from './with-pad';
-
-const CONDITION_NAMES = Object.keys(WAIT_CONDITIONS);
 
 const waitUntilTool = defineMcpTool({
   name: MCP_TOOL_NAMES.waitUntil,

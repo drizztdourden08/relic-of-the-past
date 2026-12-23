@@ -1,15 +1,11 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { runDevTool } from '../dev-tools/run-dev-tool';
-import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { buttonMask } from './direction-mask';
-import { findExit } from './find-exit';
 import { FACE_FRAMES } from './hand-play.constants';
 import { missText } from './miss-text';
 import { moveToPoint } from './move-to-point';
-import { readLiveScreen } from './read-live-screen';
-import { withPad } from './with-pad';
+import { withExit } from './with-exit';
 
 const standAtExitTool = defineMcpTool({
   name: MCP_TOOL_NAMES.standAtExit,
@@ -23,11 +19,7 @@ const standAtExitTool = defineMcpTool({
     id: { type: 'string', label: 'exit id from rotp_list_exits' },
     place: { type: 'boolean', label: 'set the position on this screen when walking does not arrive', optional: true },
   },
-  run: (args) => runDevTool((core) => withPad(async (pad) => {
-    const live = readLiveScreen(core);
-    const found = findExit(live, toolArg.text(args.id));
-    if ('refusal' in found) return found.refusal;
-    const { exit } = found;
+  run: (args) => withExit(args.id, async ({ core, pad, live, exit }) => {
     if (!exit.standPosition) {
       return { ok: false, error: 'the flood from where Link stands reaches no walkable tile next to this exit', exit };
     }
@@ -37,7 +29,7 @@ const standAtExitTool = defineMcpTool({
     if (moved.method === 'missed') return { ok: false, error: missText(moved), ...moved, exit };
     await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
     return { ok: true, ...moved, facing: exit.walk, exit };
-  })),
+  }),
 });
 
 export { standAtExitTool };

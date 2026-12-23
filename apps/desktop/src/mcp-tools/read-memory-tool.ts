@@ -5,9 +5,8 @@ import {
   HIGH_BYTE_SHIFT, MAX_READ_BYTES, SPACE_OPTIONS, WORD_BYTES,
 } from './dev-tools/dev-tools.constants';
 import { hexBytes } from './dev-tools/hex-bytes';
-import { memoryTarget } from './dev-tools/memory-target';
-import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
+import { withMemoryTarget } from './dev-tools/with-memory-target';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 
 const readMemoryTool = defineMcpTool({
@@ -21,10 +20,7 @@ const readMemoryTool = defineMcpTool({
     address: { type: 'string', label: 'offset in the space, decimal or 0x hex' },
     length: { type: 'number', label: 'bytes to read, 1 by default', optional: true, min: 1, max: MAX_READ_BYTES },
   },
-  run: (args) => runDevTool((core) => {
-    const target = memoryTarget(args);
-    if ('error' in target) return { ok: false, error: target.error };
-    const { space, address } = target;
+  run: (args) => withMemoryTarget(args, (core, { space, address }) => {
     const bytes = Array.from(devMemory.readRange(core, space, address, toolArg.number(args.length) ?? 1));
     const [low = 0, high] = bytes;
     return {

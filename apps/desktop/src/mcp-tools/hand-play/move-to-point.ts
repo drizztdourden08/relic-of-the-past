@@ -1,18 +1,9 @@
 /* @layer renderer-app @kind logic */
-import type { DevCore, Facing, Point } from '@rotp/game-core';
 import { SETTLE_FRAMES } from './hand-play.constants';
-import type { LiveScreen, MoveOutcome, Pad } from './hand-play.type';
+import type { MoveOutcome } from './hand-play.type';
+import type { MoveRequest } from './move-to-point.type';
 import { placeOnScreen } from './place-on-screen';
 import { walkToPoint } from './walk-to-point';
-
-interface MoveRequest {
-  core: DevCore;
-  pad: Pad;
-  live: LiveScreen;
-  point: Point;
-  place: boolean;
-  facing?: Facing;
-}
 
 const moveToPoint = async ({ core, pad, live, point, place, facing }: MoveRequest): Promise<MoveOutcome> => {
   const walk = await walkToPoint(core, pad, live, point);
@@ -26,4 +17,3 @@ const moveToPoint = async ({ core, pad, live, point, place, facing }: MoveReques
 };
 
 export { moveToPoint };
-export type { MoveRequest };

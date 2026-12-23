@@ -1,18 +1,11 @@
 /* @layer renderer-app @kind logic */
 import { devTeleport, TELEPORT_CODE } from '@rotp/game-core';
 import type { TeleportReport } from '@rotp/game-core';
-import { worldTile } from '@rotp/navigation';
+import { WALK_STEP, worldTile } from '@rotp/navigation';
 import { buttonMask } from './direction-mask';
 import type { CrossOutcome, CrossRequest, CrossStop } from './go-through.type';
 import { EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
 import { screenKey } from './screen-key';
-
-const WALK_STEP = {
-  up: { row: -1, col: 0 },
-  down: { row: 1, col: 0 },
-  left: { row: 0, col: -1 },
-  right: { row: 0, col: 1 },
-} as const;
 
 const isPast = ({ live, exit, walk }: CrossRequest, report: TeleportReport): boolean => {
   const tile = worldTile(live.screen.origin, report.world);
