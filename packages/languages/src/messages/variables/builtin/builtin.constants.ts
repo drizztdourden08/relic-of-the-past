@@ -1,13 +1,18 @@
 /* @layer shared-game @kind constants */
 import { MAX_NAME_GLYPHS } from '../../layout/layout-plan';
-import type { Variable } from '../types';
+import type { EngineVariable, LegacyVariable } from '../types';
 
 const PLAYER_NAME_KEY = 'player-name';
 const NUMBER_KEY = 'number';
 
 const NUMBER_GLYPHS = 1;
 
-const BUILTINS: readonly Variable[] = [
+const ENGINE_VARIABLES: readonly EngineVariable[] = [
+  { kind: 'engine', key: PLAYER_NAME_KEY, label: 'Player name', maxGlyphs: MAX_NAME_GLYPHS },
+  { kind: 'engine', key: NUMBER_KEY, label: 'Number', maxGlyphs: NUMBER_GLYPHS },
+];
+
+const BUILTINS: readonly LegacyVariable[] = [
   {
     key: PLAYER_NAME_KEY,
     kind: 'engine',
@@ -33,4 +38,4 @@ const ENGINE_SAMPLES: Record<string, string> = {
   [NUMBER_KEY]: '0',
 };
 
-export { BUILTINS, ENGINE_SAMPLES, NUMBER_KEY, PLAYER_NAME_KEY };
+export { BUILTINS, ENGINE_SAMPLES, ENGINE_VARIABLES, NUMBER_KEY, PLAYER_NAME_KEY };

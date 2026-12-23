@@ -1,10 +1,11 @@
 /* @layer shared-storage @kind types */
 import type {
-  GlossaryTerm, NameTable, SetStructure, Variable,
+  GlossaryTerm, LegacyVariable, NameTable, SetNameVariable, SetStructure,
 } from '../../messages';
 
 type SetContent = {
-  variables: Variable[];
+  variables: LegacyVariable[];
+  nameVariables?: SetNameVariable[];
   structure: SetStructure;
   glossary: GlossaryTerm[];
   names: NameTable;

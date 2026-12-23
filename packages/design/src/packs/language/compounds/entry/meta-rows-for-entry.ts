@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { contextFor } from '@rotp/game-data';
-import type { DialogueEntry, VariableIndex } from '@rotp/languages';
+import type { DialogueEntry, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 import type { EntryLayout } from '../../behavior/language-behavior.type';
 import { entryMetaRows } from './entry-meta-model';
 import { factsForEntry } from './facts-for-entry';

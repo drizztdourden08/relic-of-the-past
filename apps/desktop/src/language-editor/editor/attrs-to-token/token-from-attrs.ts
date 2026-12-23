@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { Token } from '@rotp/languages';
+import { refToken } from './ref-token';
 import { stringOf } from './string-of';
 
 const numberOf = (value: unknown): number | undefined => {
@@ -34,7 +35,7 @@ const tokenFromAttrs = (attrs: Record<string, unknown> | null | undefined): Toke
   if (attrs === null || attrs === undefined) return null;
   if (attrs.kind === 'break') return { t: 'break', row: rowOf(attrs.row) };
   if (attrs.kind === 'var') return varToken(attrs);
-  if (attrs.kind === 'ref') return { t: 'ref', key: stringOf(attrs.key) };
+  if (attrs.kind === 'ref') return refToken(attrs);
   if (attrs.kind === 'cmd') return cmdToken(attrs);
   return null;
 };

@@ -1,0 +1,11 @@
+/* @layer renderer-components @kind style */
+.conversion-table {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.conversion-table__found {
+  padding: 0 var(--space-2xs);
+  border-radius: var(--radius-sm);
+  background: var(--c-hover);
+}

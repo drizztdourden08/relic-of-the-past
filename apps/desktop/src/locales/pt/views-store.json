@@ -36,5 +36,6 @@
   "kind.language": "Idioma",
   "account.lookupFailed": "Não foi possível consultar a sua conta do Sanctuary.",
   "screen.group.catalogue": "Catálogo",
-  "screen.group.mine": "Neste computador"
+  "screen.group.mine": "Neste computador",
+  "kind.names": "Pacote de nomes"
 }

@@ -21,7 +21,7 @@ const compileRomAssets = async (romFile: string): Promise<CompileResult> => {
 
   try {
     const rom = loadRom(localRomPath);
-    const baked = await loadCompiledLanguages(rom);
+    const baked = await loadCompiledLanguages(rom, romFile);
     const { extraLanguages } = baked;
     logToRenderer('core', 'info', `ROM loaded: ${rom.language} (${rom.description})`);
     if (extraLanguages.length > 0) {

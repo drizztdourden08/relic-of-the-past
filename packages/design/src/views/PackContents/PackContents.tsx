@@ -3,6 +3,7 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { MusicContents } from './sub-components/MusicContents';
 import { CharacterContents } from './sub-components/CharacterContents';
 import { LanguageContents } from './sub-components/LanguageContents';
+import { NamesContents } from './sub-components/NamesContents';
 import type { PackContentsProps } from './PackContents.type';
 import './PackContents.css';
 
@@ -14,6 +15,7 @@ const PackContents = (props: PackContentsProps) => {
       {kind === 'music' ? <MusicContents source={source} /> : null}
       {kind === 'character' ? <CharacterContents source={source} /> : null}
       {kind === 'language' ? <LanguageContents source={source} /> : null}
+      {kind === 'names' ? <NamesContents source={source} /> : null}
     </Box>
   );
 };

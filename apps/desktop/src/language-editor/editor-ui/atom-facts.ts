@@ -18,8 +18,14 @@ const valueOf = (attrs: DialogueTokenAttrs): number | null => {
   return null;
 };
 
+const refLabelOf = (attrs: DialogueTokenAttrs): string => {
+  const key = attrs.key ?? '';
+  const shape = [attrs.form, attrs.casing].filter((part) => part !== null && part !== '');
+  return shape.length === 0 ? key : `${key}:${shape.join(':')}`;
+};
+
 const labelOf = (attrs: DialogueTokenAttrs, name: string | null, info: CodeInfo | null): string =>
-  attrs.kind === 'ref' ? (attrs.key ?? '') : (info?.label ?? name ?? '');
+  attrs.kind === 'ref' ? refLabelOf(attrs) : (info?.label ?? name ?? '');
 
 const descriptionOf = (t: I18n['t'], attrs: DialogueTokenAttrs, label: string, info: CodeInfo | null): string => {
   if (attrs.kind === 'ref') return t('language-editor:atom.glossary-term', { label });
