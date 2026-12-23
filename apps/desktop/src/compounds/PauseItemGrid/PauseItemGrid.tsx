@@ -3,10 +3,12 @@ import { HudBox } from '../../primitives/HudBox';
 import { PauseBorderBox } from '../../primitives/PauseBorderBox';
 import { PauseItemSlot } from '../../composites/PauseItemSlot';
 import { PauseButtonLabel } from '../../composites/PauseButtonLabel';
-import { PauseLabel } from '../../primitives/PauseLabel';
+import { PauseHeading } from '../../composites/PauseHeading';
+import { GLYPH_SIZE } from '../../composites/PauseText';
 import type { PauseItemGridProps } from './PauseItemGrid.type';
 
-const PauseItemGrid = ({ items, selectedIndex, staticSelection, scale, spritesBase, className }: PauseItemGridProps) => {
+const PauseItemGrid = (props: PauseItemGridProps) => {
+  const { items, selectedIndex, staticSelection, headings, scale, spritesBase, className } = props;
   const tile = 8 * scale;
   const innerCols = 17;
   const innerRows = 13;
@@ -41,7 +43,10 @@ const PauseItemGrid = ({ items, selectedIndex, staticSelection, scale, spritesBa
       </HudBox>
     </PauseBorderBox>
     <HudBox style={{ position: 'absolute', top: 0, left: tile * 2, zIndex: 1, background: 'black' }}>
-      <PauseLabel name="item" tiles={2} scale={scale} spritesBase={spritesBase} />
+      <PauseHeading
+        name="item" tiles={2} word={headings?.item} fit={(innerCols - 2) * GLYPH_SIZE}
+        scale={scale} spritesBase={spritesBase}
+      />
     </HudBox>
     </HudBox>
   );

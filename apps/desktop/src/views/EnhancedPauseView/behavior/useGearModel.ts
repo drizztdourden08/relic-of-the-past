@@ -3,8 +3,9 @@ import { useMemo } from 'react';
 import { GEAR_LADDER_KINDS, arrowTypeOf, gearTierCells, getItem, spriteFilename } from '@rotp/game-data';
 import { ownedMax } from '@app/game/gear-ownership';
 import { useGameUIStore } from '@app/stores/game-ui-store';
-import { GEAR_LABELS, PASSIVE_RECORDS, SECTION_OF } from '../EnhancedPauseView.constants';
+import { PASSIVE_RECORDS, SECTION_OF } from '../EnhancedPauseView.constants';
 import type { GearLadderKind } from '@rotp/game-data';
+import type { PauseScreenWords } from '../../PauseMenuView';
 import type { GearModel } from '../EnhancedPauseView.type';
 
 const spriteOf = (recordId: string): string => spriteFilename(getItem(recordId).spriteId) ?? '';
@@ -15,7 +16,7 @@ const passiveSprite = (records: readonly string[], level: number): string => {
   return spriteOf(record);
 };
 
-const useGearModel = (): GearModel => {
+const useGearModel = (labels: PauseScreenWords['gear']): GearModel => {
   const equipment = useGameUIStore((s) => s.equipment);
   const items = useGameUIStore((s) => s.inventory.items);
 
@@ -29,7 +30,7 @@ const useGearModel = (): GearModel => {
     const ladders = GEAR_LADDER_KINDS.map((kind) => ({
       kind,
       section: SECTION_OF[kind],
-      label: GEAR_LABELS[kind],
+      label: labels[kind],
       cells: gearTierCells(kind, highest[kind]).map((tier) => ({
         sprite: tier.sprite,
         owned: tier.owned,
@@ -45,7 +46,7 @@ const useGearModel = (): GearModel => {
     });
 
     return { ladders, passives };
-  }, [equipment, items]);
+  }, [equipment, items, labels]);
 };
 
 export { useGearModel };

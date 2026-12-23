@@ -2,14 +2,13 @@
 import { PauseGearScreen } from '../../../../compounds/PauseGearScreen';
 import { PauseItemsScreen } from '../../../../compounds/PauseItemsScreen';
 import { PauseStatusScreen } from '../../../../compounds/PauseStatusScreen';
-import { GEAR_LABELS } from '../../EnhancedPauseView.constants';
 import type { GearSection } from '../../../../compounds/PauseGearScreen';
 import type { PauseScreenHostProps } from './PauseScreenHost.type';
 
 const PauseScreenHost = (props: PauseScreenHostProps) => {
   const {
     screen, section, cursor, items, gear, dungeonItems, vitals, heartMode,
-    hintLines, scale, spritesBase, onFocus, onConfirm,
+    hintLines, passiveLabel, statusLabels, scale, spritesBase, onFocus, onConfirm,
   } = props;
 
   if (screen === 'gear') {
@@ -17,7 +16,7 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
       <PauseGearScreen
         ladders={gear.ladders}
         passives={gear.passives}
-        passiveLabel={GEAR_LABELS.passive}
+        passiveLabel={passiveLabel}
         section={section as GearSection}
         cursor={cursor}
         hintLines={hintLines}
@@ -35,7 +34,7 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
       <PauseStatusScreen
         healthCurrent={vitals.healthCurrent}
         healthCapacity={vitals.healthCapacity}
-      armor={vitals.armor}
+        armor={vitals.armor}
         heartMode={heartMode}
         heartPieces={vitals.heartPieces}
         magic={vitals.magic}
@@ -43,6 +42,7 @@ const PauseScreenHost = (props: PauseScreenHostProps) => {
         pendants={vitals.pendants}
         crystals={vitals.crystals}
         dungeonItems={dungeonItems}
+        labels={statusLabels}
         cursor={cursor}
         scale={scale}
         spritesBase={spritesBase}

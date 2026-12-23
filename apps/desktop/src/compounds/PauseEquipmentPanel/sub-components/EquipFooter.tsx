@@ -1,11 +1,13 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../primitives/HudBox';
-import { PauseLabel } from '../../../primitives/PauseLabel';
+import { PauseHeading } from '../../../composites/PauseHeading';
+import { GLYPH_SIZE } from '../../../composites/PauseText';
+import { PANEL_COLS } from '../PauseEquipmentPanel.constants';
 import { PauseEquipSlot } from '../../../composites/PauseEquipSlot';
 import type { EquipFooterProps } from '../PauseEquipmentPanel.type';
 
 const EquipFooter = (props: EquipFooterProps) => {
-  const { isInDungeon, heartPieces, hasMap, hasCompass, hasBigKey, scale, spritesBase } = props;
+  const { isInDungeon, heartPieces, hasMap, hasCompass, hasBigKey, headingWord, scale, spritesBase } = props;
   const tile = 8 * scale;
 
   if (!isInDungeon) {
@@ -19,7 +21,10 @@ const EquipFooter = (props: EquipFooterProps) => {
   return (
     <>
       <HudBox style={{ position: 'absolute', top: tile * 4, left: 0 }}>
-        <PauseLabel name="dungeon-item" tiles={7} scale={scale} spritesBase={spritesBase} />
+        <PauseHeading
+          name="dungeon-item" tiles={7} word={headingWord} fit={PANEL_COLS * GLYPH_SIZE}
+          scale={scale} spritesBase={spritesBase}
+        />
       </HudBox>
       {hasMap && (
         <HudBox style={{ position: 'absolute', top: tile * 5, left: 0 }}>

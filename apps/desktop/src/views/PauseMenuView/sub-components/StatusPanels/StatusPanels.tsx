@@ -4,12 +4,13 @@ import { PauseEquipmentPanel } from '../../../../compounds/PauseEquipmentPanel';
 import type { StatusPanelsProps } from '../../PauseMenuView.type';
 import './StatusPanels.css';
 
-const StatusPanels = ({ data, scale, spritesBase }: StatusPanelsProps) => (
+const StatusPanels = ({ data, headings, scale, spritesBase }: StatusPanelsProps) => (
   <>
     <PauseProgressPanel
       pendants={data.pendants}
       crystals={data.crystals}
       showCrystals={data.showCrystals}
+      headings={headings}
       spritesBase={spritesBase}
       scale={scale}
       className="pause-menu__progress"
@@ -25,6 +26,7 @@ const StatusPanels = ({ data, scale, spritesBase }: StatusPanelsProps) => (
       maps={data.maps}
       compasses={data.compasses}
       palaceIndex={data.palaceIndex}
+      headings={headings}
       spritesBase={spritesBase}
       scale={scale}
       className="pause-menu__equipment"

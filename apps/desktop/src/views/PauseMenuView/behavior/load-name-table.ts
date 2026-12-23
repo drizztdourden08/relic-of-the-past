@@ -1,11 +1,12 @@
 /* @layer renderer-hud @kind logic */
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
-import type { NameTable } from '@rotp/languages';
 import { listProfiles } from '@app/storage/profile-store';
 import { getLanguageSet } from '@app/storage/languages-store';
+import { PAUSE_NAMES_GROUP } from '../PauseMenuView.constants';
+import type { SetPauseNames } from '../PauseMenuView.type';
 
 const languageIdByProfile = new Map<string, Promise<string | null>>();
-const tableByLanguageId = new Map<string, Promise<NameTable | null>>();
+const namesByLanguageId = new Map<string, Promise<SetPauseNames | null>>();
 
 const readLanguageId = (profileId: string): Promise<string | null> => {
   const cached = languageIdByProfile.get(profileId);
@@ -17,20 +18,20 @@ const readLanguageId = (profileId: string): Promise<string | null> => {
   return pending;
 };
 
-const readTable = (languageId: string): Promise<NameTable | null> => {
-  const cached = tableByLanguageId.get(languageId);
+const readNames = (languageId: string): Promise<SetPauseNames | null> => {
+  const cached = namesByLanguageId.get(languageId);
   if (cached) return cached;
   const pending = getLanguageSet(languageId)
-    .then((set) => set?.names ?? null)
+    .then((set) => (set ? { table: set.names, typed: set.text?.[PAUSE_NAMES_GROUP] ?? {} } : null))
     .catch(() => null);
-  tableByLanguageId.set(languageId, pending);
+  namesByLanguageId.set(languageId, pending);
   return pending;
 };
 
-const loadNameTable = async (profileId: string | null): Promise<NameTable | null> => {
+const loadNameTable = async (profileId: string | null): Promise<SetPauseNames | null> => {
   if (!profileId) return null;
   const languageId = await readLanguageId(profileId);
-  return languageId ? readTable(languageId) : null;
+  return languageId ? readNames(languageId) : null;
 };
 
 export { loadNameTable };

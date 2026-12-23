@@ -3,11 +3,11 @@ import { HudLife } from '../../HudLife';
 import { HudBox } from '../../../primitives/HudBox';
 import { PauseEquipSlot } from '../../../composites/PauseEquipSlot';
 import { PauseText } from '../../../composites/PauseText';
-import { LABEL_GLYPH, LIFE_Y, PIECES_ICON_X, PIECES_X, ROW_LABELS } from '../PauseStatusScreen.constants';
+import { LABEL_GLYPH, LIFE_Y, PIECES_FIT, PIECES_ICON_X, PIECES_X } from '../PauseStatusScreen.constants';
 import type { StatusLifeProps } from '../PauseStatusScreen.type';
 
 const StatusLife = (props: StatusLifeProps) => {
-  const { healthCurrent, healthCapacity, heartMode, armor, heartPieces, scale, spritesBase } = props;
+  const { healthCurrent, healthCapacity, heartMode, armor, heartPieces, piecesLabel, scale, spritesBase } = props;
   const px = (n: number): number => n * scale;
 
   return (
@@ -25,7 +25,7 @@ const StatusLife = (props: StatusLifeProps) => {
       </HudBox>
 
       <HudBox style={{ position: 'absolute', left: px(PIECES_X), top: px(LIFE_Y + LABEL_GLYPH) }}>
-        <PauseText text={ROW_LABELS.pieces} scale={scale} size={LABEL_GLYPH} spritesBase={spritesBase} />
+        <PauseText text={piecesLabel} scale={scale} size={LABEL_GLYPH} fit={PIECES_FIT} spritesBase={spritesBase} />
       </HudBox>
       <HudBox style={{ position: 'absolute', left: px(PIECES_ICON_X), top: px(LIFE_Y) }}>
         <PauseEquipSlot type="heartPiece" level={heartPieces} scale={scale} spritesBase={spritesBase} />

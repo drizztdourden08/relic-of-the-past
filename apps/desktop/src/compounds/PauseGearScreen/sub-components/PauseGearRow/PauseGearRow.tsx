@@ -16,7 +16,7 @@ const PauseGearRow = (props: PauseGearRowProps) => {
   return (
     <HudBox style={{ position: 'relative', height: px(TIER_SIZE) }}>
       <HudBox style={{ position: 'absolute', left: 0, top: px((TIER_SIZE - LABEL_GLYPH) / 2) }}>
-        <PauseText text={label} scale={scale} size={LABEL_GLYPH} spritesBase={spritesBase} />
+        <PauseText text={label} scale={scale} size={LABEL_GLYPH} fit={LABEL_W} spritesBase={spritesBase} />
       </HudBox>
 
       {cells.map((cell, index) => (
