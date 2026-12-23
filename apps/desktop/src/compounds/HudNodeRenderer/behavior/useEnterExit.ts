@@ -26,21 +26,18 @@ const useEnterExit = (nodes: readonly PlacedNode[]): EnterExitResult => {
     if (arrivals.length) {
       const arrivalIds = arrivals.map((p) => p.id);
       setEnteringIds((prev) => new Set([...prev, ...arrivalIds]));
-      const raf = requestAnimationFrame(() => setEnteringIds((prev) => withoutIds(prev, arrivalIds)));
-      return () => cancelAnimationFrame(raf);
+      requestAnimationFrame(() => setEnteringIds((prev) => withoutIds(prev, arrivalIds)));
     }
-    return undefined;
   }, [nodes]);
 
   useEffect(() => {
-    if (!departures.length) return undefined;
+    if (!departures.length) return;
     setGhosts((prev) => addGhosts(prev, departures, performance.now()));
-    const timers = departures.map((placed) => scheduleGhostRemoval(placed, setGhosts));
-    return () => timers.forEach(clearTimeout);
+    departures.forEach((placed) => scheduleGhostRemoval(placed, setGhosts));
   }, [nodes]);
 
   const ghostNodes = ghosts.map((g) => g.placed);
-  const exitingIds = new Set(ghosts.map((g) => g.placed.id));
+  const exitingIds = new Set(ghosts.map((g) => g.placed.id).filter((id) => !currentIds.has(id)));
 
   return {
     renderNodes: [...nodes, ...ghostNodes.filter((g) => !currentIds.has(g.id))],

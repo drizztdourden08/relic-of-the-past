@@ -4,6 +4,7 @@ import type { HudCountdownVariant } from '../HudCountdown';
 import type { PlacedNode, HudElementSpec } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
 import type { GlyphSource } from '@rotp/input-mapping';
+import type { HudMenuDrawing } from './hud-menu-drawing.type';
 
 type HudGlyphSpec = Extract<HudElementSpec, { type: 'glyph' }>;
 
@@ -57,6 +58,8 @@ interface HudNodeRendererProps {
   onSlotPress?: (slot: SlotIndex) => void;
   dataScope?: Readonly<Record<string, number>>;
   clockOverrideMs?: number | null;
+  palette?: Readonly<Record<string, string>>;
+  menu?: HudMenuDrawing;
 }
 
 interface DrawOrigin { x: number; y: number }

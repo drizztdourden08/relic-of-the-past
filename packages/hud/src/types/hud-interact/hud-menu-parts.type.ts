@@ -21,6 +21,7 @@ interface HudBarSpec {
   track?: Paint;
   toward?: 'right' | 'left' | 'up' | 'down';
   segments?: Value;
+  gap?: Value;
 }
 
 type HudHeroPose = 'stand' | 'swing' | 'use' | 'walk';
