@@ -30,6 +30,7 @@ import app_ja_record_places from '../../src/locales/ja/record-places.json';
 import app_ja_record_screens from '../../src/locales/ja/record-screens.json';
 import app_ja_rom_loader from '../../src/locales/ja/rom-loader.json';
 import app_ja_roms from '../../src/locales/ja/roms.json';
+import app_ja_save_studio from '../../src/locales/ja/save-studio.json';
 import app_ja_screen_editor from '../../src/locales/ja/screen-editor.json';
 import app_ja_secrets from '../../src/locales/ja/secrets.json';
 import app_ja_settings_audio from '../../src/locales/ja/settings-audio.json';
@@ -102,6 +103,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'record-screens', kind: 'app', messages: app_ja_record_screens },
   { locale: 'ja', namespace: 'rom-loader', kind: 'app', messages: app_ja_rom_loader },
   { locale: 'ja', namespace: 'roms', kind: 'app', messages: app_ja_roms },
+  { locale: 'ja', namespace: 'save-studio', kind: 'app', messages: app_ja_save_studio },
   { locale: 'ja', namespace: 'screen-editor', kind: 'app', messages: app_ja_screen_editor },
   { locale: 'ja', namespace: 'secrets', kind: 'app', messages: app_ja_secrets },
   { locale: 'ja', namespace: 'settings-audio', kind: 'app', messages: app_ja_settings_audio },

@@ -23,6 +23,7 @@ import app_en_record_places from '../src/locales/en/record-places.json';
 import app_en_record_screens from '../src/locales/en/record-screens.json';
 import app_en_rom_loader from '../src/locales/en/rom-loader.json';
 import app_en_roms from '../src/locales/en/roms.json';
+import app_en_save_studio from '../src/locales/en/save-studio.json';
 import app_en_screen_editor from '../src/locales/en/screen-editor.json';
 import app_en_settings_audio from '../src/locales/en/settings-audio.json';
 import app_en_settings_bugfixes from '../src/locales/en/settings-bugfixes.json';
@@ -83,6 +84,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'record-screens', kind: 'app', messages: app_en_record_screens },
   { locale: 'en', namespace: 'rom-loader', kind: 'app', messages: app_en_rom_loader },
   { locale: 'en', namespace: 'roms', kind: 'app', messages: app_en_roms },
+  { locale: 'en', namespace: 'save-studio', kind: 'app', messages: app_en_save_studio },
   { locale: 'en', namespace: 'screen-editor', kind: 'app', messages: app_en_screen_editor },
   { locale: 'en', namespace: 'settings-audio', kind: 'app', messages: app_en_settings_audio },
   { locale: 'en', namespace: 'settings-bugfixes', kind: 'app', messages: app_en_settings_bugfixes },

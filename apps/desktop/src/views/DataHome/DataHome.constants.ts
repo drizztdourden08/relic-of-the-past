@@ -21,6 +21,7 @@ const studios = (t: I18n['t']): DataSectionGroup => ({
     { id: 'characters', title: t('views-data-home:studios.characters.title'), icon: 'user', description: t('views-data-home:studios.characters.description') },
     { id: 'languages', title: t('views-data-home:studios.languages.title'), icon: 'globe', description: t('views-data-home:studios.languages.description') },
     { id: 'msu', title: t('views-data-home:studios.msu.title'), icon: 'headphones', description: t('views-data-home:studios.msu.description') },
+    { id: 'saves', title: t('views-data-home:studios.saves.title'), icon: 'save', description: t('views-data-home:studios.saves.description') },
   ],
 });
 
