@@ -1,0 +1,22 @@
+{
+  "section.online-session.title": "セッション",
+  "session.death-link.label": "DeathLink",
+  "session.death-link.description": "自分が倒れると他のDeathLinkプレイヤーも倒れ、他のプレイヤーが倒れると自分も倒れます。",
+  "session.death-link.hint": "適用のためセッションを再接続します。",
+  "session.track-other-players.label": "他のプレイヤーを追跡",
+  "session.track-other-players.description": "ネットワークページで他のプレイヤーのチェックを追います。",
+  "session.track-other-players.hint": "適用のためセッションを再接続します。",
+  "ap-notify-item-received.label": "受け取ったアイテム",
+  "ap-notify-item-sent.label": "送ったアイテム",
+  "ap-notify-own-check.label": "自分のアイテム",
+  "ap-notify-other-check.label": "他のプレイヤーのアイテム",
+  "ap-notify-hint-own.label": "自分のヒント",
+  "ap-notify-hint-other.label": "他のヒント",
+  "ap-notify-connection.label": "接続",
+  "ap-notify-join.label": "プレイヤーの参加",
+  "ap-notify-goal.label": "ゴール",
+  "ap-notify-release.label": "リリースとコレクト",
+  "ap-notify-death-link.label": "死亡",
+  "ap-notify-chat.label": "チャット",
+  "screen.title": "オンライン"
+}

@@ -5,6 +5,7 @@ export { browseServersOf } from './browse-servers-of';
 export { connectModeOf } from './connect-mode-of';
 export { lobbyRefOf } from './lobby-ref-of';
 export { lobbyServerOf } from './lobby-server-of';
+export { sameLobbyCheck } from './same-lobby-check';
 export { useBrowsedLobbies } from './useBrowsedLobbies';
 export { useBundledVersions } from './useBundledVersions';
 export { useLanServers } from './useLanServers';

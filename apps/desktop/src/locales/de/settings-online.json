@@ -1,0 +1,22 @@
+{
+  "section.online-session.title": "Sitzung",
+  "session.death-link.label": "DeathLink",
+  "session.death-link.description": "Dein Tod reißt die anderen DeathLink-Spieler mit, und ihr Tod reißt dich mit.",
+  "session.death-link.hint": "Die Sitzung verbindet sich neu, um es anzuwenden.",
+  "session.track-other-players.label": "Andere Spieler verfolgen",
+  "session.track-other-players.description": "Die Checks der anderen Spieler auf der Netzwerkseite verfolgen.",
+  "session.track-other-players.hint": "Die Sitzung verbindet sich neu, um es anzuwenden.",
+  "ap-notify-item-received.label": "Erhaltene Gegenstände",
+  "ap-notify-item-sent.label": "Gesendete Gegenstände",
+  "ap-notify-own-check.label": "Eigene Gegenstände",
+  "ap-notify-other-check.label": "Gegenstände anderer Spieler",
+  "ap-notify-hint-own.label": "Eigene Hinweise",
+  "ap-notify-hint-other.label": "Andere Hinweise",
+  "ap-notify-connection.label": "Verbindung",
+  "ap-notify-join.label": "Beitretende Spieler",
+  "ap-notify-goal.label": "Ziele",
+  "ap-notify-release.label": "Freigeben und Einsammeln",
+  "ap-notify-death-link.label": "Tode",
+  "ap-notify-chat.label": "Chat",
+  "screen.title": "Online"
+}

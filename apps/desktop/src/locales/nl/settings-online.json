@@ -1,0 +1,22 @@
+{
+  "section.online-session.title": "Sessie",
+  "session.death-link.label": "DeathLink",
+  "session.death-link.description": "Doodgaan haalt de andere DeathLink-spelers neer, en hun dood haalt jou neer.",
+  "session.death-link.hint": "De sessie verbindt opnieuw om dit toe te passen.",
+  "session.track-other-players.label": "Andere spelers volgen",
+  "session.track-other-players.description": "Volg de checks van andere spelers op de pagina Netwerk.",
+  "session.track-other-players.hint": "De sessie verbindt opnieuw om dit toe te passen.",
+  "ap-notify-item-received.label": "Ontvangen items",
+  "ap-notify-item-sent.label": "Verzonden items",
+  "ap-notify-own-check.label": "Je eigen items",
+  "ap-notify-other-check.label": "Items van andere spelers",
+  "ap-notify-hint-own.label": "Je hints",
+  "ap-notify-hint-other.label": "Andere hints",
+  "ap-notify-connection.label": "Verbinding",
+  "ap-notify-join.label": "Spelers die meedoen",
+  "ap-notify-goal.label": "Doelen",
+  "ap-notify-release.label": "Vrijgeven en ophalen",
+  "ap-notify-death-link.label": "Doden",
+  "ap-notify-chat.label": "Chat",
+  "screen.title": "Online"
+}

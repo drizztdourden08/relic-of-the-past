@@ -1,21 +1,22 @@
 /* @layer renderer-app @kind config */
-import type { ScreenMeta, Section } from '@drizztdourden08/brock-react';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { isOnlineExperimental } from '@app/shell/show-rules';
 
-const meta: ScreenMeta = { title: 'Online', icon: 'globe', order: 3, when: isOnlineExperimental, keywords: ['online', 'archipelago', 'multiworld', 'deathlink'] };
+const meta: ScreenMeta = { title: msg('settings-online:screen.title'), icon: 'globe', order: 3, when: isOnlineExperimental, keywords: ['online', 'archipelago', 'multiworld', 'deathlink'] };
 
-const online: Section[] = [
+const online: SectionDef[] = [
   {
     id: 'online-session',
-    title: 'Session',
+    title: msg('settings-online:section.online-session.title'),
     items: [
-      { key: 'session.deathLink', label: 'DeathLink', description: 'Dying takes down the other DeathLink players, and their deaths take you down.', hint: 'The session reconnects to apply it.', keywords: 'deathlink death link die archipelago' },
-      { key: 'session.trackOtherPlayers', label: 'Track Other Players', description: "Follow the other players' checks on the Network page.", hint: 'The session reconnects to apply it.', keywords: 'track other players checks tracker archipelago' },
+      { key: 'session.deathLink', label: msg('settings-online:session.death-link.label'), description: msg('settings-online:session.death-link.description'), hint: msg('settings-online:session.death-link.hint'), keywords: 'deathlink death link die archipelago' },
+      { key: 'session.trackOtherPlayers', label: msg('settings-online:session.track-other-players.label'), description: msg('settings-online:session.track-other-players.description'), hint: msg('settings-online:session.track-other-players.hint'), keywords: 'track other players checks tracker archipelago' },
     ],
   },
 ];
 
-const sections = (): Section[] => online;
+const sections = (): SectionDef[] => online;
 
 export default sections;
 export { meta };

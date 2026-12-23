@@ -1,0 +1,22 @@
+{
+  "section.online-session.title": "Session",
+  "session.death-link.label": "DeathLink",
+  "session.death-link.description": "Dying takes down the other DeathLink players, and their deaths take you down.",
+  "session.death-link.hint": "The session reconnects to apply it.",
+  "session.track-other-players.label": "Track Other Players",
+  "session.track-other-players.description": "Follow the other players' checks on the Network page.",
+  "session.track-other-players.hint": "The session reconnects to apply it.",
+  "ap-notify-item-received.label": "Items Received",
+  "ap-notify-item-sent.label": "Items Sent",
+  "ap-notify-own-check.label": "Your Own Items",
+  "ap-notify-other-check.label": "Other Players' Items",
+  "ap-notify-hint-own.label": "Your Hints",
+  "ap-notify-hint-other.label": "Other Hints",
+  "ap-notify-connection.label": "Connection",
+  "ap-notify-join.label": "Players Joining",
+  "ap-notify-goal.label": "Goals",
+  "ap-notify-release.label": "Release and Collect",
+  "ap-notify-death-link.label": "Deaths",
+  "ap-notify-chat.label": "Chat",
+  "screen.title": "Online"
+}

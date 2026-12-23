@@ -1,0 +1,22 @@
+{
+  "section.online-session.title": "Session",
+  "session.death-link.label": "DeathLink",
+  "session.death-link.description": "Votre mort entraîne celle des autres joueurs DeathLink, et leurs morts vous entraînent.",
+  "session.death-link.hint": "La session se reconnecte pour l'appliquer.",
+  "session.track-other-players.label": "Suivre les autres joueurs",
+  "session.track-other-players.description": "Suivre les checks des autres joueurs sur la page Réseau.",
+  "session.track-other-players.hint": "La session se reconnecte pour l'appliquer.",
+  "ap-notify-item-received.label": "Objets reçus",
+  "ap-notify-item-sent.label": "Objets envoyés",
+  "ap-notify-own-check.label": "Vos propres objets",
+  "ap-notify-other-check.label": "Objets des autres joueurs",
+  "ap-notify-hint-own.label": "Vos indices",
+  "ap-notify-hint-other.label": "Autres indices",
+  "ap-notify-connection.label": "Connexion",
+  "ap-notify-join.label": "Arrivées de joueurs",
+  "ap-notify-goal.label": "Objectifs",
+  "ap-notify-release.label": "Libération et collecte",
+  "ap-notify-death-link.label": "Morts",
+  "ap-notify-chat.label": "Discussion",
+  "screen.title": "En ligne"
+}
