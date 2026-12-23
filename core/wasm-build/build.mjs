@@ -29,7 +29,7 @@ const hookSrcs = [
   'state_queries_tables', 'state_queries_rooms', 'state_queries_room_exits',
   'state_queries_room_objects', 'attr_grid_state', 'gated_empty', 'receive_counters',
   'sim_queries', 'sim_queries_overworld', 'sim_triggers', 'item_overrides', 'check_triggers', 'check_triggers_world', 'ui_state', 'cheats', 'haptic_events',
-  'receipt_grant', 'receipt_messages', 'receipt_pages', 'receipt_gfx_guard', 'receipt_tile_decode', 'npc_overrides', 'npc_substitution_taken', 'stumpy_gift', 'smith_sword', 'mushroom_held','drop_overrides',
+  'receipt_grant', 'receipt_messages', 'receipt_pages', 'receipt_gfx_guard', 'receipt_tile_decode', 'npc_overrides', 'npc_substitution_taken', 'stumpy_gift', 'smith_sword', 'mushroom_held', 'drop_overrides',
   'standing_overrides', 'shop_overrides', 'shop_table', 'shop_payment', 'shop_refusal', 'shop_draw', 'world_item_draws', 'receipt_sprite_draw', 'receipt_ancilla_draws',
   'sprite_art_slots', 'shop_symbols',
   'rupee_gem_draw', 'rupee_holdup_draw', 'item_sheen', 'item_sheen_holdup', 'session_dialogue',

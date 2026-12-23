@@ -21,13 +21,12 @@ const addBottles = (items: Set<ItemId>, raw: RawInventoryState): void => {
   }
 };
 
-/** The Mushroom and the Powder share one slot value, so a Mushroom held behind the Powder arrives as its own flag. */
 const addMushroomSlot = (items: Set<ItemId>, raw: RawInventoryState): void => {
   addByValue(items, BY_VALUE.mushroom, raw.mushroom);
   if (raw.mushroomHeld) addByValue(items, BY_VALUE.mushroom, MUSHROOM_SLOT_VALUE);
 };
 
-const addSimpleFlags =(items: Set<ItemId>, raw: RawInventoryState): void => {
+const addSimpleFlags = (items: Set<ItemId>, raw: RawInventoryState): void => {
   for (const [slot, receiveItemId] of Object.entries(SIMPLE)) {
     if (raw[slot as keyof typeof SIMPLE]) addNative(items, receiveItemId);
   }
