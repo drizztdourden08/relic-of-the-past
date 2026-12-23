@@ -4253,6 +4253,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:stage-zoom.aria': Record<never, never>;
     'hud-editor:stage-zoom.hint': Record<never, never>;
     'hud-editor:stage-zoom.grid': Record<never, never>;
+    'hud-editor:stage-trouble.title': Record<never, never>;
+    'hud-editor:stage-trouble.no-page-slot': { name: string | number; slot: string | number };
+    'hud-editor:stage-trouble.hidden': { name: string | number };
+    'hud-editor:stage-trouble.failed': { name: string | number };
     'hud-editor:grid-handles.track': Record<never, never>;
     'hud-editor:grid-handles.span': Record<never, never>;
     'hud-editor:preview.aria': Record<never, never>;

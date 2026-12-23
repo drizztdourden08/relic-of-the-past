@@ -1,13 +1,11 @@
 /* @layer renderer-components @kind types */
 import type { Message, Text } from '@drizztdourden08/brock-core/i18n';
-import type { HudLayout, HudShipProblem, HudWords } from '@rotp/hud';
-import type { Translate } from '@app/hud-layout-editing/translate.type';
+import type { HudLayout, HudShipProblem } from '@rotp/hud';
+import type { LayoutPlace, PlaceNaming } from '@app/hud-layout-editing/place-name';
 
 type ShipState = 'pass' | 'fail' | 'skip';
 
 type AddedSlot = 'notices' | 'menu';
-
-interface ShipPlace { screen: string; element?: string }
 
 interface ShipAddition { slot: AddedSlot; source: HudLayout }
 
@@ -16,7 +14,7 @@ interface ShipRow {
   label: string;
   state: ShipState;
   detail?: string;
-  place?: ShipPlace;
+  place?: LayoutPlace;
   add?: ShipAddition;
 }
 
@@ -27,11 +25,8 @@ interface ShipPoint {
   inMenu?: boolean;
 }
 
-interface ShipTools {
-  layout: HudLayout;
-  t: Translate;
+interface ShipTools extends PlaceNaming {
   text: (value: Text) => string;
-  say: (words: HudWords) => string;
 }
 
-export type { AddedSlot, ShipAddition, ShipPlace, ShipPoint, ShipRow, ShipState, ShipTools };
+export type { AddedSlot, ShipAddition, ShipPoint, ShipRow, ShipState, ShipTools };

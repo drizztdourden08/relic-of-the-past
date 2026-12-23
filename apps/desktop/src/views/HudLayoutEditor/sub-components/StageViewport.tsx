@@ -7,7 +7,7 @@ import { StageRuler } from './StageRuler';
 import type { StageViewportProps } from './StageViewport.type';
 
 const StageViewport = (props: StageViewportProps) => {
-  const { zoom, onResize, ...stage } = props;
+  const { zoom, onResize, children, ...stage } = props;
   const { placed, sample, edits } = stage;
   const frame = useStageFrame(sample.view, zoom);
   const own = placed.find((entry) => entry.id === edits.selectedId)?.rect;
@@ -20,6 +20,7 @@ const StageViewport = (props: StageViewportProps) => {
       <Box ref={frame.paneRef} className="hud-stage-frame__pane" onPointerDown={frame.startPan}>
         <EditorStage {...stage} frame={frame} />
         <StageWidthHandle view={sample.view} frame={frame} onResize={onResize} />
+        {children}
       </Box>
     </Box>
   );

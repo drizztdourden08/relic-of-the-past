@@ -9,14 +9,14 @@ import type { MenuPreviewArgs } from './menu-preview';
 
 const useStagePlacing = (args: MenuPreviewArgs) => {
   const { root, words } = args;
-  const { placed, sample, menu } = usePlacing(args);
+  const { placed, sample, menu, trouble } = usePlacing(args);
   const { all } = placed;
 
   const own = useMemo(() => ownNodesOf(root.doc, all), [all, root.doc]);
   const gridSolve = useMemo(() => solveLookup(all, measureOf(sample, words)), [all, sample, words]);
   const flexSlots = useMemo(() => slotLookup(all), [all]);
 
-  return { placed, sample, menu, own, gridSolve, flexSlots };
+  return { placed, sample, menu, trouble, own, gridSolve, flexSlots };
 };
 
 export { useStagePlacing };

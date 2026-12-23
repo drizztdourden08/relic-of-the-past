@@ -7,6 +7,7 @@ import type { PlacedLayout } from '@app/views/HudLayoutView/HudLayoutView.type';
 import type { CurrentRoot } from '../layout-roots';
 import type { EditorPreview } from '../preview';
 import type { EditorSampleState } from '../sample-state.type';
+import type { MenuTrouble } from './trouble';
 
 interface MenuShot {
   placed: readonly PlacedNode[];
@@ -14,6 +15,8 @@ interface MenuShot {
   numbers: Readonly<Record<string, number>>;
   veil: HudMenuVeil | undefined;
 }
+
+type MenuLook = { shot: MenuShot; trouble: null } | { shot: null; trouble: MenuTrouble };
 
 interface PreviewGlyphs {
   core: ModernBindings['core'] | null;
@@ -32,8 +35,9 @@ interface MenuPreviewArgs {
 
 interface MenuPreview {
   placed: PlacedLayout;
-  drawing: HudMenuDrawing;
+  drawing: HudMenuDrawing | undefined;
   numbers: MenuShot['numbers'];
+  trouble: MenuTrouble | null;
 }
 
-export type { MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs };
+export type { MenuLook, MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs };

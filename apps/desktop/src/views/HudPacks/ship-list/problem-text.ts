@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { HudShipProblem } from '@rotp/hud';
+import { elementName } from '@app/hud-layout-editing/place-name';
 import { brokenText } from './broken-text';
-import { elementName } from './element-name';
 import { LIST_MARK, NOTICE_NAMES } from './ship-list.constants';
 import type { ShipTools } from './ship-list.type';
 

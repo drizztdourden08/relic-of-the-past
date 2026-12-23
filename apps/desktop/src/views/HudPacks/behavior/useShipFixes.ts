@@ -1,14 +1,15 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useMemo } from 'react';
 import { addScreen } from '@app/hud-layout-editing/layout-screens';
+import type { LayoutPlace } from '@app/hud-layout-editing/place-name';
 import type { HudPacksHost } from '../HudPacks.type';
 import { ADDED_SCREENS } from '../ship-list';
-import type { ShipAddition, ShipPlace } from '../ship-list';
+import type { ShipAddition } from '../ship-list';
 
 const useShipFixes = (host: Pick<HudPacksHost, 'draft' | 'jump'>, onLeave: () => void) => {
   const { draft: { apply }, jump } = host;
 
-  const goTo = useCallback(({ screen, element }: ShipPlace) => {
+  const goTo = useCallback(({ screen, element }: LayoutPlace) => {
     jump(screen, element);
     onLeave();
   }, [jump, onLeave]);

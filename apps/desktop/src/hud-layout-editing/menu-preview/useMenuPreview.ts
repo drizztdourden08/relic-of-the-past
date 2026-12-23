@@ -5,6 +5,7 @@ import { buildMenuData } from '@app/hud/menu-data';
 import { useMenuHero } from '@app/views/LayoutMenuView/behavior/useMenuHero';
 import { menuShot } from './menu-shot';
 import { sampleMenuGame } from './sample-menu-game';
+import { NOTHING_PLACED } from './menu-preview.constants';
 import { usePreviewPress } from './usePreviewPress';
 import type { MenuPreview, MenuPreviewArgs } from './menu-preview.type';
 
@@ -12,7 +13,7 @@ const useMenuPreview = (args: MenuPreviewArgs): MenuPreview | null => {
   const { layout, root, sample, words, preview, glyphs } = args;
   const { slots, dataScope, filledSlots, view: size } = sample;
   const { sample: owned, mail } = preview;
-  const { key, doc } = root;
+  const { key } = root;
   const t = useT();
   const text = useText();
   const hero = useMenuHero(false);
@@ -23,19 +24,21 @@ const useMenuPreview = (args: MenuPreviewArgs): MenuPreview | null => {
     return { ...built, numbers: { ...dataScope, ...built.numbers } };
   }, [dataScope, mail, owned, slots, t, text]);
 
-  const shot = useMemo(
-    () => menuShot(layout, { key, doc }, { data, size, words, filledSlots }),
-    [data, doc, filledSlots, key, layout, size, words],
+  const look = useMemo(
+    () => menuShot(layout, key, { data, size, words, filledSlots }),
+    [data, filledSlots, key, layout, size, words],
   );
 
   return useMemo(() => {
-    if (!shot) return null;
+    if (!look) return null;
+    const { shot, trouble } = look;
+    if (!shot) return { placed: NOTHING_PLACED, numbers: {}, drawing: undefined, trouble };
     const { placed, focus, numbers, veil } = shot;
     const all = [...placed];
     return {
-      placed: { all, buttons: [], rest: all, bounds: null }, numbers, drawing: { focus, hero, pressGlyph, veil },
+      placed: { all, buttons: [], rest: all, bounds: null }, numbers, drawing: { focus, hero, pressGlyph, veil }, trouble,
     };
-  }, [hero, pressGlyph, shot]);
+  }, [hero, look, pressGlyph]);
 };
 
 export { useMenuPreview };

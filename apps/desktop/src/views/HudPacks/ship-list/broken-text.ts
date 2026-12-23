@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { HudProblemPlace } from '@rotp/hud';
-import { elementName } from './element-name';
+import { elementName, screenName } from '@app/hud-layout-editing/place-name';
 import { fieldLabel } from './field-label';
-import { screenName } from './screen-name';
 import { PLACE_MARK } from './ship-list.constants';
 import type { ShipTools } from './ship-list.type';
 
