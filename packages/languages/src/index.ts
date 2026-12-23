@@ -26,6 +26,10 @@ export type {
   GrammarRules, LanguageFamily, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers, NameMatch,
   NameSource, PackNames, WrapContext,
 } from './messages/names';
+export {
+  RNAMES_EXTENSION, isNamePack, packFromSet, readNamePack, validateNamesPack, writeNamePack,
+} from './names-pack';
+export type { NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope } from './names-pack';
 export { parseRef } from './messages/tokens/parse-ref';
 export type { RefToken } from './messages/tokens/parse-ref';
 export { parseTokens } from './messages/tokens/parse-tokens';
