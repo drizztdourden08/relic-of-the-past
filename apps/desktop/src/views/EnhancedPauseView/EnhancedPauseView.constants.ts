@@ -6,6 +6,7 @@ import type { SdlPosition } from '@rotp/input-mapping';
 import type { GearSection } from '../../compounds/PauseGearScreen';
 import type { PauseHintId } from '../PauseMenuView';
 import type { BrowsingView } from './EnhancedPauseView.type';
+import type { PauseHeroPlace } from './sub-components/PauseHeroLayer';
 
 const MENU_INSET = HUD_EDGE_INSET;
 
@@ -49,10 +50,12 @@ const GAME_FPS = 60;
 
 const PICKED_SPRITE_SIZE = 32;
 
+const PAUSE_HERO_PLACE: PauseHeroPlace = 'centre';
+
 const AT_REST: HeroPose = { action: 0x00, frame: 0, facing: 1, offsetX: 0, offsetY: 0 };
 
 export {
   ARMOUR_OUTFITS, AT_REST, CLUSTER_INSET, CLUSTER_TOP, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINTS, HINT_COLUMNS,
-  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
+  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PAUSE_HERO_PLACE, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
   STICK_OF_AXIS, TABS_X, TABS_Y, TOP_BIT,
 };

@@ -5,18 +5,20 @@ import { PauseHeroPortrait, POSE_ORIGIN } from '../../../../compounds/PauseHeroP
 import { useHeroAnchor } from '../../behavior/useHeroAnchor';
 import { useHeroIdle } from '../../behavior/useHeroIdle';
 import { useHeroWearing } from '../../behavior/useHeroWearing';
+import { heroSpot } from './behavior/hero-spot';
 import type { PauseHeroLayerProps } from './PauseHeroLayer.type';
 
 const PauseHeroLayer = (props: PauseHeroLayerProps) => {
-  const { active, scale, counterTransform, transition } = props;
+  const { active, hero, view, scale, counterTransform, transition } = props;
 
   const { sheet, row } = useHeroWearing();
   const pose = useHeroIdle(active);
-  const anchor = useHeroAnchor(active);
+  const anchor = useHeroAnchor(active && hero === 'in-place');
+  const spot = heroSpot(hero, anchor, view);
 
   const state = stateFor(pose.action);
   const px = (n: number): number => n * scale;
-  const ready = active && anchor !== null && sheet !== null && row !== null;
+  const ready = active && spot !== null && sheet !== null && row !== null;
 
   return (
     <HudBox
@@ -33,8 +35,8 @@ const PauseHeroLayer = (props: PauseHeroLayerProps) => {
           className="pause-hero"
           style={{
             position: 'absolute',
-            left: px(anchor.x + pose.offsetX - POSE_ORIGIN.x),
-            top: px(anchor.y + pose.offsetY - POSE_ORIGIN.y),
+            left: px(spot.origin.x + (pose.offsetX - POSE_ORIGIN.x) * spot.zoom),
+            top: px(spot.origin.y + (pose.offsetY - POSE_ORIGIN.y) * spot.zoom),
           }}
         >
           <PauseHeroPortrait
@@ -43,6 +45,7 @@ const PauseHeroLayer = (props: PauseHeroLayerProps) => {
             state={state}
             facing={pose.facing}
             frame={pose.frame}
+            zoom={spot.zoom}
             scale={scale}
           />
         </HudBox>
