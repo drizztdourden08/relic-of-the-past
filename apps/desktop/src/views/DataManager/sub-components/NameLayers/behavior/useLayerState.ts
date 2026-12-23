@@ -17,7 +17,7 @@ const readState = async (language: string | undefined, order: readonly string[])
   for (const pack of packs) coverage[pack.id] = packCoverage(set, pack);
   const font = await loadSetFont(set.base);
   const report = font && packs.length > 0 ? layerReport(set, packs, font.metrics) : null;
-  return { setName: set.name, report, coverage, loading: false };
+  return { setName: set.name, setBase: set.base, report, coverage, loading: false };
 };
 
 const useLayerState = (language: string | undefined, order: readonly string[]): LayerState => {

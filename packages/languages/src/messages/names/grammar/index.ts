@@ -4,3 +4,4 @@ export type { FormSpec, GrammarRules, LanguageFamily } from './grammar.type';
 export { isOtherSpelling } from './is-other-spelling';
 export { languageFamily } from './language-family';
 export { rulesFor } from './rules-for';
+export { sameLanguage } from './same-language';

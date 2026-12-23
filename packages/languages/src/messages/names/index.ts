@@ -11,7 +11,7 @@ export type {
 } from './fit';
 export { foldLegacyVariables } from './fold-legacy-variables';
 export { menuNames } from './menu';
-export { BASE_FORM, MENU_FORM, PLURAL_FORM, isOtherSpelling, languageFamily, rulesFor } from './grammar';
+export { BASE_FORM, MENU_FORM, PLURAL_FORM, isOtherSpelling, languageFamily, rulesFor, sameLanguage } from './grammar';
 export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
-export { applyCasing, layerNames, nameText, resolveNames, setHasChangedName, valueText } from './resolve';
-export type { NameEntry, NameIndex, NameLayer, NameLayers, NameSource, PackNames } from './resolve';
+export { applyCasing, layerNames, nameText, packKeyFor, resolveNames, setHasChangedName, valueText } from './resolve';
+export type { LayerSet, NameEntry, NameIndex, NameLayer, NameLayers, NameSource, PackNames, PackValues } from './resolve';

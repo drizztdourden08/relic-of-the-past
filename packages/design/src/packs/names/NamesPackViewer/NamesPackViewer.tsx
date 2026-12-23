@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
-import { FAMILY_LABELS, ROW_SHAPE } from './NamesPackViewer.constants';
+import { ROW_SHAPE } from './NamesPackViewer.constants';
 import type { NamesPackViewerProps } from './NamesPackViewer.type';
 import { renameGroups } from './rename-groups';
 
@@ -12,8 +12,8 @@ const NamesPackViewer = ({ pack }: NamesPackViewerProps) => {
   if (groups.length === 0) return <Text tone="muted">This names pack holds no names.</Text>;
   return (
     <Stack gap="md">
-      {groups.map(({ family, rows }) => (
-        <ListItemList key={family} heading={FAMILY_LABELS[family]} count={rows.length} shape={ROW_SHAPE}>
+      {groups.map(({ language, rows }) => (
+        <ListItemList key={language.key} heading={language.label} count={rows.length} shape={ROW_SHAPE}>
           {rows.map(({ key, label, value, original }) => (
             <ListItemRow
               key={key}

@@ -7,7 +7,6 @@ import { writeNamesPack } from '@app/storage/names-packs-store';
 import { platformFiles } from '@app/storage/platform-files';
 import type { PackageNamesParams } from '../PackageNamesDialog.type';
 import { buildPack } from './build-pack';
-import { canPackage } from './can-package';
 import { countNames } from './count-names';
 import { countOwnNames } from './count-own-names';
 import { usePackageSources } from './usePackageSources';
@@ -30,7 +29,7 @@ const usePackageNames = ({ open, initialSetId, onSaved }: PackageNamesParams) =>
     all: set ? countNames(set, 'all') : 0,
     own: set ? countOwnNames(set) : 0,
   }), [set]);
-  const ready = set !== null && canPackage(set) && title.trim() !== '' && counts[scope] > 0;
+  const ready = set !== null && title.trim() !== '' && counts[scope] > 0;
   const fileName = `${slugPackId(title)}.${RNAMES_EXTENSION}`;
 
   const run = useCallback(async (work: (source: LanguageSet) => Promise<string | null>): Promise<void> => {

@@ -1,13 +1,14 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { isNamePresetId } from '../../data/name-presets';
+import { MAX_NAMES_JSON_BYTES } from '../names-pack.constants';
 import type { NamePack } from '../names-pack.type';
 import { validateNamesPack } from '../validate-names-pack';
 import { JSON_INDENT } from '../write-names-pack.constants';
 import { namesPackDir } from './names-pack-dir';
 import { namesPackFile } from './names-pack-file';
 import { namesPackLicense } from './names-pack-license';
-import { MAX_LICENSE_BYTES, MAX_NAMES_JSON_BYTES } from './names-store.constants';
+import { MAX_LICENSE_BYTES } from './names-store.constants';
 
 const saveNamesPack = async (files: FileStore, pack: NamePack, license = ''): Promise<void> => {
   if (isNamePresetId(pack.id)) throw new Error(`"${pack.id}" is a built-in names pack and cannot be replaced.`);

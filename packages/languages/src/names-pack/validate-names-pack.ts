@@ -2,9 +2,9 @@
 import { nameCatalog } from '../messages/names';
 import { declarationIssues } from './declaration-issues';
 import { isRecord } from './is-record';
-import {
-  KEY_RE, MAX_DESCRIPTION_GLYPHS, MAX_NAMES, MAX_TITLE_GLYPHS, NAMES_PACK_FORMAT, PACK_FAMILIES,
-} from './names-pack.constants';
+import { languageIssues } from './language-issues';
+import { listedKeys } from './listed-keys';
+import { KEY_RE, MAX_DESCRIPTION_GLYPHS, MAX_TITLE_GLYPHS, NAMES_PACK_FORMAT } from './names-pack.constants';
 import type { NamePackIssue } from './names-pack.type';
 import { valueIssues } from './value-issues';
 
@@ -26,45 +26,34 @@ const headerIssues = (pack: Record<string, unknown>): NamePackIssue[] => {
   return issues;
 };
 
-const declaredKeys = (declares: unknown): Set<string> => {
-  const keys = new Set<string>();
-  if (!Array.isArray(declares)) return keys;
-  for (const declaration of declares) {
-    if (isRecord(declaration) && typeof declaration.key === 'string') keys.add(declaration.key);
-  }
-  return keys;
-};
-
-const familyIssues = (names: unknown, family: string, known: Set<string>): NamePackIssue[] => {
-  const path = `values.${family}`;
+const columnIssues = (names: unknown, language: string, known: Set<string>): NamePackIssue[] => {
+  const path = `values.${language}`;
   if (!isRecord(names)) return [{ path, message: 'not a table of names' }];
-  const entries = Object.entries(names);
-  if (entries.length > MAX_NAMES) return [{ path, message: `more than ${MAX_NAMES} names` }];
-  return entries.flatMap(([key, value]) => [
-    ...(known.has(key) || nameCatalog.find(key) ? [] : [{ path: `${path}.${key}`, message: 'unknown name key' }]),
-    ...valueIssues(value, `${path}.${key}`),
-  ]);
+  return Object.entries(names).flatMap(([key, value]) => {
+    const issues = valueIssues(value, `${path}.${key}`);
+    return known.has(key) || nameCatalog.find(key) ? issues : [{ path: `${path}.${key}`, message: 'unknown name key' }, ...issues];
+  });
 };
 
-const valuesIssues = (values: unknown, known: Set<string>): NamePackIssue[] => {
+const valuesIssues = (values: unknown, languages: Set<string>, known: Set<string>): NamePackIssue[] => {
   if (!isRecord(values)) return [{ path: 'values', message: 'not a table of languages' }];
-  return Object.entries(values).flatMap(([family, names]) => (
-    (PACK_FAMILIES as readonly string[]).includes(family)
-      ? familyIssues(names, family, known)
-      : [{ path: `values.${family}`, message: 'unknown language family' }]
+  return Object.entries(values).flatMap(([language, names]) => (
+    languages.has(language)
+      ? columnIssues(names, language, known)
+      : [{ path: `values.${language}`, message: 'this language is not in the pack\'s list' }]
   ));
 };
 
 const validateNamesPack = (value: unknown): NamePackIssue[] => {
   if (!isRecord(value)) return [{ path: '', message: 'not a names pack' }];
-  const declares = Array.isArray(value.declares) ? value.declares : null;
+  const { declares, languages, values } = value;
   return [
     ...headerIssues(value),
-    ...(declares === null
-      ? [{ path: 'declares', message: 'not a list' }]
-      : declares.flatMap((declaration, at) => declarationIssues(declaration, `declares.${at}`))),
-    ...((declares?.length ?? 0) > MAX_NAMES ? [{ path: 'declares', message: `more than ${MAX_NAMES} names` }] : []),
-    ...valuesIssues(value.values, declaredKeys(value.declares)),
+    ...languageIssues(languages),
+    ...(Array.isArray(declares)
+      ? declares.flatMap((declaration: unknown, at) => declarationIssues(declaration, `declares.${at}`))
+      : [{ path: 'declares', message: 'not a list' }]),
+    ...valuesIssues(values, listedKeys(languages), listedKeys(declares)),
   ];
 };
 

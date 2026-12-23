@@ -23,7 +23,7 @@ const NamesPackList = (props: NamesPackListProps) => {
         key={pack.id}
         icon={<Icon name="tag" />}
         name={pack.title}
-        meta={t('data-manager:names-packs.meta', { count: pack.count, languages: pack.languages.join(', ') })}
+        meta={t('data-manager:names-packs.meta', { count: pack.count, languages: pack.languages.map((one) => one.label).join(', ') })}
         columns={chip ? [{ primary: chip, align: 'end' }] : undefined}
         selected={selected === pack.id}
         onClick={() => onSelect(pack.id)}

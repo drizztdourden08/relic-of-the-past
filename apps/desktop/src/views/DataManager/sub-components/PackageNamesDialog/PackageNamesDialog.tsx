@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Button, Callout, Checkbox, Field, Inline, SegmentedControl, Select, Stack, Status, Tag, Text, TextInput } from '@drizztdourden08/tessera/primitives';
-import { languageFamily } from '@rotp/languages';
+import { packLanguageOf } from '@rotp/languages';
 import type { PackScope } from '@rotp/languages';
 import { NamesPackDialog } from '../NamesPackDialog';
 import { SetSelectField } from '../SetSelectField';
@@ -13,8 +13,7 @@ const PackageNamesDialog = ({ open, sets, initialSetId, onClose, onSaved }: Pack
   const t = useT();
   const form = usePackageNames({ open, initialSetId, onSaved });
   const { set, extraSets, counts, scope, busy, ready } = form;
-  const usable = sets.filter((one) => languageFamily(one.base) !== null);
-  const others = usable.filter((one) => one.id !== form.setId && !extraSets.some((extra) => extra.id === one.id));
+  const others = sets.filter((one) => one.id !== form.setId && !extraSets.some((extra) => extra.id === one.id));
   const scopes: { value: PackScope; label: string }[] = [
     { value: 'changed', label: t('data-manager:package-names.scope-changed', { count: counts.changed }) },
     { value: 'all', label: t('data-manager:package-names.scope-all', { count: counts.all }) },
@@ -22,7 +21,7 @@ const PackageNamesDialog = ({ open, sets, initialSetId, onClose, onSaved }: Pack
 
   return (
     <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!ready || busy} onConfirm={form.exportFile} onClose={onClose}>
-      <SetSelectField label={t('data-manager:package-names.source')} value={form.setId} sets={usable} onChange={form.setSetId} />
+      <SetSelectField label={t('data-manager:package-names.source')} value={form.setId} sets={sets} onChange={form.setSetId} />
       <Field label={t('data-manager:package-names.pack-title')}>
         <TextInput value={form.title} onChange={(e) => form.setTitle(e.target.value)} />
       </Field>
@@ -34,9 +33,9 @@ const PackageNamesDialog = ({ open, sets, initialSetId, onClose, onSaved }: Pack
       <Field label={t('data-manager:package-names.languages')}>
         <Stack gap="sm">
           <Inline gap="xs" wrap>
-            {set && <Tag>{languageFamily(set.base) ?? set.base}</Tag>}
+            {set && <Tag>{packLanguageOf(set)?.label ?? set.base}</Tag>}
             {extraSets.map((extra) => (
-              <Tag key={extra.id} onRemove={() => form.removeSet(extra.id)}>{`${languageFamily(extra.base) ?? extra.base}: ${extra.name}`}</Tag>
+              <Tag key={extra.id} onRemove={() => form.removeSet(extra.id)}>{extra.name}</Tag>
             ))}
           </Inline>
           {others.length > 0 && (

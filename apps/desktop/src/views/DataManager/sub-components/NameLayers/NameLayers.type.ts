@@ -9,6 +9,7 @@ interface NameLayersProps {
 
 interface LayerState {
   setName: string | null;
+  setBase: string | null;
   report: LayerReport | null;
   coverage: Record<string, PackCoverage>;
   loading: boolean;

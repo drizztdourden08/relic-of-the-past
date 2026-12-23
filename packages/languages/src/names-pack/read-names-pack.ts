@@ -2,8 +2,8 @@
 import { NAMES_FILES } from '@rotp/hub-contracts';
 import { isZip, unzip } from '@rotp/roms';
 import type { ArchiveEntry } from '@rotp/roms';
-import { isNamePack } from './is-name-pack';
-import type { NamePackFile } from './names-pack.type';
+import { MAX_NAMES_JSON_BYTES } from './names-pack.constants';
+import type { NamePack, NamePackFile } from './names-pack.type';
 import { MAX_REPORTED } from './read-names-pack.constants';
 import { validateNamesPack } from './validate-names-pack';
 
@@ -27,13 +27,16 @@ const parseNames = (entry: ArchiveEntry | undefined): unknown => {
 
 const readNamePack = async (bytes: Uint8Array): Promise<NamePackFile> => {
   const entries = await readEntries(bytes);
-  const parsed = parseNames(entries.find((entry) => entry.name === NAMES_FILES.names));
-  if (!isNamePack(parsed)) {
-    const found = validateNamesPack(parsed).slice(0, MAX_REPORTED).map((issue) => `${issue.path}: ${issue.message}`);
+  const names = entries.find((entry) => entry.name === NAMES_FILES.names);
+  if (names && names.bytes.length > MAX_NAMES_JSON_BYTES) throw new Error('This names pack is too large to import.');
+  const parsed = parseNames(names);
+  const issues = validateNamesPack(parsed);
+  if (issues.length > 0) {
+    const found = issues.slice(0, MAX_REPORTED).map((issue) => `${issue.path}: ${issue.message}`);
     throw new Error(`This names pack cannot be used. ${found.join('; ')}`);
   }
   const license = entries.find((entry) => entry.name === NAMES_FILES.license);
-  return { pack: parsed, license: license ? new TextDecoder().decode(license.bytes) : '' };
+  return { pack: parsed as NamePack, license: license ? new TextDecoder().decode(license.bytes) : '' };
 };
 
 export { readNamePack };

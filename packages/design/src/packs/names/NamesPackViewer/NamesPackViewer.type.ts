@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { LanguageFamily, NamePack } from '@rotp/languages';
+import type { NamePack, PackLanguage } from '@rotp/languages';
 
 type NamesPackViewerProps = {
   pack: NamePack;
@@ -13,7 +13,7 @@ type RenameRow = {
 };
 
 type RenameGroup = {
-  family: LanguageFamily;
+  language: PackLanguage;
   rows: RenameRow[];
 };
 

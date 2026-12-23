@@ -1,6 +1,6 @@
 /* @layer shared-game @kind data */
 import type { NamePack } from '../../names-pack/names-pack.type';
-import { PRESET_AUTHOR, PRESET_VERSION } from './name-presets.constants';
+import { PRESET_AUTHOR, PRESET_LANGUAGES, PRESET_VERSION } from './name-presets.constants';
 
 const REDUX_NAMES: NamePack = {
   format: 1,
@@ -10,6 +10,7 @@ const REDUX_NAMES: NamePack = {
   version: PRESET_VERSION,
   description: 'The item and term names the Redux patch uses. Names only, no dialogue.',
   source: 'Readme of ShadowOne333/A-Link-to-the-Past-Redux',
+  languages: PRESET_LANGUAGES,
   declares: [],
   values: {
     en: {

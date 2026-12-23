@@ -21,20 +21,21 @@ export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
   fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
   isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
-  originalValue, planConversion, resolveNames, rewrapEntry, rulesFor, setHasChangedName, strangeLetters, valueText,
-  writableIndex,
+  originalValue, packKeyFor, planConversion, resolveNames, rewrapEntry, rulesFor, sameLanguage, setHasChangedName, strangeLetters,
+  valueText, writableIndex,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,
-  GlyphReader, GrammarRules, LanguageFamily, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers, NameMatch,
-  NameSource, PackNames, WrapContext,
+  GlyphReader, GrammarRules, LanguageFamily, LayerSet, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers,
+  NameMatch, NameSource, PackNames, PackValues, WrapContext,
 } from './messages/names';
 export {
-  RNAMES_EXTENSION, buildPresetPacks, isNamePack, namesFromPatchedSet, packFromProposals, packFromSet, readNamePack,
-  validateNamesPack, writeNamePack,
+  LANGUAGE_NAMES, MAX_NAME_LENGTH, RNAMES_EXTENSION, buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,
+  packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
-  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackScope, PatchNames, PresetPackFile,
+  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackLanguage, PackScope, PatchNames,
+  PresetPackFile,
 } from './names-pack';
 export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {

@@ -13,7 +13,7 @@ import { LayerList } from './sub-components/LayerList';
 const NameLayers = ({ packId, packs, onSetCreated }: NameLayersProps) => {
   const t = useT();
   const { profiles, profile, setProfileId, order, add, remove, raise, changed } = useLayerOrder(packId);
-  const { setName, report, coverage, loading } = useLayerState(profile?.language, order);
+  const { setName, setBase, report, coverage, loading } = useLayerState(profile?.language, order);
   const { busy, status, apply, copyToSet, exportPack } = useLayerActions({ packId, profile, order, onSetCreated });
   const { trackerNames, setTrackerNames } = useTrackerNames(profile?.id ?? null);
   const titleOf = (id: string): string => packs.find((pack) => pack.id === id)?.title ?? id;
@@ -30,7 +30,8 @@ const NameLayers = ({ packId, packs, onSetCreated }: NameLayersProps) => {
         <Select value={profile?.id ?? ''} onChange={(id) => setProfileId(id || null)}
           options={profiles.map((one) => ({ value: one.id, label: one.name }))} />
       </Field>
-      <LayerList packs={packs} order={order} setName={setName} coverage={coverage} titleOf={titleOf} onAdd={add} onRemove={remove} onRaise={raise} />
+      <LayerList packs={packs} order={order} setName={setName} setBase={setBase} coverage={coverage} titleOf={titleOf}
+        onAdd={add} onRemove={remove} onRaise={raise} />
       {loading && <Spinner />}
       {report && <FitReport report={report} />}
       <LayerApplyBar busy={busy} hasProfile={Boolean(profile)} changed={changed} canCopy={order.length > 0 && setName !== null}

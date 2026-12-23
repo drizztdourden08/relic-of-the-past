@@ -2,10 +2,10 @@
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { namePreset } from '../../data/name-presets';
 import { isNamePack } from '../is-name-pack';
+import { MAX_NAMES_JSON_BYTES } from '../names-pack.constants';
 import type { NamePack } from '../names-pack.type';
 import { isValidPackId } from './is-valid-pack-id';
 import { namesPackFile } from './names-pack-file';
-import { MAX_NAMES_JSON_BYTES } from './names-store.constants';
 
 const parse = (bytes: Uint8Array): unknown => {
   try {

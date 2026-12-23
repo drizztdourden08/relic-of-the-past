@@ -1,20 +1,19 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Callout, Checkbox, Field, Stack, Status, Text, TextInput } from '@drizztdourden08/tessera/primitives';
-import { languageFamily } from '@rotp/languages';
+import { sameLanguage } from '@rotp/languages';
 import { NamesPackDialog } from '../../NamesPackDialog';
 import { SetSelectField } from '../../SetSelectField';
 import { useNamesFromPatch } from './behavior/useNamesFromPatch';
 import { DIALOG_TEXT } from './NamesFromPatch.constants';
 import type { NamesFromPatchProps } from './NamesFromPatch.type';
-
 const NamesFromPatch = ({ open, sets, onClose, onSaved }: NamesFromPatchProps) => {
   const t = useT();
   const form = useNamesFromPatch({ open, onSaved });
   const { found, picked } = form;
-  const bases = sets.filter((one) => one.origin !== 'patch' && languageFamily(one.base) !== null);
-  const family = languageFamily(sets.find((one) => one.id === form.baseId)?.base ?? '');
-  const patches = sets.filter((one) => one.origin === 'patch' && languageFamily(one.base) === family);
+  const bases = sets.filter((one) => one.origin !== 'patch');
+  const base = sets.find((one) => one.id === form.baseId);
+  const patches = sets.filter((one) => one.origin === 'patch' && base !== undefined && sameLanguage(one.base, base.base));
 
   return (
     <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!form.ready || form.busy} onConfirm={form.save} onClose={onClose}>
