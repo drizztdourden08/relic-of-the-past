@@ -1,0 +1,39 @@
+/* @layer renderer-design-system @kind style */
+
+.hud-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  align-items: center;
+}
+
+.hud-preview-bar__state {
+  width: var(--size-128);
+}
+
+.hud-preview-bar__mail {
+  width: var(--size-128);
+}
+
+.hud-preview-bar__extra {
+  width: var(--size-64);
+}
+
+.hud-width-handle {
+  position: absolute;
+  z-index: var(--z-base);
+  width: var(--size-8);
+  background: var(--c-border-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.hud-width-handle:hover,
+.hud-width-handle:active {
+  background: var(--c-primary);
+}
+
+.hud-width-handle:focus-visible {
+  outline: var(--border-width-thick) solid var(--c-primary);
+}

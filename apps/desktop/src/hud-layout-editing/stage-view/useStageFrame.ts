@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useRef, useState } from 'react';
 import { useWindowDrag } from '../useWindowDrag';
-import { MIDDLE_BUTTON, MIN_FIT } from './stage-view.constants';
+import { EDGE_ROOM, MIDDLE_BUTTON, MIN_FIT } from './stage-view.constants';
 import { useStageWheel } from './useStageWheel';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Size } from '@rotp/hud';
@@ -23,7 +23,7 @@ const useStageFrame = (view: Size, zoom: StageZoom): StageFrame => {
     return () => observer.disconnect();
   }, []);
 
-  const fit = pane.w > 0 && pane.h > 0 ? Math.max(MIN_FIT, Math.min(pane.w / view.w, pane.h / view.h)) : 1;
+  const fit = pane.w > 0 && pane.h > 0 ? Math.max(MIN_FIT, Math.min((pane.w - 2 * EDGE_ROOM) / view.w, pane.h / view.h)) : 1;
   const scale = zoom.level === 'fit' ? fit : zoom.level;
   useStageWheel({ paneRef, zoom, fit });
 

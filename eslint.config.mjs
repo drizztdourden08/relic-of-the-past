@@ -101,7 +101,7 @@ const rotpExtension = {
         why: 'The mascot places each piece at the angle computed for the eye and pod, the sprite canvases take the scale the user picks, and a glyph cell takes the advance width of the language pack table.',
       }, {
         files: [
-          'apps/desktop/src/views/HudLayoutEditor/sub-components/{OverlayFlexSlots,OverlayGridLines,StageFlexEcho,StageSelection,StageDropMark,StageBackdrop,StageRuler,StageDistances,StageGridHandles,RampTrack,SubsectionGroup,FontPicker,GroundPicker,OutlineRow,AlignmentTiles}.tsx',
+          'apps/desktop/src/views/HudLayoutEditor/sub-components/{OverlayFlexSlots,OverlayGridLines,StageFlexEcho,StageSelection,StageDropMark,StageBackdrop,StageRuler,StageDistances,StageGridHandles,StageWidthHandle,RampTrack,SubsectionGroup,FontPicker,GroundPicker,OutlineRow,AlignmentTiles}.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/StageGridEcho/StageGridEcho.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/DragGhost/{DragGhost,sub-components/GhostCard}.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/GridLattice/{GridLattice,sub-components/LatticeRow,sub-components/LatticeOccupants,sub-components/AddTrackButton,sub-components/TrackHead}.tsx',

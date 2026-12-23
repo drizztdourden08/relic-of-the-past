@@ -6,6 +6,7 @@ import type { HudLayout, PlacedNode } from '@rotp/hud';
 
 interface EditorStageProps {
   placed: readonly PlacedNode[];
+  drawn: readonly PlacedNode[];
   sample: EditorSampleState;
   ground: string;
   doc: HudLayout;

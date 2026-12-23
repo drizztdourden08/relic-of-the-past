@@ -5,7 +5,7 @@ import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
 import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-editing/motion-preview';
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
 import { targetLabel } from '@app/hud-layout-editing/node-name';
-import { EDITOR_GROUNDS, INSPECTOR_PANEL, OUTLINE_PANEL } from './HudLayoutEditor.constants';
+import { INSPECTOR_PANEL, OUTLINE_PANEL, PANEL_WIDTHS } from './HudLayoutEditor.constants';
 import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
 import { InUsePicker } from './sub-components/InUsePicker';
@@ -20,8 +20,9 @@ import { useT } from '@drizztdourden08/brock-react';
 const HudLayoutEditor = (props: HudLayoutEditorProps) => {
   const t = useT();
   const editor = useHudLayoutEditor(props);
-  const { glyphs, draft, edits, actions, validation, setRatioId, ground, setGround, layout, ratio, slots, target } = editor;
+  const { glyphs, draft, edits, actions, validation, layout, slots, target } = editor;
 
+  const panelWidth = window.innerWidth < PANEL_WIDTHS.narrowBelow ? PANEL_WIDTHS.narrow : PANEL_WIDTHS.wide;
   const motionPreview = useMotionPreviewState(useReducedMotion());
 
   return (
@@ -53,16 +54,13 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 onStartFrom={actions.open}
                 slotNumbers={slots.map((slot) => slot.index)}
                 glyphPacks={glyphs.packs}
-                ratio={ratio}
-                onRatioChange={setRatioId}
-                ground={EDITOR_GROUNDS.find((entry) => entry.file === ground) ?? null}
-                onGroundChange={setGround}
                 targetLabel={targetLabel(target, layout.screen.id, t)}
               />
 
               <Box className="hud-editor__body">
                 <SidePanel
                   {...OUTLINE_PANEL}
+                  width={panelWidth}
                   title={t('hud-editor:panel.outline')}
                   containers={[{
                     title: t('hud-editor:panel.layers'),
@@ -84,6 +82,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 <SidePanel
                   side="end"
                   {...INSPECTOR_PANEL}
+                  width={panelWidth}
                   title={t('hud-editor:panel.inspector')}
                   containers={[{
                     title: t('hud-editor:panel.selected'),

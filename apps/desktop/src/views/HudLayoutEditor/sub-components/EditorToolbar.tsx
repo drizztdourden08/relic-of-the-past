@@ -1,9 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
 import { ToolbarMenu } from './ToolbarMenu';
-import { GroundPicker } from './GroundPicker';
 import { InsertMenus } from './InsertMenus';
-import { RatioPicker } from './RatioPicker';
 import { TOOLBAR_ICONS, buildToolbarGroups, presetItems, subtreePresetItems, useToolbarMenu } from '@app/hud-layout-editing/toolbar-menus';
 import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
 import type { EditorToolbarProps } from './EditorToolbar.type';
@@ -13,8 +11,7 @@ const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
   const text = useText();
   const {
-    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks,
-    ratio, onRatioChange, ground, onGroundChange, targetLabel,
+    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel,
   } = props;
   const { bar, openKey, close, toggle } = useToolbarMenu();
   const snapping = useHudEditorViewStore((s) => s.snappingEnabled);
@@ -68,11 +65,6 @@ const EditorToolbar = (props: EditorToolbarProps) => {
       <Text className="hud-toolbar__target" title={t('hud-editor:editor-toolbar.title.where-the-next-insert-lands')}>
         {t('hud-editor:editor-toolbar.text.into', { target: targetLabel })}
       </Text>
-
-      <Box className="hud-toolbar__spacer" />
-
-      <RatioPicker value={ratio.id} onChange={onRatioChange} />
-      <GroundPicker value={ground?.file ?? ''} onChange={onGroundChange} />
     </Box>
   );
 };

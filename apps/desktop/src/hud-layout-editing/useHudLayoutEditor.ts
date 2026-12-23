@@ -13,10 +13,11 @@ import { useLayoutDraft } from './useLayoutDraft';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
 import { useSampleState } from './useSampleState';
+import { usePreview } from './preview';
 import { selectedNodeOf } from './node-edits';
 import { slotLookup } from './flex-slots';
 import { solveLookup } from './grid-solve-lookup';
-import { EDITOR_GROUNDS, EDITOR_RATIOS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
+import { EDITOR_GROUNDS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
 import type { HudLayout } from '@rotp/hud';
 import type { HudLayoutEditorProps } from '@app/views/HudLayoutEditor/HudLayoutEditor.type';
@@ -42,15 +43,14 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const actions = useLayoutActions(draft, schemes.reassign);
   useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
-  const [ratioId, setRatioId] = useState(EDITOR_RATIOS[0].id);
+  const preview = usePreview();
   const [ground, setGround] = useState(EDITOR_GROUNDS[0]?.file ?? '');
 
   const layout = draft.draft ?? DEFAULT_LAYOUT;
   const packId = layout.glyphPack ?? AUTO_PACK_ID;
-  const ratio = EDITOR_RATIOS.find((entry) => entry.id === ratioId) ?? EDITOR_RATIOS[0];
   const slots = schemes.selected?.slots ?? [];
 
-  const sample = useSampleState({ packId, packs: glyphs.packs, slots, view: ratio.view });
+  const sample = useSampleState({ packId, packs: glyphs.packs, slots, preview });
   const ctx = useMemo(
     () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
     [sample.dataScope, sample.filledSlots, sample.hearts],
@@ -73,7 +73,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const validation = useMemo(() => validateLayout(layout), [layout]);
 
   return {
-    glyphs, draft, edits, actions, inUse, setRatioId, ground, setGround, layout, packId, ratio, slots,
+    glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, packId, slots,
     sample, placed, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
   };
 };

@@ -26,7 +26,7 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const { doc, placed, sample, ground, edits, frame, showGrid } = props;
+  const { doc, placed, drawn, sample, ground, edits, frame, showGrid } = props;
   const overlayTarget = overlayTargetFor(placed, edits.selectedId);
   const ctx = useMemo(
     () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
@@ -44,7 +44,7 @@ const EditorStage = (props: EditorStageProps) => {
     >
       <StageBackdrop ground={ground} spritesBase={sample.spritesBase} scale={scale} showGrid={showGrid} />
       <HudNodeRenderer
-        nodes={placed}
+        nodes={drawn}
         scale={scale}
         content={sample.content}
         spritesBase={sample.spritesBase}
