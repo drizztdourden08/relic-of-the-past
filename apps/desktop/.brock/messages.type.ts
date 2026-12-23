@@ -2270,6 +2270,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'compounds:wishing-pond-row.may-ask-for': Record<never, never>;
     'compounds:capacity.ladder': Record<never, never>;
     'compounds:credits.legal-notice': Record<never, never>;
+    'compounds:sprite-picker.group': Record<never, never>;
     'data-manager:import-form.download': Record<never, never>;
     'data-manager:import.downloading': Record<never, never>;
     'data-manager:import.drop-label': Record<never, never>;
