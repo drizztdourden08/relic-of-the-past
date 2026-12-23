@@ -10,7 +10,7 @@ import { SlotArt } from './sub-components/SlotArt';
 import { SpriteArt } from './sub-components/SpriteArt';
 
 const HudNodeArt = (props: HudNodeArtProps) => {
-  const { placed, scale, content, spritesBase, dataScope } = props;
+  const { placed, scale, content, spritesBase, dataScope, words, pressGlyph, room } = props;
   const { node } = placed;
   if (node.kind !== 'element') return null;
 
@@ -18,14 +18,27 @@ const HudNodeArt = (props: HudNodeArtProps) => {
   const s = placed.scale * scale;
 
   if (spec.type === 'shape') return <HudShape spec={spec} scope={dataScope} heartMode={content.vitals.heartMode} scale={s} />;
-  if (spec.type === 'glyph') return <GlyphArt spec={spec} content={content} dimmed={placed.dimmed} scale={s} />;
+  if (spec.type === 'glyph') {
+    return (
+      <GlyphArt
+        spec={spec} content={content} dataScope={dataScope} pressGlyph={pressGlyph} dimmed={placed.dimmed} scale={s}
+      />
+    );
+  }
   if (spec.type === 'slot') {
-    return <SlotArt spec={spec} content={content} dimmed={placed.dimmed} tile={TILE * s} scale={s} spritesBase={spritesBase} />;
+    return (
+      <SlotArt
+        spec={spec} content={content} dataScope={dataScope} dimmed={placed.dimmed}
+        tile={TILE * s} scale={s} spritesBase={spritesBase}
+      />
+    );
   }
   if (spec.type === 'sprite') {
     return <SpriteArt spec={spec} rect={placed.rect} displayScale={scale} scale={s} spritesBase={spritesBase} />;
   }
-  if (spec.type === 'text') return <HudText spec={spec} scope={dataScope} scale={s} spritesBase={spritesBase} />;
+  if (spec.type === 'text') {
+    return <HudText spec={spec} scope={dataScope} scale={s} spritesBase={spritesBase} words={words} room={room} />;
+  }
   if (spec.type === 'button') {
     return <HudButton spec={spec} content={content} unassigned={placed.dimmed} scale={s} spritesBase={spritesBase} />;
   }

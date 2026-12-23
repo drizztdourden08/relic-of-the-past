@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import type { HudBorder, HudBoxStyle, HudShadow } from '@rotp/hud';
 import { backgroundCss } from './background-css';
 import { BORDER_SIDE_CAPS, BORDER_SIDES } from './hud-node-style.constants';
+import { cornerCss } from './corner-css';
 import { paintToCss } from './paint-to-css';
 import { radiusCss } from './radius-css';
 import type { StyleScope } from './hud-node-style.type';
@@ -45,6 +46,7 @@ const styleToCss = (style: HudBoxStyle | undefined, scope: StyleScope, unit = 1)
     ...backgroundCss(style.background, scope),
     ...borderCss(style.border, scope, unit),
     ...radiusCss(style.radius, scope, unit),
+    ...cornerCss(style.corner),
     ...shadowCss(style.shadow, scope, unit),
     ...(style.clip ? { overflow: 'hidden' } : {}),
   };

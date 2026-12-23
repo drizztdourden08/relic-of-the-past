@@ -1,11 +1,12 @@
 /* @layer renderer-hud @kind types */
-import type { HudTextFace, HudTextSpec, Size } from '@rotp/hud';
+import type { HudTextFace, HudTextSpec, HudWordsReader, Size } from '@rotp/hud';
 
 interface HudTextProps {
   spec: HudTextSpec;
   scope: Readonly<Record<string, number>>;
   scale: number;
   spritesBase: string;
+  words?: HudWordsReader;
   room?: Size;
 }
 
@@ -32,7 +33,7 @@ interface SpriteLinesProps extends SpriteGlyphsProps {
   lines?: number;
 }
 
-interface WrappedTextProps extends Omit<HudTextProps, 'room'> {
+interface WrappedTextProps extends Omit<HudTextProps, 'room' | 'words'> {
   text: string;
   room: Size;
 }
