@@ -22,6 +22,625 @@
     "heart-rim": "#140407",
     "clear": "rgba(0, 0, 0, 0)"
   },
+  "parts": {
+    "hint": {
+      "inputs": {"press": {"kind": "press"}},
+      "node": {
+        "kind": "element",
+        "id": "hint",
+        "element": {
+          "type": "repeat",
+          "list": {"from": "hints", "only": ["@press"], "max": 1},
+          "child": {
+            "kind": "container",
+            "id": "box",
+            "direction": "row",
+            "gap": {"x": 4, "y": 0},
+            "align": "center",
+            "children": [
+              {
+                "kind": "element",
+                "id": "button",
+                "element": {"type": "glyph", "press": "@press"},
+                "size": {"w": {"px": 10}, "h": {"px": 10}}
+              },
+              {
+                "kind": "element",
+                "id": "words",
+                "element": {
+                  "type": "text",
+                  "value": "{item.name}",
+                  "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
+                  "color": "$ink"
+                },
+                "max": {"w": 76}
+              }
+            ]
+          }
+        }
+      }
+    },
+    "progress": {
+      "inputs": {
+        "labelWords": {"kind": "text"},
+        "barExpr": {"kind": "expression"},
+        "barMax": {"kind": "expression"},
+        "countWords": {"kind": "text"}
+      },
+      "node": {
+        "kind": "container",
+        "id": "progress",
+        "layout": "grid",
+        "columns": [{"px": 47}, {"px": 128}, {"px": 38}],
+        "rows": [{"px": 9}],
+        "justifyItems": "start",
+        "alignItems": "center",
+        "children": [
+          {
+            "kind": "element",
+            "id": "label",
+            "element": {
+              "type": "text",
+              "value": {"words": "@labelWords"},
+              "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
+              "color": "$ink"
+            },
+            "place": {"column": 1, "row": 1},
+            "max": {"w": 45}
+          },
+          {
+            "kind": "element",
+            "id": "bar",
+            "element": {
+              "type": "bar",
+              "value": {"from": "data", "expr": "@barExpr"},
+              "max": {"from": "data", "expr": "@barMax"},
+              "fill": "$ink",
+              "track": "$bar-track",
+              "toward": "right"
+            },
+            "size": {"w": {"px": 128}, "h": {"px": 2.1}},
+            "place": {"column": 2, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "count",
+            "element": {
+              "type": "text",
+              "value": {"words": "@countWords"},
+              "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
+              "color": "$ink",
+              "align": "end"
+            },
+            "justifySelf": "end",
+            "place": {"column": 3, "row": 1},
+            "max": {"w": 36}
+          }
+        ]
+      }
+    },
+    "log-count-words": {
+      "inputs": {"words": {"kind": "text"}},
+      "node": {
+        "kind": "element",
+        "id": "log-count-words",
+        "element": {
+          "type": "text",
+          "value": {"words": "@words"},
+          "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
+          "color": "$ink",
+          "align": "end"
+        },
+        "justifySelf": "end",
+        "alignSelf": "center",
+        "place": {"column": 1, "row": 1},
+        "states": [{"if": "active == 1", "color": "$accent"}],
+        "max": {"w": 34}
+      }
+    },
+    "crystal-line": {
+      "inputs": {"from": {"kind": "setting"}, "to": {"kind": "setting"}},
+      "node": {
+        "kind": "element",
+        "id": "crystal-line",
+        "element": {"type": "link", "from": "@from", "to": "@to", "color": "$line-soft", "width": 0.4},
+        "size": {"w": "fill", "h": "fill"},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "slot-glyph": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "slot-glyph",
+        "element": {"type": "glyph", "slot": "@slot"},
+        "size": {"w": {"px": 8}, "h": {"px": 8}}
+      }
+    },
+    "slot-badge": {
+      "inputs": {
+        "slot": {"kind": "expression"},
+        "glyphSize": {"kind": "setting", "default": null},
+        "glyphPlace": {"kind": "setting", "default": {"column": 1, "row": 1}},
+        "glyphMargin": {"kind": "setting", "default": {"left": 1, "top": 1}}
+      },
+      "node": {
+        "kind": "element",
+        "id": "slot-badge",
+        "element": {
+          "type": "switch",
+          "cases": [
+            {
+              "when": "@slot == 1",
+              "node": {
+                "kind": "element",
+                "id": "button-1",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 1}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 2",
+              "node": {
+                "kind": "element",
+                "id": "button-2",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 2}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 3",
+              "node": {
+                "kind": "element",
+                "id": "button-3",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 3}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 4",
+              "node": {
+                "kind": "element",
+                "id": "button-4",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 4}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 5",
+              "node": {
+                "kind": "element",
+                "id": "button-5",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 5}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 6",
+              "node": {
+                "kind": "element",
+                "id": "button-6",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 6}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 7",
+              "node": {
+                "kind": "element",
+                "id": "button-7",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 7}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            },
+            {
+              "when": "@slot == 8",
+              "node": {
+                "kind": "element",
+                "id": "button-8",
+                "element": {"type": "part", "name": "slot-glyph", "with": {"slot": 8}},
+                "size": "@glyphSize",
+                "place": "@glyphPlace",
+                "margin": "@glyphMargin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "item-page": {
+      "inputs": {
+        "columns": {"kind": "setting"},
+        "gridWidth": {"kind": "value"},
+        "list": {"kind": "list"},
+        "sorts": {"kind": "setting", "default": null},
+        "leftEdge": {"kind": "expression"},
+        "rightEdge": {"kind": "expression"}
+      },
+      "node": {
+        "kind": "container",
+        "id": "item-page",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "children": [
+          {
+            "kind": "container",
+            "id": "grid",
+            "layout": "grid",
+            "columns": "@columns",
+            "justifyItems": "start",
+            "alignItems": "start",
+            "gap": {"x": 4.4, "y": 3.2},
+            "size": {"w": {"px": "@gridWidth"}, "h": {"px": 128}},
+            "scroll": "y",
+            "margin": {"left": 19.2, "top": 37},
+            "place": {"column": 1, "row": 1},
+            "children": [
+              {
+                "kind": "element",
+                "id": "items",
+                "element": {
+                  "type": "repeat",
+                  "list": {"from": "@list", "sorts": "@sorts"},
+                  "child": {
+                    "kind": "container",
+                    "id": "tile",
+                    "layout": "grid",
+                    "columns": [{"px": 30}],
+                    "rows": [{"px": 29.5}],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "size": {"w": {"px": 30}, "h": {"px": 29.5}},
+                    "focus": {
+                      "start": "index == 0",
+                      "presses": [
+                        {
+                          "on": "confirm",
+                          "act": {"do": "pick"},
+                          "when": "owned == 1 and assigning == 0",
+                          "hint": {
+                            "words": {
+                              "en": "Put on a button",
+                              "de": "Auf eine Taste legen",
+                              "es": "Poner en un botón",
+                              "fr": "Mettre sur un bouton",
+                              "it": "Metti su un pulsante",
+                              "ja": "ボタンに設定",
+                              "nl": "Op een knop zetten",
+                              "pl": "Daj na przycisk",
+                              "pt": "Pôr em um botão",
+                              "sv": "Lägg på en knapp"
+                            }
+                          }
+                        },
+                        {
+                          "on": "face-left",
+                          "act": {"do": "unassign"},
+                          "when": "slot > 0 and assigning == 0",
+                          "hint": {
+                            "words": {
+                              "en": "Take off",
+                              "de": "Von der Taste",
+                              "es": "Quitar",
+                              "fr": "Enlever",
+                              "it": "Togli",
+                              "ja": "外す",
+                              "nl": "Weghalen",
+                              "pl": "Zdejmij",
+                              "pt": "Tirar",
+                              "sv": "Ta bort"
+                            }
+                          }
+                        },
+                        {
+                          "on": "left",
+                          "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
+                          "when": "@leftEdge"
+                        },
+                        {
+                          "on": "right",
+                          "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                          "when": "@rightEdge"
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "tile-frame",
+                        "element": {"type": "spacer"},
+                        "size": {"w": "fill", "h": "fill"},
+                        "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line"}, "radius": 0.5},
+                        "place": {"column": 1, "row": 1},
+                        "states": [
+                          {
+                            "if": "owned == 0",
+                            "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
+                          },
+                          {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
+                          {
+                            "if": "focused == 1",
+                            "style": {
+                              "background": "$accent-back",
+                              "border": {"width": 0.9, "color": "$accent"},
+                              "outline": {"width": 0.5, "color": "$accent"}
+                            }
+                          },
+                          {
+                            "if": "picked == 1",
+                            "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "element",
+                        "id": "tile-picture",
+                        "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                        "size": {"w": {"px": 16}, "h": {"px": 16}},
+                        "place": {"column": 1, "row": 1},
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "states": [{"if": "owned == 0", "opacity": 0.18}]
+                      },
+                      {
+                        "kind": "element",
+                        "id": "tile-button",
+                        "element": {"type": "part", "name": "slot-badge", "with": {"slot": "slot"}}
+                      },
+                      {
+                        "kind": "element",
+                        "id": "tile-count",
+                        "element": {
+                          "type": "text",
+                          "value": {"from": "data", "expr": "amount"},
+                          "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
+                          "color": "$ink",
+                          "align": "end"
+                        },
+                        "place": {"column": 1, "row": 1},
+                        "justifySelf": "end",
+                        "alignSelf": "end",
+                        "margin": {"right": 1.5, "bottom": 0.5},
+                        "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "element",
+            "id": "link",
+            "element": {
+              "type": "hero",
+              "place": "here",
+              "zoom": 2.2,
+              "facing": "down",
+              "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
+            },
+            "size": {"w": {"px": 37}, "h": {"px": 48}},
+            "margin": {"left": 201, "top": 63.6},
+            "place": {"column": 1, "row": 1}
+          }
+        ]
+      }
+    },
+    "gear-point": {
+      "node": {
+        "kind": "element",
+        "id": "gear-point",
+        "element": {"type": "spacer"},
+        "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
+        "style": {},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "gear-line": {
+      "inputs": {"from": {"kind": "setting"}, "to": {"kind": "setting"}},
+      "node": {
+        "kind": "element",
+        "id": "gear-line",
+        "element": {
+          "type": "link",
+          "from": "@from",
+          "to": "@to",
+          "color": "$line",
+          "width": 0.4,
+          "bend": "elbow",
+          "dot": 1.8
+        },
+        "size": {"w": "fill", "h": "fill"},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "pad-face": {
+      "node": {
+        "kind": "element",
+        "id": "pad-face",
+        "element": {"type": "spacer"},
+        "size": {"w": {"px": 6}, "h": {"px": 6}},
+        "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "pad-point": {
+      "node": {
+        "kind": "element",
+        "id": "pad-point",
+        "element": {"type": "spacer"},
+        "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
+        "style": {},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "pad-line": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "pad-line",
+        "element": {
+          "type": "link",
+          "from": "system-slot-@slot.end",
+          "to": "pad-point-@slot",
+          "color": "$line-soft",
+          "width": 0.4,
+          "bend": "elbow"
+        },
+        "size": {"w": "fill", "h": "fill"},
+        "visible": {"from": "data", "expr": "slot_count >= @slot"},
+        "place": {"column": 1, "row": 1}
+      }
+    },
+    "button-left": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "button-left",
+        "direction": "row",
+        "gap": {"x": 4, "y": 0},
+        "align": "center",
+        "size": {"w": {"px": 38.5}, "h": {"px": 16}},
+        "visible": {"from": "data", "expr": "slot_count >= @slot"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "button",
+            "element": {"type": "glyph", "slot": "@slot"},
+            "size": {"w": {"px": 10}, "h": {"px": 10}}
+          },
+          {
+            "kind": "element",
+            "id": "item",
+            "element": {"type": "slot", "index": "@slot"},
+            "size": {"w": {"px": 16}, "h": {"px": 16}},
+            "dimWhenEmpty": ["@slot"]
+          },
+          {
+            "kind": "element",
+            "id": "end",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
+            "style": {}
+          }
+        ]
+      }
+    },
+    "button-right": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "button-right",
+        "direction": "row",
+        "gap": {"x": 4, "y": 0},
+        "align": "center",
+        "size": {"w": {"px": 38.5}, "h": {"px": 16}},
+        "visible": {"from": "data", "expr": "slot_count >= @slot"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "end",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
+            "style": {}
+          },
+          {
+            "kind": "element",
+            "id": "button",
+            "element": {"type": "glyph", "slot": "@slot"},
+            "size": {"w": {"px": 10}, "h": {"px": 10}}
+          },
+          {
+            "kind": "element",
+            "id": "item",
+            "element": {"type": "slot", "index": "@slot"},
+            "size": {"w": {"px": 16}, "h": {"px": 16}},
+            "dimWhenEmpty": ["@slot"]
+          }
+        ]
+      }
+    },
+    "system-choice": {
+      "inputs": {
+        "words": {"kind": "text"},
+        "start": {"kind": "expression", "default": null},
+        "act": {"kind": "setting"}
+      },
+      "node": {
+        "kind": "element",
+        "id": "system-choice",
+        "element": {
+          "type": "text",
+          "value": {"words": "@words"},
+          "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
+          "color": "$ink"
+        },
+        "focus": {
+          "start": "@start",
+          "presses": [
+            {
+              "on": "confirm",
+              "act": "@act",
+              "hint": {
+                "words": {
+                  "en": "Choose",
+                  "de": "Auswählen",
+                  "es": "Elegir",
+                  "fr": "Choisir",
+                  "it": "Scegli",
+                  "ja": "決定",
+                  "nl": "Kiezen",
+                  "pl": "Wybierz",
+                  "pt": "Escolher",
+                  "sv": "Välj"
+                }
+              }
+            }
+          ]
+        },
+        "states": [
+          {
+            "if": "focused == 1",
+            "color": "$accent",
+            "style": {
+              "border": {
+                "width": 1.2,
+                "color": "$accent",
+                "sides": {"bottom": true, "top": false, "right": false, "left": false}
+              }
+            }
+          }
+        ],
+        "max": {"w": 96}
+      }
+    },
+    "heart-pieces": {
+      "inputs": {"file": {"kind": "picture"}},
+      "node": {
+        "kind": "element",
+        "id": "heart-pieces",
+        "element": {"type": "sprite", "file": "@file"},
+        "size": {"w": {"px": 40}, "h": {"px": 40}}
+      }
+    }
+  },
   "screen": {
     "id": "screen",
     "kind": "container",
@@ -1345,172 +1964,27 @@
                     {
                       "kind": "element",
                       "id": "hint-confirm-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "hints", "only": ["confirm"], "max": 1},
-                        "child": {
-                          "kind": "container",
-                          "id": "hint-confirm",
-                          "direction": "row",
-                          "gap": {"x": 4, "y": 0},
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "hint-confirm-button",
-                              "element": {"type": "glyph", "press": "confirm"},
-                              "size": {"w": {"px": 10}, "h": {"px": 10}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "hint-confirm-words",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "max": {"w": 76}
-                            }
-                          ]
-                        }
-                      }
+                      "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}
                     },
                     {
                       "kind": "element",
                       "id": "hint-face-left-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "hints", "only": ["face-left"], "max": 1},
-                        "child": {
-                          "kind": "container",
-                          "id": "hint-face-left",
-                          "direction": "row",
-                          "gap": {"x": 4, "y": 0},
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "hint-face-left-button",
-                              "element": {"type": "glyph", "press": "face-left"},
-                              "size": {"w": {"px": 10}, "h": {"px": 10}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "hint-face-left-words",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "max": {"w": 76}
-                            }
-                          ]
-                        }
-                      }
+                      "element": {"type": "part", "name": "hint", "with": {"press": "face-left"}}
                     },
                     {
                       "kind": "element",
                       "id": "hint-face-top-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "hints", "only": ["face-top"], "max": 1},
-                        "child": {
-                          "kind": "container",
-                          "id": "hint-face-top",
-                          "direction": "row",
-                          "gap": {"x": 4, "y": 0},
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "hint-face-top-button",
-                              "element": {"type": "glyph", "press": "face-top"},
-                              "size": {"w": {"px": 10}, "h": {"px": 10}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "hint-face-top-words",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "max": {"w": 76}
-                            }
-                          ]
-                        }
-                      }
+                      "element": {"type": "part", "name": "hint", "with": {"press": "face-top"}}
                     },
                     {
                       "kind": "element",
                       "id": "hint-down-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "hints", "only": ["down"], "max": 1},
-                        "child": {
-                          "kind": "container",
-                          "id": "hint-down",
-                          "direction": "row",
-                          "gap": {"x": 4, "y": 0},
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "hint-down-button",
-                              "element": {"type": "glyph", "press": "down"},
-                              "size": {"w": {"px": 10}, "h": {"px": 10}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "hint-down-words",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "max": {"w": 76}
-                            }
-                          ]
-                        }
-                      }
+                      "element": {"type": "part", "name": "hint", "with": {"press": "down"}}
                     },
                     {
                       "kind": "element",
                       "id": "hint-pause-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "hints", "only": ["pause"], "max": 1},
-                        "child": {
-                          "kind": "container",
-                          "id": "hint-pause",
-                          "direction": "row",
-                          "gap": {"x": 4, "y": 0},
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "hint-pause-button",
-                              "element": {"type": "glyph", "press": "pause"},
-                              "size": {"w": {"px": 10}, "h": {"px": 10}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "hint-pause-words",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "max": {"w": 76}
-                            }
-                          ]
-                        }
-                      }
+                      "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}
                     }
                   ]
                 }
@@ -1618,8 +2092,9 @@
                                   "kind": "element",
                                   "id": "log-count-pendants",
                                   "element": {
-                                    "type": "text",
-                                    "value": {
+                                    "type": "part",
+                                    "name": "log-count-words",
+                                    "with": {
                                       "words": {
                                         "en": "{pendants} of {pendants_max}",
                                         "de": "{pendants} von {pendants_max}",
@@ -1632,16 +2107,8 @@
                                         "pt": "{pendants} de {pendants_max}",
                                         "sv": "{pendants} av {pendants_max}"
                                       }
-                                    },
-                                    "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                    "color": "$ink",
-                                    "align": "end"
-                                  },
-                                  "justifySelf": "end",
-                                  "alignSelf": "center",
-                                  "place": {"column": 1, "row": 1},
-                                  "states": [{"if": "active == 1", "color": "$accent"}],
-                                  "max": {"w": 34}
+                                    }
+                                  }
                                 }
                               },
                               {
@@ -1650,8 +2117,9 @@
                                   "kind": "element",
                                   "id": "log-count-crystals",
                                   "element": {
-                                    "type": "text",
-                                    "value": {
+                                    "type": "part",
+                                    "name": "log-count-words",
+                                    "with": {
                                       "words": {
                                         "en": "{crystals} of {crystals_max}",
                                         "de": "{crystals} von {crystals_max}",
@@ -1664,16 +2132,8 @@
                                         "pt": "{crystals} de {crystals_max}",
                                         "sv": "{crystals} av {crystals_max}"
                                       }
-                                    },
-                                    "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                    "color": "$ink",
-                                    "align": "end"
-                                  },
-                                  "justifySelf": "end",
-                                  "alignSelf": "center",
-                                  "place": {"column": 1, "row": 1},
-                                  "states": [{"if": "active == 1", "color": "$accent"}],
-                                  "max": {"w": 34}
+                                    }
+                                  }
                                 }
                               },
                               {
@@ -1682,8 +2142,9 @@
                                   "kind": "element",
                                   "id": "log-count-heart-pieces",
                                   "element": {
-                                    "type": "text",
-                                    "value": {
+                                    "type": "part",
+                                    "name": "log-count-words",
+                                    "with": {
                                       "words": {
                                         "en": "{heart_pieces} of {heart_pieces_max}",
                                         "de": "{heart_pieces} von {heart_pieces_max}",
@@ -1696,16 +2157,8 @@
                                         "pt": "{heart_pieces} de {heart_pieces_max}",
                                         "sv": "{heart_pieces} av {heart_pieces_max}"
                                       }
-                                    },
-                                    "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                                    "color": "$ink",
-                                    "align": "end"
-                                  },
-                                  "justifySelf": "end",
-                                  "alignSelf": "center",
-                                  "place": {"column": 1, "row": 1},
-                                  "states": [{"if": "active == 1", "color": "$accent"}],
-                                  "max": {"w": 34}
+                                    }
+                                  }
                                 }
                               }
                             ]
@@ -1745,235 +2198,112 @@
               "place": {"column": 1, "row": 1},
               "children": [
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "items-progress",
-                  "layout": "grid",
-                  "columns": [{"px": 47}, {"px": 128}, {"px": 38}],
-                  "rows": [{"px": 9}],
-                  "justifyItems": "start",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "items-label",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "Items",
-                            "de": "Gegenstände",
-                            "es": "Objetos",
-                            "fr": "Objets",
-                            "it": "Oggetti",
-                            "ja": "アイテム",
-                            "nl": "Voorwerpen",
-                            "pl": "Przedmioty",
-                            "pt": "Itens",
-                            "sv": "Föremål"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink"
+                  "element": {
+                    "type": "part",
+                    "name": "progress",
+                    "with": {
+                      "labelWords": {
+                        "en": "Items",
+                        "de": "Gegenstände",
+                        "es": "Objetos",
+                        "fr": "Objets",
+                        "it": "Oggetti",
+                        "ja": "アイテム",
+                        "nl": "Voorwerpen",
+                        "pl": "Przedmioty",
+                        "pt": "Itens",
+                        "sv": "Föremål"
                       },
-                      "place": {"column": 1, "row": 1},
-                      "max": {"w": 45}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "items-bar",
-                      "element": {
-                        "type": "bar",
-                        "value": {"from": "data", "expr": "items_owned"},
-                        "max": {"from": "data", "expr": "items_max"},
-                        "fill": "$ink",
-                        "track": "$bar-track",
-                        "toward": "right"
-                      },
-                      "size": {"w": {"px": 128}, "h": {"px": 2.1}},
-                      "place": {"column": 2, "row": 1}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "items-count",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "{items_owned} of {items_max}",
-                            "de": "{items_owned} von {items_max}",
-                            "es": "{items_owned} de {items_max}",
-                            "fr": "{items_owned} sur {items_max}",
-                            "it": "{items_owned} di {items_max}",
-                            "ja": "{items_owned} / {items_max}",
-                            "nl": "{items_owned} van {items_max}",
-                            "pl": "{items_owned} z {items_max}",
-                            "pt": "{items_owned} de {items_max}",
-                            "sv": "{items_owned} av {items_max}"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink",
-                        "align": "end"
-                      },
-                      "justifySelf": "end",
-                      "place": {"column": 3, "row": 1},
-                      "max": {"w": 36}
+                      "barExpr": "items_owned",
+                      "barMax": "items_max",
+                      "countWords": {
+                        "en": "{items_owned} of {items_max}",
+                        "de": "{items_owned} von {items_max}",
+                        "es": "{items_owned} de {items_max}",
+                        "fr": "{items_owned} sur {items_max}",
+                        "it": "{items_owned} di {items_max}",
+                        "ja": "{items_owned} / {items_max}",
+                        "nl": "{items_owned} van {items_max}",
+                        "pl": "{items_owned} z {items_max}",
+                        "pt": "{items_owned} de {items_max}",
+                        "sv": "{items_owned} av {items_max}"
+                      }
                     }
-                  ]
+                  }
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "hearts-progress",
-                  "layout": "grid",
-                  "columns": [{"px": 47}, {"px": 128}, {"px": 38}],
-                  "rows": [{"px": 9}],
-                  "justifyItems": "start",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "hearts-label",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "Hearts",
-                            "de": "Herzen",
-                            "es": "Corazones",
-                            "fr": "Cœurs",
-                            "it": "Cuori",
-                            "ja": "ハート",
-                            "nl": "Harten",
-                            "pl": "Serca",
-                            "pt": "Corações",
-                            "sv": "Hjärtan"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink"
+                  "element": {
+                    "type": "part",
+                    "name": "progress",
+                    "with": {
+                      "labelWords": {
+                        "en": "Hearts",
+                        "de": "Herzen",
+                        "es": "Corazones",
+                        "fr": "Cœurs",
+                        "it": "Cuori",
+                        "ja": "ハート",
+                        "nl": "Harten",
+                        "pl": "Serca",
+                        "pt": "Corações",
+                        "sv": "Hjärtan"
                       },
-                      "place": {"column": 1, "row": 1},
-                      "max": {"w": 45}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "hearts-bar",
-                      "element": {
-                        "type": "bar",
-                        "value": {"from": "data", "expr": "hearts_owned"},
-                        "max": {"from": "data", "expr": "hearts_max"},
-                        "fill": "$ink",
-                        "track": "$bar-track",
-                        "toward": "right"
-                      },
-                      "size": {"w": {"px": 128}, "h": {"px": 2.1}},
-                      "place": {"column": 2, "row": 1}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "hearts-count",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "{hearts_owned} of {hearts_max}",
-                            "de": "{hearts_owned} von {hearts_max}",
-                            "es": "{hearts_owned} de {hearts_max}",
-                            "fr": "{hearts_owned} sur {hearts_max}",
-                            "it": "{hearts_owned} di {hearts_max}",
-                            "ja": "{hearts_owned} / {hearts_max}",
-                            "nl": "{hearts_owned} van {hearts_max}",
-                            "pl": "{hearts_owned} z {hearts_max}",
-                            "pt": "{hearts_owned} de {hearts_max}",
-                            "sv": "{hearts_owned} av {hearts_max}"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink",
-                        "align": "end"
-                      },
-                      "justifySelf": "end",
-                      "place": {"column": 3, "row": 1},
-                      "max": {"w": 36}
+                      "barExpr": "hearts_owned",
+                      "barMax": "hearts_max",
+                      "countWords": {
+                        "en": "{hearts_owned} of {hearts_max}",
+                        "de": "{hearts_owned} von {hearts_max}",
+                        "es": "{hearts_owned} de {hearts_max}",
+                        "fr": "{hearts_owned} sur {hearts_max}",
+                        "it": "{hearts_owned} di {hearts_max}",
+                        "ja": "{hearts_owned} / {hearts_max}",
+                        "nl": "{hearts_owned} van {hearts_max}",
+                        "pl": "{hearts_owned} z {hearts_max}",
+                        "pt": "{hearts_owned} de {hearts_max}",
+                        "sv": "{hearts_owned} av {hearts_max}"
+                      }
                     }
-                  ]
+                  }
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "dungeons-progress",
-                  "layout": "grid",
-                  "columns": [{"px": 47}, {"px": 128}, {"px": 38}],
-                  "rows": [{"px": 9}],
-                  "justifyItems": "start",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "dungeons-label",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "Dungeons",
-                            "de": "Dungeons",
-                            "es": "Mazmorras",
-                            "fr": "Donjons",
-                            "it": "Sotterranei",
-                            "ja": "ダンジョン",
-                            "nl": "Kerkers",
-                            "pl": "Lochy",
-                            "pt": "Masmorras",
-                            "sv": "Grottor"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink"
+                  "element": {
+                    "type": "part",
+                    "name": "progress",
+                    "with": {
+                      "labelWords": {
+                        "en": "Dungeons",
+                        "de": "Dungeons",
+                        "es": "Mazmorras",
+                        "fr": "Donjons",
+                        "it": "Sotterranei",
+                        "ja": "ダンジョン",
+                        "nl": "Kerkers",
+                        "pl": "Lochy",
+                        "pt": "Masmorras",
+                        "sv": "Grottor"
                       },
-                      "place": {"column": 1, "row": 1},
-                      "max": {"w": 45}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "dungeons-bar",
-                      "element": {
-                        "type": "bar",
-                        "value": {"from": "data", "expr": "dungeons_done"},
-                        "max": {"from": "data", "expr": "dungeons_max"},
-                        "fill": "$ink",
-                        "track": "$bar-track",
-                        "toward": "right"
-                      },
-                      "size": {"w": {"px": 128}, "h": {"px": 2.1}},
-                      "place": {"column": 2, "row": 1}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "dungeons-count",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "{dungeons_done} of {dungeons_max}",
-                            "de": "{dungeons_done} von {dungeons_max}",
-                            "es": "{dungeons_done} de {dungeons_max}",
-                            "fr": "{dungeons_done} sur {dungeons_max}",
-                            "it": "{dungeons_done} di {dungeons_max}",
-                            "ja": "{dungeons_done} / {dungeons_max}",
-                            "nl": "{dungeons_done} van {dungeons_max}",
-                            "pl": "{dungeons_done} z {dungeons_max}",
-                            "pt": "{dungeons_done} de {dungeons_max}",
-                            "sv": "{dungeons_done} av {dungeons_max}"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
-                        "color": "$ink",
-                        "align": "end"
-                      },
-                      "justifySelf": "end",
-                      "place": {"column": 3, "row": 1},
-                      "max": {"w": 36}
+                      "barExpr": "dungeons_done",
+                      "barMax": "dungeons_max",
+                      "countWords": {
+                        "en": "{dungeons_done} of {dungeons_max}",
+                        "de": "{dungeons_done} von {dungeons_max}",
+                        "es": "{dungeons_done} de {dungeons_max}",
+                        "fr": "{dungeons_done} sur {dungeons_max}",
+                        "it": "{dungeons_done} di {dungeons_max}",
+                        "ja": "{dungeons_done} / {dungeons_max}",
+                        "nl": "{dungeons_done} van {dungeons_max}",
+                        "pl": "{dungeons_done} z {dungeons_max}",
+                        "pt": "{dungeons_done} de {dungeons_max}",
+                        "sv": "{dungeons_done} av {dungeons_max}"
+                      }
                     }
-                  ]
+                  }
                 }
               ]
             }
@@ -2107,92 +2437,64 @@
                   "kind": "element",
                   "id": "crystal-line-1",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-1",
-                    "to": "crystal-picture#crystal-2",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-1", "to": "crystal-picture#crystal-2"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-2",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-2",
-                    "to": "crystal-picture#crystal-3",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-2", "to": "crystal-picture#crystal-3"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-3",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-3",
-                    "to": "crystal-picture#crystal-4",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-3", "to": "crystal-picture#crystal-4"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-4",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-4",
-                    "to": "crystal-picture#crystal-5",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-4", "to": "crystal-picture#crystal-5"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-5",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-5",
-                    "to": "crystal-picture#crystal-6",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-5", "to": "crystal-picture#crystal-6"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-6",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-6",
-                    "to": "crystal-picture#crystal-7",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-6", "to": "crystal-picture#crystal-7"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "crystal-line-7",
                   "element": {
-                    "type": "link",
-                    "from": "crystal-picture#crystal-7",
-                    "to": "crystal-picture#crystal-1",
-                    "color": "$line-soft",
-                    "width": 0.4
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "crystal-line",
+                    "with": {"from": "crystal-picture#crystal-7", "to": "crystal-picture#crystal-1"}
+                  }
                 },
                 {
                   "kind": "container",
@@ -2290,8 +2592,11 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-1",
-                              "element": {"type": "sprite", "file": "hud-heart-piece-1"},
-                              "size": {"w": {"px": 40}, "h": {"px": 40}}
+                              "element": {
+                                "type": "part",
+                                "name": "heart-pieces",
+                                "with": {"file": "hud-heart-piece-1"}
+                              }
                             }
                           },
                           {
@@ -2299,8 +2604,11 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-2",
-                              "element": {"type": "sprite", "file": "hud-heart-piece-2"},
-                              "size": {"w": {"px": 40}, "h": {"px": 40}}
+                              "element": {
+                                "type": "part",
+                                "name": "heart-pieces",
+                                "with": {"file": "hud-heart-piece-2"}
+                              }
                             }
                           },
                           {
@@ -2308,8 +2616,11 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-3",
-                              "element": {"type": "sprite", "file": "hud-heart-piece-3"},
-                              "size": {"w": {"px": 40}, "h": {"px": 40}}
+                              "element": {
+                                "type": "part",
+                                "name": "heart-pieces",
+                                "with": {"file": "hud-heart-piece-3"}
+                              }
                             }
                           },
                           {
@@ -2317,16 +2628,22 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-4",
-                              "element": {"type": "sprite", "file": "hud-heart-piece-4"},
-                              "size": {"w": {"px": 40}, "h": {"px": 40}}
+                              "element": {
+                                "type": "part",
+                                "name": "heart-pieces",
+                                "with": {"file": "hud-heart-piece-4"}
+                              }
                             }
                           }
                         ],
                         "otherwise": {
                           "kind": "element",
                           "id": "pieces-art-0",
-                          "element": {"type": "sprite", "file": "hud-heart-piece-0"},
-                          "size": {"w": {"px": 40}, "h": {"px": 40}}
+                          "element": {
+                            "type": "part",
+                            "name": "heart-pieces",
+                            "with": {"file": "hud-heart-piece-0"}
+                          }
                         }
                       }
                     },
@@ -2589,7 +2906,10 @@
                               "states": [
                                 {
                                   "if": "active == 1",
-                                  "style": {"border": {"width": 1, "color": "$accent"}, "background": "$accent-back"}
+                                  "style": {
+                                    "border": {"width": 1, "color": "$accent"},
+                                    "background": "$accent-back"
+                                  }
                                 }
                               ]
                             },
@@ -2947,81 +3267,14 @@
                                   "kind": "element",
                                   "id": "card-button",
                                   "element": {
-                                    "type": "switch",
-                                    "cases": [
-                                      {
-                                        "when": "focus_slot == 1",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-1",
-                                          "element": {"type": "glyph", "slot": 1},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 2",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-2",
-                                          "element": {"type": "glyph", "slot": 2},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 3",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-3",
-                                          "element": {"type": "glyph", "slot": 3},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 4",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-4",
-                                          "element": {"type": "glyph", "slot": 4},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 5",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-5",
-                                          "element": {"type": "glyph", "slot": 5},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 6",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-6",
-                                          "element": {"type": "glyph", "slot": 6},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 7",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-7",
-                                          "element": {"type": "glyph", "slot": 7},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      },
-                                      {
-                                        "when": "focus_slot == 8",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "card-button-8",
-                                          "element": {"type": "glyph", "slot": 8},
-                                          "size": {"w": {"px": 9}, "h": {"px": 9}}
-                                        }
-                                      }
-                                    ]
+                                    "type": "part",
+                                    "name": "slot-badge",
+                                    "with": {
+                                      "slot": "focus_slot",
+                                      "glyphSize": {"w": {"px": 9}, "h": {"px": 9}},
+                                      "glyphPlace": null,
+                                      "glyphMargin": null
+                                    }
                                   }
                                 },
                                 {
@@ -3141,278 +3394,24 @@
             },
             "icon": "hud-hammer",
             "root": {
-              "kind": "container",
+              "kind": "element",
               "id": "tools-page",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "start",
-              "alignItems": "start",
-              "children": [
-                {
-                  "kind": "container",
-                  "id": "tools-grid",
-                  "layout": "grid",
+              "element": {
+                "type": "part",
+                "name": "item-page",
+                "with": {
                   "columns": [{"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}],
-                  "justifyItems": "start",
-                  "alignItems": "start",
-                  "gap": {"x": 4.4, "y": 3.2},
-                  "size": {"w": {"px": 167.6}, "h": {"px": 128}},
-                  "scroll": "y",
-                  "margin": {"left": 19.2, "top": 37},
-                  "place": {"column": 1, "row": 1},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "items",
-                      "element": {
-                        "type": "repeat",
-                        "list": {
-                          "from": "items",
-                          "sorts": [
-                            {"id": "game", "by": "index"},
-                            {"id": "on-buttons", "by": "slot > 0 ? slot : 99"},
-                            {"id": "found", "by": "1 - owned"}
-                          ]
-                        },
-                        "child": {
-                          "kind": "container",
-                          "id": "tools-tile",
-                          "layout": "grid",
-                          "columns": [{"px": 30}],
-                          "rows": [{"px": 29.5}],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "size": {"w": {"px": 30}, "h": {"px": 29.5}},
-                          "focus": {
-                            "start": "index == 0",
-                            "presses": [
-                              {
-                                "on": "confirm",
-                                "act": {"do": "pick"},
-                                "when": "owned == 1 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Put on a button",
-                                    "de": "Auf eine Taste legen",
-                                    "es": "Poner en un botón",
-                                    "fr": "Mettre sur un bouton",
-                                    "it": "Metti su un pulsante",
-                                    "ja": "ボタンに設定",
-                                    "nl": "Op een knop zetten",
-                                    "pl": "Daj na przycisk",
-                                    "pt": "Pôr em um botão",
-                                    "sv": "Lägg på en knapp"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "face-left",
-                                "act": {"do": "unassign"},
-                                "when": "slot > 0 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Take off",
-                                    "de": "Von der Taste",
-                                    "es": "Quitar",
-                                    "fr": "Enlever",
-                                    "it": "Togli",
-                                    "ja": "外す",
-                                    "nl": "Weghalen",
-                                    "pl": "Zdejmij",
-                                    "pt": "Tirar",
-                                    "sv": "Ta bort"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "left",
-                                "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                                "when": "index % 5 == 0 and assigning == 0"
-                              },
-                              {
-                                "on": "right",
-                                "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                                "when": "(index % 5 == 4 or index == count - 1) and assigning == 0"
-                              }
-                            ]
-                          },
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "tools-tile-frame",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": "fill"},
-                              "style": {
-                                "background": "$tile",
-                                "border": {"width": 0.4, "color": "$line"},
-                                "radius": 0.5
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "states": [
-                                {
-                                  "if": "owned == 0",
-                                  "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
-                                },
-                                {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
-                                {
-                                  "if": "focused == 1",
-                                  "style": {
-                                    "background": "$accent-back",
-                                    "border": {"width": 0.9, "color": "$accent"},
-                                    "outline": {"width": 0.5, "color": "$accent"}
-                                  }
-                                },
-                                {
-                                  "if": "picked == 1",
-                                  "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
-                                }
-                              ]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "tools-tile-picture",
-                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                              "size": {"w": {"px": 16}, "h": {"px": 16}},
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "center",
-                              "alignSelf": "center",
-                              "states": [{"if": "owned == 0", "opacity": 0.18}]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "tools-tile-button",
-                              "element": {
-                                "type": "switch",
-                                "cases": [
-                                  {
-                                    "when": "slot == 1",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-1",
-                                      "element": {"type": "glyph", "slot": 1},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 2",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-2",
-                                      "element": {"type": "glyph", "slot": 2},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 3",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-3",
-                                      "element": {"type": "glyph", "slot": 3},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 4",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-4",
-                                      "element": {"type": "glyph", "slot": 4},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 5",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-5",
-                                      "element": {"type": "glyph", "slot": 5},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 6",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-6",
-                                      "element": {"type": "glyph", "slot": 6},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 7",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-7",
-                                      "element": {"type": "glyph", "slot": 7},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 8",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "tools-tile-button-8",
-                                      "element": {"type": "glyph", "slot": 8},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "kind": "element",
-                              "id": "tools-tile-count",
-                              "element": {
-                                "type": "text",
-                                "value": {"from": "data", "expr": "amount"},
-                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
-                                "color": "$ink",
-                                "align": "end"
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "end",
-                              "alignSelf": "end",
-                              "margin": {"right": 1.5, "bottom": 0.5},
-                              "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "element",
-                  "id": "tools-link",
-                  "element": {
-                    "type": "hero",
-                    "place": "here",
-                    "zoom": 2.2,
-                    "facing": "down",
-                    "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
-                  },
-                  "size": {"w": {"px": 37}, "h": {"px": 48}},
-                  "margin": {"left": 201, "top": 63.6},
-                  "place": {"column": 1, "row": 1}
+                  "gridWidth": 167.6,
+                  "list": "items",
+                  "sorts": [
+                    {"id": "game", "by": "index"},
+                    {"id": "on-buttons", "by": "slot > 0 ? slot : 99"},
+                    {"id": "found", "by": "1 - owned"}
+                  ],
+                  "leftEdge": "index % 5 == 0 and assigning == 0",
+                  "rightEdge": "(index % 5 == 4 or index == count - 1) and assigning == 0"
                 }
-              ]
+              }
             },
             "presses": [
               {
@@ -3454,271 +3453,19 @@
             },
             "icon": "hud-bottle",
             "root": {
-              "kind": "container",
+              "kind": "element",
               "id": "bottles-page",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "start",
-              "alignItems": "start",
-              "children": [
-                {
-                  "kind": "container",
-                  "id": "bottles-grid",
-                  "layout": "grid",
+              "element": {
+                "type": "part",
+                "name": "item-page",
+                "with": {
                   "columns": [{"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}],
-                  "justifyItems": "start",
-                  "alignItems": "start",
-                  "gap": {"x": 4.4, "y": 3.2},
-                  "size": {"w": {"px": 133.2}, "h": {"px": 128}},
-                  "scroll": "y",
-                  "margin": {"left": 19.2, "top": 37},
-                  "place": {"column": 1, "row": 1},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "bottles",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "bottles"},
-                        "child": {
-                          "kind": "container",
-                          "id": "bottles-tile",
-                          "layout": "grid",
-                          "columns": [{"px": 30}],
-                          "rows": [{"px": 29.5}],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "size": {"w": {"px": 30}, "h": {"px": 29.5}},
-                          "focus": {
-                            "start": "index == 0",
-                            "presses": [
-                              {
-                                "on": "confirm",
-                                "act": {"do": "pick"},
-                                "when": "owned == 1 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Put on a button",
-                                    "de": "Auf eine Taste legen",
-                                    "es": "Poner en un botón",
-                                    "fr": "Mettre sur un bouton",
-                                    "it": "Metti su un pulsante",
-                                    "ja": "ボタンに設定",
-                                    "nl": "Op een knop zetten",
-                                    "pl": "Daj na przycisk",
-                                    "pt": "Pôr em um botão",
-                                    "sv": "Lägg på en knapp"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "face-left",
-                                "act": {"do": "unassign"},
-                                "when": "slot > 0 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Take off",
-                                    "de": "Von der Taste",
-                                    "es": "Quitar",
-                                    "fr": "Enlever",
-                                    "it": "Togli",
-                                    "ja": "外す",
-                                    "nl": "Weghalen",
-                                    "pl": "Zdejmij",
-                                    "pt": "Tirar",
-                                    "sv": "Ta bort"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "left",
-                                "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                                "when": "index % 4 == 0 and assigning == 0"
-                              },
-                              {
-                                "on": "right",
-                                "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                                "when": "(index % 4 == 3 or index == count - 1) and assigning == 0"
-                              }
-                            ]
-                          },
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "bottles-tile-frame",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": "fill"},
-                              "style": {
-                                "background": "$tile",
-                                "border": {"width": 0.4, "color": "$line"},
-                                "radius": 0.5
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "states": [
-                                {
-                                  "if": "owned == 0",
-                                  "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
-                                },
-                                {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
-                                {
-                                  "if": "focused == 1",
-                                  "style": {
-                                    "background": "$accent-back",
-                                    "border": {"width": 0.9, "color": "$accent"},
-                                    "outline": {"width": 0.5, "color": "$accent"}
-                                  }
-                                },
-                                {
-                                  "if": "picked == 1",
-                                  "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
-                                }
-                              ]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "bottles-tile-picture",
-                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                              "size": {"w": {"px": 16}, "h": {"px": 16}},
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "center",
-                              "alignSelf": "center",
-                              "states": [{"if": "owned == 0", "opacity": 0.18}]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "bottles-tile-button",
-                              "element": {
-                                "type": "switch",
-                                "cases": [
-                                  {
-                                    "when": "slot == 1",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-1",
-                                      "element": {"type": "glyph", "slot": 1},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 2",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-2",
-                                      "element": {"type": "glyph", "slot": 2},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 3",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-3",
-                                      "element": {"type": "glyph", "slot": 3},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 4",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-4",
-                                      "element": {"type": "glyph", "slot": 4},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 5",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-5",
-                                      "element": {"type": "glyph", "slot": 5},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 6",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-6",
-                                      "element": {"type": "glyph", "slot": 6},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 7",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-7",
-                                      "element": {"type": "glyph", "slot": 7},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 8",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "bottles-tile-button-8",
-                                      "element": {"type": "glyph", "slot": 8},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "kind": "element",
-                              "id": "bottles-tile-count",
-                              "element": {
-                                "type": "text",
-                                "value": {"from": "data", "expr": "amount"},
-                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
-                                "color": "$ink",
-                                "align": "end"
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "end",
-                              "alignSelf": "end",
-                              "margin": {"right": 1.5, "bottom": 0.5},
-                              "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "element",
-                  "id": "bottles-link",
-                  "element": {
-                    "type": "hero",
-                    "place": "here",
-                    "zoom": 2.2,
-                    "facing": "down",
-                    "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
-                  },
-                  "size": {"w": {"px": 37}, "h": {"px": 48}},
-                  "margin": {"left": 201, "top": 63.6},
-                  "place": {"column": 1, "row": 1}
+                  "gridWidth": 133.2,
+                  "list": "bottles",
+                  "leftEdge": "index % 4 == 0 and assigning == 0",
+                  "rightEdge": "(index % 4 == 3 or index == count - 1) and assigning == 0"
                 }
-              ]
+              }
             }
           },
           {
@@ -3739,271 +3486,19 @@
             },
             "icon": "hud-ether",
             "root": {
-              "kind": "container",
+              "kind": "element",
               "id": "medallions-page",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "start",
-              "alignItems": "start",
-              "children": [
-                {
-                  "kind": "container",
-                  "id": "medallions-grid",
-                  "layout": "grid",
+              "element": {
+                "type": "part",
+                "name": "item-page",
+                "with": {
                   "columns": [{"px": 30}, {"px": 30}, {"px": 30}],
-                  "justifyItems": "start",
-                  "alignItems": "start",
-                  "gap": {"x": 4.4, "y": 3.2},
-                  "size": {"w": {"px": 98.8}, "h": {"px": 128}},
-                  "scroll": "y",
-                  "margin": {"left": 19.2, "top": 37},
-                  "place": {"column": 1, "row": 1},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "medallions",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "medallions"},
-                        "child": {
-                          "kind": "container",
-                          "id": "medallions-tile",
-                          "layout": "grid",
-                          "columns": [{"px": 30}],
-                          "rows": [{"px": 29.5}],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "size": {"w": {"px": 30}, "h": {"px": 29.5}},
-                          "focus": {
-                            "start": "index == 0",
-                            "presses": [
-                              {
-                                "on": "confirm",
-                                "act": {"do": "pick"},
-                                "when": "owned == 1 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Put on a button",
-                                    "de": "Auf eine Taste legen",
-                                    "es": "Poner en un botón",
-                                    "fr": "Mettre sur un bouton",
-                                    "it": "Metti su un pulsante",
-                                    "ja": "ボタンに設定",
-                                    "nl": "Op een knop zetten",
-                                    "pl": "Daj na przycisk",
-                                    "pt": "Pôr em um botão",
-                                    "sv": "Lägg på en knapp"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "face-left",
-                                "act": {"do": "unassign"},
-                                "when": "slot > 0 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Take off",
-                                    "de": "Von der Taste",
-                                    "es": "Quitar",
-                                    "fr": "Enlever",
-                                    "it": "Togli",
-                                    "ja": "外す",
-                                    "nl": "Weghalen",
-                                    "pl": "Zdejmij",
-                                    "pt": "Tirar",
-                                    "sv": "Ta bort"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "left",
-                                "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                                "when": "index % 3 == 0 and assigning == 0"
-                              },
-                              {
-                                "on": "right",
-                                "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                                "when": "(index % 3 == 2 or index == count - 1) and assigning == 0"
-                              }
-                            ]
-                          },
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "medallions-tile-frame",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": "fill"},
-                              "style": {
-                                "background": "$tile",
-                                "border": {"width": 0.4, "color": "$line"},
-                                "radius": 0.5
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "states": [
-                                {
-                                  "if": "owned == 0",
-                                  "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
-                                },
-                                {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
-                                {
-                                  "if": "focused == 1",
-                                  "style": {
-                                    "background": "$accent-back",
-                                    "border": {"width": 0.9, "color": "$accent"},
-                                    "outline": {"width": 0.5, "color": "$accent"}
-                                  }
-                                },
-                                {
-                                  "if": "picked == 1",
-                                  "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
-                                }
-                              ]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "medallions-tile-picture",
-                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                              "size": {"w": {"px": 16}, "h": {"px": 16}},
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "center",
-                              "alignSelf": "center",
-                              "states": [{"if": "owned == 0", "opacity": 0.18}]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "medallions-tile-button",
-                              "element": {
-                                "type": "switch",
-                                "cases": [
-                                  {
-                                    "when": "slot == 1",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-1",
-                                      "element": {"type": "glyph", "slot": 1},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 2",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-2",
-                                      "element": {"type": "glyph", "slot": 2},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 3",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-3",
-                                      "element": {"type": "glyph", "slot": 3},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 4",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-4",
-                                      "element": {"type": "glyph", "slot": 4},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 5",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-5",
-                                      "element": {"type": "glyph", "slot": 5},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 6",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-6",
-                                      "element": {"type": "glyph", "slot": 6},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 7",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-7",
-                                      "element": {"type": "glyph", "slot": 7},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  },
-                                  {
-                                    "when": "slot == 8",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "medallions-tile-button-8",
-                                      "element": {"type": "glyph", "slot": 8},
-                                      "size": {"w": {"px": 8}, "h": {"px": 8}},
-                                      "place": {"column": 1, "row": 1},
-                                      "margin": {"left": 1, "top": 1}
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            {
-                              "kind": "element",
-                              "id": "medallions-tile-count",
-                              "element": {
-                                "type": "text",
-                                "value": {"from": "data", "expr": "amount"},
-                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
-                                "color": "$ink",
-                                "align": "end"
-                              },
-                              "place": {"column": 1, "row": 1},
-                              "justifySelf": "end",
-                              "alignSelf": "end",
-                              "margin": {"right": 1.5, "bottom": 0.5},
-                              "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "kind": "element",
-                  "id": "medallions-link",
-                  "element": {
-                    "type": "hero",
-                    "place": "here",
-                    "zoom": 2.2,
-                    "facing": "down",
-                    "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
-                  },
-                  "size": {"w": {"px": 37}, "h": {"px": 48}},
-                  "margin": {"left": 201, "top": 63.6},
-                  "place": {"column": 1, "row": 1}
+                  "gridWidth": 98.8,
+                  "list": "medallions",
+                  "leftEdge": "index % 3 == 0 and assigning == 0",
+                  "rightEdge": "(index % 3 == 2 or index == count - 1) and assigning == 0"
                 }
-              ]
+              }
             }
           },
           {
@@ -4222,122 +3717,77 @@
                 {
                   "kind": "element",
                   "id": "gear-point-sword",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                  "style": {},
-                  "margin": {"left": 151.5, "top": 59},
-                  "place": {"column": 1, "row": 1}
+                  "element": {"type": "part", "name": "gear-point"},
+                  "margin": {"left": 151.5, "top": 59}
                 },
                 {
                   "kind": "element",
                   "id": "gear-line-sword",
                   "element": {
-                    "type": "link",
-                    "from": "gear-end#sword",
-                    "to": "gear-point-sword",
-                    "color": "$line",
-                    "width": 0.4,
-                    "bend": "elbow",
-                    "dot": 1.8
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "gear-line",
+                    "with": {"from": "gear-end#sword", "to": "gear-point-sword"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "gear-point-shield",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                  "style": {},
-                  "margin": {"left": 150, "top": 77},
-                  "place": {"column": 1, "row": 1}
+                  "element": {"type": "part", "name": "gear-point"},
+                  "margin": {"left": 150, "top": 77}
                 },
                 {
                   "kind": "element",
                   "id": "gear-line-shield",
                   "element": {
-                    "type": "link",
-                    "from": "gear-end#shield",
-                    "to": "gear-point-shield",
-                    "color": "$line",
-                    "width": 0.4,
-                    "bend": "elbow",
-                    "dot": 1.8
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "gear-line",
+                    "with": {"from": "gear-end#shield", "to": "gear-point-shield"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "gear-point-mail",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                  "style": {},
-                  "margin": {"left": 153, "top": 96},
-                  "place": {"column": 1, "row": 1}
+                  "element": {"type": "part", "name": "gear-point"},
+                  "margin": {"left": 153, "top": 96}
                 },
                 {
                   "kind": "element",
                   "id": "gear-line-mail",
                   "element": {
-                    "type": "link",
-                    "from": "gear-end#mail",
-                    "to": "gear-point-mail",
-                    "color": "$line",
-                    "width": 0.4,
-                    "bend": "elbow",
-                    "dot": 1.8
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "gear-line",
+                    "with": {"from": "gear-end#mail", "to": "gear-point-mail"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "gear-point-gloves",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                  "style": {},
-                  "margin": {"left": 156.5, "top": 110},
-                  "place": {"column": 1, "row": 1}
+                  "element": {"type": "part", "name": "gear-point"},
+                  "margin": {"left": 156.5, "top": 110}
                 },
                 {
                   "kind": "element",
                   "id": "gear-line-gloves",
                   "element": {
-                    "type": "link",
-                    "from": "gear-end#gloves",
-                    "to": "gear-point-gloves",
-                    "color": "$line",
-                    "width": 0.4,
-                    "bend": "elbow",
-                    "dot": 1.8
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "gear-line",
+                    "with": {"from": "gear-end#gloves", "to": "gear-point-gloves"}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "gear-point-bow",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                  "style": {},
-                  "margin": {"left": 162.7, "top": 121.6},
-                  "place": {"column": 1, "row": 1}
+                  "element": {"type": "part", "name": "gear-point"},
+                  "margin": {"left": 162.7, "top": 121.6}
                 },
                 {
                   "kind": "element",
                   "id": "gear-line-bow",
                   "element": {
-                    "type": "link",
-                    "from": "gear-end#bow",
-                    "to": "gear-point-bow",
-                    "color": "$line",
-                    "width": 0.4,
-                    "bend": "elbow",
-                    "dot": 1.8
-                  },
-                  "size": {"w": "fill", "h": "fill"},
-                  "place": {"column": 1, "row": 1}
+                    "type": "part",
+                    "name": "gear-line",
+                    "with": {"from": "gear-end#bow", "to": "gear-point-bow"}
+                  }
                 },
                 {
                   "kind": "container",
@@ -4626,8 +4076,9 @@
                   "kind": "element",
                   "id": "system-continue",
                   "element": {
-                    "type": "text",
-                    "value": {
+                    "type": "part",
+                    "name": "system-choice",
+                    "with": {
                       "words": {
                         "en": "Continue",
                         "de": "Weiter",
@@ -4639,55 +4090,19 @@
                         "pl": "Dalej",
                         "pt": "Continuar",
                         "sv": "Fortsätt"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
-                    "color": "$ink"
-                  },
-                  "focus": {
-                    "start": "1",
-                    "presses": [
-                      {
-                        "on": "confirm",
-                        "act": {"do": "close"},
-                        "hint": {
-                          "words": {
-                            "en": "Choose",
-                            "de": "Auswählen",
-                            "es": "Elegir",
-                            "fr": "Choisir",
-                            "it": "Scegli",
-                            "ja": "決定",
-                            "nl": "Kiezen",
-                            "pl": "Wybierz",
-                            "pt": "Escolher",
-                            "sv": "Välj"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "states": [
-                    {
-                      "if": "focused == 1",
-                      "color": "$accent",
-                      "style": {
-                        "border": {
-                          "width": 1.2,
-                          "color": "$accent",
-                          "sides": {"bottom": true, "top": false, "right": false, "left": false}
-                        }
-                      }
+                      },
+                      "start": "1",
+                      "act": {"do": "close"}
                     }
-                  ],
-                  "max": {"w": 96}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "system-save",
                   "element": {
-                    "type": "text",
-                    "value": {
+                    "type": "part",
+                    "name": "system-choice",
+                    "with": {
                       "words": {
                         "en": "Save",
                         "de": "Speichern",
@@ -4699,54 +4114,18 @@
                         "pl": "Zapisz",
                         "pt": "Salvar",
                         "sv": "Spara"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
-                    "color": "$ink"
-                  },
-                  "focus": {
-                    "presses": [
-                      {
-                        "on": "confirm",
-                        "act": {"do": "save"},
-                        "hint": {
-                          "words": {
-                            "en": "Choose",
-                            "de": "Auswählen",
-                            "es": "Elegir",
-                            "fr": "Choisir",
-                            "it": "Scegli",
-                            "ja": "決定",
-                            "nl": "Kiezen",
-                            "pl": "Wybierz",
-                            "pt": "Escolher",
-                            "sv": "Välj"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "states": [
-                    {
-                      "if": "focused == 1",
-                      "color": "$accent",
-                      "style": {
-                        "border": {
-                          "width": 1.2,
-                          "color": "$accent",
-                          "sides": {"bottom": true, "top": false, "right": false, "left": false}
-                        }
-                      }
+                      },
+                      "act": {"do": "save"}
                     }
-                  ],
-                  "max": {"w": 96}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "system-options",
                   "element": {
-                    "type": "text",
-                    "value": {
+                    "type": "part",
+                    "name": "system-choice",
+                    "with": {
                       "words": {
                         "en": "Options",
                         "de": "Optionen",
@@ -4758,54 +4137,18 @@
                         "pl": "Opcje",
                         "pt": "Opções",
                         "sv": "Alternativ"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
-                    "color": "$ink"
-                  },
-                  "focus": {
-                    "presses": [
-                      {
-                        "on": "confirm",
-                        "act": {"do": "options"},
-                        "hint": {
-                          "words": {
-                            "en": "Choose",
-                            "de": "Auswählen",
-                            "es": "Elegir",
-                            "fr": "Choisir",
-                            "it": "Scegli",
-                            "ja": "決定",
-                            "nl": "Kiezen",
-                            "pl": "Wybierz",
-                            "pt": "Escolher",
-                            "sv": "Välj"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "states": [
-                    {
-                      "if": "focused == 1",
-                      "color": "$accent",
-                      "style": {
-                        "border": {
-                          "width": 1.2,
-                          "color": "$accent",
-                          "sides": {"bottom": true, "top": false, "right": false, "left": false}
-                        }
-                      }
+                      },
+                      "act": {"do": "options"}
                     }
-                  ],
-                  "max": {"w": 96}
+                  }
                 },
                 {
                   "kind": "element",
                   "id": "system-save-quit",
                   "element": {
-                    "type": "text",
-                    "value": {
+                    "type": "part",
+                    "name": "system-choice",
+                    "with": {
                       "words": {
                         "en": "Save and quit",
                         "de": "Speichern und beenden",
@@ -4817,47 +4160,10 @@
                         "pl": "Zapisz i wyjdź",
                         "pt": "Salvar e sair",
                         "sv": "Spara och avsluta"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
-                    "color": "$ink"
-                  },
-                  "focus": {
-                    "presses": [
-                      {
-                        "on": "confirm",
-                        "act": {"do": "save-quit"},
-                        "hint": {
-                          "words": {
-                            "en": "Choose",
-                            "de": "Auswählen",
-                            "es": "Elegir",
-                            "fr": "Choisir",
-                            "it": "Scegli",
-                            "ja": "決定",
-                            "nl": "Kiezen",
-                            "pl": "Wybierz",
-                            "pt": "Escolher",
-                            "sv": "Välj"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "states": [
-                    {
-                      "if": "focused == 1",
-                      "color": "$accent",
-                      "style": {
-                        "border": {
-                          "width": 1.2,
-                          "color": "$accent",
-                          "sides": {"bottom": true, "top": false, "right": false, "left": false}
-                        }
-                      }
+                      },
+                      "act": {"do": "save-quit"}
                     }
-                  ],
-                  "max": {"w": 96}
+                  }
                 }
               ]
             },
@@ -5136,230 +4442,114 @@
             {
               "kind": "element",
               "id": "pad-face-1",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 6}, "h": {"px": 6}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 265, "top": 96},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-face"},
+              "margin": {"left": 265, "top": 96}
             },
             {
               "kind": "element",
               "id": "pad-face-2",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 6}, "h": {"px": 6}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 258, "top": 103},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-face"},
+              "margin": {"left": 258, "top": 103}
             },
             {
               "kind": "element",
               "id": "pad-face-3",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 6}, "h": {"px": 6}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 272, "top": 103},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-face"},
+              "margin": {"left": 272, "top": 103}
             },
             {
               "kind": "element",
               "id": "pad-face-4",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 6}, "h": {"px": 6}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 265, "top": 110},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-face"},
+              "margin": {"left": 265, "top": 110}
             },
             {
               "kind": "element",
               "id": "pad-point-1",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 287.5, "top": 105},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 287.5, "top": 105}
             },
             {
               "kind": "element",
               "id": "pad-line-1",
-              "element": {
-                "type": "link",
-                "from": "system-end-1",
-                "to": "pad-point-1",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 1"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 1}}
             },
             {
               "kind": "element",
               "id": "pad-point-2",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 287.5, "top": 110},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 287.5, "top": 110}
             },
             {
               "kind": "element",
               "id": "pad-line-2",
-              "element": {
-                "type": "link",
-                "from": "system-end-2",
-                "to": "pad-point-2",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 2"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 2}}
             },
             {
               "kind": "element",
               "id": "pad-point-3",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 287.5, "top": 115},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 287.5, "top": 115}
             },
             {
               "kind": "element",
               "id": "pad-line-3",
-              "element": {
-                "type": "link",
-                "from": "system-end-3",
-                "to": "pad-point-3",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 3"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 3}}
             },
             {
               "kind": "element",
               "id": "pad-point-4",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 287.5, "top": 120},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 287.5, "top": 120}
             },
             {
               "kind": "element",
               "id": "pad-line-4",
-              "element": {
-                "type": "link",
-                "from": "system-end-4",
-                "to": "pad-point-4",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 4"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 4}}
             },
             {
               "kind": "element",
               "id": "pad-point-5",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 188, "top": 105},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 188, "top": 105}
             },
             {
               "kind": "element",
               "id": "pad-line-5",
-              "element": {
-                "type": "link",
-                "from": "system-end-5",
-                "to": "pad-point-5",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 5"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 5}}
             },
             {
               "kind": "element",
               "id": "pad-point-6",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 188, "top": 110},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 188, "top": 110}
             },
             {
               "kind": "element",
               "id": "pad-line-6",
-              "element": {
-                "type": "link",
-                "from": "system-end-6",
-                "to": "pad-point-6",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 6"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 6}}
             },
             {
               "kind": "element",
               "id": "pad-point-7",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 188, "top": 115},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 188, "top": 115}
             },
             {
               "kind": "element",
               "id": "pad-line-7",
-              "element": {
-                "type": "link",
-                "from": "system-end-7",
-                "to": "pad-point-7",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 7"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 7}}
             },
             {
               "kind": "element",
               "id": "pad-point-8",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-              "style": {},
-              "margin": {"left": 188, "top": 120},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-point"},
+              "margin": {"left": 188, "top": 120}
             },
             {
               "kind": "element",
               "id": "pad-line-8",
-              "element": {
-                "type": "link",
-                "from": "system-end-8",
-                "to": "pad-point-8",
-                "color": "$line-soft",
-                "width": 0.4,
-                "bend": "elbow"
-              },
-              "size": {"w": "fill", "h": "fill"},
-              "visible": {"from": "data", "expr": "slot_count >= 8"},
-              "place": {"column": 1, "row": 1}
+              "element": {"type": "part", "name": "pad-line", "with": {"slot": 8}}
             },
             {
               "kind": "container",
@@ -5370,128 +4560,24 @@
               "place": {"column": 1, "row": 1},
               "children": [
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-5",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 5"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-button-5",
-                      "element": {"type": "glyph", "slot": 5},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-5",
-                      "element": {"type": "slot", "index": 5},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [5]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-end-5",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-left", "with": {"slot": 5}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-6",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 6"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-button-6",
-                      "element": {"type": "glyph", "slot": 6},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-6",
-                      "element": {"type": "slot", "index": 6},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [6]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-end-6",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-left", "with": {"slot": 6}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-7",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 7"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-button-7",
-                      "element": {"type": "glyph", "slot": 7},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-7",
-                      "element": {"type": "slot", "index": 7},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [7]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-end-7",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-8",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 8"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-button-8",
-                      "element": {"type": "glyph", "slot": 8},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-8",
-                      "element": {"type": "slot", "index": 8},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [8]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-end-8",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
                 }
               ]
             },
@@ -5504,128 +4590,24 @@
               "place": {"column": 1, "row": 1},
               "children": [
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-1",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 1"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-end-1",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-button-1",
-                      "element": {"type": "glyph", "slot": 1},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-1",
-                      "element": {"type": "slot", "index": 1},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [1]
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-right", "with": {"slot": 1}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-2",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 2"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-end-2",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-button-2",
-                      "element": {"type": "glyph", "slot": 2},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-2",
-                      "element": {"type": "slot", "index": 2},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [2]
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-3",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 3"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-end-3",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-button-3",
-                      "element": {"type": "glyph", "slot": 3},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-3",
-                      "element": {"type": "slot", "index": 3},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [3]
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-right", "with": {"slot": 3}}
                 },
                 {
-                  "kind": "container",
+                  "kind": "element",
                   "id": "system-slot-4",
-                  "direction": "row",
-                  "gap": {"x": 4, "y": 0},
-                  "align": "center",
-                  "size": {"w": {"px": 38.5}, "h": {"px": 16}},
-                  "visible": {"from": "data", "expr": "slot_count >= 4"},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "system-end-4",
-                      "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                      "style": {}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-button-4",
-                      "element": {"type": "glyph", "slot": 4},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "system-item-4",
-                      "element": {"type": "slot", "index": 4},
-                      "size": {"w": {"px": 16}, "h": {"px": 16}},
-                      "dimWhenEmpty": [4]
-                    }
-                  ]
+                  "element": {"type": "part", "name": "button-right", "with": {"slot": 4}}
                 }
               ]
             }
@@ -5731,7 +4713,11 @@
                           "id": "quick-frame",
                           "element": {"type": "spacer"},
                           "size": {"w": "fill", "h": "fill"},
-                          "style": {"background": "$tile", "border": {"width": 0.6, "color": "$line"}, "radius": 0.5},
+                          "style": {
+                            "background": "$tile",
+                            "border": {"width": 0.6, "color": "$line"},
+                            "radius": 0.5
+                          },
                           "place": {"column": 1, "row": 1},
                           "states": [
                             {
@@ -5798,81 +4784,14 @@
               "kind": "element",
               "id": "quick-button",
               "element": {
-                "type": "switch",
-                "cases": [
-                  {
-                    "when": "focus_slot == 1",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-1",
-                      "element": {"type": "glyph", "slot": 1},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 2",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-2",
-                      "element": {"type": "glyph", "slot": 2},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 3",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-3",
-                      "element": {"type": "glyph", "slot": 3},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 4",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-4",
-                      "element": {"type": "glyph", "slot": 4},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 5",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-5",
-                      "element": {"type": "glyph", "slot": 5},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 6",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-6",
-                      "element": {"type": "glyph", "slot": 6},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 7",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-7",
-                      "element": {"type": "glyph", "slot": 7},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  },
-                  {
-                    "when": "focus_slot == 8",
-                    "node": {
-                      "kind": "element",
-                      "id": "quick-button-8",
-                      "element": {"type": "glyph", "slot": 8},
-                      "size": {"w": {"px": 10}, "h": {"px": 10}}
-                    }
-                  }
-                ]
+                "type": "part",
+                "name": "slot-badge",
+                "with": {
+                  "slot": "focus_slot",
+                  "glyphSize": {"w": {"px": 10}, "h": {"px": 10}},
+                  "glyphPlace": null,
+                  "glyphMargin": null
+                }
               }
             }
           ]
