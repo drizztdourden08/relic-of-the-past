@@ -18,8 +18,8 @@ const AREA_DIGITS = 2;
 const MAX_FOLLOWER = 14;
 
 const WORLD_FIELDS: readonly SaveField[] = [
-  ...fieldFamily({ id: 'room', group: 'world', owner: 'game', nameKey: fieldKey('save-fields:world.room'), base: ROOM_FLAGS_BASE, count: ROOM_COUNT, wide: true, hexDigits: ROOM_DIGITS }),
-  ...fieldFamily({ id: 'overworld', group: 'world', owner: 'game', nameKey: fieldKey('save-fields:world.overworld'), base: OW_EVENT_BASE, count: OVERWORLD_AREA_COUNT, hexDigits: AREA_DIGITS }),
+  ...fieldFamily({ id: 'room', group: 'world', owner: 'game', nameKey: fieldKey('save-fields:world.room'), base: ROOM_FLAGS_BASE, count: ROOM_COUNT, bits: true, wide: true, hexDigits: ROOM_DIGITS }),
+  ...fieldFamily({ id: 'overworld', group: 'world', owner: 'game', nameKey: fieldKey('save-fields:world.overworld'), base: OW_EVENT_BASE, count: OVERWORLD_AREA_COUNT, bits: true, hexDigits: AREA_DIGITS }),
   gameField({ id: 'world.dark', group: 'world', kind: 'choice', offset: DARK_WORLD_OFFSET, nameKey: fieldKey('save-fields:world.dark'), choices: WORLDS }),
   gameField({ id: 'world.follower', group: 'world', kind: 'choice', offset: FOLLOWER_OFFSET, nameKey: fieldKey('save-fields:world.follower'), choices: FOLLOWERS, range: { min: 0, max: MAX_FOLLOWER } }),
   gameField({ id: 'world.follower-y', group: 'world', kind: 'u16', offset: FOLLOWER_Y_OFFSET, nameKey: fieldKey('save-fields:world.follower-y') }),

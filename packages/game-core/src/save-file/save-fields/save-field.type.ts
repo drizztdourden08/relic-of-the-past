@@ -10,6 +10,7 @@ interface SaveField {
   kind: SaveFieldKind;
   offset: number;
   mask?: number;
+  bits?: boolean;
   wide?: boolean;
   range?: { min: number; max: number };
   choices?: readonly SaveFieldChoice[];
@@ -31,6 +32,7 @@ interface FieldFamilySpec {
   nameKey: string;
   base: number;
   count: number;
+  bits?: boolean;
   wide?: boolean;
   hexDigits?: number;
 }

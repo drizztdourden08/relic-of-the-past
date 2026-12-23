@@ -17,17 +17,21 @@ const hookBytes = (id: string, address: number, count: number, nameKey: string):
   fieldFamily({ id: `hook.${id}`, group: 'hook', owner: 'hook', nameKey, base: blockOffsetOf(address), count })
 );
 
+const hookBits = (id: string, address: number, count: number, nameKey: string): SaveField[] => (
+  hookBytes(id, address, count, nameKey).map((field) => ({ ...field, bits: true }))
+);
+
 const HOOK_FIELDS: readonly SaveField[] = [
-  ...hookBytes('substitution-taken', SRM_SUBSTITUTION_TAKEN, SRM_SUBSTITUTION_TAKEN_COUNT, fieldKey('save-fields:hook.substitution-taken')),
+  ...hookBits('substitution-taken', SRM_SUBSTITUTION_TAKEN, SRM_SUBSTITUTION_TAKEN_COUNT, fieldKey('save-fields:hook.substitution-taken')),
   hookByte('wallet-ladder', SRM_WALLET_LADDER_INDEX, fieldKey('save-fields:hook.wallet-ladder')),
   ...hookBytes('empty-rung', SRM_EMPTY_RUNG, SRM_EMPTY_RUNG_COUNT, fieldKey('save-fields:hook.empty-rung')),
-  ...hookBytes('prize-taken', SRM_PRIZE_TAKEN, SRM_PRIZE_TAKEN_COUNT, fieldKey('save-fields:hook.prize-taken')),
+  ...hookBits('prize-taken', SRM_PRIZE_TAKEN, SRM_PRIZE_TAKEN_COUNT, fieldKey('save-fields:hook.prize-taken')),
   hookByte('pending-crystal', SRM_PENDING_CRYSTAL, fieldKey('save-fields:hook.pending-crystal')),
   hookByte('pond-throws', SRM_POND_THROWS, fieldKey('save-fields:hook.pond-throws')),
   ...hookBytes('wish-pond-throws', SRM_WISH_POND_THROWS, SRM_WISH_POND_THROWS_COUNT, fieldKey('save-fields:hook.wish-pond-throws')),
   hookByte('sword-at-smiths', SRM_SWORD_AT_SMITHS, fieldKey('save-fields:hook.sword-at-smiths')),
   ...hookBytes('shop-sold', SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, fieldKey('save-fields:hook.shop-sold')),
-  ...hookBytes('event-ledger', SRM_EVENT_LEDGER, SRM_EVENT_LEDGER_COUNT, fieldKey('save-fields:hook.event-ledger')),
+  ...hookBits('event-ledger', SRM_EVENT_LEDGER, SRM_EVENT_LEDGER_COUNT, fieldKey('save-fields:hook.event-ledger')),
   hookByte('ap-received-index', SRM_AP_RECEIVED_INDEX, fieldKey('save-fields:hook.ap-received-index'), 'u16'),
   ...hookBytes('ap-room-hash', SRM_AP_ROOM_HASH, SRM_AP_ROOM_HASH_COUNT, fieldKey('save-fields:hook.ap-room-hash')),
 ];
