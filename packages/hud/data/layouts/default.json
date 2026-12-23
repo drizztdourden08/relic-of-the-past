@@ -2917,205 +2917,83 @@
     ]
   },
   "notices": {
-    "place": {
-      "anchor": "bottom",
-      "stack": "up",
-      "gap": 4,
-      "insetX": 0,
-      "insetY": 18,
-      "max": 4
-    },
-    "timing": {
-      "stay": 5000,
-      "enter": 200,
-      "exit": 300,
-      "slide": 2
-    },
+    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 6, "insetY": 8, "max": 3},
+    "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
-      "place": {
-        "anchor": "top",
-        "stack": "down",
-        "gap": 4,
-        "insetX": 0,
-        "insetY": 30,
-        "max": 2
-      },
-      "timing": {
-        "stay": 3000,
-        "enter": 300,
-        "exit": 400,
-        "slide": 3
-      }
+      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},
+      "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
     },
     "splitAt": 34,
-    "trimAt": 48,
     "node": {
       "kind": "container",
       "id": "notice",
       "layout": "grid",
-      "columns": [
-        "auto"
-      ],
-      "rows": [
-        "auto"
-      ],
+      "columns": ["auto"],
+      "rows": ["auto"],
       "children": [
         {
           "kind": "element",
           "id": "notice-frame",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": "rgba(0, 0, 0, 0.7)",
-            "border": {
-              "width": 1,
-              "color": "#f8f8f8"
-            },
+            "border": {"width": 1, "color": "#f8f8f8"},
             "radius": 2,
-            "shadow": [
-              {
-                "x": 0,
-                "y": 0,
-                "blur": 0,
-                "spread": 1,
-                "color": "#17d41b"
-              }
-            ]
+            "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "#17d41b"}]
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone < 2"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone < 2"}
         },
         {
           "kind": "element",
           "id": "notice-frame-warning",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": "rgba(0, 0, 0, 0.7)",
-            "border": {
-              "width": 1,
-              "color": "#f8f8f8"
-            },
+            "border": {"width": 1, "color": "#f8f8f8"},
             "radius": 2,
-            "shadow": [
-              {
-                "x": 0,
-                "y": 0,
-                "blur": 0,
-                "spread": 1,
-                "color": "#f8c830"
-              }
-            ]
+            "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "#f8c830"}]
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone == 2"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone == 2"}
         },
         {
           "kind": "element",
           "id": "notice-frame-bad",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": "rgba(0, 0, 0, 0.7)",
-            "border": {
-              "width": 1,
-              "color": "#f8f8f8"
-            },
+            "border": {"width": 1, "color": "#f8f8f8"},
             "radius": 2,
-            "shadow": [
-              {
-                "x": 0,
-                "y": 0,
-                "blur": 0,
-                "spread": 1,
-                "color": "#f04038"
-              }
-            ]
+            "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "#f04038"}]
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone == 3"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone == 3"}
         },
         {
           "kind": "container",
           "id": "notice-body",
           "direction": "row",
-          "gap": {
-            "x": 4,
-            "y": 4
-          },
+          "gap": {"x": 3, "y": 3},
           "align": "center",
-          "padding": {
-            "left": 6,
-            "right": 6,
-            "top": 2,
-            "bottom": 2
-          },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
+          "padding": {"left": 4, "right": 4, "top": 1, "bottom": 1},
+          "place": {"column": 1, "row": 1},
           "children": [
             {
               "kind": "element",
               "id": "notice-picture",
-              "element": {
-                "type": "sprite",
-                "file": "{picture}"
-              },
-              "size": {
-                "w": {
-                  "px": 12
-                },
-                "h": {
-                  "px": 12
-                }
-              },
-              "visible": {
-                "from": "data",
-                "expr": "notice_has_picture"
-              }
+              "element": {"type": "sprite", "file": "{picture}"},
+              "size": {"w": {"px": 12}, "h": {"px": 12}},
+              "visible": {"from": "data", "expr": "notice_has_picture"}
             },
             {
               "kind": "container",
               "id": "notice-words",
               "direction": "column",
-              "gap": {
-                "x": 1,
-                "y": 1
-              },
+              "gap": {"x": 1, "y": 1},
               "children": [
                 {
                   "kind": "element",
@@ -3123,19 +3001,14 @@
                   "element": {
                     "type": "text",
                     "value": "{title}",
-                    "stroke": {
-                      "width": 0.667,
-                      "color": "rgba(0, 0, 0, 0.6)"
-                    },
-                    "face": {
-                      "from": "font",
-                      "family": "game",
-                      "size": 16
-                    },
+                    "stroke": {"width": 0.667, "color": "rgba(0, 0, 0, 0.6)"},
+                    "face": {"from": "font", "family": "game", "size": 16},
                     "color": "#f8f8f8",
-                    "letterCase": "upper"
+                    "letterCase": "upper",
+                    "wrap": true
                   },
-                  "scale": 0.6
+                  "scale": 0.48,
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 72 : 88"}}
                 },
                 {
                   "kind": "element",
@@ -3143,22 +3016,14 @@
                   "element": {
                     "type": "text",
                     "value": "{detail}",
-                    "stroke": {
-                      "width": 0.889,
-                      "color": "rgba(0, 0, 0, 0.6)"
-                    },
-                    "face": {
-                      "from": "font",
-                      "family": "game",
-                      "size": 16
-                    },
-                    "color": "#f8f8f8"
+                    "stroke": {"width": 0.889, "color": "rgba(0, 0, 0, 0.6)"},
+                    "face": {"from": "font", "family": "game", "size": 16},
+                    "color": "#f8f8f8",
+                    "wrap": true
                   },
-                  "scale": 0.45,
-                  "visible": {
-                    "from": "data",
-                    "expr": "notice_has_detail"
-                  }
+                  "scale": 0.36,
+                  "visible": {"from": "data", "expr": "notice_has_detail"},
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 72 : 88"}}
                 }
               ]
             }
