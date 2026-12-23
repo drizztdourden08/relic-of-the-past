@@ -12,6 +12,10 @@
   justify-content: flex-end;
 }
 
+.entry-editor__reset {
+  margin-inline-end: auto;
+}
+
 .entry-editor__blocked {
   max-width: 60ch;
   align-self: flex-end;

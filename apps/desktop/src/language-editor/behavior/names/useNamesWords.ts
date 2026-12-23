@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
+import { previewWords } from '../entry-words';
 import { nameValuesWords } from './name-values-words';
 import { namesListWords } from './names-list-words';
 import type { NamesWords } from './names-words.type';
@@ -27,6 +28,7 @@ const useNamesWords = (): NamesWords => {
       next: t('language-editor:names.preview.next'),
       noLines: t('language-editor:names.preview.none'),
       menu: t('language-editor:names.preview.menu'),
+      screen: previewWords(t),
     },
   }), [t]);
 };

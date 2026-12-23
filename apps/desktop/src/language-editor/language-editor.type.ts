@@ -1,6 +1,8 @@
 /* @layer renderer-components @kind types */
-import type { EntryIssue, GlossaryTerm, LanguageSet, SetStructure, TextGroupId, Token, LegacyVariable as Variable } from '@rotp/languages';
+import type { EntryIssue, GlossaryTerm, GlyphMetrics, GlyphSheet, LanguageSet, SetStructure, TextGroupId, Token, LegacyVariable as Variable } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
+import type { EntryText } from './behavior/entry-text';
+import type { SetWork } from './behavior/line-work';
 import type { SetApply } from './behavior/set-edits.type';
 
 type EntryIssueMap = Record<number, EntryIssue[]>;
@@ -25,6 +27,11 @@ type LanguageEditorState = LanguageEditorActions & {
   variables: Variable[];
   terms: GlossaryTerm[];
   names: SetNames;
+  metrics: GlyphMetrics | null;
+  sheet: GlyphSheet | null;
+  text: EntryText;
+  work: SetWork;
+  unsavedLines: number;
 };
 
 export type {

@@ -11,7 +11,11 @@ type DialogueEditorProps = {
   sheet: GlyphSheet | null;
   structureMode: SetStructure;
   readOnly?: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
   onChange: (tokens: Token[]) => void;
+  onUndo: () => void;
+  onRedo: () => void;
   onChangeStructureMode: (mode: SetStructure) => void;
 };
 
