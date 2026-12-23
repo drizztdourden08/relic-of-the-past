@@ -1,4 +1,5 @@
 /* @layer shared-types @kind types */
+import type { BasedOn } from '@rotp/game-data';
 import type { HudMenu, HudQuickMenu } from '../hud-menu';
 import type { HudContainer } from '../hud-node';
 import type { HudNotices } from '../hud-notices';
@@ -13,6 +14,7 @@ interface HudLayout {
   name: string;
   builtIn: boolean;
   basedOn?: string;
+  credit?: BasedOn;
   glyphPack?: string;
   inGameplay?: HudClusterReveal;
   screen: HudScreenRoot;

@@ -9,9 +9,13 @@ const SCREEN_LOCKED = [
 
 const STREAMER_LOCKED = SCREEN_LOCKED.filter((key) => key !== 'size');
 
+const CREDIT_KEYS = ['itemId', 'name', 'author', 'license', 'semver'] as const;
+
+const MAX_CREDIT_CHARS = 200;
+
 const LAYOUT_KEYS = [
   'id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen', 'notices', 'streamer', 'menu', 'quick',
-  'palette', 'parts',
+  'palette', 'parts', 'credit',
 ] as const;
 
-export { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED, STREAMER_LOCKED };
+export { CREDIT_KEYS, LAYOUT_KEYS, MAX_CREDIT_CHARS, REVEALS, SCREEN_LOCKED, STREAMER_LOCKED };

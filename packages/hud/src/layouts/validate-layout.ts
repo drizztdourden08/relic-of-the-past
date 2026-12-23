@@ -2,6 +2,7 @@
 import { budgetProblemsOf } from './budget-problems-of';
 import { layoutRootsAt } from './layout-roots-at';
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
+import { validateCredit } from './validate-credit';
 import { collectReflowWarnings } from './validate-motion-warnings';
 import { paletteAt } from './validate-palette';
 import { readParts } from './validate-parts';
@@ -54,6 +55,7 @@ const validateLayout = (value: unknown): ValidationResult => {
   if (tooBig) return refused([tooBig]);
   const errors: Issues = [];
   const { id, name, reveal } = checkHeader(value, errors);
+  const credit = value.credit === undefined ? null : validateCredit(value.credit, errors);
   const reading = readParts(value, errors);
   if (!reading) return refused(errors);
   const { plain, warnings, toSource } = reading;
@@ -68,7 +70,8 @@ const validateLayout = (value: unknown): ValidationResult => {
 
   return {
     doc: {
-      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen, ...others,
+      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), ...(credit ? { credit } : {}), screen,
+      ...others,
       ...(value.parts === undefined ? {} : writtenRoots(value as unknown as HudLayout)),
       ...(palette ? { palette } : {}),
     },
