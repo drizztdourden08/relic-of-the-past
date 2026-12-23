@@ -16,6 +16,7 @@ const coreFromVerbs = (verbs: VerbBindings): CoreBindings => ({
   cancel: pick(verbs, 'cancel'),
   prevScreen: pick(verbs, 'prevScreen'),
   nextScreen: pick(verbs, 'nextScreen'),
+  ...(verbs.quickMenu ? { quickMenu: verbs.quickMenu } : {}),
 });
 
 export { coreFromVerbs };

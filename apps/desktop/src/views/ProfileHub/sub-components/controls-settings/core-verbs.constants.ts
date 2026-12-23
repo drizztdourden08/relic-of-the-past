@@ -20,6 +20,7 @@ const coreVerbDefs = (t: I18n['t']): readonly VerbDef[] => [
   { id: 'cancel', label: t('profiles:controls.verbs.cancel'), position: 'SOUTH', keyboard: keyboardFor('B') },
   { id: 'prevScreen', label: t('profiles:controls.verbs.prev-screen'), position: 'LEFT_SHOULDER', keyboard: keyboardFor('L') },
   { id: 'nextScreen', label: t('profiles:controls.verbs.next-screen'), position: 'RIGHT_SHOULDER', keyboard: keyboardFor('R') },
+  { id: 'quickMenu', label: t('profiles:controls.verbs.quick-menu'), position: 'RIGHT_STICK', keyboard: NONE, claimsSlot: true },
 ];
 
 const coreVerbGroups = (t: I18n['t']): readonly VerbGroupDef[] => [
@@ -29,7 +30,7 @@ const coreVerbGroups = (t: I18n['t']): readonly VerbGroupDef[] => [
     hint: t('profiles:controls.groups.movement.hint'),
     verbs: ['up', 'down', 'left', 'right'],
   },
-  { id: 'screens', title: t('profiles:controls.groups.screens.title'), verbs: ['pause', 'map'] },
+  { id: 'screens', title: t('profiles:controls.groups.screens.title'), verbs: ['pause', 'map', 'quickMenu'] },
   {
     id: 'menu',
     title: t('profiles:controls.groups.menu.title'),
