@@ -12,6 +12,6 @@ interface HudMenuState {
   sorts: Partial<Record<HudListName, string>>;
 }
 
-interface HudQuickState { open: boolean; entry: string | null }
+interface HudQuickState { open: boolean; entry: string | null; list?: HudListName | null }
 
 export type { HudMenuState, HudMenuTarget, HudQuickState };

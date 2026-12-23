@@ -9,7 +9,7 @@ type HudMenuEvent =
 
 type HudQuickEvent =
   | { kind: 'press'; on: HudMenuPress }
-  | { kind: 'point'; entry: string }
+  | { kind: 'point'; entry: string; list?: HudListName }
   | { kind: 'release' }
   | { kind: 'closed' };
 

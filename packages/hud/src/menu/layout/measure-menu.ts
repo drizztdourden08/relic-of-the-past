@@ -15,7 +15,12 @@ const measureMenu = (moment: MenuMoment, { words, filledSlots }: HudMenuLayoutIn
     sizes: new Map(),
     menu: {
       scope,
-      cursor: { address: located?.address ?? null, list: located?.list ?? null, entry: located?.entry?.id ?? null },
+      cursor: {
+        address: located?.address ?? null,
+        list: located?.list ?? null,
+        entry: located?.entry?.id ?? null,
+        root: located?.node,
+      },
       entriesOf: (list, level) => momentEntries(list, moment, level),
       pageAt: (level) => pageRootAt(moment, level),
       slotName: (slot) => slotName(data, slot),

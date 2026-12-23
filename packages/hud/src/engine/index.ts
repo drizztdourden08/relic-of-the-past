@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind barrel */
 export { expand } from './expand';
+export { entryAt } from './menu-pass';
 export { TILE, aspectOf, intrinsicSize } from './intrinsic-size';
 export {
   columnsForSpriteChar,

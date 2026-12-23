@@ -6,7 +6,7 @@ import type { Rect, Size } from '../layouts/geometry.type';
 
 type Scope = Readonly<Record<string, number>>;
 
-interface MenuCursor { address: string | null; list: HudListName | null; entry: string | null }
+interface MenuCursor { address: string | null; list: HudListName | null; entry: string | null; root?: HudNode }
 
 interface MenuPageRoot { root: HudContainer; level: number }
 

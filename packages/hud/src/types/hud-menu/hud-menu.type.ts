@@ -30,7 +30,7 @@ interface HudMenu {
 }
 
 interface HudQuickMenu {
-  list: HudList;
+  list: HudList | HudList[];
   root: HudContainer;
   onRelease: 'use' | 'pick' | 'nothing';
   game: 'stop' | 'slow' | 'run';

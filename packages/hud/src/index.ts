@@ -1,7 +1,7 @@
 /* @layer package @kind barrel */
 export { HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES, HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr, compileExprCacheSize, hudDataScope, hudMenuNamesFor, hudOwnedScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, resolveValue, suggestVariableName } from './data';
 export type { HudCountdownSource, HudMenuNames, HudOwnedSource, HudVariableDef, HudVitalsSource } from './data';
-export { TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, expand, fillWords, gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveStates, resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar, textIntrinsicSize, withPalette, textLineHeight, wrapText } from './engine';
+export { TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePosition, easingFn, entryAt, expand, fillWords, gateTruthy, gridCellRects, intrinsicSize, layoutHud, layoutHudBands, measureBox, placedById, resolveStates, resolveTextContent, rowCountOf, sampleAnimation, sampleKeyframes, snapGameFontSize, stemForSpriteChar, textIntrinsicSize, withPalette, textLineHeight, wrapText } from './engine';
 export type { MeasureContext, PlacedNode } from './engine';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';

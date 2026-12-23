@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind barrel */
 export { dressNode } from './dress-node';
+export { entryAt } from './entry-at';
 export { enterEntry } from './enter-entry';
 export { enterNode } from './enter-node';
 export { enterOutlet } from './enter-outlet';
