@@ -9,6 +9,10 @@
 
 struct Ppu;
 
+// True when the flute's map takes the map's fixed frame, under kFeatures0_WidescreenVisualFixes. Its
+// markers then need no shift. Off, the flute's map keeps the outdoor frame and the shifted markers.
+bool GameHook_FluteMapHoldsMapFrame(void);
+
 // True on the frames the overworld map picture is what the screen shows, for either way of opening it:
 // the player's own map from the state that brightens it, and the flute's map while the picture's
 // background mode stands. ConfigurePpuSideSpace gives those frames the map's fixed side budget. Every
@@ -17,7 +21,7 @@ bool GameHook_WorldMapPictureIsUp(void);
 
 // How many pixels past the original frame's left or right edge a marker of the zoomed-in map may sit
 // before it is dropped: the 72 the game has always allowed, or the wide view's side budget when that is
-// larger. WorldMap_CalculateOamCoordinates asks only under kFeatures0_ExtendScreen64.
+// larger and kFeatures0_WidescreenVisualFixes is on. WorldMap_CalculateOamCoordinates asks only under kFeatures0_ExtendScreen64.
 int GameHook_WorldMapMarkerSideReach(void);
 
 // Called by ZeldaDrawPpuFrame on every frame, before the lines are drawn. While the map's tilemap is
