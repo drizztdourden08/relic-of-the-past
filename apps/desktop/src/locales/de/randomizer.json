@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Server prüfen",
   "connection.reachable": "Server erreichbar.",
-  "connection.checking": "Wird geprüft"
+  "connection.checking": "Wird geprüft",
+  "range.from-to": "{low} bis {high}",
+  "pond.name.capacity": "Hylia-Fee",
+  "pond.name.wishing": "Wasserfall-Fee",
+  "pond.name.cursed": "Pyramidenfee",
+  "pond-preview.native": "der originale Kaufablauf",
+  "pond-preview.free": "{count, plural, one {# Poolgegenstand} other {# Poolgegenstände}}, umsonst ausgehändigt",
+  "pond-preview.rupees": "{count, plural, one {# Poolgegenstand} other {# Poolgegenstände}} · {rupees, plural, one {# Rubin} other {# Rubine}} zum Leeren",
+  "pond-preview.demands": "{count, plural, one {# Poolgegenstand} other {# Poolgegenstände}} · {others, plural, one {# weitere Forderung} other {# weitere Forderungen}} zum Leeren",
+  "pond-preview.rupees-demands": "{count, plural, one {# Poolgegenstand} other {# Poolgegenstände}} · {rupees, plural, one {# Rubin} other {# Rubine}} und {others, plural, one {# weitere Forderung} other {# weitere Forderungen}} zum Leeren",
+  "pond-preview.prize": "Preis {number}",
+  "pond-preview.no-prize": "kein Preis",
+  "pond-preview.wallet": "die Geldbörse muss {amount} fassen, geworfen als {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {Gold} silver {Silber} violet {Violett} red {Rot} blue {Blau} other {Grün}}"
 }

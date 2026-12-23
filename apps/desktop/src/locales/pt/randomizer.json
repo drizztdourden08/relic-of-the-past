@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Verificar servidor",
   "connection.reachable": "Servidor acessível.",
-  "connection.checking": "Verificando"
+  "connection.checking": "Verificando",
+  "range.from-to": "{low} a {high}",
+  "pond.name.capacity": "Fada de Hylia",
+  "pond.name.wishing": "Fada da Cachoeira",
+  "pond.name.cursed": "Fada da Pirâmide",
+  "pond-preview.native": "o ciclo de compra original",
+  "pond-preview.free": "{count, plural, one {# item do conjunto} other {# itens do conjunto}}, entregues de graça",
+  "pond-preview.rupees": "{count, plural, one {# item do conjunto} other {# itens do conjunto}} · {rupees, plural, one {# rupia} other {# rupias}} para esvaziar",
+  "pond-preview.demands": "{count, plural, one {# item do conjunto} other {# itens do conjunto}} · {others, plural, one {# outro pedido} other {# outros pedidos}} para esvaziar",
+  "pond-preview.rupees-demands": "{count, plural, one {# item do conjunto} other {# itens do conjunto}} · {rupees, plural, one {# rupia} other {# rupias}} e {others, plural, one {# outro pedido} other {# outros pedidos}} para esvaziar",
+  "pond-preview.prize": "prêmio {number}",
+  "pond-preview.no-prize": "sem prêmio",
+  "pond-preview.wallet": "a carteira precisa comportar {amount}, arremessadas como {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {ouro} silver {prata} violet {violeta} red {vermelho} blue {azul} other {verde}}"
 }

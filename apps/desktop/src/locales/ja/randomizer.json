@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "サーバーを確認",
   "connection.reachable": "サーバーに接続できます。",
-  "connection.checking": "確認中"
+  "connection.checking": "確認中",
+  "range.from-to": "{low}～{high}",
+  "pond.name.capacity": "ハイリアの妖精",
+  "pond.name.wishing": "滝の妖精",
+  "pond.name.cursed": "ピラミッドの妖精",
+  "pond-preview.native": "元の購入ループ",
+  "pond-preview.free": "{count, plural, other {プールアイテム#個}}を無料で渡す",
+  "pond-preview.rupees": "{count, plural, other {プールアイテム#個}} · 空にするまで{rupees, plural, other {#ルピー}}",
+  "pond-preview.demands": "{count, plural, other {プールアイテム#個}} · 空にするまで{others, plural, other {ほかの要求#件}}",
+  "pond-preview.rupees-demands": "{count, plural, other {プールアイテム#個}} · 空にするまで{rupees, plural, other {#ルピー}}と{others, plural, other {ほかの要求#件}}",
+  "pond-preview.prize": "景品{number}",
+  "pond-preview.no-prize": "景品なし",
+  "pond-preview.wallet": "財布に{amount}必要、投げる内訳は{gems}",
+  "pond-preview.gem": "{colour, select, gold {金} silver {銀} violet {紫} red {赤} blue {青} other {緑}}{count}個"
 }

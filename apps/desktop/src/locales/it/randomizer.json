@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Controlla il server",
   "connection.reachable": "Server raggiungibile.",
-  "connection.checking": "Controllo in corso"
+  "connection.checking": "Controllo in corso",
+  "range.from-to": "da {low} a {high}",
+  "pond.name.capacity": "Fata di Hylia",
+  "pond.name.wishing": "Fata della Cascata",
+  "pond.name.cursed": "Fata della Piramide",
+  "pond-preview.native": "il ciclo di acquisto originale",
+  "pond-preview.free": "{count, plural, one {# oggetto del pool} other {# oggetti del pool}}, consegnati gratis",
+  "pond-preview.rupees": "{count, plural, one {# oggetto del pool} other {# oggetti del pool}} · {rupees, plural, one {# rupia} other {# rupie}} per svuotarlo",
+  "pond-preview.demands": "{count, plural, one {# oggetto del pool} other {# oggetti del pool}} · {others, plural, one {# altra richiesta} other {# altre richieste}} per svuotarlo",
+  "pond-preview.rupees-demands": "{count, plural, one {# oggetto del pool} other {# oggetti del pool}} · {rupees, plural, one {# rupia} other {# rupie}} e {others, plural, one {# altra richiesta} other {# altre richieste}} per svuotarlo",
+  "pond-preview.prize": "premio {number}",
+  "pond-preview.no-prize": "nessun premio",
+  "pond-preview.wallet": "il portafoglio deve contenere {amount}, lanciate come {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {argento} violet {viola} red {rosso} blue {blu} other {verde}}"
 }

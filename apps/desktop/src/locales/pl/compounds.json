@@ -275,5 +275,14 @@
   "save-slot.slot": "Slot {slotNumber}",
   "wishing-pond-row.may-ask-for": "czego może zażądać",
   "capacity.ladder": "drabina",
-  "credits.legal-notice": "To nieoficjalny projekt open source tworzony przez fanów. Nie jest powiązany z firmą Nintendo ani przez nią wspierany, sponsorowany czy zatwierdzony. Nintendo, The Legend of Zelda oraz powiązane nazwy, postacie, muzyka, grafiki i zasoby są znakami towarowymi i/lub prawami autorskimi firmy Nintendo. To repozytorium nie zawiera żadnych zasobów gry należących do Nintendo."
+  "credits.legal-notice": "To nieoficjalny projekt open source tworzony przez fanów. Nie jest powiązany z firmą Nintendo ani przez nią wspierany, sponsorowany czy zatwierdzony. Nintendo, The Legend of Zelda oraz powiązane nazwy, postacie, muzyka, grafiki i zasoby są znakami towarowymi i/lub prawami autorskimi firmy Nintendo. To repozytorium nie zawiera żadnych zasobów gry należących do Nintendo.",
+  "tracker.event": "Zdarzenie",
+  "wishing-pond-row.items-count": "{count, plural, =0 {brak, to nie check} one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}",
+  "wishing-pond-row.throws-count": "{count, plural, one {# rzut} few {# rzuty} many {# rzutów} other {# rzutu}}",
+  "progressive-tiers-block.count": "{ticked, plural, =0 {brak w puli} other {{ticked} z {total} w puli}}",
+  "option-tag.not-in-version": "nie w tej wersji",
+  "option-tag.not-used": "tu nieużywane",
+  "option-tag.fixed": "stałe",
+  "shop-prices-block.blocked-content": "{label} nie jest na sprzedaż: w kociołku jest potasowany przedmiot.",
+  "studio-pane.actions": "{label}: akcje"
 }

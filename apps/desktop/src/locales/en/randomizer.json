@@ -123,5 +123,18 @@
   "impact.locItems": "{loc} loc · {items} items",
   "impact.note.unused": "not used",
   "impact.note.unshuffled": "not shuffled",
-  "archipelago.not-allowed": "Archipelago requires Experimental Features in Contributing settings"
+  "archipelago.not-allowed": "Archipelago requires Experimental Features in Contributing settings",
+  "range.from-to": "{low} to {high}",
+  "pond.name.capacity": "Hylia Fairy",
+  "pond.name.wishing": "Waterfall Fairy",
+  "pond.name.cursed": "Pyramid Fairy",
+  "pond-preview.native": "the native purchase loop",
+  "pond-preview.free": "{count, plural, one {# pool item} other {# pool items}}, handed over for nothing",
+  "pond-preview.rupees": "{count, plural, one {# pool item} other {# pool items}} · {rupees, plural, one {# rupee} other {# rupees}} to empty",
+  "pond-preview.demands": "{count, plural, one {# pool item} other {# pool items}} · {others, plural, one {# other demand} other {# other demands}} to empty",
+  "pond-preview.rupees-demands": "{count, plural, one {# pool item} other {# pool items}} · {rupees, plural, one {# rupee} other {# rupees}} and {others, plural, one {# other demand} other {# other demands}} to empty",
+  "pond-preview.prize": "prize {number}",
+  "pond-preview.no-prize": "no prize",
+  "pond-preview.wallet": "wallet must hold {amount}, thrown as {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {gold} silver {silver} violet {violet} red {red} blue {blue} other {green}}"
 }

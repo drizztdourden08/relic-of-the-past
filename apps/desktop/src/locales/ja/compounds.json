@@ -275,5 +275,14 @@
   "save-slot.slot": "スロット {slotNumber}",
   "wishing-pond-row.may-ask-for": "彼女が求められるもの",
   "capacity.ladder": "段階",
-  "credits.legal-notice": "これは非公式のファン制作によるオープンソースプロジェクトです。任天堂とは提携しておらず、任天堂による承認、後援、認可も受けていません。任天堂、ゼルダの伝説、および関連する名称、キャラクター、音楽、アートワーク、アセットは任天堂の商標および/または著作物です。このリポジトリには任天堂が権利を持つゲームアセットは含まれていません。"
+  "credits.legal-notice": "これは非公式のファン制作によるオープンソースプロジェクトです。任天堂とは提携しておらず、任天堂による承認、後援、認可も受けていません。任天堂、ゼルダの伝説、および関連する名称、キャラクター、音楽、アートワーク、アセットは任天堂の商標および/または著作物です。このリポジトリには任天堂が権利を持つゲームアセットは含まれていません。",
+  "tracker.event": "イベント",
+  "wishing-pond-row.items-count": "{count, plural, =0 {なし、チェックではない} other {アイテム#個}}",
+  "wishing-pond-row.throws-count": "{count, plural, other {投げ入れ#回}}",
+  "progressive-tiers-block.count": "{ticked, plural, =0 {プールになし} other {プールに{total}個中{ticked}個}}",
+  "option-tag.not-in-version": "このバージョンにはなし",
+  "option-tag.not-used": "ここでは未使用",
+  "option-tag.fixed": "固定",
+  "shop-prices-block.blocked-content": "{label}は販売されません。釜にシャッフル済みアイテムが入っています。",
+  "studio-pane.actions": "{label}の操作"
 }

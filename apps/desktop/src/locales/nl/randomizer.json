@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Server controleren",
   "connection.reachable": "Server bereikbaar.",
-  "connection.checking": "Controleren"
+  "connection.checking": "Controleren",
+  "range.from-to": "{low} tot {high}",
+  "pond.name.capacity": "Hylia-fee",
+  "pond.name.wishing": "Watervalfee",
+  "pond.name.cursed": "Piramidefee",
+  "pond-preview.native": "de oorspronkelijke koopcyclus",
+  "pond-preview.free": "{count, plural, one {# poolitem} other {# poolitems}}, gratis weggegeven",
+  "pond-preview.rupees": "{count, plural, one {# poolitem} other {# poolitems}} · {rupees, plural, one {# rupee} other {# rupees}} om leeg te maken",
+  "pond-preview.demands": "{count, plural, one {# poolitem} other {# poolitems}} · {others, plural, one {# andere eis} other {# andere eisen}} om leeg te maken",
+  "pond-preview.rupees-demands": "{count, plural, one {# poolitem} other {# poolitems}} · {rupees, plural, one {# rupee} other {# rupees}} en {others, plural, one {# andere eis} other {# andere eisen}} om leeg te maken",
+  "pond-preview.prize": "prijs {number}",
+  "pond-preview.no-prize": "geen prijs",
+  "pond-preview.wallet": "de portemonnee moet {amount} kunnen bevatten, gegooid als {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {goud} silver {zilver} violet {violet} red {rood} blue {blauw} other {groen}}"
 }

@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Comprobar servidor",
   "connection.reachable": "Servidor accesible.",
-  "connection.checking": "Comprobando"
+  "connection.checking": "Comprobando",
+  "range.from-to": "de {low} a {high}",
+  "pond.name.capacity": "Hada de Hylia",
+  "pond.name.wishing": "Hada de la Cascada",
+  "pond.name.cursed": "Hada de la Pirámide",
+  "pond-preview.native": "el ciclo de compra original",
+  "pond-preview.free": "{count, plural, one {# objeto del pool} other {# objetos del pool}}, entregados gratis",
+  "pond-preview.rupees": "{count, plural, one {# objeto del pool} other {# objetos del pool}} · {rupees, plural, one {# rupia} other {# rupias}} para vaciarla",
+  "pond-preview.demands": "{count, plural, one {# objeto del pool} other {# objetos del pool}} · {others, plural, one {# petición más} other {# peticiones más}} para vaciarla",
+  "pond-preview.rupees-demands": "{count, plural, one {# objeto del pool} other {# objetos del pool}} · {rupees, plural, one {# rupia} other {# rupias}} y {others, plural, one {# petición más} other {# peticiones más}} para vaciarla",
+  "pond-preview.prize": "premio {number}",
+  "pond-preview.no-prize": "sin premio",
+  "pond-preview.wallet": "la cartera debe admitir {amount}, lanzadas como {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {plata} violet {violeta} red {rojo} blue {azul} other {verde}}"
 }

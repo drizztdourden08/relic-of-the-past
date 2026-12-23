@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Kontrollera servern",
   "connection.reachable": "Servern kan nås.",
-  "connection.checking": "Kontrollerar"
+  "connection.checking": "Kontrollerar",
+  "range.from-to": "{low} till {high}",
+  "pond.name.capacity": "Hylia-fé",
+  "pond.name.wishing": "Vattenfallsfé",
+  "pond.name.cursed": "Pyramidfé",
+  "pond-preview.native": "den ursprungliga köploopen",
+  "pond-preview.free": "{count, plural, one {# poolföremål} other {# poolföremål}}, delas ut gratis",
+  "pond-preview.rupees": "{count, plural, one {# poolföremål} other {# poolföremål}} · {rupees, plural, one {# rupie} other {# rupier}} för att tömma",
+  "pond-preview.demands": "{count, plural, one {# poolföremål} other {# poolföremål}} · {others, plural, one {# annat krav} other {# andra krav}} för att tömma",
+  "pond-preview.rupees-demands": "{count, plural, one {# poolföremål} other {# poolföremål}} · {rupees, plural, one {# rupie} other {# rupier}} och {others, plural, one {# annat krav} other {# andra krav}} för att tömma",
+  "pond-preview.prize": "pris {number}",
+  "pond-preview.no-prize": "inget pris",
+  "pond-preview.wallet": "plånboken måste rymma {amount}, kastade som {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {guld} silver {silver} violet {violett} red {röd} blue {blå} other {grön}}"
 }

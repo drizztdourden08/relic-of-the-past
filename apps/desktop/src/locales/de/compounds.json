@@ -275,5 +275,14 @@
   "save-slot.slot": "Slot {slotNumber}",
   "wishing-pond-row.may-ask-for": "was sie verlangen darf",
   "capacity.ladder": "Stufenfolge",
-  "credits.legal-notice": "Dies ist ein inoffizielles, von Fans erstelltes Open-Source-Projekt. Es steht in keiner Verbindung zu Nintendo und wird von Nintendo weder unterstützt, gesponsert noch genehmigt. Nintendo, The Legend of Zelda sowie zugehörige Namen, Figuren, Musik, Grafiken und Ressourcen sind Marken und/oder urheberrechtlich geschützte Werke von Nintendo. In diesem Repository sind keine Spielressourcen von Nintendo enthalten."
+  "credits.legal-notice": "Dies ist ein inoffizielles, von Fans erstelltes Open-Source-Projekt. Es steht in keiner Verbindung zu Nintendo und wird von Nintendo weder unterstützt, gesponsert noch genehmigt. Nintendo, The Legend of Zelda sowie zugehörige Namen, Figuren, Musik, Grafiken und Ressourcen sind Marken und/oder urheberrechtlich geschützte Werke von Nintendo. In diesem Repository sind keine Spielressourcen von Nintendo enthalten.",
+  "tracker.event": "Ereignis",
+  "wishing-pond-row.items-count": "{count, plural, =0 {keine, kein Check} one {# Gegenstand} other {# Gegenstände}}",
+  "wishing-pond-row.throws-count": "{count, plural, one {# Wurf} other {# Würfe}}",
+  "progressive-tiers-block.count": "{ticked, plural, =0 {keine im Pool} other {{ticked} von {total} im Pool}}",
+  "option-tag.not-in-version": "nicht in dieser Version",
+  "option-tag.not-used": "hier nicht verwendet",
+  "option-tag.fixed": "fest",
+  "shop-prices-block.blocked-content": "{label} steht nicht zum Verkauf: Im Kessel liegt ein gemischter Gegenstand.",
+  "studio-pane.actions": "{label}: Aktionen"
 }

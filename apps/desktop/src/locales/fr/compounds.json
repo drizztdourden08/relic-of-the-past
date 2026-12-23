@@ -275,5 +275,14 @@
   "save-slot.slot": "Emplacement {slotNumber}",
   "wishing-pond-row.may-ask-for": "ce qu'elle peut demander",
   "capacity.ladder": "échelle",
-  "credits.legal-notice": "Ceci est un projet de fans, non officiel et open source. Il n'est ni affilié à Nintendo, ni approuvé, parrainé ou validé par Nintendo. Nintendo, The Legend of Zelda ainsi que les noms, personnages, musiques, illustrations et ressources associés sont des marques et/ou des droits d'auteur de Nintendo. Aucune ressource de jeu appartenant à Nintendo n'est incluse dans ce dépôt."
+  "credits.legal-notice": "Ceci est un projet de fans, non officiel et open source. Il n'est ni affilié à Nintendo, ni approuvé, parrainé ou validé par Nintendo. Nintendo, The Legend of Zelda ainsi que les noms, personnages, musiques, illustrations et ressources associés sont des marques et/ou des droits d'auteur de Nintendo. Aucune ressource de jeu appartenant à Nintendo n'est incluse dans ce dépôt.",
+  "tracker.event": "Événement",
+  "wishing-pond-row.items-count": "{count, plural, =0 {aucun, pas un check} one {# objet} other {# objets}}",
+  "wishing-pond-row.throws-count": "{count, plural, one {# jet} other {# jets}}",
+  "progressive-tiers-block.count": "{ticked, plural, =0 {aucun dans la réserve} other {{ticked} sur {total} dans la réserve}}",
+  "option-tag.not-in-version": "pas dans cette version",
+  "option-tag.not-used": "inutilisé ici",
+  "option-tag.fixed": "fixe",
+  "shop-prices-block.blocked-content": "{label} n'est pas en vente : son chaudron contient un objet mélangé.",
+  "studio-pane.actions": "{label} : actions"
 }

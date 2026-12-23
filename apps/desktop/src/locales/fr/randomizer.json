@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Vérifier le serveur",
   "connection.reachable": "Serveur joignable.",
-  "connection.checking": "Vérification"
+  "connection.checking": "Vérification",
+  "range.from-to": "{low} à {high}",
+  "pond.name.capacity": "Fée d'Hylia",
+  "pond.name.wishing": "Fée de la Cascade",
+  "pond.name.cursed": "Fée de la Pyramide",
+  "pond-preview.native": "la boucle d'achat d'origine",
+  "pond-preview.free": "{count, plural, one {# objet de la réserve} other {# objets de la réserve}}, donnés pour rien",
+  "pond-preview.rupees": "{count, plural, one {# objet de la réserve} other {# objets de la réserve}} · {rupees, plural, one {# rubis} other {# rubis}} pour la vider",
+  "pond-preview.demands": "{count, plural, one {# objet de la réserve} other {# objets de la réserve}} · {others, plural, one {# autre demande} other {# autres demandes}} pour la vider",
+  "pond-preview.rupees-demands": "{count, plural, one {# objet de la réserve} other {# objets de la réserve}} · {rupees, plural, one {# rubis} other {# rubis}} et {others, plural, one {# autre demande} other {# autres demandes}} pour la vider",
+  "pond-preview.prize": "lot {number}",
+  "pond-preview.no-prize": "aucun lot",
+  "pond-preview.wallet": "la bourse doit contenir {amount}, lancés ainsi : {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {or} silver {argent} violet {violet} red {rouge} blue {bleu} other {vert}}"
 }

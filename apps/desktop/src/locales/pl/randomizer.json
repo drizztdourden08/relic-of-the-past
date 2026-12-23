@@ -440,5 +440,18 @@
   "connection.deathLink": "DeathLink",
   "connection.check": "Sprawdź serwer",
   "connection.reachable": "Serwer osiągalny.",
-  "connection.checking": "Sprawdzanie"
+  "connection.checking": "Sprawdzanie",
+  "range.from-to": "od {low} do {high}",
+  "pond.name.capacity": "Wróżka z Hylia",
+  "pond.name.wishing": "Wodospadowa wróżka",
+  "pond.name.cursed": "Wróżka z Piramidy",
+  "pond-preview.native": "oryginalny cykl zakupów",
+  "pond-preview.free": "{count, plural, one {# przedmiot z puli} few {# przedmioty z puli} many {# przedmiotów z puli} other {# przedmiotu z puli}}, oddawane za darmo",
+  "pond-preview.rupees": "{count, plural, one {# przedmiot z puli} few {# przedmioty z puli} many {# przedmiotów z puli} other {# przedmiotu z puli}} · {rupees, plural, one {# rupia} few {# rupie} many {# rupii} other {# rupii}}, aby opróżnić",
+  "pond-preview.demands": "{count, plural, one {# przedmiot z puli} few {# przedmioty z puli} many {# przedmiotów z puli} other {# przedmiotu z puli}} · {others, plural, one {# inne żądanie} few {# inne żądania} many {# innych żądań} other {# innego żądania}}, aby opróżnić",
+  "pond-preview.rupees-demands": "{count, plural, one {# przedmiot z puli} few {# przedmioty z puli} many {# przedmiotów z puli} other {# przedmiotu z puli}} · {rupees, plural, one {# rupia} few {# rupie} many {# rupii} other {# rupii}} i {others, plural, one {# inne żądanie} few {# inne żądania} many {# innych żądań} other {# innego żądania}}, aby opróżnić",
+  "pond-preview.prize": "nagroda {number}",
+  "pond-preview.no-prize": "bez nagrody",
+  "pond-preview.wallet": "portfel musi pomieścić {amount}, rzucane jako {gems}",
+  "pond-preview.gem": "{count} {colour, select, gold {× złota} silver {× srebrna} violet {× fioletowa} red {× czerwona} blue {× niebieska} other {× zielona}}"
 }

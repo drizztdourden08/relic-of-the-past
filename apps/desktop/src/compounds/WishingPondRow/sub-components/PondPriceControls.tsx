@@ -7,10 +7,9 @@ import { choiceLabelOf, stepsLabelOf } from '@app/hooks/randomizer/option-labels
 import { PondOptionLine } from './PondOptionLine';
 import type { PondControlsProps, PondRowState } from '../WishingPondRow.type';
 
-const throwsLabel = (count: number): string => `${count} throw${count === 1 ? '' : 's'}`;
-
 const PondPriceControls = (props: PondControlsProps) => {
   const t = useT();
+  const throwsLabel = (count: number): string => t('compounds:wishing-pond-row.throws-count', { count });
   const { model, readOnly, readout = false, onChange } = props;
   const { state, curveOptions, maxThrows } = model;
   const [low, high] = state.range;
