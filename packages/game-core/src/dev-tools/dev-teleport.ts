@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { coreNumberCall } from './core-number-call';
 import { FACINGS, KEEP, WAIT_FRAMES_DEFAULT } from './dev-tools.constants';
-import type { DevCore, Facing, FrontSpot, Point, TeleportReport } from './dev-tools.type';
+import type { DevCore, Facing, FrontSpot, Placement, Point, RoomDoor, TeleportReport } from './dev-tools.type';
 import { readFrontSpot } from './read-front-spot';
 import { readTeleportReport } from './read-teleport-report';
 
@@ -10,11 +10,6 @@ const facingArg = (facing: Facing | undefined): number => (facing ? FACINGS.inde
 const reported = (core: DevCore, exportName: string, ...args: number[]): TeleportReport =>
   readTeleportReport(core, coreNumberCall(core, exportName, ...args));
 
-/**
- * The developer teleport exports of the core, one method each. Every method takes the
- * core module, so a node script with a headless core calls them the same way the app does.
- * Positions are pixels from the top-left corner of the area; `null` keeps the arrival spot.
- */
 const devTeleport = {
   playState: (core: DevCore): TeleportReport => reported(core, 'WasmDevPlayState'),
 
@@ -27,12 +22,10 @@ const devTeleport = {
   placeLink: (core: DevCore, at: Point | null, facing?: Facing, flags = 0): TeleportReport =>
     reported(core, 'WasmDevPlaceLink', at?.x ?? KEEP, at?.y ?? KEEP, facingArg(facing), flags),
 
-  toOverworld: (core: DevCore, screen: number, at: Point | null, facing?: Facing, flags = 0): TeleportReport =>
+  toOverworld: (core: DevCore, screen: number, { at, facing, flags = 0 }: Placement): TeleportReport =>
     reported(core, 'WasmDevTeleportOverworld', screen, at?.x ?? KEEP, at?.y ?? KEEP, facingArg(facing), flags),
 
-  toRoom: (
-    core: DevCore, room: number, entrance: number, at: Point | null, facing?: Facing, flags = 0,
-  ): TeleportReport =>
+  toRoom: (core: DevCore, { room, entrance }: RoomDoor, { at, facing, flags = 0 }: Placement): TeleportReport =>
     reported(core, 'WasmDevTeleportRoom', room, entrance, at?.x ?? KEEP, at?.y ?? KEEP, facingArg(facing), flags),
 
   entranceRoom: (core: DevCore, entrance: number): number => coreNumberCall(core, 'WasmDevEntranceRoom', entrance),

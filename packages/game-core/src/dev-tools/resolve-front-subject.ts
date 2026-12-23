@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { all } from '@rotp/game-data';
-import type { ActorRecord, CheckRecord } from '@rotp/game-data';
+import type { ActorRecord, CheckRecord, ScreenRecord } from '@rotp/game-data';
 import { TILE_PX } from './dev-tools.constants';
-import type { FrontRequest, FrontSubject } from './dev-tools.type';
+import type { FrontRequest, FrontSubject, Named, Point } from './dev-tools.type';
 import { nearNames } from './near-names';
-
-type Named = { id: string; name?: string };
 
 const labelOf = ({ id, name }: Named): string => (name ? `${id}: ${name}` : id);
 
@@ -20,15 +18,24 @@ const pick = <T extends Named>(records: readonly T[], wanted: string): T | reado
 
 const isList = <T>(picked: T | readonly string[]): picked is readonly string[] => Array.isArray(picked);
 
+const holderOf = (holders: readonly ScreenRecord[], wantedScreen: string | undefined): ScreenRecord | undefined => {
+  if (wantedScreen === undefined) return holders.length === 1 ? holders[0] : undefined;
+  const lowered = wantedScreen.trim().toLowerCase();
+  return holders.find((screen) => screen.id.toLowerCase() === lowered || screen.name.toLowerCase() === lowered);
+};
+
+const spawnOf = (holder: ScreenRecord | undefined, actorId: string): Point | null => {
+  const tile = holder?.spawns?.find((spawn) => spawn.actorId === actorId)?.tile;
+  return tile ? { x: tile.x * TILE_PX, y: tile.y * TILE_PX } : null;
+};
+
 const actorSubject = (actor: ActorRecord, wantedScreen: string | undefined): FrontSubject => {
   const { spriteType } = actor.gameId;
   if (spriteType === undefined) {
     return { error: `${labelOf(actor)} is not a sprite, so it has no place to stand by: teleport with x and y` };
   }
   const holders = all('screen').filter((screen) => screen.spawns?.some((spawn) => spawn.actorId === actor.id));
-  const lowered = wantedScreen?.trim().toLowerCase();
-  const holder = holders.find((screen) => screen.id.toLowerCase() === lowered || screen.name.toLowerCase() === lowered)
-    ?? (wantedScreen === undefined && holders.length === 1 ? holders[0] : undefined);
+  const holder = holderOf(holders, wantedScreen);
   const screen = wantedScreen ?? holder?.id;
   if (!screen) {
     return {
@@ -36,9 +43,7 @@ const actorSubject = (actor: ActorRecord, wantedScreen: string | undefined): Fro
       nearMatches: holders.map(labelOf),
     };
   }
-  const tile = holder?.spawns?.find((spawn) => spawn.actorId === actor.id)?.tile;
-  const spawn = tile ? { x: tile.x * TILE_PX, y: tile.y * TILE_PX } : null;
-  return { screen, spriteType, chestIndex: null, spawn, label: labelOf(actor) };
+  return { screen, spriteType, chestIndex: null, spawn: spawnOf(holder, actor.id), label: labelOf(actor) };
 };
 
 const checkSubject = (check: CheckRecord, wantedScreen: string | undefined): FrontSubject => {
@@ -52,12 +57,6 @@ const checkSubject = (check: CheckRecord, wantedScreen: string | undefined): Fro
   return { screen, spriteType: null, chestIndex, spawn: null, label: labelOf(check) };
 };
 
-/**
- * Finds what "in front of" points at: an actor (by record id or name) or a check (by
- * record id or name), and the screen that holds it. An actor gives its sprite type and,
- * when the screen record lists it, where it spawns; a chest check gives its order in the
- * room. A name that matches nothing, or several records, answers with the near matches.
- */
 const resolveFrontSubject = ({ actor, check, screen }: FrontRequest): FrontSubject => {
   if (check !== undefined) {
     const picked = pick(all('check'), check);

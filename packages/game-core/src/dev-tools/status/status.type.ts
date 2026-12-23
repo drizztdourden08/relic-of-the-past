@@ -7,17 +7,26 @@ interface StatusRule {
 
 interface StatusEntry {
   name: string;
-  /** Offset in the save block of the file in play. */
   offset: number;
   width: 1 | 2;
-  /** Set for a one-bit status: the bit inside the byte. */
   mask?: number;
   about: string;
-  /** The game-side setter that also redoes what depends on the value. */
   rule?: StatusRule;
 }
 
-type StatusLookup = { entry: StatusEntry } | { nearMatches: readonly string[] };
+type StatusLookup = { entry: StatusEntry } | { nearMatches: readonly string[]; ambiguous?: boolean };
+
+interface StatRow {
+  name: string;
+  offset: number | null | undefined;
+  about: string;
+  exportName?: string;
+  width?: 1 | 2;
+}
+
+type StatusGetOutcome =
+  | { ok: true; values: StatusValue[] }
+  | { ok: false; error: string; nearMatches: readonly string[] };
 
 interface StatusValue {
   name: string;
@@ -37,4 +46,4 @@ interface StatusSetOutcome {
   nearMatches?: readonly string[];
 }
 
-export type { StatusEntry, StatusLookup, StatusRule, StatusSetOutcome, StatusValue };
+export type { StatRow, StatusEntry, StatusGetOutcome, StatusLookup, StatusRule, StatusSetOutcome, StatusValue };

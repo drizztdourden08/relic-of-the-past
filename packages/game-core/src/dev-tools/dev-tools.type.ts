@@ -8,7 +8,22 @@ type Facing = 'up' | 'down' | 'left' | 'right';
 
 type MemorySpace = 'ram' | 'save';
 
-type RefusalReason = 'out-of-bounds' | 'wall' | 'pit' | 'deep-water' | 'ledge' | 'trigger-tile';
+type MemoryWidth = 1 | 2;
+
+interface MemoryCell {
+  space: MemorySpace;
+  address: number;
+  width?: MemoryWidth;
+}
+
+type FrontRefusal = 'chest-hidden' | 'chest-opened' | 'chest-blocked';
+
+type RefusalReason = 'out-of-bounds' | 'wall' | 'pit' | 'deep-water' | 'ledge' | 'trigger-tile' | FrontRefusal;
+
+interface Named {
+  id: string;
+  name?: string;
+}
 
 interface Point {
   x: number;
@@ -35,6 +50,17 @@ interface TeleportReport {
   areaOrigin: Point;
 }
 
+interface Placement {
+  at: Point | null;
+  facing?: Facing;
+  flags?: number;
+}
+
+interface RoomDoor {
+  room: number;
+  entrance: number;
+}
+
 type ScreenTarget =
   | { kind: 'overworld'; screen: number; screenId: string | null }
   | { kind: 'room'; room: number; entrance: number | null; screenId: string | null };
@@ -51,7 +77,6 @@ interface TeleportRequest {
   reload?: boolean;
   layer?: 'upper' | 'lower';
   world?: 'light' | 'dark';
-  /** Frames the core may run first to leave a load or a scroll that is under way. */
   waitFrames?: number;
 }
 
@@ -106,6 +131,7 @@ interface DevGameState {
 }
 
 export type {
-  DevCore, DevGameState, Facing, FrontOutcome, FrontRequest, FrontSpot, FrontSubject, MemorySpace, Point, RefusalReason,
-  ScreenLookup, ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest,
+  DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, MemoryCell,
+  MemorySpace, MemoryWidth, Named, Placement, Point, RefusalReason, RoomDoor, ScreenLookup, ScreenTarget,
+  TeleportOutcome, TeleportReport, TeleportRequest,
 };

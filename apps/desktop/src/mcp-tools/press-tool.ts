@@ -2,15 +2,12 @@
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { buttonBit } from '@app/boot/input-script/button-bit';
 import { PRESS_FRAMES } from '@app/boot/input-script/input-script.constants';
-import { MAX_PRESS_FRAMES } from './dev-tools/dev-tools.constants';
+import { BUTTON_NAMES, MAX_PRESS_FRAMES } from './dev-tools/dev-tools.constants';
 import { pressButtons } from './dev-tools/press-buttons';
 import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 
-const BUTTON_NAMES = 'B Y Select Start Up Down Left Right A X L R';
-
-/** The pad mask of a button list such as "A" or "Up+A", or the names it does not know. */
 const maskOf = (buttons: string): { mask: number; unknown: string[] } => {
   const names = buttons.split(/[\s,+]+/).filter((name) => name !== '');
   const bits = names.map((name) => ({ name, bit: buttonBit(name) }));
@@ -22,7 +19,7 @@ const maskOf = (buttons: string): { mask: number; unknown: string[] } => {
 
 const pressTool = defineMcpTool({
   name: MCP_TOOL_NAMES.press,
-  description: `Holds pad buttons for a number of frames, then runs more frames with nothing held. buttons is one or more of ${BUTTON_NAMES}, `
+  description: `Holds pad buttons for the given frames, then runs more frames with nothing held. buttons is one or more of ${BUTTON_NAMES}, `
     + 'joined with + or spaces; leave it out to only run frames. The frames are stepped exactly, as the input-script player '
     + 'does, and the game is left paused or running as it was. The reply carries the game state after the last frame, '
     + 'so pressing A in front of a person shows dialogueOpen and the message index.',

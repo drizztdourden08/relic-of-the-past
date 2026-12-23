@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import type { Facing, RefusalReason } from './dev-tools.type';
+import type { Facing, FrontRefusal, RefusalReason } from './dev-tools.type';
 
 const TELEPORT_CODE = {
   ok: 0,
@@ -43,7 +43,16 @@ const FACINGS: readonly Facing[] = ['up', 'down', 'left', 'right'];
 
 const REFUSAL_REASONS: ReadonlyArray<RefusalReason | null> = [
   null, 'out-of-bounds', 'wall', 'pit', 'deep-water', 'ledge', 'trigger-tile',
+  'chest-hidden', 'chest-opened', 'chest-blocked',
 ];
+
+const FRONT_REFUSALS: Readonly<Record<FrontRefusal, string>> = {
+  'chest-hidden': 'is still hidden: clear the room first (defeat its enemies or solve its puzzle), then call again',
+  'chest-opened': 'is already opened in this save: nothing is left to open',
+  'chest-blocked': 'has no free spot under it from which A reaches it: stand beside it with x and y, or clear what blocks the floor',
+};
+
+const NO_SUCH_CHEST = 'is not among the chests of the loaded room: check the screen of the check, or teleport with x and y';
 
 const TILE_PX = 8;
 const HITBOX_TOP_PX = 8;
@@ -65,9 +74,32 @@ const SPECIAL_ROOM_OF_SCREEN: Readonly<Record<number, number>> = { 0x80: 0x180, 
 const SPECIAL_ROOMS: readonly number[] = [0x180, 0x181, 0x182, 0x189];
 
 const NEAR_NAME_LIMIT = 8;
+const NEAR_EDIT_DISTANCE = 2;
+const NEAR_EDIT_WORD_SPAN = 4;
+const NEAR_EDIT_WEIGHT = 0.5;
+
+const PAGE_SHIFT = 8;
+
+const FACING_MASK = 3;
+const LOWER_LAYER_BIT = 4;
+
+const PALACE_INDEX_RAM = 0x40c;
+const MESSAGE_INDEX_RAM = 0x1cf0;
+const MENU_MODULE = 14;
+const TEXT_SUBMODULE = 2;
+
+const UNKNOWN_ADVICE = 'unknown code: read rotp_game_state';
+
+const RAW_FORM = /^(overworld|room):(0x[0-9a-f]+|\d+)(?::(\d+))?$/i;
+
+const SPAWN_SETTLE_FRAMES = 2;
+const BELOW_SPAWN_PX = 2 * TILE_PX;
 
 export {
-  FACINGS, HITBOX_TOP_PX, KEEP, MEMORY_ADVICE, MEMORY_RANGE_CAP, MEMORY_SPACE_INDEX, MEMORY_SPACE_SIZE,
-  NEAR_NAME_LIMIT, NO_SUGGESTION, REFUSAL_REASONS, RESULT_BYTES, SPECIAL_ROOMS, SPECIAL_ROOM_OF_SCREEN,
-  SPECIAL_SCREEN_MIN, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, TILE_PX, WAIT_FRAMES_DEFAULT,
+  BELOW_SPAWN_PX, FACING_MASK, FACINGS, FRONT_REFUSALS, HITBOX_TOP_PX, KEEP, LOWER_LAYER_BIT, MEMORY_ADVICE,
+  MEMORY_RANGE_CAP, MEMORY_SPACE_INDEX, MEMORY_SPACE_SIZE, MENU_MODULE, MESSAGE_INDEX_RAM, NEAR_EDIT_DISTANCE,
+  NEAR_EDIT_WEIGHT, NEAR_EDIT_WORD_SPAN, NEAR_NAME_LIMIT, NO_SUCH_CHEST, NO_SUGGESTION, PAGE_SHIFT, PALACE_INDEX_RAM,
+  RAW_FORM, REFUSAL_REASONS, RESULT_BYTES, SPAWN_SETTLE_FRAMES, SPECIAL_ROOMS, SPECIAL_ROOM_OF_SCREEN,
+  SPECIAL_SCREEN_MIN, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, TEXT_SUBMODULE, TILE_PX, UNKNOWN_ADVICE,
+  WAIT_FRAMES_DEFAULT,
 };

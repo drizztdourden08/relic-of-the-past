@@ -1,8 +1,6 @@
 /* @layer renderer-app @kind logic */
-const HEX_PAIR = /^[0-9a-f]{2}$/i;
-const BYTE_HEX_DIGITS = 2;
+import { BYTE_HEX_DIGITS, HEX_PAIR } from './dev-tools.constants';
 
-/** Bytes as text and back: `0a ff 12`, pairs separated by spaces or commas. */
 const hexBytes = {
   format: (bytes: ArrayLike<number>): string =>
     Array.from(bytes, (byte) => byte.toString(16).padStart(BYTE_HEX_DIGITS, '0')).join(' '),

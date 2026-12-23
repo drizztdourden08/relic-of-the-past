@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { coreNumberCall } from './core-number-call';
 import {
-  FACINGS, NO_SUGGESTION, REFUSAL_REASONS, RESULT_BYTES, TELEPORT_ADVICE, TELEPORT_CODE,
+  FACINGS, NO_SUGGESTION, REFUSAL_REASONS, RESULT_BYTES, TELEPORT_ADVICE, TELEPORT_CODE, UNKNOWN_ADVICE,
 } from './dev-tools.constants';
 import type { DevCore, TeleportReport } from './dev-tools.type';
-
-const UNKNOWN_ADVICE = 'unknown code: read rotp_game_state';
 
 const closedReport = (code: number): TeleportReport => ({
   ok: false,

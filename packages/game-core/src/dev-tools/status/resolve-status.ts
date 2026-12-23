@@ -3,14 +3,9 @@ import { all } from '@rotp/game-data';
 import { SAVE_BLOCK_BASE, SRM_EVENT_LEDGER, SRM_EVENT_LEDGER_COUNT } from '../../save-file/hook-save-bytes';
 import { OW_EVENT_BASE, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
 import { nearNames } from '../near-names';
-import { STATUS_ENTRIES } from './status-entries';
+import { statusEntries } from './status-entries';
+import { BITS_PER_BYTE, FAMILIES, OVERWORLD_FLAG_COUNT, PARAMETRIC, ROOM_COUNT } from './status.constants';
 import type { StatusEntry, StatusLookup } from './status.type';
-
-const ROOM_COUNT = 0x128;
-const OVERWORLD_FLAG_COUNT = 0x82;
-const BITS_PER_BYTE = 8;
-const PARAMETRIC = /^(room|overworld|event):(.+)$/i;
-const FAMILIES = ['room:<index>', 'overworld:<index>', 'event:<check id, check name or bit>'];
 
 const numberOf = (text: string): number | null => (/^(0x[0-9a-f]+|\d+)$/i.test(text) ? Number(text) : null);
 
@@ -51,8 +46,11 @@ const eventLookup = (wanted: string): StatusLookup => {
   }
   const lowered = wanted.toLowerCase();
   const events = eventChecks();
-  const found = events.find((event) => event.id.toLowerCase() === lowered || event.name.toLowerCase() === lowered);
-  if (found) return { entry: eventEntry(found.bit, found.id) };
+  const byId = events.find((event) => event.id.toLowerCase() === lowered);
+  const named = byId ? [byId] : events.filter((event) => event.name.toLowerCase() === lowered);
+  const [found] = named;
+  if (found && named.length === 1) return { entry: eventEntry(found.bit, found.id) };
+  if (named.length > 1) return { nearMatches: named.map((event) => `${event.label} (${event.name})`), ambiguous: true };
   return { nearMatches: nearNames(wanted, events.map((event) => `${event.label} (${event.name})`)) };
 };
 
@@ -64,11 +62,6 @@ const indexedLookup = (family: string, wanted: string): StatusLookup => {
   return { entry: isRoom ? roomEntry(index) : overworldEntry(index) };
 };
 
-/**
- * Finds a status by name: a fixed name of the table, `room:<index>` for a room's flags,
- * `overworld:<index>` for an overworld screen's flags, or `event:<check>` for a bit of the
- * story-event ledger. An unknown name answers with the names closest to it.
- */
 const resolveStatus = (wanted: string): StatusLookup => {
   const text = wanted.trim();
   const parametric = PARAMETRIC.exec(text);
@@ -76,9 +69,9 @@ const resolveStatus = (wanted: string): StatusLookup => {
   const rest = parametric?.[2]?.trim() ?? '';
   if (family === 'event') return eventLookup(rest);
   if (family) return indexedLookup(family, rest);
-  const entry = STATUS_ENTRIES.find((candidate) => candidate.name === text.toLowerCase());
+  const entry = statusEntries.find((candidate) => candidate.name === text.toLowerCase());
   if (entry) return { entry };
-  return { nearMatches: nearNames(text, [...STATUS_ENTRIES.map((candidate) => candidate.name), ...FAMILIES]) };
+  return { nearMatches: nearNames(text, [...statusEntries.map((candidate) => candidate.name), ...FAMILIES]) };
 };
 
 export { resolveStatus };

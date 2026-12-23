@@ -39,13 +39,6 @@ const entranceFor = (core: DevCore, target: Extract<ScreenTarget, { kind: 'room'
   return target.entrance ?? pickEntrance(core, target.room, target.screenId);
 };
 
-/**
- * Teleports Link to a screen, by record id, name or raw index (see resolveScreen), through
- * the game's own loaders. `x` and `y` are pixels from the area's top-left corner, or 8 px
- * tiles with `unit: 'tile'` (the tile under the top-left corner of Link's 16 px box);
- * without them Link keeps the loader's arrival spot. The outcome carries the report of
- * where he ended up, so one call tells whether it worked and what to do when it did not.
- */
 const teleportTo = (core: DevCore, request: TeleportRequest): TeleportOutcome => {
   const lookup = resolveScreen(request.screen);
   if ('nearMatches' in lookup) {
@@ -61,7 +54,7 @@ const teleportTo = (core: DevCore, request: TeleportRequest): TeleportOutcome =>
   const flags = flagsOf(request);
   if (request.waitFrames) devTeleport.wait(core, request.waitFrames);
   if (target.kind === 'overworld') {
-    return outcomeOf(target, devTeleport.toOverworld(core, target.screen, at, request.facing, flags));
+    return outcomeOf(target, devTeleport.toOverworld(core, target.screen, { at, facing: request.facing, flags }));
   }
   const entrance = entranceFor(core, target, request.reload === true);
   if (entrance === null) {
@@ -71,7 +64,7 @@ const teleportTo = (core: DevCore, request: TeleportRequest): TeleportOutcome =>
       target,
     };
   }
-  return outcomeOf(target, devTeleport.toRoom(core, target.room, entrance, at, request.facing, flags));
+  return outcomeOf(target, devTeleport.toRoom(core, { room: target.room, entrance }, { at, facing: request.facing, flags }));
 };
 
 export { teleportTo };

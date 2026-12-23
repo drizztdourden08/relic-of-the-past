@@ -31,6 +31,9 @@ enum {
   kDevTpReason_DeepWater = 4,   // deep water without the Flippers
   kDevTpReason_Ledge = 5,
   kDevTpReason_Trigger = 6,     // stairs or a warp tile, which would start a transition
+  kDevTpReason_ChestHidden = 7, // the room's tag has not shown the chest yet
+  kDevTpReason_ChestOpened = 8, // the chest is already open
+  kDevTpReason_ChestBlocked = 9,// no spot under the chest from which A reaches it is free
 };
 
 // Bits of the `flags` argument.

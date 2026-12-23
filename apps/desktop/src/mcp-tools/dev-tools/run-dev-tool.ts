@@ -22,12 +22,6 @@ const errorText = ({ error, nearMatches }: DevToolResult): string => {
   return `${error ?? 'the call was refused'}${near}`;
 };
 
-/**
- * Runs the work of a developer tool against the running core and builds its reply: the
- * work's own result plus the game state after it, so one call tells whether it worked.
- * A core that is not running, a refused call and a thrown error all answer as an error
- * whose text says what to do next.
- */
 const runDevTool = async <Result extends DevToolResult>(
   work: (core: DevCore) => Result | Promise<Result>,
 ): Promise<McpReplyEnvelope> => {

@@ -2,13 +2,11 @@
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { teleportInFront, teleportTo } from '@rotp/game-core';
 import {
-  FACING_OPTIONS, LAYER_OPTIONS, MAX_PRESS_FRAMES, UNIT_OPTIONS, WORLD_OPTIONS,
+  FACING_OPTIONS, LAYER_OPTIONS, MAX_PRESS_FRAMES, NO_TARGET, UNIT_OPTIONS, WORLD_OPTIONS,
 } from './dev-tools/dev-tools.constants';
 import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
-
-const NO_TARGET = 'pass screen, or actor or check to stand in front of one; rotp_game_state gives the current screen id';
 
 const teleportTool = defineMcpTool({
   name: MCP_TOOL_NAMES.teleport,
@@ -17,6 +15,7 @@ const teleportTool = defineMcpTool({
     + 'x and y are pixels (or 8 px tiles with unit) from the top-left corner of the screen; without them Link keeps the arrival spot. '
     + 'actor or check stands Link beside that person or under that chest, facing it, so a press of A reaches it. '
     + 'A wall, pit, ledge or deep water is refused with the nearest valid position; force places him anyway. '
+    + 'A chest that is hidden, already opened or out of reach is refused with that reason. '
     + 'The reply carries the game state after the move.',
   destructive: true,
   args: {

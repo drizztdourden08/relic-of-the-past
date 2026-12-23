@@ -1,11 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { all, gameScreenIdOf } from '@rotp/game-data';
 import type { ScreenRecord } from '@rotp/game-data';
-import { SPECIAL_ROOMS, SPECIAL_ROOM_OF_SCREEN, SPECIAL_SCREEN_MIN } from './dev-tools.constants';
+import { RAW_FORM, SPECIAL_ROOMS, SPECIAL_ROOM_OF_SCREEN, SPECIAL_SCREEN_MIN } from './dev-tools.constants';
 import type { ScreenLookup, ScreenTarget } from './dev-tools.type';
 import { nearNames } from './near-names';
-
-const RAW_FORM = /^(overworld|room):(0x[0-9a-f]+|\d+)(?::(\d+))?$/i;
 
 const labelOf = (screen: ScreenRecord): string => `${screen.id}: ${screen.name}`;
 
@@ -31,12 +29,6 @@ const targetOfRawForm = (text: string): ScreenTarget | null => {
   return { kind: 'room', room: index, entrance: match[3] === undefined ? null : Number(match[3]), screenId: null };
 };
 
-/**
- * Turns what a tester wrote into a teleport target. Accepted: a screen record id, a screen
- * name (any letter case), `overworld:<index>` (0x00-0x7f, or the exit room of a special
- * area: 0x180, 0x181, 0x182, 0x189) and `room:<index>` with an optional `:<entrance>`.
- * A name that matches several records, or none, answers with the near matches to pick from.
- */
 const resolveScreen = (wanted: string): ScreenLookup => {
   const text = wanted.trim();
   const raw = targetOfRawForm(text);

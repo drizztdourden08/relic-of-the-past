@@ -1,26 +1,19 @@
 /* @layer bridge-wasm @kind logic */
 import { coreNumberCall } from './core-number-call';
 import { MEMORY_ADVICE, MEMORY_RANGE_CAP, MEMORY_SPACE_INDEX } from './dev-tools.constants';
-import type { DevCore, MemorySpace } from './dev-tools.type';
-
-type Width = 1 | 2;
+import type { DevCore, MemoryCell, MemorySpace, MemoryWidth } from './dev-tools.type';
 
 const refused = (code: number): never => {
   throw new Error(MEMORY_ADVICE[code] ?? `memory call refused with code ${code}`);
 };
 
-/**
- * Bounded access to the game's memory through the core's own checks. `ram` is the work
- * RAM (0x00000-0x1FFFF); `save` is the save block of the file in play (0x000-0x4FF).
- * A refused call throws with what to change. Takes the core module, so it runs headless.
- */
 const devMemory = {
-  read: (core: DevCore, space: MemorySpace, address: number, width: Width = 1): number => {
+  read: (core: DevCore, space: MemorySpace, address: number, width: MemoryWidth = 1): number => {
     const value = coreNumberCall(core, 'WasmDevMemRead', MEMORY_SPACE_INDEX[space], address, width);
     return value < 0 ? refused(value) : value;
   },
 
-  write: (core: DevCore, space: MemorySpace, address: number, value: number, width: Width = 1): void => {
+  write: (core: DevCore, { space, address, width = 1 }: MemoryCell, value: number): void => {
     const code = coreNumberCall(core, 'WasmDevMemWrite', MEMORY_SPACE_INDEX[space], address, width, value);
     if (code < 0) refused(code);
   },

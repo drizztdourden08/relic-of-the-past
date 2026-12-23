@@ -4,8 +4,9 @@
 // that carries Link to a remembered spot and restores a normal state around him:
 //   outdoors, submodule 0x2A slides him 2 pixels a frame toward the spot while the camera
 //   and the tile stripes follow as they do when he walks, then RecoverPositionAfterDrowning
-//   settles him; indoors the room is already whole in the tilemap, so the quadrant, the
-//   camera limits and the scroll are set for the spot and the same routine settles him.
+//   settles him; indoors the room is already whole in the tilemap, so the quadrant and
+//   the camera limits follow the move as they do when he walks, the scroll is set for
+//   the spot and the same routine settles him.
 // After it: no carried item, no dash, no swim state, no blink, and the bunny state the
 // world and the Moon Pearl call for.
 #include "game_hooks_internal.h"
@@ -53,15 +54,22 @@ static int SlideOutdoors(int ax, int ay) {
   return kDevTp_LoadTimedOut;
 }
 
+// The quadrant and the camera limits come from the entrance or the room transition that
+// brought Link in, and a one-screen room does not follow the room's geometry. So they are
+// moved the way walking moves them (ApplyLinksMovementToCamera): one step when the high
+// byte of a coordinate changes. A move that changes nothing leaves the camera alone.
 // Camera rest position: Link sits 120 pixels from the left edge and 109 from the top, and
 // the scroll thresholds follow the scroll one for one (Dungeon_HandleCamera).
 static void MoveIndoors(int ax, int ay, int layer) {
-  uint8 qx = ((ax + 8) >> 8) & 1, qy = (((ay + 16) >> 8) & 1) ? 2 : 0;
-  if (qx != link_quadrant_x) (qx ? AdjustQuadrantAndCamera_right : AdjustQuadrantAndCamera_left)();
-  if (qy != link_quadrant_y) (qy ? AdjustQuadrantAndCamera_down : AdjustQuadrantAndCamera_up)();
+  int px = (ax >> 8) - (link_x_coord >> 8), py = (ay >> 8) - (link_y_coord >> 8);
+  bool moved = link_x_coord != (uint16)ax || link_y_coord != (uint16)ay;
+  if (px) (px > 0 ? AdjustQuadrantAndCamera_right : AdjustQuadrantAndCamera_left)();
+  if (py) (py > 0 ? AdjustQuadrantAndCamera_down : AdjustQuadrantAndCamera_up)();
+  if (px || py) Dungeon_AdjustForRoomLayout();
   link_x_coord = (uint16)ax;
   link_y_coord = (uint16)ay;
-  Dungeon_AdjustForRoomLayout();
+  if (layer >= 0) link_is_on_lower_level = link_is_on_lower_level_mirror = (uint8)layer;
+  if (!moved) return;
   int fx = quadrant_fullsize_x >> 1, fy = quadrant_fullsize_y >> 1;
   int sx = clampi(ax - 120, room_bounds_x.v[fx], room_bounds_x.v[fx + 2]);
   int sy = clampi(ay - 109, room_bounds_y.v[fy], room_bounds_y.v[fy + 2]);
@@ -72,7 +80,6 @@ static void MoveIndoors(int ax, int ay, int layer) {
   camera_x_coord_scroll_hi = camera_x_coord_scroll_low + 2;
   camera_y_coord_scroll_low = (sy & 0x1ff) + 120;
   camera_y_coord_scroll_hi = camera_y_coord_scroll_low + 2;
-  if (layer >= 0) link_is_on_lower_level = link_is_on_lower_level_mirror = (uint8)layer;
   is_standing_in_doorway = 0;
 }
 
@@ -102,7 +109,8 @@ static void Settle(void) {
 // Puts Link at (rx, ry), pixels from the area's top-left corner, facing |facing| (0 up,
 // 1 down, 2 left, 3 right, -1 unchanged). A negative coordinate keeps the spot the loader
 // left him on, moved to the nearest valid position. An explicit position is checked unless
-// kDevTpFlag_Force is set; a refused one is reported and Link is not moved.
+// kDevTpFlag_Force is set; a refused one is reported and Link is not moved. Outdoors the
+// area's sprites are loaded again only when Link moved.
 int DevTeleport_Place(int rx, int ry, int facing, int flags) {
   DevArea a = DevTeleport_Area();
   int layer = DevTeleport_LayerOf(flags);
@@ -120,6 +128,7 @@ int DevTeleport_Place(int rx, int ry, int facing, int flags) {
     }
     if (reason != kDevTpReason_None && sx >= 0) rx = sx, ry = sy;
   }
+  bool moved = link_x_coord != (uint16)(a.ox + rx) || link_y_coord != (uint16)(a.oy + ry);
   if (player_is_indoors) {
     MoveIndoors(a.ox + rx, a.oy + ry, layer);
   } else {
@@ -130,7 +139,7 @@ int DevTeleport_Place(int rx, int ry, int facing, int flags) {
   CacheCameraProperties();
   RecoverPositionAfterDrowning();
   Settle();
-  if (!player_is_indoors && !(flags & kDevTpFlag_KeepSprites)) {
+  if (moved && !player_is_indoors && !(flags & kDevTpFlag_KeepSprites)) {
     Sprite_ReloadAll_Overworld();
     if (!(overworld_screen_index & 0x40)) Sprite_InitializeMirrorPortal();
   }

@@ -4,35 +4,26 @@ import { devMemory } from '../dev-memory';
 import type { DevCore } from '../dev-tools.type';
 import { readStatus } from './read-status';
 import { resolveStatus } from './resolve-status';
+import { statusLookupError } from './status-lookup-error';
+import { RULE_IGNORED } from './status.constants';
 import type { StatusEntry, StatusSetOutcome } from './status.type';
-
-const RULE_IGNORED =
-  'the game-side rule left the value as it was: the cheats gate is closed for this core, or the value is out of range. '
-  + 'Turn the cheats on for the profile (in a headless core, gate word 3), or pass raw to write the byte itself';
 
 const writeRaw = (core: DevCore, { offset, width, mask }: StatusEntry, value: number): void => {
   if (mask === undefined) {
-    devMemory.write(core, 'save', offset, value, width);
+    devMemory.write(core, { space: 'save', address: offset, width }, value);
     return;
   }
   const stored = devMemory.read(core, 'save', offset, width);
-  devMemory.write(core, 'save', offset, value ? stored | mask : stored & ~mask, width);
+  devMemory.write(core, { space: 'save', address: offset, width }, value ? stored | mask : stored & ~mask);
 };
 
-/**
- * Sets a status by name. A status with linked effects (health, rupees, items, gear,
- * bottles, keys) goes through the game-side setter the cheat console uses, which clamps
- * the value and redoes what depends on it; `raw` writes the byte itself for a bug
- * reproduction. The outcome carries the value before and after, read back from the save
- * block, so the caller sees what the game kept.
- */
 const statusSet = (core: DevCore, name: string, value: number, raw = false): StatusSetOutcome => {
   const lookup = resolveStatus(name);
   if ('nearMatches' in lookup) {
     return {
       ok: false,
       via: 'none',
-      error: `no status is called '${name}': use one of the near matches`,
+      error: statusLookupError(name, lookup),
       nearMatches: lookup.nearMatches,
     };
   }

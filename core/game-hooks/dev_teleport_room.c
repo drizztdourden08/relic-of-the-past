@@ -49,7 +49,30 @@ static int LoadEntrance(int entrance, int flags) {
   return DevTeleport_RunUntilPlay(kLoadCap);
 }
 
-// The warp loader does not reload the room's palettes, so they are loaded after it.
+// What Module_PreDungeon does after it loaded the palettes: the fixed colour of a lit or
+// a dark room, the colour math and the layers of the room's header, the torch background.
+static void ApplyRoomLighting(void) {
+  uint8 torches = dung_want_lights_out ? dung_num_lit_torches : 3;
+  CGWSEL_copy = 2;
+  CGADSUB_copy = dung_want_lights_out ? 0xb3 :
+                 dung_hdr_bg2_properties == 7 ? 0x32 : dung_hdr_bg2_properties == 4 ? 0x62 : 0x20;
+  overworld_fixed_color_plusminus = kLitTorchesColorPlus[torches];
+  Dungeon_ApproachFixedColor_variable(overworld_fixed_color_plusminus);
+  Dungeon_ResetTorchBackgroundAndPlayer();
+}
+
+// Link's floor on arrival: the one an entrance of the room gives, the upper floor for a
+// room that has none.
+static void ApplyArrivalLayer(int room) {
+  uint8 bg = 0;
+  for (int i = EntranceCount() - 1; i >= 0; i--)
+    if (kEntranceData_rooms[i] == room) bg = kEntranceData_startingBg[i];
+  link_is_on_lower_level = bg >> 4;
+  link_is_on_lower_level_mirror = bg & 0xf;
+}
+
+// The warp loader does not reload the room's palettes, and loading them blanks the fixed
+// colour, so the palettes and then the room's lighting are applied after it.
 static int WarpTo(int room) {
   Dungeon_FlagRoomData_Quadrants();
   link_speed_setting = 0;
@@ -62,7 +85,8 @@ static int WarpTo(int room) {
   if (code != kDevTp_Ok) return code;
   Dungeon_LoadPalettes();
   if (link_is_bunny) LoadGearPalettes_bunny();
-  link_is_on_lower_level = link_is_on_lower_level_mirror = 0;
+  ApplyRoomLighting();
+  ApplyArrivalLayer(room);
   return kDevTp_Ok;
 }
 

@@ -1,27 +1,21 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { devMemory } from '@rotp/game-core';
-import { BYTE_MAX, SPACE_OPTIONS, WORD_MAX } from './dev-tools/dev-tools.constants';
+import {
+  BYTE_MAX, HIGH_BYTE_SHIFT, SPACE_OPTIONS, WIDTH_OPTIONS, WORD_BYTES, WORD_MAX,
+} from './dev-tools/dev-tools.constants';
 import { hexBytes } from './dev-tools/hex-bytes';
+import { memoryTarget } from './dev-tools/memory-target';
 import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 
-const WORD_WIDTH = 2;
-const HIGH_BYTE_SHIFT = 8;
-
-const WIDTH_OPTIONS = [
-  { value: 1, label: 'one byte' },
-  { value: 2, label: 'a little-endian word' },
-] as const;
-
-/** The bytes a call asks to write: a hex run, or one value of one or two bytes. */
 const bytesOf = (bytesText: string | undefined, value: number | undefined, width: number): number[] | string => {
   if (bytesText !== undefined) return hexBytes.parse(bytesText) ?? 'bytes is hex pairs such as "0a ff 12"';
   if (value === undefined) return 'pass value (a number, decimal or 0x hex) or bytes (hex pairs)';
-  const max = width === WORD_WIDTH ? WORD_MAX : BYTE_MAX;
+  const max = width === WORD_BYTES ? WORD_MAX : BYTE_MAX;
   if (value < 0 || value > max) return `value must be 0 to 0x${max.toString(16)} for width ${width}`;
-  return width === WORD_WIDTH ? [value & BYTE_MAX, value >> HIGH_BYTE_SHIFT] : [value];
+  return width === WORD_BYTES ? [value & BYTE_MAX, value >> HIGH_BYTE_SHIFT] : [value];
 };
 
 const writeMemoryTool = defineMcpTool({
@@ -39,10 +33,9 @@ const writeMemoryTool = defineMcpTool({
     bytes: { type: 'string', label: 'bytes to write as hex pairs, in place of value', optional: true },
   },
   run: (args) => runDevTool((core) => {
-    const space = toolArg.word(args.space, SPACE_OPTIONS);
-    const address = toolArg.number(args.address);
-    if (space === undefined) return { ok: false, error: 'space is ram or save' };
-    if (address === undefined) return { ok: false, error: 'address is a number, decimal or 0x hex, such as 0x10' };
+    const target = memoryTarget(args);
+    if ('error' in target) return { ok: false, error: target.error };
+    const { space, address } = target;
     const wanted = bytesOf(toolArg.text(args.bytes), toolArg.number(args.value), toolArg.number(args.width) ?? 1);
     if (typeof wanted === 'string') return { ok: false, error: wanted };
     const before = hexBytes.format(devMemory.readRange(core, space, address, wanted.length));
