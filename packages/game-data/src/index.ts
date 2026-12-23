@@ -83,6 +83,8 @@ export { advanceHeroIdle } from './logic/hero-idle/advance-hero-idle';
 export type { HeroIdleState, HeroPose } from './logic/hero-idle/hero-idle.type';
 export { heroPoseAt } from './logic/hero-idle/hero-pose-at';
 export { startHeroIdle } from './logic/hero-idle/start-hero-idle';
+export { magicUseOf } from './logic/magic-use/magic-use-of';
+export type { MagicDrain, MagicLevel, MagicUse } from './logic/magic-use/magic-use.type';
 export { arrowTypeOf } from './logic/pause/arrow-type-of';
 export { assignTargetAt } from './logic/pause/assign-target-at';
 export { buildItemCells } from './logic/pause/build-item-cells';
