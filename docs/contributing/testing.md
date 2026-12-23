@@ -189,3 +189,73 @@ Call it with the MCP `tools/call` request, as many times as needed while the app
 ```
 
 The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. Load a game and connect first.
+
+## Moving Link and reading the game without playing it
+
+Seven more app tools sit beside `rotp_check_location` on the same bridge, with the same availability: a running automation launch, a loaded game. They put Link on any screen, read and change memory and named statuses, and press buttons, so a test reaches its starting point in one call with no walking and no window. They need Developer Tools on for the profile (a created automation profile has it on). Every reply carries `state`, the game state after the call, so one call is enough to know whether it worked, and every error says what to do next.
+
+| Tool | Arguments | What it does |
+|------|-----------|--------------|
+| `rotp_teleport` | `screen`, `x`, `y`, `unit` (`px` or `tile`), `facing` (`up` `down` `left` `right`), `actor`, `check`, `force`, `reload`, `layer` (`upper` `lower`), `world` (`light` `dark`), `wait` | loads a screen through the game's own loaders, then places Link |
+| `rotp_game_state` | none | screen record id and game id, position, facing, layer, module and submodule, dialogue open, message index, health, stage |
+| `rotp_read_memory` | `space` (`ram` or `save`), `address`, `length` | reads up to 4096 bytes |
+| `rotp_write_memory` | `space`, `address`, then `value` with `width` (1 or 2), or `bytes` as hex pairs | writes bytes, with no linked effect |
+| `rotp_status_get` | `name` (leave out to list every fixed status) | reads a named status |
+| `rotp_status_set` | `name`, `value`, `raw` | sets a named status through the game's own rule for it |
+| `rotp_press` | `buttons` (such as `A` or `Up+A`), `frames`, `then` | holds buttons for exact frames, then runs `then` more frames with nothing held |
+
+### Teleport
+
+`screen` takes a screen record id (`screen-201`), a screen name, or the game's own index as `overworld:<index>` or `room:<index>[:<entrance>]`. An unknown value answers with near matches. Each class of screen loads through the loader the game uses for it:
+
+| Screen | How it loads |
+|--------|--------------|
+| Overworld, light or dark (`overworld:0x00` to `0x7f`, dark from `0x40`) | the exit loader, as when Link walks out of a door onto that screen |
+| Special overworld areas (`overworld:0x80`, `0x81`, or `room:0x180`, `0x181`, `0x182`, `0x189`) | the exit loader onto the screen the area hangs from, then the game's entry into the area |
+| Dungeon, house or cave room with an entrance | the entrance loader, as when Link walks in |
+| Inner room with no entrance of its own | the entrance of the same building, then the game's room warp |
+
+`x` and `y` count from the top-left corner of the screen, in pixels or, with `unit: "tile"`, in 8 px tiles. Without them Link keeps the spot the loader puts him on. The position is checked with the collision the game itself uses, with Link's box on his layer: a wall, a pit, a ledge, deep water without the Flippers and a spot outside the screen are refused, and the error names the nearest valid position. `force: true` places him anyway, for a bug reproduction. After the move Link stands still, with nothing carried and no dash or transition left over.
+
+`actor` or `check` (a record id or a name) stands Link beside that person, or under that chest, facing it, so the next press of A talks or opens. The spot comes from the game's own contact test against the live sprite. A person who is not on the screen at the current story stage is reported as such; set the stage first with `rotp_status_set`.
+
+A teleport is refused while the game cannot take it, with a reason: no game in play (title, file select), a dialogue or menu open (close it with `rotp_press`), a load or scroll under way (pass `wait` with a number of frames, and the tool runs up to that many until play resumes), or Link without health.
+
+### Memory and statuses
+
+`rotp_read_memory` and `rotp_write_memory` take an offset in one of two spaces: `ram`, the work RAM from `0x00000` to `0x1FFFF`, and `save`, the save block of the file in play from `0x000` to `0x4FF`. A range that leaves the space is refused and nothing is written. `address` and `value` accept decimal or `0x` hex.
+
+A status is a name for the right byte or bit. The fixed names: `stage`, `progress-flags`, `progress-3`, `map-marker`, `starting-point`, `world`, `follower`, `health`, `max-health`, `magic`, `magic-consumption`, `rupees`, `rupees-shown`, `bombs`, `arrows`, `keys`, `bomb-upgrades`, `arrow-upgrades`, `ability-flags`, `compasses`, `big-keys`, `dungeon-maps`, every item (`bow`, `boomerang`, `hookshot`, `powder`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `bug-net`, `book`, `bottle-index`, `cane-of-somaria`, `cane-of-byrna`, `cape`, `mirror`), every gear level (`gloves`, `boots`, `flippers`, `moon-pearl`, `sword`, `shield`, `armor`), `pendants`, `crystals`, `heart-pieces` and `bottle-1` to `bottle-4`. Three families take a parameter: `room:<index>` is a room's flags word, `overworld:<index>` an overworld screen's flags byte, and `event:<check id, check name or bit>` one bit of the story-event ledger. An unknown name answers with near matches.
+
+`rotp_status_set` sends health, magic, rupees, bombs, arrows, keys, items, gear and bottles through the setter the cheat console uses, which clamps the value and redoes what depends on it (the Flippers also grant swimming, for example). That setter works only with the cheats turned on for the profile; when it leaves the value unchanged the reply says so. `raw: true` writes the byte itself. The reply holds the value before and after, read back from the core.
+
+### A full example: talk to a person
+
+Teleport in front of the person of `screen-201`, press A, and read that a dialogue opened:
+
+```json
+{ "name": "rotp_teleport", "arguments": { "actor": "actor-005" } }
+{ "name": "rotp_press", "arguments": { "buttons": "A", "frames": 3, "then": 30 } }
+```
+
+The first reply has `ok: true` and `state.screenId: "screen-201"`, with Link touching the person and facing them. The second has `state.dialogueOpen: true` and the `state.messageIndex` of the text on screen. Press A again to close it before the next teleport.
+
+### The same calls in plain node
+
+The logic lives in `@rotp/game-core` and takes the core module as its first argument, with no app, renderer or store behind it. A node script that holds a headless core (`WasmInitHeadless`, the developer-tools gate word, a loaded save; `apps/desktop/tests/story-events/core-harness/core.ts` shows the boot) calls the same functions:
+
+```ts
+import { SNES_BUTTON_BITS } from '@rotp/game-data';
+import { devMemory, devTeleport, readGameState, statusSet, teleportInFront, teleportTo } from '@rotp/game-core';
+
+teleportTo(core, { screen: 'screen-201', x: 120, y: 152, facing: 'up' });
+statusSet(core, 'stage', 2);
+devMemory.write(core, 'save', 0x3ca, 0x40);
+
+const arrival = teleportInFront(core, { actor: 'actor-005' });
+devTeleport.runFrames(core, 3, 1 << SNES_BUTTON_BITS.A);
+devTeleport.runFrames(core, 30);
+const { dialogueOpen, messageIndex } = readGameState(core);
+```
+
+`core` is the Emscripten module (the object with `ccall` and `HEAPU8`). `devTeleport` holds one method per core export (`playState`, `wait`, `checkPosition`, `placeLink`, `toOverworld`, `toRoom`, `findSprite`, `frontOfSprite`, `frontOfChest`, `runFrames`), and `devMemory` has `read`, `write`, `readRange` and `writeRange`.

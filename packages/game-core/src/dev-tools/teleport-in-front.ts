@@ -35,7 +35,7 @@ const spriteSpot = (core: DevCore, spriteType: number, spawn: Point | null): Fro
 const teleportInFront = (core: DevCore, request: FrontRequest): FrontOutcome => {
   const subject = resolveFrontSubject(request);
   if ('error' in subject) return { ok: false, error: subject.error, nearMatches: subject.nearMatches };
-  const arrival = teleportTo(core, { screen: subject.screen, reload: request.reload });
+  const arrival = teleportTo(core, { screen: subject.screen, reload: request.reload, waitFrames: request.waitFrames });
   if (!arrival.ok) return arrival;
   const spot = subject.chestIndex === null
     ? spriteSpot(core, subject.spriteType ?? -1, subject.spawn)

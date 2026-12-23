@@ -51,6 +51,8 @@ interface TeleportRequest {
   reload?: boolean;
   layer?: 'upper' | 'lower';
   world?: 'light' | 'dark';
+  /** Frames the core may run first to leave a load or a scroll that is under way. */
+  waitFrames?: number;
 }
 
 interface TeleportOutcome {
@@ -66,6 +68,7 @@ interface FrontRequest {
   check?: string;
   screen?: string;
   reload?: boolean;
+  waitFrames?: number;
 }
 
 interface FrontOutcome extends TeleportOutcome {

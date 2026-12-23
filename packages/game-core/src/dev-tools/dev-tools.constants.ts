@@ -18,7 +18,7 @@ const TELEPORT_ADVICE: Readonly<Record<number, string>> = {
   [TELEPORT_CODE.gateClosed]: 'developer tools are off for this core: turn Developer Tools on for the profile, or set the developer-tools gate word in a headless core',
   [TELEPORT_CODE.noGame]: 'no game is in play: load a save first (title, file select and the ending have no room to move in)',
   [TELEPORT_CODE.dialogOrMenu]: 'a dialogue, the item menu or the map is open: close it with rotp_press (A or Start), then call again',
-  [TELEPORT_CODE.transition]: 'a load or a scroll is under way: wait with rotp_game_state wait, or run frames, then call again',
+  [TELEPORT_CODE.transition]: 'a load or a scroll is under way: pass wait (frames, such as 300) to rotp_teleport, or run frames with rotp_press, then call again',
   [TELEPORT_CODE.badArgument]: 'the screen, room, entrance or facing is out of range: check the screen id, or name an entrance of the same building',
   [TELEPORT_CODE.invalidPosition]: 'Link cannot stand there: use the suggested position, or pass force to place him anyway',
   [TELEPORT_CODE.loadTimedOut]: 'the loader did not reach normal play: read rotp_game_state, then run more frames or reload the save',

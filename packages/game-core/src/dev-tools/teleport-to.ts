@@ -59,6 +59,7 @@ const teleportTo = (core: DevCore, request: TeleportRequest): TeleportOutcome =>
   const at = pointOf(request);
   if (at === undefined) return { ok: false, error: 'pass both x and y, or neither', target };
   const flags = flagsOf(request);
+  if (request.waitFrames) devTeleport.wait(core, request.waitFrames);
   if (target.kind === 'overworld') {
     return outcomeOf(target, devTeleport.toOverworld(core, target.screen, at, request.facing, flags));
   }
