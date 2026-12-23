@@ -26,8 +26,8 @@ const useValueInput = (params: UseValueInputParams) => {
 
   const handleBlur = (): void => {
     setFocused(false);
-    if (menuOpen) return;
-    commit(text);
+    if (menuOpen || draft === null) return;
+    commit(draft);
   };
 
   return {

@@ -3,7 +3,7 @@ import type { useValueEditing } from './useValueEditing';
 
 type UseFormulaMenuParams = Pick<
   ReturnType<typeof useValueEditing>,
-  'inputRef' | 'text' | 'prefix' | 'setDraft' | 'setMenuOpen' | 'setPrefix' | 'commit' | 'put'
+  'inputRef' | 'draft' | 'text' | 'prefix' | 'setDraft' | 'setMenuOpen' | 'setPrefix' | 'commit' | 'put'
 >;
 
 export type { UseFormulaMenuParams };

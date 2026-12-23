@@ -4,7 +4,7 @@ import { spliceSnippet } from './splice-snippet';
 import type { UseFormulaMenuParams } from './useFormulaMenu.type';
 
 const useFormulaMenu = (params: UseFormulaMenuParams) => {
-  const { inputRef, text, prefix, setDraft, setMenuOpen, setPrefix, commit, put } = params;
+  const { inputRef, draft, text, prefix, setDraft, setMenuOpen, setPrefix, commit, put } = params;
 
   const insert = (snippet: string, select?: string): void => {
     const caret = inputRef.current?.selectionStart ?? text.length;
@@ -33,7 +33,7 @@ const useFormulaMenu = (params: UseFormulaMenuParams) => {
 
   const closeMenu = (): void => {
     setMenuOpen(false);
-    if (document.activeElement !== inputRef.current) commit(text);
+    if (draft !== null && document.activeElement !== inputRef.current) commit(draft);
   };
 
   return { closeMenu, insert, openMenu, startFormula };
