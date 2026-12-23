@@ -31,6 +31,7 @@ interface HudTextSpec {
   tracking?: number;
   letterCase?: HudLetterCase;
   wrap?: boolean;
+  lines?: Value;
 }
 
 export type {
