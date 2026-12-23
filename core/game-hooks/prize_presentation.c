@@ -112,6 +112,27 @@ uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind) {
 }
 
 /**
+ * The receive id the falling prize hands to Link_ReceiveItem (ancilla.c's falling prize pickup).
+ * |falling_item| is the id the ancilla carries, which after GameHook_FallingPrizeKind belongs to
+ * the ASSIGNED prize's family. The substitution table is keyed by the dungeon's OWN vanilla id,
+ * so the pickup crosses the seam under that id: the entry for this room matches, banks the
+ * assigned prize, marks the dungeon claimed and reports the check. The ancilla keeps its own id,
+ * so the art on the floor stays the assigned prize's. Any other falling item (a tablet medallion,
+ * a heart container) and every pickup with the gate down or nothing assigned here keeps its id.
+ */
+uint8 GameHook_FallingPrizeGrantId(uint8 falling_item) {
+  if (!PrizeGate()) return falling_item;
+  if (KindOfPrizeItem(falling_item) == PRIZE_KIND_NONE) return falling_item;
+  if (AssignedPrizeItem() < 0) return falling_item;
+  uint8 vanilla = kVanillaPrizeItem[CurPalace()];
+  if (vanilla != falling_item) {
+    printf("[Randomizer] Falling prize grant id: 0x%02x -> 0x%02x (this dungeon's own key)\n",
+           falling_item, vanilla);
+  }
+  return vanilla;
+}
+
+/**
  * The kCrystal_Tab0 slot the rising-crystal cutscene draws from (dungeon.c's
  * Module07_18_RescuedMaiden). |vanilla_slot| is the caller's own kBossRooms index - 4, which is
  * only in range for the seven dungeons that hold a crystal in vanilla. A crystal assigned

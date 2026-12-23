@@ -5863,7 +5863,7 @@ void Sprite_Witch(int k) {  // 85e3fb
         Sprite_ShowSolicitedMessage(k, 0x4b);
       else
         Sprite_ShowSolicitedMessage(k, 0x4a);
-    } else if (link_item_mushroom == 1) {
+    } else if (GameHook_MushroomHeld(link_item_mushroom == 1)) {
       if (!(joypad1H_last & 0x40)) {
         Sprite_ShowSolicitedMessage(k, 0x4c);
       } else if (Sprite_CheckDamageToLink_same_layer(k) && hud_cur_item == kHudItem_Mushroom) {
@@ -5882,7 +5882,7 @@ void Sprite_Witch(int k) {  // 85e3fb
 }
 
 void Witch_AcceptShroom(int k) {  // 85e4cf
-  link_item_mushroom = 0;
+  link_item_mushroom = GameHook_MushroomSlotAfterWitch();
   save_dung_info[0x109] |= 0x80;
   sound_effect_1 = 0;
   Hud_RefreshIcon();

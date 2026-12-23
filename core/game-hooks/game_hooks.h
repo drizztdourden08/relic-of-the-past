@@ -56,6 +56,7 @@ bool GameHook_GiftOverrideArmed(uint8 vanilla_item);
 uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
+#include "mushroom_held.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla
@@ -282,6 +283,11 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item);
 // The kind Ancilla_SpawnFallingPrize drops, so an assigned crystal falls as a crystal even in a
 // dungeon whose own prize is a pendant.
 uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
+
+// The receive id the falling prize's pickup passes to Link_ReceiveItem: this dungeon's own
+// vanilla prize id, the key its substitution entry is armed under, whatever family the assigned
+// prize falls as.
+uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
 
 // The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
 // assigned to a dungeon that has no crystal layout of its own.
