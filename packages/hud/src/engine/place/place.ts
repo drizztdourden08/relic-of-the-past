@@ -1,19 +1,13 @@
 /* @layer shared-hud @kind logic */
-import { childBoxes } from '../place-flow';
-import { childBoxesGrid } from '../place-grid';
 import { resolveOpacity, resolveScale, resolveVisible } from '../resolve-box';
 import { intrinsicSize } from '../intrinsic-size';
+import { childBoxesOf } from './child-boxes-of';
 import { containRect } from './contain-rect';
 import { isDimmed } from './is-dimmed';
 import { ROOT_ENV } from './place.constants';
-import type { HudContainer, HudNode } from '../../types/hud-node';
-import type { ChildBox } from '../place-flow.type';
+import type { HudNode } from '../../types/hud-node';
 import type { MeasureContext, PlacedNode } from '../engine.type';
-import type { Rect } from '../../layouts/geometry.type';
 import type { PlaceEnv, PlaceFrame } from './place.type';
-
-const childBoxesOf = (node: HudContainer, box: Rect, unit: number, ctx: MeasureContext): ChildBox[] =>
-  (node.layout === 'grid' ? childBoxesGrid(node, box, unit, ctx) : childBoxes(node, box, unit, ctx));
 
 const place = (
   node: HudNode,

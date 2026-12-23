@@ -6,7 +6,8 @@ import { inOrder } from './grid-cells';
 import { measureBox } from './measure';
 import { resolveExtent } from './resolve-extent';
 import { FILL } from './resolve-extent.constants';
-import { clampToBox, resolveGap, resolveVisible } from './resolve-box';
+import { inFlow } from './in-flow';
+import { clampToBox, resolveGap } from './resolve-box';
 import type { HudFlexContainer } from '../types/hud-node';
 import type { FlowItem, Insets } from './flow';
 import type { MeasureContext } from './engine.type';
@@ -27,7 +28,7 @@ const sizedItems = (
   const row = container.direction === 'row';
   const items: FlowItem[] = [];
   const fills: boolean[] = [];
-  inOrder(container.children).filter((child) => resolveVisible(child, ctx)).forEach((child) => {
+  inOrder(container.children).filter((child) => inFlow(child, ctx)).forEach((child) => {
     const margin = insetsOf(child.margin);
     const natural = measureBox(child, ctx);
     const w = resolveExtent(child.size?.w, natural.w, available.w, ctx);
