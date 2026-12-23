@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { IconName } from '@drizztdourden08/tessera/primitives';
 import type { Value } from '@rotp/hud';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { EngineToggleProps } from './EngineToggle.type';
 
 type GapAxis = 'x' | 'y';
 
@@ -22,8 +23,8 @@ interface OverlaySide {
 }
 
 interface LayoutSettingsProps {
-  engine: 'flex' | 'grid';
-  onSetEngine: (next: string) => void;
+  engine: EngineToggleProps['value'];
+  onSetEngine: EngineToggleProps['onChange'];
   overlay: OverlaySide;
   gap: readonly GapCell[];
   onGap: (axis: GapAxis, next: Value) => void;

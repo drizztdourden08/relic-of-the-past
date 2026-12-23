@@ -1,14 +1,13 @@
 /* @layer shared-hud @kind constants */
 import { HUD_NOTICE_TEXTS } from '../../data/variables';
+import { HUD_NOTICE_ANCHORS, HUD_NOTICE_STACKS, choiceValues } from '../../schema';
 import type { HudNoticeAnchor, HudNoticeStack } from '../../types/hud-notices';
 
 const NOTICE_TEXTS: readonly string[] = HUD_NOTICE_TEXTS.map(({ name }) => name);
 
-const NOTICE_ANCHORS: readonly HudNoticeAnchor[] = [
-  'top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right',
-];
+const NOTICE_ANCHORS: readonly HudNoticeAnchor[] = choiceValues(HUD_NOTICE_ANCHORS);
 
-const NOTICE_STACKS: readonly HudNoticeStack[] = ['down', 'up'];
+const NOTICE_STACKS: readonly HudNoticeStack[] = choiceValues(HUD_NOTICE_STACKS);
 
 const NOTICES_PATH = 'layout.notices';
 

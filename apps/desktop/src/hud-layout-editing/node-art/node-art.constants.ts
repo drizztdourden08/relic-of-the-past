@@ -3,9 +3,9 @@ import type { IconName } from '@drizztdourden08/tessera/primitives';
 
 const PLACEHOLDERS: Readonly<Record<string, IconName | undefined>> = {
   text: 'type', shape: 'heart', slot: 'square', spacer: 'arrow-left-right', repeat: 'copy', switch: 'split',
-  button: 'circle-dot', countdown: 'clock', container: 'layout-list',
+  button: 'circle-dot', countdown: 'clock', container: 'layout-list', picture: 'image', page: 'app-window',
+  link: 'link', bar: 'menu', hero: 'person-standing', snapshot: 'camera', part: 'puzzle',
 };
-
 const UNKNOWN_ART: IconName = 'circle-help';
 const BLANK_ART: IconName = 'circle';
 

@@ -8,6 +8,9 @@ import { LIST_TABLE, SORT_TABLE } from './tables/list-tables.constants';
 import { MENU_PARTS, POSE_TABLE } from './tables/menu-parts.constants';
 import { MENU_TABLE, PAGE_TABLE, QUICK_TABLE, VEIL_TABLE } from './tables/menu-tables.constants';
 import { NODE_TABLE } from './tables/node-table.constants';
+import {
+  NOTICES_TABLE, NOTICE_PLACE_TABLE, NOTICE_SHOW_TABLE, NOTICE_TIMING_TABLE,
+} from './tables/notice-tables.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
 import { FRAME_TABLE } from './tables/style-tables.constants';
 import type { HudInputKind } from '../types';
@@ -47,6 +50,10 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   veil: fieldsOf(VEIL_TABLE),
   pose: fieldsOf(POSE_TABLE),
   frame: fieldsOf(FRAME_TABLE),
+  notices: fieldsOf(NOTICES_TABLE),
+  'notice-show': fieldsOf(NOTICE_SHOW_TABLE),
+  'notice-place': fieldsOf(NOTICE_PLACE_TABLE),
+  'notice-timing': fieldsOf(NOTICE_TIMING_TABLE),
 };
 
 export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_ELEMENT_KINDS, HUD_INPUT_KINDS, HUD_NODE_FIELDS, HUD_TABLES };

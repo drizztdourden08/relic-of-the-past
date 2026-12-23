@@ -4,6 +4,7 @@ import { useEditorPacks } from './useEditorPacks';
 import { useLayoutInUseChoice } from './useLayoutInUseChoice';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { DEFAULT_LAYOUT, validateLayout } from '@rotp/hud';
+import { useHudWords } from '@app/hooks/useHudWords';
 import { usePlacedLayout } from '@app/views/HudLayoutView';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useGlyphPacks } from './useGlyphPacks';
@@ -16,6 +17,7 @@ import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
 import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
+import { ownNodesOf } from './node-marks';
 import { slotLookup } from './flex-slots';
 import { solveLookup } from './grid-solve-lookup';
 import { EDITOR_GROUNDS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
@@ -53,11 +55,13 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const slots = schemes.selected?.slots ?? [];
 
   const sample = useSampleState({ packId, packs: glyphs.packs, slots, preview });
+  const words = useHudWords();
   const ctx = useMemo(
-    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
-    [sample.dataScope, sample.filledSlots, sample.hearts],
+    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope, words }),
+    [sample.dataScope, sample.filledSlots, sample.hearts, words],
   );
   const placed = usePlacedLayout(root.doc, sample.view, ctx);
+  const own = useMemo(() => ownNodesOf(root.doc, placed.all), [placed.all, root.doc]);
   const gridSolve = useMemo(() => solveLookup(placed.all, ctx), [ctx, placed.all]);
   const flexSlots = useMemo(() => slotLookup(placed.all), [placed.all]);
 
@@ -77,7 +81,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   return {
     glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
-    sample, placed, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
+    sample, words, placed, own, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
   };
 };
 

@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-import type { HudList, HudPress, HudWords } from '../hud-interact';
+import type { HudList, HudMenuPress, HudPress, HudWords } from '../hud-interact';
 import type { HudEnterExitTransition } from '../hud-motion';
 import type { HudContainer } from '../hud-node';
 import type { Paint, Value } from '../hud-value';
@@ -34,6 +34,10 @@ interface HudQuickMenu {
   root: HudContainer;
   onRelease: 'use' | 'pick' | 'nothing';
   game: 'stop' | 'slow' | 'run';
+  slowStep?: Value;
+  cancel?: HudMenuPress;
+  repeatDelay?: Value;
+  repeatEvery?: Value;
   veil?: HudMenuVeil;
   playHud?: 'keep' | 'hide' | string[];
 }

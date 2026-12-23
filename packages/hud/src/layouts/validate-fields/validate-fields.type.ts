@@ -6,7 +6,7 @@ interface FieldSite { path: string; ctx: NodeContext }
 
 type FieldReader = (raw: unknown, field: HudField, site: FieldSite) => unknown;
 
-type NestedFieldType = 'action' | 'object' | 'objects' | 'root' | 'custom';
+type NestedFieldType = 'action' | 'object' | 'objects' | 'lists' |'root' | 'custom';
 
 type FlatFieldType = Exclude<HudFieldType, NestedFieldType>;
 

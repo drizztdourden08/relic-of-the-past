@@ -19,7 +19,7 @@ type HudAction =
   | { do: 'step-sort'; list: string }
   | { do: 'save' }
   | { do: 'save-quit' }
-  | { do: 'options' }
+  | { do: 'options'; to?: string }
   | { do: 'close' };
 
 interface HudPress {

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { GlyphPack } from '@rotp/input-mapping';
-import type { HudLayout, HudNode } from '@rotp/hud';
+import type { HudLayout, HudNode, HudPart } from '@rotp/hud';
 
 interface EditorToolbarProps {
   insert: (node: HudNode) => void;
@@ -10,6 +10,7 @@ interface EditorToolbarProps {
   slotNumbers: readonly number[];
   glyphPacks: readonly GlyphPack[];
   targetLabel: string;
+  parts?: Readonly<Record<string, HudPart>>;
 }
 
 export type { EditorToolbarProps };

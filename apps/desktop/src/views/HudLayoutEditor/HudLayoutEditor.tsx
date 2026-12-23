@@ -50,6 +50,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 slotNumbers={sample.slots.map((slot) => slot.index)}
                 glyphPacks={glyphs.packs}
                 targetLabel={targetTitle(root.doc, target, t, sample.slots)}
+                parts={layout.parts}
               />
 
               <EditorBody editor={editor} />

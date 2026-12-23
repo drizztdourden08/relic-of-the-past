@@ -26,11 +26,11 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const { doc, placed, drawn, sample, ground, edits, frame, showGrid } = props;
+  const { doc, placed, drawn, sample, words, ground, edits, frame, showGrid } = props;
   const overlayTarget = overlayTargetFor(placed, edits.selectedId);
   const ctx = useMemo(
-    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
-    [sample.dataScope, sample.filledSlots, sample.hearts],
+    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope, words }),
+    [sample.dataScope, sample.filledSlots, sample.hearts, words],
   );
   const { stageRef, scale, origin } = frame;
   const preview = useMotionPreview();
@@ -49,6 +49,7 @@ const EditorStage = (props: EditorStageProps) => {
         content={sample.content}
         spritesBase={sample.spritesBase}
         dataScope={sample.dataScope}
+        words={words}
         clockOverrideMs={preview?.nowMs ?? null}
       />
       {overlayTarget && (

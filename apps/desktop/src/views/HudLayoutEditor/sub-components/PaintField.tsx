@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box, Field, Flex, Icon, IconButton } from '@drizztdourden08/tessera/primitives';
+import { NAME_MARK } from '@app/hud-layout-editing/palette';
 import { PaintBody } from './PaintBody';
 import type { Paint } from '@rotp/hud';
 import { HUD_BLACK } from '../HudLayoutEditor.constants';
@@ -12,16 +13,17 @@ const modeOf = (paint: Paint): PaintMode => {
   return 'gradient' in paint ? 'gradient' : 'image';
 };
 
-const hexOf = (paint: Paint): string => (typeof paint === 'string' && HEX_RE.test(paint) ? paint : HUD_BLACK);
+const isColor = (paint: Paint): paint is string =>
+  typeof paint === 'string' && (paint.startsWith(NAME_MARK) || HEX_RE.test(paint));
 
 const PaintField = (props: PaintFieldProps) => {
   const t = useT();
+  const text = useText();
   const { label, value, onChange, scope, insideRepeat, kinds } = props;
   const mode = modeOf(value);
   const showKinds = kinds === true || typeof value !== 'string';
-  const hex = hexOf(value);
+  const hex = isColor(value) ? value : HUD_BLACK;
 
-  const text = useText();
   const setMode = (next: PaintMode): void => {
     if (next === mode) return;
     if (next === 'color') onChange(typeof value === 'string' ? value : hex);

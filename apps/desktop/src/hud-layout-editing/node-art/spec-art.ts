@@ -1,26 +1,21 @@
 /* @layer renderer-components @kind logic */
 import { glyphArtUrl } from '../glyph-art';
+import { shortValue } from '../new-node/short-value';
+import { typeName } from '../new-node/type-name';
 import { BLANK_ART, PLACEHOLDERS, UNKNOWN_ART } from './node-art.constants';
-import { PLAIN_TYPES } from './spec-art.constants';
 import { spriteLabel } from './sprite-label';
 import { spriteUrl } from './sprite-url';
 import type { GlyphPack } from '@rotp/input-mapping';
 import type { HudElementSpec } from '@rotp/hud';
 import type { SpecOf } from '../element-spec.type';
-import { typeName } from '../new-node/type-name';
 import type { Translate } from '../translate.type';
 import type { NodeArt } from './node-art.type';
-import type { PlainSpec } from './spec-art.type';
-
-const isPlain = (spec: HudElementSpec): spec is PlainSpec => PLAIN_TYPES.has(spec.type);
 
 const glyphArt = (spec: SpecOf<'glyph'>, packs: readonly GlyphPack[], t: Translate): NodeArt => {
-  if (spec.slot !== undefined) return { icon: PLACEHOLDERS.slot ?? BLANK_ART, name: t('hud-editing:art.glyph-slot', { slot: spec.slot }) };
-  return {
-    src: glyphArtUrl(packs, spec.pack, spec.position ?? ''),
-    icon: UNKNOWN_ART,
-    name: spec.position ?? t('hud-editing:art.none'),
-  };
+  const icon = PLACEHOLDERS.slot ?? BLANK_ART;
+  if (spec.slot !== undefined) return { icon, name: t('hud-editing:art.glyph-slot', { slot: shortValue(spec.slot) }) };
+  if (!spec.position) return { icon, name: t('hud-editing:label.glyph-entry') };
+  return { src: glyphArtUrl(packs, spec.pack, spec.position), icon: UNKNOWN_ART, name: spec.position };
 };
 
 const buttonArt = (spec: SpecOf<'button'>, packs: readonly GlyphPack[]): NodeArt => {
@@ -31,20 +26,21 @@ const buttonArt = (spec: SpecOf<'button'>, packs: readonly GlyphPack[]): NodeArt
   return { ...art, icon: PLACEHOLDERS.button ?? BLANK_ART };
 };
 
+const spriteArt = ({ file }: SpecOf<'sprite'>): NodeArt =>
+  (typeof file === 'string'
+    ? { src: spriteUrl(file), icon: UNKNOWN_ART, name: spriteLabel(file) }
+    : { icon: PLACEHOLDERS.picture ?? BLANK_ART, name: file.name });
+
 const specArt = (spec: HudElementSpec, packs: readonly GlyphPack[], t: Translate): NodeArt => {
-  const kind: string = spec.type;
-  const plain = { icon: PLACEHOLDERS[kind] ?? BLANK_ART, name: typeName(t, kind) };
-  if (isPlain(spec)) return plain;
+  const icon = PLACEHOLDERS[spec.type] ?? BLANK_ART;
   switch (spec.type) {
-    case 'sprite':
-      return { src: spriteUrl(spec.file), icon: UNKNOWN_ART, name: spriteLabel(spec.file) };
+    case 'sprite': return spriteArt(spec);
     case 'glyph': return glyphArt(spec, packs, t);
     case 'button': return buttonArt(spec, packs);
-    case 'shape':
-      return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: spec.shape };
-    case 'slot':
-      return { icon: PLACEHOLDERS.slot ?? BLANK_ART, name: t('hud-editing:label.slot', { index: spec.index }) };
-    default: return plain;
+    case 'shape': return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: spec.shape };
+    case 'slot': return { icon, name: t('hud-editing:label.slot', { index: shortValue(spec.index) }) };
+    case 'part': return { icon, name: spec.name };
+    default: return { icon, name: typeName(t, spec.type) };
   }
 };
 

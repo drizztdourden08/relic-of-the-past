@@ -3,6 +3,7 @@ import { HUD_TABLES } from '../../schema';
 import { actionAt } from './action-at';
 import { entryContext } from './entry-context';
 import { FLAT_READERS } from './flat-readers.constants';
+import { listsAt } from './lists-at';
 import { objectAt } from './object-at';
 import type { HudField } from '../../schema';
 import type { FieldReader, FieldSite } from './validate-fields.type';
@@ -27,6 +28,7 @@ const readField: FieldReader = (raw, field, site) => {
   if (field.type === 'custom' || field.type === 'root') return undefined;
   if (field.type === 'object') return readObject(raw, field, site);
   if (field.type === 'objects') return readObjects(raw, field, site);
+  if (field.type === 'lists') return listsAt(raw, site, (entry, at) => readObject(entry, field, at));
   if (field.type === 'action') return actionAt(raw, site, readFields);
   return FLAT_READERS[field.type](raw, field, site);
 };

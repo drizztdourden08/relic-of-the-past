@@ -47,7 +47,15 @@ const ACTION_TABLE: HudActionTable = {
   },
   save: { label: { key: 'hud:schema.action.save' }, fields: {} },
   'save-quit': { label: { key: 'hud:schema.action.save-quit' }, fields: {} },
-  options: { label: { key: 'hud:schema.action.options' }, fields: {} },
+  options: {
+    label: { key: 'hud:schema.action.options' },
+    fields: {
+      to: {
+        type: 'app-page', group: 'buttons', default: 'game/picture', label: { key: 'hud:schema.action.to-settings' },
+        note: { key: 'hud:schema.action.to-settings.note' },
+      },
+    },
+  },
   close: { label: { key: 'hud:schema.action.close' }, fields: {} },
 };
 

@@ -7,17 +7,22 @@ import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
 import type { EditorToolbarProps } from './EditorToolbar.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
 
+const MENU_GROUPS: readonly string[] = ['menu', 'parts'];
+const NO_PARTS = {};
+
 const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
   const text = useText();
   const {
-    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel,
+    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts = NO_PARTS,
   } = props;
   const { bar, openKey, close, toggle } = useToolbarMenu();
   const snapping = useHudEditorViewStore((s) => s.snappingEnabled);
   const toggleSnapping = useHudEditorViewStore((s) => s.toggleSnapping);
-  const groups = buildToolbarGroups({ insert, t });
+  const deps = { insert, t, parts };
+  const groups = buildToolbarGroups(deps);
   const groupItems = (key: string) => groups.find((group) => group.key === key)?.items ?? [];
+  const menuGroups = groups.filter(({ key, items }) => MENU_GROUPS.includes(key) && items.length > 0);
 
   return (
     <Box ref={bar} className="hud-toolbar" role="toolbar" aria-label={t('hud-editor:editor-toolbar.aria.insert')}>
@@ -41,12 +46,18 @@ const EditorToolbar = (props: EditorToolbarProps) => {
 
       <ToolbarMenu icon={TOOLBAR_ICONS.dynamics} label={t('hud-editor:editor-toolbar.label.dynamics')} items={groupItems('dynamics')}
         open={openKey === 'dynamics'} onToggle={() => toggle('dynamics')} onClose={close} />
+      {menuGroups.map(({ key, icon, label, items }) => (
+        <ToolbarMenu
+          key={key} icon={icon} label={label} items={items}
+          open={openKey === key} onToggle={() => toggle(key)} onClose={close}
+        />
+      ))}
 
       <Box className="hud-toolbar__sep" />
 
       <ToolbarMenu
         icon={TOOLBAR_ICONS.preset} label={t('hud-editor:editor-toolbar.label.preset')}
-        items={[...subtreePresetItems({ insert, t }, text), { separator: true }, ...presetItems(layouts, draftId, onStartFrom, t)]}
+        items={[...subtreePresetItems(deps, text), { separator: true }, ...presetItems(layouts, draftId, onStartFrom, t)]}
         open={openKey === 'preset'} onToggle={() => toggle('preset')} onClose={close}
       />
 

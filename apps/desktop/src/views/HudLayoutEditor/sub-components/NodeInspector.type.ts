@@ -15,6 +15,7 @@ interface NodeInspectorProps {
   reflowWarnings: readonly ReflowWarning[];
 }
 
-type InspectorSectionKey = 'identity' | 'placement' | 'layout' | 'sizeBox' | 'appearance' | 'content' | 'data' | 'motion';
+type InspectorSectionKey =
+  'identity' | 'placement' | 'layout' | 'sizeBox' | 'appearance' | 'content' | 'focus' | 'states' | 'data' | 'motion';
 
 export type { InspectorSectionKey, NodeInspectorProps };

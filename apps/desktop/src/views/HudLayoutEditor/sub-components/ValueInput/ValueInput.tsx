@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import './ValueInput.css';
 import { Box, Field } from '@drizztdourden08/tessera/primitives';
+import { useKnownNames } from '@app/hud-layout-editing/layout-refs';
 import { readFormula } from './behavior/read-formula';
 import { usePromoteOverlay } from './behavior/usePromoteOverlay';
 import { valueErrorOf } from './behavior/value-error-of';
@@ -15,11 +16,12 @@ import { useText } from '@drizztdourden08/brock-react';
 const ValueInput = (props: ValueInputProps) => {
   const text = useText();
   const {
-    label, value, onChange, onClear, scope, insideRepeat = false, extraNames, role = 'number',
+    label, value, onChange, onClear, scope, insideRepeat = false, extraNames: ownNames, role = 'number',
     min, max, step = 1, placeholder, hint, readOnly = false, derivedFrom,
     className = '', 'aria-label': ariaLabel,
   } = props;
 
+  const extraNames = useKnownNames(insideRepeat, ownNames);
   const field = useValueInput({ value, onChange, onClear, step, min, max });
   const reading = readFormula({ expr: field.expr, scope, insideRepeat, extraNames });
   const promote = usePromoteOverlay(field.focused, field.formula, field.inputRef);
