@@ -4,7 +4,6 @@ import type { WalkZipOptions } from './archive.type';
 
 const baseName = (path: string): string => path.split('/').pop() ?? path;
 
-/** Hands over one unpacked file at a time, so a large archive is never held unpacked as a whole. */
 const walkZip = async (bytes: Uint8Array, options: WalkZipOptions): Promise<number> => {
   const { accept = () => true, onEntry } = options;
   const zip = await JSZip.loadAsync(bytes);

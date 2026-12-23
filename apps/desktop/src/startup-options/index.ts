@@ -4,4 +4,4 @@ export { effectiveStartup } from './effective-startup';
 export { findStartupProfile } from './find-startup-profile';
 export { readStartupOptions } from './read-startup-options';
 export { writeStartupOptions } from './write-startup-options';
-export type { EffectiveStartup, StartupLoad, StartupOptions } from './startup-options.type';
+export type { StartupLoad, StartupOptions } from './startup-options.type';
