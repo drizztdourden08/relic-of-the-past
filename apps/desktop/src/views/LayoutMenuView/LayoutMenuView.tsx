@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind component */
 import { usePlayClock } from '@app/hud/play-time';
+import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
 import { useMenuFade } from './behavior/useMenuFade';
 import { useMenuHero } from './behavior/useMenuHero';
@@ -12,6 +13,7 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
   const { menu } = props;
 
   usePlayClock();
+  const layoutId = useHudLayoutStore((s) => s.layout.id);
   const open = useMenuOpen();
   const relay = useMenuTaps();
   const { drawn, session, style } = useMenuFade({ open, enter: menu.enter, exit: menu.exit });
@@ -20,7 +22,15 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
 
   if (!drawn) return null;
   return (
-    <MenuSession key={session} menu={menu} open={open} style={style} relay={relay} hero={hero} snapshot={snapshot} />
+    <MenuSession
+      key={`${layoutId}:${session}`}
+      menu={menu}
+      open={open}
+      style={style}
+      relay={relay}
+      hero={hero}
+      snapshot={snapshot}
+    />
   );
 };
 
