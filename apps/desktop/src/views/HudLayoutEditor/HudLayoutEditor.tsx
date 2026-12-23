@@ -6,8 +6,10 @@ import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-edi
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
 import { targetLabel } from '@app/hud-layout-editing/node-name';
 import { EDITOR_GROUNDS, INSPECTOR_PANEL, OUTLINE_PANEL } from './HudLayoutEditor.constants';
+import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
 import { InspectorRail } from './sub-components/InspectorRail';
+import { LayoutNameDialog } from './sub-components/LayoutNameDialog';
 import { OutlinePanel } from './sub-components/OutlinePanel';
 import { StageColumn } from './sub-components/StageColumn';
 import './HudLayoutEditor.css';
@@ -17,7 +19,7 @@ import { useT } from '@drizztdourden08/brock-react';
 const HudLayoutEditor = (props: HudLayoutEditorProps) => {
   const t = useT();
   const editor = useHudLayoutEditor(props);
-  const { glyphs, draft, edits, setRatioId, ground, setGround, layout, ratio, slots, target } = editor;
+  const { glyphs, draft, edits, actions, validation, setRatioId, ground, setGround, layout, ratio, slots, target } = editor;
 
   const motionPreview = useMotionPreviewState(useReducedMotion());
 
@@ -26,11 +28,26 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
       <Box className="hud-editor-portal">
         <DensityScope density="compact">
             <Box className="hud-editor">
+              <EditorTitleBar
+                layout={layout}
+                dirty={draft.dirty}
+                busy={draft.busy}
+                errors={validation.errors}
+                canUndo={draft.canUndo}
+                canRedo={draft.canRedo}
+                onBack={actions.leave}
+                onUndo={draft.undo}
+                onRedo={draft.redo}
+                onRename={() => actions.naming.askRename(layout)}
+                onSave={() => { void actions.save(); }}
+                onSaveAs={actions.naming.askSaveAs}
+              />
+              <LayoutNameDialog naming={actions.naming} />
               <EditorToolbar
                 insert={edits.insert}
                 layouts={draft.layouts}
                 draftId={layout.id}
-                onStartFrom={draft.startFrom}
+                onStartFrom={actions.open}
                 slotNumbers={slots.map((slot) => slot.index)}
                 glyphPacks={glyphs.packs}
                 ratio={ratio}

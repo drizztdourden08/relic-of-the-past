@@ -6,6 +6,8 @@ import { usePlacedLayout } from '@app/views/HudLayoutView';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useT } from '@drizztdourden08/brock-react';
 import { useGlyphPacks } from './useGlyphPacks';
+import { useEditorKeys } from './useEditorKeys';
+import { useLayoutActions } from './useLayoutActions';
 import { useLayoutDraft } from './useLayoutDraft';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
@@ -35,6 +37,8 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const draft = useLayoutDraft(openId.current, committed);
   const edits = useNodeEdits(draft.apply);
+  const actions = useLayoutActions(draft);
+  useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
   const [ratioId, setRatioId] = useState(EDITOR_RATIOS[0].id);
   const [ground, setGround] = useState(EDITOR_GROUNDS[0]?.file ?? '');
@@ -75,7 +79,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const validation = useMemo(() => validateLayout(layout), [layout]);
 
   return {
-    glyphs, draft, edits, setRatioId, ground, setGround, layout, packId, ratio, slots,
+    glyphs, draft, edits, actions, setRatioId, ground, setGround, layout, packId, ratio, slots,
     sample, placed, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
   };
 };
