@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
-import { playMinutes } from '@app/hud/play-time';
+import { playMinutes } from '@app/game/session-tracker';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';

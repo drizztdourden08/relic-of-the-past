@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind component */
 import { useMemo } from 'react';
-import { usePlayClock } from '@app/hud/play-time';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { menuShowsSnapshot } from './behavior/menu-shows-snapshot';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
@@ -15,7 +14,6 @@ import type { LayoutMenuViewProps } from './LayoutMenuView.type';
 const LayoutMenuView = (props: LayoutMenuViewProps) => {
   const { menu } = props;
 
-  usePlayClock();
   const layoutId = useHudLayoutStore((s) => s.layout.id);
   const open = useMenuOpen();
   const relay = useMenuTaps();
