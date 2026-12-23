@@ -1,10 +1,11 @@
 /* @layer renderer-components @kind types */
-import type { ModernSlot } from '@rotp/game-data';
+import type { ModernBindings, ModernSlot } from '@rotp/game-data';
 
 interface EditorScheme {
   id: string;
   name: string;
   deviceType: 'gamepad' | 'keyboard';
+  core: ModernBindings['core'];
   slots: readonly ModernSlot[];
   layoutId: string;
 }

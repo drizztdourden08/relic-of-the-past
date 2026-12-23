@@ -6,6 +6,7 @@ import { ContainerOverlay } from './ContainerOverlay';
 import { StageFlexEcho } from './StageFlexEcho';
 import { StageGridEcho } from './StageGridEcho';
 import { StageDragLayer } from './StageDragLayer';
+import { measureOf } from '@app/hud-layout-editing/measure-of';
 import { useMotionPreview } from '@app/hud-layout-editing/motion-preview';
 import { StageBackdrop } from './StageBackdrop';
 import { StageDistances } from './StageDistances';
@@ -26,12 +27,9 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const { doc, placed, drawn, sample, words, ground, edits, frame, showGrid } = props;
+  const { doc, placed, drawn, sample, words, menu, ground, edits, frame, showGrid } = props;
   const overlayTarget = overlayTargetFor(placed, edits.selectedId);
-  const ctx = useMemo(
-    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope, words }),
-    [sample.dataScope, sample.filledSlots, sample.hearts, words],
-  );
+  const ctx = useMemo(() => measureOf(sample, words), [sample, words]);
   const { stageRef, scale, origin } = frame;
   const preview = useMotionPreview();
 
@@ -50,6 +48,7 @@ const EditorStage = (props: EditorStageProps) => {
         spritesBase={sample.spritesBase}
         dataScope={sample.dataScope}
         words={words}
+        menu={menu}
         clockOverrideMs={preview?.nowMs ?? null}
       />
       {overlayTarget && (
