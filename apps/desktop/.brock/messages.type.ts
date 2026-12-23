@@ -4230,6 +4230,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:shape-steps.color': Record<never, never>;
     'hud-editor:shape-steps.remove': { n: string | number };
     'hud-editor:shape-steps.add': Record<never, never>;
+    'hud-items:dungeon.place': { place: string | number };
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;

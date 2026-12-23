@@ -14,6 +14,7 @@ import app_sv_game_states from '../../src/locales/sv/game-states.json';
 import app_sv_hub_contracts from '../../src/locales/sv/hub-contracts.json';
 import app_sv_hud_editing from '../../src/locales/sv/hud-editing.json';
 import app_sv_hud_editor from '../../src/locales/sv/hud-editor.json';
+import app_sv_hud_items from '../../src/locales/sv/hud-items.json';
 import app_sv_hud from '../../src/locales/sv/hud.json';
 import app_sv_i18n from '../../src/locales/sv/i18n.json';
 import app_sv_input from '../../src/locales/sv/input.json';
@@ -88,6 +89,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'hub-contracts', kind: 'app', messages: app_sv_hub_contracts },
   { locale: 'sv', namespace: 'hud-editing', kind: 'app', messages: app_sv_hud_editing },
   { locale: 'sv', namespace: 'hud-editor', kind: 'app', messages: app_sv_hud_editor },
+  { locale: 'sv', namespace: 'hud-items', kind: 'app', messages: app_sv_hud_items },
   { locale: 'sv', namespace: 'hud', kind: 'app', messages: app_sv_hud },
   { locale: 'sv', namespace: 'i18n', kind: 'app', messages: app_sv_i18n },
   { locale: 'sv', namespace: 'input', kind: 'app', messages: app_sv_input },
