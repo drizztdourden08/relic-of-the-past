@@ -1,45 +1,35 @@
 /* @layer renderer-hud @kind component */
-import {
-  FLAT_BAR_FILL_MS, FLAT_BAR_INSET, FLAT_BAR_LINE, FLAT_BAR_LINE_OPACITY, FLAT_BAR_LINE_WIDTH,
-  FLAT_BAR_TRACK, FLAT_BAR_TRACK_OPACITY,
-} from './HudFlatBar.constants';
+import { FLAT_BAR_FILL_MS } from './HudFlatBar.constants';
 import type { HudFlatBarProps } from './HudFlatBar.type';
 
 const HudFlatBar = (props: HudFlatBarProps) => {
-  const { width, height, fraction, fillColor, scale } = props;
+  const { width, height, fraction, colors, outline, scale } = props;
 
   const filled = Math.min(Math.max(fraction, 0), 1);
-  const half = FLAT_BAR_LINE_WIDTH / 2;
-  const innerW = width - FLAT_BAR_INSET * 2;
-  const innerH = height - FLAT_BAR_INSET * 2;
+  const line = outline?.width ?? 0;
+  const innerW = Math.max(0, width - line * 4);
+  const innerH = Math.max(0, height - line * 4);
+  const track = { x: line / 2, y: line / 2, width: width - line, height: height - line, rx: (height - line) / 2 };
 
   return (
     <svg
       width={width * scale}
       height={height * scale}
       viewBox={`0 0 ${width} ${height}`}
-      style={{ display: 'block' }}
+      style={{ display: 'block', overflow: 'visible' }}
       aria-hidden
     >
+      {outline && outline.rimWidth > 0 && (
+        <rect {...track} fill="none" stroke={colors.rim} strokeWidth={outline.rimWidth} />
+      )}
+      <rect {...track} fill={colors.empty} stroke={outline?.color} strokeWidth={line} />
       <rect
-        x={half}
-        y={half}
-        width={width - FLAT_BAR_LINE_WIDTH}
-        height={height - FLAT_BAR_LINE_WIDTH}
-        rx={(height - FLAT_BAR_LINE_WIDTH) / 2}
-        fill={FLAT_BAR_TRACK}
-        fillOpacity={FLAT_BAR_TRACK_OPACITY}
-        stroke={FLAT_BAR_LINE}
-        strokeWidth={FLAT_BAR_LINE_WIDTH}
-        strokeOpacity={FLAT_BAR_LINE_OPACITY}
-      />
-      <rect
-        x={FLAT_BAR_INSET}
-        y={FLAT_BAR_INSET}
+        x={line * 2}
+        y={line * 2}
         width={innerW * filled}
         height={innerH}
         rx={Math.min(innerH, innerW * filled) / 2}
-        fill={fillColor}
+        fill={colors.fill}
         style={{ transition: `width ${FLAT_BAR_FILL_MS}ms ease-out` }}
       />
     </svg>

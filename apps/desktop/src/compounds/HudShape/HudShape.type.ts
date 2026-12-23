@@ -9,4 +9,10 @@ interface HudShapeProps {
   scale: number;
 }
 
-export type { HudShapeProps };
+interface DrawnOutline {
+  width: number;
+  color: string;
+  rimWidth: number;
+}
+
+export type { DrawnOutline, HudShapeProps };

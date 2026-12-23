@@ -3,13 +3,26 @@ type HeartMode = 'original' | 'smooth';
 
 type HeartLook = 'glossy' | 'flat';
 
+interface HeartColors {
+  fill: string;
+  empty: string;
+  rim: string;
+}
+
+interface HeartOutline {
+  width: number;
+  color: string;
+  rimWidth: number;
+}
+
 interface HudHeartProps {
   fill: number;
   mode: HeartMode;
   armor?: number;
-  armorPercent?: number;
   scale: number;
   look?: HeartLook;
+  colors?: HeartColors;
+  outline?: HeartOutline;
 }
 
 interface HeartTint {
@@ -18,15 +31,11 @@ interface HeartTint {
   shade: string;
 }
 
-interface ArmorOutlineStep {
-  from: number;
-  color: string;
-}
-
 interface HeartLayersProps {
   clipId: string;
   tint: HeartTint;
-  outline: string;
+  colors: HeartColors;
+  outline?: HeartOutline;
 }
 
-export type { ArmorOutlineStep, HeartLayersProps, HeartMode, HeartTint, HudHeartProps };
+export type { HeartColors, HeartLayersProps, HeartMode, HeartTint, HudHeartProps };

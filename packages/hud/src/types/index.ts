@@ -41,7 +41,9 @@ export type {
   HudButtonState,
   HudButtonVerb,
 } from './hud-button';
-export type { HudShapeKind, HudShapeLook, HudShapeSpec } from './hud-shape';
+export type {
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+} from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {
   HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop, HudEasing, HudEnterExitProperty,

@@ -73,9 +73,40 @@
                         "from": "data",
                         "expr": "item"
                       },
-                      "armorPercent": {
-                        "from": "data",
-                        "expr": "armor_percent"
+                      "colors": {
+                        "fill": "#e0283c",
+                        "empty": "rgba(20, 4, 7, 0.45)",
+                        "rim": "#140407"
+                      },
+                      "outline": {
+                        "width": 0.55,
+                        "rimWidth": 1.2,
+                        "of": {
+                          "from": "data",
+                          "expr": "armor_percent"
+                        },
+                        "steps": [
+                          {
+                            "from": 0,
+                            "color": "#ffffff"
+                          },
+                          {
+                            "from": 25,
+                            "color": "#a9d4ff"
+                          },
+                          {
+                            "from": 50,
+                            "color": "#4f9dff"
+                          },
+                          {
+                            "from": 75,
+                            "color": "#ffc83d"
+                          },
+                          {
+                            "from": 100,
+                            "color": "#c98bff"
+                          }
+                        ]
                       }
                     },
                     "size": {
@@ -101,6 +132,20 @@
               "fill": {
                 "from": "data",
                 "expr": "magic_current / magic_max"
+              },
+              "colors": {
+                "fill": "#00d800",
+                "empty": "rgba(16, 16, 16, 0.45)",
+                "rim": "#101010"
+              },
+              "outline": {
+                "width": 0.5,
+                "steps": [
+                  {
+                    "from": 0,
+                    "color": "rgba(244, 236, 236, 0.85)"
+                  }
+                ]
               }
             },
             "size": {
