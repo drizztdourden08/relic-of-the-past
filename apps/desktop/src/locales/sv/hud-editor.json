@@ -619,7 +619,6 @@
   "packs.copied": "Skapade {name}. Du kan redigera den nu.",
   "packs.deleted": "Raderade {name}.",
   "packs.delete-failed": "{name} kunde inte raderas.",
-  "packs.open-failed": "{name} importerades inte. {reason}",
   "packs.exported": "Exporterade {name}.",
   "packs.export-title": "Exportera denna HUD",
   "packs.export-message": "Filen innehåller layouten, dess formgivna meddelanden och dess knappbilder. Inget laddas upp.",

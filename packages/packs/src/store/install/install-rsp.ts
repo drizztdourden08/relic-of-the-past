@@ -1,14 +1,15 @@
 /* @layer shared-store @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
-import { parseRsp, isRspName } from '../../link-sprites/parse-rsp';
+import { parseRsp, isRspName, rspProblemOf } from '../../link-sprites/parse-rsp';
 import {
   deleteLinkSprite, freeSpriteName, readLinkSprite, safeFileName, writeLinkSprite,
 } from '../../link-sprites/link-sprites';
+import { PackFileError } from '@rotp/hub-contracts';
 import type { InstallProgress, PackInstaller } from '@rotp/hub-contracts';
 
 const install = async (bytes: Uint8Array, files: FileStore, onProgress: (p: InstallProgress) => void) => {
   const sheet = await parseRsp(bytes);
-  if (!sheet) throw new Error('This download is not a readable sprite pack.');
+  if (!sheet) throw new PackFileError(await rspProblemOf(bytes), 'This download is not a readable sprite pack.');
   const ownName = safeFileName(`${sheet.meta.name || 'sprite'}.rsp`);
   const name = await freeSpriteName(files, ownName);
   onProgress({ phase: 'unpack', done: 0, total: 1 });

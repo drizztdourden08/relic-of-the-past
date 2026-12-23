@@ -619,7 +619,6 @@
   "packs.copied": "Utworzono {name}. Możesz go teraz edytować.",
   "packs.deleted": "Usunięto {name}.",
   "packs.delete-failed": "Nie udało się usunąć {name}.",
-  "packs.open-failed": "Nie zaimportowano {name}. {reason}",
   "packs.exported": "Wyeksportowano {name}.",
   "packs.export-title": "Eksportuj ten HUD",
   "packs.export-message": "Plik zawiera układ, jego ostylowane powiadomienia i obrazki przycisków. Nic nie jest wysyłane do sieci.",

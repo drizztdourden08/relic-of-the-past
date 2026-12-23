@@ -1,0 +1,21 @@
+/* @layer renderer-appshell @kind hook */
+import { useCallback } from 'react';
+import { useT, useText } from '@drizztdourden08/brock-react';
+import { toast } from '@drizztdourden08/tessera/composites';
+import type { FailedDocument } from '@app/ipc';
+import { failedDocumentReason } from './failed-document-reason';
+
+const FAILED_TOAST_MS = 12000;
+
+const useFailedDocumentToast = (): ((failed: FailedDocument) => void) => {
+  const t = useT();
+  const text = useText();
+
+  return useCallback((failed: FailedDocument) => {
+    const { file } = failed;
+    const message = t('views-game-session:openFailed.message', { name: file, reason: text(failedDocumentReason(failed)) });
+    toast({ id: `document-failed:${file}`, message, variant: 'danger', duration: FAILED_TOAST_MS });
+  }, [t, text]);
+};
+
+export { useFailedDocumentToast };

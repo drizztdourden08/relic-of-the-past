@@ -619,7 +619,6 @@
   "packs.copied": "{name} gemaakt. Je kunt deze nu bewerken.",
   "packs.deleted": "{name} verwijderd.",
   "packs.delete-failed": "{name} kon niet worden verwijderd.",
-  "packs.open-failed": "{name} is niet geïmporteerd. {reason}",
   "packs.exported": "{name} geëxporteerd.",
   "packs.export-title": "Deze HUD exporteren",
   "packs.export-message": "Het bestand bevat de indeling, de vormgegeven meldingen en de knopafbeeldingen. Er wordt niets geüpload.",

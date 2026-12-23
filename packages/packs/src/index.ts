@@ -21,5 +21,7 @@ export { stockPaletteFrom } from './stock-player-sheet/stock-palette-from';
 export { TILES_KEY } from './stock-player-sheet/stock-player-sheet.constants';
 export { INSTALLERS } from './store/install/select-installer.constants';
 export { selectInstaller } from './store/install/select-installer';
+export { packFileProblemOf } from './store/pack-file-problem/pack-file-problem-of';
+export { unreadableFile } from './store/pack-file-problem/unreadable-file';
 export { toZsprBytes } from './zspr-write/zspr-write';
 export { isZspr, parseZspr } from './zspr';

@@ -619,7 +619,6 @@
   "packs.copied": "Creato {name}. Ora puoi modificarlo.",
   "packs.deleted": "Eliminato {name}.",
   "packs.delete-failed": "Impossibile eliminare {name}.",
-  "packs.open-failed": "{name} non è stato importato. {reason}",
   "packs.exported": "Esportato {name}.",
   "packs.export-title": "Esporta questo HUD",
   "packs.export-message": "Il file contiene il layout, i suoi avvisi con stile e le sue immagini dei pulsanti. Non viene caricato nulla in rete.",

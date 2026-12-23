@@ -619,7 +619,6 @@
   "packs.copied": "Made {name}. You can edit it now.",
   "packs.deleted": "Deleted {name}.",
   "packs.delete-failed": "{name} could not be deleted.",
-  "packs.open-failed": "{name} was not imported. {reason}",
   "packs.exported": "Exported {name}.",
   "packs.export-title": "Export this HUD",
   "packs.export-message": "The file holds the layout, its styled notices and its button pictures. Nothing is uploaded.",

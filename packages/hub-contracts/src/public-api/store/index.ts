@@ -30,6 +30,8 @@ export type { FirstEntry, FirstEntryFailure } from '../../store/manifest/read-fi
 export { entryData } from '../../store/manifest/zip-directory/entry-data';
 export { readZipDirectory } from '../../store/manifest/zip-directory/read-zip-directory';
 export type { ZipEntry } from '../../store/manifest/zip-directory/zip-directory.type';
+export { PackFileError } from '../../store/pack-file-error/pack-file-error';
+export type { PackFileProblem } from '../../store/pack-file-error/pack-file-error.type';
 export type { Install, Rating, Stars } from '../../store/rating-types/rating-types.type';
 export type { ListingEditState, Review, ReviewDecision, ReviewState } from '../../store/review-types/review-types.type';
 export { downloadSchema } from '../../store/schemas/download-schema';

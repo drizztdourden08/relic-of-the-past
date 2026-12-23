@@ -1,25 +1,18 @@
 /* @layer renderer-appshell @kind hook */
 import { useEffect } from 'react';
-import { requireHostApi, useT, useText } from '@drizztdourden08/brock-react';
-import { toast } from '@drizztdourden08/tessera/composites';
-import { failedDocumentReason } from './failed-document-reason';
-
-const FAILED_TOAST_MS = 12000;
+import { requireHostApi } from '@drizztdourden08/brock-react';
+import { useFailedDocumentToast } from './useFailedDocumentToast';
 
 const useFailedDocuments = (): void => {
-  const t = useT();
-  const text = useText();
+  const showFailed = useFailedDocumentToast();
 
   useEffect(() => {
     const show = async (): Promise<void> => {
-      for (const failed of await requireHostApi().takeFailedDocuments()) {
-        const message = t('hud-editor:packs.open-failed', { name: failed.file, reason: text(failedDocumentReason(failed)) });
-        toast({ id: `document-failed:${failed.file}`, message, variant: 'danger', duration: FAILED_TOAST_MS });
-      }
+      for (const failed of await requireHostApi().takeFailedDocuments()) showFailed(failed);
     };
     void show();
     return requireHostApi().onDocumentFailed(() => { void show(); });
-  }, [t, text]);
+  }, [showFailed]);
 };
 
 export { useFailedDocuments };

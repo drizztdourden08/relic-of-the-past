@@ -4310,7 +4310,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:packs.copied': { name: string | number };
     'hud-editor:packs.deleted': { name: string | number };
     'hud-editor:packs.delete-failed': { name: string | number };
-    'hud-editor:packs.open-failed': { name: string | number; reason: string | number };
     'hud-editor:packs.exported': { name: string | number };
     'hud-editor:packs.export-title': Record<never, never>;
     'hud-editor:packs.export-message': Record<never, never>;
@@ -8367,6 +8366,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:deleteRom.confirm': Record<never, never>;
     'views-game-session:toast.restartNeeded': Record<never, never>;
     'views-game-session:toast.enhancedFallback': Record<never, never>;
+    'views-game-session:openFailed.message': { name: string | number; reason: string | number };
+    'views-game-session:openFailed.unreadable': Record<never, never>;
+    'views-game-session:openFailed.wrongKind': Record<never, never>;
+    'views-game-session:openFailed.newer': Record<never, never>;
+    'views-game-session:openFailed.tooLarge': Record<never, never>;
+    'views-game-session:openFailed.damaged': Record<never, never>;
+    'views-game-session:openFailed.unknown': Record<never, never>;
     'views-input-tester:dialog.filed': Record<never, never>;
     'views-input-tester:dialog.title': Record<never, never>;
     'views-input-tester:step.about': Record<never, never>;

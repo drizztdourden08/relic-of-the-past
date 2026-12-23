@@ -198,8 +198,10 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
 - `apps/desktop/src/hud/hud-copy/` holds the copy rule. `copyRefusal` reads the licence, the same check
   the Hookshop does. The copy names its source in `credit`, and an export writes that as `basedOn` in
   `hud.json`. A Hookshop duplicate writes `basedOn` too.
-- A `.rhud` opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
-  The main window takes the failure and shows it in a toast. The other pack files only log theirs.
+- A pack file opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
+  The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
+  the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It
+  matches the texts of the `.rnames` and `.msul` readers, so a changed text there needs a changed pattern.
 - Deleting a pack points each control profile that used it back at the default layout.
 
 ## Adding a new HUD element
