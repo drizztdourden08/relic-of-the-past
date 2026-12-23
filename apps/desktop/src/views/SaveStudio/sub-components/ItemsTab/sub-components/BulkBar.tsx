@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Button, Flex, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import { clearChange } from '../behavior/clear-change';
 import { fillChange } from '../behavior/fill-change';
 import { maxChange } from '../behavior/max-change';
@@ -10,7 +10,7 @@ import type { FieldEditProps } from '../../../behavior/studio-tab.type';
 const BulkBar = ({ block, readOnly, change }: FieldEditProps) => {
   const t = useT();
 
-  const run = (build: (from: Uint8Array) => NewChange | null) => (): void => {
+  const run = (build: (from: Uint8Array) => ChangeRequest | null) => (): void => {
     const next = build(block);
     if (next !== null) change(next);
   };

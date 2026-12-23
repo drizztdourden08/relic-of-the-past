@@ -6,9 +6,7 @@ import {
   ARROWS_FIELD_ID, BOMBS_FIELD_ID, BOW_FIELD_ID, EMPTY_BOTTLE, HELD_ARROWS, HELD_BOMBS, LADDER_FIELDS, MIRROR_FIELD_ID, MIRROR_HELD,
   SIMPLE_FIELDS, SWORD_AND_SHIELD, SWORD_AND_SHIELD_RECEIVE_ID, VALUE_FIELDS,
 } from './presets.constants';
-import type { ItemGrant } from './preset.type';
-
-type NativeGrant = readonly [receiveItemId: number, grant: ItemGrant];
+import type { ItemGrant, NativeGrant } from './preset.type';
 
 const keysOf = <T extends object>(table: T): (keyof T)[] => Object.keys(table) as (keyof T)[];
 

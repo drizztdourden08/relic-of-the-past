@@ -1,15 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { ALL_SAVE_FIELDS, writeField } from '@rotp/game-core';
 import { applyWrites } from '../writers';
-import { grantItem } from './grant-item';
-import { itemGrants } from './item-grants';
 import { GEAR_GROUPS, SWORD_AND_SHIELD } from './presets.constants';
 import { raiseField } from './raise-field';
-import type { Loadout, LoadoutId } from './preset.type';
-
-const everyItem: Loadout = (scratch) => {
-  for (const itemId of itemGrants().keys()) grantItem(scratch, itemId);
-};
+import type { Loadout } from './preset.type';
 
 const startingGear: Loadout = (scratch) => {
   for (const field of ALL_SAVE_FIELDS) {
@@ -18,6 +12,4 @@ const startingGear: Loadout = (scratch) => {
   if ('sets' in SWORD_AND_SHIELD) for (const [fieldId, value] of SWORD_AND_SHIELD.sets) raiseField(scratch, fieldId, value);
 };
 
-const LOADOUTS: Readonly<Record<LoadoutId, Loadout>> = { 'every-item': everyItem, 'starting-gear': startingGear };
-
-export { LOADOUTS };
+export { startingGear };

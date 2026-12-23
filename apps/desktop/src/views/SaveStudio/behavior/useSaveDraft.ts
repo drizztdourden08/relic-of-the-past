@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { applyChange, pendingWrites, redoChange, revertDraft, undoChange } from '@rotp/game-core';
-import type { NewChange, SaveDraft } from '@rotp/game-core';
+import type { ChangeRequest, SaveDraft } from '@rotp/game-core';
 import { NO_WARNINGS } from '../SaveStudio.constants';
 import { sessionFor } from './session-for';
 import { settleAll } from './settle-all';
@@ -22,7 +22,7 @@ const useSaveDraft = ({ source, settle, warn, readOnly }: SaveDraftParams): Save
     setSession((current) => (current === null ? null : { key: current.key, draft: next(current.draft) }));
   }, [readOnly]);
 
-  const change = useCallback((entry: NewChange) => step((current) => applyChange(current, entry, links)), [step, links]);
+  const change = useCallback((entry: ChangeRequest) => step((current) => applyChange(current, entry, links)), [step, links]);
   const undo = useCallback(() => step(undoChange), [step]);
   const redo = useCallback(() => step(redoChange), [step]);
   const revert = useCallback(() => step(revertDraft), [step]);

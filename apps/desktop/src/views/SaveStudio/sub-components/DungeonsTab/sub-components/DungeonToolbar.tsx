@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { Button, Flex, SegmentedControl, Select } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import { partsChange } from '../behavior/parts-change';
 import { rowsPlan } from '../behavior/rows-plan';
 import { BIG_KEY, BIG_KEYS_KEY, COMPLETE_UP_TO_KEY, MAPS_KEY, MAP_AND_COMPASS, RESET_ALL_KEY } from '../DungeonsTab.constants';
@@ -16,7 +16,7 @@ const DungeonToolbar = ({ rows, filter, onFilter, block, readOnly, change }: Dun
     { value: 'light', label: t('game-labels:group.lightWorld') },
     { value: 'dark', label: t('game-labels:group.darkWorld') },
   ], [t]);
-  const apply = (next: NewChange | null): void => {
+  const apply = (next: ChangeRequest | null): void => {
     if (next !== null) change(next);
   };
 

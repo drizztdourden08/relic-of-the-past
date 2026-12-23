@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
 import type { WriteRefusal } from '@rotp/navigation';
 
@@ -19,7 +19,7 @@ interface StoryRowModel {
 interface StoryEditProps {
   block: Uint8Array;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface StoryRowProps extends StoryEditProps {

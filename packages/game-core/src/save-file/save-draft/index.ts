@@ -11,5 +11,5 @@ export { revertDraft } from './revert-draft';
 export { NO_LINKS, OUT_OF_RANGE } from './save-draft.constants';
 export { undoChange } from './undo-change';
 export type {
-  ByteWrite, ChangeCause, LabelArgs, NewChange, SaveChange, SaveDraft, SaveWarning, SettleLinks, WarnBlock,
+  ByteWrite, ChangeCause, ChangeRequest, LabelArgs, SaveChange, SaveDraft, SaveWarning, SettleLinks, WarnBlock,
 } from './save-draft.type';

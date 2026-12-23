@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
-import type { NewChange } from '@rotp/game-core';
-import type { CheckId, CheckRecord, DungeonId, DungeonRecord, ItemId } from '@rotp/game-data';
-import type { WriteRefusal } from '../writers';
+import type { ChangeRequest } from '@rotp/game-core';
+import type { CheckId, CheckRecord, DungeonId, DungeonRecord, ItemId, Requirement } from '@rotp/game-data';
+import type { FileState, WriteRefusal } from '../writers';
 
 type LoadoutId = 'every-item' | 'starting-gear';
 
@@ -39,7 +39,7 @@ interface PresetRefusal {
 }
 
 interface PresetPlan {
-  change: NewChange;
+  change: ChangeRequest;
   items: readonly ItemId[];
   checks: readonly CheckId[];
   dungeonsDone: readonly DungeonId[];
@@ -54,12 +54,19 @@ interface PresetWork {
   handled: Set<CheckId>;
 }
 
-interface FileState {
-  inventory: ReadonlySet<ItemId>;
-  completed: ReadonlySet<CheckId>;
+interface Walk {
+  state: FileState;
+  steps: PresetStep[];
+  seen: Set<string>;
 }
 
+type Visit = (walk: Walk, req: Requirement | undefined) => void;
+
+type CountNeed = Extract<Requirement, { count: unknown }>['count'];
+
 type ItemGrant = { sets: readonly (readonly [fieldId: string, value: number])[] } | { bottle: number };
+
+type NativeGrant = readonly [receiveItemId: number, grant: ItemGrant];
 
 type Granter = (scratch: Uint8Array, itemId: ItemId) => void;
 
@@ -76,6 +83,6 @@ interface SphereOrder {
 }
 
 export type {
-  FileState, FillMode, Granter, ItemGrant, Loadout, LoadoutId, PlacedTarget, PlayedCheck, PresetGroup, PresetPlan, PresetRefusal,
-  PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder,
+  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, PlacedTarget, PlayedCheck, PresetGroup, PresetPlan,
+  PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder, Visit, Walk,
 };

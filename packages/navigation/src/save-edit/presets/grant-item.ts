@@ -1,15 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { fieldById, readField, writeField } from '@rotp/game-core';
 import { applyWrites } from '../writers';
-import { grantDungeonItem } from './grant-dungeon-item';
-import { grantHeart } from './grant-heart';
-import { grantPrize } from './grant-prize';
+import { OTHER_GRANTERS } from './granters.constants';
 import { itemGrants } from './item-grants';
 import { BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID } from './presets.constants';
 import { raiseField } from './raise-field';
 import type { Granter } from './preset.type';
-
-const OTHER_GRANTERS: readonly Granter[] = [grantDungeonItem, grantPrize, grantHeart];
 
 const fillBottle = (scratch: Uint8Array, contents: number): void => {
   const free = BOTTLE_FIELD_IDS.map(fieldById).find((field) => field !== null && readField(scratch, field) === 0);

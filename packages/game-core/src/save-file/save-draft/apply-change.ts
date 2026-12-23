@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import { nextChangeId } from './next-change-id';
 import { NO_LINKS } from './save-draft.constants';
-import type { NewChange, SaveDraft, SettleLinks } from './save-draft.type';
+import type { ChangeRequest, SaveDraft, SettleLinks } from './save-draft.type';
 import { stampWrites } from './stamp-writes';
 
-const applyChange = (draft: SaveDraft, change: NewChange, settle: SettleLinks = NO_LINKS): SaveDraft => {
+const applyChange = (draft: SaveDraft, change: ChangeRequest, settle: SettleLinks = NO_LINKS): SaveDraft => {
   const block = draft.block.slice();
   const writes = stampWrites(block, change.writes);
   const linked = stampWrites(block, settle(block, writes));

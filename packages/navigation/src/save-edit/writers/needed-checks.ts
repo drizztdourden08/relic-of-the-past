@@ -1,11 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { evaluateRequirement, getCheck } from '@rotp/game-data';
 import type { CheckId, CheckRecord, ItemId, Requirement } from '@rotp/game-data';
-
-interface FileState {
-  inventory: ReadonlySet<ItemId>;
-  completed: ReadonlySet<CheckId>;
-}
+import type { FileState } from './write-plan.type';
 
 const checkIdsOf = (req: Requirement | undefined, state: FileState): readonly CheckId[] => {
   if (req === undefined) return [];

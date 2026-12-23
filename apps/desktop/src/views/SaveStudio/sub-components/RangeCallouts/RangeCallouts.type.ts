@@ -1,10 +1,10 @@
 /* @layer renderer-components @kind types */
-import type { NewChange, SaveWarning } from '@rotp/game-core';
+import type { ChangeRequest, SaveWarning } from '@rotp/game-core';
 
 interface RangeCalloutsProps {
   warnings: readonly SaveWarning[];
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 export type { RangeCalloutsProps };

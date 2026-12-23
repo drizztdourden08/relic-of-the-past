@@ -2,16 +2,14 @@
 import type { DungeonRecord } from '@rotp/game-data';
 import { applyWrites, dungeonChecks, prizeWrites } from '../writers';
 import { collectCheck } from './collect-check';
-import { collectMetEvents } from './collect-met-events';
 import type { PresetWork } from './preset.type';
 
 const clearDungeon = (work: PresetWork, dungeon: DungeonRecord): void => {
   const checks = dungeonChecks(dungeon);
-  for (const check of checks) {
-    if (check.kind !== 'event') collectCheck(work, check);
-  }
+  const isEvent = ({ kind }: (typeof checks)[number]): boolean => kind === 'event';
+  for (const check of checks.filter((record) => !isEvent(record))) collectCheck(work, check);
   applyWrites(work.scratch, prizeWrites(dungeon, work.scratch, true));
-  collectMetEvents(work, checks.filter(({ kind }) => kind === 'event'));
+  for (const event of checks.filter(isEvent)) collectCheck(work, event);
 };
 
 export { clearDungeon };

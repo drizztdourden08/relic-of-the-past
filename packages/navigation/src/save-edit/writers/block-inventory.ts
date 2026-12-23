@@ -1,19 +1,29 @@
 /* @layer bridge-wasm @kind logic */
-import { INVENTORY_OFFSETS, blockOffsetOf } from '@rotp/game-core';
+import { INVENTORY_SLOT, SRM_SWORD_AT_SMITHS, blockOffsetOf, inventoryOffset } from '@rotp/game-core';
 import type { ItemId } from '@rotp/game-data';
-import { inventoryToItemSet, parseInventoryBuffer } from '../../tracker/inventory';
-import { BIG_KEYS_OFFSET, BOMBS_OFFSET, HELD_BOMB_CAPACITY, SWORD_AT_SMITHS_ADDRESS } from './writers.constants';
+import { inventoryStateOf, inventoryToItemSet } from '../../tracker/inventory';
+import { mushroomHeldIn } from './mushroom-held-in';
+import { BIG_KEYS_OFFSET, HELD_BOMB_CAPACITY } from './writers.constants';
+import type { SavedSlotBytes } from './write-plan.type';
+
+const savedSlots = (at: (offset: number) => number): SavedSlotBytes => {
+  const names = Object.keys(INVENTORY_SLOT) as (keyof typeof INVENTORY_SLOT)[];
+  return Object.fromEntries(names.map((name) => [name, at(inventoryOffset(name))])) as SavedSlotBytes;
+};
 
 const blockInventory = (block: Uint8Array): Set<ItemId> => {
   const at = (offset: number): number => block[offset] ?? 0;
-  const held = at(BOMBS_OFFSET) > 0;
-  const buffer = Uint8Array.from([
-    ...INVENTORY_OFFSETS.map(at),
-    at(BIG_KEYS_OFFSET), at(BIG_KEYS_OFFSET + 1),
-    held ? HELD_BOMB_CAPACITY : 0, held ? 1 : 0,
-    at(blockOffsetOf(SWORD_AT_SMITHS_ADDRESS)),
-  ]);
-  return inventoryToItemSet(parseInventoryBuffer(buffer, 0));
+  const slots = savedSlots(at);
+  const holdsBombs = slots.bombs > 0;
+  return inventoryToItemSet(inventoryStateOf({
+    ...slots,
+    bigKeysLow: at(BIG_KEYS_OFFSET),
+    bigKeysHigh: at(BIG_KEYS_OFFSET + 1),
+    bombCapacity: holdsBombs ? HELD_BOMB_CAPACITY : 0,
+    bombsEverHeld: Number(holdsBombs),
+    swordAtSmiths: at(blockOffsetOf(SRM_SWORD_AT_SMITHS)),
+    mushroomHeld: Number(mushroomHeldIn(block)),
+  }));
 };
 
 export { blockInventory };

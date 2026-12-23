@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { NewChange, SaveField, SaveWarning } from '@rotp/game-core';
+import type { ChangeRequest, SaveField, SaveWarning } from '@rotp/game-core';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
 
 type RawMode = 'all' | 'named' | 'unnamed' | 'changed';
@@ -66,7 +66,7 @@ interface ByteEditProps {
   block: Uint8Array;
   offset: number;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface ByteInspectorProps extends Pick<StudioTabProps, 'block' | 'readOnly' | 'change' | 'onGoTo' | 'tabOf'> {
@@ -96,7 +96,7 @@ interface RawTabParams extends RawBlocks {
   readOnly: boolean;
   warnings: readonly SaveWarning[];
   focus: string | null;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 export type {

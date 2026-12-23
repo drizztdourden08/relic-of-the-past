@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { SettleLinks } from '@rotp/game-core';
-import { ALL_RULES } from './all-rules';
+import { ALL_RULES } from './all-rules.constants';
 
 const settleLinks: SettleLinks = (block, writes) => ALL_RULES.flatMap(({ settle }) => settle?.(block, writes) ?? []);
 

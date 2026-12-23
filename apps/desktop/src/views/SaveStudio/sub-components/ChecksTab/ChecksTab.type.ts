@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import type { WriteRefusal } from '@rotp/navigation';
 
 type CheckWorld = 'light' | 'dark' | 'none';
@@ -22,14 +22,14 @@ interface ChecksBulkBarProps {
   rows: readonly CheckRowModel[];
   block: Uint8Array;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface CheckStateCellProps {
   row: CheckRowModel;
   block: Uint8Array;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface CheckWriteCellProps {

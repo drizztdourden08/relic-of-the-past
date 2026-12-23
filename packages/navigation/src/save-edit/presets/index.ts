@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind barrel */
 export { listPresets } from './list-presets';
-export { LOADOUTS } from './loadouts';
+export { LOADOUTS } from './loadouts.constants';
 export { planPreset } from './plan-preset';
 export { dungeonWorld } from './dungeon-world';
 export type {

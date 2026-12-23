@@ -4,8 +4,7 @@ import {
   DIGIT_COUNT, DIGIT_TILE_SHIFT, FIRST_DIGIT_TILE, KANA_NAME_BIT, KANA_NAME_GLYPHS, NAME_BLANK_CHAR, NAME_BLANK_WORD,
   NAME_LENGTH, SPECIAL_TILE_CODES, US_NAME_CHARS,
 } from './offline-player-name.constants';
-
-type WordOf = (char: string) => number | null;
+import type { WordOf } from './player-name.type';
 
 const wordOfTile = (tile: number): number => ((tile & 0xf0) << 1) | (tile & 0xf);
 

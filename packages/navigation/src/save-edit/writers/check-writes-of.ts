@@ -2,14 +2,9 @@
 import type { CheckRecord } from '@rotp/game-data';
 import { applyWrites } from './apply-writes';
 import { diffWrites } from './diff-writes';
+import { FACT_WRITERS } from './fact-writers.constants';
 import { heldRefusal } from './held-refusal';
-import { ledgerWrites } from './ledger-writes';
-import { overworldBitWrites } from './overworld-bit-writes';
-import { progressWrites } from './progress-writes';
-import { roomBitWrites } from './room-bit-writes';
-import type { FactWriter, WritePlan, WriteRefusal } from './write-plan.type';
-
-const FACT_WRITERS: readonly FactWriter[] = [roomBitWrites, overworldBitWrites, progressWrites, ledgerWrites];
+import type { WritePlan, WriteRefusal } from './write-plan.type';
 
 const recordRefusal = ({ statusOnly, derived, derivedDungeon, shop, pond, gameId }: CheckRecord): WriteRefusal | null => {
   if (statusOnly === true || derived !== undefined || derivedDungeon !== undefined) return 'derived';

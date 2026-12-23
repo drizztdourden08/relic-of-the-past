@@ -1,13 +1,10 @@
 /* @layer bridge-wasm @kind logic */
-import { OW_EVENT_BASE } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { LinkedRule } from './linked-rule.type';
 import {
-  ALL_PENDANTS, MASTER_SWORD, PEDESTAL_AREA, PEDESTAL_BIT, PEDESTAL_FIELD_ID, PENDANTS_OFFSET, SWORD_OFFSET, SWORD_WITHOUT_PENDANTS,
+  ALL_PENDANTS, MASTER_SWORD, PEDESTAL_BIT, PEDESTAL_FIELD_ID, PEDESTAL_OFFSET, PENDANTS_OFFSET, SWORD_OFFSET, SWORD_WITHOUT_PENDANTS,
 } from './linked-rules.constants';
 import { linkedWrite } from './linked-write';
-
-const PEDESTAL_OFFSET = OW_EVENT_BASE + PEDESTAL_AREA;
 
 const settle: SettleLinks = (block, writes) => {
   const pull = writes.find(({ offset }) => offset === PEDESTAL_OFFSET);

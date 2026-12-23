@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { NewChange, SaveField } from '@rotp/game-core';
+import type { ChangeRequest, SaveField } from '@rotp/game-core';
 import type { CheckRecord, DungeonRecord } from '@rotp/game-data';
 
 type WorldFilter = 'all' | 'light' | 'dark';
@@ -20,7 +20,7 @@ interface DungeonRowModel {
 interface DungeonEditProps {
   block: Uint8Array;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface DungeonToolbarProps extends DungeonEditProps {

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { CheckRecord } from '@rotp/game-data';
-import type { NewChange, SaveField } from '@rotp/game-core';
+import type { ChangeRequest, SaveField } from '@rotp/game-core';
 
 type FlagSource = 'rooms' | 'overworld' | 'ledger';
 
@@ -42,7 +42,7 @@ interface FlagSpot {
 interface FlagsTabParams extends FlagBlocks {
   readOnly: boolean;
   focus: string | null;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
 interface FlagsToolbarProps extends FlagFilter {

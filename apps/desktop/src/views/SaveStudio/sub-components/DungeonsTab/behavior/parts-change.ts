@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { fieldById, writeField } from '@rotp/game-core';
-import type { NewChange, SaveField } from '@rotp/game-core';
+import type { ChangeRequest, SaveField } from '@rotp/game-core';
 import { diffWrites } from '@rotp/navigation';
 import type { DungeonPart, DungeonRowModel } from '../DungeonsTab.type';
 import { dungeonFieldId } from './dungeon-field-id';
@@ -13,7 +13,7 @@ const fieldsOf = (rows: readonly DungeonRowModel[], parts: readonly DungeonPart[
   })
 ));
 
-const partsChange = (block: Uint8Array, rows: readonly DungeonRowModel[], parts: readonly DungeonPart[], labelKey: string): NewChange | null => {
+const partsChange = (block: Uint8Array, rows: readonly DungeonRowModel[], parts: readonly DungeonPart[], labelKey: string): ChangeRequest | null => {
   const scratch = block.slice();
   for (const field of fieldsOf(rows, parts)) {
     for (const { offset, after } of writeField(scratch, field, 1)) scratch[offset] = after;

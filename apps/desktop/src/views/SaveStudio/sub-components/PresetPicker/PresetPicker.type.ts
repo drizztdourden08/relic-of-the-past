@@ -1,11 +1,11 @@
 /* @layer renderer-components @kind types */
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import type { FillMode, PresetPlan, SavePreset } from '@rotp/navigation';
 
 interface PresetPickerProps {
   open: boolean;
   block: Uint8Array;
-  onApply: (change: NewChange) => void;
+  onApply: (change: ChangeRequest) => void;
   onClose: () => void;
 }
 

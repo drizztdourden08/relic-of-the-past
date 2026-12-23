@@ -1,17 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { all, evaluateRequirement, getCheck, getDungeon, membersOf } from '@rotp/game-data';
 import type { CheckId, DungeonRecord, ItemId, Requirement } from '@rotp/game-data';
-import type { FileState, PresetStep } from './preset.type';
-
-interface Walk {
-  state: FileState;
-  steps: PresetStep[];
-  seen: Set<string>;
-}
-
-type Visit = (walk: Walk, req: Requirement | undefined) => void;
-
-type CountNeed = Extract<Requirement, { count: unknown }>['count'];
+import type { FileState } from '../writers';
+import type { CountNeed, PresetStep, Visit, Walk } from './preset.type';
 
 const prizeDungeonOf = (itemId: ItemId): DungeonRecord | undefined => all('dungeon').find(({ prizeCheckId }) => (
   prizeCheckId !== undefined && getCheck(prizeCheckId).vanillaItemIds.includes(itemId)

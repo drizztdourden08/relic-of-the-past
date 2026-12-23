@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ComponentType } from 'react';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { NewChange, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
+import type { ChangeRequest, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { FoundSlot, SlotActions, SlotMove, SlotRef } from '../SaveStudio.type';
 
 interface StudioTabRef {
@@ -14,7 +14,7 @@ interface StudioTabProps {
   base: Uint8Array;
   readOnly: boolean;
   warnings: readonly SaveWarning[];
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
   spritesBase: string;
   focus: string | null;
   onGoTo: (fieldId: string) => void;
@@ -54,7 +54,7 @@ interface SaveSession {
   warnings: readonly SaveWarning[];
   canUndo: boolean;
   canRedo: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
   undo: () => void;
   redo: () => void;
   revert: () => void;
@@ -63,10 +63,10 @@ interface SaveSession {
 interface FieldEditProps {
   block: Uint8Array;
   readOnly: boolean;
-  change: (change: NewChange) => void;
+  change: (change: ChangeRequest) => void;
 }
 
-type FieldChangeOf = (block: Uint8Array, field: SaveField, value: number) => NewChange;
+type FieldChangeOf = (block: Uint8Array, field: SaveField, value: number) => ChangeRequest;
 
 interface PaneActionsParams {
   found: FoundSlot;

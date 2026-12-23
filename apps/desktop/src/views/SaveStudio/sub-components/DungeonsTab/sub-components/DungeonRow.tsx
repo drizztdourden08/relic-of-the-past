@@ -2,7 +2,7 @@
 import { Button, Checkbox, Flex, TableCell, TableRow, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { readField } from '@rotp/game-core';
-import type { NewChange } from '@rotp/game-core';
+import type { ChangeRequest } from '@rotp/game-core';
 import { fieldName } from '../../../behavior/field-name';
 import { setField } from '../../../behavior/set-field';
 import { bossChange } from '../behavior/boss-change';
@@ -17,7 +17,7 @@ const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
   const { dungeon, name, boss, bossDone, prize, checksDone, checksTotal } = row;
   const edit = { block, readOnly, change };
   const { smallKey, smallKeyCount, bigKey, map, compass } = dungeon.items;
-  const apply = (next: NewChange | null): void => {
+  const apply = (next: ChangeRequest | null): void => {
     if (next !== null) change(next);
   };
 

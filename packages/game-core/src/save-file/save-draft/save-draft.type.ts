@@ -5,7 +5,7 @@ type ChangeCause = 'edit' | 'bulk' | 'preset' | 'linked';
 
 type LabelArgs = Readonly<Record<string, string | number>>;
 
-interface NewChange {
+interface ChangeRequest {
   cause: ChangeCause;
   labelKey: string;
   labelArgs?: LabelArgs;
@@ -37,9 +37,9 @@ interface SaveWarning {
   offset: number;
   code: string;
   args?: LabelArgs;
-  clear?: NewChange;
+  clear?: ChangeRequest;
 }
 
 type WarnBlock = (block: Uint8Array) => readonly SaveWarning[];
 
-export type { ByteWrite, ChangeCause, LabelArgs, NewChange, SaveChange, SaveDraft, SaveWarning, SettleLinks, WarnBlock };
+export type { ByteWrite, ChangeCause, ChangeRequest, LabelArgs, SaveChange,SaveDraft, SaveWarning, SettleLinks, WarnBlock };

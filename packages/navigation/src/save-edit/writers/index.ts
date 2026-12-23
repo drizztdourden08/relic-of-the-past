@@ -13,4 +13,4 @@ export { guardWrites } from './guard-writes';
 export { neededChecks } from './needed-checks';
 export { prizeFieldOf } from './prize-field-of';
 export { prizeWrites } from './prize-writes';
-export type { ChecksPlan, DungeonPlanMode, PlannedWrite, WritePlan, WriteRefusal } from './write-plan.type';
+export type { ChecksPlan, DungeonPlanMode, FileState, PlannedWrite, WritePlan, WriteRefusal } from './write-plan.type';

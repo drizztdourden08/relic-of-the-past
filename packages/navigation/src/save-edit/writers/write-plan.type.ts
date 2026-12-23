@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
-import type { ByteWrite } from '@rotp/game-core';
-import type { CheckGameId } from '@rotp/game-data';
+import type { ByteWrite, INVENTORY_SLOT } from '@rotp/game-core';
+import type { CheckGameId, CheckId, ItemId } from '@rotp/game-data';
 
 type WriteRefusal = 'no-detection' | 'counter' | 'shop-or-pond' | 'second-bank' | 'derived' | 'item-byte' | 'not-saved' | 'still-held';
 
@@ -17,4 +17,11 @@ interface ChecksPlan {
   refused: number;
 }
 
-export type { ChecksPlan, DungeonPlanMode, FactWriter, PlannedWrite, WritePlan, WriteRefusal };
+interface FileState {
+  inventory: ReadonlySet<ItemId>;
+  completed: ReadonlySet<CheckId>;
+}
+
+type SavedSlotBytes = Record<keyof typeof INVENTORY_SLOT, number>;
+
+export type { ChecksPlan, DungeonPlanMode, FactWriter, FileState, PlannedWrite, SavedSlotBytes, WritePlan, WriteRefusal };

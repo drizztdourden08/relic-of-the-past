@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { BYTE_MASK } from '../save-fields/save-fields.constants';
-import type { ByteWrite, NewChange } from './save-draft.type';
+import type { ByteWrite, ChangeRequest } from './save-draft.type';
 
-const stampWrites = (block: Uint8Array, writes: NewChange['writes']): ByteWrite[] => {
+const stampWrites = (block: Uint8Array, writes: ChangeRequest['writes']): ByteWrite[] => {
   const stamped: ByteWrite[] = [];
   for (const { offset, after } of writes) {
     const before = block[offset];

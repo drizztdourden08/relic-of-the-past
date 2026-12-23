@@ -4,9 +4,8 @@ import type { DungeonRecord } from '@rotp/game-data';
 import { BLOCK_ROOM_COUNT } from './writers.constants';
 
 const dungeonRoomIds = ({ roomScreenIds }: DungeonRecord): number[] => roomScreenIds.flatMap((screenId) => {
-  const screen = getScreen(screenId);
-  const gameId = screen ? gameScreenIdOf(screen) : null;
-  return gameId !== null && gameId.kind === 'room' && gameId.room < BLOCK_ROOM_COUNT ? [gameId.room] : [];
+  const gameId = gameScreenIdOf(getScreen(screenId));
+  return gameId?.kind === 'room' && gameId.room < BLOCK_ROOM_COUNT ? [gameId.room] : [];
 });
 
 export { dungeonRoomIds };

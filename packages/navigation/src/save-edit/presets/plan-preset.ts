@@ -5,7 +5,7 @@ import { clearDungeon } from './clear-dungeon';
 import { collectCheck } from './collect-check';
 import { fileState } from './file-state';
 import { followOnEvents } from './follow-on-events';
-import { LOADOUTS } from './loadouts';
+import { LOADOUTS } from './loadouts.constants';
 import { playUntil } from './play-until';
 import { presetOutcome } from './preset-outcome';
 import { INTRO_CHECK_IDS, PRE_RESCUE_CHECK_IDS, RESCUE_CHECK_ID } from './presets.constants';

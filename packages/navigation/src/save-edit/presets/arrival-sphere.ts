@@ -1,12 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { DungeonRecord, Requirement } from '@rotp/game-data';
 import { dungeonChecks } from '../writers';
-import { NEW_FILE } from './presets.constants';
+import { NEW_FILE, NOT_PLAYED } from './presets.constants';
 import { requirementClosure } from './requirement-closure';
 import { sphereOrder } from './sphere-order';
 import type { PresetStep } from './preset.type';
-
-const NOT_PLAYED = -1;
 
 const spheresOfDungeon = (dungeon: DungeonRecord): number[] => {
   const { sphereOf } = sphereOrder();
