@@ -11,7 +11,7 @@ const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
   'enableMSU', ...DEVICE_KEYS, ...Object.keys(VOLUME_ROWS),
   'hudStyle', 'hudRatio', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,
   ...Object.keys(SESSION_ITEMS),
-  'sanctuaryAccount', ...STARTUP_ROW_KEYS,
+  'sanctuaryAccount', 'notifications', ...STARTUP_ROW_KEYS,
   ...BUNDLE_FIXES.map((fix) => fix.id),
 ]);
 

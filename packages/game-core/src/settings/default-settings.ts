@@ -16,6 +16,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turboEnabled: false,
   turboSpeed: DEFAULT_TURBO_SPEED,
   pauseWhenAway: true,
+  notifyCheckFound: true,
 
   extendedRendering: false,
   aspectRatio: '16:9',

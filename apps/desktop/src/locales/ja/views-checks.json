@@ -8,8 +8,6 @@
   "view.visual.title": "アイテムカード",
   "pin.label": "ヘッダーを固定",
   "pin.description": "概要とフィルターをその場に残します",
-  "notify.label": "通知",
-  "notify.description": "チェックやイベントを達成するたびにゲーム上にカードを表示します",
   "closed.label": "閉じている間",
   "closed.description": "このトラッカーを閉じていても通知を続けます"
 }

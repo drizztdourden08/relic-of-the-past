@@ -8,8 +8,6 @@
   "view.visual.title": "Schede degli oggetti",
   "pin.label": "Fissa intestazione",
   "pin.description": "Tiene fissi riepilogo e filtri",
-  "notify.label": "Notifiche",
-  "notify.description": "Una scheda sopra il gioco per ogni controllo o evento completato",
   "closed.label": "Da chiuso",
   "closed.description": "Continua a notificare mentre questo tracker è chiuso"
 }

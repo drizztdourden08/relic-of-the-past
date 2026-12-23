@@ -42,6 +42,7 @@ import app_de_settings_graphics from '../../src/locales/de/settings-graphics.jso
 import app_de_settings_haptics from '../../src/locales/de/settings-haptics.json';
 import app_de_settings_hud from '../../src/locales/de/settings-hud.json';
 import app_de_settings_mobile from '../../src/locales/de/settings-mobile.json';
+import app_de_settings_notifications from '../../src/locales/de/settings-notifications.json';
 import app_de_settings_online from '../../src/locales/de/settings-online.json';
 import app_de_settings_picture from '../../src/locales/de/settings-picture.json';
 import app_de_settings_startup from '../../src/locales/de/settings-startup.json';
@@ -115,6 +116,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'settings-haptics', kind: 'app', messages: app_de_settings_haptics },
   { locale: 'de', namespace: 'settings-hud', kind: 'app', messages: app_de_settings_hud },
   { locale: 'de', namespace: 'settings-mobile', kind: 'app', messages: app_de_settings_mobile },
+  { locale: 'de', namespace: 'settings-notifications', kind: 'app', messages: app_de_settings_notifications },
   { locale: 'de', namespace: 'settings-online', kind: 'app', messages: app_de_settings_online },
   { locale: 'de', namespace: 'settings-picture', kind: 'app', messages: app_de_settings_picture },
   { locale: 'de', namespace: 'settings-startup', kind: 'app', messages: app_de_settings_startup },
