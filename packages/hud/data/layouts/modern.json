@@ -1541,14 +1541,13 @@
     ]
   },
   "notices": {
-    "place": {"anchor": "bottom-left", "stack": "up", "gap": 3, "insetX": 8, "insetY": 10, "max": 4},
+    "place": {"anchor": "bottom-left", "stack": "up", "gap": 2, "insetX": 8, "insetY": 6, "max": 3},
     "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
-      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 30, "max": 2},
+      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},
       "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
     },
     "splitAt": 42,
-    "trimAt": 58,
     "node": {
       "kind": "container",
       "id": "notice",
@@ -1578,16 +1577,16 @@
           "kind": "container",
           "id": "notice-body",
           "direction": "row",
-          "gap": {"x": 4, "y": 4},
+          "gap": {"x": 3, "y": 3},
           "align": "center",
-          "padding": {"left": 4, "right": 14, "top": 2, "bottom": 2},
+          "padding": {"left": 2, "right": 8, "top": 0.5, "bottom": 0.5},
           "place": {"column": 1, "row": 1},
           "children": [
             {
               "kind": "element",
               "id": "notice-picture",
               "element": {"type": "sprite", "file": "{picture}"},
-              "size": {"w": {"px": 10}, "h": {"px": 10}},
+              "size": {"w": {"px": 9}, "h": {"px": 9}},
               "visible": {"from": "data", "expr": "notice_has_picture"}
             },
             {
@@ -1627,9 +1626,11 @@
                     "type": "text",
                     "value": "{title}",
                     "stroke": {"width": 0.4, "color": "rgba(0, 0, 0, 0.6)"},
-                    "face": {"from": "font", "family": "sans", "size": 6, "weight": 500},
-                    "color": "#ffffff"
-                  }
+                    "face": {"from": "font", "family": "sans", "size": 5.5, "weight": 500},
+                    "color": "#ffffff",
+                    "wrap": true
+                  },
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 74 : 76"}}
                 },
                 {
                   "kind": "element",
@@ -1638,10 +1639,12 @@
                     "type": "text",
                     "value": "{detail}",
                     "stroke": {"width": 0.4, "color": "rgba(0, 0, 0, 0.6)"},
-                    "face": {"from": "font", "family": "sans", "size": 4.5},
-                    "color": "#e2e2e2"
+                    "face": {"from": "font", "family": "sans", "size": 4},
+                    "color": "#e2e2e2",
+                    "wrap": true
                   },
-                  "visible": {"from": "data", "expr": "notice_has_detail"}
+                  "visible": {"from": "data", "expr": "notice_has_detail"},
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 74 : 76"}}
                 }
               ]
             }

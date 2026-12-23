@@ -31,7 +31,8 @@
           "value": "@words",
           "stroke": {"width": 0.9, "color": "rgba(0, 0, 0, 0.6)"},
           "face": {"from": "font", "family": "game", "size": 16},
-          "color": "#f8f8f8"
+          "color": "#f8f8f8",
+          "wrap": true
         }
       }
     }
@@ -966,14 +967,13 @@
     ]
   },
   "notices": {
-    "place": {"anchor": "top-left", "stack": "down", "gap": 2.5, "insetX": 8, "insetY": 80, "max": 3},
+    "place": {"anchor": "top-left", "stack": "down", "gap": 2.5, "insetX": 8, "insetY": 82, "max": 3},
     "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
       "place": {"anchor": "top", "stack": "down", "gap": 2.5, "insetX": 0, "insetY": 47, "max": 2},
       "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
     },
-    "splitAt": 38,
-    "trimAt": 48,
+    "splitAt": 80,
     "node": {
       "kind": "container",
       "id": "notice",
@@ -1004,9 +1004,9 @@
           "kind": "container",
           "id": "notice-body",
           "direction": "row",
-          "gap": {"x": 4, "y": 4},
+          "gap": {"x": 3, "y": 3},
           "align": "center",
-          "padding": {"left": 6, "right": 6, "top": 1, "bottom": 1},
+          "padding": {"left": 4, "right": 4, "top": 1, "bottom": 1},
           "place": {"column": 1, "row": 1},
           "children": [
             {
@@ -1025,14 +1025,16 @@
                   "kind": "element",
                   "id": "notice-title",
                   "element": {"type": "part", "name": "notice-text", "with": {"words": "{title}"}},
-                  "scale": 0.45
+                  "scale": 0.45,
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 130 : 142"}}
                 },
                 {
                   "kind": "element",
                   "id": "notice-detail",
                   "element": {"type": "part", "name": "notice-text", "with": {"words": "{detail}"}},
                   "scale": 0.35,
-                  "visible": {"from": "data", "expr": "notice_has_detail"}
+                  "visible": {"from": "data", "expr": "notice_has_detail"},
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 130 : 142"}}
                 }
               ]
             }

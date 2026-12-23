@@ -3462,244 +3462,102 @@
     ]
   },
   "notices": {
-    "place": {
-      "anchor": "top-right",
-      "stack": "down",
-      "gap": 3,
-      "insetX": 4,
-      "insetY": 84,
-      "max": 4
-    },
-    "timing": {
-      "stay": 5000,
-      "enter": 200,
-      "exit": 300,
-      "slide": 2
-    },
+    "place": {"anchor": "top-right", "stack": "down", "gap": 3, "insetX": 4, "insetY": 84, "max": 4},
+    "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
-      "place": {
-        "anchor": "top",
-        "stack": "down",
-        "gap": 3,
-        "insetX": 0,
-        "insetY": 8,
-        "max": 2
-      },
-      "timing": {
-        "stay": 3000,
-        "enter": 300,
-        "exit": 400,
-        "slide": 3
-      }
+      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},
+      "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
     },
     "splitAt": 44,
-    "trimAt": 60,
     "node": {
       "kind": "container",
       "id": "notice",
       "layout": "grid",
-      "columns": [
-        "auto"
-      ],
-      "rows": [
-        "auto"
-      ],
+      "columns": ["auto"],
+      "rows": ["auto"],
       "children": [
         {
           "kind": "element",
           "id": "notice-frame",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": {
               "gradient": "linear",
               "angle": 90,
               "stops": [
-                {
-                  "at": 0,
-                  "color": "rgba(0, 0, 0, 0.65)"
-                },
-                {
-                  "at": 0.55,
-                  "color": "rgba(0, 0, 0, 0.45)"
-                },
-                {
-                  "at": 1,
-                  "color": "rgba(0, 0, 0, 0)"
-                }
+                {"at": 0, "color": "rgba(0, 0, 0, 0.65)"},
+                {"at": 0.55, "color": "rgba(0, 0, 0, 0.45)"},
+                {"at": 1, "color": "rgba(0, 0, 0, 0)"}
               ]
             },
-            "border": {
-              "width": 1,
-              "color": "#e8a33d",
-              "sides": {
-                "top": false,
-                "right": false,
-                "bottom": false
-              }
-            }
+            "border": {"width": 1, "color": "#e8a33d", "sides": {"top": false, "right": false, "bottom": false}}
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone < 2"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone < 2"}
         },
         {
           "kind": "element",
           "id": "notice-frame-warning",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": {
               "gradient": "linear",
               "angle": 90,
               "stops": [
-                {
-                  "at": 0,
-                  "color": "rgba(0, 0, 0, 0.65)"
-                },
-                {
-                  "at": 0.55,
-                  "color": "rgba(0, 0, 0, 0.45)"
-                },
-                {
-                  "at": 1,
-                  "color": "rgba(0, 0, 0, 0)"
-                }
+                {"at": 0, "color": "rgba(0, 0, 0, 0.65)"},
+                {"at": 0.55, "color": "rgba(0, 0, 0, 0.45)"},
+                {"at": 1, "color": "rgba(0, 0, 0, 0)"}
               ]
             },
-            "border": {
-              "width": 1,
-              "color": "#f07a2a",
-              "sides": {
-                "top": false,
-                "right": false,
-                "bottom": false
-              }
-            }
+            "border": {"width": 1, "color": "#f07a2a", "sides": {"top": false, "right": false, "bottom": false}}
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone == 2"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone == 2"}
         },
         {
           "kind": "element",
           "id": "notice-frame-bad",
-          "element": {
-            "type": "spacer"
-          },
-          "size": {
-            "w": "fill",
-            "h": "fill"
-          },
+          "element": {"type": "spacer"},
+          "size": {"w": "fill", "h": "fill"},
           "style": {
             "background": {
               "gradient": "linear",
               "angle": 90,
               "stops": [
-                {
-                  "at": 0,
-                  "color": "rgba(0, 0, 0, 0.65)"
-                },
-                {
-                  "at": 0.55,
-                  "color": "rgba(0, 0, 0, 0.45)"
-                },
-                {
-                  "at": 1,
-                  "color": "rgba(0, 0, 0, 0)"
-                }
+                {"at": 0, "color": "rgba(0, 0, 0, 0.65)"},
+                {"at": 0.55, "color": "rgba(0, 0, 0, 0.45)"},
+                {"at": 1, "color": "rgba(0, 0, 0, 0)"}
               ]
             },
-            "border": {
-              "width": 1,
-              "color": "#e0483c",
-              "sides": {
-                "top": false,
-                "right": false,
-                "bottom": false
-              }
-            }
+            "border": {"width": 1, "color": "#e0483c", "sides": {"top": false, "right": false, "bottom": false}}
           },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "visible": {
-            "from": "data",
-            "expr": "notice_tone == 3"
-          }
+          "place": {"column": 1, "row": 1},
+          "visible": {"from": "data", "expr": "notice_tone == 3"}
         },
         {
           "kind": "container",
           "id": "notice-body",
           "direction": "row",
-          "gap": {
-            "x": 3,
-            "y": 3
-          },
+          "gap": {"x": 3, "y": 3},
           "align": "center",
-          "padding": {
-            "left": 4,
-            "right": 6,
-            "top": 1,
-            "bottom": 1
-          },
-          "place": {
-            "column": 1,
-            "row": 1
-          },
-          "min": {
-            "w": 62
-          },
+          "padding": {"left": 4, "right": 6, "top": 1, "bottom": 1},
+          "place": {"column": 1, "row": 1},
+          "min": {"w": 62},
           "children": [
             {
               "kind": "element",
               "id": "notice-picture",
-              "element": {
-                "type": "sprite",
-                "file": "{picture}"
-              },
-              "size": {
-                "w": {
-                  "px": 10
-                },
-                "h": {
-                  "px": 10
-                }
-              },
-              "visible": {
-                "from": "data",
-                "expr": "notice_has_picture"
-              }
+              "element": {"type": "sprite", "file": "{picture}"},
+              "size": {"w": {"px": 10}, "h": {"px": 10}},
+              "visible": {"from": "data", "expr": "notice_has_picture"}
             },
             {
               "kind": "container",
               "id": "notice-words",
               "direction": "column",
-              "gap": {
-                "x": 0,
-                "y": 0
-              },
+              "gap": {"x": 0, "y": 0},
               "children": [
                 {
                   "kind": "element",
@@ -3707,18 +3565,12 @@
                   "element": {
                     "type": "text",
                     "value": "{title}",
-                    "stroke": {
-                      "width": 0.4,
-                      "color": "rgba(0, 0, 0, 0.6)"
-                    },
-                    "face": {
-                      "from": "font",
-                      "family": "sans",
-                      "size": 5.5,
-                      "weight": 600
-                    },
-                    "color": "#ffffff"
-                  }
+                    "stroke": {"width": 0.4, "color": "rgba(0, 0, 0, 0.6)"},
+                    "face": {"from": "font", "family": "sans", "size": 5.5, "weight": 600},
+                    "color": "#ffffff",
+                    "wrap": true
+                  },
+                  "max": {"w": {"from": "data", "expr": "notice_kind == 4 ? 112 : 200"}}
                 },
                 {
                   "kind": "element",
@@ -3726,21 +3578,13 @@
                   "element": {
                     "type": "text",
                     "value": "{detail}",
-                    "stroke": {
-                      "width": 0.4,
-                      "color": "rgba(0, 0, 0, 0.6)"
-                    },
-                    "face": {
-                      "from": "font",
-                      "family": "sans",
-                      "size": 4.3
-                    },
-                    "color": "#d8d2c4"
+                    "stroke": {"width": 0.4, "color": "rgba(0, 0, 0, 0.6)"},
+                    "face": {"from": "font", "family": "sans", "size": 4.3},
+                    "color": "#d8d2c4",
+                    "wrap": true
                   },
-                  "visible": {
-                    "from": "data",
-                    "expr": "notice_has_detail"
-                  }
+                  "visible": {"from": "data", "expr": "notice_has_detail"},
+                  "max": {"w": {"from": "data", "expr": "notice_kind == 4 ? 112 : 200"}}
                 }
               ]
             }
@@ -4864,7 +4708,7 @@
                 {
                   "kind": "container",
                   "id": "items-grid",
-                  "$comment": "Five cells to a row: the width holds five, then it wraps.",
+                  "$comment": "Five cells to a row: the width holds five, then it wraps. The medallions stand after the ice rod, as in the game.",
                   "direction": "row",
                   "size": {"w": {"px": 162.5}, "h": {"px": 115.5}},
                   "wrap": true,
@@ -4877,7 +4721,7 @@
                       "id": "items-each",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "max": 20},
+                        "list": {"from": "items", "where": "index < 7"},
                         "child": {
                           "kind": "element",
                           "id": "item-cell",
@@ -4888,6 +4732,56 @@
                               "width": 30,
                               "height": 27.5,
                               "start": "index == 0",
+                              "plateWidth": 28.5,
+                              "plateHeight": 26,
+                              "pictureLeft": 7.75,
+                              "pictureTop": 6.5
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "medallions-each",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "medallions"},
+                        "child": {
+                          "kind": "element",
+                          "id": "medallion-cell",
+                          "element": {
+                            "type": "part",
+                            "name": "item-cell",
+                            "with": {
+                              "width": 30,
+                              "height": 27.5,
+                              "start": null,
+                              "plateWidth": 28.5,
+                              "plateHeight": 26,
+                              "pictureLeft": 7.75,
+                              "pictureTop": 6.5
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "items-each-after",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "items", "where": "index >= 7"},
+                        "child": {
+                          "kind": "element",
+                          "id": "item-cell-after",
+                          "element": {
+                            "type": "part",
+                            "name": "item-cell",
+                            "with": {
+                              "width": 30,
+                              "height": 27.5,
+                              "start": null,
                               "plateWidth": 28.5,
                               "plateHeight": 26,
                               "pictureLeft": 7.75,
