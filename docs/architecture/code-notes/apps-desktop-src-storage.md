@@ -130,6 +130,15 @@ rule itself lives in the shared store (`sprites.isStale`); this side only suppli
 build emits. The capacity, gear, quiver, pool and shop price symbol reads return the binary
 from the ROM's extracted set, or null before it exists.
 
+## apps/desktop/src/storage/sprites-store/sprite-rom-bytes.ts
+
+The sprite tables are mapped for the USA and Japanese releases only. The German, French,
+Canadian and European ROMs hold the same pictures at other addresses, and reading them at
+the USA addresses decodes nearly every picture as noise without failing. Those four releases
+take their whole set from the library's USA ROM, and extraction stops with the USA ROM
+message when the library has none. A ROM that is not a known release keeps its own bytes, so
+the sprite step refuses it with its own message.
+
 ## apps/desktop/src/storage/ui-views/
 
 The single boundary for durable view state, keyed and app level, not per profile (read and written through the Brock `uiViews` store). A composite

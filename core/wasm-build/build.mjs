@@ -45,7 +45,7 @@ const hookSrcs = [
   'language_ja_mode', 'language_ja_naming', 'name_grid_input', 'language_ja_file_draw', 'language_ja_player_name', 'select_layout', 'ja_graphics', 'ja_graphics_title', 'select_us_ja_labels', 'select_us_ja_stripes', 'select_us_ja_frame', 'select_us_ja_name_grid', 'select_us_ja_name_header', 'select_us_ja_naming', 'select_screen_gfx',
   'host_gates', 'hud_override', 'dialog_pacing', 'dialog_mirror', 'dialog_measure', 'dialog_presence', 'dialog_suppress', 'dialog_hook_state', 'dialog_glyphs', 'dialog_highlight', 'dialog_highlight_draw', 'dialog_extra_glyphs', 'dialog_letter_bank', 'dialog_wide_glyphs', 'running_man', 'music_hooks', 'sound_hooks',
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
-  'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry',
+  'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'entrance_fade_view', 'world_map_view',
   'cheat_lighting', 'cheat_wallet', 'cheat_unblock', 'cheat_check_mark', 'cheat_inventory', 'cheat_capacity', 'dev_frame_dump',
   'dev_teleport_state', 'dev_teleport_position', 'dev_teleport_place', 'dev_teleport_overworld',
   'dev_teleport_room', 'dev_teleport_front', 'dev_memory',

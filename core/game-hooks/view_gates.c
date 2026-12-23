@@ -142,6 +142,15 @@ bool GameHook_FileScreenIsWide(int effectiveModule) {
   return (enhanced_features0 & kFeatures0_WidescreenVisualFixes) != 0;
 }
 
+// The module of the scene the player stands in: a room, an overworld screen or a special area. A special
+// area shares its map with the others of its group and has its own origin in it, which only its own module
+// measures, so read as an overworld screen it showed the neighbour at the map's origin.
+static int StandingSceneModule(void) {
+  if (player_is_indoors)
+    return MODULE_DUNGEON;
+  return overworld_screen_index >= OVERWORLD_SPECIAL_AREA_SCREEN_MIN ? MODULE_OVERWORLD_SPECIAL_AREA : MODULE_OVERWORLD;
+}
+
 // ─── Scenes Drawn Over The Play They Interrupted ───
 //
 // Finishing a dungeon, saving and quitting, the warp out of the tower, the bat smashing the pyramid and the
@@ -169,7 +178,7 @@ int GameHook_InterruptedSceneModule(int effectiveModule) {
       && effectiveModule != MODULE_SAVE_AND_QUIT && effectiveModule != MODULE_MIRROR_WARP
       && effectiveModule != MODULE_GANON_EMERGES)
     return effectiveModule;
-  return player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
+  return StandingSceneModule();
 }
 
 bool GameHook_InterruptedSceneCoversScreen(void) {
@@ -206,7 +215,7 @@ int GameHook_SpotlightViewModule(int effectiveModule) {
   if (!SpotlightViewGate()
       || (effectiveModule != MODULE_SPOTLIGHT_CLOSE && effectiveModule != MODULE_SPOTLIGHT_OPEN))
     return effectiveModule;
-  return player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
+  return StandingSceneModule();
 }
 
 bool GameHook_SpotlightCoversScreen(void) {
