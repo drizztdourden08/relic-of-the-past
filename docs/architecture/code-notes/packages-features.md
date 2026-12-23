@@ -178,6 +178,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `bugFixToggles` holds per-fix overrides for the 42 split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
 - `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.
+- `walkSpeed` multiplies the player's own walking: 1 (the default, the game as shipped), 1.5 or 2. The dash, swimming, ice, stairs, scripted walks and the rest of the world keep their pace. It is a number and not a toggle, so the feature registry entry of the same name is requested only above 1; sharing the name is what lets Vanilla Safe lock the row.
 - `extraDungeon` says whether the optional extra dungeon carried by the second cartridge is offered. It is separate from whether its data is present: owning the cartridge and leaving this off must give an untouched overworld. Off by default, so a profile that never sets it behaves like the base game.
 
 ## packages/features/src/settings/general-settings.type.ts

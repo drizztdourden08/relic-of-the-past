@@ -412,7 +412,7 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 - The auto-skip-dialog override, when non-null, forces that bit regardless of the user's setting; null defers to the setting. The gameplay simulator uses it during its runs.
 - The developer-tools override, when non-null, decides the developer-tools bit regardless of the user's setting. That gate only unlocks read-only instrumentation queries (sprite and combat tables and so on). It is the game's own data, not a gameplay change, so the simulator, itself a developer tool, may switch it on for a headless run.
 - FEATURE_FLAGS_3 values must match kRam_Features3 in features.h.
-- FEATURE_FLAGS_4 holds the gameplay settings of gate word 4 (kFeatures4_* from bit 14 up). `buildFeatureWord4` returns only that share; apps/desktop/src/game/item-power ORs it with the session's bits and writes the word. Every bit is in the core's Vanilla Safe mask for the word, and each is also dropped here through `effectiveFeatureIds`.
+- FEATURE_FLAGS_4 holds the gameplay settings of gate word 4 (kFeatures4_* from bit 14 up). `buildFeatureWord4` returns only that share; apps/desktop/src/game/item-power ORs it with the session's bits and writes the word. Every bit is in the core's Vanilla Safe mask for the word, and each is also dropped here through `effectiveFeatureIds`. The walking speed is not one bit but a two-bit mode above them, written when the `walkSpeed` feature id is effective.
 - The four cheat category bits (CheatIgnoreCollision, CheatItemGrant, CheatStats, CheatCombat) are permissions: each only lets its cheat family run at all. The real per-cheat on/off lives elsewhere (ignore-collision's state is the WRAM byte at 0x37F, set by its own WasmCheat export), so granting all four with the master is safe and is the only way any cheat can activate.
 - Vanilla Safe forces every cheat off regardless of cheatsEnabled. Cheats are the textbook divergence from stock behaviour, so they get no exemption.
 - Session gates share one contract: the owning module flips the gate and re-pushes word 3 around its WasmSet*/WasmClear* calls, so the gate is open only while there is something to apply. A stale table from an earlier session can never silently start substituting items again because an unrelated setting changed (see the "leftover override table" note in core/game-hooks/item_overrides.c).
@@ -946,6 +946,10 @@ The turbo speed ladder. The upstream desktop build ran 16x while its key was hel
 - The floor indicator is only a HUD element during gameplay; it does not change the mode.
 - The host menu's active item byte (132) repeats byte 14 on purpose (see HostMenuState). Byte 14 is the HUD's readout of the equipped item; byte 132 is the host's own register read back, so a value the native menu moved (its init walks the 21 entry grid before the hold engages, and replaces any id that grid has no row for) can be detected and written again.
 - The game parks the countdown seconds at 0xFF or 0xFE, sign bit set, while no countdown runs.
+
+## packages/game-core/src/walk-speed/
+
+The walking speed rungs: 1 is the game as shipped, then 1.5 and 2. `walkSpeedMode` turns a stored value into the two-bit mode the core reads (0, 1 or 2) and sends an unknown value back to 0. `WALK_SPEED_SHIFT` places that mode in gate word 4 (bits 15 and 16, `kFeatures4_WalkSpeedMask`). The scaling itself is in core/game-hooks/walk_speed.c.
 
 ## packages/game-core/src/wasm-bridge/
 

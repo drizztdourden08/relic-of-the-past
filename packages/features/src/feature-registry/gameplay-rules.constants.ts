@@ -20,6 +20,23 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'walkSpeed',
+    label: msg('features:feature.walkSpeed.label'),
+    description:
+      "Scales the velocity of the player's own walking by 1.5 or 2 (a two-bit field: 0 is the game as shipped). Applies on foot in normal play with a direction held, also while carrying and in tall grass or shallow water. The dash, swimming, ice, stairs, pit edges, door frames, platforms and scripted walks keep their own pace. The entry is requested when the `walkSpeed` setting is above 1; `bit` is the field's mask.",
+    userMessage: msg('features:feature.walkSpeed.message'),
+    group: 'Quality of life',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFeatures4_WalkSpeedMask',
+    word: 4,
+    bit: 98304,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { GAMEPLAY_RULE_FEATURES };

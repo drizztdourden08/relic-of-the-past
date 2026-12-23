@@ -58,6 +58,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   turnWhileDashing: false,
   allowDiving: false,
   wallmastersStayDefeated: false,
+  walkSpeed: 1,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,

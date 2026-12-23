@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Atenúa los destellos brillantes del juego para reducir la fatiga visual. Es una opción de accesibilidad que no cambia la jugabilidad.",
   "feature.allowDiving.label": "Permitir bucear con las Aletas Zora",
   "feature.allowDiving.message": "Permite sumergirte para esquivar todo lo que podría golpearte al nadar. Lo activa automáticamente la mazmorra extra, cuya sala de agua está construida en torno a esto.",
+  "feature.walkSpeed.label": "Velocidad al caminar",
+  "feature.walkSpeed.message": "Caminas 1,5 o 2 veces más rápido. La carrera, el nado y el resto del mundo mantienen su ritmo. Déjalo en Normal para igualar el vanilla.",
   "feature.wallmastersStayDefeated.label": "Los Wallmaster siguen derrotados",
   "feature.wallmastersStayDefeated.message": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala. Uno que vuelve a subir sigue regresando.",
   "feature.turnWhileDashing.label": "Girar al correr",

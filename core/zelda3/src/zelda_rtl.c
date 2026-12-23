@@ -1360,7 +1360,8 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures4_SilverArrowsBossOnly | kFeatures4_NoPowderFairy | kFeatures4_HammerWakesTablets |
   kFeatures4_SwordlessMedallions | kFeatures4_PullableCurtains | kFeatures4_HammerHurtsLastFight |
   kFeatures4_HammerBreaksSeal | kFeatures4_RodLightsDarkRoom | kFeatures4_MedallionLightsDarkRoom |
-  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan | kFeatures4_WallmastersStayDefeated,
+  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan | kFeatures4_WallmastersStayDefeated |
+  kFeatures4_WalkSpeedMask,
 
   // features5: the capacity pickup bonus rewrites what a borrowed receipt pays out, and every story
   // field makes a gate read a recorded event instead of the item the game reads, so Vanilla Safe

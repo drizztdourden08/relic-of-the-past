@@ -22,6 +22,7 @@ interface GameplaySettings {
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
   wallmastersStayDefeated: boolean;
+  walkSpeed: number;
 }
 
 export type { GameplaySettings };

@@ -56,6 +56,7 @@ const sections: SectionDef[] = [
     id: 'movement',
     title: msg('settings-gameplay:section.movement.title'),
     items: [
+      { key: 'walkSpeed', label: msg('settings-gameplay:walk-speed.label'), description: msg('settings-gameplay:walk-speed.description'), keywords: 'walk walking speed fast faster movement run 1.5x 2x' },
       { key: 'turnWhileDashing', label: msg('settings-gameplay:turn-while-dashing.label'), description: msg('settings-gameplay:turn-while-dashing.description'), keywords: 'dash turn pegasus boots direction' },
       { key: 'mirrorToDarkworld', label: msg('settings-gameplay:mirror-to-darkworld.label'), description: msg('settings-gameplay:mirror-to-darkworld.description'), keywords: 'mirror warp dark world light world' },
       { key: 'cancelBirdTravel', label: msg('settings-gameplay:cancel-bird-travel.label'), description: msg('settings-gameplay:cancel-bird-travel.description'), keywords: 'bird duck cancel fly' },

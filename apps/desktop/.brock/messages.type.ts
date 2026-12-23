@@ -2544,6 +2544,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.vanilla-safe': Record<never, never>;
     'data-manager:settings-sections.label.viewport-constraint': Record<never, never>;
     'data-manager:settings-sections.label.vsync': Record<never, never>;
+    'data-manager:settings-sections.label.walk-speed': Record<never, never>;
     'data-manager:settings-sections.label.wallmasters-stay-defeated': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-sprites': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-visual-fixes': Record<never, never>;
@@ -2701,6 +2702,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.dimFlashes.message': Record<never, never>;
     'features:feature.allowDiving.label': Record<never, never>;
     'features:feature.allowDiving.message': Record<never, never>;
+    'features:feature.walkSpeed.label': Record<never, never>;
+    'features:feature.walkSpeed.message': Record<never, never>;
     'features:feature.wallmastersStayDefeated.label': Record<never, never>;
     'features:feature.wallmastersStayDefeated.message': Record<never, never>;
     'features:feature.turnWhileDashing.label': Record<never, never>;
@@ -7116,6 +7119,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:cancel-bird-travel.description': Record<never, never>;
     'settings-gameplay:allow-diving.label': Record<never, never>;
     'settings-gameplay:allow-diving.description': Record<never, never>;
+    'settings-gameplay:walk-speed.label': Record<never, never>;
+    'settings-gameplay:walk-speed.description': Record<never, never>;
+    'settings-gameplay:walk-speed.normal': Record<never, never>;
     'settings-gameplay:section.combat.title': Record<never, never>;
     'settings-gameplay:collect-items-with-sword.label': Record<never, never>;
     'settings-gameplay:collect-items-with-sword.description': Record<never, never>;

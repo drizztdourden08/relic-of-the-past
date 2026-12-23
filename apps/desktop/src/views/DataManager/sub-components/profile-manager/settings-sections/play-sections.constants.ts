@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DEFAULT_TURBO_SPEED, formatTurboSpeed } from '@rotp/game-core';
 import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog-speed';
+import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';
 
@@ -31,6 +32,7 @@ const SAVING_SECTION: SettingsSection = {
 const GAMEPLAY_SECTION: SettingsSection = {
   title: msg('data-manager:settings-sections.title.gameplay'),
   keys: [
+    { key: 'walkSpeed', label: msg('data-manager:settings-sections.label.walk-speed'), format: (v) => formatWalkSpeed(Number(v ?? 1)) },
     { key: 'turnWhileDashing', label: msg('data-manager:settings-sections.label.turn-while-dashing') },
     { key: 'allowDiving', label: msg('data-manager:settings-sections.label.allow-diving') },
     { key: 'mirrorToDarkworld', label: msg('data-manager:settings-sections.label.mirror-to-darkworld') },

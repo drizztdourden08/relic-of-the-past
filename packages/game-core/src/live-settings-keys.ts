@@ -6,6 +6,7 @@ const LIVE_SETTING_KEYS = [
   'turnWhileDashing',
   'allowDiving',
   'wallmastersStayDefeated',
+  'walkSpeed',
   'mirrorToDarkworld',
   'collectItemsWithSword',
   'breakPotsWithSword',

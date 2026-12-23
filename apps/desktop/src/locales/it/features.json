@@ -39,6 +39,8 @@
   "feature.dimFlashes.message": "Attenua i lampi luminosi del gioco per affaticare meno la vista. Opzione di accessibilità che non cambia il gioco.",
   "feature.allowDiving.label": "Consenti immersione con le Pinne",
   "feature.allowDiving.message": "Permette di immergerti sotto ciò che ti colpirebbe mentre nuoti. Attivata in automatico dal sotterraneo extra, la cui stanza d'acqua è costruita attorno a questo.",
+  "feature.walkSpeed.label": "Velocità di camminata",
+  "feature.walkSpeed.message": "Cammini 1,5 o 2 volte più veloce. Lo scatto, il nuoto e il resto del mondo mantengono il loro ritmo. Lascia su Normale per la parità con l'originale.",
   "feature.wallmastersStayDefeated.label": "I Wallmaster restano sconfitti",
   "feature.wallmastersStayDefeated.message": "Dopo aver sconfitto un Wallmaster, non ne cadono altri dal soffitto finché non esci dalla stanza. Uno che risale da solo torna comunque.",
   "feature.turnWhileDashing.label": "Gira durante lo scatto",
