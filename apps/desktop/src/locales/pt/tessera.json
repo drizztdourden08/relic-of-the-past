@@ -533,6 +533,7 @@
   "windows.moveWindow": "Mover a janela",
   "windows.moveHint": "Arraste-a ou use as setas do teclado",
   "windows.view": "Exibir",
+  "windows.peekHint": "Passe o cursor aqui ou pressione Alt para mostrar o menu",
   "views.group": "Agrupar",
   "views.groupBy": "Agrupar por",
   "views.groupedBy": "Grupo: {label}",
