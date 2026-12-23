@@ -3,7 +3,7 @@ import type { CrossingTarget, ScreenCrossing } from '@rotp/game-core';
 import { gameIdLabel } from '@rotp/game-data';
 import { exitState } from './exit-state';
 import { exitWalk } from './exit-walk';
-import { HOP_STEPS } from './hand-play.constants';
+import { ENTRANCE_BACKS, ENTRANCE_ORIGIN, HOP_STEPS, STAND_BACKS } from './hand-play.constants';
 import type { HandExit, HandExitTarget } from './hand-play.type';
 import { standSpot } from './stand-spot';
 import { tilePixel } from './tile-pixel';
@@ -18,9 +18,10 @@ const targetOf = ({ screenId, native }: CrossingTarget): HandExitTarget => ({
 });
 
 const toHandExit = (crossing: ScreenCrossing, pass: ExitPass): HandExit => {
-  const { origin, reachable, distances, doors, usableIds } = pass;
+  const { origin, reachable, distances, doors, usableIds, standTests } = pass;
   const walk = exitWalk(crossing, reachable);
-  const stand = standSpot({ reachable, distances, tile: crossing.tile, walk });
+  const backs = crossing.origin === ENTRANCE_ORIGIN ? ENTRANCE_BACKS : STAND_BACKS;
+  const stand = standSpot({ reachable, distances, standTests, backs, tile: crossing.tile, walk });
   return {
     id: crossing.id,
     kind: crossing.kind,

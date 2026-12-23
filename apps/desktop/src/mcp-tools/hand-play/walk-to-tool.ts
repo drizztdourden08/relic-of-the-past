@@ -13,9 +13,12 @@ const walkToTool = defineMcpTool({
   name: MCP_TOOL_NAMES.walkTo,
   description: 'Walks Link to a point of the screen he is on, with real pad input along the pathfinder route. x and y are '
     + 'world pixels, the same frame as position.world of rotp_game_state and the positions of rotp_list_exits and '
-    + 'rotp_list_items. The reply says where he ended (walk.end) and why he stopped (walk.reason): arrived, blocked, '
-    + 'no-path, screen-changed, dialogue, not-in-play, frame-limit or core-stopped. place:true sets the position on '
-    + 'this same screen when the walk does not arrive.',
+    + 'rotp_list_items. The route only uses tiles where his body fits. The reply says where he ended (end), how far '
+    + 'that is from the point in pixels (walk.distance) and why he stopped (walk.reason): arrived (within 2 pixels), '
+    + 'nearest, blocked, no-path, screen-changed, dialogue, not-in-play, frame-limit or core-stopped. nearest means '
+    + 'his body does not fit at the point, so he stands on the closest tile that holds him (walk.aim); the call is '
+    + 'ok only when that tile covers the point (walk.aim.covers). place:true sets the position on this same screen '
+    + 'when the walk does not arrive.',
   destructive: true,
   args: {
     x: { type: 'number', label: 'world x in pixels' },
@@ -33,7 +36,7 @@ const walkToTool = defineMcpTool({
     const moved = await moveToPoint({ core, pad, live, point: { x, y }, place: args.place === true });
     return moved.method === 'missed'
       ? { ok: false, error: missText(moved), target: { x, y }, ...moved }
-      : { ok: true, target: { x, y }, ...moved };
+      : { ok: true, arrived: moved.method === 'placed' || moved.walk.reason === 'arrived', target: { x, y }, ...moved };
   })),
 });
 

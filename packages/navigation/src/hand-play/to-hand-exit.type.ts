@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind types */
 import type { ReachState } from '@rotp/game-core';
 import type { SimDoor } from '../simulation/types/interactable.type';
-import type { WorldPoint } from './hand-play.type';
+import type { StandTest, WorldPoint } from './hand-play.type';
 
 interface ExitPass {
+  standTests: readonly StandTest[];
   origin: WorldPoint;
   reachable: readonly ReachState[][];
   distances: Uint16Array;

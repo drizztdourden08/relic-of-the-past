@@ -1,34 +1,42 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
+import { devTeleport } from '@rotp/game-core';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { buttonMask } from './direction-mask';
-import { FACE_FRAMES } from './hand-play.constants';
+import { FACE_FRAMES, NO_STAND_TILE, SETTLE_FRAMES, STAND_STARTED_CHANGE } from './hand-play.constants';
 import { missText } from './miss-text';
 import { moveToPoint } from './move-to-point';
+import { screenMoved } from './screen-moved';
 import { withExit } from './with-exit';
 
 const standAtExitTool = defineMcpTool({
   name: MCP_TOOL_NAMES.standAtExit,
-  description: 'Puts Link on a walkable tile right next to an exit of the screen he is on, facing it. id is an id from '
-    + 'rotp_list_exits. Link walks there with real pad input along the pathfinder route, so the screen is never changed '
-    + 'by this tool. When the walk does not arrive (no-path, blocked, frame-limit) the call fails with the reason; pass '
-    + 'place:true to set the position instead, which only works on this same screen. It refuses an id that is not on '
-    + 'this screen and lists the ids that are. method says walked or placed.',
+  description: 'Puts Link on a tile where his body fits, a few tiles in front of an exit of the screen he is on and '
+    + 'outside the tiles that start the screen change, facing the exit. id is an id from rotp_list_exits. Link walks '
+    + 'there with real pad input along the pathfinder route. When the walk does not arrive (nearest, no-path, blocked, '
+    + 'frame-limit) the call fails with the reason, where he ended and the distance left; pass place:true to set the '
+    + 'position instead, which only works on this same screen. After moving, the tool checks the game: when a screen '
+    + 'change began anyway it answers ok:false with transitionStarted:true. It refuses an id that is not on this '
+    + 'screen and lists the ids that are. method says walked or placed, end is where Link is.',
   destructive: true,
   args: {
     id: { type: 'string', label: 'exit id from rotp_list_exits' },
     place: { type: 'boolean', label: 'set the position on this screen when walking does not arrive', optional: true },
   },
   run: (args) => withExit(args.id, async ({ core, pad, live, exit }) => {
-    if (!exit.standPosition) {
-      return { ok: false, error: 'the flood from where Link stands reaches no walkable tile next to this exit', exit };
-    }
+    if (!exit.standPosition) return { ok: false, error: NO_STAND_TILE, exit };
     const moved = await moveToPoint({
       core, pad, live, point: exit.standPosition, place: args.place === true, facing: exit.walk,
     });
-    if (moved.method === 'missed') return { ok: false, error: missText(moved), ...moved, exit };
-    await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
-    return { ok: true, ...moved, facing: exit.walk, exit };
+    const isOnSpot = moved.method === 'placed' || moved.walk.reason === 'arrived';
+    if (!isOnSpot) return { ok: false, error: missText(moved), ...moved, exit };
+    if (devTeleport.playState(core).facing !== exit.walk) await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
+    await pad.hold(0, SETTLE_FRAMES);
+    const end = devTeleport.playState(core).world;
+    if (screenMoved(core, live)) {
+      return { ok: false, error: STAND_STARTED_CHANGE, transitionStarted: true, ...moved, end, exit };
+    }
+    return { ok: true, transitionStarted: false, ...moved, end, facing: exit.walk, exit };
   }),
 });
 

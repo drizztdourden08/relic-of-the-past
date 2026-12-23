@@ -1,24 +1,39 @@
 /* @layer renderer-app @kind types */
-import type { DevCore, Point, TeleportReport } from '@rotp/game-core';
-import type { HandExit, HandScreen } from '@rotp/navigation';
+import type { DevCore, GridPos, Point, TeleportReport } from '@rotp/game-core';
+import type { HandExit, HandScreen, SpotTest } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
 }
 
 type WalkStop =
-  | 'arrived' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'not-in-play' | 'frame-limit' | 'core-stopped';
+  | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'not-in-play' | 'frame-limit'
+  | 'core-stopped';
+
+interface WalkAim {
+  tile: GridPos;
+  position: Point;
+  covers: boolean;
+}
 
 interface WalkOutcome {
   reason: WalkStop;
   frames: number;
   end: Point;
+  distance: number;
+  aim?: WalkAim;
+}
+
+interface StandProbe {
+  firm: SpotTest;
+  soft: SpotTest;
 }
 
 interface LiveScreen {
   report: TeleportReport;
   key: string;
   screen: HandScreen;
+  probe: StandProbe;
 }
 
 type MoveMethod = 'walked' | 'placed' | 'missed';
@@ -26,6 +41,7 @@ type MoveMethod = 'walked' | 'placed' | 'missed';
 interface MoveOutcome {
   method: MoveMethod;
   walk: WalkOutcome;
+  end: Point;
   placeRefusal?: string;
 }
 
@@ -44,5 +60,5 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, LiveScreen, MoveMethod, MoveOutcome, Pad, WalkOutcome, WalkStop,
+  ButtonPlay, ExitVisit, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
 };

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import type { GridPos } from '@rotp/game-core';
 import { collectCrossings } from '../crossings';
 import { screenOriginFor } from '../flood/world-origin';
 import { stepDistances } from '../simulator/exit-order';
@@ -9,11 +10,12 @@ import { usableCrossings } from '../usable-crossings';
 import { handFloodItems } from './hand-flood-items';
 import type { HandScreen, HandScreenQuery } from './hand-play.type';
 import { overworldScreenOf } from './overworld-screen-of';
+import { tilePixel } from './tile-pixel';
 import { toHandExit } from './to-hand-exit';
 import { worldTile } from './world-tile';
 
-const readHandScreen = ({ indoors, index, world }: HandScreenQuery): HandScreen | null => {
-  const screenIndex = indoors ? index : overworldScreenOf(world);
+const readHandScreen = ({ indoors, index, world, standTests }: HandScreenQuery): HandScreen | null => {
+  const screenIndex = indoors ? index : overworldScreenOf(world, index);
   const origin = screenOriginFor({ isIndoors: indoors, linkX: world.x, linkY: world.y, screenIndex });
   const start = worldTile(origin, world);
   const items = handFloodItems();
@@ -31,6 +33,7 @@ const readHandScreen = ({ indoors, index, world }: HandScreenQuery): HandScreen 
   const crossings = collectCrossings(scope);
   const usable = usableCrossings(crossings, scope);
   const pass = {
+    standTests: standTests.map((canStand) => (tile: GridPos) => canStand(tilePixel(origin, tile))),
     origin,
     reachable,
     distances: stepDistances(reachable, startPos, ledges),

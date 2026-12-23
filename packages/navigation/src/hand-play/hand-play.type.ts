@@ -41,10 +41,20 @@ interface HandExit {
   sameRoom: boolean;
 }
 
+type StandTest = (tile: GridPos) => boolean;
+
+type SpotTest = (at: WorldPoint) => boolean;
+
+interface StandField {
+  reaches: StandTest;
+  pathTo: (tile: GridPos) => GridPos[];
+}
+
 interface HandScreenQuery {
   indoors: boolean;
   index: number;
   world: WorldPoint;
+  standTests: readonly SpotTest[];
 }
 
 interface HandScreen {
@@ -57,11 +67,18 @@ interface HandScreen {
   exits: HandExit[];
 }
 
+interface StandAim {
+  tile: GridPos;
+  position: WorldPoint;
+  distance: number;
+}
+
 interface StandSpot {
   tile: GridPos;
   steps: number;
 }
 
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, StandSpot, WalkDirection, WorldPoint,
+  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandSpot,
+  StandTest, WalkDirection, WorldPoint,
 };
