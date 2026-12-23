@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import type { CSSProperties } from 'react';
+import { resolveValue } from '@rotp/hud';
 import type { HudEnterExitTransition } from '@rotp/hud';
 import { HIDDEN_SCALE } from '../LayoutMenuView.constants';
 
@@ -7,7 +8,7 @@ const fadeStyle = (spec: HudEnterExitTransition | undefined, shown: boolean, dur
   if (!spec) return {};
   const moves = [
     ...(spec.properties.includes('position') ? ['translateY(-100%)'] : []),
-    ...(spec.properties.includes('scale') ? [`scale(${HIDDEN_SCALE})`] : []),
+    ...(spec.properties.includes('scale') ? [`scale(${resolveValue(spec.scaleFrom ?? HIDDEN_SCALE, {})})`] : []),
   ];
   const timing = `${duration}ms ${spec.easing ?? 'ease-out'}`;
   return {

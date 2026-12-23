@@ -15,13 +15,14 @@ type HudQuickEvent =
 
 type HudEntryEffect = 'pick' | 'use' | 'refused';
 
-type HudPlainEffect = 'save' | 'save-quit' | 'options' | 'close';
+type HudPlainEffect = 'save' | 'save-quit' | 'close';
 
 type HudMenuEffect =
   | { do: 'assign'; list: HudListName; entry: string; slot: number; clear: number[] }
   | { do: 'unassign'; list: HudListName; entry: string; slot: number }
   | { do: 'wear'; list: HudListName; entry: string; on: boolean }
   | { do: HudEntryEffect; list: HudListName; entry: string }
+  | { do: 'options'; to?: string }
   | { do: HudPlainEffect };
 
 interface HudMenuStep { state: HudMenuState; effect: HudMenuEffect | null }

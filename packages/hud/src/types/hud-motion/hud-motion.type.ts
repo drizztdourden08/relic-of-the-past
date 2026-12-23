@@ -28,6 +28,7 @@ interface HudEnterExitTransition {
   properties: HudEnterExitProperty[];
   duration: Value;
   easing?: HudEasing;
+  scaleFrom?: Value;
 }
 
 interface HudTransition {

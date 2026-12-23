@@ -15,7 +15,7 @@ import type { QuickSessionProps } from '../../QuickMenuLayer.type';
 const QuickSession = (props: QuickSessionProps) => {
   const { quick, relay } = props;
 
-  useQuickClock(quick.game);
+  useQuickClock(quick);
   const glyphPack = useHudLayoutStore((s) => s.layout.glyphPack);
   const { containerRef, scale, view } = useHudViewport();
   const { ctx, art } = useHudDrawing(scale, glyphPack);

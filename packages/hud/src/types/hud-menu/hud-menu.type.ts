@@ -34,6 +34,7 @@ interface HudQuickMenu {
   root: HudContainer;
   onRelease: 'use' | 'pick' | 'nothing';
   game: 'stop' | 'slow' | 'run';
+  slowStep?: Value;
   veil?: HudMenuVeil;
   playHud?: 'keep' | 'hide' | string[];
 }
