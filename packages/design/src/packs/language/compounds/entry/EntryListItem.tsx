@@ -3,7 +3,6 @@ import { memo, useCallback } from 'react';
 import { EntryCardCollapsed } from './EntryCardCollapsed';
 import { EntryPanel } from './EntryPanel';
 import { ReadView } from './ReadView';
-import { ENTRY_WORDS } from './entry-words.constants';
 import { useEntryRowModel } from './useEntryRowModel';
 import { proseOf } from './entry-prose';
 import { metaRowsForEntry } from './meta-rows-for-entry';
@@ -13,7 +12,7 @@ import type { EntryListItemProps } from './entry.type';
 const EntryListItem = memo((props: EntryListItemProps) => {
   const {
     entry, layout, variables, issues, open, mode, modes, showFacts = true,
-    words = ENTRY_WORDS, unsaved = false, highlight = '',
+    words, unsaved = false, highlight = '',
     editor, preview, onOpen, onClose, onModeChange,
   } = props;
 

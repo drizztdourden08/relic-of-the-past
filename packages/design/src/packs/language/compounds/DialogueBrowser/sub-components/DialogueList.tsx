@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo, useState } from 'react';
 import { Box, EmptyState, SectionHeader, TextInput } from '@drizztdourden08/tessera/primitives';
-import { EntryListItem, proseOf } from '../../entry/index';
+import { ENTRY_WORDS, EntryListItem, proseOf } from '../../entry/index';
 import { PreviewView } from '../../preview/index';
 import { useEntryLayout } from '../../../behavior/useEntryLayout';
 import { useEntryView } from '../../../behavior/useEntryView';
@@ -52,6 +52,7 @@ const DialogueList = (props: DialogueListProps) => {
               open={open}
               mode={mode}
               modes={modes}
+              words={ENTRY_WORDS}
               highlight={search.applied}
               preview={open && mode === 'preview' && font ? (
                 <PreviewView blocks={entryLayout.blocks} terms={vars.terms} metrics={font.metrics} sheet={font.sheet} />

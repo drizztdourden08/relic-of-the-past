@@ -86,7 +86,7 @@ type EntryListItemProps = {
   mode: EntryViewMode;
   modes?: readonly EntryViewMode[];
   showFacts?: boolean;
-  words?: EntryWords;
+  words: EntryWords;
   unsaved?: boolean;
   highlight?: string;
   editor?: ReactNode;
@@ -134,7 +134,7 @@ type EntryFactsProps = {
   layout: EntryLayout;
   variables: VariableIndex;
   issues?: EntryIssue[];
-  words?: EntryWords;
+  words: EntryWords;
 };
 
 export type {
