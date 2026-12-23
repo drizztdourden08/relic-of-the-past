@@ -2,7 +2,9 @@
 import { bakeNode } from './bake-values';
 import { MAX_EXPANDED_NODES, MAX_REPEAT_COUNT } from '../data/expand-limits.constants';
 import { resolveValue } from '../data/resolve-value';
-import type { HudContainer, HudNode, HudRepeatSpec, HudSwitchSpec } from '../types/hud-node';
+import { dressNode, enterEntry, enterNode, enterOutlet, enterRepeat, inMenu, startPass } from './menu-pass';
+import { resolveStates } from './resolve-states';
+import type { HudContainer, HudElement, HudNode, HudRepeatSpec, HudSwitchSpec } from '../types/hud-node';
 import type { Value } from '../types/hud-value';
 import type { MeasureContext, Scope } from './engine.type';
 import type { Budget, ExpandState } from './expand.type';
@@ -11,20 +13,31 @@ const withIndex = (node: HudNode, index: number): HudNode => ({ ...node, id: `${
 
 const truthy = (expr: string, scope: Scope): boolean => resolveValue({ from: 'data', expr }, scope) !== 0;
 
-const repeatCount = (count: Value, scope: Scope): number => (
-  Math.max(0, Math.min(MAX_REPEAT_COUNT, Math.floor(resolveValue(count, scope))))
+const repeatCount = (count: Value | undefined, scope: Scope): number => (
+  Math.max(0, Math.min(MAX_REPEAT_COUNT, Math.floor(resolveValue(count ?? 0, scope))))
 );
 
+const finish = (node: HudNode, state: ExpandState): HudNode => {
+  const current = resolveStates(node, state.scope);
+  if (inMenu(state)) return dressNode(current, state);
+  return state.insideRepeat ? bakeNode(current, state.scope) : current;
+};
+
 const expandContainer = (node: HudContainer, state: ExpandState): HudNode[] => {
-  const { scope, budget, insideRepeat } = state;
-  budget.remaining -= 1;
+  state.budget.remaining -= 1;
   const children = node.children.flatMap((child) => expandNode(child, state));
-  const container = { ...node, children };
-  return [insideRepeat ? (bakeNode(container, scope)) : container];
+  return [finish({ ...node, children }, state)];
+};
+
+const expandList = (spec: HudRepeatSpec, state: ExpandState): HudNode[] => {
+  if (!spec.list || !inMenu(state)) return [];
+  const entries = state.pass.menu.entriesOf(spec.list, state.pass.level);
+  return entries.flatMap((entry) => expandNode(spec.child, enterEntry(spec, entry, state)));
 };
 
 const expandRepeat = (spec: HudRepeatSpec, state: ExpandState): HudNode[] => {
-  const { scope, budget } = state;
+  if (spec.list) return expandList(spec, state);
+  const { scope, budget, pass } = state;
   const count = repeatCount(spec.count, scope);
   const itemExpr = spec.item ?? 'index';
   const out: HudNode[] = [];
@@ -32,8 +45,9 @@ const expandRepeat = (spec: HudRepeatSpec, state: ExpandState): HudNode[] => {
     if (budget.remaining <= 0) break;
     const passScope: Scope = { ...scope, index, count };
     const item = resolveValue({ from: 'data', expr: itemExpr }, passScope);
-    const expanded = expandNode(spec.child, { scope: { ...passScope, item }, budget, insideRepeat: true });
-    expanded.forEach((child) => out.push(withIndex(child, index)));
+    const inner = pass && enterRepeat(pass, spec.child, String(index));
+    const expanded = expandNode(spec.child, { scope: { ...passScope, item }, budget, insideRepeat: true, pass: inner });
+    expanded.forEach((child) => out.push(pass ? child : withIndex(child, index)));
   }
   return out;
 };
@@ -43,20 +57,26 @@ const expandSwitch = (spec: HudSwitchSpec, state: ExpandState): HudNode[] => {
   return winner ? expandNode(winner, state) : [];
 };
 
-const expandNode = (node: HudNode, state: ExpandState): HudNode[] => {
-  const { scope, budget, insideRepeat } = state;
-  if (budget.remaining <= 0) return [];
-  if (node.kind === 'container') return expandContainer(node, state);
+const expandElement = (node: HudElement, state: ExpandState): HudNode[] => {
   const { element } = node;
   if (element.type === 'repeat') return expandRepeat(element, state);
   if (element.type === 'switch') return expandSwitch(element, state);
-  budget.remaining -= 1;
-  return [insideRepeat ? bakeNode(node, scope) : node];
+  state.budget.remaining -= 1;
+  if (element.type === 'page' && inMenu(state)) {
+    return [finish(enterOutlet(node, element, state, expandNode), state)];
+  }
+  return [finish(node, state)];
+};
+
+const expandNode = (node: HudNode, outer: ExpandState): HudNode[] => {
+  if (outer.budget.remaining <= 0) return [];
+  const state = enterNode(node, outer);
+  return node.kind === 'container' ? expandContainer(node, state) : expandElement(node, state);
 };
 
 const expand = (root: HudContainer, ctx: MeasureContext = {}): HudContainer => {
   const budget: Budget = { remaining: MAX_EXPANDED_NODES };
-  const [result] = expandNode(root, { scope: ctx.scope ?? {}, budget, insideRepeat: false });
+  const [result] = expandNode(root, { scope: ctx.scope ?? {}, budget, insideRepeat: false, pass: startPass(ctx) });
   return (result as HudContainer | undefined) ?? root;
 };
 
