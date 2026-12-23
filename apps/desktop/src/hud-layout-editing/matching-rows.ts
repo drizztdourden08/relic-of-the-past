@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind logic */
+import { matchesQuery } from './matches-query';
 import { nodeKind } from './new-node';
 import { outlineRows } from './outline-rows';
 import type { HudLayout, HudNode } from '@rotp/hud';
@@ -7,9 +8,8 @@ import type { OutlineRowModel } from '@app/views/HudLayoutEditor/sub-components/
 const NONE: ReadonlySet<string> = new Set();
 
 const matchingRows = (doc: HudLayout, query: string, titleOf: (node: HudNode) => string): OutlineRowModel[] => {
-  const words = query.trim().toLocaleLowerCase();
   const isHit = ({ node }: OutlineRowModel): boolean =>
-    [titleOf(node), node.id, nodeKind(node)].some((text) => text.toLocaleLowerCase().includes(words));
+    matchesQuery(query, [titleOf(node), node.id, nodeKind(node)]);
 
   let wantedDepth = -1;
   const kept = outlineRows(doc, NONE).reverse().filter((row) => {

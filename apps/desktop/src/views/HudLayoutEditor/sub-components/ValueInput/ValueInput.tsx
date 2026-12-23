@@ -27,45 +27,47 @@ const ValueInput = (props: ValueInputProps) => {
   const error = problem === undefined ? undefined : text(problem);
 
   return (
-    <Field
-      size="sm"
-      label={label === undefined ? undefined : <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />}
-      hint={hint ?? (readOnly ? derivedFrom : undefined)}
-      error={error}
-      className={`hud-value-field ${className}${promote.className}`}
-    >
-      <Box className="hud-value-field__control">
-        <ValueInputRow
-          field={field}
-          label={label}
-          ariaLabel={ariaLabel}
-          placeholder={placeholder}
-          readOnly={readOnly}
-          invalid={error !== undefined}
-        />
-        <ValueInputFeedback
-          formula={field.formula}
-          expr={field.expr}
-          reading={reading}
-          scope={scope}
-          insideRepeat={insideRepeat}
-          min={min}
-          max={max}
-          onChange={onChange}
-        />
-        <FormulaMenu
-          open={field.menuOpen}
-          anchorRef={field.inputRef}
-          filter={field.prefix}
-          role={role}
-          insideRepeat={insideRepeat}
-          extraNames={extraNames}
-          scope={scope}
-          onClose={field.closeMenu}
-          onInsert={field.insert}
-        />
-      </Box>
-    </Field>
+    <>
+      <Field
+        size="sm"
+        label={label === undefined ? undefined : <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />}
+        hint={hint ?? (readOnly ? derivedFrom : undefined)}
+        error={error}
+        className={`hud-value-field ${className}${promote.className}`}
+      >
+        <Box className="hud-value-field__control">
+          <ValueInputRow
+            field={field}
+            label={label}
+            ariaLabel={ariaLabel}
+            placeholder={placeholder}
+            readOnly={readOnly}
+            invalid={error !== undefined}
+          />
+          <ValueInputFeedback
+            formula={field.formula}
+            expr={field.expr}
+            reading={reading}
+            scope={scope}
+            insideRepeat={insideRepeat}
+            min={min}
+            max={max}
+            onChange={onChange}
+          />
+        </Box>
+      </Field>
+      <FormulaMenu
+        open={field.menuOpen}
+        anchorRef={field.inputRef}
+        filter={field.prefix}
+        role={role}
+        insideRepeat={insideRepeat}
+        extraNames={extraNames}
+        scope={scope}
+        onClose={field.closeMenu}
+        onInsert={field.insert}
+      />
+    </>
   );
 };
 
