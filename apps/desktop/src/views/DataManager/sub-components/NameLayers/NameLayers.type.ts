@@ -16,7 +16,6 @@ interface LayerState {
 }
 
 type LayerActionsParams = {
-  packId: string;
   profile: Profile | null;
   order: readonly string[];
   onSetCreated: () => Promise<void>;

@@ -32,9 +32,7 @@ const useLayerOrder = (packId: string) => {
 
   const changed = saved.length !== order.length || saved.some((id, at) => order[at] !== id);
 
-  const isOn = saved.includes(packId);
-
-  return { profiles, profile, setProfileId: setChosenId, isOn, order, add, remove, raise, changed };
+  return { profiles, profile, setProfileId: setChosenId, order, add, remove, raise, changed };
 };
 
 export { useLayerOrder };

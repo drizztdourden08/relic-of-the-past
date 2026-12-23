@@ -1,2 +1,2 @@
 /* @layer renderer-components @kind barrel */
-export { PackUse } from './PackUse';
+export { PackTable } from './PackTable';

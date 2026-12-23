@@ -1,10 +1,10 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
-import { getPlatform, useT } from '@drizztdourden08/brock-react';
+import { useT } from '@drizztdourden08/brock-react';
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
-import { RNAMES_EXTENSION, setWithPackNames } from '@rotp/languages';
+import { setWithPackNames } from '@rotp/languages';
 import { duplicateLanguageSet, getLanguageSet, listLanguageSets, saveLanguageSet } from '@app/storage/languages-store';
-import { exportNamesPack, setProfilePacks } from '@app/storage/names-packs-store';
+import { setProfilePacks } from '@app/storage/names-packs-store';
 import { usePackWork } from '../../pack-work';
 import type { LayerActionsParams } from '../NameLayers.type';
 import { readPacks } from './read-packs';
@@ -15,7 +15,7 @@ const freeSetId = (taken: ReadonlySet<string>, stem: string): string => {
   return `${stem}-names-${n}`;
 };
 
-const useLayerActions = ({ packId, profile, order, onSetCreated }: LayerActionsParams) => {
+const useLayerActions = ({ profile, order, onSetCreated }: LayerActionsParams) => {
   const t = useT();
   const { busy, status, run } = usePackWork();
 
@@ -24,12 +24,6 @@ const useLayerActions = ({ packId, profile, order, onSetCreated }: LayerActionsP
     const built = await setProfilePacks([{ profile, namePacks: [...order] }]);
     return built ? t('data-manager:name-layers.applied', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
   }), [run, profile, order, t]);
-
-  const switchOff = useCallback(() => run(async () => {
-    if (!profile) return null;
-    const built = await setProfilePacks([{ profile, namePacks: (profile.namePacks ?? []).filter((id) => id !== packId) }]);
-    return built ? t('data-manager:name-layers.switched-off', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
-  }), [run, profile, packId, t]);
 
   const copyToSet = useCallback(() => run(async () => {
     const sourceId = profile?.language ?? GAME_ROM_LANGUAGE;
@@ -44,14 +38,7 @@ const useLayerActions = ({ packId, profile, order, onSetCreated }: LayerActionsP
     return t('data-manager:name-layers.copied', { name });
   }), [run, profile, order, onSetCreated, t]);
 
-  const exportPack = useCallback(() => run(async () => {
-    const name = `${packId}.${RNAMES_EXTENSION}`;
-    const bytes = await exportNamesPack(packId);
-    const result = await getPlatform().filePicker.saveFile({ name, bytes, extensions: [RNAMES_EXTENSION] });
-    return result.saved ? t('data-manager:name-layers.exported', { name: result.name ?? name }) : result.error ?? null;
-  }), [run, packId, t]);
-
-  return { busy, status, apply, switchOff, copyToSet, exportPack };
+  return { busy, status, apply, copyToSet };
 };
 
 export { useLayerActions };
