@@ -20,7 +20,7 @@ const packApworld = async (input) => {
     builds: versions.map((archipelagoVersion) => ({ archipelagoVersion })),
   });
   const release = await writeReleaseFiles({ dir: outDir, module: input.moduleName, direct: true, playerFile: 'app', thumbnail: THUMBNAIL, description: DESCRIPTION });
-  for (const warning of release.warnings) console.warn(`pack-apworld: ${warning}`);
+  for (const warning of release.warnings) console.warn(`pack-apworld: ${warning.message}`);
   return {
     files: [...result.files.map((file) => file.file), `${input.moduleName}.apworld`],
     index: result.index,
