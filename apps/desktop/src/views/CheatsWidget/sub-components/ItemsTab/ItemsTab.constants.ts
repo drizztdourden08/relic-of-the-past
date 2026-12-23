@@ -40,8 +40,8 @@ const NOT_IN_DUNGEON = 0xff;
 const PROGRESS_PANEL = { cols: 7, rows: 7 };
 const PENDANT_SPOTS = [
   { bit: 4, x: 2.5, y: 2, variant: 'green', name: msg('views-cheats:item.pendant-courage') },
-  { bit: 2, x: 0.5, y: 5, variant: 'blue', name: msg('views-cheats:item.pendant-wisdom') },
-  { bit: 1, x: 4.5, y: 5, variant: 'red', name: msg('views-cheats:item.pendant-power') },
+  { bit: 2, x: 0.5, y: 5, variant: 'blue', name: msg('views-cheats:item.pendant-power') },
+  { bit: 1, x: 4.5, y: 5, variant: 'red', name: msg('views-cheats:item.pendant-wisdom') },
 ] as const;
 const CRYSTAL_SPOTS = [
   { x: 1.5, y: 2 }, { x: 3.5, y: 2 },

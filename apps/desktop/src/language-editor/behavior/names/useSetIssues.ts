@@ -1,11 +1,17 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useMemo, useState } from 'react';
-import { fitSet } from '@rotp/languages';
-import type { FitResult } from '@rotp/languages';
+import { fitJapaneseSet, fitSet, languageFamily } from '@rotp/languages';
+import type { FitResult, LanguageSet } from '@rotp/languages';
 import { FIT_DEBOUNCE_MS, NO_FITS } from './names.constants';
 import type { SetIssues, SetIssuesParams } from './names.type';
 
 const isBlocking = (fit: FitResult): boolean => fit.status === 'too-long' || fit.status === 'bad-glyph';
+
+const fitsOf = (set: LanguageSet, { names, metrics, terms }: Omit<SetIssuesParams, 'set' | 'issues'>): FitResult[] => {
+  const { index, rules } = names;
+  if (languageFamily(set.base) === 'ja') return fitJapaneseSet(set, { index, rules });
+  return metrics ? fitSet(set, { index, rules, metrics, glossary: terms }) : NO_FITS;
+};
 
 const useSetIssues = (params: SetIssuesParams): SetIssues => {
   const { set, names, metrics, terms, issues } = params;
@@ -13,15 +19,14 @@ const useSetIssues = (params: SetIssuesParams): SetIssues => {
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (!set || !metrics) {
+    if (!set) {
       setFits(NO_FITS);
       setPending(false);
       return undefined;
     }
     setPending(true);
     const timer = setTimeout(() => {
-      const { index, rules } = names;
-      setFits(fitSet(set, { index, rules, metrics, glossary: terms }).filter((fit) => fit.status !== 'fits'));
+      setFits(fitsOf(set, { names, metrics, terms }).filter((fit) => fit.status !== 'fits'));
       setPending(false);
     }, FIT_DEBOUNCE_MS);
     return () => clearTimeout(timer);

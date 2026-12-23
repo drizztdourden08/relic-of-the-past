@@ -1,6 +1,7 @@
 /* @layer shared-storage @kind logic */
 import type { NameValue } from '../../messages';
 import { BASE_FORM } from '../../messages/names';
+import { baseFromSpelling } from './base-from-spelling';
 import { changesForm } from './changes-form';
 import { formIds } from './form-ids';
 import type { NameProposal, ProposalSource } from './from-patch.type';
@@ -21,6 +22,7 @@ const proposalOf = ({ key, label, current, votes, rules }: ProposalSource): Name
     mixed ||= winner.mixed;
   }
   if (seen === 0) return null;
+  if (!votes.has(voteKey({ key, form: BASE_FORM }))) value.base = baseFromSpelling(forms, current.base);
   const kept = value.base === current.base ? { ...current.forms, ...forms } : forms;
   if (Object.keys(kept).length > 0) value.forms = kept;
   return { key, label, from: current.base, to: value.base, seen, mixed, value };

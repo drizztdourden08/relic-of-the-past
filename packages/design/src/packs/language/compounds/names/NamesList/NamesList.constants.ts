@@ -6,6 +6,7 @@ const STATE_TONES: Record<NameRowState, NameFitTone> = {
   changed: 'info',
   problem: 'danger',
   unused: 'neutral',
+  absent: 'warning',
 };
 
 export { STATE_TONES };

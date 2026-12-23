@@ -8,15 +8,15 @@ import type { Toggles } from './names-tab.type';
 import type { NamesTabParams } from './names.type';
 
 const useNamesTab = (params: NamesTabParams) => {
-  const { names, uses, problems, apply } = params;
+  const { names, uses, problems, found, apply } = params;
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(ALL_CATEGORIES);
   const [toggles, setToggles] = useState<Toggles>(NO_TOGGLES);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const rows = useMemo(
-    () => nameRowsOf({ index: names.index, rules: names.rules, used: uses.counts, problems }),
-    [names, uses, problems],
+    () => nameRowsOf({ index: names.index, rules: names.rules, used: uses.counts, problems, found }),
+    [names, uses, problems, found],
   );
   const shown = useMemo(
     () => filterNameRows(rows, { query, category, ...toggles }),

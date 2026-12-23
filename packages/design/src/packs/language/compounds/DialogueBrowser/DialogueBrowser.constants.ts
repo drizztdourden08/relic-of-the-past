@@ -23,7 +23,9 @@ const NAME_WORDS: NamesListWords = {
     term: 'Term',
     custom: 'Custom',
   },
-  states: { original: 'Original', changed: 'Changed', problem: 'Problem', unused: 'Not used' },
+  states: {
+    original: 'Original', changed: 'Changed', problem: 'Problem', unused: 'Not used', absent: 'Not in the text',
+  },
   was: (text) => `was ${text}`,
   usesOf: (lines, slots) => (slots > 0 ? `${lines} lines, ${slots} menu` : `${lines} lines`),
 };

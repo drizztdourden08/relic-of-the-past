@@ -18,14 +18,15 @@ export { rnamesInstaller } from './store/install/install-rnames';
 export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
-  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, checkGlyphs, fitEntry, fitMenuName, fitSet,
-  foldLegacyVariables, inlineName, languageFamily, layerNames, menuNames, nameCatalog, nameText, originalValue,
-  planConversion,
-  resolveNames, rewrapEntry, rulesFor, setHasChangedName, valueText,
+  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
+  fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
+  isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
+  originalValue, planConversion, resolveNames, rewrapEntry, rulesFor, setHasChangedName, strangeLetters, valueText,
+  writableIndex,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,
-  GrammarRules, LanguageFamily, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers, NameMatch,
+  GlyphReader, GrammarRules, LanguageFamily, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers, NameMatch,
   NameSource, PackNames, WrapContext,
 } from './messages/names';
 export {

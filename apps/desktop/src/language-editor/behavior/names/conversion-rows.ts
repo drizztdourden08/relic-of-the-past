@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { BASE_FORM, printRef } from '@rotp/languages';
+import { BASE_FORM, isOtherSpelling, printRef } from '@rotp/languages';
 import type { DialogueEntry, NameMatch } from '@rotp/languages';
 import type { ConversionRow } from '@rotp/design/packs';
 import { CONTEXT_GLYPHS } from './names.constants';
@@ -31,7 +31,7 @@ const conversionRowsOf = (params: ConversionRowsParams): ConversionRow[] => {
         ...(match.casing === undefined ? {} : { casing: match.casing }),
       }),
       reason: match.reason === undefined ? null : reasons[match.reason],
-      form,
+      form: isOtherSpelling(form) ? BASE_FORM : form,
       sure: match.confidence === 'sure',
       accepted: accept[match.id] === true,
     };

@@ -2,20 +2,20 @@
 import { Box, Button, Flex, Text } from '@drizztdourden08/tessera/primitives';
 import { NameFitPreview, NameFormsCard, NameValuesGrid } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
-import { FIT_TONES, fitStatusText, useNamesWords } from '../../behavior/names';
+import { FIT_TONES, fitStatusText, namePresence, useNamesWords } from '../../behavior/names';
 import { NameEditorActions } from './NameEditorActions';
 import { useNameHints } from './useNameHints';
 import type { NameEditorPaneProps } from './names-pane.type';
 
 const NameEditorPane = (props: NameEditorPaneProps) => {
-  const { name, preview, uses, terms, metrics, sheet, readOnly, onBack } = props;
+  const { name, preview, uses, found, terms, metrics, sheet, readOnly, onBack } = props;
   const t = useT();
   const words = useNamesWords();
   const { declaration, menuFit } = name;
-  const { baseHint, menuHint, line } = useNameHints(name, preview);
+  const lines = declaration ? (uses.counts[declaration.key] ?? 0) : 0;
+  const { baseHint, menuHint, line } = useNameHints(name, preview, namePresence(name.entry, lines, found));
 
   if (!declaration) return null;
-  const used = (uses.counts[declaration.key] ?? 0) > 0;
 
   return (
     <Box className="name-editor">
@@ -53,7 +53,7 @@ const NameEditorPane = (props: NameEditorPaneProps) => {
         onPrevious={preview.previous}
         onNext={preview.next}
       />
-      {readOnly ? null : <NameEditorActions name={name} used={used} />}
+      {readOnly ? null : <NameEditorActions name={name} used={lines > 0} />}
     </Box>
   );
 };

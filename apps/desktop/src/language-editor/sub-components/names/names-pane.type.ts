@@ -15,7 +15,7 @@ type NamesPaneProps = PreviewFont & {
   readOnly: boolean;
 };
 
-type NameEditorPaneProps = PreviewFont & Pick<NamesView, 'name' | 'preview' | 'uses'> & {
+type NameEditorPaneProps = PreviewFont & Pick<NamesView, 'name' | 'preview' | 'uses' | 'found'> & {
   readOnly: boolean;
   onBack: () => void;
 };

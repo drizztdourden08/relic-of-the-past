@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, LanguageSet } from '@rotp/languages';
+import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, GlyphReader, LanguageSet } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
 import type { EntryIssueMap } from '../../language-editor.type';
 import type { SetApply } from '../set-edits.type';
@@ -38,13 +38,14 @@ type NamesTabParams = {
   names: SetNames;
   uses: NameUses;
   problems: ReadonlySet<string>;
+  found: ReadonlySet<string> | null;
   apply: SetApply;
 };
 
 type NameEditorParams = {
   nameKey: string | null;
   names: SetNames;
-  metrics: GlyphMetrics | null;
+  reader: GlyphReader | null;
   apply: SetApply;
   snapshot: SetSnapshot;
 };

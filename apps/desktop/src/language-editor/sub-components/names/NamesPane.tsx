@@ -13,7 +13,7 @@ import './NamesPane.css';
 
 const NamesPane = (props: NamesPaneProps) => {
   const { view, readOnly, terms, metrics, sheet } = props;
-  const { list, name, preview, uses, conversion, snapshot } = view;
+  const { list, name, preview, uses, found, conversion, snapshot } = view;
   const t = useT();
   const words = useNamesWords();
   const [creating, setCreating] = useState(false);
@@ -47,6 +47,7 @@ const NamesPane = (props: NamesPaneProps) => {
             name={name}
             preview={preview}
             uses={uses}
+            found={found}
             terms={terms}
             metrics={metrics}
             sheet={sheet}

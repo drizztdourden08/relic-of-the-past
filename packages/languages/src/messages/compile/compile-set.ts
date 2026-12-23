@@ -23,7 +23,7 @@ const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, nam
 
 const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}): PackedLangEntry => {
   const bake = nameBakeOf(set, names.namePacks);
-  if (set.script === 'japanese') return compileJapaneseSet(set, bake);
+  if (set.script === 'japanese') return compileJapaneseSet(set, bake, names);
   const cfg = kLanguages[set.base];
   if (!cfg) throw new Error(`compileSet: unknown base language "${set.base}" for set "${set.id}"`);
 

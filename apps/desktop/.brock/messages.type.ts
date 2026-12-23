@@ -4290,6 +4290,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-editor:filter.choices': Record<never, never>;
     'language-editor:filter.warnings': Record<never, never>;
     'language-editor:fit.bad-glyph': Record<never, never>;
+    'language-editor:fit.closest': { text: string | number };
     'language-editor:fit.detail': { label: string | number; detail: string | number };
     'language-editor:fit.fits': Record<never, never>;
     'language-editor:fit.rewrapped': Record<never, never>;
@@ -4337,6 +4338,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-editor:load.not-found': { id: string | number };
     'language-editor:locked.badge': Record<never, never>;
     'language-editor:locked.who': Record<never, never>;
+    'language-editor:names.absent': Record<never, never>;
+    'language-editor:names.absent-menu': Record<never, never>;
     'language-editor:names.all': Record<never, never>;
     'language-editor:names.back': Record<never, never>;
     'language-editor:names.categories': Record<never, never>;
@@ -4387,6 +4390,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-editor:names.reset': Record<never, never>;
     'language-editor:names.search': Record<never, never>;
     'language-editor:names.show': Record<never, never>;
+    'language-editor:names.state.absent': Record<never, never>;
     'language-editor:names.state.changed': Record<never, never>;
     'language-editor:names.state.original': Record<never, never>;
     'language-editor:names.state.problem': Record<never, never>;
@@ -4394,6 +4398,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-editor:names.toggle.changed': Record<never, never>;
     'language-editor:names.toggle.problem': Record<never, never>;
     'language-editor:names.toggle.unused': Record<never, never>;
+    'language-editor:names.unlinked': Record<never, never>;
     'language-editor:names.unset': Record<never, never>;
     'language-editor:names.uses': { lines: number };
     'language-editor:names.uses-menu': { lines: number };

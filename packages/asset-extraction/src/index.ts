@@ -3,6 +3,7 @@ export type { RomData, RomLanguage, RomIdentEntry, RomRevision } from './rom/rom
 export { extractJapaneseLanguage } from './japanese/entry/extract-japanese-language';
 export { buildJapaneseEntry } from './japanese/entry/build-japanese-entry';
 export { glyphToChar } from './japanese/text/glyph-to-char';
+export { japaneseGlyphOf } from './japanese/text/japanese-glyph-of';
 export { JAPANESE_TEXT_FLAG } from './japanese/text/core-encoding.constants';
 export { GLYPH_LIMIT as JAPANESE_GLYPH_LIMIT } from './japanese/text/japanese-charset.constants';
 export type { ExtractedJapaneseLanguage, JapanesePackedEntry } from './japanese/entry/japanese-entry.type';

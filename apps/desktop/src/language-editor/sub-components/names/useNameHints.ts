@@ -3,20 +3,29 @@ import { useMemo } from 'react';
 import type { NameFieldHint } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
 import { FIT_TONES, fitStatusText } from '../../behavior/names';
+import type { NamePresence } from '../../behavior/names';
+import { presenceText } from './presence-text';
 import type { NameEditorPaneProps } from './names-pane.type';
 
-const useNameHints = (name: NameEditorPaneProps['name'], preview: NameEditorPaneProps['preview']) => {
+const useNameHints = (
+  name: NameEditorPaneProps['name'], preview: NameEditorPaneProps['preview'], presence: NamePresence,
+) => {
   const t = useT();
-  const { strangers, menuFit } = name;
+  const { base, written, strangers, menu, menuWritten, menuFit } = name;
 
-  const baseHint = useMemo<NameFieldHint | null>(() => (strangers.length === 0 ? null : {
-    tone: 'danger',
-    text: fitStatusText(t, 'bad-glyph', strangers.join(' ')),
-  }), [strangers, t]);
-  const menuHint = useMemo<NameFieldHint | null>(() => (menuFit === null ? null : {
-    tone: FIT_TONES[menuFit.status],
-    text: fitStatusText(t, menuFit.status, menuFit.detail ?? null),
-  }), [menuFit, t]);
+  const baseHint = useMemo<NameFieldHint | null>(() => {
+    if (strangers.length > 0) return { tone: 'danger', text: fitStatusText(t, 'bad-glyph', strangers.join(' ')) };
+    const place = presenceText(t, presence);
+    if (place !== null) return { tone: 'warning', text: place };
+    return written === base ? null : { tone: 'info', text: t('language-editor:fit.closest', { text: written }) };
+  }, [strangers, presence, written, base, t]);
+  const menuHint = useMemo<NameFieldHint | null>(() => {
+    if (menuFit === null || menuWritten === null) return null;
+    if (menuFit.status === 'fits' && menuWritten !== menu) {
+      return { tone: 'info', text: t('language-editor:fit.closest', { text: menuWritten }) };
+    }
+    return { tone: FIT_TONES[menuFit.status], text: fitStatusText(t, menuFit.status, menuFit.detail ?? null) };
+  }, [menuFit, menuWritten, menu, t]);
   const line = useMemo(() => (preview.line === null ? null : {
     blocks: preview.line.blocks,
     title: t('language-editor:names.line', { id: preview.line.entryId }),

@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
-import { isWordGlyph } from './is-word-glyph';
+import { joinsWord } from './joins-word';
 
-const endsWord = (run: string, end: number): boolean => !isWordGlyph(run[end]);
+const endsWord = (run: string, end: number): boolean => !joinsWord(run[end], run[end - 1]);
 
 export { endsWord };

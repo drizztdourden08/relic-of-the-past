@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { NameCategory } from '@rotp/languages';
 
-type NameRowState = 'original' | 'changed' | 'problem' | 'unused';
+type NameRowState = 'original' | 'changed' | 'problem' | 'unused' | 'absent';
 
 type NameFitTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
