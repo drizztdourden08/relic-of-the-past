@@ -1,4 +1,6 @@
 /* @layer shared-hud @kind logic */
+import { isWords } from '../resolve-text/is-words';
+import { bakePart } from './bake-part';
 import { bakeShapeOutline } from './bake-shape-outline';
 import { bakeValue } from './bake-value';
 import type { HudNode } from '../../types/hud-node';
@@ -12,7 +14,7 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
     return {
       element: {
         ...element,
-        ...(typeof element.value === 'string' ? {} : { value: bakeValue(element.value, scope) }),
+        ...(isWords(element.value) ? {} : { value: bakeValue(element.value, scope) }),
         ...(element.stroke ? { stroke: { ...element.stroke, width: bakeValue(element.stroke.width, scope) as Value } } : {}),
       },
     };
@@ -28,7 +30,7 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
       },
     };
   }
-  return {};
+  return { element: bakePart(element, scope) };
 };
 
 export { bakeElement };
