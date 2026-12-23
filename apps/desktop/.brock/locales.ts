@@ -36,6 +36,7 @@ import app_en_settings_hud from '../src/locales/en/settings-hud.json';
 import app_en_settings_mobile from '../src/locales/en/settings-mobile.json';
 import app_en_settings_online from '../src/locales/en/settings-online.json';
 import app_en_settings_picture from '../src/locales/en/settings-picture.json';
+import app_en_settings_startup from '../src/locales/en/settings-startup.json';
 import app_en_settings_window from '../src/locales/en/settings-window.json';
 import app_en_views_bug_report_recordings from '../src/locales/en/views-bug-report-recordings.json';
 import app_en_views_cheats from '../src/locales/en/views-cheats.json';
@@ -96,6 +97,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'settings-mobile', kind: 'app', messages: app_en_settings_mobile },
   { locale: 'en', namespace: 'settings-online', kind: 'app', messages: app_en_settings_online },
   { locale: 'en', namespace: 'settings-picture', kind: 'app', messages: app_en_settings_picture },
+  { locale: 'en', namespace: 'settings-startup', kind: 'app', messages: app_en_settings_startup },
   { locale: 'en', namespace: 'settings-window', kind: 'app', messages: app_en_settings_window },
   { locale: 'en', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_en_views_bug_report_recordings },
   { locale: 'en', namespace: 'views-cheats', kind: 'app', messages: app_en_views_cheats },

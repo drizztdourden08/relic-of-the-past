@@ -44,6 +44,7 @@ import app_it_settings_hud from '../../src/locales/it/settings-hud.json';
 import app_it_settings_mobile from '../../src/locales/it/settings-mobile.json';
 import app_it_settings_online from '../../src/locales/it/settings-online.json';
 import app_it_settings_picture from '../../src/locales/it/settings-picture.json';
+import app_it_settings_startup from '../../src/locales/it/settings-startup.json';
 import app_it_settings_window from '../../src/locales/it/settings-window.json';
 import app_it_tessera from '../../src/locales/it/tessera.json';
 import app_it_tools from '../../src/locales/it/tools.json';
@@ -116,6 +117,7 @@ const layers: readonly Layer[] = [
   { locale: 'it', namespace: 'settings-mobile', kind: 'app', messages: app_it_settings_mobile },
   { locale: 'it', namespace: 'settings-online', kind: 'app', messages: app_it_settings_online },
   { locale: 'it', namespace: 'settings-picture', kind: 'app', messages: app_it_settings_picture },
+  { locale: 'it', namespace: 'settings-startup', kind: 'app', messages: app_it_settings_startup },
   { locale: 'it', namespace: 'settings-window', kind: 'app', messages: app_it_settings_window },
   { locale: 'it', namespace: 'tessera', kind: 'app', messages: app_it_tessera },
   { locale: 'it', namespace: 'tools', kind: 'app', messages: app_it_tools },

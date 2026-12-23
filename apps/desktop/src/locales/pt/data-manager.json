@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "Volume dos efeitos",
   "settings-sections.label.show-max-items-in-yellow": "Mostrar máximos em amarelo",
   "settings-sections.label.skip-intro-on-keypress": "Pular introdução ao pressionar tecla",
-  "settings-sections.label.start-fullscreen": "Iniciar em tela cheia",
   "settings-sections.label.synced-rate-in-fullscreen": "Taxa de atualização sincronizada (tela cheia)",
   "settings-sections.label.synced-rate-target-hz": "Taxa de atualização alvo",
   "settings-sections.label.title-follows-progress": "Título segue o progresso",

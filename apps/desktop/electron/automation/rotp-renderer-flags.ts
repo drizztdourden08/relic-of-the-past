@@ -2,6 +2,7 @@
 import { createAutomationFlags } from '@drizztdourden08/brock-core';
 import { GAME_LAUNCH_FLAGS, ROTP_AUTOMATION_FLAGS, SCREENSHOT_FLAG } from './automation-flags.constants';
 import { forwardedValueFlags } from './forwarded-value-flags';
+import { startupRendererFlags } from './startup-renderer-flags';
 
 const widgetsOf = (argv: readonly string[]): string[] =>
   argv.filter((arg) => arg.startsWith('--widgets=')).flatMap((arg) => arg.slice('--widgets='.length).split(',')).map((id) => id.trim()).filter(Boolean);
@@ -24,6 +25,7 @@ const rotpRendererFlags = (argv: string[]): string[] => {
   const frames = createAutomationFlags(ROTP_AUTOMATION_FLAGS).flagValue('--screenshot-frames', argv);
   if (frames) flags.push(`--startup-screenshot-frames=${frames}`);
   flags.push(...forwardedValueFlags(argv));
+  flags.push(...startupRendererFlags(argv));
   const screenshot = screenshotKindOf(argv);
   if (screenshot) flags.push(`--startup-screenshot=${screenshot}`);
   return flags;

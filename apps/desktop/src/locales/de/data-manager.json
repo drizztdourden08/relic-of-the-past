@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "Effektlautstärke",
   "settings-sections.label.show-max-items-in-yellow": "Maximale Vorräte gelb zeigen",
   "settings-sections.label.skip-intro-on-keypress": "Intro per Tastendruck überspringen",
-  "settings-sections.label.start-fullscreen": "Im Vollbild starten",
   "settings-sections.label.synced-rate-in-fullscreen": "Synchronisierte Bildrate (Vollbild)",
   "settings-sections.label.synced-rate-target-hz": "Ziel-Bildrate",
   "settings-sections.label.title-follows-progress": "Titel folgt dem Fortschritt",

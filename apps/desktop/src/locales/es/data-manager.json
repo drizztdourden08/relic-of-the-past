@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "Volumen de efectos",
   "settings-sections.label.show-max-items-in-yellow": "Mostrar máximos en amarillo",
   "settings-sections.label.skip-intro-on-keypress": "Omitir intro con una tecla",
-  "settings-sections.label.start-fullscreen": "Iniciar en pantalla completa",
   "settings-sections.label.synced-rate-in-fullscreen": "Frecuencia sincronizada (pantalla completa)",
   "settings-sections.label.synced-rate-target-hz": "Frecuencia objetivo",
   "settings-sections.label.title-follows-progress": "El título sigue el progreso",

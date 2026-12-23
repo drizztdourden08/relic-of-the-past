@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "Effectenvolume",
   "settings-sections.label.show-max-items-in-yellow": "Maximale items geel tonen",
   "settings-sections.label.skip-intro-on-keypress": "Intro overslaan met toets",
-  "settings-sections.label.start-fullscreen": "Beginnen op volledig scherm",
   "settings-sections.label.synced-rate-in-fullscreen": "Gesynchroniseerde verversingssnelheid (volledig scherm)",
   "settings-sections.label.synced-rate-target-hz": "Doelverversingssnelheid",
   "settings-sections.label.title-follows-progress": "Titel volgt voortgang",

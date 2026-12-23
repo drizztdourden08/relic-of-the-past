@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "効果音の音量",
   "settings-sections.label.show-max-items-in-yellow": "最大所持を黄色で表示",
   "settings-sections.label.skip-intro-on-keypress": "キー入力でイントロをスキップ",
-  "settings-sections.label.start-fullscreen": "全画面で開始",
   "settings-sections.label.synced-rate-in-fullscreen": "同期リフレッシュレート（全画面）",
   "settings-sections.label.synced-rate-target-hz": "目標リフレッシュレート",
   "settings-sections.label.title-follows-progress": "タイトルが進行に合わせる",

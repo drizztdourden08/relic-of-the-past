@@ -6,8 +6,6 @@
   "option.viewport-modes.fill.label": "Rozciągnij",
   "option.viewport-modes.fill.hint": "Rozciąga obraz, by wypełnić całe okno.",
   "section.window.title": "Okno",
-  "start-fullscreen.label": "Start na pełnym ekranie",
-  "start-fullscreen.description": "Automatycznie włącza pełny ekran po uruchomieniu gry",
   "viewport-constraint.label": "Obszar widoku",
   "viewport-constraint.description": "Określa, jak płótno gry odnosi się do okna",
   "pixel-perfect.label": "Idealne piksele",

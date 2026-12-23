@@ -44,6 +44,7 @@ import app_sv_settings_hud from '../../src/locales/sv/settings-hud.json';
 import app_sv_settings_mobile from '../../src/locales/sv/settings-mobile.json';
 import app_sv_settings_online from '../../src/locales/sv/settings-online.json';
 import app_sv_settings_picture from '../../src/locales/sv/settings-picture.json';
+import app_sv_settings_startup from '../../src/locales/sv/settings-startup.json';
 import app_sv_settings_window from '../../src/locales/sv/settings-window.json';
 import app_sv_tessera from '../../src/locales/sv/tessera.json';
 import app_sv_tools from '../../src/locales/sv/tools.json';
@@ -116,6 +117,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'settings-mobile', kind: 'app', messages: app_sv_settings_mobile },
   { locale: 'sv', namespace: 'settings-online', kind: 'app', messages: app_sv_settings_online },
   { locale: 'sv', namespace: 'settings-picture', kind: 'app', messages: app_sv_settings_picture },
+  { locale: 'sv', namespace: 'settings-startup', kind: 'app', messages: app_sv_settings_startup },
   { locale: 'sv', namespace: 'settings-window', kind: 'app', messages: app_sv_settings_window },
   { locale: 'sv', namespace: 'tessera', kind: 'app', messages: app_sv_tessera },
   { locale: 'sv', namespace: 'tools', kind: 'app', messages: app_sv_tools },

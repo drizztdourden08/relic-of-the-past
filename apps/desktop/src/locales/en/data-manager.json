@@ -260,7 +260,6 @@
   "settings-sections.label.sfx-volume": "Effects volume",
   "settings-sections.label.show-max-items-in-yellow": "Show max items in yellow",
   "settings-sections.label.skip-intro-on-keypress": "Skip intro on keypress",
-  "settings-sections.label.start-fullscreen": "Start fullscreen",
   "settings-sections.label.synced-rate-in-fullscreen": "Synced refresh rate (fullscreen)",
   "settings-sections.label.synced-rate-target-hz": "Target refresh rate",
   "settings-sections.label.title-follows-progress": "Title follows progress",
