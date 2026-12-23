@@ -10,7 +10,7 @@ const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialo
   const { group, entry } = found;
   const { profile, locked } = group;
   const { busy, renameFile } = actions;
-  const { draft, warnings, change } = session;
+  const { draft, readOnly, warnings, change } = session;
   const target = useMemo(() => ({ profileId: profile.id, slot: entry.slot }), [profile.id, entry.slot]);
   const manual = useOpenFlag();
 
@@ -19,7 +19,7 @@ const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialo
       <Body
         block={draft.block}
         base={draft.base}
-        readOnly={locked}
+        readOnly={readOnly}
         warnings={warnings}
         change={change}
         spritesBase={getSpritesBase()}

@@ -1,0 +1,13 @@
+{
+  "ready.title": "Ten plik jest w grze",
+  "ready.message": "Studio pokazuje plik w stanie, w jakim gra trzyma go teraz. Zmiany czekają tutaj, dopóki ich nie zastosujesz; gra zapisze je potem w pliku przy następnym zapisie.",
+  "apply": "Zastosuj w uruchomionej grze",
+  "pending": "{count, plural, one {# bajt do zastosowania} few {# bajty do zastosowania} many {# bajtów do zastosowania} other {# bajta do zastosowania}}",
+  "applied": "{count, plural, one {Zastosowano # bajt w uruchomionej grze} few {Zastosowano # bajty w uruchomionej grze} many {Zastosowano # bajtów w uruchomionej grze} other {Zastosowano # bajta w uruchomionej grze}}",
+  "nothing": "Nic do zastosowania",
+  "refused": "Gra nie przyjęła wszystkich zmian.",
+  "hint.other-file": "Gra używa innego pliku tego profilu. Gdy gra jest uruchomiona, można zmieniać tylko plik w grze.",
+  "hint.cheats-off": "Aby zmieniać stąd plik w grze, włącz w tym profilu opcję \"Włącz kody\".",
+  "hint.tools-off": "Aby zmieniać stąd plik w grze, włącz w tym profilu Tryb deweloperski i uruchom grę ponownie.",
+  "hint.not-in-play": "Żaden plik nie jest jeszcze w grze. Wczytaj ten plik w grze, aby zmieniać go stąd."
+}

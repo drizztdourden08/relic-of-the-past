@@ -7143,6 +7143,17 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-items:counter.of': { max: string | number };
     'save-studio-items:counter.max': Record<never, never>;
     'save-studio-items:menu.label': Record<never, never>;
+    'save-studio-live:ready.title': Record<never, never>;
+    'save-studio-live:ready.message': Record<never, never>;
+    'save-studio-live:apply': Record<never, never>;
+    'save-studio-live:pending': { count: number };
+    'save-studio-live:applied': { count: number };
+    'save-studio-live:nothing': Record<never, never>;
+    'save-studio-live:refused': Record<never, never>;
+    'save-studio-live:hint.other-file': Record<never, never>;
+    'save-studio-live:hint.cheats-off': Record<never, never>;
+    'save-studio-live:hint.tools-off': Record<never, never>;
+    'save-studio-live:hint.not-in-play': Record<never, never>;
     'save-studio-manual:open': Record<never, never>;
     'save-studio-manual:title': Record<never, never>;
     'save-studio-manual:intro': Record<never, never>;

@@ -69,7 +69,8 @@ interface SlotMove {
 interface SlotLeaveParams {
   selected: SlotRef | null;
   dirty: boolean;
-  save: () => Promise<boolean>;
+  /** Absent when leaving has nothing to save to: the file in play is written only by the live apply. */
+  save?: () => Promise<boolean>;
   onMove: (move: SlotMove) => void;
 }
 

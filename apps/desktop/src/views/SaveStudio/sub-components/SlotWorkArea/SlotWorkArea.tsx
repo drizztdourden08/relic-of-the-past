@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useMemo } from 'react';
-import { Callout, Tabs } from '@drizztdourden08/tessera/primitives';
+import { Tabs } from '@drizztdourden08/tessera/primitives';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
 import { STUDIO_EDITOR_MIN_WIDTH, StudioPane } from '@app/studio';
@@ -8,13 +8,14 @@ import { SIDE_PANEL } from '../../SaveStudio.constants';
 import { usePaneActions } from '../../behavior/usePaneActions';
 import { useStudioTabs } from '../../behavior/useStudioTabs';
 import { useOpenFlag } from '../../behavior/useOpenFlag';
+import { LiveApplyBar } from '../LiveApplyBar';
 import { DraftStatus } from './sub-components/DraftStatus';
 import { PresetsLayer } from './sub-components/PresetsLayer';
 import { SidePanelBody } from './sub-components/SidePanelBody';
 import { SlotBody } from './sub-components/SlotBody';
 import type { SlotWorkAreaProps } from './SlotWorkArea.type';
 
-const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onImport }: SlotWorkAreaProps) => {
+const SlotWorkArea = ({ found, backups, actions, session, live, onSave, onDialog, onImport }: SlotWorkAreaProps) => {
   const t = useT();
   const { profile, locked } = found.group;
   const { busy, notice } = actions;
@@ -46,7 +47,7 @@ const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onIm
         label={t('save-studio:studio.title')}
         actions={paneActions}
         status={<DraftStatus pending={pending} warnings={warnings.length} notice={notice} />}
-        banner={locked ? <Callout tone="warning" title={t('save-studio:lock.title')}>{t('save-studio:lock.message')}</Callout> : undefined}
+        banner={<LiveApplyBar locked={locked} live={live} />}
       >
         <StudioLayout
           editorLabel={t('save-studio:studio.editor')}
@@ -68,7 +69,7 @@ const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onIm
           />
         </StudioLayout>
       </StudioPane>
-      <PresetsLayer open={presets.open} session={session} locked={locked} onClose={presets.hide} />
+      <PresetsLayer open={presets.open} session={session} onClose={presets.hide} />
     </>
   );
 };

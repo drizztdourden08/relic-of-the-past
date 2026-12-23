@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { Button, Callout, Text } from '@drizztdourden08/tessera/primitives';
+import { Button, Callout, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { refusalFacts } from '../behavior/refusal-facts';
 import type { RefusalCalloutProps } from '../ManualSaveDialog.type';
@@ -17,9 +17,11 @@ const RefusalCallout = ({ refusal, onMoveTo }: RefusalCalloutProps) => {
 
   return (
     <Callout tone="danger" title={t('save-studio-manual:failure.title')} action={action}>
-      <Text>{t(messageKey)}</Text>
-      {suggestion !== null && <Text>{t('save-studio-manual:suggestion.line', { x: suggestion.x, y: suggestion.y })}</Text>}
-      {detail !== null && <Text variant="caption" tone="muted">{detail}</Text>}
+      <Stack gap="xs">
+        <Text>{t(messageKey)}</Text>
+        {suggestion !== null && <Text>{t('save-studio-manual:suggestion.line', { x: suggestion.x, y: suggestion.y })}</Text>}
+        {detail !== null && <Text variant="caption" tone="muted">{detail}</Text>}
+      </Stack>
     </Callout>
   );
 };

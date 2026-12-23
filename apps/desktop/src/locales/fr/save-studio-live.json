@@ -1,0 +1,13 @@
+{
+  "ready.title": "Ce fichier est en jeu",
+  "ready.message": "Le studio montre le fichier tel que le jeu le tient en ce moment. Vos modifications attendent ici jusqu'à ce que vous les appliquiez ; le jeu les écrit ensuite dans le fichier à sa prochaine sauvegarde.",
+  "apply": "Appliquer au jeu en cours",
+  "pending": "{count, plural, one {# octet à appliquer} other {# octets à appliquer}}",
+  "applied": "{count, plural, one {# octet appliqué au jeu en cours} other {# octets appliqués au jeu en cours}}",
+  "nothing": "Rien à appliquer",
+  "refused": "Le jeu n'a pas pris toutes les modifications.",
+  "hint.other-file": "Le jeu joue un autre fichier de ce profil. Tant que le jeu tourne, seul le fichier en jeu peut être modifié.",
+  "hint.cheats-off": "Pour modifier d'ici le fichier en jeu, activez « Activer la triche » pour ce profil.",
+  "hint.tools-off": "Pour modifier d'ici le fichier en jeu, activez le Mode développeur pour ce profil et relancez le jeu.",
+  "hint.not-in-play": "Aucun fichier n'est encore en jeu. Chargez ce fichier dans le jeu pour le modifier d'ici."
+}

@@ -35,6 +35,7 @@ const useSaveDraft = ({ source, settle, warn, readOnly }: SaveDraftParams): Save
 
   return {
     draft,
+    readOnly,
     dirty,
     pending: draft?.log.length ?? 0,
     warnings,

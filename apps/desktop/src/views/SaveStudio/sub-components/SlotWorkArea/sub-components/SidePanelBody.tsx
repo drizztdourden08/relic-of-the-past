@@ -8,7 +8,7 @@ import type { SidePanelBodyProps } from '../SlotWorkArea.type';
 
 const SidePanelBody = ({ session, backups, locked, busy, onRestore, onGoTo }: SidePanelBodyProps) => {
   const t = useT();
-  const { draft, warnings, change, revert } = session;
+  const { draft, readOnly, warnings, change, revert } = session;
 
   return (
     <StudioPanelContent>
@@ -17,7 +17,7 @@ const SidePanelBody = ({ session, backups, locked, busy, onRestore, onGoTo }: Si
           <ChangesPanel
             changes={draft.log}
             warnings={warnings}
-            readOnly={locked}
+            readOnly={readOnly}
             onRevert={revert}
             onClear={change}
             onGoTo={onGoTo}

@@ -36,7 +36,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
   }, [clearNotice, open]);
 
   const locked = selected !== null && isLocked(selected.profileId);
-  const { session, guard, move, save } = useStudioSession({ images, selected, locked, saveFile, onMove: pick });
+  const { session, guard, move, save, live } = useStudioSession({ images, selected, locked, saveFile, onMove: pick });
 
   const listContainers = [{
     title: t('save-studio:list.title'),
@@ -62,6 +62,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
             backups={backups}
             actions={actions}
             session={session}
+            live={live}
             onSave={save}
             onDialog={open}
             onImport={openImport}

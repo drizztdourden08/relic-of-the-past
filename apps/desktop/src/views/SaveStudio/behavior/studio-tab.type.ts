@@ -50,6 +50,8 @@ interface SaveDraftParams {
 
 interface SaveSession {
   draft: SaveDraft | null;
+  /** True when the draft takes no change: a file of a running profile that is not the file in play. */
+  readOnly: boolean;
   dirty: boolean;
   pending: number;
   warnings: readonly SaveWarning[];
