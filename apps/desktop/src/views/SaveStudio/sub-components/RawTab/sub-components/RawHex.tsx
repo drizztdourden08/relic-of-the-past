@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
+import { HexGrid, HexLegend } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { HexGrid, HexLegend } from '@app/compounds/HexGrid';
 import { lockedAt } from '../behavior/locked-at';
 import { tintAt } from '../behavior/tint-at';
 import { FIELD_GROUPS, GROUP_KEY, GROUP_TINT } from '../RawTab.constants';

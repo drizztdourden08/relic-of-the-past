@@ -2,7 +2,7 @@
 import type { ComponentType } from 'react';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { NewChange, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
-import type { FoundSlot, SlotActions, SlotRef } from '../SaveStudio.type';
+import type { FoundSlot, SlotActions, SlotMove, SlotRef } from '../SaveStudio.type';
 
 /** A tab as another tab names it: for a button that jumps there. */
 interface StudioTabRef {
@@ -73,7 +73,7 @@ interface StudioSessionParams {
   selected: SlotRef | null;
   locked: boolean;
   saveFile: SlotActions['saveFile'];
-  onSelect: (target: SlotRef) => void;
+  onMove: (move: SlotMove) => void;
 }
 
 export type {

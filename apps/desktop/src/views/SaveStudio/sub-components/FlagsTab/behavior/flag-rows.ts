@@ -2,7 +2,7 @@
 import { ALL_SAVE_FIELDS, fieldWidth } from '@rotp/game-core';
 import type { SaveField } from '@rotp/game-core';
 import { checkName } from '@app/game/record-text';
-import { BYTE_BITS, FIELD_PREFIX } from '../FlagsTab.constants';
+import { BYTE_BITS, FIELD_PREFIX, WORD_BITS } from '../FlagsTab.constants';
 import type { FlagRow, FlagSource } from '../FlagsTab.type';
 import { bitOwners } from './bit-owners';
 import { lineWords } from './line-words';
@@ -16,7 +16,7 @@ const rowOf = (source: FlagSource, field: SaveField): FlagRow => {
     source,
     index,
     field,
-    bits: fieldWidth(field) * BYTE_BITS,
+    bits: fieldWidth(field) > 1 ? WORD_BITS : BYTE_BITS,
     ...words,
     search: [words.id, words.name, words.place, ...owners].join(' ').toLowerCase(),
   };

@@ -60,11 +60,17 @@ interface SaveCommitParams {
   saveFile: (target: SlotRef, writes: readonly ByteWrite[]) => Promise<boolean>;
 }
 
-interface LeaveGuardParams {
+/** A move to another file; create opens the new file dialog once the move is made. */
+interface SlotMove {
+  target: SlotRef;
+  create: boolean;
+}
+
+interface SlotLeaveParams {
   selected: SlotRef | null;
   dirty: boolean;
   save: () => Promise<boolean>;
-  onSelect: (target: SlotRef) => void;
+  onMove: (move: SlotMove) => void;
 }
 
 interface ExportResult {
@@ -115,6 +121,7 @@ type SlotDialog =
   | { type: 'restore'; profileId: string; backup: SramBackup };
 
 export type {
-  ExportResult, FoundSlot, ImportSource, LeaveGuardParams, ProfileSlots, RunningLockParams, SaveCommitParams, SaveStudioProps, SlotActions,
-  SlotDialog, SlotEntry, SlotExportParams, SlotFacts, SlotLibraryParams, SlotNotice, SlotRef, SramChange, SramTaskParams,
+  ExportResult, FoundSlot, ImportSource, ProfileSlots, RunningLockParams, SaveCommitParams, SaveStudioProps, SlotActions,
+  SlotDialog, SlotEntry, SlotExportParams, SlotFacts, SlotLeaveParams, SlotLibraryParams, SlotMove, SlotNotice, SlotRef, SramChange,
+  SramTaskParams,
 };

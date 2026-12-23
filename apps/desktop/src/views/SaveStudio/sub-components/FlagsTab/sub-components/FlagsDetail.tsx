@@ -2,8 +2,8 @@
 import { useCallback } from 'react';
 import { readField } from '@rotp/game-core';
 import { Box, Button, EmptyState, Flex, Text } from '@drizztdourden08/tessera/primitives';
+import { BitGrid } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { BitGrid } from '@app/compounds/BitGrid';
 import { hexOffset } from '../../../behavior/hex-offset';
 import { bitName } from '../behavior/bit-name';
 import { bitOwners } from '../behavior/bit-owners';

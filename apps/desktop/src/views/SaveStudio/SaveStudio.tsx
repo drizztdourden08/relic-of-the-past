@@ -11,10 +11,11 @@ import { useSlotBackups } from './behavior/useSlotBackups';
 import { useSlotDialog } from './behavior/useSlotDialog';
 import { useSlotLibrary } from './behavior/useSlotLibrary';
 import { useStudioSession } from './behavior/useStudioSession';
+import { LeaveDialog } from './sub-components/LeaveDialog';
 import { SlotDialogs } from './sub-components/SlotDialogs';
 import { SlotList } from './sub-components/SlotList';
 import { SlotWorkArea } from './sub-components/SlotWorkArea';
-import type { SaveStudioProps, SlotRef } from './SaveStudio.type';
+import type { SaveStudioProps, SlotMove, SlotRef } from './SaveStudio.type';
 import './SaveStudio.css';
 
 const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioProps) => {
@@ -28,17 +29,14 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
   const found = useMemo(() => findSlot(groups, selected), [groups, selected]);
   const { clearNotice, saveFile } = actions;
 
-  const pick = useCallback((target: SlotRef) => {
+  const pick = useCallback(({ target, create }: SlotMove) => {
     clearNotice();
     setSelected(target);
-  }, [clearNotice]);
+    if (create) open({ type: 'create', target });
+  }, [clearNotice, open]);
 
   const locked = selected !== null && isLocked(selected.profileId);
-  const { session, select, save } = useStudioSession({ images, selected, locked, saveFile, onSelect: pick });
-
-  const create = async (target: SlotRef) => {
-    if (await select(target)) open({ type: 'create', target });
-  };
+  const { session, guard, move, save } = useStudioSession({ images, selected, locked, saveFile, onMove: pick });
 
   const listContainers = [{
     title: t('save-studio:list.title'),
@@ -47,8 +45,8 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
         groups={groups}
         loading={loading}
         selected={selected}
-        onSelect={(target) => { void select(target); }}
-        onCreate={(target) => { void create(target); }}
+        onSelect={(target) => move({ target, create: false })}
+        onCreate={(target) => move({ target, create: true })}
       />
     ),
   }];
@@ -75,6 +73,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
         listLabel={t('save-studio:list.title')}
         detailLabel={t('save-studio:studio.title')}
       />
+      <LeaveDialog guard={guard} />
       <SlotDialogs dialog={dialog} groups={groups} actions={actions} onClose={close} />
     </>
   );

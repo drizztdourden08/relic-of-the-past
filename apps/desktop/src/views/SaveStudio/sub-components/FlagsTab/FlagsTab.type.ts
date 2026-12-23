@@ -12,7 +12,7 @@ interface FlagRow {
   source: FlagSource;
   index: number;
   field: SaveField;
-  bits: number;
+  bits: 8 | 16;
   id: string;
   name: string;
   place: string;

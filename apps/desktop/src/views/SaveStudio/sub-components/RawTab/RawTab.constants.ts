@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { SaveFieldGroup } from '@rotp/game-core';
-import type { HexTint } from '@app/compounds/HexGrid';
+import type { HexTint } from '@drizztdourden08/tessera/composites';
 import type { RawFilter, RawMode, RawView } from './RawTab.type';
 
 const RAW_TAB_ID = 'raw';
