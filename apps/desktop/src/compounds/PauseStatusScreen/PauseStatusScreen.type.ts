@@ -3,7 +3,7 @@ import type { HeartMode } from '../../primitives/HudHeart';
 
 type PauseAction = 'continue' | 'save-quit';
 
-type PauseStatusRowId = 'pieces' | 'magic' | 'pendants' | 'crystals' | 'dungeon';
+type PauseStatusRowId = 'life' | 'pieces' | 'magic' | 'pendants' | 'crystals' | 'dungeon';
 
 interface PauseStatusLabels {
   rows: Readonly<Record<PauseStatusRowId, string>>;
@@ -40,6 +40,7 @@ interface StatusLifeProps {
   heartMode: HeartMode;
   armor: number;
   heartPieces: number;
+  lifeLabel: string;
   piecesLabel: string;
   scale: number;
   spritesBase: string;

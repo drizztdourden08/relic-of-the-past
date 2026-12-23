@@ -35,7 +35,8 @@
   box-shadow: 0 0 0 2px rgb(12 10 8 / 62%);
 }
 
-.enhanced-pause__screen div:has(> div > img[src*="font-"]):not(.pause-panel *) {
+.enhanced-pause__screen div:has(> div > img[src*="font-"]):not(.pause-panel *),
+.enhanced-pause__screen div:has(> div > .pause-text__web-word):not(.pause-panel *) {
   background: rgb(10 8 6 / 72%);
 }
 

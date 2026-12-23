@@ -5,6 +5,8 @@ import { getProfileId, gearOwnershipState, raiseTiers } from '@rotp/game-core';
 import type { GearTiers } from '@rotp/game-core';
 import { applyTiers } from './apply-tiers';
 import { initGearOwnership } from './init-gear-ownership';
+import { isFreshGame } from './is-fresh-game';
+import { restartGear } from './restart-gear';
 
 const tiersFrom = (state: GameUIState): GearTiers => ({
   sword: state.equipment.sword,
@@ -13,10 +15,11 @@ const tiersFrom = (state: GameUIState): GearTiers => ({
   bow: Math.max(arrowTypeOf(state.inventory.items[0] ?? 0), 0),
 });
 
-const observeGear = (state: GameUIState): void => {
+const observeGear = (state: GameUIState, prev: GameUIState | null): void => {
   const id = getProfileId();
   initGearOwnership(id);
   if (!id) return;
+  if (isFreshGame(state) && !isFreshGame(prev)) restartGear(id);
   const tiers = tiersFrom(state);
   if (!gearOwnershipState.loaded) {
     const held = gearOwnershipState.pending;

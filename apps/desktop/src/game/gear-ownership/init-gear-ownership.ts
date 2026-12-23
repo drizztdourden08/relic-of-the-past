@@ -12,10 +12,11 @@ const initGearOwnership = (id: string | null): void => {
   state.record = {};
   state.loaded = false;
   state.pending = null;
+  state.restarted = false;
   if (!id) return;
   void readJson<SlotRecord>(getPlatform().files, gearOwnershipPath(id), {}).then((stored) => {
     if (state.loadedFor !== id) return;
-    state.record = stored;
+    state.record = state.restarted ? {} : stored;
     state.loaded = true;
     const held = state.pending;
     state.pending = null;

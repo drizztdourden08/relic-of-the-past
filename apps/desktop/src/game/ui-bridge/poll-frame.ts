@@ -18,7 +18,7 @@ const pollFrame = (): void => {
     const { prevState } = uiBridgeState;
     if (!prevState || stateChanged(prevState, state)) {
       repairAfterSaveFileLoad(prevState, state);
-      observeGear(state);
+      observeGear(state, prevState);
       uiBridgeState.prevState = state;
       uiBridgeState.storeUpdater?.(state);
     }

@@ -6,6 +6,7 @@ const gearOwnershipState = {
   record: {} as SlotRecord,
   loaded: false,
   pending: null as GearTiers | null,
+  restarted: false,
   writeQueue: Promise.resolve(),
 };
 

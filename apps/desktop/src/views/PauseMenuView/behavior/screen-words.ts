@@ -36,6 +36,7 @@ const screenWords = (t: I18n['t']): PauseScreenWords => ({
   },
   status: {
     rows: {
+      life: t('views-game-layer:pause.status.life'),
       pieces: t('views-game-layer:pause.status.pieces'),
       magic: t('views-game-layer:pause.status.magic'),
       pendants: t('views-game-layer:pause.status.pendants'),

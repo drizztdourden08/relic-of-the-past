@@ -110,6 +110,7 @@
   "pause.legend.remove": "RETIRER",
   "pause.legend.activate": "ACTIVER",
   "pause.legend.cancel": "ANNULER",
+  "pause.status.life": "VIE",
   "pause.status.pieces": "QUARTS",
   "pause.status.magic": "MAGIE",
   "pause.status.pendants": "PENDENTIF",

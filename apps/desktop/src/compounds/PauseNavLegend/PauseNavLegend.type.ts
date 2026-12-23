@@ -15,4 +15,9 @@ interface PauseNavLegendProps {
   spritesBase: string;
 }
 
-export type { NavLegendEntry, PauseNavLegendProps };
+interface LegendFit {
+  pairGap: number;
+  shrink: number;
+}
+
+export type { LegendFit, NavLegendEntry, PauseNavLegendProps };
