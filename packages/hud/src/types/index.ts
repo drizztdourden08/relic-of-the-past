@@ -7,7 +7,7 @@ export type { HudClusterReveal, HudLayout } from './hud-layout';
 export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
-  HudNoticeValues, HudNotices, HudShipProblem,
+  HudNoticeValues, HudNotices,
 } from './hud-notices';
 export type {
   Edges,

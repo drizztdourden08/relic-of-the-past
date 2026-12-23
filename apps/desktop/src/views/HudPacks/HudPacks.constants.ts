@@ -1,15 +1,16 @@
 /* @layer renderer-components @kind constants */
-const SCREEN_ROOT = 'screen';
-const NOTICES_ROOT = 'notices.node';
-const NOTICES_MISSING_REASON = 'notices-missing';
-const FIRST_VERSION = '1.0.0';
-const SHOWN_PROBLEMS = 5;
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 
-const PROBLEM_ROOTS: readonly { part: string; root: string }[] = [
-  { part: 'notices', root: NOTICES_ROOT },
-  { part: 'streamer', root: 'streamer' },
-  { part: 'menu', root: 'menu.shell' },
-  { part: 'quick', root: 'quick.root' },
+type NeededFact = 'name' | 'author' | 'version';
+
+const FIRST_VERSION = '1.0.0';
+const FACT_MARK = ', ';
+
+const NEEDED_FACTS: readonly { fact: NeededFact; label: Message }[] = [
+  { fact: 'name', label: msg('hud-editor:packs.field.name') },
+  { fact: 'author', label: msg('hud-editor:packs.field.author') },
+  { fact: 'version', label: msg('hud-editor:packs.field.version') },
 ];
 
-export { FIRST_VERSION, NOTICES_MISSING_REASON, NOTICES_ROOT, PROBLEM_ROOTS, SCREEN_ROOT, SHOWN_PROBLEMS };
+export { FACT_MARK, FIRST_VERSION, NEEDED_FACTS };

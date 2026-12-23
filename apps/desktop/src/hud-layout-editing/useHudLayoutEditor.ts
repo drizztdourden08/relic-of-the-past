@@ -10,6 +10,7 @@ import { useGlyphPacks } from './useGlyphPacks';
 import { useEditorKeys } from './useEditorKeys';
 import { useLayoutActions } from './useLayoutActions';
 import { useLayoutDraft } from './useLayoutDraft';
+import { useJump } from './useJump';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
 import { useSampleState } from './useSampleState';
@@ -47,6 +48,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const layout = draft.draft ?? DEFAULT_LAYOUT;
   const root = useCurrentRoot(layout, draft.apply);
   const edits = useNodeEdits(root.apply, root.key);
+  const jump = useJump(root, edits);
   const actions = useLayoutActions(draft, schemes.reassign);
   useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
@@ -77,7 +79,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const validation = useMemo(() => validateLayout(layout), [layout]);
 
   return {
-    glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
+    glyphs, draft, edits, jump, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
     ...stage, words, positions, createPack, deletePack, target, selected, validation,
   };
 };

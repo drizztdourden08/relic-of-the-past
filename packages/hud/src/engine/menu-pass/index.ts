@@ -6,4 +6,5 @@ export { enterNode } from './enter-node';
 export { enterOutlet } from './enter-outlet';
 export { enterRepeat } from './enter-repeat';
 export { inMenu } from './in-menu';
+export { nodesIn } from './nodes-in';
 export { startPass } from './start-pass';

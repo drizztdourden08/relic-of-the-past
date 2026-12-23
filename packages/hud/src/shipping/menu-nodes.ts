@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind logic */
-import { nodesIn } from './nodes-in';
+import { nodesIn } from '../engine/menu-pass';
 import type { HudMenu, HudPage } from '../types/hud-menu';
 import type { HudNode } from '../types/hud-node';
 
