@@ -1,6 +1,8 @@
 /* @layer shared-storage @kind barrel */
 export { listSessions } from './list-sessions';
 export { saveSession } from './save-session';
+export { loadPlayTime } from './load-play-time';
+export { savePlayTime } from './save-play-time';
 export { saveTracker } from './save-tracker';
 export { loadTracker } from './load-tracker';
 export { saveRandomizer } from './save-randomizer';

@@ -14,7 +14,7 @@ const touchDefaultBinding = (target: TouchBindTarget): InputBinding => {
     return mapping?.binding ?? UNBOUND;
   }
   const modern = defaultModernBindings(resolveDeviceFromEntry(TOUCH_DEVICE_ENTRY).controls);
-  if (target.kind === 'verb') return target.id in modern.core ? modern.core[target.id as keyof CoreBindings] : UNBOUND;
+  if (target.kind === 'verb') return target.id in modern.core ? modern.core[target.id as keyof CoreBindings] ?? UNBOUND : UNBOUND;
   return renumberSlots(modern.slots).slots.find((slot) => slot.index === target.index)?.binding ?? UNBOUND;
 };
 

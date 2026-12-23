@@ -1,0 +1,19 @@
+/* @layer renderer-hud @kind logic */
+import { arrowTypeOf, clampGearTier, maxGearTier } from '@rotp/game-data';
+import type { GearLadder, GearTiers, MenuGame } from './menu-data.type';
+
+const NOT_OWNED = -1;
+
+const wornTier = (kind: GearLadder['kind'], { equipment, inventory }: MenuGame): number => {
+  if (kind === 'bow') return arrowTypeOf(inventory.items[0] ?? 0);
+  const saved = { sword: equipment.sword, shield: equipment.shield, mail: equipment.armor }[kind];
+  return saved > maxGearTier(kind) ? 0 : saved;
+};
+
+const gearTiersOf = (kind: GearLadder['kind'], game: MenuGame): GearTiers => {
+  const worn = wornTier(kind, game);
+  if (worn === NOT_OWNED) return { worn, owned: NOT_OWNED };
+  return { worn, owned: Math.max(worn, clampGearTier(kind, game.ownedMax[kind])) };
+};
+
+export { gearTiersOf };

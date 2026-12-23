@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { foldLegacyVariables } from '@rotp/languages';
 import type { LanguageSet } from '@rotp/languages';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { errorMessage } from '@app/storage/error-message';
@@ -26,7 +27,7 @@ const useSetLoader = (id: string | null, reset: (loaded: LanguageSet | null) => 
     getLanguageSet(id)
       .then((loaded) => {
         if (cancelled) return;
-        adopt(loaded);
+        adopt(loaded ? foldLegacyVariables(loaded) : null);
         if (!loaded) setError(t('language-editor:load.not-found', { id }));
         setLoading(false);
       })

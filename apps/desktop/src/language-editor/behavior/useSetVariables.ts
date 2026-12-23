@@ -1,18 +1,19 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import type { LanguageSet } from '@rotp/languages';
-import { literalTermsOf, variablesOf } from '@rotp/design/packs';
+import { literalTermsOf, variablesOf, withNameVariables } from '@rotp/design/packs';
+import type { SetNames } from '@rotp/design/packs';
 import { NO_TERMS, NO_VARIABLES } from './language-editor.constants';
 
-const useSetVariables = (set: LanguageSet | null) => {
+const useSetVariables = (set: LanguageSet | null, names: SetNames) => {
   const glossary = set?.glossary;
-  const names = set?.names;
+  const tables = set?.names;
   const stored = set?.variables;
   const variables = useMemo(
-    () => (glossary === undefined || names === undefined
+    () => (glossary === undefined || tables === undefined
       ? NO_VARIABLES
-      : variablesOf(glossary, names, stored)),
-    [glossary, names, stored],
+      : withNameVariables(variablesOf(glossary, tables, stored), names)),
+    [glossary, tables, stored, names],
   );
   const terms = useMemo(
     () => (variables === NO_VARIABLES ? NO_TERMS : literalTermsOf(variables)),

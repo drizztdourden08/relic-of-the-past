@@ -5,7 +5,8 @@ const isFormula = (value: unknown): value is { expr: string } =>
 const fieldText = (value: unknown): string => {
   if (typeof value === 'string') return value;
   if (isFormula(value)) return `=${value.expr}`;
-  return JSON.stringify(value) ?? '';
+  if (value === undefined) return '';
+  return JSON.stringify(value);
 };
 
 export { fieldText };

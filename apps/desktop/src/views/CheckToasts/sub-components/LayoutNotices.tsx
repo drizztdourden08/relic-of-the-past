@@ -10,7 +10,7 @@ import type { LayoutNoticesProps } from './LayoutNotices.type';
 import type { PlayAreaNoticeItem } from './PlayAreaNotice.type';
 
 const LayoutNotices = ({ skin, checks, notices, run, onDismiss }: LayoutNoticesProps) => {
-  const { design, streamer, scale, spritesBase } = skin;
+  const { design, streamer, scale, spritesBase, words } = skin;
   const items: PlayAreaNoticeItem[] = useMemo(() => {
     const drawn = (id: string, values: HudNoticeValues): PlayAreaNoticeItem => ({
       id,
@@ -18,7 +18,7 @@ const LayoutNotices = ({ skin, checks, notices, run, onDismiss }: LayoutNoticesP
       content: (
         <HudNotice
           design={design} values={values} timing={design.timing}
-          scale={scale} spritesBase={spritesBase} streamer={streamer}
+          scale={scale} spritesBase={spritesBase} streamer={streamer} words={words}
         />
       ),
     });
@@ -27,7 +27,7 @@ const LayoutNotices = ({ skin, checks, notices, run, onDismiss }: LayoutNoticesP
       ...found.map((entry) => drawn(entry.id, checkNoticeValues(entry, run))),
       ...notices.map(({ id, notice }) => drawn(id, onlineNoticeValues(notice))),
     ].slice(0, design.place.max);
-  }, [checks, notices, run, design, streamer, scale, spritesBase]);
+  }, [checks, notices, run, design, streamer, scale, spritesBase, words]);
   if (!items.length) return null;
 
   return (

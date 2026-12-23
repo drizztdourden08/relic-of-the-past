@@ -1,18 +1,17 @@
 /* @layer renderer-components @kind component */
 import { useRef, useState } from 'react';
 import { Box, Field, Pressable, Text } from '@drizztdourden08/tessera/primitives';
-import { DropdownMenu } from '@drizztdourden08/tessera/composites';
+import { ExtentUnitMenu } from './ExtentUnitMenu';
 import { ValueInput } from './ValueInput';
 import { useEditorStep } from '@app/hud-layout-editing/editor-step';
 import { extentNumberOf, extentValueOf, extentWith, unitOf } from '@app/hud-layout-editing/track-extents';
 import { EXTENT_UNITS } from './ExtentField.constants';
 import type { ExtentUnit } from '@app/hud-layout-editing/track-extents';
 import type { ExtentFieldProps } from './ExtentField.type';
-import { useT, useText } from '@drizztdourden08/brock-react';
+import { useT } from '@drizztdourden08/brock-react';
 
 const ExtentField = (props: ExtentFieldProps) => {
   const t = useT();
-  const text = useText();
   const { label, value, onChange, scope, insideRepeat } = props;
   const anchor = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -57,23 +56,7 @@ const ExtentField = (props: ExtentFieldProps) => {
       >
         {isTyped ? `${suffix} ▾` : '▾'}
       </Pressable>
-      {open && (
-        <DropdownMenu
-          anchorRef={anchor}
-          align="end"
-          onClose={() => setOpen(false)}
-          groups={[{
-            id: 'modes',
-            items: EXTENT_UNITS.map((entry) => ({
-              id: entry.mode,
-              label: text(entry.label),
-              kind: 'radio' as const,
-              checked: entry.mode === unit,
-              onSelect: () => setUnit(entry.mode),
-            })),
-          }]}
-        />
-      )}
+      {open && <ExtentUnitMenu anchorRef={anchor} unit={unit} onPick={setUnit} onClose={() => setOpen(false)} />}
     </Box>
   );
 };

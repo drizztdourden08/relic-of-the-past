@@ -4,6 +4,7 @@ import { MAX_RADIUS_SHARE } from './HudMeter.constants';
 import type { HudMeterProps } from './HudMeter.type';
 import { bandRows } from './behavior/band-rows';
 import { MeterSheen } from './sub-components/MeterSheen';
+import { MeterTrack } from './sub-components/MeterTrack';
 
 const HudMeter = (props: HudMeterProps) => {
   const {
@@ -28,16 +29,7 @@ const HudMeter = (props: HudMeterProps) => {
       aria-hidden
     >
       {trackColor !== undefined && (
-        <rect
-          x={frame / 2}
-          y={frame / 2}
-          width={width - frame}
-          height={height - frame}
-          rx={radius}
-          fill={trackColor}
-          stroke={frameColor}
-          strokeWidth={frame}
-        />
+        <MeterTrack width={width} height={height} frame={frame} radius={radius} trackColor={trackColor} frameColor={frameColor} />
       )}
       {barW > 0 && (
         <>

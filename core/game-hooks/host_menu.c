@@ -28,6 +28,10 @@ static bool g_wanted_takeover;
 // the next unrelated word-3 change would walk an already-mapped value a step further.
 static bool g_host_owns_item;
 
+// The host asks for the character to stay in the picture while its menu is up: a menu that draws no
+// portrait of its own, or one that still has to take a picture of the world. Off is the blank below.
+static bool g_player_shown;
+
 bool HostMenu_Allowed(void) {
   return HostMenuGate();
 }
@@ -96,6 +100,7 @@ bool GameHook_HostMenuNewStyleItems(void) {
 // current_item_y from it through the fallback table, which is why this runs after the bit clears.
 void HostMenu_Restore(void) {
   g_wanted_takeover = false;
+  g_player_shown = false;
   // Read before clearing: the shovel rule is the session-scoped half. The out-of-range clamp is NOT
   // scoped, on purpose. A state saved during a takeover and loaded in a fresh session carries a
   // bottle id in WRAM with this flag false, and leaving it there would index the 21-entry table out
@@ -137,7 +142,7 @@ void HostMenu_Restore(void) {
 #define kOamHiddenY 0xf0
 
 void HostMenu_HidePlayerOam(void) {
-  if (!HostMenu_Holding() || !HostMenu_InPauseModule())
+  if (g_player_shown || !HostMenu_Holding() || !HostMenu_InPauseModule())
     return;
   int base = sort_sprites_offset_into_oam_buffer >> 2;
   if (base < 0 || base + kPlayerOamEntries > 128)
@@ -184,6 +189,13 @@ void WasmHostMenuSetTakeover(int on) {
     HostMenu_DropSecondaryItems();
 }
 
+// GATE: HostMenu. Recorded whatever the gate says, like the takeover: its one reader,
+// HostMenu_HidePlayerOam, asks the gate itself, so with the gate shut this changes nothing.
+EMSCRIPTEN_KEEPALIVE
+void WasmHostMenuShowPlayer(int on) {
+  g_player_shown = (on != 0);
+}
+
 // GATE: HostMenu. The "continue" exit. State 5 is exactly where the vanilla Start-button branch of
 // Hud_NormalMenu sends the machine: Hud_UpdateHud rebuilds the HUD and re-derives the equipped item,
 // then Hud_CloseMenu scrolls the menu away and hands the saved module back.
@@ -216,6 +228,17 @@ void WasmHostMenuSaveAndQuit(void) {
   submodule_index = 1;
   index_of_changable_dungeon_objs[0] = 0;
   index_of_changable_dungeon_objs[1] = 0;
+}
+
+// GATE: HostMenu. Writes the save file without leaving the game: the same store the save-and-quit
+// path ends in, with the current dungeon's key count put back first, since the running count lives
+// outside the saved block until the dungeon is left. A file that has not started yet is not written.
+EMSCRIPTEN_KEEPALIVE
+void WasmHostMenuSave(void) {
+  if (!HostMenuGate() || !HostMenu_InPauseModule() || !sram_progress_indicator)
+    return;
+  SaveDungeonKeys();
+  SaveGameFile();
 }
 
 // GATE: ModernControls. The whole of the modern control scheme, on the C side. There is no lane

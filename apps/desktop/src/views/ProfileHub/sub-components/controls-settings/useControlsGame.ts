@@ -7,7 +7,6 @@ import { DISABLED_SETTING_MESSAGES } from '@app/settings-controls/disabled-setti
 import { isMobileHost } from '@app/platform/is-mobile-host';
 import { buildControlsTabs } from './build-controls-tabs';
 import { controlsLabels } from './controls-labels.constants';
-import { coreVerbDefs } from './core-verbs.constants';
 import { decoratePreset } from './decorate-preset';
 import { effectiveFunctionMappings } from './effective-function-mappings';
 import { KEYBOARD_DEFAULTS } from './keyboard-defaults.constants';
@@ -16,6 +15,7 @@ import { touchExtraDevices } from './touch-device.constants';
 import { touchListenerExtra } from './touch-listener-extra';
 import { touchListenerFullscreen } from './touch-listener-fullscreen';
 import type { UseControlsArgs } from './controls-settings.type';
+import { useExtraVerbs } from './useExtraVerbs';
 import { useStoredClashes } from './useStoredClashes';
 
 const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame => {
@@ -29,10 +29,11 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
   const assignments = settings.modernScheme.assignments;
   const functions = useMemo(() => effectiveFunctionMappings(settings.functionMappings), [settings.functionMappings]);
   const clashes = useStoredClashes(settings, experimental && scheme === 'modern');
+  const { verbs, extraVerbs } = useExtraVerbs(settings, functions);
 
   return useMemo(() => ({
-    tabs: buildControlsTabs({ scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, functions, clashes, onChange, cheatsOffMessage, t, text }),
-    verbs: coreVerbDefs(t),
+    tabs: buildControlsTabs({ scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, functions, clashes, extraVerbs, onChange, cheatsOffMessage, t, text }),
+    verbs,
     labels: controlsLabels(t),
     keyboardDefaults: KEYBOARD_DEFAULTS,
     defaultBindings: presetBindings,
@@ -40,7 +41,7 @@ const useControlsGame = ({ settings, onChange }: UseControlsArgs): ControlsGame 
     listenerExtra: mobile ? touchListenerExtra(t, text) : undefined,
     listenerFullscreen: mobile ? touchListenerFullscreen : undefined,
     extraDevices: mobile ? touchExtraDevices(t) : undefined,
-  }), [scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, functions, clashes, onChange, cheatsOffMessage, t]);
+  }), [scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, assignments, functions, clashes, extraVerbs, verbs, onChange, cheatsOffMessage, t]);
 };
 
 export { useControlsGame };

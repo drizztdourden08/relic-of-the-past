@@ -16,10 +16,10 @@ const GameView = () => {
   const { game, display, saveOverlay, profileMgmt } = useGameSession();
   const profileId = profileMgmt.activeProfile?.id;
   useGameLocale(profileMgmt.activeProfile?.language);
-  const { layout, panel, style, onWidth } = useStreamerPanel(game.isRunning);
+  const { rootRef, layout, panel, onWidth } = useStreamerPanel(game.isRunning);
 
   return (
-    <Box className="game-view" style={style}>
+    <Box ref={rootRef} className="game-view">
       {!game.isRunning && <Image className="game-view__bg-logo" src={BACKGROUND_LOGO} alt="" />}
       <I18nProvider i18n={gameI18n} document={false}>
         <GameLayer

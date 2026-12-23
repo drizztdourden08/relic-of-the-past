@@ -160,6 +160,9 @@ int WasmGetGameUIState(void) {
   b[131] = HostMenu_Holding() ? 1 : 0;
   b[132] = hud_cur_item;
 
+  // ─── Byte 133: Save file number (1 to 3) ───
+  b[133] = g_zenv.sram ? (uint8)(srm_var1 >> 1) : 0;
+
   return (int)g_ui_state_buf;
 }
 

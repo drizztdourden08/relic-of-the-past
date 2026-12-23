@@ -2,6 +2,7 @@
 import './ValueInput.css';
 import { Box, Field } from '@drizztdourden08/tessera/primitives';
 import { useKnownNames } from '@app/hud-layout-editing/layout-refs';
+import { hintOf } from './behavior/hint-of';
 import { readFormula } from './behavior/read-formula';
 import { usePromoteOverlay } from './behavior/usePromoteOverlay';
 import { valueErrorOf } from './behavior/value-error-of';
@@ -33,7 +34,7 @@ const ValueInput = (props: ValueInputProps) => {
       <Field
         size="sm"
         label={label === undefined ? undefined : <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />}
-        hint={hint ?? (readOnly ? derivedFrom : undefined)}
+        hint={hintOf(hint, readOnly, derivedFrom)}
         error={error}
         className={`hud-value-field ${className}${promote.className}`}
       >

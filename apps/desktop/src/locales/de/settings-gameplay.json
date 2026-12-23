@@ -93,5 +93,7 @@
   "vanilla-safe.label": "Original-sicher",
   "vanilla-safe.description": "Schaltet jede Funktion, jedes Komfort-Flag, jede Fehlerbehebung, jeden Cheat, jede Gegenstandsüberschreibung, jedes eigene Spieler-Sprite und jede HUD-Überschreibung aus, sodass das Spiel exakt dem Original-Modul entspricht. Harmlose Abweichungen mit geringem Risiko sind ebenfalls eingeschlossen; es gibt keine Ausnahmen.",
   "dialog-speed.instant": "Sofort",
-  "dialog-speed.original": "Original"
+  "dialog-speed.original": "Original",
+  "names-in-trackers.label": "Namenspakete in Trackern",
+  "names-in-trackers.description": "Tracker, Benachrichtigungen und das Pausenmenü zeigen die Namen aus den Namenspaketen dieses Profils, wenn es einen Namen in der Sprache der App gibt. Aus zeigt die üblichen Namen."
 }

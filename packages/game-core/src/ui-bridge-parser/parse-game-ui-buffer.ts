@@ -24,6 +24,7 @@ const hudOf = ({ u8, u16 }: UiBufferReader): HUDState => ({
   healthCapacity: u8(O.healthCapacity),
   magicPower: u8(O.magicPower),
   halfMagic: u8(O.magicConsumption) >= 1,
+  magicLevel: u8(O.magicConsumption),
   rupees: u16(O.rupees),
   rupeeTarget: u16(O.rupeeTarget),
   bombs: u8(O.bombs),
@@ -118,7 +119,12 @@ const parseGameUIBuffer = (heap: Uint8Array, ptr: number): GameUIState => {
       frames: u8(O.countdownFrames),
       isRunning: (countdownSeconds & COUNTDOWN_IDLE_BIT) === 0,
     },
-    saveMenu: { cursorPosition: subSubModule, sourceModule: u8(O.sourceModule), progressIndicator: u8(O.progressIndicator) },
+    saveMenu: {
+      cursorPosition: subSubModule,
+      sourceModule: u8(O.sourceModule),
+      progressIndicator: u8(O.progressIndicator),
+      fileNumber: u8(O.fileNumber),
+    },
     hostMenu: { holding: u8(O.hostMenuHolding) !== 0, activeItem: u8(O.hostMenuActiveItem) },
   };
 };

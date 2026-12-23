@@ -7,6 +7,8 @@ import type { EntryFilter } from '../DialogueTab.type';
 
 type StudioStatusProps = SaveStatusBadgeProps & {
   exportStatus: string | null;
+  blocking: number;
+  checking: boolean;
 };
 
 type SetPropertiesProps = {
