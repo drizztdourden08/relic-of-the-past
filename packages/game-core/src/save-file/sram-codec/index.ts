@@ -9,6 +9,6 @@ export { newFileBlock } from './new-file-block';
 export { readSlotBlock } from './read-slot-block';
 export { renameSlotBlock } from './rename-slot-block';
 export { slotStatus } from './slot-status';
-export { BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET } from './sram-codec.constants';
+export { BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SRAM_SLOTS } from './sram-codec.constants';
 export { writeSlotBlock } from './write-slot-block';
 export type { SlotStatus, SramSlot } from './sram-codec.type';

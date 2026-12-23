@@ -16,8 +16,8 @@ export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
 export {
-  BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SLOT_BYTES, SRAM_BYTES, copySlot, copySlotBetween, eraseSlot,
-  fixBlockChecksum, mirrorMatches, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock,
+  BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SLOT_BYTES, SRAM_BYTES, SRAM_SLOTS, copySlot, copySlotBetween,
+  eraseSlot, fixBlockChecksum, mirrorMatches, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock,
 } from '../../save-file/sram-codec';
 export type { SlotStatus, SramSlot } from '../../save-file/sram-codec';
 export { SRAM_SLOT_COUNT, slotBlockOffset, validSramSlots } from '../../save-file/sram-slots';
