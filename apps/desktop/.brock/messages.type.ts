@@ -7150,6 +7150,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-fields:hook.pending-crystal': Record<never, never>;
     'save-fields:hook.pond-throws': Record<never, never>;
     'save-fields:hook.wish-pond-throws': { n: string | number };
+    'save-fields:hook.mushroom-behind-powder': Record<never, never>;
     'save-fields:hook.sword-at-smiths': Record<never, never>;
     'save-fields:hook.shop-sold': { n: string | number };
     'save-fields:hook.event-ledger': { n: string | number };

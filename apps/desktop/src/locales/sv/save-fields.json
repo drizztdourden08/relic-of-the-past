@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Kristall på väg",
   "hook.pond-throws": "Kast i dammen",
   "hook.wish-pond-throws": "Kast i önskevattnet, byte {n}",
+  "hook.mushroom-behind-powder": "Svamp bakom det magiska pulvret",
   "hook.sword-at-smiths": "Svärdet hos smederna",
   "hook.shop-sold": "Sålt i butiken, plats {n}",
   "hook.event-ledger": "Händelsebok, byte {n}",

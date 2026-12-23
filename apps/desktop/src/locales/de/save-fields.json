@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Kristall unterwegs",
   "hook.pond-throws": "Würfe in den Teich",
   "hook.wish-pond-throws": "Würfe ins Wunschwasser, Byte {n}",
+  "hook.mushroom-behind-powder": "Pilz hinter dem Zauberpulver",
   "hook.sword-at-smiths": "Schwert bei den Schmieden",
   "hook.shop-sold": "Verkäufe im Laden, Platz {n}",
   "hook.event-ledger": "Ereignisbuch, Byte {n}",

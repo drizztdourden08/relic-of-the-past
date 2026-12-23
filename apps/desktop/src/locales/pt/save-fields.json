@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Cristal a caminho",
   "hook.pond-throws": "Lançamentos ao lago",
   "hook.wish-pond-throws": "Lançamentos à água dos desejos, byte {n}",
+  "hook.mushroom-behind-powder": "Cogumelo guardado atrás do pó mágico",
   "hook.sword-at-smiths": "Espada guardada pelos ferreiros",
   "hook.shop-sold": "Vendas da loja, lugar {n}",
   "hook.event-ledger": "Registo de eventos, byte {n}",

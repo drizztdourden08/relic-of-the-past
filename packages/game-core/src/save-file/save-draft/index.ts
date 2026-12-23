@@ -3,6 +3,7 @@ export { applyChange } from './apply-change';
 export { createDraft } from './create-draft';
 export { fieldChange } from './field-change';
 export { fieldValueFits } from './field-value-fits';
+export { pendingGroups } from './pending-groups';
 export { pendingWrites } from './pending-writes';
 export { rangeMarks } from './range-marks';
 export { rebaseDraft } from './rebase-draft';

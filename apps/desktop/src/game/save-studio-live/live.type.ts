@@ -18,6 +18,7 @@ interface LiveTarget {
 
 interface LiveWrite {
   offset: number;
+  before: number;
   after: number;
 }
 

@@ -1,27 +1,28 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { pendingWrites } from '@rotp/game-core';
+import { pendingGroups } from '@rotp/game-core';
 import { applyLiveWrites } from '@app/game/save-studio-live';
-import { NO_WRITES } from './live-apply.constants';
+import { NO_GROUPS } from './live-apply.constants';
 import type { LiveApply, LiveApplyParams, LiveOutcome } from './live-apply.type';
 
 const useLiveApply = ({ target, draft, live }: LiveApplyParams): LiveApply => {
   const [outcome, setOutcome] = useState<LiveOutcome | null>(null);
   const { offer, key, block, refresh } = live;
-  const writes = useMemo(() => (draft === null || block === null ? NO_WRITES : pendingWrites(draft)), [draft, block]);
+  const groups = useMemo(() => (draft === null || block === null ? NO_GROUPS : pendingGroups(draft)), [draft, block]);
+  const bytes = groups.flat().length;
 
   useEffect(() => {
     setOutcome(null);
   }, [key]);
 
   const apply = useCallback(() => {
-    if (target === null || writes.length === 0) return;
-    const reason = applyLiveWrites(target, writes);
-    setOutcome(reason === null ? { ok: true, bytes: writes.length } : { ok: false, reason });
+    if (target === null || bytes === 0) return;
+    const reason = applyLiveWrites(target, groups);
+    setOutcome(reason === null ? { ok: true, bytes } : { ok: false, reason });
     refresh();
-  }, [target, writes, refresh]);
+  }, [target, groups, bytes, refresh]);
 
-  return { offer, bytes: writes.length, outcome, apply };
+  return { offer, bytes, outcome, apply };
 };
 
 export { useLiveApply };

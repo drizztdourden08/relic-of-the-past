@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Cristallo in arrivo",
   "hook.pond-throws": "Lanci nello stagno",
   "hook.wish-pond-throws": "Lanci nell'acqua dei desideri, byte {n}",
+  "hook.mushroom-behind-powder": "Fungo tenuto dietro la polvere magica",
   "hook.sword-at-smiths": "Spada tenuta dai fabbri",
   "hook.shop-sold": "Vendite del negozio, posto {n}",
   "hook.event-ledger": "Registro degli eventi, byte {n}",

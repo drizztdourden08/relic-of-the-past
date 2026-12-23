@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Crystal on its way",
   "hook.pond-throws": "Pond throws",
   "hook.wish-pond-throws": "Wishing water throws, byte {n}",
+  "hook.mushroom-behind-powder": "Mushroom held behind the Magic Powder",
   "hook.sword-at-smiths": "Sword kept by the smiths",
   "hook.shop-sold": "Shop sold count, slot {n}",
   "hook.event-ledger": "Event ledger, byte {n}",

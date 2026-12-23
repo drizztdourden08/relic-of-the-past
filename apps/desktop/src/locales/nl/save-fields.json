@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Kristal onderweg",
   "hook.pond-throws": "Worpen in de vijver",
   "hook.wish-pond-throws": "Worpen in het wenswater, byte {n}",
+  "hook.mushroom-behind-powder": "Paddenstoel achter het toverpoeder",
   "hook.sword-at-smiths": "Zwaard bij de smeden",
   "hook.shop-sold": "Verkocht in de winkel, plek {n}",
   "hook.event-ledger": "Gebeurtenissenboek, byte {n}",

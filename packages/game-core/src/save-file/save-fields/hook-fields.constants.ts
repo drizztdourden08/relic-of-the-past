@@ -2,8 +2,8 @@
 import { blockOffsetOf } from '../block-offset-of';
 import {
   SRM_AP_RECEIVED_INDEX, SRM_AP_ROOM_HASH, SRM_AP_ROOM_HASH_COUNT, SRM_EMPTY_RUNG, SRM_EMPTY_RUNG_COUNT, SRM_EVENT_LEDGER, SRM_EVENT_LEDGER_COUNT,
-  SRM_PENDING_CRYSTAL, SRM_POND_THROWS, SRM_PRIZE_TAKEN, SRM_PRIZE_TAKEN_COUNT, SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, SRM_SUBSTITUTION_TAKEN,
-  SRM_SUBSTITUTION_TAKEN_COUNT, SRM_SWORD_AT_SMITHS, SRM_WALLET_LADDER_INDEX, SRM_WISH_POND_THROWS, SRM_WISH_POND_THROWS_COUNT,
+  SRM_MUSHROOM_BEHIND_POWDER, SRM_PENDING_CRYSTAL, SRM_POND_THROWS, SRM_PRIZE_TAKEN, SRM_PRIZE_TAKEN_COUNT, SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT,
+  SRM_SUBSTITUTION_TAKEN, SRM_SUBSTITUTION_TAKEN_COUNT, SRM_SWORD_AT_SMITHS, SRM_WALLET_LADDER_INDEX, SRM_WISH_POND_THROWS, SRM_WISH_POND_THROWS_COUNT,
 } from '../hook-save-bytes';
 import { fieldFamily } from './field-family';
 import { fieldKey } from './field-key';
@@ -30,6 +30,7 @@ const HOOK_FIELDS: readonly SaveField[] = [
   hookByte('pond-throws', SRM_POND_THROWS, fieldKey('save-fields:hook.pond-throws')),
   ...hookBytes('wish-pond-throws', SRM_WISH_POND_THROWS, SRM_WISH_POND_THROWS_COUNT, fieldKey('save-fields:hook.wish-pond-throws')),
   hookByte('sword-at-smiths', SRM_SWORD_AT_SMITHS, fieldKey('save-fields:hook.sword-at-smiths')),
+  hookByte('mushroom-behind-powder', SRM_MUSHROOM_BEHIND_POWDER, fieldKey('save-fields:hook.mushroom-behind-powder')),
   ...hookBytes('shop-sold', SRM_SHOP_SOLD, SRM_SHOP_SOLD_COUNT, fieldKey('save-fields:hook.shop-sold')),
   ...hookBits('event-ledger', SRM_EVENT_LEDGER, SRM_EVENT_LEDGER_COUNT, fieldKey('save-fields:hook.event-ledger')),
   hookByte('ap-received-index', SRM_AP_RECEIVED_INDEX, fieldKey('save-fields:hook.ap-received-index'), 'u16'),

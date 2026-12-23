@@ -60,6 +60,7 @@
   "hook.pending-crystal": "Kryształ w drodze",
   "hook.pond-throws": "Rzuty do stawu",
   "hook.wish-pond-throws": "Rzuty do wody życzeń, bajt {n}",
+  "hook.mushroom-behind-powder": "Grzyb trzymany za magicznym proszkiem",
   "hook.sword-at-smiths": "Miecz u kowali",
   "hook.shop-sold": "Sprzedaż w sklepie, miejsce {n}",
   "hook.event-ledger": "Rejestr zdarzeń, bajt {n}",
