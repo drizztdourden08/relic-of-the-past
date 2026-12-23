@@ -1,13 +1,14 @@
 /* @layer renderer-components @kind types */
 import type { EditorSampleState } from '@app/hud-layout-editing/sample-state.type';
-import type { PlacedNode } from '@rotp/hud';
+import type { NodeEdits } from '@app/hud-layout-editing/node-edits.type';
+import type { HudLayout, PlacedNode } from '@rotp/hud';
 
 interface EditorStageProps {
   placed: readonly PlacedNode[];
   sample: EditorSampleState;
   ground: string;
-  selectedId: string | null;
-  onSelect: (id: string | null) => void;
+  doc: HudLayout;
+  edits: NodeEdits;
 }
 
 export type { EditorStageProps };

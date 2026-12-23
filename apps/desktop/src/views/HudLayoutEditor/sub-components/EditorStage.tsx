@@ -1,10 +1,11 @@
 /* @layer renderer-components @kind component */
+import { useMemo } from 'react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { HudNodeRenderer } from '@app/compounds/HudNodeRenderer';
 import { ContainerOverlay } from './ContainerOverlay';
 import { StageFlexEcho } from './StageFlexEcho';
 import { StageGridEcho } from './StageGridEcho';
-import { StageSelection } from './StageSelection';
+import { StageDragLayer } from './StageDragLayer';
 import { useMotionPreview } from '@app/hud-layout-editing/motion-preview';
 import { useStageScale } from '@app/hud-layout-editing/useStageScale';
 import { GROUND_TILE } from '../HudLayoutEditor.constants';
@@ -25,10 +26,12 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const {
-    placed, sample, ground, selectedId, onSelect,
-  } = props;
-  const overlayTarget = overlayTargetFor(placed, selectedId);
+  const { doc, placed, sample, ground, edits } = props;
+  const overlayTarget = overlayTargetFor(placed, edits.selectedId);
+  const ctx = useMemo(
+    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
+    [sample.dataScope, sample.filledSlots, sample.hearts],
+  );
   const { stageRef, scale } = useStageScale(sample.view.w);
   const preview = useMotionPreview();
 
@@ -39,7 +42,7 @@ const EditorStage = (props: EditorStageProps) => {
       ref={stageRef}
       className="hud-editor-stage"
       style={{ aspectRatio: `${sample.view.w} / ${sample.view.h}` }}
-      onPointerDown={() => onSelect(null)}
+      onPointerDown={() => edits.select(null)}
     >
       {ground && (
         <Box
@@ -67,17 +70,12 @@ const EditorStage = (props: EditorStageProps) => {
           container={overlayTarget}
           placed={placed}
           scale={scale}
-          ctx={{ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }}
+          ctx={ctx}
         />
       )}
       <StageGridEcho placed={placed} scale={scale} sample={sample} />
       <StageFlexEcho placed={placed} scale={scale} />
-      <StageSelection
-        nodes={placed}
-        scale={scale}
-        selectedId={selectedId}
-        onSelect={onSelect}
-      />
+      <StageDragLayer doc={doc} placed={placed} ctx={ctx} scale={scale} stageRef={stageRef} edits={edits} />
       <Text className="hud-editor-stage__stamp">{t('hud-editor:editor-stage.text.sample-content')}</Text>
     </Box>
   );

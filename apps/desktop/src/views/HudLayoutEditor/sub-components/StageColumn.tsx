@@ -19,8 +19,8 @@ const StageColumn = (props: StageColumnProps) => {
         placed={placed.all}
         sample={sample}
         ground={ground}
-        selectedId={edits.selectedId}
-        onSelect={edits.select}
+        doc={editor.layout}
+        edits={edits}
       />
       <Text className="hud-editor__hint">
         {sample.live ? t('hud-editor:stage.sample-live') : t('hud-editor:stage.sample')}
