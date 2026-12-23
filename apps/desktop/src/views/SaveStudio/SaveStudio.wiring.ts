@@ -3,6 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { rangeMarks, settleAbilities, settleBottles } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { StudioTabDef } from './behavior/studio-tab.type';
+import { FLAGS_TAB_ID, FLAGS_TAB_ORDER, FlagsTab, ownsFlagField } from './sub-components/FlagsTab';
 import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
 import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from './sub-components/RawTab';
 
@@ -18,7 +19,8 @@ const ITEMS_TAB: StudioTabDef = {
 const RAW_TAB: StudioTabDef = {
   id: RAW_TAB_ID, label: msg('save-studio-raw:tab.label'), order: RAW_TAB_ORDER, Component: RawTab, owns: () => true,
 };
-const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, RAW_TAB];
+const FLAGS_TAB: StudioTabDef = { id: FLAGS_TAB_ID, label: msg('save-studio-flags:tab.label'), order: FLAGS_TAB_ORDER, Component: FlagsTab, owns: ownsFlagField };
+const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, FLAGS_TAB, RAW_TAB];
 
 /** The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the selected bottle. */
 const STUDIO_SETTLE: readonly SettleLinks[] = [settleAbilities, settleBottles];
