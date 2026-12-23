@@ -2,7 +2,7 @@
 export { readLanguageSets } from './assets/read-language-sets';
 export { defaultPauseNames } from './data/pause-names';
 export { MAX_NAME_GLYPHS, ROWS_PER_BOX, ROW_WIDTH_PX, STRUCTURE_MODES, advanceForNewLine, buildGroups, buildVariableIndex, codeInfoFor, compileBake, compileScreens, encodableParams, findHardcoded, glyphIndexOf, isGlyphName, joinLines, layoutPlan, lineMetrics, measureRows, mergeVariableMeta, namesFromScreens, resolve, resolveInherited, serializeTokens, splitBlocks, splitLines, splitScreens, structuralEntry, validateEntry, variablesFromNameTables, widthOf } from './messages';
-export type { BakedLanguages, Block, BlockDoc, DecodedLine, DialogueEntry, DialogueLineView, EntryIssue, GlossaryTerm, GlyphMetrics, GlyphSheet, LanguageScript, LanguageSet, LayoutOptions, LineAdvance, NameTable, Occurrence, PauseLabelKey, RowFit, SetBakeInput, SetStructure, StructureMode, TextGroup, TextGroupId, TextOverrides, TextLimit, TextSlot, Token, Variable, VariableIndex, VariableKind } from './messages';
+export type { BakedLanguages, Block, BlockDoc, DecodedLine, DialogueEntry, DialogueLineView, EntryIssue, GlossaryTerm, GlyphMetrics, GlyphSheet, LanguageScript, LanguageSet, LayoutOptions, LineAdvance, NameTable, Occurrence, PauseLabelKey, RowFit, SetBakeInput, SetStructure, StructureMode, TextGroup, TextGroupId, TextOverrides, TextLimit, TextSlot, Token } from './messages';
 export type { ScreenFit } from './messages/layout/types';
 export { breakLine } from './messages/structure';
 export { ENGINE_SAMPLES, NUMBER_KEY, PLAYER_NAME_KEY } from './messages/variables';
@@ -15,3 +15,8 @@ export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
 export { factsFor } from './store/manifest/facts-for';
+export { engineVariables, foldLegacyVariables, languageFamily, nameCatalog, originalValue } from './messages';
+export type {
+  EngineVariable, FormId, LanguageFamily, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
+  NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
+} from './messages';

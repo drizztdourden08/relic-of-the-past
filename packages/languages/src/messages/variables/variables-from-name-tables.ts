@@ -1,7 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { GlossaryTerm, NameTable } from '../types';
 import { builtinVariables } from './builtin';
-import type { Variable } from './types';
+import type { LegacyVariable as Variable } from './types';
 import { BOTTLE_PREFIX, LABEL_PREFIX } from './variables.constants';
 import { withNote } from './with-note';
 

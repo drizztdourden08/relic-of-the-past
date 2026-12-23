@@ -7,7 +7,7 @@ import { VariableChoice } from './VariableChoice';
 import { filterVariables } from '@rotp/design/packs';
 import { tokenForVariable } from '../../sub-components/variables/variable-token';
 import type { ChangeEvent, KeyboardEvent } from 'react';
-import type { Variable } from '@rotp/languages';
+import type { LegacyVariable as Variable } from '@rotp/languages';
 import type { VariablePopoverProps } from './VariablePopover.type';
 import './VariablePopover.css';
 

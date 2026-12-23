@@ -1,19 +1,41 @@
 /* @layer shared-game @kind types */
 import type { GlossaryTerm, NameTable } from '../../types';
 
-type VariableKind = 'engine' | 'term' | 'menu-name';
+type NameCategory = 'character' | 'item' | 'place' | 'creature' | 'term' | 'custom';
 
-type Variable = {
+type FormId = string;
+
+type NameGrammar = {
+  gender?: 'm' | 'f' | 'n';
+  number?: 'sg' | 'pl';
+  elides?: boolean;
+};
+
+type NameValue = {
+  base: string;
+  grammar?: NameGrammar;
+  forms?: Record<FormId, string>;
+};
+
+type RecordLink = { kind: 'item' | 'place' | 'check' | 'screen'; id: string };
+
+type NameDeclaration = {
   key: string;
-  kind: VariableKind;
+  category: NameCategory;
   label: string;
-  value: string | null;
-  locked: boolean;
-  maxGlyphs: number;
+  origin: 'builtin' | 'user';
+  menuSlots: string[];
+  records: RecordLink[];
   note?: string;
 };
 
-type VariableIndex = Map<string, Variable>;
+type EngineVariable = { kind: 'engine'; key: string; label: string; maxGlyphs: number };
+
+type NameVariable = NameDeclaration & { kind: 'name'; value: NameValue };
+
+type Variable = EngineVariable | NameVariable;
+
+type SetNameVariable = NameVariable & { authored?: NameValue };
 
 type Occurrence = {
   entryId: number;
@@ -52,12 +74,19 @@ type RunScan = {
 
 export type {
   Candidate,
+  EngineVariable,
+  FormId,
+  NameCategory,
+  NameDeclaration,
+  NameGrammar,
   NameTableData,
+  NameValue,
+  NameVariable,
   Occurrence,
+  RecordLink,
   ResolveOptions,
   RunScan,
+  SetNameVariable,
   Span,
   Variable,
-  VariableIndex,
-  VariableKind,
 };

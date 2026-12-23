@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { GlossaryTerm, Variable, VariableKind } from '@rotp/languages';
+import type { GlossaryTerm, LegacyVariable as Variable, LegacyVariableKind as VariableKind } from '@rotp/languages';
 
 type VariableFilter = 'all' | VariableKind;
 

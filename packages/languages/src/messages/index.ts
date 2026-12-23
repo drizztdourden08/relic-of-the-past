@@ -29,6 +29,7 @@ export type { Block, BlockDoc } from './blocks';
 export { codeInfoFor, encodableParams, isGlyphName, structuralEntry } from './codes';
 export {
   buildVariableIndex,
+  engineVariables,
   findHardcoded,
   nameTablesFromVariables,
   mergeVariableMeta,
@@ -36,11 +37,23 @@ export {
   variablesFromNameTables,
 } from './variables';
 export type {
+  EngineVariable,
+  FormId,
+  LegacyVariable,
+  LegacyVariableIndex,
+  LegacyVariableKind,
+  NameCategory,
+  NameDeclaration,
+  NameGrammar,
+  NameValue,
+  NameVariable,
   Occurrence,
+  RecordLink,
+  SetNameVariable,
   Variable,
-  VariableIndex,
-  VariableKind,
 } from './variables';
+export { foldLegacyVariables, languageFamily, nameCatalog, originalValue } from './names';
+export type { LanguageFamily } from './names';
 export {
   STRUCTURE_MODES,
 } from './structure';

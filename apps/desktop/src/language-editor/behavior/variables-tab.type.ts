@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { VariableFilter } from '@rotp/design/packs';
-import type { DialogueEntry, Token, Variable } from '@rotp/languages';
+import type { DialogueEntry, Token, LegacyVariable as Variable } from '@rotp/languages';
 import type { HardcodedGroup } from './hardcoded-report';
 
 type UseVariablesTabParams = {

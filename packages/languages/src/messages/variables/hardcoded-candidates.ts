@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { isSearchablePhrase } from './is-searchable-phrase';
-import type { Candidate, Variable } from './types';
+import type { Candidate, LegacyVariable as Variable } from './types';
 
 const fromVariables = (variables: Variable[]): Candidate[] => variables.flatMap((variable) => (
   variable.kind === 'engine' || variable.value === null

@@ -2,7 +2,7 @@
 import type { ScreenPayload } from '@rotp/asset-extraction';
 import type { BasedOn } from '@rotp/game-data';
 import type { TextOverrides } from '../text/types';
-import type { Variable } from '../variables/types';
+import type { LegacyVariable, SetNameVariable } from '../variables/types';
 
 type Token =
   | { t: 'text'; v: string }
@@ -51,7 +51,8 @@ type LanguageSet = LanguageSetMeta & {
   dialogue: DialogueEntry[];
   glossary: GlossaryTerm[];
   names: NameTable;
-  variables?: Variable[];
+  variables?: LegacyVariable[];
+  nameVariables?: SetNameVariable[];
   structure?: SetStructure;
   text?: TextOverrides;
   screens?: ScreenPayload;

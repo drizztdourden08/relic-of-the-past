@@ -2,7 +2,7 @@
 import type { DialogueEntry } from '../types';
 import { hardcodedCandidates } from './hardcoded-candidates';
 import { scanRun } from './scan-run';
-import type { Candidate, Occurrence, Span, Variable } from './types';
+import type { Candidate, LegacyVariable as Variable, Occurrence, Span } from './types';
 
 const overlaps = (claimed: Span[], from: number, to: number): boolean =>
   claimed.some((span) => from < span.to && span.from < to);
