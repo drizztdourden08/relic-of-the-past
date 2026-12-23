@@ -5,4 +5,8 @@ const ROM_FILE_PATTERN = /\.(sfc|smc)$/i;
 
 const FAILED_PATCHED_IMPORT = msg('errors:language.patched.failed');
 
-export { FAILED_PATCHED_IMPORT, ROM_FILE_PATTERN };
+const BEFORE_NAMES_FILE = 'variables.before-names.json';
+
+const KEPT_COPY_FILE = 'kept-copy.json';
+
+export { BEFORE_NAMES_FILE, FAILED_PATCHED_IMPORT, KEPT_COPY_FILE, ROM_FILE_PATTERN };

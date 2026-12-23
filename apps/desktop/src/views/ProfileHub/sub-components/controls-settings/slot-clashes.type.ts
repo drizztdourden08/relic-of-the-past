@@ -26,4 +26,4 @@ interface SlotRowLabelArgs {
   t: I18n['t'];
 }
 
-export type { ClashNameOf, ClashOther, SlotClash, SlotClashesProps, SlotRowLabelArgs };
+export type { ClashNameOf, SlotClash, SlotClashesProps, SlotRowLabelArgs };

@@ -1,0 +1,52 @@
+/* @layer renderer-hud @kind hook */
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { layoutMenu, menuScope, reduceMenu } from '@rotp/hud';
+import type { HudMenuLayoutInput, HudMenuState } from '@rotp/hud';
+import { NOTHING_DRAWN } from '../LayoutMenuView.constants';
+import type { MenuEngine, MenuEngineInput, MenuEventOf } from '../LayoutMenuView.type';
+import { dropLayoutMenu } from './drop-layout-menu';
+import { errorText } from './error-text';
+import { leaveFor } from './leave-for';
+import { menuMemory } from './menu-memory';
+import { openMenuState } from './open-menu-state';
+import { performEffect } from './perform-effect';
+
+const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine => {
+  const { game, data } = feed;
+  const { words, filledSlots } = ctx;
+  const [state, setState] = useState<HudMenuState>(() => openMenuState(menu, data));
+  const input = useMemo<HudMenuLayoutInput>(() => ({ data, size, words, filledSlots }), [data, filledSlots, size, words]);
+  const live = useRef({ state, input, game });
+
+  useEffect(() => { live.current = { state, input, game }; }, [game, input, state]);
+  useEffect(() => { menuMemory.set(menu, state); }, [menu, state]);
+
+  const drawn = useMemo(() => {
+    try {
+      const { placed, view } = layoutMenu(menu, state, input);
+      return { placed, focus: view.focused, numbers: { ...menuScope(state, view).numbers }, failure: null };
+    } catch (e: unknown) {
+      return { ...NOTHING_DRAWN, failure: errorText(e) };
+    }
+  }, [input, menu, state]);
+
+  useEffect(() => { if (drawn.failure !== null) dropLayoutMenu(drawn.failure); }, [drawn.failure]);
+
+  const send = useCallback((eventOf: MenuEventOf) => {
+    const now = live.current;
+    try {
+      const { view } = layoutMenu(menu, now.state, now.input);
+      const { state: next, effect } = reduceMenu(now.state, eventOf(now.state, view), view);
+      if (!leaveFor(next.open, effect)) return;
+      live.current = { ...now, state: next };
+      setState(next);
+      if (effect) performEffect(effect, now.game);
+    } catch (e: unknown) {
+      dropLayoutMenu(errorText(e));
+    }
+  }, [menu]);
+
+  return { placed: drawn.placed, focus: drawn.focus, numbers: drawn.numbers, send };
+};
+
+export { useMenuEngine };

@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind types */
 import type { DialogueEntry, LanguageSet } from '@rotp/languages';
 import type { SetFontAssets, SetVariables } from '../../behavior/language-behavior.type';
+import type { SetNames } from '../../behavior/set-names';
 
-type BrowserTab = 'dialogue' | 'variables';
+type BrowserTab = 'dialogue' | 'names';
 
 type DialogueBrowserProps = {
   set: LanguageSet;
@@ -16,9 +17,9 @@ type DialogueListProps = {
   vars: SetVariables;
 };
 
-type VariablesPaneProps = {
+type NamesPaneProps = {
   dialogue: DialogueEntry[];
-  vars: SetVariables;
+  names: SetNames;
 };
 
-export type { BrowserTab, DialogueBrowserProps, DialogueListProps, VariablesPaneProps };
+export type { BrowserTab, DialogueBrowserProps, DialogueListProps, NamesPaneProps };

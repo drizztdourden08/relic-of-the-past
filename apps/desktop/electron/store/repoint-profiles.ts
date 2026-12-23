@@ -18,23 +18,37 @@ const listProfiles = async (): Promise<Profile[]> => {
   return profiles.sort((a, b) => b.lastPlayed - a.lastPlayed);
 };
 
-const repointOne = async (profile: Profile, pack: SelectedPack, replacement: string | null): Promise<boolean> => {
-  const { kind, installedName } = pack;
-  const value = replacement ?? undefined;
-  if (kind === 'music') {
-    if (profile.msuPack !== installedName) return false;
-    await writeJsonFile(profileFile(profile.id), { ...profile, msuPack: value });
-    return true;
-  }
-  if (kind === 'language') {
-    if (profile.language !== installedName) return false;
-    await writeJsonFile(profileFile(profile.id), { ...profile, language: value });
-    return true;
-  }
+const save = async (profile: Profile): Promise<boolean> => {
+  await writeJsonFile(profileFile(profile.id), profile);
+  return true;
+};
+
+const repointNames = (profile: Profile, installedName: string, replacement: string | null): Promise<boolean> => {
+  const packs = profile.namePacks ?? [];
+  if (!packs.includes(installedName)) return Promise.resolve(false);
+  const swap = replacement === null ? [] : [replacement];
+  const next = packs.flatMap((id) => (id === installedName ? swap : [id]));
+  return save({ ...profile, namePacks: next.length > 0 ? next : undefined });
+};
+
+const repointSprite = async (profile: Profile, installedName: string, replacement: string | null): Promise<boolean> => {
   const config = await readJsonFile<Record<string, unknown> | null>(configFile(profile.id), null);
   if (config?.linkSprite !== installedName) return false;
   await writeJsonFile(configFile(profile.id), { ...config, linkSprite: replacement });
   return true;
+};
+
+const repointOne = (profile: Profile, pack: SelectedPack, replacement: string | null): Promise<boolean> => {
+  const { kind, installedName } = pack;
+  const value = replacement ?? undefined;
+  if (kind === 'music') {
+    return profile.msuPack === installedName ? save({ ...profile, msuPack: value }) : Promise.resolve(false);
+  }
+  if (kind === 'language') {
+    return profile.language === installedName ? save({ ...profile, language: value }) : Promise.resolve(false);
+  }
+  if (kind === 'names') return repointNames(profile, installedName, replacement);
+  return repointSprite(profile, installedName, replacement);
 };
 
 const repointProfiles = async (pack: SelectedPack, replacement: string | null): Promise<string[]> => {

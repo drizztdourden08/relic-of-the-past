@@ -11,7 +11,8 @@ const INVENTORY_ORDER_SLOTS = 24;
 const GAME_MODE_FIELDS = ['mainModule', 'subModule', 'subSubModule'] as const satisfies readonly (keyof GameModeState)[];
 
 const HUD_FIELDS = [
-  'healthCurrent', 'healthCapacity', 'magicPower', 'halfMagic', 'rupees', 'rupeeTarget', 'bombs', 'arrows', 'keys',
+  'healthCurrent', 'healthCapacity', 'magicPower', 'halfMagic', 'magicLevel', 'rupees', 'rupeeTarget', 'bombs',
+  'arrows', 'keys',
   'equippedY', 'equippedX', 'equippedL', 'equippedR', 'heartsFiller', 'magicFiller', 'bombFiller', 'arrowFiller',
   'maxRupees', 'maxBombs', 'maxArrows',
 ] as const satisfies readonly (keyof HUDState)[];
@@ -35,7 +36,7 @@ const MAP_FIELDS = [
 
 const FLOOR_INDICATOR_FIELDS = ['timer', 'isVisible'] as const satisfies readonly (keyof FloorIndicatorState)[];
 const COUNTDOWN_FIELDS = ['seconds', 'frames'] as const satisfies readonly (keyof CountdownState)[];
-const SAVE_MENU_FIELDS = ['cursorPosition', 'sourceModule'] as const satisfies readonly (keyof SaveMenuState)[];
+const SAVE_MENU_FIELDS = ['cursorPosition', 'sourceModule', 'fileNumber'] as const satisfies readonly (keyof SaveMenuState)[];
 const HOST_MENU_FIELDS = ['holding', 'activeItem'] as const satisfies readonly (keyof HostMenuState)[];
 
 export {

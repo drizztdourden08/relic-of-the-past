@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind barrel */
 export { withEntryNote } from './with-entry-note';
 export { withEntryTokens } from './with-entry-tokens';
-export { withGlossaryTerm } from './with-glossary-term';
-export { withManyEntryTokens } from './with-many-entry-tokens';
+export { withKeptParts } from './with-kept-parts';
+export { withNameReset } from './with-name-reset';
 export { withNameValue } from './with-name-value';
+export { withNewName } from './with-new-name';
 export { withStructure } from './with-structure';
 export { withTextValue } from './with-text-value';
-export { withoutGlossaryTerm } from './without-glossary-term';

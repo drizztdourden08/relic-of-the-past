@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { HudNoticeTiming, HudNoticeValues, HudNotices, PlacedNode, Rect } from '@rotp/hud';
+import type { HudNoticeTiming, HudNoticeValues, HudNotices, HudWordsReader, PlacedNode, Rect } from '@rotp/hud';
 
 interface HudNoticeProps {
   design: HudNotices;
@@ -8,6 +8,12 @@ interface HudNoticeProps {
   scale: number;
   spritesBase: string;
   streamer?: boolean;
+  words?: HudWordsReader;
+}
+
+interface NoticeSetting {
+  streamer: boolean;
+  words?: HudWordsReader;
 }
 
 interface PlacedNotice {
@@ -16,4 +22,4 @@ interface PlacedNotice {
   scope: Record<string, number>;
 }
 
-export type { HudNoticeProps, PlacedNotice };
+export type { HudNoticeProps, NoticeSetting, PlacedNotice };

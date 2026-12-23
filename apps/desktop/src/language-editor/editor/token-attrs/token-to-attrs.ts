@@ -9,7 +9,9 @@ const tokenToAttrs = (token: Token): DialogueTokenAttrs | null => {
   if (token.t === 'var') {
     return { ...BLANK_ATTRS, kind: 'var', name: token.name, slot: token.slot ?? null };
   }
-  if (token.t === 'ref') return { ...BLANK_ATTRS, kind: 'ref', key: token.key };
+  if (token.t === 'ref') {
+    return { ...BLANK_ATTRS, kind: 'ref', key: token.key, form: token.form ?? null, casing: token.casing ?? null };
+  }
   return { ...BLANK_ATTRS, kind: 'cmd', name: token.name, param: token.param ?? null };
 };
 

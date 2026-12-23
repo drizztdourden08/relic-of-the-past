@@ -1,0 +1,10 @@
+/* @layer renderer-components @kind style */
+.names-list {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.names-list__key,
+.names-list__was {
+  display: block;
+}

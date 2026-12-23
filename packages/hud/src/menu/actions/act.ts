@@ -39,7 +39,7 @@ const HANDLERS: Handlers = {
   'step-sort': ({ list }, { moment }) => stay(stepSort(moment, list)),
   save: plain,
   'save-quit': plain,
-  options: plain,
+  options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),
   close: (_action, { moment }) => leave(moment.state),
 };
 

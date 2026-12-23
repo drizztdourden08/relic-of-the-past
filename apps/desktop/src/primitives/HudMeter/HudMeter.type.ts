@@ -28,4 +28,13 @@ interface MeterSheenProps {
   sheenOpacity: number;
 }
 
-export type { HudMeterProps, MeterBand, MeterSheenProps };
+interface MeterTrackProps {
+  width: number;
+  height: number;
+  frame: number;
+  radius: number;
+  trackColor: string;
+  frameColor: string;
+}
+
+export type { HudMeterProps, MeterBand, MeterSheenProps, MeterTrackProps };

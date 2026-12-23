@@ -1,6 +1,9 @@
 /* @layer renderer-lib @kind logic */
-import { computeBitmask, buildInputSample, edgeBaseline, schemeRuntime, menuEdges, menuShadowedSlots, readFunctionMask, remapForScheme, KEEP_EQUIPPED_ITEM, NEUTRAL_MASK, NO_FUNCTIONS, NO_SHADOW, NO_SLOTS } from '@rotp/input-mapping';
+import { computeBitmask, buildInputSample, edgeBaseline, heldBackMask, heldBackPresses, schemeRuntime, menuEdges, menuShadowedSlots, readFunctionMask, remapForScheme, KEEP_EQUIPPED_ITEM, NEUTRAL_MASK, NO_FUNCTIONS, NO_SHADOW, NO_SLOTS } from '@rotp/input-mapping';
+import { functionBindings } from './function-bindings';
 import { ownsHudItem } from './item-ownership';
+import { itemPressMask } from './item-press';
+import { routeQuickMenu } from './quick-menu';
 import { setActiveItem } from '@rotp/game-core';
 import type { SchemeRuntime, InputSample, FunctionMask } from '@rotp/input-mapping';
 import type { ModernBindings } from '@rotp/game-data';
@@ -8,8 +11,6 @@ import type { InputManager } from '@app/input/input-manager/input-manager';
 
 const sampleOf = (m: InputManager): InputSample =>
   buildInputSample(m.allPressedKeys, m.hidStates, m.allowed);
-
-const pressedOf = (m: InputManager, lens: ModernBindings): FunctionMask => readFunctionMask(sampleOf(m), lens);
 
 const modernActive = (runtime: SchemeRuntime): boolean =>
   runtime.scheme === 'modern' && runtime.bindings !== null;
@@ -22,15 +23,28 @@ const readLens = (runtime: SchemeRuntime): ModernBindings | null => {
 
 const routeToMenu = (m: InputManager, runtime: SchemeRuntime): void => {
   const lens = readLens(runtime);
-  const pressed = lens ? pressedOf(m, lens) : NO_FUNCTIONS;
-  const shadowed = lens ? menuShadowedSlots(lens, runtime.menuSink.capturing) : NO_SHADOW;
-  runtime.menuSink.push(menuEdges(pressed, edgeBaseline(pressed), shadowed));
+  const sample = sampleOf(m);
+  const { reader, capturing, push } = runtime.menuSink;
+  const pressed = lens ? readFunctionMask(sample, lens) : NO_FUNCTIONS;
+  const fresh = runtime.reseedPrev;
+  const before = edgeBaseline(pressed);
+  if (reader) reader({ sample, lens, fresh, others: functionBindings(m.getFunctionMappings()) });
+  else push(menuEdges(pressed, before, lens ? menuShadowedSlots(lens, capturing) : NO_SHADOW));
   m.setInputFn?.(NEUTRAL_MASK);
   runtime.prev = pressed;
 };
 
-const routeModern = (m: InputManager, runtime: SchemeRuntime, bindings: NonNullable<SchemeRuntime['bindings']>): void => {
-  const pressed = pressedOf(m, bindings);
+const playPresses = (m: InputManager, bindings: ModernBindings): FunctionMask => {
+  const sample = sampleOf(m);
+  const pressed = heldBackPresses(readFunctionMask(sample, bindings));
+  const others = functionBindings(m.getFunctionMappings());
+  const play = routeQuickMenu({ sample, bindings, scheme: schemeRuntime.assignments, others });
+  if (play === 'free') return pressed;
+  return play === 'walk' ? { ...NO_FUNCTIONS, dpad: pressed.dpad } : NO_FUNCTIONS;
+};
+
+const routeModern = (m: InputManager, runtime: SchemeRuntime, bindings: ModernBindings): void => {
+  const pressed = playPresses(m, bindings);
   const { mask, activeItem } = remapForScheme({
     scheme: 'modern',
     classicMask: 0,
@@ -40,20 +54,20 @@ const routeModern = (m: InputManager, runtime: SchemeRuntime, bindings: NonNulla
     ownsItem: ownsHudItem,
   });
   if (activeItem !== KEEP_EQUIPPED_ITEM) setActiveItem(activeItem);
-  m.setInputFn?.(mask);
+  m.setInputFn?.(mask | itemPressMask());
   runtime.prev = pressed;
 };
 
 const routeClassic = (m: InputManager, runtime: SchemeRuntime): void => {
   const { mask } = remapForScheme({
     scheme: 'classic',
-    classicMask: computeBitmask(m),
+    classicMask: heldBackMask(computeBitmask(m)),
     pressed: NO_FUNCTIONS,
     assignments: runtime.assignments,
     mapOnSelect: runtime.mapOnSelect,
     ownsItem: ownsHudItem,
   });
-  m.setInputFn?.(mask);
+  m.setInputFn?.(mask | itemPressMask());
 };
 
 const routeInputFrame = (m: InputManager): void => {

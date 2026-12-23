@@ -1,5 +1,4 @@
 /* @layer renderer-hud @kind constants */
-import type { CSSProperties } from 'react';
 import type { HudTransitionProperty } from '@rotp/hud';
 
 const CSS_PROPERTIES: Record<HudTransitionProperty, readonly string[]> = {
@@ -11,9 +10,8 @@ const CSS_PROPERTIES: Record<HudTransitionProperty, readonly string[]> = {
   color: ['filter'],
 };
 
-const PRE_ENTER: CSSProperties = { opacity: 0, transform: 'scale(0.85)' };
-const POST_EXIT: CSSProperties = { opacity: 0, transform: 'scale(0.85)' };
+const HIDDEN_NODE_SCALE = 0.85;
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-export { CSS_PROPERTIES, POST_EXIT, PRE_ENTER, REDUCED_MOTION_QUERY };
+export { CSS_PROPERTIES, HIDDEN_NODE_SCALE, REDUCED_MOTION_QUERY };

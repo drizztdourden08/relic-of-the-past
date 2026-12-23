@@ -9,6 +9,7 @@ import { HudStyleControl } from '../HudStyleControl';
 import { stopSliderRow } from '../IndexSliderRow';
 import { HudLayoutRow } from './HudLayoutRow';
 import { HudRatioRow } from './HudRatioRow';
+import { StreamerModeRow } from './StreamerModeRow';
 import { TitleSwordRow } from './TitleSwordRow';
 import { colorRow } from './color-row';
 import { COLOR_KEYS, DIALOG_TEXTURE_SCALES } from './hud-controls.constants';
@@ -45,6 +46,7 @@ const renderHudControl = (key: string, ctx: ControlContext): ReactNode | null =>
     case 'hudStyle': return styleRow(ctx);
     case 'hudRatio': return createElement(HudRatioRow, ctx);
     case 'hudLayout': return createElement(HudLayoutRow, ctx);
+    case 'hudStreamerMode': return createElement(StreamerModeRow, ctx);
     case 'titleSword': return createElement(TitleSwordRow, ctx);
     default: return sliderRow(key, ctx);
   }

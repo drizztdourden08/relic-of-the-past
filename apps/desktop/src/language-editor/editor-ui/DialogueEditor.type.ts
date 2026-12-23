@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { GlossaryTerm, GlyphMetrics, GlyphSheet, SetStructure, Token, Variable } from '@rotp/languages';
+import type { GlossaryTerm, GlyphMetrics, GlyphSheet, SetStructure, Token, LegacyVariable as Variable } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 
 type DialogueEditorProps = {

@@ -9,7 +9,7 @@ const spanAt = (input: SpanInput): SpanTarget | null => {
   const cells = gridCellRects(host.node as HudGridContainer, host.rect, host.scale, ctx);
   const corner = { x: child.rect.x, y: child.rect.y };
   const place = child.node.place;
-  const from = cells.find((cell) => cell.column === place?.column && cell.row === place?.row)
+  const from = cells.find((cell) => cell.column === place?.column && cell.row === place.row)
     ?? cells.find((cell) => rectHolds(cell.rect, corner));
   const to = cells.find((cell) => rectHolds(cell.rect, point));
   if (!from || !to) return null;

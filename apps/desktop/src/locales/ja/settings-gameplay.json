@@ -93,5 +93,7 @@
   "vanilla-safe.label": "オリジナルセーフ",
   "vanilla-safe.description": "すべての機能、快適さのフラグ、バグ修正、チート、アイテムの上書き、カスタムプレイヤースプライト、ステータス表示の上書きを強制的にオフにし、ゲームを元のカートリッジとまったく同じにします。害のない低リスクの違いも含まれ、例外はありません。",
   "dialog-speed.instant": "即時",
-  "dialog-speed.original": "オリジナル"
+  "dialog-speed.original": "オリジナル",
+  "names-in-trackers.label": "トラッカーに名前パックを使う",
+  "names-in-trackers.description": "アプリの言語に名前がある場合、トラッカー、通知、ポーズメニューにこのプロフィールの名前パックの名前を表示します。オフでは通常の名前を表示します。"
 }

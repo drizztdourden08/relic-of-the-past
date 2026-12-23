@@ -7,6 +7,8 @@ interface HudVariableDef {
   note: Message;
 }
 
+interface HudMenuNames { extraNames: readonly string[]; texts: readonly string[] }
+
 type HudScopeExtra = (typeof HUD_SCOPE_EXTRAS)[number];
 
 interface HudVitalsSource {
@@ -40,4 +42,6 @@ interface HudOwnedSource {
   crystals: number;
 }
 
-export type { HudCountdownSource, HudOwnedSource, HudScopeExtra, HudVariableDef, HudVitalsSource };
+export type {
+  HudCountdownSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudVariableDef, HudVitalsSource,
+};

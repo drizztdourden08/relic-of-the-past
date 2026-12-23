@@ -36,5 +36,6 @@
   "kind.language": "言語",
   "account.lookupFailed": "Sanctuary アカウントを確認できませんでした。",
   "screen.group.catalogue": "カタログ",
-  "screen.group.mine": "このコンピューター"
+  "screen.group.mine": "このコンピューター",
+  "kind.names": "名前パック"
 }

@@ -4,7 +4,7 @@ import { recompileAllAssets } from '../../../assets/compile-rom-assets';
 import { logToRenderer } from '../../../lib/renderer-log';
 
 const packUninstalled = async (record: InstalledRecord): Promise<void> => {
-  if (record.kind === 'language') await recompileAllAssets();
+  if (record.kind === 'language' || record.kind === 'names') await recompileAllAssets();
   logToRenderer('app', 'info', `[Hookshop] Uninstalled ${record.itemId}`);
 };
 

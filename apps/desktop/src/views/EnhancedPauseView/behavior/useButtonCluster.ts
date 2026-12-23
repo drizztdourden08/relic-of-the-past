@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
-import { hudDataScope } from '@rotp/hud';
+import { hudDataScope, withPalette } from '@rotp/hud';
 import type { Size } from '@rotp/hud';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
@@ -10,7 +10,7 @@ import { useVitalsContent } from '../../HudLayoutView/behavior/useVitalsContent'
 import type { ButtonCluster } from '../EnhancedPauseView.type';
 
 const useButtonCluster = (scale: number, view: Size): ButtonCluster => {
-  const layout = useHudLayoutStore((s) => s.layout);
+  const layout = withPalette(useHudLayoutStore((s) => s.layout));
   const packId = layout.glyphPack ?? AUTO_PACK_ID;
   const slots = useSlotContent(packId);
   const { vitals: nodeVitals, hearts, spritesBase: hudSprites } = useVitalsContent(scale);
