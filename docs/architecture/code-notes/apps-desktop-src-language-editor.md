@@ -3,14 +3,6 @@
 
 Facts about `apps/desktop/src/language-editor/` that the code cannot say on its own. Each heading names a file or folder by its path from the repository root.
 
-## apps/desktop/src/language-editor/behavior/apply-hardcoded.ts
-
-Turns accepted hardcoded name occurrences into new token streams: each accepted run of literal text is replaced by a reference. Only exact matches are applied; a case insensitive near miss would silently recase a line. Cuts inside one token go left to right with a cursor, so an overlapping pair is dropped instead of producing a half eaten phrase. Entries the occurrences do not change are absent from the result.
-
-## apps/desktop/src/language-editor/behavior/hardcoded-report/
-
-The hardcoded name scan grouped per variable, not per occurrence: a proper noun appears dozens of times, and the decision is whether every mention becomes a reference. Near misses (case insensitive matches) are counted but never applied, since applying one would recase a deliberate line. Groups are sorted most found first, and a variable with only near misses still appears, so the reader sees why. `label` is the variable's own label or the phrase itself; `exists` is false when the catalog proposed a variable the set does not carry yet; `entryCount` counts distinct entries the exact occurrences sit in.
-
 ## apps/desktop/src/language-editor/behavior/language-set-edits/
 
 Pure immutable transforms on a loaded language set. Every transform shares everything it did not touch: only the edited entry gets a fresh `tokens` array, which lets the validation layer skip the others by array identity. `mapEntry` shares the array when the id matches nothing. `withManyEntryTokens` builds one new set, so the debounced write never sees a half applied snapshot. An emptied note drops back to undefined so it stays out of the written JSON. A set stores only what a translator changed, so clearing a text field drops the key (`withTextValue`); an empty string would read as a translation. `withGlossaryTerm` replaces an existing term with the same key in place.
@@ -56,14 +48,6 @@ Debounced whole set persistence. A write is expensive (it recompiles every cache
 ## apps/desktop/src/language-editor/behavior/useTextGroups.ts
 
 The text groups the studio shows, and which one is open. The catalog decides which slots exist; storage only holds what a translator wrote. The record dataset is handed to the builder, not imported by it, because the builder is exported again from the language barrel the storage layer uses. The menu and credits text is read from the player's own file, only when a set is open; a set whose ROM is not stored has nothing to show for those two groups. When the stored file is another region's, the slots and sizes are right but the words are not this set's originals, and each row says so. A missing key in `values` means the slot is untranslated.
-
-## apps/desktop/src/language-editor/behavior/useVariablesTab.ts
-
-The state of the variables tab: filtering, usage counts and the hardcoded name scan. The scan runs only when the dialog opens, because `findHardcoded` walks every text run against every candidate phrase. Applying a report is one edit, so the debounced save sees a single new set.
-
-## apps/desktop/src/language-editor/behavior/variable-edits/
-
-One variable's value written back into the pair the set stores (glossary and name table). The key shapes mirror `packages/languages/src/messages/variables/name-tables-from-variables.ts` exactly (`bottle-<content>`, `label-<section>`, anything else is an item), so a round trip is byte identical. An engine variable has no stored value and is refused (`isEditable`).
 
 ## apps/desktop/src/language-editor/editor-ui/behavior/useDialogueEditor.ts
 
@@ -408,9 +392,9 @@ How an atom leaves the editor: as HTML (copy and paste inside the editor) it is 
 
 ## apps/desktop/src/language-editor/language-editor.type.ts
 
-The state types of the editor's data layer: what the editor hook hands the UI (the loaded set, save and dirty flags, per entry validation) and what an edit to the name table looks like. `EntryIssueMap` is keyed by the entry's own game index. `NameEdit` is discriminated on the group so every group keeps its own key type: an item record id, a bottle slot number, one of the fixed pause menu label keys.
+The state types of the editor's data layer: what the editor hook hands the UI (the loaded set, save and dirty flags, per entry validation). `EntryIssueMap` is keyed by the entry's own game index.
 
-Every mutation is immutable and marks the set dirty. The structure mode is part of the set, so changing it is an edit like any other. An emptied text value drops the override. `setVariableValue` routes to whichever table the variable is projected from; an engine owned variable has no stored value, so a write to one is ignored instead of landing where nothing reads it. `setManyEntryTokens` replaces several entries in one pass (the hardcoded name apply). `saveNow` flushes a pending debounced write (a Save button, a tab change).
+Every mutation is immutable and marks the set dirty. The structure mode is part of the set, so changing it is an edit like any other. An emptied text value drops the override. `apply` takes a whole set edit in one step; the Names tab uses it for a rename, a conversion and its undo, so the debounced save sees a single new set. `saveNow` flushes a pending debounced write (a Save button, a tab change).
 
 `dirty` means edits exist that the debounced write has not persisted. `saving` means a write is in flight, which also recompiles the asset blobs. `variables` is the set's one substitution list, projected live from the pair it is stored as, so an edit to a term or a menu name shows without a save first. `terms` is every variable that carries text of its own, in the shape the measurement and validation walks take; it is wider than `set.glossary`, because a menu name may be referenced from a line and a walk given only the glossary would fail on it.
 
@@ -420,8 +404,7 @@ The editor's body is the one scroll, so the action row, the toolbar and the prop
 
 ## apps/desktop/src/language-editor/LanguageEditor.tsx
 
-The translation editor: one language set, edited a line at a time. The glossary and the menu name table are one Variables tab on purpose: as two lists a translator had to work out which one a piece of text lived in. It is the detail of the set list, built from the shared studio parts: one action row (Save, Export) with the save state at its end, the editor with its section toolbar (the tabs, and on Dialogue the search and the filter), and the properties panel, kept under `language-studio.properties`. `readOnly` marks an installed set, which opens and previews and changes nothing; `origin` is the origin bar of an installed set, shown above the action row. A spinner shows while the set loads and an empty state only when the read failed. The properties panel shows the selected line on Dialogue (its facts and its translator note) above the set's own facts; the facts are not repeated inside the open line, so an open line costs only its text. `LOCKED` marks the two tabs whose surfaces are built but not yet connected to the game.
-
+The translation editor: one language set, edited a line at a time. The glossary and the menu name table are one Names tab on purpose: as two lists a translator had to work out which one a piece of text lived in. A name is written once there and every line and pause menu screen that refers to it follows. It is the detail of the set list, built from the shared studio parts: one action row (Save, Export) with the save state at its end, the editor with its section toolbar (the tabs, and on Dialogue the search and the filter), and the properties panel, kept under `language-studio.properties`. `readOnly` marks an installed set, which opens and previews and changes nothing; `origin` is the origin bar of an installed set, shown above the action row. A spinner shows while the set loads and an empty state only when the read failed. The properties panel shows the selected line on Dialogue (its facts and its translator note) above the set's own facts; the facts are not repeated inside the open line, so an open line costs only its text.
 ## apps/desktop/src/language-editor/sub-components/code-params.ts
 
 The values a picker may offer for one control code.
@@ -432,10 +415,6 @@ The catalog's documented range narrows it, since the raw encoder accepts all 256
 ## apps/desktop/src/language-editor/behavior/studio-frame/useStudioActions.ts
 
 Save and Export are separate groups because they end in different places: Save keeps the set in this app, Export makes a file. Save is off for an installed set, which is never written, and while nothing changed. Export saves first (`useSetExport`), so it is off only while a save or an export runs.
-
-## apps/desktop/src/language-editor/sub-components/studio-frame/section-tool-groups.tsx
-
-The search and the filter exist only on the Dialogue section, because the other sections have no list to search or filter.
 
 ## apps/desktop/src/language-editor/sub-components/DialogueTab.css
 
@@ -564,40 +543,3 @@ The note is italic, so it reads as a standing fact about the slot.
 The original is the field's placeholder and the reference beside it, so an untranslated row shows the words the surface will draw.
 Once words are typed, the original moves below the field.
 The caution states what the surface can draw, not what the translator did wrong.
-
-## apps/desktop/src/language-editor/sub-components/UnbuiltPane.css
-
-The notice sits outside the covered region, because the scrim blurs what it covers.
-The scrim takes the warning tone, because this lock is unfinished work, not a choice the owner made.
-The scrim message is held at the top and stays sticky, because the covered list can run to a thousand rows.
-
-## apps/desktop/src/language-editor/sub-components/UnbuiltPane.tsx
-
-A pane whose editing surface exists but does not reach the game yet.
-These tabs read the shipped text, measure it and keep what is typed, but nothing is baked into the assets.
-The pane says so twice: in a notice that stays readable, and in a scrim that also takes the surface out of the tab order.
-The surface stays visible so the shape of the work can be seen while it is decided.
-
-## apps/desktop/src/language-editor/sub-components/variables/FindHardcodedDialog.css
-
-The tick and the name lead, then the phrase, the counts and the near miss note, in a fixed order.
-The note comes last because it does not change what applying does.
-
-## apps/desktop/src/language-editor/sub-components/variables/FindHardcodedDialog.tsx
-
-Lists every place the set spells a name out where it could reference the variable.
-A reference follows a later rename, literal text does not.
-The scan changes nothing; the dialog opens with every row unticked and states its totals before applying.
-Near misses matched only with case ignored, so they are reported and never applied.
-The ticked rows are the only state here, and they are dropped when the dialog closes.
-
-## apps/desktop/src/language-editor/sub-components/variables/HardcodedGroupRow.tsx
-
-The near miss count sits on its own row, because it belongs to that phrase.
-A row with nothing to apply still appears, with its tick disabled.
-
-## apps/desktop/src/language-editor/sub-components/variables/variable-token.ts
-
-A variable the engine owns stays a control code, because the game substitutes it at draw time.
-Every other variable is inserted as a reference, which survives a rename and becomes literal text only at bake time.
-It returns null when an engine key is unknown.

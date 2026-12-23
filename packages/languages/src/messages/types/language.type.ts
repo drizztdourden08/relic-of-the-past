@@ -2,14 +2,16 @@
 import type { ScreenPayload } from '@rotp/asset-extraction';
 import type { BasedOn } from '@rotp/game-data';
 import type { TextOverrides } from '../text/types';
-import type { Variable } from '../variables/types';
+import type { LegacyVariable, SetNameVariable } from '../variables/types';
+
+type RefCasing = 'upper' | 'title';
 
 type Token =
   | { t: 'text'; v: string }
   | { t: 'cmd'; name: string; param?: number }
   | { t: 'break'; row: 1 | 2 | 3 }
   | { t: 'var'; name: 'player-name' | 'number'; slot?: number }
-  | { t: 'ref'; key: string };
+  | { t: 'ref'; key: string; form?: string; casing?: RefCasing };
 
 type DialogueEntry = {
   id: number;
@@ -51,13 +53,14 @@ type LanguageSet = LanguageSetMeta & {
   dialogue: DialogueEntry[];
   glossary: GlossaryTerm[];
   names: NameTable;
-  variables?: Variable[];
+  variables?: LegacyVariable[];
+  nameVariables?: SetNameVariable[];
   structure?: SetStructure;
   text?: TextOverrides;
   screens?: ScreenPayload;
 };
 
 export type {
-  DialogueEntry, GlossaryTerm, LanguageScript, LanguageSet, LanguageSetMeta, NameTable, PauseLabelKey,
+  DialogueEntry, GlossaryTerm, LanguageScript, LanguageSet, LanguageSetMeta, NameTable, PauseLabelKey, RefCasing,
   SetStructure, Token,
 };

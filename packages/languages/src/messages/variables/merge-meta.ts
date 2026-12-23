@@ -1,13 +1,13 @@
 /* @layer shared-game @kind logic */
-import type { Variable } from './types';
+import type { LegacyVariable } from './types';
 
-const kept = (next: Variable, previous: Variable): Variable => ({
+const kept = (next: LegacyVariable, previous: LegacyVariable): LegacyVariable => ({
   ...next,
   label: previous.label,
   ...(next.note === undefined && previous.note !== undefined ? { note: previous.note } : {}),
 });
 
-const mergeVariableMeta = (next: Variable[], previous: Variable[] | undefined): Variable[] => {
+const mergeVariableMeta = (next: LegacyVariable[], previous: LegacyVariable[] | undefined): LegacyVariable[] => {
   if (!previous || previous.length === 0) return next;
   const before = new Map(previous.map((variable) => [variable.key, variable]));
 

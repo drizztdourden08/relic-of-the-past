@@ -1,12 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
-import type { GlossaryTerm, SetStructure, TextGroupId, Token } from '@rotp/languages';
-import type { NameEdit } from '../language-editor.type';
-import {
-  withEntryNote, withEntryTokens, withGlossaryTerm, withManyEntryTokens, withNameValue,
-  withStructure, withTextValue,
-  withoutGlossaryTerm,
-} from './language-set-edits';
+import type { SetStructure, TextGroupId, Token } from '@rotp/languages';
+import { withEntryNote, withEntryTokens, withStructure, withTextValue } from './language-set-edits';
 import type { SetApply, SetEditsParams } from './set-edits.type';
 
 const useSetEdits = (params: SetEditsParams) => {
@@ -30,22 +25,6 @@ const useSetEdits = (params: SetEditsParams) => {
     apply((from) => withEntryNote(from, entryId, note));
   }, [apply]);
 
-  const setNameValue = useCallback((edit: NameEdit) => {
-    apply((from) => withNameValue(from, edit));
-  }, [apply]);
-
-  const upsertGlossaryTerm = useCallback((term: GlossaryTerm) => {
-    apply((from) => withGlossaryTerm(from, term));
-  }, [apply]);
-
-  const removeGlossaryTerm = useCallback((key: string) => {
-    apply((from) => withoutGlossaryTerm(from, key));
-  }, [apply]);
-
-  const setManyEntryTokens = useCallback((edits: { entryId: number; tokens: Token[] }[]) => {
-    apply((from) => withManyEntryTokens(from, edits));
-  }, [apply]);
-
   const setStructureMode = useCallback((mode: SetStructure) => {
     apply((from) => withStructure(from, mode));
   }, [apply]);
@@ -54,10 +33,7 @@ const useSetEdits = (params: SetEditsParams) => {
     apply((from) => withTextValue(from, group, key, value));
   }, [apply]);
 
-  return {
-    apply, setEntryTokens, setEntryNote, setNameValue, upsertGlossaryTerm, removeGlossaryTerm,
-    setManyEntryTokens, setStructureMode, setTextValue,
-  };
+  return { apply, setEntryTokens, setEntryNote, setStructureMode, setTextValue };
 };
 
 export { useSetEdits };
