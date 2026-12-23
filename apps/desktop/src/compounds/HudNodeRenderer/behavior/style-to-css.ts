@@ -31,9 +31,9 @@ const backgroundCss = (paint: Paint | undefined, scope: StyleScope): CSSProperti
   return { background: css };
 };
 
-const borderCss = (border: HudBorder | undefined, scope: StyleScope): CSSProperties => {
+const borderCss = (border: HudBorder | undefined, scope: StyleScope, unit: number): CSSProperties => {
   if (border === undefined) return {};
-  const width = num(border.width, scope);
+  const width = num(border.width, scope) * unit;
   const color = paintToCss(border.color, scope) ?? 'transparent';
   const style = border.style ?? 'solid';
   const css: CSSProperties = {};
@@ -47,35 +47,35 @@ const borderCss = (border: HudBorder | undefined, scope: StyleScope): CSSPropert
   return css;
 };
 
-const radiusCss = (radius: HudRadius | undefined, scope: StyleScope): CSSProperties => {
+const radiusCss = (radius: HudRadius | undefined, scope: StyleScope, unit: number): CSSProperties => {
   if (radius === undefined) return {};
   if (Array.isArray(radius)) {
-    const [tl, tr, br, bl] = radius.map((corner) => num(corner, scope));
+    const [tl, tr, br, bl] = radius.map((corner) => num(corner, scope) * unit);
     return { borderRadius: `${tl}px ${tr}px ${br}px ${bl}px` };
   }
-  return { borderRadius: `${num(radius, scope)}px` };
+  return { borderRadius: `${num(radius, scope) * unit}px` };
 };
 
-const shadowCss = (shadow: readonly HudShadow[] | undefined, scope: StyleScope): CSSProperties => {
+const shadowCss = (shadow: readonly HudShadow[] | undefined, scope: StyleScope, unit: number): CSSProperties => {
   if (!shadow?.length) return {};
   const boxShadow = shadow.map((layer) => {
-    const x = num(layer.x, scope);
-    const y = num(layer.y, scope);
-    const blur = num(layer.blur, scope);
-    const spread = layer.spread !== undefined ? num(layer.spread, scope) : 0;
+    const x = num(layer.x, scope) * unit;
+    const y = num(layer.y, scope) * unit;
+    const blur = num(layer.blur, scope) * unit;
+    const spread = layer.spread !== undefined ? num(layer.spread, scope) * unit : 0;
     const color = paintToCss(layer.color, scope) ?? 'transparent';
     return `${layer.inset ? 'inset ' : ''}${x}px ${y}px ${blur}px ${spread}px ${color}`;
   }).join(', ');
   return { boxShadow };
 };
 
-const styleToCss = (style: HudBoxStyle | undefined, scope: StyleScope): CSSProperties => {
+const styleToCss = (style: HudBoxStyle | undefined, scope: StyleScope, unit = 1): CSSProperties => {
   if (style === undefined) return {};
   return {
     ...backgroundCss(style.background, scope),
-    ...borderCss(style.border, scope),
-    ...radiusCss(style.radius, scope),
-    ...shadowCss(style.shadow, scope),
+    ...borderCss(style.border, scope, unit),
+    ...radiusCss(style.radius, scope, unit),
+    ...shadowCss(style.shadow, scope, unit),
     ...(style.clip ? { overflow: 'hidden' } : {}),
   };
 };

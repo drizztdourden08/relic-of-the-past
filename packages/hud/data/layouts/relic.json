@@ -1,0 +1,2422 @@
+{
+  "id": "relic",
+  "name": "Relic",
+  "builtIn": true,
+  "$comment": "Dark round buttons with a thin gold rim top right; hearts, magic and the counts bottom left, with no box around them.",
+  "screen": {
+    "id": "screen",
+    "kind": "container",
+    "layout": "grid",
+    "columns": [
+      "auto",
+      "fill",
+      "auto"
+    ],
+    "rows": [
+      "auto",
+      "fill",
+      "auto"
+    ],
+    "justifyItems": "start",
+    "alignItems": "start",
+    "children": [
+      {
+        "kind": "container",
+        "id": "vitals",
+        "direction": "column",
+        "gap": {
+          "x": 2,
+          "y": 2
+        },
+        "margin": {
+          "left": 8,
+          "bottom": 6
+        },
+        "place": {
+          "column": 1,
+          "row": 3
+        },
+        "alignSelf": "end",
+        "justifySelf": "start",
+        "children": [
+          {
+            "kind": "container",
+            "id": "hearts",
+            "direction": "row",
+            "wrap": true,
+            "gap": {
+              "x": 1,
+              "y": 1
+            },
+            "size": {
+              "w": {
+                "px": 70
+              }
+            },
+            "children": [
+              {
+                "kind": "element",
+                "id": "heart",
+                "element": {
+                  "type": "repeat",
+                  "count": {
+                    "from": "data",
+                    "expr": "ceil(life_max / 8)"
+                  },
+                  "item": "min(max(life_current - index * 8, 0), 8) / 8",
+                  "child": {
+                    "kind": "element",
+                    "id": "heart-shape",
+                    "element": {
+                      "type": "shape",
+                      "shape": "heart",
+                      "look": "flat",
+                      "fill": {
+                        "from": "data",
+                        "expr": "item"
+                      },
+                      "armorPercent": {
+                        "from": "data",
+                        "expr": "armor_percent"
+                      }
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "element",
+            "id": "magic-bar",
+            "element": {
+              "type": "shape",
+              "shape": "magic-bar",
+              "look": "flat",
+              "fill": {
+                "from": "data",
+                "expr": "magic_current / magic_max"
+              }
+            },
+            "size": {
+              "w": {
+                "px": 69
+              }
+            }
+          },
+          {
+            "kind": "container",
+            "id": "counts",
+            "direction": "row",
+            "gap": {
+              "x": 5,
+              "y": 5
+            },
+            "align": "center",
+            "scale": 0.8,
+            "children": [
+              {
+                "kind": "container",
+                "id": "wallet",
+                "direction": "row",
+                "align": "center",
+                "size": {
+                  "w": {
+                    "px": 48
+                  },
+                  "h": {
+                    "px": 16
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "wallet-icon",
+                    "element": {
+                      "type": "sprite",
+                      "file": "hud-wallet"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "wallet-count",
+                    "element": {
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "rupee_max > 999",
+                          "node": {
+                            "kind": "element",
+                            "id": "wallet-count-4",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "from": "data",
+                                "expr": "rupee_current"
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "sans",
+                                "size": 8,
+                                "weight": 700
+                              },
+                              "color": "#ffffff",
+                              "stroke": {
+                                "width": 0.75,
+                                "color": "#000000"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "wallet-count-3",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "from": "data",
+                            "expr": "rupee_current"
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "sans",
+                            "size": 8,
+                            "weight": 700
+                          },
+                          "color": "#ffffff",
+                          "stroke": {
+                            "width": 0.75,
+                            "color": "#000000"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "bomb-indicator",
+                "direction": "row",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "container",
+                    "id": "bomb-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "bomb-icon",
+                        "margin": {
+                          "left": 1
+                        },
+                        "element": {
+                          "type": "sprite",
+                          "file": "hud-bomb-icon",
+                          "box": {
+                            "w": 16,
+                            "h": 8
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "element",
+                    "id": "bomb-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "bomb-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "bomb_current"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 8,
+                        "weight": 700
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 0.75,
+                        "color": "#000000"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "arrow-indicator",
+                "direction": "row",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "container",
+                    "id": "arrow-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "arrow-icon",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {
+                              "when": "silver_arrows",
+                              "node": {
+                                "kind": "element",
+                                "id": "arrow-icon-silver",
+                                "margin": {
+                                  "left": -2
+                                },
+                                "element": {
+                                  "type": "sprite",
+                                  "file": "hud-silver-arrow-icon",
+                                  "box": {
+                                    "w": 16,
+                                    "h": 8
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "kind": "element",
+                            "id": "arrow-icon-normal",
+                            "margin": {
+                              "left": -2
+                            },
+                            "element": {
+                              "type": "sprite",
+                              "file": "hud-arrow-icon",
+                              "box": {
+                                "w": 16,
+                                "h": 8
+                              }
+                            }
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "element",
+                    "id": "arrow-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "arrow-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "arrow_current"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 8,
+                        "weight": 700
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 0.75,
+                        "color": "#000000"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "key-row",
+                "direction": "row",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "container",
+                    "id": "key-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "key-icon",
+                        "margin": {
+                          "left": 5
+                        },
+                        "element": {
+                          "type": "sprite",
+                          "file": "hud-key-icon",
+                          "box": {
+                            "w": 8,
+                            "h": 8
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "element",
+                    "id": "key-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "key-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "key_current"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 8,
+                        "weight": 700
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 0.75,
+                        "color": "#000000"
+                      }
+                    }
+                  }
+                ],
+                "visible": {
+                  "from": "data",
+                  "expr": "key_current != 255"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "container",
+        "id": "buttons",
+        "direction": "column",
+        "align": "end",
+        "gap": {
+          "x": 1,
+          "y": 1
+        },
+        "margin": {
+          "top": 6,
+          "right": 6
+        },
+        "place": {
+          "column": 3,
+          "row": 1
+        },
+        "justifySelf": "end",
+        "children": [
+          {
+            "kind": "container",
+            "id": "shoulder-group",
+            "direction": "row",
+            "gap": {
+              "x": 1,
+              "y": 1
+            },
+            "children": [
+              {
+                "kind": "container",
+                "id": "slot-5",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 5"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-5-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-5-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 5
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      5
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-5-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 5
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      5
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-6",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 6"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-6-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-6-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 6
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      6
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-6-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 6
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      6
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-7",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 7"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-7-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-7-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 7
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      7
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-7-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 7
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      7
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-8",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 8"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-8-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-8-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 8
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      8
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-8-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 8
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      8
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "face-group",
+            "layout": "grid",
+            "columns": [
+              {
+                "px": 10
+              },
+              {
+                "px": 10
+              },
+              {
+                "px": 13
+              }
+            ],
+            "rows": [
+              {
+                "px": 10
+              },
+              {
+                "px": 10
+              },
+              {
+                "px": 13
+              }
+            ],
+            "justifyItems": "start",
+            "alignItems": "start",
+            "size": {
+              "w": {
+                "px": 33
+              },
+              "h": {
+                "px": 33
+              }
+            },
+            "children": [
+              {
+                "kind": "container",
+                "id": "slot-1",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 1"
+                },
+                "place": {
+                  "column": 2,
+                  "row": 1
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-1-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-1-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 1
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      1
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-1-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 1
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      1
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-2",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 2"
+                },
+                "place": {
+                  "column": 1,
+                  "row": 2
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-2-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-2-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 2
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      2
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-2-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 2
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      2
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-3",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 3"
+                },
+                "place": {
+                  "column": 3,
+                  "row": 2
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-3-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-3-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 3
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      3
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-3-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 3
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      3
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-4",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 4"
+                },
+                "place": {
+                  "column": 2,
+                  "row": 3
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-4-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-4-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 4
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      4
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-4-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 4
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      4
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "more-slots",
+            "direction": "row",
+            "gap": {
+              "x": 1,
+              "y": 1
+            },
+            "wrap": true,
+            "justify": "end",
+            "size": {
+              "w": {
+                "px": 55
+              }
+            },
+            "visible": {
+              "from": "data",
+              "expr": "slot_count >= 9"
+            },
+            "children": [
+              {
+                "kind": "container",
+                "id": "slot-9",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 9"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-9-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-9-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 9
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      9
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-9-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 9
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      9
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-10",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 10"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-10-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-10-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 10
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      10
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-10-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 10
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      10
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-11",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 11"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-11-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-11-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 11
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      11
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-11-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 11
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      11
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-12",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 12"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-12-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-12-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 12
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      12
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-12-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 12
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      12
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-13",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 13"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-13-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-13-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 13
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      13
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-13-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 13
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      13
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-14",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 14"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-14-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-14-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 14
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      14
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-14-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 14
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      14
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-15",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 15"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-15-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-15-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 15
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      15
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-15-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 15
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      15
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "slot-16",
+                "layout": "grid",
+                "columns": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "rows": [
+                  {
+                    "px": 13
+                  }
+                ],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {
+                  "w": {
+                    "px": 13
+                  },
+                  "h": {
+                    "px": 13
+                  }
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_count >= 16"
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "slot-16-plate",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {
+                      "w": {
+                        "px": 11
+                      },
+                      "h": {
+                        "px": 11
+                      }
+                    },
+                    "margin": {
+                      "left": 2,
+                      "top": 2
+                    },
+                    "style": {
+                      "background": "rgba(14, 11, 8, 0.42)",
+                      "border": {
+                        "width": 0.5,
+                        "color": "rgba(232, 163, 61, 0.9)"
+                      },
+                      "radius": 999
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-16-item",
+                    "element": {
+                      "type": "slot",
+                      "index": 16
+                    },
+                    "size": {
+                      "w": {
+                        "px": 8
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "margin": {
+                      "left": 3.5,
+                      "top": 3.5
+                    },
+                    "dimWhenEmpty": [
+                      16
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-16-cap",
+                    "element": {
+                      "type": "glyph",
+                      "slot": 16
+                    },
+                    "size": {
+                      "w": {
+                        "px": 6
+                      },
+                      "h": {
+                        "px": 6
+                      }
+                    },
+                    "dimWhenEmpty": [
+                      16
+                    ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "element",
+        "id": "countdown",
+        "element": {
+          "type": "countdown"
+        },
+        "place": {
+          "column": 1,
+          "row": 1,
+          "colSpan": 3,
+          "rowSpan": 3
+        },
+        "alignSelf": "end",
+        "justifySelf": "center",
+        "margin": {
+          "bottom": 12
+        }
+      }
+    ]
+  }
+}

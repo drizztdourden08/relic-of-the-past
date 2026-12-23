@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../primitives/HudBox';
 import { drawOrigin } from './behavior/draw-origin';
+import { plateBox } from './behavior/plate-box';
 import { HudNodeArt } from './sub-components/HudNodeArt';
 import { useHudNodeMotion } from './behavior/useHudNodeMotion';
 import { resolveNodeStyle } from './behavior/resolve-node-style';
@@ -30,6 +31,7 @@ const HudNodeRenderer = (props: HudNodeRendererProps) => {
         const slot = slotOf(placed.node);
         const press = slot !== null && onSlotPress ? () => onSlotPress(slot) : undefined;
         const at = drawOrigin(placed);
+        const plate = plateBox(placed, scale);
 
         return (
           <HudBox
@@ -40,7 +42,8 @@ const HudNodeRenderer = (props: HudNodeRendererProps) => {
               left: (at.x - origin.x) * scale,
               top: (at.y - origin.y) * scale,
               opacity: motion.opacityFor(placed),
-              ...resolveNodeStyle(placed.node.style, dataScope),
+              ...plate.css,
+              ...resolveNodeStyle(placed.node.style, dataScope, plate.unit),
               ...motion.styleFor(placed),
               ...(press ? { pointerEvents: 'auto' as const, cursor: 'pointer' } : {}),
             }}

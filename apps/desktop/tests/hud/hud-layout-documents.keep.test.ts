@@ -41,9 +41,9 @@ const errorsOf = (value: unknown): string[] => {
 };
 
 describe('one reader for built-in and custom alike', { tags: ['critical'] }, () => {
-  it('every shipped document loads, and the three are the three', () => {
+  it('every shipped document loads, and the five are the five', () => {
     expect(BUILT_IN_LAYOUTS.map((doc) => doc.id))
-      .toEqual(['default', 'compact', 'bottom-right']);
+      .toEqual(['default', 'relic', 'modern', 'compact', 'bottom-right']);
     BUILT_IN_LAYOUTS.forEach((doc) => {
       expect(doc.screen.children.length, `${doc.id} has bands`).toBeGreaterThan(0);
       expect(doc.builtIn).toBe(true);
