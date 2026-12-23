@@ -5,7 +5,6 @@ import { useLayoutInUseChoice } from './useLayoutInUseChoice';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { DEFAULT_LAYOUT, validateLayout } from '@rotp/hud';
 import { useHudWords } from '@app/hooks/useHudWords';
-import { usePlacedLayout } from '@app/views/HudLayoutView';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useGlyphPacks } from './useGlyphPacks';
 import { useEditorKeys } from './useEditorKeys';
@@ -17,13 +16,14 @@ import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
 import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
-import { ownNodesOf } from './node-marks';
-import { slotLookup } from './flex-slots';
-import { solveLookup } from './grid-solve-lookup';
+import { useStagePlacing } from './useStagePlacing';
 import { EDITOR_GROUNDS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
+import type { ModernSlot } from '@rotp/game-data';
 import type { HudLayout } from '@rotp/hud';
 import type { HudLayoutEditorProps } from '@app/views/HudLayoutEditor/HudLayoutEditor.type';
+
+const NO_SLOTS: readonly ModernSlot[] = [];
 
 const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const { layoutId, onCommitted } = props;
@@ -52,18 +52,13 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const [ground, setGround] = useState(EDITOR_GROUNDS[0]?.file ?? '');
 
   const packId = layout.glyphPack ?? AUTO_PACK_ID;
-  const slots = schemes.selected?.slots ?? [];
+  const { slots = NO_SLOTS, core = null } = schemes.selected ?? {};
+  const { packs } = glyphs;
 
-  const sample = useSampleState({ packId, packs: glyphs.packs, slots, preview });
+  const base = useSampleState({ packId, packs, slots, preview });
   const words = useHudWords();
-  const ctx = useMemo(
-    () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope, words }),
-    [sample.dataScope, sample.filledSlots, sample.hearts, words],
-  );
-  const placed = usePlacedLayout(root.doc, sample.view, ctx);
-  const own = useMemo(() => ownNodesOf(root.doc, placed.all), [placed.all, root.doc]);
-  const gridSolve = useMemo(() => solveLookup(placed.all, ctx), [ctx, placed.all]);
-  const flexSlots = useMemo(() => slotLookup(placed.all), [placed.all]);
+  const stage = useStagePlacing({ layout, root, sample: base, words, preview, glyphs: { core, packId, packs } });
+  const { sample } = stage;
 
   const positions = useMemo(
     () => sample.slots
@@ -81,7 +76,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   return {
     glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
-    sample, words, placed, own, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
+    ...stage, words, positions, createPack, deletePack, target, selected, validation,
   };
 };
 

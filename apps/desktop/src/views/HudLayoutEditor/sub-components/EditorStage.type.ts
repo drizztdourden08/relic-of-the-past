@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind types */
+import type { HudMenuDrawing } from '@app/compounds/HudNodeRenderer';
 import type { EditorSampleState } from '@app/hud-layout-editing/sample-state.type';
 import type { NodeEdits } from '@app/hud-layout-editing/node-edits.type';
 import type { StageFrame } from '@app/hud-layout-editing/stage-view';
@@ -9,6 +10,7 @@ interface EditorStageProps {
   drawn: readonly PlacedNode[];
   sample: EditorSampleState;
   words: HudWordsReader;
+  menu: HudMenuDrawing | undefined;
   ground: string;
   doc: HudLayout;
   edits: NodeEdits;
