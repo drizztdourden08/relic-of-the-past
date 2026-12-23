@@ -5,5 +5,6 @@ export { wasmHostMenuIsHolding } from './wasm-host-menu-is-holding';
 export { wasmHostMenuSave } from './wasm-host-menu-save';
 export { wasmHostMenuSaveAndQuit } from './wasm-host-menu-save-and-quit';
 export { wasmHostMenuSetTakeover } from './wasm-host-menu-set-takeover';
+export { wasmHostMenuShowPlayer } from './wasm-host-menu-show-player';
 export { wasmHostSetActiveItem } from './wasm-host-set-active-item';
 export { wasmHostSetGear } from './wasm-host-set-gear';

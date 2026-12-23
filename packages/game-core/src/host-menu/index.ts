@@ -10,4 +10,5 @@ export { saveHostMenu } from './save-host-menu';
 export { setActiveItem } from './set-active-item';
 export { setGear } from './set-gear';
 export { setTakeover } from './set-takeover';
+export { showPlayer } from './show-player';
 export { wantedActiveItem } from './wanted-active-item';

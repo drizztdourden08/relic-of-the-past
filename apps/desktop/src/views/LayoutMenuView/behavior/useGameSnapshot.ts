@@ -1,30 +1,29 @@
 /* @layer renderer-hud @kind hook */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { captureGameFrameBlob } from '@rotp/game-core';
-import type { HudMenu } from '@rotp/hud';
-import { menuShowsSnapshot } from './menu-shows-snapshot';
+import { NOT_TAKEN } from '../LayoutMenuView.constants';
+import type { GameSnapshot, GameSnapshotInput } from '../LayoutMenuView.type';
 
-const useGameSnapshot = (menu: HudMenu, drawn: boolean): string | null => {
-  const wanted = useMemo(() => menuShowsSnapshot(menu), [menu]);
-  const [url, setUrl] = useState<string | null>(null);
+const useGameSnapshot = ({ wanted, drawn, session }: GameSnapshotInput): GameSnapshot => {
+  const [snapshot, setSnapshot] = useState<GameSnapshot>(NOT_TAKEN);
 
   useEffect(() => {
     if (!drawn || !wanted) return;
     let live = true;
     let made: string | null = null;
     void captureGameFrameBlob().then((blob) => {
-      if (!live || !blob) return;
-      made = URL.createObjectURL(blob);
-      setUrl(made);
+      if (!live) return;
+      made = blob && URL.createObjectURL(blob);
+      setSnapshot({ url: made, taken: true });
     });
     return () => {
       live = false;
-      setUrl(null);
+      setSnapshot(NOT_TAKEN);
       if (made) URL.revokeObjectURL(made);
     };
-  }, [drawn, wanted]);
+  }, [drawn, session, wanted]);
 
-  return url;
+  return snapshot;
 };
 
 export { useGameSnapshot };

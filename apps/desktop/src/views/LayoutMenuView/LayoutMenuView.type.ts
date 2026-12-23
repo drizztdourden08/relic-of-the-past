@@ -22,6 +22,17 @@ interface MenuFade {
   style: CSSProperties;
 }
 
+interface GameSnapshotInput {
+  wanted: boolean;
+  drawn: boolean;
+  session: number;
+}
+
+interface GameSnapshot {
+  url: string | null;
+  taken: boolean;
+}
+
 interface TapRelay {
   onTap: MenuTapListener;
   listen: (listener: ((tap: MenuTap) => void) | null) => void;
@@ -58,6 +69,6 @@ interface MenuEngine {
 }
 
 export type {
-  LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade, MenuFadeInput, MenuFeed, MenuSessionProps,
-  TapRelay,
+  GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
+  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay,
 };
