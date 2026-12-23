@@ -1,24 +1,21 @@
 /* @layer renderer-components @kind component */
-import { NumberField } from '@drizztdourden08/tessera/composites';
 import { Button, Checkbox, Flex, TableCell, TableRow, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import { fieldById, readField } from '@rotp/game-core';
+import { readField } from '@rotp/game-core';
 import type { NewChange } from '@rotp/game-core';
 import { fieldName } from '../../../behavior/field-name';
 import { setField } from '../../../behavior/set-field';
 import { bossChange } from '../behavior/boss-change';
 import { dungeonFieldId } from '../behavior/dungeon-field-id';
 import { namedDungeonPlan } from '../behavior/named-dungeon-plan';
-import { MAX_SMALL_KEYS } from '../DungeonsTab.constants';
 import type { DungeonRowProps } from '../DungeonsTab.type';
 import { DungeonFlagCell } from './DungeonFlagCell';
+import { DungeonKeysCell } from './DungeonKeysCell';
 
 const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
   const t = useT();
   const { dungeon, name, boss, bossDone, prize, checksDone, checksTotal } = row;
   const edit = { block, readOnly, change };
-  const keysId = dungeonFieldId(dungeon, 'small-keys');
-  const keys = keysId === null ? null : fieldById(keysId);
   const { smallKey, smallKeyCount, bigKey, map, compass } = dungeon.items;
   const apply = (next: NewChange | null): void => {
     if (next !== null) change(next);
@@ -28,19 +25,7 @@ const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
     <TableRow>
       <TableCell header>{name}</TableCell>
       <TableCell>
-        {keys === null || smallKey === null ? <Text variant="caption" tone="muted">{t('save-studio-dungeons:cell.none')}</Text> : (
-          <NumberField
-            value={readField(block, keys)}
-            min={0}
-            max={MAX_SMALL_KEYS}
-            suffix={t('save-studio-dungeons:cell.of', { total: smallKeyCount })}
-            scrub={false}
-            wheel={false}
-            disabled={readOnly}
-            aria-label={fieldName(keys)}
-            onChange={(next) => apply(setField(block, keys.id, Math.round(next)))}
-          />
-        )}
+        <DungeonKeysCell {...edit} fieldId={smallKey === null ? null : dungeonFieldId(dungeon, 'small-keys')} total={smallKeyCount} />
       </TableCell>
       <TableCell align="center">
         <DungeonFlagCell {...edit} fieldId={bigKey === null ? null : dungeonFieldId(dungeon, 'big-key')} label={t('save-studio-dungeons:column.big-key')} />

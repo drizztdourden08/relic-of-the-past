@@ -6,8 +6,6 @@ const DUNGEONS_TAB_ID = 'dungeons';
 
 const DUNGEONS_TAB_ORDER = 2;
 
-const PALACE_STEP = 2;
-
 const MAX_SMALL_KEYS = 99;
 
 const MAP_AND_COMPASS: readonly DungeonPart[] = ['map', 'compass'];
@@ -28,5 +26,5 @@ const BOSS_OFF_KEY: MessageKey = 'save-studio-dungeons:change.boss-off';
 
 export {
   BIG_KEY, BIG_KEYS_KEY, BOSS_OFF_KEY, BOSS_ON_KEY, COMPLETE_UP_TO_KEY, DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, MAPS_KEY, MAP_AND_COMPASS,
-  MAX_SMALL_KEYS, PALACE_STEP, RESET_ALL_KEY,
+  MAX_SMALL_KEYS, RESET_ALL_KEY,
 };

@@ -63,7 +63,6 @@ const WRAM_BASE = 0x7ef000;
 
 const WRAM_DIGITS = 6;
 
-
 const BYTE_DIGITS = 2;
 
 const BYTE_MAX = 0xff;

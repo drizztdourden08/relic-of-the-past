@@ -1,14 +1,9 @@
 /* @layer renderer-components @kind logic */
-import { all, getCheck, getRegion } from '@rotp/game-data';
+import { all, getCheck } from '@rotp/game-data';
 import type { CheckId, DungeonRecord } from '@rotp/game-data';
-import { dungeonChecks, isCountedCheck, prizeFieldOf } from '@rotp/navigation';
+import { dungeonChecks, dungeonWorld, isCountedCheck, prizeFieldOf } from '@rotp/navigation';
 import { placeName } from '@app/game/record-text';
 import type { DungeonRowModel } from '../DungeonsTab.type';
-
-const worldOf = ({ regionIds }: DungeonRecord): 'light' | 'dark' => {
-  const [first] = regionIds;
-  return first !== undefined && getRegion(first).world === 'dark' ? 'dark' : 'light';
-};
 
 const rowOf = (dungeon: DungeonRecord, completed: ReadonlySet<CheckId>): DungeonRowModel => {
   const counted = dungeonChecks(dungeon).filter(isCountedCheck);
@@ -16,7 +11,7 @@ const rowOf = (dungeon: DungeonRecord, completed: ReadonlySet<CheckId>): Dungeon
   return {
     dungeon,
     name: placeName(dungeon),
-    world: worldOf(dungeon),
+    world: dungeonWorld(dungeon),
     boss,
     bossDone: boss !== null && completed.has(boss.id),
     prize: prizeFieldOf(dungeon),

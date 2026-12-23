@@ -19,7 +19,11 @@ const MODE_HINT_KEYS: Record<PositionMode, MessageKey> = {
   px: 'save-studio-manual:position.hint.px',
 };
 
-const MODE_MAX: Record<PositionMode, number> = { arrival: 0, tile: 127, px: 1023 };
+const ROOM_PX = 512;
+
+const OVERWORLD_AREA_PX = 1024;
+
+const UNIT_PX: Record<PositionMode, number> = { arrival: 1, tile: 8, px: 1 };
 
 const FACINGS: readonly FacingChoice[] = ['keep', 'up', 'down', 'left', 'right'];
 
@@ -74,6 +78,6 @@ const NAME_BREAKS = /[^\p{L}\p{N}]+/gu;
 const NAME_EDGES = /^-+|-+$/g;
 
 export {
-  BUILDING, FACINGS, FACING_KEYS, FAILURE_KEYS, FIRST_FORM, GROUP_KEYS, IDLE, MODE_HINT_KEYS, MODE_KEYS, MODE_MAX,
-  NAME_BREAKS, NAME_EDGES, NAME_FALLBACK, NAME_MAX, NAME_PREFIX, POSITION_MODES, REASON_KEYS,
+  BUILDING, FACINGS, FACING_KEYS, FAILURE_KEYS, FIRST_FORM, GROUP_KEYS, IDLE, MODE_HINT_KEYS, MODE_KEYS,
+  NAME_BREAKS, NAME_EDGES, NAME_FALLBACK, NAME_MAX, NAME_PREFIX, OVERWORLD_AREA_PX, POSITION_MODES, REASON_KEYS, ROOM_PX, UNIT_PX,
 };

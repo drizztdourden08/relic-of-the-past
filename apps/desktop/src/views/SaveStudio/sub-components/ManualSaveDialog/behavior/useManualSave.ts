@@ -4,6 +4,7 @@ import type { Point } from '@rotp/game-core';
 import { BUILDING, FIRST_FORM, IDLE } from '../ManualSaveDialog.constants';
 import type { BuildState, ManualForm, ManualSaveParams, ManualSaveState, SetManualField } from '../ManualSaveDialog.type';
 import { defaultSaveName } from './default-save-name';
+import { fitPlace } from './fit-place';
 import { placeOf } from './place-of';
 
 const useManualSave = ({ block, presetName, fileName, onBuild }: ManualSaveParams): ManualSaveState => {
@@ -13,7 +14,7 @@ const useManualSave = ({ block, presetName, fileName, onBuild }: ManualSaveParam
   const canBuild = form.screenId !== null && name !== '' && state.phase !== 'building';
 
   const set = useCallback<SetManualField>((key, value) => {
-    setForm((current) => ({ ...current, [key]: value }));
+    setForm((current) => fitPlace(current, { ...current, [key]: value }));
     setState(IDLE);
   }, []);
 

@@ -38,4 +38,12 @@ interface DungeonFlagCellProps extends DungeonEditProps {
   label: string;
 }
 
-export type { DungeonEditProps, DungeonFlagCellProps, DungeonPart, DungeonRowModel, DungeonRowProps, DungeonToolbarProps, WorldFilter };
+interface DungeonKeysCellProps extends DungeonEditProps {
+  fieldId: string | null;
+  total: number;
+}
+
+export type {
+  DungeonEditProps, DungeonFlagCellProps, DungeonKeysCellProps, DungeonPart, DungeonRowModel, DungeonRowProps, DungeonToolbarProps,
+  WorldFilter,
+};

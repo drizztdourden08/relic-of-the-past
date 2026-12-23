@@ -1,16 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import { all, getRegion } from '@rotp/game-data';
+import { all } from '@rotp/game-data';
 import type { CheckRecord, DungeonRecord } from '@rotp/game-data';
+import { dungeonWorld } from './dungeon-world';
 import { LOADOUT_NAME_KEY, PRESET_NAME_KEY } from './presets.constants';
-import type { LoadoutId, PresetGroup, SavePreset } from './preset.type';
-
-const groupOfDungeon = ({ regionIds }: DungeonRecord): PresetGroup => {
-  const [first] = regionIds;
-  return first !== undefined && getRegion(first).world === 'dark' ? 'dark' : 'light';
-};
+import type { LoadoutId, SavePreset } from './preset.type';
 
 const dungeonPresets = (dungeon: DungeonRecord): SavePreset[] => {
-  const group = groupOfDungeon(dungeon);
+  const group = dungeonWorld(dungeon);
   return (['dungeon-ready', 'dungeon-done'] as const).map((kind) => ({
     id: `${kind}:${dungeon.id}`, target: { kind, dungeonId: dungeon.id }, group, nameKey: PRESET_NAME_KEY[kind],
   }));

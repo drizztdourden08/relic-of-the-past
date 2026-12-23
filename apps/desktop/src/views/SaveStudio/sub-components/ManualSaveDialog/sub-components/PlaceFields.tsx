@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import { Combobox, Field, Flex, SegmentedControl } from '@drizztdourden08/tessera/primitives';
 import { NumberField } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { FACINGS, FACING_KEYS, MODE_HINT_KEYS, MODE_KEYS, MODE_MAX, POSITION_MODES } from '../ManualSaveDialog.constants';
+import { FACINGS, FACING_KEYS, MODE_HINT_KEYS, MODE_KEYS, POSITION_MODES } from '../ManualSaveDialog.constants';
+import { placeLimit } from '../behavior/place-limit';
 import { useScreenRows } from '../behavior/useScreenRows';
 import type { PlaceFieldsProps } from '../ManualSaveDialog.type';
 
@@ -14,6 +15,7 @@ const PlaceFields = ({ form, disabled, onSet }: PlaceFieldsProps) => {
   const modes = useMemo(() => POSITION_MODES.map((value) => ({ value, label: t(MODE_KEYS[value]) })), [t]);
   const facings = useMemo(() => FACINGS.map((value) => ({ value, label: t(FACING_KEYS[value]) })), [t]);
   const placed = mode !== 'arrival';
+  const limit = placeLimit(form);
 
   return (
     <>
@@ -39,7 +41,7 @@ const PlaceFields = ({ form, disabled, onSet }: PlaceFieldsProps) => {
             label={t('save-studio-manual:position.x')}
             value={x}
             min={0}
-            max={MODE_MAX[mode]}
+            max={limit}
             scrub={false}
             wheel={false}
             disabled={disabled || !placed}
@@ -49,7 +51,7 @@ const PlaceFields = ({ form, disabled, onSet }: PlaceFieldsProps) => {
             label={t('save-studio-manual:position.y')}
             value={y}
             min={0}
-            max={MODE_MAX[mode]}
+            max={limit}
             scrub={false}
             wheel={false}
             disabled={disabled || !placed}

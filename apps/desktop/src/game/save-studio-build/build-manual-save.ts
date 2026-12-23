@@ -42,7 +42,7 @@ const stateOf = async (assets: Uint8Array, { sram, slot, place }: ManualSaveRequ
 };
 
 const buildManualSave = async (request: ManualSaveRequest): Promise<ManualSaveResult> => {
-  const assets = await assetsOf(request.profileId);
+  const assets = await assetsOf(request.profileId).catch((): ManualSaveFailure => 'no-assets');
   if (typeof assets === 'string') return { ok: false, failure: assets };
   const built = await stateOf(assets, request);
   if (!built.ok) return built;
