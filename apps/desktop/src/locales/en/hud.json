@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 or 1.",
   "variable.slot-count.note": "How many slots the active scheme has.",
   "variable.streamer.note": "1 while streamer mode is on.",
+  "variable.item.note": "The save value of this item: 0 when you do not own it, higher for a better version.",
+  "variable.bottle.note": "What the bottle holds: 0 no bottle, 1 or 2 empty, 3 red, 4 green, 5 blue, 6 fairy, 7 bee, 8 good bee.",
+  "variable.pendant.note": "1 once you own this pendant.",
+  "variable.crystal.note": "1 once you own this crystal.",
   "warning.reflow": "{id}: animating ''{property}'' can reflow siblings in flow container ''{parent}'' - the other six properties (scale, opacity, x, y, rotate, tint) never can"
 }

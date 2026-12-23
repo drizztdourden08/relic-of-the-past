@@ -15,6 +15,7 @@ interface HudLayout {
   inGameplay?: HudClusterReveal;
   screen: HudScreenRoot;
   notices?: HudNotices;
+  streamer?: HudContainer;
 }
 
 export type { HudClusterReveal, HudLayout, HudScreenRoot };

@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 oder 1.",
   "variable.slot-count.note": "Wie viele Slots das aktive Schema hat.",
   "variable.streamer.note": "1, solange der Streamer-Modus an ist.",
+  "variable.item.note": "Speicherwert dieses Gegenstands: 0 = nicht im Besitz, höher = bessere Stufe.",
+  "variable.bottle.note": "Inhalt der Flasche: 0 = keine Flasche, 1 oder 2 leer, 3 rot, 4 grün, 5 blau, 6 Fee, 7 Biene, 8 gute Biene.",
+  "variable.pendant.note": "1, sobald du diesen Anhänger hast.",
+  "variable.crystal.note": "1, sobald du diesen Kristall hast.",
   "warning.reflow": "{id}: Das Animieren von ''{property}'' kann Geschwister im Flow-Container ''{parent}'' neu anordnen - die anderen sechs Eigenschaften (scale, opacity, x, y, rotate, tint) können das nie"
 }

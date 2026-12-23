@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 lub 1.",
   "variable.slot-count.note": "Ile slotów ma aktywny schemat.",
   "variable.streamer.note": "1, gdy tryb streamera jest włączony.",
+  "variable.item.note": "Zapisana wartość tego przedmiotu: 0, gdy go nie masz, wyższa dla lepszej wersji.",
+  "variable.bottle.note": "Zawartość butelki: 0 brak butelki, 1 lub 2 pusta, 3 czerwona, 4 zielona, 5 niebieska, 6 wróżka, 7 pszczoła, 8 dobra pszczoła.",
+  "variable.pendant.note": "1, gdy masz ten wisior.",
+  "variable.crystal.note": "1, gdy masz ten kryształ.",
   "warning.reflow": "{id}: animowanie ''{property}'' może przesunąć sąsiednie elementy w kontenerze przepływu ''{parent}'' - pozostałe sześć właściwości (scale, opacity, x, y, rotate, tint) nigdy tego nie robi"
 }

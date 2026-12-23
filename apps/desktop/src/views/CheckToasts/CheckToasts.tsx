@@ -11,6 +11,7 @@ import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
 import { useRunContext } from './behavior/useRunContext';
+import { useShownNotices } from './behavior/useShownNotices';
 import { LayoutNotices } from './sub-components/LayoutNotices';
 import { OnlineNoticeToast } from './sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from './sub-components/PlayAreaNotice';
@@ -27,6 +28,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   const trackerOpen = useTrackerPresenceStore((state) => state.open);
   const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));
   const notices = useOnlineNoticeToasts();
+  const shownNotices = useShownNotices(notices.entries);
   const run = useRunContext();
   const skin = useLayoutNotices(height);
 
@@ -46,11 +48,11 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
     }];
   }), [entries, run]);
 
-  const noticeToasts: PlayAreaNoticeItem[] = useMemo(() => notices.entries.map(({ id, notice }) => ({
+  const noticeToasts: PlayAreaNoticeItem[] = useMemo(() => shownNotices.map(({ id, notice }) => ({
     id,
     label: notice.text,
     content: <OnlineNoticeToast notice={notice} />,
-  })), [notices.entries]);
+  })), [shownNotices]);
 
   const allToasts = useMemo(() => [...toasts, ...noticeToasts], [toasts, noticeToasts]);
   const { dismiss: dismissNotice } = notices;
@@ -67,7 +69,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
 
   return (
     <Box className="game-layer__picture check-toasts" style={style}>
-      {skin && <LayoutNotices skin={skin} checks={entries} notices={notices.entries} run={run} onDismiss={dismissAny} />}
+      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} run={run} onDismiss={dismissAny} />}
       {!skin && allToasts.length > 0 && (
         <Box className="play-area-notices">
           {allToasts.map((item) => (

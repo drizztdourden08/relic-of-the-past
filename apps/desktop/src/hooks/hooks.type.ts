@@ -72,6 +72,7 @@ interface HudDrawChoice {
 
 interface LayoutNoticeSkin {
   design: HudNotices;
+  streamer: boolean;
   scale: number;
   spritesBase: string;
 }

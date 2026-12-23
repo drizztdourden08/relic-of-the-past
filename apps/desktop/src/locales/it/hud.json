@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 o 1.",
   "variable.slot-count.note": "Quanti slot ha lo schema attivo.",
   "variable.streamer.note": "1 finché la modalità streamer è attiva.",
+  "variable.item.note": "Valore salvato di questo oggetto: 0 se non lo possiedi, più alto per una versione migliore.",
+  "variable.bottle.note": "Contenuto della bottiglia: 0 nessuna bottiglia, 1 o 2 vuota, 3 rossa, 4 verde, 5 blu, 6 fata, 7 ape, 8 ape buona.",
+  "variable.pendant.note": "1 quando possiedi questo pendente.",
+  "variable.crystal.note": "1 quando possiedi questo cristallo.",
   "warning.reflow": "{id}: animare ''{property}'' può spostare gli elementi vicini nel contenitore di flusso ''{parent}'' - le altre sei proprietà (scale, opacity, x, y, rotate, tint) non possono mai farlo"
 }

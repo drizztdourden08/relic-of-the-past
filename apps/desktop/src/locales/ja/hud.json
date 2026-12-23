@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0または1。",
   "variable.slot-count.note": "有効なスキームが持つスロットの数。",
   "variable.streamer.note": "配信者モードがオンの間 1。",
+  "variable.item.note": "このアイテムのセーブ値。持っていなければ 0、上位のものほど大きい値。",
+  "variable.bottle.note": "ビンの中身。0 ビンなし、1 か 2 空、3 赤、4 緑、5 青、6 妖精、7 ハチ、8 黄金のハチ。",
+  "variable.pendant.note": "このペンダントを手に入れると 1。",
+  "variable.crystal.note": "このクリスタルを手に入れると 1。",
   "warning.reflow": "{id}: ''{property}''のアニメーションは、フローコンテナ''{parent}''内の隣接要素を再配置することがあります。他の6つのプロパティ（scale、opacity、x、y、rotate、tint）では起きません"
 }

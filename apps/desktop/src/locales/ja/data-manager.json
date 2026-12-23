@@ -230,6 +230,7 @@
   "settings-sections.label.hide-space-beyond-walls": "壁の向こうを隠す",
   "settings-sections.label.hud-count-layout": "カウンターの配置",
   "settings-sections.label.hud-countdown-style": "カウントダウンのスタイル",
+  "settings-sections.label.hud-streamer-mode": "配信者モード",
   "settings-sections.label.hud-heart-mode": "ハート",
   "settings-sections.label.hud-magic-mode": "魔力メーター",
   "settings-sections.label.hud-mode": "ステータス表示",

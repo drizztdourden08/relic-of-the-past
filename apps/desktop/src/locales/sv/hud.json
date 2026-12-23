@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 eller 1.",
   "variable.slot-count.note": "Hur många platser det aktiva schemat har.",
   "variable.streamer.note": "1 medan streamerläget är på.",
+  "variable.item.note": "Föremålets sparade värde: 0 när du inte äger det, högre för en bättre version.",
+  "variable.bottle.note": "Flaskans innehåll: 0 ingen flaska, 1 eller 2 tom, 3 röd, 4 grön, 5 blå, 6 fe, 7 bi, 8 gott bi.",
+  "variable.pendant.note": "1 när du äger det här hänget.",
+  "variable.crystal.note": "1 när du äger den här kristallen.",
   "warning.reflow": "{id}: att animera ''{property}'' kan flytta syskon i flödescontainern ''{parent}'' - de andra sex egenskaperna (scale, opacity, x, y, rotate, tint) kan aldrig det"
 }

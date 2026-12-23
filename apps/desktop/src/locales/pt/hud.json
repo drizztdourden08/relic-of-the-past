@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 ou 1.",
   "variable.slot-count.note": "Quantos slots o esquema ativo tem.",
   "variable.streamer.note": "1 enquanto o modo streamer está ativo.",
+  "variable.item.note": "Valor salvo deste item: 0 se você não o tem, maior para uma versão melhor.",
+  "variable.bottle.note": "Conteúdo da garrafa: 0 sem garrafa, 1 ou 2 vazia, 3 vermelha, 4 verde, 5 azul, 6 fada, 7 abelha, 8 abelha boa.",
+  "variable.pendant.note": "1 quando você tem este pingente.",
+  "variable.crystal.note": "1 quando você tem este cristal.",
   "warning.reflow": "{id}: animar ''{property}'' pode reorganizar os elementos vizinhos no contêiner de fluxo ''{parent}''; as outras seis propriedades (scale, opacity, x, y, rotate, tint) nunca podem"
 }

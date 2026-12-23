@@ -230,6 +230,7 @@
   "settings-sections.label.hide-space-beyond-walls": "Masquer l'espace derrière les murs",
   "settings-sections.label.hud-count-layout": "Disposition des compteurs",
   "settings-sections.label.hud-countdown-style": "Style du compte à rebours",
+  "settings-sections.label.hud-streamer-mode": "Mode streamer",
   "settings-sections.label.hud-heart-mode": "Cœurs",
   "settings-sections.label.hud-magic-mode": "Jauge de magie",
   "settings-sections.label.hud-mode": "HUD",

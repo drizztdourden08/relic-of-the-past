@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind types */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { CheckRecord, ItemId } from '@rotp/game-data';
 import type { OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
 
@@ -17,4 +18,6 @@ interface OnlineNoticeToastProps {
   notice: OnlineNotice;
 }
 
-export type { CheckToastEntry, CheckToastsProps, OnlineNoticeToastProps };
+type Translate = I18n['t'];
+
+export type { CheckToastEntry, CheckToastsProps, OnlineNoticeToastProps, Translate };

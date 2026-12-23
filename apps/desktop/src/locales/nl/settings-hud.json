@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Positie van de tellers voor rupees, bommen, pijlen en sleutels ten opzichte van het scherm.",
   "hud-countdown-style.label": "Afteltimer",
   "hud-countdown-style.description": "Hoe de aftelling voor gebeurtenissen met tijdslimiet, zoals het graafspel of de superbom, wordt getekend.",
+  "hud-streamer-mode.label": "Streamermodus",
+  "hud-streamer-mode.description": "Verbergt serveradressen, kamercodes en namen van andere spelers over het spel. De Relic-HUD verhuist naar een paneel naast het beeld.",
   "section.hud-dialog.title": "Dialoogvak",
   "section.hud-dialog-box.title": "Vak",
   "dialog-box.label": "Vak",

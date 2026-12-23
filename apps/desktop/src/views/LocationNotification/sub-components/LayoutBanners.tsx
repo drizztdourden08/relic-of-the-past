@@ -6,7 +6,7 @@ import { HudNoticeStack } from '../../../primitives/HudNoticeStack';
 import type { LayoutBannersProps } from '../LocationNotification.type';
 
 const LayoutBanners = ({ skin, entries }: LayoutBannersProps) => {
-  const { design, scale, spritesBase } = skin;
+  const { design, streamer, scale, spritesBase } = skin;
   const { place, timing } = design.banner;
   const drawn = useMemo(() => entries.map(({ id, title, subtitle }) => {
     const values: HudNoticeValues = { kind: 'place', tone: 'plain', title, ...(subtitle ? { detail: subtitle } : {}) };
@@ -17,7 +17,10 @@ const LayoutBanners = ({ skin, entries }: LayoutBannersProps) => {
   return (
     <HudNoticeStack place={place} scale={scale}>
       {drawn.map(({ id, values }) => (
-        <HudNotice key={id} design={design} values={values} timing={timing} scale={scale} spritesBase={spritesBase} />
+        <HudNotice
+          key={id} design={design} values={values} timing={timing}
+          scale={scale} spritesBase={spritesBase} streamer={streamer}
+        />
       ))}
     </HudNoticeStack>
   );

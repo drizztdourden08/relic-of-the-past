@@ -32,4 +32,12 @@ interface HudCountdownSource {
   frames: number;
 }
 
-export type { HudCountdownSource, HudScopeExtra, HudVariableDef, HudVitalsSource };
+interface HudOwnedSource {
+  items: readonly number[];
+  bottles: readonly number[];
+  gear: { boots: number; flippers: number; gloves: number; moonPearl: number };
+  pendants: number;
+  crystals: number;
+}
+
+export type { HudCountdownSource, HudOwnedSource, HudScopeExtra, HudVariableDef, HudVitalsSource };

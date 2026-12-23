@@ -31,5 +31,9 @@
   "variable.silver-arrows.note": "0 o 1.",
   "variable.slot-count.note": "Cuántas ranuras tiene el esquema activo.",
   "variable.streamer.note": "1 mientras el modo streamer está activado.",
+  "variable.item.note": "Valor guardado de este objeto: 0 si no lo tienes, más alto si es una versión mejor.",
+  "variable.bottle.note": "Contenido de la botella: 0 sin botella, 1 o 2 vacía, 3 roja, 4 verde, 5 azul, 6 hada, 7 abeja, 8 abeja buena.",
+  "variable.pendant.note": "1 cuando tienes este colgante.",
+  "variable.crystal.note": "1 cuando tienes este cristal.",
   "warning.reflow": "{id}: animar ''{property}'' puede recolocar a los elementos vecinos en el contenedor de flujo ''{parent}''; las otras seis propiedades (scale, opacity, x, y, rotate, tint) nunca pueden"
 }

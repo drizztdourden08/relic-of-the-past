@@ -120,6 +120,7 @@ const LIVE_SETTING_KEYS = [
   'hudMagicMode',
   'hudCountLayout',
   'hudCountdownStyle',
+  'hudStreamerMode',
   'haptics',
   'touchControls',
   'developerToolsEnabled',

@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Posizione dei contatori di rupie, bombe, frecce e chiavi rispetto allo schermo.",
   "hud-countdown-style.label": "Timer del conto alla rovescia",
   "hud-countdown-style.description": "Come viene disegnato il conto alla rovescia degli eventi a tempo, come il gioco dello scavo o la superbomba.",
+  "hud-streamer-mode.label": "Modalità streamer",
+  "hud-streamer-mode.description": "Nasconde indirizzi dei server, codici delle stanze e nomi degli altri giocatori sopra il gioco. L'HUD Relic si sposta in un pannello accanto all'immagine.",
   "section.hud-dialog.title": "Finestra di dialogo",
   "section.hud-dialog-box.title": "Finestra",
   "dialog-box.label": "Finestra",
