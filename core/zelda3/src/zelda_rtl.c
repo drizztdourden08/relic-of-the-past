@@ -1355,13 +1355,15 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures3_PondPlan | kFeatures3_GearArt | kFeatures3_DungeonItemGrants | kFeatures3_RetroBow |
   kFeatures3_ArcheryNeedsBow | kFeatures3_DialogControls,
 
-  // features4 — the item-power switches, and the wish ponds' plan. Every bit is a divergence from the
-  // unmodified game, so all of them are stripped by Vanilla Safe.
+  // features4: the item-power switches, the wish ponds' plan, and the gameplay settings that share
+  // the word. Every bit is a divergence from the unmodified game, so all of them are stripped by
+  // Vanilla Safe.
   kFeatures4_NoFairyCatching | kFeatures4_NoByrnaBarrierGuard | kFeatures4_CapeDoubleMagic |
   kFeatures4_SilverArrowsBossOnly | kFeatures4_NoPowderFairy | kFeatures4_HammerWakesTablets |
   kFeatures4_SwordlessMedallions | kFeatures4_PullableCurtains | kFeatures4_HammerHurtsLastFight |
   kFeatures4_HammerBreaksSeal | kFeatures4_RodLightsDarkRoom | kFeatures4_MedallionLightsDarkRoom |
-  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan,
+  kFeatures4_RedCaneLightsDarkRoom | kFeatures4_WishPondPlan | kFeatures4_WallmastersStayDefeated |
+  kFeatures4_WalkSpeedMask,
 
   // features5: the capacity pickup bonus rewrites what a borrowed receipt pays out, and every story
   // field makes a gate read a recorded event instead of the item the game reads, so Vanilla Safe

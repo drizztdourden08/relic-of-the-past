@@ -7,7 +7,7 @@ import { STARTUP_ROW_KEYS } from './startup/startup.constants';
 
 const OWN_ROW_KEYS: ReadonlySet<string> = new Set<string>([
   'aspectRatio', 'vsync', 'linkSprite',
-  'turboSpeed', 'dialogSpeed', 'dialogHoldToAccelerate', 'saveHoldDuration',
+  'turboSpeed', 'walkSpeed', 'dialogSpeed', 'dialogHoldToAccelerate', 'saveHoldDuration',
   'enableMSU', ...DEVICE_KEYS, ...Object.keys(VOLUME_ROWS),
   'hudStyle', 'hudRatio', 'titleSword', 'dialogFontScale', 'dialogStrokeWidth', 'dialogTextureScale', ...COLOR_KEYS,
   ...Object.keys(SESSION_ITEMS),

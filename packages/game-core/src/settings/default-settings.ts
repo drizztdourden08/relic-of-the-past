@@ -57,6 +57,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   langEndingCredits: true,
   turnWhileDashing: false,
   allowDiving: false,
+  wallmastersStayDefeated: false,
+  walkSpeed: 1,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,
@@ -170,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
     environmentalEffects: true,
   },
   hapticsEnabled: true,
+  inputWhileUnfocused: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,

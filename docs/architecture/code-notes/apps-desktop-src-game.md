@@ -181,6 +181,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The dark-room lights live in the same word and are OR'd in here, because two writers of a whole word would each clear the other's half. Their bits are derived in dark-room-lights.ts; this module only writes.
 - The wish ponds' plan bit (core/game-hooks/wish_pond_plan.c) sits in the same word. It is the only bit that is not a setting, so the last settings word is kept and re-written whenever the latch moves.
 - apps/desktop/src/game/wish-pond-plan raises and drops the plan bit around its WasmArmWishPondPlan / WasmClearWishPondPlan calls (same contract as the word-3 session gates), so both waters consult a rung table only while one is loaded.
+- The gameplay settings that live in the word are a third share (`gameplayBits`, built by `buildFeatureWord4` and set on every live settings push). A disarm clears the session's two shares and writes the word again with this one kept, because a setting outlives a randomizer session.
 - The write is guarded like every gate-word write: a core built before word 4 carried bits has no export to call.
 
 ## apps/desktop/src/game/lifecycle/

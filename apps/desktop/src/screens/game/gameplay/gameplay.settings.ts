@@ -56,6 +56,7 @@ const sections: SectionDef[] = [
     id: 'movement',
     title: msg('settings-gameplay:section.movement.title'),
     items: [
+      { key: 'walkSpeed', label: msg('settings-gameplay:walk-speed.label'), description: msg('settings-gameplay:walk-speed.description'), keywords: 'walk walking speed fast faster movement run 1.5x 2x' },
       { key: 'turnWhileDashing', label: msg('settings-gameplay:turn-while-dashing.label'), description: msg('settings-gameplay:turn-while-dashing.description'), keywords: 'dash turn pegasus boots direction' },
       { key: 'mirrorToDarkworld', label: msg('settings-gameplay:mirror-to-darkworld.label'), description: msg('settings-gameplay:mirror-to-darkworld.description'), keywords: 'mirror warp dark world light world' },
       { key: 'cancelBirdTravel', label: msg('settings-gameplay:cancel-bird-travel.label'), description: msg('settings-gameplay:cancel-bird-travel.description'), keywords: 'bird duck cancel fly' },
@@ -69,6 +70,7 @@ const sections: SectionDef[] = [
       { key: 'collectItemsWithSword', label: msg('settings-gameplay:collect-items-with-sword.label'), description: msg('settings-gameplay:collect-items-with-sword.description'), keywords: 'sword collect slash hearts items' },
       { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
+      { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
     ],
   },
   {

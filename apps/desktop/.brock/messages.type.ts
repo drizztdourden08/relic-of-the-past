@@ -2506,6 +2506,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.hud-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-ratio': Record<never, never>;
     'data-manager:settings-sections.label.hud-style': Record<never, never>;
+    'data-manager:settings-sections.label.input-while-unfocused': Record<never, never>;
     'data-manager:settings-sections.label.item-sheen': Record<never, never>;
     'data-manager:settings-sections.label.ja-file-select-style': Record<never, never>;
     'data-manager:settings-sections.label.linear-filtering': Record<never, never>;
@@ -2542,6 +2543,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.vanilla-safe': Record<never, never>;
     'data-manager:settings-sections.label.viewport-constraint': Record<never, never>;
     'data-manager:settings-sections.label.vsync': Record<never, never>;
+    'data-manager:settings-sections.label.walk-speed': Record<never, never>;
+    'data-manager:settings-sections.label.wallmasters-stay-defeated': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-sprites': Record<never, never>;
     'data-manager:settings-sections.label.widescreen-visual-fixes': Record<never, never>;
     'data-manager:settings-sections.label.window-mode': Record<never, never>;
@@ -2698,6 +2701,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.dimFlashes.message': Record<never, never>;
     'features:feature.allowDiving.label': Record<never, never>;
     'features:feature.allowDiving.message': Record<never, never>;
+    'features:feature.walkSpeed.label': Record<never, never>;
+    'features:feature.walkSpeed.message': Record<never, never>;
+    'features:feature.wallmastersStayDefeated.label': Record<never, never>;
+    'features:feature.wallmastersStayDefeated.message': Record<never, never>;
     'features:feature.turnWhileDashing.label': Record<never, never>;
     'features:feature.turnWhileDashing.message': Record<never, never>;
     'features:feature.mirrorToDarkworld.label': Record<never, never>;
@@ -4681,6 +4688,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.assignment.item': Record<never, never>;
     'profiles:controls.assignment.none': Record<never, never>;
     'profiles:controls.assignment.sword': Record<never, never>;
+    'profiles:controls.background.title': Record<never, never>;
+    'profiles:controls.background.unfocused.description': Record<never, never>;
+    'profiles:controls.background.unfocused.label': Record<never, never>;
     'profiles:controls.groups.menu.hint': Record<never, never>;
     'profiles:controls.groups.menu.title': Record<never, never>;
     'profiles:controls.groups.movement.hint': Record<never, never>;
@@ -4759,6 +4769,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.snes.button.up': Record<never, never>;
     'profiles:controls.snes.button.x': Record<never, never>;
     'profiles:controls.snes.button.y': Record<never, never>;
+    'profiles:controls.tabs.background': Record<never, never>;
     'profiles:controls.tabs.cheats': Record<never, never>;
     'profiles:controls.tabs.cheats-title': Record<never, never>;
     'profiles:controls.tabs.modern': Record<never, never>;
@@ -7107,6 +7118,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:cancel-bird-travel.description': Record<never, never>;
     'settings-gameplay:allow-diving.label': Record<never, never>;
     'settings-gameplay:allow-diving.description': Record<never, never>;
+    'settings-gameplay:walk-speed.label': Record<never, never>;
+    'settings-gameplay:walk-speed.description': Record<never, never>;
+    'settings-gameplay:walk-speed.normal': Record<never, never>;
     'settings-gameplay:section.combat.title': Record<never, never>;
     'settings-gameplay:collect-items-with-sword.label': Record<never, never>;
     'settings-gameplay:collect-items-with-sword.description': Record<never, never>;
@@ -7114,6 +7128,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:break-pots-with-sword.description': Record<never, never>;
     'settings-gameplay:more-active-bombs.label': Record<never, never>;
     'settings-gameplay:more-active-bombs.description': Record<never, never>;
+    'settings-gameplay:wallmasters-stay-defeated.label': Record<never, never>;
+    'settings-gameplay:wallmasters-stay-defeated.description': Record<never, never>;
     'settings-gameplay:section.dialog.title': Record<never, never>;
     'settings-gameplay:section.dialog-pacing.title': Record<never, never>;
     'settings-gameplay:dialog-speed.label': Record<never, never>;

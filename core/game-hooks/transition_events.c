@@ -31,6 +31,8 @@ void GameHook_ModuleFrameEnd(void) {
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its
   // own gate and is a no-op on every frame the menu is not up.
   HostMenu_HidePlayerOam();
+  // Retires the room's hand spawners once a hand is defeated; a no-op while its gate bit is clear.
+  WallmasterGate_FrameEnd();
 
   const uint8 mod = main_module_index;
   const uint8 sub = submodule_index;

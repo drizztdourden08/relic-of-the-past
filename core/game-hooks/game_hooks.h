@@ -103,6 +103,13 @@ bool GameHook_MedallionBlockedBySword(void);
 // Carrying a ticked item is the whole test, so a light costs no meter and needs no activation.
 bool GameHook_CarriesDarkRoomLight(void);
 
+// ─── Walking speed (walk_speed.c) ───
+
+// The velocity Link_HandleVelocity built from its speed table (vanilla: the argument). Scaled by
+// the two-bit kFeatures4_WalkSpeedMask field only while the player walks on foot under his own
+// control; a clear field, the dash, stairs, door frames and scripted walks return it untouched.
+uint8 GameHook_WalkSpeed(uint8 vel);
+
 // ─── Swordless paths (swordless_paths.c) ───
 //
 // What stands in for a blade when a seed can never hand one over, gated on kRam_Features4
