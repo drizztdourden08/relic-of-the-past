@@ -2,15 +2,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { namesFromPatchedSet, packFromProposals, pickFreePackId, slugPackId } from '@rotp/languages';
-import type { LanguageSet, PatchNames } from '@rotp/languages';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { writeNamesPack } from '@app/storage/names-packs-store';
 import { platformFiles } from '@app/storage/platform-files';
-import type { NamesFromPatchParams } from '../NamesFromPatch.type';
-
-const PACK_VERSION = '1.0.0';
-
-type Compared = { base: LanguageSet; patch: LanguageSet; found: PatchNames };
+import { PACK_VERSION } from '../NamesFromPatch.constants';
+import type { Compared, NamesFromPatchParams } from '../NamesFromPatch.type';
 
 const useNamesFromPatch = ({ open, onSaved }: NamesFromPatchParams) => {
   const t = useT();

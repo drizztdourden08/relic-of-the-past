@@ -2,9 +2,7 @@
 import {
   HYPHEN_TILE, LETTER_FIRST_TILE, SPACE_TILE, TILE_MASK, WORDS_PER_ENTRY,
 } from '../pack-set/names-from-screens.constants';
-
-const ROW_WORDS = WORDS_PER_ENTRY / 2;
-const FIRST_LETTER = 65;
+import { FIRST_LETTER, ROW_WORDS } from './pause-entry-words.constants';
 
 const tileOf = (glyph: string): number => {
   if (glyph === ' ') return SPACE_TILE;

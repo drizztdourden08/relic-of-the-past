@@ -16,4 +16,11 @@ type NameRowFilter = {
   unused: boolean;
 };
 
-export type { NameRowFilter, NameRowsParams };
+type NameTexts = {
+  value: string;
+  before: string | null;
+  menu: string | null;
+  menuBefore: string | null;
+};
+
+export type { NameRowFilter, NameRowsParams, NameTexts };

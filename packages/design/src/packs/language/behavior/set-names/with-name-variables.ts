@@ -2,8 +2,7 @@
 import { valueText } from '@rotp/languages';
 import type { LegacyVariable } from '@rotp/languages';
 import type { SetNames } from './set-names.type';
-
-const BASE_SHAPE = {};
+import { BASE_SHAPE } from './with-name-variables.constants';
 
 const nameRows = (names: SetNames): LegacyVariable[] => {
   const rows: LegacyVariable[] = [];

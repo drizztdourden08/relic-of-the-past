@@ -1,9 +1,8 @@
 /* @layer renderer-components @kind logic */
 import { layerNames, nameCatalog, rulesFor } from '@rotp/languages';
 import type { LanguageSet } from '@rotp/languages';
+import { NO_PACKS } from './set-names-of.constants';
 import type { SetNames } from './set-names.type';
-
-const NO_PACKS: never[] = [];
 
 const setNamesOf = (set: Pick<LanguageSet, 'base' | 'nameVariables'>): SetNames => {
   const rules = rulesFor(set.base);

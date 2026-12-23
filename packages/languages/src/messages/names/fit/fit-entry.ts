@@ -1,12 +1,14 @@
 /* @layer shared-game @kind logic */
 import { splitLines } from '../../lines';
 import type { GlossaryTerm, Token } from '../../types';
-import { resolveBaselineNames, resolveNames } from '../resolve/resolve-names';
+import { resolveBaselineNames } from '../resolve/resolve-baseline-names';
+import { resolveNames } from '../resolve/resolve-names';
 import { changedNames } from './changed-names';
 import { checkGlyphs } from './check-glyphs';
 import type { FitEntryInput, FitEntryOutput, FitResult, FitStatus } from './fit.type';
-import { measureGlossary, stageEngineRefs } from './measurable';
+import { measureGlossary } from './measure-glossary';
 import { rewrapEntry } from './rewrap-entry';
+import { stageEngineRefs } from './stage-engine-refs';
 
 const newOverflows = (input: FitEntryInput, resolved: Token[], glossary: GlossaryTerm[]): Set<number> => {
   const { tokens, index, rules, metrics } = input;
@@ -14,7 +16,8 @@ const newOverflows = (input: FitEntryInput, resolved: Token[], glossary: Glossar
   const before = splitLines(baseline, metrics, measureGlossary(baseline, glossary));
   const found = new Set<number>();
   for (const line of splitLines(resolved, metrics, glossary)) {
-    if (line.overflow && before[line.index]?.overflow !== true) found.add(line.index);
+    const was = before[line.index];
+    if (line.overflow && (was?.overflow !== true || line.widthPx > was.widthPx)) found.add(line.index);
   }
   return found;
 };

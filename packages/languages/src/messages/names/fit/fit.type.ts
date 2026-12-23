@@ -23,4 +23,14 @@ type FitEntryOutput = { tokens: Token[]; changed: boolean; result: FitResult };
 
 type WrapContext = Pick<FitContext, 'metrics' | 'glossary'>;
 
-export type { FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, WrapContext };
+type ChangedName = { key: string; text: string };
+
+type MenuFit = {
+  status: 'fits' | 'too-long' | 'bad-glyph';
+  lines: string[];
+  detail?: string;
+};
+
+export type {
+  ChangedName, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, MenuFit, WrapContext,
+};

@@ -4,7 +4,7 @@ import { fitMenuName } from '../fit/fit-menu-name';
 import type { GrammarRules } from '../grammar/grammar.type';
 import type { NameIndex } from '../resolve/name-index.type';
 import { changedMenuText } from './changed-menu-text';
-import { writeMenuSlot } from './menu-slot';
+import { writeMenuSlot } from './write-menu-slot';
 
 const menuNames = (stored: NameTable, index: NameIndex, rules: GrammarRules): NameTable => {
   const names: NameTable = { items: { ...stored.items }, bottles: { ...stored.bottles }, labels: { ...stored.labels } };

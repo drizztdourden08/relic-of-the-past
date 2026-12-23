@@ -9,9 +9,9 @@ import { resolve } from '../variables/resolve';
 import type { LegacyVariableIndex } from '../variables/types';
 import { buildVariableIndex } from '../variables/variable-index';
 import { variablesFromNameTables } from '../variables/variables-from-name-tables';
-import { orderedDialogue } from './baked-texts';
 import { BAKE } from './compile.constants';
 import type { BakedNamedTexts, NameBake } from './compile.type';
+import { orderedDialogue } from './ordered-dialogue';
 
 const literalTerms = (vars: LegacyVariableIndex): GlossaryTerm[] => {
   const terms: GlossaryTerm[] = [];

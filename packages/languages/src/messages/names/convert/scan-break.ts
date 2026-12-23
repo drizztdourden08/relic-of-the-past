@@ -1,21 +1,13 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../../types';
 import type { NameMatch, SearchPhrase } from './convert.type';
-import { endsWord, startsWord } from './word-edges';
-
-const SPACE = ' ';
+import { endsWord } from './ends-word';
+import { splitsOf } from './splits-of';
+import { startsWord } from './starts-word';
 
 const textAt = (tokens: Token[], at: number): string | null => {
   const token = tokens[at];
   return token?.t === 'text' ? token.v : null;
-};
-
-const splitsOf = (phrase: string): { head: string; tail: string }[] => {
-  const splits: { head: string; tail: string }[] = [];
-  for (let at = phrase.indexOf(SPACE); at !== -1; at = phrase.indexOf(SPACE, at + 1)) {
-    splits.push({ head: phrase.slice(0, at), tail: phrase.slice(at + 1) });
-  }
-  return splits;
 };
 
 const breakHead = (before: string, after: string, phrase: SearchPhrase): string | null => {
@@ -52,4 +44,4 @@ const scanBreak = (entryId: number, tokens: Token[], breakIndex: number, phrases
   return null;
 };
 
-export { scanBreak, splitsOf };
+export { scanBreak };

@@ -1,2 +1,4 @@
 /* @layer shared-game @kind barrel */
-export { isNamePresetId, namePreset, namePresets } from './presets';
+export { isNamePresetId } from './is-name-preset-id';
+export { namePreset } from './name-preset';
+export { namePresets } from './name-presets';

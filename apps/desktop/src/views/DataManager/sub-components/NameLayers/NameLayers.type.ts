@@ -21,4 +21,11 @@ interface LayerState {
   loading: boolean;
 }
 
-export type { LayerRow, LayerState, NameLayersProps };
+type LayerActionsParams = {
+  packId: string;
+  profile: Profile | null;
+  order: readonly string[];
+  onSetCreated: () => Promise<void>;
+};
+
+export type { LayerActionsParams, LayerRow, LayerState, NameLayersProps };

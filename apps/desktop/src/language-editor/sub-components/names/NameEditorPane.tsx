@@ -1,33 +1,18 @@
 /* @layer renderer-components @kind component */
-import { useCallback, useMemo } from 'react';
 import { Box, Button, Flex, Text } from '@drizztdourden08/tessera/primitives';
 import { NameFitPreview, NameFormsCard, NameValuesGrid } from '@rotp/design/packs';
-import type { NameFieldHint } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
 import { FIT_TONES, fitStatusText, useNamesWords } from '../../behavior/names';
+import { NameEditorActions } from './NameEditorActions';
+import { useNameHints } from './useNameHints';
 import type { NameEditorPaneProps } from './names-pane.type';
 
 const NameEditorPane = (props: NameEditorPaneProps) => {
   const { name, preview, uses, terms, metrics, sheet, readOnly, onBack } = props;
   const t = useT();
   const words = useNamesWords();
-  const { declaration, strangers, menuFit, inline } = name;
-  const handleInline = useCallback(() => { void inline(); }, [inline]);
-
-  const baseHint = useMemo<NameFieldHint | null>(() => (strangers.length === 0 ? null : {
-    tone: 'danger',
-    text: fitStatusText(t, 'bad-glyph', strangers.join(' ')),
-  }), [strangers, t]);
-  const menuHint = useMemo<NameFieldHint | null>(() => (menuFit === null ? null : {
-    tone: FIT_TONES[menuFit.status],
-    text: fitStatusText(t, menuFit.status, menuFit.detail ?? null),
-  }), [menuFit, t]);
-  const line = useMemo(() => (preview.line === null ? null : {
-    blocks: preview.line.blocks,
-    title: t('language-editor:names.line', { id: preview.line.entryId }),
-    tone: FIT_TONES[preview.line.status],
-    status: fitStatusText(t, preview.line.status, preview.line.detail),
-  }), [preview.line, t]);
+  const { declaration, menuFit } = name;
+  const { baseHint, menuHint, line } = useNameHints(name, preview);
 
   if (!declaration) return null;
   const used = (uses.counts[declaration.key] ?? 0) > 0;
@@ -68,22 +53,7 @@ const NameEditorPane = (props: NameEditorPaneProps) => {
         onPrevious={preview.previous}
         onNext={preview.next}
       />
-      {readOnly ? null : (
-        <Flex gap="sm" wrap>
-          {name.removable ? (
-            <Button variant="danger" size="sm" disabled={used} onClick={name.reset}>
-              {t('language-editor:names.remove')}
-            </Button>
-          ) : (
-            <Button variant="secondary" size="sm" disabled={!name.canReset} onClick={name.reset}>
-              {t('language-editor:names.reset')}
-            </Button>
-          )}
-          <Button variant="tertiary" size="sm" disabled={!used} onClick={handleInline}>
-            {t('language-editor:names.inline')}
-          </Button>
-        </Flex>
-      )}
+      {readOnly ? null : <NameEditorActions name={name} used={used} />}
     </Box>
   );
 };

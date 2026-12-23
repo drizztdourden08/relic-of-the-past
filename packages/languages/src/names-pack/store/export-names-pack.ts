@@ -2,7 +2,7 @@
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { writeNamePack } from '../write-names-pack';
 import { getNamesPack } from './get-names-pack';
-import { namesPackLicense } from './names-pack-paths';
+import { namesPackLicense } from './names-pack-license';
 
 const exportNamesPack = async (files: FileStore, id: string): Promise<Uint8Array> => {
   const pack = await getNamesPack(files, id);

@@ -1,15 +1,11 @@
 /* @layer shared-storage @kind logic */
 import { languageFamily } from '../messages/names';
-import type { LanguageSet, NameDeclaration, NameValue, SetNameVariable } from '../messages';
+import { declarationOf } from '../messages/names/resolve/declaration-of';
+import type { LanguageSet, NameValue } from '../messages';
 import { NAMES_PACK_FORMAT } from './names-pack.constants';
 import type { NamePack, NamePackMeta, PackScope } from './names-pack.type';
 
 const sameValue = (a: NameValue, b: NameValue | undefined): boolean => JSON.stringify(a) === JSON.stringify(b);
-
-const declarationOf = (row: SetNameVariable): NameDeclaration => {
-  const { key, category, label, origin, menuSlots, records, note } = row;
-  return { key, category, label, origin, menuSlots, records, ...(note === undefined ? {} : { note }) };
-};
 
 const packFromSet = (set: LanguageSet, meta: NamePackMeta, scope: PackScope = 'changed'): NamePack => {
   const family = languageFamily(set.base);

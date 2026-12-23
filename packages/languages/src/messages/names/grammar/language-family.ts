@@ -1,14 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { LanguageFamily } from './grammar.type';
-
-const FAMILY_OF_BASE: Record<string, LanguageFamily> = {
-  us: 'en',
-  en: 'en',
-  de: 'de',
-  fr: 'fr',
-  'fr-c': 'fr',
-  ja: 'ja',
-};
+import { FAMILY_OF_BASE } from './language-family.constants';
 
 const languageFamily = (base: string): LanguageFamily | null => FAMILY_OF_BASE[base] ?? null;
 

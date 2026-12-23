@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { LanguageSetSummary } from '@rotp/languages';
+import type { LanguageSet, LanguageSetSummary, PatchNames } from '@rotp/languages';
 
 interface NamesFromPatchProps {
   open: boolean;
@@ -10,4 +10,6 @@ interface NamesFromPatchProps {
 
 type NamesFromPatchParams = Pick<NamesFromPatchProps, 'open' | 'onSaved'>;
 
-export type { NamesFromPatchParams, NamesFromPatchProps };
+type Compared = { base: LanguageSet; patch: LanguageSet; found: PatchNames };
+
+export type { Compared, NamesFromPatchParams, NamesFromPatchProps };

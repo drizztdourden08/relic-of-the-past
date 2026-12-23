@@ -6,9 +6,8 @@ import { readJson } from '@drizztdourden08/brock-core';
 import { variablesPath } from '../paths';
 import { asStructure } from './as-structure';
 import type { SetContent } from './format-2.type';
+import type { StoredRow } from './read-content.type';
 import { readHeader } from './read-header';
-
-type StoredRow = LegacyVariable | SetNameVariable;
 
 const isNameRow = (row: StoredRow): row is SetNameVariable => row.kind === 'name';
 

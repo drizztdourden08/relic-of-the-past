@@ -44,7 +44,7 @@ export type { NamePackSummary } from './names-pack/store';
 export { addNameVariants, nameVariantOf, setIdOfCode } from './names-pack/variants';
 export type { NamePackUse, NameVariant } from './names-pack/variants';
 export { parseRef } from './messages/tokens/parse-ref';
-export type { RefToken } from './messages/tokens/parse-ref';
+export type { RefToken } from './messages/tokens/parse-ref.type';
 export { parseTokens } from './messages/tokens/parse-tokens';
 export { printRef } from './messages/tokens/print-ref';
 export type { RefCasing } from './messages/types';

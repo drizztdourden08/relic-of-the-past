@@ -1,9 +1,8 @@
 /* @layer shared-game @kind logic */
-import type { RefCasing, Token } from '../types';
+import type { RefCasing } from '../types';
 import { BASE_FORM } from '../names/grammar/grammar.constants';
+import type { RefToken } from './parse-ref.type';
 import { REF_RE } from './parse-tokens.constants';
-
-type RefToken = Extract<Token, { t: 'ref' }>;
 
 const parseRef = (inner: string): RefToken | null => {
   const [, key, form, casing] = REF_RE.exec(inner) ?? [];
@@ -17,4 +16,3 @@ const parseRef = (inner: string): RefToken | null => {
 };
 
 export { parseRef };
-export type { RefToken };

@@ -2,22 +2,16 @@
 import { useEffect, useState } from 'react';
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
 import { layerReport, packCoverage } from '@rotp/languages';
-import type { PackCoverage, PackNames } from '@rotp/languages';
+import type { PackCoverage } from '@rotp/languages';
 import { loadSetFont } from '@app/language-editor/behavior/load-set-font';
 import { getLanguageSet } from '@app/storage/languages-store';
-import { readNamesPack } from '@app/storage/names-packs-store';
+import { EMPTY_LAYER_STATE } from '../NameLayers.constants';
 import type { LayerState } from '../NameLayers.type';
-
-const EMPTY: LayerState = { setName: null, report: null, coverage: {}, loading: true };
-
-const readPacks = async (ids: readonly string[]): Promise<PackNames[]> => {
-  const found = await Promise.all(ids.map((id) => readNamesPack(id).catch(() => null)));
-  return found.flatMap((pack) => (pack ? [{ id: pack.id, declares: pack.declares, values: pack.values }] : []));
-};
+import { readPacks } from './read-packs';
 
 const readState = async (language: string | undefined, order: readonly string[]): Promise<LayerState> => {
   const set = await getLanguageSet(language ?? GAME_ROM_LANGUAGE);
-  if (!set) return { ...EMPTY, loading: false };
+  if (!set) return { ...EMPTY_LAYER_STATE, loading: false };
   const packs = await readPacks(order);
   const coverage: Record<string, PackCoverage> = {};
   for (const pack of packs) coverage[pack.id] = packCoverage(set, pack);
@@ -27,7 +21,7 @@ const readState = async (language: string | undefined, order: readonly string[])
 };
 
 const useLayerState = (language: string | undefined, order: readonly string[]): LayerState => {
-  const [state, setState] = useState<LayerState>(EMPTY);
+  const [state, setState] = useState<LayerState>(EMPTY_LAYER_STATE);
   const orderKey = order.join('\n');
 
   useEffect(() => {
@@ -35,11 +29,11 @@ const useLayerState = (language: string | undefined, order: readonly string[]): 
     setState((prev) => ({ ...prev, loading: true }));
     readState(language, orderKey === '' ? [] : orderKey.split('\n'))
       .then((next) => { if (live) setState(next); })
-      .catch(() => { if (live) setState({ ...EMPTY, loading: false }); });
+      .catch(() => { if (live) setState({ ...EMPTY_LAYER_STATE, loading: false }); });
     return () => { live = false; };
   }, [language, orderKey]);
 
   return state;
 };
 
-export { readPacks, useLayerState };
+export { useLayerState };

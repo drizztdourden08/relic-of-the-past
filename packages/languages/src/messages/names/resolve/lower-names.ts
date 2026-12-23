@@ -10,7 +10,4 @@ const lowerNames = (index: NameIndex, keys: readonly string[]): NameIndex => {
   return lowered;
 };
 
-const canLower = (index: NameIndex, keys: readonly string[]): boolean =>
-  keys.some((key) => (index.get(key)?.layers.length ?? 0) > 1);
-
-export { canLower, lowerNames };
+export { lowerNames };

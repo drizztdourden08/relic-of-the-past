@@ -4,22 +4,20 @@ import { BASE_FORM, MENU_FORM, checkGlyphs, fitMenuName, inlineName, valueText }
 import type { NameGrammar, NameValue } from '@rotp/languages';
 import type { NameFormRow } from '@rotp/design/packs';
 import { withNameReset, withNameValue } from '../language-set-edits';
-import { withBase, withForm, withGrammar, withoutForm } from './name-value-edits';
+import { isNameChanged } from './is-name-changed';
+import { INLINE_REASON, NO_FORMS, NO_GRAMMAR } from './name-editor.constants';
+import { nameEntryOf } from './name-entry-of';
+import { nameTextsOf } from './name-texts-of';
 import type { NameEditorParams } from './names.type';
+import { withBase } from './with-base';
+import { withForm } from './with-form';
+import { withGrammar } from './with-grammar';
+import { withoutForm } from './without-form';
 
-const BASE_SHAPE = {};
-const MENU_SHAPE = { form: MENU_FORM };
-const NO_GRAMMAR: NameGrammar = {};
-const NO_FORMS: NameFormRow[] = [];
-const INLINE_REASON = 'inline';
-
-/* Live checks cover the edited name only. The whole-set report follows on its own timer. */
 const useNameEditor = (params: NameEditorParams) => {
   const { nameKey, names, metrics, apply, snapshot } = params;
   const { index, rules } = names;
-  const entry = nameKey === null ? null : (index.get(nameKey) ?? null);
-  const value = entry?.layers[0]?.value ?? null;
-  const declaration = entry?.declaration ?? null;
+  const { entry, value, declaration } = nameEntryOf(index, nameKey);
 
   const store = useCallback((next: (from: NameValue) => NameValue) => {
     if (!declaration || !value) return;
@@ -52,17 +50,14 @@ const useNameEditor = (params: NameEditorParams) => {
       }));
   }, [value, rules]);
 
-  const base = value ? valueText(value, BASE_SHAPE, rules) : '';
-  const hasMenu = (declaration?.menuSlots.length ?? 0) > 0;
-  const menu = value && hasMenu ? valueText(value, MENU_SHAPE, rules) : null;
+  const { base, menu } = nameTextsOf(value, declaration, rules);
   const strangers = useMemo(() => (metrics ? checkGlyphs(base, metrics) : []), [base, metrics]);
   const menuFit = useMemo(() => (menu === null ? null : fitMenuName(menu)), [menu]);
-  const changed = entry !== null && value !== null && entry.baseline !== null
-    && JSON.stringify(entry.baseline) !== JSON.stringify(value);
 
   return {
     entry, declaration, base, grammar: value?.grammar ?? NO_GRAMMAR, facts: rules.facts, menu, forms,
-    strangers, menuFit, canReset: changed, removable: entry !== null && entry.baseline === null,
+    strangers, menuFit, canReset: isNameChanged(entry, value),
+    removable: entry !== null && entry.baseline === null,
     setBase, setGrammar, setMenu, setForm, reset, inline,
   };
 };

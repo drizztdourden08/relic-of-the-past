@@ -3,11 +3,9 @@ import { useCallback, useMemo, useState } from 'react';
 import { filterNameRows, nameRowsOf } from '@rotp/design/packs';
 import { withNewName } from '../language-set-edits';
 import { ALL_CATEGORIES, CATEGORIES, NEW_KEY_PATTERN } from './names.constants';
+import { NO_TOGGLES } from './names-tab.constants';
+import type { Toggles } from './names-tab.type';
 import type { NamesTabParams } from './names.type';
-
-type Toggles = { changed: boolean; problem: boolean; unused: boolean };
-
-const NO_TOGGLES: Toggles = { changed: false, problem: false, unused: false };
 
 const useNamesTab = (params: NamesTabParams) => {
   const { names, uses, problems, apply } = params;

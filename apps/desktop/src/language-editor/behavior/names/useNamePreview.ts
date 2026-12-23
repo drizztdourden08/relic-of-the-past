@@ -4,7 +4,6 @@ import { fitEntry, splitBlocks, splitLines } from '@rotp/languages';
 import { NO_LINES, PREVIEW_LINE_CAP } from './names.constants';
 import type { NamePreviewParams } from './names.type';
 
-/* One line is laid out at a time, so a keystroke in the editor measures one message. */
 const useNamePreview = (params: NamePreviewParams) => {
   const { nameKey, dialogue, uses, names, metrics, terms } = params;
   const [at, setAt] = useState(0);

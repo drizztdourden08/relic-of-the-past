@@ -1,7 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { RefCasing } from '../../types';
-
-const WORD_START = /(^|[\s-])(\p{L})/gu;
+import { WORD_START } from './apply-casing.constants';
 
 const titleCase = (text: string): string => (
   text.replace(WORD_START, (_match, lead: string, letter: string) => `${lead}${letter.toUpperCase()}`)

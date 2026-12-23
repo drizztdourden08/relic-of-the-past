@@ -1,15 +1,14 @@
 /* @layer shared-game @kind logic */
-import type { PauseTable, ScreenPayload } from '@rotp/asset-extraction';
+import type { ScreenPayload } from '@rotp/asset-extraction';
 import { fitMenuName } from '../names/fit/fit-menu-name';
 import type { FitResult } from '../names/fit/fit.type';
 import { changedMenuText } from '../names/menu/changed-menu-text';
 import { decodePauseEntry } from '../pack-set/decode-pause-entry';
 import { WORDS_PER_ENTRY } from '../pack-set/names-from-screens.constants';
+import type { PauseTables } from './baked-menu-names.type';
 import type { BakedMenuNames, NameBake } from './compile.type';
 import { pauseEntryWords } from './pause-entry-words';
 import { pauseSlotOf } from './pause-slot';
-
-type PauseTables = Partial<Record<PauseTable, Uint16Array>>;
 
 const writeSlot = (screens: ScreenPayload, written: PauseTables, slot: string, lines: string[]): void => {
   const place = pauseSlotOf(slot);

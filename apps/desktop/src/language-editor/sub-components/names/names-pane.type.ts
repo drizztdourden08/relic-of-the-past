@@ -20,7 +20,11 @@ type NameEditorPaneProps = PreviewFont & Pick<NamesView, 'name' | 'preview' | 'u
   onBack: () => void;
 };
 
-type NewNameFormProps = {
+type NameEditorActionsProps = Pick<NamesView, 'name'> & {
+  used: boolean;
+};
+
+type AddNameFormProps = {
   keyState: NamesView['list']['keyState'];
   onCreate: (key: string, text: string) => void;
   onCancel: () => void;
@@ -39,6 +43,6 @@ type IssuesPaneProps = Pick<NamesView, 'check' | 'report'> & {
 };
 
 export type {
-  ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, NameEditorPaneProps, NamesPaneProps,
-  NamesView, NewNameFormProps,
+  AddNameFormProps, ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, NameEditorActionsProps,
+  NameEditorPaneProps, NamesPaneProps, NamesView,
 };

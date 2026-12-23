@@ -1,18 +1,10 @@
 /* @layer shared-game @kind logic */
 import type { FitResult } from '../names/fit/fit.type';
-
-const MAX_LISTED = 20;
+import { MAX_LISTED, REASONS } from './fit-warnings.constants';
 
 const placeOf = (result: FitResult): string => (
   'entryId' in result.where ? `line ${result.where.entryId}` : `menu slot ${result.where.menuSlot}`
 );
-
-const REASONS: Record<FitResult['status'], string> = {
-  fits: 'fits',
-  rewrapped: 'was wrapped again',
-  'too-long': 'is too long, so the name below it is used',
-  'bad-glyph': 'uses a glyph the font does not have, so the name below it is used',
-};
 
 const lineOf = (result: FitResult): string => {
   const detail = result.detail ? ` (${result.detail})` : '';

@@ -1,23 +1,15 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MENU_FORM, applyConversion, nameCatalog, planConversion } from '@rotp/languages';
-import type { ConversionPlan, MatchReason } from '@rotp/languages';
+import type { ConversionPlan } from '@rotp/languages';
 import type { ConversionFilter } from '@rotp/design/packs';
-import { useT } from '@drizztdourden08/brock-react';
-import { conversionRowsOf } from './conversion-rows';
+import { CONVERT_REASON, NO_CHOICES } from './conversion.constants';
 import { CONVERSION_ROW_CAP } from './names.constants';
 import type { ConversionOutcome, ConversionParams } from './names.type';
+import { useConversionRows } from './useConversionRows';
 
-const CONVERT_REASON = 'convert';
-const NO_CHOICES: Record<string, string> = {};
-
-/*
- * Nothing is rewritten here until the user confirms, and a copy of the set is kept first.
- * A long plan is cut to the rows shown, so no use is converted unseen. The rest comes with the next run.
- */
 const useConversion = (params: ConversionParams) => {
   const { set, names, snapshot } = params;
-  const t = useT();
   const [open, setOpen] = useState(false);
   const [plan, setPlan] = useState<ConversionPlan | null>(null);
   const [accept, setAccept] = useState<Record<string, boolean>>({});
@@ -48,26 +40,7 @@ const useConversion = (params: ConversionParams) => {
     setForms((current) => ({ ...current, [id]: form }));
   }, []);
 
-  const reasons = useMemo<Record<MatchReason, string>>(() => ({
-    case: t('language-editor:convert.reason.case'),
-    'inside-word': t('language-editor:convert.reason.inside-word'),
-    inflected: t('language-editor:convert.reason.inflected'),
-    'shared-word': t('language-editor:convert.reason.shared-word'),
-    'split-by-break': t('language-editor:convert.reason.split-by-break'),
-  }), [t]);
-
-  const matching = useMemo(() => (plan?.matches ?? []).filter((match) => (
-    filter === 'all' || match.confidence === filter
-  )), [plan, filter]);
-
-  const rows = useMemo(() => conversionRowsOf({
-    matches: matching,
-    dialogue: set?.dialogue ?? [],
-    accept,
-    forms,
-    reasons,
-    lineLabel: (id) => t('language-editor:names.line', { id }),
-  }), [matching, set, accept, forms, reasons, t]);
+  const rows = useConversionRows({ plan, set, accept, forms, filter });
 
   const formOptions = useMemo(
     () => names.rules.forms.filter((spec) => spec.id !== MENU_FORM).map((spec) => ({ value: spec.id, label: spec.label })),

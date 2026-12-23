@@ -1,11 +1,11 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../../types';
-import type { RefToken } from '../../tokens/parse-ref';
+import type { RefToken } from '../../tokens/parse-ref.type';
 import type { GrammarRules } from '../grammar/grammar.type';
 import type { NameIndex } from '../resolve/name-index.type';
-import { baselineText, nameText } from '../resolve/name-text';
-
-type ChangedName = { key: string; text: string };
+import { baselineText } from '../resolve/baseline-text';
+import { nameText } from '../resolve/name-text';
+import type { ChangedName } from './fit.type';
 
 const changedOf = (token: RefToken, index: NameIndex, rules: GrammarRules): ChangedName | null => {
   const text = nameText(index, token, rules);
@@ -23,4 +23,3 @@ const changedNames = (tokens: Token[], index: NameIndex, rules: GrammarRules): C
 };
 
 export { changedNames };
-export type { ChangedName };

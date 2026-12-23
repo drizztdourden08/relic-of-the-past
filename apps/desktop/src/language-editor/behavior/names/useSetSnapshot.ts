@@ -7,7 +7,6 @@ import { withKeptParts } from '../language-set-edits';
 import type { SetApply } from '../set-edits.type';
 import type { SetSnapshot, SnapshotChange } from './names.type';
 
-/* Every bulk change keeps a copy of the set first. A copy that cannot be written stops the change. */
 const useSetSnapshot = (set: LanguageSet | null, apply: SetApply): SetSnapshot => {
   const [undoable, setUndoable] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);

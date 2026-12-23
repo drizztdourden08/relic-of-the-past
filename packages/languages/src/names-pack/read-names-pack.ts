@@ -2,10 +2,10 @@
 import { NAMES_FILES } from '@rotp/hub-contracts';
 import { isZip, unzip } from '@rotp/roms';
 import type { ArchiveEntry } from '@rotp/roms';
+import { isNamePack } from './is-name-pack';
 import type { NamePackFile } from './names-pack.type';
-import { isNamePack, validateNamesPack } from './validate-names-pack';
-
-const MAX_REPORTED = 5;
+import { MAX_REPORTED } from './read-names-pack.constants';
+import { validateNamesPack } from './validate-names-pack';
 
 const readEntries = async (bytes: Uint8Array): Promise<ArchiveEntry[]> => {
   if (!isZip(bytes)) throw new Error('That file is not a names pack. A .rnames file is an archive, and this one is not.');

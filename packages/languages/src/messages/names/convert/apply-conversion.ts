@@ -5,9 +5,11 @@ import type { GrammarRules } from '../grammar/grammar.type';
 import { rulesFor } from '../grammar/rules-for';
 import { valueText } from '../resolve/value-text';
 import type { ConversionPlan, ConversionResult, NameMatch } from './convert.type';
-import { ensureRow, rowsOf, setForm } from './name-rows';
-import type { NameRows } from './name-rows';
+import { ensureRow } from './ensure-row';
+import type { NameRows } from './name-rows.type';
 import { replaceMatch } from './replace-match';
+import { rowsOf } from './rows-of';
+import { setForm } from './set-form';
 
 const rightToLeft = (a: NameMatch, b: NameMatch): number => (b.tokenIndex - a.tokenIndex) || (b.at - a.at);
 

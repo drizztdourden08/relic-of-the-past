@@ -1,14 +1,8 @@
 /* @layer shared-game @kind logic */
 import type { TextLimit } from '../../text/types';
 import { ITEM_LIMIT } from '../../text/catalog/pause-names.constants';
-
-type MenuFit = {
-  status: 'fits' | 'too-long' | 'bad-glyph';
-  lines: string[];
-  detail?: string;
-};
-
-const MENU_GLYPH = /^[A-Z -]$/;
+import { MENU_GLYPH } from './fit-menu-name.constants';
+import type { MenuFit } from './fit.type';
 
 const wrapWords = (text: string, max: number): string[] | null => {
   const lines: string[] = [];
@@ -34,4 +28,3 @@ const fitMenuName = (text: string, limit: TextLimit = ITEM_LIMIT): MenuFit => {
 };
 
 export { fitMenuName };
-export type { MenuFit };

@@ -1,16 +1,9 @@
 /* @layer renderer-components @kind hook */
-import type { DialogueEntry, GlyphMetrics } from '@rotp/languages';
-import type { LanguageEditorState } from '../language-editor.type';
 import {
   useConversion, useIssueRows, useNameEditor, useNamePreview, useNameUses, useNamesTab, useSetIssues,
   useSetSnapshot,
 } from './names';
-
-type NamesViewParams = {
-  editor: LanguageEditorState;
-  dialogue: DialogueEntry[];
-  metrics: GlyphMetrics | null;
-};
+import type { NamesViewParams } from './names-view.type';
 
 const useNamesView = (params: NamesViewParams) => {
   const { editor, dialogue, metrics } = params;
@@ -28,4 +21,3 @@ const useNamesView = (params: NamesViewParams) => {
 };
 
 export { useNamesView };
-export type { NamesViewParams };

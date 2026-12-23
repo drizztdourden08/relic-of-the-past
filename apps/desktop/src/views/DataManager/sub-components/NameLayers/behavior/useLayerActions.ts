@@ -7,14 +7,8 @@ import { extractAssets } from '@app/storage/assets-store';
 import { duplicateLanguageSet, getLanguageSet, listLanguageSets, saveLanguageSet } from '@app/storage/languages-store';
 import { exportNamesPack } from '@app/storage/names-packs-store';
 import { updateProfile } from '@app/storage/profile-store';
-import { readPacks } from './useLayerState';
-
-type LayerActionsParams = {
-  packId: string;
-  profile: Profile | null;
-  order: readonly string[];
-  onSetCreated: () => Promise<void>;
-};
+import type { LayerActionsParams } from '../NameLayers.type';
+import { readPacks } from './read-packs';
 
 const freeSetId = (taken: ReadonlySet<string>, stem: string): string => {
   let n = 1;

@@ -1,12 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
-import type { ConversionTableWords, FitReportWords } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
-
-type ReviewWords = {
-  conversion: ConversionTableWords;
-  report: FitReportWords;
-};
+import type { ReviewWords } from './review-words.type';
 
 const useReviewWords = (): ReviewWords => {
   const t = useT();

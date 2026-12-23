@@ -1,13 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { NameCategory, NameDeclaration, RecordLink } from '../../variables/types';
-
-type DeclareOptions = {
-  menuSlots?: string[];
-  items?: string[];
-  places?: string[];
-  checks?: string[];
-  screens?: string[];
-};
+import type { DeclareOptions } from './declare-name.type';
 
 const linksOf = (kind: RecordLink['kind'], ids: string[] | undefined): RecordLink[] =>
   (ids ?? []).map((id) => ({ kind, id }));

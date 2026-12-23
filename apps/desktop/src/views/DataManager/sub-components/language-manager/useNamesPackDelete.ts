@@ -1,11 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useT } from '@drizztdourden08/brock-react';
-import type { NamePackSummary } from '@rotp/languages';
 import { removeNamesPack } from '@app/storage/names-packs-store';
 import { usePackRemoval } from '../pack-removal/usePackRemoval';
-import type { PackRemovalBase } from '../pack-removal/pack-removal.type';
-
-type NamesPackDeleteParams = PackRemovalBase & { packs: NamePackSummary[] };
+import type { NamesPackDeleteParams } from './names-pack-actions.type';
 
 const useNamesPackDelete = ({ packs, ...params }: NamesPackDeleteParams) => {
   const t = useT();

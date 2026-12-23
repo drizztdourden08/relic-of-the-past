@@ -9,13 +9,17 @@ const matchesQuery = (row: NameListRow, needle: string): boolean => (
   || (row.was ?? '').toLowerCase().includes(needle)
 );
 
+const matchesToggles = (row: NameListRow, filter: NameRowFilter): boolean => {
+  if (filter.changed && row.state !== 'changed' && row.was === null) return false;
+  if (filter.problem && row.state !== 'problem') return false;
+  return !(filter.unused && row.lines > 0);
+};
+
 const filterNameRows = (rows: NameListRow[], filter: NameRowFilter): NameListRow[] => {
   const needle = filter.query.trim().toLowerCase();
   return rows.filter((row) => {
     if (filter.category !== 'all' && row.category !== filter.category) return false;
-    if (filter.changed && row.state !== 'changed' && row.was === null) return false;
-    if (filter.problem && row.state !== 'problem') return false;
-    if (filter.unused && row.lines > 0) return false;
+    if (!matchesToggles(row, filter)) return false;
     return needle.length === 0 || matchesQuery(row, needle);
   });
 };

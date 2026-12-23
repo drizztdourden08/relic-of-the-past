@@ -3,11 +3,9 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import { loadRom } from '@rotp/asset-extraction/node';
 import type { RomData } from '@rotp/asset-extraction';
+import { READY_LANGUAGES, ROM_FILE_RE } from './build-ready-sets.constants';
 import { readySetFiles } from './ready-set-files';
 import type { ReadySetsParams, ReadySetsResult } from './ready-sets.type';
-
-const READY_LANGUAGES: readonly string[] = ['us', 'en'];
-const ROM_FILE_RE = /\.(sfc|smc)$/i;
 
 const assertOutsideRepository = (outDir: string): void => {
   let dir = resolve(outDir);

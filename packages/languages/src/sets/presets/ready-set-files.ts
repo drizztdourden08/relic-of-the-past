@@ -10,9 +10,8 @@ import { RLANG_EXTENSION } from '../rlang-format';
 import { extractRomPack } from '../rom-language';
 import { saveSet } from '../write';
 import { memoryFiles } from './memory-files';
+import { PRESET_PREFIX } from './ready-set-files.constants';
 import type { ReadySetFile } from './ready-sets.type';
-
-const PRESET_PREFIX = 'builtin-';
 
 const readySetFiles = async (rom: RomData): Promise<ReadySetFile[]> => {
   const files = memoryFiles();

@@ -1,14 +1,8 @@
 /* @layer shared-game @kind logic */
-import type { MatchReason, MatchVerdict, SearchPhrase } from './convert.type';
-import { endsWord, startsWord } from './word-edges';
-
-type ClassifyInput = {
-  run: string;
-  at: number;
-  phrase: SearchPhrase;
-  shared: boolean;
-  inflected: boolean;
-};
+import type { ClassifyInput } from './classify-match.type';
+import type { MatchReason, MatchVerdict } from './convert.type';
+import { endsWord } from './ends-word';
+import { startsWord } from './starts-word';
 
 const check = (reason: MatchReason): MatchVerdict => ({ confidence: 'check', reason });
 

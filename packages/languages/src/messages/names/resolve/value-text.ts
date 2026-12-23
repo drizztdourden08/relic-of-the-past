@@ -1,11 +1,9 @@
 /* @layer shared-game @kind logic */
-import type { RefCasing } from '../../types';
-import type { FormId, NameValue } from '../../variables/types';
+import type { NameValue } from '../../variables/types';
 import { BASE_FORM } from '../grammar/grammar.constants';
 import type { GrammarRules } from '../grammar/grammar.type';
 import { applyCasing } from './apply-casing';
-
-type TextShape = { form?: FormId; casing?: RefCasing };
+import type { TextShape } from './value-text.type';
 
 const valueText = (value: NameValue, shape: TextShape, rules: GrammarRules): string => {
   const form = shape.form ?? BASE_FORM;
@@ -14,4 +12,3 @@ const valueText = (value: NameValue, shape: TextShape, rules: GrammarRules): str
 };
 
 export { valueText };
-export type { TextShape };

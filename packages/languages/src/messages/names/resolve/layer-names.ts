@@ -3,13 +3,9 @@ import type { NameDeclaration, SetNameVariable } from '../../variables/types';
 import { originalValue } from '../catalog/original-value';
 import type { LanguageFamily } from '../grammar/grammar.type';
 import { languageFamily } from '../grammar/language-family';
+import { declarationOf } from './declaration-of';
 import type { NameEntry, NameIndex, NameLayer } from './name-index.type';
 import type { NameLayers, PackNames } from './name-layers.type';
-
-const declarationOf = (row: SetNameVariable): NameDeclaration => {
-  const { key, category, label, origin, menuSlots, records, note } = row;
-  return { key, category, label, origin, menuSlots, records, ...(note === undefined ? {} : { note }) };
-};
 
 const packLayers = (packs: PackNames[], family: LanguageFamily | null, key: string): NameLayer[] => {
   if (family === null) return [];

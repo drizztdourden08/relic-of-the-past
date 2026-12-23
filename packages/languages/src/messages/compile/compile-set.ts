@@ -10,10 +10,9 @@ import { bakedNamedTexts } from './baked-named-texts';
 import { bakedTexts } from './baked-texts';
 import { compileJapaneseSet } from './compile-japanese-set';
 import { compileScreens } from './compile-screens';
+import type { NamedParts } from './compile-set.type';
 import { NON_BASE_INDEX } from './compile.constants';
 import { nameBakeOf } from './name-bake';
-
-type NamedParts = { texts: string[]; screens: LanguageSet['screens'] };
 
 const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, names: NameBakeOptions): NamedParts => {
   const dialogue = bakedNamedTexts(set, bake, metrics);

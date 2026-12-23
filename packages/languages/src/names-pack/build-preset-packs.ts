@@ -1,9 +1,8 @@
 /* @layer shared-storage @kind logic */
 import { namePresets } from '../data/name-presets';
+import type { PresetPackFile } from './build-preset-packs.type';
 import { RNAMES_EXTENSION } from './names-pack.constants';
 import { writeNamePack } from './write-names-pack';
-
-type PresetPackFile = { id: string; name: string; bytes: Uint8Array };
 
 const buildPresetPacks = async (): Promise<PresetPackFile[]> => {
   const files: PresetPackFile[] = [];
@@ -14,4 +13,3 @@ const buildPresetPacks = async (): Promise<PresetPackFile[]> => {
 };
 
 export { buildPresetPacks };
-export type { PresetPackFile };

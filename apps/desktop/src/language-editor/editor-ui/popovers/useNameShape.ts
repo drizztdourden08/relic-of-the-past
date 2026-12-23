@@ -2,9 +2,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { BASE_FORM, MENU_FORM, rulesFor } from '@rotp/languages';
 import { useT } from '@drizztdourden08/brock-react';
+import { AS_WRITTEN } from './name-shape.constants';
 import type { NameShape, ShapeOption } from './VariablePopover.type';
-
-const AS_WRITTEN = 'none';
 
 const useNameShape = (language: string) => {
   const t = useT();

@@ -5,8 +5,7 @@ import type { LanguageSet, NameTable } from '@rotp/languages';
 import { listProfiles } from '@app/storage/profile-store';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { platformFiles } from '@app/storage/platform-files';
-
-type ProfileText = { languageId: string; namePacks: string[] };
+import type { ProfileText } from './load-name-table.type';
 
 const textByProfile = new Map<string, Promise<ProfileText | null>>();
 const tableByText = new Map<string, Promise<NameTable | null>>();

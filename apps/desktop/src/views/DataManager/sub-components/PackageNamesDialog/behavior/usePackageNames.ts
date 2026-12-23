@@ -3,18 +3,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getPlatform, useT } from '@drizztdourden08/brock-react';
 import { RNAMES_EXTENSION, pickFreePackId, slugPackId, writeNamePack } from '@rotp/languages';
 import type { LanguageSet, PackScope } from '@rotp/languages';
-import { getLanguageSet } from '@app/storage/languages-store';
 import { writeNamesPack } from '@app/storage/names-packs-store';
 import { platformFiles } from '@app/storage/platform-files';
-import { buildPack, canPackage, countNames, countOwnNames } from './build-pack';
-
-type PackageNamesParams = { open: boolean; initialSetId: string | null; onSaved: (id: string) => void };
+import type { PackageNamesParams } from '../PackageNamesDialog.type';
+import { buildPack } from './build-pack';
+import { canPackage } from './can-package';
+import { countNames } from './count-names';
+import { countOwnNames } from './count-own-names';
+import { usePackageSources } from './usePackageSources';
 
 const usePackageNames = ({ open, initialSetId, onSaved }: PackageNamesParams) => {
   const t = useT();
   const [setId, setSetId] = useState<string | null>(initialSetId);
-  const [set, setSet] = useState<LanguageSet | null>(null);
-  const [extraSets, setExtraSets] = useState<LanguageSet[]>([]);
   const [title, setTitle] = useState('');
   const [scope, setScope] = useState<PackScope>('changed');
   const [includeOwn, setIncludeOwn] = useState(true);
@@ -23,25 +23,7 @@ const usePackageNames = ({ open, initialSetId, onSaved }: PackageNamesParams) =>
 
   useEffect(() => { if (open) { setSetId(initialSetId); setStatus(null); } }, [open, initialSetId]);
 
-  useEffect(() => {
-    let live = true;
-    setSet(null);
-    setExtraSets([]);
-    if (!open || !setId) return undefined;
-    void getLanguageSet(setId).then((next) => {
-      if (!live || !next) return;
-      setSet(next);
-      setTitle((prev) => prev || t('data-manager:package-names.default-title', { name: next.name }));
-    }).catch(() => undefined);
-    return () => { live = false; };
-  }, [open, setId, t]);
-
-  const addSet = useCallback((id: string) => {
-    void getLanguageSet(id).then((next) => {
-      if (next && canPackage(next)) setExtraSets((prev) => (prev.some((one) => one.id === id) ? prev : [...prev, next]));
-    }).catch(() => undefined);
-  }, []);
-  const removeSet = useCallback((id: string) => setExtraSets((prev) => prev.filter((one) => one.id !== id)), []);
+  const { set, extraSets, addSet, removeSet } = usePackageSources({ open, setId, setTitle });
 
   const counts = useMemo(() => ({
     changed: set ? countNames(set, 'changed') : 0,

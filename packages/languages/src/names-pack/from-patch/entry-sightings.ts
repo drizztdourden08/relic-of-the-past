@@ -2,7 +2,8 @@
 import type { DialogueEntry } from '../../messages';
 import { BASE_FORM } from '../../messages/names';
 import { MAX_NAME_GLYPHS } from '../names-pack.constants';
-import { entryPattern, flatText } from './entry-pattern';
+import { entryPattern } from './entry-pattern';
+import { flatText } from './flat-text';
 import type { NameSighting } from './from-patch.type';
 
 const entrySightings = (base: DialogueEntry, patched: DialogueEntry): NameSighting[] | null => {

@@ -1,9 +1,10 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { namePreset } from '../../data/name-presets';
+import { isNamePack } from '../is-name-pack';
 import type { NamePack } from '../names-pack.type';
-import { isNamePack } from '../validate-names-pack';
-import { isValidPackId, namesPackFile } from './names-pack-paths';
+import { isValidPackId } from './is-valid-pack-id';
+import { namesPackFile } from './names-pack-file';
 import { MAX_NAMES_JSON_BYTES } from './names-store.constants';
 
 const parse = (bytes: Uint8Array): unknown => {

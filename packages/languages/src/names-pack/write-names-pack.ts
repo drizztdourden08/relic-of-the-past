@@ -4,8 +4,7 @@ import { zipEntries } from '@rotp/roms';
 import type { ZipEntry } from '@rotp/roms';
 import type { NamePack } from './names-pack.type';
 import { validateNamesPack } from './validate-names-pack';
-
-const JSON_INDENT = 2;
+import { JSON_INDENT } from './write-names-pack.constants';
 
 const writeNamePack = async (pack: NamePack, license = ''): Promise<Uint8Array> => {
   const first = validateNamesPack(pack)[0];

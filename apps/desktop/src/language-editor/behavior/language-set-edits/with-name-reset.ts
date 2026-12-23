@@ -7,7 +7,6 @@ const copyOf = (value: NameValue): NameValue => ({
   ...(value.forms ? { forms: { ...value.forms } } : {}),
 });
 
-/* Puts a name back to what the set started with. A row with nothing behind it goes away. */
 const withNameReset = (set: LanguageSet, key: string): LanguageSet => {
   const rows = set.nameVariables ?? [];
   const row = rows.find((candidate) => candidate.key === key);

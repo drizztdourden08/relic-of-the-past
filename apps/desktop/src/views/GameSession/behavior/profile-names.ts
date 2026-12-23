@@ -6,8 +6,7 @@ import { datHasLanguage } from '@app/game/dat-has-language';
 import { log } from '@app/log-bus';
 import * as assetsStore from '@app/storage/assets-store';
 import { platformFiles } from '@app/storage/platform-files';
-
-type ProfileNames = { buffer: ArrayBuffer; language: string | undefined; namePacks: PackNames[] };
+import type { ProfileNames } from './profile-names.type';
 
 const triedCodes = new Set<string>();
 

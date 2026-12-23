@@ -2,7 +2,7 @@
 import type { Token } from '../../types';
 import { BASE_FORM } from '../grammar/grammar.constants';
 import type { NameMatch } from './convert.type';
-import { splitsOf } from './scan-break';
+import { splitsOf } from './splits-of';
 
 const refOf = (match: NameMatch): Token => ({
   t: 'ref',

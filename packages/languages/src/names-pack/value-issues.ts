@@ -1,13 +1,8 @@
 /* @layer shared-storage @kind logic */
+import { isRecord } from './is-record';
 import { MAX_FORMS, MAX_NAME_GLYPHS } from './names-pack.constants';
 import type { NamePackIssue } from './names-pack.type';
-
-const GENDERS: readonly unknown[] = ['m', 'f', 'n'];
-const NUMBERS: readonly unknown[] = ['sg', 'pl'];
-const BAD_TEXT = `empty, not text, or over ${MAX_NAME_GLYPHS} glyphs`;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+import { BAD_TEXT, GENDERS, NUMBERS } from './value-issues.constants';
 
 const isNameText = (value: unknown): boolean =>
   typeof value === 'string' && value.length > 0 && [...value].length <= MAX_NAME_GLYPHS;
@@ -42,4 +37,4 @@ const valueIssues = (value: unknown, path: string): NamePackIssue[] => {
   ];
 };
 
-export { isRecord, valueIssues };
+export { valueIssues };

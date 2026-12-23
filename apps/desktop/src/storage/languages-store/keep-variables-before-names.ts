@@ -2,8 +2,7 @@
 import { SET_FILES } from '@rotp/hub-contracts';
 import { setDir } from '@rotp/languages';
 import { platformFiles } from '../platform-files';
-
-const BEFORE_NAMES_FILE = 'variables.before-names.json';
+import { BEFORE_NAMES_FILE } from './languages-store.constants';
 
 const settled = new Set<string>();
 
@@ -17,7 +16,6 @@ const holdsNameRows = (raw: string): boolean => {
   }
 };
 
-/* Copies the variables file aside once, before the first save that stores old variables as names. */
 const keepVariablesBeforeNames = async (id: string): Promise<void> => {
   if (settled.has(id)) return;
   const files = platformFiles();

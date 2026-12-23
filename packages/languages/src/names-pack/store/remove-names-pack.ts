@@ -1,7 +1,7 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
 import { isNamePresetId } from '../../data/name-presets';
-import { namesPackDir } from './names-pack-paths';
+import { namesPackDir } from './names-pack-dir';
 
 const removeNamesPack = async (files: FileStore, id: string): Promise<void> => {
   if (isNamePresetId(id)) return;

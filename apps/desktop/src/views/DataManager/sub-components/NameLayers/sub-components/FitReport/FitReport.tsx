@@ -2,9 +2,7 @@
 import { useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Button, Inline, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
-import type { LayerReport } from '@rotp/languages';
-
-type FitReportProps = { report: LayerReport };
+import type { FitReportProps } from './FitReport.type';
 
 const FitReport = ({ report }: FitReportProps) => {
   const t = useT();

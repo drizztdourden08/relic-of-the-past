@@ -12,8 +12,7 @@ import { NamesFromPatch } from './language-manager/NamesFromPatch';
 import { useLanguageDelete } from './language-manager/useLanguageDelete';
 import { useLanguageManagerDisplay } from './language-manager/useLanguageManagerDisplay';
 import { useLanguageSets } from './language-manager/useLanguageSets';
-import { useNamesPackDelete } from './language-manager/useNamesPackDelete';
-import { useNamesPackImport } from './language-manager/useNamesPackImport';
+import { useNamesPackActions } from './language-manager/useNamesPackActions';
 import { useNamesPacks } from './language-manager/useNamesPacks';
 import type { LanguageManagerProps } from './LanguageManager.type';
 import { LanguageEditor } from '../../../language-editor';
@@ -30,7 +29,6 @@ const LanguageManager = (props: LanguageManagerProps) => {
   const [packaging, setPackaging] = useState(false);
   const [fromPatch, setFromPatch] = useState(false);
   const selectSet = useCallback((id: string | null) => { setSelectedPack(null); setSelected(id); }, [setSelectedPack, setSelected]);
-  const selectPack = useCallback((id: string | null) => { if (id) setSelected(null); setSelectedPack(id); }, [setSelectedPack, setSelected]);
   const flow = useCreateFlow({ onSelect: selectSet });
   const { pack: installed, packFor } = useInstalledKind('language', selected);
   const { confirmUninstall, uninstallError } = useConfirmUninstall(onDeleteConfirm);
@@ -38,12 +36,9 @@ const LanguageManager = (props: LanguageManagerProps) => {
     selected, setSelected, refresh, packFor, confirmUninstall, onDeleteConfirm,
   });
 
-  const { packFor: namesPackFor } = useInstalledKind('names', selectedPack);
-  const { handleDelete: handlePackDelete } = useNamesPackDelete({
-    packs, selected: selectedPack, setSelected: selectPack, refresh: refreshPacks, packFor: namesPackFor, confirmUninstall, onDeleteConfirm,
+  const { selectPack, namesPackFor, handlePackDelete, handlePackSaved, importPack, importError } = useNamesPackActions({
+    packs, selectedPack, setSelectedPack, setSelected, refreshPacks, confirmUninstall, onDeleteConfirm,
   });
-  const handlePackSaved = useCallback((id: string) => { void refreshPacks().then(() => selectPack(id)); }, [refreshPacks, selectPack]);
-  const { importPack, importError } = useNamesPackImport(handlePackSaved);
 
   const { setLabel, isInstalled, ownSets } = useLanguageManagerDisplay({ languages, packFor });
 

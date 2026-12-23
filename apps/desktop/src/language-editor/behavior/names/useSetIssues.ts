@@ -7,7 +7,6 @@ import type { SetIssues, SetIssuesParams } from './names.type';
 
 const isBlocking = (fit: FitResult): boolean => fit.status === 'too-long' || fit.status === 'bad-glyph';
 
-/* The whole-set fit runs after edits settle, never on each keystroke. */
 const useSetIssues = (params: SetIssuesParams): SetIssues => {
   const { set, names, metrics, terms, issues } = params;
   const [fits, setFits] = useState<FitResult[]>(NO_FITS);

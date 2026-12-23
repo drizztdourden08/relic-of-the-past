@@ -1,17 +1,9 @@
 /* @layer renderer-components @kind logic */
 import { BASE_FORM, printRef } from '@rotp/languages';
-import type { DialogueEntry, MatchReason, NameMatch } from '@rotp/languages';
+import type { DialogueEntry, NameMatch } from '@rotp/languages';
 import type { ConversionRow } from '@rotp/design/packs';
 import { CONTEXT_GLYPHS } from './names.constants';
-
-type ConversionRowsParams = {
-  matches: NameMatch[];
-  dialogue: DialogueEntry[];
-  accept: Record<string, boolean>;
-  forms: Record<string, string>;
-  reasons: Record<MatchReason, string>;
-  lineLabel: (entryId: number) => string;
-};
+import type { ConversionRowsParams } from './conversion-rows.type';
 
 const contextOf = (entry: DialogueEntry | undefined, match: NameMatch): { before: string; after: string } => {
   const token = entry?.tokens[match.tokenIndex];
@@ -33,6 +25,7 @@ const conversionRowsOf = (params: ConversionRowsParams): ConversionRow[] => {
       ...contextOf(entries.get(match.entryId), match),
       found: match.text,
       becomes: printRef({
+        t: 'ref',
         key: match.key,
         ...(form === BASE_FORM ? {} : { form }),
         ...(match.casing === undefined ? {} : { casing: match.casing }),
@@ -46,4 +39,3 @@ const conversionRowsOf = (params: ConversionRowsParams): ConversionRow[] => {
 };
 
 export { conversionRowsOf };
-export type { ConversionRowsParams };

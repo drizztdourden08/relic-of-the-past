@@ -1,11 +1,9 @@
 /* @layer shared-game @kind logic */
-import type { PauseTable } from '@rotp/asset-extraction';
 import { menuSlotRef } from '../names/menu/menu-slot';
 import {
   BOTTLE_COUNT, FIRST_BOTTLE_CONTENT, FIRST_BOTTLE_ENTRY, ITEM_SLOTS,
 } from '../pack-set/names-from-screens.constants';
-
-type PauseSlot = { table: PauseTable; entry: number };
+import type { PauseSlot } from './pause-slot.type';
 
 const pauseSlotOf = (slot: string): PauseSlot | null => {
   const ref = menuSlotRef(slot);
@@ -20,4 +18,3 @@ const pauseSlotOf = (slot: string): PauseSlot | null => {
 };
 
 export { pauseSlotOf };
-export type { PauseSlot };

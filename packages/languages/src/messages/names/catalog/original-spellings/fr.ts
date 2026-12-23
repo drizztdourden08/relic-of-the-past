@@ -1,5 +1,6 @@
 /* @layer shared-game @kind data */
 import type { NameValue } from '../../../variables/types';
+import { UNCHANGED_NAMES } from './unchanged-names';
 
 const SPELLINGS_FR: Record<string, NameValue> = {
   bow: { base: 'Arc', grammar: { gender: 'm', elides: true } },
@@ -55,12 +56,7 @@ const SPELLINGS_FR: Record<string, NameValue> = {
   lanmolas: { base: 'Lanmolas' },
   moldorm: { base: 'Moldorm' },
   'helmasaur-king': { base: 'Roi Helmasaur', grammar: { gender: 'm' } },
-  arrghus: { base: 'Arrghus' },
-  mothula: { base: 'Mothula' },
-  kholdstare: { base: 'Kholdstare' },
-  vitreous: { base: 'Vitreous' },
-  trinexx: { base: 'Trinexx' },
-  hyrule: { base: 'Hyrule' },
+  ...UNCHANGED_NAMES,
   'hyrule-castle': { base: "Château d'Hyrule", grammar: { gender: 'm' } },
   'kakariko-village': { base: 'Village Cocorico', grammar: { gender: 'm' } },
   'death-mountain': { base: 'Montagne de la Mort', grammar: { gender: 'f' } },

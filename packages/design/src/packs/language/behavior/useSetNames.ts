@@ -3,8 +3,7 @@ import { useMemo } from 'react';
 import type { LanguageSet } from '@rotp/languages';
 import { setNamesOf } from './set-names';
 import type { SetNames } from './set-names';
-
-const EMPTY_SET = { base: '' };
+import { EMPTY_SET } from './set-names.constants';
 
 const useSetNames = (set: LanguageSet | null): SetNames => {
   const base = set?.base;

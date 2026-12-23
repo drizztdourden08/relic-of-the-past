@@ -1,4 +1,4 @@
-/* @layer shared-game @kind data */
+/* @layer shared-game @kind constants */
 import type { NameDeclaration } from '../../variables/types';
 import { declareName } from './declare-name';
 

@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { BASE_FORM } from '../names/grammar/grammar.constants';
-import type { RefToken } from './parse-ref';
+import type { RefToken } from './parse-ref.type';
 
 const printRef = (token: RefToken): string => {
   const { key, form, casing } = token;

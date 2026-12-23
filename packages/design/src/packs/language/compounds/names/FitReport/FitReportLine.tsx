@@ -14,7 +14,7 @@ const FitReportLine = (props: FitReportRowProps) => {
       <TableCell><Text as="span">{row.where}</Text></TableCell>
       <TableCell><Status tone={row.tone}>{row.problem}</Status></TableCell>
       <TableCell><Text as="span" variant="caption" tone="muted">{row.names}</Text></TableCell>
-      <TableCell align="end">
+      <TableCell align="right">
         {entryId === null || !onOpen ? null : (
           <Button variant="quiet" size="sm" onClick={handleOpen}>{words.open}</Button>
         )}
