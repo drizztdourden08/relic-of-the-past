@@ -16,6 +16,10 @@ export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
 export {
+  ALL_SAVE_FIELDS, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, readField, writeField,
+} from '../../save-file/save-fields';
+export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
+export {
   BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SLOT_BYTES, SRAM_BYTES, SRAM_SLOTS, copySlot, copySlotBetween,
   eraseSlot, fixBlockChecksum, mirrorMatches, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock,
 } from '../../save-file/sram-codec';
