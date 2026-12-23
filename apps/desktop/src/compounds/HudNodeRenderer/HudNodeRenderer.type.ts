@@ -1,12 +1,12 @@
 /* @layer renderer-hud @kind types */
 import type { HeartMode } from '../../primitives/HudHeart';
 import type { HudCountdownVariant } from '../HudCountdown';
-import type { PlacedNode, HudElementSpec } from '@rotp/hud';
+import type { PlacedNode, HudElementSpec, HudWordsReader } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
 import type { GlyphSource } from '@rotp/input-mapping';
 import type { HudMenuDrawing } from './hud-menu-drawing.type';
 
-type HudGlyphSpec = Extract<HudElementSpec, { type: 'glyph' }>;
+type HudGlyphSpec = Omit<Extract<HudElementSpec, { type: 'glyph' }>, 'slot'> & { slot?: SlotIndex };
 
 type HudSlotRole = 'item' | 'sword' | 'action' | 'none';
 
@@ -58,7 +58,7 @@ interface HudNodeRendererProps {
   onSlotPress?: (slot: SlotIndex) => void;
   dataScope?: Readonly<Record<string, number>>;
   clockOverrideMs?: number | null;
-  palette?: Readonly<Record<string, string>>;
+  words?: HudWordsReader;
   menu?: HudMenuDrawing;
 }
 

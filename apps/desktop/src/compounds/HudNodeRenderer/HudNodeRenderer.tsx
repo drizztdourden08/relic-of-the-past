@@ -1,56 +1,39 @@
 /* @layer renderer-hud @kind component */
-import { HudBox } from '../../primitives/HudBox';
-import { drawOrigin } from './behavior/draw-origin';
-import { plateBox } from './behavior/plate-box';
-import { HudNodeArt } from './sub-components/HudNodeArt';
-import { useHudNodeMotion } from './behavior/useHudNodeMotion';
-import { resolveNodeStyle } from './behavior/resolve-node-style';
+import type { PlacedNode } from '@rotp/hud';
 import { EMPTY_SCOPE, ORIGIN } from './HudNodeRenderer.constants';
 import type { HudNodeRendererProps } from './HudNodeRenderer.type';
-import type { HudNode } from '@rotp/hud';
-import type { SlotIndex } from '@rotp/game-data';
-
-const slotOf = (node: HudNode): SlotIndex | null => {
-  if (node.kind !== 'element') return null;
-  const spec = node.element;
-  if (spec.type === 'slot') return spec.index;
-  if (spec.type === 'glyph' && spec.slot !== undefined) return spec.slot;
-  return null;
-};
+import { useDrawnNodes } from './behavior/drawn/useDrawnNodes';
+import { slotOf } from './behavior/slot-of';
+import { useHudNodeMotion } from './behavior/useHudNodeMotion';
+import { HudClassicNode } from './sub-components/HudClassicNode';
+import { HudDrawnNode } from './sub-components/HudDrawnNode';
+import { HudVeil } from './sub-components/HudVeil';
 
 const HudNodeRenderer = (props: HudNodeRendererProps) => {
-  const {
-    nodes, scale, content, spritesBase, origin = ORIGIN, onSlotPress, dataScope = EMPTY_SCOPE, clockOverrideMs,
-  } = props;
-  const motion = useHudNodeMotion(nodes, dataScope, scale, clockOverrideMs);
+  const { nodes, scale, origin = ORIGIN, onSlotPress, dataScope = EMPTY_SCOPE, clockOverrideMs, menu } = props;
+  const { drawn, contextOf, kindOf } = useDrawnNodes(nodes, menu !== undefined);
+  const motion = useHudNodeMotion({
+    nodes: drawn, dataScope, displayScale: scale, clockOverrideMs, isDrawn: (placed) => kindOf(placed) === 'drawn',
+  });
+  const surface = { ...props, origin, dataScope };
+
+  const pressOf = ({ node }: PlacedNode): (() => void) | undefined => {
+    const slot = onSlotPress ? slotOf(node, dataScope) : null;
+    return slot === null ? undefined : () => onSlotPress?.(slot);
+  };
 
   return (
     <>
+      {menu?.veil && <HudVeil veil={menu.veil} scope={dataScope} scale={scale} />}
       {motion.renderNodes.map((placed) => {
-        if (placed.node.kind !== 'element') return null;
-        const slot = slotOf(placed.node);
-        const press = slot !== null && onSlotPress ? () => onSlotPress(slot) : undefined;
-        const at = drawOrigin(placed);
-        const plate = plateBox(placed, scale);
-
-        return (
-          <HudBox
-            key={placed.id}
-            onClick={press}
-            style={{
-              position: 'absolute',
-              left: (at.x - origin.x) * scale,
-              top: (at.y - origin.y) * scale,
-              opacity: motion.opacityFor(placed),
-              ...plate.css,
-              ...resolveNodeStyle(placed.node.style, dataScope, plate.unit),
-              ...motion.styleFor(placed),
-              ...(press ? { pointerEvents: 'auto' as const, cursor: 'pointer' } : {}),
-            }}
-          >
-            <HudNodeArt placed={placed} scale={scale} content={content} spritesBase={spritesBase} dataScope={dataScope} />
-          </HudBox>
-        );
+        const kind = kindOf(placed);
+        if (kind === 'none') return null;
+        const part = {
+          placed, surface, opacity: motion.opacityFor(placed), motionStyle: motion.styleFor(placed), press: pressOf(placed),
+        };
+        return kind === 'drawn'
+          ? <HudDrawnNode key={placed.id} {...part} context={contextOf(placed)} />
+          : <HudClassicNode key={placed.id} {...part} />;
       })}
     </>
   );

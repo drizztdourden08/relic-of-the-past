@@ -6,15 +6,14 @@ import { useNodeTransitionCss } from './useNodeTransitionCss';
 import { useReducedMotion } from './useReducedMotion';
 import type { CSSProperties } from 'react';
 import type { PlacedNode } from '@rotp/hud';
-import type { HudNodeMotionResult, MotionScope } from './hud-node-motion.type';
+import type { HudNodeMotionResult, MotionInput } from './hud-node-motion.type';
 
-const useHudNodeMotion = (
-  nodes: readonly PlacedNode[], dataScope: MotionScope, displayScale: number, clockOverrideMs?: number | null,
-): HudNodeMotionResult => {
+const useHudNodeMotion = (input: MotionInput): HudNodeMotionResult => {
+  const { nodes, dataScope, displayScale, clockOverrideMs } = input;
   const reducedMotion = useReducedMotion();
   const hasAnimation = nodes.some((p) => (p.node.animation?.length ?? 0) > 0);
   const nowMs = useMotionClock(hasAnimation && !reducedMotion, clockOverrideMs);
-  const transitionCss = useNodeTransitionCss(nodes, dataScope);
+  const transitionCss = useNodeTransitionCss(input);
   const { renderNodes, enterStyle, exitStyle, transitionCss: enterExitTransitionCss } = useEnterExit(nodes);
 
   const styleFor = (placed: PlacedNode): CSSProperties => {
