@@ -1,8 +1,8 @@
 /* @layer renderer-hud @kind types */
 import type { RefObject } from 'react';
-import type { HudCountdownSource, PlacedNode, Rect, Size } from '@rotp/hud';
+import type { HudCountdownSource, MeasureContext, PlacedNode, Rect, Size } from '@rotp/hud';
 import type { ModernBindings, SlotAssignment, SlotIndex } from '@rotp/game-data';
-import type { HudCountdownContent, HudVitalsContent } from '../../compounds/HudNodeRenderer';
+import type { HudCountdownContent, HudNodeContent, HudVitalsContent } from '../../compounds/HudNodeRenderer';
 
 interface HudLayoutViewProps {
   showAllChips?: boolean;
@@ -39,4 +39,12 @@ interface VitalsContent {
   spritesBase: string;
 }
 
-export type { ControlSchemeSlice, CountdownContent, HudLayoutViewProps, HudViewport, PlacedLayout, VitalsContent };
+interface HudDrawing {
+  signature: string;
+  ctx: MeasureContext;
+  art: { content: HudNodeContent; spritesBase: string; dataScope: Record<string, number>; scale: number };
+}
+
+export type {
+  ControlSchemeSlice, CountdownContent, HudDrawing, HudLayoutViewProps, HudViewport, PlacedLayout, VitalsContent,
+};

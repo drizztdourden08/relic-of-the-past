@@ -1,32 +1,30 @@
 /* @layer renderer-hud @kind component */
-import {
-  FLAT_BACKING_WIDTH, FLAT_EMPTY_BODY, FLAT_EMPTY_BODY_OPACITY, FLAT_OUTLINE_WIDTH, HEART_FILL, HEART_OUTLINE,
-  HEART_PATH,
-} from '../HudHeart.constants';
+import { HEART_PATH, HEART_UNITS_PER_PIXEL } from '../HudHeart.constants';
 import type { HeartLayersProps } from '../HudHeart.type';
 
-const FlatHeartLayers = ({ clipId, outline }: HeartLayersProps) => (
+const FlatHeartLayers = ({ clipId, colors, outline }: HeartLayersProps) => (
   <>
     <path
       d={HEART_PATH}
-      fill={FLAT_EMPTY_BODY}
-      fillOpacity={FLAT_EMPTY_BODY_OPACITY}
-      stroke={HEART_OUTLINE}
-      strokeWidth={FLAT_BACKING_WIDTH}
+      fill={colors.empty}
+      stroke={colors.rim}
+      strokeWidth={(outline?.rimWidth ?? 0) * HEART_UNITS_PER_PIXEL}
       strokeLinejoin="round"
     />
 
     <g clipPath={`url(#${clipId})`}>
-      <path d={HEART_PATH} fill={HEART_FILL} />
+      <path d={HEART_PATH} fill={colors.fill} />
     </g>
 
-    <path
-      d={HEART_PATH}
-      fill="none"
-      stroke={outline}
-      strokeWidth={FLAT_OUTLINE_WIDTH}
-      strokeLinejoin="round"
-    />
+    {outline && (
+      <path
+        d={HEART_PATH}
+        fill="none"
+        stroke={outline.color}
+        strokeWidth={outline.width * HEART_UNITS_PER_PIXEL}
+        strokeLinejoin="round"
+      />
+    )}
   </>
 );
 

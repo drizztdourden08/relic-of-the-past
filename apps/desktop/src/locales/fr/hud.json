@@ -22,9 +22,18 @@
   "variable.life-max.note": "Capacité, aussi en huitièmes. 8-160 (20 conteneurs = 160).",
   "variable.magic-current.note": "Puissance magique brute. 0-128, jauge pleine.",
   "variable.magic-max.note": "Constante de 128 pour l'instant ; présente pour qu'une disposition ne la fige jamais.",
+  "variable.notice-has-detail.note": "1 quand l'avis a une deuxième ligne.",
+  "variable.notice-has-picture.note": "1 quand l'avis a une image.",
+  "variable.notice-kind.note": "1 objet, 2 emplacement vérifié, 3 connexion, 4 lieu. Défini pour chaque avis ; 0 à l'écran.",
+  "variable.notice-tone.note": "0 neutre, 1 bon, 2 avertissement, 3 mauvais. Défini pour chaque avis.",
   "variable.rupee-current.note": "De 0 à rupee_max.",
   "variable.rupee-max.note": "Palier de bourse : 99, 999 ou 9999.",
   "variable.silver-arrows.note": "0 ou 1.",
   "variable.slot-count.note": "Nombre d'emplacements du schéma actif.",
+  "variable.streamer.note": "1 tant que le mode streamer est activé.",
+  "variable.item.note": "Valeur sauvegardée de cet objet : 0 si vous ne l'avez pas, plus haut pour une meilleure version.",
+  "variable.bottle.note": "Contenu de la bouteille : 0 pas de bouteille, 1 ou 2 vide, 3 rouge, 4 verte, 5 bleue, 6 fée, 7 abeille, 8 bonne abeille.",
+  "variable.pendant.note": "1 dès que vous avez ce pendentif.",
+  "variable.crystal.note": "1 dès que vous avez ce cristal.",
   "warning.reflow": "{id} : animer ''{property}'' peut déplacer les éléments voisins dans le conteneur de flux ''{parent}'' - les six autres propriétés (scale, opacity, x, y, rotate, tint) ne le peuvent jamais"
 }

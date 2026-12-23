@@ -11,8 +11,9 @@ const formatNumber = (n: number, format?: HudTextFormat): string => {
   return whole.padStart(digits, pad === 'zero' ? '0' : ' ');
 };
 
-const resolveTextContent = (spec: HudTextSpec, scope: Scope): string => (
-  typeof spec.value === 'string' ? spec.value : formatNumber(resolveValue(spec.value, scope), spec.format)
-);
+const resolveTextContent = (spec: HudTextSpec, scope: Scope): string => {
+  const text = typeof spec.value === 'string' ? spec.value : formatNumber(resolveValue(spec.value, scope), spec.format);
+  return spec.letterCase === 'upper' ? text.toUpperCase() : text;
+};
 
 export { resolveTextContent };

@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind data */
+import { OWNED_VARIABLES } from './owned-variables-table.constants';
 import type { HudCountdownSource, HudVariableDef } from './variables.type';
 
 const HUD_VARIABLES: readonly HudVariableDef[] = [
@@ -21,6 +22,12 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'countdown_active', note: { key: 'hud:variable.countdown-active.note' } },
   { name: 'countdown_seconds', note: { key: 'hud:variable.countdown-seconds.note' } },
   { name: 'countdown_frames', note: { key: 'hud:variable.countdown-frames.note' } },
+  { name: 'notice_kind', note: { key: 'hud:variable.notice-kind.note' } },
+  { name: 'notice_tone', note: { key: 'hud:variable.notice-tone.note' } },
+  { name: 'notice_has_detail', note: { key: 'hud:variable.notice-has-detail.note' } },
+  { name: 'notice_has_picture', note: { key: 'hud:variable.notice-has-picture.note' } },
+  { name: 'streamer', note: { key: 'hud:variable.streamer.note' } },
+  ...OWNED_VARIABLES,
 ];
 
 const HUD_SCOPE_EXTRAS = ['index', 'count', 'item'] as const;

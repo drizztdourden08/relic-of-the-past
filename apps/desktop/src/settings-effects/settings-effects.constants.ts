@@ -3,7 +3,8 @@ import type { GameSettings } from '@rotp/features';
 
 const HUD_STORE_KEYS: (keyof GameSettings)[] = [
   'hudMode', 'hudStyle', 'hudRatio', 'customHudAspectW', 'customHudAspectH', 'hudEnhancedParts',
-  'hudHeartMode', 'hudMagicMode', 'hudCountLayout', 'hudCountdownStyle', 'vanillaSafe', 'langPauseWords',
+  'hudHeartMode', 'hudMagicMode', 'hudCountLayout', 'hudCountdownStyle', 'hudStreamerMode',
+  'vanillaSafe', 'langPauseWords',
 ];
 
 const CONTROL_STORE_KEYS: (keyof GameSettings)[] = [

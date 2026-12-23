@@ -81,6 +81,8 @@
   "hud-count-layout.description": "ルピー、ばくだん、や、かぎのカウンターの画面上の位置です。",
   "hud-countdown-style.label": "カウントダウンタイマー",
   "hud-countdown-style.description": "穴掘りゲームやスーパーばくだんなど、時間制限のあるイベントのカウントダウンの描き方です。",
+  "hud-streamer-mode.label": "配信者モード",
+  "hud-streamer-mode.description": "ゲーム画面上のサーバーアドレス、部屋コード、ほかのプレイヤーの名前を隠します。Relic の HUD は画面横のパネルに移ります。",
   "section.hud-dialog.title": "会話ボックス",
   "section.hud-dialog-box.title": "ボックス",
   "dialog-box.label": "ボックス",

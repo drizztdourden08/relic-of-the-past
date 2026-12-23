@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { bakeShapeOutline } from './bake-shape-outline';
 import { bakeValue } from './bake-value';
 import type { HudNode } from '../../types/hud-node';
 import type { Value } from '../../types/hud-value';
@@ -22,6 +23,7 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
         ...element,
         fill: bakeValue(element.fill, scope),
         ...(element.armor !== undefined ? { armor: bakeValue(element.armor, scope) } : {}),
+        ...(element.outline ? { outline: bakeShapeOutline(element.outline, scope) } : {}),
         ...(element.bands !== undefined ? { bands: bakeValue(element.bands, scope) } : {}),
       },
     };

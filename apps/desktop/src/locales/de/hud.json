@@ -22,9 +22,18 @@
   "variable.life-max.note": "Kapazität, ebenfalls in Achteln. 8-160 (20 Container = 160).",
   "variable.magic-current.note": "Rohe Magiekraft. 0-128, eine volle Leiste.",
   "variable.magic-max.note": "Heute konstant 128; vorhanden, damit ein Layout es nie fest einträgt.",
+  "variable.notice-has-detail.note": "1, wenn die Meldung eine zweite Zeile hat.",
+  "variable.notice-has-picture.note": "1, wenn die Meldung ein Bild hat.",
+  "variable.notice-kind.note": "1 Gegenstand, 2 Check, 3 Verbindung, 4 Ort. Wird für jede Meldung gesetzt; 0 auf dem Bildschirm.",
+  "variable.notice-tone.note": "0 neutral, 1 gut, 2 Warnung, 3 schlecht. Wird für jede Meldung gesetzt.",
   "variable.rupee-current.note": "0 bis rupee_max.",
   "variable.rupee-max.note": "Geldbörsenstufe: 99, 999 oder 9999.",
   "variable.silver-arrows.note": "0 oder 1.",
   "variable.slot-count.note": "Wie viele Slots das aktive Schema hat.",
+  "variable.streamer.note": "1, solange der Streamer-Modus an ist.",
+  "variable.item.note": "Speicherwert dieses Gegenstands: 0 = nicht im Besitz, höher = bessere Stufe.",
+  "variable.bottle.note": "Inhalt der Flasche: 0 = keine Flasche, 1 oder 2 leer, 3 rot, 4 grün, 5 blau, 6 Fee, 7 Biene, 8 gute Biene.",
+  "variable.pendant.note": "1, sobald du diesen Anhänger hast.",
+  "variable.crystal.note": "1, sobald du diesen Kristall hast.",
   "warning.reflow": "{id}: Das Animieren von ''{property}'' kann Geschwister im Flow-Container ''{parent}'' neu anordnen - die anderen sechs Eigenschaften (scale, opacity, x, y, rotate, tint) können das nie"
 }

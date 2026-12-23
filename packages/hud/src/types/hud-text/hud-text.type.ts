@@ -17,6 +17,8 @@ interface HudTextStroke { width: Value; color: Paint }
 
 type HudTextAlign = 'start' | 'center' | 'end';
 
+type HudLetterCase = 'upper';
+
 interface HudTextSpec {
   type: 'text';
   value: Value | string;
@@ -26,8 +28,10 @@ interface HudTextSpec {
   stroke?: HudTextStroke;
   align?: HudTextAlign;
   tracking?: number;
+  letterCase?: HudLetterCase;
 }
 
 export type {
-  HudFontFamily, HudTextAlign, HudTextFace, HudTextFormat, HudTextPad, HudTextSpec, HudTextSpriteSet, HudTextStroke,
+  HudFontFamily, HudLetterCase, HudTextAlign, HudTextFace, HudTextFormat, HudTextPad, HudTextSpec, HudTextSpriteSet,
+  HudTextStroke,
 };

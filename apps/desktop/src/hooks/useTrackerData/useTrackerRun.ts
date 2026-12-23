@@ -4,11 +4,13 @@ import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
 import { buildPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
+import { useStreamerMode } from '../useStreamerMode';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const { session, runKind, checkRecords, inventory, completed } = inputs;
-  const { placement, foreignOwners } = session;
+  const { placement } = session;
+  const foreignOwners = useStreamerMode() ? undefined : session.foreignOwners;
 
   const placementView: PlacementView = useMemo(
     () => buildPlacementView(placement, foreignOwners), [placement, foreignOwners],

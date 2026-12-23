@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Position der Zähler für Rubine, Bomben, Pfeile und Schlüssel relativ zum Bildschirm.",
   "hud-countdown-style.label": "Countdown-Timer",
   "hud-countdown-style.description": "Wie der Countdown für zeitgesteuerte Ereignisse, etwa das Grabspiel oder die Superbombe, gezeichnet wird.",
+  "hud-streamer-mode.label": "Streamer-Modus",
+  "hud-streamer-mode.description": "Verbirgt Serveradressen, Raumcodes und die Namen anderer Spieler im Spielbild. Das Relic-HUD zieht in eine Leiste neben dem Bild um.",
   "section.hud-dialog.title": "Dialogfeld",
   "section.hud-dialog-box.title": "Feld",
   "dialog-box.label": "Feld",

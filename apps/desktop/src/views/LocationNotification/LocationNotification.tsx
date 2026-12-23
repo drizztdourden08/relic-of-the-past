@@ -1,34 +1,19 @@
 /* @layer renderer-hud @kind component */
-import { getLocation } from '@rotp/game-data';
-import { placeName, screenName } from '@app/game/record-text';
 import { HudBox } from '../../primitives/HudBox';
-import { useLocationNotificationStore } from '../../stores/location-notification-store';
-import { SCREEN_DISMISS_MS, TRANSITION_DISMISS_MS } from '../../hooks/hooks.constants';
+import { useLayoutNotices } from '../../hooks/useLayoutNotices';
+import { useBannerEntries } from './behavior/useBannerEntries';
+import { LayoutBanners } from './sub-components/LayoutBanners';
 import { NotificationBanner } from './sub-components/NotificationBanner';
+import type { LocationNotificationProps } from './LocationNotification.type';
 
-const LocationNotification = () => {
-  const screen = useLocationNotificationStore((s) => s.screen);
-  const transition = useLocationNotificationStore((s) => s.transition);
+const LocationNotification = ({ height = 0 }: LocationNotificationProps) => {
+  const entries = useBannerEntries();
+  const skin = useLayoutNotices(height);
+  if (skin) return <LayoutBanners skin={skin} entries={entries} />;
 
   return (
     <HudBox className="location-notification-container">
-      {screen && (
-        <NotificationBanner
-          key={`screen-${screen.timestamp}`}
-          title={placeName(getLocation(screen.screen.locationId))}
-          subtitle={screenName(screen.screen)}
-          dismissMs={SCREEN_DISMISS_MS}
-          variant="screen"
-        />
-      )}
-      {transition && (
-        <NotificationBanner
-          key={`transition-${transition.timestamp}`}
-          title={transition.entrance}
-          dismissMs={TRANSITION_DISMISS_MS}
-          variant="transition"
-        />
-      )}
+      {entries.map(({ id, ...banner }) => <NotificationBanner key={id} {...banner} />)}
     </HudBox>
   );
 };

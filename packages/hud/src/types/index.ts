@@ -1,6 +1,10 @@
 /* @layer shared-types @kind barrel */
 export type { HudClusterReveal, HudLayout } from './hud-layout';
 export type {
+  HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
+  HudNoticeValues, HudNotices, HudShipProblem,
+} from './hud-notices';
+export type {
   Edges,
   Extent,
   HudAlignSelf,
@@ -37,7 +41,9 @@ export type {
   HudButtonState,
   HudButtonVerb,
 } from './hud-button';
-export type { HudShapeKind, HudShapeLook, HudShapeSpec } from './hud-shape';
+export type {
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+} from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {
   HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop, HudEasing, HudEnterExitProperty,

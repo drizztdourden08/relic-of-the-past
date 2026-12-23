@@ -2,7 +2,7 @@
   "id": "modern",
   "name": "Modern",
   "builtIn": true,
-  "$comment": "Plain white lines: hearts top left, magic under them, the directional slots under that stack, the face buttons top right.",
+  "$comment": "Plain white lines: hearts, magic, the directional slots and the counts in one column top left, the face buttons top right.",
   "screen": {
     "id": "screen",
     "kind": "container",
@@ -73,9 +73,40 @@
                         "from": "data",
                         "expr": "item"
                       },
-                      "armorPercent": {
-                        "from": "data",
-                        "expr": "armor_percent"
+                      "colors": {
+                        "fill": "#e0283c",
+                        "empty": "rgba(20, 4, 7, 0.45)",
+                        "rim": "#140407"
+                      },
+                      "outline": {
+                        "width": 0.55,
+                        "rimWidth": 1.2,
+                        "of": {
+                          "from": "data",
+                          "expr": "armor_percent"
+                        },
+                        "steps": [
+                          {
+                            "from": 0,
+                            "color": "#ffffff"
+                          },
+                          {
+                            "from": 25,
+                            "color": "#a9d4ff"
+                          },
+                          {
+                            "from": 50,
+                            "color": "#4f9dff"
+                          },
+                          {
+                            "from": 75,
+                            "color": "#ffc83d"
+                          },
+                          {
+                            "from": 100,
+                            "color": "#c98bff"
+                          }
+                        ]
                       }
                     },
                     "size": {
@@ -101,6 +132,20 @@
               "fill": {
                 "from": "data",
                 "expr": "magic_current / magic_max"
+              },
+              "colors": {
+                "fill": "#00d800",
+                "empty": "rgba(16, 16, 16, 0.45)",
+                "rim": "#101010"
+              },
+              "outline": {
+                "width": 0.5,
+                "steps": [
+                  {
+                    "from": 0,
+                    "color": "rgba(244, 236, 236, 0.85)"
+                  }
+                ]
               }
             },
             "size": {
@@ -111,37 +156,6 @@
             "visible": {
               "from": "data",
               "expr": "magic_max > 0"
-            }
-          }
-        ]
-      },
-      {
-        "kind": "container",
-        "id": "dpad-band",
-        "direction": "column",
-        "margin": {
-          "left": 8,
-          "top": 6
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "children": [
-          {
-            "kind": "element",
-            "id": "dpad-offset",
-            "element": {
-              "type": "spacer"
-            },
-            "size": {
-              "w": {
-                "px": 1
-              },
-              "h": {
-                "from": "data",
-                "expr": "7 * ceil(ceil(life_max / 8) / 10) + (magic_max > 0 ? 10 : 2)"
-              }
             }
           },
           {
@@ -179,6 +193,13 @@
               "h": {
                 "px": 33
               }
+            },
+            "margin": {
+              "top": 1
+            },
+            "visible": {
+              "from": "data",
+              "expr": "slot_count >= 5"
             },
             "children": [
               {
@@ -541,73 +562,84 @@
                   "top": 3
                 },
                 "opacity": 0.85,
-                "visible": {
-                  "from": "data",
-                  "expr": "slot_count >= 5"
-                },
                 "place": {
                   "column": 2,
                   "row": 2
                 }
               }
             ]
-          }
-        ]
-      },
-      {
-        "kind": "container",
-        "id": "counts",
-        "direction": "column",
-        "gap": {
-          "x": 2,
-          "y": 2
-        },
-        "align": "start",
-        "scale": 0.8,
-        "margin": {
-          "left": 8,
-          "bottom": 6
-        },
-        "place": {
-          "column": 1,
-          "row": 3
-        },
-        "alignSelf": "end",
-        "justifySelf": "start",
-        "children": [
+          },
           {
             "kind": "container",
-            "id": "wallet",
-            "direction": "row",
-            "align": "center",
-            "size": {
-              "w": {
-                "px": 48
-              },
-              "h": {
-                "px": 16
-              }
+            "id": "counts",
+            "direction": "column",
+            "gap": {
+              "x": 2,
+              "y": 2
+            },
+            "align": "start",
+            "scale": 0.8,
+            "margin": {
+              "top": 2
             },
             "children": [
               {
-                "kind": "element",
-                "id": "wallet-icon",
-                "element": {
-                  "type": "sprite",
-                  "file": "hud-wallet"
-                }
-              },
-              {
-                "kind": "element",
-                "id": "wallet-count",
-                "element": {
-                  "type": "switch",
-                  "cases": [
-                    {
-                      "when": "rupee_max > 999",
-                      "node": {
+                "kind": "container",
+                "id": "wallet",
+                "direction": "row",
+                "align": "center",
+                "size": {
+                  "w": {
+                    "px": 48
+                  },
+                  "h": {
+                    "px": 16
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "wallet-icon",
+                    "element": {
+                      "type": "sprite",
+                      "file": "hud-wallet"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "wallet-count",
+                    "element": {
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "rupee_max > 999",
+                          "node": {
+                            "kind": "element",
+                            "id": "wallet-count-4",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "from": "data",
+                                "expr": "rupee_current"
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "sans",
+                                "size": 8,
+                                "weight": 700
+                              },
+                              "color": "#ffffff",
+                              "stroke": {
+                                "width": 0.75,
+                                "color": "#000000"
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "otherwise": {
                         "kind": "element",
-                        "id": "wallet-count-4",
+                        "id": "wallet-count-3",
                         "element": {
                           "type": "text",
                           "value": {
@@ -628,15 +660,80 @@
                         }
                       }
                     }
-                  ],
-                  "otherwise": {
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "bomb-indicator",
+                "direction": "row",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "container",
+                    "id": "bomb-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "bomb-icon",
+                        "margin": {
+                          "left": 1
+                        },
+                        "element": {
+                          "type": "sprite",
+                          "file": "hud-bomb-icon",
+                          "box": {
+                            "w": 16,
+                            "h": 8
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
                     "kind": "element",
-                    "id": "wallet-count-3",
+                    "id": "bomb-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "bomb-count",
                     "element": {
                       "type": "text",
                       "value": {
                         "from": "data",
-                        "expr": "rupee_current"
+                        "expr": "bomb_current"
                       },
                       "face": {
                         "from": "font",
@@ -651,301 +748,214 @@
                       }
                     }
                   }
-                }
-              }
-            ]
-          },
-          {
-            "kind": "container",
-            "id": "bomb-indicator",
-            "direction": "row",
-            "align": "center",
-            "children": [
-              {
-                "kind": "container",
-                "id": "bomb-gutter",
-                "size": {
-                  "w": {
-                    "px": 12
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "layout": "grid",
-                "columns": [
-                  "auto"
-                ],
-                "rows": [
-                  "auto"
-                ],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "bomb-icon",
-                    "margin": {
-                      "left": 1
-                    },
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-bomb-icon",
-                      "box": {
-                        "w": 16,
-                        "h": 8
-                      }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  }
                 ]
               },
               {
-                "kind": "element",
-                "id": "bomb-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "element": {
-                  "type": "spacer"
-                }
-              },
-              {
-                "kind": "element",
-                "id": "bomb-count",
-                "element": {
-                  "type": "text",
-                  "value": {
-                    "from": "data",
-                    "expr": "bomb_current"
-                  },
-                  "face": {
-                    "from": "font",
-                    "family": "sans",
-                    "size": 8,
-                    "weight": 700
-                  },
-                  "color": "#ffffff",
-                  "stroke": {
-                    "width": 0.75,
-                    "color": "#000000"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "kind": "container",
-            "id": "arrow-indicator",
-            "direction": "row",
-            "align": "center",
-            "children": [
-              {
                 "kind": "container",
-                "id": "arrow-gutter",
-                "size": {
-                  "w": {
-                    "px": 12
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "layout": "grid",
-                "columns": [
-                  "auto"
-                ],
-                "rows": [
-                  "auto"
-                ],
-                "justifyItems": "start",
-                "alignItems": "start",
+                "id": "arrow-indicator",
+                "direction": "row",
+                "align": "center",
                 "children": [
                   {
-                    "kind": "element",
-                    "id": "arrow-icon",
-                    "element": {
-                      "type": "switch",
-                      "cases": [
-                        {
-                          "when": "silver_arrows",
-                          "node": {
+                    "kind": "container",
+                    "id": "arrow-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "arrow-icon",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {
+                              "when": "silver_arrows",
+                              "node": {
+                                "kind": "element",
+                                "id": "arrow-icon-silver",
+                                "margin": {
+                                  "left": -2
+                                },
+                                "element": {
+                                  "type": "sprite",
+                                  "file": "hud-silver-arrow-icon",
+                                  "box": {
+                                    "w": 16,
+                                    "h": 8
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "otherwise": {
                             "kind": "element",
-                            "id": "arrow-icon-silver",
+                            "id": "arrow-icon-normal",
                             "margin": {
                               "left": -2
                             },
                             "element": {
                               "type": "sprite",
-                              "file": "hud-silver-arrow-icon",
+                              "file": "hud-arrow-icon",
                               "box": {
                                 "w": 16,
                                 "h": 8
                               }
                             }
                           }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
                         }
-                      ],
-                      "otherwise": {
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "element",
+                    "id": "arrow-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "arrow-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "arrow_current"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 8,
+                        "weight": 700
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 0.75,
+                        "color": "#000000"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "container",
+                "id": "key-row",
+                "direction": "row",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "container",
+                    "id": "key-gutter",
+                    "size": {
+                      "w": {
+                        "px": 12
+                      },
+                      "h": {
+                        "px": 8
+                      }
+                    },
+                    "layout": "grid",
+                    "columns": [
+                      "auto"
+                    ],
+                    "rows": [
+                      "auto"
+                    ],
+                    "justifyItems": "start",
+                    "alignItems": "start",
+                    "children": [
+                      {
                         "kind": "element",
-                        "id": "arrow-icon-normal",
+                        "id": "key-icon",
                         "margin": {
-                          "left": -2
+                          "left": 5
                         },
                         "element": {
                           "type": "sprite",
-                          "file": "hud-arrow-icon",
+                          "file": "hud-key-icon",
                           "box": {
-                            "w": 16,
+                            "w": 8,
                             "h": 8
                           }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
                         }
                       }
+                    ]
+                  },
+                  {
+                    "kind": "element",
+                    "id": "key-gap",
+                    "size": {
+                      "w": {
+                        "px": 2
+                      },
+                      "h": {
+                        "px": 8
+                      }
                     },
-                    "place": {
-                      "column": 1,
-                      "row": 1
+                    "element": {
+                      "type": "spacer"
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "key-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "key_current"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 8,
+                        "weight": 700
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 0.75,
+                        "color": "#000000"
+                      }
                     }
                   }
-                ]
-              },
-              {
-                "kind": "element",
-                "id": "arrow-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "element": {
-                  "type": "spacer"
-                }
-              },
-              {
-                "kind": "element",
-                "id": "arrow-count",
-                "element": {
-                  "type": "text",
-                  "value": {
-                    "from": "data",
-                    "expr": "arrow_current"
-                  },
-                  "face": {
-                    "from": "font",
-                    "family": "sans",
-                    "size": 8,
-                    "weight": 700
-                  },
-                  "color": "#ffffff",
-                  "stroke": {
-                    "width": 0.75,
-                    "color": "#000000"
-                  }
+                ],
+                "visible": {
+                  "from": "data",
+                  "expr": "key_current != 255"
                 }
               }
             ]
-          },
-          {
-            "kind": "container",
-            "id": "key-row",
-            "direction": "row",
-            "align": "center",
-            "children": [
-              {
-                "kind": "container",
-                "id": "key-gutter",
-                "size": {
-                  "w": {
-                    "px": 12
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "layout": "grid",
-                "columns": [
-                  "auto"
-                ],
-                "rows": [
-                  "auto"
-                ],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "key-icon",
-                    "margin": {
-                      "left": 5
-                    },
-                    "element": {
-                      "type": "sprite",
-                      "file": "hud-key-icon",
-                      "box": {
-                        "w": 8,
-                        "h": 8
-                      }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  }
-                ]
-              },
-              {
-                "kind": "element",
-                "id": "key-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
-                "element": {
-                  "type": "spacer"
-                }
-              },
-              {
-                "kind": "element",
-                "id": "key-count",
-                "element": {
-                  "type": "text",
-                  "value": {
-                    "from": "data",
-                    "expr": "key_current"
-                  },
-                  "face": {
-                    "from": "font",
-                    "family": "sans",
-                    "size": 8,
-                    "weight": 700
-                  },
-                  "color": "#ffffff",
-                  "stroke": {
-                    "width": 0.75,
-                    "color": "#000000"
-                  }
-                }
-              }
-            ],
-            "visible": {
-              "from": "data",
-              "expr": "key_current != 255"
-            }
           }
         ]
       },
@@ -2410,5 +2420,259 @@
         }
       }
     ]
+  },
+  "notices": {
+    "place": {
+      "anchor": "bottom-left",
+      "stack": "up",
+      "gap": 3,
+      "insetX": 8,
+      "insetY": 10,
+      "max": 4
+    },
+    "timing": {
+      "stay": 5000,
+      "enter": 200,
+      "exit": 300,
+      "slide": 2
+    },
+    "banner": {
+      "place": {
+        "anchor": "top",
+        "stack": "down",
+        "gap": 3,
+        "insetX": 0,
+        "insetY": 30,
+        "max": 2
+      },
+      "timing": {
+        "stay": 3000,
+        "enter": 300,
+        "exit": 400,
+        "slide": 3
+      }
+    },
+    "splitAt": 42,
+    "trimAt": 58,
+    "node": {
+      "kind": "container",
+      "id": "notice",
+      "layout": "grid",
+      "columns": [
+        "auto"
+      ],
+      "rows": [
+        "auto"
+      ],
+      "children": [
+        {
+          "kind": "element",
+          "id": "notice-frame",
+          "element": {
+            "type": "spacer"
+          },
+          "size": {
+            "w": "fill",
+            "h": "fill"
+          },
+          "style": {
+            "background": {
+              "gradient": "linear",
+              "angle": 90,
+              "stops": [
+                {
+                  "at": 0,
+                  "color": "rgba(0, 0, 0, 0.55)"
+                },
+                {
+                  "at": 0.55,
+                  "color": "rgba(0, 0, 0, 0.39)"
+                },
+                {
+                  "at": 1,
+                  "color": "rgba(0, 0, 0, 0)"
+                }
+              ]
+            }
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "kind": "container",
+          "id": "notice-body",
+          "direction": "row",
+          "gap": {
+            "x": 4,
+            "y": 4
+          },
+          "align": "center",
+          "padding": {
+            "left": 4,
+            "right": 14,
+            "top": 2,
+            "bottom": 2
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "children": [
+            {
+              "kind": "element",
+              "id": "notice-picture",
+              "element": {
+                "type": "sprite",
+                "file": "{picture}"
+              },
+              "size": {
+                "w": {
+                  "px": 10
+                },
+                "h": {
+                  "px": 10
+                }
+              },
+              "visible": {
+                "from": "data",
+                "expr": "notice_has_picture"
+              }
+            },
+            {
+              "kind": "element",
+              "id": "notice-ring",
+              "element": {
+                "type": "spacer"
+              },
+              "size": {
+                "w": {
+                  "px": 5
+                },
+                "h": {
+                  "px": 5
+                }
+              },
+              "style": {
+                "border": {
+                  "width": 0.6,
+                  "color": "#ffffff"
+                },
+                "radius": 999
+              },
+              "visible": {
+                "from": "data",
+                "expr": "notice_has_picture == 0 and notice_tone < 2"
+              }
+            },
+            {
+              "kind": "element",
+              "id": "notice-ring-warning",
+              "element": {
+                "type": "spacer"
+              },
+              "size": {
+                "w": {
+                  "px": 5
+                },
+                "h": {
+                  "px": 5
+                }
+              },
+              "style": {
+                "border": {
+                  "width": 0.6,
+                  "color": "#ffc83d"
+                },
+                "radius": 999
+              },
+              "visible": {
+                "from": "data",
+                "expr": "notice_has_picture == 0 and notice_tone == 2"
+              }
+            },
+            {
+              "kind": "element",
+              "id": "notice-ring-bad",
+              "element": {
+                "type": "spacer"
+              },
+              "size": {
+                "w": {
+                  "px": 5
+                },
+                "h": {
+                  "px": 5
+                }
+              },
+              "style": {
+                "border": {
+                  "width": 0.6,
+                  "color": "#ff6b5a"
+                },
+                "radius": 999
+              },
+              "visible": {
+                "from": "data",
+                "expr": "notice_has_picture == 0 and notice_tone == 3"
+              }
+            },
+            {
+              "kind": "container",
+              "id": "notice-words",
+              "direction": "column",
+              "gap": {
+                "x": 0,
+                "y": 0
+              },
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "notice-title",
+                  "element": {
+                    "type": "text",
+                    "value": "{title}",
+                    "stroke": {
+                      "width": 0.4,
+                      "color": "rgba(0, 0, 0, 0.6)"
+                    },
+                    "face": {
+                      "from": "font",
+                      "family": "sans",
+                      "size": 6,
+                      "weight": 500
+                    },
+                    "color": "#ffffff"
+                  }
+                },
+                {
+                  "kind": "element",
+                  "id": "notice-detail",
+                  "element": {
+                    "type": "text",
+                    "value": "{detail}",
+                    "stroke": {
+                      "width": 0.4,
+                      "color": "rgba(0, 0, 0, 0.6)"
+                    },
+                    "face": {
+                      "from": "font",
+                      "family": "sans",
+                      "size": 4.5
+                    },
+                    "color": "#e2e2e2"
+                  },
+                  "visible": {
+                    "from": "data",
+                    "expr": "notice_has_detail"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -38,7 +38,7 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
       )}
       {reimaginedTitle && hud.gameMode === 'title' && <TitleView profileId={profileId ?? null} />}
       {enhancedDialogBox && <DialogView />}
-      <LocationNotification />
+      <LocationNotification height={height} />
       <DeliveryQueueIndicator />
     </Box>
   );

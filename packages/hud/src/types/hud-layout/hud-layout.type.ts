@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
 import type { HudContainer } from '../hud-node';
+import type { HudNotices } from '../hud-notices';
 
 type HudScreenRoot = HudContainer;
 
@@ -13,6 +14,8 @@ interface HudLayout {
   glyphPack?: string;
   inGameplay?: HudClusterReveal;
   screen: HudScreenRoot;
+  notices?: HudNotices;
+  streamer?: HudContainer;
 }
 
 export type { HudClusterReveal, HudLayout, HudScreenRoot };

@@ -7,6 +7,10 @@ const SCREEN_LOCKED = [
   'size', 'min', 'max', 'margin', 'scale', 'place', 'order', 'alignSelf', 'justifySelf', 'dimWhenEmpty',
 ] as const;
 
-const LAYOUT_KEYS = ['id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen'] as const;
+const STREAMER_LOCKED = SCREEN_LOCKED.filter((key) => key !== 'size');
 
-export { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED };
+const LAYOUT_KEYS = [
+  'id', 'name', 'builtIn', 'basedOn', 'glyphPack', 'inGameplay', 'screen', 'notices', 'streamer',
+] as const;
+
+export { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED, STREAMER_LOCKED };

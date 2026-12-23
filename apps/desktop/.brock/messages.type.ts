@@ -2501,6 +2501,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.hide-space-beyond-walls': Record<never, never>;
     'data-manager:settings-sections.label.hud-count-layout': Record<never, never>;
     'data-manager:settings-sections.label.hud-countdown-style': Record<never, never>;
+    'data-manager:settings-sections.label.hud-streamer-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-heart-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-magic-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-mode': Record<never, never>;
@@ -4213,10 +4214,19 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.life-max.note': Record<never, never>;
     'hud:variable.magic-current.note': Record<never, never>;
     'hud:variable.magic-max.note': Record<never, never>;
+    'hud:variable.notice-has-detail.note': Record<never, never>;
+    'hud:variable.notice-has-picture.note': Record<never, never>;
+    'hud:variable.notice-kind.note': Record<never, never>;
+    'hud:variable.notice-tone.note': Record<never, never>;
     'hud:variable.rupee-current.note': Record<never, never>;
     'hud:variable.rupee-max.note': Record<never, never>;
     'hud:variable.silver-arrows.note': Record<never, never>;
     'hud:variable.slot-count.note': Record<never, never>;
+    'hud:variable.streamer.note': Record<never, never>;
+    'hud:variable.item.note': Record<never, never>;
+    'hud:variable.bottle.note': Record<never, never>;
+    'hud:variable.pendant.note': Record<never, never>;
+    'hud:variable.crystal.note': Record<never, never>;
     'hud:warning.reflow': { id: string | number; property: string | number; parent: string | number };
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
@@ -7360,6 +7370,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:hud-count-layout.description': Record<never, never>;
     'settings-hud:hud-countdown-style.label': Record<never, never>;
     'settings-hud:hud-countdown-style.description': Record<never, never>;
+    'settings-hud:hud-streamer-mode.label': Record<never, never>;
+    'settings-hud:hud-streamer-mode.description': Record<never, never>;
     'settings-hud:section.hud-dialog.title': Record<never, never>;
     'settings-hud:section.hud-dialog-box.title': Record<never, never>;
     'settings-hud:dialog-box.label': Record<never, never>;
@@ -8017,6 +8029,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:controller.resume': Record<never, never>;
     'views-game-layer:controller.switchProfile': Record<never, never>;
     'views-game-layer:notice.dismiss': Record<never, never>;
+    'views-game-layer:streamer.player': Record<never, never>;
+    'views-game-layer:streamer.chat': Record<never, never>;
+    'views-game-layer:streamer.connection': Record<never, never>;
+    'views-game-layer:streamer.death': Record<never, never>;
     'views-game-layer:queue.incoming': Record<never, never>;
     'views-game-layer:queue.more': { count: number };
     'views-game-layer:hudUnavailable.headline': Record<never, never>;

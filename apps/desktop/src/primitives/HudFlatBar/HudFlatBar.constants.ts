@@ -1,13 +1,4 @@
 /* @layer renderer-hud @kind constants */
-const FLAT_BAR_TRACK = '#101010';
-const FLAT_BAR_TRACK_OPACITY = 0.45;
-const FLAT_BAR_LINE = '#f4ecec';
-const FLAT_BAR_LINE_WIDTH = 0.5;
-const FLAT_BAR_LINE_OPACITY = 0.85;
-const FLAT_BAR_INSET = 1;
 const FLAT_BAR_FILL_MS = 200;
 
-export {
-  FLAT_BAR_FILL_MS, FLAT_BAR_INSET, FLAT_BAR_LINE, FLAT_BAR_LINE_OPACITY, FLAT_BAR_LINE_WIDTH,
-  FLAT_BAR_TRACK, FLAT_BAR_TRACK_OPACITY,
-};
+export { FLAT_BAR_FILL_MS };

@@ -1,31 +1,15 @@
 /* @layer shared-hud @kind logic */
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
-import { validateNode } from './validate-node';
+import { validateNotices } from './validate-notices';
+import { validateRoot } from './validate-root';
+import { validateStreamer } from './validate-streamer';
 import { collectReflowWarnings } from './validate-motion-warnings';
 import { worstCaseNodeCount } from './validate-expand-budget';
 import { MAX_EXPANDED_NODES } from '../data/expand-limits.constants';
 import { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED } from './validate-layout.constants';
-import type { HudClusterReveal, HudLayout, HudScreenRoot } from '../types/hud-layout';
+import type { HudClusterReveal, HudLayout } from '../types/hud-layout';
 import type { Issues } from './validate-box';
-import type { LayoutHeader, ValidationResult } from './validate-layout.type';
-
-const validateScreen = (value: unknown, issues: Issues, seen: Set<string>): HudScreenRoot | null => {
-  const node = validateNode(value, 'layout.screen', { issues, seen, insideRepeat: false });
-  if (!node) return null;
-  if (node.kind !== 'container') {
-    issues.push('layout.screen: the screen is a container - it is the box the whole layout sits inside');
-    return null;
-  }
-  for (const key of SCREEN_LOCKED) {
-    if (Reflect.get(node, key) !== undefined) {
-      issues.push(
-        `layout.screen.${key}: the screen is always exactly the view - `
-        + `${key} is not a question it can answer`,
-      );
-    }
-  }
-  return node;
-};
+import type { LayoutHeader, LayoutRoots, ValidationResult } from './validate-layout.type';
 
 const checkOptionalText = (field: unknown, path: string, message: string, errors: Issues): void => {
   if (field !== undefined && typeof field !== 'string') errors.push(`${path}: ${message}`);
@@ -53,15 +37,28 @@ const optionalFields = (value: Record<string, unknown>, reveal: HudClusterReveal
   ...(reveal ? { inGameplay: reveal } : {}),
 });
 
+const rootsAt = (value: Record<string, unknown>, issues: Issues): LayoutRoots => {
+  const seen = new Set<string>();
+  const screen = value.screen === undefined
+    ? null
+    : validateRoot(value.screen, { path: 'layout.screen', locked: SCREEN_LOCKED, box: 'screen', issues, seen });
+  const notices = value.notices === undefined ? null : validateNotices(value.notices, issues, seen);
+  const streamer = value.streamer === undefined ? null : validateStreamer(value.streamer, issues, seen);
+  if (value.screen === undefined) issues.push('layout.screen: a layout with no screen draws nothing');
+  return { screen, ...(notices ? { notices } : {}), ...(streamer ? { streamer } : {}) };
+};
+
+const worstCaseOf = ({ screen, notices, streamer }: LayoutRoots): number =>
+  [screen, notices?.node, streamer].reduce((sum, root) => sum + (root ? worstCaseNodeCount(root) : 0), 0);
+
 const validateLayout = (value: unknown): ValidationResult => {
   const errors: Issues = [];
   if (!isRecord(value)) return { doc: null, errors: ['expected a layout document object'], warnings: [] };
   const { id, name, reveal } = checkHeader(value, errors);
-  const screen = value.screen === undefined ? null : validateScreen(value.screen, errors, new Set<string>());
-  if (value.screen === undefined) errors.push('layout.screen: a layout with no screen draws nothing');
+  const { screen, ...others } = rootsAt(value, errors);
   if (!screen || errors.length) return { doc: null, errors, warnings: [] };
 
-  const worstCase = worstCaseNodeCount(screen);
+  const worstCase = worstCaseOf({ screen, ...others });
   if (worstCase > MAX_EXPANDED_NODES) {
     errors.push(
       `layout.screen: worst-case expansion is ${worstCase} nodes, over the ${MAX_EXPANDED_NODES} limit - `
@@ -71,7 +68,7 @@ const validateLayout = (value: unknown): ValidationResult => {
   }
 
   return {
-    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen },
+    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen, ...others },
     errors,
     warnings: collectReflowWarnings(screen),
   };

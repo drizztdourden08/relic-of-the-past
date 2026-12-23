@@ -3,7 +3,8 @@ interface HudFlatBarProps {
   width: number;
   height: number;
   fraction: number;
-  fillColor: string;
+  colors: { fill: string; empty: string; rim: string };
+  outline?: { width: number; color: string; rimWidth: number };
   scale: number;
 }
 
