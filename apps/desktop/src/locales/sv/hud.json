@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Nyckelindikator",
   "preset.magic-bar.name": "Magistapel",
   "preset.wallet.name": "Plånbok",
+  "variable.armor-percent.note": "0-100 - hur mycket skada rustningen och fusket för extra rustning tar bort. Styr konturen på de platta hjärtana.",
   "variable.armor.note": "0-2 - grön, blå, röd. Styr hjärtats ton.",
   "variable.arrow-current.note": "0 till arrow_max.",
   "variable.arrow-max.note": "30-70.",

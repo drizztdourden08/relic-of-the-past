@@ -8,7 +8,7 @@ import { MeterSheen } from './sub-components/MeterSheen';
 const HudMeter = (props: HudMeterProps) => {
   const {
     width, height, fraction, frame, radius,
-    frameColor, fillColor, sheenColor, sheenOpacity, bands = 1, scale,
+    frameColor, fillColor, sheenColor, sheenOpacity, bands = 1, trackColor, scale,
   } = props;
 
   const clipId = `meter-bar-${useId().replace(/:/g, '')}`;
@@ -27,6 +27,18 @@ const HudMeter = (props: HudMeterProps) => {
       style={{ display: 'block' }}
       aria-hidden
     >
+      {trackColor !== undefined && (
+        <rect
+          x={frame / 2}
+          y={frame / 2}
+          width={width - frame}
+          height={height - frame}
+          rx={radius}
+          fill={trackColor}
+          stroke={frameColor}
+          strokeWidth={frame}
+        />
+      )}
       {barW > 0 && (
         <>
           <defs>

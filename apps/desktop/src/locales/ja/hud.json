@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "かぎのインジケーター",
   "preset.magic-bar.name": "魔力バー",
   "preset.wallet.name": "財布",
+  "variable.armor-percent.note": "0～100：服と追加防御チートが減らすダメージの割合。フラットなハートの輪郭を決めます。",
   "variable.armor.note": "0～2：緑、青、赤。ハートの色合いを決めます。",
   "variable.arrow-current.note": "0からarrow_maxまで。",
   "variable.arrow-max.note": "30～70。",

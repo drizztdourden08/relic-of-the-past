@@ -8,6 +8,7 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'magic_max', note: { key: 'hud:variable.magic-max.note' } },
   { name: 'half_magic', note: { key: 'hud:variable.half-magic.note' } },
   { name: 'armor', note: { key: 'hud:variable.armor.note' } },
+  { name: 'armor_percent', note: { key: 'hud:variable.armor-percent.note' } },
   { name: 'arrow_current', note: { key: 'hud:variable.arrow-current.note' } },
   { name: 'arrow_max', note: { key: 'hud:variable.arrow-max.note' } },
   { name: 'bomb_current', note: { key: 'hud:variable.bomb-current.note' } },

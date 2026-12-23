@@ -23,8 +23,8 @@ const filterCss = (style: HudBoxStyle | undefined, scope: StyleScope): string | 
   return filters.length ? filters.join(' ') : undefined;
 };
 
-const resolveNodeStyle = (style: HudBoxStyle | undefined, scope: StyleScope): CSSProperties => {
-  const css = styleToCss(style, scope);
+const resolveNodeStyle = (style: HudBoxStyle | undefined, scope: StyleScope, unit = 1): CSSProperties => {
+  const css = styleToCss(style, scope, unit);
   const filter = filterCss(style, scope);
   return filter ? { ...css, filter } : css;
 };

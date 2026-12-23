@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Sleutelindicator",
   "preset.magic-bar.name": "Magiebalk",
   "preset.wallet.name": "Portemonnee",
+  "variable.armor-percent.note": "0-100 - hoeveel schade het pantser en de cheat voor extra pantser wegnemen. Stuurt de omlijning van de vlakke harten aan.",
   "variable.armor.note": "0-2 - groen, blauw, rood. Stuurt de tint van de harten aan.",
   "variable.arrow-current.note": "0 tot arrow_max.",
   "variable.arrow-max.note": "30-70.",

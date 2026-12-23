@@ -10,6 +10,7 @@ interface HudMeterProps {
   sheenColor: string;
   sheenOpacity: number;
   bands?: number;
+  trackColor?: string;
   scale: number;
 }
 

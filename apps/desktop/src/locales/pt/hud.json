@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Indicador de chaves",
   "preset.magic-bar.name": "Barra de magia",
   "preset.wallet.name": "Carteira",
+  "variable.armor-percent.note": "0-100 - quanto dano a cota e o truque de armadura extra retiram. Define o contorno dos corações planos.",
   "variable.armor.note": "0-2 - verde, azul, vermelha. Define a cor dos corações.",
   "variable.arrow-current.note": "0 até arrow_max.",
   "variable.arrow-max.note": "30-70.",

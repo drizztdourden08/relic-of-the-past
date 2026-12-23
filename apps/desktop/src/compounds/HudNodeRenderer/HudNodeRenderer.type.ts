@@ -14,6 +14,7 @@ interface HudVitalsContent {
   healthCapacity: number;
   heartMode: HeartMode;
   armor: number;
+  extraArmorPct?: number;
   magic: number;
   halfMagic: boolean;
   bombs: number;

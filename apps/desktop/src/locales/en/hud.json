@@ -7,6 +7,7 @@
   "preset.key-indicator.name": "Key indicator",
   "preset.magic-bar.name": "Magic bar",
   "preset.wallet.name": "Wallet",
+  "variable.armor-percent.note": "0-100 - how much damage the mail and the extra armor cheat take off. Drives the flat heart outline.",
   "variable.armor.note": "0-2 - green, blue, red. Drives the heart tint.",
   "variable.arrow-current.note": "0 to arrow_max.",
   "variable.arrow-max.note": "30-70.",

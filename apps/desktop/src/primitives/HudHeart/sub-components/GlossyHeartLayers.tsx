@@ -1,0 +1,36 @@
+/* @layer renderer-hud @kind component */
+import {
+  HEART_EMPTY, HEART_FILL, HEART_HIGHLIGHT_OPACITY, HEART_HIGHLIGHT_PATH,
+  HEART_OUTLINE, HEART_OUTLINE_WIDTH, HEART_PATH, HEART_RIM_OPACITY, HEART_RIM_WIDTH,
+  HEART_SHADE_OPACITY, HEART_SHADE_PATH,
+} from '../HudHeart.constants';
+import type { HeartLayersProps } from '../HudHeart.type';
+
+const GlossyHeartLayers = ({ clipId, tint }: HeartLayersProps) => (
+  <>
+    <path
+      d={HEART_PATH}
+      fill={HEART_EMPTY}
+      stroke={HEART_OUTLINE}
+      strokeWidth={HEART_OUTLINE_WIDTH}
+      strokeLinejoin="round"
+    />
+
+    <g clipPath={`url(#${clipId})`}>
+      <path d={HEART_PATH} fill={HEART_FILL} />
+      <path d={HEART_SHADE_PATH} fill={tint.shade} opacity={HEART_SHADE_OPACITY} />
+    </g>
+
+    <path
+      d={HEART_PATH}
+      fill="none"
+      stroke={tint.rim}
+      strokeWidth={HEART_RIM_WIDTH}
+      strokeLinejoin="round"
+      opacity={HEART_RIM_OPACITY}
+    />
+    <path d={HEART_HIGHLIGHT_PATH} fill={tint.highlight} opacity={HEART_HIGHLIGHT_OPACITY} />
+  </>
+);
+
+export { GlossyHeartLayers };

@@ -14,7 +14,8 @@ const useHudRenderable = (): HudRenderable => {
 
   const spriteHudRenderable = hudStyle === 'vanilla' && spritesAvailable;
   const enhancedRenderable = hostDrawnHud(hudStyle) && spritesAvailable;
-  const showMainSlot = enhancedHudMode && enhancedParts.includes('main') && isMainHudVisibleForMode(gameMode);
+  const showMainSlot = enhancedHudMode && enhancedParts.includes('main')
+    && isMainHudVisibleForMode(gameMode, enhancedRenderable);
   const showPauseMenu = enhancedHudMode && enhancedParts.includes('pause') && (spriteHudRenderable || enhancedRenderable);
 
   return { gameMode, enhancedHudMode, spriteHudRenderable, enhancedRenderable, showMainSlot, showPauseMenu };

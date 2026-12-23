@@ -1,20 +1,20 @@
 /* @layer renderer-hud @kind component */
 import { useId } from 'react';
-import {
-  HEART_EMPTY, HEART_FILL, HEART_FILL_MS, HEART_HIGHLIGHT_OPACITY, HEART_HIGHLIGHT_PATH,
-  HEART_OUTLINE, HEART_OUTLINE_WIDTH, HEART_PATH, HEART_RIM_OPACITY, HEART_RIM_WIDTH,
-  HEART_SHADE_OPACITY, HEART_SHADE_PATH, HEART_TILE, HEART_VIEW,
-} from './HudHeart.constants';
+import { HEART_FILL_MS, HEART_TILE, HEART_VIEW } from './HudHeart.constants';
 import type { HudHeartProps } from './HudHeart.type';
+import { outlineFor } from './behavior/outline-for';
 import { tintFor } from './behavior/tint-for';
+import { FlatHeartLayers } from './sub-components/FlatHeartLayers';
+import { GlossyHeartLayers } from './sub-components/GlossyHeartLayers';
 
 const HudHeart = (props: HudHeartProps) => {
-  const { fill, mode, armor = 0, scale } = props;
+  const { fill, mode, armor = 0, armorPercent = 0, scale, look = 'glossy' } = props;
 
   const side = HEART_TILE * scale;
   const tint = tintFor(armor);
   const clipId = `heart-fill-${useId().replace(/:/g, '')}`;
   const cut = Math.min(Math.max(fill, 0), 1) * HEART_VIEW;
+  const Layers = look === 'flat' ? FlatHeartLayers : GlossyHeartLayers;
 
   return (
     <svg
@@ -36,28 +36,7 @@ const HudHeart = (props: HudHeartProps) => {
         </clipPath>
       </defs>
 
-      <path
-        d={HEART_PATH}
-        fill={HEART_EMPTY}
-        stroke={HEART_OUTLINE}
-        strokeWidth={HEART_OUTLINE_WIDTH}
-        strokeLinejoin="round"
-      />
-
-      <g clipPath={`url(#${clipId})`}>
-        <path d={HEART_PATH} fill={HEART_FILL} />
-        <path d={HEART_SHADE_PATH} fill={tint.shade} opacity={HEART_SHADE_OPACITY} />
-      </g>
-
-      <path
-        d={HEART_PATH}
-        fill="none"
-        stroke={tint.rim}
-        strokeWidth={HEART_RIM_WIDTH}
-        strokeLinejoin="round"
-        opacity={HEART_RIM_OPACITY}
-      />
-      <path d={HEART_HIGHLIGHT_PATH} fill={tint.highlight} opacity={HEART_HIGHLIGHT_OPACITY} />
+      <Layers clipId={clipId} tint={tint} outline={outlineFor(armorPercent)} />
     </svg>
   );
 };
