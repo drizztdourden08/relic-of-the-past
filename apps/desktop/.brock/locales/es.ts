@@ -30,6 +30,10 @@ import app_es_record_places from '../../src/locales/es/record-places.json';
 import app_es_record_screens from '../../src/locales/es/record-screens.json';
 import app_es_rom_loader from '../../src/locales/es/rom-loader.json';
 import app_es_roms from '../../src/locales/es/roms.json';
+import app_es_save_fields from '../../src/locales/es/save-fields.json';
+import app_es_save_studio_changes from '../../src/locales/es/save-studio-changes.json';
+import app_es_save_studio_items from '../../src/locales/es/save-studio-items.json';
+import app_es_save_studio_raw from '../../src/locales/es/save-studio-raw.json';
 import app_es_save_studio from '../../src/locales/es/save-studio.json';
 import app_es_screen_editor from '../../src/locales/es/screen-editor.json';
 import app_es_secrets from '../../src/locales/es/secrets.json';
@@ -103,6 +107,10 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'record-screens', kind: 'app', messages: app_es_record_screens },
   { locale: 'es', namespace: 'rom-loader', kind: 'app', messages: app_es_rom_loader },
   { locale: 'es', namespace: 'roms', kind: 'app', messages: app_es_roms },
+  { locale: 'es', namespace: 'save-fields', kind: 'app', messages: app_es_save_fields },
+  { locale: 'es', namespace: 'save-studio-changes', kind: 'app', messages: app_es_save_studio_changes },
+  { locale: 'es', namespace: 'save-studio-items', kind: 'app', messages: app_es_save_studio_items },
+  { locale: 'es', namespace: 'save-studio-raw', kind: 'app', messages: app_es_save_studio_raw },
   { locale: 'es', namespace: 'save-studio', kind: 'app', messages: app_es_save_studio },
   { locale: 'es', namespace: 'screen-editor', kind: 'app', messages: app_es_screen_editor },
   { locale: 'es', namespace: 'secrets', kind: 'app', messages: app_es_secrets },
