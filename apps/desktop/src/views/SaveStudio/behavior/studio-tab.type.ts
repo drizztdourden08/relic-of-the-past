@@ -4,6 +4,12 @@ import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { NewChange, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { FoundSlot, SlotActions, SlotRef } from '../SaveStudio.type';
 
+/** A tab as another tab names it: for a button that jumps there. */
+interface StudioTabRef {
+  id: string;
+  label: string;
+}
+
 interface StudioTabProps {
   block: Uint8Array;
   base: Uint8Array;
@@ -13,6 +19,8 @@ interface StudioTabProps {
   spritesBase: string;
   focus: string | null;
   onGoTo: (fieldId: string) => void;
+  /** The tab a jump to the field lands on. */
+  tabOf: (fieldId: string) => StudioTabRef | null;
 }
 
 interface StudioTabDef {
@@ -70,4 +78,5 @@ interface StudioSessionParams {
 
 export type {
   DraftSession, DraftSource, PaneActionsParams, SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
+  StudioTabRef,
 };

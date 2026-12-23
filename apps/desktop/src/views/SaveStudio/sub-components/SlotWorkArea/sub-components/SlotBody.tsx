@@ -4,7 +4,7 @@ import { getSpritesBase } from '@rotp/game-data';
 import { FileTab } from '../../FileTab';
 import type { SlotBodyProps } from '../SlotWorkArea.type';
 
-const SlotBody = ({ found, actions, session, Body, focus, onGoTo, onDialog, onImport }: SlotBodyProps) => {
+const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialog, onImport }: SlotBodyProps) => {
   const { group, entry } = found;
   const { profile, locked } = group;
   const { busy, renameFile } = actions;
@@ -22,6 +22,7 @@ const SlotBody = ({ found, actions, session, Body, focus, onGoTo, onDialog, onIm
         spritesBase={getSpritesBase()}
         focus={focus}
         onGoTo={onGoTo}
+        tabOf={tabOf}
       />
     );
   }

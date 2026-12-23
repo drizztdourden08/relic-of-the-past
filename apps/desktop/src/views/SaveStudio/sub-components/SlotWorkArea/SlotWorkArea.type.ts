@@ -21,6 +21,7 @@ interface SlotBodyProps {
   Body: ComponentType<StudioTabProps> | null;
   focus: string | null;
   onGoTo: (fieldId: string) => void;
+  tabOf: StudioTabProps['tabOf'];
   onDialog: (dialog: SlotDialog) => void;
   onImport: (target: SlotRef) => void;
 }

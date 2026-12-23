@@ -17,7 +17,7 @@ const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onIm
   const { profile, locked } = found.group;
   const { busy, notice } = actions;
   const { draft, warnings, pending } = session;
-  const { tabs, activeTab, Body, focus, open, goTo } = useStudioTabs(warnings, draft !== null);
+  const { tabs, activeTab, Body, focus, open, goTo, tabOf } = useStudioTabs(warnings, draft !== null);
   const paneActions = usePaneActions({ found, actions, session, onSave });
 
   const toolbar = useMemo(() => [{
@@ -58,6 +58,7 @@ const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onIm
           Body={Body}
           focus={focus}
           onGoTo={goTo}
+          tabOf={tabOf}
           onDialog={onDialog}
           onImport={onImport}
         />

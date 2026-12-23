@@ -35,10 +35,15 @@ const useStudioTabs = (warnings: readonly SaveWarning[], hasDraft: boolean) => {
     setPicked(tabId);
   }, []);
 
+  const tabOf = useCallback((fieldId: string) => {
+    const tab = STUDIO_TABS.find(({ id }) => id === tabOfField(STUDIO_TABS, fieldId));
+    return tab === undefined ? null : { id: tab.id, label: text(tab.label) };
+  }, [text]);
+
   const activeTab = hasDraft ? picked : FILE_TAB_ID;
   const active = STUDIO_TABS.find((tab) => tab.id === activeTab) ?? null;
 
-  return { tabs, activeTab, Body: active?.Component ?? null, focus, open, goTo };
+  return { tabs, activeTab, Body: active?.Component ?? null, focus, open, goTo, tabOf };
 };
 
 export { useStudioTabs };
