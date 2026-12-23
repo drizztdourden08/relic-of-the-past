@@ -1,0 +1,9 @@
+/* @layer renderer-hud @kind style */
+.pause-text__web-word {
+  font-family: var(--font-game);
+  color: var(--game-ink);
+  white-space: nowrap;
+  -webkit-font-smoothing: none;
+  font-synthesis: none;
+  letter-spacing: 0;
+}

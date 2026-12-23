@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../../primitives/HudBox';
 import { PauseScreenTabs } from '../../../../composites/PauseScreenTabs';
-import { MENU_INSET, SCREEN_TABS, SCREEN_Y, TABS_X, TABS_Y } from '../../EnhancedPauseView.constants';
+import { MENU_INSET, SCREEN_Y, TABS_X, TABS_Y } from '../../EnhancedPauseView.constants';
 import type { PauseScreenLayerProps } from '../../EnhancedPauseView.type';
 import { PauseScreenHost } from '../PauseScreenHost';
 
@@ -16,7 +16,7 @@ const PauseScreenLayer = (props: PauseScreenLayerProps) => {
         style={{ position: 'absolute', left: px(TABS_X), top: px(TABS_Y) }}
       >
         <PauseScreenTabs
-          tabs={SCREEN_TABS}
+          tabs={nav.words.tabs}
           active={nav.screen}
           scale={scale}
           spritesBase={spritesBase}
@@ -38,6 +38,8 @@ const PauseScreenLayer = (props: PauseScreenLayerProps) => {
           vitals={vitals}
           heartMode={heartMode}
           hintLines={nav.hintLines}
+          passiveLabel={nav.words.gear.passive}
+          statusLabels={nav.words.status}
           scale={scale}
           spritesBase={spritesBase}
           onFocus={nav.move.focus}

@@ -1,23 +1,21 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
-import { wrapName } from '../../PauseMenuView/behavior/wrap-name';
-import {
-  ASSIGN_HINT, GEAR_HINT, GEAR_HINTS, HINT_COLUMNS, REFUSE_HINT, REFUSE_MS,
-} from '../EnhancedPauseView.constants';
+import { GEAR_HINTS, REFUSE_MS } from '../EnhancedPauseView.constants';
+import type { PauseScreenWords } from '../../PauseMenuView';
 import type { PauseScreen, PauseSection, SlotIndex } from '@rotp/game-data';
 import type { PauseAssign } from '../EnhancedPauseView.type';
+import { wrapHint } from './wrap-hint';
 
-const standingHint = (screen: PauseScreen, section: PauseSection): string => {
-  if (screen === 'items') return ASSIGN_HINT;
-  if (screen === 'gear') return GEAR_HINTS[section] ?? GEAR_HINT;
+type Hints = PauseScreenWords['hints'];
+
+const standingHint = (screen: PauseScreen, section: PauseSection, hints: Hints): string => {
+  if (screen === 'items') return hints.assign;
+  if (screen === 'gear') return hints[GEAR_HINTS[section] ?? 'gear'];
   return '';
 };
 
-const wrapHint = (text: string): readonly string[] =>
-  (text ? wrapName(text, { maxCols: HINT_COLUMNS, maxLines: Math.ceil(text.length / HINT_COLUMNS) + 1 }) : []);
-
-const usePauseAssign = (screen: PauseScreen, section: PauseSection): PauseAssign => {
+const usePauseAssign = (screen: PauseScreen, section: PauseSection, hints: Hints): PauseAssign => {
   const refusals = usePauseMenuStore((s) => s.refusals);
   const [flashing, setFlashing] = useState(false);
 
@@ -33,8 +31,8 @@ const usePauseAssign = (screen: PauseScreen, section: PauseSection): PauseAssign
   }, []);
 
   const hintLines = useMemo(
-    () => wrapHint(flashing ? REFUSE_HINT : standingHint(screen, section)),
-    [flashing, screen, section],
+    () => wrapHint(flashing ? hints.refuse : standingHint(screen, section, hints)),
+    [flashing, hints, screen, section],
   );
 
   return { assign, hintLines };

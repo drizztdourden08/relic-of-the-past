@@ -25,29 +25,18 @@ const ACTION_GLYPH = 8;
 const ACTION_PITCH = 92;
 const ACTION_X = 4;
 const ACTION_PAD = 2;
-
-const ROW_LABELS = {
-  pieces: 'PIECES',
-  magic: 'MAGIC',
-  pendants: 'PENDANTS',
-  crystals: 'CRYSTALS',
-  dungeon: 'DUNGEON',
-} as const;
-
-const ACTION_LABELS = { continue: 'CONTINUE', saveQuit: 'SAVE & QUIT' } as const;
+const ACTION_FIT = 96;
+const PIECES_FIT = PIECES_ICON_X - PIECES_X;
 
 const PENDANT_VARIANTS = ['red', 'blue', 'green'] as const;
 const CRYSTAL_COUNT = 7;
 const MAGIC_ROW_DROP = 1;
 
-const ACTIONS: readonly { id: PauseAction; label: string }[] = [
-  { id: 'continue', label: ACTION_LABELS.continue },
-  { id: 'save-quit', label: ACTION_LABELS.saveQuit },
-];
+const ACTIONS: readonly PauseAction[] = ['continue', 'save-quit'];
 
 export {
-  ACTIONS, ACTIONS_Y, ACTION_GLYPH, ACTION_PAD, ACTION_PITCH, ACTION_X,
+  ACTIONS, ACTIONS_Y, ACTION_FIT, ACTION_GLYPH, ACTION_PAD, ACTION_PITCH, ACTION_X,
   CRYSTALS_Y, CRYSTAL_COUNT, CRYSTAL_DROP, CRYSTAL_PITCH, DUNGEON_Y, ICON_PITCH, ICON_SIZE,
-  LABEL_GLYPH, LIFE_Y, MAGIC_ROW_DROP, MAGIC_Y, PENDANT_VARIANTS, PENDANTS_Y, PIECES_ICON_X, PIECES_X,
-  ROW_LABELS, STATUS_BOX_COLS, STATUS_BOX_ROWS, VALUE_X,
+  LABEL_GLYPH, LIFE_Y, MAGIC_ROW_DROP, MAGIC_Y, PENDANT_VARIANTS, PENDANTS_Y, PIECES_FIT, PIECES_ICON_X, PIECES_X,
+  STATUS_BOX_COLS, STATUS_BOX_ROWS, VALUE_X,
 };

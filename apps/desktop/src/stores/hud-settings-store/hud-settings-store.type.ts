@@ -11,6 +11,7 @@ interface HudSettings {
   countLayout: 'centered' | 'original';
   countdownStyle: 'pixel' | 'smooth';
   showMaxInYellow: boolean;
+  pauseWords: boolean;
 }
 
 interface HudSettingsStore extends HudSettings {
