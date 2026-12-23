@@ -5,7 +5,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { FLAG_MODES, FLAG_SOURCES, MODE_KEY, SOURCE_KEY } from '../FlagsTab.constants';
 import type { FlagsToolbarProps } from '../FlagsTab.type';
 
-/** The controls over the lists: which list, the search, and which lines are shown. */
 const FlagsToolbar = ({ source, text, mode, onSource, onText, onMode }: FlagsToolbarProps) => {
   const t = useT();
   const sources = useMemo(() => FLAG_SOURCES.map((value) => ({ value, label: t(SOURCE_KEY[value]) })), [t]);

@@ -15,7 +15,6 @@ const markOf = (block: Uint8Array, dungeon: DungeonRecord, done: () => ReadonlyS
   return [{ fieldId: prize.id, offset: prize.offset, code: PRIZE_WITHOUT_BOSS }];
 };
 
-/** A pendant or crystal held while its dungeon's boss still stands. The tracker is read only when a reward is held. */
 const warn: WarnBlock = (block) => {
   let completed: ReadonlySet<CheckId> | null = null;
   const done = (): ReadonlySet<CheckId> => {

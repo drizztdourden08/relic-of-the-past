@@ -17,11 +17,6 @@ const getRowId = (row: CheckRowModel): string => row.id;
 
 const rowState = ({ write }: CheckRowModel) => (write === 'writable' ? undefined : 'muted');
 
-/**
- * The Checks tab of a save file: every counted check with its region, dungeon and state.
- * Ticking one writes each flag the tracker reads for it. A check the studio cannot write
- * safely says why and points at its byte in the Raw tab.
- */
 const ChecksTab = ({ block, readOnly, change, onGoTo }: StudioTabProps) => {
   const t = useT();
   const { schema, clauses, setClauses, search, setSearch, rows } = useCheckRows(block);

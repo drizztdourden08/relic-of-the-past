@@ -18,10 +18,6 @@ const fillBottle = (scratch: Uint8Array, contents: number): void => {
   raiseField(scratch, BOTTLE_INDEX_ID, 1);
 };
 
-/**
- * Writes one item into the working copy, the way picking it up leaves the file. Gear is
- * only raised, so a better sword stays. An item the file has no byte for writes nothing.
- */
 const grantItem: Granter = (scratch, itemId) => {
   const grant = itemGrants().get(itemId);
   if (grant === undefined) {

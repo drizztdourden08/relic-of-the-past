@@ -9,7 +9,6 @@ import { capacityOf } from './capacity-of';
 import { fieldTarget } from './field-target';
 import { valueOf } from './value-of';
 
-/** Rupees, bombs, arrows, health and magic at what the file can hold. A wallet above the safe ceiling is left as it is. */
 const maxChange = (block: Uint8Array): NewChange | null => {
   const rupees = Math.max(valueOf(block, RUPEES_ID), SAFE_RUPEES);
   return bulkChange(block, MAX_KEY, [

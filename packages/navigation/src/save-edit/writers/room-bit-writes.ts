@@ -12,7 +12,6 @@ const roomTarget = ({ roomId, chestIndex, mask, roomFlag }: CheckGameId): { room
   return mask === undefined ? null : { roomId, mask };
 };
 
-/** The room word of a check, with the bits the tracker reads set or cleared. */
 const roomBitWrites: FactWriter = (gameId, block, done) => {
   const target = roomTarget(gameId);
   if (target === null) return null;

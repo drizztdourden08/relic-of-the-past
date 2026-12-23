@@ -25,7 +25,6 @@ const DUNGEONS_TAB: StudioTabDef = {
   id: DUNGEONS_TAB_ID, label: msg('save-studio-dungeons:tab.label'), order: DUNGEONS_TAB_ORDER, Component: DungeonsTab, owns: ownsDungeonField,
 };
 
-/** Every field has a line in the Raw tab, so a jump to a field no other tab edits lands there. */
 const STORY_TAB: StudioTabDef = {
   id: STORY_TAB_ID, label: msg('save-studio-story:tab.label'), order: STORY_TAB_ORDER, Component: StoryTab, owns: ownsNoField,
 };
@@ -50,10 +49,6 @@ const STUDIO_TABS: readonly StudioTabDef[] = [
   FILE_TAB, ITEMS_TAB, DUNGEONS_TAB, STORY_TAB, CHECKS_TAB, FLAGS_TAB, WORLD_TAB, RAW_TAB,
 ];
 
-/**
- * The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the
- * selected bottle, and the story rules add what the game writes beside a story step.
- */
 const STUDIO_SETTLE: readonly SettleLinks[] = [settleAbilities, settleBottles, settleLinks];
 
 const STUDIO_WARN: readonly WarnBlock[] = [rangeMarks, crossWarnings];

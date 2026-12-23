@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { refusalFacts } from '../behavior/refusal-facts';
 import type { RefusalCalloutProps } from '../ManualSaveDialog.type';
 
-/** Why no save was built, with a button that takes the nearest valid position when the tool names one. */
 const RefusalCallout = ({ refusal, onMoveTo }: RefusalCalloutProps) => {
   const t = useT();
   const { messageKey, suggestion, detail } = refusalFacts(refusal);

@@ -8,7 +8,6 @@ import { tintAt } from '../behavior/tint-at';
 import { FIELD_GROUPS, GROUP_KEY, GROUP_TINT } from '../RawTab.constants';
 import type { RawHexProps } from '../RawTab.type';
 
-/** The bytes of the draft as a hex grid tinted by field group, with what each tint stands for under it. */
 const RawHex = ({ block, base, readOnly, kept, marked, selected, onSelect, onEdit }: RawHexProps) => {
   const t = useT();
   const legend = useMemo(() => FIELD_GROUPS.map((group) => ({ tint: GROUP_TINT[group], label: t(GROUP_KEY[group]) })), [t]);

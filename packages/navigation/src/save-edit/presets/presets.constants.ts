@@ -17,7 +17,6 @@ const LOADOUT_NAME_KEY: Record<LoadoutId, string> = {
   'starting-gear': 'save-studio-presets:name.starting-gear',
 };
 
-/** The field of each tiered piece of gear, and how much one tier adds to it. The bow counts in twos: a held bow with arrows. */
 const LADDER_FIELDS: Record<keyof typeof LADDERS, { fieldId: string; step: number }> = {
   sword: { fieldId: 'equip.sword', step: 1 },
   shield: { fieldId: 'equip.shield', step: 1 },
@@ -73,31 +72,24 @@ const CRYSTAL_FIELD_ID = 'crystal.1';
 
 const PALACE_STEP = 2;
 
-/** The sword and shield the uncle hands over as one item. */
 const SWORD_AND_SHIELD_RECEIVE_ID = 0;
 const SWORD_AND_SHIELD: ItemGrant = { sets: [['equip.sword', 1], ['equip.shield', 1]] };
 
-/** The rescue of the princess: the rain stops and the land opens. Its dungeon is the one a run starts in. */
 const RESCUE_CHECK_ID: CheckId = 'check-004';
-/** What the game holds once the rescue is over, in story order: the uncle found, the house left, the princess safe. */
 const INTRO_CHECK_IDS: readonly CheckId[] = ['check-002', 'check-300', RESCUE_CHECK_ID];
 
-/** Events a run can still be standing before when the rescue has not happened. */
 const PRE_RESCUE_CHECK_IDS: readonly CheckId[] = ['check-001', ...INTRO_CHECK_IDS];
 
-/** Refusals that are no news: a fact the game works out by itself, and a shop or pond slot a preset never buys. */
 const SILENT_REFUSALS: readonly WriteRefusal[] = ['derived', 'shop-or-pond'];
 
 const DUNGEON_PARTS = [['bigKey', 'big-key'], ['map', 'map'], ['compass', 'compass']] as const;
 
 const GEAR_GROUPS: readonly string[] = ['inventory', 'equipment'];
 
-/** The groups a new game keeps from the file it replaces: its name, marker and checksum. */
 const IDENTITY_GROUPS: readonly string[] = ['managed'];
 
 const DEATHS_FIELD = /^dungeon\.\d+\.deaths$/;
 
-/** A name the new game is built with before the file's own name is copied over it. */
 const PLACEHOLDER_NAME = 'LINK';
 
 const NEW_FILE: FileState = { inventory: new Set(), completed: new Set() };

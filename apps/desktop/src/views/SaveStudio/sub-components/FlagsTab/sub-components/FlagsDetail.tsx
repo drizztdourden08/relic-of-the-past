@@ -11,7 +11,6 @@ import { hexText } from '../behavior/hex-text';
 import { RESET_KEY, VALUE_KEY } from '../FlagsTab.constants';
 import type { FlagsDetailProps } from '../FlagsTab.type';
 
-/** The picked line taken apart: its id and place, its value, the two bulk actions and one named cell per bit. */
 const FlagsDetail = ({ row, block, base, readOnly, onToggle, onFill, onReset }: FlagsDetailProps) => {
   const t = useT();
   const labelOf = useCallback((mask: number) => (row === null ? '' : bitName(row, mask)), [row]);

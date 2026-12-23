@@ -8,10 +8,6 @@ import { toggleChange } from '../../../behavior/toggle-change';
 import { FILL_KEY, UP_TO_KEY } from '../StoryTab.constants';
 import type { StoryRowProps } from '../StoryTab.type';
 
-/**
- * One event: done or not, what it needs, and the two actions that bring the file to it.
- * An event the studio cannot write shows its state and the reason, with no box to tick.
- */
 const StoryRow = ({ row, upTo, block, readOnly, change }: StoryRowProps) => {
   const t = useT();
   const { check, name, done, refusal, needs, met, missing } = row;

@@ -19,7 +19,6 @@ const isTiered = (field: SaveField): boolean => (
   TAB_GROUPS.has(field.group) && field.kind === 'choice' && !BOTTLE_FIELD_IDS.includes(field.id)
 );
 
-/** Every item and piece of gear at its top tier, a full bomb bag, and an empty bottle in each bottle slot that has none. */
 const fillChange = (block: Uint8Array): NewChange | null => bulkChange(block, FILL_KEY, [
   ...ALL_SAVE_FIELDS.filter(isTiered).map((field): FieldTarget => [field, topTier(block, field)]),
   ...BOTTLE_FIELD_IDS.flatMap((id) => (valueOf(block, id) === 0 ? fieldTarget(id, EMPTY_BOTTLE) : [])),

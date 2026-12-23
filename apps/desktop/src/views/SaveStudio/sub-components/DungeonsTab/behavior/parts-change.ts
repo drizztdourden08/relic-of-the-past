@@ -12,7 +12,6 @@ const fieldsOf = (rows: readonly DungeonRowModel[], parts: readonly DungeonPart[
   })
 ));
 
-/** One change that gives every listed dungeon the parts named; null when each already holds them. */
 const partsChange = (block: Uint8Array, rows: readonly DungeonRowModel[], parts: readonly DungeonPart[], labelKey: string): NewChange | null => {
   const scratch = block.slice();
   for (const field of fieldsOf(rows, parts)) {

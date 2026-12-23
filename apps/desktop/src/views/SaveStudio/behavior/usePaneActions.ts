@@ -4,10 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import type { StudioActionGroup } from '@app/studio';
 import type { PaneActionsParams } from './studio-tab.type';
 
-/**
- * The action row: Presets first, then Undo, Redo, Revert and Save for the draft, then Export. A read only
- * draft takes none of them, and no file of a running profile is saved to disk.
- */
 const usePaneActions = ({ found, actions, session, onSave, onPresets }: PaneActionsParams): StudioActionGroup[] => {
   const t = useT();
   const { entry, group } = found;

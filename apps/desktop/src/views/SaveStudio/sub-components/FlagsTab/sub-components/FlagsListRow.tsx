@@ -4,7 +4,6 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { hexText } from '../behavior/hex-text';
 import type { FlagsListRowProps } from '../FlagsTab.type';
 
-/** One line of a list: the id, the name with its dungeon or world, and the value in hex. A changed value is underlined. */
 const FlagsListRow = ({ row, block, base }: FlagsListRowProps) => {
   const { field, bits, id, name, place } = row;
   const value = readField(block, field);

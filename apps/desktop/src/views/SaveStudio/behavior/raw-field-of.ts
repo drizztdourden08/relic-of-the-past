@@ -12,7 +12,6 @@ const offsetOf = ({ gameId }: CheckRecord): number | null => {
   return bufferIndex === undefined ? null : PROGRESS_OFFSETS[bufferIndex] ?? null;
 };
 
-/** The field of the byte a check's record reads, for a jump to it; null when the record names no byte of the file or no field sits there. */
 const rawFieldOf = (check: CheckRecord): string | null => {
   const offset = offsetOf(check);
   if (offset === null) return null;

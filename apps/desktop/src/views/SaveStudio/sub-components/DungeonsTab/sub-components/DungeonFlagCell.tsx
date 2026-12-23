@@ -5,7 +5,6 @@ import { fieldById, readField } from '@rotp/game-core';
 import { setField } from '../../../behavior/set-field';
 import type { DungeonFlagCellProps } from '../DungeonsTab.type';
 
-/** One flag of a dungeon as a checkbox; a dungeon without the part shows none. */
 const DungeonFlagCell = ({ block, readOnly, change, fieldId, label }: DungeonFlagCellProps) => {
   const t = useT();
   const field = fieldId === null ? null : fieldById(fieldId);

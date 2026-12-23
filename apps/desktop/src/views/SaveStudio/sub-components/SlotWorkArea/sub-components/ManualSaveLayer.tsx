@@ -4,7 +4,6 @@ import { lastPresetName } from '../../../behavior/last-preset-name';
 import { useManualBuild } from '../../../behavior/useManualBuild';
 import type { ManualSaveLayerProps } from '../SlotWorkArea.type';
 
-/** The manual save dialog over the File tab: built from the draft, so it needs a file that holds one. */
 const ManualSaveLayer = ({ open, target, fileName, session, onClose }: ManualSaveLayerProps) => {
   const { draft } = session;
   const build = useManualBuild(target);

@@ -6,7 +6,6 @@ import { choiceOptions } from '../behavior/choice-options';
 import { useFieldSet } from '../../../behavior/useFieldSet';
 import type { WorldFieldProps } from '../WorldTab.type';
 
-/** One choice field of the draft as a list of the values the game writes there. */
 const WorldChoice = (props: WorldFieldProps) => {
   const { block, fieldId, readOnly } = props;
   const set = useFieldSet(props);

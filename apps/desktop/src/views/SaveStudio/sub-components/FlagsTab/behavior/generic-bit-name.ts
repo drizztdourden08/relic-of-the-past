@@ -18,7 +18,6 @@ const areaBitName = (bit: number): string => {
   return dynamicText(BIT_KEY.other, { n: bit });
 };
 
-/** What a bit means when no record owns it: its part of the room word, its part of the area byte, or its event number. */
 const genericBitName = ({ source, index }: Pick<FlagRow, 'source' | 'index'>, mask: number): string => {
   const bit = Math.log2(mask);
   if (source === 'rooms') return roomBitName(bit);

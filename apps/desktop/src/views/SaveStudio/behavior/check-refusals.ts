@@ -15,10 +15,6 @@ const build = (block: Uint8Array): ReadonlyMap<CheckId, WriteRefusal> => {
 
 let cached: ReadonlyMap<CheckId, WriteRefusal> | null = null;
 
-/**
- * The records the studio refuses to write, with the reason. A refusal comes from the
- * record, never from the bytes of the file, so the first block asked settles it.
- */
 const checkRefusals = (block: Uint8Array): ReadonlyMap<CheckId, WriteRefusal> => {
   cached ??= build(block);
   return cached;

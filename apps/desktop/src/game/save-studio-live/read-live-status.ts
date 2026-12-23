@@ -12,10 +12,6 @@ const stateOf = (code: number, slot: SramSlot | null): LiveState => {
   return code === TELEPORT_CODE.noGame || slot === null ? 'not-in-play' : 'ready';
 };
 
-/**
- * Whether the running game takes a change to its file in play now, and which file of which profile
- * its battery image names. Outside play that file is the last one played.
- */
 const readLiveStatus = (): LiveStatus => {
   const core = runningModule();
   if (core === null) return NO_GAME;

@@ -4,7 +4,6 @@ import { DUNGEON_PARTS, PALACE_STEP } from './presets.constants';
 import { raiseField } from './raise-field';
 import type { Granter } from './preset.type';
 
-/** Sets the big key, map or compass flag of every dungeon the item belongs to. Small keys are left alone. */
 const grantDungeonItem: Granter = (scratch, itemId) => {
   for (const { gameId, items } of all('dungeon')) {
     if (gameId.palaceIndex === undefined) continue;

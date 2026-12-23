@@ -5,10 +5,6 @@ import { LockCallout } from './sub-components/LockCallout';
 import { OutcomeLine } from './sub-components/OutcomeLine';
 import type { LiveApplyBarProps } from './LiveApplyBar.type';
 
-/**
- * The bar over a file of a running profile. The file in play, with the game ready for it, gets the
- * apply button; any other file gets the read only notice.
- */
 const LiveApplyBar = ({ locked, live }: LiveApplyBarProps) => {
   const t = useT();
   const { offer, bytes, outcome, apply } = live;

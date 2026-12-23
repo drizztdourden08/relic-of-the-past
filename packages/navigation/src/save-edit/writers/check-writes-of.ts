@@ -16,11 +16,6 @@ const recordRefusal = ({ statusOnly, derived, derivedDungeon, shop, pond, gameId
   return null;
 };
 
-/**
- * The bytes that make the tracker read a check as done, or as not done. Every fact the
- * tracker reads for the check is written, so no other fact keeps the old answer. A check
- * with one fact that cannot be written is refused whole.
- */
 const checkWritesOf = (check: CheckRecord, block: Uint8Array, done: boolean): WritePlan => {
   const refusal = recordRefusal(check);
   if (refusal !== null) return { refusal };

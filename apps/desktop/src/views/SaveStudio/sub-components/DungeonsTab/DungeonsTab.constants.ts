@@ -6,7 +6,6 @@ const DUNGEONS_TAB_ID = 'dungeons';
 
 const DUNGEONS_TAB_ORDER = 2;
 
-/** The dungeon words of the file count palaces in steps of two. */
 const PALACE_STEP = 2;
 
 const MAX_SMALL_KEYS = 99;

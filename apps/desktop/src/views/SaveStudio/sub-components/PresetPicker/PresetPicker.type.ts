@@ -9,7 +9,6 @@ interface PresetPickerProps {
   onClose: () => void;
 }
 
-/** A preset as the list shows it: named in the reader's language, under its group's heading. */
 interface PresetRow {
   id: string;
   name: string;
@@ -22,7 +21,6 @@ interface RefusedLine {
   text: string;
 }
 
-/** What a plan changes, in names a person reads before applying it. */
 interface PlanSummary {
   items: readonly string[];
   dungeons: readonly string[];

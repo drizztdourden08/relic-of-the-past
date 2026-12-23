@@ -7,7 +7,6 @@ import { slotValueOf } from '@app/compounds/InventoryEditor';
 import { menuTiers } from '../behavior/menu-tiers';
 import type { TierMenuProps } from '../ItemsTab.type';
 
-/** The list a right click opens on a cell: every tier of the slot, the held one checked. */
 const TierMenu = ({ menu, view, onPick, onClose }: TierMenuProps) => {
   const t = useT();
   const { spec, point } = menu;

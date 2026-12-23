@@ -6,7 +6,6 @@ import { rawFieldOf } from '../../../behavior/raw-field-of';
 import { refusalText } from '../../../behavior/refusal-text';
 import type { CheckWriteCellProps } from '../ChecksTab.type';
 
-/** Why a check is refused, with a jump to the byte its record reads when the file has one. */
 const CheckWriteCell = ({ row, onGoTo }: CheckWriteCellProps) => {
   const t = useT();
   const { id, write } = row;

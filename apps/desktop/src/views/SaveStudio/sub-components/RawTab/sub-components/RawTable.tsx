@@ -10,7 +10,6 @@ import { RawTableRow } from './RawTableRow';
 
 const keyOf = ({ key }: RawEntry): string => key;
 
-/** The catalogue as a table: one line per named field and per unnamed byte, drawn only where in view. */
 const RawTable = ({ entries, block, base, marked, current, onPick }: RawTableProps) => {
   const t = useT();
   const list = useRef<VirtualListHandle>(null);

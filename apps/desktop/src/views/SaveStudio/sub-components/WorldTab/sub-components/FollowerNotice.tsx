@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { missingFollowerEvent } from '../behavior/missing-follower-event';
 import type { FollowerNoticeProps } from '../WorldTab.type';
 
-/** Says that the follower of the draft comes from an event the ledger does not record. It warns and blocks nothing. */
 const FollowerNotice = ({ block, onGoTo, tabOf }: FollowerNoticeProps) => {
   const t = useT();
   const event = missingFollowerEvent(block);

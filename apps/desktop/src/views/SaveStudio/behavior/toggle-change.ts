@@ -8,7 +8,6 @@ const DONE_KEY = 'save-studio-checks:change.done';
 
 const NOT_DONE_KEY = 'save-studio-checks:change.not-done';
 
-/** The change that marks one check or event done or not done; null when it is refused or already so. */
 const toggleChange = (check: CheckRecord, block: Uint8Array, done: boolean): NewChange | null => {
   const plan = checkWritesOf(check, block, done);
   if ('refusal' in plan || plan.writes.length === 0) return null;

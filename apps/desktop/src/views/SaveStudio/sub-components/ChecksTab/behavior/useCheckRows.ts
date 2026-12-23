@@ -8,7 +8,6 @@ import { useCompletedChecks } from '../../../behavior/useCompletedChecks';
 import { checksSchemaConfig } from '../ChecksTab.constants';
 import { checkRows } from './check-rows';
 
-/** The check rows of the draft, the table's schema, and the rows the filter and the search leave. */
 const useCheckRows = (block: Uint8Array) => {
   const t = useT();
   const completed = useCompletedChecks(block);

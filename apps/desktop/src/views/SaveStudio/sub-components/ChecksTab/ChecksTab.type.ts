@@ -8,7 +8,6 @@ type CheckState = 'done' | 'open';
 
 type CheckWrite = 'writable' | WriteRefusal;
 
-/** One check as the table shows and filters it: plain values only, the record found again by id. */
 interface CheckRowModel {
   id: string;
   name: string;

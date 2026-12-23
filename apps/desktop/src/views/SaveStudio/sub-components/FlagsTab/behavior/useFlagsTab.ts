@@ -10,7 +10,6 @@ import { flagRows } from './flag-rows';
 import { sourceOfField } from './source-of-field';
 import { visibleRows } from './visible-rows';
 
-/** The state of the Flags tab: the list shown, its filter and the picked line of each list, with the edits a line takes. */
 const useFlagsTab = ({ block, base, readOnly, focus, change }: FlagsTabParams) => {
   const t = useT();
   const [filter, setFilter] = useState<FlagFilter>(NO_FILTER);

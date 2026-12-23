@@ -9,7 +9,6 @@ import { RawTable } from './sub-components/RawTable';
 import { RawToolbar } from './sub-components/RawToolbar';
 import './RawTab.css';
 
-/** The Raw tab of a save file: every byte as a hex grid or a table of fields, with the selected byte taken apart beside it. */
 const RawTab = ({ block, base, readOnly, warnings, change, focus, onGoTo, tabOf }: StudioTabProps) => {
   const raw = useRawTab({ block, base, readOnly, warnings, focus, change });
   const { pick, filter, view, visible, kept, marked } = raw;

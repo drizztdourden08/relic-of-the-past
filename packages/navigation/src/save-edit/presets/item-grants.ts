@@ -51,7 +51,6 @@ const build = (): Map<ItemId, ItemGrant> => {
 
 let built: Map<ItemId, ItemGrant> | null = null;
 
-/** What each item of the inventory writes into a file, read from the tracker's own item tables. */
 const itemGrants = (): ReadonlyMap<ItemId, ItemGrant> => {
   built ??= build();
   return built;

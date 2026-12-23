@@ -12,7 +12,6 @@ const metEvents = (work: PresetWork, events: readonly CheckRecord[]): CheckRecor
   ));
 };
 
-/** Collects the events of a list whose needs the file meets, and again until no more of them open up. */
 const collectMetEvents = (work: PresetWork, events: readonly CheckRecord[]): void => {
   let next = metEvents(work, events);
   while (next.length > 0) {

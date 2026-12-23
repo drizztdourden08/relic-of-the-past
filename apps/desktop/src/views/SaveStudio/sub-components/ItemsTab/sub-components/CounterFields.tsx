@@ -13,7 +13,6 @@ import {
 import type { FieldEditProps } from '../../../behavior/studio-tab.type';
 import { CounterRow } from './CounterRow';
 
-/** The counters of the file: rupees, bombs, arrows, hearts, health, heart pieces, magic and what magic costs. */
 const CounterFields = (edit: FieldEditProps) => {
   const { block, readOnly } = edit;
   const t = useT();

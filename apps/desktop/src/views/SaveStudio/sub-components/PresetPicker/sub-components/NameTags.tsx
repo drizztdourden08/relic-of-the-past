@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { SHOWN_NAMES } from '../PresetPicker.constants';
 import type { NameTagsProps } from '../PresetPicker.type';
 
-/** One list of the preview: a heading, the first names as tags, and a count of the rest. */
 const NameTags = ({ title, names, tone }: NameTagsProps) => {
   const t = useT();
   const shown = names.slice(0, SHOWN_NAMES);

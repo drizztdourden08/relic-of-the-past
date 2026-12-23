@@ -24,7 +24,6 @@ const addPiece = (scratch: Uint8Array): void => {
   if (held >= PIECES_PER_HEART) addHeart(scratch);
 };
 
-/** A heart container adds a full heart; a piece of heart counts toward the next one. */
 const grantHeart: Granter = (scratch, itemId) => {
   const receiveItemId = getItem(itemId).gameId?.receiveItemId;
   if (receiveItemId === undefined) return;

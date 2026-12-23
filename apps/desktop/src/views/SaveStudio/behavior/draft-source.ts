@@ -5,7 +5,6 @@ import { slotChanges } from './slot-changes';
 import { slotKey } from './slot-key';
 import type { DraftSource } from './studio-tab.type';
 
-/** The block a draft starts from: the selected slot's file, or nothing when the slot holds none. */
 const draftSource = (images: ReadonlyMap<string, Uint8Array | null> | null, target: SlotRef | null): DraftSource | null => {
   const image = target === null ? null : images?.get(target.profileId) ?? null;
   if (target === null || image === null || !slotChanges.holdsFile(image, target.slot)) return null;

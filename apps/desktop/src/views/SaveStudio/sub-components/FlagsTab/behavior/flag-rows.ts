@@ -22,7 +22,6 @@ const rowOf = (source: FlagSource, field: SaveField): FlagRow => {
   };
 };
 
-/** The lines of one list, in save file order: every room word, every overworld byte or every ledger byte. */
 const flagRows = (source: FlagSource): FlagRow[] => (
   ALL_SAVE_FIELDS.filter(({ id }) => id.startsWith(FIELD_PREFIX[source])).map((field) => rowOf(source, field))
 );

@@ -41,12 +41,6 @@ const stateOf = async (assets: Uint8Array, { sram, slot, place }: ManualSaveRequ
   }
 };
 
-/**
- * Builds a named manual save of file `slot` of the battery image `sram`, with Link standing
- * at `place`. The file is entered and Link is placed in a core made for this one build, which
- * is stopped before the save is written; the running game's core is never used. The save
- * goes to the named saves of `profileId`.
- */
 const buildManualSave = async (request: ManualSaveRequest): Promise<ManualSaveResult> => {
   const assets = await assetsOf(request.profileId);
   if (typeof assets === 'string') return { ok: false, failure: assets };

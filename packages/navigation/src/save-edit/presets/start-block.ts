@@ -9,11 +9,6 @@ const isKept = (start: PresetStart) => ({ id, group }: SaveField): boolean => (
   IDENTITY_GROUPS.includes(group) || (start === 'empty-kept' && (group === 'counter' || DEATHS_FIELD.test(id)))
 );
 
-/**
- * The block a preset is planned on. From the file, it is a copy of the file. From an empty
- * file, it is a new game that keeps the file's name and the mod's own bytes, and, when
- * asked, its counters and death counts too.
- */
 const startBlock = (block: Uint8Array, start: PresetStart): Uint8Array => {
   const fresh = start === 'file' ? null : newFileBlock(PLACEHOLDER_NAME);
   if (fresh === null) return block.slice();

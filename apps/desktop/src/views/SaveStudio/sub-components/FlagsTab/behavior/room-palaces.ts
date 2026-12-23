@@ -11,7 +11,6 @@ const build = (): Map<number, number> => {
   return palaces;
 };
 
-/** The palace index of the dungeon that holds a room, from the screen records. Undefined for a cave or a house. */
 const palaceOfRoom = (room: number): number | undefined => {
   state.palaces ??= build();
   return state.palaces.get(room);

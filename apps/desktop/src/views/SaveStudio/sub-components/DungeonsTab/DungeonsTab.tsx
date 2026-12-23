@@ -10,10 +10,6 @@ import { DungeonRow } from './sub-components/DungeonRow';
 import { DungeonToolbar } from './sub-components/DungeonToolbar';
 import './DungeonsTab.css';
 
-/**
- * The Dungeons tab of a save file: one row per dungeon record. The toolbar acts on every
- * dungeon whatever the filter shows, and "Complete up to" follows record order.
- */
 const DungeonsTab = ({ block, readOnly, change }: StudioTabProps) => {
   const t = useT();
   const [filter, setFilter] = useState<WorldFilter>('all');

@@ -8,7 +8,6 @@ const inMode = ({ field }: FlagRow, mode: FlagMode, { block, base }: FlagBlocks)
   return mode === 'all' || value !== readField(base, field);
 };
 
-/** The lines a filter keeps: those of its mode whose id, name, dungeon or record names hold the typed text. */
 const visibleRows = (rows: readonly FlagRow[], text: string, mode: FlagMode, blocks: FlagBlocks): readonly FlagRow[] => {
   const needle = text.trim().toLowerCase();
   if (needle === '' && mode === 'all') return rows;

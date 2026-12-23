@@ -22,7 +22,6 @@ const rowOf = (check: CheckRecord, completed: ReadonlySet<CheckId>, refusals: Re
   };
 };
 
-/** One row per counted check, in record order, with what the draft holds of it. */
 const checkRows = (completed: ReadonlySet<CheckId>, refusals: ReadonlyMap<CheckId, WriteRefusal>): CheckRowModel[] => (
   all('check').filter(isCountedCheck).map((check) => rowOf(check, completed, refusals))
 );

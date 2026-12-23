@@ -2,7 +2,6 @@
 import { SCRATCH_SLOT, unlinkScratchFile, withDialogState } from '@rotp/game-core';
 import type { EmscriptenModule } from '@rotp/game-core';
 
-/** The save state of `mod`, read from that core's own files. */
 const captureState = (mod: EmscriptenModule): ArrayBuffer | null => {
   mod.ccall('WasmSaveState', null, ['number'], [SCRATCH_SLOT]);
   const path = `/saves/save${SCRATCH_SLOT}.sav`;

@@ -9,7 +9,6 @@ const givesFollower = ({ now, gameId }: CheckRecord, follower: number): boolean 
   now !== undefined && 'followerEq' in now && now.followerEq === follower && gameId?.eventBit !== undefined
 );
 
-/** The event that gives this follower, with the ledger bit that records it. Null when no event record gives it. */
 const followerEvent = (follower: number): FollowerEvent | null => {
   const record = all('check').find((entry) => givesFollower(entry, follower));
   const eventBit = record?.gameId?.eventBit;

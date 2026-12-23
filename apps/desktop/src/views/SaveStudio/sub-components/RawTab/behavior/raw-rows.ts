@@ -2,7 +2,6 @@
 import { ALL_SAVE_FIELDS, fieldWidth, fieldsAtOffset } from '@rotp/game-core';
 import type { RawRow } from '../RawTab.type';
 
-/** The catalogue of a block of length bytes, by offset: one row per named field, and one per byte no field names. */
 const rawRows = (length: number): RawRow[] => {
   const named = ALL_SAVE_FIELDS.map((field): RawRow => ({ key: field.id, offset: field.offset, width: fieldWidth(field), field }));
   const unnamed = Array.from({ length }, (_, offset) => offset)

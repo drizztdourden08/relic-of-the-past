@@ -7,7 +7,6 @@ import { useCompletedChecks } from '../../../behavior/useCompletedChecks';
 import type { StoryGroup } from '../StoryTab.type';
 import { storyRows } from './story-rows';
 
-/** The event rows of the draft and the ones the search and the group filter leave. */
 const useStoryRows = (block: Uint8Array, search: string, group: StoryGroup) => {
   const completed = useCompletedChecks(block);
   const rows = useMemo(

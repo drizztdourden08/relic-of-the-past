@@ -11,7 +11,6 @@ const offerOf = ({ state, profileId, slot }: LiveStatus, target: SlotRef): LiveO
   return sameFile ? state : 'other-file';
 };
 
-/** What the running game offers for a file of its profile, with the block it holds in memory when that file is in play. */
 const readLiveFile = (target: SlotRef): LiveRead => {
   const offer = offerOf(readLiveStatus(), target);
   const block = offer === 'ready' ? readLiveBlock() : null;

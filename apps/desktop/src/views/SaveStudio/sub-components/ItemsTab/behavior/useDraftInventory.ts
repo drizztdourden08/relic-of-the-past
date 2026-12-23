@@ -11,7 +11,6 @@ import { markedSlots } from './marked-slots';
 import { nextTier } from './next-tier';
 import { slotWriteToChange } from './slot-write-to-change';
 
-/** The inventory editor's state over a draft: its view, the marked slots, the writes as changes and the tier menu. */
 const useDraftInventory = ({ block, readOnly, warnings, change }: DraftInventoryProps) => {
   const text = useText();
   const specs = useMemo(() => specBySlot(buildSlotSpecs(text)), [text]);

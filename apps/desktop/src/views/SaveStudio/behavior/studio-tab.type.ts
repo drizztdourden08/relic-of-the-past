@@ -4,7 +4,6 @@ import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { NewChange, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { FoundSlot, SlotActions, SlotMove, SlotRef } from '../SaveStudio.type';
 
-/** A tab as another tab names it: for a button that jumps there. */
 interface StudioTabRef {
   id: string;
   label: string;
@@ -19,7 +18,6 @@ interface StudioTabProps {
   spritesBase: string;
   focus: string | null;
   onGoTo: (fieldId: string) => void;
-  /** The tab a jump to the field lands on. */
   tabOf: (fieldId: string) => StudioTabRef | null;
 }
 
@@ -50,7 +48,6 @@ interface SaveDraftParams {
 
 interface SaveSession {
   draft: SaveDraft | null;
-  /** True when the draft takes no change: a file of a running profile that is not the file in play. */
   readOnly: boolean;
   dirty: boolean;
   pending: number;
@@ -63,7 +60,6 @@ interface SaveSession {
   revert: () => void;
 }
 
-/** What a control that edits the draft needs: the block it reads, the lock, and where its change goes. */
 interface FieldEditProps {
   block: Uint8Array;
   readOnly: boolean;

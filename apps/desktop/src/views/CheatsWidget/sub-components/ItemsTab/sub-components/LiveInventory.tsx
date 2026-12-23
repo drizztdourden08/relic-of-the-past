@@ -13,7 +13,6 @@ import { SLOT_HINTS } from '../ItemsTab.constants';
 import type { LiveInventoryProps } from '../ItemsTab.type';
 import { TierList } from './TierList';
 
-/** The inventory editor fed by the running game: cells give items and write slots through the cheat calls. */
 const LiveInventory = ({ scale }: LiveInventoryProps) => {
   const text = useText();
   const spritesBase = getSpritesBase();

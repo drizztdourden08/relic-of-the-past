@@ -2,7 +2,6 @@
 import type { LiveApply, LiveOffer, LiveOutcome } from '../../behavior/live-apply.type';
 
 interface LiveApplyBarProps {
-  /** True when the file's profile runs: with no game running the bar shows nothing. */
   locked: boolean;
   live: LiveApply;
 }

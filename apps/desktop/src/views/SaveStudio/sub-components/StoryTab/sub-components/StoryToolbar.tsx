@@ -5,7 +5,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { GROUP_KEYS, STORY_GROUPS } from '../StoryTab.constants';
 import type { StoryToolbarProps } from '../StoryTab.type';
 
-/** The search and the group filter of the event list. */
 const StoryToolbar = ({ search, onSearch, group, onGroup }: StoryToolbarProps) => {
   const t = useT();
   const groups = useMemo(() => STORY_GROUPS.map((value) => ({ value, label: t(GROUP_KEYS[value]) })), [t]);

@@ -6,7 +6,6 @@ import { useFieldSet } from '../../../behavior/useFieldSet';
 import { WORD_MAX } from '../WorldTab.constants';
 import type { WorldCountProps } from '../WorldTab.type';
 
-/** One sixteen bit counter of the draft as a number field. */
 const WorldCount = (props: WorldCountProps) => {
   const { block, fieldId, readOnly, hint } = props;
   const set = useFieldSet(props);

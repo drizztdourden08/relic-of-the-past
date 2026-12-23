@@ -9,7 +9,6 @@ interface WorldCountProps extends WorldFieldProps {
   hint?: string;
 }
 
-/** The event that hands a follower over, and the byte of the ledger that records it. */
 interface FollowerEvent {
   name: string;
   ledgerFieldId: string;

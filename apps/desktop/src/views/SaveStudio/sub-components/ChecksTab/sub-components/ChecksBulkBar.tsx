@@ -6,10 +6,6 @@ import { checksChange } from '../../../behavior/checks-change';
 import { MARK_DONE_KEY, MARK_OPEN_KEY } from '../ChecksTab.constants';
 import type { ChecksBulkBarProps } from '../ChecksTab.type';
 
-/**
- * Marks every check the filter leaves, as one change. The refused ones are left out,
- * and the bar says how many they are before the click.
- */
 const ChecksBulkBar = ({ rows, block, readOnly, change }: ChecksBulkBarProps) => {
   const t = useT();
   const refused = rows.filter(({ write }) => write !== 'writable').length;

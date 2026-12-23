@@ -10,7 +10,6 @@ import { ByteBits } from './ByteBits';
 import { ByteField } from './ByteField';
 import { ByteHead } from './ByteHead';
 
-/** What the selected byte is: its offset and value, its bits, and every field that names it. */
 const ByteInspector = ({ offset, block, readOnly, change, onGoTo, tabOf }: ByteInspectorProps) => {
   const t = useT();
   const at = offset ?? 0;

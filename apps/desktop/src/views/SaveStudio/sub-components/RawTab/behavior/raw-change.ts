@@ -8,10 +8,6 @@ import { lockedAt } from './locked-at';
 
 const wholeByte = (field: SaveField): boolean => field.kind !== 'flag' && field.mask === undefined && fieldWidth(field) === 1;
 
-/**
- * The change that sets one byte. A byte one whole field names is set through that field, so the log names it; any other
- * byte is written as is. A locked byte, a value that is no byte and the value already held give no change.
- */
 const rawChange = (block: Uint8Array, offset: number, value: number): NewChange | null => {
   const before = block[offset];
   if (before === undefined || before === value || value < 0 || value > BYTE_MAX || lockedAt(offset)) return null;

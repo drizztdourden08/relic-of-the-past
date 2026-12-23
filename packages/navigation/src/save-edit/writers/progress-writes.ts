@@ -8,11 +8,6 @@ const stageWrites = (offset: number, byte: number, value: number, done: boolean)
   return byte >= value ? [{ offset, after: Math.max(0, value - 1) }] : [];
 };
 
-/**
- * The progress byte of a check. A flag bit is set or cleared; a stage is raised to the
- * check's step or lowered to the one before it. An item byte and a counter are refused:
- * the value they should hold is not the check's to choose.
- */
 const progressWrites: FactWriter = ({ bufferIndex, mask, compare, value }, block, done) => {
   if (bufferIndex === undefined) return null;
   const offset = bufferIndex === BED_STATE_BUFFER ? null : PROGRESS_OFFSETS[bufferIndex] ?? null;

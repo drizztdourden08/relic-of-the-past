@@ -13,7 +13,6 @@ import { MAX_SMALL_KEYS } from '../DungeonsTab.constants';
 import type { DungeonRowProps } from '../DungeonsTab.type';
 import { DungeonFlagCell } from './DungeonFlagCell';
 
-/** One dungeon: its keys, map, compass, boss and reward as fields, its checks as a count, and the two whole-dungeon actions. */
 const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
   const t = useT();
   const { dungeon, name, boss, bossDone, prize, checksDone, checksTotal } = row;

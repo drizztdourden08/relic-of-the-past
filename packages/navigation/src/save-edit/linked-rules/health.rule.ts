@@ -4,7 +4,6 @@ import type { WarnBlock } from '@rotp/game-core';
 import type { LinkedRule } from './linked-rule.type';
 import { HEALTH_ABOVE_CAPACITY, HEALTH_CAPACITY_OFFSET, HEALTH_FIELD_ID, LOWER_HEALTH_LABEL_KEY } from './linked-rules.constants';
 
-/** Health over the heart containers the file holds. The warning offers to lower it to the capacity. */
 const warn: WarnBlock = (block) => {
   const field = fieldById(HEALTH_FIELD_ID);
   if (field === null) return [];

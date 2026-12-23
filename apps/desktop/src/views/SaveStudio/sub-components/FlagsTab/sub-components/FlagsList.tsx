@@ -9,7 +9,6 @@ import { FlagsListRow } from './FlagsListRow';
 
 const keyOf = ({ key }: FlagRow): string => key;
 
-/** The lines of one list as a table, drawn only where in view. A click or an arrow key picks a line. */
 const FlagsList = ({ rows, block, base, current, onPick }: FlagsListProps) => {
   const t = useT();
   const list = useRef<VirtualListHandle>(null);

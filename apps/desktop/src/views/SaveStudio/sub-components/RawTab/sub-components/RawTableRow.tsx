@@ -7,7 +7,6 @@ import { rowValue } from '../behavior/row-value';
 import { OWNER_KEY } from '../RawTab.constants';
 import type { RawTableRowProps } from '../RawTab.type';
 
-/** One line of the catalogue: where it sits, what it is called, its group, what it holds and who owns it. */
 const RawTableRow = ({ entry, block, base, flagged }: RawTableRowProps) => {
   const { offset, name, group, field } = entry;
   const changed = rowChanged(entry, { block, base });

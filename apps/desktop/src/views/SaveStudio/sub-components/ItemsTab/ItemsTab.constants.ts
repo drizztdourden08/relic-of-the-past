@@ -3,7 +3,6 @@ import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 
 const ITEMS_SCALE = 2;
 
-/** The one grid cell that holds a count: a click never steps it and its list keeps the count. */
 const BOMBS_SLOT = 3;
 
 const BYTE_MAX = 0xff;
@@ -46,7 +45,6 @@ const PENDANT_ID = 'pendant.courage';
 
 const CRYSTAL_ID = 'crystal.1';
 
-/** The counters this tab edits; the tab owns their warnings. */
 const TAB_COUNTER_IDS: ReadonlySet<string> = new Set([
   RUPEES_ID, RUPEES_SHOWN_ID, HEALTH_ID, HEALTH_CAPACITY_ID, MAGIC_ID, MAGIC_USE_ID, HEART_PIECES_ID, ARROWS_ID,
 ]);
@@ -55,17 +53,14 @@ const TAB_GROUPS: ReadonlySet<string> = new Set(['inventory', 'equipment']);
 
 const TAB_FLAG_PREFIXES: readonly string[] = ['pendant.', 'crystal.'];
 
-/** What the game lets Link carry at each upgrade level, 0 to 7, in a file with the vanilla ladders. */
 const BOMB_CAPACITY: readonly number[] = [10, 15, 20, 25, 30, 35, 40, 50];
 
 const ARROW_CAPACITY: readonly number[] = [30, 35, 40, 45, 50, 55, 60, 70];
 
-/** The wallet every file accepts; a larger one needs the larger wallet feature. */
 const SAFE_RUPEES = 999;
 
 const FULL_MAGIC = 0x80;
 
-/** One heart is eight units of health; the game counts in halves. */
 const HEART_UNITS = 8;
 
 const HALF_HEART = 0.5;
@@ -74,7 +69,6 @@ const HEART_PIECES_PER_HEART = 4;
 
 const EMPTY_BOTTLE = 2;
 
-/** A sword byte of 0xff means the sword is with the smiths; Fill everything stops below it. */
 const SPECIAL_VALUE = 0xff;
 
 const FILL_KEY: MessageKey = 'save-studio-items:change.fill';

@@ -8,10 +8,6 @@ import { hexOffset } from './hex-offset';
 
 const KEY_MARK = ':';
 
-/**
- * The line of a warning: the field, the value it holds and the values the game writes there.
- * A rule's warning carries its own message key as its code.
- */
 const warningText = ({ fieldId, offset, code, args }: SaveWarning): string => {
   const field = fieldId === null ? null : fieldById(fieldId);
   const name = field === null ? hexOffset(offset) : fieldName(field);

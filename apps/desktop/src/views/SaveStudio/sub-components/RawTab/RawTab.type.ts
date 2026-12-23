@@ -6,7 +6,6 @@ type RawMode = 'all' | 'named' | 'unnamed' | 'changed';
 
 type RawView = 'hex' | 'table';
 
-/** One line of the catalogue: a named field, or one byte no field names. */
 interface RawRow {
   key: string;
   offset: number;
@@ -14,14 +13,12 @@ interface RawRow {
   field: SaveField | null;
 }
 
-/** A row with its words: the name and the group as shown, and the text a filter searches. */
 interface RawEntry extends RawRow {
   name: string;
   group: string;
   search: string;
 }
 
-/** What is selected: a byte, and the field picked with it when the table chose one. */
 interface RawPick {
   offset: number;
   fieldId: string | null;
@@ -46,7 +43,6 @@ interface RawToolbarProps extends RawFilter {
 
 interface RawHexProps extends RawBlocks {
   readOnly: boolean;
-  /** The offsets the filter keeps, or null when nothing is filtered. */
   kept: ReadonlySet<number> | null;
   marked: ReadonlySet<number>;
   selected: number | null;
@@ -91,7 +87,6 @@ interface ByteHeadProps extends ByteBitsProps {
   offset: number;
 }
 
-/** A value a field can be set to with one press. */
 interface FieldOption {
   value: number;
   label: string;

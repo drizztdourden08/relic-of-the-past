@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { HINT_KEYS } from '../LiveApplyBar.constants';
 import type { LockCalloutProps } from '../LiveApplyBar.type';
 
-/** The read only notice of a running profile, with what would let the file in play be changed. */
 const LockCallout = ({ offer }: LockCalloutProps) => {
   const t = useT();
   const hintKey = HINT_KEYS[offer];

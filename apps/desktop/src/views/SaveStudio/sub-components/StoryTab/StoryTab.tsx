@@ -10,11 +10,6 @@ import { StoryRow } from './sub-components/StoryRow';
 import { StoryToolbar } from './sub-components/StoryToolbar';
 import './StoryTab.css';
 
-/**
- * The Story tab of a save file: every event record with what it needs. Ticking an event
- * writes each flag the tracker reads for it, and the linked rules add what the game writes
- * beside it. Only the story group has an order, so only its rows offer "Complete up to here".
- */
 const StoryTab = ({ block, readOnly, change }: StudioTabProps) => {
   const t = useT();
   const [search, setSearch] = useState('');

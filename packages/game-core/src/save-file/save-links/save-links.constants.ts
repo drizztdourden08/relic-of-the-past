@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind constants */
 
-/** Each ability bit the game sets with the gear that grants it: gloves lift, boots run, flippers swim. */
 const ABILITY_LINKS: ReadonlyArray<{ offset: number; mask: number }> = [
   { offset: 0x354, mask: 0x80 },
   { offset: 0x355, mask: 0x04 },
@@ -9,7 +8,6 @@ const ABILITY_LINKS: ReadonlyArray<{ offset: number; mask: number }> = [
 
 const BOTTLE_OFFSETS: readonly number[] = [0x35c, 0x35d, 0x35e, 0x35f];
 
-/** Bytes 0x340 to 0x34e and 0x350 to 0x357, 0x359 to 0x35b, 0x374, 0x37a, 0x36b: the cheat console's slot order. */
 const SLOT_OFFSETS: readonly number[] = [
   0x340, 0x341, 0x342, 0x343, 0x344, 0x345, 0x346, 0x347, 0x348, 0x349,
   0x34a, 0x34b, 0x34c, 0x34d, 0x34e, 0x34f, 0x350, 0x351, 0x352, 0x353,

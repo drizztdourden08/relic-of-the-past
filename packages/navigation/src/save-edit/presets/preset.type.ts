@@ -11,10 +11,8 @@ type PresetTarget =
   | { kind: 'event-ready'; checkId: CheckId }
   | { kind: 'loadout'; loadoutId: LoadoutId };
 
-/** A target with a place in the run: every one but a loadout. */
 type PlacedTarget = Exclude<PresetTarget, { kind: 'loadout' }>;
 
-/** Where a preset starts: the file as it is, or a new game, with or without the file's counters and deaths. */
 type PresetStart = 'file' | 'empty' | 'empty-kept';
 
 type FillMode = 'as-played' | 'minimal';
@@ -48,23 +46,19 @@ interface PresetPlan {
   refused: readonly PresetRefusal[];
 }
 
-/** One thing a preset does to the file: collect a check with its items, hand over one item, or clear a dungeon. */
 type PresetStep = { check: CheckRecord } | { itemId: ItemId } | { dungeon: DungeonRecord };
 
-/** The working copy of a plan, the checks it could not write and the ones it has dealt with. */
 interface PresetWork {
   scratch: Uint8Array;
   refused: PresetRefusal[];
   handled: Set<CheckId>;
 }
 
-/** What a file holds, as the requirement rules read it. */
 interface FileState {
   inventory: ReadonlySet<ItemId>;
   completed: ReadonlySet<CheckId>;
 }
 
-/** What one item writes: fields raised to a value, or a bottle with its contents. */
 type ItemGrant = { sets: readonly (readonly [fieldId: string, value: number])[] } | { bottle: number };
 
 type Granter = (scratch: Uint8Array, itemId: ItemId) => void;
@@ -76,7 +70,6 @@ interface PlayedCheck {
   check: CheckRecord;
 }
 
-/** The checks of a normal run in the order the logic collects them, and the round each one falls in. */
 interface SphereOrder {
   played: readonly PlayedCheck[];
   sphereOf: ReadonlyMap<CheckId, number>;

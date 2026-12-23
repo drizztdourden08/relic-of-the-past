@@ -14,7 +14,6 @@ const library = (t: I18n['t']): DataSectionGroup => ({
   ],
 });
 
-/** The studios still behind Experimental Features: their entry shows only when the setting is on. */
 const EXPERIMENTAL_STUDIOS: readonly string[] = ['saves'];
 
 const studios = (t: I18n['t'], experimental: boolean): DataSectionGroup => ({

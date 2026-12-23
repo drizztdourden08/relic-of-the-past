@@ -57,11 +57,6 @@ const visit: Visit = (walk, req) => {
   else if (!evaluateRequirement(req, walk.state.inventory, walk.state.completed)) visit(walk, req.anyOf[0]);
 };
 
-/**
- * The steps that make a requirement true for a file, the deepest first: each check after
- * the ones it waits on. A pendant or a crystal is earned by clearing its dungeon. Of
- * several ways to meet a need, an already met one is kept, else the record's first one.
- */
 const requirementClosure = (req: Requirement | undefined, state: FileState): PresetStep[] => {
   const walk: Walk = { state, steps: [], seen: new Set() };
   visit(walk, req);

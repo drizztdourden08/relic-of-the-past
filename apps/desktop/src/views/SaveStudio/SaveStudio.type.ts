@@ -60,7 +60,6 @@ interface SaveCommitParams {
   saveFile: (target: SlotRef, writes: readonly ByteWrite[]) => Promise<boolean>;
 }
 
-/** A move to another file; create opens the new file dialog once the move is made. */
 interface SlotMove {
   target: SlotRef;
   create: boolean;
@@ -69,7 +68,6 @@ interface SlotMove {
 interface SlotLeaveParams {
   selected: SlotRef | null;
   dirty: boolean;
-  /** Absent when leaving has nothing to save to: the file in play is written only by the live apply. */
   save?: () => Promise<boolean>;
   onMove: (move: SlotMove) => void;
 }

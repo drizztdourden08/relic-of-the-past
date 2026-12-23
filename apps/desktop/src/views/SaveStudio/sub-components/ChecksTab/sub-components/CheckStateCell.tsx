@@ -6,7 +6,6 @@ import { toggleChange } from '../../../behavior/toggle-change';
 import { STATE_KEYS } from '../ChecksTab.constants';
 import type { CheckStateCellProps } from '../ChecksTab.type';
 
-/** The done box of one check. A refused check shows its state and cannot be ticked. */
 const CheckStateCell = ({ row, block, readOnly, change }: CheckStateCellProps) => {
   const t = useT();
   const { id, name, state, write } = row;

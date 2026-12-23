@@ -3,7 +3,6 @@ import { readField, writeField } from '@rotp/game-core';
 import type { NewChange } from '@rotp/game-core';
 import type { FieldTarget } from '../ItemsTab.type';
 
-/** One change that sets every field of the list that holds another value; null when the block already matches. */
 const bulkChange = (block: Uint8Array, labelKey: string, targets: readonly FieldTarget[]): NewChange | null => {
   const writes = targets
     .filter(([field, value]) => readField(block, field) !== value)

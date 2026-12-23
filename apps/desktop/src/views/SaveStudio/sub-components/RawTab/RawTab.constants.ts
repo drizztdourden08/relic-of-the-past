@@ -6,7 +6,6 @@ import type { RawFilter, RawMode, RawView } from './RawTab.type';
 
 const RAW_TAB_ID = 'raw';
 
-/** The Raw tab comes last, so every curated tab wins a jump to a field it edits. */
 const RAW_TAB_ORDER = 99;
 
 const RAW_MODES: readonly RawMode[] = ['all', 'named', 'unnamed', 'changed'];
@@ -58,10 +57,8 @@ const NO_FILTER: RawFilter = { text: '', mode: 'all' };
 
 const UNNAMED_KEY: MessageKey = 'save-studio-raw:field.unnamed';
 
-/** The label of an edit to a byte that no single field names. */
 const BYTE_CHANGE_KEY: MessageKey = 'save-studio-raw:change.byte';
 
-/** The address of the first byte of a save file in the game's work memory. */
 const WRAM_BASE = 0x7ef000;
 
 const WRAM_DIGITS = 6;
@@ -71,7 +68,6 @@ const BYTE_DIGITS = 2;
 
 const BYTE_MAX = 0xff;
 
-/** The bits of a byte as shown: the highest first. */
 const BIT_ORDER: readonly number[] = [7, 6, 5, 4, 3, 2, 1, 0];
 
 const HEX_BYTE = /^[0-9a-f]{1,2}$/i;

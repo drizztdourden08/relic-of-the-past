@@ -21,7 +21,6 @@ const LEDGER_PREFIX = 'hook.event-ledger.';
 const BYTE_BITS = 8;
 const WORD_MAX = 0xffff;
 
-/** The game keeps the final count at this value until the ending adds the deaths up. */
 const NOT_FINISHED = 0xffff;
 
 export {

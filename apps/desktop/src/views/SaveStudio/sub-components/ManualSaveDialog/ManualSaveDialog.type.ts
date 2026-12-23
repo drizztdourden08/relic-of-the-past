@@ -3,7 +3,6 @@ import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { Facing, Point } from '@rotp/game-core';
 import type { ManualSavePlace, ManualSaveRefusal, ManualSaveResult } from '@app/game/save-studio-build';
 
-/** Where Link stands: the spot the screen's own entrance gives, or a position in tiles or pixels. */
 type PositionMode = 'arrival' | 'tile' | 'px';
 
 type FacingChoice = Facing | 'keep';

@@ -13,7 +13,6 @@ interface StoryRowModel {
   refusal: WriteRefusal | null;
   needs: string;
   met: boolean;
-  /** The checks and events it waits on that the file does not hold yet, the deepest first. */
   missing: readonly CheckRecord[];
 }
 
@@ -25,7 +24,6 @@ interface StoryEditProps {
 
 interface StoryRowProps extends StoryEditProps {
   row: StoryRowModel;
-  /** The events of the row's group up to it, in record order; null for a group with no order. */
   upTo: readonly CheckRecord[] | null;
 }
 

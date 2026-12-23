@@ -12,7 +12,6 @@ const setBit = (scratch: Uint8Array, fieldId: string, bits: readonly (readonly [
   scratch[offset] = (scratch[offset] ?? 0) | mask;
 };
 
-/** Sets the bit of a pendant or a crystal in the byte the game keeps them in. */
 const grantPrize: Granter = (scratch, itemId) => {
   setBit(scratch, PENDANT_FIELD_ID, PENDANT_BITS, itemId);
   setBit(scratch, CRYSTAL_FIELD_ID, CRYSTAL_BITS, itemId);

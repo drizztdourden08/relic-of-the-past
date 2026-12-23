@@ -7,7 +7,6 @@ import { byteOf } from './byte-of';
 import { slotByte } from './slot-byte';
 import { valueOf } from './value-of';
 
-/** The inventory of a save block in the shape the inventory editor draws. A file is outside every dungeon. */
 const draftView = (block: Uint8Array): InventoryView => ({
   items: Array.from({ length: GRID_SLOT_COUNT }, (_, slot) => slotByte(block, slot)),
   bottles: BOTTLE_FIELD_IDS.map((id) => valueOf(block, id)),

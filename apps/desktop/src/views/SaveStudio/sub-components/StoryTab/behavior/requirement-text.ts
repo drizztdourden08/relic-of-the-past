@@ -5,7 +5,6 @@ import { checkName, itemName } from '@app/game/record-text';
 import { dynamicText } from '../../../behavior/dynamic-text';
 import { ALL_SEPARATOR, NEEDS_COUNT_KEY, NEEDS_NEVER_KEY, NEEDS_NOTHING_KEY, NEEDS_OR_KEY } from '../StoryTab.constants';
 
-/** What a record needs, as one line: items and events by name, "all of" as a list, "any of" joined by "or". */
 const requirementText = (req: Requirement | undefined): string => {
   if (req === undefined) return dynamicText(NEEDS_NOTHING_KEY);
   if ('impossible' in req) return dynamicText(NEEDS_NEVER_KEY);

@@ -10,7 +10,6 @@ const byteChange = (block: Uint8Array, slot: number, value: number): NewChange |
   return field === null ? null : fieldChange(block, field, value);
 };
 
-/** A pendant or crystal byte changes one bit at a time: the change is the flag field of the bit that moved. */
 const bitChange = (block: Uint8Array, slot: number, value: number): NewChange | null => {
   const offset = slotOffset(slot);
   if (offset === null) return null;
@@ -19,7 +18,6 @@ const bitChange = (block: Uint8Array, slot: number, value: number): NewChange | 
   return field === undefined ? null : fieldChange(block, field, (value & (field.mask ?? 0)) === 0 ? 0 : 1);
 };
 
-/** The draft change behind a write of the inventory editor. A file holds no current dungeon, so a dungeon write is no change. */
 const slotWriteToChange = (write: SlotWrite, block: Uint8Array): NewChange | null => {
   if (write.op === 'dungeon') return null;
   if (write.op !== 'progress') return byteChange(block, write.slot, write.value);

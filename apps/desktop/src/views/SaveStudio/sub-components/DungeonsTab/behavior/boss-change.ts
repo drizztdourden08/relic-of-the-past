@@ -4,7 +4,6 @@ import { checkWritesOf } from '@rotp/navigation';
 import { BOSS_OFF_KEY, BOSS_ON_KEY } from '../DungeonsTab.constants';
 import type { DungeonRowModel } from '../DungeonsTab.type';
 
-/** The change that marks a dungeon's boss beaten or standing; null when the boss has no flag to write. */
 const bossChange = ({ boss, name }: DungeonRowModel, block: Uint8Array, done: boolean): NewChange | null => {
   if (boss === null) return null;
   const plan = checkWritesOf(boss, block, done);

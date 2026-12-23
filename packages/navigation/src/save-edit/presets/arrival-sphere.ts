@@ -20,11 +20,6 @@ const sphereOfStep = (step: PresetStep): number => {
   return played.find(({ check }) => check.vanillaItemIds.includes(step.itemId))?.sphere ?? NOT_PLAYED;
 };
 
-/**
- * The round of the normal game a target is reached in: every earlier round is behind the
- * player. A dungeon is reached with its first check. An event of the open land is reached
- * one round after the last thing its needs ask for on a new file.
- */
 const arrivalSphere = (dungeon: DungeonRecord | null, goals: readonly (Requirement | undefined)[]): number => {
   if (dungeon !== null) {
     const spheres = spheresOfDungeon(dungeon);

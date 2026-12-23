@@ -23,10 +23,8 @@ const FIRST_CHOICE: PresetChoice = { selectedId: null, mode: 'as-played', fresh:
 
 const REFUSED_LINE_KEY: MessageKey = 'save-studio-presets:refused.line';
 
-/** The rows the list shows before it scrolls. */
 const LIST_ROWS = 14;
 
-/** The names a preview list spells out before it counts the rest. */
 const SHOWN_NAMES = 12;
 
 export { FILL_MODES, FIRST_CHOICE, GROUP_KEYS, LIST_ROWS, MODE_KEYS, PRESET_GROUPS, REFUSED_LINE_KEY, SHOWN_NAMES };

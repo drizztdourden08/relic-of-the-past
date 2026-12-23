@@ -8,7 +8,6 @@ import { fieldOptions } from '../behavior/field-options';
 import { GROUP_KEY, OWNER_KEY, RAW_TAB_ID } from '../RawTab.constants';
 import type { ByteFieldProps } from '../RawTab.type';
 
-/** One field that names the selected byte: what it is, what it holds, the values it takes and the tab that edits it. */
 const ByteField = ({ field, block, readOnly, change, onGoTo, tabOf }: ByteFieldProps) => {
   const t = useT();
   const value = readField(block, field);

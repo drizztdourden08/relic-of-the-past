@@ -11,7 +11,6 @@ import { wramAddress } from '../behavior/wram-address';
 import { BYTE_DIGITS, HEX_BYTE } from '../RawTab.constants';
 import type { ByteHeadProps } from '../RawTab.type';
 
-/** The selected byte by offset and address, with its value as two hex digits that can be typed over. */
 const ByteHead = ({ offset, value, fixed, onSet }: ByteHeadProps) => {
   const t = useT();
   const check = useCallback(

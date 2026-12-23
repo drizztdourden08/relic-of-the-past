@@ -6,7 +6,6 @@ import type { BuildState, ManualForm, ManualSaveParams, ManualSaveState, SetManu
 import { defaultSaveName } from './default-save-name';
 import { placeOf } from './place-of';
 
-/** The manual save form, and the build of the save it describes. A change to the form clears the last outcome. */
 const useManualSave = ({ block, presetName, fileName, onBuild }: ManualSaveParams): ManualSaveState => {
   const [form, setForm] = useState<ManualForm>(() => ({ ...FIRST_FORM, name: defaultSaveName(presetName, fileName) }));
   const [state, setState] = useState<BuildState>(IDLE);

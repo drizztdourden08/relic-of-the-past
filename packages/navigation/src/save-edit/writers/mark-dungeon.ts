@@ -16,11 +16,6 @@ const clearRooms = (scratch: Uint8Array, dungeon: DungeonRecord): void => {
   }
 };
 
-/**
- * Marks a working copy as the dungeon cleared, or as never entered. Complete sets what a
- * real clear leaves: every chest, key and event of the dungeon that can be written, the
- * boss, and the pendant or crystal. Reset clears the same set and the dungeon's room words.
- */
 const markDungeon = (scratch: Uint8Array, dungeon: DungeonRecord, mode: DungeonPlanMode): void => {
   const done = mode === 'complete';
   const checks = dungeonChecks(dungeon);

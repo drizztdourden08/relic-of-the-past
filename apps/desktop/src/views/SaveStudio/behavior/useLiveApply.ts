@@ -5,10 +5,6 @@ import { applyLiveWrites } from '@app/game/save-studio-live';
 import { NO_WRITES } from './live-apply.constants';
 import type { LiveApply, LiveApplyParams, LiveOutcome } from './live-apply.type';
 
-/**
- * Sends the pending bytes of the file in play to the running game. Offered only while the game holds
- * that file ready; the file is read again afterwards, so the draft starts over from what the game holds.
- */
 const useLiveApply = ({ draft, live }: LiveApplyParams): LiveApply => {
   const [outcome, setOutcome] = useState<LiveOutcome | null>(null);
   const { offer, key, block, refresh } = live;

@@ -9,10 +9,6 @@ const dungeonGoals = ({ id, bossCheckId }: DungeonRecord): (Requirement | undefi
   return [first?.requirements, bossCheckId === undefined ? undefined : getCheck(bossCheckId).requirements];
 };
 
-/**
- * What a target asks of the file, in the order it is met: for an event its own needs, for
- * a dungeon the needs of the first check the logic collects in it and then of its boss.
- */
 const targetGoals = (target: PlacedTarget, dungeon: DungeonRecord | null): (Requirement | undefined)[] => {
   if (target.kind !== 'event-ready') return dungeon === null ? [] : dungeonGoals(dungeon);
   const event = getCheck(target.checkId);

@@ -19,7 +19,6 @@ const isOwn = ({ fieldId }: SaveWarning): boolean => {
   return field !== null && ownsItemField(field);
 };
 
-/** The Items tab of a save file: the pause menu as an editor over the draft, with the counters and the bottles beside it. */
 const ItemsTab = ({ block, readOnly, warnings, change, spritesBase, focus }: StudioTabProps) => {
   const t = useT();
   const own = useMemo(() => warnings.filter(isOwn), [warnings]);

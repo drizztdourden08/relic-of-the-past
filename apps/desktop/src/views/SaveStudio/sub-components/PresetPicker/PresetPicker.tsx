@@ -16,7 +16,6 @@ const nameOf = ({ name }: PresetRow): string => name;
 
 const groupOf = ({ groupName }: PresetRow): string => groupName;
 
-/** The preset picker: every preset by group, and what the picked one changes, before it lands as one change. */
 const PresetPicker = ({ open, block, onApply, onClose }: PresetPickerProps) => {
   const t = useT();
   const { rows, groups } = usePresetRows();

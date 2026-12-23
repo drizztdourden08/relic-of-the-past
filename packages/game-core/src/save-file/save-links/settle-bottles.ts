@@ -5,10 +5,6 @@ import { BOTTLE_OFFSETS } from './save-links.constants';
 
 const holds = (block: Uint8Array, bottle: number): boolean => (block[BOTTLE_OFFSETS[bottle - 1] ?? -1] ?? 0) !== 0;
 
-/**
- * The pause menu's bottle cell follows the bottles, as the cheat console keeps it: no bottle
- * left clears it, and a cell that points at no bottle moves to the first one still held.
- */
 const settleBottles: SettleLinks = (block, writes) => {
   if (!writes.some(({ offset }) => BOTTLE_OFFSETS.includes(offset))) return [];
   const before = block[BOTTLE_INDEX_OFFSET];

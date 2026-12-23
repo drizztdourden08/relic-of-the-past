@@ -31,13 +31,6 @@ const planPlaced = (work: PresetWork, target: PlacedTarget, mode: FillMode): voi
   if (mode === 'as-played') followOnEvents(work);
 };
 
-/**
- * Plans a preset as one change for the draft. Minimal hands over only what the target's
- * entrance and boss ask for; as played first collects what a normal run holds on arrival.
- * Both leave the rescue behind unless the target comes before it. A loadout sets gear only.
- * Nothing is taken away, so a file that holds more keeps it, unless the plan starts from an
- * empty file.
- */
 const planPreset = ({ target, mode, block, start = 'file' }: PresetRequest): PresetPlan => {
   const from = startBlock(block, start);
   const work: PresetWork = { scratch: from.slice(), refused: [], handled: new Set() };

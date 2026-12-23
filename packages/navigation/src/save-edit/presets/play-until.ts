@@ -25,11 +25,6 @@ const clearBehind = (work: PresetWork, dungeonId: DungeonId): void => {
   clearDungeon(work, behind);
 };
 
-/**
- * Plays the normal game up to a target: every check of the rounds before it is collected
- * in the order the logic takes them, and every dungeon a normal run clears before it is
- * cleared. The target's own dungeon is left untouched.
- */
 const playUntil = (work: PresetWork, target: PlacedTarget, dungeon: DungeonRecord | null, goals: readonly (Requirement | undefined)[]): void => {
   const arrival = arrivalSphere(dungeon, goals);
   for (const { sphere, check } of sphereOrder().played) {

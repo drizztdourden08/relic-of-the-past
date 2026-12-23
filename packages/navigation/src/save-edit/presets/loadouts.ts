@@ -18,10 +18,6 @@ const startingGear: Loadout = (scratch) => {
   if ('sets' in SWORD_AND_SHIELD) for (const [fieldId, value] of SWORD_AND_SHIELD.sets) raiseField(scratch, fieldId, value);
 };
 
-/**
- * The gear sets a preset can hand over without touching the story: every item at its best
- * tier, or only the sword and shield a run starts with.
- */
 const LOADOUTS: Readonly<Record<LoadoutId, Loadout>> = { 'every-item': everyItem, 'starting-gear': startingGear };
 
 export { LOADOUTS };

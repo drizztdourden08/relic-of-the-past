@@ -16,11 +16,6 @@ const checkIdsOf = (req: Requirement | undefined, state: FileState): readonly Ch
   return checkIdsOf(first, state);
 };
 
-/**
- * The checks and events a record still waits on, the deepest first, so marking them in
- * order leaves each one's own needs met. Items are not checks and are left to the Items tab.
- * Of several ways to meet a need, the record's first one is taken.
- */
 const neededChecks = (check: CheckRecord, inventory: ReadonlySet<ItemId>, completed: ReadonlySet<CheckId>): CheckRecord[] => {
   const state = { inventory, completed };
   const seen = new Set<CheckId>([check.id]);

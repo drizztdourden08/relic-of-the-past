@@ -5,7 +5,6 @@ import { guardWrites } from './guard-writes';
 import { markChecks } from './mark-checks';
 import type { ChecksPlan } from './write-plan.type';
 
-/** The writes that mark a list of checks in order, each one reading what the ones before it left. */
 const checksPlan = (checks: readonly CheckRecord[], done: boolean, block: Uint8Array): ChecksPlan => {
   const scratch = block.slice();
   const refused = markChecks(scratch, checks, done);

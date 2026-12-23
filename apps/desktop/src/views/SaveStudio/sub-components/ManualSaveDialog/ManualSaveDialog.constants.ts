@@ -19,7 +19,6 @@ const MODE_HINT_KEYS: Record<PositionMode, MessageKey> = {
   px: 'save-studio-manual:position.hint.px',
 };
 
-/** The largest coordinate a mode takes: the widest area is 1024 pixels, 128 tiles of 8. */
 const MODE_MAX: Record<PositionMode, number> = { arrival: 0, tile: 127, px: 1023 };
 
 const FACINGS: readonly FacingChoice[] = ['keep', 'up', 'down', 'left', 'right'];
@@ -49,7 +48,6 @@ const FAILURE_KEYS: Record<ManualSaveFailure, MessageKey> = {
   'not-written': 'save-studio-manual:failure.not-written',
 };
 
-/** The reasons the teleport tool gives for a position Link cannot stand on. */
 const REASON_KEYS: Partial<Record<RefusalReason, MessageKey>> = {
   'out-of-bounds': 'save-studio-manual:reason.out-of-bounds',
   wall: 'save-studio-manual:reason.wall',
@@ -71,7 +69,6 @@ const NAME_FALLBACK = 'save';
 
 const NAME_MAX = 60;
 
-/** Every run of characters that is neither a letter nor a digit, in any script. */
 const NAME_BREAKS = /[^\p{L}\p{N}]+/gu;
 
 const NAME_EDGES = /^-+|-+$/g;

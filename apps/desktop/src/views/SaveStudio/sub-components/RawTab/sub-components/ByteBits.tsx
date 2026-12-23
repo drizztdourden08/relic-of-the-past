@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { BIT_ORDER } from '../RawTab.constants';
 import type { ByteBitsProps } from '../RawTab.type';
 
-/** The eight bits of a byte, the highest first. A press flips one. */
 const ByteBits = ({ value, fixed, onSet }: ByteBitsProps) => {
   const t = useT();
 

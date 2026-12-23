@@ -9,7 +9,6 @@ import { itemNameKeyForSlot } from '@app/views/PauseMenuView/behavior/item-name-
 import { wrapName } from '@app/views/PauseMenuView/behavior/wrap-name';
 import type { NamedView } from '../ItemsTab.type';
 
-/** The name panel's text for a hovered slot, read from the inventory the caller shows. */
 const useSlotName = (specs: Map<number, SlotSpec>, view: NamedView) => {
   const { items, bottles, equipment } = view;
   const { itemName, bottleName } = useLocalizedNames();

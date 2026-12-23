@@ -6,11 +6,6 @@ import { sameLiveRead } from './same-live-read';
 import { slotKey } from './slot-key';
 import type { LiveFile, LiveFileParams, LiveRead } from './live-apply.type';
 
-/**
- * Follows the running game for the selected file of its profile: what it offers, and the file's block
- * in memory while that file is in play. Reads again on a timer, and at once on refresh. A file of a
- * profile that does not run is never read.
- */
 const useLiveFile = ({ selected, locked }: LiveFileParams): LiveFile => {
   const [read, setRead] = useState<LiveRead>(LIVE_IDLE);
   const target = locked ? selected : null;

@@ -10,7 +10,6 @@ const startOf = ({ fresh, keep }: PresetChoice): PresetStart => {
   return keep ? 'empty-kept' : 'empty';
 };
 
-/** The preset picked in the list, how it is filled, and the plan that choice gives on the draft's block. */
 const usePresetPick = (rows: readonly PresetRow[], block: Uint8Array): PresetPick => {
   const [choice, setChoice] = useState<PresetChoice>(FIRST_CHOICE);
   const { selectedId, mode } = choice;

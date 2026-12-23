@@ -21,11 +21,6 @@ const errorsOnly: CoreLog = (text, level) => {
   if (level === 'error') log.core(text, 'error');
 };
 
-/**
- * Boots a core that belongs to one build: no canvas, so no window and no sound device, and
- * no main loop, so it only advances when the builder runs a frame. It reads `sram` as its
- * battery file and opens the developer-tools gate the teleport tools ask for.
- */
 const bootBuilderCore = async (assets: Uint8Array, sram: Uint8Array): Promise<BuilderCore> => {
   const core = createGameCore(rotpPort, { precompiled: precompiledCore });
   await loadGlueScript();

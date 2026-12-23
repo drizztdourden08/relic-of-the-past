@@ -8,7 +8,6 @@ import { ITEMS_SCALE } from '../ItemsTab.constants';
 import type { DraftInventoryProps } from '../ItemsTab.type';
 import { TierMenu } from './TierMenu';
 
-/** The inventory editor fed by the draft of a save file: a click steps a cell's tier, a right click lists the tiers. */
 const DraftInventory = (props: DraftInventoryProps) => {
   const { spritesBase, focus } = props;
   const { specs, view, marked, menu, write, pick, open, close } = useDraftInventory(props);

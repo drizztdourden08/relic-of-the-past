@@ -28,7 +28,6 @@ const rowOf = (check: CheckRecord, { completed, inventory, refusals }: StoryStat
   };
 };
 
-/** One row per event record, in record order, with what the draft holds of it. */
 const storyRows = (state: StoryState): StoryRowModel[] => all('check').filter(({ kind }) => kind === 'event').map((check) => rowOf(check, state));
 
 export { storyRows };

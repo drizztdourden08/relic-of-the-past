@@ -8,7 +8,6 @@ const inMode = (entry: RawEntry, mode: RawMode, blocks: RawBlocks): boolean => {
   return mode === 'all' || rowChanged(entry, blocks);
 };
 
-/** The entries a filter keeps: those of its mode whose name, group or offset holds the typed text. */
 const visibleEntries = (entries: readonly RawEntry[], { text, mode }: RawFilter, blocks: RawBlocks): readonly RawEntry[] => {
   const needle = text.trim().toLowerCase();
   if (needle === '' && mode === 'all') return entries;

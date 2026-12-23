@@ -5,7 +5,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { MODE_KEY, RAW_MODES, RAW_VIEWS, VIEW_KEY } from '../RawTab.constants';
 import type { RawToolbarProps } from '../RawTab.type';
 
-/** The controls over the catalogue: the filter, the hex or table view, and which rows are shown. */
 const RawToolbar = ({ text, mode, view, onText, onMode, onView }: RawToolbarProps) => {
   const t = useT();
   const views = useMemo(() => RAW_VIEWS.map((value) => ({ value, label: t(VIEW_KEY[value]) })), [t]);

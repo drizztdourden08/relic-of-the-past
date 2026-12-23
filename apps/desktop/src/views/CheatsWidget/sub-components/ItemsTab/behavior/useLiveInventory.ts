@@ -4,7 +4,6 @@ import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { InventoryView } from '@app/compounds/InventoryEditor';
 import { NOT_IN_DUNGEON } from '../ItemsTab.constants';
 
-/** The running game's inventory, in the shape the inventory editor draws. */
 const useLiveInventory = (): InventoryView => {
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);

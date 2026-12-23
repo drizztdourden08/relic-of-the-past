@@ -4,7 +4,6 @@ import type { SramSlot } from '@rotp/game-core';
 import { readCoreSram } from '../sram-sync/read-core-sram';
 import { FILE_IN_PLAY_OFFSET } from './live.constants';
 
-/** The file the running game plays, read from its own battery image, or null when it names none. */
 const fileInPlay = (): SramSlot | null => {
   const sram = readCoreSram();
   if (sram === null || sram.length < FILE_IN_PLAY_OFFSET + 2) return null;

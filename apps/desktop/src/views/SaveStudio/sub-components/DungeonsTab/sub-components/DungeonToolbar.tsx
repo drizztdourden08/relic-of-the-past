@@ -8,7 +8,6 @@ import { rowsPlan } from '../behavior/rows-plan';
 import { BIG_KEY, BIG_KEYS_KEY, COMPLETE_UP_TO_KEY, MAPS_KEY, MAP_AND_COMPASS, RESET_ALL_KEY } from '../DungeonsTab.constants';
 import type { DungeonToolbarProps, WorldFilter } from '../DungeonsTab.type';
 
-/** The actions over every dungeon and the world filter. Each action is one change in the log. */
 const DungeonToolbar = ({ rows, filter, onFilter, block, readOnly, change }: DungeonToolbarProps) => {
   const t = useT();
   const upTo = useMemo(() => rows.map(({ dungeon, name }) => ({ value: dungeon.id, label: name })), [rows]);

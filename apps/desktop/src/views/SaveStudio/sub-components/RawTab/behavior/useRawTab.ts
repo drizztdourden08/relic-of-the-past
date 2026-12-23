@@ -11,7 +11,6 @@ import { rawEntry } from './raw-entry';
 import { rawRows } from './raw-rows';
 import { visibleEntries } from './visible-entries';
 
-/** The state of the Raw tab: the selected byte, the filter and the view, with the catalogue the filter keeps. */
 const useRawTab = ({ block, base, readOnly, warnings, focus, change }: RawTabParams) => {
   const t = useT();
   const [pick, setPick] = useState<RawPick | null>(null);

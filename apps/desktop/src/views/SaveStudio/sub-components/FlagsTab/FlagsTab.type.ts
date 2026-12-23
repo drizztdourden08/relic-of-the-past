@@ -6,7 +6,6 @@ type FlagSource = 'rooms' | 'overworld' | 'ledger';
 
 type FlagMode = 'all' | 'set' | 'changed';
 
-/** One line of a list: a room word, an overworld byte or a byte of the event ledger, with the words a search reads. */
 interface FlagRow {
   key: string;
   source: FlagSource;
@@ -19,10 +18,8 @@ interface FlagRow {
   search: string;
 }
 
-/** What a line is called: the id of its screen record, its name, and its dungeon or world. */
 type LineWords = Pick<FlagRow, 'id' | 'name' | 'place'>;
 
-/** The records that own one bit, by line, then by mask. */
 type BitOwners = Map<string, Map<number, CheckRecord>>;
 
 interface FlagFilter {
@@ -36,7 +33,6 @@ interface FlagBlocks {
   base: Uint8Array;
 }
 
-/** Where a record keeps its bit: the list, the line and the mask. */
 interface FlagSpot {
   source: FlagSource;
   index: number;

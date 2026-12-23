@@ -25,7 +25,6 @@ const areaWords = (screen: number): LineWords => (
   screenWords({ kind: 'overworld', screen }, dynamicText(screen < DARK_WORLD_FIRST_AREA ? WORLD_KEY.light : WORLD_KEY.dark))
 );
 
-/** The id, the name and the place of a line: the screen record of a room or an area, the field name of a ledger byte. */
 const lineWords = (source: FlagSource, index: number, field: SaveField): LineWords => {
   if (source === 'rooms') return roomWords(index);
   if (source === 'overworld') return areaWords(index);

@@ -7,7 +7,6 @@ import { FlagsList } from './sub-components/FlagsList';
 import { FlagsToolbar } from './sub-components/FlagsToolbar';
 import './FlagsTab.css';
 
-/** The Flags tab of a save file: the room words, the overworld bytes and the event ledger by id, with the picked line bit by bit. */
 const FlagsTab = ({ block, base, readOnly, change, focus }: StudioTabProps) => {
   const flags = useFlagsTab({ block, base, readOnly, focus, change });
   const { filter, visible, current } = flags;

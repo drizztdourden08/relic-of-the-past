@@ -4,7 +4,6 @@ import { StatTile } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
 import type { PresetFactsProps } from '../PresetPicker.type';
 
-/** The four counts of a plan: items, dungeons, story events and checks. */
 const PresetFacts = ({ summary }: PresetFactsProps) => {
   const t = useT();
   const { items, dungeons, story, marked } = summary;

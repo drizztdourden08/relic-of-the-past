@@ -7,7 +7,6 @@ import { fillChange } from '../behavior/fill-change';
 import { maxChange } from '../behavior/max-change';
 import type { FieldEditProps } from '../../../behavior/studio-tab.type';
 
-/** The three actions over the whole tab. Each is one change in the log, so one Undo takes it back. */
 const BulkBar = ({ block, readOnly, change }: FieldEditProps) => {
   const t = useT();
 

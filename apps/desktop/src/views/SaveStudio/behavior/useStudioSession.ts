@@ -10,11 +10,6 @@ import { useSaveDraft } from './useSaveDraft';
 import { useSlotLeave } from './useSlotLeave';
 import type { StudioSessionParams } from './studio-tab.type';
 
-/**
- * The editing session of the selected slot: its draft, the save that writes it, and the question asked
- * before pending changes are left behind. While a game runs, the file it plays is edited from the block
- * the game holds in memory and goes back through the live apply; the profile's other files stay read only.
- */
 const useStudioSession = ({ images, selected, locked, saveFile, onMove }: StudioSessionParams) => {
   const file = useLiveFile({ selected, locked });
   const inPlay = file.block !== null;

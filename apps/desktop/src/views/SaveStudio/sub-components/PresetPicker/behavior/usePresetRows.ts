@@ -6,7 +6,6 @@ import { GROUP_KEYS, PRESET_GROUPS } from '../PresetPicker.constants';
 import { presetName } from './preset-name';
 import type { PresetRow } from '../PresetPicker.type';
 
-/** Every preset as a named row, and the group headings in the order the list shows them. */
 const usePresetRows = () => {
   const t = useT();
 

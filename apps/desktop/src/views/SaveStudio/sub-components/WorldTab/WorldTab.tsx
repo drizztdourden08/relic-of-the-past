@@ -27,7 +27,6 @@ const isNotFinished = (block: Uint8Array): boolean => {
   return field !== null && readField(block, field) === NOT_FINISHED;
 };
 
-/** The World tab of a save file: who follows Link, where he starts, what the map marks, and the death counters. */
 const WorldTab = ({ block, readOnly, warnings, change, onGoTo, tabOf }: StudioTabProps) => {
   const t = useT();
   const own = useMemo(() => warnings.filter(isOwn), [warnings]);

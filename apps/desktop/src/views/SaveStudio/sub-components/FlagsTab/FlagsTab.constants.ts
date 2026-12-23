@@ -10,7 +10,6 @@ const FLAG_SOURCES: readonly FlagSource[] = ['rooms', 'overworld', 'ledger'];
 
 const FLAG_MODES: readonly FlagMode[] = ['all', 'set', 'changed'];
 
-/** The start of the field ids of each list; the number after it is the room, the area or the ledger byte. */
 const FIELD_PREFIX: Record<FlagSource, string> = { rooms: 'room.', overworld: 'overworld.', ledger: 'hook.event-ledger.' };
 
 const SOURCE_KEY: Record<FlagSource, MessageKey> = {
@@ -71,16 +70,12 @@ const NIBBLE_BITS = 4;
 
 const HEX_RADIX = 16;
 
-/** The first overworld area of the Dark World. */
 const DARK_WORLD_FIRST_AREA = 0x40;
 
-/** A chest of a room keeps its bit at this mask shifted by the chest's number. */
 const CHEST_SLOT_BASE = 0x10;
 
-/** The room word, low to high: four quadrants seen, six chest or key slots, key or item taken, boss beaten, four doors. */
 const ROOM_BIT = { quadrantLast: 3, slotFirst: 4, slotLast: 9, key: 10, boss: 11, doorLast: 15 };
 
-/** The bits of an overworld byte the game gives a meaning. */
 const AREA_BIT = { overlay: 1, event: 5, item: 6 };
 
 export {

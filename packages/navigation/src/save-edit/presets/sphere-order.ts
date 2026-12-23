@@ -23,7 +23,6 @@ const build = (): SphereOrder => {
 
 let built: SphereOrder | null = null;
 
-/** The checks of the normal game in the order its logic collects them, round by round. */
 const sphereOrder = (): SphereOrder => {
   built ??= build();
   return built;

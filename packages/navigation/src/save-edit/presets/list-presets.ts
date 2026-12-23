@@ -28,10 +28,6 @@ const loadoutPreset = (loadoutId: LoadoutId): SavePreset => ({
   id: `loadout:${loadoutId}`, target: { kind: 'loadout', loadoutId }, group: 'loadout', nameKey: LOADOUT_NAME_KEY[loadoutId],
 });
 
-/**
- * Every preset the studio offers: two per dungeon (ready to enter, and cleared), one per
- * story event (ready for it), and the gear loadouts. The view names each one from its target.
- */
 const listPresets = (): SavePreset[] => [
   ...all('dungeon').flatMap(dungeonPresets),
   ...all('check').filter(isStoryPoint).map(eventPreset),

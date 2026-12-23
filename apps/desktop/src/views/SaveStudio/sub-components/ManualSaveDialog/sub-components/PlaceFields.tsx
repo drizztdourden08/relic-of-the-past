@@ -7,7 +7,6 @@ import { FACINGS, FACING_KEYS, MODE_HINT_KEYS, MODE_KEYS, MODE_MAX, POSITION_MOD
 import { useScreenRows } from '../behavior/useScreenRows';
 import type { PlaceFieldsProps } from '../ManualSaveDialog.type';
 
-/** Where Link stands in the save: the screen by its id, a position on it, and the way he faces. */
 const PlaceFields = ({ form, disabled, onSet }: PlaceFieldsProps) => {
   const t = useT();
   const rows = useScreenRows();

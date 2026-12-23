@@ -25,7 +25,6 @@ const rowOf = (dungeon: DungeonRecord, completed: ReadonlySet<CheckId>): Dungeon
   };
 };
 
-/** One row per dungeon record, in record order, with what the draft holds of it. */
 const dungeonRows = (completed: ReadonlySet<CheckId>): DungeonRowModel[] => all('dungeon').map((dungeon) => rowOf(dungeon, completed));
 
 export { dungeonRows };

@@ -19,7 +19,6 @@ const GROUP_KEYS: Record<StoryGroup, MessageKey> = {
   other: 'save-studio-story:group.other',
 };
 
-/** The tab's group of each event group; the two small ones share one. */
 const TAB_GROUP: Record<EventGroup, Exclude<StoryGroup, 'all'>> = {
   story: 'story', dungeon: 'dungeon', area: 'area', held: 'held', fairy: 'fairy', combined: 'other', status: 'other',
 };

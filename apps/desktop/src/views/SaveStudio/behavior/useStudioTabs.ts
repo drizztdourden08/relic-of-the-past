@@ -9,7 +9,6 @@ const warningsOf = (tabId: string, warnings: readonly SaveWarning[]): number => 
   .filter(({ fieldId }) => fieldId !== null && tabOfField(STUDIO_TABS, fieldId) === tabId)
   .length;
 
-/** The studio's tabs: which one shows, the field a jump points at, and the warning count each one carries. */
 const useStudioTabs = (warnings: readonly SaveWarning[], hasDraft: boolean) => {
   const text = useText();
   const [picked, setPicked] = useState(FILE_TAB_ID);

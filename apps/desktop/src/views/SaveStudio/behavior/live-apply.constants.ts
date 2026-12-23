@@ -6,7 +6,6 @@ const LIVE_IDLE: LiveRead = { offer: 'idle', key: null, block: null };
 
 const LIVE_RECHECK_MS = 2000;
 
-/** Marks the draft of the file in play, so it never shares a session with the draft read from disk. */
 const LIVE_KEY_SUFFIX = ':live';
 
 const NO_WRITES: readonly ByteWrite[] = [];

@@ -12,7 +12,6 @@ const refusedLine = ({ checkId, refusal }: PresetRefusal): RefusedLine => ({
   text: dynamicText(REFUSED_LINE_KEY, { name: checkName(getCheck(checkId)), reason: refusalText(refusal) }),
 });
 
-/** A plan in names: the items it hands over, the dungeons it clears, the events it marks, and what it could not write. */
 const planSummary = ({ items, checks, dungeonsDone, refused }: PresetPlan): PlanSummary => {
   const records = checks.map((id) => getCheck(id));
   const events = records.filter(({ kind }) => kind === 'event');

@@ -9,7 +9,6 @@ import { PresetFacts } from './PresetFacts';
 import { PresetOptions } from './PresetOptions';
 import type { PresetPreviewProps } from '../PresetPicker.type';
 
-/** What the picked preset changes, shown before it is applied, with how the file is filled. */
 const PresetPreview = ({ pick, row, plan }: PresetPreviewProps) => {
   const t = useT();
   const { mode, fresh, keep, setMode, setFresh, setKeep } = pick;

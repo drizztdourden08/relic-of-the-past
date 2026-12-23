@@ -3,7 +3,6 @@ import { Button, Flex } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import type { FileActionsProps } from '../FileTab.type';
 
-/** What can be done with a file that holds a save: the two that only read it stay open while the game runs. */
 const FileActions = ({ writable, busy, onDuplicate, onImport, onErase, onManualSave }: FileActionsProps) => {
   const t = useT();
 

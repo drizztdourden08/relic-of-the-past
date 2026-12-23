@@ -4,11 +4,6 @@ import type { LiveWrite } from './live.type';
 import { readLiveStatus } from './read-live-status';
 import { runningModule } from './running-module';
 
-/**
- * Sets bytes of the file in play in the running game's memory, through the developer memory tool.
- * Nothing is written unless the game is ready for it at the moment of the call. Returns null when
- * every byte went in, else the reason: the state that refuses, or the tool's own line.
- */
 const applyLiveWrites = (writes: readonly LiveWrite[]): string | null => {
   const core = runningModule();
   const { state } = readLiveStatus();

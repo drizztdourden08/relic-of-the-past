@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { warningText } from '../../behavior/warning-text';
 import type { RangeCalloutsProps } from './RangeCallouts.type';
 
-/** One banner per value of a tab the game never writes, with the action that puts the nearest valid value back. */
 const RangeCallouts = ({ warnings, readOnly, change }: RangeCalloutsProps) => {
   const t = useT();
   if (warnings.length === 0) return null;

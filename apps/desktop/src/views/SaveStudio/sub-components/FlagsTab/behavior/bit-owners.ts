@@ -25,7 +25,6 @@ const build = (): BitOwners => {
 
 const NO_OWNERS: ReadonlyMap<number, CheckRecord> = new Map();
 
-/** The records that own a bit of a line, by mask. A record whose mask spans several bits owns none of them. */
 const bitOwners = ({ source, index }: Pick<FlagRow, 'source' | 'index'>): ReadonlyMap<number, CheckRecord> => {
   state.owners ??= build();
   return state.owners.get(lineKey(source, index)) ?? NO_OWNERS;

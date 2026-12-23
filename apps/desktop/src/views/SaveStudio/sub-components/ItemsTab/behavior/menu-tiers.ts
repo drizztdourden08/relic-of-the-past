@@ -16,7 +16,6 @@ const bottleTiers = (bottles: readonly number[]): MenuTier[] => [
   }),
 ];
 
-/** The rows of a slot's list. The bottle cell picks which held bottle is selected; the bomb cell keeps its count. */
 const menuTiers = (spec: SlotSpec, current: number, bottles: readonly number[]): MenuTier[] => {
   const counted = spec.slot === BOMBS_SLOT && current > 0;
   const rows = spec.kind === 'bottle' ? bottleTiers(bottles) : spec.tiers.map(({ value, label }): MenuTier => ({

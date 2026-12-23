@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import { RefusedLine } from './RefusedLine';
 import type { OutcomeLineProps } from '../LiveApplyBar.type';
 
-/** Where the draft of the file in play stands: refused, bytes waiting, bytes sent, or nothing to send. */
 const OutcomeLine = ({ bytes, outcome }: OutcomeLineProps) => {
   const t = useT();
   if (outcome !== null && !outcome.ok) return <RefusedLine reason={outcome.reason} />;

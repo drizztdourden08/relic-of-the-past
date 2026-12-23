@@ -2,7 +2,6 @@
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 
-/** The column names over the catalogue table. */
 const RawTableHead = () => {
   const t = useT();
 
