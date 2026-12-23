@@ -8,6 +8,7 @@ import { useAppMainEffects } from './useAppMainEffects';
 import { useConfirmDialog } from './useConfirmDialog';
 import { useDebugLaunchHooks } from './useDebugLaunchHooks';
 import { useDisplaySettings } from './useDisplaySettings';
+import { useFailedDocuments } from './useFailedDocuments';
 import { useGameLifecycle } from './useGameLifecycle';
 import { useLobbyWatchBoot } from './useLobbyWatchBoot';
 import { useMsulOpen } from './useMsulOpen';
@@ -61,6 +62,7 @@ const useGameSessionValue = (): GameSessionValue => {
   useRandomizerRuntime();
   useLobbyWatchBoot(profileMgmt.profiles);
   useMsulOpen();
+  useFailedDocuments();
   useStoreLinks();
   useOpenHubOnStart(profileId);
   useShellBridges(game.isRunning);

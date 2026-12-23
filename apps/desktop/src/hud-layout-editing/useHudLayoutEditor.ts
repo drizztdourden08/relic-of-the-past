@@ -35,11 +35,13 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const inUse = useLayoutInUseChoice(schemes);
   const { afterSave } = inUse;
+  const { refresh: refreshGlyphs } = glyphs;
 
   const committed = useCallback((saved: HudLayout, openedFrom: string | null) => {
     afterSave(saved.id, openedFrom);
+    void refreshGlyphs();
     onCommitted?.(saved);
-  }, [afterSave, onCommitted]);
+  }, [afterSave, onCommitted, refreshGlyphs]);
 
   const draft = useLayoutDraft(openId.current, committed);
   const layout = draft.draft ?? DEFAULT_LAYOUT;

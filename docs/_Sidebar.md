@@ -35,6 +35,7 @@
 - [MSU Audio](user-guide/audio-msu.md)
 - [Sprites](user-guide/sprite-tools.md)
 - [Renaming Things in the Game](guides/language-names.md)
+- [Sharing a HUD](guides/hud-packs.md)
 
 **Advanced**
 

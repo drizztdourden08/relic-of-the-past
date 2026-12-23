@@ -3,12 +3,19 @@ import trashIcon from '@iconify-icons/lucide/trash-2';
 import { Box, Button, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
 import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
+import { hudPackIdOfLayout } from '@rotp/packs';
+import type { HudLayout } from '@rotp/hud';
 import type { PresetBarProps } from './PresetBar.type';
 import { useT } from '@drizztdourden08/brock-react';
 
 const PresetBar = (props: PresetBarProps) => {
   const t = useT();
   const { layouts, draft, busy, onOpen, onRename, onDelete } = props;
+
+  const metaOf = (layout: HudLayout): string => {
+    if (hudPackIdOfLayout(layout.id) !== null) return t('hud-editor:titlebar.state.imported');
+    return layout.builtIn ? t('hud-editor:preset-bar.meta.built-in') : t('hud-editor:preset-bar.meta.custom');
+  };
 
   return (
     <Box className="hud-editor-presets">
@@ -18,7 +25,7 @@ const PresetBar = (props: PresetBarProps) => {
           <ListItemRow
             key={layout.id}
             name={layoutLabel(layout, t)}
-            meta={layout.builtIn ? t('hud-editor:preset-bar.meta.built-in') : t('hud-editor:preset-bar.meta.custom')}
+            meta={metaOf(layout)}
             selected={layout.id === draft.id}
             onClick={busy ? undefined : () => onOpen(layout)}
             actionVisibility="always"

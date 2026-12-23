@@ -7,5 +7,12 @@
   "deleteRom.message": "Hiermee worden \"{romFile}\" en alle uitgepakte assets verwijderd. Profielen die deze ROM gebruiken worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
   "deleteRom.confirm": "ROM verwijderen",
   "toast.restartNeeded": "Voor sommige wijzigingen moet het spel opnieuw worden gestart",
-  "toast.enhancedFallback": "De moderne HUD-stijl vereist een scherm van 16:9 of breder, dus de stijl is teruggezet naar Origineel"
+  "toast.enhancedFallback": "De moderne HUD-stijl vereist een scherm van 16:9 of breder, dus de stijl is teruggezet naar Origineel",
+  "openFailed.message": "{name} is niet geïmporteerd. {reason}",
+  "openFailed.unreadable": "De app kon het bestand niet lezen. Misschien is het verplaatst of gebruikt een ander programma het.",
+  "openFailed.wrongKind": "Dit bestand is geen pakket dat dit spel kan gebruiken.",
+  "openFailed.newer": "Dit bestand is gemaakt voor een nieuwere versie van de app. Werk de app bij om het te gebruiken.",
+  "openFailed.tooLarge": "Dit bestand is te groot.",
+  "openFailed.damaged": "Dit bestand is onvolledig of beschadigd.",
+  "openFailed.unknown": "De app kon dit bestand niet gebruiken of opslaan."
 }

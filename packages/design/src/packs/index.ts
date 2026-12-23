@@ -10,6 +10,9 @@ export {
 export type { SpriteViewerModel, ViewerLabels } from './character/compounds/SpriteSheetViewer';
 export { StateList } from './character/compounds/StateList';
 export { WearingBar } from './character/compounds/WearingBar';
+export { HudPackViewer } from './hud/HudPackViewer';
+export type { HudPackViewerProps } from './hud/HudPackViewer';
+export { HUD_PART_LABELS } from './hud/hud-part-labels.constants';
 export { countVariableUses, filterEntriesByHits } from './language/behavior/entry-selectors';
 export { setFontAssets } from './language/behavior/set-font-assets';
 export type { SetFontAssets } from './language/behavior/set-font-assets';

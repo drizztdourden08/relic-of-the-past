@@ -1,14 +1,17 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useMemo, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
+import { copyProblemOf } from '@app/hud/hud-copy';
 import { layoutNameProblem } from '@app/hud/layout-document-io';
 import { layoutLabel } from './layout-label';
+import { useCopyProblem } from './useCopyProblem';
 import type { HudLayout } from '@rotp/hud';
 import type { LayoutDraft } from './layout-draft.type';
 import type { LayoutNaming, NamingRequest } from './layout-actions.type';
 
 const useLayoutNaming = (draft: LayoutDraft): LayoutNaming => {
   const t = useT();
+  const showProblem = useCopyProblem();
   const [request, setRequest] = useState<NamingRequest | null>(null);
   const { layouts, renameLayout, saveAs } = draft;
   const current = draft.draft;
@@ -34,7 +37,13 @@ const useLayoutNaming = (draft: LayoutDraft): LayoutNaming => {
     else if (asked) void saveAs(name);
   }, [renameLayout, request, saveAs]);
 
-  const askSaveAs = useCallback(() => { setRequest({ mode: 'save-as' }); }, []);
+  const askSaveAs = useCallback(() => {
+    void (async () => {
+      const problem = current ? await copyProblemOf(current) : null;
+      if (problem === null) setRequest({ mode: 'save-as' });
+      else showProblem(problem);
+    })();
+  }, [current, showProblem]);
   const askRename = useCallback((layout: HudLayout) => { setRequest({ mode: 'rename', layout }); }, []);
   const cancel = useCallback(() => { setRequest(null); }, []);
 
