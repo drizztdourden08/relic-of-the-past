@@ -341,7 +341,7 @@ Named ROM addresses used by asset extraction, which replace magic numbers from t
 - `CAPACITY_ICON_PALETTE_ROW` is mirrored by `ICON_PALETTE_ROW` in `core/game-hooks/upgrade_icon.c`. Change both together.
 - Row 4 is used because it holds the badge's green, the jar's blue and the bomb's greys. Row 2, the refill receipts' row, has no green and turned the badge orange.
 - `EXTRACTION_FORMAT_VERSION` is the hand bumped half of the extraction version. Bump it whenever a decoder, a composite or a converter changes the bytes it writes while the definitions and drawings stay the same.
-- Version history: 1 presence only sets before any stamp; 2 capacity icons on row 4 (were row 2); 3 gear pictures added; 4 quiver picture added; 5 shop price symbols added; 6 multiworld pool icons added; 7 pool icons quantized by OKLab with greys to greys (was plain RGB); 8 pool icons quantized to their own 15 colour palette carried after them (was row 4).
+- Version history: 1 presence only sets before any stamp; 2 capacity icons on row 4 (were row 2); 3 gear pictures added; 4 quiver picture added; 5 shop price symbols added; 6 multiworld pool icons added; 7 pool icons quantized by OKLab with greys to greys (was plain RGB); 8 pool icons quantized to their own 15 colour palette carried after them (was row 4); 9 the German, French, Canadian and European releases take every picture from the library's USA ROM (were read from their own ROM at USA addresses).
 
 ## packages/asset-extraction/src/item-sprites/currency-symbols/currency-symbols.constants.ts
 
