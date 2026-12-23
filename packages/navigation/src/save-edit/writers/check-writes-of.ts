@@ -2,6 +2,7 @@
 import type { CheckRecord } from '@rotp/game-data';
 import { applyWrites } from './apply-writes';
 import { diffWrites } from './diff-writes';
+import { heldRefusal } from './held-refusal';
 import { ledgerWrites } from './ledger-writes';
 import { overworldBitWrites } from './overworld-bit-writes';
 import { progressWrites } from './progress-writes';
@@ -17,7 +18,7 @@ const recordRefusal = ({ statusOnly, derived, derivedDungeon, shop, pond, gameId
 };
 
 const checkWritesOf = (check: CheckRecord, block: Uint8Array, done: boolean): WritePlan => {
-  const refusal = recordRefusal(check);
+  const refusal = recordRefusal(check) ?? (done ? null : heldRefusal(check, block));
   if (refusal !== null) return { refusal };
   const scratch = block.slice();
   let facts = 0;

@@ -10,7 +10,7 @@ import { storyRows } from './story-rows';
 const useStoryRows = (block: Uint8Array, search: string, group: StoryGroup) => {
   const completed = useCompletedChecks(block);
   const rows = useMemo(
-    () => storyRows({ completed, inventory: blockInventory(block), refusals: checkRefusals(block) }),
+    () => storyRows({ completed, inventory: blockInventory(block), refusals: checkRefusals(block, completed) }),
     [block, completed],
   );
   const shown = useMemo(() => rows.filter((row) => (

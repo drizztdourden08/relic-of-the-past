@@ -2,7 +2,7 @@
 import type { ByteWrite } from '@rotp/game-core';
 import type { CheckGameId } from '@rotp/game-data';
 
-type WriteRefusal = 'no-detection' | 'counter' | 'shop-or-pond' | 'second-bank' | 'derived' | 'item-byte' | 'not-saved';
+type WriteRefusal = 'no-detection' | 'counter' | 'shop-or-pond' | 'second-bank' | 'derived' | 'item-byte' | 'not-saved' | 'still-held';
 
 type PlannedWrite = Omit<ByteWrite, 'before'>;
 

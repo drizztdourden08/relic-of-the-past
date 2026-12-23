@@ -11,7 +11,7 @@ import { checkRows } from './check-rows';
 const useCheckRows = (block: Uint8Array) => {
   const t = useT();
   const completed = useCompletedChecks(block);
-  const all = useMemo(() => checkRows(completed, checkRefusals(block)), [block, completed]);
+  const all = useMemo(() => checkRows(completed, checkRefusals(block, completed)), [block, completed]);
   const schema = useMemo(() => buildSchema(all, checksSchemaConfig(t)), [all, t]);
   const [clauses, setClauses] = useState<readonly FilterClause[]>([]);
   const [search, setSearch] = useState('');

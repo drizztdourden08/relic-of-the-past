@@ -31,6 +31,7 @@ const REFUSAL_NAME_KEYS: Record<WriteRefusal, MessageKey> = {
   derived: 'save-studio-checks:refusal-name.derived',
   'item-byte': 'save-studio-checks:refusal-name.item-byte',
   'not-saved': 'save-studio-checks:refusal-name.not-saved',
+  'still-held': 'save-studio-checks:refusal-name.still-held',
 };
 
 const optionsOf = <T extends string>(keys: Record<T, MessageKey>, t: I18n['t']) => (
