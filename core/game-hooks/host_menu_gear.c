@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "save_bytes.h"
 #include "src/load_gfx.h"
 
 // ─── Host-owned gear tiers ───
@@ -16,7 +17,10 @@ enum {
   kGearKind_Shield = 1,
   kGearKind_Mail = 2,
   kGearKind_Arrows = 3,
+  kGearKind_Count = 4,
 };
+
+_Static_assert(SRM_GEAR_OWNED_COUNT == kGearKind_Count, "one owned byte per gear kind");
 
 enum {
   kMaxSwordTier = 4,   // 0 = none, 1-4 the four blades
@@ -48,6 +52,45 @@ static bool SetArrowType(int type) {
   return true;
 }
 
+// ─── What the file owns, as opposed to what is worn ───
+// The best tier ever held lives in the hook save bytes (save_bytes.h SRM_GEAR_OWNED), so it goes
+// wherever the gear itself goes: a new file starts at zero, a save state brings back the mark of its
+// own moment, and every file of a profile has its own. Nothing here decides that a new game began.
+//
+// A field above its kind's top tier is not a tier (the smiths write 255 over the sword level they
+// keep), and a launcher register of 0 has no arrow type. Both read as nothing.
+static uint8 WornGear(int kind) {
+  switch (kind) {
+    case kGearKind_Sword: return link_sword_type <= kMaxSwordTier ? link_sword_type : 0;
+    case kGearKind_Shield: return link_shield_type <= kMaxShieldTier ? link_shield_type : 0;
+    case kGearKind_Mail: return link_armor <= kMaxMailTier ? link_armor : 0;
+    case kGearKind_Arrows: return link_item_bow == 3 || link_item_bow == 4 ? 1 : 0;
+    default: return 0;
+  }
+}
+
+void HostMenu_RecordOwnedGear(void) {
+  if (!HostMenu_Holding())
+    return;
+  uint8 *owned = g_ram + SRM_GEAR_OWNED;
+  for (int kind = 0; kind < kGearKind_Count; kind++) {
+    uint8 worn = WornGear(kind);
+    if (worn > owned[kind])
+      owned[kind] = worn;
+  }
+}
+
+// GATE: HostMenu. The best tier of |kind| this file has held, counting what is worn right now. 0 when
+// the gate is shut or the kind is unknown.
+EMSCRIPTEN_KEEPALIVE
+int WasmHostGearOwned(int kind) {
+  if (!HostMenuGate() || (unsigned)kind >= kGearKind_Count)
+    return 0;
+  uint8 worn = WornGear(kind);
+  uint8 owned = g_ram[SRM_GEAR_OWNED + kind];
+  return worn > owned ? worn : owned;
+}
+
 // GATE: HostMenu. |kind| is one of kGearKind_*, |tier| is clamped into that kind's range instead
 // of refused, so a renderer built against a longer tier list cannot write a value the palette
 // tables have no row for.
@@ -55,6 +98,8 @@ EMSCRIPTEN_KEEPALIVE
 void WasmHostSetGear(int kind, int tier) {
   if (!HostMenuGate())
     return;
+  // Before the write: the tier about to come off may have been picked up on this very frame.
+  HostMenu_RecordOwnedGear();
   switch (kind) {
     case kGearKind_Sword:
       link_sword_type = (uint8)clampi(tier, 0, kMaxSwordTier);

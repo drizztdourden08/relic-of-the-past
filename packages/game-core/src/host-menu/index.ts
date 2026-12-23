@@ -10,4 +10,3 @@ export { setActiveItem } from './set-active-item';
 export { setGear } from './set-gear';
 export { setTakeover } from './set-takeover';
 export { wantedActiveItem } from './wanted-active-item';
-export { wantedTakeover } from './wanted-takeover';

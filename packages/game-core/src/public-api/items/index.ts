@@ -4,12 +4,8 @@ export { CURRENCY_SYMBOLS_MEMFS_PATH } from '../../currency-symbols/currency-sym
 export { isFollowerActive } from '../../follower-state';
 export { clearGearIcons } from '../../gear-icons/clear-gear-icons';
 export { GEAR_ICONS_MEMFS_PATH } from '../../gear-icons/gear-icons.constants';
-export { gearOwnershipPath } from '../../gear-ownership/gear-ownership-path';
-export { gearOwnershipState } from '../../gear-ownership/gear-ownership-state';
-export { NO_GEAR, PINNED_SLOT_KEY } from '../../gear-ownership/gear-ownership.constants';
-export type { GearTiers, SlotRecord } from '../../gear-ownership/gear-ownership.type';
+export type { GearTiers } from '../../gear-ownership/gear-ownership.type';
 export { ownedMax } from '../../gear-ownership/owned-max';
-export { raiseTiers } from '../../gear-ownership/raise-tiers';
 export { itemPowerState } from '../../item-power/item-power-state';
 export { itemPowerWordOf } from '../../item-power/item-power-word-of';
 export { ITEM_POWER_BIT, ITEM_POWER_GATE_WORD } from '../../item-power/item-power.constants';
