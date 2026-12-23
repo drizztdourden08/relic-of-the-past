@@ -105,6 +105,8 @@ static const uint16 kBoxBorderTiles[8] = {
 // The fill and the span of RenderText_Draw_Finish's own tear-down stripe (0x2E42 words of 0x387F).
 enum { kBoxBlankTile = 0x387f,
        kBoxWords = 280,
+       kFirstWordTile = 0x3980,
+       kWordTiles = 126,
        kVramWords = 0x8000 };
 
 static bool IsBoxBorderTile(uint16 tile) {
@@ -113,14 +115,26 @@ static bool IsBoxBorderTile(uint16 tile) {
   return false;
 }
 
-void DialogSuppress_RepairStrandedBox(void) {
-  if (messaging_module != 0 || g_zenv.ppu == NULL) return;
+static bool IsWordTile(uint16 tile) {
+  return tile >= kFirstWordTile && tile < kFirstWordTile + kWordTiles;
+}
+
+static void ClearBox(bool words_count) {
+  if (g_zenv.ppu == NULL) return;
   if ((unsigned)text_msgbox_topleft + kBoxWords > kVramWords) return;
   uint16 *box = &g_zenv.ppu->vram[text_msgbox_topleft];
   bool stranded = false;
   for (int i = 0; i < kBoxWords && !stranded; i++)
-    stranded = IsBoxBorderTile(box[i]);
+    stranded = IsBoxBorderTile(box[i]) || (words_count && IsWordTile(box[i]));
   if (!stranded) return;
   for (int i = 0; i < kBoxWords; i++)
     box[i] = kBoxBlankTile;
+}
+
+void DialogSuppress_RepairStrandedBox(void) {
+  if (messaging_module == 0) ClearBox(false);
+}
+
+void DialogSuppress_ClearLoadedBox(void) {
+  ClearBox(true);
 }

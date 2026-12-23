@@ -10,6 +10,8 @@ enum { kRenderState_Characters = 3,
        kBorderRowWords = 26,
        kBorderRows = kBorderMiddleRows + 2 };
 
+static bool g_words_queued;
+
 static void PaintBorder(void) {
   uint16 stripes[kBorderRows * kBorderRowWords + 1];
   uint16 cursor = text_msgbox_topleft_copy;
@@ -25,5 +27,14 @@ static void PaintBorder(void) {
 void DialogShowNative_Repaint(bool bordered) {
   if (text_render_state > kRenderState_Characters) return;
   if (bordered) PaintBorder();
-  if (text_render_state == kRenderState_Characters) RenderText_Refresh();
+  if (text_render_state != kRenderState_Characters) return;
+  RenderText_Refresh();
+  g_words_queued = true;
+}
+
+void DialogShowNative_FrameEnd(void) {
+  bool dropped = g_words_queued && nmi_load_bg_from_vram == 0;
+  g_words_queued = false;
+  if (!dropped || messaging_module == 0 || text_render_state != kRenderState_Characters) return;
+  RenderText_Refresh();
 }
