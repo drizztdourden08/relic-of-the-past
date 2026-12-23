@@ -1,0 +1,63 @@
+/* @layer renderer-hud @kind types */
+import type { CSSProperties } from 'react';
+import type { HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuState, HudMenuView, PlacedNode, Size } from '@rotp/hud';
+import type { MenuTap, MenuTapListener } from '@app/input/menu-presses';
+import type { MenuGame } from '@app/hud/menu-data';
+import type { HudMenuHero } from '../../compounds/HudNodeRenderer';
+import type { HudDrawing } from '../HudLayoutView/HudLayoutView.type';
+
+interface LayoutMenuViewProps {
+  menu: HudMenu;
+}
+
+interface MenuFadeInput {
+  open: boolean;
+  enter?: HudEnterExitTransition;
+  exit?: HudEnterExitTransition;
+}
+
+interface MenuFade {
+  drawn: boolean;
+  session: number;
+  style: CSSProperties;
+}
+
+interface TapRelay {
+  onTap: MenuTapListener;
+  listen: (listener: ((tap: MenuTap) => void) | null) => void;
+}
+
+interface MenuSessionProps {
+  menu: HudMenu;
+  open: boolean;
+  style: CSSProperties;
+  relay: TapRelay;
+  hero: HudMenuHero | null;
+  snapshot: string | null;
+}
+
+interface MenuFeed {
+  game: MenuGame;
+  data: HudMenuData;
+}
+
+interface MenuEngineInput {
+  menu: HudMenu;
+  feed: MenuFeed;
+  size: Size;
+  ctx: HudDrawing['ctx'];
+}
+
+type MenuEventOf = (state: HudMenuState, view: HudMenuView) => HudMenuEvent;
+
+interface MenuEngine {
+  placed: readonly PlacedNode[];
+  focus: string | null;
+  numbers: Record<string, number>;
+  send: (eventOf: MenuEventOf) => void;
+}
+
+export type {
+  LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade, MenuFadeInput, MenuFeed, MenuSessionProps,
+  TapRelay,
+};

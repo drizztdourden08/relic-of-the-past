@@ -1,0 +1,34 @@
+/* @layer renderer-hud @kind hook */
+import { useMemo } from 'react';
+import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
+import { playMinutes } from '@app/hud/play-time';
+import { useControlSchemeStore } from '@app/stores/control-scheme-store';
+import { useGameUIStore } from '@app/stores/game-ui-store';
+import type { MenuGame } from '@app/hud/menu-data';
+import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
+
+const useMenuGame = (): MenuGame => {
+  const inventory = useGameUIStore((s) => s.inventory);
+  const equipment = useGameUIStore((s) => s.equipment);
+  const hud = useGameUIStore((s) => s.hud);
+  const dungeonProgress = useGameUIStore((s) => s.dungeonProgress);
+  const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
+  const fileNumber = useGameUIStore((s) => s.saveMenu.fileNumber);
+  const activeItem = useGameUIStore((s) => s.hostMenu.activeItem);
+  const { scheme, bindings, assignments } = useControlSchemeStore();
+  const dungeonItems = useStatusModel();
+
+  return useMemo(() => ({
+    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
+    activeItem: wantedActiveItem() || activeItem,
+    ownedMax: ownedMax(),
+    slots: scheme === 'modern' ? (bindings?.slots ?? []) : [],
+    prizesShuffled: sessionGateArmed('prizeShuffle'),
+    playMinutes: playMinutes(getProfileId()),
+  }), [
+    activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
+    palaceIndex, scheme,
+  ]);
+};
+
+export { useMenuGame };
