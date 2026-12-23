@@ -71,7 +71,7 @@
         "kind": "container",
         "id": "progress",
         "layout": "grid",
-        "columns": [{"px": 47}, {"px": 128}, {"px": 38}],
+        "columns": [{"px": 47}, "fill", {"px": 38}],
         "rows": [{"px": 9}],
         "justifyItems": "start",
         "alignItems": "center",
@@ -99,8 +99,9 @@
               "track": "$bar-track",
               "toward": "right"
             },
-            "size": {"w": {"px": 128}, "h": {"px": 2.1}},
-            "place": {"column": 2, "row": 1}
+            "size": {"w": "fill", "h": {"px": 2.1}},
+            "place": {"column": 2, "row": 1},
+            "max": {"w": 128}
           },
           {
             "kind": "element",
@@ -116,7 +117,8 @@
             "place": {"column": 3, "row": 1},
             "max": {"w": 36}
           }
-        ]
+        ],
+        "size": {"w": "fill"}
       }
     },
     "log-count-words": {
@@ -133,7 +135,7 @@
         },
         "justifySelf": "end",
         "alignSelf": "center",
-        "place": {"column": 1, "row": 1},
+        "place": {"column": 3, "row": 1},
         "states": [{"if": "active == 1", "color": "$accent"}],
         "max": {"w": 34}
       }
@@ -181,163 +183,210 @@
         "children": [
           {
             "kind": "container",
-            "id": "grid",
-            "layout": "grid",
-            "columns": "@columns",
-            "justifyItems": "start",
-            "alignItems": "start",
-            "gap": {"x": 4.4, "y": 3.2},
-            "size": {"w": {"px": "@gridWidth"}, "h": {"px": 128}},
-            "scroll": "y",
-            "margin": {"left": 19.2, "top": 37},
+            "id": "grid-line",
+            "direction": "row",
+            "gap": {"x": 0, "y": 0},
+            "align": "start",
+            "size": {"w": "fill"},
             "place": {"column": 1, "row": 1},
+            "margin": {"top": 37},
             "children": [
               {
                 "kind": "element",
-                "id": "items",
-                "element": {
-                  "type": "repeat",
-                  "list": {"from": "@list", "sorts": "@sorts"},
-                  "child": {
-                    "kind": "container",
-                    "id": "tile",
-                    "layout": "grid",
-                    "columns": [{"px": 30}],
-                    "rows": [{"px": 29.5}],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "size": {"w": {"px": 30}, "h": {"px": 29.5}},
-                    "focus": {
-                      "start": "index == 0",
-                      "presses": [
-                        {
-                          "on": "confirm",
-                          "act": {"do": "pick"},
-                          "when": "owned == 1 and assigning == 0",
-                          "hint": {
-                            "words": {
-                              "en": "Put on a button",
-                              "de": "Auf eine Taste legen",
-                              "es": "Poner en un botón",
-                              "fr": "Mettre sur un bouton",
-                              "it": "Metti su un pulsante",
-                              "ja": "ボタンに設定",
-                              "nl": "Op een knop zetten",
-                              "pl": "Daj na przycisk",
-                              "pt": "Pôr em um botão",
-                              "sv": "Lägg på en knapp"
+                "id": "grid-space",
+                "element": {"type": "spacer"},
+                "size": {"w": {"pct": 7.5147}, "h": {"px": 0.5}},
+                "style": {}
+              },
+              {
+                "kind": "container",
+                "id": "grid",
+                "layout": "grid",
+                "columns": "@columns",
+                "justifyItems": "start",
+                "alignItems": "start",
+                "gap": {"x": 4.4, "y": 3.2},
+                "size": {"w": "fill", "h": {"px": 128}},
+                "scroll": "y",
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "items",
+                    "element": {
+                      "type": "repeat",
+                      "list": {"from": "@list", "sorts": "@sorts"},
+                      "child": {
+                        "kind": "container",
+                        "id": "tile",
+                        "layout": "grid",
+                        "columns": ["fill"],
+                        "rows": [{"px": 29.5}],
+                        "justifyItems": "start",
+                        "alignItems": "start",
+                        "size": {"w": "fill", "h": {"px": 29.5}},
+                        "focus": {
+                          "start": "index == 0",
+                          "presses": [
+                            {
+                              "on": "confirm",
+                              "act": {"do": "pick"},
+                              "when": "owned == 1 and assigning == 0",
+                              "hint": {
+                                "words": {
+                                  "en": "Put on a button",
+                                  "de": "Auf eine Taste legen",
+                                  "es": "Poner en un botón",
+                                  "fr": "Mettre sur un bouton",
+                                  "it": "Metti su un pulsante",
+                                  "ja": "ボタンに設定",
+                                  "nl": "Op een knop zetten",
+                                  "pl": "Daj na przycisk",
+                                  "pt": "Pôr em um botão",
+                                  "sv": "Lägg på en knapp"
+                                }
+                              }
+                            },
+                            {
+                              "on": "face-left",
+                              "act": {"do": "unassign"},
+                              "when": "slot > 0 and assigning == 0",
+                              "hint": {
+                                "words": {
+                                  "en": "Take off",
+                                  "de": "Von der Taste",
+                                  "es": "Quitar",
+                                  "fr": "Enlever",
+                                  "it": "Togli",
+                                  "ja": "外す",
+                                  "nl": "Weghalen",
+                                  "pl": "Zdejmij",
+                                  "pt": "Tirar",
+                                  "sv": "Ta bort"
+                                }
+                              }
+                            },
+                            {
+                              "on": "left",
+                              "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
+                              "when": "@leftEdge"
+                            },
+                            {
+                              "on": "right",
+                              "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                              "when": "@rightEdge"
                             }
-                          }
+                          ]
                         },
-                        {
-                          "on": "face-left",
-                          "act": {"do": "unassign"},
-                          "when": "slot > 0 and assigning == 0",
-                          "hint": {
-                            "words": {
-                              "en": "Take off",
-                              "de": "Von der Taste",
-                              "es": "Quitar",
-                              "fr": "Enlever",
-                              "it": "Togli",
-                              "ja": "外す",
-                              "nl": "Weghalen",
-                              "pl": "Zdejmij",
-                              "pt": "Tirar",
-                              "sv": "Ta bort"
-                            }
-                          }
-                        },
-                        {
-                          "on": "left",
-                          "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                          "when": "@leftEdge"
-                        },
-                        {
-                          "on": "right",
-                          "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                          "when": "@rightEdge"
-                        }
-                      ]
-                    },
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "tile-frame",
-                        "element": {"type": "spacer"},
-                        "size": {"w": "fill", "h": "fill"},
-                        "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line"}, "radius": 0.5},
-                        "place": {"column": 1, "row": 1},
-                        "states": [
+                        "children": [
                           {
-                            "if": "owned == 0",
-                            "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
-                          },
-                          {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
-                          {
-                            "if": "focused == 1",
+                            "kind": "element",
+                            "id": "tile-frame",
+                            "element": {"type": "spacer"},
+                            "size": {"w": "fill", "h": "fill"},
                             "style": {
-                              "background": "$accent-back",
-                              "border": {"width": 0.9, "color": "$accent"},
-                              "outline": {"width": 0.5, "color": "$accent"}
-                            }
+                              "background": "$tile",
+                              "border": {"width": 0.4, "color": "$line"},
+                              "radius": 0.5
+                            },
+                            "place": {"column": 1, "row": 1},
+                            "states": [
+                              {
+                                "if": "owned == 0",
+                                "style": {"background": "$tile", "border": {"width": 0.4, "color": "$line-soft"}}
+                              },
+                              {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
+                              {
+                                "if": "focused == 1",
+                                "style": {
+                                  "background": "$accent-back",
+                                  "border": {"width": 0.9, "color": "$accent"},
+                                  "outline": {"width": 0.5, "color": "$accent"}
+                                }
+                              },
+                              {
+                                "if": "picked == 1",
+                                "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
+                              }
+                            ]
                           },
                           {
-                            "if": "picked == 1",
-                            "style": {"background": "$accent", "border": {"width": 0.9, "color": "$accent"}}
+                            "kind": "element",
+                            "id": "tile-picture",
+                            "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                            "size": {"w": {"px": 16}, "h": {"px": 16}},
+                            "place": {"column": 1, "row": 1},
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "states": [{"if": "owned == 0", "opacity": 0.18}]
+                          },
+                          {
+                            "kind": "element",
+                            "id": "tile-button",
+                            "element": {"type": "part", "name": "slot-badge", "with": {"slot": "slot"}}
+                          },
+                          {
+                            "kind": "element",
+                            "id": "tile-count",
+                            "element": {
+                              "type": "text",
+                              "value": {"from": "data", "expr": "amount"},
+                              "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
+                              "color": "$ink",
+                              "align": "end"
+                            },
+                            "place": {"column": 1, "row": 1},
+                            "justifySelf": "end",
+                            "alignSelf": "end",
+                            "margin": {"right": 1.5, "bottom": 0.5},
+                            "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
                           }
                         ]
-                      },
-                      {
-                        "kind": "element",
-                        "id": "tile-picture",
-                        "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                        "size": {"w": {"px": 16}, "h": {"px": 16}},
-                        "place": {"column": 1, "row": 1},
-                        "justifySelf": "center",
-                        "alignSelf": "center",
-                        "states": [{"if": "owned == 0", "opacity": 0.18}]
-                      },
-                      {
-                        "kind": "element",
-                        "id": "tile-button",
-                        "element": {"type": "part", "name": "slot-badge", "with": {"slot": "slot"}}
-                      },
-                      {
-                        "kind": "element",
-                        "id": "tile-count",
-                        "element": {
-                          "type": "text",
-                          "value": {"from": "data", "expr": "amount"},
-                          "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
-                          "color": "$ink",
-                          "align": "end"
-                        },
-                        "place": {"column": 1, "row": 1},
-                        "justifySelf": "end",
-                        "alignSelf": "end",
-                        "margin": {"right": 1.5, "bottom": 0.5},
-                        "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
                       }
-                    ]
+                    }
                   }
-                }
+                ],
+                "max": {"w": "@gridWidth"}
+              },
+              {
+                "kind": "element",
+                "id": "grid-end",
+                "element": {"type": "spacer"},
+                "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                "style": {}
               }
             ]
           },
           {
-            "kind": "element",
-            "id": "link",
-            "element": {
-              "type": "hero",
-              "place": "here",
-              "zoom": 2.2,
-              "facing": "down",
-              "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
-            },
-            "size": {"w": {"px": 37}, "h": {"px": 48}},
-            "margin": {"left": 201, "top": 63.6},
-            "place": {"column": 1, "row": 1}
+            "kind": "container",
+            "id": "link-line",
+            "direction": "row",
+            "gap": {"x": 0, "y": 0},
+            "align": "start",
+            "size": {"w": "fill"},
+            "place": {"column": 1, "row": 1},
+            "margin": {"top": 63.6},
+            "children": [
+              {
+                "kind": "element",
+                "id": "link-line-space",
+                "element": {"type": "spacer"},
+                "size": {"w": {"px": 201}, "h": {"px": 0.5}},
+                "style": {}
+              },
+              {
+                "kind": "element",
+                "id": "link",
+                "element": {
+                  "type": "hero",
+                  "place": "here",
+                  "zoom": 2.2,
+                  "facing": "down",
+                  "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
+                },
+                "size": {"w": "fill", "h": {"px": 48}},
+                "max": {"w": 37}
+              }
+            ]
           }
         ]
       }
@@ -537,6 +586,54 @@
         "id": "heart-pieces",
         "element": {"type": "sprite", "file": "@file"},
         "size": {"w": {"px": 40}, "h": {"px": 40}}
+      }
+    },
+    "tab": {
+      "inputs": {"from": {"kind": "value"}, "to": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "tab",
+        "element": {
+          "type": "repeat",
+          "list": {"from": "pages", "level": 0, "where": "index >= @from and index <= @to"},
+          "child": {
+            "kind": "container",
+            "id": "box",
+            "layout": "grid",
+            "columns": ["auto"],
+            "rows": ["auto", {"px": 1.2}],
+            "justifyItems": "start",
+            "alignItems": "start",
+            "gap": {"x": 0, "y": 1},
+            "padding": {"left": 4, "right": 4},
+            "children": [
+              {
+                "kind": "element",
+                "id": "tab-title",
+                "element": {
+                  "type": "text",
+                  "value": "{item.name}",
+                  "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
+                  "color": "$ink",
+                  "align": "center"
+                },
+                "justifySelf": "center",
+                "place": {"column": 1, "row": 1},
+                "states": [{"if": "active == 1", "color": "$accent"}],
+                "max": {"w": 90}
+              },
+              {
+                "kind": "element",
+                "id": "tab-line",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": {"px": 1.2}},
+                "style": {"background": "$clear"},
+                "place": {"column": 1, "row": 2},
+                "states": [{"if": "active == 1", "style": {"background": "$accent"}}]
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -1630,7 +1727,7 @@
                     "color": "#ffffff",
                     "wrap": true
                   },
-                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 74 : 76"}}
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 74 : 79.5"}}
                 },
                 {
                   "kind": "element",
@@ -1671,7 +1768,7 @@
           "rows": [{"px": 28}, "fill", {"px": 24}],
           "justifyItems": "start",
           "alignItems": "start",
-          "size": {"w": {"px": 384}, "h": {"px": 224}},
+          "size": {"w": "fill", "h": {"px": 224}},
           "place": {"column": 1, "row": 1},
           "children": [
             {
@@ -1689,7 +1786,7 @@
                   "kind": "container",
                   "id": "tabs",
                   "direction": "row",
-                  "gap": {"x": 14, "y": 0},
+                  "gap": {"x": 0, "y": 0},
                   "align": "center",
                   "justifySelf": "center",
                   "place": {"column": 1, "row": 1},
@@ -1704,48 +1801,50 @@
                     },
                     {
                       "kind": "element",
-                      "id": "tab-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "pages", "level": 0},
-                        "child": {
-                          "kind": "container",
-                          "id": "tab",
-                          "layout": "grid",
-                          "columns": ["auto"],
-                          "rows": ["auto", {"px": 1.2}],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "gap": {"x": 0, "y": 1},
-                          "padding": {"left": 4, "right": 4},
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "tab-title",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
-                                "color": "$ink",
-                                "align": "center"
-                              },
-                              "justifySelf": "center",
-                              "place": {"column": 1, "row": 1},
-                              "states": [{"if": "active == 1", "color": "$accent"}],
-                              "max": {"w": 90}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "tab-line",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": {"px": 1.2}},
-                              "style": {"background": "$clear"},
-                              "place": {"column": 1, "row": 2},
-                              "states": [{"if": "active == 1", "style": {"background": "$accent"}}]
-                            }
-                          ]
-                        }
-                      }
+                      "id": "tabs-gap-1",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 14}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tab-first",
+                      "element": {"type": "part", "name": "tab", "with": {"from": 0, "to": 0}}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tabs-gap-2",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 14}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tab-second",
+                      "element": {"type": "part", "name": "tab", "with": {"from": 1, "to": 1}}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tabs-gap-3",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 14}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tab-rest",
+                      "element": {"type": "part", "name": "tab", "with": {"from": 2, "to": 9}}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "tabs-gap-4",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 14}
                     },
                     {
                       "kind": "element",
@@ -1754,33 +1853,54 @@
                       "size": {"w": {"px": 12}, "h": {"px": 12}},
                       "alignSelf": "center"
                     }
-                  ]
+                  ],
+                  "justify": "center",
+                  "size": {"w": "fill"},
+                  "padding": {"left": 4, "right": 4}
                 },
                 {
                   "kind": "container",
-                  "id": "purse",
+                  "id": "purse-line",
                   "direction": "row",
-                  "gap": {"x": 2, "y": 0},
-                  "align": "center",
-                  "justifySelf": "end",
-                  "place": {"column": 1, "row": 1},
+                  "wrap": true,
+                  "justify": "end",
+                  "align": "start",
+                  "gap": {"x": 0, "y": 12},
+                  "size": {"w": "fill"},
                   "margin": {"top": 7, "right": 7},
+                  "place": {"column": 1, "row": 1},
                   "children": [
                     {
                       "kind": "element",
-                      "id": "purse-picture",
-                      "element": {"type": "sprite", "file": "hud-rupee-icon"},
-                      "size": {"w": {"px": 9}, "h": {"px": 9}}
+                      "id": "purse-room",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"px": 330}, "h": {"px": 0.5}},
+                      "style": {}
                     },
                     {
-                      "kind": "element",
-                      "id": "purse-count",
-                      "element": {
-                        "type": "text",
-                        "value": {"from": "data", "expr": "rupee_current"},
-                        "face": {"from": "font", "family": "sans", "size": 8, "weight": 500},
-                        "color": "$ink"
-                      }
+                      "kind": "container",
+                      "id": "purse",
+                      "direction": "row",
+                      "gap": {"x": 2, "y": 0},
+                      "align": "center",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "purse-picture",
+                          "element": {"type": "sprite", "file": "hud-rupee-icon"},
+                          "size": {"w": {"px": 9}, "h": {"px": 9}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "purse-count",
+                          "element": {
+                            "type": "text",
+                            "value": {"from": "data", "expr": "rupee_current"},
+                            "face": {"from": "font", "family": "sans", "size": 8, "weight": 500},
+                            "color": "$ink"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1808,7 +1928,7 @@
                   "kind": "element",
                   "id": "footer-line",
                   "element": {"type": "spacer"},
-                  "size": {"w": {"px": 365}, "h": {"px": 0.5}},
+                  "size": {"w": {"pct": 95.0521}, "h": {"px": 0.5}},
                   "style": {"background": "$line-soft"},
                   "justifySelf": "center",
                   "place": {"column": 1, "row": 1}
@@ -1821,7 +1941,7 @@
                   "align": "center",
                   "justifySelf": "center",
                   "place": {"column": 1, "row": 1},
-                  "margin": {"top": 6},
+                  "margin": {"top": 1},
                   "children": [
                     {
                       "kind": "container",
@@ -1888,11 +2008,15 @@
                       "id": "hint-pause-list",
                       "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}
                     }
-                  ]
+                  ],
+                  "wrap": true,
+                  "justify": "center",
+                  "size": {"w": "fill", "h": {"px": 20}}
                 }
               ]
             }
-          ]
+          ],
+          "max": {"w": 384}
         }
       ]
     },
@@ -1917,169 +2041,198 @@
           "kind": "container",
           "id": "log-page",
           "layout": "grid",
-          "columns": ["fill"],
+          "columns": [{"px": 52}, {"pct": 21.875}, "fill"],
           "rows": ["fill"],
           "justifyItems": "start",
           "alignItems": "start",
           "children": [
             {
               "kind": "container",
-              "id": "log-rows",
-              "direction": "column",
-              "margin": {"left": 14.4, "top": 31},
-              "place": {"column": 1, "row": 1},
+              "id": "log-rows-line",
+              "direction": "row",
+              "gap": {"x": 0, "y": 0},
+              "align": "start",
+              "size": {"w": "fill"},
+              "place": {"column": 1, "row": 1, "colSpan": 2},
+              "margin": {"top": 31},
               "children": [
                 {
                   "kind": "element",
-                  "id": "log-list",
-                  "element": {
-                    "type": "repeat",
-                    "list": {"from": "pages", "level": 1},
-                    "child": {
-                      "kind": "container",
-                      "id": "log-row",
-                      "layout": "grid",
-                      "columns": [{"px": 107}],
-                      "rows": [{"px": 22.6}],
-                      "justifyItems": "start",
-                      "alignItems": "start",
-                      "size": {"w": {"px": 107}, "h": {"px": 22.6}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "log-mark",
-                          "element": {"type": "spacer"},
-                          "size": {"w": {"px": 7.1}, "h": {"px": 7.1}},
-                          "style": {"border": {"width": 0.6, "color": "$ink"}, "radius": 999},
-                          "place": {"column": 1, "row": 1},
-                          "alignSelf": "center",
-                          "margin": {"left": 1},
-                          "states": [
+                  "id": "log-rows-space",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
+                  "style": {},
+                  "max": {"w": 14.4}
+                },
+                {
+                  "kind": "container",
+                  "id": "log-rows",
+                  "direction": "column",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "log-list",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "pages", "level": 1},
+                        "child": {
+                          "kind": "container",
+                          "id": "log-row",
+                          "layout": "grid",
+                          "columns": [{"px": 16.6}, "fill", {"px": 32.4}],
+                          "rows": [{"px": 22.6}],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": "fill", "h": {"px": 22.6}},
+                          "children": [
                             {
-                              "if": "(index == 0 and pendants > 0 and pendants >= pendants_max) or (index == 1 and crystals > 0 and crystals >= crystals_max) or (index == 2 and heart_pieces > 0 and heart_pieces >= heart_pieces_max)",
-                              "style": {"background": "$ink"}
+                              "kind": "element",
+                              "id": "log-mark",
+                              "element": {"type": "spacer"},
+                              "size": {"w": {"px": 7.1}, "h": {"px": 7.1}},
+                              "style": {"border": {"width": 0.6, "color": "$ink"}, "radius": 999},
+                              "place": {"column": 1, "row": 1, "colSpan": 3},
+                              "alignSelf": "center",
+                              "margin": {"left": 1},
+                              "states": [
+                                {
+                                  "if": "(index == 0 and pendants > 0 and pendants >= pendants_max) or (index == 1 and crystals > 0 and crystals >= crystals_max) or (index == 2 and heart_pieces > 0 and heart_pieces >= heart_pieces_max)",
+                                  "style": {"background": "$ink"}
+                                },
+                                {
+                                  "if": "active == 1",
+                                  "style": {"background": "$accent", "border": {"width": 0.6, "color": "$accent"}}
+                                }
+                              ],
+                              "justifySelf": "start"
                             },
                             {
-                              "if": "active == 1",
-                              "style": {"background": "$accent", "border": {"width": 0.6, "color": "$accent"}}
-                            }
-                          ],
-                          "justifySelf": "start"
-                        },
-                        {
-                          "kind": "element",
-                          "id": "log-title",
-                          "element": {
-                            "type": "text",
-                            "value": "{item.name}",
-                            "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 500},
-                            "color": "$ink"
-                          },
-                          "place": {"column": 1, "row": 1},
-                          "alignSelf": "center",
-                          "justifySelf": "start",
-                          "margin": {"left": 16.6},
-                          "states": [{"if": "active == 1", "color": "$accent"}],
-                          "max": {"w": 58}
-                        },
-                        {
-                          "kind": "element",
-                          "id": "log-count",
-                          "element": {
-                            "type": "switch",
-                            "cases": [
-                              {
-                                "when": "index == 0",
-                                "node": {
-                                  "kind": "element",
-                                  "id": "log-count-pendants",
-                                  "element": {
-                                    "type": "part",
-                                    "name": "log-count-words",
-                                    "with": {
-                                      "words": {
-                                        "en": "{pendants} of {pendants_max}",
-                                        "de": "{pendants} von {pendants_max}",
-                                        "es": "{pendants} de {pendants_max}",
-                                        "fr": "{pendants} sur {pendants_max}",
-                                        "it": "{pendants} di {pendants_max}",
-                                        "ja": "{pendants} / {pendants_max}",
-                                        "nl": "{pendants} van {pendants_max}",
-                                        "pl": "{pendants} z {pendants_max}",
-                                        "pt": "{pendants} de {pendants_max}",
-                                        "sv": "{pendants} av {pendants_max}"
-                                      }
-                                    }
-                                  }
-                                }
+                              "kind": "element",
+                              "id": "log-title",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 500},
+                                "color": "$ink",
+                                "align": "start"
                               },
-                              {
-                                "when": "index == 1",
-                                "node": {
-                                  "kind": "element",
-                                  "id": "log-count-crystals",
-                                  "element": {
-                                    "type": "part",
-                                    "name": "log-count-words",
-                                    "with": {
-                                      "words": {
-                                        "en": "{crystals} of {crystals_max}",
-                                        "de": "{crystals} von {crystals_max}",
-                                        "es": "{crystals} de {crystals_max}",
-                                        "fr": "{crystals} sur {crystals_max}",
-                                        "it": "{crystals} di {crystals_max}",
-                                        "ja": "{crystals} / {crystals_max}",
-                                        "nl": "{crystals} van {crystals_max}",
-                                        "pl": "{crystals} z {crystals_max}",
-                                        "pt": "{crystals} de {crystals_max}",
-                                        "sv": "{crystals} av {crystals_max}"
+                              "place": {"column": 2, "row": 1},
+                              "alignSelf": "center",
+                              "justifySelf": "start",
+                              "states": [{"if": "active == 1", "color": "$accent"}],
+                              "max": {"w": 58},
+                              "size": {"w": "fill"}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "log-count",
+                              "element": {
+                                "type": "switch",
+                                "cases": [
+                                  {
+                                    "when": "index == 0",
+                                    "node": {
+                                      "kind": "element",
+                                      "id": "log-count-pendants",
+                                      "element": {
+                                        "type": "part",
+                                        "name": "log-count-words",
+                                        "with": {
+                                          "words": {
+                                            "en": "{pendants} of {pendants_max}",
+                                            "de": "{pendants} von {pendants_max}",
+                                            "es": "{pendants} de {pendants_max}",
+                                            "fr": "{pendants} sur {pendants_max}",
+                                            "it": "{pendants} di {pendants_max}",
+                                            "ja": "{pendants} / {pendants_max}",
+                                            "nl": "{pendants} van {pendants_max}",
+                                            "pl": "{pendants} z {pendants_max}",
+                                            "pt": "{pendants} de {pendants_max}",
+                                            "sv": "{pendants} av {pendants_max}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "when": "index == 1",
+                                    "node": {
+                                      "kind": "element",
+                                      "id": "log-count-crystals",
+                                      "element": {
+                                        "type": "part",
+                                        "name": "log-count-words",
+                                        "with": {
+                                          "words": {
+                                            "en": "{crystals} of {crystals_max}",
+                                            "de": "{crystals} von {crystals_max}",
+                                            "es": "{crystals} de {crystals_max}",
+                                            "fr": "{crystals} sur {crystals_max}",
+                                            "it": "{crystals} di {crystals_max}",
+                                            "ja": "{crystals} / {crystals_max}",
+                                            "nl": "{crystals} van {crystals_max}",
+                                            "pl": "{crystals} z {crystals_max}",
+                                            "pt": "{crystals} de {crystals_max}",
+                                            "sv": "{crystals} av {crystals_max}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "when": "index == 2",
+                                    "node": {
+                                      "kind": "element",
+                                      "id": "log-count-heart-pieces",
+                                      "element": {
+                                        "type": "part",
+                                        "name": "log-count-words",
+                                        "with": {
+                                          "words": {
+                                            "en": "{heart_pieces} of {heart_pieces_max}",
+                                            "de": "{heart_pieces} von {heart_pieces_max}",
+                                            "es": "{heart_pieces} de {heart_pieces_max}",
+                                            "fr": "{heart_pieces} sur {heart_pieces_max}",
+                                            "it": "{heart_pieces} di {heart_pieces_max}",
+                                            "ja": "{heart_pieces} / {heart_pieces_max}",
+                                            "nl": "{heart_pieces} van {heart_pieces_max}",
+                                            "pl": "{heart_pieces} z {heart_pieces_max}",
+                                            "pt": "{heart_pieces} de {heart_pieces_max}",
+                                            "sv": "{heart_pieces} av {heart_pieces_max}"
+                                          }
+                                        }
                                       }
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "when": "index == 2",
-                                "node": {
-                                  "kind": "element",
-                                  "id": "log-count-heart-pieces",
-                                  "element": {
-                                    "type": "part",
-                                    "name": "log-count-words",
-                                    "with": {
-                                      "words": {
-                                        "en": "{heart_pieces} of {heart_pieces_max}",
-                                        "de": "{heart_pieces} von {heart_pieces_max}",
-                                        "es": "{heart_pieces} de {heart_pieces_max}",
-                                        "fr": "{heart_pieces} sur {heart_pieces_max}",
-                                        "it": "{heart_pieces} di {heart_pieces_max}",
-                                        "ja": "{heart_pieces} / {heart_pieces_max}",
-                                        "nl": "{heart_pieces} van {heart_pieces_max}",
-                                        "pl": "{heart_pieces} z {heart_pieces_max}",
-                                        "pt": "{heart_pieces} de {heart_pieces_max}",
-                                        "sv": "{heart_pieces} av {heart_pieces_max}"
-                                      }
-                                    }
-                                  }
-                                }
+                                ]
                               }
-                            ]
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "log-line",
-                          "element": {"type": "spacer"},
-                          "size": {"w": {"px": 107}, "h": {"px": 0.5}},
-                          "style": {"background": "$line-soft"},
-                          "place": {"column": 1, "row": 1},
-                          "alignSelf": "end",
-                          "justifySelf": "start",
-                          "states": [{"if": "active == 1", "style": {"background": "$accent"}}]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "log-line",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": {"px": 0.5}},
+                              "style": {"background": "$line-soft"},
+                              "place": {"column": 1, "row": 1, "colSpan": 3},
+                              "alignSelf": "end",
+                              "justifySelf": "start",
+                              "states": [{"if": "active == 1", "style": {"background": "$accent"}}]
+                            }
+                          ]
                         }
-                      ]
+                      }
                     }
-                  }
+                  ],
+                  "size": {"w": {"pct": 78.75}},
+                  "max": {"w": 107},
+                  "min": {"w": 98}
+                },
+                {
+                  "kind": "element",
+                  "id": "log-rows-end",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                  "style": {}
                 }
               ]
             },
@@ -2087,17 +2240,18 @@
               "kind": "element",
               "id": "log-group",
               "element": {"type": "page", "level": 1},
-              "size": {"w": {"px": 236}, "h": {"px": 118}},
-              "margin": {"left": 136, "top": 0},
-              "place": {"column": 1, "row": 1}
+              "size": {"w": "fill", "h": {"px": 118}},
+              "margin": {"right": 5},
+              "place": {"column": 3, "row": 1},
+              "max": {"w": 236}
             },
             {
               "kind": "container",
               "id": "progress",
               "direction": "column",
               "gap": {"x": 0, "y": 3.2},
-              "margin": {"left": 144.4, "top": 123},
-              "place": {"column": 1, "row": 1},
+              "margin": {"left": 8.4, "right": 8, "top": 123},
+              "place": {"column": 3, "row": 1},
               "children": [
                 {
                   "kind": "element",
@@ -2207,7 +2361,9 @@
                     }
                   }
                 }
-              ]
+              ],
+              "size": {"w": "fill"},
+              "max": {"w": 213}
             }
           ]
         },
@@ -2262,7 +2418,7 @@
                   "kind": "container",
                   "id": "pendant-row",
                   "direction": "row",
-                  "gap": {"x": 10, "y": 0},
+                  "gap": {"x": 10, "y": 6},
                   "align": "center",
                   "children": [
                     {
@@ -2305,7 +2461,10 @@
                   ],
                   "justifySelf": "center",
                   "alignSelf": "center",
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "wrap": true,
+                  "justify": "center",
+                  "size": {"w": "fill", "h": {"px": 84}}
                 }
               ]
             }
@@ -2404,7 +2563,7 @@
                   "layout": "ring",
                   "start": 0,
                   "sweep": 360,
-                  "size": {"w": {"px": 172}, "h": {"px": 88}},
+                  "size": {"w": {"pct": 73}, "h": {"px": 88}},
                   "justifySelf": "center",
                   "alignSelf": "center",
                   "place": {"column": 1, "row": 1},
@@ -2440,13 +2599,17 @@
                                 "align": "center"
                               },
                               "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "max": {"w": 56}
+                              "max": {"w": 56},
+                              "size": {"w": "fill"}
                             }
-                          ]
+                          ],
+                          "size": {"w": {"pct": 41}},
+                          "max": {"w": 56}
                         }
                       }
                     }
-                  ]
+                  ],
+                  "max": {"w": 172}
                 }
               ]
             }
@@ -2636,10 +2799,10 @@
                   "id": "dungeon-things",
                   "direction": "row",
                   "gap": {"x": 6, "y": 6},
-                  "align": "start",
+                  "align": "center",
                   "justify": "center",
                   "wrap": true,
-                  "size": {"w": {"px": 230}},
+                  "size": {"w": "fill", "h": {"px": 74}},
                   "visible": {"from": "data", "expr": "in_dungeon == 1"},
                   "children": [
                     {
@@ -2693,7 +2856,8 @@
                   ],
                   "justifySelf": "center",
                   "alignSelf": "center",
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "max": {"w": 230}
                 },
                 {
                   "kind": "element",
@@ -2715,13 +2879,15 @@
                       }
                     },
                     "face": {"from": "font", "family": "sans", "size": 8, "weight": 500},
-                    "color": "$ink-dim"
+                    "color": "$ink-dim",
+                    "align": "center"
                   },
                   "visible": {"from": "data", "expr": "in_dungeon == 0"},
                   "max": {"w": 220},
                   "justifySelf": "center",
                   "alignSelf": "center",
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "size": {"w": "fill"}
                 }
               ]
             }
@@ -2748,7 +2914,7 @@
           "kind": "container",
           "id": "inventory-page",
           "layout": "grid",
-          "columns": ["fill"],
+          "columns": ["fill", {"px": 58}, {"pct": 18.359375}],
           "rows": ["fill"],
           "justifyItems": "start",
           "alignItems": "start",
@@ -2785,8 +2951,9 @@
                           "kind": "element",
                           "id": "group-line",
                           "element": {"type": "spacer"},
-                          "size": {"w": {"from": "data", "expr": "index == 0 ? 10 : 6"}, "h": {"px": 0.5}},
-                          "style": {"background": "$line"}
+                          "size": {"w": "fill", "h": {"px": 0.5}},
+                          "style": {"background": "$line"},
+                          "max": {"w": {"from": "data", "expr": "index == 0 ? 10 : 6"}}
                         },
                         {
                           "kind": "container",
@@ -2828,7 +2995,9 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "size": {"w": "fill"},
+                      "max": {"w": {"from": "data", "expr": "index == 0 ? 30.5 : 26.5"}}
                     }
                   }
                 },
@@ -2836,8 +3005,9 @@
                   "kind": "element",
                   "id": "groups-end",
                   "element": {"type": "spacer"},
-                  "size": {"w": {"px": 10}, "h": {"px": 0.5}},
-                  "style": {"background": "$line"}
+                  "size": {"w": "fill", "h": {"px": 0.5}},
+                  "style": {"background": "$line"},
+                  "max": {"w": 10}
                 },
                 {
                   "kind": "element",
@@ -2845,7 +3015,8 @@
                   "element": {"type": "glyph", "press": "trigger-right"},
                   "size": {"w": {"px": 10}, "h": {"px": 10}}
                 }
-              ]
+              ],
+              "size": {"w": "fill"}
             },
             {
               "kind": "element",
@@ -2871,14 +3042,14 @@
               "kind": "container",
               "id": "card",
               "layout": "grid",
-              "columns": [{"px": 120.5}],
+              "columns": ["fill"],
               "rows": [{"px": 137}],
               "justifyItems": "start",
               "alignItems": "start",
-              "size": {"w": {"px": 120.5}, "h": {"px": 137}},
+              "size": {"w": "fill", "h": {"px": 137}},
               "visible": {"from": "data", "expr": "has_focus == 1"},
-              "margin": {"left": 255.5, "top": 11.7},
-              "place": {"column": 1, "row": 1},
+              "margin": {"top": 11.7, "right": 8},
+              "place": {"column": 2, "row": 1, "colSpan": 2},
               "children": [
                 {
                   "kind": "element",
@@ -2905,12 +3076,13 @@
                     "type": "text",
                     "value": "{focus.name}",
                     "face": {"from": "font", "family": "sans", "size": 11, "weight": 500},
-                    "color": "$ink"
+                    "color": "$ink",
+                    "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "top": 41},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 41},
                   "place": {"column": 1, "row": 1},
-                  "max": {"w": 104}
+                  "size": {"w": "fill"}
                 },
                 {
                   "kind": "element",
@@ -2932,20 +3104,21 @@
                       }
                     },
                     "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
-                    "color": "$ink-dim"
+                    "color": "$ink-dim",
+                    "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 0"},
-                  "margin": {"left": 8.2, "top": 42},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 42},
                   "place": {"column": 1, "row": 1},
-                  "max": {"w": 104}
+                  "size": {"w": "fill"}
                 },
                 {
                   "kind": "element",
                   "id": "card-line",
                   "element": {"type": "spacer"},
-                  "size": {"w": {"px": 104}, "h": {"px": 0.5}},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
                   "style": {"background": "$line"},
-                  "margin": {"left": 8.2, "top": 59},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 59},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -2957,24 +3130,25 @@
                     "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
                     "color": "$ink",
                     "wrap": true,
-                    "lines": 4
+                    "lines": 4,
+                    "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "top": 63},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 63},
                   "place": {"column": 1, "row": 1},
-                  "size": {"w": {"px": 104}, "h": {"px": 32}}
+                  "size": {"w": "fill", "h": {"px": 32}}
                 },
                 {
                   "kind": "element",
                   "id": "card-line-2",
                   "element": {"type": "spacer"},
-                  "size": {"w": {"px": 104}, "h": {"px": 0.5}},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
                   "style": {"background": "$line-soft"},
                   "visible": {
                     "from": "data",
                     "expr": "focus_owned == 1 and (focus_tiers > 1 or focus_has_amount == 1)"
                   },
-                  "margin": {"left": 8.2, "top": 97.3},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 97.3},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -2985,9 +3159,9 @@
                   "rows": ["fill"],
                   "justifyItems": "start",
                   "alignItems": "start",
-                  "size": {"w": {"px": 104}, "h": {"px": 14}},
+                  "size": {"w": "fill", "h": {"px": 14}},
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "top": 98.8},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 98.8},
                   "place": {"column": 1, "row": 1},
                   "children": [
                     {
@@ -3096,13 +3270,13 @@
                   "kind": "element",
                   "id": "card-line-3",
                   "element": {"type": "spacer"},
-                  "size": {"w": {"px": 104}, "h": {"px": 0.5}},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
                   "style": {"background": "$line-soft"},
                   "visible": {
                     "from": "data",
                     "expr": "focus_owned == 1 and (assigning == 1 or focus_slot > 0 or focus_worn == 1)"
                   },
-                  "margin": {"left": 8.2, "top": 113.8},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 113.8},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -3113,9 +3287,9 @@
                   "rows": ["fill"],
                   "justifyItems": "start",
                   "alignItems": "start",
-                  "size": {"w": {"px": 104}, "h": {"px": 14}},
+                  "size": {"w": "fill", "h": {"px": 14}},
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "top": 117},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 117},
                   "place": {"column": 1, "row": 1},
                   "children": [
                     {
@@ -3146,12 +3320,13 @@
                                   }
                                 },
                                 "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                                "color": "$accent"
+                                "color": "$accent",
+                                "align": "start"
                               },
                               "justifySelf": "start",
                               "alignSelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "max": {"w": 104}
+                              "size": {"w": "fill"}
                             }
                           },
                           {
@@ -3222,12 +3397,13 @@
                                   }
                                 },
                                 "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                                "color": "$ink"
+                                "color": "$ink",
+                                "align": "start"
                               },
                               "justifySelf": "start",
                               "alignSelf": "center",
                               "place": {"column": 1, "row": 1},
-                              "max": {"w": 104}
+                              "size": {"w": "fill"}
                             }
                           }
                         ]
@@ -3296,7 +3472,7 @@
                 "type": "part",
                 "name": "item-page",
                 "with": {
-                  "columns": [{"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}],
+                  "columns": ["fill", "fill", "fill", "fill", "fill"],
                   "gridWidth": 167.6,
                   "list": "items",
                   "sorts": [
@@ -3355,7 +3531,7 @@
                 "type": "part",
                 "name": "item-page",
                 "with": {
-                  "columns": [{"px": 30}, {"px": 30}, {"px": 30}, {"px": 30}],
+                  "columns": ["fill", "fill", "fill", "fill"],
                   "gridWidth": 133.2,
                   "list": "bottles",
                   "leftEdge": "index % 4 == 0 and assigning == 0",
@@ -3388,7 +3564,7 @@
                 "type": "part",
                 "name": "item-page",
                 "with": {
-                  "columns": [{"px": 30}, {"px": 30}, {"px": 30}],
+                  "columns": ["fill", "fill", "fill"],
                   "gridWidth": 98.8,
                   "list": "medallions",
                   "leftEdge": "index % 3 == 0 and assigning == 0",
@@ -3425,196 +3601,315 @@
               "children": [
                 {
                   "kind": "container",
-                  "id": "gear-rows",
-                  "direction": "column",
-                  "gap": {"x": 0, "y": 2.2},
-                  "margin": {"left": 58.2, "top": 35},
+                  "id": "gear-rows-line",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
                   "place": {"column": 1, "row": 1},
+                  "margin": {"top": 35},
                   "children": [
                     {
                       "kind": "element",
-                      "id": "gear-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "gear", "max": 5},
-                        "child": {
-                          "kind": "container",
-                          "id": "gear-row",
-                          "direction": "row",
-                          "gap": {"x": 5.7, "y": 0},
-                          "align": "center",
-                          "focus": {
-                            "start": "index == 0",
-                            "presses": [
-                              {
-                                "on": "confirm",
-                                "act": {"do": "wear"},
-                                "when": "owned == 1 and assigning == 0",
-                                "hint": {
-                                  "words": {
-                                    "en": "Use this one",
-                                    "de": "Dieses benutzen",
-                                    "es": "Usar este",
-                                    "fr": "Utiliser",
-                                    "it": "Usa questo",
-                                    "ja": "これを使う",
-                                    "nl": "Deze gebruiken",
-                                    "pl": "Użyj tego",
-                                    "pt": "Usar este",
-                                    "sv": "Använd den här"
-                                  }
-                                }
-                              },
-                              {
-                                "on": "left",
-                                "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                                "when": "assigning == 0"
-                              },
-                              {
-                                "on": "right",
-                                "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                                "when": "assigning == 0"
-                              }
-                            ]
-                          },
-                          "children": [
-                            {
+                      "id": "gear-rows-space",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 58.2}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "gear-rows",
+                      "direction": "column",
+                      "gap": {"x": 0, "y": 2.2},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "gear-list",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "gear", "max": 5},
+                            "child": {
                               "kind": "container",
-                              "id": "gear-tile",
-                              "layout": "grid",
-                              "columns": [{"px": 21.7}],
-                              "rows": [{"px": 22.1}],
-                              "justifyItems": "start",
-                              "alignItems": "start",
-                              "size": {"w": {"px": 21.7}, "h": {"px": 22.1}},
+                              "id": "gear-row",
+                              "direction": "row",
+                              "gap": {"x": 0, "y": 0},
+                              "align": "center",
+                              "focus": {
+                                "start": "index == 0",
+                                "presses": [
+                                  {
+                                    "on": "confirm",
+                                    "act": {"do": "wear"},
+                                    "when": "owned == 1 and assigning == 0",
+                                    "hint": {
+                                      "words": {
+                                        "en": "Use this one",
+                                        "de": "Dieses benutzen",
+                                        "es": "Usar este",
+                                        "fr": "Utiliser",
+                                        "it": "Usa questo",
+                                        "ja": "これを使う",
+                                        "nl": "Deze gebruiken",
+                                        "pl": "Użyj tego",
+                                        "pt": "Usar este",
+                                        "sv": "Använd den här"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "on": "left",
+                                    "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
+                                    "when": "assigning == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                                    "when": "assigning == 0"
+                                  }
+                                ]
+                              },
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "gear-frame",
-                                  "element": {"type": "spacer"},
-                                  "size": {"w": "fill", "h": "fill"},
-                                  "style": {
-                                    "background": "$tile",
-                                    "border": {"width": 0.4, "color": "$line"},
-                                    "radius": 0.5
-                                  },
-                                  "place": {"column": 1, "row": 1},
-                                  "states": [
+                                  "kind": "container",
+                                  "id": "gear-tile",
+                                  "layout": "grid",
+                                  "columns": [{"px": 21.7}],
+                                  "rows": [{"px": 22.1}],
+                                  "justifyItems": "start",
+                                  "alignItems": "start",
+                                  "size": {"w": {"px": 21.7}, "h": {"px": 22.1}},
+                                  "children": [
                                     {
-                                      "if": "owned == 0",
+                                      "kind": "element",
+                                      "id": "gear-frame",
+                                      "element": {"type": "spacer"},
+                                      "size": {"w": "fill", "h": "fill"},
                                       "style": {
                                         "background": "$tile",
-                                        "border": {"width": 0.4, "color": "$line-soft"}
-                                      }
+                                        "border": {"width": 0.4, "color": "$line"},
+                                        "radius": 0.5
+                                      },
+                                      "place": {"column": 1, "row": 1},
+                                      "states": [
+                                        {
+                                          "if": "owned == 0",
+                                          "style": {
+                                            "background": "$tile",
+                                            "border": {"width": 0.4, "color": "$line-soft"}
+                                          }
+                                        },
+                                        {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
+                                        {
+                                          "if": "focused == 1",
+                                          "style": {
+                                            "background": "$accent-back",
+                                            "border": {"width": 0.9, "color": "$accent"},
+                                            "outline": {"width": 0.5, "color": "$accent"}
+                                          }
+                                        }
+                                      ]
                                     },
-                                    {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
                                     {
-                                      "if": "focused == 1",
-                                      "style": {
-                                        "background": "$accent-back",
-                                        "border": {"width": 0.9, "color": "$accent"},
-                                        "outline": {"width": 0.5, "color": "$accent"}
+                                      "kind": "element",
+                                      "id": "gear-picture",
+                                      "element": {
+                                        "type": "sprite",
+                                        "file": {"from": "data", "name": "item.picture"}
+                                      },
+                                      "size": {"w": {"px": 16}, "h": {"px": 16}},
+                                      "place": {"column": 1, "row": 1},
+                                      "justifySelf": "center",
+                                      "alignSelf": "center",
+                                      "states": [{"if": "owned == 0", "opacity": 0.18}]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "gear-space",
+                                  "element": {"type": "spacer"},
+                                  "size": {"w": "fill", "h": {"px": 0.5}},
+                                  "style": {},
+                                  "max": {"w": 5.7}
+                                },
+                                {
+                                  "kind": "container",
+                                  "id": "gear-dots",
+                                  "direction": "row",
+                                  "gap": {"x": 2.2, "y": 0},
+                                  "align": "center",
+                                  "size": {"w": {"px": 24}, "h": {"px": 4}},
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "gear-levels",
+                                      "element": {
+                                        "type": "repeat",
+                                        "count": {"from": "data", "expr": "tiers"},
+                                        "child": {
+                                          "kind": "element",
+                                          "id": "gear-dot",
+                                          "element": {"type": "spacer"},
+                                          "size": {"w": {"px": 3.8}, "h": {"px": 3.8}},
+                                          "style": {"border": {"width": 0.5, "color": "$ink"}, "radius": 999},
+                                          "states": [
+                                            {"if": "index < tier", "style": {"background": "$ink"}},
+                                            {
+                                              "if": "index < tier and focused == 1",
+                                              "style": {
+                                                "background": "$accent",
+                                                "border": {"width": 0.5, "color": "$accent"}
+                                              }
+                                            }
+                                          ]
+                                        }
                                       }
                                     }
                                   ]
                                 },
                                 {
                                   "kind": "element",
-                                  "id": "gear-picture",
-                                  "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                                  "size": {"w": {"px": 16}, "h": {"px": 16}},
-                                  "place": {"column": 1, "row": 1},
-                                  "justifySelf": "center",
-                                  "alignSelf": "center",
-                                  "states": [{"if": "owned == 0", "opacity": 0.18}]
-                                }
-                              ]
-                            },
-                            {
-                              "kind": "container",
-                              "id": "gear-dots",
-                              "direction": "row",
-                              "gap": {"x": 2.2, "y": 0},
-                              "align": "center",
-                              "size": {"w": {"px": 24}, "h": {"px": 4}},
-                              "children": [
+                                  "id": "gear-space-end",
+                                  "element": {"type": "spacer"},
+                                  "size": {"w": "fill", "h": {"px": 0.5}},
+                                  "style": {},
+                                  "max": {"w": 5.7}
+                                },
                                 {
                                   "kind": "element",
-                                  "id": "gear-levels",
-                                  "element": {
-                                    "type": "repeat",
-                                    "count": {"from": "data", "expr": "tiers"},
-                                    "child": {
-                                      "kind": "element",
-                                      "id": "gear-dot",
-                                      "element": {"type": "spacer"},
-                                      "size": {"w": {"px": 3.8}, "h": {"px": 3.8}},
-                                      "style": {"border": {"width": 0.5, "color": "$ink"}, "radius": 999},
-                                      "states": [
-                                        {"if": "index < tier", "style": {"background": "$ink"}},
-                                        {
-                                          "if": "index < tier and focused == 1",
-                                          "style": {
-                                            "background": "$accent",
-                                            "border": {"width": 0.5, "color": "$accent"}
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  }
+                                  "id": "gear-end",
+                                  "element": {"type": "spacer"},
+                                  "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
+                                  "style": {}
                                 }
-                              ]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "gear-end",
-                              "element": {"type": "spacer"},
-                              "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-                              "style": {}
+                              ],
+                              "size": {"w": "fill"}
                             }
-                          ]
+                          }
                         }
-                      }
+                      ],
+                      "size": {"w": {"pct": 22.5636}},
+                      "max": {"w": 57.6},
+                      "min": {"w": 47}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "gear-rows-room",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"px": 98}, "h": {"px": 0.5}},
+                      "style": {}
                     }
                   ]
                 },
                 {
-                  "kind": "element",
-                  "id": "gear-ring",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 104}, "h": {"px": 104}},
-                  "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 999},
-                  "margin": {"left": 135, "top": 34},
-                  "place": {"column": 1, "row": 1}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-ring-inner",
-                  "element": {"type": "spacer"},
-                  "size": {"w": {"px": 93}, "h": {"px": 93}},
-                  "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 999},
-                  "margin": {"left": 140.5, "top": 39.5},
-                  "place": {"column": 1, "row": 1}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-link",
-                  "element": {
-                    "type": "hero",
-                    "place": "here",
-                    "zoom": 3,
-                    "facing": "down",
-                    "poses": [{"pose": "stand"}]
-                  },
-                  "size": {"w": {"px": 51}, "h": {"px": 68}},
-                  "margin": {"left": 161.3, "top": 50.8},
-                  "place": {"column": 1, "row": 1}
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-point-sword",
-                  "element": {"type": "part", "name": "gear-point"},
-                  "margin": {"left": 151.5, "top": 59}
+                  "kind": "container",
+                  "id": "gear-figure-line",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"top": 34},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "gear-figure-space",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 135}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "gear-figure",
+                      "layout": "grid",
+                      "columns": ["fill"],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": {"pct": 40.7436}, "h": {"px": 104}},
+                      "min": {"w": 94},
+                      "max": {"w": 104},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "gear-ring",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": {"px": 104}},
+                          "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 999},
+                          "place": {"column": 1, "row": 1}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "gear-ring-inner",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": {"px": 93}},
+                          "style": {"border": {"width": 0.4, "color": "$line-soft"}, "radius": 999},
+                          "margin": {"left": 5.5, "right": 5.5, "top": 5.5},
+                          "place": {"column": 1, "row": 1}
+                        },
+                        {
+                          "kind": "container",
+                          "id": "gear-body",
+                          "layout": "grid",
+                          "columns": ["fill"],
+                          "rows": ["fill"],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": {"px": 104}, "h": {"px": 104}},
+                          "justifySelf": "center",
+                          "place": {"column": 1, "row": 1},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "gear-link",
+                              "element": {
+                                "type": "hero",
+                                "place": "here",
+                                "zoom": 3,
+                                "facing": "down",
+                                "poses": [{"pose": "stand"}]
+                              },
+                              "size": {"w": {"px": 51}, "h": {"px": 68}},
+                              "margin": {"left": 26.3, "top": 16.8},
+                              "place": {"column": 1, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "gear-point-sword",
+                              "element": {"type": "part", "name": "gear-point"},
+                              "margin": {"left": 16.5, "top": 25}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "gear-point-shield",
+                              "element": {"type": "part", "name": "gear-point"},
+                              "margin": {"left": 15, "top": 43}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "gear-point-mail",
+                              "element": {"type": "part", "name": "gear-point"},
+                              "margin": {"left": 18, "top": 62}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "gear-point-gloves",
+                              "element": {"type": "part", "name": "gear-point"},
+                              "margin": {"left": 21.5, "top": 76}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "gear-point-bow",
+                              "element": {"type": "part", "name": "gear-point"},
+                              "margin": {"left": 27.7, "top": 87.6}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
                   "kind": "element",
@@ -3627,24 +3922,12 @@
                 },
                 {
                   "kind": "element",
-                  "id": "gear-point-shield",
-                  "element": {"type": "part", "name": "gear-point"},
-                  "margin": {"left": 150, "top": 77}
-                },
-                {
-                  "kind": "element",
                   "id": "gear-line-shield",
                   "element": {
                     "type": "part",
                     "name": "gear-line",
                     "with": {"from": "gear-end#shield", "to": "gear-point-shield"}
                   }
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-point-mail",
-                  "element": {"type": "part", "name": "gear-point"},
-                  "margin": {"left": 153, "top": 96}
                 },
                 {
                   "kind": "element",
@@ -3657,24 +3940,12 @@
                 },
                 {
                   "kind": "element",
-                  "id": "gear-point-gloves",
-                  "element": {"type": "part", "name": "gear-point"},
-                  "margin": {"left": 156.5, "top": 110}
-                },
-                {
-                  "kind": "element",
                   "id": "gear-line-gloves",
                   "element": {
                     "type": "part",
                     "name": "gear-line",
                     "with": {"from": "gear-end#gloves", "to": "gear-point-gloves"}
                   }
-                },
-                {
-                  "kind": "element",
-                  "id": "gear-point-bow",
-                  "element": {"type": "part", "name": "gear-point"},
-                  "margin": {"left": 162.7, "top": 121.6}
                 },
                 {
                   "kind": "element",
@@ -3687,69 +3958,88 @@
                 },
                 {
                   "kind": "container",
-                  "id": "gear-stats",
+                  "id": "gear-stats-room",
                   "direction": "row",
-                  "gap": {"x": 9, "y": 0},
-                  "align": "center",
-                  "justify": "center",
-                  "size": {"w": {"px": 140}, "h": {"px": 9}},
-                  "margin": {"left": 117, "top": 146.5},
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
                   "place": {"column": 1, "row": 1},
+                  "margin": {"top": 146.5},
                   "children": [
                     {
                       "kind": "element",
-                      "id": "gear-defence",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "Defence {defence}",
-                            "de": "Abwehr {defence}",
-                            "es": "Defensa {defence}",
-                            "fr": "Défense {defence}",
-                            "it": "Difesa {defence}",
-                            "ja": "ぼうぎょ {defence}",
-                            "nl": "Verdediging {defence}",
-                            "pl": "Obrona {defence}",
-                            "pt": "Defesa {defence}",
-                            "sv": "Försvar {defence}"
-                          }
-                        },
-                        "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
-                        "color": "$ink"
-                      },
-                      "max": {"w": 60}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "gear-stats-line",
+                      "id": "gear-stats-space",
                       "element": {"type": "spacer"},
-                      "size": {"w": {"px": 0.5}, "h": {"px": 7}},
-                      "style": {"background": "$line"}
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "style": {},
+                      "max": {"w": 118.5}
                     },
                     {
-                      "kind": "element",
-                      "id": "gear-attack",
-                      "element": {
-                        "type": "text",
-                        "value": {
-                          "words": {
-                            "en": "Attack {attack}",
-                            "de": "Angriff {attack}",
-                            "es": "Ataque {attack}",
-                            "fr": "Attaque {attack}",
-                            "it": "Attacco {attack}",
-                            "ja": "こうげき {attack}",
-                            "nl": "Aanval {attack}",
-                            "pl": "Atak {attack}",
-                            "pt": "Ataque {attack}",
-                            "sv": "Attack {attack}"
-                          }
+                      "kind": "container",
+                      "id": "gear-stats",
+                      "direction": "row",
+                      "gap": {"x": 9, "y": 0},
+                      "align": "center",
+                      "justify": "center",
+                      "size": {"w": {"pct": 53.6204}, "h": {"px": 9}},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "gear-defence",
+                          "element": {
+                            "type": "text",
+                            "value": {
+                              "words": {
+                                "en": "Defence {defence}",
+                                "de": "Abwehr {defence}",
+                                "es": "Defensa {defence}",
+                                "fr": "Défense {defence}",
+                                "it": "Difesa {defence}",
+                                "ja": "ぼうぎょ {defence}",
+                                "nl": "Verdediging {defence}",
+                                "pl": "Obrona {defence}",
+                                "pt": "Defesa {defence}",
+                                "sv": "Försvar {defence}"
+                              }
+                            },
+                            "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
+                            "color": "$ink"
+                          },
+                          "max": {"w": 60}
                         },
-                        "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
-                        "color": "$ink"
-                      },
-                      "max": {"w": 60}
+                        {
+                          "kind": "element",
+                          "id": "gear-stats-line",
+                          "element": {"type": "spacer"},
+                          "size": {"w": {"px": 0.5}, "h": {"px": 7}},
+                          "style": {"background": "$line"}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "gear-attack",
+                          "element": {
+                            "type": "text",
+                            "value": {
+                              "words": {
+                                "en": "Attack {attack}",
+                                "de": "Angriff {attack}",
+                                "es": "Ataque {attack}",
+                                "fr": "Attaque {attack}",
+                                "it": "Attacco {attack}",
+                                "ja": "こうげき {attack}",
+                                "nl": "Aanval {attack}",
+                                "pl": "Atak {attack}",
+                                "pt": "Ataque {attack}",
+                                "sv": "Attack {attack}"
+                              }
+                            },
+                            "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
+                            "color": "$ink"
+                          },
+                          "max": {"w": 60}
+                        }
+                      ],
+                      "min": {"w": 117}
                     }
                   ]
                 }
@@ -3784,151 +4074,202 @@
               "children": [
                 {
                   "kind": "container",
-                  "id": "always-rows",
-                  "direction": "column",
-                  "gap": {"x": 0, "y": 4},
-                  "scroll": "y",
-                  "size": {"w": {"px": 180}, "h": {"px": 128}},
-                  "margin": {"left": 19.2, "top": 37},
+                  "id": "always-rows-line",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
                   "place": {"column": 1, "row": 1},
+                  "margin": {"top": 37},
                   "children": [
                     {
                       "kind": "element",
-                      "id": "always-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "passives"},
-                        "child": {
-                          "kind": "container",
-                          "id": "always-row",
-                          "direction": "row",
-                          "gap": {"x": 8, "y": 0},
-                          "align": "center",
-                          "focus": {
-                            "start": "index == 0",
-                            "presses": [
-                              {
-                                "on": "left",
-                                "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-                                "when": "assigning == 0"
-                              },
-                              {
-                                "on": "right",
-                                "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-                                "when": "assigning == 0"
-                              }
-                            ]
-                          },
-                          "children": [
-                            {
+                      "id": "always-space",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"pct": 7.5147}, "h": {"px": 0.5}},
+                      "style": {}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "always-rows",
+                      "direction": "column",
+                      "gap": {"x": 0, "y": 4},
+                      "scroll": "y",
+                      "size": {"w": "fill", "h": {"px": 128}},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "always-list",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "passives"},
+                            "child": {
                               "kind": "container",
-                              "id": "always-tile",
-                              "layout": "grid",
-                              "columns": [{"px": 28}],
-                              "rows": [{"px": 28}],
-                              "justifyItems": "start",
-                              "alignItems": "start",
-                              "size": {"w": {"px": 28}, "h": {"px": 28}},
+                              "id": "always-row",
+                              "direction": "row",
+                              "gap": {"x": 8, "y": 0},
+                              "align": "center",
+                              "focus": {
+                                "start": "index == 0",
+                                "presses": [
+                                  {
+                                    "on": "left",
+                                    "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
+                                    "when": "assigning == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                                    "when": "assigning == 0"
+                                  }
+                                ]
+                              },
                               "children": [
                                 {
-                                  "kind": "element",
-                                  "id": "always-frame",
-                                  "element": {"type": "spacer"},
-                                  "size": {"w": "fill", "h": "fill"},
-                                  "style": {
-                                    "background": "$tile",
-                                    "border": {"width": 0.4, "color": "$line"},
-                                    "radius": 0.5
-                                  },
-                                  "place": {"column": 1, "row": 1},
-                                  "states": [
+                                  "kind": "container",
+                                  "id": "always-tile",
+                                  "layout": "grid",
+                                  "columns": [{"px": 28}],
+                                  "rows": [{"px": 28}],
+                                  "justifyItems": "start",
+                                  "alignItems": "start",
+                                  "size": {"w": {"px": 28}, "h": {"px": 28}},
+                                  "children": [
                                     {
-                                      "if": "owned == 0",
+                                      "kind": "element",
+                                      "id": "always-frame",
+                                      "element": {"type": "spacer"},
+                                      "size": {"w": "fill", "h": "fill"},
                                       "style": {
                                         "background": "$tile",
-                                        "border": {"width": 0.4, "color": "$line-soft"}
-                                      }
+                                        "border": {"width": 0.4, "color": "$line"},
+                                        "radius": 0.5
+                                      },
+                                      "place": {"column": 1, "row": 1},
+                                      "states": [
+                                        {
+                                          "if": "owned == 0",
+                                          "style": {
+                                            "background": "$tile",
+                                            "border": {"width": 0.4, "color": "$line-soft"}
+                                          }
+                                        },
+                                        {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
+                                        {
+                                          "if": "focused == 1",
+                                          "style": {
+                                            "background": "$accent-back",
+                                            "border": {"width": 0.9, "color": "$accent"},
+                                            "outline": {"width": 0.5, "color": "$accent"}
+                                          }
+                                        }
+                                      ]
                                     },
-                                    {"if": "worn == 1", "style": {"border": {"width": 0.7, "color": "$ink"}}},
                                     {
-                                      "if": "focused == 1",
-                                      "style": {
-                                        "background": "$accent-back",
-                                        "border": {"width": 0.9, "color": "$accent"},
-                                        "outline": {"width": 0.5, "color": "$accent"}
-                                      }
+                                      "kind": "element",
+                                      "id": "always-picture",
+                                      "element": {
+                                        "type": "sprite",
+                                        "file": {"from": "data", "name": "item.picture"}
+                                      },
+                                      "size": {"w": {"px": 16}, "h": {"px": 16}},
+                                      "place": {"column": 1, "row": 1},
+                                      "justifySelf": "center",
+                                      "alignSelf": "center",
+                                      "states": [{"if": "owned == 0", "opacity": 0.18}]
                                     }
                                   ]
                                 },
                                 {
                                   "kind": "element",
-                                  "id": "always-picture",
-                                  "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                                  "size": {"w": {"px": 16}, "h": {"px": 16}},
-                                  "place": {"column": 1, "row": 1},
-                                  "justifySelf": "center",
-                                  "alignSelf": "center",
-                                  "states": [{"if": "owned == 0", "opacity": 0.18}]
-                                }
-                              ]
-                            },
-                            {
-                              "kind": "element",
-                              "id": "always-name",
-                              "element": {
-                                "type": "text",
-                                "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
-                                "color": "$ink"
-                              },
-                              "visible": {"from": "data", "expr": "owned == 1"},
-                              "states": [{"if": "focused == 1", "color": "$accent"}],
-                              "max": {"w": 140}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "always-missing",
-                              "element": {
-                                "type": "text",
-                                "value": {
-                                  "words": {
-                                    "en": "Not found yet",
-                                    "de": "Noch nicht gefunden",
-                                    "es": "Aún no encontrado",
-                                    "fr": "Pas encore trouvé",
-                                    "it": "Non ancora trovato",
-                                    "ja": "まだ見つけていない",
-                                    "nl": "Nog niet gevonden",
-                                    "pl": "Jeszcze nie znaleziono",
-                                    "pt": "Ainda não encontrado",
-                                    "sv": "Inte hittad än"
-                                  }
+                                  "id": "always-name",
+                                  "element": {
+                                    "type": "text",
+                                    "value": "{item.name}",
+                                    "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
+                                    "color": "$ink",
+                                    "align": "start"
+                                  },
+                                  "visible": {"from": "data", "expr": "owned == 1"},
+                                  "states": [{"if": "focused == 1", "color": "$accent"}],
+                                  "max": {"w": 140},
+                                  "size": {"w": "fill"}
                                 },
-                                "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
-                                "color": "$ink-dim"
-                              },
-                              "visible": {"from": "data", "expr": "owned == 0"},
-                              "max": {"w": 140}
+                                {
+                                  "kind": "element",
+                                  "id": "always-missing",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {
+                                      "words": {
+                                        "en": "Not found yet",
+                                        "de": "Noch nicht gefunden",
+                                        "es": "Aún no encontrado",
+                                        "fr": "Pas encore trouvé",
+                                        "it": "Non ancora trovato",
+                                        "ja": "まだ見つけていない",
+                                        "nl": "Nog niet gevonden",
+                                        "pl": "Jeszcze nie znaleziono",
+                                        "pt": "Ainda não encontrado",
+                                        "sv": "Inte hittad än"
+                                      }
+                                    },
+                                    "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
+                                    "color": "$ink-dim",
+                                    "align": "start"
+                                  },
+                                  "visible": {"from": "data", "expr": "owned == 0"},
+                                  "max": {"w": 140},
+                                  "size": {"w": "fill"}
+                                }
+                              ],
+                              "size": {"w": "fill"}
                             }
-                          ]
+                          }
                         }
-                      }
+                      ],
+                      "max": {"w": 180}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "always-end",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                      "style": {}
                     }
                   ]
                 },
                 {
-                  "kind": "element",
-                  "id": "always-link",
-                  "element": {
-                    "type": "hero",
-                    "place": "here",
-                    "zoom": 2.2,
-                    "facing": "down",
-                    "poses": [{"pose": "stand"}]
-                  },
-                  "size": {"w": {"px": 37}, "h": {"px": 48}},
-                  "margin": {"left": 201, "top": 63.6},
-                  "place": {"column": 1, "row": 1}
+                  "kind": "container",
+                  "id": "always-link-line",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"top": 63.6},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "always-link-line-space",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"px": 201}, "h": {"px": 0.5}},
+                      "style": {}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "always-link",
+                      "element": {
+                        "type": "hero",
+                        "place": "here",
+                        "zoom": 2.2,
+                        "facing": "down",
+                        "poses": [{"pose": "stand"}]
+                      },
+                      "size": {"w": "fill", "h": {"px": 48}},
+                      "max": {"w": 37}
+                    }
+                  ]
                 }
               ]
             }
@@ -3955,111 +4296,137 @@
           "kind": "container",
           "id": "system-page",
           "layout": "grid",
-          "columns": ["fill"],
+          "columns": [{"px": 60.8}, {"pct": 17.65625}, "fill"],
           "rows": ["fill"],
           "justifyItems": "start",
           "alignItems": "start",
           "children": [
             {
               "kind": "container",
-              "id": "system-choices",
-              "direction": "column",
-              "gap": {"x": 0, "y": 13.1},
-              "margin": {"left": 22, "top": 25},
-              "place": {"column": 1, "row": 1},
+              "id": "system-choices-line",
+              "direction": "row",
+              "gap": {"x": 0, "y": 0},
+              "align": "start",
+              "size": {"w": "fill"},
+              "place": {"column": 1, "row": 1, "colSpan": 2},
+              "margin": {"top": 25},
               "children": [
                 {
                   "kind": "element",
-                  "id": "system-continue",
-                  "element": {
-                    "type": "part",
-                    "name": "system-choice",
-                    "with": {
-                      "words": {
-                        "en": "Continue",
-                        "de": "Weiter",
-                        "es": "Continuar",
-                        "fr": "Continuer",
-                        "it": "Continua",
-                        "ja": "つづける",
-                        "nl": "Verder",
-                        "pl": "Dalej",
-                        "pt": "Continuar",
-                        "sv": "Fortsätt"
-                      },
-                      "start": "1",
-                      "act": {"do": "close"}
+                  "id": "system-choices-space",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
+                  "style": {},
+                  "max": {"w": 22}
+                },
+                {
+                  "kind": "container",
+                  "id": "system-choices",
+                  "direction": "column",
+                  "gap": {"x": 0, "y": 13.1},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "system-continue",
+                      "element": {
+                        "type": "part",
+                        "name": "system-choice",
+                        "with": {
+                          "words": {
+                            "en": "Continue",
+                            "de": "Weiter",
+                            "es": "Continuar",
+                            "fr": "Continuer",
+                            "it": "Continua",
+                            "ja": "つづける",
+                            "nl": "Verder",
+                            "pl": "Dalej",
+                            "pt": "Continuar",
+                            "sv": "Fortsätt"
+                          },
+                          "start": "1",
+                          "act": {"do": "close"}
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "system-save",
+                      "element": {
+                        "type": "part",
+                        "name": "system-choice",
+                        "with": {
+                          "words": {
+                            "en": "Save",
+                            "de": "Speichern",
+                            "es": "Guardar",
+                            "fr": "Sauvegarder",
+                            "it": "Salva",
+                            "ja": "セーブ",
+                            "nl": "Opslaan",
+                            "pl": "Zapisz",
+                            "pt": "Salvar",
+                            "sv": "Spara"
+                          },
+                          "act": {"do": "save"}
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "system-options",
+                      "element": {
+                        "type": "part",
+                        "name": "system-choice",
+                        "with": {
+                          "words": {
+                            "en": "Options",
+                            "de": "Optionen",
+                            "es": "Opciones",
+                            "fr": "Options",
+                            "it": "Opzioni",
+                            "ja": "オプション",
+                            "nl": "Opties",
+                            "pl": "Opcje",
+                            "pt": "Opções",
+                            "sv": "Alternativ"
+                          },
+                          "act": {"do": "options"}
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "system-save-quit",
+                      "element": {
+                        "type": "part",
+                        "name": "system-choice",
+                        "with": {
+                          "words": {
+                            "en": "Save and quit",
+                            "de": "Speichern und beenden",
+                            "es": "Guardar y salir",
+                            "fr": "Sauver et quitter",
+                            "it": "Salva ed esci",
+                            "ja": "セーブして終わる",
+                            "nl": "Opslaan en stoppen",
+                            "pl": "Zapisz i wyjdź",
+                            "pt": "Salvar e sair",
+                            "sv": "Spara och avsluta"
+                          },
+                          "act": {"do": "save-quit"}
+                        }
+                      }
                     }
-                  }
+                  ],
+                  "size": {"w": {"px": 96}}
                 },
                 {
                   "kind": "element",
-                  "id": "system-save",
-                  "element": {
-                    "type": "part",
-                    "name": "system-choice",
-                    "with": {
-                      "words": {
-                        "en": "Save",
-                        "de": "Speichern",
-                        "es": "Guardar",
-                        "fr": "Sauvegarder",
-                        "it": "Salva",
-                        "ja": "セーブ",
-                        "nl": "Opslaan",
-                        "pl": "Zapisz",
-                        "pt": "Salvar",
-                        "sv": "Spara"
-                      },
-                      "act": {"do": "save"}
-                    }
-                  }
-                },
-                {
-                  "kind": "element",
-                  "id": "system-options",
-                  "element": {
-                    "type": "part",
-                    "name": "system-choice",
-                    "with": {
-                      "words": {
-                        "en": "Options",
-                        "de": "Optionen",
-                        "es": "Opciones",
-                        "fr": "Options",
-                        "it": "Opzioni",
-                        "ja": "オプション",
-                        "nl": "Opties",
-                        "pl": "Opcje",
-                        "pt": "Opções",
-                        "sv": "Alternativ"
-                      },
-                      "act": {"do": "options"}
-                    }
-                  }
-                },
-                {
-                  "kind": "element",
-                  "id": "system-save-quit",
-                  "element": {
-                    "type": "part",
-                    "name": "system-choice",
-                    "with": {
-                      "words": {
-                        "en": "Save and quit",
-                        "de": "Speichern und beenden",
-                        "es": "Guardar y salir",
-                        "fr": "Sauver et quitter",
-                        "it": "Salva ed esci",
-                        "ja": "セーブして終わる",
-                        "nl": "Opslaan en stoppen",
-                        "pl": "Zapisz i wyjdź",
-                        "pt": "Salvar e sair",
-                        "sv": "Spara och avsluta"
-                      },
-                      "act": {"do": "save-quit"}
-                    }
-                  }
+                  "id": "system-choices-end",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                  "style": {}
                 }
               ]
             },
@@ -4069,224 +4436,287 @@
               "element": {"type": "spacer"},
               "size": {"w": {"px": 0.5}, "h": {"px": 163}},
               "style": {"background": "$line-soft"},
-              "margin": {"left": 128.6, "top": 5},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "system-picture",
-              "element": {"type": "snapshot"},
-              "size": {"w": {"px": 98.1}, "h": {"px": 54.8}},
-              "style": {"border": {"width": 0.4, "color": "$line-soft"}, "clip": true},
-              "margin": {"left": 139.9, "top": 10.1},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "file-name",
-              "element": {
-                "type": "text",
-                "value": {
-                  "words": {
-                    "en": "File {file_number}",
-                    "de": "Datei {file_number}",
-                    "es": "Partida {file_number}",
-                    "fr": "Partie {file_number}",
-                    "it": "File {file_number}",
-                    "ja": "ファイル {file_number}",
-                    "nl": "Bestand {file_number}",
-                    "pl": "Plik {file_number}",
-                    "pt": "Arquivo {file_number}",
-                    "sv": "Fil {file_number}"
-                  }
-                },
-                "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
-                "color": "$ink"
-              },
-              "margin": {"left": 251.3, "top": 9},
-              "place": {"column": 1, "row": 1},
-              "max": {"w": 120}
+              "margin": {"top": 5},
+              "place": {"column": 3, "row": 1}
             },
             {
               "kind": "container",
-              "id": "file-hearts",
+              "id": "system-top",
               "direction": "row",
-              "wrap": true,
-              "gap": {"x": 1.8, "y": 1.8},
-              "size": {"w": {"px": 90}},
-              "margin": {"left": 251.3, "top": 23.5},
-              "place": {"column": 1, "row": 1},
+              "gap": {"x": 0, "y": 0},
+              "align": "start",
+              "size": {"w": "fill"},
+              "place": {"column": 3, "row": 1},
               "children": [
                 {
                   "kind": "element",
-                  "id": "file-heart",
-                  "element": {
-                    "type": "repeat",
-                    "count": {"from": "data", "expr": "ceil(life_max / 8)"},
-                    "item": "min(max(life_current - index * 8, 0), 8) / 8",
-                    "child": {
+                  "id": "system-top-space",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"pct": 4.4244}, "h": {"px": 0.5}},
+                  "style": {}
+                },
+                {
+                  "kind": "element",
+                  "id": "system-picture",
+                  "element": {"type": "snapshot"},
+                  "size": {"w": "fill", "h": {"px": 54.8}},
+                  "style": {"border": {"width": 0.4, "color": "$line-soft"}, "clip": true},
+                  "margin": {"top": 10.1},
+                  "max": {"w": 98.1}
+                },
+                {
+                  "kind": "element",
+                  "id": "system-top-gap",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"pct": 4.8943}, "h": {"px": 0.5}},
+                  "style": {}
+                },
+                {
+                  "kind": "container",
+                  "id": "system-file",
+                  "layout": "grid",
+                  "columns": ["fill"],
+                  "rows": ["fill"],
+                  "justifyItems": "start",
+                  "alignItems": "start",
+                  "size": {"w": {"pct": 49.5301}, "h": {"px": 71}},
+                  "min": {"w": 91},
+                  "children": [
+                    {
                       "kind": "element",
-                      "id": "file-heart-shape",
+                      "id": "file-name",
                       "element": {
-                        "type": "shape",
-                        "shape": "heart",
-                        "look": "flat",
-                        "fill": {"from": "data", "expr": "item"},
-                        "colors": {"fill": "$heart", "empty": "$heart-empty", "rim": "$heart-rim"},
-                        "outline": {
-                          "width": 0.55,
-                          "rimWidth": 1.2,
-                          "of": {"from": "data", "expr": "armor_percent"},
-                          "steps": [
-                            {"from": 0, "color": "#ffffff"},
-                            {"from": 25, "color": "#a9d4ff"},
-                            {"from": 50, "color": "#4f9dff"},
-                            {"from": 75, "color": "#ffc83d"},
-                            {"from": 100, "color": "#c98bff"}
+                        "type": "text",
+                        "value": {
+                          "words": {
+                            "en": "File {file_number}",
+                            "de": "Datei {file_number}",
+                            "es": "Partida {file_number}",
+                            "fr": "Partie {file_number}",
+                            "it": "File {file_number}",
+                            "ja": "ファイル {file_number}",
+                            "nl": "Bestand {file_number}",
+                            "pl": "Plik {file_number}",
+                            "pt": "Arquivo {file_number}",
+                            "sv": "Fil {file_number}"
+                          }
+                        },
+                        "face": {"from": "font", "family": "sans", "size": 9, "weight": 500},
+                        "color": "$ink"
+                      },
+                      "margin": {"left": 0.8, "top": 9},
+                      "place": {"column": 1, "row": 1},
+                      "max": {"w": 120}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "file-hearts",
+                      "direction": "row",
+                      "wrap": true,
+                      "gap": {"x": 1.8, "y": 1.8},
+                      "size": {"w": {"px": 90}},
+                      "margin": {"left": 0.8, "top": 23.5},
+                      "place": {"column": 1, "row": 1},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "file-heart",
+                          "element": {
+                            "type": "repeat",
+                            "count": {"from": "data", "expr": "ceil(life_max / 8)"},
+                            "item": "min(max(life_current - index * 8, 0), 8) / 8",
+                            "child": {
+                              "kind": "element",
+                              "id": "file-heart-shape",
+                              "element": {
+                                "type": "shape",
+                                "shape": "heart",
+                                "look": "flat",
+                                "fill": {"from": "data", "expr": "item"},
+                                "colors": {"fill": "$heart", "empty": "$heart-empty", "rim": "$heart-rim"},
+                                "outline": {
+                                  "width": 0.55,
+                                  "rimWidth": 1.2,
+                                  "of": {"from": "data", "expr": "armor_percent"},
+                                  "steps": [
+                                    {"from": 0, "color": "#ffffff"},
+                                    {"from": 25, "color": "#a9d4ff"},
+                                    {"from": 50, "color": "#4f9dff"},
+                                    {"from": 75, "color": "#ffc83d"},
+                                    {"from": 100, "color": "#c98bff"}
+                                  ]
+                                }
+                              },
+                              "size": {"w": {"px": 7.1}, "h": {"px": 7.1}}
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "id": "file-magic",
+                      "element": {
+                        "type": "bar",
+                        "value": {"from": "data", "expr": "magic_current"},
+                        "max": {"from": "data", "expr": "magic_max"},
+                        "fill": "$magic",
+                        "track": "$bar-track",
+                        "toward": "right"
+                      },
+                      "size": {"w": {"px": 82.4}, "h": {"px": 1.9}},
+                      "visible": {"from": "data", "expr": "magic_max > 0"},
+                      "margin": {"left": 1, "top": 46},
+                      "place": {"column": 1, "row": 1}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "file-rupee",
+                      "element": {"type": "sprite", "file": "hud-rupee-icon"},
+                      "size": {"w": {"px": 9}, "h": {"px": 9}},
+                      "margin": {"left": 0, "top": 54.5},
+                      "place": {"column": 1, "row": 1}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "file-rupees",
+                      "element": {
+                        "type": "text",
+                        "value": {"from": "data", "expr": "rupee_current"},
+                        "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
+                        "color": "$ink"
+                      },
+                      "margin": {"left": 11.5, "top": 55},
+                      "place": {"column": 1, "row": 1}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "file-played-line",
+                      "direction": "row",
+                      "wrap": true,
+                      "justify": "end",
+                      "align": "start",
+                      "gap": {"x": 0, "y": 6.8},
+                      "size": {"w": "fill"},
+                      "margin": {"top": 56},
+                      "place": {"column": 1, "row": 1},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "file-played-room",
+                          "element": {"type": "spacer"},
+                          "size": {"w": {"px": 31}, "h": {"px": 0.5}},
+                          "style": {}
+                        },
+                        {
+                          "kind": "container",
+                          "id": "file-played",
+                          "direction": "row",
+                          "gap": {"x": 2.5, "y": 0},
+                          "align": "center",
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "played-label",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "Played",
+                                    "de": "Gespielt",
+                                    "es": "Jugado",
+                                    "fr": "Temps de jeu",
+                                    "it": "Giocato",
+                                    "ja": "プレイ時間",
+                                    "nl": "Gespeeld",
+                                    "pl": "Czas gry",
+                                    "pt": "Jogado",
+                                    "sv": "Spelat"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
+                                "color": "$ink-soft"
+                              },
+                              "max": {"w": 44}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "played-hours",
+                              "element": {
+                                "type": "text",
+                                "value": {"from": "data", "expr": "floor(play_minutes / 60)"},
+                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
+                                "color": "$ink"
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "played-hours-unit",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "h",
+                                    "de": "Std.",
+                                    "es": "h",
+                                    "fr": "h",
+                                    "it": "h",
+                                    "ja": "時間",
+                                    "nl": "u",
+                                    "pl": "godz.",
+                                    "pt": "h",
+                                    "sv": "tim"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
+                                "color": "$ink-soft"
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "played-minutes",
+                              "element": {
+                                "type": "text",
+                                "value": {"from": "data", "expr": "play_minutes % 60"},
+                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
+                                "color": "$ink"
+                              }
+                            },
+                            {
+                              "kind": "element",
+                              "id": "played-minutes-unit",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "min",
+                                    "de": "Min.",
+                                    "es": "min",
+                                    "fr": "min",
+                                    "it": "min",
+                                    "ja": "分",
+                                    "nl": "min",
+                                    "pl": "min",
+                                    "pt": "min",
+                                    "sv": "min"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
+                                "color": "$ink-soft"
+                              }
+                            }
                           ]
                         }
-                      },
-                      "size": {"w": {"px": 7.1}, "h": {"px": 7.1}}
+                      ]
                     }
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "element",
-              "id": "file-magic",
-              "element": {
-                "type": "bar",
-                "value": {"from": "data", "expr": "magic_current"},
-                "max": {"from": "data", "expr": "magic_max"},
-                "fill": "$magic",
-                "track": "$bar-track",
-                "toward": "right"
-              },
-              "size": {"w": {"px": 82.4}, "h": {"px": 1.9}},
-              "visible": {"from": "data", "expr": "magic_max > 0"},
-              "margin": {"left": 251.5, "top": 46},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "file-rupee",
-              "element": {"type": "sprite", "file": "hud-rupee-icon"},
-              "size": {"w": {"px": 9}, "h": {"px": 9}},
-              "margin": {"left": 250.5, "top": 54.5},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "file-rupees",
-              "element": {
-                "type": "text",
-                "value": {"from": "data", "expr": "rupee_current"},
-                "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 500},
-                "color": "$ink"
-              },
-              "margin": {"left": 262, "top": 55},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "container",
-              "id": "file-played",
-              "direction": "row",
-              "gap": {"x": 2.5, "y": 0},
-              "align": "center",
-              "justifySelf": "end",
-              "place": {"column": 1, "row": 1},
-              "margin": {"top": 56, "right": 7},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "played-label",
-                  "element": {
-                    "type": "text",
-                    "value": {
-                      "words": {
-                        "en": "Played",
-                        "de": "Gespielt",
-                        "es": "Jugado",
-                        "fr": "Temps de jeu",
-                        "it": "Giocato",
-                        "ja": "プレイ時間",
-                        "nl": "Gespeeld",
-                        "pl": "Czas gry",
-                        "pt": "Jogado",
-                        "sv": "Spelat"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                    "color": "$ink-soft"
-                  },
-                  "max": {"w": 44}
+                  ]
                 },
                 {
                   "kind": "element",
-                  "id": "played-hours",
-                  "element": {
-                    "type": "text",
-                    "value": {"from": "data", "expr": "floor(play_minutes / 60)"},
-                    "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                    "color": "$ink"
-                  }
-                },
-                {
-                  "kind": "element",
-                  "id": "played-hours-unit",
-                  "element": {
-                    "type": "text",
-                    "value": {
-                      "words": {
-                        "en": "h",
-                        "de": "Std.",
-                        "es": "h",
-                        "fr": "h",
-                        "it": "h",
-                        "ja": "時間",
-                        "nl": "u",
-                        "pl": "godz.",
-                        "pt": "h",
-                        "sv": "tim"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                    "color": "$ink-soft"
-                  }
-                },
-                {
-                  "kind": "element",
-                  "id": "played-minutes",
-                  "element": {
-                    "type": "text",
-                    "value": {"from": "data", "expr": "play_minutes % 60"},
-                    "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                    "color": "$ink"
-                  }
-                },
-                {
-                  "kind": "element",
-                  "id": "played-minutes-unit",
-                  "element": {
-                    "type": "text",
-                    "value": {
-                      "words": {
-                        "en": "min",
-                        "de": "Min.",
-                        "es": "min",
-                        "fr": "min",
-                        "it": "min",
-                        "ja": "分",
-                        "nl": "min",
-                        "pl": "min",
-                        "pt": "min",
-                        "sv": "min"
-                      }
-                    },
-                    "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
-                    "color": "$ink-soft"
-                  }
+                  "id": "system-top-end",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"pct": 2.7408}, "h": {"px": 0.5}},
+                  "style": {}
                 }
               ]
             },
@@ -4294,76 +4724,263 @@
               "kind": "element",
               "id": "system-line-2",
               "element": {"type": "spacer"},
-              "size": {"w": {"px": 238}, "h": {"px": 0.5}},
+              "size": {"w": "fill", "h": {"px": 0.5}},
               "style": {"background": "$line-soft"},
-              "margin": {"left": 134.9, "top": 71},
-              "place": {"column": 1, "row": 1}
+              "margin": {"left": 6.3, "right": 11.1, "top": 71},
+              "place": {"column": 3, "row": 1}
             },
             {
-              "kind": "element",
-              "id": "pad-body",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 100}, "h": {"px": 56}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": [18, 18, 26, 26]},
-              "margin": {"left": 188, "top": 87},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "pad-left-stick",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 13}, "h": {"px": 13}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 203, "top": 96},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "pad-right-stick",
-              "element": {"type": "spacer"},
-              "size": {"w": {"px": 13}, "h": {"px": 13}},
-              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
-              "margin": {"left": 244, "top": 114},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "pad-cross",
-              "element": {"type": "glyph", "position": "DPAD"},
-              "size": {"w": {"px": 13}, "h": {"px": 13}},
-              "opacity": 0.8,
-              "margin": {"left": 219, "top": 114},
-              "place": {"column": 1, "row": 1}
-            },
-            {
-              "kind": "element",
-              "id": "pad-face-1",
-              "element": {"type": "part", "name": "pad-face"},
-              "margin": {"left": 265, "top": 96}
-            },
-            {
-              "kind": "element",
-              "id": "pad-face-2",
-              "element": {"type": "part", "name": "pad-face"},
-              "margin": {"left": 258, "top": 103}
-            },
-            {
-              "kind": "element",
-              "id": "pad-face-3",
-              "element": {"type": "part", "name": "pad-face"},
-              "margin": {"left": 272, "top": 103}
-            },
-            {
-              "kind": "element",
-              "id": "pad-face-4",
-              "element": {"type": "part", "name": "pad-face"},
-              "margin": {"left": 265, "top": 110}
-            },
-            {
-              "kind": "element",
-              "id": "pad-point-1",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 287.5, "top": 105}
+              "kind": "container",
+              "id": "system-buttons-line",
+              "direction": "row",
+              "gap": {"x": 0, "y": 0},
+              "align": "start",
+              "size": {"w": "fill"},
+              "place": {"column": 3, "row": 1},
+              "margin": {"top": 77},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "system-buttons-space",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 0.5}},
+                  "style": {},
+                  "max": {"w": 12.4}
+                },
+                {
+                  "kind": "container",
+                  "id": "system-buttons",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": {"pct": 78.1128}},
+                  "children": [
+                    {
+                      "kind": "container",
+                      "id": "system-left",
+                      "direction": "column",
+                      "gap": {"x": 0, "y": 5},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "system-slot-5",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 5}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-6",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 6}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-7",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-8",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
+                        }
+                      ],
+                      "size": {"w": {"px": 38.5}, "h": {"px": 79}}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "pad-room",
+                      "layout": "grid",
+                      "columns": [{"pct": 6.9388}, "fill", {"pct": 11.4286}],
+                      "rows": ["fill"],
+                      "justifyItems": "start",
+                      "alignItems": "start",
+                      "size": {"w": "fill", "h": {"px": 79}},
+                      "children": [
+                        {
+                          "kind": "container",
+                          "id": "pad",
+                          "layout": "grid",
+                          "columns": [
+                            {"pct": 15},
+                            {"pct": 16},
+                            {"pct": 25},
+                            {"pct": 14},
+                            {"pct": 7},
+                            {"pct": 7},
+                            "fill"
+                          ],
+                          "rows": ["fill"],
+                          "justifyItems": "start",
+                          "alignItems": "start",
+                          "size": {"w": "fill", "h": {"px": 56}},
+                          "margin": {"top": 10},
+                          "place": {"column": 2, "row": 1},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "pad-body",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": {"px": 56}},
+                              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": [18, 18, 26, 26]},
+                              "place": {"column": 1, "row": 1, "colSpan": 7}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-left-stick",
+                              "element": {"type": "spacer"},
+                              "size": {"w": {"px": 13}, "h": {"px": 13}},
+                              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
+                              "margin": {"top": 9},
+                              "place": {"column": 2, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-right-stick",
+                              "element": {"type": "spacer"},
+                              "size": {"w": {"px": 13}, "h": {"px": 13}},
+                              "style": {"border": {"width": 0.7, "color": "$line"}, "radius": 999},
+                              "margin": {"top": 27},
+                              "place": {"column": 4, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-cross",
+                              "element": {"type": "glyph", "position": "DPAD"},
+                              "size": {"w": {"px": 13}, "h": {"px": 13}},
+                              "opacity": 0.8,
+                              "margin": {"top": 27},
+                              "place": {"column": 3, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-face-1",
+                              "element": {"type": "part", "name": "pad-face"},
+                              "margin": {"top": 9},
+                              "place": {"column": 6, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-face-2",
+                              "element": {"type": "part", "name": "pad-face"},
+                              "margin": {"top": 16},
+                              "place": {"column": 5, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-face-3",
+                              "element": {"type": "part", "name": "pad-face"},
+                              "margin": {"top": 16},
+                              "place": {"column": 7, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-face-4",
+                              "element": {"type": "part", "name": "pad-face"},
+                              "margin": {"top": 23},
+                              "place": {"column": 6, "row": 1}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-1",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 18},
+                              "place": {"column": 1, "row": 1, "colSpan": 7},
+                              "justifySelf": "end"
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-2",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 23},
+                              "place": {"column": 1, "row": 1, "colSpan": 7},
+                              "justifySelf": "end"
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-3",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 28},
+                              "place": {"column": 1, "row": 1, "colSpan": 7},
+                              "justifySelf": "end"
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-4",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 33},
+                              "place": {"column": 1, "row": 1, "colSpan": 7},
+                              "justifySelf": "end"
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-5",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 18},
+                              "place": {"column": 1, "row": 1, "colSpan": 7}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-6",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 23},
+                              "place": {"column": 1, "row": 1, "colSpan": 7}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-7",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 28},
+                              "place": {"column": 1, "row": 1, "colSpan": 7}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "pad-point-8",
+                              "element": {"type": "part", "name": "pad-point"},
+                              "margin": {"top": 33},
+                              "place": {"column": 1, "row": 1, "colSpan": 7}
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
+                      "id": "system-right",
+                      "direction": "column",
+                      "gap": {"x": 0, "y": 5},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "system-slot-1",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 1}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-2",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-3",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 3}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-4",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 4}}
+                        }
+                      ],
+                      "size": {"w": {"px": 38.5}, "h": {"px": 79}}
+                    }
+                  ],
+                  "min": {"w": 141}
+                },
+                {
+                  "kind": "element",
+                  "id": "system-buttons-end",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"px": 3}, "h": {"px": 0.5}},
+                  "style": {}
+                }
+              ]
             },
             {
               "kind": "element",
@@ -4372,20 +4989,8 @@
             },
             {
               "kind": "element",
-              "id": "pad-point-2",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 287.5, "top": 110}
-            },
-            {
-              "kind": "element",
               "id": "pad-line-2",
               "element": {"type": "part", "name": "pad-line", "with": {"slot": 2}}
-            },
-            {
-              "kind": "element",
-              "id": "pad-point-3",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 287.5, "top": 115}
             },
             {
               "kind": "element",
@@ -4394,20 +4999,8 @@
             },
             {
               "kind": "element",
-              "id": "pad-point-4",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 287.5, "top": 120}
-            },
-            {
-              "kind": "element",
               "id": "pad-line-4",
               "element": {"type": "part", "name": "pad-line", "with": {"slot": 4}}
-            },
-            {
-              "kind": "element",
-              "id": "pad-point-5",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 188, "top": 105}
             },
             {
               "kind": "element",
@@ -4416,20 +5009,8 @@
             },
             {
               "kind": "element",
-              "id": "pad-point-6",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 188, "top": 110}
-            },
-            {
-              "kind": "element",
               "id": "pad-line-6",
               "element": {"type": "part", "name": "pad-line", "with": {"slot": 6}}
-            },
-            {
-              "kind": "element",
-              "id": "pad-point-7",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 188, "top": 115}
             },
             {
               "kind": "element",
@@ -4438,74 +5019,8 @@
             },
             {
               "kind": "element",
-              "id": "pad-point-8",
-              "element": {"type": "part", "name": "pad-point"},
-              "margin": {"left": 188, "top": 120}
-            },
-            {
-              "kind": "element",
               "id": "pad-line-8",
               "element": {"type": "part", "name": "pad-line", "with": {"slot": 8}}
-            },
-            {
-              "kind": "container",
-              "id": "system-left",
-              "direction": "column",
-              "gap": {"x": 0, "y": 5},
-              "margin": {"left": 141, "top": 77},
-              "place": {"column": 1, "row": 1},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "system-slot-5",
-                  "element": {"type": "part", "name": "button-left", "with": {"slot": 5}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-6",
-                  "element": {"type": "part", "name": "button-left", "with": {"slot": 6}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-7",
-                  "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-8",
-                  "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
-                }
-              ]
-            },
-            {
-              "kind": "container",
-              "id": "system-right",
-              "direction": "column",
-              "gap": {"x": 0, "y": 5},
-              "margin": {"left": 302, "top": 77},
-              "place": {"column": 1, "row": 1},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "system-slot-1",
-                  "element": {"type": "part", "name": "button-right", "with": {"slot": 1}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-2",
-                  "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-3",
-                  "element": {"type": "part", "name": "button-right", "with": {"slot": 3}}
-                },
-                {
-                  "kind": "element",
-                  "id": "system-slot-4",
-                  "element": {"type": "part", "name": "button-right", "with": {"slot": 4}}
-                }
-              ]
             }
           ]
         }
@@ -4569,9 +5084,9 @@
           "scroll": "x",
           "align": "center",
           "justify": "center",
-          "size": {"w": {"px": 297.5}, "h": {"px": 48}},
+          "size": {"w": "fill", "h": {"px": 48}},
           "place": {"column": 1, "row": 1},
-          "margin": {"top": 103.3},
+          "margin": {"top": 103.3, "left": 8, "right": 8},
           "children": [
             {
               "kind": "element",
@@ -4653,7 +5168,8 @@
                 }
               }
             }
-          ]
+          ],
+          "max": {"w": 297.5}
         },
         {
           "kind": "container",
