@@ -1,0 +1,45 @@
+/* @layer shared-game @kind logic */
+import { splitLines } from '../../lines';
+import type { GlossaryTerm, Token } from '../../types';
+import { resolveBaselineNames, resolveNames } from '../resolve/resolve-names';
+import { changedNames } from './changed-names';
+import { checkGlyphs } from './check-glyphs';
+import type { FitEntryInput, FitEntryOutput, FitResult, FitStatus } from './fit.type';
+import { measureGlossary, stageEngineRefs } from './measurable';
+import { rewrapEntry } from './rewrap-entry';
+
+const newOverflows = (input: FitEntryInput, resolved: Token[], glossary: GlossaryTerm[]): Set<number> => {
+  const { tokens, index, rules, metrics } = input;
+  const baseline = stageEngineRefs(resolveBaselineNames(tokens, index, rules));
+  const before = splitLines(baseline, metrics, measureGlossary(baseline, glossary));
+  const found = new Set<number>();
+  for (const line of splitLines(resolved, metrics, glossary)) {
+    if (line.overflow && before[line.index]?.overflow !== true) found.add(line.index);
+  }
+  return found;
+};
+
+const fitEntry = (input: FitEntryInput): FitEntryOutput => {
+  const { entryId, tokens, index, rules, metrics } = input;
+  const resolved = stageEngineRefs(resolveNames(tokens, index, rules));
+  const glossary = measureGlossary(resolved, input.glossary);
+  const changed = changedNames(tokens, index, rules);
+  const names = [...new Set(changed.map((name) => name.key))];
+  const report = (status: FitStatus, detail?: string): FitResult => ({
+    where: { entryId }, status, names, ...(detail === undefined ? {} : { detail }),
+  });
+  if (changed.length === 0) return { tokens: resolved, changed: false, result: report('fits') };
+
+  const glyphs = [...new Set(changed.flatMap((name) => checkGlyphs(name.text, metrics)))];
+  if (glyphs.length > 0) return { tokens: resolved, changed: true, result: report('bad-glyph', glyphs.join(' ')) };
+
+  const over = newOverflows(input, resolved, glossary);
+  if (over.size === 0) return { tokens: resolved, changed: true, result: report('fits') };
+
+  const wrapped = rewrapEntry(resolved, { metrics, glossary }, over);
+  return wrapped
+    ? { tokens: wrapped, changed: true, result: report('rewrapped') }
+    : { tokens: resolved, changed: true, result: report('too-long') };
+};
+
+export { fitEntry };

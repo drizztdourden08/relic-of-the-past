@@ -17,11 +17,12 @@ export { rlangInstaller } from './store/install/install-rlang';
 export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
-  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, foldLegacyVariables, languageFamily, nameCatalog, nameText,
-  originalValue, resolveNames, rulesFor, valueText,
+  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, checkGlyphs, fitEntry, fitMenuName, fitSet, foldLegacyVariables,
+  languageFamily, nameCatalog, nameText, originalValue, resolveNames, rewrapEntry, rulesFor, valueText,
 } from './messages/names';
 export type {
-  FormSpec, GrammarRules, LanguageFamily, NameEntry, NameIndex, NameLayer, NameSource,
+  FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec, GrammarRules, LanguageFamily,
+  MenuFit, NameEntry, NameIndex, NameLayer, NameSource, WrapContext,
 } from './messages/names';
 export { parseRef } from './messages/tokens/parse-ref';
 export type { RefToken } from './messages/tokens/parse-ref';
