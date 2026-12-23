@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "moteur",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, la valeur par défaut du moteur de rendu",
   "enter-exit-editor.text.this-node-is-not-inside": "Ce nœud n'est pas dans une répétition : l'entrée et la sortie ne se déclencheront pas.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "sélectionnez un enfant pour le réordonner",
   "flex-strip.text.no-children-yet": "pas encore d'enfants",
   "flow-settings.title.flow": "Flux",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "sprite du jeu",
   "text-face-fields.from.font": "police",
   "box-model-field.note.screen": "L'écran n'a pas de marge.",
-  "box-model-field.note.offset": "gauche et haut sont le décalage de ce nœud. Ils s'affichent ici et se modifient dans Position.",
   "box-model-field.cell.margin": "marge {side}",
   "box-model-field.cell.padding": "remplissage {side}",
   "color-field.open": "Ouvrir le sélecteur de couleur pour {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "La disposition affichée en jeu avec le profil de commandes {scheme}",
   "in-use.no-scheme": "Aucun profil de commandes n'a encore d'emplacements modernes, le jeu affiche donc la disposition par défaut",
   "in-use.group.built-in": "Intégrées",
-  "in-use.group.own": "Vos dispositions"
+  "in-use.group.own": "Vos dispositions",
+  "extent-field.unit.data": "données (une formule sur les valeurs du jeu)",
+  "value-input.scrub": "Faites glisser sur le côté pour changer la valeur. Avec Maj, par pas de 8.",
+  "box-model-field.note.offset": "left et top sont aussi le décalage de ce nœud dans Position.",
+  "stage-zoom.fit": "Ajuster",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom de la scène",
+  "stage-zoom.hint": "Ctrl et la molette zooment. Une fois zoomé, la molette ou le bouton central déplace la vue.",
+  "stage-zoom.grid": "Afficher la grille de 8 pixels",
+  "grid-handles.track": "Faites glisser pour dimensionner cette piste en pixels",
+  "grid-handles.span": "Faites glisser sur les cellules pour fixer le nombre de colonnes et de lignes occupées par ce nœud"
 }

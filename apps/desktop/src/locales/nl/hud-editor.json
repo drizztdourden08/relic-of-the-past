@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "motor",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, de eigen standaard van de renderer",
   "enter-exit-editor.text.this-node-is-not-inside": "Dit knooppunt zit niet in een herhaling, dus binnenkomen en verlaten gaan niet af.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "kies een kind om het te herschikken",
   "flex-strip.text.no-children-yet": "nog geen kinderen",
   "flow-settings.title.flow": "Stroom",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "spelsprite",
   "text-face-fields.from.font": "lettertype",
   "box-model-field.note.screen": "Het scherm heeft geen marge.",
-  "box-model-field.note.offset": "links en boven zijn de verschuiving van dit knooppunt. Ze staan hier en worden bij Positie bewerkt.",
   "box-model-field.cell.margin": "marge {side}",
   "box-model-field.cell.padding": "opvulling {side}",
   "color-field.open": "De kleurkiezer voor {label} openen",
@@ -539,5 +537,15 @@
   "in-use.tip": "De lay-out die het spel toont met het besturingsprofiel {scheme}",
   "in-use.no-scheme": "Nog geen besturingsprofiel heeft moderne slots, dus het spel toont de standaardlay-out",
   "in-use.group.built-in": "Ingebouwd",
-  "in-use.group.own": "Je eigen lay-outs"
+  "in-use.group.own": "Je eigen lay-outs",
+  "extent-field.unit.data": "data (een formule met spelwaarden)",
+  "value-input.scrub": "Sleep opzij om de waarde te wijzigen. Met Shift in stappen van 8.",
+  "box-model-field.note.offset": "left en top zijn ook de verschuiving van deze node onder Positie.",
+  "stage-zoom.fit": "Passend",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom van het podium",
+  "stage-zoom.hint": "Ctrl en het wiel zoomen. Ingezoomd verplaatst het wiel of de middelste knop het beeld.",
+  "stage-zoom.grid": "Raster van 8 pixels tonen",
+  "grid-handles.track": "Sleep om dit spoor in pixels te bemeten",
+  "grid-handles.span": "Sleep over cellen om te bepalen hoeveel kolommen en rijen dit knooppunt beslaat"
 }

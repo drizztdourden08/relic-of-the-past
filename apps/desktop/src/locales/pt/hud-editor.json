@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "motor",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, o padrão do próprio renderizador",
   "enter-exit-editor.text.this-node-is-not-inside": "Este nó não está dentro de uma repetição, então entrada e saída não disparam.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "selecione um filho para reordená-lo",
   "flex-strip.text.no-children-yet": "nenhum filho ainda",
   "flow-settings.title.flow": "Fluxo",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "sprite do jogo",
   "text-face-fields.from.font": "fonte",
   "box-model-field.note.screen": "A tela não tem margem.",
-  "box-model-field.note.offset": "esquerda e topo são o deslocamento deste nó. Aparecem aqui e são editados em Posição.",
   "box-model-field.cell.margin": "margem {side}",
   "box-model-field.cell.padding": "preenchimento {side}",
   "color-field.open": "Abrir o seletor de cor de {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "O layout que o jogo mostra com o perfil de controles {scheme}",
   "in-use.no-scheme": "Nenhum perfil de controles tem slots modernos ainda, então o jogo mostra o layout padrão",
   "in-use.group.built-in": "Integrados",
-  "in-use.group.own": "Seus layouts"
+  "in-use.group.own": "Seus layouts",
+  "extent-field.unit.data": "dados (uma fórmula com valores do jogo)",
+  "value-input.scrub": "Arraste para o lado para alterar o valor. Com Shift, em passos de 8.",
+  "box-model-field.note.offset": "left e top são também o deslocamento deste nó em Posição.",
+  "stage-zoom.fit": "Ajustar",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom do palco",
+  "stage-zoom.hint": "Ctrl e a roda fazem zoom. Com zoom, a roda ou o botão do meio movem a vista.",
+  "stage-zoom.grid": "Mostrar a grelha de 8 píxeis",
+  "grid-handles.track": "Arraste para dimensionar esta faixa em píxeis",
+  "grid-handles.span": "Arraste sobre as células para definir quantas colunas e linhas este nó ocupa"
 }

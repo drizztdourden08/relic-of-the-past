@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "motor",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, renderarens eget standardvärde",
   "enter-exit-editor.text.this-node-is-not-inside": "Denna nod ligger inte i en repetition, så in och ut utlöses inte.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "välj ett barn för att ändra dess ordning",
   "flex-strip.text.no-children-yet": "inga barn än",
   "flow-settings.title.flow": "Flöde",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "spelsprite",
   "text-face-fields.from.font": "typsnitt",
   "box-model-field.note.screen": "Skärmen har ingen marginal.",
-  "box-model-field.note.offset": "vänster och överkant är denna nods förskjutning. De visas här och redigeras i Position.",
   "box-model-field.cell.margin": "marginal {side}",
   "box-model-field.cell.padding": "utfyllnad {side}",
   "color-field.open": "Öppna färgväljaren för {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "Layouten som spelet visar med kontrollprofilen {scheme}",
   "in-use.no-scheme": "Ingen kontrollprofil har moderna platser än, så spelet visar standardlayouten",
   "in-use.group.built-in": "Inbyggda",
-  "in-use.group.own": "Dina layouter"
+  "in-use.group.own": "Dina layouter",
+  "extent-field.unit.data": "data (en formel med spelvärden)",
+  "value-input.scrub": "Dra i sidled för att ändra värdet. Håll Skift för steg om 8.",
+  "box-model-field.note.offset": "left och top är också nodens förskjutning under Position.",
+  "stage-zoom.fit": "Anpassa",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Scenens zoom",
+  "stage-zoom.hint": "Ctrl och hjulet zoomar. Inzoomad flyttar hjulet eller mittknappen vyn.",
+  "stage-zoom.grid": "Visa rutnätet på 8 pixlar",
+  "grid-handles.track": "Dra för att ange spårets storlek i pixlar",
+  "grid-handles.span": "Dra över celler för att ange hur många kolumner och rader noden täcker"
 }

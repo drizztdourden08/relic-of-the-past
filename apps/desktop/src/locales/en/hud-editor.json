@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "engine",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, the renderer's own default",
   "enter-exit-editor.text.this-node-is-not-inside": "This node is not inside a repeat, so enter and exit will not fire.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "select a child to reorder it",
   "flex-strip.text.no-children-yet": "no children yet",
   "flow-settings.title.flow": "Flow",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "game sprite",
   "text-face-fields.from.font": "font",
   "box-model-field.note.screen": "The screen has no margin.",
-  "box-model-field.note.offset": "left and top are this node's offset. They show here and are edited in Position.",
   "box-model-field.cell.margin": "margin {side}",
   "box-model-field.cell.padding": "padding {side}",
   "color-field.open": "Open the color picker for {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "The layout the game shows with the control profile {scheme}",
   "in-use.no-scheme": "No control profile has modern slots yet, so the game shows the default layout",
   "in-use.group.built-in": "Built-in",
-  "in-use.group.own": "Your layouts"
+  "in-use.group.own": "Your layouts",
+  "extent-field.unit.data": "data (a formula over game values)",
+  "value-input.scrub": "Drag sideways to change the value. Hold Shift for steps of 8.",
+  "box-model-field.note.offset": "left and top are also this node's offset in Position.",
+  "stage-zoom.fit": "Fit",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Stage zoom",
+  "stage-zoom.hint": "Ctrl and the wheel zoom. When zoomed in, the wheel or the middle button moves the view.",
+  "stage-zoom.grid": "Show the 8 pixel grid",
+  "grid-handles.track": "Drag to size this track in pixels",
+  "grid-handles.span": "Drag over cells to set how many columns and rows this node spans"
 }

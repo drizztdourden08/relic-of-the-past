@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "エンジン",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "イーズアウト（レンダラー自身の初期設定）",
   "enter-exit-editor.text.this-node-is-not-inside": "このノードは繰り返しの内側にないため、登場と退場は発生しません。",
-  "extent-field.placeholder.auto": "自動",
   "flex-editor.hint.select-a-child-to-reorder": "子要素を選ぶと並べ替えられます",
   "flex-strip.text.no-children-yet": "子要素はまだありません",
   "flow-settings.title.flow": "フロー",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "ゲームのスプライト",
   "text-face-fields.from.font": "フォント",
   "box-model-field.note.screen": "画面にはマージンがありません。",
-  "box-model-field.note.offset": "左と上はこのノードのオフセットです。ここに表示され、位置で編集します。",
   "box-model-field.cell.margin": "マージン{side}",
   "box-model-field.cell.padding": "パディング{side}",
   "color-field.open": "{label}のカラーピッカーを開く",
@@ -539,5 +537,15 @@
   "in-use.tip": "操作プロファイル「{scheme}」でゲームに表示されるレイアウト",
   "in-use.no-scheme": "モダンスロットを持つ操作プロファイルがまだないため、ゲームは標準レイアウトを表示します",
   "in-use.group.built-in": "内蔵",
-  "in-use.group.own": "自作レイアウト"
+  "in-use.group.own": "自作レイアウト",
+  "extent-field.unit.data": "データ (ゲームの値を使う式)",
+  "value-input.scrub": "横にドラッグして値を変更します。Shift を押すと 8 ずつ変わります。",
+  "box-model-field.note.offset": "left と top は「位置」にあるこのノードのオフセットでもあります。",
+  "stage-zoom.fit": "全体表示",
+  "stage-zoom.times": "{level}倍",
+  "stage-zoom.aria": "ステージのズーム",
+  "stage-zoom.hint": "Ctrl とホイールでズームします。拡大中はホイールか中ボタンで表示を動かせます。",
+  "stage-zoom.grid": "8 ピクセルのグリッドを表示",
+  "grid-handles.track": "ドラッグしてこのトラックの大きさをピクセルで決めます",
+  "grid-handles.span": "セルの上をドラッグして、このノードがまたぐ列と行の数を決めます"
 }

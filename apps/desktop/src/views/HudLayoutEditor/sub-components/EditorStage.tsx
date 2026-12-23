@@ -7,9 +7,9 @@ import { StageFlexEcho } from './StageFlexEcho';
 import { StageGridEcho } from './StageGridEcho';
 import { StageDragLayer } from './StageDragLayer';
 import { useMotionPreview } from '@app/hud-layout-editing/motion-preview';
-import { useStageScale } from '@app/hud-layout-editing/useStageScale';
-import { GROUND_TILE } from '../HudLayoutEditor.constants';
-import { TILE } from './EditorStage.constants';
+import { StageBackdrop } from './StageBackdrop';
+import { StageDistances } from './StageDistances';
+import { StageGridHandles } from './StageGridHandles';
 import type { HudContainer, PlacedNode } from '@rotp/hud';
 import type { EditorStageProps } from './EditorStage.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -26,37 +26,23 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const { doc, placed, sample, ground, edits } = props;
+  const { doc, placed, sample, ground, edits, frame, showGrid } = props;
   const overlayTarget = overlayTargetFor(placed, edits.selectedId);
   const ctx = useMemo(
     () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
     [sample.dataScope, sample.filledSlots, sample.hearts],
   );
-  const { stageRef, scale } = useStageScale(sample.view.w);
+  const { stageRef, scale, origin } = frame;
   const preview = useMotionPreview();
-
-  const tile = GROUND_TILE * scale;
 
   return (
     <Box
       ref={stageRef}
       className="hud-editor-stage"
-      style={{ aspectRatio: `${sample.view.w} / ${sample.view.h}` }}
-      onPointerDown={() => edits.select(null)}
+      style={{ left: origin.x, top: origin.y, width: sample.view.w * scale, height: sample.view.h * scale }}
+      onPointerDown={(event) => { if (event.button === 0) edits.select(null); }}
     >
-      {ground && (
-        <Box
-          className="hud-editor-stage__ground"
-          style={{
-            backgroundImage: `url("${sample.spritesBase}${ground}.png")`,
-            backgroundSize: `${tile}px ${tile}px`,
-          }}
-        />
-      )}
-      <Box
-        className="hud-editor-stage__grid"
-        style={{ backgroundSize: `${TILE * scale}px ${TILE * scale}px` }}
-      />
+      <StageBackdrop ground={ground} spritesBase={sample.spritesBase} scale={scale} showGrid={showGrid} />
       <HudNodeRenderer
         nodes={placed}
         scale={scale}
@@ -75,7 +61,9 @@ const EditorStage = (props: EditorStageProps) => {
       )}
       <StageGridEcho placed={placed} scale={scale} sample={sample} />
       <StageFlexEcho placed={placed} scale={scale} />
+      <StageDistances placed={placed} selectedId={edits.selectedId} view={sample.view} scale={scale} />
       <StageDragLayer doc={doc} placed={placed} ctx={ctx} scale={scale} stageRef={stageRef} edits={edits} />
+      <StageGridHandles placed={placed} ctx={ctx} scale={scale} stageRef={stageRef} edits={edits} />
       <Text className="hud-editor-stage__stamp">{t('hud-editor:editor-stage.text.sample-content')}</Text>
     </Box>
   );

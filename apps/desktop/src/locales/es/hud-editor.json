@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "motor",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, el valor por defecto del renderizador",
   "enter-exit-editor.text.this-node-is-not-inside": "Este nodo no está dentro de una repetición, así que la entrada y la salida no se activarán.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "selecciona un hijo para reordenarlo",
   "flex-strip.text.no-children-yet": "aún sin hijos",
   "flow-settings.title.flow": "Flujo",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "sprite del juego",
   "text-face-fields.from.font": "fuente",
   "box-model-field.note.screen": "La pantalla no tiene margen.",
-  "box-model-field.note.offset": "izquierda y arriba son el desplazamiento de este nodo. Se muestran aquí y se editan en Posición.",
   "box-model-field.cell.margin": "margen {side}",
   "box-model-field.cell.padding": "relleno {side}",
   "color-field.open": "Abrir el selector de color de {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "El diseño que muestra el juego con el perfil de controles {scheme}",
   "in-use.no-scheme": "Ningún perfil de controles tiene ranuras modernas todavía, así que el juego muestra el diseño predeterminado",
   "in-use.group.built-in": "Incluidos",
-  "in-use.group.own": "Tus diseños"
+  "in-use.group.own": "Tus diseños",
+  "extent-field.unit.data": "datos (una fórmula con valores del juego)",
+  "value-input.scrub": "Arrastra hacia los lados para cambiar el valor. Con Mayús, en pasos de 8.",
+  "box-model-field.note.offset": "left y top son también el desplazamiento de este nodo en Posición.",
+  "stage-zoom.fit": "Ajustar",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom del escenario",
+  "stage-zoom.hint": "Ctrl y la rueda hacen zoom. Con zoom, la rueda o el botón central mueven la vista.",
+  "stage-zoom.grid": "Mostrar la cuadrícula de 8 píxeles",
+  "grid-handles.track": "Arrastra para dar tamaño a esta pista en píxeles",
+  "grid-handles.span": "Arrastra sobre las celdas para fijar cuántas columnas y filas ocupa este nodo"
 }

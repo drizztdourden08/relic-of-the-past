@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "Engine",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, der eigene Standard des Renderers",
   "enter-exit-editor.text.this-node-is-not-inside": "Dieser Knoten ist in keiner Wiederholung, daher lösen Eintritt und Austritt nicht aus.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "Wähle ein Kind, um es umzusortieren",
   "flex-strip.text.no-children-yet": "noch keine Kinder",
   "flow-settings.title.flow": "Fluss",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "Spiel-Sprite",
   "text-face-fields.from.font": "Schrift",
   "box-model-field.note.screen": "Der Bildschirm hat keinen Außenabstand.",
-  "box-model-field.note.offset": "Links und oben sind der Versatz dieses Knotens. Sie werden hier gezeigt und unter Position bearbeitet.",
   "box-model-field.cell.margin": "Außenabstand {side}",
   "box-model-field.cell.padding": "Innenabstand {side}",
   "color-field.open": "Farbauswahl für {label} öffnen",
@@ -539,5 +537,15 @@
   "in-use.tip": "Das Layout, das das Spiel mit dem Steuerungsprofil {scheme} zeigt",
   "in-use.no-scheme": "Noch kein Steuerungsprofil hat moderne Slots, daher zeigt das Spiel das Standardlayout",
   "in-use.group.built-in": "Mitgeliefert",
-  "in-use.group.own": "Eigene Layouts"
+  "in-use.group.own": "Eigene Layouts",
+  "extent-field.unit.data": "Daten (eine Formel aus Spielwerten)",
+  "value-input.scrub": "Seitlich ziehen, um den Wert zu ändern. Mit Umschalt in Schritten von 8.",
+  "box-model-field.note.offset": "left und top sind zugleich der Versatz dieses Knotens unter Position.",
+  "stage-zoom.fit": "Einpassen",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom der Bühne",
+  "stage-zoom.hint": "Strg und Mausrad zoomen. Vergrößert verschiebt das Mausrad oder die mittlere Taste die Ansicht.",
+  "stage-zoom.grid": "8-Pixel-Raster anzeigen",
+  "grid-handles.track": "Ziehen, um diese Spur in Pixeln zu bemessen",
+  "grid-handles.span": "Über Zellen ziehen, um festzulegen, wie viele Spalten und Zeilen dieser Knoten belegt"
 }

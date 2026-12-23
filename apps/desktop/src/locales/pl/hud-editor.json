@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "silnik",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, domyślne ustawienie renderera",
   "enter-exit-editor.text.this-node-is-not-inside": "Ten węzeł nie jest wewnątrz powtórzenia, więc wejście i wyjście nie zadziałają.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "wybierz element potomny, aby zmienić jego kolejność",
   "flex-strip.text.no-children-yet": "brak elementów potomnych",
   "flow-settings.title.flow": "Przepływ",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "sprite gry",
   "text-face-fields.from.font": "czcionka",
   "box-model-field.note.screen": "Ekran nie ma marginesu.",
-  "box-model-field.note.offset": "lewy i górny to przesunięcie tego węzła. Pokazują się tutaj, a edytuje się je w Pozycji.",
   "box-model-field.cell.margin": "margines {side}",
   "box-model-field.cell.padding": "wypełnienie {side}",
   "color-field.open": "Otwórz wybór koloru dla {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "Układ pokazywany w grze z profilem sterowania {scheme}",
   "in-use.no-scheme": "Żaden profil sterowania nie ma jeszcze nowoczesnych slotów, więc gra pokazuje układ domyślny",
   "in-use.group.built-in": "Wbudowane",
-  "in-use.group.own": "Twoje układy"
+  "in-use.group.own": "Twoje układy",
+  "extent-field.unit.data": "dane (formuła z wartości gry)",
+  "value-input.scrub": "Przeciągnij w bok, aby zmienić wartość. Z Shift w krokach co 8.",
+  "box-model-field.note.offset": "left i top to także przesunięcie tego węzła w sekcji Pozycja.",
+  "stage-zoom.fit": "Dopasuj",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Powiększenie sceny",
+  "stage-zoom.hint": "Ctrl i kółko powiększają. Po powiększeniu kółko lub środkowy przycisk przesuwa widok.",
+  "stage-zoom.grid": "Pokaż siatkę 8 pikseli",
+  "grid-handles.track": "Przeciągnij, aby ustawić rozmiar tej ścieżki w pikselach",
+  "grid-handles.span": "Przeciągnij po komórkach, aby ustawić, ile kolumn i wierszy zajmuje ten węzeł"
 }

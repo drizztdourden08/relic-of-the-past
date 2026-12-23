@@ -61,11 +61,6 @@
   min-width: 0;
 }
 
-.hud-extent--bare {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .hud-engine-row {
   display: flex;
   flex-wrap: wrap;

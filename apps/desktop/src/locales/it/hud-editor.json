@@ -56,7 +56,6 @@
   "engine-toggle.aria.engine": "motore",
   "enter-exit-editor.unsetHint.ease-out-the-renderer-s": "ease-out, il valore predefinito del renderer",
   "enter-exit-editor.text.this-node-is-not-inside": "Questo nodo non è dentro una ripetizione, quindi ingresso e uscita non scattano.",
-  "extent-field.placeholder.auto": "auto",
   "flex-editor.hint.select-a-child-to-reorder": "seleziona un figlio per riordinarlo",
   "flex-strip.text.no-children-yet": "ancora nessun figlio",
   "flow-settings.title.flow": "Flusso",
@@ -349,7 +348,6 @@
   "text-face-fields.from.sprite": "sprite di gioco",
   "text-face-fields.from.font": "carattere",
   "box-model-field.note.screen": "La schermata non ha margine.",
-  "box-model-field.note.offset": "sinistra e alto sono lo scostamento di questo nodo. Si vedono qui e si modificano in Posizione.",
   "box-model-field.cell.margin": "margine {side}",
   "box-model-field.cell.padding": "riempimento {side}",
   "color-field.open": "Apri il selettore colore per {label}",
@@ -539,5 +537,15 @@
   "in-use.tip": "Il layout mostrato dal gioco con il profilo comandi {scheme}",
   "in-use.no-scheme": "Nessun profilo comandi ha ancora slot moderni, quindi il gioco mostra il layout predefinito",
   "in-use.group.built-in": "Integrati",
-  "in-use.group.own": "I tuoi layout"
+  "in-use.group.own": "I tuoi layout",
+  "extent-field.unit.data": "dati (una formula sui valori di gioco)",
+  "value-input.scrub": "Trascina di lato per cambiare il valore. Con Maiusc, a passi di 8.",
+  "box-model-field.note.offset": "left e top sono anche lo scostamento di questo nodo in Posizione.",
+  "stage-zoom.fit": "Adatta",
+  "stage-zoom.times": "{level}x",
+  "stage-zoom.aria": "Zoom dell'area",
+  "stage-zoom.hint": "Ctrl e la rotellina fanno lo zoom. Con lo zoom, la rotellina o il tasto centrale spostano la vista.",
+  "stage-zoom.grid": "Mostra la griglia a 8 pixel",
+  "grid-handles.track": "Trascina per dimensionare questa traccia in pixel",
+  "grid-handles.span": "Trascina sulle celle per stabilire quante colonne e righe occupa questo nodo"
 }

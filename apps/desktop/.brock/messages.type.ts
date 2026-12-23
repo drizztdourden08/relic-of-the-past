@@ -3683,7 +3683,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:engine-toggle.aria.engine': Record<never, never>;
     'hud-editor:enter-exit-editor.unsetHint.ease-out-the-renderer-s': Record<never, never>;
     'hud-editor:enter-exit-editor.text.this-node-is-not-inside': Record<never, never>;
-    'hud-editor:extent-field.placeholder.auto': Record<never, never>;
     'hud-editor:flex-editor.hint.select-a-child-to-reorder': Record<never, never>;
     'hud-editor:flex-strip.text.no-children-yet': Record<never, never>;
     'hud-editor:flow-settings.title.flow': Record<never, never>;
@@ -3976,7 +3975,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:text-face-fields.from.sprite': Record<never, never>;
     'hud-editor:text-face-fields.from.font': Record<never, never>;
     'hud-editor:box-model-field.note.screen': Record<never, never>;
-    'hud-editor:box-model-field.note.offset': Record<never, never>;
     'hud-editor:box-model-field.cell.margin': { side: string | number };
     'hud-editor:box-model-field.cell.padding': { side: string | number };
     'hud-editor:color-field.open': { label: string | number };
@@ -4167,6 +4165,16 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:in-use.no-scheme': Record<never, never>;
     'hud-editor:in-use.group.built-in': Record<never, never>;
     'hud-editor:in-use.group.own': Record<never, never>;
+    'hud-editor:extent-field.unit.data': Record<never, never>;
+    'hud-editor:value-input.scrub': Record<never, never>;
+    'hud-editor:box-model-field.note.offset': Record<never, never>;
+    'hud-editor:stage-zoom.fit': Record<never, never>;
+    'hud-editor:stage-zoom.times': { level: string | number };
+    'hud-editor:stage-zoom.aria': Record<never, never>;
+    'hud-editor:stage-zoom.hint': Record<never, never>;
+    'hud-editor:stage-zoom.grid': Record<never, never>;
+    'hud-editor:grid-handles.track': Record<never, never>;
+    'hud-editor:grid-handles.span': Record<never, never>;
     'hud:preset.arrow-indicator.name': Record<never, never>;
     'hud:preset.bomb-indicator.name': Record<never, never>;
     'hud:preset.dpad-group.name': Record<never, never>;

@@ -5,7 +5,8 @@ interface ExtentFieldProps {
   label: string;
   value: Extent | undefined;
   onChange: (next: Extent | undefined) => void;
-  bare?: boolean;
+  scope: Readonly<Record<string, number>>;
+  insideRepeat?: boolean;
 }
 
 export type { ExtentFieldProps };
