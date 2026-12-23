@@ -172,8 +172,8 @@
   "tracker.items.all": "すべて",
   "tracker.items.non-rewards": "報酬以外",
   "tracker.items.rewards": "報酬",
-  "tracker.logic.big-keys": "ボスのかぎ",
-  "tracker.logic.big-keys-title": "オン：ボスのかぎの扉の先の行は、かぎを待ちます。オフ：すべてのボスのかぎの扉を開いているものとして扱います",
+  "tracker.logic.big-keys": "ボスカギ",
+  "tracker.logic.big-keys-title": "オン：ボスカギの扉の先の行は、カギを待ちます。オフ：すべてのボスカギの扉を開いているものとして扱います",
   "tracker.logic.dark-rooms": "暗い部屋",
   "tracker.logic.dark-rooms-title": "オン：暗い部屋の先の行は、明かりを待ちます。オフ：暗い部屋を暗闇のまま歩いたものとして扱います",
   "tracker.logic.shops": "ショップ",
@@ -295,13 +295,13 @@
   "shop-slots-block.position.right": "右",
   "shop-slots-block.shop.big-bomb-shop": "大爆弾屋",
   "shop-slots-block.shop.cave-shop-dark-death-mountain": "洞窟の店(デスマウンテン)",
-  "shop-slots-block.shop.cave-shop-lake-hylia": "洞窟の店(ハイリア湖)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "洞窟の店（ハイリア湖）",
   "shop-slots-block.shop.dark-lake-hylia-shop": "ハイリア湖の店",
   "shop-slots-block.shop.dark-world-lumberjack-shop": "木こりの店",
   "shop-slots-block.shop.dark-world-potion-shop": "薬屋",
   "shop-slots-block.shop.kakariko-shop": "カカリコ村の店",
   "shop-slots-block.shop.light-world-death-mountain-shop": "デスマウンテンの店",
   "shop-slots-block.shop.potion-shop": "魔法の薬売りの小屋",
-  "shop-slots-block.shop.red-shield-shop": "赤い盾の店",
-  "shop-slots-block.shop.village-of-outcasts-shop": "アウトキャスト村の店"
+  "shop-slots-block.shop.red-shield-shop": "赤いシールドの店",
+  "shop-slots-block.shop.village-of-outcasts-shop": "ならず者の村の店"
 }

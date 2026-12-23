@@ -76,7 +76,7 @@
   "curve.preset": "プリセット · {name}",
   "capacity-row.family.explosives": "爆弾",
   "capacity-row.family.meter": "魔力メーター",
-  "capacity-row.family.projectiles": "や",
+  "capacity-row.family.projectiles": "矢",
   "capacity-row.family.wallet": "財布（ルピー）",
   "capacity-row.items-to-find": "{count, plural, other {見つけるアップグレードアイテム#個}}",
   "capacity-row.jump-tiers": "+{count}段階",

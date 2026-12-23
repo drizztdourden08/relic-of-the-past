@@ -295,7 +295,7 @@
   "shop-slots-block.position.right": "Po prawej",
   "shop-slots-block.shop.big-bomb-shop": "Sklep z wielką bombą",
   "shop-slots-block.shop.cave-shop-dark-death-mountain": "Sklep w jaskini (Góra Śmierci)",
-  "shop-slots-block.shop.cave-shop-lake-hylia": "Sklep w jaskini (Jezioro Hylia)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Jaskiniowy sklep (Jezioro Hylia)",
   "shop-slots-block.shop.dark-lake-hylia-shop": "Sklep nad Jeziorem Hylia",
   "shop-slots-block.shop.dark-world-lumberjack-shop": "Sklep drwala",
   "shop-slots-block.shop.dark-world-potion-shop": "Sklep z eliksirami",
@@ -303,5 +303,5 @@
   "shop-slots-block.shop.light-world-death-mountain-shop": "Sklep na Górze Śmierci",
   "shop-slots-block.shop.potion-shop": "Chata sprzedawczyni eliksirów",
   "shop-slots-block.shop.red-shield-shop": "Sklep z czerwoną tarczą",
-  "shop-slots-block.shop.village-of-outcasts-shop": "Sklep Wioski Wyrzutków"
+  "shop-slots-block.shop.village-of-outcasts-shop": "Sklep w Wiosce Wyrzutków"
 }
