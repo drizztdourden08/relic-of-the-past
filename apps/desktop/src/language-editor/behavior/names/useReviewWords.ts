@@ -33,4 +33,3 @@ const useReviewWords = (): ReviewWords => {
 };
 
 export { useReviewWords };
-export type { ReviewWords };

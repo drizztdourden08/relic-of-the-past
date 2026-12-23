@@ -1,10 +1,10 @@
 /* @layer shared-game @kind constants */
 import type { NameDeclaration } from '../../variables/types';
-import { CHARACTER_NAMES } from './characters';
-import { CREATURE_NAMES } from './creatures';
-import { ITEM_NAMES } from './items';
-import { PLACE_NAMES } from './places';
-import { TERM_NAMES } from './terms';
+import { CHARACTER_NAMES } from './characters.constants';
+import { CREATURE_NAMES } from './creatures.constants';
+import { ITEM_NAMES } from './items.constants';
+import { PLACE_NAMES } from './places.constants';
+import { TERM_NAMES } from './terms.constants';
 
 const CATALOG: readonly NameDeclaration[] = [
   ...CHARACTER_NAMES,

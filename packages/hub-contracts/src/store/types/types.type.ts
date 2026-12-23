@@ -83,7 +83,6 @@ export type {
   Person,
   MediaRef,
   KindFacts,
-  NamesFacts,
   RemovalReason,
   FileRemoval,
   StoreVersion,

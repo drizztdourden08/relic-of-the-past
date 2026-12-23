@@ -14,4 +14,4 @@ export { importPatchedLanguage } from './import-patched-language';
 export { keepSetCopy } from './keep-set-copy';
 export { readSetCopy } from './read-set-copy';
 export { keepVariablesBeforeNames } from './keep-variables-before-names';
-export type { KeptCopy, KeptParts } from './set-snapshots.type';
+export type { KeptParts } from './set-snapshots.type';

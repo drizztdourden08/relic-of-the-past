@@ -1,3 +1,3 @@
 /* @layer renderer-components @kind barrel */
 export { FitReport } from './FitReport';
-export type { FitReportProps, FitReportRow, FitReportWords } from './FitReport.type';
+export type { FitReportRow, FitReportWords } from './FitReport.type';

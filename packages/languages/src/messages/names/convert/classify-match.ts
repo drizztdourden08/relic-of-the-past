@@ -16,4 +16,3 @@ const classifyMatch = ({ run, at, phrase, shared, inflected }: ClassifyInput): M
 };
 
 export { classifyMatch };
-export type { ClassifyInput };

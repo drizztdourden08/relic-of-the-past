@@ -22,4 +22,3 @@ const declareName = (
 });
 
 export { declareName };
-export type { DeclareOptions };

@@ -9,7 +9,7 @@ const setWithPackNames = (set: LanguageSet, packs: PackNames[]): LanguageSet => 
 
   for (const [key, entry] of index) {
     const top = entry.layers[0];
-    if (!top || top.source.from !== 'pack') continue;
+    if (top?.source.from !== 'pack') continue;
     const row = rows.get(key);
     const next: SetNameVariable = row
       ? { ...row, value: top.value }

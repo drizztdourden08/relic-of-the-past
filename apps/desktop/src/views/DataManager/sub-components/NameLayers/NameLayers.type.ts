@@ -7,13 +7,6 @@ interface NameLayersProps {
   onSetCreated: () => Promise<void>;
 }
 
-interface LayerRow {
-  id: string;
-  title: string;
-  missing: boolean;
-  coverage: PackCoverage | null;
-}
-
 interface LayerState {
   setName: string | null;
   report: LayerReport | null;
@@ -28,4 +21,4 @@ type LayerActionsParams = {
   onSetCreated: () => Promise<void>;
 };
 
-export type { LayerActionsParams, LayerRow, LayerState, NameLayersProps };
+export type { LayerActionsParams, LayerState, NameLayersProps };

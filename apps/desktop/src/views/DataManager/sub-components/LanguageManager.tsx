@@ -59,10 +59,10 @@ const LanguageManager = (props: LanguageManagerProps) => {
   );
 
   const editor = selected && <LanguageEditor key={selected} id={selected} readOnly={installed !== null} origin={origin} />;
-  const layers = selectedPack && <NameLayers key={selectedPack} packId={selectedPack} packs={packs} onSetCreated={refresh} />;
+  const layers = selectedPack ? <NameLayers key={selectedPack} packId={selectedPack} packs={packs} onSetCreated={refresh} /> : null;
   const detail = flow.creating ? (
     <LanguageCreateWizard sets={languages} baseSets={ownSets} refresh={refresh} onCancel={flow.cancel} onCreated={flow.select} />
-  ) : layers || editor;
+  ) : layers ?? editor;
 
   return (
     <>

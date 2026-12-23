@@ -2,10 +2,9 @@
 import { useEffect } from 'react';
 import { useLocale, useProfilesStore, useSettingsStore } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
-import { NO_NAMES, setActiveNames } from './active-names';
-import { loadActiveNames } from './load-active-names';
-
-const NO_PACKS: readonly string[] = [];
+import { NO_NAMES, NO_PACKS } from '../active-names.constants';
+import { setActiveNames } from '../set-active-names';
+import { loadActiveNames } from '../load-active-names';
 
 const useActiveNames = (): void => {
   const store = useSettingsStore<AppSettings>();

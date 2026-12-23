@@ -33,7 +33,7 @@ export {
   validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
-  NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackScope, PatchNames, PresetPackFile,
+  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackScope, PatchNames, PresetPackFile,
 } from './names-pack';
 export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {

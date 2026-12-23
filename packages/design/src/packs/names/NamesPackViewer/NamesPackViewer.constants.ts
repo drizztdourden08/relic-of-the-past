@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind constants */
+import type { ListItemShape } from '@drizztdourden08/tessera/composites';
 import type { LanguageFamily } from '@rotp/languages';
 
 const FAMILY_LABELS: Record<LanguageFamily, string> = {
@@ -8,6 +9,6 @@ const FAMILY_LABELS: Record<LanguageFamily, string> = {
   ja: '日本語',
 };
 
-const ROW_SHAPE = { icon: false, columns: 1 } as const;
+const ROW_SHAPE: ListItemShape = { icon: false, columns: 1, action: false };
 
 export { FAMILY_LABELS, ROW_SHAPE };

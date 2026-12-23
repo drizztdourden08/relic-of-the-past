@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind barrel */
 export { ConversionTable } from './ConversionTable';
 export type {
-  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableProps, ConversionTableWords,
+  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords,
 } from './ConversionTable.type';

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { packFromSet, packWithSetValues, slugPackId } from '@rotp/languages';
-import type { LanguageSet, NamePack } from '@rotp/languages';
+import type { FamilyNames, LanguageSet, NamePack } from '@rotp/languages';
 import { PACK_VERSION } from '../PackageNamesDialog.constants';
 import type { PackDraft } from '../PackageNamesDialog.type';
 import { canPackage } from './can-package';
@@ -8,7 +8,7 @@ import { canPackage } from './can-package';
 const withoutOwnNames = (pack: NamePack): NamePack => {
   const own = new Set(pack.declares.map((one) => one.key));
   const values: NamePack['values'] = {};
-  for (const [family, names] of Object.entries(pack.values)) {
+  for (const [family, names] of Object.entries<FamilyNames | undefined>(pack.values)) {
     values[family as keyof NamePack['values']] = Object.fromEntries(Object.entries(names ?? {}).filter(([key]) => !own.has(key)));
   }
   return { ...pack, declares: [], values };

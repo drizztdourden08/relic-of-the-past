@@ -17,4 +17,4 @@ type RenameGroup = {
   rows: RenameRow[];
 };
 
-export type { NamesPackViewerProps, RenameGroup, RenameRow };
+export type { NamesPackViewerProps, RenameGroup };

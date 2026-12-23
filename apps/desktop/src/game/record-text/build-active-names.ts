@@ -1,8 +1,9 @@
 /* @layer renderer-app @kind logic */
 import { languageFamily, layerNames, nameCatalog } from '@rotp/languages';
 import type { LanguageSet, NameEntry, PackNames } from '@rotp/languages';
-import { NO_NAMES, recordKey } from './active-names';
-import type { ActiveNames } from './active-names';
+import { NO_NAMES } from './active-names.constants';
+import { recordKey } from './record-key';
+import type { ActiveNames } from './record-text.type';
 
 const renamedText = (entry: NameEntry): string | null => {
   const top = entry.layers[0];

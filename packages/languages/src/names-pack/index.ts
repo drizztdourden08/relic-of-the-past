@@ -1,7 +1,7 @@
 /* @layer shared-storage @kind barrel */
 export { RNAMES_EXTENSION } from './names-pack.constants';
 export type {
-  NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope,
+  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope,
 } from './names-pack.type';
 export { buildPresetPacks } from './build-preset-packs';
 export type { PresetPackFile } from './build-preset-packs.type';

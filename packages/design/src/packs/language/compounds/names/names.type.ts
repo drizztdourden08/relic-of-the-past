@@ -17,6 +17,4 @@ type NameListRow = {
   state: NameRowState;
 };
 
-type NameCategoryFilter = 'all' | NameCategory;
-
-export type { NameCategoryFilter, NameFitTone, NameListRow, NameRowState };
+export type { NameFitTone, NameListRow, NameRowState };

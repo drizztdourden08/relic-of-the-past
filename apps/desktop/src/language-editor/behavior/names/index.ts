@@ -11,4 +11,3 @@ export { useNamesWords } from './useNamesWords';
 export { useReviewWords } from './useReviewWords';
 export { useSetIssues } from './useSetIssues';
 export { useSetSnapshot } from './useSetSnapshot';
-export type { NameUses, SetIssues, SetSnapshot } from './names.type';

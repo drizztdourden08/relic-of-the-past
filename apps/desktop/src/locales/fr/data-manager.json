@@ -429,7 +429,7 @@
   "package-names.source": "Jeu de langue",
   "package-names.pack-title": "Titre",
   "package-names.scope": "Noms",
-  "package-names.scope-changed": "Seulement les noms que j'ai changés ({count})",
+  "package-names.scope-changed": "Seulement les noms modifiés ({count})",
   "package-names.scope-all": "Tous les noms ({count})",
   "package-names.own": "Mes {count, plural, one {# nom} other {# noms}} à moi, pour que d'autres jeux puissent les utiliser",
   "package-names.languages": "Langues",

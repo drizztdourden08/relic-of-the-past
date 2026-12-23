@@ -16,5 +16,5 @@ export type { NameFieldHint, NameValuesGridWords } from './NameValuesGrid';
 export { NamesList } from './NamesList';
 export type { NamesListWords } from './NamesList';
 export { filterNameRows, nameRowsOf } from './name-rows';
-export type { NameRowFilter, NameRowsParams } from './name-rows';
-export type { NameCategoryFilter, NameFitTone, NameListRow, NameRowState } from './names.type';
+export type { NameRowFilter } from './name-rows';
+export type { NameFitTone, NameListRow, NameRowState } from './names.type';

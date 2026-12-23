@@ -32,4 +32,3 @@ const useNamesWords = (): NamesWords => {
 };
 
 export { useNamesWords };
-export type { NamesWords };

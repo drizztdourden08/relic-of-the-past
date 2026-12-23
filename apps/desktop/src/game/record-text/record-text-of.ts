@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import { textOf } from '@app/shell/text-bridge';
-import { activeNameFor } from './active-names';
+import { activeNameFor } from './active-name-for';
 import { RECORD_CATALOGS } from './record-text.constants';
 import type { RecordKind } from './record-text.type';
 

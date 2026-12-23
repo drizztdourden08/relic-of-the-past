@@ -1,7 +1,6 @@
 /* @layer renderer-appshell @kind logic */
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
 import { nameVariantOf } from '@rotp/languages';
-import type { PackNames } from '@rotp/languages';
 import { datHasLanguage } from '@app/game/dat-has-language';
 import { log } from '@app/log-bus';
 import * as assetsStore from '@app/storage/assets-store';

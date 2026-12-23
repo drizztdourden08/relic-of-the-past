@@ -6,4 +6,4 @@ export { placeName } from './place-name';
 export { recordNameMatches } from './record-name-matches';
 export { screenLabel } from './screen-label';
 export { screenName } from './screen-name';
-export { useActiveNames } from './use-active-names';
+export { useActiveNames } from './behavior/useActiveNames';

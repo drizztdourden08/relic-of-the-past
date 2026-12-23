@@ -5,6 +5,7 @@ import type { LanguageSet } from '@rotp/languages';
 import { getLanguageSet } from '@app/storage/languages-store';
 import type { PackageSourcesParams } from '../PackageNamesDialog.type';
 import { canPackage } from './can-package';
+import { withExtraSet } from './with-extra-set';
 
 const usePackageSources = ({ open, setId, setTitle }: PackageSourcesParams) => {
   const t = useT();
@@ -26,7 +27,7 @@ const usePackageSources = ({ open, setId, setTitle }: PackageSourcesParams) => {
 
   const addSet = useCallback((id: string) => {
     void getLanguageSet(id).then((next) => {
-      if (next && canPackage(next)) setExtraSets((prev) => (prev.some((one) => one.id === id) ? prev : [...prev, next]));
+      if (next && canPackage(next)) setExtraSets((prev) => withExtraSet(prev, id, next));
     }).catch(() => undefined);
   }, []);
   const removeSet = useCallback((id: string) => setExtraSets((prev) => prev.filter((one) => one.id !== id)), []);
