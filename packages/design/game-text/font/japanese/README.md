@@ -12,9 +12,9 @@ The glyphs are original drawings made for this project on the game's 11 by 16 pi
 | Group | Folder | Glyphs |
 |-------|--------|--------|
 | Hiragana, small kana and voiced forms | `glyphs/hiragana/` | 81 |
-| Katakana, small kana, voiced forms and ヴ | `glyphs/katakana/` | 84 |
+| Katakana, small kana, voiced forms and ヴ | `glyphs/katakana/` | 83 |
 | Digits 0-9 | `glyphs/digits/` | 10 |
-| Punctuation `『』、。ー…〜 ! ?` (plus `~`, `！`, `？`, ideographic space) | `glyphs/punctuation/` | 14 |
+| Punctuation `『』、。ー…〜 ! ?` (plus `~`, `！`, `？`, ideographic space) | `glyphs/punctuation/` | 13 |
 | Kanji (every kanji the game uses, see below) | `glyphs/kanji/` | 260 |
 
 Kanji covered: 260 characters (the 25 basic ones plus the rest of the set the game uses, stored in the ROM as unnamed glyph numbers 0x100 and up; the glyph-number-to-character table lives in `@rotp/asset-extraction`). Each is an original drawing from standard stroke structure, never traced.
@@ -22,7 +22,7 @@ Kanji covered: 260 characters (the 25 basic ones plus the rest of the set the ga
 ## Coordinate system
 
 - The viewBox is `0 0 11 16`: the game's 11 pixel wide letter cell. `data-advance` is 11 and `data-char` is the code point.
-- Row 0 is the top. The baseline is the bottom edge of row 12 (y = 13). Kana bodies are 8 by 9 pixels from row 4; small kana are 6 by 6 from row 7; voiced marks sit in rows 1 to 3 at columns 8 to 10. Kanji are 10 by 12 from row 2.
+- Row 0 is the top. The baseline is the bottom edge of row 12 (y = 13). Kana bodies fill up to 9 by 11 pixels, columns 1 to 9 and rows 2 to 12. Most letters with a flat top bar start at row 3, the short ones (こ, の, つ, コ, ロ, ニ, ユ) start lower, and all of them stand on row 12; へ alone floats in rows 5 to 10. Small kana fit in 7 by 8, columns 2 to 8 and rows 5 to 12. The dakuten is two one-pixel ticks at columns 6 to 9 in rows 1 and 2; the handakuten is a 3 by 3 ring at columns 7 to 9 in rows 0 to 2. No pixel of a voiced letter touches its mark, also diagonally: where the plain letter would, the voiced form lowers or shifts its top right. Columns 0 and 10 stay empty on every kana, which leaves two pixels between neighbours. Kanji are 10 by 12 from row 2.
 - Paths are axis-aligned (`M`, `H`, `V`, `Z`), one rectangle per pixel run.
 - Font units: 2000 per em, one game pixel is 125 units, `fontX = x * 125`, `fontY = (13 - y) * 125`.
 
