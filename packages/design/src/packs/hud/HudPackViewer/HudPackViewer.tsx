@@ -6,10 +6,15 @@ import { ROW_SHAPE } from './HudPackViewer.constants';
 import type { HudPackViewerProps } from './HudPackViewer.type';
 
 const HudPackViewer = ({ manifest }: HudPackViewerProps) => {
-  const { parts, glyphSets, gameSprites } = manifest;
+  const { parts, glyphSets, gameSprites, basedOn } = manifest;
 
   return (
     <Stack gap="md">
+      {basedOn && (
+        <Text variant="caption" tone="muted">
+          {basedOn.author === '' ? `Based on ${basedOn.name}` : `Based on ${basedOn.name} by ${basedOn.author}`}
+        </Text>
+      )}
       <ListItemList heading="Screens in this HUD" count={parts.length} shape={ROW_SHAPE}>
         {parts.map((part) => <ListItemRow key={part} name={HUD_PART_LABELS[part]} />)}
       </ListItemList>

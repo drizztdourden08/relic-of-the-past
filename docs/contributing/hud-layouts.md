@@ -189,15 +189,20 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
 - `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. It refuses a layout
   without notices of its own. A sprite from the ROM is listed by name in `gameSprites` and never packed.
 - `readHudPack(bytes)` treats the file as untrusted. It checks the size, the file names, the format
-  version, the picture signatures and the layout, and it refuses a link or a script. Every refusal is a
-  `HudPackError` with a code; `apps/desktop/src/hud/hud-pack-actions/` turns the code into a sentence.
+  version, the picture signatures and the layout. The patterns in `refs/unsafe-text.constants.ts` refuse
+  markup and addresses in the layout, the name and the author. A description may hold an `https` address.
+  The formulas under `expr` and `when` skip the markup check, because they compare with `<`. Every refusal
+  is a `HudPackError` with a code; `apps/desktop/src/hud/hud-pack-actions/` turns the code into a sentence.
 - `importHudPack(files, bytes)` stores it under `hud-packs/<id>/`. A taken id gets a number behind it.
   The layout answers to `hud-pack-<id>`, so it never meets the id of a player's own layout.
 - An imported layout is read only, like a built-in one. **Make a copy** forks it into the profile and
   copies its button pictures into a custom glyph pack.
 - `apps/desktop/src/hud/hud-copy/` holds the copy rule. `copyRefusal` reads the licence, the same check
   the Hookshop does. The copy names its source in `credit`, and an export writes that as `basedOn` in
-  `hud.json`. A Hookshop duplicate writes `basedOn` too.
+  `hud.json`. A Hookshop duplicate writes `basedOn` too. When the source has a `basedOn` of its own, the
+  copy takes that one, so the credit stays with the first author. `creditText` turns it into a sentence.
+- `exportHud` refuses a layout that belongs to an imported pack. A licence that allows no copy gives the
+  reason of `copyRefusal`.
 - A pack file opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
   The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
   the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It

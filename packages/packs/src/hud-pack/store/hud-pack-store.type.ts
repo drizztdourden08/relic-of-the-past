@@ -1,10 +1,12 @@
 /* @layer shared-storage @kind types */
+import type { BasedOn } from '@rotp/game-data';
 import type { HudLayout } from '@rotp/hud';
 import type { HudPackMeta, HudPackPart } from '@rotp/hub-contracts';
 
 interface HudPackSummary extends HudPackMeta {
   layoutId: string;
   parts: HudPackPart[];
+  basedOn?: BasedOn;
 }
 
 interface InstalledGlyphSet {

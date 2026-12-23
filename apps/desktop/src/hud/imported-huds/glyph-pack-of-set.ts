@@ -6,7 +6,7 @@ const glyphPackOfSet = (set: InstalledGlyphSet): GlyphPack => {
   const { id, name, fallbackPack, pictures } = set;
   const glyphs = Object.entries(pictures)
     .map(([position, fileKey]): [string, GlyphSource] => [position, { kind: 'custom', fileKey }]);
-  return { id, name, builtIn: true, fallbackPack, glyphs: Object.fromEntries(glyphs) as GlyphPack['glyphs'] };
+  return { id, name, builtIn: true, fallbackPack, glyphs: Object.fromEntries(glyphs) };
 };
 
 export { glyphPackOfSet };

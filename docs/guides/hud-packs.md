@@ -20,8 +20,12 @@ An imported HUD never replaces one of yours. It is read only. Choose **Make a co
 the pack does not have keeps its usual look.
 
 The licence of the pack decides if you may copy it. With "All rights reserved" the button is off, and the
-list says why. Your copy keeps the name, the author and the licence of the HUD it came from, and so does
-the file when you export it.
+list says why. Your copy keeps the name, the author and the licence of the first HUD it came from, and so
+does the file when you export it. A copy of a copy still names that first HUD. The lists show it as
+"Based on", with the name and the author.
+
+A pack with markup or an address in its texts, its name or its author is refused. The description may
+hold a plain `https` address.
 
 Delete it from the same list. A profile that used it goes back to the default HUD.
 

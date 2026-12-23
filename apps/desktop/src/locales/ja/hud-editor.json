@@ -614,6 +614,8 @@
   "packs.none": "読み込んだHUDはまだありません。",
   "packs.copy": "コピーを作る",
   "packs.about": "作者：{author}。{parts}",
+  "packs.based-on": "元のHUD：{name}（作者：{author}）",
+  "packs.based-on-name": "元のHUD：{name}",
   "packs.name-version": "{name} {version}",
   "packs.imported": "{name}を読み込みました。「ゲームで使う」で選べます。",
   "packs.copied": "{name}を作りました。編集できます。",

@@ -23,14 +23,23 @@ const hasTexts = (value: Record<string, unknown>): boolean => {
     && isText(author, short) && isText(version, short) && isText(license, short) && isText(description, long);
 };
 
-const isHudPackManifest = (value: unknown): value is HudPackManifest => {
-  if (!isRecord(value) || value.format !== HUD_PACK_FORMAT || !Number.isInteger(value.formatVersion)) return false;
-  return typeof value.id === 'string' && PACK_KEY_RE.test(value.id)
-    && hasTexts(value)
-    && (value.basedOn === undefined || isBasedOn(value.basedOn))
-    && isListOf(value.parts, HUD_PACK_PARTS.length, isPart)
-    && isListOf(value.glyphSets, MAX_GLYPH_SETS, isHudGlyphSet)
-    && isListOf(value.gameSprites, MAX_GAME_SPRITES, isSpriteName);
+const hasIdentity = (value: Record<string, unknown>): boolean => {
+  const { format, formatVersion, id } = value;
+  return format === HUD_PACK_FORMAT && Number.isInteger(formatVersion) && typeof id === 'string' && PACK_KEY_RE.test(id);
 };
+
+const hasLists = (value: Record<string, unknown>): boolean => {
+  const { parts, glyphSets, gameSprites } = value;
+  return isListOf(parts, HUD_PACK_PARTS.length, isPart)
+    && isListOf(glyphSets, MAX_GLYPH_SETS, isHudGlyphSet)
+    && isListOf(gameSprites, MAX_GAME_SPRITES, isSpriteName);
+};
+
+const isHudPackManifest = (value: unknown): value is HudPackManifest =>
+  isRecord(value)
+  && hasIdentity(value)
+  && hasTexts(value)
+  && (value.basedOn === undefined || isBasedOn(value.basedOn))
+  && hasLists(value);
 
 export { isHudPackManifest };

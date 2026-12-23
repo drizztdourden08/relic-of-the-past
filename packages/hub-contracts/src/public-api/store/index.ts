@@ -7,6 +7,7 @@ export { INSTALL_SCHEME } from '../../store/deep-link/deep-link.constants';
 export { formatInstallLink } from '../../store/deep-link/format-install-link';
 export { cardViewOf } from '../../store/home-types/card-view-of';
 export type { HomeSettings, HomeView, ItemCardView } from '../../store/home-types/home-types.type';
+export { folderPackInstaller } from '../../store/install/folder-pack-installer';
 export type { InstallProgress, PackInstaller } from '../../store/install/installer.type';
 export { basedOnOfPack } from '../../store/installed-types/based-on-of-pack';
 export type { InstalledOrigin, InstalledPack } from '../../store/installed-types/installed-types.type';

@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Field, Select, Text } from '@drizztdourden08/tessera/primitives';
+import { useLayoutAbout } from '@app/hooks/useLayoutAbout';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { useImportedHuds } from '@app/hud-layout-editing/useImportedHuds';
 import type { SchemeLayoutRowProps } from './slots-footer.type';
@@ -10,12 +11,13 @@ const SchemeLayoutRow = (props: SchemeLayoutRowProps) => {
   const { value, layouts, disabled = false, onChange } = props;
   const t = useT();
   const { describe } = useImportedHuds(layouts);
+  const aboutOf = useLayoutAbout(describe);
 
   const options = useMemo(() => layouts.map((layout) => ({
     value: layout.id,
     label: layout.builtIn ? layoutLabel(layout, t) : t('profiles:controls.layout.custom', { name: layout.name }),
-    description: describe(layout.id),
-  })), [describe, layouts, t]);
+    description: aboutOf(layout),
+  })), [aboutOf, layouts, t]);
 
   return (
     <Box className="modern-tab__layout">

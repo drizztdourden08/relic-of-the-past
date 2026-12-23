@@ -15,13 +15,13 @@ import { installedGlyphSets } from './installed-glyph-sets';
 import { isHudPackId } from './is-hud-pack-id';
 
 const installedPack = (id: string, manifest: HudPackManifest, stored: HudLayout): InstalledHudPack => {
-  const { name, author, version, license, description, gameSprites } = manifest;
+  const { name, author, version, license, description, gameSprites, basedOn } = manifest;
   const layoutId = hudPackLayoutId(id);
   const glyphSets = installedGlyphSets(id, manifest.glyphSets);
   const names = new Map(manifest.glyphSets.map((set, at) => [set.id, glyphSets[at]?.id ?? set.id]));
   return {
-    summary: { id, layoutId, name, author, version, license, description, parts: partsOfLayout(stored) },
-    layout: { ...withGlyphPacks(stored, names), id: layoutId, name, builtIn: true },
+    summary: { id, layoutId, name, author, version, license, description, parts: partsOfLayout(stored), basedOn },
+    layout: { ...withGlyphPacks(stored, names), id: layoutId, name, builtIn: true, credit: basedOn },
     glyphSets,
     gameSprites,
   };

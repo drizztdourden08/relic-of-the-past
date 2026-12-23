@@ -4,8 +4,7 @@ import { useT, useText } from '@drizztdourden08/brock-react';
 import { toast } from '@drizztdourden08/tessera/composites';
 import type { FailedDocument } from '@app/ipc';
 import { failedDocumentReason } from './failed-document-reason';
-
-const FAILED_TOAST_MS = 12000;
+import { FAILED_TOAST_MS } from './failed-document-toast.constants';
 
 const useFailedDocumentToast = (): ((failed: FailedDocument) => void) => {
   const t = useT();

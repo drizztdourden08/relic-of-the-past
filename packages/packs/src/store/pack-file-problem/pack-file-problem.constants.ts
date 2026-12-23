@@ -7,6 +7,7 @@ const PROBLEM_PATTERNS: readonly (readonly [RegExp, PackFileProblem])[] = [
   [/^This archive has no /, 'wrong-kind'],
   [/^This pack is made for /, 'wrong-kind'],
   [/^This pack declares format version (?:[2-9]|[1-9]\d+),/, 'newer'],
+  [/^This pack declares format version /, 'damaged'],
   [/^This names pack cannot be used\. format: [^;]*(?:$|; (?!id: ))/, 'newer'],
   [/^This names pack cannot be used\. /, 'damaged'],
   [/is missing its pack details or track list/, 'damaged'],

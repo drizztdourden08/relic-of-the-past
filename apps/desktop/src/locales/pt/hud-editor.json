@@ -614,6 +614,8 @@
   "packs.none": "Nenhum HUD importado ainda.",
   "packs.copy": "Fazer uma cópia",
   "packs.about": "De {author}. {parts}",
+  "packs.based-on": "Baseado em {name} de {author}",
+  "packs.based-on-name": "Baseado em {name}",
   "packs.name-version": "{name} {version}",
   "packs.imported": "{name} importado. Escolha-o em Usar no jogo.",
   "packs.copied": "{name} criado. Agora você pode editá-lo.",

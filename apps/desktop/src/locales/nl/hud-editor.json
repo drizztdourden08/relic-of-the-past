@@ -614,6 +614,8 @@
   "packs.none": "Nog geen HUD geïmporteerd.",
   "packs.copy": "Kopie maken",
   "packs.about": "Door {author}. {parts}",
+  "packs.based-on": "Gebaseerd op {name} van {author}",
+  "packs.based-on-name": "Gebaseerd op {name}",
   "packs.name-version": "{name} {version}",
   "packs.imported": "{name} geïmporteerd. Kies deze onder In het spel gebruiken.",
   "packs.copied": "{name} gemaakt. Je kunt deze nu bewerken.",

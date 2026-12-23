@@ -12,11 +12,11 @@ const copySourceOf = async (layout: HudLayout): Promise<CopySource | null> => {
   const id = hudPackIdOfLayout(layout.id);
   if (id === null) return null;
   const installed = await installedHud(id);
-  if (installed) return { license: installed.origin.license, credit: basedOnOfPack(installed) };
   const pack = await getHudPack(platformFiles(), id);
+  if (installed) return { license: installed.origin.license, credit: pack?.summary.basedOn ?? basedOnOfPack(installed) };
   if (!pack) throw new LocalizedError(msg('hud-editor:packs.problem.missing'));
-  const { name, author, license, version } = pack.summary;
-  return { license, credit: { itemId: id, name, author, license, semver: version } };
+  const { name, author, license, version, basedOn } = pack.summary;
+  return { license, credit: basedOn ?? { itemId: id, name, author, license, semver: version } };
 };
 
 export { copySourceOf };

@@ -1,8 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { HUD_PACK_FILES } from '@rotp/hub-contracts';
 import { HUD_PACK_LIMITS } from '../hud-pack.constants';
-
-const PICTURE_ENTRY_RE = /^glyphs\/[A-Za-z0-9_-]{1,120}\.(?:png|jpg|jpeg|gif|webp)$/;
+import { PICTURE_ENTRY_RE } from './entry-limit.constants';
 
 const entryLimit = (name: string): number | null => {
   if (name === HUD_PACK_FILES.manifest) return HUD_PACK_LIMITS.manifestBytes;

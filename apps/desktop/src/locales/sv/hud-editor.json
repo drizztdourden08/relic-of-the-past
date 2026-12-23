@@ -614,6 +614,8 @@
   "packs.none": "Ingen HUD importerad än.",
   "packs.copy": "Gör en kopia",
   "packs.about": "Av {author}. {parts}",
+  "packs.based-on": "Baserat på {name} av {author}",
+  "packs.based-on-name": "Baserat på {name}",
   "packs.name-version": "{name} {version}",
   "packs.imported": "Importerade {name}. Välj den under Använd i spelet.",
   "packs.copied": "Skapade {name}. Du kan redigera den nu.",

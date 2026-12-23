@@ -9,6 +9,8 @@ import type { FactRow, VersionDetailsProps } from './VersionDetails.type';
 
 const yesNo = (value: boolean) => (value ? 'yes' : 'no');
 
+const orDash = (value: string) => value || '-';
+
 const factRows = (facts: KindFacts): FactRow[] => {
   switch (facts.kind) {
     case 'music': return [
@@ -20,7 +22,7 @@ const factRows = (facts: KindFacts): FactRow[] => {
     ];
     case 'character': return [
       { label: 'title', value: facts.title },
-      { label: 'drawn by', value: facts.author || '-' },
+      { label: 'drawn by', value: orDash(facts.author) },
     ];
     case 'language': return [
       { label: 'title', value: facts.title },
@@ -30,12 +32,12 @@ const factRows = (facts: KindFacts): FactRow[] => {
     case 'names': return [
       { label: 'title', value: facts.title },
       { label: 'names', value: String(facts.count) },
-      { label: 'languages', value: facts.languages.join(', ') || '-' },
+      { label: 'languages', value: orDash(facts.languages.join(', ')) },
     ];
     case 'hud': return [
       { label: 'title', value: facts.title },
-      { label: 'made by', value: facts.author || '-' },
-      { label: 'parts', value: facts.parts.map((part) => HUD_PART_LABELS[part]).join(', ') || '-' },
+      { label: 'made by', value: orDash(facts.author) },
+      { label: 'parts', value: orDash(facts.parts.map((part) => HUD_PART_LABELS[part]).join(', ')) },
     ];
     default: return [];
   }

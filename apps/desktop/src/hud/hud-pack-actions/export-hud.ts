@@ -5,7 +5,9 @@ import { BUILT_IN_GLYPH_PACKS } from '@rotp/input-mapping';
 import type { GlyphPack } from '@rotp/input-mapping';
 import { contentOfSource, slugHudPackId, writeHudPack } from '@rotp/packs';
 import type { HudPackPictureSet } from '@rotp/packs';
+import { LocalizedError } from '@app/storage/localized-error';
 import { allGlyphPacks, readGlyphPictures } from '../custom-glyph-store';
+import { exportRefusal } from './export-refusal';
 import { fallbackPackId } from './fallback-pack-id';
 import { usedGlyphPacks } from './used-glyph-packs';
 import { withProblemText } from './with-problem-text';
@@ -18,6 +20,8 @@ const setOfPack = async (pack: GlyphPack): Promise<HudPackPictureSet> => ({
 });
 
 const exportHud = (layout: HudLayout, facts: Omit<HudPackMeta, 'id'>): Promise<Uint8Array> => withProblemText(async () => {
+  const refusal = await exportRefusal(layout);
+  if (refusal) throw new LocalizedError(refusal);
   const shipped = new Set(BUILT_IN_GLYPH_PACKS.map((pack) => pack.id));
   const own = (await allGlyphPacks()).filter((pack) => !shipped.has(pack.id));
   const glyphSets = await Promise.all(usedGlyphPacks(layout, own).map(setOfPack));
