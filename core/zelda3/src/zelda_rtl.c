@@ -668,6 +668,7 @@ static void ConfigurePpuSideSpace() {
   g_render_extra_right = (int)g_zenv.ppu->extraRightCur;
   g_render_extra_top = (int)g_zenv.ppu->extraTopCur;
   g_render_extra_bottom = (int)g_zenv.ppu->extraBottomCur;
+  GameHook_EntranceFadeView();
 }
 
 // Hands the renderer the iris edges for the next content row, moved with the camera lock so the circle
