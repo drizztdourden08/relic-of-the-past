@@ -18,7 +18,7 @@ const PauseTextColumn = (props: PauseTextColumnProps) => {
       alignItems: 'center',
     }}>
       {lines.map((line, index) => (
-        <PauseText key={index} text={line} scale={scale} size={size} dim={dim} spritesBase={spritesBase} />
+        <PauseText key={index} text={line} scale={scale} size={size} stacked={index > 0} dim={dim} spritesBase={spritesBase} />
       ))}
     </HudBox>
   );

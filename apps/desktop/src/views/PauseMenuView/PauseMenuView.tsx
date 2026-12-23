@@ -7,6 +7,7 @@ import { PauseAbilitiesPanel } from '../../compounds/PauseAbilitiesPanel';
 import { useBottlePhase } from './behavior/useBottlePhase';
 import { useMenuScale } from './behavior/useMenuScale';
 import { useMenuSelection } from './behavior/useMenuSelection';
+import { usePauseWords } from './behavior/usePauseWords';
 import { BottleColumn } from './sub-components/BottleColumn';
 import { StatusPanels } from './sub-components/StatusPanels';
 import type { PauseMenuViewProps } from './PauseMenuView.type';
@@ -18,6 +19,7 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
   const { spritesBase } = config;
   const selection = useMenuSelection(data);
   const bottle = useBottlePhase(selection.isBottleSelected);
+  const words = usePauseWords();
   const tile = 8 * scale;
 
   return (
@@ -35,6 +37,7 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
           items={selection.displayItems}
           selectedIndex={selection.selectedSaveIdx}
           staticSelection={selection.isBottleSelected}
+          headings={words.headings}
           spritesBase={spritesBase}
           scale={scale}
           className="pause-menu__items"
@@ -50,7 +53,9 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
         />
 
         <BottleColumn data={data} bottleSlot={selection.bottleSlot} bottle={bottle} scale={scale} spritesBase={spritesBase} />
-        {bottle.showNormalPanels && <StatusPanels data={data} scale={scale} spritesBase={spritesBase} />}
+        {bottle.showNormalPanels && (
+          <StatusPanels data={data} headings={words.headings} scale={scale} spritesBase={spritesBase} />
+        )}
 
         <PauseAbilitiesPanel
           gloves={data.gloves}
@@ -58,6 +63,8 @@ const PauseMenuView = ({ slideTransform, slideTransition }: PauseMenuViewProps =
           flippers={data.flippers}
           moonPearl={data.moonPearl}
           abilityFlags={selection.abilityFlags}
+          headings={words.headings}
+          abilityWords={words.abilities}
           spritesBase={spritesBase}
           scale={scale}
           className="pause-menu__abilities"

@@ -1,9 +1,10 @@
 /* @layer renderer-hud @kind constants */
 import { HUD_EDGE_INSET, VITALS_RESERVE } from '@rotp/hud';
 import { SDL_AXIS } from '@rotp/game-data';
-import type { GearLadderKind, PauseScreen, PauseSection, HeroPose, OutfitId } from '@rotp/game-data';
+import type { GearLadderKind, PauseSection, HeroPose, OutfitId } from '@rotp/game-data';
 import type { SdlPosition } from '@rotp/input-mapping';
 import type { GearSection } from '../../compounds/PauseGearScreen';
+import type { PauseHintId } from '../PauseMenuView';
 import type { BrowsingView } from './EnhancedPauseView.type';
 
 const MENU_INSET = HUD_EDGE_INSET;
@@ -14,29 +15,8 @@ const SCREEN_Y = 56;
 const CLUSTER_INSET = 8;
 const CLUSTER_TOP = 8;
 
-const SCREEN_TABS: readonly { id: PauseScreen; label: string }[] = [
-  { id: 'items', label: 'ITEMS' },
-  { id: 'gear', label: 'GEAR' },
-  { id: 'status', label: 'STATUS' },
-];
-
-const GEAR_LABELS = { sword: 'BLADE', shield: 'GUARD', mail: 'ARMOR', bow: 'ARROWS', passive: 'HELD' } as const;
-
-const ASSIGN_HINT = 'PRESS A BUTTON TO ASSIGN';
-const REFUSE_HINT = 'NOT FOUND YET';
-const GEAR_HINT = 'FADED TIERS ARE NOT FOUND YET';
 const HINT_COLUMNS = 16;
-const ASSIGN_BLADE_HINT = 'PRESS A BUTTON TO ASSIGN THE BLADE';
-const ASSIGN_ACTION_HINT = 'PRESS A BUTTON TO ASSIGN THE ACTION';
 const REFUSE_MS = 1600;
-
-const LEGEND_VERBS = {
-  screen: 'SCREEN', move: 'MOVE', cancel: 'BACK', close: 'CLOSE', assign: 'ASSIGN',
-} as const;
-
-const CONFIRM_VERBS = { equip: 'EQUIP', unequip: 'REMOVE', exit: 'ACTIVATE' } as const;
-
-const ANY_BUTTON = 'ANY';
 
 const SECTION_OF: Record<GearLadderKind, GearSection> = {
   sword: 'sword', shield: 'shield', mail: 'mail', bow: 'bow',
@@ -54,9 +34,9 @@ const STICK_OF_AXIS: Record<number, SdlPosition> = {
   [SDL_AXIS.RIGHT_X]: 'RIGHT_X', [SDL_AXIS.RIGHT_Y]: 'RIGHT_Y',
 };
 
-const GEAR_HINTS: Partial<Record<PauseSection, string>> = {
-  sword: ASSIGN_BLADE_HINT,
-  passive: ASSIGN_ACTION_HINT,
+const GEAR_HINTS: Partial<Record<PauseSection, PauseHintId>> = {
+  sword: 'assignBlade',
+  passive: 'assignAction',
 };
 
 const DUNGEON_RECORDS: readonly string[] = ['item-052', 'item-038', 'item-051'];
@@ -70,8 +50,7 @@ const GAME_FPS = 60;
 const AT_REST: HeroPose = { action: 0x00, frame: 0, facing: 1, offsetX: 0, offsetY: 0 };
 
 export {
-  ANY_BUTTON, ARMOUR_OUTFITS, ASSIGN_HINT, AT_REST, CLUSTER_INSET, CLUSTER_TOP,
-  CONFIRM_VERBS, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINT, GEAR_HINTS, GEAR_LABELS, HINT_COLUMNS, LEGEND_VERBS,
-  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, REFUSE_HINT, REFUSE_MS, SCREEN_TABS, SCREEN_Y, SECTION_OF,
+  ARMOUR_OUTFITS, AT_REST, CLUSTER_INSET, CLUSTER_TOP, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINTS, HINT_COLUMNS,
+  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, REFUSE_MS, SCREEN_Y, SECTION_OF,
   STICK_OF_AXIS, TABS_X, TABS_Y, TOP_BIT,
 };

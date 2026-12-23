@@ -5,13 +5,13 @@ import { PauseStatusRow } from './sub-components/PauseStatusRow';
 import { StatusActions } from './sub-components/StatusActions';
 import { StatusIconRows } from './sub-components/StatusIconRows';
 import { StatusLife } from './sub-components/StatusLife';
-import { MAGIC_ROW_DROP, MAGIC_Y, ROW_LABELS, STATUS_BOX_COLS, STATUS_BOX_ROWS } from './PauseStatusScreen.constants';
+import { MAGIC_ROW_DROP, MAGIC_Y, STATUS_BOX_COLS, STATUS_BOX_ROWS } from './PauseStatusScreen.constants';
 import type { PauseStatusScreenProps } from './PauseStatusScreen.type';
 
 const PauseStatusScreen = (props: PauseStatusScreenProps) => {
   const {
     healthCurrent, healthCapacity, heartMode, armor = 0, heartPieces, magic, halfMagic,
-    pendants, crystals, dungeonItems, cursor, scale, spritesBase, onFocusAction, onConfirm,
+    pendants, crystals, dungeonItems, labels, cursor, scale, spritesBase, onFocusAction, onConfirm,
   } = props;
 
   return (
@@ -28,12 +28,13 @@ const PauseStatusScreen = (props: PauseStatusScreenProps) => {
         heartMode={heartMode}
         armor={armor}
         heartPieces={heartPieces}
+        piecesLabel={labels.rows.pieces}
         scale={scale}
         spritesBase={spritesBase}
       />
 
       <PauseStatusRow
-        label={ROW_LABELS.magic} top={MAGIC_Y} valueTop={MAGIC_ROW_DROP}
+        label={labels.rows.magic} top={MAGIC_Y} valueTop={MAGIC_ROW_DROP}
         scale={scale} spritesBase={spritesBase}
       >
         <HudMagicBar value={magic} halfMagic={halfMagic} scale={scale} />
@@ -43,11 +44,13 @@ const PauseStatusScreen = (props: PauseStatusScreenProps) => {
         pendants={pendants}
         crystals={crystals}
         dungeonItems={dungeonItems}
+        labels={labels.rows}
         scale={scale}
         spritesBase={spritesBase}
       />
 
       <StatusActions
+        labels={labels.actions}
         cursor={cursor}
         scale={scale}
         spritesBase={spritesBase}

@@ -3,6 +3,13 @@ import type { HeartMode } from '../../primitives/HudHeart';
 
 type PauseAction = 'continue' | 'save-quit';
 
+type PauseStatusRowId = 'pieces' | 'magic' | 'pendants' | 'crystals' | 'dungeon';
+
+interface PauseStatusLabels {
+  rows: Readonly<Record<PauseStatusRowId, string>>;
+  actions: Readonly<Record<PauseAction, string>>;
+}
+
 interface DungeonItemCell {
   sprite: string;
   owned: boolean;
@@ -19,6 +26,7 @@ interface PauseStatusScreenProps {
   pendants: number;
   crystals: number;
   dungeonItems: readonly DungeonItemCell[];
+  labels: PauseStatusLabels;
   cursor: number;
   scale: number;
   spritesBase: string;
@@ -32,6 +40,7 @@ interface StatusLifeProps {
   heartMode: HeartMode;
   armor: number;
   heartPieces: number;
+  piecesLabel: string;
   scale: number;
   spritesBase: string;
 }
@@ -40,11 +49,13 @@ interface StatusIconRowsProps {
   pendants: number;
   crystals: number;
   dungeonItems: readonly DungeonItemCell[];
+  labels: PauseStatusLabels['rows'];
   scale: number;
   spritesBase: string;
 }
 
 interface StatusActionsProps {
+  labels: PauseStatusLabels['actions'];
   cursor: number;
   scale: number;
   spritesBase: string;
@@ -53,5 +64,5 @@ interface StatusActionsProps {
 }
 
 export type {
-  DungeonItemCell, PauseAction, PauseStatusScreenProps, StatusActionsProps, StatusIconRowsProps, StatusLifeProps,
+  DungeonItemCell, PauseAction, PauseStatusLabels, PauseStatusScreenProps, StatusActionsProps, StatusIconRowsProps, StatusLifeProps,
 };

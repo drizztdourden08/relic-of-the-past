@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { PauseScreen, PauseSection } from '@rotp/game-data';
 import type { HeartMode } from '../../../../primitives/HudHeart';
-import type { DungeonItemCell } from '../../../../compounds/PauseStatusScreen';
+import type { DungeonItemCell, PauseStatusLabels } from '../../../../compounds/PauseStatusScreen';
 import type { GearModel, ItemModel } from '../../EnhancedPauseView.type';
 
 interface StatusVitals {
@@ -25,6 +25,8 @@ interface PauseScreenHostProps {
   vitals: StatusVitals;
   heartMode: HeartMode;
   hintLines: readonly string[];
+  passiveLabel: string;
+  statusLabels: PauseStatusLabels;
   scale: number;
   spritesBase: string;
   onFocus: (screen: PauseScreen, section: PauseSection, cursor: number) => void;

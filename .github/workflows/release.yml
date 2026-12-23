@@ -1213,6 +1213,7 @@ jobs:
             echo "## Downloads"
             echo ""
             stub "artifacts/release-windows/*-windows-setup.exe" "Windows installer (.exe), a small download that installs and updates itself" "artifacts/release-windows/*-windows-payload.exe" "Windows setup (.exe) of this pre-release, which updates itself"
+            link "artifacts/release-windows/*-windows-portable.zip" "Windows portable (.zip), unpack and run, no install"
             link "artifacts/release-macos/*.dmg" "macOS disk image (.dmg)"
             link "artifacts/release-linux/*.AppImage" "Linux AppImage, updates itself"
             link "artifacts/release-linux/*.deb" "Debian package (.deb)"

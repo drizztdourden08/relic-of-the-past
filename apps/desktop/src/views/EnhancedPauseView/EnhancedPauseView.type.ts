@@ -7,6 +7,7 @@ import type { DungeonItemCell } from '../../compounds/PauseStatusScreen';
 import type { NavLegendEntry } from '../../compounds/PauseNavLegend';
 import type { HeartMode } from '../../primitives/HudHeart';
 import type { PlacedLayout } from '../HudLayoutView/HudLayoutView.type';
+import type { PauseScreenWords } from '../PauseMenuView';
 import type { StatusVitals } from './sub-components/PauseScreenHost/PauseScreenHost.type';
 
 interface EnhancedPauseViewProps {
@@ -33,6 +34,10 @@ interface ItemModel {
   bottles: readonly ItemCell[];
   nameLines: readonly string[];
 }
+
+type LegendWords = PauseScreenWords['legend'];
+
+type HintWords = PauseScreenWords['hints'];
 
 interface LegendRow {
   id: string;
@@ -83,6 +88,7 @@ interface PauseNavigation {
   assign: (slot: SlotIndex) => void;
   move: PauseCursor;
   legend: NavLegendEntry[];
+  words: PauseScreenWords;
 }
 
 interface PauseScreenLayerProps {
@@ -100,6 +106,7 @@ interface PauseButtonClusterProps {
 }
 
 export type {
-  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HeroWearing, ItemModel, LegendRow, PauseAssign,
+  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HeroWearing, HintWords, ItemModel, LegendRow,
+  LegendWords, PauseAssign,
   PauseButtonClusterProps, PauseCursor, PauseNavigation, PauseScreenLayerProps, PauseVitals, ScreenPoint,
 };
