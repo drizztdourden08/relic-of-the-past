@@ -635,6 +635,78 @@
           }
         }
       }
+    },
+    "quick-cell": {
+      "node": {
+        "kind": "container",
+        "id": "quick-cell",
+        "layout": "grid",
+        "columns": [{"px": 42.5}],
+        "rows": [{"px": 48}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 42.5}, "h": {"px": 48}},
+        "children": [
+          {
+            "kind": "container",
+            "id": "quick-tile",
+            "layout": "grid",
+            "columns": [{"px": 33.3}],
+            "rows": [{"px": 33.3}],
+            "justifyItems": "start",
+            "alignItems": "start",
+            "size": {
+              "w": {"px": {"from": "data", "expr": "33.3 + 12 * focused"}},
+              "h": {"px": {"from": "data", "expr": "33.3 + 12 * focused"}}
+            },
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "center",
+            "alignSelf": "center",
+            "states": [{"if": "focused == 1", "scale": 1.36}],
+            "children": [
+              {
+                "kind": "element",
+                "id": "quick-frame",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": "fill"},
+                "style": {"background": "$tile", "border": {"width": 0.6, "color": "$line"}, "radius": 0.5},
+                "place": {"column": 1, "row": 1},
+                "states": [
+                  {
+                    "if": "focused == 1",
+                    "style": {"background": "$accent-back", "border": {"width": 0.8, "color": "$accent"}}
+                  }
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "quick-picture",
+                "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                "size": {"w": {"px": 17}, "h": {"px": 17}},
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "center",
+                "alignSelf": "center"
+              },
+              {
+                "kind": "element",
+                "id": "quick-count",
+                "element": {
+                  "type": "text",
+                  "value": {"from": "data", "expr": "amount"},
+                  "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
+                  "color": "$ink",
+                  "align": "end"
+                },
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "end",
+                "alignSelf": "end",
+                "margin": {"right": 1.5, "bottom": 0.5},
+                "visible": {"from": "data", "expr": "has_amount == 1"}
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "screen": {
@@ -2079,7 +2151,7 @@
                           "kind": "container",
                           "id": "log-row",
                           "layout": "grid",
-                          "columns": [{"px": 16.6}, "fill", {"px": 32.4}],
+                          "columns": [{"px": 16.6}, "fill", "auto"],
                           "rows": [{"px": 22.6}],
                           "justifyItems": "start",
                           "alignItems": "start",
@@ -2418,7 +2490,7 @@
                   "kind": "container",
                   "id": "pendant-row",
                   "direction": "row",
-                  "gap": {"x": 10, "y": 6},
+                  "gap": {"x": 10, "y": 2},
                   "align": "center",
                   "children": [
                     {
@@ -2449,10 +2521,12 @@
                                 "value": "{item.name}",
                                 "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 500},
                                 "color": "$ink",
-                                "align": "center"
+                                "align": "center",
+                                "wrap": true
                               },
                               "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "max": {"w": 66}
+                              "max": {"w": 66},
+                              "size": {"h": {"px": 15.6}}
                             }
                           ]
                         }
@@ -2464,7 +2538,8 @@
                   "place": {"column": 1, "row": 1},
                   "wrap": true,
                   "justify": "center",
-                  "size": {"w": "fill", "h": {"px": 84}}
+                  "size": {"w": "fill", "h": {"px": 93.2}},
+                  "margin": {"top": 7.8}
                 }
               ]
             }
@@ -2594,17 +2669,19 @@
                               "element": {
                                 "type": "text",
                                 "value": "{item.name}",
-                                "face": {"from": "font", "family": "sans", "size": 5.5, "weight": 500},
+                                "face": {"from": "font", "family": "sans", "size": 5, "weight": 500},
                                 "color": "$ink",
-                                "align": "center"
+                                "align": "center",
+                                "wrap": true
                               },
                               "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "max": {"w": 56},
-                              "size": {"w": "fill"}
+                              "size": {"w": "fill", "h": {"px": 12}}
                             }
                           ],
                           "size": {"w": {"pct": 41}},
-                          "max": {"w": 56}
+                          "max": {"w": 56},
+                          "min": {"w": {"from": "data", "expr": "44 + 11 * (index == 3) + 2 * (index == 6)"}},
+                          "margin": {"top": 5.4}
                         }
                       }
                     }
@@ -5067,7 +5144,7 @@
     "exit": {"properties": ["opacity"], "duration": 120, "easing": "ease-in"}
   },
   "quick": {
-    "list": {"from": "items", "where": "owned == 1"},
+    "list": [{"from": "items", "where": "owned == 1"}, {"from": "medallions", "where": "owned == 1"}],
     "root": {
       "kind": "container",
       "id": "quick",
@@ -5086,90 +5163,41 @@
           "justify": "center",
           "size": {"w": "fill", "h": {"px": 48}},
           "place": {"column": 1, "row": 1},
-          "margin": {"top": 103.3, "left": 8, "right": 8},
+          "margin": {"top": 103.3, "left": 6, "right": 6},
           "children": [
             {
               "kind": "element",
-              "id": "quick-list",
+              "id": "quick-items",
               "element": {
                 "type": "repeat",
                 "list": {"from": "items", "where": "owned == 1"},
                 "child": {
-                  "kind": "container",
-                  "id": "quick-cell",
-                  "layout": "grid",
-                  "columns": [{"px": 42.5}],
-                  "rows": [{"px": 48}],
-                  "justifyItems": "start",
-                  "alignItems": "start",
+                  "kind": "element",
+                  "id": "quick-item",
+                  "element": {"type": "part", "name": "quick-cell"},
                   "size": {"w": {"px": 42.5}, "h": {"px": 48}},
-                  "focus": {"start": "index == 0"},
-                  "children": [
-                    {
-                      "kind": "container",
-                      "id": "quick-tile",
-                      "layout": "grid",
-                      "columns": [{"px": 33.3}],
-                      "rows": [{"px": 33.3}],
-                      "justifyItems": "start",
-                      "alignItems": "start",
-                      "size": {"w": {"px": 33.3}, "h": {"px": 33.3}},
-                      "place": {"column": 1, "row": 1},
-                      "justifySelf": "center",
-                      "alignSelf": "center",
-                      "states": [{"if": "focused == 1", "scale": 1.36}],
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "quick-frame",
-                          "element": {"type": "spacer"},
-                          "size": {"w": "fill", "h": "fill"},
-                          "style": {
-                            "background": "$tile",
-                            "border": {"width": 0.6, "color": "$line"},
-                            "radius": 0.5
-                          },
-                          "place": {"column": 1, "row": 1},
-                          "states": [
-                            {
-                              "if": "focused == 1",
-                              "style": {"background": "$accent-back", "border": {"width": 0.8, "color": "$accent"}}
-                            }
-                          ]
-                        },
-                        {
-                          "kind": "element",
-                          "id": "quick-picture",
-                          "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
-                          "size": {"w": {"px": 17}, "h": {"px": 17}},
-                          "place": {"column": 1, "row": 1},
-                          "justifySelf": "center",
-                          "alignSelf": "center"
-                        },
-                        {
-                          "kind": "element",
-                          "id": "quick-count",
-                          "element": {
-                            "type": "text",
-                            "value": {"from": "data", "expr": "amount"},
-                            "face": {"from": "font", "family": "sans", "size": 6.5, "weight": 600},
-                            "color": "$ink",
-                            "align": "end"
-                          },
-                          "place": {"column": 1, "row": 1},
-                          "justifySelf": "end",
-                          "alignSelf": "end",
-                          "margin": {"right": 1.5, "bottom": 0.5},
-                          "visible": {"from": "data", "expr": "has_amount == 1"}
-                        }
-                      ]
-                    }
-                  ]
+                  "focus": {"start": "index == 0"}
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "id": "quick-medallions",
+              "element": {
+                "type": "repeat",
+                "list": {"from": "medallions", "where": "owned == 1"},
+                "child": {
+                  "kind": "element",
+                  "id": "quick-medallion",
+                  "element": {"type": "part", "name": "quick-cell"},
+                  "size": {"w": {"px": 42.5}, "h": {"px": 48}},
+                  "focus": {"start": "index == 0"}
                 }
               }
             }
           ],
-          "max": {"w": 297.5}
+          "max": {"w": 301.5},
+          "padding": {"left": 2, "right": 2}
         },
         {
           "kind": "container",
