@@ -18,6 +18,9 @@
 // shift that belongs to that scene, so the markers leave their spots by an amount that changes with
 // the lock and with where the player stands. GameHook_WorldMapPictureIsUp names the map frames of both
 // submodules, so ConfigurePpuSideSpace sizes them alike.
+//
+// All of it sits behind kFeatures0_WidescreenVisualFixes. With the gate off the flute's map keeps the
+// outdoor frame and its shifted markers, and the zoomed-in map keeps the 72 pixel reach.
 
 // overworld_map_state from which the player's map is on screen: WorldMap_Brighten and later.
 #define WORLD_MAP_STATE_BRIGHTEN 4
@@ -25,6 +28,10 @@
 // The reach past the frame's side the zoomed-in map has always given its markers under
 // kFeatures0_ExtendScreen64.
 #define WORLD_MAP_MARKER_REACH 0x48
+
+bool GameHook_FluteMapHoldsMapFrame(void) {
+  return (enhanced_features0 & kFeatures0_WidescreenVisualFixes) != 0;
+}
 
 bool GameHook_WorldMapPictureIsUp(void) {
   if (main_module_index != MODULE_MENU)
@@ -34,7 +41,7 @@ bool GameHook_WorldMapPictureIsUp(void) {
   // The flute's map sets background mode 7 when its fade out ends and gives it up when
   // WorldMap_RestoreGraphics finishes, so the mode names the frames the picture is up. The states after
   // that load and fade in the landing screen, which is an outdoor scene again.
-  return submodule_index == MENU_SUB_FLUTE_MAP && BGMODE_copy == 7;
+  return submodule_index == MENU_SUB_FLUTE_MAP && BGMODE_copy == 7 && GameHook_FluteMapHoldsMapFrame();
 }
 
 // The zoomed-in map is larger than the frame, so part of it sits in the side space of a wide view. The
@@ -44,6 +51,8 @@ bool GameHook_WorldMapPictureIsUp(void) {
 // WorldMap_AddSprite writes the x with OamSetX, which carries the bits above the ninth for a wide view,
 // so a marker a full budget past either edge is still placed at its true x.
 int GameHook_WorldMapMarkerSideReach(void) {
+  if (!(enhanced_features0 & kFeatures0_WidescreenVisualFixes))
+    return WORLD_MAP_MARKER_REACH;
   int budget = g_oam_wide_budget;
   return budget > WORLD_MAP_MARKER_REACH ? budget : WORLD_MAP_MARKER_REACH;
 }
