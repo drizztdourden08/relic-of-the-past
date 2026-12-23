@@ -12,7 +12,7 @@ import type { StageColumnProps } from './StageColumn.type';
 
 const StageColumn = (props: StageColumnProps) => {
   const { editor } = props;
-  const { placed, own, words, sample,preview, ground, setGround, edits, root } = editor;
+  const { placed, own, words, sample, menu, preview, ground, setGround, edits, root } = editor;
   const { hidden } = useNodeMarks(root.doc);
   const editorStep = useHudEditorViewStore((s) => s.editorStep);
   const setEditorStep = useHudEditorViewStore((s) => s.setEditorStep);
@@ -27,6 +27,7 @@ const StageColumn = (props: StageColumnProps) => {
         drawn={(preview.sample.isMenuOpen ? placed.rest : placed.all).filter((entry) => !hidden.isOn(entry.id))}
         sample={sample}
         words={words}
+        menu={menu}
         ground={ground}
         doc={root.doc}
         edits={edits}

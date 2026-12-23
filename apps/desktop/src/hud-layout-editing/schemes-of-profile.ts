@@ -11,6 +11,7 @@ const schemesOfProfile = (profile: InputProfile): EditorScheme[] => {
     id: profile.id,
     name: profile.name,
     deviceType: profile.deviceType,
+    core: modern.core,
     slots: effectiveSlots({
       core: modern.core,
       keyboard: profile.deviceType === 'keyboard',
