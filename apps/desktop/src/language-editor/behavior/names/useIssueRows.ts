@@ -1,18 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
-import type { EntryIssue, FitResult } from '@rotp/languages';
+import type { FitResult } from '@rotp/languages';
 import type { FitReportRow, SetNames } from '@rotp/design/packs';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { useT } from '@drizztdourden08/brock-react';
 import type { EntryIssueMap } from '../../language-editor.type';
+import { issueText } from '../entry-words';
 import { fitStatusText } from './fit-status-text';
 import { FIT_TONES, ISSUE_ROW_CAP } from './names.constants';
-
-const issueText = (t: I18n['t'], issue: EntryIssue): string => {
-  if (issue.kind === 'char-not-in-alphabet') return t('language-editor:issues.char', { ch: issue.ch });
-  if (issue.kind === 'ref-unresolved') return t('language-editor:issues.ref-unresolved', { key: issue.key });
-  return t('language-editor:issues.ref-unknown-form', { key: issue.key, form: issue.form });
-};
 
 const labelsOf = (names: SetNames, keys: string[]): string => (
   keys.map((key) => names.index.get(key)?.declaration.label ?? key).join(', ')
@@ -47,7 +42,8 @@ const useIssueRows = (issues: EntryIssueMap, fits: FitResult[], names: SetNames)
       }));
     }
     fits.forEach((fit, at) => rows.push(fitRow(t, names, fit, at)));
-    return { rows: rows.slice(0, ISSUE_ROW_CAP), hidden: Math.max(0, rows.length - ISSUE_ROW_CAP), total: rows.length };
+    const problems = rows.filter((row) => row.tone === 'danger' || row.tone === 'warning').length;
+    return { rows: rows.slice(0, ISSUE_ROW_CAP), hidden: Math.max(0, rows.length - ISSUE_ROW_CAP), total: problems };
   }, [t, issues, fits, names]);
 };
 

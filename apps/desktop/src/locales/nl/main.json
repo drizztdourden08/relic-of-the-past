@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "ROM-bestand niet gevonden: {file}",
+  "unsaved.message": "De taaleditor heeft tekst die niet is opgeslagen.",
+  "unsaved.detail": "Er was geen ruimte voor een kopie. Als je nu sluit, gaat die tekst verloren.",
+  "unsaved.stay": "Terug",
+  "unsaved.leave": "Toch sluiten",
   "documents.tooLarge": "Het bestand is groter dan een pakket mag zijn",
   "hub.signIn.cannotStore": "Dit systeem kan een aanmelding niet versleuteld bewaren.",
   "hub.token.noContext": "De aanmeldopslag is nog niet gereed.",

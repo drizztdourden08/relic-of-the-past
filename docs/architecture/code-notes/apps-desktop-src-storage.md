@@ -23,8 +23,17 @@ which belongs off the UI thread.
 - A supplement whose cartridge is gone must not linger as a stale sidecar.
 - After a bake, anything already running booted with the previous blob and is now behind,
   so the game assets store is told.
-- `recompileAll` rebuilds every ROM that already has a cached `.dat`, after a language set
-  changes.
+- A text change leaves a mark for each ROM it makes old: a small file under `assets/rebuild/<rom>/`.
+  `changeText` marks before the write and again after it, so a crash in between still leaves a mark.
+  Every `.dat` holds every language set, so a set change marks all ROMs; a names pack change marks
+  only the ROMs of the profiles that apply it.
+- A build reads the marks before it reads its inputs and clears only those marks after the `.dat` is
+  written. A change that lands during a build keeps its own mark, so the ROM is built once more.
+- Builds of one ROM run one after the other (`queueRom`), so an older result never lands last.
+- An autosave asks `rebuildSoon` for the ROMs whose profiles use the set. Several saves in a row end
+  in one build after the last one. Adding, removing or importing a set waits for `rebuildRoms`.
+- `settleAssets` runs before a profile starts: it builds a marked, missing or old blob, or returns at
+  once. The main window also rebuilds every marked ROM when it opens.
 - The worker also reads the ROM's own language and bakes it as index 0, the default (a stored
   set with that id wins, so edits reach the default). The result carries that language back and
   `storeAssetSet` keeps it as a stored set when it is missing, so importing a ROM adds its language

@@ -5,6 +5,7 @@ export { extractLanguageFromUrl } from './extract-language-from-url';
 export { deleteLanguage } from './delete-language';
 export { getLanguageSet } from './get-language-set';
 export { saveLanguageSet } from './save-language-set';
+export { settleLanguageSet } from './settle-language-set';
 export { listLanguageSets } from './list-language-sets';
 export { createLanguageSet } from './create-language-set';
 export { duplicateLanguageSet } from './duplicate-language-set';

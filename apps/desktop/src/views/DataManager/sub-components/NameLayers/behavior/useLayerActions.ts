@@ -3,10 +3,8 @@ import { useCallback } from 'react';
 import { getPlatform, useT } from '@drizztdourden08/brock-react';
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
 import { RNAMES_EXTENSION, setWithPackNames } from '@rotp/languages';
-import { extractAssets } from '@app/storage/assets-store';
 import { duplicateLanguageSet, getLanguageSet, listLanguageSets, saveLanguageSet } from '@app/storage/languages-store';
-import { exportNamesPack } from '@app/storage/names-packs-store';
-import { updateProfile } from '@app/storage/profile-store';
+import { exportNamesPack, setProfilePacks } from '@app/storage/names-packs-store';
 import { usePackWork } from '../../pack-work';
 import type { LayerActionsParams } from '../NameLayers.type';
 import { readPacks } from './read-packs';
@@ -23,16 +21,14 @@ const useLayerActions = ({ packId, profile, order, onSetCreated }: LayerActionsP
 
   const apply = useCallback(() => run(async () => {
     if (!profile) return null;
-    await updateProfile(profile.id, { namePacks: [...order] });
-    const baked = await extractAssets(profile.romFile);
-    return baked.success ? t('data-manager:name-layers.applied', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
+    const built = await setProfilePacks([{ profile, namePacks: [...order] }]);
+    return built ? t('data-manager:name-layers.applied', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
   }), [run, profile, order, t]);
 
   const switchOff = useCallback(() => run(async () => {
     if (!profile) return null;
-    await updateProfile(profile.id, { namePacks: (profile.namePacks ?? []).filter((id) => id !== packId) });
-    const baked = await extractAssets(profile.romFile);
-    return baked.success ? t('data-manager:name-layers.switched-off', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
+    const built = await setProfilePacks([{ profile, namePacks: (profile.namePacks ?? []).filter((id) => id !== packId) }]);
+    return built ? t('data-manager:name-layers.switched-off', { name: profile.name }) : t('data-manager:name-layers.apply-failed');
   }), [run, profile, packId, t]);
 
   const copyToSet = useCallback(() => run(async () => {

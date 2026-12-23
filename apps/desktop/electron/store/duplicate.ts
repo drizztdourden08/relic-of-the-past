@@ -6,7 +6,7 @@ import type { BasedOn } from '@rotp/game-data';
 import type { InstalledPack } from '@rotp/hub-contracts';
 import { copyRefusal } from '@rotp/hub-contracts';
 import { selectDuplicate } from '@rotp/packs';
-import { recompileAllAssets } from '../assets/compile-rom-assets';
+import { changeLanguages } from '../assets/text-changes';
 import { mainText } from '../lib/main-text';
 import { logToRenderer } from '../lib/renderer-log';
 import { installedPacks, isInstalling } from './hookshop';
@@ -25,8 +25,8 @@ const duplicateInstalled = async (itemId: string): Promise<StoreDuplicateResult>
   const refusal = copyRefusal(pack.origin.license);
   if (refusal) throw new Error(mainText(refusal));
 
-  const { name } = await selectDuplicate(pack.kind)(storeFiles, pack.installedName, basedOnOf(pack));
-  if (pack.kind === 'language') await recompileAllAssets();
+  const duplicate = () => selectDuplicate(pack.kind)(storeFiles, pack.installedName, basedOnOf(pack));
+  const { name } = await (pack.kind === 'language' ? changeLanguages(duplicate) : duplicate());
   logToRenderer('app', 'info', `[Hookshop] Duplicated ${pack.kind} "${pack.installedName}" as "${name}"`);
   return { kind: pack.kind, name };
 };

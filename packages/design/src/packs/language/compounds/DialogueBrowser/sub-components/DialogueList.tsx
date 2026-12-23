@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo, useState } from 'react';
 import { Box, EmptyState, SectionHeader, TextInput } from '@drizztdourden08/tessera/primitives';
-import { EntryListItem } from '../../entry/index';
+import { ENTRY_WORDS, EntryListItem, proseOf } from '../../entry/index';
 import { PreviewView } from '../../preview/index';
 import { useEntryLayout } from '../../../behavior/useEntryLayout';
 import { useEntryView } from '../../../behavior/useEntryView';
@@ -9,12 +9,14 @@ import { useTranslationSearch } from '../../../behavior/useTranslationSearch';
 import { filterEntriesByHits } from '../../../behavior/entry-selectors/index';
 import { MODES_WITH_FONT, MODES_WITHOUT_FONT } from '../DialogueBrowser.constants';
 import type { ChangeEvent } from 'react';
+import type { DialogueEntry } from '@rotp/languages';
 import type { DialogueListProps } from '../DialogueBrowser.type';
 
 const DialogueList = (props: DialogueListProps) => {
   const { set, font, vars } = props;
   const [query, setQuery] = useState('');
-  const search = useTranslationSearch(set, query);
+  const readTextOf = useCallback((entry: DialogueEntry) => proseOf(entry.tokens, vars.index), [vars.index]);
+  const search = useTranslationSearch(set, query, readTextOf);
   const view = useEntryView();
   const metrics = font?.metrics ?? null;
   const layout = useEntryLayout(metrics, vars.terms);
@@ -50,6 +52,8 @@ const DialogueList = (props: DialogueListProps) => {
               open={open}
               mode={mode}
               modes={modes}
+              words={ENTRY_WORDS}
+              highlight={search.applied}
               preview={open && mode === 'preview' && font ? (
                 <PreviewView blocks={entryLayout.blocks} terms={vars.terms} metrics={font.metrics} sheet={font.sheet} />
               ) : null}

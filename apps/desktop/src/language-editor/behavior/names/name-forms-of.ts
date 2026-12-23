@@ -3,7 +3,13 @@ import { BASE_FORM, MENU_FORM, valueText } from '@rotp/languages';
 import type { FormSpec, GrammarRules, NameValue } from '@rotp/languages';
 import type { NameFormRow } from '@rotp/design/packs';
 import { NO_FORMS } from './name-editor.constants';
+import { shownTextOf } from './shown-text-of';
 import { withoutForm } from './without-form';
+
+const overrideOf = (value: NameValue, form: string): string | null => {
+  const text = value.forms?.[form];
+  return text === undefined ? null : shownTextOf(text);
+};
 
 const nameFormsOf = (value: NameValue | null, rules: GrammarRules, labelOf: (spec: FormSpec) => string): NameFormRow[] => {
   if (!value) return NO_FORMS;
@@ -12,8 +18,8 @@ const nameFormsOf = (value: NameValue | null, rules: GrammarRules, labelOf: (spe
     .map((spec) => ({
       id: spec.id,
       label: labelOf(spec),
-      derived: valueText(withoutForm(value, spec.id), { form: spec.id }, rules),
-      override: value.forms?.[spec.id] ?? null,
+      derived: shownTextOf(valueText(withoutForm(value, spec.id), { form: spec.id }, rules)),
+      override: overrideOf(value, spec.id),
     }));
 };
 

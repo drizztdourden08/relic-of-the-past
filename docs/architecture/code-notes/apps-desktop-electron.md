@@ -27,13 +27,9 @@ The Brock port kit serves the WASM core bytes to a renderer loaded over `file://
 
 Makes Windows show the app's size in Apps and Features. Velopack writes `EstimatedSize` as a `REG_QWORD`; Windows only reads that value as a `REG_DWORD`, so it is ignored and the size column stays blank. The number itself is right, so this rewrites it in the type Windows reads, without working it out again. It runs on every launch because an update rewrites the key with the wrong type; it costs one registry read when there is nothing to do. `reg` prints lines like `EstimatedSize    REG_QWORD    0x529cd`. An absent key means this is not an installed copy, which is not a problem.
 
-## apps/desktop/electron/assets/compile-rom-assets/
+## apps/desktop/electron/assets/text-changes/
 
-Compiles a ROM's `zelda3_assets.dat`, baking in every stored language set so the core can switch language at run time through the INI. `recompileAllAssets` recompiles every ROM that already has a cached blob, used when the stored sets change (a language set imported, installed or duplicated).
-
-## apps/desktop/electron/assets/load-compiled-languages.ts
-
-The languages one asset blob compile bakes in, on the desktop host. The ROM's own language is read first and kept as a stored set (`keepRomLanguage`: payload, font and set, each written only when missing, so an edited set is never replaced). `compileBake` then compiles that set as index 0, the default language, and every other stored set (its edited dialogue, glossary and name payload plus its font pair) as an extra. A set that fails to compile is warned about and skipped, so one broken translation never blocks the blob.
+The main process changes stored text when a language set is imported, duplicated, installed or removed, and when a names pack is installed or removed. It never builds a `zelda3_assets.dat` itself: it marks the ROMs whose text is now old and sends `assets:marked`, and the main window rebuilds them in the same worker as every other build. A mark that no window picks up is handled at the next start.
 
 ## apps/desktop/electron/boot/ffmpeg.task.ts
 
@@ -124,6 +120,10 @@ The WebHID and WebUSB choosers on the main window session. The USB device choose
 ## apps/desktop/electron/lib/node-file-store.ts
 
 A Node fs `FileStore` for the main process itself, rooted at the same Data folder that the renderer reaches over IPC. It is called in process, so a domain module from `apps/desktop/src/storage` can run inside a handler with no renderer round trip.
+
+## apps/desktop/electron/lifecycle/ask-before-unload.ts
+
+The page holds a close only when unsaved text could not be stored. Electron shows no question of its own for that, so the main process asks. A hidden launch closes at once, because nobody can answer.
 
 ## apps/desktop/electron/main.ts
 

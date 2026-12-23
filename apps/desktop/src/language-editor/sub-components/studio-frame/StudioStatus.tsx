@@ -6,7 +6,7 @@ import type { StudioStatusProps } from './studio-frame.type';
 import { useBakeStatus } from './useBakeStatus';
 
 const StudioStatus = (props: StudioStatusProps) => {
-  const { exportStatus, check, nameIssues, ...save } = props;
+  const { exportStatus, check, nameIssues, unkept, ...save } = props;
   const t = useT();
   const { tone, text } = useBakeStatus(check, nameIssues);
 
@@ -14,6 +14,7 @@ const StudioStatus = (props: StudioStatusProps) => {
     <>
       {exportStatus && <Text variant="caption" tone="muted">{exportStatus}</Text>}
       <Status tone={tone}>{check.pending && nameIssues.length === 0 ? t('language-editor:bake.checking') : text}</Status>
+      {unkept && <Status tone="danger">{t('language-editor:save-status.not-kept')}</Status>}
       <SaveStatusBadge {...save} />
     </>
   );

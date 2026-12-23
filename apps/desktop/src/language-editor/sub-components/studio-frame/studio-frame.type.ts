@@ -11,6 +11,7 @@ type StudioStatusProps = SaveStatusBadgeProps & {
   exportStatus: string | null;
   check: NamesView['check'];
   nameIssues: NameIssue[];
+  unkept: boolean;
 };
 
 type BakeStatus = { tone: 'danger' | 'warning' | 'success'; text: string };

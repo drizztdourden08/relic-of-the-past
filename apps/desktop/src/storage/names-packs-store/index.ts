@@ -7,4 +7,5 @@ export type { AskReplace, ReplaceChoice } from './names-packs-store.type';
 export { packErrorText } from './pack-error-text';
 export { readNamesPack } from './read-names-pack';
 export { removeNamesPack } from './remove-names-pack';
+export { setProfilePacks } from './set-profile-packs';
 export { writeNamesPack } from './write-names-pack';

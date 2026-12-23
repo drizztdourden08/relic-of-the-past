@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { codeInfoFor, resolve } from '@rotp/languages';
+import { codeInfoFor, resolve, withoutBreakCodes } from '@rotp/languages';
 import type { Token, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 
 const unresolvedReference = (key: string): string => `{${key}}`;
@@ -24,9 +24,9 @@ const proseOf = (tokens: Token[], index: VariableIndex): string => {
   const spaced = tokens.flatMap(flattened);
 
   try {
-    return textOf(resolve(spaced, index, { mode: 'preview' }));
+    return withoutBreakCodes(textOf(resolve(spaced, index, { mode: 'preview' })));
   } catch {
-    return tolerantText(spaced, index);
+    return withoutBreakCodes(tolerantText(spaced, index));
   }
 };
 

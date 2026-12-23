@@ -5,7 +5,10 @@ import { SUPPLEMENT_IDS } from '@rotp/asset-extraction';
 import type { AssetSourceId } from '@rotp/asset-extraction';
 import { assets, roms } from '@rotp/roms';
 
-const ofBaseRom: RomDerived = (file) => SUPPLEMENT_IDS.map((id) => `${ASSETS_DIR}/${assets.sidecarName(file, id)}`);
+const ofBaseRom: RomDerived = (file) => [
+  ...SUPPLEMENT_IDS.map((id) => `${ASSETS_DIR}/${assets.sidecarName(file, id)}`),
+  assets.rebuildDir(file),
+];
 
 const ofSupplementRom = (id: AssetSourceId): RomDerived => async (_file, files) =>
   (await roms.listRoms(files, 'snes-alttp')).map((base) => `${ASSETS_DIR}/${assets.sidecarName(base, id)}`);

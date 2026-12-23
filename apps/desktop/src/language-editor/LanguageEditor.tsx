@@ -25,10 +25,10 @@ const LanguageEditor = (props: LanguageEditorProps) => {
   const { id, readOnly = false, origin = null } = props;
   const t = useT();
   const editor = useLanguageEditor(id, readOnly);
-  const { set, loading, error, dirty, saving, saveError, issues, variables, terms, saveNow } = editor;
+  const { set, loading, error, dirty, saving, saveError, unsavedLines, unkept, issues, saveNow } = editor;
 
   const [tab, setTab] = useState('dialogue');
-  const { dialogue, selection, find, tabProps } = useDialogueView({ id, set, issues, variables, terms, setEntryTokens: editor.setEntryTokens });
+  const { dialogue, selection, find, tabProps } = useDialogueView(editor, readOnly);
   const names = useNamesView({ editor, dialogue, metrics: tabProps.metrics });
   const blocked = names.nameIssues.length > 0;
   const { exporting, exportStatus, exportSet } = useSetExport({ id, dirty, saveNow });
@@ -57,7 +57,7 @@ const LanguageEditor = (props: LanguageEditorProps) => {
     <StudioPane
       label={t('language-editor:studio.label')}
       actions={actions}
-      status={<StudioStatus check={names.check} nameIssues={names.nameIssues} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} />}
+      status={<StudioStatus check={names.check} nameIssues={names.nameIssues} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} unsavedLines={unsavedLines} unkept={unkept} />}
       banner={<><StaleGameNotice />{origin}</>}
       className="language-studio"
     >

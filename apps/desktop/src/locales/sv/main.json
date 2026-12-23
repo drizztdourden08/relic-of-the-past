@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "ROM-filen hittades inte: {file}",
+  "unsaved.message": "Språkredigeraren har text som inte är sparad.",
+  "unsaved.detail": "Det fanns ingen plats för en kopia. Om du stänger nu går texten förlorad.",
+  "unsaved.stay": "Gå tillbaka",
+  "unsaved.leave": "Stäng ändå",
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",

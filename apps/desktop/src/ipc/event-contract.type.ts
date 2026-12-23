@@ -4,6 +4,7 @@ import type { LanSighting } from '@drizztdourden08/brock-randomizer/archipelago'
 
 interface EventContract {
   'msu:optimize:progress': (progress: OptimizeProgress) => void;
+  'assets:marked': () => void;
   'lan:sighting': (sighting: LanSighting) => void;
 }
 

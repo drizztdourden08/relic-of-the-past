@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { valueText } from '@rotp/languages';
+import { valueText, withoutBreakCodes } from '@rotp/languages';
 import type { GrammarRules, NameEntry } from '@rotp/languages';
 import type { NameListRow, NameRowState } from '../names.type';
 import { BASE_SHAPE, MENU_SHAPE } from './name-rows-of.constants';
@@ -18,10 +18,10 @@ const textsOf = (entry: NameEntry, rules: GrammarRules): NameTexts | null => {
   if (!top) return null;
   const hasMenu = declaration.menuSlots.length > 0;
   return {
-    value: valueText(top, BASE_SHAPE, rules),
-    before: baseline ? valueText(baseline, BASE_SHAPE, rules) : null,
-    menu: hasMenu ? valueText(top, MENU_SHAPE, rules) : null,
-    menuBefore: hasMenu && baseline ? valueText(baseline, MENU_SHAPE, rules) : null,
+    value: withoutBreakCodes(valueText(top, BASE_SHAPE, rules)),
+    before: baseline ? withoutBreakCodes(valueText(baseline, BASE_SHAPE, rules)) : null,
+    menu: hasMenu ? withoutBreakCodes(valueText(top, MENU_SHAPE, rules)) : null,
+    menuBefore: hasMenu && baseline ? withoutBreakCodes(valueText(baseline, MENU_SHAPE, rules)) : null,
   };
 };
 

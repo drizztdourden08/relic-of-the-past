@@ -1,9 +1,17 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry } from '@rotp/languages';
-import type { DialogueTabProps } from './DialogueTab.type';
+import type { DialogueEntry, EntryIssue } from '@rotp/languages';
+import type { EntryViewMode, EntryWords, PreviewWords } from '@rotp/design/packs';
+import type { LineWork } from '../behavior/line-work';
+import type { DialogueRowShared } from './DialogueTab.type';
 
-type DialogueEntryRowProps = Omit<DialogueTabProps, 'entries' | 'total' | 'query' | 'filter'> & {
+type DialogueEntryRowProps = DialogueRowShared & {
   entry: DialogueEntry;
+  issues: EntryIssue[] | undefined;
+  work: LineWork;
+  open: boolean;
+  mode: EntryViewMode;
+  words: EntryWords;
+  previewWords: PreviewWords;
 };
 
 export type { DialogueEntryRowProps };

@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "Fichier ROM introuvable : {file}",
+  "unsaved.message": "L'éditeur de langue contient du texte non enregistré.",
+  "unsaved.detail": "Il n'y avait pas de place pour une copie. Si vous fermez maintenant, ce texte est perdu.",
+  "unsaved.stay": "Revenir",
+  "unsaved.leave": "Fermer quand même",
   "documents.tooLarge": "Le fichier est plus volumineux que ce qu'un pack autorise",
   "hub.signIn.cannotStore": "Ce système ne peut pas conserver une connexion chiffrée.",
   "hub.token.noContext": "Le stockage de connexion n'est pas encore prêt.",

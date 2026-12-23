@@ -2,26 +2,25 @@
 import type { DialogueEntry, GlossaryTerm, SetStructure, LegacyVariable as Variable, LegacyVariableIndex as VariableIndex, GlyphMetrics, GlyphSheet } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 import type { EntryIssueMap } from '../language-editor.type';
-import type { EntryDraftState } from '../behavior/entry-draft.type';
-import type { LayoutLookup, EntryViewMode, EntryViewState } from '@rotp/design/packs';
+import type { EntryDraftActions } from '../behavior/entry-draft.type';
+import type { EntryText } from '../behavior/entry-text';
+import type { SetWork } from '../behavior/line-work';
+import type { OriginalLookup } from '../behavior/original-lines';
+import type { EntryViewMode, EntryViewState } from '@rotp/design/packs';
 
-type EntryFilter = 'all' | 'warnings' | 'choices';
+type EntryFilter = 'all' | 'unsaved' | 'warnings' | 'choices';
 
-type DialogueTabProps = {
-  entries: DialogueEntry[];
-  total: number;
-  issues: EntryIssueMap;
-  query: string;
-  filter: EntryFilter;
+type DialogueRowShared = {
   cfg: LanguageConfig | null;
   glossary: GlossaryTerm[];
   variables: Variable[];
   variableIndex: VariableIndex;
   metrics: GlyphMetrics | null;
   sheet: GlyphSheet | null;
-  layout: LayoutLookup;
-  draft: EntryDraftState;
-  view: EntryViewState;
+  text: EntryText;
+  lines: EntryDraftActions;
+  originalOf: OriginalLookup;
+  highlight: string;
   structureMode: SetStructure;
   readOnly: boolean;
   onOpen: (id: number) => void;
@@ -30,4 +29,14 @@ type DialogueTabProps = {
   onChangeStructureMode: (mode: SetStructure) => void;
 };
 
-export type { DialogueTabProps, EntryFilter };
+type DialogueTabProps = DialogueRowShared & {
+  entries: DialogueEntry[];
+  total: number;
+  issues: EntryIssueMap;
+  query: string;
+  filter: EntryFilter;
+  work: SetWork;
+  view: EntryViewState;
+};
+
+export type { DialogueRowShared, DialogueTabProps, EntryFilter };
