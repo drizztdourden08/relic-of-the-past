@@ -4,21 +4,21 @@ import { MAX_NAME_GLYPHS } from '@rotp/languages';
 import type { PreviewSamplesProps } from './preview.type';
 
 const PreviewSamples = (props: PreviewSamplesProps) => {
-  const { nameSample, digit, onName, onDigit } = props;
+  const { nameSample, digit, words, onName, onDigit } = props;
 
   return (
     <Box className="preview-view__samples">
       <Text as="span" variant="caption" className="preview-view__samples-title">
-        sample values
+        {words.samples}
       </Text>
       <Box className="preview-view__sample">
         <Text as="span" variant="caption" className="preview-view__sample-label">
-          {`player name (${MAX_NAME_GLYPHS} max)`}
+          {words.playerName(MAX_NAME_GLYPHS)}
         </Text>
         <TextInput value={nameSample} onChange={onName} />
       </Box>
       <Box className="preview-view__sample">
-        <Text as="span" variant="caption" className="preview-view__sample-label">number digit</Text>
+        <Text as="span" variant="caption" className="preview-view__sample-label">{words.digit}</Text>
         <TextInput
           className="preview-view__digit"
           value={digit}

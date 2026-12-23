@@ -3,26 +3,26 @@ import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import type { PreviewPromptProps } from './preview.type';
 
 const PreviewPrompt = (props: PreviewPromptProps) => {
-  const { ends, position, total, hasChoice } = props;
+  const { ends, position, total, hasChoice, words } = props;
   const atEnd = position >= total;
 
   return (
     <Box className="preview-prompt">
       <Text as="span" variant="caption" className="preview-prompt__count">
-        {`box ${position} of ${total}`}
+        {words.box(position, total)}
       </Text>
       {atEnd && ends === 'message-end' ? (
         <Text as="span" variant="caption" className="preview-prompt__closed">
-          the message closes here
+          {words.closes}
         </Text>
       ) : null}
       {hasChoice ? (
         <Text as="span" variant="caption" className="preview-prompt__action">
-          arrows to choose
+          {words.choose}
         </Text>
       ) : null}
       <Text as="span" variant="caption" className="preview-prompt__action">
-        {atEnd ? 'click or Space to restart' : 'click or Space to continue'}
+        {atEnd ? words.restart : words.next}
       </Text>
     </Box>
   );

@@ -1,14 +1,13 @@
 /* @layer renderer-components @kind logic */
 import type { DialogueEntry, LanguageSet, Token } from '@rotp/languages';
-import type { SearchHit } from './translation-search.type';
+import type { EntryTextLookup, SearchHit } from './translation-search.type';
 import { PREVIEW_SPAN } from './language-behavior.constants';
 
-const plainTextOf = (tokens: Token[]): string =>
-  tokens.reduce((acc, token) => (token.t === 'text' ? acc + token.v : acc), '');
+const plainTextOf = (entry: DialogueEntry): string =>
+  entry.tokens.map((token) => (token.t === 'text' ? token.v : ' ')).join('');
 
 const chipNameOf = (token: Token): string | null => {
   if (token.t === 'cmd') return token.name;
-  if (token.t === 'ref') return token.key;
   if (token.t === 'var') return token.name;
   return null;
 };
@@ -23,10 +22,10 @@ const excerpt = (text: string, at: number): string => {
 
 const hitIn = (text: string, needle: string): number => text.toLowerCase().indexOf(needle);
 
-const dialogueHits = (entry: DialogueEntry, needle: string): SearchHit[] => {
+const dialogueHits = (entry: DialogueEntry, needle: string, textOf: EntryTextLookup): SearchHit[] => {
   const found: SearchHit[] = [];
   const id = String(entry.id);
-  const text = plainTextOf(entry.tokens);
+  const text = textOf(entry).replace(/\s+/g, ' ');
   const atText = hitIn(text, needle);
   if (atText >= 0) {
     found.push({ kind: 'dialogue', id, field: 'text', entryId: entry.id, group: null, preview: excerpt(text, atText) });
@@ -75,10 +74,14 @@ const nameHits = (set: LanguageSet, needle: string): SearchHit[] => {
   return found;
 };
 
-const findTranslationHits = (set: LanguageSet, lowercaseTrimmedNeedle: string): SearchHit[] => {
+const findTranslationHits = (
+  set: LanguageSet,
+  lowercaseTrimmedNeedle: string,
+  textOf: EntryTextLookup = plainTextOf,
+): SearchHit[] => {
   if (lowercaseTrimmedNeedle.length === 0) return [];
   const found: SearchHit[] = [];
-  for (const entry of set.dialogue) found.push(...dialogueHits(entry, lowercaseTrimmedNeedle));
+  for (const entry of set.dialogue) found.push(...dialogueHits(entry, lowercaseTrimmedNeedle, textOf));
   found.push(...glossaryHits(set, lowercaseTrimmedNeedle));
   found.push(...nameHits(set, lowercaseTrimmedNeedle));
   return found;
