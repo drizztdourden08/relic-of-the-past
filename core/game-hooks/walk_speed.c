@@ -20,6 +20,10 @@
 // stairs, pit edges and the slide after one, door frames and room transitions, the pipes and the
 // moving platform, recoil, and every walk the game scripts.
 //
+// A scaled step can end one pixel short of a wall or a screen edge that a plain step reaches, and
+// every later scaled step then comes back to the same spot. A move that went nowhere is therefore
+// followed by a plain step.
+//
 // The field is two bits of the WRAM gate word kRam_Features4: 0 is the game as shipped, 1 is one
 // and a half times, 2 is double. A clear field returns the argument untouched.
 #include "game_hooks_internal.h"
@@ -54,11 +58,18 @@ static bool PaceIsThePlayers(void) {
     return false;
   if ((force_move_any_direction & kForcedMoveDirections) || link_auxiliary_state)
     return false;
-  if (flag_is_link_immobilized || player_on_somaria_platform)
+  if (flag_is_link_immobilized || player_on_somaria_platform || is_standing_in_doorway)
     return false;
   if (link_speed_setting != kSpeedSettingWalk && link_speed_setting != kSpeedSettingCarry)
     return false;
   return (joypad1H_last & kJoypadH_AnyDir) != 0;
+}
+
+// Link_MovePosition keeps the spot each move starts from.
+static bool LastMoveWentNowhere(void) {
+  uint16 from_x = link_x_coord_safe_return_lo | link_x_coord_safe_return_hi << 8;
+  uint16 from_y = link_y_coord_safe_return_lo | link_y_coord_safe_return_hi << 8;
+  return from_x == link_x_coord && from_y == link_y_coord;
 }
 
 // player.c Link_HandleVelocity: the velocity built from the speed table (vanilla: the argument).
@@ -66,7 +77,7 @@ uint8 GameHook_WalkSpeed(uint8 vel) {
   uint32 mode = (enhanced_features4 & kFeatures4_WalkSpeedMask) >> kFeatures4_WalkSpeedShift;
   if (mode != kWalkSpeedHalfAgain && mode != kWalkSpeedDouble)
     return vel;
-  if (!InFreePlay() || !OnFoot() || !PaceIsThePlayers())
+  if (!InFreePlay() || !OnFoot() || !PaceIsThePlayers() || LastMoveWentNowhere())
     return vel;
   return mode == kWalkSpeedDouble ? vel * 2 : vel + vel / 2;
 }
