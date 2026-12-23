@@ -2,14 +2,18 @@
 import { defaultSlotList } from '../derive-slots';
 import { bindingForPosition } from './binding-for-position';
 import { defaultCoreBindings } from './default-core-bindings';
-import { QUICK_MENU_POSITION } from './default-modern-bindings.constants';
+import { EXTRA_VERB_POSITIONS } from './default-modern-bindings.constants';
 import type { ResolvedControl } from '@drizztdourden08/brock-input';
 import type { ModernBindings } from '@rotp/game-data';
 
 const defaultModernBindings = (controls: readonly ResolvedControl[]): ModernBindings => {
   const byPosition = new Map<string, ResolvedControl>(controls.map(control => [control.position, control]));
-  const quickMenu = bindingForPosition(QUICK_MENU_POSITION, byPosition);
-  const core = { ...defaultCoreBindings(controls), quickMenu };
+  const core = {
+    ...defaultCoreBindings(controls),
+    quickMenu: bindingForPosition(EXTRA_VERB_POSITIONS.quickMenu, byPosition),
+    triggerLeft: bindingForPosition(EXTRA_VERB_POSITIONS.triggerLeft, byPosition),
+    triggerRight: bindingForPosition(EXTRA_VERB_POSITIONS.triggerRight, byPosition),
+  };
   return { core, slots: defaultSlotList(controls, core) };
 };
 

@@ -2,12 +2,13 @@
 import type { ControlSchemeId } from '@rotp/features';
 import type { InputSample } from '../../scheme/binding-pressed.type';
 import type { FunctionMask } from '../../scheme/function-mask/function-mask.type';
-import type { PauseEvent, CoreBindings, ModernBindings, ModernScheme } from '@rotp/game-data';
+import type { PauseEvent, CoreBindings, InputBinding, ModernBindings, ModernScheme } from '@rotp/game-data';
 
 interface MenuReading {
   sample: InputSample;
   lens: ModernBindings | null;
   fresh: boolean;
+  others: readonly InputBinding[];
 }
 
 type MenuReader = (reading: MenuReading) => void;

@@ -1,7 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { HudMenuPress } from '@rotp/hud';
-import type { InputSample } from '@rotp/input-mapping';
-import type { InputBinding, ModernBindings } from '@rotp/game-data';
+import type { ExtraVerbUse, InputSample } from '@rotp/input-mapping';
 
 type QuickStep = 'up' | 'down' | 'left' | 'right';
 
@@ -20,10 +19,8 @@ interface QuickMenuListener {
   onCancel: () => void;
 }
 
-interface QuickMenuFrame {
+interface QuickMenuFrame extends ExtraVerbUse {
   sample: InputSample;
-  bindings: ModernBindings;
-  others: readonly InputBinding[];
 }
 
 type QuickMenuPlay = 'free' | 'walk' | 'held';

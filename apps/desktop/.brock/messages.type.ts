@@ -5357,6 +5357,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.verbs.prev-screen': Record<never, never>;
     'profiles:controls.verbs.quick-menu': Record<never, never>;
     'profiles:controls.verbs.right': Record<never, never>;
+    'profiles:controls.verbs.taken': { label: string | number; name: string | number };
+    'profiles:controls.verbs.trigger-left': Record<never, never>;
+    'profiles:controls.verbs.trigger-right': Record<never, never>;
     'profiles:controls.verbs.up': Record<never, never>;
     'profiles:game-controls.pause': Record<never, never>;
     'profiles:game-controls.play': Record<never, never>;

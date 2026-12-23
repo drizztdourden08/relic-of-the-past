@@ -1,4 +1,5 @@
 /* @layer shared-input @kind barrel */
+export { resolveModernBindings } from '../../runtime/resolve-bindings/resolve-modern-bindings';
 export { buildInputSample } from '../../runtime/scheme-runtime/build-input-sample';
 export { edgeBaseline } from '../../runtime/scheme-runtime/edge-baseline';
 export { heldBackMask } from '../../runtime/scheme-runtime/held-back-mask';
@@ -20,15 +21,17 @@ export type { SdlPosition } from '../../scheme/core-positions/core-positions.typ
 export { positionOfBinding } from '../../scheme/core-positions/position-of-binding';
 export { defaultCoreBindings } from '../../scheme/default-modern-bindings/default-core-bindings';
 export { defaultModernBindings } from '../../scheme/default-modern-bindings/default-modern-bindings';
-export type { CoreVerb } from '../../scheme/default-modern-bindings/default-modern-bindings.type';
+export type { CoreVerb, ExtraVerb } from '../../scheme/default-modern-bindings/default-modern-bindings.type';
 export { keyboardModernBindings } from '../../scheme/default-modern-bindings/keyboard-modern-bindings';
 export { defaultSlotList } from '../../scheme/derive-slots/default-slot-list';
 export { effectiveSlots } from '../../scheme/effective-slots/effective-slots';
+export { extraVerbBinding } from '../../scheme/extra-verbs/extra-verb-binding';
+export { extraVerbHolder } from '../../scheme/extra-verbs/extra-verb-holder';
+export { KEYBOARD_EXTRA_VERBS } from '../../scheme/extra-verbs/extra-verbs.constants';
+export type { ControlHolder, ExtraVerbUse } from '../../scheme/extra-verbs/extra-verbs.type';
 export { readFunctionMask } from '../../scheme/function-mask/read-function-mask';
 export { menuEdges } from '../../scheme/menu-edges';
 export { menuShadowedSlots } from '../../scheme/menu-shadowed-slots';
-export { KEYBOARD_QUICK_MENU } from '../../scheme/quick-menu/quick-menu.constants';
-export { quickMenuBinding } from '../../scheme/quick-menu/quick-menu-binding';
 export { remapForScheme } from '../../scheme/remap-for-scheme';
 export { sameControl } from '../../scheme/same-control';
 export { addSlot } from '../../scheme/slot-list/add-slot';

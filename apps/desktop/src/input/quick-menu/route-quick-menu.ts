@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { holdUntilRelease, isBindingDown, quickMenuBinding, schemeRuntime } from '@rotp/input-mapping';
+import { extraVerbBinding, holdUntilRelease, isBindingDown } from '@rotp/input-mapping';
 import { cancelDown } from './cancel-down';
 import { playSteps } from './play-steps';
 import { PICK_STICK, QUICK_STEPS } from './quick-menu.constants';
@@ -38,7 +38,7 @@ const routeOpen = (frame: QuickMenuFrame, listener: QuickMenuListener, held: Inp
 const routeQuickMenu = (frame: QuickMenuFrame): QuickMenuPlay => {
   const { listener } = quickMenuState;
   if (!listener) return 'free';
-  const held = quickMenuBinding(frame.bindings, schemeRuntime.assignments, frame.others) ?? { type: 'none' };
+  const held = extraVerbBinding('quickMenu', frame) ?? { type: 'none' };
   if (quickMenuState.open) return routeOpen(frame, listener, held);
   const down = isBindingDown(held, frame.sample);
   const opens = openedNow(down, listener);

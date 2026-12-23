@@ -1,6 +1,6 @@
 /* @layer shared-input @kind constants */
 import type { SnesButton, InputBinding } from '@rotp/game-data';
-import type { CorePosition, CoreVerb } from './default-modern-bindings.type';
+import type { CorePosition, CoreVerb, ExtraVerb } from './default-modern-bindings.type';
 
 const UNBOUND: InputBinding = { type: 'none' };
 
@@ -30,8 +30,12 @@ const KEYBOARD_CORE_SOURCE: Record<CoreVerb, SnesButton> = {
   nextScreen: 'R',
 };
 
-const QUICK_MENU_POSITION: CorePosition = 'RIGHT_STICK';
+const EXTRA_VERB_POSITIONS: Record<ExtraVerb, CorePosition> = {
+  quickMenu: 'RIGHT_STICK',
+  triggerLeft: { axis: 'LEFT_TRIGGER', direction: '+' },
+  triggerRight: { axis: 'RIGHT_TRIGGER', direction: '+' },
+};
 
 const CORE_VERBS = Object.keys(DEFAULT_CORE_POSITIONS) as CoreVerb[];
 
-export { CORE_VERBS, DEFAULT_CORE_POSITIONS, KEYBOARD_CORE_SOURCE, QUICK_MENU_POSITION, UNBOUND };
+export { CORE_VERBS, DEFAULT_CORE_POSITIONS, EXTRA_VERB_POSITIONS, KEYBOARD_CORE_SOURCE, UNBOUND };

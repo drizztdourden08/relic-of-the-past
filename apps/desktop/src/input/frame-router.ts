@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { computeBitmask, buildInputSample, edgeBaseline, heldBackMask, heldBackPresses, schemeRuntime, menuEdges, menuShadowedSlots, readFunctionMask, remapForScheme, KEEP_EQUIPPED_ITEM, NEUTRAL_MASK, NO_FUNCTIONS, NO_SHADOW, NO_SLOTS } from '@rotp/input-mapping';
+import { functionBindings } from './function-bindings';
 import { ownsHudItem } from './item-ownership';
 import { itemPressMask } from './item-press';
 import { routeQuickMenu } from './quick-menu';
@@ -27,7 +28,7 @@ const routeToMenu = (m: InputManager, runtime: SchemeRuntime): void => {
   const pressed = lens ? readFunctionMask(sample, lens) : NO_FUNCTIONS;
   const fresh = runtime.reseedPrev;
   const before = edgeBaseline(pressed);
-  if (reader) reader({ sample, lens, fresh });
+  if (reader) reader({ sample, lens, fresh, others: functionBindings(m.getFunctionMappings()) });
   else push(menuEdges(pressed, before, lens ? menuShadowedSlots(lens, capturing) : NO_SHADOW));
   m.setInputFn?.(NEUTRAL_MASK);
   runtime.prev = pressed;
@@ -36,8 +37,8 @@ const routeToMenu = (m: InputManager, runtime: SchemeRuntime): void => {
 const playPresses = (m: InputManager, bindings: ModernBindings): FunctionMask => {
   const sample = sampleOf(m);
   const pressed = heldBackPresses(readFunctionMask(sample, bindings));
-  const others = m.getFunctionMappings().map(mapping => mapping.binding);
-  const play = routeQuickMenu({ sample, bindings, others });
+  const others = functionBindings(m.getFunctionMappings());
+  const play = routeQuickMenu({ sample, bindings, scheme: schemeRuntime.assignments, others });
   if (play === 'free') return pressed;
   return play === 'walk' ? { ...NO_FUNCTIONS, dpad: pressed.dpad } : NO_FUNCTIONS;
 };

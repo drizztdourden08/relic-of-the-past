@@ -20,14 +20,14 @@ import type { BuildControlsTabsArgs } from './build-controls-tabs.type';
 const openCheatsSettings = () => openSetting('cheatsEnabled');
 
 const modernTab = (args: BuildControlsTabsArgs, disabledReason: string | null): ControlsTabDef => {
-  const { assignments, functions, clashes, onChange, t, text } = args;
+  const { assignments, functions, clashes, extraVerbs, onChange, t, text } = args;
   const nameOf = clashName(t, text);
   return {
   id: 'modern',
   label: t('profiles:controls.tabs.modern'),
   kind: 'verbs',
   disabledReason,
-  groups: coreVerbGroups(t),
+  groups: coreVerbGroups(t, extraVerbs),
   slots: {
     assignmentLabel: (index) => slotRowLabel({ label: assignmentLabel(assignments[index], t), index, clashes, nameOf, t }),
     onRenumber: (renumber) => onChange({ modernScheme: { assignments: remapAssignments(assignments, renumber) } }),

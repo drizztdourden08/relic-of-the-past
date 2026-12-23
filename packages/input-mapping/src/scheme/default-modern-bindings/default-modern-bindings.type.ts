@@ -1,7 +1,9 @@
 /* @layer shared-input @kind types */
 import type { SdlAxisName, SdlButtonName, CoreBindings } from '@rotp/game-data';
 
-type CoreVerb = Exclude<keyof CoreBindings, 'quickMenu'>;
+type ExtraVerb = 'quickMenu' | 'triggerLeft' | 'triggerRight';
+
+type CoreVerb = Exclude<keyof CoreBindings, ExtraVerb>;
 
 interface AxisPosition {
   readonly axis: SdlAxisName;
@@ -10,4 +12,4 @@ interface AxisPosition {
 
 type CorePosition = SdlButtonName | AxisPosition;
 
-export type { AxisPosition, CorePosition, CoreVerb };
+export type { AxisPosition, CorePosition, CoreVerb, ExtraVerb };

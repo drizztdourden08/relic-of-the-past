@@ -2,6 +2,7 @@
 import type { I18n, Text } from '@drizztdourden08/brock-core/i18n';
 import type { ControlSchemeId, FunctionMapping, TouchControlsSettings } from '@rotp/features';
 import type { SlotAssignment, SlotIndex } from '@rotp/game-data';
+import type { ExtraVerb } from '@rotp/input-mapping';
 import type { SettingsChange } from './controls-settings.type';
 import type { SlotClash } from './slot-clashes.type';
 
@@ -16,6 +17,7 @@ interface BuildControlsTabsArgs {
   assignments: Readonly<Record<SlotIndex, SlotAssignment>>;
   functions: readonly FunctionMapping[];
   clashes: readonly SlotClash[];
+  extraVerbs: readonly ExtraVerb[];
   onChange: SettingsChange;
   cheatsOffMessage: string;
   t: I18n['t'];
