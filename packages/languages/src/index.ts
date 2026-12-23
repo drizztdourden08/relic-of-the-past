@@ -18,7 +18,8 @@ export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, checkGlyphs, fitEntry, fitMenuName, fitSet,
-  foldLegacyVariables, inlineName, languageFamily, layerNames, nameCatalog, nameText, originalValue, planConversion,
+  foldLegacyVariables, inlineName, languageFamily, layerNames, menuNames, nameCatalog, nameText, originalValue,
+  planConversion,
   resolveNames, rewrapEntry, rulesFor, valueText,
 } from './messages/names';
 export type {
@@ -39,3 +40,4 @@ export type {
   EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
   NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
 } from './messages';
+export type { NameBakeOptions } from './messages';

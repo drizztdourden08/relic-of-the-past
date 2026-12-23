@@ -33,4 +33,4 @@ const bakedTexts = (set: LanguageSet): string[] => {
   return orderedDialogue(set).map((entry) => serializeTokens(resolve(entry.tokens, vars, BAKE)));
 };
 
-export { bakedTexts };
+export { bakedTexts, orderedDialogue };

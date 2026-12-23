@@ -1,26 +1,14 @@
 /* @layer shared-game @kind logic */
 import type { LanguageSet } from '../../types';
-import { MENU_FORM } from '../grammar/grammar.constants';
-import type { NameEntry } from '../resolve/name-index.type';
-import { valueText } from '../resolve/value-text';
+import { changedMenuText } from '../menu/changed-menu-text';
 import { fitEntry } from './fit-entry';
 import { fitMenuName } from './fit-menu-name';
 import type { FitContext, FitResult } from './fit.type';
 
-const MENU_SHAPE = { form: MENU_FORM };
-
-const changedMenuText = (entry: NameEntry, ctx: FitContext): string | null => {
-  const value = entry.layers[0]?.value;
-  if (!value || entry.declaration.menuSlots.length === 0) return null;
-  const text = valueText(value, MENU_SHAPE, ctx.rules);
-  const before = entry.baseline ? valueText(entry.baseline, MENU_SHAPE, ctx.rules) : null;
-  return text === before ? null : text;
-};
-
 const menuResults = (ctx: FitContext): FitResult[] => {
   const results: FitResult[] = [];
   for (const entry of ctx.index.values()) {
-    const text = changedMenuText(entry, ctx);
+    const text = changedMenuText(entry, ctx.rules);
     if (text === null) continue;
     const { status, detail } = fitMenuName(text);
     for (const menuSlot of entry.declaration.menuSlots) {

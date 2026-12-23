@@ -11,7 +11,7 @@ export type { EntryIssue } from './validate/validate.type';
 export { compileBake } from './compile/compile-bake';
 export { compileScreens } from './compile/compile-screens';
 export { namesFromScreens } from './pack-set/names-from-screens';
-export type { BakedLanguages, SetBakeInput } from './compile/compile.type';
+export type { BakedLanguages, NameBakeOptions, SetBakeInput } from './compile/compile.type';
 export { ROW_WIDTH_PX, ROWS_PER_BOX } from './layout/types';
 export type { GlyphMetrics, GlyphSheet, RowFit } from './layout/types';
 export {

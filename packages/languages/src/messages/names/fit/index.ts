@@ -5,6 +5,7 @@ export { fitEntry } from './fit-entry';
 export { fitMenuName } from './fit-menu-name';
 export type { MenuFit } from './fit-menu-name';
 export { fitSet } from './fit-set';
+export { fitWithFallback, isMisfit } from './fit-with-fallback';
 export type {
   FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, WrapContext,
 } from './fit.type';

@@ -25,13 +25,17 @@ const fitEntry = (input: FitEntryInput): FitEntryOutput => {
   const glossary = measureGlossary(resolved, input.glossary);
   const changed = changedNames(tokens, index, rules);
   const names = [...new Set(changed.map((name) => name.key))];
-  const report = (status: FitStatus, detail?: string): FitResult => ({
-    where: { entryId }, status, names, ...(detail === undefined ? {} : { detail }),
+  const report = (status: FitStatus, detail?: string, about: string[] = names): FitResult => ({
+    where: { entryId }, status, names: about, ...(detail === undefined ? {} : { detail }),
   });
   if (changed.length === 0) return { tokens: resolved, changed: false, result: report('fits') };
 
-  const glyphs = [...new Set(changed.flatMap((name) => checkGlyphs(name.text, metrics)))];
-  if (glyphs.length > 0) return { tokens: resolved, changed: true, result: report('bad-glyph', glyphs.join(' ')) };
+  const strange = changed.filter((name) => checkGlyphs(name.text, metrics).length > 0);
+  if (strange.length > 0) {
+    const glyphs = [...new Set(strange.flatMap((name) => checkGlyphs(name.text, metrics)))];
+    const about = [...new Set(strange.map((name) => name.key))];
+    return { tokens: resolved, changed: true, result: report('bad-glyph', glyphs.join(' '), about) };
+  }
 
   const over = newOverflows(input, resolved, glossary);
   if (over.size === 0) return { tokens: resolved, changed: true, result: report('fits') };

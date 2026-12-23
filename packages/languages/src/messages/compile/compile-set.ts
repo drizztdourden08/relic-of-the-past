@@ -2,19 +2,36 @@
 import type { PackedLangEntry } from '@rotp/asset-extraction';
 import { buildPackedEntry, kLanguages } from '@rotp/asset-extraction';
 import { bakedLetterTable } from '@rotp/game-data';
+import type { GlyphMetrics } from '../layout/types';
 import type { LanguageSet } from '../types';
-import type { SetFont } from './compile.type';
+import type { NameBake, NameBakeOptions, SetFont } from './compile.type';
+import { bakedMenuNames } from './baked-menu-names';
+import { bakedNamedTexts } from './baked-named-texts';
 import { bakedTexts } from './baked-texts';
 import { compileJapaneseSet } from './compile-japanese-set';
 import { compileScreens } from './compile-screens';
 import { NON_BASE_INDEX } from './compile.constants';
+import { nameBakeOf } from './name-bake';
 
-const compileSet = (set: LanguageSet, font: SetFont): PackedLangEntry => {
-  if (set.script === 'japanese') return compileJapaneseSet(set);
+type NamedParts = { texts: string[]; screens: LanguageSet['screens'] };
+
+const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, names: NameBakeOptions): NamedParts => {
+  const dialogue = bakedNamedTexts(set, bake, metrics);
+  const menu = bakedMenuNames(set.screens, bake);
+  names.onReport?.([...dialogue.report, ...menu.report]);
+  return { texts: dialogue.texts, screens: menu.screens };
+};
+
+const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}): PackedLangEntry => {
+  const bake = nameBakeOf(set, names.namePacks);
+  if (set.script === 'japanese') return compileJapaneseSet(set, bake);
   const cfg = kLanguages[set.base];
   if (!cfg) throw new Error(`compileSet: unknown base language "${set.base}" for set "${set.id}"`);
 
-  const table = bakedLetterTable(bakedTexts(set), set.base);
+  const named = bake === null
+    ? null
+    : namedParts(set, bake, { widths: Uint8Array.from(font.fontWidth), alphabet: [...cfg.alphabet] }, names);
+  const table = bakedLetterTable(named === null ? bakedTexts(set) : named.texts, set.base);
   const packed = buildPackedEntry({
     code: set.base,
     texts: table.texts,
@@ -25,7 +42,7 @@ const compileSet = (set: LanguageSet, font: SetFont): PackedLangEntry => {
     letters: table.letters,
   });
 
-  const screens = compileScreens(set.screens);
+  const screens = compileScreens(named === null ? set.screens : named.screens);
   return { ...packed, code: set.id, base: set.base, ...(screens.length > 0 ? { screens } : {}) };
 };
 
