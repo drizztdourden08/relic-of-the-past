@@ -16,8 +16,17 @@ interface PauseNavLegendProps {
 }
 
 interface LegendFit {
+  lines: readonly (readonly NavLegendEntry[])[];
   pairGap: number;
-  shrink: number;
+  glyph: number;
 }
 
-export type { LegendFit, NavLegendEntry, PauseNavLegendProps };
+interface LegendLineProps {
+  entries: readonly NavLegendEntry[];
+  pairGap: number;
+  glyph: number;
+  scale: number;
+  spritesBase: string;
+}
+
+export type { LegendFit, LegendLineProps, NavLegendEntry, PauseNavLegendProps };

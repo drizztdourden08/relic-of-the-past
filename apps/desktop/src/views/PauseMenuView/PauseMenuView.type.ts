@@ -14,7 +14,7 @@ type LocalizedNames = {
   bottleName: (content: number) => string;
   label: (key: PauseLabelKey) => string;
   ability: (id: string) => string;
-  hasItemNames: boolean;
+  setItemName: (recordId: string, tier: number) => string;
 };
 
 type SetPauseNames = { table: NameTable; typed: Readonly<Record<string, string>> };

@@ -21,7 +21,7 @@ const GearSideColumns = ({ hintLines, hero, rowCount, scale, spritesBase }: Gear
     <PauseTextColumn
       lines={hintLines}
       left={HERO_X}
-      top={hintY(rowCount)}
+      top={hintY(rowCount, hintLines.length)}
       width={HERO_COLUMN_W}
       scale={scale}
       size={HINT_GLYPH}

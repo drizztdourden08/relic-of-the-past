@@ -15,15 +15,15 @@ const indexOf = (section: ItemsSection, cursor: number): number =>
 const useItemModel = (section: ItemsSection, cursor: number): ItemModel => {
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);
-  const { itemName, bottleName, hasItemNames } = useLocalizedNames();
+  const { itemName, bottleName, setItemName } = useLocalizedNames();
 
   const cells = useMemo(() => buildItemCells(items, bottles), [bottles, items]);
 
   const nameOf = (key: PauseNameKey | undefined): string => {
     if (!key) return '';
     if (key.kind === 'bottle') return bottleName(key.value);
-    const menuName = itemName(key.recordId, key.tier);
-    return hasItemNames ? menuName : catalogItemName(key.recordId, menuName);
+    const { recordId, tier } = key;
+    return setItemName(recordId, tier) || catalogItemName(recordId, tier, itemName(recordId, tier));
   };
 
   const nameLines = wrapItemName(nameOf(cells[indexOf(section, cursor)]?.nameKey));

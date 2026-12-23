@@ -12,6 +12,7 @@ const measureMenu = (moment: MenuMoment, { words, filledSlots }: HudMenuLayoutIn
     scope: scope.numbers,
     words,
     filledSlots,
+    sizes: new Map(),
     menu: {
       scope,
       cursor: { address: located?.address ?? null, list: located?.list ?? null, entry: located?.entry?.id ?? null },
