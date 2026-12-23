@@ -34,9 +34,11 @@ import app_pl_save_fields from '../../src/locales/pl/save-fields.json';
 import app_pl_save_studio_changes from '../../src/locales/pl/save-studio-changes.json';
 import app_pl_save_studio_checks from '../../src/locales/pl/save-studio-checks.json';
 import app_pl_save_studio_dungeons from '../../src/locales/pl/save-studio-dungeons.json';
+import app_pl_save_studio_flags from '../../src/locales/pl/save-studio-flags.json';
 import app_pl_save_studio_items from '../../src/locales/pl/save-studio-items.json';
 import app_pl_save_studio_raw from '../../src/locales/pl/save-studio-raw.json';
 import app_pl_save_studio_story from '../../src/locales/pl/save-studio-story.json';
+import app_pl_save_studio_world from '../../src/locales/pl/save-studio-world.json';
 import app_pl_save_studio from '../../src/locales/pl/save-studio.json';
 import app_pl_screen_editor from '../../src/locales/pl/screen-editor.json';
 import app_pl_secrets from '../../src/locales/pl/secrets.json';
@@ -114,9 +116,11 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'save-studio-changes', kind: 'app', messages: app_pl_save_studio_changes },
   { locale: 'pl', namespace: 'save-studio-checks', kind: 'app', messages: app_pl_save_studio_checks },
   { locale: 'pl', namespace: 'save-studio-dungeons', kind: 'app', messages: app_pl_save_studio_dungeons },
+  { locale: 'pl', namespace: 'save-studio-flags', kind: 'app', messages: app_pl_save_studio_flags },
   { locale: 'pl', namespace: 'save-studio-items', kind: 'app', messages: app_pl_save_studio_items },
   { locale: 'pl', namespace: 'save-studio-raw', kind: 'app', messages: app_pl_save_studio_raw },
   { locale: 'pl', namespace: 'save-studio-story', kind: 'app', messages: app_pl_save_studio_story },
+  { locale: 'pl', namespace: 'save-studio-world', kind: 'app', messages: app_pl_save_studio_world },
   { locale: 'pl', namespace: 'save-studio', kind: 'app', messages: app_pl_save_studio },
   { locale: 'pl', namespace: 'screen-editor', kind: 'app', messages: app_pl_screen_editor },
   { locale: 'pl', namespace: 'secrets', kind: 'app', messages: app_pl_secrets },

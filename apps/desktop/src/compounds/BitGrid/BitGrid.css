@@ -1,0 +1,52 @@
+/* @layer renderer-components @kind style */
+.bit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-128), 1fr));
+  gap: var(--space-xs);
+}
+
+.bit-grid__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--c-text-faint);
+  text-align: start;
+  cursor: pointer;
+  border: var(--border-width-thin) solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.bit-grid__cell:hover:not(:disabled) {
+  border-color: var(--c-border-strong);
+}
+
+.bit-grid__cell:disabled {
+  cursor: default;
+}
+
+.bit-grid__cell[aria-pressed='true'] {
+  color: var(--c-text);
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+
+.bit-grid__cell[data-changed] {
+  border-block-end: var(--border-width-thick) solid var(--c-warning);
+}
+
+.bit-grid__mask {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.bit-grid__name {
+  font-size: var(--text-sm);
+}
+
+.bit-grid__cell[data-owned] .bit-grid__name {
+  font-weight: var(--weight-bold);
+}

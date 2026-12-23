@@ -7,9 +7,11 @@ import { ownsNoField } from './behavior/owns-no-field';
 import type { StudioTabDef } from './behavior/studio-tab.type';
 import { CHECKS_TAB_ID, CHECKS_TAB_ORDER, ChecksTab } from './sub-components/ChecksTab';
 import { DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, DungeonsTab, ownsDungeonField } from './sub-components/DungeonsTab';
+import { FLAGS_TAB_ID, FLAGS_TAB_ORDER, FlagsTab, ownsFlagField } from './sub-components/FlagsTab';
 import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
 import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from './sub-components/RawTab';
 import { STORY_TAB_ID, STORY_TAB_ORDER, StoryTab } from './sub-components/StoryTab';
+import { WORLD_TAB_ID, WORLD_TAB_ORDER, WorldTab, ownsWorldField } from './sub-components/WorldTab';
 
 const FILE_TAB_ID = 'file';
 
@@ -35,7 +37,18 @@ const CHECKS_TAB: StudioTabDef = {
 const RAW_TAB: StudioTabDef = {
   id: RAW_TAB_ID, label: msg('save-studio-raw:tab.label'), order: RAW_TAB_ORDER, Component: RawTab, owns: () => true,
 };
-const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, DUNGEONS_TAB, STORY_TAB, CHECKS_TAB, RAW_TAB];
+
+const FLAGS_TAB: StudioTabDef = {
+  id: FLAGS_TAB_ID, label: msg('save-studio-flags:tab.label'), order: FLAGS_TAB_ORDER, Component: FlagsTab, owns: ownsFlagField,
+};
+
+const WORLD_TAB: StudioTabDef = {
+  id: WORLD_TAB_ID, label: msg('save-studio-world:tab.label'), order: WORLD_TAB_ORDER, Component: WorldTab, owns: ownsWorldField,
+};
+
+const STUDIO_TABS: readonly StudioTabDef[] = [
+  FILE_TAB, ITEMS_TAB, DUNGEONS_TAB, STORY_TAB, CHECKS_TAB, FLAGS_TAB, WORLD_TAB, RAW_TAB,
+];
 
 /**
  * The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the
