@@ -30,6 +30,7 @@ interface HudTextSpec {
   align?: HudTextAlign;
   tracking?: number;
   letterCase?: HudLetterCase;
+  wrap?: boolean;
 }
 
 export type {
