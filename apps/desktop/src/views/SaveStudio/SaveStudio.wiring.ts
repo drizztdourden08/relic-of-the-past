@@ -1,16 +1,22 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { rangeMarks } from '@rotp/game-core';
+import { rangeMarks, settleAbilities, settleBottles } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
 import type { StudioTabDef } from './behavior/studio-tab.type';
+import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
 
 const FILE_TAB_ID = 'file';
 
 const FILE_TAB: StudioTabDef = { id: FILE_TAB_ID, label: msg('save-studio:tabs.file'), order: 0, Component: null, owns: () => false };
 
-const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB];
+const ITEMS_TAB: StudioTabDef = {
+  id: 'items', label: msg('save-studio-items:tab.label'), order: 1, Component: ItemsTab, owns: ownsItemField,
+};
 
-const STUDIO_SETTLE: readonly SettleLinks[] = [];
+const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB];
+
+/** The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the selected bottle. */
+const STUDIO_SETTLE: readonly SettleLinks[] = [settleAbilities, settleBottles];
 
 const STUDIO_WARN: readonly WarnBlock[] = [rangeMarks];
 

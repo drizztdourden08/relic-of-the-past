@@ -26,6 +26,7 @@ export {
   ALL_SAVE_FIELDS, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, readField, writeField,
 } from '../../save-file/save-fields';
 export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
+export { settleAbilities, settleBottles, slotOffset } from '../../save-file/save-links';
 export {
   BANK_BASE, BANK_STRIDE, CHECKSUM_OFFSET, FILE_MARKER, MARKER_OFFSET, SLOT_BYTES, SRAM_BYTES, SRAM_SLOTS, copySlot, copySlotBetween,
   eraseSlot, fixBlockChecksum, mirrorMatches, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock,
