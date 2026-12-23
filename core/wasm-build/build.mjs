@@ -52,6 +52,7 @@ const hookSrcs = [
   'dev_teleport_room', 'dev_teleport_front', 'dev_memory',
   'title_override', 'title_mirror', 'title_skip', 'title_ja',
   'host_menu', 'host_menu_gear',
+  'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'death_link',
