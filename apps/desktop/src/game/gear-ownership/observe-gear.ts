@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { arrowTypeOf } from '@rotp/game-data';
 import type { GameUIState } from '@rotp/game-data';
-import { getProfileId, gearOwnershipState, raiseTiers } from '@rotp/game-core';
+import { getProfileId, gearOwnershipState, raiseTiers, wantedTakeover } from '@rotp/game-core';
 import type { GearTiers } from '@rotp/game-core';
 import { applyTiers } from './apply-tiers';
 import { initGearOwnership } from './init-gear-ownership';
@@ -19,7 +19,7 @@ const observeGear = (state: GameUIState, prev: GameUIState | null): void => {
   const id = getProfileId();
   initGearOwnership(id);
   if (!id) return;
-  if (isFreshGame(state) && !isFreshGame(prev)) restartGear(id);
+  if (wantedTakeover() && isFreshGame(state) && !isFreshGame(prev)) restartGear(id);
   const tiers = tiersFrom(state);
   if (!gearOwnershipState.loaded) {
     const held = gearOwnershipState.pending;
