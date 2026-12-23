@@ -16,6 +16,12 @@ export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
 export {
+  NO_LINKS, OUT_OF_RANGE, applyChange, createDraft, fieldValueFits, pendingWrites, rangeMarks, redoChange, revertDraft, undoChange,
+} from '../../save-file/save-draft';
+export type {
+  ByteWrite, ChangeCause, LabelArgs, NewChange, SaveChange, SaveDraft, SaveWarning, SettleLinks, WarnBlock,
+} from '../../save-file/save-draft';
+export {
   ALL_SAVE_FIELDS, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, readField, writeField,
 } from '../../save-file/save-fields';
 export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
