@@ -53,6 +53,18 @@ int WasmDevMemWrite(int space, int addr, int width, int value) {
   return 0;
 }
 
+// Redraws the original HUD from memory after writes changed what it shows (hearts, magic,
+// rupees, bombs, arrows, keys, the held item): the game's own refresh, which re-derives the
+// held item, rebuilds the HUD tilemap and flags it for upload on the next vblank. 1 when
+// done. 0 and nothing touched behind the gate, with no game in play (title, file select),
+// during a transition, a dialogue or a menu, or while Link is dead.
+EMSCRIPTEN_KEEPALIVE
+int WasmDevRefreshHud(void) {
+  if (DevTeleport_PlayState() != kDevTp_Ok) return 0;
+  Hud_RefreshIcon();
+  return 1;
+}
+
 // Address of the 4096-byte range buffer, or 0 behind the gate.
 EMSCRIPTEN_KEEPALIVE
 int WasmDevMemBuffer(void) {
