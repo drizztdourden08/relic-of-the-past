@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { RefObject } from 'react';
-import type { HudCountdownSource, MeasureContext, PlacedNode, Rect, Size } from '@rotp/hud';
+import type { HudCountdownSource, HudWordsReader, MeasureContext, PlacedNode, Rect, Size } from '@rotp/hud';
 import type { ModernBindings, SlotAssignment, SlotIndex } from '@rotp/game-data';
 import type { HudCountdownContent, HudNodeContent, HudVitalsContent } from '../../compounds/HudNodeRenderer';
 
@@ -28,6 +28,10 @@ interface PlacedLayout {
   bounds: Rect | null;
 }
 
+interface PlayHudNodes extends Pick<PlacedLayout, 'buttons' | 'rest'> {
+  opacity: number;
+}
+
 interface ControlSchemeSlice {
   bindings: ModernBindings | null;
   assignments: Record<SlotIndex, SlotAssignment>;
@@ -42,9 +46,16 @@ interface VitalsContent {
 interface HudDrawing {
   signature: string;
   ctx: MeasureContext;
-  art: { content: HudNodeContent; spritesBase: string; dataScope: Record<string, number>; scale: number };
+  art: {
+    content: HudNodeContent;
+    spritesBase: string;
+    dataScope: Record<string, number>;
+    scale: number;
+    words: HudWordsReader;
+  };
 }
 
 export type {
-  ControlSchemeSlice, CountdownContent, HudDrawing, HudLayoutViewProps, HudViewport, PlacedLayout, VitalsContent,
+  ControlSchemeSlice, CountdownContent, HudDrawing, HudLayoutViewProps, HudViewport, PlacedLayout, PlayHudNodes,
+  VitalsContent,
 };

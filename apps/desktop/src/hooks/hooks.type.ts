@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { HudNotices } from '@rotp/hud';
+import type { HudNotices, HudWordsReader } from '@rotp/hud';
 
 interface HudData {
   healthCurrent: number;
@@ -75,6 +75,7 @@ interface LayoutNoticeSkin {
   streamer: boolean;
   scale: number;
   spritesBase: string;
+  words: HudWordsReader;
 }
 
 export type {
