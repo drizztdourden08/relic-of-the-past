@@ -21,8 +21,15 @@ const PAD_PRESSES: readonly (readonly [HudMenuPress, InputBinding])[] = [
 
 const KEYBOARD_PRESSES: readonly (readonly [HudMenuPress, SnesButton])[] = [['face-top', 'X'], ['face-left', 'Y']];
 
+const KEYBOARD_TRIGGERS: readonly (readonly [HudMenuPress, InputBinding])[] = [
+  ['trigger-left', { type: 'keyboard', code: 'KeyZ', label: 'Z' }],
+  ['trigger-right', { type: 'keyboard', code: 'KeyC', label: 'C' }],
+];
+
 const MOVE_PRESSES: readonly HudMenuPress[] = ['up', 'down', 'left', 'right'];
 
 const FIXED_PRESSES: readonly HudMenuPress[] = [...MOVE_PRESSES, 'pause'];
 
-export { CORE_PRESSES, FIXED_PRESSES, KEYBOARD_PRESSES, MOVE_PRESSES, NO_BINDING, PAD_PRESSES };
+export {
+  CORE_PRESSES, FIXED_PRESSES, KEYBOARD_PRESSES, KEYBOARD_TRIGGERS, MOVE_PRESSES, NO_BINDING, PAD_PRESSES,
+};

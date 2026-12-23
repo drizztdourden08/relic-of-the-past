@@ -27,6 +27,7 @@ export { effectiveSlots } from '../../scheme/effective-slots/effective-slots';
 export { readFunctionMask } from '../../scheme/function-mask/read-function-mask';
 export { menuEdges } from '../../scheme/menu-edges';
 export { menuShadowedSlots } from '../../scheme/menu-shadowed-slots';
+export { KEYBOARD_QUICK_MENU } from '../../scheme/quick-menu/quick-menu.constants';
 export { quickMenuBinding } from '../../scheme/quick-menu/quick-menu-binding';
 export { remapForScheme } from '../../scheme/remap-for-scheme';
 export { sameControl } from '../../scheme/same-control';

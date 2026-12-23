@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind constants */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { VerbDef, VerbGroupDef } from '@drizztdourden08/brock-input/renderer';
-import { KEYBOARD_DEFAULT } from '@rotp/input-mapping';
+import { KEYBOARD_DEFAULT, KEYBOARD_QUICK_MENU } from '@rotp/input-mapping';
 import type { InputBinding, SnesButton } from '@rotp/game-data';
 
 const NONE: InputBinding = { type: 'none' };
@@ -20,7 +20,7 @@ const coreVerbDefs = (t: I18n['t']): readonly VerbDef[] => [
   { id: 'cancel', label: t('profiles:controls.verbs.cancel'), position: 'SOUTH', keyboard: keyboardFor('B') },
   { id: 'prevScreen', label: t('profiles:controls.verbs.prev-screen'), position: 'LEFT_SHOULDER', keyboard: keyboardFor('L') },
   { id: 'nextScreen', label: t('profiles:controls.verbs.next-screen'), position: 'RIGHT_SHOULDER', keyboard: keyboardFor('R') },
-  { id: 'quickMenu', label: t('profiles:controls.verbs.quick-menu'), position: 'RIGHT_STICK', keyboard: NONE, claimsSlot: true },
+  { id: 'quickMenu', label: t('profiles:controls.verbs.quick-menu'), position: 'RIGHT_STICK', keyboard: KEYBOARD_QUICK_MENU, claimsSlot: true },
 ];
 
 const coreVerbGroups = (t: I18n['t']): readonly VerbGroupDef[] => [

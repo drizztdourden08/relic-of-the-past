@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-import type { HudHeroPose } from '@rotp/hud';
+import type { HudHeroPose, HudMenuPress } from '@rotp/hud';
 import type { GameSnapshot, MenuEngine } from './LayoutMenuView.type';
 
 const HERO_ACTIONS: readonly { pose: HudHeroPose; action: number; frame: number }[] = [
@@ -21,8 +21,15 @@ const SLOW_STEP_MS = 100;
 
 const SHORTEST_STEP_MS = 16;
 
+const QUICK_CANCEL: HudMenuPress = 'cancel';
+
+const REPEAT_DELAY_MS = 350;
+
+const REPEAT_EVERY_MS = 120;
+
 const OPTIONS_PAGE = 'game/picture';
 
 export {
-  HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE, SHORTEST_STEP_MS, SLOW_STEP_MS,
+  HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE, QUICK_CANCEL,
+  REPEAT_DELAY_MS, REPEAT_EVERY_MS, SHORTEST_STEP_MS, SLOW_STEP_MS,
 };

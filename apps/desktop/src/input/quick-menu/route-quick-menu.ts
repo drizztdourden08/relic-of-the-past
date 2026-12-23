@@ -1,5 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { holdUntilRelease, isBindingDown, quickMenuBinding, schemeRuntime } from '@rotp/input-mapping';
+import { cancelDown } from './cancel-down';
+import { playSteps } from './play-steps';
 import { PICK_STICK, QUICK_STEPS } from './quick-menu.constants';
 import { quickMenuState } from './quick-menu-state';
 import type { InputBinding } from '@rotp/game-data';
@@ -12,17 +14,24 @@ const stepsDown = ({ sample, bindings }: QuickMenuFrame, withMoves: boolean): Qu
 const openedNow = (down: boolean, listener: QuickMenuListener): boolean =>
   down && !quickMenuState.wasDown && listener.onOpen();
 
+const closeWith = (walks: boolean, tell: () => void): void => {
+  quickMenuState.open = false;
+  quickMenuState.wasDown = true;
+  holdUntilRelease(walks);
+  tell();
+};
+
+const cancelledNow = (frame: QuickMenuFrame, listener: QuickMenuListener): boolean => {
+  const before = quickMenuState.cancelDown;
+  quickMenuState.cancelDown = cancelDown(frame, listener);
+  return quickMenuState.cancelDown && !before;
+};
+
 const routeOpen = (frame: QuickMenuFrame, listener: QuickMenuListener, held: InputBinding): QuickMenuPlay => {
   const walks = listener.walks && held.type !== 'keyboard';
-  if (!isBindingDown(held, frame.sample)) {
-    quickMenuState.open = false;
-    holdUntilRelease(walks);
-    listener.onRelease();
-    return walks ? 'walk' : 'held';
-  }
-  const steps = stepsDown(frame, !walks);
-  for (const step of steps) if (!quickMenuState.steps.includes(step)) listener.onStep(step);
-  quickMenuState.steps = steps;
+  if (cancelledNow(frame, listener)) closeWith(walks, listener.onCancel);
+  else if (!isBindingDown(held, frame.sample)) closeWith(walks, listener.onRelease);
+  else playSteps(stepsDown(frame, !walks), listener);
   return walks ? 'walk' : 'held';
 };
 
@@ -37,6 +46,8 @@ const routeQuickMenu = (frame: QuickMenuFrame): QuickMenuPlay => {
   if (!opens) return 'free';
   quickMenuState.open = true;
   quickMenuState.steps = stepsDown(frame, true);
+  quickMenuState.repeating = null;
+  quickMenuState.cancelDown = cancelDown(frame, listener);
   return listener.walks ? 'walk' : 'held';
 };
 

@@ -4,4 +4,6 @@ import type { InputBinding } from '@rotp/game-data';
 
 const DEFAULT_QUICK_MENU: InputBinding = { type: 'gamepad-button', index: SDL_BUTTON.RIGHT_STICK };
 
-export { DEFAULT_QUICK_MENU };
+const KEYBOARD_QUICK_MENU: InputBinding = { type: 'keyboard', code: 'KeyF', label: 'F' };
+
+export { DEFAULT_QUICK_MENU, KEYBOARD_QUICK_MENU };

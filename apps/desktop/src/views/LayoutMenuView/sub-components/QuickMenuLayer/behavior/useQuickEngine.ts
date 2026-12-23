@@ -25,7 +25,7 @@ const useQuickEngine = (
     try {
       const { state: next, effect } = reduceQuick(now.state, event, now.source);
       live.current = { ...now, state: next };
-      quickMemory.set(now.source.quick, next);
+      if (event.kind === 'release') quickMemory.set(now.source.quick, next);
       setState(next);
       if (effect) performEffect(effect, now.game);
     } catch (e: unknown) {
