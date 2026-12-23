@@ -732,6 +732,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // frame, like the hide above, because PpuBeginDrawing just cleared the request.
   PpuSetEdgeTiles(g_zenv.ppu, GameHook_FixedPictureEdgeLayers());
   GameHook_TitleMaskLayers(g_zenv.ppu);
+  GameHook_WorldMapSidePlane(g_zenv.ppu);  // the overworld map's sides in a wide view (world_map_view.c)
 
   // Total physical buffer rows = base 224 + top budget + bottom budget. The top budget is the tall extra
   // per side (extraTopBottom); the bottom budget matches it for tall, else the legacy +16 (extend_y). This
