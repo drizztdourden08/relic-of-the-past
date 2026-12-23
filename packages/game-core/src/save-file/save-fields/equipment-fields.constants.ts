@@ -11,10 +11,10 @@ const ABILITY_BITS: ReadonlyArray<readonly [string, number, string]> = [
   ['lift', 0x80, fieldKey('save-fields:ability.lift')],
   ['read', 0x40, fieldKey('save-fields:ability.read')],
   ['talk', 0x20, fieldKey('save-fields:ability.talk')],
+  ['pray', 0x10, fieldKey('save-fields:ability.pray')],
   ['pull', 0x08, fieldKey('save-fields:ability.pull')],
   ['run', 0x04, fieldKey('save-fields:ability.run')],
   ['swim', 0x02, fieldKey('save-fields:ability.swim')],
-  ['pray', 0x01, fieldKey('save-fields:ability.pray')],
 ];
 
 const gear = (slot: keyof typeof INVENTORY_SLOT, id: string, nameKey: string, choices: readonly SaveFieldChoice[] = OWNED): SaveField => (

@@ -101,17 +101,43 @@ const WORLDS: readonly SaveFieldChoice[] = [
 const FOLLOWERS: readonly SaveFieldChoice[] = [
   NONE,
   { value: 1, nameKey: fieldKey('game-states:follower.princess') },
+  { value: 2, nameKey: fieldKey('save-studio-world:follower.old-man-waiting') },
+  { value: 3, nameKey: fieldKey('save-studio-world:follower.old-man-unused') },
   { value: 4, nameKey: fieldKey('game-states:follower.oldMan') },
   { value: 5, nameKey: fieldKey('game-states:follower.uncle') },
   { value: 6, nameKey: fieldKey('game-states:follower.crystalMaiden') },
   { value: 7, nameKey: fieldKey('game-states:follower.frog') },
+  { value: 8, nameKey: fieldKey('save-studio-world:follower.smith') },
   { value: 9, nameKey: fieldKey('game-states:follower.locksmith') },
   { value: 10, nameKey: fieldKey('game-states:follower.kiki') },
+  { value: 11, nameKey: fieldKey('save-studio-world:follower.unused') },
   { value: 12, nameKey: fieldKey('game-states:follower.purpleChest') },
   { value: 13, nameKey: fieldKey('game-states:follower.superBomb') },
+  { value: 14, nameKey: fieldKey('save-studio-world:follower.telepathy') },
+];
+
+const START_POINTS: readonly SaveFieldChoice[] = [
+  { value: 0, nameKey: fieldKey('save-studio-world:start.house') },
+  { value: 1, nameKey: fieldKey('save-studio-world:start.sanctuary') },
+  { value: 2, nameKey: fieldKey('save-studio-world:start.cell') },
+  { value: 3, nameKey: fieldKey('save-studio-world:start.passage') },
+  { value: 4, nameKey: fieldKey('save-studio-world:start.throne') },
+  { value: 5, nameKey: fieldKey('save-studio-world:start.old-man') },
+];
+
+const MAP_ICON_STEPS: readonly SaveFieldChoice[] = [
+  { value: 0, nameKey: fieldKey('save-studio-world:icons.castle') },
+  { value: 1, nameKey: fieldKey('save-studio-world:icons.elder') },
+  { value: 2, nameKey: fieldKey('save-studio-world:icons.sahasrahla') },
+  { value: 3, nameKey: fieldKey('save-studio-world:icons.pendants') },
+  { value: 4, nameKey: fieldKey('save-studio-world:icons.sword') },
+  { value: 5, nameKey: fieldKey('save-studio-world:icons.tower') },
+  { value: 6, nameKey: fieldKey('save-studio-world:icons.dark-palace') },
+  { value: 7, nameKey: fieldKey('save-studio-world:icons.crystals') },
+  { value: 8, nameKey: fieldKey('save-studio-world:icons.ganon') },
 ];
 
 export {
-  ARMOR_TIERS, BOOMERANG_TIERS, BOTTLE_CONTENTS, BOW_TIERS, FLUTE_TIERS, FOLLOWERS, GLOVE_TIERS, MAGIC_USE, MIRROR_TIERS, MUSHROOM_TIERS,
-  OWNED, SHIELD_TIERS, STORY_STEPS, SWORD_TIERS, WORLDS,
+  ARMOR_TIERS, BOOMERANG_TIERS, BOTTLE_CONTENTS, BOW_TIERS, FLUTE_TIERS, FOLLOWERS, GLOVE_TIERS, MAGIC_USE, MAP_ICON_STEPS, MIRROR_TIERS, MUSHROOM_TIERS,
+  OWNED, SHIELD_TIERS, START_POINTS, STORY_STEPS, SWORD_TIERS, WORLDS,
 };
