@@ -1,50 +1,41 @@
 /* @layer shared-game @kind logic */
-import type { Token } from '../../types';
-import type { SearchPhrase } from './convert.type';
-import { endsWord } from './ends-word';
-import type { NameSplit, PhraseSplit } from './scan-break.type';
+import type { NameSearch, SearchPhrase } from './convert.type';
+import type { BreakSite, NameSplit, PhraseSplit } from './scan-break.type';
 import { splitsOf } from './splits-of';
-import { startsWord } from './starts-word';
+import { endsWord, startsWord } from './words';
+import type { WordHabits } from './words';
 
-const textAt = (tokens: Token[], at: number): string | null => {
-  const token = tokens[at];
-  return token?.t === 'text' ? token.v : null;
-};
-
-const splitAcross = (before: string, after: string, phrase: SearchPhrase): PhraseSplit | null => {
+const splitAcross = ({ before, after }: BreakSite, phrase: SearchPhrase, habits: WordHabits): PhraseSplit | null => {
   const line = before.trimEnd();
-  for (const split of splitsOf(phrase.text)) {
-    const { head, tail } = split;
-    const at = line.length - head.length;
-    if (at < 0 || !line.endsWith(head) || !after.startsWith(tail)) continue;
-    if (startsWord(line, at) && endsWord(after, tail.length)) return split;
-  }
-  return null;
+  return splitsOf(phrase.text).find(({ head, tail }) => (
+    line.endsWith(head) && after.startsWith(tail)
+      && startsWord(line, line.length - head.length, habits) && endsWord(after, tail.length, habits)
+  )) ?? null;
 };
 
-const scanBreak = (entryId: number, tokens: Token[], breakIndex: number, phrases: SearchPhrase[]): NameSplit | null => {
-  const before = textAt(tokens, breakIndex - 1);
-  const after = textAt(tokens, breakIndex + 1);
-  if (tokens[breakIndex]?.t !== 'break' || before === null || after === null) return null;
+const splitMatch = (site: BreakSite, phrase: SearchPhrase, { head, tail }: PhraseSplit): NameSplit => {
+  const { entryId, tokenIndex, before, token: { row } } = site;
+  const at = before.trimEnd().length - head.length;
+  return {
+    tailLength: tail.length,
+    match: {
+      id: `${entryId}:${tokenIndex}:${at}:${phrase.key}`,
+      entryId,
+      tokenIndex,
+      at,
+      text: phrase.text,
+      key: phrase.key,
+      form: phrase.form,
+      broken: { row, text: `${before.slice(at)}[${row}]${tail}` },
+      ...(phrase.everydayWord ? { confidence: 'check', reason: 'split-by-break' } : { confidence: 'sure' }),
+    },
+  };
+};
 
+const scanBreak = (site: BreakSite, { phrases, habits }: NameSearch): NameSplit | null => {
   for (const phrase of phrases) {
-    const split = splitAcross(before, after, phrase);
-    if (split === null) continue;
-    const at = before.trimEnd().length - split.head.length;
-    return {
-      tailLength: split.tail.length,
-      match: {
-        id: `${entryId}:${breakIndex - 1}:${at}:${phrase.key}`,
-        entryId,
-        tokenIndex: breakIndex - 1,
-        at,
-        text: phrase.text,
-        key: phrase.key,
-        form: phrase.form,
-        confidence: 'check',
-        reason: 'split-by-break',
-      },
-    };
+    const split = splitAcross(site, phrase, habits);
+    if (split) return splitMatch(site, phrase, split);
   }
   return null;
 };

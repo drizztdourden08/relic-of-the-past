@@ -20,7 +20,7 @@ const PackageNamesDialog = ({ open, sets, initialSetId, onClose, onSaved }: Pack
   ];
 
   return (
-    <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!ready || busy} onConfirm={form.exportFile} onClose={onClose}>
+    <NamesPackDialog open={open} text={DIALOG_TEXT} blocked={!ready || busy} reason={form.reason} question={form.question} onConfirm={form.exportFile} onClose={onClose}>
       <SetSelectField label={t('data-manager:package-names.source')} value={form.setId} sets={sets} onChange={form.setSetId} />
       <Field label={t('data-manager:package-names.pack-title')}>
         <TextInput value={form.title} onChange={(e) => form.setTitle(e.target.value)} />

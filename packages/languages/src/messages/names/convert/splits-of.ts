@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { glyphKind } from './glyph-kind';
+import { glyphKind } from './words';
 import { SPACE } from './scan-break.constants';
 import type { PhraseSplit } from './scan-break.type';
 

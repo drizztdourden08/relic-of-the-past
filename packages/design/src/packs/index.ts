@@ -27,14 +27,14 @@ export type { EntryFactsProps } from './language/compounds/entry';
 export { CELL_W, useGlyphCanvas } from './language/compounds/glyph';
 export { PreviewView } from './language/compounds/preview';
 export { NamesPackViewer } from './names/NamesPackViewer';
-export type { NamesPackViewerProps } from './names/NamesPackViewer';
+export type { NamesPackViewerProps, NamesPackViewerWords } from './names/NamesPackViewer';
 export {
   ConversionTable, FitReport, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
   NewNameForm, filterNameRows, nameRowsOf,
 } from './language/compounds/names';
 export type {
-  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords, FitReportRow, FitReportWords,
-  NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
+  ConversionFilter, ConversionFormOption, ConversionGroup, ConversionRow, ConversionTableWords, FitReportRow,
+  FitReportWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
   NameFormsCardWords, NameListRow, NameRowFilter, NameRowState,
   NameValuesGridWords, NamesListWords, NewNameFormWords,
 } from './language/compounds/names';

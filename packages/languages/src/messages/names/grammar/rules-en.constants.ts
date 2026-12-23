@@ -8,8 +8,9 @@ const RULES_EN: GrammarRules = {
   forms: [
     { id: BASE_FORM, label: 'Name', derived: true },
     { id: PLURAL_FORM, label: 'Plural', derived: true },
-    { id: 'def', label: 'With "the"', derived: true },
-    { id: 'indef', label: 'With "a" or "an"', derived: true },
+    { id: 'def', label: 'the', derived: true },
+    { id: 'indef', label: 'a, an', derived: true },
+    { id: 'possessive', label: "'s", derived: true },
     { id: MENU_FORM, label: 'Menu', derived: true },
   ],
   facts: ['number', 'elides'],

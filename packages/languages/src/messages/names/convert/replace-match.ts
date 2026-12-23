@@ -1,45 +1,48 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../../types';
-import { BASE_FORM } from '../grammar/grammar.constants';
 import type { NameMatch } from './convert.type';
-import { splitsOf } from './splits-of';
-
-const refOf = (match: NameMatch): Token => ({
-  t: 'ref',
-  key: match.key,
-  ...(match.form === BASE_FORM ? {} : { form: match.form }),
-  ...(match.casing ? { casing: match.casing } : {}),
-});
 
 const textTokens = (...parts: string[]): Token[] =>
   parts.filter((part) => part.length > 0).map((part): Token => ({ t: 'text', v: part }));
 
-const replaceInText = (tokens: Token[], match: NameMatch): boolean => {
+const stillReads = (tokens: Token[], { tokenIndex, at, text }: NameMatch): boolean => {
+  const token = tokens[tokenIndex];
+  return token?.t === 'text' && token.v.startsWith(text, at);
+};
+
+const replaceInText = (tokens: Token[], match: NameMatch, ref: Token): void => {
   const token = tokens[match.tokenIndex];
+  if (token?.t !== 'text') return;
   const end = match.at + match.text.length;
-  if (token?.t !== 'text' || token.v.slice(match.at, end) !== match.text) return false;
-  const around = [...textTokens(token.v.slice(0, match.at)), refOf(match), ...textTokens(token.v.slice(end))];
-  tokens.splice(match.tokenIndex, 1, ...around);
-  return true;
+  tokens.splice(match.tokenIndex, 1, ...textTokens(token.v.slice(0, match.at)), ref, ...textTokens(token.v.slice(end)));
 };
 
-const replaceAcrossBreak = (tokens: Token[], match: NameMatch): boolean => {
-  const before = tokens[match.tokenIndex];
-  const after = tokens[match.tokenIndex + 2];
-  if (before?.t !== 'text' || after?.t !== 'text' || tokens[match.tokenIndex + 1]?.t !== 'break') return false;
-
-  const head = before.v.slice(match.at).trimEnd();
-  const split = splitsOf(match.text).find((part) => part.head === head && after.v.startsWith(part.tail));
-  if (!split) return false;
-  tokens.splice(
-    match.tokenIndex, 3,
-    ...textTokens(before.v.slice(0, match.at)), refOf(match), ...textTokens(after.v.slice(split.tail.length)),
-  );
-  return true;
+const brokenParts = ({ broken }: NameMatch): [string, string] => {
+  const [head = '', tail = ''] = broken?.text.split(`[${broken.row}]`) ?? [];
+  return [head, tail];
 };
 
-const replaceMatch = (tokens: Token[], match: NameMatch): boolean => (
-  match.reason === 'split-by-break' ? replaceAcrossBreak(tokens, match) : replaceInText(tokens, match)
+const stillSplits = (tokens: Token[], match: NameMatch): boolean => {
+  const [before, token, after] = tokens.slice(match.tokenIndex, match.tokenIndex + 3);
+  const [head, tail] = brokenParts(match);
+  return before?.t === 'text' && token?.t === 'break' && after?.t === 'text'
+    && before.v.slice(match.at) === head && after.v.startsWith(tail);
+};
+
+const replaceAcrossBreak = (tokens: Token[], match: NameMatch, ref: Token): void => {
+  const [before, , after] = tokens.slice(match.tokenIndex, match.tokenIndex + 3);
+  if (before?.t !== 'text' || after?.t !== 'text') return;
+  const [, tail] = brokenParts(match);
+  tokens.splice(match.tokenIndex, 3, ...textTokens(before.v.slice(0, match.at)), ref, ...textTokens(after.v.slice(tail.length)));
+};
+
+const canReplace = (tokens: Token[], match: NameMatch): boolean => (
+  match.broken ? stillSplits(tokens, match) : stillReads(tokens, match)
 );
 
-export { replaceMatch };
+const replaceMatch = (tokens: Token[], match: NameMatch, ref: Token): void => {
+  if (match.broken) replaceAcrossBreak(tokens, match, ref);
+  else replaceInText(tokens, match, ref);
+};
+
+export { canReplace, replaceMatch };

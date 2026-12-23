@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
 import { layerReport, packCoverage } from '@rotp/languages';
-import type { PackCoverage } from '@rotp/languages';
+import type { NamePackSummary, PackCoverage } from '@rotp/languages';
 import { loadSetFont } from '@app/language-editor/behavior/load-set-font';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { EMPTY_LAYER_STATE } from '../NameLayers.constants';
@@ -20,7 +20,7 @@ const readState = async (language: string | undefined, order: readonly string[])
   return { setName: set.name, setBase: set.base, report, coverage, loading: false };
 };
 
-const useLayerState = (language: string | undefined, order: readonly string[]): LayerState => {
+const useLayerState = (language: string | undefined, order: readonly string[], packs: readonly NamePackSummary[]): LayerState => {
   const [state, setState] = useState<LayerState>(EMPTY_LAYER_STATE);
   const orderKey = order.join('\n');
 
@@ -31,7 +31,7 @@ const useLayerState = (language: string | undefined, order: readonly string[]): 
       .then((next) => { if (live) setState(next); })
       .catch(() => { if (live) setState({ ...EMPTY_LAYER_STATE, loading: false }); });
     return () => { live = false; };
-  }, [language, orderKey]);
+  }, [language, orderKey, packs]);
 
   return state;
 };

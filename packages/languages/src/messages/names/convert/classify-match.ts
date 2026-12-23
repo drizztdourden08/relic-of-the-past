@@ -1,17 +1,20 @@
 /* @layer shared-game @kind logic */
 import type { ClassifyInput } from './classify-match.type';
 import type { MatchReason, MatchVerdict } from './convert.type';
-import { endsWord } from './ends-word';
-import { startsWord } from './starts-word';
+import { readsAsName } from './reads-as-name';
 
 const check = (reason: MatchReason): MatchVerdict => ({ confidence: 'check', reason });
 
-const classifyMatch = ({ run, at, phrase, shared, inflected }: ClassifyInput): MatchVerdict => {
-  const end = at + phrase.text.length;
-  if (inflected) return check('inflected');
-  if (!startsWord(run, at) || !endsWord(run, end)) return check('inside-word');
-  if (run.slice(at, end) !== phrase.text) return check('case');
-  if (phrase.everydayWord || shared) return check('shared-word');
+const isKnownSpelling = ({ run, at, phrase }: ClassifyInput): boolean => {
+  const found = run.slice(at, at + phrase.text.length);
+  return found === phrase.text || phrase.severalWords || phrase.spellings.has(found.slice(phrase.nameAt));
+};
+
+const classifyMatch = (input: ClassifyInput): MatchVerdict => {
+  if (input.shared) return check('shared-word');
+  if (input.phrase.everydayWord && !readsAsName(input)) return check('shared-word');
+  if (!isKnownSpelling(input)) return check('case');
+  if (input.ending !== '' && !input.habits.endingIsSure) return check('inflected');
   return { confidence: 'sure' };
 };
 

@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind types */
+import type { SetNames } from '@rotp/design/packs';
 import type { DialogueEntry, MatchReason, NameMatch } from '@rotp/languages';
 
 type ConversionRowsParams = {
@@ -10,4 +11,10 @@ type ConversionRowsParams = {
   lineLabel: (entryId: number) => string;
 };
 
-export type { ConversionRowsParams };
+type ConversionGroupsParams = ConversionRowsParams & {
+  names: SetNames;
+};
+
+type MatchContext = { before: string; found: string; after: string };
+
+export type { ConversionGroupsParams, ConversionRowsParams, MatchContext };

@@ -47,6 +47,8 @@ type ChangeNoticeProps = Pick<NamesView, 'snapshot'> & {
   outcome: NamesView['conversion']['outcome'];
 };
 
+type UndoQuestionProps = Pick<NamesView, 'snapshot'>;
+
 type ConversionReviewProps = {
   conversion: NamesView['conversion'];
 };
@@ -58,4 +60,5 @@ type IssuesPaneProps = Pick<NamesView, 'check' | 'report'> & {
 export type {
   ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, LinkNoticeProps, NameEditorActionsProps,
   NameEditorHeadProps, NameEditorPaneProps, NamesPaneProps, NamesToolbarProps, NamesView, PackSelectProps,
+  UndoQuestionProps,
 };

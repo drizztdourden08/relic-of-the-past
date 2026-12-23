@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import {
-  HYPHEN_TILE, LETTER_COUNT, LETTER_FIRST_TILE, SPACE_TILE, TILE_MASK, WORDS_PER_ENTRY,
+  HYPHEN_TILE, LETTER_COUNT, LETTER_FIRST_TILE, SPACE_TILE, TILE_MASK, WORDS_PER_ENTRY, WORDS_PER_ROW,
 } from './names-from-screens.constants';
 
 const charOfTile = (tile: number): string | null => {
@@ -8,6 +8,11 @@ const charOfTile = (tile: number): string | null => {
   if (tile === HYPHEN_TILE) return '-';
   const letter = tile - LETTER_FIRST_TILE;
   return letter >= 0 && letter < LETTER_COUNT ? String.fromCharCode(65 + letter) : null;
+};
+
+const joinRows = (text: string): string => {
+  const first = text.slice(0, WORDS_PER_ROW);
+  return `${first}${first.endsWith('-') ? '' : ' '}${text.slice(WORDS_PER_ROW)}`;
 };
 
 const decodePauseEntry = (words: Uint16Array, entry: number): string | null => {
@@ -19,7 +24,7 @@ const decodePauseEntry = (words: Uint16Array, entry: number): string | null => {
     if (char === null) return null;
     text += char;
   }
-  const name = text.replace(/\s+/g, ' ').trim();
+  const name = joinRows(text).replace(/\s+/g, ' ').trim();
   return name === '' ? null : name;
 };
 

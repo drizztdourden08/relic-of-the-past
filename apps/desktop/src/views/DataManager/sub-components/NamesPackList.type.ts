@@ -1,5 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { NamePackSummary } from '@rotp/languages';
+import type { ReplaceQuestion } from './pack-work';
+
+type PackImport = {
+  start: () => Promise<void>;
+  busy: boolean;
+  error: string | null;
+  question: ReplaceQuestion;
+};
 
 interface NamesPackListProps {
   packs: NamePackSummary[];
@@ -8,11 +16,11 @@ interface NamesPackListProps {
   isInstalled: (id: string) => boolean;
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
+  newError: string | null;
   onNew: () => void;
   onPackage: () => void;
   onFromPatch: () => void;
-  onImport: () => void;
-  importError: string | null;
+  importing: PackImport;
 }
 
 export type { NamesPackListProps };

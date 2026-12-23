@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, GlyphReader, LanguageSet } from '@rotp/languages';
+import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, GlyphReader, LanguageSet, SetNameVariable } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
 import type { EntryIssueMap } from '../../language-editor.type';
 import type { SetApply } from '../set-edits.type';
@@ -31,8 +31,11 @@ type SnapshotChange = (reason: string, change: (from: LanguageSet) => LanguageSe
 type SetSnapshot = {
   undoable: string | null;
   failure: string | null;
+  renamed: SetNameVariable[] | null;
   change: SnapshotChange;
-  undo: () => Promise<void>;
+  undo: () => void;
+  undoKeeping: (names: readonly SetNameVariable[]) => void;
+  cancelUndo: () => void;
   dismiss: () => void;
 };
 

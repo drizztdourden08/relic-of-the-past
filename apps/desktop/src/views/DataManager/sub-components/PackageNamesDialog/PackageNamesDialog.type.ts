@@ -18,6 +18,14 @@ type PackageSourcesParams = {
   setTitle: Dispatch<SetStateAction<string>>;
 };
 
+type PackageState = {
+  setId: string | null;
+  set: LanguageSet | null;
+  title: string;
+  count: number;
+  all: number;
+};
+
 type PackDraft = { title: string; scope: PackScope; includeOwn: boolean; extraSets: readonly LanguageSet[] };
 
-export type { PackDraft, PackageNamesDialogProps, PackageNamesParams, PackageSourcesParams };
+export type { PackDraft, PackageNamesDialogProps, PackageNamesParams, PackageSourcesParams, PackageState };
