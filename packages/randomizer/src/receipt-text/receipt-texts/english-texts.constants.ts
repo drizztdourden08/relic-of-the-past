@@ -1,5 +1,4 @@
 /* @layer shared-game @kind data */
-import { ITEM } from '../../world/item-ids';
 import type { ReceiptTexts } from './receipt-texts.type';
 
 const ENGLISH_TEXTS: ReceiptTexts = {
@@ -103,11 +102,11 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       hearts: { one: '{count} heart', other: '{count} hearts' },
     },
     bottles: {
-      'red-potion': { one: `a bottle of ${ITEM.redPotion}`, other: `{count} bottles of ${ITEM.redPotion}` },
-      'green-potion': { one: `a bottle of ${ITEM.greenPotion}`, other: `{count} bottles of ${ITEM.greenPotion}` },
-      'blue-potion': { one: `a bottle of ${ITEM.bluePotion}`, other: `{count} bottles of ${ITEM.bluePotion}` },
+      'red-potion': { one: 'a bottle of Red Potion', other: '{count} bottles of Red Potion' },
+      'green-potion': { one: 'a bottle of Green Potion', other: '{count} bottles of Green Potion' },
+      'blue-potion': { one: 'a bottle of Blue Potion', other: '{count} bottles of Blue Potion' },
       fairy: { one: 'a Fairy in a bottle', other: '{count} Fairies in bottles' },
-      bee: { one: `a ${ITEM.bee} in a bottle`, other: '{count} Bees in bottles' },
+      bee: { one: 'a Bee in a bottle', other: '{count} Bees in bottles' },
     },
     pronoun: { one: 'it', other: 'them' },
     itemAsk: [

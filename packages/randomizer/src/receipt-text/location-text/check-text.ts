@@ -15,7 +15,7 @@ const areaTextOf = (check: CheckRecord, { nameOf }: NamedVoice): string | undefi
 const checkText = (check: CheckRecord, voice: NamedVoice): string => {
   const place = voice.nameOf(check.id) ?? check.name;
   const area = areaTextOf(check, voice);
-  return area === undefined ? place : fillText(voice.names.inDungeon, { area, place });
+  return area === undefined || place.startsWith(area) ? place : fillText(voice.names.inDungeon, { area, place });
 };
 
 export { checkText };
