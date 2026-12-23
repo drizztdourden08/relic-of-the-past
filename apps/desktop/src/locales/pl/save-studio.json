@@ -83,6 +83,7 @@
   "notice.renamed": "Zmieniono nazwę na {name}.",
   "notice.duplicated": "Skopiowano do Pliku {file}.",
   "notice.erased": "Wymazano Plik {file}.",
+  "notice.saved": "Zapisano Plik {file}.",
   "notice.imported": "Zaimportowano {name} do Pliku {file}.",
   "notice.restored": "Przywrócono kopię zapasową.",
   "notice.exported": "Wyeksportowano jako {name}.",

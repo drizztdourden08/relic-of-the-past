@@ -1,52 +1,47 @@
 /* @layer renderer-components @kind component */
 import { useMemo } from 'react';
-import { Callout, Tabs, Text } from '@drizztdourden08/tessera/primitives';
+import { Callout, Tabs } from '@drizztdourden08/tessera/primitives';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
-import { useT, useText } from '@drizztdourden08/brock-react';
-import { STUDIO_EDITOR_MIN_WIDTH, StudioPane, StudioPanelContent } from '@app/studio';
-import type { StudioActionGroup } from '@app/studio';
-import { BACKUPS_PANEL } from '../../SaveStudio.constants';
-import { FILE_TAB_ID, STUDIO_TABS } from '../../SaveStudio.wiring';
-import { BackupList } from '../BackupList';
-import { FileTab } from '../FileTab';
+import { useT } from '@drizztdourden08/brock-react';
+import { STUDIO_EDITOR_MIN_WIDTH, StudioPane } from '@app/studio';
+import { SIDE_PANEL } from '../../SaveStudio.constants';
+import { usePaneActions } from '../../behavior/usePaneActions';
+import { useStudioTabs } from '../../behavior/useStudioTabs';
+import { DraftStatus } from './sub-components/DraftStatus';
+import { SidePanelBody } from './sub-components/SidePanelBody';
+import { SlotBody } from './sub-components/SlotBody';
 import type { SlotWorkAreaProps } from './SlotWorkArea.type';
 
-const SlotWorkArea = ({ found, backups, actions, onDialog, onImport }: SlotWorkAreaProps) => {
+const SlotWorkArea = ({ found, backups, actions, session, onSave, onDialog, onImport }: SlotWorkAreaProps) => {
   const t = useT();
-  const text = useText();
-  const { group, entry } = found;
-  const { profile, locked } = group;
-  const { busy, notice, exportFile, renameFile } = actions;
-  const target = useMemo(() => ({ profileId: profile.id, slot: entry.slot }), [profile.id, entry.slot]);
-  const holdsFile = entry.facts !== null;
-
-  const paneActions = useMemo<StudioActionGroup[]>(() => [{
-    id: 'file',
-    label: t('save-studio:actions.file'),
-    actions: [{
-      id: 'export',
-      label: t('save-studio:actions.export'),
-      disabled: busy || !holdsFile,
-      onSelect: () => exportFile(target, entry.name),
-    }],
-  }], [t, busy, holdsFile, exportFile, target, entry.name]);
-
-  const tabs = useMemo(
-    () => [...STUDIO_TABS].sort((a, b) => a.order - b.order).map(({ id, label }) => ({ id, label: text(label) })),
-    [text],
-  );
+  const { profile, locked } = found.group;
+  const { busy, notice } = actions;
+  const { draft, warnings, pending } = session;
+  const { tabs, activeTab, Body, focus, open, goTo } = useStudioTabs(warnings, draft !== null);
+  const paneActions = usePaneActions({ found, actions, session, onSave });
 
   const toolbar = useMemo(() => [{
     id: 'section',
     label: t('save-studio:toolbar.section'),
-    content: <Tabs tabs={tabs} activeTab={FILE_TAB_ID} onTabChange={() => undefined} />,
-  }], [t, tabs]);
+    content: <Tabs tabs={tabs} activeTab={activeTab} onTabChange={open} hideZero />,
+  }], [t, tabs, activeTab, open]);
+
+  const side = (
+    <SidePanelBody
+      session={session}
+      backups={backups}
+      locked={locked}
+      busy={busy}
+      onRestore={(backup) => onDialog({ type: 'restore', profileId: profile.id, backup })}
+      onGoTo={goTo}
+    />
+  );
 
   return (
     <StudioPane
       label={t('save-studio:studio.title')}
       actions={paneActions}
-      status={notice && <Text variant="caption" tone={notice.ok ? 'muted' : 'danger'} role="status">{notice.message}</Text>}
+      status={<DraftStatus pending={pending} warnings={warnings.length} notice={notice} />}
       banner={locked ? <Callout tone="warning" title={t('save-studio:lock.title')}>{t('save-studio:lock.message')}</Callout> : undefined}
     >
       <StudioLayout
@@ -54,31 +49,17 @@ const SlotWorkArea = ({ found, backups, actions, onDialog, onImport }: SlotWorkA
         compactToolbar
         editorMinWidth={STUDIO_EDITOR_MIN_WIDTH}
         toolbar={toolbar}
-        end={{
-          ...BACKUPS_PANEL,
-          title: t('save-studio:backups.title'),
-          content: (
-            <StudioPanelContent>
-              <BackupList
-                backups={backups}
-                locked={locked}
-                busy={busy}
-                onRestore={(backup) => onDialog({ type: 'restore', profileId: profile.id, backup })}
-              />
-            </StudioPanelContent>
-          ),
-        }}
+        end={{ ...SIDE_PANEL, title: t('save-studio-changes:panel.title'), content: side }}
       >
-        <FileTab
-          profileName={profile.name}
-          entry={entry}
-          locked={locked}
-          busy={busy}
-          onRename={(name) => { void renameFile(target, name); }}
-          onCreate={() => onDialog({ type: 'create', target })}
-          onDuplicate={() => onDialog({ type: 'duplicate', source: target })}
-          onImport={() => onImport(target)}
-          onErase={() => onDialog({ type: 'erase', target })}
+        <SlotBody
+          found={found}
+          actions={actions}
+          session={session}
+          Body={Body}
+          focus={focus}
+          onGoTo={goTo}
+          onDialog={onDialog}
+          onImport={onImport}
         />
       </StudioLayout>
     </StudioPane>

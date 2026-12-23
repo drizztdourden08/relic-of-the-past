@@ -83,6 +83,7 @@
   "notice.renamed": "Renomeado para {name}.",
   "notice.duplicated": "Copiado para o Arquivo {file}.",
   "notice.erased": "Arquivo {file} apagado.",
+  "notice.saved": "Arquivo {file} salvo.",
   "notice.imported": "{name} importado para o Arquivo {file}.",
   "notice.restored": "Backup restaurado.",
   "notice.exported": "Exportado como {name}.",

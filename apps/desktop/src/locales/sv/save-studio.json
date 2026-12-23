@@ -83,6 +83,7 @@
   "notice.renamed": "Namnet ändrades till {name}.",
   "notice.duplicated": "Kopierades till Fil {file}.",
   "notice.erased": "Fil {file} raderades.",
+  "notice.saved": "Fil {file} sparades.",
   "notice.imported": "{name} importerades till Fil {file}.",
   "notice.restored": "Säkerhetskopian återställdes.",
   "notice.exported": "Exporterades som {name}.",

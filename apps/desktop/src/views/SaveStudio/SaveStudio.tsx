@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { EmptyState } from '@drizztdourden08/tessera/primitives';
 import { ListDetailLayout } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
@@ -10,6 +10,7 @@ import { useSlotActions } from './behavior/useSlotActions';
 import { useSlotBackups } from './behavior/useSlotBackups';
 import { useSlotDialog } from './behavior/useSlotDialog';
 import { useSlotLibrary } from './behavior/useSlotLibrary';
+import { useStudioSession } from './behavior/useStudioSession';
 import { SlotDialogs } from './sub-components/SlotDialogs';
 import { SlotList } from './sub-components/SlotList';
 import { SlotWorkArea } from './sub-components/SlotWorkArea';
@@ -20,16 +21,23 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
   const t = useT();
   const [selected, setSelected] = useState<SlotRef | null>(null);
   const { isLocked } = useRunningLock({ isGameRunning, runningProfileId });
-  const { groups, loading, version, refresh } = useSlotLibrary({ profiles, isGameRunning, isLocked });
+  const { groups, images, loading, version, refresh } = useSlotLibrary({ profiles, isGameRunning, isLocked });
   const actions = useSlotActions({ isLocked, onChanged: refresh });
   const { dialog, open, openImport, close } = useSlotDialog();
   const { backups } = useSlotBackups(selected?.profileId ?? null, version);
   const found = useMemo(() => findSlot(groups, selected), [groups, selected]);
-  const { clearNotice } = actions;
+  const { clearNotice, saveFile } = actions;
 
-  const select = (target: SlotRef) => {
+  const pick = useCallback((target: SlotRef) => {
     clearNotice();
     setSelected(target);
+  }, [clearNotice]);
+
+  const locked = selected !== null && isLocked(selected.profileId);
+  const { session, select, save } = useStudioSession({ images, selected, locked, saveFile, onSelect: pick });
+
+  const create = async (target: SlotRef) => {
+    if (await select(target)) open({ type: 'create', target });
   };
 
   const listContainers = [{
@@ -39,8 +47,8 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
         groups={groups}
         loading={loading}
         selected={selected}
-        onSelect={select}
-        onCreate={(target) => { select(target); open({ type: 'create', target }); }}
+        onSelect={(target) => { void select(target); }}
+        onCreate={(target) => { void create(target); }}
       />
     ),
   }];
@@ -51,7 +59,15 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
         listShowTitle={false}
         listContainers={listContainers}
         detail={found === null ? undefined : (
-          <SlotWorkArea found={found} backups={backups} actions={actions} onDialog={open} onImport={openImport} />
+          <SlotWorkArea
+            found={found}
+            backups={backups}
+            actions={actions}
+            session={session}
+            onSave={save}
+            onDialog={open}
+            onImport={openImport}
+          />
         )}
         emptyDetail={<EmptyState message={t('save-studio:detail.empty')} />}
         detailScroll={false}

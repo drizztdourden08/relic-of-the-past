@@ -83,6 +83,7 @@
   "notice.renamed": "名前を{name}に変更しました。",
   "notice.duplicated": "ファイル{file}にコピーしました。",
   "notice.erased": "ファイル{file}を消去しました。",
+  "notice.saved": "ファイル{file}を保存しました。",
   "notice.imported": "{name}をファイル{file}にインポートしました。",
   "notice.restored": "バックアップを復元しました。",
   "notice.exported": "{name}としてエクスポートしました。",

@@ -1,14 +1,36 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { Message, MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { StatusTone } from '@drizztdourden08/tessera/primitives';
-import type { SlotStatus, SramSlot } from '@rotp/game-core';
+import type { SaveWarning, SlotStatus, SramSlot } from '@rotp/game-core';
 import type { SramBackupReason } from '@app/storage/sram-backups';
 import type { SlotDialog } from './SaveStudio.type';
 
 const LIST_STORAGE_KEY = 'save-studio.list';
 
-const BACKUPS_PANEL = { storageKey: 'save-studio.backups', width: 320, minWidth: 256, maxWidth: 480 };
+const SIDE_PANEL = { storageKey: 'save-studio.side', width: 320, minWidth: 256, maxWidth: 480 };
+
+const NO_WARNINGS: readonly SaveWarning[] = [];
+
+const DUNGEON_NUMBER_KEY: MessageKey = 'save-fields:dungeon.number';
+
+const ON_KEY: MessageKey = 'save-studio-changes:value.on';
+
+const OFF_KEY: MessageKey = 'save-studio-changes:value.off';
+
+const LINKED_KEY: MessageKey = 'save-studio-changes:changes.linked';
+
+const WARNING_KEYS: Record<'range' | 'choice' | 'other', MessageKey> = {
+  range: 'save-studio-changes:warnings.out-of-range.range',
+  choice: 'save-studio-changes:warnings.out-of-range.choice',
+  other: 'save-studio-changes:warnings.other',
+};
+
+const PALACE_STEP = 2;
+
+const HEX_RADIX = 16;
+
+const OFFSET_DIGITS = 3;
 
 const SRAM_FILE_EXTENSIONS = ['srm', 'sav', 'dat'];
 
@@ -44,6 +66,7 @@ const BACKUP_REASONS: Record<SramBackupReason, Message> = {
 };
 
 export {
-  BACKUPS_PANEL, BACKUP_REASONS, BYTE_BITS, EXPORT_EXTENSION, EXPORT_SLOT, HEARTS_OFFSET, HEART_UNITS, LIST_STORAGE_KEY, NO_DIALOG,
-  RUPEES_OFFSET, SLOT_STATUS, SRAM_FILE_EXTENSIONS,
+  BACKUP_REASONS, BYTE_BITS, DUNGEON_NUMBER_KEY, EXPORT_EXTENSION, EXPORT_SLOT, HEARTS_OFFSET, HEART_UNITS, HEX_RADIX, LINKED_KEY,
+  LIST_STORAGE_KEY, NO_DIALOG, NO_WARNINGS, OFFSET_DIGITS, OFF_KEY, ON_KEY, PALACE_STEP, RUPEES_OFFSET, SIDE_PANEL, SLOT_STATUS,
+  SRAM_FILE_EXTENSIONS, WARNING_KEYS,
 };

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { copySlotBetween, eraseSlot, newFileBlock, readSlotBlock, renameSlotBlock, slotStatus, writeSlotBlock } from '@rotp/game-core';
-import type { SramSlot } from '@rotp/game-core';
+import type { ByteWrite, SramSlot } from '@rotp/game-core';
 import type { SramChange } from '../SaveStudio.type';
 
 const holdsFile = (sram: Uint8Array, slot: SramSlot): boolean => {
@@ -27,6 +27,13 @@ const copy = (source: Uint8Array | null, from: SramSlot, to: SramSlot): SramChan
 
 const erase = (slot: SramSlot): SramChange => (current) => eraseSlot(current, slot);
 
-const slotChanges = { copy, create, erase, holdsFile, rename };
+const patch = (slot: SramSlot, writes: readonly ByteWrite[]): SramChange => (current) => {
+  const block = holdsFile(current, slot) ? readSlotBlock(current, slot) : null;
+  if (block === null) return null;
+  writes.forEach(({ offset, after }) => { if (offset < block.length) block[offset] = after; });
+  return writeSlotBlock(current, slot, block);
+};
+
+const slotChanges = { copy, create, erase, holdsFile, patch, rename };
 
 export { slotChanges };

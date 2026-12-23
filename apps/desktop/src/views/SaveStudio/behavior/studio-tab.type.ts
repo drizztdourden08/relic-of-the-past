@@ -1,0 +1,73 @@
+/* @layer renderer-components @kind types */
+import type { ComponentType } from 'react';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { NewChange, SaveDraft, SaveField, SaveWarning, SettleLinks, WarnBlock } from '@rotp/game-core';
+import type { FoundSlot, SlotActions, SlotRef } from '../SaveStudio.type';
+
+interface StudioTabProps {
+  block: Uint8Array;
+  base: Uint8Array;
+  readOnly: boolean;
+  warnings: readonly SaveWarning[];
+  change: (change: NewChange) => void;
+  spritesBase: string;
+  focus: string | null;
+  onGoTo: (fieldId: string) => void;
+}
+
+interface StudioTabDef {
+  id: string;
+  label: Message;
+  order: number;
+  Component: ComponentType<StudioTabProps> | null;
+  owns: (field: SaveField) => boolean;
+}
+
+interface DraftSource {
+  key: string;
+  block: Uint8Array;
+}
+
+interface DraftSession {
+  key: string;
+  draft: SaveDraft;
+}
+
+interface SaveDraftParams {
+  source: DraftSource | null;
+  settle: readonly SettleLinks[];
+  warn: readonly WarnBlock[];
+  readOnly: boolean;
+}
+
+interface SaveSession {
+  draft: SaveDraft | null;
+  dirty: boolean;
+  pending: number;
+  warnings: readonly SaveWarning[];
+  canUndo: boolean;
+  canRedo: boolean;
+  change: (change: NewChange) => void;
+  undo: () => void;
+  redo: () => void;
+  revert: () => void;
+}
+
+interface PaneActionsParams {
+  found: FoundSlot;
+  actions: SlotActions;
+  session: SaveSession;
+  onSave: () => void;
+}
+
+interface StudioSessionParams {
+  images: ReadonlyMap<string, Uint8Array | null> | null;
+  selected: SlotRef | null;
+  locked: boolean;
+  saveFile: SlotActions['saveFile'];
+  onSelect: (target: SlotRef) => void;
+}
+
+export type {
+  DraftSession, DraftSource, PaneActionsParams, SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
+};

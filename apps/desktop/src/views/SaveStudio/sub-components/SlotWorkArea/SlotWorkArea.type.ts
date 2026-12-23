@@ -1,13 +1,43 @@
 /* @layer renderer-components @kind types */
+import type { ComponentType } from 'react';
 import type { SramBackup } from '@app/storage/sram-backups';
-import type { FoundSlot, SlotActions, SlotDialog, SlotRef } from '../../SaveStudio.type';
+import type { SaveSession, StudioTabProps } from '../../behavior/studio-tab.type';
+import type { FoundSlot, SlotActions, SlotDialog, SlotNotice, SlotRef } from '../../SaveStudio.type';
 
 interface SlotWorkAreaProps {
   found: FoundSlot;
   backups: readonly SramBackup[];
   actions: SlotActions;
+  session: SaveSession;
+  onSave: () => void;
   onDialog: (dialog: SlotDialog) => void;
   onImport: (target: SlotRef) => void;
 }
 
-export type { SlotWorkAreaProps };
+interface SlotBodyProps {
+  found: FoundSlot;
+  actions: SlotActions;
+  session: SaveSession;
+  Body: ComponentType<StudioTabProps> | null;
+  focus: string | null;
+  onGoTo: (fieldId: string) => void;
+  onDialog: (dialog: SlotDialog) => void;
+  onImport: (target: SlotRef) => void;
+}
+
+interface SidePanelBodyProps {
+  session: SaveSession;
+  backups: readonly SramBackup[];
+  locked: boolean;
+  busy: boolean;
+  onRestore: (backup: SramBackup) => void;
+  onGoTo: (fieldId: string) => void;
+}
+
+interface DraftStatusProps {
+  pending: number;
+  warnings: number;
+  notice: SlotNotice | null;
+}
+
+export type { DraftStatusProps, SidePanelBodyProps, SlotBodyProps, SlotWorkAreaProps };

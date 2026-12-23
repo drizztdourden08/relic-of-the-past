@@ -1,13 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import type { SramSlot } from '@rotp/game-core';
+import type { ByteWrite, SramSlot } from '@rotp/game-core';
 import { commitSram, restoreSramBackup } from '@app/storage/sram-backups';
 import type { SramBackup, SramBackupReason } from '@app/storage/sram-backups';
 import type { ImportSource, SlotActions, SlotRef, SramChange, SramTaskParams } from '../SaveStudio.type';
-import { exportSlot } from './export-slot';
 import { readSramImage } from './read-sram-image';
 import { slotChanges } from './slot-changes';
+import { useSlotExport } from './useSlotExport';
 import { useSramTask } from './useSramTask';
 
 const fileNumber = (slot: SramSlot): number => slot + 1;
@@ -15,6 +15,7 @@ const fileNumber = (slot: SramSlot): number => slot + 1;
 const useSlotActions = (params: SramTaskParams): SlotActions => {
   const t = useT();
   const { busy, notice, setNotice, fail, run } = useSramTask(params);
+  const { exportFile } = useSlotExport({ fail, setNotice });
 
   const commit = useCallback((target: SlotRef, reason: SramBackupReason, change: SramChange, done: string) => run(
     target.profileId,
@@ -50,24 +51,17 @@ const useSlotActions = (params: SramTaskParams): SlotActions => {
     t('save-studio:notice.imported', { name: source.fileName, file: fileNumber(target.slot) }),
   ), [commit, t]);
 
+  const saveFile = useCallback((target: SlotRef, writes: readonly ByteWrite[]) => commit(
+    target, 'before-save', slotChanges.patch(target.slot, writes), t('save-studio:notice.saved', { file: fileNumber(target.slot) }),
+  ), [commit, t]);
+
   const restoreBackup = useCallback((profileId: string, backup: SramBackup) => run(
     profileId, () => restoreSramBackup(profileId, backup.id), t('save-studio:notice.restored'),
   ), [run, t]);
 
-  const exportFile = useCallback(async (source: SlotRef, name: string | null) => {
-    const image = await readSramImage(source.profileId);
-    const result = image === null ? null : await exportSlot(image, source.slot, name);
-    if (result === null) {
-      fail(t('save-studio:notice.refused'));
-      return;
-    }
-    if (result.saved) setNotice({ ok: true, message: t('save-studio:notice.exported', { name: result.name }) });
-    else setNotice({ ok: result.error === null, message: result.error ?? t('save-studio:notice.export-cancelled') });
-  }, [fail, setNotice, t]);
-
   const clearNotice = useCallback(() => setNotice(null), [setNotice]);
 
-  return { busy, notice, clearNotice, createFile, renameFile, duplicateFile, eraseFile, importFile, exportFile, restoreBackup };
+  return { busy, notice, clearNotice, createFile, renameFile, duplicateFile, eraseFile, importFile, exportFile, saveFile, restoreBackup };
 };
 
 export { useSlotActions };

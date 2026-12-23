@@ -83,6 +83,7 @@
   "notice.renamed": "Hernoemd naar {name}.",
   "notice.duplicated": "Gekopieerd naar Bestand {file}.",
   "notice.erased": "Bestand {file} gewist.",
+  "notice.saved": "Bestand {file} opgeslagen.",
   "notice.imported": "{name} geïmporteerd naar Bestand {file}.",
   "notice.restored": "Back-up teruggezet.",
   "notice.exported": "Geëxporteerd als {name}.",

@@ -24,7 +24,7 @@ const useSlotLibrary = ({ profiles, isGameRunning, isLocked }: SlotLibraryParams
     slots: readProfileSlots(images?.get(profile.id) ?? null),
   })), [profiles, images, isLocked]);
 
-  return { groups, loading: images === null, version, refresh };
+  return { groups, images, loading: images === null, version, refresh };
 };
 
 export { useSlotLibrary };

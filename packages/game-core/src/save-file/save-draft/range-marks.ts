@@ -2,7 +2,7 @@
 import { ALL_SAVE_FIELDS } from '../save-fields/all-save-fields.constants';
 import { readField } from '../save-fields/read-field';
 import type { SaveField } from '../save-fields/save-field.type';
-import { writeField } from '../save-fields/write-field';
+import { fieldChange } from './field-change';
 import { fieldValueFits } from './field-value-fits';
 import { nearestFieldValue } from './nearest-field-value';
 import { CLEAR_LABEL_KEY, OUT_OF_RANGE } from './save-draft.constants';
@@ -11,7 +11,7 @@ import type { SaveWarning, WarnBlock } from './save-draft.type';
 const markOf = (block: Uint8Array, field: SaveField): SaveWarning[] => {
   const value = readField(block, field);
   if (fieldValueFits(field, value)) return [];
-  const clear = { cause: 'edit' as const, labelKey: CLEAR_LABEL_KEY, fieldId: field.id, writes: writeField(block, field, nearestFieldValue(field, value)) };
+  const clear = fieldChange(block, field, nearestFieldValue(field, value), CLEAR_LABEL_KEY);
   return [{ fieldId: field.id, offset: field.offset, code: OUT_OF_RANGE, args: { value }, clear }];
 };
 

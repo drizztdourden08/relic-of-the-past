@@ -1,6 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { SlotStatus, SramSlot } from '@rotp/game-core';
+import type { ByteWrite, SaveDraft, SlotStatus, SramSlot } from '@rotp/game-core';
 import type { Profile } from '@app/profiles/types';
 import type { SramBackup } from '@app/storage/sram-backups';
 
@@ -50,10 +49,22 @@ interface ImportSource {
   files: readonly SlotEntry[];
 }
 
-interface StudioTabEntry {
-  id: string;
-  label: Message;
-  order: number;
+interface SlotExportParams {
+  fail: (message: string) => boolean;
+  setNotice: (notice: SlotNotice | null) => void;
+}
+
+interface SaveCommitParams {
+  target: SlotRef | null;
+  draft: SaveDraft | null;
+  saveFile: (target: SlotRef, writes: readonly ByteWrite[]) => Promise<boolean>;
+}
+
+interface LeaveGuardParams {
+  selected: SlotRef | null;
+  dirty: boolean;
+  save: () => Promise<boolean>;
+  onSelect: (target: SlotRef) => void;
 }
 
 interface ExportResult {
@@ -88,6 +99,7 @@ interface SlotActions {
   eraseFile: (target: SlotRef) => Promise<boolean>;
   importFile: (target: SlotRef, source: ImportSource, from: SramSlot) => Promise<boolean>;
   exportFile: (source: SlotRef, name: string | null) => Promise<void>;
+  saveFile: (target: SlotRef, writes: readonly ByteWrite[]) => Promise<boolean>;
   restoreBackup: (profileId: string, backup: SramBackup) => Promise<boolean>;
 }
 
@@ -103,6 +115,6 @@ type SlotDialog =
   | { type: 'restore'; profileId: string; backup: SramBackup };
 
 export type {
-  ExportResult, FoundSlot, ImportSource, ProfileSlots, RunningLockParams, SaveStudioProps, SlotActions, SlotDialog, SlotEntry, SlotFacts,
-  SlotLibraryParams, SlotNotice, SlotRef, SramChange, SramTaskParams, StudioTabEntry,
+  ExportResult, FoundSlot, ImportSource, LeaveGuardParams, ProfileSlots, RunningLockParams, SaveCommitParams, SaveStudioProps, SlotActions,
+  SlotDialog, SlotEntry, SlotExportParams, SlotFacts, SlotLibraryParams, SlotNotice, SlotRef, SramChange, SramTaskParams,
 };
