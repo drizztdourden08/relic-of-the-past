@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { cheatCategoryAllowed, cheatKillAllEnemies, readLiveSprites } from '@rotp/game-core';
-import type { LiveSprite } from '@rotp/game-core';
+import { cheatCategoryAllowed, killSparingBosses, readLiveSprites } from '@rotp/game-core';
+import type { DevCore, LiveSprite } from '@rotp/game-core';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { CORE_STOPPED, KILL_SETTLE_FRAMES, NO_COMBAT_CHEATS } from './hand-play.constants';
@@ -9,24 +9,29 @@ import { liveDrops } from './live-drops';
 import { openReport } from './open-report';
 import { withPad } from './with-pad';
 
-const briefOf = ({ slot, type, world, health, immune }: LiveSprite): object => ({ slot, type, world, health, immune });
+const briefOf = ({ slot, type, world, health, immune, boss }: LiveSprite): object =>
+  ({ slot, type, world, health, immune, boss });
+
+const fightersOf = (core: DevCore): LiveSprite[] =>
+  readLiveSprites(core).filter((sprite) => sprite.hostile || sprite.boss);
 
 const clearScreenTool = defineMcpTool({
   name: MCP_TOOL_NAMES.clearScreen,
-  description: 'Kills every enemy of the screen Link is on with the kill-all cheat of the cheat console, then runs 60 '
-    + 'frames so the deaths play out and the normal drops appear. The reply lists killed and survivors (slot, sprite type, '
-    + 'world position, health, immune) and the drops now on the ground. A survivor is a boss or a sprite the game marks '
-    + 'immune; fight it with rotp_action and rotp_use_item. It needs the cheats and their combat category turned on '
-    + 'for the profile, and fails with that reason when they are off.',
+  description: 'Kills every enemy of the screen Link is on except bosses with the kill-all cheat of the cheat '
+    + 'console, then runs 60 frames so the deaths play out and the normal drops appear. The reply lists killed and '
+    + 'survivors (slot, sprite type, world position, health, immune, boss) and the drops now on the ground. A boss and '
+    + 'every part of it is never killed, so its fight ends the way the game ends it and its prize drops. Fight a survivor '
+    + 'with rotp_action and rotp_use_item, with rotp_invincible on if needed. It needs the cheats and their '
+    + 'combat category turned on for the profile, and fails with that reason when they are off.',
   destructive: true,
   args: {},
   run: () => runDevTool((core) => withPad(async (pad) => {
     openReport(core);
     if (!cheatCategoryAllowed('combat')) return { ok: false, error: NO_COMBAT_CHEATS };
-    const before = readLiveSprites(core).filter((sprite) => sprite.hostile);
-    cheatKillAllEnemies();
+    const before = readLiveSprites(core).filter((sprite) => sprite.hostile && !sprite.boss);
+    killSparingBosses(core);
     if (!(await pad.hold(0, KILL_SETTLE_FRAMES))) return { ok: false, error: CORE_STOPPED };
-    const after = readLiveSprites(core).filter((sprite) => sprite.hostile);
+    const after = fightersOf(core);
     const isAlive = (sprite: LiveSprite): boolean =>
       after.some((left) => left.slot === sprite.slot && left.type === sprite.type);
     return {

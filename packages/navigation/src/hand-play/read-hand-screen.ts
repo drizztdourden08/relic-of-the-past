@@ -7,6 +7,8 @@ import { floodRoomRun } from '../simulator/flood-room';
 import { floodOneOverworld } from '../simulator/flood-screen';
 import { getRoomDoors } from '../simulator/interactables';
 import { usableCrossings } from '../usable-crossings';
+import { doorExits } from './door-exits';
+import { doorSet } from './door-set';
 import { handFloodItems } from './hand-flood-items';
 import type { HandScreen, HandScreenQuery } from './hand-play.type';
 import { overworldScreenOf } from './overworld-screen-of';
@@ -37,9 +39,10 @@ const readHandScreen = ({ indoors, index, world, standTests }: HandScreenQuery):
     origin,
     reachable,
     distances: stepDistances(reachable, startPos, ledges),
-    doors: indoors ? getRoomDoors(screenIndex) : [],
+    doors: indoors ? doorSet(getRoomDoors(screenIndex)) : [],
     usableIds: new Set([...usable.edges, ...usable.entrances].map((crossing) => crossing.id)),
   };
+  const listed = [...crossings.edges, ...crossings.entrances];
   return {
     indoors,
     screenIndex,
@@ -47,7 +50,7 @@ const readHandScreen = ({ indoors, index, world, standTests }: HandScreenQuery):
     start,
     reachable,
     distances: pass.distances,
-    exits: [...crossings.edges, ...crossings.entrances].map((crossing) => toHandExit(crossing, pass)),
+    exits: [...listed.map((crossing) => toHandExit(crossing, pass)), ...doorExits(listed, pass)],
   };
 };
 

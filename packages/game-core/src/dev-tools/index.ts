@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { devGates } from './dev-gates';
 export { devMemory } from './dev-memory';
 export { devTeleport } from './dev-teleport';
 export {
@@ -9,6 +10,7 @@ export type {
   Placement, Point, RefusalReason, RoomDoor, ScreenLookup, ScreenTarget, TeleportOutcome, TeleportReport,
   TeleportRequest,
 } from './dev-tools.type';
+export { killSparingBosses } from './live-sprites/kill-sparing-bosses';
 export { readLiveSprites } from './live-sprites/read-live-sprites';
 export type { LiveSprite } from './live-sprites/live-sprites.type';
 export { readGameState } from './read-game-state';

@@ -78,7 +78,9 @@ interface StandSpot {
   steps: number;
 }
 
+type StandFields = Pick<HandExit, 'standTile' | 'standPosition' | 'reachable' | 'needsLedgeHop' | 'steps'>;
+
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandSpot,
-  StandTest, WalkDirection, WorldPoint,
+  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandFields,
+  StandSpot, StandTest, WalkDirection, WorldPoint,
 };

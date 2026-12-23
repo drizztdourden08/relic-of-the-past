@@ -10,6 +10,7 @@ interface LiveSprite {
   floor: 'upper' | 'lower';
   hostile: boolean;
   immune: boolean;
+  boss: boolean;
   drop: string | null;
   timer: number;
 }

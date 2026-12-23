@@ -12,7 +12,8 @@ const listExitsTool = defineMcpTool({
     + 'standPosition), the target (screenId, name, room or overworld number, palace), its state (open, locked-small-key, '
     + 'locked-big-key, bombable, shutter, switch-door, trap-door, needs-item, blocked), the requirements, and whether Link '
     + 'can reach it on foot from where he stands (reachable, steps in 8 px tiles, needsLedgeHop). The list comes from the '
-    + 'reachability flood of the live screen, so it needs the navigation data of Developer Tools. Pass an id to '
+    + 'reachability flood of the live screen, so it needs the navigation data of Developer Tools. Every door of '
+    + 'a room is listed, also one the flood cannot pass, and open means he can go through it now. Pass an id to '
     + 'rotp_stand_at_exit, then to rotp_go_through_exit.',
   readOnly: true,
   args: {},

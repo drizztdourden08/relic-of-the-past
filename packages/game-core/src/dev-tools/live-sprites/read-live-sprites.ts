@@ -2,8 +2,8 @@
 import { devMemory } from '../dev-memory';
 import type { DevCore } from '../dev-tools.type';
 import {
-  ALIVE_STATES, BUMP_DAMAGE_MASK, DROP_KINDS, HARMFUL_FLAG5, HIGH_BYTE_SHIFT, IMMUNE_FLAG3, LOWER_FLOOR_BIT,
-  SPRITE_RAM, SPRITE_SLOTS,
+  ALIVE_STATES, BOSS_SPRITE_TYPES, BUMP_DAMAGE_MASK, DROP_KINDS, HARMFUL_FLAG5, HIGH_BYTE_SHIFT, IMMUNE_FLAG3,
+  LOWER_FLOOR_BIT, SPRITE_RAM, SPRITE_SLOTS,
 } from './live-sprites.constants';
 import type { LiveSprite } from './live-sprites.type';
 import type { SpriteTable } from './read-live-sprites.type';
@@ -29,6 +29,7 @@ const spriteAt = (table: SpriteTable, slot: number): LiveSprite => {
     floor: (byte('floor') & LOWER_FLOOR_BIT) === 0 ? 'upper' : 'lower',
     hostile: ALIVE_STATES.includes(state) && harmful && DROP_KINDS[type] === undefined,
     immune: (byte('flags3') & IMMUNE_FLAG3) !== 0,
+    boss: BOSS_SPRITE_TYPES.includes(type),
     drop: DROP_KINDS[type] ?? null,
     timer: byte('timer'),
   };

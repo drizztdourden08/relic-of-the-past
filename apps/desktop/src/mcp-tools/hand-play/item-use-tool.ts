@@ -19,7 +19,8 @@ const itemUseTool = defineMcpTool({
   name: MCP_TOOL_NAMES.useItem,
   description: `Uses a Y item the way a player does. item is one of ${ITEM_NAMES.join(', ')}. When it is not the selected `
     + 'item the tool opens the item menu with Start, moves the cursor with Right until the game reports that item, and '
-    + 'closes the menu; an item Link does not own fails with that reason. It then taps direction to face that way '
+    + 'closes the menu; the menu is closed again on a failure too. An item Link does not own fails before the menu opens, '
+    + 'and so does every item while the Modern HUD style draws the pause menu. It then taps direction to face that way '
     + '(optional), holds Y for frames (3 by default; hold longer for the hookshot or the rods to finish) and runs then '
     + 'frames with nothing held (30 by default). Sword, spin, dash, lift, throw and talking are rotp_action; a raw '
     + 'button sequence is rotp_press.',
@@ -38,7 +39,7 @@ const itemUseTool = defineMcpTool({
       const nearMatches = ITEM_NAMES.filter((name) => item !== '' && (name.includes(item) || item.includes(name)));
       return { ok: false, error: `unknown item "${item}": use one of ${ITEM_NAMES.join(', ')}`, nearMatches };
     }
-    const refusal = await selectItem(core, pad, slot);
+    const refusal = await selectItem(core, pad, { item, slot });
     if (refusal) return { ok: false, error: refusal, item, selectedSlot: devMemory.read(core, 'ram', ITEM_Y_RAM) };
     const direction = toolArg.word(args.direction, DIRECTION_OPTIONS);
     const frames = toolArg.number(args.frames) ?? USE_FRAMES;

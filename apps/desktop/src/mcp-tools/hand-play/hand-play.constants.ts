@@ -32,9 +32,14 @@ const WAIT_CHUNK_FRAMES = 2;
 const WAIT_FRAME_LIMIT = 600;
 const MAX_WAIT_FRAMES = 3600;
 const ITEM_POSE_RAM = 0x2da;
+const EFFECT_TYPES_RAM = 0xc4a;
+const EFFECT_SLOTS = 10;
+const ITEM_RECEIPT_EFFECT = 0x22;
 
-const NO_FLOOD = 'the reachability flood gave nothing for this screen: turn on Developer Tools and its navigation data '
-  + 'for the profile, and wait for normal play (rotp_wait_until play)';
+const NO_FLOOD = 'the reachability flood gave nothing for this screen: wait for normal play (rotp_wait_until play), then '
+  + 'call again';
+const NO_NAVIGATION_DATA = 'navigation data is off: turn on "Navigation data reads" under Developer Tools for the '
+  + 'profile, then call again';
 const NO_COMBAT_CHEATS = 'the combat cheats are off: turn on cheats and the combat category for the profile, then call again';
 const CORE_STOPPED = 'the core stopped taking frame steps: check that a game is loaded and the app window is alive';
 const PLACE_HINT = 'pass place:true to set the position on this same screen';
@@ -52,9 +57,10 @@ const DIRECTION_OPTIONS = [
 ] as const;
 
 export {
-  ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT, EXIT_PASS_TILES, EXIT_STALL_FRAMES,
-  FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, KILL_SETTLE_FRAMES, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES,
-  NO_COMBAT_CHEATS, NO_FLOOD, NO_STAND_TILE, OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE,
-  PLACE_STOPS, PX_PER_HOLD_FRAME, SCREEN_PX, SETTLE_FRAMES, STALL_LIMIT, STAND_STARTED_CHANGE, STEER_PX, STEER_STALLS,
-  STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT, WALK_FRAME_BASE, WALK_FRAMES_PER_TILE,
+  ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
+  EXIT_PASS_TILES, EXIT_STALL_FRAMES, FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, ITEM_RECEIPT_EFFECT,
+  KILL_SETTLE_FRAMES, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_STAND_TILE,
+  OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME, SCREEN_PX,
+  SETTLE_FRAMES, STALL_LIMIT, STAND_STARTED_CHANGE, STEER_PX, STEER_STALLS, STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES,
+  WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
 };

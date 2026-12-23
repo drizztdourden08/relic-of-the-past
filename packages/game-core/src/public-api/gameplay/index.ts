@@ -16,7 +16,8 @@ export type { CrossingClass, CrossingOrigin, CrossingSpan, CrossingTarget, Scree
 export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFillResult, GridPos, LedgeDir, LedgeTraversal, Map32Tables, OverworldEntrance, ReachState, ScreenVariant, TilePassability, TransitionPoint, WorldPos } from '../../pathfinding/types';
 export type { ChestObservation, GrantedItemObservation, LiveDoorBoundaryTile, LiveDungeonMapPosition, LiveSpriteObservation, LiveWalkBoundary, ObservedCrossing, ObservedDestKind, ObservedTransition, SpriteCombatObservation } from '../../recommendations/detection-types/observation.type';
 export {
-  devMemory, devTeleport, MEMORY_RANGE_CAP, MEMORY_SPACE_SIZE, readGameState, readLiveSprites, resolveScreen, statusEntries,
+  devGates, devMemory, devTeleport, killSparingBosses, MEMORY_RANGE_CAP, MEMORY_SPACE_SIZE, readGameState,
+  readLiveSprites, resolveScreen, statusEntries,
   statusGet,
   statusSet, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, teleportInFront, teleportTo,
 } from '../../dev-tools';

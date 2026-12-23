@@ -15,7 +15,8 @@ const waitUntilTool = defineMcpTool({
   name: MCP_TOOL_NAMES.waitUntil,
   description: `Runs frames with nothing held until a condition holds or the frame limit passes. condition is one of ${CONDITION_NAMES.join(', ')}: `
     + 'play is normal play with Link under control; dialogue is a text box open and dialogue-closed is none open; '
-    + 'transition-done is no screen or room transition running; item-text is Link holding an item up after a pickup. '
+    + 'transition-done is no screen or room transition running; item-text is a picked up '
+    + 'item on show, held up by Link or risen from a chest. '
     + 'frames is the limit, 600 by default. The reply says met and the frames run; a limit reached is a failed call. '
     + 'Close a text box with rotp_press A.',
   destructive: true,

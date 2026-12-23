@@ -6,6 +6,11 @@ interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
 }
 
+interface ItemPick {
+  item: string;
+  slot: number;
+}
+
 type WalkStop =
   | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'not-in-play' | 'frame-limit'
   | 'core-stopped';
@@ -60,5 +65,5 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
+  ButtonPlay, ExitVisit, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
 };
