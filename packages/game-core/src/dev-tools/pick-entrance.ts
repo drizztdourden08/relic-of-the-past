@@ -4,19 +4,9 @@ import type { ScreenRecord } from '@rotp/game-data';
 import { devTeleport } from './dev-teleport';
 import { PAGE_SHIFT } from './dev-tools.constants';
 import type { DevCore } from './dev-tools.type';
+import { screenNeighbours } from './screen-neighbours';
 
 const pageOf = (room: number): number => room >> PAGE_SHIFT;
-
-const neighboursByScreen = (): Map<string, string[]> => {
-  const connections = all('connection');
-  const screenOf = new Map(connections.map((connection) => [connection.id, connection.screenId] as const));
-  const neighbours = new Map<string, string[]>();
-  for (const { screenId, toConnectionId } of connections) {
-    const next = screenOf.get(toConnectionId);
-    if (next && next !== screenId) neighbours.set(screenId, [...(neighbours.get(screenId) ?? []), next]);
-  }
-  return neighbours;
-};
 
 const entranceOfScreen = (core: DevCore, screen: ScreenRecord | undefined, page: number): number | null => {
   const room = screen?.gameId.roomIndex;
@@ -33,7 +23,7 @@ const pickEntrance = (core: DevCore, room: number, screenId: string | null): num
   const start = screenId ?? screenForGameId({ kind: 'room', room })?.id;
   if (!start) return null;
   const screens = new Map<string, ScreenRecord>(all('screen').map((screen) => [screen.id, screen]));
-  const neighbours = neighboursByScreen();
+  const neighbours = screenNeighbours();
   const seen = new Set<string>([start]);
   const queue = [start];
   for (let at = queue.shift(); at !== undefined; at = queue.shift()) {

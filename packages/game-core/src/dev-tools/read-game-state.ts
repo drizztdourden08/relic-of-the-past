@@ -1,12 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import { PALACE_NONE, screenForGameId } from '@rotp/game-data';
-import type { GameScreenId } from '@rotp/game-data';
 import { devMemory } from './dev-memory';
 import { devTeleport } from './dev-teleport';
 import {
-  HITBOX_TOP_PX, MENU_MODULE, MESSAGE_INDEX_RAM, PALACE_INDEX_RAM, TELEPORT_CODE, TEXT_SUBMODULE, TILE_PX,
+  HITBOX_TOP_PX, MENU_MODULE, MESSAGE_INDEX_RAM, TELEPORT_CODE, TEXT_SUBMODULE, TILE_PX,
 } from './dev-tools.constants';
 import type { DevCore, DevGameState, TeleportReport } from './dev-tools.type';
+import type { GamePlace } from './overworld-screens.type';
+import { readPlace } from './read-place';
+import { screenCorner } from './screen-corner';
 import { resolveStatus } from './status/resolve-status';
 import { readStatus } from './status/read-status';
 
@@ -19,24 +20,24 @@ const statusOf = (core: DevCore, name: string): number => {
   return 'entry' in lookup ? readStatus(core, lookup.entry).value : 0;
 };
 
+const positionOf = ({ world, inArea }: TeleportReport, { gameId }: GamePlace): DevGameState['position'] => {
+  const corner = gameId.kind === 'overworld' ? screenCorner(gameId.screen) : { x: world.x - inArea.x, y: world.y - inArea.y };
+  const inScreen = { x: world.x - corner.x, y: world.y - corner.y };
+  const tile = { x: Math.floor(inScreen.x / TILE_PX), y: Math.floor((inScreen.y + HITBOX_TOP_PX) / TILE_PX) };
+  return { world, inArea, inScreen, tile };
+};
+
 const readGameState = (core: DevCore): DevGameState => {
   const report = devTeleport.playState(core);
   if (report.code === TELEPORT_CODE.gateClosed) throw new Error(report.advice);
-  const palace = devMemory.read(core, 'ram', PALACE_INDEX_RAM);
-  const gameId: GameScreenId = report.indoors
-    ? { kind: 'room', room: report.index, palace: palace === PALACE_NONE ? undefined : palace }
-    : { kind: 'overworld', screen: report.index };
-  const screen = screenForGameId(gameId);
-  const { inArea } = report;
+  const place = readPlace(core, report);
   return {
-    screenId: screen?.id ?? null,
-    screenName: screen?.name ?? null,
-    gameId,
-    position: {
-      world: report.world,
-      inArea,
-      tile: { x: Math.floor(inArea.x / TILE_PX), y: Math.floor((inArea.y + HITBOX_TOP_PX) / TILE_PX) },
-    },
+    screenId: place.record?.id ?? null,
+    screenName: place.record?.name ?? null,
+    gameId: place.gameId,
+    area: place.area,
+    placeNote: place.note,
+    position: positionOf(report, place),
     facing: report.facing,
     layer: report.layer,
     module: report.module,

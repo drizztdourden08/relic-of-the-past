@@ -64,7 +64,7 @@ export { usesCachedEntrance } from '../../simulator/screen-resolve/uses-cached-e
 export type { SimLogWriter } from '../../simulator/sim-log-writer.type';
 export { trigger } from '../../simulator/trigger';
 export {
-  overworldScreenOf, pathCorners, readHandScreen, screenField, standNear, tilePixel, WALK_STEP, worldTile,
+  pathCorners, readHandScreen, screenField, standNear, tilePixel, WALK_STEP, worldTile,
 } from '../../hand-play';
 export type {
   HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandSpot,

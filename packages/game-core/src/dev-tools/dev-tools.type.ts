@@ -61,22 +61,39 @@ interface RoomDoor {
   entrance: number;
 }
 
-type ScreenTarget =
-  | { kind: 'overworld'; screen: number; screenId: string | null }
-  | { kind: 'room'; room: number; entrance: number | null; screenId: string | null };
+type WorldName = 'light' | 'dark';
 
-type ScreenLookup = { target: ScreenTarget } | { nearMatches: readonly string[] };
+interface TargetNames {
+  screenId: string | null;
+  screenName: string | null;
+}
+
+interface OverworldTarget extends TargetNames {
+  kind: 'overworld';
+  screen: number;
+  quarter: number | null;
+}
+
+interface RoomTarget extends TargetNames {
+  kind: 'room';
+  room: number;
+  entrance: number | null;
+}
+
+type ScreenTarget = OverworldTarget | RoomTarget;
+
+type ScreenLookup = { target: ScreenTarget } | { nearMatches: readonly string[]; error?: string };
 
 interface TeleportRequest {
   screen: string;
   x?: number;
   y?: number;
-  unit?: 'px' | 'tile';
+  unit?: 'px' | 'tile' | 'world';
   facing?: Facing;
   force?: boolean;
   reload?: boolean;
   layer?: 'upper' | 'lower';
-  world?: 'light' | 'dark';
+  world?: WorldName;
   waitFrames?: number;
 }
 
@@ -100,9 +117,17 @@ interface FrontOutcome extends TeleportOutcome {
   anchor?: Point;
 }
 
+interface FrontSubjectFound {
+  screen: string;
+  spriteType: number | null;
+  chestIndex: number | null;
+  spawn: Point | null;
+  label: string;
+}
+
 type FrontSubject =
   | { error: string; nearMatches?: readonly string[] }
-  | { screen: string; spriteType: number | null; chestIndex: number | null; spawn: Point | null; label: string };
+  | FrontSubjectFound;
 
 interface FrontSpot {
   report: TeleportReport;
@@ -115,7 +140,9 @@ interface DevGameState {
   screenId: string | null;
   screenName: string | null;
   gameId: GameScreenId;
-  position: { world: Point; inArea: Point; tile: Point };
+  area: number | null;
+  placeNote: string | null;
+  position: { world: Point; inArea: Point; inScreen: Point; tile: Point };
   facing: Facing;
   layer: 'upper' | 'lower';
   module: number;
@@ -131,7 +158,7 @@ interface DevGameState {
 }
 
 export type {
-  DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, MemoryCell,
-  MemorySpace, MemoryWidth, Named, Placement, Point, RefusalReason, RoomDoor, ScreenLookup, ScreenTarget,
-  TeleportOutcome, TeleportReport, TeleportRequest,
+  DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, FrontSubjectFound,
+  MemoryCell, MemorySpace, MemoryWidth, Named, OverworldTarget, Placement, Point, RefusalReason, RoomDoor, RoomTarget, ScreenLookup,
+  ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest, WorldName,
 };

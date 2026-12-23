@@ -12,7 +12,9 @@ const teleportTool = defineMcpTool({
   name: MCP_TOOL_NAMES.teleport,
   description: 'Puts Link on a screen through the game\'s own loaders, then at a position with a facing. '
     + 'screen is a screen record id, a screen name, overworld:<index> or room:<index>[:<entrance>]. '
-    + 'x and y are pixels (or 8 px tiles with unit) from the top-left corner of the screen; without them Link keeps the arrival spot. '
+    + 'Every quarter of a large outdoor area is a screen of its own: its id, name or index puts Link on that quarter. '
+    + 'Special areas take their screen index (0x80 and up) or their area number (0x180, 0x181, 0x182, 0x189). '
+    + 'x and y are pixels (or 8 px tiles, or world pixels, with unit) from the top-left corner of that screen, 0 to 511; without them Link keeps the arrival spot. '
     + 'actor or check stands Link beside that person or under that chest, facing it, so a press of A reaches it. '
     + 'A wall, pit, ledge or deep water is refused with the nearest valid position; force places him anyway. '
     + 'A chest that is hidden, already opened or out of reach is refused with that reason. '
@@ -29,7 +31,7 @@ const teleportTool = defineMcpTool({
     force: { type: 'boolean', label: 'place Link on an invalid position, for a bug reproduction', optional: true },
     reload: { type: 'boolean', label: 'load the screen again even when Link is already on it', optional: true },
     layer: { type: 'string', label: 'floor layer indoors, the arrival layer by default', optional: true, options: LAYER_OPTIONS },
-    world: { type: 'string', label: 'world of an overworld:<index> target', optional: true, options: WORLD_OPTIONS },
+    world: { type: 'string', label: 'light or dark, for an overworld:<index> target or a name both worlds have', optional: true, options: WORLD_OPTIONS },
     wait: { type: 'number', label: 'frames the game may run first to finish a load or a scroll', optional: true, min: 0, max: MAX_PRESS_FRAMES },
   },
   run: (args) => runDevTool((core) => {

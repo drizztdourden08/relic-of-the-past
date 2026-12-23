@@ -16,6 +16,7 @@ const FACING_OPTIONS = [
 const UNIT_OPTIONS = [
   { value: 'px', label: 'pixels from the top-left corner of the screen' },
   { value: 'tile', label: '8 px tiles from the top-left corner of the screen' },
+  { value: 'world', label: 'world pixels, as rotp_game_state and the lists report them' },
 ] as const;
 
 const LAYER_OPTIONS = [

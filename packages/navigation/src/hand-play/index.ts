@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
 export { WALK_STEP } from './hand-play.constants';
-export { overworldScreenOf } from './overworld-screen-of';
 export { pathCorners } from './path-corners';
 export { readHandScreen } from './read-hand-screen';
 export { screenField } from './screen-field';

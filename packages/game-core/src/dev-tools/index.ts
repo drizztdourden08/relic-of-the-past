@@ -10,9 +10,12 @@ export type {
   Placement, Point, RefusalReason, RoomDoor, ScreenLookup, ScreenTarget, TeleportOutcome, TeleportReport,
   TeleportRequest,
 } from './dev-tools.type';
+export { checkPlace } from './check-place';
 export { killSparingBosses } from './live-sprites/kill-sparing-bosses';
 export { readLiveSprites } from './live-sprites/read-live-sprites';
-export type { LiveSprite } from './live-sprites/live-sprites.type';
+export { readPlacedSprites } from './live-sprites/read-placed-sprites';
+export type { LiveSprite, PlacedSprite } from './live-sprites/live-sprites.type';
+export { overworldScreenOf } from './overworld-screen-of';
 export { readGameState } from './read-game-state';
 export { resolveScreen } from './resolve-screen';
 export { statusEntries } from './status/status-entries';

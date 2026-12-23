@@ -4,6 +4,7 @@ import type { Point } from '../dev-tools.type';
 interface LiveSprite {
   slot: number;
   type: number;
+  subtype: number;
   state: number;
   world: Point;
   health: number;
@@ -15,4 +16,9 @@ interface LiveSprite {
   timer: number;
 }
 
-export type { LiveSprite };
+interface PlacedSprite {
+  type: number;
+  world: Point;
+}
+
+export type { LiveSprite, PlacedSprite };

@@ -9,12 +9,15 @@ const SPRITE_RAM = {
   state: 0xdd0,
   type: 0xe20,
   health: 0xe50,
+  subtype: 0xe80,
   flags3: 0xe60,
   floor: 0xf20,
   timer: 0xb58,
   flags5: 0xbe0,
   bumpDamage: 0xcd2,
 } as const;
+
+const PLACED_SPRITES = { table: 0x1df80, length: 0x1000, overlordMin: 0xf4 } as const;
 
 const ALIVE_STATES: readonly number[] = [9, 10, 11];
 const BUMP_DAMAGE_MASK = 0x0f;
@@ -48,5 +51,5 @@ const DROP_KINDS: Readonly<Record<number, string>> = {
 
 export {
   ALIVE_STATES, BOSS_SPRITE_TYPES, BUMP_DAMAGE_MASK, DROP_KINDS, HARMFUL_FLAG5, HIGH_BYTE_SHIFT, IMMUNE_FLAG3,
-  LOWER_FLOOR_BIT, SPRITE_RAM, SPRITE_SLOTS,
+  LOWER_FLOOR_BIT, PLACED_SPRITES, SPRITE_RAM, SPRITE_SLOTS,
 };

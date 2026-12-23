@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { overworldScreenOf } from '@rotp/game-core';
 import type { GridPos } from '@rotp/game-core';
 import { collectCrossings } from '../crossings';
 import { screenOriginFor } from '../flood/world-origin';
@@ -11,7 +12,6 @@ import { doorExits } from './door-exits';
 import { doorSet } from './door-set';
 import { handFloodItems } from './hand-flood-items';
 import type { HandScreen, HandScreenQuery } from './hand-play.type';
-import { overworldScreenOf } from './overworld-screen-of';
 import { tilePixel } from './tile-pixel';
 import { toHandExit } from './to-hand-exit';
 import { worldTile } from './world-tile';

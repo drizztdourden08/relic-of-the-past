@@ -41,6 +41,12 @@ interface LiveScreen {
   probe: StandProbe;
 }
 
+interface FloorSpot {
+  tile: GridPos;
+  position: Point;
+  floor: 'upper' | 'lower';
+}
+
 type MoveMethod = 'walked' | 'placed' | 'missed';
 
 interface MoveOutcome {
@@ -65,5 +71,5 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
+  ButtonPlay, ExitVisit, FloorSpot, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
 };

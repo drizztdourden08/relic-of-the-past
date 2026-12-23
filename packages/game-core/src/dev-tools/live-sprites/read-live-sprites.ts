@@ -23,6 +23,7 @@ const spriteAt = (table: SpriteTable, slot: number): LiveSprite => {
   return {
     slot,
     type,
+    subtype: byte('subtype'),
     state,
     world: { x: byte('xLow') | (byte('xHigh') << HIGH_BYTE_SHIFT), y: byte('yLow') | (byte('yHigh') << HIGH_BYTE_SHIFT) },
     health: byte('health'),

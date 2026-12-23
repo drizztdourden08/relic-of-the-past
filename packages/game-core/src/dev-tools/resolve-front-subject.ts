@@ -1,9 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import { all } from '@rotp/game-data';
+import { all, gameScreenIdOf } from '@rotp/game-data';
 import type { ActorRecord, CheckRecord, ScreenRecord } from '@rotp/game-data';
+import { checkPlace } from './check-place';
 import { TILE_PX } from './dev-tools.constants';
 import type { FrontRequest, FrontSubject, Named, Point } from './dev-tools.type';
 import { nearNames } from './near-names';
+import { roomCorner } from './room-corner';
+import { screenCorner } from './screen-corner';
 
 const labelOf = ({ id, name }: Named): string => (name ? `${id}: ${name}` : id);
 
@@ -26,7 +29,10 @@ const holderOf = (holders: readonly ScreenRecord[], wantedScreen: string | undef
 
 const spawnOf = (holder: ScreenRecord | undefined, actorId: string): Point | null => {
   const tile = holder?.spawns?.find((spawn) => spawn.actorId === actorId)?.tile;
-  return tile ? { x: tile.x * TILE_PX, y: tile.y * TILE_PX } : null;
+  const gameId = holder && gameScreenIdOf(holder);
+  if (!tile || !gameId) return null;
+  const corner = gameId.kind === 'overworld' ? screenCorner(gameId.screen) : roomCorner(gameId.room);
+  return { x: corner.x + tile.x * TILE_PX, y: corner.y + tile.y * TILE_PX };
 };
 
 const actorSubject = (actor: ActorRecord, wantedScreen: string | undefined): FrontSubject => {
@@ -48,11 +54,11 @@ const actorSubject = (actor: ActorRecord, wantedScreen: string | undefined): Fro
 
 const checkSubject = (check: CheckRecord, wantedScreen: string | undefined): FrontSubject => {
   const actor = check.actorId ? all('actor').find((record) => record.id === check.actorId) : undefined;
-  if (actor) return actorSubject(actor, wantedScreen ?? check.screenId);
-  const { chestIndex, roomId } = check.gameId;
-  const screen = wantedScreen ?? check.screenId ?? (roomId === undefined ? undefined : `room:${roomId}`);
+  const screen = wantedScreen ?? checkPlace(check);
+  if (actor) return actorSubject(actor, screen);
+  const { chestIndex } = check.gameId;
   if (chestIndex === undefined || !screen) {
-    return { error: `${labelOf(check)} has no person or chest to stand in front of: teleport with x and y` };
+    return { error: `${labelOf(check)} has no person or chest to stand in front of: teleport to ${screen ?? 'its screen'}, read its position with rotp_list_items, then use rotp_collect_items or x and y` };
   }
   return { screen, spriteType: null, chestIndex, spawn: null, label: labelOf(check) };
 };
