@@ -303,33 +303,27 @@
               },
               {
                 "kind": "element",
-                "id": "dots-tall",
-                "element": {"type": "spacer"},
-                "size": {"w": {"px": 1.2}, "h": {"px": 23}},
-                "margin": {"left": 11.9, "top": 1},
-                "place": {"column": 1, "row": 1},
-                "style": {
-                  "border": {
-                    "width": 1.2,
-                    "color": "$gold",
-                    "sides": {"top": true, "right": false, "bottom": true, "left": false}
-                  }
-                }
+                "id": "dot-top",
+                "element": {"type": "part", "name": "diamond"},
+                "margin": {"left": 11.3, "top": 0.55}
               },
               {
                 "kind": "element",
-                "id": "dots-wide",
-                "element": {"type": "spacer"},
-                "size": {"w": {"px": 23}, "h": {"px": 1.2}},
-                "margin": {"left": 1, "top": 11.9},
-                "place": {"column": 1, "row": 1},
-                "style": {
-                  "border": {
-                    "width": 1.2,
-                    "color": "$gold",
-                    "sides": {"top": false, "right": true, "bottom": false, "left": true}
-                  }
-                }
+                "id": "dot-bottom",
+                "element": {"type": "part", "name": "diamond"},
+                "margin": {"left": 11.3, "top": 22.05}
+              },
+              {
+                "kind": "element",
+                "id": "dot-left",
+                "element": {"type": "part", "name": "diamond"},
+                "margin": {"left": 0.55, "top": 11.3}
+              },
+              {
+                "kind": "element",
+                "id": "dot-right",
+                "element": {"type": "part", "name": "diamond"},
+                "margin": {"left": 22.05, "top": 11.3}
               },
               {
                 "kind": "element",
