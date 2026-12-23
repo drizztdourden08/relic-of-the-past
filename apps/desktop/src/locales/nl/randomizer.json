@@ -453,5 +453,10 @@
   "pond-preview.prize": "prijs {number}",
   "pond-preview.no-prize": "geen prijs",
   "pond-preview.wallet": "de portemonnee moet {amount} kunnen bevatten, gegooid als {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {goud} silver {zilver} violet {violet} red {rood} blue {blauw} other {groen}}"
+  "pond-preview.gem": "{count} {colour, select, gold {goud} silver {zilver} violet {violet} red {rood} blue {blauw} other {groen}}",
+  "receipt-jump.next-step": "{family, select, explosives {Explosieven: volgend niveau} projectiles {Projectielen: volgend niveau} meter {Meter: volgend niveau} wallet {Portemonnee: volgend niveau} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Explosieven} projectiles {Projectielen} other {}} +{count} {count, plural, one {niveau} other {niveaus}}",
+  "receipt-jump.levels": "Meter +{count} {count, plural, one {niveau} other {niveaus}}",
+  "receipt-jump.rupees": "Portemonnee +{count} {count, plural, one {rupee} other {rupees}}",
+  "receipt-jump.unknown": "Onbekend item #{id}"
 }

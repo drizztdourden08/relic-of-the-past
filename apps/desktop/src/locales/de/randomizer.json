@@ -453,5 +453,10 @@
   "pond-preview.prize": "Preis {number}",
   "pond-preview.no-prize": "kein Preis",
   "pond-preview.wallet": "die Geldbörse muss {amount} fassen, geworfen als {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {Gold} silver {Silber} violet {Violett} red {Rot} blue {Blau} other {Grün}}"
+  "pond-preview.gem": "{count} {colour, select, gold {Gold} silver {Silber} violet {Violett} red {Rot} blue {Blau} other {Grün}}",
+  "receipt-jump.next-step": "{family, select, explosives {Sprengstoff: nächste Stufe} projectiles {Geschosse: nächste Stufe} meter {Leiste: nächste Stufe} wallet {Geldbeutel: nächste Stufe} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Sprengstoff} projectiles {Geschosse} other {}} +{count} {count, plural, one {Stufe} other {Stufen}}",
+  "receipt-jump.levels": "Leiste +{count} {count, plural, one {Stufe} other {Stufen}}",
+  "receipt-jump.rupees": "Geldbeutel +{count} {count, plural, one {Rubin} other {Rubine}}",
+  "receipt-jump.unknown": "Unbekannter Gegenstand #{id}"
 }

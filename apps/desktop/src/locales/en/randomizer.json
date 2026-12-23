@@ -136,5 +136,10 @@
   "pond-preview.prize": "prize {number}",
   "pond-preview.no-prize": "no prize",
   "pond-preview.wallet": "wallet must hold {amount}, thrown as {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {gold} silver {silver} violet {violet} red {red} blue {blue} other {green}}"
+  "pond-preview.gem": "{count} {colour, select, gold {gold} silver {silver} violet {violet} red {red} blue {blue} other {green}}",
+  "receipt-jump.next-step": "{family, select, explosives {Explosives next step} projectiles {Projectiles next step} meter {Meter next step} wallet {Wallet next step} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Explosives} projectiles {Projectiles} other {}} +{count} {count, plural, one {tier} other {tiers}}",
+  "receipt-jump.levels": "Meter +{count} {count, plural, one {level} other {levels}}",
+  "receipt-jump.rupees": "Wallet +{count} {count, plural, one {rupee} other {rupees}}",
+  "receipt-jump.unknown": "Unknown Item #{id}"
 }

@@ -453,5 +453,10 @@
   "pond-preview.prize": "pris {number}",
   "pond-preview.no-prize": "inget pris",
   "pond-preview.wallet": "plånboken måste rymma {amount}, kastade som {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {guld} silver {silver} violet {violett} red {röd} blue {blå} other {grön}}"
+  "pond-preview.gem": "{count} {colour, select, gold {guld} silver {silver} violet {violett} red {röd} blue {blå} other {grön}}",
+  "receipt-jump.next-step": "{family, select, explosives {Sprängämnen: nästa nivå} projectiles {Projektiler: nästa nivå} meter {Mätare: nästa nivå} wallet {Plånbok: nästa nivå} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Sprängämnen} projectiles {Projektiler} other {}} +{count} {count, plural, one {nivå} other {nivåer}}",
+  "receipt-jump.levels": "Mätare +{count} {count, plural, one {nivå} other {nivåer}}",
+  "receipt-jump.rupees": "Plånbok +{count} {count, plural, one {rupie} other {rupier}}",
+  "receipt-jump.unknown": "Okänt föremål #{id}"
 }

@@ -453,5 +453,10 @@
   "pond-preview.prize": "premio {number}",
   "pond-preview.no-prize": "sin premio",
   "pond-preview.wallet": "la cartera debe admitir {amount}, lanzadas como {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {plata} violet {violeta} red {rojo} blue {azul} other {verde}}"
+  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {plata} violet {violeta} red {rojo} blue {azul} other {verde}}",
+  "receipt-jump.next-step": "{family, select, explosives {Explosivos: siguiente nivel} projectiles {Proyectiles: siguiente nivel} meter {Medidor: siguiente nivel} wallet {Bolsa: siguiente nivel} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Explosivos} projectiles {Proyectiles} other {}} +{count} {count, plural, one {nivel} other {niveles}}",
+  "receipt-jump.levels": "Medidor +{count} {count, plural, one {nivel} other {niveles}}",
+  "receipt-jump.rupees": "Bolsa +{count} {count, plural, one {rupia} other {rupias}}",
+  "receipt-jump.unknown": "Objeto desconocido #{id}"
 }

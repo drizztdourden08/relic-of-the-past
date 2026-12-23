@@ -453,5 +453,10 @@
   "pond-preview.prize": "景品{number}",
   "pond-preview.no-prize": "景品なし",
   "pond-preview.wallet": "財布に{amount}必要、投げる内訳は{gems}",
-  "pond-preview.gem": "{colour, select, gold {金} silver {銀} violet {紫} red {赤} blue {青} other {緑}}{count}個"
+  "pond-preview.gem": "{colour, select, gold {金} silver {銀} violet {紫} red {赤} blue {青} other {緑}}{count}個",
+  "receipt-jump.next-step": "{family, select, explosives {爆発物: 次の段階} projectiles {飛び道具: 次の段階} meter {メーター: 次の段階} wallet {さいふ: 次の段階} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {爆発物} projectiles {飛び道具} other {}} +{count}段階",
+  "receipt-jump.levels": "メーター +{count}段階",
+  "receipt-jump.rupees": "さいふ +{count}ルピー",
+  "receipt-jump.unknown": "不明なアイテム #{id}"
 }

@@ -453,5 +453,10 @@
   "pond-preview.prize": "premio {number}",
   "pond-preview.no-prize": "nessun premio",
   "pond-preview.wallet": "il portafoglio deve contenere {amount}, lanciate come {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {argento} violet {viola} red {rosso} blue {blu} other {verde}}"
+  "pond-preview.gem": "{count} {colour, select, gold {oro} silver {argento} violet {viola} red {rosso} blue {blu} other {verde}}",
+  "receipt-jump.next-step": "{family, select, explosives {Esplosivi: livello successivo} projectiles {Proiettili: livello successivo} meter {Barra: livello successivo} wallet {Portafoglio: livello successivo} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Esplosivi} projectiles {Proiettili} other {}} +{count} {count, plural, one {livello} other {livelli}}",
+  "receipt-jump.levels": "Barra +{count} {count, plural, one {livello} other {livelli}}",
+  "receipt-jump.rupees": "Portafoglio +{count} {count, plural, one {rupia} other {rupie}}",
+  "receipt-jump.unknown": "Oggetto sconosciuto #{id}"
 }

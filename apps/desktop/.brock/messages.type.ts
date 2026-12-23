@@ -5496,6 +5496,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:impact.note.unused': Record<never, never>;
     'randomizer:impact.note.unshuffled': Record<never, never>;
     'randomizer:archipelago.not-allowed': Record<never, never>;
+    'randomizer:receipt-jump.next-step': { family: 'explosives' | 'projectiles' | 'meter' | 'wallet' | (string & {}) };
+    'randomizer:receipt-jump.tiers': { family: 'explosives' | 'projectiles' | (string & {}); count: number };
+    'randomizer:receipt-jump.levels': { count: number };
+    'randomizer:receipt-jump.rupees': { count: number };
+    'randomizer:receipt-jump.unknown': { id: string | number };
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

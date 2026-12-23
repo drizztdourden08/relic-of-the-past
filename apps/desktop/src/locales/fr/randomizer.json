@@ -453,5 +453,10 @@
   "pond-preview.prize": "lot {number}",
   "pond-preview.no-prize": "aucun lot",
   "pond-preview.wallet": "la bourse doit contenir {amount}, lancés ainsi : {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {or} silver {argent} violet {violet} red {rouge} blue {bleu} other {vert}}"
+  "pond-preview.gem": "{count} {colour, select, gold {or} silver {argent} violet {violet} red {rouge} blue {bleu} other {vert}}",
+  "receipt-jump.next-step": "{family, select, explosives {Explosifs : palier suivant} projectiles {Projectiles : palier suivant} meter {Jauge : palier suivant} wallet {Bourse : palier suivant} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Explosifs} projectiles {Projectiles} other {}} +{count} {count, plural, one {palier} other {paliers}}",
+  "receipt-jump.levels": "Jauge +{count} {count, plural, one {niveau} other {niveaux}}",
+  "receipt-jump.rupees": "Bourse +{count} {count, plural, one {rubis} other {rubis}}",
+  "receipt-jump.unknown": "Objet inconnu #{id}"
 }

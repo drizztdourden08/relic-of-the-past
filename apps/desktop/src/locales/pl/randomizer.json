@@ -453,5 +453,10 @@
   "pond-preview.prize": "nagroda {number}",
   "pond-preview.no-prize": "bez nagrody",
   "pond-preview.wallet": "portfel musi pomieścić {amount}, rzucane jako {gems}",
-  "pond-preview.gem": "{count} {colour, select, gold {× złota} silver {× srebrna} violet {× fioletowa} red {× czerwona} blue {× niebieska} other {× zielona}}"
+  "pond-preview.gem": "{count} {colour, select, gold {× złota} silver {× srebrna} violet {× fioletowa} red {× czerwona} blue {× niebieska} other {× zielona}}",
+  "receipt-jump.next-step": "{family, select, explosives {Materiały wybuchowe: następny poziom} projectiles {Pociski: następny poziom} meter {Miernik: następny poziom} wallet {Portfel: następny poziom} other {}}",
+  "receipt-jump.tiers": "{family, select, explosives {Materiały wybuchowe} projectiles {Pociski} other {}} +{count} {count, plural, one {poziom} few {poziomy} many {poziomów} other {poziomu}}",
+  "receipt-jump.levels": "Miernik +{count} {count, plural, one {poziom} few {poziomy} many {poziomów} other {poziomu}}",
+  "receipt-jump.rupees": "Portfel +{count} {count, plural, one {rupia} few {rupie} many {rupii} other {rupii}}",
+  "receipt-jump.unknown": "Nieznany przedmiot #{id}"
 }
