@@ -3,13 +3,15 @@ import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, Button, Field, Flex, Select } from '@drizztdourden08/tessera/primitives';
 import type { LayerEffect } from '@rotp/game-data';
 import { EffectRow } from './sub-components/EffectRow';
-import { DEFAULT_EFFECT, PRESETS, PRESET_OPTIONS } from './LayerEffectsField.constants';
+import { DEFAULT_EFFECT, NO_EFFECTS, PRESETS, PRESET_OPTIONS } from './LayerEffectsField.constants';
 import type { LayerEffectsFieldProps } from './LayerEffectsField.type';
 
 const sameChain = (a: LayerEffect[], b: LayerEffect[]): boolean => JSON.stringify(a) === JSON.stringify(b);
 
-const presetOf = (effects: LayerEffect[]): string =>
-  PRESETS.find((preset) => sameChain(preset.effects, effects))?.id ?? '';
+const presetOf = (effects: LayerEffect[]): string => {
+  if (effects.length === 0) return NO_EFFECTS;
+  return PRESETS.find((preset) => sameChain(preset.effects, effects))?.id ?? '';
+};
 
 const LayerEffectsField = (props: LayerEffectsFieldProps) => {
   const { effects, disabled = false, onChange } = props;
@@ -20,7 +22,7 @@ const LayerEffectsField = (props: LayerEffectsFieldProps) => {
   }));
 
   const choosePreset = (id: string): void => {
-    onChange(id === '' ? [] : (PRESETS.find((preset) => preset.id === id)?.effects ?? []));
+    onChange(PRESETS.find((preset) => preset.id === id)?.effects ?? []);
   };
   const replaceAt = (index: number, effect: LayerEffect): void =>
     onChange(effects.map((current, i) => (i === index ? effect : current)));
