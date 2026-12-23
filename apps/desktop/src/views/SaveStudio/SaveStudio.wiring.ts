@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { rangeMarks, settleAbilities, settleBottles } from '@rotp/game-core';
 import type { SettleLinks, WarnBlock } from '@rotp/game-core';
+import { crossWarnings, settleLinks } from '@rotp/navigation';
 import type { StudioTabDef } from './behavior/studio-tab.type';
 import { ItemsTab, ownsItemField } from './sub-components/ItemsTab';
 import { RAW_TAB_ID, RAW_TAB_ORDER, RawTab } from './sub-components/RawTab';
@@ -20,9 +21,12 @@ const RAW_TAB: StudioTabDef = {
 };
 const STUDIO_TABS: readonly StudioTabDef[] = [FILE_TAB, ITEMS_TAB, RAW_TAB];
 
-/** The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the selected bottle. */
-const STUDIO_SETTLE: readonly SettleLinks[] = [settleAbilities, settleBottles];
+/**
+ * The writes the game makes with an edit: gear sets its ability bit, a bottle change moves the
+ * selected bottle, and the story rules add what the game writes beside a story step.
+ */
+const STUDIO_SETTLE: readonly SettleLinks[] = [settleAbilities, settleBottles, settleLinks];
 
-const STUDIO_WARN: readonly WarnBlock[] = [rangeMarks];
+const STUDIO_WARN: readonly WarnBlock[] = [rangeMarks, crossWarnings];
 
 export { FILE_TAB_ID, STUDIO_SETTLE, STUDIO_TABS, STUDIO_WARN };
