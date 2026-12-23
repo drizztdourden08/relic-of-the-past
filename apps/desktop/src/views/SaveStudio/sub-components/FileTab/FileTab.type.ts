@@ -11,6 +11,7 @@ interface FileTabProps {
   onDuplicate: () => void;
   onImport: () => void;
   onErase: () => void;
+  onManualSave: () => void;
 }
 
 interface EmptyFileProps {
@@ -21,10 +22,19 @@ interface EmptyFileProps {
   onErase: () => void;
 }
 
+interface FileActionsProps {
+  writable: boolean;
+  busy: boolean;
+  onDuplicate: () => void;
+  onImport: () => void;
+  onErase: () => void;
+  onManualSave: () => void;
+}
+
 interface FileNameFieldProps {
   name: string;
   writable: boolean;
   onRename: (name: string) => void;
 }
 
-export type { EmptyFileProps, FileNameFieldProps, FileTabProps };
+export type { EmptyFileProps, FileActionsProps, FileNameFieldProps, FileTabProps };

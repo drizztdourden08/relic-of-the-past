@@ -36,6 +36,7 @@ import app_pt_save_studio_checks from '../../src/locales/pt/save-studio-checks.j
 import app_pt_save_studio_dungeons from '../../src/locales/pt/save-studio-dungeons.json';
 import app_pt_save_studio_flags from '../../src/locales/pt/save-studio-flags.json';
 import app_pt_save_studio_items from '../../src/locales/pt/save-studio-items.json';
+import app_pt_save_studio_manual from '../../src/locales/pt/save-studio-manual.json';
 import app_pt_save_studio_presets from '../../src/locales/pt/save-studio-presets.json';
 import app_pt_save_studio_raw from '../../src/locales/pt/save-studio-raw.json';
 import app_pt_save_studio_story from '../../src/locales/pt/save-studio-story.json';
@@ -121,6 +122,7 @@ const layers: readonly Layer[] = [
   { locale: 'pt', namespace: 'save-studio-dungeons', kind: 'app', messages: app_pt_save_studio_dungeons },
   { locale: 'pt', namespace: 'save-studio-flags', kind: 'app', messages: app_pt_save_studio_flags },
   { locale: 'pt', namespace: 'save-studio-items', kind: 'app', messages: app_pt_save_studio_items },
+  { locale: 'pt', namespace: 'save-studio-manual', kind: 'app', messages: app_pt_save_studio_manual },
   { locale: 'pt', namespace: 'save-studio-presets', kind: 'app', messages: app_pt_save_studio_presets },
   { locale: 'pt', namespace: 'save-studio-raw', kind: 'app', messages: app_pt_save_studio_raw },
   { locale: 'pt', namespace: 'save-studio-story', kind: 'app', messages: app_pt_save_studio_story },

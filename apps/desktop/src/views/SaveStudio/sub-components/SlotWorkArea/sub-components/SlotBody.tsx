@@ -2,6 +2,8 @@
 import { useMemo } from 'react';
 import { getSpritesBase } from '@rotp/game-data';
 import { FileTab } from '../../FileTab';
+import { useOpenFlag } from '../../../behavior/useOpenFlag';
+import { ManualSaveLayer } from './ManualSaveLayer';
 import type { SlotBodyProps } from '../SlotWorkArea.type';
 
 const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialog, onImport }: SlotBodyProps) => {
@@ -10,6 +12,7 @@ const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialo
   const { busy, renameFile } = actions;
   const { draft, warnings, change } = session;
   const target = useMemo(() => ({ profileId: profile.id, slot: entry.slot }), [profile.id, entry.slot]);
+  const manual = useOpenFlag();
 
   if (Body !== null && draft !== null) {
     return (
@@ -28,17 +31,21 @@ const SlotBody = ({ found, actions, session, Body, focus, onGoTo, tabOf, onDialo
   }
 
   return (
-    <FileTab
-      profileName={profile.name}
-      entry={entry}
-      locked={locked}
-      busy={busy}
-      onRename={(name) => { void renameFile(target, name); }}
-      onCreate={() => onDialog({ type: 'create', target })}
-      onDuplicate={() => onDialog({ type: 'duplicate', source: target })}
-      onImport={() => onImport(target)}
-      onErase={() => onDialog({ type: 'erase', target })}
-    />
+    <>
+      <FileTab
+        profileName={profile.name}
+        entry={entry}
+        locked={locked}
+        busy={busy}
+        onRename={(name) => { void renameFile(target, name); }}
+        onCreate={() => onDialog({ type: 'create', target })}
+        onDuplicate={() => onDialog({ type: 'duplicate', source: target })}
+        onImport={() => onImport(target)}
+        onErase={() => onDialog({ type: 'erase', target })}
+        onManualSave={manual.show}
+      />
+      <ManualSaveLayer open={manual.open} target={target} fileName={entry.name} session={session} onClose={manual.hide} />
+    </>
   );
 };
 

@@ -24,7 +24,8 @@ type ManualSaveFailure =
   | 'empty-file'
   | 'never-in-play'
   | 'place-refused'
-  | 'capture-failed';
+  | 'capture-failed'
+  | 'not-written';
 
 interface ManualSaveRefusal {
   ok: false;

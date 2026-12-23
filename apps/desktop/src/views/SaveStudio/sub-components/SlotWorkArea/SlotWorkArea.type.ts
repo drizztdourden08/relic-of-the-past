@@ -42,10 +42,18 @@ interface PresetsLayerProps {
   onClose: () => void;
 }
 
+interface ManualSaveLayerProps {
+  open: boolean;
+  target: SlotRef;
+  fileName: string | null;
+  session: SaveSession;
+  onClose: () => void;
+}
+
 interface DraftStatusProps {
   pending: number;
   warnings: number;
   notice: SlotNotice | null;
 }
 
-export type { DraftStatusProps, PresetsLayerProps, SidePanelBodyProps, SlotBodyProps, SlotWorkAreaProps };
+export type { DraftStatusProps, ManualSaveLayerProps, PresetsLayerProps, SidePanelBodyProps, SlotBodyProps, SlotWorkAreaProps };

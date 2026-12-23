@@ -52,7 +52,11 @@ const buildManualSave = async (request: ManualSaveRequest): Promise<ManualSaveRe
   if (typeof assets === 'string') return { ok: false, failure: assets };
   const built = await stateOf(assets, request);
   if (!built.ok) return built;
-  return { ok: true, save: await createNormalSave(request.profileId, request.name, built.bytes) };
+  try {
+    return { ok: true, save: await createNormalSave(request.profileId, request.name, built.bytes) };
+  } catch (error) {
+    return { ok: false, failure: 'not-written', detail: textOf(error) };
+  }
 };
 
 export { buildManualSave };
