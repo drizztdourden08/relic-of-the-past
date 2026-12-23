@@ -7,8 +7,10 @@ export type {
   HudGridContainer,
   HudGridJustifyItems,
   HudGuide,
+  HudRingContainer,
 } from './hud-container.type';
 export type {
-  HudElement, HudElementSpec, HudGlyphPosition, HudRepeatSpec, HudSwitchCase, HudSwitchSpec,
+  HudDataPicture, HudElement, HudElementSpec, HudGlyphPosition, HudRepeatSpec, HudSwitchCase, HudSwitchSpec,
 } from './hud-element.type';
 export type { HudNode } from './hud-node.type';
+export type { HudState } from './hud-state.type';

@@ -62,6 +62,7 @@ const sections: SectionDef[] = [
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
       { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom' },
       { key: 'hudRatio', label: msg('settings-hud:hud-ratio.label'), description: msg('settings-hud:hud-ratio.description'), keywords: 'hud ratio aspect match widescreen' },
+      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'streamer stream privacy hide server room player names' },
     ],
   },
   {

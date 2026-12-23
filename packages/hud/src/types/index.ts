@@ -1,5 +1,10 @@
 /* @layer shared-types @kind barrel */
+export type {
+  HudAction, HudBarSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudList,
+  HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
+} from './hud-interact';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
+export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
   HudNoticeValues, HudNotices, HudShipProblem,
@@ -9,6 +14,7 @@ export type {
   Extent,
   HudAlignSelf,
   HudContainer,
+  HudDataPicture,
   HudElement,
   HudElementSpec,
   HudFlexContainer,
@@ -18,6 +24,8 @@ export type {
   HudNode,
   HudPlace,
   HudRepeatSpec,
+  HudRingContainer,
+  HudState,
   HudSwitchCase,
   HudSwitchSpec,
 } from './hud-node';

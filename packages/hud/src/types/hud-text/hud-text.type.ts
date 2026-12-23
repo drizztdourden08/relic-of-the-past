@@ -1,4 +1,5 @@
 /* @layer shared-types @kind types */
+import type { HudWords } from '../hud-interact';
 import type { Paint, Value } from '../hud-value';
 
 type HudTextPad = 'none' | 'zero' | 'space';
@@ -21,7 +22,7 @@ type HudLetterCase = 'upper';
 
 interface HudTextSpec {
   type: 'text';
-  value: Value | string;
+  value: Value | HudWords;
   format?: HudTextFormat;
   face: HudTextFace;
   color?: Paint;
