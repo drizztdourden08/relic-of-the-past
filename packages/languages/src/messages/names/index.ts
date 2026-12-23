@@ -1,7 +1,7 @@
 /* @layer shared-game @kind barrel */
 export { nameCatalog, originalValue } from './catalog';
-export { applyConversion, inlineName, isFoundSpelling, namesInDialogue, planConversion } from './convert';
-export type { ConversionPlan, ConversionResult, MatchReason, NameMatch } from './convert';
+export { applyConversion, inlineName, namesInDialogue, planConversion, renamedSince, undoTextChange } from './convert';
+export type { ConversionPlan, ConversionResult, MatchReason, NamedText, NameMatch, TextChange } from './convert';
 export {
   closestLetters, fitEntry, fitJapaneseSet, fitMenuName, fitSet, fontReader, glyphReaderFor, menuReader,
   rewrapEntry, strangeLetters, writableIndex,
@@ -14,4 +14,5 @@ export { menuNames } from './menu';
 export { BASE_FORM, MENU_FORM, PLURAL_FORM, isOtherSpelling, languageFamily, rulesFor, sameLanguage } from './grammar';
 export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
 export { applyCasing, layerNames, nameText, packKeyFor, resolveNames, setHasChangedName, valueText } from './resolve';
+export { isFoundSpelling, withoutBreakCodes, withoutTextSpellings } from './resolve/text-spelling';
 export type { LayerSet, NameEntry, NameIndex, NameLayer, NameLayers, NameSource, PackNames, PackValues } from './resolve';

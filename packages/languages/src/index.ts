@@ -21,13 +21,14 @@ export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
   fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
   isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
-  originalValue, packKeyFor, planConversion, resolveNames, rewrapEntry, rulesFor, sameLanguage, setHasChangedName, strangeLetters,
-  valueText, writableIndex,
+  originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
+  setHasChangedName, strangeLetters, undoTextChange,
+  valueText, withoutBreakCodes, writableIndex,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,
   GlyphReader, GrammarRules, LanguageFamily, LayerSet, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers,
-  NameMatch, NameSource, PackNames, PackValues, WrapContext,
+  NamedText, NameMatch, NameSource, PackNames, PackValues, TextChange, WrapContext,
 } from './messages/names';
 export {
   LANGUAGE_NAMES, MAX_NAME_LENGTH, RNAMES_EXTENSION, buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,

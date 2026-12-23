@@ -33,7 +33,8 @@ export {
   filterNameRows, nameRowsOf,
 } from './language/compounds/names';
 export type {
-  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords, FitReportRow, FitReportWords,
+  ConversionFilter, ConversionFormOption, ConversionGroup, ConversionRow, ConversionTableWords, FitReportRow,
+  FitReportWords,
   NameCategoryNavWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
   NameFormsCardWords, NameListRow, NameNavOption, NameNavToggle, NameRowFilter, NameRowState,
   NameValuesGridWords, NamesListWords,
