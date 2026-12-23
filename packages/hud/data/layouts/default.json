@@ -3288,7 +3288,7 @@
             {
               "kind": "container",
               "id": "items-panel",
-              "$comment": "Five columns; add or remove a column width in items-grid to change that.",
+              "$comment": "Five columns; add or remove a column width in items-grid to change that. The medallions stand after the ice rod, as in the game.",
               "layout": "grid",
               "columns": ["fill"],
               "rows": ["fill"],
@@ -3318,11 +3318,37 @@
                       "id": "items-each",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items"},
+                        "list": {"from": "items", "where": "index < 7"},
                         "child": {
                           "kind": "element",
                           "id": "item",
                           "element": {"type": "part", "name": "item-cell", "with": {"start": "index == 0"}}
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "medallions-each",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "medallions"},
+                        "child": {
+                          "kind": "element",
+                          "id": "medallion-cell",
+                          "element": {"type": "part", "name": "item-cell", "with": {"start": null}}
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "items-each-after",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "items", "where": "index >= 7"},
+                        "child": {
+                          "kind": "element",
+                          "id": "item-after",
+                          "element": {"type": "part", "name": "item-cell", "with": {"start": null}}
                         }
                       }
                     }

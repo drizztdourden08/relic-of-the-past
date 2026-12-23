@@ -4708,7 +4708,7 @@
                 {
                   "kind": "container",
                   "id": "items-grid",
-                  "$comment": "Five cells to a row: the width holds five, then it wraps.",
+                  "$comment": "Five cells to a row: the width holds five, then it wraps. The medallions stand after the ice rod, as in the game.",
                   "direction": "row",
                   "size": {"w": {"px": 162.5}, "h": {"px": 115.5}},
                   "wrap": true,
@@ -4721,7 +4721,7 @@
                       "id": "items-each",
                       "element": {
                         "type": "repeat",
-                        "list": {"from": "items", "max": 20},
+                        "list": {"from": "items", "where": "index < 7"},
                         "child": {
                           "kind": "element",
                           "id": "item-cell",
@@ -4732,6 +4732,56 @@
                               "width": 30,
                               "height": 27.5,
                               "start": "index == 0",
+                              "plateWidth": 28.5,
+                              "plateHeight": 26,
+                              "pictureLeft": 7.75,
+                              "pictureTop": 6.5
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "medallions-each",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "medallions"},
+                        "child": {
+                          "kind": "element",
+                          "id": "medallion-cell",
+                          "element": {
+                            "type": "part",
+                            "name": "item-cell",
+                            "with": {
+                              "width": 30,
+                              "height": 27.5,
+                              "start": null,
+                              "plateWidth": 28.5,
+                              "plateHeight": 26,
+                              "pictureLeft": 7.75,
+                              "pictureTop": 6.5
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "items-each-after",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "items", "where": "index >= 7"},
+                        "child": {
+                          "kind": "element",
+                          "id": "item-cell-after",
+                          "element": {
+                            "type": "part",
+                            "name": "item-cell",
+                            "with": {
+                              "width": 30,
+                              "height": 27.5,
+                              "start": null,
                               "plateWidth": 28.5,
                               "plateHeight": 26,
                               "pictureLeft": 7.75,
