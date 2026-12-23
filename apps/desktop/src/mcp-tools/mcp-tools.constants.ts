@@ -9,6 +9,18 @@ const MCP_TOOL_NAMES = {
   statusGet: 'rotp_status_get',
   statusSet: 'rotp_status_set',
   press: 'rotp_press',
+  listExits: 'rotp_list_exits',
+  standAtExit: 'rotp_stand_at_exit',
+  goThroughExit: 'rotp_go_through_exit',
+  walkTo: 'rotp_walk_to',
+  listItems: 'rotp_list_items',
+  collectItems: 'rotp_collect_items',
+  clearScreen: 'rotp_clear_screen',
+  useItem: 'rotp_use_item',
+  action: 'rotp_action',
+  invincible: 'rotp_invincible',
+  screenshot: 'rotp_screenshot',
+  waitUntil: 'rotp_wait_until',
 } as const;
 
 export { MCP_TOOL_NAMES };

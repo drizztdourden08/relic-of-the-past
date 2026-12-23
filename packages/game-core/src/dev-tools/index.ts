@@ -9,6 +9,8 @@ export type {
   Placement, Point, RefusalReason, RoomDoor, ScreenLookup, ScreenTarget, TeleportOutcome, TeleportReport,
   TeleportRequest,
 } from './dev-tools.type';
+export { readLiveSprites } from './live-sprites/read-live-sprites';
+export type { LiveSprite } from './live-sprites/live-sprites.type';
 export { readGameState } from './read-game-state';
 export { resolveScreen } from './resolve-screen';
 export { statusEntries } from './status/status-entries';

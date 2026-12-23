@@ -1,0 +1,51 @@
+/* @layer renderer-app @kind logic */
+import { devTeleport, TELEPORT_CODE } from '@rotp/game-core';
+import type { TeleportReport } from '@rotp/game-core';
+import { worldTile } from '@rotp/navigation';
+import { buttonMask } from './direction-mask';
+import type { CrossOutcome, CrossRequest, CrossStop } from './go-through.type';
+import { EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
+import { screenKey } from './screen-key';
+
+const WALK_STEP = {
+  up: { row: -1, col: 0 },
+  down: { row: 1, col: 0 },
+  left: { row: 0, col: -1 },
+  right: { row: 0, col: 1 },
+} as const;
+
+const isPast = ({ live, exit, walk }: CrossRequest, report: TeleportReport): boolean => {
+  const tile = worldTile(live.screen.origin, report.world);
+  const step = WALK_STEP[walk];
+  return (tile.row - exit.tile.row) * step.row + (tile.col - exit.tile.col) * step.col >= EXIT_PASS_TILES;
+};
+
+const stopOf = (request: CrossRequest, report: TeleportReport, transitions: number): CrossStop | null => {
+  if (screenKey(report) !== request.live.key) return 'changed';
+  if (report.code === TELEPORT_CODE.dialogOrMenu) return 'dialogue';
+  return request.exit.sameRoom && (transitions > 0 || isPast(request, report)) ? 'passed' : null;
+};
+
+const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
+  const { core, pad, walk, limit } = request;
+  const mask = buttonMask(walk);
+  const run = { frames: 0, transitions: 0, still: 0 };
+  for (;;) {
+    const before = devTeleport.playState(core).world;
+    if (!(await pad.hold(mask, EXIT_CHUNK_FRAMES))) return { reason: 'core-stopped', ...run };
+    run.frames += EXIT_CHUNK_FRAMES;
+    let report = devTeleport.playState(core);
+    if (report.code === TELEPORT_CODE.transition) {
+      report = devTeleport.wait(core);
+      run.frames += report.framesRun;
+      run.transitions += 1;
+    }
+    const stop = stopOf(request, report, run.transitions);
+    if (stop) return { reason: stop, frames: run.frames, transitions: run.transitions };
+    run.still = before.x === report.world.x && before.y === report.world.y ? run.still + EXIT_CHUNK_FRAMES : 0;
+    if (run.still >= EXIT_STALL_FRAMES) return { reason: 'blocked', frames: run.frames, transitions: run.transitions };
+    if (run.frames >= limit) return { reason: 'frame-limit', frames: run.frames, transitions: run.transitions };
+  }
+};
+
+export { goThrough };
