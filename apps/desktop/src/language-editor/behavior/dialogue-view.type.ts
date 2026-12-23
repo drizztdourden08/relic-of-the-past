@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry, VariableIndex } from '@rotp/languages';
+import type { DialogueEntry, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 import type { LayoutLookup } from '@rotp/design/packs';
 import type { EntryIssueMap, LanguageEditorState } from '../language-editor.type';
 import type { EntryDraftState } from './entry-draft.type';

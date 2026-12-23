@@ -93,5 +93,7 @@
   "vanilla-safe.label": "Original seguro",
   "vanilla-safe.description": "Desactiva todas las funciones, opciones de comodidad, correcciones, trucos, cambios de objetos, sprites de jugador personalizados y cambios del HUD, de modo que el juego coincide exactamente con el cartucho original. También se incluyen las divergencias inofensivas y de bajo riesgo; no hay excepciones.",
   "dialog-speed.instant": "Instantáneo",
-  "dialog-speed.original": "Original"
+  "dialog-speed.original": "Original",
+  "names-in-trackers.label": "Paquetes de nombres en los rastreadores",
+  "names-in-trackers.description": "Los rastreadores, las notificaciones y el menú de pausa muestran los nombres de los paquetes de nombres de este perfil, cuando existe un nombre en el idioma de la aplicación. Desactivado muestra los nombres habituales."
 }

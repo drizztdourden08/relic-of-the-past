@@ -48,6 +48,8 @@ const DialogueToken = Node.create({
     row: numericAttr('row', 'data-row'),
     slot: numericAttr('slot', 'data-slot'),
     key: textAttr('key', 'data-key'),
+    form: textAttr('form', 'data-form'),
+    casing: textAttr('casing', 'data-casing'),
   }),
 
   parseHTML: () => [{ tag: 'span[data-dialogue-token]' }],

@@ -1,19 +1,20 @@
 /* @layer shared-store @kind constants */
 import { MSUL_MANIFEST_NAME } from '../../manifest';
 import { MANIFEST_ENTRY } from '../../link-sprites/rsp.type';
-import { SET_FILES } from '../../sets/paths/paths.constants';
+import { NAMES_FILES, SET_FILES } from '../../sets/paths/paths.constants';
 import type { Container, StoreKind } from '../types';
 
-const CONTAINERS: readonly Container[] = ['msul', 'rsp', 'rlang'];
+const CONTAINERS: readonly Container[] = ['msul', 'rsp', 'rlang', 'rnames'];
 
-const CONTAINER_KIND: Record<Container, StoreKind> = { msul: 'music', rsp: 'character', rlang: 'language' };
+const CONTAINER_KIND: Record<Container, StoreKind> = { msul: 'music', rsp: 'character', rlang: 'language', rnames: 'names' };
 
-const KIND_CONTAINER: Record<StoreKind, Container> = { music: 'msul', character: 'rsp', language: 'rlang' };
+const KIND_CONTAINER: Record<StoreKind, Container> = { music: 'msul', character: 'rsp', language: 'rlang', names: 'rnames' };
 
 const CONTAINER_MANIFEST: Record<Container, string> = {
   msul: MSUL_MANIFEST_NAME,
   rsp: MANIFEST_ENTRY,
   rlang: SET_FILES.meta,
+  rnames: NAMES_FILES.names,
 };
 
 export { CONTAINERS, CONTAINER_KIND, KIND_CONTAINER, CONTAINER_MANIFEST };

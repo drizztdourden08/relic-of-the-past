@@ -11,3 +11,7 @@ export { duplicateLanguageSet } from './duplicate-language-set';
 export { getLanguageRomFont } from './get-language-rom-font';
 export { exportLanguageSet } from './export-language-set';
 export { importPatchedLanguage } from './import-patched-language';
+export { keepSetCopy } from './keep-set-copy';
+export { readSetCopy } from './read-set-copy';
+export { keepVariablesBeforeNames } from './keep-variables-before-names';
+export type { KeptParts } from './set-snapshots.type';

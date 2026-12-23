@@ -8,7 +8,7 @@ import { writeHeader } from './write-header';
 
 const writeContent = async (files: FileStore, set: LanguageSet): Promise<void> => {
   await writeHeader(files, set);
-  await writeJson(files, variablesPath(set.id), variablesOf(set));
+  await writeJson(files, variablesPath(set.id), [...variablesOf(set), ...(set.nameVariables ?? [])]);
 };
 
 export { writeContent };

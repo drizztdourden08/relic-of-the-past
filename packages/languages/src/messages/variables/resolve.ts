@@ -2,7 +2,7 @@
 import type { GlossaryTerm, Token } from '../types';
 import { resolveRefs } from '../glossary/resolve-refs';
 import { ENGINE_SAMPLES, NUMBER_KEY, PLAYER_NAME_KEY } from './builtin';
-import type { ResolveOptions, VariableIndex } from './types';
+import type { LegacyVariableIndex as VariableIndex, ResolveOptions } from './types';
 
 const engineCode = (key: string): Token => {
   if (key === PLAYER_NAME_KEY) return { t: 'var', name: 'player-name' };
