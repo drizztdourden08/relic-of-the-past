@@ -11,6 +11,7 @@ const stopInput = (m: InputManager): void => {
   m.running = false;
   window.removeEventListener('keydown', m.onKeyDown);
   window.removeEventListener('keyup', m.onKeyUp);
+  window.removeEventListener('blur', m.onWindowBlur);
   document.documentElement.removeEventListener('keydown', m.guardEmscriptenKeys);
   document.documentElement.removeEventListener('keypress', m.guardEmscriptenKeys);
 

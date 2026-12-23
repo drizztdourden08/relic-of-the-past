@@ -2506,6 +2506,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.hud-mode': Record<never, never>;
     'data-manager:settings-sections.label.hud-ratio': Record<never, never>;
     'data-manager:settings-sections.label.hud-style': Record<never, never>;
+    'data-manager:settings-sections.label.input-while-unfocused': Record<never, never>;
     'data-manager:settings-sections.label.item-sheen': Record<never, never>;
     'data-manager:settings-sections.label.ja-file-select-style': Record<never, never>;
     'data-manager:settings-sections.label.linear-filtering': Record<never, never>;
@@ -4682,6 +4683,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.assignment.item': Record<never, never>;
     'profiles:controls.assignment.none': Record<never, never>;
     'profiles:controls.assignment.sword': Record<never, never>;
+    'profiles:controls.background.title': Record<never, never>;
+    'profiles:controls.background.unfocused.description': Record<never, never>;
+    'profiles:controls.background.unfocused.label': Record<never, never>;
     'profiles:controls.groups.menu.hint': Record<never, never>;
     'profiles:controls.groups.menu.title': Record<never, never>;
     'profiles:controls.groups.movement.hint': Record<never, never>;
@@ -4760,6 +4764,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'profiles:controls.snes.button.up': Record<never, never>;
     'profiles:controls.snes.button.x': Record<never, never>;
     'profiles:controls.snes.button.y': Record<never, never>;
+    'profiles:controls.tabs.background': Record<never, never>;
     'profiles:controls.tabs.cheats': Record<never, never>;
     'profiles:controls.tabs.cheats-title': Record<never, never>;
     'profiles:controls.tabs.modern': Record<never, never>;

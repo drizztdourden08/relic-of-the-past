@@ -9,6 +9,7 @@ interface BuildControlsTabsArgs {
   experimental: boolean;
   cheatsEnabled: boolean;
   hapticsEnabled: boolean;
+  inputWhileUnfocused: boolean;
   touch: TouchControlsSettings;
   mobile: boolean;
   assignments: Readonly<Record<SlotIndex, SlotAssignment>>;

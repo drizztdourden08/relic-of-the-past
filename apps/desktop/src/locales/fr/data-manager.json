@@ -235,6 +235,7 @@
   "settings-sections.label.hud-mode": "HUD",
   "settings-sections.label.hud-ratio": "Format du HUD",
   "settings-sections.label.hud-style": "Style du HUD",
+  "settings-sections.label.input-while-unfocused": "Manette active sans le focus",
   "settings-sections.label.item-sheen": "Reflet des objets",
   "settings-sections.label.ja-file-select-style": "Style de sélection de fichier japonais",
   "settings-sections.label.linear-filtering": "Filtrage linéaire",

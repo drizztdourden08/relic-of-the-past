@@ -13,6 +13,7 @@ const searchEntries: SearchEntrySeed[] = [
   { label: msg('data-manager:settings-search.shortcuts.label'), keywords: ['shortcut', 'hotkey', 'save state', 'turbo', 'fullscreen', 'screenshot'], anchor: 'bindings', description: msg('data-manager:settings-search.shortcuts.description') },
   { label: msg('data-manager:settings-search.cheat-bindings.label'), keywords: ['cheat', 'hotkey', 'noclip'], anchor: 'bindings', description: msg('data-manager:settings-search.cheat-bindings.description') },
   { label: msg('data-manager:settings-search.controllers.label'), keywords: ['gamepad', 'device', 'controller', 'rescan', 'preset', 'adapter'], anchor: 'devices', description: msg('data-manager:settings-search.controllers.description') },
+  { label: msg('profiles:controls.background.unfocused.label'), keywords: ['background', 'unfocused', 'focus', 'window', 'controller', 'gamepad', 'alt tab'], anchor: 'bindings', description: msg('profiles:controls.background.unfocused.description') },
 ];
 
 const ControlsPage = (props: PageProps) => {
