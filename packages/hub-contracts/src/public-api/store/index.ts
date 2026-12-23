@@ -22,6 +22,7 @@ export { licenseById } from '../../store/licenses/license-by-id';
 export { LICENSES } from '../../store/licenses/licenses.constants';
 export { STORE_LIMITS } from '../../store/limits';
 export { characterFacts } from '../../store/manifest/facts-for/character-facts';
+export { hudFacts } from '../../store/manifest/facts-for/hud-facts';
 export { musicFacts } from '../../store/manifest/facts-for/music-facts';
 export { readFirstEntry } from '../../store/manifest/read-first-entry/read-first-entry';
 export type { FirstEntry, FirstEntryFailure } from '../../store/manifest/read-first-entry/read-first-entry.type';

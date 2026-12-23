@@ -4,6 +4,7 @@ import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
 import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-editing/motion-preview';
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
 import { targetTitle } from '@app/hud-layout-editing/node-name';
+import { HudPacks } from '@app/views/HudPacks';
 import { EditorBody } from './sub-components/EditorBody';
 import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
@@ -40,6 +41,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 onSaveAs={actions.naming.askSaveAs}
               >
                 <InUsePicker inUse={editor.inUse} layouts={draft.layouts} />
+                <HudPacks host={editor} />
               </EditorTitleBar>
               <LayoutNameDialog naming={actions.naming} />
               <EditorToolbar

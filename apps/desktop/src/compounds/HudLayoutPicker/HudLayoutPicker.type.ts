@@ -6,6 +6,7 @@ interface HudLayoutPickerProps {
   layouts: readonly HudLayout[];
   disabled?: boolean;
   label: string;
+  describe?: (layoutId: string) => string | undefined;
   onChange: (layoutId: string) => void;
 }
 

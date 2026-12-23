@@ -2,6 +2,7 @@
 import { SettingsSection } from '@drizztdourden08/tessera/composites';
 import { StatRow, formatDate } from '@drizztdourden08/tessera/primitives';
 import type { KindFacts } from '@rotp/hub-contracts';
+import { HUD_PART_LABELS } from '@rotp/design/packs';
 import { formatBytes } from '@rotp/hub-client';
 import { ReviewChip } from '../../../components/ReviewChip/ReviewChip';
 import type { FactRow, VersionDetailsProps } from './VersionDetails.type';
@@ -30,6 +31,11 @@ const factRows = (facts: KindFacts): FactRow[] => {
       { label: 'title', value: facts.title },
       { label: 'names', value: String(facts.count) },
       { label: 'languages', value: facts.languages.join(', ') || '-' },
+    ];
+    case 'hud': return [
+      { label: 'title', value: facts.title },
+      { label: 'made by', value: facts.author || '-' },
+      { label: 'parts', value: facts.parts.map((part) => HUD_PART_LABELS[part]).join(', ') || '-' },
     ];
     default: return [];
   }

@@ -4,6 +4,7 @@ import { Box, Button } from '@drizztdourden08/tessera/primitives';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import { enhancedAspectAllowed } from '@rotp/game-core';
 import { HudLayoutPicker } from '@app/compounds/HudLayoutPicker';
+import { useImportedHuds } from '@app/hud-layout-editing/useImportedHuds';
 import { useHudLayoutSetting } from '@app/hud-layout-editing/useHudLayoutSetting';
 import { KeyedControlRow } from '../KeyedControlRow';
 import { HUD_LAYOUT_SCREEN } from './hud-controls.constants';
@@ -15,6 +16,7 @@ const HudLayoutRow = (props: ControlContext) => {
   const t = useT();
   const nav = useNavigation();
   const { inUse, layouts } = useHudLayoutSetting();
+  const { describe } = useImportedHuds(layouts);
   const canEdit = experimentalFeaturesEnabled(settings);
   const modernOffered = experimentalFeaturesEnabled(settings) && enhancedAspectAllowed(settings);
 
@@ -26,6 +28,7 @@ const HudLayoutRow = (props: ControlContext) => {
         label={t('settings-hud:hud-layout.label')}
         value={inUse.layoutId ?? ''}
         layouts={layouts}
+        describe={describe}
         disabled={disabled || inUse.layoutId === null}
         onChange={inUse.choose}
       />

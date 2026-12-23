@@ -37,5 +37,6 @@
   "account.lookupFailed": "Je Sanctuary-account kon niet worden opgezocht.",
   "screen.group.catalogue": "Catalogus",
   "screen.group.mine": "Op deze computer",
-  "kind.names": "Namenpakket"
+  "kind.names": "Namenpakket",
+  "kind.hud": "HUD-pakket"
 }

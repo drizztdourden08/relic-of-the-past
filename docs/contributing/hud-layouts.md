@@ -158,6 +158,7 @@ same route every other per-profile blob takes.
 | Custom layouts | `profiles/<profileId>/hud-layouts.json` |
 | Custom pack manifest | `profiles/<profileId>/hud-glyph-packs.json` |
 | Imported glyph images | `profiles/<profileId>/hud-glyphs/<packId>__<POSITION>.<ext>` |
+| Imported HUDs, shared by every profile | `hud-packs/<id>/` |
 | Which layout is active | `hudLayoutId` in the profile's settings |
 
 The profile is resolved by `activeProfileId()`. It is **told** first: the settings
@@ -178,6 +179,23 @@ Read a stored id back with `resolveStoredLayout(id)`, never `layoutById`, becaus
 knows built-ins only, so a custom id silently falls back to the default. An unknown id
 answers the shipped default instead of nothing, because a stale id in a settings file
 is a far likelier cause than a real request for no interface at all.
+
+## HUD packs
+
+A HUD pack is a `.rhud` file: a zip with `hud.json`, `layout.json`, an optional `LICENSE.txt` and
+the button pictures under `glyphs/`. The format lives in `packages/hub-contracts/src/hud-pack/`, the
+reader, the writer and the store in `packages/packs/src/hud-pack/`.
+
+- `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. It refuses a layout
+  without notices of its own. A sprite from the ROM is listed by name in `gameSprites` and never packed.
+- `readHudPack(bytes)` treats the file as untrusted. It checks the size, the file names, the format
+  version, the picture signatures and the layout, and it refuses a link or a script. Every refusal is a
+  `HudPackError` with a code; `apps/desktop/src/hud/hud-pack-actions/` turns the code into a sentence.
+- `importHudPack(files, bytes)` stores it under `hud-packs/<id>/`. A taken id gets a number behind it.
+  The layout answers to `hud-pack-<id>`, so it never meets the id of a player's own layout.
+- An imported layout is read only, like a built-in one. **Make a copy** forks it into the profile and
+  copies its button pictures into a custom glyph pack.
+- Deleting a pack points each control profile that used it back at the default layout.
 
 ## Adding a new HUD element
 

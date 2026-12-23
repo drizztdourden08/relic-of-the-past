@@ -37,5 +37,6 @@
   "account.lookupFailed": "Impossible de consulter votre compte Sanctuary.",
   "screen.group.catalogue": "Catalogue",
   "screen.group.mine": "Sur cet ordinateur",
-  "kind.names": "Pack de noms"
+  "kind.names": "Pack de noms",
+  "kind.hud": "Pack de HUD"
 }

@@ -12,6 +12,7 @@ interface LayoutDraft {
   draft: HudLayout | null;
   apply: (change: (doc: HudLayout) => HudLayout) => void;
   layouts: readonly HudLayout[];
+  refreshLayouts: () => Promise<void>;
   dirty: boolean;
   busy: boolean;
   canUndo: boolean;

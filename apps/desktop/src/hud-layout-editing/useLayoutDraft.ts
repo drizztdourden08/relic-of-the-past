@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { forkLayout, resolveStoredLayout, saveCustomLayout } from '@app/hud/layout-document-io';
+import { adoptGlyphSets } from '@app/hud/hud-pack-actions';
 import { useDraftHistory } from './useDraftHistory';
 import { useLayoutShelf } from './useLayoutShelf';
 import { useShelfEdits } from './useShelfEdits';
@@ -56,13 +57,16 @@ const useLayoutDraft = (layoutId: string, onCommitted?: (layout: HudLayout, open
     }
   }, [onCommitted, origin, refresh, settle]);
 
-  const saveAs = useCallback(async (name: string) => (draft ? commit(forkLayout(draft, name.trim())) : null), [commit, draft]);
+  const saveAs = useCallback(
+    async (name: string) => (draft ? commit(await adoptGlyphSets(forkLayout(draft, name.trim()))) : null),
+    [commit, draft],
+  );
   const save = useCallback(async () => (draft && !draft.builtIn ? commit(draft) : null), [commit, draft]);
   const shelfEdits = useShelfEdits({ shelf, origin, setOrigin, open, settle });
   const dirty = useMemo(() => Boolean(draft) && !sameLayout(draft, origin), [draft, origin]);
 
   return {
-    draft, apply: change, layouts: shelf.layouts, dirty, busy, setGlyphPack, open, save, saveAs,
+    draft, apply: change, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy, setGlyphPack, open, save, saveAs,
     canUndo: history.canUndo, canRedo: history.canRedo, undo: history.undo, redo: history.redo, ...shelfEdits,
   };
 };

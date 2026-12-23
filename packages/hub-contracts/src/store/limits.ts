@@ -11,6 +11,7 @@ const PACK_BYTES: Record<StoreKind, number> = {
   character: 5 * MiB,
   language: 20 * MiB,
   names: MiB,
+  hud: 5 * MiB,
 };
 
 const FILES_KEPT: Record<StoreKind, number> = {
@@ -18,6 +19,7 @@ const FILES_KEPT: Record<StoreKind, number> = {
   character: 5,
   language: 5,
   names: 5,
+  hud: 5,
 };
 
 const STORE_LIMITS = {

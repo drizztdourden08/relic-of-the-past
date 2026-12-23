@@ -2,6 +2,7 @@
 import { Box, Button, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
+import { layoutStateText } from '@app/hud-layout-editing/layout-state-text';
 import { TITLE_BAR_ICONS, TITLE_BAR_ICON_SIZE } from './EditorTitleBar.constants';
 import './EditorTitleBar.css';
 import type { EditorTitleBarProps } from './EditorTitleBar.type';
@@ -10,7 +11,6 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
   const t = useT();
   const { layout, dirty, busy, errors, canUndo, canRedo, onBack, onUndo, onRedo, onRename, onSave, onSaveAs, children } = props;
   const invalid = errors.length > 0;
-  const stateText = layout.builtIn ? t('hud-editor:titlebar.state.built-in') : t('hud-editor:titlebar.state.saved');
 
   return (
     <Box className="hud-titlebar">
@@ -21,7 +21,7 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
       <Box className="hud-titlebar__name">
         <Text className="hud-titlebar__title">{layoutLabel(layout, t)}</Text>
         <Text className="hud-titlebar__state" data-dirty={dirty}>
-          {dirty ? t('hud-editor:titlebar.state.unsaved') : stateText}
+          {dirty ? t('hud-editor:titlebar.state.unsaved') : layoutStateText(layout, t)}
         </Text>
       </Box>
       {!layout.builtIn && (
