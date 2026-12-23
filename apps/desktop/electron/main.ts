@@ -14,8 +14,8 @@ import { installedFileGuard } from './storage/installed-file-guard';
 import { sanctuaryBugReport } from './sanctuary/bug-report';
 import { onReady } from './lifecycle/on-ready';
 import { onWindow } from './lifecycle/on-window';
+import { LAUNCHER_UPDATES_ENV } from './main.constants';
 
-const LAUNCHER_UPDATES_ENV = ['RECOMPLAUNCHER'];
 const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });
 const modules = mainModules.map((module) => (module.id === updater.id ? updater : module));
 
