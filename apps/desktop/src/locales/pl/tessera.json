@@ -533,6 +533,7 @@
   "windows.moveWindow": "Przenieś okno",
   "windows.moveHint": "Przeciągnij je lub użyj klawiszy strzałek",
   "windows.view": "Widok",
+  "windows.peekHint": "Najedź tutaj kursorem lub naciśnij Alt, aby pokazać menu",
   "views.group": "Grupuj",
   "views.groupBy": "Grupuj według",
   "views.groupedBy": "Grupowanie: {label}",

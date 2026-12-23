@@ -533,6 +533,7 @@
   "windows.moveWindow": "Venster verplaatsen",
   "windows.moveHint": "Sleep het, of gebruik de pijltjestoetsen",
   "windows.view": "Weergave",
+  "windows.peekHint": "Beweeg de muis hierheen of tik op Alt om het menu te tonen",
   "views.group": "Groeperen",
   "views.groupBy": "Groeperen op",
   "views.groupedBy": "Groep: {label}",
