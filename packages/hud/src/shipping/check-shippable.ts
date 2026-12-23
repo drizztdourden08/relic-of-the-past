@@ -1,6 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { validateLayout } from '../layouts/validate-layout';
-import { NOTICES_MISSING } from './notices.constants';
+import { menuProblemsOf } from './menu-problems-of';
+import { MENU_MISSING, NOTICES_MISSING } from './shipping.constants';
+import type { HudLayout } from '../types/hud-layout';
 import type { HudShipProblem } from '../types/hud-notices';
 
 const problemOf = (message: string): HudShipProblem => {
@@ -8,11 +10,14 @@ const problemOf = (message: string): HudShipProblem => {
   return cut < 0 ? { path: 'layout', reason: message } : { path: message.slice(0, cut), reason: message.slice(cut + 2) };
 };
 
+const missingIn = ({ notices, menu }: HudLayout): HudShipProblem[] => [
+  ...(notices ? [] : [{ path: 'notices', reason: NOTICES_MISSING }]),
+  ...(menu ? menuProblemsOf(menu) : [{ path: 'menu', reason: MENU_MISSING }]),
+];
+
 const checkShippable = (layout: unknown): HudShipProblem[] => {
   const { doc, errors } = validateLayout(layout);
-  const problems = errors.map(problemOf);
-  if (doc && !doc.notices) problems.push({ path: 'notices', reason: NOTICES_MISSING });
-  return problems;
+  return [...errors.map(problemOf), ...(doc ? missingIn(doc) : [])];
 };
 
 export { checkShippable };

@@ -14,7 +14,7 @@ export type { Issues } from './layouts/validate-box';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress } from './menu';
 export type { FillWords, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette } from './menu';
-export { checkShippable, noticeDocument, noticeScope, splitNotice } from './notices';
+export { noticeDocument, noticeScope, splitNotice } from './notices';
 export { HUD_PRESETS, instantiatePreset } from './presets';
 export { setHudProfileId } from './runtime/active-profile/set-hud-profile-id';
 export { toldProfile } from './runtime/active-profile/told-profile';
