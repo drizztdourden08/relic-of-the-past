@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
+import { useNodeMarks } from '@app/hud-layout-editing/node-marks';
 import { useStageZoom } from '@app/hud-layout-editing/stage-view';
 import { EditorStepStrip } from './EditorStepStrip';
 import { PreviewBar } from './PreviewBar';
@@ -11,7 +12,8 @@ import type { StageColumnProps } from './StageColumn.type';
 
 const StageColumn = (props: StageColumnProps) => {
   const { editor } = props;
-  const { placed, sample, preview, ground, setGround, edits } = editor;
+  const { placed, sample, preview, ground, setGround, edits, root } = editor;
+  const { hidden } = useNodeMarks(root.doc);
   const editorStep = useHudEditorViewStore((s) => s.editorStep);
   const setEditorStep = useHudEditorViewStore((s) => s.setEditorStep);
   const zoom = useStageZoom();
@@ -22,10 +24,10 @@ const StageColumn = (props: StageColumnProps) => {
       <PreviewBar preview={preview} ground={ground} onGroundChange={setGround} />
       <StageViewport
         placed={placed.all}
-        drawn={preview.sample.isMenuOpen ? placed.rest : placed.all}
+        drawn={(preview.sample.isMenuOpen ? placed.rest : placed.all).filter((entry) => !hidden.isOn(entry.id))}
         sample={sample}
         ground={ground}
-        doc={editor.layout}
+        doc={root.doc}
         edits={edits}
         zoom={zoom}
         showGrid={showGrid}

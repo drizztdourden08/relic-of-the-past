@@ -1,18 +1,14 @@
 /* @layer renderer-components @kind component */
 import { Box, DensityScope } from '@drizztdourden08/tessera/primitives';
-import { SidePanel } from '@drizztdourden08/tessera/composites';
 import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
 import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-editing/motion-preview';
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
-import { targetLabel } from '@app/hud-layout-editing/node-name';
-import { INSPECTOR_PANEL, OUTLINE_PANEL, PANEL_WIDTHS } from './HudLayoutEditor.constants';
+import { targetTitle } from '@app/hud-layout-editing/node-name';
+import { EditorBody } from './sub-components/EditorBody';
 import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
 import { InUsePicker } from './sub-components/InUsePicker';
-import { InspectorRail } from './sub-components/InspectorRail';
 import { LayoutNameDialog } from './sub-components/LayoutNameDialog';
-import { OutlinePanel } from './sub-components/OutlinePanel';
-import { StageColumn } from './sub-components/StageColumn';
 import './HudLayoutEditor.css';
 import type { HudLayoutEditorProps } from './HudLayoutEditor.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -20,9 +16,8 @@ import { useT } from '@drizztdourden08/brock-react';
 const HudLayoutEditor = (props: HudLayoutEditorProps) => {
   const t = useT();
   const editor = useHudLayoutEditor(props);
-  const { glyphs, draft, edits, actions, validation, layout, slots, target } = editor;
+  const { glyphs, draft, edits, actions, validation, layout, root, sample, target } = editor;
 
-  const panelWidth = window.innerWidth < PANEL_WIDTHS.narrowBelow ? PANEL_WIDTHS.narrow : PANEL_WIDTHS.wide;
   const motionPreview = useMotionPreviewState(useReducedMotion());
 
   return (
@@ -52,44 +47,12 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 layouts={draft.layouts}
                 draftId={layout.id}
                 onStartFrom={actions.open}
-                slotNumbers={slots.map((slot) => slot.index)}
+                slotNumbers={sample.slots.map((slot) => slot.index)}
                 glyphPacks={glyphs.packs}
-                targetLabel={targetLabel(target, layout.screen.id, t)}
+                targetLabel={targetTitle(root.doc, target, t, sample.slots)}
               />
 
-              <Box className="hud-editor__body">
-                <SidePanel
-                  {...OUTLINE_PANEL}
-                  width={panelWidth}
-                  title={t('hud-editor:panel.outline')}
-                  containers={[{
-                    title: t('hud-editor:panel.layers'),
-                    content: (
-                      <OutlinePanel
-                        doc={layout}
-                        selectedId={edits.selectedId}
-                        slotNumbers={slots.map((slot) => slot.index)}
-                        onSelect={edits.select}
-                        onRemove={edits.remove}
-                        onDrop={edits.drop}
-                      />
-                    ),
-                  }]}
-                />
-
-                <StageColumn editor={editor} />
-
-                <SidePanel
-                  side="end"
-                  {...INSPECTOR_PANEL}
-                  width={panelWidth}
-                  title={t('hud-editor:panel.inspector')}
-                  containers={[{
-                    title: t('hud-editor:panel.selected'),
-                    content: <InspectorRail editor={editor} />,
-                  }]}
-                />
-              </Box>
+              <EditorBody editor={editor} />
             </Box>
         </DensityScope>
       </Box>

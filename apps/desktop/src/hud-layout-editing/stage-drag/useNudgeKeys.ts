@@ -14,9 +14,9 @@ const useNudgeKeys = (input: NudgeKeysInput): void => {
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       if (event.ctrlKey || event.metaKey || event.altKey || !isOnStage(event.target)) return;
-      const { doc, edits } = api.current;
+      const { doc, edits, isPinned } = api.current;
       const site = edits.selectedId ? siteOf(doc, edits.selectedId) : null;
-      if (!site?.parent) return;
+      if (!site?.parent || isPinned(site.node.id)) return;
       const next = nudgedMargin(site.node.margin, event.key, event.shiftKey);
       if (!next) return;
       event.preventDefault();

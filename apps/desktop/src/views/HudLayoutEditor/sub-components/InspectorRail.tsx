@@ -28,7 +28,7 @@ const InspectorRail = (props: InspectorRailProps) => {
             <FlexSlotContext.Provider value={flexSlots}>
               <NodeInspector
                 node={selected}
-                doc={draft.draft}
+                doc={editor.doc}
                 onPatch={(patch) => { if (edits.selectedId) edits.patch(edits.selectedId, patch); }}
                 onDrop={edits.drop}
                 scope={sample.dataScope}

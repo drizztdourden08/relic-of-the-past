@@ -1,12 +1,13 @@
 /* @layer renderer-components @kind component */
 import { Box, Icon, Text } from '@drizztdourden08/tessera/primitives';
 import { MAX_SAFE_RESULT } from '@rotp/hud';
+import { shortNumber } from '@app/hud-layout-editing/short-number';
 import { InstanceStrip } from './InstanceStrip';
 import { CEILING } from './FormulaFeedback.constants';
 import type { FormulaFeedbackProps } from './FormulaFeedback.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
 
-const format = (n: number): string => String(Math.round(n * 1000) / 1000);
+const format = (n: number): string => String(shortNumber(n));
 
 const readValue = (scope: FormulaFeedbackProps['scope'], name: string): string => {
   const value = name in scope ? scope[name] : undefined;

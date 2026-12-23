@@ -17,7 +17,7 @@
   box-shadow: var(--shadow-dropdown);
 }
 
-.sprite-picker__tabs {
+.sprite-picker__filter {
   flex-shrink: 0;
 }
 

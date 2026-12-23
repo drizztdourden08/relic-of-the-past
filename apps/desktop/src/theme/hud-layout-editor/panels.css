@@ -41,10 +41,6 @@
   font-size: var(--text-sm);
 }
 
-.hud-toolbar__caret {
-  color: var(--c-text-muted);
-}
-
 .hud-toolbar__target {
   font-family: var(--font-mono);
   font-size: var(--text-xs);

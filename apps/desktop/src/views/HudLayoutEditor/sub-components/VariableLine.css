@@ -1,0 +1,29 @@
+/* @layer renderer-components @kind style */
+.hud-variable {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hud-variable__head {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.hud-variable__name {
+  font-size: var(--text-sm);
+  color: var(--c-text);
+}
+
+.hud-variable__reading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--c-info);
+}
+
+.hud-variable__note {
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+}

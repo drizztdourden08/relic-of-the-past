@@ -1,15 +1,13 @@
 /* @layer renderer-components @kind logic */
 import { PLAIN_TYPES } from './label-of.constants';
+import { nodeKind } from './node-kind';
 import { typeName } from './type-name';
-import type { HudContainer, HudElementSpec, HudNode } from '@rotp/hud';
+import type { HudElementSpec, HudNode } from '@rotp/hud';
 import type { Translate } from '../translate.type';
 import type { SpecOf } from '../element-spec.type';
 import type { PlainSpec } from './label-of.type';
 
 const isPlain = (spec: HudElementSpec): spec is PlainSpec => PLAIN_TYPES.has(spec.type);
-
-const containerLabel = (node: HudContainer, t: Translate): string =>
-  typeName(t, node.layout === 'grid' ? 'grid' : node.direction);
 
 const glyphLabel = (spec: SpecOf<'glyph'>, t: Translate): string =>
   (spec.slot !== undefined
@@ -27,17 +25,19 @@ const countdownLabel = (spec: SpecOf<'countdown'>, t: Translate): string =>
     : t('hud-editing:node.countdown'));
 
 const elementLabel = (spec: HudElementSpec, t: Translate): string => {
-  if (isPlain(spec)) return typeName(t, spec.type);
+  const kind: string = spec.type;
+  if (isPlain(spec)) return typeName(t, kind);
   switch (spec.type) {
     case 'glyph': return glyphLabel(spec, t);
     case 'slot': return t('hud-editing:label.slot', { index: spec.index });
     case 'sprite': return t('hud-editing:label.sprite', { file: spec.file });
     case 'button': return buttonLabel(spec, t);
     case 'countdown': return countdownLabel(spec, t);
+    default: return typeName(t, kind);
   }
 };
 
 const labelOf = (node: HudNode, t: Translate): string =>
-  (node.kind === 'container' ? containerLabel(node, t) : elementLabel(node.element, t));
+  (node.kind === 'container' ? typeName(t, nodeKind(node)) : elementLabel(node.element, t));
 
 export { labelOf };

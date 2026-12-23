@@ -14,6 +14,7 @@ import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
 import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
+import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
 import { slotLookup } from './flex-slots';
 import { solveLookup } from './grid-solve-lookup';
@@ -39,14 +40,15 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   }, [afterSave, onCommitted]);
 
   const draft = useLayoutDraft(openId.current, committed);
-  const edits = useNodeEdits(draft.apply);
+  const layout = draft.draft ?? DEFAULT_LAYOUT;
+  const root = useCurrentRoot(layout, draft.apply);
+  const edits = useNodeEdits(root.apply, root.key);
   const actions = useLayoutActions(draft, schemes.reassign);
   useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
   const preview = usePreview();
   const [ground, setGround] = useState(EDITOR_GROUNDS[0]?.file ?? '');
 
-  const layout = draft.draft ?? DEFAULT_LAYOUT;
   const packId = layout.glyphPack ?? AUTO_PACK_ID;
   const slots = schemes.selected?.slots ?? [];
 
@@ -55,7 +57,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
     () => ({ hearts: sample.hearts, filledSlots: sample.filledSlots, scope: sample.dataScope }),
     [sample.dataScope, sample.filledSlots, sample.hearts],
   );
-  const placed = usePlacedLayout(layout, sample.view, ctx);
+  const placed = usePlacedLayout(root.doc, sample.view, ctx);
   const gridSolve = useMemo(() => solveLookup(placed.all, ctx), [ctx, placed.all]);
   const flexSlots = useMemo(() => slotLookup(placed.all), [placed.all]);
 
@@ -68,12 +70,13 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const { createPack, deletePack } = useEditorPacks({ glyphs, packId, setGlyphPack: draft.setGlyphPack });
 
-  const target = edits.targetId(draft.draft);
-  const selected = selectedNodeOf(draft.draft, edits.selectedId);
+  const doc = draft.draft ? root.doc : null;
+  const target = edits.targetId(doc);
+  const selected = selectedNodeOf(doc, edits.selectedId);
   const validation = useMemo(() => validateLayout(layout), [layout]);
 
   return {
-    glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, packId, slots,
+    glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
     sample, placed, gridSolve, flexSlots, positions, createPack, deletePack, target, selected, validation,
   };
 };

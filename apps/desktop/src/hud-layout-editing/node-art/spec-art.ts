@@ -32,7 +32,9 @@ const buttonArt = (spec: SpecOf<'button'>, packs: readonly GlyphPack[]): NodeArt
 };
 
 const specArt = (spec: HudElementSpec, packs: readonly GlyphPack[], t: Translate): NodeArt => {
-  if (isPlain(spec)) return { icon: PLACEHOLDERS[spec.type] ?? BLANK_ART, name: typeName(t, spec.type) };
+  const kind: string = spec.type;
+  const plain = { icon: PLACEHOLDERS[kind] ?? BLANK_ART, name: typeName(t, kind) };
+  if (isPlain(spec)) return plain;
   switch (spec.type) {
     case 'sprite':
       return { src: spriteUrl(spec.file), icon: UNKNOWN_ART, name: spriteLabel(spec.file) };
@@ -42,6 +44,7 @@ const specArt = (spec: HudElementSpec, packs: readonly GlyphPack[], t: Translate
       return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: spec.shape };
     case 'slot':
       return { icon: PLACEHOLDERS.slot ?? BLANK_ART, name: t('hud-editing:label.slot', { index: spec.index }) };
+    default: return plain;
   }
 };
 

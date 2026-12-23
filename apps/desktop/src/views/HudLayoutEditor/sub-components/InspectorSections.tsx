@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { breadcrumbOf } from '@app/hud-layout-editing/tree-context';
+import { useSlotScheme } from '@app/hud-layout-editing/slot-scheme';
 import { MotionSection } from './MotionSection';
 import { AppearanceSection } from './AppearanceSection';
 import { ContentSection } from './ContentSection';
@@ -16,6 +17,7 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const InspectorSections = (props: InspectorSectionsProps) => {
   const t = useT();
+  const slots = useSlotScheme();
   const { node, doc, context, isOpen, onToggle, inspector } = props;
   const { onPatch, onDrop, scope, glyphPacks, selectedId, onSelectNode } = inspector;
   const { isScreen, otherIds, parent, insideRepeat, counts, warnings } = context;
@@ -30,7 +32,7 @@ const InspectorSections = (props: InspectorSectionsProps) => {
       {section('identity', t('hud-editor:inspector.section.identity'), undefined, (
         <IdentitySection
           node={node}
-          breadcrumb={breadcrumbOf(doc, node.id, t)}
+          breadcrumb={breadcrumbOf(doc, node.id, t, slots)}
           otherIds={otherIds}
           onPatch={onPatch}
         />

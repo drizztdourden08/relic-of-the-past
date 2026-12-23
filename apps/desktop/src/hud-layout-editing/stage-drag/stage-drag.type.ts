@@ -54,6 +54,7 @@ interface StageDrag {
 interface NudgeKeysInput {
   doc: HudLayout;
   edits: NodeEdits;
+  isPinned: (id: string) => boolean;
 }
 
 export type {

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { Box, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
+import { Box, Icon, Pressable, Text } from '@drizztdourden08/tessera/primitives';
 import { ToolbarMenu } from './ToolbarMenu';
 import { InsertMenus } from './InsertMenus';
 import { TOOLBAR_ICONS, buildToolbarGroups, presetItems, subtreePresetItems, useToolbarMenu } from '@app/hud-layout-editing/toolbar-menus';
@@ -52,15 +52,15 @@ const EditorToolbar = (props: EditorToolbarProps) => {
 
       <Box className="hud-toolbar__sep" />
 
-      <IconButton
-        variant="ghost"
-        active={snapping}
-        label={t('hud-editor:editor-toolbar.label.snapping')}
+      <Pressable
+        className={`hud-toolbar__button${snapping ? ' is-open' : ''}`}
+        aria-pressed={snapping}
         title={t('hud-editor:editor-toolbar.title.snap-resize-to-the-8px')}
         onClick={toggleSnapping}
       >
-        <Icon icon={TOOLBAR_ICONS.snapping} size={16} aria-hidden />
-      </IconButton>
+        <Icon className="hud-toolbar__icon" icon={TOOLBAR_ICONS.snapping} size={16} aria-hidden />
+        <Text className="hud-toolbar__label">{t('hud-editor:editor-toolbar.label.snapping')}</Text>
+      </Pressable>
 
       <Text className="hud-toolbar__target" title={t('hud-editor:editor-toolbar.title.where-the-next-insert-lands')}>
         {t('hud-editor:editor-toolbar.text.into', { target: targetLabel })}

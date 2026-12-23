@@ -1,4 +1,6 @@
 /* @layer renderer-components @kind barrel */
+export { copyNode } from './copy-node';
+export { hasGeneratedId } from './has-generated-id';
 export { labelOf } from './label-of';
 export { newButton } from './new-button';
 export { newContainer } from './new-container';
@@ -9,5 +11,6 @@ export { newOverlap } from './new-overlap';
 export { newRepeat } from './new-repeat';
 export { newSwitch } from './new-switch';
 export { newText } from './new-text';
+export { nodeKind } from './node-kind';
 export { placeholderChild } from './placeholder-child';
 export { slotsOf } from './slots-of';

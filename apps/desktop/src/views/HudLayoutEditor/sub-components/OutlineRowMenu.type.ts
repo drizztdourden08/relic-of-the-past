@@ -1,15 +1,15 @@
 /* @layer renderer-components @kind types */
 import type { RefObject } from 'react';
-import type { StepDirection } from '@app/hud-layout-editing/step-intent';
+import type { NodeMarks } from '@app/hud-layout-editing/node-marks';
 import type { HudLayout } from '@rotp/hud';
+import type { OutlineMenuActions } from './OutlineMenuHost.type';
 
 interface OutlineRowMenuProps {
   doc: HudLayout;
   id: string;
   anchorRef: RefObject<HTMLElement | null>;
-  removable: boolean;
-  onStep: (direction: StepDirection) => void;
-  onRemove: () => void;
+  marks: NodeMarks;
+  actions: OutlineMenuActions;
   onClose: () => void;
 }
 
