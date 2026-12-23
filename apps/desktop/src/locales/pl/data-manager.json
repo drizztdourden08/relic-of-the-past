@@ -382,7 +382,7 @@
   "names-packs.title": "Pakiety nazw",
   "names-packs.package": "Spakuj nazwy",
   "names-packs.none": "Nie ma jeszcze pakietu nazw.",
-  "names-packs.meta": "{languages} · {count, plural, one {# nazwa} few {# nazwy} other {# nazw}}",
+  "names-packs.meta": "{languages} · {count, plural, one {# nazwa} few {# nazwy} many {# nazw} other {# nazw}}",
   "names-packs.delete-title": "Usuń pakiet nazw",
   "names-packs.delete-message": "Usunąć \"{name}\"? Profile, które go używają, wrócą do własnych nazw.",
   "names-packs.builtin": "Wbudowany",

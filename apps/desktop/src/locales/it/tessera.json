@@ -806,5 +806,13 @@
   "keys.mouse-back": "Pulsante indietro",
   "keys.mouse-forward": "Pulsante avanti",
   "keys.mouse-any": "Qualsiasi pulsante del mouse",
-  "keys.mouse-drag": "Trascina"
+  "keys.mouse-drag": "Trascina",
+  "common.sending": "Invio in corso",
+  "stepper.complete": "Completato",
+  "stepper.notStarted": "Non iniziato",
+  "table.sortedLine": "Ordinato per: {entries}",
+  "table.groupedLine": "Raggruppato per: {labels}",
+  "records.alsoHolds": "Contiene anche, senza modifiche: {keys}",
+  "charts.barSummary": "{label}: {parts}",
+  "paths.notType": "Rilascia un file che termina con {types}."
 }

@@ -811,5 +811,8 @@
   "table.groupedLine": "グループ化: {labels}",
   "records.alsoHolds": "ほかに保持(未編集): {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "{types}で終わるファイルをドロップしてください。"
+  "paths.notType": "{types}で終わるファイルをドロップしてください。",
+  "common.sending": "送信中",
+  "stepper.complete": "完了",
+  "stepper.notStarted": "未着手"
 }

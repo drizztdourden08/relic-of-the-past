@@ -315,7 +315,7 @@
   "settings-sections.enum.centered": "Zentriert",
   "settings-sections.enum.pixel": "Pixel",
   "settings-sections.enum.reimagined": "Neu interpretiert",
-  "settings-sections.enum.still": "Still",
+  "settings-sections.enum.still": "Statisch",
   "settings-sections.enum.drifting": "Driftend",
   "language-set-list.meta": "{count, plural, one {# Zeile} other {# Zeilen}} · Basis {base}{origin, select, patch { · gepatchtes ROM} custom { · eigene} other {}}",
   "language-set-list.uninstall": "Deinstallieren",
