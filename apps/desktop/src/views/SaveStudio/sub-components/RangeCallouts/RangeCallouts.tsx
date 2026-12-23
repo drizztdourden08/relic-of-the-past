@@ -1,12 +1,11 @@
 /* @layer renderer-components @kind component */
 import { Button, Callout, Stack } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import { warningText } from '../../../behavior/warning-text';
-import { CLEAR_KEY, RANGE_TITLE_KEY } from '../WorldTab.constants';
-import type { WorldCalloutsProps } from '../WorldTab.type';
+import { warningText } from '../../behavior/warning-text';
+import type { RangeCalloutsProps } from './RangeCallouts.type';
 
-/** One banner per value of this tab the game never writes, with the action that puts the nearest valid value back. */
-const WorldCallouts = ({ warnings, readOnly, change }: WorldCalloutsProps) => {
+/** One banner per value of a tab the game never writes, with the action that puts the nearest valid value back. */
+const RangeCallouts = ({ warnings, readOnly, change }: RangeCalloutsProps) => {
   const t = useT();
   if (warnings.length === 0) return null;
 
@@ -18,10 +17,10 @@ const WorldCallouts = ({ warnings, readOnly, change }: WorldCalloutsProps) => {
           <Callout
             key={`${fieldId ?? ''}:${offset}:${code}`}
             tone="warning"
-            title={t(RANGE_TITLE_KEY)}
+            title={t('save-studio-items:section.range')}
             action={clear !== undefined && (
               <Button variant="secondary" size="xs" disabled={readOnly} onClick={() => change(clear)}>
-                {t(CLEAR_KEY)}
+                {t('save-studio-changes:warnings.clear')}
               </Button>
             )}
           >
@@ -33,4 +32,4 @@ const WorldCallouts = ({ warnings, readOnly, change }: WorldCalloutsProps) => {
   );
 };
 
-export { WorldCallouts };
+export { RangeCallouts };

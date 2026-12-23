@@ -1,25 +1,12 @@
 /* @layer renderer-components @kind types */
-import type { NewChange, SaveWarning } from '@rotp/game-core';
-import type { StudioTabRef } from '../../behavior/studio-tab.type';
+import type { FieldEditProps, StudioTabRef } from '../../behavior/studio-tab.type';
 
-interface WorldEditProps {
-  block: Uint8Array;
-  readOnly: boolean;
-  change: (change: NewChange) => void;
-}
-
-interface WorldFieldProps extends WorldEditProps {
+interface WorldFieldProps extends FieldEditProps {
   fieldId: string;
 }
 
 interface WorldCountProps extends WorldFieldProps {
   hint?: string;
-}
-
-interface WorldCalloutsProps {
-  warnings: readonly SaveWarning[];
-  readOnly: boolean;
-  change: (change: NewChange) => void;
 }
 
 /** The event that hands a follower over, and the byte of the ledger that records it. */
@@ -35,4 +22,4 @@ interface FollowerNoticeProps {
   tabOf: (fieldId: string) => StudioTabRef | null;
 }
 
-export type { FollowerEvent, FollowerNoticeProps, WorldCalloutsProps, WorldCountProps, WorldEditProps, WorldFieldProps };
+export type { FollowerEvent, FollowerNoticeProps, WorldCountProps, WorldFieldProps };

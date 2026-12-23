@@ -6,12 +6,12 @@ import { fieldById } from '@rotp/game-core';
 import type { SaveWarning } from '@rotp/game-core';
 import { StudioSection } from '@app/studio';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
+import { RangeCallouts } from '../RangeCallouts';
 import { ownsItemField } from './behavior/owns-item-field';
 import { BottleFields } from './sub-components/BottleFields';
 import { BulkBar } from './sub-components/BulkBar';
 import { CounterFields } from './sub-components/CounterFields';
 import { DraftInventory } from './sub-components/DraftInventory';
-import { RangeCallouts } from './sub-components/RangeCallouts';
 import './ItemsTab.css';
 
 const isOwn = ({ fieldId }: SaveWarning): boolean => {

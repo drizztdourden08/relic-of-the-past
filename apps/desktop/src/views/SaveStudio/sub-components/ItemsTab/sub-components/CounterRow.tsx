@@ -2,14 +2,15 @@
 import { NumberField } from '@drizztdourden08/tessera/composites';
 import { fieldById, fieldValueFits, readField } from '@rotp/game-core';
 import { fieldName } from '../../../behavior/field-name';
-import { useFieldSet } from '../behavior/useFieldSet';
+import { useFieldSet } from '../../../behavior/useFieldSet';
+import { itemFieldChange } from '../behavior/item-field-change';
 import { BYTE_MAX } from '../ItemsTab.constants';
 import type { CounterRowProps } from '../ItemsTab.type';
 
 /** One counter of the draft as a number field. unit turns the stored number into the one shown: eight per heart. */
 const CounterRow = (props: CounterRowProps) => {
   const { block, fieldId, readOnly, unit = 1, step = 1, min, max, suffix, label } = props;
-  const set = useFieldSet(props);
+  const set = useFieldSet(props, itemFieldChange);
   const field = fieldById(fieldId);
   if (field === null) return null;
   const stored = readField(block, field);

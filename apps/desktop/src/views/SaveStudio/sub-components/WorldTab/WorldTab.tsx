@@ -6,10 +6,10 @@ import { fieldById, readField } from '@rotp/game-core';
 import type { SaveWarning } from '@rotp/game-core';
 import { StudioSection } from '@app/studio';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
+import { RangeCallouts } from '../RangeCallouts';
 import { DEATH_FIELDS } from './behavior/death-fields';
 import { ownsWorldField } from './behavior/owns-world-field';
 import { FollowerNotice } from './sub-components/FollowerNotice';
-import { WorldCallouts } from './sub-components/WorldCallouts';
 import { WorldChoice } from './sub-components/WorldChoice';
 import { WorldCount } from './sub-components/WorldCount';
 import {
@@ -35,7 +35,7 @@ const WorldTab = ({ block, readOnly, warnings, change, onGoTo, tabOf }: StudioTa
 
   return (
     <Box className="save-studio__world">
-      <WorldCallouts warnings={own} readOnly={readOnly} change={change} />
+      <RangeCallouts warnings={own} readOnly={readOnly} change={change} />
       <Box className="save-studio__world-body">
         <Box className="save-studio__world-column">
           <StudioSection title={t('save-studio-world:section.place')}>

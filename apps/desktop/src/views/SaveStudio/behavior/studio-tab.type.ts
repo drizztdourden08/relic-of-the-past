@@ -61,6 +61,15 @@ interface SaveSession {
   revert: () => void;
 }
 
+/** What a control that edits the draft needs: the block it reads, the lock, and where its change goes. */
+interface FieldEditProps {
+  block: Uint8Array;
+  readOnly: boolean;
+  change: (change: NewChange) => void;
+}
+
+type FieldChangeOf = (block: Uint8Array, field: SaveField, value: number) => NewChange;
+
 interface PaneActionsParams {
   found: FoundSlot;
   actions: SlotActions;
@@ -77,6 +86,6 @@ interface StudioSessionParams {
 }
 
 export type {
-  DraftSession, DraftSource, PaneActionsParams, SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
+  DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
   StudioTabRef,
 };

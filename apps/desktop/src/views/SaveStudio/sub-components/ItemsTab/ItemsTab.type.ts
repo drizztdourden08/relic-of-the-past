@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { NewChange, SaveField, SaveWarning } from '@rotp/game-core';
+import type { SaveField, SaveWarning } from '@rotp/game-core';
 import type { InventoryView, SlotSpec } from '@app/compounds/InventoryEditor';
+import type { FieldEditProps } from '../../behavior/studio-tab.type';
 
 type FieldTarget = readonly [field: SaveField, value: number];
 
@@ -21,13 +22,7 @@ interface OpenMenu {
   point: MenuPoint;
 }
 
-interface EditProps {
-  block: Uint8Array;
-  readOnly: boolean;
-  change: (change: NewChange) => void;
-}
-
-interface DraftInventoryProps extends EditProps {
+interface DraftInventoryProps extends FieldEditProps {
   warnings: readonly SaveWarning[];
   spritesBase: string;
   focus: string | null;
@@ -40,7 +35,7 @@ interface TierMenuProps {
   onClose: () => void;
 }
 
-interface CounterRowProps extends EditProps {
+interface CounterRowProps extends FieldEditProps {
   fieldId: string;
   unit?: number;
   step?: number;
@@ -50,12 +45,6 @@ interface CounterRowProps extends EditProps {
   label?: string;
 }
 
-interface RangeCalloutsProps {
-  warnings: readonly SaveWarning[];
-  readOnly: boolean;
-  change: (change: NewChange) => void;
-}
-
 export type {
-  CounterRowProps, DraftInventoryProps, EditProps, FieldTarget, MenuPoint, MenuTier, OpenMenu, RangeCalloutsProps, TierMenuProps,
+  CounterRowProps, DraftInventoryProps, FieldTarget, MenuPoint, MenuTier, OpenMenu, TierMenuProps,
 };
