@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { bakeFields } from './bake-fields';
 import { bakeValue } from './bake-value';
 import type { GradientStop, Paint, Value } from '../../types/hud-value';
 import type { HudBoxStyle, HudRadius } from '../../types/hud-style';
@@ -23,6 +24,7 @@ const bakeStyle = (style: HudBoxStyle | undefined, scope: Scope): HudBoxStyle | 
     ...(style.background !== undefined ? { background: bakePaint(style.background, scope) } : {}),
     ...(style.border ? { border: { ...style.border, width: bakeValue(style.border.width, scope) as Value, color: bakePaint(style.border.color, scope) as Paint } } : {}),
     ...(style.radius !== undefined ? { radius: bakeRadius(style.radius, scope) } : {}),
+    ...(style.frame ? { frame: bakeFields(style.frame, ['size'], scope) } : {}),
     ...(style.shadow ? {
       shadow: style.shadow.map((s) => ({
         ...s,

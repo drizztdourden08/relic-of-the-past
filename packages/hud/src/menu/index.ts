@@ -1,4 +1,12 @@
 /* @layer shared-hud @kind barrel */
+export { layoutMenu } from './layout';
+export { menuEntries } from './menu-entries';
+export { menuHints } from './menu-hints';
+export { menuScope } from './menu-scope';
+export { openMenu } from './open-menu';
+export { layoutQuick, openQuick, reduceQuick } from './quick';
+export { reduceMenu } from './reduce';
+export { resolvePress } from './resolve-press';
 export type { HudMenuData, HudMenuEntry, HudMenuScope, HudWordsReader } from './menu-data.type';
 export type {
   FillWords, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,

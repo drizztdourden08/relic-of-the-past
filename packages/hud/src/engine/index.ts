@@ -8,6 +8,8 @@ export {
   snapGameFontSize,
   stemForSpriteChar,
   textIntrinsicSize,
+  textLineHeight,
+  wrapText,
 } from './resolve-text';
 export { resolveStates } from './resolve-states';
 export { withPalette } from './with-palette';

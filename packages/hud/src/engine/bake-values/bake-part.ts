@@ -1,26 +1,15 @@
 /* @layer shared-hud @kind logic */
+import { bakeFields } from './bake-fields';
 import { bakeGate } from './bake-gate';
-import { bakeValue } from './bake-value';
+import { PART_VALUES, POSE_VALUES } from './bake-part.constants';
 import type { HudElementSpec } from '../../types/hud-node';
-import type { Value } from '../../types/hud-value';
 import type { Scope } from '../engine.type';
 
 const bakePart = (element: HudElementSpec, scope: Scope): HudElementSpec => {
-  const baked = (value: Value): Value => bakeValue(value, scope) ?? 0;
-  if (element.type === 'bar') {
-    const segments = element.segments === undefined ? {} : { segments: baked(element.segments) };
-    return { ...element, value: baked(element.value), max: baked(element.max), ...segments };
-  }
-  if (element.type === 'link') {
-    const dot = element.dot === undefined ? {} : { dot: baked(element.dot) };
-    return { ...element, width: baked(element.width), ...dot };
-  }
-  if (element.type === 'hero') {
-    const poses = element.poses?.map((rule) => ({ ...rule, when: bakeGate(rule.when, scope) }));
-    return { ...element, zoom: baked(element.zoom), ...(poses ? { poses } : {}) };
-  }
-  if (element.type === 'snapshot' && element.dim !== undefined) return { ...element, dim: baked(element.dim) };
-  return element;
+  const baked = bakeFields(element, PART_VALUES[element.type] ?? [], scope);
+  if (baked.type !== 'hero' || !baked.poses) return baked;
+  const poses = baked.poses.map((rule) => ({ ...bakeFields(rule, POSE_VALUES, scope), when: bakeGate(rule.when, scope) }));
+  return { ...baked, poses };
 };
 
 export { bakePart };

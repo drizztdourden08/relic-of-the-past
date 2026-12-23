@@ -1,8 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { resolveOpacity, resolveScale, resolveVisible } from '../resolve-box';
-import { intrinsicSize } from '../intrinsic-size';
+import { artBox } from './art-box';
 import { childBoxesOf } from './child-boxes-of';
-import { containRect } from './contain-rect';
 import { isDimmed } from './is-dimmed';
 import { ROOT_ENV } from './place.constants';
 import type { HudNode } from '../../types/hud-node';
@@ -21,10 +20,7 @@ const place = (
   const dimmed = env.dimmed || isDimmed(node, ctx);
 
   if (node.kind === 'element') {
-    const intrinsic = intrinsicSize(node.element, ctx);
-    const rect = containRect(intrinsic, box);
-    const scale = intrinsic.w > 0 ? rect.w / intrinsic.w : unit * resolveScale(node, ctx);
-    return [{ id: node.id, node, rect, scale, opacity, dimmed }];
+    return [{ id: node.id, node, ...artBox(node, frame, ctx), opacity, dimmed }];
   }
 
   const inner = unit * resolveScale(node, ctx);
