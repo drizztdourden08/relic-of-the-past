@@ -1,0 +1,44 @@
+/* @layer renderer-widgets @kind style */
+.controls-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  block-size: 100%;
+  padding: var(--space-md);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.controls-widget__section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.controls-widget__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-inline-size: 0;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--c-inset);
+  border: var(--border-width-thin) solid var(--c-hairline);
+  border-radius: var(--radius-md);
+}
+
+.controls-widget__name {
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+  color: var(--c-text-dim);
+  overflow-wrap: anywhere;
+}
+
+.controls-widget__tile[data-pressed='true'] {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+
+.controls-widget__tile[data-pressed='true'] .controls-widget__name {
+  color: var(--c-text);
+}

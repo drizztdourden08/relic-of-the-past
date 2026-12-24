@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "Dit invoerprofiel heeft geen toegewezen knoppen.",
+  "controls.label": "Live besturing",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Livegegevensinspecteur",
   "debug.label": "Spelstatus",
   "music.label": "Muziekdebugger",
@@ -9,5 +13,9 @@
   "shadow.editor.kit.requires": "Start een spel om de Schaduweditor te gebruiken.",
   "shadow.editor.label": "Schaduweditor",
   "shadow.elements.label": "Schaduwelementen",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Resetten",
+  "timer.start": "Starten",
+  "timer.stop": "Stoppen"
 }
