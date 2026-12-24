@@ -21,7 +21,7 @@
   "log.kind.backtrack": "Rückwege",
   "log.kind.flood": "Flut",
   "log.kind.reset": "Rücksetzungen",
-  "log.kind.check": "Prüfungen",
+  "log.kind.check": "Checks",
   "log.kind.item": "Gegenstände",
   "log.kind.discover": "Entdeckungen",
   "log.kind.move": "Bewegungen",

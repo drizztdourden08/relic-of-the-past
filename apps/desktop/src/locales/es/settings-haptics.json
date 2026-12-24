@@ -15,7 +15,7 @@
   "haptics.damage-taken.description": "Vibración proporcional al daño cuando el jugador resulta herido (más fuerte con más daño)",
   "section.haptics-actions.title": "Objetos y movimiento",
   "haptics.item-use.label": "Uso de objetos",
-  "haptics.item-use.description": "Vibración al usar objetos (martillo, garfio, bombas, medallones, varas, etc.)",
+  "haptics.item-use.description": "Vibración al usar objetos (martillo, gancho, bombas, medallones, varas, etc.)",
   "haptics.dash-vibration.label": "Vibración de carrera",
   "haptics.dash-vibration.description": "Vibración rítmica de pasos al correr con las Botas Pegaso",
   "haptics.environmental-effects.label": "Efectos del entorno",

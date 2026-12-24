@@ -238,7 +238,7 @@
   "credits.e.5-0.d": "Une recréation FontStruct de la police des dialogues du jeu, étendue aux caractères accentués.",
   "credits.e.5-0.n": "Modifiée et adaptée pour ce projet : glyphes ajoutés pour {glyphs}, dessinés sur la grille de pixels propre à la police. Utilisée partout où l'application affiche du texte que le jeu affichera, afin qu'une ligne soit écrite dans la forme qu'elle aura à l'écran. Attribution exigée par la licence ; la police est fournie avec ses propres LICENSE.txt et README.txt, et CHANGES.txt liste les modifications.",
   "credits.e.6-0.d": "Système de randomizer et de multimonde multi-jeux compatible avec ALttP.",
-  "credits.e.6-0.n": "Logique du randomizer (régions, règles d'accès, réserve d'objets, validité du remplissage) portée en TypeScript depuis l'implémentation du monde ALttP sous licence MIT ; les noms des lieux et des objets suivent ses conventions. Les graines générées sont validées par rapport aux journaux de spoilers produits par l'original.",
+  "credits.e.6-0.n": "Logique du randomizer (régions, règles d'accès, réserve d'objets, validité du remplissage) portée en TypeScript depuis l'implémentation du monde ALttP sous licence MIT ; les noms des lieux et des objets suivent ses conventions. Les seeds générées sont validées par rapport aux journaux de spoilers produits par l'original.",
   "credits.e.7-0.d": "Artiste pixel art qui réalise des icônes d'objets personnalisées pour le randomizer.",
   "credits.e.7-0.n": "A dessiné l'icône de l'objet tenu du reçu du carquois, dans la palette de sprites du jeu, ainsi que les icônes de réserve : une par jeu que peut contenir une réserve multimonde, plus l'insigne qui y est apposé.",
   "key-label.arrow-up": "Flèche haut",

@@ -370,7 +370,7 @@
   "settings-search.cheat-bindings.description": "チートを発動するキー",
   "settings-search.controllers.label": "コントローラー",
   "settings-search.controllers.description": "接続中のコントローラーとそのプリセット",
-  "settings-search.extra-dungeon.label": "エクストラダンジョン",
+  "settings-search.extra-dungeon.label": "追加ダンジョン",
   "settings-search.extra-dungeon.description": "2本目のカートリッジに入っている、クリア後のオプションダンジョン",
   "settings-search.gba-tracker.label": "GBA進行トラッカー",
   "settings-search.gba-tracker.description": "ゲームボーイアドバンス版の各違いの進み具合",

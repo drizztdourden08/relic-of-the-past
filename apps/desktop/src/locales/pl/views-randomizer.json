@@ -73,7 +73,7 @@
   "tracker.grouping.dungeon.description": "Konkretny loch",
   "tracker.grouping.screen.label": "Ekran",
   "tracker.grouping.screen.description": "Szczegółowe miejsce",
-  "tracker.grouping.type.label": "Typ checka",
+  "tracker.grouping.type.label": "Typ kontroli",
   "tracker.grouping.type.description": "Skrzynia, NPC, upuszczony klucz, boss itd.",
   "tracker.grouping.content.label": "Zawartość",
   "tracker.grouping.content.description": "Klucz, mapa/kompas, przedmiot z bossa itd.",

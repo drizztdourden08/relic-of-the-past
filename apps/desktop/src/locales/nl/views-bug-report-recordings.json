@@ -6,6 +6,6 @@
   "sent": "Verzonden",
   "include": "De opname van {name} bijvoegen",
   "github.label": "Een GitHub-issue openen",
-  "github.opened": "Er is een vooraf ingevulde GitHub-issue geopend. Meld je aan bij de Sanctuary om meldingen vanuit de app te versturen met je saves erbij.",
-  "github.noRepo": "Meld je aan bij de Sanctuary om een melding te versturen."
+  "github.opened": "Er is een vooraf ingevulde GitHub-issue geopend. Meld je aan bij het Sanctuary om meldingen vanuit de app te versturen met je saves erbij.",
+  "github.noRepo": "Meld je aan bij het Sanctuary om een melding te versturen."
 }
