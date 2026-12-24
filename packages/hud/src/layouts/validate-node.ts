@@ -2,39 +2,13 @@
 import { ISSUE } from './issue-texts';
 import { BOX_KEYS, checkKeys, isRecord, validateBox } from './validate-box';
 import { motionParts, validateFlexContainer, validateGridContainer, validateRingContainer } from './validate-container';
-import { glyphSpec, slotSpec, spriteSpec } from './validate-art-nodes';
-import { repeatSpec, switchSpec } from './validate-dynamic-node';
 import { reactParts } from './validate-fields';
-import { shapeSpec } from './validate-shape-node';
-import { countdownSpec } from './validate-countdown-node';
-import { buttonSpec } from './validate-button-node';
-import { menuPartSpec } from './validate-menu-part';
-import { textSpec } from './validate-text-node';
+import { SPEC_READERS } from './validate-node.constants';
 import type { HudElement, HudElementSpec, HudNode } from '../types/hud-node';
-import type { HudElementType } from '../schema';
 import type { NodeContext } from './node-context.type';
-import type { SpecReader } from './validate-node.type';
+import type { NodeSpecReader } from './validate-node.type';
 
-const SPEC_READERS: Readonly<Record<HudElementType, SpecReader>> = {
-  spacer: (value, path, { issues }) => { checkKeys(value, ['type'], path, issues); return { type: 'spacer' }; },
-  glyph: glyphSpec,
-  slot: slotSpec,
-  sprite: spriteSpec,
-  text: textSpec,
-  button: (value, path, { issues }) => buttonSpec(value, path, issues),
-  shape: (value, path, { issues, context }) => shapeSpec(value, path, issues, context),
-  countdown: (value, path, { issues }) => countdownSpec(value, path, issues),
-  repeat: (value, path, ctx) => repeatSpec(value, path, ctx, validateNode),
-  switch: (value, path, ctx) => switchSpec(value, path, ctx, validateNode),
-  page: menuPartSpec('page'),
-  link: menuPartSpec('link'),
-  bar: menuPartSpec('bar'),
-  hero: menuPartSpec('hero'),
-  snapshot: menuPartSpec('snapshot'),
-  part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
-};
-
-const specReaders = new Map<unknown, SpecReader>(Object.entries(SPEC_READERS));
+const specReaders = new Map<unknown, NodeSpecReader>(Object.entries(SPEC_READERS));
 
 const elementSpec = (value: unknown, path: string, ctx: NodeContext): HudElementSpec | null => {
   if (!isRecord(value)) {
@@ -42,7 +16,7 @@ const elementSpec = (value: unknown, path: string, ctx: NodeContext): HudElement
     return null;
   }
   const reader = specReaders.get(value.type);
-  if (reader) return reader(value, path, ctx);
+  if (reader) return reader(value, path, ctx, validateNode);
   ctx.issues.push({ path: `${path}.type`, message: ISSUE.unknownType(value.type) });
   return null;
 };

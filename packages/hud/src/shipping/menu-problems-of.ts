@@ -4,12 +4,10 @@ import { INNER_ID_MARK } from '../engine/with-parts/with-parts.constants';
 import { menuNodes } from './menu-nodes';
 import { screenDrawing } from './screen-drawing';
 import { MENU_FRAME, REACHED_LISTS } from './shipping.constants';
-import type { HudList } from '../types/hud-interact';
 import type { HudMenu } from '../types/hud-menu';
 import type { HudNode } from '../types/hud-node';
+import type { DrawnList } from './menu-problems-of.type';
 import type { HudReachedList, HudShipProblem } from './shipping.type';
-
-interface DrawnList { id: string; list: HudList; reached: boolean }
 
 const drawnList = (node: HudNode): DrawnList[] => {
   if (node.kind !== 'element' || node.element.type !== 'repeat' || !node.element.list) return [];

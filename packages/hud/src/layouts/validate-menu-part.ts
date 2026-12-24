@@ -3,11 +3,10 @@ import { elementKindOf, fieldNames } from '../schema';
 import { ISSUE } from './issue-texts';
 import { checkKeys } from './validate-box';
 import { readFields } from './validate-fields';
+import { MENU_ONLY } from './validate-menu-part.constants';
 import type { HudElementSpec } from '../types/hud-node';
 import type { HudElementType } from '../schema';
 import type { SpecReader } from './validate-node.type';
-
-const MENU_ONLY: readonly HudElementType[] = ['page', 'snapshot'];
 
 const menuPartSpec = (type: HudElementType): SpecReader => {
   const fields = elementKindOf(type)?.fields ?? [];

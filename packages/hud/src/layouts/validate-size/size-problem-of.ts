@@ -2,8 +2,7 @@
 import { ISSUE } from '../issue-texts';
 import { MAX_DEPTH, MAX_ENTRIES, MAX_TEXT_LENGTH, MAX_VALUES } from './validate-size.constants';
 import type { HudIssue } from '../issue-texts';
-
-interface Visit { value: unknown; path: string; depth: number }
+import type { Visit } from './size-problem-of.type';
 
 const problemAt = ({ value, path, depth }: Visit): HudIssue | null => {
   if (depth > MAX_DEPTH) return { path: path.slice(0, MAX_DEPTH), message: ISSUE.tooDeep(MAX_DEPTH) };

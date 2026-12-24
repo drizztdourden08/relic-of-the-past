@@ -1,9 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { isRecord } from '../../layouts/validate-box/is-record';
 import { renameAddress } from './rename-address';
+import type { Names } from './rename-ids.type';
 import type { Fields } from './with-parts.type';
-
-type Names = ReadonlyMap<string, string>;
 
 const idFieldsOf = (value: Fields): readonly string[] => {
   if (typeof value.kind === 'string') return ['id'];

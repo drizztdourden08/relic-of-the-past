@@ -1,16 +1,14 @@
 /* @layer shared-hud @kind logic */
-import { elementKindOf, fieldNames } from '../../schema';
+import { fieldNames } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { entryContext, readFields } from '../validate-fields';
 import { validateValue } from '../validate-value';
 import { exprAt } from './expr-at';
+import { REPEAT_FIELDS } from './validate-dynamic-node.constants';
 import type { NodeContext, NodeValidator } from '../validate-container';
 import type { HudRepeatSpec } from '../../types/hud-node';
-
-const REPEAT_FIELDS = elementKindOf('repeat')?.fields ?? [];
-
-type RepeatSource = Pick<HudRepeatSpec, 'count' | 'list'>;
+import type { RepeatSource } from './repeat-spec.type';
 
 const listSource = (value: Record<string, unknown>, path: string, ctx: NodeContext): RepeatSource | null => {
   const { issues, menu } = ctx;

@@ -9,7 +9,9 @@ import { paletteAt } from './validate-palette';
 import { readParts } from './validate-parts';
 import { validateReferences } from './validate-references';
 import { sizeProblemOf } from './validate-size';
+import { withoutComments } from './without-comments';
 import { LAYOUT_KEYS, REVEALS } from './validate-layout.constants';
+import { ROOT_KEYS } from './validate-parts/validate-parts.constants';
 import type { HudClusterReveal, HudLayout } from '../types/hud-layout';
 import type { HudIssue, Issues } from './issue-texts';
 import type { LayoutHeader, ValidationResult } from './validate-layout.type';
@@ -34,19 +36,20 @@ const checkHeader = (value: Record<string, unknown>, errors: Issues): LayoutHead
   return { id, name, reveal };
 };
 
-const optionalFields = (value: Record<string, unknown>, reveal: HudClusterReveal | undefined): Partial<HudLayout> => ({
+const optionalFields = (
+  value: Record<string, unknown>, reveal: HudClusterReveal | undefined, credit: HudLayout['credit'] | null,
+): Partial<HudLayout> => ({
   ...(typeof value.basedOn === 'string' ? { basedOn: value.basedOn } : {}),
   ...(typeof value.glyphPack === 'string' ? { glyphPack: value.glyphPack } : {}),
   ...(reveal ? { inGameplay: reveal } : {}),
+  ...(credit ? { credit } : {}),
 });
 
-const writtenRoots = ({ screen, notices, streamer, menu, quick, parts }: HudLayout): Partial<HudLayout> => ({
-  screen, parts,
-  ...(notices ? { notices } : {}),
-  ...(streamer ? { streamer } : {}),
-  ...(menu ? { menu } : {}),
-  ...(quick ? { quick } : {}),
-});
+const writtenRoots = (value: Record<string, unknown>): Partial<HudLayout> => {
+  if (value.parts === undefined) return {};
+  const written = [...ROOT_KEYS, 'parts'].flatMap((key) => (value[key] === undefined ? [] : [[key, value[key]] as const]));
+  return withoutComments(Object.fromEntries(written)) as Partial<HudLayout>;
+};
 
 const refused = (errors: Issues): ValidationResult => ({ doc: null, errors, warnings: [] });
 
@@ -71,9 +74,9 @@ const validateLayout = (value: unknown): ValidationResult => {
 
   return {
     doc: {
-      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), ...(credit ? { credit } : {}), screen,
+      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal, credit), screen,
       ...others,
-      ...(value.parts === undefined ? {} : writtenRoots(value as unknown as HudLayout)),
+      ...writtenRoots(value),
       ...(palette ? { palette } : {}),
     },
     errors,

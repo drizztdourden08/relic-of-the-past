@@ -5,21 +5,20 @@ import { menuRootAt } from './menu-root-at';
 import { menuSite } from './menu-site';
 import { ownFieldsAt } from './own-fields-at';
 import { pagesAt } from './pages-at';
+import { MENU_PATH } from './validate-menu.constants';
 import type { HudMenu } from '../../types/hud-menu';
 import type { Issues } from '../validate-box';
 
-const PATH = 'layout.menu';
-
 const validateMenu = (value: unknown, issues: Issues, seen: Set<string>): HudMenu | null => {
   if (!isRecord(value)) {
-    issues.push({ path: PATH, message: ISSUE.shape('{ shell, pages, presses }') });
+    issues.push({ path: MENU_PATH, message: ISSUE.shape('{ shell, pages, presses }') });
     return null;
   }
-  const site = menuSite(PATH, issues, seen);
+  const site = menuSite(MENU_PATH, issues, seen);
   const { ctx } = site;
   const own = ownFieldsAt<Omit<HudMenu, 'shell' | 'pages'>>(value, 'menu', site);
-  const shell = menuRootAt(value.shell, 'menu', { path: `${PATH}.shell`, ctx });
-  const pages = pagesAt(value.pages, { path: `${PATH}.pages`, ctx }, new Set());
+  const shell = menuRootAt(value.shell, 'menu', { path: `${MENU_PATH}.shell`, ctx });
+  const pages = pagesAt(value.pages, { path: `${MENU_PATH}.pages`, ctx }, new Set());
   return own && shell && pages ? { ...own, shell, pages } : null;
 };
 

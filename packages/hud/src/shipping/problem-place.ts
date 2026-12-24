@@ -1,15 +1,10 @@
 /* @layer shared-hud @kind logic */
 import { isRecord } from '../layouts/validate-box/is-record';
 import { INTO_PART, PATH_TOKEN } from '../layouts/validate-parts/validate-parts.constants';
+import { DIGITS, PAGE_INDEX, PAGE_PATH, PARTS_FIELD } from './problem-place.constants';
 import { SCREEN_OF_FIELD } from './shipping.constants';
+import type { Held } from './problem-place.type';
 import type { HudProblemPlace } from './shipping.type';
-
-const PAGE_PATH = /^layout\.menu((?:\.pages\[\d+\])+)/;
-const PAGE_INDEX = /\[(\d+)\]/g;
-const DIGITS = /^\d+$/;
-const PARTS_FIELD = 'parts';
-
-interface Held { element?: string; rest: readonly string[] }
 
 const tokensOf = (path: string): readonly string[] => path.match(PATH_TOKEN) ?? [];
 

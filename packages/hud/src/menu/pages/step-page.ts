@@ -1,11 +1,9 @@
 /* @layer shared-hud @kind logic */
 import { siblingsAt } from './siblings-at';
 import { visit } from './visit';
-import type { HudAction } from '../../types/hud-interact';
 import type { HudMenuState } from '../menu-state.type';
 import type { MenuGround } from '../moment.type';
-
-type StepPage = Extract<HudAction, { do: 'step-page' }>;
+import type { StepPage } from './step-page.type';
 
 const stepPage = (ground: MenuGround, { by, wrap, level: asked }: StepPage, own: number): HudMenuState => {
   const { state } = ground;

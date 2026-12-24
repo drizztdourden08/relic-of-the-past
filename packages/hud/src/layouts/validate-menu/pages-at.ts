@@ -7,8 +7,7 @@ import { MAX_PAGES, MAX_PAGE_LEVELS } from './validate-menu.constants';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { HudPage } from '../../types/hud-menu';
 import type { FieldSite } from '../validate-fields';
-
-type PageFields = Omit<HudPage, 'root' | 'pages'>;
+import type { PageFields } from './pages-at.type';
 
 const notePage = (id: unknown, { path, ctx: { issues } }: FieldSite, known: Set<string>): void => {
   if (typeof id !== 'string') return;

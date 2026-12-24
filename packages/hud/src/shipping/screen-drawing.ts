@@ -2,9 +2,7 @@
 import { idsWithin } from '../engine/menu-pass/ids-within';
 import { FIRST_PAGE, MENU_FRAME, MENU_PAGES } from './shipping.constants';
 import type { HudMenu, HudPage } from '../types/hud-menu';
-import type { HudNode } from '../types/hud-node';
-
-interface MenuScreen { key: string; root: HudNode }
+import type { MenuScreen } from './screen-drawing.type';
 
 const pageScreens = (pages: readonly HudPage[], list: string): MenuScreen[] => pages.flatMap(({ root, pages: inner }, at) => {
   const key = `${list}.${at}`;

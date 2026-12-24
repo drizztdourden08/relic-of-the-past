@@ -2,4 +2,7 @@
 const MAX_PAGES = 60;
 const MAX_PAGE_LEVELS = 8;
 
-export { MAX_PAGES, MAX_PAGE_LEVELS };
+const MENU_PATH = 'layout.menu';
+const QUICK_PATH = 'layout.quick';
+
+export { MAX_PAGES, MAX_PAGE_LEVELS, MENU_PATH, QUICK_PATH };

@@ -1,4 +1,4 @@
-/* @layer shared-hud @kind data */
+/* @layer shared-hud @kind constants */
 import type { HudVariableDef } from './variables.type';
 
 const ENTRY_TEXTS = [

@@ -1,16 +1,14 @@
 /* @layer shared-hud @kind logic */
 import { MAX_PART_DEPTH, MAX_PART_USES } from '../../engine/with-parts/with-parts.constants';
 import { ISSUE } from '../issue-texts';
-import { MAX_VALUES } from '../validate-size/validate-size.constants';
 import { intoPart } from './into-part';
 import { isPartUse } from './is-part-use';
 import { placesIn } from './places-in';
 import { settle } from './settle';
+import { TOO_MANY } from './expand-problem.constants';
 import { USE_ONLY } from './validate-parts.constants';
 import type { HudIssue } from '../issue-texts';
 import type { ExpandPass, PartUseRecord, Place } from './validate-parts.type';
-
-const TOO_MANY: HudIssue = { path: 'layout.parts', message: ISSUE.partsTooBig(MAX_VALUES) };
 
 const weigh = (place: Place, { budget }: ExpandPass): boolean => {
   budget.values -= 1;
@@ -27,7 +25,7 @@ const nestingProblem = (
   return budget.uses < 0 ? { path, message: ISSUE.tooManyPartUses(MAX_PART_USES) } : null;
 };
 
-const useProblem = (place: Place, use: PartUseRecord, open: readonly string[], pass: ExpandPass): HudIssue | null => {
+const partUseProblem = (place: Place, use: PartUseRecord, open: readonly string[], pass: ExpandPass): HudIssue | null => {
   const name = String(use.element.name);
   const problem = nestingProblem(place, name, open, pass);
   if (problem) return problem;
@@ -41,7 +39,7 @@ const expandProblem = (at: Place, open: readonly string[], pass: ExpandPass): Hu
   const place = settle(at);
   pass.budget.values -= 1;
   if (pass.budget.values < 0) return TOO_MANY;
-  if (isPartUse(place.value)) return useProblem(place, place.value, open, pass);
+  if (isPartUse(place.value)) return partUseProblem(place, place.value, open, pass);
   for (const inner of placesIn(place)) {
     const problem = expandProblem(inner, open, pass);
     if (problem) return problem;

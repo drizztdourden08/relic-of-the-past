@@ -6,7 +6,7 @@ import type { MenuGround } from '../moment.type';
 
 const visit = ({ menu, state, numbers }: MenuGround, wanted: readonly string[]): HudMenuState => {
   const path = settlePath(menu.pages, wanted, { visited: state.visited, numbers });
-  const steps = path.map((id, depth) => [pathKey(path.slice(0, depth)), id]);
+  const steps = path.map((id, depth) => [pathKey(path.slice(0, depth)), id] as const);
   return { ...state, path, visited: { ...state.visited, ...Object.fromEntries(steps) } };
 };
 

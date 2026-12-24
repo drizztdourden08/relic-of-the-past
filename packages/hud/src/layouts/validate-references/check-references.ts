@@ -2,10 +2,9 @@
 import { PALETTE_MARK, TEXT_FIELDS } from '../../engine/with-palette/with-palette.constants';
 import { ISSUE } from '../issue-texts';
 import { isRecord } from '../validate-box';
+import { COMMENT_KEY } from '../validate-box/validate-box.constants';
 import { checkLinks } from './check-links';
 import type { ReferenceSite } from './validate-references.type';
-
-const COMMENT = '$comment';
 
 const checkColor = (raw: string, { path, issues, known }: ReferenceSite): void => {
   if (!raw.startsWith(PALETTE_MARK)) return;
@@ -23,7 +22,7 @@ const checkReferences = (raw: unknown, site: ReferenceSite): void => {
   if (!isRecord(raw)) return;
   checkLinks(raw, site);
   Object.entries(raw).forEach(([key, inner]) => {
-    if (key === COMMENT || TEXT_FIELDS.has(key)) return;
+    if (key === COMMENT_KEY || TEXT_FIELDS.has(key)) return;
     checkReferences(inner, { ...site, path: `${path}.${key}` });
   });
 };

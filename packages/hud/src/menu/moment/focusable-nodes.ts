@@ -1,7 +1,6 @@
 /* @layer shared-hud @kind logic */
 import type { HudContainer, HudNode, HudRepeatSpec } from '../../types/hud-node';
-
-interface FocusPlace { node: HudNode; repeats: readonly HudRepeatSpec[] }
+import type { FocusPlace } from './focusable-nodes.type';
 
 const known = new WeakMap<HudContainer, ReadonlyMap<string, FocusPlace>>();
 

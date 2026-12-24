@@ -3,11 +3,10 @@ import { compileExpr } from '../data/compile-expr';
 import { isHudScopeExtra, isHudVariableName, suggestVariableName } from '../data/variables';
 import { exprProblem, ISSUE } from './issue-texts';
 import { checkKeys, isRecord } from './validate-box';
+import { EXPR_SHAPE } from './validate-value.constants';
 import type { Issues } from './validate-box';
 import type { Value } from '../types/hud-value';
 import type { ValueContext } from './validate-value.type';
-
-const EXPR_SHAPE = "{ from: 'data', expr }";
 
 const finiteNumber = (value: number, path: string, issues: Issues): number | undefined => {
   if (Number.isFinite(value)) return value;

@@ -1,9 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { ISSUE } from '../issue-texts';
-import { checkKeys, isRecord, reportMissing } from '../validate-box';
-import { validateValue } from '../validate-value';
+import { checkKeys, isRecord } from '../validate-box';
 import { easingAt } from './easing-at';
-import { enumArrayAt } from './enum-array-at';
+import { propertiesDurationAt } from './properties-duration-at';
 import { scaleFromAt } from './scale-from-at';
 import { ENTER_EXIT_PROPERTIES } from './validate-motion.constants';
 import type { HudEnterExitTransition } from '../../types/hud-motion';
@@ -19,18 +18,11 @@ const enterExitAt = (
     return undefined;
   }
   checkKeys(value, ['properties', 'duration', 'easing', 'scaleFrom'], path, issues);
-  const properties = enumArrayAt(value.properties, { allowed: ENTER_EXIT_PROPERTIES }, `${path}.properties`, issues);
-  const duration = validateValue(value.duration, `${path}.duration`, issues, context);
-  if (duration === undefined) {
-    const message = ISSUE.needs('transition', 'duration');
-    return reportMissing(value.duration, { path: `${path}.duration`, message }, issues);
-  }
-  if (properties === undefined) return undefined;
+  const core = propertiesDurationAt(value, { allowed: ENTER_EXIT_PROPERTIES }, path, { issues, context });
+  if (!core) return undefined;
   const easing = easingAt(value.easing, `${path}.easing`, issues);
   const scaleFrom = scaleFromAt(value.scaleFrom, `${path}.scaleFrom`, issues, context);
-  return {
-    properties, duration, ...(easing ? { easing } : {}), ...(scaleFrom !== undefined ? { scaleFrom } : {}),
-  };
+  return { ...core, ...(easing ? { easing } : {}), ...(scaleFrom !== undefined ? { scaleFrom } : {}) };
 };
 
 export { enterExitAt };

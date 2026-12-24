@@ -1,9 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { ISSUE } from '../issue-texts';
 import type { HudList } from '../../types';
+import type { ListReader } from './lists-at.type';
 import type { FieldSite } from './validate-fields.type';
-
-type ListReader = (raw: unknown, site: FieldSite) => unknown;
 
 const twiceAt = (lists: readonly HudList[], { path, ctx: { issues } }: FieldSite): boolean => {
   const names = lists.map(({ from }) => from);
