@@ -2,8 +2,7 @@
 import { useEffect, useState } from 'react';
 import { getRomLanguage } from '@app/storage/roms-store';
 import type { RomLanguages } from '../ProfileCreateWizard.type';
-
-const FILE_SEPARATOR = '/';
+import { FILE_SEPARATOR } from './rom-languages.constants';
 
 const useRomLanguages = (roms: readonly RomDisplayInfo[]): RomLanguages => {
   const [romLanguages, setRomLanguages] = useState<RomLanguages>(() => new Map());

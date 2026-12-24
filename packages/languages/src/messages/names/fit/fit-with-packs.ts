@@ -10,16 +10,15 @@ const isPackName = (index: NameIndex, key: string): boolean => {
   return layers.length > 1 && layers[0]?.source.from === 'pack';
 };
 
-// The bake drops a pack name that does not fit, so the line falls back the same way here.
+const bakeDropsPackName = (index: NameIndex, { result }: FitEntryOutput): boolean =>
+  isMisfit(result.status) && result.names.some((key) => isPackName(index, key));
+
 const fitWithPacks = (input: FitEntryInput): FitEntryOutput => {
   let { index } = input;
   let fit = fitEntry(input);
 
-  while (isMisfit(fit.result.status)) {
-    const { names } = fit.result;
-    const current = index;
-    if (!names.some((key) => isPackName(current, key))) break;
-    index = lowerNames(index, names);
+  while (bakeDropsPackName(index, fit)) {
+    index = lowerNames(index, fit.result.names);
     fit = fitEntry({ ...input, index });
   }
   return fit;
