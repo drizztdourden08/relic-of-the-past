@@ -55,6 +55,10 @@ bool GameHook_IsOverworldSpecialArea(void) {
 
 static uint8 g_inventory_buf[40];
 
+static uint8 FluteLevelInUse(void) {
+  return link_item_flute == 2 && GameHook_StoryGate(kGate_FluteBird, false) ? 3 : link_item_flute;
+}
+
 EMSCRIPTEN_KEEPALIVE
 int WasmGetInventoryState(void) {
   if (!TrackerQueryGate()) {
@@ -73,7 +77,7 @@ int WasmGetInventoryState(void) {
   g_inventory_buf[9] = link_item_quake_medallion;
   g_inventory_buf[10] = link_item_torch;
   g_inventory_buf[11] = link_item_hammer;
-  g_inventory_buf[12] = link_item_flute;
+  g_inventory_buf[12] = FluteLevelInUse();
   g_inventory_buf[13] = link_item_bug_net;
   g_inventory_buf[14] = link_item_book_of_mudora;
   g_inventory_buf[15] = link_item_cane_somaria;

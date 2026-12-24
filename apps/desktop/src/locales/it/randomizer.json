@@ -533,11 +533,5 @@
   "notice.many.goals": "{count, plural, one {# obiettivo completato} other {# obiettivi completati}}",
   "notice.many.releases": "{count, plural, one {# rilascio o raccolta} other {# rilasci e raccolte}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# morti}}",
-  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}",
-  "clear-refusal.no-detection": "la sua scheda non contiene alcun rilevamento da riscrivere",
-  "clear-refusal.not-a-chest": "il suo indicatore di stanza non corrisponde a un forziere che la console possa aprire",
-  "clear-refusal.counter": "il suo completamento è un contatore, che la console non falsifica",
-  "clear-refusal.no-key": "il suo bit di completamento non ha un identificatore nella scheda",
-  "clear-refusal.no-mask": "il suo completamento è un byte del salvataggio per cui la console non ha una maschera",
-  "clear-refusal.mismatch": "il suo byte di indicatore e il suo rilevamento non coincidono nella scheda"
+  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}"
 }

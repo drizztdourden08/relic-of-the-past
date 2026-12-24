@@ -533,11 +533,5 @@
   "notice.many.goals": "{count, plural, one {# mål uppnått} other {# mål uppnådda}}",
   "notice.many.releases": "{count, plural, one {# släpp eller insamling} other {# släpp och insamlingar}}",
   "notice.many.deaths": "{count, plural, one {# död} other {# dödsfall}}",
-  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}",
-  "clear-refusal.no-detection": "posten inte innehåller någon detektering att skriva tillbaka",
-  "clear-refusal.not-a-chest": "dess rumsflagga inte hör till en kista som konsolen kan öppna",
-  "clear-refusal.counter": "den avgörs av en räknare, som konsolen inte förfalskar",
-  "clear-refusal.no-key": "dess slutförandebit saknar id i posten",
-  "clear-refusal.no-mask": "den avgörs av en byte i sparfilen som konsolen saknar mask för",
-  "clear-refusal.mismatch": "dess flaggbyte och dess detektering inte stämmer överens i posten"
+  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}"
 }

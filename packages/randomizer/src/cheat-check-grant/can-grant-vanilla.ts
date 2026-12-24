@@ -2,7 +2,8 @@
 import type { CheckRecord } from '@rotp/game-data';
 
 const canGrantVanilla = (check: CheckRecord): boolean => {
-  const { roomId, chestIndex, flagType, flagMask, itemId, spriteType, postGfx } = check.gameId;
+  const { roomId, chestIndex, roomFlag, flagType, flagMask, itemId, spriteType, postGfx } = check.gameId;
+  if (roomFlag !== undefined) return false;
   if (check.kind === 'npc') {
     return flagType !== undefined && flagMask !== undefined && itemId !== undefined
       && spriteType !== undefined && postGfx !== undefined;
