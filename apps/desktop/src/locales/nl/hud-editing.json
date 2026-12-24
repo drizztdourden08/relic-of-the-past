@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Tekent Link zoals hij er nu uitziet, of zoomt in het spel op hem in.",
   "toolbar.snapshot": "Beeld van het spel",
-  "toolbar.snapshot.hint": "Het spel zoals het was toen het menu openging."
+  "toolbar.snapshot.hint": "Het spel zoals het was toen het menu openging.",
+  "node.container": "container",
+  "summary.image": "afbeelding",
+  "summary.linear": "lineair",
+  "summary.radial": "radiaal",
+  "summary.inset": "inwendig"
 }

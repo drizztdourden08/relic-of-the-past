@@ -177,5 +177,10 @@
   "toolbar.hero": "リンク",
   "toolbar.hero.hint": "今の姿のリンクを描くか、ゲーム内のリンクを拡大します。",
   "toolbar.snapshot": "ゲーム画面の絵",
-  "toolbar.snapshot.hint": "メニューを開いたときのゲーム画面です。"
+  "toolbar.snapshot.hint": "メニューを開いたときのゲーム画面です。",
+  "node.container": "コンテナ",
+  "summary.image": "画像",
+  "summary.linear": "線形",
+  "summary.radial": "放射状",
+  "summary.inset": "内側"
 }

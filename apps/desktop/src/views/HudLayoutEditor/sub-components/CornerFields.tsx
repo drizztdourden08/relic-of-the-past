@@ -2,6 +2,7 @@
 import { Box, Field, Grid, SegmentedControl, Toggle } from '@drizztdourden08/tessera/primitives';
 import { HUD_CORNERS } from '@rotp/hud';
 import { useT, useText } from '@drizztdourden08/brock-react';
+import { CORNER_NAMES } from '@app/hud-layout-editing/value-names';
 import { CORNERS } from './AppearanceSection.constants';
 import type { HudCorner } from '@rotp/hud';
 import type { CornerFieldsProps } from './CornerFields.type';
@@ -24,8 +25,14 @@ const CornerFields = (props: CornerFieldsProps) => {
         {each ? (
           <Grid columns={2} gap="2xs">
             {CORNERS.map((name, i) => (
-              <Field key={name} size="sm" label={name}>
-                <SegmentedControl size="sm" aria-label={name} value={each[i] ?? first} options={options} onChange={(next) => setAt(i, next)} />
+              <Field key={name} size="sm" label={t(CORNER_NAMES[name])}>
+                <SegmentedControl
+                  size="sm"
+                  aria-label={t(CORNER_NAMES[name])}
+                  value={each[i] ?? first}
+                  options={options}
+                  onChange={(next) => setAt(i, next)}
+                />
               </Field>
             ))}
           </Grid>

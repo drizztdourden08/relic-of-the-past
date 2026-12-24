@@ -22,3 +22,4 @@ export { pictureName } from './picture-name';
 export { placeholderChild } from './placeholder-child';
 export { shortValue } from './short-value';
 export { slotsOf } from './slots-of';
+export { typeName } from './type-name';

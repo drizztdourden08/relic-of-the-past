@@ -21,7 +21,9 @@ const makePart = ({ rootKey, id, name }: NewPart): LayoutChange => (layout) => {
   const node = renameIds(tree, innerNames(tree, [])) as HudPartTree;
   const { inputs, with: given } = copiedInputs(node, partOf(layout.parts, partNameOfKey(rootKey) ?? ''));
   const element = { type: 'part' as const, name, ...(given && { with: given }) };
-  const used = editRoot(layout, rootKey, (current) => swapNode(current, id, { ...placement, kind: 'element', id, element }));
+  const used = editRoot(layout, rootKey, (current) => (
+    swapNode(current, id, { ...placement, kind: 'element', id, element })
+  ));
   return followAddresses(layout, { ...used, parts: { ...used.parts, [name]: { ...(inputs && { inputs }), node } } });
 };
 

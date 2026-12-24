@@ -8,7 +8,10 @@ const ExtentField = (props: ExtentFieldProps) => {
   const { label, value, onChange } = props;
 
   return (
-    <InputSlot kinds={SLOT_KINDS.extent} label={label} value={value} onChange={(next) => onChange(next as ExtentFieldProps['value'])}>
+    <InputSlot
+      kinds={SLOT_KINDS.extent} label={label} value={value}
+      onChange={(next) => onChange(next as ExtentFieldProps['value'])}
+    >
       <ExtentFieldBody {...props} />
     </InputSlot>
   );

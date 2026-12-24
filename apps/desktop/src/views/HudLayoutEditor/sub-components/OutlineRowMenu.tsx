@@ -31,7 +31,13 @@ const OutlineRowMenu = (props: OutlineRowMenuProps) => {
       onSelect: () => actions.onStep(id, option.direction),
     })),
     { separator: true },
-    { id: 'duplicate', icon: menuIcon(copyIcon), label: t('hud-editor:outline-row-menu.duplicate'), disabled: !actions.onDuplicate, onSelect: () => actions.onDuplicate?.(id) },
+    {
+      id: 'duplicate',
+      icon: menuIcon(copyIcon),
+      label: t('hud-editor:outline-row-menu.duplicate'),
+      disabled: !actions.onDuplicate,
+      onSelect: () => actions.onDuplicate?.(id),
+    },
     {
       id: 'hide',
       icon: menuIcon(isHidden ? eyeIcon : eyeOffIcon),
@@ -48,10 +54,22 @@ const OutlineRowMenu = (props: OutlineRowMenuProps) => {
     },
     { separator: true },
     ...(node ? [...partMenuItems(node, actions.parts, t), { separator: true } as const] : []),
-    { id: 'remove', icon: 'x', label: t('hud-editor:outline-row-menu.delete'), tone: 'danger', disabled: isPinned, onSelect: () => actions.onRemove(id) },
+    {
+      id: 'remove',
+      icon: 'x',
+      label: t('hud-editor:outline-row-menu.delete'),
+      tone: 'danger',
+      disabled: isPinned,
+      onSelect: () => actions.onRemove(id),
+    },
   ];
 
-  return <DropdownMenu groups={[{ id: 'outline-row', items }]} label={t('hud-editor:outline-row-menu.label.outline-row')} anchorRef={anchorRef} onClose={onClose} />;
+  return (
+    <DropdownMenu
+      groups={[{ id: 'outline-row', items }]} label={t('hud-editor:outline-row-menu.label.outline-row')}
+      anchorRef={anchorRef} onClose={onClose}
+    />
+  );
 };
 
 export { OutlineRowMenu };

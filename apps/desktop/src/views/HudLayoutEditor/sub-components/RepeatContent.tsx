@@ -6,6 +6,7 @@ import { ExpressionInput } from './ExpressionInput';
 import { ReferenceField } from './ReferenceField';
 import { SchemaFields } from './SchemaFields';
 import { ValueField } from './ValueField';
+import { typeName } from '@app/hud-layout-editing/new-node';
 import { nodeArtOf } from '@app/hud-layout-editing/node-art';
 import { builtInNodeName } from '@app/hud-layout-editing/node-name';
 import { COUNT_STEP } from '../HudLayoutEditor.constants';
@@ -46,13 +47,16 @@ const RepeatContent = (props: RepeatContentProps) => {
         />
       ) : (
         <>
-          <ValueField label={t('hud-editor:repeat-content.label.count')} value={spec.count ?? REPEAT_COUNT} onChange={(count) => onChange({ count })} scope={scope} insideRepeat={insideRepeat} min={0} step={COUNT_STEP} />
+          <ValueField
+            label={t('hud-editor:repeat-content.label.count')} value={spec.count ?? REPEAT_COUNT}
+            onChange={(count) => onChange({ count })} scope={scope} insideRepeat={insideRepeat}
+            min={0} step={COUNT_STEP}
+          />
           <Field size="sm" label={t('hud-editor:repeat-content.label.item')}>
             <ExpressionInput
               value={spec.item ?? 'index'}
               onChange={(item) => onChange({ item: item === 'index' ? undefined : item })}
-              scope={scope}
-              insideRepeat
+              scope={scope} insideRepeat
               aria-label={t('hud-editor:repeat-content.aria.repeat-item-expression')}
             />
           </Field>
@@ -64,7 +68,7 @@ const RepeatContent = (props: RepeatContentProps) => {
         src={child.src}
         placeholder={child.icon}
         name={childName}
-        kind={child.kind}
+        kind={typeName(t, child.kind)}
         onOpen={() => onSelectNode(spec.child.id)}
         aria-label={t('hud-editor:repeat-content.go', { name: childName })}
       />

@@ -2,6 +2,7 @@
 import { glyphArtUrl } from '../glyph-art';
 import { shortValue } from '../new-node/short-value';
 import { typeName } from '../new-node/type-name';
+import { SHAPE_NAMES } from '../value-names';
 import { BLANK_ART, PLACEHOLDERS, UNKNOWN_ART } from './node-art.constants';
 import { spriteLabel } from './sprite-label';
 import { spriteUrl } from './sprite-url';
@@ -37,7 +38,7 @@ const specArt = (spec: HudElementSpec, packs: readonly GlyphPack[], t: Translate
     case 'sprite': return spriteArt(spec);
     case 'glyph': return glyphArt(spec, packs, t);
     case 'button': return buttonArt(spec, packs);
-    case 'shape': return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: spec.shape };
+    case 'shape': return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: t(SHAPE_NAMES[spec.shape]) };
     case 'slot': return { icon, name: t('hud-editing:label.slot', { index: shortValue(spec.index) }) };
     case 'part': return { icon, name: spec.name };
     default: return { icon, name: typeName(t, spec.type) };

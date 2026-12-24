@@ -16,7 +16,9 @@ const usePartSlots = (
     part: partName,
     inputs: Object.entries(part.inputs ?? {}).map(([name, { kind }]) => ({ name, kind })),
     samples: samplesOf(part, given),
-    add: ({ name, kind }, value) => step(addInput({ part: partName, input: name }, { kind, default: value }), { joinsNext: true }),
+    add: ({ name, kind }, value) => (
+      step(addInput({ part: partName, input: name }, { kind, default: value }), { joinsNext: true })
+    ),
   };
 }, [opened, step]);
 

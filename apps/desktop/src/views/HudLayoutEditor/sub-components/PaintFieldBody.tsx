@@ -27,8 +27,9 @@ const PaintFieldBody = (props: PaintFieldProps) => {
   const setMode = (next: PaintMode): void => {
     if (next === mode) return;
     if (next === 'color') onChange(typeof value === 'string' ? value : hex);
-    else if (next === 'gradient') onChange({ gradient: 'linear', angle: 0, stops: [{ at: 0, color: hex }, { at: 1, color: HUD_BLACK }] });
-    else onChange({ image: '', size: 'contain' });
+    else if (next === 'gradient') {
+      onChange({ gradient: 'linear', angle: 0, stops: [{ at: 0, color: hex }, { at: 1, color: HUD_BLACK }] });
+    } else onChange({ image: '', size: 'contain' });
   };
 
   return (

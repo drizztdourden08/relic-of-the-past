@@ -25,9 +25,12 @@ const outlineRows = (doc: HudLayout, collapsedIds: ReadonlySet<string>): Outline
     if (collapsed) return;
     if (node.kind === 'container') { node.children.forEach((child) => visit(child, depth + 1)); return; }
     const { element } = node;
-    if (element.type === 'repeat') visit(element.child, depth + 1, undefined, msg('hud-editor:outline.locked.repeat-child'));
-    else if (element.type === 'switch') {
-      element.cases.forEach((c, i) => visit(c.node, depth + 1, undefined, msg('hud-editor:outline.locked.case', { n: i + 1 })));
+    if (element.type === 'repeat') {
+      visit(element.child, depth + 1, undefined, msg('hud-editor:outline.locked.repeat-child'));
+    } else if (element.type === 'switch') {
+      element.cases.forEach((c, i) => {
+        visit(c.node, depth + 1, undefined, msg('hud-editor:outline.locked.case', { n: i + 1 }));
+      });
       if (element.otherwise) visit(element.otherwise, depth + 1, undefined, msg('hud-editor:outline.locked.otherwise'));
     }
   };

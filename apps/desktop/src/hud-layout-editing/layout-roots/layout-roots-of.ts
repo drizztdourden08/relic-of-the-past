@@ -11,7 +11,8 @@ import type { LayoutRoot, RootSlot } from './layout-roots.type';
 const rootAt = (layout: HudLayout, slot: RootSlot): LayoutRoot[] => {
   const node = valueAt(layout, slot.path);
   if (!isHudNode(node)) return [];
-  return [{ ...slot, key: slot.path.join('.'), node: node.kind === 'container' ? node : partFrame(node, PAGE_FRAME_ID) }];
+  const root = node.kind === 'container' ? node : partFrame(node, PAGE_FRAME_ID);
+  return [{ ...slot, key: slot.path.join('.'), node: root }];
 };
 
 const layoutRootsOf = (layout: HudLayout): readonly LayoutRoot[] => [

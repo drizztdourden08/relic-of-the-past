@@ -16,7 +16,11 @@ const PartInputRow = (props: PartInputRowProps) => {
   };
 
   return (
-    <Box className="hud-part-input" data-own={isOwn ? 'true' : undefined} data-missing={isRequired && !isOwn ? 'true' : undefined}>
+    <Box
+      className="hud-part-input"
+      data-own={isOwn ? 'true' : undefined}
+      data-missing={isRequired && !isOwn ? 'true' : undefined}
+    >
       <PartValueField
         name={name}
         input={input}
@@ -29,7 +33,9 @@ const PartInputRow = (props: PartInputRowProps) => {
       <Box className="hud-part-input__foot">
         <Text className="hud-editor__hint">{state()}</Text>
         {isOwn && !isRequired && (
-          <Button size="sm" variant="ghost" onClick={() => onChange(undefined)}>{t('hud-editor:part-use.reset')}</Button>
+          <Button size="sm" variant="ghost" onClick={() => onChange(undefined)}>
+            {t('hud-editor:part-use.reset')}
+          </Button>
         )}
       </Box>
     </Box>

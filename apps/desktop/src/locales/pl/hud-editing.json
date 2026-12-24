@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Rysuje Linka tak, jak teraz wygląda, albo przybliża go w grze.",
   "toolbar.snapshot": "Obraz gry",
-  "toolbar.snapshot.hint": "Gra w chwili otwarcia menu."
+  "toolbar.snapshot.hint": "Gra w chwili otwarcia menu.",
+  "node.container": "kontener",
+  "summary.image": "obraz",
+  "summary.linear": "liniowy",
+  "summary.radial": "promienisty",
+  "summary.inset": "wewnętrzny"
 }

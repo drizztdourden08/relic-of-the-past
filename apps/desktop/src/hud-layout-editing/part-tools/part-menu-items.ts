@@ -12,7 +12,9 @@ import type { PartNodeActions } from './part-tools.type';
 const partMenuItems = (node: HudNode, { askMake, edit, unpack }: PartNodeActions, t: Translate): MenuNode[] => {
   const { id } = node;
   if (!isPartUse(node)) {
-    return [{ id: 'make-part', icon: menuIcon(puzzleIcon), label: t('hud-editor:parts.make'), onSelect: () => askMake(id) }];
+    return [
+      { id: 'make-part', icon: menuIcon(puzzleIcon), label: t('hud-editor:parts.make'), onSelect: () => askMake(id) },
+    ];
   }
   return [
     { id: 'edit-part', icon: menuIcon(pencilIcon), label: t('hud-editor:parts.edit'), onSelect: () => edit(id) },

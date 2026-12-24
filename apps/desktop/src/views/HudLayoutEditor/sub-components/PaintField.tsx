@@ -8,7 +8,10 @@ const PaintField = (props: PaintFieldProps) => {
   const { label, value, onChange } = props;
 
   return (
-    <InputSlot kinds={SLOT_KINDS.color} label={label ?? ''} value={value} onChange={(next) => onChange(next as PaintFieldProps['value'])} keepInner={typeof value !== 'string'}>
+    <InputSlot
+      kinds={SLOT_KINDS.color} label={label ?? ''} value={value} keepInner={typeof value !== 'string'}
+      onChange={(next) => onChange(next as PaintFieldProps['value'])}
+    >
       <PaintFieldBody {...props} />
     </InputSlot>
   );

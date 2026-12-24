@@ -25,7 +25,8 @@ const PartContent = (props: PartContentProps) => {
           size="sm"
           searchable
           value={spec.name}
-          options={(names.includes(spec.name) ? names : [spec.name, ...names]).map((name) => ({ value: name, label: name }))}
+          options={(names.includes(spec.name) ? names : [spec.name, ...names])
+            .map((name) => ({ value: name, label: name }))}
           onChange={(name) => onChange({ name, with: carriedGiven(parts[name], spec.with) })}
         />
       </Field>

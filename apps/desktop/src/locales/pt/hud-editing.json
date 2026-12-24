@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Desenha Link como ele está agora, ou o aproxima no jogo.",
   "toolbar.snapshot": "Imagem do jogo",
-  "toolbar.snapshot.hint": "O jogo como estava quando o menu abriu."
+  "toolbar.snapshot.hint": "O jogo como estava quando o menu abriu.",
+  "node.container": "contêiner",
+  "summary.image": "imagem",
+  "summary.linear": "linear",
+  "summary.radial": "radial",
+  "summary.inset": "interna"
 }

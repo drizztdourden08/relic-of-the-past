@@ -2,7 +2,8 @@
 import { Box, Button, Icon, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import {
-  INPUT_NAME_STEM, addInput, freeName, isInputBound, removeInput, renameInput, setInputDefault, setInputKind, starterInput,
+  INPUT_NAME_STEM, addInput, freeName, isInputBound, removeInput, renameInput, setInputDefault, setInputKind,
+  starterInput,
 } from '@app/hud-layout-editing/part-edits';
 import { PartInputEditor } from './PartInputEditor';
 import type { PartPanelProps } from './PartBar.type';
@@ -37,7 +38,9 @@ const PartInputsPanel = (props: PartPanelProps) => {
         variant="secondary"
         size="sm"
         icon={<Icon name="plus" size={14} aria-hidden />}
-        onClick={() => step(addInput(refOf(freeName(INPUT_NAME_STEM, names, '')), { kind: 'text', default: starterInput('text') }))}
+        onClick={() => step(addInput(
+          refOf(freeName(INPUT_NAME_STEM, names, '')), { kind: 'text', default: starterInput('text') },
+        ))}
       >{t('hud-editor:part-inputs.add')}</Button>
     </Box>
   );

@@ -25,7 +25,9 @@ const EditorBody = (props: EditorBodyProps) => {
   const place = opened?.place;
   const slots = usePartSlots(opened, editor.draft.step);
   const width = window.innerWidth < PANEL_WIDTHS.narrowBelow ? PANEL_WIDTHS.narrow : PANEL_WIDTHS.wide;
-  const refs = useMemo(() => layoutRefsOf({ layout, rootKey: root.key, place, t, say }), [layout, place, root.key, say, t]);
+  const refs = useMemo(
+    () => layoutRefsOf({ layout, rootKey: root.key, place, t, say }), [layout, place, root.key, say, t],
+  );
 
   return (
     <LayoutRefsContext.Provider value={refs}>
@@ -49,10 +51,15 @@ const EditorBody = (props: EditorBodyProps) => {
           width={width}
           title={t('hud-editor:panel.inspector')}
           containers={[
-            { title: t('hud-editor:panel.selected'), content: <PartSlotsContext.Provider value={slots}><InspectorRail editor={editor} /></PartSlotsContext.Provider> },
-            opened
-              ? { title: t('hud-editor:panel.part-inputs'), content: <PartInputsPanel editor={editor} opened={opened} /> }
-              : { title: t('hud-editor:panel.screen-settings'), content: <ScreenSettings editor={editor} /> },
+            {
+              title: t('hud-editor:panel.selected'),
+              content: (
+                <PartSlotsContext.Provider value={slots}><InspectorRail editor={editor} /></PartSlotsContext.Provider>
+              ),
+            },
+            opened ? {
+              title: t('hud-editor:panel.part-inputs'), content: <PartInputsPanel editor={editor} opened={opened} />,
+            } : { title: t('hud-editor:panel.screen-settings'), content: <ScreenSettings editor={editor} /> },
             { title: t('hud-editor:panel.palette'), content: <PalettePanel editor={editor} /> },
           ]}
         />

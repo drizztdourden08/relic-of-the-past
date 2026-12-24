@@ -4,7 +4,8 @@ import { BoundedValueField } from './BoundedValueField';
 import { ChoiceField } from './ChoiceField';
 import { ShapeColorFields } from './ShapeColorFields';
 import { ShapeOutlineFields } from './ShapeOutlineFields';
-import { LOOK_LABELS, SHAPE_LABELS, SHAPE_NUMBERS } from './ShapeContent.constants';
+import { SHAPE_NAMES } from '@app/hud-layout-editing/value-names';
+import { LOOK_LABELS, SHAPE_NUMBERS } from './ShapeContent.constants';
 import type { HudShapeKind } from '@rotp/hud';
 import type { ShapeContentProps, ShapeLook } from './ShapeContent.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -22,8 +23,14 @@ const ShapeContent = (props: ShapeContentProps) => {
 
   return (
     <Box className="hud-inspect__group">
-      <ChoiceField label={t('hud-editor:shape-content.label.shape')} value={spec.shape} labels={SHAPE_LABELS} onChange={setShape} />
-      <ChoiceField label={t('hud-editor:shape-content.label.look')} value={look} labels={LOOK_LABELS} onChange={setLook} />
+      <ChoiceField
+        label={t('hud-editor:shape-content.label.shape')} value={spec.shape} labels={SHAPE_NAMES}
+        onChange={setShape}
+      />
+      <ChoiceField
+        label={t('hud-editor:shape-content.label.look')} value={look} labels={LOOK_LABELS}
+        onChange={setLook}
+      />
       {numbers.map(({ key, label, fallback, min, max, step }) => (
         <BoundedValueField
           key={key}

@@ -2,6 +2,7 @@
 import { Field, Select } from '@drizztdourden08/tessera/primitives';
 import { borderSummary } from '@app/hud-layout-editing/appearance-summary';
 import { usePaintSwatch } from '@app/hud-layout-editing/palette';
+import { BORDER_STYLE_NAMES, namedOptions } from '@app/hud-layout-editing/value-names';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
 import { BORDER_STYLES } from './AppearanceSection.constants';
 import { PaintField } from './PaintField';
@@ -20,18 +21,32 @@ const BorderGroup = (props: StyleGroupProps) => {
 
   return (
     <SubsectionGroup
-      title={t('hud-editor:border-group.title.border')} summary={borderSummary(border, t)} swatch={swatchOf(border?.color)}
-      open={open} onToggle={onToggle} enabled={border !== undefined}
+      title={t('hud-editor:border-group.title.border')} summary={borderSummary(border, t)}
+      swatch={swatchOf(border?.color)} open={open}onToggle={onToggle} enabled={border !== undefined}
       onEnabledChange={(on) => onEnable(on, { border: on ? { width: 1, color: HUD_WHITE } : undefined })}
     >
       {border && (
         <>
-          <ValueField label={t('hud-editor:border-group.label.width')} value={border.width} onChange={(width) => setStyle({ border: { ...border, width } })} scope={scope} insideRepeat={insideRepeat} min={0} />
-          <PaintField label={t('hud-editor:border-group.label.colour')} value={border.color} onChange={(color) => setStyle({ border: { ...border, color } })} scope={scope} insideRepeat={insideRepeat} />
+          <ValueField
+            label={t('hud-editor:border-group.label.width')} value={border.width}
+            onChange={(width) => setStyle({ border: { ...border, width } })}
+            scope={scope} insideRepeat={insideRepeat} min={0}
+          />
+          <PaintField
+            label={t('hud-editor:border-group.label.colour')} value={border.color}
+            onChange={(color) => setStyle({ border: { ...border, color } })}
+            scope={scope} insideRepeat={insideRepeat}
+          />
           <Field size="sm" label={t('hud-editor:border-group.label.style')}>
-            <Select size="sm" value={border.style ?? 'solid'} options={BORDER_STYLES.map((v) => ({ value: v, label: v }))} onChange={(v) => setStyle({ border: { ...border, style: v as HudBorderStyle } })} />
+            <Select
+              size="sm" value={border.style ?? 'solid'} options={namedOptions(BORDER_STYLES, BORDER_STYLE_NAMES, t)}
+              onChange={(v) => setStyle({ border: { ...border, style: v as HudBorderStyle } })}
+            />
           </Field>
-          <SidesField label={t('hud-editor:border-group.label.sides')} value={border.sides} onChange={(sides) => setStyle({ border: { ...border, sides } })} />
+          <SidesField
+            label={t('hud-editor:border-group.label.sides')} value={border.sides}
+            onChange={(sides) => setStyle({ border: { ...border, sides } })}
+          />
         </>
       )}
     </SubsectionGroup>

@@ -11,8 +11,8 @@ const removalOf = ({ name, uses }: PartRow, remove: () => void, t: Translate): M
   const label = t('hud-editor:parts.remove', { name });
   if (uses > 0) {
     return {
-      id: 'remove', icon: 'trash-2', label, disabled: true, description: t('hud-editor:parts.remove-used', { count: uses }),
-      onSelect: remove,
+      id: 'remove', icon: 'trash-2', label, disabled: true,
+      description: t('hud-editor:parts.remove-used', { count: uses }), onSelect: remove,
     };
   }
   return {
@@ -27,7 +27,10 @@ const partRowGroups = (row: PartRow, actions: PartRowActions, t: Translate): rea
     {
       id: 'use',
       items: [
-        { id: 'edit', icon: menuIcon(pencilIcon), label: t('hud-editor:parts.edit'), onSelect: () => actions.open(name) },
+        {
+          id: 'edit', icon: menuIcon(pencilIcon), label: t('hud-editor:parts.edit'),
+          onSelect: () => actions.open(name),
+        },
         {
           id: 'place', icon: 'plus', label: t('hud-editor:parts.place'), disabled: loops,
           description: loops ? t('hud-editor:parts.place-loop') : undefined, onSelect: () => actions.place(name),
@@ -37,8 +40,14 @@ const partRowGroups = (row: PartRow, actions: PartRowActions, t: Translate): rea
     {
       id: 'change',
       items: [
-        { id: 'rename', icon: menuIcon(textCursorIcon), label: t('hud-editor:parts.rename'), onSelect: () => actions.askRename(name) },
-        { id: 'duplicate', icon: menuIcon(copyIcon), label: t('hud-editor:parts.duplicate'), onSelect: () => actions.duplicate(name) },
+        {
+          id: 'rename', icon: menuIcon(textCursorIcon), label: t('hud-editor:parts.rename'),
+          onSelect: () => actions.askRename(name),
+        },
+        {
+          id: 'duplicate', icon: menuIcon(copyIcon), label: t('hud-editor:parts.duplicate'),
+          onSelect: () => actions.duplicate(name),
+        },
       ],
     },
     { id: 'remove', items: [removalOf(row, () => actions.remove(name), t)] },

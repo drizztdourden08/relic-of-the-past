@@ -24,7 +24,8 @@ const followAddresses = (before: HudLayout, after: HudLayout): HudLayout => {
   const followed = layoutRootsOf(after).reduce((layout, { key }) => editRoot(layout, key, (doc) => (
     { ...doc, screen: renamed(doc.screen, moved.get(key) ?? new Map<string, string>(), inputs) }
   )), followPlayHud(after, moved.get(SCREEN_KEY)));
-  const inMenu = new Map([...moved].filter(([key]) => key.startsWith(MENU_KEY)).flatMap(([, addresses]) => [...addresses]));
+  const menuMoves = [...moved].filter(([key]) => key.startsWith(MENU_KEY));
+  const inMenu = new Map(menuMoves.flatMap(([, addresses]) => [...addresses]));
   return inMenu.size > 0 ? { ...followed, menu: renamed(followed.menu, inMenu, inputs) } : followed;
 };
 
