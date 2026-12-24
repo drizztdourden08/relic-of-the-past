@@ -5882,7 +5882,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:notice.many.received': { count: number };
     'randomizer:notice.many.sent-to': { player: string | number; count: number };
     'randomizer:notice.many.sent': { count: number };
-    'randomizer:notice.many.own-checks': { count: string | number };
+    'randomizer:notice.many.own-checks': { count: number };
     'randomizer:notice.many.other-checks': { count: number };
     'randomizer:notice.many.hints': { count: number };
     'randomizer:notice.many.connections': { count: number };
@@ -9856,7 +9856,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-shadow-editor:light.delete': Record<never, never>;
     'views-shadow-editor:shape.title': Record<never, never>;
     'views-shadow-editor:shape.delete': Record<never, never>;
-    'views-shadow-editor:shape.sides': { count: string | number };
+    'views-shadow-editor:shape.sides': { count: number };
     'views-shadow-editor:shape.cornerRadius': Record<never, never>;
     'views-shadow-editor:heightLevels.title': Record<never, never>;
     'views-shadow-editor:heightLevels.label': Record<never, never>;

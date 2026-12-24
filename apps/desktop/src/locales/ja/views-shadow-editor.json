@@ -25,7 +25,7 @@
   "light.delete": "ライトを削除",
   "shape.title": "図形",
   "shape.delete": "図形を削除",
-  "shape.sides": "{count}辺",
+  "shape.sides": "{count, plural, other {#}}辺",
   "shape.cornerRadius": "角の半径",
   "heightLevels.title": "高さレベル",
   "heightLevels.label": "ラベル",
