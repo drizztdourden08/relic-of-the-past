@@ -1,54 +1,40 @@
 /* @layer renderer-components @kind hook */
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useEditorPacks } from './useEditorPacks';
-import { useLayoutInUseChoice } from './useLayoutInUseChoice';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { DEFAULT_LAYOUT, validateLayout } from '@rotp/hud';
 import { useHudWords } from '@app/hooks/useHudWords';
-import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useGlyphPacks } from './useGlyphPacks';
 import { useEditorKeys } from './useEditorKeys';
 import { useLayoutActions } from './useLayoutActions';
-import { useLayoutDraft } from './useLayoutDraft';
 import { useJump } from './useJump';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
 import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
+import { useOpenedDraft } from './useOpenedDraft';
+import { usePartTools } from './part-tools';
+import { usePartView } from './part-view';
 import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
 import { useStagePlacing } from './useStagePlacing';
 import { EDITOR_GROUNDS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
 import type { ModernSlot } from '@rotp/game-data';
-import type { HudLayout } from '@rotp/hud';
 import type { HudLayoutEditorProps } from '@app/views/HudLayoutEditor/HudLayoutEditor.type';
 
 const NO_SLOTS: readonly ModernSlot[] = [];
 
 const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
-  const { layoutId, onCommitted } = props;
-
   const glyphs = useGlyphPacks();
   const schemes = useEditorSchemes();
-  const liveLayoutId = useHudLayoutStore((s) => s.layoutId);
-  const openId = useRef(layoutId ?? liveLayoutId);
-
-  const inUse = useLayoutInUseChoice(schemes);
-  const { afterSave } = inUse;
-  const { refresh: refreshGlyphs } = glyphs;
-
-  const committed = useCallback((saved: HudLayout, openedFrom: string | null) => {
-    afterSave(saved.id, openedFrom);
-    void refreshGlyphs();
-    onCommitted?.(saved);
-  }, [afterSave, onCommitted, refreshGlyphs]);
-
-  const draft = useLayoutDraft(openId.current, committed);
+  const { draft, inUse } = useOpenedDraft(props, schemes, glyphs.refresh);
   const layout = draft.draft ?? DEFAULT_LAYOUT;
   const root = useCurrentRoot(layout, draft.apply);
   const edits = useNodeEdits(root.apply, root.key);
   const jump = useJump(root, edits);
+  const partView = usePartView({ layout, root, edits, jump });
+  const partTools = usePartTools({ layout, root, step: draft.step, edits, view: partView });
   const actions = useLayoutActions(draft, schemes.reassign);
   useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
@@ -62,7 +48,8 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const base = useSampleState({ packId, packs, slots, preview });
   const words = useHudWords();
   const stage = useStagePlacing(
-    { layout, root, sample: base, words, preview, glyphs: { core, packId, packs } }, edits.selectedId,
+    { ...partView.stage, sample: base, words, preview, glyphs: { core, packId, packs } },
+    { doc: root.doc, selectedId: edits.selectedId },
   );
   const { sample } = stage;
 
@@ -83,6 +70,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   return {
     glyphs, draft, edits, jump, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
     ...stage, words, positions, createPack, deletePack, target, selected, validation,
+    partView, partTools,
   };
 };
 

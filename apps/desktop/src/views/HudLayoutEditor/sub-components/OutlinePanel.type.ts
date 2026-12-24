@@ -2,6 +2,7 @@
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { ModernSlot } from '@rotp/game-data';
 import type { DropIntent, DropZone } from '@app/hud-layout-editing/drop-intent';
+import type { PartNodeActions } from '@app/hud-layout-editing/part-tools';
 import type { HudLayout, HudNode } from '@rotp/hud';
 
 interface OutlineRowModel {
@@ -22,6 +23,7 @@ interface OutlinePanelProps {
   onSelect: (id: string) => void;
   onRemove: (id: string) => void;
   onDuplicate?: (id: string) => void;
+  parts: PartNodeActions;
   onDrop: (ids: readonly string[], intent: DropIntent) => void;
 }
 

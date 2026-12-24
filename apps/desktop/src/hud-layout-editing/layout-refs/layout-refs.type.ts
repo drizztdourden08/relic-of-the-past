@@ -18,6 +18,7 @@ interface LayoutRefs {
 interface LayoutRefsInput {
   layout: HudLayout;
   rootKey: string;
+  place?: LayoutPlace;
   t: Translate;
   say: (words: HudWords) => string;
 }

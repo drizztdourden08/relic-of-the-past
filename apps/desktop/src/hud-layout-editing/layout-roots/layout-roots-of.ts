@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind logic */
 import { isHudNode } from '../node-edits';
-import { PAGE_LABEL, ROOT_SLOTS } from './layout-roots.constants';
+import { PAGE_FRAME_ID, PAGE_LABEL, ROOT_SLOTS } from './layout-roots.constants';
 import { pagePathsOf } from './page-paths-of';
+import { partFrame } from './part-frame';
 import { partRootsOf } from './part-roots-of';
 import { valueAt } from './value-at';
 import type { HudLayout } from '@rotp/hud';
@@ -9,7 +10,8 @@ import type { LayoutRoot, RootSlot } from './layout-roots.type';
 
 const rootAt = (layout: HudLayout, slot: RootSlot): LayoutRoot[] => {
   const node = valueAt(layout, slot.path);
-  return isHudNode(node) && node.kind === 'container' ? [{ ...slot, key: slot.path.join('.'), node }] : [];
+  if (!isHudNode(node)) return [];
+  return [{ ...slot, key: slot.path.join('.'), node: node.kind === 'container' ? node : partFrame(node, PAGE_FRAME_ID) }];
 };
 
 const layoutRootsOf = (layout: HudLayout): readonly LayoutRoot[] => [

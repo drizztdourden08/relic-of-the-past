@@ -20,7 +20,7 @@ import type { OutlinePanelProps } from './OutlinePanel.type';
 
 const OutlinePanel = (props: OutlinePanelProps) => {
   const t = useT();
-  const { doc, selectedId, slotNumbers, slots, onSelect, onRemove, onDuplicate, onDrop } = props;
+  const { doc, selectedId, slotNumbers, slots, onSelect, onRemove, onDuplicate, onDrop, parts } = props;
   const rowsRef = useRef<HTMLDivElement>(null);
   const [menuId, setMenuId] = useState<string | null>(null);
   const modifier = primaryModifierLabel(usePlatform().info.os);
@@ -69,7 +69,7 @@ const OutlinePanel = (props: OutlinePanelProps) => {
         menuId={menuId}
         anchor={menuId ? rowElements.current.get(menuId) ?? null : null}
         marks={marks}
-        actions={{ onStep: keys.step, onDuplicate, onRemove }}
+        actions={{ onStep: keys.step, onDuplicate, onRemove, parts }}
         onClose={() => setMenuId(null)}
       />
       <OutlineHint modifier={modifier} />

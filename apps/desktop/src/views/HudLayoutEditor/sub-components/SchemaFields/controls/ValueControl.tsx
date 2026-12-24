@@ -1,8 +1,10 @@
 /* @layer renderer-components @kind component */
 import { isValue } from '@app/hud-layout-editing/field-values';
+import { wholeMark } from '@app/hud-layout-editing/part-edits';
 import { COUNT_STEP } from '../../../HudLayoutEditor.constants';
 import { ValueInput } from '../../ValueInput';
 import { FINE_BELOW, FINE_STEP } from './controls.constants';
+import type { Value } from '@rotp/hud';
 import type { FieldControlProps } from '../SchemaFields.type';
 
 const ValueControl = (props: FieldControlProps) => {
@@ -12,7 +14,7 @@ const ValueControl = (props: FieldControlProps) => {
     <ValueInput
       label={label}
       hint={hint}
-      value={isValue(value) ? value : undefined}
+      value={isValue(value) || wholeMark(value) !== null ? value as Value : undefined}
       onChange={onChange}
       onClear={field.required ? undefined : () => onChange(undefined)}
       placeholder={field.default === undefined ? undefined : String(field.default)}

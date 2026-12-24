@@ -6,6 +6,7 @@ import { shownEntriesOf } from '@app/hud-layout-editing/hidden-part';
 import { useNodeMarks } from '@app/hud-layout-editing/node-marks';
 import { useStageZoom } from '@app/hud-layout-editing/stage-view';
 import { EditorStepStrip } from './EditorStepStrip';
+import { PartBar } from './PartBar';
 import { PreviewBar } from './PreviewBar';
 import { StageMessages } from './StageMessages';
 import { StageViewport } from './StageViewport';
@@ -14,7 +15,8 @@ import type { StageColumnProps } from './StageColumn.type';
 
 const StageColumn = (props: StageColumnProps) => {
   const { editor } = props;
-  const { placed, own, words, sample, menu, preview, ground, setGround, edits, root, shownParts } = editor;
+  const { placed, own, words, sample, menu, preview, ground, setGround, edits, root, shownParts, partView } = editor;
+  const { opened, stage, jumpFromStage } = partView;
   const { hidden } = useNodeMarks(root.doc);
   const editorStep = useHudEditorViewStore((s) => s.editorStep);
   const setEditorStep = useHudEditorViewStore((s) => s.setEditorStep);
@@ -26,6 +28,7 @@ const StageColumn = (props: StageColumnProps) => {
   return (
     <Box className="hud-editor__stage-column">
       <PreviewBar preview={preview} ground={ground} onGroundChange={setGround} />
+      {opened && <PartBar editor={editor} opened={opened} />}
       <StageViewport
         placed={own}
         drawn={(preview.sample.isMenuOpen ? placed.rest : placed.all).filter((entry) => !hidden.isOn(entry.id))}
@@ -42,8 +45,8 @@ const StageColumn = (props: StageColumnProps) => {
       >
         <StageMessages
           hiddenPart={editor.hiddenPart}
-          jump={editor.jump}
-          layout={editor.layout}
+          jump={jumpFromStage}
+          layout={stage.layout}
           preview={preview}
           shownParts={shownParts}
           trouble={editor.trouble}

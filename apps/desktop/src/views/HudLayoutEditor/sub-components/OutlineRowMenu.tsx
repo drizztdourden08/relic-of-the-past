@@ -6,6 +6,8 @@ import lockIcon from '@iconify-icons/lucide/lock';
 import lockOpenIcon from '@iconify-icons/lucide/lock-open';
 import { DropdownMenu } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
+import { nodeById } from '@app/hud-layout-editing/node-edits';
+import { partMenuItems } from '@app/hud-layout-editing/part-tools';
 import { STEP_ICON, STEP_KEY, stepOptions } from '@app/hud-layout-editing/step-intent';
 import { menuIcon } from '@app/hud-layout-editing/toolbar-menus/menu-icon';
 import type { MenuNode } from '@drizztdourden08/tessera/composites';
@@ -17,6 +19,7 @@ const OutlineRowMenu = (props: OutlineRowMenuProps) => {
   const { hidden, pinned } = marks;
   const isHidden = hidden.isOn(id);
   const isPinned = pinned.isOn(id);
+  const node = nodeById(doc, id);
 
   const items: MenuNode[] = [
     ...stepOptions(doc, id, t).map((option) => ({
@@ -44,6 +47,7 @@ const OutlineRowMenu = (props: OutlineRowMenuProps) => {
       onSelect: () => pinned.toggle(id),
     },
     { separator: true },
+    ...(node ? [...partMenuItems(node, actions.parts, t), { separator: true } as const] : []),
     { id: 'remove', icon: 'x', label: t('hud-editor:outline-row-menu.delete'), tone: 'danger', disabled: isPinned, onSelect: () => actions.onRemove(id) },
   ];
 

@@ -95,6 +95,12 @@
   align-items: baseline;
 }
 
+.hud-inspect__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
 .hud-inspect__name {
   font-size: var(--text-sm);
   color: var(--c-primary-bright);

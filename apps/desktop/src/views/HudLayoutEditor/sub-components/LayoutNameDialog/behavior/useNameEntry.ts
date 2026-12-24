@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useState } from 'react';
-import type { LayoutNaming } from '@app/hud-layout-editing/layout-actions.type';
+import type { NameEntryInput } from '../LayoutNameDialog.type';
 
-const useNameEntry = (naming: LayoutNaming) => {
+const useNameEntry = (naming: NameEntryInput) => {
   const { request, initialName, problemOf, confirm } = naming;
   const [name, setName] = useState('');
   const [touched, setTouched] = useState(false);

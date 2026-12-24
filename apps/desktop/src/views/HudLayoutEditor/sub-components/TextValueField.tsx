@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Field, Pressable, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useKnownNames } from '@app/hud-layout-editing/layout-refs';
+import { useSampledFormula } from '@app/hud-layout-editing/part-slots';
 import { useTextValue } from '@app/hud-layout-editing/useTextValue';
 import { ValueInputFeedback, readFormula, usePromoteOverlay } from './ValueInput';
 import type { TextValueFieldProps } from './TextValueField.type';
@@ -13,7 +14,8 @@ const TextValueField = (props: TextValueFieldProps) => {
   const field = useTextValue({ value, onChange });
   const promote = usePromoteOverlay(field.focused, field.formula, field.inputRef);
   const extraNames = useKnownNames(insideRepeat);
-  const reading = readFormula({ expr: field.expr, scope, insideRepeat, extraNames });
+  const sampled = useSampledFormula(field.expr);
+  const reading = readFormula({ expr: sampled, scope, insideRepeat, extraNames });
   const { problem } = reading;
 
   return (

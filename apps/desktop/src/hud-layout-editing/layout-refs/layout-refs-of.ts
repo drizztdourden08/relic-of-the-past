@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { layoutRootsOf, pagePathsOf, valueAt } from '../layout-roots';
+import { isFrameId, layoutRootsOf, pagePathsOf, valueAt } from '../layout-roots';
 import { walkNodes } from '../node-edits';
 import { nodeTitle } from '../node-name';
 import { wordsAt } from '../words-text';
@@ -9,7 +9,9 @@ import type { HudContainer } from '@rotp/hud';
 import type { LayoutRef, LayoutRefs, LayoutRefsInput } from './layout-refs.type';
 
 const nodesOf = ({ layout, t }: LayoutRefsInput, screen: HudContainer): readonly LayoutRef[] =>
-  walkNodes({ ...layout, screen }).map(({ node }) => ({ id: node.id, name: nodeTitle(node, t) }));
+  walkNodes({ ...layout, screen })
+    .filter(({ node }) => !isFrameId(node.id))
+    .map(({ node }) => ({ id: node.id, name: nodeTitle(node, t) }));
 
 const pagesOf = ({ layout, say }: LayoutRefsInput): readonly LayoutRef[] =>
   pagePathsOf(layout).map((path) => {
@@ -18,8 +20,7 @@ const pagesOf = ({ layout, say }: LayoutRefsInput): readonly LayoutRef[] =>
   });
 
 const layoutRefsOf = (input: LayoutRefsInput): LayoutRefs => {
-  const { layout, rootKey } = input;
-  const place = placeOf(rootKey);
+  const { layout, rootKey, place = placeOf(input.rootKey) } = input;
   const near = layoutRootsOf(layout).filter((root) =>
     root.key === rootKey || (place === 'menu' && placeOf(root.key) === 'menu'));
   return {

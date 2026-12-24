@@ -14,7 +14,7 @@ export { BUILT_IN_LAYOUTS, COUNTDOWN_SIZE, DEFAULT_LAYOUT, FLAT_MAGIC_SIZE, HUD_
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';
 export type { Issues } from './layouts/validate-box';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
-export { inputProblem } from './layouts/validate-parts';
+export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export { layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress } from './menu';
 export type { FillWords, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette } from './menu';
 export { noticeDocument, noticeScope, splitNotice } from './notices';

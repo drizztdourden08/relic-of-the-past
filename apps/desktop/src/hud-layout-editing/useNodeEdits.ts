@@ -4,6 +4,7 @@ import { insertNode, patchNode, removeNode, siteOf, walkNodes } from './node-edi
 import { copyNode } from './new-node';
 import { applyDrop } from './drop-intent';
 import { insertSite } from './insert-site';
+import { isFrameId } from './layout-roots';
 import type { DropIntent } from './drop-intent';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import type { NodeEdits } from './node-edits.type';
@@ -11,7 +12,9 @@ import type { NodeEdits } from './node-edits.type';
 const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, rootKey: string): NodeEdits => {
   const [held, setHeld] = useState<{ rootKey: string; id: string | null }>({ rootKey, id: null });
   const selectedId = held.rootKey === rootKey ? held.id : null;
-  const selectIn = useCallback((key: string, id: string | null) => setHeld({ rootKey: key, id }), []);
+  const selectIn = useCallback((key: string, id: string | null) => {
+    setHeld({ rootKey: key, id: isFrameId(id) ? null : id });
+  }, []);
   const select = useCallback((id: string | null) => selectIn(rootKey, id), [rootKey, selectIn]);
 
   const targetId = useCallback(

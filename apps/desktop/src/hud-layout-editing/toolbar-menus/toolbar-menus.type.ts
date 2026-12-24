@@ -1,13 +1,14 @@
 /* @layer renderer-components @kind types */
 import type { IconifyIcon } from '@iconify/types';
 import type { MenuNode } from '@drizztdourden08/tessera/composites';
-import type { HudNode, HudPart } from '@rotp/hud';
+import type { HudLayout, HudNode } from '@rotp/hud';
 import type { Translate } from '../translate.type';
 
 interface MenuDeps {
   insert: (node: HudNode) => void;
   t: Translate;
-  parts: Readonly<Record<string, HudPart>>;
+  parts: HudLayout['parts'];
+  openPart: string | null;
 }
 
 interface ToolbarGroup {

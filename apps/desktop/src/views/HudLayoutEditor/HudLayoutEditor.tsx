@@ -10,6 +10,7 @@ import { EditorTitleBar } from './sub-components/EditorTitleBar';
 import { EditorToolbar } from './sub-components/EditorToolbar';
 import { InUsePicker } from './sub-components/InUsePicker';
 import { LayoutNameDialog } from './sub-components/LayoutNameDialog';
+import { PartNameDialog } from './sub-components/PartNameDialog';
 import './HudLayoutEditor.css';
 import type { HudLayoutEditorProps } from './HudLayoutEditor.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -17,7 +18,7 @@ import { useT } from '@drizztdourden08/brock-react';
 const HudLayoutEditor = (props: HudLayoutEditorProps) => {
   const t = useT();
   const editor = useHudLayoutEditor(props);
-  const { glyphs, draft, edits, actions, validation, layout, root, sample, target } = editor;
+  const { glyphs, draft, edits, actions, validation, layout, root, sample, target, partView, partTools } = editor;
 
   const motionPreview = useMotionPreviewState(useReducedMotion());
 
@@ -44,6 +45,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 <HudPacks host={editor} />
               </EditorTitleBar>
               <LayoutNameDialog naming={actions.naming} />
+              <PartNameDialog naming={partTools.naming} />
               <EditorToolbar
                 insert={edits.insert}
                 layouts={draft.layouts}
@@ -53,6 +55,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 glyphPacks={glyphs.packs}
                 targetLabel={targetTitle(root.doc, target, t, sample.slots)}
                 parts={layout.parts}
+                openPart={partView.opened?.name}
               />
 
               <EditorBody editor={editor} />

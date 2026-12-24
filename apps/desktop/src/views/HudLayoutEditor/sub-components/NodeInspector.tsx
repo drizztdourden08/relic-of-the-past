@@ -6,6 +6,7 @@ import { useSlotScheme } from '@app/hud-layout-editing/slot-scheme';
 import { FormulaScopeContext } from '@app/hud-layout-editing/formula-scope';
 import { InspectorEmpty } from './InspectorEmpty';
 import { InspectorSections } from './InspectorSections';
+import { PartActions } from './PartActions';
 import { useSectionOpen } from '@app/hud-layout-editing/useSectionOpen';
 import type { NodeInspectorProps } from './NodeInspector.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -14,13 +15,13 @@ const NodeInspector = (props: NodeInspectorProps) => {
   const t = useT();
   const slots = useSlotScheme();
   const {
-    node, doc, onPatch, onDrop, scope, glyphPacks, selectedId, onSelectNode, reflowWarnings,
+    node, doc, drawn, parts, onPatch, onDrop, scope, glyphPacks, selectedId, onSelectNode, reflowWarnings,
   } = props;
   const { isOpen, toggle } = useSectionOpen();
 
   if (!node || !doc) return <InspectorEmpty />;
 
-  const context = inspectorContextOf(doc, node, scope, reflowWarnings);
+  const context = inspectorContextOf({ doc, drawn, node, scope, reflowWarnings });
 
   return (
     <FormulaScopeContext.Provider value={context.instances}>
@@ -29,6 +30,7 @@ const NodeInspector = (props: NodeInspectorProps) => {
           <Text className="hud-inspect__name">{nodeTitle(node, t, slots)}</Text>
           <Text className="hud-inspect__id">{node.id}</Text>
         </Box>
+        {!context.isScreen && <PartActions node={node} actions={parts} />}
         <InspectorSections
           node={node}
           doc={doc}

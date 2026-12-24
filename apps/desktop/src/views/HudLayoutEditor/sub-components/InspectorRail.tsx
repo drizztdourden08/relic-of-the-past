@@ -16,7 +16,7 @@ const InspectorRail = (props: InspectorRailProps) => {
   const { editor } = props;
   const {
     glyphs, draft, edits, actions, layout, packId, sample, gridSolve, flexSlots, positions,
-    createPack, deletePack, selected, validation,
+    createPack, deletePack, selected, validation, partView, partTools,
   } = editor;
   const editorStep = useHudEditorViewStore((s) => s.editorStep);
 
@@ -29,6 +29,8 @@ const InspectorRail = (props: InspectorRailProps) => {
               <NodeInspector
                 node={selected}
                 doc={editor.doc}
+                drawn={partView.stage.root.doc}
+                parts={partTools}
                 onPatch={(patch) => { if (edits.selectedId) edits.patch(edits.selectedId, patch); }}
                 onDrop={edits.drop}
                 scope={sample.dataScope}

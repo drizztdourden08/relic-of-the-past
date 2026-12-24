@@ -7,11 +7,14 @@ interface PartContentProps extends FieldSurroundings {
   onChange: (patch: Partial<HudPartSpec>) => void;
 }
 
-interface PartInputRowProps extends FieldSurroundings {
+interface PartValueFieldProps extends FieldSurroundings {
   name: string;
   input: HudPartInput;
+  label: string;
   value: HudInputValue | undefined;
   onChange: (next: HudInputValue | undefined) => void;
 }
 
-export type { PartContentProps, PartInputRowProps };
+type PartInputRowProps = Omit<PartValueFieldProps, 'label'>;
+
+export type { PartContentProps, PartInputRowProps, PartValueFieldProps };

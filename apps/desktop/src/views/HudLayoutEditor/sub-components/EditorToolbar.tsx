@@ -8,18 +8,17 @@ import type { EditorToolbarProps } from './EditorToolbar.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
 
 const MENU_GROUPS: readonly string[] = ['menu', 'parts'];
-const NO_PARTS = {};
 
 const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
   const text = useText();
   const {
-    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts = NO_PARTS,
+    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts, openPart = null,
   } = props;
   const { bar, openKey, close, toggle } = useToolbarMenu();
   const snapping = useHudEditorViewStore((s) => s.snappingEnabled);
   const toggleSnapping = useHudEditorViewStore((s) => s.toggleSnapping);
-  const deps = { insert, t, parts };
+  const deps = { insert, t, parts, openPart };
   const groups = buildToolbarGroups(deps);
   const groupItems = (key: string) => groups.find((group) => group.key === key)?.items ?? [];
   const menuGroups = groups.filter(({ key, items }) => MENU_GROUPS.includes(key) && items.length > 0);

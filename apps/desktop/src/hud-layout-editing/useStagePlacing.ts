@@ -8,10 +8,14 @@ import { measureOf } from './measure-of';
 import { useMenuInput } from './menu-preview';
 import { ownNodesOf } from './node-marks';
 import { usePlacing } from './usePlacing';
+import type { HudLayout } from '@rotp/hud';
 import type { StageArgs } from './menu-preview';
 
-const useStagePlacing = (args: StageArgs, selectedId: string | null) => {
+interface StageFocus { doc: HudLayout; selectedId: string | null }
+
+const useStagePlacing = (args: StageArgs, focus: StageFocus) => {
   const { layout, root, words } = args;
+  const { doc: edited, selectedId } = focus;
   const input = useMenuInput(args);
   const probe = useStageProbe(args, input);
   const shown = useShownParts(layout, root.key, probe);
@@ -26,7 +30,7 @@ const useStagePlacing = (args: StageArgs, selectedId: string | null) => {
     kept: shown.kept, probe,
   });
 
-  const own = useMemo(() => ownNodesOf(root.doc, all), [all, root.doc]);
+  const own = useMemo(() => ownNodesOf(edited, all), [all, edited]);
   const gridSolve = useMemo(() => solveLookup(all, measureOf(sample, words)), [all, sample, words]);
   const flexSlots = useMemo(() => slotLookup(all), [all]);
 

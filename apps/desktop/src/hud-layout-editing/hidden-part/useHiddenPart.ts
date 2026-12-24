@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import type { HudNode } from '@rotp/hud';
+import { framedNodeOf } from '../layout-roots';
 import { embeddedOf, nodeById } from '../node-edits';
 import { draftId } from './draft-id';
 import { hiddenPage } from './hidden-page';
@@ -26,7 +27,7 @@ const useHiddenPart = (input: HiddenPartInput): HiddenPart | null => {
     const spot = spotToName({ layout, doc, screen, selectedId, placed, trouble, numbers, kept, probe });
     const scope = { ...numbers, ...probe.numbers };
     const part = spot && hiddenPartAt({ layout, spot, kept, probe, scope });
-    return part ?? (trouble ? null : hiddenPage(layout, screen, doc.screen.id, probe.numbers));
+    return part ?? (trouble ? null : hiddenPage(layout, screen, framedNodeOf(doc.screen).id, probe.numbers));
   }, [doc, kept, layout, numbers, placed, probe, screen, selectedId, trouble]);
 };
 

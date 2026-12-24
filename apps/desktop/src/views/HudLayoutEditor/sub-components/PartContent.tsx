@@ -1,8 +1,11 @@
 /* @layer renderer-components @kind component */
+import { use } from 'react';
 import { Box, Callout, Field, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { useLayoutRefs } from '@app/hud-layout-editing/layout-refs';
+import { carriedGiven, partNamesOf, wouldLoop } from '@app/hud-layout-editing/part-edits';
 import { withInput } from '@app/hud-layout-editing/part-inputs';
+import { PartSlotsContext } from '@app/hud-layout-editing/part-slots';
 import { PartInputRow } from './PartInputRow';
 import type { PartContentProps } from './PartContent.type';
 
@@ -10,7 +13,8 @@ const PartContent = (props: PartContentProps) => {
   const t = useT();
   const { spec, onChange, scope, insideRepeat } = props;
   const { parts } = useLayoutRefs();
-  const names = Object.keys(parts);
+  const host = use(PartSlotsContext)?.part ?? null;
+  const names = partNamesOf(parts).filter((name) => !wouldLoop(parts, host, name));
   const part = parts[spec.name];
   const inputs = Object.entries(part?.inputs ?? {});
 
@@ -21,8 +25,8 @@ const PartContent = (props: PartContentProps) => {
           size="sm"
           searchable
           value={spec.name}
-          options={(part ? names : [spec.name, ...names]).map((name) => ({ value: name, label: name }))}
-          onChange={(name) => onChange({ name, with: undefined })}
+          options={(names.includes(spec.name) ? names : [spec.name, ...names]).map((name) => ({ value: name, label: name }))}
+          onChange={(name) => onChange({ name, with: carriedGiven(parts[name], spec.with) })}
         />
       </Field>
       {!part && (

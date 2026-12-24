@@ -41,3 +41,48 @@
 .hud-part-input[data-own='true'] {
   border-left-color: var(--c-primary);
 }
+
+.hud-part-input[data-missing='true'] {
+  border-left-color: var(--c-warning);
+}
+
+.hud-part-bar {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  padding: var(--space-2xs) var(--space-sm);
+  color: var(--c-text);
+  background: var(--c-surface);
+  border-bottom: var(--border-width-thick) solid var(--c-primary);
+}
+
+.hud-part-bar__text {
+  display: flex;
+  flex: 1;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.hud-part-bar__name {
+  font-weight: var(--weight-semi);
+}
+
+.hud-slot {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: flex-end;
+}
+
+.hud-slot__field {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-slot__menu {
+  opacity: var(--opacity-muted);
+}
+
+.hud-slot:hover .hud-slot__menu,
+.hud-slot__menu:focus-within {
+  opacity: 1;
+}
