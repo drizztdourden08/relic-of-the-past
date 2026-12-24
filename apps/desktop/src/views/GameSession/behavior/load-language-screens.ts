@@ -3,14 +3,14 @@ import { setLanguageScreens } from '@rotp/game-core';
 import { compileScreens, screensWithNames } from '@rotp/languages';
 import type { PackNames } from '@rotp/languages';
 import { log } from '@app/log-bus';
-import { getLanguageSet } from '@app/storage/languages-store';
+import { getPlayedLanguageSet } from '@app/storage/languages-store';
 import { NO_LANGUAGE_GRAPHICS, languageAvailabilityOf, useLanguageGraphicsStore } from '@app/stores/language-graphics-store';
 
 const loadLanguageScreens = async (language: string | undefined, namePacks: PackNames[] = []): Promise<void> => {
   const { setAvailability } = useLanguageGraphicsStore.getState();
   if (!language) { setLanguageScreens([]); setAvailability(NO_LANGUAGE_GRAPHICS); return; }
   try {
-    const set = await getLanguageSet(language);
+    const set = await getPlayedLanguageSet(language);
     if (set && !set.screens) log.app(`[LanguageScreens] "${language}" carries no screens: the file select, menus and HUD keep the US ones until its ROM is imported again`, 'warn');
     setLanguageScreens(compileScreens(set ? screensWithNames(set, namePacks) : undefined));
     setAvailability(languageAvailabilityOf(set));

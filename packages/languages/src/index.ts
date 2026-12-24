@@ -10,7 +10,7 @@ export * as languages from './sets';
 export { RLANG_EXTENSION, createSet, duplicateSet, getSet, list, saveSet } from './sets';
 export type { CreateSetParams, ExtractedPack, LanguageSetSummary, PatchedPack, RomFontBytes } from './sets';
 export { setDir } from './sets/paths';
-export { extractRomPack, keepRomLanguage, romSetInput } from './sets/rom-language';
+export { extractRomPack, keepRomLanguage, outdatedRomSets, romSetInput, withFullRomFont } from './sets/rom-language';
 export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
