@@ -6,7 +6,8 @@ import type { PackLanguage } from '@rotp/languages';
 import { withLanguage } from '../../../edits/with-language';
 import { withoutLanguage } from '../../../edits/without-language';
 import type { LanguageMenuProps } from '../LanguageMenu.type';
-import { knownChoices, ownChoices } from './language-choices';
+import { knownChoices } from './known-choices';
+import { ownChoices } from './own-choices';
 
 const useLanguageItems = ({ pack, sets, onChange, onNew }: LanguageMenuProps): MenuGroup[] => {
   const t = useT();
@@ -20,8 +21,9 @@ const useLanguageItems = ({ pack, sets, onChange, onNew }: LanguageMenuProps): M
       confirm: t('language-names:page.language.remove-confirm'),
       onSelect: () => onChange((from) => withoutLanguage(from, key)),
     });
-    const known = knownChoices(pack).map(addItem);
-    const own = ownChoices(pack, sets).map(addItem);
+    const taken = new Set(pack.languages.map(({ key }) => key));
+    const known = knownChoices(taken).map(addItem);
+    const own = ownChoices(taken, sets).map(addItem);
     const add: MenuItem[] = [
       { id: 'known', label: t('language-names:page.language.add'), icon: 'plus', children: known, disabled: known.length === 0 },
       { id: 'own', label: t('language-names:page.language.add-own'), icon: 'globe', children: own, disabled: own.length === 0 },

@@ -11,6 +11,12 @@ const keepWhere = (drafts: Drafts, stays: (draft: NameDraft) => boolean): Drafts
   return kept.length === entries.length ? drafts : Object.fromEntries(kept);
 };
 
+const withoutDraft = (drafts: Drafts, key: string, form: string): Drafts => (
+  keepWhere(drafts, (draft) => draft.key !== key || draft.form !== form)
+);
+
+const withoutName = (drafts: Drafts, key: string): Drafts => keepWhere(drafts, (draft) => draft.key !== key);
+
 const changed = (held: HeldDrafts, next: (drafts: Drafts) => Drafts): HeldDrafts => {
   const drafts = next(held.drafts);
   return drafts === held.drafts ? held : { ...held, drafts };
@@ -34,10 +40,10 @@ const useNameDrafts = (setId: string | null): NameDrafts => {
     setHeld((current) => changed(current, (from) => ({ ...from, [draftIdOf(draft.key, draft.form)]: draft })));
   }, []);
   const drop = useCallback((key: string, form: string) => {
-    setHeld((current) => changed(current, (from) => keepWhere(from, (draft) => draft.key !== key || draft.form !== form)));
+    setHeld((current) => changed(current, (from) => withoutDraft(from, key, form)));
   }, []);
   const dropAll = useCallback((key: string) => {
-    setHeld((current) => changed(current, (from) => keepWhere(from, (draft) => draft.key !== key)));
+    setHeld((current) => changed(current, (from) => withoutName(from, key)));
   }, []);
 
   return useMemo(() => ({ drafts, textOf, keep, drop, dropAll }), [drafts, textOf, keep, drop, dropAll]);

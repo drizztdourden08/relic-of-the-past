@@ -2,8 +2,9 @@
 import { Box, Callout } from '@drizztdourden08/tessera/primitives';
 import { NameFitPreview, NameFormsCard, NameValuesGrid } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
-import { FIT_TONES, fitStatusText, namePresence, useNamesWords } from '../../behavior/names';
+import { namePresence, useNamesWords } from '../../behavior/names';
 import { LinkNotice } from './LinkNotice';
+import { menuPreviewOf } from './menu-preview-of';
 import { NameEditorActions } from './NameEditorActions';
 import { NameEditorHead } from './NameEditorHead';
 import { presenceText } from './presence-text';
@@ -50,9 +51,7 @@ const NameEditorPane = (props: NameEditorPaneProps) => {
         terms={terms}
         metrics={metrics}
         sheet={sheet}
-        menuLines={menuFit === null ? null : menuFit.lines}
-        menuStatus={menuFit === null ? null : fitStatusText(t, menuFit.status, menuFit.detail ?? null)}
-        menuTone={menuFit === null ? 'neutral' : FIT_TONES[menuFit.status]}
+        {...menuPreviewOf(t, menuFit)}
         words={words.preview}
         onPrevious={preview.previous}
         onNext={preview.next}

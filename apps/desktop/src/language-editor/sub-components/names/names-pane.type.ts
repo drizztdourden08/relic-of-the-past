@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
+import type { NameFitTone } from '@rotp/design/packs';
 import type { GlossaryTerm, GlyphMetrics, GlyphSheet } from '@rotp/languages';
 import type { useNamesView } from '../../behavior/useNamesView';
 
@@ -9,6 +10,12 @@ type PreviewFont = {
   terms: GlossaryTerm[];
   metrics: GlyphMetrics | null;
   sheet: GlyphSheet | null;
+};
+
+type MenuPreview = {
+  menuLines: string[] | null;
+  menuStatus: string | null;
+  menuTone: NameFitTone;
 };
 
 type NamesPaneProps = PreviewFont & {
@@ -58,7 +65,7 @@ type IssuesPaneProps = Pick<NamesView, 'check' | 'report'> & {
 };
 
 export type {
-  ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, LinkNoticeProps, NameEditorActionsProps,
+  MenuPreview, ChangeNoticeProps, ConversionReviewProps, IssuesPaneProps, LinkNoticeProps, NameEditorActionsProps,
   NameEditorHeadProps, NameEditorPaneProps, NamesPaneProps, NamesToolbarProps, NamesView, PackSelectProps,
   UndoQuestionProps,
 };

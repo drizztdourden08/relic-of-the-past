@@ -57,13 +57,13 @@ const LanguageManager = (props: LanguageManagerProps) => {
   );
 
   const editor = selected && <LanguageEditor key={selected} id={selected} readOnly={installed !== null} origin={origin} />;
-  const packPage = selectedPack && (
+  const packPage = selectedPack ? (
     <NamesPackPage key={selectedPack} packId={selectedPack} revision={revision} packs={packs} sets={languages}
       installed={namesPackFor(selectedPack) !== null} onSaved={refreshPacks} onCopy={copyPack} onSetCreated={refresh} />
-  );
+  ) : null;
   const detail = flow.creating ? (
     <LanguageCreateWizard sets={languages} baseSets={ownSets} refresh={refresh} onCancel={flow.cancel} onCreated={flow.select} />
-  ) : packPage || editor;
+  ) : packPage ?? editor;
 
   return (
     <ListDetailLayout listShowTitle={false}
