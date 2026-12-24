@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { AppReviewTour } from '@drizztdourden08/brock-react';
 import { CONTROLS_SELECTORS, RECT_SLACK } from './controls-review.constants';
+import { checkScrolls } from './check-scrolls';
 import { rectOf } from './rect-of';
 
 const overlaps = (a: DOMRect, b: DOMRect): boolean =>
@@ -12,10 +13,7 @@ const checkLayout = (tour: AppReviewTour, name: string): void => {
   const panels = (['start', 'end'] as const).map((side) => rectOf(tour, CONTROLS_SELECTORS.panel(side)));
   const clear = tabs !== null && main !== null && panels.every((panel) => panel !== null && !overlaps(panel, main) && !overlaps(panel, tabs));
   tour.check(`${name}-no-overlap`, clear, `${name}: the tab row and the bindings clear both side panels`, `${name}: the middle overlaps a side panel`);
-
-  const body = tour.find(CONTROLS_SELECTORS.body);
-  const scrolls = body !== null && getComputedStyle(body).overflowY === 'auto';
-  tour.check(`${name}-scrolls`, scrolls, `${name}: the tab content scrolls in its own area`, `${name}: the tab content has no scroll area`);
+  checkScrolls(tour, name);
 };
 
 export { checkLayout };

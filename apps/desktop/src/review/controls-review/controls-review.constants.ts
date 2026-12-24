@@ -16,6 +16,8 @@ const ALL_TAB_IDS: readonly string[] = CONTROLS_TABS.map(({ id }) => id);
 
 const NARROW_BOUNDS = { width: 600, height: 720 } as const;
 
+const NARROW_PANES = ['input-profiles', 'bindings', 'devices'] as const;
+
 const RECT_SLACK = 1;
 
 const CONTROLS_SELECTORS = {
@@ -24,6 +26,9 @@ const CONTROLS_SELECTORS = {
   tabs: '.controls-settings__main .tabs',
   body: '.controls-settings__body',
   tab: '.controls-settings__main [role="tab"]',
+  paneTabs: '.controls-settings > .tabs',
+  paneTab: '.controls-settings > .tabs [role="tab"]',
+  pane: (anchor: string) => `.controls-settings > [data-search-anchor="${anchor}"]`,
   panel: (side: SidePanelSide) => `.controls-settings__side--${side}`,
   toggle: '.pane-edge__toggle',
   newProfile: 'button[aria-label="New profile"]',
@@ -32,4 +37,4 @@ const CONTROLS_SELECTORS = {
   confirmDelete: '.dialog button',
 } as const;
 
-export { ALL_TAB_IDS, CONTROLS_HUB, CONTROLS_SECTION, CONTROLS_SELECTORS, CONTROLS_TABS, NARROW_BOUNDS, RECT_SLACK };
+export { ALL_TAB_IDS, CONTROLS_HUB, CONTROLS_SECTION, CONTROLS_SELECTORS, CONTROLS_TABS, NARROW_BOUNDS, NARROW_PANES, RECT_SLACK };
