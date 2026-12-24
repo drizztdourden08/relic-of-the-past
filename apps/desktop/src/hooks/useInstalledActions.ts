@@ -1,21 +1,23 @@
 /* @layer renderer-other @kind hook */
-import { requireHostApi } from '@drizztdourden08/brock-react';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+import { requireHostApi, useText } from '@drizztdourden08/brock-react';
 import { useCallback, useState } from 'react';
 import { catalogApi, useCatalogInstalled } from '@drizztdourden08/brock-catalog/renderer';
 import type { InstalledPack } from '@rotp/hub-contracts';
 import { NO_CATALOG } from '@app/hookshop-reads';
 
 const useInstalledActions = () => {
+  const text = useText();
   const reload = useCatalogInstalled((state) => state.reload);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Text | null>(null);
 
   const begin = useCallback(() => {
     setBusy(true);
     setError(null);
   }, []);
 
-  const finish = useCallback(async (failure: string | null) => {
+  const finish = useCallback(async (failure: Text | null) => {
     await reload();
     setBusy(false);
     setError(failure);
@@ -43,7 +45,7 @@ const useInstalledActions = () => {
     return result.ok ? result.record.installedName : null;
   }, [begin, finish]);
 
-  return { busy, error, uninstall, duplicate, update };
+  return { busy, error: error === null ? null : text(error), uninstall, duplicate, update };
 };
 
 export { useInstalledActions };

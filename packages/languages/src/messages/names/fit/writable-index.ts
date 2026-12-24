@@ -11,7 +11,7 @@ const writableValue = (value: NameValue, baseline: NameValue | null, reader: Gly
   );
   const base = write(value.base, baseline?.base);
   if (!value.forms) return { ...value, base };
-  const forms = Object.entries(value.forms).map(([form, text]) => (
+  const forms = Object.entries(value.forms).map(([form, text]): [string, string] => (
     [form, form === MENU_FORM ? text : write(text, baseline?.forms?.[form])]
   ));
   return { ...value, base, forms: Object.fromEntries(forms) };

@@ -1,7 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { kLanguages, packPackedBytes, usesNewFormat } from '@rotp/asset-extraction';
+import { packPackedBytes } from '@rotp/asset-extraction';
 import { log } from '../../../log-bus';
-import { getModule, readActiveDialogue, receiptLineTexts, sessionCharset, baseChunksOf, encodeLines, prepareLine, SESSION_FILE, sessionPool } from '@rotp/game-core';
+import { charsetOf } from './charset-of';
+import { hasSessionEncoder } from './has-session-encoder';
+import { getModule, readActiveDialogue, baseChunksOf, encodeLines, prepareLine, SESSION_FILE, sessionPool } from '@rotp/game-core';
 
 const compose = (): boolean => {
   const mod = getModule();
@@ -12,8 +14,7 @@ const compose = (): boolean => {
     log.randomizer('[Randomizer] Session dialogue skipped: asset blob unreadable', 'warn');
     return false;
   }
-  const config = kLanguages[dialogue.code];
-  if (!config) {
+  if (!hasSessionEncoder(dialogue.code)) {
     log.randomizer(`[Randomizer] Session dialogue skipped: no encoder for language "${dialogue.code}"`, 'warn');
     return false;
   }
@@ -24,12 +25,7 @@ const compose = (): boolean => {
   }
   const pool = [...sessionPool.arrivals.lines, ...sessionPool.plannedLines];
   try {
-    const charset = sessionCharset(mod, config.alphabet, dialogue.fontWidths, {
-      sheet: dialogue.fontSheet,
-      texts: pool.flatMap((line) => [...receiptLineTexts(line)]),
-      eu: usesNewFormat(dialogue.code),
-      baked: dialogue.bakedLetters,
-    });
+    const charset = charsetOf(mod, dialogue, pool);
     const prepared = pool.map((line) => prepareLine(line, charset));
     const blob = packPackedBytes([
       dialogue.dictPacked,

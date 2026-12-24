@@ -1,11 +1,12 @@
 /* @layer shared-hud @kind logic */
 import { checkKeys, isRecord, numberAt, oneOf } from './validate-box';
+import { readFields, wordsAt } from './validate-fields';
 import { paintAt, widthColorAt } from './validate-style';
 import { validateValue } from './validate-value';
-import { ALIGN, FONT_FAMILIES, PAD, SPRITE_SETS, TEXT_KEYS } from './validate-text-node.constants';
+import { ALIGN, FONT_FAMILIES, PAD, SPRITE_SETS, TEXT_FIELDS, TEXT_KEYS } from './validate-text-node.constants';
 import type { Issues } from './validate-box';
 import type { HudTextFace, HudTextFormat, HudTextSpec } from '../types/hud-text';
-import type { Paint, Value } from '../types/hud-value';
+import type { NodeContext } from './node-context.type';
 import type { TextPaintFragment, TextPaintParts } from './validate-text-node.type';
 
 const formatAt = (value: unknown, path: string, issues: Issues): HudTextFormat | undefined => {
@@ -51,9 +52,11 @@ const faceAt = (value: unknown, path: string, issues: Issues): HudTextFace | und
   return undefined;
 };
 
-const strokeAt = (
-  value: unknown, path: string, issues: Issues, insideRepeat: boolean,
-): { width: Value; color: Paint } | undefined => widthColorAt(value, path, issues, insideRepeat);
+const textValueAt = (raw: unknown, path: string, ctx: NodeContext): HudTextSpec['value'] | undefined => {
+  if (raw === undefined) ctx.issues.push(`${path}: a text element needs a value`);
+  if (typeof raw === 'string' || (isRecord(raw) && raw.from === undefined)) return wordsAt(raw, { path, ctx });
+  return validateValue(raw, path, ctx.issues, ctx.context);
+};
 
 const paintParts = ({ color, stroke, align, tracking }: TextPaintParts): TextPaintFragment => ({
   ...(color !== undefined ? { color } : {}),
@@ -62,19 +65,16 @@ const paintParts = ({ color, stroke, align, tracking }: TextPaintParts): TextPai
   ...(tracking !== undefined ? { tracking } : {}),
 });
 
-const textSpec = (value: Record<string, unknown>, path: string, issues: Issues, insideRepeat = false): HudTextSpec | null => {
+const textSpec = (value: Record<string, unknown>, path: string, ctx: NodeContext): HudTextSpec | null => {
+  const { issues, context } = ctx;
   checkKeys(value, TEXT_KEYS, path, issues);
-  const rawValue = value.value;
-  const textValue = typeof rawValue === 'string' ? rawValue : validateValue(rawValue, `${path}.value`, issues, { insideRepeat });
-  if (textValue === undefined) {
-    if (rawValue === undefined) issues.push(`${path}.value: a text element needs a value`);
-    return null;
-  }
+  const textValue = textValueAt(value.value, `${path}.value`, ctx);
+  if (textValue === undefined) return null;
   const format = formatAt(value.format, `${path}.format`, issues);
   const face = faceAt(value.face, `${path}.face`, issues);
   if (!face) return null;
-  const color = paintAt(value.color, `${path}.color`, issues, { insideRepeat });
-  const stroke = strokeAt(value.stroke, `${path}.stroke`, issues, insideRepeat);
+  const color = paintAt(value.color, `${path}.color`, issues, { context });
+  const stroke = widthColorAt(value.stroke, `${path}.stroke`, issues, context);
   const align: 'start' | 'center' | 'end' | undefined = oneOf(value.align, ALIGN, `${path}.align`, issues);
   const tracking = numberAt(value.tracking, `${path}.tracking`, issues);
   return {
@@ -83,6 +83,7 @@ const textSpec = (value: Record<string, unknown>, path: string, issues: Issues, 
     ...(format && Object.keys(format).length ? { format } : {}),
     face,
     ...paintParts({ color, stroke, align, tracking }),
+    ...readFields<Pick<HudTextSpec, 'letterCase' | 'wrap' | 'lines'>>(value, TEXT_FIELDS, { path, ctx }),
   };
 };
 

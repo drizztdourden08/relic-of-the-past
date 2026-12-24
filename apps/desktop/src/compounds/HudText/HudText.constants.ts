@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind constants */
+import type { CSSProperties } from 'react';
 import type { HudFontFamily, HudTextAlign, HudTextStroke } from '@rotp/hud';
 
 const FONT_VARS: Record<HudFontFamily, string> = {
@@ -11,4 +12,10 @@ const JUSTIFY_BY_ALIGN: Record<HudTextAlign, string> = {
 
 const DEFAULT_GAME_STROKE: HudTextStroke = { width: 1, color: 'var(--game-stroke)' };
 
-export { DEFAULT_GAME_STROKE, FONT_VARS, JUSTIFY_BY_ALIGN };
+const LINE_CSS: CSSProperties = { whiteSpace: 'nowrap', lineHeight: 1 };
+
+const WRAPPED_LINE_HEIGHT = 1.2;
+
+const PLAIN_LETTERS = /^[ -~]*$/;
+
+export { DEFAULT_GAME_STROKE, FONT_VARS, JUSTIFY_BY_ALIGN, LINE_CSS, PLAIN_LETTERS, WRAPPED_LINE_HEIGHT };

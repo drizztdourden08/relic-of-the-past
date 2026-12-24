@@ -47,7 +47,7 @@ const STORY_EVENTS: EventSpec[] = [
     now: { progressIndicator3: 0x80, state: 'set' }, requirements: { checkId: 'check-336' } },
   { n: 23, name: 'Tempering done', group: 'story', gameId: { eventBit: E.temperedSwordCollected }, requirements: { checkId: 'check-322' } },
   { n: 24, name: 'Weathervane opened', group: 'story', gameId: { owScreen: 0x18, mask: 0x20 },
-    requirements: { allOf: [SANCTUARY, { anyOf: [{ itemId: 'item-021' }, { itemId: 'item-075' }] }] } },
+    requirements: { allOf: [SANCTUARY, { itemId: 'item-021' }] } },
   { n: 25, name: "King's Tomb opened", group: 'story', gameId: { owScreen: 0x14, mask: 0x20 }, requirements: { itemId: 'item-076' } },
   { n: 26, name: 'Floodgate lever pulled', group: 'story', gameId: { eventBit: E.floodgatePulled },
     now: { owEvent: { screen: 0x3b, mask: 0x20 }, state: 'set' } },

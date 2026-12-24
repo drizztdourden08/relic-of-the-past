@@ -1,0 +1,32 @@
+/* @layer shared-types @kind types */
+import type { Value } from '../hud-value';
+import type { HudWords } from './hud-words.type';
+
+type HudMenuPress =
+  | 'confirm' | 'cancel' | 'pause' | 'map' | 'slot-any' | 'up' | 'down' | 'left' | 'right'
+  | 'face-top' | 'face-left' | 'shoulder-left' | 'shoulder-right' | 'trigger-left' | 'trigger-right';
+
+type HudAction =
+  | { do: 'page'; to: string }
+  | { do: 'step-page'; by: 1 | -1; level?: number; wrap?: boolean }
+  | { do: 'focus'; to: string }
+  | { do: 'pick' }
+  | { do: 'assign'; slot?: Value }
+  | { do: 'unassign' }
+  | { do: 'stop-assigning' }
+  | { do: 'wear' }
+  | { do: 'use' }
+  | { do: 'step-sort'; list: string }
+  | { do: 'save' }
+  | { do: 'save-quit' }
+  | { do: 'options'; to?: string }
+  | { do: 'close' };
+
+interface HudPress {
+  on: HudMenuPress;
+  act: HudAction;
+  when?: string;
+  hint?: HudWords;
+}
+
+export type { HudAction, HudMenuPress, HudPress };

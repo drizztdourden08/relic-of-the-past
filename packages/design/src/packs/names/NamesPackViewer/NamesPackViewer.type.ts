@@ -13,7 +13,7 @@ type NamesPackViewerWords = {
 
 type NamesPackViewerProps = {
   pack: NamePack;
-  words?: NamesPackViewerWords;
+  words: NamesPackViewerWords;
 };
 
 type RenameRow = {

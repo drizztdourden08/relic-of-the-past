@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
-import { outlineSummary, swatchOf } from '@app/hud-layout-editing/appearance-summary';
+import { outlineSummary } from '@app/hud-layout-editing/appearance-summary';
+import { usePaintSwatch } from '@app/hud-layout-editing/palette';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
 import { MAX_OUTLINE_PX } from './AppearanceSection.constants';
 import { PaintField } from './PaintField';
@@ -10,6 +11,7 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const OutlineGroup = (props: StyleGroupProps) => {
   const t = useT();
+  const swatchOf = usePaintSwatch();
   const { style, setStyle, open, onToggle, onEnable, scope, insideRepeat } = props;
   const { outline } = style;
 

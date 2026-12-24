@@ -10,11 +10,13 @@ interface HudLifeProps {
   armor?: number;
   heartArt?: HeartArt;
   showCaption?: boolean;
+  caption?: string;
   scale: number;
   spritesBase: string;
 }
 
 interface LifeCaptionProps {
+  text?: string;
   scale: number;
   spritesBase: string;
 }

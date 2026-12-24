@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind component */
 import { getCircleDataUrl } from '../../../../composites/PauseItemSlot';
+import { PausePickFrame } from '../../../../composites/PausePickFrame';
 import { HudBox } from '../../../../primitives/HudBox';
 import { HudImage } from '../../../../primitives/HudImage';
 import { HudSprite } from '../../../../primitives/HudSprite';
@@ -8,7 +9,7 @@ import { CURSOR_INSET, CURSOR_SIZE } from './PauseCellGrid.constants';
 import type { PauseCellGridProps } from './PauseCellGrid.type';
 
 const PauseCellGrid = (props: PauseCellGridProps) => {
-  const { cells, columns, cursor, showCursor, scale, spritesBase, onPick } = props;
+  const { cells, columns, cursor, showCursor, picked, scale, spritesBase, onPick } = props;
 
   const px = (n: number): number => n * scale;
   const rows = Math.max(1, Math.ceil(cells.length / columns));
@@ -21,6 +22,7 @@ const PauseCellGrid = (props: PauseCellGridProps) => {
     }}>
       {cells.map((cell, index) => {
         const selected = showCursor && index === cursor;
+        const lifted = selected && picked;
         return (
           <HudBox
             key={cell.hudItem}
@@ -34,7 +36,8 @@ const PauseCellGrid = (props: PauseCellGridProps) => {
               cursor: 'pointer',
             }}
           >
-            {selected && (
+            {lifted && <PausePickFrame size={CELL_SIZE} scale={scale} />}
+            {selected && !lifted && (
               <HudImage
                 src={getCircleDataUrl()}
                 width={px(CURSOR_SIZE)}
@@ -49,7 +52,7 @@ const PauseCellGrid = (props: PauseCellGridProps) => {
                 }}
               />
             )}
-            {cell.sprite && (
+            {cell.sprite && !lifted && (
               <HudSprite
                 src={`${spritesBase}${cell.sprite}.png`}
                 width={px(CELL_SIZE)}

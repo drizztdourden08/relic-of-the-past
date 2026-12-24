@@ -2,10 +2,11 @@
 import type { LanguageSet, Token } from '../../types';
 import { nameCatalog } from '../catalog/name-catalog';
 import { rulesFor } from '../grammar/rules-for';
+import { canReplace } from './can-replace';
 import type { ConversionPlan, ConversionResult, NameMatch } from './convert.type';
 import { ensureRow } from './ensure-row';
 import { refOfMatch } from './ref-of-match';
-import { canReplace, replaceMatch } from './replace-match';
+import { replaceMatch } from './replace-match';
 import { rowsOf } from './rows-of';
 
 const rightToLeft = (a: NameMatch, b: NameMatch): number => (b.tokenIndex - a.tokenIndex) || (b.at - a.at);

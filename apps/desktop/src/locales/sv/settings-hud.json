@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Placering av räknarna för rupier, bomber, pilar och nycklar relativt skärmen.",
   "hud-countdown-style.label": "Nedräkningstimer",
   "hud-countdown-style.description": "Hur nedräkningen för tidsbestämda händelser, som grävspelet eller superbomben, ritas.",
+  "hud-streamer-mode.label": "Streamerläge",
+  "hud-streamer-mode.description": "Döljer serveradresser, rumskoder och andra spelares namn över spelet. Relic-HUD:en flyttar till en panel bredvid bilden.",
   "section.hud-dialog.title": "Dialogruta",
   "section.hud-dialog-box.title": "Ruta",
   "dialog-box.label": "Ruta",
@@ -102,9 +104,9 @@
   "dialog-stroke-width.description": "Hur tjock konturen är, i spelpixlar.",
   "section.hud-dialog-highlight.title": "Markeringar",
   "hud-highlight-primary.label": "Primär markering",
-  "hud-highlight-primary.description": "Föremålsnamn i slumpmeddelanden.",
+  "hud-highlight-primary.description": "Föremålsnamn i Randomizer-meddelanden.",
   "hud-highlight-secondary.label": "Sekundär markering",
-  "hud-highlight-secondary.description": "Spelarnamn i slumpmeddelanden.",
+  "hud-highlight-secondary.description": "Spelarnamn i Randomizer-meddelanden.",
   "section.hud-dialog-border.title": "Ram",
   "dialog-border.label": "Ram",
   "dialog-border.description": "Spelets rutor, ingen ram, en linje eller en tunn linje inuti en tjockare.",
@@ -158,7 +160,9 @@
   "lang-pause-words.label": "Ord i HUD och paus",
   "lang-pause-words.description": "Orden i pausmenyn, rutornas rubriker och etiketten ovanför hjärtana. Av visar USA-grafiken.",
   "lang-map-labels.label": "Kartetiketter",
-  "lang-map-labels.description": "Etiketter på dungeonkartan och våningarna på språket. Av visar USA-grafiken.",
+  "lang-map-labels.description": "Etiketter på fängelsehålans karta och våningarna på språket. Av visar USA-grafiken.",
   "lang-ending-credits.label": "Slut och eftertexter",
-  "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken."
+  "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Layouten för det moderna HUD:et som spelet visar. Den sparas med den aktiva kontrollprofilen."
 }

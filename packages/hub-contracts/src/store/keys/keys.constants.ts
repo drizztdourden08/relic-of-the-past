@@ -1,7 +1,13 @@
 /* @layer shared-store @kind constants */
 import type { StoreKind } from '../types';
 
-const KIND_FOLDER: Record<StoreKind, string> = { music: 'music', character: 'characters', language: 'languages', names: 'names' };
+const KIND_FOLDER: Record<StoreKind, string> = {
+  music: 'music',
+  character: 'characters',
+  language: 'languages',
+  names: 'names',
+  hud: 'huds',
+};
 
 const PREFIX = { incoming: 'incoming/', packs: 'packs/', media: 'media/' } as const;
 

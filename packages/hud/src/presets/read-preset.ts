@@ -5,7 +5,7 @@ import type { HudPreset } from './presets.type';
 
 const readPreset = (id: string, name: Message, icon: string, json: unknown): HudPreset => {
   const issues: string[] = [];
-  const node = validateNode(json, `presets/${id}.json`, { issues, seen: new Set(), insideRepeat: false });
+  const node = validateNode(json, `presets/${id}.json`, { issues, seen: new Set(), context: {} });
   if (!node) {
     throw new Error([`presets/${id}.json is not a valid HUD subtree:`, ...issues.map((e) => `  - ${e}`)].join('\n'));
   }

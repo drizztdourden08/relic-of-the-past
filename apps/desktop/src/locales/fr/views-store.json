@@ -2,6 +2,7 @@
   "account.signIn": "Se connecter",
   "account.openSite": "Ouvrir sur le site",
   "signIn.lead": "Connectez-vous pour parcourir et installer des packs.",
+  "highlight.label": "Sentri, la mascotte de Relic of the Past, attire un sac de la boutique avec son grappin",
   "signIn.waitingLink": "Connectez-vous pour installer le pack choisi.",
   "signIn.browser": "Se connecter avec le navigateur",
   "signIn.openSite": "Ouvrir le site du Hookshop",
@@ -39,5 +40,7 @@
   "account.lookupFailed": "Impossible de consulter votre compte Sanctuary.",
   "screen.group.catalogue": "Catalogue",
   "screen.group.mine": "Sur cet ordinateur",
-  "kind.names": "Pack de noms"
+  "kind.names": "Pack de noms",
+  "unavailable": "Le Hookshop n'est pas disponible dans cette version de l'application.",
+  "kind.hud": "Pack de HUD"
 }

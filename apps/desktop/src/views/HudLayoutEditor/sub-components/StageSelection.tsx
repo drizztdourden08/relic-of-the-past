@@ -4,11 +4,12 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { StageSelectionProps } from './StageSelection.type';
 
 const StageSelection = (props: StageSelectionProps) => {
-  const { nodes, scale, selectedId, onSelect } = props;
+  const { nodes, scale, selectedId, draggingId, onSelect, onDragStart } = props;
 
   const pick = (event: ReactPointerEvent, id: string): void => {
     event.stopPropagation();
     onSelect(id);
+    onDragStart(event, id);
   };
 
   return (
@@ -25,6 +26,7 @@ const StageSelection = (props: StageSelectionProps) => {
           <Box
             key={placed.id}
             className={`hud-stage__pick${selected ? ' is-selected' : ''}${placed.node.kind === 'container' ? ' is-container' : ''}`}
+            data-dragging={placed.id === draggingId || undefined}
             data-node-id={placed.id}
             style={style}
             onPointerDown={(event) => pick(event, placed.id)}

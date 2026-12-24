@@ -10,6 +10,9 @@ export {
 export type { SpriteViewerModel, ViewerLabels } from './character/compounds/SpriteSheetViewer';
 export { StateList } from './character/compounds/StateList';
 export { WearingBar } from './character/compounds/WearingBar';
+export { ENGLISH_PACK_WORDS } from './english-pack-words';
+export { HudPackViewer } from './hud/HudPackViewer';
+export type { HudPackViewerProps } from './hud/HudPackViewer';
 export { countVariableUses, filterEntriesByHits } from './language/behavior/entry-selectors';
 export { setFontAssets } from './language/behavior/set-font-assets';
 export type { SetFontAssets } from './language/behavior/set-font-assets';
@@ -31,18 +34,18 @@ export { NamesPackViewer } from './names/NamesPackViewer';
 export type { NamesPackViewerProps, NamesPackViewerWords } from './names/NamesPackViewer';
 export {
   ConversionTable, FitReport, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
-  NewNameForm, filterNameRows, nameRowsOf,
+  AddNameForm, filterNameRows, nameRowsOf,
 } from './language/compounds/names';
 export type {
   ConversionFilter, ConversionFormOption, ConversionGroup, ConversionRow, ConversionTableWords, FitReportRow,
   FitReportWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
   NameFormsCardWords, NameListRow, NameRowFilter, NameRowState,
-  NameValuesGridWords, NamesListWords, NewNameFormWords,
+  NameValuesGridWords, NamesListWords, AddNameFormWords,
 } from './language/compounds/names';
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';
 export type { Audition } from './music/behavior/file-audition';
-export { SOUND_CHANNEL_LABELS, soundHexId } from './music/behavior/sound-names';
+export { soundHexId } from './music/behavior/sound-names';
 export { FilePlayer } from './music/compounds/FilePlayer';
 export type { PackSource } from './pack-source.type';
 export { PackContents } from '../views/PackContents';

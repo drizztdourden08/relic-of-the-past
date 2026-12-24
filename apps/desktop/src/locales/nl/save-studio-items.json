@@ -1,0 +1,14 @@
+{
+  "tab.label": "Voorwerpen",
+  "change.fill": "Alles vullen",
+  "change.clear": "Alles wissen",
+  "change.max": "Tellers op maximum",
+  "bulk.hint": "Klik op een vak om door de niveaus te gaan. Klik rechts voor de lijst.",
+  "section.counters": "Tellers",
+  "section.range": "Buiten het bereik van het spel",
+  "counter.hearts": "Harten",
+  "counter.health": "Gezondheid",
+  "counter.of": "van {max}",
+  "counter.max": "Max",
+  "menu.label": "Niveaus"
+}

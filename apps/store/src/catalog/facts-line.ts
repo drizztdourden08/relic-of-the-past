@@ -12,6 +12,7 @@ const factsLine = (facts: KindFacts | null): string | null => {
     case 'character': return facts.author ? `drawn by ${facts.author}` : null;
     case 'language': return `base ${facts.base}`;
     case 'names': return `${plural(facts.count, 'name', 'names')} · ${facts.languages.join(', ')}`;
+    case 'hud': return facts.author ? `made by ${facts.author}` : null;
     default: return null;
   }
 };

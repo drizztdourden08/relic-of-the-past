@@ -230,6 +230,7 @@
   "settings-sections.label.hide-space-beyond-walls": "Hide space beyond walls",
   "settings-sections.label.hud-count-layout": "Counter layout",
   "settings-sections.label.hud-countdown-style": "Countdown style",
+  "settings-sections.label.hud-streamer-mode": "Streamer mode",
   "settings-sections.label.hud-heart-mode": "Hearts",
   "settings-sections.label.hud-magic-mode": "Magic meter",
   "settings-sections.label.hud-mode": "HUD",
@@ -409,7 +410,7 @@
   "names-from-patch.row-mixed": "{label}, lines: {seen}. The patch does not spell it the same way everywhere.",
   "names-from-patch.need-sets": "Choose both sets first.",
   "names-from-patch.need-names": "Tick at least one name.",
-  "name-layers.export":"Export",
+  "name-layers.export": "Export",
   "name-layers.profile": "Profile",
   "name-layers.layers": "Layers, top wins",
   "name-layers.pack-meta": "names pack, {count, plural, one {# name} other {# names}}, {found} found in this set",
@@ -467,5 +468,6 @@
   "package-names.need-set": "Choose a language set first.",
   "package-names.need-title": "Give the pack a title.",
   "package-names.need-names": "This set has no names.",
-  "package-names.need-change": "You changed no name in this set yet. Change one first, or choose \"Every name\"."
+  "package-names.need-change": "You changed no name in this set yet. Change one first, or choose \"Every name\".",
+  "lobby.seats-free": "{free} of {total} seats free"
 }

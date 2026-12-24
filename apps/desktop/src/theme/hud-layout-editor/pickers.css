@@ -2,9 +2,12 @@
 
 .hud-toolbar__button {
   justify-content: center;
-  width: calc(30 * var(--size-1));
   height: calc(26 * var(--size-1));
-  padding: 0;
+  white-space: nowrap;
+}
+
+.hud-toolbar__label {
+  font-size: var(--text-xs);
 }
 
 .hud-toolbar__sep {

@@ -1,4 +1,5 @@
 /* @layer shared-types @kind types */
+import type { HudWords } from '../hud-interact';
 import type { Paint, Value } from '../hud-value';
 
 type HudTextPad = 'none' | 'zero' | 'space';
@@ -17,17 +18,23 @@ interface HudTextStroke { width: Value; color: Paint }
 
 type HudTextAlign = 'start' | 'center' | 'end';
 
+type HudLetterCase = 'upper';
+
 interface HudTextSpec {
   type: 'text';
-  value: Value | string;
+  value: Value | HudWords;
   format?: HudTextFormat;
   face: HudTextFace;
   color?: Paint;
   stroke?: HudTextStroke;
   align?: HudTextAlign;
   tracking?: number;
+  letterCase?: HudLetterCase;
+  wrap?: boolean;
+  lines?: Value;
 }
 
 export type {
-  HudFontFamily, HudTextAlign, HudTextFace, HudTextFormat, HudTextPad, HudTextSpec, HudTextSpriteSet, HudTextStroke,
+  HudFontFamily, HudLetterCase, HudTextAlign, HudTextFace, HudTextFormat, HudTextPad, HudTextSpec, HudTextSpriteSet,
+  HudTextStroke,
 };

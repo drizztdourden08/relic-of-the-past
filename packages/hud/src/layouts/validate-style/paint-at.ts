@@ -4,6 +4,7 @@ import { validateValue } from '../validate-value';
 import { GRADIENTS, IMAGE_SIZES, REPEATS } from './validate-style.constants';
 import type { PaintOptions } from './validate-style.type';
 import type { Issues } from '../validate-box';
+import type { ValueContext } from '../validate-value.type';
 import type { GradientStop, Paint } from '../../types/hud-value';
 
 const stopAt = (value: unknown, path: string, issues: Issues): GradientStop | undefined => {
@@ -18,10 +19,10 @@ const stopAt = (value: unknown, path: string, issues: Issues): GradientStop | un
   return { at, color: value.color };
 };
 
-const gradientPaint = (value: Record<string, unknown>, path: string, issues: Issues, insideRepeat: boolean): Paint | undefined => {
+const gradientPaint = (value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext): Paint | undefined => {
   checkKeys(value, ['gradient', 'angle', 'stops'], path, issues);
   const gradient = oneOf(value.gradient, GRADIENTS, `${path}.gradient`, issues);
-  const angle = validateValue(value.angle, `${path}.angle`, issues, { insideRepeat });
+  const angle = validateValue(value.angle, `${path}.angle`, issues, context);
   if (!Array.isArray(value.stops) || value.stops.length === 0) {
     issues.push(`${path}.stops: expected a non-empty array of { at, color }`);
     return undefined;
@@ -45,7 +46,7 @@ const imagePaint = (value: Record<string, unknown>, path: string, issues: Issues
 };
 
 const paintAt = (value: unknown, path: string, issues: Issues, options: PaintOptions = {}): Paint | undefined => {
-  const { required = false, insideRepeat = false } = options;
+  const { required = false, context = {} } = options;
   if (value === undefined) {
     if (required) issues.push(`${path}: a colour is required here`);
     return undefined;
@@ -55,7 +56,7 @@ const paintAt = (value: unknown, path: string, issues: Issues, options: PaintOpt
     issues.push(`${path}: expected a colour string, a gradient, or an image`);
     return undefined;
   }
-  if ('gradient' in value) return gradientPaint(value, path, issues, insideRepeat);
+  if ('gradient' in value) return gradientPaint(value, path, issues, context);
   if ('image' in value) return imagePaint(value, path, issues);
   issues.push(`${path}: expected a colour string, { gradient, stops } or { image }`);
   return undefined;

@@ -2,14 +2,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Select, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { VirtualList } from '@drizztdourden08/tessera/composites';
-import { ENGLISH_WORDS } from './NamesPackViewer.constants';
 import type { NamesPackViewerProps, RenameRow } from './NamesPackViewer.type';
 import { renameGroups } from './rename-groups';
 import { NameRow } from './sub-components/NameRow';
 
 const keyOf = (row: RenameRow): string => row.key;
 
-const NamesPackViewer = ({ pack, words = ENGLISH_WORDS }: NamesPackViewerProps) => {
+const NamesPackViewer = ({ pack, words }: NamesPackViewerProps) => {
   const groups = useMemo(() => renameGroups(pack), [pack]);
   const [chosen, setChosen] = useState<string | null>(null);
   const shown = groups.find(({ language }) => language.key === chosen) ?? groups[0];

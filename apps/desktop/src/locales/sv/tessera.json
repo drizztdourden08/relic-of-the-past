@@ -50,6 +50,7 @@
   "common.waitSeconds": "{seconds} s",
   "common.waitMinutes": "{seconds, plural, =0 {{minutes} min} other {{minutes} min {seconds} s}}",
   "common.send": "Skicka",
+  "common.sending": "Skickar",
   "common.command": "Kommando",
   "common.history": "historik",
   "common.clear": "rensa",
@@ -519,6 +520,8 @@
   "stepper.steps": "Steg",
   "stepper.stepOf": "Steg {step} av {total}",
   "stepper.done": "Klar",
+  "stepper.complete": "Slutförd",
+  "stepper.notStarted": "Inte påbörjad",
   "stepper.needsAttention": "Kräver uppmärksamhet",
   "stepper.changedCount": "{count} ändrade",
   "windows.fullscreen": "Helskärm",
@@ -811,5 +814,8 @@
   "table.groupedLine": "Grupperat efter: {labels}",
   "records.alsoHolds": "Innehåller även, oredigerat: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Släpp en fil som slutar på {types}."
+  "paths.notType": "Släpp en fil som slutar på {types}.",
+  "common.sending": "Skickar",
+  "stepper.complete": "Slutfört",
+  "stepper.notStarted": "Ej påbörjad"
 }

@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "Fichier de sprite ZSPR invalide.",
   "msu.trackNotFound": "Piste introuvable : {file}",
   "msu.noTracks": "Aucune piste à installer n'a été trouvée.",
-  "import.failed": "L'importation a échoué."
+  "import.failed": "L'importation a échoué.",
+  "download.failed": "Le téléchargement a échoué : HTTP {status}"
 }

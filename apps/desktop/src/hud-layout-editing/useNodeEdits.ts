@@ -1,14 +1,21 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useState } from 'react';
-import { insertNode, patchNode, removeNode } from './node-edits';
+import { insertNode, patchNode, removeNode, siteOf, walkNodes } from './node-edits';
+import { copyNode } from './new-node';
 import { applyDrop } from './drop-intent';
 import { insertSite } from './insert-site';
+import { isFrameId } from './layout-roots';
 import type { DropIntent } from './drop-intent';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import type { NodeEdits } from './node-edits.type';
 
-const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): NodeEdits => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, rootKey: string): NodeEdits => {
+  const [held, setHeld] = useState<{ rootKey: string; id: string | null }>({ rootKey, id: null });
+  const selectedId = held.rootKey === rootKey ? held.id : null;
+  const selectIn = useCallback((key: string, id: string | null) => {
+    setHeld({ rootKey: key, id: isFrameId(id) ? null : id });
+  }, []);
+  const select = useCallback((id: string | null) => selectIn(rootKey, id), [rootKey, selectIn]);
 
   const targetId = useCallback(
     (doc: HudLayout | null) => (doc ? insertSite(doc, selectedId).parentId || null : null),
@@ -20,13 +27,22 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): N
       const { parentId, at } = insertSite(doc, selectedId);
       return parentId ? insertNode(doc, parentId, node, at) : doc;
     });
-    setSelectedId(node.id);
-  }, [apply, selectedId]);
+    select(node.id);
+  }, [apply, select, selectedId]);
 
   const remove = useCallback((id: string) => {
     apply((doc) => removeNode(doc, id));
-    setSelectedId((current) => (current === id ? null : current));
+    setHeld((current) => (current.id === id ? { ...current, id: null } : current));
   }, [apply]);
+
+  const duplicate = useCallback((doc: HudLayout, id: string) => {
+    const site = siteOf(doc, id);
+    if (!site?.parent) return;
+    const parentId = site.parent.id;
+    const copy = copyNode(site.node, walkNodes(doc).map((entry) => entry.node.id));
+    apply((current) => insertNode(current, parentId, copy, site.index + 1));
+    select(copy.id);
+  }, [apply, select]);
 
   const drop = useCallback((ids: readonly string[], intent: DropIntent) => {
     apply((doc) => applyDrop(doc, ids, intent));
@@ -36,7 +52,7 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void): N
     apply((doc) => patchNode(doc, id, next));
   }, [apply]);
 
-  return { selectedId, select: setSelectedId, targetId, insert, remove, drop, patch };
+  return { selectedId, select, selectIn, targetId, insert, remove, duplicate, drop, patch };
 };
 
 export { useNodeEdits };

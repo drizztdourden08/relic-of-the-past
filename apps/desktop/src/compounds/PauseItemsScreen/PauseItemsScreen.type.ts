@@ -9,6 +9,7 @@ interface PauseItemsScreenProps {
   bottles: readonly ItemCell[];
   section: ItemsSection;
   cursor: number;
+  picked?: boolean;
   nameLines: readonly string[];
   hintLines: readonly string[];
   hero: ReactNode;

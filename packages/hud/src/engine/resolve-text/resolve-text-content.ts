@@ -1,5 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { resolveValue } from '../../data/resolve-value';
+import { fillWords } from './fill-words';
+import { isWords } from './is-words';
+import type { HudWordsReader } from '../../menu/menu-data.type';
 import type { HudTextFormat, HudTextSpec } from '../../types/hud-text';
 import type { Scope } from '../engine.type';
 
@@ -11,8 +14,15 @@ const formatNumber = (n: number, format?: HudTextFormat): string => {
   return whole.padStart(digits, pad === 'zero' ? '0' : ' ');
 };
 
-const resolveTextContent = (spec: HudTextSpec, scope: Scope): string => (
-  typeof spec.value === 'string' ? spec.value : formatNumber(resolveValue(spec.value, scope), spec.format)
-);
+const contentOf = ({ value, format }: HudTextSpec, scope: Scope, reader?: HudWordsReader): string => {
+  if (typeof value === 'string') return value;
+  if (isWords(value)) return fillWords(value, { numbers: scope, texts: {} }, reader);
+  return formatNumber(resolveValue(value, scope), format);
+};
+
+const resolveTextContent = (spec: HudTextSpec, scope: Scope, reader?: HudWordsReader): string => {
+  const text = contentOf(spec, scope, reader);
+  return spec.letterCase === 'upper' ? text.toUpperCase() : text;
+};
 
 export { resolveTextContent };

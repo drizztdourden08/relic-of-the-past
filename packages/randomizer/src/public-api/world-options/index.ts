@@ -39,6 +39,7 @@ export { BOTTLE_CONTENTS, BOTTLE_KEY, CURRENCY_ROWS, SHOP_PRICE_BLOCK_KEYS, SHOP
 export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
+export { priceLabelOf } from '../../world/shops/shop-price-native';
 export { defaultShopScope, shopScopeOfValues, shopScopeValues } from '../../world/shops/shop-scope-from-values';
 export type { ShopScope, ShopShuffleMode } from '../../world/shops/shop-scope.type';
 export { SHOP_SHUFFLE_MODES, clampSlotCount, maxSlotCountOf, openedSlotIndicesOf, usesSlotCount } from '../../world/shops/shop-scope';
@@ -46,4 +47,4 @@ export { CANONICAL_SLOTS, SHOP_IDS, SHOP_WORLD_LABELS, STANDARD_SHOP_SLOT_COUNT 
 export type { ShopSlotFacts, ShopWorld } from '../../world/shops/shop-slot-facts';
 export { DEFAULT_OFF_SHOPS, SHOP_MODE_KEY, SHOP_MODE_LABELS, SHOP_SCOPE_OPTION_KEYS, SHOP_SLOT_ROWS, isShopScopeOptionKey } from '../../world/shops/shop-slot-options';
 export type { ShopSlotRow } from '../../world/shops/shop-slot-options';
-export { ALL_SHOP_SLOT_LOCATIONS, MAX_SHOP_SLOT_DEPTH, MIN_SHOP_SLOT_DEPTH, clampDepth, isShopSlotLocation, shopSlotLocationsOf } from '../../world/shops/shop-slots';
+export { ALL_SHOP_SLOT_LOCATIONS, MAX_SHOP_SLOT_DEPTH, MIN_SHOP_SLOT_DEPTH, clampDepth, isShopSlotLocation, shopSlotLocationOf, shopSlotLocationsOf } from '../../world/shops/shop-slots';

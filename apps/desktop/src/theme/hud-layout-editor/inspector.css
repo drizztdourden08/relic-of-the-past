@@ -178,6 +178,14 @@
   border-radius: var(--radius-sm);
 }
 
+.hud-data-variables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  max-height: calc(256 * var(--size-1));
+  overflow-y: auto;
+}
+
 .hud-data-row__expr {
   font-family: var(--font-mono);
   font-size: var(--text-xs);

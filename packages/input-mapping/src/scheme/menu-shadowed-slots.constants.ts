@@ -1,8 +1,10 @@
 /* @layer shared-input @kind constants */
-import type { CoreBindings } from '@rotp/game-data';
+import type { CoreVerb } from './default-modern-bindings/default-modern-bindings.type';
 
-const MENU_CONSUMED_VERBS: readonly (keyof CoreBindings)[] = [
+const MENU_CONSUMED_VERBS: readonly CoreVerb[] = [
   'up', 'down', 'left', 'right', 'pause', 'confirm', 'cancel', 'prevScreen', 'nextScreen',
 ];
 
-export { MENU_CONSUMED_VERBS };
+const CAPTURE_CONSUMED_VERBS: readonly CoreVerb[] = ['up', 'down', 'left', 'right', 'pause'];
+
+export { CAPTURE_CONSUMED_VERBS, MENU_CONSUMED_VERBS };

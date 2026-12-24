@@ -15,7 +15,7 @@
   "haptics.damage-taken.description": "Vibration som skalas efter skadans storlek när spelaren skadas (starkare för mer skada)",
   "section.haptics-actions.title": "Föremål och rörelse",
   "haptics.item-use.label": "Föremålsanvändning",
-  "haptics.item-use.description": "Vibration när föremål används (hammare, hookshot, bomber, medaljonger, spön osv.)",
+  "haptics.item-use.description": "Vibration när föremål används (hammare, hakpil, bomber, medaljonger, stavar osv.)",
   "haptics.dash-vibration.label": "Språngvibration",
   "haptics.dash-vibration.description": "Rytmisk stegvibration vid löpning med Pegasusstövlarna",
   "haptics.environmental-effects.label": "Miljöeffekter",

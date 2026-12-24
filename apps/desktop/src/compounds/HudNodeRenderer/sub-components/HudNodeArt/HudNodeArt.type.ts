@@ -1,18 +1,25 @@
 /* @layer renderer-hud @kind types */
-import type { HudElementSpec, PlacedNode } from '@rotp/hud';
-import type { HudGlyphSpec, HudNodeContent } from '../../HudNodeRenderer.type';
+import type { HudElementSpec, HudWordsReader, PlacedNode, Size } from '@rotp/hud';
+import type { StyleScope } from '../../behavior/hud-node-style.type';
+import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
+import type { HudNodeContent } from '../../HudNodeRenderer.type';
 
 interface HudNodeArtProps {
   placed: PlacedNode;
   scale: number;
   content: HudNodeContent;
   spritesBase: string;
-  dataScope: Readonly<Record<string, number>>;
+  dataScope: StyleScope;
+  words?: HudWordsReader;
+  pressGlyph?: HudMenuDrawing['pressGlyph'];
+  room?: Size;
 }
 
 interface GlyphArtProps {
-  spec: HudGlyphSpec;
+  spec: Extract<HudElementSpec, { type: 'glyph' }>;
   content: HudNodeContent;
+  dataScope: StyleScope;
+  pressGlyph?: HudMenuDrawing['pressGlyph'];
   dimmed: boolean;
   scale: number;
 }
@@ -20,6 +27,7 @@ interface GlyphArtProps {
 interface SlotArtProps {
   spec: Extract<HudElementSpec, { type: 'slot' }>;
   content: HudNodeContent;
+  dataScope: StyleScope;
   dimmed: boolean;
   tile: number;
   scale: number;
@@ -34,4 +42,6 @@ interface SpriteArtProps {
   spritesBase: string;
 }
 
-export type { GlyphArtProps, HudNodeArtProps, SlotArtProps, SpriteArtProps };
+interface SlotGlyphsProps { content: HudNodeContent; scale: number }
+
+export type { GlyphArtProps, HudNodeArtProps, SlotArtProps, SlotGlyphsProps, SpriteArtProps };

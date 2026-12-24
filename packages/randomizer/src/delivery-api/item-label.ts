@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind logic */
-import { getItemByGameId } from '@rotp/game-data';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { receiptJumpText } from '../foreign-items/receipt-jump-text';
 
-const itemLabel = (itemId: number): string => getItemByGameId({ receiveItemId: itemId })?.name
-  ?? receiptJumpText(itemId) ?? `Unknown Item #${itemId}`;
+const itemLabel = (itemId: number): Text =>
+  receiptJumpText(itemId) ?? msg('randomizer:receipt-jump.unknown', { id: String(itemId) });
 
 export { itemLabel };

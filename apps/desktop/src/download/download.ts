@@ -1,9 +1,11 @@
 /* @layer shared-storage @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { LocalizedError } from '@app/storage/localized-error';
 import type { DownloadProgress } from './download.type';
 
 const fetchToBytes = async (url: string, onProgress?: DownloadProgress): Promise<Uint8Array> => {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`);
+  if (!res.ok) throw new LocalizedError(msg('errors:download.failed', { status: String(res.status) }));
   const total = Number(res.headers.get('content-length')) || null;
   if (!res.body || !onProgress) return new Uint8Array(await res.arrayBuffer());
 

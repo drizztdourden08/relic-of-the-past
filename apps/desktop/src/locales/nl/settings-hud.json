@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Positie van de tellers voor rupees, bommen, pijlen en sleutels ten opzichte van het scherm.",
   "hud-countdown-style.label": "Afteltimer",
   "hud-countdown-style.description": "Hoe de aftelling voor gebeurtenissen met tijdslimiet, zoals het graafspel of de superbom, wordt getekend.",
+  "hud-streamer-mode.label": "Streamermodus",
+  "hud-streamer-mode.description": "Verbergt serveradressen, kamercodes en namen van andere spelers over het spel. De Relic-HUD verhuist naar een paneel naast het beeld.",
   "section.hud-dialog.title": "Dialoogvak",
   "section.hud-dialog-box.title": "Vak",
   "dialog-box.label": "Vak",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "Kaartlabels",
   "lang-map-labels.description": "Labels van de dungeonkaart en de verdiepingen in de taal. Uit toont de US-graphics.",
   "lang-ending-credits.label": "Einde en aftiteling",
-  "lang-ending-credits.description": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics."
+  "lang-ending-credits.description": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics.",
+  "hud-layout.label": "Lay-out",
+  "hud-layout.description": "De lay-out van de moderne HUD in het spel. Die wordt bij het actieve besturingsprofiel bewaard."
 }

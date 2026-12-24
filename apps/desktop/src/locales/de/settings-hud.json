@@ -75,12 +75,14 @@
   "section.hud-main.title": "Haupt-HUD",
   "hud-heart-mode.label": "Herzstil",
   "hud-heart-mode.description": "Wie Lebensherzen gezeichnet werden. Weich füllt Teilherzen allmählich statt in 4 Schritten.",
-  "hud-magic-mode.label": "Magieanzeige",
+  "hud-magic-mode.label": "Magieleiste",
   "hud-magic-mode.description": "Wie die Magieleiste dargestellt wird. Exakt zeigt den wahren Wert statt auf 1/8 zu runden.",
   "hud-count-layout.label": "Zähler-Layout",
   "hud-count-layout.description": "Position der Zähler für Rubine, Bomben, Pfeile und Schlüssel relativ zum Bildschirm.",
   "hud-countdown-style.label": "Countdown-Timer",
   "hud-countdown-style.description": "Wie der Countdown für zeitgesteuerte Ereignisse, etwa das Grabspiel oder die Superbombe, gezeichnet wird.",
+  "hud-streamer-mode.label": "Streamer-Modus",
+  "hud-streamer-mode.description": "Verbirgt Serveradressen, Raumcodes und die Namen anderer Spieler im Spielbild. Das Relic-HUD zieht in eine Leiste neben dem Bild um.",
   "section.hud-dialog.title": "Dialogfeld",
   "section.hud-dialog-box.title": "Feld",
   "dialog-box.label": "Feld",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "Kartenbeschriftungen",
   "lang-map-labels.description": "Beschriftungen der Dungeonkarte und der Etagen in der Sprache. Aus zeigt die US-Grafiken.",
   "lang-ending-credits.label": "Abspann und Credits",
-  "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken."
+  "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Das Layout des modernen HUD im Spiel. Es wird mit dem aktiven Steuerungsprofil gespeichert."
 }

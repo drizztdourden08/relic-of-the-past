@@ -2,12 +2,15 @@
 import { MENU_FORM, nameCatalog } from '@rotp/languages';
 import type { PackNameValue } from '@rotp/languages';
 import type { PackCell } from '../pack-cells.type';
+import { isBlankText } from './is-blank-text';
 
 const valueCellsOf = (language: string, key: string, { base, forms }: PackNameValue): PackCell[] => {
-  const menu = nameCatalog.find(key)?.menuSlots.length ? forms?.[MENU_FORM] : undefined;
+  const hasMenuCell = Boolean(nameCatalog.find(key)?.menuSlots.length);
+  const shown = Object.entries(forms ?? {})
+    .filter(([form, text]) => isBlankText(text) || (hasMenuCell && form === MENU_FORM));
   return [
     ...(base === undefined ? [] : [{ key, language, text: base }]),
-    ...(menu === undefined ? [] : [{ key, language, form: MENU_FORM, text: menu } as const]),
+    ...shown.map(([form, text]) => ({ key, language, form, text })),
   ];
 };
 

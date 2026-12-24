@@ -2,6 +2,10 @@
 import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
 import type { HudCountdownSpec } from '../hud-countdown';
+import type {
+  HudBarSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
+} from '../hud-interact';
+import type { HudPartSpec } from '../hud-part';
 import type { HudShapeSpec } from '../hud-shape';
 import type { HudTextSpec } from '../hud-text';
 import type { Value } from '../hud-value';
@@ -10,23 +14,31 @@ import type { HudNode } from './hud-node.type';
 
 type HudGlyphPosition = SdlButtonName | SdlAxisName | 'DPAD';
 
-interface HudRepeatSpec { type: 'repeat'; count: Value; item?: string; child: HudNode }
+interface HudRepeatSpec { type: 'repeat'; count?: Value; list?: HudList; item?: string; child: HudNode }
+
+interface HudDataPicture { from: 'data'; name: string }
 
 interface HudSwitchCase { when: string; node: HudNode }
 
 interface HudSwitchSpec { type: 'switch'; cases: HudSwitchCase[]; otherwise?: HudNode }
 
 type HudElementSpec =
-  | { type: 'glyph'; position?: HudGlyphPosition; slot?: number; pack?: string }
-  | { type: 'slot'; index: number }
-  | { type: 'sprite'; file: string; box?: { w: number; h: number } }
+  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; pack?: string }
+  | { type: 'slot'; index: Value }
+  | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number }; outline?: boolean }
   | { type: 'spacer' }
   | HudTextSpec
   | HudButtonSpec
   | HudShapeSpec
   | HudCountdownSpec
   | HudRepeatSpec
-  | HudSwitchSpec;
+  | HudSwitchSpec
+  | HudPageOutletSpec
+  | HudLinkSpec
+  | HudBarSpec
+  | HudHeroSpec
+  | HudSnapshotSpec
+  | HudPartSpec;
 
 interface HudElement extends HudBox {
   kind: 'element';
@@ -34,4 +46,6 @@ interface HudElement extends HudBox {
   fit?: 'contain';
 }
 
-export type { HudElement, HudElementSpec, HudGlyphPosition, HudRepeatSpec, HudSwitchCase, HudSwitchSpec };
+export type {
+  HudDataPicture, HudElement, HudElementSpec, HudGlyphPosition, HudRepeatSpec, HudSwitchCase, HudSwitchSpec,
+};

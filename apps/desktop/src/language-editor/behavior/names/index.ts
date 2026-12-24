@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind barrel */
 export { fitStatusText } from './fit-status-text';
+export { formLabelOf } from './form-label-of';
 export type { NameIssue } from './name-drafts.type';
 export { nameKeyOf } from './name-key-of';
 export { nameProblemOf } from './name-problem-of';

@@ -1,0 +1,97 @@
+/* @layer renderer-components @kind style */
+.save-studio__flags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  box-sizing: border-box;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: var(--space-md);
+}
+
+.save-studio__flags-search {
+  flex: 1;
+  min-inline-size: var(--size-224);
+}
+
+.save-studio__flags-body {
+  display: flex;
+  flex: 1;
+  gap: var(--space-lg);
+  min-block-size: 0;
+}
+
+.save-studio__flags-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.save-studio__flags-rows {
+  flex: 1;
+  min-block-size: var(--size-320);
+}
+
+.save-studio__flags-row {
+  display: grid;
+  grid-template-columns: var(--size-128) minmax(0, 2fr) minmax(0, 1fr) var(--size-80);
+  gap: var(--space-sm);
+  align-items: center;
+  inline-size: 100%;
+  padding-inline: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.save-studio__flags-row--head {
+  flex: none;
+  padding-block: var(--space-xs);
+  color: var(--c-text-faint);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  border-block-end: var(--border-width-thin) solid var(--c-hairline);
+}
+
+.save-studio__flags-row[data-empty] {
+  color: var(--c-text-faint);
+}
+
+.save-studio__flags-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-studio__flags-cell--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.save-studio__flags-cell--faint {
+  color: var(--c-text-faint);
+}
+
+.save-studio__flags-row[data-changed] .save-studio__flags-cell--value {
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--c-warning);
+  text-decoration-thickness: var(--border-width-thick);
+}
+
+.save-studio__flags-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-inline-size: 0;
+  overflow-y: auto;
+}
+
+.save-studio__flags-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+}

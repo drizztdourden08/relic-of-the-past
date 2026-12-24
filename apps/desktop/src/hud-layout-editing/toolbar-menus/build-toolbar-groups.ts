@@ -1,5 +1,8 @@
 /* @layer renderer-components @kind logic */
 import columnsIcon from '@iconify-icons/lucide/columns';
+import menuBookIcon from '@iconify-icons/lucide/book-open';
+import puzzleIcon from '@iconify-icons/lucide/puzzle';
+import ringIcon from '@iconify-icons/lucide/circle-dashed';
 import rowsIcon from '@iconify-icons/lucide/rows';
 import layersIcon from '@iconify-icons/lucide/layers';
 import gridIcon from '@iconify-icons/lucide/grid-3x3';
@@ -12,9 +15,11 @@ import gitBranchIcon from '@iconify-icons/lucide/git-branch';
 import zapIcon from '@iconify-icons/lucide/zap';
 import timerIcon from '@iconify-icons/lucide/timer';
 import {
-  newButton, newContainer, newCountdown, newElement, newGrid, newOverlap, newRepeat, newSwitch, newText,
+  newButton, newContainer, newCountdown, newElement, newGrid, newOverlap, newRepeat, newRing, newSwitch, newText,
 } from '../new-node';
 import { menuIcon } from './menu-icon';
+import { menuItems } from './menu-items';
+import { partItems } from './part-items';
 import type { MenuNode } from '@drizztdourden08/tessera/composites';
 import type { MenuDeps, ToolbarGroup } from './toolbar-menus.type';
 
@@ -23,6 +28,7 @@ const containerItems = (deps: MenuDeps): MenuNode[] => ([
   { id: 'column', icon: menuIcon(rowsIcon), label: deps.t('hud-editing:toolbar.column'), onSelect: () => deps.insert(newContainer('column')) },
   { id: 'overlay', icon: menuIcon(layersIcon), label: deps.t('hud-editing:toolbar.overlay'), onSelect: () => deps.insert(newOverlap()) },
   { id: 'grid', icon: menuIcon(gridIcon), label: deps.t('hud-editing:toolbar.grid'), onSelect: () => deps.insert(newGrid()) },
+  { id: 'ring', icon: menuIcon(ringIcon), label: deps.t('hud-editing:toolbar.ring'), onSelect: () => deps.insert(newRing()) },
 ]);
 
 const dynamicsItems = (deps: MenuDeps): MenuNode[] => ([
@@ -44,6 +50,8 @@ const buildToolbarGroups = (deps: MenuDeps): ToolbarGroup[] => [
     }],
   },
   { key: 'dynamics', icon: zapIcon, label: deps.t('hud-editing:toolbar.dynamics'), items: dynamicsItems(deps) },
+  { key: 'menu', icon: menuBookIcon, label: deps.t('hud-editing:toolbar.menu'), items: menuItems(deps) },
+  { key: 'parts', icon: puzzleIcon, label: deps.t('hud-editing:toolbar.parts'), items: partItems(deps) },
 ];
 
 export { buildToolbarGroups };

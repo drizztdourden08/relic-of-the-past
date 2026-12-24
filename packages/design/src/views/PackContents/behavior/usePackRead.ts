@@ -4,17 +4,16 @@ import type { PackSource } from '../../../packs/pack-source.type';
 import type { PackRead } from '../PackContents.type';
 
 const usePackRead = <T,>(source: PackSource, read: (source: PackSource) => Promise<T>): PackRead<T> => {
-  const [state, setState] = useState<PackRead<T>>({ data: null, error: null, loading: true });
+  const [state, setState] = useState<PackRead<T>>({ data: null, failure: null, loading: true });
 
   useEffect(() => {
     let live = true;
-    setState({ data: null, error: null, loading: true });
+    setState({ data: null, failure: null, loading: true });
     read(source).then(
-      (data) => { if (live) setState({ data, error: null, loading: false }); },
+      (data) => { if (live) setState({ data, failure: null, loading: false }); },
       (cause: unknown) => {
         if (!live) return;
-        const error = cause instanceof Error ? cause.message : 'The pack could not be read.';
-        setState({ data: null, error, loading: false });
+        setState({ data: null, failure: { cause }, loading: false });
       },
     );
     return () => { live = false; };

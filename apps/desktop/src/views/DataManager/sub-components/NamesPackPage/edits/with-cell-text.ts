@@ -14,6 +14,7 @@ const withCellText = (pack: NamePack, { key, language, form, text }: PackCell): 
   const found = pack.languages.find((one) => one.key === language);
   if (!found) return pack;
   const value = pack.values[language]?.[key];
+  if (form !== undefined && form !== MENU_FORM) return pack;
   if (form === MENU_FORM) return (value?.forms?.[form] ?? '') === text ? pack : withMenuWord(pack, language, key, text);
   return (value?.base ?? '') === text ? pack : withNameValue(pack, found, key, text);
 };

@@ -15,7 +15,7 @@
 
 static bool g_wanted_hud_hidden;
 static bool g_wanted_pause_hidden;
-// The message box needs no mask and no repaint: Text_ShouldSuppressDraw asks HudOverride_DialogHidden
+// The message box needs no mask: Text_ShouldSuppressDraw asks HudOverride_DialogHidden
 // on every upload, so the wanted value is read live and reconciled at each ask.
 static bool g_wanted_dialog_hidden;
 
@@ -59,6 +59,21 @@ static void BlankLivePauseTiles(void) {
   }
 }
 
+// The save menu (interface submodule 11) clears flag_update_hud_in_nmi on every frame, so the masked
+// copy in NMI never runs while it is up. A state loaded straight into that menu carries its own HUD
+// tiles in VRAM and would keep them on screen under the host's HUD, so they are blanked here instead.
+enum { kInterfaceSub_SaveMenu = 11,
+       kHudTileCount = 165 };
+
+static void BlankLiveHudTilesInSaveMenu(void) {
+  if (main_module_index != MODULE_MENU || submodule_index != kInterfaceSub_SaveMenu) return;
+  uint16 *vram = &g_zenv.vram[word_7E0219];
+  for (int i = 0; i < kHudTileCount; i++) {
+    if (vram[i] != 0x207f)
+      vram[i] = 0x207f;
+  }
+}
+
 void HudOverride_Sync(void) {
   bool allowed = HudOverride_Allowed();
 
@@ -70,6 +85,7 @@ void HudOverride_Sync(void) {
     g_hud_hide_mask = hud;
     flag_update_hud_in_nmi++;
   }
+  if (hud == HUD_HIDE_ALL) BlankLiveHudTilesInSaveMenu();
 
   uint8 pause = (g_wanted_pause_hidden && allowed) ? PAUSE_HIDE_ALL : 0;
   if (g_dev_pause_mask >= 0) pause = (uint8)g_dev_pause_mask;

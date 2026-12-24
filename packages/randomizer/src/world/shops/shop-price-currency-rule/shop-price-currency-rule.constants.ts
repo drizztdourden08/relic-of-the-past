@@ -1,4 +1,6 @@
 /* @layer shared-game @kind constants */
-const RETRO_ARROWS_NOTE = 'Off while retro bow is on: there are no arrows to pay with';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const RETRO_ARROWS_NOTE = msg('randomizer-world:shop.arrows-off');
 
 export { RETRO_ARROWS_NOTE };

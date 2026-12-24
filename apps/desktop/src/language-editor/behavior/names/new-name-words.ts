@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind logic */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import type { NewNameFormWords } from '@rotp/design/packs';
+import type { AddNameFormWords } from '@rotp/design/packs';
 
-const newNameWords = (t: I18n['t']): NewNameFormWords => ({
+const newNameWords = (t: I18n['t']): AddNameFormWords => ({
   name: t('language-editor:names.new-value'),
   key: t('language-editor:names.new-key'),
   keyHint: t('language-editor:names.new-key-hint'),

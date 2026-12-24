@@ -13,7 +13,7 @@ import { DialogRows } from '@app/compounds/DialogRows';
 
 const Mounted = (props: ComponentProps<typeof DialogRows>) => <DialogRows {...props} />;
 `,
-  propsHash: '8b1be8b2e24ee2ae',
+  propsHash: 'dea1e0baacf06d3a',
 } satisfies ComponentUsage;
 
 export { usage };

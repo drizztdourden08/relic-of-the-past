@@ -31,6 +31,8 @@ void GameHook_ModuleFrameEnd(void) {
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its
   // own gate and is a no-op on every frame the menu is not up.
   HostMenu_HidePlayerOam();
+  // The gear the host menu may offer again after it is taken off; it resolves the same gate.
+  HostMenu_RecordOwnedGear();
   // Retires the room's hand spawners once a hand is defeated; a no-op while its gate bit is clear.
   WallmasterGate_FrameEnd();
 
@@ -47,6 +49,8 @@ void GameHook_ModuleFrameEnd(void) {
 
   // Close the frame for the dialog presence latch: a message is up when the engine ran during it.
   DialogPresence_FrameEnd();
+  DialogSuppress_GameOverFrameEnd();
+  DialogShowNative_FrameEnd();
 
   // Pure C-side repair under its own gate (kFeatures3_ReceiptMessages), which runs even
   // when developer tools are off, ahead of the host-call gate below.

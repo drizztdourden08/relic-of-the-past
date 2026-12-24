@@ -15,7 +15,7 @@ const StoreSignIn = (props: StoreSignInProps) => {
 
   return (
     <Stack gap="lg" align="center" className="store-sign-in">
-      <HookshopHighlight pixelSize={HIGHLIGHT_PIXEL} className="store-sign-in__art" />
+      <HookshopHighlight label={t('views-store:highlight.label')} pixelSize={HIGHLIGHT_PIXEL} className="store-sign-in__art" />
       {waitingLink
         ? <Box className="store-sign-in__callout"><Text as="p">{t('views-store:signIn.waitingLink')}</Text></Box>
         : <Text as="p" className="store-sign-in__lead">{t('views-store:signIn.lead')}</Text>}

@@ -24,7 +24,6 @@ const BoxModelField = (props: BoxModelFieldProps) => {
     onPadding(next === undefined ? undefined : { top: next, right: next, bottom: next, left: next });
   };
 
-  const readOnlyMargin = (side: Side): boolean => marginLocked || OFFSET_SIDES.includes(side);
   const marginNote = marginLocked
     ? t('hud-editor:box-model-field.note.screen')
     : t('hud-editor:box-model-field.note.offset');
@@ -39,8 +38,8 @@ const BoxModelField = (props: BoxModelFieldProps) => {
             className={`hud-box-model__edge hud-box-model__edge--${side}`}
             label={t('hud-editor:box-model-field.cell.margin', { side })}
             value={margin?.[side]}
-            readOnly={readOnlyMargin(side)}
-            title={readOnlyMargin(side) ? marginNote : undefined}
+            readOnly={marginLocked}
+            title={marginLocked || OFFSET_SIDES.includes(side) ? marginNote : undefined}
             onChange={(next) => onMargin(edgeWith(margin, side, next))}
           />
         ))}

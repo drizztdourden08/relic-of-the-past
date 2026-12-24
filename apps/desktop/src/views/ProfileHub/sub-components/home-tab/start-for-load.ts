@@ -9,7 +9,12 @@ import { TOAST_DURATION_MS } from './home-tab.constants';
 const refusalOf = (buffer: ArrayBuffer | null, t: I18n['t']): string | null => {
   if (!buffer) return t('profiles:home.load.unreadable');
   const verdict = checkLoadable(buffer);
-  return verdict.ok ? null : t('profiles:home.load.stale', { reason: verdict.message });
+  if (verdict.ok) return null;
+  if (verdict.reason === 'not-a-state') return t('profiles:home.load.stale', { reason: t('profiles:home.load.reason.not-a-state') });
+  const reason = verdict.stamp
+    ? t('profiles:home.load.reason.other-format', { app: verdict.stamp.app })
+    : t('profiles:home.load.reason.unknown-format');
+  return t('profiles:home.load.stale', { reason });
 };
 
 const startForLoad = async (buffer: ArrayBuffer | null, isGameRunning: boolean, onStartGame: () => void, t: I18n['t']): Promise<boolean> => {

@@ -1,7 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Text } from '@drizztdourden08/tessera/primitives';
 import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
-import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { EditorStepContext } from '@app/hud-layout-editing/editor-step';
 import { GridSolveContext } from '@app/hud-layout-editing/grid-solve';
 import { SlotSchemeContext } from '@app/hud-layout-editing/slot-scheme';
@@ -16,8 +15,8 @@ const InspectorRail = (props: InspectorRailProps) => {
   const t = useT();
   const { editor } = props;
   const {
-    glyphs, draft, edits, layout, packId, sample, gridSolve, flexSlots, positions,
-    createPack, deletePack, selected, validation,
+    glyphs, draft, edits, actions, layout, packId, sample, gridSolve, flexSlots, positions,
+    createPack, deletePack, selected, validation, partView, partTools,
   } = editor;
   const editorStep = useHudEditorViewStore((s) => s.editorStep);
 
@@ -29,7 +28,9 @@ const InspectorRail = (props: InspectorRailProps) => {
             <FlexSlotContext.Provider value={flexSlots}>
               <NodeInspector
                 node={selected}
-                doc={draft.draft}
+                doc={editor.doc}
+                drawn={partView.stage.root.doc}
+                parts={partTools}
                 onPatch={(patch) => { if (edits.selectedId) edits.patch(edits.selectedId, patch); }}
                 onDrop={edits.drop}
                 scope={sample.dataScope}
@@ -60,14 +61,10 @@ const InspectorRail = (props: InspectorRailProps) => {
       <PresetBar
         layouts={draft.layouts}
         draft={layout}
-        dirty={draft.dirty}
         busy={draft.busy}
-        errors={validation.errors}
-        onStartFrom={draft.startFrom}
-        onRename={draft.rename}
-        onSave={() => { void draft.save(); }}
-        onSaveAs={() => { void draft.saveAs(t('hud-editor:inspector.copy-name', { name: layoutLabel(layout, t) })); }}
-        onReset={draft.reset}
+        onOpen={actions.open}
+        onRename={actions.naming.askRename}
+        onDelete={actions.remove}
       />
     </>
   );

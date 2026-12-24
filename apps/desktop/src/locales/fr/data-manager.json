@@ -50,7 +50,7 @@
   "option-tabs.items": "Objets",
   "option-tabs.minigames": "Mini-jeux",
   "option-tabs.panel": "options du randomizer",
-  "option-tabs.pond": "Fontaines de fées",
+  "option-tabs.pond": "Fontaines des fées",
   "option-tabs.pool": "Réserve d'objets",
   "option-tabs.shops": "Boutiques",
   "option-tabs.timer": "Minuteur",
@@ -92,7 +92,7 @@
   "profile-detail.randomizer.title-all": "Toutes les options",
   "profile-detail.randomizer.title-changed": "Options modifiées par rapport à la valeur par défaut",
   "profile-detail.run.archipelia": "Archipelia",
-  "profile-detail.run.death-link": "Death Link",
+  "profile-detail.run.death-link": "DeathLink",
   "profile-detail.run.local": "Local",
   "profile-detail.run.name": "Nom",
   "profile-detail.run.none": "Aucun",
@@ -230,6 +230,7 @@
   "settings-sections.label.hide-space-beyond-walls": "Masquer l'espace derrière les murs",
   "settings-sections.label.hud-count-layout": "Disposition des compteurs",
   "settings-sections.label.hud-countdown-style": "Style du compte à rebours",
+  "settings-sections.label.hud-streamer-mode": "Mode streamer",
   "settings-sections.label.hud-heart-mode": "Cœurs",
   "settings-sections.label.hud-magic-mode": "Jauge de magie",
   "settings-sections.label.hud-mode": "HUD",
@@ -409,7 +410,7 @@
   "names-from-patch.row-mixed": "{label}, lignes : {seen}. Le patch ne l'écrit pas partout de la même façon.",
   "names-from-patch.need-sets": "Choisissez d'abord les deux jeux.",
   "names-from-patch.need-names": "Cochez au moins un nom.",
-  "name-layers.export":"Exporter",
+  "name-layers.export": "Exporter",
   "name-layers.profile": "Profil",
   "name-layers.layers": "Couches, celle du haut gagne",
   "name-layers.pack-meta": "pack de noms, {count, plural, one {# nom} other {# noms}}, {found} dans ce jeu",
@@ -467,5 +468,6 @@
   "package-names.need-set": "Choisissez d'abord un jeu de langue.",
   "package-names.need-title": "Donnez un titre au pack.",
   "package-names.need-names": "Ce jeu ne contient aucun nom.",
-  "package-names.need-change": "Aucun nom de ce jeu n'a encore été changé. Changez-en un d'abord ou choisissez \"Tous les noms\"."
+  "package-names.need-change": "Aucun nom de ce jeu n'a encore été changé. Changez-en un d'abord ou choisissez \"Tous les noms\".",
+  "lobby.seats-free": "{free} places libres sur {total}"
 }

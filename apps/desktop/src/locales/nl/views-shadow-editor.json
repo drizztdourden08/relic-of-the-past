@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-hoek",
   "elements.pointLight": "Puntlicht",
   "elements.areaLight": "Vlaklicht",
-  "elements.empty": "Geen elementen op dit scherm"
+  "elements.empty": "Geen elementen op dit scherm",
+  "heightLevels.low": "Laag",
+  "heightLevels.mid": "Midden",
+  "heightLevels.high": "Hoog",
+  "heightLevels.wall": "Muur"
 }

@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { CheckId, ShopSeamKind, ShopSlotPosition, ItemId, RegionId } from '@rotp/game-data';
 import type { LocationKey, ShelfSide } from '../location-key';
 
@@ -35,7 +36,7 @@ interface ShopSlotLocation {
 interface ShopSlotRow {
   slot: ShopSlotFacts;
   key: string;
-  label: string;
+  label: Message;
   defaultOn: boolean;
   canonicalIndex: number;
 }

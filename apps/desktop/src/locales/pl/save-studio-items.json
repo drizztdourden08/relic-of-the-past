@@ -1,0 +1,14 @@
+{
+  "tab.label": "Przedmioty",
+  "change.fill": "Wypełnij wszystko",
+  "change.clear": "Wyczyść wszystko",
+  "change.max": "Liczniki na maksimum",
+  "bulk.hint": "Kliknij pole, aby przechodzić przez jego poziomy. Prawy przycisk otwiera listę.",
+  "section.counters": "Liczniki",
+  "section.range": "Poza zakresem gry",
+  "counter.hearts": "Serca",
+  "counter.health": "Zdrowie",
+  "counter.of": "z {max}",
+  "counter.max": "Maks.",
+  "menu.label": "Poziomy"
+}

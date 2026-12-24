@@ -8,9 +8,11 @@ type PauseSection =
 type PauseState =
   | { phase: 'closed' }
   | { phase: 'browsing'; screen: PauseScreen; section: PauseSection; cursor: number }
+  | { phase: 'assigning'; screen: PauseScreen; section: PauseSection; cursor: number; target: AssignTarget }
   | { phase: 'closing'; via: 'continue' | 'save-quit' };
 
 type BrowsingState = Extract<PauseState, { phase: 'browsing' }>;
+type AssigningState = Extract<PauseState, { phase: 'assigning' }>;
 
 type PauseEvent =
   | { type: 'opened' } | { type: 'closed' } | { type: 'pause' }
@@ -29,6 +31,7 @@ interface PauseContext {
   gear: { sword: number; shield: number; mail: number; bow?: number };
   ownedMax: { sword: number; shield: number; mail: number; bow?: number };
   activeItem?: number;
+  slotCount?: number;
 }
 
 type AssignTarget =
@@ -102,7 +105,7 @@ type ConfirmPlan =
 type SlotAssignments = Readonly<Record<SlotIndex, SlotAssignment>>;
 
 export type {
-  AssignPlan, AssignTarget, BrowsingState, ConfirmPlan, ConfirmTarget, ConfirmVerb, CursorPos, GearKind,
+  AssignPlan, AssignTarget, AssigningState, BrowsingState, ConfirmPlan, ConfirmTarget, ConfirmVerb, CursorPos, GearKind,
   GearLadderKind, GearTierCell, GridPoint, ItemCell, NavigationEvent, PauseContext, PauseEvent, PauseNameKey, PauseScreen,
   PauseSection, PauseState, RowCell, RowSegment, SlotAssignments,
 };

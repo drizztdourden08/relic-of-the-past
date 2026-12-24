@@ -1,0 +1,14 @@
+{
+  "tab.label": "アイテム",
+  "change.fill": "すべて入手",
+  "change.clear": "すべて消去",
+  "change.max": "カウンターを最大に",
+  "bulk.hint": "マスをクリックすると段階が切り替わります。右クリックで一覧を開きます。",
+  "section.counters": "カウンター",
+  "section.range": "ゲームの範囲外",
+  "counter.hearts": "ハート",
+  "counter.health": "体力",
+  "counter.of": "{max} まで",
+  "counter.max": "最大",
+  "menu.label": "段階"
+}

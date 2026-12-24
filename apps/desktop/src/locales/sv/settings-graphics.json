@@ -22,9 +22,9 @@
   "colored-rupees.description": "Visa rupier som ligger i världen som enkla färgade juveler, en färg per värde, i stället för bilden med beloppet bredvid",
   "item-sheen.label": "Föremålsglans",
   "item-sheen.description": "Låt föremål som ligger i världen fånga ljuset ungefär varje sekund, så att ett föremål på golvet syns mot omgivningen",
-  "section.enhancements-indoor.title": "Inomhus / Grottor",
+  "section.enhancements-indoor.title": "Inomhus / Fängelsehålor",
   "hide-space-beyond-walls.label": "Dölj utrymmet bortom väggar",
-  "hide-space-beyond-walls.description": "Svärta ner utrymmet bortom väggarna i ett hus, en grotta eller Sanctuary. Själva rummet och grottorna påverkas inte",
+  "hide-space-beyond-walls.description": "Svärta ner utrymmet bortom väggarna i ett hus, en grotta eller Helgedomen. Själva rummet och fängelsehålorna påverkas inte",
   "section.appearance.title": "Utseende",
   "link-sprite.label": "Spelarsprite",
   "link-sprite.description": "Välj en egen spelarsprite från ditt bibliotek."

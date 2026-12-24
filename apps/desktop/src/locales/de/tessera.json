@@ -50,6 +50,7 @@
   "common.waitSeconds": "{seconds} s",
   "common.waitMinutes": "{seconds, plural, =0 {{minutes} min} other {{minutes} min {seconds} s}}",
   "common.send": "Senden",
+  "common.sending": "Wird gesendet",
   "common.command": "Befehl",
   "common.history": "Verlauf",
   "common.clear": "leeren",
@@ -519,6 +520,8 @@
   "stepper.steps": "Schritte",
   "stepper.stepOf": "Schritt {step} von {total}",
   "stepper.done": "Fertig",
+  "stepper.complete": "Abgeschlossen",
+  "stepper.notStarted": "Nicht begonnen",
   "stepper.needsAttention": "Erfordert Aufmerksamkeit",
   "stepper.changedCount": "{count} geändert",
   "windows.fullscreen": "Vollbild",
@@ -811,5 +814,8 @@
   "table.groupedLine": "Gruppiert nach: {labels}",
   "records.alsoHolds": "Enthält außerdem, unbearbeitet: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab."
+  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab.",
+  "common.sending": "Wird gesendet",
+  "stepper.complete": "Abgeschlossen",
+  "stepper.notStarted": "Nicht begonnen"
 }

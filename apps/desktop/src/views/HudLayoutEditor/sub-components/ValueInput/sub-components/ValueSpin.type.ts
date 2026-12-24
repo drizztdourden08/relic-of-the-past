@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 interface ValueSpinProps {
   named: string;
-  stepBy: (dir: 1 | -1) => void;
+  stepBy: (dir: number) => void;
 }
 
 export type { ValueSpinProps };

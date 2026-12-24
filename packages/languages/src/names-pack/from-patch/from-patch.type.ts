@@ -30,6 +30,8 @@ type ProposalSource = {
   rules: GrammarRules;
 };
 
+type WinningForms = { value: NameValue; forms: Record<string, string>; seen: number; mixed: boolean };
+
 type FormCheck = {
   form: string;
   current: NameValue;
@@ -37,4 +39,4 @@ type FormCheck = {
   rules: GrammarRules;
 };
 
-export type { FormCheck, NameProposal, NameSighting, PatchNames, ProposalSource, VoteTally, Votes, VoteWinner };
+export type { FormCheck, NameProposal, NameSighting, PatchNames, ProposalSource, VoteTally, Votes, VoteWinner, WinningForms };

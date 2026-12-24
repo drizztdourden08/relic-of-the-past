@@ -1,7 +1,10 @@
 /* @layer tests @kind test */
 import type { ItemKey, ProgressiveFamilyId, ProgressiveSetting } from '@rotp/randomizer';
-import { ITEM, buildOptionsSnapshot, generatePlacement, buildFillWorld, fillOptionsFromSnapshot, ProgressiveTierError, NPC_SCOPE_LOCATIONS, WORLD_ITEM_SCOPE_LOCATIONS, defaultProgressiveSetting, progressiveValuesOf } from '@rotp/randomizer';
+import { ITEM, buildOptionsSnapshot, generatePlacement, buildFillWorld, fillOptionsFromSnapshot, ProgressiveTierError, NPC_SCOPE_LOCATIONS, WORLD_ITEM_SCOPE_LOCATIONS, defaultProgressiveSetting, progressiveValuesOf, setOptionTextResolver } from '@rotp/randomizer';
 import { describe, expect, it } from 'vitest';
+import { i18n } from '../hud/test-i18n';
+
+setOptionTextResolver(i18n.text);
 
 const SEEDS = 30;
 

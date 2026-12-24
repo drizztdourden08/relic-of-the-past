@@ -1,7 +1,9 @@
 /* @layer shared-types @kind types */
+import type { BasedOn } from '@rotp/game-data';
+import type { HudMenu, HudQuickMenu } from '../hud-menu';
 import type { HudContainer } from '../hud-node';
-
-type HudScreenRoot = HudContainer;
+import type { HudNotices } from '../hud-notices';
+import type { HudPart } from '../hud-part';
 
 type HudClusterReveal = 'always' | 'on-change' | 'never';
 
@@ -10,9 +12,16 @@ interface HudLayout {
   name: string;
   builtIn: boolean;
   basedOn?: string;
+  credit?: BasedOn;
   glyphPack?: string;
   inGameplay?: HudClusterReveal;
-  screen: HudScreenRoot;
+  screen: HudContainer;
+  notices?: HudNotices;
+  streamer?: HudContainer;
+  menu?: HudMenu;
+  quick?: HudQuickMenu;
+  palette?: Record<string, string>;
+  parts?: Record<string, HudPart>;
 }
 
-export type { HudClusterReveal, HudLayout, HudScreenRoot };
+export type { HudClusterReveal, HudLayout };

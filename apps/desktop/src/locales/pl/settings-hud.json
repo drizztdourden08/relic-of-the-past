@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Położenie liczników rupii, bomb, strzał i kluczy względem ekranu.",
   "hud-countdown-style.label": "Zegar odliczania",
   "hud-countdown-style.description": "Jak rysowane jest odliczanie zdarzeń czasowych, takich jak gra w kopanie lub superbomba.",
+  "hud-streamer-mode.label": "Tryb streamera",
+  "hud-streamer-mode.description": "Ukrywa adresy serwerów, kody pokojów i imiona innych graczy na obrazie gry. HUD Relic przenosi się do panelu obok obrazu.",
   "section.hud-dialog.title": "Okno dialogowe",
   "section.hud-dialog-box.title": "Okno",
   "dialog-box.label": "Okno",
@@ -154,11 +156,13 @@
   "lang-menu-screens.label": "Ekrany wyboru pliku",
   "lang-menu-screens.description": "Wybór pliku, wpisywanie imienia, kopiowanie i usuwanie w danym języku. Wyłączone pokazuje grafiki US.",
   "ja-file-select-style.label": "Styl japońskiego wyboru pliku",
-  "ja-file-select-style.description": "Ekran wyboru pliku używa układu japońskiego cartridge'a. Tekst nadal podąża za językiem. Wymaga japońskiego ROM-u.",
+  "ja-file-select-style.description": "Ekran wyboru pliku używa układu japońskiego kartridża. Tekst nadal podąża za językiem. Wymaga japońskiego ROM-u.",
   "lang-pause-words.label": "Słowa w HUD i pauzie",
   "lang-pause-words.description": "Słowa w menu pauzy, nagłówki okien i podpis nad sercami. Wyłączone pokazuje grafiki US.",
   "lang-map-labels.label": "Podpisy map",
   "lang-map-labels.description": "Podpisy map lochów i pięter w danym języku. Wyłączone pokazuje grafiki US.",
   "lang-ending-credits.label": "Zakończenie i napisy końcowe",
-  "lang-ending-credits.description": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US."
+  "lang-ending-credits.description": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US.",
+  "hud-layout.label": "Układ",
+  "hud-layout.description": "Układ nowoczesnego HUD pokazywany w grze. Jest zapisywany z aktywnym profilem sterowania."
 }

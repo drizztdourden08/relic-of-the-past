@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "To nie jest prawidłowy plik sprite'a ZSPR.",
   "msu.trackNotFound": "Nie znaleziono utworu: {file}",
   "msu.noTracks": "Nie znaleziono utworów do zainstalowania.",
-  "import.failed": "Import nie powiódł się."
+  "import.failed": "Import nie powiódł się.",
+  "download.failed": "Pobieranie nie powiodło się: HTTP {status}"
 }

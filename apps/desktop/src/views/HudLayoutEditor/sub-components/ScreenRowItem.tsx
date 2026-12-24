@@ -1,0 +1,37 @@
+/* @layer renderer-components @kind component */
+import ellipsisIcon from '@iconify-icons/lucide/ellipsis';
+import { Box, Icon } from '@drizztdourden08/tessera/primitives';
+import { DropdownMenu, ListItemRow } from '@drizztdourden08/tessera/composites';
+import { useT } from '@drizztdourden08/brock-react';
+import type { ScreenRowItemProps } from './ScreensPanel.type';
+
+const ScreenRowItem = (props: ScreenRowItemProps) => {
+  const t = useT();
+  const { row, isOpen, groups, onOpen } = props;
+  const { depth, name, hint, icon } = row;
+
+  return (
+    <Box style={{ paddingLeft: `calc(${depth} * var(--space-md))` }}>
+      <ListItemRow
+        flat
+        icon={<Icon icon={icon} size={16} aria-hidden />}
+        name={name}
+        meta={hint}
+        selected={isOpen}
+        onClick={onOpen}
+        actionVisibility="always"
+        action={groups.length > 0 && (
+          <DropdownMenu
+            trigger={{ label: t('hud-editor:screens.more', { name }), icon: ellipsisIcon, iconOnly: true }}
+            variant="ghost"
+            size="xs"
+            align="end"
+            groups={groups}
+          />
+        )}
+      />
+    </Box>
+  );
+};
+
+export { ScreenRowItem };

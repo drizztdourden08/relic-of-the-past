@@ -15,6 +15,8 @@
   "studios.languages.description": "Spieldialoge und Texte bearbeiten.",
   "studios.msu.title": "MSU-Studio",
   "studios.msu.description": "Musikpakete erstellen, importieren und bearbeiten.",
+  "studios.saves.title": "Spielstand-Studio",
+  "studios.saves.description": "Spielstände verwalten, sichern und verschieben.",
   "folder.label": "Datenordner",
   "folder.storage.title": "Speicher",
   "folder.storage.description": "Ordnergrößen ansehen, alte Dateien aufräumen und Daten exportieren oder importieren.",

@@ -130,7 +130,7 @@
   "rom.buttons.import": "Importeren",
   "rom.file.rom-file": "ROM-bestand",
   "rom.kind.kind-of-rom": "Soort ROM",
-  "rom.lane.gba-description": "De Game Boy Advance-versie. Optioneel; voegt de extra kerker toe.",
+  "rom.lane.gba-description": "De Game Boy Advance-versie. Optioneel; voegt de extra dungeon toe.",
   "rom.lane.gba-drop-hint": ".gba, of gecomprimeerd archief (.zip, .7z, .rar)",
   "rom.lane.gba-drop-label": "Sleep hier het aanvullende bestand heen",
   "rom.lane.gba-placeholder": "Downloadlink van aanvulling plakken...",

@@ -13,6 +13,7 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   magicMode: 'original',
   countLayout: 'centered',
   countdownStyle: 'pixel',
+  streamer: false,
   showMaxInYellow: false,
   pauseWords: true,
   setHudSettings: (patch) => set(patch),

@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Position des compteurs de rubis, bombes, flèches et clés par rapport à l'écran.",
   "hud-countdown-style.label": "Compte à rebours",
   "hud-countdown-style.description": "Façon de dessiner le compte à rebours des événements chronométrés, comme le jeu de la pelle ou la super bombe.",
+  "hud-streamer-mode.label": "Mode streamer",
+  "hud-streamer-mode.description": "Masque les adresses de serveur, les codes de salon et les noms des autres joueurs sur le jeu. Le HUD Relic passe dans un panneau à côté de l'image.",
   "section.hud-dialog.title": "Boîte de dialogue",
   "section.hud-dialog-box.title": "Boîte",
   "dialog-box.label": "Boîte",
@@ -156,9 +158,11 @@
   "ja-file-select-style.label": "Style de sélection de fichier japonais",
   "ja-file-select-style.description": "L'écran de sélection de fichier utilise la disposition de la cartouche japonaise. Le texte suit toujours la langue. Nécessite une ROM japonaise.",
   "lang-pause-words.label": "Mots du HUD et de la pause",
-  "lang-pause-words.description": "Les mots du menu pause, les titres des cadres et le libellé au-dessus des coeurs. Désactivé, les graphismes US s'affichent.",
+  "lang-pause-words.description": "Les mots du menu pause, les titres des cadres et le libellé au-dessus des cœurs. Désactivé, les graphismes US s'affichent.",
   "lang-map-labels.label": "Libellés des cartes",
   "lang-map-labels.description": "Libellés des cartes de donjon et des étages dans la langue. Désactivé, les graphismes US s'affichent.",
   "lang-ending-credits.label": "Fin et générique",
-  "lang-ending-credits.description": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent."
+  "lang-ending-credits.description": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent.",
+  "hud-layout.label": "Disposition",
+  "hud-layout.description": "La disposition du HUD moderne affichée en jeu. Elle est enregistrée avec le profil de commandes actif."
 }

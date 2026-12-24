@@ -1,11 +1,11 @@
 /* @layer renderer-stores @kind logic */
 import { create } from 'zustand';
-import type { CatalogResult } from '@drizztdourden08/brock-catalog/renderer';
 import { hookshopReads } from '@app/hookshop-reads';
+import type { HookshopRead } from '@app/hookshop-reads';
 import { EMPTY_CATALOG } from './hookshop-catalog.constants';
 import type { HookshopCatalogStore } from './hookshop-catalog.type';
 
-const failureOf = <T>(result: CatalogResult<T>) => (result.ok ? null : result);
+const failureOf = <T>(result: HookshopRead<T>) => (result.ok ? null : result);
 
 const useHookshopCatalogStore = create<HookshopCatalogStore>((set, get) => ({
   ...EMPTY_CATALOG,

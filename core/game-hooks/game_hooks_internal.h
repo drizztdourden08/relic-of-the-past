@@ -201,8 +201,12 @@ bool HudOverride_DialogHidden(void);
 // and true while the native box is the one being withheld.
 void DialogSuppress_MessageStarted(void);
 bool DialogSuppress_NativeHidden(void);
+void DialogSuppress_GameOverFrameEnd(void);
+void DialogShowNative_Repaint(bool bordered);
+void DialogShowNative_FrameEnd(void);
 // Takes down a box left on the text layer by a state that was saved with one stranded.
 void DialogSuppress_RepairStrandedBox(void);
+void DialogSuppress_ClearLoadedBox(void);
 // What each dialog file hands to a save and takes back from one (dialog_hook_state.c). A pack writes
 // exactly its k*PackBytes; an unpack reads the same bytes and cleans any value a reader indexes by.
 enum {

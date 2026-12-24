@@ -1,9 +1,12 @@
 /* @layer shared-game @kind logic */
+import { fillLines, pluralText } from '../receipt-voice';
 import type { ReceiptLine } from '@rotp/game-core';
+import type { ReceiptVoice } from '../receipt-voice';
 
-const pondPriceLine = (price: number): ReceiptLine =>
-  (price <= 0
-    ? ['This toss is on the house. In it goes.', 'This toss is free.']
-    : [`The water asks ${price} rupees for this toss. In they go.`, `${price} rupees for this toss.`]);
+const pondPriceLine = (price: number, voice: ReceiptVoice): ReceiptLine => {
+  const { demand, pond } = voice.texts;
+  const values = { price: String(price), rupees: pluralText(demand.amounts.rupees, price, voice) };
+  return fillLines(price <= 0 ? pond.freeToss : pond.paidToss, values, voice);
+};
 
 export { pondPriceLine };

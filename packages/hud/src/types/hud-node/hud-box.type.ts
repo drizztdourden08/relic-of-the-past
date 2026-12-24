@@ -1,7 +1,9 @@
 /* @layer shared-types @kind types */
+import type { HudFocus } from '../hud-interact';
 import type { HudAnimation, HudTransition } from '../hud-motion';
 import type { HudBoxStyle } from '../hud-style';
 import type { Value } from '../hud-value';
+import type { HudState } from './hud-state.type';
 
 type Extent = { px: Value } | { pct: Value } | { from: 'data'; expr: string } | 'auto' | 'fill';
 
@@ -29,6 +31,8 @@ interface HudBox {
   style?: HudBoxStyle;
   animation?: HudAnimation[];
   transition?: HudTransition;
+  focus?: HudFocus;
+  states?: HudState[];
 }
 
 export type { Edges, Extent, HudAlignSelf, HudBox, HudPlace };

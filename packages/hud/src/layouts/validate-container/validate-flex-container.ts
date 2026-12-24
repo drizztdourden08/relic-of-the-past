@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { HUD_CONTAINER_FIELDS } from '../../schema';
 import { checkKeys, oneOf } from '../validate-box';
 import { buildContainer } from './build-container';
 import { containerCommon } from './container-common';
@@ -9,14 +10,14 @@ import type { NodeContext, NodeValidator } from './validate-container.type';
 const validateFlexContainer = (
   value: Record<string, unknown>, path: string, ctx: NodeContext, validateNode: NodeValidator,
 ): HudFlexContainer | null => {
-  const { issues, insideRepeat } = ctx;
+  const { issues } = ctx;
   checkKeys(value, FLEX_KEYS, path, issues);
   const direction = oneOf(value.direction, DIRECTIONS, `${path}.direction`, issues);
   if (!direction) {
     if (value.direction === undefined) issues.push(`${path}.direction: a flex container needs a direction`);
     return null;
   }
-  const common = containerCommon(value, path, issues, insideRepeat);
+  const common = containerCommon(value, path, ctx, HUD_CONTAINER_FIELDS.flex);
   if (value.wrap !== undefined && typeof value.wrap !== 'boolean') issues.push(`${path}.wrap: expected true or false`);
   const justify = oneOf(value.justify, JUSTIFY, `${path}.justify`, issues);
   const align = oneOf(value.align, ALIGN, `${path}.align`, issues);

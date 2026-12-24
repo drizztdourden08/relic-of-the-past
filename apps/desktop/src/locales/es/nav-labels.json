@@ -1,7 +1,7 @@
 {
   "label.chest": "cofre",
   "label.item": "objeto",
-  "label.bigKeyGuard": "guardia con la llave maestra",
+  "label.bigKeyGuard": "guardia con la llave grande",
   "label.keyGuard": "guardia con llave",
   "label.pullSwitch": "interruptor de tirar",
   "label.princess": "Princesa",
@@ -9,7 +9,7 @@
   "label.throne": "pasaje de la sala del trono",
   "label.cellLock": "cerradura de celda n.º {index}",
   "label.keyDoor": "puerta con llave n.º {index}",
-  "label.bigKeyDoor": "puerta de llave maestra n.º {index}",
+  "label.bigKeyDoor": "puerta de llave grande n.º {index}",
   "label.bombable": "pared de bomba n.º {index}",
   "label.shutter": "compuerta n.º {index}",
   "label.clearRoom": "despeja la sala para abrir sus puertas",

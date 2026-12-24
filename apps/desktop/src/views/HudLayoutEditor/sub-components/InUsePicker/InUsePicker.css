@@ -1,0 +1,14 @@
+/* @layer renderer-components @kind style */
+
+.hud-in-use {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-width: 0;
+}
+
+.hud-in-use__label {
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+  white-space: nowrap;
+}

@@ -7,7 +7,7 @@ import { FilePlayer } from '../../FilePlayer/index';
 import type { SlotFileProps } from '../TrackList.type';
 
 const SlotFile = (props: SlotFileProps) => {
-  const { name, playing, loading, audition, note, onPlay } = props;
+  const { name, playing, loading, audition, note, words, onPlay } = props;
 
   return (
     <Box className={`pack-tracks__file${playing ? ' pack-tracks__file--playing' : ''}`}>
@@ -16,7 +16,7 @@ const SlotFile = (props: SlotFileProps) => {
         <IconButton
           variant="ghost"
           size="sm"
-          label={playing ? `Stop ${name}` : `Play ${name}`}
+          label={playing ? words.stop(name) : words.play(name)}
           active={playing}
           disabled={loading}
           onClick={() => onPlay(name)}
@@ -25,7 +25,7 @@ const SlotFile = (props: SlotFileProps) => {
         </IconButton>
       </Box>
       {note ? <Text as="span" variant="caption" className="pack-tracks__note">{note}</Text> : null}
-      {playing && audition !== null ? <FilePlayer audition={audition} /> : null}
+      {playing && audition !== null ? <FilePlayer audition={audition} words={words.player} /> : null}
     </Box>
   );
 };

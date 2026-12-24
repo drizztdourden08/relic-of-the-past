@@ -46,7 +46,7 @@
   "option-tabs.environmental": "Entorno",
   "option-tabs.fixed": "Fijo en esta versión",
   "option-tabs.glitches": "Glitches",
-  "option-tabs.goal": "Meta",
+  "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Objetos",
   "option-tabs.minigames": "Minijuegos",
   "option-tabs.panel": "opciones del randomizer",
@@ -92,7 +92,7 @@
   "profile-detail.randomizer.title-all": "Todas las opciones",
   "profile-detail.randomizer.title-changed": "Opciones cambiadas respecto al valor por defecto",
   "profile-detail.run.archipelia": "Archipelia",
-  "profile-detail.run.death-link": "Death Link",
+  "profile-detail.run.death-link": "DeathLink",
   "profile-detail.run.local": "Local",
   "profile-detail.run.name": "Nombre",
   "profile-detail.run.none": "Ninguno",
@@ -230,6 +230,7 @@
   "settings-sections.label.hide-space-beyond-walls": "Ocultar el espacio tras las paredes",
   "settings-sections.label.hud-count-layout": "Disposición de contadores",
   "settings-sections.label.hud-countdown-style": "Estilo de cuenta atrás",
+  "settings-sections.label.hud-streamer-mode": "Modo streamer",
   "settings-sections.label.hud-heart-mode": "Corazones",
   "settings-sections.label.hud-magic-mode": "Medidor de magia",
   "settings-sections.label.hud-mode": "HUD",
@@ -409,7 +410,7 @@
   "names-from-patch.row-mixed": "{label}, líneas: {seen}. El parche no lo escribe igual en todas partes.",
   "names-from-patch.need-sets": "Elige primero los dos conjuntos.",
   "names-from-patch.need-names": "Marca al menos un nombre.",
-  "name-layers.export":"Exportar",
+  "name-layers.export": "Exportar",
   "name-layers.profile": "Perfil",
   "name-layers.layers": "Capas, gana la superior",
   "name-layers.pack-meta": "paquete de nombres, {count, plural, one {# nombre} other {# nombres}}, {found} en este conjunto",
@@ -467,5 +468,6 @@
   "package-names.need-set": "Elige primero un conjunto de idioma.",
   "package-names.need-title": "Ponle un título al paquete.",
   "package-names.need-names": "Este conjunto no tiene nombres.",
-  "package-names.need-change": "Todavía no has cambiado ningún nombre de este conjunto. Cambia uno primero o elige \"Todos los nombres\"."
+  "package-names.need-change": "Todavía no has cambiado ningún nombre de este conjunto. Cambia uno primero o elige \"Todos los nombres\".",
+  "lobby.seats-free": "{free} de {total} plazas libres"
 }

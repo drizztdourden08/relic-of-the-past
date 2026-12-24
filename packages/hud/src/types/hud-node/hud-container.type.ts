@@ -11,6 +11,7 @@ interface HudContainerBase extends HudBox {
   kind: 'container';
   gap?: HudGap;
   guide?: HudGuide;
+  scroll?: 'x' | 'y';
   children: HudNode[];
 }
 
@@ -35,7 +36,13 @@ interface HudGridContainer extends HudContainerBase {
   alignItems?: HudGridJustifyItems;
 }
 
-type HudContainer = HudFlexContainer | HudGridContainer;
+interface HudRingContainer extends HudContainerBase {
+  layout: 'ring';
+  start?: Value;
+  sweep?: Value;
+}
+
+type HudContainer = HudFlexContainer | HudGridContainer | HudRingContainer;
 
 export type {
   HudContainer,
@@ -44,4 +51,5 @@ export type {
   HudGridContainer,
   HudGridJustifyItems,
   HudGuide,
+  HudRingContainer,
 };

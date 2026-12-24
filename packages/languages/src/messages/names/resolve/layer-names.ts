@@ -4,6 +4,7 @@ import { originalValue } from '../catalog/original-value';
 import type { LanguageFamily } from '../grammar/grammar.type';
 import { languageFamily } from '../grammar/language-family';
 import { declarationOf } from './declaration-of';
+import { filledNames } from './filled-names';
 import type { NameEntry, NameIndex, NameLayer } from './name-index.type';
 import type { LayerSet, NameLayers, PackNames } from './name-layers.type';
 import type { PackColumn } from './pack-column.type';
@@ -13,7 +14,7 @@ import { packValueOver } from './pack-value-over';
 const columnsOf = (packs: PackNames[], set: LayerSet): PackColumn[] => (
   packs.flatMap((pack) => {
     const key = packKeyFor(pack.values, set);
-    return key === null ? [] : [{ packId: pack.id, names: pack.values[key] ?? {} }];
+    return key === null ? [] : [{ packId: pack.id, names: filledNames(pack.values[key] ?? {}) }];
   })
 );
 

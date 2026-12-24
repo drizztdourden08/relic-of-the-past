@@ -1,8 +1,10 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useRef } from 'react';
+import { DRAWN_CSS_PROPERTIES } from './drawn/drawn-node.constants';
+import { CSS_PROPERTIES } from './hud-node-motion.constants';
 import { transitionCssValue } from './resolve-node-transition';
 import type { PlacedNode } from '@rotp/hud';
-import type { MotionScope, NodeSnapshot } from './hud-node-motion.type';
+import type { MotionInput, NodeSnapshot } from './hud-node-motion.type';
 
 const snapshotOf = (placed: PlacedNode): NodeSnapshot => ({
   w: placed.rect.w, h: placed.rect.h, x: placed.rect.x, y: placed.rect.y, opacity: placed.opacity,
@@ -19,15 +21,17 @@ const primaryDelta = (
   return 0;
 };
 
-const useNodeTransitionCss = (nodes: readonly PlacedNode[], dataScope: MotionScope): ReadonlyMap<string, string> => {
+const useNodeTransitionCss = (input: MotionInput): ReadonlyMap<string, string> => {
+  const { nodes, dataScope, isDrawn } = input;
   const prevRef = useRef<ReadonlyMap<string, NodeSnapshot>>(new Map());
   const css = new Map<string, string>();
 
   nodes.forEach((placed) => {
-    if (placed.node.kind !== 'element' || !placed.node.transition) return;
+    const drawn = isDrawn(placed);
+    if (!(drawn || placed.node.kind === 'element') || !placed.node.transition) return;
     const cur = snapshotOf(placed);
     const delta = primaryDelta(placed.node.transition.properties, prevRef.current.get(placed.id), cur);
-    const value = transitionCssValue(placed.node.transition, dataScope, delta);
+    const value = transitionCssValue(placed.node.transition, dataScope, delta, drawn ? DRAWN_CSS_PROPERTIES : CSS_PROPERTIES);
     if (value) css.set(placed.id, value);
   });
 

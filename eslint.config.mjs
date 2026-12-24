@@ -80,7 +80,7 @@ const rotpExtension = {
         why: 'The navigation overlay sits on the live game picture: the inspector takes its size, the selection box sits at tile coordinates times the live scale, the tooltip follows the pointer, a legend swatch shows the exact colour the canvas draws and a height swatch takes its opacity from the height level.',
       }, {
         files: [
-          'apps/desktop/src/views/CheatsWidget/sub-components/ItemsTab/sub-components/*.tsx',
+          'apps/desktop/src/compounds/InventoryEditor/sub-components/*.tsx',
           'apps/desktop/src/views/CheatsWidget/sub-components/PlayerTab/sub-components/{BottleRack,CounterEditor,LifeEditor,MagicEditor,MagicLevelBar,MagicRows,NumberCell}.tsx',
           'apps/desktop/src/views/CheatsWidget/sub-components/PointerHintProvider.tsx',
         ],
@@ -101,7 +101,7 @@ const rotpExtension = {
         why: 'The mascot places each piece at the angle computed for the eye and pod, the sprite canvases take the scale the user picks, and a glyph cell takes the advance width of the language pack table.',
       }, {
         files: [
-          'apps/desktop/src/views/HudLayoutEditor/sub-components/{OverlayFlexSlots,OverlayGridLines,StageFlexEcho,StageSelection,RampTrack,SubsectionGroup,FontPicker,GroundPicker,OutlineRow,AlignmentTiles}.tsx',
+          'apps/desktop/src/views/HudLayoutEditor/sub-components/{OverlayFlexSlots,OverlayGridLines,StageFlexEcho,StageSelection,StageDropMark,StageBackdrop,StageRuler,StageDistances,StageGridHandles,StageWidthHandle,RampTrack,SubsectionGroup,FontPicker,GroundPicker,OutlineRow,AlignmentTiles}.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/StageGridEcho/StageGridEcho.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/DragGhost/{DragGhost,sub-components/GhostCard}.tsx',
           'apps/desktop/src/views/HudLayoutEditor/sub-components/GridLattice/{GridLattice,sub-components/LatticeRow,sub-components/LatticeOccupants,sub-components/AddTrackButton,sub-components/TrackHead}.tsx',

@@ -11,7 +11,7 @@ import { LifeCaption } from './sub-components/LifeCaption';
 const HudLife = (props: HudLifeProps) => {
   const {
     healthCurrent, healthCapacity, heartMode,
-    armor = 0, heartArt = 'vector', showCaption = false, scale, spritesBase,
+    armor = 0, heartArt = 'vector', showCaption = false, caption, scale, spritesBase,
   } = props;
 
   const tile = HEART_TILE * scale;
@@ -20,7 +20,7 @@ const HudLife = (props: HudLifeProps) => {
 
   return (
     <HudBox style={{ display: 'flex', flexDirection: 'column', width: HEARTS_PER_ROW * tile }}>
-      {showCaption && <LifeCaption scale={scale} spritesBase={spritesBase} />}
+      {showCaption && <LifeCaption text={caption} scale={scale} spritesBase={spritesBase} />}
       <HudBox style={{ display: 'flex', flexWrap: 'wrap', width: HEARTS_PER_ROW * tile }}>
         {fills.map((fill, i) => (heartArt === 'sprite'
           ? (

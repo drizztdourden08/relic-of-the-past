@@ -22,9 +22,9 @@
   "colored-rupees.description": "Mostra le rupie nel mondo come semplici gemme colorate, un colore per valore, invece dell'immagine con l'importo scritto accanto",
   "item-sheen.label": "Lucentezza oggetti",
   "item-sheen.description": "Fa catturare la luce agli oggetti nel mondo circa ogni secondo, così un oggetto sul pavimento risalta dallo scenario",
-  "section.enhancements-indoor.title": "Interni / Sotterranei",
+  "section.enhancements-indoor.title": "Interni / Dungeon",
   "hide-space-beyond-walls.label": "Nascondi lo spazio oltre i muri",
-  "hide-space-beyond-walls.description": "Oscura lo spazio oltre i muri di una casa, una grotta o il santuario. La stanza stessa e i sotterranei restano intatti",
+  "hide-space-beyond-walls.description": "Oscura lo spazio oltre i muri di una casa, una grotta o il santuario. La stanza stessa e i dungeon restano intatti",
   "section.appearance.title": "Aspetto",
   "link-sprite.label": "Sprite del giocatore",
   "link-sprite.description": "Scegli uno sprite del giocatore personalizzato dalla tua libreria."

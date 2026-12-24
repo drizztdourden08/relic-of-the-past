@@ -1,13 +1,30 @@
 /* @layer shared-hud @kind types */
-import type { HudNode } from '../types/hud-node';
-import type { Rect } from '../layouts/geometry.type';
+import type { HudMenuEntry, HudMenuScope, HudWordsReader } from '../menu/menu-data.type';
+import type { HudList, HudListName } from '../types/hud-interact';
+import type { HudContainer, HudNode } from '../types/hud-node';
+import type { Rect, Size } from '../layouts/geometry.type';
 
 type Scope = Readonly<Record<string, number>>;
+
+interface MenuCursor { address: string | null; list: HudListName | null; entry: string | null; root?: HudNode }
+
+interface MenuPageRoot { root: HudContainer; level: number }
+
+interface MeasureMenu {
+  scope: HudMenuScope;
+  cursor: MenuCursor;
+  entriesOf: (list: HudList, level: number) => readonly HudMenuEntry[];
+  pageAt: (level: number) => MenuPageRoot | null;
+  slotName: (slot: number) => string;
+}
 
 interface MeasureContext {
   hearts?: number;
   filledSlots?: readonly number[];
   scope?: Scope;
+  words?: HudWordsReader;
+  menu?: MeasureMenu;
+  sizes?: Map<HudNode, Size>;
 }
 
 interface PlacedNode {
@@ -19,4 +36,4 @@ interface PlacedNode {
   dimmed: boolean;
 }
 
-export type { MeasureContext, PlacedNode, Scope };
+export type { MeasureContext, MeasureMenu, MenuCursor, MenuPageRoot, PlacedNode, Scope };

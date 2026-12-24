@@ -19,4 +19,4 @@ type LoadedPacks = { ids: string; packs: NamePack[] };
 
 type PackSwitchState = 'idle' | 'busy' | 'failed';
 
-export type { LanguagePackParams, LayeredNames, LoadedPacks, PackChoice, PackSwitchState, PackedName, PackedNames };
+export type { LanguagePackParams, LayeredNames, LoadedPacks, PackChoice, PackSwitchState, PackedName };

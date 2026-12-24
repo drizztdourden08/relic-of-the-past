@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Text } from '@drizztdourden08/tessera/primitives';
+import { BOTTLE_CONTENT_LABELS, CURRENCY_LABELS } from '@app/hooks/randomizer/option-labels';
 import { BottleContentRow, CurrencyPriceRow } from '../../CurrencyPriceRow';
 import { askWithBottleTick } from '../behavior/ask-with-bottle-tick';
 import { askWithContent } from '../behavior/ask-with-content';
@@ -11,6 +12,7 @@ import type { PondControlsProps } from '../WishingPondRow.type';
 
 const PondAskControls = (props: PondControlsProps) => {
   const t = useT();
+  const text = useText();
   const { model, readOnly, readout = false, onChange } = props;
   const { askModel, state } = model;
   const { ask } = state;
@@ -22,7 +24,7 @@ const PondAskControls = (props: PondControlsProps) => {
       {askModel.counted.map((row) => (
         <CurrencyPriceRow
           key={row.currency}
-          label={row.label}
+          label={text(CURRENCY_LABELS[row.currency])}
           enabled={row.checked}
           stops={row.stops}
           range={row.range}
@@ -51,7 +53,7 @@ const PondAskControls = (props: PondControlsProps) => {
         {askModel.bottleRows.map((row) => (
           <BottleContentRow
             key={row.content}
-            row={{ ...row, key: row.content, blocked: false, note: '' }}
+            row={{ ...row, label: text(BOTTLE_CONTENT_LABELS[row.content]), key: row.content, blocked: false, note: '' }}
             disabled={!askModel.bottleChecked}
             readout={readout}
             onChange={edit === undefined

@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { GlyphReader, MENU_FORM, NamePack } from '@rotp/languages';
+import type { FormId, GlyphReader, NamePack } from '@rotp/languages';
 
-type PackCell = { key: string; language: string; form?: typeof MENU_FORM; text: string };
+type PackCell = { key: string; language: string; form?: FormId; text: string };
 
 type PackCellDrafts = Readonly<Record<string, PackCell>>;
 

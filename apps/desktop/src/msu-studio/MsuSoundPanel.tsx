@@ -8,7 +8,7 @@ import { soundToolGroups } from './sound-tool-groups';
 import { soundPanelSubtitle } from './behavior/sound-subtitle';
 import { useSoundPanel } from './behavior/useSoundPanel';
 import { useSoundTabActions } from './behavior/useSoundTabActions';
-import { SOUND_CHANNEL_LABELS } from './sound-labels';
+import { soundChannelName } from './sound-labels';
 import type { MsuSoundPanelProps } from './MsuSoundPanel.type';
 
 const MsuSoundPanel = (props: MsuSoundPanelProps) => {
@@ -23,7 +23,7 @@ const MsuSoundPanel = (props: MsuSoundPanelProps) => {
   const detail = (
     <SoundSide
       open={openRow === undefined ? null : { channel, row: openRow, sound }}
-      noteTitle={SOUND_CHANNEL_LABELS[channel]}
+      noteTitle={soundChannelName(t, channel)}
       note={soundPanelSubtitle(t, { ...sound, channel, showUnreachable })}
       packPanel={packPanel}
       pack={pack}
@@ -58,7 +58,7 @@ const MsuSoundPanel = (props: MsuSoundPanelProps) => {
       detail={detail}
       header={{
         title: t('msu-studio:sound.header.title', {
-          channel: SOUND_CHANNEL_LABELS[channel], replaced: sound.replacedCount, total: sound.total,
+          channel: soundChannelName(t, channel), replaced: sound.replacedCount, total: sound.total,
         }),
         sounding: sound.playing !== null || sound.playingOriginal !== null,
         status: sound.statusMessage,

@@ -38,6 +38,7 @@ const PauseScreenLayer = (props: PauseScreenLayerProps) => {
           vitals={vitals}
           heartMode={heartMode}
           hintLines={nav.hintLines}
+          pickedSprite={nav.pickedSprite}
           passiveLabel={nav.words.gear.passive}
           statusLabels={nav.words.status}
           scale={scale}

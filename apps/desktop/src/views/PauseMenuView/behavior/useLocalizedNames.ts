@@ -39,7 +39,10 @@ const useLocalizedNames = (): LocalizedNames => {
   const ability = useCallback((id: string): string =>
     pick(typed?.[`${ABILITY_SLOT_PREFIX}${id}`], ''), [typed]);
 
-  return { itemName, bottleName, label, ability };
+  const setItemName = useCallback((recordId: string, tier: number): string =>
+    pick(table?.items[`${recordId}-${tier}`], ''), [table]);
+
+  return { itemName, bottleName, label, ability, setItemName };
 };
 
 export { useLocalizedNames };

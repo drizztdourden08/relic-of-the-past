@@ -13,12 +13,13 @@ const RandomizerOptionRow = (props: RandomizerOptionRowProps) => {
   const { option, value, onChange, impact, disabled = false, note, readout = false } = props;
   const forced = note !== undefined && note !== '';
   const description = option.details ?? option.description;
+  const tag = tagFor(option);
 
   return (
     <OptionRow
       label={text(option.displayName)}
       description={description.length === 0 ? undefined : <OptionDescription description={description} />}
-      tag={tagFor(option) ?? undefined}
+      tag={tag === null ? undefined : text(tag)}
       note={note}
       locked={option.locked || disabled}
       forced={forced}

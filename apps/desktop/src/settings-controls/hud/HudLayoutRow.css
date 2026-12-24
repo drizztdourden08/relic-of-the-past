@@ -1,0 +1,8 @@
+/* @layer renderer-app @kind style */
+
+.hud-layout-row {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-width: 0;
+}

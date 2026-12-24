@@ -37,6 +37,7 @@
 
 .hud-grid__bar .hud-toolbar__button {
   width: calc(26 * var(--size-1));
+  padding: 0;
 }
 
 .hud-grid__bar .hud-toolbar__button:disabled {

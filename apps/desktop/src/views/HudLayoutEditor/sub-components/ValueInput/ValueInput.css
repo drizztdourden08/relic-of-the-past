@@ -144,3 +144,9 @@
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-overlay);
 }
+
+.hud-scrub[data-live] {
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}

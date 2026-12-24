@@ -1,0 +1,14 @@
+{
+  "tab.label": "Föremål",
+  "change.fill": "Fyll allt",
+  "change.clear": "Töm allt",
+  "change.max": "Räknare på max",
+  "bulk.hint": "Klicka på en ruta för att stega genom nivåerna. Högerklicka för listan.",
+  "section.counters": "Räknare",
+  "section.range": "Utanför spelets intervall",
+  "counter.hearts": "Hjärtan",
+  "counter.health": "Hälsa",
+  "counter.of": "av {max}",
+  "counter.max": "Max",
+  "menu.label": "Nivåer"
+}

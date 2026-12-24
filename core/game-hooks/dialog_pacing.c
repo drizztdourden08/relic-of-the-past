@@ -107,6 +107,7 @@ static void RestartMessageTheMirrorMissed(void) {
          kMessagingModule_Render = 1 };
   if (!DialogMirror_Stale() || !HudOverride_DialogHidden()) return;
   if (main_module_index != kModule_Text || messaging_module != kMessagingModule_Render) return;
+  DialogSuppress_ClearLoadedBox();
   messaging_module = 0;
 }
 

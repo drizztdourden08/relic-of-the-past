@@ -15,4 +15,4 @@ type PreviewWords = {
   loading: string;
 };
 
-export type { PreviewWords, StageState };
+export type { PreviewWords };

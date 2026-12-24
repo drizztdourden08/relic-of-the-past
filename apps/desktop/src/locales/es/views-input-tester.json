@@ -40,5 +40,7 @@
   "user.namePlaceholder": "¿Cómo acreditamos el informe?",
   "user.additionalInfo": "Información adicional",
   "user.additionalHint": "¿Qué pasó? ¿Qué botones o palancas se ven afectados?",
-  "user.debugNote": "Se incluye automáticamente la misma información de depuración de app/SO/hardware que en los informes de errores normales."
+  "user.debugNote": "Se incluye automáticamente la misma información de depuración de app/SO/hardware que en los informes de errores normales.",
+  "card.report": "Informar de que este mando no funciona",
+  "rumble.sword-hit": "Golpe de espada"
 }

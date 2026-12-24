@@ -1,17 +1,20 @@
 /* @layer shared-game @kind types */
 import type { ReceiptCount } from '../receipt-counts';
+import type { FlavourTexts, Lines } from '../receipt-texts/receipt-texts.type';
+import type { ReceiptVoice } from '../receipt-voice';
 
-type FlavourKey =
-  | 'small-key' | 'dungeon-item' | 'heart-piece' | 'heart-container'
-  | 'bottle' | 'crystal' | 'pendant' | 'triforce' | 'progressive' | 'quiver' | 'standard';
+type FlavourKey = keyof FlavourTexts;
+
+type FlavourMoment = 'first' | 'plain' | 'last';
+
+type FlavourLines = Partial<Record<FlavourMoment, Lines>> & { plain: Lines };
 
 interface FlavourParams {
   key: FlavourKey;
   label: string;
   source: string;
   count?: ReceiptCount;
+  voice?: ReceiptVoice;
 }
 
-type FlavourBuilder = (params: FlavourParams) => readonly string[];
-
-export type { FlavourBuilder, FlavourKey, FlavourParams };
+export type { FlavourKey, FlavourLines, FlavourMoment, FlavourParams };

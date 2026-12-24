@@ -1,9 +1,13 @@
 /* @layer renderer-app @kind barrel */
 export { checkName } from './check-name';
+export { foreignItemText } from './foreign-item-text';
+export { groupValueText } from './group-value-text';
+export { itemKeyText } from './item-key-text';
 export { itemName } from './item-name';
 export { localizeBundle } from './localize-bundle';
 export { placeName } from './place-name';
 export { recordNameMatches } from './record-name-matches';
 export { screenLabel } from './screen-label';
 export { screenName } from './screen-name';
+export { slotLocationText } from './slot-location-text';
 export { useActiveNames } from './behavior/useActiveNames';

@@ -2,6 +2,12 @@
 import type { TagNormalColor } from '@drizztdourden08/tessera/primitives';
 import type { StoreKind } from '@rotp/hub-contracts';
 
-const KIND_TONES: Record<StoreKind, TagNormalColor> = { music: 'primary', character: 'secondary', language: 'tertiary', names: 'neutral' };
+const KIND_TONES: Record<StoreKind, TagNormalColor> = {
+  music: 'primary',
+  character: 'secondary',
+  language: 'tertiary',
+  names: 'neutral',
+  hud: 'primary',
+};
 
 export { KIND_TONES };

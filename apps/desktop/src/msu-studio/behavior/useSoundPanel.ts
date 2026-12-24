@@ -56,7 +56,7 @@ const useSoundPanel = (params: SoundPanelParams) => {
       await writeMsuManifest(pack, withoutSound(saveBase, channel, soundId));
       setStatus({
         success: true,
-        message: t('msu-studio:sound.status.chip-again', { sound: soundTitle(channel, soundId) }),
+        message: t('msu-studio:sound.status.chip-again', { sound: soundTitle(t, channel, soundId) }),
       });
     } catch (err) {
       setStatus(failure(err, t('msu-studio:sound.error.update')));

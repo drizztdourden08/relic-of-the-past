@@ -78,9 +78,11 @@
   "hud-magic-mode.label": "魔力メーター",
   "hud-magic-mode.description": "魔力バーの描き方です。正確では、1/8単位に丸めず実際の値を表示します。",
   "hud-count-layout.label": "カウンターの配置",
-  "hud-count-layout.description": "ルピー、ばくだん、や、かぎのカウンターの画面上の位置です。",
+  "hud-count-layout.description": "ルピー、爆弾、矢、カギのカウンターの画面上の位置です。",
   "hud-countdown-style.label": "カウントダウンタイマー",
-  "hud-countdown-style.description": "穴掘りゲームやスーパーばくだんなど、時間制限のあるイベントのカウントダウンの描き方です。",
+  "hud-countdown-style.description": "穴掘りゲームやスーパー爆弾など、時間制限のあるイベントのカウントダウンの描き方です。",
+  "hud-streamer-mode.label": "配信者モード",
+  "hud-streamer-mode.description": "ゲーム画面上のサーバーアドレス、部屋コード、ほかのプレイヤーの名前を隠します。Relic の HUD は画面横のパネルに移ります。",
   "section.hud-dialog.title": "会話ボックス",
   "section.hud-dialog-box.title": "ボックス",
   "dialog-box.label": "ボックス",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "マップの表示",
   "lang-map-labels.description": "ダンジョンマップと階数の表示が言語に合います。オフにすると米国版の画像になります。",
   "lang-ending-credits.label": "エンディングとスタッフロール",
-  "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。"
+  "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
+  "hud-layout.label": "レイアウト",
+  "hud-layout.description": "ゲームに表示されるモダンHUDのレイアウトです。使用中の操作プロファイルに保存されます。"
 }

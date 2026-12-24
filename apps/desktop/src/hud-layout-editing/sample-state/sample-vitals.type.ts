@@ -6,11 +6,13 @@ type Vitals = HudNodeContent['vitals'];
 
 interface SampleVitalsInput {
   counters: typeof SAMPLE_HUD;
-  live: boolean;
   armor: number;
-  items: readonly number[];
+  extraArmorPct: number;
+  bowTier: number;
   heartMode: Vitals['heartMode'];
   showMaxInYellow: boolean;
 }
 
-export type { SampleVitalsInput, Vitals };
+type SampleVitals = Vitals & { extraArmorPct: number };
+
+export type { SampleVitals, SampleVitalsInput };

@@ -1,0 +1,14 @@
+{
+  "tab.label": "Objetos",
+  "change.fill": "Llenar todo",
+  "change.clear": "Vaciar todo",
+  "change.max": "Contadores al máximo",
+  "bulk.hint": "Haz clic en una casilla para recorrer sus niveles. Clic derecho para ver la lista.",
+  "section.counters": "Contadores",
+  "section.range": "Fuera del rango del juego",
+  "counter.hearts": "Corazones",
+  "counter.health": "Salud",
+  "counter.of": "de {max}",
+  "counter.max": "Máx.",
+  "menu.label": "Niveles"
+}

@@ -1,7 +1,16 @@
 /* @layer bridge-wasm @kind types */
 import type { CapacityFamilyId } from '../world/capacity';
 import type { ReceiptLine } from '@rotp/game-core';
+import type { ReceiptCountOf } from '../receipt-text/receipt-counts';
+import type { ReceiptVoice } from '../receipt-text/receipt-voice';
+import type { ForeignItemOf } from './foreign-item-line';
 import type { PlanPondDemandLines } from './pond-demand-messages';
+
+interface ReceiptTextSources {
+  countOf: ReceiptCountOf;
+  foreignItemOf?: ForeignItemOf;
+  voice?: ReceiptVoice;
+}
 
 interface PlanFixedLine {
   family: CapacityFamilyId;
@@ -34,4 +43,4 @@ interface PlanReceiptTexts {
   pondDemandLines: PlanPondDemandLines;
 }
 
-export type { PlanFixedLine, PlanPondLines, PlanReceiptTexts };
+export type { PlanFixedLine, PlanPondLines, PlanReceiptTexts, ReceiptTextSources };

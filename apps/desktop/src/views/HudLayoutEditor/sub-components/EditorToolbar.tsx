@@ -1,26 +1,27 @@
 /* @layer renderer-components @kind component */
-import { Box, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
+import { Box, Icon, Pressable, Text } from '@drizztdourden08/tessera/primitives';
 import { ToolbarMenu } from './ToolbarMenu';
-import { GroundPicker } from './GroundPicker';
 import { InsertMenus } from './InsertMenus';
-import { RatioPicker } from './RatioPicker';
 import { TOOLBAR_ICONS, buildToolbarGroups, presetItems, subtreePresetItems, useToolbarMenu } from '@app/hud-layout-editing/toolbar-menus';
 import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
 import type { EditorToolbarProps } from './EditorToolbar.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
 
+const MENU_GROUPS: readonly string[] = ['menu', 'parts'];
+
 const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
   const text = useText();
   const {
-    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks,
-    ratio, onRatioChange, ground, onGroundChange, targetLabel,
+    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts, openPart = null,
   } = props;
   const { bar, openKey, close, toggle } = useToolbarMenu();
   const snapping = useHudEditorViewStore((s) => s.snappingEnabled);
   const toggleSnapping = useHudEditorViewStore((s) => s.toggleSnapping);
-  const groups = buildToolbarGroups({ insert, t });
+  const deps = { insert, t, parts, openPart };
+  const groups = buildToolbarGroups(deps);
   const groupItems = (key: string) => groups.find((group) => group.key === key)?.items ?? [];
+  const menuGroups = groups.filter(({ key, items }) => MENU_GROUPS.includes(key) && items.length > 0);
 
   return (
     <Box ref={bar} className="hud-toolbar" role="toolbar" aria-label={t('hud-editor:editor-toolbar.aria.insert')}>
@@ -44,35 +45,36 @@ const EditorToolbar = (props: EditorToolbarProps) => {
 
       <ToolbarMenu icon={TOOLBAR_ICONS.dynamics} label={t('hud-editor:editor-toolbar.label.dynamics')} items={groupItems('dynamics')}
         open={openKey === 'dynamics'} onToggle={() => toggle('dynamics')} onClose={close} />
+      {menuGroups.map(({ key, icon, label, items }) => (
+        <ToolbarMenu
+          key={key} icon={icon} label={label} items={items}
+          open={openKey === key} onToggle={() => toggle(key)} onClose={close}
+        />
+      ))}
 
       <Box className="hud-toolbar__sep" />
 
       <ToolbarMenu
         icon={TOOLBAR_ICONS.preset} label={t('hud-editor:editor-toolbar.label.preset')}
-        items={[...subtreePresetItems({ insert, t }, text), { separator: true }, ...presetItems(layouts, draftId, onStartFrom, t)]}
+        items={[...subtreePresetItems(deps, text), { separator: true }, ...presetItems(layouts, draftId, onStartFrom, t)]}
         open={openKey === 'preset'} onToggle={() => toggle('preset')} onClose={close}
       />
 
       <Box className="hud-toolbar__sep" />
 
-      <IconButton
-        variant="ghost"
-        active={snapping}
-        label={t('hud-editor:editor-toolbar.label.snapping')}
+      <Pressable
+        className={`hud-toolbar__button${snapping ? ' is-open' : ''}`}
+        aria-pressed={snapping}
         title={t('hud-editor:editor-toolbar.title.snap-resize-to-the-8px')}
         onClick={toggleSnapping}
       >
-        <Icon icon={TOOLBAR_ICONS.snapping} size={16} aria-hidden />
-      </IconButton>
+        <Icon className="hud-toolbar__icon" icon={TOOLBAR_ICONS.snapping} size={16} aria-hidden />
+        <Text className="hud-toolbar__label">{t('hud-editor:editor-toolbar.label.snapping')}</Text>
+      </Pressable>
 
       <Text className="hud-toolbar__target" title={t('hud-editor:editor-toolbar.title.where-the-next-insert-lands')}>
         {t('hud-editor:editor-toolbar.text.into', { target: targetLabel })}
       </Text>
-
-      <Box className="hud-toolbar__spacer" />
-
-      <RatioPicker value={ratio.id} onChange={onRatioChange} />
-      <GroundPicker value={ground?.file ?? ''} onChange={onGroundChange} />
     </Box>
   );
 };

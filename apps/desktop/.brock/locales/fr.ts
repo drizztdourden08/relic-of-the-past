@@ -14,6 +14,7 @@ import app_fr_game_states from '../../src/locales/fr/game-states.json';
 import app_fr_hub_contracts from '../../src/locales/fr/hub-contracts.json';
 import app_fr_hud_editing from '../../src/locales/fr/hud-editing.json';
 import app_fr_hud_editor from '../../src/locales/fr/hud-editor.json';
+import app_fr_hud_items from '../../src/locales/fr/hud-items.json';
 import app_fr_hud from '../../src/locales/fr/hud.json';
 import app_fr_i18n from '../../src/locales/fr/i18n.json';
 import app_fr_input from '../../src/locales/fr/input.json';
@@ -31,7 +32,21 @@ import app_fr_record_places from '../../src/locales/fr/record-places.json';
 import app_fr_record_screens from '../../src/locales/fr/record-screens.json';
 import app_fr_rom_loader from '../../src/locales/fr/rom-loader.json';
 import app_fr_roms from '../../src/locales/fr/roms.json';
+import app_fr_save_fields from '../../src/locales/fr/save-fields.json';
+import app_fr_save_studio_changes from '../../src/locales/fr/save-studio-changes.json';
+import app_fr_save_studio_checks from '../../src/locales/fr/save-studio-checks.json';
+import app_fr_save_studio_dungeons from '../../src/locales/fr/save-studio-dungeons.json';
+import app_fr_save_studio_flags from '../../src/locales/fr/save-studio-flags.json';
+import app_fr_save_studio_items from '../../src/locales/fr/save-studio-items.json';
+import app_fr_save_studio_live from '../../src/locales/fr/save-studio-live.json';
+import app_fr_save_studio_manual from '../../src/locales/fr/save-studio-manual.json';
+import app_fr_save_studio_presets from '../../src/locales/fr/save-studio-presets.json';
+import app_fr_save_studio_raw from '../../src/locales/fr/save-studio-raw.json';
+import app_fr_save_studio_story from '../../src/locales/fr/save-studio-story.json';
+import app_fr_save_studio_world from '../../src/locales/fr/save-studio-world.json';
+import app_fr_save_studio from '../../src/locales/fr/save-studio.json';
 import app_fr_screen_editor from '../../src/locales/fr/screen-editor.json';
+import app_fr_search_words from '../../src/locales/fr/search-words.json';
 import app_fr_secrets from '../../src/locales/fr/secrets.json';
 import app_fr_settings_audio from '../../src/locales/fr/settings-audio.json';
 import app_fr_settings_bugfixes from '../../src/locales/fr/settings-bugfixes.json';
@@ -89,6 +104,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'hub-contracts', kind: 'app', messages: app_fr_hub_contracts },
   { locale: 'fr', namespace: 'hud-editing', kind: 'app', messages: app_fr_hud_editing },
   { locale: 'fr', namespace: 'hud-editor', kind: 'app', messages: app_fr_hud_editor },
+  { locale: 'fr', namespace: 'hud-items', kind: 'app', messages: app_fr_hud_items },
   { locale: 'fr', namespace: 'hud', kind: 'app', messages: app_fr_hud },
   { locale: 'fr', namespace: 'i18n', kind: 'app', messages: app_fr_i18n },
   { locale: 'fr', namespace: 'input', kind: 'app', messages: app_fr_input },
@@ -106,7 +122,21 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'record-screens', kind: 'app', messages: app_fr_record_screens },
   { locale: 'fr', namespace: 'rom-loader', kind: 'app', messages: app_fr_rom_loader },
   { locale: 'fr', namespace: 'roms', kind: 'app', messages: app_fr_roms },
+  { locale: 'fr', namespace: 'save-fields', kind: 'app', messages: app_fr_save_fields },
+  { locale: 'fr', namespace: 'save-studio-changes', kind: 'app', messages: app_fr_save_studio_changes },
+  { locale: 'fr', namespace: 'save-studio-checks', kind: 'app', messages: app_fr_save_studio_checks },
+  { locale: 'fr', namespace: 'save-studio-dungeons', kind: 'app', messages: app_fr_save_studio_dungeons },
+  { locale: 'fr', namespace: 'save-studio-flags', kind: 'app', messages: app_fr_save_studio_flags },
+  { locale: 'fr', namespace: 'save-studio-items', kind: 'app', messages: app_fr_save_studio_items },
+  { locale: 'fr', namespace: 'save-studio-live', kind: 'app', messages: app_fr_save_studio_live },
+  { locale: 'fr', namespace: 'save-studio-manual', kind: 'app', messages: app_fr_save_studio_manual },
+  { locale: 'fr', namespace: 'save-studio-presets', kind: 'app', messages: app_fr_save_studio_presets },
+  { locale: 'fr', namespace: 'save-studio-raw', kind: 'app', messages: app_fr_save_studio_raw },
+  { locale: 'fr', namespace: 'save-studio-story', kind: 'app', messages: app_fr_save_studio_story },
+  { locale: 'fr', namespace: 'save-studio-world', kind: 'app', messages: app_fr_save_studio_world },
+  { locale: 'fr', namespace: 'save-studio', kind: 'app', messages: app_fr_save_studio },
   { locale: 'fr', namespace: 'screen-editor', kind: 'app', messages: app_fr_screen_editor },
+  { locale: 'fr', namespace: 'search-words', kind: 'app', messages: app_fr_search_words },
   { locale: 'fr', namespace: 'secrets', kind: 'app', messages: app_fr_secrets },
   { locale: 'fr', namespace: 'settings-audio', kind: 'app', messages: app_fr_settings_audio },
   { locale: 'fr', namespace: 'settings-bugfixes', kind: 'app', messages: app_fr_settings_bugfixes },

@@ -10,6 +10,8 @@ const corePositions = (core: CoreBindings): Set<SdlPosition> => {
     const position = positionOfBinding(core[verb]);
     if (position) claimed.add(position);
   }
+  const quickMenu = core.quickMenu && positionOfBinding(core.quickMenu);
+  if (quickMenu) claimed.add(quickMenu);
   return claimed;
 };
 
