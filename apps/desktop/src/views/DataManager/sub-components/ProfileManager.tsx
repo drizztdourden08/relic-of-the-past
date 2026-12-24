@@ -1,18 +1,18 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { EmptyState } from '@drizztdourden08/tessera/primitives';
 import { ListDetailLayout } from '@drizztdourden08/tessera/composites';
 import { useProfileManager } from './profile-manager/useProfileManager';
 import { ProfileListPane } from './profile-manager/ProfileListPane';
+import { ProfileEmptyDetail } from './profile-manager/ProfileEmptyDetail';
 import { ProfileCreateWizard } from '@app/views/ProfileCreateWizard';
 import { ProfileDetailPanel } from './profile-manager/profile-detail/ProfileDetailPanel';
 import type { ProfileManagerProps } from './ProfileManager.type';
 
 const ProfileManager = (props: ProfileManagerProps) => {
   const t = useT();
-  const { profiles, romStatuses, onSelectProfile, onCreateProfile, onDeleteProfile, onRefresh, loadingProfile } = props;
+  const { profiles, romStatuses, romGap, createFirst, onOpenRoms, onSelectProfile, onCreateProfile, onDeleteProfile, onRefresh, loadingProfile } = props;
 
-  const manager = useProfileManager({ profiles, romStatuses, onRefresh });
+  const manager = useProfileManager({ profiles, romStatuses, createFirst, onRefresh });
   const { creating, languages, msuPacks, readyRoms, settings, selectedProfile, listCollapsed } = manager;
 
   const list = (
@@ -56,7 +56,7 @@ const ProfileManager = (props: ProfileManagerProps) => {
       onCollapsedChange={manager.setListCollapsed}
       detailScroll={!creating}
       detail={detail}
-      emptyDetail={<EmptyState message={t('data-manager:profile-manager.select-a-profile-double-click')} />}
+      emptyDetail={<ProfileEmptyDetail romGap={romGap} onOpenRoms={onOpenRoms} />}
     />
   );
 };
