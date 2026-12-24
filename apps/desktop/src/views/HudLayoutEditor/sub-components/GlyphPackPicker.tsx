@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Box, Button, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
 import { PackOverridesPanel } from './PackOverridesPanel';
-import { glyphPackLabel } from './glyph-pack-label';
+import { glyphPackLabel } from '@app/hud-layout-editing/glyph-art';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
 import type { GlyphPackPickerProps } from './GlyphPackPicker.type';
 import { useT } from '@drizztdourden08/brock-react';

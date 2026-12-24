@@ -2,8 +2,7 @@
 import { withParts } from '../with-parts';
 import { PALETTE_MARK, TEXT_FIELDS } from './with-palette.constants';
 import type { HudLayout } from '../../types/hud-layout';
-
-type Palette = NonNullable<HudLayout['palette']>;
+import type { Palette } from './with-palette.type';
 
 const ready = new WeakMap<HudLayout, HudLayout>();
 

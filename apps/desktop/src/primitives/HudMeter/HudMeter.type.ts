@@ -37,4 +37,8 @@ interface MeterTrackProps {
   frameColor: string;
 }
 
-export type { HudMeterProps, MeterBand, MeterSheenProps, MeterTrackProps };
+interface MeterBarProps extends Omit<HudMeterProps, 'fraction' | 'bands' | 'trackColor' | 'scale'> {
+  bands: number;
+}
+
+export type { HudMeterProps, MeterBand, MeterBarProps, MeterSheenProps, MeterTrackProps };

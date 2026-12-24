@@ -19,7 +19,7 @@ export { containRect } from './place';
 export { gridCellRects } from './place-grid';
 export { assignCells, rowCountOf } from './grid-cells';
 export { layoutHud, layoutHudBands, placedById } from './layout';
-export type { MeasureContext, MeasureMenu, MenuCursor, PlacedNode } from './engine.type';
+export type { MeasureContext, PlacedNode } from './engine.type';
 export { easingFn } from './motion-easing';
 export {
   cyclePosition,

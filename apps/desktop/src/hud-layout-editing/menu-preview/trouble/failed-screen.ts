@@ -2,10 +2,8 @@
 import { layoutHud } from '@rotp/hud';
 import type { HudLayout, HudMenuLayoutInput, HudNode } from '@rotp/hud';
 import { PROBE } from './menu-trouble.constants';
-import type { MenuScreen, MenuTrouble } from './menu-trouble.type';
+import type { Fails, MenuScreen, MenuTrouble } from './menu-trouble.type';
 import { nestedIn } from './nested-in';
-
-type Fails = (node: HudNode) => boolean;
 
 const failsAlone = (layout: HudLayout, { data, size, words, filledSlots }: HudMenuLayoutInput): Fails => (node) => {
   const screen = node.kind === 'container' ? node : { ...PROBE, children: [node] };

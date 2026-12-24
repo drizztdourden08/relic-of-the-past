@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { HudContainer } from '@rotp/hud';
+import type { HudContainer, HudNode } from '@rotp/hud';
 
 type MenuTroubleCode = 'no-page-slot' | 'hidden' | 'failed';
 
@@ -15,4 +15,6 @@ interface MenuScreen {
   root: HudContainer;
 }
 
-export type { MenuScreen, MenuTrouble, MenuTroubleCode };
+type Fails = (node: HudNode) => boolean;
+
+export type { Fails, MenuScreen, MenuTrouble, MenuTroubleCode };

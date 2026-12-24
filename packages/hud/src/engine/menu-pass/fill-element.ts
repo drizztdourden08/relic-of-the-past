@@ -3,8 +3,7 @@ import { fillWords, isWords } from '../resolve-text';
 import type { HudElementSpec } from '../../types/hud-node';
 import type { HudMenuPress } from '../../types/hud-interact';
 import type { MenuPass, MenuState } from '../expand.type';
-
-type GlyphSpec = Extract<HudElementSpec, { type: 'glyph' }>;
+import type { GlyphSpec } from './fill-element.type';
 
 const addressed = (id: string, { repeats }: MenuPass): string => (
   `${id}${repeats.find(({ ids }) => ids.has(id))?.suffix ?? ''}`

@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind logic */
-import type { GlyphMode, GlyphSpec } from './GlyphContent.type';
+import type { SpecOf } from '../element-spec.type';
+import type { GlyphMode } from './glyph-mode-of.type';
 
-const glyphModeOf = (spec: GlyphSpec): GlyphMode => {
+const glyphModeOf = (spec: SpecOf<'glyph'>): GlyphMode => {
   if (spec.slot !== undefined) return 'slot';
   if (spec.press !== undefined) return 'press';
   return spec.position === undefined ? 'entry' : 'position';

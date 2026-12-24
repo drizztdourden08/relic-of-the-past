@@ -9,4 +9,6 @@ interface StageTroubleProps {
   onJump: Jump;
 }
 
-export type { StageTroubleProps };
+interface TroubleNames { name: string; slot: string }
+
+export type { StageTroubleProps, TroubleNames };

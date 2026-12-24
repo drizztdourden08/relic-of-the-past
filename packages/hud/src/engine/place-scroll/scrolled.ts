@@ -3,8 +3,7 @@ import { holdsCursor } from './holds-cursor';
 import type { MenuCursor } from '../engine.type';
 import type { ChildBox } from '../place-flow.type';
 import type { Rect } from '../../layouts/geometry.type';
-
-interface Span { from: number; to: number }
+import type { Span } from './scrolled.type';
 
 const spanOf = ({ x, y, w, h }: Rect, axis: 'x' | 'y'): Span => (
   axis === 'x' ? { from: x, to: x + w } : { from: y, to: y + h }

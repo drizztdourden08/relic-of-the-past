@@ -3,9 +3,8 @@ import { useMemo, useState } from 'react';
 import { Anchored, Box, Image, Pressable, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { AUTO_PACK_ID, GENERIC_PACK_ID, findGlyphPack } from '@rotp/input-mapping';
 import { GLYPH_POSITIONS } from '@app/hud-layout-editing/toolbar-menus';
-import { glyphSourceFor, glyphUrlOf } from '@app/hud-layout-editing/glyph-art';
+import { glyphPackLabel, glyphSourceFor, glyphUrlOf } from '@app/hud-layout-editing/glyph-art';
 import type { HudGlyphPosition } from '@rotp/hud';
-import { glyphPackLabel } from './glyph-pack-label';
 import type { GlyphPickerGridProps } from './GlyphPickerGrid.type';
 import { useT } from '@drizztdourden08/brock-react';
 
