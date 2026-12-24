@@ -1,14 +1,16 @@
 /* @layer renderer-components @kind component */
 import { Box, Button, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
+import { creditText } from '@app/hud/hud-copy/credit-text';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
-import { stateKeyOf } from './behavior/state-key-of';
+import { layoutStateText } from '@app/hud-layout-editing/layout-state-text';
 import { TITLE_BAR_ICONS, TITLE_BAR_ICON_SIZE } from './EditorTitleBar.constants';
 import './EditorTitleBar.css';
 import type { EditorTitleBarProps } from './EditorTitleBar.type';
 
 const EditorTitleBar = (props: EditorTitleBarProps) => {
   const t = useT();
+  const text = useText();
   const { layout, dirty, busy, errors, canUndo, canRedo, onBack, onUndo, onRedo, onRename, onSave, onSaveAs, children } = props;
   const invalid = errors.length > 0;
 
@@ -21,8 +23,9 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
       <Box className="hud-titlebar__name">
         <Text className="hud-titlebar__title">{layoutLabel(layout, t)}</Text>
         <Text className="hud-titlebar__state" data-dirty={dirty}>
-          {t(stateKeyOf(layout.builtIn, dirty))}
+          {dirty ? t('hud-editor:titlebar.state.unsaved') : layoutStateText(layout, t)}
         </Text>
+        {layout.credit && <Text className="hud-titlebar__credit">{text(creditText(layout.credit))}</Text>}
       </Box>
       {!layout.builtIn && (
         <Button variant="ghost" size="xs" disabled={busy} onClick={onRename}>{t('hud-editor:titlebar.rename')}</Button>

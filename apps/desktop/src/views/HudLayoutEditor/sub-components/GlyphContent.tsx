@@ -4,7 +4,7 @@ import { HUD_PRESSES } from '@rotp/hud';
 import { GlyphControlField } from './GlyphControlField';
 import { SlotValueField } from './SlotValueField';
 import { GLYPH_MODES, NO_GLYPH } from './GlyphContent.constants';
-import { glyphModeOf } from './glyph-mode-of';
+import { glyphModeOf } from '@app/hud-layout-editing/glyph-art';
 import type { GlyphContentProps } from './GlyphContent.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
 

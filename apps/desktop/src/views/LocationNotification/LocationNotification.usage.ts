@@ -12,7 +12,7 @@ const usage = {
 
 const Mounted = () => <LocationNotification />;
 `,
-  propsHash: '69a6789bb8733db8',
+  propsHash: '6c3640e48319e221',
 } satisfies ComponentUsage;
 
 export { usage };

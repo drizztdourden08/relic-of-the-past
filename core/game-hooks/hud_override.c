@@ -15,7 +15,7 @@
 
 static bool g_wanted_hud_hidden;
 static bool g_wanted_pause_hidden;
-// The message box needs no mask and no repaint: Text_ShouldSuppressDraw asks HudOverride_DialogHidden
+// The message box needs no mask: Text_ShouldSuppressDraw asks HudOverride_DialogHidden
 // on every upload, so the wanted value is read live and reconciled at each ask.
 static bool g_wanted_dialog_hidden;
 

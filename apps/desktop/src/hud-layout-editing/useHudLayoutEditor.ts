@@ -10,6 +10,7 @@ import { useGlyphPacks } from './useGlyphPacks';
 import { useEditorKeys } from './useEditorKeys';
 import { useLayoutActions } from './useLayoutActions';
 import { useLayoutDraft } from './useLayoutDraft';
+import { useJump } from './useJump';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
 import { useSampleState } from './useSampleState';
@@ -35,16 +36,19 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const inUse = useLayoutInUseChoice(schemes);
   const { afterSave } = inUse;
+  const { refresh: refreshGlyphs } = glyphs;
 
   const committed = useCallback((saved: HudLayout, openedFrom: string | null) => {
     afterSave(saved.id, openedFrom);
+    void refreshGlyphs();
     onCommitted?.(saved);
-  }, [afterSave, onCommitted]);
+  }, [afterSave, onCommitted, refreshGlyphs]);
 
   const draft = useLayoutDraft(openId.current, committed);
   const layout = draft.draft ?? DEFAULT_LAYOUT;
   const root = useCurrentRoot(layout, draft.apply);
   const edits = useNodeEdits(root.apply, root.key);
+  const jump = useJump(root, edits);
   const actions = useLayoutActions(draft, schemes.reassign);
   useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
 
@@ -57,7 +61,9 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const base = useSampleState({ packId, packs, slots, preview });
   const words = useHudWords();
-  const stage = useStagePlacing({ layout, root, sample: base, words, preview, glyphs: { core, packId, packs } });
+  const stage = useStagePlacing(
+    { layout, root, sample: base, words, preview, glyphs: { core, packId, packs } }, edits.selectedId,
+  );
   const { sample } = stage;
 
   const positions = useMemo(
@@ -75,7 +81,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const validation = useMemo(() => validateLayout(layout), [layout]);
 
   return {
-    glyphs, draft, edits, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
+    glyphs, draft, edits, jump, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
     ...stage, words, positions, createPack, deletePack, target, selected, validation,
   };
 };

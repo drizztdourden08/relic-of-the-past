@@ -36,6 +36,7 @@ typedef enum {
   kGate_HeraMusic,        // the tower's boss music
   kGate_Vane,             // the weathervane scene and the stump
   kGate_MountainRespawn,  // the continue menu's mountain spawn
+  kGate_FluteBird,
 } StoryGate;
 bool GameHook_StoryGate(StoryGate gate, bool vanilla);
 // sprite.c Sprite_ApplyCalculatedDamage: the blow the castle barrier takes under kGate_Barrier

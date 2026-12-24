@@ -37,5 +37,6 @@
   "account.lookupFailed": "Dein Sanctuary-Konto konnte nicht abgefragt werden.",
   "screen.group.catalogue": "Katalog",
   "screen.group.mine": "Auf diesem Computer",
-  "kind.names": "Namenspaket"
+  "kind.names": "Namenspaket",
+  "kind.hud": "HUD-Paket"
 }

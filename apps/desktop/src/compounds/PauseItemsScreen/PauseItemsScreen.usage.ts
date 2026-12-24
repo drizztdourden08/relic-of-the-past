@@ -13,7 +13,7 @@ import { PauseItemsScreen } from '@app/compounds/PauseItemsScreen';
 
 const Mounted = (props: ComponentProps<typeof PauseItemsScreen>) => <PauseItemsScreen {...props} />;
 `,
-  propsHash: '1beccad92cd2e6ca',
+  propsHash: '3569f5b6b872bac1',
 } satisfies ComponentUsage;
 
 export { usage };

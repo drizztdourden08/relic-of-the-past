@@ -15,6 +15,7 @@
     "@rotp/game-core": "workspace:*",
     "@rotp/game-data": "workspace:*",
     "@rotp/hub-contracts": "workspace:*",
+    "@rotp/hud": "workspace:*",
     "@rotp/languages": "workspace:*",
     "@rotp/msu": "workspace:*",
     "jszip": "^3.10.1"

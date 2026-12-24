@@ -2,21 +2,35 @@
 import { useMemo } from 'react';
 import { slotLookup } from './flex-slots';
 import { solveLookup } from './grid-solve-lookup';
+import { useHiddenPart, useShownParts, useStageProbe } from './hidden-part';
+import { focusRoot } from './layout-roots';
 import { measureOf } from './measure-of';
+import { useMenuInput } from './menu-preview';
 import { ownNodesOf } from './node-marks';
 import { usePlacing } from './usePlacing';
-import type { MenuPreviewArgs } from './menu-preview';
+import type { StageArgs } from './menu-preview';
 
-const useStagePlacing = (args: MenuPreviewArgs) => {
-  const { root, words } = args;
-  const { placed, sample, menu } = usePlacing(args);
-  const { all } = placed;
+const useStagePlacing = (args: StageArgs, selectedId: string | null) => {
+  const { layout, root, words } = args;
+  const input = useMenuInput(args);
+  const probe = useStageProbe(args, input);
+  const shown = useShownParts(layout, root.key, probe);
+  const doc = useMemo(
+    () => (shown.layout === layout ? root.doc : focusRoot(shown.layout, root.key)),
+    [layout, root.doc, root.key, shown.layout],
+  );
+  const placing = usePlacing({ ...args, layout: shown.layout, root: { ...root, doc }, input });
+  const { placed: { all }, sample, trouble } = placing;
+  const hiddenPart = useHiddenPart({
+    layout, doc: root.doc, screen: root.key, selectedId, placed: all, trouble, numbers: sample.dataScope,
+    kept: shown.kept, probe,
+  });
 
   const own = useMemo(() => ownNodesOf(root.doc, all), [all, root.doc]);
   const gridSolve = useMemo(() => solveLookup(all, measureOf(sample, words)), [all, sample, words]);
   const flexSlots = useMemo(() => slotLookup(all), [all]);
 
-  return { placed, sample, menu, own, gridSolve, flexSlots };
+  return { ...placing, own, gridSolve, flexSlots, hiddenPart, shownParts: shown };
 };
 
 export { useStagePlacing };

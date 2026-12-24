@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind logic */
 import { nodeIds } from '@rotp/hud';
-import { editRoot, layoutRootsOf } from '../layout-roots';
+import { SCREEN_KEY, editRoot, layoutRootsOf } from '../layout-roots';
 import { addressInputsOf } from './address-inputs-of';
+import { followPlayHud } from './follow-play-hud';
 import { freeComputedUses } from './free-computed-uses';
 import { movedAddresses } from './moved-addresses';
 import { MENU_KEY } from './part-edits.constants';
@@ -22,7 +23,7 @@ const followAddresses = (before: HudLayout, after: HudLayout): HudLayout => {
   if (freed !== after) return followAddresses(before, freed);
   const followed = layoutRootsOf(after).reduce((layout, { key }) => editRoot(layout, key, (doc) => (
     { ...doc, screen: renamed(doc.screen, moved.get(key) ?? new Map<string, string>(), inputs) }
-  )), after);
+  )), followPlayHud(after, moved.get(SCREEN_KEY)));
   const inMenu = new Map([...moved].filter(([key]) => key.startsWith(MENU_KEY)).flatMap(([, addresses]) => [...addresses]));
   return inMenu.size > 0 ? { ...followed, menu: renamed(followed.menu, inMenu, inputs) } : followed;
 };

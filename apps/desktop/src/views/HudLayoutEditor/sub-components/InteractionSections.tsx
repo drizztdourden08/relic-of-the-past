@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { MENU_PLACES, useLayoutRefs } from '@app/hud-layout-editing/layout-refs';
-import { CursorSection } from './CursorSection';
-import { LooksSection } from './LooksSection';
+import { HintedFields } from './HintedFields';
+import { CURSOR_FIELDS, LOOKS_FIELDS } from './InteractionSections.constants';
 import { SectionAccordion } from './SectionAccordion';
 import type { InspectorSectionsProps } from './InspectorSections.type';
 
@@ -17,7 +17,7 @@ const InteractionSections = (props: InspectorSectionsProps) => {
     <>
       {inMenu && (
         <SectionAccordion title={t('hud-editor:inspector.section.focus')} open={isOpen('focus')} onToggle={() => onToggle('focus')}>
-          <CursorSection {...form} />
+          <HintedFields {...form} names={CURSOR_FIELDS} hint={t('hud-editor:cursor-section.hint')} />
         </SectionAccordion>
       )}
       <SectionAccordion
@@ -26,7 +26,7 @@ const InteractionSections = (props: InspectorSectionsProps) => {
         onToggle={() => onToggle('states')}
         boundCount={context.counts.states}
       >
-        <LooksSection {...form} />
+        <HintedFields {...form} names={LOOKS_FIELDS} hint={t('hud-editor:looks-section.hint')} />
       </SectionAccordion>
     </>
   );

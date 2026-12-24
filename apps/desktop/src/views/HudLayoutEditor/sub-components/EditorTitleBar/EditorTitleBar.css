@@ -32,6 +32,14 @@
   color: var(--c-warning);
 }
 
+.hud-titlebar__credit {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .hud-titlebar__issues {
   overflow: hidden;
   font-size: var(--text-xs);

@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { GameUIState } from '@rotp/game-data';
+import type { PlacedLayout } from '@app/views/HudLayoutView/HudLayoutView.type';
 
 const EVERYTHING_WORN: Omit<GameUIState['equipment'], 'armor' | 'sword'> = {
   shield: 2, gloves: 1, boots: 1, flippers: 1, moonPearl: 1, abilityFlags: 0, heartPieces: 2,
@@ -22,7 +23,9 @@ const TOP_SHIELD = 3;
 const MENU_ROOT = 'menu.';
 const QUICK_ROOT = 'quick.';
 
+const NOTHING_PLACED: PlacedLayout = { all: [], buttons: [], rest: [], bounds: null };
+
 export {
-  EVERYTHING_WORN, MENU_ROOT, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, QUICK_ROOT, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
+  EVERYTHING_WORN, MENU_ROOT, NOTHING_PLACED, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, QUICK_ROOT, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
   SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, TOP_SHIELD,
 };

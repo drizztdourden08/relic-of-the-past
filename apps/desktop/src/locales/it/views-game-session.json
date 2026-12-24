@@ -7,5 +7,12 @@
   "deleteRom.message": "Verranno rimossi \"{romFile}\" e tutte le sue risorse estratte. Verranno eliminati anche i profili che usano questa ROM. Non si può annullare.",
   "deleteRom.confirm": "Elimina ROM",
   "toast.restartNeeded": "Alcune modifiche richiedono il riavvio del gioco per avere effetto",
-  "toast.enhancedFallback": "Lo stile HUD Moderno richiede uno schermo 16:9 o più largo, quindi lo stile è tornato a Originale"
+  "toast.enhancedFallback": "Lo stile HUD Moderno richiede uno schermo 16:9 o più largo, quindi lo stile è tornato a Originale",
+  "openFailed.message": "{name} non è stato importato. {reason}",
+  "openFailed.unreadable": "L'app non è riuscita a leggere il file. Forse è stato spostato o un altro programma lo sta usando.",
+  "openFailed.wrongKind": "Questo file non è un pacchetto che questo gioco può usare.",
+  "openFailed.newer": "Questo file è stato fatto per una versione più recente dell'app. Aggiorna l'app per usarlo.",
+  "openFailed.tooLarge": "Questo file è troppo grande.",
+  "openFailed.damaged": "Questo file è incompleto o danneggiato.",
+  "openFailed.unknown": "L'app non è riuscita a usare questo file o a salvarlo."
 }

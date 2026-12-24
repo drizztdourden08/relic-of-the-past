@@ -22,4 +22,4 @@ interface MenuState extends ExpandState { pass: MenuPass }
 
 interface ExpandStep { node: HudNode; state: ExpandState }
 
-export type { Budget, ExpandState, ExpandStep, MenuPass, MenuState, RepeatedIds };
+export type { Budget, ExpandState, ExpandStep, MenuPass, MenuState };

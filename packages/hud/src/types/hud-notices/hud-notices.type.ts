@@ -45,12 +45,7 @@ interface HudNoticeValues {
   picture?: string;
 }
 
-interface HudShipProblem {
-  path: string;
-  reason: string;
-}
-
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
-  HudNoticeValues, HudNotices, HudShipProblem,
+  HudNoticeValues, HudNotices,
 };

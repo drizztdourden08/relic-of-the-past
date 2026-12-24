@@ -7,8 +7,7 @@ const isStacked = (node: HudGridContainer): boolean =>
 
 const containerKind = (node: HudContainer): string => {
   if (node.layout === 'grid') return isStacked(node) ? 'overlay' : 'grid';
-  const layout: string = node.layout ?? 'flex';
-  return layout === 'flex' ? node.direction : layout;
+  return node.layout === 'ring' ? 'ring' : node.direction;
 };
 
 const nodeKind = (node: HudNode): string =>

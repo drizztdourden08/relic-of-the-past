@@ -11,7 +11,8 @@ import type { NodeEdits } from './node-edits.type';
 const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, rootKey: string): NodeEdits => {
   const [held, setHeld] = useState<{ rootKey: string; id: string | null }>({ rootKey, id: null });
   const selectedId = held.rootKey === rootKey ? held.id : null;
-  const select = useCallback((id: string | null) => setHeld({ rootKey, id }), [rootKey]);
+  const selectIn = useCallback((key: string, id: string | null) => setHeld({ rootKey: key, id }), []);
+  const select = useCallback((id: string | null) => selectIn(rootKey, id), [rootKey, selectIn]);
 
   const targetId = useCallback(
     (doc: HudLayout | null) => (doc ? insertSite(doc, selectedId).parentId || null : null),
@@ -48,7 +49,7 @@ const useNodeEdits = (apply: (change: (doc: HudLayout) => HudLayout) => void, ro
     apply((doc) => patchNode(doc, id, next));
   }, [apply]);
 
-  return { selectedId, select, targetId, insert, remove, duplicate, drop, patch };
+  return { selectedId, select, selectIn, targetId, insert, remove, duplicate, drop, patch };
 };
 
 export { useNodeEdits };

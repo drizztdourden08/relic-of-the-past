@@ -1,28 +1,29 @@
 /* @layer renderer-components @kind logic */
 import { withPalette } from '@rotp/hud';
 import type { HudLayout, HudMenuLayoutInput } from '@rotp/hud';
-import type { CurrentRoot } from '../layout-roots';
-import { baseId } from '../node-marks/base-id';
 import { MENU_ROOT, QUICK_ROOT } from './menu-preview.constants';
 import { shootMenu } from './shoot-menu';
 import { shootQuick } from './shoot-quick';
-import type { MenuShot } from './menu-preview.type';
+import { failedScreen, inTheDraft, menuChain, unplacedScreen } from './trouble';
+import type { MenuLook, MenuShot } from './menu-preview.type';
+import type { MenuTrouble } from './trouble';
 
-const shotOf = (layout: HudLayout, key: string, input: HudMenuLayoutInput): MenuShot | null => {
-  const { menu, quick } = withPalette(layout);
+const shotOf = ({ menu, quick }: HudLayout, key: string, input: HudMenuLayoutInput): MenuShot | null => {
   if (menu && key.startsWith(MENU_ROOT)) return shootMenu(menu, key, input);
   return quick && key.startsWith(QUICK_ROOT) ? shootQuick(quick, input) : null;
 };
 
-const menuShot = (
-  layout: HudLayout, { key, doc }: Pick<CurrentRoot, 'doc' | 'key'>, input: HudMenuLayoutInput,
-): MenuShot | null => {
-  if (!key.startsWith(MENU_ROOT) && !key.startsWith(QUICK_ROOT)) return null;
+const asTrouble = (trouble: MenuTrouble | null): MenuLook | null =>
+  trouble && { shot: null, trouble: inTheDraft(trouble) };
+
+const menuShot = (layout: HudLayout, key: string, input: HudMenuLayoutInput): MenuLook | null => {
+  const drawn = withPalette(layout);
+  const chain = menuChain(drawn, key);
   try {
-    const shot = shotOf(layout, key, input);
-    return shot?.placed.some(({ id }) => baseId(id) === doc.screen.id) ? shot : null;
+    const shot = shotOf(drawn, key, input);
+    return shot && (asTrouble(unplacedScreen(chain, shot.placed)) ?? { shot, trouble: null });
   } catch {
-    return null;
+    return asTrouble(failedScreen(chain, drawn, input));
   }
 };
 

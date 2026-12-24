@@ -49,7 +49,7 @@ few subpaths a package exports (`@rotp/asset-extraction/buffer`, `@rotp/asset-ex
 
 1. Apps depend on packages, packages on lower packages, and nothing depends on an app.
    The package order is asset-extraction, game-data, hub-contracts, features,
-   input-mapping, game-core, roms, languages, msu, packs, randomizer, navigation, hud,
+   input-mapping, game-core, roms, languages, msu, hud, packs, randomizer, navigation,
    hub-server, hub-client, design.
 2. Domain packages hold no React and no Electron. React that two apps share lives in
    `packages/design`; React that one app uses stays in that app.

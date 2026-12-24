@@ -3,7 +3,7 @@ import { useCallback, useMemo } from 'react';
 import { Select } from '@drizztdourden08/tessera/primitives';
 import type { SelectOption } from '@drizztdourden08/tessera/primitives';
 import { RoleName } from '../../../compounds/RoleName/RoleName';
-import { NO_ROLE } from './RolePicker.constants';
+import { NO_ROLE, NO_ROLE_ID } from './RolePicker.constants';
 import type { RolePickerProps } from './RolePicker.type';
 
 const RolePicker = (props: RolePickerProps) => {
@@ -21,7 +21,9 @@ const RolePicker = (props: RolePickerProps) => {
     return role ? <RoleName name={role.name} color={role.color} /> : option.label;
   }, [byId]);
 
-  return <Select value={value} onChange={onChange} options={options} searchable renderOption={renderOption} />;
+  const handleChange = useCallback((choice: string) => onChange(choice === NO_ROLE_ID ? '' : choice), [onChange]);
+
+  return <Select value={value || NO_ROLE_ID} onChange={handleChange} options={options} searchable renderOption={renderOption} />;
 };
 
 export { RolePicker };

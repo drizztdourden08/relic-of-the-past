@@ -1,12 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { ModernBindings } from '@rotp/game-data';
 import type { GlyphPack } from '@rotp/input-mapping';
-import type { HudLayout, HudMenuVeil, HudWordsReader, PlacedNode } from '@rotp/hud';
+import type { HudLayout, HudMenuLayoutInput, HudMenuVeil, HudWordsReader, PlacedNode } from '@rotp/hud';
 import type { HudMenuDrawing } from '@app/compounds/HudNodeRenderer';
 import type { PlacedLayout } from '@app/views/HudLayoutView/HudLayoutView.type';
 import type { CurrentRoot } from '../layout-roots';
 import type { EditorPreview } from '../preview';
 import type { EditorSampleState } from '../sample-state.type';
+import type { MenuTrouble } from './trouble';
 
 interface MenuShot {
   placed: readonly PlacedNode[];
@@ -15,13 +16,15 @@ interface MenuShot {
   veil: HudMenuVeil | undefined;
 }
 
+type MenuLook = { shot: MenuShot; trouble: null } | { shot: null; trouble: MenuTrouble };
+
 interface PreviewGlyphs {
   core: ModernBindings['core'] | null;
   packId: string;
   packs: readonly GlyphPack[];
 }
 
-interface MenuPreviewArgs {
+interface StageArgs {
   layout: HudLayout;
   root: CurrentRoot;
   sample: EditorSampleState;
@@ -30,10 +33,13 @@ interface MenuPreviewArgs {
   glyphs: PreviewGlyphs;
 }
 
+interface MenuPreviewArgs extends StageArgs { input: HudMenuLayoutInput }
+
 interface MenuPreview {
   placed: PlacedLayout;
-  drawing: HudMenuDrawing;
+  drawing: HudMenuDrawing | undefined;
   numbers: MenuShot['numbers'];
+  trouble: MenuTrouble | null;
 }
 
-export type { MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs };
+export type { MenuLook, MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs, StageArgs };
