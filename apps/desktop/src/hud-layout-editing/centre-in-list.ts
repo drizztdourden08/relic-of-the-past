@@ -1,9 +1,23 @@
 /* @layer renderer-components @kind logic */
+const PANEL_BODY = '.side-panel__body';
+
+const scrolls = (element: HTMLElement): boolean =>
+  element.scrollHeight - element.clientHeight > 1 && ['auto', 'scroll'].includes(getComputedStyle(element).overflowY);
+
+const panelScroller = (list: HTMLElement): HTMLElement | null => {
+  for (let node: HTMLElement | null = list; node; node = node.parentElement) {
+    if (scrolls(node)) return node;
+    if (node.matches(PANEL_BODY)) return null;
+  }
+  return null;
+};
+
 const centreInList = (list: HTMLElement | null, row: HTMLElement | undefined): void => {
-  if (!list || !row) return;
-  const listBox = list.getBoundingClientRect();
+  const scroller = list && panelScroller(list);
+  if (!scroller || !row) return;
+  const box = scroller.getBoundingClientRect();
   const rowBox = row.getBoundingClientRect();
-  list.scrollTop += rowBox.top - listBox.top - (listBox.height - rowBox.height) / 2;
+  scroller.scrollTop += rowBox.top - box.top - (box.height - rowBox.height) / 2;
 };
 
 export { centreInList };
