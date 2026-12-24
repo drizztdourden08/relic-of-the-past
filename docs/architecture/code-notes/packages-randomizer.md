@@ -169,7 +169,7 @@ A 512-byte copier header is stripped when present, which is when the file size i
 - A substitution mark sets the one bit that says a possession-gated giver's check was taken.
 - An overworld mark goes through the trigger export that already honours the no-item sentinel.
 - An npc flag mark writes the giver flag byte and also records the giver's own post-grant state. Only a non-zero mask writes anything, and the flag it names has to be the byte the detection reads.
-- markPlanOf is pure, so the widget can call it to decide whether the Grant button is live. A refusal is the reason the row shows instead of a button that does nothing.
+- markPlanOf is pure, so the widget can call it to decide whether the Grant button is live. A refusal is a code, never a text: the app holds the translated reason the row shows instead of a button that does nothing, and the rotp_check_location tool holds an English one.
 
 ## packages/randomizer/src/client/active-capacity-profile/
 

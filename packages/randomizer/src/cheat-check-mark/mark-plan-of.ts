@@ -15,17 +15,15 @@ const markOverworldEvent = (owScreen: number, mask: number): void =>
 
 const markPlanOf = (check: CheckRecord): MarkPlan => {
   const detection = detectionOf(check.id);
-  if (detection === null) return { refusal: 'the record carries no detection to write back' };
+  if (detection === null) return { refusal: 'no-detection' };
   const slot = roomSlotOf(check.gameId, detection);
   if (slot !== null) return { write: () => markChestCollected(slot.roomId, slot.chestIndex) };
-  if (detection.mode === 'room-mask') return { refusal: 'its room flag is not a chest slot the console can open' };
+  if (detection.mode === 'room-mask') return { refusal: 'room-flag' };
   if (detection.mode === 'ow-mask') {
     const { owScreen, mask } = detection;
     return { write: () => markOverworldEvent(owScreen, mask) };
   }
-  if (detection.mask === undefined) {
-    return { refusal: 'its completion is a counter, which the console will not fake' };
-  }
+  if (detection.mask === undefined) return { refusal: 'counter' };
   return progressMarkPlan(check, detection.bufferIndex);
 };
 

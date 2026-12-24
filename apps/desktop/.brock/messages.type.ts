@@ -8305,6 +8305,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-cheats:grant.blocked.noItem': Record<never, never>;
     'views-cheats:grant.blocked.noFact': Record<never, never>;
     'views-cheats:grant.blocked.cannotClear': { reason: string | number };
+    'views-cheats:grant.cannotClear.noDetection': Record<never, never>;
+    'views-cheats:grant.cannotClear.roomFlag': Record<never, never>;
+    'views-cheats:grant.cannotClear.counter': Record<never, never>;
+    'views-cheats:grant.cannotClear.noKey': Record<never, never>;
+    'views-cheats:grant.cannotClear.noMask': Record<never, never>;
+    'views-cheats:grant.cannotClear.flagMismatch': Record<never, never>;
     'views-cheats:grant.blocked.nothingPlaced': Record<never, never>;
     'views-cheats:grant.blocked.noDirect': { item: string | number };
     'views-cheats:item.bow': Record<never, never>;

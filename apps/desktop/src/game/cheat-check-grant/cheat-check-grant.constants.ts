@@ -1,6 +1,15 @@
 /* @layer bridge-wasm @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
-import type { OriginalRefusal } from '@rotp/randomizer';
+import type { MarkRefusal, OriginalRefusal } from '@rotp/randomizer';
+
+const MARK_REFUSAL_MESSAGES = {
+  'no-detection': 'views-cheats:grant.cannotClear.noDetection',
+  'room-flag': 'views-cheats:grant.cannotClear.roomFlag',
+  counter: 'views-cheats:grant.cannotClear.counter',
+  'no-key': 'views-cheats:grant.cannotClear.noKey',
+  'no-mask': 'views-cheats:grant.cannotClear.noMask',
+  'flag-mismatch': 'views-cheats:grant.cannotClear.flagMismatch',
+} as const satisfies Record<MarkRefusal, MessageKey>;
 
 const ORIGINAL_REFUSAL_MESSAGES = {
   event: 'views-cheats:grant.blocked.event',
@@ -14,4 +23,4 @@ const ORIGINAL_REFUSAL_MESSAGES = {
   'no-fact': 'views-cheats:grant.blocked.noFact',
 } as const satisfies Record<OriginalRefusal, MessageKey>;
 
-export { ORIGINAL_REFUSAL_MESSAGES };
+export { MARK_REFUSAL_MESSAGES, ORIGINAL_REFUSAL_MESSAGES };

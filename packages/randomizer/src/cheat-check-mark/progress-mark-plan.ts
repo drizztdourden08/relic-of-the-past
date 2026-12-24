@@ -13,15 +13,11 @@ const markNpcFlag = (flagType: number, flagMask: number, spriteType: number, pos
 const progressMarkPlan = (check: CheckRecord, bufferIndex: number): MarkPlan => {
   const { itemId, flagType, flagMask, spriteType, postGfx } = check.gameId;
   if (SUBSTITUTION_BUFFER_INDEXES.has(bufferIndex)) {
-    if (itemId === undefined) return { refusal: 'its completion bit has no key in the record' };
+    if (itemId === undefined) return { refusal: 'no-key' };
     return { write: () => markSubstitutionTaken(itemId) };
   }
-  if (flagType === undefined || flagMask === undefined || flagMask === 0) {
-    return { refusal: 'its completion is a save byte the console has no mask for' };
-  }
-  if (BUFFER_INDEX_OF_FLAG_TYPE[flagType] !== bufferIndex) {
-    return { refusal: 'its flag byte and its detection disagree in the record' };
-  }
+  if (flagType === undefined || flagMask === undefined || flagMask === 0) return { refusal: 'no-mask' };
+  if (BUFFER_INDEX_OF_FLAG_TYPE[flagType] !== bufferIndex) return { refusal: 'flag-mismatch' };
   return { write: () => markNpcFlag(flagType, flagMask, spriteType ?? 0, postGfx ?? 0) };
 };
 
