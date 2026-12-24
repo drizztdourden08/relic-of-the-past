@@ -4,6 +4,7 @@ import { readLiveTiles } from '@rotp/game-core';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
+import { OBJECT_KIND_NAMES } from './object-kind-names.constants';
 import { NO_LIVE_TILES } from './object-kinds.constants';
 import { playNote } from './play-note';
 import { readLiveScreen } from './read-live-screen';
@@ -20,7 +21,7 @@ const listObjectsTool = defineMcpTool({
     + 'star-tile. sides are the spots next to it that Link can reach now, each with the direction to face: give the '
     + 'position to rotp_walk_to, then act with rotp_action or rotp_use_item, or hold the direction with rotp_press to '
     + 'push. An empty sides means nothing next to it is reached; null means the lower floor, where reach is not known. '
-    + 'kind lists one kind only; counts always has every kind. A push-block does not say whether it can move. A warp '
+    + 'kind lists one kind only, and an unknown kind is refused with the valid ones; counts always has every kind. A push-block does not say whether it can move. A warp '
     + 'tile under a rock shows once the rock is lifted. Crystal switches, levers, statues and people are sprites: read '
     + 'rotp_list_sprites. Hookshot targets are not listed.',
   readOnly: true,
@@ -28,13 +29,20 @@ const listObjectsTool = defineMcpTool({
     kind: { type: 'string', label: 'list only this kind, such as pot or hammer-peg', optional: true },
   },
   run: (args) => runDevTool((core) => {
+    const wanted = toolArg.text(args.kind)?.toLowerCase();
+    if (wanted !== undefined && !OBJECT_KIND_NAMES.includes(wanted)) {
+      return {
+        ok: false,
+        error: `no kind is called "${wanted}": use one of ${OBJECT_KIND_NAMES.join(', ')}`,
+        nearMatches: OBJECT_KIND_NAMES.filter((kind) => kind.includes(wanted) || wanted.includes(kind)),
+      };
+    }
     const { report, screen } = readLiveScreen(core);
     const tiles = readLiveTiles(core, report);
     if (!tiles) return { ok: false, error: NO_LIVE_TILES };
     const all = screenObjects(screen, tiles);
     const counts: Record<string, number> = {};
     all.forEach(({ kind }) => { counts[kind] = (counts[kind] ?? 0) + 1; });
-    const wanted = toolArg.text(args.kind)?.toLowerCase();
     return {
       ok: true,
       playNote: playNote(report),

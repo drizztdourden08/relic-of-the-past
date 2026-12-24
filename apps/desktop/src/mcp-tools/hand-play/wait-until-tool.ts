@@ -3,19 +3,21 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
+import { ASLEEP_TEXT } from './asleep-text.constants';
 import {
   CORE_STOPPED, MAX_WAIT_FRAMES, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT,
 } from './hand-play.constants';
+import { isAsleep } from './is-asleep';
 import { openReport } from './open-report';
 import { WAIT_CONDITIONS } from './wait-conditions.constants';
-import { CONDITION_NAMES } from './wait-until-tool.constants';
+import { CONDITION_NAMES, PLAY_CONDITION } from './wait-until-tool.constants';
 import { waitMissText } from './wait-miss-text';
 import { withPad } from './with-pad';
 
 const waitUntilTool = defineMcpTool({
   name: MCP_TOOL_NAMES.waitUntil,
   description: `Runs frames with nothing held until a condition holds or the frame limit passes. condition is one of ${CONDITION_NAMES.join(', ')}: `
-    + 'play is normal play with Link under control; dialogue is a text box open and dialogue-closed is none open; '
+    + 'play is normal play with Link under control, so not while he sleeps at the start of the game; dialogue is a text box open and dialogue-closed is none open; '
     + 'transition-done is no screen or room transition running; item-text is a picked up '
     + 'item on show, held up by Link or risen from a chest. '
     + 'frames is the limit, 600 by default. The reply says met and the frames run; a limit reached is a failed call. '
@@ -41,10 +43,11 @@ const waitUntilTool = defineMcpTool({
       frames += WAIT_CHUNK_FRAMES;
     }
     if (holds(core)) return { ok: true, condition, met: true, frames };
+    const isBedWait = condition === PLAY_CONDITION && isAsleep(core);
     const framesLeft = Math.max(0, limit - frames);
-    return {
-      ok: false, error: waitMissText({ condition, frames, limit }), condition, met: false, partial: framesLeft > 0, frames, framesLeft,
-    };
+    const partial = framesLeft > 0 && !isBedWait;
+    const error = isBedWait ? ASLEEP_TEXT : waitMissText({ condition, frames, limit });
+    return { ok: false, error, condition, met: false, partial, frames, framesLeft };
   })),
 });
 
