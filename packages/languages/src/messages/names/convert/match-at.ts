@@ -2,13 +2,14 @@
 import { casingOf } from './casing-of';
 import { classifyMatch } from './classify-match';
 import type { NameMatch } from './convert.type';
+import { isNameForm } from './is-name-form';
 import type { MatchInput } from './scan-text.type';
 import { endingAt, startsWord } from './words';
 
 const matchAt = ({ site, run, at, phrase, habits, claims }: MatchInput): NameMatch | null => {
   const end = at + phrase.text.length;
   const ending = startsWord(run, at, habits) ? endingAt(run, end, habits) : null;
-  if (ending === null) return null;
+  if (ending === null || !isNameForm({ run, at, phrase }, habits)) return null;
 
   const to = end + ending.length;
   const overlapping = claims.filter((claim) => at < claim.to && claim.from < to);

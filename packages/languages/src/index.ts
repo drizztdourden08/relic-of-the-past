@@ -10,7 +10,7 @@ export * as languages from './sets';
 export { RLANG_EXTENSION, createSet, duplicateSet, getSet, list, saveSet } from './sets';
 export type { CreateSetParams, ExtractedPack, LanguageSetSummary, PatchedPack, RomFontBytes } from './sets';
 export { setDir } from './sets/paths';
-export { extractRomPack, keepRomLanguage, romSetInput } from './sets/rom-language';
+export { extractRomPack, keepRomLanguage, outdatedRomSets, romSetInput, saveEditedSet, withFullRomFont } from './sets/rom-language';
 export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
@@ -19,9 +19,9 @@ export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
-  fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
-  isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader, nameCatalog, nameText,
-  namesInDialogue,
+  fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, foldLegacyVariables, fontReader, glyphReaderFor, inlineName,
+  isFoundSpelling, isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader,
+  nameCatalog, nameText, namesInDialogue,
   originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
   setHasChangedName, strangeLetters, undoTextChange,
   valueText, withoutBreakCodes, writableIndex,

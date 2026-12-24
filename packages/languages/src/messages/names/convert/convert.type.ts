@@ -32,6 +32,7 @@ type SearchPhrase = {
   spellings: ReadonlySet<string>;
   severalWords: boolean;
   everydayWord: boolean;
+  properName: boolean;
 };
 
 type NameSearch = { phrases: SearchPhrase[]; habits: WordHabits };

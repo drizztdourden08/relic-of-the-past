@@ -56,8 +56,9 @@ enum {
 
 // Sheet tile patches (id 0x300 + index, see language_screens_assets.c) overlay a few tiles of a baked sprite sheet.
 // Asset slots the host may repoint: assets 74-78 (ending, credits) then 99-104 (kBgTilemap_0..5).
-// Slot 1 is the credits line offsets, whose length is the number of credits lines.
-enum { kLangAsset_CreditsOffs = 1, kLangAsset_Count = 11 };
+// Slot 1 is the credits line offsets, whose length is the number of credits lines. Slot 2 is the tile map
+// every ending and credits letter is looked up in.
+enum { kLangAsset_CreditsOffs = 1, kLangAsset_CreditsMap = 2, kLangAsset_Count = 11 };
 
 // Id of the host's tilemap font tiles (language_screens_font.c), outside every other id range.
 enum { kLangFontId = 0x80 };
@@ -97,8 +98,8 @@ int GameHook_TilemapFont(void);
 int LanguageScreens_AssetLen(int slot, int orig_len);
 
 // Called at the top of TransferFontToVRAM with the font's VRAM destination. Uploads the host's tilemap
-// font and returns true for a Japanese set in the credits or on the Japanese file select; false leaves
-// the original upload.
+// font and returns true in the credits and on the file select, for a set with a font of its own or a
+// Japanese set with the graphics pack; false leaves the original upload.
 bool GameHook_TransferTilemapFont(uint16 *dst);
 
 // Shared with language_screens_assets.c and language_screens_font.c.
@@ -117,7 +118,7 @@ const uint8 *LanguageScreensAssets_Host(int slot, int *size);
 void LanguageScreensAssets_Clear(void);
 bool LanguageScreensFont_Set(const void *data, int len);
 void LanguageScreensFont_Clear(void);
-// The host's set font is a Latin cartridge's 256-tile font or nothing. Whether the Japanese 512-tile font
+// The host's set font is a Latin cartridge's font (256 or 512 tiles) or nothing. Whether the Japanese 512-tile font
 // is present, which only the Japanese graphics pack supplies (JaGraphics_TilemapFont).
 bool LanguageScreensFont_Ready(void);
 

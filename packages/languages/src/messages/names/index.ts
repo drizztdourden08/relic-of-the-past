@@ -3,7 +3,7 @@ export { nameCatalog, originalValue } from './catalog';
 export { applyConversion, inlineName, namesInDialogue, planConversion, renamedSince, undoTextChange } from './convert';
 export type { ConversionPlan, ConversionResult, MatchReason, NamedText, NameMatch, TextChange } from './convert';
 export {
-  closestLetters, fitEntry, fitJapaneseSet, fitMenuName, fitSet, fontReader, glyphReaderFor, menuReader,
+  closestLetters, fitEntry, fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, fontReader, glyphReaderFor, menuReader,
   rewrapEntry, strangeLetters, writableIndex,
 } from './fit';
 export type {
