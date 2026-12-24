@@ -7,4 +7,4 @@ export { textsForPlace } from './texts-for-place';
 export { useKnownNames } from './useKnownNames';
 export { useLayoutRefs } from './useLayoutRefs';
 export { variablesForPlace } from './variables-for-place';
-export type { LayoutPlace, LayoutRef, LayoutRefs } from './layout-refs.type';
+export type { LayoutPlace, LayoutRefs } from './layout-refs.type';

@@ -27,15 +27,12 @@ const countdownLabel = (spec: SpecOf<'countdown'>, t: Translate): string =>
     : t('hud-editing:node.countdown'));
 
 const elementLabel = (spec: HudElementSpec, t: Translate): string => {
-  switch (spec.type) {
-    case 'glyph': return glyphLabel(spec, t);
-    case 'slot': return t('hud-editing:label.slot', { index: shortValue(spec.index) });
-    case 'sprite': return t('hud-editing:label.sprite', { file: pictureName(spec.file) });
-    case 'button': return buttonLabel(spec, t);
-    case 'countdown': return countdownLabel(spec, t);
-    case 'part': return spec.name;
-    default: return typeName(t, spec.type);
-  }
+  if (spec.type === 'glyph') return glyphLabel(spec, t);
+  if (spec.type === 'slot') return t('hud-editing:label.slot', { index: shortValue(spec.index) });
+  if (spec.type === 'sprite') return t('hud-editing:label.sprite', { file: pictureName(spec.file) });
+  if (spec.type === 'button') return buttonLabel(spec, t);
+  if (spec.type === 'countdown') return countdownLabel(spec, t);
+  return spec.type === 'part' ? spec.name : typeName(t, spec.type);
 };
 
 const labelOf = (node: HudNode, t: Translate): string =>

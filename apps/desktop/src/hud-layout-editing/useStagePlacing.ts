@@ -8,10 +8,8 @@ import { measureOf } from './measure-of';
 import { useMenuInput } from './menu-preview';
 import { ownNodesOf } from './node-marks';
 import { usePlacing } from './usePlacing';
-import type { HudLayout } from '@rotp/hud';
 import type { StageArgs } from './menu-preview';
-
-interface StageFocus { doc: HudLayout; selectedId: string | null }
+import type { StageFocus } from './stage-placing.type';
 
 const useStagePlacing = (args: StageArgs, focus: StageFocus) => {
   const { layout, root, words } = args;

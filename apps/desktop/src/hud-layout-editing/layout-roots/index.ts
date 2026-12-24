@@ -13,5 +13,4 @@ export { rootValueOf } from './root-value-of';
 export { useCurrentRoot } from './useCurrentRoot';
 export { valueAt } from './value-at';
 export { withLayoutValue } from './with-layout-value';
-export { withValueAt } from './with-value-at';
-export type { CurrentRoot, LayoutChange, LayoutRoot, RootPath } from './layout-roots.type';
+export type { CurrentRoot, LayoutChange, RootPath } from './layout-roots.type';

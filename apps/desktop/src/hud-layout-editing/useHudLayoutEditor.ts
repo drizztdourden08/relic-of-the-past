@@ -18,12 +18,10 @@ import { usePartUndo, usePartView } from './part-view';
 import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
 import { useStagePlacing } from './useStagePlacing';
+import { NO_SLOTS } from './hud-layout-editor.constants';
 import { EDITOR_GROUNDS } from '@app/views/HudLayoutEditor/HudLayoutEditor.constants';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
-import type { ModernSlot } from '@rotp/game-data';
 import type { HudLayoutEditorProps } from '@app/views/HudLayoutEditor/HudLayoutEditor.type';
-
-const NO_SLOTS: readonly ModernSlot[] = [];
 
 const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const glyphs = useGlyphPacks();

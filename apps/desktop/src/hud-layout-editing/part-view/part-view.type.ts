@@ -3,8 +3,9 @@ import type { GivenInputs, HudContainer, HudLayout, HudPart } from '@rotp/hud';
 import type { LayoutDraft } from '../layout-draft.type';
 import type { LayoutPlace } from '../layout-refs';
 import type { CurrentRoot } from '../layout-roots';
+import type { Jump } from '../jump.type';
+import type { NodeEdits } from '../node-edits.type';
 import type { PartUsePlace } from '../part-edits';
-import type { Jump } from '../useJump';
 
 type PartPath = readonly PartUsePlace[];
 
@@ -37,6 +38,13 @@ interface PartView {
   follow: (from: string, to: string) => void;
 }
 
+interface PartViewInput {
+  layout: HudLayout;
+  root: CurrentRoot;
+  edits: Pick<NodeEdits, 'selectedId'>;
+  jump: Jump;
+}
+
 interface PartRename { from: string; to: string }
 
 interface PartUndoInput {
@@ -44,4 +52,6 @@ interface PartUndoInput {
   follow: PartView['follow'];
 }
 
-export type { OpenPart, PartPath, PartRename, PartScene, PartUndoInput, PartView, PartVisit, PartWanted };
+export type {
+  OpenPart, PartPath, PartRename, PartScene, PartUndoInput, PartView, PartViewInput, PartVisit, PartWanted,
+};

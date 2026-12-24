@@ -21,6 +21,4 @@ const addScreen = (slot: ScreenSlot, source: HudLayout): LayoutChange => (layout
   };
 };
 
-const removeScreen = (slot: ScreenSlot): LayoutChange => (layout) => ({ ...layout, [slot]: undefined });
-
-export { addScreen, removeScreen };
+export { addScreen };

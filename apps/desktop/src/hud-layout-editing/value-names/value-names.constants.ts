@@ -1,11 +1,9 @@
 /* @layer renderer-components @kind constants */
-import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type {
   HudAlignSelf, HudAnimatableProperty, HudBorderSides, HudBorderStyle, HudButtonState, HudButtonVerb, HudShapeKind,
   HudTextAlign, HudTextPad, HudTintMode, HudTransitionProperty,
 } from '@rotp/hud';
-
-type Names<Value extends string> = Readonly<Record<Value, MessageKey>>;
+import type { Names } from './value-names.type';
 
 const PROPERTY_NAMES: Names<HudAnimatableProperty | HudTransitionProperty> = {
   scale: 'hud-editor:size-box-section.label.scale',

@@ -2,8 +2,7 @@
 import { isBag } from '../field-values';
 import { NAME_MARK } from '../palette';
 import type { HudLayout } from '@rotp/hud';
-
-interface UsedNames { parts: Set<string>; colors: Set<string> }
+import type { UsedNames } from './names-used-by.type';
 
 const collect = (value: unknown, known: HudLayout['parts'], used: UsedNames): void => {
   if (typeof value === 'string') {

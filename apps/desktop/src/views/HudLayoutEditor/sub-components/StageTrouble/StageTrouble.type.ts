@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
 import type { MenuTrouble } from '@app/hud-layout-editing/menu-preview';
-import type { Jump } from '@app/hud-layout-editing/useJump';
+import type { Jump } from '@app/hud-layout-editing/jump.type';
 import type { HudLayout } from '@rotp/hud';
 
 interface StageTroubleProps {

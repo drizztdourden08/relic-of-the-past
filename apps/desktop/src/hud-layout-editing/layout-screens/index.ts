@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind barrel */
 export { PAGES_PATH } from './layout-screens.constants';
 export { namesUsedBy } from './names-used-by';
-export { addScreen } from './screen-edits';
+export { addScreen } from './add-screen';
 export { screenRowsOf } from './screen-rows-of';
 export { settingsOf } from './settings-of';
 export { useScreenMenus } from './useScreenMenus';

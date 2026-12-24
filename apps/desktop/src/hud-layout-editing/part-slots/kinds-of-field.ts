@@ -1,9 +1,6 @@
 /* @layer renderer-components @kind logic */
-import { HUD_INPUT_KINDS } from '@rotp/hud';
+import { PRESSES, SETTING_TYPES } from './kinds-of-field.constants';
 import type { HudField, HudFieldChoice, HudInputKind } from '@rotp/hud';
-
-const PRESSES = HUD_INPUT_KINDS.find(({ kind }) => kind === 'press')?.choices ?? [];
-const SETTING_TYPES: ReadonlySet<string> = new Set(['choice', 'flag', 'integer', 'step']);
 
 const isPressChoice = (choices: readonly HudFieldChoice[] | undefined): boolean =>
   choices !== undefined && choices.length > 0

@@ -1,11 +1,10 @@
 /* @layer renderer-components @kind logic */
 import { fillInputs, nodeIds, readInputs } from '@rotp/hud';
+import { FOLLOWED } from './computes-address.constants';
 import { partOf } from './part-of';
 import { renameAddresses } from './rename-addresses';
 import type { HudLayout, HudPartSpec } from '@rotp/hud';
 import type { Addresses, AddressInputs } from './part-edits.type';
-
-const FOLLOWED = '';
 
 const computesAddress = (
   parts: HudLayout['parts'], use: HudPartSpec, moved: Addresses, inputs: AddressInputs,

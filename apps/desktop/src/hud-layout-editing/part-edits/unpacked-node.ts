@@ -20,7 +20,7 @@ const unpackedNode = (layout: HudLayout, rootKey: string, use: PartUseNode): Hud
   const addresses = nestedNames(names, resolvedIdsOf(layout, partFrame(part.node)));
   const inputs = addressInputsOf(layout.parts);
   const tree = fillPart(part, element.with, (filled) => renameAddresses(filled, addresses, inputs));
-  return isHudNode(tree) ? { ...tree, ...own } as HudNode : null;
+  return isHudNode(tree) ? { ...tree, ...own } : null;
 };
 
 export { unpackedNode };

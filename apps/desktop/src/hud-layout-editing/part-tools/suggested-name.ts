@@ -10,7 +10,8 @@ const suggestedName = (doc: HudLayout, request: PartNamingRequest | null, t: Tra
   if (!request) return '';
   if (request.mode === 'rename') return request.name;
   const node = nodeById(doc, request.id);
-  const stem = (node && partNameFrom(nodeTitle(node, t))) || partNameFrom(request.id) || PART_NAME_STEM;
+  const titles = node ? [nodeTitle(node, t), request.id] : [request.id];
+  const stem = titles.map(partNameFrom).find((name) => name !== '') ?? PART_NAME_STEM;
   return freeName(stem, partNamesOf(doc.parts));
 };
 

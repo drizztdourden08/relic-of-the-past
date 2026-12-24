@@ -1,9 +1,7 @@
 /* @layer renderer-components @kind logic */
+import { BAR_FILL, BAR_TRACK } from './new-bar.constants';
 import { newElement } from './new-element';
 import type { HudElement } from '@rotp/hud';
-
-const BAR_FILL = '#4fb35a';
-const BAR_TRACK = '#2a2620';
 
 const newBar = (): HudElement => ({
   ...newElement({

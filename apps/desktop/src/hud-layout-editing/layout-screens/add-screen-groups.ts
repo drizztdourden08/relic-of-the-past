@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { layoutLabel } from '../layout-label';
+import { addScreen } from './add-screen';
 import { missingScreens } from './missing-screens';
-import { addScreen } from './screen-edits';
 import type { MenuGroup } from '@drizztdourden08/tessera/composites';
 import type { HudLayout } from '@rotp/hud';
 import type { Translate } from '../translate.type';

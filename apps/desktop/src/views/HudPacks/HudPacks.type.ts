@@ -3,7 +3,7 @@ import type { GlyphPacks } from '@app/hud-layout-editing/glyph-packs.type';
 import type { LayoutActions } from '@app/hud-layout-editing/layout-actions.type';
 import type { LayoutDraft } from '@app/hud-layout-editing/layout-draft.type';
 import type { LayoutInUse } from '@app/hud-layout-editing/editor-schemes.type';
-import type { Jump } from '@app/hud-layout-editing/useJump';
+import type { Jump } from '@app/hud-layout-editing/jump.type';
 import type { HudLayout } from '@rotp/hud';
 import type { ShipRow } from './ship-list';
 

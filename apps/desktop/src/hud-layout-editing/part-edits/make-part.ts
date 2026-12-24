@@ -10,9 +10,9 @@ import { splitPlacement } from './split-placement';
 import { swapNode } from './swap-node';
 import type { HudPartTree } from '@rotp/hud';
 import type { LayoutChange } from '../layout-roots';
-import type { NewPart } from './part-edits.type';
+import type { MakePartInput } from './part-edits.type';
 
-const makePart = ({ rootKey, id, name }: NewPart): LayoutChange => (layout) => {
+const makePart = ({ rootKey, id, name }: MakePartInput): LayoutChange => (layout) => {
   const doc = focusRoot(layout, rootKey);
   const source = nodeById(doc, id);
   if (!source || source === doc.screen || partOf(layout.parts, name)) return layout;

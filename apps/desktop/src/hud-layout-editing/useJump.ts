@@ -1,9 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
+import type { Jump } from './jump.type';
 import type { CurrentRoot } from './layout-roots';
 import type { NodeEdits } from './node-edits.type';
-
-type Jump = (screen: string, element?: string) => void;
 
 const useJump = ({ open }: Pick<CurrentRoot, 'open'>, { selectIn }: Pick<NodeEdits, 'selectIn'>): Jump =>
   useCallback((screen, element) => {
@@ -12,4 +11,3 @@ const useJump = ({ open }: Pick<CurrentRoot, 'open'>, { selectIn }: Pick<NodeEdi
   }, [open, selectIn]);
 
 export { useJump };
-export type { Jump };
