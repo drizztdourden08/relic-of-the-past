@@ -4,7 +4,7 @@ import type { TeleportReport } from '@rotp/game-core';
 import { WALK_STEP, worldTile } from '@rotp/navigation';
 import { boxStop } from './box-stop';
 import { buttonMask } from './direction-mask';
-import type { CrossOutcome, CrossRequest, CrossStop } from './go-through.type';
+import type { CrossOutcome, CrossRequest, CrossRun, CrossStop } from './go-through.type';
 import { HALT_STOPS } from './halt-stops.constants';
 import { EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
 import { isCarried } from './is-carried';
@@ -25,10 +25,16 @@ const stopOf = (request: CrossRequest, report: TeleportReport, transitions: numb
   return request.exit.sameRoom && (transitions > 0 || isPast(request, report)) ? 'passed' : null;
 };
 
+const spentStop = ({ pad, limit }: CrossRequest, { frames, still }: CrossRun): CrossStop | null => {
+  if (still >= EXIT_STALL_FRAMES) return 'blocked';
+  if (pad.isOutOfTime()) return 'time-limit';
+  return frames >= limit ? 'frame-limit' : null;
+};
+
 const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
-  const { core, pad, walk, limit } = request;
+  const { core, pad, walk } = request;
   const mask = buttonMask(walk);
-  const run = { frames: 0, transitions: 0, still: 0 };
+  const run: CrossRun = { frames: 0, transitions: 0, still: 0 };
   for (;;) {
     const before = devTeleport.playState(core).world;
     if (!(await pad.hold(mask, EXIT_CHUNK_FRAMES))) return { reason: 'core-stopped', ...run };
@@ -43,9 +49,8 @@ const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
     if (stop) return { reason: stop, frames: run.frames, transitions: run.transitions };
     const isStill = before.x === report.world.x && before.y === report.world.y && !isCarried(core);
     run.still = isStill ? run.still + EXIT_CHUNK_FRAMES : 0;
-    if (run.still >= EXIT_STALL_FRAMES) return { reason: 'blocked', frames: run.frames, transitions: run.transitions };
-    if (pad.isOutOfTime()) return { reason: 'time-limit', frames: run.frames, transitions: run.transitions };
-    if (run.frames >= limit) return { reason: 'frame-limit', frames: run.frames, transitions: run.transitions };
+    const spent = spentStop(request, run);
+    if (spent) return { reason: spent, frames: run.frames, transitions: run.transitions };
   }
 };
 

@@ -3,15 +3,13 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
-import { ASLEEP_TEXT } from './asleep-text.constants';
 import {
   CORE_STOPPED, MAX_WAIT_FRAMES, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT,
 } from './hand-play.constants';
-import { isAsleep } from './is-asleep';
 import { openReport } from './open-report';
 import { WAIT_CONDITIONS } from './wait-conditions.constants';
-import { CONDITION_NAMES, PLAY_CONDITION } from './wait-until-tool.constants';
-import { waitMissText } from './wait-miss-text';
+import { waitMissReply } from './wait-miss-reply';
+import { CONDITION_NAMES } from './wait-until-tool.constants';
 import { withPad } from './with-pad';
 
 const waitUntilTool = defineMcpTool({
@@ -43,11 +41,7 @@ const waitUntilTool = defineMcpTool({
       frames += WAIT_CHUNK_FRAMES;
     }
     if (holds(core)) return { ok: true, condition, met: true, frames };
-    const isBedWait = condition === PLAY_CONDITION && isAsleep(core);
-    const framesLeft = Math.max(0, limit - frames);
-    const partial = framesLeft > 0 && !isBedWait;
-    const error = isBedWait ? ASLEEP_TEXT : waitMissText({ condition, frames, limit });
-    return { ok: false, error, condition, met: false, partial, frames, framesLeft };
+    return waitMissReply(core, { condition, frames, limit });
   })),
 });
 

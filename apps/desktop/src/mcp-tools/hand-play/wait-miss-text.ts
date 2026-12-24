@@ -1,9 +1,5 @@
 /* @layer renderer-app @kind logic */
-interface WaitMiss {
-  condition: string;
-  frames: number;
-  limit: number;
-}
+import type { WaitMiss } from './wait-miss-text.type';
 
 const waitMissText = ({ condition, frames, limit }: WaitMiss): string => (frames >= limit
   ? `${condition} did not hold within ${limit} frames`

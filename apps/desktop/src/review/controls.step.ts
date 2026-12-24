@@ -13,8 +13,7 @@ import { openTab } from './controls-review/open-tab';
 import { setBothFolds } from './controls-review/set-both-folds';
 import { setFold } from './controls-review/set-fold';
 import { withNarrowWindow } from './controls-review/with-narrow-window';
-
-type LayoutCheck = (tour: AppReviewTour, name: string) => void;
+import type { LayoutCheck } from './controls.type';
 
 const shootTabs = async (tour: AppReviewTour, prefix: string, ids: readonly string[], check: LayoutCheck = checkLayout): Promise<void> => {
   for (const tab of CONTROLS_TABS.filter(({ id }) => ids.includes(id))) {

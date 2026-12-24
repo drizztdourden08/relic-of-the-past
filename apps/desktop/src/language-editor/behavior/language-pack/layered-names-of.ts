@@ -1,8 +1,16 @@
 /* @layer renderer-components @kind logic */
 import { layerNames, nameCatalog } from '@rotp/languages';
-import type { LanguageSet, NamePack } from '@rotp/languages';
+import type { LanguageSet, NameEntry, NamePack } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
 import type { LayeredNames, PackedName } from './language-pack.type';
+
+const packedNameOf = ({ layers }: NameEntry, titles: ReadonlyMap<string, string>): PackedName | null => {
+  const [top, below] = layers;
+  if (top?.source.from !== 'pack') return null;
+  const { base, forms } = top.value;
+  const { packId } = top.source;
+  return { text: below?.value.base === base ? forms?.menu ?? base : base, title: titles.get(packId) ?? packId };
+};
 
 const layeredNamesOf = (set: LanguageSet | null, names: SetNames, packs: NamePack[]): LayeredNames => {
   const packed = new Map<string, PackedName>();
@@ -11,10 +19,9 @@ const layeredNamesOf = (set: LanguageSet | null, names: SetNames, packs: NamePac
   const index = new Map(names.index);
   const layered = layerNames({ catalog: nameCatalog.all(), set, packs });
   for (const [key, entry] of layered) {
-    const [top, below] = entry.layers;
-    if (top?.source.from !== 'pack') continue;
-    const text = below?.value.base === top.value.base ? top.value.forms?.menu ?? top.value.base : top.value.base;
-    packed.set(key, { text, title: titles.get(top.source.packId) ?? top.source.packId });
+    const name = packedNameOf(entry, titles);
+    if (!name) continue;
+    packed.set(key, name);
     if (!index.has(key)) index.set(key, entry);
   }
   if (packed.size === 0) return { names, shown: names, packed };

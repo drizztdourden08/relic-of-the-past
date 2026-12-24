@@ -2,7 +2,6 @@
 export {
   DEFAULT_PROGRESSIVE_SETTING, PROGRESSIVE_FAMILIES, REPLACEMENT_ITEM,
 } from './progressive-families.constants';
-export { familyOfId } from './family-of-id';
 export {
   progressiveFamilyName, progressiveTierName,
 } from './progressive-display-names';

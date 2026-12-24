@@ -12,7 +12,6 @@ const sheetBytes = (glyphs: number): number => Math.ceil(glyphs / FONT_ROW_GLYPH
 const upperTileOf = (glyph: number): number =>
   Math.floor(glyph / FONT_ROW_GLYPHS) * LOWER_TILE_OFFSET * 2 + (glyph % FONT_ROW_GLYPHS);
 
-/** The font with the Cyrillic letters of the letter bank after its own, for a preview to measure and draw. */
 const withCyrillicLetters = (font: LetterFont): LetterFont => {
   const letters = latinLetterSet().filter(isCyrillicLetter);
   const count = FONT_SHEET_GLYPHS + letters.length;

@@ -4,12 +4,10 @@ import type { StandField } from '@rotp/navigation';
 import { besideDrop } from './beside-drop';
 import type { DropSpot } from './collect-drops.type';
 import { dropAim } from './drop-aim';
-import { CONTACT_TILES } from './drop-contact.constants';
+import { AROUND } from './drop-spot.constants';
 import type { LiveScreen } from './hand-play.type';
 import type { GroundDrop } from './live-drops.type';
 import { pixelGap } from './pixel-gap';
-
-const AROUND = Array.from({ length: 2 * CONTACT_TILES + 1 }, (_unused, index) => index - CONTACT_TILES);
 
 const dropSpot = ({ ground }: LiveScreen, field: StandField, drop: GroundDrop): DropSpot | null => {
   const { origin, span } = ground;

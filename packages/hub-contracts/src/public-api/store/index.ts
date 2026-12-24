@@ -18,6 +18,7 @@ export { DEFAULT_ITEM_COLOR } from '../../store/item-color/item-color.constants'
 export { isPackKey } from '../../store/keys/is-pack-key';
 export { kindsAsked } from '../../store/known-kinds/kinds-asked';
 export { knownCards } from '../../store/known-kinds/known-cards';
+export { knownHome } from '../../store/known-kinds/known-home';
 export { KINDS_PARAM, KINDS_QUERY } from '../../store/known-kinds/known-kinds.constants';
 export type { MediaRole } from '../../store/keys/keys.type';
 export { packName } from '../../store/keys/pack-name';
