@@ -29,4 +29,4 @@ interface PressStep {
   frames: number;
 }
 
-export type { PressEnd, PressOrder, PressPhase, PressStep, PressStop, WatchLook };
+export type { PressEnd, PressOrder, PressStep, PressStop, WatchLook };
