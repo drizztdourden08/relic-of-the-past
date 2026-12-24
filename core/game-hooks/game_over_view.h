@@ -75,6 +75,13 @@ bool GameHook_IrisWideWindow(int row, int shift_x, int shift_y, int *left, int *
 // that adds no rows on top, where the transfers keep their original timing.
 bool GameHook_HdmaWaitsForPicture(void);
 
+// ─── The mirror warp's wave in a tall view (mirror_wave_view.c) ───
+
+// Called for each row of the draw loop after the transfers. While the mirror warp waves the scene, gives the
+// row the line of the wave table it belongs to, counted from the row the camera lock put the picture on.
+// Gated: off, or in a view with no rows above the picture, the transfers stand as they are.
+void GameHook_MirrorWaveRow(int row);
+
 // ─── World fetch scroll carry (world_scroll_carry.c) ───
 
 // Called at the end of every line of the draw loop. Reads the BG2 scroll registers as the place nearest
