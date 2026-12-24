@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-Eck",
   "elements.pointLight": "Punktlicht",
   "elements.areaLight": "Flächenlicht",
-  "elements.empty": "Keine Elemente auf diesem Bildschirm"
+  "elements.empty": "Keine Elemente auf diesem Bildschirm",
+  "heightLevels.low": "Niedrig",
+  "heightLevels.mid": "Mittel",
+  "heightLevels.high": "Hoch",
+  "heightLevels.wall": "Wand"
 }

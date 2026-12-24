@@ -9,6 +9,7 @@ import type { Placement } from '../world/fill/placement.type';
 import type { PondPlan } from '../world/pond/pond-profile.type';
 import type { PondDemandPlace } from '../receipt-text/pond-demand-lines';
 import type { ReceiptLine } from '@rotp/game-core';
+import type { ReceiptVoice } from '../receipt-text/receipt-voice';
 import type { PlanPondDemandLines, PondDemandLineIndex } from './pond-demand-messages.type';
 
 const placeAtCapacity = (plan: PondPlan, prize: number): PondDemandPlace => {
@@ -17,7 +18,9 @@ const placeAtCapacity = (plan: PondPlan, prize: number): PondDemandPlace => {
   return laterThrowHoldsPrize ? 'more' : 'last';
 };
 
-const appendPondDemandLines = (placement: Placement, lines: ReceiptLine[]): PlanPondDemandLines => {
+const appendPondDemandLines = (
+  placement: Placement, lines: ReceiptLine[], voice?: ReceiptVoice,
+): PlanPondDemandLines => {
   const profiles = placement.stats.ponds;
   const demands = placement.pondDemands;
   const byText = new Map<string, number>();
@@ -40,7 +43,7 @@ const appendPondDemandLines = (placement: Placement, lines: ReceiptLine[]): Plan
       const demand = demands[location];
       if (demand === undefined || (instance.id === 'capacity' && demand.currency === 'rupees')) return;
       const place = instance.id === 'capacity' ? placeAtCapacity(plan, rung) : 'wish';
-      const { ask, refuse, award } = pondDemandLinesOf(demand, place);
+      const { ask, refuse, award } = pondDemandLinesOf(demand, place, voice);
       byRung.set(pondDemandLineKey(pond, rung), { ask: indexOf(ask), refuse: indexOf(refuse), award: indexOf(award) });
     });
   }

@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Sous quel nom créditer le rapport ?",
   "user.additionalInfo": "Infos complémentaires",
   "user.additionalHint": "Que s'est-il passé ? Quels boutons ou sticks sont concernés ?",
-  "user.debugNote": "Les mêmes infos de débogage appli/OS/matériel que dans les rapports de bug habituels sont jointes automatiquement."
+  "user.debugNote": "Les mêmes infos de débogage appli/OS/matériel que dans les rapports de bug habituels sont jointes automatiquement.",
+  "card.report": "Signaler que cette manette ne fonctionne pas",
+  "rumble.sword-hit": "Coup d'épée"
 }

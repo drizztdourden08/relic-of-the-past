@@ -115,5 +115,11 @@
   "pause.status.crystals": "クリスタル",
   "pause.status.dungeon": "ダンジョン",
   "pause.action.continue": "つづける",
-  "pause.action.saveQuit": "セーブして おわる"
+  "pause.action.saveQuit": "セーブして おわる",
+  "boot.engine": "エンジンを読み込み中...",
+  "boot.core": "ゲームコアを読み込み中...",
+  "boot.core-percent": "ゲームコアを読み込み中... {percent}%",
+  "boot.compile": "ゲームコアを準備中...",
+  "boot.ready": "準備完了",
+  "boot.failed": "ゲームコアを読み込めませんでした"
 }

@@ -1,19 +1,17 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
+import { previewWords } from '../entry-words';
 import { nameValuesWords } from './name-values-words';
 import { namesListWords } from './names-list-words';
 import type { NamesWords } from './names-words.type';
+import { newNameWords } from './new-name-words';
 
 const useNamesWords = (): NamesWords => {
   const t = useT();
   return useMemo<NamesWords>(() => ({
     list: namesListWords(t),
-    nav: {
-      search: t('language-editor:names.search'),
-      categories: t('language-editor:names.categories'),
-      show: t('language-editor:names.show'),
-    },
+    creation: newNameWords(t),
     values: nameValuesWords(t),
     forms: {
       title: t('language-editor:names.forms.title'),
@@ -27,6 +25,7 @@ const useNamesWords = (): NamesWords => {
       next: t('language-editor:names.preview.next'),
       noLines: t('language-editor:names.preview.none'),
       menu: t('language-editor:names.preview.menu'),
+      screen: previewWords(t),
     },
   }), [t]);
 };

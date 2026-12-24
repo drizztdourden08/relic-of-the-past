@@ -40,5 +40,7 @@
   "user.namePlaceholder": "レポートにどう記載しますか？",
   "user.additionalInfo": "追加情報",
   "user.additionalHint": "何が起きましたか？ 影響のあるボタンやスティックはどれですか？",
-  "user.debugNote": "通常のバグレポートに付くものと同じアプリ/OS/ハードウェアのデバッグ情報が自動で含まれます。"
+  "user.debugNote": "通常のバグレポートに付くものと同じアプリ/OS/ハードウェアのデバッグ情報が自動で含まれます。",
+  "card.report": "このコントローラーが動作しないことを報告",
+  "rumble.sword-hit": "剣の命中"
 }

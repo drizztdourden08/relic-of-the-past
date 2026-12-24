@@ -16,7 +16,7 @@
   "variable.countdown-frames.note": "Fotogrammi rimasti nel secondo attuale, 0-61. 0 se nessun conto è attivo.",
   "variable.countdown-seconds.note": "Secondi interi rimasti al conto alla rovescia. 0 se nessuno è attivo.",
   "variable.half-magic.note": "0 o 1 - il potenziamento è posseduto.",
-  "variable.key-current.note": "Piccole chiavi del sotterraneo attuale. 0-99.",
+  "variable.key-current.note": "Chiavi piccole del dungeon attuale. 0-99.",
   "variable.life-current.note": "Ottavi - un cuore vale 8. Da 0 a life_max.",
   "variable.life-max.note": "Capacità, anch'essa in ottavi. 8-160 (20 contenitori = 160).",
   "variable.magic-current.note": "Potere magico grezzo. 0-128, una barra piena.",

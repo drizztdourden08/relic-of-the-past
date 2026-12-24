@@ -2,6 +2,7 @@
 export * from '../../audit';
 export * from '../../cheat-check-grant';
 export { isWritable, markCheckCollected, markPlanOf } from '../../cheat-check-mark';
+export type { MarkRefusal } from '../../cheat-check-mark';
 export * from '../../cheats';
 export { DROP_NO_FIRE_ID, TEMPLATE_MESSAGE } from '../../drop-overrides/drop-overrides.constants';
 export { disarmDungeonItemGrants } from '../../dungeon-item-grants/disarm-dungeon-item-grants';

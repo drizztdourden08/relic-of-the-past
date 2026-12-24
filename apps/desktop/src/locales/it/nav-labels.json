@@ -1,7 +1,7 @@
 {
   "label.chest": "forziere",
   "label.item": "oggetto",
-  "label.bigKeyGuard": "guardia con la chiave del boss",
+  "label.bigKeyGuard": "guardia con la chiave grande",
   "label.keyGuard": "guardia con la chiave",
   "label.pullSwitch": "interruttore a leva",
   "label.princess": "Principessa",
@@ -9,7 +9,7 @@
   "label.throne": "passaggio della sala del trono",
   "label.cellLock": "serratura della cella n. {index}",
   "label.keyDoor": "porta con chiave n. {index}",
-  "label.bigKeyDoor": "porta della chiave del boss n. {index}",
+  "label.bigKeyDoor": "porta della chiave grande n. {index}",
   "label.bombable": "muro da bombardare n. {index}",
   "label.shutter": "serranda n. {index}",
   "label.clearRoom": "libera la stanza per aprire le porte",

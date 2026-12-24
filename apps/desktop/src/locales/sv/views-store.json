@@ -37,5 +37,6 @@
   "account.lookupFailed": "Det gick inte att slå upp ditt Sanctuary-konto.",
   "screen.group.catalogue": "Katalog",
   "screen.group.mine": "På den här datorn",
-  "kind.names": "Namnpaket"
+  "kind.names": "Namnpaket",
+  "unavailable": "Hookshop finns inte i den här versionen av appen."
 }

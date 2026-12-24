@@ -1,9 +1,11 @@
 /* @layer shared-game @kind logic */
 import { FAMILIES } from '../world/capacity/capacity-family';
 import { maxTierOf, planOf, startTierOf } from '../world/capacity/family-plan';
-import { renderCapacityStep } from './capacity-rung-values';
+import { capacityStepLine } from './capacity-rung-values';
+import { ENGLISH_VOICE } from './receipt-voice';
 import type { CapacityFamilyId, CapacityProfile } from '../world/capacity/capacity-profile.type';
 import type { CapacityFixedLine } from './capacity-lines.type';
+import type { ReceiptVoice } from './receipt-voice';
 
 const startRungsOf = (
   family: CapacityFamilyId, start: number, max: number, jumps: readonly number[],
@@ -16,7 +18,7 @@ const startRungsOf = (
   return [...sums].filter((rung) => rung < max).sort((a, b) => a - b);
 };
 
-const capacityFixedLinesOf = (profile: CapacityProfile): CapacityFixedLine[] =>
+const capacityFixedLinesOf = (profile: CapacityProfile, voice: ReceiptVoice = ENGLISH_VOICE): CapacityFixedLine[] =>
   FAMILIES.flatMap((capacityFamily) => {
     const setting = profile[capacityFamily.id];
     if (setting.mode !== 'custom') return [];
@@ -29,7 +31,7 @@ const capacityFixedLinesOf = (profile: CapacityProfile): CapacityFixedLine[] =>
         family: capacityFamily.id,
         fromRung,
         jump,
-        line: renderCapacityStep(capacityFamily.id, fromRung, fromRung + jump, max),
+        line: capacityStepLine({ family: capacityFamily.id, fromRung, toRung: fromRung + jump, maxRung: max }, voice),
       })));
   });
 

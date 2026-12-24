@@ -130,7 +130,7 @@
   "rom.buttons.import": "Importera",
   "rom.file.rom-file": "ROM-fil",
   "rom.kind.kind-of-rom": "Typ av ROM",
-  "rom.lane.gba-description": "Versionen för Game Boy Advance. Valfri; lägger till extragrottan.",
+  "rom.lane.gba-description": "Versionen för Game Boy Advance. Valfri; lägger till den extra fängelsehålan.",
   "rom.lane.gba-drop-hint": ".gba, eller komprimerat arkiv (.zip, .7z, .rar)",
   "rom.lane.gba-drop-label": "Släpp tilläggsfil här",
   "rom.lane.gba-placeholder": "Klistra in nedladdnings-URL för tillägg...",

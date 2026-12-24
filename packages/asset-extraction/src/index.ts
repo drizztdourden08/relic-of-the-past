@@ -2,7 +2,10 @@
 export type { RomData, RomLanguage, RomIdentEntry, RomRevision } from './rom/rom-types';
 export { extractJapaneseLanguage } from './japanese/entry/extract-japanese-language';
 export { buildJapaneseEntry } from './japanese/entry/build-japanese-entry';
+export { drawsJapaneseText } from './japanese/text/draws-japanese-text';
+export { encodeForCore } from './japanese/text/encode-for-core';
 export { glyphToChar } from './japanese/text/glyph-to-char';
+export { japaneseGlyphOf } from './japanese/text/japanese-glyph-of';
 export { JAPANESE_TEXT_FLAG } from './japanese/text/core-encoding.constants';
 export { GLYPH_LIMIT as JAPANESE_GLYPH_LIMIT } from './japanese/text/japanese-charset.constants';
 export type { ExtractedJapaneseLanguage, JapanesePackedEntry } from './japanese/entry/japanese-entry.type';
@@ -82,6 +85,7 @@ export { extractLangEntry } from './text/build-language-entry/extract-lang-entry
 export { kFontTypes } from './text/data/font-data';
 export { GLYPH_RAMP } from './text/data/glyph-ramp';
 export { usesNewFormat } from './text/data/language-data/uses-new-format';
+export { encodableTemplates } from './text/data/randomizer-templates/encodable-templates';
 export { randomizerTemplateTexts } from './text/data/randomizer-templates/randomizer-template-texts';
 export { RANDOMIZER_MSG_BASE, RANDOMIZER_RECEIPT_MSG } from './text/data/randomizer-templates/randomizer-templates.constants';
 export { formatDialogueText } from './text/dialogue-decoder/format-dialogue-text';

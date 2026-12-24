@@ -1,18 +1,21 @@
 /* @layer shared-game @kind types */
 import type { LanguageSet } from '../../types';
 import type { NameDeclaration, NameValue } from '../../variables/types';
-import type { LanguageFamily } from '../grammar/grammar.type';
+
+type PackValues = Record<string, Record<string, NameValue>>;
 
 type PackNames = {
   id: string;
   declares: NameDeclaration[];
-  values: Partial<Record<LanguageFamily, Record<string, NameValue>>>;
+  values: PackValues;
 };
+
+type LayerSet = Pick<LanguageSet, 'base' | 'nameVariables'> & { id?: string };
 
 type NameLayers = {
   catalog: NameDeclaration[];
-  set: Pick<LanguageSet, 'base' | 'nameVariables'>;
+  set: LayerSet;
   packs: PackNames[];
 };
 
-export type { NameLayers, PackNames };
+export type { LayerSet, NameLayers, PackNames, PackValues };

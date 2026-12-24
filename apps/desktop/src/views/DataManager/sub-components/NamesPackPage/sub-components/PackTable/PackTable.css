@@ -1,0 +1,26 @@
+/* @layer renderer-components @kind style */
+.pack-table {
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: var(--size-320);
+  flex: 1 1 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.pack-table__label {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pack-table__label > * {
+  overflow: hidden;
+  max-inline-size: 100%;
+  text-overflow: ellipsis;
+}
+
+.pack-table__cell {
+  inline-size: 100%;
+  min-inline-size: 0;
+}

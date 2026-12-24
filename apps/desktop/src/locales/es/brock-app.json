@@ -29,7 +29,7 @@
   "documents.recovery.discard": "Descartar",
   "documents.recovery.later": "Más tarde",
   "documents.recovery.unnamed": "Un documento",
-  "documents.recovery.message": "{name} tiene cambios que no se guardaron. Se conservaron {date}.{waiting, plural, =0 {} other { Después de este se pueden recuperar # más.}}",
+  "documents.recovery.message": "{name} tiene cambios que no se guardaron. Se conservaron {date}.{waiting, plural, =0 {} one { Después de este se puede recuperar # más.} other { Después de este se pueden recuperar # más.}}",
   "documents.folder.placeholder": "Ninguna carpeta elegida",
   "documents.folder.roots": "Carpetas del proyecto",
   "documents.folder.notFolder": "Suelta una carpeta",

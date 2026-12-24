@@ -29,7 +29,7 @@
   "documents.recovery.discard": "Verwerfen",
   "documents.recovery.later": "Später",
   "documents.recovery.unnamed": "Ein Dokument",
-  "documents.recovery.message": "{name} hat Änderungen, die nicht gespeichert wurden. Sie wurden {date} aufbewahrt.{waiting, plural, =0 {} other { Nach diesem können noch # weitere wiederhergestellt werden.}}",
+  "documents.recovery.message": "{name} hat Änderungen, die nicht gespeichert wurden. Sie wurden {date} aufbewahrt.{waiting, plural, =0 {} one { Nach diesem kann noch # weitere wiederhergestellt werden.} other { Nach diesem können noch # weitere wiederhergestellt werden.}}",
   "documents.folder.placeholder": "Kein Ordner gewählt",
   "documents.folder.roots": "Ordner des Projekts",
   "documents.folder.notFolder": "Einen Ordner ablegen",
@@ -195,5 +195,5 @@
   "perf.process.labelWindow": "{name} {pid} (Fenster {window})",
   "perf.process.value": "{cpu} % CPU, {memory}",
   "perf.window.label": "Widget-Fenster {id}",
-  "perf.window.value": "{visible, select, true {sichtbar} other {ausgeblendet}}, {sync, select, true {synchronisiert} other {unabhängig}}, {others, plural, =0 {nicht angedockt} other {an # weitere angedockt}}"
+  "perf.window.value": "{visible, select, true {sichtbar} other {ausgeblendet}}, {sync, select, true {synchronisiert} other {unabhängig}}, {others, plural, =0 {nicht angedockt} one {an # weiteres angedockt} other {an # weitere angedockt}}"
 }

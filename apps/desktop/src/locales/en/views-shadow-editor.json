@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-gon",
   "elements.pointLight": "Point Light",
   "elements.areaLight": "Area Light",
-  "elements.empty": "No elements on this screen"
+  "elements.empty": "No elements on this screen",
+  "heightLevels.low": "Low",
+  "heightLevels.mid": "Mid",
+  "heightLevels.high": "High",
+  "heightLevels.wall": "Wall"
 }

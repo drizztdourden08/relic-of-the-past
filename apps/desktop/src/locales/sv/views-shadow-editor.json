@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-hörning",
   "elements.pointLight": "Punktljus",
   "elements.areaLight": "Ytljus",
-  "elements.empty": "Inga element på denna skärm"
+  "elements.empty": "Inga element på denna skärm",
+  "heightLevels.low": "Låg",
+  "heightLevels.mid": "Mellan",
+  "heightLevels.high": "Hög",
+  "heightLevels.wall": "Vägg"
 }

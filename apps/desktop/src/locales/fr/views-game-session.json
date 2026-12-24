@@ -6,6 +6,7 @@
   "deleteRom.title": "Supprimer la ROM",
   "deleteRom.message": "Cela supprimera « {romFile} » et toutes ses ressources extraites. Les profils utilisant cette ROM seront aussi supprimés. Cette action est irréversible.",
   "deleteRom.confirm": "Supprimer la ROM",
+  "toast.oldText": "Le nouveau texte n'a pas pu être créé. Le jeu démarre avec l'ancien texte. Raison : {reason}",
   "toast.restartNeeded": "Certaines modifications nécessitent de redémarrer le jeu pour prendre effet",
   "toast.enhancedFallback": "Le style d'ATH Moderne nécessite un écran 16:9 ou plus large, le style est donc revenu à Original"
 }

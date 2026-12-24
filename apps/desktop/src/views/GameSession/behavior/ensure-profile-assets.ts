@@ -1,30 +1,24 @@
 /* @layer renderer-appshell @kind logic */
-import * as assetsStore from '@app/storage/assets-store';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { toast } from '@drizztdourden08/tessera/composites';
 import { log } from '@app/log-bus';
-import { failureLine } from '@app/storage/localized-error';
+import { saveKeptSets } from '@app/language-editor/behavior/persistence/save-kept-sets';
+import { textOf } from '@app/shell/text-bridge';
+import * as assetsStore from '@app/storage/assets-store';
 
 const ensureProfileAssets = async (romFile: string): Promise<ArrayBuffer | null> => {
-  const hasAssets = await assetsStore.checkAssets(romFile);
-  if (!hasAssets) {
-    log.app(`No cached assets for ${romFile}, extracting...`);
-    const result = await assetsStore.extractAssets(romFile);
-    if (!result.success) {
-      log.error(`Extraction failed: ${failureLine(result.error ?? '')}`);
-      return null;
-    }
-  } else if (await assetsStore.checkAssetsStale(romFile)) {
-    log.app(`Cached assets for ${romFile} predate the current bake format, recompiling...`);
-    const result = await assetsStore.extractAssets(romFile);
-    if (!result.success) {
-      log.error(`Asset recompile failed: ${failureLine(result.error ?? '')}. Keeping the previous cached assets`);
-    } else {
-      log.app(`Assets recompiled for ${romFile}`);
-    }
-  }
+  const unsaved = await saveKeptSets();
+  const settled = await assetsStore.settleAssets(romFile);
+  const reason = settled.success ? unsaved : textOf(settled.error ?? '');
+  if (reason !== null) log.error(`The newest text for ${romFile} could not be used: ${reason}`);
+
   const buffer = await assetsStore.loadAssets(romFile);
   if (!buffer) {
     log.error('Failed to load assets after extraction');
     return null;
+  }
+  if (reason !== null) {
+    toast({ message: textOf(msg('views-game-session:toast.oldText', { reason })), variant: 'danger', duration: 0 });
   }
   log.app(`Loaded assets (${(buffer.byteLength / 1024).toFixed(0)} KB)`);
   return buffer;

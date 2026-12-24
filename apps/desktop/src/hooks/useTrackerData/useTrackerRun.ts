@@ -1,17 +1,19 @@
 /* @layer renderer-lib @kind hook */
 import { useMemo } from 'react';
+import { useText } from '@drizztdourden08/brock-react';
 import { liveChestItems } from '@rotp/game-data';
 import type { RunContext } from '@rotp/game-data';
-import { buildPlacementView } from '../../game/randomizer-client';
+import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const { session, runKind, checkRecords, inventory, completed } = inputs;
   const { placement, foreignOwners } = session;
+  const text = useText();
 
   const placementView: PlacementView = useMemo(
-    () => buildPlacementView(placement, foreignOwners), [placement, foreignOwners],
+    () => namedPlacementView(placement, foreignOwners, text), [placement, foreignOwners, text],
   );
   const liveItems = useMemo(
     () => (runKind === 'normal' ? liveChestItems(checkRecords, inventory, completed) : undefined),

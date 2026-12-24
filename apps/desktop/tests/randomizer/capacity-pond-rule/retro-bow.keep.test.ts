@@ -1,10 +1,13 @@
 /* @layer tests @kind test */
 import { describe, expect, it } from 'vitest';
-import { reconcileCapacityPond, capacityEnabledOf, capacityProfileFromSnapshot, pondSettingForMode, defaultRetroBow, LEGACY_POND_PROFILES, LEGACY_POND_SETTING, buildOptionsSnapshot } from '@rotp/randomizer';
+import { reconcileCapacityPond, setOptionTextResolver, capacityEnabledOf, capacityProfileFromSnapshot, pondSettingForMode, defaultRetroBow, LEGACY_POND_PROFILES, LEGACY_POND_SETTING, buildOptionsSnapshot } from '@rotp/randomizer';
 import { randomizerChoiceOverrides } from '@app/hooks/randomizer/randomizer-choices';
+import { i18n } from '../../hud/test-i18n';
 import { BASE_CHOICES, FAMILY_MODES } from './capacity-pond-rule.constants';
 import { selectionOf } from './selection-of';
 import { settingFor } from './setting-for';
+
+setOptionTextResolver(i18n.text);
 
 describe('retro bow pins the projectiles family', { tags: ['critical'] }, () => {
   const pair = selectionOf({ enabled: true, pondMode: 'capacity', explosives: 'vanilla', projectiles: 'custom', retroBow: true });

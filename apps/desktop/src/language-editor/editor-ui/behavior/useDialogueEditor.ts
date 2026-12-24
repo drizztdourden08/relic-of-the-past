@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { useEditor } from '@tiptap/react';
-import { redoDepth, undoDepth } from '@tiptap/pm/history';
 import { joinLines } from '@rotp/languages';
 import { updateEditorRuntime } from '../../editor/editor-runtime';
 import { docToLines, linesOfTokens, linesToDoc } from '../editor-contract';
@@ -15,7 +14,7 @@ import type { UseDialogueEditorParams } from './dialogue-editor.type';
 
 const useDialogueEditor = (params: UseDialogueEditorParams) => {
   const t = useT();
-  const { tokens, extensions, metrics, glossary, readOnly, onChange } = params;
+  const { tokens, extensions, metrics, glossary, readOnly, onChange, onUndo, onRedo } = params;
 
   const emittedRef = useRef<string>(signatureOf(tokens));
   const onChangeRef = useRef(onChange);
@@ -25,7 +24,6 @@ const useDialogueEditor = (params: UseDialogueEditorParams) => {
 
   const [focused, setFocused] = useState(false);
   const [caretLine, setCaretLine] = useState<number | null>(null);
-  const [historyDepths, setHistoryDepths] = useState({ canUndo: false, canRedo: false });
 
   const readCaret = useCallback((instance: Editor) => {
     const { $from } = instance.state.selection;
@@ -45,10 +43,6 @@ const useDialogueEditor = (params: UseDialogueEditorParams) => {
       const { metrics: font, glossary: terms } = measureRef.current;
       const next = docToLines(instance.getJSON(), font, terms);
       setLines(next);
-      setHistoryDepths({
-        canUndo: undoDepth(instance.state) > 0,
-        canRedo: redoDepth(instance.state) > 0,
-      });
       const emitted = joinLines(next);
       emittedRef.current = signatureOf(emitted);
       onChangeRef.current(emitted);
@@ -71,12 +65,9 @@ const useDialogueEditor = (params: UseDialogueEditorParams) => {
     setLines(docToLines(editor.getJSON(), metrics, glossary));
   }, [editor, metrics, glossary]);
 
-  const commands = useEditorCommands(editor);
+  const commands = useEditorCommands({ editor, onUndo, onRedo });
 
-  return {
-    editor, focused, caretLine, lines, ...commands,
-    canUndo: historyDepths.canUndo, canRedo: historyDepths.canRedo,
-  };
+  return { editor, focused, caretLine, lines, ...commands };
 };
 
 export { useDialogueEditor };

@@ -16,7 +16,7 @@
   "variable.countdown-frames.note": "Bildrutor kvar inom den aktuella sekunden, 0-61. 0 medan ingen pågår.",
   "variable.countdown-seconds.note": "Hela sekunder kvar på nedräkningen. 0 medan ingen pågår.",
   "variable.half-magic.note": "0 eller 1 - uppgraderingen är ägd.",
-  "variable.key-current.note": "Små nycklar för aktuell grotta. 0-99.",
+  "variable.key-current.note": "Små nycklar för aktuell fängelsehåla. 0-99.",
   "variable.life-current.note": "Åttondelar - ett hjärta är 8. 0 till life_max.",
   "variable.life-max.note": "Kapacitet, också i åttondelar. 8-160 (20 behållare = 160).",
   "variable.magic-current.note": "Rå magikraft. 0-128, en full stapel.",

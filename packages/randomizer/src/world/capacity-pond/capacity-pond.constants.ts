@@ -12,11 +12,6 @@ const VANILLA_SETTING: FamilySetting = { mode: 'vanilla' };
 
 const NO_FORCED_FAMILIES: ReadonlyMap<CapacityFamilyId, string> = new Map();
 
-const FED_FAMILY_LABEL: Readonly<Record<(typeof POND_FED_FAMILIES)[number], string>> = {
-  explosives: 'Bomb',
-  projectiles: 'Arrow',
-};
-
 export {
-  FED_FAMILY_LABEL, FORCED_POND_MODE, IN_POOL_SETTING, NO_FORCED_FAMILIES, POND_FED_FAMILIES, VANILLA_SETTING,
+  FORCED_POND_MODE, IN_POOL_SETTING, NO_FORCED_FAMILIES, POND_FED_FAMILIES, VANILLA_SETTING,
 };

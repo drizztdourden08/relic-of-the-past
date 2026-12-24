@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useEffect, useState } from 'react';
+import { useT } from '@drizztdourden08/brock-react';
 import { LobbySetup } from '@app/compounds/LobbySetup';
 import {
   browseServersOf, connectModeOf, lobbyRefOf, lobbyServerOf, sameLobbyCheck, useBrowsedLobbies, useBundledVersions, useLanServers,
@@ -10,6 +11,7 @@ import { lobbyRowsOf } from './lobby-rows-of';
 import type { ArchipeliaFieldsProps } from './ArchipeliaFields.type';
 
 const ArchipeliaFields = ({ value, onChange, joining = false }: ArchipeliaFieldsProps) => {
+  const t = useT();
   const draft = value.lobby;
   const auto = connectModeOf(draft) === 'auto';
   const [refresh, setRefresh] = useState(0);
@@ -37,7 +39,7 @@ const ArchipeliaFields = ({ value, onChange, joining = false }: ArchipeliaFields
     <LobbySetup
       value={draft}
       onChange={(part) => onChange({ lobby: { ...draft, ...part } })}
-      lobbies={lobbyRowsOf(entries, versions)}
+      lobbies={lobbyRowsOf(entries, versions, t)}
       lobby={lobbyLineOf(check)}
       access={{ refreshing: loading, onRefresh, blocked: network.status === 'blocked', onAllow }}
       disabled={joining}

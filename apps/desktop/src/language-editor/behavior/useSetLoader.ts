@@ -1,17 +1,20 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { foldLegacyVariables } from '@rotp/languages';
 import type { LanguageSet } from '@rotp/languages';
-import { getLanguageSet } from '@app/storage/languages-store';
 import { errorMessage } from '@app/storage/error-message';
 import { useT } from '@drizztdourden08/brock-react';
+import { loadWorkingSet } from './persistence/load-working-set';
+import type { SetLoaderParams } from './set-loader.type';
 
-const useSetLoader = (id: string | null, reset: (loaded: LanguageSet | null) => void) => {
+const useSetLoader = (params: SetLoaderParams) => {
+  const { id, readOnly, reset } = params;
   const t = useT();
   const [set, setSet] = useState<LanguageSet | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const current = useRef<LanguageSet | null>(null);
+  const words = useRef(t);
+  words.current = t;
 
   const adopt = useCallback((loaded: LanguageSet | null) => {
     current.current = loaded;
@@ -24,11 +27,11 @@ const useSetLoader = (id: string | null, reset: (loaded: LanguageSet | null) => 
     let cancelled = false;
     setLoading(true);
     setError(null);
-    getLanguageSet(id)
+    loadWorkingSet(id, readOnly)
       .then((loaded) => {
         if (cancelled) return;
-        adopt(loaded ? foldLegacyVariables(loaded) : null);
-        if (!loaded) setError(t('language-editor:load.not-found', { id }));
+        adopt(loaded);
+        if (!loaded) setError(words.current('language-editor:load.not-found', { id }));
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -38,7 +41,7 @@ const useSetLoader = (id: string | null, reset: (loaded: LanguageSet | null) => 
         setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [adopt, id, t]);
+  }, [adopt, id, readOnly]);
 
   return { set, setSet, current, loading, error };
 };

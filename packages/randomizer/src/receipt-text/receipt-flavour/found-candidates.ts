@@ -1,7 +1,13 @@
 /* @layer shared-game @kind logic */
-import { FLAVOUR_BUILDERS } from './receipt-flavour.constants';
-import type { FlavourParams } from './receipt-flavour.type';
+import { ENGLISH_VOICE, fillLines } from '../receipt-voice';
+import { flavourMomentOf } from './flavour-moment-of';
+import type { FlavourLines, FlavourParams } from './receipt-flavour.type';
 
-const foundCandidates = (params: FlavourParams): readonly string[] => FLAVOUR_BUILDERS[params.key](params);
+const foundCandidates = (params: FlavourParams): readonly string[] => {
+  const { key, label, source, voice = ENGLISH_VOICE } = params;
+  const flavour: FlavourLines = voice.texts.flavours[key];
+  const lines = flavour[flavourMomentOf(params)] ?? flavour.plain;
+  return fillLines(lines, { item: label, place: source }, voice);
+};
 
 export { foundCandidates };

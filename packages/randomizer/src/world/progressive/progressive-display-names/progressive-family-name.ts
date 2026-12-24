@@ -1,7 +1,7 @@
 /* @layer shared-game @kind logic */
-import { itemKeyName } from '../../display-names/item-key-name';
+import { itemNameText } from '../../display-names/item-name-text';
 import type { ProgressiveFamilyDef } from '../progressive.type';
 
-const progressiveFamilyName = (family: ProgressiveFamilyDef): string => itemKeyName(family.poolItem);
+const progressiveFamilyName = (family: ProgressiveFamilyDef): string => itemNameText(family.poolItem);
 
 export { progressiveFamilyName };

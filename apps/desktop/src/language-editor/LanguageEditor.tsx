@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Center, EmptyState, Spinner } from '@drizztdourden08/tessera/primitives';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { STUDIO_EDITOR_MIN_WIDTH, StudioPane, StudioPanelContent } from '@app/studio';
+import { StudioPane, StudioPanelContent } from '@app/studio';
 import { useLanguageEditor } from './behavior/useLanguageEditor';
 import { useDialogueView } from './behavior/useDialogueView';
 import { useEditorTabs } from './behavior/useEditorTabs';
@@ -16,7 +16,7 @@ import { StaleGameNotice } from './sub-components/StaleGameNotice';
 import { LanguageProperties } from './sub-components/studio-frame/LanguageProperties';
 import { sectionToolGroups } from './sub-components/studio-frame/section-tool-groups';
 import { StudioStatus } from './sub-components/studio-frame/StudioStatus';
-import { PROPERTIES_PANEL } from './sub-components/studio-frame/studio-frame.constants';
+import { LANGUAGE_EDITOR_MIN_WIDTH, PROPERTIES_PANEL } from './sub-components/studio-frame/studio-frame.constants';
 import { ConversionReview } from './sub-components/names';
 import type { LanguageEditorProps } from './LanguageEditor.type';
 import './LanguageEditor.css';
@@ -25,20 +25,20 @@ const LanguageEditor = (props: LanguageEditorProps) => {
   const { id, readOnly = false, origin = null } = props;
   const t = useT();
   const editor = useLanguageEditor(id, readOnly);
-  const { set, loading, error, dirty, saving, saveError, issues, variables, terms, saveNow } = editor;
+  const { set, loading, error, dirty, saving, saveError, unsavedLines, unkept, issues, saveNow } = editor;
 
   const [tab, setTab] = useState('dialogue');
-  const { dialogue, selection, find, tabProps } = useDialogueView({ id, set, issues, variables, terms, setEntryTokens: editor.setEntryTokens });
+  const { dialogue, selection, find, tabProps } = useDialogueView(editor, readOnly);
   const names = useNamesView({ editor, dialogue, metrics: tabProps.metrics });
+  const blocked = names.nameIssues.length > 0;
   const { exporting, exportStatus, exportSet } = useSetExport({ id, dirty, saveNow });
   const text = useTextGroups(set, editor.setTextValue);
   const tabs = useEditorTabs({ dialogueCount: dialogue.length, nameCount: editor.names.index.size, issueCount: names.report.total, groups: text.groups });
   const warnings = useMemo(() => Object.values(issues).filter((entry) => entry.length > 0).length, [issues]);
-  const actions = useStudioActions({ readOnly, dirty, saving, exporting, onSave: saveNow, onExport: exportSet });
+  const actions = useStudioActions({ readOnly, dirty, saving, exporting, blocked, onSave: saveNow, onExport: exportSet });
 
   const { onOpen } = tabProps;
   const openEntry = useCallback((entryId: number) => { setTab('dialogue'); onOpen(entryId); }, [onOpen]);
-  const { blocking, pending } = names.check;
 
   if (loading) return <Center><Spinner /></Center>;
   if (error || !set) return <EmptyState message={error ?? t('language-editor:studio.unreadable')} />;
@@ -57,14 +57,14 @@ const LanguageEditor = (props: LanguageEditorProps) => {
     <StudioPane
       label={t('language-editor:studio.label')}
       actions={actions}
-      status={<StudioStatus blocking={blocking} checking={pending} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty} />}
+      status={<StudioStatus check={names.check} nameIssues={names.nameIssues} exportStatus={exportStatus} saveError={saveError} readOnly={readOnly} saving={saving} dirty={dirty || names.waiting} unsavedLines={unsavedLines} unkept={unkept} />}
       banner={<><StaleGameNotice />{origin}</>}
       className="language-studio"
     >
       <StudioLayout
         editorLabel={t('language-editor:studio.editor-label')}
         compactToolbar
-        editorMinWidth={STUDIO_EDITOR_MIN_WIDTH}
+        editorMinWidth={LANGUAGE_EDITOR_MIN_WIDTH}
         toolbar={sectionToolGroups(t, {
           tabs,
           tab,

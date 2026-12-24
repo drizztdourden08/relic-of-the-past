@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { PackedLangEntry } from '@rotp/asset-extraction';
-import { buildPackedEntry, kLanguages } from '@rotp/asset-extraction';
+import { buildPackedEntry, kLanguages, randomizerTemplateTexts } from '@rotp/asset-extraction';
 import { bakedLetterTable } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
 import type { LanguageSet } from '../types';
@@ -23,17 +23,19 @@ const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, nam
 
 const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}): PackedLangEntry => {
   const bake = nameBakeOf(set, names.namePacks);
-  if (set.script === 'japanese') return compileJapaneseSet(set, bake);
+  if (set.script === 'japanese') return compileJapaneseSet(set, bake, names);
   const cfg = kLanguages[set.base];
   if (!cfg) throw new Error(`compileSet: unknown base language "${set.base}" for set "${set.id}"`);
 
   const named = bake === null
     ? null
     : namedParts(set, bake, { widths: Uint8Array.from(font.fontWidth), alphabet: [...cfg.alphabet] }, names);
-  const table = bakedLetterTable(named === null ? bakedTexts(set) : named.texts, set.base);
+  const texts = named === null ? bakedTexts(set) : named.texts;
+  const table = bakedLetterTable([...texts, ...randomizerTemplateTexts(set.id, set.base)], set.base);
   const packed = buildPackedEntry({
     code: set.base,
-    texts: table.texts,
+    texts: table.texts.slice(0, texts.length),
+    templates: table.texts.slice(texts.length),
     fontData: font.fontData,
     fontWidth: font.fontWidth,
     index: NON_BASE_INDEX,

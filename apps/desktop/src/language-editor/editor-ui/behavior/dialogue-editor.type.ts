@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { Extensions } from '@tiptap/core';
+import type { Editor, Extensions } from '@tiptap/core';
 import type { GlossaryTerm, GlyphMetrics, Token } from '@rotp/languages';
 
 type UseDialogueEditorParams = {
@@ -9,6 +9,10 @@ type UseDialogueEditorParams = {
   glossary: GlossaryTerm[];
   readOnly: boolean;
   onChange: (tokens: Token[]) => void;
+  onUndo: () => void;
+  onRedo: () => void;
 };
 
-export type { UseDialogueEditorParams };
+type EditorCommandsParams = Pick<UseDialogueEditorParams, 'onUndo' | 'onRedo'> & { editor: Editor };
+
+export type { EditorCommandsParams, UseDialogueEditorParams };

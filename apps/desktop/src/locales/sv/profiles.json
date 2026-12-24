@@ -125,9 +125,9 @@
   "gba.count.other": "skillnader",
   "gba.empty": "Ingen skillnad matchar.",
   "gba.enable": "Aktivera",
-  "gba.extra-dungeon.description": "Lägger till den valfria grottan efter spelet och dess ingång i översvärlden. Kräver den andra kassetten.",
-  "gba.extra-dungeon.description-missing": "Lägger till den valfria grottan efter spelet och dess ingång i översvärlden. Kräver den andra kassetten. Importera den andra kassetten innan detta kan slås på.",
-  "gba.extra-dungeon.label": "Extra grotta",
+  "gba.extra-dungeon.description": "Lägger till den valfria fängelsehålan efter spelet och dess ingång i översvärlden. Kräver den andra kassetten.",
+  "gba.extra-dungeon.description-missing": "Lägger till den valfria fängelsehålan efter spelet och dess ingång i översvärlden. Kräver den andra kassetten. Importera den andra kassetten innan detta kan slås på.",
+  "gba.extra-dungeon.label": "Extra fängelsehåla",
   "gba.search-label": "Sök skillnader",
   "gba.search-placeholder": "Sök skillnader...",
   "gba.status.excluded": "Utesluten",
@@ -153,7 +153,7 @@
   "home.facts.never": "Aldrig",
   "home.facts.no-rom": "Ingen ROM vald",
   "home.facts.rom": "ROM",
-  "home.facts.seed": "Frö",
+  "home.facts.seed": "Seed",
   "home.facts.session": "Session",
   "home.import-dialog.cancel": "Avbryt",
   "home.import-dialog.confirm": "Importera",
@@ -262,5 +262,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Skift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Den här filen är inte en sparning.",
+  "home.load.reason.unknown-format": "Den här sparningen gjordes av en version som använde ett annat sparformat.",
+  "home.load.reason.other-format": "Den här sparningen gjordes i {app}, som använde ett annat sparformat."
 }

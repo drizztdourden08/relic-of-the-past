@@ -2,13 +2,14 @@
 import { variableKeyOf } from '../../behavior/variable-key-of';
 import { summarizeEntry } from './entry-summary';
 import type { BlockDoc, Token, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
-import { BLOCK_END_WORDS } from './entry.constants';
+import type { EntryWords, FactKey, FactWords } from './entry-words.type';
 import type { MetaParams, MetaRow, TriggerFacts } from './entry.type';
+import { whoOf } from './who-of';
 
-const blockWords = (doc: BlockDoc): string => {
+const blockWords = (doc: BlockDoc, words: FactWords): string => {
   const { blocks } = doc;
-  if (blocks.length === 0) return 'none';
-  const ends = blocks.map((block) => BLOCK_END_WORDS[block.ends]).join(', ');
+  if (blocks.length === 0) return words.none;
+  const ends = blocks.map((block) => words.blockEnds[block.ends]).join(', ');
   return `${blocks.length} (${ends})`;
 };
 
@@ -22,55 +23,42 @@ const variableWords = (tokens: Token[], index: VariableIndex): string => {
   return keys.map((key) => index.get(key)?.label ?? key).join(', ');
 };
 
-const sourceRow = (facts: TriggerFacts): MetaRow => (
-  facts.citation.length > 0
-    ? { key: 'source', label: 'source', value: facts.citation, mono: true }
-    : { key: 'source', label: 'source', value: 'not recorded for this entry', absent: true }
-);
+const rowOf = (key: FactKey, words: FactWords, rest: Omit<MetaRow, 'key' | 'label'>): MetaRow =>
+  ({ key, label: words.labels[key], ...rest });
 
-const whoRow = (facts: TriggerFacts): MetaRow => {
-  const key = facts.nativeKey.length > 0 ? ` · ${facts.nativeKey}` : '';
-  return facts.who.length > 0
-    ? { key: 'who', label: 'triggered by', value: `${facts.who}${key}` }
-    : {
-      key: 'who',
-      label: 'triggered by',
-      value: `${facts.nativeKey || 'nothing recorded'} (no record carries this key yet)`,
-      absent: true,
-    };
+const whoRow = (facts: TriggerFacts, words: FactWords): MetaRow => {
+  const who = whoOf(facts, words);
+  const native = facts.native === null ? '' : words.native(facts.native);
+  const value = [who || words.noRecord, native].filter((part) => part.length > 0).join(' · ');
+  return rowOf('who', words, { value, absent: who.length === 0 });
+};
+
+const contextRows = (params: MetaParams, words: EntryWords): MetaRow[] => {
+  const { facts, context } = params;
+  const rows: MetaRow[] = [];
+  if (facts.where.length > 0) rows.push(rowOf('where', words.facts, { value: facts.where }));
+  if (facts.alsoNames.length > 0) rows.push(rowOf('also', words.facts, { value: facts.alsoNames.join(', '), absent: true }));
+  const trigger = context === null ? '' : words.triggers[context.trigger];
+  if (trigger.length > 0) rows.push(rowOf('trigger', words.facts, { value: trigger }));
+  return rows;
 };
 
 const entryMetaRows = (params: MetaParams): MetaRow[] => {
-  const { tokens, facts, context, blocks, lineCount, variables } = params;
-  const rows: MetaRow[] = [whoRow(facts)];
-
-  if (facts.where.length > 0) rows.push({ key: 'where', label: 'where', value: facts.where });
-  if (facts.alsoNames.length > 0) {
-    rows.push({
-      key: 'also',
-      label: 'or possibly',
-      value: facts.alsoNames.join(', '),
-      absent: true,
-    });
-  }
-  if (context !== null) {
-    rows.push({ key: 'trigger', label: 'trigger', value: context.trigger });
-  }
-  rows.push(sourceRow(facts));
-  rows.push({ key: 'blocks', label: 'blocks', value: blockWords(blocks), mono: true });
-  rows.push({ key: 'lines', label: 'lines', value: String(lineCount), mono: true });
-
+  const { tokens, facts, blocks, lineCount, variables, words } = params;
+  const { facts: said } = words;
   const used = variableWords(tokens, variables);
-  rows.push(used.length > 0
-    ? { key: 'variables', label: 'variables', value: used }
-    : { key: 'variables', label: 'variables', value: 'none', absent: true });
+  const contains = summarizeEntry(tokens, said);
+  const hasSource = facts.citation.length > 0;
 
-  const contains = summarizeEntry(tokens);
-  if (contains.length > 0) {
-    rows.push({ key: 'contains', label: 'contains', value: contains.join(' · ') });
-  }
-
-  return rows;
+  return [
+    whoRow(facts, said),
+    ...contextRows(params, words),
+    rowOf('source', said, { value: hasSource ? facts.citation : said.noSource, mono: hasSource, absent: !hasSource }),
+    rowOf('blocks', said, { value: blockWords(blocks, said), mono: true }),
+    rowOf('lines', said, { value: String(lineCount), mono: true }),
+    rowOf('variables', said, { value: used || said.none, absent: used.length === 0 }),
+    ...(contains.length > 0 ? [rowOf('contains', said, { value: contains.join(' · ') })] : []),
+  ];
 };
 
 export { entryMetaRows };

@@ -22,7 +22,8 @@ const WishingPondSection = (props: WishingPondSectionProps) => {
   const ceilings = useMemo(() => pondCeilingsOf(capacity), [capacity]);
   const pond = POND_INSTANCES.find((entry) => entry.id === tab) ?? firstPond();
   const pondId = pond.id;
-  const sources = useMemo(() => (share ? [] : POND_TABS.filter((entry) => entry.id !== pondId)), [share, pondId]);
+  const tabs = useMemo(() => POND_TABS.map(({ id, label }) => ({ id, label: text(label) })), [text]);
+  const sources = useMemo(() => (share ? [] : tabs.filter((entry) => entry.id !== pondId)), [share, tabs, pondId]);
   const handleShareChange = useCallback((next: boolean) => onShareChange?.(next), [onShareChange]);
   const handleTabChange = useCallback((id: string) => setTab(id as PondId), []);
   const changePond = useCallback((next: PondSetting) => onChange?.(pondId, next), [onChange, pondId]);
@@ -43,7 +44,7 @@ const WishingPondSection = (props: WishingPondSectionProps) => {
               onChange={handleShareChange}
             />
           )}
-          <Tabs tabs={POND_TABS} activeTab={pondId} onTabChange={handleTabChange} />
+          <Tabs tabs={tabs} activeTab={pondId} onTabChange={handleTabChange} />
         </Box>
         <PondInstanceRow
           key={pondId}

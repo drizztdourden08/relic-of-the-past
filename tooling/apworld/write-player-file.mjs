@@ -11,7 +11,7 @@ const writePlayerFile = async ({ name, out, seed, plain }) => {
   const server = await createSsrServer(ROOT);
   try {
     const { rotpPlayerFileOf, setExportOptionMessages, snapshotOfPlainOptions } = await server.ssrLoadModule(BARREL);
-    setExportOptionMessages(JSON.parse(readFileSync(EN_RANDOMIZER_MESSAGES, 'utf8')));
+    setExportOptionMessages(Object.assign({}, ...EN_RANDOMIZER_MESSAGES.map((file) => JSON.parse(readFileSync(file, 'utf8')))));
     const { version } = JSON.parse(readFileSync(APP_PACKAGE_JSON, 'utf8'));
     const { yaml } = rotpPlayerFileOf({
       slotName: name,

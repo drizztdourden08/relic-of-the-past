@@ -2,11 +2,12 @@
 import { useCallback } from 'react';
 import { Status, Button, Text } from '@drizztdourden08/tessera/primitives';
 import { fitChipOf } from './fit-chip';
+import { MarkedText } from './MarkedText';
 import type { EntryCardCollapsedProps } from './entry.type';
 
 const EntryCardCollapsed = (props: EntryCardCollapsedProps) => {
-  const { model, rows, onOpen } = props;
-  const fit = fitChipOf(rows);
+  const { model, rows, words, unsaved, highlight, onOpen } = props;
+  const fit = fitChipOf(rows, words.fit);
 
   const handleOpen = useCallback(() => onOpen(model.id), [model.id, onOpen]);
 
@@ -22,7 +23,7 @@ const EntryCardCollapsed = (props: EntryCardCollapsedProps) => {
       <Text as="span" className="entry-row__id">{model.idLabel}</Text>
 
       <Text as="span" className={`entry-row__who${model.who ? '' : ' entry-row__who--unknown'}`}>
-        {model.who || 'source not recorded'}
+        {model.who || words.unknownSource}
       </Text>
 
       <Text as="span" className="entry-row__slot">
@@ -34,9 +35,10 @@ const EntryCardCollapsed = (props: EntryCardCollapsedProps) => {
       <Text as="span" className="entry-row__size">{model.size}</Text>
       <Text as="span" className="entry-row__choice">{model.choice}</Text>
 
-      <Text as="span" className="entry-row__excerpt">{model.excerpt}</Text>
+      <Text as="span" className="entry-row__excerpt"><MarkedText text={model.excerpt} mark={highlight} /></Text>
 
       <Text as="span" className="entry-row__slot">
+        {unsaved ? <Status tone="warning" className="entry-row__unsaved">{words.unsaved}</Status> : null}
         {model.issues.map((issue) => (
           <Status key={issue} tone="danger" className="entry-row__issue">{issue}</Status>
         ))}
