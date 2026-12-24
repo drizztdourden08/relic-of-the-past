@@ -15,7 +15,7 @@ const useMenuPreview = (args: MenuPreviewArgs): MenuPreview | null => {
   return useMemo(() => {
     if (!look) return null;
     const { shot, trouble } = look;
-    if (!shot) return { placed: NOTHING_PLACED, numbers: {}, drawing: undefined, trouble };
+    if (!shot || trouble) return { placed: NOTHING_PLACED, numbers: {}, drawing: undefined, trouble };
     const { placed, focus, numbers, veil } = shot;
     const all = [...placed];
     return {

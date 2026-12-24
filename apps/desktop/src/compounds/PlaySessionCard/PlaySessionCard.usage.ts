@@ -13,7 +13,7 @@ import { PlaySessionCard } from '@app/compounds/PlaySessionCard';
 
 const Mounted = (props: ComponentProps<typeof PlaySessionCard>) => <PlaySessionCard {...props} />;
 `,
-  propsHash: '9525679f015eb26f',
+  propsHash: 'd9f092f5a63f4981',
 } satisfies ComponentUsage;
 
 export { usage };

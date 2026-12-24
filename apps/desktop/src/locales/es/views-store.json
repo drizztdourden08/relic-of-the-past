@@ -2,6 +2,8 @@
   "account.signIn": "Iniciar sesión",
   "account.openSite": "Abrir en el sitio",
   "signIn.lead": "Inicia sesión para explorar e instalar packs.",
+  "catalog.unavailable": "Hookshop no está disponible en esta versión de la aplicación.",
+  "highlight.label": "Sentri, la mascota de Relic of the Past, atrae una bolsa de la tienda con su gancho",
   "signIn.waitingLink": "Inicia sesión para instalar el pack que elegiste.",
   "signIn.browser": "Iniciar sesión con el navegador",
   "signIn.openSite": "Abrir el sitio de Hookshop",

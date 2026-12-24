@@ -18,6 +18,6 @@ type PoseLabels = {
   gloveName: (gloves: GloveLevel) => string;
 };
 
-type PoseLabelsProp = { labels?: Partial<PoseLabels> };
+type PoseLabelsProp = { labels: PoseLabels };
 
 export type { PoseLabels, PoseLabelsProp };

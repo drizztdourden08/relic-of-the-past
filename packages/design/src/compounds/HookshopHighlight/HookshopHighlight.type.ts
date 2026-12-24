@@ -51,6 +51,7 @@ type HookshopLayout = {
 type BagEffects = { stars: PlacedPart<'star'>[]; speedLines: PlacedPart<'speedLine'>[] };
 
 interface HookshopHighlightProps {
+  label: string;
   pixelSize?: number;
   className?: string;
 }

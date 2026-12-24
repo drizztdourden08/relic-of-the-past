@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "Keine gültige ZSPR-Sprite-Datei.",
   "msu.trackNotFound": "Titel nicht gefunden: {file}",
   "msu.noTracks": "Es wurden keine Titel zum Installieren gefunden.",
-  "import.failed": "Der Import ist fehlgeschlagen."
+  "import.failed": "Der Import ist fehlgeschlagen.",
+  "download.failed": "Download fehlgeschlagen: HTTP {status}"
 }

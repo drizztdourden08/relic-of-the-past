@@ -10,6 +10,13 @@ import { parseJson } from './parse-json';
 import { pictureExtension } from './picture-extension';
 import { pictureFilesOf } from './picture-files-of';
 
+const checkPictureNames = (archive: OpenArchive, files: readonly string[]): void => {
+  const { glyphs } = HUD_PACK_FILES;
+  const named = new Set([glyphs, ...files.map((file) => `${glyphs}${file}`)]);
+  const stray = archive.names.find((name) => name.startsWith(glyphs) && !named.has(name));
+  if (stray !== undefined) throw new HudPackError('damaged', stray.slice(0, 80));
+};
+
 const readPictures = async (archive: OpenArchive, files: readonly string[]): Promise<Map<string, Uint8Array>> => {
   const pictures = new Map<string, Uint8Array>();
   for (const file of files) {
@@ -27,6 +34,8 @@ const readHudPack = async (bytes: Uint8Array): Promise<HudPackContent> => {
   const manifestBytes = await archive.read(HUD_PACK_FILES.manifest);
   if (!manifestBytes) throw new HudPackError('not-a-pack');
   const manifest = checkManifest(parseJson(manifestBytes, 'bad-manifest'));
+  const pictureFiles = pictureFilesOf(manifest);
+  checkPictureNames(archive, pictureFiles);
 
   const layoutBytes = await archive.read(HUD_PACK_FILES.layout);
   if (!layoutBytes) throw new HudPackError('bad-layout');
@@ -36,7 +45,7 @@ const readHudPack = async (bytes: Uint8Array): Promise<HudPackContent> => {
   return {
     manifest,
     layout,
-    pictures: await readPictures(archive, pictureFilesOf(manifest)),
+    pictures: await readPictures(archive, pictureFiles),
     license: license ? new TextDecoder().decode(license) : '',
   };
 };

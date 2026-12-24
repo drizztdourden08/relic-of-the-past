@@ -10,14 +10,16 @@ const ShipFixButton = (props: ShipFixButtonProps) => {
 
   if (add) {
     return (
-      <Button size="sm" onClick={() => fixes.add(add)}>
+      <Button size="sm" disabled={fixes.needsCopy} onClick={() => fixes.add(add)}>
         {t('hud-editor:ship.add-from', { name: layoutLabel(add.source, t) })}
       </Button>
     );
   }
-  return place
-    ? <Button size="sm" variant="secondary" onClick={() => fixes.goTo(place)}>{t('hud-editor:packs.go-there')}</Button>
-    : null;
+  return place ? (
+    <Button size="sm" variant="secondary" disabled={fixes.needsCopy} onClick={() => fixes.goTo(place)}>
+      {t('hud-editor:packs.go-there')}
+    </Button>
+  ) : null;
 };
 
 export { ShipFixButton };

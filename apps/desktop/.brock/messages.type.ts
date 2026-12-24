@@ -2725,6 +2725,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'errors:msu.trackNotFound': { file: string | number };
     'errors:msu.noTracks': Record<never, never>;
     'errors:import.failed': Record<never, never>;
+    'errors:download.failed': { status: string | number };
     'features:feature.perGroupVolume.label': Record<never, never>;
     'features:feature.perGroupVolume.message': Record<never, never>;
     'features:feature.miscBugFixes.label': Record<never, never>;
@@ -5143,6 +5144,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'main:documents.tooLarge': Record<never, never>;
     'main:hub.signIn.cannotStore': Record<never, never>;
     'main:hub.token.noContext': Record<never, never>;
+    'main:hub.unreachable': Record<never, never>;
+    'main:hub.requestFailed': { status: string | number };
     'main:msu.optimize.noManifest': Record<never, never>;
     'main:msu.optimize.toolMissing': Record<never, never>;
     'main:msu.optimize.noDecoder': Record<never, never>;
@@ -5256,6 +5259,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'msu-studio:files.loop.none': Record<never, never>;
     'msu-studio:files.loop.title': Record<never, never>;
     'msu-studio:files.loop.unknown-title': Record<never, never>;
+    'msu-studio:files.player.repeats-from': { time: string | number };
     'msu-studio:files.unused': Record<never, never>;
     'msu-studio:files.delete.title': Record<never, never>;
     'msu-studio:files.delete.message': { name: string | number };
@@ -5320,6 +5324,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'msu-studio:sound.subtitle.ambient': { reachable: string | number; total: string | number };
     'msu-studio:sound.subtitle.ambient-hidden': { reachable: string | number; total: string | number; hidden: string | number };
     'msu-studio:sound.channel.port': { channel: string | number; port: string | number };
+    'msu-studio:sound.channel.name.ambient': Record<never, never>;
+    'msu-studio:sound.channel.name.sfx1': Record<never, never>;
+    'msu-studio:sound.channel.name.sfx2': Record<never, never>;
     'msu-studio:sound.row.unnamed': Record<never, never>;
     'msu-studio:sound.row.call-sites': { count: number };
     'msu-studio:sound.stop-preview': Record<never, never>;
@@ -9654,6 +9661,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:account.signIn': Record<never, never>;
     'views-store:account.openSite': Record<never, never>;
     'views-store:signIn.lead': Record<never, never>;
+    'views-store:catalog.unavailable': Record<never, never>;
+    'views-store:highlight.label': Record<never, never>;
     'views-store:signIn.waitingLink': Record<never, never>;
     'views-store:signIn.browser': Record<never, never>;
     'views-store:signIn.openSite': Record<never, never>;

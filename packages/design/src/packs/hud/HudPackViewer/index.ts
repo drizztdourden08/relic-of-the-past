@@ -1,3 +1,3 @@
 /* @layer renderer-components @kind barrel */
 export { HudPackViewer } from './HudPackViewer';
-export type { HudPackViewerProps } from './HudPackViewer.type';
+export type { HudPackViewerProps, HudPackViewerWords } from './HudPackViewer.type';

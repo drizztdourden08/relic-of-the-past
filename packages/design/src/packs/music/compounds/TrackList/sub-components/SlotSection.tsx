@@ -4,7 +4,7 @@ import { SlotRowView } from './SlotRowView';
 import type { SlotSectionProps } from '../TrackList.type';
 
 const SlotSection = (props: SlotSectionProps) => {
-  const { title, rows, playing, loading, audition, notes, onPlay } = props;
+  const { title, rows, playing, loading, audition, notes, words, onPlay } = props;
   if (rows.length === 0) return null;
 
   return (
@@ -18,6 +18,7 @@ const SlotSection = (props: SlotSectionProps) => {
           loading={loading}
           audition={audition}
           notes={notes}
+          words={words}
           onPlay={onPlay}
         />
       ))}

@@ -1,14 +1,23 @@
 /* @layer renderer-components @kind hook */
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useState, useEffect, useCallback } from 'react';
-import type { RomKind, SupplementStatus } from '@rotp/roms';
+import type { RomImportResult, RomKind, SupplementStatus } from '@rotp/roms';
 import { ROM_KINDS } from '@rotp/roms';
 import * as romsStore from '@app/storage/roms-store';
+import { errorText } from '@app/storage/localized-error';
 import type { RomDetail } from './rom-detail.type';
 import type { ImportMessageParams, RomImportOutcome, UseRomManagerParams } from './rom-manager.type';
 
 const importMessage = ({ kind, romFile, alreadyExists, t, text }: ImportMessageParams): string =>
   alreadyExists ? t('data-manager:rom-manager.already-imported', { kind: text(ROM_KINDS[kind].label) }) : t('data-manager:rom-manager.imported', { name: romFile });
+
+const importFromUrl = async (url: string, kind: RomKind, text: ImportMessageParams['text']): Promise<RomImportResult> => {
+  try {
+    return await romsStore.importUrl(url, kind);
+  } catch (err) {
+    return { success: false, romFile: '', error: text(errorText(err)) };
+  }
+};
 
 const useRomManager = (params: UseRomManagerParams) => {
   const { romStatuses, onRefresh, onExtractAssets } = params;
@@ -51,7 +60,7 @@ const useRomManager = (params: UseRomManagerParams) => {
   }, [activeKind, onRefresh, triggerRebuild, t, text]);
 
   const handleUrlImport = useCallback(async (url: string) =>
-    settleImport(await romsStore.importUrl(url, activeKind), t('data-manager:rom-manager.download-failed')), [activeKind, settleImport, t]);
+    settleImport(await importFromUrl(url, activeKind, text), t('data-manager:rom-manager.download-failed')), [activeKind, settleImport, t, text]);
 
   const handleFileImport = useCallback(async (files: File[]): Promise<RomImportOutcome> => {
     const [file] = files;

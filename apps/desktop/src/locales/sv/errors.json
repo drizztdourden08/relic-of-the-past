@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "Inte en giltig ZSPR-spritefil.",
   "msu.trackNotFound": "Spåret hittades inte: {file}",
   "msu.noTracks": "Inga spår hittades att installera.",
-  "import.failed": "Importen misslyckades."
+  "import.failed": "Importen misslyckades.",
+  "download.failed": "Hämtningen misslyckades: HTTP {status}"
 }

@@ -3,6 +3,8 @@
   "documents.tooLarge": "Le fichier est plus volumineux que ce qu'un pack autorise",
   "hub.signIn.cannotStore": "Ce système ne peut pas conserver une connexion chiffrée.",
   "hub.token.noContext": "Le stockage de connexion n'est pas encore prêt.",
+  "hub.unreachable": "Impossible de joindre le Hookshop pour le moment. Vérifiez votre connexion et réessayez.",
+  "hub.requestFailed": "La requête a échoué ({status})",
   "msu.optimize.noManifest": "Aucun élément de ce pack n'est relié à un emplacement, il n'y a donc rien à convertir.",
   "msu.optimize.toolMissing": "L'outil audio n'est pas installé, rien ne peut être mesuré ni converti.",
   "msu.optimize.noDecoder": "Aucun décodeur n'a pu lire ce fichier.",

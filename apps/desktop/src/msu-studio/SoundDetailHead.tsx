@@ -15,7 +15,7 @@ const SoundDetailHead = (props: SoundDetailHeadProps) => {
   const { channel, row, sound, readOnly, onPreview, onPlayOriginal, onStopReplacing, onClose } = props;
   const { soundId, layerCount } = row;
   const t = useT();
-  const title = soundTitle(channel, soundId);
+  const title = soundTitle(t, channel, soundId);
   const previewKey = soundPreviewKey(channel, soundId);
   const playing = sound.playing === previewKey;
 

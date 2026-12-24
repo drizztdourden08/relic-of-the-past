@@ -16,6 +16,4 @@ const HOOKSHOP_PARTS = {
   speedLine: { w: 7, h: 1, scale: 1 },
 } as const;
 
-const LABEL = 'Sentri, the Relic of the Past mascot, pulls a shop bag in with its hookshot';
-
-export { HOOKSHOP_PARTS, LABEL };
+export { HOOKSHOP_PARTS };

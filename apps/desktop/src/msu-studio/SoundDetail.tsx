@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind component */
+import { useT } from '@drizztdourden08/brock-react';
 import { LayerEditor } from './LayerEditor';
 import { SoundAudioSection } from './SoundAudioSection';
 import { SoundDetailHead } from './SoundDetailHead';
@@ -7,7 +8,8 @@ import type { SoundDetailProps } from './SoundDetail.type';
 
 const SoundDetail = (props: SoundDetailProps) => {
   const { pack, channel, row, sound, manifest, saveBase, files, isLayered, readOnly, onConfirm, onReload } = props;
-  const target = soundTarget(channel, row.soundId);
+  const t = useT();
+  const target = soundTarget(t, channel, row.soundId);
 
   return (
     <>

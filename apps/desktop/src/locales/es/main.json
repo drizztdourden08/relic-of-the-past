@@ -3,6 +3,8 @@
   "documents.tooLarge": "El archivo es más grande de lo que admite un pack",
   "hub.signIn.cannotStore": "Este sistema no puede guardar el inicio de sesión cifrado.",
   "hub.token.noContext": "El almacén de inicios de sesión aún no está listo.",
+  "hub.unreachable": "No se puede acceder a Hookshop en este momento. Comprueba tu conexión e inténtalo de nuevo.",
+  "hub.requestFailed": "La solicitud falló ({status})",
   "msu.optimize.noManifest": "Nada de este pack está asignado a una ranura, así que no hay nada que convertir.",
   "msu.optimize.toolMissing": "La herramienta de audio no está instalada, así que no se puede medir ni convertir nada.",
   "msu.optimize.noDecoder": "Ningún decodificador pudo leer este archivo.",

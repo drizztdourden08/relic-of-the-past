@@ -9,7 +9,7 @@ const opensInMenu = (layout: HudLayout, key: string, input: HudMenuLayoutInput, 
   const look = menuShot(layout, key, input);
   if (!look) return false;
   const { shot, trouble } = look;
-  if (trouble) return trouble.code !== 'failed' && !sameSpot(trouble, spot);
+  if (!shot || (trouble && sameSpot(trouble, spot))) return false;
   return shot.placed.some(({ id }) => draftId(id) === spot.element);
 };
 

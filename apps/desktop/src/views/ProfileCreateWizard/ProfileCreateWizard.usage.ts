@@ -9,7 +9,7 @@ const usage = {
   a11y: ['Each step has its own heading and the wizard buttons are labelled.'],
   buildingBlock: true,
   example: `import type { ComponentProps } from 'react';\nimport { ProfileCreateWizard } from '@app/views/ProfileCreateWizard';\n\nconst Create = (props: ComponentProps<typeof ProfileCreateWizard>) => <ProfileCreateWizard {...props} />;\n`,
-  propsHash: '1a34ec61890b04e6',
+  propsHash: 'de06caa2a7cf8ef8',
 } satisfies ComponentUsage;
 
 export { usage };
