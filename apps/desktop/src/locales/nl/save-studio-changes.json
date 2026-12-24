@@ -25,7 +25,7 @@
   "actions.save": "Bestand opslaan",
   "leave.title": "Niet-opgeslagen wijzigingen",
   "leave.message": "Dit bestand heeft wijzigingen die niet zijn opgeslagen. Opslaan voordat je het verlaat?",
-  "ask.title": "Een bestand opslaan dat het spel niet kan spelen?",
+  "ask.title": "Onspeelbaar bestand",
   "ask.message": "Dit gebeurt er als het bestand zo wordt opgeslagen. Eerst wordt een back-up van het oude bestand gemaakt.",
   "ask.confirm": "Toch opslaan"
 }

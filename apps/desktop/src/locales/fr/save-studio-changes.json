@@ -25,7 +25,7 @@
   "actions.save": "Enregistrer le fichier",
   "leave.title": "Modifications non enregistrées",
   "leave.message": "Ce fichier a des modifications non enregistrées. Les enregistrer avant de le quitter ?",
-  "ask.title": "Enregistrer un fichier injouable ?",
+  "ask.title": "Fichier injouable",
   "ask.message": "Voici ce qui arrive si le fichier est enregistré tel quel. Une copie de secours de l'ancien fichier est faite avant.",
   "ask.confirm": "Enregistrer quand même"
 }

@@ -25,7 +25,7 @@
   "actions.save": "Salvar arquivo",
   "leave.title": "Alterações não salvas",
   "leave.message": "Este arquivo tem alterações não salvas. Salvar antes de sair dele?",
-  "ask.title": "Salvar um arquivo que o jogo não consegue jogar?",
+  "ask.title": "Arquivo não jogável",
   "ask.message": "Isto é o que acontece se o arquivo for salvo assim. Antes é feito um backup do arquivo antigo.",
   "ask.confirm": "Salvar mesmo assim"
 }

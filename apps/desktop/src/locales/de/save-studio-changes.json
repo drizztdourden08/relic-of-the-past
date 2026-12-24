@@ -9,7 +9,7 @@
   "change.repair": "Repariert, damit das Spiel die Datei spielen kann",
   "warnings.title": "Warnungen",
   "warnings.empty": "Keine Warnungen.",
-  "warnings.clear": "Bereinigen",
+  "warnings.clear": "Korrigieren",
   "warnings.go-to": "Zum Feld",
   "warnings.out-of-range.range": "{field} enthält {value} ({min} bis {max})",
   "warnings.out-of-range.choice": "{field} enthält {value}, einen Wert, den das Spiel nie schreibt",
@@ -25,7 +25,7 @@
   "actions.save": "Datei speichern",
   "leave.title": "Ungespeicherte Änderungen",
   "leave.message": "Diese Datei hat Änderungen, die nicht gespeichert sind. Vor dem Verlassen speichern?",
-  "ask.title": "Eine Datei speichern, die das Spiel nicht spielen kann?",
+  "ask.title": "Datei nicht spielbar",
   "ask.message": "Das passiert, wenn die Datei so gespeichert wird. Vorher wird eine Sicherung der alten Datei angelegt.",
   "ask.confirm": "Trotzdem speichern"
 }
