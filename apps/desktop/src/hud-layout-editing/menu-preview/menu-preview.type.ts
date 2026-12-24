@@ -16,7 +16,7 @@ interface MenuShot {
   veil: HudMenuVeil | undefined;
 }
 
-type MenuLook = { shot: MenuShot; trouble: null } | { shot: null; trouble: MenuTrouble };
+interface MenuLook { shot: MenuShot | null; trouble: MenuTrouble | null }
 
 interface PreviewGlyphs {
   core: ModernBindings['core'] | null;

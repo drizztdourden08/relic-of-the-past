@@ -13,17 +13,17 @@ const shotOf = ({ menu, quick }: HudLayout, key: string, input: HudMenuLayoutInp
   return quick && key.startsWith(QUICK_ROOT) ? shootQuick(quick, input) : null;
 };
 
-const asTrouble = (trouble: MenuTrouble | null): MenuLook | null =>
-  trouble && { shot: null, trouble: inTheDraft(trouble) };
+const lookOf = (shot: MenuShot | null, trouble: MenuTrouble | null): MenuLook | null =>
+  (shot || trouble ? { shot, trouble: trouble && inTheDraft(trouble) } : null);
 
 const menuShot = (layout: HudLayout, key: string, input: HudMenuLayoutInput): MenuLook | null => {
   const drawn = withPalette(layout);
   const chain = menuChain(drawn, key);
   try {
     const shot = shotOf(drawn, key, input);
-    return shot && (asTrouble(unplacedScreen(chain, shot.placed)) ?? { shot, trouble: null });
+    return lookOf(shot, shot && unplacedScreen(chain, shot.placed));
   } catch {
-    return asTrouble(failedScreen(chain, drawn, input));
+    return lookOf(null, failedScreen(chain, drawn, input));
   }
 };
 
