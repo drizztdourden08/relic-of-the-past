@@ -14,6 +14,7 @@ type PackRow = {
   category: NameCategory;
   custom: boolean;
   values: Record<string, string>;
+  menus: Record<string, string> | null;
 };
 
 type PackDraft = {

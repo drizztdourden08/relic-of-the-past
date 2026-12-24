@@ -447,6 +447,7 @@
   "pack-names.same": "samma som i spelet",
   "pack-names.added": "{label}, ett nytt namn",
   "pack-names.changed": "tidigare {original}",
+  "pack-names.menu-only": "bara i menyn, textraderna behåller {original}",
   "package-names.title": "Paketera namn",
   "package-names.message": "Skapar ett namnpaket av namnen i en språkuppsättning.",
   "package-names.export": "Exportera",

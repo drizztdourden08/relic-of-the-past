@@ -20,7 +20,8 @@ export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
   fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
-  isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
+  isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader, nameCatalog, nameText,
+  namesInDialogue,
   originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
   setHasChangedName, strangeLetters, undoTextChange,
   valueText, withoutBreakCodes, writableIndex,
@@ -53,8 +54,8 @@ export { parseTokens } from './messages/tokens/parse-tokens';
 export { printRef } from './messages/tokens/print-ref';
 export type { RefCasing } from './messages/types';
 export type {
-  EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
-  NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
+  EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, MenuOnlyValue, NameCategory,
+  NameDeclaration, NameGrammar, NameValue, NameVariable, PackNameValue, RecordLink, SetNameVariable, Variable,
 } from './messages';
 export type { NameBakeOptions } from './messages';
 export { layerReport, packCoverage, packWithSetValues, setWithPackNames } from './names-pack/layers';

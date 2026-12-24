@@ -31,6 +31,7 @@ const PackNamesPane = ({ pack, sets, cells, readOnly, onChange }: PackNamesPaneP
       {form === 'none' ? null : <NewNameForm key={form} words={words} {...handlers} />}
       {form === 'name' ? <Text variant="caption" tone="faint">{t('language-names:page.new-hint')}</Text> : null}
       {readOnly ? null : <Text variant="caption" tone="faint">{t('language-names:page.hint')}</Text>}
+      {readOnly ? null : <Text variant="caption" tone="faint">{t('language-names:page.menu-hint')}</Text>}
       <PackTable pack={pack} rows={rows} sets={sets} cells={cells} readOnly={readOnly} onChange={onChange} />
       {cells.issues.length === 0 ? null : <PackIssues issues={cells.issues} />}
     </Box>

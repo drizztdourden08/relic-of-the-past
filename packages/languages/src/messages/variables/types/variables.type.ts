@@ -17,6 +17,10 @@ type NameValue = {
   forms?: Record<FormId, string>;
 };
 
+type MenuOnlyValue = { base?: undefined; forms: { menu: string } };
+
+type PackNameValue = NameValue | MenuOnlyValue;
+
 type RecordLink = { kind: 'item' | 'place' | 'check' | 'screen'; id: string };
 
 type NameDeclaration = {
@@ -59,12 +63,14 @@ type RunScan = {
 export type {
   EngineVariable,
   FormId,
+  MenuOnlyValue,
   NameCategory,
   NameDeclaration,
   NameGrammar,
   NameTableData,
   NameValue,
   NameVariable,
+  PackNameValue,
   RecordLink,
   ResolveOptions,
   RunScan,

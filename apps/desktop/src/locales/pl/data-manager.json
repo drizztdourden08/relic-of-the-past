@@ -447,6 +447,7 @@
   "pack-names.same": "tak samo jak w grze",
   "pack-names.added": "{label}, nowa nazwa",
   "pack-names.changed": "wcześniej {original}",
+  "pack-names.menu-only": "tylko w menu, w tekście zostaje {original}",
   "package-names.title": "Spakuj nazwy",
   "package-names.message": "Tworzy pakiet nazw z nazw zestawu językowego.",
   "package-names.export": "Eksportuj",

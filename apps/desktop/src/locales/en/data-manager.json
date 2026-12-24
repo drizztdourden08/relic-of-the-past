@@ -447,6 +447,7 @@
   "pack-names.same": "same as the game",
   "pack-names.added": "{label}, a new name",
   "pack-names.changed": "was {original}",
+  "pack-names.menu-only": "menu only, the text lines keep {original}",
   "package-names.title": "Package names",
   "package-names.message": "Make a names pack from the names of a language set.",
   "package-names.export": "Export",

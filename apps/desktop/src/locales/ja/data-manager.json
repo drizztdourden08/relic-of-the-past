@@ -447,6 +447,7 @@
   "pack-names.same": "ゲームと同じ",
   "pack-names.added": "{label}（新しい名前）",
   "pack-names.changed": "元の名前: {original}",
+  "pack-names.menu-only": "メニューだけ。文章は{original}のまま",
   "package-names.title": "名前をパックにする",
   "package-names.message": "言語セットの名前から名前パックを作ります。",
   "package-names.export": "エクスポート",

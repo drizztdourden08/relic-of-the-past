@@ -8,6 +8,7 @@ import type { NameEntry, NameIndex, NameLayer } from './name-index.type';
 import type { LayerSet, NameLayers, PackNames } from './name-layers.type';
 import type { PackColumn } from './pack-column.type';
 import { packKeyFor } from './pack-key-for';
+import { packValueOver } from './pack-value-over';
 
 const columnsOf = (packs: PackNames[], set: LayerSet): PackColumn[] => (
   packs.flatMap((pack) => {
@@ -16,10 +17,11 @@ const columnsOf = (packs: PackNames[], set: LayerSet): PackColumn[] => (
   })
 );
 
-const packLayers = (columns: PackColumn[], key: string): NameLayer[] => {
+const packLayers = (columns: PackColumn[], key: string, below: NameLayer[]): NameLayer[] => {
   const layers: NameLayer[] = [];
   for (const { packId, names } of columns) {
-    const value = Object.hasOwn(names, key) ? names[key] : undefined;
+    const stored = Object.hasOwn(names, key) ? names[key] : undefined;
+    const value = stored ? packValueOver(stored, (layers[0] ?? below[0])?.value) : null;
     if (value) layers.unshift({ value, source: { from: 'pack', packId } });
   }
   return layers;
@@ -30,12 +32,12 @@ const entryOf = (
 ): NameEntry | null => {
   const original = originalValue(declaration.key, family);
   const baseline = row?.authored ?? original;
-  const layers: NameLayer[] = [
-    ...packLayers(columns, declaration.key),
+  const own: NameLayer[] = [
     ...(row ? [{ value: row.value, source: { from: 'set' } as const }] : []),
     ...(row?.authored ? [{ value: row.authored, source: { from: 'authored' } as const }] : []),
     ...(!row?.authored && original ? [{ value: original, source: { from: 'original' } as const }] : []),
   ];
+  const layers = [...packLayers(columns, declaration.key, own), ...own];
   return layers.length === 0 ? null : { declaration, layers, baseline };
 };
 

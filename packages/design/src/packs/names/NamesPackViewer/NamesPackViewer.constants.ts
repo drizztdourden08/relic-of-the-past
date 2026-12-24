@@ -8,6 +8,7 @@ const ENGLISH_WORDS: NamesPackViewerWords = {
   same: 'same as the game',
   added: (label) => `${label}, a new name`,
   changed: (original) => `was ${original}`,
+  menuOnly: (original) => `menu only, the lines keep ${original}`,
 };
 
 export { ENGLISH_WORDS };

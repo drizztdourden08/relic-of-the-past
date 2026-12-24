@@ -20,4 +20,6 @@ export { useNamesWords } from './useNamesWords';
 export { useReviewWords } from './useReviewWords';
 export { useSetIssues } from './useSetIssues';
 export { useSetSnapshot } from './useSetSnapshot';
+export type { BaseHelp } from './name-fields.type';
 export { withBase } from './with-base';
+export { withForm } from './with-form';

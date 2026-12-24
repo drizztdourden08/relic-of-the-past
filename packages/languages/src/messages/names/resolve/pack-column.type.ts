@@ -1,6 +1,6 @@
 /* @layer shared-game @kind types */
-import type { NameValue } from '../../variables/types';
+import type { PackNameValue } from '../../variables/types';
 
-type PackColumn = { packId: string; names: Record<string, NameValue> };
+type PackColumn = { packId: string; names: Record<string, PackNameValue> };
 
 export type { PackColumn };

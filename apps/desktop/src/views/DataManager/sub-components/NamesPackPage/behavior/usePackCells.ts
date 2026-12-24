@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo } from 'react';
-import { originalValue } from '@rotp/languages';
+import { menuReader, originalValue } from '@rotp/languages';
 import type { LanguageSetSummary, NamePack } from '@rotp/languages';
 import { withCellText } from '../edits/with-cell-text';
 import { LABEL_CELL, NO_READERS } from '../NamesPackPage.constants';
@@ -17,11 +17,12 @@ const usePackCells = (pack: NamePack, sets: LanguageSetSummary[], draft: PackDra
   const { languages } = pack;
   const readers = usePackReaders(languages, sets);
 
-  const reasonOf = useCallback(({ key, language, text }: PackCell): string | null => {
+  const reasonOf = useCallback(({ key, language, form, text }: PackCell): string | null => {
     if (language === LABEL_CELL) return check(text);
-    const family = languages.find((one) => one.key === language)?.family ?? null;
-    if (text === '' || text === originalValue(key, family)?.base) return null;
-    return check(text, readers[language] ?? null);
+    if (text === '') return null;
+    const original = originalValue(key, languages.find((one) => one.key === language)?.family ?? null);
+    if (text === (form === undefined ? original?.base : original?.forms?.[form])) return null;
+    return check(text, form === undefined ? readers[language] ?? null : menuReader);
   }, [check, languages, readers]);
   const write = useCallback((cell: PackCell) => {
     if (reasonOf(cell) !== null) {

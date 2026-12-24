@@ -3,24 +3,21 @@ import { useCallback } from 'react';
 import { BASE_FORM, MENU_FORM } from '@rotp/languages';
 import { draftProblemOf } from './draft-problem-of';
 import type { NameWriterParams } from './name-writer.type';
-import { withBase } from './with-base';
-import { withForm } from './with-form';
+import { withDraftText } from './with-draft-text';
 
 const useNameWriter = (params: NameWriterParams) => {
   const { entry, reader, drafts, store } = params;
-  const { keep, drop } = drafts;
+  const { keep, drop, textOf } = drafts;
 
   const write = useCallback((form: string, text: string) => {
     if (!entry) return;
     const { key } = entry.declaration;
     const draft = { key, form, text };
-    if (draftProblemOf(draft, entry, reader) !== null) {
-      keep(draft);
-      return;
-    }
-    drop(key, form);
-    store((from) => (form === BASE_FORM ? withBase(from, text, entry.baseline) : withForm(from, form, text)));
-  }, [entry, reader, keep, drop, store]);
+    const hasProblem = draftProblemOf(draft, entry, reader) !== null;
+    if (hasProblem || (form === BASE_FORM && text === '')) keep(draft);
+    else drop(key, form);
+    if (!hasProblem) store((from) => withDraftText(from, draft, entry, textOf(key, BASE_FORM) === ''));
+  }, [entry, reader, keep, drop, textOf, store]);
 
   const setBase = useCallback((text: string) => write(BASE_FORM, text), [write]);
   const setMenu = useCallback((text: string) => write(MENU_FORM, text), [write]);

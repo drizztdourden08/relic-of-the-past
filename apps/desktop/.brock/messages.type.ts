@@ -2718,6 +2718,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:pack-names.same': Record<never, never>;
     'data-manager:pack-names.added': { label: string | number };
     'data-manager:pack-names.changed': { original: string | number };
+    'data-manager:pack-names.menu-only': { original: string | number };
     'data-manager:package-names.title': Record<never, never>;
     'data-manager:package-names.message': Record<never, never>;
     'data-manager:package-names.export': Record<never, never>;
@@ -4615,9 +4616,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-names:facts.shown': Record<never, never>;
     'language-names:facts.who': Record<never, never>;
     'language-names:issue.empty': Record<never, never>;
+    'language-names:issue.empty-or-menu': Record<never, never>;
     'language-names:issue.missing-glyph': { letters: string | number };
     'language-names:issue.too-long': { max: string | number; count: string | number };
     'language-names:key-shape': Record<never, never>;
+    'language-names:menu-only': { name: string | number };
     'language-names:none-linked': Record<never, never>;
     'language-names:pack.applied': { count: number };
     'language-names:pack.busy': Record<never, never>;
@@ -4634,6 +4637,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-names:page.builtin': Record<never, never>;
     'language-names:page.cell': { name: string | number; language: string | number };
     'language-names:page.cell-empty': Record<never, never>;
+    'language-names:page.cell-menu': { name: string | number; language: string | number };
     'language-names:page.copy': Record<never, never>;
     'language-names:page.copy-title': { name: string | number };
     'language-names:page.description': Record<never, never>;
@@ -4648,6 +4652,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-names:page.language.remove-confirm': Record<never, never>;
     'language-names:page.language.taken': Record<never, never>;
     'language-names:page.languages': Record<never, never>;
+    'language-names:page.menu-empty': Record<never, never>;
+    'language-names:page.menu-hint': Record<never, never>;
+    'language-names:page.menu-only': { name: string | number };
     'language-names:page.new-hint': Record<never, never>;
     'language-names:page.new-pack': Record<never, never>;
     'language-names:page.new-title': Record<never, never>;

@@ -447,6 +447,7 @@
   "pack-names.same": "zelfde als in het spel",
   "pack-names.added": "{label}, een nieuwe naam",
   "pack-names.changed": "eerst {original}",
+  "pack-names.menu-only": "alleen in het menu, de tekstregels houden {original}",
   "package-names.title": "Namen inpakken",
   "package-names.message": "Maakt een namenpakket van de namen uit een taalset.",
   "package-names.export": "Exporteren",
