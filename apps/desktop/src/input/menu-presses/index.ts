@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind barrel */
 export { createMenuReader } from './create-menu-reader';
-export { EXTRA_PRESSES, MOVE_PRESSES } from './menu-presses.constants';
+export { EXTRA_PRESSES } from './menu-presses.constants';
 export type { MenuTap, MenuTapListener } from './menu-presses.type';
 export { pressBindings } from './press-bindings';

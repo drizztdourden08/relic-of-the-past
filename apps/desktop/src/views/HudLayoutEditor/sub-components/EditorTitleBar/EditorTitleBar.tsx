@@ -6,6 +6,7 @@ import { creditText } from '@app/hud/hud-copy/credit-text';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { layoutStateText } from '@app/hud-layout-editing/layout-state-text';
 import { TITLE_BAR_ICONS, TITLE_BAR_ICON_SIZE } from './EditorTitleBar.constants';
+import { TitleBarSave } from './TitleBarSave';
 import './EditorTitleBar.css';
 import type { EditorTitleBarProps } from './EditorTitleBar.type';
 
@@ -50,12 +51,14 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
         </IconButton>
       </Box>
 
-      <Box className="hud-titlebar__group">
-        <Button variant="secondary" size="sm" disabled={busy || invalid} onClick={onSaveAs}>{t('hud-editor:preset-bar.text.save-as')}</Button>
-        <Button variant="primary" size="sm" disabled={busy || invalid || (!dirty && !layout.builtIn)} onClick={onSave}>
-          {layout.builtIn ? t('hud-editor:preset-bar.text.save-a-copy') : t('hud-editor:preset-bar.text.save')}
-        </Button>
-      </Box>
+      <TitleBarSave
+        builtIn={layout.builtIn}
+        dirty={dirty}
+        busy={busy}
+        invalid={invalid}
+        onSave={onSave}
+        onSaveAs={onSaveAs}
+      />
     </Box>
   );
 };

@@ -15,15 +15,17 @@ const menuControls = (use: ExtraVerbUse): MenuControl[] => {
   for (const [press, binding] of pressBindings(use)) {
     if (binding.type === 'none') continue;
     const at = controlAt(binding);
-    if (at < 0) controls.push({ binding, presses: [press], slot: null });
-    else controls[at] = { ...controls[at], presses: [...controls[at].presses, press] };
+    const found = controls[at];
+    if (!found) controls.push({ binding, presses: [press], slot: null });
+    else controls[at] = { ...found, presses: [...found.presses, press] };
   }
 
   for (const { binding, index } of use.bindings.slots) {
     if (binding.type === 'none') continue;
     const at = controlAt(binding);
-    if (at < 0) controls.push({ binding, presses: [], slot: index });
-    else if (!isFixed(controls[at])) controls[at] = { ...controls[at], slot: index };
+    const found = controls[at];
+    if (!found) controls.push({ binding, presses: [], slot: index });
+    else if (!isFixed(found)) controls[at] = { ...found, slot: index };
   }
 
   return controls;

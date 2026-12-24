@@ -6,10 +6,9 @@ import {
   TOOLBAR_ICONS, buildToolbarGroups, presetItems, subtreePresetItems, useToolbarMenu,
 } from '@app/hud-layout-editing/toolbar-menus';
 import { useHudEditorViewStore } from '@app/stores/hud-editor-view-store';
+import { MENU_GROUPS } from './EditorToolbar.constants';
 import type { EditorToolbarProps } from './EditorToolbar.type';
 import { useT, useText } from '@drizztdourden08/brock-react';
-
-const MENU_GROUPS: readonly string[] = ['menu', 'parts'];
 
 const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
@@ -27,7 +26,7 @@ const EditorToolbar = (props: EditorToolbarProps) => {
     icon: TOOLBAR_ICONS[key], items: groupItems(key),
     open: openKey === key, onToggle: () => toggle(key), onClose: close,
   });
-  const menuGroups =groups.filter(({ key, items }) => MENU_GROUPS.includes(key) && items.length > 0);
+  const menuGroups = groups.filter(({ key, items }) => MENU_GROUPS.includes(key) && items.length > 0);
 
   return (
     <Box ref={bar} className="hud-toolbar" role="toolbar" aria-label={t('hud-editor:editor-toolbar.aria.insert')}>

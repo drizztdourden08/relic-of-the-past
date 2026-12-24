@@ -2,9 +2,8 @@
 import { Select } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { NAME_MARK, colorOf } from '@app/hud-layout-editing/palette';
+import { OWN } from './PaletteSelect.constants';
 import type { PaletteSelectProps } from './PaletteSelect.type';
-
-const OWN = '';
 
 const PaletteSelect = (props: PaletteSelectProps) => {
   const t = useT();

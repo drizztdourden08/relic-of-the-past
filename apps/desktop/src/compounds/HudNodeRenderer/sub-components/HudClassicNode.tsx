@@ -3,10 +3,8 @@ import { HudBox } from '../../../primitives/HudBox';
 import { drawOrigin } from '../behavior/draw-origin';
 import { plateBox } from '../behavior/plate-box';
 import { resolveNodeStyle } from '../behavior/resolve-node-style';
-import type { HudDrawnNodeProps } from './HudDrawnNode';
+import type { HudClassicNodeProps } from './HudClassicNode.type';
 import { HudNodeArt } from './HudNodeArt';
-
-type HudClassicNodeProps = Omit<HudDrawnNodeProps, 'context'>;
 
 const HudClassicNode = (props: HudClassicNodeProps) => {
   const { placed, surface, opacity, motionStyle, press } = props;

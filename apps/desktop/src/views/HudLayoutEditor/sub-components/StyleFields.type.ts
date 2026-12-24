@@ -2,7 +2,7 @@
 import type { HudBoxStyle } from '@rotp/hud';
 
 interface StyleFieldsProps {
-  style: HudBoxStyle;
+  boxStyle: HudBoxStyle;
   setStyle: (patch: HudBoxStyle) => void;
   scope: Readonly<Record<string, number>>;
   insideRepeat?: boolean;

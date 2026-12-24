@@ -41,7 +41,7 @@ interface TapRelay {
 interface MenuSessionProps {
   menu: HudMenu;
   open: boolean;
-  style: CSSProperties;
+  fade: CSSProperties;
   relay: TapRelay;
   hero: HudMenuHero | null;
   snapshot: string | null;

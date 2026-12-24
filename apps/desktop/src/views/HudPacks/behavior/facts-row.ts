@@ -2,8 +2,7 @@
 import type { HudPackMeta } from '@rotp/hub-contracts';
 import { FACT_MARK, NEEDED_FACTS } from '../HudPacks.constants';
 import type { ShipRow, ShipTools } from '../ship-list';
-
-const FACTS_ROW = 'facts';
+import { FACTS_ROW } from './facts-row.constants';
 
 const factsRow = (facts: Omit<HudPackMeta, 'id'>, { t, text }: Pick<ShipTools, 't' | 'text'>): ShipRow => {
   const empty = NEEDED_FACTS.filter(({ fact }) => facts[fact].trim() === '').map(({ label }) => text(label));

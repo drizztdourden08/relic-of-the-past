@@ -29,4 +29,4 @@ interface ShipTools extends PlaceNaming {
   text: (value: Text) => string;
 }
 
-export type { AddedSlot, ShipAddition, ShipPoint, ShipRow, ShipState, ShipTools };
+export type { AddedSlot, ShipAddition, ShipPoint, ShipRow, ShipTools };

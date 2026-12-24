@@ -18,7 +18,7 @@ const StyleControl = (props: FieldControlProps) => {
       onSet={(on) => onChange(on ? {} : undefined)}
     >
       <StyleFields
-        style={style}
+        boxStyle={style}
         setStyle={(patch) => onChange(withoutUnset({ ...style, ...patch }))}
         scope={scope}
         insideRepeat={insideRepeat}

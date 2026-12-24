@@ -1,30 +1,27 @@
 /* @layer renderer-components @kind component */
 import { Box, Icon } from '@drizztdourden08/tessera/primitives';
-import { ConfirmIconButton, InlineEdit } from '@drizztdourden08/tessera/composites';
+import { ConfirmIconButton } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
 import { COLOR_NAME_PATTERN } from '@app/hud-layout-editing/palette';
 import { ColorField } from './ColorField';
+import { InlineNameEdit } from './InlineNameEdit';
 import type { PaletteRowProps } from './PaletteRow.type';
 
 const PaletteRow = (props: PaletteRowProps) => {
   const t = useT();
   const { name, color, taken, onChange, onRename, onRemove } = props;
 
-  const problemOf = (next: string): string | undefined => {
-    if (!COLOR_NAME_PATTERN.test(next)) return t('hud-editor:palette.name-rule');
-    return next !== name && taken.includes(next) ? t('hud-editor:palette.name-taken') : undefined;
-  };
-
   return (
     <Box className="hud-palette__row">
       <Box className="hud-palette__head">
-        <InlineEdit
-          dense
-          size="sm"
+        <InlineNameEdit
           label={t('hud-editor:palette.name-of', { name })}
-          value={name}
-          validate={problemOf}
-          onCommit={(next) => { if (next !== name) onRename(next); }}
+          name={name}
+          taken={taken}
+          pattern={COLOR_NAME_PATTERN}
+          ruleText={t('hud-editor:palette.name-rule')}
+          takenText={t('hud-editor:palette.name-taken')}
+          onRename={onRename}
         />
         <ConfirmIconButton
           size="xs"

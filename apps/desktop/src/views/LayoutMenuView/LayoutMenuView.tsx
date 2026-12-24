@@ -29,7 +29,7 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
       key={`${layoutId}:${session}`}
       menu={menu}
       open={open}
-      style={style}
+      fade={style}
       relay={relay}
       hero={hero}
       snapshot={url}

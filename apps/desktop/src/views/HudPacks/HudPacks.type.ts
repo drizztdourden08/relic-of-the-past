@@ -18,6 +18,8 @@ interface HudPacksHost {
 
 type HudPacksPanel = 'closed' | 'list' | 'export' | 'checks';
 
+type NeededFact = 'name' | 'author' | 'version';
+
 interface HudPacksProps {
   host: HudPacksHost;
 }
@@ -30,4 +32,4 @@ interface HudPacksCheckedProps extends HudPacksPanelProps {
   rows: readonly ShipRow[];
 }
 
-export type { HudPacksCheckedProps, HudPacksHost, HudPacksPanel, HudPacksPanelProps, HudPacksProps };
+export type { HudPacksCheckedProps, HudPacksHost, HudPacksPanel, HudPacksPanelProps, HudPacksProps, NeededFact };

@@ -16,7 +16,7 @@ import type { StyleFieldsProps } from './StyleFields.type';
 
 const StyleFields = (props: StyleFieldsProps) => {
   const t = useT();
-  const { style, setStyle, scope, insideRepeat } = props;
+  const { boxStyle: style, setStyle, scope, insideRepeat } = props;
   const [openKey, setOpenKey] = useState<string | null>(null);
   const toggle = (key: string): void => setOpenKey((prev) => (prev === key ? null : key));
   const enable = (key: string, on: boolean, patch: HudBoxStyle): void => {

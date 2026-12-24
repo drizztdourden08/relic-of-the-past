@@ -19,7 +19,7 @@ const AppearanceSection = (props: AppearanceSectionProps) => {
       <Toggle size="sm" checked={node.visible !== false} label={t('hud-editor:appearance-section.label.visible')} onChange={(visible) => onPatch({ visible: visible ? undefined : false })} />
       <ValueField label={t('hud-editor:appearance-section.label.opacity')} value={node.opacity ?? 1} onChange={(opacity) => onPatch({ opacity: opacity === 1 ? undefined : opacity })} scope={scope} insideRepeat={insideRepeat} min={0.2} max={1} step={0.05} />
 
-      <StyleFields style={style} setStyle={(patch) => onPatch({ style: { ...style, ...patch } })} scope={scope} insideRepeat={insideRepeat} />
+      <StyleFields boxStyle={style} setStyle={(patch) => onPatch({ style: { ...style, ...patch } })} scope={scope} insideRepeat={insideRepeat} />
 
       {derivedSlot === null ? (
         <SlotChips label={t('hud-editor:appearance-section.label.dim-when-empty')} value={node.dimWhenEmpty} onChange={(dimWhenEmpty) => onPatch({ dimWhenEmpty })} hint={t('hud-editor:appearance-section.hint.dimmed-while-all-are-empty')} />

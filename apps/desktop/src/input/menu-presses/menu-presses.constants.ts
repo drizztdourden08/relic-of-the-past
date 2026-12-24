@@ -20,4 +20,4 @@ const MOVE_PRESSES: readonly HudMenuPress[] = ['up', 'down', 'left', 'right'];
 
 const FIXED_PRESSES: readonly HudMenuPress[] = [...MOVE_PRESSES, 'pause'];
 
-export { CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, MOVE_PRESSES, NO_BINDING };
+export { CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, NO_BINDING };

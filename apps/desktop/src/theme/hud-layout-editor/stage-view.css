@@ -52,6 +52,10 @@
 
 .hud-stage-shown {
   position: absolute;
+  top: var(--hud-stage-shown-top, 0);
+  left: var(--hud-stage-shown-left, 0);
+  width: var(--hud-stage-shown-width, 0);
+  height: var(--hud-stage-shown-height, 0);
   outline: var(--border-width-thick) dashed var(--c-warning);
   pointer-events: none;
 }

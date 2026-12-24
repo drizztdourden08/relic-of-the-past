@@ -2,9 +2,9 @@
 import { useMemo } from 'react';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { HudNodeRenderer } from '../../../../../../compounds/HudNodeRenderer';
-import { HudBox } from '../../../../../../primitives/HudBox';
 import { useHudDrawing } from '../../../../../HudLayoutView/behavior/useHudDrawing';
 import { useHudViewport } from '../../../../../HudLayoutView/behavior/useHudViewport';
+import { HudSessionBox } from '../../../../../HudLayoutView/sub-components/HudSessionBox';
 import { useMenuFeed } from '../../../../behavior/useMenuFeed';
 import { useQuickClock } from '../../behavior/useQuickClock';
 import { useQuickDrawing } from '../../behavior/useQuickDrawing';
@@ -26,9 +26,9 @@ const QuickSession = (props: QuickSessionProps) => {
   const dataScope = useMemo(() => ({ ...art.dataScope, ...data.numbers }), [art.dataScope, data.numbers]);
 
   return (
-    <HudBox ref={containerRef} style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'auto' }}>
+    <HudSessionBox ref={containerRef} touchable>
       <HudNodeRenderer nodes={placed} {...art} dataScope={dataScope} menu={drawing} />
-    </HudBox>
+    </HudSessionBox>
   );
 };
 

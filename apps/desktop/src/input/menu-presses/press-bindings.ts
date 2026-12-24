@@ -2,10 +2,7 @@
 import { extraVerbBinding } from '@rotp/input-mapping';
 import { CORE_PRESSES, EXTRA_PRESSES, NO_BINDING } from './menu-presses.constants';
 import type { ExtraVerbUse } from '@rotp/input-mapping';
-import type { InputBinding } from '@rotp/game-data';
-import type { HudMenuPress } from '@rotp/hud';
-
-type PressBinding = readonly [HudMenuPress, InputBinding];
+import type { PressBinding } from './press-bindings.type';
 
 const pressBindings = (use: ExtraVerbUse): PressBinding[] => [
   ...CORE_PRESSES.map(([press, verb]): PressBinding => [press, use.bindings.core[verb]]),

@@ -18,11 +18,11 @@ const PreviewValues = (props: PreviewValuesProps) => {
           key={name}
           size="sm"
           variant="ghost"
+          iconEnd={<Icon name="x" size={14} />}
           aria-label={t('hud-editor:preview.values.clear', { name })}
           onClick={() => setValues(Object.fromEntries(entries.filter(([other]) => other !== name)))}
         >
           {valuesText({ [name]: value })}
-          <Icon name="x" size={14} />
         </Button>
       ))}
     </PreviewField>

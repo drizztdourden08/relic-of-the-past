@@ -1,10 +1,8 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useMemo } from 'react';
 import type { HudMenuDrawing } from '../../../compounds/HudNodeRenderer';
-import type { MenuEngine, MenuSessionProps } from '../LayoutMenuView.type';
+import type { DrawingInput } from './session-drawing.type';
 import { usePressGlyph } from './usePressGlyph';
-
-type DrawingInput = Pick<MenuSessionProps, 'menu' | 'hero' | 'snapshot' | 'open'> & Pick<MenuEngine, 'focus' | 'send'>;
 
 const useSessionDrawing = ({ menu, hero, snapshot, open, focus, send }: DrawingInput): HudMenuDrawing => {
   const pressGlyph = usePressGlyph();

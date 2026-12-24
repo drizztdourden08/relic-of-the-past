@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-
-type NeededFact = 'name' | 'author' | 'version';
+import type { NeededFact } from './HudPacks.type';
 
 const FIRST_VERSION = '1.0.0';
 const FACT_MARK = ', ';

@@ -1,9 +1,8 @@
 /* @layer renderer-hud @kind logic */
-import type { HudMenu, PlacedNode } from '@rotp/hud';
+import type { PlacedNode } from '@rotp/hud';
 import type { PlacedLayout } from '../HudLayoutView.type';
+import type { PlayHud } from './kept-nodes.type';
 import { nodeIdsOf } from './node-ids-of';
-
-type PlayHud = NonNullable<HudMenu['playHud']>;
 
 const keptNodes = (placed: PlacedLayout, playHud: PlayHud): Pick<PlacedLayout, 'buttons' | 'rest'> => {
   if (playHud === 'keep') return placed;

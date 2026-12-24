@@ -3,15 +3,17 @@ import ellipsisIcon from '@iconify-icons/lucide/ellipsis';
 import { Box, Icon } from '@drizztdourden08/tessera/primitives';
 import { DropdownMenu, ListItemRow } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
+import { useStyleVars } from '../behavior/useStyleVars';
 import type { ScreenRowItemProps } from './ScreensPanel.type';
 
 const ScreenRowItem = (props: ScreenRowItemProps) => {
   const t = useT();
   const { row, isOpen, groups, onOpen } = props;
   const { depth, name, hint, icon } = row;
+  const ref = useStyleVars({ '--hud-screens-depth': String(depth) });
 
   return (
-    <Box style={{ paddingLeft: `calc(${depth} * var(--space-md))` }}>
+    <Box ref={ref} className="hud-screens__row">
       <ListItemRow
         flat
         icon={<Icon icon={icon} size={16} aria-hidden />}

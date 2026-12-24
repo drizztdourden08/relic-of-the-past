@@ -2,8 +2,7 @@
 import { resolveValue } from '@rotp/hud';
 import type { HudHeroPoseRule } from '@rotp/hud';
 import type { StyleScope } from '../../../behavior/hud-node-style.type';
-
-interface PoseTurn { rule: HudHeroPoseRule; sinceMs: number }
+import type { PoseTurn } from './pose-in-turn.type';
 
 const pickTurn = (turns: readonly (PoseTurn & { endMs: number })[], atMs: number): PoseTurn | undefined => {
   const turn = turns.find(({ endMs }) => atMs < endMs) ?? turns[0];

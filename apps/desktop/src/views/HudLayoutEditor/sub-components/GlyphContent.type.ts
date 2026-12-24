@@ -13,4 +13,4 @@ interface GlyphContentProps extends Pick<SlotValueFieldProps, 'glyphPacks' | 'sc
 
 interface GlyphModeEntry { value: GlyphMode; label: Message; start: Partial<GlyphSpec> }
 
-export type { GlyphContentProps, GlyphModeEntry, GlyphSpec };
+export type { GlyphContentProps, GlyphModeEntry };

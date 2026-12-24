@@ -3,12 +3,7 @@ import type { GearLadderKind } from '@rotp/game-data';
 import { gearTiersOf } from './gear-tiers-of';
 import { GEAR_LADDERS } from './menu-data.constants';
 import type { MenuGame } from './menu-data.type';
-
-interface WearChoice {
-  list: string;
-  entry: string;
-  on: boolean;
-}
+import type { WearChoice } from './wear-target.type';
 
 const nextTier = (kind: GearLadderKind, game: MenuGame): number => {
   const { worn, owned } = gearTiersOf(kind, game);
