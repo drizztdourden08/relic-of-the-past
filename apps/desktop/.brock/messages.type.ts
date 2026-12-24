@@ -3560,6 +3560,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hub-contracts:license.ccBySa': Record<never, never>;
     'hub-contracts:license.ccByNc': Record<never, never>;
     'hub-contracts:license.cc0': Record<never, never>;
+    'hub-contracts:license.gpl': Record<never, never>;
     'hub-contracts:license.allRightsReserved': Record<never, never>;
     'hud-editing:expr.unclosed': { call: string | number };
     'hud-editing:expr.stops.add': { last: string | number };
