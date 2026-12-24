@@ -1,14 +1,19 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useMemo, useState } from 'react';
-import { EMPTY_HISTORY, recordChange, stepHistory } from './draft-history';
+import { EMPTY_HISTORY, recordChange, recordStep, stepHistory } from './draft-history';
 import type { HudLayout } from '@rotp/hud';
-import type { DraftHistoryApi } from './draft-history';
+import type { DraftHistoryApi, StepOptions } from './draft-history';
 
 const useDraftHistory = (): DraftHistoryApi => {
   const [history, setHistory] = useState(EMPTY_HISTORY);
 
   const change = useCallback((edit: (doc: HudLayout) => HudLayout) => {
     setHistory((current) => (current.present ? recordChange(current, edit(current.present), Date.now()) : current));
+  }, []);
+
+  const step = useCallback((edit: (doc: HudLayout) => HudLayout, { joinsNext = false }: StepOptions = {}) => {
+    const stamp = joinsNext ? Date.now() : 0;
+    setHistory((current) => (current.present ? recordStep(current, edit(current.present), stamp) : current));
   }, []);
 
   const open = useCallback((doc: HudLayout | null) => {
@@ -26,8 +31,8 @@ const useDraftHistory = (): DraftHistoryApi => {
     doc: history.present,
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
-    change, open, settle, undo, redo,
-  }), [change, history, open, redo, settle, undo]);
+    change, step, open, settle, undo, redo,
+  }), [change, history, open, redo, settle, step, undo]);
 };
 
 export { useDraftHistory };

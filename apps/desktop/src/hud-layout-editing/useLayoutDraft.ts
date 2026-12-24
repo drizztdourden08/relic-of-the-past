@@ -63,7 +63,7 @@ const useLayoutDraft = (layoutId: string, onCommitted?: (layout: HudLayout, open
   const dirty = useMemo(() => Boolean(draft) && !sameLayout(draft, origin), [draft, origin]);
 
   return {
-    draft, apply: change, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy, setGlyphPack, open, save, saveAs,
+    draft, apply: change, step: history.step, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy, setGlyphPack, open, save, saveAs,
     canUndo: history.canUndo, canRedo: history.canRedo, undo: history.undo, redo: history.redo, ...shelfEdits,
   };
 };

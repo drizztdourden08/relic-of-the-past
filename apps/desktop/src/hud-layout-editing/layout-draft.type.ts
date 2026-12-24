@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { HudLayout } from '@rotp/hud';
+import type { DraftHistoryApi } from './draft-history';
 
 interface LayoutShelf {
   layouts: readonly HudLayout[];
@@ -10,7 +11,8 @@ interface LayoutShelf {
 
 interface LayoutDraft {
   draft: HudLayout | null;
-  apply: (change: (doc: HudLayout) => HudLayout) => void;
+  apply: DraftHistoryApi['change'];
+  step: DraftHistoryApi['step'];
   layouts: readonly HudLayout[];
   refreshLayouts: () => Promise<void>;
   dirty: boolean;
