@@ -67,7 +67,8 @@ const useLayoutDraft = (
   return {
     draft, apply: change, step: history.step, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy,
     setGlyphPack, open, save, saveAs,
-    canUndo: history.canUndo, canRedo: history.canRedo, undo: history.undo, redo: history.redo, ...shelfEdits,
+    canUndo: history.canUndo, canRedo: history.canRedo, undoTo: history.undoTo, redoTo: history.redoTo,
+    undo: history.undo, redo: history.redo, ...shelfEdits,
   };
 };
 

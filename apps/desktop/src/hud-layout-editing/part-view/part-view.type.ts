@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { GivenInputs, HudContainer, HudLayout, HudPart } from '@rotp/hud';
+import type { LayoutDraft } from '../layout-draft.type';
 import type { LayoutPlace } from '../layout-refs';
 import type { CurrentRoot } from '../layout-roots';
 import type { PartUsePlace } from '../part-edits';
@@ -36,4 +37,11 @@ interface PartView {
   follow: (from: string, to: string) => void;
 }
 
-export type { OpenPart, PartPath, PartScene, PartView, PartVisit, PartWanted };
+interface PartRename { from: string; to: string }
+
+interface PartUndoInput {
+  draft: Pick<LayoutDraft, 'draft' | 'redo' | 'redoTo' | 'undo' | 'undoTo'>;
+  follow: PartView['follow'];
+}
+
+export type { OpenPart, PartPath, PartRename, PartScene, PartUndoInput, PartView, PartVisit, PartWanted };

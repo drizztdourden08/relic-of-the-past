@@ -3,6 +3,7 @@ import { Field, Select } from '@drizztdourden08/tessera/primitives';
 import { HUD_FRAMES } from '@rotp/hud';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { withoutUnset } from '@app/hud-layout-editing/field-values';
+import { ChoiceSlot } from './ChoiceSlot';
 import { SubsectionGroup } from './SubsectionGroup';
 import { ValueInput } from './ValueInput';
 import type { StyleGroupProps } from './StyleGroup.type';
@@ -18,7 +19,7 @@ const FrameGroup = (props: StyleGroupProps) => {
   return (
     <SubsectionGroup
       title={t('hud:schema.frame.art')}
-      summary={art?.label ?? t('hud-editing:summary.off')}
+      summary={art?.label ?? frame?.art ?? t('hud-editing:summary.off')}
       open={open}
       onToggle={onToggle}
       enabled={frame !== undefined}
@@ -26,9 +27,17 @@ const FrameGroup = (props: StyleGroupProps) => {
     >
       {frame && (
         <>
-          <Field size="sm" label={t('hud-editor:frame.color')} hint={t('hud:schema.frame.art.note')}>
-            <Select size="sm" value={frame.art} options={options} onChange={(next) => setStyle({ frame: { ...frame, art: next } })} />
-          </Field>
+          <ChoiceSlot
+            label={t('hud-editor:frame.color')} value={frame.art} choices={options.map(({ value }) => value)}
+            onChange={(next) => setStyle({ frame: { ...frame, art: next } })}
+          >
+            <Field size="sm" label={t('hud-editor:frame.color')} hint={t('hud:schema.frame.art.note')}>
+              <Select
+                size="sm" value={frame.art} options={options}
+                onChange={(next) => setStyle({ frame: { ...frame, art: next } })}
+              />
+            </Field>
+          </ChoiceSlot>
           <ValueInput
             label={t('hud:schema.frame.size')}
             value={frame.size}

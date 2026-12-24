@@ -35,8 +35,8 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 canUndo={draft.canUndo}
                 canRedo={draft.canRedo}
                 onBack={actions.leave}
-                onUndo={draft.undo}
-                onRedo={draft.redo}
+                onUndo={editor.steps.undo}
+                onRedo={editor.steps.redo}
                 onRename={() => actions.naming.askRename(layout)}
                 onSave={() => { void actions.save(); }}
                 onSaveAs={actions.naming.askSaveAs}

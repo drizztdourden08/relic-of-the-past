@@ -1,11 +1,11 @@
 /* @layer renderer-components @kind component */
-import { Box, Field, Select } from '@drizztdourden08/tessera/primitives';
+import { Box } from '@drizztdourden08/tessera/primitives';
+import { AlignSelfField } from './AlignSelfField';
 import { CellPicker } from './CellPicker';
 import { DisabledReason } from './DisabledReason';
 import { OffsetField } from './OffsetField';
-import type { HudAlignSelf, HudContainer } from '@rotp/hud';
-import { ALIGN_SELF_NAMES, namedOptions } from '@app/hud-layout-editing/value-names';
-import { ALIGN_SELF, FLEX_STANDIN } from './PlacementSection.constants';
+import type { HudContainer } from '@rotp/hud';
+import { FLEX_STANDIN } from './PlacementSection.constants';
 import type { PlacementSectionProps } from './PlacementSection.type';
 import { useT } from '@drizztdourden08/brock-react';
 import type { Translate } from '@app/hud-layout-editing/translate.type';
@@ -26,7 +26,6 @@ const PlacementSection = (props: PlacementSectionProps) => {
   const { node, parent, onSelectNode, onPatch } = props;
   const isGrid = parent?.layout === 'grid';
   const openParent = parent && onSelectNode ? () => onSelectNode(parent.id) : undefined;
-  const alignOptions = namedOptions(ALIGN_SELF, ALIGN_SELF_NAMES, t);
 
   return (
     <Box className="hud-inspect__group">
@@ -51,29 +50,19 @@ const PlacementSection = (props: PlacementSectionProps) => {
       </DisabledReason>
 
       <Box className="hud-inspect__row">
-        <Field
-          size="sm"
+        <AlignSelfField
           label={isGrid ? t('hud-editor:placement.align-down') : t('hud-editor:placement.align-self')}
-          className="hud-inspect__extent"
-        >
-          <Select
-            size="sm"
-            value={node.alignSelf ?? ''}
-            placeholder={t('hud-editor:placement-section.placeholder.parent-default')}
-            options={alignOptions}
-            onChange={(v) => onPatch({ alignSelf: (v || undefined) as HudAlignSelf | undefined })}
-          />
-        </Field>
+          placeholder={t('hud-editor:placement-section.placeholder.parent-default')}
+          value={node.alignSelf}
+          onChange={(alignSelf) => onPatch({ alignSelf })}
+        />
         {isGrid && (
-          <Field size="sm" label={t('hud-editor:placement-section.label.align-across')} className="hud-inspect__extent">
-            <Select
-              size="sm"
-              value={node.justifySelf ?? ''}
-              placeholder={t('hud-editor:placement-section.placeholder.follows-down')}
-              options={alignOptions}
-              onChange={(v) => onPatch({ justifySelf: (v || undefined) as HudAlignSelf | undefined })}
-            />
-          </Field>
+          <AlignSelfField
+            label={t('hud-editor:placement-section.label.align-across')}
+            placeholder={t('hud-editor:placement-section.placeholder.follows-down')}
+            value={node.justifySelf}
+            onChange={(justifySelf) => onPatch({ justifySelf })}
+          />
         )}
       </Box>
     </Box>

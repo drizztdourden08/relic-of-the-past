@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Field, SegmentedControl } from '@drizztdourden08/tessera/primitives';
 import { useT, useText } from '@drizztdourden08/brock-react';
+import { ChoiceSlot } from './ChoiceSlot';
 import { EasingPicker } from './EasingPicker';
 import { ValueField } from './ValueField';
 import { MS_STEP } from '../HudLayoutEditor.constants';
@@ -26,12 +27,17 @@ const AnimationTiming = (props: AnimationTimingProps) => {
           scope={scope} insideRepeat={insideRepeat} step={MS_STEP}
         />
       </Box>
-      <Field size="sm" label={t('hud-editor:animation-group.label.loop')}>
-        <SegmentedControl
-          size="sm" value={animation.loop} onChange={(loop) => onChange({ loop })}
-          options={LOOPS.map((loop) => ({ value: loop.value, label: text(loop.label) }))}
-        />
-      </Field>
+      <ChoiceSlot
+        label={t('hud-editor:animation-group.label.loop')} value={animation.loop}
+        choices={LOOPS.map(({ value }) => value)} onChange={(loop) => onChange({ loop })}
+      >
+        <Field size="sm" label={t('hud-editor:animation-group.label.loop')}>
+          <SegmentedControl
+            size="sm" value={animation.loop} onChange={(loop) => onChange({ loop })}
+            options={LOOPS.map((loop) => ({ value: loop.value, label: text(loop.label) }))}
+          />
+        </Field>
+      </ChoiceSlot>
       <EasingPicker
         label={t('hud-editor:animation-group.label.easing')} value={animation.easing}
         onChange={(easing) => onChange({ easing })}

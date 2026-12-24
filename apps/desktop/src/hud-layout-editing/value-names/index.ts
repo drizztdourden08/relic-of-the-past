@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind barrel */
+export { nameOf } from './name-of';
 export { namedOptions } from './named-options';
 export {
   ALIGN_SELF_NAMES, BORDER_STYLE_NAMES, BUTTON_STATE_NAMES, CORNER_NAMES, GRADIENT_NAMES, LIMIT_NAMES, PAD_NAMES,

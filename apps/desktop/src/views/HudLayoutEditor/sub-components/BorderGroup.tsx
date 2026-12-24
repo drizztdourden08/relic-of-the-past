@@ -5,6 +5,7 @@ import { usePaintSwatch } from '@app/hud-layout-editing/palette';
 import { BORDER_STYLE_NAMES, namedOptions } from '@app/hud-layout-editing/value-names';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
 import { BORDER_STYLES } from './AppearanceSection.constants';
+import { ChoiceSlot } from './ChoiceSlot';
 import { PaintField } from './PaintField';
 import { SidesField } from './SidesField';
 import { SubsectionGroup } from './SubsectionGroup';
@@ -22,7 +23,7 @@ const BorderGroup = (props: StyleGroupProps) => {
   return (
     <SubsectionGroup
       title={t('hud-editor:border-group.title.border')} summary={borderSummary(border, t)}
-      swatch={swatchOf(border?.color)} open={open}onToggle={onToggle} enabled={border !== undefined}
+      swatch={swatchOf(border?.color)} open={open} onToggle={onToggle} enabled={border !== undefined}
       onEnabledChange={(on) => onEnable(on, { border: on ? { width: 1, color: HUD_WHITE } : undefined })}
     >
       {border && (
@@ -37,12 +38,17 @@ const BorderGroup = (props: StyleGroupProps) => {
             onChange={(color) => setStyle({ border: { ...border, color } })}
             scope={scope} insideRepeat={insideRepeat}
           />
-          <Field size="sm" label={t('hud-editor:border-group.label.style')}>
-            <Select
-              size="sm" value={border.style ?? 'solid'} options={namedOptions(BORDER_STYLES, BORDER_STYLE_NAMES, t)}
-              onChange={(v) => setStyle({ border: { ...border, style: v as HudBorderStyle } })}
-            />
-          </Field>
+          <ChoiceSlot
+            label={t('hud-editor:border-group.label.style')} value={border.style ?? 'solid'} choices={BORDER_STYLES}
+            onChange={(next) => setStyle({ border: { ...border, style: next } })}
+          >
+            <Field size="sm" label={t('hud-editor:border-group.label.style')}>
+              <Select
+                size="sm" value={border.style ?? 'solid'} options={namedOptions(BORDER_STYLES, BORDER_STYLE_NAMES, t)}
+                onChange={(v) => setStyle({ border: { ...border, style: v as HudBorderStyle } })}
+              />
+            </Field>
+          </ChoiceSlot>
           <SidesField
             label={t('hud-editor:border-group.label.sides')} value={border.sides}
             onChange={(sides) => setStyle({ border: { ...border, sides } })}

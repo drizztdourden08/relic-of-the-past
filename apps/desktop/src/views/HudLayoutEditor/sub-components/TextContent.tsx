@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box, NumberInput, Select } from '@drizztdourden08/tessera/primitives';
+import { ChoiceSlot } from './ChoiceSlot';
 import { InspectField } from './InspectField';
 import { PaintField } from './PaintField';
 import { TextFaceFields } from './TextFaceFields';
@@ -39,14 +40,19 @@ const TextContent = (props: TextContentProps) => {
       <TextStrokeFields spec={spec} onChange={onChange} scope={scope} insideRepeat={insideRepeat} />
 
       <Box className="hud-inspect__row">
-        <InspectField label={t('hud-editor:text-content.label.align')}>
-          <Select
-            size="sm"
-            value={spec.align ?? 'start'}
-            options={namedOptions(ALIGNS, TEXT_ALIGN_NAMES, t)}
-            onChange={(align) => onChange({ align: align as HudTextAlign })}
-          />
-        </InspectField>
+        <ChoiceSlot
+          label={t('hud-editor:text-content.label.align')} value={spec.align ?? 'start'} choices={ALIGNS}
+          onChange={(align) => onChange({ align })}
+        >
+          <InspectField label={t('hud-editor:text-content.label.align')}>
+            <Select
+              size="sm"
+              value={spec.align ?? 'start'}
+              options={namedOptions(ALIGNS, TEXT_ALIGN_NAMES, t)}
+              onChange={(align) => onChange({ align: align as HudTextAlign })}
+            />
+          </InspectField>
+        </ChoiceSlot>
         <InspectField label={t('hud-editor:text-content.label.tracking')}>
           <NumberInput
             size="sm"

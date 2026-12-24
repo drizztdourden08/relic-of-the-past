@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { HUD_PRESSES } from '@rotp/hud';
-import { PIE_VARIANT_NAMES, VERB_NAMES } from '../value-names';
+import { PIE_VARIANT_NAMES, VERB_NAMES, nameOf } from '../value-names';
 import { nodeKind } from './node-kind';
 import { pictureName } from './picture-name';
 import { shortValue } from './short-value';
@@ -23,7 +23,7 @@ const buttonLabel = (spec: SpecOf<'button'>, t: Translate): string =>
 
 const countdownLabel = (spec: SpecOf<'countdown'>, t: Translate): string =>
   (spec.variant && spec.variant !== 'setting'
-    ? t('hud-editing:label.countdown-variant', { variant: t(PIE_VARIANT_NAMES[spec.variant]) })
+    ? t('hud-editing:label.countdown-variant', { variant: nameOf(spec.variant, PIE_VARIANT_NAMES, t) })
     : t('hud-editing:node.countdown'));
 
 const elementLabel = (spec: HudElementSpec, t: Translate): string => {
