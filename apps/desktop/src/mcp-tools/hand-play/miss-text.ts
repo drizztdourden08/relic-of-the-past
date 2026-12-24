@@ -1,13 +1,18 @@
 /* @layer renderer-app @kind logic */
 import { NO_PLACE_HINT, PLACE_HINT, PLACE_STOPS } from './hand-play.constants';
-import type { MoveOutcome } from './hand-play.type';
+import type { MoveOutcome, WalkStop } from './hand-play.type';
+import { WALK_ON_HINT } from './time-budget.constants';
+
+const hintFor = (reason: WalkStop): string => {
+  if (reason === 'time-limit') return WALK_ON_HINT;
+  return PLACE_STOPS.includes(reason) ? PLACE_HINT : NO_PLACE_HINT;
+};
 
 const missText = ({ walk, end, placeRefusal }: MoveOutcome): string => {
   const misfit = walk.misfit ? `, his body does not fit there: ${walk.misfit}` : '';
   const hurt = walk.heartsLost > 0 ? `, ${walk.heartsLost} hearts lost on the way` : '';
-  const hint = PLACE_STOPS.includes(walk.reason) ? PLACE_HINT : NO_PLACE_HINT;
   return `Link stopped (${walk.reason}) at ${end.x},${end.y}, ${walk.distance} px from the spot${misfit}${hurt}; `
-    + `${placeRefusal ?? hint}`;
+    + `${placeRefusal ?? hintFor(walk.reason)}`;
 };
 
 export { missText };

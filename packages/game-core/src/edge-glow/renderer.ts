@@ -8,6 +8,7 @@ import { createEdgeGlowControls } from './create-edge-glow-controls';
 import { createEdgeGlowState } from './create-edge-glow-state';
 import { disposeEdgeGlow } from './dispose-edge-glow';
 import type { CleanFrame, EdgeGlowPipeline } from './edge-glow-programs.type';
+import { hasGlowZone } from './has-glow-zone';
 import { QUAD_TRIANGLES, QUAD_TRIANGLE_VERTICES } from './renderer.constants';
 import { renderPassthrough } from './render-passthrough';
 import { renderMirrorBlur } from './render-mirror-blur';
@@ -63,7 +64,7 @@ const createEdgeGlowRenderer = (glCanvas: HTMLCanvasElement, options: EdgeGlowOp
       renderPassthrough(pipe, state);
       return;
     }
-    renderMirrorBlur(pipe, state, mirrorSrcTexture, Boolean(cleanFrame));
+    if (hasGlowZone(state)) renderMirrorBlur(pipe, state, mirrorSrcTexture, Boolean(cleanFrame));
     renderComposite(pipe, state, time / 1000.0);
   };
 

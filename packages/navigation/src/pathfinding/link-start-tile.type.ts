@@ -4,6 +4,7 @@ interface LinkStartTileArgs {
   linkY: number;
   screenWorldX: number;
   screenWorldY: number;
+  gridSize?: number;
 }
 
 export type { LinkStartTileArgs };

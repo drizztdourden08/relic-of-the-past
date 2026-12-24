@@ -173,7 +173,13 @@ The fields of `RandomizerOptionChoices`:
 
 `randomizerChoiceOverrides` returns every catalog key these choices decide, with the value chosen for it. Two dependency rules run here instead of at the controls, so a pair the panel somehow left contradicting each other still freezes as a playable seed: the capacity families and the pond are settled together (the upgrades always exist somewhere), and a bottle content whose cauldron went to the shuffle is masked off the player's own price rows. Both are masks, not rewrites: the choices keep what the player asked for, so untying either dependency gives the setting straight back. A choices object that never carried the bonus block reads as the baselines, and one that never carried the story gates reads as the story as the game tells it.
 
+`choiceValuesOf` is the same mapping without the two rules. `choiceEditsOf` compares two choices through it and returns only the keys an edit changed, so the creation form stores what the player picked and no edit writes over another one.
+
 `snapshotOfChoices` is the snapshot these choices freeze: what the panel reads and the profile stores.
+
+## apps/desktop/src/hooks/randomizer/settled-options-of.ts
+
+The options a profile is saved with, from the values the player picked: the picks over the baseline, then the two rules of `randomizerChoiceOverrides`. The creation form shows it, its review counts it and `rotpProfile` saves it, while the form state keeps the picks. A setting that a switch hides or holds therefore returns when the switch goes back.
 
 ## apps/desktop/src/hooks/randomizer/server-setup/server-setup-draft/
 

@@ -2,12 +2,15 @@
 import { devMemory, OW_EVENT_BASE, readLiveTiles } from '@rotp/game-core';
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import type { OutdoorView } from '@rotp/navigation';
+import { quarterInArea } from './quarter-in-area';
 
-const outdoorView = (core: DevCore, report: TeleportReport): OutdoorView | null => {
+const outdoorView = (core: DevCore, report: TeleportReport, screenIndex: number): OutdoorView | null => {
   if (report.indoors) return null;
-  const blocks = readLiveTiles(core, report)?.blocks;
-  if (!blocks) return null;
-  return { area: report.index, eventByte: devMemory.read(core, 'save', OW_EVENT_BASE + report.index), blocks };
+  const tiles = readLiveTiles(core, { ...report, inArea: quarterInArea(screenIndex, report.index) });
+  const attrs = tiles?.floors[0];
+  if (!tiles?.blocks || !attrs) return null;
+  const eventByte = devMemory.read(core, 'save', OW_EVENT_BASE + report.index);
+  return { area: report.index, eventByte, attrs, blocks: tiles.blocks };
 };
 
 export { outdoorView };

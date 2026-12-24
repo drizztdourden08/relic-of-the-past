@@ -23,6 +23,7 @@ const playAction = async ({ core, pad, action, play }: ActionOrder): Promise<Dev
     then: play.idle,
     ran: end.ran,
     interrupted: end.stop,
+    partial: end.stop === 'time-limit',
     effect,
     carrying: after.carrying,
     from: before.world,

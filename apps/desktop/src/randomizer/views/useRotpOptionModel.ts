@@ -1,13 +1,14 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
 import type { OptionTabProps } from '@drizztdourden08/brock-randomizer';
-import { buildOptionsSnapshot, parseCapacityProfile } from '@rotp/randomizer';
+import { parseCapacityProfile } from '@rotp/randomizer';
 import type { OptionDef, OptionValue } from '@rotp/randomizer';
 import { catalogByLock } from '@app/compounds/RandomizerOptionRow';
 import { choicesOfSnapshot } from '@app/hooks/randomizer/choices-of-snapshot';
 import { splitLockedGroups, splitUnlockedGroups } from '@app/hooks/randomizer/option-tab-model';
-import { randomizerChoiceOverrides } from '@app/hooks/randomizer/randomizer-choices';
+import { choiceEditsOf } from '@app/hooks/randomizer/randomizer-choices';
 import type { RandomizerOptionChoices } from '@app/hooks/randomizer/randomizer-choices';
+import { settledOptionsOf } from '@app/hooks/randomizer/settled-options-of';
 import { usePondDemands } from '@app/hooks/randomizer/usePondDemands';
 import { usePoolImpacts } from '@app/hooks/randomizer/usePoolImpacts';
 import { optionValuesOf } from '@app/randomizer/options/option-values-of';
@@ -18,7 +19,7 @@ import type { RotpOptionModel } from './use-rotp-option-model.type';
 
 const useRotpOptionModel = (props: OptionTabProps): RotpOptionModel => {
   const { overrides, seed, frozen, onChange, mode } = props;
-  const snapshot = useMemo(() => buildOptionsSnapshot(optionValuesOf(overrides)), [overrides]);
+  const snapshot = useMemo(() => settledOptionsOf(optionValuesOf(overrides)), [overrides]);
   const choices = useMemo(() => choicesOfSnapshot(snapshot, seed), [snapshot, seed]);
   const { accounting, error, cellOf } = usePoolImpacts(snapshot, seed);
   const notes = useMemo(() => parseCapacityProfile(snapshot.values).notes, [snapshot]);
@@ -32,7 +33,7 @@ const useRotpOptionModel = (props: OptionTabProps): RotpOptionModel => {
 
   const handleChange = onChange === undefined || frozen
     ? undefined
-    : (next: RandomizerOptionChoices) => onChange({ ...randomizerChoiceOverrides(next) });
+    : (next: RandomizerOptionChoices) => onChange({ ...overrides, ...choiceEditsOf(choices, next) });
   const handleRowChange = handleChange === undefined
     ? undefined
     : (key: string, next: OptionValue) => {

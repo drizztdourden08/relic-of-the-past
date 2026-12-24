@@ -6,6 +6,7 @@ interface GroundDrop {
   kind: string;
   world: Point;
   standAt: Point;
+  height: number; // pixels above the ground
   timer: number;
   floor: 'upper' | 'lower';
 }
