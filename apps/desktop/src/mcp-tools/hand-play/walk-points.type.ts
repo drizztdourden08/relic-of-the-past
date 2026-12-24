@@ -19,6 +19,11 @@ interface WalkRun {
   heartsLost: () => number;
 }
 
+interface WalkMove {
+  mask: number;
+  frames: number;
+}
+
 interface WalkEnd {
   stop: WalkStop | null;
   frames: number;
@@ -26,4 +31,4 @@ interface WalkEnd {
   heartsLost: number;
 }
 
-export type { WalkEnd, WalkOrder, WalkRun };
+export type { WalkEnd, WalkMove, WalkOrder, WalkRun };
