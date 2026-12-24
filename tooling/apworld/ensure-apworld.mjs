@@ -23,7 +23,7 @@ const newestUnder = (target) => {
 const isCurrent = () => {
   if (!existsSync(BUILT_INDEX) || !existsSync(RELEASE_INDEX)) return false;
   const builtAt = statSync(BUILT_INDEX).mtimeMs;
-  return [APP_PACKAGE_JSON, EN_RANDOMIZER_MESSAGES, ...SOURCE_ROOTS].every((source) => newestUnder(source) <= builtAt);
+  return [APP_PACKAGE_JSON, ...EN_RANDOMIZER_MESSAGES, ...SOURCE_ROOTS].every((source) => newestUnder(source) <= builtAt);
 };
 
 if (isCurrent()) {

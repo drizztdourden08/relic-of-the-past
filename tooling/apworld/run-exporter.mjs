@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
-import { readFileSync } from 'node:fs';
 import { createSsrServer } from '@rotp/ssr-server';
-import { EN_RANDOMIZER_MESSAGES, ROOT } from './apworld.constants.mjs';
+import { ROOT } from './apworld.constants.mjs';
+import { readExportMessages } from './read-export-messages.mjs';
 
 const BARREL = '/packages/randomizer/src/archipelago/index.ts';
 
@@ -11,7 +11,7 @@ const runExporter = async () => {
     const {
       exportRotpWorld, setExportOptionMessages, AP_GAME, AP_WORLD_VERSION, SUPPORTED_AP_VERSIONS,
     } = await server.ssrLoadModule(BARREL);
-    setExportOptionMessages(JSON.parse(readFileSync(EN_RANDOMIZER_MESSAGES, 'utf8')));
+    setExportOptionMessages(readExportMessages());
     return {
       files: exportRotpWorld(),
       game: AP_GAME,
