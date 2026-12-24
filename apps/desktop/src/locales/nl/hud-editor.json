@@ -772,7 +772,7 @@
   "ship.menu-missing": "Deze HUD heeft geen startmenu, dus niemand kan een voorwerp kiezen.",
   "ship.list-missing": "Geen enkele menupagina toont ze.",
   "ship.list-unreached": "{name} toont ze, maar de cursor kan er niet stoppen. Zet de cursor aan voor wat wordt herhaald.",
-  "ship.close-missing": "Voeg de knophints toe, met een tekst voor de knop die het menu sluit.",
+  "ship.close-missing": "Voeg de knoptips toe, met een tekst voor de knop die het menu sluit.",
   "ship.facts-missing": "Nog leeg: {fields}",
   "packs.part.play": "Speel-HUD",
   "packs.part.notices": "Meldingen",
