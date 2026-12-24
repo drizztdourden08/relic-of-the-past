@@ -533,5 +533,11 @@
   "notice.many.goals": "{count, plural, one {# objectif atteint} other {# objectifs atteints}}",
   "notice.many.releases": "{count, plural, one {# libération ou récupération} other {# libérations et récupérations}}",
   "notice.many.deaths": "{count, plural, one {# mort} other {# morts}}",
-  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}"
+  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}",
+  "clear-refusal.no-detection": "son enregistrement ne contient aucune détection à réécrire",
+  "clear-refusal.not-a-chest": "son indicateur de salle ne correspond à aucun coffre que la console puisse ouvrir",
+  "clear-refusal.counter": "sa validation repose sur un compteur, que la console ne falsifie pas",
+  "clear-refusal.no-key": "son bit de validation n'a pas d'identifiant dans l'enregistrement",
+  "clear-refusal.no-mask": "sa validation est un octet de la sauvegarde pour lequel la console n'a pas de masque",
+  "clear-refusal.mismatch": "son octet d'indicateur et sa détection ne concordent pas dans l'enregistrement"
 }

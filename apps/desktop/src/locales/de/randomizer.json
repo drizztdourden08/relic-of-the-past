@@ -533,5 +533,11 @@
   "notice.many.goals": "{count, plural, one {# Ziel erreicht} other {# Ziele erreicht}}",
   "notice.many.releases": "{count, plural, one {# Freigabe oder Einsammlung} other {# Freigaben und Einsammlungen}}",
   "notice.many.deaths": "{count, plural, one {# Tod} other {# Tode}}",
-  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}"
+  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}",
+  "clear-refusal.no-detection": "sein Eintrag keine Erkennung enthält, die zurückgeschrieben werden kann",
+  "clear-refusal.not-a-chest": "seine Raummarkierung zu keiner Truhe gehört, die die Konsole öffnen kann",
+  "clear-refusal.counter": "sein Abschluss ein Zähler ist, den die Konsole nicht fälscht",
+  "clear-refusal.no-key": "sein Abschluss-Bit im Eintrag keine Kennung hat",
+  "clear-refusal.no-mask": "sein Abschluss ein Byte im Spielstand ist, für das die Konsole keine Maske hat",
+  "clear-refusal.mismatch": "sein Flag-Byte und seine Erkennung im Eintrag nicht übereinstimmen"
 }

@@ -533,5 +533,11 @@
   "notice.many.goals": "{count, plural, one {# objetivo completado} other {# objetivos completados}}",
   "notice.many.releases": "{count, plural, one {# liberação ou coleta} other {# liberações e coletas}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# mortes}}",
-  "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}"
+  "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}",
+  "clear-refusal.no-detection": "o registro dele não tem nenhuma detecção para gravar de volta",
+  "clear-refusal.not-a-chest": "o indicador de sala dele não corresponde a um baú que o console possa abrir",
+  "clear-refusal.counter": "a conclusão dele é um contador, que o console não falsifica",
+  "clear-refusal.no-key": "o bit de conclusão dele não tem identificador no registro",
+  "clear-refusal.no-mask": "a conclusão dele é um byte do jogo salvo para o qual o console não tem máscara",
+  "clear-refusal.mismatch": "o byte de indicador e a detecção dele não coincidem no registro"
 }

@@ -533,5 +533,11 @@
   "notice.many.goals": "{count, plural, one {# osiągnięty cel} few {# osiągnięte cele} many {# osiągniętych celów} other {# osiągniętego celu}}",
   "notice.many.releases": "{count, plural, one {# uwolnienie lub zebranie} few {# uwolnienia i zebrania} many {# uwolnień i zebrań} other {# uwolnienia i zebrania}}",
   "notice.many.deaths": "{count, plural, one {# śmierć} few {# śmierci} many {# śmierci} other {# śmierci}}",
-  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}"
+  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}",
+  "clear-refusal.no-detection": "jego wpis nie zawiera wykrywania, które można by zapisać",
+  "clear-refusal.not-a-chest": "jego flaga pomieszczenia nie należy do skrzyni, którą konsola może otworzyć",
+  "clear-refusal.counter": "jego zaliczenie to licznik, którego konsola nie fałszuje",
+  "clear-refusal.no-key": "jego bit zaliczenia nie ma identyfikatora we wpisie",
+  "clear-refusal.no-mask": "jego zaliczenie to bajt zapisu gry, dla którego konsola nie ma maski",
+  "clear-refusal.mismatch": "jego bajt flagi i wykrywanie nie zgadzają się we wpisie"
 }

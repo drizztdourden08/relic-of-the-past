@@ -5,6 +5,7 @@ import { detectionOf } from '../client/check-detection';
 import type { MarkPlan } from './cheat-check-mark.type';
 import { NO_ITEM_SENTINEL } from './cheat-check-mark.constants';
 import { progressMarkPlan } from './progress-mark-plan';
+import { refusedMark } from './refused-mark';
 
 const markChestCollected = (roomId: number, chestIndex: number): void =>
   voidCall('WasmCheatTriggerCheck', numArgs(roomId, chestIndex, NO_ITEM_SENTINEL));
@@ -14,11 +15,11 @@ const markOverworldEvent = (owScreen: number, mask: number): void =>
 
 const markPlanOf = (check: CheckRecord): MarkPlan => {
   const detection = detectionOf(check.id);
-  if (detection === null) return { refusal: 'the record carries no detection to write back' };
+  if (detection === null) return refusedMark('no-detection');
   if (detection.mode === 'room-mask') {
     const { roomId, chestIndex } = check.gameId;
     if (roomId === undefined || chestIndex === undefined) {
-      return { refusal: 'its room flag is not a chest slot the console can open' };
+      return refusedMark('not-a-chest');
     }
     return { write: () => markChestCollected(roomId, chestIndex) };
   }
@@ -27,7 +28,7 @@ const markPlanOf = (check: CheckRecord): MarkPlan => {
     return { write: () => markOverworldEvent(owScreen, mask) };
   }
   if (detection.mask === undefined) {
-    return { refusal: 'its completion is a counter, which the console will not fake' };
+    return refusedMark('counter');
   }
   return progressMarkPlan(check, detection.bufferIndex);
 };

@@ -5623,6 +5623,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:notice.many.releases': { count: number };
     'randomizer:notice.many.deaths': { count: number };
     'randomizer:notice.many.chats': { count: number };
+    'randomizer:clear-refusal.no-detection': Record<never, never>;
+    'randomizer:clear-refusal.not-a-chest': Record<never, never>;
+    'randomizer:clear-refusal.counter': Record<never, never>;
+    'randomizer:clear-refusal.no-key': Record<never, never>;
+    'randomizer:clear-refusal.no-mask': Record<never, never>;
+    'randomizer:clear-refusal.mismatch': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;

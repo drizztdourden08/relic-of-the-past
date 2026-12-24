@@ -533,5 +533,11 @@
   "notice.many.goals": "{count, plural, one {# doel gehaald} other {# doelen gehaald}}",
   "notice.many.releases": "{count, plural, one {# keer vrijgegeven of verzameld} other {# keer vrijgegeven of verzameld}}",
   "notice.many.deaths": "{count, plural, one {# dood} other {# doden}}",
-  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}"
+  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}",
+  "clear-refusal.no-detection": "het record geen detectie bevat om terug te schrijven",
+  "clear-refusal.not-a-chest": "de kamervlag ervan niet bij een kist hoort die de console kan openen",
+  "clear-refusal.counter": "de voltooiing ervan een teller is, die de console niet vervalst",
+  "clear-refusal.no-key": "de voltooiingsbit ervan geen id in het record heeft",
+  "clear-refusal.no-mask": "de voltooiing ervan een byte in het opslagbestand is waarvoor de console geen masker heeft",
+  "clear-refusal.mismatch": "de vlagbyte en de detectie ervan in het record niet overeenkomen"
 }

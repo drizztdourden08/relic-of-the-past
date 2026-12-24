@@ -533,5 +533,11 @@
   "notice.many.goals": "ゴール達成{count}件",
   "notice.many.releases": "リリースとコレクト{count}件",
   "notice.many.deaths": "死亡{count}回",
-  "notice.many.chats": "チャットメッセージ{count}件"
+  "notice.many.chats": "チャットメッセージ{count}件",
+  "clear-refusal.no-detection": "記録に書き戻せる検出情報がありません",
+  "clear-refusal.not-a-chest": "部屋のフラグが、コンソールで開けられる宝箱のものではありません",
+  "clear-refusal.counter": "達成がカウンターで管理されており、コンソールはそれを偽装しません",
+  "clear-refusal.no-key": "記録に達成ビットの識別子がありません",
+  "clear-refusal.no-mask": "達成がセーブデータのバイトで記録されており、コンソールに対応するマスクがありません",
+  "clear-refusal.mismatch": "記録内のフラグのバイトと検出情報が一致していません"
 }
