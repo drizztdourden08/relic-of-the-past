@@ -12,7 +12,8 @@ const useFailedDocumentToast = (): ((failed: FailedDocument) => void) => {
 
   return useCallback((failed: FailedDocument) => {
     const { file } = failed;
-    const message = t('views-game-session:openFailed.message', { name: file, reason: text(failedDocumentReason(failed)) });
+    const reason = text(failedDocumentReason(failed, text));
+    const message = t('views-game-session:openFailed.message', { name: file, reason });
     toast({ id: `document-failed:${file}`, message, variant: 'danger', duration: FAILED_TOAST_MS });
   }, [t, text]);
 };

@@ -16,7 +16,8 @@ export type { MeasureContext, PlacedNode } from './engine';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
 export {
-  ANY_INPUT, WHOLE_INPUT, fillInputs, nodeIds, readInputs, renameAddress, renameIds, withParts,
+  ANY_INPUT, WHOLE_INPUT, addressHead, fillInputs, fillPart, nodeIds, outerAddress, readInputs, renameAddress,
+  renameIds, withParts,
 } from './engine/with-parts';
 export type { GivenInputs } from './engine/with-parts';
 export { IDLE_TRACK, advanceCountdown } from './hud-countdown-track';
@@ -29,7 +30,8 @@ export {
   validateValue, worstCaseNodeCount,
 } from './layouts';
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';
-export type { Issues } from './layouts/validate-box';
+export { issueInEnglish, issueLine, setIssueMessages } from './layouts/issue-texts';
+export type { HudIssue, Issues } from './layouts/issue-texts';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export {

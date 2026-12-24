@@ -1,8 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { isRecord } from '../../layouts/validate-box/is-record';
-import { fillInputs } from './fill-inputs';
+import { fillPart } from './fill-part';
 import { ownIds } from './own-ids';
-import { readInputs } from './read-inputs';
 import { MAX_PART_DEPTH } from './with-parts.constants';
 import type { Fields, PartPass, PartUse } from './with-parts.type';
 
@@ -13,11 +12,13 @@ const isUse = (value: Fields): value is PartUse => (
 const treeOf = ({ element, id }: PartUse, { parts, open, budget }: PartPass): Fields | null => {
   const { name } = element;
   const part = Object.hasOwn(parts, name) ? parts[name] : undefined;
-  const given = part && readInputs(part, element.with);
-  if (!given || open.includes(name) || open.length >= MAX_PART_DEPTH || budget.uses <= 0) return null;
-  budget.uses -= 1;
-  const tree = placeParts(fillInputs(part.node, given), { parts, budget, open: [...open, name] });
-  return isRecord(tree) ? ownIds(tree, id) : null;
+  if (!part || open.includes(name) || open.length >= MAX_PART_DEPTH || budget.uses <= 0) return null;
+  const tree = fillPart(part, element.with, (filled) => {
+    budget.uses -= 1;
+    const placed = placeParts(filled, { parts, budget, open: [...open, name] });
+    return isRecord(placed) ? ownIds(placed, id) : null;
+  });
+  return isRecord(tree) ? tree : null;
 };
 
 const placeUse = (use: PartUse, pass: PartPass): Fields => {

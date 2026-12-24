@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Button, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
 import { useT, useText } from '@drizztdourden08/brock-react';
+import { issueLine } from '@rotp/hud';
 import { creditText } from '@app/hud/hud-copy/credit-text';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { layoutStateText } from '@app/hud-layout-editing/layout-state-text';
@@ -12,7 +13,8 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
   const t = useT();
   const text = useText();
   const { layout, dirty, busy, errors, canUndo, canRedo, onBack, onUndo, onRedo, onRename, onSave, onSaveAs, children } = props;
-  const invalid = errors.length > 0;
+  const lines = errors.map((issue) => issueLine(issue, text));
+  const invalid = lines.length > 0;
 
   return (
     <Box className="hud-titlebar">
@@ -31,8 +33,8 @@ const EditorTitleBar = (props: EditorTitleBarProps) => {
         <Button variant="ghost" size="xs" disabled={busy} onClick={onRename}>{t('hud-editor:titlebar.rename')}</Button>
       )}
       {invalid && (
-        <Text className="hud-titlebar__issues" title={errors.join('\n')}>
-          {t('hud-editor:preset-bar.issues', { count: errors.length, first: errors[0] ?? '' })}
+        <Text className="hud-titlebar__issues" title={lines.join('\n')}>
+          {t('hud-editor:preset-bar.issues', { count: lines.length, first: lines[0] ?? '' })}
         </Text>
       )}
 

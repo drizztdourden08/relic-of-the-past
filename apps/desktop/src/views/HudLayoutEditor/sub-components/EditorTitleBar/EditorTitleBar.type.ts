@@ -1,12 +1,12 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
-import type { HudLayout } from '@rotp/hud';
+import type { HudIssue, HudLayout } from '@rotp/hud';
 
 interface EditorTitleBarProps {
   layout: HudLayout;
   dirty: boolean;
   busy: boolean;
-  errors: readonly string[];
+  errors: readonly HudIssue[];
   canUndo: boolean;
   canRedo: boolean;
   onBack: () => void;

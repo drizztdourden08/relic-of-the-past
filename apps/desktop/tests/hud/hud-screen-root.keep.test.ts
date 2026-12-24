@@ -111,7 +111,7 @@ describe('the screen lock', { tags: ['critical'] }, () => {
     (key) => {
       const { doc, errors } = validated({ [key]: REFUSED_VALUES[key] ?? 2 });
       expect(doc).toBeNull();
-      expect(errors.some((e) => e.startsWith(`layout.screen.${key}:`))).toBe(true);
+      expect(errors.some(({ path }) => path === `layout.screen.${key}`)).toBe(true);
     },
   );
 
@@ -121,13 +121,13 @@ describe('the screen lock', { tags: ['critical'] }, () => {
       screen: { id: 'screen', kind: 'element', element: { type: 'spacer' } },
     });
     expect(doc).toBeNull();
-    expect(errors.some((e) => e.includes('layout.screen'))).toBe(true);
+    expect(errors.some(({ path }) => path.includes('layout.screen'))).toBe(true);
   });
 
   it('refuses a document with no screen at all - there is nowhere to draw', () => {
     const { doc, errors } = validateLayout({ id: 'test', name: 'Test', builtIn: false });
     expect(doc).toBeNull();
-    expect(errors.some((e) => e.startsWith('layout.screen:'))).toBe(true);
+    expect(errors.some(({ path }) => path === 'layout.screen')).toBe(true);
   });
 
   it('holds the screen to the same id uniqueness as everything else', () => {

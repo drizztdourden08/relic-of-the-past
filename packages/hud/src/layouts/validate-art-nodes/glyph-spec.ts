@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { SDL_AXIS, SDL_BUTTON } from '@rotp/game-data';
 import { HUD_PRESSES, choiceValues } from '../../schema';
+import { ISSUE } from '../issue-texts';
 import { checkKeys, oneOf } from '../validate-box';
 import { slotValueAt } from './slot-value-at';
 import type { HudElementSpec, HudGlyphPosition } from '../../types/hud-node';
@@ -16,12 +17,12 @@ const isGlyphPosition = (value: string): value is HudGlyphPosition =>
 
 const positionAt = (raw: unknown, path: string, { issues }: NodeContext): GlyphSource | null => {
   if (typeof raw === 'string' && isGlyphPosition(raw)) return { position: raw };
-  issues.push(`${path}.position: not an SDL position or 'DPAD': ${JSON.stringify(raw)}`);
+  issues.push({ path: `${path}.position`, message: ISSUE.position(raw) });
   return null;
 };
 
 const pressAt = (raw: unknown, path: string, { issues, menu }: NodeContext): GlyphSource | null => {
-  if (!menu) issues.push(`${path}.press: only the menu and the quick menu have presses`);
+  if (!menu) issues.push({ path: `${path}.press`, message: ISSUE.menuOnly('presses') });
   const press = oneOf(raw, choiceValues(HUD_PRESSES), `${path}.press`, issues);
   return press ? { press } : null;
 };
@@ -39,7 +40,7 @@ const glyphSpec: SpecReader = (value, path, ctx) => {
   checkKeys(value, ['type', 'pack', ...SOURCES], path, issues);
   const named = SOURCES.filter((key) => value[key] !== undefined).length;
   if (named > 1 || (named === 0 && !menu)) {
-    issues.push(`${path}: a glyph names either a position or a slot, and exactly one of them`);
+    issues.push({ path, message: ISSUE.glyphSource() });
     return null;
   }
   const source = sourceAt(value, path, ctx);

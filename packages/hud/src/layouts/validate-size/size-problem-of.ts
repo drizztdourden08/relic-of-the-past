@@ -1,14 +1,16 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { MAX_DEPTH, MAX_ENTRIES, MAX_TEXT_LENGTH, MAX_VALUES } from './validate-size.constants';
+import type { HudIssue } from '../issue-texts';
 
 interface Visit { value: unknown; path: string; depth: number }
 
-const problemAt = ({ value, path, depth }: Visit): string | null => {
-  if (depth > MAX_DEPTH) return `${path.slice(0, MAX_DEPTH)}: nested more than ${MAX_DEPTH} levels deep`;
+const problemAt = ({ value, path, depth }: Visit): HudIssue | null => {
+  if (depth > MAX_DEPTH) return { path: path.slice(0, MAX_DEPTH), message: ISSUE.tooDeep(MAX_DEPTH) };
   const entries = typeof value === 'object' && value !== null ? Object.keys(value).length : 0;
-  if (entries > MAX_ENTRIES) return `${path}: ${entries} entries, over the ${MAX_ENTRIES} limit`;
+  if (entries > MAX_ENTRIES) return { path, message: ISSUE.tooManyEntries(entries, MAX_ENTRIES) };
   if (typeof value === 'string' && value.length > MAX_TEXT_LENGTH) {
-    return `${path}: a text of ${value.length} characters, over the ${MAX_TEXT_LENGTH} limit`;
+    return { path, message: ISSUE.textTooLong(value.length, MAX_TEXT_LENGTH) };
   }
   return null;
 };
@@ -21,7 +23,7 @@ const insideOf = ({ value, path, depth }: Visit): Visit[] => {
   ));
 };
 
-const sizeProblemOf = (layout: unknown): string | null => {
+const sizeProblemOf = (layout: unknown): HudIssue | null => {
   const waiting: Visit[] = [{ value: layout, path: 'layout', depth: 0 }];
   let seen = 0;
   for (let next = waiting.pop(); next; next = waiting.pop()) {
@@ -29,7 +31,9 @@ const sizeProblemOf = (layout: unknown): string | null => {
     if (problem) return problem;
     seen += 1;
     const inside = insideOf(next);
-    if (seen + waiting.length + inside.length > MAX_VALUES) return `layout: more than ${MAX_VALUES} values in one document`;
+    if (seen + waiting.length + inside.length > MAX_VALUES) {
+      return { path: 'layout', message: ISSUE.tooManyValues(MAX_VALUES) };
+    }
     waiting.push(...inside);
   }
   return null;

@@ -308,6 +308,13 @@ A new countdown has no `variant`, so it follows the profile's own pie until Cont
 `labelOf` shows a container's direction and an element's kind, with the number or button that tells it apart.
 `slotsOf` lists every slot number a node names; it flags an out of range slot in the outline, and the stage selection uses it.
 
+## apps/desktop/src/hud-layout-editing/part-edits/
+
+An `element` input holds the id of an element. `followAddresses` renames its given values and its default when that element gets a new id.
+Dropping the default writes it into every use that relied on it, as the address seen from beside the use.
+A change of kind to `element` keeps a value that names an element of the layout; otherwise the default becomes the outer element of the part.
+Making a part copies the inputs its tree uses, without a default that names an element outside the new part.
+
 ## apps/desktop/src/hud-layout-editing/node-art/
 
 What a reference to another node shows: its picture where the editor owns one, a human name, and its kind.

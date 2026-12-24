@@ -1,7 +1,6 @@
 /* @layer shared-hud @kind types */
+import type { Issues } from '../issue-texts';
 import type { ValueContext } from '../validate-value.type';
-
-type Issues = string[];
 
 interface ValueSite {
   path: string;

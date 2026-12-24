@@ -1,6 +1,9 @@
 /* @layer shared-hud @kind barrel */
+export { addressHead } from './address-head';
 export { fillInputs } from './fill-inputs';
+export { fillPart } from './fill-part';
 export { nodeIds } from './node-ids';
+export { outerAddress } from './outer-address';
 export { readInputs } from './read-inputs';
 export { renameAddress } from './rename-address';
 export { renameIds } from './rename-ids';
