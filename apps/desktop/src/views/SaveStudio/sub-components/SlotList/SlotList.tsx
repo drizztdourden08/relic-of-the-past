@@ -3,7 +3,7 @@ import { Button, Center, EmptyState, Flex, Icon, Spinner, Stack, Status } from '
 import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
 import { SlotStatusChip } from '../SlotStatusChip';
-import { SLOT_LIST_SHAPE } from './SlotList.constants';
+import { FAULTY_STATUSES, SLOT_LIST_SHAPE } from './SlotList.constants';
 import type { SlotListProps } from './SlotList.type';
 
 const SlotList = ({ groups, loading, selected, onSelect, onCreate }: SlotListProps) => {
@@ -29,6 +29,7 @@ const SlotList = ({ groups, loading, selected, onSelect, onCreate }: SlotListPro
             const target = { profileId: profile.id, slot: entry.slot };
             const file = entry.slot + 1;
             const canCreate = entry.status === 'empty' && !locked;
+            const fault = FAULTY_STATUSES.has(entry.status) ? <SlotStatusChip status={entry.status} /> : undefined;
             return (
               <ListItemRow
                 key={entry.slot}
@@ -37,7 +38,6 @@ const SlotList = ({ groups, loading, selected, onSelect, onCreate }: SlotListPro
                 meta={entry.facts === null
                   ? t('save-studio:slot.file', { file })
                   : t('save-studio:slot.meta', { file, hearts: entry.facts.hearts })}
-                columns={[{ primary: <SlotStatusChip status={entry.status} />, align: 'end' }]}
                 selected={selected?.profileId === profile.id && selected.slot === entry.slot}
                 onClick={() => onSelect(target)}
                 actionVisibility="always"
@@ -45,7 +45,7 @@ const SlotList = ({ groups, loading, selected, onSelect, onCreate }: SlotListPro
                   <Button variant="ghost" size="xs" onClick={() => onCreate(target)}>
                     {t('save-studio:slot.new')}
                   </Button>
-                ) : undefined}
+                ) : fault}
               />
             );
           })}
