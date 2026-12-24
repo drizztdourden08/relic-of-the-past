@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Button, Flex, SearchInput, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
-import { NewNameForm } from '@rotp/design/packs';
+import { AddNameForm } from '@rotp/design/packs';
 import { usePackFilter } from './behavior/usePackFilter';
 import { usePackForms } from './behavior/usePackForms';
 import type { PackNamesPaneProps } from './NamesPackPage.type';
@@ -28,7 +28,7 @@ const PackNamesPane = ({ pack, sets, cells, readOnly, onChange }: PackNamesPaneP
           </Flex>
         )}
       </Flex>
-      {form === 'none' ? null : <NewNameForm key={form} words={words} {...handlers} />}
+      {form === 'none' ? null : <AddNameForm key={form} words={words} {...handlers} />}
       {form === 'name' ? <Text variant="caption" tone="faint">{t('language-names:page.new-hint')}</Text> : null}
       {readOnly ? null : <Text variant="caption" tone="faint">{t('language-names:page.hint')}</Text>}
       <PackTable pack={pack} rows={rows} sets={sets} cells={cells} readOnly={readOnly} onChange={onChange} />

@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import type { NewNameParams } from '../NewNameForm.type';
+import type { AddNameParams } from '../AddNameForm.type';
 
-const useNewName = (params: NewNameParams) => {
+const useAddName = (params: AddNameParams) => {
   const { keyFor, keyProblem, textProblem, onAdd } = params;
   const [text, setText] = useState('');
   const [typedKey, setTypedKey] = useState<string | null>(null);
@@ -32,4 +32,4 @@ const useNewName = (params: NewNameParams) => {
   };
 };
 
-export { useNewName };
+export { useAddName };

@@ -4,7 +4,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { nameProblemOf, nameProblemText } from '../../behavior/names';
 import type { NamesView } from './names-pane.type';
 
-const useNewNameForm = ({ list, reader }: Pick<NamesView, 'list' | 'reader'>) => {
+const useAddNameForm = ({ list, reader }: Pick<NamesView, 'list' | 'reader'>) => {
   const { create, keyState } = list;
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -29,4 +29,4 @@ const useNewNameForm = ({ list, reader }: Pick<NamesView, 'list' | 'reader'>) =>
   return { open, show, hide, add, textProblem, keyProblem };
 };
 
-export { useNewNameForm };
+export { useAddNameForm };

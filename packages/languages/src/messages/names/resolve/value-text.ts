@@ -14,7 +14,8 @@ const valueText = (value: NameValue, shape: TextShape, rules: GrammarRules): str
   const form = shape.form ?? BASE_FORM;
   const spelling = value.forms?.[form] === undefined ? readTextSpelling(form) : null;
   const text = applyCasing(formText(value, spelling?.form ?? form, rules), shape.casing);
-  return spelling === null || spelling.row === null ? text : `[${spelling.row}]${text}`;
+  const row = spelling?.row ?? null;
+  return row === null ? text : `[${row}]${text}`;
 };
 
 export { valueText };

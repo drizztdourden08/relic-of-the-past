@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-type NewNameFormWords = {
+type AddNameFormWords = {
   name: string;
   key: string;
   keyHint: string;
@@ -7,16 +7,16 @@ type NewNameFormWords = {
   cancel: string;
 };
 
-type NewNameParams = {
+type AddNameParams = {
   keyFor: (text: string) => string;
   keyProblem: (key: string) => string | null;
   textProblem: (text: string) => string | null;
   onAdd: (key: string, text: string) => void;
 };
 
-type NewNameFormProps = NewNameParams & {
-  words: NewNameFormWords;
+type AddNameFormProps = AddNameParams & {
+  words: AddNameFormWords;
   onCancel: () => void;
 };
 
-export type { NewNameFormProps, NewNameFormWords, NewNameParams };
+export type { AddNameFormProps, AddNameFormWords, AddNameParams };
