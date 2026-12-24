@@ -29,6 +29,7 @@
   "hookshop.siteSignedOut": "Dit apparaat is op de site uitgelogd. Log opnieuw in.",
   "hookshop.grantRefused": "De Hookshop antwoordde zonder soort, auteur of licentie van het pakket.",
   "hookshop.answerUnreadable": "De Hookshop antwoordde met iets wat deze app niet kan lezen.",
+  "hookshop.newerKind": "Dit pakket heeft een nieuwere versie van Relic of the Past nodig.",
   "boot.ffmpeg": "Mediatool aanmelden",
   "sanctuary.report.linkSanctuary": "Sanctuary-melding",
   "sanctuary.report.linkIssue": "GitHub-issue",

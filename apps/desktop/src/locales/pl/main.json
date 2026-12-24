@@ -29,6 +29,7 @@
   "hookshop.siteSignedOut": "To urządzenie zostało wylogowane na stronie. Zaloguj się ponownie.",
   "hookshop.grantRefused": "Hookshop odpowiedział bez rodzaju, autora lub licencji paczki.",
   "hookshop.answerUnreadable": "Hookshop odpowiedział czymś, czego ta aplikacja nie potrafi odczytać.",
+  "hookshop.newerKind": "Ten pakiet wymaga nowszej wersji Relic of the Past.",
   "boot.ffmpeg": "Zgłaszanie narzędzia multimedialnego",
   "sanctuary.report.linkSanctuary": "Zgłoszenie w Sanctuary",
   "sanctuary.report.linkIssue": "Zgłoszenie na GitHubie",

@@ -58,15 +58,21 @@ const setInstalls30d = async (id: string, installs30d: number): Promise<void> =>
 
 const bumpInstalls = () => ({ 'stats.installs': FieldValue.increment(1) });
 
-const listPublished = async (kind: StoreKind | null, cursor: string | undefined, pageSize: number): Promise<ItemPage> => {
-  let query = items().where('status', '==', 'published');
-  if (kind) query = query.where('kind', '==', kind);
+const listPublished = async (kinds: readonly StoreKind[], cursor: string | undefined, pageSize: number): Promise<ItemPage> => {
+  const query = items().where('status', '==', 'published').where('kind', 'in', kinds);
   return queryPage(query, cursor, pageSize, toItem);
 };
 
-const topPublished = async (field: ShelfField, limit: number): Promise<StoreItem[]> => {
-  const snap = await items().where('status', '==', 'published').orderBy(field, 'desc').limit(limit).get();
-  return snap.docs.map((doc) => toItem(doc.data()));
+const topPublished = async (field: ShelfField, limit: number, kinds: readonly StoreKind[]): Promise<StoreItem[]> => {
+  const ordered = items().where('status', '==', 'published').orderBy(field, 'desc').limit(limit);
+  const top: StoreItem[] = [];
+  let snap = await ordered.get();
+  while (snap.docs.length > 0) {
+    top.push(...snap.docs.map((doc) => toItem(doc.data())).filter((item) => kinds.includes(item.kind)));
+    if (top.length >= limit || snap.docs.length < limit) break;
+    snap = await ordered.startAfter(snap.docs[snap.docs.length - 1]).get();
+  }
+  return top.slice(0, limit);
 };
 
 const byAuthor = async (userId: string): Promise<StoreItem[]> => {

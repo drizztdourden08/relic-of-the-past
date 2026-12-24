@@ -2,7 +2,7 @@
 import { homeCacheSlot } from './home-cache-slot';
 
 const invalidateHome = (): void => {
-  homeCacheSlot.entry = null;
+  homeCacheSlot.clear();
 };
 
 export { invalidateHome };

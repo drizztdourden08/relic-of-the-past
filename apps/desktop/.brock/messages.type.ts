@@ -5454,6 +5454,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'main:hookshop.siteSignedOut': Record<never, never>;
     'main:hookshop.grantRefused': Record<never, never>;
     'main:hookshop.answerUnreadable': Record<never, never>;
+    'main:hookshop.newerKind': Record<never, never>;
     'main:boot.ffmpeg': Record<never, never>;
     'main:sanctuary.report.linkSanctuary': Record<never, never>;
     'main:sanctuary.report.linkIssue': Record<never, never>;

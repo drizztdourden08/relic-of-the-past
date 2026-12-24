@@ -29,6 +29,7 @@
   "hookshop.siteSignedOut": "Cet appareil a été déconnecté sur le site. Reconnectez-vous.",
   "hookshop.grantRefused": "Le Hookshop a répondu sans le type, l'auteur ou la licence du pack.",
   "hookshop.answerUnreadable": "Le Hookshop a répondu par quelque chose que l'application ne peut pas lire.",
+  "hookshop.newerKind": "Ce pack demande une version plus récente de Relic of the Past.",
   "boot.ffmpeg": "Déclaration de l'outil multimédia",
   "sanctuary.report.linkSanctuary": "Rapport Sanctuary",
   "sanctuary.report.linkIssue": "Ticket GitHub",

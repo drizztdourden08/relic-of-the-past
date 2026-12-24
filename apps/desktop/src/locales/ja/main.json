@@ -29,6 +29,7 @@
   "hookshop.siteSignedOut": "この端末はサイト側でサインアウトされました。もう一度サインインしてください。",
   "hookshop.grantRefused": "フックショップの応答にパックの種類、作者、ライセンスが含まれていません。",
   "hookshop.answerUnreadable": "フックショップから、このアプリが読めない応答が返されました。",
+  "hookshop.newerKind": "このパックには、より新しいバージョンの Relic of the Past が必要です。",
   "boot.ffmpeg": "メディアツールを確認中",
   "sanctuary.report.linkSanctuary": "Sanctuary のレポート",
   "sanctuary.report.linkIssue": "GitHubの問題報告",
