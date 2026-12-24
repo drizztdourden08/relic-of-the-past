@@ -4,6 +4,7 @@ export { fitEntry } from './fit-entry';
 export { fitJapaneseSet } from './fit-japanese-set';
 export { fitMenuName } from './fit-menu-name';
 export { fitSet } from './fit-set';
+export { fitWithPacks } from './fit-with-packs';
 export type {
   FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, MenuFit, WrapContext,
 } from './fit.type';

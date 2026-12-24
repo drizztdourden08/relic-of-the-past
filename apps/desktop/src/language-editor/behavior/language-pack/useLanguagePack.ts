@@ -37,4 +37,7 @@ const useLanguagePack = ({ set, names }: LanguagePackParams) => {
   return { profiles, ids, choices, state, choose, ...layered };
 };
 
+type LanguagePackState = ReturnType<typeof useLanguagePack>;
+
 export { useLanguagePack };
+export type { LanguagePackState };
