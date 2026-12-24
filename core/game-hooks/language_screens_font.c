@@ -17,7 +17,14 @@
 #include "src/features.h"
 #include <stdlib.h>
 
-enum { kFontMaxBytes = 0x2000, kLatinFontBytes = 0x1000, kFileSelectFontBytes = 0x1a00, kJapaneseFlag = 4, kModuleFileSelect = 1, kModuleCredits = 0x1a };
+enum {
+  kFontMaxBytes = 0x2000,
+  kLatinFontBytes = 0x1000,
+  kFileSelectFontBytes = 0x1a00,
+  kJapaneseFlag = 4,
+  kModuleFileSelect = 1,
+  kModuleCredits = 0x1a,
+};
 
 static uint8 *g_font;
 static int g_font_len;
@@ -52,8 +59,8 @@ bool LanguageScreensFont_Ready(void) {
 
 static bool CreditsUseSetFont(void) {
   int map_size = 0;
-  return main_module_index == kModuleCredits && g_font_len >= kLatinFontBytes && LanguageScreens_PieceOn(kLangGfx_Ending) &&
-         (g_zenv.dialogue_flags & kJapaneseFlag) == 0 && LanguageScreensAssets_Host(kLangAsset_CreditsMap, &map_size) != NULL;
+  return main_module_index == kModuleCredits && g_font_len >= kLatinFontBytes && LanguageScreens_PieceOn(kLangGfx_Ending)
+      && (g_zenv.dialogue_flags & kJapaneseFlag) == 0 && LanguageScreensAssets_Host(kLangAsset_CreditsMap, &map_size) != NULL;
 }
 
 bool GameHook_TransferTilemapFont(uint16 *dst) {
@@ -74,8 +81,8 @@ bool GameHook_TransferTilemapFont(uint16 *dst) {
     memcpy(dst, font, kFileSelectFontBytes);
     return true;
   }
-  if (!LanguageScreens_PieceOn(kLangGfx_Ending) || (g_zenv.dialogue_flags & kJapaneseFlag) == 0 ||
-      main_module_index != kModuleCredits)
+  if (!LanguageScreens_PieceOn(kLangGfx_Ending) || (g_zenv.dialogue_flags & kJapaneseFlag) == 0
+      || main_module_index != kModuleCredits)
     return false;
   memcpy(dst, font, kFontMaxBytes);
   return true;

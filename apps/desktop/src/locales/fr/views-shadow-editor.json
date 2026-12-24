@@ -25,7 +25,7 @@
   "light.delete": "Supprimer la lumière",
   "shape.title": "Forme",
   "shape.delete": "Supprimer la forme",
-  "shape.sides": "{count} côtés",
+  "shape.sides": "{count, plural, one {# côté} other {# côtés}}",
   "shape.cornerRadius": "Rayon des coins",
   "heightLevels.title": "Niveaux de hauteur",
   "heightLevels.label": "Nom",

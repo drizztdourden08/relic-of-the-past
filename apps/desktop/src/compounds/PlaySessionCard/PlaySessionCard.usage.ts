@@ -5,7 +5,10 @@ const usage = {
   job: 'One play session in the list of sessions, with its time, length and the checks it found.',
   useWhen: ['Listing the play sessions of a profile.'],
   avoidWhen: [{ case: 'One fact with a label.', use: 'StatRow' }],
-  rules: ['Pass the session record as the store returns it.'],
+  rules: [
+    'Pass the session record as the store returns it.',
+    'Pass dates, the date format options of the app, and endLabel, which turns the end time into the line under the date.',
+  ],
   a11y: ['The facts are text.'],
   tree: { path: ['data', 'one record, compact and read only'], rule: 'A play session of a profile.' },
   example: `import type { ComponentProps } from 'react';

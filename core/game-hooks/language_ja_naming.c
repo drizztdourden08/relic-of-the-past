@@ -8,12 +8,25 @@
 #include "game_hooks_internal.h"
 
 enum {
-  kRows = 10, kRowStride = 0x20, kCellMask = 0x1ff,
-  kBarY0 = 0x3e, kRowPx = 0x10, kScrollX0 = 0x19c,
-  kBoxVram = 0x6075, kBoxStep = 1, kCursorX0 = 0xa8, kCursorStep = 8, kCursorY = 0x14,
-  kPadDown = 4, kPadVertical = 0xc,
-  kGridMapVram = 0x1000, kMapRows = 32, kMapCols = 32, kDividerCol = 15,
-  kDividerTile = 0x495, kEmptyTile = 0x7f,
+  kRows = 10,
+  kRowStride = 0x20,
+  kCellMask = 0x1ff,
+  kBarY0 = 0x3e,
+  kRowPx = 0x10,
+  kScrollX0 = 0x19c,
+  kBoxVram = 0x6075,
+  kBoxStep = 1,
+  kCursorX0 = 0xa8,
+  kCursorStep = 8,
+  kCursorY = 0x14,
+  kPadDown = 4,
+  kPadVertical = 0xc,
+  kGridMapVram = 0x1000,
+  kMapRows = 32,
+  kMapCols = 32,
+  kDividerCol = 15,
+  kDividerTile = 0x495,
+  kEmptyTile = 0x7f,
 };
 
 static const uint8 *Grid(void) {

@@ -101,8 +101,10 @@ static void DrawTile(const uint8 *tile, int base, int pen, int width) {
     y = (y >> 1) & 7;
     int cols = width;
     do {
-      if (r4 & 0x0080) mbuf[x] ^= kSetMasks[y]; else mbuf[x] &= ~kSetMasks[y];
-      if (r4 & 0x8000) mbuf[x + 1] ^= kSetMasks[y]; else mbuf[x + 1] &= ~kSetMasks[y];
+      if (r4 & 0x0080) mbuf[x] ^= kSetMasks[y];
+      else mbuf[x] &= ~kSetMasks[y];
+      if (r4 & 0x8000) mbuf[x + 1] ^= kSetMasks[y];
+      else mbuf[x + 1] &= ~kSetMasks[y];
       r4 = (r4 & ~0x8080) << 1;
     } while (--cols && ++y != 8);
     x += kTileBytes;

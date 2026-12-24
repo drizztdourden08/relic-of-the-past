@@ -11,13 +11,23 @@
 #include "game_hooks_internal.h"
 
 enum {
-  kHeaderWords = 2, kProgressRowWords = 10, kProgressRowFirst = 4, kBoxEdgeColumn = 4, kHudRowWords = 32,
-  kFloorDigitTile = 0x1e, kFloorCellHigh = 0x1f00,
+  kHeaderWords = 2,
+  kProgressRowWords = 10,
+  kProgressRowFirst = 4,
+  kBoxEdgeColumn = 4,
+  kHudRowWords = 32,
+  kFloorDigitTile = 0x1e,
+  kFloorCellHigh = 0x1f00,
 };
 
-enum { kFloorPrefix, kFloorSuffix, kFloorGround0, kFloorGround1 };
+enum { kFloorPrefix,
+       kFloorSuffix,
+       kFloorGround0,
+       kFloorGround1 };
 
-enum { kRightPartWords = 12 * 5, kLifeRowFirst = 2, kLifeRowWords = 6 };
+enum { kRightPartWords = 12 * 5,
+       kLifeRowFirst = 2,
+       kLifeRowWords = 6 };
 
 static const uint16 *PauseHeaders(void) {
   int len = 0;

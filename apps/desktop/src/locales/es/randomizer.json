@@ -464,7 +464,7 @@
   "item.bomb-upgrade": "Mejora de bombas (+{count} {count, plural, one {nivel} other {niveles}})",
   "item.arrow-upgrade": "Mejora de flechas (+{count} {count, plural, one {nivel} other {niveles}})",
   "item.wallet-upgrade": "Mejora de bolsa (+{rupees})",
-  "location.restock": "{place} ({purchase})",
+  "location.restock": "{place} ({purchase, plural, other {#}})",
   "check-kind.chest": "Cofre",
   "check-kind.npc": "PNJ",
   "check-kind.standing": "Objeto en el suelo",

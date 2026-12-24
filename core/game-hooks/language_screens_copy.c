@@ -7,8 +7,14 @@
 #include "game_hooks_internal.h"
 
 enum {
-  kSourceRows = 4, kTargetRows = 3, kBlinkColumn = 7, kTargetDigits = 9,
-  kBlinkFirstWord = 26, kBlinkSecondWord = 29, kBlinkRowStep = 0x20, kStripeHighMask = 0xff,
+  kSourceRows = 4,
+  kTargetRows = 3,
+  kBlinkColumn = 7,
+  kTargetDigits = 9,
+  kBlinkFirstWord = 26,
+  kBlinkSecondWord = 29,
+  kBlinkRowStep = 0x20,
+  kStripeHighMask = 0xff,
 };
 
 static const uint8 *CopyTable(void) {

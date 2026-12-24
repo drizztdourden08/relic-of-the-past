@@ -14,9 +14,23 @@ typedef struct {
 } Blob;
 
 // Ids 0x300 + index: a tile patch for sprite sheet |index| (see ApplyPatch).
-enum { kAssetIdBase = 0x40, kSheetIdBase = 0x100, kPatchIdBase = 0x300, kSheetBytes = 0x600, kTileBytes = 24, kFirstMenuSlot = 5 };
-enum { kEndWordSheet = 45, kFloorLetterSheet = 97, kFirstHudSheet = 105, kLastHudSheet = 107 };
-enum { kFirstSelectSlot = 6, kLastSelectSlot = 9, kBgSheetKind = 1, kModuleIntro = 0, kModuleAttract = 0x14, kIntroTheme = 35, kIntroSlot = 5 };
+enum { kAssetIdBase = 0x40,
+       kSheetIdBase = 0x100,
+       kPatchIdBase = 0x300,
+       kSheetBytes = 0x600,
+       kTileBytes = 24,
+       kFirstMenuSlot = 5 };
+enum { kEndWordSheet = 45,
+       kFloorLetterSheet = 97,
+       kFirstHudSheet = 105,
+       kLastHudSheet = 107 };
+enum { kFirstSelectSlot = 6,
+       kLastSelectSlot = 9,
+       kBgSheetKind = 1,
+       kModuleIntro = 0,
+       kModuleAttract = 0x14,
+       kIntroTheme = 35,
+       kIntroSlot = 5 };
 
 // The asset number of each slot, in kLangAsset_* order.
 static const uint8 kSlotAsset[kLangAsset_Count] = {74, 75, 76, 77, 78, 99, 100, 101, 102, 103, 104};
@@ -107,8 +121,7 @@ static void ApplyAssetSlots(bool on, bool held) {
   for (int i = 0; i < kLangAsset_Count; i++) {
     uint32 pack_size = 0;
     const uint8 *pack = i == kIntroSlot ? JaGraphics_IntroTilemap(&pack_size) : NULL;
-    bool host = on && g_assets[i].data != NULL && LanguageScreens_PieceOn(SlotPiece(i)) && !(held && i >= kFirstMenuSlot) && !SelectSlotOff(i) &&
-                (i != kIntroSlot || SetPicturesDrawn());
+    bool host = on && g_assets[i].data != NULL && LanguageScreens_PieceOn(SlotPiece(i)) && !(held && i >= kFirstMenuSlot) && !SelectSlotOff(i) && (i != kIntroSlot || SetPicturesDrawn());
     if (pack != NULL) {
       g_asset_ptrs[kSlotAsset[i]] = pack;
       g_asset_sizes[kSlotAsset[i]] = pack_size;
@@ -125,8 +138,7 @@ static void ApplySheets(bool on, bool held) {
       const Blob *b = &g_sheets[kind][i];
       uint32 pack_size = 0;
       const uint8 *pack = JaGraphics_Sheet(kind, i, &pack_size);
-      bool use = on && b->data != NULL && !(held && kind == 1) && SetPicturesDrawn() &&
-                 LanguageScreens_PieceOn(SheetPiece(kind, i));
+      bool use = on && b->data != NULL && !(held && kind == 1) && SetPicturesDrawn() && LanguageScreens_PieceOn(SheetPiece(kind, i));
       if (pack != NULL) AssetSheet_SetOverride(kind, i, pack, pack_size);
       else AssetSheet_SetOverride(kind, i, use ? b->data : NULL, b->size);
     }
@@ -182,8 +194,7 @@ void LanguageScreens_SelectSheets(bool on) {
 }
 
 int LanguageScreens_AssetLen(int slot, int orig_len) {
-  bool host = slot >= 0 && slot < kLangAsset_Count && g_assets[slot].data != NULL &&
-              LanguageScreens_PieceOn(SlotPiece(slot));
+  bool host = slot >= 0 && slot < kLangAsset_Count && g_assets[slot].data != NULL && LanguageScreens_PieceOn(SlotPiece(slot));
   return host ? (int)g_assets[slot].size : orig_len;
 }
 

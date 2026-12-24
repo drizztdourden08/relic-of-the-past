@@ -24,8 +24,8 @@ bool DevTeleport_Gate(void) {
 // Modules that end by themselves in normal play: file load, the room and area loaders,
 // the spotlight, the fall into a hole, the boss victory and mirror sequences.
 static bool IsLoadModule(uint8 m) {
-  return m == 5 || m == MODULE_PRE_DUNGEON || m == 8 || m == 10 || m == MODULE_SPOTLIGHT_CLOSE || m == MODULE_PIT_FALL_ENTRANCE ||
-         m == MODULE_SPOTLIGHT_OPEN || m == 19 || m == 21 || m == 22 || m == 24;
+  return m == 5 || m == MODULE_PRE_DUNGEON || m == 8 || m == 10 || m == MODULE_SPOTLIGHT_CLOSE
+      || m == MODULE_PIT_FALL_ENTRANCE || m == MODULE_SPOTLIGHT_OPEN || m == 19 || m == 21 || m == 22 || m == 24;
 }
 
 int DevTeleport_PlayState(void) {

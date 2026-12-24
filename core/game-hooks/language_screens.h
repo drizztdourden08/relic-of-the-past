@@ -58,7 +58,11 @@ enum {
 // Asset slots the host may repoint: assets 74-78 (ending, credits) then 99-104 (kBgTilemap_0..5).
 // Slot 1 is the credits line offsets, whose length is the number of credits lines. Slot 2 is the tile map
 // every ending and credits letter is looked up in.
-enum { kLangAsset_CreditsOffs = 1, kLangAsset_CreditsMap = 2, kLangAsset_Count = 11 };
+enum {
+  kLangAsset_CreditsOffs = 1,
+  kLangAsset_CreditsMap = 2,
+  kLangAsset_Count = 11,
+};
 
 // Id of the host's tilemap font tiles (language_screens_font.c), outside every other id range.
 enum { kLangFontId = 0x80 };

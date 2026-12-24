@@ -12,7 +12,8 @@
 // In 0x181 the range ends inside a screen and the row past it is the area's own terrain, so it stays.
 // A normal area's range stops two pixels short of the boundary and never shows the row.
 
-enum { kPictureLines = 224, kScreenPixels = 512 };
+enum { kPictureLines = 224,
+       kScreenPixels = 512 };
 
 // Called by BuildOverworldWorldTilemap once the area is blitted. |world| is the |w| x |h| tile grid
 // whose tile (0,0) sits at the start of the camera range. Gated: off, the grid is left as built.

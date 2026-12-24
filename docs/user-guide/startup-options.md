@@ -19,10 +19,12 @@ Loading a save starts the game, so `--start-state` does not need `--start-game`.
 
 The same options are under Settings, Game, App, Startup:
 
-- **Profile at startup**: Last used, or a chosen profile.
-- **Start in the game**: skips the hub.
-- **Fullscreen on start**: opens in fullscreen.
-- **Load at startup**: Nothing, a quick save, a save by name, or the last auto-save.
+| Option | What it does |
+|---|---|
+| Profile at startup | Last used, or a chosen profile. |
+| Start in the game | Skips the hub. |
+| Fullscreen on start | Opens in fullscreen. |
+| Load at startup | Nothing, a quick save, a save by name, or the last auto-save. |
 
 ## Steam
 

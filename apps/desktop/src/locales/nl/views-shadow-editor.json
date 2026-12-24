@@ -25,7 +25,7 @@
   "light.delete": "Licht verwijderen",
   "shape.title": "Vorm",
   "shape.delete": "Vorm verwijderen",
-  "shape.sides": "{count} zijden",
+  "shape.sides": "{count, plural, one {# zijde} other {# zijden}}",
   "shape.cornerRadius": "Hoekstraal",
   "heightLevels.title": "Hoogteniveaus",
   "heightLevels.label": "Label",

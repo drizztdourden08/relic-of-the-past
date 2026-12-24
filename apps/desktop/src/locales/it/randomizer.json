@@ -464,7 +464,7 @@
   "item.bomb-upgrade": "Potenziamento bombe (+{count} {count, plural, one {livello} other {livelli}})",
   "item.arrow-upgrade": "Potenziamento frecce (+{count} {count, plural, one {livello} other {livelli}})",
   "item.wallet-upgrade": "Potenziamento portafoglio (+{rupees})",
-  "location.restock": "{place} ({purchase})",
+  "location.restock": "{place} ({purchase, plural, other {#}})",
   "check-kind.chest": "Forziere",
   "check-kind.npc": "PNG",
   "check-kind.standing": "Oggetto a terra",

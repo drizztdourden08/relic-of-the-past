@@ -15,7 +15,7 @@
   "mode.minimal": "最小限",
   "mode.help": "プレイ通り: 通常のプレイで到着時に持っているものすべてを、ロジックが集める順に設定します。最小限: 入口とボスに必要なものだけを設定します。",
   "facts.items": "設定するアイテム",
-  "facts.dungeons": "クリア済みダンジョン",
+  "facts.dungeons": "{count, plural, other {クリア済みダンジョン}}",
   "facts.story": "ストーリーイベント",
   "facts.checks": "マークするチェック",
   "list.items": "アイテム",

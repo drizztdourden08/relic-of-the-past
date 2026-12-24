@@ -25,7 +25,7 @@
   "light.delete": "Delete Light",
   "shape.title": "Shape",
   "shape.delete": "Delete Shape",
-  "shape.sides": "{count} sides",
+  "shape.sides": "{count, plural, one {# side} other {# sides}}",
   "shape.cornerRadius": "Corner Radius",
   "heightLevels.title": "Height Levels",
   "heightLevels.label": "Label",

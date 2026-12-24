@@ -464,7 +464,7 @@
   "item.bomb-upgrade": "Ulepszenie bomb (+{count} {count, plural, one {poziom} few {poziomy} many {poziomów} other {poziomu}})",
   "item.arrow-upgrade": "Ulepszenie strzał (+{count} {count, plural, one {poziom} few {poziomy} many {poziomów} other {poziomu}})",
   "item.wallet-upgrade": "Ulepszenie portfela (+{rupees})",
-  "location.restock": "{place} ({purchase}.)",
+  "location.restock": "{place} ({purchase, plural, other {#}}.)",
   "check-kind.chest": "Skrzynia",
   "check-kind.npc": "NPC",
   "check-kind.standing": "Leżący przedmiot",

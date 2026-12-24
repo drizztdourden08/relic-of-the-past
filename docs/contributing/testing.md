@@ -182,7 +182,7 @@ A few files make up the test harness and shouldn't be changed casually: `apps/de
 
 A running automation launch (hidden, `--no-focus --muted`) exposes the app tool `rotp_check_location` on Brock's MCP bridge (the `brock-mcp` helper; discovery file `bridge.<instance>.json` in `%AppData%/relic-of-the-past`). It opens the chest or event behind an Archipelago location, as if the player had collected it; the connected session then reports it to the AP server through the normal location poll.
 
-Call it with the MCP `tools/call` request, as many times as needed while the app runs:
+Call it with the MCP `tools/call` request, once or many times while the app runs:
 
 ```json
 { "name": "rotp_check_location", "arguments": { "name": "Blind's Hideout - Top" } }
@@ -219,7 +219,7 @@ Seven more app tools sit beside `rotp_check_location` on the same bridge, with t
 
 `actor` or `check` (a record id or a name) stands Link beside that person, or under that chest, facing it, so the next press of A talks or opens. The spot comes from the game's own contact test against the live sprite. A person who is not on the screen at the current story stage is reported as such; set the stage first with `rotp_status_set`. A chest is refused with its own reason when the room still hides it (`chest-hidden`: clear the room first), when the save already opened it (`chest-opened`), or when no spot under it from which A reaches it can be stood on (`chest-blocked`).
 
-A teleport is refused while the game cannot take it, with a reason: no game in play (title, file select), a dialogue or menu open (close it with `rotp_press`), a load or scroll under way (pass `wait` with a number of frames, and the tool runs up to that many until play resumes), or Link without health.
+A teleport is refused while the game cannot take it, with a reason: no game in play (title, file select), a dialogue or menu open (close it with `rotp_press`), a load or scroll under way (pass `wait` with a frame count, and the tool runs up to that many frames until play resumes), or Link without health.
 
 ### Memory and statuses
 

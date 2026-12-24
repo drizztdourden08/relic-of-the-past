@@ -43,14 +43,11 @@ enum {
 static bool InFreePlay(void) {
   if (submodule_index != 0)
     return false;
-  return main_module_index == kModuleDungeon || main_module_index == kModuleOverworld ||
-         main_module_index == kModuleSpecialOverworld;
+  return main_module_index == kModuleDungeon || main_module_index == kModuleOverworld || main_module_index == kModuleSpecialOverworld;
 }
 
 static bool OnFoot(void) {
-  return link_player_handler_state == kPlayerState_Ground ||
-         link_player_handler_state == kPlayerState_PermaBunny ||
-         link_player_handler_state == kPlayerState_TempBunny;
+  return link_player_handler_state == kPlayerState_Ground || link_player_handler_state == kPlayerState_PermaBunny || link_player_handler_state == kPlayerState_TempBunny;
 }
 
 static bool PaceIsThePlayers(void) {
