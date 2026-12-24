@@ -3,9 +3,8 @@ import { TILE, resolveValue } from '@rotp/hud';
 import type { HudFrame } from '@rotp/hud';
 import { PauseBorderBox } from '../../../../../primitives/PauseBorderBox';
 import { backgroundCss } from '../../../behavior/background-css';
+import { BORDER_TILE } from './FramePlate.constants';
 import type { DrawnPartProps } from '../HudDrawnNode.type';
-
-const BORDER_TILE = TILE / 2;
 
 const FramePlate = ({ placed, surface, frame }: DrawnPartProps & { frame: HudFrame }) => {
   const { scale, dataScope, spritesBase } = surface;
