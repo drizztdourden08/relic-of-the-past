@@ -1247,25 +1247,31 @@
             "kind": "element",
             "id": "magic-bar",
             "element": {
-              "type": "bar",
-              "value": {
+              "type": "shape",
+              "shape": "magic-bar",
+              "look": "flat",
+              "fill": {
                 "from": "data",
-                "expr": "magic_current"
+                "expr": "magic_current / magic_max"
               },
-              "max": {
-                "from": "data",
-                "expr": "magic_max"
+              "colors": {
+                "fill": "#00d800",
+                "empty": "rgba(16, 16, 16, 0.45)",
+                "rim": "#101010"
               },
-              "fill": "#00d800",
-              "track": "rgba(8, 8, 8, 0.7)",
-              "toward": "right"
+              "outline": {
+                "width": 0.5,
+                "steps": [
+                  {
+                    "from": 0,
+                    "color": "rgba(244, 236, 236, 0.85)"
+                  }
+                ]
+              }
             },
             "size": {
               "w": {
-                "px": 62
-              },
-              "h": {
-                "px": 1.6
+                "px": 69
               }
             }
           },
