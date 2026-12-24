@@ -3,4 +3,6 @@ type WritablePlan = { write: () => void };
 
 type MarkPlan = WritablePlan | { refusal: string };
 
-export type { MarkPlan, WritablePlan };
+type RoomSlot = { roomId: number; chestIndex: number };
+
+export type { MarkPlan, RoomSlot, WritablePlan };

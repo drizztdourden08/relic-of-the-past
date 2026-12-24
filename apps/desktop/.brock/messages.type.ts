@@ -8295,7 +8295,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-cheats:bottle.contents.bee': Record<never, never>;
     'views-cheats:bottle.contents.good-bee': Record<never, never>;
     'views-cheats:grant.blocked.online': Record<never, never>;
-    'views-cheats:grant.blocked.noTrigger': Record<never, never>;
+    'views-cheats:grant.blocked.event': Record<never, never>;
+    'views-cheats:grant.blocked.prize': Record<never, never>;
+    'views-cheats:grant.blocked.boss': Record<never, never>;
+    'views-cheats:grant.blocked.shopOrPond': Record<never, never>;
+    'views-cheats:grant.blocked.counter': Record<never, never>;
+    'views-cheats:grant.blocked.storyItem': Record<never, never>;
+    'views-cheats:grant.blocked.dungeonItem': Record<never, never>;
+    'views-cheats:grant.blocked.noItem': Record<never, never>;
+    'views-cheats:grant.blocked.noFact': Record<never, never>;
     'views-cheats:grant.blocked.cannotClear': { reason: string | number };
     'views-cheats:grant.blocked.nothingPlaced': Record<never, never>;
     'views-cheats:grant.blocked.noDirect': { item: string | number };

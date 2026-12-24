@@ -1,9 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import type { CheckRecord } from '@rotp/game-data';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import { itemKeyName, locationKeyOfCheck, standardCheckName, resolveLocalItemId, isWritable, markPlanOf, canGrantVanilla, vanillaItemLabelOf } from '@rotp/randomizer';
+import { itemKeyName, locationKeyOfCheck, standardCheckName, resolveLocalItemId, isWritable, markPlanOf } from '@rotp/randomizer';
 import { currentRun } from '../randomizer-client/run-kind';
 import type { CheckGrantPlan } from '@rotp/randomizer';
+import { planNormalGrant } from './plan-normal-grant';
 
 const planCheckGrant = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
   const run = currentRun();
@@ -13,11 +14,7 @@ const planCheckGrant = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
       reason: t('views-cheats:grant.blocked.online'),
     };
   }
-  if (run.kind === 'normal') {
-    return canGrantVanilla(check)
-      ? { kind: 'vanilla', itemLabel: vanillaItemLabelOf(check) }
-      : { kind: 'blocked', reason: t('views-cheats:grant.blocked.noTrigger') };
-  }
+  if (run.kind === 'normal') return planNormalGrant(check, t);
   const { placement } = run;
   const markPlan = markPlanOf(check);
   if (!isWritable(markPlan)) {

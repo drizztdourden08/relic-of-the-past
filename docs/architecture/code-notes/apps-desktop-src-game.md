@@ -49,7 +49,8 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The location is taken out of the poller's reporting first: the console already handed the item over, so a poll that saw the flag flip would make the session deliver a second copy.
 - An online session is refused: it holds no placement here, its items are scouted one at a time, and in a multiworld the item at a location may belong to another player.
 - FALLBACK_VANILLA_ID (0x17, a heart piece) is the receive id for a check with no resolvable vanilla item.
-- The plain game still runs the old one-call trigger (it writes the flag and hands the item over together), so its plan answers to what that trigger can do, not to the completion writer.
+- The plain game runs the one-call trigger where it can finish the check alone (it writes the flag and hands the item over together). Every other check goes through planOriginalGrant, which hands over the original item and writes the check once it arrived.
+- grantOriginalOnce polls the tracker first, so a check collected since the last poll is not handed over a second time.
 - planCheckGrant is pure: the widget calls it to label and enable the button, and grantFromCheck runs the same plan.
 - The completion rides the delivery's own callback, so a refused or still-retrying grant leaves the check standing. The queue also fires that callback for a dropped entry (clear(), on a session stop), so the session is compared with the one the grant started under. The suppression is repeated in the callback because a save state loaded in between re-baselines the poller from live memory, which would put the location back in play.
 
