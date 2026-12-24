@@ -1,4 +1,4 @@
-/* @layer shared-game @kind data */
+/* @layer shared-game @kind verbatim @source the randomizer's own receipt and pond messages, shown in the game's text box */
 import type { TranslatedTexts } from './receipt-texts.type';
 
 const SWEDISH_TEXTS: TranslatedTexts = {

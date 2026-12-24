@@ -1,9 +1,8 @@
 /* @layer shared-asset-extraction @kind logic */
 import type { GlyphMap } from '../../glyph-map';
 import { kLanguages } from '../language-data';
+import { ROW_COMMAND } from './encodable-templates.constants';
 import { RANDOMIZER_DIALOGUE_TEMPLATES } from './randomizer-templates.constants';
-
-const ROW_COMMAND = /\[\d\]/g;
 
 const encodableTemplates = (templates: readonly string[], code: string, glyphs: GlyphMap = {}): string[] => {
   const known = new Set([...(kLanguages[code]?.alphabet ?? []), ...Object.keys(glyphs)]);

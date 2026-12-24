@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { localizeLine } from './localize-line';
+import { SENTENCE_BREAK } from './localize-sentences.constants';
 import type { NoticeRule, ResolveText } from './localize-notice.type';
-
-const SENTENCE_BREAK = /(?<=\.) (?=[A-Z])/;
 
 const localizeSentences = (line: string, rules: readonly NoticeRule[], text: ResolveText): string | undefined => {
   const sentences = line.split(SENTENCE_BREAK);

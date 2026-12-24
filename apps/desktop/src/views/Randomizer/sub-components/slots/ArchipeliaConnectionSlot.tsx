@@ -5,9 +5,9 @@ import { rotpLobbyOfConnection } from '@app/randomizer/lobby/rotp-lobby-of-conne
 import type { RotpLobbyForm } from '@app/randomizer/lobby/rotp-lobby.type';
 import { ArchipeliaFields } from '@app/views/DataManager/sub-components/profile-manager/ArchipeliaFields';
 
-const ArchipeliaConnectionSlot = ({ values, onChange }: ProfileWizardStepBodyProps<RandomizerConnectionValues>) => (
+const ArchipeliaConnectionSlot = ({ value, onChange }: ProfileWizardStepBodyProps<RandomizerConnectionValues>) => (
   <ArchipeliaFields
-    value={rotpLobbyOfConnection(values)}
+    value={rotpLobbyOfConnection(value)}
     onChange={(part: Partial<RotpLobbyForm>) => onChange(part)}
   />
 );

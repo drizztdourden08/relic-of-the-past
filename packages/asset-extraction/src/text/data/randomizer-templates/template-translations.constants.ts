@@ -1,4 +1,4 @@
-/* @layer shared-asset-extraction @kind data */
+/* @layer shared-asset-extraction @kind verbatim @source the randomizer's own receipt and shop messages, written in the game's dialogue format */
 import type { TemplateLanguage, TemplateLines } from './randomizer-templates.type';
 
 const TEMPLATE_TRANSLATIONS: Readonly<Record<TemplateLanguage, TemplateLines>> = {
