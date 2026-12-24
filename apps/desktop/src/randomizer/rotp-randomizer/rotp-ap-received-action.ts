@@ -4,7 +4,7 @@ import { arrivalLineOf, isQuietReceiptItem, itemKeyOfName, resolveServerItemLoca
 import type { DeliveryAction } from '@rotp/randomizer';
 import type { ArchipelagoGame } from '@drizztdourden08/brock-randomizer';
 import { rotpApIsFromServer } from './rotp-ap-is-from-server';
-import { itemKeyText } from '@app/game/record-text/item-key-text';
+import { deliveryItemText } from '@app/game/delivery-api/delivery-item-text';
 import { isGrantable } from '@app/game/delivery-api/is-grantable';
 import { receiptVoiceState } from '@app/game/randomizer-client/receipt-voice';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '@app/game/session-dialogue';
@@ -21,7 +21,7 @@ const rotpApReceivedAction: ArchipelagoGame<unknown, DeliveryAction>['receivedAc
   };
   const give: DeliveryAction = { type: 'give_item', itemId: localId, receiptExport: true, messageOf };
   return {
-    message: itemKeyText(itemKeyOfName(item.itemName)),
+    message: deliveryItemText(itemKeyOfName(item.itemName)),
     action: isQuietReceiptItem(localId) ? { type: 'quiet_receipt', itemId: localId, fallback: give } : give,
     onComplete: () => {
       if (arrival !== null) releaseSessionReceiptMessage(arrival);

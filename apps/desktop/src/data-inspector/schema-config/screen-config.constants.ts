@@ -1,8 +1,9 @@
 /* @layer renderer-app @kind constants */
 import { progressTierOptions } from '@rotp/game-data';
-import type { SchemaConfig } from '@drizztdourden08/tessera/data';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { TextSchemaConfig } from './schema-config.type';
 
-const SCREEN_CONFIG: SchemaConfig = {
+const SCREEN_CONFIG: TextSchemaConfig = {
   defaultColumns: ['id', 'name', 'kind', 'world', 'areaId', 'locationId'],
   options: {
     'variant.progressTier': progressTierOptions(),
@@ -14,11 +15,11 @@ const SCREEN_CONFIG: SchemaConfig = {
     'gameId.entranceId': 'hex2',
   },
   groups: [
-    { id: 'identity', label: 'Identity', paths: ['id', 'name', 'gameId'] },
-    { id: 'placement', label: 'Placement', paths: ['world', 'areaId', 'locationId', 'position'] },
-    { id: 'classification', label: 'Classification', paths: ['kind', 'interiorKind', 'tags'] },
-    { id: 'contents', label: 'Contents', paths: ['spawns', 'triggerIds', 'variant'] },
-    { id: 'navigation', label: 'Navigation', paths: ['nav'] },
+    { id: 'identity', label: msg('views-data-inspector:group.identity'), paths: ['id', 'name', 'gameId'] },
+    { id: 'placement', label: msg('views-data-inspector:group.placement'), paths: ['world', 'areaId', 'locationId', 'position'] },
+    { id: 'classification', label: msg('views-data-inspector:group.classification'), paths: ['kind', 'interiorKind', 'tags'] },
+    { id: 'contents', label: msg('views-data-inspector:group.contents'), paths: ['spawns', 'triggerIds', 'variant'] },
+    { id: 'navigation', label: msg('views-data-inspector:group.navigation'), paths: ['nav'] },
   ],
 };
 

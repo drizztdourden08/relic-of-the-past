@@ -44,5 +44,6 @@
   "store.copyUnknownLicense": "Seine Lizenz ist der App nicht bekannt, daher erlaubt sie keine Kopien.",
   "store.duplicateFailed": "\"{name}\" konnte nicht dupliziert werden. Einzelheiten stehen im Protokoll.",
   "store.installFailed": "Dieser Download konnte nicht installiert werden. Einzelheiten stehen im Protokoll.",
-  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll."
+  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll.",
+  "hub.token.label": "Anmeldung bei Sanctuary und Hookshop"
 }

@@ -1,14 +1,15 @@
 /* @layer renderer-app @kind logic */
 import type { AppReviewTour } from '@drizztdourden08/brock-react';
-import { CONTROLS_SELECTORS } from './controls-review.constants';
+import { CONTROLS_LABELS, CONTROLS_SELECTORS } from './controls-review.constants';
+import { findNamed } from './find-named';
 import { isCollapsed } from './is-collapsed';
 import { setFold } from './set-fold';
 
 const removeNewProfile = async (tour: AppReviewTour): Promise<void> => {
-  const remove = tour.find(CONTROLS_SELECTORS.deleteProfile);
+  const remove = findNamed(tour, CONTROLS_SELECTORS.selectedRowButton, CONTROLS_LABELS.deleteProfile);
   if (!remove) return;
   tour.click(remove);
-  const confirm = await tour.waitFor(() => tour.findAll(CONTROLS_SELECTORS.confirmDelete).find((node) => node.textContent.trim() === 'Delete'));
+  const confirm = await tour.waitFor(() => findNamed(tour, CONTROLS_SELECTORS.confirmDelete, CONTROLS_LABELS.deleteConfirm));
   if (confirm) tour.click(confirm);
   await tour.settle();
 };
@@ -16,14 +17,14 @@ const removeNewProfile = async (tour: AppReviewTour): Promise<void> => {
 const checkAddFromRail = async (tour: AppReviewTour): Promise<void> => {
   await setFold(tour, 'start', true);
   const panel = tour.find(CONTROLS_SELECTORS.panel('start'));
-  const add = panel && tour.find(CONTROLS_SELECTORS.newProfile, panel);
+  const add = panel && findNamed(tour, CONTROLS_SELECTORS.labelledButton, CONTROLS_LABELS.newProfile, panel);
   if (!add) {
     tour.check('add-from-rail', false, '', 'the folded Profiles rail has no New profile button');
     return;
   }
   tour.click(add);
   const field = await tour.waitFor(() => {
-    const input = tour.find(CONTROLS_SELECTORS.renameField);
+    const input = findNamed(tour, CONTROLS_SELECTORS.labelledField, CONTROLS_LABELS.profileName);
     return input && input.getClientRects().length > 0 &&
       getComputedStyle(input).visibility === 'visible' &&
       !input.closest('[inert], [aria-hidden="true"]') && document.activeElement === input ? input : null;

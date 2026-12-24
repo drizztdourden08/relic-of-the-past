@@ -44,5 +44,6 @@
   "store.copyUnknownLicense": "A licença não é uma que o app conheça, então não permite cópias.",
   "store.duplicateFailed": "Não foi possível duplicar \"{name}\". Os detalhes estão no registro.",
   "store.installFailed": "Não foi possível instalar este download. Os detalhes estão no registro.",
-  "store.uninstallFailed": "Não foi possível remover este item. Os detalhes estão no registro."
+  "store.uninstallFailed": "Não foi possível remover este item. Os detalhes estão no registro.",
+  "hub.token.label": "Login do Sanctuary e do Hookshop"
 }

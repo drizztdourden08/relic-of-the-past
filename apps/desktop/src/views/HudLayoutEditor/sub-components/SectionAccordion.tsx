@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Pressable, Text } from '@drizztdourden08/tessera/primitives';
-import type { SectionAccordionProps } from './SectionAccordion.type';
 import { useT } from '@drizztdourden08/brock-react';
+import type { SectionAccordionProps } from './SectionAccordion.type';
 
 const SectionAccordion = (props: SectionAccordionProps) => {
   const t = useT();

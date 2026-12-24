@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind component */
-import { useSettings, useShowFlags } from '@drizztdourden08/brock-react';
+import { I18nProvider, useSettings, useShowFlags } from '@drizztdourden08/brock-react';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import { GameSessionContext } from '@app/contexts/game-session-context';
 import { useLiveAspect } from '@app/hooks/useLiveAspect';
@@ -7,9 +7,11 @@ import { useLeaveGuard } from '@app/language-editor/behavior/persistence/useLeav
 import type { AppSettings } from '@app/settings.type';
 import { useOrientationLock } from '@app/hooks/useOrientationLock';
 import { isMobileHost } from '@app/platform/is-mobile-host';
+import { gameI18n } from '@app/shell/game-locale';
 import { MobileShell } from '@app/views/MobileShell';
 import { TouchControls } from '@app/views/TouchControls';
 import { GameSessionOverlays } from './GameSessionOverlays';
+import { useGameLocale } from '../behavior/useGameLocale';
 import { useGameSessionValue } from '../behavior/useGameSessionValue';
 import { useMarkedRebuilds } from '../behavior/useMarkedRebuilds';
 import type { GameSessionProps } from '../GameSession.type';
@@ -23,11 +25,16 @@ const MainWindowSession = (props: GameSessionProps) => {
   useMarkedRebuilds();
   useLeaveGuard();
   const value = useGameSessionValue();
+  useGameLocale(value.profileMgmt.activeProfile?.language);
   return (
     <GameSessionContext.Provider value={value}>
       {children}
       <GameSessionOverlays />
-      {isMobileHost() && <TouchControls />}
+      {isMobileHost() && (
+        <I18nProvider i18n={gameI18n} document={false}>
+          <TouchControls />
+        </I18nProvider>
+      )}
       {isMobileHost() && <MobileShell />}
     </GameSessionContext.Provider>
   );

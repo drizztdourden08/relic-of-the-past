@@ -723,7 +723,7 @@
   "anchoredBar.docked": "De selectie staat buiten beeld.",
   "spanBar.range": "Cellen {from} tot {to}",
   "scrubRuler.label": "Liniaal",
-  "scrubRuler.valueText": "Frame {index} van {count}",
+  "scrubRuler.valueText": "Frame {frame} van {count}",
   "scrubRuler.clearBand": "Bereik wissen",
   "commandInput.pick": "Kies een opdracht",
   "commandInput.search": "Opdrachten zoeken",

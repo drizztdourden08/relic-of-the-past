@@ -723,7 +723,7 @@
   "anchoredBar.docked": "Markeringen är utanför skärmen.",
   "spanBar.range": "Celler {from} till {to}",
   "scrubRuler.label": "Linjal",
-  "scrubRuler.valueText": "Bild {index} av {count}",
+  "scrubRuler.valueText": "Bild {frame} av {count}",
   "scrubRuler.clearBand": "Rensa intervall",
   "commandInput.pick": "Välj ett kommando",
   "commandInput.search": "Sök kommandon",

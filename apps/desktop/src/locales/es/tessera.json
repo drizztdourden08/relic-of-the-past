@@ -723,7 +723,7 @@
   "anchoredBar.docked": "La selección está fuera de la pantalla.",
   "spanBar.range": "Celdas {from} a {to}",
   "scrubRuler.label": "Regla",
-  "scrubRuler.valueText": "Fotograma {index} de {count}",
+  "scrubRuler.valueText": "Fotograma {frame} de {count}",
   "scrubRuler.clearBand": "Borrar rango",
   "commandInput.pick": "Elegir un comando",
   "commandInput.search": "Buscar comandos",

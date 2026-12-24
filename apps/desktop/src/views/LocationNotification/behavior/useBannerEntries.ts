@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { getLocation } from '@rotp/game-data';
 import { placeName, screenName } from '@app/game/record-text';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { SCREEN_DISMISS_MS, TRANSITION_DISMISS_MS } from '../../../hooks/hooks.constants';
 import { useLocationNotificationStore } from '../../../stores/location-notification-store';
 import type { BannerEntry } from '../LocationNotification.type';
@@ -15,8 +16,8 @@ const useBannerEntries = (): readonly BannerEntry[] => {
     if (screen) {
       entries.push({
         id: `screen-${screen.timestamp}`,
-        title: placeName(getLocation(screen.screen.locationId)),
-        subtitle: screenName(screen.screen),
+        title: inGameLanguage(() => placeName(getLocation(screen.screen.locationId))),
+        subtitle: inGameLanguage(() => screenName(screen.screen)),
         dismissMs: SCREEN_DISMISS_MS,
         variant: 'screen',
       });

@@ -44,5 +44,6 @@
   "store.copyUnknownLicense": "Sa licence n'est pas connue de l'appli, elle n'autorise donc pas les copies.",
   "store.duplicateFailed": "« {name} » n'a pas pu être dupliqué. Le journal donne les détails.",
   "store.installFailed": "Ce téléchargement n'a pas pu être installé. Le journal donne les détails.",
-  "store.uninstallFailed": "Cet élément n'a pas pu être retiré. Le journal donne les détails."
+  "store.uninstallFailed": "Cet élément n'a pas pu être retiré. Le journal donne les détails.",
+  "hub.token.label": "Connexion au Sanctuary et au Hookshop"
 }

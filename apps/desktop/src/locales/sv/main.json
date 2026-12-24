@@ -44,5 +44,6 @@
   "store.copyUnknownLicense": "Dess licens är inte en som appen känner till, så den tillåter inte kopior.",
   "store.duplicateFailed": "\"{name}\" kunde inte dupliceras. Detaljerna finns i loggen.",
   "store.installFailed": "Nedladdningen kunde inte installeras. Detaljerna finns i loggen.",
-  "store.uninstallFailed": "Objektet kunde inte tas bort. Detaljerna finns i loggen."
+  "store.uninstallFailed": "Objektet kunde inte tas bort. Detaljerna finns i loggen.",
+  "hub.token.label": "Inloggning till Sanctuary och Hookshop"
 }
