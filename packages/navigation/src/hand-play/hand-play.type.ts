@@ -53,6 +53,7 @@ interface StandField {
 interface OutdoorView {
   area: number;
   eventByte: number;
+  attrs: Uint8Array;
   blocks: Uint16Array;
 }
 

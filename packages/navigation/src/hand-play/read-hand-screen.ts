@@ -8,6 +8,7 @@ import { floodRoomRun } from '../simulator/flood-room';
 import { floodOneOverworld } from '../simulator/flood-screen';
 import { getRoomDoors } from '../simulator/interactables';
 import { usableCrossings } from '../usable-crossings';
+import { clearLifted } from './clear-lifted';
 import { doorExits } from './door-exits';
 import { doorSet } from './door-set';
 import { handFloodItems } from './hand-flood-items';
@@ -45,7 +46,7 @@ const readHandScreen = ({ indoors, index, world, standTests, outdoors }: HandScr
     outdoors,
     isEventPending: outdoors !== null && hasPendingEvent(outdoors),
   };
-  const listed = [...crossings.edges, ...crossings.entrances];
+  const listed = [...crossings.edges, ...crossings.entrances].map((crossing) => clearLifted(crossing, outdoors));
   return {
     indoors,
     screenIndex,
