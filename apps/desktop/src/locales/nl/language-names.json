@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# pakket} other {# pakketten}}",
   "pack.wins": "Het pakket {title} schrijft hier {text}. Je eigen naam komt terug als je geen pakket kiest.",
   "page.author": "Auteur",
-  "page.builtin": "Dit pakket hoort bij de app. Maak een kopie om het te wijzigen.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Niet ingesteld",
   "page.cell-menu": "{name} in het menu, {language}",

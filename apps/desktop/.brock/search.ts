@@ -36,6 +36,7 @@ const searchIndex = buildSearchIndex(config, [
   {"kind":"page","id":"character","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.characters"},"icon":"person-standing","keywords":["sprites","player","sprite","skins"]},
   {"kind":"page","id":"language","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.languages"},"icon":"languages","keywords":["translation","text"]},
   {"kind":"page","id":"music","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.music"},"icon":"music","keywords":["msu","soundtrack","songs"]},
+  {"kind":"page","id":"names","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.names"},"icon":"tag","keywords":["rename","item","names","pack"]},
   {"kind":"hero","id":"home","bucket":"store","title":{"key":"views-mobile-shell:menu.home"},"icon":"house","keywords":["hookshop","store","shop","packs","install","download","sign","in","account"]},
   {"kind":"page","id":"installed","bucket":"store","group":"mine","title":{"key":"views-store:screen.installed"},"icon":"hard-drive","keywords":["uninstall","library","packs","on","this","computer"]},
   {"kind":"page","id":"updates","bucket":"store","group":"mine","title":{"key":"views-store:screen.updates"},"icon":"refresh-cw","keywords":["update","new","version","outdated"]},

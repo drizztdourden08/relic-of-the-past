@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# paket} other {# paket}}",
   "pack.wins": "Paketet {title} skriver {text} här. Ditt eget namn kommer tillbaka när du inte väljer något paket.",
   "page.author": "Författare",
-  "page.builtin": "Det här paketet följer med appen. Gör en kopia för att ändra det.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Inte angivet",
   "page.cell-menu": "{name} i menyn, {language}",

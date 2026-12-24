@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# paquete} other {# paquetes}}",
   "pack.wins": "El paquete {title} escribe {text} aquí. Tu nombre vuelve cuando no eliges ningún paquete.",
   "page.author": "Autor",
-  "page.builtin": "Este paquete viene con la aplicación. Haz una copia para cambiarlo.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Sin definir",
   "page.cell-menu": "{name} en el menú, {language}",

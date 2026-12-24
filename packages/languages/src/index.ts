@@ -33,14 +33,13 @@ export type {
 } from './messages/names';
 export {
   LANGUAGE_NAMES, MAX_DESCRIPTION_GLYPHS, MAX_NAME_LENGTH, MAX_TITLE_GLYPHS, NamesPackError, RNAMES_EXTENSION,
-  buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,
+  isNamePack,languageOfCode, namesFromPatchedSet,
   packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
   FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackLanguage, PackScope, PatchNames,
-  NamesPackProblem, PresetPackFile,
+  NamesPackProblem,
 } from './names-pack';
-export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {
   NAMES_DIR, assertValidPackId, exportNamesPack, getNamesPack, importNamesPack, isValidPackId, listNamesPacks, loadPackNames,
   namesPackDir, pickFreePackId, removeNamesPack, saveNamesPack, slugPackId, summaryOfPack,

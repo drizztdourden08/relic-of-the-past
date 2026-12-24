@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# pakiet} few {# pakiety} many {# pakietów} other {# pakietu}}",
   "pack.wins": "Pakiet {title} wpisuje tu {text}. Twoja nazwa wróci, gdy nie wybierzesz żadnego pakietu.",
   "page.author": "Autor",
-  "page.builtin": "Ten pakiet jest częścią aplikacji. Zrób kopię, aby go zmienić.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Nie ustawiono",
   "page.cell-menu": "{name} w menu, {language}",

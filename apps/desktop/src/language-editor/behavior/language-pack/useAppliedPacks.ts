@@ -5,7 +5,8 @@ import { readNamesPack } from '@app/storage/names-packs-store';
 import { NO_LOADED } from './language-pack.constants';
 import type { LoadedPacks } from './language-pack.type';
 
-const useAppliedPacks = (ids: readonly string[]): NamePack[] => {
+/** The packs behind the ids, null while they load. An id with no installed pack is left out. */
+const useAppliedPacks = (ids: readonly string[]): NamePack[] | null => {
   const [loaded, setLoaded] = useState<LoadedPacks>(NO_LOADED);
   const wanted = ids.join('\n');
 
@@ -20,7 +21,7 @@ const useAppliedPacks = (ids: readonly string[]): NamePack[] => {
     return () => { live = false; };
   }, [wanted]);
 
-  return loaded.ids === wanted ? loaded.packs : NO_LOADED.packs;
+  return loaded.ids === wanted ? loaded.packs : null;
 };
 
 export { useAppliedPacks };

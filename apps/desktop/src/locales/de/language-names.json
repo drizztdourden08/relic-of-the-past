@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# Paket} other {# Pakete}}",
   "pack.wins": "Das Paket {title} schreibt hier {text}. Dein eigener Name gilt wieder, wenn du kein Paket wählst.",
   "page.author": "Autor",
-  "page.builtin": "Dieses Paket gehört zur App. Mache eine Kopie, um es zu ändern.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Nicht gesetzt",
   "page.cell-menu": "{name} im Menü, {language}",

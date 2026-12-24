@@ -1,6 +1,5 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
-import { isNamePresetId } from '../../data/name-presets';
 import { checkedPack } from '../checked-pack';
 import { NamesPackError } from '../names-pack-error';
 import { MAX_NAMES_JSON_BYTES } from '../names-pack.constants';
@@ -12,7 +11,6 @@ import { namesPackLicense } from './names-pack-license';
 import { MAX_LICENSE_BYTES } from './names-store.constants';
 
 const saveNamesPack = async (files: FileStore, pack: NamePack, license = ''): Promise<void> => {
-  if (isNamePresetId(pack.id)) throw new NamesPackError('built-in', `"${pack.id}" is a built-in names pack.`);
   checkedPack(pack);
 
   const encoder = new TextEncoder();

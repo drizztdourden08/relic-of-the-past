@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# pack} other {# packs}}",
   "pack.wins": "The pack {title} writes {text} here. Your own name comes back when you choose no pack.",
   "page.author": "Author",
-  "page.builtin": "This pack comes with the app. Make a copy to change it.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Not set",
   "page.cell-menu": "{name} in the menu, {language}",

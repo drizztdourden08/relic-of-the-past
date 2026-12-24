@@ -2656,7 +2656,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:names-packs.meta': { languages: string | number; count: number };
     'data-manager:names-packs.delete-title': Record<never, never>;
     'data-manager:names-packs.delete-message': { name: string | number };
-    'data-manager:names-packs.builtin': Record<never, never>;
     'data-manager:names-packs.from-patch': Record<never, never>;
     'data-manager:names-packs.import': Record<never, never>;
     'data-manager:names-packs.in-use': Record<never, never>;
@@ -2670,7 +2669,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:names-packs.error.too-large': Record<never, never>;
     'data-manager:names-packs.error.newer': Record<never, never>;
     'data-manager:names-packs.error.mistake': { place: string | number };
-    'data-manager:names-packs.error.built-in': Record<never, never>;
     'data-manager:names-from-patch.message': Record<never, never>;
     'data-manager:names-from-patch.base': Record<never, never>;
     'data-manager:names-from-patch.patch': Record<never, never>;
@@ -4635,7 +4633,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'language-names:pack.several': { count: number };
     'language-names:pack.wins': { title: string | number; text: string | number };
     'language-names:page.author': Record<never, never>;
-    'language-names:page.builtin': Record<never, never>;
     'language-names:page.cell': { name: string | number; language: string | number };
     'language-names:page.cell-empty': Record<never, never>;
     'language-names:page.cell-menu': { name: string | number; language: string | number };
@@ -9169,6 +9166,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:signIn.waitingLink': Record<never, never>;
     'views-store:signIn.browser': Record<never, never>;
     'views-store:signIn.openSite': Record<never, never>;
+    'views-store:open-hookshop': Record<never, never>;
     'views-store:installed.empty.installed': Record<never, never>;
     'views-store:installed.empty.updates': Record<never, never>;
     'views-store:installed.hint': Record<never, never>;
@@ -9191,6 +9189,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-store:screen.browse': Record<never, never>;
     'views-store:screen.characters': Record<never, never>;
     'views-store:screen.languages': Record<never, never>;
+    'views-store:screen.names': Record<never, never>;
     'views-store:screen.music': Record<never, never>;
     'views-store:screen.installed': Record<never, never>;
     'views-store:screen.updates': Record<never, never>;

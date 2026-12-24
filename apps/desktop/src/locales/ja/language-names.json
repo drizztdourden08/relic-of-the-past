@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, other {#個のパック}}",
   "pack.wins": "ここではパック「{title}」の「{text}」が使われます。パックを選ばなければ自分の名前に戻ります。",
   "page.author": "作者",
-  "page.builtin": "このパックはアプリに付属しています。変更するにはコピーを作ってください。",
   "page.cell": "{name}、{language}",
   "page.cell-empty": "未設定",
   "page.cell-menu": "メニューの{name}、{language}",

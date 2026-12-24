@@ -26,7 +26,6 @@
   "pack.several": "{count, plural, one {# pacchetto} other {# pacchetti}}",
   "pack.wins": "Il pacchetto {title} scrive {text} qui. Il tuo nome torna quando non scegli alcun pacchetto.",
   "page.author": "Autore",
-  "page.builtin": "Questo pacchetto è incluso nell'app. Fai una copia per modificarlo.",
   "page.cell": "{name}, {language}",
   "page.cell-empty": "Non impostato",
   "page.cell-menu": "{name} nel menu, {language}",
