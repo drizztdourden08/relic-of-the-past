@@ -111,5 +111,5 @@ interface ChecksChangeParams {
 
 export type {
   CheckRefusals, ChecksChangeParams, DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveAsk, SaveAskParams,
-  SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps, StudioTabRef,
+  SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps,
 };
