@@ -57,7 +57,10 @@ enum {
 // Sheet tile patches (id 0x300 + index, see language_screens_assets.c) overlay a few tiles of a baked sprite sheet.
 // Asset slots the host may repoint: assets 74-78 (ending, credits) then 99-104 (kBgTilemap_0..5).
 // Slot 1 is the credits line offsets, whose length is the number of credits lines.
-enum { kLangAsset_CreditsOffs = 1, kLangAsset_Count = 11 };
+enum {
+  kLangAsset_CreditsOffs = 1,
+  kLangAsset_Count = 11,
+};
 
 // Id of the host's tilemap font tiles (language_screens_font.c), outside every other id range.
 enum { kLangFontId = 0x80 };

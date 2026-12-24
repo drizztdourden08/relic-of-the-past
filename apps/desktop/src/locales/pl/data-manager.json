@@ -439,7 +439,7 @@
   "package-names.scope": "Nazwy",
   "package-names.scope-changed": "Tylko nazwy, które zmieniłem ({count})",
   "package-names.scope-all": "Wszystkie nazwy ({count})",
-  "package-names.own": "Moje własne nazwy ({count}), aby inne zestawy mogły ich używać",
+  "package-names.own": "{count, plural, one {Moja własna nazwa (#), aby inne zestawy mogły jej używać} few {Moje własne nazwy (#), aby inne zestawy mogły ich używać} many {Moje własne nazwy (#), aby inne zestawy mogły ich używać} other {Moje własne nazwy (#), aby inne zestawy mogły ich używać}}",
   "package-names.languages": "Języki",
   "package-names.add-set": "Dodaj wartości z innego zestawu",
   "package-names.only-names": "Pakiet nazw zawiera nazwy i nic więcej. Żadna linia dialogu nie opuszcza tego zestawu.",
