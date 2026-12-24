@@ -12,6 +12,7 @@ const PartInputEditor = (props: PartInputEditorProps) => {
   const { name, input, starter, taken, isBound, scope, insideRepeat, onRename, onKind, onDefault, onRemove } = props;
   const { kind, default: standard } = input;
   const isRequired = standard === undefined;
+  const kinds = HUD_INPUT_KINDS.map((entry) => ({ value: entry.kind, label: text(entry.label) }));
 
   const problemOf = (next: string): string | undefined => {
     if (!INPUT_NAME.test(next)) return t('hud-editor:part-inputs.name-rule');
@@ -41,12 +42,7 @@ const PartInputEditor = (props: PartInputEditorProps) => {
         )}
       </Box>
       <Field size="sm" label={t('hud-editor:part-inputs.kind')}>
-        <Select
-          size="sm"
-          value={kind}
-          options={HUD_INPUT_KINDS.map((entry) => ({ value: entry.kind, label: text(entry.label) }))}
-          onChange={onKind}
-        />
+        <Select size="sm" value={kind} options={kinds} onChange={onKind} />
       </Field>
       {!isRequired && (
         <PartValueField
