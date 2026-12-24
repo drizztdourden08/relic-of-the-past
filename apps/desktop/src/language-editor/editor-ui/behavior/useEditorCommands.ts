@@ -1,12 +1,14 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
-import { redo, undo } from '@tiptap/pm/history';
-import type { Editor, JSONContent } from '@tiptap/core';
+import type { JSONContent } from '@tiptap/core';
 import type { Token } from '@rotp/languages';
 import { toggleWaitHere } from '../../editor/toggle-wait';
 import { tokenToNode } from '../editor-contract';
+import type { EditorCommandsParams } from './dialogue-editor.type';
 
-const useEditorCommands = (editor: Editor) => {
+const useEditorCommands = (params: EditorCommandsParams) => {
+  const { editor, onUndo, onRedo } = params;
+
   const insertTokens = useCallback((tokens: Token[]) => {
     if (editor.isDestroyed) return;
     const nodes = tokens
@@ -17,16 +19,14 @@ const useEditorCommands = (editor: Editor) => {
   }, [editor]);
 
   const doUndo = useCallback(() => {
-    if (editor.isDestroyed) return;
-    undo(editor.state, editor.view.dispatch);
-    editor.view.focus();
-  }, [editor]);
+    onUndo();
+    if (!editor.isDestroyed) editor.view.focus();
+  }, [editor, onUndo]);
 
   const doRedo = useCallback(() => {
-    if (editor.isDestroyed) return;
-    redo(editor.state, editor.view.dispatch);
-    editor.view.focus();
-  }, [editor]);
+    onRedo();
+    if (!editor.isDestroyed) editor.view.focus();
+  }, [editor, onRedo]);
 
   const endBoxHere = useCallback(() => {
     if (editor.isDestroyed) return;

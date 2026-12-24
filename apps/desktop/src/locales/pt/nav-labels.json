@@ -1,7 +1,7 @@
 {
   "label.chest": "baú",
   "label.item": "item",
-  "label.bigKeyGuard": "guarda com a chave mestra",
+  "label.bigKeyGuard": "guarda com a chave grande",
   "label.keyGuard": "guarda com chave",
   "label.pullSwitch": "interruptor de puxar",
   "label.princess": "Princesa",
@@ -9,7 +9,7 @@
   "label.throne": "passagem da sala do trono",
   "label.cellLock": "fechadura de cela n.º {index}",
   "label.keyDoor": "porta com chave n.º {index}",
-  "label.bigKeyDoor": "porta da chave mestra n.º {index}",
+  "label.bigKeyDoor": "porta da chave grande n.º {index}",
   "label.bombable": "parede de bomba n.º {index}",
   "label.shutter": "porta de correr n.º {index}",
   "label.clearRoom": "limpe a sala para abrir as portas",

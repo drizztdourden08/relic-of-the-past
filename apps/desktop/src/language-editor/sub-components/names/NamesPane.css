@@ -1,11 +1,46 @@
 /* @layer renderer-components @kind style */
 .names-pane {
-  display: grid;
-  height: 100%;
-  min-height: 0;
-  grid-template-columns: var(--panel-w-sm) minmax(0, 1fr);
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+  overflow: auto;
+  flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-2xs);
+}
+
+.names-pane__search {
+  min-inline-size: var(--size-192);
+  flex: 1 1 var(--size-224);
+}
+
+.names-pane__toggles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.names-pane__actions {
+  margin-inline-start: auto;
+}
+
+.names-pane__pack {
+  max-inline-size: var(--size-512);
+}
+
+.names-pane__body {
+  display: grid;
+  min-block-size: var(--size-448);
+  flex: 1 1 0;
+  gap: var(--space-md);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(var(--size-512), 1fr);
+}
+
+.names-pane__body--split {
+  grid-template-columns: minmax(var(--size-288), 2fr) minmax(var(--size-448), 3fr);
 }
 
 .names-pane__main {
@@ -19,20 +54,21 @@
 
 .name-editor {
   display: flex;
-  min-width: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
+  padding-inline: var(--space-md) var(--space-2xs);
+  border-inline-start: var(--border-width-thin) solid var(--c-border);
 }
 
-.name-editor__key {
-  color: var(--c-text-dim);
+.name-editor > * {
+  flex: none;
 }
 
-.new-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-xs);
+.name-editor__close {
+  margin-inline-start: auto;
 }
 
 .conversion-review {

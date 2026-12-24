@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind hook */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { PreviewControlsParams } from '../preview.type';
 
@@ -8,11 +8,6 @@ const usePreviewControls = (params: PreviewControlsParams) => {
 
   const [selected, setSelected] = useState(0);
   const [advanceTick, setAdvanceTick] = useState(0);
-  const stageRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    stageRef.current?.focus();
-  }, []);
 
   const handleActivate = useCallback(() => {
     setSelected(0);
@@ -37,7 +32,7 @@ const usePreviewControls = (params: PreviewControlsParams) => {
     setSelected((current) => Math.min(Math.max(current + step, 0), optionCount - 1));
   }, [handleActivate, optionCount]);
 
-  return { selected, advanceTick, stageRef, handleActivate, handleKeyDown };
+  return { selected, advanceTick, handleActivate, handleKeyDown };
 };
 
 export { usePreviewControls };

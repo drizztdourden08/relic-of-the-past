@@ -1,11 +1,11 @@
 /* @layer shared-storage @kind logic */
 import { isRecord } from './is-record';
-import { MAX_FORMS, MAX_NAME_GLYPHS } from './names-pack.constants';
+import { MAX_FORMS, MAX_NAME_LENGTH } from './names-pack.constants';
 import type { NamePackIssue } from './names-pack.type';
 import { BAD_TEXT, GENDERS, NUMBERS } from './value-issues.constants';
 
 const isNameText = (value: unknown): boolean =>
-  typeof value === 'string' && value.length > 0 && [...value].length <= MAX_NAME_GLYPHS;
+  typeof value === 'string' && value.length > 0 && (value.length <= MAX_NAME_LENGTH || [...value].length <= MAX_NAME_LENGTH);
 
 const grammarIssues = (grammar: unknown, path: string): NamePackIssue[] => {
   if (grammar === undefined) return [];

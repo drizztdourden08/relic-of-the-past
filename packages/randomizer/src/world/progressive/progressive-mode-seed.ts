@@ -8,7 +8,7 @@ import type { ProgressiveFamilyDef } from './progressive.type';
 
 const progressiveModeSeed = (family: ProgressiveFamilyDef): OptionSeed => ({
   key: progressiveModeKeyOf(family.id),
-  displayName: msg('randomizer-world:tpl.progressive.mode', { family: progressiveFamilyName(family) }),
+  displayName: msg('randomizer-world:tpl.progressive.mode', { get family() { return progressiveFamilyName(family); } }),
   group: 'items',
   kind: 'choice',
   implementation: 'active',

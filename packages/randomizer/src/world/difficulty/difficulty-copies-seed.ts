@@ -11,7 +11,7 @@ const difficultyCopiesSeed = (index: number): OptionSeed => {
   const family = itemAt(PROGRESSIVE_FAMILIES, index);
   return {
     key: difficultyCopiesKeyOf(family.id),
-    displayName: msg('randomizer-world:tpl.progressive.copies', { family: progressiveFamilyName(family) }),
+    displayName: msg('randomizer-world:tpl.progressive.copies', { get family() { return progressiveFamilyName(family); } }),
     group: 'items',
     kind: 'range',
     implementation: 'active',

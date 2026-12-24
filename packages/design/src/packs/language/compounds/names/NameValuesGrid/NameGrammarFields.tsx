@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
-import { Checkbox, Field, Select } from '@drizztdourden08/tessera/primitives';
+import { Checkbox, Field, Grid, Select } from '@drizztdourden08/tessera/primitives';
 import { grammarWith } from './grammar-with';
-import { GENDERS, NUMBERS, UNSET } from './NameValuesGrid.constants';
+import { GENDERS, GRAMMAR_COLUMN_WIDTH, NUMBERS, UNSET } from './NameValuesGrid.constants';
 import type { NameGrammarFieldsProps } from './NameValuesGrid.type';
 
 const NameGrammarFields = (props: NameGrammarFieldsProps) => {
@@ -24,18 +24,23 @@ const NameGrammarFields = (props: NameGrammarFieldsProps) => {
   const handleElides = useCallback((checked: boolean) => {
     onGrammarChange(grammarWith.elides(grammar, checked));
   }, [grammar, onGrammarChange]);
+
+  if (facts.length === 0) return null;
+
   return (
     <>
-      {facts.includes('gender') ? (
-        <Field label={words.gender} inline>
-          <Select options={genders} value={grammar.gender ?? UNSET} disabled={readOnly} onChange={handleGender} />
-        </Field>
-      ) : null}
-      {facts.includes('number') ? (
-        <Field label={words.number} inline>
-          <Select options={numbers} value={grammar.number ?? UNSET} disabled={readOnly} onChange={handleNumber} />
-        </Field>
-      ) : null}
+      <Grid minColWidth={GRAMMAR_COLUMN_WIDTH} gap="sm">
+        {facts.includes('gender') ? (
+          <Field label={words.gender} width="full">
+            <Select options={genders} value={grammar.gender ?? UNSET} disabled={readOnly} onChange={handleGender} />
+          </Field>
+        ) : null}
+        {facts.includes('number') ? (
+          <Field label={words.number} width="full">
+            <Select options={numbers} value={grammar.number ?? UNSET} disabled={readOnly} onChange={handleNumber} />
+          </Field>
+        ) : null}
+      </Grid>
       {facts.includes('elides') ? (
         <Checkbox checked={grammar.elides === true} label={words.elides} disabled={readOnly} onChange={handleElides} />
       ) : null}

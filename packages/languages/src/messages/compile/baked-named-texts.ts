@@ -1,8 +1,11 @@
 /* @layer shared-game @kind logic */
 import type { GlyphMetrics } from '../layout/types';
+import { fitJapanese } from '../names/fit/fit-japanese';
 import { fitWithFallback } from '../names/fit/fit-with-fallback';
 import type { FitResult } from '../names/fit/fit.type';
-import { resolveNames } from '../names/resolve/resolve-names';
+import { fontReader } from '../names/fit/font-reader';
+import { japaneseReader } from '../names/fit/japanese-reader';
+import { writableIndex } from '../names/fit/writable-index';
 import { serializeTokens } from '../tokens/serialize-tokens';
 import type { GlossaryTerm, LanguageSet } from '../types';
 import { resolve } from '../variables/resolve';
@@ -25,10 +28,11 @@ const bakedNamedTexts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics
   const vars = buildVariableIndex(set.variables ?? variablesFromNameTables(set.glossary, set.names));
   const glossary = literalTerms(vars);
   const report: FitResult[] = [];
+  const index = writableIndex(bake.index, metrics === null ? japaneseReader : fontReader(metrics));
 
   const texts = orderedDialogue(set).map((entry) => {
-    if (metrics === null) return serializeTokens(resolve(resolveNames(entry.tokens, bake.index, bake.rules), vars, BAKE));
-    const fit = fitWithFallback({ ...bake, metrics, glossary, entryId: entry.id, tokens: entry.tokens });
+    const line = { entryId: entry.id, tokens: entry.tokens, index, rules: bake.rules };
+    const fit = metrics === null ? fitJapanese(line) : fitWithFallback({ ...line, metrics, glossary });
     if (fit.changed && fit.result.status !== 'fits') report.push(fit.result);
     return serializeTokens(resolve(fit.tokens, vars, BAKE));
   });

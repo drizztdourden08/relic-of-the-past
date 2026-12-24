@@ -5,12 +5,13 @@ import type { GrammarRules } from '../grammar/grammar.type';
 import type { NameIndex } from '../resolve/name-index.type';
 import { baselineText } from '../resolve/baseline-text';
 import { nameText } from '../resolve/name-text';
+import { withoutBreakCodes } from '../resolve/text-spelling';
 import type { ChangedName } from './fit.type';
 
 const changedOf = (token: RefToken, index: NameIndex, rules: GrammarRules): ChangedName | null => {
   const text = nameText(index, token, rules);
   if (text === null || text === baselineText(index, token, rules)) return null;
-  return { key: token.key, text };
+  return { key: token.key, text: withoutBreakCodes(text) };
 };
 
 const changedNames = (tokens: Token[], index: NameIndex, rules: GrammarRules): ChangedName[] => {

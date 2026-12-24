@@ -201,7 +201,7 @@
   "credits.cat.controllers": "Controller-Unterstützung",
   "credits.cat.icons": "Tasten- und Controller-Symbole",
   "credits.cat.map-icons": "Karten- und Eingangssymbole",
-  "credits.cat.fonts": "Schriftarten",
+  "credits.cat.fonts": "Schriften",
   "credits.cat.randomizer": "Randomizer-Logik",
   "credits.cat.randomizer-art": "Randomizer-Gegenstandssymbole",
   "credits.usage.original-work": "Eigenes Werk",
@@ -233,7 +233,7 @@
   "credits.e.3-0.n": "SVG-Symbole für Switch, Xbox, PlayStation, GameCube, Tastatur und Allgemein, unverändert für Tastenhinweise verwendet.",
   "credits.e.3-1.d": "Hochwertiger SNES-Controller-Entwurf im Sketch-Format.",
   "credits.e.3-1.n": "Sketch-Datei nach Figma konvertiert, einzelne Tasten-SVGs exportiert und für die SNES-Tastenhinweise stark angepasst.",
-  "credits.e.4-0.d": "Offenes Symbolset; Marker für Tür, Höhle, Verlies, Fee, Laden und andere Eingänge und Kartenpunkte.",
+  "credits.e.4-0.d": "Offenes Symbolset; Marker für Tür, Höhle, Dungeon, Fee, Laden und andere Eingänge und Kartenpunkte.",
   "credits.e.4-0.n": "SVG-Symbole, über @iconify-icons/game-icons als Eingangsmarker für Navigation und Minikarte verwendet. Namensnennung laut Lizenz erforderlich.",
   "credits.e.5-0.d": "Eine FontStruct-Nachbildung der Dialogschrift des Spiels, um Akzentzeichen erweitert.",
   "credits.e.5-0.n": "Für dieses Projekt angepasst: Glyphen für {glyphs} ergänzt, auf dem eigenen Pixelraster der Schrift gezeichnet. Überall verwendet, wo die App Text zeigt, den das Spiel darstellen wird, damit eine Zeile in der Form geschrieben ist, die sie auf dem Bildschirm hat. Namensnennung laut Lizenz erforderlich; die Schrift enthält ihre eigenen LICENSE.txt und README.txt, und CHANGES.txt listet die Änderungen auf.",
@@ -262,5 +262,8 @@
   "key-label.page-down": "Bild ab",
   "key-label.ctrl": "Strg",
   "key-label.shift": "Umschalt",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Diese Datei ist kein Speicherstand.",
+  "home.load.reason.unknown-format": "Dieser Speicherstand stammt aus einer Version mit einem anderen Speicherstandformat.",
+  "home.load.reason.other-format": "Dieser Speicherstand wurde mit {app} erstellt, das ein anderes Speicherstandformat verwendete."
 }

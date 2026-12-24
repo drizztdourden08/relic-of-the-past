@@ -1,14 +1,13 @@
 /* @layer renderer-components @kind constants */
-import type { ListItemShape } from '@drizztdourden08/tessera/composites';
-import type { LanguageFamily } from '@rotp/languages';
+import type { NamesPackViewerWords } from './NamesPackViewer.type';
 
-const FAMILY_LABELS: Record<LanguageFamily, string> = {
-  en: 'English',
-  de: 'Deutsch',
-  fr: 'Français',
-  ja: '日本語',
+const ENGLISH_WORDS: NamesPackViewerWords = {
+  list: 'Names',
+  language: 'Language',
+  empty: 'This names pack holds no names.',
+  same: 'same as the game',
+  added: (label) => `${label}, a new name`,
+  changed: (original) => `was ${original}`,
 };
 
-const ROW_SHAPE: ListItemShape = { icon: false, columns: 1, action: false };
-
-export { FAMILY_LABELS, ROW_SHAPE };
+export { ENGLISH_WORDS };

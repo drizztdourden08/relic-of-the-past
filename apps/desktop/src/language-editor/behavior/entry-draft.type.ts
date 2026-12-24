@@ -1,15 +1,21 @@
 /* @layer renderer-components @kind types */
 import type { DialogueEntry, Token } from '@rotp/languages';
+import type { SetWork } from './line-work';
 
-type Draft = { tokens: Token[]; original: Token[] };
+type EntryDraftParams = {
+  setId: string | null;
+  entries: DialogueEntry[];
+  work: SetWork;
+  startOf: (entry: DialogueEntry) => Token[];
+  onCommit: (id: number, tokens: Token[]) => void;
+};
 
-type EntryDraftState = {
-  tokensOf: (id: number) => Token[] | null;
-  isDirty: (id: number) => boolean;
-  open: (entry: DialogueEntry) => void;
+type EntryDraftActions = {
   setTokens: (id: number, tokens: Token[]) => void;
   commit: (id: number) => void;
   cancel: (id: number) => void;
+  undo: (id: number) => void;
+  redo: (id: number) => void;
 };
 
-export type { Draft, EntryDraftState };
+export type { EntryDraftActions, EntryDraftParams };

@@ -5,6 +5,7 @@ interface LayerListProps {
   packs: NamePackSummary[];
   order: readonly string[];
   setName: string | null;
+  setBase: string | null;
   coverage: Record<string, PackCoverage>;
   titleOf: (id: string) => string;
   onAdd: (id: string) => void;

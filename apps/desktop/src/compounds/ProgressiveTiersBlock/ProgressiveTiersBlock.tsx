@@ -19,7 +19,7 @@ const ProgressiveTiersBlock = (props: ProgressiveTiersBlockProps) => {
   const modeOptions = PROGRESSIVE_MODES.map((mode) => ({ value: mode, label: text(PROGRESSIVE_MODE_LABELS[mode]) }));
   const { setting, modes, spritesAvailable = false, onChange, onModesChange } = props;
   const readOnly = onChange === undefined;
-  const ladders = progressiveLaddersOf(setting, modes, spritesAvailable);
+  const ladders = progressiveLaddersOf(setting, modes, spritesAvailable, t);
   const consequences = progressiveTickConsequences(setting).map(({ term, detail }) => ({ term: text(term), detail: text(detail) }));
   const blocked = unrollableTickSetReasons(setting);
 

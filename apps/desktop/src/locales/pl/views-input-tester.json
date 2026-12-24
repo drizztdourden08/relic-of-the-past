@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Jak podpisać zgłoszenie?",
   "user.additionalInfo": "Dodatkowe informacje",
   "user.additionalHint": "Co się stało? Których przycisków lub drążków to dotyczy?",
-  "user.debugNote": "Te same informacje debugowania aplikacji/systemu/sprzętu, co przy zwykłych zgłoszeniach błędów, są dołączane automatycznie."
+  "user.debugNote": "Te same informacje debugowania aplikacji/systemu/sprzętu, co przy zwykłych zgłoszeniach błędów, są dołączane automatycznie.",
+  "card.report": "Zgłoś, że ten kontroler nie działa",
+  "rumble.sword-hit": "Cios mieczem"
 }

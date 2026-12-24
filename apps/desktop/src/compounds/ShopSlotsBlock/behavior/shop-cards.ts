@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind logic */
 import { itemKeyName, SHOP_IDS, shortShopNameOf, DEFAULT_OFF_SHOPS, SHOP_SLOT_ROWS } from '@rotp/randomizer';
 import type { ShopScope, ShopSlotRow } from '@rotp/randomizer';
+import { itemName } from '@app/game/record-text';
 import { STOCK_SEPARATOR } from '../ShopSlotsBlock.constants';
 import type { ShopCardModel, ShopSlotToggleModel } from '../ShopSlotsBlock.type';
 
 const stockOf = (slot: ShopSlotRow['slot']): string =>
-  (slot.vanillaItem === undefined ? '' : itemKeyName(slot.vanillaItem));
+  (slot.vanillaItem === undefined ? '' : itemName({ id: slot.vanillaItem, name: itemKeyName(slot.vanillaItem) }));
 
 const rowsOfShop = (shopId: string): readonly ShopSlotRow[] =>
   SHOP_SLOT_ROWS.filter((row) => row.slot.shopId === shopId);

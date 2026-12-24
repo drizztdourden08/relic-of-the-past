@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fitEntry, splitBlocks, splitLines } from '@rotp/languages';
+import { fitEntry, fontReader, splitBlocks, splitLines, writableIndex } from '@rotp/languages';
 import { NO_LINES, PREVIEW_LINE_CAP } from './names.constants';
 import type { NamePreviewParams } from './names.type';
 
@@ -17,19 +17,23 @@ const useNamePreview = (params: NamePreviewParams) => {
   const position = Math.min(at, Math.max(0, lines.length - 1));
   const entryId = lines[position] ?? null;
 
+  const written = useMemo(
+    () => (metrics ? writableIndex(names.index, fontReader(metrics)) : names.index),
+    [names, metrics],
+  );
+
   const line = useMemo(() => {
     if (entryId === null || !metrics) return null;
     const entry = dialogue.find((candidate) => candidate.id === entryId);
     if (!entry) return null;
-    const { index, rules } = names;
-    const fit = fitEntry({ index, rules, metrics, glossary: terms, entryId, tokens: entry.tokens });
+    const fit = fitEntry({ index: written, rules: names.rules, metrics, glossary: terms, entryId, tokens: entry.tokens });
     return {
       entryId,
       blocks: splitBlocks(splitLines(fit.tokens, metrics, terms)),
       status: fit.result.status,
       detail: fit.result.detail ?? null,
     };
-  }, [entryId, dialogue, names, metrics, terms]);
+  }, [entryId, dialogue, written, names, metrics, terms]);
 
   const previous = useCallback(() => setAt((current) => Math.max(0, current - 1)), []);
   const next = useCallback(

@@ -3,7 +3,8 @@ import { enqueue } from '../delivery-queue';
 import type { DeliveryAction } from '../delivery-queue';
 import { isCoreReady } from '@rotp/game-core';
 import { armReceiptGates } from '../receipt-grants';
-import { isQuietReceiptItem, itemLabel } from '@rotp/randomizer';
+import { isQuietReceiptItem } from '@rotp/randomizer';
+import { deliveryLabel } from './delivery-label';
 import { isGrantable } from './is-grantable';
 import type { DeliverItemParams } from './deliver-item.type';
 
@@ -14,7 +15,7 @@ const deliverItem = (params: DeliverItemParams): string | null => {
   const action: DeliveryAction = typeof messageId === 'function'
     ? { type: 'give_item', itemId, receiptExport: true, messageOf: messageId }
     : { type: 'give_item', itemId, receiptExport: true, messageId };
-  const label = message ?? itemLabel(itemId);
+  const label = message ?? deliveryLabel(itemId);
   if (source === 'randomizer' && isQuietReceiptItem(itemId)) {
     return sink({ message: label, source, action: { type: 'quiet_receipt', itemId, fallback: action }, onComplete, onGranted });
   }

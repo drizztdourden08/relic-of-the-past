@@ -1,13 +1,13 @@
-/* @layer shared-game @kind data */
+/* @layer shared-game @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
 const CAPACITY_POND_NOTES = {
-  off: 'Capacity upgrades are off, so the wishing pond sells bomb and arrow upgrades.',
-  forcedInPool: 'The pond hands out pool items, so Explosives and Projectiles cannot be left on Vanilla.',
-  forcedInPoolRetro: 'The pond hands out pool items, so Explosives cannot be left on Vanilla.',
-  modeUnavailable: 'The pond cannot sell upgrades while a family is in the pool. Set both to Vanilla '
-    + 'or Custom to restore it.',
-  modeUnavailableRetro: 'The pond cannot sell upgrades while Explosives is in the pool. Set it to Vanilla '
-    + 'or Custom to restore it.',
-  retroProjectiles: 'Off while retro bow is on',
+  off: msg('randomizer-world:pond.note.off'),
+  forcedInPool: msg('randomizer-world:pond.note.forced-in-pool'),
+  forcedInPoolRetro: msg('randomizer-world:pond.note.forced-in-pool-retro'),
+  modeUnavailable: msg('randomizer-world:pond.note.mode-unavailable'),
+  modeUnavailableRetro: msg('randomizer-world:pond.note.mode-unavailable-retro'),
+  retroProjectiles: msg('randomizer-world:pond.note.retro-projectiles'),
 } as const;
 
 export { CAPACITY_POND_NOTES };

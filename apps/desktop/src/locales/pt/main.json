@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "Arquivo da ROM não encontrado: {file}",
+  "unsaved.message": "O editor de idiomas tem texto que não foi salvo.",
+  "unsaved.detail": "Não havia espaço para uma cópia. Se você fechar agora, esse texto será perdido.",
+  "unsaved.stay": "Voltar",
+  "unsaved.leave": "Fechar mesmo assim",
   "documents.tooLarge": "O arquivo é maior do que um pacote permite",
   "hub.signIn.cannotStore": "Este sistema não consegue guardar um login criptografado.",
   "hub.token.noContext": "O armazenamento de login ainda não está pronto.",
@@ -33,5 +36,11 @@
   "storage.installedLocked": "\"{name}\" está instalado a partir do Hookshop e é só de leitura. Duplique-o para o alterar.",
   "ffmpeg.lookupFailed": "Não foi possível consultar a versão do ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "A versão do ffmpeg já não publica {asset}.",
-  "ffmpeg.digestMissing": "Nenhum resumo sha256 publicado para {asset}."
+  "ffmpeg.digestMissing": "Nenhum resumo sha256 publicado para {asset}.",
+  "hookshop.unreachable": "Não foi possível acessar o Hookshop agora. Verifique sua conexão e tente de novo.",
+  "store.copyNotAllowed": "A licença, {license}, não permite cópias.",
+  "store.copyUnknownLicense": "A licença não é uma que o app conheça, então não permite cópias.",
+  "store.duplicateFailed": "Não foi possível duplicar \"{name}\". Os detalhes estão no registro.",
+  "store.installFailed": "Não foi possível instalar este download. Os detalhes estão no registro.",
+  "store.uninstallFailed": "Não foi possível remover este item. Os detalhes estão no registro."
 }

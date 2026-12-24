@@ -1,4 +1,8 @@
 /* @layer renderer-components @kind types */
+import type { DialogueEntry } from '@rotp/languages';
+
+type EntryTextLookup = (entry: DialogueEntry) => string;
+
 type NameGroup = 'items' | 'bottles' | 'labels';
 
 type SearchHitKind = 'dialogue' | 'glossary' | 'name';
@@ -21,4 +25,4 @@ type TranslationSearchState = {
   pending: boolean;
 };
 
-export type { SearchHit, TranslationSearchState };
+export type { EntryTextLookup, SearchHit, TranslationSearchState };

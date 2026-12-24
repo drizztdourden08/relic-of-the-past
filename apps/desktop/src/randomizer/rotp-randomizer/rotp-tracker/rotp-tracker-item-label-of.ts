@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
-import { itemKeyName } from '@rotp/randomizer';
 import type { ItemKey } from '@rotp/randomizer';
+import { itemKeyText } from '@app/game/record-text';
 
-const rotpItemLabelOf = (item: string): string => itemKeyName(item as ItemKey);
+const rotpItemLabelOf = (item: string): string => itemKeyText(item as ItemKey);
 
 export { rotpItemLabelOf };

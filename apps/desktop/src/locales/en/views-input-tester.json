@@ -40,5 +40,7 @@
   "user.namePlaceholder": "How should we credit the report?",
   "user.additionalInfo": "Additional info",
   "user.additionalHint": "What happened? Which buttons or sticks are affected?",
-  "user.debugNote": "The same app/OS/hardware debug info attached to normal bug reports is included automatically."
+  "user.debugNote": "The same app/OS/hardware debug info attached to normal bug reports is included automatically.",
+  "card.report": "Report this controller as not working",
+  "rumble.sword-hit": "Sword Hit"
 }

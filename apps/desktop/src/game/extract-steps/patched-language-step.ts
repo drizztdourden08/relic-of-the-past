@@ -11,7 +11,7 @@ import { libraryReferences } from './library-references';
 const encodeCheck = (found: PatchedLanguage, base: string): { flags: number; failure: PatchedPartReport | null } => {
   try {
     const table = bakedLetterTable(found.texts, base);
-    buildLangData(table.texts, base, table.glyphs, table.letters);
+    buildLangData(table.texts, base, { glyphs: table.glyphs, letters: table.letters });
     return { flags: dialogueFlags(base, 1), failure: null };
   } catch (err) {
     const detail = msg('rom-loader:patched.dialogue.writeBack', { error: err instanceof Error ? err.message : String(err) });

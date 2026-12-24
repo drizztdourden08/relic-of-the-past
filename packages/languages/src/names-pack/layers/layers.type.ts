@@ -8,6 +8,6 @@ type LayerReport = {
   fallbackNames: string[];
 };
 
-type PackCoverage = { count: number; found: number };
+type PackCoverage = { language: string | null; count: number; found: number };
 
 export type { LayerReport, PackCoverage };

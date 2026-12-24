@@ -1,7 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNodeViewProps } from '@tiptap/react';
 import type { IconifyIcon } from '@iconify/types';
-import type { codeInfoFor } from '@rotp/languages';
 import type { DialogueTokenAttrs } from './editor-contract';
 import type { GlyphFont } from './editor-ui.type';
 
@@ -18,8 +17,6 @@ type AtomFacts = {
   value: number | null;
 };
 
-type CodeInfo = ReturnType<typeof codeInfoFor>;
-
 type GlyphAtomProps = { name: string; ring: string; font: GlyphFont };
 
 type SubstitutionAtomProps = {
@@ -31,4 +28,4 @@ type SubstitutionAtomProps = {
 
 type PlainAtomProps = { attrs: DialogueTokenAttrs; facts: AtomFacts; ring: string };
 
-export type { AtomFacts, CodeInfo, GlyphAtomProps, PlainAtomProps, SubstitutionAtomProps, TokenAtomProps };
+export type { AtomFacts, GlyphAtomProps, PlainAtomProps, SubstitutionAtomProps, TokenAtomProps };

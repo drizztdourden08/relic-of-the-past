@@ -125,8 +125,8 @@
   "gba.count.other": "diferencias",
   "gba.empty": "Ninguna diferencia coincide.",
   "gba.enable": "Activar",
-  "gba.extra-dungeon.description": "Añade la mazmorra opcional posterior a la partida y su entrada en el mundo. Requiere el segundo cartucho.",
-  "gba.extra-dungeon.description-missing": "Añade la mazmorra opcional posterior a la partida y su entrada en el mundo. Requiere el segundo cartucho. Importa el segundo cartucho antes de poder activarla.",
+  "gba.extra-dungeon.description": "Añade la mazmorra opcional posterior a la partida y su entrada en el mundo exterior. Requiere el segundo cartucho.",
+  "gba.extra-dungeon.description-missing": "Añade la mazmorra opcional posterior a la partida y su entrada en el mundo exterior. Requiere el segundo cartucho. Importa el segundo cartucho antes de poder activarla.",
   "gba.extra-dungeon.label": "Mazmorra extra",
   "gba.search-label": "Buscar diferencias",
   "gba.search-placeholder": "Buscar diferencias...",
@@ -238,9 +238,9 @@
   "credits.e.5-0.d": "Una recreación en FontStruct de la tipografía de los diálogos del juego, ampliada con caracteres acentuados.",
   "credits.e.5-0.n": "Modificada y adaptada para este proyecto: glifos añadidos para {glyphs}, dibujados sobre la propia cuadrícula de píxeles de la tipografía. Se usa donde la aplicación muestra texto que mostrará el juego, de modo que una línea se escribe con la forma que tendrá en pantalla. La licencia exige atribución; la fuente incluye sus propios LICENSE.txt y README.txt, y CHANGES.txt enumera los cambios.",
   "credits.e.6-0.d": "Sistema de randomizer y multiworld entre juegos con compatibilidad con ALttP.",
-  "credits.e.6-0.n": "Lógica del randomizer (regiones, reglas de acceso, reserva de objetos, validez del reparto) portada a TypeScript desde la implementación del mundo de ALttP con licencia MIT; los nombres de ubicaciones y objetos siguen sus convenciones. Las semillas generadas se validan con los registros de spoilers que produce el original.",
+  "credits.e.6-0.n": "Lógica del randomizer (regiones, reglas de acceso, pool de objetos, validez del reparto) portada a TypeScript desde la implementación del mundo de ALttP con licencia MIT; los nombres de ubicaciones y objetos siguen sus convenciones. Las semillas generadas se validan con los registros de spoilers que produce el original.",
   "credits.e.7-0.d": "Artista de píxeles que aporta iconos de objetos personalizados para el randomizer.",
-  "credits.e.7-0.n": "Dibujó el icono del objeto sostenido del recibo de la aljaba, con la paleta de sprites del propio juego, y los iconos de reserva: uno por cada juego que puede contener una reserva multiworld, más la insignia estampada en ellos.",
+  "credits.e.7-0.n": "Dibujó el icono del objeto sostenido del recibo de la aljaba, con la paleta de sprites del propio juego, y los iconos del pool: uno por cada juego que puede contener un pool multiworld, más la insignia estampada en ellos.",
   "key-label.arrow-up": "Flecha arriba",
   "key-label.arrow-down": "Flecha abajo",
   "key-label.arrow-left": "Flecha izquierda",
@@ -262,5 +262,8 @@
   "key-label.page-down": "Av Pág",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Mayús",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Este archivo no es un guardado.",
+  "home.load.reason.unknown-format": "Este guardado se hizo con una versión que usaba otro formato de guardado.",
+  "home.load.reason.other-format": "Este guardado se hizo con {app}, que usaba otro formato de guardado."
 }

@@ -2,6 +2,7 @@
 import type { CheckRecord } from '@rotp/game-data';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { itemKeyName, locationKeyOfCheck, standardCheckName, resolveLocalItemId, isWritable, markPlanOf } from '@rotp/randomizer';
+import { itemKeyText } from '../record-text/item-key-text';
 import { currentRun } from '../randomizer-client/run-kind';
 import type { CheckGrantPlan } from '@rotp/randomizer';
 import { MARK_REFUSAL_MESSAGES } from './cheat-check-grant.constants';
@@ -22,16 +23,16 @@ const planCheckGrant = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
     const reason = t(MARK_REFUSAL_MESSAGES[markPlan.refusal]);
     return { kind: 'blocked', reason: t('views-cheats:grant.blocked.cannotClear', { reason }) };
   }
-  const itemLabel = placement.locations[locationKeyOfCheck(check.id)];
-  if (itemLabel === undefined) {
+  const item = placement.locations[locationKeyOfCheck(check.id)];
+  if (item === undefined) {
     return { kind: 'blocked', reason: t('views-cheats:grant.blocked.nothingPlaced') };
   }
-  const itemName = itemKeyName(itemLabel);
-  const itemId = resolveLocalItemId(itemName);
+  const itemLabel = itemKeyText(item);
+  const itemId = resolveLocalItemId(itemKeyName(item));
   if (itemId === undefined) {
-    return { kind: 'blocked', reason: t('views-cheats:grant.blocked.noDirect', { item: itemName }) };
+    return { kind: 'blocked', reason: t('views-cheats:grant.blocked.noDirect', { item: itemLabel }) };
   }
-  return { kind: 'placed', itemId, itemLabel: itemName, locationName: standardCheckName(check.id) };
+  return { kind: 'placed', itemId, itemLabel, locationName: standardCheckName(check.id) };
 };
 
 export { planCheckGrant };

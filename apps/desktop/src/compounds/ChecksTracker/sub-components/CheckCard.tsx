@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind component */
+import { useT } from '@drizztdourden08/brock-react';
 import { Box, Image, Text } from '@drizztdourden08/tessera/primitives';
 import { checkName } from '@app/game/record-text';
 import { cardSpriteOf } from '../behavior/card-sprite';
@@ -10,7 +11,8 @@ import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
 const CheckCard = ({ check, status, item, foreignItem, now }: CheckCardProps) => {
-  const isEvent = check.kind === 'event';
+  const t = useT();
+  const isEvent =check.kind === 'event';
   const { shownId, name } = displayItemOf(item, foreignItem);
   const sprite = cardSpriteOf(isEvent, shownId);
 
@@ -21,7 +23,7 @@ const CheckCard = ({ check, status, item, foreignItem, now }: CheckCardProps) =>
         : <CardSpritePlaceholder />}
       <Box className="tracker-card__text">
         <Text className="tracker-card__item-name">{isEvent ? checkName(check) : (name ?? '???')}</Text>
-        <Text className="tracker-card__check-name">{isEvent ? 'Event' : checkName(check)}</Text>
+        <Text className="tracker-card__check-name">{isEvent ? t('compounds:tracker.event') : checkName(check)}</Text>
       </Box>
       <NowPill className="tracker-card__now" now={now} status={status} />
       <SwapBadge check={check} shown={shownId} />

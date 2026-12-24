@@ -5,6 +5,7 @@ import type { SeedApplier } from '@drizztdourden08/brock-randomizer/session';
 import { logLocalArmed } from '@app/game/randomizer-client/local-armed-log';
 import { localStats } from '@app/game/randomizer-client/session-store/local-stats';
 import { suppressSink } from '@app/game/randomizer-client/location-poller';
+import { loadReceiptVoice } from '@app/game/randomizer-client/receipt-voice';
 import { armSessionFromPlacement } from '@app/game/randomizer-client/session-start';
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
@@ -14,7 +15,8 @@ import { rotpApServerGrants } from './rotp-ap-server-grants';
 const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
   apply: async (placement, ctx) => {
     const foreign = await rotpApForeignHooks(placement, ctx);
-    const armed = await armSessionFromPlacement(placement, ctx.tag, { reporter: ctx, ...foreign });
+    const voice = await loadReceiptVoice(ctx.tag);
+    const armed = await armSessionFromPlacement(placement, ctx.tag, { reporter: ctx, voice, ...foreign });
     if (!armed.ok) {
       return { ok: false, refusal: `${armed.plan.errors.length} plan errors`, counts: { ...armed.plan.counts } };
     }

@@ -11,7 +11,7 @@ const PriceControl = (props: PriceControlProps) => {
 
   if (blocked && note !== '') return <Text className="currency-price-row__note">{note}</Text>;
   if (stops === undefined || range === undefined) return null;
-  if (readout) return <ValueTag value={rangeLabelOf(stops, range)} />;
+  if (readout) return <ValueTag value={rangeLabelOf(stops, range, t)} />;
 
   return (
     <Slider

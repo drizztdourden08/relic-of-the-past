@@ -37,5 +37,6 @@
   "account.lookupFailed": "Nie udało się sprawdzić Twojego konta Sanctuary.",
   "screen.group.catalogue": "Katalog",
   "screen.group.mine": "Na tym komputerze",
-  "kind.names": "Pakiet nazw"
+  "kind.names": "Pakiet nazw",
+  "unavailable": "Hookshop nie jest dostępny w tej wersji aplikacji."
 }

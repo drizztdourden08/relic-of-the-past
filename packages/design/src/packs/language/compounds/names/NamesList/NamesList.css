@@ -1,10 +1,21 @@
 /* @layer renderer-components @kind style */
 .names-list {
-  min-width: 0;
-  overflow-x: auto;
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: var(--size-320);
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
 }
 
-.names-list__key,
-.names-list__was {
-  display: block;
+.names-list__stack {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.names-list__stack > * {
+  overflow: hidden;
+  max-inline-size: 100%;
+  text-overflow: ellipsis;
 }

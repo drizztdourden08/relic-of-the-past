@@ -1,12 +1,10 @@
 /* @layer renderer-lib @kind types */
 import type { LanguageSet } from '@rotp/languages';
 
-type KeptParts = Pick<LanguageSet, 'dialogue' | 'glossary' | 'nameVariables' | 'names' | 'variables'>;
-
 type KeptCopy = {
   reason: string;
   date: string;
-  parts: KeptParts;
+  parts: Pick<LanguageSet, 'dialogue' | 'glossary' | 'nameVariables' | 'names' | 'variables'>;
 };
 
-export type { KeptCopy, KeptParts };
+export type { KeptCopy };

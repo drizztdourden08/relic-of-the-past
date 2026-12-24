@@ -19,6 +19,7 @@ import { disarmPondSession } from './disarm-pond-session';
 import { disarmItemBehavior } from './item-behavior-session';
 import { disarmFireReporting } from './override-fire-registry';
 import { stopLocationPolling } from './location-poller';
+import { receiptVoiceState } from './receipt-voice';
 
 const disarmSession = (): void => {
   stopLocationPolling();
@@ -41,6 +42,7 @@ const disarmSession = (): void => {
   clearDeliveryQueue();
   disarmReceiptGates();
   clearSessionDialogue();
+  receiptVoiceState.current = undefined;
 };
 
 export { disarmSession };

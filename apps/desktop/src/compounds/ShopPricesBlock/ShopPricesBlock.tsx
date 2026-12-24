@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { OptionGroup } from '@drizztdourden08/tessera/composites';
+import { BOTTLE_CONTENT_LABELS, CURRENCY_LABELS } from '@app/hooks/randomizer/option-labels';
 import { BottleContentRow, CurrencyPriceRow, currencyRowsOf } from '../CurrencyPriceRow';
 import { ShopPriceModifierRow } from './sub-components/ShopPriceModifierRow';
 import { bottleContentRowsOf } from './behavior/bottle-content-rows';
@@ -16,9 +17,13 @@ const numberAt = (values: ShopPricesBlockProps['values'], key: string, fallback:
 
 const ShopPricesBlock = (props: ShopPricesBlockProps) => {
   const t = useT();
+  const text = useText();
   const { values, capacity, onChange, readout = false } = props;
   const currencyRows = currencyRowsOf(values, capacity, CURRENCY_ROWS, SHOP_CURRENCY_KEYS);
-  const bottleRows = bottleContentRowsOf(values);
+  const bottleRows = bottleContentRowsOf(values).map((row) => {
+    const label = text(BOTTLE_CONTENT_LABELS[row.content]);
+    return { ...row, label, note: row.blocked ? t('compounds:shop-prices-block.blocked-content', { label }) : '' };
+  });
   const bottleOn = boolAt(values, BOTTLE_KEY);
   const countedOn = currencyRows.some((row) => row.checked);
 
@@ -28,7 +33,7 @@ const ShopPricesBlock = (props: ShopPricesBlockProps) => {
         {currencyRows.map((row) => (
           <CurrencyPriceRow
             key={row.currency}
-            label={row.label}
+            label={text(CURRENCY_LABELS[row.currency])}
             enabled={row.checked}
             blocked={row.blocked}
             note={row.note}

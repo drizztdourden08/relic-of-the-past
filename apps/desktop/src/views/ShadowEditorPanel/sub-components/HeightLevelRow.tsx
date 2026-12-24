@@ -1,17 +1,19 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, Icon, IconButton, TextInput, NumberInput } from '@drizztdourden08/tessera/primitives';
+import { heightLevelLabel } from '@app/shadow-editor';
 import { HeightSwatch } from './HeightSwatch';
 import type { HeightLevelRowProps } from './HeightLevelRow.type';
 
 const HeightLevelRow = ({ index, label, value, onUpdate, onRemove }: HeightLevelRowProps) => {
   const t = useT();
+  const text = useText();
   return (
   <Box className="height-level-editor__item">
     <HeightSwatch className="height-level-editor__swatch" level={value} />
     <TextInput
       className="height-level-editor__name"
-      value={label}
+      value={text(heightLevelLabel(label))}
       onChange={(e) => onUpdate(index, { label: e.target.value })}
     />
     <NumberInput

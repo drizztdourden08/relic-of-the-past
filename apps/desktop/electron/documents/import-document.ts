@@ -4,7 +4,7 @@ import { basename } from 'path';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { CONTAINER_KIND, STORE_LIMITS } from '@rotp/hub-contracts';
 import { selectInstaller } from '@rotp/packs';
-import { recompileAllAssets } from '../assets/compile-rom-assets';
+import { changeLanguages } from '../assets/text-changes';
 import { createNodeFileStore } from '../lib/node-file-store';
 import { mainText } from '../lib/main-text';
 import { logToRenderer } from '../lib/renderer-log';
@@ -16,8 +16,8 @@ const importDocument = async (path: string, container: OpenedContainer): Promise
   const { size } = await stat(path);
   if (size > STORE_LIMITS.packBytes[CONTAINER_KIND[container]]) throw new Error(mainText(msg('main:documents.tooLarge')));
   const bytes = new Uint8Array(await readFile(path));
-  const { installedName } = await selectInstaller(container).install(bytes, files, () => undefined);
-  if (container === 'rlang') await recompileAllAssets();
+  const install = () => selectInstaller(container).install(bytes, files, () => undefined);
+  const { installedName } = await (container === 'rlang' ? changeLanguages(install) : install());
   logToRenderer('app', 'info', `Imported ${basename(path)} as "${installedName}"`);
 };
 

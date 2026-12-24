@@ -1,48 +1,37 @@
 /* @layer renderer-components @kind component */
-import { useMemo } from 'react';
-import {
-  Box, EmptyState, SegmentedControl, Stack, Table, TableCell, TableRow, TableSection,
-} from '@drizztdourden08/tessera/primitives';
+import { useCallback, useMemo } from 'react';
+import { Box, EmptyState, SegmentedControl, Stack } from '@drizztdourden08/tessera/primitives';
+import { VirtualList } from '@drizztdourden08/tessera/composites';
 import { CONVERSION_FILTERS } from './ConversionTable.constants';
+import { itemKey } from './behavior/item-key';
+import { listItems } from './behavior/list-items';
+import { ownsKey } from './behavior/owns-key';
+import { useOpenGroups } from './behavior/useOpenGroups';
+import { GroupHeading } from './sub-components/GroupHeading';
 import { MatchRow } from './sub-components/MatchRow';
-import type { ConversionTableProps } from './ConversionTable.type';
+import type { ConversionItem, ConversionTableProps } from './ConversionTable.type';
 import './ConversionTable.css';
 
 const ConversionTable = (props: ConversionTableProps) => {
-  const { rows, filter, forms, words, onFilterChange, onAccept, onFormChange } = props;
+  const { groups, filter, forms, words, onFilterChange, onAccept, onFormChange } = props;
   const options = useMemo(
     () => CONVERSION_FILTERS.map((value) => ({ value, label: words.filters[value] })),
     [words],
   );
+  const { isOpen, toggle } = useOpenGroups(filter);
+  const items = useMemo(() => listItems(groups, isOpen), [groups, isOpen]);
+
+  const renderItem = useCallback((item: ConversionItem) => (item.kind === 'heading'
+    ? <GroupHeading group={item.group} open={item.open} words={words} onToggle={toggle} onAccept={onAccept} />
+    : <MatchRow row={item.row} forms={forms} words={words} onAccept={onAccept} onFormChange={onFormChange} />
+  ), [forms, words, toggle, onAccept, onFormChange]);
+
   return (
     <Stack gap="sm">
       <SegmentedControl options={options} value={filter} aria-label={words.filterLabel} onChange={onFilterChange} />
-      {rows.length === 0 ? <EmptyState message={words.empty} size="sm" /> : (
+      {groups.length === 0 ? <EmptyState message={words.empty} size="sm" /> : (
         <Box className="conversion-table">
-          <Table>
-            <TableSection head>
-              <TableRow>
-                <TableCell header width="xs">{words.use}</TableCell>
-                <TableCell header>{words.line}</TableCell>
-                <TableCell header width="fill">{words.text}</TableCell>
-                <TableCell header>{words.becomes}</TableCell>
-                <TableCell header>{words.why}</TableCell>
-                <TableCell header>{words.form}</TableCell>
-              </TableRow>
-            </TableSection>
-            <TableSection>
-              {rows.map((row) => (
-                <MatchRow
-                  key={row.id}
-                  row={row}
-                  forms={forms}
-                  words={words}
-                  onAccept={onAccept}
-                  onFormChange={onFormChange}
-                />
-              ))}
-            </TableSection>
-          </Table>
+          <VirtualList items={items} getKey={itemKey} label={words.list} ownsKey={ownsKey} renderItem={renderItem} />
         </Box>
       )}
     </Stack>

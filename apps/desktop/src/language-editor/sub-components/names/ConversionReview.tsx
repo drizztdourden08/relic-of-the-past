@@ -10,7 +10,7 @@ import type { ConversionReviewProps } from './names-pane.type';
 const ConversionReview = (props: ConversionReviewProps) => {
   const { conversion } = props;
   const {
-    open, scanning, rows, hidden, filter, formOptions, chosen, close, confirm, setFilter, setAccepted, setFormOf,
+    open, scanning, groups, filter, formOptions, chosen, close, confirm, setFilter, setAccepted, setFormOf,
   } = conversion;
   const t = useT();
   const words = useReviewWords();
@@ -26,11 +26,11 @@ const ConversionReview = (props: ConversionReviewProps) => {
   );
 
   return (
-    <DialogShell open={open} onClose={close} size="lg" title={t('language-editor:convert.title')} actions={actions}>
+    <DialogShell open={open} onClose={close} size="lg" steady title={t('language-editor:convert.title')} actions={actions}>
       {scanning ? <Center><Spinner /></Center> : (
         <Box className="conversion-review">
           <ConversionTable
-            rows={rows}
+            groups={groups}
             filter={filter}
             forms={formOptions}
             words={words.conversion}
@@ -38,9 +38,6 @@ const ConversionReview = (props: ConversionReviewProps) => {
             onAccept={setAccepted}
             onFormChange={setFormOf}
           />
-          {hidden > 0 ? (
-            <Text as="p" variant="caption" tone="muted">{t('language-editor:convert.capped', { count: hidden })}</Text>
-          ) : null}
           <Text as="p" variant="caption" tone="muted">{t('language-editor:convert.note')}</Text>
         </Box>
       )}

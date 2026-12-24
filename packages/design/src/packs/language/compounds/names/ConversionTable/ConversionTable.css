@@ -1,7 +1,48 @@
 /* @layer renderer-components @kind style */
 .conversion-table {
   min-width: 0;
-  overflow-x: auto;
+  height: 60vh;
+}
+
+.conversion-table__heading,
+.conversion-table__row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.conversion-table__row {
+  display: grid;
+  padding-inline-start: var(--space-lg);
+  grid-template-columns: auto var(--size-64) minmax(0, 1fr) minmax(0, var(--size-192)) var(--size-160) var(--size-128);
+}
+
+.conversion-table__fold {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.conversion-table__fold:focus-visible {
+  outline: var(--border-width-thick) solid var(--c-focus);
+}
+
+.conversion-table__text,
+.conversion-table__becomes {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .conversion-table__found {

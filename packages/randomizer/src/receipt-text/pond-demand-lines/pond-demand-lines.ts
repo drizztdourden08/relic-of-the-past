@@ -1,60 +1,52 @@
 /* @layer shared-game @kind logic */
 import { capitalizeMarked } from '../highlight-markup/capitalize-marked';
 import { primary } from '../highlight-markup/primary';
-import { CLOSING } from './pond-demand-lines.constants';
+import { ENGLISH_VOICE, fillLines, fillText, pluralText } from '../receipt-voice';
 import { demandCountOf } from './demand-count-of';
-import { demandItemNameOf } from './demand-item-name-of';
 import { demandLabelOf } from './demand-label-of';
 import type { ShopPrice } from '../../world/shops/shop-price.type';
-import type { ChoiceReceiptLine, ReceiptLine } from '@rotp/game-core';
+import type { ReceiptVoice } from '../receipt-voice';
 import type { PondDemandLineSet, PondDemandPlace } from './pond-demand-lines.type';
 
-const pronounOf = (demand: ShopPrice): string => (demandCountOf(demand) === 1 ? 'it' : 'them');
-
-const promptOf = (demand: ShopPrice, label: string, it: string): readonly string[] => {
-  if (demand.currency === 'item') return [`Show me ${label}?`, 'Will you show it?', 'Show it?'];
-  if (demand.currency === 'bottle') return [`Will you throw ${it} in?`, `Throw ${it} in?`];
-  return [`Throw in ${label}?`, `Will you throw ${it} in?`, `Throw ${it} in?`];
+const closingOf = (place: PondDemandPlace, voice: ReceiptVoice): string => {
+  const { closingLast, closingMore } = voice.texts.demand;
+  if (place === 'wish') return '';
+  return ` ${place === 'more' ? closingMore : closingLast}`;
 };
 
-const askOf = (demand: ShopPrice, label: string): ChoiceReceiptLine => {
-  const it = pronounOf(demand);
-  const ask = demand.currency === 'item'
-    ? [`The water holds a gift for you. Show it ${label} first. It goes straight back.`,
-      `The water holds a gift for you. Show it ${label} first.`,
-      `Show me ${label}. Throw it in, and I will give it back.`,
-      `Show me ${label}.`, `${capitalizeMarked(label)}.`]
-    : [`The water holds a gift for you. It asks for ${label} first. Throw ${it} in.`,
-      `The water holds a gift for you. It asks for ${label}.`,
-      `The water asks for ${label}. Will you throw ${it} in?`,
-      `The water asks for ${label}.`, `${capitalizeMarked(label)}.`];
-  return { ask, prompt: promptOf(demand, label, it), yes: `Throw ${it} in`, no: 'Not now' };
-};
-
-const refuseOf = (label: string): ReceiptLine => [
-  `You do not have ${label}. Come back when you do.`,
-  `Come back with ${label}.`,
-  `${capitalizeMarked(label)}, first.`,
-];
-
-const awardOf = (demand: ShopPrice, label: string, place: PondDemandPlace): ReceiptLine | undefined => {
-  const closing = place === 'wish' ? '' : ` ${CLOSING[place]}`;
+const templatesOf = (demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVoice) => {
+  const { demand: texts } = voice.texts;
   if (demand.currency === 'item') {
-    return [`I give ${label} back to you, and a gift with it.${closing}`,
-      `${capitalizeMarked(label)} goes back to you, with a gift.${closing}`,
-      `${capitalizeMarked(label)} goes back, with a gift.`];
+    return { ask: texts.itemAsk, prompt: texts.itemPrompt, refuse: texts.itemRefuse, award: texts.itemAward };
   }
-  if (place !== 'wish') return undefined;
-  return ['The water accepts your offering. This gift is yours.', 'The water accepts your offering.'];
+  return {
+    ask: texts.goodsAsk,
+    prompt: demand.currency === 'bottle' ? texts.bottlePrompt : texts.amountPrompt,
+    refuse: texts.goodsRefuse,
+    award: place === 'wish' ? texts.goodsAward : undefined,
+  };
 };
 
-const markedLabelOf = (demand: ShopPrice): string =>
-  (demand.currency === 'item' ? `the ${primary(demandItemNameOf(demand.itemName))}` : primary(demandLabelOf(demand)));
-
-const pondDemandLinesOf = (demand: ShopPrice, place: PondDemandPlace): PondDemandLineSet => {
-  const label = markedLabelOf(demand);
-  const award = awardOf(demand, label, place);
-  return { ask: askOf(demand, label), refuse: refuseOf(label), ...(award === undefined ? {} : { award }) };
+const pondDemandLinesOf = (
+  demand: ShopPrice, place: PondDemandPlace, voice: ReceiptVoice = ENGLISH_VOICE,
+): PondDemandLineSet => {
+  const { no, pronoun, yes } = voice.texts.demand;
+  const { ask, award, prompt, refuse } = templatesOf(demand, place, voice);
+  const label = primary(demandLabelOf(demand, voice));
+  const values = {
+    item: label,
+    want: label,
+    Want: capitalizeMarked(label),
+    it: pronoun === null ? '' : pluralText(pronoun, demandCountOf(demand), voice),
+    closing: closingOf(place, voice),
+  };
+  return {
+    ask: {
+      ask: fillLines(ask, values, voice), prompt: fillLines(prompt, values, voice), yes: fillText(yes, values), no,
+    },
+    refuse: fillLines(refuse, values, voice),
+    ...(award === undefined ? {} : { award: fillLines(award, values, voice) }),
+  };
 };
 
 export { pondDemandLinesOf };

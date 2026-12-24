@@ -39,7 +39,7 @@ interface TickConsequence {
 interface RequiredRung {
   family: ProgressiveFamilyId;
   from: number;
-  why: string;
+  reason: Message;
 }
 
 export type {

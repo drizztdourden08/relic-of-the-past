@@ -37,5 +37,6 @@
   "account.lookupFailed": "Could not look up your Sanctuary account.",
   "screen.group.catalogue": "Catalogue",
   "screen.group.mine": "On this computer",
-  "kind.names": "Names pack"
+  "kind.names": "Names pack",
+  "unavailable": "The Hookshop is not available in this version of the app."
 }

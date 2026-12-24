@@ -7,11 +7,8 @@ const useReviewWords = (): ReviewWords => {
   const t = useT();
   return useMemo<ReviewWords>(() => ({
     conversion: {
+      list: t('language-editor:convert.title'),
       use: t('language-editor:convert.col.use'),
-      line: t('language-editor:convert.col.line'),
-      text: t('language-editor:convert.col.text'),
-      becomes: t('language-editor:convert.col.becomes'),
-      why: t('language-editor:convert.col.why'),
       form: t('language-editor:convert.col.form'),
       empty: t('language-editor:convert.nothing'),
       sure: t('language-editor:convert.sure'),
@@ -21,6 +18,9 @@ const useReviewWords = (): ReviewWords => {
         sure: t('language-editor:convert.filter.sure'),
         check: t('language-editor:convert.filter.check'),
       },
+      ticked: (ticked, total) => t('language-editor:convert.ticked', { ticked, total }),
+      toCheck: (count) => t('language-editor:convert.to-check', { count }),
+      useAll: (name) => t('language-editor:convert.use-all', { name }),
     },
     report: {
       where: t('language-editor:issues.where'),

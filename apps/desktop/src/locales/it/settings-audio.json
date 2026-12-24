@@ -29,7 +29,7 @@
   "reset-msu-at-title.description": "Raggiungere la schermata del titolo cancella ogni posizione memorizzata, così una nuova partita inizia con musica nuova.",
   "section.msu-sounds.title": "Suoni sostitutivi",
   "pack-replace-ambient.label": "Sostituisci suoni ambientali",
-  "pack-replace-ambient.description": "Lascia che un pacchetto prenda il posto dei suoni di sottofondo in ciclo: pioggia, cascate, il ronzio di un sotterraneo.",
+  "pack-replace-ambient.description": "Lascia che un pacchetto prenda il posto dei suoni di sottofondo in ciclo: pioggia, cascate, il ronzio di un dungeon.",
   "pack-replace-sfx.label": "Sostituisci effetti sonori",
   "pack-replace-sfx.description": "Lascia che un pacchetto prenda il posto degli effetti singoli: urti, esplosioni, bip dei menu.",
   "section.playback.title": "Dispositivo audio",

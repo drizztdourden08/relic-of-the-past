@@ -10,11 +10,9 @@ import { PondPriceControls } from './sub-components/PondPriceControls';
 import type { PondRowState, WishingPondRowProps } from './WishingPondRow.type';
 import './WishingPondRow.css';
 
-const itemsLabel = (count: number): string =>
-  (count === 0 ? 'none, not a check' : `${count} item${count === 1 ? '' : 's'}`);
-
 const WishingPondRow = (props: WishingPondRowProps) => {
   const t = useT();
+  const itemsLabel = (count: number): string => t('compounds:wishing-pond-row.items-count', { count });
   const { model, readOnly = false, readout = false, onChange } = props;
   const { label, modeLabel, caption, state, preview, offersItems, hasPrices, maxItems, walletNote } = model;
 

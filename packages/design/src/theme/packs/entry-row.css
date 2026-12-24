@@ -91,8 +91,28 @@
   border-color: var(--c-border);
 }
 
-@container entry-list (width < 52rem) {
+.entry-mark {
+  background: color-mix(in srgb, var(--c-primary) 35%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+}
+
+@container entry-list (width < 72rem) {
+  .entry-row {
+    grid-template-columns:
+      [caret] var(--space-md)
+      [index] 5ch
+      [who] minmax(0, 1fr)
+      [trigger] auto
+      [size] auto
+      [choice] auto
+      [issues] auto
+      [fit] auto;
+    row-gap: var(--space-2xs);
+  }
+
   .entry-row__excerpt {
-    visibility: hidden;
+    grid-row: 2;
+    grid-column: 3 / -1;
   }
 }

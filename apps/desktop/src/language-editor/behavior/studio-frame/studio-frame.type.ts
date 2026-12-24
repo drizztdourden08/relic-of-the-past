@@ -4,6 +4,7 @@ type StudioActionsParams = {
   dirty: boolean;
   saving: boolean;
   exporting: boolean;
+  blocked: boolean;
   onSave: () => Promise<void>;
   onExport: () => Promise<void>;
 };

@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "ROM-filen hittades inte: {file}",
+  "unsaved.message": "Språkredigeraren har text som inte är sparad.",
+  "unsaved.detail": "Det fanns ingen plats för en kopia. Om du stänger nu går texten förlorad.",
+  "unsaved.stay": "Gå tillbaka",
+  "unsaved.leave": "Stäng ändå",
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",
@@ -33,5 +36,11 @@
   "storage.installedLocked": "\"{name}\" är installerad från Hookshop och skrivskyddad. Duplicera den för att ändra den.",
   "ffmpeg.lookupFailed": "Det gick inte att slå upp ffmpeg-utgåvan (HTTP {status}).",
   "ffmpeg.assetMissing": "ffmpeg-utgåvan publicerar inte längre {asset}.",
-  "ffmpeg.digestMissing": "Ingen sha256-kontrollsumma har publicerats för {asset}."
+  "ffmpeg.digestMissing": "Ingen sha256-kontrollsumma har publicerats för {asset}.",
+  "hookshop.unreachable": "Det går inte att nå Hookshop just nu. Kontrollera anslutningen och försök igen.",
+  "store.copyNotAllowed": "Dess licens, {license}, tillåter inte kopior.",
+  "store.copyUnknownLicense": "Dess licens är inte en som appen känner till, så den tillåter inte kopior.",
+  "store.duplicateFailed": "\"{name}\" kunde inte dupliceras. Detaljerna finns i loggen.",
+  "store.installFailed": "Nedladdningen kunde inte installeras. Detaljerna finns i loggen.",
+  "store.uninstallFailed": "Objektet kunde inte tas bort. Detaljerna finns i loggen."
 }

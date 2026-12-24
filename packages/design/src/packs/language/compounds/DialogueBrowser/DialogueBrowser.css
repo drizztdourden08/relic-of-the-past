@@ -25,3 +25,8 @@
   gap: var(--space-xs);
   padding: var(--space-2xs);
 }
+
+.dialogue-browser__scroll > .names-list {
+  block-size: var(--size-640);
+  flex: none;
+}

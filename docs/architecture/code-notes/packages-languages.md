@@ -164,8 +164,8 @@ encoding uses the right config, then the result's `code` is set to the set's own
 ## packages/languages/src/messages/compile/compile-sets.ts
 
 Bakes a whole collection of language sets into the packed entries the asset blob builder takes
-as extras. Both hosts run this step when they recompile a ROM's asset blob (the main process in
-process, the web renderer inside its extraction Worker), so the rules live here once.
+as extras. Every rebuild of a ROM's asset blob runs this step inside the renderer's extraction
+Worker, on the desktop and on a phone, so the rules live here once.
 
 It tolerates faults by design. One set that cannot bake (an alphabet the base language cannot
 encode, a dialogue list that lost an entry) must not cost the user every other language in the

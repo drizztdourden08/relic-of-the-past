@@ -12,7 +12,7 @@ const buildBugFixSection = (): SectionDef => {
       key: f.id,
       label: f.label,
       description: f.userMessage,
-      keywords: `bug fix ${f.bundleOrigin ?? ''} ${f.id}`,
+      keywords: msg('search-words:bug-fix', { origin: f.bundleOrigin ?? '', id: f.id }),
     })),
   })).filter((sub) => sub.items.length > 0);
 
