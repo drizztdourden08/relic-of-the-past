@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid}（{window}ウィンドウ）",
   "perf.process.value": "CPU {cpu}%、{memory}",
   "perf.window.label": "ウィジェットのウィンドウ {id}",
-  "perf.window.value": "{visible, select, true {表示中} other {非表示}}、{sync, select, true {同期済み} other {独立}}、{others, plural, =0 {スナップなし} other {他の#個とスナップ}}"
+  "perf.window.value": "{visible, select, true {表示中} other {非表示}}、{sync, select, true {同期済み} other {独立}}、{others, plural, =0 {スナップなし} other {他の#個とスナップ}}",
+  "tours.keywords": "ツアー ガイド ヘルプ 案内 使い方 紹介 tour guide help walkthrough introduction",
+  "boot.profiles.none": "プロフィールはまだありません",
+  "boot.profiles.initial": "最初のプロフィール：{name}",
+  "boot.profiles.not-found": "プロフィール「{name}」が見つかりません",
+  "boot.profiles.instance": "インスタンスのプロフィール：{name}",
+  "boot.profiles.only": "プロフィール：{name}",
+  "boot.profiles.choose": "{count, plural, other {#件のプロフィールから選択}}",
+  "boot.profiles.resuming": "{name}を再開しています",
+  "boot.profiles.single": "唯一のプロフィール：{name}"
 }

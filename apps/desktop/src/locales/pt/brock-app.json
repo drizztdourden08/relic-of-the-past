@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid} (janela {window})",
   "perf.process.value": "{cpu}% de CPU, {memory}",
   "perf.window.label": "Janela de widget {id}",
-  "perf.window.value": "{visible, select, true {visível} other {oculta}}, {sync, select, true {sincronizada} other {independente}}, {others, plural, =0 {sem encaixe} one {encaixada com # outra} other {encaixada com # outras}}"
+  "perf.window.value": "{visible, select, true {visível} other {oculta}}, {sync, select, true {sincronizada} other {independente}}, {others, plural, =0 {sem encaixe} one {encaixada com # outra} other {encaixada com # outras}}",
+  "tours.keywords": "tour visita guiada guia ajuda passo a passo introdução guide help walkthrough introduction",
+  "boot.profiles.none": "Nenhum perfil ainda",
+  "boot.profiles.initial": "Perfil inicial {name}",
+  "boot.profiles.not-found": "Perfil {name} não encontrado",
+  "boot.profiles.instance": "Perfil da instância {name}",
+  "boot.profiles.only": "Perfil {name}",
+  "boot.profiles.choose": "{count, plural, one {# perfil para escolher} other {# perfis para escolher}}",
+  "boot.profiles.resuming": "Continuando {name}",
+  "boot.profiles.single": "Perfil único {name}"
 }

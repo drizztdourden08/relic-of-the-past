@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid} (okno {window})",
   "perf.process.value": "{cpu}% CPU, {memory}",
   "perf.window.label": "Okno widżetu {id}",
-  "perf.window.value": "{visible, select, true {widoczne} other {ukryte}}, {sync, select, true {zsynchronizowane} other {niezależne}}, {others, plural, =0 {nieprzyciągnięte} one {przyciągnięte do # innego} few {przyciągnięte do # innych} many {przyciągnięte do # innych} other {przyciągnięte do # innych}}"
+  "perf.window.value": "{visible, select, true {widoczne} other {ukryte}}, {sync, select, true {zsynchronizowane} other {niezależne}}, {others, plural, =0 {nieprzyciągnięte} one {przyciągnięte do # innego} few {przyciągnięte do # innych} many {przyciągnięte do # innych} other {przyciągnięte do # innych}}",
+  "tours.keywords": "przewodnik pomoc samouczek wprowadzenie tour guide help walkthrough introduction",
+  "boot.profiles.none": "Brak profili",
+  "boot.profiles.initial": "Profil początkowy {name}",
+  "boot.profiles.not-found": "Nie znaleziono profilu {name}",
+  "boot.profiles.instance": "Profil instancji {name}",
+  "boot.profiles.only": "Profil {name}",
+  "boot.profiles.choose": "{count, plural, one {# profil do wyboru} few {# profile do wyboru} many {# profili do wyboru} other {# profilu do wyboru}}",
+  "boot.profiles.resuming": "Wznawianie {name}",
+  "boot.profiles.single": "Jedyny profil {name}"
 }
