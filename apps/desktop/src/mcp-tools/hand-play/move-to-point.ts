@@ -16,7 +16,7 @@ const moveToPoint = async ({ core, pad, live, point, place, facing }: MoveReques
   const walk = await walkToPoint(core, pad, live, point);
   const walked: MoveOutcome = { method: methodOf(walk), walk, end: walk.end };
   if (!place || !PLACE_STOPS.includes(walk.reason)) return walked;
-  const placeRefusal = placeOnScreen(core, live, point, facing);
+  const placeRefusal = placeOnScreen({ core, live, point, facing });
   if (placeRefusal) return { ...walked, placeRefusal };
   await pad.hold(0, PLACE_SETTLE_FRAMES);
   const end = devTeleport.playState(core).world;

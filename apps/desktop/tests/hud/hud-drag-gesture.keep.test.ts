@@ -1,15 +1,11 @@
 /* @layer tests @kind test */
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, createElement as h, type ReactNode } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { describe, expect, it, vi } from 'vitest';
+import { act, createElement as h } from 'react';
 import { OutlinePanel } from '@app/views/HudLayoutEditor/sub-components/OutlinePanel';
-import { PlatformContext } from '@drizztdourden08/brock-react';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import { required } from '@rotp/asset-extraction/testing';
-import { WINDOWS_PLATFORM } from './windows-platform';
-
-(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+import { createMountHarness } from './mount-harness';
 
 const leaf = (id: string): HudNode => ({ id, kind: 'element', element: { type: 'spacer' } });
 
@@ -39,23 +35,8 @@ const DOC: HudLayout = {
 
 const ROW = 22;
 
-let mounted: { root: Root; host: HTMLElement } | null = null;
-
-const mount = (node: ReactNode): void => {
-  const host = document.createElement('div');
-  document.body.appendChild(host);
-  const root = createRoot(host);
-  act(() => { root.render(node); });
-  mounted = { root, host };
-};
-
-afterEach(() => {
-  if (!mounted) return;
-  const { root, host } = mounted;
-  act(() => root.unmount());
-  host.remove();
-  mounted = null;
-  document.querySelector('#portal-root')?.remove();
+const { mount } = createMountHarness({
+  afterUnmount: () => { document.querySelector('#portal-root')?.remove(); },
 });
 
 const rowsInOrder = (): HTMLElement[] =>
@@ -82,14 +63,14 @@ const pointer = (type: string, x: number, y: number): MouseEvent =>
   new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y });
 
 const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void): void => {
-  mount(h(PlatformContext.Provider, { value: WINDOWS_PLATFORM }, h(OutlinePanel, {
+  mount(h(OutlinePanel, {
     doc: DOC,
     selectedId: null,
     slotNumbers: [],
     onSelect: () => {},
     onRemove: () => {},
     onDrop,
-  })));
+  }));
 };
 
 const driveFrames = (frames: number): number => {

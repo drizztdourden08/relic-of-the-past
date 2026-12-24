@@ -14,10 +14,18 @@ enum {
 
 // The Japanese byte length of every table the Japanese screens read. A table of another length is not
 // the Japanese layout, so the US screens keep running.
-static const struct { uint8 id; uint16 len; } kJaTables[] = {
-  {kLangTbl_SelectFileFunc3, 301}, {kLangTbl_CopyBlinkTab, 193}, {kLangTbl_CopyBlinkTab1, 71},
-  {kLangTbl_CopyTargetTab0, 125}, {kLangTbl_CopyTargetTab2, 57}, {kLangTbl_KillTab, 301},
-  {kLangTbl_KillTab2, 81}, {kLangTbl_NameGrid, 320},
+static const struct {
+  uint8 id;
+  uint16 len;
+} kJaTables[] = {
+  {kLangTbl_SelectFileFunc3, 301},
+  {kLangTbl_CopyBlinkTab, 193},
+  {kLangTbl_CopyBlinkTab1, 71},
+  {kLangTbl_CopyTargetTab0, 125},
+  {kLangTbl_CopyTargetTab2, 57},
+  {kLangTbl_KillTab, 301},
+  {kLangTbl_KillTab2, 81},
+  {kLangTbl_NameGrid, 320},
 };
 
 // The faerie on each Japanese screen, by (main_module_index, submodule_index), one spot per cursor

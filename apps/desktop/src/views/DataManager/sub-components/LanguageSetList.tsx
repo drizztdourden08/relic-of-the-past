@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { HookshopChip } from '@app/compounds/HookshopChip';
-import { Icon, IconButton, EmptyState, Spinner, Stack } from '@drizztdourden08/tessera/primitives';
+import { HookshopEmpty } from '@app/views/Store/sub-components/HookshopEmpty';
+import { Icon, IconButton, Spinner, Stack } from '@drizztdourden08/tessera/primitives';
 import { ListItemRow } from '@drizztdourden08/tessera/composites';
 import { LANGUAGE_ORIGIN_ICONS } from './language-origin-icons.constants';
 import type { LanguageSetListProps } from './LanguageSetList.type';
@@ -13,7 +14,9 @@ const LanguageSetList = (props: LanguageSetListProps) => {
   return (
     <Stack gap="xs">
       {loading && <Spinner />}
-      {!loading && sets.length === 0 && <EmptyState message={t('data-manager:language-set-list.no-languages-extracted-yet')} />}
+      {!loading && sets.length === 0 && (
+        <HookshopEmpty message={t('data-manager:language-set-list.no-languages-extracted-yet')} kind="language" />
+      )}
       {sets.map((set) => (
         <ListItemRow
           key={set.id}

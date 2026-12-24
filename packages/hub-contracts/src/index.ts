@@ -1,6 +1,7 @@
 /* @layer package @kind barrel */
 export { parseManifest } from './edit/parse-manifest';
 export * from './public-api/hub';
+export * from './public-api/hud-pack';
 export { isRspManifest } from './link-sprites/parse-rsp/is-rsp-manifest';
 export { MANIFEST_ENTRY, PREVIEW_ENTRY, RSP_VERSION, SHEET_ENTRY } from './link-sprites/rsp.constants';
 export type { RspExtras, RspManifest, RspSource } from './link-sprites/rsp.type';

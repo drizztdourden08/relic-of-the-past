@@ -1,24 +1,11 @@
 /* @layer renderer-components @kind types */
+import type { ReactNode } from 'react';
 import type { GlyphPack } from '@rotp/input-mapping';
 import type { HudElement, HudElementSpec } from '@rotp/hud';
 
-interface ContentSectionProps {
-  node: HudElement;
-  onPatch: (patch: Partial<HudElement>) => void;
-  scope: Readonly<Record<string, number>>;
-  insideRepeat?: boolean;
-  glyphPacks: readonly GlyphPack[];
-  selectedId: string | null;
-  onSelectNode: (id: string) => void;
-}
-
 type SetElement = <T extends HudElementSpec>(patch: Partial<T>) => void;
 
-type StructuralSpec = Extract<HudElementSpec, { type: 'button' | 'countdown' | 'repeat' | 'switch' | 'spacer' }>;
-
-interface StructuralContentProps {
-  element: StructuralSpec;
-  onChange: SetElement;
+interface ContentSurroundings {
   scope: Readonly<Record<string, number>>;
   insideRepeat?: boolean;
   glyphPacks: readonly GlyphPack[];
@@ -26,4 +13,20 @@ interface StructuralContentProps {
   onSelectNode: (id: string) => void;
 }
 
-export type { ContentSectionProps, SetElement, StructuralContentProps, StructuralSpec };
+interface ContentSectionProps extends ContentSurroundings {
+  node: HudElement;
+  onPatch: (patch: Partial<HudElement>) => void;
+}
+
+interface ElementContentProps<T extends HudElementSpec = HudElementSpec> extends ContentSurroundings {
+  spec: T;
+  onChange: SetElement;
+}
+
+type ElementContent<T extends HudElementSpec = HudElementSpec> = (props: ElementContentProps<T>) => ReactNode;
+
+type ElementContentTable = {
+  readonly [K in HudElementSpec['type']]?: ElementContent<Extract<HudElementSpec, { type: K }>>;
+};
+
+export type { ContentSectionProps, ElementContent, ElementContentProps, ElementContentTable };

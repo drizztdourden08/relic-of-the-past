@@ -723,7 +723,7 @@
   "anchoredBar.docked": "De selectie staat buiten beeld.",
   "spanBar.range": "Cellen {from} tot {to}",
   "scrubRuler.label": "Liniaal",
-  "scrubRuler.valueText": "Frame {index} van {count}",
+  "scrubRuler.valueText": "Frame {frame} van {count}",
   "scrubRuler.clearBand": "Bereik wissen",
   "commandInput.pick": "Kies een opdracht",
   "commandInput.search": "Opdrachten zoeken",
@@ -814,8 +814,5 @@
   "table.groupedLine": "Gegroepeerd op: {labels}",
   "records.alsoHolds": "Bevat ook, ongewijzigd: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Sleep een bestand dat eindigt op {types}.",
-  "common.sending": "Versturen",
-  "stepper.complete": "Voltooid",
-  "stepper.notStarted": "Niet begonnen"
+  "paths.notType": "Sleep een bestand dat eindigt op {types}."
 }

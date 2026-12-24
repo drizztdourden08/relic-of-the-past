@@ -18,4 +18,9 @@ type PackInstaller = {
   settleName?: (installedName: string, ownName: string, files: FileStore) => Promise<string>;
 };
 
-export type { InstallProgress, PackInstaller };
+type FolderPackActions = {
+  importPack: (files: FileStore, bytes: Uint8Array) => Promise<{ id: string }>;
+  removePack: (files: FileStore, id: string) => Promise<void>;
+};
+
+export type { FolderPackActions, InstallProgress, PackInstaller };

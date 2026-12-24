@@ -6,6 +6,7 @@
   "documents.tooLarge": "ファイルがパックの上限を超えています",
   "hub.signIn.cannotStore": "このシステムではサインイン情報を暗号化して保持できません。",
   "hub.token.noContext": "サインインストアの準備がまだできていません。",
+  "hub.requestFailed": "リクエストに失敗しました ({status})",
   "msu.optimize.noManifest": "このパックにはスロットに割り当てられたものがないため、変換するものがありません。",
   "msu.optimize.toolMissing": "オーディオツールがインストールされていないため、測定も変換もできません。",
   "msu.optimize.noDecoder": "このファイルを読めるデコーダーがありません。",
@@ -28,6 +29,7 @@
   "hookshop.siteSignedOut": "この端末はサイト側でサインアウトされました。もう一度サインインしてください。",
   "hookshop.grantRefused": "フックショップの応答にパックの種類、作者、ライセンスが含まれていません。",
   "hookshop.answerUnreadable": "フックショップから、このアプリが読めない応答が返されました。",
+  "hookshop.newerKind": "このパックには、より新しいバージョンの Relic of the Past が必要です。",
   "boot.ffmpeg": "メディアツールを確認中",
   "sanctuary.report.linkSanctuary": "Sanctuary のレポート",
   "sanctuary.report.linkIssue": "GitHubの問題報告",
@@ -42,5 +44,6 @@
   "store.copyUnknownLicense": "アプリが把握していないライセンスのため、コピーは許可されません。",
   "store.duplicateFailed": "「{name}」を複製できませんでした。詳細はログにあります。",
   "store.installFailed": "このダウンロードをインストールできませんでした。詳細はログにあります。",
-  "store.uninstallFailed": "この項目を削除できませんでした。詳細はログにあります。"
+  "store.uninstallFailed": "この項目を削除できませんでした。詳細はログにあります。",
+  "hub.token.label": "サンクチュアリとフックショップのサインイン"
 }

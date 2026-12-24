@@ -1,6 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp/game-data';
-import { resolveGlyph, slotGlyph } from '@rotp/input-mapping';
+import { resolveGlyph } from '@rotp/input-mapping';
+import { packSlotGlyph } from './pack-slot-glyph';
+import { slotScope } from './slot-scope';
 import { GROUP_GLYPH_ART } from '@app/compounds/HudNodeRenderer';
 import type { GlyphSource } from '@rotp/input-mapping';
 import type { HudGlyphSpec, HudSlotContent } from '@app/compounds/HudNodeRenderer';
@@ -28,7 +30,7 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
   const glyphs = new Map<SlotIndex, GlyphSource | null>();
   const filledSlots: number[] = [];
 
-  slots.forEach((slot) => {
+  slots.forEach((slot, order) => {
     const assignment = assignments[slot.index] ?? NO_ASSIGNMENT;
     const cell = assignment.kind === 'item' ? itemCells.get(assignment.hudItem) : undefined;
     const itemSprite = assignment.kind === 'item' ? (cell?.sprite ?? null) : fixedGearSprite(assignment, swordSprite);
@@ -37,7 +39,7 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
       role: assignment.kind,
       dimmed: assignment.kind === 'none' || (assignment.kind === 'item' && !cell?.owned),
     };
-    glyphs.set(slot.index, slotGlyph(slot, packId, family, packs));
+    glyphs.set(slot.index, packSlotGlyph({ slot, order, packId, family, packs }));
     if (assignment.kind !== 'none') filledSlots.push(slot.index);
   });
 
@@ -54,7 +56,7 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
     ...slots.map((slot) => `${slot.index}=${assignmentToken(assignments[slot.index])}`),
   ].join('|');
 
-  return { slots: content, filledSlots, glyph, signature };
+  return { slots: content, filledSlots, glyph, signature, scope: slotScope(input) };
 };
 
 export { buildSlotContent };

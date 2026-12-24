@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Button, Callout, EmptyState, Icon, Stack } from '@drizztdourden08/tessera/primitives';
+import { Button, Callout, Icon, Stack } from '@drizztdourden08/tessera/primitives';
+import { HookshopEmpty } from '@app/views/Store/sub-components/HookshopEmpty';
 import type { NamesPackListProps } from './NamesPackList.type';
 import { NamesPackRow } from './NamesPackRow';
 import { ReplacePackQuestion } from './pack-work';
@@ -26,7 +27,7 @@ const NamesPackList = (props: NamesPackListProps) => {
         {t('data-manager:names-packs.import')}
       </Button>
       {importing.error && <Callout tone="danger">{importing.error}</Callout>}
-      {packs.length === 0 && <EmptyState message={t('data-manager:names-packs.none')} />}
+      {packs.length === 0 && <HookshopEmpty message={t('data-manager:names-packs.none')} kind="names" />}
       {packs.map((pack) => (
         <NamesPackRow key={pack.id} pack={pack} selected={selected === pack.id} used={usersOf(pack.id).length > 0}
           installed={isInstalled(pack.id)} onSelect={onSelect} onDelete={onDelete} />

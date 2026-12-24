@@ -34,9 +34,15 @@ enum {
   kVertical = 0x80,
   kMemset = 0x40,
   kOutBytes = 0x1000,
-  kSourceUpload = 1, kSourceName = 5, kSourceSelect = 6, kSourceCopy = 7, kSourceErase = 8,
-  kModuleSelect = 1, kModuleName = 4,
-  kGridTileRow0 = 16, kGridTileRowEnd = 24,
+  kSourceUpload = 1,
+  kSourceName = 5,
+  kSourceSelect = 6,
+  kSourceCopy = 7,
+  kSourceErase = 8,
+  kModuleSelect = 1,
+  kModuleName = 4,
+  kGridTileRow0 = 16,
+  kGridTileRowEnd = 24,
 };
 
 static uint8 g_out[kOutBytes];
@@ -178,12 +184,12 @@ static const uint8 *Translate(int screen, const uint8 *p) {
 
 static int ScreenOfSource(int source) {
   switch (source) {
-  case kSourceName: return main_module_index == kModuleName ? kSelectScreen_Name : -1;
-  case kSourceSelect: return kSelectScreen_Select;
-  case kSourceCopy: return kSelectScreen_Copy;
-  case kSourceErase: return kSelectScreen_Erase;
-  case kSourceUpload: return SelectLayout_ScreenNow();
-  default: return -1;
+    case kSourceName: return main_module_index == kModuleName ? kSelectScreen_Name : -1;
+    case kSourceSelect: return kSelectScreen_Select;
+    case kSourceCopy: return kSelectScreen_Copy;
+    case kSourceErase: return kSelectScreen_Erase;
+    case kSourceUpload: return SelectLayout_ScreenNow();
+    default: return -1;
   }
 }
 

@@ -1,0 +1,19 @@
+/* @layer renderer-hud @kind hook */
+import { useEffect, useState } from 'react';
+import { setMenuSinkReader } from '@rotp/input-mapping';
+import { createMenuReader } from '@app/input/menu-presses';
+import { createTapRelay } from './create-tap-relay';
+import type { TapRelay } from '../LayoutMenuView.type';
+
+const useMenuTaps = (): TapRelay => {
+  const [relay] = useState(createTapRelay);
+
+  useEffect(() => {
+    setMenuSinkReader(createMenuReader(relay.onTap));
+    return () => setMenuSinkReader(null);
+  }, [relay]);
+
+  return relay;
+};
+
+export { useMenuTaps };

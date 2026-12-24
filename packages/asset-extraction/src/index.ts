@@ -56,6 +56,7 @@ export { CURRENCY_SYMBOLS_FILE } from './item-sprites/currency-symbols/currency-
 export type { SpriteBuffer, SpriteDef } from './item-sprites/extract-items/extract-items.type';
 export { extractSpriteBuffers } from './item-sprites/extract-items/extract-sprite-buffers';
 export { EXTRACTION_STAMP_FILE } from './item-sprites/extraction-stamp/extraction-stamp.constants';
+export type { ExtractionStamp } from './item-sprites/extraction-stamp/extraction-stamp.type';
 export { extractionVersionOf } from './item-sprites/extraction-stamp/extraction-version-of';
 export { parseExtractionStamp } from './item-sprites/extraction-stamp/parse-extraction-stamp';
 export { buildForeignIconsFile } from './item-sprites/foreign-icons/build-foreign-icons-file';

@@ -57,5 +57,6 @@
   "sprite.original": "D'origine",
   "sprite.hint": "Gérez les sprites dans Données > Studio de personnages. S'applique immédiatement.",
   "sprite.loading": "Chargement des sprites...",
-  "disabled.language-graphics": "Nécessite l'importation d'une ROM dans cette langue"
+  "disabled.language-graphics": "Nécessite l'importation d'une ROM dans cette langue",
+  "hud.layout.edit": "Modifier les dispositions"
 }

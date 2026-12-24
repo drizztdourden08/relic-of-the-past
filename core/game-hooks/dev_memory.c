@@ -17,7 +17,10 @@ enum {
   kDevMem_BadWidth = -3,    // width is not 1 or 2, or a range is longer than the buffer
 };
 
-enum { kRamSize = 0x20000, kSaveBase = 0xF000, kSaveSize = 0x500, kRangeCap = 0x1000 };
+enum { kRamSize = 0x20000,
+       kSaveBase = 0xF000,
+       kSaveSize = 0x500,
+       kRangeCap = 0x1000 };
 
 static uint8 g_range[kRangeCap];
 
@@ -25,7 +28,8 @@ static uint8 g_range[kRangeCap];
 static int Resolve(int space, int addr, int len) {
   if (!DevTeleport_Gate()) return kDevMem_GateClosed;
   if (len < 1 || len > kRangeCap) return kDevMem_BadWidth;
-  int size = space == 0 ? kRamSize : space == 1 ? kSaveSize : 0;
+  int size = space == 0 ? kRamSize : space == 1 ? kSaveSize
+                                                : 0;
   if (addr < 0 || addr > size - len) return kDevMem_OutOfRange;
   return space == 1 ? kSaveBase + addr : addr;
 }

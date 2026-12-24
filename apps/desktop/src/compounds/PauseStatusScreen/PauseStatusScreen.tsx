@@ -28,6 +28,7 @@ const PauseStatusScreen = (props: PauseStatusScreenProps) => {
         heartMode={heartMode}
         armor={armor}
         heartPieces={heartPieces}
+        lifeLabel={labels.rows.life}
         piecesLabel={labels.rows.pieces}
         scale={scale}
         spritesBase={spritesBase}

@@ -2,9 +2,18 @@
 import type { ConnectionSide, TileReq } from '@rotp/game-data';
 import type { EdgeName } from '../simulator/exit-order';
 import type { SimDoor } from '../simulation/types/interactable.type';
-import type { HandExitState, WalkDirection } from './hand-play.type';
+import type { HandExitState, SeamSide, WalkDirection } from './hand-play.type';
 
 const GRID = 64;
+const QUARTER_STEPS: readonly number[] = [0, 1, 8, 9];
+const AREA_SCREENS = 0x80;
+const QUARTER_FLOODS = 12;
+const SEAM_LANDINGS: readonly SeamSide[] = [
+  { edge: 'north', step: -8, row: [62, 63] },
+  { edge: 'south', step: 8, row: [0] },
+  { edge: 'west', step: -1, col: [62, 63] },
+  { edge: 'east', step: 1, col: [0] },
+];
 const TILE_PX = 8;
 const HITBOX_TOP_PX = 8;
 
@@ -73,8 +82,10 @@ const EXIT_DOOR_ORIGIN = 'room-door';
 const OVERWORLD_EDGE_ORIGIN = 'ow-border';
 const ENTRANCE_ORIGIN = 'ow-entrance';
 const STAIR_ORIGIN = 'room-stair';
-const TRIGGER_ORIGINS: readonly string[] = [STAIR_ORIGIN, 'fall-hole'];
-const FIRM_ORIGINS: readonly string[] = [STAIR_ORIGIN, 'fall-hole'];
+const HOLE_ORIGIN = 'fall-hole';
+const TRIGGER_ORIGINS: readonly string[] = [STAIR_ORIGIN, HOLE_ORIGIN];
+const FIRM_ORIGINS: readonly string[] = [STAIR_ORIGIN, HOLE_ORIGIN];
+const LIFT_NEED = 'lift.';
 
 const GLOVE_ITEMS: readonly TileReq[] = ['lift.2', 'lift.3'];
 
@@ -87,9 +98,11 @@ const SLOT_ITEMS: ReadonlyArray<{ slot: number; item: TileReq }> = [
 const NEIGHBOUR_STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
 
 export {
-  DOORWAY_ORIGIN, DOOR_BACKS, DOOR_DEPTH, DOOR_NEEDS, DOOR_ORIGINS, DOOR_RING, DOOR_SIDE, DOOR_SPAN, DOOR_STATES,
-  ENTRANCE_BACKS, ENTRANCE_ORIGIN, EXIT_DOOR_ORIGIN, FIRM_ORIGINS, FIRM_TESTS, GLOVE_ITEMS, GRID, HALF_ROOM, HITBOX_TOP_PX, HOP_STEPS,
-  LANE_BACKS, LANE_CENTRE, NEIGHBOUR_STEPS, OUTER_BAND_FAR, OUTER_BAND_NEAR, OVERWORLD_EDGE_ORIGIN,
+  AREA_SCREENS, DOORWAY_ORIGIN, DOOR_BACKS, DOOR_DEPTH, DOOR_NEEDS, DOOR_ORIGINS, DOOR_RING, DOOR_SIDE, DOOR_SPAN,
+  DOOR_STATES,
+  ENTRANCE_BACKS, ENTRANCE_ORIGIN, EXIT_DOOR_ORIGIN, FIRM_ORIGINS, FIRM_TESTS, GLOVE_ITEMS, GRID, HALF_ROOM, HITBOX_TOP_PX,
+  HOLE_ORIGIN, HOP_STEPS, LANE_BACKS, LANE_CENTRE, LIFT_NEED, NEIGHBOUR_STEPS, OUTER_BAND_FAR, OUTER_BAND_NEAR,
+  OVERWORLD_EDGE_ORIGIN, QUARTER_FLOODS, QUARTER_STEPS, SEAM_LANDINGS,
   SIDE_WALK, SLOT_ITEMS, SOUTH_STAIR_BAND, STAIR_ORIGIN, STAND_BACKS, STAND_RING, STAND_SIDES, TILE_PX,
   TRIGGER_ORIGINS, UNREACHED, WALK_STEP,
 };

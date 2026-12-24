@@ -1,15 +1,18 @@
 /* @layer renderer-components @kind component */
-import { EnhancedPauseView, PauseMenuView } from '../../../hud';
+import { EnhancedPauseView, LayoutMenuView, PauseMenuView } from '../../../hud';
+import { usePlayableMenus } from '../../../hud/layout-menu';
 import { usePauseMenuStore } from '../../../stores/pause-menu-store';
 import { useGameUIStore } from '../../../stores/game-ui-store';
 import { MENU_TRANSITION_MS } from '../GameOverlay.constants';
 import type { PauseLayerProps } from '../GameOverlay.type';
 
 const PauseLayer = ({ enhancedRenderable, slide }: PauseLayerProps) => {
-  const pauseBrowsing = usePauseMenuStore((s) => s.state.phase === 'browsing');
+  const pauseBrowsing = usePauseMenuStore((s) => s.state.phase === 'browsing' || s.state.phase === 'assigning');
   const hostMenuHolding = useGameUIStore((s) => s.hostMenu.holding);
   const enhancedMenuOpen = pauseBrowsing && hostMenuHolding;
+  const { menu } = usePlayableMenus();
 
+  if (enhancedRenderable && menu) return <LayoutMenuView menu={menu} />;
   if (enhancedRenderable) {
     return (
       <EnhancedPauseView

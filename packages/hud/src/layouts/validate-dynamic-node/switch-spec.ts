@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { exprAt } from './expr-at';
 import { SWITCH_KEYS } from './validate-dynamic-node.constants';
@@ -7,12 +8,12 @@ import type { Issues } from '../validate-box';
 import type { HudSwitchCase, HudSwitchSpec } from '../../types/hud-node';
 
 const caseAt = (value: unknown, path: string, ctx: NodeContext, validateNode: NodeValidator): HudSwitchCase | null => {
-  const { issues, insideRepeat } = ctx;
-  if (!isRecord(value)) { issues.push(`${path}: expected { when, node }`); return null; }
+  const { issues, context } = ctx;
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ when, node }') }); return null; }
   checkKeys(value, ['when', 'node'], path, issues);
-  const when = exprAt(value.when, `${path}.when`, issues, insideRepeat);
+  const when = exprAt(value.when, `${path}.when`, issues, context);
   const node = isRecord(value.node) ? validateNode(value.node, `${path}.node`, ctx) : null;
-  if (!isRecord(value.node)) issues.push(`${path}.node: a case needs a node`);
+  if (!isRecord(value.node)) issues.push({ path: `${path}.node`, message: ISSUE.needs('case', 'node') });
   if (when === undefined || !node) return null;
   return { when, node };
 };
@@ -22,7 +23,7 @@ const otherwiseAt = (
 ): ReturnType<NodeValidator> | undefined => {
   if (raw === undefined) return undefined;
   if (isRecord(raw)) return validate(raw);
-  issues.push(`${path}.otherwise: expected a node`);
+  issues.push({ path: `${path}.otherwise`, message: ISSUE.object('node') });
   return null;
 };
 
@@ -32,7 +33,7 @@ const switchSpec = (
   const { issues } = ctx;
   checkKeys(value, SWITCH_KEYS, path, issues);
   if (!Array.isArray(value.cases) || value.cases.length === 0) {
-    issues.push(`${path}.cases: a switch needs at least one case`);
+    issues.push({ path: `${path}.cases`, message: ISSUE.atLeastOne('case') });
     return null;
   }
   const cases = value.cases

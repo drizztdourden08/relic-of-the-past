@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind component */
 import { getCircleDataUrl } from '../../../../composites/PauseItemSlot';
+import { PausePickFrame } from '../../../../composites/PausePickFrame';
 import { HudBox } from '../../../../primitives/HudBox';
 import { HudImage } from '../../../../primitives/HudImage';
 import { HudSprite } from '../../../../primitives/HudSprite';
@@ -9,7 +10,7 @@ import { CURSOR_INSET, CURSOR_SIZE, EQUIPPED_BORDER } from './PauseGearRow.const
 import type { PauseGearRowProps } from './PauseGearRow.type';
 
 const PauseGearRow = (props: PauseGearRowProps) => {
-  const { label, cells, cursor, scale, spritesBase, onPick } = props;
+  const { label, cells, cursor, picked, scale, spritesBase, onPick } = props;
 
   const px = (n: number): number => n * scale;
 
@@ -33,7 +34,8 @@ const PauseGearRow = (props: PauseGearRowProps) => {
             outline: cell.equipped ? `${px(EQUIPPED_BORDER)}px solid ${PAUSE_FOCUS_COLOR}` : undefined,
           }}
         >
-          {index === cursor && (
+          {index === cursor && picked && <PausePickFrame size={TIER_SIZE} scale={scale} />}
+          {index === cursor && !picked && (
             <HudImage
               src={getCircleDataUrl()}
               width={px(CURSOR_SIZE)}
@@ -48,7 +50,7 @@ const PauseGearRow = (props: PauseGearRowProps) => {
               }}
             />
           )}
-          {cell.sprite && (
+          {cell.sprite && !(picked && index === cursor) && (
             <HudSprite
               src={`${spritesBase}${cell.sprite}.png`}
               width={px(TIER_SIZE)}

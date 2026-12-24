@@ -932,7 +932,7 @@ when there is one, so a round trip never grows the shape.
 
 ## packages/languages/src/sets/format-2/index.ts
 
-- Format 2 of a stored set: one `variables.json` plus a `structure` choice, with a `format` number in the header. Format 2 is the only format: a header with any other `format` is refused, never converted.
+- Format 2 of a stored set: one `variables.json` plus a `structure` choice, with a `format` number in the header, 3 or 4. A header with any other `format` is refused, never converted.
 - Rebuild on write: the set is still edited through its projected glossary and name table, so the variable list is rebuilt from that pair on every save, with the previous list merged back for the fields the pair cannot carry. A read, write, read cycle produces byte-identical files.
 - Unknown header fields survive: the known keys are laid over the header read back from disk, so a field written by a newer build is kept.
 - An unrecognised or absent `structure` falls back to the default instead of failing the read.
@@ -975,6 +975,7 @@ when there is one, so a round trip never grows the shape.
 - A `.rlang` file is one language set as a plain ZIP. `set.json` is entry 0, so a reader can identify a set from the head of the file, then the payload files follow in a fixed order.
 - Only the files a set folder is made of travel, `LICENSE.txt` included when the set has one. The notes and credits text rides in `set.json`. The ROM-extraction leftovers (`dialogue.txt`, `meta.json`) never do.
 - A header opens when it is named, its base language is known, its origin is `rom` or `custom`, it has a numeric version, and its format is not newer than this build writes.
+- The format is 3 for a set every released app reads. It is 4 when the set holds something the apps up to v0.22.4 cannot read: name variables, a name form or casing, a name the set does not define, Cyrillic letters or the opening marks of Spanish. Those apps refuse 4 with their own message and write nothing. The export works the number out again, so a set stored before the rule travels with the right one.
 
 ## packages/languages/src/sets/set-id/index.ts
 

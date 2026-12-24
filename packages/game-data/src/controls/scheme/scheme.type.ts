@@ -14,6 +14,9 @@ interface CoreBindings {
   up: InputBinding; down: InputBinding; left: InputBinding; right: InputBinding;
   pause: InputBinding; map: InputBinding;
   confirm: InputBinding; cancel: InputBinding; prevScreen: InputBinding; nextScreen: InputBinding;
+  quickMenu?: InputBinding; triggerLeft?: InputBinding; triggerRight?: InputBinding;
+  faceTop?: InputBinding; faceLeft?: InputBinding;
+  quickUp?: InputBinding; quickDown?: InputBinding; quickLeft?: InputBinding; quickRight?: InputBinding;
 }
 
 interface ModernSlot {

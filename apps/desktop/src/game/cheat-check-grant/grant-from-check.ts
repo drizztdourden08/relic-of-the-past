@@ -8,6 +8,7 @@ import { deliverItem } from '../delivery-api';
 import { markCheckCollected, grantVanilla } from '@rotp/randomizer';
 import { cheatItemGrantAllowed } from '@rotp/game-core';
 import type { CheckGrantPlan } from '@rotp/randomizer';
+import { grantOriginalOnce } from './grant-original-once';
 import { planCheckGrant } from './plan-check-grant';
 
 const grantFromCheck = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
@@ -15,6 +16,10 @@ const grantFromCheck = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
   if (plan.kind === 'blocked') return plan;
   if (plan.kind === 'vanilla') {
     grantVanilla(check);
+    return plan;
+  }
+  if (plan.kind === 'original') {
+    grantOriginalOnce(check, plan.receiveItemId);
     return plan;
   }
   if (!cheatItemGrantAllowed()) return plan;

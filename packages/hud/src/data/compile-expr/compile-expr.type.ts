@@ -12,6 +12,7 @@ interface CompileError {
   ok: false;
   message: string;
   column?: number;
+  cause?: 'empty' | 'too-long' | 'random';
 }
 
 interface CompileOk {
@@ -21,4 +22,4 @@ interface CompileOk {
 
 type CompileResult = CompileOk | CompileError;
 
-export type { CompileResult, HardenedOperators };
+export type { CompileError, CompileResult, HardenedOperators };

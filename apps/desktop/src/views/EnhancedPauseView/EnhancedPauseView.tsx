@@ -9,6 +9,7 @@ import { usePauseNavigation } from './behavior/usePauseNavigation';
 import { usePauseVitals } from './behavior/usePauseVitals';
 import { PauseButtonCluster } from './sub-components/PauseButtonCluster';
 import { PauseHeroLayer } from './sub-components/PauseHeroLayer';
+import { PAUSE_HERO_PLACE } from './EnhancedPauseView.constants';
 import { PauseScreenLayer } from './sub-components/PauseScreenLayer';
 import type { EnhancedPauseViewProps } from './EnhancedPauseView.type';
 
@@ -37,6 +38,8 @@ const EnhancedPauseView = (props: EnhancedPauseViewProps = {}) => {
     >
       <PauseHeroLayer
         active={open}
+        hero={PAUSE_HERO_PLACE}
+        view={view}
         scale={scale}
         counterTransform={open || !slideTransform ? 'translateY(0)' : `translateY(${view.h * scale}px)`}
         transition={slideTransition ?? 'none'}

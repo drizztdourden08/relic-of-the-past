@@ -8,5 +8,12 @@
   "deleteRom.confirm": "ROM löschen",
   "toast.oldText": "Der neue Text konnte nicht gebaut werden. Das Spiel startet mit dem alten Text. Grund: {reason}",
   "toast.restartNeeded": "Einige Änderungen werden erst nach einem Neustart des Spiels wirksam",
-  "toast.enhancedFallback": "Der moderne HUD-Stil benötigt ein Display im Format 16:9 oder breiter, daher ist wieder der Originalstil aktiv"
+  "toast.enhancedFallback": "Der moderne HUD-Stil benötigt ein Display im Format 16:9 oder breiter, daher ist wieder der Originalstil aktiv",
+  "openFailed.message": "{name} wurde nicht importiert. {reason}",
+  "openFailed.unreadable": "Die App konnte die Datei nicht lesen. Vielleicht wurde sie verschoben oder ein anderes Programm verwendet sie.",
+  "openFailed.wrongKind": "Diese Datei ist kein Paket, das dieses Spiel verwenden kann.",
+  "openFailed.newer": "Diese Datei wurde für eine neuere Version der App erstellt. Aktualisiere die App, um sie zu verwenden.",
+  "openFailed.tooLarge": "Diese Datei ist zu groß.",
+  "openFailed.damaged": "Diese Datei ist unvollständig oder beschädigt.",
+  "openFailed.unknown": "Die App konnte diese Datei nicht verwenden oder speichern."
 }

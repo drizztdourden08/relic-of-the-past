@@ -2,13 +2,23 @@
 import { HudBox } from '../../../primitives/HudBox';
 import { HudImage } from '../../../primitives/HudImage';
 import { HEART_TILE } from '../../../primitives/HudHeart';
+import { PauseText } from '../../../composites/PauseText';
+import { CAPTION_GLYPH } from '../HudLife.constants';
 import type { LifeCaptionProps } from '../HudLife.type';
 
 const LifeCaption = (props: LifeCaptionProps) => {
-  const { scale, spritesBase } = props;
+  const { text, scale, spritesBase } = props;
   const tile = HEART_TILE * scale;
   const shadow = scale;
   const sides = `drop-shadow(0 ${shadow}px 0 black) drop-shadow(${-shadow}px 0 0 black) drop-shadow(${shadow}px 0 0 black)`;
+
+  if (text) {
+    return (
+      <HudBox style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: tile + shadow }}>
+        <PauseText text={text} scale={scale} size={CAPTION_GLYPH} spritesBase={spritesBase} />
+      </HudBox>
+    );
+  }
 
   return (
     <HudBox style={{ display: 'flex', justifyContent: 'center', height: tile + shadow }}>

@@ -1,8 +1,8 @@
 /* @layer shared-hud @kind logic */
-import type { Issues } from './validate-box.type';
+import type { HudIssue, Issues } from '../issue-texts';
 
-const reportMissing = (raw: unknown, message: string, issues: Issues): undefined => {
-  if (raw === undefined) issues.push(message);
+const reportMissing = (raw: unknown, issue: HudIssue, issues: Issues): undefined => {
+  if (raw === undefined) issues.push(issue);
   return undefined;
 };
 

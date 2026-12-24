@@ -1,99 +1,49 @@
 /* @layer shared-hud @kind logic */
-import { BOX_KEYS, checkKeys, isRecord, numberAt, validateBox } from './validate-box';
-import { motionParts, validateFlexContainer, validateGridContainer } from './validate-container';
+import { ISSUE } from './issue-texts';
+import { BOX_KEYS, checkKeys, isRecord, validateBox } from './validate-box';
+import { motionParts, validateFlexContainer, validateGridContainer, validateRingContainer } from './validate-container';
+import { glyphSpec, slotSpec, spriteSpec } from './validate-art-nodes';
 import { repeatSpec, switchSpec } from './validate-dynamic-node';
+import { reactParts } from './validate-fields';
 import { shapeSpec } from './validate-shape-node';
 import { countdownSpec } from './validate-countdown-node';
 import { buttonSpec } from './validate-button-node';
+import { menuPartSpec } from './validate-menu-part';
 import { textSpec } from './validate-text-node';
-import { SDL_AXIS, SDL_BUTTON } from '@rotp/game-data';
-import type { HudElement, HudElementSpec, HudGlyphPosition, HudNode } from '../types/hud-node';
-import type { Issues } from './validate-box';
-import type { NodeContext } from './validate-container';
+import type { HudElement, HudElementSpec, HudNode } from '../types/hud-node';
+import type { HudElementType } from '../schema';
+import type { NodeContext } from './node-context.type';
 import type { SpecReader } from './validate-node.type';
 
-const isGlyphPosition = (value: string): value is HudGlyphPosition =>
-  value === 'DPAD' || value in SDL_BUTTON || value in SDL_AXIS;
-
-const packOf = (value: Record<string, unknown>): { pack?: string } =>
-  (typeof value.pack === 'string' ? { pack: value.pack } : {});
-
-const boxSizeAt = (value: unknown, path: string, issues: Issues): { w: number; h: number } | undefined => {
-  if (value === undefined) return undefined;
-  if (!isRecord(value)) { issues.push(`${path}: expected { w, h }`); return undefined; }
-  checkKeys(value, ['w', 'h'], path, issues);
-  const w = numberAt(value.w, `${path}.w`, issues);
-  const h = numberAt(value.h, `${path}.h`, issues);
-  if (w === undefined || h === undefined) return undefined;
-  if (w <= 0 || h <= 0) { issues.push(`${path}: both w and h must be greater than zero`); return undefined; }
-  return { w, h };
+const SPEC_READERS: Readonly<Record<HudElementType, SpecReader>> = {
+  spacer: (value, path, { issues }) => { checkKeys(value, ['type'], path, issues); return { type: 'spacer' }; },
+  glyph: glyphSpec,
+  slot: slotSpec,
+  sprite: spriteSpec,
+  text: textSpec,
+  button: (value, path, { issues }) => buttonSpec(value, path, issues),
+  shape: (value, path, { issues, context }) => shapeSpec(value, path, issues, context),
+  countdown: (value, path, { issues }) => countdownSpec(value, path, issues),
+  repeat: (value, path, ctx) => repeatSpec(value, path, ctx, validateNode),
+  switch: (value, path, ctx) => switchSpec(value, path, ctx, validateNode),
+  page: menuPartSpec('page'),
+  link: menuPartSpec('link'),
+  bar: menuPartSpec('bar'),
+  hero: menuPartSpec('hero'),
+  snapshot: menuPartSpec('snapshot'),
+  part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 
-const slotNumberAt = (raw: unknown, path: string, issues: Issues): number | null => {
-  const slot = numberAt(raw, path, issues);
-  if (slot === undefined || !Number.isInteger(slot) || slot < 1) {
-    issues.push(`${path}: a slot number is 1 or more`);
-    return null;
-  }
-  return slot;
-};
-
-const glyphSpec = (value: Record<string, unknown>, path: string, issues: Issues): HudElementSpec | null => {
-  checkKeys(value, ['type', 'position', 'slot', 'pack'], path, issues);
-  const hasPosition = value.position !== undefined;
-  if (hasPosition === (value.slot !== undefined)) {
-    issues.push(`${path}: a glyph names either a position or a slot, and exactly one of them`);
-    return null;
-  }
-  if (hasPosition) {
-    if (typeof value.position !== 'string' || !isGlyphPosition(value.position)) {
-      issues.push(`${path}.position: not an SDL position or 'DPAD': ${JSON.stringify(value.position)}`);
-      return null;
-    }
-    return { type: 'glyph', position: value.position, ...packOf(value) };
-  }
-  const slot = slotNumberAt(value.slot, `${path}.slot`, issues);
-  return slot === null ? null : { type: 'glyph', slot, ...packOf(value) };
-};
-
-const slotSpec = (value: Record<string, unknown>, path: string, issues: Issues): HudElementSpec | null => {
-  checkKeys(value, ['type', 'index'], path, issues);
-  const index = slotNumberAt(value.index, `${path}.index`, issues);
-  return index === null ? null : { type: 'slot', index };
-};
-
-const spriteSpec = (value: Record<string, unknown>, path: string, issues: Issues): HudElementSpec | null => {
-  checkKeys(value, ['type', 'file', 'box'], path, issues);
-  if (typeof value.file !== 'string' || !value.file.trim()) {
-    issues.push(`${path}.file: a sprite needs a file`);
-    return null;
-  }
-  const box = boxSizeAt(value.box, `${path}.box`, issues);
-  if (value.box !== undefined && box === undefined) return null;
-  return { type: 'sprite', file: value.file, ...(box ? { box } : {}) };
-};
-
-const specReaders = new Map<string, SpecReader>([
-  ['spacer', (value, path, { issues }) => { checkKeys(value, ['type'], path, issues); return { type: 'spacer' }; }],
-  ['glyph', (value, path, { issues }) => glyphSpec(value, path, issues)],
-  ['slot', (value, path, { issues }) => slotSpec(value, path, issues)],
-  ['sprite', (value, path, { issues }) => spriteSpec(value, path, issues)],
-  ['text', (value, path, { issues, insideRepeat }) => textSpec(value, path, issues, insideRepeat)],
-  ['button', (value, path, { issues }) => buttonSpec(value, path, issues)],
-  ['shape', (value, path, { issues, insideRepeat }) => shapeSpec(value, path, issues, insideRepeat)],
-  ['countdown', (value, path, { issues }) => countdownSpec(value, path, issues)],
-  ['repeat', (value, path, ctx) => repeatSpec(value, path, ctx, validateNode)],
-  ['switch', (value, path, ctx) => switchSpec(value, path, ctx, validateNode)],
-]);
+const specReaders = new Map<unknown, SpecReader>(Object.entries(SPEC_READERS));
 
 const elementSpec = (value: unknown, path: string, ctx: NodeContext): HudElementSpec | null => {
   if (!isRecord(value)) {
-    ctx.issues.push(`${path}: expected an element spec object`);
+    ctx.issues.push({ path, message: ISSUE.object('element') });
     return null;
   }
-  const reader = typeof value.type === 'string' ? specReaders.get(value.type) : undefined;
+  const reader = specReaders.get(value.type);
   if (reader) return reader(value, path, ctx);
-  ctx.issues.push(`${path}.type: unknown element type ${JSON.stringify(value.type)}`);
+  ctx.issues.push({ path: `${path}.type`, message: ISSUE.unknownType(value.type) });
   return null;
 };
 
@@ -102,45 +52,52 @@ const buttonDimWhenEmpty = (spec: HudElementSpec): number[] | undefined => (
 );
 
 const validateElement = (value: Record<string, unknown>, path: string, ctx: NodeContext): HudElement | null => {
-  const { issues, insideRepeat } = ctx;
+  const { issues, context } = ctx;
   checkKeys(value, [...BOX_KEYS, 'kind', 'element', 'fit'], path, issues);
   if (value.fit !== undefined && value.fit !== 'contain') {
-    issues.push(`${path}.fit: 'contain' is the only fit there is - nothing ever stretches`);
+    issues.push({ path: `${path}.fit`, message: ISSUE.containOnly() });
   }
   const spec = elementSpec(value.element, `${path}.element`, ctx);
   if (!spec) return null;
-  const motion = motionParts(value, path, issues, insideRepeat);
+  const motion = motionParts(value, path, issues, context);
   const dimWhenEmpty = buttonDimWhenEmpty(spec);
   return {
-    ...validateBox(value, path, issues, insideRepeat),
+    ...validateBox(value, path, issues, context),
     kind: 'element',
     element: spec,
     fit: 'contain',
     ...motion,
+    ...reactParts(value, path, ctx),
     ...(dimWhenEmpty ? { dimWhenEmpty } : {}),
   };
+};
+
+const validateContainer = (value: Record<string, unknown>, path: string, ctx: NodeContext): HudNode | null => {
+  const { layout } = value;
+  if (layout === 'grid') return validateGridContainer(value, path, ctx, validateNode);
+  if (layout === 'ring') return validateRingContainer(value, path, ctx, validateNode);
+  if (layout !== undefined && layout !== 'flex') {
+    ctx.issues.push({ path: `${path}.layout`, message: ISSUE.eitherGot("'flex', 'grid'", "'ring'", layout) });
+  }
+  return validateFlexContainer(value, path, ctx, validateNode);
 };
 
 const noteId = (value: Record<string, unknown>, path: string, ctx: NodeContext): void => {
   const id = value.id;
   if (typeof id !== 'string' || !id) return;
-  if (ctx.seen.has(id)) ctx.issues.push(`${path}.id: '${id}' is used more than once`);
+  if (ctx.seen.has(id)) ctx.issues.push({ path: `${path}.id`, message: ISSUE.usedTwice(id) });
   ctx.seen.add(id);
 };
 
 const validateNode = (value: unknown, path: string, ctx: NodeContext): HudNode | null => {
   if (!isRecord(value)) {
-    ctx.issues.push(`${path}: expected a node object`);
+    ctx.issues.push({ path, message: ISSUE.object('node') });
     return null;
   }
   noteId(value, path, ctx);
-  if (value.kind === 'container') {
-    return value.layout === 'grid'
-      ? validateGridContainer(value, path, ctx, validateNode)
-      : validateFlexContainer(value, path, ctx, validateNode);
-  }
+  if (value.kind === 'container') return validateContainer(value, path, ctx);
   if (value.kind === 'element') return validateElement(value, path, ctx);
-  ctx.issues.push(`${path}.kind: expected 'container' or 'element', got ${JSON.stringify(value.kind)}`);
+  ctx.issues.push({ path: `${path}.kind`, message: ISSUE.eitherGot("'container'", "'element'", value.kind) });
   return null;
 };
 

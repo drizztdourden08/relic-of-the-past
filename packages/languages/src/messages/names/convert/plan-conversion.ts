@@ -8,21 +8,21 @@ import type { ConversionPlan, NameMatch, NameSearch } from './convert.type';
 import { onePerPlace } from './one-per-place';
 import { outsideSplit } from './outside-split';
 import { scanBreak } from './scan-break';
-import type { NameSplit } from './scan-break.type';
 import { scanText } from './scan-text';
 import { searchPhrases } from './search-phrases';
 import { WORD_HABITS } from './words';
 
 const matchesOf = (entry: DialogueEntry, search: NameSearch): NameMatch[] => {
   const found: NameMatch[] = [];
-  const splits: NameSplit[] = [];
+  const splits: NameMatch[] = [];
   entry.tokens.forEach((token, tokenIndex) => {
-    if (token.t === 'text') found.push(...scanText({ entryId: entry.id, tokenIndex }, token.v, search));
-    const site = token.t === 'break' ? breakSite(entry, tokenIndex) : null;
+    if (token.t !== 'text') return;
+    found.push(...scanText({ entryId: entry.id, tokenIndex }, token.v, search));
+    const site = breakSite(entry, tokenIndex);
     const split = site === null ? null : scanBreak(site, search);
     if (!split) return;
     splits.push(split);
-    found.push(split.match);
+    found.push(split);
   });
   return onePerPlace(found).filter((match) => splits.every((split) => outsideSplit(split, match)));
 };

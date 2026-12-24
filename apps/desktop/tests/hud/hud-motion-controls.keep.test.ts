@@ -10,8 +10,9 @@ import {
   drivenProperties, mergeTransition, TRANSITION_PROPERTIES,
 } from '@app/hud-layout-editing/transition-edits';
 import { validateTransition, validateAnimations, collectReflowWarnings, easingFn, sampleKeyframes } from '@rotp/hud';
-import type { HudAnimationKeyframe, HudFlexContainer, HudNode } from '@rotp/hud';
+import type { HudAnimationKeyframe, HudFlexContainer, HudNode, Issues } from '@rotp/hud';
 import { required } from '@rotp/asset-extraction/testing';
+import { issueLines } from './issue-lines';
 
 const SCOPE = { life_current: 8 };
 const TWO: HudAnimationKeyframe[] = [{ at: 0, value: 1 }, { at: 1, value: 1.1 }];
@@ -78,8 +79,8 @@ describe('KeyframeTrack: dragging a diamond', { tags: ['critical'] }, () => {
 });
 
 describe('EasingPicker: exactly the strings the engine accepts', { tags: ['critical'] }, () => {
-  const issuesFor = (easing: string): string[] => {
-    const issues: string[] = [];
+  const issuesFor = (easing: string): Issues => {
+    const issues: Issues = [];
     validateAnimations(
       [{ property: 'scale', keyframes: TWO, duration: 300, loop: 'none', easing }], 'a', issues,
     );
@@ -145,16 +146,16 @@ describe('Transitions and enter/exit', { tags: ['critical'] }, () => {
   });
 
   it('writes an ENTER-ONLY transition that the validator accepts', () => {
-    const issues: string[] = [];
+    const issues: Issues = [];
     const value = mergeTransition(undefined, { exit: { properties: ['scale'], duration: 120 } });
     expect(validateTransition(value, 't', issues)).toBeDefined();
     expect(issues).toEqual([]);
   });
 
   it('still refuses a transition holding nothing at all', () => {
-    const issues: string[] = [];
+    const issues: Issues = [];
     expect(validateTransition({ properties: [], duration: 200 }, 't', issues)).toBeUndefined();
-    expect(issues.join(' ')).toContain('at least one property');
+    expect(issueLines(issues).join(' ')).toContain('at least one property');
   });
 });
 

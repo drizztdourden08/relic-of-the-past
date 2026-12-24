@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind barrel */
 export { deleteRom } from './delete-rom';
 export { getRomInfo } from './get-rom-info';
+export { getRomLanguage } from './get-rom-language';
 export { importFile } from './import-file';
 export { importPicked } from './import-picked';
 export { importUrl } from './import-url';

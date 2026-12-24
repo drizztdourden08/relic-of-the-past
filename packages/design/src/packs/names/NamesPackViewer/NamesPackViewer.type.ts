@@ -8,17 +8,19 @@ type NamesPackViewerWords = {
   same: string;
   added: (label: string) => string;
   changed: (original: string) => string;
+  menuOnly: (original: string) => string;
 };
 
 type NamesPackViewerProps = {
   pack: NamePack;
-  words?: NamesPackViewerWords;
+  words: NamesPackViewerWords;
 };
 
 type RenameRow = {
   key: string;
   label: string;
   value: string;
+  menuOnly: boolean;
   original: string | null;
   isNew: boolean;
 };

@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind data */
 import { checkLocationTool } from './check-location-tool';
 import { currentScreenTool } from './current-screen-tool';
+import { exclusiveTool } from './dev-tools/exclusive-tool';
 import { gameStateTool } from './game-state-tool';
 import {
   actionTool, clearScreenTool, collectItemsTool, goThroughExitTool, invincibleTool, itemUseTool, listExitsTool,
@@ -14,11 +15,15 @@ import { statusSetTool } from './status-set-tool';
 import { teleportTool } from './teleport-tool';
 import { writeMemoryTool } from './write-memory-tool';
 
+const DRIVING_TOOLS = [
+  teleportTool, pressTool, standAtExitTool, goThroughExitTool, walkToTool, collectItemsTool, clearScreenTool,
+  itemUseTool, actionTool, waitUntilTool, saveStateTool,
+];
+
 const APP_MCP_TOOLS = [
-  currentScreenTool, checkLocationTool, teleportTool, gameStateTool, readMemoryTool, writeMemoryTool, statusGetTool,
-  statusSetTool, pressTool, listExitsTool, standAtExitTool, goThroughExitTool, walkToTool, listItemsTool,
-  listSpritesTool, listObjectsTool, collectItemsTool, clearScreenTool, itemUseTool, actionTool, invincibleTool,
-  screenshotTool, waitUntilTool, saveStateTool,
+  currentScreenTool, checkLocationTool, gameStateTool, readMemoryTool, writeMemoryTool, statusGetTool, statusSetTool,
+  listExitsTool, listItemsTool, listSpritesTool, listObjectsTool, invincibleTool, screenshotTool,
+  ...DRIVING_TOOLS.map(exclusiveTool),
 ];
 
 export { APP_MCP_TOOLS };

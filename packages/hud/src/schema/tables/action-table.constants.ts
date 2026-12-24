@@ -1,0 +1,62 @@
+/* @layer shared-hud @kind constants */
+import type { HudActionTable } from '../schema.type';
+
+const ACTION_TABLE: HudActionTable = {
+  pick: { label: { key: 'hud:schema.action.pick' }, note: { key: 'hud:schema.action.pick.note' }, fields: {} },
+  use: { label: { key: 'hud:schema.action.use' }, fields: {} },
+  wear: { label: { key: 'hud:schema.action.wear' }, fields: {} },
+  assign: {
+    label: { key: 'hud:schema.action.assign' },
+    note: { key: 'hud:schema.action.assign.note' },
+    fields: {
+      slot: {
+        type: 'value', group: 'buttons', min: 1, label: { key: 'hud:schema.action.slot' },
+        note: { key: 'hud:schema.action.slot.note' },
+      },
+    },
+  },
+  unassign: { label: { key: 'hud:schema.action.unassign' }, fields: {} },
+  'stop-assigning': { label: { key: 'hud:schema.action.stop-assigning' }, fields: {} },
+  page: {
+    label: { key: 'hud:schema.action.page' },
+    fields: { to: { type: 'page', group: 'buttons', required: true, label: { key: 'hud:schema.action.to-page' } } },
+  },
+  'step-page': {
+    label: { key: 'hud:schema.action.step-page' },
+    note: { key: 'hud:schema.action.step-page.note' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+      level: {
+        type: 'integer', group: 'buttons', min: 0, max: 8, label: { key: 'hud:schema.level' },
+        note: { key: 'hud:schema.level.note' },
+      },
+      wrap: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.wrap' } },
+    },
+  },
+  focus: {
+    label: { key: 'hud:schema.action.focus' },
+    fields: { to: { type: 'node', group: 'buttons', required: true, label: { key: 'hud:schema.action.to-node' } } },
+  },
+  'step-sort': {
+    label: { key: 'hud:schema.action.step-sort' },
+    fields: {
+      list: {
+        type: 'list-ref', group: 'buttons', required: true, default: 'items', label: { key: 'hud:schema.action.list' },
+      },
+    },
+  },
+  save: { label: { key: 'hud:schema.action.save' }, fields: {} },
+  'save-quit': { label: { key: 'hud:schema.action.save-quit' }, fields: {} },
+  options: {
+    label: { key: 'hud:schema.action.options' },
+    fields: {
+      to: {
+        type: 'app-page', group: 'buttons', default: 'game/picture', label: { key: 'hud:schema.action.to-settings' },
+        note: { key: 'hud:schema.action.to-settings.note' },
+      },
+    },
+  },
+  close: { label: { key: 'hud:schema.action.close' }, fields: {} },
+};
+
+export { ACTION_TABLE };

@@ -2,7 +2,8 @@
 import { afterEach } from 'vitest';
 import { act, createElement as h, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { PlatformContext } from '@drizztdourden08/brock-react';
+import { I18nProvider, PlatformContext } from '@drizztdourden08/brock-react';
+import { i18n } from './test-i18n';
 import { WINDOWS_PLATFORM } from './windows-platform';
 
 interface MountHarnessOptions {
@@ -30,8 +31,10 @@ const createMountHarness = (options: MountHarnessOptions = {}) => {
   if (noopResizeObserver) (globalThis as { ResizeObserver?: unknown }).ResizeObserver = NoopResizeObserver;
   let mounted: { root: Root; host: HTMLElement } | null = null;
 
+  const worded = (node: ReactNode): ReactNode => h(I18nProvider, { i18n, document: false, children: node });
+
   const wrap = (node: ReactNode): ReactNode =>
-    (platform ? h(PlatformContext.Provider, { value: WINDOWS_PLATFORM }, node) : node);
+    worded(platform ? h(PlatformContext.Provider, { value: WINDOWS_PLATFORM }, node) : node);
 
   const mount = (node: ReactNode): void => {
     const host = document.createElement('div');

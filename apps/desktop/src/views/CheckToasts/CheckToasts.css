@@ -78,3 +78,13 @@
   color: var(--notice-player, var(--c-secondary-bright));
   font-weight: var(--weight-semi);
 }
+
+.play-area-notice--bare {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+  animation: none;
+}

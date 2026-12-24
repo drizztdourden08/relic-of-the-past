@@ -12,12 +12,26 @@
 #include "src/sprite.h"
 
 enum {
-  kColPx = 0x10, kScrollMask = 0x1ff,
-  kTimerHold = 0x30, kTimerCap = 0x31, kTimerStep = 4,
-  kSlots = 6, kBoxRowVram = 0x20, kBoxPalette = 0x1c00, kBottomTile = 0x10,
-  kBarSprites = 26, kBarX0 = 0x18, kBarTile = 0x2e, kBarAttr = 0x3c, kCursorTile = 0x29, kCursorAttr = 0x0c,
-  kSoundPick = 0x2b, kSoundRefuse = 0x3c,
-  kPadDirections = 0x0f, kPadStart = 0x10, kPadAB = 0xc0,
+  kColPx = 0x10,
+  kScrollMask = 0x1ff,
+  kTimerHold = 0x30,
+  kTimerCap = 0x31,
+  kTimerStep = 4,
+  kSlots = 6,
+  kBoxRowVram = 0x20,
+  kBoxPalette = 0x1c00,
+  kBottomTile = 0x10,
+  kBarSprites = 26,
+  kBarX0 = 0x18,
+  kBarTile = 0x2e,
+  kBarAttr = 0x3c,
+  kCursorTile = 0x29,
+  kCursorAttr = 0x0c,
+  kSoundPick = 0x2b,
+  kSoundRefuse = 0x3c,
+  kPadDirections = 0x0f,
+  kPadStart = 0x10,
+  kPadAB = 0xc0,
 };
 
 static uint16 *NameWord(int slot) {
@@ -31,7 +45,8 @@ static uint16 ScrollTarget(uint16 origin) {
 // select_file.c kNamePlayer_Tab1 read at the timer's stage: 1 px, then 2, then 4 once held long.
 static int ScrollStep(int timer) {
   int stage = (timer - 1) >> 2;
-  int size = stage < 8 ? 1 : stage < 12 ? 2 : 4;
+  int size = stage < 8 ? 1 : stage < 12 ? 2
+                                        : 4;
   return selectfile_var10 ? -size : size;
 }
 
@@ -121,21 +136,21 @@ bool NameGrid_HandleInput(uint8 cell, uint16 box_vram, int box_step) {
       return true;
     sound_effect_1 = kSoundPick;
     switch (cell) {
-    case kNameCellBack:
-      selectfile_var4 = selectfile_var4 ? selectfile_var4 - 1 : kSlots - 1;
-      return true;
-    case kNameCellForward:
-      if (++selectfile_var4 == kSlots)
-        selectfile_var4 = 0;
-      return true;
-    case kNameCellNone:
-      return true;
-    case kNameCellEnd:
-      break;
-    default:
-      PickLetter(cell == kNameCellBlank ? kJaNameBlank : (uint16)(((cell & 0xf0) << 1 | (cell & 0xf)) | kJaNameMark),
-                 box_vram, box_step);
-      return true;
+      case kNameCellBack:
+        selectfile_var4 = selectfile_var4 ? selectfile_var4 - 1 : kSlots - 1;
+        return true;
+      case kNameCellForward:
+        if (++selectfile_var4 == kSlots)
+          selectfile_var4 = 0;
+        return true;
+      case kNameCellNone:
+        return true;
+      case kNameCellEnd:
+        break;
+      default:
+        PickLetter(cell == kNameCellBlank ? kJaNameBlank : (uint16)(((cell & 0xf0) << 1 | (cell & 0xf)) | kJaNameMark),
+                   box_vram, box_step);
+        return true;
     }
   }
   return !HandToVendoredEnd();

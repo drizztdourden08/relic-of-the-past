@@ -20,7 +20,11 @@
 #include "dev_teleport.h"
 #include "src/sprite.h"
 
-enum { kSpriteSlots = 16, kChestSlots = 6, kReach = 40, kChestAttr = 0x58, kChestOpenBit = 0x100 };
+enum { kSpriteSlots = 16,
+       kChestSlots = 6,
+       kReach = 40,
+       kChestAttr = 0x58,
+       kChestOpenBit = 0x100 };
 
 // Offsets from the spot under a chest at which the game's A test still finds it
 // (Link_HandleLiftables probes 7 pixels right of Link's corner and 6 below it).

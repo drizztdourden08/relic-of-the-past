@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { useExtraArmorPct } from './useExtraArmorPct';
 import { useHud } from '../../../hooks/useHud';
 import { HEALTH_PER_HEART, SILVER_ARROW_TIER } from '../HudLayoutView.constants';
 import type { VitalsContent } from '../HudLayoutView.type';
@@ -9,6 +10,7 @@ import type { VitalsContent } from '../HudLayoutView.type';
 const useVitalsContent = (scale: number): VitalsContent => {
   const { data, config } = useHud(scale);
   const armor = useGameUIStore((s) => s.equipment.armor);
+  const extraArmorPct = useExtraArmorPct();
   const { heartMode, showMaxInYellow } = useHudSettingsStore();
   const { spritesBase } = config;
 
@@ -18,6 +20,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
       healthCapacity: data.healthCapacity,
       heartMode,
       armor,
+      extraArmorPct,
       magic: data.magicPower,
       halfMagic: data.halfMagic,
       bombs: data.bombs,
@@ -32,7 +35,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
     },
     hearts: Math.floor(data.healthCapacity / HEALTH_PER_HEART),
     spritesBase,
-  }), [armor, data, heartMode, showMaxInYellow, spritesBase]);
+  }), [armor, data, extraArmorPct, heartMode, showMaxInYellow, spritesBase]);
 };
 
 export { useVitalsContent };

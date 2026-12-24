@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys } from './check-keys';
 import { isRecord } from './is-record';
 import type { Issues } from './validate-box.type';
@@ -8,7 +9,7 @@ const widthHeightAt = <T>(
 ): { w?: T; h?: T } | undefined => {
   if (value === undefined) return undefined;
   if (!isRecord(value)) {
-    issues.push(`${path}: expected { w?, h? }`);
+    issues.push({ path, message: ISSUE.shape('{ w?, h? }') });
     return undefined;
   }
   checkKeys(value, ['w', 'h'], path, issues);

@@ -20,6 +20,7 @@ const holdStep = async (pad: Pad, watch: () => WatchLook, { phase, mask, frames 
     const { stop, waited } = watch();
     ran += chunk + waited;
     if (stop) return { stop, phase, ran };
+    if (pad.isOutOfTime() && left > chunk) return { stop: 'time-limit', phase, ran };
   }
   return { stop: null, phase, ran };
 };

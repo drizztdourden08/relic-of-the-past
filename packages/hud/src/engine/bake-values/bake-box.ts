@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { bakeAnimation } from './bake-animation';
 import { bakeExtent } from './bake-extent';
+import { bakeFocus } from './bake-focus';
 import { bakeStyle } from './bake-style';
 import { bakeTransition } from './bake-transition';
 import { bakeValue } from './bake-value';
@@ -37,6 +38,7 @@ const bakeBox = (node: HudNode, scope: Scope): Partial<HudBox> => ({
   ...(node.visible !== undefined
     ? { visible: typeof node.visible === 'boolean' ? node.visible : bakeValue(node.visible, scope) }
     : {}),
+  ...(node.focus ? { focus: bakeFocus(node.focus, scope) } : {}),
   ...(node.style ? { style: bakeStyle(node.style, scope) } : {}),
   ...(node.animation ? { animation: node.animation.map((a) => bakeAnimation(a, scope)) } : {}),
   ...(node.transition ? { transition: bakeTransition(node.transition, scope) } : {}),

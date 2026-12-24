@@ -35,7 +35,10 @@ typedef struct {
 } SpecialEntry;
 
 static const SpecialEntry kSpecial[4] = {
-  { 0x180, 0x00, 8 }, { 0x181, 0x2d, 2 }, { 0x182, 0x0f, 8 }, { 0x189, 0x182, 8 },
+  {0x180, 0x00, 8},
+  {0x181, 0x2d, 2},
+  {0x182, 0x0f, 8},
+  {0x189, 0x182, 8},
 };
 
 // The screen that names the area |screen| is part of: member screens of a large area share
@@ -99,8 +102,7 @@ static int LoadSpecial(const SpecialEntry *e) {
 }
 
 static bool IsOnArea(int screen) {
-  return !player_is_indoors && main_module_index == MODULE_OVERWORLD &&
-         overworld_screen_index == AreaHead(screen);
+  return !player_is_indoors && main_module_index == MODULE_OVERWORLD && overworld_screen_index == AreaHead(screen);
 }
 
 // Teleports Link to an overworld screen. |screen| is 0x00-0x3f (light world), 0x40-0x7f

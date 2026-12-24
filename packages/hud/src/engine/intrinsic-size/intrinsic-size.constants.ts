@@ -18,6 +18,11 @@ const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   countdown: COUNTDOWN_SIZE,
   repeat: EMPTY_SIZE,
   switch: EMPTY_SIZE,
+  page: EMPTY_SIZE,
+  part: EMPTY_SIZE,
+  link: EMPTY_SIZE,
+  bar: EMPTY_SIZE,
+  snapshot: EMPTY_SIZE,
 };
 
 export { FIXED_SIZES, HEART_SHAPE_SIZE, TILE, TILE_SIZE };

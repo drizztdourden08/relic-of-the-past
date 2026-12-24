@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Box, Field, Icon, Pressable, Text } from '@drizztdourden08/tessera/primitives';
 import { NumberCell } from './NumberCell';
 import { compactEdges } from '@app/hud-layout-editing/offset';
+import { SIDE_NAMES } from '@app/hud-layout-editing/value-names';
 import { OFFSET_SIDES, SIDES } from './BoxModelField.constants';
 import type { Edges } from '@rotp/hud';
 import type { BoxModelFieldProps, Side } from './BoxModelField.type';
@@ -24,7 +25,6 @@ const BoxModelField = (props: BoxModelFieldProps) => {
     onPadding(next === undefined ? undefined : { top: next, right: next, bottom: next, left: next });
   };
 
-  const readOnlyMargin = (side: Side): boolean => marginLocked || OFFSET_SIDES.includes(side);
   const marginNote = marginLocked
     ? t('hud-editor:box-model-field.note.screen')
     : t('hud-editor:box-model-field.note.offset');
@@ -37,10 +37,10 @@ const BoxModelField = (props: BoxModelFieldProps) => {
           <NumberCell
             key={side}
             className={`hud-box-model__edge hud-box-model__edge--${side}`}
-            label={t('hud-editor:box-model-field.cell.margin', { side })}
+            label={t('hud-editor:box-model-field.cell.margin', { side: t(SIDE_NAMES[side]) })}
             value={margin?.[side]}
-            readOnly={readOnlyMargin(side)}
-            title={readOnlyMargin(side) ? marginNote : undefined}
+            readOnly={marginLocked}
+            title={marginLocked || OFFSET_SIDES.includes(side) ? marginNote : undefined}
             onChange={(next) => onMargin(edgeWith(margin, side, next))}
           />
         ))}
@@ -51,7 +51,7 @@ const BoxModelField = (props: BoxModelFieldProps) => {
             <NumberCell
               key={side}
               className={`hud-box-model__edge hud-box-model__edge--${side}`}
-              label={t('hud-editor:box-model-field.cell.padding', { side })}
+              label={t('hud-editor:box-model-field.cell.padding', { side: t(SIDE_NAMES[side]) })}
               value={padding?.[side]}
               onChange={(next) => setPad(side, next)}
             />

@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Position of the rupee, bomb, arrow, and key counters relative to the screen.",
   "hud-countdown-style.label": "Countdown Timer",
   "hud-countdown-style.description": "How the countdown for timed events, such as the digging game or the super bomb, is drawn.",
+  "hud-streamer-mode.label": "Streamer Mode",
+  "hud-streamer-mode.description": "Hides server addresses, room codes and other players' names over the game. The Relic HUD moves to a panel beside the picture.",
   "section.hud-dialog.title": "Dialog Box",
   "section.hud-dialog-box.title": "Box",
   "dialog-box.label": "Box",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "Map Labels",
   "lang-map-labels.description": "Dungeon map and floor labels in the language. Off shows the US graphics.",
   "lang-ending-credits.label": "Ending and Credits",
-  "lang-ending-credits.description": "Ending captions and credits in the language. Off shows the US graphics."
+  "lang-ending-credits.description": "Ending captions and credits in the language. Off shows the US graphics.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "The Modern HUD layout the game shows. It is kept with the active control profile."
 }

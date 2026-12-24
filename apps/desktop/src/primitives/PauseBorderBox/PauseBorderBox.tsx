@@ -1,10 +1,11 @@
 /* @layer renderer-hud @kind component */
 import { outlineFilter } from '../HudSprite';
+import { BLACK_FILL } from './PauseBorderBox.constants';
 import type { PauseBorderBoxProps } from './PauseBorderBox.type';
 import './PauseBorderBox.css';
 
 const PauseBorderBox = (props: PauseBorderBoxProps) => {
-  const { color, cols, rows, scale, spritesBase, atOrigin = false, className, style, children } = props;
+  const { color, cols, rows, scale, spritesBase, atOrigin = false, fill = BLACK_FILL, className, style, children } = props;
   const classes = ['pause-panel', atOrigin && 'pause-panel--at-origin', className].filter(Boolean).join(' ');
   const T = Math.round(8 * scale);
   const totalW = (cols + 2) * T;
@@ -31,7 +32,7 @@ const PauseBorderBox = (props: PauseBorderBoxProps) => {
 
   return (
     <div className={classes} style={{ width: totalW, height: totalH, ...style }}>
-      <div style={{ background: 'black', position: 'absolute', inset: bgInset }} />
+      <div style={{ ...fill, position: 'absolute', inset: bgInset }} />
       <div className="pause-panel__content" style={{
         position: 'absolute',
         top: T,

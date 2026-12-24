@@ -13,7 +13,7 @@ import { PackNames } from './sub-components/PackNames';
 
 const NameLayers = ({ packId, packs, onSetCreated }: NameLayersProps) => {
   const t = useT();
-  const { profiles, profile, setProfileId, order, add, remove, raise, changed } = useLayerOrder(packId);
+  const { profiles, profile, setProfileId, order, add, remove, raise, changed } = useLayerOrder(packId, packs);
   const { setName, setBase, report, coverage, loading } = useLayerState(profile?.language, order, packs);
   const { busy, status, apply, copyToSet } = useLayerActions({ profile, order, onSetCreated });
   const { trackerNames, setTrackerNames } = useTrackerNames(profile?.id ?? null);

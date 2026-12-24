@@ -6,6 +6,7 @@
   "documents.tooLarge": "Die Datei ist größer als ein Paket sein darf",
   "hub.signIn.cannotStore": "Dieses System kann eine Anmeldung nicht verschlüsselt speichern.",
   "hub.token.noContext": "Der Anmeldespeicher ist noch nicht bereit.",
+  "hub.requestFailed": "Anfrage fehlgeschlagen ({status})",
   "msu.optimize.noManifest": "Nichts in diesem Paket ist einem Slot zugeordnet, daher gibt es nichts zu konvertieren.",
   "msu.optimize.toolMissing": "Das Audiowerkzeug ist nicht installiert, daher kann nichts gemessen oder konvertiert werden.",
   "msu.optimize.noDecoder": "Kein Decoder konnte diese Datei lesen.",
@@ -28,6 +29,7 @@
   "hookshop.siteSignedOut": "Dieses Gerät wurde auf der Website abgemeldet. Melde dich erneut an.",
   "hookshop.grantRefused": "Der Hookshop hat ohne Art, Autor oder Lizenz des Pakets geantwortet.",
   "hookshop.answerUnreadable": "Der Hookshop hat mit etwas geantwortet, das diese App nicht lesen kann.",
+  "hookshop.newerKind": "Dieses Paket braucht eine neuere Version von Relic of the Past.",
   "boot.ffmpeg": "Medienwerkzeug wird angemeldet",
   "sanctuary.report.linkSanctuary": "Sanctuary-Bericht",
   "sanctuary.report.linkIssue": "GitHub-Issue",
@@ -42,5 +44,6 @@
   "store.copyUnknownLicense": "Seine Lizenz ist der App nicht bekannt, daher erlaubt sie keine Kopien.",
   "store.duplicateFailed": "\"{name}\" konnte nicht dupliziert werden. Einzelheiten stehen im Protokoll.",
   "store.installFailed": "Dieser Download konnte nicht installiert werden. Einzelheiten stehen im Protokoll.",
-  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll."
+  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll.",
+  "hub.token.label": "Anmeldung bei Sanctuary und Hookshop"
 }

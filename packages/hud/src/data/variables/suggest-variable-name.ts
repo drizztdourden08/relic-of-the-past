@@ -2,8 +2,10 @@
 import { editDistance } from './edit-distance';
 import { hudVariableNamesFor } from './hud-variable-names-for';
 
-const suggestVariableName = (name: string, insideRepeat: boolean): string | undefined => {
-  const candidates = hudVariableNamesFor({ insideRepeat });
+const suggestVariableName = (
+  name: string, insideRepeat: boolean, extraNames: readonly string[] = [],
+): string | undefined => {
+  const candidates = [...hudVariableNamesFor({ insideRepeat }), ...extraNames];
   let best: string | undefined;
   let bestDistance = Infinity;
   candidates.forEach((candidate) => {

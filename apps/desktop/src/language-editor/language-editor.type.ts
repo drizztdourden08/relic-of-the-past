@@ -2,6 +2,7 @@
 import type { EntryIssue, GlossaryTerm, GlyphMetrics, GlyphSheet, LanguageSet, SetStructure, TextGroupId, Token, LegacyVariable as Variable } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
 import type { EntryText } from './behavior/entry-text';
+import type { LanguagePackState } from './behavior/language-pack';
 import type { SetWork } from './behavior/line-work';
 import type { SetApply } from './behavior/set-edits.type';
 
@@ -27,6 +28,7 @@ type LanguageEditorState = LanguageEditorActions & {
   variables: Variable[];
   terms: GlossaryTerm[];
   names: SetNames;
+  pack: LanguagePackState;
   metrics: GlyphMetrics | null;
   sheet: GlyphSheet | null;
   text: EntryText;

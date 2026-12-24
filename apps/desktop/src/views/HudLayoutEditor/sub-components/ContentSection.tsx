@@ -1,47 +1,41 @@
 /* @layer renderer-components @kind component */
-import { GlyphContent } from './GlyphContent';
-import { ShapeContent } from './ShapeContent';
-import { SlotContent } from './SlotContent';
-import { SpriteContent } from './SpriteContent';
-import { StructuralContent } from './StructuralContent';
-import { TextContent } from './TextContent';
-import { STRUCTURAL_TYPES } from './ContentSection.constants';
-import type { HudElementSpec } from '@rotp/hud';
-import type { ContentSectionProps, SetElement, StructuralSpec } from './ContentSection.type';
-
-const isStructural = (element: HudElementSpec): element is StructuralSpec => STRUCTURAL_TYPES.has(element.type);
+import { Box, Text } from '@drizztdourden08/tessera/primitives';
+import { elementKindOf } from '@rotp/hud';
+import { useText } from '@drizztdourden08/brock-react';
+import { withoutUnset } from '@app/hud-layout-editing/field-values';
+import { ReadOnlyContent } from './ReadOnlyContent';
+import { SchemaFields } from './SchemaFields';
+import { ELEMENT_CONTENT, SHOWN_BY_HAND } from './ContentSection.constants';
+import type { ContentSectionProps, ElementContent, ElementContentProps } from './ContentSection.type';
 
 const ContentSection = (props: ContentSectionProps) => {
-  const { node, onPatch, scope, insideRepeat, glyphPacks, selectedId, onSelectNode } = props;
+  const text = useText();
+  const { node, onPatch, ...surroundings } = props;
   const { element } = node;
-  const setElement: SetElement = (patch) => onPatch({ element: { ...element, ...patch } });
+  const { scope, insideRepeat } = surroundings;
+  const kind = elementKindOf(element.type);
+  const byHand = SHOWN_BY_HAND[element.type] ?? [];
+  const fields = (kind?.fields ?? []).filter((field) => field.type !== 'custom' && !byHand.includes(field.name));
+  const setElement: ElementContentProps['onChange'] = (patch) =>
+    onPatch({ element: withoutUnset({ ...element, ...patch }) });
+  const Content = ELEMENT_CONTENT[element.type] as ElementContent | undefined;
 
-  if (isStructural(element)) {
-    return (
-      <StructuralContent
-        element={element}
-        onChange={setElement}
-        scope={scope}
-        insideRepeat={insideRepeat}
-        glyphPacks={glyphPacks}
-        selectedId={selectedId}
-        onSelectNode={onSelectNode}
-      />
-    );
-  }
-
-  switch (element.type) {
-    case 'sprite':
-      return <SpriteContent spec={element} onChange={setElement} />;
-    case 'glyph':
-      return <GlyphContent spec={element} onChange={setElement} glyphPacks={glyphPacks} />;
-    case 'slot':
-      return <SlotContent spec={element} onChange={setElement} glyphPacks={glyphPacks} />;
-    case 'shape':
-      return <ShapeContent spec={element} onChange={setElement} scope={scope} insideRepeat={insideRepeat} />;
-    case 'text':
-      return <TextContent spec={element} onChange={setElement} scope={scope} insideRepeat={insideRepeat} />;
-  }
+  if (!Content && !kind) return <ReadOnlyContent spec={element} />;
+  return (
+    <Box className="hud-inspect__group">
+      {kind?.note && <Text className="hud-editor__hint">{text(kind.note)}</Text>}
+      {Content && <Content spec={element} onChange={setElement} {...surroundings} />}
+      {fields.length > 0 && (
+        <SchemaFields
+          fields={fields}
+          value={element}
+          onPatch={(patch) => onPatch({ element: withoutUnset({ ...element, ...patch }) })}
+          scope={scope}
+          insideRepeat={insideRepeat}
+        />
+      )}
+    </Box>
+  );
 };
 
 export { ContentSection };

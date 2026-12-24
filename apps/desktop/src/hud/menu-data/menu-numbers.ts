@@ -1,0 +1,40 @@
+/* @layer renderer-hud @kind logic */
+import type { HudMenuData } from '@rotp/hud';
+import { flag } from './flag';
+import { gearTiersOf } from './gear-tiers-of';
+import { heldBits } from './held-bits';
+import {
+  CRYSTAL_DUNGEONS, HEART, HEARTS_MAX, HEART_PIECES_MAX, MINUTES_PER_HOUR, NO_PALACE, PENDANTS,
+} from './menu-data.constants';
+import type { MenuGame, MenuSource } from './menu-data.type';
+
+const fightNumbers = (game: MenuGame): HudMenuData['numbers'] => ({
+  attack: gearTiersOf('sword', game).worn,
+  defence: gearTiersOf('shield', game).worn + gearTiersOf('mail', game).worn,
+});
+
+const questNumbers = ({ dungeonProgress, equipment, hud }: MenuGame): HudMenuData['numbers'] => {
+  const pendants = heldBits(dungeonProgress.pendants, PENDANTS.length);
+  const crystals = heldBits(dungeonProgress.crystals, CRYSTAL_DUNGEONS.length);
+  return {
+    pendants, pendants_max: PENDANTS.length,
+    crystals, crystals_max: CRYSTAL_DUNGEONS.length,
+    dungeons_done: pendants + crystals, dungeons_max: PENDANTS.length + CRYSTAL_DUNGEONS.length,
+    heart_pieces: equipment.heartPieces, heart_pieces_max: HEART_PIECES_MAX,
+    hearts_owned: Math.floor(hud.healthCapacity / HEART), hearts_max: HEARTS_MAX,
+  };
+};
+
+const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
+  ...questNumbers(game),
+  ...fightNumbers(game),
+  items_owned: cells.filter(({ owned }) => owned).length,
+  items_max: cells.length,
+  in_dungeon: flag(game.palaceIndex !== NO_PALACE),
+  play_minutes: game.playMinutes,
+  play_hours: Math.floor(game.playMinutes / MINUTES_PER_HOUR),
+  play_minutes_rest: game.playMinutes % MINUTES_PER_HOUR,
+  file_number: game.fileNumber,
+});
+
+export { menuNumbers };

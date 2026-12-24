@@ -1,0 +1,20 @@
+/* @layer shared-hud @kind constants */
+import type { HudMenuPress } from '../types/hud-interact';
+import type { HudMenuScope } from './menu-data.type';
+
+const ENTRY_NUMBERS: HudMenuScope['numbers'] = {
+  index: 0, count: 0, owned: 0, worn: 0, picked: 0, amount: 0, tier: 0, tiers: 0, slot: 0, focused: 0, active: 0,
+  has_amount: 0, magic: 0, magic_drain: 0, action: 0,
+};
+
+const FOCUS_PREFIX = 'focus';
+const PICKED_PREFIX = 'picked';
+const ITEM_PREFIX = 'item';
+
+const DIRECTIONS: ReadonlySet<HudMenuPress> = new Set<HudMenuPress>(['up', 'down', 'left', 'right']);
+
+const SLOT_PRESSES: ReadonlySet<HudMenuPress> = new Set<HudMenuPress>([
+  'confirm', 'cancel', 'face-top', 'face-left', 'shoulder-left', 'shoulder-right', 'trigger-left', 'trigger-right',
+]);
+
+export { DIRECTIONS, ENTRY_NUMBERS, FOCUS_PREFIX, ITEM_PREFIX, PICKED_PREFIX, SLOT_PRESSES };

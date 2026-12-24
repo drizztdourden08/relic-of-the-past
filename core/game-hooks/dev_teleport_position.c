@@ -12,12 +12,13 @@
 #include "src/tile_detect.h"
 #include <limits.h>
 
-enum { kSideMargin = 8, kMaxRings = 64 };
+enum { kSideMargin = 8,
+       kMaxRings = 64 };
 
 static uint8 g_ram_copy[0x20000];
 
-static const int8 kSampleX[3] = { 0, 8, 15 };
-static const int8 kSampleY[3] = { 8, 16, 23 };
+static const int8 kSampleX[3] = {0, 8, 15};
+static const int8 kSampleY[3] = {8, 16, 23};
 
 // Reason the hitbox at world position (ax, ay) cannot stand there, or 0.
 static int ReasonAt(int ax, int ay) {
@@ -41,8 +42,7 @@ static int ReasonAt(int ax, int ay) {
 }
 
 static bool InBounds(const DevArea *a, int rx, int ry) {
-  return rx >= kSideMargin && rx <= a->w - 16 - kSideMargin &&
-         ry >= kSideMargin && ry <= a->h - 24 - kSideMargin;
+  return rx >= kSideMargin && rx <= a->w - 16 - kSideMargin && ry >= kSideMargin && ry <= a->h - 24 - kSideMargin;
 }
 
 static int ReasonIn(const DevArea *a, int rx, int ry) {

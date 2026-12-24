@@ -16,7 +16,7 @@ type NameFitPreviewWords = {
   next: string;
   noLines: string;
   menu: string;
-  screen?: PreviewWords;
+  screen: PreviewWords;
 };
 
 type NameFitPreviewProps = {

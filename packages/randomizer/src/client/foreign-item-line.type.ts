@@ -2,7 +2,7 @@
 import type { LocationKey } from '../world/location-key';
 
 interface ForeignItem {
-  owner: string;
+  owner?: string;
   item?: string;
   game?: string;
 }

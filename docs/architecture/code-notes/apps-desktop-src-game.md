@@ -49,7 +49,8 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The location is taken out of the poller's reporting first: the console already handed the item over, so a poll that saw the flag flip would make the session deliver a second copy.
 - An online session is refused: it holds no placement here, its items are scouted one at a time, and in a multiworld the item at a location may belong to another player.
 - FALLBACK_VANILLA_ID (0x17, a heart piece) is the receive id for a check with no resolvable vanilla item.
-- The plain game still runs the old one-call trigger (it writes the flag and hands the item over together), so its plan answers to what that trigger can do, not to the completion writer.
+- The plain game runs the one-call trigger where it can finish the check alone (it writes the flag and hands the item over together). Every other check goes through planOriginalGrant, which hands over the original item and writes the check once it arrived.
+- grantOriginalOnce polls the tracker first, so a check collected since the last poll is not handed over a second time.
 - planCheckGrant is pure: the widget calls it to label and enable the button, and grantFromCheck runs the same plan.
 - The completion rides the delivery's own callback, so a refused or still-retrying grant leaves the check standing. The queue also fires that callback for a dropped entry (clear(), on a session stop), so the session is compared with the one the grant started under. The suppression is repeated in the callback because a save state loaded in between re-baselines the poller from live memory, which would put the location back in play.
 
@@ -148,25 +149,11 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - It is handed to the core when a randomizer session arms, written to MEMFS and applied with WasmApplyGearIconsFile, the upgrade-icons pattern.
 - The core draws those tiles for a substituted world blade or shield under kFeatures3_GearArt, so a shelf shows the item it is selling instead of the gear the player carries. A set extracted before the binary existed, or no running module, leaves the vanilla art in place.
 
-## apps/desktop/src/game/gear-ownership/
-
-- The highest gear tier ever seen, per profile and per save slot: the pause menu's high-water mark.
-- The gear screen lets the player drop to a weaker blade for a challenge run and climb back, so what is selectable cannot be read off the live equipment (that only says what is worn now). It must be the maximum ever observed, and the save file has nowhere to keep it: every byte already means something, so writing there would corrupt a cartridge save. It lives in host storage beside the profile's other JSON, invisible to the core and lost only by deleting the profile.
-- Observation only raises the record; nothing ever writes a tier back. The observer lives in apps/desktop/src/game/ui-bridge (the one place the equipment is decoded every frame) and the profile key is set from apps/desktop/src/game/lifecycle, where a profile is first known and where a teardown drops it. Both are explicit calls, not a module-level subscription: a record that silently depends on some view having imported the module is empty exactly when the menu asks for it.
-- Known limitation: one mark per profile, not per in-game save file. The stored shape is keyed by save file, but the slot is pinned to '0' because the core exports no selected-file index (ui_state.c carries none, and neither does any Wasm* query). So two in-game files in one profile share one mark, and a fresh file beside a finished one can show its gear as already seen. That is a cosmetic over-count in one menu, never a save write, which is why it is accepted instead of guessed at. Lifting it means exporting the file index from the core first; the slot key is then the only line that changes.
-- One mark per ladder. The sword, shield and mail marks keep their own tier; `bow` keeps the highest arrow type seen (0 plain, 1 silver) instead of the raw register, because the register's other half is ammunition on hand, which rises and falls with every shot.
-- The whole UI state is read, not only its equipment block: three marks live there and the fourth is an inventory byte, which keeps the arrow mark on the same clock. It is recorded every frame the state moves, whether or not the pause menu was opened.
-- Writes are serialized so two fast observations cannot interleave into a lost update. A dropped write costs one silhouette, never a save.
-- Readings are filled out over the empty tiers because a stored record may predate a mark: a record written before the arrow mark existed has three keys, and a missing one would read as undefined where every caller expects a number.
-- initGearOwnership is re-entrant: a repeated call for the loaded profile does nothing, so the boot path and the observer can both call it. Null (a teardown, or a run with no profile) drops the record, which stops one profile's mark being read or written under the next. A profile swap during the read wins; the stale answer is dropped.
-- Observations that land before the stored record are held, not applied: writing while the record is still the empty placeholder would persist only what is worn this instant and erase a higher mark from an earlier session.
-
 ## apps/desktop/src/game/host-subscriptions/
 
-- The host-side records and subscriptions a running core feeds, started and stopped with it.
+- The host-side records and subscriptions a running core feeds, started with it.
 - Each is an explicit call, never a subscription at import time: host-menu used to subscribe on import, which the bundled build evaluated inside the wasm-bridge re-export cycle and threw on. They start after the module is set and the live flags are re-asserted, and before the UI bridge takes its first reading.
-- Start keys the gear record to the profile (the ui-bridge observer re-checks the id on every reading, but the record must point at the right file before the first lands), installs the host menu's boot watcher (it replays the current state, so it still catches this boot), and attaches the music debugger to the core's sound and music traces.
-- Stop drops the gear record, which is keyed by profile.
+- Start installs the host menu's boot watcher (it replays the current state, so it still catches this boot), and attaches the music debugger to the core's sound and music traces.
 
 ## apps/desktop/src/game/index.ts
 
@@ -203,7 +190,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - window.__oamSnapshot reads the sprite table as the PPU sees it, including the wide/tall high-coordinate side channels a screenshot cannot show. It is gated on the developer-tools setting in C and returns null when that is off.
 - window.__oamRing drains the per-frame OAM ring the core fills after each frame's OAM is complete. Same developer-tools gate; unlike the live snapshot it has no sampling race against the game loop.
 - A fresh module starts with every live flag at default, so the primed values are pushed right after boot, or the native HUD renders alongside the enhanced overlay.
-- Host subscriptions (gear record, host pause menu watcher, music debugger) start before the UI bridge takes its first reading.
+- Host subscriptions (host pause menu watcher, music debugger) start before the UI bridge takes its first reading.
 - The WASM crash guard arms 200 ms after boot, and only if no newer start began in the meantime.
 
 ## apps/desktop/src/game/live-settings-dialog.ts

@@ -7,7 +7,7 @@ import { LABEL_GLYPH, LIFE_Y, PIECES_FIT, PIECES_ICON_X, PIECES_X } from '../Pau
 import type { StatusLifeProps } from '../PauseStatusScreen.type';
 
 const StatusLife = (props: StatusLifeProps) => {
-  const { healthCurrent, healthCapacity, heartMode, armor, heartPieces, piecesLabel, scale, spritesBase } = props;
+  const { healthCurrent, healthCapacity, heartMode, armor, heartPieces, lifeLabel, piecesLabel, scale, spritesBase } = props;
   const px = (n: number): number => n * scale;
 
   return (
@@ -19,6 +19,7 @@ const StatusLife = (props: StatusLifeProps) => {
           heartMode={heartMode}
           armor={armor}
           showCaption
+          caption={lifeLabel}
           scale={scale}
           spritesBase={spritesBase}
         />

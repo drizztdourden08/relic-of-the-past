@@ -7,6 +7,7 @@ interface ColorFieldProps {
   onChange: (next: string) => void;
   hint?: ReactNode;
   disabled?: boolean;
+  plain?: boolean;
 }
 
 export type { ColorFieldProps };

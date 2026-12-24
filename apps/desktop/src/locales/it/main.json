@@ -6,6 +6,7 @@
   "documents.tooLarge": "Il file è più grande di quanto un pacchetto consenta",
   "hub.signIn.cannotStore": "Questo sistema non può conservare un accesso in forma cifrata.",
   "hub.token.noContext": "L'archivio degli accessi non è ancora pronto.",
+  "hub.requestFailed": "Richiesta non riuscita ({status})",
   "msu.optimize.noManifest": "Nulla in questo pacchetto è collegato a uno slot, quindi non c'è nulla da convertire.",
   "msu.optimize.toolMissing": "Lo strumento audio non è installato, quindi non si può misurare né convertire nulla.",
   "msu.optimize.noDecoder": "Nessun decodificatore ha potuto leggere questo file.",
@@ -28,6 +29,7 @@
   "hookshop.siteSignedOut": "Questo dispositivo è stato disconnesso dal sito. Accedi di nuovo.",
   "hookshop.grantRefused": "L'Hookshop ha risposto senza il tipo, l'autore o la licenza del pacchetto.",
   "hookshop.answerUnreadable": "L'Hookshop ha risposto con qualcosa che l'app non sa leggere.",
+  "hookshop.newerKind": "Questo pacchetto richiede una versione più recente di Relic of the Past.",
   "boot.ffmpeg": "Dichiarazione dello strumento multimediale",
   "sanctuary.report.linkSanctuary": "Segnalazione Sanctuary",
   "sanctuary.report.linkIssue": "Issue su GitHub",
@@ -42,5 +44,6 @@
   "store.copyUnknownLicense": "La sua licenza non è tra quelle note all'app, quindi non consente copie.",
   "store.duplicateFailed": "Impossibile duplicare \"{name}\". I dettagli sono nel registro.",
   "store.installFailed": "Impossibile installare questo download. I dettagli sono nel registro.",
-  "store.uninstallFailed": "Impossibile rimuovere questo elemento. I dettagli sono nel registro."
+  "store.uninstallFailed": "Impossibile rimuovere questo elemento. I dettagli sono nel registro.",
+  "hub.token.label": "Accesso a Sanctuary e Hookshop"
 }

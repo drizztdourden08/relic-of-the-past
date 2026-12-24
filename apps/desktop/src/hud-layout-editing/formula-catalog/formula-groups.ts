@@ -4,6 +4,7 @@ import { HUD_SCOPE_EXTRAS, HUD_VARIABLES } from '@rotp/hud';
 import {
   CONSTANTS, DELTA_NOTE, FUNCTIONS, NOT_A_TRANSITION, OPERATORS, OUTSIDE_REPEAT, SCOPE_NOTES,
 } from './formula-catalog.constants';
+import { menuGroup } from './menu-group';
 import type { FormulaGroup } from './formula-catalog.type';
 
 const scopeGroup = (insideRepeat: boolean): FormulaGroup => ({
@@ -35,6 +36,7 @@ const formulaGroups = (context: {
   const extras = context.extraNames ?? [];
   return [
     ...(context.insideRepeat ? [scopeGroup(true)] : []),
+    ...menuGroup(extras),
     gameGroup(),
     ...(context.insideRepeat ? [] : [scopeGroup(false)]),
     ...(extras.includes('delta') ? [deltaGroup(extras)] : []),

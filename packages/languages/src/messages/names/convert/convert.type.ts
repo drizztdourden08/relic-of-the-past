@@ -1,12 +1,12 @@
 /* @layer shared-game @kind types */
 import type { LanguageSet, RefCasing } from '../../types';
 import type { FormId } from '../../variables/types';
-import type { BreakRow } from '../resolve/text-spelling';
+import type { BreakId } from '../resolve/text-spelling';
 import type { WordHabits } from './words';
 
 type MatchReason = 'case' | 'inflected' | 'shared-word' | 'split-by-break';
 
-type BrokenText = { row: BreakRow; text: string };
+type BrokenText = { breakId: BreakId; head: string; tail: string; afterIndex: number };
 
 type NameMatch = {
   id: string;
@@ -32,6 +32,7 @@ type SearchPhrase = {
   spellings: ReadonlySet<string>;
   severalWords: boolean;
   everydayWord: boolean;
+  properName: boolean;
 };
 
 type NameSearch = { phrases: SearchPhrase[]; habits: WordHabits };

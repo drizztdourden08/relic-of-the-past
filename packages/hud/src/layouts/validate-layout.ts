@@ -1,48 +1,35 @@
 /* @layer shared-hud @kind logic */
+import { budgetProblemsOf } from './budget-problems-of';
+import { ISSUE } from './issue-texts';
+import { layoutRootsAt } from './layout-roots-at';
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
-import { validateNode } from './validate-node';
+import { validateCredit } from './validate-credit';
 import { collectReflowWarnings } from './validate-motion-warnings';
-import { worstCaseNodeCount } from './validate-expand-budget';
-import { MAX_EXPANDED_NODES } from '../data/expand-limits.constants';
-import { LAYOUT_KEYS, REVEALS, SCREEN_LOCKED } from './validate-layout.constants';
-import type { HudClusterReveal, HudLayout, HudScreenRoot } from '../types/hud-layout';
-import type { Issues } from './validate-box';
+import { paletteAt } from './validate-palette';
+import { readParts } from './validate-parts';
+import { validateReferences } from './validate-references';
+import { sizeProblemOf } from './validate-size';
+import { LAYOUT_KEYS, REVEALS } from './validate-layout.constants';
+import type { HudClusterReveal, HudLayout } from '../types/hud-layout';
+import type { HudIssue, Issues } from './issue-texts';
 import type { LayoutHeader, ValidationResult } from './validate-layout.type';
 
-const validateScreen = (value: unknown, issues: Issues, seen: Set<string>): HudScreenRoot | null => {
-  const node = validateNode(value, 'layout.screen', { issues, seen, insideRepeat: false });
-  if (!node) return null;
-  if (node.kind !== 'container') {
-    issues.push('layout.screen: the screen is a container - it is the box the whole layout sits inside');
-    return null;
-  }
-  for (const key of SCREEN_LOCKED) {
-    if (Reflect.get(node, key) !== undefined) {
-      issues.push(
-        `layout.screen.${key}: the screen is always exactly the view - `
-        + `${key} is not a question it can answer`,
-      );
-    }
-  }
-  return node;
-};
-
-const checkOptionalText = (field: unknown, path: string, message: string, errors: Issues): void => {
-  if (field !== undefined && typeof field !== 'string') errors.push(`${path}: ${message}`);
+const checkOptionalText = (field: unknown, issue: HudIssue, errors: Issues): void => {
+  if (field !== undefined && typeof field !== 'string') errors.push(issue);
 };
 
 const checkHeader = (value: Record<string, unknown>, errors: Issues): LayoutHeader => {
   checkKeys(value, LAYOUT_KEYS, 'layout', errors);
   const id = nonEmptyText(value.id);
-  if (!id) errors.push('layout.id: a layout needs a non-empty id');
+  if (!id) errors.push({ path: 'layout.id', message: ISSUE.needsText('layout', 'id') });
   const name = nonEmptyText(value.name);
-  if (!name) errors.push('layout.name: a layout needs a non-empty name');
-  if (typeof value.builtIn !== 'boolean') errors.push('layout.builtIn: expected true or false');
-  checkOptionalText(value.basedOn, 'layout.basedOn', 'expected the id of the layout this one started from', errors);
-  checkOptionalText(value.glyphPack, 'layout.glyphPack', "expected a pack id, or 'auto' to follow the device", errors);
+  if (!name) errors.push({ path: 'layout.name', message: ISSUE.needsText('layout', 'name') });
+  if (typeof value.builtIn !== 'boolean') errors.push({ path: 'layout.builtIn', message: ISSUE.trueFalse() });
+  checkOptionalText(value.basedOn, { path: 'layout.basedOn', message: ISSUE.text('based-on') }, errors);
+  checkOptionalText(value.glyphPack, { path: 'layout.glyphPack', message: ISSUE.text('glyph-pack') }, errors);
   const reveal = REVEALS.find((candidate) => candidate === value.inGameplay);
   if (value.inGameplay !== undefined && !reveal) {
-    errors.push(`layout.inGameplay: expected one of ${REVEALS.join(', ')}, got ${JSON.stringify(value.inGameplay)}`);
+    errors.push({ path: 'layout.inGameplay', message: ISSUE.oneOfGot(REVEALS, value.inGameplay) });
   }
   return { id, name, reveal };
 };
@@ -53,27 +40,44 @@ const optionalFields = (value: Record<string, unknown>, reveal: HudClusterReveal
   ...(reveal ? { inGameplay: reveal } : {}),
 });
 
-const validateLayout = (value: unknown): ValidationResult => {
-  const errors: Issues = [];
-  if (!isRecord(value)) return { doc: null, errors: ['expected a layout document object'], warnings: [] };
-  const { id, name, reveal } = checkHeader(value, errors);
-  const screen = value.screen === undefined ? null : validateScreen(value.screen, errors, new Set<string>());
-  if (value.screen === undefined) errors.push('layout.screen: a layout with no screen draws nothing');
-  if (!screen || errors.length) return { doc: null, errors, warnings: [] };
+const writtenRoots = ({ screen, notices, streamer, menu, quick, parts }: HudLayout): Partial<HudLayout> => ({
+  screen, parts,
+  ...(notices ? { notices } : {}),
+  ...(streamer ? { streamer } : {}),
+  ...(menu ? { menu } : {}),
+  ...(quick ? { quick } : {}),
+});
 
-  const worstCase = worstCaseNodeCount(screen);
-  if (worstCase > MAX_EXPANDED_NODES) {
-    errors.push(
-      `layout.screen: worst-case expansion is ${worstCase} nodes, over the ${MAX_EXPANDED_NODES} limit - `
-      + `a repeat's count or a switch's cases are drawing too much`,
-    );
-    return { doc: null, errors, warnings: [] };
-  }
+const refused = (errors: Issues): ValidationResult => ({ doc: null, errors, warnings: [] });
+
+const validateLayout = (value: unknown): ValidationResult => {
+  if (!isRecord(value)) return refused([{ path: '', message: ISSUE.object('layout') }]);
+  const tooBig = sizeProblemOf(value);
+  if (tooBig) return refused([tooBig]);
+  const errors: Issues = [];
+  const { id, name, reveal } = checkHeader(value, errors);
+  const credit = value.credit === undefined ? null : validateCredit(value.credit, errors);
+  const reading = readParts(value, errors);
+  if (!reading) return refused(errors);
+  const { plain, warnings, toSource } = reading;
+  const problems: Issues = [];
+  const { screen, ...others } = layoutRootsAt(plain, problems);
+  const palette = paletteAt(value.palette, problems);
+  validateReferences(plain, problems);
+  errors.push(...toSource(problems));
+  if (!screen || errors.length) return refused(errors);
+  const overBudget = budgetProblemsOf({ screen, ...others });
+  if (overBudget.length) return refused(overBudget);
 
   return {
-    doc: { id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), screen },
+    doc: {
+      id, name, builtIn: value.builtIn === true, ...optionalFields(value, reveal), ...(credit ? { credit } : {}), screen,
+      ...others,
+      ...(value.parts === undefined ? {} : writtenRoots(value as unknown as HudLayout)),
+      ...(palette ? { palette } : {}),
+    },
     errors,
-    warnings: collectReflowWarnings(screen),
+    warnings: [...warnings, ...collectReflowWarnings(screen)],
   };
 };
 

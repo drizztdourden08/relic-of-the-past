@@ -1,15 +1,16 @@
 /* @layer renderer-app @kind component */
 import { useCallback, useMemo } from 'react';
-import { useBrock, useMenuHooks, useT, useVolumeStore, useWidgetMenuEntries } from '@drizztdourden08/brock-react';
+import { I18nProvider, useBrock, useMenuHooks, useT, useVolumeStore, useWidgetMenuEntries } from '@drizztdourden08/brock-react';
 import type { MenuEntry } from '@drizztdourden08/brock-react';
 import { Drawer } from '@drizztdourden08/tessera/composites';
-import { EdgeSwipeHint } from '@app/compounds/EdgeSwipeHint';
 import { useFpsReadout } from '@app/hooks/useFpsReadout';
 import { useGameSession } from '@app/hooks/useGameSession';
+import { gameI18n } from '@app/shell/game-locale';
 import { useEdgeHint } from './behavior/useEdgeHint';
 import { useMobileBack } from './behavior/useMobileBack';
 import { useTouchMenuEntries } from './behavior/useTouchMenuEntries';
 import { runMenuEntry } from './behavior/run-menu-entry';
+import { MobileEdgeHint } from './sub-components/MobileEdgeHint';
 import { MobileMenuDrawer } from './sub-components/MobileMenuDrawer';
 import { ABOUT_ENTRY, GAME_ENTRY, PROFILES_ENTRY } from './MobileShell.constants';
 import './MobileShell.css';
@@ -44,7 +45,7 @@ const MobileShell = () => {
 
   return (
     <>
-      {showHint ? <EdgeSwipeHint startLabel={t('views-mobile-shell:hint.home')} endLabel={t('views-mobile-shell:hint.menu')} /> : null}
+      {showHint ? <I18nProvider i18n={gameI18n} document={false}><MobileEdgeHint /></I18nProvider> : null}
       <Drawer open={open} onClose={close} side="right" label={t('views-mobile-shell:drawer.label')}>
         <MobileMenuDrawer key={String(open)} entries={entries} fps={fps} isMuted={muted || value <= 0} onToggleMute={toggleMute} onPick={pick} />
       </Drawer>

@@ -1,7 +1,11 @@
 /* @layer renderer-components @kind component */
 import { Field, Select } from '@drizztdourden08/tessera/primitives';
-import { swatchOf, tintSummary } from '@app/hud-layout-editing/appearance-summary';
+import { tintSummary } from '@app/hud-layout-editing/appearance-summary';
+import { usePaintSwatch } from '@app/hud-layout-editing/palette';
+import { TINT_MODE_NAMES, namedOptions } from '@app/hud-layout-editing/value-names';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
+import { TINT_MODES } from './AppearanceSection.constants';
+import { ChoiceSlot } from './ChoiceSlot';
 import { PaintField } from './PaintField';
 import { SubsectionGroup } from './SubsectionGroup';
 import { ValueField } from './ValueField';
@@ -11,6 +15,7 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const TintGroup = (props: StyleGroupProps) => {
   const t = useT();
+  const swatchOf = usePaintSwatch();
   const { style, setStyle, open, onToggle, onEnable, scope, insideRepeat } = props;
   const { tint } = style;
 
@@ -22,11 +27,27 @@ const TintGroup = (props: StyleGroupProps) => {
     >
       {tint && (
         <>
-          <PaintField label={t('hud-editor:tint-group.label.colour')} value={tint.color} onChange={(color) => setStyle({ tint: { ...tint, color } })} scope={scope} insideRepeat={insideRepeat} />
-          <Field size="sm" label={t('hud-editor:tint-group.label.mode')}>
-            <Select size="sm" value={tint.mode ?? 'multiply'} options={[{ value: 'multiply', label: t('hud-editor:tint.multiply') }, { value: 'replace', label: t('hud-editor:tint.replace') }]} onChange={(mode) => setStyle({ tint: { ...tint, mode: mode as HudTintMode } })} />
-          </Field>
-          <ValueField label={t('hud-editor:tint-group.label.amount')} value={tint.amount ?? 1} onChange={(amount) => setStyle({ tint: { ...tint, amount } })} scope={scope} insideRepeat={insideRepeat} min={0} max={1} step={0.05} />
+          <PaintField
+            label={t('hud-editor:tint-group.label.colour')} value={tint.color}
+            onChange={(color) => setStyle({ tint: { ...tint, color } })}
+            scope={scope} insideRepeat={insideRepeat}
+          />
+          <ChoiceSlot
+            label={t('hud-editor:tint-group.label.mode')} value={tint.mode ?? 'multiply'} choices={TINT_MODES}
+            onChange={(mode) => setStyle({ tint: { ...tint, mode } })}
+          >
+            <Field size="sm" label={t('hud-editor:tint-group.label.mode')}>
+              <Select
+                size="sm" value={tint.mode ?? 'multiply'} options={namedOptions(TINT_MODES, TINT_MODE_NAMES, t)}
+                onChange={(mode) => setStyle({ tint: { ...tint, mode: mode as HudTintMode } })}
+              />
+            </Field>
+          </ChoiceSlot>
+          <ValueField
+            label={t('hud-editor:tint-group.label.amount')} value={tint.amount ?? 1}
+            onChange={(amount) => setStyle({ tint: { ...tint, amount } })}
+            scope={scope} insideRepeat={insideRepeat} min={0} max={1} step={0.05}
+          />
         </>
       )}
     </SubsectionGroup>

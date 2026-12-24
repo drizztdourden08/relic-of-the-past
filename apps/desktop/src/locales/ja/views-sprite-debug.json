@@ -21,5 +21,6 @@
   "item.placeholder": "このアイテムに使うスプライトは？",
   "item.none": "なし",
   "item.noSprite": "（スプライトなし）",
-  "sprite.placeholder": "このスプライトの問題点は？"
+  "sprite.placeholder": "このスプライトの問題点は？",
+  "screen.title": "スプライトデバッグ"
 }

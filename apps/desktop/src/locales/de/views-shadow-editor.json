@@ -25,7 +25,7 @@
   "light.delete": "Licht löschen",
   "shape.title": "Form",
   "shape.delete": "Form löschen",
-  "shape.sides": "{count} Seiten",
+  "shape.sides": "{count, plural, one {# Seite} other {# Seiten}}",
   "shape.cornerRadius": "Eckenradius",
   "heightLevels.title": "Höhenstufen",
   "heightLevels.label": "Bezeichnung",

@@ -3,7 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { Button, Callout, Icon } from '@drizztdourden08/tessera/primitives';
 import type { PackNoticeProps } from '../PackHeader.type';
 
-const PackNotice = ({ pack, builtin, onCopy }: PackNoticeProps) => {
+const PackNotice = ({ pack, onCopy }: PackNoticeProps) => {
   const t = useT();
   const action = (
     <Button variant="primary" size="sm" icon={<Icon name="copy" />} onClick={() => onCopy(pack)}>
@@ -12,9 +12,7 @@ const PackNotice = ({ pack, builtin, onCopy }: PackNoticeProps) => {
   );
 
   return (
-    <Callout tone="info" action={action}>
-      {builtin ? t('language-names:page.builtin') : t('language-names:page.installed')}
-    </Callout>
+    <Callout tone="info" action={action}>{t('language-names:page.installed')}</Callout>
   );
 };
 

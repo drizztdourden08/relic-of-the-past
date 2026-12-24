@@ -1,6 +1,8 @@
 /* @layer shared-game @kind constants */
 import { BUILT_LETTERS } from '../built-letters.constants';
 import { DRAWN_CAPITALS_EXT_B } from '../drawn-capitals-ext-b.constants';
+import { DRAWN_CYRILLIC_CAPITALS } from '../drawn-cyrillic-capitals.constants';
+import { DRAWN_CYRILLIC_SMALL } from '../drawn-cyrillic-small.constants';
 import { DRAWN_LETTERS } from '../drawn-letters.constants';
 import { DRAWN_SMALL_EXT_B } from '../drawn-small-ext-b.constants';
 
@@ -12,7 +14,8 @@ const BELOW_NUDGES: readonly number[] = [0, 1, -1, 2, -2, 3];
 const PLAIN_LETTER = /^[A-Za-z]$/u;
 const ANY_LETTER = /^\p{L}$/u;
 const DRAWN_OF = new Map(
-  [...DRAWN_LETTERS, ...DRAWN_CAPITALS_EXT_B, ...DRAWN_SMALL_EXT_B].map((letter) => [letter.char, letter]),
+  [...DRAWN_LETTERS, ...DRAWN_CAPITALS_EXT_B, ...DRAWN_SMALL_EXT_B, ...DRAWN_CYRILLIC_CAPITALS, ...DRAWN_CYRILLIC_SMALL]
+    .map((letter) => [letter.char, letter]),
 );
 const BUILT_OF = new Map(BUILT_LETTERS.map(([char, base, op]) => [char, { base, op }]));
 

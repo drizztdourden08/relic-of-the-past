@@ -21,7 +21,10 @@
 #include "src/tagalong.h"
 #include "src/load_gfx.h"
 
-enum { kLoadCap = 900, kRoomCount = 0x128, kSubmoduleWarp = 21, kFollowerStartsAtHome = 4 };
+enum { kLoadCap = 900,
+       kRoomCount = 0x128,
+       kSubmoduleWarp = 21,
+       kFollowerStartsAtHome = 4 };
 
 static int EntranceCount(void) {
   return (int)(kEntranceData_rooms_SIZE / sizeof(uint16));
@@ -54,8 +57,9 @@ static int LoadEntrance(int entrance, int flags) {
 static void ApplyRoomLighting(void) {
   uint8 torches = dung_want_lights_out ? dung_num_lit_torches : 3;
   CGWSEL_copy = 2;
-  CGADSUB_copy = dung_want_lights_out ? 0xb3 :
-                 dung_hdr_bg2_properties == 7 ? 0x32 : dung_hdr_bg2_properties == 4 ? 0x62 : 0x20;
+  CGADSUB_copy = dung_want_lights_out ? 0xb3 : dung_hdr_bg2_properties == 7 ? 0x32
+                                           : dung_hdr_bg2_properties == 4   ? 0x62
+                                                                            : 0x20;
   overworld_fixed_color_plusminus = kLitTorchesColorPlus[torches];
   Dungeon_ApproachFixedColor_variable(overworld_fixed_color_plusminus);
   Dungeon_ResetTorchBackgroundAndPlayer();

@@ -10,6 +10,9 @@ export {
 export type { SpriteViewerModel, ViewerLabels } from './character/compounds/SpriteSheetViewer';
 export { StateList } from './character/compounds/StateList';
 export { WearingBar } from './character/compounds/WearingBar';
+export { ENGLISH_PACK_WORDS } from './english-pack-words';
+export { HudPackViewer } from './hud/HudPackViewer';
+export type { HudPackViewerProps } from './hud/HudPackViewer';
 export { countVariableUses, filterEntriesByHits } from './language/behavior/entry-selectors';
 export { setFontAssets } from './language/behavior/set-font-assets';
 export type { SetFontAssets } from './language/behavior/set-font-assets';
@@ -42,7 +45,7 @@ export type {
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';
 export type { Audition } from './music/behavior/file-audition';
-export { SOUND_CHANNEL_LABELS, soundHexId } from './music/behavior/sound-names';
+export { soundHexId } from './music/behavior/sound-names';
 export { FilePlayer } from './music/compounds/FilePlayer';
 export type { PackSource } from './pack-source.type';
 export { PackContents } from '../views/PackContents';

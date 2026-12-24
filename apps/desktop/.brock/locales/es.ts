@@ -11,9 +11,11 @@ import app_es_errors from '../../src/locales/es/errors.json';
 import app_es_features from '../../src/locales/es/features.json';
 import app_es_game_labels from '../../src/locales/es/game-labels.json';
 import app_es_game_states from '../../src/locales/es/game-states.json';
+import app_es_gba_differences from '../../src/locales/es/gba-differences.json';
 import app_es_hub_contracts from '../../src/locales/es/hub-contracts.json';
 import app_es_hud_editing from '../../src/locales/es/hud-editing.json';
 import app_es_hud_editor from '../../src/locales/es/hud-editor.json';
+import app_es_hud_items from '../../src/locales/es/hud-items.json';
 import app_es_hud from '../../src/locales/es/hud.json';
 import app_es_i18n from '../../src/locales/es/i18n.json';
 import app_es_input from '../../src/locales/es/input.json';
@@ -100,9 +102,11 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'features', kind: 'app', messages: app_es_features },
   { locale: 'es', namespace: 'game-labels', kind: 'app', messages: app_es_game_labels },
   { locale: 'es', namespace: 'game-states', kind: 'app', messages: app_es_game_states },
+  { locale: 'es', namespace: 'gba-differences', kind: 'app', messages: app_es_gba_differences },
   { locale: 'es', namespace: 'hub-contracts', kind: 'app', messages: app_es_hub_contracts },
   { locale: 'es', namespace: 'hud-editing', kind: 'app', messages: app_es_hud_editing },
   { locale: 'es', namespace: 'hud-editor', kind: 'app', messages: app_es_hud_editor },
+  { locale: 'es', namespace: 'hud-items', kind: 'app', messages: app_es_hud_items },
   { locale: 'es', namespace: 'hud', kind: 'app', messages: app_es_hud },
   { locale: 'es', namespace: 'i18n', kind: 'app', messages: app_es_i18n },
   { locale: 'es', namespace: 'input', kind: 'app', messages: app_es_input },

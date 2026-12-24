@@ -303,5 +303,6 @@
   "shop-slots-block.shop.light-world-death-mountain-shop": "Tienda de la Montaña de la Muerte",
   "shop-slots-block.shop.potion-shop": "Cabaña de la vendedora de pociones",
   "shop-slots-block.shop.red-shield-shop": "Tienda del escudo rojo",
-  "shop-slots-block.shop.village-of-outcasts-shop": "Tienda de la Aldea de los Marginados"
+  "shop-slots-block.shop.village-of-outcasts-shop": "Tienda de la Aldea de los Marginados",
+  "sprite-picker.group": "Grupo de sprites"
 }

@@ -11,5 +11,6 @@ export { HudView } from '../views/HudView';
 export { PauseMenuView } from '../views/PauseMenuView';
 export { HudLayoutView } from '../views/HudLayoutView';
 export { EnhancedPauseView } from '../views/EnhancedPauseView';
+export { LayoutMenuView, QuickMenuLayer } from '../views/LayoutMenuView';
 
 

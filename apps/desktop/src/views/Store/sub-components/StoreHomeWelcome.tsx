@@ -12,7 +12,7 @@ const StoreHomeWelcome = (props: StoreHomeWelcomeProps) => {
 
   return (
     <Flex align="center" gap="lg" className="store-home__welcome">
-      <HookshopHighlight pixelSize={HIGHLIGHT_PIXEL} className="store-home__highlight" />
+      <HookshopHighlight label={t('views-store:highlight.label')} pixelSize={HIGHLIGHT_PIXEL} className="store-home__highlight" />
       <Stack gap="sm">
         <Text as="h2" className="store__title">{t('views-store:home.welcome', { name })}</Text>
         {welcome && <Text as="p" className="store__lead">{welcome}</Text>}

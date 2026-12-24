@@ -2,8 +2,10 @@
 export { HUD_EDGE_INSET, PAUSE_LEGEND_HEIGHT, PAUSE_LEGEND_LEFT_RESERVE } from './chrome-reserve.constants';
 export {
   COUNTDOWN_SIZE,
+  FLAT_MAGIC_SIZE,
 } from './element-sizes';
 export { VITALS_RESERVE } from './vitals-reserve';
+export { streamerWidthOf } from './streamer-width-of';
 export { unionOf } from './union-of';
 export type { Rect, Size } from './geometry.type';
 export { BUILT_IN_LAYOUTS, DEFAULT_LAYOUT, layoutById } from './built-in-layouts';

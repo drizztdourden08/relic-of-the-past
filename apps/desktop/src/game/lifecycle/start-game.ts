@@ -31,7 +31,7 @@ const startGame = async (canvas: HTMLCanvasElement, assetData: Uint8Array, confi
     setState({ status: 'running', error: null });
     reassertHostGates();
     log.wasm('WASM module running');
-    startSessionServices(profileId ?? null);
+    startSessionServices();
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     log.error(`WASM failed: ${msg}`);

@@ -6,14 +6,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  width: calc(248 * var(--size-1));
-  max-height: calc(300 * var(--size-1));
+  width: calc(320 * var(--size-1));
+  max-height: calc(360 * var(--size-1));
   padding: var(--space-2xs);
   overflow-y: auto;
   background: var(--c-surface);
   border: var(--border-width-thin) solid var(--c-border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-dropdown);
+}
+
+.hud-formula-menu__filter {
+  position: sticky;
+  top: calc(-1 * var(--space-2xs));
+  z-index: var(--z-base);
+  padding: var(--space-2xs) 0;
+  background: var(--c-surface);
 }
 
 .hud-formula-menu__group {
@@ -47,15 +55,4 @@
 .hud-formula-menu__row.is-unavailable {
   opacity: 0.55;
   cursor: default;
-}
-
-.hud-formula-menu__title {
-  font-size: var(--text-sm);
-  color: var(--c-text);
-}
-
-.hud-formula-menu__expr {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--c-text-muted);
 }

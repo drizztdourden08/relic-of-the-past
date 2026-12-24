@@ -22,10 +22,11 @@ const messageOf = (err: unknown): string => (err instanceof Error ? err.message 
 
 const compileFresh = (source: string): CompileResult => {
   if (source.length > MAX_EXPR_LENGTH) {
-    return { ok: false, message: `expression is ${source.length} characters, over the ${MAX_EXPR_LENGTH}-character cap` };
+    const message = `expression is ${source.length} characters, over the ${MAX_EXPR_LENGTH}-character cap`;
+    return { ok: false, cause: 'too-long', message };
   }
   if (!source.trim()) {
-    return { ok: false, message: 'expression is empty' };
+    return { ok: false, cause: 'empty', message: 'expression is empty' };
   }
   let parsed;
   try {
@@ -36,7 +37,7 @@ const compileFresh = (source: string): CompileResult => {
   }
   const named = new Set(parsed.symbols());
   const refused = REFUSED_FUNCTIONS.find((fn) => named.has(fn));
-  if (refused) return { ok: false, message: REFUSED_MESSAGE[refused] };
+  if (refused) return { ok: false, cause: 'random', message: REFUSED_MESSAGE[refused] };
 
   const variables = parsed.variables();
   return {

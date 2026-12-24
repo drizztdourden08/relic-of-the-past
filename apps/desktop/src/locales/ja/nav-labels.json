@@ -16,7 +16,7 @@
   "detail.chest": "#{index}",
   "detail.chestOwned": "#{index} · 入手済み",
   "detail.trap": "背後で閉まる。部屋の敵を倒すと再び開く",
-  "detail.pullSwitch": "シャッターを{count}枚開く",
+  "detail.pullSwitch": "シャッターを{count, plural, other {#}}枚開く",
   "detail.overworldSpawn": "オーバーワールドに出現",
   "detail.roomSpawn": "部屋に出現",
   "detail.tags": "タグ {tags}",

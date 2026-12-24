@@ -1,0 +1,27 @@
+/* @layer renderer-hud @kind style */
+
+.hud-notice {
+  position: relative;
+  flex: none;
+  pointer-events: none;
+  animation:
+    hud-notice-in var(--notice-enter) ease-out,
+    hud-notice-out var(--notice-exit) ease-in var(--notice-leave) forwards;
+}
+
+@keyframes hud-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--notice-slide));
+  }
+}
+
+@keyframes hud-notice-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-notice {
+    animation: none;
+  }
+}

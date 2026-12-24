@@ -57,5 +57,6 @@
   "sprite.original": "Original",
   "sprite.hint": "Hantera sprites i Data > Karaktärsstudio. Tillämpas direkt.",
   "sprite.loading": "Läser in sprites...",
-  "disabled.language-graphics": "Kräver en importerad ROM på detta språk"
+  "disabled.language-graphics": "Kräver en importerad ROM på detta språk",
+  "hud.layout.edit": "Redigera layouter"
 }

@@ -190,7 +190,10 @@ void DialogFont_WriteGlyph(uint8 slot, const uint8 *entry) {
 
 uint32 GameHook_DialogExtraGlyphDecode(uint8 a, const uint8 *src) {
   SyncFont();
-  { uint32 letter = DialogLetterBank_Decode(a, src); if (letter) return letter; }
+  {
+    uint32 letter = DialogLetterBank_Decode(a, src);
+    if (letter) return letter;
+  }
   if (!ExtraGlyphGate()) return 0;
   if ((g_zenv.dialogue_flags & 1) == 0) {
     if (a != kUsEscape) return 0;

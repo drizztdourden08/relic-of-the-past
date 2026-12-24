@@ -5,7 +5,6 @@ import { getPlatform } from '@drizztdourden08/brock-react';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
-import { stopHostSubscriptions } from '../host-subscriptions';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
 import { destroyTrackerBridge } from '../tracker';
@@ -40,7 +39,6 @@ const resetGame = async (): Promise<void> => {
   setProfileId(null);
   Object.assign(window, { __zelda3Module: null });
   resetHostGates();
-  stopHostSubscriptions();
   setState({ status: 'idle', error: null });
 };
 

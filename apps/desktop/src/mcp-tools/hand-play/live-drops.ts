@@ -5,11 +5,12 @@ import { HITBOX_TOP_PX } from './hand-play.constants';
 import type { GroundDrop } from './live-drops.type';
 
 const liveDrops = (core: DevCore): GroundDrop[] =>
-  readLiveSprites(core).flatMap(({ slot, drop, world, timer, floor }) => (drop === null ? [] : [{
+  readLiveSprites(core).flatMap(({ slot, drop, world, height, timer, floor })=> (drop === null ? [] : [{
     slot,
     kind: drop,
     world,
     standAt: { x: world.x, y: world.y - HITBOX_TOP_PX },
+    height,
     timer,
     floor,
   }]));

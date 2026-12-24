@@ -1,8 +1,9 @@
 /* @layer renderer-app @kind logic */
-import { devGates } from '@rotp/game-core';
+import { devGates, readGameState } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
-import { readHandScreen } from '@rotp/navigation';
-import { NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
+import { screenIdForGameId } from '@rotp/game-data';
+import { readHandArea } from '@rotp/navigation';
+import { LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
 import { openReport } from './open-report';
 import { outdoorView } from './outdoor-view';
@@ -13,15 +14,23 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
   const report = openReport(core);
   if (!devGates.navigationData(core)) throw new Error(NO_NAVIGATION_DATA);
   const probe = standProbe(core, report.areaOrigin);
-  const screen = readHandScreen({
+  const area = readHandArea({
     indoors: report.indoors,
     index: report.index,
     world: report.world,
+    isLarge: report.areaSize.width >= LARGE_AREA_PX,
     standTests: [probe.firm, probe.soft],
-    outdoors: outdoorView(core, report),
+    outdoorsOf: (screenIndex) => outdoorView(core, report, screenIndex),
   });
-  if (!screen) throw new Error(NO_FLOOD);
-  return { report, key: screenKey(report), screen, probe };
+  const [screen] = area?.screens ?? [];
+  if (!area || !screen) throw new Error(NO_FLOOD);
+  const { start, ground, screens } = area;
+  const { screenId } = readGameState(core);
+  const quarters = screens.map((quarter) => ({
+    screenId: quarter === screen ? screenId : screenIdForGameId({ kind: 'overworld', screen: quarter.screenIndex }),
+    screen: quarter,
+  }));
+  return { report, key: screenKey(report), start, screen, quarters, ground, probe };
 };
 
 export { readLiveScreen };

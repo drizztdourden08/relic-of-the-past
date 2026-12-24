@@ -13,7 +13,7 @@ const useSoundTabActions = (params: SoundTabActionsParams) => {
   const confirmStopReplacing = useCallback((channel: SoundChannel, soundId: number) => {
     onDeleteConfirm(
       t('msu-studio:sound.stop-replacing.title'),
-      t('msu-studio:sound.stop-replacing.message', { sound: soundTitle(channel, soundId) }),
+      t('msu-studio:sound.stop-replacing.message', { sound: soundTitle(t, channel, soundId) }),
       () => { void stopReplacing(soundId); },
     );
   }, [t, onDeleteConfirm, stopReplacing]);

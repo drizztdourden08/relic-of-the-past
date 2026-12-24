@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { GEAR_LADDER_KINDS, arrowTypeOf, gearTierCells, getItem, spriteFilename } from '@rotp/game-data';
-import { ownedMax } from '@app/game/gear-ownership';
+import { ownedMax } from '@rotp/game-core';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { PASSIVE_RECORDS, SECTION_OF } from '../EnhancedPauseView.constants';
 import type { GearLadderKind } from '@rotp/game-data';

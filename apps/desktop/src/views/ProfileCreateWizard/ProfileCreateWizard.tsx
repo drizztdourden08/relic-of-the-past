@@ -10,7 +10,9 @@ import { StepBody } from './sub-components/StepBody';
 const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
   const t = useT();
   const { readyRoms, languages, msuPacks, onCreateProfile, onCancel, onCreated } = props;
-  const { wizard, modules, optionTab, setOptionTab, handleSubStepSelect } = useProfileWizard({ onCreateProfile, onCreated });
+  const { wizard, modules, optionTab, setOptionTab, handleSubStepSelect } = useProfileWizard({
+    readyRoms, languages, onCreateProfile, onCreated,
+  });
 
   const tabControl = useMemo(() => ({ tab: optionTab, setTab: setOptionTab }), [optionTab, setOptionTab]);
 

@@ -1,16 +1,17 @@
 /* @layer renderer-hud @kind logic */
 import { resolveValue, gateTruthy } from '@rotp/hud';
 import type { HudTransition } from '@rotp/hud';
-import { CSS_PROPERTIES } from './hud-node-motion.constants';
-import type { MotionScope } from './hud-node-motion.type';
+import type { CssPropertyTable, MotionScope } from './hud-node-motion.type';
 
-const transitionCssValue = (transition: HudTransition | undefined, scope: MotionScope, delta: number): string | undefined => {
+const transitionCssValue = (
+  transition: HudTransition | undefined, scope: MotionScope, delta: number, table: CssPropertyTable,
+): string | undefined => {
   if (!transition || transition.properties.length === 0) return undefined;
   const gateScope = { ...scope, delta };
   if (transition.when !== undefined && !gateTruthy(transition.when, gateScope)) return undefined;
 
   const cssProps = new Set<string>();
-  transition.properties.forEach((p) => CSS_PROPERTIES[p].forEach((cssProp) => cssProps.add(cssProp)));
+  transition.properties.forEach((p) => table[p].forEach((cssProp) => cssProps.add(cssProp)));
   const duration = resolveValue(transition.duration, scope);
   const easing = transition.easing ?? 'ease-out';
   return [...cssProps].map((cssProp) => `${cssProp} ${duration}ms ${easing}`).join(', ');

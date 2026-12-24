@@ -1,6 +1,7 @@
 /* @layer tests @kind test */
 import { describe, it, expect } from 'vitest';
 import { compileExpr, validateValue } from '@rotp/hud';
+import type { Issues } from '@rotp/hud';
 import { explainExprError, explainUnknownName } from '@app/hud-layout-editing/expr-errors';
 import { readExpr } from '@app/hud-layout-editing/check-expr';
 import { isFormulaText, stepsAsNumber, textOf, valueOf } from '@app/hud-layout-editing/value-text';
@@ -110,7 +111,7 @@ describe('the seven translated errors, fed the parser\'s own words', { tags: ['c
     ];
     for (const insideRepeat of [false, true]) {
       for (const expr of table) {
-        const issues: string[] = [];
+        const issues: Issues = [];
         validateValue({ from: 'data', expr }, 'expr', issues, { insideRepeat });
         const mine = readExpr(expr, { insideRepeat }).problem !== null;
         expect(`${expr}/${insideRepeat}: ${mine}`).toBe(`${expr}/${insideRepeat}: ${issues.length > 0}`);

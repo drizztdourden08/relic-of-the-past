@@ -13,7 +13,9 @@
 #pragma once
 #include "src/types.h"
 
-enum { kJaNameMark = 0x200, kJaNameTileMask = 0x1ff, kJaNameBlank = 0xa9 };
+enum { kJaNameMark = 0x200,
+       kJaNameTileMask = 0x1ff,
+       kJaNameBlank = 0xa9 };
 
 // The language set carries the Japanese layout's text: its tables at their Japanese lengths and the font.
 bool LanguageJa_LayoutReady(void);

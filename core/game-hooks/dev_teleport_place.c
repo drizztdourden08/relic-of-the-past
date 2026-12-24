@@ -16,7 +16,9 @@
 #include "src/ancilla.h"
 #include "src/load_gfx.h"
 
-enum { kSlideCap = 700, kSubmoduleSlide = 0x2A, kSpriteStateCarried = 10 };
+enum { kSlideCap = 700,
+       kSubmoduleSlide = 0x2A,
+       kSpriteStateCarried = 10 };
 
 // Bunny exactly when the dark world lacks the Moon Pearl; any other bunny state is a leftover.
 void DevTeleport_ApplyWorld(void) {

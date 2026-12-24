@@ -5,7 +5,7 @@ import { BASE_FORM, MENU_FORM } from '../grammar/grammar.constants';
 import type { GrammarRules } from '../grammar/grammar.type';
 import type { NameEntry, NameIndex } from '../resolve/name-index.type';
 import { isTextSpelling } from '../resolve/text-spelling';
-import { EVERYDAY_WORD_KEYS, WORD_GAP } from './convert.constants';
+import { EVERYDAY_WORD_KEYS, PROPER_NAME_CATEGORIES, WORD_GAP } from './convert.constants';
 import type { SearchPhrase } from './convert.type';
 
 const formIdsOf = (value: NameValue, rules: GrammarRules): FormId[] => {
@@ -29,13 +29,14 @@ const textsOf = (value: NameValue, rules: GrammarRules): Map<string, FormId> => 
 const phrasesOf = (entry: NameEntry, rules: GrammarRules): SearchPhrase[] => {
   const value = entry.baseline ?? entry.layers[0]?.value;
   if (!value) return [];
-  const { key } = entry.declaration;
+  const { key, category } = entry.declaration;
   const texts = textsOf(value, rules);
   const shared = {
     key,
     spellings: new Set(texts.keys()),
     severalWords: WORD_GAP.test(value.base),
     everydayWord: EVERYDAY_WORD_KEYS.has(key),
+    properName: PROPER_NAME_CATEGORIES.has(category),
   };
   const base = value.base.toLowerCase();
   return [...texts].map(([text, form]) => ({

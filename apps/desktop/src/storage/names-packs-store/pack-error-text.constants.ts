@@ -8,7 +8,6 @@ const PROBLEM_TEXT: Record<Exclude<NamesPackProblem, 'mistake'>, Message> = {
   damaged: msg('data-manager:names-packs.error.damaged'),
   'too-large': msg('data-manager:names-packs.error.too-large'),
   newer: msg('data-manager:names-packs.error.newer'),
-  'built-in': msg('data-manager:names-packs.error.built-in'),
 };
 
 export { PROBLEM_TEXT };

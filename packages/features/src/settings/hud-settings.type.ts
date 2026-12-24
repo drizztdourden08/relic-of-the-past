@@ -12,6 +12,7 @@ interface HudSettings {
   hudMagicMode: 'original' | 'accurate';
   hudCountLayout: 'centered' | 'original';
   hudCountdownStyle: 'pixel' | 'smooth';
+  hudStreamerMode: boolean;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
   titleMotion: 'still' | 'drifting';

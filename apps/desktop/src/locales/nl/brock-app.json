@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid} (venster {window})",
   "perf.process.value": "{cpu}% CPU, {memory}",
   "perf.window.label": "Widgetvenster {id}",
-  "perf.window.value": "{visible, select, true {zichtbaar} other {verborgen}}, {sync, select, true {gesynchroniseerd} other {onafhankelijk}}, {others, plural, =0 {niet vastgeklikt} other {vastgeklikt met # andere}}"
+  "perf.window.value": "{visible, select, true {zichtbaar} other {verborgen}}, {sync, select, true {gesynchroniseerd} other {onafhankelijk}}, {others, plural, =0 {niet vastgeklikt} other {vastgeklikt met # andere}}",
+  "tours.keywords": "rondleiding tour gids hulp uitleg introductie guide help walkthrough introduction",
+  "boot.profiles.none": "Nog geen profielen",
+  "boot.profiles.initial": "Eerste profiel {name}",
+  "boot.profiles.not-found": "Profiel {name} niet gevonden",
+  "boot.profiles.instance": "Instantieprofiel {name}",
+  "boot.profiles.only": "Profiel {name}",
+  "boot.profiles.choose": "{count, plural, one {# profiel om uit te kiezen} other {# profielen om uit te kiezen}}",
+  "boot.profiles.resuming": "{name} wordt hervat",
+  "boot.profiles.single": "Enig profiel {name}"
 }

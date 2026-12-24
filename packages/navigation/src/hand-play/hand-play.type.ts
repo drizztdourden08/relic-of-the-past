@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind types */
 import type { CrossingOrigin, GridPos, ReachState } from '@rotp/game-core';
 import type { ConnectionKind, ConnectionSide } from '@rotp/game-data';
+import type { EdgeName } from '../simulator/exit-order';
+import type { ScreenFloodRun } from '../simulator/flood-screen/flood-screen.type';
 
 type WalkDirection = 'up' | 'down' | 'left' | 'right';
 
@@ -53,25 +55,51 @@ interface StandField {
 interface OutdoorView {
   area: number;
   eventByte: number;
+  attrs: Uint8Array;
   blocks: Uint16Array;
 }
 
-interface HandScreenQuery {
+interface HandAreaQuery {
   indoors: boolean;
   index: number;
   world: WorldPoint;
+  isLarge: boolean;
   standTests: readonly SpotTest[];
-  outdoors: OutdoorView | null;
+  outdoorsOf: (screenIndex: number) => OutdoorView | null;
+}
+
+interface SeamSide {
+  edge: EdgeName;
+  step: number;
+  row?: readonly number[];
+  col?: readonly number[];
+}
+
+interface QuarterFlood {
+  screenIndex: number;
+  origin: WorldPoint;
+  run: ScreenFloodRun | null;
 }
 
 interface HandScreen {
   indoors: boolean;
   screenIndex: number;
   origin: WorldPoint;
-  start: GridPos;
   reachable: ReachState[][];
   distances: Uint16Array;
   exits: HandExit[];
+}
+
+interface WalkGround {
+  origin: WorldPoint;
+  span: number;
+  isReached: StandTest;
+}
+
+interface HandArea {
+  start: GridPos;
+  screens: HandScreen[];
+  ground: WalkGround;
 }
 
 interface StandAim {
@@ -88,6 +116,6 @@ interface StandSpot {
 type StandFields = Pick<HandExit, 'standTile' | 'standPosition' | 'reachable' | 'needsLedgeHop' | 'steps'>;
 
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, OutdoorView, SpotTest, StandAim, StandField,
-  StandFields, StandSpot, StandTest, WalkDirection, WorldPoint,
+  HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, OutdoorView, QuarterFlood, SeamSide, SpotTest,
+  StandAim, StandField, StandFields, StandSpot, StandTest, WalkDirection, WalkGround, WorldPoint,
 };

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { OutfitId, PlayerSheet } from '@rotp/game-data';
 import type { WearingState } from '../../behavior/useWearing';
 import type { AnimationClock } from '../../behavior/animation-clock.type';
-import type { PoseLabels } from '../../behavior/pose-labels';
+import type { PoseLabels } from '../../behavior/pose-labels.type';
 import type { useSpriteViewer } from './behavior/useSpriteViewer';
 
 type SheetView = 'state' | 'contact' | 'sheet';
@@ -21,7 +21,7 @@ type ViewerLabels = PoseLabels & {
   zoom: (zoom: number) => string;
 };
 
-type LabelsProp = { labels?: Partial<ViewerLabels> };
+type LabelsProp = { labels: ViewerLabels };
 
 type SpriteSheetViewerProps = LabelsProp & {
   sheet: PlayerSheet;

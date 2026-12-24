@@ -1,10 +1,10 @@
 /* @layer bridge-wasm @kind types */
 type WritablePlan = { write: () => void };
 
-type MarkRefusal = 'no-detection' | 'not-a-chest' | 'counter' | 'no-key' | 'no-mask' | 'mismatch';
+type MarkRefusal = 'no-detection' | 'room-flag' | 'counter' | 'no-key' | 'no-mask' | 'flag-mismatch';
 
-type RefusedPlan = { reason: MarkRefusal; refusal: string };
+type MarkPlan = WritablePlan | { refusal: MarkRefusal };
 
-type MarkPlan = WritablePlan | RefusedPlan;
+type RoomSlot = { roomId: number; chestIndex: number };
 
-export type { MarkPlan, MarkRefusal, RefusedPlan, WritablePlan };
+export type { MarkPlan, MarkRefusal, RoomSlot, WritablePlan };

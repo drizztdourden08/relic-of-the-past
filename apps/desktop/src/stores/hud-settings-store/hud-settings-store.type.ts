@@ -10,6 +10,7 @@ interface HudSettings {
   magicMode: 'original' | 'accurate';
   countLayout: 'centered' | 'original';
   countdownStyle: 'pixel' | 'smooth';
+  streamer: boolean;
   showMaxInYellow: boolean;
   pauseWords: boolean;
 }

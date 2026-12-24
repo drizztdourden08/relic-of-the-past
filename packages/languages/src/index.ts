@@ -10,7 +10,7 @@ export * as languages from './sets';
 export { RLANG_EXTENSION, createSet, duplicateSet, getSet, list, saveSet } from './sets';
 export type { CreateSetParams, ExtractedPack, LanguageSetSummary, PatchedPack, RomFontBytes } from './sets';
 export { setDir } from './sets/paths';
-export { extractRomPack, keepRomLanguage, romSetInput } from './sets/rom-language';
+export { extractRomPack, keepRomLanguage, outdatedRomSets, romSetInput, saveEditedSet, withFullRomFont } from './sets/rom-language';
 export { readRlangBytes } from './sets/read-rlang-bytes';
 export { assertValidSetId, pickFreeSetId, slugSetId } from './sets/set-id';
 export { rlangInstaller } from './store/install/install-rlang';
@@ -19,8 +19,9 @@ export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
-  fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
-  isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
+  fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, foldLegacyVariables, fontReader, glyphReaderFor, inlineName,
+  isFoundSpelling, isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader,
+  nameCatalog, nameText, namesInDialogue,
   originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
   setHasChangedName, strangeLetters, undoTextChange,
   valueText, withoutBreakCodes, writableIndex,
@@ -32,14 +33,13 @@ export type {
 } from './messages/names';
 export {
   LANGUAGE_NAMES, MAX_DESCRIPTION_GLYPHS, MAX_NAME_LENGTH, MAX_TITLE_GLYPHS, NamesPackError, RNAMES_EXTENSION,
-  buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,
+  isNamePack, languageOfCode, namesFromPatchedSet,
   packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
   FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackLanguage, PackScope, PatchNames,
-  NamesPackProblem, PresetPackFile,
+  NamesPackProblem,
 } from './names-pack';
-export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {
   NAMES_DIR, assertValidPackId, exportNamesPack, getNamesPack, importNamesPack, isValidPackId, listNamesPacks, loadPackNames,
   namesPackDir, pickFreePackId, removeNamesPack, saveNamesPack, slugPackId, summaryOfPack,
@@ -53,8 +53,8 @@ export { parseTokens } from './messages/tokens/parse-tokens';
 export { printRef } from './messages/tokens/print-ref';
 export type { RefCasing } from './messages/types';
 export type {
-  EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, NameCategory,
-  NameDeclaration, NameGrammar, NameValue, NameVariable, RecordLink, SetNameVariable, Variable,
+  EngineVariable, FormId, LegacyVariable, LegacyVariableIndex, LegacyVariableKind, MenuOnlyValue, NameCategory,
+  NameDeclaration, NameGrammar, NameValue, NameVariable, PackNameValue, RecordLink, SetNameVariable, Variable,
 } from './messages';
 export type { NameBakeOptions } from './messages';
 export { layerReport, packCoverage, packWithSetValues, setWithPackNames } from './names-pack/layers';

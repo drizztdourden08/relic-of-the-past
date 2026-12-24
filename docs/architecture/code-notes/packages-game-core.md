@@ -88,7 +88,7 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 
 ## packages/game-core/src/bridge/host-menu/
 
-- The only place in the app that spells the six WasmHost* export names. Everything above goes through `packages/game-core/src/host-menu`, which adds the wanted-state and re-assert rules; nothing here holds state.
+- The only place in the app that spells the WasmHost* export names. Everything above goes through `packages/game-core/src/host-menu`, which adds the wanted-state and re-assert rules; nothing here holds state.
 - Both gates are checked on the C side at every call (core/game-hooks/host_menu.c), so these stay plain fire-and-forget commands. See docs/hooks/host-menu.md.
 - Takeover records the host's standing request; the C side defers it, like WasmSetHudHidden.
 - Close is the "continue" exit and hands the menu state machine back where the vanilla branch does.
@@ -96,6 +96,7 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Set active item writes the core's single equipped-item register; `hudItem` is a new-style id, 1 to 24.
 - Is holding answers 1 while the takeover is in force and the gate allows it.
 - Set gear `kind`: 0 blade (tiers 0 to 4), 1 guard (0 to 3), 2 armour (0 to 2), 3 arrow type (0 to 1). It repaints and re-derives in one call; the arrow write keeps the register's ammunition half.
+- Gear owned answers the best tier of a `kind` the file has held, 0 while the gate is shut.
 
 ## packages/game-core/src/bridge/nav-tables/
 
@@ -367,9 +368,15 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 - Main module 18 is game over.
 - The unused write-only `prevIsRunning` field was dropped.
 
+## packages/game-core/src/gear-ownership/
+
+- ownedMax asks the core for the best tier of each ladder the file has held. The gear screen lets the player drop to a weaker blade and climb back, so what is selectable cannot be read off the worn equipment.
+- The mark is kept in the hook save bytes (SRM_GEAR_OWNED), not in host storage. It follows the gear: a new file has none, a save state brings back its own, and two files of one profile never share one. The host never decides that a new game began.
+- One mark per ladder. `bow` is the highest arrow type held (0 plain, 1 silver), because the register's other half is ammunition on hand.
+
 ## packages/game-core/src/host-menu/
 
-- The app-facing facade over the six WasmHost* exports for the host-owned pause menu.
+- The app-facing facade over the WasmHost* exports for the host-owned pause menu.
 - The takeover is wanted state, not a command. Like WasmSetHudHidden, the request outlives the core: a fresh boot starts with it clear, and a save state load can run the C teardown and drop it. So it is remembered and re-asserted on the frame the module starts running, and whenever the core is seen to have let go.
 - The wanted equipped item: the core has one register, and the native menu's own init walks the 21-entry grid before the host's hold matters, replacing any id that grid has no row for (a bottle, or the digging tool). Byte 132 of the state buffer is the register read back, so reconcileHostMenu can see that and write it again.
 - The item write is deduped here, not at the call site: pollFrame calls it every frame an item slot is down, and the re-assert paths must be able to bypass the dedupe. One owner, two doors.

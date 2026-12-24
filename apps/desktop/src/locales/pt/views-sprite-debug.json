@@ -21,5 +21,6 @@
   "item.placeholder": "Qual sprite este item deve usar?",
   "item.none": "nenhum",
   "item.noSprite": "(sem sprite)",
-  "sprite.placeholder": "O que há de errado com este sprite?"
+  "sprite.placeholder": "O que há de errado com este sprite?",
+  "screen.title": "Depuração de sprites"
 }

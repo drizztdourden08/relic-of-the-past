@@ -108,7 +108,7 @@ One installed pack: its name, kind and version, Update when a newer one is live,
 
 ## apps/desktop/src/views/Store/sub-components/StoreCatalogueView.tsx
 
-The body of the Browse, Music packs, Characters and Languages pages: the model for one kind, then the browse layout.
+The body of the Browse, Music packs, Characters, Languages and Names packs pages: the model for one kind, then the browse layout.
 
 ## apps/desktop/src/views/Store/sub-components/StoreHomeView.tsx
 

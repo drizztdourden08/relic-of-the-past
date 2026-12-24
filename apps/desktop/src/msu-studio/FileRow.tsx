@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind component */
+import { useMemo } from 'react';
 import { Status, Box, Text } from '@drizztdourden08/tessera/primitives';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { MsuFileMetadata } from '@rotp/msu';
@@ -33,6 +34,7 @@ const rateSpec = (t: I18n['t'], file: MsuFileMetadata): string => {
 const FileRow = (props: FileRowProps) => {
   const { file, usedBy, loopSeconds, playing, loading, audition, busy, readOnly, onPlay, onRename, onDelete } = props;
   const t = useT();
+  const playerWords = useMemo(() => ({ repeatsFrom: (time: string) => t('msu-studio:files.player.repeats-from', { time }) }), [t]);
   const rename = useFileRename({ name: file.name, onRename });
 
   return (
@@ -75,7 +77,7 @@ const FileRow = (props: FileRowProps) => {
         />
       </Box>
 
-      {playing && audition !== null && <FilePlayer audition={audition} />}
+      {playing && audition !== null && <FilePlayer audition={audition} words={playerWords} />}
     </Box>
   );
 };

@@ -25,7 +25,7 @@
   "light.delete": "Eliminar luz",
   "shape.title": "Forma",
   "shape.delete": "Eliminar forma",
-  "shape.sides": "{count} lados",
+  "shape.sides": "{count, plural, one {# lado} other {# lados}}",
   "shape.cornerRadius": "Radio de esquina",
   "heightLevels.title": "Niveles de altura",
   "heightLevels.label": "Etiqueta",

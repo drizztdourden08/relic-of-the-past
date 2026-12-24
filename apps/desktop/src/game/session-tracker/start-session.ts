@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
 import { endSession } from './end-session';
+import { startPlayClock } from './start-play-clock';
 import { sessionTrackerState } from '@rotp/game-core';
 
 const generateId = (): string => {
@@ -17,6 +18,7 @@ const startSession = (profileId: string): void => {
     startedAt: Date.now(),
   };
   sessionTrackerState.activeSession = session;
+  startPlayClock(profileId);
   log.app(`[Session] Started session ${session.id} for profile ${profileId}`);
 };
 
