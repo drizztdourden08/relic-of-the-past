@@ -2,6 +2,7 @@
 import { checkLoadable, stripStamp, getModule, getProfileId, whenCoreReady, markStateLoaded, reassertAfterSaveLoad, memfsSavePath } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
+import { keepFilesBeforeLoad } from '../../storage/sram-backups';
 import { pollInventoryState } from '../tracker';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
@@ -34,6 +35,8 @@ const loadState = async (slot: number): Promise<boolean> => {
       log.error(`[LoadState] Refusing slot ${slot}: ${verdict.message}`);
       return false;
     }
+
+    await keepFilesBeforeLoad(profileId);
 
     const savePath = memfsSavePath(slot);
     const arr = new Uint8Array(stripStamp(buffer));

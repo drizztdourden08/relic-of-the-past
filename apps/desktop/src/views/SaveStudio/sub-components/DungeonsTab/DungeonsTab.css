@@ -11,6 +11,10 @@
   overflow-x: auto;
 }
 
+.save-studio__dungeons-table :is(td, th) {
+  padding-inline: var(--space-xs);
+}
+
 .save-studio__dungeons-keys {
-  inline-size: var(--size-128);
+  inline-size: var(--size-96);
 }

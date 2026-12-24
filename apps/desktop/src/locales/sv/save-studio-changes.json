@@ -25,7 +25,7 @@
   "actions.save": "Spara fil",
   "leave.title": "Osparade ändringar",
   "leave.message": "Den här filen har ändringar som inte är sparade. Spara dem innan du lämnar den?",
-  "ask.title": "Spara en fil som spelet inte kan spela?",
+  "ask.title": "Ospelbar fil",
   "ask.message": "Det här händer om filen sparas som den är. En säkerhetskopia av den gamla filen tas först.",
   "ask.confirm": "Spara ändå"
 }

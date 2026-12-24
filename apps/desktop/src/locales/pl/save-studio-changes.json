@@ -25,7 +25,7 @@
   "actions.save": "Zapisz plik",
   "leave.title": "Niezapisane zmiany",
   "leave.message": "Ten plik ma niezapisane zmiany. Zapisać je przed opuszczeniem?",
-  "ask.title": "Zapisać plik, w który nie da się grać?",
+  "ask.title": "Plik nie do gry",
   "ask.message": "Oto co się stanie, jeśli plik zostanie zapisany w tej postaci. Najpierw powstaje kopia zapasowa starego pliku.",
   "ask.confirm": "Zapisz mimo to"
 }

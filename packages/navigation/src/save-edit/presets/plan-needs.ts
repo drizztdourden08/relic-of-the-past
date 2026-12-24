@@ -8,7 +8,7 @@ import type { NeedsPlan, PresetWork } from './preset.type';
 
 const planNeeds = ({ requirements }: CheckRecord, block: Uint8Array): NeedsPlan => {
   const work: PresetWork = { scratch: block.slice(), refused: [], handled: new Set() };
-  runSteps(work, requirementClosure(requirements, fileState(block)));
+  runSteps(work, requirementClosure(requirements, { state: fileState(block), withWayThere: false }));
   const { completed } = fileState(work.scratch);
   return {
     writes: guardWrites(diffWrites(block, work.scratch)),

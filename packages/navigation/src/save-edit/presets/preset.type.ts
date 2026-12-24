@@ -59,8 +59,12 @@ interface PresetWork {
   handled: Set<CheckId>;
 }
 
-interface Walk {
+interface ClosureParams {
   state: FileState;
+  withWayThere: boolean;
+}
+
+interface Walk extends ClosureParams {
   steps: PresetStep[];
   seen: Set<string>;
 }
@@ -77,17 +81,8 @@ type Granter = (scratch: Uint8Array, itemId: ItemId) => void;
 
 type Loadout = (scratch: Uint8Array) => void;
 
-interface PlayedCheck {
-  sphere: number;
-  check: CheckRecord;
-}
-
-interface SphereOrder {
-  played: readonly PlayedCheck[];
-  sphereOf: ReadonlyMap<CheckId, number>;
-}
-
 export type {
-  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, NeedsPlan, PlacedTarget, PlayedCheck, PresetGroup,
-  PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder, Visit, Walk,
+  ClosureParams,
+  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, NeedsPlan, PlacedTarget, PresetGroup,
+  PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, Visit, Walk,
 };

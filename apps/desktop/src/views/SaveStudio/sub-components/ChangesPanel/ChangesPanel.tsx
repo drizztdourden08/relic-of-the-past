@@ -5,7 +5,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { StudioSection } from '@app/studio';
 import { changeLabel } from '../../behavior/change-label';
 import { linkedText } from '../../behavior/linked-text';
-import { CHANGE_LIST_SHAPE, WARNING_LIST_SHAPE } from './ChangesPanel.constants';
+import { CHANGE_LIST_SHAPE } from './ChangesPanel.constants';
 import { WarningRow } from './sub-components/WarningRow';
 import type { ChangesPanelProps } from './ChangesPanel.type';
 
@@ -41,7 +41,7 @@ const ChangesPanel = ({ changes, warnings, readOnly, onRevert, onClear, onGoTo }
       </StudioSection>
       <StudioSection title={t('save-studio-changes:warnings.title')}>
         {warnings.length === 0 ? <EmptyState size="sm" message={t('save-studio-changes:warnings.empty')} /> : (
-          <ListItemList label={t('save-studio-changes:warnings.title')} count={warnings.length} shape={WARNING_LIST_SHAPE}>
+          <Stack gap="xs">
             {warnings.map((warning) => (
               <WarningRow
                 key={`${warning.code}:${warning.fieldId ?? warning.offset}`}
@@ -51,7 +51,7 @@ const ChangesPanel = ({ changes, warnings, readOnly, onRevert, onClear, onGoTo }
                 onGoTo={onGoTo}
               />
             ))}
-          </ListItemList>
+          </Stack>
         )}
       </StudioSection>
     </Stack>

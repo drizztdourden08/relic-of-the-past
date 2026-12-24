@@ -18,11 +18,11 @@ const useDuplicateTarget = (source: SlotRef, groups: readonly ProfileSlots[]): D
   const target = group === null || chosen === null ? null : { profileId: group.profile.id, slot: chosen.slot };
 
   const profileOptions = useMemo(() => writable.map(({ profile }) => ({ value: profile.id, label: profile.name })), [writable]);
-  const slotOptions = useMemo(() => targets.map(({ slot, name }) => ({
+  const slotOptions = useMemo(() => targets.map(({ slot, name, status }) => ({
     value: String(slot),
-    label: name === null
+    label: status === 'empty'
       ? t('save-studio:slot.option-empty', { file: slot + 1 })
-      : t('save-studio:slot.option', { file: slot + 1, name }),
+      : t('save-studio:slot.option', { file: slot + 1, name: name ?? t('save-studio:status.damaged') }),
   })), [targets, t]);
 
   const pickProfile = useCallback((id: string) => {

@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
+import { keepFilesBeforeLoad } from '../../storage/sram-backups';
 import { getProfileId, whenCoreReady } from '@rotp/game-core';
 import { loadStateFromBuffer } from '../state-buffers';
 
@@ -27,6 +28,7 @@ const loadNamedState = async (name: string): Promise<boolean> => {
     return false;
   }
   log.app(`[LoadState] Loading manual save "${match.name}" (${match.id}, ${buffer.byteLength} bytes)`);
+  await keepFilesBeforeLoad(profileId);
   return loadStateFromBuffer(buffer);
 };
 

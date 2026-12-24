@@ -2,6 +2,7 @@
 import { ROOM_FLAGS_BASE } from '@rotp/game-core';
 import type { DungeonRecord } from '@rotp/game-data';
 import { applyWrites } from './apply-writes';
+import { clearableChecks } from './clearable-checks';
 import { dungeonChecks } from './dungeon-checks';
 import { dungeonRoomIds } from './dungeon-room-ids';
 import { markChecks } from './mark-checks';
@@ -19,9 +20,8 @@ const clearRooms = (scratch: Uint8Array, dungeon: DungeonRecord): void => {
 
 const markDungeon = (scratch: Uint8Array, dungeon: DungeonRecord, mode: DungeonPlanMode): void => {
   const done = mode === 'complete';
-  const checks = dungeonChecks(dungeon);
   markDungeonParts(scratch, dungeon, done);
-  markChecks(scratch, done ? checks : [...checks].reverse(), done);
+  markChecks(scratch, done ? clearableChecks(dungeon, scratch) : dungeonChecks(dungeon).reverse(), done);
   applyWrites(scratch, prizeWrites(dungeon, scratch, done));
   if (!done) clearRooms(scratch, dungeon);
 };

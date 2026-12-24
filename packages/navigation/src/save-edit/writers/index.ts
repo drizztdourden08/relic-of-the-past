@@ -5,6 +5,7 @@ export { blockInventory } from './block-inventory';
 export { blockReaders } from './block-readers';
 export { checkWritesOf } from './check-writes-of';
 export { checksPlan } from './checks-plan';
+export { clearableChecks } from './clearable-checks';
 export { diffWrites } from './diff-writes';
 export { dungeonChecks } from './dungeon-checks';
 export { dungeonPartFieldId } from './dungeon-part-field-id';

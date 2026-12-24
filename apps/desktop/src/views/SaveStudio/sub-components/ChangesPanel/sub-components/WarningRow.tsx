@@ -1,6 +1,5 @@
 /* @layer renderer-components @kind component */
-import { Button, Flex } from '@drizztdourden08/tessera/primitives';
-import { ListItemRow } from '@drizztdourden08/tessera/composites';
+import { Button, Callout, Flex, Stack } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { warningText } from '../../../behavior/warning-text';
 import type { WarningRowProps } from '../ChangesPanel.type';
@@ -10,10 +9,9 @@ const WarningRow = ({ warning, readOnly, onClear, onGoTo }: WarningRowProps) => 
   const { fieldId, clear } = warning;
 
   return (
-    <ListItemRow
-      name={warningText(warning)}
-      actionVisibility="always"
-      action={(
+    <Callout tone="warning">
+      <Stack gap="xs">
+        {warningText(warning)}
         <Flex gap="xs">
           {clear !== undefined && (
             <Button variant="secondary" size="xs" disabled={readOnly} onClick={() => onClear(clear)}>
@@ -26,8 +24,8 @@ const WarningRow = ({ warning, readOnly, onClear, onGoTo }: WarningRowProps) => 
             </Button>
           )}
         </Flex>
-      )}
-    />
+      </Stack>
+    </Callout>
   );
 };
 

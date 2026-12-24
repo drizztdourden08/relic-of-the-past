@@ -79,6 +79,7 @@ const BACKUP_REASONS: Record<SramBackupReason, Message> = {
   'before-import': msg('save-studio:backups.reason.before-import'),
   'before-restore': msg('save-studio:backups.reason.before-restore'),
   'before-save': msg('save-studio:backups.reason.before-save'),
+  'before-load': msg('save-studio:backups.reason.before-load'),
 };
 
 export {

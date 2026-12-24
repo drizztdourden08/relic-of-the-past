@@ -9,7 +9,7 @@
   "change.repair": "Repaired so the game can play the file",
   "warnings.title": "Warnings",
   "warnings.empty": "No warnings.",
-  "warnings.clear": "Clear",
+  "warnings.clear": "Fix",
   "warnings.go-to": "Go to field",
   "warnings.out-of-range.range": "{field} holds {value} ({min} to {max})",
   "warnings.out-of-range.choice": "{field} holds {value}, a value the game never writes",
@@ -25,7 +25,7 @@
   "actions.save": "Save file",
   "leave.title": "Unsaved changes",
   "leave.message": "This file has changes that are not saved. Save them before leaving it?",
-  "ask.title": "Save a file the game cannot play?",
+  "ask.title": "Unplayable file",
   "ask.message": "This is what happens if the file is saved as it is. A backup of the old file is taken first.",
   "ask.confirm": "Save anyway"
 }

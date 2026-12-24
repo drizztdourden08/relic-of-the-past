@@ -25,8 +25,8 @@ const planPlaced = (work: PresetWork, target: PlacedTarget, mode: FillMode): voi
   const dungeon = targetDungeon(target);
   const goals = targetGoals(target, dungeon);
   if (!startsBeforeRescue(target, dungeon)) for (const id of INTRO_CHECK_IDS) collectCheck(work, getCheck(id));
-  if (mode === 'as-played') playUntil(work, target, dungeon, goals);
-  for (const goal of goals) runSteps(work, requirementClosure(goal, fileState(work.scratch)));
+  if (mode === 'as-played') playUntil(work, target, dungeon);
+  for (const goal of goals) runSteps(work, requirementClosure(goal, { state: fileState(work.scratch), withWayThere: true }));
   if (target.kind === 'dungeon-done') clearDungeon(work, getDungeon(target.dungeonId));
   if (mode === 'as-played') followOnEvents(work);
 };
