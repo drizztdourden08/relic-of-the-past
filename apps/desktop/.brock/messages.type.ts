@@ -7899,6 +7899,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio-world:icons.ganon': Record<never, never>;
     'save-studio:studio.title': Record<never, never>;
     'save-studio:studio.editor': Record<never, never>;
+    'save-studio:studio.experimental': Record<never, never>;
     'save-studio:tabs.file': Record<never, never>;
     'save-studio:toolbar.section': Record<never, never>;
     'save-studio:actions.file': Record<never, never>;

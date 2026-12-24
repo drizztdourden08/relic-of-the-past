@@ -1,6 +1,7 @@
 {
   "studio.title": "Sparstudio",
   "studio.editor": "Sparfil",
+  "studio.experimental": "Sparstudion är experimentell. Behåll en kopia av sparfiler du är rädd om.",
   "tabs.file": "Fil",
   "toolbar.section": "Avsnitt",
   "actions.file": "Fil",

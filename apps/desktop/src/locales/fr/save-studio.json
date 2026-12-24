@@ -1,6 +1,7 @@
 {
   "studio.title": "Studio de sauvegardes",
   "studio.editor": "Fichier de sauvegarde",
+  "studio.experimental": "Le Studio de sauvegardes est expérimental. Gardez une copie des sauvegardes importantes.",
   "tabs.file": "Fichier",
   "toolbar.section": "Section",
   "actions.file": "Fichier",

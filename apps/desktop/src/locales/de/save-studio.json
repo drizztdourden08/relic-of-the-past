@@ -1,6 +1,7 @@
 {
   "studio.title": "Spielstand-Studio",
   "studio.editor": "Spielstand",
+  "studio.experimental": "Das Spielstand-Studio ist experimentell. Bewahre von wichtigen Spielständen eine Kopie auf.",
   "tabs.file": "Datei",
   "toolbar.section": "Bereich",
   "actions.file": "Datei",

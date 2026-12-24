@@ -1,6 +1,7 @@
 {
   "studio.title": "Studio zapisów",
   "studio.editor": "Plik zapisu",
+  "studio.experimental": "Studio zapisów jest eksperymentalne. Zachowaj kopię ważnych zapisów.",
   "tabs.file": "Plik",
   "toolbar.section": "Sekcja",
   "actions.file": "Plik",

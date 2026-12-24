@@ -1,6 +1,7 @@
 {
   "studio.title": "Estúdio de saves",
   "studio.editor": "Arquivo de save",
+  "studio.experimental": "O Estúdio de saves é experimental. Guarde uma cópia dos saves importantes.",
   "tabs.file": "Arquivo",
   "toolbar.section": "Seção",
   "actions.file": "Arquivo",
