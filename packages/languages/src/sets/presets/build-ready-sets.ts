@@ -19,7 +19,7 @@ const assertOutsideRepository = (outDir: string): void => {
 
 const readRom = (path: string): RomData | null => {
   try {
-    return loadRom(path);
+    return loadRom(path, true);
   } catch {
     return null;
   }

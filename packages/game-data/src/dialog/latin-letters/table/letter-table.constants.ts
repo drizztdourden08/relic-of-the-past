@@ -1,8 +1,9 @@
 /* @layer shared-game @kind constants */
 import { EXTRA_GLYPHS } from '../../extra-glyphs.constants';
+import { OPENING_MARKS } from './opening-marks.constants';
 
-const SYMBOL_OF = new Map(EXTRA_GLYPHS.map((glyph) => [glyph.char, glyph]));
-const DRAWN_SYMBOLS: ReadonlySet<string> = new Set(EXTRA_GLYPHS.map((glyph) => glyph.char));
+const SYMBOL_OF = new Map([...EXTRA_GLYPHS, ...OPENING_MARKS].map((glyph) => [glyph.char, glyph]));
+const DRAWN_SYMBOLS: ReadonlySet<string> = new Set(SYMBOL_OF.keys());
 const LATIN_SCRIPT = /^\p{Script=Latin}$/u;
 const LETTER_TOKEN_BASE = 0xe200;
 const PAGE = 256;

@@ -33,7 +33,7 @@ export type {
 } from './messages/names';
 export {
   LANGUAGE_NAMES, MAX_DESCRIPTION_GLYPHS, MAX_NAME_LENGTH, MAX_TITLE_GLYPHS, NamesPackError, RNAMES_EXTENSION,
-  isNamePack,languageOfCode, namesFromPatchedSet,
+  isNamePack, languageOfCode, namesFromPatchedSet,
   packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
