@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "This button picture cannot be used: {detail}. Use a PNG, JPEG, GIF or WebP picture.",
   "packs.problem.unsafe": "This HUD pack holds a link or a script, which is not allowed: {detail}",
   "packs.problem.bad-layout": "The layout in this HUD pack is not valid: {detail}",
-  "packs.problem.notices-missing": "This HUD pack has no notices of its own, so it cannot be used.",
   "packs.problem.missing": "This HUD pack is no longer there.",
   "packs.problem.unknown": "The app could not read the file or store the HUD."
 }

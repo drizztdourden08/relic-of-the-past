@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "Questa immagine di pulsante non può essere usata: {detail}. Usa un'immagine PNG, JPEG, GIF o WebP.",
   "packs.problem.unsafe": "Questo pacchetto HUD contiene un link o uno script, e non è consentito: {detail}",
   "packs.problem.bad-layout": "Il layout di questo pacchetto HUD non è valido: {detail}",
-  "packs.problem.notices-missing": "Questo pacchetto HUD non ha avvisi propri, quindi non può essere usato.",
   "packs.problem.missing": "Questo pacchetto HUD non c'è più.",
   "packs.problem.unknown": "L'app non è riuscita a leggere il file o a salvare l'HUD."
 }

@@ -17,7 +17,8 @@ then open **HUD packs** in its title bar.
    has: play HUD, notices, start menu, quick menu.
 
 An imported HUD never replaces one of yours. It is read only. Choose **Make a copy** to change it. A part
-the pack does not have keeps its usual look.
+the pack does not have keeps its usual look. An older pack that misses a point of the checklist still
+imports, and the checklist of its copy names what is missing.
 
 The licence of the pack decides if you may copy it. With "All rights reserved" the button is off, and the
 list says why. Your copy keeps the name, the author and the licence of the first HUD it came from, and so
@@ -36,8 +37,10 @@ Delete it from the same list. A profile that used it goes back to the default HU
    and a description.
 3. Choose **Export** and pick where the file goes. Nothing is uploaded.
 
-A pack needs its own styled notices. When they are missing, **Add notices** puts in the set
-of the built-in HUD yours started from and opens it, ready for you to style. The start menu and the quick menu are optional.
+**Export** stays off until every point of the checklist is done. A pack needs its own styled notices and a
+start menu that reaches every item, bottle and medallion and shows which button closes it. For a missing
+set of notices or a missing menu, the list can add the one of the built-in HUD yours started from, ready
+for you to style. The quick menu is optional.
 
 Pictures from the game are not in the file. The pack names them, and each player sees the ones from
 their own ROM. The button pictures you imported are in the file, so share only pictures you may share.

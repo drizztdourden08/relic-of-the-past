@@ -13,7 +13,6 @@ const HUD_PROBLEM_TEXT: Record<HudPackProblem, (detail: string) => Message> = {
   'bad-picture': (detail) => msg('hud-editor:packs.problem.bad-picture', { detail }),
   unsafe: (detail) => msg('hud-editor:packs.problem.unsafe', { detail }),
   'bad-layout': (detail) => msg('hud-editor:packs.problem.bad-layout', { detail }),
-  'notices-missing': () => msg('hud-editor:packs.problem.notices-missing'),
   missing: () => msg('hud-editor:packs.problem.missing'),
 };
 

@@ -4490,7 +4490,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:packs.problem.bad-picture': { detail: string | number };
     'hud-editor:packs.problem.unsafe': { detail: string | number };
     'hud-editor:packs.problem.bad-layout': { detail: string | number };
-    'hud-editor:packs.problem.notices-missing': Record<never, never>;
     'hud-editor:packs.problem.missing': Record<never, never>;
     'hud-editor:packs.problem.unknown': Record<never, never>;
     'hud-items:rule.use': Record<never, never>;

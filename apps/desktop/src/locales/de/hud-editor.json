@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "Dieses Tastenbild kann nicht verwendet werden: {detail}. Verwende ein Bild im Format PNG, JPEG, GIF oder WebP.",
   "packs.problem.unsafe": "Dieses HUD-Paket enthält einen Link oder ein Skript, was nicht erlaubt ist: {detail}",
   "packs.problem.bad-layout": "Das Layout in diesem HUD-Paket ist ungültig: {detail}",
-  "packs.problem.notices-missing": "Dieses HUD-Paket hat keine eigenen Hinweise und kann daher nicht verwendet werden.",
   "packs.problem.missing": "Dieses HUD-Paket ist nicht mehr vorhanden.",
   "packs.problem.unknown": "Die App konnte die Datei nicht lesen oder das HUD nicht speichern."
 }

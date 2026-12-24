@@ -11,7 +11,6 @@ const PROBLEM_TEXT: Record<HudPackProblem, string> = {
   'bad-picture': 'This HUD pack holds a picture that is not a PNG, JPEG, GIF or WebP file.',
   unsafe: 'This HUD pack holds an address or a name that is not allowed.',
   'bad-layout': 'The layout of this HUD pack is not valid.',
-  'notices-missing': 'This HUD pack has no notices of its own.',
   missing: 'This HUD pack was not found.',
 };
 

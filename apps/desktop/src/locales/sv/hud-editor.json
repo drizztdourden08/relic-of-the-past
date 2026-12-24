@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "Den här knappbilden kan inte användas: {detail}. Använd en PNG-, JPEG-, GIF- eller WebP-bild.",
   "packs.problem.unsafe": "Detta HUD-paket innehåller en länk eller ett skript, vilket inte är tillåtet: {detail}",
   "packs.problem.bad-layout": "Layouten i detta HUD-paket är ogiltig: {detail}",
-  "packs.problem.notices-missing": "Detta HUD-paket har inga egna meddelanden och kan därför inte användas.",
   "packs.problem.missing": "Detta HUD-paket finns inte längre.",
   "packs.problem.unknown": "Appen kunde inte läsa filen eller spara HUD:en."
 }

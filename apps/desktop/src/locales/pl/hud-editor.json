@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "Nie można użyć tego obrazka przycisku: {detail}. Użyj obrazka PNG, JPEG, GIF lub WebP.",
   "packs.problem.unsafe": "Ten pakiet HUD zawiera link lub skrypt, a to jest niedozwolone: {detail}",
   "packs.problem.bad-layout": "Układ w tym pakiecie HUD jest nieprawidłowy: {detail}",
-  "packs.problem.notices-missing": "Ten pakiet HUD nie ma własnych powiadomień, więc nie można go użyć.",
   "packs.problem.missing": "Tego pakietu HUD już nie ma.",
   "packs.problem.unknown": "Aplikacja nie mogła odczytać pliku lub zapisać HUD."
 }

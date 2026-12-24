@@ -10,7 +10,6 @@ const checkLayout = (value: unknown): HudLayout => {
   if (unsafe !== null) throw new HudPackError('unsafe', unsafe.slice(0, MAX_UNSAFE_DETAIL));
   const loaded = tryLoadLayout(value);
   if (!loaded.ok) throw new HudPackError('bad-layout', loaded.errors[0] ?? '');
-  if (!loaded.doc.notices) throw new HudPackError('notices-missing');
   return loaded.doc;
 };
 

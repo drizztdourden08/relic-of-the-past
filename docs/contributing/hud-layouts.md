@@ -186,8 +186,7 @@ A HUD pack is a `.rhud` file: a zip with `hud.json`, `layout.json`, an optional 
 the button pictures under `glyphs/`. The format lives in `packages/hub-contracts/src/hud-pack/`, the
 reader, the writer and the store in `packages/packs/src/hud-pack/`.
 
-- `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. It refuses a layout
-  without notices of its own. A sprite from the ROM is listed by name in `gameSprites` and never packed.
+- `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. A sprite from the ROM is listed by name in `gameSprites` and never packed.
 - `readHudPack(bytes)` treats the file as untrusted. It checks the size, the file names, the format
   version, the picture signatures and the layout. The patterns in `refs/unsafe-text.constants.ts` refuse
   markup and addresses in the layout, the name and the author. A description may hold an `https` address.
@@ -202,7 +201,8 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
   `hud.json`. A Hookshop duplicate writes `basedOn` too. When the source has a `basedOn` of its own, the
   copy takes that one, so the credit stays with the first author. `creditText` turns it into a sentence.
 - `exportHud` refuses a layout that belongs to an imported pack. A licence that allows no copy gives the
-  reason of `copyRefusal`.
+  reason of `copyRefusal`. It then runs `checkShippable` and refuses with a `HudNotShippableError` that
+  carries the problems the checklist shows. An import skips that check, so an older pack still opens.
 - A pack file opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
   The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
   the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It

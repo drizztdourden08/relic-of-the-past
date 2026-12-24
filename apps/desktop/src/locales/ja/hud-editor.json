@@ -777,7 +777,6 @@
   "packs.problem.bad-picture": "このボタン画像は使えません：{detail}。PNG、JPEG、GIF、WebPの画像を使ってください。",
   "packs.problem.unsafe": "このHUDパックには許可されていないリンクかスクリプトが入っています：{detail}",
   "packs.problem.bad-layout": "このHUDパックのレイアウトは正しくありません：{detail}",
-  "packs.problem.notices-missing": "このHUDパックには専用のお知らせがないため、使えません。",
   "packs.problem.missing": "このHUDパックはもうありません。",
   "packs.problem.unknown": "ファイルを読み取れないか、HUDを保存できませんでした。"
 }
