@@ -4895,7 +4895,14 @@
                       "element": {"type": "sprite", "file": {"from": "data", "name": "focus.picture"}},
                       "size": {"w": {"px": 22}, "h": {"px": 22}},
                       "margin": {"left": 52, "top": 5},
-                      "place": {"column": 1, "row": 1}
+                      "place": {"column": 1, "row": 1},
+                      "states": [
+                        {
+                          "if": "focus_owned == 0",
+                          "opacity": 0.7,
+                          "style": {"tint": {"color": "$missing", "mode": "replace"}}
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -4906,7 +4913,8 @@
                         "with": {"value": "{focus.name}", "faceSize": 9.5}
                       },
                       "size": {"w": {"px": 114}, "h": {"px": 11.4}},
-                      "margin": {"left": 6, "top": 27.5}
+                      "margin": {"left": 6, "top": 27.5},
+                      "visible": {"from": "data", "expr": "focus_owned == 1"}
                     },
                     {
                       "kind": "element",
@@ -4922,7 +4930,8 @@
                       },
                       "size": {"w": {"px": 114}, "h": {"px": 14}},
                       "margin": {"left": 6, "top": 39.5},
-                      "place": {"column": 1, "row": 1}
+                      "place": {"column": 1, "row": 1},
+                      "visible": {"from": "data", "expr": "focus_owned == 1"}
                     }
                   ]
                 },
@@ -5481,7 +5490,7 @@
                   },
                   "size": {"w": {"px": 114}, "h": {"px": 12.6}},
                   "margin": {"left": 6, "top": 57},
-                  "visible": {"from": "data", "expr": "has_focus"}
+                  "visible": {"from": "data", "expr": "focus_owned == 1"}
                 },
                 {
                   "kind": "element",
@@ -5505,7 +5514,7 @@
                   "size": {"w": {"px": 98}, "h": {"px": 24}},
                   "margin": {"left": 14, "top": 82},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "has_focus"}
+                  "visible": {"from": "data", "expr": "focus_owned == 1"}
                 },
                 {
                   "kind": "container",

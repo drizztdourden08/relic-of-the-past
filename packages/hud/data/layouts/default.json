@@ -340,7 +340,8 @@
                   "letterCase": "upper",
                   "align": "center"
                 },
-                "size": {"w": "fill", "h": {"px": 8}}
+                "size": {"w": "fill", "h": {"px": 8}},
+                "visible": {"from": "data", "expr": "focus_owned"}
               },
               {
                 "kind": "element",
