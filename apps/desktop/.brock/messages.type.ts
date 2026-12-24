@@ -9059,6 +9059,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio:backups.reason.before-import': Record<never, never>;
     'save-studio:backups.reason.before-restore': Record<never, never>;
     'save-studio:backups.reason.before-save': Record<never, never>;
+    'save-studio:backups.reason.before-load': Record<never, never>;
     'save-studio:notice.created': { name: string | number; file: string | number };
     'save-studio:notice.renamed': { name: string | number };
     'save-studio:notice.duplicated': { file: string | number };

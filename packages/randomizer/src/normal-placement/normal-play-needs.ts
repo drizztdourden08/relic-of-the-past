@@ -11,7 +11,7 @@ const normalPlayNeeds = (played: readonly CheckId[], goals: readonly CheckId[]):
     return goals.some((goal) => canPlayCheck(play.world, state, goal));
   };
   if (!opensGoal(played)) return [];
-  return played.toReversed().reduce<readonly CheckId[]>((kept, id) => {
+  return [...played].reverse().reduce<readonly CheckId[]>((kept, id) => {
     const rest = kept.filter((other) => other !== id);
     return opensGoal(rest) ? rest : kept;
   }, played);
