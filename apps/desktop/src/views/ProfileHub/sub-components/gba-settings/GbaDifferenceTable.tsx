@@ -1,12 +1,12 @@
 /* @layer renderer-components @kind component */
-import type { GbaDifference } from '@rotp/features';
 import { useT } from '@drizztdourden08/brock-react';
 import { Stack } from '@drizztdourden08/tessera/primitives';
 import { DataTable, FilterBar } from '@drizztdourden08/tessera/composites';
 import { useGbaDifferenceFilter } from './behavior/useGbaDifferenceFilter';
 import { GBA_TABLE_COLUMNS, gbaCountLabel } from './gba-settings.constants';
+import type { GbaDifferenceRow } from './gba-settings.type';
 
-const getRowId = (row: GbaDifference): string => row.id;
+const getRowId = (row: GbaDifferenceRow): string => row.id;
 
 const GbaDifferenceTable = () => {
   const t = useT();

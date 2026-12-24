@@ -9,8 +9,6 @@ type GbaStatus = 'in-progress' | 'not-started' | 'excluded';
 type GbaDifference = {
   id: string;
   group: GbaGroup;
-  label: string;
-  detail: string;
   status: GbaStatus;
 };
 

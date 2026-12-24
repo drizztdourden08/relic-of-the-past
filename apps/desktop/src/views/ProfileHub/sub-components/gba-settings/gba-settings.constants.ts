@@ -1,10 +1,9 @@
 /* @layer renderer-components @kind constants */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import { GBA_DIFFERENCES } from '@rotp/features';
 import type { GbaGroup } from '@rotp/features';
 import { buildSchema } from '@drizztdourden08/tessera/data';
 import type { SchemaConfig, TableColumn } from '@drizztdourden08/tessera/data';
-import type { GbaAvailability } from './gba-settings.type';
+import type { GbaAvailability, GbaDifferenceRow } from './gba-settings.type';
 
 const GBA_GROUP_ORDER: GbaGroup[] = [
   'Extra content',
@@ -52,7 +51,7 @@ const gbaSchemaConfig = (t: I18n['t']): SchemaConfig => ({
   },
 });
 
-const gbaSchema = (t: I18n['t']) => buildSchema(GBA_DIFFERENCES, gbaSchemaConfig(t));
+const gbaSchema = (t: I18n['t'], rows: readonly GbaDifferenceRow[]) => buildSchema(rows, gbaSchemaConfig(t));
 
 const GBA_TABLE_COLUMNS: readonly TableColumn[] = [
   { path: 'label', fit: true },
