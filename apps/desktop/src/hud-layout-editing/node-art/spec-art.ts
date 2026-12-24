@@ -34,15 +34,12 @@ const spriteArt = ({ file }: SpecOf<'sprite'>): NodeArt =>
 
 const specArt = (spec: HudElementSpec, packs: readonly GlyphPack[], t: Translate): NodeArt => {
   const icon = PLACEHOLDERS[spec.type] ?? BLANK_ART;
-  switch (spec.type) {
-    case 'sprite': return spriteArt(spec);
-    case 'glyph': return glyphArt(spec, packs, t);
-    case 'button': return buttonArt(spec, packs);
-    case 'shape': return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: t(SHAPE_NAMES[spec.shape]) };
-    case 'slot': return { icon, name: t('hud-editing:label.slot', { index: shortValue(spec.index) }) };
-    case 'part': return { icon, name: spec.name };
-    default: return { icon, name: typeName(t, spec.type) };
-  }
+  if (spec.type === 'sprite') return spriteArt(spec);
+  if (spec.type === 'glyph') return glyphArt(spec, packs, t);
+  if (spec.type === 'button') return buttonArt(spec, packs);
+  if (spec.type === 'shape') return { icon: spec.shape === 'heart' ? 'heart' : 'square', name: t(SHAPE_NAMES[spec.shape]) };
+  if (spec.type === 'slot') return { icon, name: t('hud-editing:label.slot', { index: shortValue(spec.index) }) };
+  return { icon, name: spec.type === 'part' ? spec.name : typeName(t, spec.type) };
 };
 
 export { specArt };

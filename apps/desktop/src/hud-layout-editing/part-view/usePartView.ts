@@ -6,23 +6,12 @@ import { partOf } from '../part-edits';
 import { findPath } from './find-path';
 import { leadsTo } from './leads-to';
 import { partScene } from './part-scene';
+import { NO_VISITS } from './part-view.constants';
 import { renamedVisits } from './renamed-visits';
 import { withVisit } from './with-visit';
-import type { HudLayout } from '@rotp/hud';
-import type { CurrentRoot } from '../layout-roots';
-import type { NodeEdits } from '../node-edits.type';
+import type { Jump } from '../jump.type';
 import type { PartUsePlace } from '../part-edits';
-import type { Jump } from '../useJump';
-import type { PartView, PartVisit } from './part-view.type';
-
-interface PartViewInput {
-  layout: HudLayout;
-  root: CurrentRoot;
-  edits: Pick<NodeEdits, 'selectedId'>;
-  jump: Jump;
-}
-
-const NO_VISITS: readonly PartVisit[] = [];
+import type { PartView, PartViewInput } from './part-view.type';
 
 const usePartView = ({ layout, root, edits: { selectedId }, jump }: PartViewInput): PartView => {
   const [held, setHeld] = useState(NO_VISITS);

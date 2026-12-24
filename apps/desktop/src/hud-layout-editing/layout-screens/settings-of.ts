@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
+import { DIGITS } from './settings-of.constants';
 import type { RootPath } from '../layout-roots';
 import type { SettingsTarget } from './layout-screens.type';
-
-const DIGITS = /^\d+$/;
 
 const pathOf = (key: string): RootPath =>
   key.split('.').slice(0, -1).map((step) => (DIGITS.test(step) ? Number(step) : step));

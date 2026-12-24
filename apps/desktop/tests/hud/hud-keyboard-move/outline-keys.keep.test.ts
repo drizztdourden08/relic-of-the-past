@@ -26,6 +26,7 @@ const live = (): string => document.querySelector('.hud-outline__live')?.textCon
 const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void = () => {}): void => {
   mount(h(OutlinePanel, {
     doc: DOC, selectedId: null, slotNumbers: [], onSelect: () => {}, onRemove: () => {}, onDrop,
+    parts: { askMake: () => {}, edit: () => {}, unpack: () => {} },
   }));
 };
 

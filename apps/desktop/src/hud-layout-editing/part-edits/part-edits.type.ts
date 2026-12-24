@@ -9,8 +9,8 @@ type Addresses = ReadonlyMap<string, string>;
 
 type AddressInputs = ReadonlyMap<string, readonly string[]>;
 
-interface NewPart { rootKey: string; id: string; name: string }
+interface MakePartInput { rootKey: string; id: string; name: string }
 
 interface InputRef { part: string; input: string }
 
-export type { Addresses, AddressInputs, InputRef, NewPart, PartUseNode, PartUsePlace };
+export type { Addresses, AddressInputs, InputRef, MakePartInput, PartUseNode, PartUsePlace };

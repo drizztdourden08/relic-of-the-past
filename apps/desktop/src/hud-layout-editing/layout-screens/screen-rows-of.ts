@@ -3,12 +3,9 @@ import { SCREEN_KEY, pagePathsOf, valueAt } from '../layout-roots';
 import { wordsAt } from '../words-text';
 import { PAGE_ICON, PLAY_ICON, SCREEN_KINDS } from './layout-screens.constants';
 import { pagePlaceOf } from './page-place-of';
-import type { HudLayout, HudWords } from '@rotp/hud';
 import type { RootPath } from '../layout-roots';
-import type { Translate } from '../translate.type';
 import type { ScreenRow } from './layout-screens.type';
-
-interface RowsInput { layout: HudLayout; t: Translate; say: (words: HudWords) => string }
+import type { RowsInput } from './screen-rows-of.type';
 
 const pageRow = ({ layout, say }: RowsInput, path: RootPath): ScreenRow => ({
   key: [...path, 'root'].join('.'),

@@ -2,21 +2,16 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { bagsOf } from '../field-values';
 import { valueAt } from '../layout-roots';
+import { addPage } from './add-page';
 import { addScreenGroups } from './add-screen-groups';
-import { addPage, removePage } from './page-edits';
 import { pageMoves } from './page-moves';
+import { removePage } from './remove-page';
+import { removeScreen } from './remove-screen';
 import { rootKeyOf } from './root-key-of';
-import { removeScreen } from './screen-edits';
 import type { MenuGroup, MenuNode } from '@drizztdourden08/tessera/composites';
-import type { HudLayout } from '@rotp/hud';
 import type { LayoutChange, RootPath } from '../layout-roots';
 import type { PagePlace, RunChange, ScreenRow } from './layout-screens.type';
-
-interface ScreenMenusInput {
-  layout: HudLayout;
-  apply: (change: LayoutChange) => void;
-  open: (key: string) => void;
-}
+import type { ScreenMenusInput } from './screen-menus.type';
 
 const useScreenMenus = (input: ScreenMenusInput) => {
   const t = useT();

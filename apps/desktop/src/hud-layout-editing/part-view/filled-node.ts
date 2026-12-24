@@ -4,7 +4,7 @@ import { isHudNode } from '../node-edits';
 import { splitPlacement } from '../part-edits';
 import { NOTHING_GIVEN } from './part-view.constants';
 import { partUseAt } from './part-use-at';
-import type { GivenInputs, HudNode, HudPart } from '@rotp/hud';
+import type { GivenInputs, HudNode } from '@rotp/hud';
 import type { PartWanted } from './part-view.type';
 
 const lookOfUse = ({ layout, path }: PartWanted, steps: readonly GivenInputs[]): object => {
@@ -15,7 +15,7 @@ const lookOfUse = ({ layout, path }: PartWanted, steps: readonly GivenInputs[]):
   return fillInputs(splitPlacement(rest as HudNode).look, steps.at(-2) ?? NOTHING_GIVEN) as object;
 };
 
-const filledNode = (wanted: PartWanted, { node }: HudPart, steps: readonly GivenInputs[]): HudNode => {
+const filledNode = (wanted: PartWanted, node: HudNode, steps: readonly GivenInputs[]): HudNode => {
   const filled = { ...lookOfUse(wanted, steps), ...(fillInputs(node, steps.at(-1) ?? NOTHING_GIVEN) as object) };
   return isHudNode(filled) ? filled : node;
 };

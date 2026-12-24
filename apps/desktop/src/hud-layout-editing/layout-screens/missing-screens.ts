@@ -2,9 +2,7 @@
 import { BUILT_IN_LAYOUTS } from '@rotp/hud';
 import { SCREEN_KINDS } from './layout-screens.constants';
 import type { HudLayout } from '@rotp/hud';
-import type { ScreenKind } from './layout-screens.type';
-
-interface MissingScreen { kind: ScreenKind; sources: readonly HudLayout[] }
+import type { MissingScreen } from './missing-screens.type';
 
 const missingScreens = (layout: HudLayout): readonly MissingScreen[] => SCREEN_KINDS
   .filter(({ slot }) => layout[slot] === undefined)

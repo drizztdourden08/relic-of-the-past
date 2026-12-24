@@ -10,7 +10,7 @@ const newHints = (): HudElement => newElement({
   child: {
     ...newContainer('row'),
     align: 'center',
-    gap: 4,
+    gap: { x: 4 },
     padding: { top: 0, right: 8, bottom: 0, left: 0 },
     children: [
       { ...newElement({ type: 'glyph' }), size: { w: { px: 16 }, h: { px: 16 } } },

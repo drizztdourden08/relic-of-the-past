@@ -1,18 +1,10 @@
 /* @layer renderer-components @kind logic */
-import { liftPage, movePage, nestPage } from './page-edits';
-import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
-import type { LayoutChange, RootPath } from '../layout-roots';
+import { liftPage } from './lift-page';
+import { movePage } from './move-page';
+import { nestPage } from './nest-page';
+import { DEEPEST_NEST } from './page-moves.constants';
 import type { PagePlace } from './layout-screens.type';
-
-interface PageMove {
-  id: string;
-  label: MessageKey;
-  allowed: boolean;
-  change: LayoutChange;
-  lands: RootPath;
-}
-
-const DEEPEST_NEST = 5;
+import type { PageMove } from './page-moves.type';
 
 const pageMoves = (place: PagePlace, before: number): readonly PageMove[] => {
   const { list, index, count } = place;

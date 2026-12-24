@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-const NESTED = /^([^.]+)(\..+)$/;
+import { NESTED } from './nested-names.constants';
 
 const nestedNames = (names: ReadonlyMap<string, string>, addresses: readonly string[]): ReadonlyMap<string, string> =>
   new Map([...names, ...addresses.flatMap((address) => {

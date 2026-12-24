@@ -1,8 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { mapUses } from './map-uses';
-import type { HudPartSpec } from '@rotp/hud';
-
-type Given = NonNullable<HudPartSpec['with']>;
+import type { Given } from './map-given.type';
 
 const mapGiven = <T>(value: T, name: string, change: (given: Given) => Given): T =>
   mapUses(value, name, ({ with: given = {}, ...use }) => {

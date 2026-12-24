@@ -27,4 +27,4 @@ export { starterStandard } from './starter-standard';
 export { unpackPart } from './unpack-part';
 export { wholeMark } from './whole-mark';
 export { wouldLoop } from './would-loop';
-export type { InputRef, NewPart, PartUseNode, PartUsePlace } from './part-edits.type';
+export type { PartUseNode, PartUsePlace } from './part-edits.type';
