@@ -6,8 +6,8 @@ import type { HudPacksHost } from '../HudPacks.type';
 import { ADDED_SCREENS } from '../ship-list';
 import type { ShipAddition } from '../ship-list';
 
-const useShipFixes = (host: Pick<HudPacksHost, 'draft' | 'jump'>, onLeave: () => void) => {
-  const { draft: { apply }, jump } = host;
+const useShipFixes = (host: Pick<HudPacksHost, 'draft' | 'jump' | 'layout'>, onLeave: () => void) => {
+  const { draft: { apply }, jump, layout: { builtIn: needsCopy } } = host;
 
   const goTo = useCallback(({ screen, element }: LayoutPlace) => {
     jump(screen, element);
@@ -19,7 +19,7 @@ const useShipFixes = (host: Pick<HudPacksHost, 'draft' | 'jump'>, onLeave: () =>
     jump(ADDED_SCREENS[slot]);
   }, [apply, jump]);
 
-  return useMemo(() => ({ goTo, add }), [add, goTo]);
+  return useMemo(() => ({ goTo, add, needsCopy }), [add, goTo, needsCopy]);
 };
 
 export { useShipFixes };
