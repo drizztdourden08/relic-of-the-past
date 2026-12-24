@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { capacityBonusOfValues, capacityEnabledOf, capacityProgressiveOf, parseCapacityProfile, darkRoomSettingOfValues, difficultyOfValues, itemPowerOfValues, parsePondProfiles, progressiveSettingOfValues, progressiveModesOfValues, retroBowOfValues, shopScopeOfValues, storyGatesOfValues } from '@rotp/randomizer';
+import { capacityBonusOfValues, capacityEnabledOf, capacityProgressiveOf, parseCapacityProfile, darkRoomSettingOfValues, difficultyOfValues, itemPowerOfValues, parsePondProfiles, progressiveSettingOfValues, progressiveModesOfValues, retroBowOfValues, SHOP_PRICE_BLOCK_KEYS, shopScopeOfValues, storyGatesOfValues } from '@rotp/randomizer';
 import { withDarkRoomSetting } from './dark-room-choices';
 import { PLAIN_FIELD_BY_KEY } from './randomizer-choices';
 import type { ChoiceField, RandomizerOptionChoices } from './randomizer-choices';
@@ -17,7 +17,7 @@ const choicesOfSnapshot = (snapshot: RandomizerOptionsSnapshot, seed: string): R
   const choices: RandomizerOptionChoices = {
     ...plainChoicesOf(values),
     shops: shopScopeOfValues(values, seed),
-    shopPrices: {},
+    shopPrices: Object.fromEntries(SHOP_PRICE_BLOCK_KEYS.map((key) => [key, values[key]])),
     capacityEnabled: capacityEnabledOf(values),
     capacity: parseCapacityProfile(values).profile,
     capacityProgressive: capacityProgressiveOf(values),
