@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { experimentalFeaturesEnabled, hostDrawnHud } from '@rotp/features';
+import { experimentalFeaturesEnabled, hostDrawnHud, tallHud } from '@rotp/features';
 import { withAspectCascade } from '@app/settings-controls/display/with-aspect-cascade';
 import type { AppSettings } from '@app/settings.type';
 
@@ -10,6 +10,8 @@ const withHostDrawnOverlay = (patch: Partial<AppSettings>, settings: AppSettings
   return backToOriginal ? { ...patch, hudStyle: 'vanilla' } : patch;
 };
 
+const withTallHud = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => ({ ...patch, ...tallHud({ ...settings, ...patch }) });
+
 const transformSettingsPatch = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
   const next = { ...settings, ...patch };
   const gated = { ...patch };
@@ -18,7 +20,7 @@ const transformSettingsPatch = (patch: Partial<AppSettings>, settings: AppSettin
     if (next.hudStyle === 'modern') gated.hudStyle = 'vanilla';
     if (next.extraDungeon) gated.extraDungeon = false;
   }
-  return withAspectCascade(withHostDrawnOverlay(gated, settings), settings);
+  return withAspectCascade(withTallHud(withHostDrawnOverlay(gated, settings), settings), settings);
 };
 
 export { transformSettingsPatch };

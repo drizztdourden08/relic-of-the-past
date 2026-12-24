@@ -57,7 +57,7 @@ const sections: SectionDef[] = [
     id: 'hud-display',
     title: msg('settings-hud:section.hud-display.title'),
     items: [
-      { key: 'hudMode', label: msg('settings-hud:hud-mode.label'), description: msg('settings-hud:hud-mode.description'), keywords: 'hud mode original enhanced overlay', control: { kind: 'choice', options: drawChoices } },
+      { key: 'hudMode', label: msg('settings-hud:hud-mode.label'), description: msg('settings-hud:hud-mode.description'), hint: msg('settings-hud:hud-mode.hint'), keywords: 'hud mode original enhanced overlay', control: { kind: 'choice', options: drawChoices } },
       { key: 'hudEnhancedParts', label: msg('settings-hud:hud-enhanced-parts.label'), description: msg('settings-hud:hud-enhanced-parts.description'), keywords: 'hud parts main pause enhanced toggle', control: { kind: 'multi', options: enhancedParts } },
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
       { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom' },
