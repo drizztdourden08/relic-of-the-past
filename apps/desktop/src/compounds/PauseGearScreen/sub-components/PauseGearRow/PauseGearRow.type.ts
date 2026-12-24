@@ -9,6 +9,7 @@ interface PauseGearRowProps {
   label: string;
   cells: readonly GearRowCell[];
   cursor: number;
+  picked: boolean;
   scale: number;
   spritesBase: string;
   onPick: (index: number) => void;

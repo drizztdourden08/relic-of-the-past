@@ -25,7 +25,7 @@
   "light.delete": "Excluir luz",
   "shape.title": "Forma",
   "shape.delete": "Excluir forma",
-  "shape.sides": "{count} lados",
+  "shape.sides": "{count, plural, one {# lado} other {# lados}}",
   "shape.cornerRadius": "Raio do canto",
   "heightLevels.title": "Níveis de altura",
   "heightLevels.label": "Rótulo",

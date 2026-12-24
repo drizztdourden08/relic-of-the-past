@@ -1,9 +1,10 @@
 /* @layer renderer-app @kind types */
 import type { DevCore, GridPos, Point, TeleportReport } from '@rotp/game-core';
-import type { HandExit, HandScreen, SpotTest } from '@rotp/navigation';
+import type { HandExit, HandScreen, SpotTest, WalkGround } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
+  isOutOfTime: () => boolean;
 }
 
 interface ItemPick {
@@ -11,11 +12,12 @@ interface ItemPick {
   slot: number;
 }
 
-type WalkStop =
-  | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play'
-  | 'frame-limit' | 'core-stopped';
+type EndingStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'time-limit' | 'core-stopped';
+
+type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | EndingStop;
 
 interface WalkAim {
+  screenId: string | null;
   tile: GridPos;
   position: Point;
   covers: boolean;
@@ -37,10 +39,18 @@ interface StandProbe {
   refusalAt: (at: Point) => string | null;
 }
 
+interface LiveQuarter {
+  screenId: string | null;
+  screen: HandScreen;
+}
+
 interface LiveScreen {
   report: TeleportReport;
   key: string;
+  start: GridPos;
   screen: HandScreen;
+  quarters: readonly LiveQuarter[];
+  ground: WalkGround;
   probe: StandProbe;
 }
 
@@ -65,6 +75,7 @@ interface ExitVisit {
   core: DevCore;
   pad: Pad;
   live: LiveScreen;
+  quarter: LiveQuarter;
   exit: HandExit;
 }
 
@@ -76,6 +87,6 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome,
-  WalkStop,
+  ButtonPlay, EndingStop, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveQuarter, LiveScreen, MoveMethod, MoveOutcome, Pad,
+  StandProbe, WalkAim, WalkOutcome, WalkStop,
 };

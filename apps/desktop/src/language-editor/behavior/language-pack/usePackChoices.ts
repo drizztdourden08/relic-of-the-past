@@ -5,8 +5,8 @@ import { listNamesPacks } from '@app/storage/names-packs-store';
 import { coversLanguage } from './covers-language';
 import type { PackChoice } from './language-pack.type';
 
-const usePackChoices = (set: LanguageSet | null): PackChoice[] => {
-  const [packs, setPacks] = useState<NamePackSummary[]>([]);
+const usePackChoices = (set: LanguageSet | null): PackChoice[] | null => {
+  const [packs, setPacks] = useState<NamePackSummary[] | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -19,7 +19,9 @@ const usePackChoices = (set: LanguageSet | null): PackChoice[] => {
   }, []);
 
   return useMemo(() => (
-    set === null ? [] : packs.map((pack) => ({ id: pack.id, title: pack.title, covers: coversLanguage(pack, set) }))
+    set === null || packs === null
+      ? null
+      : packs.map((pack) => ({ id: pack.id, title: pack.title, covers: coversLanguage(pack, set) }))
   ), [packs, set]);
 };
 

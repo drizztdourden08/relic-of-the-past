@@ -4,6 +4,7 @@ import type { LayoutLookup, SetNames } from '@rotp/design/packs';
 
 type EntryTextParams = {
   names: SetNames;
+  shown: SetNames;
   metrics: GlyphMetrics | null;
   terms: GlossaryTerm[];
 };

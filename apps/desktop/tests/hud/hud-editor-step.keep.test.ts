@@ -3,9 +3,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, createElement as h, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { I18nProvider } from '@drizztdourden08/brock-react';
 import { EditorStepContext } from '@app/hud-layout-editing/editor-step';
 import { ValueField } from '@app/views/HudLayoutEditor/sub-components/ValueField';
 import type { Value } from '@rotp/hud';
+import { i18n } from './test-i18n';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -16,7 +18,7 @@ const mount = (node: ReactNode): void => {
   const host = document.createElement('div');
   document.body.appendChild(host);
   const root = createRoot(host);
-  act(() => { root.render(node); });
+  act(() => { root.render(h(I18nProvider, { i18n, document: false, children: node })); });
   mounted = { root, host };
 };
 

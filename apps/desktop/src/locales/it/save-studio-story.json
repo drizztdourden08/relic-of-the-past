@@ -17,9 +17,19 @@
   "needs.nothing": "niente",
   "needs.never": "non si può soddisfare",
   "needs.count": "{n} di {group}",
+  "needs.pendants": "{n, plural, one {# pendente} other {# pendenti}}",
+  "needs.crystals": "{n, plural, one {# cristallo} other {# cristalli}}",
+  "needs.bottles": "{n, plural, one {# bottiglia} other {# bottiglie}}",
+  "needs.left": "Ancora da fare: {needs}",
   "needs.or": "{left} o {right}",
   "change.fill": "Completa ciò che richiede {name}",
   "change.up-to": "Completa la storia fino a {name}",
   "warning.sword-without-pendants": "{field} è la Spada Suprema o migliore senza tutti e tre i pendenti",
-  "warning.health-above-capacity": "{field} è {value}, oltre la capacità di {capacity}"
+  "warning.health-above-capacity": "{field} è {value}, oltre la capacità di {capacity}",
+  "warning.bed-again": "La storia è iniziata, ma per il file lo zio di Link non è ancora uscito di casa. Il gioco ripete all'infinito la scena del letto e Link non si può mai controllare.",
+  "warning.asleep-away": "Link dorme ancora, ma il file non parte da casa sua. Non può svegliarsi.",
+  "warning.uncle-gone": "Link ha incontrato lo zio, ma la storia è ancora all'inizio. Lo zio non torna, Link non può usare la spada e la partita non si può salvare.",
+  "warning.zelda-gone": "Zelda ha lasciato la sua cella, ma non segue Link e non è al Santuario. La storia non può andare avanti.",
+  "warning.old-man-lost": "Il Vecchio segue Link, ma il punto di partenza non è la sua grotta. Ogni porta in cui entra Link riporta al punto di partenza.",
+  "warning.no-such-start": "{field} è {value}. Nel gioco quel luogo non esiste e il file potrebbe non caricarsi."
 }

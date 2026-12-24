@@ -1,0 +1,41 @@
+/* @layer shared-hud @kind constants */
+import { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
+import type { HudVariableDef } from './variables.type';
+
+const ENTRY_NAMES = ['index', 'count', ...HUD_ENTRY_VARIABLES.map(({ name }) => name)];
+
+const PROGRESS_VARIABLES: readonly HudVariableDef[] = [
+  { name: 'pendants', note: { key: 'hud:variable.pendants.note' } },
+  { name: 'pendants_max', note: { key: 'hud:variable.max-of.note', values: { name: 'pendants' } } },
+  { name: 'crystals', note: { key: 'hud:variable.crystals.note' } },
+  { name: 'crystals_max', note: { key: 'hud:variable.max-of.note', values: { name: 'crystals' } } },
+  { name: 'heart_pieces', note: { key: 'hud:variable.heart-pieces.note' } },
+  { name: 'heart_pieces_max', note: { key: 'hud:variable.max-of.note', values: { name: 'heart_pieces' } } },
+  { name: 'items_owned', note: { key: 'hud:variable.items-owned.note' } },
+  { name: 'items_max', note: { key: 'hud:variable.max-of.note', values: { name: 'items_owned' } } },
+  { name: 'hearts_owned', note: { key: 'hud:variable.hearts-owned.note' } },
+  { name: 'hearts_max', note: { key: 'hud:variable.max-of.note', values: { name: 'hearts_owned' } } },
+  { name: 'dungeons_done', note: { key: 'hud:variable.dungeons-done.note' } },
+  { name: 'dungeons_max', note: { key: 'hud:variable.max-of.note', values: { name: 'dungeons_done' } } },
+  { name: 'in_dungeon', note: { key: 'hud:variable.in-dungeon.note' } },
+  { name: 'attack', note: { key: 'hud:variable.attack.note' } },
+  { name: 'defence', note: { key: 'hud:variable.defence.note' } },
+  { name: 'play_minutes', note: { key: 'hud:variable.play-minutes.note' } },
+  { name: 'play_hours', note: { key: 'hud:variable.play-hours.note' } },
+  { name: 'play_minutes_rest', note: { key: 'hud:variable.play-minutes-rest.note' } },
+  { name: 'file_number', note: { key: 'hud:variable.file-number.note' } },
+];
+
+const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
+  { name: 'has_focus', note: { key: 'hud:variable.has-focus.note' } },
+  { name: 'assigning', note: { key: 'hud:variable.assigning.note' } },
+  ...ENTRY_NAMES.map((name) => ({
+    name: `focus_${name}`, note: { key: 'hud:variable.under-cursor.note', values: { name } } as const,
+  })),
+  ...ENTRY_NAMES.map((name) => ({
+    name: `picked_${name}`, note: { key: 'hud:variable.being-placed.note', values: { name } } as const,
+  })),
+  ...PROGRESS_VARIABLES,
+];
+
+export { HUD_MENU_VARIABLES };

@@ -17,9 +17,19 @@
   "needs.nothing": "niets",
   "needs.never": "niet haalbaar",
   "needs.count": "{n} uit {group}",
+  "needs.pendants": "{n, plural, one {# hanger} other {# hangers}}",
+  "needs.crystals": "{n, plural, one {# kristal} other {# kristallen}}",
+  "needs.bottles": "{n, plural, one {# fles} other {# flessen}}",
+  "needs.left": "Nog open: {needs}",
   "needs.or": "{left} of {right}",
   "change.fill": "Vereisten voor {name} invullen",
   "change.up-to": "Verhaal voltooien tot {name}",
   "warning.sword-without-pendants": "{field} is het Meesterzwaard of beter terwijl niet alle drie de hangers in bezit zijn",
-  "warning.health-above-capacity": "{field} is {value}, boven de capaciteit van {capacity}"
+  "warning.health-above-capacity": "{field} is {value}, boven de capaciteit van {capacity}",
+  "warning.bed-again": "Het verhaal is begonnen, maar volgens het bestand is Links oom nog niet van huis vertrokken. Het spel herhaalt de scène bij het bed steeds weer en je krijgt nooit controle over Link.",
+  "warning.asleep-away": "Link slaapt nog, maar het bestand begint niet in zijn huis. Hij kan niet wakker worden.",
+  "warning.uncle-gone": "Link heeft zijn oom ontmoet, maar het verhaal staat nog aan het begin. De oom komt niet terug, Link kan niet met een zwaard slaan en het spel kan niet worden opgeslagen.",
+  "warning.zelda-gone": "Zelda heeft haar cel verlaten, maar ze volgt Link niet en is niet in het Heiligdom. Het verhaal kan niet verder.",
+  "warning.old-man-lost": "De Oude man volgt Link, maar het startpunt is niet zijn grot. Elke deur waar Link doorheen gaat, brengt hem terug naar het startpunt.",
+  "warning.no-such-start": "{field} is {value}. Die plek bestaat niet in het spel en het bestand laadt misschien niet."
 }

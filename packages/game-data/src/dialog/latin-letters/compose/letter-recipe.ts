@@ -2,6 +2,7 @@
 import { MARK_OF_COMBINING } from '../latin-letters.constants';
 import type { BuiltOp, LetterRecipe, LetterTransform } from '../latin-letters.type';
 import { BUILT_OF, DRAWN_OF } from './compose.constants';
+import { twinOf } from './twin-of';
 
 const isTransform = (op: BuiltOp): op is LetterTransform => op === 'mirror' || op === 'turn';
 
@@ -17,7 +18,7 @@ const marksRecipe = (char: string): LetterRecipe | undefined => {
     if (id === undefined) return undefined;
     marks.push(id);
   }
-  return { kind: 'marks', base, marks };
+  return { kind: 'marks', base: twinOf(base), marks };
 };
 
 const letterRecipe = (char: string): LetterRecipe | undefined => {

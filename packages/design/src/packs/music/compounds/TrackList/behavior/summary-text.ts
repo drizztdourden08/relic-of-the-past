@@ -1,13 +1,11 @@
 /* @layer renderer-components @kind logic */
-import type { PackSummaryLine } from '../TrackList.type';
+import type { PackSummaryLine, TrackListWords } from '../TrackList.type';
 
-const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? '' : 's'}`;
-
-const summaryText = (summary: PackSummaryLine): string => [
-  plural(summary.tracks, 'track'),
-  plural(summary.sounds, 'sound'),
-  plural(summary.files, 'file'),
-  ...(summary.deluxe ? ['deluxe'] : []),
+const summaryText = (summary: PackSummaryLine, words: TrackListWords): string => [
+  words.trackCount(summary.tracks),
+  words.soundCount(summary.sounds),
+  words.fileCount(summary.files),
+  ...(summary.deluxe ? [words.deluxe] : []),
 ].join(' · ');
 
 export { summaryText };

@@ -19,7 +19,8 @@
 // font draws as another letter (o circumflex, sharp s), so 0x60 is written only where the active
 // grid types it and has no 0x22. The blank cell is stored as 0xa9.
 static const uint8 kPrefillLetters[4][2] = {{0x0b, 0x0b}, {0x22, 0x60}, {0x27, 0x27}, {0x24, 0x24}};
-enum { kPrefillLength = 4, kBlankNameWord = 0xa9 };
+enum { kPrefillLength = 4,
+       kBlankNameWord = 0xa9 };
 
 // The grid is 4 rows of 0x20 cells (kNamePlayer_Tab3, or the set's kLangTbl_NameGrid); byte 0x6f
 // is End. kNamePlayer_Tab0[col] and kNamePlayer_Tab2[row] are where the strip settles for a cell,

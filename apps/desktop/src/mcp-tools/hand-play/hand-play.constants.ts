@@ -3,6 +3,9 @@ import type { WalkStop } from './hand-play.type';
 
 const SCREEN_PX = 512;
 const SCREEN_TILES = 64;
+const QUARTER_COLUMNS = 7;
+const QUARTER_ROW_SHIFT = 3;
+const LARGE_AREA_PX = 768;
 const TILE_PX = 8;
 const HITBOX_TOP_PX = 8;
 
@@ -46,8 +49,10 @@ const CORE_STOPPED = 'the core stopped taking frame steps: check that a game is 
 const PLACE_HINT = 'pass place:true to set the position on this same screen';
 const NO_PLACE_HINT = 'read rotp_game_state for what is on screen, then go on from there';
 const PLACE_STARTED_CHANGE = 'the position was set, then the game started a screen change from it';
-const STAND_STARTED_CHANGE = 'Link reached the stand tile, then the game started a screen change, so he is not '
-  + 'standing at the exit: read rotp_game_state for where he is now';
+const STAND_SCENE_NOTE = 'the game ran a short scene at the stand tile (a big door opening, for example) and Link is '
+  + 'still on this screen: go on with rotp_go_through_exit';
+const STAND_STILL_LOADING = 'the game started a screen change on the way to the stand tile and it has not ended yet: '
+  + 'call rotp_wait_until with transition-done, then read rotp_game_state';
 const NO_STAND_TILE = 'no tile in front of this exit both holds Link and is reached by the flood from where he '
   + 'stands';
 
@@ -61,8 +66,8 @@ const DIRECTION_OPTIONS = [
 export {
   ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
   EXIT_PASS_TILES, EXIT_STALL_FRAMES, FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, ITEM_RECEIPT_EFFECT,
-  KILL_SETTLE_FRAMES, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_PLACE_HINT,
-  NO_STAND_TILE, OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME, SCREEN_PX,
-  SCREEN_TILES, SETTLE_FRAMES, STALL_LIMIT, STAND_STARTED_CHANGE, STEER_PX, STEER_STALLS, STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES,
-  WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
+  KILL_SETTLE_FRAMES, LARGE_AREA_PX, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_PLACE_HINT,
+  NO_STAND_TILE, OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME,
+  QUARTER_COLUMNS, QUARTER_ROW_SHIFT, SCREEN_PX, SCREEN_TILES, SETTLE_FRAMES, STALL_LIMIT, STAND_SCENE_NOTE,
+  STAND_STILL_LOADING, STEER_PX, STEER_STALLS, STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
 };

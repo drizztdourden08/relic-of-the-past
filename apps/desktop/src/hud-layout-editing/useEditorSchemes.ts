@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { readInputProfiles } from '@app/storage/profile-data-store';
 import { activeProfileId } from '@app/hud/active-profile';
+import { knownDevices } from './known-devices';
 import { patchSchemeProfiles } from './patch-scheme-profiles';
 import { pickActiveScheme } from './pick-active-scheme';
 import { schemesOfProfile } from './schemes-of-profile';
@@ -18,7 +19,7 @@ const useEditorSchemes = (): EditorSchemes => {
       const profileId = await activeProfileId();
       if (!profileId || isStale()) return;
       const loaded = await readInputProfiles(profileId);
-      const list = loaded.flatMap(schemesOfProfile);
+      const list = loaded.flatMap((profile) => schemesOfProfile(profile, knownDevices()));
       if (isStale()) return;
       setSchemes(list);
       setSelectedId(await pickActiveScheme(profileId, list));
@@ -32,9 +33,18 @@ const useEditorSchemes = (): EditorSchemes => {
       scheme.id === schemeId ? { ...scheme, layoutId: nextLayoutId } : scheme)));
   }, []);
 
+  const reassign = useCallback(async (fromLayoutId: string, toLayoutId: string) => {
+    const holders = schemes.filter((scheme) => scheme.layoutId === fromLayoutId);
+    await holders.reduce(
+      (done, scheme) => done.then(() => assignLayout(scheme.id, toLayoutId)),
+      Promise.resolve(),
+    );
+  }, [assignLayout, schemes]);
+
   return {
     selected: schemes.find((scheme) => scheme.id === selectedId) ?? null,
     assignLayout,
+    reassign,
   };
 };
 

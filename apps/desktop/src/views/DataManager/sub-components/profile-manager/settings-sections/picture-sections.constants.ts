@@ -46,6 +46,7 @@ const HUD_SECTION: SettingsSection = {
     { key: 'hudMagicMode', label: msg('data-manager:settings-sections.label.hud-magic-mode'), format: (v, t) => capitalizeSetting(v, 'original', t) },
     { key: 'hudCountLayout', label: msg('data-manager:settings-sections.label.hud-count-layout'), format: (v, t) => capitalizeSetting(v, 'centered', t) },
     { key: 'hudCountdownStyle', label: msg('data-manager:settings-sections.label.hud-countdown-style'), format: (v, t) => capitalizeSetting(v, 'pixel', t) },
+    { key: 'hudStreamerMode', label: msg('data-manager:settings-sections.label.hud-streamer-mode') },
     { key: 'titleScreen', label: msg('data-manager:settings-sections.label.title-screen'), format: (v, t) => capitalizeSetting(v, 'original', t) },
     { key: 'titleMotion', label: msg('data-manager:settings-sections.label.title-motion'), format: (v, t) => capitalizeSetting(v, 'still', t) },
     { key: 'titleFollowsProgress', label: msg('data-manager:settings-sections.label.title-follows-progress') },

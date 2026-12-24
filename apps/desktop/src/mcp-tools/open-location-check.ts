@@ -5,6 +5,7 @@ import { isWritable, markPlanOf } from '@rotp/randomizer';
 import { checkIdOfApName } from './ap-location-lookup';
 import { isApName } from './is-ap-name';
 import { nearMatches } from './near-matches';
+import { MARK_REFUSAL_REASONS } from './open-location-check.constants';
 import type { OpenLocationResult } from './open-location-check.type';
 import { reportStandingCheck } from './report-standing-check';
 
@@ -20,7 +21,7 @@ const openLocationCheck = (name: string): OpenLocationResult => {
   if (checkId === undefined) return { ok: false, error: `"${name}" is a location with no chest or event to open` };
   if (!isCoreReady()) return { ok: false, error: 'the game core is not running; load a game first' };
   const plan = markPlanOf(getCheck(checkId));
-  if (!isWritable(plan)) return { ok: false, error: `"${name}" cannot be opened: ${plan.refusal}` };
+  if (!isWritable(plan)) return { ok: false, error: `"${name}" cannot be opened: ${MARK_REFUSAL_REASONS[plan.refusal]}` };
   plan.write();
   reportStandingCheck(checkId);
   return { ok: true, name, checkId };

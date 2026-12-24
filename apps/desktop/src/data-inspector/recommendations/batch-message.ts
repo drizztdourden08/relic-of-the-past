@@ -1,12 +1,15 @@
 /* @layer renderer-app @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { textOf } from '@app/shell/text-bridge';
 import type { BatchResult } from './recommendations.type';
-import { findingCount } from './finding-count';
 
 const batchMessage = (result: BatchResult): string | null => {
-  const parts: string[] = [];
-  if (result.failures.length > 0) parts.push(`${findingCount(result.failures.length)} could not be written`);
-  if (result.skipped.length > 0) parts.push(`${findingCount(result.skipped.length)} need more detail first`);
-  return parts.length > 0 ? `${parts.join(', and ')}. They are still open.` : null;
+  const failed = result.failures.length;
+  const skipped = result.skipped.length;
+  if (failed > 0 && skipped > 0) return textOf(msg('views-data-inspector:err.batch.both', { failed, skipped }));
+  if (failed > 0) return textOf(msg('views-data-inspector:err.batch.failed', { count: failed }));
+  if (skipped > 0) return textOf(msg('views-data-inspector:err.batch.skipped', { count: skipped }));
+  return null;
 };
 
 export { batchMessage };

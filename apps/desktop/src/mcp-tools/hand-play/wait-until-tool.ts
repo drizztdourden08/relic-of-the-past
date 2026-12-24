@@ -8,17 +8,19 @@ import {
 } from './hand-play.constants';
 import { openReport } from './open-report';
 import { WAIT_CONDITIONS } from './wait-conditions.constants';
+import { waitMissReply } from './wait-miss-reply';
 import { CONDITION_NAMES } from './wait-until-tool.constants';
 import { withPad } from './with-pad';
 
 const waitUntilTool = defineMcpTool({
   name: MCP_TOOL_NAMES.waitUntil,
   description: `Runs frames with nothing held until a condition holds or the frame limit passes. condition is one of ${CONDITION_NAMES.join(', ')}: `
-    + 'play is normal play with Link under control; dialogue is a text box open and dialogue-closed is none open; '
+    + 'play is normal play with Link under control, so not while he sleeps at the start of the game; dialogue is a text box open and dialogue-closed is none open; '
     + 'transition-done is no screen or room transition running; item-text is a picked up '
     + 'item on show, held up by Link or risen from a chest. '
     + 'frames is the limit, 600 by default. The reply says met and the frames run; a limit reached is a failed call. '
-    + 'Close a text box with rotp_press A.',
+    + 'A call runs 10 seconds at most: before the limit it then answers partial:true with framesLeft, so call again with that '
+    + 'many frames. Close a text box with rotp_press A.',
   destructive: true,
   args: {
     condition: { type: 'string', label: `one of ${CONDITION_NAMES.join(', ')}` },
@@ -34,13 +36,12 @@ const waitUntilTool = defineMcpTool({
     }
     const limit = toolArg.number(args.frames) ?? WAIT_FRAME_LIMIT;
     let frames = 0;
-    while (!holds(core) && frames < limit) {
+    while (!holds(core) && frames < limit && !pad.isOutOfTime()) {
       if (!(await pad.hold(0, WAIT_CHUNK_FRAMES))) return { ok: false, error: CORE_STOPPED, condition, frames };
       frames += WAIT_CHUNK_FRAMES;
     }
-    return holds(core)
-      ? { ok: true, condition, met: true, frames }
-      : { ok: false, error: `${condition} did not hold within ${limit} frames`, condition, met: false, frames };
+    if (holds(core)) return { ok: true, condition, met: true, frames };
+    return waitMissReply(core, { condition, frames, limit });
   })),
 });
 

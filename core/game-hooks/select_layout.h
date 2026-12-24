@@ -21,10 +21,14 @@
 #pragma once
 #include "src/types.h"
 
-enum { kSelectLayout_Us, kSelectLayout_Ja };
+enum { kSelectLayout_Us,
+       kSelectLayout_Ja };
 
 // The file select screens, by main module: 1 select, 2 copy, 3 erase, 4 name entry.
-enum { kSelectScreen_Select, kSelectScreen_Copy, kSelectScreen_Erase, kSelectScreen_Name };
+enum { kSelectScreen_Select,
+       kSelectScreen_Copy,
+       kSelectScreen_Erase,
+       kSelectScreen_Name };
 
 // The layout the screen style asks for: the Japanese one while kJaGfx_FileSelect is on, else the US one.
 // The value is latched: it follows the option only when a file select screen opens (SelectLayout_Sync),

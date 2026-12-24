@@ -1,83 +1,75 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useHudLayoutStore } from '@app/stores/hud-layout-store';
-import {
-  forkLayout, listLayouts, resolveStoredLayout, saveCustomLayout,
-} from '@app/hud/layout-document-io';
+import { resolveStoredLayout, saveCustomLayout } from '@app/hud/layout-document-io';
+import { useDraftHistory } from './useDraftHistory';
+import { useLayoutCopy } from './useLayoutCopy';
+import { useLayoutShelf } from './useLayoutShelf';
+import { useShelfEdits } from './useShelfEdits';
 import type { HudLayout } from '@rotp/hud';
 import type { LayoutDraft } from './layout-draft.type';
 
 const sameLayout = (a: HudLayout | null, b: HudLayout | null): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 
-const useLayoutDraft = (layoutId: string, onCommitted?: (layout: HudLayout) => void): LayoutDraft => {
-  const setLiveLayout = useHudLayoutStore((s) => s.setLayout);
+const useLayoutDraft = (
+  layoutId: string, onCommitted?: (layout: HudLayout, openedFrom: string | null) => void,
+): LayoutDraft => {
+  const history = useDraftHistory();
+  const shelf = useLayoutShelf();
   const [origin, setOrigin] = useState<HudLayout | null>(null);
-  const [draft, setDraft] = useState<HudLayout | null>(null);
-  const [layouts, setLayouts] = useState<readonly HudLayout[]>([]);
   const [busy, setBusy] = useState(true);
+  const { doc: draft, open: openDoc, settle, change } = history;
+  const { refresh } = shelf;
+
+  const open = useCallback((layout: HudLayout) => {
+    setOrigin(layout);
+    openDoc(structuredClone(layout));
+  }, [openDoc]);
 
   useEffect(() => {
     const abort = new AbortController();
     setBusy(true);
     void (async () => {
-      const [opened, all] = await Promise.all([resolveStoredLayout(layoutId), listLayouts()]);
+      const opened = await resolveStoredLayout(layoutId);
+      await refresh();
       if (abort.signal.aborted) return;
-      setOrigin(opened);
-      setDraft(structuredClone(opened));
-      setLayouts(all);
+      open(opened);
       setBusy(false);
     })();
     return () => { abort.abort(); };
-  }, [layoutId]);
-
-  const apply = useCallback((change: (doc: HudLayout) => HudLayout) => {
-    setDraft((current) => (current ? change(current) : current));
-  }, []);
-
-  const rename = useCallback((name: string) => {
-    setDraft((current) => (current ? { ...current, name } : current));
-  }, []);
+  }, [layoutId, open, refresh]);
 
   const setGlyphPack = useCallback((glyphPack: string) => {
-    setDraft((current) => (current ? { ...current, glyphPack } : current));
-  }, []);
+    change((current) => ({ ...current, glyphPack }));
+  }, [change]);
 
-  const startFrom = useCallback((source: HudLayout) => {
-    setDraft((current) => {
-      const copy = structuredClone(source);
-      if (!current || current.builtIn) return copy;
-      return { ...copy, id: current.id, name: current.name, builtIn: false, basedOn: source.basedOn ?? source.id };
-    });
-  }, []);
-
-  const reset = useCallback(() => { setDraft(origin ? structuredClone(origin) : null); }, [origin]);
-
-  const commit = useCallback(async (layout: HudLayout): Promise<HudLayout> => {
+  const commit = useCallback(async (layout: HudLayout): Promise<HudLayout | null> => {
     setBusy(true);
-    const saved = await saveCustomLayout(layout);
-    setOrigin(saved);
-    setDraft(structuredClone(saved));
-    setLayouts(await listLayouts());
-    setLiveLayout(saved);
-    onCommitted?.(saved);
-    setBusy(false);
-    return saved;
-  }, [onCommitted, setLiveLayout]);
+    try {
+      const saved = await saveCustomLayout(layout);
+      setOrigin(saved);
+      settle(() => structuredClone(saved));
+      await refresh();
+      onCommitted?.(saved, origin?.id ?? null);
+      return saved;
+    } catch {
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }, [onCommitted, origin, refresh, settle]);
 
-  const saveAs = useCallback(async (name: string) => {
-    if (!draft) return null;
-    return commit(forkLayout(draft, name));
-  }, [commit, draft]);
-
-  const save = useCallback(async () => {
-    if (!draft) return null;
-    return draft.builtIn ? commit(forkLayout(draft, `${draft.name} (edited)`)) : commit(draft);
-  }, [commit, draft]);
-
+  const saveAs = useLayoutCopy(draft, commit);
+  const save = useCallback(async () => (draft && !draft.builtIn ? commit(draft) : null), [commit, draft]);
+  const shelfEdits = useShelfEdits({ shelf, origin, setOrigin, open, settle });
   const dirty = useMemo(() => Boolean(draft) && !sameLayout(draft, origin), [draft, origin]);
 
-  return { draft, apply, layouts, dirty, busy, rename, setGlyphPack, startFrom, reset, save, saveAs };
+  return {
+    draft, apply: change, step: history.step, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy,
+    setGlyphPack, open, save, saveAs,
+    canUndo: history.canUndo, canRedo: history.canRedo, undoTo: history.undoTo, redoTo: history.redoTo,
+    undo: history.undo, redo: history.redo, ...shelfEdits,
+  };
 };
 
 export { useLayoutDraft };

@@ -1,19 +1,18 @@
 /* @layer renderer-components @kind component */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { shownItemOf } from '@rotp/game-data';
-import type { RunContext } from '@rotp/game-data';
-import {
-  getSessionState, namedPlacementView, runKindOfSession, subscribeSessionStore,
-} from '@app/game/randomizer-client';
 import { CheckCard } from '@app/compounds/ChecksTracker';
 import { CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF } from '@app/views/ChecksWidget/ChecksWidget.constants';
-import { useSettings, useText, useWidgetPref } from '@drizztdourden08/brock-react';
+import { useSettings, useWidgetPref } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
 import { useTrackerPresenceStore } from '@app/stores/tracker-presence-store';
-import { localizeNotice } from './behavior/localize-notice';
+import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
+import { useRunContext } from './behavior/useRunContext';
+import { useShownNotices } from './behavior/useShownNotices';
+import { LayoutNotices } from './sub-components/LayoutNotices';
 import { OnlineNoticeToast } from './sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from './sub-components/PlayAreaNotice';
 import type { PlayAreaNoticeItem } from './sub-components/PlayAreaNotice.type';
@@ -28,14 +27,10 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   const [notifyWhenClosed] = useWidgetPref<boolean>(CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF, true);
   const trackerOpen = useTrackerPresenceStore((state) => state.open);
   const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));
-  const text = useText();
   const notices = useOnlineNoticeToasts();
-  const [sessionState, setSessionState] = useState(() => getSessionState());
-  useEffect(() => subscribeSessionStore(setSessionState), []);
-  const run: RunContext = useMemo(() => {
-    const view = namedPlacementView(sessionState.placement, sessionState.foreignOwners, text);
-    return { kind: runKindOfSession(sessionState), placedItems: view.itemByCheck, foreignItems: view.foreignByCheck };
-  }, [sessionState, text]);
+  const shownNotices = useShownNotices(notices.entries);
+  const run = useRunContext();
+  const skin = useLayoutNotices(height);
 
   const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.flatMap(({ id, check, paid }) => {
     if (check.statusOnly) return [];
@@ -53,10 +48,11 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
     }];
   }), [entries, run]);
 
-  const noticeToasts: PlayAreaNoticeItem[] = useMemo(() => notices.entries.map(({ id, notice: given }) => {
-    const notice = localizeNotice(given, text);
-    return { id, label: notice.text, content: <OnlineNoticeToast notice={notice} /> };
-  }), [notices.entries, text]);
+  const noticeToasts: PlayAreaNoticeItem[] = useMemo(() => shownNotices.map(({ id, notice }) => ({
+    id,
+    label: notice.text,
+    content: <OnlineNoticeToast notice={notice} />,
+  })), [shownNotices]);
 
   const allToasts = useMemo(() => [...toasts, ...noticeToasts], [toasts, noticeToasts]);
   const { dismiss: dismissNotice } = notices;
@@ -73,7 +69,8 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
 
   return (
     <Box className="game-layer__picture check-toasts" style={style}>
-      {allToasts.length > 0 && (
+      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} run={run} onDismiss={dismissAny} />}
+      {!skin && allToasts.length > 0 && (
         <Box className="play-area-notices">
           {allToasts.map((item) => (
             <PlayAreaNotice key={item.id} item={item} duration={TOAST_DURATION_MS} onDismiss={dismissAny} />

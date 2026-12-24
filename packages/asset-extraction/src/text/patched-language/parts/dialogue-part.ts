@@ -7,6 +7,8 @@ import { diffHints, resolveStream, SCAN_STEP_BUDGET, streamLayout } from '../str
 import { MOVED_FIRST, MOVED_SECOND } from '../stream/stream.constants';
 import { EXPECTED_LINE_COUNT } from '../patched-language.constants';
 import type { PatchedPartReport, PatchedWork } from '../patched-language.type';
+import { hasCyrillic } from '../font';
+import { cyrillicSpelling } from './cyrillic-spelling';
 import { unnamedGlyphs } from './unnamed-glyphs';
 
 const dictionaryWords = (work: PatchedWork): string[] =>
@@ -40,7 +42,7 @@ const dialoguePart = (work: PatchedWork): PatchedPartReport => {
   if (unnamed.length > 0) {
     return { part: 'dialogue', status: 'failed', detail: msg('rom-loader:patched.dialogue.unnamed', { glyphs: unnamed.join(', ') }) };
   }
-  work.texts = texts;
+  work.texts = hasCyrillic(work.letters) ? texts.map(cyrillicSpelling) : texts;
   if (plan.moved.length === 0) return { part: 'dialogue', status: 'ok', detail: msg('rom-loader:patched.dialogue.read', { count: texts.length }) };
   return {
     part: 'dialogue', status: 'recovered',

@@ -7,6 +7,8 @@ interface HudVariableDef {
   note: Message;
 }
 
+interface HudMenuNames { extraNames: readonly string[]; texts: readonly string[] }
+
 type HudScopeExtra = (typeof HUD_SCOPE_EXTRAS)[number];
 
 interface HudVitalsSource {
@@ -15,6 +17,7 @@ interface HudVitalsSource {
   magic: number;
   halfMagic: boolean;
   armor: number;
+  extraArmorPct?: number;
   arrows: number;
   maxArrows: number;
   bombs: number;
@@ -31,4 +34,20 @@ interface HudCountdownSource {
   frames: number;
 }
 
-export type { HudCountdownSource, HudScopeExtra, HudVariableDef, HudVitalsSource };
+interface HudSlotSource {
+  slot: number;
+  amount: number | null;
+  action: boolean;
+}
+
+interface HudOwnedSource {
+  items: readonly number[];
+  bottles: readonly number[];
+  gear: { boots: number; flippers: number; gloves: number; moonPearl: number };
+  pendants: number;
+  crystals: number;
+}
+
+export type {
+  HudCountdownSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudSlotSource, HudVariableDef, HudVitalsSource,
+};

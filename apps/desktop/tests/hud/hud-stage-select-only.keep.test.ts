@@ -76,7 +76,7 @@ const drag = (element: HTMLElement): void => {
 
 const render = (onSelect: (id: string) => void, selectedId: string | null): void => {
   mount(h(StageSelection, {
-    nodes: NODES, scale: 2, selectedId, onSelect,
+    nodes: NODES, scale: 2, selectedId, draggingId: null, onSelect, onDragStart: () => {},
   }));
 };
 

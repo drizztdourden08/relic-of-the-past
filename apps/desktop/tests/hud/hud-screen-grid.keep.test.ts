@@ -10,32 +10,36 @@ const SCOPE = {
   key_current: 3, rupee_current: 245, rupee_max: 999, silver_arrows: 1, slot_count: 8,
 };
 
-describe('the shipped HUD is pixel-identical to what the anchors drew', { tags: ['critical'] }, () => {
+const near = (value: number): number => expect.closeTo(value, 5) as number;
+
+describe('the shipped HUD keeps its corners and its button shapes', { tags: ['critical'] }, () => {
   const placed = layoutHud(layoutById('default') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
   const rect = (id: string) => placedById(placed, id)?.rect;
 
   it('puts the screen at exactly the view and the three bands at their corners', () => {
     expect(rect('screen')).toEqual({ x: 0, y: 0, w: 398, h: 224 });
-    expect(rect('vitals')).toEqual({ x: 8, y: 6, w: 116, h: 30 });
-    expect(rect('wallet-region')).toEqual({ x: 8, y: 208, w: 48, h: 16 });
-    expect(rect('buttons')).toEqual({ x: 284, y: 8, w: 106, h: 60 });
+    expect(rect('vitals')).toEqual({ x: 8, y: 6, w: 70, h: 21 });
+    expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(105), h: near(11.2) });
+    expect(rect('buttons')).toEqual({ x: 337, y: 6, w: 55, h: 47 });
   });
 
-  it('keeps the face cluster a diamond, sprite over glyph, not a flattened row', () => {
-    expect(rect('face-group')).toEqual({ x: 284, y: 8, w: 50, h: 60 });
-    expect(rect('face-north')).toEqual({ x: 306, y: 18, w: 16, h: 16 });
-    expect(rect('face-west')).toEqual({ x: 294, y: 30, w: 16, h: 16 });
-    expect(rect('face-east')).toEqual({ x: 318, y: 30, w: 16, h: 16 });
-    expect(rect('face-south')).toEqual({ x: 306, y: 42, w: 16, h: 16 });
-    expect(rect('face-south-glyph')).toEqual({ x: 306, y: 42, w: 16, h: 16 });
-    expect(rect('face-south-item')).toEqual({ x: 306, y: 52, w: 16, h: 16 });
+  it('keeps the face cluster a diamond, letter over item over plate, not a flattened row', () => {
+    expect(rect('face-group')).toEqual({ x: 359, y: 20, w: 33, h: 33 });
+    expect(rect('slot-1')).toEqual({ x: 369, y: 20, w: 13, h: 13 });
+    expect(rect('slot-2')).toEqual({ x: 359, y: 30, w: 13, h: 13 });
+    expect(rect('slot-3')).toEqual({ x: 379, y: 30, w: 13, h: 13 });
+    expect(rect('slot-4')).toEqual({ x: 369, y: 40, w: 13, h: 13 });
+    expect(rect('slot-4-item')).toEqual({ x: 372.5, y: 43.5, w: 8, h: 8 });
+    expect(rect('slot-4-cap')).toEqual({ x: 369, y: 40, w: 6, h: 6 });
     const ids = placed.map((node) => node.id);
-    expect(ids.indexOf('face-south-item')).toBeGreaterThan(ids.indexOf('face-south-glyph'));
+    expect(ids.indexOf('slot-4-item')).toBeGreaterThan(ids.indexOf('slot-4-plate'));
+    expect(ids.indexOf('slot-4-cap')).toBeGreaterThan(ids.indexOf('slot-4-item'));
   });
 
-  it('keeps the d-pad cross centred in its satellites', () => {
-    expect(rect('dpad-group')).toEqual({ x: 338, y: 12, w: 52, h: 52 });
-    expect(rect('dpad-glyph')).toEqual({ x: 354, y: 28, w: 20, h: 20 });
+  it('keeps the d-pad cross centred in its satellites, in a layout that draws one', () => {
+    const cornered = layoutHud(layoutById('bottom-right') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
+    expect(placedById(cornered, 'dpad-group')?.rect).toEqual({ x: 338, y: 144, w: 52, h: 52 });
+    expect(placedById(cornered, 'dpad-glyph')?.rect).toEqual({ x: 354, y: 160, w: 20, h: 20 });
   });
 });
 

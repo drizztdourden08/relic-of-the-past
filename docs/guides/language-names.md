@@ -27,8 +27,8 @@ changed name, plays the text exactly as before.
 
 A names pack holds names and nothing else. It works on any language set that has names for its language.
 
-1. In **Data**, **Languages**, look under **Names packs**. The packs marked **Built in** come with the app:
-   **Redux names** and **GBA names**. They are off until you add them.
+1. Get a names pack from the Hookshop. In **Data**, **Languages**, **Names packs**, an empty list has a
+   button that opens it. An installed pack is read only: choose **Make a copy** to change it.
 2. Select a pack, or open the layers of your profile, and choose **Add a names pack**.
 3. Order the layers. The top one wins when two packs rename the same thing.
 4. Choose **Use for this profile**. The game text is rebuilt with the new names.

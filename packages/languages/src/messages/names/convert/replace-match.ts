@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../../types';
-import { brokenParts } from './broken-parts';
+import { breakSite } from './break-site';
 import type { NameMatch } from './convert.type';
 
 const textTokens = (...parts: string[]): Token[] =>
@@ -13,11 +13,11 @@ const replaceInText = (tokens: Token[], match: NameMatch, ref: Token): void => {
   tokens.splice(match.tokenIndex, 1, ...textTokens(token.v.slice(0, match.at)), ref, ...textTokens(token.v.slice(end)));
 };
 
-const replaceAcrossBreak = (tokens: Token[], match: NameMatch, ref: Token): void => {
-  const [before, , after] = tokens.slice(match.tokenIndex, match.tokenIndex + 3);
-  if (before?.t !== 'text' || after?.t !== 'text') return;
-  const [, tail] = brokenParts(match);
-  tokens.splice(match.tokenIndex, 3, ...textTokens(before.v.slice(0, match.at)), ref, ...textTokens(after.v.slice(tail.length)));
+const replaceAcrossBreak = (tokens: Token[], { entryId, tokenIndex, at, broken }: NameMatch, ref: Token): void => {
+  const site = breakSite({ id: entryId, tokens }, tokenIndex);
+  if (!site || !broken) return;
+  const parts = [...textTokens(site.before.slice(0, at)), ref, ...textTokens(site.after.slice(broken.tail.length))];
+  tokens.splice(tokenIndex, site.afterIndex - tokenIndex + 1, ...parts);
 };
 
 const replaceMatch = (tokens: Token[], match: NameMatch, ref: Token): void => {

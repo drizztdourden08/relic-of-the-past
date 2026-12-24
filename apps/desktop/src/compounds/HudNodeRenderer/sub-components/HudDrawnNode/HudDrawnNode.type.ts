@@ -1,0 +1,40 @@
+/* @layer renderer-hud @kind types */
+import type { CSSProperties } from 'react';
+import type { HudBarSpec, HudElementSpec, HudHeroPose, HudWordsReader, PlacedNode } from '@rotp/hud';
+import type { NodeContext } from '../../behavior/drawn/drawn-node.type';
+import type { StyleScope } from '../../behavior/hud-node-style.type';
+import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
+import type { DrawOrigin, HudNodeContent } from '../../HudNodeRenderer.type';
+
+interface DrawnSurface {
+  nodes: readonly PlacedNode[];
+  scale: number;
+  origin: DrawOrigin;
+  content: HudNodeContent;
+  spritesBase: string;
+  dataScope: StyleScope;
+  words?: HudWordsReader;
+  menu?: HudMenuDrawing;
+  clockOverrideMs?: number | null;
+}
+
+interface HudDrawnNodeProps {
+  placed: PlacedNode;
+  context: NodeContext;
+  surface: DrawnSurface;
+  opacity: number;
+  motionStyle: CSSProperties;
+  press?: () => void;
+}
+
+interface DrawnPartProps { placed: PlacedNode; surface: DrawnSurface }
+
+interface PartProps<T extends HudElementSpec['type']> extends DrawnPartProps { spec: Extract<HudElementSpec, { type: T }> }
+
+interface HeroMoment { pose: HudHeroPose; tick: number }
+
+interface LinePoint { x: number; y: number }
+
+type Toward = NonNullable<HudBarSpec['toward']>;
+
+export type { DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps, Toward };

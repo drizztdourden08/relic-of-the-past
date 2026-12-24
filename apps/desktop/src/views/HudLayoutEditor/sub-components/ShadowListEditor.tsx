@@ -3,7 +3,8 @@ import { Button, Flex, Grid, Toggle } from '@drizztdourden08/tessera/primitives'
 import { PaintField } from './PaintField';
 import { SubsectionGroup } from './SubsectionGroup';
 import { ValueField } from './ValueField';
-import { shadowSummary, swatchOf } from '@app/hud-layout-editing/appearance-summary';
+import { shadowSummary } from '@app/hud-layout-editing/appearance-summary';
+import { usePaintSwatch } from '@app/hud-layout-editing/palette';
 import { BLANK_SHADOW } from './ShadowListEditor.constants';
 import type { HudShadow } from '@rotp/hud';
 import type { ShadowListEditorProps } from './ShadowListEditor.type';
@@ -11,6 +12,7 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const ShadowListEditor = (props: ShadowListEditorProps) => {
   const t = useT();
+  const swatchOf = usePaintSwatch();
   const { value, onChange, scope, insideRepeat, openKey, onToggleKey } = props;
   const shadows = value ?? [];
 

@@ -2,7 +2,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Tabs } from '@drizztdourden08/tessera/primitives';
-import { isNamePresetId } from '@rotp/languages';
 import { NameLayers } from '../NameLayers';
 import { usePackCells } from './behavior/usePackCells';
 import { TABLE_TAB, USE_TAB } from './NamesPackPage.constants';
@@ -16,8 +15,6 @@ const PackSheet = (props: PackSheetProps) => {
   const { save, change } = draft;
   const cells = usePackCells(pack, sets, draft);
   const [tab, setTab] = useState(TABLE_TAB);
-  const builtin = isNamePresetId(packId);
-  const readOnly = installed || builtin;
 
   const tabs = useMemo(() => [
     { id: TABLE_TAB, label: t('language-names:page.tab-table') },
@@ -27,14 +24,14 @@ const PackSheet = (props: PackSheetProps) => {
 
   return (
     <Box className="names-pack-page">
-      <PackHeader draft={draft} pack={pack} issues={cells.issues} readOnly={readOnly} builtin={builtin} onCopy={onCopy} />
+      <PackHeader draft={draft} pack={pack} issues={cells.issues} readOnly={installed} onCopy={onCopy} />
       <Tabs tabs={tabs} activeTab={tab} onTabChange={changeTab} />
       {tab === USE_TAB ? (
         <Box className="names-pack-page__use">
           <NameLayers packId={packId} packs={packs} onSetCreated={onSetCreated} />
         </Box>
       ) : (
-        <PackNamesPane pack={pack} sets={sets} cells={cells} readOnly={readOnly} onChange={change} />
+        <PackNamesPane pack={pack} sets={sets} cells={cells} readOnly={installed} onChange={change} />
       )}
     </Box>
   );

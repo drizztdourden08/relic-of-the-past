@@ -8,7 +8,8 @@
 // Pause box headers (kLangTbl_PauseHeaders, uint16[24]): words 0-1 the items box header, 2-3 the
 // ability box header, 4-13 row 1 of the pendants box, 14-23 row 1 of the crystals box. A header word
 // of 0 means the cartridge draws no header there: the box keeps its top edge.
-enum { kPauseHeader_Items, kPauseHeader_Ability };
+enum { kPauseHeader_Items,
+       kPauseHeader_Ability };
 
 // hud.c Hud_DrawYButtonItems / Hud_DrawAbilityBox, after the header write: |dst| the HUD tilemap,
 // |x| the box's left column, |row| the box's top row.

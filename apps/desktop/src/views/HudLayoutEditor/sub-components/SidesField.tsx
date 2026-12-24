@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box, Field, Pressable } from '@drizztdourden08/tessera/primitives';
+import { SIDE_NAMES } from '@app/hud-layout-editing/value-names';
 import { SIDES } from './EdgesField.constants';
 import type { HudBorderSides } from '@rotp/hud';
 import type { BorderSide } from './EdgesField.type';
@@ -24,7 +25,7 @@ const SidesField = (props: SidesFieldProps) => {
           <Pressable
             key={side}
             className={`hud-sides__edge hud-sides__edge--${side}`}
-            aria-label={t('hud-editor:sides.edge', { label, side })}
+            aria-label={t('hud-editor:sides.edge', { label, side: t(SIDE_NAMES[side]) })}
             aria-pressed={isOn(side)}
             onClick={() => setSide(side, !isOn(side))}
           />

@@ -208,7 +208,7 @@
   "notice.many.received": "{count, plural, one {# item received} other {# items received}}",
   "notice.many.sent-to": "{count, plural, one {# item sent to {player}} other {# items sent to {player}}}",
   "notice.many.sent": "{count, plural, one {# item sent} other {# items sent}}",
-  "notice.many.own-checks": "{count} of your items found",
+  "notice.many.own-checks": "{count, plural, other {#}} of your items found",
   "notice.many.other-checks": "{count, plural, one {# item found by other players} other {# items found by other players}}",
   "notice.many.hints": "{count, plural, one {# hint} other {# hints}}",
   "notice.many.connections": "{count, plural, one {# connection change} other {# connection changes}}",
@@ -216,11 +216,5 @@
   "notice.many.goals": "{count, plural, one {# goal completed} other {# goals completed}}",
   "notice.many.releases": "{count, plural, one {# release or collect} other {# releases and collects}}",
   "notice.many.deaths": "{count, plural, one {# death} other {# deaths}}",
-  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}",
-  "clear-refusal.no-detection": "the record carries no detection to write back",
-  "clear-refusal.not-a-chest": "its room flag is not a chest slot the console can open",
-  "clear-refusal.counter": "its completion is a counter, which the console will not fake",
-  "clear-refusal.no-key": "its completion bit has no key in the record",
-  "clear-refusal.no-mask": "its completion is a save byte the console has no mask for",
-  "clear-refusal.mismatch": "its flag byte and its detection disagree in the record"
+  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}"
 }

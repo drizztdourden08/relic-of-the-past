@@ -3,7 +3,7 @@ import { RANDOMIZER_RECEIPT_MSG } from '@rotp/asset-extraction';
 import { arrivalLineOf, itemKeyOfName, resolveServerItemLocalId, waitingDeliveries } from '@rotp/randomizer';
 import { deliverItem } from '../../delivery-api';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '../../session-dialogue';
-import { itemKeyText } from '../../record-text/item-key-text';
+import { deliveryItemText } from '../../delivery-api/delivery-item-text';
 import { receiptVoiceState } from '../receipt-voice';
 import type { DeliverResult } from '@drizztdourden08/brock-randomizer/archipelago';
 
@@ -22,7 +22,7 @@ const deliverServerItem = (itemName: string, senderName: string | null, onGrante
   };
   let entryId: string | null = null;
   entryId = deliverItem({
-    itemId: localId, message: itemKeyText(itemKeyOfName(itemName)), source: 'randomizer',
+    itemId: localId, message: deliveryItemText(itemKeyOfName(itemName)), source: 'randomizer',
     messageId: messageOf, onComplete: freeLine,
     onGranted: () => {
       if (entryId !== null) waitingDeliveries.delete(entryId);

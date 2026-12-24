@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind logic */
+import { MENU_FORM } from '@rotp/languages';
 import type { NamePack } from '@rotp/languages';
 import { keepText } from '@app/language-editor/behavior/kept-text';
 import { META_FIELDS, NOTHING_KEPT, PACK_JOURNAL_PREFIX } from '../NamesPackPage.constants';
@@ -15,6 +16,7 @@ const isPack = (value: unknown, id: string): value is NamePack => (
 
 const isCell = (value: unknown): value is PackCell => (
   isObject(value) && [value.key, value.language, value.text].every((one) => typeof one === 'string')
+    && (value.form === undefined || value.form === MENU_FORM)
 );
 
 const read = (id: string): KeptPack => {

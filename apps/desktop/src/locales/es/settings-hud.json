@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Posición de los contadores de rupias, bombas, flechas y llaves respecto a la pantalla.",
   "hud-countdown-style.label": "Cuenta atrás",
   "hud-countdown-style.description": "Cómo se dibuja la cuenta atrás de los eventos cronometrados, como el juego de excavar o la superbomba.",
+  "hud-streamer-mode.label": "Modo streamer",
+  "hud-streamer-mode.description": "Oculta direcciones de servidor, códigos de sala y nombres de otros jugadores sobre el juego. El HUD Relic pasa a un panel junto a la imagen.",
   "section.hud-dialog.title": "Cuadro de diálogo",
   "section.hud-dialog-box.title": "Cuadro",
   "dialog-box.label": "Cuadro",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "Etiquetas de mapas",
   "lang-map-labels.description": "Etiquetas del mapa de la mazmorra y de las plantas en el idioma. Desactivado muestra los gráficos de EE. UU.",
   "lang-ending-credits.label": "Final y créditos",
-  "lang-ending-credits.description": "Textos del final y créditos en el idioma. Desactivado muestra los gráficos de EE. UU."
+  "lang-ending-credits.description": "Textos del final y créditos en el idioma. Desactivado muestra los gráficos de EE. UU.",
+  "hud-layout.label": "Diseño",
+  "hud-layout.description": "El diseño del HUD moderno que muestra el juego. Se guarda con el perfil de control activo."
 }

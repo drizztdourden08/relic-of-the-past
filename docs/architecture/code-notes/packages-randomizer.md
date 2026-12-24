@@ -147,6 +147,15 @@ A 512-byte copier header is stripped when present, which is when the file size i
 - WALLET_JUMP_SLOTS is sixteen slots, virtual ids 0x67 to 0x76.
 - The unused helpers walletReceiveIdOfSlot (WALLET_VIRT_FIRST plus slot) and walletCapOfIndex (ladder index i gives cap 0, then 100 times i minus 1, clamped) were removed; isWalletReceiveId is still in packages/game-data/src/data.
 
+## packages/randomizer/src/cheat-check-grant/
+
+- Decides what the cheat console hands over for a check in a normal game, and does it.
+- canGrantVanilla covers the checks the one-call trigger can finish alone: a chest slot, or a person whose record names the whole grant. A person recorded by a room flag is left out, because that trigger has no way to write the flag and the item could be taken again and again.
+- planOriginalGrant covers the rest: the original item goes through the console's plain item grant, and markCheckCollected writes the check when that grant finishes. It answers with a refusal code, never a text; the app holds the translated reasons.
+- A check is accepted when markPlanOf can write its fact, or when holding its original item is itself the fact (the two tablets).
+- The Master Sword is refused because receiving it starts the pedestal scene, and it would replace a better sword. Dungeon items are refused because the plain receive credits the dungeon Link stands in, and a named one needs a gate a normal game leaves off.
+- grantOriginal keeps the queue entry of each check, so a second press while the first item still waits does nothing. A cleared queue drops the entry, and the check can be granted again.
+
 ## packages/randomizer/src/cheat-check-mark/
 
 - Records a check as collected without handing anything over.
@@ -155,11 +164,12 @@ A 512-byte copier header is stripped when present, which is when the file size i
 - NO_ITEM_SENTINEL (0xFF) is the core's "no item" argument for a trigger export: record the flag, hand nothing over.
 - SUBSTITUTION_BUFFER_INDEXES are the progress buffer bytes [21], [22] and [25] that hold the substitution completion bits (state_queries_progress.c; npc_overrides.c allocates them). A check detected through one of them is recorded by its substitution key, the vanilla receive id its giver's own script grants.
 - BUFFER_INDEX_OF_FLAG_TYPE maps the npc trigger's flagType to its progress buffer index. The numberings disagree (check_triggers_world.c takes flagType 0 as sram_progress_flags, which the buffer publishes at [1]), so a mark that assumed they matched would write the wrong byte.
+- roomSlotOf turns a room flag into the chest slot that holds the same bit: a standing heart piece uses the bits of slots 5 and 6, a key drop the bit of slot 6. The boss bit is no slot, so a boss stays refused.
 - A chest mark writes the room word plus, in the loaded room, the open chest tile, through the chest trigger.
 - A substitution mark sets the one bit that says a possession-gated giver's check was taken.
 - An overworld mark goes through the trigger export that already honours the no-item sentinel.
 - An npc flag mark writes the giver flag byte and also records the giver's own post-grant state. Only a non-zero mask writes anything, and the flag it names has to be the byte the detection reads.
-- markPlanOf is pure, so the widget can call it to decide whether the Grant button is live. A refusal is the reason the row shows instead of a button that does nothing.
+- markPlanOf is pure, so the widget can call it to decide whether the Grant button is live. A refusal is a code, never a text: the app holds the translated reason the row shows instead of a button that does nothing, and the rotp_check_location tool holds an English one.
 
 ## packages/randomizer/src/client/active-capacity-profile/
 
@@ -854,7 +864,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 - The slug keeps underscores, because a shop key uses them (`kakariko-shop-shelf_left-slot_2`). A key is already slug-shaped, so mapping a virtual id back to its location is exact.
 - The virtual id is shared with packages/randomizer/src/client/placement-view so a virtual check's row and its placed-item lookup can never drift onto two ids for the same location. tracker-availability now reads VIRTUAL_PREFIX from here too.
 - One cache slot: placements do not change mid-session, and this only runs against the active one.
-- placementCheckRecords is every real record this seed's placement names plus a virtual one for every location none cover. A few checks (the intro's story beats such as "Link Wakes Up", "Rescued Zelda") track real vanilla progress but were never world locations, so counting them would inflate the total; they stay in the base checkRecords array for the normal profile.
+- placementCheckRecords is every real record this seed's placement names plus a virtual one for every location none cover. A few checks (the intro's story beats such as "Link wakes up", "Zelda rescued") track real vanilla progress but were never world locations, so counting them would inflate the total; they stay in the base checkRecords array for the normal profile.
 - The event records are shown on every profile and are never part of a seed's total. No event is a location of any world, so that list and the placement's never overlap.
 
 ## packages/randomizer/src/client/wish-pond-lines.ts

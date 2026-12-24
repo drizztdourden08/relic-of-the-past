@@ -1,8 +1,25 @@
 /* @layer shared-hud @kind types */
-import type { Scope } from './engine.type';
+import type { HudWordsReader } from '../menu/menu-data.type';
+import type { HudNode } from '../types/hud-node';
+import type { MeasureMenu, Scope } from './engine.type';
 
 interface Budget { remaining: number }
 
-interface ExpandState { scope: Scope; budget: Budget; insideRepeat: boolean }
+interface RepeatedIds { ids: ReadonlySet<string>; suffix: string }
 
-export type { Budget, ExpandState };
+interface MenuPass {
+  menu: MeasureMenu;
+  texts: Readonly<Record<string, string>>;
+  level: number;
+  suffix: string;
+  repeats: readonly RepeatedIds[];
+  words?: HudWordsReader;
+}
+
+interface ExpandState { scope: Scope; budget: Budget; insideRepeat: boolean; pass: MenuPass | null }
+
+interface MenuState extends ExpandState { pass: MenuPass }
+
+interface ExpandStep { node: HudNode; state: ExpandState }
+
+export type { Budget, ExpandState, ExpandStep, MenuPass, MenuState };

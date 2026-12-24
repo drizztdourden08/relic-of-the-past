@@ -44,7 +44,7 @@ const useValueEditing = (params: UseValueInputParams) => {
     if (isFormulaText(next) && at.length > 0) setMenuOpen(true);
   };
 
-  const stepBy = (dir: 1 | -1): void => {
+  const stepBy = (dir: number): void => {
     if (!stepsAsNumber(text)) return;
     const next = clampToRange(Number((Number(text) + dir * step).toFixed(6)), min, max);
     put(String(next));

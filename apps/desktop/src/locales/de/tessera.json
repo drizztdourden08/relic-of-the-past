@@ -723,7 +723,7 @@
   "anchoredBar.docked": "Die Auswahl liegt außerhalb des sichtbaren Bereichs.",
   "spanBar.range": "Zellen {from} bis {to}",
   "scrubRuler.label": "Lineal",
-  "scrubRuler.valueText": "Bild {index} von {count}",
+  "scrubRuler.valueText": "Bild {frame} von {count}",
   "scrubRuler.clearBand": "Bereich aufheben",
   "commandInput.pick": "Befehl auswählen",
   "commandInput.search": "Befehle suchen",
@@ -814,8 +814,5 @@
   "table.groupedLine": "Gruppiert nach: {labels}",
   "records.alsoHolds": "Enthält außerdem, unbearbeitet: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab.",
-  "common.sending": "Wird gesendet",
-  "stepper.complete": "Abgeschlossen",
-  "stepper.notStarted": "Nicht begonnen"
+  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab."
 }

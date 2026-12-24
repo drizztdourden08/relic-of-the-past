@@ -12,6 +12,17 @@ interface SlotContentInput {
   packId: string;
   packs: readonly GlyphPack[];
   family: DeviceFamily;
+  counts: { arrows: number; bombs: number };
+}
+
+type SlotScopeInput = Pick<SlotContentInput, 'slots' | 'assignments' | 'items' | 'bottles' | 'counts'>;
+
+interface PackSlotGlyphInput {
+  slot: ModernSlot;
+  order: number;
+  packId: string;
+  packs: readonly GlyphPack[];
+  family: DeviceFamily;
 }
 
 interface SlotContent {
@@ -19,6 +30,7 @@ interface SlotContent {
   filledSlots: number[];
   glyph: (spec: HudGlyphSpec) => GlyphSource | null;
   signature: string;
+  scope: Record<string, number>;
 }
 
-export type { SlotContent, SlotContentInput };
+export type { PackSlotGlyphInput, SlotContent, SlotContentInput, SlotScopeInput };

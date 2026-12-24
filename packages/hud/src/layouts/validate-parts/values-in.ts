@@ -1,0 +1,11 @@
+/* @layer shared-hud @kind logic */
+import { placesIn } from './places-in';
+import type { Place, Visit } from './validate-parts.type';
+
+const valuesIn = ({ value, path }: Visit): Visit[] => {
+  const found: Place[] = [{ value, path, scope: null }];
+  for (const next of found) placesIn(next).forEach((inner) => found.push(inner));
+  return found;
+};
+
+export { valuesIn };

@@ -61,6 +61,7 @@ interface GlyphPass {
   marks: LearnedMark[];
   matched: number;
   keys: ReadonlyMap<string, string>;
+  cyrillic: ReadonlyMap<number, string>;
 }
 
 export type {

@@ -70,11 +70,11 @@ describe('a track list survives the document it is written to', { tags: ['critic
 });
 
 describe('a grid is insertable from the toolbar, and so is an overlay', { tags: ['critical'] }, () => {
-  it('offers Grid and Overlay beside Row and Column - there is no Stack (§42)', () => {
+  it('offers Grid, Overlay and Ring beside Row and Column - there is no Stack (§42)', () => {
     const inserted: HudNode[] = [];
     const groups = buildToolbarGroups({ insert: (node) => inserted.push(node), t });
     const container = menuItems(groups.find((g) => g.key === 'container')?.items ?? []);
-    expect(container.map((i) => i.id)).toEqual(['row', 'column', 'overlay', 'grid']);
+    expect(container.map((i) => i.id)).toEqual(['row', 'column', 'overlay', 'grid', 'ring']);
     container.find((i) => i.id === 'grid')?.onSelect?.();
     expect(inserted[0]).toMatchObject({ kind: 'container', layout: 'grid', columns: ['auto', 'auto'], rows: ['auto', 'auto'] });
   });

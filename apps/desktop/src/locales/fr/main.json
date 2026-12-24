@@ -6,6 +6,7 @@
   "documents.tooLarge": "Le fichier est plus volumineux que ce qu'un pack autorise",
   "hub.signIn.cannotStore": "Ce système ne peut pas conserver une connexion chiffrée.",
   "hub.token.noContext": "Le stockage de connexion n'est pas encore prêt.",
+  "hub.requestFailed": "La requête a échoué ({status})",
   "msu.optimize.noManifest": "Aucun élément de ce pack n'est relié à un emplacement, il n'y a donc rien à convertir.",
   "msu.optimize.toolMissing": "L'outil audio n'est pas installé, rien ne peut être mesuré ni converti.",
   "msu.optimize.noDecoder": "Aucun décodeur n'a pu lire ce fichier.",
@@ -28,6 +29,7 @@
   "hookshop.siteSignedOut": "Cet appareil a été déconnecté sur le site. Reconnectez-vous.",
   "hookshop.grantRefused": "Le Hookshop a répondu sans le type, l'auteur ou la licence du pack.",
   "hookshop.answerUnreadable": "Le Hookshop a répondu par quelque chose que l'application ne peut pas lire.",
+  "hookshop.newerKind": "Ce pack demande une version plus récente de Relic of the Past.",
   "boot.ffmpeg": "Déclaration de l'outil multimédia",
   "sanctuary.report.linkSanctuary": "Rapport Sanctuary",
   "sanctuary.report.linkIssue": "Ticket GitHub",
@@ -42,5 +44,6 @@
   "store.copyUnknownLicense": "Sa licence n'est pas connue de l'appli, elle n'autorise donc pas les copies.",
   "store.duplicateFailed": "« {name} » n'a pas pu être dupliqué. Le journal donne les détails.",
   "store.installFailed": "Ce téléchargement n'a pas pu être installé. Le journal donne les détails.",
-  "store.uninstallFailed": "Cet élément n'a pas pu être retiré. Le journal donne les détails."
+  "store.uninstallFailed": "Cet élément n'a pas pu être retiré. Le journal donne les détails.",
+  "hub.token.label": "Connexion au Sanctuary et au Hookshop"
 }

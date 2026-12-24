@@ -10,8 +10,8 @@ const devScreens: ScreenEntry[] = [
 ];
 
 const devSearchSeeds: SearchFileSeed[] = [
-  {"kind":"card","id":"data-inspector","title":"Data Inspector","icon":"search","keywords":["dataset","records","checks","screens","actors","inspector"]},
-  {"kind":"card","id":"sprite-debug","title":"Sprite Debug","icon":"bug","keywords":["sprite","review","items","debug"],"devOnly":true},
+  {"kind":"card","id":"data-inspector","title":{"key":"views-data-inspector:list.title"},"icon":"search","keywords":["dataset","records","checks","screens","actors","inspector"]},
+  {"kind":"card","id":"sprite-debug","title":{"key":"views-sprite-debug:screen.title"},"icon":"bug","keywords":["sprite","review","items","debug"],"devOnly":true},
 ];
 
 export { devScreens, devSearchSeeds };

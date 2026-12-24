@@ -3,8 +3,6 @@ export { MAX_DESCRIPTION_GLYPHS, MAX_NAME_LENGTH, MAX_TITLE_GLYPHS, RNAMES_EXTEN
 export type {
   FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackLanguage, PackScope,
 } from './names-pack.type';
-export { buildPresetPacks } from './build-preset-packs';
-export type { PresetPackFile } from './build-preset-packs.type';
 export type { NameProposal, PatchNames } from './from-patch/from-patch.type';
 export { isNamePack } from './is-name-pack';
 export { namesFromPatchedSet } from './names-from-patched-set';

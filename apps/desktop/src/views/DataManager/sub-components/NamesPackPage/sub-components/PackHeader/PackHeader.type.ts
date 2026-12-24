@@ -8,7 +8,6 @@ type PackHeaderProps = {
   pack: NamePack;
   issues: CellIssue[];
   readOnly: boolean;
-  builtin: boolean;
   onCopy: (pack: NamePack) => void;
 };
 
@@ -29,7 +28,6 @@ type PackMetaFieldProps = PackMetaFormProps & { field: MetaField };
 
 type PackNoticeProps = {
   pack: NamePack;
-  builtin: boolean;
   onCopy: (pack: NamePack) => void;
 };
 

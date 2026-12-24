@@ -6,6 +6,7 @@ import { required } from '@rotp/asset-extraction/testing';
 import { OUTLINE_MAX_WIDTH } from '@app/compounds/HudNodeRenderer/behavior/hud-node-style.constants';
 import { resolveNodeStyle } from '@app/compounds/HudNodeRenderer/behavior/resolve-node-style';
 import { FIXTURE_COLOURS } from './fixture-colours.constants';
+import { issueLines } from './issue-lines';
 
 const edited = (change: (doc: Record<string, unknown>) => void): unknown => {
   const copy = JSON.parse(JSON.stringify(defaultJson)) as Record<string, unknown>;
@@ -19,7 +20,7 @@ const rootOf = (doc: Record<string, unknown>): Record<string, unknown> =>
 const errorsOf = (value: unknown): string[] => {
   const result = tryLoadLayout(value);
   expect(result.ok, 'this document should have been refused').toBe(false);
-  return result.ok ? [] : result.errors;
+  return result.ok ? [] : issueLines(result.errors);
 };
 
 describe('validating a node\'s style', { tags: ['critical'] }, () => {
@@ -36,7 +37,7 @@ describe('validating a node\'s style', { tags: ['critical'] }, () => {
       };
     });
     const result = tryLoadLayout(doc);
-    expect(result.ok, result.ok ? '' : result.errors.join('\n')).toBe(true);
+    expect(result.ok, result.ok ? '' : issueLines(result.errors).join('\n')).toBe(true);
   });
 
   it('accepts a background bound to an expression, and a gradient', () => {
@@ -46,7 +47,7 @@ describe('validating a node\'s style', { tags: ['critical'] }, () => {
       };
     });
     const result = tryLoadLayout(doc);
-    expect(result.ok, result.ok ? '' : result.errors.join('\n')).toBe(true);
+    expect(result.ok, result.ok ? '' : issueLines(result.errors).join('\n')).toBe(true);
   });
 
   it('refuses an outline with no color, naming the path', () => {
@@ -89,7 +90,7 @@ describe('validating a grid container', { tags: ['critical'] }, () => {
       root.guide = { show: true, color: FIXTURE_COLOURS.guideMagenta };
     });
     const result = tryLoadLayout(doc);
-    expect(result.ok, result.ok ? '' : result.errors.join('\n')).toBe(true);
+    expect(result.ok, result.ok ? '' : issueLines(result.errors).join('\n')).toBe(true);
   });
 
   it('refuses a grid with no columns', () => {

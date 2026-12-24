@@ -2,9 +2,11 @@
   "account.signIn": "Entrar",
   "account.openSite": "Abrir no site",
   "signIn.lead": "Entre para navegar e instalar pacotes.",
+  "highlight.label": "Sentri, o mascote de Relic of the Past, puxa uma sacola da loja com o gancho",
   "signIn.waitingLink": "Entre para instalar o pacote escolhido.",
   "signIn.browser": "Entrar pelo navegador",
   "signIn.openSite": "Abrir o site do Hookshop",
+  "open-hookshop": "Abrir o Hookshop",
   "installed.empty.installed": "Nada do Hookshop foi instalado ainda.",
   "installed.empty.updates": "Todos os pacotes instalados estão atualizados.",
   "installed.hint": "Desinstalar um pacote usado por um perfil volta esse perfil ao padrão antes.",
@@ -27,6 +29,7 @@
   "screen.browse": "Explorar",
   "screen.characters": "Personagens",
   "screen.languages": "Idiomas",
+  "screen.names": "Pacotes de nomes",
   "screen.music": "Pacotes de música",
   "screen.installed": "Instalados",
   "screen.updates": "Atualizações",
@@ -38,5 +41,6 @@
   "screen.group.catalogue": "Catálogo",
   "screen.group.mine": "Neste computador",
   "kind.names": "Pacote de nomes",
-  "unavailable": "O Hookshop não está disponível nesta versão do app."
+  "unavailable": "O Hookshop não está disponível nesta versão do app.",
+  "kind.hud": "Pacote de HUD"
 }

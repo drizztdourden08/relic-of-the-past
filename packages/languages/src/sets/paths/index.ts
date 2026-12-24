@@ -11,3 +11,4 @@ export { fontPath } from './font-path';
 export { fontWidthPath } from './font-width-path';
 export { payloadDialoguePath } from './payload-dialogue-path';
 export { payloadMetaPath } from './payload-meta-path';
+export { extractionStampPath } from './extraction-stamp-path';

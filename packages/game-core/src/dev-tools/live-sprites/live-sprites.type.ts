@@ -7,6 +7,7 @@ interface LiveSprite {
   subtype: number;
   state: number;
   world: Point;
+  height: number;
   health: number;
   floor: 'upper' | 'lower';
   hostile: boolean;

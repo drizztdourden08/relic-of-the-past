@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Field, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { useEditorStep } from '@app/hud-layout-editing/editor-step';
+import { LIMIT_NAMES } from '@app/hud-layout-editing/value-names';
 import { ValueInput } from './ValueInput';
 import { AXES } from './MinMaxField.constants';
 import type { Value } from '@rotp/hud';
@@ -20,12 +21,15 @@ const MinMaxField = (props: MinMaxFieldProps) => {
   const step = useEditorStep();
 
   const bounds = [
-    { key: 'min' as const, value: min, set: onMin },
-    { key: 'max' as const, value: max, set: onMax },
+    { key: 'min', name: t(LIMIT_NAMES.min), value: min, set: onMin },
+    { key: 'max', name: t(LIMIT_NAMES.max), value: max, set: onMax },
   ];
 
   return (
-    <Field size="sm" label={t('hud-editor:min-max-field.label.limits')} hint={t('hud-editor:min-max-field.hint.leave-a-field-blank-for')}>
+    <Field
+      size="sm" label={t('hud-editor:min-max-field.label.limits')}
+      hint={t('hud-editor:min-max-field.hint.leave-a-field-blank-for')}
+    >
       <Stack gap="2xs">
         {AXES.map((axis) => (
           <Box key={axis} className="hud-minmax__row">
@@ -34,8 +38,8 @@ const MinMaxField = (props: MinMaxFieldProps) => {
               <ValueInput
                 key={bound.key}
                 className="hud-minmax__value"
-                aria-label={t('hud-editor:min-max-field.aria', { bound: bound.key, axis })}
-                placeholder={bound.key}
+                aria-label={t('hud-editor:min-max-field.aria', { bound: bound.name, axis })}
+                placeholder={bound.name}
                 value={bound.value?.[axis]}
                 onChange={(next) => bound.set(compact({ ...bound.value, [axis]: next }))}
                 onClear={() => bound.set(compact({ ...bound.value, [axis]: undefined }))}

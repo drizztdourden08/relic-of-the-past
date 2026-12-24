@@ -1,7 +1,6 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { readGameState } from '@rotp/game-core';
-import type { DevGameState } from '@rotp/game-core';
 import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
@@ -9,34 +8,40 @@ import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
 import { DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
+import { otherQuarterText } from './other-quarter-text';
+import { screenPlace } from './screen-place';
 import { withExit } from './with-exit';
-
-const placeOf = ({ screenId, screenName, gameId, position }: DevGameState): object =>
-  ({ screenId, screenName, gameId, world: position.world });
 
 const goThroughExitTool = defineMcpTool({
   name: MCP_TOOL_NAMES.goThroughExit,
   description: 'Takes an exit of the screen Link is on by holding the pad direction of that exit until the game itself '
     + 'changes screen or room, or the frame limit passes. It writes no position: the game runs its own transition. Call '
-    + 'rotp_stand_at_exit with the same id first. The reply has from and to (screenId, screenName, gameId, world), '
+    + 'rotp_stand_at_exit with the same id first: an exit of another quarter of a large area is refused until Link '
+    + 'stands on that quarter. The reply has from and to (screenId, screenName, gameId, world), '
     + 'expected (the target of the exit), frames, transitions, reason (changed, passed, dialogue, menu, blocked, '
-    + 'frame-limit, core-stopped, still-loading, link-dead, not-in-play) and matched. matched is true when '
+    + 'frame-limit, time-limit, core-stopped, still-loading, link-dead, not-in-play) and matched. matched is true when '
     + 'the screen reached is the expected one; for an exit inside the same room (sameRoom) it is true when Link '
-    + 'went through it. A false matched is a failed call. direction overrides the pad direction; frames is the limit, 600 by default.',
+    + 'went through it. A false matched is a failed call. direction overrides the pad direction; frames is the limit, 600 by default. '
+    + 'A hop off a ledge and a fall into a hole are waited for, so a hole answers after the landing in the room below. '
+    + 'After 10 seconds the call ends with partial:true and reason time-limit: call again to hold on.',
   destructive: true,
   args: {
     id: { type: 'string', label: 'exit id from rotp_list_exits' },
+    screen: { type: 'string', label: 'screenId of the quarter the exit is on, for a large area', optional: true },
     direction: { type: 'string', label: 'pad direction to hold, the walk of the exit by default', optional: true, options: DIRECTION_OPTIONS },
     frames: { type: 'number', label: `frame limit, ${EXIT_FRAME_LIMIT} by default`, optional: true, min: 1, max: MAX_PRESS_FRAMES },
   },
-  run: (args) => withExit(args.id, async ({ core, pad, live, exit }) => {
+  run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
+    if (quarter.screen !== live.screen) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
     const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
-    const from = placeOf(readGameState(core));
+    const from = screenPlace(readGameState(core));
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
-    const crossed = await goThrough({ core, pad, live, exit, walk, limit });
+    const crossed = await goThrough({ core, pad, live, quarter, exit, walk, limit });
     const after = readGameState(core);
     const matched = crossed.reason === 'passed' || (crossed.reason === 'changed' && matchesTarget(exit.target, after));
-    const result = { from, to: placeOf(after), expected: exit.target, ...crossed, matched, exitState: exit.state };
+    const result = {
+      from, to: screenPlace(after), expected: exit.target, ...crossed, matched, partial: crossed.reason === 'time-limit', exitState: exit.state,
+    };
     return matched ? { ok: true, ...result } : { ok: false, error: crossMissText(crossed, exit, after), ...result };
   }),
 });

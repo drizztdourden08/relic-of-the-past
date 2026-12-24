@@ -1,8 +1,6 @@
 /* @layer renderer-app @kind logic */
-import { overworldScreenOf } from '@rotp/game-core';
 import type { TeleportReport } from '@rotp/game-core';
 
-const screenKey = ({ indoors, index, world }: TeleportReport): string =>
-  (indoors ? `room:${index}` : `area:${index}:${overworldScreenOf(world, index)}`);
+const screenKey = ({ indoors, index }: TeleportReport): string => (indoors ? `room:${index}` : `area:${index}`);
 
 export { screenKey };

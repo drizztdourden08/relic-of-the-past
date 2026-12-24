@@ -25,6 +25,7 @@ interface PauseScreenHostProps {
   vitals: StatusVitals;
   heartMode: HeartMode;
   hintLines: readonly string[];
+  pickedSprite: string | null;
   passiveLabel: string;
   statusLabels: PauseStatusLabels;
   scale: number;

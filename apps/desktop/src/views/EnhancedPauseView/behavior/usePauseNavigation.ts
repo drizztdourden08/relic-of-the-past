@@ -3,6 +3,7 @@ import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { usePauseWords } from '../../PauseMenuView';
 import type { PauseNavigation } from '../EnhancedPauseView.type';
+import { pickedSprite } from './picked-sprite';
 import { useGearModel } from './useGearModel';
 import { useItemModel } from './useItemModel';
 import { useLegendEntries } from './useLegendEntries';
@@ -24,11 +25,15 @@ const usePauseNavigation = (packId: string): PauseNavigation => {
   const items = useItemModel(section === 'bottles' ? 'bottles' : 'items', cursor);
   const gear = useGearModel(words.gear);
   const dungeonItems = useStatusModel();
-  const { assign, hintLines } = usePauseAssign(screen, section, words.hints);
+  const { assign, hintLines } = usePauseAssign(visible, words.hints);
   const move = usePauseCursor();
   const legend = useLegendEntries(bindings, packId, visible.canConfirm, words.legend);
 
-  return { screen, section, cursor, items, gear, dungeonItems, hintLines, assign, move, legend, words };
+  const picked = pickedSprite(visible, items, gear);
+
+  return {
+    screen, section, cursor, items, gear, dungeonItems, hintLines, pickedSprite: picked, assign, move, legend, words,
+  };
 };
 
 export { usePauseNavigation };

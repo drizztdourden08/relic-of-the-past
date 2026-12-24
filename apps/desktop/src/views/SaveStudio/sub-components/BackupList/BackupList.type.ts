@@ -8,4 +8,10 @@ interface BackupListProps {
   onRestore: (backup: SramCopy) => void;
 }
 
-export type { BackupListProps };
+interface BackupRowProps {
+  backup: SramCopy;
+  disabled: boolean;
+  onRestore: (backup: SramCopy) => void;
+}
+
+export type { BackupListProps, BackupRowProps };

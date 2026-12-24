@@ -2,7 +2,8 @@
 import type { SramSlot } from '@rotp/game-core';
 
 type SramBackupReason =
-  | 'before-create' | 'before-rename' | 'before-duplicate' | 'before-erase' | 'before-import' | 'before-restore' | 'before-save';
+  | 'before-create' | 'before-rename' | 'before-duplicate' | 'before-erase' | 'before-import' | 'before-restore' | 'before-save'
+  | 'before-load';
 
 interface SramCopy {
   id: string;

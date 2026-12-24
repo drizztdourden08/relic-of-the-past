@@ -2,9 +2,11 @@
   "account.signIn": "Anmelden",
   "account.openSite": "Auf der Website öffnen",
   "signIn.lead": "Melde dich an, um Pakete zu durchsuchen und zu installieren.",
+  "highlight.label": "Sentri, das Maskottchen von Relic of the Past, zieht mit dem Enterhaken eine Einkaufstasche heran",
   "signIn.waitingLink": "Melde dich an, um das gewählte Paket zu installieren.",
   "signIn.browser": "Mit dem Browser anmelden",
   "signIn.openSite": "Hookshop-Website öffnen",
+  "open-hookshop": "Hookshop öffnen",
   "installed.empty.installed": "Noch nichts aus dem Hookshop installiert.",
   "installed.empty.updates": "Alle installierten Pakete sind aktuell.",
   "installed.hint": "Wird ein von einem Profil genutztes Paket deinstalliert, wird dieses Profil zuerst auf den Standard zurückgesetzt.",
@@ -27,6 +29,7 @@
   "screen.browse": "Durchsuchen",
   "screen.characters": "Figuren",
   "screen.languages": "Sprachen",
+  "screen.names": "Namenspakete",
   "screen.music": "Musikpakete",
   "screen.installed": "Installiert",
   "screen.updates": "Updates",
@@ -38,5 +41,6 @@
   "screen.group.catalogue": "Katalog",
   "screen.group.mine": "Auf diesem Computer",
   "kind.names": "Namenspaket",
-  "unavailable": "Der Hookshop ist in dieser Version der App nicht verfügbar."
+  "unavailable": "Der Hookshop ist in dieser Version der App nicht verfügbar.",
+  "kind.hud": "HUD-Paket"
 }

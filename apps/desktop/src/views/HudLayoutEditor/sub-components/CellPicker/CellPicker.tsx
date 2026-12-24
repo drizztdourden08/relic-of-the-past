@@ -69,9 +69,7 @@ const CellPicker = (props: CellPickerProps) => {
           </Box>
         ))}
       </Box>
-      <Text className="hud-editor__hint">
-        This edits {childId} only. The parent&apos;s columns and rows are edited in its own Layout section.
-      </Text>
+      <Text className="hud-editor__hint">{t('hud-editor:cell-picker.hint', { childId })}</Text>
     </Box>
   );
 };

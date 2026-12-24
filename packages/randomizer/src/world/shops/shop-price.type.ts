@@ -59,6 +59,6 @@ interface BottleContentRow {
 }
 
 export type {
-  BottleContentRow, CurrencyRow, NativePrice, ShopBottleContent, ShopBottlePrice, ShopCountedCurrency,
+  BottleContentRow, CurrencyRow, NativePrice, ShopBottleContent, ShopCountedCurrency,
   ShopCurrencySetting, ShopPrice, ShopPricePlan, ShopPriceView,
 };

@@ -24,6 +24,7 @@
 
 .save-studio__world-deaths {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--size-224), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-160), 1fr));
   gap: var(--space-sm);
+  align-items: end;
 }

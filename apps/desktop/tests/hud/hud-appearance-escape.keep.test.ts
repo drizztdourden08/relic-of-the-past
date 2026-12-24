@@ -3,12 +3,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { I18nProvider } from '@drizztdourden08/brock-react';
 import { ScreenWindow } from '@drizztdourden08/tessera/composites';
 import { AppearanceSection } from '@app/views/HudLayoutEditor/sub-components/AppearanceSection';
 import { useEscapeStack } from '@drizztdourden08/tessera/primitives';
 import type { EscapeStack } from '@drizztdourden08/tessera/primitives';
 import type { HudNode } from '@rotp/hud';
 import { FIXTURE_COLOURS } from './fixture-colours.constants';
+import { i18n } from './test-i18n';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 (window as { CSS?: Pick<typeof CSS, 'supports'> }).CSS ??= { supports: () => false };
@@ -41,7 +43,7 @@ const mount = (node: ReactNode): void => {
   host.id = 'root';
   document.body.appendChild(host);
   const root = createRoot(host);
-  act(() => { root.render(node); });
+  act(() => { root.render(createElement(I18nProvider, { i18n, document: false, children: node })); });
   mounted = { root, host };
 };
 
@@ -64,7 +66,7 @@ const groupTrigger = (title: string): Element | undefined =>
     .find((el) => el.textContent.includes(title));
 
 const swatch = (label: string): Element | null =>
-  document.querySelector(`[aria-label="Open the colour picker for ${label}"]`);
+  document.querySelector(`[aria-label="Open the color picker for ${label}"]`);
 
 const NODE: HudNode = {
   kind: 'container', id: 'panel', direction: 'row', children: [],
@@ -97,7 +99,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     mount(editor(onClose));
 
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
 
     expect(pickerIsUp()).toBe(true);
     expect(layerIsUp()).toBe(true);
@@ -113,7 +115,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     const onClose = vi.fn();
     mount(editor(onClose));
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
 
     pressEscape();
     pressEscape();
@@ -126,7 +128,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     expect(dismissStackDepth()).toBe(1);
 
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
     expect(dismissStackDepth()).toBe(2);
 
     pressEscape();

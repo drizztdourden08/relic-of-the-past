@@ -6,7 +6,8 @@ import type { Ghost } from './hud-node-motion.type';
 const scheduleGhostRemoval = (
   placed: PlacedNode,
   setGhosts: (update: (prev: readonly Ghost[]) => readonly Ghost[]) => void,
-): ReturnType<typeof setTimeout> =>
-  setTimeout(() => setGhosts((prev) => prev.filter((g) => g.placed.id !== placed.id)), exitDuration(placed));
+): void => {
+  setTimeout(() => setGhosts((prev) => prev.filter((g) => g.placed !== placed)), exitDuration(placed));
+};
 
 export { scheduleGhostRemoval };

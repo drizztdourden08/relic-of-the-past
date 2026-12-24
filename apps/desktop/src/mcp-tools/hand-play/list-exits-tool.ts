@@ -17,13 +17,16 @@ const listExitsTool = defineMcpTool({
     + 'bombed), the requirements, and whether Link can reach it on foot from where he stands (reachable, steps in 8 px tiles, needsLedgeHop). The list comes from the '
     + 'reachability flood of the live screen, so it needs the navigation data of Developer Tools. Every door of '
     + 'a room is listed, also one the flood cannot pass, and open means he can go through it now. screen names the exact '
-    + 'screen, one quarter of a large area; the edges to the other quarters of that area are listed too. playNote says '
+    + 'screen Link is on. Outdoors a large area is loaded as four quarters he walks between without a screen change: '
+    + 'quarters lists them, the exits of all four are listed with his own quarter first, and the screenId of an exit '
+    + 'says which quarter it is on. Tiles count from the corner of that quarter, and an id can repeat on another '
+    + 'quarter, so pass screen with it. The edges between quarters are listed too. playNote says '
     + 'why the list can be wrong when the game is not in normal play. Pass an id to '
     + 'rotp_stand_at_exit, then to rotp_go_through_exit.',
   readOnly: true,
   args: {},
   run: () => runDevTool((core) => {
-    const { report, screen } = readLiveScreen(core);
+    const { report, start, screen, quarters } = readLiveScreen(core);
     const { screenId, screenName, area } = readGameState(core);
     return {
       ok: true,
@@ -31,8 +34,11 @@ const listExitsTool = defineMcpTool({
       screen: {
         screenId, screenName, area, indoors: screen.indoors, index: report.index, screenIndex: screen.screenIndex, origin: screen.origin,
       },
-      link: { world: report.world, tile: screen.start },
-      exits: screen.exits,
+      link: { world: report.world, tile: start },
+      quarters: quarters.map(({ screenId: id, screen: quarter }) => ({
+        screenId: id, screenIndex: quarter.screenIndex, origin: quarter.origin, linkIsHere: quarter === screen,
+      })),
+      exits: quarters.flatMap(({ screenId: id, screen: quarter }) => quarter.exits.map((exit) => ({ screenId: id, ...exit }))),
     };
   }),
 });

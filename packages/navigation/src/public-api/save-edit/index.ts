@@ -1,11 +1,12 @@
 /* @layer package @kind barrel */
-export { crossWarnings, settleLinks } from '../../save-edit/linked-rules';
-export { LOADOUTS, dungeonWorld, listPresets, planPreset } from '../../save-edit/presets';
+export { ARROW_LIMIT, BOMB_LIMIT, capacityOf, crossWarnings, isSeriousWarning, settleLinks } from '../../save-edit/linked-rules';
+export type { CapacityLimit } from '../../save-edit/linked-rules';
+export { LOADOUTS, canBeMet, dungeonWorld, listPresets, planNeeds, planPreset } from '../../save-edit/presets';
 export type {
-  FillMode, LoadoutId, PresetGroup, PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetTarget, SavePreset,
+  FillMode, LoadoutId, NeedsPlan, PresetGroup, PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetTarget, SavePreset,
 } from '../../save-edit/presets';
 export {
-  blockCompletedChecks, blockInventory, blockReaders, checkWritesOf, checksPlan, diffWrites, dungeonChecks, dungeonPlan, dungeonsPlan,
-  neededChecks, prizeFieldOf,
+  blockCompletedChecks, blockInventory, blockReaders, checkWritesOf, checksPlan, diffWrites, dungeonChecks, dungeonPartFieldId, dungeonPlan,
+  dungeonsPlan, prizeFieldOf,
 } from '../../save-edit/writers';
-export type { ChecksPlan, DungeonPlanMode, PlannedWrite, WritePlan, WriteRefusal } from '../../save-edit/writers';
+export type { ChecksPlan, DungeonPartField, DungeonPlanMode, PlannedWrite, WritePlan, WriteRefusal } from '../../save-edit/writers';

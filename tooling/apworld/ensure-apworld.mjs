@@ -3,7 +3,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_PACKAGE_JSON, OUT_DIR, PACKAGE_DIR, PUBLIC_DIR, RELEASE_ASSETS_DIR, ROOT } from './apworld.constants.mjs';
+import { APP_PACKAGE_JSON, EN_RANDOMIZER_MESSAGES, OUT_DIR, PACKAGE_DIR, PUBLIC_DIR, RELEASE_ASSETS_DIR, ROOT } from './apworld.constants.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BUILT_INDEX = path.join(PUBLIC_DIR, 'builds.json');
@@ -23,7 +23,7 @@ const newestUnder = (target) => {
 const isCurrent = () => {
   if (!existsSync(BUILT_INDEX) || !existsSync(RELEASE_INDEX)) return false;
   const builtAt = statSync(BUILT_INDEX).mtimeMs;
-  return [APP_PACKAGE_JSON, ...SOURCE_ROOTS].every((source) => newestUnder(source) <= builtAt);
+  return [APP_PACKAGE_JSON, ...EN_RANDOMIZER_MESSAGES, ...SOURCE_ROOTS].every((source) => newestUnder(source) <= builtAt);
 };
 
 if (isCurrent()) {

@@ -6,6 +6,7 @@
   "changes.linked": "連動: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to}(修正)",
+  "change.repair": "ゲームで遊べるように修正",
   "warnings.title": "警告",
   "warnings.empty": "警告はありません。",
   "warnings.clear": "修正",
@@ -23,5 +24,8 @@
   "actions.revert": "破棄",
   "actions.save": "ファイルを保存",
   "leave.title": "未保存の変更",
-  "leave.message": "このファイルには保存されていない変更があります。離れる前に保存しますか?"
+  "leave.message": "このファイルには保存されていない変更があります。離れる前に保存しますか?",
+  "ask.title": "遊べないファイル",
+  "ask.message": "このまま保存すると次のようになります。先に元のファイルのバックアップを取ります。",
+  "ask.confirm": "それでも保存"
 }

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { GameSettings } from '@rotp/features';
+import type { GameSettings, GbaDifference } from '@rotp/features';
 
 interface GbaAvailability {
   hasSupplement: boolean;
@@ -11,4 +11,9 @@ interface GbaSettingsProps {
   onChange: (patch: Partial<GameSettings>) => void;
 }
 
-export type { GbaAvailability, GbaSettingsProps };
+interface GbaDifferenceRow extends GbaDifference {
+  label: string;
+  detail: string;
+}
+
+export type { GbaAvailability, GbaDifferenceRow, GbaSettingsProps };

@@ -2,6 +2,7 @@
 import { whenCoreReady } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
+import { keepFilesBeforeLoad } from '../../storage/sram-backups';
 import { restoreMusicPosition } from '../msu-save-glue';
 import { loadStateFromBuffer } from '../state-buffers';
 
@@ -21,6 +22,7 @@ const loadLastAutoSave = async (profileId: string): Promise<boolean> => {
     return false;
   }
   log.app(`[LoadState] Loading auto-save ${latest.id} (${buffer.byteLength} bytes)`);
+  await keepFilesBeforeLoad(profileId);
   if (!loadStateFromBuffer(buffer)) return false;
   await restoreMusicPosition(profileId, 'auto', latest.id);
   return true;

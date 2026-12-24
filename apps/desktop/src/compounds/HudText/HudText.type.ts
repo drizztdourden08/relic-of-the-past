@@ -1,11 +1,13 @@
 /* @layer renderer-hud @kind types */
-import type { HudTextFace, HudTextSpec } from '@rotp/hud';
+import type { HudTextFace, HudTextSpec, HudWordsReader, Size } from '@rotp/hud';
 
 interface HudTextProps {
   spec: HudTextSpec;
   scope: Readonly<Record<string, number>>;
   scale: number;
   spritesBase: string;
+  words?: HudWordsReader;
+  room?: Size;
 }
 
 interface SpriteGlyphsProps {
@@ -21,6 +23,21 @@ interface FontTextProps {
   face: Extract<HudTextFace, { from: 'font' }>;
   scope: Readonly<Record<string, number>>;
   scale: number;
+  wrap?: boolean;
+  lines?: number;
 }
 
-export type { FontTextProps, HudTextProps, SpriteGlyphsProps };
+interface SpriteLinesProps extends SpriteGlyphsProps {
+  spec: HudTextSpec;
+  room: number;
+  lines?: number;
+}
+
+interface WrappedTextProps extends Omit<HudTextProps, 'room' | 'words'> {
+  text: string;
+  room: Size;
+}
+
+export type {
+  FontTextProps, HudTextProps, SpriteGlyphsProps, SpriteLinesProps, WrappedTextProps,
+};

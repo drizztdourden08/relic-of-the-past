@@ -1,7 +1,18 @@
 /* @layer renderer-components @kind types */
-import type { HudElementSpec } from '@rotp/hud';
+import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import type { HudShapeKind, HudShapeSpec, Value } from '@rotp/hud';
 
-type ShapeSpec = Extract<HudElementSpec, { type: 'shape' }>;
+type ShapeLook = 'glossy' | 'flat';
+
+type ShapeColorKey = 'fill' | 'empty' | 'rim';
+
+type ShapeColors = Record<ShapeColorKey, string>;
+
+interface ShapeOutlineStep { from: number; color: string }
+
+interface ShapeOutline { width: Value; steps: ShapeOutlineStep[]; of?: Value; rimWidth?: Value }
+
+type ShapeSpec = HudShapeSpec & { look?: ShapeLook; outline?: ShapeOutline; colors?: ShapeColors };
 
 interface ShapeContentProps {
   spec: ShapeSpec;
@@ -10,4 +21,28 @@ interface ShapeContentProps {
   insideRepeat?: boolean;
 }
 
-export type { ShapeContentProps };
+interface NumberFieldDef<K extends string> {
+  key: K;
+  label: MessageKey;
+  fallback: number;
+  min: number;
+  max: number;
+  step: number;
+}
+
+interface ShapeNumberField extends NumberFieldDef<'fill' | 'armor' | 'bands'> {
+  shape?: HudShapeKind;
+  look?: ShapeLook;
+}
+
+type OutlineNumberField = NumberFieldDef<'width' | 'rimWidth' | 'of'>;
+
+interface ShapeStepsProps {
+  steps: readonly ShapeOutlineStep[];
+  onChange: (steps: ShapeOutlineStep[]) => void;
+}
+
+export type {
+  OutlineNumberField, ShapeColorKey, ShapeColors, ShapeContentProps, ShapeLook, ShapeNumberField,
+  ShapeOutline, ShapeOutlineStep, ShapeStepsProps,
+};

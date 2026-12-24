@@ -7,7 +7,6 @@ import type { StudioTabProps } from '../../behavior/studio-tab.type';
 import { useOwnWarnings } from '../../behavior/useOwnWarnings';
 import { RangeCallouts } from '../RangeCallouts';
 import { ownsWorldField } from './behavior/owns-world-field';
-import { FollowerNotice } from './sub-components/FollowerNotice';
 import { WorldChoice } from './sub-components/WorldChoice';
 import { WorldCount } from './sub-components/WorldCount';
 import {
@@ -20,7 +19,7 @@ const isNotFinished = (block: Uint8Array): boolean => {
   return field !== null && readField(block, field) === NOT_FINISHED;
 };
 
-const WorldTab = ({ block, readOnly, warnings, change, onGoTo, tabOf }: StudioTabProps) => {
+const WorldTab = ({ block, readOnly, warnings, change }: StudioTabProps) => {
   const t = useT();
   const own = useOwnWarnings(warnings, ownsWorldField);
   const edit = { block, readOnly, change };
@@ -33,7 +32,6 @@ const WorldTab = ({ block, readOnly, warnings, change, onGoTo, tabOf }: StudioTa
           <StudioSection title={t('save-studio-world:section.place')}>
             <Stack gap="sm">
               <WorldChoice {...edit} fieldId={FOLLOWER_ID} />
-              <FollowerNotice block={block} onGoTo={onGoTo} tabOf={tabOf} />
               <WorldChoice {...edit} fieldId={DARK_WORLD_ID} />
               <WorldChoice {...edit} fieldId={START_POINT_ID} />
               <WorldChoice {...edit} fieldId={MAP_ICONS_ID} />

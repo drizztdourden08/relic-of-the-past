@@ -8,7 +8,11 @@ const CHECKS_TAB_ID = 'checks';
 
 const CHECKS_TAB_ORDER = 4;
 
+const NAME_PATH = 'name';
+
 const STATE_PATH = 'state';
+
+const STATE_WIDTH = 88;
 
 const WRITE_PATH = 'write';
 
@@ -41,9 +45,9 @@ const optionsOf = (keys: Readonly<Record<string, MessageKey>>, t: I18n['t']) => 
 );
 
 const checksSchemaConfig = (t: I18n['t']): SchemaConfig => ({
-  order: ['name', 'world', 'region', 'dungeon', STATE_PATH, WRITE_PATH],
+  order: [NAME_PATH, 'world', 'region', 'dungeon', STATE_PATH, WRITE_PATH],
   labels: {
-    name: t('save-studio-checks:column.check'),
+    [NAME_PATH]: t('save-studio-checks:column.check'),
     world: t('save-studio-checks:column.world'),
     region: t('save-studio-checks:column.region'),
     dungeon: t('save-studio-checks:column.dungeon'),
@@ -51,7 +55,7 @@ const checksSchemaConfig = (t: I18n['t']): SchemaConfig => ({
     [WRITE_PATH]: t('save-studio-checks:column.write'),
   },
   hidden: ['id'],
-  kinds: { name: 'string', region: 'string', dungeon: 'string' },
+  kinds: { [NAME_PATH]: 'string', region: 'string', dungeon: 'string' },
   options: {
     world: optionsOf(WORLD_KEYS, t),
     [STATE_PATH]: optionsOf(STATE_KEYS, t),
@@ -60,12 +64,9 @@ const checksSchemaConfig = (t: I18n['t']): SchemaConfig => ({
 });
 
 const CHECKS_COLUMNS: readonly TableColumn[] = [
-  { path: STATE_PATH, fit: true },
-  { path: 'name', grow: true },
-  { path: 'world', fit: true },
-  { path: 'region', fit: true },
-  { path: 'dungeon', fit: true },
-  { path: WRITE_PATH, grow: true },
+  { path: STATE_PATH, width: STATE_WIDTH },
+  { path: NAME_PATH, grow: true },
+  { path: WRITE_PATH, fit: true },
 ];
 
 const MARK_DONE_KEY: MessageKey = 'save-studio-checks:change.mark-done';
@@ -73,5 +74,6 @@ const MARK_DONE_KEY: MessageKey = 'save-studio-checks:change.mark-done';
 const MARK_OPEN_KEY: MessageKey = 'save-studio-checks:change.mark-open';
 
 export {
-  CHECKS_COLUMNS, CHECKS_TAB_ID, CHECKS_TAB_ORDER, MARK_DONE_KEY, MARK_OPEN_KEY, NO_PLACE, STATE_KEYS, STATE_PATH, WRITE_PATH, checksSchemaConfig,
+  CHECKS_COLUMNS, CHECKS_TAB_ID, CHECKS_TAB_ORDER, MARK_DONE_KEY, MARK_OPEN_KEY, NAME_PATH, NO_PLACE, REFUSAL_NAME_KEYS, STATE_KEYS, STATE_PATH,
+  WRITE_PATH, checksSchemaConfig,
 };

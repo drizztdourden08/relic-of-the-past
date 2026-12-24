@@ -29,7 +29,9 @@ const DuplicateDialog = ({ source, groups, onDuplicate, onClose }: DuplicateDial
             <Select value={chosen === null ? '' : String(chosen.slot)} options={slotOptions} onChange={pickSlot} />
           </Field>
           {chosen !== null && chosen.status !== 'empty' && (
-            <Callout tone="warning">{t('save-studio:dialog.replace', { file: chosen.slot + 1 })}</Callout>
+            <Callout tone="warning">
+              {t(chosen.status === 'damaged' ? 'save-studio:dialog.replace-damaged' : 'save-studio:dialog.replace', { file: chosen.slot + 1 })}
+            </Callout>
           )}
         </Stack>
       )}

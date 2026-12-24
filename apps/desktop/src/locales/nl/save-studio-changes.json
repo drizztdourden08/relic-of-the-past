@@ -6,6 +6,7 @@
   "changes.linked": "gekoppeld: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to} (hersteld)",
+  "change.repair": "Hersteld zodat het spel het bestand kan spelen",
   "warnings.title": "Waarschuwingen",
   "warnings.empty": "Geen waarschuwingen.",
   "warnings.clear": "Herstellen",
@@ -23,5 +24,8 @@
   "actions.revert": "Terugdraaien",
   "actions.save": "Bestand opslaan",
   "leave.title": "Niet-opgeslagen wijzigingen",
-  "leave.message": "Dit bestand heeft wijzigingen die niet zijn opgeslagen. Opslaan voordat je het verlaat?"
+  "leave.message": "Dit bestand heeft wijzigingen die niet zijn opgeslagen. Opslaan voordat je het verlaat?",
+  "ask.title": "Onspeelbaar bestand",
+  "ask.message": "Dit gebeurt er als het bestand zo wordt opgeslagen. Eerst wordt een back-up van het oude bestand gemaakt.",
+  "ask.confirm": "Toch opslaan"
 }

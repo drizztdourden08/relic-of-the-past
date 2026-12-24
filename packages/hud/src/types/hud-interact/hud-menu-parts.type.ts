@@ -1,0 +1,43 @@
+/* @layer shared-types @kind types */
+import type { Paint, Value } from '../hud-value';
+
+interface HudPageOutletSpec { type: 'page'; level?: number }
+
+interface HudLinkSpec {
+  type: 'link';
+  from: string;
+  to: string;
+  color: Paint;
+  width: Value;
+  bend?: 'straight' | 'elbow';
+  dot?: Value;
+}
+
+interface HudBarSpec {
+  type: 'bar';
+  value: Value;
+  max: Value;
+  fill: Paint;
+  track?: Paint;
+  toward?: 'right' | 'left' | 'up' | 'down';
+  segments?: Value;
+  gap?: Value;
+}
+
+type HudHeroPose = 'stand' | 'swing' | 'use' | 'walk';
+
+interface HudHeroPoseRule { when?: string; pose: HudHeroPose; time?: Value; step?: Value }
+
+interface HudHeroSpec {
+  type: 'hero';
+  place: 'here' | 'in-game';
+  zoom: Value;
+  facing?: 'down' | 'up' | 'left' | 'right';
+  poses?: HudHeroPoseRule[];
+}
+
+interface HudSnapshotSpec { type: 'snapshot'; dim?: Value }
+
+export type {
+  HudBarSpec, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudPageOutletSpec, HudSnapshotSpec,
+};

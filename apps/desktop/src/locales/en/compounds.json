@@ -303,5 +303,6 @@
   "shop-slots-block.shop.light-world-death-mountain-shop": "Death Mountain Shop",
   "shop-slots-block.shop.potion-shop": "Potion Seller's Hut",
   "shop-slots-block.shop.red-shield-shop": "Red Shield Shop",
-  "shop-slots-block.shop.village-of-outcasts-shop": "Village of Outcasts Shop"
+  "shop-slots-block.shop.village-of-outcasts-shop": "Village of Outcasts Shop",
+  "sprite-picker.group": "Sprite group"
 }

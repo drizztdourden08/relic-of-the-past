@@ -17,8 +17,7 @@ const NamesPackRow = (props: NamesPackRowProps) => {
   const chips = (
     <Inline gap="xs">
       {used && <Tag variant="urgency" color="success">{t('data-manager:names-packs.in-use')}</Tag>}
-      {pack.builtin && <Tag>{t('data-manager:names-packs.builtin')}</Tag>}
-      {!pack.builtin && installed && <HookshopChip />}
+      {installed && <HookshopChip />}
     </Inline>
   );
 
@@ -34,9 +33,7 @@ const NamesPackRow = (props: NamesPackRowProps) => {
       columns={[{ primary: chips, align: 'end' }]}
       selected={selected}
       onClick={() => onSelect(pack.id)}
-      action={pack.builtin ? undefined : (
-        <IconButton variant="ghost" size="sm" label={label} onClick={handleDelete}><Icon name="x" /></IconButton>
-      )}
+      action={<IconButton variant="ghost" size="sm" label={label} onClick={handleDelete}><Icon name="x" /></IconButton>}
     />
   );
 };

@@ -1,11 +1,11 @@
 {
-  "tab.label": "Verliese",
+  "tab.label": "Dungeons",
   "toolbar.complete-up-to": "Abschließen bis...",
   "toolbar.maps-compasses": "Alle Karten und Kompasse",
   "toolbar.big-keys": "Alle Großen Schlüssel",
-  "toolbar.reset-all": "Alle Verliese zurücksetzen",
+  "toolbar.reset-all": "Alle Dungeons zurücksetzen",
   "filter.all": "Alle",
-  "column.dungeon": "Verlies",
+  "column.dungeon": "Dungeon",
   "column.small-keys": "Kleine Schlüssel",
   "column.big-key": "Großer Schlüssel",
   "column.map": "Karte",
@@ -13,7 +13,7 @@
   "column.boss": "Boss",
   "column.prize": "Belohnung",
   "column.checks": "Checks",
-  "column.actions": "Ganzes Verlies",
+  "column.actions": "Ganzer Dungeon",
   "cell.none": "keine",
   "cell.of": "von {total}",
   "cell.count": "{done} von {total}",
@@ -21,11 +21,11 @@
   "row.reset": "Zurücksetzen",
   "change.complete": "{dungeon} abschließen",
   "change.reset": "{dungeon} zurücksetzen",
-  "change.complete-up-to": "Verliese bis {dungeon} abschließen",
+  "change.complete-up-to": "Dungeons bis {dungeon} abschließen",
   "change.maps-compasses": "Alle Karten und Kompasse",
   "change.big-keys": "Alle Großen Schlüssel",
-  "change.reset-all": "Alle Verliese zurücksetzen",
+  "change.reset-all": "Alle Dungeons zurücksetzen",
   "change.boss-on": "{dungeon}: Boss besiegt",
   "change.boss-off": "{dungeon}: Boss nicht besiegt",
-  "warning.prize-without-boss": "{field} ist im Besitz, obwohl der Boss des Verlieses noch steht"
+  "warning.prize-without-boss": "{field} ist im Besitz, obwohl der Boss des Dungeons noch steht"
 }

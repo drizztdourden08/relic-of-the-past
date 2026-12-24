@@ -36,7 +36,7 @@ const useNameEditor = (params: NameEditorParams) => {
     if (nameKey !== null) await change(INLINE_REASON, (from) => inlineName(from, nameKey));
   }, [change, nameKey]);
 
-  const { waiting, ...fields } = useNameFields({ nameKey, value, declaration, rules, reader, drafts });
+  const { waiting, ...fields } = useNameFields({ nameKey, entry, value, declaration, rules, reader, drafts });
 
   return {
     entry, declaration, grammar: value?.grammar ?? NO_GRAMMAR, facts: rules.facts, ...fields,

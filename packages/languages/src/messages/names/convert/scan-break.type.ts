@@ -1,13 +1,17 @@
 /* @layer shared-game @kind types */
-import type { Token } from '../../types';
-import type { NameMatch } from './convert.type';
+import type { BreakId } from '../resolve/text-spelling';
 
 type PhraseSplit = { head: string; tail: string };
 
-type NameSplit = { match: NameMatch; tailLength: number };
+type BreakSite = {
+  entryId: number;
+  tokenIndex: number;
+  before: string;
+  breakId: BreakId;
+  after: string;
+  afterIndex: number;
+};
 
-type BreakToken = Extract<Token, { t: 'break' }>;
+type BreakAt = { breakId: BreakId; length: number };
 
-type BreakSite = { entryId: number; tokenIndex: number; before: string; after: string; token: BreakToken };
-
-export type { BreakSite, NameSplit, PhraseSplit };
+export type { BreakAt, BreakSite, PhraseSplit };

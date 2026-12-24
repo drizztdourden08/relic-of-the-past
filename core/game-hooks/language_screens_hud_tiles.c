@@ -9,7 +9,9 @@
 #include "game_hooks_internal.h"
 #include "src/load_gfx.h"
 
-enum { kSprKind = 0, kTileBytes = 2048, kDecompBytes = 0x4000 };
+enum { kSprKind = 0,
+       kTileBytes = 2048,
+       kDecompBytes = 0x4000 };
 
 // Sheet and VRAM word address, as LoadDefaultGraphics uploads them.
 static const struct {
@@ -32,8 +34,7 @@ void LanguageScreens_RefreshHudTiles(void) {
     uint8 *vram = (uint8 *)&g_zenv.vram[kHudTiles[i].vram];
     uint32 size;
     if (Decomp_spr(g_chosen, sheet) < kTileBytes || memcmp(vram, g_chosen, kTileBytes) == 0) continue;
-    if (Holds(vram, AssetSheet_Baked(kSprKind, sheet)) || Holds(vram, JaGraphics_PackSheet(kSprKind, sheet, &size)) ||
-        Holds(vram, LanguageScreensAssets_SetSheet(kSprKind, sheet)))
+    if (Holds(vram, AssetSheet_Baked(kSprKind, sheet)) || Holds(vram, JaGraphics_PackSheet(kSprKind, sheet, &size)) || Holds(vram, LanguageScreensAssets_SetSheet(kSprKind, sheet)))
       memcpy(vram, g_chosen, kTileBytes);
   }
 }

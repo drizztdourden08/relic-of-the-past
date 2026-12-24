@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind component */
+import { typeName } from '@app/hud-layout-editing/new-node';
 import { nodeArtOf } from '@app/hud-layout-editing/node-art';
 import { builtInNodeName } from '@app/hud-layout-editing/node-name';
 import { ReferenceField } from './ReferenceField';
@@ -18,7 +19,7 @@ const CaseBranch = (props: CaseBranchProps) => {
       src={art.src}
       placeholder={art.icon}
       name={name}
-      kind={art.kind}
+      kind={typeName(t, art.kind)}
       onOpen={() => onSelectNode(node.id)}
       aria-label={t('hud-editor:case-branch.go', { label, name })}
     />

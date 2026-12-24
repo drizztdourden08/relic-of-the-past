@@ -473,7 +473,7 @@ A new source starts the read over, and a read that finishes after its source was
 
 ## packages/design/src/views/PackContents/PackContents.tsx
 
-What is inside a pack, drawn by the viewer for its kind: the track list, the sprite sheet or the dialogue. It is the one piece of the packs domain that reads, and only through the source it is handed, so the app and the store show a pack the same way wherever its bytes live. A new source reads the pack again.
+What is inside a pack, drawn by the viewer for its kind: the track list, the sprite sheet or the dialogue. It is the one piece of the packs domain that reads, and only through the source it is handed, so the app and the store show a pack the same way wherever its bytes live. A new source reads the pack again. No viewer holds a text of its own: `words` brings them all, and the English of the sites is `ENGLISH_PACK_WORDS`.
 
 ## packages/design/src/views/SiteLayout/SiteLayout.css
 

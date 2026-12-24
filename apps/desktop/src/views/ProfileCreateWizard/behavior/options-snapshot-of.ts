@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind logic */
 import { OPTIONS_SLICE } from '@drizztdourden08/brock-randomizer/renderer';
 import type { ProfileWizardValues } from '@drizztdourden08/brock-react';
-import { buildOptionsSnapshot } from '@rotp/randomizer';
 import type { RandomizerOptionsSnapshot } from '@rotp/randomizer';
+import { settledOptionsOf } from '@app/hooks/randomizer/settled-options-of';
 import { optionValuesOf } from '@app/randomizer/options/option-values-of';
 
 const overridesOf = (values: ProfileWizardValues): unknown => {
@@ -11,6 +11,6 @@ const overridesOf = (values: ProfileWizardValues): unknown => {
 };
 
 const optionsSnapshotOf = (values: ProfileWizardValues): RandomizerOptionsSnapshot =>
-  buildOptionsSnapshot(optionValuesOf(overridesOf(values)));
+  settledOptionsOf(optionValuesOf(overridesOf(values)));
 
 export { optionsSnapshotOf };

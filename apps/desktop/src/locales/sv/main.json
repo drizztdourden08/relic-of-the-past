@@ -6,6 +6,7 @@
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",
+  "hub.requestFailed": "Begäran misslyckades ({status})",
   "msu.optimize.noManifest": "Inget i detta paket är kopplat till en plats, så det finns inget att konvertera.",
   "msu.optimize.toolMissing": "Ljudverktyget är inte installerat, så inget kan mätas eller konverteras.",
   "msu.optimize.noDecoder": "Ingen avkodare kunde läsa denna fil.",
@@ -28,6 +29,7 @@
   "hookshop.siteSignedOut": "Den här enheten loggades ut på webbplatsen. Logga in igen.",
   "hookshop.grantRefused": "Hookshop svarade utan paketets typ, upphovsperson eller licens.",
   "hookshop.answerUnreadable": "Hookshop svarade med något som appen inte kan läsa.",
+  "hookshop.newerKind": "Det här paketet kräver en nyare version av Relic of the Past.",
   "boot.ffmpeg": "Deklarerar mediaverktyget",
   "sanctuary.report.linkSanctuary": "Sanctuary-rapport",
   "sanctuary.report.linkIssue": "GitHub-ärende",
@@ -42,5 +44,6 @@
   "store.copyUnknownLicense": "Dess licens är inte en som appen känner till, så den tillåter inte kopior.",
   "store.duplicateFailed": "\"{name}\" kunde inte dupliceras. Detaljerna finns i loggen.",
   "store.installFailed": "Nedladdningen kunde inte installeras. Detaljerna finns i loggen.",
-  "store.uninstallFailed": "Objektet kunde inte tas bort. Detaljerna finns i loggen."
+  "store.uninstallFailed": "Objektet kunde inte tas bort. Detaljerna finns i loggen.",
+  "hub.token.label": "Inloggning till Sanctuary och Hookshop"
 }

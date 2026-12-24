@@ -6,6 +6,7 @@ import { DialogView } from '../DialogView';
 import { useLocationNotification } from '../../hooks/useLocationNotification';
 import { useDialogSettingsStore } from '../../stores/dialog-settings-store';
 import { useTitleSettingsStore } from '../../stores/title-settings-store';
+import { QuickMenuLayer } from '../../hud';
 import { TitleView } from '../../title';
 import { useDeliveryQueueSync } from './behavior/useDeliveryQueueSync';
 import { useEnhancedAspectWatch } from './behavior/useEnhancedAspectWatch';
@@ -36,9 +37,10 @@ const GameOverlay = ({ width, height, profileId }: GameOverlayProps) => {
           slide={slide}
         />
       )}
+      {hud.showMainSlot && hud.enhancedRenderable && <QuickMenuLayer />}
       {reimaginedTitle && hud.gameMode === 'title' && <TitleView profileId={profileId ?? null} />}
       {enhancedDialogBox && <DialogView />}
-      <LocationNotification />
+      <LocationNotification height={height} />
       <DeliveryQueueIndicator />
     </Box>
   );

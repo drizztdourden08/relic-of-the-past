@@ -17,9 +17,19 @@
   "needs.nothing": "なし",
   "needs.never": "満たせません",
   "needs.count": "{group} から {n}",
+  "needs.pendants": "ペンダント{n}つ",
+  "needs.crystals": "クリスタル{n}つ",
+  "needs.bottles": "ビン{n}つ",
+  "needs.left": "未達成: {needs}",
   "needs.or": "{left} または {right}",
   "change.fill": "{name} に必要なものを満たす",
   "change.up-to": "{name} までストーリーをクリア",
   "warning.sword-without-pendants": "{field} がマスターソード以上なのに、3つのペンダントがそろっていません",
-  "warning.health-above-capacity": "{field} は {value} で、上限の {capacity} を超えています"
+  "warning.health-above-capacity": "{field} は {value} で、上限の {capacity} を超えています",
+  "warning.bed-again": "ストーリーは始まっていますが、ファイルではおじさんがまだ家を出ていません。ベッドの場面が何度もくり返され、リンクを操作できません。",
+  "warning.asleep-away": "リンクはまだ眠っていますが、ファイルの開始場所がリンクの家ではありません。リンクは目を覚ませません。",
+  "warning.uncle-gone": "リンクはおじさんに会っていますが、ストーリーの進行は最初のままです。おじさんは戻らず、剣を振れず、ゲームのセーブもできません。",
+  "warning.zelda-gone": "ゼルダは牢屋を出ていますが、リンクについて来ておらず、教会にもいません。ストーリーは先に進みません。",
+  "warning.old-man-lost": "老人がリンクについて来ていますが、スタートちてんが老人のほら穴ではありません。どの入口に入ってもスタートちてんに戻されます。",
+  "warning.no-such-start": "{field} は {value} です。ゲームにその場所はなく、ファイルを読み込めないことがあります。"
 }

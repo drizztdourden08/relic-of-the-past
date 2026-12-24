@@ -2,9 +2,11 @@
   "account.signIn": "Inloggen",
   "account.openSite": "Openen op de site",
   "signIn.lead": "Log in om pakketten te bekijken en te installeren.",
+  "highlight.label": "Sentri, de mascotte van Relic of the Past, trekt met de enterhaak een winkeltas naar zich toe",
   "signIn.waitingLink": "Log in om het gekozen pakket te installeren.",
   "signIn.browser": "Inloggen met je browser",
   "signIn.openSite": "De Hookshop-site openen",
+  "open-hookshop": "De Hookshop openen",
   "installed.empty.installed": "Er is nog niets van de Hookshop geïnstalleerd.",
   "installed.empty.updates": "Elk geïnstalleerd pakket is up-to-date.",
   "installed.hint": "Bij het verwijderen van een pakket dat een profiel gebruikt, gaat dat profiel eerst terug naar de standaard.",
@@ -27,6 +29,7 @@
   "screen.browse": "Bladeren",
   "screen.characters": "Personages",
   "screen.languages": "Talen",
+  "screen.names": "Namenpakketten",
   "screen.music": "Muziekpakketten",
   "screen.installed": "Geïnstalleerd",
   "screen.updates": "Updates",
@@ -38,5 +41,6 @@
   "screen.group.catalogue": "Catalogus",
   "screen.group.mine": "Op deze computer",
   "kind.names": "Namenpakket",
-  "unavailable": "De Hookshop is niet beschikbaar in deze versie van de app."
+  "unavailable": "De Hookshop is niet beschikbaar in deze versie van de app.",
+  "kind.hud": "HUD-pakket"
 }

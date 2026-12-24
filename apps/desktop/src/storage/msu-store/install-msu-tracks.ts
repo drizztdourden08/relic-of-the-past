@@ -4,8 +4,7 @@ import { isZip, walkZip } from '@rotp/roms';
 import type { ArchiveEntry } from '@rotp/roms';
 import type { MsuResult } from '@app/ipc/msu-contract';
 import { platformFiles } from '../platform-files';
-import { errorMessage } from '../error-message';
-import { failureLine } from '../localized-error';
+import { errorText, failureLine } from '../localized-error';
 import { runImportJob } from '../import-job';
 import type { ImportReport } from '../import-job';
 import { MSU_TRACK_PATTERN, NO_TRACKS_ERROR } from './msu-store.constants';
@@ -43,7 +42,7 @@ const installMsuTracks = async (pack: string, read: (report: ImportReport) => Pr
       failureOf,
     });
   } catch (err) {
-    return { success: false, error: errorMessage(err) };
+    return { success: false, error: errorText(err) };
   }
 };
 

@@ -1,6 +1,6 @@
 /* @layer store-site @kind component */
 import { Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { PackContents } from '@rotp/design/packs';
+import { ENGLISH_PACK_WORDS, PackContents } from '@rotp/design/packs';
 import type { PackContentsPanelProps } from './PackContentsPanel.type';
 
 const PackContentsPanel = (props: PackContentsPanelProps) => {
@@ -11,7 +11,7 @@ const PackContentsPanel = (props: PackContentsPanelProps) => {
       {note && <Text as="p" variant="caption">{note}</Text>}
       {problem && <Text as="p" variant="caption" role={pack.error ? 'alert' : 'status'}>{problem}</Text>}
       {!problem && !pack.source && <Text as="p" variant="caption" role="status">Opening the pack...</Text>}
-      {pack.source && <PackContents kind={kind} source={pack.source} />}
+      {pack.source && <PackContents kind={kind} source={pack.source} words={ENGLISH_PACK_WORDS} />}
     </Stack>
   );
 };

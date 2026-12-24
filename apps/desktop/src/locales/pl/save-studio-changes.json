@@ -6,6 +6,7 @@
   "changes.linked": "powiązane: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to} (poprawiono)",
+  "change.repair": "Naprawiono, aby gra mogła użyć pliku",
   "warnings.title": "Ostrzeżenia",
   "warnings.empty": "Brak ostrzeżeń.",
   "warnings.clear": "Popraw",
@@ -23,5 +24,8 @@
   "actions.revert": "Przywróć",
   "actions.save": "Zapisz plik",
   "leave.title": "Niezapisane zmiany",
-  "leave.message": "Ten plik ma niezapisane zmiany. Zapisać je przed opuszczeniem?"
+  "leave.message": "Ten plik ma niezapisane zmiany. Zapisać je przed opuszczeniem?",
+  "ask.title": "Plik nie do gry",
+  "ask.message": "Oto co się stanie, jeśli plik zostanie zapisany w tej postaci. Najpierw powstaje kopia zapasowa starego pliku.",
+  "ask.confirm": "Zapisz mimo to"
 }

@@ -6,6 +6,9 @@ import { openSetting } from '@app/settings-nav/open-setting';
 import { assignmentLabel } from './assignment-label';
 import { backgroundInputTab } from './background-input-tab';
 import { cheatActionDefs } from './cheat-action-defs';
+import { clashName } from './clash-name';
+import { markClashingActions } from './mark-clashing-actions';
+import { slotRowLabel } from './slot-row-label';
 import { shortcutActionDefs } from './shortcut-action-defs';
 import { snesActionDefs } from './snes-action-defs';
 import { coreVerbGroups } from './core-verbs.constants';
@@ -16,22 +19,26 @@ import type { BuildControlsTabsArgs } from './build-controls-tabs.type';
 
 const openCheatsSettings = () => openSetting('cheatsEnabled');
 
-const modernTab = ({ assignments, onChange, t }: BuildControlsTabsArgs, disabledReason: string | null): ControlsTabDef => ({
+const modernTab = (args: BuildControlsTabsArgs, disabledReason: string | null): ControlsTabDef => {
+  const { assignments, functions, clashes, extraVerbs, onChange, t, text } = args;
+  const nameOf = clashName(t, text);
+  return {
   id: 'modern',
   label: t('profiles:controls.tabs.modern'),
   kind: 'verbs',
   disabledReason,
-  groups: coreVerbGroups(t),
+  groups: coreVerbGroups(t, extraVerbs),
   slots: {
-    assignmentLabel: (index) => assignmentLabel(assignments[index], t),
+    assignmentLabel: (index) => slotRowLabel({ label: assignmentLabel(assignments[index], t), index, clashes, nameOf, t }),
     onRenumber: (renumber) => onChange({ modernScheme: { assignments: remapAssignments(assignments, renumber) } }),
     keyboardSlots,
-    footer: (context) => createElement(SlotsFooter, { context, assignments }),
+    footer: (context) => createElement(SlotsFooter, { context, assignments, functions, onChange }),
   },
-});
+  };
+};
 
 const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef[] => {
-  const { scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, onChange, cheatsOffMessage, t, text } = args;
+  const { scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, clashes, onChange, cheatsOffMessage, t, text } = args;
   return [
     {
       id: 'controls',
@@ -50,7 +57,7 @@ const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef
       kind: 'actions',
       scope: 'global',
       title: t('profiles:controls.tabs.shortcuts-title'),
-      actions: shortcutActionDefs(text),
+      actions: markClashingActions(shortcutActionDefs(text), clashes, t),
       reserved: [{ label: t('profiles:controls.tabs.open-menu'), bindingLabel: t('profiles:key-label.escape'), glyph: 'kb-escape' }],
     },
     {
@@ -59,7 +66,7 @@ const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef
       kind: 'actions',
       scope: 'global',
       title: t('profiles:controls.tabs.cheats-title'),
-      actions: cheatActionDefs(text),
+      actions: markClashingActions(cheatActionDefs(text), clashes, t),
       gate: { active: !cheatsEnabled, message: cheatsOffMessage, onOpenSettings: openCheatsSettings },
     },
     {

@@ -1,4 +1,17 @@
 /* @layer renderer-components @kind style */
+.save-studio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.save-studio__banner {
+  flex: none;
+}
+
 .save-studio__file {
   display: flex;
   flex-direction: column;

@@ -17,6 +17,7 @@ const PackNames = (props: PackNamesProps) => {
     same: t('data-manager:pack-names.same'),
     added: (label) => t('data-manager:pack-names.added', { label }),
     changed: (original) => t('data-manager:pack-names.changed', { original }),
+    menuOnly: (original) => t('data-manager:pack-names.menu-only', { original }),
   }), [t]);
 
   if (!pack) return null;

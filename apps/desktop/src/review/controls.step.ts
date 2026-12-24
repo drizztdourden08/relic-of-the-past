@@ -4,19 +4,22 @@ import type { AppReviewTour } from '@drizztdourden08/brock-react';
 import { checkAddFromRail } from './controls-review/add-from-rail';
 import { checkFullWidth } from './controls-review/check-full-width';
 import { checkLayout } from './controls-review/check-layout';
-import { ALL_TAB_IDS, CONTROLS_TABS } from './controls-review/controls-review.constants';
+import { checkNarrowLayout } from './controls-review/check-narrow-layout';
+import { checkNarrowPanes } from './controls-review/check-narrow-panes';
+import { ALL_TAB_IDS, CONTROLS_SELECTORS, CONTROLS_TABS } from './controls-review/controls-review.constants';
 import { isCollapsed } from './controls-review/is-collapsed';
 import { openControls } from './controls-review/open-controls';
 import { openTab } from './controls-review/open-tab';
 import { setBothFolds } from './controls-review/set-both-folds';
 import { setFold } from './controls-review/set-fold';
 import { withNarrowWindow } from './controls-review/with-narrow-window';
+import type { LayoutCheck } from './controls.type';
 
-const shootTabs = async (tour: AppReviewTour, prefix: string, ids: readonly string[]): Promise<void> => {
+const shootTabs = async (tour: AppReviewTour, prefix: string, ids: readonly string[], check: LayoutCheck = checkLayout): Promise<void> => {
   for (const tab of CONTROLS_TABS.filter(({ id }) => ids.includes(id))) {
     await openTab(tour, tab.label);
     const name = `${prefix}-${tab.id}`;
-    checkLayout(tour, name);
+    check(tour, name);
     await tour.capture(name);
   }
 };
@@ -38,9 +41,11 @@ const run = async (tour: AppReviewTour): Promise<void> => {
   await checkAddFromRail(tour);
 
   await withNarrowWindow(tour, async () => {
-    await setBothFolds(tour, true);
-    await shootTabs(tour, 'narrow-folded', ['vanilla', 'modern', 'options']);
+    await tour.waitFor(() => tour.find(CONTROLS_SELECTORS.paneTabs));
+    await shootTabs(tour, 'narrow', ['vanilla', 'modern', 'options'], checkNarrowLayout);
+    await checkNarrowPanes(tour);
   });
+  await tour.waitFor(() => tour.find(CONTROLS_SELECTORS.panel('start')));
 
   await openTab(tour, CONTROLS_TABS[0].label);
   await setFold(tour, 'start', folds.start);

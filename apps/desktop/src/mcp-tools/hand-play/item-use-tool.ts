@@ -12,7 +12,7 @@ import { DIRECTION_OPTIONS } from './hand-play.constants';
 import { itemCounters } from './item-counters';
 import { itemMiss } from './item-miss';
 import { itemRefusal } from './item-refusal';
-import { ITEM_NAMES } from './item-use-tool.constants';
+import { ITEM_NAMES, SELECTED_ONLY } from './item-use-tool.constants';
 import { playButton } from './play-button';
 import { selectItem } from './select-item';
 import { withPad } from './with-pad';
@@ -20,7 +20,7 @@ import { withPad } from './with-pad';
 const itemUseTool = defineMcpTool({
   name: MCP_TOOL_NAMES.useItem,
   description: `Uses a Y item the way a player does. item is one of ${ITEM_NAMES.join(', ')}. When it is not the selected `
-    + 'item the tool opens the item menu with Start, moves the cursor with Right until the game reports that item, and '
+    + 'item the tool opens the item menu with Start, moves the cursor the shortest way over the rows and columns of the menu, and '
     + 'closes the menu; the menu is closed again on a failure too. An item Link does not own fails before the menu opens, '
     + 'and so does every item while the Modern HUD style draws the pause menu. It then taps direction to face that way '
     + '(optional), holds Y for frames (3 by default; hold longer for the hookshot or the rods to finish) and runs then '
@@ -46,6 +46,7 @@ const itemUseTool = defineMcpTool({
     }
     const refusal = await selectItem(core, pad, { item, slot }) ?? itemRefusal(core, item);
     if (refusal) return { ok: false, error: refusal, item, selectedSlot: devMemory.read(core, 'ram', ITEM_Y_RAM) };
+    if (pad.isOutOfTime()) return { ok: false, error: SELECTED_ONLY, partial: true, item, selectedSlot: slot };
     const direction = toolArg.word(args.direction, DIRECTION_OPTIONS);
     const frames = toolArg.number(args.frames) ?? USE_FRAMES;
     const then = toolArg.number(args.then) ?? USE_IDLE_FRAMES;
@@ -53,7 +54,8 @@ const itemUseTool = defineMcpTool({
     const end = await playButton({ core, pad, play: { direction, button: 'Y', frames, idle: then } });
     const miss = itemMiss(end);
     const result = {
-      item, slot, direction: direction ?? null, frames, then, ran: end.ran, interrupted: end.stop, before, after: itemCounters(core, item),
+      item, slot, direction: direction ?? null, frames, then, ran: end.ran, interrupted: end.stop,
+      partial: end.stop === 'time-limit', before, after: itemCounters(core, item),
     };
     return miss === null ? { ok: true, ...result } : { ok: false, error: miss, ...result };
   })),

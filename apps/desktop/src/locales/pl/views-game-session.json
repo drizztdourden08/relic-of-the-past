@@ -8,5 +8,12 @@
   "deleteRom.confirm": "Usuń ROM",
   "toast.oldText": "Nie udało się utworzyć nowego tekstu. Gra uruchomi się ze starym tekstem. Powód: {reason}",
   "toast.restartNeeded": "Niektóre zmiany wymagają ponownego uruchomienia gry, aby zaczęły działać",
-  "toast.enhancedFallback": "Nowoczesny styl HUD wymaga ekranu 16:9 lub szerszego, więc styl wrócił do Oryginalnego"
+  "toast.enhancedFallback": "Nowoczesny styl HUD wymaga ekranu 16:9 lub szerszego, więc styl wrócił do Oryginalnego",
+  "openFailed.message": "Nie zaimportowano {name}. {reason}",
+  "openFailed.unreadable": "Aplikacja nie mogła odczytać pliku. Mógł zostać przeniesiony albo używa go inny program.",
+  "openFailed.wrongKind": "Ten plik nie jest pakietem, którego ta gra może użyć.",
+  "openFailed.newer": "Ten plik powstał dla nowszej wersji aplikacji. Zaktualizuj aplikację, aby go użyć.",
+  "openFailed.tooLarge": "Ten plik jest za duży.",
+  "openFailed.damaged": "Ten plik jest niekompletny lub uszkodzony.",
+  "openFailed.unknown": "Aplikacja nie mogła użyć tego pliku lub go zapisać."
 }

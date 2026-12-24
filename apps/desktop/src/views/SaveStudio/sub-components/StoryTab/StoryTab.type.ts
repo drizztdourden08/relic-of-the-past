@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind types */
-import type { CheckId, CheckRecord, ItemId } from '@rotp/game-data';
+import type { CheckId, CheckRecord, ItemId, Requirement } from '@rotp/game-data';
 import type { WriteRefusal } from '@rotp/navigation';
 import type { CheckRefusals, FieldEditProps } from '../../behavior/studio-tab.type';
 
+type CountRequirement = Extract<Requirement, { count: unknown }>;
 type StoryGroup = 'all' | 'story' | 'dungeon' | 'area' | 'held' | 'fairy' | 'other';
 
 interface StoryRowModel {
@@ -13,7 +14,7 @@ interface StoryRowModel {
   refusal: WriteRefusal | null;
   needs: string;
   met: boolean;
-  missing: readonly CheckRecord[];
+  fillable: boolean;
 }
 
 interface StoryState {
@@ -25,6 +26,14 @@ interface StoryState {
 interface StoryRowProps extends FieldEditProps {
   row: StoryRowModel;
   upTo: readonly CheckRecord[] | null;
+  base: Uint8Array;
+}
+
+type FillNeedsParams = Pick<StoryRowProps, 'row' | 'block' | 'base' | 'change'>;
+
+interface FillNote {
+  base: Uint8Array;
+  text: string;
 }
 
 interface StoryToolbarProps {
@@ -34,4 +43,4 @@ interface StoryToolbarProps {
   onGroup: (group: StoryGroup) => void;
 }
 
-export type { StoryGroup, StoryRowModel, StoryRowProps, StoryState, StoryToolbarProps };
+export type { CountRequirement, FillNeedsParams, FillNote, StoryGroup, StoryRowModel, StoryRowProps, StoryState, StoryToolbarProps };

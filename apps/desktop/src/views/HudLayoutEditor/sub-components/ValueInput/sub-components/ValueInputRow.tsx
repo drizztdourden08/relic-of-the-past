@@ -2,6 +2,7 @@
 import { Box, TextInput } from '@drizztdourden08/tessera/primitives';
 import { ValueChips } from './ValueChips';
 import { ValueSpin } from './ValueSpin';
+import { STRIDE } from '../ValueInput.constants';
 import type { ValueInputRowProps } from './ValueInputRow.type';
 import { useT } from '@drizztdourden08/brock-react';
 
@@ -27,7 +28,7 @@ const ValueInputRow = (props: ValueInputRowProps) => {
         onChange={(event) => field.handleChange(event.target.value, event.target.selectionStart ?? 0)}
         onFocus={field.handleFocus}
         onBlur={field.handleBlur}
-        onKeyDown={(event) => field.handleKeyDown(event.key, () => event.preventDefault())}
+        onKeyDown={(event) => field.handleKeyDown(event.key, () => event.preventDefault(), event.shiftKey ? STRIDE : 1)}
       />
       {field.canStep && !readOnly && <ValueSpin named={nameOf(ariaLabel, label, 'value')} stepBy={field.stepBy} />}
       {!readOnly && <ValueChips field={field} />}

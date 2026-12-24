@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind constants */
+import type { PlateBox } from './hud-node-style.type';
+
 const OUTLINE_DIRECTIONS = 8;
 
 const OUTLINE_MAX_WIDTH = 2;
@@ -7,4 +9,6 @@ const BORDER_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 
 const BORDER_SIDE_CAPS = { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' } as const;
 
-export { BORDER_SIDE_CAPS, BORDER_SIDES, OUTLINE_DIRECTIONS, OUTLINE_MAX_WIDTH };
+const NO_PLATE: PlateBox = { unit: 1, css: {} };
+
+export { BORDER_SIDE_CAPS, BORDER_SIDES, NO_PLATE, OUTLINE_DIRECTIONS, OUTLINE_MAX_WIDTH };

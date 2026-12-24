@@ -26,6 +26,7 @@ const live = (): string => document.querySelector('.hud-outline__live')?.textCon
 const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void = () => {}): void => {
   mount(h(OutlinePanel, {
     doc: DOC, selectedId: null, slotNumbers: [], onSelect: () => {}, onRemove: () => {}, onDrop,
+    parts: { askMake: () => {}, edit: () => {}, unpack: () => {} },
   }));
 };
 
@@ -35,7 +36,7 @@ describe('the shortcuts, on a focused row', { tags: ['standard'] }, () => {
     mountOutline(onDrop);
     press('magic-bar', 'ArrowUp');
     expect(onDrop).toHaveBeenCalledWith(['magic-bar'], { kind: 'flex', parentId: 'hud', index: 0 });
-    expect(live()).toBe('magic-bar moved into column, position 1 of 2');
+    expect(live()).toBe('Magic meter moved into column, position 1 of 2');
   });
 
   it('binds all four arrows to the four operations', () => {
@@ -106,7 +107,7 @@ describe('the context menu is where the keys are learned', { tags: ['standard'] 
     mountOutline();
     open('hud');
     const disabled = items().filter((el) => (el as HTMLButtonElement).disabled).map((el) => el.textContent);
-    expect(disabled.join(' ')).toContain('Move out of screen');
+    expect(disabled.join(' ')).toContain('Move out of Screen');
     expect(disabled.join(' ')).toContain('Move into...');
   });
 });

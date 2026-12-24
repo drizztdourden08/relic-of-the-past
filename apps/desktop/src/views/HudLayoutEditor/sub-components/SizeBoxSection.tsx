@@ -28,8 +28,8 @@ const SizeBoxSection = (props: SizeBoxSectionProps) => {
       <DisabledReason active={isScreen} reason={text(SCREEN_REASON)}>
         <Box className="hud-inspect__group">
           <Box className="hud-inspect__row">
-            <ExtentField label="w" value={node.size?.w} onChange={(next) => setSize('w', next)} />
-            <ExtentField label="h" value={node.size?.h} onChange={(next) => setSize('h', next)} />
+            <ExtentField label="w" value={node.size?.w} onChange={(next) => setSize('w', next)} scope={scope} insideRepeat={insideRepeat} />
+            <ExtentField label="h" value={node.size?.h} onChange={(next) => setSize('h', next)} scope={scope} insideRepeat={insideRepeat} />
           </Box>
           <MinMaxField
             min={node.min}

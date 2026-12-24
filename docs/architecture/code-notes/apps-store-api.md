@@ -21,7 +21,7 @@ Installs are one per player per item, keyed `<itemId>_<userId>` (pairId, also th
 
 ## apps/store-api/src/db/items-repo.ts
 
-Each stored item carries awaitingReview, set on every write from its versions and listing edits, so the review queue is one equality query. The flag stays in Firestore: every read strips it, so no answer ever carries it. newId is a Firestore auto id made of letters and digits, which an install link accepts. mutate reads the latest record inside a transaction and writes the patch its change returns; a throw from the change aborts. It is used wherever versions, edits or status move. listPublished pages by the last row's createdAt.
+Each stored item carries awaitingReview, set on every write from its versions and listing edits, so the review queue is one equality query. The flag stays in Firestore: every read strips it, so no answer ever carries it. newId is a Firestore auto id made of letters and digits, which an install link accepts. mutate reads the latest record inside a transaction and writes the patch its change returns; a throw from the change aborts. It is used wherever versions, edits or status move. listPublished pages by the last row's createdAt. topPublished has no index with the kind, so it drops the kinds that were not asked for in memory and reads on until the shelf is full.
 
 ## apps/store-api/src/db/quota-repo.ts
 
@@ -45,7 +45,7 @@ The home page is built from indexed queries: the welcome, the featured row in th
 
 ## apps/store-api/src/home/home-cache/cached-home.ts
 
-The built home page is held in memory for STORE_LIMITS.homeCacheMs so a burst of visits costs one build. A change on this instance (a decision, the featured row, the welcome) drops the copy at once through invalidateHome; other instances catch up within the window. The signed picture links outlive the window.
+The built home page is held in memory for STORE_LIMITS.homeCacheMs so a burst of visits costs one build. There is one copy per list of kinds asked for. A change on this instance (a decision, the featured row, the welcome) drops the copy at once through invalidateHome; other instances catch up within the window. The signed picture links outlive the window.
 
 ## apps/store-api/src/home/save-featured.ts
 
@@ -182,6 +182,8 @@ CREATES_PER_DAY is how many new listings one player may start in a day. Nothing 
 ## apps/store-api/src/routes/items-list.ts
 
 Search, sort and filters run in the browser. The API only pages published items, newest first.
+
+Every read of the catalogue (the list, the home page, an author's items, one item) answers with the kinds the client names in `kinds`, a comma list. A client that names none is an app of v0.22.4 or older, which draws only music, characters and languages and fails on any other kind, so it gets only those three. One item of another kind answers not found with a line about a newer version. A new kind therefore needs no change here: clients that know it name it.
 
 ## apps/store-api/src/routes/items-listing.ts
 

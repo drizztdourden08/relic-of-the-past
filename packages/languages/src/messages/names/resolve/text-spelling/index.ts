@@ -3,6 +3,7 @@ export { isFoundSpelling } from './is-found-spelling';
 export { isTextSpelling } from './is-text-spelling';
 export { printTextSpelling } from './print-text-spelling';
 export { readTextSpelling } from './read-text-spelling';
-export type { BreakRow } from './text-spelling.type';
+export { BREAK_CODE } from './text-spelling.constants';
+export type { BreakId } from './text-spelling.type';
 export { withoutBreakCodes } from './without-break-codes';
 export { withoutTextSpellings } from './without-text-spellings';

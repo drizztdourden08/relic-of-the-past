@@ -4,6 +4,7 @@ import defaultJson from '@rotp/hud/data/layouts/default.json';
 import { BUILT_IN_LAYOUTS, layoutById, loadLayout, tryLoadLayout, layoutHud } from '@rotp/hud';
 import type { HudLayout } from '@rotp/hud';
 import { required } from '@rotp/asset-extraction/testing';
+import { issueLines } from './issue-lines';
 
 const VIEW = { w: 398, h: 224 };
 
@@ -37,13 +38,13 @@ const firstChildOf = (node: Record<string, unknown>, what: string): Record<strin
 const errorsOf = (value: unknown): string[] => {
   const result = tryLoadLayout(value);
   expect(result.ok, 'this document should have been refused').toBe(false);
-  return result.ok ? [] : result.errors;
+  return result.ok ? [] : issueLines(result.errors);
 };
 
 describe('one reader for built-in and custom alike', { tags: ['critical'] }, () => {
-  it('every shipped document loads, and the three are the three', () => {
+  it('every shipped document loads, and the five are the five', () => {
     expect(BUILT_IN_LAYOUTS.map((doc) => doc.id))
-      .toEqual(['default', 'compact', 'bottom-right']);
+      .toEqual(['default', 'relic', 'modern', 'compact', 'bottom-right']);
     BUILT_IN_LAYOUTS.forEach((doc) => {
       expect(doc.screen.children.length, `${doc.id} has bands`).toBeGreaterThan(0);
       expect(doc.builtIn).toBe(true);

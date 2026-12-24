@@ -8,5 +8,12 @@
   "deleteRom.confirm": "Delete ROM",
   "toast.oldText": "The new text could not be built. The game starts with the old text. Reason: {reason}",
   "toast.restartNeeded": "Some changes require a game restart to take effect",
-  "toast.enhancedFallback": "The Modern HUD style needs a 16:9 or wider display, so the style is back to Original"
+  "toast.enhancedFallback": "The Modern HUD style needs a 16:9 or wider display, so the style is back to Original",
+  "openFailed.message": "{name} was not imported. {reason}",
+  "openFailed.unreadable": "The app could not read the file. It may have been moved, or another program may be using it.",
+  "openFailed.wrongKind": "This file is not a pack that this game can use.",
+  "openFailed.newer": "This file was made for a newer version of the app. Update the app to use it.",
+  "openFailed.tooLarge": "This file is too large.",
+  "openFailed.damaged": "This file is incomplete or damaged.",
+  "openFailed.unknown": "The app could not use this file or store it."
 }

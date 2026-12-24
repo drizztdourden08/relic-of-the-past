@@ -1,7 +1,12 @@
 /* @layer renderer-app @kind types */
-import type { HandExit } from '@rotp/navigation';
 import type { DevToolResult } from '../dev-tools/dev-tools.type';
+import type { ExitVisit } from './hand-play.type';
 
-type ExitLookup = { exit: HandExit } | { refusal: DevToolResult };
+type ExitLookup = Pick<ExitVisit, 'exit' | 'quarter'> | { refusal: DevToolResult };
 
-export type { ExitLookup };
+interface ExitName {
+  id: string;
+  screen: string | undefined;
+}
+
+export type { ExitLookup, ExitName };

@@ -1,5 +1,7 @@
 /* @layer shared-hud @kind constants */
-const REPEAT_KEYS = ['type', 'count', 'item', 'child'] as const;
-const SWITCH_KEYS = ['type', 'cases', 'otherwise'] as const;
+import { elementKindOf } from '../../schema';
 
-export { REPEAT_KEYS, SWITCH_KEYS };
+const SWITCH_KEYS = ['type', 'cases', 'otherwise'] as const;
+const REPEAT_FIELDS = elementKindOf('repeat')?.fields ?? [];
+
+export { REPEAT_FIELDS, SWITCH_KEYS };

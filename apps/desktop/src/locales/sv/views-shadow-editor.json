@@ -25,7 +25,7 @@
   "light.delete": "Ta bort ljus",
   "shape.title": "Form",
   "shape.delete": "Ta bort form",
-  "shape.sides": "{count} sidor",
+  "shape.sides": "{count, plural, one {# sida} other {# sidor}}",
   "shape.cornerRadius": "Hörnradie",
   "heightLevels.title": "Höjdnivåer",
   "heightLevels.label": "Etikett",

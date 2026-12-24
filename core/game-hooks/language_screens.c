@@ -16,8 +16,24 @@ LanguageScreens g_language_screens;
 
 // Byte length of each table, in kLangTbl_* order.
 static const uint16 kTableBytes[kLangTbl_Count] = {
-  160, 40, 256, 32, 64, 32, 96, 640, 32, 32,  // hud.c
-  224, 253, 173, 73, 133, 49, 253, 101,       // select_file.c stripes
+  160,
+  40,
+  256,
+  32,
+  64,
+  32,
+  96,
+  640,
+  32,
+  32,  // hud.c
+  224,
+  253,
+  173,
+  73,
+  133,
+  49,
+  253,
+  101,       // select_file.c stripes
   128,                                        // name grid
   1488,                                       // kDungMap_Tab23
   4,                                          // credits death-count digit tiles
@@ -25,7 +41,8 @@ static const uint16 kTableBytes[kLangTbl_Count] = {
   48,                                         // pause box headers
   4,                                          // floor label tiles
   15,                                         // copy screen columns and digits
-  12, 1536,                                   // HUD label above the hearts, extra HUD tiles
+  12,
+  1536,                                   // HUD label above the hearts, extra HUD tiles
 };
 
 // Largest byte length the host may give a variable table (0 = the length must match kTableBytes). The
@@ -92,8 +109,7 @@ static bool HeldBack(int id) {
 }
 
 static bool HostPicked(int id) {
-  return id >= 0 && id < kLangTbl_Count && g_language_screens.table[id] != NULL &&
-         LanguageScreens_PieceOn(LanguageScreens_PieceOfTable(id)) && !HeldBack(id);
+  return id >= 0 && id < kLangTbl_Count && g_language_screens.table[id] != NULL && LanguageScreens_PieceOn(LanguageScreens_PieceOfTable(id)) && !HeldBack(id);
 }
 
 // The Japanese graphics pack's pause words go with its HUD sheets, whichever set is chosen, so they come
@@ -107,8 +123,22 @@ static const void *PackText(int id) {
 // The not-assigned word is the port's own (extra item buttons) and has no Japanese source; under the
 // Japanese HUD sheets its US letters would name kana, so it is drawn blank there.
 static const uint16 kBlankNotAssigned[16] = {
-  0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5,
-  0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5, 0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
+  0x24f5,
 };
 
 static bool JapaneseHudWords(void) {

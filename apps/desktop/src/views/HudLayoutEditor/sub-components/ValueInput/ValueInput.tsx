@@ -1,70 +1,27 @@
 /* @layer renderer-components @kind component */
 import './ValueInput.css';
-import { Box, Field } from '@drizztdourden08/tessera/primitives';
-import { readFormula } from './behavior/read-formula';
-import { usePromoteOverlay } from './behavior/usePromoteOverlay';
-import { valueErrorOf } from './behavior/value-error-of';
-import { useValueInput } from './behavior/useValueInput';
-import { FormulaMenu } from './sub-components/FormulaMenu';
-import { ValueInputFeedback } from './sub-components/ValueInputFeedback';
-import { ValueInputRow } from './sub-components/ValueInputRow';
+import { wholeMark } from '@app/hud-layout-editing/part-edits';
+import { InputSlot } from '../InputSlot';
+import { ValueInputBody } from './ValueInputBody';
+import { GATE_KINDS, VALUE_KINDS } from './ValueInput.constants';
+import type { HudInputKind, HudInputValue, Value } from '@rotp/hud';
 import type { ValueInputProps } from './ValueInput.type';
-import { useText } from '@drizztdourden08/brock-react';
 
 const ValueInput = (props: ValueInputProps) => {
-  const text = useText();
-  const {
-    label, value, onChange, onClear, scope, insideRepeat = false, extraNames, role = 'number',
-    min, max, step = 1, placeholder, hint, readOnly = false, derivedFrom,
-    className = '', 'aria-label': ariaLabel,
-  } = props;
+  const { label, value, onChange, role, readOnly = false, 'aria-label': ariaLabel } = props;
+  const isGate = role === 'gate';
+  const expr = typeof value === 'object' ? value.expr : null;
+  const slotted = expr !== null && (isGate || wholeMark(expr) !== null) ? expr : value;
+  const set = (next: HudInputValue, kind: HudInputKind): void =>
+    onChange((kind === 'expression' ? { from: 'data', expr: String(next) } : next) as Value);
 
-  const field = useValueInput({ value, onChange, onClear, step, min, max });
-  const reading = readFormula({ expr: field.expr, scope, insideRepeat, extraNames });
-  const promote = usePromoteOverlay(field.focused, field.formula, field.inputRef);
-  const problem = valueErrorOf(reading, field);
-  const error = problem === undefined ? undefined : text(problem);
-
+  if (readOnly) return <ValueInputBody {...props} />;
   return (
-    <Field
-      size="sm"
-      label={label}
-      hint={hint ?? (readOnly ? derivedFrom : undefined)}
-      error={error}
-      className={`hud-value-field ${className}${promote.className}`}
+    <InputSlot
+      kinds={isGate ? GATE_KINDS : VALUE_KINDS} label={label ?? ariaLabel ?? ''} value={slotted} onChange={set}
     >
-      <Box className="hud-value-field__control">
-        <ValueInputRow
-          field={field}
-          label={label}
-          ariaLabel={ariaLabel}
-          placeholder={placeholder}
-          readOnly={readOnly}
-          invalid={error !== undefined}
-        />
-        <ValueInputFeedback
-          formula={field.formula}
-          expr={field.expr}
-          reading={reading}
-          scope={scope}
-          insideRepeat={insideRepeat}
-          min={min}
-          max={max}
-          onChange={onChange}
-        />
-        <FormulaMenu
-          open={field.menuOpen}
-          anchorRef={field.inputRef}
-          filter={field.prefix}
-          role={role}
-          insideRepeat={insideRepeat}
-          extraNames={extraNames}
-          scope={scope}
-          onClose={field.closeMenu}
-          onInsert={field.insert}
-        />
-      </Box>
-    </Field>
+      <ValueInputBody {...props} />
+    </InputSlot>
   );
 };
 

@@ -6,6 +6,7 @@
   "changes.linked": "lié : {field} {from} -> {to}",
   "change.set": "{field} : {from} -> {to}",
   "change.clear": "{field} : {from} -> {to} (corrigé)",
+  "change.repair": "Réparé pour que le jeu puisse lire le fichier",
   "warnings.title": "Avertissements",
   "warnings.empty": "Aucun avertissement.",
   "warnings.clear": "Corriger",
@@ -23,5 +24,8 @@
   "actions.revert": "Rétablir le fichier",
   "actions.save": "Enregistrer le fichier",
   "leave.title": "Modifications non enregistrées",
-  "leave.message": "Ce fichier a des modifications non enregistrées. Les enregistrer avant de le quitter ?"
+  "leave.message": "Ce fichier a des modifications non enregistrées. Les enregistrer avant de le quitter ?",
+  "ask.title": "Fichier injouable",
+  "ask.message": "Voici ce qui arrive si le fichier est enregistré tel quel. Une copie de secours de l'ancien fichier est faite avant.",
+  "ask.confirm": "Enregistrer quand même"
 }

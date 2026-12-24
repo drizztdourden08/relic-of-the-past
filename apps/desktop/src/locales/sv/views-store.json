@@ -2,9 +2,11 @@
   "account.signIn": "Logga in",
   "account.openSite": "Öppna på webbplatsen",
   "signIn.lead": "Logga in för att bläddra bland och installera paket.",
+  "highlight.label": "Sentri, maskoten i Relic of the Past, drar till sig en butikskasse med sin hakpil",
   "signIn.waitingLink": "Logga in för att installera paketet du valde.",
   "signIn.browser": "Logga in med webbläsaren",
   "signIn.openSite": "Öppna Hookshop-webbplatsen",
+  "open-hookshop": "Öppna Hookshop",
   "installed.empty.installed": "Inget från Hookshop är installerat än.",
   "installed.empty.updates": "Alla installerade paket är uppdaterade.",
   "installed.hint": "När ett paket som en profil använder avinstalleras återgår profilen först till standard.",
@@ -27,6 +29,7 @@
   "screen.browse": "Bläddra",
   "screen.characters": "Figurer",
   "screen.languages": "Språk",
+  "screen.names": "Namnpaket",
   "screen.music": "Musikpaket",
   "screen.installed": "Installerade",
   "screen.updates": "Uppdateringar",
@@ -38,5 +41,6 @@
   "screen.group.catalogue": "Katalog",
   "screen.group.mine": "På den här datorn",
   "kind.names": "Namnpaket",
-  "unavailable": "Hookshop finns inte i den här versionen av appen."
+  "unavailable": "Hookshop finns inte i den här versionen av appen.",
+  "kind.hud": "HUD-paket"
 }

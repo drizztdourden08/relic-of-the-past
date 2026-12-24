@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind constants */
+import { HUD_CONTAINER_FIELDS, fieldNames } from '../../schema';
 import { BOX_KEYS } from '../validate-box';
 import type { HudGridJustifyItems } from '../../types/hud-node';
 
@@ -7,9 +8,10 @@ const JUSTIFY = ['start', 'center', 'end', 'between', 'around', 'evenly'] as con
 const ALIGN = ['start', 'center', 'end'] as const;
 const GRID_JUSTIFY_ITEMS: readonly HudGridJustifyItems[] = ['start', 'center', 'end', 'stretch'];
 
-const CONTAINER_KEYS = [...BOX_KEYS, 'kind', 'layout', 'gap', 'guide', 'children'] as const;
-const FLEX_KEYS = [...CONTAINER_KEYS, 'direction', 'justify', 'align', 'wrap'] as const;
-const GRID_KEYS = [...CONTAINER_KEYS, 'columns', 'rows', 'justifyItems', 'alignItems'] as const;
+const CONTAINER_KEYS: readonly string[] = [...BOX_KEYS, 'kind', 'layout'];
+const FLEX_KEYS: readonly string[] = [...CONTAINER_KEYS, ...fieldNames(HUD_CONTAINER_FIELDS.flex)];
+const GRID_KEYS: readonly string[] = [...CONTAINER_KEYS, ...fieldNames(HUD_CONTAINER_FIELDS.grid)];
+const RING_KEYS: readonly string[] = [...CONTAINER_KEYS, ...fieldNames(HUD_CONTAINER_FIELDS.ring)];
 
 export {
   ALIGN,
@@ -18,4 +20,5 @@ export {
   GRID_JUSTIFY_ITEMS,
   GRID_KEYS,
   JUSTIFY,
+  RING_KEYS,
 };

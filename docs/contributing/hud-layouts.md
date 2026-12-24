@@ -158,6 +158,7 @@ same route every other per-profile blob takes.
 | Custom layouts | `profiles/<profileId>/hud-layouts.json` |
 | Custom pack manifest | `profiles/<profileId>/hud-glyph-packs.json` |
 | Imported glyph images | `profiles/<profileId>/hud-glyphs/<packId>__<POSITION>.<ext>` |
+| Imported HUDs, shared by every profile | `hud-packs/<id>/` |
 | Which layout is active | `hudLayoutId` in the profile's settings |
 
 The profile is resolved by `activeProfileId()`. It is **told** first: the settings
@@ -178,6 +179,36 @@ Read a stored id back with `resolveStoredLayout(id)`, never `layoutById`, becaus
 knows built-ins only, so a custom id silently falls back to the default. An unknown id
 answers the shipped default instead of nothing, because a stale id in a settings file
 is a far likelier cause than a real request for no interface at all.
+
+## HUD packs
+
+A HUD pack is a `.rhud` file: a zip with `hud.json`, `layout.json`, an optional `LICENSE.txt` and
+the button pictures under `glyphs/`. The format lives in `packages/hub-contracts/src/hud-pack/`, the
+reader, the writer and the store in `packages/packs/src/hud-pack/`.
+
+- `writeHudPack(contentOfSource({ meta, layout, glyphSets }))` builds the file. A sprite from the ROM is listed by name in `gameSprites` and never packed.
+- `readHudPack(bytes)` treats the file as untrusted. It checks the size, the file names, the format
+  version, the picture signatures and the layout. A picture that the manifest does not name is refused as
+  damaged. The patterns in `refs/unsafe-text.constants.ts` refuse
+  markup and addresses in the layout, the name and the author. A description may hold an `https` address.
+  The formulas under `expr` and `when` skip the markup check, because they compare with `<`. Every refusal
+  is a `HudPackError` with a code; `apps/desktop/src/hud/hud-pack-actions/` turns the code into a sentence.
+- `importHudPack(files, bytes)` stores it under `hud-packs/<id>/`. A taken id gets a number behind it.
+  The layout answers to `hud-pack-<id>`, so it never meets the id of a player's own layout.
+- An imported layout is read only, like a built-in one. **Make a copy** forks it into the profile and
+  copies its button pictures into a custom glyph pack.
+- `apps/desktop/src/hud/hud-copy/` holds the copy rule. `copyRefusal` reads the licence, the same check
+  the Hookshop does. The copy names its source in `credit`, and an export writes that as `basedOn` in
+  `hud.json`. A Hookshop duplicate writes `basedOn` too. When the source has a `basedOn` of its own, the
+  copy takes that one, so the credit stays with the first author. `creditText` turns it into a sentence.
+- `exportHud` refuses a layout that belongs to an imported pack. A licence that allows no copy gives the
+  reason of `copyRefusal`. It then runs `checkShippable` and refuses with a `HudNotShippableError` that
+  carries the problems the checklist shows. An import skips that check, so an older pack still opens.
+- A pack file opened from the computer that fails goes through `electron/documents/failed-documents.ts`.
+  The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
+  the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It
+  matches the texts of the `.rnames` and `.msul` readers, so a changed text there needs a changed pattern.
+- Deleting a pack points each control profile that used it back at the default layout.
 
 ## Adding a new HUD element
 

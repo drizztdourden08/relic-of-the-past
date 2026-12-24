@@ -1,43 +1,40 @@
 /* @layer renderer-components @kind component */
-import { useRef, useState } from 'react';
-import { Box } from '@drizztdourden08/tessera/primitives';
-import { SpritePicker } from '@app/compounds/SpritePicker';
-import { CATEGORY_ORDER, SPRITE_MANIFEST } from '@rotp/game-data';
-import { spriteLabel, spriteUrl } from '@app/hud-layout-editing/node-art';
-import { ReferenceField } from './ReferenceField';
-import { SpriteExtractionNotice } from './SpriteExtractionNotice';
+import { Box, Field, NumberInput } from '@drizztdourden08/tessera/primitives';
+import { OptionalGroup } from './OptionalGroup';
+import { PictureField } from './PictureField';
+import { SPRITE_BOX } from './SpriteContent.constants';
 import type { SpriteContentProps } from './SpriteContent.type';
 import { useT } from '@drizztdourden08/brock-react';
-import { useSpriteCategoryLabels } from '@app/hooks/sprite-category-labels';
 
 const SpriteContent = (props: SpriteContentProps) => {
   const t = useT();
-  const categoryLabels = useSpriteCategoryLabels();
-  const { spec, onChange } = props;
-  const [open, setOpen] = useState(false);
-  const anchorRef = useRef<HTMLButtonElement>(null);
+  const { spec, onChange, insideRepeat } = props;
+  const box = spec.box ?? SPRITE_BOX;
 
   return (
     <Box className="hud-inspect__group">
-      <ReferenceField
-        src={spriteUrl(spec.file)}
-        name={spriteLabel(spec.file)}
-        onOpen={() => setOpen(true)}
-        anchorRef={anchorRef}
-        aria-label={t('hud-editor:sprite-content.aria', { name: spriteLabel(spec.file) })}
+      <PictureField
+        required
+        label={t('hud-editor:paint-body.label.file')}
+        value={spec.file}
+        onChange={(file) => onChange({ file: file ?? '' })}
+        insideRepeat={insideRepeat}
+      />
+      <OptionalGroup
+        title={t('hud-editor:sprite-box.title')}
+        hint={t('hud-editor:sprite-box.hint')}
+        isSet={spec.box !== undefined}
+        onSet={(on) => onChange({ box: on ? SPRITE_BOX : undefined })}
       >
-        <SpritePicker
-          open={open}
-          anchorRef={anchorRef}
-          sprites={SPRITE_MANIFEST}
-          categories={CATEGORY_ORDER}
-          categoryLabels={categoryLabels}
-          spriteUrl={spriteUrl}
-          onClose={() => setOpen(false)}
-          onPick={(file) => onChange({ file })}
-          notice={<SpriteExtractionNotice />}
-        />
-      </ReferenceField>
+        <Box className="hud-inspect__row">
+          <Field size="sm" label={t('hud-editor:sprite-box.width')}>
+            <NumberInput size="sm" min={1} value={box.w} onChange={(w) => onChange({ box: { ...box, w } })} />
+          </Field>
+          <Field size="sm" label={t('hud-editor:sprite-box.height')}>
+            <NumberInput size="sm" min={1} value={box.h} onChange={(h) => onChange({ box: { ...box, h } })} />
+          </Field>
+        </Box>
+      </OptionalGroup>
     </Box>
   );
 };

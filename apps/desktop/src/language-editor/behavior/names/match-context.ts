@@ -16,8 +16,8 @@ const matchContext = (entry: DialogueEntry | undefined, match: NameMatch): Match
     const end = at + text.length;
     return { before, found: text, after: line.slice(end, end + CONTEXT_GLYPHS) };
   }
-  const [head = '', tail = ''] = broken.text.split(`[${broken.row}]`);
-  const next = textAt(entry, tokenIndex + 2);
+  const { head, tail, afterIndex } = broken;
+  const next = textAt(entry, afterIndex);
   return { before, found: `${head.trimEnd()} / ${tail}`, after: next.slice(tail.length, tail.length + CONTEXT_GLYPHS) };
 };
 

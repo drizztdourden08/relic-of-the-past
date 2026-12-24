@@ -1,4 +1,6 @@
 /* @layer electron-main @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { mainText } from '../../lib/main-text';
 import { apiUrl } from '../endpoints';
 import type { HubApi } from '../endpoints';
 import { apiError } from './api-error';
@@ -7,7 +9,7 @@ import { reachHub } from './reach-hub';
 
 const messageOf = async (res: Response): Promise<string> => {
   const parsed = await res.json().catch(() => null) as { error?: string; message?: string } | null;
-  return parsed?.error ?? parsed?.message ?? `request failed (${res.status})`;
+  return parsed?.error ?? parsed?.message ?? mainText(msg('main:hub.requestFailed', { status: String(res.status) }));
 };
 
 const callApi = async <T>(api: HubApi, call: ApiCall): Promise<T> => {

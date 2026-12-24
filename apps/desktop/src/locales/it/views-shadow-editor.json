@@ -25,7 +25,7 @@
   "light.delete": "Elimina luce",
   "shape.title": "Forma",
   "shape.delete": "Elimina forma",
-  "shape.sides": "{count} lati",
+  "shape.sides": "{count, plural, one {# lato} other {# lati}}",
   "shape.cornerRadius": "Raggio angoli",
   "heightLevels.title": "Livelli di altezza",
   "heightLevels.label": "Etichetta",

@@ -6,6 +6,7 @@ interface PauseCellGridProps {
   columns: number;
   cursor: number;
   showCursor: boolean;
+  picked: boolean;
   scale: number;
   spritesBase: string;
   onPick: (index: number) => void;

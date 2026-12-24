@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ChangeRequest } from '@rotp/game-core';
 import type { CheckId, CheckRecord, DungeonId, DungeonRecord, ItemId, Requirement } from '@rotp/game-data';
-import type { FileState, WriteRefusal } from '../writers';
+import type { FileState, PlannedWrite, WriteRefusal } from '../writers';
 
 type LoadoutId = 'every-item' | 'starting-gear';
 
@@ -38,6 +38,11 @@ interface PresetRefusal {
   refusal: WriteRefusal;
 }
 
+interface NeedsPlan {
+  writes: readonly PlannedWrite[];
+  refused: readonly PresetRefusal[];
+}
+
 interface PresetPlan {
   change: ChangeRequest;
   items: readonly ItemId[];
@@ -54,8 +59,12 @@ interface PresetWork {
   handled: Set<CheckId>;
 }
 
-interface Walk {
+interface ClosureParams {
   state: FileState;
+  withWayThere: boolean;
+}
+
+interface Walk extends ClosureParams {
   steps: PresetStep[];
   seen: Set<string>;
 }
@@ -72,17 +81,8 @@ type Granter = (scratch: Uint8Array, itemId: ItemId) => void;
 
 type Loadout = (scratch: Uint8Array) => void;
 
-interface PlayedCheck {
-  sphere: number;
-  check: CheckRecord;
-}
-
-interface SphereOrder {
-  played: readonly PlayedCheck[];
-  sphereOf: ReadonlyMap<CheckId, number>;
-}
-
 export type {
-  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, PlacedTarget, PlayedCheck, PresetGroup, PresetPlan,
-  PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder, Visit, Walk,
+  ClosureParams,
+  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, NeedsPlan, PlacedTarget, PresetGroup,
+  PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, Visit, Walk,
 };

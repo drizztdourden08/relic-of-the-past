@@ -16,19 +16,21 @@ const RawHex = ({ block, base, readOnly, kept, marked, selected, onSelect, onEdi
   return (
     <Box className="save-studio__raw-hex">
       <Box className="save-studio__raw-grid">
-        <HexGrid
-          label={t('save-studio-raw:grid.label')}
-          bytes={block}
-          base={base}
-          tintOf={tintAt}
-          dimmed={dimmed}
-          locked={lockedAt}
-          marked={marked}
-          selected={selected}
-          readOnly={readOnly}
-          onSelect={onSelect}
-          onEdit={onEdit}
-        />
+        <Box className="save-studio__raw-bytes">
+          <HexGrid
+            label={t('save-studio-raw:grid.label')}
+            bytes={block}
+            base={base}
+            tintOf={tintAt}
+            dimmed={dimmed}
+            locked={lockedAt}
+            marked={marked}
+            selected={selected}
+            readOnly={readOnly}
+            onSelect={onSelect}
+            onEdit={onEdit}
+          />
+        </Box>
       </Box>
       <HexLegend label={t('save-studio-raw:legend.label')} entries={legend} changedLabel={t('save-studio-raw:legend.changed')} />
       <Text variant="caption" tone="muted">{t('save-studio-raw:legend.unnamed')}</Text>

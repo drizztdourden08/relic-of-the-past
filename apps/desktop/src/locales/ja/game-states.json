@@ -11,7 +11,7 @@
   "follower.unmapped": "同行中: #{id}",
   "follower.unmappedDetail": "未割り当ての同行者ID",
   "bigKey": "ボスカギを所持",
-  "smallKeys": "小さなカギ {count}個",
+  "smallKeys": "小さなカギ {count, plural, other {#}}個",
   "state.waking": "ベッドで目覚め中",
   "state.asleep": "ベッドで就寝中",
   "state.wakeStep": "起床ステップ {step}",

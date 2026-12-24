@@ -106,7 +106,7 @@ const EARLY_STORY_EVENTS: CheckRecord[] = [
     kind: 'event',
     screenId: 'screen-205',
     regionId: 'region-064',
-    name: 'Link Wakes Up',
+    name: 'Link wakes up',
     vanillaItemIds: [],
   },
   {
@@ -125,7 +125,7 @@ const EARLY_STORY_EVENTS: CheckRecord[] = [
     screenId: 'screen-119',
     regionId: 'region-169',
     ...IN_CASTLE,
-    name: 'Throne Room Shelf Moved',
+    name: 'Throne room shelf moved',
     vanillaItemIds: [],
     requirements: { checkId: 'check-303' },
   },
@@ -136,7 +136,7 @@ const EARLY_STORY_EVENTS: CheckRecord[] = [
     screenId: 'screen-103',
     regionId: 'region-174',
     ...IN_CASTLE,
-    name: 'Rescued Zelda',
+    name: 'Zelda rescued',
     vanillaItemIds: [],
   },
   {
@@ -145,7 +145,7 @@ const EARLY_STORY_EVENTS: CheckRecord[] = [
     kind: 'event',
     screenId: 'screen-209',
     regionId: 'region-088',
-    name: 'Sahasrahla Quest Given',
+    name: 'Sahasrahla quest given',
     vanillaItemIds: [],
   },
 ];

@@ -6,6 +6,7 @@
   "changes.linked": "collegato: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to} (corretto)",
+  "change.repair": "Riparato perché il gioco possa usare il file",
   "warnings.title": "Avvisi",
   "warnings.empty": "Nessun avviso.",
   "warnings.clear": "Correggi",
@@ -23,5 +24,8 @@
   "actions.revert": "Ripristina",
   "actions.save": "Salva file",
   "leave.title": "Modifiche non salvate",
-  "leave.message": "Questo file ha modifiche non salvate. Salvarle prima di lasciarlo?"
+  "leave.message": "Questo file ha modifiche non salvate. Salvarle prima di lasciarlo?",
+  "ask.title": "File non giocabile",
+  "ask.message": "Ecco cosa succede se il file viene salvato così. Prima viene fatto un backup del vecchio file.",
+  "ask.confirm": "Salva comunque"
 }

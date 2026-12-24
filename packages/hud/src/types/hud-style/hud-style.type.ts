@@ -14,6 +14,8 @@ interface HudBorder {
 
 type HudRadius = Value | [Value, Value, Value, Value];
 
+type HudCorner = 'round' | 'cut';
+
 interface HudShadow {
   x: Value;
   y: Value;
@@ -36,16 +38,26 @@ interface HudTint {
   amount?: Value;
 }
 
+type HudFrameArt = 'green' | 'blue' | 'yellow' | 'grey' | 'red';
+
+interface HudFrame {
+  art: HudFrameArt;
+  size?: Value;
+}
+
 interface HudBoxStyle {
   background?: Paint;
   border?: HudBorder;
   radius?: HudRadius;
+  corner?: HudCorner | [HudCorner, HudCorner, HudCorner, HudCorner];
   shadow?: HudShadow[];
   outline?: HudOutline;
   tint?: HudTint;
   clip?: boolean;
+  frame?: HudFrame;
 }
 
 export type {
-  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint, HudTintMode,
+  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
+  HudTint, HudTintMode,
 };

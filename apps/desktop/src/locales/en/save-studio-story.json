@@ -17,9 +17,19 @@
   "needs.nothing": "nothing",
   "needs.never": "cannot be met",
   "needs.count": "{n} of {group}",
+  "needs.pendants": "{n, plural, one {# pendant} other {# pendants}}",
+  "needs.crystals": "{n, plural, one {# crystal} other {# crystals}}",
+  "needs.bottles": "{n, plural, one {# bottle} other {# bottles}}",
+  "needs.left": "Still open: {needs}",
   "needs.or": "{left} or {right}",
   "change.fill": "Fill what {name} needs",
   "change.up-to": "Complete the story up to {name}",
   "warning.sword-without-pendants": "{field} is the Master Sword or better while the three pendants are not all held",
-  "warning.health-above-capacity": "{field} is {value}, above the capacity of {capacity}"
+  "warning.health-above-capacity": "{field} is {value}, above the capacity of {capacity}",
+  "warning.bed-again": "The story has started, but the file says Link's uncle has not left the house. The game plays the bed scene over and over and you never get control of Link.",
+  "warning.asleep-away": "Link is still asleep, but the file does not start in his house. He cannot wake up.",
+  "warning.uncle-gone": "Link has met his uncle, but the story step is still at the start. The uncle does not come back, Link cannot swing a sword and the game cannot be saved.",
+  "warning.zelda-gone": "Zelda has left her cell, but she is not following Link and is not at the Sanctuary. The story cannot go on.",
+  "warning.old-man-lost": "The Old Man is following Link, but the starting point is not his cave. Every door Link enters leads back to the starting point.",
+  "warning.no-such-start": "{field} is {value}. The game has no such place and may not load the file."
 }

@@ -4,6 +4,7 @@ import { faceFor } from '@app/compounds/HudButton/behavior/face-for';
 import { stateFor } from '@app/compounds/HudButton/behavior/state-for';
 import { resolveTextContent, snapGameFontSize, textIntrinsicSize, tryLoadLayout } from '@rotp/hud';
 import type { HudNode } from '@rotp/hud';
+import { issueLines } from '../issue-lines';
 import { leaf } from './leaf';
 import { row } from './row';
 import { required } from '@rotp/asset-extraction/testing';
@@ -35,7 +36,7 @@ describe('validate-expand-budget - the validator refuses a document that could e
     const doc = { id: 'bad', name: 'Bad', builtIn: false, screen: screenWith(row([deepRepeat(200)])) };
     const result = tryLoadLayout(doc);
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.errors.some((e) => e.includes('worst-case expansion'))).toBe(true);
+    if (!result.ok) expect(issueLines(result.errors).some((e) => e.includes('worst-case expansion'))).toBe(true);
   });
 });
 

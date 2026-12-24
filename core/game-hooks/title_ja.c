@@ -79,15 +79,17 @@ static void Hold(void) {
 bool GameHook_TitleJaSubmodule(void) {
   if (!Live()) return false;
   switch (submodule_index) {
-  case kSubFadeIn: FadeIn(); return true;
-  case kSubPlate: PlateWait(); return true;
-  case kSubHold: Hold(); return true;
-  default: return false;
+    case kSubFadeIn: FadeIn(); return true;
+    case kSubPlate: PlateWait(); return true;
+    case kSubHold: Hold(); return true;
+    default: return false;
   }
 }
 
 void GameHook_TitlePlate(int k) {
-  enum { kHeader = 3, kEntry = 8, kMax = 16 };
+  enum { kHeader = 3,
+         kEntry = 8,
+         kMax = 16 };
   int count = 0;
   const uint8 *data = JaGraphics_PlateOam(&count);
   if (data == NULL || count > kMax) return;

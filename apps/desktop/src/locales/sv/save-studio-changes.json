@@ -6,6 +6,7 @@
   "changes.linked": "länkad: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to} (rättad)",
+  "change.repair": "Rättad så att spelet kan spela filen",
   "warnings.title": "Varningar",
   "warnings.empty": "Inga varningar.",
   "warnings.clear": "Rätta",
@@ -23,5 +24,8 @@
   "actions.revert": "Återställ",
   "actions.save": "Spara fil",
   "leave.title": "Osparade ändringar",
-  "leave.message": "Den här filen har ändringar som inte är sparade. Spara dem innan du lämnar den?"
+  "leave.message": "Den här filen har ändringar som inte är sparade. Spara dem innan du lämnar den?",
+  "ask.title": "Ospelbar fil",
+  "ask.message": "Det här händer om filen sparas som den är. En säkerhetskopia av den gamla filen tas först.",
+  "ask.confirm": "Spara ändå"
 }

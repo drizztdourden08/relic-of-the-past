@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, Checkbox, EmptyState, Text } from '@drizztdourden08/tessera/primitives';
 import { drivenProperties, mergeTransition, TRANSITION_PROPERTIES } from '@app/hud-layout-editing/transition-edits';
+import { PROPERTY_NAMES } from '@app/hud-layout-editing/value-names';
 import { EasingPicker } from './EasingPicker';
 import { ValueField } from './ValueField';
 import type { HudTransitionProperty } from '@rotp/hud';
@@ -31,15 +32,24 @@ const TransitionsSection = (props: TransitionsSectionProps) => {
       )}
       {TRANSITION_PROPERTIES.map((key) => (
         <Box key={key} className="hud-transition-row">
-          <Checkbox size="sm" label={key} checked={properties.includes(key)} onChange={(on) => toggle(key, on)} />
+          <Checkbox
+            size="sm"
+            label={t(PROPERTY_NAMES[key])}
+            checked={properties.includes(key)}
+            onChange={(on) => toggle(key, on)}
+          />
           {!driven.has(key) && properties.includes(key) && (
-            <Text className="hud-editor__hint">{t('hud-editor:transitions-section.undriven', { key })}</Text>
+            <Text className="hud-editor__hint">
+              {t('hud-editor:transitions-section.undriven', { key: t(PROPERTY_NAMES[key]) })}
+            </Text>
           )}
         </Box>
       ))}
       {properties.length > 0 && (
         <Box className="hud-inspect__group">
-          <Text className="hud-editor__hint">{t('hud-editor:transitions-section.text.one-duration-and-one-curve')}</Text>
+          <Text className="hud-editor__hint">
+            {t('hud-editor:transitions-section.text.one-duration-and-one-curve')}
+          </Text>
           <ValueField
             label={t('hud-editor:transitions-section.label.duration-ms')}
             value={transition?.duration ?? 200}
@@ -49,7 +59,12 @@ const TransitionsSection = (props: TransitionsSectionProps) => {
             min={0}
             step={MS_STEP}
           />
-          <EasingPicker label={t('hud-editor:transitions-section.label.easing')} unsetHint={t('hud-editor:transitions-section.unsetHint.ease-out-the-renderer-s')} value={transition?.easing} onChange={(easing) => set({ easing })} />
+          <EasingPicker
+            label={t('hud-editor:transitions-section.label.easing')}
+            unsetHint={t('hud-editor:transitions-section.unsetHint.ease-out-the-renderer-s')}
+            value={transition?.easing}
+            onChange={(easing) => set({ easing })}
+          />
         </Box>
       )}
     </Box>

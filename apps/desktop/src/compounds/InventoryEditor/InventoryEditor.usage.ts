@@ -18,7 +18,7 @@ import { InventoryEditor } from '@app/compounds/InventoryEditor';
 
 const Mounted = (props: ComponentProps<typeof InventoryEditor>) => <InventoryEditor {...props} />;
 `,
-  propsHash: '0000000000000000',
+  propsHash: '9ca9c2bd8852c35e',
 } satisfies ComponentUsage;
 
 export { usage };

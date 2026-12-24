@@ -10,6 +10,7 @@ interface HudMeterProps {
   sheenColor: string;
   sheenOpacity: number;
   bands?: number;
+  trackColor?: string;
   scale: number;
 }
 
@@ -27,4 +28,17 @@ interface MeterSheenProps {
   sheenOpacity: number;
 }
 
-export type { HudMeterProps, MeterBand, MeterSheenProps };
+interface MeterTrackProps {
+  width: number;
+  height: number;
+  frame: number;
+  radius: number;
+  trackColor: string;
+  frameColor: string;
+}
+
+interface MeterBarProps extends Omit<HudMeterProps, 'fraction' | 'bands' | 'trackColor' | 'scale'> {
+  bands: number;
+}
+
+export type { HudMeterProps, MeterBand, MeterBarProps, MeterSheenProps, MeterTrackProps };

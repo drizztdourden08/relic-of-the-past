@@ -6,3 +6,4 @@ export type {
   HudCountdownContent, HudGlyphSpec, HudNodeContent, HudSlotContent,
   HudVitalsContent,
 } from './HudNodeRenderer.type';
+export type { HudMenuDrawing, HudMenuHero } from './hud-menu-drawing.type';

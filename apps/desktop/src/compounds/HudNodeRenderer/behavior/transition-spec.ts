@@ -2,8 +2,8 @@
 import type { HudEnterExitTransition, PlacedNode } from '@rotp/hud';
 
 const transitionSpecOf = (placed: PlacedNode | undefined, entering: boolean): HudEnterExitTransition | undefined => {
-  if (placed?.node.kind !== 'element') return undefined;
-  return entering ? placed.node.transition?.enter : placed.node.transition?.exit;
+  const transition = placed?.node.transition;
+  return entering ? transition?.enter : transition?.exit;
 };
 
 export { transitionSpecOf };
