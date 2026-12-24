@@ -17,7 +17,7 @@
   "haptics.item-use.label": "Itemgebruik",
   "haptics.item-use.description": "Trilling bij het gebruik van items (hamer, enterhaak, bommen, medaillons, staven, enz.)",
   "haptics.dash-vibration.label": "Sprinttrilling",
-  "haptics.dash-vibration.description": "Ritmische stapttrilling tijdens het rennen met de Pegasus-laarzen",
+  "haptics.dash-vibration.description": "Ritmische stapttrilling tijdens het rennen met de Pegasuslaarzen",
   "haptics.environmental-effects.label": "Omgevingseffecten",
   "haptics.environmental-effects.description": "Trilling bij gebeurtenissen in de wereld: in gaten vallen, van randen landen, water in gaan, spiegelwarp, kisten openen, bomexplosies"
 }
