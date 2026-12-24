@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
+import { armFluteDigSpot } from '../flute-dig-spot';
 import { armReceiptGates } from '../receipt-grants';
 import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
@@ -48,6 +49,7 @@ const armSessionFromPlacement = async (
   } else {
     log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
   }
+  armFluteDigSpot(placement.fluteDigSpot);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);
