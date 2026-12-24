@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Modalità sviluppatore",
   "developer-tools-enabled.description": "Attiva gli strumenti per sviluppatori.",
   "experimental-features-enabled.label": "Funzioni sperimentali",
-  "experimental-features-enabled.description": "Attiva funzioni incompiute: l'Editor layout HUD, HUD e comandi moderni, impostazioni GBA e gioco online Archipelago. Disattivandola si disattivano anche l'HUD moderno e il sotterraneo extra.",
+  "experimental-features-enabled.description": "Attiva funzioni incompiute: l'Editor layout HUD, HUD e comandi moderni, impostazioni GBA e gioco online Archipelago. Disattivandola si disattivano anche l'HUD moderno e il dungeon extra.",
   "experimental-features-enabled.hint": "Richiede la Modalità sviluppatore.",
   "dev-navigation-data.label": "Dati di navigazione",
   "dev-navigation-data.description": "Dati di stanze, griglie e sprite per il widget Posizione e navigazione, il riempimento e il simulatore.",

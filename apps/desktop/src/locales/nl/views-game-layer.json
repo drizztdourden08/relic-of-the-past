@@ -81,7 +81,7 @@
   "overlay.tiles-copied": "Tegelgegevens naar het klembord gekopieerd ({count, plural, one {# tegel} other {# tegels}})",
   "pause.header.item": "VOORWERP",
   "pause.header.equipment": "UITRUSTING",
-  "pause.header.dungeonItem": "KERKER",
+  "pause.header.dungeonItem": "DUNGEON",
   "pause.header.crystals": "KRISTALLEN",
   "pause.header.pendants": "HANGERS",
   "pause.header.do": "ACTIE",
@@ -96,7 +96,7 @@
   "pause.tab.status": "STATUS",
   "pause.gear.sword": "ZWAARD",
   "pause.gear.shield": "SCHILD",
-  "pause.gear.mail": "HARNAS",
+  "pause.gear.mail": "TUNIEK",
   "pause.gear.bow": "PIJLEN",
   "pause.gear.passive": "EXTRA",
   "pause.hint.assign": "DRUK OP EEN KNOP OM TOE TE WIJZEN",
@@ -119,7 +119,13 @@
   "pause.status.magic": "MAGIE",
   "pause.status.pendants": "HANGERS",
   "pause.status.crystals": "KRISTAL",
-  "pause.status.dungeon": "KERKER",
+  "pause.status.dungeon": "DUNGEON",
   "pause.action.continue": "VERDER",
-  "pause.action.saveQuit": "OPSLAAN & STOP"
+  "pause.action.saveQuit": "OPSLAAN & STOP",
+  "boot.engine": "Engine laden...",
+  "boot.core": "Spelkern laden...",
+  "boot.core-percent": "Spelkern laden... {percent}%",
+  "boot.compile": "Spelkern voorbereiden...",
+  "boot.ready": "Klaar",
+  "boot.failed": "Spelkern kon niet worden geladen"
 }

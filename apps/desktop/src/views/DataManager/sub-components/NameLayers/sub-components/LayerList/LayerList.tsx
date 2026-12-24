@@ -2,9 +2,10 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Card, Icon, IconButton, Inline, Select, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { ListItemRow } from '@drizztdourden08/tessera/composites';
+import { layerMeta } from './layer-meta';
 import type { LayerListProps } from './LayerList.type';
 
-const LayerList = ({ packs, order, setName, coverage, titleOf, onAdd, onRemove, onRaise }: LayerListProps) => {
+const LayerList = ({ packs, order, setName, setBase, coverage, titleOf, onAdd, onRemove, onRaise }: LayerListProps) => {
   const t = useT();
   const shown = [...order].reverse();
   const free = packs.filter((pack) => !order.includes(pack.id));
@@ -14,9 +15,7 @@ const LayerList = ({ packs, order, setName, coverage, titleOf, onAdd, onRemove, 
       <Stack gap="xs">
         {shown.map((id, at) => (
           <ListItemRow key={id} lead={<Text mono numeric>{shown.length - at}</Text>} icon={<Icon name="tag" />} name={titleOf(id)}
-            meta={coverage[id]
-              ? t('data-manager:name-layers.pack-meta', { count: coverage[id].count, found: coverage[id].found })
-              : t('data-manager:name-layers.pack-missing')}
+            meta={layerMeta(coverage[id], setBase, t)}
             actionVisibility="always"
             action={(
               <Inline gap="xs">

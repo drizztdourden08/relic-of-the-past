@@ -45,6 +45,9 @@ const ITEM_NAMES: NameDeclaration[] = [
   declareName('compass', 'item', 'Compass', { items: ['item-038'] }),
   declareName('map', 'item', 'Map', { items: ['item-052'] }),
   declareName('crystal', 'item', 'Crystal', { items: ['item-033'] }),
+  declareName('green-pendant', 'item', 'Green Pendant', { items: ['item-056'] }),
+  declareName('blue-pendant', 'item', 'Blue Pendant', { items: ['item-058'] }),
+  declareName('red-pendant', 'item', 'Red Pendant', { items: ['item-057'] }),
   declareName('silver-arrows', 'item', 'Silver Arrows', { items: ['item-078'] }),
 ];
 

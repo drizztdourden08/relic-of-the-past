@@ -10,7 +10,7 @@ const PACK_BYTES: Record<StoreKind, number> = {
   music: 2 * GiB,
   character: 5 * MiB,
   language: 20 * MiB,
-  names: MiB,
+  names: 8 * MiB,
   hud: 5 * MiB,
 };
 
@@ -29,8 +29,8 @@ const STORE_LIMITS = {
   downloadsPerDay: 40,
   downloadBytesPerDay: 8 * GiB,
   packPreviewsPerDay: 60,
-  manifestHeadBytes: MiB,
-  manifestBytes: 8 * MiB,
+  manifestHeadBytes: 8 * MiB,
+  manifestBytes: 32 * MiB,
   itemsPageSize: 200,
   featuredMax: 12,
   homeCacheMs: 5 * MINUTE_MS,

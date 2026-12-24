@@ -3,7 +3,7 @@
   "developer-tools-enabled.label": "Utvecklarläge",
   "developer-tools-enabled.description": "Slår på utvecklarverktyg.",
   "experimental-features-enabled.label": "Experimentella funktioner",
-  "experimental-features-enabled.description": "Aktiverar ofärdiga funktioner: HUD-layoutredigeraren, modern HUD och kontroller, GBA-inställningar och onlinespel med Archipelago. Att stänga av detta stänger också av modern HUD och den extra grottan.",
+  "experimental-features-enabled.description": "Aktiverar ofärdiga funktioner: HUD-layoutredigeraren, modern HUD och kontroller, GBA-inställningar och onlinespel med Archipelago. Att stänga av detta stänger också av modern HUD och den extra fängelsehålan.",
   "experimental-features-enabled.hint": "Kräver utvecklarläge.",
   "dev-navigation-data.label": "Navigeringsdata",
   "dev-navigation-data.description": "Rums-, rutnäts- och spritedata för widgeten Plats och navigering, översvämningsfyllningen och simulatorn.",

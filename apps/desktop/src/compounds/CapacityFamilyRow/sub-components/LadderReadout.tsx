@@ -16,7 +16,7 @@ const LadderReadout = (props: LadderReadoutProps) => {
   return (
     <>
       <RowLine label={t('compounds:capacity.row.range')} note={floorNote}>
-        <ValueTag value={rangeLabelOf(stops, state.range)} />
+        <ValueTag value={rangeLabelOf(stops, state.range, t)} />
       </RowLine>
       <RowLine label={t('compounds:capacity.row.items')}>
         <ValueTag value={itemsLabel(count, t)} />

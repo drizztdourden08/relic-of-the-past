@@ -20,14 +20,18 @@ type NamesListProps = {
   rows: NameListRow[];
   words: NamesListWords;
   selectedKey?: string | null;
+  compact?: boolean;
   onSelect?: (key: string) => void;
 };
 
-type NameRowProps = {
+type NameCellProps = {
   row: NameListRow;
+  path: string;
   words: NamesListWords;
   selected: boolean;
   onSelect?: (key: string) => void;
 };
 
-export type { NameRowProps, NamesListProps, NamesListWords };
+type NameLabelCellProps = Omit<NameCellProps, 'path' | 'words'>;
+
+export type { NameCellProps, NameLabelCellProps, NamesListProps, NamesListWords };

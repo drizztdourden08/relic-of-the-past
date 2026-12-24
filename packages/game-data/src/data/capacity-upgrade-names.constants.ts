@@ -45,17 +45,9 @@ const CAPACITY_UPGRADE_NAMES: Readonly<Record<CapacityFamilyId, readonly string[
   wallet: WALLET_UPGRADE_NAMES,
 };
 
-const CAPACITY_RECEIPT_LABELS: Readonly<Record<CapacityFamilyId, string>> = {
-  explosives: 'Bomb bag',
-  projectiles: 'Arrows',
-  meter: 'Magic meter',
-  wallet: 'Wallet',
-};
-
 export {
   CAPACITY_FAMILY_IDS,
   CAPACITY_PROGRESSIVE_NAMES,
-  CAPACITY_RECEIPT_LABELS,
   CAPACITY_UPGRADE_NAMES,
   EXPLOSIVES_UPGRADE_NAMES,
   PROJECTILES_UPGRADE_NAMES,

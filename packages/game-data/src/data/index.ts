@@ -31,7 +31,7 @@ export {
 } from './capacity-progressive-receive-id';
 export type { CapacityUpgradeItem } from './capacity-upgrade-item';
 export {
-  CAPACITY_FAMILY_IDS, CAPACITY_PROGRESSIVE_NAMES, CAPACITY_RECEIPT_LABELS, CAPACITY_UPGRADE_NAMES,
+  CAPACITY_FAMILY_IDS, CAPACITY_PROGRESSIVE_NAMES, CAPACITY_UPGRADE_NAMES,
 } from './capacity-upgrade-names.constants';
 export type { CapacityFamilyId, StepFamilyId } from './capacity-family.type';
 export {

@@ -14,7 +14,10 @@ const progressiveTierSeed = (family: ProgressiveFamilyDef, index: number): Optio
     sourceDefault: ticked,
     baseline: ticked,
     key: progressiveTierKeyOf(family.id, index),
-    displayName: msg('randomizer-world:tpl.progressive.tier', { family: progressiveFamilyName(family), tier: progressiveTierName(family, index) }),
+    displayName: msg('randomizer-world:tpl.progressive.tier', {
+      get family() { return progressiveFamilyName(family); },
+      get tier() { return progressiveTierName(family, index); },
+    }),
   };
 };
 

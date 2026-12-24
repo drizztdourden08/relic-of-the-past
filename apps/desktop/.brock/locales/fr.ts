@@ -19,6 +19,7 @@ import app_fr_hud from '../../src/locales/fr/hud.json';
 import app_fr_i18n from '../../src/locales/fr/i18n.json';
 import app_fr_input from '../../src/locales/fr/input.json';
 import app_fr_language_editor from '../../src/locales/fr/language-editor.json';
+import app_fr_language_names from '../../src/locales/fr/language-names.json';
 import app_fr_msu_studio from '../../src/locales/fr/msu-studio.json';
 import app_fr_msu from '../../src/locales/fr/msu.json';
 import app_fr_nav_labels from '../../src/locales/fr/nav-labels.json';
@@ -32,6 +33,7 @@ import app_fr_record_screens from '../../src/locales/fr/record-screens.json';
 import app_fr_rom_loader from '../../src/locales/fr/rom-loader.json';
 import app_fr_roms from '../../src/locales/fr/roms.json';
 import app_fr_screen_editor from '../../src/locales/fr/screen-editor.json';
+import app_fr_search_words from '../../src/locales/fr/search-words.json';
 import app_fr_secrets from '../../src/locales/fr/secrets.json';
 import app_fr_settings_audio from '../../src/locales/fr/settings-audio.json';
 import app_fr_settings_bugfixes from '../../src/locales/fr/settings-bugfixes.json';
@@ -94,6 +96,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'i18n', kind: 'app', messages: app_fr_i18n },
   { locale: 'fr', namespace: 'input', kind: 'app', messages: app_fr_input },
   { locale: 'fr', namespace: 'language-editor', kind: 'app', messages: app_fr_language_editor },
+  { locale: 'fr', namespace: 'language-names', kind: 'app', messages: app_fr_language_names },
   { locale: 'fr', namespace: 'msu-studio', kind: 'app', messages: app_fr_msu_studio },
   { locale: 'fr', namespace: 'msu', kind: 'app', messages: app_fr_msu },
   { locale: 'fr', namespace: 'nav-labels', kind: 'app', messages: app_fr_nav_labels },
@@ -107,6 +110,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'rom-loader', kind: 'app', messages: app_fr_rom_loader },
   { locale: 'fr', namespace: 'roms', kind: 'app', messages: app_fr_roms },
   { locale: 'fr', namespace: 'screen-editor', kind: 'app', messages: app_fr_screen_editor },
+  { locale: 'fr', namespace: 'search-words', kind: 'app', messages: app_fr_search_words },
   { locale: 'fr', namespace: 'secrets', kind: 'app', messages: app_fr_secrets },
   { locale: 'fr', namespace: 'settings-audio', kind: 'app', messages: app_fr_settings_audio },
   { locale: 'fr', namespace: 'settings-bugfixes', kind: 'app', messages: app_fr_settings_bugfixes },

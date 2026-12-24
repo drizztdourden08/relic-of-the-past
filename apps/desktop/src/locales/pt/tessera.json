@@ -583,7 +583,7 @@
   "items.confirmAgain": "Clique novamente para {label}",
   "items.fixBeforeSaving": "{count, plural, =1 {1 item para corrigir antes de salvar} other {{count} itens para corrigir antes de salvar}}",
   "items.andMore": "e mais {count}",
-  "items.checks": "Verificações",
+  "items.checks": "Checks",
   "items.checkPassed": "aprovada",
   "items.checkAdvice": "aviso",
   "items.checkFailed": "reprovada",
@@ -811,5 +811,8 @@
   "table.groupedLine": "Agrupado por: {labels}",
   "records.alsoHolds": "Contém também, sem edição: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Solte um arquivo que termine em {types}."
+  "paths.notType": "Solte um arquivo que termine em {types}.",
+  "common.sending": "Enviando",
+  "stepper.complete": "Concluído",
+  "stepper.notStarted": "Não iniciado"
 }

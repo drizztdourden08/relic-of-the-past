@@ -1,72 +1,76 @@
 /* @layer renderer-components @kind hook */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LanguageSet } from '@rotp/languages';
 import { SAVE_DEBOUNCE_MS } from './set-persistence.constants';
-import { saveFailureOf } from './persistence/save-failure-of';
-import { settleSave } from './persistence/settle-save';
-import { useFlushOnUnmount } from './persistence/useFlushOnUnmount';
-import { usePersistenceRefs } from './persistence/usePersistenceRefs';
+import { pendingSets } from './persistence/pending-sets';
+import { savePendingSet } from './persistence/save-pending-set';
+import { useKeepOnLeave } from './persistence/useKeepOnLeave';
+import { useTextBuild } from './persistence/useTextBuild';
 
 const useSetPersistence = () => {
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const refs = usePersistenceRefs();
-  const { latest, revision, persisted, epoch, timer, inFlight, live, runRef } = refs;
-
-  const cancelTimer = useCallback(() => {
-    if (timer.current === null) return;
-    clearTimeout(timer.current);
-    timer.current = null;
-  }, [timer]);
-
-  const arm = useCallback(() => {
-    cancelTimer();
-    timer.current = setTimeout(() => {
-      timer.current = null;
-      void runRef.current();
-    }, SAVE_DEBOUNCE_MS);
-  }, [cancelTimer, timer, runRef]);
+  const current = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const live = useRef(true);
+  const { building, buildError, build, clear } = useTextBuild();
 
   const run = useCallback(async (): Promise<void> => {
-    const snapshot = latest.current;
-    if (!snapshot || inFlight.current || persisted.current === revision.current) return;
-    const at = revision.current;
-    const era = epoch.current;
-    inFlight.current = true;
-    if (live.current) { setSaving(true); setSaveError(null); }
-    const failure = await saveFailureOf(snapshot);
-    await settleSave({ refs, setDirty, setSaving, setSaveError, arm }, { at, era, failure });
-  }, [arm, refs, latest, inFlight, persisted, revision, epoch, live]);
+    clearTimeout(timer.current);
+    const id = current.current;
+    if (id === null) return;
+    if (live.current && pendingSets.get(id) !== null) { setSaving(true); setSaveError(null); }
+    const failure = await savePendingSet(id);
+    if (!live.current || current.current !== id) return;
+    setSaving(false);
+    setSaveError(failure);
+    setDirty(pendingSets.get(id) !== null);
+  }, []);
 
-  useEffect(() => { runRef.current = run; }, [run, runRef]);
+  const arm = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => { void run(); }, SAVE_DEBOUNCE_MS);
+  }, [run]);
 
   const markEdited = useCallback((next: LanguageSet) => {
-    latest.current = next;
-    revision.current += 1;
+    pendingSets.put(next);
     setDirty(true);
+    clear();
     arm();
-  }, [arm, latest, revision]);
+  }, [arm, clear]);
 
   const reset = useCallback((loaded: LanguageSet | null) => {
-    cancelTimer();
-    epoch.current += 1;
-    latest.current = loaded;
-    revision.current = 0;
-    persisted.current = 0;
-    setDirty(false);
+    clearTimeout(timer.current);
+    const before = current.current;
+    const next = loaded?.id ?? null;
+    if (before !== null && before !== next) void savePendingSet(before);
+    current.current = next;
+    const waiting = next !== null && pendingSets.get(next) !== null;
+    setDirty(waiting);
     setSaving(false);
     setSaveError(null);
-  }, [cancelTimer, epoch, latest, revision, persisted]);
+    clear();
+    if (waiting) arm();
+  }, [arm, clear]);
 
   const saveNow = useCallback(async (): Promise<void> => {
-    cancelTimer();
     await run();
-  }, [cancelTimer, run]);
+    const id = current.current;
+    if (live.current && id !== null && pendingSets.get(id) === null) await build(id);
+  }, [run, build]);
 
-  useFlushOnUnmount(refs, cancelTimer);
+  const flush = useCallback(() => { void run(); }, [run]);
+  useKeepOnLeave(flush);
 
-  return { dirty, saving, saveError, markEdited, reset, saveNow };
+  useEffect(() => {
+    live.current = true;
+    return () => { live.current = false; };
+  }, []);
+
+  return {
+    dirty, saving: saving || building, saveError: saveError ?? buildError, markEdited, reset, saveNow,
+  };
 };
 
 export { useSetPersistence };

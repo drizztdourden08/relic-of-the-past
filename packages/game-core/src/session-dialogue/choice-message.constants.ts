@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind constants */
+import type { ChoiceIndents } from '@rotp/game-data';
 import { VISIBLE_ROWS } from './wrap-message';
 
-const YES_INDENT = '    > ';
-const NO_INDENT = '       ';
+const CHOICE_INDENTS: ChoiceIndents = { yes: '    > ', no: '       ' };
 const INLINE_QUESTION_ROWS = VISIBLE_ROWS - 2;
 
-export { YES_INDENT, NO_INDENT, INLINE_QUESTION_ROWS };
+export { CHOICE_INDENTS, INLINE_QUESTION_ROWS };

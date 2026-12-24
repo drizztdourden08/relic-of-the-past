@@ -29,7 +29,7 @@
   "documents.recovery.discard": "Abandonner",
   "documents.recovery.later": "Plus tard",
   "documents.recovery.unnamed": "Un document",
-  "documents.recovery.message": "{name} contient des modifications non enregistrées. Elles ont été conservées {date}.{waiting, plural, =0 {} other { # autres peuvent être récupérées après celui-ci.}}",
+  "documents.recovery.message": "{name} contient des modifications non enregistrées. Elles ont été conservées {date}.{waiting, plural, =0 {} one { # autre peut être récupérée après celui-ci.} other { # autres peuvent être récupérées après celui-ci.}}",
   "documents.folder.placeholder": "Aucun dossier choisi",
   "documents.folder.roots": "Dossiers du projet",
   "documents.folder.notFolder": "Déposez un dossier",
@@ -195,5 +195,5 @@
   "perf.process.labelWindow": "{name} {pid} (fenêtre {window})",
   "perf.process.value": "{cpu} % CPU, {memory}",
   "perf.window.label": "Fenêtre de widget {id}",
-  "perf.window.value": "{visible, select, true {affichée} other {masquée}}, {sync, select, true {synchronisée} other {indépendante}}, {others, plural, =0 {non aimantée} other {aimantée à # autres}}"
+  "perf.window.value": "{visible, select, true {affichée} other {masquée}}, {sync, select, true {synchronisée} other {indépendante}}, {others, plural, =0 {non aimantée} one {aimantée à # autre} other {aimantée à # autres}}"
 }

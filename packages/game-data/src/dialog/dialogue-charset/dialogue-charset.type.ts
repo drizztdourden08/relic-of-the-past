@@ -11,11 +11,17 @@ interface LetterSlot {
   width: number;
 }
 
+interface ChoiceIndents {
+  yes: string;
+  no: string;
+}
+
 interface DialogueCharset {
   alphabet: readonly string[];
   widths: Uint8Array;
   extras: readonly ExtraGlyphSlot[];
   letters?: readonly LetterSlot[];
+  choiceIndents?: ChoiceIndents;
 }
 
-export type { DialogueCharset, ExtraGlyphSlot, LetterSlot };
+export type { ChoiceIndents, DialogueCharset, ExtraGlyphSlot, LetterSlot };

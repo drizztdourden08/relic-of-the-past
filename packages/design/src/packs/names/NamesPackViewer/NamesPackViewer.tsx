@@ -1,29 +1,28 @@
 /* @layer renderer-components @kind component */
-import { useMemo } from 'react';
-import { Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
-import { FAMILY_LABELS, ROW_SHAPE } from './NamesPackViewer.constants';
-import type { NamesPackViewerProps } from './NamesPackViewer.type';
+import { useCallback, useMemo, useState } from 'react';
+import { Select, Stack, Text } from '@drizztdourden08/tessera/primitives';
+import { VirtualList } from '@drizztdourden08/tessera/composites';
+import type { NamesPackViewerProps, RenameRow } from './NamesPackViewer.type';
 import { renameGroups } from './rename-groups';
+import { NameRow } from './sub-components/NameRow';
 
-const NamesPackViewer = ({ pack }: NamesPackViewerProps) => {
+const keyOf = (row: RenameRow): string => row.key;
+
+const NamesPackViewer = ({ pack, words }: NamesPackViewerProps) => {
   const groups = useMemo(() => renameGroups(pack), [pack]);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const shown = groups.find(({ language }) => language.key === chosen) ?? groups[0];
+  const options = groups.map(({ language, rows }) => ({ value: language.key, label: `${language.label} (${rows.length})` }));
+  const renderItem = useCallback((row: RenameRow) => <NameRow row={row} words={words} />, [words]);
 
-  if (groups.length === 0) return <Text tone="muted">This names pack holds no names.</Text>;
+  if (!shown) return <Text tone="muted">{words.empty}</Text>;
   return (
-    <Stack gap="md">
-      {groups.map(({ family, rows }) => (
-        <ListItemList key={family} heading={FAMILY_LABELS[family]} count={rows.length} shape={ROW_SHAPE}>
-          {rows.map(({ key, label, value, original }) => (
-            <ListItemRow
-              key={key}
-              name={value}
-              meta={original === null ? `${label}, a new name` : `${label}, was ${original}`}
-              columns={[{ primary: <Text variant="caption" mono tone="muted">{key}</Text>, align: 'end' }]}
-            />
-          ))}
-        </ListItemList>
-      ))}
+    <Stack gap="sm">
+      {options.length > 1
+        ? <Select value={shown.language.key} options={options} aria-label={words.language} onChange={setChosen} />
+        : <Text variant="caption" tone="muted">{options[0]?.label}</Text>}
+      <VirtualList key={shown.language.key} items={shown.rows} getKey={keyOf} label={words.list} scrollParent="auto"
+        renderItem={renderItem} />
     </Stack>
   );
 };

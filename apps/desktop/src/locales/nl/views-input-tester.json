@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Hoe moeten we het rapport vermelden?",
   "user.additionalInfo": "Extra info",
   "user.additionalHint": "Wat gebeurde er? Welke knoppen of sticks zijn getroffen?",
-  "user.debugNote": "Dezelfde debuginfo over app/OS/hardware als bij gewone bugrapporten wordt automatisch meegestuurd."
+  "user.debugNote": "Dezelfde debuginfo over app/OS/hardware als bij gewone bugrapporten wordt automatisch meegestuurd.",
+  "card.report": "Melden dat deze controller niet werkt",
+  "rumble.sword-hit": "Zwaardslag"
 }

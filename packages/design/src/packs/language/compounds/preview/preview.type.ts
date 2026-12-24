@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ChangeEvent } from 'react';
 import type { Block, BlockDoc, GlossaryTerm, GlyphMetrics, GlyphSheet, LayoutOptions, RowFit } from '@rotp/languages';
+import type { PreviewWords } from './preview-words.type';
 
 type ChoiceKind = 'Choose' | 'Choose2' | 'Choose3';
 
@@ -54,6 +55,7 @@ type PreviewPromptProps = {
   position: number;
   total: number;
   hasChoice: boolean;
+  words: PreviewWords;
 };
 
 type PreviewViewProps = {
@@ -61,9 +63,11 @@ type PreviewViewProps = {
   terms: GlossaryTerm[];
   metrics: GlyphMetrics | null;
   sheet: GlyphSheet | null;
+  words: PreviewWords;
 };
 
 type PreviewSamplesProps = {
+  words: PreviewWords;
   nameSample: string;
   digit: string;
   onName: (event: ChangeEvent<HTMLInputElement>) => void;

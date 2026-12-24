@@ -24,4 +24,6 @@ type ToolbarItem = {
   make: (choice: string | null) => Token[];
 };
 
-export type { GlyphFont, GlyphFontHandle, ToolbarItem };
+type NameReader = (tokens: Token[]) => Token[];
+
+export type { GlyphFont, GlyphFontHandle, NameReader, ToolbarItem };

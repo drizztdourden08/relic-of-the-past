@@ -1,11 +1,13 @@
 /* @layer shared-storage @kind types */
+import type { PackLanguage } from '../names-pack.type';
+
 type NamePackSummary = {
   id: string;
   title: string;
   author: string;
   version: string;
   description: string;
-  languages: string[];
+  languages: PackLanguage[];
   count: number;
   builtin?: boolean;
 };

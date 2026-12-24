@@ -139,8 +139,8 @@
   "gba.count.other": "różnic",
   "gba.empty": "Żadna różnica nie pasuje.",
   "gba.enable": "Włącz",
-  "gba.extra-dungeon.description": "Dodaje opcjonalny loch po zakończeniu gry i jego wejście na świecie. Wymaga drugiego cartridge'a.",
-  "gba.extra-dungeon.description-missing": "Dodaje opcjonalny loch po zakończeniu gry i jego wejście na świecie. Wymaga drugiego cartridge'a. Zaimportuj drugi cartridge, zanim będzie można to włączyć.",
+  "gba.extra-dungeon.description": "Dodaje opcjonalny loch po zakończeniu gry i jego wejście na powierzchni. Wymaga drugiego kartridża.",
+  "gba.extra-dungeon.description-missing": "Dodaje opcjonalny loch po zakończeniu gry i jego wejście na powierzchni. Wymaga drugiego kartridża. Zaimportuj drugi kartridż, zanim będzie można to włączyć.",
   "gba.extra-dungeon.label": "Dodatkowy loch",
   "gba.search-label": "Szukaj różnic",
   "gba.search-placeholder": "Szukaj różnic...",
@@ -252,7 +252,7 @@
   "credits.e.5-0.d": "Odtworzenie w FontStruct czcionki dialogów z gry, rozszerzone o znaki z akcentami.",
   "credits.e.5-0.n": "Zmodyfikowana i dostosowana na potrzeby tego projektu: dodano glify dla {glyphs}, narysowane na własnej siatce pikseli czcionki. Używana wszędzie tam, gdzie aplikacja pokazuje tekst, który wyświetli gra, aby wiersz był zapisany w kształcie, jaki przyjmie na ekranie. Licencja wymaga uznania autorstwa; czcionka zawiera własne pliki LICENSE.txt i README.txt, a CHANGES.txt wymienia zmiany.",
   "credits.e.6-0.d": "Wielogrowy system randomizera i multiworld z obsługą ALttP.",
-  "credits.e.6-0.n": "Logika randomizera (regiony, reguły dostępu, pula przedmiotów, poprawność rozmieszczenia) przeportowana do TypeScript z implementacji świata ALttP na licencji MIT; nazwy lokacji i przedmiotów podążają za jej konwencjami. Wygenerowane ziarna są sprawdzane z logami spoilerów tworzonymi przez oryginał.",
+  "credits.e.6-0.n": "Logika randomizera (regiony, reguły dostępu, pula przedmiotów, poprawność rozmieszczenia) przeportowana do TypeScript z implementacji świata ALttP na licencji MIT; nazwy lokacji i przedmiotów podążają za jej konwencjami. Wygenerowane seedy są sprawdzane z logami spoilerów tworzonymi przez oryginał.",
   "credits.e.7-0.d": "Artysta pixel art tworzący własne ikony przedmiotów dla randomizera.",
   "credits.e.7-0.n": "Narysował ikonę trzymanego przedmiotu na pokwitowaniu kołczanu, w palecie sprite'ów samej gry, oraz ikony puli: po jednej na każdą grę, którą może zawierać pula multiworld, wraz z odznaką na nich wybitą.",
   "key-label.arrow-up": "Strzałka w górę",
@@ -276,5 +276,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Shift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "Ten plik nie jest zapisem stanu.",
+  "home.load.reason.unknown-format": "Ten zapis stanu powstał w wersji, która używała innego formatu zapisu.",
+  "home.load.reason.other-format": "Ten zapis stanu powstał w {app}, gdzie używano innego formatu zapisu."
 }

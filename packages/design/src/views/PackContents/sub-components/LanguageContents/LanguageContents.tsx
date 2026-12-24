@@ -10,7 +10,7 @@ const LanguageContents = (props: PackKindProps) => {
   const { data, failure } = usePackRead(source, readLanguagePack);
 
   if (!data) return <ContentsStatus failure={failure} words={words} />;
-  return <DialogueBrowser set={data.set} font={data.font} />;
+  return <DialogueBrowser set={data.set} font={data.font} words={words.language} />;
 };
 
 export { LanguageContents };

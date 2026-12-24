@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { languages, slugSetId } from '@rotp/languages';
 import type { PatchedLanguageOutput } from '@app/game/extract-steps';
 import { runExtractStep } from '../extraction-client';
-import { recompileAll } from '../assets-store';
+import { changeText, rebuildRoms } from '../assets-store';
 import { errorText, failureLine } from '../localized-error';
 import { runImportJob } from '../import-job';
 import type { ImportReport } from '../import-job';
@@ -28,15 +28,15 @@ const runImport = async (request: PatchedImportRequest, report: ImportReport): P
   });
   if (!found.success) return { success: false, error: FAILED_PATCHED_IMPORT, parts: found.parts };
   const { description, dialogue, glyphCount, lineCount, encoder, flags } = found;
-  await languages.writePatchedPack(platformFiles(), {
+  await changeText(() => languages.writePatchedPack(platformFiles(), {
     code: id, description, dialogue, glyphCount, lineCount, encoder, flags,
     name: request.name.trim(), base: request.base,
     credits: request.credits, license: request.license,
     text: { menu: found.menu, credits: found.credits },
     ...(found.screens ? { screens: found.screens } : {}),
-  });
+  }));
   report.phase('extract', msg('data-manager:jobs.line.bakeAssets'));
-  await recompileAll();
+  await rebuildRoms();
   return { success: true, code: id, parts: found.parts };
 };
 

@@ -1,9 +1,11 @@
 /* @layer renderer-components @kind logic */
-import { codeInfoFor } from '@rotp/languages';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
+import { tokenFromAttrs } from '../editor/attrs-to-token';
+import { codeWordsOf } from '../sub-components/code-words';
 import type { DialogueTokenAttrs } from './editor-contract';
+import type { NameReader } from './editor-ui.type';
 import { iconForCodeName, GLOSSARY_ICON } from './icon-for-token';
-import type { AtomFacts, CodeInfo } from './TokenAtom.type';
+import type { AtomFacts } from './TokenAtom.type';
 
 const codeNameOf = (attrs: DialogueTokenAttrs): string | null => {
   if (attrs.kind === 'break') return String(attrs.row);
@@ -18,29 +20,39 @@ const valueOf = (attrs: DialogueTokenAttrs): number | null => {
   return null;
 };
 
-const refLabelOf = (attrs: DialogueTokenAttrs): string => {
-  const key = attrs.key ?? '';
+const refIdOf = (attrs: DialogueTokenAttrs): string => {
   const shape = [attrs.form, attrs.casing].filter((part) => part !== null && part !== '');
-  return shape.length === 0 ? key : `${key}:${shape.join(':')}`;
+  return [attrs.key ?? '', ...shape].join(':');
 };
 
-const labelOf = (attrs: DialogueTokenAttrs, name: string | null, info: CodeInfo | null): string =>
-  attrs.kind === 'ref' ? refLabelOf(attrs) : (info?.label ?? name ?? '');
-
-const descriptionOf = (t: I18n['t'], attrs: DialogueTokenAttrs, label: string, info: CodeInfo | null): string => {
-  if (attrs.kind === 'ref') return t('language-editor:atom.glossary-term', { label });
-  return info?.description ? t('language-editor:atom.described', { label, description: info.description }) : label;
+const shownNameOf = (attrs: DialogueTokenAttrs, readNames: NameReader): string => {
+  const token = tokenFromAttrs({ ...attrs });
+  if (token === null) return refIdOf(attrs);
+  const text = readNames([token]).map((part) => (part.t === 'text' ? part.v : '')).join('').trim();
+  return text.length > 0 ? text : refIdOf(attrs);
 };
 
-const atomFactsOf = (t: I18n['t'], attrs: DialogueTokenAttrs): AtomFacts => {
+const refFacts = (t: I18n['t'], attrs: DialogueTokenAttrs, readNames: NameReader): AtomFacts => {
+  const label = shownNameOf(attrs, readNames);
+  return {
+    name: null,
+    label,
+    description: t('language-editor:atom.name', { label, id: refIdOf(attrs) }),
+    icon: GLOSSARY_ICON,
+    value: null,
+  };
+};
+
+const atomFactsOf = (t: I18n['t'], attrs: DialogueTokenAttrs, readNames: NameReader): AtomFacts => {
   const name = codeNameOf(attrs);
-  const info = name === null ? null : codeInfoFor(name);
-  const label = labelOf(attrs, name, info);
+  if (name === null) return refFacts(t, attrs, readNames);
+
+  const { label, description } = codeWordsOf(t, name);
   return {
     name,
     label,
-    description: descriptionOf(t, attrs, label, info),
-    icon: name === null ? GLOSSARY_ICON : iconForCodeName(name),
+    description: description ? t('language-editor:atom.described', { label, description }) : label,
+    icon: iconForCodeName(name),
     value: valueOf(attrs),
   };
 };

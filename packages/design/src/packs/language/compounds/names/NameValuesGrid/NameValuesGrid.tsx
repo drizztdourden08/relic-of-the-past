@@ -18,7 +18,11 @@ const NameValuesGrid = (props: NameValuesGridProps) => {
   }, [onMenuChange]);
   return (
     <Stack gap="sm">
-      <Field label={words.name} hint={baseHint ? <Status tone={baseHint.tone}>{baseHint.text}</Status> : undefined}>
+      <Field
+        label={words.name}
+        width="full"
+        hint={baseHint ? <Status tone={baseHint.tone}>{baseHint.text}</Status> : undefined}
+      >
         <TextInput value={base} invalid={baseHint?.tone === 'danger'} disabled={readOnly} onChange={handleBase} />
       </Field>
       <NameGrammarFields
@@ -29,7 +33,11 @@ const NameValuesGrid = (props: NameValuesGridProps) => {
         onGrammarChange={onGrammarChange}
       />
       {menu === null ? null : (
-        <Field label={words.menu} hint={menuHint ? <Status tone={menuHint.tone}>{menuHint.text}</Status> : undefined}>
+        <Field
+          label={words.menu}
+          width="full"
+          hint={menuHint ? <Status tone={menuHint.tone}>{menuHint.text}</Status> : undefined}
+        >
           <TextInput value={menu} mono invalid={menuHint?.tone === 'danger'} disabled={readOnly} onChange={handleMenu} />
         </Field>
       )}

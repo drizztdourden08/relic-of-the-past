@@ -276,5 +276,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Shift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "このファイルはセーブステートではありません。",
+  "home.load.reason.unknown-format": "このセーブステートは、別の形式を使うバージョンで作られました。",
+  "home.load.reason.other-format": "このセーブステートは、別の形式を使う{app}で作られました。"
 }

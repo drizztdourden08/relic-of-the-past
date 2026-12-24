@@ -7,22 +7,23 @@ import type { ReceiptLine } from '@rotp/game-core';
 import type { ReceiptMessageParams } from './render-receipt-message.type';
 
 const renderReceiptMessage = (params: ReceiptMessageParams): ReceiptLine => {
-  const { kind, itemName, locationName, count } = params;
-  const label = numberedItemLabel(itemName, count);
-  if (kind === 'delivered') return renderDelivered(locationName, label);
+  const { kind, itemName, locationName, count, voice } = params;
+  const label = numberedItemLabel(itemName, count, voice);
+  if (kind === 'delivered') return renderDelivered(locationName, label, voice);
   const itemClass = classifyReceiptItem(itemName);
   const found = (): ReceiptLine => renderFoundItem({
     key: flavourKeyOf(itemName, itemClass.kind === 'dungeon-item'),
     label,
     source: locationName,
     count,
+    voice,
   });
   if (count !== undefined) return found();
   switch (itemClass.kind) {
     case 'progressive':
-      return renderProgressive(itemClass.slot);
+      return renderProgressive(itemClass.slot, voice);
     case 'junk':
-      return renderJunk(itemName);
+      return renderJunk(itemName, voice);
     case 'capacity':
     case 'capacity-progressive':
     case 'dungeon-item':

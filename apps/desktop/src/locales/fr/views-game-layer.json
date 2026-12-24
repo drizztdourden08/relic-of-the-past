@@ -96,7 +96,7 @@
   "pause.tab.status": "STATUT",
   "pause.gear.sword": "LAME",
   "pause.gear.shield": "GARDE",
-  "pause.gear.mail": "ARMURE",
+  "pause.gear.mail": "COTTE",
   "pause.gear.bow": "FLÈCHE",
   "pause.gear.passive": "PORTÉ",
   "pause.hint.assign": "APPUYEZ SUR UN BOUTON POUR ASSIGNER",
@@ -121,5 +121,11 @@
   "pause.status.crystals": "CRISTAUX",
   "pause.status.dungeon": "DONJON",
   "pause.action.continue": "CONTINUER",
-  "pause.action.saveQuit": "SAUVER & SORTIR"
+  "pause.action.saveQuit": "SAUVER & SORTIR",
+  "boot.engine": "Chargement du moteur...",
+  "boot.core": "Chargement du cœur du jeu...",
+  "boot.core-percent": "Chargement du cœur du jeu... {percent} %",
+  "boot.compile": "Préparation du cœur du jeu...",
+  "boot.ready": "Prêt",
+  "boot.failed": "Le cœur du jeu n'a pas pu être chargé"
 }

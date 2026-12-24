@@ -6,7 +6,7 @@ import type { KindFacts, FirstEntry } from '@rotp/hub-contracts';
 const namesFacts = ({ manifest }: FirstEntry): KindFacts | null => {
   if (!isNamePack(manifest)) return null;
   const { title, languages, count } = summaryOfPack(manifest);
-  return { kind: 'names', title, languages, count };
+  return { kind: 'names', title, languages: languages.map(({ label }) => label), count };
 };
 
 export { namesFacts };

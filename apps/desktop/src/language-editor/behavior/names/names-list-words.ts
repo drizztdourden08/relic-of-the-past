@@ -23,6 +23,7 @@ const namesListWords = (t: I18n['t']): NamesListWords => ({
     changed: t('language-editor:names.state.changed'),
     problem: t('language-editor:names.state.problem'),
     unused: t('language-editor:names.state.unused'),
+    absent: t('language-editor:names.state.absent'),
   },
   was: (text) => t('language-editor:names.was', { text }),
   usesOf: (lines, slots) => (

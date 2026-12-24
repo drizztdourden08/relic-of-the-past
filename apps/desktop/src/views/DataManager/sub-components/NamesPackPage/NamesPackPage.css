@@ -1,0 +1,46 @@
+/* @layer renderer-components @kind style */
+.names-pack-page {
+  container: names-pack / inline-size;
+  display: flex;
+  min-block-size: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-md);
+  overflow: auto;
+}
+
+.names-pack-page > * {
+  min-inline-size: var(--size-768);
+}
+
+.names-pack-page__use {
+  max-inline-size: var(--size-1024);
+}
+
+.pack-names {
+  display: flex;
+  min-block-size: var(--size-448);
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pack-names__issues {
+  flex: none;
+}
+
+.pack-names__issue-list {
+  display: flex;
+  max-block-size: var(--size-96);
+  flex-direction: column;
+  gap: var(--space-2xs);
+  overflow: auto;
+}
+
+.pack-names__search {
+  inline-size: var(--size-320);
+}
+
+.pack-names__actions {
+  margin-inline-start: auto;
+}

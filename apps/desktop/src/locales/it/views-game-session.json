@@ -6,6 +6,7 @@
   "deleteRom.title": "Elimina ROM",
   "deleteRom.message": "Verranno rimossi \"{romFile}\" e tutte le sue risorse estratte. Verranno eliminati anche i profili che usano questa ROM. Non si può annullare.",
   "deleteRom.confirm": "Elimina ROM",
+  "toast.oldText": "Non è stato possibile creare il nuovo testo. Il gioco parte con il testo precedente. Motivo: {reason}",
   "toast.restartNeeded": "Alcune modifiche richiedono il riavvio del gioco per avere effetto",
   "toast.enhancedFallback": "Lo stile HUD Moderno richiede uno schermo 16:9 o più largo, quindi lo stile è tornato a Originale",
   "openFailed.message": "{name} non è stato importato. {reason}",

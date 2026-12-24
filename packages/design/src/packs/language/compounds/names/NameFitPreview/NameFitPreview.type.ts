@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { BlockDoc, GlossaryTerm, GlyphMetrics, GlyphSheet } from '@rotp/languages';
+import type { PreviewWords } from '../../preview';
 import type { NameFitTone } from '../names.type';
 
 type NameFitLine = {
@@ -15,6 +16,7 @@ type NameFitPreviewWords = {
   next: string;
   noLines: string;
   menu: string;
+  screen: PreviewWords;
 };
 
 type NameFitPreviewProps = {

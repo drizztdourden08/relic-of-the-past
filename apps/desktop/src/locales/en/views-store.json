@@ -2,7 +2,6 @@
   "account.signIn": "Sign in",
   "account.openSite": "Open on the site",
   "signIn.lead": "Sign in to browse and install packs.",
-  "catalog.unavailable": "The Hookshop is not available in this version of the app.",
   "highlight.label": "Sentri, the Relic of the Past mascot, pulls a shop bag in with its hookshot",
   "signIn.waitingLink": "Sign in to install the pack you picked.",
   "signIn.browser": "Sign in with your browser",
@@ -40,5 +39,6 @@
   "screen.group.catalogue": "Catalogue",
   "screen.group.mine": "On this computer",
   "kind.names": "Names pack",
+  "unavailable": "The Hookshop is not available in this version of the app.",
   "kind.hud": "HUD pack"
 }

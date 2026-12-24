@@ -1,14 +1,15 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, EmptyState, Icon, Text } from '@drizztdourden08/tessera/primitives';
 import { ListItemList, ListItemRow } from '@drizztdourden08/tessera/composites';
-import { useEnsureShadowProject, useShadowScreenId } from '@app/shadow-editor';
+import { heightLevelLabel, useEnsureShadowProject, useShadowScreenId } from '@app/shadow-editor';
 import { useShadowEditorStore } from '@app/stores/shadow-editor-store';
 import { SHAPE_GLYPHS } from './ShadowElementList.constants';
 import './ShadowElementList.css';
 
 const ShadowElementList = () => {
   const t = useT();
+  const text = useText();
   const { selectedElementId, setSelectedElement, getScreenData, heightLevels } = useShadowEditorStore();
 
   useEnsureShadowProject();
@@ -16,7 +17,7 @@ const ShadowElementList = () => {
 
   const getHeightLabel = (h: number): string => {
     const match = heightLevels.find((l) => Math.abs(l.value - h) < 0.005);
-    return match ? match.label : `H${Math.round(h * 100)}%`;
+    return match ? text(heightLevelLabel(match.label)) : `H${Math.round(h * 100)}%`;
   };
 
   const getShapeIcon = (type: string, sides = 4) => {

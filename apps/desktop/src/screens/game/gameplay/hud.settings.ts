@@ -28,7 +28,7 @@ const speeds = [{ value: 'slow', label: msg('settings-hud:option.speeds.slow.lab
 
 const percent = (value: number): string => `${Math.round(value * 100)}%`;
 const wholePercent = (value: number): string => `${value}%`;
-const degrees = (value: number): string => `${value} deg`;
+const degrees = (value: number): string => `${value}°`;
 
 const sections: SectionDef[] = [
   {

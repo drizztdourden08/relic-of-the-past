@@ -10,7 +10,7 @@ const NamesContents = (props: PackKindProps) => {
   const { data, failure } = usePackRead(source, readNamesPack);
 
   if (!data) return <ContentsStatus failure={failure} words={words} />;
-  return <NamesPackViewer pack={data} />;
+  return <NamesPackViewer pack={data} words={words.names} />;
 };
 
 export { NamesContents };

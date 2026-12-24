@@ -1,9 +1,11 @@
 {
-  "assets.romNotFound": "ROM-Datei nicht gefunden: {file}",
+  "unsaved.message": "Im Spracheditor gibt es Text, der nicht gespeichert ist.",
+  "unsaved.detail": "Es war kein Platz für eine Kopie. Wenn du jetzt schließt, geht dieser Text verloren.",
+  "unsaved.stay": "Zurück zum Editor",
+  "unsaved.leave": "Trotzdem schließen",
   "documents.tooLarge": "Die Datei ist größer als ein Paket sein darf",
   "hub.signIn.cannotStore": "Dieses System kann eine Anmeldung nicht verschlüsselt speichern.",
   "hub.token.noContext": "Der Anmeldespeicher ist noch nicht bereit.",
-  "hub.unreachable": "Der Hookshop ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
   "hub.requestFailed": "Anfrage fehlgeschlagen ({status})",
   "msu.optimize.noManifest": "Nichts in diesem Paket ist einem Slot zugeordnet, daher gibt es nichts zu konvertieren.",
   "msu.optimize.toolMissing": "Das Audiowerkzeug ist nicht installiert, daher kann nichts gemessen oder konvertiert werden.",
@@ -35,5 +37,11 @@
   "storage.installedLocked": "\"{name}\" stammt aus dem Hookshop und ist schreibgeschützt. Dupliziere es, um es zu ändern.",
   "ffmpeg.lookupFailed": "Die ffmpeg-Version konnte nicht abgefragt werden (HTTP {status}).",
   "ffmpeg.assetMissing": "Die ffmpeg-Version veröffentlicht {asset} nicht mehr.",
-  "ffmpeg.digestMissing": "Für {asset} wurde keine sha256-Prüfsumme veröffentlicht."
+  "ffmpeg.digestMissing": "Für {asset} wurde keine sha256-Prüfsumme veröffentlicht.",
+  "hookshop.unreachable": "Der Hookshop ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+  "store.copyNotAllowed": "Seine Lizenz, {license}, erlaubt keine Kopien.",
+  "store.copyUnknownLicense": "Seine Lizenz ist der App nicht bekannt, daher erlaubt sie keine Kopien.",
+  "store.duplicateFailed": "\"{name}\" konnte nicht dupliziert werden. Einzelheiten stehen im Protokoll.",
+  "store.installFailed": "Dieser Download konnte nicht installiert werden. Einzelheiten stehen im Protokoll.",
+  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll."
 }

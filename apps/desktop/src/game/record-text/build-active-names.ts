@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind logic */
-import { languageFamily, layerNames, nameCatalog } from '@rotp/languages';
-import type { LanguageSet, NameEntry, PackNames } from '@rotp/languages';
+import { layerNames, nameCatalog, sameLanguage } from '@rotp/languages';
+import type { LanguageSet, LayerSet, NameEntry, PackNames } from '@rotp/languages';
 import { NO_NAMES } from './active-names.constants';
 import { recordKey } from './record-key';
 import type { ActiveNames } from './record-text.type';
@@ -12,12 +12,14 @@ const renamedText = (entry: NameEntry): string | null => {
   return text === '' || text === entry.baseline?.base ? null : text;
 };
 
+const layerSetOf = (base: string, set: LanguageSet | null): LayerSet => (
+  set && sameLanguage(base, set.base) ? { id: set.id, base, nameVariables: set.nameVariables } : { base, nameVariables: undefined }
+);
+
 const buildActiveNames = (locale: string, set: LanguageSet | null, packs: PackNames[]): ActiveNames => {
+  if (packs.length === 0) return NO_NAMES;
   const base = locale.toLowerCase().split('-')[0] ?? locale;
-  const family = languageFamily(base);
-  if (family === null || packs.length === 0) return NO_NAMES;
-  const ownRows = set && languageFamily(set.base) === family ? set.nameVariables : undefined;
-  const index = layerNames({ catalog: nameCatalog.all(), set: { base, nameVariables: ownRows }, packs });
+  const index = layerNames({ catalog: nameCatalog.all(), set: layerSetOf(base, set), packs });
 
   const names = new Map<string, string>();
   for (const entry of index.values()) {

@@ -1,12 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { namesFromPatchedSet, packFromProposals, pickFreePackId, slugPackId } from '@rotp/languages';
+import { namesFromPatchedSet, packFromProposals, slugPackId } from '@rotp/languages';
 import { getLanguageSet } from '@app/storage/languages-store';
-import { writeNamesPack } from '@app/storage/names-packs-store';
-import { platformFiles } from '@app/storage/platform-files';
+import { keepNamesPack } from '@app/storage/names-packs-store';
+import { usePackWork, useReplaceQuestion } from '../../../pack-work';
 import { PACK_VERSION } from '../NamesFromPatch.constants';
 import type { Compared, NamesFromPatchParams } from '../NamesFromPatch.type';
+import { patchReason } from './patch-reason';
 
 const useNamesFromPatch = ({ open, onSaved }: NamesFromPatchParams) => {
   const t = useT();
@@ -15,10 +16,10 @@ const useNamesFromPatch = ({ open, onSaved }: NamesFromPatchParams) => {
   const [compared, setCompared] = useState<Compared | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [title, setTitle] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+  const { busy, status, clear, run } = usePackWork();
+  const { ask, question } = useReplaceQuestion();
 
-  useEffect(() => { if (open) setStatus(null); }, [open]);
+  useEffect(() => { if (open) clear(); }, [open, clear]);
 
   useEffect(() => {
     let live = true;
@@ -44,31 +45,27 @@ const useNamesFromPatch = ({ open, onSaved }: NamesFromPatchParams) => {
     });
   }, []);
 
-  const ready = compared !== null && picked.size > 0 && title.trim() !== '';
+  const reason = patchReason({ baseId, patchId, compared, picked, title });
+  const ready = reason === null && picked.size > 0;
 
   const save = useCallback(async (): Promise<void> => {
     if (!compared || !ready) return;
-    setBusy(true);
-    setStatus(null);
-    try {
+    await run(async () => {
       const { base, patch, found } = compared;
       const meta = {
         id: slugPackId(title), title: title.trim(), author: patch.author ?? '', version: PACK_VERSION, description: '', source: patch.name,
       };
       const pack = packFromProposals(base, found.proposals.filter((one) => picked.has(one.key)), meta);
-      const id = await pickFreePackId(platformFiles(), pack.id);
-      await writeNamesPack({ ...pack, id });
+      const id = await keepNamesPack(pack, ask);
+      if (id === null) return null;
       onSaved(id);
-      setStatus(t('data-manager:package-names.saved', { name: pack.title }));
-    } catch (err) {
-      setStatus(err instanceof Error ? err.message : String(err));
-    } finally {
-      setBusy(false);
-    }
-  }, [compared, ready, title, picked, onSaved, t]);
+      return t('data-manager:package-names.saved', { name: pack.title });
+    });
+  }, [compared, ready, title, picked, run, ask, onSaved, t]);
 
   return {
-    baseId, setBaseId, patchId, setPatchId, found: compared?.found ?? null, picked, toggle, title, setTitle, ready, busy, status, save,
+    baseId, setBaseId, patchId, setPatchId, found: compared?.found ?? null, picked, toggle, title, setTitle,
+    ready, reason, question, busy, status, save,
   };
 };
 

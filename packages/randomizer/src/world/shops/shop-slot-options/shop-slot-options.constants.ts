@@ -12,18 +12,21 @@ import {
 import { isShopOnByDefault } from './is-shop-on-by-default';
 import { shopSlotDescriptionOf } from './shop-slot-description-of';
 import { shopSlotKeyOf } from './shop-slot-key-of';
-import { shopSlotLabelOf } from './shop-slot-label-of';
+import { SHOP_SLOT_NAMES } from './shop-slot-names.constants';
 import { shopToggleSeed } from '../shop-toggle-seed';
 import type { OptionSeed } from '../../options.type';
 import type { ShopSlotRow } from '../shop-slot.type';
 
-const SHOP_SLOT_ROWS: readonly ShopSlotRow[] = CANONICAL_SLOTS.map((slot) => ({
-  slot,
-  key: shopSlotKeyOf(slot),
-  label: shopSlotLabelOf(slot),
-  defaultOn: isShopOnByDefault(slot),
-  canonicalIndex: slot.canonicalIndex,
-}));
+const SHOP_SLOT_ROWS: readonly ShopSlotRow[] = CANONICAL_SLOTS.map((slot) => {
+  const key = shopSlotKeyOf(slot);
+  return {
+    slot,
+    key,
+    label: entryOf(SHOP_SLOT_NAMES, key),
+    defaultOn: isShopOnByDefault(slot),
+    canonicalIndex: slot.canonicalIndex,
+  };
+});
 
 const SHOP_MODE_SEED: OptionSeed = {
   key: SHOP_MODE_KEY,

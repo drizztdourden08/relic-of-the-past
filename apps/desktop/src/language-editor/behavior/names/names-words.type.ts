@@ -1,11 +1,11 @@
 /* @layer renderer-components @kind types */
 import type {
-  NameCategoryNavWords, NameFitPreviewWords, NameFormsCardWords, NameValuesGridWords, NamesListWords,
+  NameFitPreviewWords, NameFormsCardWords, NameValuesGridWords, NamesListWords, AddNameFormWords,
 } from '@rotp/design/packs';
 
 type NamesWords = {
   list: NamesListWords;
-  nav: NameCategoryNavWords;
+  creation: AddNameFormWords;
   values: NameValuesGridWords;
   forms: NameFormsCardWords;
   preview: NameFitPreviewWords;

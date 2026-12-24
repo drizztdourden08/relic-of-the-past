@@ -71,7 +71,7 @@
   "title-bar.refresh-rate-hint": "A taxa de atualização desta tela não é múltipla de 60, então o jogo não pode ser exibido de forma uniforme. Abra as configurações de tela.",
   "title-bar.refresh-rate-status": "Taxa de atualização incompatível",
   "boot.controller-pages": "Registrando as páginas do controle",
-  "boot.randomizer": "Registrando o randomizer",
+  "boot.randomizer": "Registrando o randomizador",
   "boot.screenshot-hold": "Mantendo a captura para a primeira imagem",
   "boot.test-hooks": "Preparando os hooks de teste",
   "boot.game-core": "Carregando o núcleo do jogo",
@@ -121,5 +121,11 @@
   "pause.status.crystals": "CRISTAIS",
   "pause.status.dungeon": "MASMORRA",
   "pause.action.continue": "CONTINUAR",
-  "pause.action.saveQuit": "SALVAR & SAIR"
+  "pause.action.saveQuit": "SALVAR & SAIR",
+  "boot.engine": "Carregando o motor...",
+  "boot.core": "Carregando o núcleo do jogo...",
+  "boot.core-percent": "Carregando o núcleo do jogo... {percent}%",
+  "boot.compile": "Preparando o núcleo do jogo...",
+  "boot.ready": "Pronto",
+  "boot.failed": "Não foi possível carregar o núcleo do jogo"
 }

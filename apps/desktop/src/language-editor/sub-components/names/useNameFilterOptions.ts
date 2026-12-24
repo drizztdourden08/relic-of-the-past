@@ -8,10 +8,16 @@ const useNameFilterOptions = (list: NamesView['list']) => {
   const t = useT();
   const words = useNamesWords();
 
-  const options = useMemo(() => [
-    { id: ALL_CATEGORIES, label: t('language-editor:names.all'), count: list.counts[ALL_CATEGORIES] ?? 0 },
-    ...CATEGORIES.map((id) => ({ id, label: words.list.categories[id], count: list.counts[id] ?? 0 })),
-  ], [t, words, list.counts]);
+  const options = useMemo(() => {
+    const labelled = (id: string, label: string) => ({
+      value: id,
+      label: t('language-names:category-count', { label, count: list.counts[id] ?? 0 }),
+    });
+    return [
+      labelled(ALL_CATEGORIES, t('language-editor:names.all')),
+      ...CATEGORIES.map((id) => labelled(id, words.list.categories[id])),
+    ];
+  }, [t, words, list.counts]);
   const toggles = useMemo(() => [
     { id: 'changed', label: t('language-editor:names.toggle.changed'), checked: list.toggles.changed },
     { id: 'problem', label: t('language-editor:names.toggle.problem'), checked: list.toggles.problem },

@@ -1,10 +1,19 @@
 /* @layer shared-game @kind constants */
+import type { MatchReason } from './convert.type';
+
 const EVERYDAY_WORD_KEYS: ReadonlySet<string> = new Set([
-  'bow', 'hammer', 'lamp', 'shovel', 'map', 'compass', 'bottle', 'bee', 'cape', 'blind', 'crystal',
+  'bow', 'hammer', 'lamp', 'shovel', 'map', 'compass', 'bottle', 'bee', 'cape', 'blind', 'crystal', 'old-man',
 ]);
 
-const MAX_SUFFIX_LETTERS = 3;
+const SURE_RANK = 0;
 
-const INFLECTED_FORM_PREFIX = 'x-';
+const MATCH_RANK: Record<MatchReason, number> = {
+  'shared-word': 1,
+  'split-by-break': 2,
+  inflected: 3,
+  case: 4,
+};
 
-export { EVERYDAY_WORD_KEYS, INFLECTED_FORM_PREFIX, MAX_SUFFIX_LETTERS };
+const WORD_GAP = /\s+/;
+
+export { EVERYDAY_WORD_KEYS, MATCH_RANK, SURE_RANK, WORD_GAP };

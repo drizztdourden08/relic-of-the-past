@@ -1,9 +1,11 @@
 {
-  "assets.romNotFound": "File ROM non trovato: {file}",
+  "unsaved.message": "L'editor delle lingue ha del testo non salvato.",
+  "unsaved.detail": "Non c'era spazio per una copia. Se chiudi ora, quel testo va perso.",
+  "unsaved.stay": "Torna indietro",
+  "unsaved.leave": "Chiudi comunque",
   "documents.tooLarge": "Il file è più grande di quanto un pacchetto consenta",
   "hub.signIn.cannotStore": "Questo sistema non può conservare un accesso in forma cifrata.",
   "hub.token.noContext": "L'archivio degli accessi non è ancora pronto.",
-  "hub.unreachable": "Al momento non è possibile raggiungere Hookshop. Controlla la connessione e riprova.",
   "hub.requestFailed": "Richiesta non riuscita ({status})",
   "msu.optimize.noManifest": "Nulla in questo pacchetto è collegato a uno slot, quindi non c'è nulla da convertire.",
   "msu.optimize.toolMissing": "Lo strumento audio non è installato, quindi non si può misurare né convertire nulla.",
@@ -35,5 +37,11 @@
   "storage.installedLocked": "\"{name}\" è installato dall'Hookshop ed è di sola lettura. Duplicalo per modificarlo.",
   "ffmpeg.lookupFailed": "Impossibile consultare la release di ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "La release di ffmpeg non pubblica più {asset}.",
-  "ffmpeg.digestMissing": "Nessun digest sha256 pubblicato per {asset}."
+  "ffmpeg.digestMissing": "Nessun digest sha256 pubblicato per {asset}.",
+  "hookshop.unreachable": "L'Hookshop non è raggiungibile al momento. Controlla la connessione e riprova.",
+  "store.copyNotAllowed": "La sua licenza, {license}, non consente copie.",
+  "store.copyUnknownLicense": "La sua licenza non è tra quelle note all'app, quindi non consente copie.",
+  "store.duplicateFailed": "Impossibile duplicare \"{name}\". I dettagli sono nel registro.",
+  "store.installFailed": "Impossibile installare questo download. I dettagli sono nel registro.",
+  "store.uninstallFailed": "Impossibile rimuovere questo elemento. I dettagli sono nel registro."
 }

@@ -37,5 +37,9 @@
   "elements.polygon": "Poligono a {sides} lati",
   "elements.pointLight": "Luce puntiforme",
   "elements.areaLight": "Luce d'area",
-  "elements.empty": "Nessun elemento in questa schermata"
+  "elements.empty": "Nessun elemento in questa schermata",
+  "heightLevels.low": "Basso",
+  "heightLevels.mid": "Medio",
+  "heightLevels.high": "Alto",
+  "heightLevels.wall": "Muro"
 }
