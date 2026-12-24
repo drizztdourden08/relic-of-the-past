@@ -3,6 +3,7 @@
 @import url('@rotp/design/packs.css');
 
 :root {
+  --game-view-panel: 0px;
   --hud-ref-thumb-size: 2rem;
   --hud-ref-thumb-size-compact: 1.25rem;
   --c-gold-shade: #8c6a2a;

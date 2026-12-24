@@ -49,14 +49,8 @@ export type {
 } from './menu';
 export { noticeDocument, noticeScope, splitNotice } from './notices';
 export { HUD_PRESETS, instantiatePreset } from './presets';
-export { setHudProfileId } from './runtime/active-profile/set-hud-profile-id';
-export { toldProfile } from './runtime/active-profile/told-profile';
-export { MIME_BY_EXT } from './runtime/custom-glyph-store/custom-glyph-store.constants';
-export type { GlyphPosition } from './runtime/custom-glyph-store/custom-glyph-store.type';
-export { forkLayout } from './runtime/layout-document-io/fork-layout';
-export { NO_STORED_LAYOUTS } from './runtime/layout-document-io/layout-document-io.constants';
-export type { StoredLayouts } from './runtime/layout-document-io/layout-document-io.type';
-export { NO_ASSIGNMENT } from './runtime/slot-content.constants';
+export { MIME_BY_EXT, NO_ASSIGNMENT, NO_STORED_LAYOUTS, forkLayout, setHudProfileId, toldProfile } from './runtime';
+export type { GlyphPosition, StoredLayouts } from './runtime';
 export {
   HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_CORNERS, HUD_ELEMENT_KINDS, HUD_FRAMES, HUD_INPUT_KINDS, HUD_LISTS,
   HUD_NODE_FIELDS, HUD_PRESSES, HUD_TABLES, actionOf, choiceValues, elementKindOf, fieldNames,
