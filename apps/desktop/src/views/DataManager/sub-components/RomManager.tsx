@@ -44,7 +44,6 @@ const RomManager = (props: RomManagerProps) => {
   );
 
   const firstProfile = onCreateFirstProfile && <FirstProfileCallout onCreate={onCreateFirstProfile} />;
-
   const detailPane = flow.creating ? (
     <RomCreateWizard
       extraction={extraction}
@@ -56,8 +55,7 @@ const RomManager = (props: RomManagerProps) => {
     />
   ) : selected && (
     <Stack gap="md">
-      {firstProfile}
-      <RomDetailPanel selected={selected} loadingDetail={loadingDetail} detail={detail} {...selectedDetails} onExtractAssets={extract} />
+      {firstProfile}<RomDetailPanel selected={selected} loadingDetail={loadingDetail} detail={detail} {...selectedDetails} onExtractAssets={extract} />
     </Stack>
   );
 
