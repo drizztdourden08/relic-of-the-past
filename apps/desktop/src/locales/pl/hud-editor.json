@@ -694,5 +694,6 @@
   "inspector.section.focus": "Kursor i przyciski",
   "inspector.section.states": "Zmienny wygląd",
   "cursor-section.hint": "Włącz to, a kursor będzie mógł się tu zatrzymać. Potem wybierz, co robi każdy przycisk.",
-  "looks-section.hint": "Zmień wygląd, gdy coś jest prawdą, na przykład gdy wskazuje to kursor. Wygrywają dalsze wiersze."
+  "looks-section.hint": "Zmień wygląd, gdy coś jest prawdą, na przykład gdy wskazuje to kursor. Wygrywają dalsze wiersze.",
+  "root.part": "Część: {name}"
 }

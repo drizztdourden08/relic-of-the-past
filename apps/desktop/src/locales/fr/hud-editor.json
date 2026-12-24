@@ -694,5 +694,6 @@
   "inspector.section.focus": "Curseur et boutons",
   "inspector.section.states": "Aspect changeant",
   "cursor-section.hint": "Activez ceci et le curseur peut s'arrêter ici. Choisissez ensuite ce que fait chaque bouton.",
-  "looks-section.hint": "Changez l'aspect quand une condition est vraie, comme le curseur dessus. Les lignes du bas l'emportent."
+  "looks-section.hint": "Changez l'aspect quand une condition est vraie, comme le curseur dessus. Les lignes du bas l'emportent.",
+  "root.part": "Élément : {name}"
 }

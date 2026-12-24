@@ -5,6 +5,8 @@ export { TILE, aspectOf, assignCells, columnsForSpriteChar, containRect, cyclePo
 export type { MeasureContext, PlacedNode } from './engine';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
+export { ANY_INPUT, WHOLE_INPUT, fillInputs, nodeIds, readInputs, renameAddress, renameIds, withParts } from './engine/with-parts';
+export type { GivenInputs } from './engine/with-parts';
 export { IDLE_TRACK, advanceCountdown } from './hud-countdown-track';
 export type { CountdownReading, CountdownTrack } from './hud-countdown-track';
 export { engineSwitchPatch } from './layouts/convert-engine';
@@ -12,6 +14,7 @@ export { BUILT_IN_LAYOUTS, COUNTDOWN_SIZE, DEFAULT_LAYOUT, FLAT_MAGIC_SIZE, HUD_
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';
 export type { Issues } from './layouts/validate-box';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
+export { inputProblem } from './layouts/validate-parts';
 export { layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick, resolvePress } from './menu';
 export type { FillWords, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick, ResolvePress, ResolveStates, WithPalette } from './menu';
 export { noticeDocument, noticeScope, splitNotice } from './notices';

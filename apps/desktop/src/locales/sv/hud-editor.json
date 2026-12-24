@@ -694,5 +694,6 @@
   "inspector.section.focus": "Markör och knappar",
   "inspector.section.states": "Växlande utseende",
   "cursor-section.hint": "Slå på detta så kan markören stanna här. Välj sedan vad varje knapp gör.",
-  "looks-section.hint": "Ändra utseendet när något stämmer, till exempel när markören är där. Senare rader vinner."
+  "looks-section.hint": "Ändra utseendet när något stämmer, till exempel när markören är där. Senare rader vinner.",
+  "root.part": "Del: {name}"
 }

@@ -694,5 +694,6 @@
   "inspector.section.focus": "カーソルとボタン",
   "inspector.section.states": "変わる見た目",
   "cursor-section.hint": "オンにするとカーソルがここで止まれます。次に各ボタンの動作を選びます。",
-  "looks-section.hint": "カーソルが乗ったときなど、条件が合うと見た目を変えます。下の行が優先です。"
+  "looks-section.hint": "カーソルが乗ったときなど、条件が合うと見た目を変えます。下の行が優先です。",
+  "root.part": "パーツ: {name}"
 }

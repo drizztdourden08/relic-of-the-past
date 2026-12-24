@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursor und Tasten",
   "inspector.section.states": "Wechselndes Aussehen",
   "cursor-section.hint": "Schalte dies ein, damit der Cursor hier anhalten kann. Wähle dann, was jede Taste tut.",
-  "looks-section.hint": "Ändere das Aussehen, wenn etwas zutrifft, etwa wenn der Cursor darauf steht. Spätere Zeilen gewinnen."
+  "looks-section.hint": "Ändere das Aussehen, wenn etwas zutrifft, etwa wenn der Cursor darauf steht. Spätere Zeilen gewinnen.",
+  "root.part": "Teil: {name}"
 }

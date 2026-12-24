@@ -16,4 +16,12 @@ const ROOT_SLOTS: readonly RootSlot[] = [
 const PAGES_PATH: RootPath = ['menu', 'pages'];
 const PAGE_LABEL: MessageKey = 'hud-editor:root.page';
 
-export { PAGES_PATH, PAGE_LABEL, ROOT_SLOTS, ROOT_SUFFIX, SCREEN_KEY };
+const PARTS_SLOT = 'parts';
+const PART_NODE_SLOT = 'node';
+const PART_LABEL: MessageKey = 'hud-editor:root.part';
+const PART_FRAME_ID = '@part';
+const PART_GROUP_ID = 'group';
+
+export {
+  PAGES_PATH, PAGE_LABEL, PARTS_SLOT, PART_FRAME_ID, PART_GROUP_ID, PART_LABEL, PART_NODE_SLOT, ROOT_SLOTS, ROOT_SUFFIX, SCREEN_KEY,
+};

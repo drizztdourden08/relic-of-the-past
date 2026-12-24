@@ -9,6 +9,7 @@ interface LayoutRoot {
   path: RootPath;
   label: MessageKey;
   node: HudContainer;
+  part?: string;
 }
 
 interface RootSlot {

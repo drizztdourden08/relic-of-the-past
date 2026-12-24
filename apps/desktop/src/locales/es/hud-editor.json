@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursor y botones",
   "inspector.section.states": "Aspecto cambiante",
   "cursor-section.hint": "Actívalo y el cursor podrá pararse aquí. Luego elige qué hace cada botón.",
-  "looks-section.hint": "Cambia el aspecto cuando algo se cumple, como tener el cursor encima. Mandan las filas de abajo."
+  "looks-section.hint": "Cambia el aspecto cuando algo se cumple, como tener el cursor encima. Mandan las filas de abajo.",
+  "root.part": "Pieza: {name}"
 }

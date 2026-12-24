@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursor e botões",
   "inspector.section.states": "Aparência variável",
   "cursor-section.hint": "Ative isto e o cursor poderá parar aqui. Depois escolha o que cada botão faz.",
-  "looks-section.hint": "Mude a aparência quando algo for verdade, como o cursor em cima. As linhas de baixo vencem."
+  "looks-section.hint": "Mude a aparência quando algo for verdade, como o cursor em cima. As linhas de baixo vencem.",
+  "root.part": "Peça: {name}"
 }

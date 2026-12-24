@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursore e pulsanti",
   "inspector.section.states": "Aspetto variabile",
   "cursor-section.hint": "Attivalo e il cursore potrà fermarsi qui. Poi scegli cosa fa ogni pulsante.",
-  "looks-section.hint": "Cambia l'aspetto quando qualcosa è vero, come il cursore sopra. Vincono le righe più in basso."
+  "looks-section.hint": "Cambia l'aspetto quando qualcosa è vero, come il cursore sopra. Vincono le righe più in basso.",
+  "root.part": "Parte: {name}"
 }

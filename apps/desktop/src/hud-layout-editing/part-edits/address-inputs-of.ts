@@ -1,0 +1,26 @@
+/* @layer renderer-components @kind logic */
+import { INPUT_MARK } from './part-edits.constants';
+import { partNamesOf } from './part-names-of';
+import { renameAddresses } from './rename-addresses';
+import type { HudLayout } from '@rotp/hud';
+import type { AddressInputs } from './part-edits.type';
+
+const PROBE = 'probe';
+
+const holdsAddress = (node: unknown, input: string, known: AddressInputs): boolean => {
+  const probed = renameAddresses(node, new Map([[`${INPUT_MARK}${input}`, PROBE]]), known);
+  return JSON.stringify(probed) !== JSON.stringify(node);
+};
+
+const sizeOf = (inputs: AddressInputs): number => [...inputs.values()].flat().length;
+
+const addressInputsOf = (parts: HudLayout['parts'], known: AddressInputs = new Map()): AddressInputs => {
+  const found = new Map(partNamesOf(parts).flatMap((name) => {
+    const { inputs = {}, node } = parts?.[name] ?? {};
+    const wanted = Object.keys(inputs).filter((input) => holdsAddress(node, input, known));
+    return wanted.length > 0 ? [[name, wanted] as const] : [];
+  }));
+  return sizeOf(found) === sizeOf(known) ? found : addressInputsOf(parts, found);
+};
+
+export { addressInputsOf };

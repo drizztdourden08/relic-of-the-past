@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursor and buttons",
   "inspector.section.states": "Changing looks",
   "cursor-section.hint": "Turn this on and the cursor can stop here. Then choose what each button does.",
-  "looks-section.hint": "Change how this looks when something is true, such as when the cursor is on it. Later rows win."
+  "looks-section.hint": "Change how this looks when something is true, such as when the cursor is on it. Later rows win.",
+  "root.part": "Part: {name}"
 }

@@ -694,5 +694,6 @@
   "inspector.section.focus": "Cursor en knoppen",
   "inspector.section.states": "Wisselend uiterlijk",
   "cursor-section.hint": "Zet dit aan en de cursor kan hier stoppen. Kies daarna wat elke knop doet.",
-  "looks-section.hint": "Verander het uiterlijk als iets waar is, zoals wanneer de cursor erop staat. Latere rijen winnen."
+  "looks-section.hint": "Verander het uiterlijk als iets waar is, zoals wanneer de cursor erop staat. Latere rijen winnen.",
+  "root.part": "Onderdeel: {name}"
 }

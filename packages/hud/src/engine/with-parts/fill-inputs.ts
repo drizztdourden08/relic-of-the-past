@@ -16,13 +16,18 @@ const fillText = (text: string, given: GivenInputs): unknown => {
   return filled === text || filled.length <= MAX_FILLED_LENGTH ? filled : '';
 };
 
+const fillGiven = (own: unknown, given: GivenInputs): unknown => (
+  isRecord(own) ? Object.fromEntries(Object.entries(own).map(([name, one]) => [name, fillInputs(one, given)])) : own
+);
+
 const fillInputs = (value: unknown, given: GivenInputs): unknown => {
   if (typeof value === 'string') return fillText(value, given);
   if (Array.isArray(value)) return value.map((one) => fillInputs(one, given)).filter((one) => one !== null);
   if (!isRecord(value)) return value;
-  return Object.fromEntries(
-    Object.entries(value).map(([field, one]) => [field, fillInputs(one, given)]).filter(([, one]) => one !== null),
-  );
+  const isUse = value.type === 'part';
+  return Object.fromEntries(Object.entries(value)
+    .map(([field, one]) => [field, isUse && field === 'with' ? fillGiven(one, given) : fillInputs(one, given)])
+    .filter(([, one]) => one !== null));
 };
 
 export { fillInputs };
