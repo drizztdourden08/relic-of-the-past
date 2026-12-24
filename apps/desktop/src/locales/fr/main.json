@@ -33,5 +33,11 @@
   "storage.installedLocked": "« {name} » est installé depuis le Hookshop et en lecture seule. Dupliquez-le pour le modifier.",
   "ffmpeg.lookupFailed": "Impossible de consulter la version de ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "La version de ffmpeg ne publie plus {asset}.",
-  "ffmpeg.digestMissing": "Aucune empreinte sha256 publiée pour {asset}."
+  "ffmpeg.digestMissing": "Aucune empreinte sha256 publiée pour {asset}.",
+  "hookshop.unreachable": "Impossible de joindre le Hookshop pour le moment. Vérifiez votre connexion et réessayez.",
+  "store.copyNotAllowed": "Sa licence, {license}, n'autorise pas les copies.",
+  "store.copyUnknownLicense": "Sa licence n'est pas connue de l'appli, elle n'autorise donc pas les copies.",
+  "store.duplicateFailed": "« {name} » n'a pas pu être dupliqué. Le journal donne les détails.",
+  "store.installFailed": "Ce téléchargement n'a pas pu être installé. Le journal donne les détails.",
+  "store.uninstallFailed": "Cet élément n'a pas pu être retiré. Le journal donne les détails."
 }

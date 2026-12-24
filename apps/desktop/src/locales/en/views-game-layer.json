@@ -115,5 +115,11 @@
   "pause.status.crystals": "CRYSTALS",
   "pause.status.dungeon": "DUNGEON",
   "pause.action.continue": "CONTINUE",
-  "pause.action.saveQuit": "SAVE & QUIT"
+  "pause.action.saveQuit": "SAVE & QUIT",
+  "boot.engine": "Loading engine...",
+  "boot.core": "Loading game core...",
+  "boot.core-percent": "Loading game core... {percent}%",
+  "boot.compile": "Preparing game core...",
+  "boot.ready": "Ready",
+  "boot.failed": "Game core failed to load"
 }

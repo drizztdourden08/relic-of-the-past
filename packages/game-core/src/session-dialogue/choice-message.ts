@@ -2,13 +2,14 @@
 import { toDialogueText } from './dialogue-text';
 import { VISIBLE_ROWS, fitsRows, lastOf, wrapRows } from './wrap-message';
 import { CHOOSE_COMMAND, ROW_COMMANDS, SCROLL_COMMAND, WAIT_COMMAND } from './message-commands.constants';
-import { INLINE_QUESTION_ROWS, NO_INDENT, YES_INDENT } from './choice-message.constants';
+import { CHOICE_INDENTS, INLINE_QUESTION_ROWS } from './choice-message.constants';
 import type { DialogueCharset } from '@rotp/game-data';
 import type { ChoiceReceiptLine } from '../receipt-text/receipt-line.type';
-const answerRowsOf = (line: ChoiceReceiptLine, charset: DialogueCharset): string[] => [
-  `${YES_INDENT}${toDialogueText(line.yes, charset)}`,
-  `${NO_INDENT}${toDialogueText(line.no, charset)}`,
-];
+
+const answerRowsOf = (line: ChoiceReceiptLine, charset: DialogueCharset): string[] => {
+  const { yes, no } = charset.choiceIndents ?? CHOICE_INDENTS;
+  return [`${yes}${toDialogueText(line.yes, charset)}`, `${no}${toDialogueText(line.no, charset)}`];
+};
 
 const fitCandidate = (candidates: readonly string[], rows: number, charset: DialogueCharset): string | undefined =>
   candidates.find((candidate) => fitsRows(candidate, rows, charset.alphabet, charset.widths));

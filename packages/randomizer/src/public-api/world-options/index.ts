@@ -47,4 +47,4 @@ export { CANONICAL_SLOTS, SHOP_IDS, SHOP_WORLD_LABELS, STANDARD_SHOP_SLOT_COUNT 
 export type { ShopSlotFacts, ShopWorld } from '../../world/shops/shop-slot-facts';
 export { DEFAULT_OFF_SHOPS, SHOP_MODE_KEY, SHOP_MODE_LABELS, SHOP_SCOPE_OPTION_KEYS, SHOP_SLOT_ROWS, isShopScopeOptionKey } from '../../world/shops/shop-slot-options';
 export type { ShopSlotRow } from '../../world/shops/shop-slot-options';
-export { ALL_SHOP_SLOT_LOCATIONS, MAX_SHOP_SLOT_DEPTH, MIN_SHOP_SLOT_DEPTH, clampDepth, isShopSlotLocation, shopSlotLocationsOf } from '../../world/shops/shop-slots';
+export { ALL_SHOP_SLOT_LOCATIONS, MAX_SHOP_SLOT_DEPTH, MIN_SHOP_SLOT_DEPTH, clampDepth, isShopSlotLocation, shopSlotLocationOf, shopSlotLocationsOf } from '../../world/shops/shop-slots';

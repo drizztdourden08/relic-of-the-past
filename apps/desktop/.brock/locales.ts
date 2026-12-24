@@ -37,6 +37,7 @@ import app_en_save_studio_story from '../src/locales/en/save-studio-story.json';
 import app_en_save_studio_world from '../src/locales/en/save-studio-world.json';
 import app_en_save_studio from '../src/locales/en/save-studio.json';
 import app_en_screen_editor from '../src/locales/en/screen-editor.json';
+import app_en_search_words from '../src/locales/en/search-words.json';
 import app_en_settings_audio from '../src/locales/en/settings-audio.json';
 import app_en_settings_bugfixes from '../src/locales/en/settings-bugfixes.json';
 import app_en_settings_camera from '../src/locales/en/settings-camera.json';
@@ -112,6 +113,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'save-studio-world', kind: 'app', messages: app_en_save_studio_world },
   { locale: 'en', namespace: 'save-studio', kind: 'app', messages: app_en_save_studio },
   { locale: 'en', namespace: 'screen-editor', kind: 'app', messages: app_en_screen_editor },
+  { locale: 'en', namespace: 'search-words', kind: 'app', messages: app_en_search_words },
   { locale: 'en', namespace: 'settings-audio', kind: 'app', messages: app_en_settings_audio },
   { locale: 'en', namespace: 'settings-bugfixes', kind: 'app', messages: app_en_settings_bugfixes },
   { locale: 'en', namespace: 'settings-camera', kind: 'app', messages: app_en_settings_camera },

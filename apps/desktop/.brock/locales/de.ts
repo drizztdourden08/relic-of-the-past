@@ -44,6 +44,7 @@ import app_de_save_studio_story from '../../src/locales/de/save-studio-story.jso
 import app_de_save_studio_world from '../../src/locales/de/save-studio-world.json';
 import app_de_save_studio from '../../src/locales/de/save-studio.json';
 import app_de_screen_editor from '../../src/locales/de/screen-editor.json';
+import app_de_search_words from '../../src/locales/de/search-words.json';
 import app_de_secrets from '../../src/locales/de/secrets.json';
 import app_de_settings_audio from '../../src/locales/de/settings-audio.json';
 import app_de_settings_bugfixes from '../../src/locales/de/settings-bugfixes.json';
@@ -131,6 +132,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'save-studio-world', kind: 'app', messages: app_de_save_studio_world },
   { locale: 'de', namespace: 'save-studio', kind: 'app', messages: app_de_save_studio },
   { locale: 'de', namespace: 'screen-editor', kind: 'app', messages: app_de_screen_editor },
+  { locale: 'de', namespace: 'search-words', kind: 'app', messages: app_de_search_words },
   { locale: 'de', namespace: 'secrets', kind: 'app', messages: app_de_secrets },
   { locale: 'de', namespace: 'settings-audio', kind: 'app', messages: app_de_settings_audio },
   { locale: 'de', namespace: 'settings-bugfixes', kind: 'app', messages: app_de_settings_bugfixes },

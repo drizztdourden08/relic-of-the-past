@@ -33,5 +33,11 @@
   "storage.installedLocked": "\"{name}\" is installed from the Hookshop and read only. Duplicate it to change it.",
   "ffmpeg.lookupFailed": "Could not look up the ffmpeg release (HTTP {status}).",
   "ffmpeg.assetMissing": "The ffmpeg release no longer publishes {asset}.",
-  "ffmpeg.digestMissing": "No sha256 digest published for {asset}."
+  "ffmpeg.digestMissing": "No sha256 digest published for {asset}.",
+  "hookshop.unreachable": "Can't reach the Hookshop right now. Check your connection and try again.",
+  "store.copyNotAllowed": "Its license, {license}, does not allow copies.",
+  "store.copyUnknownLicense": "Its license is not one the app knows, so it does not allow copies.",
+  "store.duplicateFailed": "\"{name}\" could not be duplicated. The log has the details.",
+  "store.installFailed": "This download could not be installed. The log has the details.",
+  "store.uninstallFailed": "This item could not be removed. The log has the details."
 }

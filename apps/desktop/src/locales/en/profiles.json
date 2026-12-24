@@ -262,5 +262,8 @@
   "key-label.page-down": "Page Down",
   "key-label.ctrl": "Ctrl",
   "key-label.shift": "Shift",
-  "key-label.alt": "Alt"
+  "key-label.alt": "Alt",
+  "home.load.reason.not-a-state": "This file is not a save state.",
+  "home.load.reason.unknown-format": "This save state was made by a version that used a different save state format.",
+  "home.load.reason.other-format": "This save state was made in {app}, which used a different save state format."
 }

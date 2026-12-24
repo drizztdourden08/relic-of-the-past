@@ -3,7 +3,7 @@ import { requireHostApi } from '@drizztdourden08/brock-react';
 import { useCallback, useState } from 'react';
 import { catalogApi, useCatalogInstalled } from '@drizztdourden08/brock-catalog/renderer';
 import type { InstalledPack } from '@rotp/hub-contracts';
-import { NO_CATALOG } from '@app/hookshop-reads';
+import { noCatalog } from '@app/hookshop-reads';
 
 const useInstalledActions = () => {
   const reload = useCatalogInstalled((state) => state.reload);
@@ -23,7 +23,7 @@ const useInstalledActions = () => {
 
   const uninstall = useCallback(async (pack: InstalledPack): Promise<boolean> => {
     begin();
-    const result = (await catalogApi()?.uninstall(pack.itemId)) ?? NO_CATALOG;
+    const result = (await catalogApi()?.uninstall(pack.itemId)) ?? noCatalog();
     await finish(result.ok ? null : result.error);
     return result.ok;
   }, [begin, finish]);
@@ -37,7 +37,7 @@ const useInstalledActions = () => {
 
   const update = useCallback(async (pack: InstalledPack): Promise<string | null> => {
     begin();
-    const result = (await catalogApi()?.install({ itemId: pack.itemId, version: null })) ?? { ...NO_CATALOG, cancelled: false };
+    const result = (await catalogApi()?.install({ itemId: pack.itemId, version: null })) ?? { ...noCatalog(), cancelled: false };
     const wroteNothing = result.ok || result.cancelled;
     await finish(wroteNothing ? null : result.error);
     return result.ok ? result.record.installedName : null;

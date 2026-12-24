@@ -814,5 +814,8 @@
   "table.groupedLine": "Gegroepeerd op: {labels}",
   "records.alsoHolds": "Bevat ook, ongewijzigd: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Sleep een bestand dat eindigt op {types}."
+  "paths.notType": "Sleep een bestand dat eindigt op {types}.",
+  "common.sending": "Versturen",
+  "stepper.complete": "Voltooid",
+  "stepper.notStarted": "Niet begonnen"
 }

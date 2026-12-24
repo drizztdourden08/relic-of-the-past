@@ -1,4 +1,6 @@
 /* @layer shared-game @kind data */
-const NAMESPACE_PREFIXES: readonly string[] = ['randomizer:', 'randomizer-world:'];
+const EXPORT_LOCALE = 'en';
 
-export { NAMESPACE_PREFIXES };
+const EXPORT_NAMESPACES: readonly string[] = ['randomizer', 'randomizer-world'];
+
+export { EXPORT_LOCALE, EXPORT_NAMESPACES };

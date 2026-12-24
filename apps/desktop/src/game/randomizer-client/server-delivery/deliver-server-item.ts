@@ -1,17 +1,16 @@
 /* @layer bridge-wasm @kind logic */
 import { RANDOMIZER_RECEIPT_MSG } from '@rotp/asset-extraction';
-import { renderFromServer, renderOnline, resolveServerItemLocalId, waitingDeliveries } from '@rotp/randomizer';
+import { arrivalLineOf, itemKeyOfName, resolveServerItemLocalId, waitingDeliveries } from '@rotp/randomizer';
 import { deliverItem } from '../../delivery-api';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '../../session-dialogue';
+import { itemKeyText } from '../../record-text/item-key-text';
+import { receiptVoiceState } from '../receipt-voice';
 import type { DeliverResult } from '@drizztdourden08/brock-randomizer/archipelago';
-
-const arrivalLine = (itemName: string, senderName: string | null): string =>
-  (senderName === null ? renderFromServer(itemName) : renderOnline(senderName, itemName));
 
 const deliverServerItem = (itemName: string, senderName: string | null, onGranted: () => void): DeliverResult => {
   const localId = resolveServerItemLocalId(itemName);
   if (localId === undefined) return 'unknown';
-  const line = arrivalLine(itemName, senderName);
+  const line = arrivalLineOf(senderName, itemName, receiptVoiceState.current);
   let arrival: number | null = null;
   const messageOf = (): number => {
     arrival ??= appendSessionReceiptMessage(line);
@@ -23,7 +22,8 @@ const deliverServerItem = (itemName: string, senderName: string | null, onGrante
   };
   let entryId: string | null = null;
   entryId = deliverItem({
-    itemId: localId, message: itemName, source: 'randomizer', messageId: messageOf, onComplete: freeLine,
+    itemId: localId, message: itemKeyText(itemKeyOfName(itemName)), source: 'randomizer',
+    messageId: messageOf, onComplete: freeLine,
     onGranted: () => {
       if (entryId !== null) waitingDeliveries.delete(entryId);
       onGranted();

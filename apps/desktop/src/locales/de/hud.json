@@ -15,7 +15,7 @@
   "variable.countdown-active.note": "0 oder 1 - das Grabspiel oder eine Superbombe zählt herunter.",
   "variable.countdown-frames.note": "Frames, die in der laufenden Sekunde übrig sind, 0-61. 0, solange keiner läuft.",
   "variable.countdown-seconds.note": "Ganze Sekunden, die der Countdown noch läuft. 0, solange keiner läuft.",
-  "variable.half-magic.note": "0 oder 1 - das Upgrade ist im Besitz.",
+  "variable.half-magic.note": "0 oder 1 - die Erweiterung ist im Besitz.",
   "variable.key-current.note": "Kleine Schlüssel für den aktuellen Dungeon. 0-99.",
   "variable.life-current.note": "Achtel - ein Herz sind 8. 0 bis life_max.",
   "variable.life-max.note": "Kapazität, ebenfalls in Achteln. 8-160 (20 Container = 160).",

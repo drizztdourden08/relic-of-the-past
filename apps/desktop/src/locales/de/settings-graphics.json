@@ -24,7 +24,7 @@
   "item-sheen.description": "Lässt in der Welt liegende Gegenstände etwa jede Sekunde im Licht aufblitzen, damit sie sich vom Hintergrund abheben",
   "section.enhancements-indoor.title": "Innenräume / Dungeons",
   "hide-space-beyond-walls.label": "Raum hinter Wänden ausblenden",
-  "hide-space-beyond-walls.description": "Verdunkelt den Raum hinter den Wänden eines Hauses, einer Höhle oder der Kapelle. Der Raum selbst und Dungeons bleiben unberührt",
+  "hide-space-beyond-walls.description": "Verdunkelt den Raum hinter den Wänden eines Hauses, einer Höhle oder des Heiligtums. Der Raum selbst und Dungeons bleiben unberührt",
   "section.appearance.title": "Aussehen",
   "link-sprite.label": "Spieler-Sprite",
   "link-sprite.description": "Wähle ein eigenes Spieler-Sprite aus deiner Bibliothek."

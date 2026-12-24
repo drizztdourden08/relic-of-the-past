@@ -115,5 +115,11 @@
   "pause.status.crystals": "CRISTALES",
   "pause.status.dungeon": "MAZMORRA",
   "pause.action.continue": "CONTINUAR",
-  "pause.action.saveQuit": "GUARDAR & SALIR"
+  "pause.action.saveQuit": "GUARDAR & SALIR",
+  "boot.engine": "Cargando el motor...",
+  "boot.core": "Cargando el núcleo del juego...",
+  "boot.core-percent": "Cargando el núcleo del juego... {percent} %",
+  "boot.compile": "Preparando el núcleo del juego...",
+  "boot.ready": "Listo",
+  "boot.failed": "No se pudo cargar el núcleo del juego"
 }

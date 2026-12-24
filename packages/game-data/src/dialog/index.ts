@@ -13,7 +13,7 @@ export { waitOf } from './dialog-wait';
 export { alphabetChars } from './dialogue-charset/alphabet-chars';
 export { dialogueCharsetOf } from './dialogue-charset/dialogue-charset-of';
 export { GLYPH_SLOTS } from './dialogue-charset/dialogue-charset.constants';
-export type { DialogueCharset, ExtraGlyphSlot, LetterSlot } from './dialogue-charset/dialogue-charset.type';
+export type { ChoiceIndents, DialogueCharset, ExtraGlyphSlot, LetterSlot } from './dialogue-charset/dialogue-charset.type';
 export { displayAlphabetOf } from './dialogue-charset/display-alphabet-of';
 export { extraGlyphSlots } from './dialogue-charset/extra-glyph-slots';
 export { extraSlotOfToken } from './dialogue-charset/extra-slot-of-token';
