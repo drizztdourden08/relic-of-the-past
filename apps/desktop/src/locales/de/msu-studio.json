@@ -320,5 +320,6 @@
   "layers.loop.intro": "Das Intro läuft einmal, dann wird ab {where} wiederholt",
   "studio.tabs.ambient": "Umgebung",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Ebene {number}"
+  "layers.default-name": "Ebene {number}",
+  "files.player.loop": "wiederholt ab {at}"
 }

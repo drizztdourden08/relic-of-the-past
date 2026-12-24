@@ -320,5 +320,6 @@
   "layers.loop.intro": "La intro suena una vez y luego se repite desde {where}",
   "studio.tabs.ambient": "Ambiente",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Capa {number}"
+  "layers.default-name": "Capa {number}",
+  "files.player.loop": "repite desde {at}"
 }

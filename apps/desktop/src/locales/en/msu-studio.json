@@ -320,5 +320,6 @@
   "layers.loop.intro": "Intro plays once, then repeats from {where}",
   "studio.tabs.ambient": "Ambient",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Layer {number}"
+  "layers.default-name": "Layer {number}",
+  "files.player.loop": "repeats from {at}"
 }

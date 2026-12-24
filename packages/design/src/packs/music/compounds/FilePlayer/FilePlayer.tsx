@@ -6,7 +6,7 @@ import type { FilePlayerProps } from './FilePlayer.type';
 import './FilePlayer.css';
 
 const FilePlayer = (props: FilePlayerProps) => {
-  const { audition } = props;
+  const { audition, loopText } = props;
   const [position, setPosition] = useState(0);
   const frame = useRef(0);
 
@@ -20,6 +20,7 @@ const FilePlayer = (props: FilePlayerProps) => {
   }, [audition]);
 
   const { durationSeconds, loopSeconds } = audition;
+  const loopNote = loopSeconds === null ? null : (loopText ?? `repeats from ${clock(loopSeconds)}`);
 
   return (
     <Box className="msu-file-player">
@@ -31,7 +32,7 @@ const FilePlayer = (props: FilePlayerProps) => {
       />
       <Text className="msu-file-player__clock">
         {clock(position)} / {clock(durationSeconds)}
-        {loopSeconds !== null && ` · repeats from ${clock(loopSeconds)}`}
+        {loopNote !== null && ` · ${loopNote}`}
       </Text>
     </Box>
   );

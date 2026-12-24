@@ -24,6 +24,11 @@ const loopTextOf = (t: I18n['t'], seconds: number | null | undefined): string =>
   return clock(seconds);
 };
 
+const playerLoopText = (t: I18n['t'], seconds: number | null): string | undefined => {
+  if (seconds === null) return undefined;
+  return t('msu-studio:files.player.loop', { at: clock(seconds) });
+};
+
 const rateSpec = (t: I18n['t'], file: MsuFileMetadata): string => {
   const { sampleRate, channels } = file;
   if (sampleRate === null || channels === null) return UNKNOWN;
@@ -75,7 +80,7 @@ const FileRow = (props: FileRowProps) => {
         />
       </Box>
 
-      {playing && audition !== null && <FilePlayer audition={audition} />}
+      {playing && audition !== null && <FilePlayer audition={audition} loopText={playerLoopText(t, audition.loopSeconds)} />}
     </Box>
   );
 };

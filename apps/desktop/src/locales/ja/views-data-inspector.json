@@ -80,5 +80,6 @@
   "err.noPath.create": "{kind} コレクションは作成に対応していません。",
   "err.noPath.delete": "{kind} コレクションは削除に対応していません。",
   "err.noPath.write": "{kind} コレクションは書き込みに対応していません。",
-  "err.screenNeeds": "この画面には {issue} が必要です。"
+  "err.screenNeeds": "この画面には {issue} が必要です。",
+  "err.needsDesktop": "データセットエディターにはデスクトップアプリが必要です。"
 }

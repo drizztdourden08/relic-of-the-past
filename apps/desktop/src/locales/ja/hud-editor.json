@@ -514,5 +514,10 @@
   "node.dpad-right-item": "十字キー右のアイテム",
   "node.dpad-left-item": "十字キー左のアイテム",
   "node.dpad-up-item": "十字キー上のアイテム",
-  "node.countdown": "カウントダウン"
+  "node.countdown": "カウントダウン",
+  "cell-picker.hint": "ここで編集するのは{childId}だけです。親の列と行は、親のレイアウトセクションで編集します。",
+  "data-section.variables": "変数 {values}",
+  "section-accordion.bound": "{count, plural, other {連動するプロパティ #件}}",
+  "slot-picker-panel.text.slot": "スロット {index}",
+  "flow-settings.label.wrap": "折り返し。収まらない子は交差軸に沿って新しい行を始めます"
 }

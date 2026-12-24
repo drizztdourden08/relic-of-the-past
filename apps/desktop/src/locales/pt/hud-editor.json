@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Item do direcional para a direita",
   "node.dpad-left-item": "Item do direcional para a esquerda",
   "node.dpad-up-item": "Item do direcional para cima",
-  "node.countdown": "Contagem regressiva"
+  "node.countdown": "Contagem regressiva",
+  "cell-picker.hint": "Isto edita apenas {childId}. As colunas e linhas do pai são editadas na seção Layout dele.",
+  "data-section.variables": "VARIÁVEIS {values}",
+  "section-accordion.bound": "{count, plural, one {# propriedade vinculada} other {# propriedades vinculadas}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "Quebra. Os filhos que não cabem começam uma nova linha ao longo do eixo transversal"
 }

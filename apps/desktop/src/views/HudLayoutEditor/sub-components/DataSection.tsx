@@ -28,7 +28,9 @@ const DataSection = (props: DataSectionProps) => {
           </Flex>
         </Field>
       ))}
-      <Text className="hud-editor__hint">VARIABLES {Object.entries(scope).map(([k, v]) => `${k} ${round(v)}`).join(' · ')}</Text>
+      <Text className="hud-editor__hint">
+        {t('hud-editor:data-section.variables', { values: Object.entries(scope).map(([k, v]) => `${k} ${round(v)}`).join(' · ') })}
+      </Text>
     </Box>
   );
 };

@@ -723,7 +723,7 @@
   "anchoredBar.docked": "Die Auswahl liegt außerhalb des sichtbaren Bereichs.",
   "spanBar.range": "Zellen {from} bis {to}",
   "scrubRuler.label": "Lineal",
-  "scrubRuler.valueText": "Bild {index} von {count}",
+  "scrubRuler.valueText": "Bild {frame} von {count}",
   "scrubRuler.clearBand": "Bereich aufheben",
   "commandInput.pick": "Befehl auswählen",
   "commandInput.search": "Befehle suchen",

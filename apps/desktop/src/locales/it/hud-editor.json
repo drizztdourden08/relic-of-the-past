@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Oggetto della croce a destra",
   "node.dpad-left-item": "Oggetto della croce a sinistra",
   "node.dpad-up-item": "Oggetto della croce in alto",
-  "node.countdown": "Conto alla rovescia"
+  "node.countdown": "Conto alla rovescia",
+  "cell-picker.hint": "Questo modifica solo {childId}. Le colonne e le righe del genitore si modificano nella sua sezione Disposizione.",
+  "data-section.variables": "VARIABILI {values}",
+  "section-accordion.bound": "{count, plural, one {# proprietà collegata} other {# proprietà collegate}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "A capo. I figli che non ci stanno iniziano una nuova riga lungo l'asse trasversale"
 }

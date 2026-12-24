@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Przedmiot krzyżaka w prawo",
   "node.dpad-left-item": "Przedmiot krzyżaka w lewo",
   "node.dpad-up-item": "Przedmiot krzyżaka w górę",
-  "node.countdown": "Odliczanie"
+  "node.countdown": "Odliczanie",
+  "cell-picker.hint": "To zmienia tylko {childId}. Kolumny i wiersze rodzica edytuje się w jego własnej sekcji Układ.",
+  "data-section.variables": "ZMIENNE {values}",
+  "section-accordion.bound": "{count, plural, one {# powiązana właściwość} few {# powiązane właściwości} many {# powiązanych właściwości} other {# powiązanej właściwości}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "Zawijanie. Elementy potomne, które się nie mieszczą, zaczynają nowy wiersz wzdłuż osi poprzecznej"
 }

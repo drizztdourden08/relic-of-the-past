@@ -3,13 +3,13 @@ import wrapIcon from '@iconify-icons/lucide/wrap-text';
 import { Box, Icon, IconButton, Text } from '@drizztdourden08/tessera/primitives';
 import { DirectionControl } from './DirectionControl';
 import { SubSection } from './SubSection';
-import { WRAP_LABEL } from './FlowSettings.constants';
 import type { FlowSettingsProps } from './FlowSettings.type';
 import { useT } from '@drizztdourden08/brock-react';
 
 const FlowSettings = (props: FlowSettingsProps) => {
   const t = useT();
   const { direction, onDirection, wrap, onWrap } = props;
+  const wrapLabel = t('hud-editor:flow-settings.label.wrap');
   return (
     <SubSection title={t('hud-editor:flow-settings.title.flow')}>
       <Box className="hud-engine-row">
@@ -22,9 +22,9 @@ const FlowSettings = (props: FlowSettingsProps) => {
           <IconButton
             variant="ghost"
             size="sm"
-            title={WRAP_LABEL}
+            title={wrapLabel}
             active={wrap}
-            label={WRAP_LABEL}
+            label={wrapLabel}
             data-action="wrap"
             onClick={() => onWrap(!wrap)}
           >

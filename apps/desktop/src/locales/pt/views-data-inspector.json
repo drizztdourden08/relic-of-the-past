@@ -80,5 +80,6 @@
   "err.noPath.create": "A coleção {kind} não oferece suporte à criação.",
   "err.noPath.delete": "A coleção {kind} não oferece suporte à exclusão.",
   "err.noPath.write": "A coleção {kind} não oferece suporte à gravação.",
-  "err.screenNeeds": "Esta tela precisa de {issue}."
+  "err.screenNeeds": "Esta tela precisa de {issue}.",
+  "err.needsDesktop": "O editor do conjunto de dados precisa do aplicativo para computador."
 }

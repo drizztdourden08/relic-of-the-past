@@ -80,5 +80,6 @@
   "err.noPath.create": "De collectie {kind} ondersteunt aanmaken niet.",
   "err.noPath.delete": "De collectie {kind} ondersteunt verwijderen niet.",
   "err.noPath.write": "De collectie {kind} ondersteunt schrijven niet.",
-  "err.screenNeeds": "Dit scherm heeft {issue} nodig."
+  "err.screenNeeds": "Dit scherm heeft {issue} nodig.",
+  "err.needsDesktop": "De dataseteditor heeft de desktop-app nodig."
 }

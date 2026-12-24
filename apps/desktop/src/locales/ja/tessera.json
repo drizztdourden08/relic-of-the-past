@@ -723,7 +723,7 @@
   "anchoredBar.docked": "選択範囲が画面外にあります。",
   "spanBar.range": "セル {from}~{to}",
   "scrubRuler.label": "ルーラー",
-  "scrubRuler.valueText": "フレーム {index} / {count}",
+  "scrubRuler.valueText": "フレーム {frame} / {count}",
   "scrubRuler.clearBand": "範囲をクリア",
   "commandInput.pick": "コマンドを選択",
   "commandInput.search": "コマンドを検索",

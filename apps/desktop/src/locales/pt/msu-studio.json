@@ -320,5 +320,6 @@
   "layers.loop.intro": "A introdução toca uma vez e depois repete a partir de {where}",
   "studio.tabs.ambient": "Ambiente",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Camada {number}"
+  "layers.default-name": "Camada {number}",
+  "files.player.loop": "repete a partir de {at}"
 }

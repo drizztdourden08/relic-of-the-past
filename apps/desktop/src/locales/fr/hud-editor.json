@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Objet de la croix vers la droite",
   "node.dpad-left-item": "Objet de la croix vers la gauche",
   "node.dpad-up-item": "Objet de la croix vers le haut",
-  "node.countdown": "Compte à rebours"
+  "node.countdown": "Compte à rebours",
+  "cell-picker.hint": "Ceci ne modifie que {childId}. Les colonnes et les lignes du parent se modifient dans sa propre section Disposition.",
+  "data-section.variables": "VARIABLES {values}",
+  "section-accordion.bound": "{count, plural, one {# propriété liée} other {# propriétés liées}}",
+  "slot-picker-panel.text.slot": "Emplacement {index}",
+  "flow-settings.label.wrap": "Retour à la ligne. Les enfants qui ne tiennent pas commencent une nouvelle ligne le long de l'axe transversal"
 }

@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Objeto de la cruceta derecha",
   "node.dpad-left-item": "Objeto de la cruceta izquierda",
   "node.dpad-up-item": "Objeto de la cruceta arriba",
-  "node.countdown": "Cuenta atrás"
+  "node.countdown": "Cuenta atrás",
+  "cell-picker.hint": "Esto solo edita {childId}. Las columnas y filas del padre se editan en su propia sección Diseño.",
+  "data-section.variables": "VARIABLES {values}",
+  "section-accordion.bound": "{count, plural, one {# propiedad vinculada} other {# propiedades vinculadas}}",
+  "slot-picker-panel.text.slot": "Ranura {index}",
+  "flow-settings.label.wrap": "Ajuste de línea. Los hijos que no caben empiezan una línea nueva a lo largo del eje transversal"
 }

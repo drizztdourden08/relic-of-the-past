@@ -723,7 +723,7 @@
   "anchoredBar.docked": "A seleção está fora da tela.",
   "spanBar.range": "Células {from} a {to}",
   "scrubRuler.label": "Régua",
-  "scrubRuler.valueText": "Quadro {index} de {count}",
+  "scrubRuler.valueText": "Quadro {frame} de {count}",
   "scrubRuler.clearBand": "Limpar intervalo",
   "commandInput.pick": "Escolha um comando",
   "commandInput.search": "Buscar comandos",

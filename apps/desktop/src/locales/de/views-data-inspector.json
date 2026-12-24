@@ -80,5 +80,6 @@
   "err.noPath.create": "Die Sammlung {kind} unterstützt das Erstellen nicht.",
   "err.noPath.delete": "Die Sammlung {kind} unterstützt das Löschen nicht.",
   "err.noPath.write": "Die Sammlung {kind} unterstützt das Schreiben nicht.",
-  "err.screenNeeds": "Dieser Bildschirm braucht {issue}."
+  "err.screenNeeds": "Dieser Bildschirm braucht {issue}.",
+  "err.needsDesktop": "Der Datensatz-Editor braucht die Desktop-App."
 }

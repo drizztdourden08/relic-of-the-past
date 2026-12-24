@@ -320,5 +320,6 @@
   "layers.loop.intro": "Introt spelas en gång och upprepas sedan från {where}",
   "studio.tabs.ambient": "Omgivning",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Lager {number}"
+  "layers.default-name": "Lager {number}",
+  "files.player.loop": "upprepas från {at}"
 }

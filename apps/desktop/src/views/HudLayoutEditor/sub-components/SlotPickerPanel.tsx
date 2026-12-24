@@ -39,11 +39,11 @@ const SlotPickerPanel = (props: SlotPickerPanelProps) => {
           <Box key={index} className="hud-slot-picker__row">
             {onPickNumber ? (
               <Pressable className="hud-slot-picker__label" onClick={() => pick(onPickNumber, index)}>
-                Slot {index}
+                {t('hud-editor:slot-picker-panel.text.slot', { index })}
               </Pressable>
             ) : (
               <>
-                <Text className="hud-slot-picker__label">Slot {index}</Text>
+                <Text className="hud-slot-picker__label">{t('hud-editor:slot-picker-panel.text.slot', { index })}</Text>
                 <SlotPickActions
                   index={index}
                   onPickItem={() => pick(onPickItem, index)}

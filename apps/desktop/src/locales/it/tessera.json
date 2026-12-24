@@ -728,7 +728,7 @@
   "anchoredBar.docked": "La selezione è fuori schermo.",
   "spanBar.range": "Celle da {from} a {to}",
   "scrubRuler.label": "Righello",
-  "scrubRuler.valueText": "Fotogramma {index} di {count}",
+  "scrubRuler.valueText": "Fotogramma {frame} di {count}",
   "scrubRuler.clearBand": "Cancella intervallo",
   "commandInput.pick": "Scegli un comando",
   "commandInput.search": "Cerca comandi",

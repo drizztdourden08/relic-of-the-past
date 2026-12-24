@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Voorwerp D-pad rechts",
   "node.dpad-left-item": "Voorwerp D-pad links",
   "node.dpad-up-item": "Voorwerp D-pad omhoog",
-  "node.countdown": "Aftelling"
+  "node.countdown": "Aftelling",
+  "cell-picker.hint": "Dit bewerkt alleen {childId}. De kolommen en rijen van de ouder bewerk je in zijn eigen sectie Indeling.",
+  "data-section.variables": "VARIABELEN {values}",
+  "section-accordion.bound": "{count, plural, one {# gekoppelde eigenschap} other {# gekoppelde eigenschappen}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "Omslaan. Kinderen die niet passen beginnen een nieuwe regel langs de dwarsas"
 }

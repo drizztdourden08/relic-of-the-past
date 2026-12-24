@@ -514,5 +514,10 @@
   "node.dpad-right-item": "D-pad right item",
   "node.dpad-left-item": "D-pad left item",
   "node.dpad-up-item": "D-pad up item",
-  "node.countdown": "Countdown"
+  "node.countdown": "Countdown",
+  "cell-picker.hint": "This edits {childId} only. The parent's columns and rows are edited in its own Layout section.",
+  "data-section.variables": "VARIABLES {values}",
+  "section-accordion.bound": "{count, plural, one {# bound property} other {# bound properties}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "wrap. Children that do not fit start a new line along the cross axis"
 }

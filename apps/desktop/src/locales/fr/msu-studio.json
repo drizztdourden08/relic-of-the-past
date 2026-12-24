@@ -320,5 +320,6 @@
   "layers.loop.intro": "L'intro joue une fois, puis reprend à {where}",
   "studio.tabs.ambient": "Ambiance",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Couche {number}"
+  "layers.default-name": "Couche {number}",
+  "files.player.loop": "reprend à partir de {at}"
 }

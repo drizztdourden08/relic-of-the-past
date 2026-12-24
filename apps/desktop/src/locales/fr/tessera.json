@@ -723,7 +723,7 @@
   "anchoredBar.docked": "La sélection est hors de l'écran.",
   "spanBar.range": "Cellules {from} à {to}",
   "scrubRuler.label": "Règle",
-  "scrubRuler.valueText": "Image {index} sur {count}",
+  "scrubRuler.valueText": "Image {frame} sur {count}",
   "scrubRuler.clearBand": "Effacer la plage",
   "commandInput.pick": "Choisir une commande",
   "commandInput.search": "Rechercher des commandes",

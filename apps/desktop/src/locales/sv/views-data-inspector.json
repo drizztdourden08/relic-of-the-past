@@ -80,5 +80,6 @@
   "err.noPath.create": "Samlingen {kind} stöder inte skapande.",
   "err.noPath.delete": "Samlingen {kind} stöder inte borttagning.",
   "err.noPath.write": "Samlingen {kind} stöder inte skrivning.",
-  "err.screenNeeds": "Den här skärmen behöver {issue}."
+  "err.screenNeeds": "Den här skärmen behöver {issue}.",
+  "err.needsDesktop": "Datasetredigeraren kräver skrivbordsappen."
 }

@@ -320,5 +320,6 @@
   "layers.loop.intro": "Intro speelt één keer, herhaalt dan vanaf {where}",
   "studio.tabs.ambient": "Omgeving",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Laag {number}"
+  "layers.default-name": "Laag {number}",
+  "files.player.loop": "herhaalt vanaf {at}"
 }

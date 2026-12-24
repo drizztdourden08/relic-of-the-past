@@ -80,5 +80,6 @@
   "err.noPath.create": "Kolekcja {kind} nie obsługuje tworzenia.",
   "err.noPath.delete": "Kolekcja {kind} nie obsługuje usuwania.",
   "err.noPath.write": "Kolekcja {kind} nie obsługuje zapisu.",
-  "err.screenNeeds": "Ten ekran wymaga: {issue}."
+  "err.screenNeeds": "Ten ekran wymaga: {issue}.",
+  "err.needsDesktop": "Edytor zbioru danych wymaga aplikacji na komputer."
 }

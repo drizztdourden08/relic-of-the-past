@@ -80,5 +80,6 @@
   "err.noPath.create": "La collection {kind} ne prend pas en charge la création.",
   "err.noPath.delete": "La collection {kind} ne prend pas en charge la suppression.",
   "err.noPath.write": "La collection {kind} ne prend pas en charge l'écriture.",
-  "err.screenNeeds": "Cet écran nécessite {issue}."
+  "err.screenNeeds": "Cet écran nécessite {issue}.",
+  "err.needsDesktop": "L'éditeur du jeu de données nécessite l'application de bureau."
 }

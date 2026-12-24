@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Föremål på styrkors höger",
   "node.dpad-left-item": "Föremål på styrkors vänster",
   "node.dpad-up-item": "Föremål på styrkors upp",
-  "node.countdown": "Nedräkning"
+  "node.countdown": "Nedräkning",
+  "cell-picker.hint": "Detta ändrar bara {childId}. Förälderns kolumner och rader ändras i dess egen sektion Layout.",
+  "data-section.variables": "VARIABLER {values}",
+  "section-accordion.bound": "{count, plural, one {# bunden egenskap} other {# bundna egenskaper}}",
+  "slot-picker-panel.text.slot": "Plats {index}",
+  "flow-settings.label.wrap": "Radbrytning. Barn som inte får plats börjar en ny rad längs tväraxeln"
 }

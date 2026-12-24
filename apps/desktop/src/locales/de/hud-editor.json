@@ -514,5 +514,10 @@
   "node.dpad-right-item": "Gegenstand Steuerkreuz rechts",
   "node.dpad-left-item": "Gegenstand Steuerkreuz links",
   "node.dpad-up-item": "Gegenstand Steuerkreuz oben",
-  "node.countdown": "Countdown"
+  "node.countdown": "Countdown",
+  "cell-picker.hint": "Das ändert nur {childId}. Die Spalten und Zeilen des Elternelements werden in dessen eigenem Abschnitt Layout bearbeitet.",
+  "data-section.variables": "VARIABLEN {values}",
+  "section-accordion.bound": "{count, plural, one {# gebundene Eigenschaft} other {# gebundene Eigenschaften}}",
+  "slot-picker-panel.text.slot": "Slot {index}",
+  "flow-settings.label.wrap": "Umbruch. Kinder, die nicht passen, beginnen eine neue Zeile entlang der Querachse"
 }

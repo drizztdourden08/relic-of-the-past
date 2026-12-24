@@ -320,5 +320,6 @@
   "layers.loop.intro": "Intro gra raz, potem powtarza się od {where}",
   "studio.tabs.ambient": "Otoczenie",
   "packs.meta.summary": "{files} · {size}",
-  "layers.default-name": "Warstwa {number}"
+  "layers.default-name": "Warstwa {number}",
+  "files.player.loop": "powtarza od {at}"
 }

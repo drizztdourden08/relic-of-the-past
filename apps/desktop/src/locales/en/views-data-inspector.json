@@ -80,5 +80,6 @@
   "err.noPath.create": "The {kind} collection does not support create.",
   "err.noPath.delete": "The {kind} collection does not support delete.",
   "err.noPath.write": "The {kind} collection does not support write.",
-  "err.screenNeeds": "This screen needs {issue}."
+  "err.screenNeeds": "This screen needs {issue}.",
+  "err.needsDesktop": "The dataset editor needs the desktop app."
 }
