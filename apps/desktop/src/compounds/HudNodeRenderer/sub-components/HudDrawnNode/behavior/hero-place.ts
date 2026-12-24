@@ -1,11 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import type { HudHeroSpec, PlacedNode } from '@rotp/hud';
 import { POSE_ORIGIN } from '../../../../PauseHeroPortrait';
-import type { HudHeroFrame, HudHeroSpot } from '../../../hud-menu-drawing.type';
-
-interface HeroPlace { x: number; y: number; unit: number }
-
-interface HeroStance { frame: HudHeroFrame; spot?: HudHeroSpot | null }
+import type { HeroPlace, HeroStance } from './hero-place.type';
 
 const heroPlace = (
   place: HudHeroSpec['place'], zoom: number, { rect, scale }: PlacedNode, { frame, spot }: HeroStance,

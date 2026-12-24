@@ -15,6 +15,10 @@ const FrameGroup = (props: StyleGroupProps) => {
   const { frame } = style;
   const options = HUD_FRAMES.map((choice) => ({ value: choice.value, label: text(choice.label) }));
   const art = options.find((option) => option.value === frame?.art);
+  const setArt = (next: string): void => {
+    const picked = HUD_FRAMES.find(({ value }) => value === next);
+    if (picked) setStyle({ frame: { ...frame, art: picked.value } });
+  };
 
   return (
     <SubsectionGroup
@@ -29,13 +33,10 @@ const FrameGroup = (props: StyleGroupProps) => {
         <>
           <ChoiceSlot
             label={t('hud-editor:frame.color')} value={frame.art} choices={options.map(({ value }) => value)}
-            onChange={(next) => setStyle({ frame: { ...frame, art: next } })}
+            onChange={setArt}
           >
             <Field size="sm" label={t('hud-editor:frame.color')} hint={t('hud:schema.frame.art.note')}>
-              <Select
-                size="sm" value={frame.art} options={options}
-                onChange={(next) => setStyle({ frame: { ...frame, art: next } })}
-              />
+              <Select size="sm" value={frame.art} options={options} onChange={setArt} />
             </Field>
           </ChoiceSlot>
           <ValueInput

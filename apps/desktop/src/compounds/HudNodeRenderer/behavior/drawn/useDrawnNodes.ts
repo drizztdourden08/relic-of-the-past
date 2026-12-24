@@ -3,15 +3,10 @@ import { useMemo } from 'react';
 import type { PlacedNode } from '@rotp/hud';
 import { drawnKind } from './drawn-kind';
 import { NO_CONTEXT } from './drawn-node.constants';
-import type { DrawnKind, NodeContext } from './drawn-node.type';
+import type { NodeContext } from './drawn-node.type';
+import type { DrawnNodes } from './drawn-nodes.type';
 import { nodeContexts } from './node-contexts';
 import { withContext } from './with-context';
-
-interface DrawnNodes {
-  drawn: readonly PlacedNode[];
-  contextOf: (placed: PlacedNode) => NodeContext;
-  kindOf: (placed: PlacedNode) => DrawnKind;
-}
 
 const useDrawnNodes = (nodes: readonly PlacedNode[], inMenu: boolean): DrawnNodes => useMemo(() => {
   const contexts = nodeContexts(nodes, inMenu);

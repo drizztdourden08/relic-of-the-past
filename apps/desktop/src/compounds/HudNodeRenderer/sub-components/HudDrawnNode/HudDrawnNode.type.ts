@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties } from 'react';
-import type { HudElementSpec, HudHeroPose, HudWordsReader, PlacedNode } from '@rotp/hud';
+import type { HudBarSpec, HudElementSpec, HudHeroPose, HudWordsReader, PlacedNode } from '@rotp/hud';
 import type { NodeContext } from '../../behavior/drawn/drawn-node.type';
 import type { StyleScope } from '../../behavior/hud-node-style.type';
 import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
@@ -35,4 +35,6 @@ interface HeroMoment { pose: HudHeroPose; tick: number }
 
 interface LinePoint { x: number; y: number }
 
-export type { DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps };
+type Toward = NonNullable<HudBarSpec['toward']>;
+
+export type { DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps, Toward };

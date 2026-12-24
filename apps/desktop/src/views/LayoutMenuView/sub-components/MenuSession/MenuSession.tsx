@@ -2,9 +2,9 @@
 import { useEffect, useMemo } from 'react';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
-import { HudBox } from '../../../../primitives/HudBox';
 import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
 import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
+import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
@@ -12,7 +12,7 @@ import { useSessionDrawing } from '../../behavior/useSessionDrawing';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
 
 const MenuSession = (props: MenuSessionProps) => {
-  const { menu, open, style, relay, hero, snapshot } = props;
+  const { menu, open, fade, relay, hero, snapshot } = props;
 
   const glyphPack = useHudLayoutStore((s) => s.layout.glyphPack);
   const { containerRef, scale, view } = useHudViewport();
@@ -29,12 +29,9 @@ const MenuSession = (props: MenuSessionProps) => {
   }, [open, relay, send]);
 
   return (
-    <HudBox
-      ref={containerRef}
-      style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: open ? 'auto' : 'none', ...style }}
-    >
+    <HudSessionBox ref={containerRef} touchable={open} fade={fade}>
       <HudNodeRenderer nodes={placed} {...art} dataScope={dataScope} menu={drawing} />
-    </HudBox>
+    </HudSessionBox>
   );
 };
 

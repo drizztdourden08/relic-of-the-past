@@ -16,7 +16,7 @@ const useCellName = ({ declares, languages }: NamePack) => {
     const place = { name, language: languages.find((one) => one.key === language)?.label ?? language };
     if (form === undefined) return t('language-names:page.cell', place);
     if (form === MENU_FORM) return t('language-names:page.cell-menu', place);
-    return t('language-names:page.cell-form', { ...place, form: wordOf(formLabelOf({ id: form, label: form })) });
+    return t('language-names:page.cell-form', { ...place, form: wordOf(formLabelOf({ id: form, label: form, derived: false })) });
   }, [t, wordOf, declares, languages]);
 };
 

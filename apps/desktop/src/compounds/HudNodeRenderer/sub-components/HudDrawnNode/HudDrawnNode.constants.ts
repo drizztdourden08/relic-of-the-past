@@ -1,9 +1,8 @@
 /* @layer renderer-hud @kind constants */
 import type { CSSProperties } from 'react';
-import type { HudBarSpec, HudHeroSpec } from '@rotp/hud';
+import type { HudHeroSpec } from '@rotp/hud';
 import type { Facing } from '@rotp/game-data';
-
-type Toward = NonNullable<HudBarSpec['toward']>;
+import type { Toward } from './HudDrawnNode.type';
 
 const FACINGS: Record<NonNullable<HudHeroSpec['facing']>, Facing> = { up: 0, down: 1, left: 2, right: 3 };
 

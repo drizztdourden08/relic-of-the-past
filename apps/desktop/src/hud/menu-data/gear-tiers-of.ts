@@ -1,8 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import { arrowTypeOf, clampGearTier, maxGearTier } from '@rotp/game-data';
+import { NOT_OWNED } from './gear-tiers-of.constants';
 import type { GearLadder, GearTiers, MenuGame } from './menu-data.type';
-
-const NOT_OWNED = -1;
 
 const wornTier = (kind: GearLadder['kind'], { equipment, inventory }: MenuGame): number => {
   if (kind === 'bow') return arrowTypeOf(inventory.items[0] ?? 0);

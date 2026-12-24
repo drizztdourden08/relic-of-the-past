@@ -10,7 +10,7 @@ const SpriteLines = (props: SpriteLinesProps) => {
   const rows = wrapText(text, spec, room).slice(0, lines);
 
   return (
-    <HudBox style={{ width: '100%' }}>
+    <HudBox>
       {rows.map((row, index) => (
         <HudBox
           key={index}

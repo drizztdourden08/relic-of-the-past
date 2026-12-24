@@ -13,4 +13,4 @@ interface PickFieldProps {
   onChange: (next: string | undefined) => void;
 }
 
-export type { PickChoice, PickFieldProps };
+export type { PickFieldProps };

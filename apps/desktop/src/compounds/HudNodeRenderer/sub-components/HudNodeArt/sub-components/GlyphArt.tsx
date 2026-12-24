@@ -4,6 +4,7 @@ import { HudBox } from '../../../../../primitives/HudBox';
 import { HudGlyph } from '../../../../../composites/HudGlyph';
 import { DIMMED_GLYPH_OPACITY } from '../../../HudNodeRenderer.constants';
 import type { GlyphArtProps } from '../HudNodeArt.type';
+import { isGlyphQuiet } from '../behavior/is-glyph-quiet';
 import { SlotGlyphs } from './SlotGlyphs';
 
 const GlyphArt = (props: GlyphArtProps) => {
@@ -12,11 +13,9 @@ const GlyphArt = (props: GlyphArtProps) => {
   const slot = spec.slot === undefined ? undefined : resolveValue(spec.slot, dataScope);
   const source = press ? pressGlyph?.(press, pack) : content.glyph({ ...spec, slot });
   if (!source) return press === 'slot-any' ? <SlotGlyphs content={content} scale={scale} /> : null;
-  const held = slot === undefined ? undefined : content.slots[slot];
-  const quiet = dimmed || (held?.dimmed ?? false);
 
   return (
-    <HudBox style={{ opacity: quiet ? DIMMED_GLYPH_OPACITY : 1 }}>
+    <HudBox style={{ opacity: isGlyphQuiet(slot, { content, dimmed }) ? DIMMED_GLYPH_OPACITY : 1 }}>
       <HudGlyph source={source} scale={scale} size={TILE} />
     </HudBox>
   );

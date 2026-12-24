@@ -1,18 +1,10 @@
 /* @layer renderer-hud @kind hook */
 import { useCallback, useMemo } from 'react';
 import { entryAt } from '@rotp/hud';
-import type { HudQuickMenu, HudQuickState, PlacedNode } from '@rotp/hud';
 import type { HudMenuDrawing } from '../../../../../compounds/HudNodeRenderer';
 import { useMenuHero } from '../../../behavior/useMenuHero';
 import { usePressGlyph } from '../../../behavior/usePressGlyph';
-import type { QuickRelay } from '../QuickMenuLayer.type';
-
-interface QuickDrawingInput {
-  quick: HudQuickMenu;
-  state: HudQuickState;
-  placed: readonly PlacedNode[];
-  send: QuickRelay['send'];
-}
+import type { QuickDrawingInput } from './quick-drawing.type';
 
 const useQuickDrawing = ({ quick, state, placed, send }: QuickDrawingInput): HudMenuDrawing => {
   const pressGlyph = usePressGlyph();

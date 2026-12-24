@@ -6,4 +6,9 @@ interface StageShownMarksProps {
   scale: number;
 }
 
-export type { StageShownMarksProps };
+interface StageShownMarkProps extends Pick<PlacedNode, 'rect'> {
+  scale: number;
+  label: string | undefined;
+}
+
+export type { StageShownMarkProps, StageShownMarksProps };

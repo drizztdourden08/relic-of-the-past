@@ -13,6 +13,10 @@
   gap: var(--space-2xs);
 }
 
+.hud-screens__row {
+  padding-left: calc(var(--hud-screens-depth, 0) * var(--space-md));
+}
+
 .hud-palette__row {
   display: flex;
   flex-direction: column;

@@ -66,7 +66,7 @@ const groupTrigger = (title: string): Element | undefined =>
     .find((el) => el.textContent.includes(title));
 
 const swatch = (label: string): Element | null =>
-  document.querySelector(`[aria-label="Open the colour picker for ${label}"]`);
+  document.querySelector(`[aria-label="Open the color picker for ${label}"]`);
 
 const NODE: HudNode = {
   kind: 'container', id: 'panel', direction: 'row', children: [],
@@ -99,7 +99,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     mount(editor(onClose));
 
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
 
     expect(pickerIsUp()).toBe(true);
     expect(layerIsUp()).toBe(true);
@@ -115,7 +115,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     const onClose = vi.fn();
     mount(editor(onClose));
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
 
     pressEscape();
     pressEscape();
@@ -128,7 +128,7 @@ describe("Escape inside Appearance's summary-plus-popover shape", { tags: ['stan
     expect(dismissStackDepth()).toBe(1);
 
     click(groupTrigger('Border'));
-    click(swatch('colour'));
+    click(swatch('color'));
     expect(dismissStackDepth()).toBe(2);
 
     pressEscape();

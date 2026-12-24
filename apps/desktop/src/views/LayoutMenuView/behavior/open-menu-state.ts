@@ -2,8 +2,7 @@
 import { openMenu } from '@rotp/hud';
 import type { HudMenu, HudMenuData, HudMenuState } from '@rotp/hud';
 import { menuMemory } from './menu-memory';
-
-const EMPTY_STATE: HudMenuState = { open: true, path: [], focus: {}, visited: {}, picked: null, sorts: {} };
+import { EMPTY_STATE } from './open-menu-state.constants';
 
 const openMenuState = (menu: HudMenu, data: HudMenuData): HudMenuState => {
   try {

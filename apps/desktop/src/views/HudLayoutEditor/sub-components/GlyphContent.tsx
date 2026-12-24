@@ -18,6 +18,10 @@ const GlyphContent = (props: GlyphContentProps) => {
     const picked = GLYPH_MODES.find(({ value }) => value === next);
     if (picked) onChange({ ...NO_GLYPH, ...picked.start });
   };
+  const setPress = (next: string): void => {
+    const picked = HUD_PRESSES.find(({ value }) => value === next);
+    if (picked) onChange({ press: picked.value });
+  };
 
   return (
     <Box className="hud-inspect__group">
@@ -47,7 +51,7 @@ const GlyphContent = (props: GlyphContentProps) => {
             searchable
             value={spec.press ?? 'confirm'}
             options={HUD_PRESSES.map(({ value, label }) => ({ value, label: text(label) }))}
-            onChange={(press) => onChange({ press })}
+            onChange={setPress}
           />
         </Field>
       )}

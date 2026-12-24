@@ -687,7 +687,7 @@
   "sprite-box.width": "width",
   "sprite-box.height": "height",
   "repeat-content.label.by": "repeat",
-  "repeat-content.hint.by": "A number of times, or once for each entry of a game list.",
+  "repeat-content.hint.by": "A fixed count, or once for each entry of a game list.",
   "repeat-content.by.count": "a number",
   "repeat-content.by.list": "a list",
   "text-content.translate": "Write it in several languages",

@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind component */
 import { HUD_INPUT_KINDS, INPUT_NAME } from '@rotp/hud';
 import { Box, Button, Field, Icon, Select, Text } from '@drizztdourden08/tessera/primitives';
-import { ConfirmIconButton, InlineEdit } from '@drizztdourden08/tessera/composites';
+import { ConfirmIconButton } from '@drizztdourden08/tessera/composites';
 import { useT, useText } from '@drizztdourden08/brock-react';
+import { InlineNameEdit } from './InlineNameEdit';
 import { PartValueField } from './PartValueField';
 import type { PartInputEditorProps } from './PartInputEditor.type';
 
@@ -14,21 +15,22 @@ const PartInputEditor = (props: PartInputEditorProps) => {
   const isRequired = standard === undefined;
   const kinds = HUD_INPUT_KINDS.map((entry) => ({ value: entry.kind, label: text(entry.label) }));
 
-  const problemOf = (next: string): string | undefined => {
-    if (!INPUT_NAME.test(next)) return t('hud-editor:part-inputs.name-rule');
-    return next !== name && taken.includes(next) ? t('hud-editor:part-inputs.name-taken') : undefined;
+  const pickKind = (next: string): void => {
+    const picked = HUD_INPUT_KINDS.find((entry) => entry.kind === next);
+    if (picked) onKind(picked.kind);
   };
 
   return (
     <Box className="hud-palette__row">
       <Box className="hud-palette__head">
-        <InlineEdit
-          dense
-          size="sm"
+        <InlineNameEdit
           label={t('hud-editor:part-inputs.name-of', { name })}
-          value={name}
-          validate={problemOf}
-          onCommit={(next) => { if (next !== name) onRename(next); }}
+          name={name}
+          taken={taken}
+          pattern={INPUT_NAME}
+          ruleText={t('hud-editor:part-inputs.name-rule')}
+          takenText={t('hud-editor:part-inputs.name-taken')}
+          onRename={onRename}
         />
         {!isBound && (
           <ConfirmIconButton
@@ -42,7 +44,7 @@ const PartInputEditor = (props: PartInputEditorProps) => {
         )}
       </Box>
       <Field size="sm" label={t('hud-editor:part-inputs.kind')}>
-        <Select size="sm" value={kind} options={kinds} onChange={onKind} />
+        <Select size="sm" value={kind} options={kinds} onChange={pickKind} />
       </Field>
       {!isRequired && (
         <PartValueField

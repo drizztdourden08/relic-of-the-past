@@ -2,8 +2,8 @@
 import { resolveValue } from '@rotp/hud';
 import { HudBox } from '../../../../../primitives/HudBox';
 import { PauseHeroPortrait } from '../../../../PauseHeroPortrait';
-import { FACINGS } from '../HudDrawnNode.constants';
 import type { PartProps } from '../HudDrawnNode.type';
+import { heroFacing } from '../behavior/hero-facing';
 import { heroPlace } from '../behavior/hero-place';
 import { useHeroMoment } from '../behavior/useHeroMoment';
 
@@ -23,7 +23,7 @@ const HeroArt = (props: PartProps<'hero'>) => {
     <HudBox style={{ position: 'absolute', left: place.x * scale, top: place.y * scale }}>
       <PauseHeroPortrait
         sheet={hero.sheet} row={hero.row} state={frame.state}
-        facing={spec.facing ? FACINGS[spec.facing] : frame.facing ?? FACINGS.down}
+        facing={heroFacing(spec.facing, frame)}
         frame={frame.frame + tick} zoom={zoom} scale={place.unit * scale}
       />
     </HudBox>

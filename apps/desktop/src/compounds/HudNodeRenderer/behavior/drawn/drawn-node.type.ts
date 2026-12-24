@@ -17,4 +17,4 @@ interface TrailStep { container: HudContainer; context: NodeContext }
 
 type NodeContexts = ReadonlyMap<string, NodeContext>;
 
-export type { DrawClip, DrawnKind, NodeContext, NodeContexts, PassedAnimation, TrailStep };
+export type { DrawClip, DrawnKind, NodeContext, NodeContexts, TrailStep };

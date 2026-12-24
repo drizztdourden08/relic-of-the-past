@@ -19,15 +19,14 @@ const listText = (tools: ShipTools, problem: Extract<HudShipProblem, { code: 'en
 const problemText = (problems: readonly HudShipProblem[], tools: ShipTools): string | undefined => {
   const { t } = tools;
   const [first] = problems;
-  switch (first?.code) {
+  if (!first) return undefined;
+  switch (first.code) {
     case 'broken': return brokenText(tools, first);
     case 'notices-missing': return t('hud-editor:ship.notices-missing');
     case 'notice-untitled': return t('hud-editor:ship.notice-untitled', { kinds: untitledKinds(problems, tools) });
     case 'menu-missing': return t('hud-editor:ship.menu-missing');
     case 'entries-not-reached': return listText(tools, first);
-    case 'close-hint-missing': return t('hud-editor:ship.close-missing');
-    default: return undefined;
-  }
+    case 'close-hint-missing': return t('hud-editor:ship.close-missing');  }
 };
 
 export { problemText };

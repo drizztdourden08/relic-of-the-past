@@ -4,10 +4,11 @@ import type { HudMenuData, HudMenuEntry } from '@rotp/hud';
 import { translateKeyLabel } from '@app/input/key-label';
 import { hudItemOf } from './hud-item-of';
 import type { MenuSource } from './menu-data.type';
+import { EMPTY } from './slot-entries.constants';
 
-const EMPTY: Pick<HudMenuEntry, 'numbers' | 'texts'> = {
-  numbers: { owned: 0 }, texts: { name: '', text: '', group: '', picture: '' },
-};
+const itemHeld = (hudItem: number, lists: HudMenuData['lists']): HudMenuEntry | undefined =>
+  [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
+    .find(({ id }) => hudItemOf('items', id) === hudItem);
 
 const heldBy = (
   target: SlotAssignment | undefined,
@@ -19,9 +20,7 @@ const heldBy = (
     return { numbers: { owned: 1, action: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.action') } };
   }
   if (target.kind === 'sword') return lists.gear?.find(({ id }) => id === 'sword') ?? EMPTY;
-  const held = [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
-    .find(({ id }) => hudItemOf('items', id) === target.hudItem);
-  return held ?? EMPTY;
+  return itemHeld(target.hudItem, lists) ?? EMPTY;
 };
 
 const slotEntry = (slot: ModernSlot, source: MenuSource, lists: HudMenuData['lists']): HudMenuEntry => {

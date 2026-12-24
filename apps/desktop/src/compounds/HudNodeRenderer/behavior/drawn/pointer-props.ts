@@ -1,18 +1,11 @@
 /* @layer renderer-hud @kind logic */
-import type { CSSProperties, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { gateTruthy } from '@rotp/hud';
 import type { PlacedNode } from '@rotp/hud';
 import type { StyleScope } from '../hud-node-style.type';
 import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
-
-interface PointerProps {
-  onClick?: () => void;
-  onMouseMove?: (event: MouseEvent) => void;
-  style: CSSProperties;
-}
-
-const TOUCHED: CSSProperties = { pointerEvents: 'auto', cursor: 'pointer' };
-const PASSED_THROUGH: CSSProperties = { pointerEvents: 'none' };
+import { PASSED_THROUGH, TOUCHED } from './pointer-props.constants';
+import type { PointerProps } from './pointer-props.type';
 
 const hasMoved = ({ movementX, movementY }: MouseEvent): boolean => movementX !== 0 || movementY !== 0;
 

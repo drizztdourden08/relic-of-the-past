@@ -2,12 +2,7 @@
 import type { MenuGame } from '@app/hud/menu-data';
 import { sameTarget, slotTargetOf } from '@app/hud/menu-data';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
-
-interface SlotChoice {
-  list: string;
-  entry: string;
-  slot: number;
-}
+import type { SlotChoice } from './assign-slot.type';
 
 const assignSlot = ({ list, entry, slot }: SlotChoice, { slots }: MenuGame): void => {
   const target = slotTargetOf(list, entry);

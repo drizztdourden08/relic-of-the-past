@@ -2,7 +2,7 @@
 import { Box, Text, TextInput } from '@drizztdourden08/tessera/primitives';
 import { Dialog } from '@drizztdourden08/tessera/composites';
 import { useNameEntry } from './behavior/useNameEntry';
-import './LayoutNameDialog.css';
+import './NameDialog.css';
 import type { NameDialogProps } from './LayoutNameDialog.type';
 
 const NameDialog = (props: NameDialogProps) => {
