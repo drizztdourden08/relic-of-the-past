@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Pełne godziny gry w tym zapisie.",
   "variable.play-minutes-rest.note": "Minuty po ostatniej pełnej godzinie, od 0 do 59.",
   "variable.file-number.note": "Który plik zapisu grasz, od 1 do 3.",
+  "variable.action.note": "1, gdy ten przycisk wykonuje akcję: podnieś, rozmawiaj, czytaj, otwórz.",
   "text.name.note": "Nazwa w języku gracza.",
   "text.text.note": "Krótki tekst o tym.",
   "text.picture.note": "Obraz. Użyj go jako pliku sprite'a.",

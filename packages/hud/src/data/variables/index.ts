@@ -2,6 +2,7 @@
 export { hudDataScope } from './hud-data-scope';
 export { hudMenuNamesFor } from './hud-menu-names-for';
 export { hudOwnedScope } from './hud-owned-scope';
+export { hudSlotScope } from './hud-slot-scope';
 export { hudVariableNamesFor } from './hud-variable-names-for';
 export { isHudScopeExtra } from './is-hud-scope-extra';
 export { isHudVariableName } from './is-hud-variable-name';
@@ -10,4 +11,6 @@ export { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
 export { HUD_MENU_VARIABLES } from './menu-variables-table.constants';
 export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS } from './texts-table.constants';
 export { HUD_SCOPE_EXTRAS, HUD_VARIABLES } from './variables-table.constants';
-export type { HudCountdownSource, HudMenuNames, HudOwnedSource, HudVariableDef, HudVitalsSource } from './variables.type';
+export type {
+  HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
+} from './variables.type';

@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Horas enteras jugadas en esta partida.",
   "variable.play-minutes-rest.note": "Minutos después de la última hora entera, de 0 a 59.",
   "variable.file-number.note": "Qué archivo de partida juegas, de 1 a 3.",
+  "variable.action.note": "1 cuando este botón hace la acción: levantar, hablar, leer, abrir.",
   "text.name.note": "El nombre, en el idioma del jugador.",
   "text.text.note": "Un texto corto sobre ello.",
   "text.picture.note": "Su imagen. Úsala como archivo de un sprite.",

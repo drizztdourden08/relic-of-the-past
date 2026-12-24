@@ -16,7 +16,10 @@ const useButtonCluster = (scale: number, view: Size): ButtonCluster => {
   const { vitals: nodeVitals, hearts, spritesBase: hudSprites } = useVitalsContent(scale);
 
   const slotCount = Object.keys(slots.slots).length;
-  const dataScope = useMemo(() => hudDataScope(nodeVitals, slotCount), [nodeVitals, slotCount]);
+  const dataScope = useMemo(
+    () => ({ ...hudDataScope(nodeVitals, slotCount), ...slots.scope }),
+    [nodeVitals, slotCount, slots.scope],
+  );
   const ctx = useMemo(
     () => ({ hearts, filledSlots: slots.filledSlots, scope: dataScope }),
     [dataScope, hearts, slots.filledSlots],

@@ -248,6 +248,7 @@
   "variable.play-hours.note": "このセーブで遊んだ時間(時)。",
   "variable.play-minutes-rest.note": "時間を引いた残りの分。0から59。",
   "variable.file-number.note": "遊んでいるファイルの番号。1から3。",
+  "variable.action.note": "このボタンがアクション（持ち上げる、話す、読む、開ける）なら1。",
   "text.name.note": "名前。プレイヤーの言語で表示。",
   "text.text.note": "短い説明文。",
   "text.picture.note": "画像。スプライトのファイルとして使う。",

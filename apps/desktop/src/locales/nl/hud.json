@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Hele uren gespeeld op deze save.",
   "variable.play-minutes-rest.note": "Minuten na het laatste hele uur, 0 tot 59.",
   "variable.file-number.note": "Welk savebestand je speelt, 1 tot 3.",
+  "variable.action.note": "1 als deze knop de actie doet: tillen, praten, lezen, openen.",
   "text.name.note": "De naam, in de taal van de speler.",
   "text.text.note": "Een korte tekst erover.",
   "text.picture.note": "De afbeelding. Gebruik die als bestand van een sprite.",

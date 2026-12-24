@@ -2,6 +2,7 @@
 import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp/game-data';
 import { resolveGlyph } from '@rotp/input-mapping';
 import { packSlotGlyph } from './pack-slot-glyph';
+import { slotScope } from './slot-scope';
 import { GROUP_GLYPH_ART } from '@app/compounds/HudNodeRenderer';
 import type { GlyphSource } from '@rotp/input-mapping';
 import type { HudGlyphSpec, HudSlotContent } from '@app/compounds/HudNodeRenderer';
@@ -55,7 +56,7 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
     ...slots.map((slot) => `${slot.index}=${assignmentToken(assignments[slot.index])}`),
   ].join('|');
 
-  return { slots: content, filledSlots, glyph, signature };
+  return { slots: content, filledSlots, glyph, signature, scope: slotScope(input) };
 };
 
 export { buildSlotContent };

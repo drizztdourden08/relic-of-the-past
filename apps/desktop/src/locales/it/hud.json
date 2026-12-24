@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Ore intere giocate in questo salvataggio.",
   "variable.play-minutes-rest.note": "Minuti dopo l'ultima ora intera, da 0 a 59.",
   "variable.file-number.note": "Quale file di salvataggio giochi, da 1 a 3.",
+  "variable.action.note": "1 quando questo pulsante fa l'azione: sollevare, parlare, leggere, aprire.",
   "text.name.note": "Il nome, nella lingua del giocatore.",
   "text.text.note": "Un breve testo che lo descrive.",
   "text.picture.note": "La sua immagine. Usala come file di uno sprite.",

@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Hela timmar spelade i den här sparningen.",
   "variable.play-minutes-rest.note": "Minuter efter den senaste hela timmen, 0 till 59.",
   "variable.file-number.note": "Vilken sparfil du spelar, 1 till 3.",
+  "variable.action.note": "1 när den här knappen gör handlingen: lyfta, prata, läsa, öppna.",
   "text.name.note": "Namnet, på spelarens språk.",
   "text.text.note": "En kort text om det.",
   "text.picture.note": "Bilden. Använd den som fil för en sprite.",

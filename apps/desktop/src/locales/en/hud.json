@@ -248,6 +248,7 @@
   "variable.play-hours.note": "Whole hours played on this save.",
   "variable.play-minutes-rest.note": "Minutes played after the last whole hour, 0 to 59.",
   "variable.file-number.note": "Which save file you play, 1 to 3.",
+  "variable.action.note": "1 when this button does the action: lift, talk, read, open.",
   "text.name.note": "The name, in the player's language.",
   "text.text.note": "A short text about it.",
   "text.picture.note": "Its picture. Use it as the file of a sprite.",

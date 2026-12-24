@@ -16,7 +16,7 @@ const heldBy = (
 ): Pick<HudMenuEntry, 'numbers' | 'texts'> => {
   if (!target || target.kind === 'none') return EMPTY;
   if (target.kind === 'action') {
-    return { numbers: { owned: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.action') } };
+    return { numbers: { owned: 1, action: 1 }, texts: { ...EMPTY.texts, name: i18n.t('profiles:controls.assignment.action') } };
   }
   if (target.kind === 'sword') return lists.gear?.find(({ id }) => id === 'sword') ?? EMPTY;
   const held = [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
