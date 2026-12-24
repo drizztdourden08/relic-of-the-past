@@ -24,8 +24,8 @@ const reachText = ({ core, live }: DropRun, { standAt }: GroundDrop): string => 
   const near = standNear(walkField(live, devTeleport.playState(core).world), live.ground, standAt);
   const barriers = near ? barriersBetween(live, near.position, standAt) : [];
   return near && barriers.length > 0
-    ? `out of walking reach: between it and ${near.position.x},${near.position.y}, the closest spot Link walks to, there is `
-      + barriers.join(' and ')
+    ? `out of walking reach: between it and ${near.position.x},${near.position.y}, the closest spot Link walks to, `
+      + `there is ${barriers.join(' and ')}`
     : NO_ROUTE;
 };
 

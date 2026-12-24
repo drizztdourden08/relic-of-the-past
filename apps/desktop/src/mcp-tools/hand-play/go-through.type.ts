@@ -17,4 +17,10 @@ interface CrossOutcome {
   transitions: number;
 }
 
-export type { CrossOutcome, CrossRequest, CrossStop };
+interface CrossRun {
+  frames: number;
+  transitions: number;
+  still: number;
+}
+
+export type { CrossOutcome, CrossRequest, CrossRun, CrossStop };

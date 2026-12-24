@@ -5,7 +5,6 @@ import { setMetaPath } from './paths';
 import { getSet } from './read';
 import { isSetHeader } from './rlang-format';
 
-/** The header a set travels with, its format raised when the stored one predates what the set holds. */
 const exportedHeader = async (files: FileStore, id: string): Promise<Uint8Array> => {
   const bytes = await files.readBytes(setMetaPath(id));
   if (!bytes) throw new Error(`Language set "${id}" was not found.`);

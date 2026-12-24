@@ -5,7 +5,6 @@ const HASH_PRIME = 0x01000193;
 
 const CYRILLIC_MIN_KNOWN = 16;
 
-/** The number of a redrawn glyph in the font of the Chief-NET Russian patch, with the character it shows. */
 const KNOWN_DRAWINGS: ReadonlyMap<number, string> = new Map([
   [0x3724732a, 'Б'], [0x5444e426, 'Г'], [0x5a9f94a8, 'Д'], [0x973d54db, 'Ж'], [0xf165ab79, 'И'], [0x6c861025, 'Й'],
   [0x559e474a, 'Л'], [0x8b4b79b3, 'М'], [0x9b21335e, 'П'], [0x964fcb60, 'У'], [0xe75b5e82, 'Ф'], [0x1771e480, 'Ц'],

@@ -2,11 +2,16 @@
 import { BOTTLE_LEAVE_COST, BOTTLE_SLOT, MENU_SLOT_COUNT, ROW_MOVES, SIDE_MOVES } from './menu-path.constants';
 import type { MenuGrid, MenuTrail } from './menu-path.type';
 
-const landing = ({ slots, owned }: MenuGrid, from: number, step: number): number => {
+const isOwnedAt = ({ slots, owned }: MenuGrid, at: number): boolean => {
+  const slot = slots[at];
+  return slot !== undefined && owned.has(slot);
+};
+
+const landing = (grid: MenuGrid, from: number, step: number): number => {
   let at = from;
   do {
     at = (at + step + MENU_SLOT_COUNT) % MENU_SLOT_COUNT;
-  } while (at !== from && !owned.has(slots[at]));
+  } while (at !== from && !isOwnedAt(grid, at));
   return at;
 };
 
@@ -25,7 +30,8 @@ const nextMenuButton = (grid: MenuGrid, from: number, to: number): string => {
   const open: MenuTrail[] = [{ at: start, first: null, cost: 0 }];
   while (open.length > 0) {
     open.sort((one, other) => one.cost - other.cost);
-    const [trail] = open.splice(0, 1);
+    const trail = open.shift();
+    if (!trail) break;
     if (trail.at === goal) return trail.first ?? 'Right';
     if (seen.has(trail.at)) continue;
     seen.add(trail.at);

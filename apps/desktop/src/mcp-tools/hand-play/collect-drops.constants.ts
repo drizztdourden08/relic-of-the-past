@@ -4,7 +4,6 @@ import type { WalkStop } from './hand-play.type';
 const ENDING_STOPS: readonly WalkStop[] = ['screen-changed', 'dialogue', 'menu', 'not-in-play', 'time-limit', 'core-stopped'];
 
 const PICKUP_WAIT_FRAMES = 120;
-// A heart from the top of a tree or a tall enemy takes about 300 frames to land.
 const FALL_WAIT_FRAMES = 420;
 const DROP_TRIES = 3;
 const DROP_MOVED_PX = 8;

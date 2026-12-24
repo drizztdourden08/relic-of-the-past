@@ -11,13 +11,19 @@ const plainChoicesOf = (values: RandomizerOptionsSnapshot['values']): Pick<Rando
   return plain as Pick<RandomizerOptionChoices, ChoiceField>;
 };
 
+const shopPricesOf = (values: RandomizerOptionsSnapshot['values']): RandomizerOptionChoices['shopPrices'] =>
+  Object.fromEntries(SHOP_PRICE_BLOCK_KEYS.flatMap((key) => {
+    const value = values[key];
+    return value === undefined ? [] : [[key, value] as const];
+  }));
+
 const choicesOfSnapshot = (snapshot: RandomizerOptionsSnapshot, seed: string): RandomizerOptionChoices => {
   const { values } = snapshot;
   const ponds = parsePondProfiles(values);
   const choices: RandomizerOptionChoices = {
     ...plainChoicesOf(values),
     shops: shopScopeOfValues(values, seed),
-    shopPrices: Object.fromEntries(SHOP_PRICE_BLOCK_KEYS.map((key) => [key, values[key]])),
+    shopPrices: shopPricesOf(values),
     capacityEnabled: capacityEnabledOf(values),
     capacity: parseCapacityProfile(values).profile,
     capacityProgressive: capacityProgressiveOf(values),

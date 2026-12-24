@@ -6,16 +6,16 @@ import { hasOwnMenuName } from './has-own-menu-name';
 import type { NameDraft, NameProblem } from './name-drafts.type';
 import { nameProblemOf } from './name-problem-of';
 
-const draftProblemOf = (
-  { form, text }: NameDraft, entry: NameEntry | null, reader: GlyphReader | null,
-): NameProblem | null => {
-  const { baseline = null } = entry ?? {};
-  if (form === BASE_FORM) {
-    if (text === baseline?.base || (text === '' && hasOwnMenuName(entry))) return null;
-    return nameProblemOf(text, reader);
-  }
-  if (text === '' || text === baseline?.forms?.[form]) return null;
-  return nameProblemOf(text, formReaderOf(form, reader));
+const isOriginalText = ({ form, text }: NameDraft, entry: NameEntry | null): boolean => {
+  const baseline = entry?.baseline;
+  if (form === BASE_FORM) return text === baseline?.base || (text === '' && hasOwnMenuName(entry));
+  return text === '' || text === baseline?.forms?.[form];
+};
+
+const draftProblemOf = (draft: NameDraft, entry: NameEntry | null, reader: GlyphReader | null): NameProblem | null => {
+  if (isOriginalText(draft, entry)) return null;
+  const { form, text } = draft;
+  return nameProblemOf(text, form === BASE_FORM ? reader : formReaderOf(form, reader));
 };
 
 export { draftProblemOf };

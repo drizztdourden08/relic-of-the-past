@@ -1,6 +1,4 @@
-/* @layer shared-game @kind data */
-
-/** Cyrillic letters a Latin font already draws, each with the letter that has the same shape. */
+/* @layer shared-game @kind constants */
 const CYRILLIC_TWINS: ReadonlyMap<string, string> = new Map([
   ['А', 'A'], ['В', 'B'], ['Е', 'E'], ['Ё', 'Ë'], ['І', 'I'], ['Ї', 'Ï'], ['Ј', 'J'], ['К', 'K'], ['М', 'M'], ['Н', 'H'],
   ['О', 'O'], ['Р', 'P'], ['С', 'C'], ['Ѕ', 'S'], ['Т', 'T'], ['Х', 'X'],

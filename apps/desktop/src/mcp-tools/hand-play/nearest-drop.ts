@@ -11,7 +11,6 @@ const isWorthWalk = ({ fate, tries, aimed, drop }: DropCase): boolean => {
   return tries === 0 || (tries < DROP_TRIES && pixelGap(aimed, drop.world) >= DROP_MOVED_PX);
 };
 
-// A step of the walk and a pixel of the fall take about the same time.
 const waitFor = ({ item, spot }: DropTarget): number => spot.steps + Math.max(0, item.drop.height);
 
 const nearestDrop = ({ core, live, watch }: DropRun): DropTarget | null => {

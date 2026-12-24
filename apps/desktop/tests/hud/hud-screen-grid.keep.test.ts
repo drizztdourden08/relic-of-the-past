@@ -10,6 +10,8 @@ const SCOPE = {
   key_current: 3, rupee_current: 245, rupee_max: 999, silver_arrows: 1, slot_count: 8,
 };
 
+const near = (value: number): number => expect.closeTo(value, 5) as number;
+
 describe('the shipped HUD keeps its corners and its button shapes', { tags: ['critical'] }, () => {
   const placed = layoutHud(layoutById('default') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
   const rect = (id: string) => placedById(placed, id)?.rect;
@@ -17,9 +19,7 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
   it('puts the screen at exactly the view and the three bands at their corners', () => {
     expect(rect('screen')).toEqual({ x: 0, y: 0, w: 398, h: 224 });
     expect(rect('vitals')).toEqual({ x: 8, y: 6, w: 70, h: 21 });
-    expect(rect('counts')).toEqual({
-      x: 8, y: expect.closeTo(208.8, 5), w: expect.closeTo(105, 5), h: expect.closeTo(11.2, 5),
-    });
+    expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(105), h: near(11.2) });
     expect(rect('buttons')).toEqual({ x: 337, y: 6, w: 55, h: 47 });
   });
 

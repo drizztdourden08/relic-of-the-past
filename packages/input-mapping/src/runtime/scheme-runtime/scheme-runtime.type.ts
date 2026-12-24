@@ -40,4 +40,4 @@ interface SchemeRuntime {
 
 type SchemeBindingsListener = (bindings: ModernBindings | null) => void;
 
-export type { MenuReader, MenuReading, ReleaseHold, SchemeBindingsListener, SchemeRuntime };
+export type { MenuReader, MenuReading, SchemeBindingsListener, SchemeRuntime };

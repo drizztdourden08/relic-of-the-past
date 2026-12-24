@@ -51,4 +51,4 @@ type EntryWords = {
   facts: FactWords;
 };
 
-export type { EntryWords, FactKey, FactWords, FitWords, NativeCode, NativeKind, SpeakerKind };
+export type { EntryWords, FactKey, FactWords, FitWords, NativeCode, SpeakerKind };

@@ -1,21 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import type { FloodFillResult, GridPos } from '@rotp/game-core';
 import { overworldOrigin } from '../flood/world-origin';
 import { SEAM_LANDINGS } from './hand-play.constants';
-import type { SpotTest } from './hand-play.type';
+import type { SeamLanding, SeamQuery } from './seam-landings.type';
 import { tilePixel } from './tile-pixel';
-
-interface SeamLanding {
-  screenIndex: number;
-  tile: GridPos;
-}
-
-interface SeamQuery {
-  from: number;
-  quarters: readonly number[];
-  transitions: FloodFillResult['transitions'];
-  canStand: SpotTest;
-}
 
 const seamLandings = ({ from, quarters, transitions, canStand }: SeamQuery): SeamLanding[] =>
   transitions.flatMap(({ row, col, edge }) => {

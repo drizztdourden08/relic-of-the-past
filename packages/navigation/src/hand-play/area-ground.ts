@@ -1,9 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import { GRID, TILE_PX } from './hand-play.constants';
+import { QUARTER_PX } from './area-ground.constants';
+import { GRID } from './hand-play.constants';
 import type { QuarterFlood, WalkGround } from './hand-play.type';
 import { isReached } from './is-reached';
-
-const QUARTER_PX = GRID * TILE_PX;
 
 const areaGround = (floods: readonly QuarterFlood[]): WalkGround => {
   const origin = {

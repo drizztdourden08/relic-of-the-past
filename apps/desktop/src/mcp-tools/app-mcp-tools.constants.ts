@@ -1,4 +1,4 @@
-/* @layer renderer-app @kind data */
+/* @layer renderer-app @kind constants */
 import { checkLocationTool } from './check-location-tool';
 import { currentScreenTool } from './current-screen-tool';
 import { exclusiveTool } from './dev-tools/exclusive-tool';

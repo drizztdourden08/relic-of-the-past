@@ -14,7 +14,6 @@ const drawnLetters = (input: GlyphIdentify): Map<number, string> => {
   return found;
 };
 
-/** The letters of a font known to hold Cyrillic, by glyph; empty for every other font. */
 const cyrillicGlyphs = (input: GlyphIdentify, keys: ReadonlyMap<string, string>): ReadonlyMap<number, string> => {
   const found = drawnLetters(input);
   if (found.size < CYRILLIC_MIN_KNOWN) return new Map();

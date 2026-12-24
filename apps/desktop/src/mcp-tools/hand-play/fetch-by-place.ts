@@ -11,8 +11,7 @@ import { placeSpot } from './place-spot';
 import { STOP_TEXTS } from './press-watch.constants';
 import { waitForPickup } from './wait-for-pickup';
 
-// A placement without keepSprites reloads the sprites outdoors, which deletes the drops.
-const placeFlags = (layer: TeleportReport['layer']): number =>
+const dropKeepingFlags = (layer: TeleportReport['layer']): number =>
   TELEPORT_FLAG.keepSprites | (layer === 'upper' ? TELEPORT_FLAG.layerUpper : TELEPORT_FLAG.layerLower);
 
 const goHome = (run: DropRun, { facing, layer }: TeleportReport, home: Point): Stranding | null => {
@@ -20,7 +19,7 @@ const goHome = (run: DropRun, { facing, layer }: TeleportReport, home: Point): S
   const halt = dropHalt(run);
   const refusal = halt
     ? STOP_TEXTS[halt]
-    : placeOnScreen({ core, live, point: home, facing, flags: placeFlags(layer) });
+    : placeOnScreen({ core, live, point: home, facing, flags: dropKeepingFlags(layer) });
   return refusal ? { home, reason: refusal } : null;
 };
 
@@ -28,7 +27,7 @@ const fetchByPlace = async (run: DropRun, item: DropCase): Promise<Stranding | n
   const { core, live, watch } = run;
   const before = devTeleport.playState(core);
   const home = homeSpot(live, before.world);
-  const flags = placeFlags(item.drop.floor);
+  const flags = dropKeepingFlags(item.drop.floor);
   const spot = home && placeSpot(run, item.drop, flags);
   if (!home || !spot) {
     item.reason = home ? NO_PLACE_SPOT : NO_HOME;
