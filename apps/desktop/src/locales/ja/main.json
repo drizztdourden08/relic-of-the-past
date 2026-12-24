@@ -3,7 +3,6 @@
   "documents.tooLarge": "ファイルがパックの上限を超えています",
   "hub.signIn.cannotStore": "このシステムではサインイン情報を暗号化して保持できません。",
   "hub.token.noContext": "サインインストアの準備がまだできていません。",
-  "hub.unreachable": "現在Hookshopに接続できません。接続を確認してもう一度お試しください。",
   "hub.requestFailed": "リクエストに失敗しました ({status})",
   "msu.optimize.noManifest": "このパックにはスロットに割り当てられたものがないため、変換するものがありません。",
   "msu.optimize.toolMissing": "オーディオツールがインストールされていないため、測定も変換もできません。",
@@ -35,5 +34,11 @@
   "storage.installedLocked": "「{name}」はフックショップからインストールされた読み取り専用です。変更するには複製してください。",
   "ffmpeg.lookupFailed": "ffmpeg のリリースを確認できませんでした(HTTP {status})。",
   "ffmpeg.assetMissing": "ffmpeg のリリースに {asset} が含まれなくなりました。",
-  "ffmpeg.digestMissing": "{asset} の sha256 ダイジェストが公開されていません。"
+  "ffmpeg.digestMissing": "{asset} の sha256 ダイジェストが公開されていません。",
+  "hookshop.unreachable": "現在フックショップに接続できません。接続を確認して、もう一度お試しください。",
+  "store.copyNotAllowed": "ライセンス{license}ではコピーが許可されていません。",
+  "store.copyUnknownLicense": "アプリが把握していないライセンスのため、コピーは許可されません。",
+  "store.duplicateFailed": "「{name}」を複製できませんでした。詳細はログにあります。",
+  "store.installFailed": "このダウンロードをインストールできませんでした。詳細はログにあります。",
+  "store.uninstallFailed": "この項目を削除できませんでした。詳細はログにあります。"
 }

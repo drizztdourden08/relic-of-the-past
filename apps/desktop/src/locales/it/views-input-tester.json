@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Come dobbiamo citare la segnalazione?",
   "user.additionalInfo": "Informazioni aggiuntive",
   "user.additionalHint": "Cosa è successo? Quali pulsanti o stick sono coinvolti?",
-  "user.debugNote": "Le stesse info di debug di app/SO/hardware allegate alle normali segnalazioni di bug sono incluse automaticamente."
+  "user.debugNote": "Le stesse info di debug di app/SO/hardware allegate alle normali segnalazioni di bug sono incluse automaticamente.",
+  "card.report": "Segnala che questo controller non funziona",
+  "rumble.sword-hit": "Colpo di spada"
 }

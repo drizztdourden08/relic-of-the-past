@@ -10,7 +10,7 @@
   "follower.superBomb": "Acompanhante: Super bomba",
   "follower.unmapped": "Acompanhante: n.º {id}",
   "follower.unmappedDetail": "ID de acompanhante não mapeado",
-  "bigKey": "Chave mestra em posse",
+  "bigKey": "Chave grande em posse",
   "smallKeys": "{count, plural, one {# chave pequena} other {# chaves pequenas}}",
   "state.waking": "Acordando na cama",
   "state.asleep": "Dormindo na cama",

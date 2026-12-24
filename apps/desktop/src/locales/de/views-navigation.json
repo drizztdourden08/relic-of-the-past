@@ -70,7 +70,7 @@
   "panel.unreachable": "{count} unerreichbar",
   "panel.tag": "Tag 0x{hex}",
   "panel.group": "{title} ({count})",
-  "panel.group.checks": "Prüfungen",
+  "panel.group.checks": "Checks",
   "panel.group.locks": "Schlösser & Barrieren",
   "panel.group.triggers": "Auslöser",
   "panel.group.other": "Nicht zugeordnet",

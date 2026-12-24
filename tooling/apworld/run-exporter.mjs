@@ -11,7 +11,7 @@ const runExporter = async () => {
     const {
       exportRotpWorld, setExportOptionMessages, AP_GAME, AP_WORLD_VERSION, SUPPORTED_AP_VERSIONS,
     } = await server.ssrLoadModule(BARREL);
-    setExportOptionMessages(JSON.parse(readFileSync(EN_RANDOMIZER_MESSAGES, 'utf8')));
+    setExportOptionMessages(Object.assign({}, ...EN_RANDOMIZER_MESSAGES.map((file) => JSON.parse(readFileSync(file, 'utf8')))));
     return {
       files: exportRotpWorld(),
       game: AP_GAME,

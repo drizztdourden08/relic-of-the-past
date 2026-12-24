@@ -1,17 +1,24 @@
 /* @layer shared-game @kind logic */
+import { createI18n } from '@drizztdourden08/brock-core/i18n';
 import { exportOptionTextHolder } from './export-option-text-holder';
-import { NAMESPACE_PREFIXES } from './set-export-option-messages.constants';
+import { optionTextHolder } from './option-text-holder';
+import { EXPORT_LOCALE, EXPORT_NAMESPACES } from './set-export-option-messages.constants';
+import type { OptionTextResolver } from './option-text.type';
 
-const bareKeyOf = (key: string): string => {
-  const prefix = NAMESPACE_PREFIXES.find((candidate) => key.startsWith(candidate));
-  return prefix === undefined ? key : key.slice(prefix.length);
+/** A parameter can be a name that reads the screen's resolver, so that one answers in English while an export text is filled. */
+const filledWith = (english: OptionTextResolver): OptionTextResolver => (text) => {
+  const onScreen = optionTextHolder.resolve;
+  optionTextHolder.resolve = english;
+  try {
+    return english(text);
+  } finally {
+    optionTextHolder.resolve = onScreen;
+  }
 };
 
 const setExportOptionMessages = (english: Readonly<Record<string, string>>): void => {
-  exportOptionTextHolder.resolve = (text) => {
-    if (typeof text === 'string') return text;
-    return english[bareKeyOf(text.key)] ?? text.key;
-  };
+  const layers = EXPORT_NAMESPACES.map((namespace) => ({ locale: EXPORT_LOCALE, namespace, messages: english }));
+  exportOptionTextHolder.resolve = filledWith(createI18n({ base: EXPORT_LOCALE, layers }).text);
 };
 
 export { setExportOptionMessages };

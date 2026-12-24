@@ -568,7 +568,7 @@
   "preview.state.all-items": "アイテム全部",
   "preview.state.no-items": "アイテムなし",
   "preview.state.menu": "メニュー表示中",
-  "preview.armor": "防御",
+  "preview.armor": "服",
   "preview.armor.hint": "リンクの服と追加防御(%)です。ハートの防御色を確かめられます。",
   "preview.extra-armor": "追加防御(%)",
   "preview.values": "設定した値",

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { LocationKey, Placement, PhysicalPlan, ForeignItemOf, SessionReceiptTexts } from '@rotp/randomizer';
+import type { LocationKey, Placement, PhysicalPlan, ReceiptTextSources, SessionReceiptTexts } from '@rotp/randomizer';
 import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
@@ -15,12 +15,13 @@ const ownLocations = (placement: Placement): Placement['locations'] =>
   Object.fromEntries(Object.entries(placement.locations).filter(([, item]) => !isForeignItem(item)));
 
 const startSessionReceiptTexts = (
-  plan: PhysicalPlan, placement: Placement, tag: string, foreignItemOf?: ForeignItemOf,
+  plan: PhysicalPlan, placement: Placement, tag: string, sources: Omit<ReceiptTextSources, 'countOf'>,
 ): SessionReceiptTexts => {
   const { stats } = placement;
   const locations = ownLocations(placement);
-  const textsFor = (completed: ReadonlySet<LocationKey>) => buildPlanReceiptTexts(plan, placement,
-    receiptCountsOf({ locations, keyDropShuffle: stats.keyDropShuffle, completed }), foreignItemOf);
+  const textsFor = (completed: ReadonlySet<LocationKey>) => buildPlanReceiptTexts(plan, placement, {
+    ...sources, countOf: receiptCountsOf({ locations, keyDropShuffle: stats.keyDropShuffle, completed }),
+  });
   const first = textsFor(completedKeysOf(getCompletedChecks()));
   const messageIds = setSessionReceiptMessages(first.lines);
   let lastKeys = first.lines.map(receiptLineKey);

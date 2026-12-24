@@ -15,7 +15,7 @@
   "haptics.damage-taken.description": "Trilling die meeschaalt met de schade als de speler gewond raakt (sterker bij meer schade)",
   "section.haptics-actions.title": "Items en beweging",
   "haptics.item-use.label": "Itemgebruik",
-  "haptics.item-use.description": "Trilling bij het gebruik van items (hamer, hookshot, bommen, medaillons, staven, enz.)",
+  "haptics.item-use.description": "Trilling bij het gebruik van items (hamer, enterhaak, bommen, medaillons, staven, enz.)",
   "haptics.dash-vibration.label": "Sprinttrilling",
   "haptics.dash-vibration.description": "Ritmische stapttrilling tijdens het rennen met de Pegasus-laarzen",
   "haptics.environmental-effects.label": "Omgevingseffecten",

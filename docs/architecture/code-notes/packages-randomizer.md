@@ -924,9 +924,9 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/foreign-items/receipt-jump-text.ts
 
-- The session line for a capacity upgrade addressed by its virtual receive id, the form the delivery labels and grant logs hold, for example "Explosives +2 tiers" or "Wallet +500 rupees".
+- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer:receipt-jump.*`), so it follows the app language, not the language of the game's text.
 - The step families carry the jump in the id; a wallet slot resolves through the session's jump table (the same table the core climbs by), so the text can never disagree with the grant.
-- Never a running total: see capacity-jump-text.ts. A progressive id carries no jump of its own, so its label names the next planned step.
+- Never a running total: see receipt-jump-message.ts. A progressive id carries no jump of its own, so its label names the next planned step.
 - Undefined for a non upgrade id or an unarmed wallet slot.
 
 ## packages/randomizer/src/generate.ts
@@ -968,9 +968,9 @@ The lines of a fixed-jump capacity plan (the progressive switch off). A fixed it
 - `messageId` is the pre-rendered line's message id in the session dialogue.
 - The session layer composes the entries from the family plans; this module is the ccall surface only.
 
-## packages/randomizer/src/receipt-text/capacity-jump-text/
+## packages/randomizer/src/foreign-items/receipt-jump-message.ts
 
-The jump one capacity upgrade performs, as receipt text. A receipt shows the jump and never a running total: collection order depends on the route, so "now 35" is true for one of the many orders a seed can be walked in while "2 tiers" is true in all of them. The counted families' tier values are uneven (the last tier is +10, the others +5), so a value label would change meaning with position; a tier count does not. The wallet ladder is uniform (100 rupees per step), so its jump is shown in rupees. The family label comes from the capacity model, never a game name.
+The jump one capacity upgrade performs, as receipt text. A receipt shows the jump and never a running total: collection order depends on the route, so "now 35" is true for one of the many orders a seed can be walked in while "2 tiers" is true in all of them. The counted families' tier values are uneven (the last tier is +10, the others +5), so a value label would change meaning with position; a tier count does not. The wallet ladder is uniform (100 rupees per step), so its jump is shown in rupees. The family label is the same word the capacity options show, never a game name.
 
 ## packages/randomizer/src/receipt-text/capacity-rung-lines.ts
 

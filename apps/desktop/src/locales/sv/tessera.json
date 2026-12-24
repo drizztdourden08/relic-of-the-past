@@ -811,5 +811,8 @@
   "table.groupedLine": "Grupperat efter: {labels}",
   "records.alsoHolds": "Innehåller även, oredigerat: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Släpp en fil som slutar på {types}."
+  "paths.notType": "Släpp en fil som slutar på {types}.",
+  "common.sending": "Skickar",
+  "stepper.complete": "Slutfört",
+  "stepper.notStarted": "Ej påbörjad"
 }

@@ -3,7 +3,7 @@ export { buildWorld } from '../../world/build-world';
 export { createCollectionState } from '../../world/collection-state';
 export type { CollectionState, Holding } from '../../world/collection-state';
 export { itemKeyName, itemKeyOfName } from '../../world/display-names/item-key-name';
-export { locationDisplayName } from '../../world/display-names/location-display-name';
+export { locationDisplayName, pondRungOf } from '../../world/display-names/location-display-name';
 export { actTokensOf } from '../../world/events/event-gates';
 export { WORLD_EVENT_IDS } from '../../world/events/story-events.constants';
 export { deliverableListsOf, deliverableSetsOf } from '../../world/fill/deliverable-lists';

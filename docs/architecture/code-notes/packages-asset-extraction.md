@@ -21,6 +21,7 @@ Facts about `packages/asset-extraction` that the code cannot say on its own. Eac
   - v2: one more template line after those, the archery host's refusal (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/archery_host.c`).
   - v3: eight more after that, a shelf's refusal per non-rupee currency (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_refusal.c`).
   - v4: one more after those, a shelf's thanks over a purchase's hold-up (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_overrides.c`).
+  - v9: the template lines follow the set's language (`packages/asset-extraction/src/text/data/randomizer-templates/template-translations.constants.ts`).
 
 ## packages/asset-extraction/src/buffer/index.ts
 
@@ -649,9 +650,19 @@ Named ROM addresses used by asset extraction, which replace magic numbers from t
 - Randomizer template lines are appended after the 397 canonical vanilla dialogue lines at bake time (build-language-entry), never persisted into a pack's dialogue.txt, so every language entry gains them on its next compile whenever the pack was extracted.
 - The order is a frozen contract with the C side: `kReceiptMsg_*` and `kRandomizerMsg_*` in `core/game-hooks/game_hooks.h` index these lines as dialogue message id 397 plus position. Append new templates at the end only, and bump CURRENT_BAKE_VERSION (packages/asset-extraction/src/bake-version) so cached blobs are recompiled.
 - The game's text engine has no runtime string substitution (only the player name and preloaded digit commands), so these are fixed context-class lines, not per-item text.
-- The character set is restricted to letters, digits, space and `.,!?`, the intersection of every language's alphabet, so the fallback text encodes under every encoder. `[1]`, `[2]` and `[3]` select the box's three lines and are commands both encoders share, so a line long enough to wrap says where it breaks.
+- The English list is restricted to letters, digits, space and `.,!?`, the intersection of every language's alphabet, so the fallback text encodes under every encoder. `[1]`, `[2]` and `[3]` select the box's three lines and are commands both encoders share, so a line long enough to wrap says where it breaks.
 - Lines in order: generic (an overridden chest with no richer class), progressive (one tier of a multi-tier family), dungeon item (key, big key, palace bitmask trio), delivered (granted by the delivery queue), online (sent by another player in a shared game); then the archery host refusing a fee for a game that could not be played (archery_host.c); then shelves refusing a price the player cannot pay, one line per non-rupee currency (shop_refusal.c), where the five bottled ones follow the bottle slot values the game stores, 3 to 7, so the core indexes them by the value a bottle price demands; then a shelf's thanks over the hold-up of what was bought (shop_overrides.c), which names nothing because the item is already in the player's hands.
-- TEMPLATE_TRANSLATIONS holds per-language translations keyed by language code, each in the same order and length as the fallback list. None exist yet; a translated language adds its entry and the bake picks it up.
+
+## packages/asset-extraction/src/text/data/randomizer-templates/template-translations.constants.ts
+
+- One list per language, in the order of the English list. The type is mapped from that list, so a missing line or language does not compile. Japanese has its own list in `packages/asset-extraction/src/japanese/entry/japanese-templates.constants.ts`.
+- A player sees these lines on any set: shelf refusals and a shelf's thanks are always baked lines, and the receipt lines among them show when the session cannot compose its own.
+- Each row between two row commands fits the box's 164 px.
+- `template-language-of.constants.ts` picks the language by set id first, then by base code, because a set built on the US base keeps `us` as its base.
+
+## packages/asset-extraction/src/text/data/randomizer-templates/encodable-templates.ts
+
+- A line with a letter that neither the alphabet nor the set's extra letters can encode falls back to English, one line at a time. The set's own letters are collected over its dialogue and these lines together (`packages/languages/src/messages/compile/compile-set.ts`).
 
 ## packages/asset-extraction/src/text/dialogue-decoder/decode-strings-with-config.ts
 

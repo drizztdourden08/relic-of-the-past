@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}-gono",
   "elements.pointLight": "Luz pontual",
   "elements.areaLight": "Luz de área",
-  "elements.empty": "Nenhum elemento nesta tela"
+  "elements.empty": "Nenhum elemento nesta tela",
+  "heightLevels.low": "Baixo",
+  "heightLevels.mid": "Médio",
+  "heightLevels.high": "Alto",
+  "heightLevels.wall": "Parede"
 }

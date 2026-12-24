@@ -75,7 +75,7 @@
   "section.hud-main.title": "Haupt-HUD",
   "hud-heart-mode.label": "Herzstil",
   "hud-heart-mode.description": "Wie Lebensherzen gezeichnet werden. Weich füllt Teilherzen allmählich statt in 4 Schritten.",
-  "hud-magic-mode.label": "Magieanzeige",
+  "hud-magic-mode.label": "Magieleiste",
   "hud-magic-mode.description": "Wie die Magieleiste dargestellt wird. Exakt zeigt den wahren Wert statt auf 1/8 zu runden.",
   "hud-count-layout.label": "Zähler-Layout",
   "hud-count-layout.description": "Position der Zähler für Rubine, Bomben, Pfeile und Schlüssel relativ zum Bildschirm.",

@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Status, Box, Checkbox, Text } from '@drizztdourden08/tessera/primitives';
 import { ValueTag } from '@drizztdourden08/tessera/composites';
+import { POSITION_LABELS, SHOP_NAMES } from '../behavior/shop-labels.constants';
 import type { ShopSlotCardProps } from '../ShopSlotsBlock.type';
 import './ShopSlotCard.css';
 
@@ -12,8 +13,9 @@ const stateOf = (disabled: boolean, noneOn: boolean): string => {
 
 const ShopSlotCard = (props: ShopSlotCardProps) => {
   const { card, disabled, readout = false, onSlotChange } = props;
-  const { name, stock, offByDefault, slots, noneOn } = card;
+  const { id, name, stock, offByDefault, slots, noneOn } = card;
   const t = useT();
+  const text = useText();
 
   return (
     <Box
@@ -23,7 +25,7 @@ const ShopSlotCard = (props: ShopSlotCardProps) => {
       data-empty={noneOn ? '' : undefined}
     >
       <Box className="shop-slot-card__head">
-        <Text className="shop-slot-card__title">{name}</Text>
+        <Text className="shop-slot-card__title">{text(SHOP_NAMES[id] ?? name)}</Text>
         {offByDefault && (
           <Status className="shop-slot-card__badge">{t('compounds:shop-slots-block.off-by-default')}</Status>
         )}
@@ -34,7 +36,7 @@ const ShopSlotCard = (props: ShopSlotCardProps) => {
           <ValueTag
             key={slot.key}
             className="shop-slot-card__slot shop-slot-card__slot--readout"
-            label={slot.label}
+            label={text(POSITION_LABELS[slot.label] ?? slot.label)}
             value={slot.checked}
             compact
           />
@@ -42,7 +44,7 @@ const ShopSlotCard = (props: ShopSlotCardProps) => {
           <Checkbox
             key={slot.key}
             className="shop-slot-card__slot"
-            label={slot.label}
+            label={text(POSITION_LABELS[slot.label] ?? slot.label)}
             checked={slot.checked}
             disabled={disabled || onSlotChange === undefined}
             onChange={(next) => onSlotChange?.(slot.canonicalIndex, next)}

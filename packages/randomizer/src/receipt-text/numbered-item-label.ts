@@ -2,39 +2,40 @@
 import { itemKeyOfName } from '../world/display-names/item-key-name';
 import { primary } from './highlight-markup/primary';
 import { countClassOf } from './receipt-counts';
+import { completesHeart } from './receipt-flavour/completes-heart';
 import { DUNGEON_ITEM_RE, PIECES_PER_HEART, PROGRESSIVE_PREFIX } from './receipt-text.constants';
+import { ENGLISH_VOICE, fillText, itemText } from './receipt-voice';
 import type { ReceiptCount } from './receipt-counts';
+import type { ReceiptVoice } from './receipt-voice';
 
-const ofTotal = (count: ReceiptCount): string => `(${count.ordinal} of ${count.total})`;
-
-const heartPieceLabel = (itemName: string, count: ReceiptCount): string => {
-  const towardNext = ((count.ordinal - 1) % PIECES_PER_HEART) + 1;
-  const quarter = towardNext === PIECES_PER_HEART
-    ? `${PIECES_PER_HEART} of ${PIECES_PER_HEART}, a whole heart`
-    : `${towardNext} of ${PIECES_PER_HEART} to a heart`;
-  return `${primary(itemName)} (${quarter}, ${count.ordinal} of ${count.total})`;
+const shownNameOf = (itemName: string, isTiered: boolean, voice: ReceiptVoice): string => {
+  if (voice.nameOf !== undefined) return itemText(itemName, voice);
+  if (isTiered) return itemName.slice(PROGRESSIVE_PREFIX.length);
+  return itemName.replace(DUNGEON_ITEM_RE, '$1 of $2');
 };
 
-const triforceLabel = (itemName: string, count: ReceiptCount): string =>
-  (count.required === undefined
-    ? `${primary(itemName)} ${ofTotal(count)}`
-    : `${primary(itemName)} (${count.ordinal} of ${count.required}, ${count.total} available)`);
+const templateOf = (countClass: string | undefined, count: ReceiptCount, voice: ReceiptVoice): string => {
+  const { labels } = voice.texts;
+  if (countClass === 'heart-piece') {
+    return completesHeart(count) ? labels.wholeHeart : labels.heartPiece;
+  }
+  if (countClass === 'triforce' && count.required !== undefined) return labels.triforceGoal;
+  return countClass?.startsWith('progressive:') ? labels.tier : labels.counted;
+};
 
-const numberedItemLabel = (itemName: string, count: ReceiptCount | undefined): string => {
-  const dungeonItem = DUNGEON_ITEM_RE.exec(itemName);
-  if (dungeonItem !== null) {
-    const [, base, dungeon] = dungeonItem;
-    const name = primary(`${base} of ${dungeon}`);
-    return count === undefined ? name : `${name} ${ofTotal(count)}`;
-  }
-  if (count === undefined) return primary(itemName);
+const numberedItemLabel = (
+  itemName: string, count: ReceiptCount | undefined, voice: ReceiptVoice = ENGLISH_VOICE,
+): string => {
+  if (count === undefined) return primary(shownNameOf(itemName, false, voice));
   const countClass = countClassOf(itemKeyOfName(itemName));
-  if (countClass === 'heart-piece') return heartPieceLabel(itemName, count);
-  if (countClass === 'triforce') return triforceLabel(itemName, count);
-  if (countClass?.startsWith('progressive:')) {
-    return `${primary(itemName.slice(PROGRESSIVE_PREFIX.length))} tier ${count.ordinal} of ${count.total}`;
-  }
-  return `${primary(itemName)} ${ofTotal(count)}`;
+  const isTiered = countClass?.startsWith('progressive:') ?? false;
+  return fillText(templateOf(countClass, count, voice), {
+    item: primary(shownNameOf(itemName, isTiered, voice)),
+    ordinal: String(count.ordinal),
+    total: String(count.total),
+    required: String(count.required),
+    step: String(((count.ordinal - 1) % PIECES_PER_HEART) + 1),
+  });
 };
 
 export { numberedItemLabel };

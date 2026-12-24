@@ -2,7 +2,6 @@
   "account.signIn": "Accedi",
   "account.openSite": "Apri sul sito",
   "signIn.lead": "Accedi per sfogliare e installare i pacchetti.",
-  "catalog.unavailable": "Hookshop non è disponibile in questa versione dell'app.",
   "highlight.label": "Sentri, la mascotte di Relic of the Past, tira a sé una borsa del negozio con il rampino",
   "signIn.waitingLink": "Accedi per installare il pacchetto scelto.",
   "signIn.browser": "Accedi con il browser",
@@ -40,5 +39,6 @@
   "screen.group.catalogue": "Catalogo",
   "screen.group.mine": "Su questo computer",
   "kind.names": "Pacchetto di nomi",
+  "unavailable": "L'Hookshop non è disponibile in questa versione dell'app.",
   "kind.hud": "Pacchetto HUD"
 }

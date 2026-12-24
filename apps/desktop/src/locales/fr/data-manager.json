@@ -50,7 +50,7 @@
   "option-tabs.items": "Objets",
   "option-tabs.minigames": "Mini-jeux",
   "option-tabs.panel": "options du randomizer",
-  "option-tabs.pond": "Fontaines de fées",
+  "option-tabs.pond": "Fontaines des fées",
   "option-tabs.pool": "Réserve d'objets",
   "option-tabs.shops": "Boutiques",
   "option-tabs.timer": "Minuteur",
@@ -92,7 +92,7 @@
   "profile-detail.randomizer.title-all": "Toutes les options",
   "profile-detail.randomizer.title-changed": "Options modifiées par rapport à la valeur par défaut",
   "profile-detail.run.archipelia": "Archipelia",
-  "profile-detail.run.death-link": "Death Link",
+  "profile-detail.run.death-link": "DeathLink",
   "profile-detail.run.local": "Local",
   "profile-detail.run.name": "Nom",
   "profile-detail.run.none": "Aucun",
@@ -440,5 +440,6 @@
   "package-names.save": "Ajouter à mes packs de noms",
   "package-names.default-title": "Noms de {name}",
   "package-names.exported": "{name} exporté.",
-  "package-names.saved": "\"{name}\" ajouté aux packs de noms."
+  "package-names.saved": "\"{name}\" ajouté aux packs de noms.",
+  "lobby.seats-free": "{free} places libres sur {total}"
 }

@@ -5,16 +5,18 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { GroupTree } from '@drizztdourden08/tessera/composites';
 import type { TreeNode } from '@drizztdourden08/tessera/composites';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-import { groupValueLabel } from '@rotp/game-data';
 import type { GroupNode } from '@rotp/game-data';
+import { groupValueText } from '@app/game/record-text';
 import type { CheckBatch, TrackerGroupTreeProps } from '../ChecksTracker.type';
 import { CheckList } from './CheckList';
 import { GroupCounts } from './GroupCounts';
 import './TrackerGroupTree.css';
 
+const dimensionOf = (key: string): string => key.slice(0, Math.max(key.indexOf(':'), 0));
+
 const toTreeNode = (node: GroupNode, text: (value: Text) => string): TreeNode<CheckBatch> => ({
   key: node.key,
-  label: text(groupValueLabel(node.label)),
+  label: text(groupValueText(dimensionOf(node.key), node.label)),
   meta: <GroupCounts stats={node.stats} />,
   children: node.children.map((child) => toTreeNode(child, text)),
   items: node.checks.length > 0 ? [{ key: node.key, checks: node.checks }] : [],

@@ -130,7 +130,7 @@
   "rom.buttons.import": "Importa",
   "rom.file.rom-file": "File ROM",
   "rom.kind.kind-of-rom": "Tipo di ROM",
-  "rom.lane.gba-description": "La versione Game Boy Advance. Facoltativa; aggiunge il sotterraneo extra.",
+  "rom.lane.gba-description": "La versione Game Boy Advance. Facoltativa; aggiunge il dungeon extra.",
   "rom.lane.gba-drop-hint": ".gba, o archivio compresso (.zip, .7z, .rar)",
   "rom.lane.gba-drop-label": "Trascina qui il file supplementare",
   "rom.lane.gba-placeholder": "Incolla URL di download del supplemento...",

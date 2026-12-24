@@ -29,7 +29,7 @@
   "documents.recovery.discard": "Scarta",
   "documents.recovery.later": "Più tardi",
   "documents.recovery.unnamed": "Un documento",
-  "documents.recovery.message": "{name} ha modifiche non salvate. Sono state conservate {date}.{waiting, plural, =0 {} other { Dopo questo se ne possono recuperare altri #.}}",
+  "documents.recovery.message": "{name} ha modifiche non salvate. Sono state conservate {date}.{waiting, plural, =0 {} one { Dopo questo se ne può recuperare un altro.} other { Dopo questo se ne possono recuperare altri #.}}",
   "documents.folder.placeholder": "Nessuna cartella scelta",
   "documents.folder.roots": "Cartelle del progetto",
   "documents.folder.notFolder": "Trascina una cartella",
@@ -195,5 +195,5 @@
   "perf.process.labelWindow": "{name} {pid} (finestra {window})",
   "perf.process.value": "{cpu}% CPU, {memory}",
   "perf.window.label": "Finestra widget {id}",
-  "perf.window.value": "{visible, select, true {visibile} other {nascosta}}, {sync, select, true {sincronizzata} other {indipendente}}, {others, plural, =0 {non agganciata} other {agganciata ad altre #}}"
+  "perf.window.value": "{visible, select, true {visibile} other {nascosta}}, {sync, select, true {sincronizzata} other {indipendente}}, {others, plural, =0 {non agganciata} one {agganciata a # altra} other {agganciata ad altre #}}"
 }

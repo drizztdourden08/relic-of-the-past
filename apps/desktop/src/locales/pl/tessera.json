@@ -811,5 +811,8 @@
   "table.groupedLine": "Grupowanie wg: {labels}",
   "records.alsoHolds": "Zawiera też, bez edycji: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Upuść plik z rozszerzeniem: {types}."
+  "paths.notType": "Upuść plik z rozszerzeniem: {types}.",
+  "common.sending": "Wysyłanie",
+  "stepper.complete": "Ukończone",
+  "stepper.notStarted": "Nierozpoczęte"
 }

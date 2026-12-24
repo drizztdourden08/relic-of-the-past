@@ -3,7 +3,6 @@
   "documents.tooLarge": "Plik jest większy, niż może być paczka",
   "hub.signIn.cannotStore": "Ten system nie może przechowywać logowania w postaci szyfrowanej.",
   "hub.token.noContext": "Magazyn logowania nie jest jeszcze gotowy.",
-  "hub.unreachable": "Nie można teraz połączyć się z Hookshopem. Sprawdź połączenie i spróbuj ponownie.",
   "hub.requestFailed": "Żądanie nie powiodło się ({status})",
   "msu.optimize.noManifest": "Nic w tej paczce nie jest przypisane do slotu, więc nie ma czego konwertować.",
   "msu.optimize.toolMissing": "Narzędzie audio nie jest zainstalowane, więc nic nie da się zmierzyć ani przekonwertować.",
@@ -35,5 +34,11 @@
   "storage.installedLocked": "\"{name}\" jest zainstalowany z Hookshopu i działa tylko do odczytu. Zduplikuj go, aby go zmienić.",
   "ffmpeg.lookupFailed": "Nie udało się sprawdzić wydania ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "Wydanie ffmpeg nie udostępnia już {asset}.",
-  "ffmpeg.digestMissing": "Nie opublikowano sumy sha256 dla {asset}."
+  "ffmpeg.digestMissing": "Nie opublikowano sumy sha256 dla {asset}.",
+  "hookshop.unreachable": "Nie można teraz połączyć się z Hookshop. Sprawdź połączenie i spróbuj ponownie.",
+  "store.copyNotAllowed": "Jego licencja, {license}, nie zezwala na kopie.",
+  "store.copyUnknownLicense": "Jego licencja nie jest jedną z tych, które zna aplikacja, więc nie zezwala na kopie.",
+  "store.duplicateFailed": "Nie udało się zduplikować \"{name}\". Szczegóły są w dzienniku.",
+  "store.installFailed": "Nie udało się zainstalować tego pobranego pliku. Szczegóły są w dzienniku.",
+  "store.uninstallFailed": "Nie udało się usunąć tego elementu. Szczegóły są w dzienniku."
 }

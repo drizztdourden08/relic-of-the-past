@@ -40,5 +40,7 @@
   "user.namePlaceholder": "Hur ska vi ange dig som upphov till rapporten?",
   "user.additionalInfo": "Extra information",
   "user.additionalHint": "Vad hände? Vilka knappar eller spakar påverkas?",
-  "user.debugNote": "Samma app-/OS-/hårdvarufelsökningsinfo som bifogas vanliga buggrapporter tas med automatiskt."
+  "user.debugNote": "Samma app-/OS-/hårdvarufelsökningsinfo som bifogas vanliga buggrapporter tas med automatiskt.",
+  "card.report": "Rapportera att handkontrollen inte fungerar",
+  "rumble.sword-hit": "Svärdsträff"
 }

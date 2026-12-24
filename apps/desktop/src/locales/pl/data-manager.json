@@ -50,7 +50,7 @@
   "option-tabs.items": "Przedmioty",
   "option-tabs.minigames": "Minigry",
   "option-tabs.panel": "opcje randomizera",
-  "option-tabs.pond": "Wróżkowe stawy",
+  "option-tabs.pond": "Wróżkowe fontanny",
   "option-tabs.pool": "Pula przedmiotów",
   "option-tabs.shops": "Sklepy",
   "option-tabs.timer": "Zegar",
@@ -92,7 +92,7 @@
   "profile-detail.randomizer.title-all": "Każda opcja",
   "profile-detail.randomizer.title-changed": "Opcje zmienione względem domyślnych",
   "profile-detail.run.archipelia": "Archipelia",
-  "profile-detail.run.death-link": "Death Link",
+  "profile-detail.run.death-link": "DeathLink",
   "profile-detail.run.local": "Lokalnie",
   "profile-detail.run.name": "Nazwa",
   "profile-detail.run.none": "Brak",
@@ -164,7 +164,7 @@
   "rom-manager.new-rom": "Nowy ROM",
   "rom-manager.no-file": "Nie wybrano pliku",
   "rom-manager.not-attached": "Niedołączony",
-  "rom-manager.not-attached-to-any-base": "Jeszcze niedołączony do żadnego cartridge'a bazowego",
+  "rom-manager.not-attached-to-any-base": "Jeszcze niedołączony do żadnego kartridża bazowego",
   "rom-manager.rom-info-not-available": "Informacje o ROM-ie niedostępne",
   "rom-manager.rom-manager": "Menedżer ROM-ów",
   "rom-manager.select-a-rom-to-view": "Wybierz ROM, aby zobaczyć szczegóły",
@@ -383,7 +383,7 @@
   "names-packs.title": "Pakiety nazw",
   "names-packs.package": "Spakuj nazwy",
   "names-packs.none": "Nie ma jeszcze pakietu nazw.",
-  "names-packs.meta": "{languages} · {count, plural, one {# nazwa} few {# nazwy} other {# nazw}}",
+  "names-packs.meta": "{languages} · {count, plural, one {# nazwa} few {# nazwy} many {# nazw} other {# nazw}}",
   "names-packs.delete-title": "Usuń pakiet nazw",
   "names-packs.delete-message": "Usunąć \"{name}\"? Profile, które go używają, wrócą do własnych nazw.",
   "names-packs.builtin": "Wbudowany",
@@ -440,5 +440,6 @@
   "package-names.save": "Dodaj do moich pakietów nazw",
   "package-names.default-title": "Nazwy {name}",
   "package-names.exported": "Wyeksportowano {name}.",
-  "package-names.saved": "Dodano \"{name}\" do pakietów nazw."
+  "package-names.saved": "Dodano \"{name}\" do pakietów nazw.",
+  "lobby.seats-free": "wolne miejsca: {free} z {total}"
 }

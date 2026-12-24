@@ -1,7 +1,6 @@
 {
   "studio.title": "MSU Studio",
   "studio.details.title": "Szczegóły",
-  "studio.no-pack": "Wybierz paczkę muzyczną, aby edytować jej sloty, warstwy i dźwięki",
   "studio.tabs.music": "Muzyka",
   "studio.tabs.effects": "Efekty",
   "studio.tabs.files": "Pliki",
@@ -46,8 +45,8 @@
   "export.done.msul": "Wyeksportowano \"{file}\" z zachowanymi warstwami",
   "export.done.msu1": "Wyeksportowano \"{file}\" ze spłaszczonymi warstwami dla odtwarzaczy MSU-1",
   "export.error": "Eksport nie powiódł się",
-  "import.done": "Zaimportowano \"{pack}\" z {files, plural, one {# plikiem} other {# plikami}} i {slots, plural, one {# slotem} other {# slotami}}",
-  "import.done-missing": "Zaimportowano \"{pack}\" z {files, plural, one {# plikiem} other {# plikami}} i {slots, plural, one {# slotem} other {# slotami}}. W archiwum brakowało {missing}: {names}",
+  "import.done": "Zaimportowano \"{pack}\" z {files, plural, one {# plikiem} few {# plikami} many {# plikami} other {# plikami}} i {slots, plural, one {# slotem} few {# slotami} many {# slotami} other {# slotami}}",
+  "import.done-missing": "Zaimportowano \"{pack}\" z {files, plural, one {# plikiem} few {# plikami} many {# plikami} other {# plikami}} i {slots, plural, one {# slotem} few {# slotami} many {# slotami} other {# slotami}}. W archiwum brakowało {missing}: {names}",
   "import.error": "Nie udało się odczytać tej paczki",
   "files.title": "Pliki",
   "files.drop": "Upuść tutaj dźwięk, aby dodać go do paczki",

@@ -15,7 +15,7 @@
   "haptics.damage-taken.description": "Wibracja proporcjonalna do obrażeń, gdy gracz zostaje zraniony (mocniejsza przy większych obrażeniach)",
   "section.haptics-actions.title": "Przedmioty i ruch",
   "haptics.item-use.label": "Użycie przedmiotu",
-  "haptics.item-use.description": "Wibracja przy użyciu przedmiotów (młot, hakostrzał, bomby, medaliony, różdżki itd.)",
+  "haptics.item-use.description": "Wibracja przy użyciu przedmiotów (młot, hak, bomby, medaliony, różdżki itd.)",
   "haptics.dash-vibration.label": "Wibracja biegu",
   "haptics.dash-vibration.description": "Rytmiczna wibracja kroków podczas biegu w Butach Pegaza",
   "haptics.environmental-effects.label": "Efekty otoczenia",

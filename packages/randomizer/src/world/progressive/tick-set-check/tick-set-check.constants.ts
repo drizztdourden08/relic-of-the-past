@@ -1,17 +1,10 @@
 /* @layer shared-game @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { RequiredRung } from '../progressive.type';
 
 const REQUIRED_RUNGS: readonly RequiredRung[] = [
-  {
-    family: 'bow',
-    from: 1,
-    why: 'the last fight asks for silver arrows, and nothing else can finish it',
-  },
-  {
-    family: 'glove',
-    from: 1,
-    why: 'the heavy lift is the only way into several places the seed has to be able to reach',
-  },
+  { family: 'bow', from: 1, reason: msg('randomizer-world:progressive.required.bow') },
+  { family: 'glove', from: 1, reason: msg('randomizer-world:progressive.required.glove') },
 ];
 
 export { REQUIRED_RUNGS };
