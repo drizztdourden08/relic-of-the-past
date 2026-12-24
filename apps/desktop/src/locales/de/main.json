@@ -34,5 +34,10 @@
   "ffmpeg.lookupFailed": "Die ffmpeg-Version konnte nicht abgefragt werden (HTTP {status}).",
   "ffmpeg.assetMissing": "Die ffmpeg-Version veröffentlicht {asset} nicht mehr.",
   "ffmpeg.digestMissing": "Für {asset} wurde keine sha256-Prüfsumme veröffentlicht.",
-  "hookshop.unreachable": "Der Hookshop ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
+  "hookshop.unreachable": "Der Hookshop ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+  "store.copyNotAllowed": "Seine Lizenz, {license}, erlaubt keine Kopien.",
+  "store.copyUnknownLicense": "Seine Lizenz ist der App nicht bekannt, daher erlaubt sie keine Kopien.",
+  "store.duplicateFailed": "\"{name}\" konnte nicht dupliziert werden. Einzelheiten stehen im Protokoll.",
+  "store.installFailed": "Dieser Download konnte nicht installiert werden. Einzelheiten stehen im Protokoll.",
+  "store.uninstallFailed": "Dieses Element konnte nicht entfernt werden. Einzelheiten stehen im Protokoll."
 }

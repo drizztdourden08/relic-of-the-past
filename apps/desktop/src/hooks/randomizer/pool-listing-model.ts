@@ -4,13 +4,15 @@ import { itemKeyName } from '@rotp/randomizer';
 import { poolItemSpriteOfKey } from './pool-item-sprite-of-key';
 import type { ItemKey, ItemPool } from '@rotp/randomizer';
 import type { PoolListingGroup, PoolListingRow } from '@app/compounds/PoolListing';
+import { itemName } from '@app/game/record-text';
+import { dungeonNameOf } from './dungeon-name-of';
 
 const rowsOf = (items: readonly ItemKey[], spritesAvailable: boolean): PoolListingRow[] => {
   const counts = new Map<ItemKey, number>();
   for (const item of items) counts.set(item, (counts.get(item) ?? 0) + 1);
   return [...counts]
     .map(([item, count]) => ({
-      name: itemKeyName(item), count, sprite: spritesAvailable ? poolItemSpriteOfKey(item) : undefined,
+      name: itemName({ id: item, name: itemKeyName(item) }), count, sprite: spritesAvailable ? poolItemSpriteOfKey(item) : undefined,
     }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 };
@@ -25,7 +27,7 @@ const poolListingGroupsOf = (pool: ItemPool, spritesAvailable: boolean, t: I18n[
     group('useful', t('randomizer:pool-listing.useful'), pool.useful),
     group('filler', t('randomizer:pool-listing.filler'), pool.filler),
     ...(pool.uncleWeapon === undefined ? [] : [group('starting-weapon', t('randomizer:pool-listing.starting-weapon'), [pool.uncleWeapon])]),
-    ...[...pool.dungeonItems].map(([dungeon, items]) => group(`dungeon:${dungeon}`, t('randomizer:pool-listing.dungeon-items', { dungeon }), items)),
+    ...[...pool.dungeonItems].map(([dungeon, items]) => group(`dungeon:${dungeon}`, t('randomizer:pool-listing.dungeon-items', { dungeon: dungeonNameOf(dungeon) }), items)),
     group('prizes', t('randomizer:pool-listing.prizes'), pool.prizes),
   ].filter((entry) => entry.total > 0);
 };

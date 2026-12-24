@@ -37,5 +37,9 @@
   "elements.polygon": "{sides}角形",
   "elements.pointLight": "点光源",
   "elements.areaLight": "面光源",
-  "elements.empty": "この画面に要素はありません"
+  "elements.empty": "この画面に要素はありません",
+  "heightLevels.low": "低",
+  "heightLevels.mid": "中",
+  "heightLevels.high": "高",
+  "heightLevels.wall": "壁"
 }

@@ -34,5 +34,10 @@
   "ffmpeg.lookupFailed": "Nie udało się sprawdzić wydania ffmpeg (HTTP {status}).",
   "ffmpeg.assetMissing": "Wydanie ffmpeg nie udostępnia już {asset}.",
   "ffmpeg.digestMissing": "Nie opublikowano sumy sha256 dla {asset}.",
-  "hookshop.unreachable": "Nie można teraz połączyć się z Hookshop. Sprawdź połączenie i spróbuj ponownie."
+  "hookshop.unreachable": "Nie można teraz połączyć się z Hookshop. Sprawdź połączenie i spróbuj ponownie.",
+  "store.copyNotAllowed": "Jego licencja, {license}, nie zezwala na kopie.",
+  "store.copyUnknownLicense": "Jego licencja nie jest jedną z tych, które zna aplikacja, więc nie zezwala na kopie.",
+  "store.duplicateFailed": "Nie udało się zduplikować \"{name}\". Szczegóły są w dzienniku.",
+  "store.installFailed": "Nie udało się zainstalować tego pobranego pliku. Szczegóły są w dzienniku.",
+  "store.uninstallFailed": "Nie udało się usunąć tego elementu. Szczegóły są w dzienniku."
 }

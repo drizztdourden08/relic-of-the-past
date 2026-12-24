@@ -17,7 +17,7 @@
   "detail.chestOwned": "#{index} · redan i ägo",
   "detail.trap": "stängs bakom dig, rensa rummet för att öppna igen",
   "detail.pullSwitch": "öppnar {count, plural, one {# slutardörr} other {# slutardörrar}}",
-  "detail.overworldSpawn": "dyker upp i överjorden",
+  "detail.overworldSpawn": "dyker upp i översvärlden",
   "detail.roomSpawn": "dyker upp i rummet",
   "detail.tags": "taggar {tags}",
   "detail.throne": "kräver att följeslagaren är med",

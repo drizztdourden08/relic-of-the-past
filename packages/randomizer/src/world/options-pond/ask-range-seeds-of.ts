@@ -3,6 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { entryOf } from '../../checked-access';
 import { pondAskMaxKeyOf, pondAskMinKeyOf } from '../pond/pond-ask-keys';
+import { pondNameText } from '../pond/pond-name-text';
 import { POND_PRICE_CHOICES } from './pond-option-choices.constants';
 import type { PondAskRow } from '../pond/pond.type';
 import type { PondInstance } from '../pond/pond-instance.type';
@@ -27,8 +28,8 @@ const askRangeSeedsOf = (pond: PondInstance, row: PondAskRow, rows: OptionValues
   const min = pondAskMinKeyOf(pond, currency);
   const max = pondAskMaxKeyOf(pond, currency);
   return [
-    askChoiceSeed(min, msg('randomizer-world:tpl.pond.askFirst', { pond: pond.label, currency }), choices, entryOf(rows, min)),
-    askChoiceSeed(max, msg('randomizer-world:tpl.pond.askLast', { pond: pond.label, currency }), choices, entryOf(rows, max)),
+    askChoiceSeed(min, msg('randomizer-world:tpl.pond.askFirst', { get pond() { return pondNameText(pond); }, currency }), choices, entryOf(rows, min)),
+    askChoiceSeed(max, msg('randomizer-world:tpl.pond.askLast', { get pond() { return pondNameText(pond); }, currency }), choices, entryOf(rows, max)),
   ];
 };
 

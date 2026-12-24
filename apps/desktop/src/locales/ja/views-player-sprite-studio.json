@@ -49,7 +49,7 @@
   "properties.namePlaceholder": "スプライト名",
   "properties.author": "作者",
   "glove.power": "パワーグローブ",
-  "glove.titan": "タイタンのミット",
+  "glove.titan": "タイタンのグローブ",
   "glove.powerCaption": "P",
   "glove.titanCaption": "T",
   "outfit.index": "インデックス {index}",
@@ -145,7 +145,7 @@
   "viewer.frame-count": "{count}コマ",
   "viewer.action-id": "アクション 0x{hex}",
   "viewer.filter-states": "{count}個の状態を絞り込む...",
-  "viewer.body-only": "体のみ。剣・盾・手に持つアイテムはエンジンが別に配置する別のグラフィックから描かれるため、スプライトシートでは用意できません。",
+  "viewer.body-only": "体のみ。剣・シールド・手に持つアイテムはエンジンが別に配置する別のグラフィックから描かれるため、スプライトシートでは用意できません。",
   "viewer.sheet-size": "{cols} x {rows} タイル · {width} x {height} px",
   "viewer.wearing": "服装",
   "viewer.gloves": "グローブ"

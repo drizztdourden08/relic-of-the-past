@@ -286,5 +286,22 @@
   "shop-prices-block.blocked-content": "{label} is not for sale: its cauldron holds a shuffled item.",
   "studio-pane.actions": "{label} actions",
   "ffmpeg-install-step.hint-linux": "No ffmpeg on PATH. Install the \"ffmpeg\" package with your package manager, then reopen this dialog.",
-  "ffmpeg-install-step.hint-other": "ffmpeg is not available on this platform."
+  "ffmpeg-install-step.hint-other": "ffmpeg is not available on this platform.",
+  "play-session-card.minutes": "{minutes}m",
+  "play-session-card.hours": "{hours}h",
+  "play-session-card.hours-minutes": "{hours}h {minutes}m",
+  "shop-slots-block.position.left": "Left",
+  "shop-slots-block.position.center": "Center",
+  "shop-slots-block.position.right": "Right",
+  "shop-slots-block.shop.big-bomb-shop": "Big Bomb Shop",
+  "shop-slots-block.shop.cave-shop-dark-death-mountain": "Cave Shop (Death Mountain)",
+  "shop-slots-block.shop.cave-shop-lake-hylia": "Cave Shop (Lake Hylia)",
+  "shop-slots-block.shop.dark-lake-hylia-shop": "Lake Hylia Shop",
+  "shop-slots-block.shop.dark-world-lumberjack-shop": "Lumberjack Shop",
+  "shop-slots-block.shop.dark-world-potion-shop": "Potion Shop",
+  "shop-slots-block.shop.kakariko-shop": "Kakariko Shop",
+  "shop-slots-block.shop.light-world-death-mountain-shop": "Death Mountain Shop",
+  "shop-slots-block.shop.potion-shop": "Potion Seller's Hut",
+  "shop-slots-block.shop.red-shield-shop": "Red Shield Shop",
+  "shop-slots-block.shop.village-of-outcasts-shop": "Village of Outcasts Shop"
 }

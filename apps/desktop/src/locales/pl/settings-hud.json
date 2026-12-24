@@ -154,7 +154,7 @@
   "lang-menu-screens.label": "Ekrany wyboru pliku",
   "lang-menu-screens.description": "Wybór pliku, wpisywanie imienia, kopiowanie i usuwanie w danym języku. Wyłączone pokazuje grafiki US.",
   "ja-file-select-style.label": "Styl japońskiego wyboru pliku",
-  "ja-file-select-style.description": "Ekran wyboru pliku używa układu japońskiego cartridge'a. Tekst nadal podąża za językiem. Wymaga japońskiego ROM-u.",
+  "ja-file-select-style.description": "Ekran wyboru pliku używa układu japońskiego kartridża. Tekst nadal podąża za językiem. Wymaga japońskiego ROM-u.",
   "lang-pause-words.label": "Słowa w HUD i pauzie",
   "lang-pause-words.description": "Słowa w menu pauzy, nagłówki okien i podpis nad sercami. Wyłączone pokazuje grafiki US.",
   "lang-map-labels.label": "Podpisy map",
