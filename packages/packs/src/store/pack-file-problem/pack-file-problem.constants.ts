@@ -19,7 +19,6 @@ const NAMES_PROBLEMS: Record<NamesPackProblem, PackFileProblem> = {
   'too-large': 'too-large',
   newer: 'newer',
   mistake: 'damaged',
-  'built-in': 'unknown',
 };
 
 export { NAMES_PROBLEMS, PROBLEM_PATTERNS };
