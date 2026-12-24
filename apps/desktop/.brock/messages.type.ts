@@ -2416,6 +2416,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:profile-detail.tabs.settings': Record<never, never>;
     'data-manager:profile-manager.agent': Record<never, never>;
     'data-manager:profile-manager.delete': Record<never, never>;
+    'data-manager:profile-manager.go-to-roms': Record<never, never>;
     'data-manager:profile-manager.loading-profile': { name: string | number };
     'data-manager:profile-manager.never': Record<never, never>;
     'data-manager:profile-manager.new-profile': Record<never, never>;
@@ -2442,6 +2443,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:profile-manager.profile-randomizer-tab.run': Record<never, never>;
     'data-manager:profile-manager.profile-settings-tab.no-settings-saved-yet': Record<never, never>;
     'data-manager:profile-manager.profile-settings-tab.read-only-change-these-in': Record<never, never>;
+    'data-manager:profile-manager.rom-missing.message': Record<never, never>;
+    'data-manager:profile-manager.rom-missing.title': Record<never, never>;
+    'data-manager:profile-manager.rom-not-ready.message': Record<never, never>;
+    'data-manager:profile-manager.rom-not-ready.title': Record<never, never>;
     'data-manager:profile-manager.select-a-profile-double-click': Record<never, never>;
     'data-manager:rom-check.checking': { name: string | number };
     'data-manager:rom-check.still-checking': Record<never, never>;
@@ -2457,6 +2462,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:rom-manager.extraction.failed': Record<never, never>;
     'data-manager:rom-manager.extraction.idle': Record<never, never>;
     'data-manager:rom-manager.extraction.ready': Record<never, never>;
+    'data-manager:rom-manager.first-profile.create': Record<never, never>;
+    'data-manager:rom-manager.first-profile.message': Record<never, never>;
+    'data-manager:rom-manager.first-profile.title': Record<never, never>;
     'data-manager:rom-manager.import-failed': Record<never, never>;
     'data-manager:rom-manager.imported': { name: string | number };
     'data-manager:rom-manager.loading': Record<never, never>;
