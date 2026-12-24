@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind data */
+import { OWNED_VARIABLES } from './owned-variables-table.constants';
 import type { HudCountdownSource, HudVariableDef } from './variables.type';
 
 const HUD_VARIABLES: readonly HudVariableDef[] = [
@@ -8,6 +9,7 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'magic_max', note: { key: 'hud:variable.magic-max.note' } },
   { name: 'half_magic', note: { key: 'hud:variable.half-magic.note' } },
   { name: 'armor', note: { key: 'hud:variable.armor.note' } },
+  { name: 'armor_percent', note: { key: 'hud:variable.armor-percent.note' } },
   { name: 'arrow_current', note: { key: 'hud:variable.arrow-current.note' } },
   { name: 'arrow_max', note: { key: 'hud:variable.arrow-max.note' } },
   { name: 'bomb_current', note: { key: 'hud:variable.bomb-current.note' } },
@@ -20,6 +22,12 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'countdown_active', note: { key: 'hud:variable.countdown-active.note' } },
   { name: 'countdown_seconds', note: { key: 'hud:variable.countdown-seconds.note' } },
   { name: 'countdown_frames', note: { key: 'hud:variable.countdown-frames.note' } },
+  { name: 'notice_kind', note: { key: 'hud:variable.notice-kind.note' } },
+  { name: 'notice_tone', note: { key: 'hud:variable.notice-tone.note' } },
+  { name: 'notice_has_detail', note: { key: 'hud:variable.notice-has-detail.note' } },
+  { name: 'notice_has_picture', note: { key: 'hud:variable.notice-has-picture.note' } },
+  { name: 'streamer', note: { key: 'hud:variable.streamer.note' } },
+  ...OWNED_VARIABLES,
 ];
 
 const HUD_SCOPE_EXTRAS = ['index', 'count', 'item'] as const;

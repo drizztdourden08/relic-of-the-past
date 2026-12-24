@@ -8,5 +8,7 @@ const OPTIONS: readonly { value: HudEnterExitProperty; label: Message }[] = [
 ];
 
 const DEFAULT_MS = 200;
+const SCALE_FROM_MAX = 2;
+const SCALE_FROM_STEP = 0.05;
 
-export { DEFAULT_MS, OPTIONS };
+export { DEFAULT_MS, OPTIONS, SCALE_FROM_MAX, SCALE_FROM_STEP };

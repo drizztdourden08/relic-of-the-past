@@ -1,14 +1,20 @@
 /* @layer renderer-components @kind logic */
-import { SAMPLE_ITEM_POOL } from './sample-state.constants';
+import { NO_ASSIGNMENT } from '@rotp/hud';
+import { ACTION_AT, SAMPLE_ITEM_POOL, SWORD_AT } from './sample-state.constants';
 import type { ModernSlot, SlotAssignment, SlotIndex } from '@rotp/game-data';
 
+const itemFor = (order: number): SlotAssignment => {
+  const at = order - Number(order > SWORD_AT) - Number(order > ACTION_AT);
+  const hudItem = SAMPLE_ITEM_POOL[at];
+  return hudItem === undefined ? NO_ASSIGNMENT : { kind: 'item', hudItem };
+};
+
 const sampleSlotAssignments = (
-  slots: readonly ModernSlot[],
+  slots: readonly ModernSlot[], isEmptyHanded: boolean,
 ): Readonly<Record<SlotIndex, SlotAssignment>> => Object.fromEntries(slots.map((slot, order) => {
-  if (order === 1) return [slot.index, { kind: 'sword' }];
-  if (order === 3) return [slot.index, { kind: 'action' }];
-  const at = (slot.index * 7 + 3) % SAMPLE_ITEM_POOL.length;
-  return [slot.index, { kind: 'item', hudItem: SAMPLE_ITEM_POOL[at] } as SlotAssignment];
+  if (order === ACTION_AT) return [slot.index, { kind: 'action' }];
+  if (isEmptyHanded) return [slot.index, NO_ASSIGNMENT];
+  return [slot.index, order === SWORD_AT ? { kind: 'sword' } : itemFor(order)];
 }));
 
 export { sampleSlotAssignments };

@@ -63,7 +63,7 @@ type PreviewViewProps = {
   terms: GlossaryTerm[];
   metrics: GlyphMetrics | null;
   sheet: GlyphSheet | null;
-  words?: PreviewWords;
+  words: PreviewWords;
 };
 
 type PreviewSamplesProps = {

@@ -1,28 +1,33 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useMemo } from 'react';
-import { originalValue } from '@rotp/languages';
+import { useT } from '@drizztdourden08/brock-react';
+import { menuReader, originalValue } from '@rotp/languages';
 import type { LanguageSetSummary, NamePack } from '@rotp/languages';
 import { withCellText } from '../edits/with-cell-text';
 import { LABEL_CELL, NO_READERS } from '../NamesPackPage.constants';
 import type { PackDraft } from '../NamesPackPage.type';
 import type { CellPlace, PackCell, PackCells } from '../pack-cells.type';
 import { cellIdOf } from './cell-id-of';
+import { isBlankText } from './is-blank-text';
 import { useCellIssues } from './useCellIssues';
 import { useNameCheck } from './useNameCheck';
 import { usePackReaders } from './usePackReaders';
 
 const usePackCells = (pack: NamePack, sets: LanguageSetSummary[], draft: PackDraft): PackCells => {
   const { drafts, change, keep, drop } = draft;
+  const t = useT();
   const check = useNameCheck();
   const { languages } = pack;
   const readers = usePackReaders(languages, sets);
 
-  const reasonOf = useCallback(({ key, language, text }: PackCell): string | null => {
+  const reasonOf = useCallback(({ key, language, form, text }: PackCell): string | null => {
     if (language === LABEL_CELL) return check(text);
-    const family = languages.find((one) => one.key === language)?.family ?? null;
-    if (text === '' || text === originalValue(key, family)?.base) return null;
-    return check(text, readers[language] ?? null);
-  }, [check, languages, readers]);
+    if (text === '') return null;
+    if (isBlankText(text)) return t('language-names:issue.blank');
+    const original = originalValue(key, languages.find((one) => one.key === language)?.family ?? null);
+    if (text === (form === undefined ? original?.base : original?.forms?.[form])) return null;
+    return check(text, form === undefined ? readers[language] ?? null : menuReader);
+  }, [t, check, languages, readers]);
   const write = useCallback((cell: PackCell) => {
     if (reasonOf(cell) !== null) {
       keep(cell);

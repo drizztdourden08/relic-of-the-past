@@ -4,9 +4,9 @@ import { isZip, unzip } from '@rotp/roms';
 import type { ArchiveEntry } from '@rotp/roms';
 import { writeJson } from '@drizztdourden08/brock-core';
 import { getSet } from './read';
-import { ACCEPTED_PAYLOAD, REQUIRED_PAYLOAD, RLANG_HEADER_ENTRY, isSetHeader } from './rlang-format';
+import { ACCEPTED_PAYLOAD, REQUIRED_PAYLOAD, RLANG_HEADER_ENTRY, headerProblem, isSetHeader } from './rlang-format';
 import type { SetHeader } from './rlang-format';
-import { SET_FILES } from '@rotp/hub-contracts';
+import { PackFileError, SET_FILES } from '@rotp/hub-contracts';
 import { setFilePath } from './paths/set-file-path';
 import { setMetaPath } from './paths/set-meta-path';
 import type { RlangImportOptions, RlangImportResult } from './import-rlang.type';
@@ -14,24 +14,28 @@ import { pickFreeSetId } from './set-id';
 import { remove } from './write';
 
 const readEntries = async (bytes: Uint8Array): Promise<ArchiveEntry[]> => {
-  if (!isZip(bytes)) throw new Error('That file is not a language set. A .rlang file is an archive, and this one is not.');
+  if (!isZip(bytes)) {
+    throw new PackFileError('wrong-kind', 'That file is not a language set. A .rlang file is an archive, and this one is not.');
+  }
   try {
     return await unzip(bytes);
   } catch {
-    throw new Error('This language set could not be opened. The archive appears to be incomplete or damaged.');
+    throw new PackFileError('damaged', 'This language set could not be opened. The archive appears to be incomplete or damaged.');
   }
 };
 
 const parseHeader = (entry: ArchiveEntry | undefined): SetHeader => {
-  if (!entry) throw new Error(`This archive has no ${RLANG_HEADER_ENTRY}, so it is not a language set.`);
+  if (!entry) throw new PackFileError('wrong-kind', `This archive has no ${RLANG_HEADER_ENTRY}, so it is not a language set.`);
   let parsed: unknown;
   try {
     parsed = JSON.parse(new TextDecoder().decode(entry.bytes));
   } catch {
-    throw new Error(`This set's ${RLANG_HEADER_ENTRY} is not valid JSON. The file may be damaged.`);
+    throw new PackFileError('damaged', `This set's ${RLANG_HEADER_ENTRY} is not valid JSON. The file may be damaged.`);
   }
   if (!isSetHeader(parsed)) {
-    throw new Error(`This set's ${RLANG_HEADER_ENTRY} names a language or format this version of the app cannot read.`);
+    throw new PackFileError(
+      headerProblem(parsed), `This set's ${RLANG_HEADER_ENTRY} names a language or format this version of the app cannot read.`,
+    );
   }
   return parsed;
 };
@@ -51,9 +55,9 @@ const payloadOf = (entries: ArchiveEntry[]): ArchiveEntry[] => {
     if (ACCEPTED_PAYLOAD.has(entry.name) && !byName.has(entry.name)) byName.set(entry.name, entry);
   }
   const missing = REQUIRED_PAYLOAD.filter((name) => !byName.has(name));
-  if (missing.length > 0) throw new Error(`This language set is missing ${missing.join(', ')}.`);
+  if (missing.length > 0) throw new PackFileError('damaged', `This language set is missing ${missing.join(', ')}.`);
   if (!isJsonArray(byName.get(SET_FILES.dialogue))) {
-    throw new Error(`This set's ${SET_FILES.dialogue} is not a list of lines. The file may be damaged.`);
+    throw new PackFileError('damaged', `This set's ${SET_FILES.dialogue} is not a list of lines. The file may be damaged.`);
   }
   return [...byName.values()];
 };
@@ -61,7 +65,7 @@ const payloadOf = (entries: ArchiveEntry[]): ArchiveEntry[] => {
 const assertOpens = async (files: FileStore, id: string): Promise<void> => {
   if (await getSet(files, id)) return;
   await remove(files, id);
-  throw new Error('This language set was unpacked but could not be opened, so it was not kept.');
+  throw new PackFileError('damaged', 'This language set was unpacked but could not be opened, so it was not kept.');
 };
 
 const importRlang = async (

@@ -8,5 +8,12 @@
   "deleteRom.confirm": "Supprimer la ROM",
   "toast.oldText": "Le nouveau texte n'a pas pu être créé. Le jeu démarre avec l'ancien texte. Raison : {reason}",
   "toast.restartNeeded": "Certaines modifications nécessitent de redémarrer le jeu pour prendre effet",
-  "toast.enhancedFallback": "Le style d'ATH Moderne nécessite un écran 16:9 ou plus large, le style est donc revenu à Original"
+  "toast.enhancedFallback": "Le style d'ATH Moderne nécessite un écran 16:9 ou plus large, le style est donc revenu à Original",
+  "openFailed.message": "{name} n'a pas été importé. {reason}",
+  "openFailed.unreadable": "L'application n'a pas pu lire le fichier. Il a peut-être été déplacé, ou un autre programme l'utilise.",
+  "openFailed.wrongKind": "Ce fichier n'est pas un pack que ce jeu peut utiliser.",
+  "openFailed.newer": "Ce fichier a été fait pour une version plus récente de l'appli. Mettez l'appli à jour pour l'utiliser.",
+  "openFailed.tooLarge": "Ce fichier est trop volumineux.",
+  "openFailed.damaged": "Ce fichier est incomplet ou endommagé.",
+  "openFailed.unknown": "L'application n'a pas pu utiliser ce fichier ou l'enregistrer."
 }

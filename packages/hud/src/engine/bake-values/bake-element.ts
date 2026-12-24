@@ -1,4 +1,8 @@
 /* @layer shared-hud @kind logic */
+import { isWords } from '../resolve-text/is-words';
+import { bakeFields } from './bake-fields';
+import { bakePart } from './bake-part';
+import { bakeShapeOutline } from './bake-shape-outline';
 import { bakeValue } from './bake-value';
 import type { HudNode } from '../../types/hud-node';
 import type { Value } from '../../types/hud-value';
@@ -10,8 +14,8 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
   if (element.type === 'text') {
     return {
       element: {
-        ...element,
-        ...(typeof element.value === 'string' ? {} : { value: bakeValue(element.value, scope) }),
+        ...bakeFields(element, ['lines'], scope),
+        ...(isWords(element.value) ? {} : { value: bakeValue(element.value, scope) }),
         ...(element.stroke ? { stroke: { ...element.stroke, width: bakeValue(element.stroke.width, scope) as Value } } : {}),
       },
     };
@@ -22,11 +26,12 @@ const bakeElement = (node: HudNode, scope: Scope): Record<string, unknown> => {
         ...element,
         fill: bakeValue(element.fill, scope),
         ...(element.armor !== undefined ? { armor: bakeValue(element.armor, scope) } : {}),
+        ...(element.outline ? { outline: bakeShapeOutline(element.outline, scope) } : {}),
         ...(element.bands !== undefined ? { bands: bakeValue(element.bands, scope) } : {}),
       },
     };
   }
-  return {};
+  return { element: bakePart(element, scope) };
 };
 
 export { bakeElement };

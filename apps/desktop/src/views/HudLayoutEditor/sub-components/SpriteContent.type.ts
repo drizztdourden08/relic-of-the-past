@@ -1,9 +1,12 @@
 /* @layer renderer-components @kind types */
 import type { HudElementSpec } from '@rotp/hud';
 
+type SpriteSpec = Extract<HudElementSpec, { type: 'sprite' }>;
+
 interface SpriteContentProps {
-  spec: Extract<HudElementSpec, { type: 'sprite' }>;
-  onChange: (patch: Partial<Extract<HudElementSpec, { type: 'sprite' }>>) => void;
+  spec: SpriteSpec;
+  onChange: (patch: Partial<SpriteSpec>) => void;
+  insideRepeat?: boolean;
 }
 
 export type { SpriteContentProps };

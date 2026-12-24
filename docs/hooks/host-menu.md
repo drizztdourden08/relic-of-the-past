@@ -3,10 +3,10 @@
 
 The host takes over the pause menu and the equipped-item register. The game keeps running its own
 menu module underneath. The native browse state is held in place, so the renderer can draw
-its own screen over it and hand the results back through six exports.
+its own screen over it and hand the results back through seven exports.
 
 **Source:** `core/game-hooks/host_menu.c`, `core/game-hooks/host_menu_gear.c` ·
-**Bridge:** `packages/game-core/src/host-menu`, `apps/desktop/src/game/gear-ownership`
+**Bridge:** `packages/game-core/src/host-menu`, `packages/game-core/src/gear-ownership`
 
 ## The two gates
 
@@ -33,6 +33,7 @@ The renderer sets the two together; the gate does not rely on it.
 | `WasmHostSetActiveItem` | `void(int hudItem)` | ModernControls | Writes `hud_cur_item` (0-24) and re-derives `current_item_y` through `Hud_UpdateEquippedItem()`. No-op when the value is unchanged. |
 | `WasmHostMenuIsHolding` | `int(void)` | HostMenu | `1` while the takeover is in force and the gate allows it. For the host's re-assert after a save-state load. |
 | `WasmHostSetGear` | `void(int kind, int tier)` | HostMenu | `kind`: `0` sword (0-4), `1` shield (0-3), `2` mail (0-2), `3` arrow type (0-1). Writes the field, reloads the gear palettes, refreshes the gloves color, and queues a HUD update. `tier` is clamped into the kind's range instead of refused. |
+| `WasmHostGearOwned` | `int(int kind)` | HostMenu | The best tier of that kind this file has held, counting what is worn now. `0` while the gate is shut. |
 
 ### The fourth gear kind is not a tier
 
@@ -58,9 +59,15 @@ writing, and without the HUD update the tail would otherwise queue), and no type
 Granting the launcher is a pickup, not a menu row. The host's own ladder has two rungs for the same
 reason (see `packages/game-data/src/logic/pause/gear-tiers.constants.ts`).
 
-Ownership is host-side: `apps/desktop/src/game/gear-ownership` keeps a high-water mark per ladder per profile,
-and the arrow row's mark is the highest **type** ever observed, not the raw register, whose other
-half moves with every shot.
+### What the file owns
+
+The menu lets the player wear less than the best, so the worn tier cannot say what may be put back
+on. The best tier held is kept in four hook save bytes (`SRM_GEAR_OWNED`, `0xF45D-0xF460`), raised by
+`HostMenu_RecordOwnedGear()` at the end of every frame while the takeover is in force. They travel
+with the save file and with a save state: a new file starts at zero, a save state brings back the
+mark of its own moment, and two files of one profile never share one. The arrow byte holds the
+highest **type**, not the raw register, whose other half moves with every shot. A sword level of
+`255`, which the smiths write while they keep the blade, is never recorded.
 
 Both exits guard on the pause menu being the running module (main module `14`, messaging
 submodule `1`). `overworld_map_state` is shared with the dungeon map and the overworld map, which

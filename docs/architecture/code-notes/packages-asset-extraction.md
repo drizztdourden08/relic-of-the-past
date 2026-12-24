@@ -792,3 +792,14 @@ carries the trademark. The USA image is the one the extractor validates.
 The `.sav` fixture is a live save the reference emulator writes during play, so its slots
 hold whatever the tester last did. The test asserts the shape of the decode, never story
 state.
+
+## packages/asset-extraction/src/text/patched-language/font/cyrillic/
+
+- A Cyrillic patch draws its own letters over the Latin glyph slots, so the slot says nothing about the letter. A known font is told by the hash of each drawing; the repository holds those numbers and no picture of the font.
+- Below `CYRILLIC_MIN_KNOWN` known drawings the font counts as not Cyrillic and every step runs as it does for a Latin patch.
+- Such a font keeps the Latin drawing for a letter that looks the same, so those glyphs are read as the Cyrillic twin.
+
+## packages/asset-extraction/src/text/patched-language/parts/cyrillic-spelling.ts
+
+- The font shares one drawing between a digit and a letter, and between a button and a letter. The neighbours of the character decide which one is meant.
+- The menu screens of a Cyrillic patch are pictures: their letters live in other tiles than the dialogue font. The screens are kept as tiles and no text is read from them.

@@ -2,6 +2,8 @@
 import { readdir } from 'fs/promises';
 import { getUserDataPath, readJsonFile, writeJsonFile } from '@drizztdourden08/brock-electron/main';
 import type { Profile } from '@drizztdourden08/brock-core/storage';
+import { hudPackLayoutId, repointHudLayout } from '@rotp/packs';
+import { storeFiles } from './store-files';
 import type { SelectedPack } from './repoint-profiles.type';
 
 const profileFile = (id: string): string => getUserDataPath('profiles', id, 'profile.json');
@@ -38,6 +40,10 @@ const repointSprite = async (profile: Profile, installedName: string, replacemen
   return true;
 };
 
+const repointHud = (profile: Profile, installedName: string, replacement: string | null): Promise<boolean> => (
+  repointHudLayout(storeFiles, profile.id, hudPackLayoutId(installedName), replacement === null ? null : hudPackLayoutId(replacement))
+);
+
 const repointOne = (profile: Profile, pack: SelectedPack, replacement: string | null): Promise<boolean> => {
   const { kind, installedName } = pack;
   const value = replacement ?? undefined;
@@ -48,6 +54,7 @@ const repointOne = (profile: Profile, pack: SelectedPack, replacement: string | 
     return profile.language === installedName ? save({ ...profile, language: value }) : Promise.resolve(false);
   }
   if (kind === 'names') return repointNames(profile, installedName, replacement);
+  if (kind === 'hud') return repointHud(profile, installedName, replacement);
   return repointSprite(profile, installedName, replacement);
 };
 

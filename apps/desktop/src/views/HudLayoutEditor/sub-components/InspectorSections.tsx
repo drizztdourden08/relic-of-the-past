@@ -1,8 +1,10 @@
 /* @layer renderer-components @kind component */
 import { breadcrumbOf } from '@app/hud-layout-editing/tree-context';
+import { useSlotScheme } from '@app/hud-layout-editing/slot-scheme';
 import { MotionSection } from './MotionSection';
 import { AppearanceSection } from './AppearanceSection';
 import { ContentSection } from './ContentSection';
+import { InteractionSections } from './InteractionSections';
 import { DataSection } from './DataSection';
 import { IdentitySection } from './IdentitySection';
 import { LayoutSection } from './LayoutSection';
@@ -16,10 +18,10 @@ import { useT } from '@drizztdourden08/brock-react';
 
 const InspectorSections = (props: InspectorSectionsProps) => {
   const t = useT();
+  const slots = useSlotScheme();
   const { node, doc, context, isOpen, onToggle, inspector } = props;
   const { onPatch, onDrop, scope, glyphPacks, selectedId, onSelectNode } = inspector;
-  const { isScreen, otherIds, parent, insideRepeat, counts, warnings } = context;
-  const section = (key: SectionKey, title: string, boundCount: number | undefined, body: ReactNode) => (
+  const { isScreen, otherIds, parent, insideRepeat, counts, warnings } = context;  const section = (key: SectionKey, title: string, boundCount: number | undefined, body: ReactNode) => (
     <SectionAccordion title={title} open={isOpen(key)} onToggle={() => onToggle(key)} boundCount={boundCount}>
       {body}
     </SectionAccordion>
@@ -30,7 +32,7 @@ const InspectorSections = (props: InspectorSectionsProps) => {
       {section('identity', t('hud-editor:inspector.section.identity'), undefined, (
         <IdentitySection
           node={node}
-          breadcrumb={breadcrumbOf(doc, node.id, t)}
+          breadcrumb={breadcrumbOf(doc, node.id, t, slots)}
           otherIds={otherIds}
           onPatch={onPatch}
         />
@@ -65,6 +67,7 @@ const InspectorSections = (props: InspectorSectionsProps) => {
           onSelectNode={onSelectNode}
         />
       ))}
+      <InteractionSections {...props} />
       {section('data', t('hud-editor:inspector.section.data'), undefined, <DataSection node={node} scope={scope} />)}
       {section('motion', t('hud-editor:inspector.section.motion'), (counts.animation ?? 0) + (counts.transitions ?? 0) || undefined, (
         <MotionSection node={node} onPatch={onPatch} scope={scope} insideRepeat={insideRepeat} warnings={warnings} />

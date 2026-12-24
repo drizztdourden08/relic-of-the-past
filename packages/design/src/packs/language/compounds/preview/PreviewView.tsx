@@ -7,7 +7,6 @@ import { PreviewSamples } from './PreviewSamples';
 import { previewScreens } from './preview-screens';
 import { usePreviewControls } from './behavior/usePreviewControls';
 import { useSampleValues } from './behavior/useSampleValues';
-import { PREVIEW_WORDS } from './preview-words.constants';
 import type { PreviewScreen, PreviewViewProps } from './preview.type';
 import './PreviewView.css';
 
@@ -18,7 +17,7 @@ const cursorRowOf = (screen: PreviewScreen | undefined, selected: number): numbe
 };
 
 const PreviewView = (props: PreviewViewProps) => {
-  const { blocks, terms, metrics, sheet, words = PREVIEW_WORDS } = props;
+  const { blocks, terms, metrics, sheet, words } = props;
 
   const [at, setAt] = useState(0);
   const { opts, nameSample, digit, handleName, handleDigit } = useSampleValues();

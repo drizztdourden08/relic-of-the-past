@@ -4,19 +4,22 @@ import { BUILT_IN_GLYPH_PACKS } from '@rotp/input-mapping';
 import {
   createCustomPack, deleteCustomPack, importGlyphImage, primeGlyphUrls, readCustomPacks, removeGlyphImage,
 } from '@app/hud/custom-glyph-store';
+import { importedGlyphPacks } from '@app/hud/imported-huds';
 import type { GlyphPosition } from '@app/hud/custom-glyph-store';
 import type { GlyphPack } from '@rotp/input-mapping';
 import type { GlyphPacks } from './glyph-packs.type';
 
 const useGlyphPacks = (): GlyphPacks => {
   const [custom, setCustom] = useState<readonly GlyphPack[]>([]);
+  const [imported, setImported] = useState<readonly GlyphPack[]>([]);
   const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState(true);
 
   const refresh = useCallback(async () => {
-    const packs = await readCustomPacks();
-    await primeGlyphUrls(packs);
-    setCustom(packs);
+    const [own, shared] = await Promise.all([readCustomPacks(), importedGlyphPacks()]);
+    await primeGlyphUrls([...own, ...shared]);
+    setCustom(own);
+    setImported(shared);
     setVersion((v) => v + 1);
     setBusy(false);
   }, []);
@@ -48,9 +51,9 @@ const useGlyphPacks = (): GlyphPacks => {
     await refresh();
   }, [refresh]);
 
-  const packs = useMemo(() => [...BUILT_IN_GLYPH_PACKS, ...custom], [custom]);
+  const packs = useMemo(() => [...BUILT_IN_GLYPH_PACKS, ...imported, ...custom], [custom, imported]);
 
-  return { packs, custom, version, busy, createPack, deletePack, importImage, removeImage };
+  return { packs, custom, version, busy, refresh, createPack, deletePack, importImage, removeImage };
 };
 
 export { useGlyphPacks };

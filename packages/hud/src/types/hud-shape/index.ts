@@ -1,2 +1,4 @@
 /* @layer shared-types @kind barrel */
-export type { HudShapeKind, HudShapeSpec } from './hud-shape.type';
+export type {
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+} from './hud-shape.type';

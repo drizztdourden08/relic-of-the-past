@@ -1,12 +1,13 @@
 /* @layer shared-hud @kind logic */
 import { assignCells, inOrder, naturalPerTrack, rowCountOf, sizeTracks, tracksOf } from '../grid-cells';
-import { resolveGap, resolveVisible } from '../resolve-box';
+import { inFlow } from '../in-flow';
+import { resolveGap } from '../resolve-box';
 import type { HudGridContainer } from '../../types/hud-node';
 import type { MeasureContext } from '../engine.type';
 import type { Size } from '../../layouts/geometry.type';
 
 const gridContentSize = (container: HudGridContainer, ctx: MeasureContext): Size => {
-  const visible = inOrder(container.children).filter((child) => resolveVisible(child, ctx));
+  const visible = inOrder(container.children).filter((child) => inFlow(child, ctx));
   const cells = assignCells(visible, Math.max(1, container.columns.length));
   const rows = rowCountOf(cells.values());
   const { columns, rows: rowTracks } = tracksOf(container, rows);

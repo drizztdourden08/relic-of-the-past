@@ -40,14 +40,14 @@ describe('a limit is cleared by emptying the field', { tags: ['standard'] }, () 
 });
 
 describe('the box model', { tags: ['standard'] }, () => {
-  it('shows margin left and top, and refuses to edit them', () => {
+  it('shows margin left and top, takes typing on all four sides, and says they are the offset', () => {
     mount(h(BoxModelField, {
       margin: { left: -12, top: 2, right: 3 }, padding: undefined,
       centre: '80 × 24', onMargin: () => {}, onPadding: () => {},
     }));
     expect(field('margin left').value).toBe('-12');
-    expect(field('margin left').readOnly).toBe(true);
-    expect(field('margin top').readOnly).toBe(true);
+    expect(field('margin left').readOnly).toBe(false);
+    expect(field('margin top').readOnly).toBe(false);
     expect(field('margin right').readOnly).toBe(false);
     expect(field('margin bottom').readOnly).toBe(false);
     expect(field('margin left').title).toContain('Position');

@@ -81,6 +81,8 @@
   "hud-count-layout.description": "Posizione dei contatori di rupie, bombe, frecce e chiavi rispetto allo schermo.",
   "hud-countdown-style.label": "Timer del conto alla rovescia",
   "hud-countdown-style.description": "Come viene disegnato il conto alla rovescia degli eventi a tempo, come il gioco dello scavo o la superbomba.",
+  "hud-streamer-mode.label": "Modalità streamer",
+  "hud-streamer-mode.description": "Nasconde indirizzi dei server, codici delle stanze e nomi degli altri giocatori sopra il gioco. L'HUD Relic si sposta in un pannello accanto all'immagine.",
   "section.hud-dialog.title": "Finestra di dialogo",
   "section.hud-dialog-box.title": "Finestra",
   "dialog-box.label": "Finestra",
@@ -160,5 +162,7 @@
   "lang-map-labels.label": "Etichette delle mappe",
   "lang-map-labels.description": "Etichette della mappa del dungeon e dei piani nella lingua. Se disattivato, mostra la grafica US.",
   "lang-ending-credits.label": "Finale e titoli di coda",
-  "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US."
+  "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
+  "hud-layout.label": "Layout",
+  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo comandi attivo."
 }

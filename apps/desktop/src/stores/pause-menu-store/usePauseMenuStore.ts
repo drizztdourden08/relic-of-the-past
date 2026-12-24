@@ -5,8 +5,8 @@ import type { PauseMenuStore } from './pause-menu-store.type';
 import { CLOSED, NO_ACTIONS } from './pause-menu-store.constants';
 import { pauseContext } from './pause-context';
 import { cursorActionsAt } from './cursor-actions-at';
-import { assignFromCursor } from './assign-from-cursor';
-import { performConfirm } from './perform-confirm';
+import { setMenuSinkCapturing } from '@rotp/input-mapping';
+import { performEvent } from './perform-event';
 import { performExit } from './perform-exit';
 
 const usePauseMenuStore = create<PauseMenuStore>()((set, get) => ({
@@ -18,17 +18,13 @@ const usePauseMenuStore = create<PauseMenuStore>()((set, get) => ({
   dispatch: (event) => {
     const ctx = pauseContext();
     const prev = get().state;
-    if (event.type === 'slot') {
-      if (assignFromCursor(prev, event.slot, ctx)) set({ refusals: get().refusals + 1 });
-      return;
-    }
-    if (event.type === 'confirm' && !performConfirm(prev, ctx)) {
-      set({ refusals: get().refusals + 1 });
-      return;
-    }
+    const effect = performEvent(prev, event, ctx);
+    if (effect === 'refused') set({ refusals: get().refusals + 1 });
+    if (effect !== 'reduce') return;
     const next = reducePause(prev, event, ctx);
     if (next === prev) return;
     if (!performExit(prev, next)) return;
+    setMenuSinkCapturing(next.phase === 'assigning');
     const actions = next.phase === 'browsing' ? cursorActionsAt(next, ctx) : get().cursorActions;
     set({
       state: next,

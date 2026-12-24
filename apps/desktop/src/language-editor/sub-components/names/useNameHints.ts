@@ -5,21 +5,23 @@ import type { NameFieldHint } from '@rotp/design/packs';
 import { useT } from '@drizztdourden08/brock-react';
 import { FIT_TONES, fitStatusText, nameProblemText } from '../../behavior/names';
 import type { NamePresence } from '../../behavior/names';
+import { baseHelpHint } from './base-help-hint';
 import { presenceText } from './presence-text';
 import type { NamesView } from './names-pane.type';
 
 const useNameHints = (name: NamesView['name'], preview: NamesView['preview'], presence: NamePresence) => {
   const t = useT();
-  const { base, written, strangers, menu, menuWritten, menuFit, problemOf } = name;
+  const { base, written, strangers, menu, menuWritten, menuFit, problemOf, baseHelp } = name;
 
   const baseHint = useMemo<NameFieldHint | null>(() => {
+    if (baseHelp !== null) return baseHelpHint(t, baseHelp);
     const problem = problemOf(BASE_FORM);
     if (problem !== null) return { tone: 'danger', text: nameProblemText(t, problem) };
     if (strangers.length > 0) return { tone: 'danger', text: fitStatusText(t, 'bad-glyph', strangers.join(' ')) };
     const place = presence === 'unlinked' ? null : presenceText(t, presence);
     if (place !== null) return { tone: 'warning', text: place };
     return written === base ? null : { tone: 'info', text: t('language-editor:fit.closest', { text: written }) };
-  }, [problemOf, strangers, presence, written, base, t]);
+  }, [baseHelp, problemOf, strangers, presence, written, base, t]);
   const menuHint = useMemo<NameFieldHint | null>(() => {
     const problem = problemOf(MENU_FORM);
     if (problem !== null) return { tone: 'danger', text: nameProblemText(t, problem) };

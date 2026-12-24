@@ -36,8 +36,11 @@ type PackTextCellProps = {
 
 type PackValueCellProps = PackLabelCellProps & { language: PackLanguage; original: string };
 
+type PackMenuCellProps = PackLabelCellProps & { language: PackLanguage; menu: string };
+
 type PackRemoveCellProps = Pick<PackCellProps, 'row' | 'onChange'>;
 
 export type {
-  PackCellProps, PackLabelCellProps, PackRemoveCellProps, PackTableProps, PackTextCellProps, PackValueCellProps,
+  PackCellProps, PackLabelCellProps, PackMenuCellProps, PackRemoveCellProps, PackTableProps, PackTextCellProps,
+  PackValueCellProps,
 };

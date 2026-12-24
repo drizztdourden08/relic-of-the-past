@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind types */
-import type { CoreBindings, SlotIndex, ItemCell, PauseScreen, PauseSection, PlayerSheet, Wearing } from '@rotp/game-data';
+import type { CoreVerb } from '@rotp/input-mapping';
+import type { SlotIndex, ItemCell, PauseScreen, PauseSection, PlayerSheet, Wearing } from '@rotp/game-data';
 import type { ResolvedRow } from '@rotp/packs';
 import type { GearLadder, GearRowCell } from '../../compounds/PauseGearScreen';
 import type { HudNodeContent } from '../../compounds/HudNodeRenderer';
@@ -42,7 +43,7 @@ type HintWords = PauseScreenWords['hints'];
 interface LegendRow {
   id: string;
   verb: string;
-  verbs: readonly (keyof CoreBindings)[];
+  verbs: readonly CoreVerb[];
   text?: string;
 }
 
@@ -62,6 +63,7 @@ interface BrowsingView {
   section: PauseSection;
   cursor: number;
   canConfirm: boolean;
+  assigning: boolean;
 }
 
 interface PauseVitals {
@@ -85,6 +87,7 @@ interface PauseNavigation {
   gear: GearModel;
   dungeonItems: readonly DungeonItemCell[];
   hintLines: readonly string[];
+  pickedSprite: string | null;
   assign: (slot: SlotIndex) => void;
   move: PauseCursor;
   legend: NavLegendEntry[];

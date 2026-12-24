@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { isFrameId } from './layout-roots';
 import type { HudLayout, HudNode } from '@rotp/hud';
 import type { OutlineRowModel } from '@app/views/HudLayoutEditor/sub-components/OutlinePanel.type';
 
@@ -30,6 +31,10 @@ const outlineRows = (doc: HudLayout, collapsedIds: ReadonlySet<string>): Outline
       if (element.otherwise) visit(element.otherwise, depth + 1, undefined, msg('hud-editor:outline.locked.otherwise'));
     }
   };
+  if (isFrameId(doc.screen.id)) {
+    doc.screen.children.forEach((child) => visit(child, 0));
+    return rows;
+  }
   const screenHasChildren = doc.screen.children.length > 0;
   const screenCollapsed = screenHasChildren && collapsedIds.has(doc.screen.id);
   rows.push({

@@ -16,8 +16,9 @@ const STEPS_AT_LEAST_ONE_RE = /^steps\([1-9]\d*\)$/;
 const ANIMATION_KEYS = ['when', 'property', 'keyframes', 'duration', 'delay', 'loop', 'easing'] as const;
 const TRANSITION_KEYS = ['properties', 'duration', 'easing', 'when', 'enter', 'exit'] as const;
 const TRANSITION_ONLY_NAMES: readonly string[] = ['delta'];
+const SCALE_FROM_MAX = 2;
 
 export {
-  ANIMATABLE_PROPERTIES, ANIMATION_KEYS, ENTER_EXIT_PROPERTIES, LOOPS, NAMED_EASINGS, STEPS_AT_LEAST_ONE_RE,
+  ANIMATABLE_PROPERTIES, ANIMATION_KEYS, ENTER_EXIT_PROPERTIES, LOOPS, NAMED_EASINGS, SCALE_FROM_MAX, STEPS_AT_LEAST_ONE_RE,
   TRANSITION_KEYS, TRANSITION_ONLY_NAMES, TRANSITION_PROPERTIES,
 };

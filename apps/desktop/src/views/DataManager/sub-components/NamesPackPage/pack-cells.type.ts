@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { GlyphReader, NamePack } from '@rotp/languages';
+import type { FormId, GlyphReader, NamePack } from '@rotp/languages';
 
-type PackCell = { key: string; language: string; text: string };
+type PackCell = { key: string; language: string; form?: FormId; text: string };
 
 type PackCellDrafts = Readonly<Record<string, PackCell>>;
 
@@ -11,7 +11,7 @@ type KeptPack = { pack: NamePack | null; drafts: PackCellDrafts };
 
 type OpenPack = KeptPack & { saved: NamePack | null };
 
-type CellPlace = Pick<PackCell, 'key' | 'language'>;
+type CellPlace = Omit<PackCell, 'text'>;
 
 type CellIssue = { id: string; key: string; text: string; waiting: boolean };
 

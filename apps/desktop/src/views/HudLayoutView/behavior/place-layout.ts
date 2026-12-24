@@ -2,9 +2,7 @@
 import { layoutHudBands } from '@rotp/hud';
 import type { HudLayout, MeasureContext, PlacedNode, Rect, Size } from '@rotp/hud';
 import type { PlacedLayout } from '../HudLayoutView.type';
-
-const drawsASlot = (nodes: readonly PlacedNode[]): boolean =>
-  nodes.some((placed) => placed.node.kind === 'element' && placed.node.element.type === 'slot');
+import { buttonNodeIds } from './button-node-ids';
 
 const unionOf = (nodes: readonly PlacedNode[]): Rect | null => {
   const [first, ...others] = nodes.map((placed) => placed.rect);
@@ -24,7 +22,8 @@ const placeLayout = (doc: HudLayout, view: Size, ctx: MeasureContext): PlacedLay
 
   bands.forEach((placed) => {
     all.push(...placed);
-    (drawsASlot(placed) ? buttons : rest).push(...placed);
+    const slotted = new Set(placed.slice(0, 1).flatMap((band) => buttonNodeIds(band.node)));
+    placed.forEach((node) => (slotted.has(node.id) ? buttons : rest).push(node));
   });
 
   const ink = buttons.filter((placed) => placed.node.kind === 'element');

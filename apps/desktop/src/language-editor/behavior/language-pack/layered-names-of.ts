@@ -10,9 +10,10 @@ const layeredNamesOf = (set: LanguageSet | null, names: SetNames, packs: NamePac
   const titles = new Map(packs.map((pack) => [pack.id, pack.title]));
   const index = new Map(names.index);
   for (const [key, entry] of layerNames({ catalog: nameCatalog.all(), set, packs })) {
-    const [top] = entry.layers;
+    const [top, below] = entry.layers;
     if (top?.source.from !== 'pack') continue;
-    packed.set(key, { text: top.value.base, title: titles.get(top.source.packId) ?? top.source.packId });
+    const text = below?.value.base === top.value.base ? top.value.forms?.menu ?? top.value.base : top.value.base;
+    packed.set(key, { text, title: titles.get(top.source.packId) ?? top.source.packId });
     if (!index.has(key)) index.set(key, entry);
   }
   return { names: { ...names, index }, packed };

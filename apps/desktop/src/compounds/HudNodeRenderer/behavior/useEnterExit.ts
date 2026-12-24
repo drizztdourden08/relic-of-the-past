@@ -4,7 +4,7 @@ import type { PlacedNode } from '@rotp/hud';
 import { addGhosts } from './add-ghosts';
 import { enterExitCss } from './enter-exit-css';
 import { hasTransition } from './has-transition';
-import { POST_EXIT, PRE_ENTER } from './hud-node-motion.constants';
+import { hiddenNodeStyle } from './hidden-node-style';
 import type { EnterExitResult, Ghost } from './hud-node-motion.type';
 import { scheduleGhostRemoval } from './schedule-ghost-removal';
 import { withoutIds } from './without-ids';
@@ -26,26 +26,24 @@ const useEnterExit = (nodes: readonly PlacedNode[]): EnterExitResult => {
     if (arrivals.length) {
       const arrivalIds = arrivals.map((p) => p.id);
       setEnteringIds((prev) => new Set([...prev, ...arrivalIds]));
-      const raf = requestAnimationFrame(() => setEnteringIds((prev) => withoutIds(prev, arrivalIds)));
-      return () => cancelAnimationFrame(raf);
+      requestAnimationFrame(() => setEnteringIds((prev) => withoutIds(prev, arrivalIds)));
     }
-    return undefined;
   }, [nodes]);
 
   useEffect(() => {
-    if (!departures.length) return undefined;
+    if (!departures.length) return;
     setGhosts((prev) => addGhosts(prev, departures, performance.now()));
-    const timers = departures.map((placed) => scheduleGhostRemoval(placed, setGhosts));
-    return () => timers.forEach(clearTimeout);
+    departures.forEach((placed) => scheduleGhostRemoval(placed, setGhosts));
   }, [nodes]);
 
   const ghostNodes = ghosts.map((g) => g.placed);
-  const exitingIds = new Set(ghosts.map((g) => g.placed.id));
+  const placedOf = (id: string) => nodes.find((p) => p.id === id) ?? ghostNodes.find((p) => p.id === id);
+  const exitingIds = new Set(ghosts.map((g) => g.placed.id).filter((id) => !currentIds.has(id)));
 
   return {
     renderNodes: [...nodes, ...ghostNodes.filter((g) => !currentIds.has(g.id))],
-    enterStyle: (id) => (enteringIds.has(id) ? PRE_ENTER : {}),
-    exitStyle: (id) => (exitingIds.has(id) ? POST_EXIT : {}),
+    enterStyle: (id) => (enteringIds.has(id) ? hiddenNodeStyle(placedOf(id), true) : {}),
+    exitStyle: (id) => (exitingIds.has(id) ? hiddenNodeStyle(placedOf(id), false) : {}),
     transitionCss: (id) => enterExitCss({ id, nodes, ghosts, enteringIds, exitingIds }),
   };
 };

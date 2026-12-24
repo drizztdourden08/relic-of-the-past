@@ -1,4 +1,5 @@
 /* @layer shared-storage @kind logic */
+import { MENU_FORM } from '../messages/names';
 import { isRecord } from './is-record';
 import { MAX_FORMS, MAX_NAME_LENGTH } from './names-pack.constants';
 import type { NamePackIssue } from './names-pack.type';
@@ -28,8 +29,14 @@ const formIssues = (forms: unknown, path: string): NamePackIssue[] => {
     .map(([form]) => ({ path: `${path}.${form}`, message: BAD_TEXT }));
 };
 
+const isMenuWordAlone = ({ base, grammar, forms }: Record<string, unknown>): boolean => (
+  base === undefined && grammar === undefined && isRecord(forms)
+    && Object.keys(forms).length === 1 && forms[MENU_FORM] !== undefined
+);
+
 const valueIssues = (value: unknown, path: string): NamePackIssue[] => {
   if (!isRecord(value)) return [{ path, message: 'not a name value' }];
+  if (isMenuWordAlone(value)) return formIssues(value.forms, `${path}.forms`);
   return [
     ...(isNameText(value.base) ? [] : [{ path: `${path}.base`, message: BAD_TEXT }]),
     ...grammarIssues(value.grammar, `${path}.grammar`),

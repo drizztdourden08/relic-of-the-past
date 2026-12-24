@@ -13,7 +13,7 @@ import { PauseGearScreen } from '@app/compounds/PauseGearScreen';
 
 const Mounted = (props: ComponentProps<typeof PauseGearScreen>) => <PauseGearScreen {...props} />;
 `,
-  propsHash: '1bf0f9cc2e1bd25d',
+  propsHash: '3c978234858a0371',
 } satisfies ComponentUsage;
 
 export { usage };

@@ -1154,6 +1154,12 @@ ground the same corners, and where the four corner marks sit and which way they 
 - `triforcePath` draws a triforce of the given height centred on the origin, apex up: the outer
   triangle split into three.
 
+## packages/game-data/src/dialog/latin-letters/
+
+- The letter bank also draws Cyrillic. A letter with a Latin twin is written as that twin, so the game draws its own glyph; the others are drawn here on the same pixel grid and travel in the letter list of the set that uses them.
+- `withCyrillicLetters` puts those letters after the 128 glyphs of the font, for a preview. The game never reads that sheet.
+- A set without such a letter has the same letter list and the same bytes as before the letters existed.
+
 ## packages/game-data/src/dialog/highlight-color.ts
 
 `hexToSnes15` turns a `#rrggbb` colour into the game's 15 bit colour word (5 bits a channel, red

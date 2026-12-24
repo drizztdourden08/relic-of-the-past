@@ -1,18 +1,20 @@
 /* @layer shared-hud @kind logic */
 import { validateBox } from '../validate-box';
+import { reactParts } from '../validate-fields';
 import { motionParts } from './motion-parts';
 import { validateChildren } from './validate-children';
 import type { BuildContainerOptions } from './validate-container.type';
 
 const buildContainer = <Own extends object>({ value, path, ctx, validateNode, own }: BuildContainerOptions<Own>) => {
-  const { issues, insideRepeat } = ctx;
+  const { issues, context } = ctx;
   if (!Array.isArray(value.children)) { issues.push(`${path}.children: expected an array`); return null; }
-  const motion = motionParts(value, path, issues, insideRepeat);
+  const motion = motionParts(value, path, issues, context);
   return {
-    ...validateBox(value, path, issues, insideRepeat),
+    ...validateBox(value, path, issues, context),
     kind: 'container' as const,
     ...own,
     ...motion,
+    ...reactParts(value, path, ctx),
     children: validateChildren(value, path, ctx, validateNode),
   };
 };

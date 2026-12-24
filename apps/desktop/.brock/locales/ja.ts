@@ -14,6 +14,7 @@ import app_ja_game_states from '../../src/locales/ja/game-states.json';
 import app_ja_hub_contracts from '../../src/locales/ja/hub-contracts.json';
 import app_ja_hud_editing from '../../src/locales/ja/hud-editing.json';
 import app_ja_hud_editor from '../../src/locales/ja/hud-editor.json';
+import app_ja_hud_items from '../../src/locales/ja/hud-items.json';
 import app_ja_hud from '../../src/locales/ja/hud.json';
 import app_ja_i18n from '../../src/locales/ja/i18n.json';
 import app_ja_input from '../../src/locales/ja/input.json';
@@ -103,6 +104,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'hub-contracts', kind: 'app', messages: app_ja_hub_contracts },
   { locale: 'ja', namespace: 'hud-editing', kind: 'app', messages: app_ja_hud_editing },
   { locale: 'ja', namespace: 'hud-editor', kind: 'app', messages: app_ja_hud_editor },
+  { locale: 'ja', namespace: 'hud-items', kind: 'app', messages: app_ja_hud_items },
   { locale: 'ja', namespace: 'hud', kind: 'app', messages: app_ja_hud },
   { locale: 'ja', namespace: 'i18n', kind: 'app', messages: app_ja_i18n },
   { locale: 'ja', namespace: 'input', kind: 'app', messages: app_ja_input },

@@ -1,8 +1,8 @@
 /* @layer shared-storage @kind types */
-import type { NameDeclaration, NameValue } from '../messages';
+import type { NameDeclaration, PackNameValue } from '../messages';
 import type { LanguageFamily } from '../messages/names';
 
-type FamilyNames = Record<string, NameValue>;
+type FamilyNames = Record<string, PackNameValue>;
 
 type PackLanguage = { key: string; label: string; family?: LanguageFamily };
 

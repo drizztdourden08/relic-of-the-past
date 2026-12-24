@@ -1,6 +1,5 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
-import { namePreset } from '../../data/name-presets';
 import { isNamePack } from '../is-name-pack';
 import { MAX_NAMES_JSON_BYTES } from '../names-pack.constants';
 import type { NamePack } from '../names-pack.type';
@@ -17,8 +16,6 @@ const parse = (bytes: Uint8Array): unknown => {
 
 const getNamesPack = async (files: FileStore, id: string): Promise<NamePack | null> => {
   if (!isValidPackId(id)) return null;
-  const preset = namePreset(id);
-  if (preset) return preset;
   const bytes = await files.readBytes(namesPackFile(id)).catch(() => null);
   if (!bytes || bytes.length > MAX_NAMES_JSON_BYTES) return null;
   const parsed = parse(bytes);

@@ -1,13 +1,19 @@
 /* @layer shared-hud @kind barrel */
 export { expand } from './expand';
+export { entryAt } from './menu-pass';
 export { TILE, aspectOf, intrinsicSize } from './intrinsic-size';
 export {
   columnsForSpriteChar,
+  fillWords,
   resolveTextContent,
   snapGameFontSize,
   stemForSpriteChar,
   textIntrinsicSize,
+  textLineHeight,
+  wrapText,
 } from './resolve-text';
+export { resolveStates } from './resolve-states';
+export { withPalette } from './with-palette';
 export { measureBox } from './measure';
 export { containRect } from './place';
 export { gridCellRects } from './place-grid';

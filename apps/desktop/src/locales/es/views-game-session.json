@@ -8,5 +8,12 @@
   "deleteRom.confirm": "Eliminar ROM",
   "toast.oldText": "No se pudo crear el texto nuevo. El juego empieza con el texto anterior. Motivo: {reason}",
   "toast.restartNeeded": "Algunos cambios requieren reiniciar el juego para aplicarse",
-  "toast.enhancedFallback": "El estilo de HUD Moderno necesita una pantalla 16:9 o más ancha, así que el estilo vuelve a Original"
+  "toast.enhancedFallback": "El estilo de HUD Moderno necesita una pantalla 16:9 o más ancha, así que el estilo vuelve a Original",
+  "openFailed.message": "No se importó {name}. {reason}",
+  "openFailed.unreadable": "La aplicación no pudo leer el archivo. Puede que se haya movido o que otro programa lo esté usando.",
+  "openFailed.wrongKind": "Este archivo no es un paquete que este juego pueda usar.",
+  "openFailed.newer": "Este archivo se hizo para una versión más nueva de la aplicación. Actualízala para usarlo.",
+  "openFailed.tooLarge": "Este archivo es demasiado grande.",
+  "openFailed.damaged": "Este archivo está incompleto o dañado.",
+  "openFailed.unknown": "La aplicación no pudo usar este archivo o guardarlo."
 }

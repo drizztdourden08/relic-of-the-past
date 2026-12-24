@@ -1,10 +1,11 @@
 /* @layer shared-store @kind types */
+import type { HudPackPart } from '../../hud-pack/hud-pack.type';
 import type { FileVersion } from '../../sanctuary/file-types';
 import type { ListingEditState, Review } from '../review-types';
 
-type StoreKind = 'music' | 'character' | 'language' | 'names';
+type StoreKind = 'music' | 'character' | 'language' | 'names' | 'hud';
 
-type Container = 'msul' | 'rsp' | 'rlang' | 'rnames';
+type Container = 'msul' | 'rsp' | 'rlang' | 'rnames' | 'rhud';
 
 type Person = { userId: string; displayName: string };
 
@@ -21,7 +22,8 @@ type MusicFacts = {
 type CharacterFacts = { kind: 'character'; title: string; author: string };
 type LanguageFacts = { kind: 'language'; title: string; base: string; origin: 'rom' | 'patch' | 'custom' };
 type NamesFacts = { kind: 'names'; title: string; languages: string[]; count: number };
-type KindFacts = MusicFacts | CharacterFacts | LanguageFacts | NamesFacts;
+type HudFacts = { kind: 'hud'; title: string; author: string; parts: HudPackPart[] };
+type KindFacts = MusicFacts | CharacterFacts | LanguageFacts | NamesFacts | HudFacts;
 
 type RemovalReason = 'deleted' | 'rejected-expired' | 'ready-expired' | 'pruned';
 

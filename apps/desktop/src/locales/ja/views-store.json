@@ -2,9 +2,11 @@
   "account.signIn": "サインイン",
   "account.openSite": "サイトで開く",
   "signIn.lead": "パックを閲覧・インストールするにはサインインしてください。",
+  "highlight.label": "Relic of the PastのマスコットSentriが、フックショットで買い物袋を引き寄せている",
   "signIn.waitingLink": "選んだパックをインストールするにはサインインしてください。",
   "signIn.browser": "ブラウザーでサインイン",
   "signIn.openSite": "フックショップサイトを開く",
+  "open-hookshop": "フックショップを開く",
   "installed.empty.installed": "フックショップからインストールしたものはまだありません。",
   "installed.empty.updates": "インストール済みのパックはすべて最新です。",
   "installed.hint": "プロフィールが使っているパックをアンインストールすると、そのプロフィールは先にデフォルトに戻ります。",
@@ -27,6 +29,7 @@
   "screen.browse": "一覧",
   "screen.characters": "キャラクター",
   "screen.languages": "言語",
+  "screen.names": "名前パック",
   "screen.music": "音楽パック",
   "screen.installed": "インストール済み",
   "screen.updates": "アップデート",
@@ -38,5 +41,6 @@
   "screen.group.catalogue": "カタログ",
   "screen.group.mine": "このコンピューター",
   "kind.names": "名前パック",
-  "unavailable": "このバージョンのアプリではフックショップを利用できません。"
+  "unavailable": "このバージョンのアプリではフックショップを利用できません。",
+  "kind.hud": "HUDパック"
 }

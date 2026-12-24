@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { LanguageConfig } from '@rotp/asset-extraction';
+import { isCyrillicLetter } from '@rotp/game-data';
 import type { Token } from '../types';
 import type { EntryIssue } from './validate.type';
 
@@ -23,7 +24,7 @@ const findInvalidChars = (text: string, alphabet: ReadonlySet<string>): string[]
     }
 
     const ch = text.charAt(i);
-    if (!alphabet.has(ch)) offenders.push(ch);
+    if (!alphabet.has(ch) && !isCyrillicLetter(ch)) offenders.push(ch);
     i += 1;
   }
 

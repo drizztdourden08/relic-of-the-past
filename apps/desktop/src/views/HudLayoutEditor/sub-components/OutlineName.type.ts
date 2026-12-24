@@ -1,10 +1,9 @@
 /* @layer renderer-components @kind types */
-import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { OutlineRowModel } from './OutlinePanel.type';
+
 interface OutlineNameProps {
-  kind: 'container' | 'element';
-  label: string;
-  cell?: string;
-  locked?: Text;
+  row: OutlineRowModel;
+  title: string;
   missingSlots: readonly number[];
   selected: boolean;
   onSelect: () => void;

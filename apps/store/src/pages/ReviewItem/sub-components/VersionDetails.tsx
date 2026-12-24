@@ -2,11 +2,14 @@
 import { SettingsSection } from '@drizztdourden08/tessera/composites';
 import { StatRow, formatDate } from '@drizztdourden08/tessera/primitives';
 import type { KindFacts } from '@rotp/hub-contracts';
+import { ENGLISH_PACK_WORDS } from '@rotp/design/packs';
 import { formatBytes } from '@rotp/hub-client';
 import { ReviewChip } from '../../../components/ReviewChip/ReviewChip';
 import type { FactRow, VersionDetailsProps } from './VersionDetails.type';
 
 const yesNo = (value: boolean) => (value ? 'yes' : 'no');
+
+const orDash = (value: string) => value || '-';
 
 const factRows = (facts: KindFacts): FactRow[] => {
   switch (facts.kind) {
@@ -19,7 +22,7 @@ const factRows = (facts: KindFacts): FactRow[] => {
     ];
     case 'character': return [
       { label: 'title', value: facts.title },
-      { label: 'drawn by', value: facts.author || '-' },
+      { label: 'drawn by', value: orDash(facts.author) },
     ];
     case 'language': return [
       { label: 'title', value: facts.title },
@@ -29,7 +32,12 @@ const factRows = (facts: KindFacts): FactRow[] => {
     case 'names': return [
       { label: 'title', value: facts.title },
       { label: 'names', value: String(facts.count) },
-      { label: 'languages', value: facts.languages.join(', ') || '-' },
+      { label: 'languages', value: orDash(facts.languages.join(', ')) },
+    ];
+    case 'hud': return [
+      { label: 'title', value: facts.title },
+      { label: 'made by', value: orDash(facts.author) },
+      { label: 'parts', value: orDash(facts.parts.map((part) => ENGLISH_PACK_WORDS.hud.parts[part]).join(', ')) },
     ];
     default: return [];
   }

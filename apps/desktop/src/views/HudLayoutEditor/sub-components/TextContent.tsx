@@ -5,7 +5,8 @@ import { PaintField } from './PaintField';
 import { TextFaceFields } from './TextFaceFields';
 import { TextFormatFields } from './TextFormatFields';
 import { TextStrokeFields } from './TextStrokeFields';
-import { TextValueField } from './TextValueField';
+import { TextWordsField } from './TextWordsField';
+import { isValue } from '@app/hud-layout-editing/field-values';
 import { HUD_WHITE } from '../HudLayoutEditor.constants';
 import { ALIGNS } from './TextContent.constants';
 import type { HudTextAlign } from '@rotp/hud';
@@ -18,9 +19,9 @@ const TextContent = (props: TextContentProps) => {
 
   return (
     <Box className="hud-inspect__group">
-      <TextValueField value={spec.value} onChange={(value) => onChange({ value })} scope={scope} insideRepeat={insideRepeat} />
+      <TextWordsField value={spec.value} onChange={(value) => onChange({ value })} scope={scope} insideRepeat={insideRepeat} />
 
-      {typeof spec.value !== 'string' && <TextFormatFields spec={spec} onChange={onChange} />}
+      {isValue(spec.value) &&<TextFormatFields spec={spec} onChange={onChange} />}
 
       <TextFaceFields spec={spec} onChange={onChange} />
 

@@ -4,8 +4,11 @@ import type { ConfirmVerb, PauseEvent, PauseState } from '@rotp/game-data';
 interface PauseCursorActions {
   confirm: ConfirmVerb | null;
   assign: boolean;
+  pick: boolean;
   back: boolean;
 }
+
+type PauseEffect = 'refused' | 'done' | 'reduce';
 
 interface PauseMenuStore {
   state: PauseState;
@@ -16,4 +19,4 @@ interface PauseMenuStore {
   cursorActions: PauseCursorActions;
 }
 
-export type { PauseCursorActions, PauseMenuStore };
+export type { PauseCursorActions, PauseEffect, PauseMenuStore };

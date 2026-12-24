@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind barrel */
 export { fitStatusText } from './fit-status-text';
+export { formLabelOf } from './form-label-of';
 export type { NameIssue } from './name-drafts.type';
 export { nameKeyOf } from './name-key-of';
 export { nameProblemOf } from './name-problem-of';
@@ -20,4 +21,6 @@ export { useNamesWords } from './useNamesWords';
 export { useReviewWords } from './useReviewWords';
 export { useSetIssues } from './useSetIssues';
 export { useSetSnapshot } from './useSetSnapshot';
+export type { BaseHelp } from './name-fields.type';
 export { withBase } from './with-base';
+export { withForm } from './with-form';

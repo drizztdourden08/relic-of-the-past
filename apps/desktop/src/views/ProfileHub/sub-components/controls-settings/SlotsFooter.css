@@ -32,3 +32,31 @@
 .modern-tab__absent-value {
   color: var(--c-text-muted);
 }
+
+.modern-tab__clash {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: var(--space-sm) var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width-thin) solid var(--c-warning);
+  border-radius: var(--radius-lg);
+  background: var(--c-warning-soft);
+}
+
+.modern-tab__clash-title {
+  color: var(--c-warning);
+  line-height: var(--leading-tight);
+}
+
+.modern-tab__clash-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.modern-tab__clash-slot {
+  color: var(--c-text);
+}

@@ -13,7 +13,7 @@ import { HudLife } from '@app/compounds/HudLife';
 
 const Mounted = (props: ComponentProps<typeof HudLife>) => <HudLife {...props} />;
 `,
-  propsHash: 'd06dcc0640cba9a1',
+  propsHash: '5d94ff181859fe7f',
 } satisfies ComponentUsage;
 
 export { usage };

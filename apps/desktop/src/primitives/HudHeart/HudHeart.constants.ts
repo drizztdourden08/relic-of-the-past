@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind constants */
-import type { HeartTint } from './HudHeart.type';
+import type { HeartColors, HeartTint } from './HudHeart.type';
 
 const HEART_TILE = 8;
 
@@ -27,6 +27,10 @@ const HEART_RIM_OPACITY = 0.9;
 const HEART_HIGHLIGHT_OPACITY = 0.9;
 const HEART_SHADE_OPACITY = 0.55;
 
+const PLAIN_COLORS: HeartColors = { fill: HEART_FILL, empty: HEART_EMPTY, rim: HEART_OUTLINE };
+
+const HEART_UNITS_PER_PIXEL = HEART_VIEW / HEART_TILE;
+
 const HEART_FILL_MS = 200;
 
 const HEART_TINTS: readonly HeartTint[] = [
@@ -50,5 +54,7 @@ export {
   HEART_SHADE_PATH,
   HEART_TILE,
   HEART_TINTS,
+  HEART_UNITS_PER_PIXEL,
   HEART_VIEW,
+  PLAIN_COLORS,
 };

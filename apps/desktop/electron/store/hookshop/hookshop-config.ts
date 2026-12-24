@@ -2,6 +2,7 @@
 import type { CatalogConfig, CatalogGrant } from '@drizztdourden08/brock-catalog/main';
 import { INSTALL_SCHEME, isStoreKind, STORE_LIMITS } from '@rotp/hub-contracts';
 import { HOOKSHOP_ENDPOINT } from './endpoint/hookshop-endpoint.constants';
+import { HOOKSHOP_ROUTES } from './endpoint/hookshop-routes.constants';
 import { HOOKSHOP_LABEL } from './hookshop.constants';
 import { packInstalled } from './hooks/pack-installed';
 import { packUninstalled } from './hooks/pack-uninstalled';
@@ -17,6 +18,7 @@ const maxBytes = ({ kind }: CatalogGrant): number => (isStoreKind(kind) ? STORE_
 const hookshopConfig = (): CatalogConfig => ({
   label: HOOKSHOP_LABEL,
   endpoint: HOOKSHOP_ENDPOINT,
+  routes: HOOKSHOP_ROUTES,
   schema: { item: parseItem, page: parsePage, home: parseHome, grant: parseGrant },
   installers: hookshopInstallers(),
   maxBytes,

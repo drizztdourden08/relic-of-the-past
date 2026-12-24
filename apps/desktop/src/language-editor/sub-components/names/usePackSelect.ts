@@ -15,7 +15,7 @@ const usePackSelect = (pack: NamesView['pack']) => {
     return [
       { value: NO_PACK, label: t('language-names:pack.none') },
       ...several,
-      ...choices.map(({ id, title, covers }) => ({
+      ...(choices ?? []).map(({ id, title, covers }) => ({
         value: id,
         label: title,
         description: covers ? undefined : t('language-names:pack.not-covered'),
@@ -36,7 +36,7 @@ const usePackSelect = (pack: NamesView['pack']) => {
     return t('language-names:pack.applied', { count: packed.size });
   }, [state, profiles, ids, packed, t]);
 
-  return { options, value, pick, hint, disabled: state === 'busy' || profiles.length === 0 };
+  return { options, value, pick, hint, empty: choices?.length === 0, disabled: state === 'busy' || profiles.length === 0 };
 };
 
 export { usePackSelect };

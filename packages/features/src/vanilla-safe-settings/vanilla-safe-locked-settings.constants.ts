@@ -15,6 +15,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'hudMagicMode',
   'hudCountLayout',
   'hudCountdownStyle',
+  'hudStreamerMode',
   'modernScheme',
   'enhancedMode7',
   'noSpriteLimits',

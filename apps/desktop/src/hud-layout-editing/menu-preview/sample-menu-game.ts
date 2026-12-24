@@ -1,0 +1,40 @@
+/* @layer renderer-components @kind logic */
+import { getItem, spriteFilename } from '@rotp/game-data';
+import type { ModernSlot } from '@rotp/game-data';
+import type { MenuGame } from '@app/hud/menu-data';
+import { INITIAL_GAME_UI_STATE } from '@app/stores/game-ui-store/game-ui-store.constants';
+import { DUNGEON_RECORDS } from '@app/views/EnhancedPauseView/EnhancedPauseView.constants';
+import type { EditorPreview } from '../preview';
+import { sampleSlotAssignments } from '../sample-state';
+import {
+  EVERYTHING_WORN, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE, SAMPLE_PALACE,
+  SAMPLE_PLAY_MINUTES, TOP_SHIELD,
+} from './menu-preview.constants';
+
+const dungeonItemsOf = (owned: boolean): MenuGame['dungeonItems'] =>
+  DUNGEON_RECORDS.map((id) => ({ sprite: spriteFilename(getItem(id).spriteId) ?? '', owned }));
+
+const sampleMenuGame = (
+  { sample, mail }: Pick<EditorPreview, 'mail' | 'sample'>, slots: readonly ModernSlot[],
+): MenuGame => {
+  const { counters, items, bottles, swordTier, isEmptyHanded } = sample;
+  const worn = isEmptyHanded ? NOTHING_WORN : EVERYTHING_WORN;
+  const { hud, inventory } = INITIAL_GAME_UI_STATE;
+  return {
+    hud: { ...hud, ...counters, rupeeTarget: counters.rupees },
+    inventory: { ...inventory, items: [...items], bottles: [...bottles] },
+    equipment: { ...worn, sword: swordTier, armor: mail },
+    dungeonProgress: isEmptyHanded ? QUEST_AHEAD : QUEST_UNDER_WAY,
+    palaceIndex: SAMPLE_PALACE,
+    fileNumber: SAMPLE_FILE,
+    activeItem: isEmptyHanded ? 0 : SAMPLE_ACTIVE_ITEM,
+    ownedMax: { sword: swordTier, shield: isEmptyHanded ? 0 : TOP_SHIELD, mail, bow: items[0] ?? 0 },
+    assignments: sampleSlotAssignments(slots, isEmptyHanded),
+    slots,
+    dungeonItems: dungeonItemsOf(!isEmptyHanded),
+    prizesShuffled: false,
+    playMinutes: SAMPLE_PLAY_MINUTES,
+  };
+};
+
+export { sampleMenuGame };

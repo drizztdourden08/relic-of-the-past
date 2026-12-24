@@ -3,6 +3,40 @@
   "name": "Buttons bottom right",
   "builtIn": true,
   "$comment": "The baseline with the cluster under the thumb. 24 up from the bottom = the pause legend band (16) plus the inset every fixed element keeps from an edge (8), so the cluster stands ON the band instead of through the verbs printed in it. Re-authored from packages/hud/data/presets/*.json (phase 5, plans/hud-data-binding.html).",
+  "parts": {
+    "notice-frame": {
+      "inputs": {"tone": {"kind": "color"}},
+      "node": {
+        "kind": "element",
+        "id": "notice-frame",
+        "$comment": "The box behind a notice, with the colour of its tone around it.",
+        "element": {"type": "spacer"},
+        "size": {"w": "fill", "h": "fill"},
+        "place": {"column": 1, "row": 1},
+        "style": {
+          "background": "rgba(0, 0, 0, 0.7)",
+          "border": {"width": 1, "color": "#f8f8f8"},
+          "radius": 2,
+          "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "@tone"}]
+        }
+      }
+    },
+    "notice-text": {
+      "inputs": {"words": {"kind": "text"}},
+      "node": {
+        "kind": "element",
+        "id": "notice-text",
+        "element": {
+          "type": "text",
+          "value": "@words",
+          "stroke": {"width": 0.9, "color": "rgba(0, 0, 0, 0.6)"},
+          "face": {"from": "font", "family": "game", "size": 16},
+          "color": "#f8f8f8",
+          "wrap": true
+        }
+      }
+    }
+  },
   "screen": {
     "$comment": "The screen itself. Always exactly the view; give it a background and the whole HUD sits on one.",
     "id": "screen",
@@ -931,5 +965,82 @@
         }
       }
     ]
+  },
+  "notices": {
+    "place": {"anchor": "top-left", "stack": "down", "gap": 2.5, "insetX": 8, "insetY": 82, "max": 3},
+    "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
+    "banner": {
+      "place": {"anchor": "top", "stack": "down", "gap": 2.5, "insetX": 0, "insetY": 47, "max": 2},
+      "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
+    },
+    "splitAt": 80,
+    "node": {
+      "kind": "container",
+      "id": "notice",
+      "$comment": "Between the hearts and the buttons, which stand bottom right here: the name of a place first, the notices under it on the left.",
+      "layout": "grid",
+      "columns": ["auto"],
+      "rows": ["auto"],
+      "children": [
+        {
+          "kind": "element",
+          "id": "notice-plain",
+          "element": {"type": "part", "name": "notice-frame", "with": {"tone": "#17d41b"}},
+          "visible": {"from": "data", "expr": "notice_tone < 2"}
+        },
+        {
+          "kind": "element",
+          "id": "notice-warning",
+          "element": {"type": "part", "name": "notice-frame", "with": {"tone": "#f8c830"}},
+          "visible": {"from": "data", "expr": "notice_tone == 2"}
+        },
+        {
+          "kind": "element",
+          "id": "notice-bad",
+          "element": {"type": "part", "name": "notice-frame", "with": {"tone": "#f04038"}},
+          "visible": {"from": "data", "expr": "notice_tone == 3"}
+        },
+        {
+          "kind": "container",
+          "id": "notice-body",
+          "direction": "row",
+          "gap": {"x": 3, "y": 3},
+          "align": "center",
+          "padding": {"left": 4, "right": 4, "top": 1, "bottom": 1},
+          "place": {"column": 1, "row": 1},
+          "children": [
+            {
+              "kind": "element",
+              "id": "notice-picture",
+              "element": {"type": "sprite", "file": "{picture}"},
+              "size": {"w": {"px": 10}, "h": {"px": 10}},
+              "visible": {"from": "data", "expr": "notice_has_picture"}
+            },
+            {
+              "kind": "container",
+              "id": "notice-words",
+              "direction": "column",
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "notice-title",
+                  "element": {"type": "part", "name": "notice-text", "with": {"words": "{title}"}},
+                  "scale": 0.45,
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 130 : 142"}}
+                },
+                {
+                  "kind": "element",
+                  "id": "notice-detail",
+                  "element": {"type": "part", "name": "notice-text", "with": {"words": "{detail}"}},
+                  "scale": 0.35,
+                  "visible": {"from": "data", "expr": "notice_has_detail"},
+                  "max": {"w": {"from": "data", "expr": "notice_has_picture == 1 ? 130 : 142"}}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

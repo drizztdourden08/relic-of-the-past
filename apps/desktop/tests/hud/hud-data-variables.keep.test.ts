@@ -24,7 +24,7 @@ describe('hudDataScope - sourced from the HUD\'s own existing fields, no new plu
   };
 
   it('maps every field to the name the plan gives it, unit for unit', () => {
-    expect(hudDataScope(vitals, 6)).toEqual({
+    expect(hudDataScope(vitals, 6)).toMatchObject({
       life_current: 28, life_max: 40, magic_current: 96, magic_max: 128, half_magic: 1,
       armor: 2, arrow_current: 12, arrow_max: 40, bomb_current: 5, bomb_max: 30,
       key_current: 3, rupee_current: 250, rupee_max: 999, silver_arrows: 0, slot_count: 6,

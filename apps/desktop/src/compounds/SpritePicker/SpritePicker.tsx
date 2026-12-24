@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useState } from 'react';
-import { Anchored, Box, EmptyState, Image, Pressable, Tabs, Text } from '@drizztdourden08/tessera/primitives';
+import { Anchored, Box, EmptyState, Image, Pressable, Select, Text } from '@drizztdourden08/tessera/primitives';
 import type { SpritePickerProps } from './SpritePicker.type';
 
 const SpritePicker = (props: SpritePickerProps) => {
@@ -23,11 +23,13 @@ const SpritePicker = (props: SpritePickerProps) => {
       ) : (
         <>
           {notice}
-          <Box className="sprite-picker__tabs">
-            <Tabs
-              tabs={present.map((id) => ({ id, label: categoryLabels[id] ?? id }))}
-              activeTab={activeCategory}
-              onTabChange={setCategory}
+          <Box className="sprite-picker__filter">
+            <Select
+              size="sm"
+              aria-label={t('compounds:sprite-picker.group')}
+              value={activeCategory}
+              options={present.map((id) => ({ value: id, label: categoryLabels[id] ?? id }))}
+              onChange={setCategory}
             />
           </Box>
           <Box className="sprite-picker__tiles">

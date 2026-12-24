@@ -3,12 +3,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { I18nProvider } from '@drizztdourden08/brock-react';
 import { ScreenWindow } from '@drizztdourden08/tessera/composites';
 import { AppearanceSection } from '@app/views/HudLayoutEditor/sub-components/AppearanceSection';
 import { useEscapeStack } from '@drizztdourden08/tessera/primitives';
 import type { EscapeStack } from '@drizztdourden08/tessera/primitives';
 import type { HudNode } from '@rotp/hud';
 import { FIXTURE_COLOURS } from './fixture-colours.constants';
+import { i18n } from './test-i18n';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 (window as { CSS?: Pick<typeof CSS, 'supports'> }).CSS ??= { supports: () => false };
@@ -41,7 +43,7 @@ const mount = (node: ReactNode): void => {
   host.id = 'root';
   document.body.appendChild(host);
   const root = createRoot(host);
-  act(() => { root.render(node); });
+  act(() => { root.render(createElement(I18nProvider, { i18n, document: false, children: node })); });
   mounted = { root, host };
 };
 

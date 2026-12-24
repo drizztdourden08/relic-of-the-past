@@ -1,20 +1,19 @@
 /* @layer renderer-components @kind logic */
-import { PLAIN_TYPES } from './label-of.constants';
+import { HUD_PRESSES } from '@rotp/hud';
+import { nodeKind } from './node-kind';
+import { pictureName } from './picture-name';
+import { shortValue } from './short-value';
 import { typeName } from './type-name';
-import type { HudContainer, HudElementSpec, HudNode } from '@rotp/hud';
+import type { HudElementSpec, HudNode } from '@rotp/hud';
 import type { Translate } from '../translate.type';
 import type { SpecOf } from '../element-spec.type';
-import type { PlainSpec } from './label-of.type';
 
-const isPlain = (spec: HudElementSpec): spec is PlainSpec => PLAIN_TYPES.has(spec.type);
-
-const containerLabel = (node: HudContainer, t: Translate): string =>
-  typeName(t, node.layout === 'grid' ? 'grid' : node.direction);
-
-const glyphLabel = (spec: SpecOf<'glyph'>, t: Translate): string =>
-  (spec.slot !== undefined
-    ? t('hud-editing:label.glyph-slot', { slot: spec.slot })
-    : t('hud-editing:label.glyph', { position: spec.position ?? '?' }));
+const glyphLabel = (spec: SpecOf<'glyph'>, t: Translate): string => {
+  if (spec.slot !== undefined) return t('hud-editing:label.glyph-slot', { slot: shortValue(spec.slot) });
+  if (spec.position) return t('hud-editing:label.glyph', { position: spec.position });
+  const press = HUD_PRESSES.find(({ value }) => value === spec.press);
+  return press ? t('hud-editing:label.glyph', { position: t(press.label.key) }) : t('hud-editing:label.glyph-entry');
+};
 
 const buttonLabel = (spec: SpecOf<'button'>, t: Translate): string =>
   (spec.bind.kind === 'slot'
@@ -27,17 +26,18 @@ const countdownLabel = (spec: SpecOf<'countdown'>, t: Translate): string =>
     : t('hud-editing:node.countdown'));
 
 const elementLabel = (spec: HudElementSpec, t: Translate): string => {
-  if (isPlain(spec)) return typeName(t, spec.type);
   switch (spec.type) {
     case 'glyph': return glyphLabel(spec, t);
-    case 'slot': return t('hud-editing:label.slot', { index: spec.index });
-    case 'sprite': return t('hud-editing:label.sprite', { file: spec.file });
+    case 'slot': return t('hud-editing:label.slot', { index: shortValue(spec.index) });
+    case 'sprite': return t('hud-editing:label.sprite', { file: pictureName(spec.file) });
     case 'button': return buttonLabel(spec, t);
     case 'countdown': return countdownLabel(spec, t);
+    case 'part': return spec.name;
+    default: return typeName(t, spec.type);
   }
 };
 
 const labelOf = (node: HudNode, t: Translate): string =>
-  (node.kind === 'container' ? containerLabel(node, t) : elementLabel(node.element, t));
+  (node.kind === 'container' ? typeName(t, nodeKind(node)) : elementLabel(node.element, t));
 
 export { labelOf };

@@ -1,6 +1,7 @@
 /* @layer shared-asset-extraction @kind logic */
 import { learnMarks } from './accents';
 import type { ComposedLetter } from './accents';
+import { cyrillicGlyphs } from './cyrillic';
 import { RESTYLE_MATCH_RATIO, RESTYLE_MIN_CHANGED } from './font.constants';
 import type { GlyphIdentify, GlyphPass, GlyphReading } from './font.type';
 import { glyphKey } from './glyph-key';
@@ -21,12 +22,26 @@ const nameGlyph = (input: GlyphIdentify, pass: GlyphPass, glyph: number, found: 
   pass.namings.push({ glyph, ...found });
 };
 
+const nameCyrillic = (input: GlyphIdentify, pass: GlyphPass, glyph: number, token: string): void => {
+  pass.changed.push(glyph);
+  pass.matched += 1;
+  if (token === input.alphabet[glyph]) return;
+  pass.alphabet[glyph] = token;
+  pass.namings.push({ glyph, token, how: 'font', detail: 'matches a known font' });
+};
+
 const identifyGlyphs = (input: GlyphIdentify): GlyphReading => {
+  const keys = referenceKeys(input.references, input.glyphLimit);
   const pass: GlyphPass = {
     alphabet: [...input.alphabet], changed: [], unknown: [], namings: [], marks: learnMarks(input.references), matched: 0,
-    keys: referenceKeys(input.references, input.glyphLimit),
+    keys, cyrillic: cyrillicGlyphs(input, keys),
   };
   for (let glyph = 0; glyph < input.glyphLimit; glyph += 1) {
+    const letter = pass.cyrillic.get(glyph);
+    if (letter !== undefined) {
+      nameCyrillic(input, pass, glyph, letter);
+      continue;
+    }
     const match = pass.keys.get(glyphKey(input.tiles, glyph));
     if (!looksChanged(input, glyph, match)) continue;
     pass.changed.push(glyph);

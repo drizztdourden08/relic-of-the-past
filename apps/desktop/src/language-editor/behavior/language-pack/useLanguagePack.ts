@@ -20,10 +20,11 @@ const useLanguagePack = ({ set, names }: LanguagePackParams) => {
     [all, setId],
   );
   const shown = profiles.find((one) => one.id === activeId) ?? profiles[0] ?? null;
-  const ids = shown?.namePacks ?? NO_IDS;
-  const packs = useAppliedPacks(ids);
+  const saved = shown?.namePacks ?? NO_IDS;
+  const packs = useAppliedPacks(saved);
+  const ids = useMemo(() => packs?.map((pack) => pack.id) ?? saved, [packs, saved]);
   const choices = usePackChoices(set);
-  const layered = useMemo(() => layeredNamesOf(set, names, packs), [set, names, packs]);
+  const layered = useMemo(() => layeredNamesOf(set, names, packs ?? []), [set, names, packs]);
 
   const choose = useCallback(async (packId: string | null): Promise<void> => {
     setState('busy');

@@ -1,10 +1,20 @@
 /* @layer shared-types @kind barrel */
+export type {
+  HudAction, HudBarSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudList,
+  HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
+} from './hud-interact';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
+export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';
+export type {
+  HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
+  HudNoticeValues, HudNotices,
+} from './hud-notices';
 export type {
   Edges,
   Extent,
   HudAlignSelf,
   HudContainer,
+  HudDataPicture,
   HudElement,
   HudElementSpec,
   HudFlexContainer,
@@ -14,11 +24,15 @@ export type {
   HudNode,
   HudPlace,
   HudRepeatSpec,
+  HudRingContainer,
+  HudState,
   HudSwitchCase,
   HudSwitchSpec,
 } from './hud-node';
+export type { HudInputKind, HudInputValue, HudPart, HudPartInput, HudPartSpec, HudPartTree } from './hud-part';
 export type {
-  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint, HudTintMode,
+  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
+  HudTint, HudTintMode,
 } from './hud-style';
 export type { GradientStop, Paint, Value } from './hud-value';
 export type {
@@ -37,7 +51,9 @@ export type {
   HudButtonState,
   HudButtonVerb,
 } from './hud-button';
-export type { HudShapeKind, HudShapeSpec } from './hud-shape';
+export type {
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+} from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {
   HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop, HudEasing, HudEnterExitProperty,

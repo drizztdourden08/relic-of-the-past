@@ -5,7 +5,7 @@ import { Box, Icon, IconButton } from '@drizztdourden08/tessera/primitives';
 import type { PlayAreaNoticeProps } from './PlayAreaNotice.type';
 
 const PlayAreaNotice = (props: PlayAreaNoticeProps) => {
-  const { item, duration, onDismiss } = props;
+  const { item, duration, onDismiss, bare = false } = props;
   const { id } = item;
   const t = useT();
   const dismiss = useCallback(() => onDismiss(id), [id, onDismiss]);
@@ -17,11 +17,13 @@ const PlayAreaNotice = (props: PlayAreaNoticeProps) => {
   }, [duration, dismiss]);
 
   return (
-    <Box className="play-area-notice" role="status" aria-label={item.label}>
+    <Box className={bare ? 'play-area-notice play-area-notice--bare' : 'play-area-notice'} role="status" aria-label={item.label}>
       <Box className="play-area-notice__content">{item.content}</Box>
-      <IconButton variant="ghost" size="xs" label={t('views-game-layer:notice.dismiss')} onClick={dismiss}>
-        <Icon name="x" />
-      </IconButton>
+      {!bare && (
+        <IconButton variant="ghost" size="xs" label={t('views-game-layer:notice.dismiss')} onClick={dismiss}>
+          <Icon name="x" />
+        </IconButton>
+      )}
     </Box>
   );
 };

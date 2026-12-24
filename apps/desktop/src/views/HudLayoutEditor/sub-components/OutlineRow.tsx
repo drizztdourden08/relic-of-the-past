@@ -1,62 +1,49 @@
 /* @layer renderer-components @kind component */
-import { Box, Icon, IconButton } from '@drizztdourden08/tessera/primitives';
+import { Box } from '@drizztdourden08/tessera/primitives';
 import { outlineRowClasses } from '@app/hud-layout-editing/outline-row-classes';
+import { OutlineCaret } from './OutlineCaret';
 import { OutlineName } from './OutlineName';
-import { CARET_ICON, DROP_CLASS } from './OutlineRow.constants';
+import { OutlineRowButtons } from './OutlineRowButtons';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { OutlineRowProps } from './OutlineRow.type';
-import { useT } from '@drizztdourden08/brock-react';
 
 const isMenuKey = (event: ReactKeyboardEvent): boolean =>
   event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey);
 
 const OutlineRow = (props: OutlineRowProps) => {
-  const t = useT();
-  const {
-    id, label, depth, kind, cell, locked, isScreen, hasChildren, collapsed, selected, dragging,
-    dropZone, missingSlots, rowRef, onSelect, onToggleCollapse, onRemove, onDragPointerDown,
-    springing, shaking, onRowKeyDown, onOpenMenu,
-  } = props;
+  const { row, title, state, marks, missingSlots, rowRef, actions } = props;
+  const { node, depth, locked, isScreen } = row;
+  const { id } = node;
+  const hasMenu = !locked && !isScreen;
+  const isPinned = marks.pinned.isOn(id);
+  const movable = hasMenu && !isPinned;
 
-  const classes = outlineRowClasses({
-    selected, dragging, dropClass: dropZone ? DROP_CLASS[dropZone] : '', locked, isScreen, shaking,
-  });
+  const openMenu = (event: { preventDefault: () => void }): void => {
+    event.preventDefault();
+    actions.onOpenMenu(id);
+  };
 
-  const caret = [
-    'hud-outline__caret',
-    collapsed ? '' : 'is-open',
-    springing ? 'is-springing' : '',
-  ].filter(Boolean).join(' ');
+  const handleKeyDown = (event: ReactKeyboardEvent): void => {
+    if (hasMenu && isMenuKey(event)) openMenu(event);
+    else if (movable) actions.onKeyDown(id, event);
+  };
 
   return (
     <Box
       ref={rowRef}
-      className={classes}
+      className={outlineRowClasses({ ...state, locked, isScreen, hidden: marks.hidden.isOn(id), pinned: isPinned })}
       style={{ paddingLeft: `calc(var(--space-xs) + ${depth} * var(--space-md))` }}
       data-outline-row={id}
       data-outline-locked={locked ? '' : undefined}
-      onPointerDown={onDragPointerDown}
-      onKeyDown={(event) => {
-        if (onOpenMenu && isMenuKey(event)) { event.preventDefault(); onOpenMenu(); return; }
-        onRowKeyDown?.(event);
-      }}
-      onContextMenu={onOpenMenu ? (event) => { event.preventDefault(); onOpenMenu(); } : undefined}
+      onPointerDown={movable ? (event) => actions.onDragStart(event, id) : undefined}
+      onKeyDown={handleKeyDown}
+      onContextMenu={hasMenu ? openMenu : undefined}
     >
-      {hasChildren ? (
-        <IconButton
-          variant="ghost"
-          size="sm"
-          className={caret}
-          label={collapsed ? t('hud-editor:outline.expand', { label }) : t('hud-editor:outline.collapse', { label })}
-          onClick={(event) => { event.stopPropagation(); onToggleCollapse(); }}
-        >
-          <Icon className="hud-outline__caret-mark" path={CARET_ICON} size={12} aria-hidden />
-        </IconButton>
-      ) : (
-        <Box className="hud-outline__caret-spacer" aria-hidden />
+      <OutlineCaret row={row} title={title} springing={state.springing} onToggle={() => actions.onToggleCollapse(id)} />
+      <OutlineName row={row} title={title} missingSlots={missingSlots} selected={state.selected} onSelect={() => actions.onSelect(id)} />
+      {!isScreen && (
+        <OutlineRowButtons id={id} title={title} marks={marks} onRemove={movable ? () => actions.onRemove(id) : undefined} />
       )}
-      <OutlineName kind={kind} label={label} cell={cell} locked={locked} missingSlots={missingSlots} selected={selected} onSelect={onSelect} />
-      {!locked && !isScreen && <IconButton variant="ghost" size="sm" label={t('hud-editor:outline.remove', { label })} onClick={onRemove}>✕</IconButton>}
     </Box>
   );
 };

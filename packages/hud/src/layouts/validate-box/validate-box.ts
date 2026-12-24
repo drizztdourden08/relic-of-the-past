@@ -28,8 +28,8 @@ const edgesAt = (value: unknown, path: string, issues: Issues): Edges | undefine
   return edges;
 };
 
-const sizeAt = (value: unknown, path: string, issues: Issues, insideRepeat = false): HudBox['size'] =>
-  widthHeightAt(value, path, issues, (inner, innerPath) => extentAt(inner, innerPath, issues, insideRepeat));
+const sizeAt = (value: unknown, path: string, issues: Issues, context: ValueContext): HudBox['size'] =>
+  widthHeightAt(value, path, issues, (inner, innerPath) => extentAt(inner, innerPath, issues, context));
 
 const slotsAt = (value: unknown, path: string, issues: Issues): number[] | undefined => {
   if (value === undefined) return undefined;
@@ -77,11 +77,11 @@ const metricFragment = (
 };
 
 const boundsFragment = (
-  value: Record<string, unknown>, path: string, issues: Issues, insideRepeat: boolean,
+  value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext,
 ): Partial<HudBox> => {
-  const size = sizeAt(value.size, `${path}.size`, issues, insideRepeat);
-  const min = minMaxAt(value.min, `${path}.min`, issues, insideRepeat);
-  const max = minMaxAt(value.max, `${path}.max`, issues, insideRepeat);
+  const size = sizeAt(value.size, `${path}.size`, issues, context);
+  const min = minMaxAt(value.min, `${path}.min`, issues, context);
+  const max = minMaxAt(value.max, `${path}.max`, issues, context);
   return {
     ...(size && Object.keys(size).length ? { size } : {}),
     ...(min && Object.keys(min).length ? { min } : {}),
@@ -110,12 +110,14 @@ const placementFragment = (value: Record<string, unknown>, path: string, issues:
   };
 };
 
-const validateBox = (value: Record<string, unknown>, path: string, issues: Issues, insideRepeat = false): HudBox => {
+const validateBox = (
+  value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext = {},
+): HudBox => {
   const id = nonEmptyText(value.id);
   if (!id) issues.push(`${path}.id: every node needs a non-empty id`);
 
-  const metrics = metricFragment(value, path, issues, { insideRepeat });
-  const bounds = boundsFragment(value, path, issues, insideRepeat);
+  const metrics = metricFragment(value, path, issues, context);
+  const bounds = boundsFragment(value, path, issues, context);
   const spacing = spacingFragment(value, path, issues);
   const placement = placementFragment(value, path, issues);
   return { id, ...bounds, ...spacing, ...metrics, ...placement };

@@ -7,8 +7,9 @@ import type { BrowsingView } from '../EnhancedPauseView.type';
 const useVisibleBrowsing = (state: PauseState, canConfirm: boolean): BrowsingView => {
   const seen = useRef<BrowsingView>(FIRST_CELL);
 
-  if (state.phase === 'browsing') {
-    seen.current = { screen: state.screen, section: state.section, cursor: state.cursor, canConfirm };
+  if (state.phase === 'browsing' || state.phase === 'assigning') {
+    const { screen, section, cursor } = state;
+    seen.current = { screen, section, cursor, canConfirm, assigning: state.phase === 'assigning' };
   }
 
   return seen.current;

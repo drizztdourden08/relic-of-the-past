@@ -148,6 +148,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMagicMode: 'original',
   hudCountLayout: 'centered',
   hudCountdownStyle: 'pixel',
+  hudStreamerMode: false,
 
   titleScreen: 'reimagined',
   originalTitle: 'us',

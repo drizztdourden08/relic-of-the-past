@@ -30,7 +30,7 @@ const expressionValue = (expr: string, path: string, issues: Issues, context: Va
   const insideRepeat = context.insideRepeat ?? false;
   const unknownNames = unknownNamesIn(compiled.expr.variables, context);
   unknownNames.forEach((name) => {
-    const suggestion = suggestVariableName(name, insideRepeat);
+    const suggestion = suggestVariableName(name, insideRepeat, context.extraNames);
     const hint = suggestion ? ` - did you mean ${suggestion}?` : '';
     issues.push(`${path}.expr: unknown variable "${name}"${hint}`);
   });

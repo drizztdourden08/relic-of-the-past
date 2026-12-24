@@ -14,7 +14,7 @@ const PauseWord = ({ word, px, spritesBase }: PauseWordProps) => {
       <HudBox
         className="pause-text__web-word"
         lang={KANA_OR_KANJI.test(word) ? 'ja' : undefined}
-        style={{ height: px, fontSize: px, lineHeight: `${px}px` }}
+        style={{ height: px, fontSize: px, lineHeight: `${px}px`, paddingInlineEnd: px / GLYPH_GRID }}
       >
         {word}
       </HudBox>

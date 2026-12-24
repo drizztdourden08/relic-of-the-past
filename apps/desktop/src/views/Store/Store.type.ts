@@ -14,6 +14,11 @@ interface StoreParams {
   item?: string;
 }
 
+interface HookshopEmptyProps {
+  message: string;
+  kind: Extract<StoreKind, 'names' | 'language'>;
+}
+
 interface InstalledRow {
   pack: InstalledPack;
   item: ItemCardView | null;
@@ -103,6 +108,7 @@ interface StoreSignInProps {
 export type {
   ConfirmUninstall,
   DeleteConfirm,
+  HookshopEmptyProps,
   InstallBarParams,
   InstalledRow,
   OpenInstallParams,

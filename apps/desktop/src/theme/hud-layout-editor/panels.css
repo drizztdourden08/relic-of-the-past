@@ -11,10 +11,6 @@
   border-radius: var(--radius-sm);
 }
 
-.hud-toolbar__spacer {
-  flex: 1;
-}
-
 .hud-toolbar__button {
   display: flex;
   gap: var(--space-2xs);
@@ -43,10 +39,6 @@
 
 .hud-toolbar__icon {
   font-size: var(--text-sm);
-}
-
-.hud-toolbar__caret {
-  color: var(--c-text-muted);
 }
 
 .hud-toolbar__target {
@@ -101,6 +93,12 @@
   display: flex;
   gap: var(--space-xs);
   align-items: baseline;
+}
+
+.hud-inspect__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
 }
 
 .hud-inspect__name {

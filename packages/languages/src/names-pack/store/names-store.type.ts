@@ -9,7 +9,6 @@ type NamePackSummary = {
   description: string;
   languages: PackLanguage[];
   count: number;
-  builtin?: boolean;
 };
 
 export type { NamePackSummary };

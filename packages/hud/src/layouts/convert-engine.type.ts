@@ -1,4 +1,6 @@
 /* @layer shared-hud @kind types */
 type EnginePatch = Record<string, unknown>;
 
-export type { EnginePatch };
+type HudEngine = 'flex' | 'grid' | 'ring';
+
+export type { EnginePatch, HudEngine };

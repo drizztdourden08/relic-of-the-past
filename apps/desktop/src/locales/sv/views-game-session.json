@@ -8,5 +8,12 @@
   "deleteRom.confirm": "Ta bort ROM",
   "toast.oldText": "Den nya texten kunde inte skapas. Spelet startar med den gamla texten. Orsak: {reason}",
   "toast.restartNeeded": "Vissa ändringar kräver att spelet startas om för att börja gälla",
-  "toast.enhancedFallback": "Den moderna HUD-stilen kräver en skärm i 16:9 eller bredare, så stilen har återgått till Original"
+  "toast.enhancedFallback": "Den moderna HUD-stilen kräver en skärm i 16:9 eller bredare, så stilen har återgått till Original",
+  "openFailed.message": "{name} importerades inte. {reason}",
+  "openFailed.unreadable": "Appen kunde inte läsa filen. Den kan ha flyttats, eller så används den av ett annat program.",
+  "openFailed.wrongKind": "Den här filen är inget paket som spelet kan använda.",
+  "openFailed.newer": "Den här filen gjordes för en nyare version av appen. Uppdatera appen för att använda den.",
+  "openFailed.tooLarge": "Den här filen är för stor.",
+  "openFailed.damaged": "Den här filen är ofullständig eller skadad.",
+  "openFailed.unknown": "Appen kunde inte använda filen eller spara den."
 }

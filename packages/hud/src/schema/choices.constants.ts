@@ -1,0 +1,123 @@
+/* @layer shared-hud @kind constants */
+import { choicesOf } from './choices-of';
+import type {
+  HudBarSpec, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudNoticeAnchor,
+  HudNoticeStack, HudQuickMenu,
+} from '../types';
+
+const HUD_SIDES = choicesOf<'up' | 'down' | 'left' | 'right'>({
+  up: { key: 'hud:schema.side.up' },
+  down: { key: 'hud:schema.side.down' },
+  left: { key: 'hud:schema.side.left' },
+  right: { key: 'hud:schema.side.right' },
+});
+
+const HUD_PRESSES = choicesOf<HudMenuPress>({
+  confirm: { key: 'hud:schema.press.confirm' },
+  cancel: { key: 'hud:schema.press.cancel' },
+  pause: { key: 'hud:schema.press.pause' },
+  map: { key: 'hud:schema.press.map' },
+  'slot-any': { key: 'hud:schema.press.slot-any' },
+  up: { key: 'hud:schema.side.up' },
+  down: { key: 'hud:schema.side.down' },
+  left: { key: 'hud:schema.side.left' },
+  right: { key: 'hud:schema.side.right' },
+  'face-top': { key: 'hud:schema.press.face-top' },
+  'face-left': { key: 'hud:schema.press.face-left' },
+  'shoulder-left': { key: 'hud:schema.press.shoulder-left' },
+  'shoulder-right': { key: 'hud:schema.press.shoulder-right' },
+  'trigger-left': { key: 'hud:schema.press.trigger-left' },
+  'trigger-right': { key: 'hud:schema.press.trigger-right' },
+});
+
+const HUD_LISTS = choicesOf<HudListName>({
+  items: { key: 'hud:schema.list-name.items' },
+  bottles: { key: 'hud:schema.list-name.bottles' },
+  medallions: { key: 'hud:schema.list-name.medallions' },
+  swords: { key: 'hud:schema.list-name.swords' },
+  shields: { key: 'hud:schema.list-name.shields' },
+  mails: { key: 'hud:schema.list-name.mails' },
+  gloves: { key: 'hud:schema.list-name.gloves' },
+  bows: { key: 'hud:schema.list-name.bows' },
+  gear: { key: 'hud:schema.list-name.gear' },
+  passives: { key: 'hud:schema.list-name.passives' },
+  pendants: { key: 'hud:schema.list-name.pendants' },
+  crystals: { key: 'hud:schema.list-name.crystals' },
+  'dungeon-items': { key: 'hud:schema.list-name.dungeon-items' },
+  slots: { key: 'hud:schema.list-name.slots' },
+  pages: { key: 'hud:schema.list-name.pages' },
+  hints: { key: 'hud:schema.list-name.hints' },
+});
+
+const HUD_POSES = choicesOf<HudHeroPose>({
+  stand: { key: 'hud:schema.pose.stand' },
+  swing: { key: 'hud:schema.pose.swing' },
+  use: { key: 'hud:schema.pose.use' },
+  walk: { key: 'hud:schema.pose.walk' },
+});
+
+const HUD_HERO_PLACES = choicesOf<HudHeroSpec['place']>({
+  here: { key: 'hud:schema.hero-place.here' },
+  'in-game': { key: 'hud:schema.hero-place.in-game' },
+});
+
+const HUD_LINK_BENDS = choicesOf<NonNullable<HudLinkSpec['bend']>>({
+  straight: { key: 'hud:schema.bend.straight' },
+  elbow: { key: 'hud:schema.bend.elbow' },
+});
+
+const HUD_BAR_WAYS = choicesOf<NonNullable<HudBarSpec['toward']>>({
+  right: { key: 'hud:schema.side.right' },
+  left: { key: 'hud:schema.side.left' },
+  up: { key: 'hud:schema.side.up' },
+  down: { key: 'hud:schema.side.down' },
+});
+
+const HUD_RELEASES = choicesOf<HudQuickMenu['onRelease']>({
+  use: { key: 'hud:schema.release.use' },
+  pick: { key: 'hud:schema.release.pick' },
+  nothing: { key: 'hud:schema.release.nothing' },
+});
+
+const HUD_GAME_SPEEDS = choicesOf<HudQuickMenu['game']>({
+  stop: { key: 'hud:schema.game.stop' },
+  slow: { key: 'hud:schema.game.slow' },
+  run: { key: 'hud:schema.game.run' },
+});
+
+const HUD_SCROLLS = choicesOf<'x' | 'y'>({
+  x: { key: 'hud:schema.scroll.x' },
+  y: { key: 'hud:schema.scroll.y' },
+});
+
+const HUD_CORNERS = choicesOf<HudCorner>({
+  round: { key: 'hud:schema.corner.round' },
+  cut: { key: 'hud:schema.corner.cut' },
+});
+
+const HUD_FRAMES = choicesOf<HudFrameArt>({
+  green: { key: 'hud:schema.frame.green' },
+  blue: { key: 'hud:schema.frame.blue' },
+  yellow: { key: 'hud:schema.frame.yellow' },
+  grey: { key: 'hud:schema.frame.grey' },
+  red: { key: 'hud:schema.frame.red' },
+});
+
+const HUD_NOTICE_ANCHORS = choicesOf<HudNoticeAnchor>({
+  'top-left': { key: 'hud:schema.anchor.top-left' },
+  top: { key: 'hud:schema.anchor.top' },
+  'top-right': { key: 'hud:schema.anchor.top-right' },
+  'bottom-left': { key: 'hud:schema.anchor.bottom-left' },
+  bottom: { key: 'hud:schema.anchor.bottom' },
+  'bottom-right': { key: 'hud:schema.anchor.bottom-right' },
+});
+
+const HUD_NOTICE_STACKS = choicesOf<HudNoticeStack>({
+  down: { key: 'hud:schema.side.down' },
+  up: { key: 'hud:schema.side.up' },
+});
+
+export {
+  HUD_BAR_WAYS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
+  HUD_NOTICE_ANCHORS, HUD_NOTICE_STACKS, HUD_POSES, HUD_PRESSES, HUD_RELEASES, HUD_SCROLLS, HUD_SIDES,
+};

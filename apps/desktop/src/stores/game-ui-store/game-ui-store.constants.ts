@@ -5,7 +5,7 @@ const INITIAL_GAME_UI_STATE: GameUIState = {
   mode: 'title',
   gameMode: { mainModule: 0, subModule: 0, subSubModule: 0 },
   hud: {
-    healthCurrent: 0, healthCapacity: 0, magicPower: 0, halfMagic: false,
+    healthCurrent: 0, healthCapacity: 0, magicPower: 0, halfMagic: false, magicLevel: 0,
     rupees: 0, rupeeTarget: 0, bombs: 0, arrows: 0, keys: 0,
     equippedY: 0, equippedX: 0, equippedL: 0, equippedR: 0,
     heartsFiller: 0, magicFiller: 0, bombFiller: 0, arrowFiller: 0,
@@ -18,7 +18,7 @@ const INITIAL_GAME_UI_STATE: GameUIState = {
   map: { overworldMapState: 0, dungeonFloor: 0, dungeonIdx: 0, dungeonInitState: 0, palaceIndex: 0xff, roomIndex: 0, currentFloor: 0, overworldScreenIndex: 0, overworldAreaIndex: 0, isIndoors: false, isDarkWorld: false, whichEntrance: 0, linkLayer: 0, linkX: 0, linkY: 0 },
   floorIndicator: { timer: 0, floor: 0, isVisible: false },
   countdown: { seconds: 0xff, frames: 0, isRunning: false },
-  saveMenu: { cursorPosition: 0, sourceModule: 0, progressIndicator: 0 },
+  saveMenu: { cursorPosition: 0, sourceModule: 0, progressIndicator: 0, fileNumber: 0 },
   hostMenu: { holding: false, activeItem: 0 },
 };
 

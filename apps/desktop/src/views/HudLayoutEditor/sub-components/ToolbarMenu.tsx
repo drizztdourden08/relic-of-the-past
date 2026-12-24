@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useRef } from 'react';
-import { Box, Icon, Pressable } from '@drizztdourden08/tessera/primitives';
+import { Box, Icon, Pressable, Text } from '@drizztdourden08/tessera/primitives';
 import { DropdownMenu } from '@drizztdourden08/tessera/composites';
 import type { ToolbarMenuProps } from './ToolbarMenu.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -23,6 +23,7 @@ const ToolbarMenu = (props: ToolbarMenuProps) => {
         onClick={onToggle}
       >
         <Icon className="hud-toolbar__icon" icon={icon} size={16} aria-hidden />
+        <Text className="hud-toolbar__label">{label}</Text>
       </Pressable>
       {open && (panel
         ? panel(anchor)

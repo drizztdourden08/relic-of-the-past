@@ -6,6 +6,7 @@ interface EventContract {
   'msu:optimize:progress': (progress: OptimizeProgress) => void;
   'assets:marked': () => void;
   'lan:sighting': (sighting: LanSighting) => void;
+  'documents:failed': () => void;
 }
 
 export type { EventContract };

@@ -6,12 +6,11 @@ import { Hookshot } from '../Hookshot';
 import { Mascot } from '../Mascot';
 import { BEHIND_BAG, EFFECTS, LAYOUT, STYLES } from './behavior/scene.constants';
 import { SOURCES } from './behavior/sprite-sources.constants';
-import { LABEL } from './HookshopHighlight.constants';
 import type { HookshopHighlightProps } from './HookshopHighlight.type';
 import './HookshopHighlight.css';
 
 const HookshopHighlight = (props: HookshopHighlightProps) => {
-  const { pixelSize = 4, className } = props;
+  const { label, pixelSize = 4, className } = props;
   const rootStyle = useMemo(() => ({
     '--px': `${pixelSize}px`,
     '--scene-w': LAYOUT.width,
@@ -19,7 +18,7 @@ const HookshopHighlight = (props: HookshopHighlightProps) => {
   }) as CSSProperties, [pixelSize]);
 
   return (
-    <Box className={className ? `hookshop-highlight ${className}` : 'hookshop-highlight'} style={rootStyle} role="img" aria-label={LABEL}>
+    <Box className={className ? `hookshop-highlight ${className}` : 'hookshop-highlight'} style={rootStyle} role="img" aria-label={label}>
       <Box className="placed-part" style={STYLES.bot}>
         <Mascot />
       </Box>
