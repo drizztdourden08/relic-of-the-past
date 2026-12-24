@@ -6,6 +6,7 @@
   "changes.linked": "vinculado: {field} {from} -> {to}",
   "change.set": "{field}: {from} -> {to}",
   "change.clear": "{field}: {from} -> {to} (corregido)",
+  "change.repair": "Reparado para que el juego pueda usar el archivo",
   "warnings.title": "Avisos",
   "warnings.empty": "No hay avisos.",
   "warnings.clear": "Corregir",
@@ -23,5 +24,8 @@
   "actions.revert": "Revertir",
   "actions.save": "Guardar archivo",
   "leave.title": "Cambios sin guardar",
-  "leave.message": "Este archivo tiene cambios sin guardar. ¿Guardarlos antes de salir?"
+  "leave.message": "Este archivo tiene cambios sin guardar. ¿Guardarlos antes de salir?",
+  "ask.title": "¿Guardar un archivo que el juego no puede jugar?",
+  "ask.message": "Esto es lo que pasa si el archivo se guarda así. Antes se hace una copia de seguridad del archivo anterior.",
+  "ask.confirm": "Guardar de todos modos"
 }

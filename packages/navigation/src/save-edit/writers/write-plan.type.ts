@@ -10,6 +10,8 @@ type WritePlan = { writes: readonly PlannedWrite[] } | { refusal: WriteRefusal }
 
 type FactWriter = (gameId: CheckGameId, block: Uint8Array, done: boolean) => readonly PlannedWrite[] | WriteRefusal | null;
 
+type DungeonPartField = 'big-key' | 'map' | 'compass';
+
 type DungeonPlanMode = 'complete' | 'reset';
 
 interface ChecksPlan {
@@ -24,4 +26,6 @@ interface FileState {
 
 type SavedSlotBytes = Record<keyof typeof INVENTORY_SLOT, number>;
 
-export type { ChecksPlan, DungeonPlanMode, FactWriter, FileState, PlannedWrite, SavedSlotBytes, WritePlan, WriteRefusal };
+export type {
+  ChecksPlan, DungeonPartField, DungeonPlanMode, FactWriter, FileState, PlannedWrite, SavedSlotBytes, WritePlan, WriteRefusal,
+};

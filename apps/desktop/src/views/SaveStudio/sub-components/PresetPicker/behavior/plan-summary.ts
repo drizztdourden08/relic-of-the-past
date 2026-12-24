@@ -1,16 +1,9 @@
 /* @layer renderer-components @kind logic */
 import { getCheck, getDungeon, getItem } from '@rotp/game-data';
-import type { PresetPlan, PresetRefusal } from '@rotp/navigation';
+import type { PresetPlan } from '@rotp/navigation';
 import { checkName, itemName, placeName } from '@app/game/record-text';
-import { dynamicText } from '../../../behavior/dynamic-text';
-import { refusalText } from '../../../behavior/refusal-text';
-import { REFUSED_LINE_KEY } from '../PresetPicker.constants';
-import type { PlanSummary, RefusedLine } from '../PresetPicker.type';
-
-const refusedLine = ({ checkId, refusal }: PresetRefusal): RefusedLine => ({
-  id: checkId,
-  text: dynamicText(REFUSED_LINE_KEY, { name: checkName(getCheck(checkId)), reason: refusalText(refusal) }),
-});
+import type { PlanSummary } from '../PresetPicker.type';
+import { refusedLine } from './refused-line';
 
 const planSummary = ({ items, checks, dungeonsDone, refused }: PresetPlan): PlanSummary => {
   const records = checks.map((id) => getCheck(id));

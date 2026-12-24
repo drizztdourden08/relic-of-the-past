@@ -10,7 +10,7 @@ import { StoryRow } from './sub-components/StoryRow';
 import { StoryToolbar } from './sub-components/StoryToolbar';
 import './StoryTab.css';
 
-const StoryTab = ({ block, readOnly, change }: StudioTabProps) => {
+const StoryTab = ({ block, base, readOnly, change }: StudioTabProps) => {
   const t = useT();
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState<StoryGroup>('story');
@@ -36,7 +36,15 @@ const StoryTab = ({ block, readOnly, change }: StudioTabProps) => {
             </TableSection>
             <TableSection>
               {shown.map((row) => (
-                <StoryRow key={row.check.id} row={row} upTo={upTo(row.check)} block={block} readOnly={readOnly} change={change} />
+                <StoryRow
+                  key={row.check.id}
+                  row={row}
+                  upTo={upTo(row.check)}
+                  base={base}
+                  block={block}
+                  readOnly={readOnly}
+                  change={change}
+                />
               ))}
             </TableSection>
           </Table>

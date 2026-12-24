@@ -17,9 +17,19 @@
   "needs.nothing": "inget",
   "needs.never": "kan inte uppfyllas",
   "needs.count": "{n} av {group}",
+  "needs.pendants": "{n, plural, one {# hänge} other {# hängen}}",
+  "needs.crystals": "{n, plural, one {# kristall} other {# kristaller}}",
+  "needs.bottles": "{n, plural, one {# flaska} other {# flaskor}}",
+  "needs.left": "Kvar att klara: {needs}",
   "needs.or": "{left} eller {right}",
   "change.fill": "Fyll i det som {name} kräver",
   "change.up-to": "Klara berättelsen fram till {name}",
   "warning.sword-without-pendants": "{field} är Mästersvärdet eller bättre fast alla tre hängen inte finns",
-  "warning.health-above-capacity": "{field} är {value}, över kapaciteten {capacity}"
+  "warning.health-above-capacity": "{field} är {value}, över kapaciteten {capacity}",
+  "warning.bed-again": "Berättelsen har börjat, men enligt filen har Links farbror inte lämnat huset. Spelet upprepar scenen vid sängen om och om igen och du får aldrig styra Link.",
+  "warning.asleep-away": "Link sover fortfarande, men filen börjar inte i hans hus. Han kan inte vakna.",
+  "warning.uncle-gone": "Link har träffat sin farbror, men berättelsen står kvar i början. Farbrodern kommer inte tillbaka, Link kan inte svinga ett svärd och spelet går inte att spara.",
+  "warning.zelda-gone": "Zelda har lämnat sin cell, men hon följer inte Link och är inte i Helgedomen. Berättelsen kan inte fortsätta.",
+  "warning.old-man-lost": "Gamle mannen följer Link, men startpunkten är inte hans grotta. Varje dörr som Link går in genom leder tillbaka till startpunkten.",
+  "warning.no-such-start": "{field} är {value}. Den platsen finns inte i spelet och filen går kanske inte att läsa in."
 }

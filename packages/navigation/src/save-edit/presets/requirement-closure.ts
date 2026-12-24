@@ -2,6 +2,7 @@
 import { all, evaluateRequirement, getCheck, getDungeon, membersOf } from '@rotp/game-data';
 import type { CheckId, DungeonRecord, ItemId, Requirement } from '@rotp/game-data';
 import type { FileState } from '../writers';
+import { canBeMet } from './can-be-met';
 import type { CountNeed, PresetStep, Visit, Walk } from './preset.type';
 
 const prizeDungeonOf = (itemId: ItemId): DungeonRecord | undefined => all('dungeon').find(({ prizeCheckId }) => (
@@ -45,7 +46,7 @@ const visit: Visit = (walk, req) => {
   else if ('checkId' in req) visitCheck(walk, req.checkId, visit);
   else if ('count' in req) visitCount(walk, req.count, visit);
   else if ('allOf' in req) req.allOf.forEach((sub) => visit(walk, sub));
-  else if (!evaluateRequirement(req, walk.state.inventory, walk.state.completed)) visit(walk, req.anyOf[0]);
+  else if (!evaluateRequirement(req, walk.state.inventory, walk.state.completed)) visit(walk, req.anyOf.find(canBeMet));
 };
 
 const requirementClosure = (req: Requirement | undefined, state: FileState): PresetStep[] => {

@@ -13,7 +13,7 @@ interface StoryRowModel {
   refusal: WriteRefusal | null;
   needs: string;
   met: boolean;
-  missing: readonly CheckRecord[];
+  fillable: boolean;
 }
 
 interface StoryState {
@@ -25,6 +25,14 @@ interface StoryState {
 interface StoryRowProps extends FieldEditProps {
   row: StoryRowModel;
   upTo: readonly CheckRecord[] | null;
+  base: Uint8Array;
+}
+
+type FillNeedsParams = Pick<StoryRowProps, 'row' | 'block' | 'base' | 'change'>;
+
+interface FillNote {
+  base: Uint8Array;
+  text: string;
 }
 
 interface StoryToolbarProps {
@@ -34,4 +42,4 @@ interface StoryToolbarProps {
   onGroup: (group: StoryGroup) => void;
 }
 
-export type { StoryGroup, StoryRowModel, StoryRowProps, StoryState, StoryToolbarProps };
+export type { FillNeedsParams, FillNote, StoryGroup, StoryRowModel, StoryRowProps, StoryState, StoryToolbarProps };

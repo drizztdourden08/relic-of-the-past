@@ -12,6 +12,7 @@ import { useSlotDialog } from './behavior/useSlotDialog';
 import { useSlotLibrary } from './behavior/useSlotLibrary';
 import { useStudioSession } from './behavior/useStudioSession';
 import { LeaveDialog } from './sub-components/LeaveDialog';
+import { SaveAskDialog } from './sub-components/SaveAskDialog';
 import { SlotDialogs } from './sub-components/SlotDialogs';
 import { SlotList } from './sub-components/SlotList';
 import { SlotWorkArea } from './sub-components/SlotWorkArea';
@@ -36,7 +37,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
   }, [clearNotice, open]);
 
   const locked = selected !== null && isLocked(selected.profileId);
-  const { session, guard, move, save, live } = useStudioSession({ images, selected, locked, saveFile, onMove: pick });
+  const { session, guard, move, save, ask, live } = useStudioSession({ images, selected, locked, saveFile, onMove: pick });
 
   const listContainers = [{
     title: t('save-studio:list.title'),
@@ -75,6 +76,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
         detailLabel={t('save-studio:studio.title')}
       />
       <LeaveDialog guard={guard} />
+      <SaveAskDialog ask={ask} />
       <SlotDialogs dialog={dialog} groups={groups} actions={actions} onClose={close} />
     </>
   );

@@ -1,0 +1,33 @@
+/* @layer bridge-wasm @kind constants */
+const FLAGS_OFFSET = 0x3c6;
+const START_OFFSET = 0x3c8;
+const FOLLOWER_OFFSET = 0x3cc;
+
+const UNCLE_MET = 0x01;
+const ZELDA_BROUGHT = 0x04;
+const UNCLE_LEFT = 0x10;
+
+const NEW_FILE_STEP = 0;
+const UNCLE_STEP = 1;
+const RESCUED_STEP = 2;
+
+const HOUSE_START = 0;
+const SANCTUARY_START = 1;
+const UNCLE_START = 3;
+const OLD_MAN_START = 5;
+const LAST_START = 6;
+
+const NO_FOLLOWER = 0;
+const ZELDA_FOLLOWER = 1;
+const OLD_MAN_FOLLOWER = 4;
+
+const STORY_FIELD_ID = 'progress.story';
+const FLAGS_FIELD_ID = 'progress.story-flags';
+const START_FIELD_ID = 'progress.start-point';
+const FOLLOWER_FIELD_ID = 'world.follower';
+
+export {
+  FLAGS_FIELD_ID, FLAGS_OFFSET, FOLLOWER_FIELD_ID, FOLLOWER_OFFSET, HOUSE_START, LAST_START, NEW_FILE_STEP, NO_FOLLOWER,
+  OLD_MAN_FOLLOWER, OLD_MAN_START, RESCUED_STEP, SANCTUARY_START, START_FIELD_ID, START_OFFSET, STORY_FIELD_ID, UNCLE_LEFT, UNCLE_MET,
+  UNCLE_START, UNCLE_STEP, ZELDA_BROUGHT, ZELDA_FOLLOWER,
+};

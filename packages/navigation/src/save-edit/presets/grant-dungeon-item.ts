@@ -1,14 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import { all } from '@rotp/game-data';
-import { DUNGEON_PARTS, PALACE_STEP } from './presets.constants';
+import { dungeonPartFieldId } from '../writers';
+import { DUNGEON_PARTS } from '../writers/writers.constants';
 import { raiseField } from './raise-field';
 import type { Granter } from './preset.type';
 
 const grantDungeonItem: Granter = (scratch, itemId) => {
-  for (const { gameId, items } of all('dungeon')) {
-    if (gameId.palaceIndex === undefined) continue;
+  for (const dungeon of all('dungeon')) {
     for (const [slot, part] of DUNGEON_PARTS) {
-      if (items[slot] === itemId) raiseField(scratch, `dungeon.${gameId.palaceIndex / PALACE_STEP}.${part}`, 1);
+      const fieldId = dungeon.items[slot] === itemId ? dungeonPartFieldId(dungeon, part) : null;
+      if (fieldId !== null) raiseField(scratch, fieldId, 1);
     }
   }
 };

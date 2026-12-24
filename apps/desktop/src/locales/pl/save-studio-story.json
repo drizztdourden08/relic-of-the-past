@@ -17,9 +17,19 @@
   "needs.nothing": "nic",
   "needs.never": "nie do spełnienia",
   "needs.count": "{n} z {group}",
+  "needs.pendants": "{n, plural, one {# wisior} few {# wisiory} many {# wisiorów} other {# wisiory}}",
+  "needs.crystals": "{n, plural, one {# kryształ} few {# kryształy} many {# kryształów} other {# kryształy}}",
+  "needs.bottles": "{n, plural, one {# butelka} few {# butelki} many {# butelek} other {# butelki}}",
+  "needs.left": "Wciąż brakuje: {needs}",
   "needs.or": "{left} lub {right}",
   "change.fill": "Uzupełnij wymagania: {name}",
   "change.up-to": "Ukończ fabułę aż do: {name}",
   "warning.sword-without-pendants": "{field} to Miecz Mistrzowski lub lepszy, a brakuje trzech wisiorów",
-  "warning.health-above-capacity": "{field} wynosi {value}, powyżej pojemności {capacity}"
+  "warning.health-above-capacity": "{field} wynosi {value}, powyżej pojemności {capacity}",
+  "warning.bed-again": "Fabuła już się zaczęła, ale według pliku wuj Linka nie wyszedł jeszcze z domu. Gra w kółko powtarza scenę przy łóżku i nigdy nie można sterować Linkiem.",
+  "warning.asleep-away": "Link wciąż śpi, ale plik nie zaczyna się w jego domu. Link nie może się obudzić.",
+  "warning.uncle-gone": "Link spotkał już wuja, ale fabuła jest wciąż na początku. Wuj nie wraca, Link nie może zadać ciosu mieczem, a gry nie da się zapisać.",
+  "warning.zelda-gone": "Zelda opuściła swoją celę, ale nie idzie za Linkiem i nie ma jej w Sanktuarium. Fabuła nie może toczyć się dalej.",
+  "warning.old-man-lost": "Starzec idzie za Linkiem, ale punkt startowy to nie jego jaskinia. Każde drzwi, w które wejdzie Link, prowadzą z powrotem do punktu startowego.",
+  "warning.no-such-start": "{field} wynosi {value}. W grze nie ma takiego miejsca i plik może się nie wczytać."
 }

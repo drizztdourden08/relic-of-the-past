@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import { ITEM_GROUP_IDS } from '@rotp/game-data';
 import type { EventGroup } from '@rotp/game-data';
 import type { StoryGroup } from './StoryTab.type';
 
@@ -33,11 +34,19 @@ const NEEDS_NEVER_KEY: MessageKey = 'save-studio-story:needs.never';
 
 const NEEDS_COUNT_KEY: MessageKey = 'save-studio-story:needs.count';
 
+const COUNT_KEYS: Partial<Record<string, MessageKey>> = {
+  [ITEM_GROUP_IDS.Bottles]: 'save-studio-story:needs.bottles',
+  [ITEM_GROUP_IDS.Crystals]: 'save-studio-story:needs.crystals',
+  [ITEM_GROUP_IDS.Pendants]: 'save-studio-story:needs.pendants',
+};
+
+const NEEDS_LEFT_KEY: MessageKey = 'save-studio-story:needs.left';
+
 const NEEDS_OR_KEY: MessageKey = 'save-studio-story:needs.or';
 
 const ALL_SEPARATOR = ', ';
 
 export {
-  ALL_SEPARATOR, FILL_KEY, GROUP_KEYS, NEEDS_COUNT_KEY, NEEDS_NEVER_KEY, NEEDS_NOTHING_KEY, NEEDS_OR_KEY, STORY_GROUPS,
-  STORY_TAB_ID, STORY_TAB_ORDER, TAB_GROUP, UP_TO_KEY,
+  ALL_SEPARATOR, COUNT_KEYS, FILL_KEY, GROUP_KEYS, NEEDS_COUNT_KEY, NEEDS_LEFT_KEY, NEEDS_NEVER_KEY, NEEDS_NOTHING_KEY, NEEDS_OR_KEY,
+  STORY_GROUPS, STORY_TAB_ID, STORY_TAB_ORDER, TAB_GROUP, UP_TO_KEY,
 };

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import type { LADDERS, SIMPLE } from '../../tracker/item-ids';
-import type { CheckId } from '@rotp/game-data';
-import type { FileState, WriteRefusal } from '../writers';
+import type { CheckId, ItemId } from '@rotp/game-data';
+import type { DungeonPartField, FileState, WriteRefusal } from '../writers';
 import type { ItemGrant, LoadoutId, PresetTarget } from './preset.type';
 
 const PRESET_LABEL_KEY = 'save-studio-presets:change.applied';
@@ -70,19 +70,17 @@ const HEART_PIECES_ID = 'counter.heart-pieces';
 const PENDANT_FIELD_ID = 'pendant.courage';
 const CRYSTAL_FIELD_ID = 'crystal.1';
 
-const PALACE_STEP = 2;
-
 const SWORD_AND_SHIELD_RECEIVE_ID = 0;
 const SWORD_AND_SHIELD: ItemGrant = { sets: [['equip.sword', 1], ['equip.shield', 1]] };
 
 const RESCUE_CHECK_ID: CheckId = 'check-004';
-const INTRO_CHECK_IDS: readonly CheckId[] = ['check-002', 'check-300', RESCUE_CHECK_ID];
+const INTRO_CHECK_IDS: readonly CheckId[] = ['check-300', 'check-017', 'check-002', RESCUE_CHECK_ID];
 
 const PRE_RESCUE_CHECK_IDS: readonly CheckId[] = ['check-001', ...INTRO_CHECK_IDS];
 
 const SILENT_REFUSALS: readonly WriteRefusal[] = ['derived', 'shop-or-pond'];
 
-const DUNGEON_PARTS = [['bigKey', 'big-key'], ['map', 'map'], ['compass', 'compass']] as const;
+const CHEST_PARTS: Partial<Record<ItemId, DungeonPartField>> = { 'item-038': 'compass', 'item-051': 'big-key', 'item-052': 'map' };
 
 const GEAR_GROUPS: readonly string[] = ['inventory', 'equipment'];
 
@@ -97,9 +95,9 @@ const NEW_FILE: FileState = { inventory: new Set(), completed: new Set() };
 const NOT_PLAYED = -1;
 
 export {
-  ARROWS_FIELD_ID, BOMBS_FIELD_ID, BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID, BOW_FIELD_ID, CRYSTAL_FIELD_ID, DEATHS_FIELD, DUNGEON_PARTS,
+  ARROWS_FIELD_ID, BOMBS_FIELD_ID, BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID, BOW_FIELD_ID, CHEST_PARTS, CRYSTAL_FIELD_ID, DEATHS_FIELD,
   EMPTY_BOTTLE, GEAR_GROUPS, HEALTH_CAPACITY_ID, HEALTH_ID, HEART, HEART_CONTAINER_RECEIVE_IDS, HEART_PIECES_ID, HEART_PIECE_RECEIVE_ID,
   HELD_ARROWS, HELD_BOMBS, IDENTITY_GROUPS, INTRO_CHECK_IDS, LADDER_FIELDS, LOADOUT_NAME_KEY, MIRROR_FIELD_ID, MIRROR_HELD, NEW_FILE,
-  NOT_PLAYED, PALACE_STEP, PENDANT_FIELD_ID, PIECES_PER_HEART, PLACEHOLDER_NAME, PRESET_LABEL_KEY, PRESET_NAME_KEY, PRE_RESCUE_CHECK_IDS,
+  NOT_PLAYED, PENDANT_FIELD_ID, PIECES_PER_HEART, PLACEHOLDER_NAME, PRESET_LABEL_KEY, PRESET_NAME_KEY, PRE_RESCUE_CHECK_IDS,
   RESCUE_CHECK_ID, SILENT_REFUSALS, SIMPLE_FIELDS, SWORD_AND_SHIELD, SWORD_AND_SHIELD_RECEIVE_ID, VALUE_FIELDS,
 };

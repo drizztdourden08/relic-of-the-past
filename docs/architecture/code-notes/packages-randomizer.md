@@ -854,7 +854,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 - The slug keeps underscores, because a shop key uses them (`kakariko-shop-shelf_left-slot_2`). A key is already slug-shaped, so mapping a virtual id back to its location is exact.
 - The virtual id is shared with packages/randomizer/src/client/placement-view so a virtual check's row and its placed-item lookup can never drift onto two ids for the same location. tracker-availability now reads VIRTUAL_PREFIX from here too.
 - One cache slot: placements do not change mid-session, and this only runs against the active one.
-- placementCheckRecords is every real record this seed's placement names plus a virtual one for every location none cover. A few checks (the intro's story beats such as "Link Wakes Up", "Rescued Zelda") track real vanilla progress but were never world locations, so counting them would inflate the total; they stay in the base checkRecords array for the normal profile.
+- placementCheckRecords is every real record this seed's placement names plus a virtual one for every location none cover. A few checks (the intro's story beats such as "Link wakes up", "Zelda rescued") track real vanilla progress but were never world locations, so counting them would inflate the total; they stay in the base checkRecords array for the normal profile.
 - The event records are shown on every profile and are never part of a seed's total. No event is a location of any world, so that list and the placement's never overlap.
 
 ## packages/randomizer/src/client/wish-pond-lines.ts

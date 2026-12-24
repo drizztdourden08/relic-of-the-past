@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { all } from '@rotp/game-data';
+import { all, getDungeon } from '@rotp/game-data';
 import type { CheckRecord, DungeonRecord } from '@rotp/game-data';
+import { DUNGEON_ORDER } from '@rotp/randomizer';
 import { dungeonWorld } from './dungeon-world';
 import { LOADOUT_NAME_KEY, PRESET_NAME_KEY } from './presets.constants';
 import type { LoadoutId, SavePreset } from './preset.type';
@@ -25,7 +26,7 @@ const loadoutPreset = (loadoutId: LoadoutId): SavePreset => ({
 });
 
 const listPresets = (): SavePreset[] => [
-  ...all('dungeon').flatMap(dungeonPresets),
+  ...DUNGEON_ORDER.flatMap((id) => dungeonPresets(getDungeon(id))),
   ...all('check').filter(isStoryPoint).map(eventPreset),
   ...(Object.keys(LOADOUT_NAME_KEY) as LoadoutId[]).map(loadoutPreset),
 ];

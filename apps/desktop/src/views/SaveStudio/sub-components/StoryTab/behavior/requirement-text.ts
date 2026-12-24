@@ -3,7 +3,7 @@ import { getCheck, getItem, itemGroupById } from '@rotp/game-data';
 import type { Requirement } from '@rotp/game-data';
 import { checkName, itemName } from '@app/game/record-text';
 import { dynamicText } from '../../../behavior/dynamic-text';
-import { ALL_SEPARATOR, NEEDS_COUNT_KEY, NEEDS_NEVER_KEY, NEEDS_NOTHING_KEY, NEEDS_OR_KEY } from '../StoryTab.constants';
+import { ALL_SEPARATOR, COUNT_KEYS, NEEDS_COUNT_KEY, NEEDS_NEVER_KEY, NEEDS_NOTHING_KEY, NEEDS_OR_KEY } from '../StoryTab.constants';
 
 const requirementText = (req: Requirement | undefined): string => {
   if (req === undefined) return dynamicText(NEEDS_NOTHING_KEY);
@@ -12,7 +12,7 @@ const requirementText = (req: Requirement | undefined): string => {
   if ('checkId' in req) return checkName(getCheck(req.checkId));
   if ('count' in req) {
     const { groupId, n } = req.count;
-    return dynamicText(NEEDS_COUNT_KEY, { n, group: itemGroupById(groupId)?.label ?? groupId });
+    return dynamicText(COUNT_KEYS[groupId] ?? NEEDS_COUNT_KEY, { n, group: itemGroupById(groupId)?.label ?? groupId });
   }
   if ('allOf' in req) return req.allOf.map(requirementText).join(ALL_SEPARATOR);
   const ways = req.anyOf.map((way) => {

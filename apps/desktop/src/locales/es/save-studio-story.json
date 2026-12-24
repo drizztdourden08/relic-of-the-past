@@ -17,9 +17,19 @@
   "needs.nothing": "nada",
   "needs.never": "no se puede cumplir",
   "needs.count": "{n} de {group}",
+  "needs.pendants": "{n, plural, one {# colgante} other {# colgantes}}",
+  "needs.crystals": "{n, plural, one {# cristal} other {# cristales}}",
+  "needs.bottles": "{n, plural, one {# botella} other {# botellas}}",
+  "needs.left": "Aún falta: {needs}",
   "needs.or": "{left} o {right}",
   "change.fill": "Completar lo que necesita {name}",
   "change.up-to": "Completar la historia hasta {name}",
   "warning.sword-without-pendants": "{field} es la Espada Maestra o mejor sin tener los tres colgantes",
-  "warning.health-above-capacity": "{field} es {value}, por encima de la capacidad de {capacity}"
+  "warning.health-above-capacity": "{field} es {value}, por encima de la capacidad de {capacity}",
+  "warning.bed-again": "La historia ha empezado, pero el archivo dice que el tío de Link no ha salido de casa. El juego repite la escena de la cama una y otra vez y nunca puedes controlar a Link.",
+  "warning.asleep-away": "Link sigue dormido, pero el archivo no empieza en su casa. No puede despertarse.",
+  "warning.uncle-gone": "Link ya encontró a su tío, pero la historia sigue en el principio. El tío no vuelve, Link no puede usar la espada y la partida no se puede guardar.",
+  "warning.zelda-gone": "Zelda ha salido de su celda, pero no sigue a Link ni está en el Santuario. La historia no puede continuar.",
+  "warning.old-man-lost": "El Anciano sigue a Link, pero el punto de inicio no es su cueva. Cada puerta por la que entra Link lleva de vuelta al punto de inicio.",
+  "warning.no-such-start": "{field} es {value}. Ese lugar no existe en el juego y puede que el archivo no cargue."
 }

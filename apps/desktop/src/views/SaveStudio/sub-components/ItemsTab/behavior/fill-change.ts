@@ -1,12 +1,12 @@
 /* @layer renderer-components @kind logic */
 import { ALL_SAVE_FIELDS, readField } from '@rotp/game-core';
 import type { ChangeRequest, SaveField } from '@rotp/game-core';
+import { BOMB_LIMIT, capacityOf } from '@rotp/navigation';
 import {
-  BOMBS_ID, BOMB_CAPACITY, BOMB_UPGRADES_ID, BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID, EMPTY_BOTTLE, FILL_KEY, SPECIAL_VALUE, TAB_GROUPS,
+  BOMBS_ID, BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID, EMPTY_BOTTLE, FILL_KEY, SPECIAL_VALUE, TAB_GROUPS,
 } from '../ItemsTab.constants';
 import type { FieldTarget } from '../ItemsTab.type';
 import { bulkChange } from './bulk-change';
-import { capacityOf } from './capacity-of';
 import { fieldTarget } from './field-target';
 import { valueOf } from './value-of';
 
@@ -23,7 +23,7 @@ const fillChange = (block: Uint8Array): ChangeRequest | null => bulkChange(block
   ...ALL_SAVE_FIELDS.filter(isTiered).map((field): FieldTarget => [field, topTier(block, field)]),
   ...BOTTLE_FIELD_IDS.flatMap((id) => (valueOf(block, id) === 0 ? fieldTarget(id, EMPTY_BOTTLE) : [])),
   ...(valueOf(block, BOTTLE_INDEX_ID) === 0 ? fieldTarget(BOTTLE_INDEX_ID, 1) : []),
-  ...fieldTarget(BOMBS_ID, capacityOf(block, BOMB_CAPACITY, BOMB_UPGRADES_ID)),
+  ...fieldTarget(BOMBS_ID, capacityOf(block, BOMB_LIMIT)),
 ]);
 
 export { fillChange };

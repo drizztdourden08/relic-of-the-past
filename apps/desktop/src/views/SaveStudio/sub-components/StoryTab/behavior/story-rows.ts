@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { all, evaluateRequirement } from '@rotp/game-data';
 import type { CheckRecord } from '@rotp/game-data';
-import { neededChecks } from '@rotp/navigation';
+import { canBeMet } from '@rotp/navigation';
 import { checkName } from '@app/game/record-text';
 import { TAB_GROUP } from '../StoryTab.constants';
 import type { StoryRowModel, StoryState } from '../StoryTab.type';
@@ -9,6 +9,7 @@ import { requirementText } from './requirement-text';
 
 const rowOf = (check: CheckRecord, { completed, inventory, refusals }: StoryState): StoryRowModel => {
   const { requirements, eventGroup } = check;
+  const met = requirements === undefined || evaluateRequirement(requirements, inventory, completed);
   return {
     check,
     name: checkName(check),
@@ -16,8 +17,8 @@ const rowOf = (check: CheckRecord, { completed, inventory, refusals }: StoryStat
     done: completed.has(check.id),
     refusal: refusals.get(check.id) ?? null,
     needs: requirementText(requirements),
-    met: requirements === undefined || evaluateRequirement(requirements, inventory, completed),
-    missing: neededChecks(check, inventory, completed),
+    met,
+    fillable: !met && canBeMet(requirements),
   };
 };
 

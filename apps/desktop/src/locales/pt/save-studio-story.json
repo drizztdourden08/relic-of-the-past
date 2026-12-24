@@ -17,9 +17,19 @@
   "needs.nothing": "nada",
   "needs.never": "não se pode cumprir",
   "needs.count": "{n} de {group}",
+  "needs.pendants": "{n, plural, one {# pingente} other {# pingentes}}",
+  "needs.crystals": "{n, plural, one {# cristal} other {# cristais}}",
+  "needs.bottles": "{n, plural, one {# garrafa} other {# garrafas}}",
+  "needs.left": "Ainda falta: {needs}",
   "needs.or": "{left} ou {right}",
   "change.fill": "Preencher o que {name} precisa",
   "change.up-to": "Concluir a história até {name}",
   "warning.sword-without-pendants": "{field} é a Espada Mestra ou melhor sem os três pingentes",
-  "warning.health-above-capacity": "{field} é {value}, acima da capacidade de {capacity}"
+  "warning.health-above-capacity": "{field} é {value}, acima da capacidade de {capacity}",
+  "warning.bed-again": "A história começou, mas o arquivo diz que o tio de Link ainda não saiu de casa. O jogo repete a cena da cama sem parar e nunca dá para controlar Link.",
+  "warning.asleep-away": "Link ainda está dormindo, mas o arquivo não começa na casa dele. Ele não consegue acordar.",
+  "warning.uncle-gone": "Link já encontrou o tio, mas a história ainda está no início. O tio não volta, Link não consegue usar a espada e não dá para salvar o jogo.",
+  "warning.zelda-gone": "Zelda saiu da cela, mas não está seguindo Link nem está no Santuário. A história não pode continuar.",
+  "warning.old-man-lost": "O Velho está seguindo Link, mas o ponto de partida não é a caverna dele. Toda porta em que Link entra leva de volta ao ponto de partida.",
+  "warning.no-such-start": "{field} é {value}. Esse lugar não existe no jogo e o arquivo pode não carregar."
 }

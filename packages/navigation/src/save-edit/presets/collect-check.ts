@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { CheckRecord } from '@rotp/game-data';
 import { applyWrites, checkWritesOf } from '../writers';
-import { grantItem } from './grant-item';
+import { grantCheckItem } from './grant-check-item';
 import { SILENT_REFUSALS } from './presets.constants';
 import type { PresetWork } from './preset.type';
 
@@ -16,7 +16,7 @@ const collectCheck = (work: PresetWork, check: CheckRecord): void => {
     if (plan.writes.length === 0) return;
     applyWrites(work.scratch, plan.writes);
   }
-  for (const itemId of check.vanillaItemIds) grantItem(work.scratch, itemId);
+  for (const itemId of check.vanillaItemIds) grantCheckItem(work.scratch, check, itemId);
 };
 
 export { collectCheck };

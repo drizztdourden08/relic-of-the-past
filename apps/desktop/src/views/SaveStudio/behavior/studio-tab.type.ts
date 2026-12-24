@@ -62,6 +62,19 @@ interface SaveSession {
   revert: () => void;
 }
 
+interface SaveAskParams {
+  warnings: readonly SaveWarning[];
+  dirty: boolean;
+  save: () => Promise<boolean>;
+}
+
+interface SaveAsk {
+  open: boolean;
+  warnings: readonly SaveWarning[];
+  confirm: () => void;
+  cancel: () => void;
+}
+
 interface FieldEditProps {
   block: Uint8Array;
   readOnly: boolean;
@@ -97,6 +110,6 @@ interface ChecksChangeParams {
 }
 
 export type {
-  CheckRefusals, ChecksChangeParams, DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveDraftParams, SaveSession,
-  StudioSessionParams, StudioTabDef, StudioTabProps, StudioTabRef,
+  CheckRefusals, ChecksChangeParams, DraftSession, DraftSource, FieldChangeOf, FieldEditProps, PaneActionsParams, SaveAsk, SaveAskParams,
+  SaveDraftParams, SaveSession, StudioSessionParams, StudioTabDef, StudioTabProps, StudioTabRef,
 };

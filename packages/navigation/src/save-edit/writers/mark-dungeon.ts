@@ -5,6 +5,7 @@ import { applyWrites } from './apply-writes';
 import { dungeonChecks } from './dungeon-checks';
 import { dungeonRoomIds } from './dungeon-room-ids';
 import { markChecks } from './mark-checks';
+import { markDungeonParts } from './mark-dungeon-parts';
 import { prizeWrites } from './prize-writes';
 import { WORD_WIDTH } from './writers.constants';
 import type { DungeonPlanMode } from './write-plan.type';
@@ -19,6 +20,7 @@ const clearRooms = (scratch: Uint8Array, dungeon: DungeonRecord): void => {
 const markDungeon = (scratch: Uint8Array, dungeon: DungeonRecord, mode: DungeonPlanMode): void => {
   const done = mode === 'complete';
   const checks = dungeonChecks(dungeon);
+  markDungeonParts(scratch, dungeon, done);
   markChecks(scratch, done ? checks : [...checks].reverse(), done);
   applyWrites(scratch, prizeWrites(dungeon, scratch, done));
   if (!done) clearRooms(scratch, dungeon);

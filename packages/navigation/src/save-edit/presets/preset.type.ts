@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ChangeRequest } from '@rotp/game-core';
 import type { CheckId, CheckRecord, DungeonId, DungeonRecord, ItemId, Requirement } from '@rotp/game-data';
-import type { FileState, WriteRefusal } from '../writers';
+import type { FileState, PlannedWrite, WriteRefusal } from '../writers';
 
 type LoadoutId = 'every-item' | 'starting-gear';
 
@@ -36,6 +36,11 @@ interface PresetRequest {
 interface PresetRefusal {
   checkId: CheckId;
   refusal: WriteRefusal;
+}
+
+interface NeedsPlan {
+  writes: readonly PlannedWrite[];
+  refused: readonly PresetRefusal[];
 }
 
 interface PresetPlan {
@@ -83,6 +88,6 @@ interface SphereOrder {
 }
 
 export type {
-  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, PlacedTarget, PlayedCheck, PresetGroup, PresetPlan,
-  PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder, Visit, Walk,
+  CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, NeedsPlan, PlacedTarget, PlayedCheck, PresetGroup,
+  PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, SphereOrder, Visit, Walk,
 };

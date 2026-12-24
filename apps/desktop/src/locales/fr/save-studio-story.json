@@ -17,9 +17,19 @@
   "needs.nothing": "rien",
   "needs.never": "impossible à remplir",
   "needs.count": "{n} parmi {group}",
+  "needs.pendants": "{n, plural, one {# pendentif} other {# pendentifs}}",
+  "needs.crystals": "{n, plural, one {# cristal} other {# cristaux}}",
+  "needs.bottles": "{n, plural, one {# bouteille} other {# bouteilles}}",
+  "needs.left": "Reste à faire : {needs}",
   "needs.or": "{left} ou {right}",
   "change.fill": "Remplir les prérequis de {name}",
   "change.up-to": "Terminer l'histoire jusqu'à {name}",
   "warning.sword-without-pendants": "{field} est l'Épée de Légende ou mieux sans les trois pendentifs",
-  "warning.health-above-capacity": "{field} vaut {value}, au-dessus de la capacité de {capacity}"
+  "warning.health-above-capacity": "{field} vaut {value}, au-dessus de la capacité de {capacity}",
+  "warning.bed-again": "L'histoire a commencé, mais d'après le fichier l'oncle de Link n'a pas quitté la maison. Le jeu rejoue la scène du lit sans fin et Link ne peut jamais être contrôlé.",
+  "warning.asleep-away": "Link dort encore, mais le fichier ne commence pas dans sa maison. Il ne peut pas se réveiller.",
+  "warning.uncle-gone": "Link a rencontré son oncle, mais l'histoire en est encore au début. L'oncle ne revient pas, Link ne peut pas donner de coup d'épée et la partie ne peut pas être sauvegardée.",
+  "warning.zelda-gone": "Zelda a quitté sa cellule, mais elle ne suit pas Link et n'est pas au Sanctuaire. L'histoire ne peut pas continuer.",
+  "warning.old-man-lost": "Le Vieil homme suit Link, mais le point de départ n'est pas sa grotte. Chaque porte que Link franchit le ramène au point de départ.",
+  "warning.no-such-start": "{field} vaut {value}. Ce lieu n'existe pas dans le jeu et le fichier risque de ne pas se charger."
 }

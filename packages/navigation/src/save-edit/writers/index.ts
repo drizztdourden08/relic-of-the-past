@@ -7,10 +7,13 @@ export { checkWritesOf } from './check-writes-of';
 export { checksPlan } from './checks-plan';
 export { diffWrites } from './diff-writes';
 export { dungeonChecks } from './dungeon-checks';
+export { dungeonPartFieldId } from './dungeon-part-field-id';
 export { dungeonPlan } from './dungeon-plan';
 export { dungeonsPlan } from './dungeons-plan';
 export { guardWrites } from './guard-writes';
-export { neededChecks } from './needed-checks';
+export { markDungeonParts } from './mark-dungeon-parts';
 export { prizeFieldOf } from './prize-field-of';
 export { prizeWrites } from './prize-writes';
-export type { ChecksPlan, DungeonPlanMode, FileState, PlannedWrite, WritePlan, WriteRefusal } from './write-plan.type';
+export type {
+  ChecksPlan, DungeonPartField, DungeonPlanMode, FileState, PlannedWrite, WritePlan, WriteRefusal,
+} from './write-plan.type';
