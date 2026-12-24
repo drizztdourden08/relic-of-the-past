@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "Este perfil de entrada não tem controles atribuídos.",
+  "controls.label": "Controles ao vivo",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Inspetor de dados ao vivo",
   "debug.label": "Estado do jogo",
   "music.label": "Depurador de música",

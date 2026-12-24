@@ -1,5 +1,9 @@
 {
   "cheats.label": "Kody",
+  "controls.empty": "Ten profil wejścia nie ma przypisanych przycisków.",
+  "controls.label": "Sterowanie na żywo",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Inspektor danych na żywo",
   "debug.label": "Stan gry",
   "music.label": "Debugger muzyki",

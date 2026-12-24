@@ -1,5 +1,9 @@
 {
   "cheats.label": "Trucchi",
+  "controls.empty": "Questo profilo di input non ha comandi assegnati.",
+  "controls.label": "Comandi dal vivo",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Ispettore dati in tempo reale",
   "debug.label": "Stato del gioco",
   "music.label": "Debug musica",

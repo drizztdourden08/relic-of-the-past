@@ -1,5 +1,9 @@
 {
   "cheats.label": "Triche",
+  "controls.empty": "Ce profil d'entrée n'a aucune commande assignée.",
+  "controls.label": "Commandes en direct",
+  "controls.slot": "Emplacement {index}",
+  "controls.slot.use": "Emplacement {index} : {use}",
   "dataset.label": "Inspecteur de données en direct",
   "debug.label": "État du jeu",
   "music.label": "Débogueur musical",

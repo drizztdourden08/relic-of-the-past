@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "This input profile has no controls mapped.",
+  "controls.label": "Live Controls",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Live Data Inspector",
   "debug.label": "Game State",
   "music.label": "Music Debugger",

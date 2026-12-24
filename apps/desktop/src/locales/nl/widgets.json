@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "Dit invoerprofiel heeft geen toegewezen knoppen.",
+  "controls.label": "Live besturing",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Livegegevensinspecteur",
   "debug.label": "Spelstatus",
   "music.label": "Muziekdebugger",

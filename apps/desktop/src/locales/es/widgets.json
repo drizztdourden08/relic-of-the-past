@@ -1,5 +1,9 @@
 {
   "cheats.label": "Trucos",
+  "controls.empty": "Este perfil de entrada no tiene controles asignados.",
+  "controls.label": "Controles en vivo",
+  "controls.slot": "Ranura {index}",
+  "controls.slot.use": "Ranura {index}: {use}",
   "dataset.label": "Inspector de datos en vivo",
   "debug.label": "Estado del juego",
   "music.label": "Depurador de música",

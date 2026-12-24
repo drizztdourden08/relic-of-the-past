@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "In diesem Eingabeprofil ist nichts belegt.",
+  "controls.label": "Live-Steuerung",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Live-Daten-Inspektor",
   "debug.label": "Spielzustand",
   "music.label": "Musik-Debugger",

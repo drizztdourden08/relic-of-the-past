@@ -11221,6 +11221,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-touch-controls:bind.cancel': Record<never, never>;
     'views-touch-controls:bind.default': Record<never, never>;
     'widgets:cheats.label': Record<never, never>;
+    'widgets:controls.empty': Record<never, never>;
+    'widgets:controls.label': Record<never, never>;
+    'widgets:controls.slot': { index: string | number };
+    'widgets:controls.slot.use': { index: string | number; use: string | number };
     'widgets:dataset.label': Record<never, never>;
     'widgets:debug.label': Record<never, never>;
     'widgets:music.label': Record<never, never>;

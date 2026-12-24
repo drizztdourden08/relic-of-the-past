@@ -1,5 +1,9 @@
 {
   "cheats.label": "Fusk",
+  "controls.empty": "Den här inmatningsprofilen har inga tilldelade kontroller.",
+  "controls.label": "Livekontroller",
+  "controls.slot": "Plats {index}",
+  "controls.slot.use": "Plats {index}: {use}",
   "dataset.label": "Live-datainspektör",
   "debug.label": "Spelstatus",
   "music.label": "Musikfelsökare",

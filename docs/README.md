@@ -11,7 +11,7 @@ to read well both when browsing the repo and on the Wiki tab.
 |---------|---------------|
 | [Getting Started](getting-started/quick-start.md) | Quick start, installation, importing a ROM, first launch |
 | [User Guide](user-guide/profiles.md) | Every user-facing feature: saves, display, audio, input, cheats, navigation, and more |
-| [Widgets](widgets/overview.md) | The floating panels (inventory, checks, cheats, navigation, debug, logs, dataset, timer) |
+| [Widgets](widgets/overview.md) | The floating panels (inventory, checks, cheats, live controls, navigation, debug, logs, dataset, timer) |
 | [Architecture](architecture/overview.md) | Zones & invariants, the WASM bridge, asset extraction, navigation, Electron/IPC |
 | [Game Hooks Reference](hooks/overview.md) | Every `Wasm*` export and `GameHook_*` callback crossing the C <-> JS boundary |
 | [Contributing](contributing/index.md) | Build from source, WASM build, coding standards, testing, design system |
