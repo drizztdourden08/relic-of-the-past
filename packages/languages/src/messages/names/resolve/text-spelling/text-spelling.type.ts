@@ -1,8 +1,8 @@
 /* @layer shared-game @kind types */
 import type { FormId } from '../../../variables/types';
 
-type BreakRow = 1 | 2 | 3;
+type BreakId = '1' | '2' | '3' | 's' | 'w';
 
-type TextSpelling = { number: number; form: FormId; row: BreakRow | null };
+type TextSpelling = { number: number; form: FormId; breakId: BreakId | null };
 
-export type { BreakRow, TextSpelling };
+export type { BreakId, TextSpelling };

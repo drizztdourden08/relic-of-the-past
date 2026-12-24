@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { Token } from '../../types';
+import { breakSite } from './break-site';
 import type { NameMatch } from './convert.type';
 
 const textTokens = (...parts: string[]): Token[] =>
@@ -17,23 +18,17 @@ const replaceInText = (tokens: Token[], match: NameMatch, ref: Token): void => {
   tokens.splice(match.tokenIndex, 1, ...textTokens(token.v.slice(0, match.at)), ref, ...textTokens(token.v.slice(end)));
 };
 
-const brokenParts = ({ broken }: NameMatch): [string, string] => {
-  const [head = '', tail = ''] = broken?.text.split(`[${broken.row}]`) ?? [];
-  return [head, tail];
+const stillSplits = (tokens: Token[], { entryId, tokenIndex, at, broken }: NameMatch): boolean => {
+  const site = breakSite({ id: entryId, tokens }, tokenIndex);
+  return site !== null && site.breakId === broken?.breakId
+    && site.before.slice(at) === broken.head && site.after.startsWith(broken.tail);
 };
 
-const stillSplits = (tokens: Token[], match: NameMatch): boolean => {
-  const [before, token, after] = tokens.slice(match.tokenIndex, match.tokenIndex + 3);
-  const [head, tail] = brokenParts(match);
-  return before?.t === 'text' && token?.t === 'break' && after?.t === 'text'
-    && before.v.slice(match.at) === head && after.v.startsWith(tail);
-};
-
-const replaceAcrossBreak = (tokens: Token[], match: NameMatch, ref: Token): void => {
-  const [before, , after] = tokens.slice(match.tokenIndex, match.tokenIndex + 3);
-  if (before?.t !== 'text' || after?.t !== 'text') return;
-  const [, tail] = brokenParts(match);
-  tokens.splice(match.tokenIndex, 3, ...textTokens(before.v.slice(0, match.at)), ref, ...textTokens(after.v.slice(tail.length)));
+const replaceAcrossBreak = (tokens: Token[], { entryId, tokenIndex, at, broken }: NameMatch, ref: Token): void => {
+  const site = breakSite({ id: entryId, tokens }, tokenIndex);
+  if (!site || !broken) return;
+  const parts = [...textTokens(site.before.slice(0, at)), ref, ...textTokens(site.after.slice(broken.tail.length))];
+  tokens.splice(tokenIndex, site.afterIndex - tokenIndex + 1, ...parts);
 };
 
 const canReplace = (tokens: Token[], match: NameMatch): boolean => (
