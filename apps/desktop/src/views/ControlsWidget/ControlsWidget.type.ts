@@ -29,10 +29,10 @@ interface ClassicSectionArgs {
   nameOf: (button: SnesButton) => string;
 }
 
-interface ModernSectionsArgs {
+interface SlotSectionArgs {
   setup: InputSetup;
   bindings: ModernBindings;
-  assignments: Partial<Record<SlotIndex, SlotAssignment>>;
+  assignments: Readonly<Record<SlotIndex, SlotAssignment>>;
   others: readonly InputBinding[];
   extraVerbs: readonly ExtraVerb[];
   t: I18n['t'];
@@ -56,5 +56,5 @@ interface ControlTileProps {
 }
 
 export type {
-  ClassicSectionArgs, ControlSectionData, ControlSectionProps, ControlTileProps, InputSetup, LiveControl, LivePress, ModernSectionsArgs, PressSource,
+  ClassicSectionArgs, ControlSectionData, ControlSectionProps, ControlTileProps, InputSetup, LiveControl, LivePress, SlotSectionArgs, PressSource,
 };

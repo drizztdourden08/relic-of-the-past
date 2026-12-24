@@ -5,12 +5,12 @@ import { mappingIcon } from '@app/input/mapping-icon';
 import { assignmentLabel } from '@app/views/ProfileHub/sub-components/controls-settings/assignment-label';
 import { coreVerbDefs, coreVerbGroups } from '@app/views/ProfileHub/sub-components/controls-settings/core-verbs.constants';
 import { KEYBOARD } from '../ControlsWidget.constants';
-import type { ControlSectionData, LiveControl, ModernSectionsArgs } from '../ControlsWidget.type';
+import type { ControlSectionData, LiveControl, SlotSectionArgs } from '../ControlsWidget.type';
 import { schemeIconSource } from './scheme-icon-source';
 
 const boundOnly = ({ binding }: LiveControl): boolean => binding.type !== 'none';
 
-const modernSections = (args: ModernSectionsArgs): ControlSectionData[] => {
+const modernSections = (args: SlotSectionArgs): ControlSectionData[] => {
   const { setup, bindings, assignments, others, extraVerbs, t } = args;
   const source = schemeIconSource(setup.profile);
   const names = new Map(coreVerbDefs(t).map(({ id, label }) => [id, label]));
