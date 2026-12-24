@@ -1,0 +1,14 @@
+{
+  "tab.label": "Itens",
+  "change.fill": "Preencher tudo",
+  "change.clear": "Limpar tudo",
+  "change.max": "Contadores no máximo",
+  "bulk.hint": "Clique numa casa para percorrer os níveis. Clique com o botão direito para ver a lista.",
+  "section.counters": "Contadores",
+  "section.range": "Fora do intervalo do jogo",
+  "counter.hearts": "Corações",
+  "counter.health": "Saúde",
+  "counter.of": "de {max}",
+  "counter.max": "Máx.",
+  "menu.label": "Níveis"
+}

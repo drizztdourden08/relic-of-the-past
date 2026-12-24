@@ -1,0 +1,14 @@
+{
+  "tab.label": "Gegenstände",
+  "change.fill": "Alles füllen",
+  "change.clear": "Alles leeren",
+  "change.max": "Zähler auf Maximum",
+  "bulk.hint": "Ein Klick auf ein Feld schaltet seine Stufen durch. Ein Rechtsklick öffnet die Liste.",
+  "section.counters": "Zähler",
+  "section.range": "Außerhalb des Bereichs des Spiels",
+  "counter.hearts": "Herzen",
+  "counter.health": "Lebensenergie",
+  "counter.of": "von {max}",
+  "counter.max": "Max",
+  "menu.label": "Stufen"
+}

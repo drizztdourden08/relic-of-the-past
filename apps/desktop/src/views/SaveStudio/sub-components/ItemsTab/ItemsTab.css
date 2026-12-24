@@ -1,0 +1,26 @@
+/* @layer renderer-components @kind style */
+.save-studio__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+
+.save-studio__items-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.save-studio__items-grid {
+  flex: none;
+}
+
+.save-studio__items-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-md);
+}

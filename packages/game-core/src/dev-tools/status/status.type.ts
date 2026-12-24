@@ -46,4 +46,4 @@ interface StatusSetOutcome {
   nearMatches?: readonly string[];
 }
 
-export type { StatRow, StatusEntry, StatusGetOutcome, StatusLookup, StatusRule, StatusSetOutcome, StatusValue };
+export type { StatRow, StatusEntry, StatusGetOutcome, StatusLookup, StatusSetOutcome, StatusValue };

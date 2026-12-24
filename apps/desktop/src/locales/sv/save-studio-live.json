@@ -1,0 +1,14 @@
+{
+  "ready.title": "Den här filen är i spel",
+  "ready.message": "Studion visar filen som spelet håller den just nu. Dina ändringar väntar här tills du tillämpar dem; spelet skriver dem sedan till filen vid nästa sparning.",
+  "apply": "Tillämpa på spelet som körs",
+  "pending": "{count, plural, one {# byte att tillämpa} other {# byte att tillämpa}}",
+  "applied": "{count, plural, one {# byte tillämpad på spelet som körs} other {# byte tillämpade på spelet som körs}}",
+  "nothing": "Inget att tillämpa",
+  "refused": "Spelet tog inte emot alla ändringar.",
+  "hint.other-file": "Spelet spelar en annan fil i den här profilen. Medan spelet körs kan bara filen i spel ändras.",
+  "hint.cheats-off": "Slå på \"Aktivera fusk\" för den här profilen för att ändra filen i spel härifrån.",
+  "hint.values-off": "Slå på föremålsfusk eller statusfusk för den här profilen för att ändra filen i spel härifrån.",
+  "hint.tools-off": "Slå på Utvecklarläge för den här profilen och starta spelet igen för att ändra filen i spel härifrån.",
+  "hint.not-in-play": "Ingen fil är i spel ännu. Läs in den här filen i spelet för att ändra den härifrån."
+}
