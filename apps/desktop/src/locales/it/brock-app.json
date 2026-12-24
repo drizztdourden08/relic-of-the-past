@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid} (finestra {window})",
   "perf.process.value": "{cpu}% CPU, {memory}",
   "perf.window.label": "Finestra widget {id}",
-  "perf.window.value": "{visible, select, true {visibile} other {nascosta}}, {sync, select, true {sincronizzata} other {indipendente}}, {others, plural, =0 {non agganciata} one {agganciata a # altra} other {agganciata ad altre #}}"
+  "perf.window.value": "{visible, select, true {visibile} other {nascosta}}, {sync, select, true {sincronizzata} other {indipendente}}, {others, plural, =0 {non agganciata} one {agganciata a # altra} other {agganciata ad altre #}}",
+  "tours.keywords": "tour visita guidata guida aiuto introduzione guide help walkthrough introduction",
+  "boot.profiles.none": "Ancora nessun profilo",
+  "boot.profiles.initial": "Profilo iniziale {name}",
+  "boot.profiles.not-found": "Profilo {name} non trovato",
+  "boot.profiles.instance": "Profilo dell'istanza {name}",
+  "boot.profiles.only": "Profilo {name}",
+  "boot.profiles.choose": "{count, plural, one {# profilo tra cui scegliere} other {# profili tra cui scegliere}}",
+  "boot.profiles.resuming": "Ripresa di {name}",
+  "boot.profiles.single": "Profilo unico {name}"
 }

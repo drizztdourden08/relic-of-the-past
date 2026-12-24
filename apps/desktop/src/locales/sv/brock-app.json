@@ -195,5 +195,14 @@
   "perf.process.labelWindow": "{name} {pid} (fönster {window})",
   "perf.process.value": "{cpu} % CPU, {memory}",
   "perf.window.label": "Widgetfönster {id}",
-  "perf.window.value": "{visible, select, true {synligt} other {dolt}}, {sync, select, true {synkroniserat} other {oberoende}}, {others, plural, =0 {inte fastlåst} other {fastlåst med # till}}"
+  "perf.window.value": "{visible, select, true {synligt} other {dolt}}, {sync, select, true {synkroniserat} other {oberoende}}, {others, plural, =0 {inte fastlåst} other {fastlåst med # till}}",
+  "tours.keywords": "rundtur guide hjälp genomgång introduktion tour help walkthrough introduction",
+  "boot.profiles.none": "Inga profiler än",
+  "boot.profiles.initial": "Första profilen {name}",
+  "boot.profiles.not-found": "Profilen {name} hittades inte",
+  "boot.profiles.instance": "Instansprofil {name}",
+  "boot.profiles.only": "Profil {name}",
+  "boot.profiles.choose": "{count, plural, one {# profil att välja mellan} other {# profiler att välja mellan}}",
+  "boot.profiles.resuming": "Återupptar {name}",
+  "boot.profiles.single": "Enda profilen {name}"
 }
