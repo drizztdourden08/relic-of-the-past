@@ -80,6 +80,7 @@
   "backups.reason.before-import": "インポートの前",
   "backups.reason.before-restore": "復元の前",
   "backups.reason.before-save": "保存の前",
+  "backups.reason.before-load": "セーブデータ読み込みの前",
   "notice.created": "ファイル{file}に{name}を作成しました。",
   "notice.renamed": "名前を{name}に変更しました。",
   "notice.duplicated": "ファイル{file}にコピーしました。",

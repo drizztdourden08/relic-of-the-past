@@ -80,6 +80,7 @@
   "backups.reason.before-import": "Voor het importeren",
   "backups.reason.before-restore": "Voor het terugzetten",
   "backups.reason.before-save": "Voor het opslaan",
+  "backups.reason.before-load": "Voor het laden van een savestate",
   "notice.created": "{name} gemaakt in Bestand {file}.",
   "notice.renamed": "Hernoemd naar {name}.",
   "notice.duplicated": "Gekopieerd naar Bestand {file}.",

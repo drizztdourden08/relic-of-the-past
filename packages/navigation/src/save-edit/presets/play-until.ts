@@ -1,22 +1,14 @@
 /* @layer bridge-wasm @kind logic */
 import { getCheck, getDungeon } from '@rotp/game-data';
-import type { DungeonId, DungeonRecord, Requirement } from '@rotp/game-data';
-import { DUNGEON_ORDER } from '@rotp/randomizer';
-import { arrivalSphere } from './arrival-sphere';
+import type { DungeonId, DungeonRecord } from '@rotp/game-data';
 import { clearDungeon } from './clear-dungeon';
 import { collectCheck } from './collect-check';
+import { dungeonsBehind } from './dungeons-behind';
 import { fileState } from './file-state';
+import { playedBefore } from './played-before';
 import { requirementClosure } from './requirement-closure';
 import { runSteps } from './run-steps';
-import { sphereOrder } from './sphere-order';
-import { storyAnchor } from './story-anchor';
 import type { PlacedTarget, PresetWork } from './preset.type';
-
-const dungeonsBehind = (target: PlacedTarget, dungeon: DungeonRecord | null): readonly DungeonId[] => {
-  if (dungeon !== null) return DUNGEON_ORDER.slice(0, Math.max(0, DUNGEON_ORDER.indexOf(dungeon.id)));
-  const anchor = target.kind === 'event-ready' ? storyAnchor(target.checkId) : undefined;
-  return anchor === undefined ? [] : DUNGEON_ORDER.slice(0, DUNGEON_ORDER.indexOf(anchor) + 1);
-};
 
 const clearBehind = (work: PresetWork, dungeonId: DungeonId): void => {
   const behind = getDungeon(dungeonId);
@@ -25,11 +17,8 @@ const clearBehind = (work: PresetWork, dungeonId: DungeonId): void => {
   clearDungeon(work, behind);
 };
 
-const playUntil = (work: PresetWork, target: PlacedTarget, dungeon: DungeonRecord | null, goals: readonly (Requirement | undefined)[]): void => {
-  const arrival = arrivalSphere(dungeon, goals);
-  for (const { sphere, check } of sphereOrder().played) {
-    if (sphere < arrival && (dungeon === null || check.dungeonId !== dungeon.id)) collectCheck(work, check);
-  }
+const playUntil = (work: PresetWork, target: PlacedTarget, dungeon: DungeonRecord | null): void => {
+  for (const id of playedBefore(target, dungeon)) collectCheck(work, getCheck(id));
   for (const dungeonId of dungeonsBehind(target, dungeon)) clearBehind(work, dungeonId);
 };
 

@@ -80,6 +80,7 @@
   "backups.reason.before-import": "Vor dem Import",
   "backups.reason.before-restore": "Vor dem Wiederherstellen",
   "backups.reason.before-save": "Vor dem Speichern",
+  "backups.reason.before-load": "Vor dem Laden eines Spielstands",
   "notice.created": "{name} in Datei {file} erstellt.",
   "notice.renamed": "Umbenannt in {name}.",
   "notice.duplicated": "In Datei {file} kopiert.",

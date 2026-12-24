@@ -80,6 +80,7 @@
   "backups.reason.before-import": "Före import",
   "backups.reason.before-restore": "Före återställning",
   "backups.reason.before-save": "Före sparning",
+  "backups.reason.before-load": "Före laddning av ett sparat läge",
   "notice.created": "{name} skapades i Fil {file}.",
   "notice.renamed": "Namnet ändrades till {name}.",
   "notice.duplicated": "Kopierades till Fil {file}.",

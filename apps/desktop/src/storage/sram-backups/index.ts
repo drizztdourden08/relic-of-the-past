@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind barrel */
 export { commitSram } from './commit-sram';
+export { keepFilesBeforeLoad } from './keep-files-before-load';
 export { listSramBackups } from './list-sram-backups';
 export { restoreSramCopy } from './restore-sram-copy';
 export { SRAM_BACKUP_KEEP } from './sram-backups.constants';

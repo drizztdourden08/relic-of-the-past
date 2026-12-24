@@ -80,6 +80,7 @@
   "backups.reason.before-import": "Przed importem",
   "backups.reason.before-restore": "Przed przywróceniem",
   "backups.reason.before-save": "Przed zapisem",
+  "backups.reason.before-load": "Przed wczytaniem zapisu stanu",
   "notice.created": "Utworzono {name} w Pliku {file}.",
   "notice.renamed": "Zmieniono nazwę na {name}.",
   "notice.duplicated": "Skopiowano do Pliku {file}.",

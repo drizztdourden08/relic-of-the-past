@@ -80,6 +80,7 @@
   "backups.reason.before-import": "Antes de importar",
   "backups.reason.before-restore": "Antes de restaurar",
   "backups.reason.before-save": "Antes de guardar",
+  "backups.reason.before-load": "Antes de cargar un estado guardado",
   "notice.created": "{name} creado en Archivo {file}.",
   "notice.renamed": "Renombrado a {name}.",
   "notice.duplicated": "Copiado en Archivo {file}.",
