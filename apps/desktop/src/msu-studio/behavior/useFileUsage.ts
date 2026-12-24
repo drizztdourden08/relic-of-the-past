@@ -24,7 +24,7 @@ const useFileUsage = (manifest: MsuPackManifest): FileUsageMap => {
 
     for (const track of manifest.tracks) noteLayerFiles(track.layers, t('msu-studio:usage.slot', { number: track.trackNum }), note);
     for (const [channel, defs] of Object.entries(manifest.sounds ?? {})) {
-      for (const def of defs) noteLayerFiles(def.layers, soundTitle(channel as SoundChannel, def.soundId), note);
+      for (const def of defs) noteLayerFiles(def.layers, soundTitle(t, channel as SoundChannel, def.soundId), note);
     }
     return usage;
   }, [t, manifest]);

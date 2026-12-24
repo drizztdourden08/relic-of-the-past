@@ -3,14 +3,14 @@ import { SpriteSheetViewer } from '../../../../packs/character/compounds/SpriteS
 import { readCharacterPack } from '../../behavior/read-character-pack';
 import { usePackRead } from '../../behavior/usePackRead';
 import { ContentsStatus } from '../ContentsStatus';
-import type { PackSourceProps } from '../../PackContents.type';
+import type { PackKindProps } from '../../PackContents.type';
 
-const CharacterContents = (props: PackSourceProps) => {
-  const { source } = props;
-  const { data, error } = usePackRead(source, readCharacterPack);
+const CharacterContents = (props: PackKindProps) => {
+  const { source, words } = props;
+  const { data, failure } = usePackRead(source, readCharacterPack);
 
-  if (!data) return <ContentsStatus error={error} />;
-  return <SpriteSheetViewer sheet={data} />;
+  if (!data) return <ContentsStatus failure={failure} words={words} />;
+  return <SpriteSheetViewer sheet={data} labels={words.character} />;
 };
 
 export { CharacterContents };

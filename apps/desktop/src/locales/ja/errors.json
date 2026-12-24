@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "有効なZSPRスプライトファイルではありません。",
   "msu.trackNotFound": "トラックが見つかりません：{file}",
   "msu.noTracks": "インストールするトラックが見つかりませんでした。",
-  "import.failed": "インポートに失敗しました。"
+  "import.failed": "インポートに失敗しました。",
+  "download.failed": "ダウンロードに失敗しました: HTTP {status}"
 }

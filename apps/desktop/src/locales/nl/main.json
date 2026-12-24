@@ -3,6 +3,8 @@
   "documents.tooLarge": "Het bestand is groter dan een pakket mag zijn",
   "hub.signIn.cannotStore": "Dit systeem kan een aanmelding niet versleuteld bewaren.",
   "hub.token.noContext": "De aanmeldopslag is nog niet gereed.",
+  "hub.unreachable": "De Hookshop is nu niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+  "hub.requestFailed": "Aanvraag mislukt ({status})",
   "msu.optimize.noManifest": "Niets in dit pakket is aan een slot gekoppeld, dus er valt niets om te zetten.",
   "msu.optimize.toolMissing": "De audiotool is niet geïnstalleerd, dus er kan niets worden gemeten of omgezet.",
   "msu.optimize.noDecoder": "Geen decoder kon dit bestand lezen.",

@@ -3,6 +3,8 @@
   "documents.tooLarge": "O arquivo é maior do que um pacote permite",
   "hub.signIn.cannotStore": "Este sistema não consegue guardar um login criptografado.",
   "hub.token.noContext": "O armazenamento de login ainda não está pronto.",
+  "hub.unreachable": "Não foi possível acessar o Hookshop agora. Verifique sua conexão e tente novamente.",
+  "hub.requestFailed": "A solicitação falhou ({status})",
   "msu.optimize.noManifest": "Nada neste pacote está ligado a um slot, então não há nada para converter.",
   "msu.optimize.toolMissing": "A ferramenta de áudio não está instalada, então nada pode ser medido ou convertido.",
   "msu.optimize.noDecoder": "Nenhum decodificador conseguiu ler este arquivo.",

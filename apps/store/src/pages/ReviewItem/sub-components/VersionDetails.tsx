@@ -2,7 +2,7 @@
 import { SettingsSection } from '@drizztdourden08/tessera/composites';
 import { StatRow, formatDate } from '@drizztdourden08/tessera/primitives';
 import type { KindFacts } from '@rotp/hub-contracts';
-import { HUD_PART_LABELS } from '@rotp/design/packs';
+import { ENGLISH_PACK_WORDS } from '@rotp/design/packs';
 import { formatBytes } from '@rotp/hub-client';
 import { ReviewChip } from '../../../components/ReviewChip/ReviewChip';
 import type { FactRow, VersionDetailsProps } from './VersionDetails.type';
@@ -37,7 +37,7 @@ const factRows = (facts: KindFacts): FactRow[] => {
     case 'hud': return [
       { label: 'title', value: facts.title },
       { label: 'made by', value: orDash(facts.author) },
-      { label: 'parts', value: orDash(facts.parts.map((part) => HUD_PART_LABELS[part]).join(', ')) },
+      { label: 'parts', value: orDash(facts.parts.map((part) => ENGLISH_PACK_WORDS.hud.parts[part]).join(', ')) },
     ];
     default: return [];
   }

@@ -3,6 +3,8 @@
   "documents.tooLarge": "Filen är större än ett paket får vara",
   "hub.signIn.cannotStore": "Detta system kan inte lagra en inloggning krypterad.",
   "hub.token.noContext": "Inloggningslagret är inte klart än.",
+  "hub.unreachable": "Det går inte att nå Hookshop just nu. Kontrollera anslutningen och försök igen.",
+  "hub.requestFailed": "Begäran misslyckades ({status})",
   "msu.optimize.noManifest": "Inget i detta paket är kopplat till en plats, så det finns inget att konvertera.",
   "msu.optimize.toolMissing": "Ljudverktyget är inte installerat, så inget kan mätas eller konverteras.",
   "msu.optimize.noDecoder": "Ingen avkodare kunde läsa denna fil.",

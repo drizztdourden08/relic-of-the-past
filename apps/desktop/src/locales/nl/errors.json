@@ -10,5 +10,6 @@
   "sprite.invalidZspr": "Geen geldig ZSPR-spritebestand.",
   "msu.trackNotFound": "Track niet gevonden: {file}",
   "msu.noTracks": "Er zijn geen nummers gevonden om te installeren.",
-  "import.failed": "De import is mislukt."
+  "import.failed": "De import is mislukt.",
+  "download.failed": "Download mislukt: HTTP {status}"
 }

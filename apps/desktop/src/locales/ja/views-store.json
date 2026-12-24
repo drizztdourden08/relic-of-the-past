@@ -2,6 +2,8 @@
   "account.signIn": "サインイン",
   "account.openSite": "サイトで開く",
   "signIn.lead": "パックを閲覧・インストールするにはサインインしてください。",
+  "catalog.unavailable": "このバージョンのアプリではHookshopを利用できません。",
+  "highlight.label": "Relic of the PastのマスコットSentriが、フックショットで買い物袋を引き寄せている",
   "signIn.waitingLink": "選んだパックをインストールするにはサインインしてください。",
   "signIn.browser": "ブラウザーでサインイン",
   "signIn.openSite": "フックショップサイトを開く",
