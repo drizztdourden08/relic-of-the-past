@@ -82,7 +82,7 @@
   "hud-countdown-style.label": "カウントダウンタイマー",
   "hud-countdown-style.description": "穴掘りゲームやスーパー爆弾など、時間制限のあるイベントのカウントダウンの描き方です。",
   "hud-streamer-mode.label": "配信者モード",
-  "hud-streamer-mode.description": "ゲーム画面上のサーバーアドレス、部屋コード、ほかのプレイヤーの名前を隠します。Relic の HUD は画面横のパネルに移ります。",
+  "hud-streamer-mode.description": "ゲーム画面上のサーバーアドレス、部屋コード、ほかのプレイヤーの名前を隠します。Relicのステータス表示は画面横のパネルに移ります。",
   "section.hud-dialog.title": "会話ボックス",
   "section.hud-dialog-box.title": "ボックス",
   "dialog-box.label": "ボックス",
@@ -164,5 +164,5 @@
   "lang-ending-credits.label": "エンディングとスタッフロール",
   "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
   "hud-layout.label": "レイアウト",
-  "hud-layout.description": "ゲームに表示されるモダンHUDのレイアウトです。使用中の操作プロファイルに保存されます。"
+  "hud-layout.description": "ゲームに表示されるモダンステータス表示のレイアウトです。使用中の操作プロフィールに保存されます。"
 }
