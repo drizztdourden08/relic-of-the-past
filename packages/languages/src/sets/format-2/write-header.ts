@@ -4,7 +4,7 @@ import type { LanguageSet } from '../../messages';
 import { writeJson } from '@drizztdourden08/brock-core';
 import { setMetaPath } from '../paths';
 import { asStructure } from './as-structure';
-import { SET_FORMAT } from './format-2.constants';
+import { formatOf } from './format-of';
 import { readHeader } from './read-header';
 
 const writeHeader = async (files: FileStore, set: LanguageSet): Promise<void> => {
@@ -21,7 +21,7 @@ const writeHeader = async (files: FileStore, set: LanguageSet): Promise<void> =>
     ...(basedOn ? { basedOn } : {}),
     ...(credits ? { credits } : {}),
     ...(script ? { script } : {}),
-    format: SET_FORMAT,
+    format: formatOf(set),
     structure: asStructure(set.structure),
   });
 };

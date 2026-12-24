@@ -31,6 +31,7 @@ export { latinLetterSet } from './latin-letters/compose/latin-letter-set';
 export type { LetterFont, LetterGlyph } from './latin-letters/latin-letters.type';
 export { bakedLetterTable } from './latin-letters/table/baked-letter-table';
 export { bankGlyphOf } from './latin-letters/table/bank-glyph-of';
+export { isLateLetter } from './latin-letters/table/is-late-letter';
 export { letterBankBytes } from './latin-letters/table/letter-bank-bytes';
 export { letterCapacity } from './latin-letters/table/letter-capacity';
 export { letterEscapeBytes } from './latin-letters/table/letter-escape-bytes';

@@ -1,6 +1,6 @@
 /* @layer shared-storage @kind logic */
 import { kLanguages } from '@rotp/asset-extraction';
-import { SET_FORMAT } from '../format-2';
+import { BASE_SET_FORMAT, SET_FORMAT } from '../format-2';
 import { JAPANESE } from '../rom-language/extract-rom-pack.constants';
 import type { SetHeader } from './rlang-format.type';
 
@@ -14,7 +14,7 @@ const hasOriginAndVersion = (header: Record<string, unknown>): boolean =>
   (header.origin === 'rom' || header.origin === 'patch' || header.origin === 'custom') && typeof header.version === 'number';
 
 const hasSupportedFormat = (header: Record<string, unknown>): boolean =>
-  header.format === SET_FORMAT;
+  header.format === BASE_SET_FORMAT || header.format === SET_FORMAT;
 
 const isSetHeader = (value: unknown): value is SetHeader => {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;

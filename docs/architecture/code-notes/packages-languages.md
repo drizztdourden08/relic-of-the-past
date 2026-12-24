@@ -975,6 +975,7 @@ when there is one, so a round trip never grows the shape.
 - A `.rlang` file is one language set as a plain ZIP. `set.json` is entry 0, so a reader can identify a set from the head of the file, then the payload files follow in a fixed order.
 - Only the files a set folder is made of travel, `LICENSE.txt` included when the set has one. The notes and credits text rides in `set.json`. The ROM-extraction leftovers (`dialogue.txt`, `meta.json`) never do.
 - A header opens when it is named, its base language is known, its origin is `rom` or `custom`, it has a numeric version, and its format is not newer than this build writes.
+- The format is 3 for a set every released app reads. It is 4 when the set holds something the apps up to v0.22.4 cannot read: name variables, a name form or casing, a name the set does not define, Cyrillic letters or the opening marks of Spanish. Those apps refuse 4 with their own message and write nothing. The export works the number out again, so a set stored before the rule travels with the right one.
 
 ## packages/languages/src/sets/set-id/index.ts
 
