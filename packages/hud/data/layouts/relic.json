@@ -548,7 +548,7 @@
         "alignItems": "start",
         "size": {"w": {"px": "@width"}, "h": {"px": "@height"}},
         "focus": {
-          "when": "assigning == 0 or picked == 1",
+          "when": "assigning == 0",
           "start": "@start",
           "presses": [
             {
