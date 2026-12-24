@@ -519,6 +519,61 @@
         "max": {"w": 10},
         "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
       }
+    },
+    "slot-hint": {
+      "$comment": "While an item is being put on a button: every item button, each drawn full size, and the words of that press.",
+      "inputs": {},
+      "node": {
+        "kind": "element",
+        "id": "slot-hint",
+        "element": {
+          "type": "repeat",
+          "list": {"from": "hints", "only": ["slot-any"], "max": 1},
+          "child": {
+            "kind": "container",
+            "id": "box",
+            "direction": "column",
+            "gap": {"y": 2},
+            "align": "center",
+            "children": [
+              {
+                "kind": "container",
+                "id": "buttons",
+                "direction": "row",
+                "gap": {"x": 1},
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "each",
+                    "element": {
+                      "type": "repeat",
+                      "list": {"from": "slots"},
+                      "child": {
+                        "kind": "element",
+                        "id": "button",
+                        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
+                        "size": {"w": {"px": 8}, "h": {"px": 8}}
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "word",
+                "element": {
+                  "type": "text",
+                  "value": "{item.name}",
+                  "face": {"from": "sprite", "set": "pause-letters"},
+                  "letterCase": "upper"
+                },
+                "scale": 0.75
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "screen": {
@@ -3618,7 +3673,7 @@
         {
           "kind": "container",
           "id": "hints",
-          "$comment": "What the buttons do right now. slot-any stands for every item button, so it has no picture of its own.",
+          "$comment": "What the buttons do right now. While an item is being put on a button, slot-hint draws every item button.",
           "direction": "row",
           "alignSelf": "end",
           "justifySelf": "center",
@@ -3631,34 +3686,7 @@
               "id": "hint-confirm-each",
               "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}
             },
-            {
-              "kind": "element",
-              "id": "hint-slot-any-each",
-              "element": {
-                "type": "repeat",
-                "list": {"from": "hints", "only": ["slot-any"]},
-                "child": {
-                  "kind": "container",
-                  "id": "hint-slot-any",
-                  "direction": "row",
-                  "gap": {"x": 6},
-                  "align": "center",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "hint-slot-any-word",
-                      "element": {
-                        "type": "text",
-                        "value": "{item.name}",
-                        "face": {"from": "sprite", "set": "pause-letters"},
-                        "letterCase": "upper"
-                      },
-                      "scale": 0.75
-                    }
-                  ]
-                }
-              }
-            },
+            {"kind": "element", "id": "hint-slot-any-each", "element": {"type": "part", "name": "slot-hint"}},
             {
               "kind": "element",
               "id": "hint-pause-each",

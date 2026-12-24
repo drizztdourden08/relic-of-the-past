@@ -765,6 +765,61 @@
         "max": {"w": 10},
         "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
       }
+    },
+    "slot-hint": {
+      "$comment": "While an item is being put on a button: every item button, each drawn full size, and the words of that press.",
+      "inputs": {},
+      "node": {
+        "kind": "element",
+        "id": "slot-hint",
+        "element": {
+          "type": "repeat",
+          "list": {"from": "hints", "only": ["slot-any"], "max": 1},
+          "child": {
+            "kind": "container",
+            "id": "box",
+            "direction": "column",
+            "gap": {"y": 1},
+            "align": "center",
+            "children": [
+              {
+                "kind": "container",
+                "id": "buttons",
+                "direction": "row",
+                "gap": {"x": 1},
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "each",
+                    "element": {
+                      "type": "repeat",
+                      "list": {"from": "slots"},
+                      "child": {
+                        "kind": "element",
+                        "id": "button",
+                        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
+                        "size": {"w": {"px": 8}, "h": {"px": 8}}
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "words",
+                "element": {
+                  "type": "text",
+                  "value": "{item.name}",
+                  "face": {"from": "font", "family": "sans", "size": 7, "weight": 500},
+                  "color": "$ink"
+                },
+                "max": {"w": 120}
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "screen": {
@@ -2295,6 +2350,11 @@
                     },
                     {
                       "kind": "element",
+                      "id": "hint-slot-any-list",
+                      "element": {"type": "part", "name": "slot-hint"}
+                    },
+                    {
+                      "kind": "element",
                       "id": "hint-pause-list",
                       "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}
                     }
@@ -3711,7 +3771,25 @@
           ]
         },
         "presses": [
-          {"on": "slot-any", "act": {"do": "assign"}, "when": "assigning == 1"},
+          {
+            "on": "slot-any",
+            "act": {"do": "assign"},
+            "when": "assigning == 1",
+            "hint": {
+              "words": {
+                "en": "Press the button you want",
+                "de": "Drücke die gewünschte Taste",
+                "es": "Pulsa el botón que quieras",
+                "fr": "Appuyez sur le bouton voulu",
+                "it": "Premi il tasto che vuoi",
+                "ja": "すきな ボタンを おして",
+                "nl": "Druk op de knop die je wilt",
+                "pl": "Naciśnij wybrany przycisk",
+                "pt": "Aperte o botão que quiser",
+                "sv": "Tryck på knappen du vill ha"
+              }
+            }
+          },
           {
             "on": "pause",
             "act": {"do": "stop-assigning"},
