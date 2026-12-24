@@ -3,7 +3,11 @@
 // layouts the language set carries text for. See select_layout.h.
 #include "game_hooks_internal.h"
 
-enum { kJapaneseFlag = 4, kModuleSelect = 1, kModuleCopy = 2, kModuleErase = 3, kModuleName = 4 };
+enum { kJapaneseFlag = 4,
+       kModuleSelect = 1,
+       kModuleCopy = 2,
+       kModuleErase = 3,
+       kModuleName = 4 };
 
 static bool JapaneseSet(void) {
   return LanguageScreens_On() && (g_zenv.dialogue_flags & kJapaneseFlag) != 0;
@@ -34,10 +38,10 @@ int SelectLayout_OfSet(void) {
 
 int SelectLayout_ScreenNow(void) {
   switch (main_module_index) {
-  case kModuleCopy: return kSelectScreen_Copy;
-  case kModuleErase: return kSelectScreen_Erase;
-  case kModuleName: return kSelectScreen_Name;
-  default: return kSelectScreen_Select;
+    case kModuleCopy: return kSelectScreen_Copy;
+    case kModuleErase: return kSelectScreen_Erase;
+    case kModuleName: return kSelectScreen_Name;
+    default: return kSelectScreen_Select;
   }
 }
 

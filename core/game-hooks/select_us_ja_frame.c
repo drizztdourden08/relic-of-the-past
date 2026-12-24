@@ -46,8 +46,7 @@ int SelectUsJa_FrameStripe(int screen, const uint8 *p, uint8 *out, int room) {
   int payload = (flags & kMemset) ? 2 : len;
   int words = (flags & kMemset) ? (len + 1) >> 1 : len / 2;
   int row = (addr >> 5) & 31, c0 = addr & 31, c1 = c0 + words;
-  bool frame = screen == kSelectScreen_Select && addr >= kBg2First && addr < kBg2End && !(flags & kVertical) &&
-               row >= kFrameTop && row <= kFrameBottom && c0 >= kFrameLeft && c1 <= kFrameEnd;
+  bool frame = screen == kSelectScreen_Select && addr >= kBg2First && addr < kBg2End && !(flags & kVertical) && row >= kFrameTop && row <= kFrameBottom && c0 >= kFrameLeft && c1 <= kFrameEnd;
   int lo = WideColumn(c0, true), hi = WideColumn(c1 - 1, false);
   if (frame && (SourceColumn(lo) < c0 || SourceColumn(hi) >= c1))
     frame = false;

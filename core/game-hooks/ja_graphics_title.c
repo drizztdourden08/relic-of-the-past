@@ -5,7 +5,9 @@
 #include "src/features.h"
 #include "src/ending.h"
 
-enum { kOamHeaderBytes = 3, kOamEntryBytes = 8, kOamEntriesMax = 16 };
+enum { kOamHeaderBytes = 3,
+       kOamEntryBytes = 8,
+       kOamEntriesMax = 16 };
 
 // A sprite layout from the pack: count, start x, start y, then count 8 byte records (x word, y word,
 // character, flags, extension word whose high byte is the size bit). NULL unless option |bit| is on and

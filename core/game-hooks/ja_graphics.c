@@ -4,7 +4,16 @@
 #include "src/features.h"
 #include <stdlib.h>
 
-enum { kSheetIdBase = 0x100, kPatchIdBase = 0x300, kBgSheetKind = 1, kSprSheetKind = 0, kIntroModule = 0, kHudTextIdBase = 0x50, kHudTextCount = 9, kDialogueFontId = 0x4a, kTilemapFontId = 0x4b, kJapaneseFlag = 4 };
+enum { kSheetIdBase = 0x100,
+       kPatchIdBase = 0x300,
+       kBgSheetKind = 1,
+       kSprSheetKind = 0,
+       kIntroModule = 0,
+       kHudTextIdBase = 0x50,
+       kHudTextCount = 9,
+       kDialogueFontId = 0x4a,
+       kTilemapFontId = 0x4b,
+       kJapaneseFlag = 4 };
 
 typedef struct {
   uint8 *data;
@@ -24,7 +33,7 @@ static Blob g_tilemap_font;
 
 // The language tables the pack's pause words stand in for, in the order the pack carries them.
 static const uint8 kHudTextTable[kHudTextCount] = {kLangTbl_HudAbility, kLangTbl_HudGloves, kLangTbl_HudBottles,
-    kLangTbl_HudMushroom, kLangTbl_HudFlute, kLangTbl_HudMirror, kLangTbl_HudBow, kLangTbl_HudItem, kLangTbl_HudEquipDungeon};
+                                                   kLangTbl_HudMushroom, kLangTbl_HudFlute, kLangTbl_HudMirror, kLangTbl_HudBow, kLangTbl_HudItem, kLangTbl_HudEquipDungeon};
 
 static const uint8 kIntroSheets[] = {22, 23, 29, 30, 57, 64, 65};
 static const uint8 kHudSheets[] = {105, 106};
@@ -44,12 +53,12 @@ static uint32 SheetOption(int kind, int index) {
 }
 
 uint32 GameHook_ParityMask(int word) {
-  return word == 2 ? kJaGfx_Title | kJaGfx_Intro | kJaGfx_Hud | kJaGfx_Copyright | kJaGfx_FileSelect | kLangGfx_Menus |
-                         kLangGfx_Pause | kLangGfx_Maps | kLangGfx_Ending
+  return word == 2 ? kJaGfx_Title | kJaGfx_Intro | kJaGfx_Hud | kJaGfx_Copyright | kJaGfx_FileSelect | kLangGfx_Menus | kLangGfx_Pause | kLangGfx_Maps | kLangGfx_Ending
                    : 0;
 }
 
-enum { kStyleBits = kJaGfx_FileSelect, kTitleBits = kJaGfx_Title | kJaGfx_Intro | kJaGfx_Copyright };
+enum { kStyleBits = kJaGfx_FileSelect,
+       kTitleBits = kJaGfx_Title | kJaGfx_Intro | kJaGfx_Copyright };
 
 static uint32 g_latched_bits;
 static bool g_started;
@@ -70,8 +79,7 @@ static bool Following(void) {
 static bool TitlePackComplete(void) {
   for (size_t i = 0; i < countof(kIntroSheets); i++)
     if (g_sheets[kBgSheetKind][kIntroSheets[i]].data == NULL) return false;
-  return g_intro_tilemap.data != NULL && g_patches[kCopyrightSheet].data != NULL && g_copyright_oam.data != NULL &&
-         g_title_params.size >= kJaPack_TitleParamsBytes && g_plate_oam.data != NULL && g_title_palettes.size == kJaPack_TitlePaletteWords * 2;
+  return g_intro_tilemap.data != NULL && g_patches[kCopyrightSheet].data != NULL && g_copyright_oam.data != NULL && g_title_params.size >= kJaPack_TitleParamsBytes && g_plate_oam.data != NULL && g_title_palettes.size == kJaPack_TitlePaletteWords * 2;
 }
 
 // Both options come from the gate word: the file select layout, and the title choice (US or Japanese),

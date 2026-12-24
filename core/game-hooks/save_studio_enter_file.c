@@ -15,7 +15,10 @@ enum {
   kEnterFile_Empty = -3,       // the slot holds no valid file
 };
 
-enum { kFileSlots = 3, kFileBytes = 0x500, kFileMarkerOffset = 0x3e5, kFileMarker = 0x55aa };
+enum { kFileSlots = 3,
+       kFileBytes = 0x500,
+       kFileMarkerOffset = 0x3e5,
+       kFileMarker = 0x55aa };
 
 EMSCRIPTEN_KEEPALIVE
 int WasmSaveStudioEnterFile(int slot) {
