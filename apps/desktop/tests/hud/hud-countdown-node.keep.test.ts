@@ -11,6 +11,7 @@ import { countdownContentOf } from '@app/views/HudLayoutView/behavior/countdown-
 import { occupantsOf } from '@app/views/HudLayoutEditor/sub-components/GridLattice';
 import type { PlacedNode, HudLayout, HudNode } from '@rotp/hud';
 import { gridOf } from './hud-node-guards';
+import { issueLines } from './issue-lines';
 
 const ACTIVE = { countdown_active: 1, countdown_seconds: 18, countdown_frames: 40 };
 const leaf = (id: string): HudNode => ({ kind: 'element', id, element: { type: 'sprite', file: 'x', box: { w: 16, h: 16 } } });
@@ -22,7 +23,8 @@ const docOf = (children: HudNode[], grid = false): HudLayout => ({
     ? { kind: 'container', id: 'screen', layout: 'grid', columns: ['auto', 'auto', 'auto'], children }
     : { kind: 'container', id: 'screen', direction: 'row', gap: { x: 4, y: 0 }, children },
 });
-const errorsOf = (element: unknown): string[] => validateLayout(docOf([{ kind: 'element', id: 'cd', element } as HudNode])).errors;
+const errorsOf = (element: unknown): string[] =>
+  issueLines(validateLayout(docOf([{ kind: 'element', id: 'cd', element } as HudNode])).errors);
 
 describe('the countdown kind validates', { tags: ['critical'] }, () => {
   it('accepts a bare countdown and every variant the setting names, plus "setting"', () => {

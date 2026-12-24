@@ -21,7 +21,11 @@ interface GivenInput { kind: HudInputKind; value: unknown; path: string; insideP
 
 interface ExpandPass { parts: PartTable; budget: { uses: number; values: number } }
 
-interface PartsReading { plain: Record<string, unknown>; warnings: ReflowWarning[]; toSource: (issues: readonly string[]) => string[] }
+interface PartsReading {
+  plain: Record<string, unknown>;
+  warnings: ReflowWarning[];
+  toSource: (issues: Issues) => Issues;
+}
 
 export type {
   ExpandPass, Fields, GivenInput, PartScope, PartTable, PartUseRecord, PartsReading, Place, UseSite, Visit,

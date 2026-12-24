@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { checkIds } from './check-ids';
 import { checkInputs } from './check-inputs';
@@ -10,13 +11,13 @@ import type { ReflowWarning } from '../validate-motion-warnings';
 import type { PartTable, Visit } from './validate-parts.type';
 
 const checkPart = (name: string, { value, path }: Visit, issues: Issues): ReflowWarning[] => {
-  if (!PART_NAME.test(name)) issues.push(`${path}: a part name holds only small letters, digits and dashes`);
-  if (!isRecord(value)) { issues.push(`${path}: expected { inputs, node }`); return []; }
+  if (!PART_NAME.test(name)) issues.push({ path, message: ISSUE.partName() });
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ inputs, node }') }); return []; }
   checkKeys(value, ['inputs', 'node'], path, issues);
   const inputs = checkInputs({ value: value.inputs, path: `${path}.inputs` }, issues);
   const { node } = value;
   if (!isRecord(node) || (node.kind !== 'container' && node.kind !== 'element')) {
-    issues.push(`${path}.node: a part needs one node`);
+    issues.push({ path: `${path}.node`, message: ISSUE.needs('part', 'node') });
     return [];
   }
   const visits = valuesIn({ value: node, path: `${path}.node` });
@@ -26,7 +27,10 @@ const checkPart = (name: string, { value, path }: Visit, issues: Issues): Reflow
 
 const checkPartTable = (value: unknown, issues: Issues): { parts: PartTable; warnings: ReflowWarning[] } => {
   if (value === undefined) return { parts: {}, warnings: [] };
-  if (!isRecord(value)) { issues.push('layout.parts: expected { name: part }'); return { parts: {}, warnings: [] }; }
+  if (!isRecord(value)) {
+    issues.push({ path: 'layout.parts', message: ISSUE.shape('{ name: part }') });
+    return { parts: {}, warnings: [] };
+  }
   const entries = Object.entries(value).filter(([name]) => name !== COMMENT);
   const before = issues.length;
   const warnings = entries.flatMap(([name, part]) => checkPart(name, { value: part, path: `layout.parts.${name}` }, issues));

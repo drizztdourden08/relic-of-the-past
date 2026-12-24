@@ -1,5 +1,8 @@
 /* @layer shared-hud @kind logic */
-const failureMessage = (source: string, errors: readonly string[]): string =>
-  [`${source} is not a valid HUD layout:`, ...errors.map((error) => `  - ${error}`)].join('\n');
+import { issueInEnglish } from '../issue-texts';
+import type { Issues } from '../issue-texts';
+
+const failureMessage = (source: string, errors: Issues): string =>
+  [`${source} is not a valid HUD layout:`, ...errors.map((error) => `  - ${issueInEnglish(error)}`)].join('\n');
 
 export { failureMessage };

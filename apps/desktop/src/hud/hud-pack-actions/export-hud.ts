@@ -12,7 +12,6 @@ import { exportRefusal } from './export-refusal';
 import { fallbackPackId } from './fallback-pack-id';
 import { HudNotShippableError } from './hud-not-shippable-error';
 import { usedGlyphPacks } from './used-glyph-packs';
-import { withProblemText } from './with-problem-text';
 
 const setOfPack = async (pack: GlyphPack): Promise<HudPackPictureSet> => ({
   id: pack.id,
@@ -21,7 +20,7 @@ const setOfPack = async (pack: GlyphPack): Promise<HudPackPictureSet> => ({
   pictures: (await readGlyphPictures(pack)).map(({ position, bytes }) => ({ position, bytes })),
 });
 
-const exportHud = (layout: HudLayout, facts: Omit<HudPackMeta, 'id'>): Promise<Uint8Array> => withProblemText(async () => {
+const exportHud = async (layout: HudLayout, facts: Omit<HudPackMeta, 'id'>): Promise<Uint8Array> => {
   const refusal = await exportRefusal(layout);
   if (refusal) throw new LocalizedError(refusal);
   const problems = checkShippable(layout);
@@ -31,6 +30,6 @@ const exportHud = (layout: HudLayout, facts: Omit<HudPackMeta, 'id'>): Promise<U
   const glyphSets = await Promise.all(usedGlyphPacks(layout, own).map(setOfPack));
   const meta = { ...facts, id: slugHudPackId(facts.name) };
   return writeHudPack(contentOfSource({ meta, layout, glyphSets }));
-});
+};
 
 export { exportHud };

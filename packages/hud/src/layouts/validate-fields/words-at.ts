@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord, nonEmptyText } from '../validate-box';
 import { checkPlaceholders } from './check-placeholders';
 import type { HudWords, HudWordsByLanguage } from '../../types';
@@ -8,12 +9,16 @@ const LANGUAGE = /^[a-z]{2}(-[A-Za-z]{2,4})?$/;
 
 const byLanguageAt = (raw: unknown, { path, ctx }: FieldSite): HudWordsByLanguage | undefined => {
   const { issues, context } = ctx;
-  if (!isRecord(raw)) { issues.push(`${path}: expected one text per language, { en, fr? }`); return undefined; }
-  if (typeof raw.en !== 'string') { issues.push(`${path}.en: the English text is needed`); return undefined; }
+  if (!isRecord(raw)) { issues.push({ path, message: ISSUE.shape('{ en, fr? }') }); return undefined; }
+  if (typeof raw.en !== 'string') {
+    issues.push({ path: `${path}.en`, message: ISSUE.englishNeeded() });
+    return undefined;
+  }
   const entries = Object.entries(raw).flatMap(([language, text]) => {
-    if (!LANGUAGE.test(language)) { issues.push(`${path}.${language}: expected a language code such as en or fr`); return []; }
-    if (typeof text !== 'string') { issues.push(`${path}.${language}: expected a text`); return []; }
-    checkPlaceholders(text, `${path}.${language}`, issues, context);
+    const at = `${path}.${language}`;
+    if (!LANGUAGE.test(language)) { issues.push({ path: at, message: ISSUE.text('language') }); return []; }
+    if (typeof text !== 'string') { issues.push({ path: at, message: ISSUE.text('text') }); return []; }
+    checkPlaceholders(text, at, issues, context);
     return [[language, text] as const];
   });
   return { ...Object.fromEntries(entries), en: raw.en };
@@ -23,7 +28,7 @@ const wordsAt = (raw: unknown, site: FieldSite): HudWords | undefined => {
   const { path, ctx: { issues, context } } = site;
   if (typeof raw === 'string') { checkPlaceholders(raw, path, issues, context); return raw; }
   if (!isRecord(raw) || (raw.key === undefined && raw.words === undefined)) {
-    issues.push(`${path}: expected a text, { key } or { words }`);
+    issues.push({ path, message: ISSUE.words() });
     return undefined;
   }
   if (raw.words !== undefined) {
@@ -34,7 +39,7 @@ const wordsAt = (raw: unknown, site: FieldSite): HudWords | undefined => {
   checkKeys(raw, ['key'], path, issues);
   const key = nonEmptyText(raw.key);
   if (key) return { key };
-  issues.push(`${path}.key: expected the key of a text`);
+  issues.push({ path: `${path}.key`, message: ISSUE.text('text-key') });
   return undefined;
 };
 

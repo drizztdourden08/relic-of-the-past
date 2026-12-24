@@ -1,13 +1,13 @@
 /* @layer shared-hud @kind types */
 import type { ReflowWarning } from './validate-motion-warnings';
 import type { HudContainer } from '../types/hud-node';
-import type { Issues } from './validate-box';
+import type { IssueBox, Issues } from './issue-texts';
 import type { ValueContext } from './validate-value.type';
 import type { HudClusterReveal, HudLayout } from '../types/hud-layout';
 
 interface ValidationResult {
   doc: HudLayout | null;
-  errors: string[];
+  errors: Issues;
   warnings: ReflowWarning[];
 }
 
@@ -24,7 +24,7 @@ interface LayoutRoots extends Pick<HudLayout, 'notices' | 'streamer' | 'menu' | 
 interface RootRules {
   path: string;
   locked: readonly string[];
-  box: string;
+  box: IssueBox;
   issues: Issues;
   seen: Set<string>;
   context?: ValueContext;

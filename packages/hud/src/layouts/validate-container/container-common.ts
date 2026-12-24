@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { readFields } from '../validate-fields';
 import { validateValue } from '../validate-value';
@@ -13,14 +14,14 @@ const gapAxisAt = (value: unknown, path: string, issues: Issues, context: ValueC
   if (value === undefined) return undefined;
   const resolved = validateValue(value, path, issues, context);
   if (typeof resolved === 'number' && resolved < 0) {
-    issues.push(`${path}: a gap cannot be negative`);
+    issues.push({ path, message: ISSUE.noNegativeGap() });
   }
   return resolved;
 };
 
 const gapAt = (value: unknown, path: string, issues: Issues, context: ValueContext): HudGap | undefined => {
   if (value === undefined) return undefined;
-  if (!isRecord(value)) { issues.push(`${path}: expected { x?, y? }`); return undefined; }
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ x?, y? }') }); return undefined; }
   checkKeys(value, ['x', 'y'], path, issues);
   const x = gapAxisAt(value.x, `${path}.x`, issues, context);
   const y = gapAxisAt(value.y, `${path}.y`, issues, context);
@@ -29,10 +30,16 @@ const gapAt = (value: unknown, path: string, issues: Issues, context: ValueConte
 
 const guideAt = (value: unknown, path: string, issues: Issues): HudGuide | undefined => {
   if (value === undefined) return undefined;
-  if (!isRecord(value)) { issues.push(`${path}: expected { show, color }`); return undefined; }
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ show, color }') }); return undefined; }
   checkKeys(value, ['show', 'color'], path, issues);
-  if (typeof value.show !== 'boolean') { issues.push(`${path}.show: expected true or false`); return undefined; }
-  if (typeof value.color !== 'string' || !value.color.trim()) { issues.push(`${path}.color: expected a colour string`); return undefined; }
+  if (typeof value.show !== 'boolean') {
+    issues.push({ path: `${path}.show`, message: ISSUE.trueFalse() });
+    return undefined;
+  }
+  if (typeof value.color !== 'string' || !value.color.trim()) {
+    issues.push({ path: `${path}.color`, message: ISSUE.text('colour') });
+    return undefined;
+  }
   return { show: value.show, color: value.color };
 };
 

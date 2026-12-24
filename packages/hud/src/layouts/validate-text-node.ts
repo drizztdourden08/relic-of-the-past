@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from './issue-texts';
 import { checkKeys, isRecord, numberAt, oneOf } from './validate-box';
 import { readFields, wordsAt } from './validate-fields';
 import { paintAt, widthColorAt } from './validate-style';
@@ -11,11 +12,11 @@ import type { TextPaintFragment, TextPaintParts } from './validate-text-node.typ
 
 const formatAt = (value: unknown, path: string, issues: Issues): HudTextFormat | undefined => {
   if (value === undefined) return undefined;
-  if (!isRecord(value)) { issues.push(`${path}: expected { digits?, pad? }`); return undefined; }
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ digits?, pad? }') }); return undefined; }
   checkKeys(value, ['digits', 'pad'], path, issues);
   const digits = numberAt(value.digits, `${path}.digits`, issues);
   if (digits !== undefined && (!Number.isInteger(digits) || digits < 1)) {
-    issues.push(`${path}.digits: expected a whole number of 1 or more`);
+    issues.push({ path: `${path}.digits`, message: ISSUE.wholeFromOne() });
   }
   const pad: HudTextFormat['pad'] = oneOf(value.pad, PAD, `${path}.pad`, issues);
   return { ...(digits !== undefined ? { digits } : {}), ...(pad ? { pad } : {}) };
@@ -24,7 +25,7 @@ const formatAt = (value: unknown, path: string, issues: Issues): HudTextFormat |
 const spriteFaceAt = (value: Record<string, unknown>, path: string, issues: Issues): HudTextFace | undefined => {
   checkKeys(value, ['from', 'set'], path, issues);
   if (typeof value.set !== 'string' || !(SPRITE_SETS as readonly string[]).includes(value.set)) {
-    issues.push(`${path}.set: expected one of ${SPRITE_SETS.join(', ')}, got ${JSON.stringify(value.set)}`);
+    issues.push({ path: `${path}.set`, message: ISSUE.oneOfGot(SPRITE_SETS, value.set) });
     return undefined;
   }
   return { from: 'sprite', set: value.set as 'hud-digits' | 'pause-letters' };
@@ -33,11 +34,14 @@ const spriteFaceAt = (value: Record<string, unknown>, path: string, issues: Issu
 const fontFaceAt = (value: Record<string, unknown>, path: string, issues: Issues): HudTextFace | undefined => {
   checkKeys(value, ['from', 'family', 'size', 'weight'], path, issues);
   if (typeof value.family !== 'string' || !(FONT_FAMILIES as readonly string[]).includes(value.family)) {
-    issues.push(`${path}.family: expected one of ${FONT_FAMILIES.join(', ')}, got ${JSON.stringify(value.family)}`);
+    issues.push({ path: `${path}.family`, message: ISSUE.oneOfGot(FONT_FAMILIES, value.family) });
     return undefined;
   }
   const size = numberAt(value.size, `${path}.size`, issues);
-  if (size === undefined || size <= 0) { issues.push(`${path}.size: must be greater than zero`); return undefined; }
+  if (size === undefined || size <= 0) {
+    issues.push({ path: `${path}.size`, message: ISSUE.aboveZero() });
+    return undefined;
+  }
   const weight = numberAt(value.weight, `${path}.weight`, issues);
   return {
     from: 'font', family: value.family as 'game' | 'sans' | 'mono', size, ...(weight !== undefined ? { weight } : {}),
@@ -45,15 +49,15 @@ const fontFaceAt = (value: Record<string, unknown>, path: string, issues: Issues
 };
 
 const faceAt = (value: unknown, path: string, issues: Issues): HudTextFace | undefined => {
-  if (!isRecord(value)) { issues.push(`${path}: a text element needs a face`); return undefined; }
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.needs('text', 'face') }); return undefined; }
   if (value.from === 'sprite') return spriteFaceAt(value, path, issues);
   if (value.from === 'font') return fontFaceAt(value, path, issues);
-  issues.push(`${path}.from: expected 'sprite' or 'font', got ${JSON.stringify(value.from)}`);
+  issues.push({ path: `${path}.from`, message: ISSUE.eitherGot("'sprite'", "'font'", value.from) });
   return undefined;
 };
 
 const textValueAt = (raw: unknown, path: string, ctx: NodeContext): HudTextSpec['value'] | undefined => {
-  if (raw === undefined) ctx.issues.push(`${path}: a text element needs a value`);
+  if (raw === undefined) ctx.issues.push({ path, message: ISSUE.needs('text', 'value') });
   if (typeof raw === 'string' || (isRecord(raw) && raw.from === undefined)) return wordsAt(raw, { path, ctx });
   return validateValue(raw, path, ctx.issues, ctx.context);
 };

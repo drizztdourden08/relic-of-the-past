@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest';
 import expressions from './hud-expressions.json';
 import { validateValue } from '@rotp/hud';
 import type { Issues } from '@rotp/hud';
+import { issueLines } from './issue-lines';
 
 const check = (value: unknown, context?: { insideRepeat?: boolean }) => {
   const issues: Issues = [];
   const result = validateValue(value, 'node.size.w', issues, context);
-  return { result, issues };
+  return { result, issues: issueLines(issues) };
 };
 
 describe('validateValue - numbers', { tags: ['critical'] }, () => {

@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { ANY_INPUT } from '../../engine/with-parts/with-parts.constants';
+import { ISSUE } from '../issue-texts';
 import type { Issues } from '../validate-box';
 import type { ReflowWarning } from '../validate-motion-warnings';
 import type { Visit } from './validate-parts.type';
@@ -17,7 +18,7 @@ const checkMarks = (part: string, inputs: readonly string[], visits: readonly Vi
   const used = new Set<string>();
   visits.forEach(({ value, path }) => marksIn(value).forEach((name) => {
     used.add(name);
-    if (!inputs.includes(name)) issues.push(`${path}: the part '${part}' has no input called '${name}'`);
+    if (!inputs.includes(name)) issues.push({ path, message: ISSUE.noInput(part, name) });
   }));
   return inputs.filter((name) => !used.has(name)).map((name) => unusedWarning(part, name));
 };

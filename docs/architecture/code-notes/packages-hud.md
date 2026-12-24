@@ -274,6 +274,15 @@ A track edit is a document rule (§50): adding, inserting, removing or moving a 
 
 `rows` may be omitted (implicit `auto` rows), so the axis is materialised out to what the children already reach before an edit, which makes an implicit row seen in the lattice a real track.
 
+## packages/hud/src/layouts/issue-texts/
+
+A problem of a layout is `{ path, message }`, and `message` is a text key of `hud.json` with its values. The validators write no sentence of their own.
+
+- `ISSUE` has one builder per shape of problem. A new check takes the builder that fits, so the ten languages keep few keys.
+- Field names, JSON shapes, ids and part names travel as values and stay as the author wrote them.
+- The place that draws a problem turns it into words with `issueLine` and its own `text` function. Logs and thrown errors take `issueInEnglish`.
+- `setIssueMessages` gives the package its English messages. The renderer and the main process call it once at start. Without that call `issueInEnglish` answers with the key and the values.
+
 ## packages/hud/src/layouts/load-layout/load-layout.type.ts
 
 `warnings` carries the non blocking reflow notes from `validate-motion-warnings` and only rides along on success.

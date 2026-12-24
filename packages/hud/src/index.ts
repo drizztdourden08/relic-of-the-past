@@ -29,7 +29,8 @@ export {
   validateValue, worstCaseNodeCount,
 } from './layouts';
 export type { Rect, ReflowWarning, Size, TrackEdit } from './layouts';
-export type { Issues } from './layouts/validate-box';
+export { issueInEnglish, issueLine, setIssueMessages } from './layouts/issue-texts';
+export type { HudIssue, Issues } from './layouts/issue-texts';
 export { validateAnimations, validateTransition } from './layouts/validate-motion';
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export {

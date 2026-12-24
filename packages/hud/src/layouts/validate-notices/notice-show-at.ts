@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord, oneOf } from '../validate-box';
 import { amountsAt } from './amounts-at';
 import {
@@ -9,27 +10,27 @@ import type { Issues } from '../validate-box';
 
 const placeAt = (value: unknown, path: string, issues: Issues): HudNoticePlace | null => {
   if (!isRecord(value)) {
-    issues.push(`${path}: expected where notices appear and how they stack`);
+    issues.push({ path, message: ISSUE.shape('{ anchor, stack, gap?, insetX?, insetY?, max? }') });
     return null;
   }
   checkKeys(value, NOTICE_PLACE_KEYS, path, issues);
   const anchor = oneOf(value.anchor, NOTICE_ANCHORS, `${path}.anchor`, issues);
   const stack = oneOf(value.stack, NOTICE_STACKS, `${path}.stack`, issues);
-  if (value.anchor === undefined) issues.push(`${path}.anchor: expected one of ${NOTICE_ANCHORS.join(', ')}`);
-  if (value.stack === undefined) issues.push(`${path}.stack: expected one of ${NOTICE_STACKS.join(', ')}`);
+  if (value.anchor === undefined) issues.push({ path: `${path}.anchor`, message: ISSUE.oneOf(NOTICE_ANCHORS) });
+  if (value.stack === undefined) issues.push({ path: `${path}.stack`, message: ISSUE.oneOf(NOTICE_STACKS) });
   const amounts = amountsAt(value, NOTICE_PLACE_NUMBERS, path, issues);
   return anchor && stack ? { anchor, stack, ...amounts } : null;
 };
 
 const timingAt = (value: unknown, path: string, issues: Issues): HudNoticeTiming | null => {
   if (!isRecord(value)) {
-    issues.push(`${path}: expected { stay, enter?, exit?, slide? }`);
+    issues.push({ path, message: ISSUE.shape('{ stay, enter?, exit?, slide? }') });
     return null;
   }
   checkKeys(value, NOTICE_TIMING_NUMBERS, path, issues);
   const { stay, ...rest } = amountsAt(value, NOTICE_TIMING_NUMBERS, path, issues);
   if (stay) return { stay, ...rest };
-  issues.push(`${path}.stay: a notice stays longer than zero milliseconds`);
+  issues.push({ path: `${path}.stay`, message: ISSUE.noticeStay() });
   return null;
 };
 

@@ -1,6 +1,7 @@
 /* @layer test @kind test */
 import { describe, expect, it } from 'vitest';
 import { collectReflowWarnings, validateLayout } from '@rotp/hud';
+import { issueLines } from '../issue-lines';
 import { i18n } from '../test-i18n';
 import type { HudAnimation, HudLayout } from '@rotp/hud';
 
@@ -100,7 +101,7 @@ describe('validate-motion - the plan\'s own documents parse; `&&` does not', { t
       duration: 700, loop: 'loop',
     }));
     expect(doc).toBeNull();
-    expect(errors.some((e) => e.includes('when'))).toBe(true);
+    expect(issueLines(errors).some((e) => e.includes('when'))).toBe(true);
   });
 
   it('refuses index/count/item OUTSIDE a repeat - they are scoped, not global', () => {
@@ -109,7 +110,7 @@ describe('validate-motion - the plan\'s own documents parse; `&&` does not', { t
       duration: 700, loop: 'none',
     }));
     expect(doc).toBeNull();
-    expect(errors.some((e) => e.includes('unknown variable "index"'))).toBe(true);
+    expect(issueLines(errors).some((e) => e.includes('unknown variable "index"'))).toBe(true);
   });
 
 });
