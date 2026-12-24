@@ -164,5 +164,5 @@
   "lang-ending-credits.label": "Abspann und Credits",
   "lang-ending-credits.description": "Abspanntexte und Credits in der Sprache. Aus zeigt die US-Grafiken.",
   "hud-layout.label": "Layout",
-  "hud-layout.description": "Das Layout des modernen HUD im Spiel. Es wird mit dem aktiven Steuerungsprofil gespeichert."
+  "hud-layout.description": "Das Layout des modernen HUDs im Spiel. Es wird mit dem aktiven Steuerungsprofil gespeichert."
 }
