@@ -192,7 +192,7 @@
   "table.descending": "decrescente",
   "table.ordinal": "{n}º",
   "table.sortEntry": "{label} ({direction})",
-  "table.sortedLine": "Ordinamento: {entries}",
+  "table.sortedLine": "Ordinato per: {entries}",
   "table.groupedLine": "Raggruppato per: {labels}",
   "table.rankedSortEntry": "{label} ({rank}, {direction})",
   "table.noSortOrGroup": "Nessun ordinamento o raggruppamento",
@@ -305,7 +305,7 @@
   "records.addGroup": "+ Aggiungi gruppo",
   "records.itemPosition": "#{position}",
   "records.referencedBy": "Referenziato da",
-  "records.alsoHolds": "Contiene anche, non modificati: {keys}",
+  "records.alsoHolds": "Contiene anche, senza modifiche: {keys}",
   "records.notReferenced": "Non referenziato da nessuna parte.",
   "records.via": "tramite {field}",
   "records.tagPlaceholder": "Cerca o aggiungi un tag...",
@@ -814,13 +814,5 @@
   "keys.mouse-back": "Pulsante indietro",
   "keys.mouse-forward": "Pulsante avanti",
   "keys.mouse-any": "Qualsiasi pulsante del mouse",
-  "keys.mouse-drag": "Trascina",
-  "common.sending": "Invio in corso",
-  "stepper.complete": "Completato",
-  "stepper.notStarted": "Non iniziato",
-  "table.sortedLine": "Ordinato per: {entries}",
-  "table.groupedLine": "Raggruppato per: {labels}",
-  "records.alsoHolds": "Contiene anche, senza modifiche: {keys}",
-  "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Rilascia un file che termina con {types}."
+  "keys.mouse-drag": "Trascina"
 }

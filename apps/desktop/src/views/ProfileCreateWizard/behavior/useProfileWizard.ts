@@ -5,6 +5,7 @@ import { useModuleWizardSteps, useSettings, useT, useText } from '@drizztdourden
 import { useWizard } from '@drizztdourden08/tessera/composites';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import type { AppSettings } from '@app/settings.type';
+import { errorText } from '@app/storage/localized-error';
 import { FIRST_OPTION_TAB } from '@app/views/DataManager/sub-components/profile-manager/randomizer-options/option-tabs.constants';
 import type { PanelTab } from '@app/views/DataManager/sub-components/profile-manager/RandomizerOptionsPanel.type';
 import type { ProfileWizardValues, UseProfileWizardParams } from '../ProfileCreateWizard.type';
@@ -29,9 +30,9 @@ const useProfileWizard = ({ onCreateProfile, onCreated }: UseProfileWizardParams
     try {
       return await createProfileFromValues(values, { experimental, modules, onCreateProfile });
     } catch (error) {
-      return { success: false as const, error: error instanceof Error ? error.message : String(error) };
+      return { success: false as const, error: text(errorText(error)) };
     }
-  }, [experimental, modules, onCreateProfile]);
+  }, [experimental, modules, onCreateProfile, text]);
 
   const wizard = useWizard({ steps, initialValues, onFinish: handleFinish, onFinished: onCreated });
 

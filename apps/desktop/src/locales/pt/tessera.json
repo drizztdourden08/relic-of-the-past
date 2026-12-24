@@ -814,8 +814,5 @@
   "table.groupedLine": "Agrupado por: {labels}",
   "records.alsoHolds": "Contém também, sem edição: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Solte um arquivo que termine em {types}.",
-  "common.sending": "Enviando",
-  "stepper.complete": "Concluído",
-  "stepper.notStarted": "Não iniciado"
+  "paths.notType": "Solte um arquivo que termine em {types}."
 }
