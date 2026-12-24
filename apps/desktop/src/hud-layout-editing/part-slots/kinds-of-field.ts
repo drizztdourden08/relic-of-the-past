@@ -11,6 +11,7 @@ const isPressChoice = (choices: readonly HudFieldChoice[] | undefined): boolean 
 
 const kindsOfField = ({ type, choices }: HudField): readonly HudInputKind[] => {
   if (type === 'list-ref') return ['list'];
+  if (type === 'node') return ['element'];
   if (isPressChoice(choices)) return ['press'];
   return SETTING_TYPES.has(type) ? ['setting'] : [];
 };

@@ -17,7 +17,9 @@ const sizeOf = (inputs: AddressInputs): number => [...inputs.values()].flat().le
 const addressInputsOf = (parts: HudLayout['parts'], known: AddressInputs = new Map()): AddressInputs => {
   const found = new Map(partNamesOf(parts).flatMap((name) => {
     const { inputs = {}, node } = parts?.[name] ?? {};
-    const wanted = Object.keys(inputs).filter((input) => holdsAddress(node, input, known));
+    const wanted = Object.entries(inputs)
+      .filter(([input, { kind }]) => kind === 'element' || holdsAddress(node, input, known))
+      .map(([input]) => input);
     return wanted.length > 0 ? [[name, wanted] as const] : [];
   }));
   return sizeOf(found) === sizeOf(known) ? found : addressInputsOf(parts, found);

@@ -16,7 +16,8 @@ export type { MeasureContext, PlacedNode } from './engine';
 export { solveGrid } from './engine/place-grid';
 export type { GridCellRect } from './engine/place-grid';
 export {
-  ANY_INPUT, WHOLE_INPUT, fillInputs, nodeIds, readInputs, renameAddress, renameIds, withParts,
+  ANY_INPUT, WHOLE_INPUT, addressHead, fillInputs, fillPart, nodeIds, outerAddress, readInputs, renameAddress,
+  renameIds, withParts,
 } from './engine/with-parts';
 export type { GivenInputs } from './engine/with-parts';
 export { IDLE_TRACK, advanceCountdown } from './hud-countdown-track';

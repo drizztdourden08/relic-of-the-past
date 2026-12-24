@@ -25,6 +25,7 @@ const KIND_RULES: Readonly<Record<HudInputKind, KindRule>> = {
   color: { fits: isText, expected: () => ISSUE.input('color') },
   press: { fits: (value) => isText(value) && PRESSES.includes(value), expected: () => ISSUE.oneOf(PRESSES) },
   list: { fits: (value) => isText(value) && LISTS.includes(value), expected: () => ISSUE.oneOf(LISTS) },
+  element: { fits: (value) => isText(value) && value !== '', expected: () => ISSUE.input('element') },
   setting: { fits: () => true, expected: () => ISSUE.input('setting') },
 };
 

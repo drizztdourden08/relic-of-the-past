@@ -3,7 +3,7 @@ import { Box, Button, Icon, Text } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import {
   INPUT_NAME_STEM, addInput, freeName, isInputBound, removeInput, renameInput, setInputDefault, setInputKind,
-  starterInput,
+  starterInput, starterStandard,
 } from '@app/hud-layout-editing/part-edits';
 import { PartInputEditor } from './PartInputEditor';
 import type { PartPanelProps } from './PartBar.type';
@@ -24,6 +24,7 @@ const PartInputsPanel = (props: PartPanelProps) => {
           key={name}
           name={name}
           input={input}
+          starter={starterStandard(input.kind, part)}
           taken={names}
           isBound={isInputBound(part, name)}
           scope={sample.dataScope}

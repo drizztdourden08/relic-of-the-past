@@ -4,6 +4,7 @@ import { isRecord } from '../validate-box';
 import { menuRootAt } from './menu-root-at';
 import { ownFieldsAt } from './own-fields-at';
 import { MAX_PAGES, MAX_PAGE_LEVELS } from './validate-menu.constants';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { HudPage } from '../../types/hud-menu';
 import type { FieldSite } from '../validate-fields';
 
@@ -29,9 +30,10 @@ const pageAt = (raw: unknown, site: FieldSite, known: Set<string>, level: number
 const pagesAt = (raw: unknown, site: FieldSite, known: Set<string>, level = 1): HudPage[] | null => {
   const { path, ctx } = site;
   const { issues } = ctx;
-  if (!Array.isArray(raw) || raw.length === 0) { issues.push({ path, message: ISSUE.atLeastOne('page') }); return null; }
-  if (level > MAX_PAGE_LEVELS) { issues.push({ path, message: ISSUE.pagesTooDeep(MAX_PAGE_LEVELS) }); return null; }
-  if (known.size + raw.length > MAX_PAGES) { issues.push({ path, message: ISSUE.tooManyPages(MAX_PAGES) }); return null; }
+  const refuse = (message: Message): null => { issues.push({ path, message }); return null; };
+  if (!Array.isArray(raw) || raw.length === 0) return refuse(ISSUE.atLeastOne('page'));
+  if (level > MAX_PAGE_LEVELS) return refuse(ISSUE.pagesTooDeep(MAX_PAGE_LEVELS));
+  if (known.size + raw.length > MAX_PAGES) return refuse(ISSUE.tooManyPages(MAX_PAGES));
   return raw.flatMap((entry: unknown, i) => {
     const page = pageAt(entry, { path: `${path}[${i}]`, ctx }, known, level);
     return page ? [page] : [];

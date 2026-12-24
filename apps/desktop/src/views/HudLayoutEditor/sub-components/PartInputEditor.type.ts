@@ -5,6 +5,7 @@ import type { FieldSurroundings } from './SchemaFields';
 interface PartInputEditorProps extends FieldSurroundings {
   name: string;
   input: HudPartInput;
+  starter: HudInputValue;
   taken: readonly string[];
   isBound: boolean;
   onRename: (next: string) => void;

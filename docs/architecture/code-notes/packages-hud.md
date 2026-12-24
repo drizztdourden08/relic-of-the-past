@@ -212,6 +212,13 @@ The digit set has no letters, matching `HudNumber`.
 
 The text size is an estimate: there is no DOM or canvas here. It is shared with the renderer's `HudText` compound so the string and per character geometry never drift. A sprite face uses one 8 px tile per character (the `HudNumber` digit tile and `PauseText`'s glyph size), and `&` spans two tiles in the pause letters set. Real fonts use a 0.6 advance and 1.2 line height ratio; "contain, centred" absorbs the mismatch.
 
+## packages/hud/src/engine/with-parts/
+
+- `fillPart` writes the inputs of one use into the part's node, then runs the step that gives the ids their final names.
+- The default of an `element` input reads as if it were written in the field, so an id of the part gets the id of the use in front.
+- A value given at the use names an element around that use, even when the part has an element with the same id. `outerMark` puts one private character per level in front of such a value, so the renaming step leaves it alone, and `fillPart` takes the character off again.
+- `outerAddress` turns an address inside a part into the address seen from beside the use.
+
 ## packages/hud/src/hud-countdown-track/
 
 - Follows the game's HUD countdown across frames. The game exports the seconds left and the frames left inside the current second, never the countdown's length, so the first value seen when a countdown starts stands for the whole of it.

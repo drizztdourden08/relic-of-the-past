@@ -23,6 +23,7 @@ export { setInputKind } from './set-input-kind';
 export { splitPlacement } from './split-placement';
 export { starterGiven } from './starter-given';
 export { starterInput } from './starter-input';
+export { starterStandard } from './starter-standard';
 export { unpackPart } from './unpack-part';
 export { wholeMark } from './whole-mark';
 export { wouldLoop } from './would-loop';

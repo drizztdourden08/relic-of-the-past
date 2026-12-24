@@ -2,6 +2,7 @@
 import { withParts } from '../../engine/with-parts';
 import { MAX_PART_USES } from '../../engine/with-parts/with-parts.constants';
 import { MAX_VALUES } from '../validate-size/validate-size.constants';
+import { checkElementDefaults } from './check-element-defaults';
 import { checkIds } from './check-ids';
 import { checkPartTable } from './check-part-table';
 import { checkUse } from './check-use';
@@ -22,7 +23,8 @@ const checkNesting = (layout: Record<string, unknown>, parts: PartTable, issues:
   const values = { parts: MAX_VALUES, roots: MAX_VALUES };
   for (const [name, { node }] of Object.entries(parts)) {
     const budget = { uses: MAX_PART_USES, values: values.parts };
-    const problem = expandProblem({ value: node, path: `layout.parts.${name}.node`, scope: null }, [name], { parts, budget });
+    const visit = { value: node, path: `layout.parts.${name}.node`, scope: null };
+    const problem = expandProblem(visit, [name], { parts, budget });
     if (problem) { issues.push(problem); return; }
     values.parts = budget.values;
   }
@@ -42,6 +44,7 @@ const readParts = (layout: Record<string, unknown>, issues: Issues): PartsReadin
     Object.entries(parts).forEach(([name, { node }]) => checkUses(
       valuesIn({ value: node, path: `layout.parts.${name}.node` }), { parts, insidePart: true, issues: found },
     ));
+    checkElementDefaults(layout, parts, found);
   }
   if (!found.length && layout.parts !== undefined) checkNesting(layout, parts, found);
   issues.push(...found);
