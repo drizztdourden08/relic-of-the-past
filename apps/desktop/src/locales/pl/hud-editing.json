@@ -157,13 +157,13 @@
   "sample.right": "Prawo",
   "sample.down": "Dół",
   "catalog.group.menu": "Z menu",
-  "label.glyph-entry": "Obrazek przycisku",
+  "label.glyph-entry": "Obraz przycisku",
   "node.ring": "Pierścień",
   "toolbar.ring": "Pierścień",
   "toolbar.menu": "Menu",
   "toolbar.parts": "Gotowe części",
   "toolbar.page": "Miejsce na stronę",
-  "toolbar.page.hint": "Tu widać otwartą stronę. Rama menu jej potrzebuje.",
+  "toolbar.page.hint": "Tu widać otwartą stronę. Ramka menu potrzebuje tego obszaru.",
   "toolbar.list": "Lista przedmiotów",
   "toolbar.list.hint": "Jedno pole na przedmiot. Inną listę, na przykład butelki, wybierzesz w panelu.",
   "toolbar.hints": "Podpowiedzi przycisków",
@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Rysuje Linka tak, jak teraz wygląda, albo przybliża go w grze.",
   "toolbar.snapshot": "Obraz gry",
-  "toolbar.snapshot.hint": "Gra w chwili otwarcia menu."
+  "toolbar.snapshot.hint": "Gra w chwili otwarcia menu.",
+  "node.container": "kontener",
+  "summary.image": "obraz",
+  "summary.linear": "liniowy",
+  "summary.radial": "promienisty",
+  "summary.inset": "wewnętrzny"
 }

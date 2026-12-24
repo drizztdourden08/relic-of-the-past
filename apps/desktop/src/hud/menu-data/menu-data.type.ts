@@ -7,6 +7,8 @@ type MenuI18n = Pick<I18n, 't' | 'text'>;
 
 type MenuAssignments = Readonly<Record<number, SlotAssignment>>;
 
+interface MenuCounts { hud: Pick<GameUIState['hud'], 'arrows' | 'bombs'> }
+
 interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' | 'dungeonProgress'> {
   palaceIndex: number;
   fileNumber: number;
@@ -46,4 +48,4 @@ interface GearTiers {
   owned: number;
 }
 
-export type { EntrySpec, GearLadder, GearTiers, MenuAssignments, MenuGame, MenuI18n, MenuSource };
+export type { EntrySpec, GearLadder, GearTiers, MenuAssignments, MenuCounts, MenuGame, MenuI18n, MenuSource };

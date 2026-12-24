@@ -20,7 +20,9 @@ const PartBar = (props: PartPanelProps) => {
           {t('hud-editor:parts.used', { count: partUses(layout, name).length })}
         </Text>
       </Box>
-      <Button size="sm" variant="ghost" onClick={() => partTools.askRename(name)}>{t('hud-editor:parts.rename')}</Button>
+      <Button size="sm" variant="ghost" onClick={() => partTools.askRename(name)}>
+        {t('hud-editor:parts.rename')}
+      </Button>
       <Button size="sm" variant="secondary" icon={<Icon name="arrow-left" size={14} aria-hidden />} onClick={back}>
         {backTo === null ? t('hud-editor:parts.back') : t('hud-editor:parts.back-to', { name: backTo })}
       </Button>

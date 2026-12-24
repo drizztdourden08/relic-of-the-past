@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { HUD_PRESSES } from '@rotp/hud';
+import { PIE_VARIANT_NAMES, VERB_NAMES, nameOf } from '../value-names';
 import { nodeKind } from './node-kind';
 import { pictureName } from './picture-name';
 import { shortValue } from './short-value';
@@ -18,11 +19,11 @@ const glyphLabel = (spec: SpecOf<'glyph'>, t: Translate): string => {
 const buttonLabel = (spec: SpecOf<'button'>, t: Translate): string =>
   (spec.bind.kind === 'slot'
     ? t('hud-editing:label.button-slot', { slot: spec.bind.index })
-    : t('hud-editing:label.button-verb', { verb: spec.bind.verb }));
+    : t('hud-editing:label.button-verb', { verb: t(VERB_NAMES[spec.bind.verb]) }));
 
 const countdownLabel = (spec: SpecOf<'countdown'>, t: Translate): string =>
   (spec.variant && spec.variant !== 'setting'
-    ? t('hud-editing:label.countdown-variant', { variant: spec.variant })
+    ? t('hud-editing:label.countdown-variant', { variant: nameOf(spec.variant, PIE_VARIANT_NAMES, t) })
     : t('hud-editing:node.countdown'));
 
 const elementLabel = (spec: HudElementSpec, t: Translate): string => {

@@ -56,6 +56,7 @@ const useCheckToasts = (enabled: boolean) => {
       const record = recordOfLocation(locationName);
       if (record === undefined || reported.current.has(record.id)) return;
       reported.current.add(record.id);
+      if (known.current.has(record.id)) return;
       pendingFired.current.push(locationName);
       if (pendingFired.current.length > 1) return;
       queueMicrotask(() => {

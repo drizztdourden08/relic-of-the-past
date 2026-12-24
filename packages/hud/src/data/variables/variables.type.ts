@@ -34,6 +34,12 @@ interface HudCountdownSource {
   frames: number;
 }
 
+interface HudSlotSource {
+  slot: number;
+  amount: number | null;
+  action: boolean;
+}
+
 interface HudOwnedSource {
   items: readonly number[];
   bottles: readonly number[];
@@ -43,5 +49,5 @@ interface HudOwnedSource {
 }
 
 export type {
-  HudCountdownSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudVariableDef, HudVitalsSource,
+  HudCountdownSource, HudMenuNames, HudOwnedSource, HudScopeExtra, HudSlotSource, HudVariableDef, HudVitalsSource,
 };

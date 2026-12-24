@@ -36,7 +36,9 @@ const ColorFieldBody = (props: ColorFieldProps) => {
           onChange={(event) => onChange(event.target.value)}
         />
       )}
-      {!plain && <PaletteSelect label={label} value={value} palette={palette} disabled={disabled} onChange={onChange} />}
+      {!plain && (
+        <PaletteSelect label={label} value={value} palette={palette} disabled={disabled} onChange={onChange} />
+      )}
       <ColorPickerPopover
         open={open}
         anchorRef={anchorRef}

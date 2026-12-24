@@ -814,8 +814,5 @@
   "table.groupedLine": "Gruppiert nach: {labels}",
   "records.alsoHolds": "Enthält außerdem, unbearbeitet: {keys}",
   "charts.barSummary": "{label}: {parts}",
-  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab.",
-  "common.sending": "Wird gesendet",
-  "stepper.complete": "Abgeschlossen",
-  "stepper.notStarted": "Nicht begonnen"
+  "paths.notType": "Legen Sie eine Datei mit der Endung {types} ab."
 }

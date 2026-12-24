@@ -16,6 +16,8 @@ interface DraftHistoryApi {
   doc: HudLayout | null;
   canUndo: boolean;
   canRedo: boolean;
+  undoTo: HudLayout | null;
+  redoTo: HudLayout | null;
   change: (edit: (doc: HudLayout) => HudLayout) => void;
   step: (edit: (doc: HudLayout) => HudLayout, options?: StepOptions) => void;
   open: (doc: HudLayout | null) => void;

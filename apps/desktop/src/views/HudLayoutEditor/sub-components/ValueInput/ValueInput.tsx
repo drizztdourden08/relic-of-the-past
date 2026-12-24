@@ -17,7 +17,9 @@ const ValueInput = (props: ValueInputProps) => {
 
   if (readOnly) return <ValueInputBody {...props} />;
   return (
-    <InputSlot kinds={isGate ? GATE_KINDS : VALUE_KINDS} label={label ?? ariaLabel ?? ''} value={slotted} onChange={set}>
+    <InputSlot
+      kinds={isGate ? GATE_KINDS : VALUE_KINDS} label={label ?? ariaLabel ?? ''} value={slotted} onChange={set}
+    >
       <ValueInputBody {...props} />
     </InputSlot>
   );

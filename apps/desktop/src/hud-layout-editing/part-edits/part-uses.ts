@@ -7,6 +7,8 @@ import type { PartUsePlace } from './part-edits.type';
 
 const partUses = (layout: HudLayout, name: string): readonly PartUsePlace[] =>
   layoutRootsOf(layout).flatMap((root) => walkNodes({ ...layout, screen: root.node })
-    .flatMap(({ node }) => (isPartUse(node) && node.element.name === name ? [{ rootKey: root.key, useId: node.id }] : [])));
+    .flatMap(({ node }) => (
+      isPartUse(node) && node.element.name === name ? [{ rootKey: root.key, useId: node.id }] : []
+    )));
 
 export { partUses };

@@ -28,6 +28,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
       packId,
       packs,
       family: deviceFamilyOf(slots),
+      counts: counters,
     });
 
     const vitals = sampleVitals({
@@ -53,6 +54,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         ...hudDataScope(vitals, slots.length, {
           active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
         }),
+        ...content.scope,
         ...values,
       },
       view,

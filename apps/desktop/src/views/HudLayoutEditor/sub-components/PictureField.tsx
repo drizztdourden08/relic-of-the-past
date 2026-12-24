@@ -8,7 +8,10 @@ const PictureField = (props: PictureFieldProps) => {
   const { label, value, onChange } = props;
 
   return (
-    <InputSlot kinds={SLOT_KINDS.picture} label={label} value={value} onChange={(next) => onChange(next as PictureFieldProps['value'])}>
+    <InputSlot
+      kinds={SLOT_KINDS.picture} label={label} value={value}
+      onChange={(next) => onChange(next as PictureFieldProps['value'])}
+    >
       <PictureFieldBody {...props} />
     </InputSlot>
   );

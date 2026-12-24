@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import type { Issues } from './validate-box.type';
 
 const oneOf = <T extends string>(
@@ -6,7 +7,7 @@ const oneOf = <T extends string>(
 ): T | undefined => {
   if (value === undefined) return undefined;
   if (typeof value === 'string' && (allowed as readonly string[]).includes(value)) return value as T;
-  issues.push(`${path}: expected one of ${allowed.join(', ')}, got ${JSON.stringify(value)}`);
+  issues.push({ path, message: ISSUE.oneOfGot(allowed, value) });
   return undefined;
 };
 

@@ -19,6 +19,8 @@ interface LayoutDraft {
   busy: boolean;
   canUndo: boolean;
   canRedo: boolean;
+  undoTo: HudLayout | null;
+  redoTo: HudLayout | null;
   undo: () => void;
   redo: () => void;
   setGlyphPack: (glyphPack: string) => void;

@@ -421,7 +421,7 @@
   "name-layers.export": "Eksportuj",
   "name-layers.profile": "Profil",
   "name-layers.layers": "Warstwy, górna wygrywa",
-  "name-layers.pack-meta": "pakiet nazw, {count, plural, one {# nazwa} few {# nazwy} other {# nazw}}, {found} w tym zestawie",
+  "name-layers.pack-meta": "pakiet nazw, {count, plural, one {# nazwa} few {# nazwy} many {# nazw} other {# nazwy}}, {found} w tym zestawie",
   "name-layers.pack-missing": "pakiet nazw, nie znaleziono",
   "name-layers.pack-no-language": "Ten pakiet nie ma nazw dla języka: {language}",
   "name-layers.raise": "W górę: {name}",

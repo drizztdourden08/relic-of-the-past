@@ -11,7 +11,9 @@ import type { LayoutDraft } from './layout-draft.type';
 const sameLayout = (a: HudLayout | null, b: HudLayout | null): boolean =>
   JSON.stringify(a) === JSON.stringify(b);
 
-const useLayoutDraft = (layoutId: string, onCommitted?: (layout: HudLayout, openedFrom: string | null) => void): LayoutDraft => {
+const useLayoutDraft = (
+  layoutId: string, onCommitted?: (layout: HudLayout, openedFrom: string | null) => void,
+): LayoutDraft => {
   const history = useDraftHistory();
   const shelf = useLayoutShelf();
   const [origin, setOrigin] = useState<HudLayout | null>(null);
@@ -63,8 +65,10 @@ const useLayoutDraft = (layoutId: string, onCommitted?: (layout: HudLayout, open
   const dirty = useMemo(() => Boolean(draft) && !sameLayout(draft, origin), [draft, origin]);
 
   return {
-    draft, apply: change, step: history.step, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy, setGlyphPack, open, save, saveAs,
-    canUndo: history.canUndo, canRedo: history.canRedo, undo: history.undo, redo: history.redo, ...shelfEdits,
+    draft, apply: change, step: history.step, layouts: shelf.layouts, refreshLayouts: refresh, dirty, busy,
+    setGlyphPack, open, save, saveAs,
+    canUndo: history.canUndo, canRedo: history.canRedo, undoTo: history.undoTo, redoTo: history.redoTo,
+    undo: history.undo, redo: history.redo, ...shelfEdits,
   };
 };
 

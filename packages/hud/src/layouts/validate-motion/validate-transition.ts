@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord, reportMissing } from '../validate-box';
 import { validateValue } from '../validate-value';
 import { easingAt } from './easing-at';
@@ -17,11 +18,11 @@ const coreAt = (
   const spec = { allowed: TRANSITION_PROPERTIES, allowEmpty: true };
   const properties = enumArrayAt(value.properties, spec, `${path}.properties`, issues);
   const duration = validateValue(value.duration, `${path}.duration`, issues, context);
-  if (properties === undefined || duration === undefined) {
-    if (duration === undefined) return reportMissing(value.duration, `${path}.duration: a transition needs a duration`, issues);
-    return undefined;
+  if (duration === undefined) {
+    const message = ISSUE.needs('transition', 'duration');
+    return reportMissing(value.duration, { path: `${path}.duration`, message }, issues);
   }
-  return { properties, duration };
+  return properties && { properties, duration };
 };
 
 const gateContextOf = (context: ValueContext): ValueContext => (
@@ -43,13 +44,13 @@ const validateTransition = (
   value: unknown, path: string, issues: Issues, context: ValueContext = {},
 ): HudTransition | undefined => {
   if (value === undefined) return undefined;
-  if (!isRecord(value)) { issues.push(`${path}: expected a transition object`); return undefined; }
+  if (!isRecord(value)) { issues.push({ path, message: ISSUE.object('transition') }); return undefined; }
   checkKeys(value, TRANSITION_KEYS, path, issues);
   const core = coreAt(value, path, issues, context);
   if (!core) return undefined;
   const parts = partsAt(value, path, issues, context);
   if (core.properties.length === 0 && parts.enter === undefined && parts.exit === undefined) {
-    issues.push(`${path}: a transition needs at least one property, or an enter or an exit`);
+    issues.push({ path, message: ISSUE.emptyTransition() });
     return undefined;
   }
   return { ...core, ...optionalParts(parts) };

@@ -31,7 +31,9 @@ const PartsPanel = (props: ScreensPanelProps) => {
             actionVisibility="always"
             action={(
               <DropdownMenu
-                trigger={{ label: t('hud-editor:screens.more', { name: row.name }), icon: ellipsisIcon, iconOnly: true }}
+                trigger={{
+                  label: t('hud-editor:screens.more', { name: row.name }), icon: ellipsisIcon, iconOnly: true,
+                }}
                 variant="ghost"
                 size="xs"
                 align="end"

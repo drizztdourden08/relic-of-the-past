@@ -4,6 +4,7 @@ import { layoutHud, placedById, tryLoadLayout, validateLayout } from '@rotp/hud'
 import type { HudContainer, HudLayout, HudNode } from '@rotp/hud';
 import { required } from '@rotp/asset-extraction/testing';
 import { FIXTURE_COLOURS } from './fixture-colours.constants';
+import { issueLines } from './issue-lines';
 
 const VIEWS = [{ w: 398, h: 224 }, { w: 256, h: 224 }, { w: 512, h: 448 }, { w: 640, h: 240 }];
 
@@ -27,7 +28,7 @@ const at = (doc: HudLayout, id: string, view = DEFAULT_VIEW) => placedById(layou
 
 const loaded = (raw: unknown): HudLayout => {
   const result = tryLoadLayout(raw);
-  if (!result.ok) throw new Error(result.errors.join('\n'));
+  if (!result.ok) throw new Error(issueLines(result.errors).join('\n'));
   return result.doc;
 };
 
@@ -91,13 +92,13 @@ describe('the validator knows one gap shape and one guide, for both engines', { 
   }));
 
   it('refuses a bare number on a flex container - no alias survives', () => {
-    expect(flexWith({ gap: 4 }).errors)
+    expect(issueLines(flexWith({ gap: 4 }).errors))
       .toContain('layout.screen.children[0].gap: expected { x?, y? }');
   });
 
   it('accepts the pair, and refuses a negative axis', () => {
     expect(flexWith({ gap: { x: 2, y: 6 } }).errors).toEqual([]);
-    expect(flexWith({ gap: { x: -1 } }).errors)
+    expect(issueLines(flexWith({ gap: { x: -1 } }).errors))
       .toContain('layout.screen.children[0].gap.x: a gap cannot be negative');
   });
 

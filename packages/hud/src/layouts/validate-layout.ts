@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { budgetProblemsOf } from './budget-problems-of';
+import { ISSUE } from './issue-texts';
 import { layoutRootsAt } from './layout-roots-at';
 import { checkKeys, isRecord, nonEmptyText } from './validate-box';
 import { validateCredit } from './validate-credit';
@@ -10,25 +11,25 @@ import { validateReferences } from './validate-references';
 import { sizeProblemOf } from './validate-size';
 import { LAYOUT_KEYS, REVEALS } from './validate-layout.constants';
 import type { HudClusterReveal, HudLayout } from '../types/hud-layout';
-import type { Issues } from './validate-box';
+import type { HudIssue, Issues } from './issue-texts';
 import type { LayoutHeader, ValidationResult } from './validate-layout.type';
 
-const checkOptionalText = (field: unknown, path: string, message: string, errors: Issues): void => {
-  if (field !== undefined && typeof field !== 'string') errors.push(`${path}: ${message}`);
+const checkOptionalText = (field: unknown, issue: HudIssue, errors: Issues): void => {
+  if (field !== undefined && typeof field !== 'string') errors.push(issue);
 };
 
 const checkHeader = (value: Record<string, unknown>, errors: Issues): LayoutHeader => {
   checkKeys(value, LAYOUT_KEYS, 'layout', errors);
   const id = nonEmptyText(value.id);
-  if (!id) errors.push('layout.id: a layout needs a non-empty id');
+  if (!id) errors.push({ path: 'layout.id', message: ISSUE.needsText('layout', 'id') });
   const name = nonEmptyText(value.name);
-  if (!name) errors.push('layout.name: a layout needs a non-empty name');
-  if (typeof value.builtIn !== 'boolean') errors.push('layout.builtIn: expected true or false');
-  checkOptionalText(value.basedOn, 'layout.basedOn', 'expected the id of the layout this one started from', errors);
-  checkOptionalText(value.glyphPack, 'layout.glyphPack', "expected a pack id, or 'auto' to follow the device", errors);
+  if (!name) errors.push({ path: 'layout.name', message: ISSUE.needsText('layout', 'name') });
+  if (typeof value.builtIn !== 'boolean') errors.push({ path: 'layout.builtIn', message: ISSUE.trueFalse() });
+  checkOptionalText(value.basedOn, { path: 'layout.basedOn', message: ISSUE.text('based-on') }, errors);
+  checkOptionalText(value.glyphPack, { path: 'layout.glyphPack', message: ISSUE.text('glyph-pack') }, errors);
   const reveal = REVEALS.find((candidate) => candidate === value.inGameplay);
   if (value.inGameplay !== undefined && !reveal) {
-    errors.push(`layout.inGameplay: expected one of ${REVEALS.join(', ')}, got ${JSON.stringify(value.inGameplay)}`);
+    errors.push({ path: 'layout.inGameplay', message: ISSUE.oneOfGot(REVEALS, value.inGameplay) });
   }
   return { id, name, reveal };
 };
@@ -47,10 +48,10 @@ const writtenRoots = ({ screen, notices, streamer, menu, quick, parts }: HudLayo
   ...(quick ? { quick } : {}),
 });
 
-const refused = (errors: string[]): ValidationResult => ({ doc: null, errors, warnings: [] });
+const refused = (errors: Issues): ValidationResult => ({ doc: null, errors, warnings: [] });
 
 const validateLayout = (value: unknown): ValidationResult => {
-  if (!isRecord(value)) return refused(['expected a layout document object']);
+  if (!isRecord(value)) return refused([{ path: '', message: ISSUE.object('layout') }]);
   const tooBig = sizeProblemOf(value);
   if (tooBig) return refused([tooBig]);
   const errors: Issues = [];

@@ -46,13 +46,15 @@ const OutlinePanel = (props: OutlinePanelProps) => {
 
   return (
     <Box className="hud-outline">
-      <SearchInput size="sm" value={query} onChange={setQuery} placeholder={t('hud-editor:outline.search')} aria-label={t('hud-editor:outline.search')} />
+      <SearchInput
+        size="sm" value={query} onChange={setQuery}
+        placeholder={t('hud-editor:outline.search')} aria-label={t('hud-editor:outline.search')}
+      />
       <Box ref={rowsRef} className={`hud-outline__rows${dragging ? ' is-panning' : ''}`}>
         <Box className="hud-outline__pan is-up" aria-hidden />
         {rows.map((row) => (
           <OutlineRow
-            key={row.node.id}
-            row={row}
+            key={row.node.id} row={row}
             title={titleOf(row.node)}
             state={outlineRowState(row.node.id, activity)}
             marks={marks}

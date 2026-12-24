@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { HUD_CONTAINER_FIELDS } from '../../schema';
+import { ISSUE } from '../issue-texts';
 import { checkKeys, extentAt, oneOf } from '../validate-box';
 import { buildContainer } from './build-container';
 import { containerCommon } from './container-common';
@@ -15,7 +16,9 @@ const tracksAt = (tracks: readonly unknown[], path: string, issues: Issues, cont
     .filter((track): track is NonNullable<typeof track> => track !== undefined);
 
 const rowsAt = (value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext): Extent[] | undefined => {
-  if (value.rows !== undefined && !Array.isArray(value.rows)) issues.push(`${path}.rows: expected an array of extents`);
+  if (value.rows !== undefined && !Array.isArray(value.rows)) {
+    issues.push({ path: `${path}.rows`, message: ISSUE.listOf('extents') });
+  }
   return Array.isArray(value.rows) ? tracksAt(value.rows, `${path}.rows`, issues, context) : undefined;
 };
 
@@ -25,7 +28,7 @@ const validateGridContainer = (
   const { issues, context } = ctx;
   checkKeys(value, GRID_KEYS, path, issues);
   if (!Array.isArray(value.columns) || value.columns.length === 0) {
-    issues.push(`${path}.columns: a grid needs at least one column track`);
+    issues.push({ path: `${path}.columns`, message: ISSUE.atLeastOne('column') });
     return null;
   }
   const columns = tracksAt(value.columns, `${path}.columns`, issues, context);

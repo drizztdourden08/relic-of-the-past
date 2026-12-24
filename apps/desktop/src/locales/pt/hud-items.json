@@ -1,7 +1,7 @@
 {
   "rule.use": "Usar",
   "rule.toggle": "Usar, e usar de novo para parar",
-  "rule.burst": "Usar, e usar de novo para romper",
+  "rule.burst": "Usar, e usar de novo para explodir",
   "rule.spin": "Atacar, ou segurar para o ataque giratório",
   "rule.hold": "Segurar",
   "rule.always": "Sempre ativo",
@@ -11,7 +11,7 @@
   "rule.fill": "Pronta para encher",
   "rule.missing": "Ainda não encontrada",
   "rule.bring": "Leve-o à bruxa",
-  "rule.quest": "Item da aventura",
+  "rule.quest": "Item de missão",
   "rule.dungeon": "Só nesta masmorra",
   "bow.text": "Dispara uma flecha em linha reta.",
   "silver-bow.text": "As flechas de prata são bem mais fortes e atordoam Ganon.",

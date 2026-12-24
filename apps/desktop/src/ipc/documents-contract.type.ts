@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
 import type { Container, PackFileProblem } from '@rotp/hub-contracts';
+import type { HudIssue } from '@rotp/hud';
 import type { HudPackProblem } from '@rotp/packs';
 
 interface FailedHudPack {
@@ -7,6 +8,7 @@ interface FailedHudPack {
   file: string;
   problem: HudPackProblem | 'unknown';
   detail: string;
+  issue: HudIssue | null;
 }
 
 interface FailedPackFile {

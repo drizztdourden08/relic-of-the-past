@@ -26,13 +26,13 @@ const stepToward = (
 ): string | null => {
   const from = focusables.find(({ id }) => id === focused);
   if (!from) return focusables[0]?.id ?? null;
-  const options = focusables
-    .filter((one) => one !== from)
-    .map((one) => measured(from.rect, one, HEADINGS[direction]));
-  const behind = options.filter(({ ahead }) => ahead < -SAME_LINE);
-  return cheapest(options.filter(({ ahead }) => ahead > SAME_LINE))
-    ?? cheapest(behind.filter(({ overlaps }) => overlaps))
-    ?? cheapest(behind);
+  const heading = HEADINGS[direction];
+  const options = focusables.filter((one) => one !== from).map((one) => measured(from.rect, one, heading));
+  const ahead = options.filter((one) => one.ahead > SAME_LINE);
+  const behind = options.filter((one) => one.ahead < -SAME_LINE);
+  const inLine = ({ overlaps }: Measured): boolean => overlaps;
+  const alongTheRow = heading.along === 'x' ? cheapest(ahead.filter(inLine)) ?? cheapest(behind.filter(inLine)) : null;
+  return alongTheRow ?? cheapest(ahead) ?? cheapest(behind.filter(inLine)) ?? cheapest(behind);
 };
 
 export { stepToward };

@@ -163,7 +163,7 @@
   "toolbar.menu": "Meny",
   "toolbar.parts": "Färdiga delar",
   "toolbar.page": "Sidyta",
-  "toolbar.page.hint": "Den öppna sidan visas här. En menyram behöver en.",
+  "toolbar.page.hint": "Den öppna sidan visas här. En menyram behöver en sidyta.",
   "toolbar.list": "Föremålslista",
   "toolbar.list.hint": "En ruta per föremål. Välj en annan lista, som flaskor, i panelen.",
   "toolbar.hints": "Knapptips",
@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Ritar Link som han ser ut nu, eller zoomar in på honom i spelet.",
   "toolbar.snapshot": "Bild av spelet",
-  "toolbar.snapshot.hint": "Spelet som det såg ut när menyn öppnades."
+  "toolbar.snapshot.hint": "Spelet som det såg ut när menyn öppnades.",
+  "node.container": "behållare",
+  "summary.image": "bild",
+  "summary.linear": "linjär",
+  "summary.radial": "radiell",
+  "summary.inset": "inåt"
 }

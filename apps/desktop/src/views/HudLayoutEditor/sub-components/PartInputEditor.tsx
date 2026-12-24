@@ -3,16 +3,16 @@ import { HUD_INPUT_KINDS, INPUT_NAME } from '@rotp/hud';
 import { Box, Button, Field, Icon, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { ConfirmIconButton, InlineEdit } from '@drizztdourden08/tessera/composites';
 import { useT, useText } from '@drizztdourden08/brock-react';
-import { starterInput } from '@app/hud-layout-editing/part-edits';
 import { PartValueField } from './PartValueField';
 import type { PartInputEditorProps } from './PartInputEditor.type';
 
 const PartInputEditor = (props: PartInputEditorProps) => {
   const t = useT();
   const text = useText();
-  const { name, input, taken, isBound, scope, insideRepeat, onRename, onKind, onDefault, onRemove } = props;
+  const { name, input, starter, taken, isBound, scope, insideRepeat, onRename, onKind, onDefault, onRemove } = props;
   const { kind, default: standard } = input;
   const isRequired = standard === undefined;
+  const kinds = HUD_INPUT_KINDS.map((entry) => ({ value: entry.kind, label: text(entry.label) }));
 
   const problemOf = (next: string): string | undefined => {
     if (!INPUT_NAME.test(next)) return t('hud-editor:part-inputs.name-rule');
@@ -42,12 +42,7 @@ const PartInputEditor = (props: PartInputEditorProps) => {
         )}
       </Box>
       <Field size="sm" label={t('hud-editor:part-inputs.kind')}>
-        <Select
-          size="sm"
-          value={kind}
-          options={HUD_INPUT_KINDS.map((entry) => ({ value: entry.kind, label: text(entry.label) }))}
-          onChange={onKind}
-        />
+        <Select size="sm" value={kind} options={kinds} onChange={onKind} />
       </Field>
       {!isRequired && (
         <PartValueField
@@ -62,7 +57,7 @@ const PartInputEditor = (props: PartInputEditorProps) => {
       )}
       {isRequired && <Text className="hud-editor__hint">{t('hud-editor:part-inputs.required')}</Text>}
       {isBound && <Text className="hud-editor__hint">{t('hud-editor:part-inputs.bound')}</Text>}
-      <Button size="sm" variant="ghost" onClick={() => onDefault(isRequired ? starterInput(kind) : undefined)}>
+      <Button size="sm" variant="ghost" onClick={() => onDefault(isRequired ? starter : undefined)}>
         {isRequired ? t('hud-editor:part-inputs.give-standard') : t('hud-editor:part-inputs.drop-standard')}
       </Button>
     </Box>

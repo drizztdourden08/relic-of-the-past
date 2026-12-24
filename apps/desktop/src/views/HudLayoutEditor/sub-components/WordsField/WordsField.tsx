@@ -8,7 +8,10 @@ const WordsField = (props: WordsFieldProps) => {
   const { label, value, onChange } = props;
 
   return (
-    <InputSlot kinds={SLOT_KINDS.text} label={label} value={value} onChange={(next) => onChange(next as WordsFieldProps['value'])}>
+    <InputSlot
+      kinds={SLOT_KINDS.text} label={label} value={value}
+      onChange={(next) => onChange(next as WordsFieldProps['value'])}
+    >
       <WordsFieldBody {...props} />
     </InputSlot>
   );

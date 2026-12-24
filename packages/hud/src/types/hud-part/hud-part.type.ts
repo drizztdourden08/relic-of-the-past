@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
-type HudInputKind = 'value' | 'expression' | 'text' | 'picture' | 'color' | 'press' | 'list' | 'setting';
+type HudInputKind =
+  | 'value' | 'expression' | 'text' | 'picture' | 'color' | 'press' | 'list' | 'element' | 'setting';
 
 type HudInputValue = string | number | boolean | null | HudInputValue[] | { [field: string]: HudInputValue };
 

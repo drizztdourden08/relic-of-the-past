@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { isRecord } from '../validate-box';
 import { RESERVED_IN_ID } from './validate-parts.constants';
 import type { Issues } from '../validate-box';
@@ -13,8 +14,8 @@ const checkIds = (visits: readonly Visit[], issues: Issues, onceEach: boolean): 
   visits.forEach((visit) => {
     const id = idAt(visit);
     if (id === null) return;
-    if (RESERVED_IN_ID.test(id)) issues.push(`${visit.path}.id: an id cannot hold a dot, a # or a /`);
-    if (onceEach && seen.has(id)) issues.push(`${visit.path}.id: '${id}' is used more than once in this part`);
+    if (RESERVED_IN_ID.test(id)) issues.push({ path: `${visit.path}.id`, message: ISSUE.idChars() });
+    if (onceEach && seen.has(id)) issues.push({ path: `${visit.path}.id`, message: ISSUE.usedTwiceInPart(id) });
     seen.add(id);
   });
 };

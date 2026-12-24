@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { armorPercent } from '../armor-percent';
 import { NOTHING_OWNED } from './owned-variables-table.constants';
+import { NOTHING_ON_SLOTS } from './slot-variables-table.constants';
 import { FULL_MAGIC, IDLE_COUNTDOWN } from './variables-table.constants';
 import type { HudCountdownSource, HudVitalsSource } from './variables.type';
 
@@ -32,6 +33,7 @@ const hudDataScope = (
   notice_has_picture: 0,
   streamer: streamer ? 1 : 0,
   ...NOTHING_OWNED,
+  ...NOTHING_ON_SLOTS,
 });
 
 export { hudDataScope };

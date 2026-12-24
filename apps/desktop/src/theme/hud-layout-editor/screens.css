@@ -73,6 +73,11 @@
   align-items: flex-end;
 }
 
+.hud-inspect__row > .hud-slot {
+  flex: 1;
+  min-width: 0;
+}
+
 .hud-slot__field {
   flex: 1;
   min-width: 0;

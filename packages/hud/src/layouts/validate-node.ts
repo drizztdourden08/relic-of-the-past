@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from './issue-texts';
 import { BOX_KEYS, checkKeys, isRecord, validateBox } from './validate-box';
 import { motionParts, validateFlexContainer, validateGridContainer, validateRingContainer } from './validate-container';
 import { glyphSpec, slotSpec, spriteSpec } from './validate-art-nodes';
@@ -30,19 +31,19 @@ const SPEC_READERS: Readonly<Record<HudElementType, SpecReader>> = {
   bar: menuPartSpec('bar'),
   hero: menuPartSpec('hero'),
   snapshot: menuPartSpec('snapshot'),
-  part: (_, path, { issues }) => { issues.push(`${path}: a part works only inside a layout that holds it`); return null; },
+  part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 
 const specReaders = new Map<unknown, SpecReader>(Object.entries(SPEC_READERS));
 
 const elementSpec = (value: unknown, path: string, ctx: NodeContext): HudElementSpec | null => {
   if (!isRecord(value)) {
-    ctx.issues.push(`${path}: expected an element spec object`);
+    ctx.issues.push({ path, message: ISSUE.object('element') });
     return null;
   }
   const reader = specReaders.get(value.type);
   if (reader) return reader(value, path, ctx);
-  ctx.issues.push(`${path}.type: unknown element type ${JSON.stringify(value.type)}`);
+  ctx.issues.push({ path: `${path}.type`, message: ISSUE.unknownType(value.type) });
   return null;
 };
 
@@ -54,7 +55,7 @@ const validateElement = (value: Record<string, unknown>, path: string, ctx: Node
   const { issues, context } = ctx;
   checkKeys(value, [...BOX_KEYS, 'kind', 'element', 'fit'], path, issues);
   if (value.fit !== undefined && value.fit !== 'contain') {
-    issues.push(`${path}.fit: 'contain' is the only fit there is - nothing ever stretches`);
+    issues.push({ path: `${path}.fit`, message: ISSUE.containOnly() });
   }
   const spec = elementSpec(value.element, `${path}.element`, ctx);
   if (!spec) return null;
@@ -76,7 +77,7 @@ const validateContainer = (value: Record<string, unknown>, path: string, ctx: No
   if (layout === 'grid') return validateGridContainer(value, path, ctx, validateNode);
   if (layout === 'ring') return validateRingContainer(value, path, ctx, validateNode);
   if (layout !== undefined && layout !== 'flex') {
-    ctx.issues.push(`${path}.layout: expected 'flex', 'grid' or 'ring', got ${JSON.stringify(layout)}`);
+    ctx.issues.push({ path: `${path}.layout`, message: ISSUE.eitherGot("'flex', 'grid'", "'ring'", layout) });
   }
   return validateFlexContainer(value, path, ctx, validateNode);
 };
@@ -84,19 +85,19 @@ const validateContainer = (value: Record<string, unknown>, path: string, ctx: No
 const noteId = (value: Record<string, unknown>, path: string, ctx: NodeContext): void => {
   const id = value.id;
   if (typeof id !== 'string' || !id) return;
-  if (ctx.seen.has(id)) ctx.issues.push(`${path}.id: '${id}' is used more than once`);
+  if (ctx.seen.has(id)) ctx.issues.push({ path: `${path}.id`, message: ISSUE.usedTwice(id) });
   ctx.seen.add(id);
 };
 
 const validateNode = (value: unknown, path: string, ctx: NodeContext): HudNode | null => {
   if (!isRecord(value)) {
-    ctx.issues.push(`${path}: expected a node object`);
+    ctx.issues.push({ path, message: ISSUE.object('node') });
     return null;
   }
   noteId(value, path, ctx);
   if (value.kind === 'container') return validateContainer(value, path, ctx);
   if (value.kind === 'element') return validateElement(value, path, ctx);
-  ctx.issues.push(`${path}.kind: expected 'container' or 'element', got ${JSON.stringify(value.kind)}`);
+  ctx.issues.push({ path: `${path}.kind`, message: ISSUE.eitherGot("'container'", "'element'", value.kind) });
   return null;
 };
 

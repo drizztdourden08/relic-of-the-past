@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { validateValue } from '../validate-value';
 import { isRecord } from './is-record';
 import type { Extent } from '../../types/hud-node';
@@ -33,7 +34,7 @@ const extentAt = (value: unknown, path: string, issues: Issues, context: ValueCo
     if (unit) return unitExtent(value[unit], unit, site);
     if (isBareExpression(value)) return bareExtent(value, site);
   }
-  issues.push(`${path}: expected 'auto', 'fill', { px } or { pct }, got ${JSON.stringify(value)}`);
+  issues.push({ path, message: ISSUE.eitherGot("'auto', 'fill', { px }", '{ pct }', value) });
   return undefined;
 };
 

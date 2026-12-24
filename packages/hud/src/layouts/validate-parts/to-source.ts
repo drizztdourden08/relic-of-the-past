@@ -4,9 +4,8 @@ import { isPartUse } from './is-part-use';
 import { placesIn } from './places-in';
 import { settle } from './settle';
 import { INTO_PART, PATH_TOKEN, USE_ONLY } from './validate-parts.constants';
+import type { Issues } from '../validate-box';
 import type { PartTable, Place } from './validate-parts.type';
-
-const REASON = ': ';
 
 const insidePart = (at: Place, token: string, parts: PartTable): Place => {
   const place = settle(at);
@@ -37,19 +36,19 @@ const sourceOf = (tokens: readonly string[], root: Place, parts: PartTable): str
   return settle(at).path;
 };
 
-const toSource = (issues: readonly string[], layout: unknown, parts: PartTable): string[] => {
+const toSource = (issues: Issues, layout: unknown, parts: PartTable): Issues => {
   const seen = new Set<string>();
   return issues.flatMap((issue) => {
-    const cut = issue.indexOf(REASON);
-    if (cut < 0) return [issue];
-    const [, ...tokens] = issue.slice(0, cut).match(PATH_TOKEN) ?? [];
+    if (!issue.path) return [issue];
+    const [, ...tokens] = issue.path.match(PATH_TOKEN) ?? [];
     const path = sourceOf(tokens, { value: layout, path: 'layout', scope: null }, parts);
-    const reason = issue.slice(cut);
+    const { message } = issue;
     const inPart = path.split(INTO_PART).slice(1).pop();
-    if (inPart === undefined) return [`${path}${reason}`];
-    if (seen.has(`${inPart}${reason}`)) return [];
-    seen.add(`${inPart}${reason}`);
-    return [`${path}${reason}`];
+    if (inPart === undefined) return [{ path, message }];
+    const problem = JSON.stringify([inPart, message]);
+    if (seen.has(problem)) return [];
+    seen.add(problem);
+    return [{ path, message }];
   });
 };
 

@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { minMaxAt, placeAt } from '../validate-placement';
 import { validateValue } from '../validate-value';
 import { checkKeys } from './check-keys';
@@ -16,7 +17,7 @@ import type { Issues } from './validate-box.type';
 const edgesAt = (value: unknown, path: string, issues: Issues): Edges | undefined => {
   if (value === undefined) return undefined;
   if (!isRecord(value)) {
-    issues.push(`${path}: expected an object of edges`);
+    issues.push({ path, message: ISSUE.shape(`{ ${EDGE_KEYS.map((key) => `${key}?`).join(', ')} }`) });
     return undefined;
   }
   checkKeys(value, EDGE_KEYS, path, issues);
@@ -34,14 +35,14 @@ const sizeAt = (value: unknown, path: string, issues: Issues, context: ValueCont
 const slotsAt = (value: unknown, path: string, issues: Issues): number[] | undefined => {
   if (value === undefined) return undefined;
   if (!Array.isArray(value)) {
-    issues.push(`${path}: expected an array of slot numbers`);
+    issues.push({ path, message: ISSUE.listOf('slots') });
     return undefined;
   }
   const slots: number[] = [];
   value.forEach((entry, index) => {
     const n = numberAt(entry, `${path}[${index}]`, issues);
     if (n === undefined) return;
-    if (!Number.isInteger(n) || n < 1) issues.push(`${path}[${index}]: a slot number is 1 or more`);
+    if (!Number.isInteger(n) || n < 1) issues.push({ path: `${path}[${index}]`, message: ISSUE.slotNumber() });
     else slots.push(n);
   });
   return slots;
@@ -49,14 +50,14 @@ const slotsAt = (value: unknown, path: string, issues: Issues): number[] | undef
 
 const scaleAt = (value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext) => {
   const scale = validateValue(value.scale, `${path}.scale`, issues, context);
-  if (typeof scale === 'number' && scale <= 0) issues.push(`${path}.scale: must be greater than zero`);
+  if (typeof scale === 'number' && scale <= 0) issues.push({ path: `${path}.scale`, message: ISSUE.aboveZero() });
   return scale;
 };
 
 const opacityAt = (value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext) => {
   const opacity = validateValue(value.opacity, `${path}.opacity`, issues, context);
   if (typeof opacity === 'number' && (opacity < 0 || opacity > 1)) {
-    issues.push(`${path}.opacity: must be between 0 and 1`);
+    issues.push({ path: `${path}.opacity`, message: ISSUE.between(0, 1) });
   }
   return opacity;
 };
@@ -114,7 +115,7 @@ const validateBox = (
   value: Record<string, unknown>, path: string, issues: Issues, context: ValueContext = {},
 ): HudBox => {
   const id = nonEmptyText(value.id);
-  if (!id) issues.push(`${path}.id: every node needs a non-empty id`);
+  if (!id) issues.push({ path: `${path}.id`, message: ISSUE.needsText('node', 'id') });
 
   const metrics = metricFragment(value, path, issues, context);
   const bounds = boundsFragment(value, path, issues, context);

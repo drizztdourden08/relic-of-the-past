@@ -10,7 +10,10 @@ const ColorField = (props: ColorFieldProps) => {
   const { label, value, onChange } = props;
 
   return (
-    <InputSlot kinds={SLOT_KINDS.color} label={label} value={value} accepts={isPlainColor} onChange={(next) => onChange(next as ColorFieldProps['value'])}>
+    <InputSlot
+      kinds={SLOT_KINDS.color} label={label} value={value} accepts={isPlainColor}
+      onChange={(next) => onChange(next as ColorFieldProps['value'])}
+    >
       <ColorFieldBody {...props} />
     </InputSlot>
   );

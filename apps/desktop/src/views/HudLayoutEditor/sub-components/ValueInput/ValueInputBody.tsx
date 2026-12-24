@@ -34,7 +34,9 @@ const ValueInputBody = (props: ValueInputProps) => {
     <>
       <Field
         size="sm"
-        label={label === undefined ? undefined : <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />}
+        label={label === undefined ? undefined : (
+          <ScrubLabel text={label} isLive={field.canStep && !readOnly} onStep={field.stepBy} />
+        )}
         hint={hintOf(hint, readOnly, derivedFrom)}
         error={error}
         className={`hud-value-field ${className}${promote.className}`}

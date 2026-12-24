@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { HUD_TABLES } from '../../schema';
+import { ISSUE } from '../issue-texts';
 import { actionAt } from './action-at';
 import { entryContext } from './entry-context';
 import { FLAT_READERS } from './flat-readers.constants';
@@ -17,7 +18,10 @@ const readObject: FieldReader = (raw, field, site) => (
 );
 
 const readObjects: FieldReader = (raw, field, site) => {
-  if (!Array.isArray(raw)) { site.ctx.issues.push(`${site.path}: expected a list`); return undefined; }
+  if (!Array.isArray(raw)) {
+    site.ctx.issues.push({ path: site.path, message: ISSUE.list() });
+    return undefined;
+  }
   return raw.flatMap((entry: unknown, i) => {
     const read = readObject(entry, field, { ...site, path: `${site.path}[${i}]` });
     return read === undefined ? [] : [read];
@@ -41,7 +45,7 @@ const readFields = <T extends object>(
   const raw = value[field.name];
   const at = `${path}.${field.name}`;
   if (raw === undefined) {
-    if (field.required) ctx.issues.push(`${at}: this is needed`);
+    if (field.required) ctx.issues.push({ path: at, message: ISSUE.missing() });
     return [];
   }
   const read = readField(raw, field, { path: at, ctx });

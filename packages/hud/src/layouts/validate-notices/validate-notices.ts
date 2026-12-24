@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { validateNode } from '../validate-node';
 import { amountsAt } from './amounts-at';
@@ -11,7 +12,7 @@ import type { Issues } from '../validate-box';
 const bannerAt = (value: unknown, issues: Issues): HudNoticeShow | null => {
   const path = `${NOTICES_PATH}.banner`;
   if (!isRecord(value)) {
-    issues.push(`${path}: expected { place, timing } for the name of a place`);
+    issues.push({ path, message: ISSUE.shape('{ place, timing }') });
     return null;
   }
   checkKeys(value, NOTICE_SHOW_KEYS, path, issues);
@@ -23,7 +24,7 @@ const designAt = (value: unknown, issues: Issues, seen: Set<string>): HudContain
   const node = validateNode(value, path, { issues, seen, context: { texts: NOTICE_TEXTS } });
   if (!node) return null;
   if (node.kind !== 'container') {
-    issues.push(`${path}: the design of one notice is a container`);
+    issues.push({ path, message: ISSUE.noticeDesign() });
     return null;
   }
   return node;
@@ -31,7 +32,7 @@ const designAt = (value: unknown, issues: Issues, seen: Set<string>): HudContain
 
 const validateNotices = (value: unknown, issues: Issues, seen: Set<string>): HudNotices | null => {
   if (!isRecord(value)) {
-    issues.push(`${NOTICES_PATH}: expected { place, timing, banner, node }`);
+    issues.push({ path: NOTICES_PATH, message: ISSUE.shape('{ place, timing, banner, node }') });
     return null;
   }
   checkKeys(value, NOTICES_KEYS, NOTICES_PATH, issues);

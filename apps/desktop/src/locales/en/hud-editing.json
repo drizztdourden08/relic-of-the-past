@@ -177,5 +177,10 @@
   "toolbar.hero": "Link",
   "toolbar.hero.hint": "Draws Link as he looks now, or zooms in on him in the game.",
   "toolbar.snapshot": "Picture of the game",
-  "toolbar.snapshot.hint": "The game as it was when the menu opened."
+  "toolbar.snapshot.hint": "The game as it was when the menu opened.",
+  "node.container": "container",
+  "summary.image": "image",
+  "summary.linear": "linear",
+  "summary.radial": "radial",
+  "summary.inset": "inset"
 }

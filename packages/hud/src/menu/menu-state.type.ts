@@ -3,12 +3,14 @@ import type { HudListName } from '../types/hud-interact';
 
 interface HudMenuTarget { list: HudListName; entry: string }
 
+interface HudPicked extends HudMenuTarget { home: string | null }
+
 interface HudMenuState {
   open: boolean;
   path: readonly string[];
   focus: Readonly<Record<string, string>>;
   visited: Readonly<Record<string, string>>;
-  picked: HudMenuTarget | null;
+  picked: HudPicked | null;
   sorts: Partial<Record<HudListName, string>>;
 }
 

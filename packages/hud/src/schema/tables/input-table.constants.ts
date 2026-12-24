@@ -10,6 +10,7 @@ const INPUT_TABLE: HudInputTable = {
   color: { type: 'paint', label: { key: 'hud:schema.input-kind.color' } },
   press: { type: 'choice', label: { key: 'hud:schema.input-kind.press' }, choices: HUD_PRESSES },
   list: { type: 'list-ref', label: { key: 'hud:schema.input-kind.list' } },
+  element: { type: 'node', label: { key: 'hud:schema.input-kind.element' } },
   setting: { type: 'custom', label: { key: 'hud:schema.input-kind.setting' } },
 };
 

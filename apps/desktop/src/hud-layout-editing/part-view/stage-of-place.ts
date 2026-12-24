@@ -10,7 +10,9 @@ const stageOfPlace = (
 ): Pick<PartScene, 'key' | 'layout'> => {
   const { menu, quick } = layout;
   if (menu && place === 'menu') return { key: MENU_STAGE_KEY, layout: { ...layout, menu: { ...menu, shell: frame } } };
-  if (quick && place === 'quick') return { key: QUICK_STAGE_KEY, layout: { ...layout, quick: { ...quick, root: frame } } };
+  if (quick && place === 'quick') {
+    return { key: QUICK_STAGE_KEY, layout: { ...layout, quick: { ...quick, root: frame } } };
+  }
   return { key: SCREEN_KEY, layout: { ...layout, screen: frame } };
 };
 

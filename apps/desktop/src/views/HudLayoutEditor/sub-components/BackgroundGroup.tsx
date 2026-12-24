@@ -15,13 +15,17 @@ const BackgroundGroup = (props: StyleGroupProps) => {
 
   return (
     <SubsectionGroup
-      title={t('hud-editor:background-group.title.background')} summary={background === undefined ? t('hud-editing:summary.off') : paintText(background, t)}
+      title={t('hud-editor:background-group.title.background')}
+      summary={background === undefined ? t('hud-editing:summary.off') : paintText(background, t)}
       swatch={swatchOf(background)} open={open} onToggle={onToggle}
       enabled={background !== undefined}
       onEnabledChange={(on) => onEnable(on, { background: on ? HUD_BLACK : undefined })}
     >
       {background !== undefined && (
-        <PaintField value={background} onChange={(next) => setStyle({ background: next })} scope={scope} insideRepeat={insideRepeat} kinds />
+        <PaintField
+          value={background} onChange={(next) => setStyle({ background: next })}
+          scope={scope} insideRepeat={insideRepeat} kinds
+        />
       )}
     </SubsectionGroup>
   );

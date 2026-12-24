@@ -351,6 +351,35 @@
               },
               {
                 "kind": "element",
+                "id": "word",
+                "element": {
+                  "type": "text",
+                  "value": {
+                    "words": {
+                      "en": "Lift",
+                      "de": "Heben",
+                      "es": "Alzar",
+                      "fr": "Lever",
+                      "it": "Alza",
+                      "ja": "もつ",
+                      "nl": "Tillen",
+                      "pl": "Unieś",
+                      "pt": "Erguer",
+                      "sv": "Lyft"
+                    }
+                  },
+                  "face": {"from": "font", "family": "sans", "size": 6, "weight": 700},
+                  "color": "$text",
+                  "align": "center"
+                },
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "max": {"w": 20},
+                "visible": {"from": "data", "expr": "action == 1"}
+              },
+              {
+                "kind": "element",
                 "id": "glyph",
                 "element": {"type": "glyph", "slot": "@slot"},
                 "size": {"w": {"px": 8}, "h": {"px": 8}},
@@ -422,6 +451,35 @@
                 "alignSelf": "end",
                 "margin": {"right": 1, "bottom": 1.5},
                 "visible": {"from": "data", "expr": "has_amount == 1"}
+              },
+              {
+                "kind": "element",
+                "id": "word",
+                "element": {
+                  "type": "text",
+                  "value": {
+                    "words": {
+                      "en": "Lift",
+                      "de": "Heben",
+                      "es": "Alzar",
+                      "fr": "Lever",
+                      "it": "Alza",
+                      "ja": "もつ",
+                      "nl": "Tillen",
+                      "pl": "Unieś",
+                      "pt": "Erguer",
+                      "sv": "Lyft"
+                    }
+                  },
+                  "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+                  "color": "$text",
+                  "align": "center"
+                },
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "max": {"w": 10},
+                "visible": {"from": "data", "expr": "action == 1"}
               },
               {
                 "kind": "element",
@@ -548,7 +606,7 @@
         "alignItems": "start",
         "size": {"w": {"px": "@width"}, "h": {"px": "@height"}},
         "focus": {
-          "when": "assigning == 0 or picked == 1",
+          "when": "assigning == 0",
           "start": "@start",
           "presses": [
             {
@@ -806,6 +864,16 @@
             "size": {"w": {"px": 6}, "h": {"px": 6}},
             "dimWhenEmpty": ["@slot"],
             "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "count",
+            "element": {"type": "part", "name": "slot-count", "with": {"slot": "@slot"}}
+          },
+          {
+            "kind": "element",
+            "id": "word",
+            "element": {"type": "part", "name": "slot-word", "with": {"slot": "@slot"}}
           }
         ]
       }
@@ -989,6 +1057,64 @@
             }
           }
         }
+      }
+    },
+    "slot-count": {
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "slot-count",
+        "$comment": "How many the item on a button has left: arrows, bombs.",
+        "element": {
+          "type": "text",
+          "value": {"from": "data", "expr": "slot_@slot_amount"},
+          "face": {"from": "font", "family": "sans", "size": 4.5, "weight": 700},
+          "color": "$text",
+          "stroke": {"width": 0.6, "color": "#000000"}
+        },
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "end",
+        "alignSelf": "end",
+        "margin": {"right": 0, "bottom": 0},
+        "visible": {"from": "data", "expr": "slot_@slot_has_amount == 1"}
+      }
+    },
+    "slot-word": {
+      "inputs": {
+        "slot": {"kind": "value"},
+        "words": {
+          "kind": "text",
+          "default": {
+            "en": "Lift",
+            "de": "Heben",
+            "es": "Alzar",
+            "fr": "Lever",
+            "it": "Alza",
+            "ja": "もつ",
+            "nl": "Tillen",
+            "pl": "Unieś",
+            "pt": "Erguer",
+            "sv": "Lyft"
+          }
+        }
+      },
+      "node": {
+        "kind": "element",
+        "id": "slot-word",
+        "$comment": "The word on the button that does the action.",
+        "element": {
+          "type": "text",
+          "value": {"words": "@words"},
+          "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
+          "align": "center",
+          "color": "$text"
+        },
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "center",
+        "alignSelf": "center",
+        "margin": {"left": 2, "top": 2},
+        "max": {"w": 10},
+        "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
       }
     }
   },
@@ -1673,6 +1799,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-5-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 5
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-5-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 5
+                      }
+                    }
                   }
                 ]
               },
@@ -1784,6 +1932,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-6-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 6
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-6-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 6
+                      }
                     }
                   }
                 ]
@@ -1897,6 +2067,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-7-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 7
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-7-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 7
+                      }
+                    }
                   }
                 ]
               },
@@ -2008,6 +2200,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-8-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 8
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-8-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 8
+                      }
                     }
                   }
                 ]
@@ -2164,6 +2378,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-1-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 1
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-1-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 1
+                      }
+                    }
                   }
                 ]
               },
@@ -2279,6 +2515,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-2-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-2-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 2
+                      }
                     }
                   }
                 ]
@@ -2396,6 +2654,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-3-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 3
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-3-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 3
+                      }
+                    }
                   }
                 ]
               },
@@ -2511,6 +2791,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-4-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 4
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-4-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 4
+                      }
                     }
                   }
                 ]
@@ -2646,6 +2948,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-9-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 9
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-9-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 9
+                      }
+                    }
                   }
                 ]
               },
@@ -2757,6 +3081,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-10-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 10
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-10-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 10
+                      }
                     }
                   }
                 ]
@@ -2870,6 +3216,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-11-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 11
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-11-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 11
+                      }
+                    }
                   }
                 ]
               },
@@ -2981,6 +3349,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-12-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 12
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-12-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 12
+                      }
                     }
                   }
                 ]
@@ -3094,6 +3484,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-13-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 13
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-13-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 13
+                      }
+                    }
                   }
                 ]
               },
@@ -3205,6 +3617,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-14-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 14
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-14-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 14
+                      }
                     }
                   }
                 ]
@@ -3318,6 +3752,28 @@
                       "column": 1,
                       "row": 1
                     }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-15-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 15
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-15-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 15
+                      }
+                    }
                   }
                 ]
               },
@@ -3429,6 +3885,28 @@
                     "place": {
                       "column": 1,
                       "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-16-count",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-count",
+                      "with": {
+                        "slot": 16
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-16-word",
+                    "element": {
+                      "type": "part",
+                      "name": "slot-word",
+                      "with": {
+                        "slot": 16
+                      }
                     }
                   }
                 ]
@@ -4895,7 +5373,14 @@
                       "element": {"type": "sprite", "file": {"from": "data", "name": "focus.picture"}},
                       "size": {"w": {"px": 22}, "h": {"px": 22}},
                       "margin": {"left": 52, "top": 5},
-                      "place": {"column": 1, "row": 1}
+                      "place": {"column": 1, "row": 1},
+                      "states": [
+                        {
+                          "if": "focus_owned == 0",
+                          "opacity": 0.7,
+                          "style": {"tint": {"color": "$missing", "mode": "replace"}}
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
@@ -4906,7 +5391,8 @@
                         "with": {"value": "{focus.name}", "faceSize": 9.5}
                       },
                       "size": {"w": {"px": 114}, "h": {"px": 11.4}},
-                      "margin": {"left": 6, "top": 27.5}
+                      "margin": {"left": 6, "top": 27.5},
+                      "visible": {"from": "data", "expr": "focus_owned == 1"}
                     },
                     {
                       "kind": "element",
@@ -4922,7 +5408,8 @@
                       },
                       "size": {"w": {"px": 114}, "h": {"px": 14}},
                       "margin": {"left": 6, "top": 39.5},
-                      "place": {"column": 1, "row": 1}
+                      "place": {"column": 1, "row": 1},
+                      "visible": {"from": "data", "expr": "focus_owned == 1"}
                     }
                   ]
                 },
@@ -5481,7 +5968,7 @@
                   },
                   "size": {"w": {"px": 114}, "h": {"px": 12.6}},
                   "margin": {"left": 6, "top": 57},
-                  "visible": {"from": "data", "expr": "has_focus"}
+                  "visible": {"from": "data", "expr": "focus_owned == 1"}
                 },
                 {
                   "kind": "element",
@@ -5505,7 +5992,7 @@
                   "size": {"w": {"px": 98}, "h": {"px": 24}},
                   "margin": {"left": 14, "top": 82},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "has_focus"}
+                  "visible": {"from": "data", "expr": "focus_owned == 1"}
                 },
                 {
                   "kind": "container",

@@ -9,7 +9,7 @@ import { useT } from '@drizztdourden08/brock-react';
 const FlowSettings = (props: FlowSettingsProps) => {
   const t = useT();
   const { direction, onDirection, wrap, onWrap } = props;
-  const wrapLabel = t('hud-editor:flow-settings.label.wrap');
+  const wrapLabel = t('hud-editor:flow-settings.wrap');
   return (
     <SubSection title={t('hud-editor:flow-settings.title.flow')}>
       <Box className="hud-engine-row">

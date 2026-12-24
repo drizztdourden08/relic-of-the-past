@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { ISSUE } from './issue-texts';
 import { validateMenu, validateQuick } from './validate-menu';
 import { validateNotices } from './validate-notices';
 import { validateRoot } from './validate-root';
@@ -21,7 +22,7 @@ const layoutRootsAt = (value: Record<string, unknown>, issues: Issues): LayoutRo
   const screen = value.screen === undefined
     ? null
     : validateRoot(value.screen, { path: 'layout.screen', locked: SCREEN_LOCKED, box: 'screen', issues, seen });
-  if (value.screen === undefined) issues.push('layout.screen: a layout with no screen draws nothing');
+  if (value.screen === undefined) issues.push({ path: 'layout.screen', message: ISSUE.screenNeeded() });
   const others = (Object.keys(OPTIONAL_ROOTS) as OptionalRoot[]).flatMap((key) => {
     const root = value[key] === undefined ? null : OPTIONAL_ROOTS[key](value[key], issues, seen);
     return root ? [[key, root] as const] : [];

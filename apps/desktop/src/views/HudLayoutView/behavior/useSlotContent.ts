@@ -17,6 +17,8 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);
   const swordTier = useGameUIStore((s) => s.equipment.sword);
+  const arrows = useGameUIStore((s) => s.hud.arrows);
+  const bombs = useGameUIStore((s) => s.hud.bombs);
   const packs = useGlyphPacks();
 
   return useMemo(() => {
@@ -30,8 +32,9 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
       packId,
       packs,
       family: deviceFamilyOf(slots, declaredDeviceFamily()),
+      counts: { arrows, bombs },
     });
-  }, [assignments, bindings, bottles, items, packId, packs, swordTier]);
+  }, [arrows, assignments, bindings, bombs, bottles, items, packId, packs, swordTier]);
 };
 
 export { useSlotContent };

@@ -6,6 +6,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrockApp } from '@drizztdourden08/brock-react';
 import { provideWebLocales } from '@drizztdourden08/brock-i18n/renderer';
+import { setIssueMessages } from '@rotp/hud';
+import englishHud from './locales/en/hud.json';
 import { rendererModules } from '../.brock/modules.renderer';
 import { appLocales } from '../.brock/locales';
 import { rendererBootTasks } from '../.brock/boot.renderer';
@@ -50,6 +52,7 @@ import './theme/store/store.css';
 
 installAppShim();
 provideWebLocales(appLocales);
+setIssueMessages(englishHud);
 
 const appTree = withSearchWords(withOwnRowTabs(screenTree));
 const modules = [...rendererModules, rotpShellModule, rotpControllersModule];

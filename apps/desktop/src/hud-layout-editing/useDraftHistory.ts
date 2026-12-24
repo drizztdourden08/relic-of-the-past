@@ -31,6 +31,8 @@ const useDraftHistory = (): DraftHistoryApi => {
     doc: history.present,
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
+    undoTo: history.past.at(-1) ?? null,
+    redoTo: history.future[0] ?? null,
     change, step, open, settle, undo, redo,
   }), [change, history, open, redo, settle, step, undo]);
 };

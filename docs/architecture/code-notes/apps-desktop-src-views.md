@@ -26,7 +26,9 @@ every row the game writes a flag for. The substitution seam's own reports
 (`apps/desktop/src/game/randomizer-client/override-fire-registry`) are the only word on a row no check record can see: a shop shelf, a
 pond prize past the reference's two, any virtual row. Those never reach the completed set, so on a
 seed they once passed silently. A reported location shows its check record, or the virtual row the
-seed minted for it. Every report of one synchronous burst lands in one batch, so a backfilled
+seed minted for it. A substituted key drop reaches both sources: its receipt sweeps the room flags
+just before the seam reports it, so a report on a check the completed set already holds shows
+nothing. Every report of one synchronous burst lands in one batch, so a backfilled
 session arming reads as one jump, and whatever the seam reported before the hook mounted is not
 news. Nothing shows outside a file in play, and what turns up right after the save changes (a
 state load, a file entered) belongs to that file and shows nothing (`play-quiet.ts`); the quiet

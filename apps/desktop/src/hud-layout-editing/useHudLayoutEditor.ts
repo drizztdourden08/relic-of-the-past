@@ -14,7 +14,7 @@ import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
 import { useOpenedDraft } from './useOpenedDraft';
 import { usePartTools } from './part-tools';
-import { usePartView } from './part-view';
+import { usePartUndo, usePartView } from './part-view';
 import { useCurrentRoot } from './layout-roots';
 import { selectedNodeOf } from './node-edits';
 import { useStagePlacing } from './useStagePlacing';
@@ -36,7 +36,8 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const partView = usePartView({ layout, root, edits, jump });
   const partTools = usePartTools({ layout, root, step: draft.step, edits, view: partView });
   const actions = useLayoutActions(draft, schemes.reassign);
-  useEditorKeys({ undo: draft.undo, redo: draft.redo, save: () => { void actions.save(); } });
+  const steps = usePartUndo({ draft, follow: partView.follow });
+  useEditorKeys({ ...steps, save: () => { void actions.save(); } });
 
   const preview = usePreview();
   const [ground, setGround] = useState(EDITOR_GROUNDS[0]?.file ?? '');
@@ -70,7 +71,7 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   return {
     glyphs, draft, edits, jump, actions, inUse, preview, ground, setGround, layout, root, doc, packId, slots,
     ...stage, words, positions, createPack, deletePack, target, selected, validation,
-    partView, partTools,
+    partView, partTools, steps,
   };
 };
 

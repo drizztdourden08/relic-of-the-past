@@ -5,11 +5,6 @@ import type {
   OutlineNumberField, ShapeColorKey, ShapeColors, ShapeLook, ShapeNumberField, ShapeOutline, ShapeOutlineStep,
 } from './ShapeContent.type';
 
-const SHAPE_LABELS: Readonly<Record<HudShapeKind, MessageKey>> = {
-  heart: 'hud-editor:shape.heart',
-  'magic-bar': 'hud-editor:shape.magic-bar',
-};
-
 const LOOK_LABELS: Readonly<Record<ShapeLook, MessageKey>> = {
   glossy: 'hud-editor:shape-look.glossy',
   flat: 'hud-editor:shape-look.flat',
@@ -17,8 +12,14 @@ const LOOK_LABELS: Readonly<Record<ShapeLook, MessageKey>> = {
 
 const SHAPE_NUMBERS: readonly ShapeNumberField[] = [
   { key: 'fill', label: 'hud-editor:shape-content.label.fill', fallback: 1, min: 0, max: 1, step: 0.05 },
-  { key: 'armor', label: 'hud-editor:shape-content.label.armor', fallback: 0, min: 0, max: 2, step: 1, shape: 'heart', look: 'glossy' },
-  { key: 'bands', label: 'hud-editor:shape-content.label.bands', fallback: 1, min: 1, max: 2, step: 1, shape: 'magic-bar', look: 'glossy' },
+  {
+    key: 'armor', label: 'hud-editor:shape-content.label.armor', fallback: 0, min: 0, max: 2, step: 1,
+    shape: 'heart', look: 'glossy',
+  },
+  {
+    key: 'bands', label: 'hud-editor:shape-content.label.bands', fallback: 1, min: 1, max: 2, step: 1,
+    shape: 'magic-bar', look: 'glossy',
+  },
 ];
 
 const OUTLINE_NUMBERS: readonly OutlineNumberField[] = [
@@ -56,5 +57,5 @@ const NEW_OUTLINES: Readonly<Record<HudShapeKind, ShapeOutline>> = {
 };
 
 export {
-  BASE_COLORS, FIRST_STEP, LOOK_LABELS, NEW_OUTLINES, OUTLINE_NUMBERS, SHAPE_COLOR_LABELS, SHAPE_LABELS, SHAPE_NUMBERS, STEP_GAP,
+  BASE_COLORS, FIRST_STEP, LOOK_LABELS, NEW_OUTLINES, OUTLINE_NUMBERS, SHAPE_COLOR_LABELS, SHAPE_NUMBERS, STEP_GAP,
 };
