@@ -20,7 +20,9 @@ const actionTool = defineMcpTool({
     + 'dialogue-closed, lifted, released, moved or none), carrying, from and to. dash, lift, throw and interact fail '
     + 'when the game did not do the move; sword and spin only say the swing was played, so read rotp_list_sprites for a '
     + 'hit. Every move needs normal play, except interact, which also answers an open text box. frames overrides how long '
-    + 'the button is held and then how many frames run afterwards. Y items such as the hammer are rotp_use_item; '
+    + 'the button is held and then how many frames run afterwards. A menu, a text box or a screen change ends the move '
+    + 'within two frames: the buttons are released, interrupted names it (null when the move played out) and ran is the '
+    + 'frames played. It counts as ok only when it is a result the move can have, such as the text of interact. Y items such as the hammer are rotp_use_item; '
     + 'anything else is rotp_press.',
   destructive: true,
   args: {

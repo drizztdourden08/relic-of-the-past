@@ -11,7 +11,8 @@ const HITBOX_TOP_PX = 8;
 const ENTRANCE_BACKS: readonly number[] = [3, 4, 5, 6];
 const STAND_BACKS: readonly number[] = [3, 4, 5, 6, 2, 1, 0];
 const LANE_BACKS: readonly number[] = [2, 3];
-const STAND_SIDES = [0, 1, -1] as const;
+const STAND_SIDES: readonly number[] = [0, 1, -1];
+const LANE_CENTRE: readonly number[] = [0];
 const STAND_RING = 4;
 const DOOR_RING = 3;
 const DOOR_SPAN = 4;
@@ -70,9 +71,10 @@ const DOOR_ORIGINS: readonly string[] = ['room-door', 'room-doorway', 'room-bord
 const DOORWAY_ORIGIN = 'room-doorway';
 const EXIT_DOOR_ORIGIN = 'room-door';
 const OVERWORLD_EDGE_ORIGIN = 'ow-border';
+const ENTRANCE_ORIGIN = 'ow-entrance';
 const STAIR_ORIGIN = 'room-stair';
-const TRIGGER_ORIGINS: readonly string[] = ['ow-entrance', 'room-stair', 'fall-hole'];
-const FIRM_ORIGINS: readonly string[] = ['room-stair', 'fall-hole'];
+const TRIGGER_ORIGINS: readonly string[] = [STAIR_ORIGIN, 'fall-hole'];
+const FIRM_ORIGINS: readonly string[] = [STAIR_ORIGIN, 'fall-hole'];
 
 const GLOVE_ITEMS: readonly TileReq[] = ['lift.2', 'lift.3'];
 
@@ -86,8 +88,8 @@ const NEIGHBOUR_STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
 
 export {
   DOORWAY_ORIGIN, DOOR_BACKS, DOOR_DEPTH, DOOR_NEEDS, DOOR_ORIGINS, DOOR_RING, DOOR_SIDE, DOOR_SPAN, DOOR_STATES,
-  ENTRANCE_BACKS, EXIT_DOOR_ORIGIN, FIRM_ORIGINS, FIRM_TESTS, GLOVE_ITEMS, GRID, HALF_ROOM, HITBOX_TOP_PX, HOP_STEPS,
-  LANE_BACKS, NEIGHBOUR_STEPS, OUTER_BAND_FAR, OUTER_BAND_NEAR, OVERWORLD_EDGE_ORIGIN,
+  ENTRANCE_BACKS, ENTRANCE_ORIGIN, EXIT_DOOR_ORIGIN, FIRM_ORIGINS, FIRM_TESTS, GLOVE_ITEMS, GRID, HALF_ROOM, HITBOX_TOP_PX, HOP_STEPS,
+  LANE_BACKS, LANE_CENTRE, NEIGHBOUR_STEPS, OUTER_BAND_FAR, OUTER_BAND_NEAR, OVERWORLD_EDGE_ORIGIN,
   SIDE_WALK, SLOT_ITEMS, SOUTH_STAIR_BAND, STAIR_ORIGIN, STAND_BACKS, STAND_RING, STAND_SIDES, TILE_PX,
   TRIGGER_ORIGINS, UNREACHED, WALK_STEP,
 };

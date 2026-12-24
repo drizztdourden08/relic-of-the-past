@@ -7,6 +7,6 @@ export { standNear } from './stand-near';
 export { tilePixel } from './tile-pixel';
 export { worldTile } from './world-tile';
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandSpot,
-  WalkDirection, WorldPoint,
+  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, OutdoorView, SpotTest, StandAim, StandField,
+  StandSpot, WalkDirection, WorldPoint,
 } from './hand-play.type';

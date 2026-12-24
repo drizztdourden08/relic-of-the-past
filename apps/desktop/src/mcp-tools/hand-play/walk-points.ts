@@ -7,6 +7,7 @@ import {
   ARRIVE_PX, MAX_HOLD_FRAMES, PX_PER_HOLD_FRAME, STALL_LIMIT, STEER_PX, STEER_STALLS,
 } from './hand-play.constants';
 import type { WalkStop } from './hand-play.type';
+import { linkHurt } from './link-hurt';
 import { screenKey } from './screen-key';
 import { AXIS_BUTTONS } from './walk-points.constants';
 import type { WalkEnd, WalkOrder, WalkRun } from './walk-points.type';
@@ -54,19 +55,25 @@ const walkOne = async (run: WalkRun, point: Point): Promise<WalkStop | null> => 
     const move = moveFor(gapX, gapY, run.stalls);
     if (!(await run.pad.hold(move.mask, move.frames))) return 'core-stopped';
     run.frames += move.frames;
+    run.heartsLost();
     run.stalls = isSamePixel(devTeleport.playState(run.core).world, report.world) ? run.stalls + 1 : 0;
     if (run.stalls >= STALL_LIMIT) return 'blocked';
   }
 };
 
+const walkEnd = ({ core, frames, heartsLost }: WalkRun, stop: WalkStop | null): WalkEnd =>
+  ({ stop, frames, end: devTeleport.playState(core).world, heartsLost: heartsLost() });
+
 const walkPoints = async ({ core, pad, points, limit }: WalkOrder): Promise<WalkEnd> => {
-  const run: WalkRun = { core, pad, limit, key: screenKey(devTeleport.playState(core)), frames: 0, stalls: 0 };
+  const run: WalkRun = {
+    core, pad, limit, key: screenKey(devTeleport.playState(core)), frames: 0, stalls: 0, heartsLost: linkHurt(core),
+  };
   for (const point of points) {
     const stop = await walkOne(run, point);
     run.stalls = 0;
-    if (stop) return { stop, frames: run.frames, end: devTeleport.playState(core).world };
+    if (stop) return walkEnd(run, stop);
   }
-  return { stop: null, frames: run.frames, end: devTeleport.playState(core).world };
+  return walkEnd(run, null);
 };
 
 export { walkPoints };

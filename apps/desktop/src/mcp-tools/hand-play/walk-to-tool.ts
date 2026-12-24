@@ -16,9 +16,11 @@ const walkToTool = defineMcpTool({
     + 'rotp_list_items. The route only uses tiles where his body fits. The reply says where he ended (end), how far '
     + 'that is from the point in pixels (walk.distance) and why he stopped (walk.reason): arrived (within 2 pixels), '
     + 'nearest, blocked, no-path, screen-changed, dialogue, menu, not-in-play, frame-limit or core-stopped. '
-    + 'nearest means his body does not fit at the point, so he stands on the closest tile that holds him (walk.aim); '
-    + 'the call is ok only when that tile covers the point (walk.aim.covers). place:true sets the position on this same screen '
-    + 'when the walk does not arrive.',
+    + 'nearest means his body does not fit at the point, so he stands on the closest tile that holds him (walk.aim) '
+    + 'and walk.misfit says what is in the way (wall, pit, ledge, deep-water, trigger-tile or out-of-bounds); '
+    + 'the call is ok only when that tile covers the point (walk.aim.covers). walk.heartsLost is the health '
+    + 'lost on the way, in hearts, 0 for none. place:true sets the position on this same screen when the walk does not '
+    + 'arrive.',
   destructive: true,
   args: {
     x: { type: 'number', label: 'world x in pixels' },

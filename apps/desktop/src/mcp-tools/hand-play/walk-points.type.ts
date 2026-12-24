@@ -16,12 +16,14 @@ interface WalkRun {
   limit: number;
   frames: number;
   stalls: number;
+  heartsLost: () => number;
 }
 
 interface WalkEnd {
   stop: WalkStop | null;
   frames: number;
   end: Point;
+  heartsLost: number;
 }
 
 export type { WalkEnd, WalkOrder, WalkRun };

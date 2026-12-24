@@ -1,10 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { devTeleport } from './dev-teleport';
-import { HITBOX_TOP_PX, TELEPORT_CODE } from './dev-tools.constants';
+import { TELEPORT_CODE } from './dev-tools.constants';
 import type { DevCore, Point, TeleportOutcome, TeleportReport } from './dev-tools.type';
 import type { LoadedAim, OverworldAim } from './overworld-place.type';
 import { overworldScreenOf } from './overworld-screen-of';
-import { SCREEN_PX } from './overworld-screens.constants';
 import { refusalText } from './refusal-text';
 import { screenCorner } from './screen-corner';
 import { screenLabel } from './screen-label';
@@ -14,18 +13,6 @@ const worldPointOf = ({ target, at, inWorld, loaded }: LoadedAim): Point | null 
   if (!at || inWorld) return at;
   const corner = target.quarter === null ? loaded.areaOrigin : screenCorner(target.quarter);
   return { x: corner.x + at.x, y: corner.y + at.y };
-};
-
-const screenRefusal = ({ target, at, inWorld, loaded }: LoadedAim, world: Point): string | null => {
-  if (target.quarter === null || !at) return null;
-  if (!inWorld) {
-    const fits = at.x < SCREEN_PX && at.y < SCREEN_PX;
-    return fits ? null : `x and y run from 0 to ${SCREEN_PX - 1} px on one screen: name the neighbour screen for a spot beyond it`;
-  }
-  const feet = { x: world.x, y: world.y + HITBOX_TOP_PX };
-  const screens = [overworldScreenOf(world, loaded.index), overworldScreenOf(feet, loaded.index)];
-  if (screens.includes(target.quarter)) return null;
-  return `the world position is on ${screenLabel(overworldScreenOf(world, loaded.index))}, not on ${screenLabel(target.quarter)}`;
 };
 
 const suggestionText = ({ target, loaded }: LoadedAim, { suggestion }: TeleportReport): string => {
@@ -40,8 +27,6 @@ const suggestionText = ({ target, loaded }: LoadedAim, { suggestion }: TeleportR
 
 const placed = (aim: LoadedAim, world: Point): TeleportOutcome => {
   const { core, target, loaded, facing, flags } = aim;
-  const refusal = screenRefusal(aim, world);
-  if (refusal !== null) return { ok: false, error: refusal, target, report: loaded };
   const at = { x: world.x - loaded.areaOrigin.x, y: world.y - loaded.areaOrigin.y };
   if (at.x < 0 || at.y < 0) return { ok: false, error: refusalText.outside, target, report: loaded };
   const report = devTeleport.placeLink(core, at, facing, flags);

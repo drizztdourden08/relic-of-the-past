@@ -67,6 +67,6 @@ export {
   pathCorners, readHandScreen, screenField, standNear, tilePixel, WALK_STEP, worldTile,
 } from '../../hand-play';
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandSpot,
-  WalkDirection, WorldPoint,
+  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, OutdoorView, SpotTest, StandAim, StandField,
+  StandSpot, WalkDirection, WorldPoint,
 } from '../../hand-play';

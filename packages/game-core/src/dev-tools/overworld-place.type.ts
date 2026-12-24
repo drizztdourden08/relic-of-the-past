@@ -1,10 +1,13 @@
 /* @layer bridge-wasm @kind types */
 import type { DevCore, Facing, OverworldTarget, Point, TeleportReport } from './dev-tools.type';
 
-interface OverworldAim {
+interface ScreenAim {
   target: OverworldTarget;
   at: Point | null;
   inWorld: boolean;
+}
+
+interface OverworldAim extends ScreenAim {
   facing?: Facing;
   flags: number;
 }
@@ -14,4 +17,4 @@ interface LoadedAim extends OverworldAim {
   loaded: TeleportReport;
 }
 
-export type { LoadedAim, OverworldAim };
+export type { LoadedAim, OverworldAim, ScreenAim };

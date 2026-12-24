@@ -18,6 +18,7 @@ const teleportTool = defineMcpTool({
     + 'actor or check stands Link beside that person or under that chest, facing it, so a press of A reaches it. '
     + 'A wall, pit, ledge or deep water is refused with the nearest valid position; force places him anyway. '
     + 'A chest that is hidden, already opened or out of reach is refused with that reason. '
+    + 'A refused call puts the game back as it was: Link stays on the screen and spot he was on. '
     + 'The reply carries the game state after the move.',
   destructive: true,
   args: {

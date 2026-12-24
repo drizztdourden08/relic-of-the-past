@@ -17,6 +17,7 @@ const standProbe = (core: DevCore, areaOrigin: Point): StandProbe => {
     return verdict;
   };
   return {
+    refusalAt: (at) => (verdictAt(at) === OPEN_SPOT ? null : verdictAt(at)),
     firm: (at) => verdictAt(at) === OPEN_SPOT,
     soft: (at) => [OPEN_SPOT, STEP_REFUSAL].includes(verdictAt(at)),
   };

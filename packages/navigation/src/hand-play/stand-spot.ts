@@ -5,9 +5,9 @@ import type { StandSpot, StandTest } from './hand-play.type';
 import { isReached } from './is-reached';
 import type { StandQuery } from './stand-spot.type';
 
-const standTiles = ({ tile, walk, backs }: StandQuery): GridPos[] => {
+const standTiles = ({ tile, walk, backs, sides = STAND_SIDES }: StandQuery): GridPos[] => {
   const step = WALK_STEP[walk];
-  return backs.flatMap((back) => STAND_SIDES.map((side) => ({
+  return backs.flatMap((back) => sides.map((side) => ({
     row: tile.row - step.row * back + Math.abs(step.col) * side,
     col: tile.col - step.col * back + Math.abs(step.row) * side,
   })));

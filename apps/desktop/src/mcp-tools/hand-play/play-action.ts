@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { DevToolResult } from '../dev-tools/dev-tools.type';
 import { actionEffect } from './action-effect';
+import { actionMiss } from './action-miss';
 import { ACTION_GOALS } from './action-rules.constants';
 import { actionScene } from './action-scene';
 import { CORE_STOPPED } from './hand-play.constants';
@@ -9,24 +10,25 @@ import { playButton } from './play-button';
 
 const playAction = async ({ core, pad, action, play }: ActionOrder): Promise<DevToolResult> => {
   const before = actionScene(core);
-  if (!(await playButton(pad, play))) return { ok: false, error: CORE_STOPPED };
+  const end = await playButton({ core, pad, play });
+  if (end.stop === 'core-stopped') return { ok: false, error: CORE_STOPPED };
   const after = actionScene(core);
   const effect = actionEffect(before, after);
-  const goal = ACTION_GOALS[action];
+  const miss = actionMiss(ACTION_GOALS[action], effect, end);
   const result = {
     action,
     button: play.button,
     direction: play.direction ?? null,
     frames: play.frames,
     then: play.idle,
+    ran: end.ran,
+    interrupted: end.stop,
     effect,
     carrying: after.carrying,
     from: before.world,
     to: after.world,
   };
-  return goal === undefined || goal.effects.includes(effect)
-    ? { ok: true, ...result }
-    : { ok: false, error: `${goal.miss} (effect ${effect})`, ...result };
+  return miss === null ? { ok: true, ...result } : { ok: false, error: miss, ...result };
 };
 
 export { playAction };

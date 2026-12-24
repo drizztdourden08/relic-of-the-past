@@ -1,10 +1,10 @@
 /* @layer renderer-app @kind types */
 import type { WalkDirection } from '@rotp/navigation';
-import type { ExitVisit } from './hand-play.type';
+import type { ExitVisit, HaltStop } from './hand-play.type';
 
 type CrossStop =
-  | 'changed' | 'passed' | 'dialogue' | 'menu' | 'blocked' | 'frame-limit' | 'core-stopped' | 'still-loading' | 'link-dead'
-  | 'not-in-play';
+  | 'changed' | 'passed' | 'dialogue' | 'menu' | 'blocked' | 'frame-limit' | 'core-stopped' | 'not-in-play'
+  | HaltStop;
 
 interface CrossRequest extends ExitVisit {
   walk: WalkDirection;

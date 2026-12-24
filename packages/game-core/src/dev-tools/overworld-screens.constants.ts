@@ -20,6 +20,9 @@ const EXIT_X_RAM = 0xc14a;
 const ENTRANCE_MATCH = 2;
 const OUTDOOR_MATCH = 1;
 
+const RAW_RANGE = 'is out of range: overworld:<index> is 0x00 to 0x7f, 0x80 to 0x82, 0x88 to 0x8a, or a special area by its '
+  + 'room (0x180, 0x181, 0x182, 0x189)';
+
 const SPECIAL_AREAS: readonly SpecialArea[] = [
   { room: 0x180, screens: [0x80], record: 0x80, quarter: 0x80, entry: 0x00 },
   { room: 0x181, screens: [0x80], record: null, quarter: 0x80, entry: 0x2d },
@@ -45,6 +48,6 @@ const SETTLE_SEEDS = [
 
 export {
   CHECK_AREAS, DARK_WORLD_BIT, ENTRANCE_MATCH, ENTRANCE_RAM, EXIT_AREA_RAM, EXIT_X_RAM, EXIT_Y_RAM, LIGHT_SCREEN_MASK,
-  OUTDOOR_MATCH, ROOM_COL_MASK, ROOM_INDEX_RAM, ROOM_ROW_SHIFT, SCREEN_MASK, SCREEN_PX, SCREEN_ROW_SHIFT, SCREEN_SHIFT,
+  OUTDOOR_MATCH, RAW_RANGE, ROOM_COL_MASK, ROOM_INDEX_RAM, ROOM_ROW_SHIFT, SCREEN_MASK, SCREEN_PX, SCREEN_ROW_SHIFT, SCREEN_SHIFT,
   SETTLE_SEEDS, SPECIAL_AREAS, SPECIAL_SCREEN_MIN, WORLD_BITS,
 };

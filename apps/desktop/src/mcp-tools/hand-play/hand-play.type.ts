@@ -26,12 +26,15 @@ interface WalkOutcome {
   frames: number;
   end: Point;
   distance: number;
+  heartsLost: number;
+  misfit?: string | null;
   aim?: WalkAim;
 }
 
 interface StandProbe {
   firm: SpotTest;
   soft: SpotTest;
+  refusalAt: (at: Point) => string | null;
 }
 
 interface LiveScreen {
@@ -46,6 +49,8 @@ interface FloorSpot {
   position: Point;
   floor: 'upper' | 'lower';
 }
+
+type HaltStop = 'still-loading' | 'link-dead';
 
 type MoveMethod = 'walked' | 'placed' | 'missed';
 
@@ -71,5 +76,6 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, FloorSpot, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome, WalkStop,
+  ButtonPlay, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe, WalkAim, WalkOutcome,
+  WalkStop,
 };

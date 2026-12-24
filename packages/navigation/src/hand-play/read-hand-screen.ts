@@ -12,11 +12,12 @@ import { doorExits } from './door-exits';
 import { doorSet } from './door-set';
 import { handFloodItems } from './hand-flood-items';
 import type { HandScreen, HandScreenQuery } from './hand-play.type';
+import { hasPendingEvent } from './has-pending-event';
 import { tilePixel } from './tile-pixel';
 import { toHandExit } from './to-hand-exit';
 import { worldTile } from './world-tile';
 
-const readHandScreen = ({ indoors, index, world, standTests }: HandScreenQuery): HandScreen | null => {
+const readHandScreen = ({ indoors, index, world, standTests, outdoors }: HandScreenQuery): HandScreen | null => {
   const screenIndex = indoors ? index : overworldScreenOf(world, index);
   const origin = screenOriginFor({ isIndoors: indoors, linkX: world.x, linkY: world.y, screenIndex });
   const start = worldTile(origin, world);
@@ -41,6 +42,8 @@ const readHandScreen = ({ indoors, index, world, standTests }: HandScreenQuery):
     distances: stepDistances(reachable, startPos, ledges),
     doors: indoors ? doorSet(getRoomDoors(screenIndex)) : [],
     usableIds: new Set([...usable.edges, ...usable.entrances].map((crossing) => crossing.id)),
+    outdoors,
+    isEventPending: outdoors !== null && hasPendingEvent(outdoors),
   };
   const listed = [...crossings.edges, ...crossings.entrances];
   return {

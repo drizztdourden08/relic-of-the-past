@@ -8,8 +8,9 @@ import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import {
   ITEM_SLOTS, ITEM_Y_RAM, USE_FRAMES, USE_IDLE_FRAMES,
 } from './ground-items.constants';
-import { CORE_STOPPED, DIRECTION_OPTIONS } from './hand-play.constants';
+import { DIRECTION_OPTIONS } from './hand-play.constants';
 import { itemCounters } from './item-counters';
+import { itemMiss } from './item-miss';
 import { itemRefusal } from './item-refusal';
 import { ITEM_NAMES } from './item-use-tool.constants';
 import { playButton } from './play-button';
@@ -25,7 +26,9 @@ const itemUseTool = defineMcpTool({
     + '(optional), holds Y for frames (3 by default; hold longer for the hookshot or the rods to finish) and runs then '
     + 'frames with nothing held (30 by default). ok means that Y was pressed with the item selected; whether the '
     + 'item hit or worked shows in before and after (hearts, magic, rupees, bombs, arrows, keys, and the bottle) and in '
-    + 'rotp_list_sprites or a picture. An empty bottle and any item a bunny cannot use are refused. Sword, spin, dash, '
+    + 'rotp_list_sprites or a picture. A menu, a text box or a screen change releases the buttons at once and is named in '
+    + 'interrupted, with ran as the frames played; ok is false when it came before Y was held long enough and is not a '
+    + 'text or screen change the item made. An empty bottle and any item a bunny cannot use are refused. Sword, spin, dash, '
     + 'lift, throw and talking are rotp_action; a raw button sequence is rotp_press.',
   destructive: true,
   args: {
@@ -47,9 +50,12 @@ const itemUseTool = defineMcpTool({
     const frames = toolArg.number(args.frames) ?? USE_FRAMES;
     const then = toolArg.number(args.then) ?? USE_IDLE_FRAMES;
     const before = itemCounters(core, item);
-    const played = await playButton(pad, { direction, button: 'Y', frames, idle: then });
-    const result = { item, slot, direction: direction ?? null, frames, then, before, after: itemCounters(core, item) };
-    return played ? { ok: true, ...result } : { ok: false, error: CORE_STOPPED, ...result };
+    const end = await playButton({ core, pad, play: { direction, button: 'Y', frames, idle: then } });
+    const miss = itemMiss(end);
+    const result = {
+      item, slot, direction: direction ?? null, frames, then, ran: end.ran, interrupted: end.stop, before, after: itemCounters(core, item),
+    };
+    return miss === null ? { ok: true, ...result } : { ok: false, error: miss, ...result };
   })),
 });
 

@@ -8,6 +8,7 @@ interface StandQuery {
   distances: Uint16Array;
   tile: GridPos;
   backs: readonly number[];
+  sides?: readonly number[];
   walk: WalkDirection;
 }
 

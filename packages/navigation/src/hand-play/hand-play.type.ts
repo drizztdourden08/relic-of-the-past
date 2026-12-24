@@ -6,7 +6,7 @@ type WalkDirection = 'up' | 'down' | 'left' | 'right';
 
 type HandExitState =
   | 'open' | 'locked-small-key' | 'locked-big-key' | 'bombable' | 'shutter' | 'switch-door' | 'trap-door'
-  | 'needs-item' | 'blocked';
+  | 'needs-item' | 'blocked' | 'closed';
 
 interface WorldPoint {
   x: number;
@@ -50,11 +50,18 @@ interface StandField {
   pathTo: (tile: GridPos) => GridPos[];
 }
 
+interface OutdoorView {
+  area: number;
+  eventByte: number;
+  blocks: Uint16Array;
+}
+
 interface HandScreenQuery {
   indoors: boolean;
   index: number;
   world: WorldPoint;
   standTests: readonly SpotTest[];
+  outdoors: OutdoorView | null;
 }
 
 interface HandScreen {
@@ -81,6 +88,6 @@ interface StandSpot {
 type StandFields = Pick<HandExit, 'standTile' | 'standPosition' | 'reachable' | 'needsLedgeHop' | 'steps'>;
 
 export type {
-  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, SpotTest, StandAim, StandField, StandFields,
-  StandSpot, StandTest, WalkDirection, WorldPoint,
+  HandExit, HandExitState, HandExitTarget, HandScreen, HandScreenQuery, OutdoorView, SpotTest, StandAim, StandField,
+  StandFields, StandSpot, StandTest, WalkDirection, WorldPoint,
 };

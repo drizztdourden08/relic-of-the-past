@@ -5,12 +5,9 @@ import { RAW_FORM } from './dev-tools.constants';
 import type { ScreenLookup, ScreenTarget, WorldName } from './dev-tools.type';
 import { nearNames } from './near-names';
 import { overworldRecord } from './overworld-record';
-import { DARK_WORLD_BIT, LIGHT_SCREEN_MASK, SPECIAL_SCREEN_MIN } from './overworld-screens.constants';
+import { DARK_WORLD_BIT, LIGHT_SCREEN_MASK, RAW_RANGE, SPECIAL_SCREEN_MIN } from './overworld-screens.constants';
 import { screenNeighbours } from './screen-neighbours';
 import { specialAreaOf } from './special-area-of';
-
-const RAW_RANGE = 'is out of range: overworld:<index> is 0x00 to 0x7f, 0x80 to 0x82, 0x88 to 0x8a, or a special area by its '
-  + 'room (0x180, 0x181, 0x182, 0x189)';
 
 const labelOf = (screen: ScreenRecord): string => `${screen.id}: ${screen.name}`;
 
