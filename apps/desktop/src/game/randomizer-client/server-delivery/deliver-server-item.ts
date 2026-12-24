@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { RANDOMIZER_RECEIPT_MSG } from '@rotp/asset-extraction';
-import { arrivalLineOf, resolveServerItemLocalId, waitingDeliveries } from '@rotp/randomizer';
+import { arrivalLineOf, itemKeyOfName, resolveServerItemLocalId, waitingDeliveries } from '@rotp/randomizer';
 import { deliverItem } from '../../delivery-api';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '../../session-dialogue';
+import { itemKeyText } from '../../record-text/item-key-text';
 import { receiptVoiceState } from '../receipt-voice';
 import type { DeliverResult } from '@drizztdourden08/brock-randomizer/archipelago';
 
@@ -21,7 +22,8 @@ const deliverServerItem = (itemName: string, senderName: string | null, onGrante
   };
   let entryId: string | null = null;
   entryId = deliverItem({
-    itemId: localId, message: itemName, source: 'randomizer', messageId: messageOf, onComplete: freeLine,
+    itemId: localId, message: itemKeyText(itemKeyOfName(itemName)), source: 'randomizer',
+    messageId: messageOf, onComplete: freeLine,
     onGranted: () => {
       if (entryId !== null) waitingDeliveries.delete(entryId);
       onGranted();
