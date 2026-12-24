@@ -8205,6 +8205,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'rom-loader:patched.fontTiles.mismatch': Record<never, never>;
     'rom-loader:patched.screenText.read': { count: number };
     'rom-loader:patched.screenText.differ': { count: string | number; total: string | number };
+    'rom-loader:patched.screenText.pictures': Record<never, never>;
     'rom-loader:patched.screens.read': { sheets: number };
     'rom-loader:patched.letters.unreadable': Record<never, never>;
     'rom-loader:patched.letters.notLatin': { count: string | number };

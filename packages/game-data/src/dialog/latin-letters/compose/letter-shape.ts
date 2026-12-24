@@ -12,6 +12,7 @@ import { applyOverlay } from './apply-overlay';
 import { letterRecipe } from './letter-recipe';
 import { markLetter } from './mark-letter';
 import { markSteps } from './mark-steps';
+import { twinOf } from './twin-of';
 
 const fontShape = (char: string, font: LetterFont): LetterShape | undefined => {
   const glyph = font.alphabet.indexOf(char);
@@ -51,7 +52,8 @@ const recipeShape = (char: string, recipe: LetterRecipe, font: LetterFont, depth
   return { mask: marked.mask, width: maskWidth(marked.mask, base.width + marked.shift), fallback: base.fallback };
 };
 
-const letterShape = (char: string, font: LetterFont, depth = 0): LetterShape | undefined => {
+const letterShape = (asked: string, font: LetterFont, depth = 0): LetterShape | undefined => {
+  const char = twinOf(asked);
   const own = fontShape(char, font);
   if (own !== undefined) return own;
   if (depth > MAX_DEPTH) return undefined;

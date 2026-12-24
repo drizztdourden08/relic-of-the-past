@@ -1,7 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { PackedLangEntry } from '@rotp/asset-extraction';
 import { buildPackedEntry, kLanguages, randomizerTemplateTexts } from '@rotp/asset-extraction';
-import { bakedLetterTable } from '@rotp/game-data';
+import { bakedLetterTable, withCyrillicLetters } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
 import type { LanguageSet } from '../types';
 import type { NameBake, NameBakeOptions, SetFont } from './compile.type';
@@ -27,9 +27,8 @@ const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}
   const cfg = kLanguages[set.base];
   if (!cfg) throw new Error(`compileSet: unknown base language "${set.base}" for set "${set.id}"`);
 
-  const named = bake === null
-    ? null
-    : namedParts(set, bake, { widths: Uint8Array.from(font.fontWidth), alphabet: [...cfg.alphabet] }, names);
+  const own = { sheet: font.fontData, widths: Uint8Array.from(font.fontWidth), alphabet: cfg.alphabet };
+  const named = bake === null ? null : namedParts(set, bake, withCyrillicLetters(own), names);
   const texts = named === null ? bakedTexts(set) : named.texts;
   const table = bakedLetterTable([...texts, ...randomizerTemplateTexts(set.id, set.base)], set.base);
   const packed = buildPackedEntry({

@@ -7,12 +7,15 @@ import { licensePath } from './paths';
 import type { PatchedPack } from './types';
 import { saveSet } from './write';
 
+const hasCyrillic = (text: string): boolean => /\p{Script=Cyrillic}/u.test(text);
+
 const writePatchedPack = async (files: FileStore, pack: PatchedPack): Promise<void> => {
   await assertFreeSetId(files, pack.code);
   await writeExtractionPayload(files, pack);
   const { name, base, credits, license, text, screens } = pack;
   await saveSet(files, {
-    ...setFromPack(packFromExtracted(pack), screens),
+    ...setFromPack(packFromExtracted(pack), hasCyrillic(pack.dialogue) ? undefined : screens),
+    ...(screens ? { screens } : {}),
     name,
     origin: 'patch',
     base,
