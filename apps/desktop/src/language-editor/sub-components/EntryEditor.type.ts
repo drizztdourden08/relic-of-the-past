@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { GlossaryTerm, SetStructure, Token, Variable, GlyphMetrics, GlyphSheet, RowFit } from '@rotp/languages';
+import type { GlossaryTerm, SetStructure, Token, LegacyVariable as Variable, GlyphMetrics, GlyphSheet, RowFit } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 
 type EntryEditorProps = {

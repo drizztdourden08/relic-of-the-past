@@ -7,7 +7,9 @@ import { NO_ISSUES } from './entry-issues.constants';
 import type { EntryIssueMap } from '../language-editor.type';
 import type { CacheRow } from './entry-issues.type';
 
-const useEntryIssues = (set: LanguageSet | null, terms: GlossaryTerm[]): EntryIssueMap => {
+const useEntryIssues = (
+  set: LanguageSet | null, terms: GlossaryTerm[], formIds: ReadonlySet<string>,
+): EntryIssueMap => {
   const cache = useRef<Map<number, CacheRow>>(new Map());
   const signature = useRef<string>('');
 
@@ -21,7 +23,7 @@ const useEntryIssues = (set: LanguageSet | null, terms: GlossaryTerm[]): EntryIs
   return useMemo(() => {
     if (!dialogue || !config) return NO_ISSUES;
 
-    const next = `${base ?? ''}|${[...refKeys].sort().join('\u0000')}`;
+    const next = `${base ?? ''}|${[...refKeys].sort().join('\u0000')}|${[...formIds].sort().join('\u0000')}`;
     if (next !== signature.current) {
       cache.current.clear();
       signature.current = next;
@@ -34,12 +36,12 @@ const useEntryIssues = (set: LanguageSet | null, terms: GlossaryTerm[]): EntryIs
         issues[entry.id] = cached.issues;
         continue;
       }
-      const found = validateEntry(entry.tokens, config, refKeys);
+      const found = validateEntry(entry.tokens, config, refKeys, formIds);
       cache.current.set(entry.id, { tokens: entry.tokens, issues: found });
       issues[entry.id] = found;
     }
     return issues;
-  }, [base, config, dialogue, refKeys]);
+  }, [base, config, dialogue, refKeys, formIds]);
 };
 
 export { useEntryIssues };

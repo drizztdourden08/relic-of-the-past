@@ -23,7 +23,7 @@ const PackField = (props: PackFieldProps) => {
       <DropZone
         accept={PACK_ACCEPT}
         label={pack.file ? 'Drop or paste another pack to replace it' : 'Drop the pack here'}
-        hint=".msul music, .rsp character or .rlang language"
+        hint=".msul music, .rsp character, .rlang language or .rnames names"
         status={readyStatus(pack)}
         onDrop={drop}
       />

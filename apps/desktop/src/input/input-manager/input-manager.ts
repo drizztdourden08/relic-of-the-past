@@ -32,6 +32,7 @@ class InputManager {
   persistActiveProfileId: ((id: string) => void) | null = null;
   keyStates = new Map<string, boolean>();
   allPressedKeys = new Set<string>();
+  shellKeys = new Set<string>();
   animFrameId: number | null = null;
   setInputFn: ((mask: number) => void) | null = null;
   running = false;

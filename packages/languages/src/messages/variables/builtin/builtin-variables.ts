@@ -1,7 +1,7 @@
 /* @layer shared-game @kind logic */
-import type { Variable } from '../types';
+import type { LegacyVariable } from '../types';
 import { BUILTINS } from './builtin.constants';
 
-const builtinVariables = (): Variable[] => BUILTINS.map((variable) => ({ ...variable }));
+const builtinVariables = (): LegacyVariable[] => BUILTINS.map((variable) => ({ ...variable }));
 
 export { builtinVariables };

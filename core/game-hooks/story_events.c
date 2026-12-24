@@ -134,6 +134,7 @@ bool GameHook_StoryGate(StoryGate gate, bool vanilla) {
     case kGate_HeraMusic: return Bit(kFeatures5_HeraMusic) ? BossKilled(PALACE_HERA) : vanilla;
     case kGate_Vane: return Bit(kFeatures5_VaneScene) ? (save_ow_event_info[0x18] & 0x20) != 0 : vanilla;
     case kGate_MountainRespawn: return Bit(kFeatures5_MountainRespawn) ? GameHook_HasEvent(kEvent_OldManRescued) : vanilla;
+    case kGate_FluteBird: return vanilla || GameHook_StoryGate(kGate_Vane, vanilla);
     default: return vanilla;
   }
 }

@@ -34,6 +34,7 @@
 - [ROMs & Assets](getting-started/importing-a-rom.md)
 - [MSU Audio](user-guide/audio-msu.md)
 - [Sprites](user-guide/sprite-tools.md)
+- [Renaming Things in the Game](guides/language-names.md)
 
 **Advanced**
 

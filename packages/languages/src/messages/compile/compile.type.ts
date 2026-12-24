@@ -1,5 +1,9 @@
 /* @layer shared-game @kind types */
-import type { PackedLangEntry } from '@rotp/asset-extraction';
+import type { PackedLangEntry, ScreenPayload } from '@rotp/asset-extraction';
+import type { FitResult } from '../names/fit/fit.type';
+import type { GrammarRules } from '../names/grammar/grammar.type';
+import type { NameIndex } from '../names/resolve/name-index.type';
+import type { PackNames } from '../names/resolve/name-layers.type';
 import type { LanguageSet } from '../types';
 
 type SetFont = {
@@ -11,11 +15,23 @@ type SetBakeInput = {
   set: LanguageSet;
   fontData: Uint8Array;
   fontWidth: Uint8Array;
+  namePacks?: PackNames[];
+  code?: string;
 };
+
+type NameBake = { index: NameIndex; rules: GrammarRules };
+
+type NameBakeOptions = { namePacks?: PackNames[]; onReport?: (report: FitResult[]) => void };
+
+type BakedNamedTexts = { texts: string[]; report: FitResult[] };
+
+type BakedMenuNames = { screens: ScreenPayload | undefined; report: FitResult[] };
 
 type BakedLanguages = {
   baseLanguage: PackedLangEntry;
   extraLanguages: PackedLangEntry[];
 };
 
-export type { BakedLanguages, SetBakeInput, SetFont };
+export type {
+  BakedLanguages, BakedMenuNames, BakedNamedTexts, NameBake, NameBakeOptions, SetBakeInput, SetFont,
+};

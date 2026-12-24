@@ -3,6 +3,7 @@ interface GameplaySettings {
   autoSkipDialog: boolean;
   prefillFileName: boolean;
   extendedLetters: boolean;
+  namesInTrackers: boolean;
   jaFileSelectStyle: boolean;
   turnWhileDashing: boolean;
   allowDiving: boolean;

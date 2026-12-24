@@ -47,6 +47,8 @@ void GameHook_ModuleFrameEnd(void) {
 
   // Close the frame for the dialog presence latch: a message is up when the engine ran during it.
   DialogPresence_FrameEnd();
+  DialogSuppress_GameOverFrameEnd();
+  DialogShowNative_FrameEnd();
 
   // Pure C-side repair under its own gate (kFeatures3_ReceiptMessages), which runs even
   // when developer tools are off, ahead of the host-call gate below.

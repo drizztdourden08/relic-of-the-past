@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { codeInfoFor, resolve } from '@rotp/languages';
-import type { Token, VariableIndex } from '@rotp/languages';
+import type { Token, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 
 const unresolvedReference = (key: string): string => `{${key}}`;
 
