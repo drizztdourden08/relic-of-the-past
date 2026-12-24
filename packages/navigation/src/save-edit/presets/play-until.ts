@@ -13,7 +13,7 @@ import type { PlacedTarget, PresetWork } from './preset.type';
 const clearBehind = (work: PresetWork, dungeonId: DungeonId): void => {
   const behind = getDungeon(dungeonId);
   const boss = behind.bossCheckId === undefined ? undefined : getCheck(behind.bossCheckId).requirements;
-  runSteps(work, requirementClosure(boss, fileState(work.scratch)));
+  runSteps(work, requirementClosure(boss, { state: fileState(work.scratch), withWayThere: true }));
   clearDungeon(work, behind);
 };
 

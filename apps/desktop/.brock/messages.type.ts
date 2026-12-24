@@ -9036,6 +9036,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio:dialog.duplicate.confirm': Record<never, never>;
     'save-studio:dialog.duplicate.no-target': Record<never, never>;
     'save-studio:dialog.replace': { file: string | number };
+    'save-studio:dialog.replace-damaged': { file: string | number };
     'save-studio:dialog.erase.title': { file: string | number };
     'save-studio:dialog.erase.message': { name: string | number; profile: string | number };
     'save-studio:dialog.erase.confirm': Record<never, never>;
@@ -9048,7 +9049,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'save-studio:dialog.restore.confirm': Record<never, never>;
     'save-studio:import.no-files': { name: string | number };
     'save-studio:backups.title': Record<never, never>;
-    'save-studio:backups.kept': { count: string | number };
+    'save-studio:backups.kept': { count: string | number; loads: string | number };
     'save-studio:backups.empty': Record<never, never>;
     'save-studio:backups.restore': Record<never, never>;
     'save-studio:backups.why': { reason: string | number; file: string | number };

@@ -7,7 +7,7 @@ import type { PlacedTarget } from './preset.type';
 const targetGoals = (target: PlacedTarget, dungeon: DungeonRecord | null): (Requirement | undefined)[] => {
   if (target.kind === 'event-ready') {
     const event = getCheck(target.checkId);
-    return [event.derived ?? event.requirements];
+    return [entranceNeeds(target, dungeon), event.derived ?? event.requirements];
   }
   if (dungeon === null) return [];
   const { bossCheckId } = dungeon;

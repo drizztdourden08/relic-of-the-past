@@ -4,7 +4,7 @@ export * from '../../capacity-fixed-lines';
 export { MIN_JUMP, NO_MESSAGE } from '../../capacity-plan/capacity-plan.constants';
 export * from '../../capacity-profile';
 export { generateFromSnapshot } from '../../generate';
-export { buildNormalPlacement, normalPlayNeeds, normalPlayOrder, normalWorldOptions } from '../../normal-placement';
+export { buildNormalPlacement, normalPlayNeeds, normalPlayOpens, normalPlayOrder, normalWorldOptions } from '../../normal-placement';
 export { buildOptionsSnapshot, normalizeRandomizerOptions } from '../../options-snapshot';
 export {
   BIG_KEY_DOORS, computePlacementAvailability, DARK_ROOMS_NEED_LIGHT, placementReadingProvider, SMALL_KEY_DOORS,

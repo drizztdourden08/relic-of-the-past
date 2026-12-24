@@ -13,9 +13,13 @@ const needsOf = (id: CheckId): Requirement[] => {
   return vanillaItemIds.map((itemId) => ({ itemId }));
 };
 
-const entranceNeeds = (target: PlacedTarget, dungeon: DungeonRecord): Requirement => {
-  const inside = dungeonChecks(dungeon).map(({ id }) => id);
-  return { allOf: normalPlayNeeds(playedBefore(target, dungeon), inside).flatMap(needsOf) };
+const goalChecks = (target: PlacedTarget, dungeon: DungeonRecord | null): readonly CheckId[] => {
+  if (dungeon !== null) return dungeonChecks(dungeon).map(({ id }) => id);
+  return target.kind === 'event-ready' ? [target.checkId] : [];
 };
+
+const entranceNeeds = (target: PlacedTarget, dungeon: DungeonRecord | null): Requirement => (
+  { allOf: normalPlayNeeds(playedBefore(target, dungeon), goalChecks(target, dungeon)).flatMap(needsOf) }
+);
 
 export { entranceNeeds };

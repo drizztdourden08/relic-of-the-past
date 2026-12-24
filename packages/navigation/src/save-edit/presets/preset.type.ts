@@ -59,8 +59,12 @@ interface PresetWork {
   handled: Set<CheckId>;
 }
 
-interface Walk {
+interface ClosureParams {
   state: FileState;
+  withWayThere: boolean;
+}
+
+interface Walk extends ClosureParams {
   steps: PresetStep[];
   seen: Set<string>;
 }
@@ -78,6 +82,7 @@ type Granter = (scratch: Uint8Array, itemId: ItemId) => void;
 type Loadout = (scratch: Uint8Array) => void;
 
 export type {
+  ClosureParams,
   CountNeed, FillMode, Granter, ItemGrant, Loadout, LoadoutId, NativeGrant, NeedsPlan, PlacedTarget, PresetGroup,
   PresetPlan, PresetRefusal, PresetRequest, PresetStart, PresetStep, PresetTarget, PresetWork, SavePreset, Visit, Walk,
 };
