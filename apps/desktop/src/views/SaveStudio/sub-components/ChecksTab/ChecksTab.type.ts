@@ -32,9 +32,15 @@ interface CheckStateCellProps {
   change: (change: ChangeRequest) => void;
 }
 
+interface CheckNameCellProps {
+  row: CheckRowModel;
+}
+
 interface CheckWriteCellProps {
   row: CheckRowModel;
   onGoTo: (fieldId: string) => void;
 }
 
-export type { CheckRowModel, CheckState, CheckStateCellProps, CheckWorld, CheckWriteCellProps, ChecksBulkBarProps };
+export type {
+  CheckNameCellProps, CheckRowModel, CheckState, CheckStateCellProps, CheckWorld, CheckWriteCellProps, ChecksBulkBarProps,
+};

@@ -2,12 +2,12 @@
 import { Button, Checkbox, Flex, TableCell, TableRow } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { readField } from '@rotp/game-core';
-import { fieldName } from '../../../behavior/field-name';
 import { setField } from '../../../behavior/set-field';
 import { useApplyChange } from '../../../behavior/useApplyChange';
 import { bossChange } from '../behavior/boss-change';
 import { dungeonFieldId } from '../behavior/dungeon-field-id';
 import { namedDungeonPlan } from '../behavior/named-dungeon-plan';
+import { prizeName } from '../behavior/prize-name';
 import { FLAG_PARTS } from '../DungeonsTab.constants';
 import type { DungeonRowProps } from '../DungeonsTab.type';
 import { DungeonFlagCell } from './DungeonFlagCell';
@@ -47,14 +47,14 @@ const DungeonRow = ({ row, block, readOnly, change }: DungeonRowProps) => {
           <Checkbox
             checked={readField(block, prize) !== 0}
             disabled={readOnly}
-            label={fieldName(prize)}
+            label={prizeName(prize)}
             onChange={(checked) => apply(setField(block, prize.id, checked ? 1 : 0))}
           />
         )}
       </TableCell>
       <TableCell>{t('save-studio-dungeons:cell.count', { done: checksDone, total: checksTotal })}</TableCell>
       <TableCell>
-        <Flex gap="xs">
+        <Flex gap="xs" wrap>
           <Button variant="secondary" size="xs" disabled={readOnly} onClick={() => apply(namedDungeonPlan(row, 'complete', block))}>
             {t('save-studio-dungeons:row.complete')}
           </Button>

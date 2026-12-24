@@ -6,3 +6,15 @@
   min-height: 0;
   padding: var(--space-md);
 }
+
+.save-studio__checks-name {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.save-studio__checks-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

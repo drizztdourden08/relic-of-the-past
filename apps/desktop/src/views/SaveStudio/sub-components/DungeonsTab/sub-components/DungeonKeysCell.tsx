@@ -14,6 +14,8 @@ const DungeonKeysCell = ({ total, ...edit }: DungeonKeysCellProps) => {
 
   return (
     <NumberField
+      className="save-studio__dungeons-keys"
+      size="sm"
       value={held.value}
       min={0}
       max={MAX_SMALL_KEYS}

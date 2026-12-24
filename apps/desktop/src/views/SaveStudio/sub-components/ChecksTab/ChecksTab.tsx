@@ -6,8 +6,9 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
 import { useCheckRows } from './behavior/useCheckRows';
-import { CHECKS_COLUMNS, STATE_PATH, WRITE_PATH } from './ChecksTab.constants';
+import { CHECKS_COLUMNS, NAME_PATH, STATE_PATH, WRITE_PATH } from './ChecksTab.constants';
 import type { CheckRowModel } from './ChecksTab.type';
+import { CheckNameCell } from './sub-components/CheckNameCell';
 import { ChecksBulkBar } from './sub-components/ChecksBulkBar';
 import { CheckStateCell } from './sub-components/CheckStateCell';
 import { CheckWriteCell } from './sub-components/CheckWriteCell';
@@ -22,6 +23,7 @@ const ChecksTab = ({ block, readOnly, change, onGoTo }: StudioTabProps) => {
   const { schema, clauses, setClauses, search, setSearch, rows } = useCheckRows(block);
   const renderCell = useCallback((row: CheckRowModel, path: string): ReactNode | undefined => {
     if (path === STATE_PATH) return <CheckStateCell row={row} block={block} readOnly={readOnly} change={change} />;
+    if (path === NAME_PATH) return <CheckNameCell row={row} />;
     if (path === WRITE_PATH) return <CheckWriteCell row={row} onGoTo={onGoTo} />;
     return undefined;
   }, [block, readOnly, change, onGoTo]);
