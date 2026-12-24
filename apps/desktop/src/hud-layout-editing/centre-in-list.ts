@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-const PANEL_BODY = '.side-panel__body';
+import { PANEL_BODY } from './centre-in-list.constants';
 
 const scrolls = (element: HTMLElement): boolean =>
   element.scrollHeight - element.clientHeight > 1 && ['auto', 'scroll'].includes(getComputedStyle(element).overflowY);
