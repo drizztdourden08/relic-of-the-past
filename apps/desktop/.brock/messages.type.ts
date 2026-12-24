@@ -2709,8 +2709,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:name-layers.layers': Record<never, never>;
     'data-manager:name-layers.pack-meta': { count: number; found: string | number };
     'data-manager:name-layers.pack-missing': Record<never, never>;
-    'data-manager:name-layers.raise': Record<never, never>;
-    'data-manager:name-layers.remove': Record<never, never>;
+    'data-manager:name-layers.raise': { name: string | number };
+    'data-manager:name-layers.remove': { name: string | number };
     'data-manager:name-layers.no-set': Record<never, never>;
     'data-manager:name-layers.set-meta': Record<never, never>;
     'data-manager:name-layers.add': Record<never, never>;

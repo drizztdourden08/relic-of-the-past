@@ -13,10 +13,14 @@ type PackedName = { text: string; title: string };
 
 type PackedNames = ReadonlyMap<string, PackedName>;
 
-type LayeredNames = { names: SetNames; packed: PackedNames };
+type LayeredNames = {
+  names: SetNames;
+  shown: SetNames; // what the game writes: the applied packs over the names of the set
+  packed: PackedNames;
+};
 
 type LoadedPacks = { ids: string; packs: NamePack[] };
 
 type PackSwitchState = 'idle' | 'busy' | 'failed';
 
-export type { LanguagePackParams, LayeredNames, LoadedPacks, PackChoice, PackSwitchState, PackedName };
+export type { LanguagePackParams, LayeredNames, LoadedPacks, PackChoice, PackSwitchState, PackedName, PackedNames };

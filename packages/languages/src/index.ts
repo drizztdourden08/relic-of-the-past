@@ -19,7 +19,7 @@ export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
-  fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
+  fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
   isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
   originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
   setHasChangedName, strangeLetters, undoTextChange,

@@ -19,10 +19,12 @@ const LayerList = ({ packs, order, setName, setBase, coverage, titleOf, onAdd, o
             actionVisibility="always"
             action={(
               <Inline gap="xs">
-                <IconButton variant="ghost" size="sm" label={t('data-manager:name-layers.raise')} disabled={at === 0} onClick={() => onRaise(id)}>
+                <IconButton variant="ghost" size="sm" label={t('data-manager:name-layers.raise', { name: titleOf(id) })}
+                  disabled={at === 0} onClick={() => onRaise(id)}>
                   <Icon name="arrow-up" />
                 </IconButton>
-                <IconButton variant="ghost" size="sm" label={t('data-manager:name-layers.remove')} onClick={() => onRemove(id)}>
+                <IconButton variant="ghost" size="sm" label={t('data-manager:name-layers.remove', { name: titleOf(id) })}
+                  onClick={() => onRemove(id)}>
                   <Icon name="x" />
                 </IconButton>
               </Inline>
