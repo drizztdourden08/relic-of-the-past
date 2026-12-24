@@ -9,6 +9,12 @@
     "paths": {
       "@app/*": [
         "./src/*"
+      ],
+      "vite-plugin-node-polyfills/shims": [
+        "./node_modules/vite-plugin-node-polyfills/shims"
+      ],
+      "vite-plugin-node-polyfills/shims/*": [
+        "./node_modules/vite-plugin-node-polyfills/shims/*"
       ]
     }
   },
