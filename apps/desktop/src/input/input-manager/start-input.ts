@@ -19,6 +19,7 @@ const startInput = (m: InputManager): void => {
 
   window.addEventListener('keydown', m.onKeyDown);
   window.addEventListener('keyup', m.onKeyUp);
+  window.addEventListener('blur', m.onWindowBlur);
   document.documentElement.addEventListener('keydown', m.guardEmscriptenKeys);
   document.documentElement.addEventListener('keypress', m.guardEmscriptenKeys);
 

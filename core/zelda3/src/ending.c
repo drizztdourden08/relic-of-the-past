@@ -2485,8 +2485,8 @@ void EndSequence_32() {  // 8ebc6d
   music_control = 0x22;
   CGWSEL_copy = 0;
   CGADSUB_copy = 162;
-  // real zelda does 0x12 here but this seems to work too
-  zelda_ppu_write(BG2SC, 0x13);
+  // BG2 is one screen wide until the scroll reaches 0xc00, so the sun's screen is not drawn beside the mountains.
+  zelda_ppu_write(BG2SC, 0x12);
   COLDATA_copy0 = 0x3f;
   COLDATA_copy1 = 0x5f;
   COLDATA_copy2 = 0x9f;

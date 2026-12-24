@@ -22,13 +22,11 @@
 static void WorldMap_AddSprite(int spr, uint8 big, uint8 flags, uint8 ch, uint16 x, uint16 y);
 static bool WorldMap_CalculateOamCoordinates(Point16U *pt);
 
-// Table-driven markers (flute destinations, dungeon prizes) are calibrated for the native
-// frame's edge at 0; a wide/tall view's Mode 7 background samples further out automatically
-// (same matrix, more columns/rows), so these need the same shift or they land short of where
-// the background now starts. WorldMap_HandleSprites' own markers (Link's live position, the
-// mirror-return marker) track the panning camera directly instead, and must NOT get this —
-// applying it there overshoots past the correct spot.
+// The flute map's markers, moved by the wide and tall budgets. Skipped while the map frame has its own
+// fixed size (GameHook_FluteMapHoldsMapFrame), where a marker already lands on its spot.
 static void WorldMap_ShiftMarkerForWideView(Point16U *pt) {
+  if (GameHook_FluteMapHoldsMapFrame())
+    return;
   pt->x += (uint16)g_oam_wide_budget;
   pt->y += (uint16)g_oam_tall_budget;
 }
@@ -1514,7 +1512,7 @@ static bool WorldMap_CalculateOamCoordinates(Point16U *pt) {  // 8ac39f
     uint16 t10 = ((t8 >> 8) * 45) + t9;
     uint16 t11 = below2 ? 0x80 - t10 : t10 + 0x80;
     uint16 xval = t11 - BG1HOFS_copy2;
-    int xt = enhanced_features0 & kFeatures0_ExtendScreen64 ? 0x48 : 0;
+    int xt = enhanced_features0 & kFeatures0_ExtendScreen64 ? GameHook_WorldMapMarkerSideReach() : 0;
     if ((uint16)(xval + 0x80 + xt) >= (0x100 + xt * 2))
       return false;
     pt->x = xval + 0x81;

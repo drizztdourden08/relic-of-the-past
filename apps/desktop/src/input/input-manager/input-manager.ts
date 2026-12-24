@@ -15,6 +15,7 @@ import { guardKeys } from './guard-keys';
 import { keyDown } from './key-down';
 import { keyUp } from './key-up';
 import { pollFrame } from './poll-frame';
+import { releaseKeysOnBlur } from './release-keys-on-blur';
 import { connectedGamepadKeys } from './connected-gamepad-keys';
 import { touchPadAllowed } from '../touch-pad/touch-pad-allowed';
 import { cycleActiveProfile } from './cycle-active-profile';
@@ -77,6 +78,7 @@ class InputManager {
   guardEmscriptenKeys = (e: KeyboardEvent): void => guardKeys(this, e);
   onKeyDown = (e: KeyboardEvent): void => keyDown(this, e);
   onKeyUp = (e: KeyboardEvent): void => keyUp(this, e);
+  onWindowBlur = (): void => releaseKeysOnBlur(this);
   pollLoop = (): void => pollFrame(this);
 
   setInputSuppressed(suppressed: boolean): void {

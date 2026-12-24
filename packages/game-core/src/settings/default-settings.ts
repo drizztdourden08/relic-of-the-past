@@ -170,6 +170,7 @@ const DEFAULT_SETTINGS: GameSettings = {
     environmentalEffects: true,
   },
   hapticsEnabled: true,
+  inputWhileUnfocused: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,

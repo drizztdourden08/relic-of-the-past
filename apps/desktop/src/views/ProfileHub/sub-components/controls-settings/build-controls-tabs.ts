@@ -4,6 +4,7 @@ import type { ControlsTabDef } from '@drizztdourden08/brock-input/renderer';
 import { remapAssignments } from '@rotp/input-mapping';
 import { openSetting } from '@app/settings-nav/open-setting';
 import { assignmentLabel } from './assignment-label';
+import { backgroundInputTab } from './background-input-tab';
 import { cheatActionDefs } from './cheat-action-defs';
 import { shortcutActionDefs } from './shortcut-action-defs';
 import { snesActionDefs } from './snes-action-defs';
@@ -30,7 +31,7 @@ const modernTab = ({ assignments, onChange, t }: BuildControlsTabsArgs, disabled
 });
 
 const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef[] => {
-  const { scheme, experimental, cheatsEnabled, hapticsEnabled, touch, mobile, onChange, cheatsOffMessage, t, text } = args;
+  const { scheme, experimental, cheatsEnabled, hapticsEnabled, inputWhileUnfocused, touch, mobile, onChange, cheatsOffMessage, t, text } = args;
   return [
     {
       id: 'controls',
@@ -67,7 +68,7 @@ const buildControlsTabs = (args: BuildControlsTabsArgs): readonly ControlsTabDef
       kind: 'options',
       haptics: { enabled: hapticsEnabled, onChange: (enabled) => onChange({ hapticsEnabled: enabled }) },
     },
-    ...(mobile ? [touchTab({ touch, onChange }, t)] : []),
+    ...(mobile ? [touchTab({ touch, onChange }, t)] : [backgroundInputTab({ inputWhileUnfocused, onChange }, t)]),
   ];
 };
 

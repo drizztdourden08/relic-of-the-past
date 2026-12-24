@@ -235,6 +235,7 @@
   "settings-sections.label.hud-mode": "HUD",
   "settings-sections.label.hud-ratio": "Proporção do HUD",
   "settings-sections.label.hud-style": "Estilo do HUD",
+  "settings-sections.label.input-while-unfocused": "Entrada do controle sem foco",
   "settings-sections.label.item-sheen": "Brilho de itens",
   "settings-sections.label.ja-file-select-style": "Estilo japonês de seleção de arquivo",
   "settings-sections.label.linear-filtering": "Filtro linear",
