@@ -13,7 +13,7 @@ const NameFitPreview = (props: NameFitPreviewProps) => {
       <SectionHeader title={words.title} subtitle={line?.title} />
       {line === null ? <EmptyState message={words.noLines} size="sm" /> : (
         <>
-          <PreviewView blocks={line.blocks} terms={terms} metrics={metrics} sheet={sheet} />
+          <PreviewView blocks={line.blocks} terms={terms} metrics={metrics} sheet={sheet} words={words.screen} />
           <Flex gap="sm" align="center" wrap>
             <Status tone={line.tone}>{line.status}</Status>
             <Text as="span" variant="caption" tone="muted">{position}</Text>

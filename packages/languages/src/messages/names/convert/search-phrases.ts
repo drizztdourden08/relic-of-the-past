@@ -4,33 +4,43 @@ import type { FormId, NameValue } from '../../variables/types';
 import { BASE_FORM, MENU_FORM } from '../grammar/grammar.constants';
 import type { GrammarRules } from '../grammar/grammar.type';
 import type { NameEntry, NameIndex } from '../resolve/name-index.type';
-import { EVERYDAY_WORD_KEYS } from './convert.constants';
+import { isTextSpelling } from '../resolve/text-spelling';
+import { EVERYDAY_WORD_KEYS, WORD_GAP } from './convert.constants';
 import type { SearchPhrase } from './convert.type';
 
-const formIdsOf = (value: NameValue, rules: GrammarRules): Set<FormId> => {
-  const formIds = new Set([BASE_FORM, ...rules.forms.map((form) => form.id), ...Object.keys(value.forms ?? {})]);
-  formIds.delete(MENU_FORM);
-  return formIds;
+const formIdsOf = (value: NameValue, rules: GrammarRules): FormId[] => {
+  const ids = new Set([BASE_FORM, ...rules.forms.map((form) => form.id), ...Object.keys(value.forms ?? {})]);
+  return [...ids].filter((form) => form !== MENU_FORM && !isTextSpelling(form));
 };
 
 const formText = (value: NameValue, form: FormId, rules: GrammarRules): string | null => (
   form === BASE_FORM ? value.base : (value.forms?.[form] ?? rules.derive(value, form))
 );
 
+const textsOf = (value: NameValue, rules: GrammarRules): Map<string, FormId> => {
+  const texts = new Map<string, FormId>();
+  for (const form of formIdsOf(value, rules)) {
+    const text = formText(value, form, rules);
+    if (text !== null && !texts.has(text) && isSearchablePhrase(text)) texts.set(text, form);
+  }
+  return texts;
+};
+
 const phrasesOf = (entry: NameEntry, rules: GrammarRules): SearchPhrase[] => {
   const value = entry.baseline ?? entry.layers[0]?.value;
   if (!value) return [];
   const { key } = entry.declaration;
-
-  const seen = new Set<string>();
-  const phrases: SearchPhrase[] = [];
-  for (const form of formIdsOf(value, rules)) {
-    const text = formText(value, form, rules);
-    if (text === null || seen.has(text) || !isSearchablePhrase(text)) continue;
-    seen.add(text);
-    phrases.push({ key, form, text, everydayWord: EVERYDAY_WORD_KEYS.has(key) });
-  }
-  return phrases;
+  const texts = textsOf(value, rules);
+  const shared = {
+    key,
+    spellings: new Set(texts.keys()),
+    severalWords: WORD_GAP.test(value.base),
+    everydayWord: EVERYDAY_WORD_KEYS.has(key),
+  };
+  const base = value.base.toLowerCase();
+  return [...texts].map(([text, form]) => ({
+    ...shared, form, text, nameAt: Math.max(0, text.toLowerCase().indexOf(base)),
+  }));
 };
 
 const searchPhrases = (index: NameIndex, rules: GrammarRules): SearchPhrase[] => (

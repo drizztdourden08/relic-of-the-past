@@ -1,0 +1,19 @@
+/* @layer renderer-components @kind style */
+.pack-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.pack-header__fields {
+  display: grid;
+  align-items: start;
+  gap: var(--space-sm) var(--space-md);
+  grid-template-columns: 2fr 1fr var(--size-128) 3fr;
+}
+
+@container names-pack (max-width: 1100px) {
+  .pack-header__fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}

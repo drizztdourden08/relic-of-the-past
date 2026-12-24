@@ -11,7 +11,7 @@ const NamesPane = (props: NamesPaneProps) => {
   const [query, setQuery] = useState('');
   const used = useMemo(() => countVariableUses(dialogue), [dialogue]);
   const all = useMemo(
-    () => nameRowsOf({ index: names.index, rules: names.rules, used, problems: NO_PROBLEMS }),
+    () => nameRowsOf({ index: names.index, rules: names.rules, used, problems: NO_PROBLEMS, found: null }),
     [names, used],
   );
   const rows = useMemo(() => filterNameRows(all, { ...NAME_FILTER, query }), [all, query]);

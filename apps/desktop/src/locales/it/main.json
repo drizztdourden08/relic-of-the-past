@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "File ROM non trovato: {file}",
+  "unsaved.message": "L'editor delle lingue ha del testo non salvato.",
+  "unsaved.detail": "Non c'era spazio per una copia. Se chiudi ora, quel testo va perso.",
+  "unsaved.stay": "Torna indietro",
+  "unsaved.leave": "Chiudi comunque",
   "documents.tooLarge": "Il file è più grande di quanto un pacchetto consenta",
   "hub.signIn.cannotStore": "Questo sistema non può conservare un accesso in forma cifrata.",
   "hub.token.noContext": "L'archivio degli accessi non è ancora pronto.",

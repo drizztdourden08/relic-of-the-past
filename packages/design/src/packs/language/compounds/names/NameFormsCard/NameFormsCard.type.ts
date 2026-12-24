@@ -4,6 +4,7 @@ type NameFormRow = {
   label: string;
   derived: string;
   override: string | null;
+  problem?: string;
 };
 
 type NameFormsCardWords = {

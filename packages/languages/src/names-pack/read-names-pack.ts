@@ -1,39 +1,26 @@
 /* @layer shared-storage @kind logic */
 import { NAMES_FILES } from '@rotp/hub-contracts';
-import { isZip, unzip } from '@rotp/roms';
-import type { ArchiveEntry } from '@rotp/roms';
-import { isNamePack } from './is-name-pack';
+import { isZip } from '@rotp/roms';
+import { checkedPack } from './checked-pack';
+import { NamesPackError } from './names-pack-error';
+import { MAX_NAMES_FILE_BYTES } from './names-pack.constants';
 import type { NamePackFile } from './names-pack.type';
-import { MAX_REPORTED } from './read-names-pack.constants';
-import { validateNamesPack } from './validate-names-pack';
+import { readPackEntries } from './read-pack-entries';
 
-const readEntries = async (bytes: Uint8Array): Promise<ArchiveEntry[]> => {
-  if (!isZip(bytes)) throw new Error('That file is not a names pack. A .rnames file is an archive, and this one is not.');
+const parseNames = (names: Uint8Array | null): unknown => {
+  if (names === null) throw new NamesPackError('not-a-pack', `This archive has no ${NAMES_FILES.names}, so it is not a names pack.`);
   try {
-    return await unzip(bytes);
+    return JSON.parse(new TextDecoder().decode(names)) as unknown;
   } catch {
-    throw new Error('This names pack could not be opened. The archive appears to be incomplete or damaged.');
-  }
-};
-
-const parseNames = (entry: ArchiveEntry | undefined): unknown => {
-  if (!entry) throw new Error(`This archive has no ${NAMES_FILES.names}, so it is not a names pack.`);
-  try {
-    return JSON.parse(new TextDecoder().decode(entry.bytes)) as unknown;
-  } catch {
-    throw new Error(`This pack's ${NAMES_FILES.names} is not valid JSON. The file may be damaged.`);
+    throw new NamesPackError('damaged', `This pack's ${NAMES_FILES.names} is not valid JSON.`);
   }
 };
 
 const readNamePack = async (bytes: Uint8Array): Promise<NamePackFile> => {
-  const entries = await readEntries(bytes);
-  const parsed = parseNames(entries.find((entry) => entry.name === NAMES_FILES.names));
-  if (!isNamePack(parsed)) {
-    const found = validateNamesPack(parsed).slice(0, MAX_REPORTED).map((issue) => `${issue.path}: ${issue.message}`);
-    throw new Error(`This names pack cannot be used. ${found.join('; ')}`);
-  }
-  const license = entries.find((entry) => entry.name === NAMES_FILES.license);
-  return { pack: parsed, license: license ? new TextDecoder().decode(license.bytes) : '' };
+  if (bytes.length > MAX_NAMES_FILE_BYTES) throw new NamesPackError('too-large', 'This names pack is too large.');
+  if (!isZip(bytes)) throw new NamesPackError('not-a-pack', 'That file is not a names pack.');
+  const { names, license } = await readPackEntries(bytes);
+  return { pack: checkedPack(parseNames(names)), license: license === null ? '' : new TextDecoder().decode(license) };
 };
 
 export { readNamePack };

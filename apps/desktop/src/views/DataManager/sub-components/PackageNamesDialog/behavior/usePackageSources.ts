@@ -4,7 +4,6 @@ import { useT } from '@drizztdourden08/brock-react';
 import type { LanguageSet } from '@rotp/languages';
 import { getLanguageSet } from '@app/storage/languages-store';
 import type { PackageSourcesParams } from '../PackageNamesDialog.type';
-import { canPackage } from './can-package';
 import { withExtraSet } from './with-extra-set';
 
 const usePackageSources = ({ open, setId, setTitle }: PackageSourcesParams) => {
@@ -27,7 +26,7 @@ const usePackageSources = ({ open, setId, setTitle }: PackageSourcesParams) => {
 
   const addSet = useCallback((id: string) => {
     void getLanguageSet(id).then((next) => {
-      if (next && canPackage(next)) setExtraSets((prev) => withExtraSet(prev, id, next));
+      if (next) setExtraSets((prev) => withExtraSet(prev, id, next));
     }).catch(() => undefined);
   }, []);
   const removeSet = useCallback((id: string) => setExtraSets((prev) => prev.filter((one) => one.id !== id)), []);

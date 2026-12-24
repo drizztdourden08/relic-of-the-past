@@ -16,7 +16,7 @@ const actorFacts = (row: TriggerSourceRow & { by: 'actor' }): TriggerFacts => {
     by: 'actor',
     who: primary === undefined ? '' : nameOf(primary),
     where: '',
-    nativeKey: `type ${hex(row.spriteType)}`,
+    native: { kind: 'type', code: hex(row.spriteType) },
     alsoNames: candidates
       .filter((actor) => actor.id !== primary?.id)
       .map(nameOf)
@@ -31,7 +31,7 @@ const itemFacts = (row: TriggerSourceRow & { by: 'item' }): TriggerFacts => {
     ...NO_FACTS,
     by: 'item',
     who: record === undefined ? '' : nameOf(record),
-    nativeKey: `pickup ${hex(row.itemId)}`,
+    native: { kind: 'pickup', code: hex(row.itemId) },
     citation: row.source,
   };
 };
@@ -41,18 +41,16 @@ const recordlessFacts = (row: TriggerSourceRow): TriggerFacts => {
     return {
       ...NO_FACTS,
       by: 'follower',
-      who: 'the companion walking behind the player',
-      nativeKey: `companion ${hex(row.followerId)}`,
+      native: { kind: 'companion', code: hex(row.followerId) },
       citation: row.source,
     };
   }
   if (row.by === 'engine') {
-    return { ...NO_FACTS, by: 'engine', who: row.site, citation: row.source };
+    return { ...NO_FACTS, by: 'engine', native: { kind: 'code', code: row.site }, citation: row.source };
   }
   return {
     ...NO_FACTS,
     by: 'cursor-frame',
-    who: 'the prompt renderer, redrawing its selection marker',
     citation: row.source,
   };
 };
@@ -62,9 +60,8 @@ const placeFacts = (row: TriggerSourceRow): TriggerFacts => {
     return {
       ...NO_FACTS,
       by: 'place',
-      who: 'a readable marker',
       where: gameIdLabel({ kind: 'overworld', screen: row.areaId }),
-      nativeKey: `area ${hex(row.areaId)}`,
+      native: { kind: 'area', code: hex(row.areaId) },
       citation: row.source,
     };
   }
@@ -72,9 +69,8 @@ const placeFacts = (row: TriggerSourceRow): TriggerFacts => {
   return {
     ...NO_FACTS,
     by: 'room',
-    who: 'remote speech, heard on a floor marker',
     where: gameIdLabel({ kind: 'room', room: row.roomId }),
-    nativeKey: `room ${hex(row.roomId)}`,
+    native: { kind: 'room', code: hex(row.roomId) },
     citation: row.source,
   };
 };

@@ -18,6 +18,7 @@ import app_pl_hud from '../../src/locales/pl/hud.json';
 import app_pl_i18n from '../../src/locales/pl/i18n.json';
 import app_pl_input from '../../src/locales/pl/input.json';
 import app_pl_language_editor from '../../src/locales/pl/language-editor.json';
+import app_pl_language_names from '../../src/locales/pl/language-names.json';
 import app_pl_msu_studio from '../../src/locales/pl/msu-studio.json';
 import app_pl_msu from '../../src/locales/pl/msu.json';
 import app_pl_nav_labels from '../../src/locales/pl/nav-labels.json';
@@ -106,6 +107,7 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'i18n', kind: 'app', messages: app_pl_i18n },
   { locale: 'pl', namespace: 'input', kind: 'app', messages: app_pl_input },
   { locale: 'pl', namespace: 'language-editor', kind: 'app', messages: app_pl_language_editor },
+  { locale: 'pl', namespace: 'language-names', kind: 'app', messages: app_pl_language_names },
   { locale: 'pl', namespace: 'msu-studio', kind: 'app', messages: app_pl_msu_studio },
   { locale: 'pl', namespace: 'msu', kind: 'app', messages: app_pl_msu },
   { locale: 'pl', namespace: 'nav-labels', kind: 'app', messages: app_pl_nav_labels },

@@ -1,12 +1,10 @@
 /* @layer shared-storage @kind logic */
 import type { FileStore } from '@drizztdourden08/brock-core';
-import { STORE_LIMITS } from '@rotp/hub-contracts';
 import { readNamePack } from '../read-names-pack';
 import { pickFreePackId } from './pick-free-pack-id';
 import { saveNamesPack } from './save-names-pack';
 
 const importNamesPack = async (files: FileStore, bytes: Uint8Array): Promise<{ id: string }> => {
-  if (bytes.length > STORE_LIMITS.packBytes.names) throw new Error('This names pack is too large to import.');
   const { pack, license } = await readNamePack(bytes);
   const id = await pickFreePackId(files, pack.id);
   await saveNamesPack(files, { ...pack, id }, license);

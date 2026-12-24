@@ -4,6 +4,8 @@ import type { LanguageFamily } from '../messages/names';
 
 type FamilyNames = Record<string, NameValue>;
 
+type PackLanguage = { key: string; label: string; family?: LanguageFamily };
+
 type NamePack = {
   format: 1;
   id: string;
@@ -12,8 +14,9 @@ type NamePack = {
   version: string;
   description: string;
   source?: string;
+  languages: PackLanguage[];
   declares: NameDeclaration[];
-  values: Partial<Record<LanguageFamily, FamilyNames>>;
+  values: Record<string, FamilyNames>;
 };
 
 type NamePackMeta = Pick<NamePack, 'id' | 'title' | 'author' | 'version' | 'description' | 'source'>;
@@ -24,4 +27,4 @@ type NamePackFile = { pack: NamePack; license: string };
 
 type PackScope = 'changed' | 'all';
 
-export type { FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackScope };
+export type { FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, PackLanguage, PackScope };

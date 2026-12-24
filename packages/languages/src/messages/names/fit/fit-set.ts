@@ -4,6 +4,8 @@ import { changedMenuText } from '../menu/changed-menu-text';
 import { fitEntry } from './fit-entry';
 import { fitMenuName } from './fit-menu-name';
 import type { FitContext, FitResult } from './fit.type';
+import { fontReader } from './font-reader';
+import { writableIndex } from './writable-index';
 
 const menuResults = (ctx: FitContext): FitResult[] => {
   const results: FitResult[] = [];
@@ -20,12 +22,13 @@ const menuResults = (ctx: FitContext): FitResult[] => {
   return results;
 };
 
-const fitSet = (set: LanguageSet, ctx: FitContext): FitResult[] => [
-  ...set.dialogue
-    .map((entry) => fitEntry({ ...ctx, entryId: entry.id, tokens: entry.tokens }))
+const fitSet = (set: LanguageSet, ctx: FitContext): FitResult[] => {
+  const index = writableIndex(ctx.index, fontReader(ctx.metrics));
+  const lines = set.dialogue
+    .map((entry) => fitEntry({ ...ctx, index, entryId: entry.id, tokens: entry.tokens }))
     .filter((fit) => fit.changed)
-    .map((fit) => fit.result),
-  ...menuResults(ctx),
-];
+    .map((fit) => fit.result);
+  return [...lines, ...menuResults(ctx)];
+};
 
 export { fitSet };

@@ -7,7 +7,7 @@ const partsOf = (token: Token): (string | number)[] => {
   if (token.t === 'break') return ['b', token.row];
   if (token.t === 'cmd') return ['c', token.name, token.param ?? -1];
   if (token.t === 'var') return ['v', token.name, token.slot ?? -1];
-  return ['r', token.key];
+  return ['r', token.key, token.form ?? '', token.casing ?? ''];
 };
 
 const signatureOf = (tokens: Token[]): string => (

@@ -4,6 +4,7 @@ import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { GlossaryTerm, Token } from '@rotp/languages';
 import type { LanguageConfig } from '@rotp/asset-extraction';
 import { paramValuesFor } from './code-params';
+import { codeWordsOf } from './code-words';
 import { BRACKETED, CODE_ORDER, SECTION_OF_CODE } from './insert-menu.constants';
 import type { InsertChoice, InsertGroup, InsertOption, SectionId } from './insert-menu.type';
 
@@ -24,25 +25,24 @@ const makeToken = (name: string, choice: string | null): Token => {
 const numericChoices = (values: number[]): InsertChoice[] =>
   values.map((value) => ({ value: String(value), label: String(value) }));
 
-const codeOption = (name: string, cfg: LanguageConfig): InsertOption | null => {
+const codeOption = (t: I18n['t'], name: string, cfg: LanguageConfig): InsertOption | null => {
   const info = codeInfoFor(name);
   if (!info || !info.offerInMenu || info.risk === 'dangerous') return null;
   const values = paramValuesFor(name, cfg);
   const needsChoice = values !== null;
   return {
     id: `code-${name}`,
-    label: info.label,
-    description: info.description,
+    ...codeWordsOf(t, name),
     needsChoice,
     choices: values ? numericChoices(values) : [],
     make: (choice) => makeToken(name, needsChoice ? choice : null),
   };
 };
 
-const codeOptionsFor = (section: SectionId, cfg: LanguageConfig): InsertOption[] => (
+const codeOptionsFor = (t: I18n['t'], section: SectionId, cfg: LanguageConfig): InsertOption[] => (
   CODE_ORDER
     .filter((name) => SECTION_OF_CODE[name] === section)
-    .map((name) => codeOption(name, cfg))
+    .map((name) => codeOption(t, name, cfg))
     .filter((option): option is InsertOption => option !== null)
 );
 
@@ -78,10 +78,10 @@ const buildInsertGroups = (t: I18n['t'], cfg: LanguageConfig, glossary: Glossary
   {
     id: 'values',
     heading: t('language-editor:insert.heading.values'),
-    options: [...codeOptionsFor('values', cfg), glossaryOption(t, glossary)],
+    options: [...codeOptionsFor(t, 'values', cfg), glossaryOption(t, glossary)],
   },
-  { id: 'pacing', heading: t('language-editor:insert.heading.pacing'), options: codeOptionsFor('pacing', cfg) },
-  { id: 'layout', heading: t('language-editor:insert.heading.layout'), options: codeOptionsFor('layout', cfg) },
+  { id: 'pacing', heading: t('language-editor:insert.heading.pacing'), options: codeOptionsFor(t, 'pacing', cfg) },
+  { id: 'layout', heading: t('language-editor:insert.heading.layout'), options: codeOptionsFor(t, 'layout', cfg) },
   { id: 'icons', heading: t('language-editor:insert.heading.icons'), options: glyphOptions(t, cfg) },
 ];
 

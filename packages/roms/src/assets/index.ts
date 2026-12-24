@@ -5,6 +5,7 @@ export { load } from './load';
 export { readJapaneseGraphics } from './read-japanese-graphics';
 export { readRomBytes } from './read-rom-bytes';
 export { readSupplementRoms } from './read-supplement-roms';
+export { changeText, clearRebuildMarks, markForRebuild, rebuildDir, rebuildMarks } from './rebuild';
 export { removeJapaneseGraphics } from './remove-japanese-graphics';
 export { removeSidecar } from './remove-sidecar';
 export { sidecarName } from './sidecar-name';

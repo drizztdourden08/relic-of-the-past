@@ -5,6 +5,7 @@ export { buildJapaneseEntry } from './japanese/entry/build-japanese-entry';
 export { drawsJapaneseText } from './japanese/text/draws-japanese-text';
 export { encodeForCore } from './japanese/text/encode-for-core';
 export { glyphToChar } from './japanese/text/glyph-to-char';
+export { japaneseGlyphOf } from './japanese/text/japanese-glyph-of';
 export { JAPANESE_TEXT_FLAG } from './japanese/text/core-encoding.constants';
 export { GLYPH_LIMIT as JAPANESE_GLYPH_LIMIT } from './japanese/text/japanese-charset.constants';
 export type { ExtractedJapaneseLanguage, JapanesePackedEntry } from './japanese/entry/japanese-entry.type';

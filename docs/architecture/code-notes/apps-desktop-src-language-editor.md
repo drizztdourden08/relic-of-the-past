@@ -41,9 +41,15 @@ Exports the open set as `.rlang` through the platform's save path: a save dialog
 
 One language set's font as React state. The read is memoised in `load-set-font`; the returned object is memoised because consumers feed `sheet` and `metrics` straight into the dependency list of a canvas redraw effect. Passing `base` (the set's base language code) when the set is already loaded saves a second read.
 
+## apps/desktop/src/language-editor/behavior/persistence/
+
+An edit that is not on disk yet lives in `pendingSets`, and in localStorage when the window goes away or a save fails. The stored copy holds only what differs from the set on disk: the changed lines, the changed parts and the names of removed parts. It is merged onto the set on disk when the set opens again, or before a profile starts. A copy that holds the whole set is still read, and is still written when the set on disk is not known.
+
+`keepText` records every key that could not be stored. The studio header says so, and `useLeaveGuard` holds the window open so the main process can ask first.
+
 ## apps/desktop/src/language-editor/behavior/useSetPersistence.ts
 
-Debounced whole set persistence. A write is expensive (it recompiles every cached asset blob), so an edit only records a snapshot and the write waits for `SAVE_DEBOUNCE_MS` of quiet. `revision` counts edits and `persisted` holds the revision the last completed write carried, so an edit landing mid write is armed again instead of clobbered. `epoch` does the same for a set swap: a write whose set was swapped out meanwhile drops its result. `runRef` breaks the arm and run cycle: the timer reaches the latest `run` through it. A failed write stays dirty, and the next edit or `saveNow` arms the write again. After unmount no timer fires again, so a newer edit is persisted at once, and unmounting flushes a pending edit so it is never lost. `markEdited` records a snapshot and restarts the quiet period; `reset` takes a freshly loaded set (or none) as the new baseline, dropping pending writes; `saveNow` with a write already in flight returns at once, and that write or its next arm carries the newest snapshot.
+Debounced whole set persistence. A write marks every ROM for a rebuild and asks for one, so an edit only records a snapshot and the write waits for `SAVE_DEBOUNCE_MS` of quiet. `revision` counts edits and `persisted` holds the revision the last completed write carried, so an edit landing mid write is armed again instead of clobbered. `epoch` does the same for a set swap: a write whose set was swapped out meanwhile drops its result. `runRef` breaks the arm and run cycle: the timer reaches the latest `run` through it. A failed write stays dirty, and the next edit or `saveNow` arms the write again. After unmount no timer fires again, so a newer edit is persisted at once, and unmounting flushes a pending edit so it is never lost. `markEdited` records a snapshot and restarts the quiet period; `reset` takes a freshly loaded set (or none) as the new baseline, dropping pending writes; `saveNow` waits for the writes in line and then for the rebuild of the ROMs whose profiles use the set.
 
 ## apps/desktop/src/language-editor/behavior/useTextGroups.ts
 
@@ -396,7 +402,7 @@ The state types of the editor's data layer: what the editor hook hands the UI (t
 
 Every mutation is immutable and marks the set dirty. The structure mode is part of the set, so changing it is an edit like any other. An emptied text value drops the override. `apply` takes a whole set edit in one step; the Names tab uses it for a rename, a conversion and its undo, so the debounced save sees a single new set. `saveNow` flushes a pending debounced write (a Save button, a tab change).
 
-`dirty` means edits exist that the debounced write has not persisted. `saving` means a write is in flight, which also recompiles the asset blobs. `variables` is the set's one substitution list, projected live from the pair it is stored as, so an edit to a term or a menu name shows without a save first. `terms` is every variable that carries text of its own, in the shape the measurement and validation walks take; it is wider than `set.glossary`, because a menu name may be referenced from a line and a walk given only the glossary would fail on it.
+`dirty` means edits exist that the debounced write has not persisted. `saving` means a write is in flight, or the rebuild that `saveNow` waits for. `variables` is the set's one substitution list, projected live from the pair it is stored as, so an edit to a term or a menu name shows without a save first. `terms` is every variable that carries text of its own, in the shape the measurement and validation walks take; it is wider than `set.glossary`, because a menu name may be referenced from a line and a walk given only the glossary would fail on it.
 
 ## apps/desktop/src/language-editor/LanguageEditor.css
 

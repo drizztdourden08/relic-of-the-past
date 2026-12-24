@@ -12,4 +12,12 @@ type NamesFromPatchParams = Pick<NamesFromPatchProps, 'open' | 'onSaved'>;
 
 type Compared = { base: LanguageSet; patch: LanguageSet; found: PatchNames };
 
-export type { Compared, NamesFromPatchParams, NamesFromPatchProps };
+type PatchState = {
+  baseId: string | null;
+  patchId: string | null;
+  compared: Compared | null;
+  picked: ReadonlySet<string>;
+  title: string;
+};
+
+export type { Compared, NamesFromPatchParams, NamesFromPatchProps, PatchState };

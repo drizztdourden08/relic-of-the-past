@@ -9,13 +9,13 @@ interface NameLayersProps {
 
 interface LayerState {
   setName: string | null;
+  setBase: string | null;
   report: LayerReport | null;
   coverage: Record<string, PackCoverage>;
   loading: boolean;
 }
 
 type LayerActionsParams = {
-  packId: string;
   profile: Profile | null;
   order: readonly string[];
   onSetCreated: () => Promise<void>;

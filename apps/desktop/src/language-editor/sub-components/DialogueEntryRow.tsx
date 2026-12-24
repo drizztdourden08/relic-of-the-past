@@ -1,58 +1,45 @@
 /* @layer renderer-components @kind component */
+import { memo } from 'react';
 import { structuralEntry } from '@rotp/languages';
 import { EntryListItem, PreviewView } from '@rotp/design/packs';
-import { EntryEditor } from './EntryEditor';
+import { useEntryRow } from '../behavior/useEntryRow';
+import { LineEditor } from './LineEditor';
 import { LockedEntryCard } from './LockedEntryCard';
 import type { DialogueEntryRowProps } from './DialogueEntryRow.type';
 
-const DialogueEntryRow = (props: DialogueEntryRowProps) => {
+const DialogueEntryRow = memo((props: DialogueEntryRowProps) => {
   const {
-    entry, issues, cfg, glossary, variables, variableIndex, metrics, sheet, layout, draft, view,
-    structureMode, readOnly, onOpen, onClose, onModeChange, onChangeStructureMode,
+    entry, issues, cfg, variableIndex, highlight, words, previewWords, work, open, mode,
+    onOpen, onClose, onModeChange, ...shared
   } = props;
+  const { glossary, metrics, sheet, text } = shared;
+  const { layout, shown } = useEntryRow({ entry, text, work });
 
   const locked = structuralEntry(entry.id);
   if (locked) return <LockedEntryCard id={entry.id} reason={locked.reason} />;
 
-  const open = view.isOpen(entry.id);
-  const mode = view.modeOf(entry.id);
-  const drafted = draft.tokensOf(entry.id);
-  const entryLayout = drafted === null ? layout.layoutFor(entry) : layout.layoutOf(drafted);
-  const editing = open && mode === 'edit' && drafted !== null && cfg !== null;
-
   return (
     <EntryListItem
-      entry={entry}
-      layout={entryLayout}
+      entry={shown}
+      layout={layout}
       variables={variableIndex}
-      issues={issues[entry.id]}
+      issues={issues}
       open={open}
       mode={mode}
       showFacts={false}
-      editor={editing ? (
-        <EntryEditor
-          tokens={drafted}
-          rows={entryLayout.rows}
-          cfg={cfg}
-          glossary={glossary}
-          variables={variables}
-          metrics={metrics}
-          sheet={sheet}
-          structureMode={structureMode}
-          dirty={draft.isDirty(entry.id)}
-          readOnly={readOnly}
-          onChangeTokens={(next) => draft.setTokens(entry.id, next)}
-          onChangeStructureMode={onChangeStructureMode}
-          onSave={() => draft.commit(entry.id)}
-          onCancel={() => draft.cancel(entry.id)}
-        />
+      words={words}
+      unsaved={work.tokens !== null}
+      highlight={highlight}
+      editor={open && mode === 'edit' && cfg !== null ? (
+        <LineEditor {...shared} entry={entry} work={work} rows={layout.rows} cfg={cfg} />
       ) : null}
       preview={open && mode === 'preview' ? (
         <PreviewView
-          blocks={entryLayout.blocks}
+          blocks={layout.blocks}
           terms={glossary}
           metrics={metrics}
           sheet={sheet}
+          words={previewWords}
         />
       ) : null}
       onOpen={onOpen}
@@ -60,6 +47,8 @@ const DialogueEntryRow = (props: DialogueEntryRowProps) => {
       onModeChange={onModeChange}
     />
   );
-};
+});
+
+DialogueEntryRow.displayName = 'DialogueEntryRow';
 
 export { DialogueEntryRow };

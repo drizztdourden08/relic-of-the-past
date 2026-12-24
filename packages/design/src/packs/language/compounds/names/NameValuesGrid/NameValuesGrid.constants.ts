@@ -5,4 +5,6 @@ const GENDERS = ['m', 'f', 'n'] as const;
 
 const NUMBERS = ['sg', 'pl'] as const;
 
-export { GENDERS, NUMBERS, UNSET };
+const GRAMMAR_COLUMN_WIDTH = 176;
+
+export { GENDERS, GRAMMAR_COLUMN_WIDTH, NUMBERS, UNSET };

@@ -1,14 +1,13 @@
 /* @layer renderer-components @kind component */
-import { useCallback } from 'react';
 import { Button, Callout } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
+import { UndoQuestion } from './UndoQuestion';
 import type { ChangeNoticeProps } from './names-pane.type';
 
 const ChangeNotice = (props: ChangeNoticeProps) => {
   const { snapshot, outcome } = props;
   const { undoable, failure, undo, dismiss } = snapshot;
   const t = useT();
-  const handleUndo = useCallback(() => { void undo(); }, [undo]);
 
   if (failure !== null) {
     return (
@@ -27,7 +26,8 @@ const ChangeNotice = (props: ChangeNoticeProps) => {
       tone="info"
       action={(
         <>
-          <Button variant="secondary" size="sm" onClick={handleUndo}>{t('language-editor:change.undo')}</Button>
+          <UndoQuestion snapshot={snapshot} />
+          <Button variant="secondary" size="sm" onClick={undo}>{t('language-editor:change.undo')}</Button>
           <Button variant="quiet" size="sm" onClick={dismiss}>{t('language-editor:change.dismiss')}</Button>
         </>
       )}

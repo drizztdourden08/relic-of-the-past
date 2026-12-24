@@ -18,22 +18,26 @@ export { rnamesInstaller } from './store/install/install-rnames';
 export { factsFor } from './store/manifest/facts-for';
 export { engineVariables } from './messages';
 export {
-  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, checkGlyphs, fitEntry, fitMenuName, fitSet,
-  foldLegacyVariables, inlineName, languageFamily, layerNames, menuNames, nameCatalog, nameText, originalValue,
-  planConversion,
-  resolveNames, rewrapEntry, rulesFor, setHasChangedName, valueText,
+  BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
+  fitJapaneseSet, fitMenuName, fitSet, foldLegacyVariables, fontReader, glyphReaderFor, inlineName, isFoundSpelling,
+  isOtherSpelling, languageFamily, layerNames, menuNames, menuReader, nameCatalog, nameText, namesInDialogue,
+  originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
+  setHasChangedName, strangeLetters, undoTextChange,
+  valueText, withoutBreakCodes, writableIndex,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,
-  GrammarRules, LanguageFamily, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers, NameMatch,
-  NameSource, PackNames, WrapContext,
+  GlyphReader, GrammarRules, LanguageFamily, LayerSet, MatchReason, MenuFit, NameEntry, NameIndex, NameLayer, NameLayers,
+  NamedText, NameMatch, NameSource, PackNames, PackValues, TextChange, WrapContext,
 } from './messages/names';
 export {
-  RNAMES_EXTENSION, buildPresetPacks, isNamePack, namesFromPatchedSet, packFromProposals, packFromSet, readNamePack,
-  validateNamesPack, writeNamePack,
+  LANGUAGE_NAMES, MAX_DESCRIPTION_GLYPHS, MAX_NAME_LENGTH, MAX_TITLE_GLYPHS, NamesPackError, RNAMES_EXTENSION,
+  buildPresetPacks, isNamePack, languageOfCode, namesFromPatchedSet,
+  packFromProposals, packFromSet, packLanguageOf, readNamePack, validateNamesPack, writeNamePack,
 } from './names-pack';
 export type {
-  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackScope, PatchNames, PresetPackFile,
+  FamilyNames, NamePack, NamePackFile, NamePackIssue, NamePackMeta, NameProposal, PackLanguage, PackScope, PatchNames,
+  NamesPackProblem, PresetPackFile,
 } from './names-pack';
 export { isNamePresetId, namePreset, namePresets } from './data/name-presets';
 export {
@@ -55,3 +59,5 @@ export type {
 export type { NameBakeOptions } from './messages';
 export { layerReport, packCoverage, packWithSetValues, setWithPackNames } from './names-pack/layers';
 export type { LayerReport, PackCoverage } from './names-pack/layers';
+export { nameTextIssue } from './names-pack/name-text-issue';
+export type { NameTextIssue } from './names-pack/name-text-issue.type';
