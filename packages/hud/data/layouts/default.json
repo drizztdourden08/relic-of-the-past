@@ -699,31 +699,25 @@
             "kind": "element",
             "id": "magic-bar",
             "element": {
-              "type": "shape",
-              "shape": "magic-bar",
-              "look": "flat",
-              "fill": {
+              "type": "bar",
+              "value": {
                 "from": "data",
-                "expr": "magic_current / magic_max"
+                "expr": "magic_current"
               },
-              "colors": {
-                "fill": "#00d800",
-                "empty": "rgba(16, 16, 16, 0.45)",
-                "rim": "#101010"
+              "max": {
+                "from": "data",
+                "expr": "magic_max"
               },
-              "outline": {
-                "width": 0.5,
-                "steps": [
-                  {
-                    "from": 0,
-                    "color": "rgba(244, 236, 236, 0.85)"
-                  }
-                ]
-              }
+              "fill": "#00d800",
+              "track": "rgba(8, 8, 8, 0.7)",
+              "toward": "right"
             },
             "size": {
               "w": {
-                "px": 69
+                "px": 52
+              },
+              "h": {
+                "px": 2
               }
             }
           }

@@ -886,14 +886,14 @@
             "kind": "element",
             "id": "magic-bar",
             "element": {
-              "type": "shape",
-              "shape": "magic-bar",
-              "look": "flat",
-              "fill": {"from": "data", "expr": "magic_current / magic_max"},
-              "colors": {"fill": "#00d800", "empty": "rgba(16, 16, 16, 0.45)", "rim": "#101010"},
-              "outline": {"width": 0.5, "steps": [{"from": 0, "color": "rgba(244, 236, 236, 0.85)"}]}
+              "type": "bar",
+              "value": {"from": "data", "expr": "magic_current"},
+              "max": {"from": "data", "expr": "magic_max"},
+              "fill": "$magic",
+              "track": "$bar-track",
+              "toward": "right"
             },
-            "size": {"w": {"px": 69}},
+            "size": {"w": {"px": 60}, "h": {"px": 1.6}},
             "visible": {"from": "data", "expr": "magic_max > 0"}
           },
           {
@@ -2958,7 +2958,7 @@
                           ],
                           "size": {"w": {"pct": 41}},
                           "max": {"w": 56},
-                          "min": {"w": {"from": "data", "expr": "44 + 11 * (index == 3) + 2 * (index == 6)"}},
+                          "min": {"w": 45},
                           "margin": {"top": 5.4}
                         }
                       }
