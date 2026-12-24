@@ -54,6 +54,7 @@ interface Placement {
   locations: Record<LocationKey, ItemKey>;
   shopPrices: ShopPriceView;
   pondDemands: PondDemandView;
+  fluteDigSpot?: number;
   spheres: PlacementSphere[];
   stats: PlacementStats;
 }

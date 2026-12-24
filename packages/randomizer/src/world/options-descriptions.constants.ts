@@ -94,6 +94,7 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
   triforce_pieces_extra: { key: 'randomizer-world:desc.triforce_pieces_extra' },
   entrance_shuffle: { key: 'randomizer-world:desc.entrance_shuffle' },
   entrance_shuffle_seed: { key: 'randomizer-world:desc.entrance_shuffle_seed' },
+  flute_dig_spot: { key: 'randomizer-world:desc.flute_dig_spot' },
   restrict_dungeon_item_on_boss: { key: 'randomizer-world:desc.restrict_dungeon_item_on_boss' },
   enemy_health: { key: 'randomizer-world:desc.enemy_health' },
   enemy_damage: { key: 'randomizer-world:desc.enemy_damage' },
