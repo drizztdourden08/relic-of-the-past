@@ -20,7 +20,7 @@ import { withPad } from './with-pad';
 const itemUseTool = defineMcpTool({
   name: MCP_TOOL_NAMES.useItem,
   description: `Uses a Y item the way a player does. item is one of ${ITEM_NAMES.join(', ')}. When it is not the selected `
-    + 'item the tool opens the item menu with Start, moves the cursor with Right until the game reports that item, and '
+    + 'item the tool opens the item menu with Start, moves the cursor the shortest way over the rows and columns of the menu, and '
     + 'closes the menu; the menu is closed again on a failure too. An item Link does not own fails before the menu opens, '
     + 'and so does every item while the Modern HUD style draws the pause menu. It then taps direction to face that way '
     + '(optional), holds Y for frames (3 by default; hold longer for the hookshot or the rods to finish) and runs then '
