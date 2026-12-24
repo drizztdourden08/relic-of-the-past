@@ -482,6 +482,10 @@ jobs:
         shell: bash
         run: "node tooling/vault/check-dataset.mjs"
 
+      - name: "Raise the memory limit of the macOS build"
+        shell: bash
+        run: "echo \"npm_config_node_options=--max-old-space-size=4096\" >> \"$GITHUB_ENV\""
+
       - name: "List the release files to attest"
         id: brock-attest-files
         shell: node {0}

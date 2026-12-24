@@ -33,6 +33,13 @@ node tooling/vault/sync.mjs --force-pull`,
   { name: 'Verify the dataset landed', shell: 'bash', run: 'node tooling/vault/check-dataset.mjs' },
 ];
 
+const macosBuildMemory: WorkflowStep = {
+  name: 'Raise the memory limit of the macOS build',
+  platforms: ['macos'],
+  shell: 'bash',
+  run: 'echo "npm_config_node_options=--max-old-space-size=4096" >> "$GITHUB_ENV"',
+};
+
 const publishStateFormat: WorkflowStep = {
   name: 'Publish the save state format',
   platforms: ['windows'],
@@ -124,7 +131,7 @@ export default defineBrockConfig({
           { name: 'Check the save state format', run: 'node tooling/state-format/check-state-format.mjs' },
           { name: 'Analyze every file type', run: 'node tooling/analyze/analyze.mjs --ci' },
         ],
-        beforePackage: [...wasmCoreSteps, linuxSdl3Soname, ...releaseInputSteps],
+        beforePackage: [...wasmCoreSteps, linuxSdl3Soname, ...releaseInputSteps, macosBuildMemory],
         afterPackage: [publishStateFormat, shipArchipelagoBuilds],
       },
     },
