@@ -1,5 +1,9 @@
 {
   "cheats.label": "Kody",
+  "controls.empty": "Ten profil wejścia nie ma przypisanych przycisków.",
+  "controls.label": "Sterowanie na żywo",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Inspektor danych na żywo",
   "debug.label": "Stan gry",
   "music.label": "Debugger muzyki",
@@ -9,5 +13,9 @@
   "shadow.editor.kit.requires": "Rozpocznij grę, aby użyć Edytora cieni.",
   "shadow.editor.label": "Edytor cieni",
   "shadow.elements.label": "Elementy cieni",
-  "simulator.label": "Symulator"
+  "simulator.label": "Symulator",
+  "timer.label": "Stoper",
+  "timer.reset": "Resetuj",
+  "timer.start": "Start",
+  "timer.stop": "Zatrzymaj"
 }

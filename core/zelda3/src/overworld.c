@@ -3311,7 +3311,7 @@ uint16 Overworld_ToolAndTileInteraction(uint16 x, uint16 y) {  // 9bbd82
           attr == 0xf8 || attr == 0x10e) {  // shovelable
         if (link_position_mode != 1)
           return attr;
-        if (overworld_screen_index == 0x2a && pos == 0x492)
+        if (overworld_screen_index == 0x2a && pos == GameHook_FluteDigSpot(0x492))
           word_7E04B2 = pos;
         yv = 0xdc9;
         goto check_secret;

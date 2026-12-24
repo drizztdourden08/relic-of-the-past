@@ -6541,6 +6541,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.enemy_shuffle': Record<never, never>;
     'randomizer-world:desc.entrance_shuffle': Record<never, never>;
     'randomizer-world:desc.entrance_shuffle_seed': Record<never, never>;
+    'randomizer-world:desc.flute_dig_spot': Record<never, never>;
     'randomizer-world:desc.glitch_boots': Record<never, never>;
     'randomizer-world:desc.glitches_required': Record<never, never>;
     'randomizer-world:desc.goal': Record<never, never>;
@@ -6621,6 +6622,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.enemy_shuffle': Record<never, never>;
     'randomizer-world:option.entrance_shuffle': Record<never, never>;
     'randomizer-world:option.entrance_shuffle_seed': Record<never, never>;
+    'randomizer-world:option.flute_dig_spot': Record<never, never>;
     'randomizer-world:option.glitch_boots': Record<never, never>;
     'randomizer-world:option.glitches_required': Record<never, never>;
     'randomizer-world:option.goal': Record<never, never>;
@@ -11221,6 +11223,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-touch-controls:bind.cancel': Record<never, never>;
     'views-touch-controls:bind.default': Record<never, never>;
     'widgets:cheats.label': Record<never, never>;
+    'widgets:controls.empty': Record<never, never>;
+    'widgets:controls.label': Record<never, never>;
+    'widgets:controls.slot': { index: string | number };
+    'widgets:controls.slot.use': { index: string | number; use: string | number };
     'widgets:dataset.label': Record<never, never>;
     'widgets:debug.label': Record<never, never>;
     'widgets:music.label': Record<never, never>;
@@ -11231,6 +11237,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'widgets:shadow.editor.label': Record<never, never>;
     'widgets:shadow.elements.label': Record<never, never>;
     'widgets:simulator.label': Record<never, never>;
+    'widgets:timer.label': Record<never, never>;
+    'widgets:timer.reset': Record<never, never>;
+    'widgets:timer.start': Record<never, never>;
+    'widgets:timer.stop': Record<never, never>;
     'wizards:language.busy.create': Record<never, never>;
     'wizards:language.busy.extract': Record<never, never>;
     'wizards:language.busy.import': Record<never, never>;

@@ -1,5 +1,9 @@
 {
   "cheats.label": "Cheats",
+  "controls.empty": "In diesem Eingabeprofil ist nichts belegt.",
+  "controls.label": "Live-Steuerung",
+  "controls.slot": "Slot {index}",
+  "controls.slot.use": "Slot {index}: {use}",
   "dataset.label": "Live-Daten-Inspektor",
   "debug.label": "Spielzustand",
   "music.label": "Musik-Debugger",
@@ -9,5 +13,9 @@
   "shadow.editor.kit.requires": "Starte ein Spiel, um den Schatten-Editor zu nutzen.",
   "shadow.editor.label": "Schatten-Editor",
   "shadow.elements.label": "Schattenelemente",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Zurücksetzen",
+  "timer.start": "Start",
+  "timer.stop": "Stopp"
 }

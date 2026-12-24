@@ -1,6 +1,11 @@
 /* @layer renderer-components @kind constants */
-import { DEATH_LINK_KEY } from '@rotp/randomizer';
+import { DEATH_LINK_KEY, LOCAL_ONLY_OPTION_KEYS } from '@rotp/randomizer';
+import type { ProfileRandomizerConfig } from '@app/profiles/types';
 
-const ONLINE_ONLY_KEYS: ReadonlySet<string> = new Set([DEATH_LINK_KEY]);
+const HIDDEN_KEYS_BY_MODE: Readonly<Record<ProfileRandomizerConfig['mode'], ReadonlySet<string>>> = {
+  local: new Set([DEATH_LINK_KEY]),
+  online: LOCAL_ONLY_OPTION_KEYS,
+  archipelia: LOCAL_ONLY_OPTION_KEYS,
+};
 
-export { ONLINE_ONLY_KEYS };
+export { HIDDEN_KEYS_BY_MODE };

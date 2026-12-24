@@ -1,10 +1,9 @@
 /* @layer shared-game @kind logic */
 import { exportedOptionsOf } from '@drizztdourden08/brock-randomizer/archipelago';
-import { optionCatalog } from '../../world/options';
-import { exportOptionOf } from '../../world/options/export-option-of';
+import { rotpExportOptions } from './rotp-export-options';
 import type { ExportedOption } from '@drizztdourden08/brock-randomizer/archipelago';
 
 const rotpOptionRows = (): readonly ExportedOption[] =>
-  exportedOptionsOf(optionCatalog.map(exportOptionOf));
+  exportedOptionsOf(rotpExportOptions());
 
 export { rotpOptionRows };

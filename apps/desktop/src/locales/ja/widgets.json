@@ -1,5 +1,9 @@
 {
   "cheats.label": "チート",
+  "controls.empty": "この入力プロファイルには操作が割り当てられていません。",
+  "controls.label": "ライブ操作表示",
+  "controls.slot": "スロット {index}",
+  "controls.slot.use": "スロット {index}: {use}",
   "dataset.label": "ライブデータインスペクター",
   "debug.label": "ゲーム状態",
   "music.label": "ミュージックデバッガー",
@@ -9,5 +13,9 @@
   "shadow.editor.kit.requires": "影エディターを使うにはゲームを開始してください。",
   "shadow.editor.label": "影エディター",
   "shadow.elements.label": "影の要素",
-  "simulator.label": "シミュレーター"
+  "simulator.label": "シミュレーター",
+  "timer.label": "タイマー",
+  "timer.reset": "リセット",
+  "timer.start": "開始",
+  "timer.stop": "停止"
 }
