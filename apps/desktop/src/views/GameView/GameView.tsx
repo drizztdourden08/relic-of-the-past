@@ -6,14 +6,12 @@ import { SaveStateOverlay } from '@app/views/SaveStateOverlay/SaveStateOverlay';
 import { DebugFloatingControls } from '@app/compounds/DebugFloatingControls';
 import { useGameSession } from '@app/hooks/useGameSession';
 import { gameI18n } from '@app/shell/game-locale';
-import { useGameLocale } from './behavior/useGameLocale';
 import { BACKGROUND_LOGO } from './GameView.constants';
 import './GameView.css';
 
 const GameView = () => {
   const { game, display, saveOverlay, profileMgmt } = useGameSession();
   const profileId = profileMgmt.activeProfile?.id;
-  useGameLocale(profileMgmt.activeProfile?.language);
 
   return (
     <Box className="game-view">

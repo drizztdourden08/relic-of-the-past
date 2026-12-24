@@ -1,5 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import type { ScreenRecord } from '@rotp/game-data';
+import { screenName } from '@app/game/record-text';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { useLocationNotificationStore } from '../../stores/location-notification-store';
 import { isNewLocation } from './is-new-location';
 import { isRenamedEntrance } from './is-renamed-entrance';
@@ -15,7 +17,7 @@ const announceLocation = (tracker: LocationTracker, detected: ScreenRecord): voi
 
   const { showScreen, showTransition } = useLocationNotificationStore.getState();
   if (showScreen && isNewLocation(prev, detected)) showScreenName(tracker, detected);
-  if (showTransition && isRenamedEntrance(prev, detected)) showTransitionName(tracker, detected.name);
+  if (showTransition && isRenamedEntrance(prev, detected)) showTransitionName(tracker, inGameLanguage(() => screenName(detected)));
 };
 
 export { announceLocation };

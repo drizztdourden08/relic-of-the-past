@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
 import { deliverItem, deliverNpcCheck } from '../delivery-api';
-import { itemKeyText } from '../record-text/item-key-text';
+import { deliveryItemText } from '../delivery-api/delivery-item-text';
 import { COMPLETION_NOTE } from '@rotp/randomizer';
 import type { PlanEntry } from '@rotp/randomizer';
 import type { MessageIdOf } from './apply-overrides';
@@ -11,7 +11,7 @@ const deliverEntry = (entry: PlanEntry, messageId: number): void => {
     log.randomizer(`[Local] Cannot deliver "${entry.item}" for "${entry.location}": unresolvable`, 'error');
     return;
   }
-  const message = itemKeyText(entry.item);
+  const message = deliveryItemText(entry.item);
   const contextual = messageId >= 0 ? messageId : undefined;
   const queued = entry.npcGrant !== undefined
     ? deliverNpcCheck({

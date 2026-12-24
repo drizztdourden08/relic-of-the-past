@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { getLocation } from '@rotp/game-data';
 import { placeName, screenName } from '@app/game/record-text';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { HudBox } from '../../primitives/HudBox';
 import { useLocationNotificationStore } from '../../stores/location-notification-store';
 import { SCREEN_DISMISS_MS, TRANSITION_DISMISS_MS } from '../../hooks/hooks.constants';
@@ -15,8 +16,8 @@ const LocationNotification = () => {
       {screen && (
         <NotificationBanner
           key={`screen-${screen.timestamp}`}
-          title={placeName(getLocation(screen.screen.locationId))}
-          subtitle={screenName(screen.screen)}
+          title={inGameLanguage(() => placeName(getLocation(screen.screen.locationId)))}
+          subtitle={inGameLanguage(() => screenName(screen.screen))}
           dismissMs={SCREEN_DISMISS_MS}
           variant="screen"
         />
