@@ -720,7 +720,7 @@
   "packs.export": "Eksportuj ten HUD",
   "packs.export-needs-own": "Wyeksportować można tylko własny HUD. Najpierw zapisz kopię tego.",
   "packs.none": "Nie zaimportowano jeszcze żadnego HUD-u.",
-  "packs.copy": "Utwórz kopię",
+  "packs.copy": "Zrób kopię",
   "packs.about": "Autor: {author}. {parts}",
   "packs.based-on": "Na podstawie: {name}, autor: {author}",
   "packs.based-on-name": "Na podstawie: {name}",

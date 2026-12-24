@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import type { BlockDoc, DialogueEntry, EntryIssue, RowFit, Token, LegacyVariableIndex as VariableIndex } from '@rotp/languages';
 import type { DialogueContext, TriggerSourceRow } from '@rotp/game-data';
+import type { EntryWords, NativeCode } from './entry-words.type';
 import type { EntryLayout, EntryViewMode } from '../../behavior/language-behavior.type';
 
 type MetaRow = {
@@ -16,7 +17,7 @@ type TriggerFacts = {
   by: TriggerSourceRow['by'] | null;
   who: string;
   where: string;
-  nativeKey: string;
+  native: NativeCode | null;
   alsoNames: string[];
   citation: string;
 };
@@ -28,6 +29,7 @@ type MetaParams = {
   blocks: BlockDoc;
   lineCount: number;
   variables: VariableIndex;
+  words: EntryWords;
 };
 
 type EntryRowModel = {
@@ -48,6 +50,8 @@ type EntryRowParams = {
   lineCount: number;
   variables: VariableIndex;
   issues?: EntryIssue[];
+  words: EntryWords;
+  highlight: string;
 };
 
 type EntryTally = {
@@ -67,6 +71,9 @@ type FitChip = {
 type EntryCardCollapsedProps = {
   model: EntryRowModel;
   rows: RowFit[];
+  words: EntryWords;
+  unsaved: boolean;
+  highlight: string;
   onOpen: (id: number) => void;
 };
 
@@ -79,6 +86,9 @@ type EntryListItemProps = {
   mode: EntryViewMode;
   modes?: readonly EntryViewMode[];
   showFacts?: boolean;
+  words: EntryWords;
+  unsaved?: boolean;
+  highlight?: string;
   editor?: ReactNode;
   preview?: ReactNode;
   onOpen: (id: number) => void;
@@ -98,6 +108,8 @@ type EntryPanelProps = {
   issues: string[];
   mode: EntryViewMode;
   modes?: readonly EntryViewMode[];
+  words: EntryWords;
+  unsaved: boolean;
   onModeChange: (mode: EntryViewMode) => void;
   onClose: () => void;
   children: ReactNode;
@@ -106,11 +118,14 @@ type EntryPanelProps = {
 type ReadViewProps = {
   prose: string;
   note?: string;
+  emptyWords: string;
+  highlight?: string;
 };
 
 type ViewModeSwitchProps = {
   value: EntryViewMode;
   modes?: readonly EntryViewMode[];
+  labels: Record<EntryViewMode, string>;
   onChange: (mode: EntryViewMode) => void;
 };
 
@@ -119,6 +134,7 @@ type EntryFactsProps = {
   layout: EntryLayout;
   variables: VariableIndex;
   issues?: EntryIssue[];
+  words: EntryWords;
 };
 
 export type {

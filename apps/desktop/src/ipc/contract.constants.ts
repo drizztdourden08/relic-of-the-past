@@ -34,6 +34,7 @@ const APP_CHANNELS = defineChannels({
   allowFirewall: invoke<RotpInvoke['lan:firewall:allow']>()('lan:firewall:allow'),
   takeFailedDocuments: invoke<RotpInvoke['documents:takeFailed']>()('documents:takeFailed'),
   onMsuOptimizeProgress: event<RotpEvent['msu:optimize:progress']>()('msu:optimize:progress'),
+  onAssetsMarked: event<RotpEvent['assets:marked']>()('assets:marked'),
   onLanSighting: event<RotpEvent['lan:sighting']>()('lan:sighting'),
   onDocumentFailed: event<RotpEvent['documents:failed']>()('documents:failed'),
 });

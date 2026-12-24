@@ -6,6 +6,7 @@ type NameRowsParams = {
   rules: GrammarRules;
   used: Record<string, number>;
   problems: ReadonlySet<string>;
+  found: ReadonlySet<string> | null;
 };
 
 type NameRowFilter = {
@@ -23,4 +24,6 @@ type NameTexts = {
   menuBefore: string | null;
 };
 
-export type { NameRowFilter, NameRowsParams, NameTexts };
+type NameRowFacts = { problem: boolean; absent: boolean; changed: boolean; uses: number };
+
+export type { NameRowFacts, NameRowFilter, NameRowsParams, NameTexts };

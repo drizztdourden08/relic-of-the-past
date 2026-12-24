@@ -4,6 +4,7 @@ type SaveStatusBadgeProps = {
   readOnly: boolean;
   saving: boolean;
   dirty: boolean;
+  unsavedLines?: number;
 };
 
 type SaveStatus = { tone: 'danger' | 'neutral' | 'warning' | 'success'; text: string };

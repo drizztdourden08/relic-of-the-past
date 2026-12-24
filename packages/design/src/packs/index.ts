@@ -25,21 +25,22 @@ export { useEntryView } from './language/behavior/useEntryView';
 export { useSetNames } from './language/behavior/useSetNames';
 export type { EntryViewMode, EntryViewState } from './language/behavior/useEntryView';
 export { useTranslationSearch } from './language/behavior/useTranslationSearch';
-export { EntryFacts, EntryListItem } from './language/compounds/entry';
-export type { EntryFactsProps } from './language/compounds/entry';
+export { EntryListItem, factsForEntry, proseOf } from './language/compounds/entry';
+export type { EntryFactsProps, EntryWords } from './language/compounds/entry';
 export { CELL_W, useGlyphCanvas } from './language/compounds/glyph';
 export { PreviewView } from './language/compounds/preview';
+export type { PreviewWords } from './language/compounds/preview';
 export { NamesPackViewer } from './names/NamesPackViewer';
-export type { NamesPackViewerProps } from './names/NamesPackViewer';
+export type { NamesPackViewerProps, NamesPackViewerWords } from './names/NamesPackViewer';
 export {
-  ConversionTable, FitReport, NameCategoryNav, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
-  filterNameRows, nameRowsOf,
+  ConversionTable, FitReport, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
+  AddNameForm, filterNameRows, nameRowsOf,
 } from './language/compounds/names';
 export type {
-  ConversionFilter, ConversionFormOption, ConversionRow, ConversionTableWords, FitReportRow, FitReportWords,
-  NameCategoryNavWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
-  NameFormsCardWords, NameListRow, NameNavOption, NameNavToggle, NameRowFilter, NameRowState,
-  NameValuesGridWords, NamesListWords,
+  ConversionFilter, ConversionFormOption, ConversionGroup, ConversionRow, ConversionTableWords, FitReportRow,
+  FitReportWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
+  NameFormsCardWords, NameListRow, NameRowFilter, NameRowState,
+  NameValuesGridWords, NamesListWords, AddNameFormWords,
 } from './language/compounds/names';
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';

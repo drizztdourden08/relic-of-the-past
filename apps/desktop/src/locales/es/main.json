@@ -1,5 +1,8 @@
 {
-  "assets.romNotFound": "No se encontró la ROM: {file}",
+  "unsaved.message": "El editor de idiomas tiene texto sin guardar.",
+  "unsaved.detail": "No había espacio para una copia. Si cierras ahora, ese texto se pierde.",
+  "unsaved.stay": "Volver",
+  "unsaved.leave": "Cerrar de todos modos",
   "documents.tooLarge": "El archivo es más grande de lo que admite un pack",
   "hub.signIn.cannotStore": "Este sistema no puede guardar el inicio de sesión cifrado.",
   "hub.token.noContext": "El almacén de inicios de sesión aún no está listo.",

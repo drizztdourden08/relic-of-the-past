@@ -27,7 +27,9 @@ const LanguageSetList = (props: LanguageSetListProps) => {
             <IconButton
               variant="ghost"
               size="sm"
-              label={isInstalled(set.id) ? t('data-manager:language-set-list.uninstall') : t('data-manager:language-set-list.delete')}
+              label={isInstalled(set.id)
+                ? t('data-manager:language-set-list.uninstall', { name: labelOf(set) })
+                : t('data-manager:language-set-list.delete', { name: labelOf(set) })}
               onClick={(e) => { e.stopPropagation(); onDelete(set.id); }}
             >
               <Icon name="x" />

@@ -1663,13 +1663,13 @@
     },
     {
       "file": "pause-pendant-blue",
-      "label": "Pendant (Blue/Wisdom)",
+      "label": "Pendant (Blue/Power)",
       "category": "hud-pause",
       "extract": { "method": "hud-tiles", "tiles": [11563, 11564, 11565, 11566] }
     },
     {
       "file": "pause-pendant-red",
-      "label": "Pendant (Red/Power)",
+      "label": "Pendant (Red/Wisdom)",
       "category": "hud-pause",
       "extract": { "method": "hud-tiles", "tiles": [9515, 9516, 9517, 9518] }
     },

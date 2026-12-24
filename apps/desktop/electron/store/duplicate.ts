@@ -4,7 +4,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { StoreDuplicateResult } from '@app/ipc';
 import { basedOnOfPack } from '@rotp/hub-contracts';
 import { selectDuplicate } from '@rotp/packs';
-import { recompileAllAssets } from '../assets/compile-rom-assets';
+import { changeLanguages } from '../assets/text-changes';
 import { mainText } from '../lib/main-text';
 import { logToRenderer } from '../lib/renderer-log';
 import { copyRefusalText } from './copy-refusal-text';
@@ -20,11 +20,11 @@ const duplicateInstalled = async (itemId: string): Promise<StoreDuplicateResult>
   const refusal = copyRefusalText(pack.origin.license);
   if (refusal) throw new Error(refusal);
 
+  const duplicate = () => selectDuplicate(pack.kind)(storeFiles, pack.installedName, basedOnOfPack(pack));
   const { name } = await orPackError(
     msg('main:store.duplicateFailed', { name: pack.origin.name }),
-    () => selectDuplicate(pack.kind)(storeFiles, pack.installedName, basedOnOfPack(pack)),
+    () => (pack.kind === 'language' ? changeLanguages(duplicate) : duplicate()),
   );
-  if (pack.kind === 'language') await recompileAllAssets();
   logToRenderer('app', 'info', `[Hookshop] Duplicated ${pack.kind} "${pack.installedName}" as "${name}"`);
   return { kind: pack.kind, name };
 };

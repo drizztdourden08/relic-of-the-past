@@ -1,8 +1,18 @@
 /* @layer renderer-components @kind types */
-import type { LanguageFamily, NamePack } from '@rotp/languages';
+import type { NamePack, PackLanguage } from '@rotp/languages';
+
+type NamesPackViewerWords = {
+  list: string;
+  language: string;
+  empty: string;
+  same: string;
+  added: (label: string) => string;
+  changed: (original: string) => string;
+};
 
 type NamesPackViewerProps = {
   pack: NamePack;
+  words: NamesPackViewerWords;
 };
 
 type RenameRow = {
@@ -10,11 +20,14 @@ type RenameRow = {
   label: string;
   value: string;
   original: string | null;
+  isNew: boolean;
 };
 
 type RenameGroup = {
-  family: LanguageFamily;
+  language: PackLanguage;
   rows: RenameRow[];
 };
 
-export type { NamesPackViewerProps, RenameGroup };
+type NameRowProps = { row: RenameRow; words: NamesPackViewerWords };
+
+export type { NameRowProps, NamesPackViewerProps, NamesPackViewerWords, RenameGroup, RenameRow };

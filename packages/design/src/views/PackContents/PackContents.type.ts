@@ -5,6 +5,8 @@ import type { MsuPackManifest } from '@rotp/game-data';
 import type { SetFontAssets } from '../../packs/language/behavior/language-behavior.type';
 import type { ViewerLabels } from '../../packs/character/compounds/SpriteSheetViewer';
 import type { HudPackViewerWords } from '../../packs/hud/HudPackViewer';
+import type { DialogueBrowserWords } from '../../packs/language/compounds/DialogueBrowser';
+import type { NamesPackViewerWords } from '../../packs/names/NamesPackViewer';
 import type { TrackListWords } from '../../packs/music/compounds/TrackList';
 import type { PackSource } from '../../packs/pack-source.type';
 
@@ -14,6 +16,8 @@ type PackContentsWords = {
   playProblem: (cause: unknown) => string;
   tracks: TrackListWords;
   character: ViewerLabels;
+  language: DialogueBrowserWords;
+  names: NamesPackViewerWords;
   hud: HudPackViewerWords;
 };
 

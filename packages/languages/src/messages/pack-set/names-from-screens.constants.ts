@@ -3,6 +3,8 @@ import type { ItemSlot } from './names-from-screens.type';
 
 const WORDS_PER_ENTRY = 16;
 
+const WORDS_PER_ROW = 8;
+
 const TILE_MASK = 0x3ff;
 
 const SPACE_TILE = 0xf5;
@@ -42,5 +44,5 @@ const BOTTLE_COUNT = 7;
 
 export {
   BOTTLE_COUNT, FIRST_BOTTLE_CONTENT, FIRST_BOTTLE_ENTRY, HYPHEN_TILE, ITEM_SLOTS, LETTER_COUNT, LETTER_FIRST_TILE,
-  SPACE_TILE, TILE_MASK, WORDS_PER_ENTRY,
+  SPACE_TILE, TILE_MASK, WORDS_PER_ENTRY, WORDS_PER_ROW,
 };

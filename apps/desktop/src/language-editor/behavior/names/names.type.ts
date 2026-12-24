@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind types */
-import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, LanguageSet } from '@rotp/languages';
+import type { DialogueEntry, FitResult, GlossaryTerm, GlyphMetrics, GlyphReader, LanguageSet, SetNameVariable } from '@rotp/languages';
 import type { SetNames } from '@rotp/design/packs';
 import type { EntryIssueMap } from '../../language-editor.type';
 import type { SetApply } from '../set-edits.type';
+import type { NameDrafts, NameIssue } from './name-drafts.type';
 
 type NameUses = {
   counts: Record<string, number>;
@@ -15,6 +16,7 @@ type SetIssuesParams = {
   metrics: GlyphMetrics | null;
   terms: GlossaryTerm[];
   issues: EntryIssueMap;
+  nameIssues: NameIssue[];
 };
 
 type SetIssues = {
@@ -29,8 +31,11 @@ type SnapshotChange = (reason: string, change: (from: LanguageSet) => LanguageSe
 type SetSnapshot = {
   undoable: string | null;
   failure: string | null;
+  renamed: SetNameVariable[] | null;
   change: SnapshotChange;
-  undo: () => Promise<void>;
+  undo: () => void;
+  undoKeeping: (names: readonly SetNameVariable[]) => void;
+  cancelUndo: () => void;
   dismiss: () => void;
 };
 
@@ -38,13 +43,15 @@ type NamesTabParams = {
   names: SetNames;
   uses: NameUses;
   problems: ReadonlySet<string>;
+  found: ReadonlySet<string> | null;
   apply: SetApply;
 };
 
 type NameEditorParams = {
   nameKey: string | null;
   names: SetNames;
-  metrics: GlyphMetrics | null;
+  reader: GlyphReader | null;
+  drafts: NameDrafts;
   apply: SetApply;
   snapshot: SetSnapshot;
 };

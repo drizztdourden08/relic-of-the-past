@@ -31,7 +31,7 @@ The player's real traversal tokens, for the `--dump-nav` flood. The dump used to
 
 ## apps/desktop/src/views/GameSession/behavior/ensure-profile-assets.ts
 
-Extracts the assets when they are missing, or when the cached blob predates the current bake format, then loads the cached asset blob for a ROM. It returns `null` (after logging) when the blob is missing and extraction fails, and the boot aborts on `null`. A stale blob is softer: it still boots the game, so a failed recompile (for example when the ROM file is gone) logs an error and keeps the old blob instead of blocking the boot.
+Saves the edits the language editor still holds, waits for the ROM's rebuild when one is due (`settleAssets`), then loads the cached asset blob. It returns `null` (after logging) when no blob exists and none can be built, and the boot aborts on `null`. A failed rebuild is softer: the game still boots with the blob it had, and a message says that the text is old and why.
 
 ## apps/desktop/src/views/GameSession/behavior/find-split-tiles.ts and apps/desktop/src/views/GameSession/behavior/is-layer1-reachable.ts
 

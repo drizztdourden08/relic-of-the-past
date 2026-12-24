@@ -13,8 +13,14 @@ type EntryEditorProps = {
   structureMode: SetStructure;
   dirty: boolean;
   readOnly?: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
+  canReset: boolean;
   onChangeTokens: (tokens: Token[]) => void;
   onChangeStructureMode: (mode: SetStructure) => void;
+  onUndo: () => void;
+  onRedo: () => void;
+  onReset: () => void;
   onSave: () => void;
   onCancel: () => void;
 };

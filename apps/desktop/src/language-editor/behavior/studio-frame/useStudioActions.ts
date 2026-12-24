@@ -5,7 +5,7 @@ import type { StudioActionGroup } from '@app/studio';
 import type { StudioActionsParams } from './studio-frame.type';
 
 const useStudioActions = (params: StudioActionsParams): StudioActionGroup[] => {
-  const { readOnly, dirty, saving, exporting, onSave, onExport } = params;
+  const { readOnly, dirty, saving, exporting, blocked, onSave, onExport } = params;
   const t = useT();
 
   return useMemo<StudioActionGroup[]>(() => [
@@ -16,7 +16,7 @@ const useStudioActions = (params: StudioActionsParams): StudioActionGroup[] => {
         id: 'save',
         label: t('language-editor:actions.save.now'),
         variant: 'primary',
-        disabled: readOnly || !dirty || saving,
+        disabled: readOnly || !dirty || saving || blocked,
         onSelect: () => { void onSave(); },
       }],
     },
@@ -26,11 +26,11 @@ const useStudioActions = (params: StudioActionsParams): StudioActionGroup[] => {
       actions: [{
         id: 'export',
         label: exporting ? t('language-editor:actions.export.busy') : t('language-editor:actions.export.rlang'),
-        disabled: saving || exporting,
+        disabled: saving || exporting || blocked,
         onSelect: () => { void onExport(); },
       }],
     },
-  ], [t, readOnly, dirty, saving, exporting, onSave, onExport]);
+  ], [t, readOnly, dirty, saving, exporting, blocked, onSave, onExport]);
 };
 
 export { useStudioActions };
