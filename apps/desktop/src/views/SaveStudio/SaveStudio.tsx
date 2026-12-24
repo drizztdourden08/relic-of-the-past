@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { EmptyState } from '@drizztdourden08/tessera/primitives';
 import { ListDetailLayout } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { LIST_STORAGE_KEY } from './SaveStudio.constants';
+import { LIST_STORAGE_KEY, LIST_WIDTH } from './SaveStudio.constants';
 import { findSlot } from './behavior/find-slot';
 import { useRunningLock } from './behavior/useRunningLock';
 import { useSlotActions } from './behavior/useSlotActions';
@@ -16,6 +16,7 @@ import { SaveAskDialog } from './sub-components/SaveAskDialog';
 import { SlotDialogs } from './sub-components/SlotDialogs';
 import { SlotList } from './sub-components/SlotList';
 import { SlotWorkArea } from './sub-components/SlotWorkArea';
+import { StudioFrame } from './sub-components/StudioFrame';
 import type { SaveStudioProps, SlotMove, SlotRef } from './SaveStudio.type';
 import './SaveStudio.css';
 
@@ -53,8 +54,9 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
   }];
 
   return (
-    <>
+    <StudioFrame>
       <ListDetailLayout
+        listWidth={LIST_WIDTH}
         listShowTitle={false}
         listContainers={listContainers}
         detail={found === null ? undefined : (
@@ -78,7 +80,7 @@ const SaveStudio = ({ profiles, isGameRunning, runningProfileId }: SaveStudioPro
       <LeaveDialog guard={guard} />
       <SaveAskDialog ask={ask} />
       <SlotDialogs dialog={dialog} groups={groups} actions={actions} onClose={close} />
-    </>
+    </StudioFrame>
   );
 };
 

@@ -1,6 +1,7 @@
 {
   "studio.title": "Save Studio",
   "studio.editor": "Save file",
+  "studio.experimental": "Save Studio is experimental. Keep a copy of saves you care about.",
   "tabs.file": "File",
   "toolbar.section": "Section",
   "actions.file": "File",

@@ -7,6 +7,7 @@
   block-size: 100%;
   min-block-size: 0;
   padding: var(--space-md);
+  container: save-studio-flags / inline-size;
 }
 
 .save-studio__flags-search {
@@ -23,7 +24,7 @@
 
 .save-studio__flags-list {
   display: flex;
-  flex: 1;
+  flex: 3;
   flex-direction: column;
   min-inline-size: 0;
   min-block-size: 0;
@@ -81,7 +82,7 @@
 
 .save-studio__flags-detail {
   display: flex;
-  flex: 1;
+  flex: 2;
   flex-direction: column;
   gap: var(--space-md);
   min-inline-size: 0;
@@ -94,4 +95,20 @@
   flex-direction: column;
   gap: var(--space-2xs);
   min-inline-size: 0;
+}
+
+@container save-studio-flags (max-width: 1024px) {
+  .save-studio__flags-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .save-studio__flags-list {
+    flex: 1;
+    min-block-size: var(--size-384);
+  }
+
+  .save-studio__flags-detail {
+    flex: 0 0 var(--size-320);
+  }
 }

@@ -10,3 +10,7 @@
 .save-studio__dungeons-table {
   overflow-x: auto;
 }
+
+.save-studio__dungeons-keys {
+  inline-size: var(--size-128);
+}

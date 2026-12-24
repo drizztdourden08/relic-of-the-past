@@ -1,6 +1,7 @@
 {
   "studio.title": "Estudio de guardados",
   "studio.editor": "Archivo de guardado",
+  "studio.experimental": "El Estudio de guardados es experimental. Guarda una copia de las partidas que te importen.",
   "tabs.file": "Archivo",
   "toolbar.section": "Sección",
   "actions.file": "Archivo",

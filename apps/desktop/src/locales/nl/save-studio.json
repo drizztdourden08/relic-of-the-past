@@ -1,6 +1,7 @@
 {
   "studio.title": "Save Studio",
   "studio.editor": "Savebestand",
+  "studio.experimental": "Save Studio is experimenteel. Bewaar een kopie van saves die je niet kwijt wilt.",
   "tabs.file": "Bestand",
   "toolbar.section": "Sectie",
   "actions.file": "Bestand",

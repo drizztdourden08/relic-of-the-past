@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind component */
-import { Button, Flex, Text } from '@drizztdourden08/tessera/primitives';
+import { Flex, Icon, IconButton, Text, Tooltip } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { getCheck } from '@rotp/game-data';
 import { rawFieldOf } from '../../../behavior/raw-field-of';
 import { refusalText } from '../../../behavior/refusal-text';
+import { REFUSAL_NAME_KEYS } from '../ChecksTab.constants';
 import type { CheckWriteCellProps } from '../ChecksTab.type';
 
 const CheckWriteCell = ({ row, onGoTo }: CheckWriteCellProps) => {
@@ -14,9 +15,13 @@ const CheckWriteCell = ({ row, onGoTo }: CheckWriteCellProps) => {
 
   return (
     <Flex gap="xs" align="center">
-      <Text variant="caption" tone="warning">{refusalText(write)}</Text>
+      <Tooltip focusable content={refusalText(write)}>
+        <Text variant="caption" tone="warning">{t(REFUSAL_NAME_KEYS[write])}</Text>
+      </Tooltip>
       {fieldId !== null && (
-        <Button variant="ghost" size="xs" onClick={() => onGoTo(fieldId)}>{t('save-studio-checks:write.raw')}</Button>
+        <IconButton variant="ghost" size="xs" label={t('save-studio-checks:write.raw')} onClick={() => onGoTo(fieldId)}>
+          <Icon name="code" />
+        </IconButton>
       )}
     </Flex>
   );

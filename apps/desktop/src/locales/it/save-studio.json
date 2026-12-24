@@ -1,6 +1,7 @@
 {
   "studio.title": "Studio dei salvataggi",
   "studio.editor": "File di salvataggio",
+  "studio.experimental": "Lo Studio dei salvataggi è sperimentale. Conserva una copia dei salvataggi a cui tieni.",
   "tabs.file": "File",
   "toolbar.section": "Sezione",
   "actions.file": "File",

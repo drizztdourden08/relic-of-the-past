@@ -7,6 +7,7 @@
   block-size: 100%;
   min-block-size: 0;
   padding: var(--space-md);
+  container: save-studio-raw / inline-size;
 }
 
 .save-studio__raw-filter {
@@ -27,6 +28,7 @@
   flex-direction: column;
   min-inline-size: 0;
   min-block-size: 0;
+  overflow: hidden;
 }
 
 .save-studio__raw-hex {
@@ -40,6 +42,12 @@
 .save-studio__raw-grid {
   flex: 1;
   min-block-size: var(--size-320);
+  overflow: auto hidden;
+}
+
+.save-studio__raw-bytes {
+  min-inline-size: calc(var(--size-640) + var(--size-64));
+  block-size: 100%;
 }
 
 .save-studio__raw-table {
@@ -116,4 +124,32 @@
   gap: var(--space-2xs);
   padding-block: var(--space-xs);
   border-block-start: var(--border-width-thin) solid var(--c-hairline);
+}
+
+@container save-studio-raw (max-width: 1024px) {
+  .save-studio__raw-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .save-studio__raw-main {
+    min-block-size: var(--size-448);
+  }
+
+  .save-studio__raw-byte {
+    flex: 0 0 var(--size-192);
+    flex-flow: row wrap;
+    gap: var(--space-lg);
+    align-items: flex-start;
+    inline-size: auto;
+  }
+
+  .save-studio__raw-byte > .studio-section {
+    flex: 1 1 var(--size-192);
+  }
+
+  .save-studio__raw-byte > .studio-section + .studio-section {
+    padding-block-start: 0;
+    border-block-start: none;
+  }
 }

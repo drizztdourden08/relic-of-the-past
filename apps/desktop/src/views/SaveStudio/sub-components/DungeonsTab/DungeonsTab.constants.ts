@@ -30,7 +30,9 @@ const BOSS_ON_KEY: MessageKey = 'save-studio-dungeons:change.boss-on';
 
 const BOSS_OFF_KEY: MessageKey = 'save-studio-dungeons:change.boss-off';
 
+const CRYSTAL_KEY: MessageKey = 'game-labels:inv.name.crystal';
+
 export {
-  BIG_KEY, BIG_KEYS_KEY, BOSS_OFF_KEY, BOSS_ON_KEY, COMPLETE_UP_TO_KEY, DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, FLAG_PARTS, MAPS_KEY,
-  MAP_AND_COMPASS, MAX_SMALL_KEYS, RESET_ALL_KEY,
+  BIG_KEY, BIG_KEYS_KEY, BOSS_OFF_KEY, BOSS_ON_KEY, COMPLETE_UP_TO_KEY, CRYSTAL_KEY, DUNGEONS_TAB_ID, DUNGEONS_TAB_ORDER, FLAG_PARTS,
+  MAPS_KEY, MAP_AND_COMPASS, MAX_SMALL_KEYS, RESET_ALL_KEY,
 };

@@ -1,6 +1,7 @@
 {
   "studio.title": "セーブスタジオ",
   "studio.editor": "セーブファイル",
+  "studio.experimental": "セーブスタジオは試験的な機能です。大切なセーブはコピーを残しておいてください。",
   "tabs.file": "ファイル",
   "toolbar.section": "セクション",
   "actions.file": "ファイル",
