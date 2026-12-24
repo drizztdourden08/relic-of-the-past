@@ -31,6 +31,7 @@ import app_sv_record_screens from '../../src/locales/sv/record-screens.json';
 import app_sv_rom_loader from '../../src/locales/sv/rom-loader.json';
 import app_sv_roms from '../../src/locales/sv/roms.json';
 import app_sv_screen_editor from '../../src/locales/sv/screen-editor.json';
+import app_sv_search_words from '../../src/locales/sv/search-words.json';
 import app_sv_secrets from '../../src/locales/sv/secrets.json';
 import app_sv_settings_audio from '../../src/locales/sv/settings-audio.json';
 import app_sv_settings_bugfixes from '../../src/locales/sv/settings-bugfixes.json';
@@ -105,6 +106,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'rom-loader', kind: 'app', messages: app_sv_rom_loader },
   { locale: 'sv', namespace: 'roms', kind: 'app', messages: app_sv_roms },
   { locale: 'sv', namespace: 'screen-editor', kind: 'app', messages: app_sv_screen_editor },
+  { locale: 'sv', namespace: 'search-words', kind: 'app', messages: app_sv_search_words },
   { locale: 'sv', namespace: 'secrets', kind: 'app', messages: app_sv_secrets },
   { locale: 'sv', namespace: 'settings-audio', kind: 'app', messages: app_sv_settings_audio },
   { locale: 'sv', namespace: 'settings-bugfixes', kind: 'app', messages: app_sv_settings_bugfixes },

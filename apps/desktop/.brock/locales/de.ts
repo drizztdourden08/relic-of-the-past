@@ -31,6 +31,7 @@ import app_de_record_screens from '../../src/locales/de/record-screens.json';
 import app_de_rom_loader from '../../src/locales/de/rom-loader.json';
 import app_de_roms from '../../src/locales/de/roms.json';
 import app_de_screen_editor from '../../src/locales/de/screen-editor.json';
+import app_de_search_words from '../../src/locales/de/search-words.json';
 import app_de_secrets from '../../src/locales/de/secrets.json';
 import app_de_settings_audio from '../../src/locales/de/settings-audio.json';
 import app_de_settings_bugfixes from '../../src/locales/de/settings-bugfixes.json';
@@ -105,6 +106,7 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'rom-loader', kind: 'app', messages: app_de_rom_loader },
   { locale: 'de', namespace: 'roms', kind: 'app', messages: app_de_roms },
   { locale: 'de', namespace: 'screen-editor', kind: 'app', messages: app_de_screen_editor },
+  { locale: 'de', namespace: 'search-words', kind: 'app', messages: app_de_search_words },
   { locale: 'de', namespace: 'secrets', kind: 'app', messages: app_de_secrets },
   { locale: 'de', namespace: 'settings-audio', kind: 'app', messages: app_de_settings_audio },
   { locale: 'de', namespace: 'settings-bugfixes', kind: 'app', messages: app_de_settings_bugfixes },
