@@ -273,7 +273,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 - `rotp_wait_until` gives `framesLeft`, the `frames` to call again with.
 - `rotp_press` gives `left`, with the `frames` and `then` that did not run.
 - The walking tools and `rotp_go_through_exit` stop with the reason `time-limit`; call again with the same arguments.
-- `rotp_collect_items` lists what is still on the ground in `left`; call again.
+- `rotp_collect_items` lists what is still on the ground in `left`, each drop with its `reason`; call again.
 - `rotp_use_item` and `rotp_action` report the frames that ran; play the rest with `rotp_press`. When the time ends before Y was pressed, the error says so; call again with the same arguments.
 - `rotp_clear_screen` gives `settledFrames`, the frames that ran after the kill; read `rotp_list_items` a moment later.
 
@@ -286,7 +286,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 | `rotp_list_items` | none | `drops`, `checks`, `chests`, `playNote` |
 | `rotp_list_sprites` | none | `sprites`, `asleep`, `playNote` |
 | `rotp_list_objects` | `kind` | `counts`, `objects`, `playNote` |
-| `rotp_collect_items` | `place` | `drops` (each with `picked`, `method`, `stop`), `left`, `before`, `after` |
+| `rotp_collect_items` | `place` | `drops` (each with `picked`, `method`, `stop`, `reason`), `left` (each with `reason`), `before`, `after`, `stranded` |
 | `rotp_clear_screen` | none | `cleared`, `killed`, `survivors`, `drops`, `settledFrames` |
 | `rotp_use_item` | `item`, `direction`, `frames`, `then` | `item`, `slot`, `direction`, `frames`, `then`, `before`, `after` |
 | `rotp_action` | `action`, `direction`, `frames`, `then` | `action`, `button`, `direction`, `frames`, `then`, `effect`, `carrying`, `from`, `to` |
@@ -317,9 +317,11 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Items and enemies
 
-`rotp_list_items` reads the live pickups from the sprite table (`slot`, `kind`, `world`, `standAt`, `timer`, `floor`), the randomizer locations of the screen (`checkId`, `kind`, `name`, `apName`, `opened`, `tile`, `position`, `floor`, `reachable`) and the room's chests. A check with `somewhereInArea` is known only for the whole large area. A check with `filedUnder` belongs to another screen record that uses the same room. The place of a chest check comes from the chests of the room. A shop shelf carries `shop` with the item and price on it now, and a fairy pond carries `pond` with what it asks for. `rotp_collect_items` moves Link onto each pickup, so the game's pickup code runs. `rotp_clear_screen` uses the kill-all cheat, then runs 60 frames so the drops appear. `rotp_invincible` sets the damage-taken rule of the cheat console to full armor; the rule holds until it is turned off.
+`rotp_list_items` reads the live pickups from the sprite table (`slot`, `kind`, `world`, `standAt`, `timer`, `floor`, `height`), the randomizer locations of the screen (`checkId`, `kind`, `name`, `apName`, `opened`, `tile`, `position`, `floor`, `reachable`) and the room's chests. A check with `somewhereInArea` is known only for the whole large area. A check with `filedUnder` belongs to another screen record that uses the same room. The place of a chest check comes from the chests of the room. A shop shelf carries `shop` with the item and price on it now, and a fairy pond carries `pond` with what it asks for. `rotp_clear_screen` uses the kill-all cheat, then runs 60 frames so the drops appear. `rotp_invincible` sets the damage-taken rule of the cheat console to full armor; the rule holds until it is turned off.
 
-`rotp_list_sprites` names every sprite in play with its position and health, so a hit or a boss fight can be followed, and lists under `asleep` the sprites of an outdoor area the game has not started yet. `rotp_list_objects` reads the live tiles: bushes, rocks, signs, pegs and warp tiles outdoors; pots, blocks, torches, floor switches and crystal barriers in a room. `needs` names the item an object asks for, and `sides` holds the reachable spots next to it with the direction to face. A `kind` that does not exist is refused with the list of the valid ones.
+`rotp_collect_items` moves Link to each pickup, so the game's pickup code runs. He walks to the nearest one first, over the whole loaded area, and never over a stair or warp tile. A drop still in the air is waited for until it lands. A drop he cannot walk to never stops the others: it comes back in `left` with a `reason`, such as the pit or the wall between it and the closest spot he walks to. With `place: true` each drop left after the walk is tried by position: Link is set on it, or beside it when it lies over a pit or in a wall, on the same screen and only where the game's own position check accepts him. When he could not walk away from there, he is set back to where he stood. A drop with no such spot stays in `left`. `stranded` appears when he could not be set back, because a text box opened for example, and its `home` is the point to pass to `rotp_walk_to` with `place: true`. A drop that faded before he touched it is listed with `picked: false`. The call is `ok` only when every drop was picked.
+
+`rotp_list_sprites` names every sprite in play with its position, height above the ground and health, so a hit or a boss fight can be followed, and lists under `asleep` the sprites of an outdoor area the game has not started yet. `rotp_list_objects` reads the live tiles: bushes, rocks, signs, pegs and warp tiles outdoors; pots, blocks, torches, floor switches and crystal barriers in a room. `needs` names the item an object asks for, and `sides` holds the reachable spots next to it with the direction to face. A `kind` that does not exist is refused with the list of the valid ones.
 
 ### Buttons
 

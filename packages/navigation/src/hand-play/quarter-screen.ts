@@ -29,7 +29,7 @@ const quarterScreen = (
     items,
   };
   const crossings = collectCrossings(scope);
-  const usable = usableCrossings(crossings, scope);
+  const usable = usableCrossings(crossings, { ...scope, connections: run?.connections ?? [] });
   const pass = {
     standTests: standTests.map((canStand) => (tile: GridPos) => canStand(tilePixel(origin, tile))),
     origin,

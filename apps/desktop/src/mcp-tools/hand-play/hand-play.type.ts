@@ -12,9 +12,9 @@ interface ItemPick {
   slot: number;
 }
 
-type WalkStop =
-  | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play'
-  | 'frame-limit' | 'time-limit' | 'core-stopped';
+type EndingStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'time-limit' | 'core-stopped';
+
+type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | EndingStop;
 
 interface WalkAim {
   screenId: string | null;
@@ -87,6 +87,6 @@ interface ButtonPlay {
 }
 
 export type {
-  ButtonPlay, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveQuarter, LiveScreen, MoveMethod, MoveOutcome, Pad, StandProbe,
-  WalkAim, WalkOutcome, WalkStop,
+  ButtonPlay, EndingStop, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveQuarter, LiveScreen, MoveMethod, MoveOutcome, Pad,
+  StandProbe, WalkAim, WalkOutcome, WalkStop,
 };
