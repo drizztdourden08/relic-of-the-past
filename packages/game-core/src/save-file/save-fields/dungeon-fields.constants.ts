@@ -9,8 +9,8 @@ import type { SaveField } from './save-field.type';
 
 const PENDANT_BITS: ReadonlyArray<readonly [string, number, string]> = [
   ['courage', 0x04, fieldKey('views-cheats:item.pendant-courage')],
-  ['wisdom', 0x02, fieldKey('views-cheats:item.pendant-wisdom')],
-  ['power', 0x01, fieldKey('views-cheats:item.pendant-power')],
+  ['power', 0x02, fieldKey('views-cheats:item.pendant-power')],
+  ['wisdom', 0x01, fieldKey('views-cheats:item.pendant-wisdom')],
 ];
 
 const CRYSTAL_BITS: ReadonlyArray<readonly [number, number]> = [

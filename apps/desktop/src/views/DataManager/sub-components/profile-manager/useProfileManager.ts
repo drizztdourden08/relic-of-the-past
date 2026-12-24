@@ -1,17 +1,21 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useEffect, useState } from 'react';
 import { useCreateFlow } from '@app/hooks/useCreateFlow';
+import { readyRomsOf } from '../../behavior/ready-roms-of';
+import { useOpenCreateOnce } from './useOpenCreateOnce';
 import { useProfileLists } from './useProfileLists';
 import type { UseProfileManagerParams } from './profile-manager.type';
 
-const useProfileManager = ({ profiles, romStatuses, onRefresh }: UseProfileManagerParams) => {
+const useProfileManager = ({ profiles, romStatuses, createFirst, onRefresh }: UseProfileManagerParams) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const { creating, start, cancel, select, listCollapsed, setListCollapsed } = useCreateFlow({ onSelect: setSelected });
   const { languages, msuPacks, settings } = useProfileLists(creating, selected);
 
-  const readyRoms = romStatuses.filter((r) => r.hasAssets || r.extractionStatus === 'ready');
+  const readyRoms = readyRomsOf(romStatuses);
   const selectedProfile = profiles.find((p) => p.id === selected);
+
+  useOpenCreateOnce(createFirst && readyRoms.length > 0, start);
 
   useEffect(() => {
     if (selected === null) return;
