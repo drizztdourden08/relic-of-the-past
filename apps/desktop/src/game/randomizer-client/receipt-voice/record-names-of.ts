@@ -5,9 +5,9 @@ import type { ReceiptLanguage, RecordNameOf } from '@rotp/randomizer';
 
 const recordNamesOf = async (language: ReceiptLanguage): Promise<RecordNameOf> => {
   const layers = await appLocales.load(language);
-  const messages: Record<string, unknown> = Object.assign({}, ...layers
+  const messages: Record<string, unknown> = Object.fromEntries(layers
     .filter(({ kind, namespace }) => kind === 'app' && NAME_NAMESPACES.has(namespace))
-    .map((layer) => layer.messages));
+    .flatMap((layer) => Object.entries(layer.messages)));
   return (key) => {
     const text = messages[`${key}.name`] ?? messages[key];
     return typeof text === 'string' ? text : undefined;
