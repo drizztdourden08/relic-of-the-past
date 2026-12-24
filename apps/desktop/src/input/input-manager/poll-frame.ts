@@ -22,9 +22,9 @@ const pollFrame = (m: InputManager): void => {
   if (!m.running) return;
 
   const windowFocused = windowHasFocus();
-  const gameInputLive = windowFocused || unfocusedInputAllowed();
+  const gameInputLive = !m.inputSuppressed && (windowFocused || unfocusedInputAllowed());
 
-  if (gameInputLive && !m.pauseManager.isPaused && !m.inputSuppressed) {
+  if (gameInputLive && !m.pauseManager.isPaused) {
     routeInputFrame(m);
   }
 
@@ -32,7 +32,7 @@ const pollFrame = (m: InputManager): void => {
     m.rawDispatcher.emitHidEvents(m.hidStates);
   }
 
-  if (gameInputLive && !m.inputSuppressed && m.functionActions.hasMappedGamepadButtons) {
+  if (gameInputLive && m.functionActions.hasMappedGamepadButtons) {
     m.functionActions.checkGamepads(m.hidStates, m.allowed);
   }
 
