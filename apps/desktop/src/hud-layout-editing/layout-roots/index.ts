@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind barrel */
+export { focusRoot } from './focus-root';
 export { SCREEN_KEY } from './layout-roots.constants';
 export { layoutRootsOf } from './layout-roots-of';
 export { pagePathsOf } from './page-paths-of';

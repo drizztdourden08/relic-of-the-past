@@ -8,6 +8,7 @@ import type { HudLayout, HudWordsReader, PlacedNode } from '@rotp/hud';
 interface EditorStageProps {
   placed: readonly PlacedNode[];
   drawn: readonly PlacedNode[];
+  shown: readonly PlacedNode[];
   sample: EditorSampleState;
   words: HudWordsReader;
   menu: HudMenuDrawing | undefined;

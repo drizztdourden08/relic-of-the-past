@@ -61,7 +61,9 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
 
   const base = useSampleState({ packId, packs, slots, preview });
   const words = useHudWords();
-  const stage = useStagePlacing({ layout, root, sample: base, words, preview, glyphs: { core, packId, packs } });
+  const stage = useStagePlacing(
+    { layout, root, sample: base, words, preview, glyphs: { core, packId, packs } }, edits.selectedId,
+  );
   const { sample } = stage;
 
   const positions = useMemo(

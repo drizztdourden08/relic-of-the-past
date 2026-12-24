@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useMemo, useState } from 'react';
 import { useGameUIStore } from '@app/stores/game-ui-store';
-import { FREE_SHAPE, MAX_PREVIEW_WIDTH, MIN_PREVIEW_WIDTH, PREVIEW_SHAPES, SNES_LINES } from './preview.constants';
+import { FREE_SHAPE, MAX_PREVIEW_WIDTH, MIN_PREVIEW_WIDTH, NO_VALUES, PREVIEW_SHAPES, SNES_LINES } from './preview.constants';
 import { previewStatesOf } from './preview-states-of';
 import type { EditorPreview, PreviewStateId } from './preview.type';
 
@@ -14,15 +14,21 @@ const usePreview = (): EditorPreview => {
   const items = useGameUIStore((s) => s.inventory.items);
   const [shapeId, setShapeId] = useState(PREVIEW_SHAPES[0]?.id ?? FREE_SHAPE);
   const [freeWidth, setFreeWidth] = useState(MIN_PREVIEW_WIDTH);
-  const [picked, setState] = useState<PreviewStateId | null>(null);
+  const [picked, setPicked] = useState<PreviewStateId | null>(null);
   const [mail, setMail] = useState<number | null>(null);
   const [extraArmorPct, setExtraArmorPct] = useState(0);
+  const [values, setValues] = useState(NO_VALUES);
 
   const width = PREVIEW_SHAPES.find((shape) => shape.id === shapeId)?.view.w ?? freeWidth;
   const view = useMemo(() => ({ w: width, h: SNES_LINES }), [width]);
 
   const { states, current } = useMemo(() => previewStatesOf(hud, items, picked), [hud, items, picked]);
   const isLive = current.id === 'game';
+
+  const setState = (id: PreviewStateId): void => {
+    setPicked(id);
+    setValues(NO_VALUES);
+  };
 
   const setShape = (id: string): void => {
     if (id === FREE_SHAPE) setFreeWidth(width);
@@ -36,7 +42,7 @@ const usePreview = (): EditorPreview => {
 
   return {
     shapeId, view, setShape, setWidth,
-    stateId: current.id, states, setState, sample: current.sample, isLive,
+    stateId: current.id, states, setState, sample: current.sample, isLive, values, setValues,
     mail: mail ?? (isLive ? gameArmor : 0), setMail, extraArmorPct, setExtraArmorPct,
   };
 };

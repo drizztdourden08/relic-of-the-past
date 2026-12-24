@@ -4257,6 +4257,13 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:stage-trouble.no-page-slot': { name: string | number; slot: string | number };
     'hud-editor:stage-trouble.hidden': { name: string | number };
     'hud-editor:stage-trouble.failed': { name: string | number };
+    'hud-editor:stage-hidden.show': Record<never, never>;
+    'hud-editor:stage-hidden.hide': Record<never, never>;
+    'hud-editor:stage-hidden.set': { values: string | number };
+    'hud-editor:stage-hidden.set-hint': Record<never, never>;
+    'hud-editor:stage-hidden.note': { name: string | number };
+    'hud-editor:stage-hidden.shown': { name: string | number };
+    'hud-editor:stage-hidden.mark': Record<never, never>;
     'hud-editor:grid-handles.track': Record<never, never>;
     'hud-editor:grid-handles.span': Record<never, never>;
     'hud-editor:preview.aria': Record<never, never>;
@@ -4277,6 +4284,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:preview.armor': Record<never, never>;
     'hud-editor:preview.armor.hint': Record<never, never>;
     'hud-editor:preview.extra-armor': Record<never, never>;
+    'hud-editor:preview.values': Record<never, never>;
+    'hud-editor:preview.values.hint': Record<never, never>;
+    'hud-editor:preview.values.clear': { name: string | number };
     'hud-editor:root.aria': Record<never, never>;
     'hud-editor:root.screen': Record<never, never>;
     'hud-editor:root.notices': Record<never, never>;

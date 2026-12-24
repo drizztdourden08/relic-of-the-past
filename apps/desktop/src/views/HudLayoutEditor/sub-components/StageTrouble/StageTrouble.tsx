@@ -7,7 +7,7 @@ import { TROUBLE_TEXTS } from './StageTrouble.constants';
 import type { StageTroubleProps } from './StageTrouble.type';
 
 const StageTrouble = (props: StageTroubleProps) => {
-  const { trouble, layout, onJump } = props;
+  const { trouble, layout, onJump, children } = props;
   const t = useT();
   const text = useText();
   const say = useSayWords();
@@ -20,7 +20,12 @@ const StageTrouble = (props: StageTroubleProps) => {
       <Callout
         tone="warning"
         title={t('hud-editor:stage-trouble.title')}
-        action={<Button size="sm" onClick={() => onJump(screen, element)}>{t('hud-editor:packs.go-there')}</Button>}
+        action={(
+          <Box className="hud-stage-frame__trouble-actions">
+            {children}
+            <Button size="sm" onClick={() => onJump(screen, element)}>{t('hud-editor:packs.go-there')}</Button>
+          </Box>
+        )}
       >
         {text(TROUBLE_TEXTS[code]({ name, slot: t('hud:schema.part.page') }))}
       </Callout>

@@ -11,6 +11,7 @@ import { useMotionPreview } from '@app/hud-layout-editing/motion-preview';
 import { StageBackdrop } from './StageBackdrop';
 import { StageDistances } from './StageDistances';
 import { StageGridHandles } from './StageGridHandles';
+import { StageShownMarks } from './StageShownMarks';
 import type { HudContainer, PlacedNode } from '@rotp/hud';
 import type { EditorStageProps } from './EditorStage.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -27,7 +28,7 @@ const overlayTargetFor = (placed: readonly PlacedNode[], selectedId: string | nu
 
 const EditorStage = (props: EditorStageProps) => {
   const t = useT();
-  const { doc, placed, drawn, sample, words, menu, ground, edits, frame, showGrid } = props;
+  const { doc, placed, drawn, shown, sample, words, menu, ground, edits, frame, showGrid } = props;
   const overlayTarget = overlayTargetFor(placed, edits.selectedId);
   const ctx = useMemo(() => measureOf(sample, words), [sample, words]);
   const { stageRef, scale, origin } = frame;
@@ -61,6 +62,7 @@ const EditorStage = (props: EditorStageProps) => {
       )}
       <StageGridEcho placed={placed} scale={scale} sample={sample} />
       <StageFlexEcho placed={placed} scale={scale} />
+      <StageShownMarks entries={shown} scale={scale} />
       <StageDistances placed={placed} selectedId={edits.selectedId} view={sample.view} scale={scale} />
       <StageDragLayer doc={doc} placed={placed} ctx={ctx} scale={scale} stageRef={stageRef} edits={edits} />
       <StageGridHandles placed={placed} ctx={ctx} scale={scale} stageRef={stageRef} edits={edits} />

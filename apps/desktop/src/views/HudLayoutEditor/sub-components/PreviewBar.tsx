@@ -3,6 +3,7 @@ import { Box, NumberInput, SegmentedControl, Select, Text } from '@drizztdourden
 import { EXTRA_ARMOR_STEP, FREE_SHAPE, MAIL_LABELS, MAX_EXTRA_ARMOR, PREVIEW_SHAPES } from '@app/hud-layout-editing/preview';
 import { GroundPicker } from './GroundPicker';
 import { PreviewField } from './PreviewField';
+import { PreviewValues } from './PreviewValues';
 import type { PreviewBarProps } from './PreviewBar.type';
 import { useT } from '@drizztdourden08/brock-react';
 
@@ -54,6 +55,7 @@ const PreviewBar = (props: PreviewBarProps) => {
           />
         </Box>
       </PreviewField>
+      <PreviewValues values={preview.values} setValues={preview.setValues} />
       <GroundPicker value={ground} onChange={onGroundChange} />
     </Box>
   );

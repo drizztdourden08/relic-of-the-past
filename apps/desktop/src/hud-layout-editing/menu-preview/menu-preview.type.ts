@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ModernBindings } from '@rotp/game-data';
 import type { GlyphPack } from '@rotp/input-mapping';
-import type { HudLayout, HudMenuVeil, HudWordsReader, PlacedNode } from '@rotp/hud';
+import type { HudLayout, HudMenuLayoutInput, HudMenuVeil, HudWordsReader, PlacedNode } from '@rotp/hud';
 import type { HudMenuDrawing } from '@app/compounds/HudNodeRenderer';
 import type { PlacedLayout } from '@app/views/HudLayoutView/HudLayoutView.type';
 import type { CurrentRoot } from '../layout-roots';
@@ -24,7 +24,7 @@ interface PreviewGlyphs {
   packs: readonly GlyphPack[];
 }
 
-interface MenuPreviewArgs {
+interface StageArgs {
   layout: HudLayout;
   root: CurrentRoot;
   sample: EditorSampleState;
@@ -33,6 +33,8 @@ interface MenuPreviewArgs {
   glyphs: PreviewGlyphs;
 }
 
+interface MenuPreviewArgs extends StageArgs { input: HudMenuLayoutInput }
+
 interface MenuPreview {
   placed: PlacedLayout;
   drawing: HudMenuDrawing | undefined;
@@ -40,4 +42,4 @@ interface MenuPreview {
   trouble: MenuTrouble | null;
 }
 
-export type { MenuLook, MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs };
+export type { MenuLook, MenuPreview, MenuPreviewArgs, MenuShot, PreviewGlyphs, StageArgs };

@@ -13,7 +13,7 @@ import type { EditorSampleState, SampleStateArgs } from './sample-state.type';
 const useSampleState = (args: SampleStateArgs): EditorSampleState => {
   const t = useT();
   const { packId, packs, slots: schemeSlots, preview } = args;
-  const { view, sample, mail, extraArmorPct } = preview;
+  const { view, sample, mail, extraArmorPct, values } = preview;
   const { heartMode, showMaxInYellow, countdownStyle } = useHudSettingsStore();
 
   return useMemo(() => {
@@ -49,13 +49,16 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
       },
       filledSlots: content.filledSlots,
       hearts: Math.floor(counters.healthCapacity / HEALTH_PER_HEART),
-      dataScope: hudDataScope(vitals, slots.length, {
-        active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
-      }),
+      dataScope: {
+        ...hudDataScope(vitals, slots.length, {
+          active: true, seconds: SAMPLE_COUNTDOWN.remaining, frames: SAMPLE_COUNTDOWN.frames,
+        }),
+        ...values,
+      },
       view,
       spritesBase: getSpritesBase(),
     };
-  }, [countdownStyle, extraArmorPct, heartMode, mail, packId, packs, sample, schemeSlots, showMaxInYellow, t, view]);
+  }, [countdownStyle, extraArmorPct, heartMode, mail, packId, packs, sample, schemeSlots, showMaxInYellow, t, values, view]);
 };
 
 export { useSampleState };

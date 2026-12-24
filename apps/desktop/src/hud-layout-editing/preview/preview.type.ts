@@ -40,6 +40,8 @@ interface EditorPreview {
   setState: (id: PreviewStateId) => void;
   sample: PreviewSample;
   isLive: boolean;
+  values: Readonly<Record<string, number>>;
+  setValues: (values: Readonly<Record<string, number>>) => void;
   mail: number;
   setMail: (mail: number) => void;
   extraArmorPct: number;
