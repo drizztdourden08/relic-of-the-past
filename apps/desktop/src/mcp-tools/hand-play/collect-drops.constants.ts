@@ -35,7 +35,7 @@ const GONE = 'it was gone before Link touched it: most drops fade after about 8 
 const OTHER_FLOOR = 'it lies on the other floor of the room';
 const NOT_TAKEN = 'Link touched it and the game did not give it to him';
 const STILL_IN_AIR = 'it is still in the air, too high for Link to touch';
-const FLED ='it moved away from the spot Link walked to';
+const FLED = 'it moved away from the spot Link walked to';
 const NO_HOME = 'the place Link stands on is not one he can be set back to';
 const NO_PLACE_SPOT = 'the game refuses Link at every spot from which he touches it';
 

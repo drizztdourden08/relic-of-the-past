@@ -7,6 +7,7 @@ import { buttonMask } from './direction-mask';
 import type { CrossOutcome, CrossRequest, CrossStop } from './go-through.type';
 import { HALT_STOPS } from './halt-stops.constants';
 import { EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
+import { isCarried } from './is-carried';
 import { quarterKey } from './quarter-key';
 
 const isPast = ({ live, exit, walk }: CrossRequest, report: TeleportReport): boolean => {
@@ -40,7 +41,8 @@ const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
     }
     const stop = stopOf(request, report, run.transitions);
     if (stop) return { reason: stop, frames: run.frames, transitions: run.transitions };
-    run.still = before.x === report.world.x && before.y === report.world.y ? run.still + EXIT_CHUNK_FRAMES : 0;
+    const isStill = before.x === report.world.x && before.y === report.world.y && !isCarried(core);
+    run.still = isStill ? run.still + EXIT_CHUNK_FRAMES : 0;
     if (run.still >= EXIT_STALL_FRAMES) return { reason: 'blocked', frames: run.frames, transitions: run.transitions };
     if (pad.isOutOfTime()) return { reason: 'time-limit', frames: run.frames, transitions: run.transitions };
     if (run.frames >= limit) return { reason: 'frame-limit', frames: run.frames, transitions: run.transitions };

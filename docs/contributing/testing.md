@@ -280,7 +280,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 | Tool | Arguments | Reply |
 |------|-----------|-------|
 | `rotp_list_exits` | none | `screen` (`indoors`, `index`, `screenIndex`, `origin`), `link` (`world`, `tile`), `quarters`, `exits` |
-| `rotp_stand_at_exit` | `id`, `screen`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit` |
+| `rotp_stand_at_exit` | `id`, `screen`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit`, `end`, `transitionStarted`, `wentThrough`, `to`, `note` |
 | `rotp_go_through_exit` | `id`, `screen`, `direction`, `frames` | `from`, `to`, `expected`, `frames`, `transitions`, `reason`, `matched`, `exitState` |
 | `rotp_walk_to` | `x`, `y`, `place` | `target`, `method`, `arrived`, `walk` (`reason`, `frames`, `end`, `distance`, `aim`) |
 | `rotp_list_items` | none | `drops`, `checks`, `chests`, `playNote` |
@@ -307,7 +307,9 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 - `reachable`, true when Link can walk there now, `steps`, the walking distance in tiles, and `needsLedgeHop`, true when the only way is a ledge jump.
 - `sameRoom`, true for a door between two parts of one room.
 
-The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing.
+The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing. While Link hops off a ledge or falls, the frames in which he does not move are not counted as `blocked`.
+
+The game can act by itself at a stand tile: the big door of the castle opens as Link comes near, and play stops for that scene. `rotp_stand_at_exit` waits for it and answers with `to`, the place Link is at afterwards. Still on the same screen, the call is `ok` with a `note`, and `rotp_go_through_exit` is next. On another screen `transitionStarted` is true: the call is `ok` with `wentThrough: true` when that screen is the target of the exit, so `rotp_go_through_exit` is not needed, and it is a failed call when Link arrived somewhere else or the change has not ended.
 
 A large outdoor area is loaded as a whole, and its four quarters are one ground to walk on. `quarters` lists them with `screenId`, `screenIndex`, `origin` and `linkIsHere`, and `exits` holds the exits of all four. The same `id` can exist on two quarters, so pass `screen` with the `screenId` of the exit; without it the exit of Link's own quarter is taken, and an `id` that several other quarters hold is refused with their names. `rotp_stand_at_exit` walks to an exit of any quarter. `rotp_go_through_exit` takes only an exit of the quarter Link stands on, and says so otherwise. The `steps` of a large area are counted across the quarters and are approximate; 999 means that only a ledge jump leads there.
 
