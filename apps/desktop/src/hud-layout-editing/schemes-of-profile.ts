@@ -1,23 +1,20 @@
 /* @layer renderer-components @kind logic */
-import { effectiveSlots } from '@rotp/input-mapping';
+import { resolveModernBindings } from '@rotp/input-mapping';
 import { DEFAULT_LAYOUT } from '@rotp/hud';
+import type { DeviceEntry } from '@drizztdourden08/brock-input';
 import type { InputProfile } from '@rotp/input-mapping';
 import type { EditorScheme } from './editor-schemes.type';
 
-const schemesOfProfile = (profile: InputProfile): EditorScheme[] => {
-  const modern = profile.modern;
-  if (!modern) return [];
+const schemesOfProfile = (profile: InputProfile, devices: readonly DeviceEntry[]): EditorScheme[] => {
+  const bindings = resolveModernBindings(profile, devices);
+  if (!bindings) return [];
   return [{
     id: profile.id,
     name: profile.name,
     deviceType: profile.deviceType,
-    core: modern.core,
-    slots: effectiveSlots({
-      core: modern.core,
-      keyboard: profile.deviceType === 'keyboard',
-      stored: modern.slots,
-    }),
-    layoutId: modern.layoutId ?? DEFAULT_LAYOUT.id,
+    core: bindings.core,
+    slots: bindings.slots,
+    layoutId: bindings.layoutId ?? DEFAULT_LAYOUT.id,
   }];
 };
 

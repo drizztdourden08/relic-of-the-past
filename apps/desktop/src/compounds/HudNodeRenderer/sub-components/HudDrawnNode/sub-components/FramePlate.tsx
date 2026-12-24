@@ -5,11 +5,13 @@ import { PauseBorderBox } from '../../../../../primitives/PauseBorderBox';
 import { backgroundCss } from '../../../behavior/background-css';
 import type { DrawnPartProps } from '../HudDrawnNode.type';
 
+const BORDER_TILE = TILE / 2;
+
 const FramePlate = ({ placed, surface, frame }: DrawnPartProps & { frame: HudFrame }) => {
   const { scale, dataScope, spritesBase } = surface;
   const { rect, node } = placed;
   const zoom = (resolveValue(frame.size ?? TILE, dataScope) / TILE) * placed.scale * scale;
-  const tile = Math.round(TILE * zoom);
+  const tile = Math.round(BORDER_TILE * zoom);
   if (tile <= 0) return null;
 
   return (

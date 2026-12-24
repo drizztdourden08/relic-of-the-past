@@ -25,7 +25,6 @@ export { CORE_VERBS, EXTRA_VERBS } from '../../scheme/default-modern-bindings/de
 export type { CoreVerb, ExtraVerb } from '../../scheme/default-modern-bindings/default-modern-bindings.type';
 export { keyboardModernBindings } from '../../scheme/default-modern-bindings/keyboard-modern-bindings';
 export { defaultSlotList } from '../../scheme/derive-slots/default-slot-list';
-export { effectiveSlots } from '../../scheme/effective-slots/effective-slots';
 export { extraVerbBinding } from '../../scheme/extra-verbs/extra-verb-binding';
 export { extraVerbHolder } from '../../scheme/extra-verbs/extra-verb-holder';
 export { KEYBOARD_EXTRA_VERBS } from '../../scheme/extra-verbs/extra-verbs.constants';
