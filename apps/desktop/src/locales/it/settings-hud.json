@@ -164,5 +164,5 @@
   "lang-ending-credits.label": "Finale e titoli di coda",
   "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
   "hud-layout.label": "Layout",
-  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo comandi attivo."
+  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo di controllo attivo."
 }
