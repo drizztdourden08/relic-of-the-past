@@ -4,9 +4,8 @@ import type { LinkStartTileArgs } from './link-start-tile.type';
 import { GRID_SIZE } from './types/grid.constants';
 import { HITBOX_SIZE_PX, HITBOX_TOP_OFFSET_PX, TILE_PX } from './link-start-tile.constants';
 
-const clampToGrid = (v: number): number => Math.max(0, Math.min(GRID_SIZE - 1, v));
-
-const linkStartTile = ({ linkX, linkY, screenWorldX, screenWorldY }: LinkStartTileArgs): GridPos => {
+const linkStartTile = ({ linkX, linkY, screenWorldX, screenWorldY, gridSize = GRID_SIZE }: LinkStartTileArgs): GridPos => {
+  const clampToGrid = (v: number): number => Math.max(0, Math.min(gridSize - 1, v));
   const relPixelX = linkX - screenWorldX;
   const relPixelY = (linkY + HITBOX_TOP_OFFSET_PX) - screenWorldY;
 

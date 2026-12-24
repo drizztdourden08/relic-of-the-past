@@ -1,37 +1,31 @@
 /* @layer bridge-wasm @kind logic */
-import { overworldScreenOf } from '@rotp/game-core';
-import type { GridPos } from '@rotp/game-core';
+import type { GridPos, ReachState } from '@rotp/game-core';
+import type { TileReq } from '@rotp/game-data';
 import { collectCrossings } from '../crossings';
-import { screenOriginFor } from '../flood/world-origin';
-import { stepDistances } from '../simulator/exit-order';
-import { floodRoomRun } from '../simulator/flood-room';
-import { floodOneOverworld } from '../simulator/flood-screen';
 import { getRoomDoors } from '../simulator/interactables';
 import { usableCrossings } from '../usable-crossings';
 import { clearLifted } from './clear-lifted';
 import { doorExits } from './door-exits';
 import { doorSet } from './door-set';
-import { handFloodItems } from './hand-flood-items';
-import type { HandScreen, HandScreenQuery } from './hand-play.type';
+import { GRID } from './hand-play.constants';
+import type { HandAreaQuery, HandScreen, QuarterFlood } from './hand-play.type';
 import { hasPendingEvent } from './has-pending-event';
 import { tilePixel } from './tile-pixel';
 import { toHandExit } from './to-hand-exit';
-import { worldTile } from './world-tile';
 
-const readHandScreen = ({ indoors, index, world, standTests, outdoors }: HandScreenQuery): HandScreen | null => {
-  const screenIndex = indoors ? index : overworldScreenOf(world, index);
-  const origin = screenOriginFor({ isIndoors: indoors, linkX: world.x, linkY: world.y, screenIndex });
-  const start = worldTile(origin, world);
-  const items = handFloodItems();
-  const run = indoors ? floodRoomRun(screenIndex, items, start) : floodOneOverworld(screenIndex, items, start);
-  if (!run) return null;
-  const { reachable, startPos, ledges } = run.result;
+const noReach = (): ReachState[][] => Array.from({ length: GRID }, () => new Array<ReachState>(GRID).fill(0));
+
+const quarterScreen = (
+  { screenIndex, origin, run }: QuarterFlood, distances: Uint16Array, items: TileReq[], query: HandAreaQuery,
+): HandScreen => {
+  const { indoors, standTests, outdoorsOf } = query;
+  const outdoors = outdoorsOf(screenIndex);
+  const reachable = run?.result.reachable ?? noReach();
   const scope = {
     isIndoors: indoors,
     roomIndex: indoors ? screenIndex : 0,
     owScreenIndex: indoors ? 0 : screenIndex,
-    flood: run.result,
-    connections: run.connections,
+    ...(run ? { flood: run.result, connections: run.connections } : {}),
     items,
   };
   const crossings = collectCrossings(scope);
@@ -40,7 +34,7 @@ const readHandScreen = ({ indoors, index, world, standTests, outdoors }: HandScr
     standTests: standTests.map((canStand) => (tile: GridPos) => canStand(tilePixel(origin, tile))),
     origin,
     reachable,
-    distances: stepDistances(reachable, startPos, ledges),
+    distances,
     doors: indoors ? doorSet(getRoomDoors(screenIndex)) : [],
     usableIds: new Set([...usable.edges, ...usable.entrances].map((crossing) => crossing.id)),
     outdoors,
@@ -51,11 +45,10 @@ const readHandScreen = ({ indoors, index, world, standTests, outdoors }: HandScr
     indoors,
     screenIndex,
     origin,
-    start,
     reachable,
-    distances: pass.distances,
+    distances,
     exits: [...listed.map((crossing) => toHandExit(crossing, pass)), ...doorExits(listed, pass)],
   };
 };
 
-export { readHandScreen };
+export { quarterScreen };

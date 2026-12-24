@@ -17,29 +17,33 @@ const standAtExitTool = defineMcpTool({
     + 'frame-limit) the call fails with the reason, where he ended and the distance left; pass place:true to set the '
     + 'position instead, which only works on this same screen. After moving, the tool checks the game: when a screen '
     + 'change began anyway it answers ok:false with transitionStarted:true. It refuses an id that is not on this '
-    + 'screen and lists the ids that are. method says walked or placed, end is where Link is. A walk longer than 10 '
+    + 'screen and lists the ids that are. A large outdoor area is four quarters with their own ids and Link walks between '
+    + 'them freely: an id of his own quarter comes first, then the one other quarter that has it, and screen names the '
+    + 'quarter when several do. method says walked or placed, end is where Link is. A walk longer than 10 '
     + 'seconds stops with partial:true and walk.reason time-limit: call again to walk on.',
   destructive: true,
   args: {
     id: { type: 'string', label: 'exit id from rotp_list_exits' },
+    screen: { type: 'string', label: 'screenId of the quarter the exit is on, for a large area', optional: true },
     place: { type: 'boolean', label: 'set the position on this screen when walking does not arrive', optional: true },
   },
-  run: (args) => withExit(args.id, async ({ core, pad, live, exit }) => {
-    if (!exit.standPosition) return { ok: false, error: NO_STAND_TILE, exit };
+  run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
+    const { screenId } = quarter;
+    if (!exit.standPosition) return { ok: false, error: NO_STAND_TILE, screenId, exit };
     const moved = await moveToPoint({
       core, pad, live, point: exit.standPosition, place: args.place === true, facing: exit.walk,
     });
     const isOnSpot = moved.method === 'placed' || moved.walk.reason === 'arrived';
     if (!isOnSpot) {
-      return { ok: false, error: missText(moved), partial: moved.walk.reason === 'time-limit', ...moved, exit };
+      return { ok: false, error: missText(moved), partial: moved.walk.reason === 'time-limit', ...moved, screenId, exit };
     }
     if (devTeleport.playState(core).facing !== exit.walk) await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
     await pad.hold(0, SETTLE_FRAMES);
     const end = devTeleport.playState(core).world;
     if (screenMoved(core, live)) {
-      return { ok: false, error: STAND_STARTED_CHANGE, transitionStarted: true, ...moved, end, exit };
+      return { ok: false, error: STAND_STARTED_CHANGE, transitionStarted: true, ...moved, end, screenId, exit };
     }
-    return { ok: true, transitionStarted: false, ...moved, end, facing: exit.walk, exit };
+    return { ok: true, transitionStarted: false, ...moved, end, facing: exit.walk, screenId, exit };
   }),
 });
 

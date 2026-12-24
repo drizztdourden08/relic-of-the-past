@@ -11,7 +11,7 @@ import { withPad } from './with-pad';
 
 const collectItemsTool = defineMcpTool({
   name: MCP_TOOL_NAMES.collectItems,
-  description: 'Gathers every live drop of the screen Link is on by moving him onto each one, so the pickup code of the '
+  description: 'Gathers every live drop of the screen Link is on, outdoors of the whole area loaded now, by moving him onto each one, so the pickup code of the '
     + 'game runs and no counter is written. He walks with real pad input; place:true sets his position on this same '
     + 'screen for a drop the walk does not reach. The reply lists each drop with picked, method (walked, placed, missed) '
     + 'and stop (why the walk ended), the drops still on the ground (left), and the counters before and after (hearts, '
