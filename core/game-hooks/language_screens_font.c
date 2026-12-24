@@ -7,11 +7,12 @@
 // select (main module 1) takes its first 0x1a00 bytes, tiles 0x000-0x19f, whenever the set is ready
 // (SelectLayout_JapaneseFont), in either layout: its names, labels and kana grid draw from them, and the
 // sprite sheet uploaded right after moves above them (GameHook_FileSelectSheetVram). A Latin set's font is
-// the 256-tile font of its own cartridge, which places the file select's letters and digits elsewhere than
-// the US font: the file select takes all of it, since its stripes name those places. A set's font can only
-// be that 256-tile one. Otherwise the file select keeps the US font.
-// Gate: kLangGfx_Menus for the file select fonts, kLangGfx_Ending for the credits font. Off, with no font or
-// outside a Japanese set, the original upload runs.
+// the font of its own cartridge, which places letters and digits elsewhere than the US font: the file select
+// takes its first 256 tiles, since its stripes name those places. The credits take all of it while the set's
+// own tile map is the one read: a German or French cartridge uploads 512 tiles there, and its text names the
+// umlaut, sharp s and accent tiles above 0xff. A set read from a patched US cartridge has 256.
+// Gate: kLangGfx_Menus for the file select fonts, kLangGfx_Ending for the credits font. Off or with no font
+// from the set or the pack, the original upload runs.
 #include "game_hooks_internal.h"
 #include "src/features.h"
 #include <stdlib.h>
@@ -22,7 +23,7 @@ static uint8 *g_font;
 static int g_font_len;
 
 bool LanguageScreensFont_Set(const void *data, int len) {
-  if (len < 0 || len > kLatinFontBytes || (len > 0 && data == NULL)) return false;
+  if (len < 0 || len > kFontMaxBytes || (len > 0 && data == NULL)) return false;
   uint8 *copy = NULL;
   if (len > 0) {
     copy = (uint8 *)malloc((size_t)len);
@@ -49,12 +50,22 @@ bool LanguageScreensFont_Ready(void) {
   return JapaneseFont() != NULL;
 }
 
+static bool CreditsUseSetFont(void) {
+  int map_size = 0;
+  return main_module_index == kModuleCredits && g_font_len >= kLatinFontBytes && LanguageScreens_PieceOn(kLangGfx_Ending) &&
+         (g_zenv.dialogue_flags & kJapaneseFlag) == 0 && LanguageScreensAssets_Host(kLangAsset_CreditsMap, &map_size) != NULL;
+}
+
 bool GameHook_TransferTilemapFont(uint16 *dst) {
   if (main_module_index == kModuleFileSelect) LanguageScreens_HoldMenus();
   if (!LanguageScreens_On()) return false;
   bool menus = LanguageScreens_PieceOn(kLangGfx_Menus);
-  if (menus && g_font_len == kLatinFontBytes && main_module_index == kModuleFileSelect) {
+  if (menus && g_font_len >= kLatinFontBytes && main_module_index == kModuleFileSelect) {
     memcpy(dst, g_font, kLatinFontBytes);
+    return true;
+  }
+  if (CreditsUseSetFont()) {
+    memcpy(dst, g_font, g_font_len);
     return true;
   }
   const uint8 *font = JapaneseFont();

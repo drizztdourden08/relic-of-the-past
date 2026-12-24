@@ -13,7 +13,7 @@ import { readStripeTable } from './read-stripe-table';
 import { rebaseStripes } from './rebase-stripes';
 import { readWordTables } from './read-word-tables';
 import type { FloorLabelTiles, ScreenAddressTable, ScreenPayload, SelectFileTable } from './screen-payload.type';
-import { OWN_FONT_INDEX, SELECT_FILE_TABLES, TILEMAP_FONT_BYTES } from './screens.constants';
+import { OWN_FONT_INDEX, REBASED_FONT_BYTES, SELECT_FILE_TABLES } from './screens.constants';
 
 const readSheets = (rom: RomData, table: ScreenAddressTable): ScreenPayload['sheets'] => [
   ...table.sheets.spr.map((index) => readSheet(rom, table, 'spr', index)),
@@ -22,7 +22,7 @@ const readSheets = (rom: RomData, table: ScreenAddressTable): ScreenPayload['she
 
 const readFontTiles = (rom: RomData, table: ScreenAddressTable): Uint8Array | undefined => {
   const source = table.tilemapRebase ? kFontTypes[table.id] : undefined;
-  return source ? Uint8Array.from(rom.getBytes(source.tileAddr, TILEMAP_FONT_BYTES)) : undefined;
+  return source ? Uint8Array.from(rom.getBytes(source.tileAddr, REBASED_FONT_BYTES)) : undefined;
 };
 
 const floorLabelBytes = (tiles: FloorLabelTiles | undefined): Uint8Array | undefined =>
