@@ -1,10 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { groundOf } from './moment';
 import { pathTo, visit } from './pages';
+import { FRESH } from './open-menu.constants';
 import type { OpenMenu } from './menu-engine.type';
-import type { HudMenuState } from './menu-state.type';
-
-const FRESH: HudMenuState = { open: true, path: [], focus: {}, visited: {}, picked: null, sorts: {} };
 
 const openMenu: OpenMenu = (menu, data, last) => {
   const kept = menu.remember === true ? last : null;

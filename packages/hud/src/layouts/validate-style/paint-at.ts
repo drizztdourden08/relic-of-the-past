@@ -47,7 +47,7 @@ const imagePaint = (value: Record<string, unknown>, path: string, issues: Issues
 };
 
 const paintAt = (value: unknown, path: string, issues: Issues, options: PaintOptions = {}): Paint | undefined => {
-  const { required = false, context = {} } = options;
+  const { required, context = {} } = options;
   if (value === undefined) {
     if (required) issues.push({ path, message: ISSUE.colourNeeded() });
     return undefined;

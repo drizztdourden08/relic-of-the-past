@@ -1,13 +1,11 @@
 /* @layer shared-hud @kind logic */
-import { HUD_INPUT_KINDS } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
 import { inputProblem } from './input-problem';
+import { KIND_NAMES } from './check-inputs.constants';
 import { INPUT_NAME } from './validate-parts.constants';
 import type { Issues } from '../validate-box';
 import type { Visit } from './validate-parts.type';
-
-const KIND_NAMES = HUD_INPUT_KINDS.map(({ kind }) => kind);
 
 const checkInput = (name: string, { value, path }: Visit, issues: Issues): void => {
   if (!INPUT_NAME.test(name)) issues.push({ path, message: ISSUE.inputName() });

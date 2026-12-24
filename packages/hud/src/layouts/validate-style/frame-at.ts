@@ -1,13 +1,12 @@
 /* @layer shared-hud @kind logic */
-import { HUD_FRAMES, HUD_TABLES, choiceValues, fieldNames } from '../../schema';
+import { HUD_TABLES, fieldNames } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord, oneOf, reportMissing } from '../validate-box';
 import { validateValue } from '../validate-value';
+import { FRAMES } from './validate-style.constants';
 import type { HudFrame } from '../../types/hud-style';
 import type { Issues } from '../validate-box';
 import type { ValueContext } from '../validate-value.type';
-
-const FRAMES = choiceValues(HUD_FRAMES);
 
 const frameAt = (value: unknown, path: string, issues: Issues, context: ValueContext): HudFrame | undefined => {
   if (value === undefined) return undefined;

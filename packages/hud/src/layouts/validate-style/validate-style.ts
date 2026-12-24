@@ -7,7 +7,7 @@ import { frameAt } from './frame-at';
 import { paintAt } from './paint-at';
 import { widthColorAt } from './width-color-at';
 import {
-  BORDER_SIDES, BORDER_STYLES, SHADOW_KEYS, STYLE_KEYS, TINT_MODES,
+  BORDER_SIDES, BORDER_STYLES, SHADOW_KEYS, SIDES_SHAPE, STYLE_KEYS, TINT_MODES,
 } from './validate-style.constants';
 import type { StyleParts } from './validate-style.type';
 import type { Issues } from '../validate-box';
@@ -15,8 +15,6 @@ import type { ValueContext } from '../validate-value.type';
 import type {
   HudBorder, HudBorderSides, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint,
 } from '../../types/hud-style';
-
-const SIDES_SHAPE = `{ ${BORDER_SIDES.map((side) => `${side}?`).join(', ')} }`;
 
 const borderSidesAt = (value: unknown, path: string, issues: Issues): HudBorderSides | undefined => {
   if (value === undefined) return undefined;

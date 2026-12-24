@@ -1,7 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { MAX_EXPANDED_NODES } from '../data/expand-limits.constants';
 import { ISSUE } from './issue-texts';
-import { worstCaseNodeCount, worstMenuCount } from './validate-expand-budget';
+import { worstCaseNodeCount } from './validate-expand-budget';
+import { worstMenuCount } from './worst-menu-count';
 import type { HudNode } from '../types/hud-node';
 import type { Issues } from './issue-texts';
 import type { LayoutRoots } from './validate-layout.type';

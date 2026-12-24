@@ -66,7 +66,7 @@ type HudActionTable = {
 interface HudActionEntry { do: HudActionName; label: Message; note?: Message; fields: readonly HudField[] }
 
 export type {
-  HudActionEntry, HudActionName, HudActionTable, HudElementDef, HudElementFamily, HudElementKind, HudElementTable,
+  HudActionEntry, HudActionName, HudActionTable, HudElementFamily, HudElementKind, HudElementTable,
   HudElementType, HudField, HudFieldChoice, HudFieldDef, HudFieldGroup, HudFieldTable, HudFieldType, HudInputEntry,
   HudInputTable, HudTableName,
 };

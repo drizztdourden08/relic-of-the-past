@@ -1,9 +1,8 @@
 /* @layer shared-hud @kind logic */
+import { ENTRY_MARK } from '../../engine/with-parts/with-parts.constants';
 import { ISSUE } from '../issue-texts';
 import { isRecord } from '../validate-box';
 import type { ReferenceSite } from './validate-references.type';
-
-const ENTRY_MARK = '#';
 
 const checkNode = (raw: unknown, path: string, { issues, known }: ReferenceSite): void => {
   if (typeof raw !== 'string' || !raw) return;

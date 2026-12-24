@@ -4,13 +4,11 @@ import { HUD_PRESSES, choiceValues } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, oneOf } from '../validate-box';
 import { slotValueAt } from './slot-value-at';
-import type { HudElementSpec, HudGlyphPosition } from '../../types/hud-node';
+import { SOURCES } from './glyph-spec.constants';
+import type { HudGlyphPosition } from '../../types/hud-node';
 import type { NodeContext } from '../node-context.type';
 import type { SpecReader } from '../validate-node.type';
-
-type GlyphSource = Pick<Extract<HudElementSpec, { type: 'glyph' }>, 'position' | 'slot' | 'press'>;
-
-const SOURCES = ['position', 'slot', 'press'] as const;
+import type { GlyphSource } from './glyph-spec.type';
 
 const isGlyphPosition = (value: string): value is HudGlyphPosition =>
   value === 'DPAD' || value in SDL_BUTTON || value in SDL_AXIS;

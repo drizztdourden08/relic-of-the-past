@@ -1,12 +1,9 @@
 /* @layer shared-hud @kind constants */
 import { HUD_SCROLLS } from '../choices.constants';
 import { customField } from './custom-field';
-import type { HudBox, HudFlexContainer, HudGridContainer, HudRingContainer } from '../../types/hud-node';
+import type { HudFlexContainer, HudGridContainer, HudRingContainer } from '../../types/hud-node';
 import type { HudFieldTable } from '../schema.type';
-
-type OwnFields<T> = Omit<T, keyof HudBox | 'kind' | 'layout'>;
-
-type SharedFields = Pick<HudFlexContainer, 'gap' | 'guide' | 'scroll' | 'children'>;
+import type { OwnFields, SharedFields } from './container-tables.type';
 
 const SHARED_TABLE: HudFieldTable<SharedFields> = {
   gap: customField({ key: 'hud-editor:layout-settings.label.gap' }),

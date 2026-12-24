@@ -2,9 +2,7 @@
 import { pathKey } from './path-key';
 import { shownPages } from './shown-pages';
 import type { HudPage } from '../../types/hud-menu';
-import type { HudMenuState } from '../menu-state.type';
-
-interface Landing { visited: HudMenuState['visited']; numbers: Readonly<Record<string, number>> }
+import type { Landing } from './settle-path.type';
 
 const settlePath = (
   pages: readonly HudPage[] | undefined, wanted: readonly string[], landing: Landing, above: readonly string[] = [],

@@ -1,4 +1,4 @@
-/* @layer shared-hud @kind data */
+/* @layer shared-hud @kind constants */
 import { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
 import type { HudVariableDef } from './variables.type';
 

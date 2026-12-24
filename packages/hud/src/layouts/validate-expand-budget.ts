@@ -1,6 +1,5 @@
 /* @layer shared-hud @kind logic */
 import { MAX_LIST_ENTRIES, MAX_REPEAT_COUNT } from '../data/expand-limits.constants';
-import type { HudMenu, HudPage } from '../types/hud-menu';
 import type { HudNode, HudRepeatSpec } from '../types/hud-node';
 
 const repeatWorstCase = ({ count, list }: HudRepeatSpec): number => {
@@ -21,11 +20,4 @@ const worstCaseNodeCount = (node: HudNode, pageCount = 0): number => {
   return 1;
 };
 
-const worstPageCount = (pages: readonly HudPage[] = []): number => pages.reduce((worst, { root, pages: inner }) => {
-  const below = worstPageCount(inner);
-  return Math.max(worst, below, root ? worstCaseNodeCount(root, below) : 0);
-}, 0);
-
-const worstMenuCount = ({ shell, pages }: HudMenu): number => worstCaseNodeCount(shell, worstPageCount(pages));
-
-export { worstCaseNodeCount, worstMenuCount };
+export { worstCaseNodeCount };

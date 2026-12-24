@@ -1,8 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { drawnTextWidth } from './drawn-text-width';
 import type { HudTextSpec } from '../../types/hud-text';
-
-type Fits = (text: string) => boolean;
+import type { Fits } from './wrap-text.type';
 
 const pieces = (word: string, fits: Fits): string[] =>
   [...word].reduce<string[]>((parts, char) => {

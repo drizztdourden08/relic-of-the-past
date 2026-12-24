@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
-import { withParts } from '../../engine/with-parts';
+import { placeParts } from '../../engine/with-parts/place-parts';
 import { MAX_PART_USES } from '../../engine/with-parts/with-parts.constants';
+import { isRecord } from '../validate-box';
 import { MAX_VALUES } from '../validate-size/validate-size.constants';
 import { checkElementDefaults } from './check-element-defaults';
 import { checkIds } from './check-ids';
@@ -11,7 +12,6 @@ import { isPartUse } from './is-part-use';
 import { toSource } from './to-source';
 import { ROOT_KEYS } from './validate-parts.constants';
 import { valuesIn } from './values-in';
-import type { HudLayout } from '../../types/hud-layout';
 import type { Issues } from '../validate-box';
 import type { PartTable, PartsReading, UseSite, Visit } from './validate-parts.type';
 
@@ -34,6 +34,12 @@ const checkNesting = (layout: Record<string, unknown>, parts: PartTable, issues:
   if (problem) issues.push(problem);
 };
 
+const placedRoots = (layout: Record<string, unknown>, parts: PartTable): Record<string, unknown> => {
+  const { parts: _parts, ...roots } = layout;
+  const placed = placeParts(roots, { parts, open: [], budget: { uses: MAX_PART_USES } });
+  return isRecord(placed) ? placed : roots;
+};
+
 const readParts = (layout: Record<string, unknown>, issues: Issues): PartsReading | null => {
   const found: Issues = [];
   const { parts, warnings } = checkPartTable(layout.parts, found);
@@ -51,7 +57,7 @@ const readParts = (layout: Record<string, unknown>, issues: Issues): PartsReadin
   if (found.length) return null;
   if (layout.parts === undefined) return { plain: layout, warnings, toSource: (list) => [...list] };
   return {
-    plain: withParts(layout as unknown as HudLayout) as unknown as Record<string, unknown>,
+    plain: placedRoots(layout, parts),
     warnings,
     toSource: (list) => toSource(list, layout, parts),
   };

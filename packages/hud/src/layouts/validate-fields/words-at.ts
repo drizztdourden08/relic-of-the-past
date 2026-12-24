@@ -2,10 +2,9 @@
 import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord, nonEmptyText } from '../validate-box';
 import { checkPlaceholders } from './check-placeholders';
+import { LANGUAGE } from './words-at.constants';
 import type { HudWords, HudWordsByLanguage } from '../../types';
 import type { FieldSite } from './validate-fields.type';
-
-const LANGUAGE = /^[a-z]{2}(-[A-Za-z]{2,4})?$/;
 
 const byLanguageAt = (raw: unknown, { path, ctx }: FieldSite): HudWordsByLanguage | undefined => {
   const { issues, context } = ctx;
