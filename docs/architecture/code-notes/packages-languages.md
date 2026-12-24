@@ -932,7 +932,7 @@ when there is one, so a round trip never grows the shape.
 
 ## packages/languages/src/sets/format-2/index.ts
 
-- Format 2 of a stored set: one `variables.json` plus a `structure` choice, with a `format` number in the header. Format 2 is the only format: a header with any other `format` is refused, never converted.
+- Format 2 of a stored set: one `variables.json` plus a `structure` choice, with a `format` number in the header, 3 or 4. A header with any other `format` is refused, never converted.
 - Rebuild on write: the set is still edited through its projected glossary and name table, so the variable list is rebuilt from that pair on every save, with the previous list merged back for the fields the pair cannot carry. A read, write, read cycle produces byte-identical files.
 - Unknown header fields survive: the known keys are laid over the header read back from disk, so a field written by a newer build is kept.
 - An unrecognised or absent `structure` falls back to the default instead of failing the read.
