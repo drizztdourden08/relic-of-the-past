@@ -18,6 +18,13 @@ type ProfileWizardApi = WizardApi<ProfileWizardValues>;
 
 type UpdateValues = (patch: Partial<ProfileWizardValues>) => void;
 
+type RomLanguages = ReadonlyMap<string, string | null>;
+
+interface TextLanguageContext {
+  romLanguage: string | null;
+  languages: readonly ProfileLanguage[];
+}
+
 interface StepContext {
   t: I18n['t'];
   text: (value: Text) => string;
@@ -40,11 +47,12 @@ interface ProfileCreateWizardProps {
   onCreated: (profileId: string) => void;
 }
 
-interface UseProfileWizardParams {
+interface UseProfileWizardParams extends Pick<ProfileCreateWizardProps, 'readyRoms' | 'languages'> {
   onCreateProfile: (opts: CreateProfileOptions) => Promise<CreateProfileResult>;
   onCreated: (profileId: string) => void;
 }
 
 export type {
-  CreateContext, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, StepContext, UpdateValues, UseProfileWizardParams,
+  CreateContext, ProfileCreateWizardProps, ProfileWizardApi, ProfileWizardValues, RomLanguages, StepContext,
+  TextLanguageContext, UpdateValues, UseProfileWizardParams,
 };
