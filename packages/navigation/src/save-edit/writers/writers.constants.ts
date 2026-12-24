@@ -21,7 +21,7 @@ const HELD_BOMB_CAPACITY = 10;
 const MUSHROOM_IN_SLOT = 1;
 const POWDER_IN_SLOT = 2;
 
-const PENDANT_FIELD_BY_PALACE: Readonly<Record<number, string>> = { 4: 'pendant.courage', 6: 'pendant.wisdom', 20: 'pendant.power' };
+const PENDANT_FIELD_BY_PALACE: Readonly<Record<number, string>> = { 4: 'pendant.courage', 6: 'pendant.power', 20: 'pendant.wisdom' };
 
 const CRYSTAL_FIELD_PREFIX = 'crystal.';
 
