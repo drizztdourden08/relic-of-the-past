@@ -1,4 +1,5 @@
 /* @layer shared-game @kind data */
+import { IBERIAN_AMOUNTS } from './iberian-amounts.constants';
 import type { TranslatedTexts } from './receipt-texts.type';
 
 const PORTUGUESE_TEXTS: TranslatedTexts = {
@@ -98,9 +99,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
   },
   demand: {
     amounts: {
-      rupees: { one: '{count} rupia', other: '{count} rupias' },
-      arrows: { one: '{count} flecha', other: '{count} flechas' },
-      bombs: { one: '{count} bomba', other: '{count} bombas' },
+      ...IBERIAN_AMOUNTS,
       hearts: { one: '{count} coração', other: '{count} corações' },
     },
     bottles: {
