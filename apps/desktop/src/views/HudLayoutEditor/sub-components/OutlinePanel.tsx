@@ -30,7 +30,7 @@ const OutlinePanel = (props: OutlinePanelProps) => {
   const { collapsedNodeIds, toggleNodeCollapsed, expandNodeIds } = useOutlineCollapse();
   const { rows, titleOf, query, setQuery } = useOutlineRows({ doc, slots, collapsedNodeIds });
   const rowElements = useRef(new Map<string, HTMLElement>());
-  const scroll = useOutlineScroll({ doc, selectedId, rowElements, expandNodeIds });
+  const scroll = useOutlineScroll({ doc, selectedId, rowsRef, rowElements, expandNodeIds });
 
   const actions = {
     onSelect: (id: string) => { scroll.markSelf(id); onSelect(id); },

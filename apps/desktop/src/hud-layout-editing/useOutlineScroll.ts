@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useRef } from 'react';
 import { ancestorIdsOf } from './tree-context';
+import { centreInList } from './centre-in-list';
 import type { OutlineScroll, UseOutlineScrollInput } from './outline-scroll.type';
 
 const useOutlineScroll = (input: UseOutlineScrollInput): OutlineScroll => {
   const {
-    doc, selectedId, rowElements, expandNodeIds,
+    doc, selectedId, rowsRef, rowElements, expandNodeIds,
   } = input;
   const lastSelf = useRef<string | null>(null);
   const lastHandled = useRef<string | null>(null);
@@ -18,10 +19,10 @@ const useOutlineScroll = (input: UseOutlineScrollInput): OutlineScroll => {
     if (ancestors.length > 0) expandNodeIds(ancestors);
     if (fromOutline) return;
     const raf = requestAnimationFrame(() => {
-      rowElements.current.get(selectedId)?.scrollIntoView({ block: 'center' });
+      centreInList(rowsRef.current, rowElements.current.get(selectedId));
     });
     return () => cancelAnimationFrame(raf);
-  }, [doc, expandNodeIds, rowElements, selectedId]);
+  }, [doc, expandNodeIds, rowElements, rowsRef, selectedId]);
 
   return { markSelf: (id: string) => { lastSelf.current = id; } };
 };

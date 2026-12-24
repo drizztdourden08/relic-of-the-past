@@ -5,6 +5,7 @@ import type { HudLayout } from '@rotp/hud';
 interface UseOutlineScrollInput {
   doc: HudLayout;
   selectedId: string | null;
+  rowsRef: RefObject<HTMLElement | null>;
   rowElements: RefObject<Map<string, HTMLElement>>;
   expandNodeIds: (ids: readonly string[]) => void;
 }

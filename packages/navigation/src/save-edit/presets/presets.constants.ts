@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
 import type { LADDERS, SIMPLE } from '../../tracker/item-ids';
 import type { CheckId, ItemId } from '@rotp/game-data';
-import type { DungeonPartField, FileState, WriteRefusal } from '../writers';
+import type { DungeonPartField, WriteRefusal } from '../writers';
 import type { ItemGrant, LoadoutId, PresetTarget } from './preset.type';
 
 const PRESET_LABEL_KEY = 'save-studio-presets:change.applied';
@@ -91,13 +91,11 @@ const DEATHS_FIELD = /^dungeon\.\d+\.deaths$/;
 
 const PLACEHOLDER_NAME = 'LINK';
 
-const NEW_FILE: FileState = { inventory: new Set(), completed: new Set() };
-
 export {
   ARROWS_FIELD_ID, BOMBS_FIELD_ID, BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID, BOW_FIELD_ID, CHEST_PARTS, CRYSTAL_FIELD_ID, DEATHS_FIELD,
   EMPTY_BOTTLE, ENDING_CHECK_ID, GEAR_GROUPS, HEALTH_CAPACITY_ID, HEALTH_ID, HEART, HEART_CONTAINER_RECEIVE_IDS, HEART_PIECES_ID,
   HEART_PIECE_RECEIVE_ID, HELD_ARROWS, HELD_BOMBS, IDENTITY_GROUPS, INTRO_CHECK_IDS, LADDER_FIELDS, LOADOUT_NAME_KEY, MIRROR_FIELD_ID,
-  MIRROR_HELD, NEW_FILE,
+  MIRROR_HELD,
   PENDANT_FIELD_ID, PIECES_PER_HEART, PLACEHOLDER_NAME, PRESET_LABEL_KEY, PRESET_NAME_KEY, PRE_RESCUE_CHECK_IDS,
   RESCUE_CHECK_ID, SILENT_REFUSALS, SIMPLE_FIELDS, SWORD_AND_SHIELD, SWORD_AND_SHIELD_RECEIVE_ID, VALUE_FIELDS,
 };

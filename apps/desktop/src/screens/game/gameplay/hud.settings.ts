@@ -61,9 +61,8 @@ const sections: SectionDef[] = [
       { key: 'hudEnhancedParts', label: msg('settings-hud:hud-enhanced-parts.label'), description: msg('settings-hud:hud-enhanced-parts.description'), keywords: 'hud parts main pause enhanced toggle', control: { kind: 'multi', options: enhancedParts } },
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
       { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom' },
-      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide names server address room code panel privacy' },
+      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide hides player names server address room code panel privacy' },
       { key: 'hudRatio', label: msg('settings-hud:hud-ratio.label'), description: msg('settings-hud:hud-ratio.description'), keywords: 'hud ratio aspect match widescreen' },
-      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'streamer stream privacy hide server room player names' },
     ],
   },
   {
