@@ -12,6 +12,7 @@ const usage = {
     'Pass marked to outline the slots that hold a value the caller flags.',
   ],
   a11y: ['Each cell is a button named after the item it holds.', 'Without a hint the cells carry a native title.'],
+  buildingBlock: true,
   example: `import type { ComponentProps } from 'react';
 import { InventoryEditor } from '@app/compounds/InventoryEditor';
 
