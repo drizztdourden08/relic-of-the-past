@@ -11231,6 +11231,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'widgets:shadow.editor.label': Record<never, never>;
     'widgets:shadow.elements.label': Record<never, never>;
     'widgets:simulator.label': Record<never, never>;
+    'widgets:timer.label': Record<never, never>;
+    'widgets:timer.reset': Record<never, never>;
+    'widgets:timer.start': Record<never, never>;
+    'widgets:timer.stop': Record<never, never>;
     'wizards:language.busy.create': Record<never, never>;
     'wizards:language.busy.extract': Record<never, never>;
     'wizards:language.busy.import': Record<never, never>;

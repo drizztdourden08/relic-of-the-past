@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Starte ein Spiel, um den Schatten-Editor zu nutzen.",
   "shadow.editor.label": "Schatten-Editor",
   "shadow.elements.label": "Schattenelemente",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Zurücksetzen",
+  "timer.start": "Start",
+  "timer.stop": "Stopp"
 }

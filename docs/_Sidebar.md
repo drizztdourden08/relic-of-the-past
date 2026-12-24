@@ -53,6 +53,7 @@
 - [Navigation](widgets/navigation.md)
 - [Debug](widgets/debug.md)
 - [Logs](widgets/logs.md)
+- [Timer](widgets/timer.md)
 
 **Architecture**
 

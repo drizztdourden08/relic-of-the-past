@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Start een spel om de Schaduweditor te gebruiken.",
   "shadow.editor.label": "Schaduweditor",
   "shadow.elements.label": "Schaduwelementen",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Resetten",
+  "timer.start": "Starten",
+  "timer.stop": "Stoppen"
 }

@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Avvia una partita per usare l'Editor ombre.",
   "shadow.editor.label": "Editor ombre",
   "shadow.elements.label": "Elementi ombra",
-  "simulator.label": "Simulatore"
+  "simulator.label": "Simulatore",
+  "timer.label": "Cronometro",
+  "timer.reset": "Reimposta",
+  "timer.start": "Avvia",
+  "timer.stop": "Ferma"
 }

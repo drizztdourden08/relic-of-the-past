@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Rozpocznij grę, aby użyć Edytora cieni.",
   "shadow.editor.label": "Edytor cieni",
   "shadow.elements.label": "Elementy cieni",
-  "simulator.label": "Symulator"
+  "simulator.label": "Symulator",
+  "timer.label": "Stoper",
+  "timer.reset": "Resetuj",
+  "timer.start": "Start",
+  "timer.stop": "Zatrzymaj"
 }

@@ -20,6 +20,7 @@ bar or from **Widgets** in the Menu, and you can have several open at once.
 | [Navigation](navigation.md) | Minimaps, flood-fill pathfinding, connection/screen editors, dataset status. |
 | [Debug](debug.md) | Live read-out of game state (mode, HUD, inventory, dungeon progress, and so on). |
 | [Logs](logs.md) | Real-time app/game/input log viewer. |
+| [Timer](timer.md) | Stopwatch with start, stop and reset. |
 
 > Widget data comes from the running game through the bridge ([game hooks](../hooks/overview.md)) and
 > the Zustand stores in `apps/desktop/src/stores/`.

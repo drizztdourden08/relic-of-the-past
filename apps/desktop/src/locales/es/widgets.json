@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Inicia una partida para usar el Editor de sombras.",
   "shadow.editor.label": "Editor de sombras",
   "shadow.elements.label": "Elementos de sombra",
-  "simulator.label": "Simulador"
+  "simulator.label": "Simulador",
+  "timer.label": "Cronómetro",
+  "timer.reset": "Reiniciar",
+  "timer.start": "Iniciar",
+  "timer.stop": "Detener"
 }

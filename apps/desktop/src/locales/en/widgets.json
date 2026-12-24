@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Start a game to use the Shadow Editor.",
   "shadow.editor.label": "Shadow Editor",
   "shadow.elements.label": "Shadow Elements",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Reset",
+  "timer.start": "Start",
+  "timer.stop": "Stop"
 }

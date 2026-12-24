@@ -9,5 +9,9 @@
   "shadow.editor.kit.requires": "Lancez une partie pour utiliser l'éditeur d'ombres.",
   "shadow.editor.label": "Éditeur d'ombres",
   "shadow.elements.label": "Éléments d'ombre",
-  "simulator.label": "Simulateur"
+  "simulator.label": "Simulateur",
+  "timer.label": "Chronomètre",
+  "timer.reset": "Réinitialiser",
+  "timer.start": "Démarrer",
+  "timer.stop": "Arrêter"
 }
