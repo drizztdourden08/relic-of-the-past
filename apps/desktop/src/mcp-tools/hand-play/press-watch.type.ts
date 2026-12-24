@@ -2,7 +2,7 @@
 import type { DevCore } from '@rotp/game-core';
 import type { ButtonPlay, HaltStop, Pad } from './hand-play.type';
 
-type PressStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'core-stopped' | HaltStop;
+type PressStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'time-limit' | 'core-stopped' | HaltStop;
 
 type PressPhase = 'face' | 'press' | 'idle';
 

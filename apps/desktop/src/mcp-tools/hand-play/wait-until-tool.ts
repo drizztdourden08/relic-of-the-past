@@ -9,6 +9,7 @@ import {
 import { openReport } from './open-report';
 import { WAIT_CONDITIONS } from './wait-conditions.constants';
 import { CONDITION_NAMES } from './wait-until-tool.constants';
+import { waitMissText } from './wait-miss-text';
 import { withPad } from './with-pad';
 
 const waitUntilTool = defineMcpTool({
@@ -18,7 +19,8 @@ const waitUntilTool = defineMcpTool({
     + 'transition-done is no screen or room transition running; item-text is a picked up '
     + 'item on show, held up by Link or risen from a chest. '
     + 'frames is the limit, 600 by default. The reply says met and the frames run; a limit reached is a failed call. '
-    + 'Close a text box with rotp_press A.',
+    + 'A call runs 10 seconds at most: before the limit it then answers partial:true with framesLeft, so call again with that '
+    + 'many frames. Close a text box with rotp_press A.',
   destructive: true,
   args: {
     condition: { type: 'string', label: `one of ${CONDITION_NAMES.join(', ')}` },
@@ -34,13 +36,15 @@ const waitUntilTool = defineMcpTool({
     }
     const limit = toolArg.number(args.frames) ?? WAIT_FRAME_LIMIT;
     let frames = 0;
-    while (!holds(core) && frames < limit) {
+    while (!holds(core) && frames < limit && !pad.isOutOfTime()) {
       if (!(await pad.hold(0, WAIT_CHUNK_FRAMES))) return { ok: false, error: CORE_STOPPED, condition, frames };
       frames += WAIT_CHUNK_FRAMES;
     }
-    return holds(core)
-      ? { ok: true, condition, met: true, frames }
-      : { ok: false, error: `${condition} did not hold within ${limit} frames`, condition, met: false, frames };
+    if (holds(core)) return { ok: true, condition, met: true, frames };
+    const framesLeft = Math.max(0, limit - frames);
+    return {
+      ok: false, error: waitMissText({ condition, frames, limit }), condition, met: false, partial: framesLeft > 0, frames, framesLeft,
+    };
   })),
 });
 

@@ -6,6 +6,8 @@ const WATCH_FRAMES = 2;
 
 const RESULT_STOPS: readonly PressStop[] = ['dialogue', 'screen-changed'];
 
+const CUT_SHORT: readonly PressStop[] = ['core-stopped', 'time-limit'];
+
 const STOP_TEXTS: Readonly<Record<PressStop, string>> = {
   'dialogue': 'a text box opened',
   'menu': 'a menu opened',
@@ -13,7 +15,8 @@ const STOP_TEXTS: Readonly<Record<PressStop, string>> = {
   'still-loading': 'a screen started to load and did not finish',
   'link-dead': 'Link died',
   'not-in-play': 'normal play ended',
+  'time-limit': 'the time of one call was over',
   'core-stopped': CORE_STOPPED,
 };
 
-export { RESULT_STOPS, STOP_TEXTS, WATCH_FRAMES };
+export { CUT_SHORT, RESULT_STOPS, STOP_TEXTS, WATCH_FRAMES };

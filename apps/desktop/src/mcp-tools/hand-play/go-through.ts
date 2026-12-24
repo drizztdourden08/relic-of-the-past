@@ -42,6 +42,7 @@ const goThrough = async (request: CrossRequest): Promise<CrossOutcome> => {
     if (stop) return { reason: stop, frames: run.frames, transitions: run.transitions };
     run.still = before.x === report.world.x && before.y === report.world.y ? run.still + EXIT_CHUNK_FRAMES : 0;
     if (run.still >= EXIT_STALL_FRAMES) return { reason: 'blocked', frames: run.frames, transitions: run.transitions };
+    if (pad.isOutOfTime()) return { reason: 'time-limit', frames: run.frames, transitions: run.transitions };
     if (run.frames >= limit) return { reason: 'frame-limit', frames: run.frames, transitions: run.transitions };
   }
 };

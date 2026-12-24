@@ -17,7 +17,8 @@ const standAtExitTool = defineMcpTool({
     + 'frame-limit) the call fails with the reason, where he ended and the distance left; pass place:true to set the '
     + 'position instead, which only works on this same screen. After moving, the tool checks the game: when a screen '
     + 'change began anyway it answers ok:false with transitionStarted:true. It refuses an id that is not on this '
-    + 'screen and lists the ids that are. method says walked or placed, end is where Link is.',
+    + 'screen and lists the ids that are. method says walked or placed, end is where Link is. A walk longer than 10 '
+    + 'seconds stops with partial:true and walk.reason time-limit: call again to walk on.',
   destructive: true,
   args: {
     id: { type: 'string', label: 'exit id from rotp_list_exits' },
@@ -29,7 +30,9 @@ const standAtExitTool = defineMcpTool({
       core, pad, live, point: exit.standPosition, place: args.place === true, facing: exit.walk,
     });
     const isOnSpot = moved.method === 'placed' || moved.walk.reason === 'arrived';
-    if (!isOnSpot) return { ok: false, error: missText(moved), ...moved, exit };
+    if (!isOnSpot) {
+      return { ok: false, error: missText(moved), partial: moved.walk.reason === 'time-limit', ...moved, exit };
+    }
     if (devTeleport.playState(core).facing !== exit.walk) await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
     await pad.hold(0, SETTLE_FRAMES);
     const end = devTeleport.playState(core).world;

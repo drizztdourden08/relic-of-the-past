@@ -4,6 +4,7 @@ import type { HandExit, HandScreen, SpotTest } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
+  isOutOfTime: () => boolean;
 }
 
 interface ItemPick {
@@ -13,7 +14,7 @@ interface ItemPick {
 
 type WalkStop =
   | 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play'
-  | 'frame-limit' | 'core-stopped';
+  | 'frame-limit' | 'time-limit' | 'core-stopped';
 
 interface WalkAim {
   tile: GridPos;

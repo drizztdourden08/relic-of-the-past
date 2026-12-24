@@ -14,6 +14,7 @@ const isStillThere = (core: DevCore, drop: GroundDrop): boolean =>
 const collectDrops = async (core: DevCore, pad: Pad, live: LiveScreen, place: boolean): Promise<CollectedDrop[]> => {
   const collected: CollectedDrop[] = [];
   for (const drop of liveDrops(core)) {
+    if (pad.isOutOfTime()) break;
     if (!isStillThere(core, drop)) continue;
     const moved = await moveToPoint({ core, pad, live, point: drop.standAt, place });
     await pad.hold(0, SETTLE_FRAMES);

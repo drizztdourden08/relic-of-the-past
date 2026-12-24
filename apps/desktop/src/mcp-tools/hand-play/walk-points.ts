@@ -68,6 +68,7 @@ const walkOne = async (run: WalkRun, point: Point): Promise<WalkStop | null> => 
     const reach = run.stalls >= STEER_STALLS ? ARRIVE_PX : STEER_PX;
     if (isWithin(gapX, gapY, reach)) return null;
     if (run.stalls >= STALL_LIMIT) return 'blocked';
+    if (run.pad.isOutOfTime()) return 'time-limit';
     if (run.frames >= run.limit) return 'frame-limit';
     if (!(await holdMove(run, moveFor(gapX, gapY, run.stalls)))) return 'core-stopped';
     run.heartsLost();
