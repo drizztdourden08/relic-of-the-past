@@ -21,5 +21,6 @@
   "item.placeholder": "Welke sprite moet dit item gebruiken?",
   "item.none": "geen",
   "item.noSprite": "(geen sprite)",
-  "sprite.placeholder": "Wat is er mis met deze sprite?"
+  "sprite.placeholder": "Wat is er mis met deze sprite?",
+  "screen.title": "Sprite-debug"
 }

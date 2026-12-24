@@ -21,5 +21,6 @@
   "item.placeholder": "Vilken sprite ska detta föremål använda?",
   "item.none": "ingen",
   "item.noSprite": "(ingen sprite)",
-  "sprite.placeholder": "Vad är fel med denna sprite?"
+  "sprite.placeholder": "Vad är fel med denna sprite?",
+  "screen.title": "Sprite-felsökning"
 }

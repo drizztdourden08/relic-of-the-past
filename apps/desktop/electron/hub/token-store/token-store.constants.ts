@@ -2,7 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 const HUB_TOKEN_SECRET = 'hub-token';
 
-const HUB_TOKEN_LABEL = 'Sanctuary and Hookshop sign-in';
+const HUB_TOKEN_LABEL = msg('main:hub.token.label');
 
 const NO_CONTEXT_ERROR = msg('main:hub.token.noContext');
 

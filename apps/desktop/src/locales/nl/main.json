@@ -42,5 +42,7 @@
   "store.copyUnknownLicense": "De licentie is er een die de app niet kent, dus kopieën zijn niet toegestaan.",
   "store.duplicateFailed": "\"{name}\" kon niet worden gedupliceerd. De details staan in het logboek.",
   "store.installFailed": "Deze download kon niet worden geïnstalleerd. De details staan in het logboek.",
-  "store.uninstallFailed": "Dit item kon niet worden verwijderd. De details staan in het logboek."
+  "store.uninstallFailed": "Dit item kon niet worden verwijderd. De details staan in het logboek.",
+  "hub.requestFailed": "Het verzoek is mislukt ({status})",
+  "hub.token.label": "Aanmelding bij Sanctuary en Hookshop"
 }
