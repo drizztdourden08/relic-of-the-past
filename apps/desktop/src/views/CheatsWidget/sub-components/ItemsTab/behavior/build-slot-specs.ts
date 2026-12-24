@@ -5,9 +5,11 @@ import { BY_VALUE, LADDERS, MIRROR, SIMPLE } from '@rotp/navigation';
 import { CheatSlot } from '@app/game';
 import { getSlotSprite } from '@app/composites/PauseItemSlot';
 import { EQUIP_SPRITES } from '@app/composites/PauseEquipSlot';
-import { BOTTLE_SLOT_INDEX, BOW_RUNG_VALUES, BOW_TOP_VALUE, MIRROR_SLOT_INDEX, RAW_VALUE_LABELS } from '../ItemsTab.constants';
+import { BOTTLE_SLOT_INDEX } from '@app/compounds/InventoryEditor/InventoryEditor.constants';
+import { BOW_RUNG_VALUES, BOW_TOP_VALUE, MIRROR_SLOT_INDEX, RAW_VALUE_LABELS } from '../ItemsTab.constants';
 import { ITEM_NAME_BY_ID } from './item-name-messages.constants';
-import type { FlagSpecParams, LadderSpecParams, SlotSpec, SpriteOf, TierOption } from '../ItemsTab.type';
+import type { GearKey, SlotSpec, TierOption } from '@app/compounds/InventoryEditor';
+import type { FlagSpecParams, LadderSpecParams, SpriteOf } from '../ItemsTab.type';
 import type { ByValueSpecParams, SlotArt, TextOf } from './build-slot-specs.type';
 
 const gridSprite = (slot: number): SpriteOf => (value) => getSlotSprite(slot, value);
@@ -30,19 +32,19 @@ const tier = (text: TextOf, art: SlotArt, value: number, receiveItemId?: number)
   ({ value, label: labelOf(text, art.slot, value, receiveItemId), sprite: art.sprite(value), receiveItemId });
 
 const flagSpec = (text: TextOf, params: FlagSpecParams): SlotSpec => {
-  const { slot, nameKey, place, receiveItemId, sprite } = params;
-  return { slot, kind: 'flag', nameKey, place, tiers: [noneTier(text, slot, sprite), tier(text, { slot, sprite }, 1, receiveItemId)] };
+  const { slot, nameKey, place, gear, receiveItemId, sprite } = params;
+  return { slot, kind: 'flag', nameKey, place, gear, tiers: [noneTier(text, slot, sprite), tier(text, { slot, sprite }, 1, receiveItemId)] };
 };
 
 const ladderSpec = (text: TextOf, params: LadderSpecParams): SlotSpec => {
-  const { slot, nameKey, place, ladder, sprite, rungValues, topValue } = params;
+  const { slot, nameKey, place, gear, ladder, sprite, rungValues, topValue } = params;
   const tiers: TierOption[] = [noneTier(text, slot, sprite)];
   const last = topValue ?? ladder.length;
   for (let value = 1; value <= last; value++) {
     const rung = rungValues ? rungValues.indexOf(value) : value - 1;
     tiers.push(tier(text, { slot, sprite }, value, rung >= 0 ? ladder[rung] : undefined));
   }
-  return { slot, kind: 'ladder', nameKey, place, tiers };
+  return { slot, kind: 'ladder', nameKey, place, gear, tiers };
 };
 
 const byValueSpec = (text: TextOf, params: ByValueSpecParams): SlotSpec => {
@@ -59,8 +61,13 @@ const byValueSpec = (text: TextOf, params: ByValueSpecParams): SlotSpec => {
 const gridFlag = (text: TextOf, slot: number, nameKey: keyof typeof SIMPLE): SlotSpec =>
   flagSpec(text, { slot, nameKey, place: 'grid', receiveItemId: SIMPLE[nameKey], sprite: gridSprite(slot) });
 
-const abilityFlag = (text: TextOf, slot: number, nameKey: keyof typeof SIMPLE, type: string): SlotSpec =>
-  flagSpec(text, { slot, nameKey, place: 'ability', receiveItemId: SIMPLE[nameKey], sprite: equipSprite(type) });
+const abilityFlag = (text: TextOf, slot: number, gear: GearKey & keyof typeof SIMPLE): SlotSpec =>
+  flagSpec(text, { slot, nameKey: gear, place: 'ability', gear, receiveItemId: SIMPLE[gear], sprite: equipSprite(gear) });
+
+const gearLadder = (text: TextOf, slot: number, nameKey: keyof typeof LADDERS, gear: GearKey): SlotSpec =>
+  ladderSpec(text, {
+    slot, nameKey, place: gear === 'gloves' ? 'ability' : 'equipment', gear, ladder: LADDERS[nameKey], sprite: equipSprite(gear),
+  });
 
 const mirrorSpec = (text: TextOf): SlotSpec => {
   const sprite = gridSprite(MIRROR_SLOT_INDEX);
@@ -98,13 +105,13 @@ const buildSlotSpecs = (text: TextOf): SlotSpec[] => [
   gridFlag(text, 17, 'byrna'),
   gridFlag(text, 18, 'cape'),
   mirrorSpec(text),
-  ladderSpec(text, { slot: CheatSlot.Gloves, nameKey: 'lift', place: 'ability', ladder: LADDERS.lift, sprite: equipSprite('gloves') }),
-  abilityFlag(text, CheatSlot.Boots, 'boots', 'boots'),
-  abilityFlag(text, CheatSlot.Flippers, 'flippers', 'flippers'),
-  abilityFlag(text, CheatSlot.MoonPearl, 'moonPearl', 'moonPearl'),
-  ladderSpec(text, { slot: CheatSlot.Sword, nameKey: 'sword', place: 'equipment', ladder: LADDERS.sword, sprite: equipSprite('sword') }),
-  ladderSpec(text, { slot: CheatSlot.Shield, nameKey: 'shield', place: 'equipment', ladder: LADDERS.shield, sprite: equipSprite('shield') }),
-  ladderSpec(text, { slot: CheatSlot.Armor, nameKey: 'mail', place: 'equipment', ladder: LADDERS.mail, sprite: equipSprite('armor') }),
+  gearLadder(text, CheatSlot.Gloves, 'lift', 'gloves'),
+  abilityFlag(text, CheatSlot.Boots, 'boots'),
+  abilityFlag(text, CheatSlot.Flippers, 'flippers'),
+  abilityFlag(text, CheatSlot.MoonPearl, 'moonPearl'),
+  gearLadder(text, CheatSlot.Sword, 'sword', 'sword'),
+  gearLadder(text, CheatSlot.Shield, 'shield', 'shield'),
+  gearLadder(text, CheatSlot.Armor, 'mail', 'armor'),
 ];
 
 export { buildSlotSpecs };

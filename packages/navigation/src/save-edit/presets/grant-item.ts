@@ -1,0 +1,27 @@
+/* @layer bridge-wasm @kind logic */
+import { fieldById, readField, writeField } from '@rotp/game-core';
+import { applyWrites } from '../writers';
+import { OTHER_GRANTERS } from './granters.constants';
+import { itemGrants } from './item-grants';
+import { BOTTLE_FIELD_IDS, BOTTLE_INDEX_ID } from './presets.constants';
+import { raiseField } from './raise-field';
+import type { Granter } from './preset.type';
+
+const fillBottle = (scratch: Uint8Array, contents: number): void => {
+  const free = BOTTLE_FIELD_IDS.map(fieldById).find((field) => field !== null && readField(scratch, field) === 0);
+  if (free === undefined || free === null) return;
+  applyWrites(scratch, writeField(scratch, free, contents));
+  raiseField(scratch, BOTTLE_INDEX_ID, 1);
+};
+
+const grantItem: Granter = (scratch, itemId) => {
+  const grant = itemGrants().get(itemId);
+  if (grant === undefined) {
+    for (const granter of OTHER_GRANTERS) granter(scratch, itemId);
+    return;
+  }
+  if ('bottle' in grant) fillBottle(scratch, grant.bottle);
+  else for (const [fieldId, value] of grant.sets) raiseField(scratch, fieldId, value);
+};
+
+export { grantItem };

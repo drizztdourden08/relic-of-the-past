@@ -1,0 +1,14 @@
+{
+  "ready.title": "Dit bestand is in het spel",
+  "ready.message": "De studio toont het bestand zoals het spel het nu vasthoudt. Je wijzigingen wachten hier tot je ze toepast; het spel schrijft ze daarna bij de volgende save naar het bestand.",
+  "apply": "Toepassen op lopend spel",
+  "pending": "{count, plural, one {# byte toe te passen} other {# bytes toe te passen}}",
+  "applied": "{count, plural, one {# byte toegepast op het lopende spel} other {# bytes toegepast op het lopende spel}}",
+  "nothing": "Niets toe te passen",
+  "refused": "Het spel heeft niet elke wijziging overgenomen.",
+  "hint.other-file": "Het spel speelt een ander bestand van dit profiel. Terwijl het spel loopt, kan alleen het bestand in het spel worden gewijzigd.",
+  "hint.cheats-off": "Schakel voor dit profiel \"Cheats inschakelen\" in om het bestand in het spel van hieruit te wijzigen.",
+  "hint.values-off": "Schakel voor dit profiel itemcheats of statistiekcheats in om het bestand in het spel van hieruit te wijzigen.",
+  "hint.tools-off": "Schakel voor dit profiel de Ontwikkelaarsmodus in en start het spel opnieuw om het bestand in het spel van hieruit te wijzigen.",
+  "hint.not-in-play": "Er is nog geen bestand in het spel. Laad dit bestand in het spel om het van hieruit te wijzigen."
+}

@@ -15,6 +15,8 @@
   "studios.languages.description": "Modifier les dialogues et textes du jeu.",
   "studios.msu.title": "Studio MSU",
   "studios.msu.description": "Créer, importer et modifier des packs musicaux.",
+  "studios.saves.title": "Studio de sauvegardes",
+  "studios.saves.description": "Gérer, copier et déplacer les fichiers de sauvegarde.",
   "folder.label": "Dossier de données",
   "folder.storage.title": "Stockage",
   "folder.storage.description": "Voir la taille des dossiers, nettoyer les anciens fichiers, exporter ou importer vos données.",

@@ -1,0 +1,14 @@
+{
+  "ready.title": "This file is in play",
+  "ready.message": "The studio shows the file as the game holds it now. Your changes wait here until you apply them; the game then writes them to the file at its next save.",
+  "apply": "Apply to running game",
+  "pending": "{count, plural, one {# byte to apply} other {# bytes to apply}}",
+  "applied": "{count, plural, one {# byte applied to the running game} other {# bytes applied to the running game}}",
+  "nothing": "Nothing to apply",
+  "refused": "The game did not take every change.",
+  "hint.other-file": "The game plays another file of this profile. Only the file in play can be changed while the game runs.",
+  "hint.cheats-off": "To change the file in play from here, turn on Enable Cheats for this profile.",
+  "hint.values-off": "To change the file in play from here, turn on item cheats or stat cheats for this profile.",
+  "hint.tools-off": "To change the file in play from here, turn on Developer Mode for this profile and start the game again.",
+  "hint.not-in-play": "No file is in play yet. Load this file in the game to change it from here."
+}

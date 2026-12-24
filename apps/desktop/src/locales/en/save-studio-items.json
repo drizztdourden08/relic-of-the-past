@@ -1,0 +1,14 @@
+{
+  "tab.label": "Items",
+  "change.fill": "Fill everything",
+  "change.clear": "Clear everything",
+  "change.max": "Max counters",
+  "bulk.hint": "Click a cell to step through its tiers. Right click for the list.",
+  "section.counters": "Counters",
+  "section.range": "Outside the game's range",
+  "counter.hearts": "Hearts",
+  "counter.health": "Health",
+  "counter.of": "of {max}",
+  "counter.max": "Max",
+  "menu.label": "Tiers"
+}

@@ -15,6 +15,8 @@
   "studios.languages.description": "Edit the game dialogue and text.",
   "studios.msu.title": "MSU Studio",
   "studios.msu.description": "Create, import and edit music packs.",
+  "studios.saves.title": "Save Studio",
+  "studios.saves.description": "Manage, back up and move save files.",
   "folder.label": "Data folder",
   "folder.storage.title": "Storage",
   "folder.storage.description": "See folder sizes, clean up old files, and export or import your data.",

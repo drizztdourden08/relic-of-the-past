@@ -1,0 +1,14 @@
+{
+  "tab.label": "Objets",
+  "change.fill": "Tout remplir",
+  "change.clear": "Tout vider",
+  "change.max": "Compteurs au maximum",
+  "bulk.hint": "Cliquez sur une case pour parcourir ses niveaux. Clic droit pour la liste.",
+  "section.counters": "Compteurs",
+  "section.range": "Hors de la plage du jeu",
+  "counter.hearts": "Cœurs",
+  "counter.health": "Santé",
+  "counter.of": "sur {max}",
+  "counter.max": "Max",
+  "menu.label": "Niveaux"
+}

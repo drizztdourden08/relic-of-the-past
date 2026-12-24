@@ -39,6 +39,7 @@ export { BOTTLE_CONTENTS, BOTTLE_KEY, CURRENCY_ROWS, SHOP_PRICE_BLOCK_KEYS, SHOP
 export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
+export { priceLabelOf } from '../../world/shops/shop-price-native';
 export { defaultShopScope, shopScopeOfValues, shopScopeValues } from '../../world/shops/shop-scope-from-values';
 export type { ShopScope, ShopShuffleMode } from '../../world/shops/shop-scope.type';
 export { SHOP_SHUFFLE_MODES, clampSlotCount, maxSlotCountOf, openedSlotIndicesOf, usesSlotCount } from '../../world/shops/shop-scope';

@@ -1,0 +1,14 @@
+{
+  "ready.title": "Este archivo está en juego",
+  "ready.message": "El estudio muestra el archivo tal como el juego lo tiene ahora. Tus cambios esperan aquí hasta que los apliques; el juego los escribe en el archivo en su próximo guardado.",
+  "apply": "Aplicar al juego en curso",
+  "pending": "{count, plural, one {# byte por aplicar} other {# bytes por aplicar}}",
+  "applied": "{count, plural, one {# byte aplicado al juego en curso} other {# bytes aplicados al juego en curso}}",
+  "nothing": "Nada por aplicar",
+  "refused": "El juego no aceptó todos los cambios.",
+  "hint.other-file": "El juego usa otro archivo de este perfil. Mientras el juego está en ejecución solo se puede cambiar el archivo en juego.",
+  "hint.cheats-off": "Para cambiar desde aquí el archivo en juego, activa \"Activar trucos\" en este perfil.",
+  "hint.values-off": "Para cambiar desde aquí el archivo en juego, activa los trucos de objetos o los trucos de estadísticas en este perfil.",
+  "hint.tools-off": "Para cambiar desde aquí el archivo en juego, activa el Modo desarrollador en este perfil y vuelve a iniciar el juego.",
+  "hint.not-in-play": "Todavía no hay ningún archivo en juego. Carga este archivo en el juego para cambiarlo desde aquí."
+}

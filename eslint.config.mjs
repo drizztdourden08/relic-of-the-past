@@ -80,7 +80,7 @@ const rotpExtension = {
         why: 'The navigation overlay sits on the live game picture: the inspector takes its size, the selection box sits at tile coordinates times the live scale, the tooltip follows the pointer, a legend swatch shows the exact colour the canvas draws and a height swatch takes its opacity from the height level.',
       }, {
         files: [
-          'apps/desktop/src/views/CheatsWidget/sub-components/ItemsTab/sub-components/*.tsx',
+          'apps/desktop/src/compounds/InventoryEditor/sub-components/*.tsx',
           'apps/desktop/src/views/CheatsWidget/sub-components/PlayerTab/sub-components/{BottleRack,CounterEditor,LifeEditor,MagicEditor,MagicLevelBar,MagicRows,NumberCell}.tsx',
           'apps/desktop/src/views/CheatsWidget/sub-components/PointerHintProvider.tsx',
         ],

@@ -15,6 +15,8 @@
   "studios.languages.description": "Bewerk de dialogen en teksten van het spel.",
   "studios.msu.title": "MSU Studio",
   "studios.msu.description": "Muziekpakketten maken, importeren en bewerken.",
+  "studios.saves.title": "Save Studio",
+  "studios.saves.description": "Savebestanden beheren, back-uppen en verplaatsen.",
   "folder.label": "Gegevensmap",
   "folder.storage.title": "Opslag",
   "folder.storage.description": "Bekijk mapgroottes, ruim oude bestanden op en exporteer of importeer je gegevens.",
