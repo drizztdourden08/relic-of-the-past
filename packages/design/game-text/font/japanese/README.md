@@ -34,7 +34,7 @@ Kanji covered: 260 characters (the 25 basic ones plus the rest of the set the ga
 
 ## Rebuilding `alttp-ja.woff2`
 
-Needs Python with `fonttools` and `brotli`. For every `glyphs/*/*.svg`, read `data-char`, `data-advance` and each `M x y H x2 V y2 H x Z` run, draw it as a clockwise rectangle (`TTGlyphPen`: `moveTo(x0,bot) lineTo(x0,top) lineTo(x1,top) lineTo(x1,bot)`, top = (13 - y) * 125, bottom = (13 - (y + 1)) * 125), name the glyph `uniXXXX`, map it in the cmap, then build with `FontBuilder(2000, isTTF=True)` (ascent 1625, descent -375, family `ALttP Japanese`), set `font.flavor = 'woff2'` and save over `alttp-ja.woff2`.
+Needs Python with `fonttools` and `brotli`. For every `glyphs/*/*.svg`, read `data-char`, `data-advance` and each `M x y H x2 V y2 H x Z` run, draw it as a clockwise rectangle (`TTGlyphPen`: `moveTo(x0,bot) lineTo(x0,top) lineTo(x1,top) lineTo(x1,bot)`, `top = (13 - y) * 125`, `bottom = (13 - (y + 1)) * 125`), name the glyph `uniXXXX`, map it in the cmap, then build with `FontBuilder(2000, isTTF=True)` (ascent 1625, descent -375, family `ALttP Japanese`), set `font.flavor = 'woff2'` and save over `alttp-ja.woff2`.
 
 ## License
 

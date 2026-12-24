@@ -411,6 +411,7 @@ The editor's body is the one scroll, so the action row, the toolbar and the prop
 ## apps/desktop/src/language-editor/LanguageEditor.tsx
 
 The translation editor: one language set, edited a line at a time. The glossary and the menu name table are one Names tab on purpose: as two lists a translator had to work out which one a piece of text lived in. A name is written once there and every line and pause menu screen that refers to it follows. It is the detail of the set list, built from the shared studio parts: one action row (Save, Export) with the save state at its end, the editor with its section toolbar (the tabs, and on Dialogue the search and the filter), and the properties panel, kept under `language-studio.properties`. `readOnly` marks an installed set, which opens and previews and changes nothing; `origin` is the origin bar of an installed set, shown above the action row. A spinner shows while the set loads and an empty state only when the read failed. The properties panel shows the selected line on Dialogue (its facts and its translator note) above the set's own facts; the facts are not repeated inside the open line, so an open line costs only its text.
+
 ## apps/desktop/src/language-editor/sub-components/code-params.ts
 
 The values a picker may offer for one control code.

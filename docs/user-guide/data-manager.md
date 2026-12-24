@@ -36,10 +36,12 @@ The selected language drives in-game dialogue.
 A fan translation is a patch applied to one of the official releases. To bring one in, open
 **Import patched ROM** in the Languages tab and fill in:
 
-- **Name**: the name of the new set. Its id is made from the name, and a name already in use is refused.
-- **Based on**: the release the patch was made for. US English is the default.
-- **Credits**: optional, who made the translation.
-- **ROM file**: the patched ROM, as `.sfc`, `.smc` or a `.zip` holding one. The ROM is read, never saved.
+| Field | What goes in it |
+|---|---|
+| Name | The name of the new set. Its id is made from the name, and a name already in use is refused. |
+| Based on | The release the patch was made for. US English is the default. |
+| Credits | Optional, who made the translation. |
+| ROM file | The patched ROM, as `.sfc`, `.smc` or a `.zip` holding one. The ROM is read, never saved. |
 
 The import reads the dialogue, the font pictures, the letter widths, the dictionary, the menu and caption
 text and the credits one by one. A report then lists each part as Ok, Recovered (found at a new place
