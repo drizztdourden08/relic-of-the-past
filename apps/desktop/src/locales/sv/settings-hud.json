@@ -82,7 +82,7 @@
   "hud-countdown-style.label": "Nedräkningstimer",
   "hud-countdown-style.description": "Hur nedräkningen för tidsbestämda händelser, som grävspelet eller superbomben, ritas.",
   "hud-streamer-mode.label": "Streamerläge",
-  "hud-streamer-mode.description": "Döljer serveradresser, rumskoder och andra spelares namn över spelet. Relic-HUD:en flyttar till en panel bredvid bilden.",
+  "hud-streamer-mode.description": "Döljer seeds, spoilerloggen, namn på sparningar, serveradresser, rumskoder och andra spelares namn. Relic-HUD:en flyttar till en panel bredvid bilden.",
   "section.hud-dialog.title": "Dialogruta",
   "section.hud-dialog-box.title": "Ruta",
   "dialog-box.label": "Ruta",

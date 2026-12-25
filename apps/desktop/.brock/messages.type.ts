@@ -10362,6 +10362,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:streamer.chat': Record<never, never>;
     'views-game-layer:streamer.connection': Record<never, never>;
     'views-game-layer:streamer.death': Record<never, never>;
+    'views-game-layer:streamer.hidden': Record<never, never>;
+    'views-game-layer:streamer.save': { number: string | number };
+    'views-game-layer:streamer.spoiler': Record<never, never>;
     'views-game-layer:queue.incoming': Record<never, never>;
     'views-game-layer:queue.more': { count: number };
     'views-game-layer:hudUnavailable.headline': Record<never, never>;

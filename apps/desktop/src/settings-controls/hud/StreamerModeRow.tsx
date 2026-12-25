@@ -1,13 +1,11 @@
 /* @layer renderer-app @kind component */
-import { experimentalFeaturesEnabled } from '@rotp/features';
 import { KeyedControlRow } from '../KeyedControlRow';
 import type { ControlContext } from '../settings-controls.type';
 
 const StreamerModeRow = (props: ControlContext) => {
   const { settings, onChange, disabled } = props;
-  const isModern = settings.hudStyle === 'modern' && !settings.vanillaSafe;
 
-  if (!isModern || !experimentalFeaturesEnabled(settings)) return null;
+  if (settings.vanillaSafe) return null;
 
   return (
     <KeyedControlRow

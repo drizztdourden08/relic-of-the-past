@@ -82,7 +82,7 @@
   "hud-countdown-style.label": "Compte à rebours",
   "hud-countdown-style.description": "Façon de dessiner le compte à rebours des événements chronométrés, comme le jeu de la pelle ou la super bombe.",
   "hud-streamer-mode.label": "Mode streamer",
-  "hud-streamer-mode.description": "Masque les adresses de serveur, les codes de salon et les noms des autres joueurs sur le jeu. Le HUD Relic passe dans un panneau à côté de l'image.",
+  "hud-streamer-mode.description": "Masque les seeds, le journal des spoilers, les noms des sauvegardes, les adresses de serveur, les codes de salon et les noms des autres joueurs. Le HUD Relic passe dans un panneau à côté de l'image.",
   "section.hud-dialog.title": "Boîte de dialogue",
   "section.hud-dialog-box.title": "Boîte",
   "dialog-box.label": "Boîte",
