@@ -22,9 +22,9 @@ export {
   fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, foldLegacyVariables, fontReader, glyphReaderFor, inlineName,
   isFoundSpelling, isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader,
   nameCatalog, nameText, namesInDialogue,
-  originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor, sameLanguage,
-  setHasChangedName, strangeLetters, undoTextChange,
-  valueText, withoutBreakCodes, writableIndex,
+  originalMenuNames, originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor,
+  sameLanguage, setHasChangedName, strangeLetters, undoTextChange,
+  valueText, withoutBreakCodes, withoutMisreadNames, writableIndex,
 } from './messages/names';
 export type {
   ConversionPlan, ConversionResult, FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, FormSpec,

@@ -8,7 +8,7 @@ import { displayItemsOf } from './display-items';
 import { itemNameKeyForSlot } from './item-name-key';
 import { selectedSpriteOf } from './selected-sprite';
 import { useLocalizedNames } from './useLocalizedNames';
-import { wrapName } from './wrap-name';
+import { wrapItemName } from './wrap-item-name';
 
 const useMenuSelection = (data: PauseMenuData): MenuSelection => {
   const bottleSlot = data.items[BOTTLE_ITEM_SLOT] ?? 0;
@@ -21,7 +21,7 @@ const useMenuSelection = (data: PauseMenuData): MenuSelection => {
     const key = itemNameKeyForSlot(selectedSaveIdx, data.items);
     return key ? itemName(key.recordId, key.tier) : '';
   }, [isBottleSelected, bottleName, itemName, data.bottles, data.items, selectedSaveIdx]);
-  const nameLines = useMemo(() => wrapName(selectedItemName), [selectedItemName]);
+  const nameLines = useMemo(() => wrapItemName(selectedItemName), [selectedItemName]);
 
   return {
     displayItems: displayItemsOf(data, bottleSlot),

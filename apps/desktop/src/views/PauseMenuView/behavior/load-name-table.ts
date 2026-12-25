@@ -1,6 +1,8 @@
 /* @layer renderer-hud @kind logic */
 import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
-import { layerNames, loadPackNames, menuNames, nameCatalog, rulesFor, setHasChangedName } from '@rotp/languages';
+import {
+  layerNames, loadPackNames, menuNames, nameCatalog, originalMenuNames, rulesFor, setHasChangedName, withoutMisreadNames,
+} from '@rotp/languages';
 import type { LanguageSet, NameTable } from '@rotp/languages';
 import { listProfiles } from '@app/storage/profile-store';
 import { getLanguageSet } from '@app/storage/languages-store';
@@ -38,7 +40,8 @@ const withPackNames = async (set: LanguageSet, namePacks: string[]): Promise<Nam
 };
 
 const readSetNames = async (set: LanguageSet, namePacks: string[]): Promise<SetPauseNames> => ({
-  table: await withPackNames(set, namePacks),
+  table: withoutMisreadNames(await withPackNames(set, namePacks)),
+  original: originalMenuNames(set.base),
   typed: set.text?.[PAUSE_NAMES_GROUP] ?? {},
 });
 
