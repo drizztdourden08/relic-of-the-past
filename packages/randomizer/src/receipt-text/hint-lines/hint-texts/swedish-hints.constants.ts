@@ -1,0 +1,26 @@
+/* @layer shared-game @kind verbatim @source the randomizer's own receipt and pond messages, shown in the game's text box */
+import type { HintTexts } from './hint-texts.type';
+
+const SWEDISH_HINTS: HintTexts = {
+  place: ['{place}. Innehåll: {item}.', '{place}: {item}.'],
+  pair: ['{dungeon}, de två kistorna i väster: {first} och {second}.', '{dungeon}, i väster: {first}, {second}.'],
+  item: ['{item}. Gömställe: {place}.', '{item}: {place}.'],
+  sign: {
+    on: ['De telepatiska plattorna har ibland en ledtråd åt dig.'],
+    full: ['Varje telepatisk platta har en ledtråd åt dig.'],
+  },
+  fillers: [
+    ['Stenen är tyst i dag. Även stenar behöver vila.'],
+    ['Klipp tillräckligt med gräs så kan du öppna en butik.'],
+    ['En höna glömmer aldrig ett ansikte. Gå vidare.'],
+    ['Den här väggen är äldre än slottet, och i bättre skick.'],
+    ['Läste du allt? En kista hade gått fortare.'],
+    ['En hjälte övade här en gång. Krukorna klarade det inte.'],
+    ['Sitt ner en stund. Labyrinten väntar på dig.'],
+    ['En karta hjälper mest när någon tittar på den.'],
+    ['Gamla hjältar skrev sina namn här. Regnet tog dem.'],
+    ['Hör du vatten blir du snart blöt om fötterna.'],
+  ],
+};
+
+export { SWEDISH_HINTS };

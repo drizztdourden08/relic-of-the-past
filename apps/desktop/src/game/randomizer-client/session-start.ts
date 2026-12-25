@@ -6,6 +6,7 @@ import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
 import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
+import { armTelepathicHints } from '../telepathic-hints';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
@@ -50,6 +51,7 @@ const armSessionFromPlacement = async (
     log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
   }
   armFluteDigSpot(placement.fluteDigSpot);
+  armTelepathicHints(receiptTexts.hintMessages);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);

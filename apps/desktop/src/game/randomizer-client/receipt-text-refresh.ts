@@ -70,6 +70,8 @@ const startSessionReceiptTexts = (
       const idOf = (index: number | undefined): number => (index !== undefined ? idOrNative(index) : -1);
       return { askMessageId: idOf(at?.ask), refuseMessageId: idOf(at?.refuse), awardMessageId: idOf(at?.award) };
     },
+    hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index }) =>
+      ({ vanillaId, messageId: itemAt(messageIds, index) })),
     stop,
   };
 };

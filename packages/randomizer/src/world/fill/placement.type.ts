@@ -15,6 +15,7 @@ import type { ProgressiveModeSetting, ProgressiveSetting } from '../progressive/
 import type { RetroBowSetting } from '../retro/retro.type';
 import type { ShopScope } from '../shops/shop-scope.type';
 import type { ShopPriceView } from '../shops/shop-price.type';
+import type { TelepathicHint } from '../telepathic-hints/telepathic-hints.type';
 
 interface PlacementStats {
   attempts: number;
@@ -55,6 +56,7 @@ interface Placement {
   shopPrices: ShopPriceView;
   pondDemands: PondDemandView;
   fluteDigSpot?: number;
+  telepathicHints?: readonly TelepathicHint[];
   spheres: PlacementSphere[];
   stats: PlacementStats;
 }

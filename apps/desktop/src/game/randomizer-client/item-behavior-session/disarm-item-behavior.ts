@@ -5,11 +5,13 @@ import { clearProgressiveTiers } from '../../progressive-tiers';
 import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
+import { clearTelepathicHints } from '../../telepathic-hints';
 
 const disarmItemBehavior = (): void => {
   setSessionStoryGates(null);
   clearProgressiveTiers();
   clearFluteDigSpot();
+  clearTelepathicHints();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();

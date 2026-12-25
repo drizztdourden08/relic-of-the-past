@@ -1,8 +1,11 @@
 /* @layer bridge-wasm @kind logic */
-const itemPowerState: { settingsWord: number; wishPondPlanArmed: boolean; fluteDigSpotArmed: boolean; gameplayBits: number } = {
+import type { ItemPowerState } from './item-power-state.type';
+
+const itemPowerState: ItemPowerState = {
   settingsWord: 0,
   wishPondPlanArmed: false,
   fluteDigSpotArmed: false,
+  telepathicHintsArmed: false,
   gameplayBits: 0,
 };
 
