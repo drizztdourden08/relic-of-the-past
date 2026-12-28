@@ -1,10 +1,7 @@
 /* @layer shared-storage @kind logic */
 import type { ExtractedTarget } from '@rotp/asset-extraction';
+import { EMPTY_COLOR, PALETTE_COLORS } from './game-palettes.constants';
 import type { GamePalettes } from './sprite-check.type';
-
-const PALETTE_COLORS = 15;
-
-const EMPTY_COLOR = '#000000';
 
 const gamePalettesOf = (art: ReadonlyMap<string, ExtractedTarget>): GamePalettes => (target, palette) => {
   const found = art.get(target)?.palettes.find(({ id }) => id === palette);

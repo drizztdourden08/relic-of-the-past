@@ -7,13 +7,14 @@ import { gamePalettesOf, sheetOfCells } from '@rotp/packs';
 import type { TargetArtMap } from '@app/game/sprite-packs';
 import { LocalizedError } from '@app/storage/localized-error';
 import type { StudioReplacement } from '@app/stores/sprite-studio-store';
-
-type StoredReplacement = { replacement: SpriteReplacement; sheet: Uint8Array | null };
+import type { StoredReplacement } from './sprite-packs.type';
 
 const lowerCase = (palettes: StudioReplacement['palettes']): SpriteReplacement['palettes'] =>
   Object.fromEntries(Object.entries(palettes).map(([id, colors]) => [id, colors.map((color) => color.toLowerCase())]));
 
-const storedReplacementOf = (drawn: StudioReplacement, before: SpriteReplacement | undefined, art: TargetArtMap): StoredReplacement => {
+const storedReplacementOf = (
+  drawn: StudioReplacement, before: SpriteReplacement | undefined, art: TargetArtMap,
+): StoredReplacement => {
   const target = getSpriteTarget(drawn.target);
   if (!target) throw new LocalizedError(msg('sprite-packs:refusal.unknown-target'));
   const palettes = lowerCase(drawn.palettes);
@@ -27,4 +28,3 @@ const storedReplacementOf = (drawn: StudioReplacement, before: SpriteReplacement
 };
 
 export { storedReplacementOf };
-export type { StoredReplacement };

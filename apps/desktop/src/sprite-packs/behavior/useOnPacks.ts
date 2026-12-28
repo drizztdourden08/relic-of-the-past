@@ -18,7 +18,7 @@ const useOnPacks = () => {
 
   const reorderPacks = useCallback(async (packIds: string[]) => {
     useSpriteStudioStore.getState().setOrder(packIds);
-    await setOnIds((now) => packIds.filter((id) => now.includes(id)));
+    await setOnIds((now) => [...packIds.filter((id) => now.includes(id)), ...now.filter((id) => !packIds.includes(id))]);
   }, [setOnIds]);
 
   return { romFile, onIds, setOnIds, reorderPacks };

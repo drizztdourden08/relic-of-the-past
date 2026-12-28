@@ -10,7 +10,9 @@ import type { PreviewFailure, PreviewRequest, PreviewResult, PreviewSession } fr
 
 const refused = (failure: PreviewFailure): PreviewResult => ({ ok: false, failure });
 
-const openPreview = async ({ module, stop }: BuilderCore, { romFile, target, packs, screen }: PreviewRequest): Promise<PreviewResult> => {
+const openPreview = async (
+  { module, stop }: BuilderCore, { romFile, target, packs, screen }: PreviewRequest,
+): Promise<PreviewResult> => {
   const screens = screen === undefined ? target.screens : [screen];
   const sprites = await buildSpritesFor(romFile, packs);
   const entered = withQuietHooks(() => enterFile(module, 0));

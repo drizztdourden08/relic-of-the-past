@@ -1,10 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { EmscriptenModule } from '@rotp/game-core';
+import { CHANNELS, SOLID } from './sprite-preview.constants';
 import type { PreviewFrame } from './sprite-preview.type';
-
-const CHANNELS = 4;
-
-const SOLID = 255;
 
 const numberFrom = (module: EmscriptenModule, name: string): number => module.ccall(name, 'number', [], []);
 

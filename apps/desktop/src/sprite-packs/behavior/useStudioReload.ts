@@ -1,7 +1,7 @@
 /* @layer renderer-hooks @kind hook */
 import { useEffect } from 'react';
-import { log } from '@app/log-bus';
 import { useInstalledPacks } from '@app/hooks/useInstalledPacks';
+import { log } from '@app/log-bus';
 import { useSpritePacksStore } from '@app/stores/sprite-packs-store';
 import { useSpriteStudioStore } from '@app/stores/sprite-studio-store';
 import { readStudioPacks } from '../read-studio-packs';

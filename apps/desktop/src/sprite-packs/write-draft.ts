@@ -1,9 +1,9 @@
 /* @layer renderer-lib @kind logic */
+import { getSpriteTarget } from '@rotp/game-data';
 import { SpritePackError } from '@rotp/packs';
 import { romTargetArt, targetsOfPacks } from '@app/game/sprite-packs';
 import { keepSpritePack, readSpritePacks } from '@app/storage/sprite-packs-store';
 import { useSpriteStudioStore } from '@app/stores/sprite-studio-store';
-import { getSpriteTarget } from '@rotp/game-data';
 import { contentOfStudioPack } from './content-of-studio-pack';
 import { inTurn } from './in-turn';
 

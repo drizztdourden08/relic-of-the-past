@@ -5,7 +5,9 @@ import type { StudioPack } from '@app/stores/sprite-studio-store';
 import { keptReplacements } from './kept-replacements';
 import { storedReplacementOf } from './stored-replacement-of';
 
-const contentOfStudioPack = async (stored: SpritePackContent, pack: StudioPack, art: TargetArtMap): Promise<SpritePackContent> => {
+const contentOfStudioPack = async (
+  stored: SpritePackContent, pack: StudioPack, art: TargetArtMap,
+): Promise<SpritePackContent> => {
   const { name, author, version, license, description, roomPatches } = pack;
   const before = new Map(stored.manifest.replacements.map((replacement) => [replacement.target, replacement]));
   const written = [

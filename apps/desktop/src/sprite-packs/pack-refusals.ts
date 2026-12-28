@@ -1,11 +1,9 @@
 /* @layer renderer-lib @kind logic */
 import { getSpriteTarget } from '@rotp/game-data';
 import { checkSpritePack, gamePalettesOf } from '@rotp/packs';
-import type { SpriteRefusal } from '@rotp/packs';
 import { romTargetArt, targetsOfPacks } from '@app/game/sprite-packs';
 import { readSpritePacks } from '@app/storage/sprite-packs-store';
-
-type NamedRefusal = SpriteRefusal & { name: string };
+import type { NamedRefusal } from './sprite-packs.type';
 
 const packRefusals = async (packId: string, romFile: string): Promise<NamedRefusal[]> => {
   const packs = await readSpritePacks([packId]);

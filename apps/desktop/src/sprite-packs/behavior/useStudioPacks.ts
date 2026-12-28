@@ -1,7 +1,7 @@
 /* @layer renderer-hooks @kind hook */
 import { useMemo } from 'react';
-import { useInstalledKind } from '@app/hooks/useInstalledKind';
 import { copyRefusal } from '@rotp/hub-contracts';
+import { useInstalledKind } from '@app/hooks/useInstalledKind';
 import { useSpriteStudioStore } from '@app/stores/sprite-studio-store';
 import type { StudioPack } from '@app/stores/sprite-studio-store';
 import { orderedPacks } from '../ordered-packs';
