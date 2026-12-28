@@ -95,3 +95,24 @@ void WasmSetExtendedAspect(int extra_cols, int extra_rows) {
   if (g_snes_width != old_w || g_snes_height != old_h)
     ResizeDisplay();
 }
+
+void ApplyRenderFlags(int flags) {
+  int previous = g_ppu_render_flags;
+  flags &= ~kPpuRenderFlags_Height240;
+  if (g_config.extend_y)
+    flags |= kPpuRenderFlags_Height240;
+  g_ppu_render_flags = flags;
+  if ((previous ^ flags) & kPpuRenderFlags_4x4Mode7)
+    SdlRenderer_Resize();
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmRebuildPicture(int software) {
+  if (g_zenv.ppu == NULL || g_window == NULL)
+    return 0;
+  emscripten_set_canvas_element_size("#canvas", g_snes_width * 2, g_snes_height * 2);
+  if (!SdlRenderer_Rebuild(software != 0))
+    return 0;
+  DrawGameFrame();
+  return 1;
+}

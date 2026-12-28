@@ -7,6 +7,7 @@ const useCanvasDisplaySize = (
   canvasRefs: readonly React.RefObject<HTMLCanvasElement | null>[],
   fitSize: DisplaySize,
   status: string,
+  canvasKey: number,
 ): void => {
   useEffect(() => {
     const applyStyles = () => {
@@ -22,7 +23,7 @@ const useCanvasDisplaySize = (
       const id = requestAnimationFrame(applyStyles);
       return () => cancelAnimationFrame(id);
     }
-  }, [fitSize, status]);
+  }, [fitSize, status, canvasKey]);
 };
 
 export { useCanvasDisplaySize };

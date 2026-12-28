@@ -12,11 +12,14 @@ import { useEdgeGlowLoop } from './behavior/useEdgeGlowLoop';
 import { useGameBoot } from './behavior/useGameBoot';
 import { useGameViewFocus } from './behavior/useGameViewFocus';
 import { usePauseWhenAway } from './behavior/usePauseWhenAway';
+import { usePauseWhilePictureLost } from './behavior/usePauseWhilePictureLost';
+import { usePictureRecovery } from './behavior/usePictureRecovery';
 import { usePublishFitSize } from './behavior/usePublishFitSize';
 import { useShadowCastingLoop } from './behavior/useShadowCastingLoop';
 import { usePictureAlign } from './behavior/usePictureAlign';
 import { GameLayerCanvases } from './sub-components/GameLayerCanvases';
 import { GameLayerOverlays } from './sub-components/GameLayerOverlays';
+import { PictureLostOverlay } from './sub-components/PictureLostOverlay';
 import './GameLayer.css';
 import type { GameLayerProps } from './GameLayer.type';
 
@@ -37,19 +40,22 @@ const GameLayer = (props: GameLayerProps) => {
   edgeEffectRef.current = edgeEffect;
   const { status, error, start } = useGameState();
   const [canvasKey, setCanvasKey] = useState(0);
-  const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, canvasKey);
+  const { pictureKey, isPictureLost, reloadPicture } = usePictureRecovery({ status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef });
+  const surfaceKey = canvasKey + pictureKey;
+  const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, surfaceKey);
   const shadowDebugMode = useShadowEditorStore((s) => s.debugMode);
   const align = usePictureAlign();
 
   const fitSize = useCanvasFit({ containerRef, bufW: bufSize.w, bufH: bufSize.h, stretch, pixelPerfect });
 
-  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef], fitSize, status);
+  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef], fitSize, status, surfaceKey);
   usePublishFitSize(fitSize);
 
-  useEdgeGlowLoop({ status, canvasKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
-  useShadowCastingLoop({ status, canvasKey, canvasRef, shadowCanvasRef, shadowRendererRef, shadowProjectRef, shadowCastingRef });
+  useEdgeGlowLoop({ status, canvasKey: surfaceKey, canvasRef, fxCanvasRef, glowRendererRef, edgeEffectRef, setBufSize });
+  useShadowCastingLoop({ status, canvasKey: surfaceKey, canvasRef, shadowCanvasRef, shadowRendererRef, shadowProjectRef, shadowCastingRef });
   useGameBoot({ status, canvasKey, canvasRef, assetData, configIni, profileId, start, setCanvasKey });
   usePauseWhenAway(status);
+  usePauseWhilePictureLost(isPictureLost);
   useGameViewFocus(containerRef, status);
 
   return (
@@ -60,7 +66,7 @@ const GameLayer = (props: GameLayerProps) => {
         </Box>
       )}
       <GameLayerCanvases
-        canvasKey={canvasKey}
+        canvasKey={surfaceKey}
         running={status === 'running'}
         shadowDebugMode={shadowDebugMode}
         canvasRef={canvasRef}
@@ -73,6 +79,7 @@ const GameLayer = (props: GameLayerProps) => {
         height={fitSize.height}
         profileId={profileId}
       />
+      {isPictureLost && <PictureLostOverlay onReload={reloadPicture} />}
     </Box>
   );
 };

@@ -60,7 +60,9 @@ const useSettingsBridge = (deps: SettingsBridgeDeps): void => {
   }), [store, t]);
 
   useEffect(() => {
-    if (!wasRunningRef.current && isGameRunning) pushLiveSettings(store.getState().settings);
+    const { hydrated: isStoreReady, profileId: storedFor, settings } = store.getState();
+    const isForThisProfile = isStoreReady && storedFor === useProfilesStore.getState().active?.id;
+    if (!wasRunningRef.current && isGameRunning && isForThisProfile) pushLiveSettings(settings);
     if (wasRunningRef.current && !isGameRunning) {
       restartToastShownRef.current = false;
       toast.dismiss(RESTART_TOAST_ID);
