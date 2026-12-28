@@ -62,6 +62,9 @@ void FlushPendingVolumes(void);
 // ── SDL renderer/input handlers (defined in emscripten_sdl.c) ──
 extern const struct RendererFuncs kSdlRendererFuncs;
 void SdlRenderer_Resize(void);
+bool SdlRenderer_Rebuild(bool software);
+bool SdlRenderer_IsReady(void);
+void DrawGameFrame(void);
 void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len);
 void HandleInput(int keyCode, bool pressed);
 void HandleCommand(int keyCode);

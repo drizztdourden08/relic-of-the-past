@@ -11120,6 +11120,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:controller.doubleClick': Record<never, never>;
     'views-game-layer:controller.resume': Record<never, never>;
     'views-game-layer:controller.switchProfile': Record<never, never>;
+    'views-game-layer:picture.lost.title': Record<never, never>;
+    'views-game-layer:picture.lost.message': Record<never, never>;
+    'views-game-layer:picture.lost.reload': Record<never, never>;
     'views-game-layer:notice.dismiss': Record<never, never>;
     'views-game-layer:streamer.player': Record<never, never>;
     'views-game-layer:streamer.chat': Record<never, never>;

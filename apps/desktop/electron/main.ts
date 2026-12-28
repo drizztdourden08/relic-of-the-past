@@ -1,4 +1,5 @@
 /* @layer electron-main @kind entry */
+import { app } from 'electron';
 import { bootstrapApp } from '@drizztdourden08/brock-electron/main';
 import { createUpdaterMain } from '@drizztdourden08/brock-updater/main';
 import { mainModules } from '../.brock/modules.main';
@@ -17,6 +18,7 @@ import { onWindow } from './lifecycle/on-window';
 import { keepLinuxPadDriver } from './input';
 import { LAUNCHER_UPDATES_ENV } from './main.constants';
 
+app.disableDomainBlockingFor3DAPIs();
 keepLinuxPadDriver(process.platform, process.env);
 
 const updater = createUpdaterMain({ offWhenEnv: LAUNCHER_UPDATES_ENV });
