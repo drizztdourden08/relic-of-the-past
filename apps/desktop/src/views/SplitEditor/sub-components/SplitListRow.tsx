@@ -16,7 +16,7 @@ const SplitListRow = ({ split, editSplits }: SplitListRowProps) => {
     <Box as="li" className="split-editor__row" data-off={split.off === true ? 'yes' : 'no'}>
       <TextInput value={split.name ?? ''} placeholder={fallback} aria-label={t('widgets:timer.editor.name')} onChange={(e) => rename(e.target.value)} />
       <Text as="span" tone="faint">{when}</Text>
-      <Toggle checked={split.off !== true} label={t('widgets:timer.editor.on')} onChange={(on) => editSplits((splits) => listEdits.change(splits, id, { off: !on }))} />
+      <Toggle checked={split.off !== true} aria-label={t('widgets:timer.editor.on')} onChange={(on) => editSplits((splits) => listEdits.change(splits, id, { off: !on }))} />
       <Box className="split-editor__moves">
         <IconButton size="sm" variant="ghost" label={t('widgets:timer.editor.up')} onClick={() => editSplits((splits) => listEdits.move(splits, id, -1))}>
           <Icon name="arrow-up" />

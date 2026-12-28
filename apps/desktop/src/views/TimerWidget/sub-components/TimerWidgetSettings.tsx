@@ -7,7 +7,7 @@ import {
   SPLIT_ROWS_PREF, TIMER_PREF_KEY,
 } from '../TimerWidget.constants';
 import type { LargeClock } from '../TimerWidget.type';
-import { SplitEditor } from '@app/views/SplitEditor';
+import { EditSplitsButton } from './EditSplitsButton';
 import { GiveUpButton } from './GiveUpButton';
 
 const TimerWidgetSettings = () => {
@@ -25,7 +25,7 @@ const TimerWidgetSettings = () => {
         <NumberInput value={splitRows} min={0} max={SPLIT_ROWS_MAX} step={1} onChange={setSplitRows} />
       </ControlMenuRow>
       <ControlMenuRow label={t('widgets:timer.settings.splits.label')}>
-        <SplitEditor />
+        <EditSplitsButton />
       </ControlMenuRow>
       <ControlMenuRow label={t('widgets:timer.settings.code.label')}>
         <Toggle checked={showCode} onChange={setShowCode} />

@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim igen",
   "timer.split.triforce-room": "Triforce-rummet",
   "timer.split.manual": "För hand",
+  "timer.event.escape": "Zelda når Helgedomen",
+  "timer.event.master-sword": "Svärdet lämnar sin piedestal",
   "timer.settings.rows.label": "Rader med mellantider",
   "timer.settings.splits.label": "Mellantider",
   "timer.editor.open": "Redigera mellantider",

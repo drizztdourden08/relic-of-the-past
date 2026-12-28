@@ -138,6 +138,8 @@ void RunClock_FrameEnd(void) {
   // A save written on the frame the file is left still counts as this file's save.
   if (!in_file && s_in_file) {
     WatchSave();
+    // The save and quit of the game over screen goes to the title with no fading module between.
+    if (s_prev_module == MODULE_GAME_OVER && module == MODULE_INTRO) Emit(kRunEvent_SaveQuit, 0, 0);
     if (module >= MODULE_CREDITS) SendFinish();
   }
   if (in_file) {

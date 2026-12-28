@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim erneut",
   "timer.split.triforce-room": "Triforce-Raum",
   "timer.split.manual": "Von Hand",
+  "timer.event.escape": "Zelda erreicht das Heiligtum",
+  "timer.event.master-sword": "Das Schwert verlässt seinen Sockel",
   "timer.settings.rows.label": "Zeilen der Zwischenzeiten",
   "timer.settings.splits.label": "Zwischenzeiten",
   "timer.editor.open": "Zwischenzeiten bearbeiten",

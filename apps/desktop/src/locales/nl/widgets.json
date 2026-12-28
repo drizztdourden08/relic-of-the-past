@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim opnieuw",
   "timer.split.triforce-room": "Triforce-kamer",
   "timer.split.manual": "Met de hand",
+  "timer.event.escape": "Zelda bereikt het Heiligdom",
+  "timer.event.master-sword": "Het zwaard verlaat zijn sokkel",
   "timer.settings.rows.label": "Rijen met tussentijden",
   "timer.settings.splits.label": "Tussentijden",
   "timer.editor.open": "Tussentijden bewerken",

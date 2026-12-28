@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim à nouveau",
   "timer.split.triforce-room": "Salle de la Triforce",
   "timer.split.manual": "À la main",
+  "timer.event.escape": "Zelda atteint le Sanctuaire",
+  "timer.event.master-sword": "L'épée quitte son piédestal",
   "timer.settings.rows.label": "Lignes de temps intermédiaires",
   "timer.settings.splits.label": "Temps intermédiaires",
   "timer.editor.open": "Modifier les temps intermédiaires",

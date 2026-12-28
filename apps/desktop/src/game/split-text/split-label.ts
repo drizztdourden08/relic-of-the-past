@@ -17,7 +17,9 @@ const palaceOfPrize = (event: RunEventId): string | null => {
   return dungeonId === undefined ? null : placeName(getDungeon(dungeonId));
 };
 
-const splitLabel = (split: NamedSplit, t: I18n['t']): string =>
-  split.name ?? fixedSplitNames(t)[split.id] ?? palaceOfPrize(split.event) ?? eventLabel(split.event, t);
+const splitLabel = (split: NamedSplit, t: I18n['t']): string => {
+  const names = fixedSplitNames(t);
+  return split.name ?? names[split.id] ?? names[split.event] ?? palaceOfPrize(split.event) ?? eventLabel(split.event, t);
+};
 
 export { splitLabel };

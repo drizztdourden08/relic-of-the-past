@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { isLocked } from '@rotp/run-record';
-import { wasmGetRunSlotHash } from '@rotp/game-core';
+import { wasmGetRunSlotHash, wasmRunClockResync } from '@rotp/game-core';
 import { useRunStore } from '../../stores/run-store';
 import { activateRun } from './activate-run';
 import { applyToRun } from './apply-to-run';
@@ -22,6 +22,7 @@ const giveUpNow = async (at: number): Promise<void> => {
   if (!wasPlaying) applyToRun({ kind: 'closed', at });
   setSlotEntry(run.slot, { runId: next.id, fingerprint: useRunStore.getState().index.slots[run.slot]?.fingerprint ?? 0 });
   syncRuleMarks(at);
+  wasmRunClockResync();
   await persistRun();
 };
 

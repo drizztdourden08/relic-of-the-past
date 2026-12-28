@@ -12059,6 +12059,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'widgets:timer.split.agahnim-again': Record<never, never>;
     'widgets:timer.split.triforce-room': Record<never, never>;
     'widgets:timer.split.manual': Record<never, never>;
+    'widgets:timer.event.escape': Record<never, never>;
+    'widgets:timer.event.master-sword': Record<never, never>;
     'widgets:timer.settings.rows.label': Record<never, never>;
     'widgets:timer.settings.splits.label': Record<never, never>;
     'widgets:timer.editor.open': Record<never, never>;

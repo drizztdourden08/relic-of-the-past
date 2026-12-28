@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim otra vez",
   "timer.split.triforce-room": "Sala de la Trifuerza",
   "timer.split.manual": "A mano",
+  "timer.event.escape": "Zelda llega al Santuario",
+  "timer.event.master-sword": "La espada sale de su pedestal",
   "timer.settings.rows.label": "Filas de parciales",
   "timer.settings.splits.label": "Parciales",
   "timer.editor.open": "Editar parciales",

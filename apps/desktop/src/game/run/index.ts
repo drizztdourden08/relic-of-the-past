@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind barrel */
 export { startRunClock } from './start-run-clock';
 export { stopRunClock } from './stop-run-clock';
+export { closeRunBeforeQuit } from './close-run-before-quit';
 export { countRunReset } from './count-run-reset';
 export { syncRunClockSetting } from './sync-run-clock-setting';
 export { stateSaveRefused } from './state-save-refused';

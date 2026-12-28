@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim again",
   "timer.split.triforce-room": "Triforce room",
   "timer.split.manual": "By hand",
+  "timer.event.escape": "Zelda reaches the Sanctuary",
+  "timer.event.master-sword": "The sword leaves its pedestal",
   "timer.settings.rows.label": "Split rows",
   "timer.settings.splits.label": "Splits",
   "timer.editor.open": "Edit splits",

@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim di nuovo",
   "timer.split.triforce-room": "Sala della Triforza",
   "timer.split.manual": "A mano",
+  "timer.event.escape": "Zelda raggiunge il Santuario",
+  "timer.event.master-sword": "La spada lascia il piedistallo",
   "timer.settings.rows.label": "Righe dei parziali",
   "timer.settings.splits.label": "Tempi parziali",
   "timer.editor.open": "Modifica i parziali",

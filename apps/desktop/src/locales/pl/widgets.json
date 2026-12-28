@@ -42,6 +42,8 @@
   "timer.split.agahnim-again": "Agahnim ponownie",
   "timer.split.triforce-room": "Komnata Triforce",
   "timer.split.manual": "Ręcznie",
+  "timer.event.escape": "Zelda dociera do Sanktuarium",
+  "timer.event.master-sword": "Miecz opuszcza piedestał",
   "timer.settings.rows.label": "Wiersze międzyczasów",
   "timer.settings.splits.label": "Międzyczasy",
   "timer.editor.open": "Edytuj międzyczasy",
