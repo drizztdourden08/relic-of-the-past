@@ -50,7 +50,7 @@ const PoseTimeline = ({ editor }: EditorPartProps) => {
             </Box>
             <Text variant="caption" tone="muted">
               {t(poseMirrored(frame.pose) ? 'views-sprite-studio:timeline.mirrored' : 'views-sprite-studio:timeline.frames', { count: frame.frames })}
-</Text>
+            </Text>
           </Pressable>
         ))}
       </Flex>

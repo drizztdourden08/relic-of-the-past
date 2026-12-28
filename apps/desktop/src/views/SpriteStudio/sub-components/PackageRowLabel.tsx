@@ -8,7 +8,7 @@ const PackageRowLabel = ({ name, note, value }: PackageRowLabelProps) => (
       <Text variant="label">{name}</Text>
       <Text variant="caption" tone="muted">{note}</Text>
     </Flex>
-    <Text variant="caption" tone="muted" numeric>{value}</Text>
+    <Text variant="caption" tone="muted" numeric className="sprite-studio__package-value">{value}</Text>
   </Flex>
 );
 

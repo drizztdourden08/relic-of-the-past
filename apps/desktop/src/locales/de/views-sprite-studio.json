@@ -100,7 +100,7 @@
   "field.version": "Version",
   "filter.kind": "Art",
   "filter.search": "Suchen",
-  "filter.searchHint": "Einen Namen oder Ort suchen",
+  "filter.searchHint": "Name oder Ort suchen",
   "filter.show": "Anzeigen",
   "gameArt.copy": "Diese Kachel zum Bearbeiten kopieren",
   "gameArt.fromRom": "Aus deinem eigenen ROM gelesen.",
