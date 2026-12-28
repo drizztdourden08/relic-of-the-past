@@ -14,8 +14,12 @@ interface LeaderArgs {
 
 interface PadFit { x: number; y: number; unit: number; left: number; right: number }
 
+interface LeaderExit { x: number; level: number }
+
+interface LeaderWay { side: number; toward: number }
+
 interface Leader { id: string; start: LinePoint; end: LinePoint; level: number; toRight: boolean }
 
 interface LeaderRoute { rect: Rect; spot: PadSpot; others: readonly PadSpot[]; fit: PadFit; id: string }
 
-export type { Leader, LeaderArgs, LeaderRoute, PadFit };
+export type { Leader, LeaderArgs, LeaderExit, LeaderRoute, LeaderWay, PadFit };
