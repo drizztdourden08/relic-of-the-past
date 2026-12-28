@@ -8,13 +8,14 @@ import type { HostDeps } from './host.type';
 import { privateAddresses } from './private-addresses';
 
 const serverConfigOf = (settings: StreamViewsSettings, deps: HostDeps, spriteFolder: string | null): ServerConfig => {
-  const { port, pageRoots, spritesRoot, allowNetwork, soundLabel } = deps;
+  const { port, pageRoots, devServer, spritesRoot, allowNetwork, soundLabel } = deps;
   const { access, networkKey, routes, scenes, sound } = settings;
   const networkOn = allowNetwork && access === 'local-network' && isNetworkKey(networkKey);
   return {
     port,
     loopbackAddress: LOOPBACK_ADDRESS,
     pageRoots,
+    devServer,
     spritesDir: spriteFolder === null ? null : join(spritesRoot, spriteFolder),
     routes: { ...routes, sound: { ...routes.sound, on: routes.sound.on && sound === 'stream' } },
     scenes: scenes.map(({ id, width, height, boxes }) => ({ id, width, height, boxes })),

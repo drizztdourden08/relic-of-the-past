@@ -19,7 +19,13 @@ const PAGE_FILE = 'stream/index.html';
 
 const SOUND_PAGE_FILE = 'stream-sound/index.html';
 
-const STATIC_PREFIXES = ['/assets/', '/stream/', '/stream-sound/'] as const;
+const STATIC_PREFIXES = ['/assets/', '/buttons/', '/stream/', '/stream-sound/'] as const;
+
+const DEV_PAGE_PATH = '/stream/index.html';
+
+const DEV_PAGE_BASE = '<base href="/stream/">';
+
+const META_POLICY = /<meta\s+http-equiv="Content-Security-Policy"[^>]*>/;
 
 const SAFE_RELATIVE_PATH = /^[\w-][\w.-]*(?:\/[\w-][\w.-]*)*$/;
 
@@ -50,6 +56,6 @@ const LISTEN_REFUSALS: ReadonlyMap<string, 'port-in-use' | 'not-allowed' | 'addr
 ]);
 
 export {
-  CLIENT_FRAME_LIMIT_BYTES, COMMON_HEADERS, CONTENT_TYPES, KEY_COOKIE, LISTEN_REFUSALS, OPCODE, PACK_LEVEL, PAGE_FILE, QUEUE_LIMIT_BYTES,
+  CLIENT_FRAME_LIMIT_BYTES, COMMON_HEADERS, CONTENT_TYPES, DEV_PAGE_BASE, DEV_PAGE_PATH, KEY_COOKIE, LISTEN_REFUSALS, META_POLICY, OPCODE, PACK_LEVEL, PAGE_FILE, QUEUE_LIMIT_BYTES,
   SAFE_RELATIVE_PATH, SOUND_PAGE_FILE, SPRITE_FILE, STATIC_PREFIXES, STATUS_INTERVAL_MS, STUCK_LIMIT_BYTES, WEBSOCKET_GUID,
 };

@@ -6,6 +6,7 @@ interface HostDeps {
   settingsFile: string;
   port: number;
   pageRoots: readonly string[];
+  devServer: string | null;
   spritesRoot: string;
   allowNetwork: boolean;
   soundLabel: () => string;

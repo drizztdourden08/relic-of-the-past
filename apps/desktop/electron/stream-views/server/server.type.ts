@@ -4,10 +4,13 @@ import type { ListenRefusal, PeerKind, PublicScene, RouteId, RouteSettings, Serv
 
 interface NetworkAddress { address: string; interface: string }
 
+interface Answer { status: number; type: string; body: Buffer; cookie?: string }
+
 interface ServerConfig {
   port: number;
   loopbackAddress: string;
   pageRoots: readonly string[];
+  devServer: string | null;
   spritesDir: string | null;
   routes: Record<RouteId, RouteSettings>;
   scenes: readonly PublicScene[];
@@ -57,5 +60,5 @@ interface Client extends Watch {
 interface ListenerState { listening: boolean; refused: ListenRefusal | null }
 
 export type {
-  Client, ClientOrigin, FeedPort, HostMessage, ListenerState, NetworkAddress, ServerConfig, ServerDeps, ServerMessage, StreamServer, Watch,
+  Answer, Client, ClientOrigin, FeedPort, HostMessage, ListenerState, NetworkAddress, ServerConfig, ServerDeps, ServerMessage, StreamServer, Watch,
 };
