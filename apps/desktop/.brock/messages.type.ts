@@ -1423,6 +1423,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:export.seedText.description': Record<never, never>;
     'randomizer:export.preRolled.description': Record<never, never>;
     'randomizer:lobby.code.placeholder': Record<never, never>;
+    'randomizer:streamer.hidden': Record<never, never>;
+    'randomizer:streamer.seedHidden': Record<never, never>;
     'brock-app:errors.page': Record<never, never>;
     'brock-app:errors.reload': Record<never, never>;
     'brock-app:errors.home': Record<never, never>;
