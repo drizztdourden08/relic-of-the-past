@@ -7,6 +7,7 @@ import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
 import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
+import { armTelepathicHints } from '../telepathic-hints';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
@@ -42,8 +43,8 @@ const armSessionFromPlacement = async (
   const plan = withForeignIcons(buildPhysicalPlan(placement), hooks.foreignIconIdOf);
   logPlanSummary(plan, tag);
   if (plan.errors.length > 0) return refuseSession(plan, tag);
-  const { foreignItemOf, voice } = hooks;
-  const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, voice });
+  const { foreignItemOf, shownPlayerOf, voice } = hooks;
+  const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, shownPlayerOf, voice });
   const { messageIdOf } = receiptTexts;
   if (receiptTexts.composed) {
     log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);
@@ -51,6 +52,7 @@ const armSessionFromPlacement = async (
     log.randomizer(`${tag} Receipt text: session dialogue unavailable, baked class templates in use`, 'warn');
   }
   armFluteDigSpot(placement.fluteDigSpot);
+  armTelepathicHints(receiptTexts.hintMessages);
   armDiggingGame(placement.diggingGame);
   armReceiptGates();
   armDungeonItemGrants();

@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { seedTwistsOf } from '../../seed-twists';
+import { telepathicHintsOfSeed } from '../../telepathic-hints';
 import { placementStatsOf } from '../placement-stats';
 import { verifiedLocationsOf } from '../verified-locations-of';
 import type { Placement } from '../placement.type';
@@ -7,13 +8,17 @@ import type { FinishedAttempt } from './rotp-world-game.type';
 
 const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAttempt): Placement => {
   const { fillWorld, shopPrices, shufflePrizes, deliverable } = build;
+  const { seed, snapshot } = request;
+  const locations = verifiedLocationsOf(fillWorld, sweep);
+  const telepathicHints = telepathicHintsOfSeed({ seed, snapshot, fillWorld, locations });
   return {
-    seed: request.seed,
+    seed,
     medallions: fillWorld.world.options.medallions,
-    locations: verifiedLocationsOf(fillWorld, sweep),
+    locations,
     shopPrices,
     pondDemands: prep.pondDemands,
-    ...seedTwistsOf(request.seed, request.snapshot.values),
+    ...seedTwistsOf(seed, snapshot.values),
+    ...(telepathicHints === undefined ? {} : { telepathicHints }),
     spheres: sweep.spheres,
     stats: placementStatsOf({
       fillWorld, attempts, shufflePrizes, deliverable, sphereCount: sweep.spheres.length,
