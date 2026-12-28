@@ -19,9 +19,7 @@ enum {
   kCutContent_LargeHylianGlyphs = 1u << 27,   // the Japanese game's Hylian glyphs (cut_hylian_glyphs.c)
   kCutContent_WantedSignName = 1u << 28,      // the file name on the wanted signs (cut_wanted_sign.c)
   kCutContent_EasternSymbol = 1u << 29,       // the Japanese game's Eastern Palace symbol (cut_eastern_symbol.c)
-  kCutContent_All = kCutContent_SkullStatue | kCutContent_QuarterMagic | kCutContent_DuckWingFrame |
-                    kCutContent_BullyFriendSad | kCutContent_SoldierHelmets | kCutContent_CannonTroopers |
-                    kCutContent_LargeHylianGlyphs | kCutContent_WantedSignName | kCutContent_EasternSymbol,
+  kCutContent_All = kCutContent_SkullStatue | kCutContent_QuarterMagic | kCutContent_DuckWingFrame | kCutContent_BullyFriendSad | kCutContent_SoldierHelmets | kCutContent_CannonTroopers | kCutContent_LargeHylianGlyphs | kCutContent_WantedSignName | kCutContent_EasternSymbol,
 };
 
 // The head character of short-sword soldier |k|: |vendored_char|, or the horned helmet facing the

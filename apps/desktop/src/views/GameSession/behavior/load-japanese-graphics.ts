@@ -17,7 +17,7 @@ const loadJapaneseGraphics = async (): Promise<void> => {
   } catch (err) {
     log.error(`[JapaneseGraphics] Failed to read the pack: ${err instanceof Error ? err.message : err}`);
     setJapaneseGraphics([]);
-    setStatus({ available: false, fontImported: false, menus: false, pause: false, ending: false });
+    setStatus({ available: false, fontImported: false, ...japanesePiecesOf([]) });
   }
 };
 
