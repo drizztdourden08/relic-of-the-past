@@ -68,6 +68,8 @@ uint8 GbaAlttp_TorchBurnTime(uint8 vanilla);
 bool GbaAlttp_PictureIsFadedOut(void);
 /* Puts the black picture back after a palette load, when it was black before. */
 void GbaAlttp_KeepPictureFadedOut(bool faded_out);
+/* Puts Link in the half of a palace room that a door inside the room scrolled to. */
+void GbaAlttp_LandInScrolledHalf(void);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);

@@ -8276,6 +8276,7 @@ void Module07_11_0A_ScrollCamera() {  // 82be75
 void DungeonTransition_FindSubtileLanding() {  // 82c110
   Dungeon_ResetTorchBackgroundAndPlayerInner();
   SubtileTransitionCalculateLanding();
+  GbaAlttp_LandInScrolledHalf();
   subsubmodule_index++;
   (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
 }
