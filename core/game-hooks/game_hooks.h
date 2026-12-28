@@ -772,6 +772,8 @@ void GameHook_PlayerMapHeadDrawn(int slot);
 // colors, and re-lands a custom sheet's bank for the form the player is in.
 void GameHook_MapClosed(void);
 
+void GameHook_TurnDashEnds(void);
+
 // ─── Hide Space Beyond Walls (hide_space_beyond_walls.c) ───
 
 // Records the renderer's request. WasmSetHideSpaceBeyondWalls (core/wasm-build/emscripten_api.c) is
