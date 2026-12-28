@@ -66,16 +66,16 @@ static const uint8 *g_packed;
 
 static bool WearerKind(uint8 type) {
   switch (type) {
-  case 0x41:  // blue, sword
-  case 0x42:  // green, sword
-  case 0x43:  // red, spear
-  case 0x45:  // red, spear, runs at the player
-  case 0x46:  // blue, bow
-  case 0x47:  // green, bow, out of a bush
-  case 0x4b:  // green, short sword
-    return true;
-  default:
-    return false;
+    case 0x41:  // blue, sword
+    case 0x42:  // green, sword
+    case 0x43:  // red, spear
+    case 0x45:  // red, spear, runs at the player
+    case 0x46:  // blue, bow
+    case 0x47:  // green, bow, out of a bush
+    case 0x4b:  // green, short sword
+      return true;
+    default:
+      return false;
   }
 }
 
