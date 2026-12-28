@@ -13,7 +13,8 @@ const HudNodeRenderer = (props: HudNodeRendererProps) => {
   const { nodes, scale, origin = ORIGIN, onSlotPress, dataScope = EMPTY_SCOPE, clockOverrideMs, menu } = props;
   const { drawn, contextOf, kindOf } = useDrawnNodes(nodes, menu !== undefined);
   const motion = useHudNodeMotion({
-    nodes: drawn, dataScope, displayScale: scale, clockOverrideMs, isDrawn: (placed) => kindOf(placed) === 'drawn',
+    nodes: drawn, dataScope, displayScale: scale, clockOverrideMs, contextOf,
+    isDrawn: (placed) => kindOf(placed) === 'drawn',
   });
   const surface = { ...props, origin, dataScope };
 
@@ -29,10 +30,11 @@ const HudNodeRenderer = (props: HudNodeRendererProps) => {
         const kind = kindOf(placed);
         if (kind === 'none') return null;
         const part = {
-          placed, surface, opacity: motion.opacityFor(placed), motionStyle: motion.styleFor(placed), press: pressOf(placed),
+          placed, surface, opacity: motion.opacityFor(placed), motionStyle: motion.styleFor(placed),
+          moveStyle: motion.moveFor(placed), press: pressOf(placed),
         };
         return kind === 'drawn'
-          ? <HudDrawnNode key={placed.id} {...part} context={contextOf(placed)} />
+          ? <HudDrawnNode key={placed.id} {...part} context={motion.contextFor(placed)} />
           : <HudClassicNode key={placed.id} {...part} />;
       })}
     </>

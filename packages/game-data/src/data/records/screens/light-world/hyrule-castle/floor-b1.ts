@@ -5,7 +5,7 @@ import type { ScreenRecord } from '../../../../types';
 const LW_HYRULE_CASTLE_FLOOR_B1_SCREENS: ScreenRecord[] = [
   {
     id: 'screen-102',
-    gameId: { roomIndex: 17, palaceIndex: 0, entranceId: 129 },
+    gameId: { roomIndex: 17, palaceIndex: 0 },
     kind: 'dungeon',
     world: 'light',
     name: 'Secret Room',
@@ -27,7 +27,7 @@ const LW_HYRULE_CASTLE_FLOOR_B1_SCREENS: ScreenRecord[] = [
   },
   {
     id: 'screen-105',
-    gameId: { roomIndex: 17, palaceIndex: 0 },
+    gameId: { roomIndex: 17, palaceIndex: 0, entranceId: 129 },
     kind: 'dungeon',
     world: 'light',
     name: 'Sewers Drop',

@@ -26,6 +26,8 @@ const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   bar: EMPTY_SIZE,
   snapshot: EMPTY_SIZE,
   controller: CONTROLLER_SIZE,
+  controls: EMPTY_SIZE,
+  rupee: TILE_SIZE,
 };
 
 export { FIXED_SIZES, HEART_SHAPE_SIZE, TILE, TILE_SIZE };

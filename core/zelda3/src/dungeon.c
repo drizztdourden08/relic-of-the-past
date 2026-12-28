@@ -5097,7 +5097,7 @@ void Dungeon_ProcessTorchesAndDoors() {  // 81ce70
       if ((dung_door_direction[k] & 3) != dir)
         goto not_openable;
 
-      uint8 door_type = door_type_and_slot[k] & 0xfe;
+      uint8 door_type = GameHook_DoorLock(k, door_type_and_slot[k] & 0xfe);
       if (door_type == kDoorType_BreakableWall) {
         if (link_is_running && link_dash_ctr < 63) {
           dung_cur_door_pos = pos;

@@ -3,7 +3,7 @@ import { nodesIn } from '../engine/menu-pass';
 import { INNER_ID_MARK } from '../engine/with-parts/with-parts.constants';
 import { menuNodes } from './menu-nodes';
 import { screenDrawing } from './screen-drawing';
-import { MENU_FRAME, REACHED_LISTS } from './shipping.constants';
+import { IN_TOOLS, MENU_FRAME, REACHED_LISTS } from './shipping.constants';
 import type { HudMenu } from '../types/hud-menu';
 import type { HudNode } from '../types/hud-node';
 import type { DrawnList } from './menu-problems-of.type';
@@ -20,7 +20,7 @@ const showsCloseHint = ({ presses }: HudMenu, lists: readonly DrawnList[]): bool
   .some(({ on }) => lists.some(({ list }) => list.from === 'hints' && (!list.only || list.only.includes(on))));
 
 const missedList = (menu: HudMenu, lists: readonly DrawnList[], list: HudReachedList): HudShipProblem[] => {
-  const drawn = lists.filter((one) => one.list.from === list);
+  const drawn = lists.filter(({ list: { from } }) => from === list || (from === 'tools' && IN_TOOLS.has(list)));
   if (drawn.some(({ reached }) => reached)) return [];
   const id = drawn[0]?.id;
   return [{ code: 'entries-not-reached', screen: screenDrawing(menu, id), element: id?.split(INNER_ID_MARK)[0], list }];

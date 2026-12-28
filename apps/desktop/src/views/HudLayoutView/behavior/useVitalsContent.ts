@@ -31,6 +31,7 @@ const useVitalsContent = (scale: number): VitalsContent => {
       hasSilverArrows: (data.items[0] ?? 0) >= SILVER_ARROW_TIER,
       rupees: data.rupees,
       maxRupees: data.maxRupees,
+      walletUpgrades: data.walletUpgrades,
       showMaxInYellow,
     },
     hearts: Math.floor(data.healthCapacity / HEALTH_PER_HEART),

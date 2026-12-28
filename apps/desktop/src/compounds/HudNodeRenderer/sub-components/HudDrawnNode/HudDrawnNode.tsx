@@ -9,7 +9,7 @@ import { DrawnArt } from './sub-components/DrawnArt';
 import { NodePlate } from './sub-components/NodePlate';
 
 const HudDrawnNode = (props: HudDrawnNodeProps) => {
-  const { placed, context, surface, opacity, motionStyle, press } = props;
+  const { placed, context, surface, opacity, motionStyle, moveStyle, press } = props;
   const { scale, origin, dataScope, menu } = surface;
   const { node, rect } = placed;
   const { clip } = context;
@@ -24,8 +24,8 @@ const HudDrawnNode = (props: HudDrawnNodeProps) => {
         position: 'absolute',
         left: (rect.x - from.x) * scale, top: (rect.y - from.y) * scale,
         width: rect.w * scale, height: rect.h * scale,
-        opacity, filter: filterCss(node.style, dataScope),
-        ...motionStyle, ...passedOrigin(placed, context, scale), ...pointer.style,
+        opacity, filter: filterCss(node, dataScope, scale),
+        ...motionStyle, ...passedOrigin(placed, context, scale), ...(clip ? {} : moveStyle), ...pointer.style,
       }}
     >
       <NodePlate placed={placed} surface={surface} />
@@ -33,7 +33,7 @@ const HudDrawnNode = (props: HudDrawnNodeProps) => {
     </HudBox>
   );
 
-  return clip ? <ClipBox clip={clip} surface={surface}>{drawn}</ClipBox> : drawn;
+  return clip ? <ClipBox clip={clip} surface={surface} moveStyle={moveStyle}>{drawn}</ClipBox> : drawn;
 };
 
 export { HudDrawnNode };

@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind constants */
-const PAGE_PATH = /^layout\.menu((?:\.pages\[\d+\])+)/;
+const PAGE_PATH = /^layout\.menu((?:\.pages\[\d+\])+|\.panels\[\d+\])/;
 const PAGE_INDEX = /\[(\d+)\]/g;
 const DIGITS = /^\d+$/;
 const PARTS_FIELD = 'parts';

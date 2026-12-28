@@ -5,6 +5,9 @@ import { validateValue } from '../validate-value';
 import { cornerAt } from './corner-at';
 import { frameAt } from './frame-at';
 import { paintAt } from './paint-at';
+import { shareAt } from './share-at';
+import { stretchedAt } from './stretched-at';
+import { textureAt } from './texture-at';
 import { widthColorAt } from './width-color-at';
 import {
   BORDER_SIDES, BORDER_STYLES, SHADOW_KEYS, SIDES_SHAPE, STYLE_KEYS, TINT_MODES,
@@ -68,10 +71,11 @@ const shadowEntryAt = (value: unknown, path: string, issues: Issues, context: Va
   const blur = validateValue(value.blur, `${path}.blur`, issues, context);
   const spread = validateValue(value.spread, `${path}.spread`, issues, context);
   const color = paintAt(value.color, `${path}.color`, issues, { required: true, context });
+  const opacity = shareAt(value.opacity, `${path}.opacity`, issues, context);
   const inset = insetOf(value, path, issues);
   if (x === undefined || y === undefined || blur === undefined || color === undefined) return undefined;
   return {
-    x, y, blur, ...(spread !== undefined ? { spread } : {}), color, ...inset,
+    x, y, blur, ...(spread !== undefined ? { spread } : {}), color, ...(opacity !== undefined ? { opacity } : {}), ...inset,
   };
 };
 
@@ -105,9 +109,15 @@ const clipOf = (value: Record<string, unknown>, path: string, issues: Issues): {
   return typeof value.clip === 'boolean' ? { clip: value.clip } : {};
 };
 
+const artFragment = ({ picture, texture }: StyleParts): HudBoxStyle => ({
+  ...(picture ? { picture } : {}),
+  ...(texture ? { texture } : {}),
+});
+
 const styleFragment = (parts: StyleParts): HudBoxStyle => {
   const { background, border, radius, corner, shadow, outline, tint, frame } = parts;
   return {
+    ...artFragment(parts),
     ...(background !== undefined ? { background } : {}),
     ...(border ? { border } : {}),
     ...(radius !== undefined ? { radius } : {}),
@@ -127,6 +137,8 @@ const validateStyle = (value: unknown, path: string, issues: Issues, context: Va
     background: paintAt(value.background, `${path}.background`, issues, { context }),
     corner: cornerAt(value.corner, `${path}.corner`, issues),
     frame: frameAt(value.frame, `${path}.frame`, issues, context),
+    picture: stretchedAt(value.picture, `${path}.picture`, issues, context),
+    texture: textureAt(value.texture, `${path}.texture`, issues, context),
     border: borderAt(value.border, `${path}.border`, issues, context),
     radius: radiusAt(value.radius, `${path}.radius`, issues, context),
     shadow: shadowAt(value.shadow, `${path}.shadow`, issues, context),

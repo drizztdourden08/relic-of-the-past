@@ -15,6 +15,7 @@ const NAME_ISSUES = {
   noNode: (id: string) => msg('hud:issue.no-node', { id }),
   noScreenNode: (id: string) => msg('hud:issue.no-screen-node', { id }),
   noPage: (id: string) => msg('hud:issue.no-page', { id }),
+  noPanel: (id: string) => msg('hud:issue.no-panel', { id }),
   noColour: (name: string) => msg('hud:issue.no-colour', { name }),
   noPicture: (name: string) => msg('hud:issue.no-picture', { name }),
   noPart: (name: string) => msg('hud:issue.no-part', { name }),

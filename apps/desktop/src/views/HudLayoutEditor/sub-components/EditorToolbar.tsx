@@ -14,12 +14,12 @@ const EditorToolbar = (props: EditorToolbarProps) => {
   const t = useT();
   const text = useText();
   const {
-    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts, openPart = null,
+    insert, layouts, draftId, onStartFrom, slotNumbers, glyphPacks, targetLabel, parts, openPart = null, inMenu,
   } = props;
   const { bar, openKey, close, toggle } = useToolbarMenu();
   const snapping = useHudEditorViewStore((s) => s.snappingEnabled);
   const toggleSnapping = useHudEditorViewStore((s) => s.toggleSnapping);
-  const deps = { insert, t, parts, openPart };
+  const deps = { insert, t, parts, openPart, inMenu };
   const groups = buildToolbarGroups(deps);
   const groupItems = (key: string) => groups.find((group) => group.key === key)?.items ?? [];
   const menuOf = (key: 'container' | 'spacer' | 'dynamics') => ({

@@ -1,27 +1,33 @@
 /* @layer shared-hud @kind logic */
 import { momentOf } from '../moment';
-import { pathKey } from '../pages';
-import { focusablesOf } from './focusables-of';
+import { shownPanels } from '../panels';
+import { layPanel } from './lay-panel';
+import { layScreen } from './lay-screen';
 import { placeRoot } from './place-root';
 import type { LayoutMenu } from '../menu-engine.type';
-import type { HudMenuFocusable, HudMenuFrame } from '../menu-view.type';
+import type { HudMenuFrame } from '../menu-view.type';
 
-const settled = (focusables: readonly HudMenuFocusable[], wanted: string | null): string | null => {
-  const held = focusables.find(({ id }) => id === wanted) ?? focusables.find(({ start }) => start) ?? focusables[0];
-  return held?.id ?? null;
-};
+const elsewhereOf = (frames: readonly HudMenuFrame[], active: HudMenuFrame): HudMenuFrame['view']['elsewhere'] => (
+  frames.filter((frame) => frame !== active).flatMap(({ view }) => (
+    view.focusables.map(({ id }) => ({ id, panel: view.panel ?? null }))
+  ))
+);
 
 const layoutMenu: LayoutMenu = (menu, state, input) => {
   const { data, words } = input;
-  const frameAt = (focused: string | null): HudMenuFrame => {
-    const source = { menu, data, words, focused };
-    const placed = placeRoot(menu.shell, momentOf(state, source), input);
-    return { placed, view: { ...source, focusables: focusablesOf(placed) } };
+  const source = { menu, data, words, panel: null };
+  const page = layScreen(state, source, (moment) => placeRoot(menu.shell, moment, input));
+  if (!menu.panels?.length) return page;
+
+  const moment = momentOf(state, page.view);
+  const layers = shownPanels(moment).map((panel) => layPanel(panel, { page, moment, state, input }));
+  const active = layers.find(({ view }) => view.panel === state.panel) ?? page;
+  const speaking = active === page ? undefined : momentOf(state, active.view);
+  const under = speaking ? placeRoot(menu.shell, moment, input, speaking) : page.placed;
+  return {
+    placed: [...under, ...layers.flatMap(({ placed }) => placed)],
+    view: { ...active.view, elsewhere: elsewhereOf([page, ...layers], active) },
   };
-  const wanted = state.focus[pathKey(state.path)] ?? null;
-  const first = frameAt(wanted);
-  const focused = settled(first.view.focusables, wanted);
-  return focused === wanted ? first : frameAt(focused);
 };
 
 export { layoutMenu };

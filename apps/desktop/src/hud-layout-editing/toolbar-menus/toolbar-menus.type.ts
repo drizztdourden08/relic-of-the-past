@@ -9,6 +9,7 @@ interface MenuDeps {
   t: Translate;
   parts: HudLayout['parts'];
   openPart: string | null;
+  inMenu: boolean;
 }
 
 interface ToolbarGroup {

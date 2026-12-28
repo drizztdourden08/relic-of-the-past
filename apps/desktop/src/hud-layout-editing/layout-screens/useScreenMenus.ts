@@ -1,11 +1,13 @@
 /* @layer renderer-components @kind hook */
 import { useT } from '@drizztdourden08/brock-react';
 import { bagsOf } from '../field-values';
-import { valueAt } from '../layout-roots';
+import { PANELS_PATH, valueAt } from '../layout-roots';
 import { addPage } from './add-page';
+import { addPanel } from './add-panel';
 import { addScreenGroups } from './add-screen-groups';
 import { pageMoves } from './page-moves';
 import { removePage } from './remove-page';
+import { removePanel } from './remove-panel';
 import { removeScreen } from './remove-screen';
 import { rootKeyOf } from './root-key-of';
 import type { MenuGroup, MenuNode } from '@drizztdourden08/tessera/composites';
@@ -47,12 +49,15 @@ const useScreenMenus = (input: ScreenMenusInput) => {
     onSelect: () => insertPage([...place.path, 'pages']),
   });
 
-  const groupsFor = ({ name, page, slot }: ScreenRow): readonly MenuGroup[] => {
+  const insertPanel = (): void => run(addPanel, rootKeyOf([...PANELS_PATH, layout.menu?.panels?.length ?? 0]));
+
+  const groupsFor = ({ name, page, panel, slot }: ScreenRow): readonly MenuGroup[] => {
+    if (panel !== undefined) return [removal(name, removePanel(panel))];
     if (page) return [{ id: 'move', items: moveItems(page) }, { id: 'add', items: [insideItem(page)] }, removal(name, removePage(page))];
     return slot ? [removal(name, removeScreen(slot))] : [];
   };
 
-  return { groupsFor, addGroups: addScreenGroups(layout, t, run), insertPage };
+  return { groupsFor, addGroups: addScreenGroups(layout, t, run), insertPage, insertPanel };
 };
 
 export { useScreenMenus };

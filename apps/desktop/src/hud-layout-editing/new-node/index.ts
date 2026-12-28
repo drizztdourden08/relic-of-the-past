@@ -5,6 +5,7 @@ export { labelOf } from './label-of';
 export { newBar } from './new-bar';
 export { newButton } from './new-button';
 export { newContainer } from './new-container';
+export { newControls } from './new-controls';
 export { newCountdown } from './new-countdown';
 export { newElement } from './new-element';
 export { newFilling } from './new-filling';

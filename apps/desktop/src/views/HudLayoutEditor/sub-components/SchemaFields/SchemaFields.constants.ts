@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind constants */
 import { ActionControl } from './sub-components/ActionControl';
 import { AppPageControl } from './sub-components/AppPageControl';
+import { ArtControl } from './sub-components/ArtControl';
 import { ChoiceControl } from './sub-components/ChoiceControl';
 import { EntriesControl } from './sub-components/EntriesControl';
 import { ExprControl } from './sub-components/ExprControl';
@@ -25,6 +26,7 @@ import type { FieldControl } from './SchemaFields.type';
 const FIELD_CONTROLS: Partial<Record<HudFieldType, FieldControl>> = {
   action: ActionControl,
   'app-page': AppPageControl,
+  art: ArtControl,
   choice: ChoiceControl,
   expr: ExprControl,
   flag: FlagControl,
@@ -37,6 +39,7 @@ const FIELD_CONTROLS: Partial<Record<HudFieldType, FieldControl>> = {
   object: GroupControl,
   objects: EntriesControl,
   page: RefControl,
+  panel: RefControl,
   paint: PaintControl,
   picture: PictureControl,
   'play-hud': PlayHudControl,

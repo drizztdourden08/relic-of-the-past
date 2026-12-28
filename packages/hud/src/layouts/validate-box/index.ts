@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind barrel */
+export { artFileAt } from './art-file-at';
 export { checkKeys } from './check-keys';
 export { extentAt } from './extent-at';
 export { isRecord } from './is-record';

@@ -24,11 +24,15 @@ type HudTransitionProperty = 'size' | 'position' | 'opacity' | 'scale' | 'tint' 
 
 type HudEnterExitProperty = 'opacity' | 'scale' | 'position';
 
+type HudScreenSide = 'left' | 'right' | 'top' | 'bottom';
+
 interface HudEnterExitTransition {
   properties: HudEnterExitProperty[];
   duration: Value;
   easing?: HudEasing;
   scaleFrom?: Value;
+  from?: HudScreenSide;
+  distance?: Value;
 }
 
 interface HudTransition {
@@ -42,5 +46,5 @@ interface HudTransition {
 
 export type {
   HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop, HudEasing, HudEnterExitProperty,
-  HudEnterExitTransition, HudNamedEasing, HudTransition, HudTransitionProperty,
+  HudEnterExitTransition, HudNamedEasing, HudScreenSide, HudTransition, HudTransitionProperty,
 };

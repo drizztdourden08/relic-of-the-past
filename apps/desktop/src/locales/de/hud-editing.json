@@ -180,6 +180,8 @@
   "toolbar.snapshot.hint": "Das Spiel, wie es beim Öffnen des Menüs aussah.",
   "toolbar.controller": "Controller",
   "toolbar.controller.hint": "Der benutzte Controller oder die Tastatur als Zeichnung.",
+  "toolbar.controls": "Controller-Tasten",
+  "toolbar.rupee": "Rubin",
   "node.container": "Container",
   "summary.image": "Bild",
   "summary.linear": "linear",

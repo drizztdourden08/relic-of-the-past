@@ -180,6 +180,8 @@
   "toolbar.snapshot.hint": "Il gioco com'era all'apertura del menu.",
   "toolbar.controller": "Controller",
   "toolbar.controller.hint": "Il controller o la tastiera in uso, disegnati.",
+  "toolbar.controls": "Pulsanti del controller",
+  "toolbar.rupee": "Rupia",
   "node.container": "contenitore",
   "summary.image": "immagine",
   "summary.linear": "lineare",

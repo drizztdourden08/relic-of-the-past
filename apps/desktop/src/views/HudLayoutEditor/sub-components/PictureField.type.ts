@@ -13,7 +13,13 @@ interface PictureFieldProps {
   insideRepeat?: boolean;
 }
 
-interface FilePictureFieldProps { file: string; onPick: (file: string) => void }
+interface FilePictureFieldProps {
+  file: string;
+  onPick: (file: string) => void;
+  drawingsOnly?: boolean;
+  label?: string;
+  hint?: ReactNode;
+}
 
 interface LivePictureFieldProps extends Pick<PictureFieldProps, 'label' | 'onChange'> {
   bound: string;

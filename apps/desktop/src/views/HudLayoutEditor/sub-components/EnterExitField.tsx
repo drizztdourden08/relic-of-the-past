@@ -5,6 +5,7 @@ import { withoutUnset } from '@app/hud-layout-editing/field-values';
 import { MS_STEP } from '../HudLayoutEditor.constants';
 import { EasingPicker } from './EasingPicker';
 import { DEFAULT_MS, OPTIONS, SCALE_FROM_MAX, SCALE_FROM_STEP } from './EnterExitEditor.constants';
+import { SlideFields } from './SlideFields';
 import { ValueField } from './ValueField';
 import { ValueInput } from './ValueInput';
 import type { HudEnterExitTransition } from '@rotp/hud';
@@ -50,6 +51,9 @@ const EnterExitField = (props: EnterExitFieldProps) => {
               max={SCALE_FROM_MAX}
               step={SCALE_FROM_STEP}
             />
+          )}
+          {value.properties.includes('position') && (
+            <SlideFields value={value} onChange={set} scope={scope} insideRepeat={insideRepeat} />
           )}
           <EasingPicker
             label={t('hud-editor:enter-exit.easing', { label })}

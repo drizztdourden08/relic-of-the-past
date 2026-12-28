@@ -45,6 +45,10 @@ static const uint16 kCheatSlotOffset[kCheatSlotCount] = {
   0xF36B,
 };
 
+uint8 *CheatInventory_Slot(int slot) {
+  return &g_ram[kCheatSlotOffset[slot]];
+}
+
 // Ability bits misc.c's receipt sets for the two passives that grant a move.
 #define kAbility_Swim 0x02
 #define kAbility_Run 0x04
@@ -57,7 +61,7 @@ static void SetAbilityBit(uint8 bit, bool on) {
 
 // The derived state a slot write leaves behind. The receipt path does each of these
 // itself on the way through misc.c, so a direct write repeats them here.
-static void AfterSlotWrite(int slot, int value) {
+void CheatInventory_AfterSlotWrite(int slot, int value) {
   switch (slot) {
     case kCheatSlot_Gloves:
       SetAbilityBit(kAbility_Lift, value != 0);
@@ -95,7 +99,7 @@ void WasmCheatSetInventorySlot(int slot, int value) {
   g_ram[kCheatSlotOffset[slot]] = (uint8)value;
   // The Mushroom and the Powder share this byte: the value set here is the whole slot.
   if (&g_ram[kCheatSlotOffset[slot]] == &link_item_mushroom) GameHook_MushroomSlotSetExactly();
-  AfterSlotWrite(slot, value);
+  CheatInventory_AfterSlotWrite(slot, value);
   printf("[Cheat] SetInventorySlot: slot=%d value=%d\n", slot, value);
 }
 

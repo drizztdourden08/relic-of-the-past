@@ -5,7 +5,7 @@ import { SubsectionGroup } from './SubsectionGroup';
 import { ValueField } from './ValueField';
 import { shadowSummary } from '@app/hud-layout-editing/appearance-summary';
 import { usePaintSwatch } from '@app/hud-layout-editing/palette';
-import { BLANK_SHADOW } from './ShadowListEditor.constants';
+import { BLANK_SHADOW, CONTOUR_SHADOWS } from './ShadowListEditor.constants';
 import type { HudShadow } from '@rotp/hud';
 import type { ShadowListEditorProps } from './ShadowListEditor.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -42,12 +42,14 @@ const ShadowListEditor = (props: ShadowListEditorProps) => {
             <ValueField label="y" value={shadow.y} onChange={(y) => setShadow(i, { y })} scope={scope} insideRepeat={insideRepeat} />
             <ValueField label={t('hud-editor:shadow-list-editor.label.blur')} value={shadow.blur} onChange={(blur) => setShadow(i, { blur })} scope={scope} insideRepeat={insideRepeat} min={0} />
             <ValueField label={t('hud-editor:shadow-list-editor.label.spread')} value={shadow.spread ?? 0} onChange={(spread) => setShadow(i, { spread })} scope={scope} insideRepeat={insideRepeat} />
+            <ValueField label={t('hud-editor:shadow-list-editor.label.opacity')} value={shadow.opacity ?? 1} onChange={(opacity) => setShadow(i, { opacity: opacity === 1 ? undefined : opacity })} scope={scope} insideRepeat={insideRepeat} min={0} max={1} />
           </Grid>
           <PaintField label={t('hud-editor:shadow-list-editor.label.colour')} value={shadow.color} onChange={(color) => setShadow(i, { color })} scope={scope} insideRepeat={insideRepeat} />
           <Toggle size="sm" checked={shadow.inset === true} label={t('hud-editor:shadow-list-editor.label.inset')} onChange={(inset) => setShadow(i, { inset: inset ? true : undefined })} />
         </SubsectionGroup>
       ))}
       <Button variant="ghost" size="sm" onClick={() => onChange([...shadows, BLANK_SHADOW])}>{t('hud-editor:shadow.add')}</Button>
+      <Button variant="ghost" size="sm" onClick={() => onChange([...shadows, ...CONTOUR_SHADOWS])}>{t('hud-editor:shadow.add-contour')}</Button>
     </Flex>
   );
 };

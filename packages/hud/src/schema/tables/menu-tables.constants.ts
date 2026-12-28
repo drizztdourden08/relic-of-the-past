@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind constants */
-import { HUD_GAME_SPEEDS, HUD_PRESSES, HUD_RELEASES } from '../choices.constants';
-import type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from '../../types';
+import { HUD_GAME_SPEEDS, HUD_PRESSES, HUD_RELEASES, HUD_SIDES } from '../choices.constants';
+import type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudQuickMenu } from '../../types';
 import type { HudFieldDef, HudFieldTable } from '../schema.type';
 
 const VEIL_FIELD: HudFieldDef = {
@@ -34,12 +34,42 @@ const PAGE_TABLE: HudFieldTable<HudPage> = {
   when: {
     type: 'expr', group: 'when', label: { key: 'hud:schema.page.when' }, note: { key: 'hud:schema.page.when.note' },
   },
+  tab: {
+    type: 'flag', group: 'identity', default: true, label: { key: 'hud:schema.page.tab' },
+    note: { key: 'hud:schema.page.tab.note' },
+  },
   presses: {
     type: 'objects', of: 'press', group: 'buttons', label: { key: 'hud:schema.page.presses' },
     note: { key: 'hud:schema.page.presses.note' },
   },
   root: { type: 'root', group: 'tree', label: { key: 'hud:schema.page.root' } },
   pages: { type: 'objects', of: 'page', group: 'tree', label: { key: 'hud:schema.page.pages' } },
+};
+
+const PANEL_TABLE: HudFieldTable<HudPanel> = {
+  id: {
+    type: 'text', group: 'identity', required: true, label: { key: 'hud:schema.page.id' },
+    note: { key: 'hud:schema.panel.id.note' },
+  },
+  when: {
+    type: 'expr', group: 'when', label: { key: 'hud:schema.panel.when' }, note: { key: 'hud:schema.panel.when.note' },
+  },
+  focus: {
+    type: 'flag', group: 'cursor', default: true, label: { key: 'hud:schema.panel.focus' },
+    note: { key: 'hud:schema.panel.focus.note' },
+  },
+  at: {
+    type: 'choice', group: 'placement', choices: HUD_SIDES, label: { key: 'hud:schema.panel.at' },
+    note: { key: 'hud:schema.panel.at.note' },
+  },
+  gap: { type: 'value', group: 'placement', min: 0, default: 0, label: { key: 'hud:schema.panel.gap' } },
+  enter: { type: 'motion', group: 'motion', label: { key: 'hud:schema.menu.enter' } },
+  exit: { type: 'motion', group: 'motion', label: { key: 'hud:schema.menu.exit' } },
+  presses: {
+    type: 'objects', of: 'press', group: 'buttons', label: { key: 'hud:schema.panel.presses' },
+    note: { key: 'hud:schema.panel.presses.note' },
+  },
+  root: { type: 'root', group: 'tree', required: true, label: { key: 'hud:schema.page.root' } },
 };
 
 const MENU_TABLE: HudFieldTable<HudMenu> = {
@@ -62,6 +92,7 @@ const MENU_TABLE: HudFieldTable<HudMenu> = {
   exit: { type: 'motion', group: 'motion', label: { key: 'hud:schema.menu.exit' } },
   shell: { type: 'root', group: 'tree', required: true, label: { key: 'hud:schema.menu.shell' } },
   pages: { type: 'objects', of: 'page', group: 'tree', required: true, label: { key: 'hud:schema.menu.pages' } },
+  panels: { type: 'objects', of: 'panel', group: 'tree', label: { key: 'hud:schema.menu.panels' } },
 };
 
 const QUICK_TABLE: HudFieldTable<HudQuickMenu> = {
@@ -98,4 +129,4 @@ const QUICK_TABLE: HudFieldTable<HudQuickMenu> = {
   root: { type: 'root', group: 'tree', required: true, label: { key: 'hud:schema.page.root' } },
 };
 
-export { MENU_TABLE, PAGE_TABLE, QUICK_TABLE, VEIL_TABLE };
+export { MENU_TABLE, PAGE_TABLE, PANEL_TABLE, QUICK_TABLE, VEIL_TABLE };
