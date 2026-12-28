@@ -1,13 +1,11 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { readLiveSprites, readPlacedSprites } from '@rotp/game-core';
-import { getActorByGameId } from '@rotp/game-data';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { openReport } from './open-report';
 import { playNote } from './play-note';
-
-const nameOf = (type: number): string | null => getActorByGameId({ spriteType: type })?.name ?? null;
+import { spriteName } from './sprite-name';
 
 const listSpritesTool = defineMcpTool({
   name: MCP_TOOL_NAMES.listSprites,
@@ -26,10 +24,10 @@ const listSpritesTool = defineMcpTool({
     return {
       ok: true,
       playNote: playNote(report),
-      sprites: readLiveSprites(core).map((sprite) => ({ ...sprite, name: nameOf(sprite.type) })),
+      sprites: readLiveSprites(core).map((sprite) => ({ ...sprite, name: spriteName(sprite.type) })),
       asleep: readPlacedSprites(core, report)
         .filter(({ started }) => !started)
-        .map(({ type, world }) => ({ type, name: nameOf(type), world })),
+        .map(({ type, world }) => ({ type, name: spriteName(type), world })),
     };
   }),
 });

@@ -1,22 +1,12 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { buttonBit } from '@app/boot/input-script/button-bit';
 import { PRESS_FRAMES } from '@app/boot/input-script/input-script.constants';
 import { BUTTON_NAMES, MAX_PRESS_FRAMES } from './dev-tools/dev-tools.constants';
 import { runDevTool } from './dev-tools/run-dev-tool';
 import { toolArg } from './dev-tools/tool-arg';
-import { holdWhileTime } from './hand-play/hold-while-time';
+import { pressButtons } from './hand-play/press-buttons';
 import { withPad } from './hand-play/with-pad';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
-
-const maskOf = (buttons: string): { mask: number; unknown: string[] } => {
-  const names = buttons.split(/[\s,+]+/).filter((name) => name !== '');
-  const bits = names.map((name) => ({ name, bit: buttonBit(name) }));
-  return {
-    mask: bits.reduce((mask, { bit }) => mask | (bit ?? 0), 0),
-    unknown: bits.filter(({ bit }) => bit === null).map(({ name }) => name),
-  };
-};
 
 const pressCutText = ({ frames, then }: { frames: number; then: number }): string =>
   `the time of one call was over, so the buttons were released: call again with frames:${frames} and then:${then} for the rest`;
@@ -35,14 +25,12 @@ const pressTool = defineMcpTool({
     then: { type: 'number', label: 'frames to run afterwards with nothing held, 0 by default', optional: true, min: 0, max: MAX_PRESS_FRAMES },
   },
   run: (args) => runDevTool(() => withPad(async (pad) => {
-    const { mask, unknown } = maskOf(toolArg.text(args.buttons) ?? '');
-    if (unknown.length > 0) return { ok: false, error: `unknown button ${unknown.join(', ')}: use ${BUTTON_NAMES}` };
-    const frames = toolArg.number(args.frames) ?? PRESS_FRAMES;
-    const idleFrames = toolArg.number(args.then) ?? 0;
-    const held = await holdWhileTime(pad, mask, frames);
-    const idled = await holdWhileTime(pad, 0, idleFrames);
-    const left = { frames: frames - held, then: idleFrames - idled };
-    const result = { mask, frames: held, idleFrames: idled };
+    const pressed = await pressButtons(pad, toolArg.text(args.buttons) ?? '', {
+      frames: toolArg.number(args.frames) ?? PRESS_FRAMES,
+      then: toolArg.number(args.then) ?? 0,
+    });
+    if ('error' in pressed) return { ok: false, error: pressed.error };
+    const { left, ...result } = pressed;
     return left.frames + left.then === 0
       ? { ok: true, ...result }
       : { ok: false, error: pressCutText(left), partial: true, ...result, left };

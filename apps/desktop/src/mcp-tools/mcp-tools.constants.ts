@@ -24,6 +24,7 @@ const MCP_TOOL_NAMES = {
   screenshot: 'rotp_screenshot',
   waitUntil: 'rotp_wait_until',
   saveState: 'rotp_save_state',
+  playTurn: 'rotp_play_turn',
 } as const;
 
 export { MCP_TOOL_NAMES };

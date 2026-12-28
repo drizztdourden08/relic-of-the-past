@@ -262,14 +262,15 @@ const { dialogueOpen, messageIndex } = readGameState(core);
 
 ## Playing a seed by hand through the tools
 
-Fifteen more app tools let a player on the bridge finish a whole seed with the game's own moves: walk to an exit, go through it, clear the screen, pick up what dropped, open each check. None of them loads another screen. A screen changes only because Link walked into a door, a stair, a hole or a screen edge and the game ran its transition, so a broken transition shows as a failed call.
+Sixteen more app tools let a player on the bridge finish a whole seed with the game's own moves: walk to an exit, go through it, clear the screen, pick up what dropped, open each check. None of them loads another screen. A screen changes only because Link walked into a door, a stair, a hole or a screen edge and the game ran its transition, so a broken transition shows as a failed call.
 
 All positions are world pixels, the same frame as `position.world` of `rotp_game_state`. Every reply carries `ok` and the `state` object of `rotp_game_state`; a refusal carries `error`, and `nearMatches` when a name was close. The lists also carry `playNote`, which is null in normal play and otherwise says why the list can be wrong (a menu, a text box, a load). The tools that move Link refuse outside normal play, except `rotp_action` with `interact`, which also answers an open text box. The walking and exit tools also refuse while Link sleeps in his bed at the start of the game: close the message, then wake him with `rotp_press` A.
 
-One tool drives the game at a time. While a teleport, a button, walking, exit, collect, clear, wait or save tool runs, a second one of them is refused with the name of the first, and nothing happens. The lists and the memory and status tools can still be called.
+One tool drives the game at a time. While a teleport, a button, walking, exit, collect, clear, wait, save or turn tool runs, a second one of them is refused with the name of the first, and nothing happens. The lists and the memory and status tools can still be called.
 
 The bridge drops an answer after 15 seconds, so a call that drives the game ends by itself after 10. It then answers `partial: true` and says how to go on:
 
+- `rotp_play_turn` names the command it stopped at in `stopped` and gives the commands not started in `left`.
 - `rotp_wait_until` gives `framesLeft`, the `frames` to call again with.
 - `rotp_press` gives `left`, with the `frames` and `then` that did not run.
 - The walking tools and `rotp_go_through_exit` stop with the reason `time-limit`; call again with the same arguments.
@@ -294,6 +295,7 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 | `rotp_screenshot` | `name` | the game frame as a PNG image, `path`, `inline` |
 | `rotp_wait_until` | `condition`, `frames` | `condition`, `met`, `frames`, `framesLeft` |
 | `rotp_save_state` | `name`, `overwrite` | `name`, `id`, `replaced`, `picture` |
+| `rotp_play_turn` | `commands`, `freeze`, `name` | the frozen frame with its HUD as a PNG image, `did`, `stopped`, `left`, `screen`, `link`, `facing`, `hearts`, `magic`, `rupees`, `dialogue`, `sprites`, `exits`, `picture` |
 
 ### Exits
 
@@ -340,11 +342,37 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 `rotp_screenshot` returns the game frame as an image while the window stays hidden, and saves the whole window as `<name>.png` under `Data/screenshots` of the instance's user data. The bridge's built-in `screenshot` tool returns the whole window as an image.
 
+### Playing by looking
+
+`rotp_play_turn` is one turn: look, decide, send a few commands, look again. It runs the commands, pauses the game and answers with the picture of that frame, so the game does not move while the player thinks. It decides nothing by itself.
+
+`commands` is a JSON array as text, 12 entries at most. An empty list is just a look. Each entry is one of these:
+
+| Command | Works as |
+|---------|----------|
+| `{"press":"A","frames":3,"then":0}` | `rotp_press` |
+| `{"wait":30}` | that many frames with nothing held |
+| `{"walkTo":{"x":100,"y":200}}` | `rotp_walk_to` without `place` |
+| `{"use":"lamp","direction":"up"}` | `rotp_use_item` |
+| `{"action":"sword","direction":"up"}` | `rotp_action` |
+
+The list stops early when a text box or a menu opens, the screen changes, Link is hurt, a command is refused or the 10 seconds are over. `stopped` gives the command, counted from 1, and the reason.
+
+The game stays paused until the next tool that drives it, and that tool leaves it paused. `freeze: false` lets it run again. A look runs one frame to redraw the screen.
+
+`sprites` are the 8 nearest as `[name, x, y, health]`, with `hostile` after an enemy. `exits` are the 8 nearest as `[id, x, y, state]`. A point of the picture is in the world at `origin + pixel / scale`. The picture is saved as `<name>.png` under `Data/screenshots`, `rotp-turn.png` by default. The CRT filter can bend the picture, so positions near its edges are then approximate.
+
+One call with a walk and a swing:
+
+```json
+{ "name": "rotp_play_turn", "arguments": { "commands": "[{\"walkTo\":{\"x\":2296,\"y\":8632}},{\"action\":\"sword\",\"direction\":\"up\"}]" } }
+```
+
 ### What each tool needs
 
 | Tools | Needs |
 |-------|-------|
-| all fifteen | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
+| all sixteen | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
 | `rotp_list_exits`, `rotp_stand_at_exit`, `rotp_go_through_exit`, `rotp_walk_to`, `rotp_list_items`, `rotp_list_objects`, `rotp_collect_items` | the navigation data option of the developer tools |
 | `rotp_clear_screen`, `rotp_invincible` | cheats on with their combat category |
 

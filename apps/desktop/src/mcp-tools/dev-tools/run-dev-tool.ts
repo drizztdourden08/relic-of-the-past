@@ -24,15 +24,16 @@ const errorText = ({ error, nearMatches }: DevToolResult): string => {
 
 const runDevTool = async <Result extends DevToolResult>(
   work: (core: DevCore) => Result | Promise<Result>,
+  stateFor: (core: DevCore) => unknown = stateOf,
 ): Promise<McpReplyEnvelope> => {
   const core = isCoreReady() ? getModule() : null;
   if (!core) return { text: CORE_NOT_RUNNING, isError: true };
   try {
     const result = await work(core);
-    const data = toData({ ...result, state: stateOf(core) });
+    const data = toData({ ...result, state: stateFor(core) });
     return result.ok ? { data } : { text: errorText(result), data, isError: true };
   } catch (error) {
-    return { text: messageOf(error), data: toData({ ok: false, state: stateOf(core) }), isError: true };
+    return { text: messageOf(error), data: toData({ ok: false, state: stateFor(core) }), isError: true };
   }
 };
 

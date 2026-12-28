@@ -3,11 +3,7 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
-import { missText } from './miss-text';
-import { moveToPoint } from './move-to-point';
-import { offAreaText } from './off-area-text';
-import { onScreen } from './on-screen';
-import { playLiveScreen } from './play-live-screen';
+import { walkToLive } from './walk-to-live';
 import { withPad } from './with-pad';
 
 const walkToTool = defineMcpTool({
@@ -34,14 +30,7 @@ const walkToTool = defineMcpTool({
     const x = toolArg.number(args.x);
     const y = toolArg.number(args.y);
     if (x === undefined || y === undefined) return { ok: false, error: 'x and y are world pixels, as numbers' };
-    const live = playLiveScreen(core);
-    if (!onScreen(live, { x, y })) {
-      return { ok: false, error: offAreaText(live), areaOrigin: live.ground.origin };
-    }
-    const moved = await moveToPoint({ core, pad, live, point: { x, y }, place: args.place === true });
-    return moved.method === 'missed'
-      ? { ok: false, error: missText(moved), partial: moved.walk.reason === 'time-limit', target: { x, y }, ...moved }
-      : { ok: true, arrived: moved.method === 'placed' || moved.walk.reason === 'arrived', target: { x, y }, ...moved };
+    return walkToLive(core, pad, { point: { x, y }, place: args.place === true });
   })),
 });
 
