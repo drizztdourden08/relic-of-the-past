@@ -243,6 +243,7 @@
   "variable.has-amount.note": "1 quand cette entrée a un nombre à afficher.",
   "variable.tier.note": "La version que vous avez : 1 est la première, 0 aucune.",
   "variable.tiers.note": "La meilleure version que vous possédez.",
+  "variable.has-pair.note": "1 quand vous possédez aussi l'autre objet du même emplacement.",
   "variable.slot.note": "Le numéro du bouton d'objet où il se trouve, 0 s'il n'y est pas.",
   "variable.magic.note": "Combien de magie coûte une utilisation, 0 si elle ne coûte rien.",
   "variable.magic-drain.note": "1 quand il consomme de la magie tant qu'il est actif.",

@@ -7,6 +7,7 @@ const fireRegistryState: FireRegistryState = {
   fired: new Set(),
   firedLocationKeys: new Set(),
   firedListeners: new Set(),
+  pickupListeners: new Set(),
   nextFireId: 0,
 };
 

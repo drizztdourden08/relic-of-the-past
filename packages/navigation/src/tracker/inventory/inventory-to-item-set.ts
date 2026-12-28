@@ -4,7 +4,7 @@ import {
   addBits, addByValue, addLadder, addNative,
   BIG_KEY_BITS, BOTTLE_SLOT, BY_VALUE, CRYSTAL_BITS, LADDERS, MIRROR, PENDANT_BITS, SIMPLE,
 } from '../item-ids';
-import { MUSHROOM_SLOT_VALUE, TOP_FLUTE_VALUE, UPGRADED_MIRROR_VALUE } from './inventory.constants';
+import { MUSHROOM_SLOT_VALUE, SHARED_ITEMS, TOP_FLUTE_VALUE, UPGRADED_MIRROR_VALUE } from './inventory.constants';
 import { swordLevelOwned } from './sword-level-owned';
 import type { RawInventoryState } from './inventory.type';
 
@@ -26,7 +26,13 @@ const addMushroomSlot = (items: Set<ItemId>, raw: RawInventoryState): void => {
   if (raw.mushroomHeld) addByValue(items, BY_VALUE.mushroom, MUSHROOM_SLOT_VALUE);
 };
 
-const addSimpleFlags = (items: Set<ItemId>, raw: RawInventoryState): void => {
+const addSharedSlots = (items: Set<ItemId>, raw: RawInventoryState): void => {
+  for (const { slot, bit, value } of SHARED_ITEMS) {
+    if (raw[slot] > 0 && (raw.sharedSlots & bit) !== 0) addByValue(items, BY_VALUE[slot], value);
+  }
+};
+
+const addSimpleFlags =(items: Set<ItemId>, raw: RawInventoryState): void => {
   for (const [slot, receiveItemId] of Object.entries(SIMPLE)) {
     if (raw[slot as keyof typeof SIMPLE]) addNative(items, receiveItemId);
   }
@@ -48,6 +54,7 @@ const inventoryToItemSet = (raw: RawInventoryState): Set<ItemId> => {
   addByValue(items, BY_VALUE.boomerang, raw.boomerang);
   addMushroomSlot(items, raw);
   addByValue(items, BY_VALUE.flute, Math.min(raw.flute, TOP_FLUTE_VALUE));
+  addSharedSlots(items, raw);
 
   addBottles(items, raw);
   addBits(items, PENDANT_BITS, raw.pendants);

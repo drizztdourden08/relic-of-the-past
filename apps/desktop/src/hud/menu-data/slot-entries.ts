@@ -9,7 +9,8 @@ import { EMPTY } from './slot-entries.constants';
 const itemHeld = (hudItem: number, lists: HudMenuData['lists']): HudMenuEntry | undefined => {
   const same = [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
     .filter(({ id }) => hudItemOf('items', id) === hudItem);
-  return same.find(({ numbers }) => numbers.owned === 1) ?? same[0];
+  return same.find(({ numbers, apart }) => numbers.owned === 1 && !apart)
+    ?? same.find(({ numbers }) => numbers.owned === 1) ?? same[0];
 };
 
 const heldBy = (

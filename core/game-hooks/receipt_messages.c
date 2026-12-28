@@ -125,3 +125,8 @@ void WasmSetNextReceiptMessage(int msg_id) {
   g_receipt_msg_claimed = false;
   ReceiptPages_Clear();
 }
+
+bool GameHook_ReceiptSpeaksInShop(int k) {
+  uint32 needed = kFeatures3_ItemOverrides | kFeatures3_ReceiptMessages;
+  return (enhanced_features3 & needed) == needed && ancilla_step[k] == 1;
+}

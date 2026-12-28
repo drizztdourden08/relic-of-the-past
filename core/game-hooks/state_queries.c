@@ -53,7 +53,7 @@ bool GameHook_IsOverworldSpecialArea(void) {
 
 // ─── Inventory State Query ───
 
-static uint8 g_inventory_buf[40];
+static uint8 g_inventory_buf[41];
 
 static uint8 FluteLevelInUse(void) {
   return link_item_flute == 2 && GameHook_StoryGate(kGate_FluteBird, false) ? 3 : link_item_flute;
@@ -115,6 +115,7 @@ int WasmGetInventoryState(void) {
   // Whether a Mushroom is held: byte 4 reading 1, or one kept behind the Powder while byte 4
   // reads 2 (mushroom_held.c).
   g_inventory_buf[39] = GameHook_MushroomHeld(link_item_mushroom == 1) ? 1 : 0;
+  g_inventory_buf[40] = GameHook_SharedSlotsHeld();
   return (int)g_inventory_buf;
 }
 

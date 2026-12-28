@@ -37,6 +37,7 @@
 // hold-up ancilla continues as a plain blade receipt. Nothing here is reachable outside
 // the gated grant seams; see GrantSeamOpen (game_hooks_internal.h).
 #include "game_hooks_internal.h"
+#include "save_bytes.h"
 
 #define PROGRESSIVE_VIRT_FIRST 0x62
 #define PROGRESSIVE_VIRT_LAST 0x66
@@ -46,6 +47,8 @@
 #define PROGRESSIVE_CAP_ITEM 0x36
 // The blade tier whose native receipt starts the pedestal ceremony.
 #define PEDESTAL_BLADE_ID 0x01
+#define PEDESTAL_AREA 0x180
+#define SPECIAL_SCREEN_FIRST 0x80
 
 typedef struct {
   const uint8 *ids;
@@ -93,7 +96,7 @@ static int NextPresentTier(int family, int tier) {
 // The tier the player holds right now, read from the same save bytes the native
 // receipt writes. The bow byte encodes ammo in its low bit (1/2 first bow, 3/4 second),
 // so its tier is the halved value.
-static int CurrentTier(int family) {
+static int LiveTier(int family) {
   switch (family) {
     // While the smiths keep the sword the byte reads 255; the level they keep is the tier.
     case 0: return GameHook_SwordLevelOwned();
@@ -102,9 +105,24 @@ static int CurrentTier(int family) {
     case 3: return link_armor;
     case 4: return (link_item_bow + 1) >> 1;
     // The byte shares its slot with the shovel (1); 2 is the flute, 3 the woken flute.
-    default: return link_item_flute >= 3 ? 2 : link_item_flute == 2 ? 1
-                                                                    : 0;
+    default: {
+      uint8 held = GameHook_SharedSlotsHeld();
+      return held & kShared_FluteAwake ? 2 : held & kShared_Flute ? 1
+                                                                  : 0;
+    }
   }
+}
+
+// The host_menu_gear.c kind of each family; -1 where that file keeps none.
+static const int8 kOwnedKinds[PROGRESSIVE_FAMILY_COUNT] = {0, 1, 4, 2, 3, -1};
+
+static int CurrentTier(int family) {
+  int live = LiveTier(family);
+  int kind = kOwnedKinds[family];
+  if (family == 4) return live != 0 && g_ram[SRM_GEAR_OWNED + kind] ? 2 : live;
+  if (kind < 0 || !GrantSeamOpen()) return live;
+  int owned = g_ram[SRM_GEAR_OWNED + kind];
+  return owned > live ? owned : live;
 }
 
 bool GameHook_IsProgressiveVirtualId(uint8 item) {
@@ -141,12 +159,22 @@ static void ArmCeremonyGuard(void) {
   g_ceremony_guard.filter_countdown = BYTE(palette_filter_countdown);
 }
 
+static bool IsBladeAwayFromPedestal(uint8 item) {
+  bool at_pedestal = !player_is_indoors && overworld_screen_index >= SPECIAL_SCREEN_FIRST && dungeon_room_index == PEDESTAL_AREA;
+  return item == PEDESTAL_BLADE_ID && item_receipt_method != 2 && !at_pedestal;
+}
+
 // Consumed by the receive seam right after AncillaAdd_ItemReceipt ran. Undoes exactly
 // the ceremony branch of that routine: the module state it redirected, the flash
 // ancilla it spawned, the receipt's timer-driven mode, and the pedestal chime it queued
 // in place of the item jingle. The pond receipt (method 2) never enters that branch.
 void GameHook_ProgressiveAfterReceipt(uint8 item) {
-  if (!g_ceremony_guard.armed) return;
+  if (!g_ceremony_guard.armed) {
+    if (!IsBladeAwayFromPedestal(item)) return;
+    g_ceremony_guard.submodule = 0;
+    g_ceremony_guard.filter_countdown = 0;
+    GameHook_ArmReceiptClassMessage(item, kReceiptMsg_Delivered);
+  }
   g_ceremony_guard.armed = false;
   if (item != PEDESTAL_BLADE_ID || item_receipt_method == 2) return;
   submodule_index = g_ceremony_guard.submodule;

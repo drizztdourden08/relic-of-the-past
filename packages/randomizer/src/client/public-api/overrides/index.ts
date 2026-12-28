@@ -19,6 +19,7 @@ export { isCheckPhysicallyArmed } from '../../override-fire-registry/is-check-ph
 export { isSeedArmed } from '../../override-fire-registry/is-seed-armed';
 export { markLocationFired } from '../../override-fire-registry/mark-location-fired';
 export { onFiredLocation } from '../../override-fire-registry/on-fired-location';
+export { onPickup } from '../../override-fire-registry/on-pickup';
 export type { FireReportingSession } from '../../override-fire-registry/override-fire-registry.type';
 export type { PhysicalPlan, PlanClass, PlanCounts, PlanEntry, PlanError } from '../../physical-plan.type';
 export { buildPhysicalPlan, classifyLocation } from '../../placement-bridge';

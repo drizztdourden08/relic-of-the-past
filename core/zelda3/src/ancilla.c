@@ -3564,7 +3564,8 @@ endif_11:
 endif_6:
   if (player_is_indoors) {
     int room = dungeon_room_index;
-    if (room == 0xff || room == 0x10f || room == 0x110 || room == 0x112 || room == 0x11f)
+    if ((room == 0xff || room == 0x10f || room == 0x110 || room == 0x112 || room == 0x11f) &&
+        !GameHook_ReceiptSpeaksInShop(k))
       goto label_b;
   }
   int msg;

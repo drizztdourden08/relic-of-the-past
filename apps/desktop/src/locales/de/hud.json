@@ -243,6 +243,7 @@
   "variable.has-amount.note": "1, wenn dieser Eintrag eine Anzahl zum Anzeigen hat.",
   "variable.tier.note": "Welche Stufe du gerade hast: 1 ist die erste, 0 ist keine.",
   "variable.tiers.note": "Die beste Stufe, die du besitzt.",
+  "variable.has-pair.note": "1, wenn du auch den anderen Gegenstand desselben Platzes besitzt.",
   "variable.slot.note": "Die Nummer der Gegenstandstaste, auf der er liegt, 0, wenn auf keiner.",
   "variable.magic.note": "Wie viel Magie ein Einsatz kostet, 0 wenn er nichts kostet.",
   "variable.magic-drain.note": "1, wenn es Magie verbraucht, solange es an ist.",

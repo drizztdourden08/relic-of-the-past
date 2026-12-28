@@ -23,7 +23,7 @@ const REWARD_RULE_FEATURES: FeatureDef[] = [
     id: 'dungeonItemGrants',
     label: msg('features:feature.dungeonItemGrants.label'),
     description:
-      "The four dungeon-flavoured families share one receive id each and the game credits whichever dungeon is loaded, so a key or a map found elsewhere would land on the wrong one. The assigned id names its dungeon instead: the receipt adds a small key to that dungeon's own earned count, and sets that dungeon's compass, big-key or map bit. Armed by a randomizer session from its seed, never a user toggle.",
+      "The four dungeon-flavoured families share one receive id each and the game credits whichever dungeon is loaded, so a key or a map found elsewhere would land on the wrong one. The assigned id names its dungeon instead: the receipt adds a small key to that dungeon's own earned count, and sets that dungeon's compass, big-key or map bit. A door with a small-key lock on one side and a big-key lock on the other takes the big key from both, so no small key is lost on it. Armed by a randomizer session from its seed, never a user toggle.",
     userMessage: msg('features:feature.dungeonItemGrants.message'),
     group: 'Quality of life',
     kind: 'host-event',

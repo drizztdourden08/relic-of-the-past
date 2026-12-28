@@ -13,7 +13,8 @@ const slotsDiffer = (a: readonly unknown[], b: readonly unknown[], count: number
   Array.from({ length: count }, (_slot, i) => i).some((i) => a[i] !== b[i]);
 
 const inventoryChanged = (a: GameUIState, b: GameUIState): boolean =>
-  slotsDiffer(a.inventory.items, b.inventory.items, INVENTORY_ITEM_SLOTS)
+  a.inventory.shared !== b.inventory.shared
+  || slotsDiffer(a.inventory.items, b.inventory.items, INVENTORY_ITEM_SLOTS)
   || slotsDiffer(a.inventory.bottles, b.inventory.bottles, INVENTORY_BOTTLE_SLOTS)
   || slotsDiffer(a.inventory.order, b.inventory.order, INVENTORY_ORDER_SLOTS);
 

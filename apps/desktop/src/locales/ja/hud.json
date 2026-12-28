@@ -243,6 +243,7 @@
   "variable.has-amount.note": "この項目に表示する数があれば1。",
   "variable.tier.note": "今の段階。1が最初、0はなし。",
   "variable.tiers.note": "持っている中で一番上の段階。",
+  "variable.has-pair.note": "同じ枠のもう一方のアイテムも持っているとき1。",
   "variable.slot.note": "割り当てたアイテムボタンの番号。割り当てなしは0。",
   "variable.magic.note": "1回使うのに必要な魔力。不要なら0。",
   "variable.magic-drain.note": "使っている間、魔力を消費し続けるなら1。",

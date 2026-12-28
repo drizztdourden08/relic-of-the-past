@@ -57,6 +57,7 @@ uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
 #include "mushroom_held.h"
+#include "shared_slots.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla
@@ -303,12 +304,21 @@ uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
 // prize falls as.
 uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
 
-// The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
-// assigned to a dungeon that has no crystal layout of its own.
-int GameHook_CrystalCutsceneSlot(int vanilla_slot);
-
 // The palace index the maiden's message is chosen from, following the assigned crystal.
 int GameHook_PrizeCutscenePalaceX2(int vanilla_x2);
+
+bool GameHook_DungeonHoldsCrystal(void);
+
+// ─── Crystal scene (crystal_scene.c) ───
+int GameHook_CrystalCutsceneSlot(int vanilla_slot);
+void GameHook_PlaceCrystalScene(int maiden);
+void GameHook_ForeignSceneEnds(void);
+
+// ─── Prize marks of the world map (map_prize_marks.c) ───
+int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
+bool GameHook_PalacePrizeTaken(int palace);
+bool GameHook_MapMarkDone(int mark, bool vanilla_done);
+bool GameHook_MapMarkIsNumber(int *spr, uint8 *flags, uint8 *ch, bool vanilla_number);
 
 // ─── Fairy proximity (fairy_proximity.c) ───
 
@@ -499,6 +509,8 @@ int GameHook_CapacityFixedLine(int family, int from_rung, int jump);
 #include "icon_overlays.h"
 // The capacity pickup bonus (upgrade_bonus.c): upgrade_bonus.h.
 #include "upgrade_bonus.h"
+#include "receipt_pay.h"
+#include "two_lock_doors.h"
 
 // ─── Progressive virtual receive ids (progressive_grants.c) ───
 
@@ -653,6 +665,10 @@ void GameHook_ArmReceiptClassMessage(uint8 item_id, int fallback_msg);
 // Called from the one vendored seam in ancilla.c where the receipt's message id is chosen.
 int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg);
 
+// Whether the receipt in ancilla slot |k| shows its line in one of the five shop rooms, where the
+// game shows none: a chest of a seed does.
+bool GameHook_ReceiptSpeaksInShop(int k);
+
 // ─── Tracker Notifications (game_hooks.c) ───
 
 // Called from Link_ReceiveItem() whenever the player receives an item.
@@ -739,6 +755,7 @@ int GameHook_PitFallViewModule(int effectiveModule);
 
 // ─── Game-over view and wide iris (view_gates.c, iris_wide.c): game_over_view.h ───
 #include "game_over_view.h"
+#include "south_rows.h"  // south_rows.c, scroll_both_areas.c
 
 // ─── The opening story's view budget (attract_view.c): attract_view.h ───
 #include "attract_view.h"

@@ -201,17 +201,7 @@ const LW_HYRULE_CASTLE_FLOOR_B1_CONNECTIONS: ConnectionRecord[] = [
     kind: 'entrance',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
     canExit: true,
-    gameId: { holeIndex: 18 },
-    tags: [],
-  },
-  {
-    id: 'connection-1366',
-    screenId: 'screen-102',
-    toConnectionId: 'connection-201',
-    kind: 'entrance',
-    placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
-    canExit: true,
-    gameId: { entranceId: 129 },
+    gameId: { holeIndex: 18, entranceId: 129 },
     tags: [],
   },
   {

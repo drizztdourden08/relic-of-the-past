@@ -243,6 +243,7 @@
   "variable.has-amount.note": "1 när den här posten har ett antal att visa.",
   "variable.tier.note": "Vilken version du har nu: 1 är den första, 0 är ingen.",
   "variable.tiers.note": "Den bästa versionen du äger.",
+  "variable.has-pair.note": "1 när du också äger det andra föremålet på samma plats.",
   "variable.slot.note": "Numret på föremålsknappen det ligger på, 0 när det inte ligger på någon.",
   "variable.magic.note": "Hur mycket magi en användning kostar, 0 när den inte kostar något.",
   "variable.magic-drain.note": "1 när det drar magi så länge det är på.",

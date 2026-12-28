@@ -1137,6 +1137,7 @@ void Sprite_WishPond3(int k) {
   switch (sprite_ai_state[k]) {
   case 0:
     flag_is_link_immobilized = 0;
+    GameHook_WishPondWatch(k);
     if (sprite_delay_main[k] || Sprite_CheckIfLinkIsBusy())
       return;
     if (GameHook_WishPondContact(k))
@@ -6808,7 +6809,7 @@ void Sprite_E9_PotionShop(int k) {  // 85f633
 }
 
 void Sprite_BagOfPowder(int k) {  // 85f644
-  MagicPowderItem_Draw(k);
+  if (!GameHook_DrawWorldItemOverride(k, 0xd)) MagicPowderItem_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   Sprite_BehaveAsBarrier(k);

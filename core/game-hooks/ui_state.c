@@ -165,6 +165,7 @@ int WasmGetGameUIState(void) {
 
   // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
   b[134] = GameHook_WalletUpgrades() ? 1 : 0;
+  b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
 
   return (int)g_ui_state_buf;
 }

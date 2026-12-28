@@ -39,9 +39,9 @@ const LW_CASTLE_TOWER_CHECKS: CheckRecord[] = [
   },
   {
     id: 'check-114',
-    gameId: { roomId: 176, mask: 1024 },
+    gameId: { roomId: 192, mask: 1024 },
     kind: 'keyDrop',
-    screenId: 'screen-146',
+    screenId: 'screen-150',
     regionId: 'region-175',
     dungeonId: 'dungeon-002',
     name: 'Dark Archer Key Drop',
@@ -52,9 +52,9 @@ const LW_CASTLE_TOWER_CHECKS: CheckRecord[] = [
   },
   {
     id: 'check-115',
-    gameId: { roomId: 192, mask: 1024 },
+    gameId: { roomId: 176, mask: 1024 },
     kind: 'keyDrop',
-    screenId: 'screen-150',
+    screenId: 'screen-146',
     regionId: 'region-175',
     dungeonId: 'dungeon-002',
     name: 'Circle of Pots Key Drop',

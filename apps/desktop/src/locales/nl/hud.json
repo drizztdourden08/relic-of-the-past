@@ -243,6 +243,7 @@
   "variable.has-amount.note": "1 als dit item een aantal heeft om te tonen.",
   "variable.tier.note": "Welke versie je nu hebt: 1 is de eerste, 0 is geen.",
   "variable.tiers.note": "De beste versie die je hebt.",
+  "variable.has-pair.note": "1 als je ook het andere voorwerp van hetzelfde vak hebt.",
   "variable.slot.note": "Het nummer van de voorwerpknop waar het op staat, 0 als het op geen staat.",
   "variable.magic.note": "Hoeveel magie één keer gebruiken kost, 0 als het niets kost.",
   "variable.magic-drain.note": "1 als het magie blijft kosten zolang het aan staat.",
