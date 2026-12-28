@@ -7,6 +7,7 @@
 #include <assert.h>
 #include "ppu.h"
 #include "src/types.h"
+#include "cut_content.h"
 
 static const uint8 kSpriteSizes[8][2] = {
   {8, 16}, {8, 32}, {8, 64}, {16, 32},
@@ -1740,6 +1741,7 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
           if (cell != NULL)
             addr = cell + (row & 0x7);
         }
+        addr = GameHook_SoldierHelmetTile(index >> 1, row, usedCol, addr);
         uint32 plane = addr[0] | addr[8] << 16;
         // go over each pixel
         int px_left = IntMax(-(col + x + kPpuExtraLeftRight), 0);
