@@ -25,6 +25,8 @@
   "section.enhancements-indoor.title": "Inomhus / Fängelsehålor",
   "hide-space-beyond-walls.label": "Dölj utrymmet bortom väggar",
   "hide-space-beyond-walls.description": "Svärta ner utrymmet bortom väggarna i ett hus, en grotta eller Helgedomen. Själva rummet och fängelsehålorna påverkas inte",
+  "clear-old-room-enemies.label": "Ta bort fiender mellan rum",
+  "clear-old-room-enemies.description": "När nästa rum använder andra fiendebilder försvinner fienderna i rummet du lämnar innan vyn rullar. I originalspelet kan de förvandlas till förvrängda block",
   "section.appearance.title": "Utseende",
   "link-sprite.label": "Spelarsprite",
   "link-sprite.description": "Välj en egen spelarsprite från ditt bibliotek."

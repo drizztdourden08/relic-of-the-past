@@ -3224,6 +3224,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.game-changing-bug-fixes': Record<never, never>;
     'data-manager:settings-sections.label.haptics-enabled': Record<never, never>;
     'data-manager:settings-sections.label.hide-space-beyond-walls': Record<never, never>;
+    'data-manager:settings-sections.label.clear-old-room-enemies': Record<never, never>;
     'data-manager:settings-sections.label.hud-count-layout': Record<never, never>;
     'data-manager:settings-sections.label.hud-countdown-style': Record<never, never>;
     'data-manager:settings-sections.label.hud-streamer-mode': Record<never, never>;
@@ -3525,6 +3526,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.walkSpeed.message': Record<never, never>;
     'features:feature.wallmastersStayDefeated.label': Record<never, never>;
     'features:feature.wallmastersStayDefeated.message': Record<never, never>;
+    'features:feature.clearOldRoomEnemies.label': Record<never, never>;
+    'features:feature.clearOldRoomEnemies.message': Record<never, never>;
     'features:feature.turnWhileDashing.label': Record<never, never>;
     'features:feature.turnWhileDashing.message': Record<never, never>;
     'features:feature.mirrorToDarkworld.label': Record<never, never>;
@@ -9958,6 +9961,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
+    'search-words:setting.clearOldRoomEnemies': Record<never, never>;
     'search-words:setting.linkSprite': Record<never, never>;
     'search-words:screen.game.picture': Record<never, never>;
     'search-words:setting.extendedRendering': Record<never, never>;
@@ -10249,6 +10253,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:section.enhancements-indoor.title': Record<never, never>;
     'settings-graphics:hide-space-beyond-walls.label': Record<never, never>;
     'settings-graphics:hide-space-beyond-walls.description': Record<never, never>;
+    'settings-graphics:clear-old-room-enemies.label': Record<never, never>;
+    'settings-graphics:clear-old-room-enemies.description': Record<never, never>;
     'settings-graphics:section.appearance.title': Record<never, never>;
     'settings-graphics:link-sprite.label': Record<never, never>;
     'settings-graphics:link-sprite.description': Record<never, never>;

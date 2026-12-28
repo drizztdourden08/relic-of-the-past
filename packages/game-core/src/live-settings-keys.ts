@@ -112,6 +112,7 @@ const LIVE_SETTING_KEYS = [
   'inputWhileUnfocused',
   'overworldEdgeEffect',
   'hideSpaceBeyondWalls',
+  'clearOldRoomEnemies',
   'hudMode',
   'hudStyle',
   'hudRatio',
