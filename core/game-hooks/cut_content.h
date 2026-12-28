@@ -22,9 +22,19 @@ enum {
   kCutContent_All = kCutContent_SkullStatue | kCutContent_QuarterMagic | kCutContent_DuckWingFrame | kCutContent_BullyFriendSad | kCutContent_SoldierHelmets | kCutContent_CannonTroopers | kCutContent_LargeHylianGlyphs | kCutContent_WantedSignName | kCutContent_EasternSymbol,
 };
 
-// The head character of short-sword soldier |k|: |vendored_char|, or the horned helmet facing the
-// same way (cut_soldier_helmet.c). Call site: sprite_main.c, Recruit_Draw.
-uint8 GameHook_SoldierHelmet(int k, uint8 vendored_char);
+// Right after soldier |k|'s head was written to |head|: marks its OAM slot when he wears the horned
+// helmet (cut_soldier_helmet.c). Call sites: sprite_main.c, Recruit_Draw, Guard_AnimateHead and
+// BushSoldierCommon_Draw.
+void GameHook_SoldierHelmet(int k, const OamEnt *head);
+
+// The row of tile words OAM slot |slot| draws at |row| and |col| of its picture, flips undone:
+// |vendored|, or the helmet's in a marked slot (cut_soldier_helmet.c). Call site: ppu.c,
+// ppu_evaluateSprites.
+const uint16 *GameHook_SoldierHelmetTile(int slot, int row, int col, const uint16 *vendored);
+
+// Frame end: drops the marks nothing holds up any more (cut_soldier_helmet.c). Called by
+// GameHook_ModuleFrameEnd.
+void CutSoldierHelmet_FrameEnd(void);
 
 // Whether the duck picture |frame| is uploaded this frame: the vendored test (|frame| not 0), or also
 // the first picture while a flute duck is out (cut_duck_wing.c). Call site: nmi.c.
