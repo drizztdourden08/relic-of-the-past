@@ -2,6 +2,7 @@
 import { HudNodeArt } from '../../HudNodeArt';
 import type { DrawnPartProps } from '../HudDrawnNode.type';
 import { BarArt } from './BarArt';
+import { ControllerArt } from './ControllerArt';
 import { HeroArt } from './HeroArt';
 import { LinkArt } from './LinkArt';
 import { SnapshotArt } from './SnapshotArt';
@@ -15,6 +16,7 @@ const DrawnArt = ({ placed, surface }: DrawnPartProps) => {
   if (spec.type === 'bar') return <BarArt {...part} spec={spec} />;
   if (spec.type === 'link') return <LinkArt {...part} spec={spec} />;
   if (spec.type === 'hero') return <HeroArt {...part} spec={spec} />;
+  if (spec.type === 'controller') return <ControllerArt {...part} spec={spec} />;
   if (spec.type === 'snapshot') return <SnapshotArt {...part} spec={spec} />;
 
   const { scale, content, spritesBase, dataScope, words, menu } = surface;

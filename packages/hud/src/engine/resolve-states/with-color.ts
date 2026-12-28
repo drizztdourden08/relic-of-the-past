@@ -4,7 +4,7 @@ import type { Paint } from '../../types/hud-value';
 
 const recolored = (node: Extract<HudNode, { kind: 'element' }>, color: Paint): HudNode => {
   const { element } = node;
-  if (element.type === 'text' || element.type === 'link') return { ...node, element: { ...element, color } };
+  if (element.type === 'text' || element.type === 'link' || element.type === 'controller') return { ...node, element: { ...element, color } };
   if (element.type === 'bar') return { ...node, element: { ...element, fill: color } };
   if (element.type === 'shape' && element.colors && typeof color === 'string') {
     return { ...node, element: { ...element, colors: { ...element.colors, fill: color } } };

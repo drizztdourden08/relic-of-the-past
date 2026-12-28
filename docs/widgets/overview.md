@@ -17,7 +17,7 @@ bar or from **Widgets** in the Menu, and you can have several open at once.
 | [Inventory](inventory.md) | Live grid of the items Link currently owns. |
 | [Checks](checks.md) | Tracker for every collectible check, with status, grouping, filtering, and search. |
 | [Cheats](cheats.md) | Give items and edit stats/combat/bottles in real time. |
-| [Live Controls](controls.md) | The mapped controls of your keyboard or controller, each lit while you press it. |
+| [Live Controls](controls.md) | What you press, live: as a list of your mapped controls, as a drawn controller or keyboard, or as small button pictures. |
 | [Navigation](navigation.md) | Minimaps, flood-fill pathfinding, connection/screen editors, dataset status. |
 | [Debug](debug.md) | Live read-out of game state (mode, HUD, inventory, dungeon progress, and so on). |
 | [Logs](logs.md) | Real-time app/game/input log viewer. |

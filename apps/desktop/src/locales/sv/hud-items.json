@@ -1,4 +1,8 @@
 {
+  "role.action": "Handlingsknapp",
+  "role.action.text": "Lyfter, pratar, öppnar och rusar. I menyer tar den upp och lägger ner.",
+  "role.cancel": "Tillbakaknapp",
+  "role.cancel.text": "Svingar svärdet. I menyer går den tillbaka.",
   "rule.use": "Använd",
   "rule.toggle": "Använd, använd igen för att sluta",
   "rule.burst": "Använd, använd igen för att spränga",

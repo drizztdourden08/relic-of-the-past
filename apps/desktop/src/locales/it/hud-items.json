@@ -1,4 +1,8 @@
 {
+  "role.action": "Pulsante azione",
+  "role.action.text": "Solleva, parla, apre e corre. Nei menu prende e posa.",
+  "role.cancel": "Pulsante indietro",
+  "role.cancel.text": "Usa la spada. Nei menu torna indietro.",
   "rule.use": "Usa",
   "rule.toggle": "Usa, poi usa di nuovo per smettere",
   "rule.burst": "Usa, poi usa di nuovo per romperlo",

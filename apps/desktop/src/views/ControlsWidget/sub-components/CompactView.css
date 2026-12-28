@@ -1,0 +1,80 @@
+/* @layer renderer-widgets @kind style */
+.compact-input {
+  --compact-tile: var(--size-48);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  place-content: center;
+  block-size: 100%;
+  margin: 0;
+  padding: var(--space-md);
+  overflow: hidden;
+  list-style: none;
+}
+
+.compact-input[data-line='row'] {
+  place-content: center flex-start;
+}
+
+.compact-input[data-line='column'] {
+  flex-direction: column;
+  place-content: center flex-start;
+}
+
+.compact-input[data-line='grid'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--compact-tile));
+}
+
+.compact-input__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--compact-tile);
+  block-size: var(--compact-tile);
+  background: var(--c-inset);
+  border: var(--border-width-thin) solid var(--c-hairline);
+  border-radius: var(--radius-md);
+}
+
+.compact-input__tile[data-wide] {
+  grid-column: span 2;
+}
+
+.compact-input__tile[data-held] {
+  background: var(--c-primary-soft);
+  border-color: var(--c-primary);
+}
+
+.compact-input .compact-input__art {
+  inline-size: calc(var(--compact-tile) - var(--space-sm));
+  block-size: calc(var(--compact-tile) - var(--space-sm));
+}
+
+.compact-input__word {
+  padding-inline: var(--space-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  color: var(--c-text);
+  white-space: nowrap;
+}
+
+.compact-input .key-cap {
+  font-size: var(--text-lg);
+}
+
+.compact-input__key {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--compact-tile);
+  block-size: var(--compact-tile);
+}
+
+.compact-input__key[data-wide] {
+  grid-column: span 2;
+  inline-size: calc(2 * var(--compact-tile) + var(--space-xs));
+}
