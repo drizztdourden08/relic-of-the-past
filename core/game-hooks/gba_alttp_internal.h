@@ -29,4 +29,24 @@ const uint8 *GbaAlttpRoomTile(int tile);
 /** Bring the uploaded background tiles in line with the room being loaded. */
 void GbaAlttpSyncRoomTiles(void);
 
+/** A shield eater took the player's shield of this level for good. */
+void GbaAlttpShieldTaken(uint8 level);
+
+/** The gatekeeper's offer: its message, the price that message names and the price asked now.
+ *  False outside the extra dungeon. */
+bool GbaAlttpGatekeeperOffer(uint16 *entry, int *named_price, int *asked_price);
+
+/** Serves the gatekeeper's offer with the asked price when it is not the named one. */
+void GbaAlttpServeGatekeeperOffer(MemBlk *text);
+
+/** True for the first byte of a two-byte letter of a Japanese set. */
+bool GbaAlttpTextIsWideLead(uint8 c);
+
+/** Bytes of the letter or command at |at| in a line with no dictionary words. */
+int GbaAlttpTextTokenSize(const uint8 *at);
+
+/** Breaks the row that holds the letter at |changed_at| when it passes the edge of the text
+ *  box. Returns the line's new length. */
+int GbaAlttpFitTextRow(uint8 *line, int length, int capacity, int changed_at);
+
 #endif  // ZELDA3_GBA_ALTTP_INTERNAL_H_

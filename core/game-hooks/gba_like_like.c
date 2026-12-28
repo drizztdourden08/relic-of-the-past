@@ -72,6 +72,7 @@ static void LikeLike_Release(int k, bool timed_out) {
     sprite_delay_main[k] = 0xff;
     sprite_subtype[k] = link_shield_type;
     sprite_E[k] = kStolenShieldDrop;
+    GbaAlttpShieldTaken(link_shield_type);
     link_shield_type = 0;
     GbaAlttp_SpriteSound(k, kSoundShieldTaken);
   } else {

@@ -30,7 +30,8 @@ export {
 export { extractDarkLinkRecord } from './dark-link-source';
 export { extractAltarSwordRecord } from './altar-sword-source';
 export { extractAddedFallingPath } from './overlord-source';
-export { extractPalaceEntranceMusic } from './entrance-source';
+export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
+export { extractShieldShop } from './shop-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';
 export {

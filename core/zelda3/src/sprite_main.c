@@ -7677,6 +7677,7 @@ void SpritePrep_Shopkeeper(int k) {  // 868bf1
     ShopKeeper_SpawnShopItem(k, 2, 12);
     break;
   case 1:
+    if (GbaAlttp_StockShop(k)) break;
     ShopKeeper_SpawnShopItem(k, 0, 9);
     ShopKeeper_SpawnShopItem(k, 1, 13);
     ShopKeeper_SpawnShopItem(k, 2, 11);
@@ -25047,6 +25048,7 @@ void Sprite_BA_Whirlpool(int k) {  // 9eee5a
 void Sprite_BB_Shopkeeper(int k) {  // 9eeeef
   if (GameHook_OverrideShopItem(k)) return;
   if (GameHook_RetroShopItem(k)) return;
+  if (GbaAlttp_RunShopItem(k)) return;
   switch (sprite_subtype2[k]) {
   case 0: Shopkeeper_StandardClerk(k); break;
   case 1: ChestGameGuy(k); break;

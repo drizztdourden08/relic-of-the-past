@@ -53,6 +53,8 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
   { name: 'kGbaPalaceSwordRooms', description: 'The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.' },
   { name: 'kGbaPalaceAltarSword', description: "The sword on a boss room's altar: its two pieces (0x08175098), their eight tiles, and the four swords' colour rows (0x083BF978)." },
+  { name: 'kGbaPalaceShieldShop', description: 'The shop that sells an eaten mirror shield back: room byte, three shelf items, then per sale its item, price, highest shield allowed, item given, three text words and five drawn parts of five bytes.' },
+  { name: 'kGbaPalaceEntrancePalace', description: "The palace byte of the dungeon's entrance record on the cartridge, one byte." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };
