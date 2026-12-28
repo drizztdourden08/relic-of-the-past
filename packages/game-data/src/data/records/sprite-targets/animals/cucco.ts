@@ -10,7 +10,6 @@ const CUCCO: CharacterTargetSpec = {
     { by: 'scene', scene: 'credits', entry: 12 },
   ],
   cells: [
-    { from: 'sheet', sheet: 21, palette: 'row4', tiles: [0x2a, 0x2b, 0x2c, 0x2d, 0x3a, 0x3b, 0x3c, 0x3d] },
     { from: 'sheet', sheet: 80, palette: 'row4', tiles: [0x2a, 0x2b, 0x2c, 0x2d, 0x3a, 0x3b, 0x3c, 0x3d] },
   ],
   palettes: [
@@ -19,20 +18,14 @@ const CUCCO: CharacterTargetSpec = {
   poses: [
     [['s80-2a', 0, 0, 16, 'x']],
     [['s80-2a', 0, 0, 16]],
-    [['s21-2a', 0, 0, 16]],
-    [['s21-2a', 0, 0, 16, 'x']],
     [['s80-2c', 0, 0, 16, 'x']],
     [['s80-2c', 0, 0, 16]],
-    [['s21-2c', 0, 0, 16]],
-    [['s21-2c', 0, 0, 16, 'x']],
   ],
   animations: [
-    [[1, 4], [5, 4]],
-    [[0, 4], [4, 4]],
-    [[2, 4], [6, 4]],
-    [[3, 4], [7, 4]],
+    [[1, 4], [3, 4]],
+    [[0, 4], [2, 4]],
   ],
-  screens: ['screen-200', 'screen-246', 'screen-045', 'screen-031', 'screen-055', 'screen-247', 'screen-273'],
+  screens: ['screen-200', 'screen-045', 'screen-031', 'screen-055'],
 };
 
 export { CUCCO };

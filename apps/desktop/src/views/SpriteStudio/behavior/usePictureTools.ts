@@ -5,6 +5,7 @@ import { FIRST_COLOR } from '../SpriteStudio.constants';
 import { applyTool } from './apply-tool';
 import { colorSpan } from './color-span';
 import { hitPicture } from './hit-picture';
+import { paintsWith } from './paints-with';
 import { paletteOfCell } from './palette-of-cell';
 import type { PictureToolsParams } from './picture-tools.type';
 import type { StudioTool } from './studio-art.type';
@@ -21,7 +22,7 @@ const usePictureTools = ({ target, layout, draft }: PictureToolsParams) => {
     const fresh = phase === 'start';
     if (fresh) setCell(hit.cell);
     const span = colorSpan(target, paletteOfCell(target)(hit.cell));
-    if (tool === 'pencil' && (color < span.first || color >= span.first + span.count)) return;
+    if (tool === 'pencil' && !paintsWith(color, span)) return;
     const result = applyTool({ tool, layout, art, point, hit, color, fresh });
     if (result.color) setColor(result.color);
     if (result.art) (fresh ? commit : amend)(result.art);
