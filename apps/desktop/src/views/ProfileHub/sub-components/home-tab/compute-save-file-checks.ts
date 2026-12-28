@@ -1,12 +1,14 @@
 /* @layer renderer-components @kind logic */
-import { all } from '@rotp/game-data';
+import { all, isListedRow } from '@rotp/game-data';
 import type { RunKind, CheckId } from '@rotp/game-data';
+import { blockSaveCounters, countedLocations } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 import * as savesStore from '@app/storage/saves-store';
 import { loadRandomizerPlacement } from '@app/randomizer-placement-io';
-import { offlineCompletedChecks, normalPlacement } from '@rotp/navigation';
-import { offlinePlayerName, SRAM_SLOT_COUNT } from '@rotp/game-core';
+import { offlineCompletedChecks, normalPlacement, trackerCheckRecords } from '@rotp/navigation';
+import { offlinePlayerName, slotBlockOffset, SRAM_SLOT_COUNT } from '@rotp/game-core';
 import { armedCheckIdsOfPlacement, computeTrackerSnapshot } from '@app/game/randomizer-client';
+import { EMPTY_FILTER } from '@app/hooks/useTrackerData/use-tracker-data.constants';
 import type { SaveFileChecks } from './home-tab.type';
 
 const countStatuses = (slot: number, name: string | null, snapshot: ReadonlyMap<CheckId, string>): SaveFileChecks => {
@@ -37,12 +39,14 @@ const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promi
   const isSeed = runKind === 'seed';
   const armed: ReadonlySet<string> = isSeed ? armedCheckIdsOfPlacement(placement) : new Set();
   const isArmed = (checkId: string): boolean => armed.has(checkId);
-  const checks = all('check');
+  const checks = trackerCheckRecords(all('check'), placement).filter((check) => isListedRow(check, EMPTY_FILTER, { kind: runKind }));
   const rows: SaveFileChecks[] = [];
   for (let slot = 0; slot < SRAM_SLOT_COUNT; slot++) {
     const completed = offlineCompletedChecks(sram, slot, isArmed, isSeed);
-    if (completed === null) continue;
-    const snapshot = computeTrackerSnapshot(placement, completed, checks);
+    const block = slotBlockOffset(sram, slot);
+    if (completed === null || block === null) continue;
+    const counted = new Set(countedLocations(blockSaveCounters(sram.subarray(block)), placement));
+    const snapshot = computeTrackerSnapshot(placement, completed, checks, counted);
     rows.push(countStatuses(slot, offlinePlayerName(sram, slot), snapshot));
   }
   return rows.length > 0 ? rows : null;
