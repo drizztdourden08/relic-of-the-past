@@ -1,10 +1,8 @@
 /* @layer renderer-app @kind logic */
 import { notedNameOf } from './noted-name-of';
 import { recordKey } from './record-key';
-import { RECORD_CATALOGS } from './record-text.constants';
+import { ITEM_IDS } from './with-noted-names.constants';
 import type { ActiveNames, OriginalTextOf, RenamedWords } from './record-text.type';
-
-const ITEM_IDS: readonly string[] = Object.keys(RECORD_CATALOGS.item.table).map((slot) => slot.replace(/\.name$/, ''));
 
 const withNotedNames = (names: ActiveNames, words: RenamedWords, originalOf: OriginalTextOf): ActiveNames => {
   const all = new Map(names);

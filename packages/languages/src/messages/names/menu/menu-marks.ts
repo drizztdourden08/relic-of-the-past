@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-const NO_MARKS: ReadonlyMap<number, string> = new Map();
+import { NO_MARKS } from './menu-marks.constants';
 
 const menuMarks = (full: string, written: string): ReadonlyMap<number, string> => {
   const letters = [...full];

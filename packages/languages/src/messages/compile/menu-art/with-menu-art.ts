@@ -3,8 +3,7 @@ import { HUD_TILE_BYTES, PORT_EXTRA_FIRST_TILE, PORT_EXTRA_TILE_COUNT } from '@r
 import type { ScreenPayload } from '@rotp/asset-extraction';
 import { TILE_MASK } from '../../pack-set/names-from-screens.constants';
 import { ART_FIRST_INDEX, ART_INK, GROUND_PIXEL, INK_PIXEL, MENU_ART } from './menu-art.constants';
-
-const BLOCK_BYTES = PORT_EXTRA_TILE_COUNT * HUD_TILE_BYTES;
+import { BLOCK_BYTES } from './with-menu-art.constants';
 
 const planeOf = (row: string, bit: number): number =>
   [...row].reduce((byte, dot) => (byte << 1) | (((dot === ART_INK ? INK_PIXEL : GROUND_PIXEL) >> bit) & 1), 0);
