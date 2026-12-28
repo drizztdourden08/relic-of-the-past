@@ -2,19 +2,19 @@
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { FactsPanel } from '@drizztdourden08/tessera/composites';
-import { Button, Callout, Flex, Icon, List, ListItem, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
+import { Callout, Flex, List, ListItem, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
 import { StudioSection } from '@app/studio';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
-import { packShowing } from '../behavior/pack-showing';
 import { placeNames } from '../behavior/place-names';
 import type { StudioScreenProps } from '../behavior/studio-model.type';
 import { ArtPicture } from './ArtPicture';
 import { BuildingPictures } from './BuildingPictures';
+import { EntryActions } from './EntryActions';
 
 const EntryDetail = ({ model }: StudioScreenProps) => {
   const t = useT();
-  const { view, gameArt, buildingArt, actions } = model;
+  const { view, gameArt, buildingArt } = model;
   const { entry, pack } = view;
   const places = useMemo(() => placeNames(entry?.screens ?? []), [entry]);
   if (!entry) return null;
@@ -57,24 +57,7 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
           {t(target ? 'views-sprite-studio:detail.noteSprite' : 'views-sprite-studio:detail.noteDoorway')}
         </Callout>
       </StudioSection>
-      <Stack gap="sm">
-        {target && (
-          <Button variant="primary" fullWidth icon={<Icon name="pencil" />} disabled={!pack || !game} onClick={view.openEditor}>
-            {t('views-sprite-studio:detail.edit')}
-          </Button>
-        )}
-        {!target && !replaced && (
-          <Button variant="primary" fullWidth disabled={!pack} onClick={() => actions.addBuilding(entry.id)}>
-            {t('views-sprite-studio:detail.useDoorway')}
-          </Button>
-        )}
-        <Button variant="secondary" fullWidth icon={<Icon name="eye" />} disabled={!pack} onClick={() => pack && view.openPreview(packShowing(pack, entry))}>
-          {t('views-sprite-studio:action.seeInGame')}
-        </Button>
-        <Button variant="danger" fullWidth icon={<Icon name="undo-2" />} disabled={!replaced} onClick={() => actions.backToGameArt(entry.id)}>
-          {t('views-sprite-studio:action.backToGameArt')}
-        </Button>
-      </Stack>
+      <EntryActions model={model} entry={entry} />
     </Stack>
   );
 };

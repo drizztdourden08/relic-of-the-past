@@ -24,7 +24,7 @@ const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProp
     { id: 'texts', label: t('views-sprite-studio:check.texts'), state: state(form.filled) },
   ];
   const run = (send: typeof host.exportPack) => {
-    void send(form.request).then(onClose);
+    void send(form.request).then((done) => { if (done) onClose(); });
   };
 
   return (

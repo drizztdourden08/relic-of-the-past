@@ -25,6 +25,9 @@ const PackageDialog = ({ entries, host, onClose }: PackageDialogProps) => {
   const packNameOf = (packId: string): string => host.packs.find((pack) => pack.id === packId)?.name ?? packId;
   const nameOf = (target: string): string => rows.find((row) => row.target === target)?.name ?? target;
   const packCount = new Set(plan.picks.map((pick) => pick.packId)).size;
+  const make = () => {
+    void host.makePackage(form.request).then((done) => { if (done) onClose(); });
+  };
 
   return (
     <DialogShell
@@ -40,7 +43,7 @@ const PackageDialog = ({ entries, host, onClose }: PackageDialogProps) => {
             {t('views-sprite-studio:package.count', { count: plan.picks.length, packs: packCount })}
           </Text>
           <Button variant="ghost" onClick={onClose}>{t('views-sprite-studio:action.cancel')}</Button>
-          <Button variant="primary" disabled={!form.canMake} onClick={() => void host.makePackage(form.request).then(onClose)}>
+          <Button variant="primary" disabled={!form.canMake} onClick={make}>
             {t('views-sprite-studio:package.make')}
           </Button>
         </>

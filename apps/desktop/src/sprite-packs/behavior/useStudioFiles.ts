@@ -35,16 +35,18 @@ const useStudioFiles = () => {
     if (refusal) throw new LocalizedError(refusal);
     const facts = installed ? {} : { name, author, version, license, description };
     const content = withPreviews({ ...stored.content, manifest: { ...stored.content.manifest, ...facts } }, previews);
-    if (!(await savePackFile(content))) return;
+    if (!(await savePackFile(content))) return false;
     if (!installed) await keepSpritePack(packId, content);
     useSpriteStudioStore.getState().setEdited(packId, false);
-  }), undefined), [packFor, run]);
+    return true;
+  }), false), [packFor, run]);
 
   const makePackage = useCallback((request: StudioPackageRequest) => run(() => inTurn(async () => {
     const packs = await readSpritePacks([...new Set(request.picks.map(({ packId }) => packId))]);
     const id = await newSpritePack(packageContent(packs, request));
     useSpriteStudioStore.getState().setEdited(id, true);
-  }), undefined), [run]);
+    return true;
+  }), false), [run]);
 
   return { importPack, exportPack, makePackage };
 };

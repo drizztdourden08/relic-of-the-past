@@ -14,7 +14,7 @@ const useStudioView = (packs: readonly StudioPack[], entries: readonly StudioEnt
   return {
     pack,
     entry,
-    editing: editing && Boolean(pack) && Boolean(entry?.target),
+    editing: editing && pack?.origin === 'mine' && Boolean(entry?.target),
     dialog,
     previewed,
     selectPack: setPackId,

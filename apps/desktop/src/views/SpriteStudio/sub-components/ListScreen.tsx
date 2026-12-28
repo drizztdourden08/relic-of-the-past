@@ -27,7 +27,7 @@ const ListScreen = ({ model }: StudioScreenProps) => {
         <Button variant="secondary" size="sm" icon={<Icon name="folder-open" />} onClick={() => void actions.openFile()}>
           {t('views-sprite-studio:packs.import')}
         </Button>
-        {pack && target && game ? (
+        {pack?.origin === 'mine' && target && game ? (
           <ListImport
             key={`${pack.id}/${target.id}`}
             target={target}
@@ -106,6 +106,7 @@ const ListScreen = ({ model }: StudioScreenProps) => {
               onCreate={() => void actions.create()}
               onMove={actions.move}
               onToggle={(packId, on) => void host.setPackOn(packId, on)}
+              onRemove={(packId) => void host.removePack(packId)}
               onPackage={() => view.openDialog('package')}
             />
           </StudioPanelContent>

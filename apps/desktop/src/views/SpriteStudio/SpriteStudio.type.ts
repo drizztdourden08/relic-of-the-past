@@ -12,7 +12,7 @@ type StudioCells = StudioReplacement['cells'];
 
 type StudioColors = StudioReplacement['palettes'];
 
-type SpriteStudioHost = SpritePackHost & { sharePack?: (request: StudioExportRequest) => Promise<void> };
+type SpriteStudioHost = SpritePackHost & { sharePack?: (request: StudioExportRequest) => Promise<boolean> };
 
 type StudioEntryKind = SpriteTargetKind | 'building';
 

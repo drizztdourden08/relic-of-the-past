@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { ItemList } from '@drizztdourden08/tessera/composites';
-import { Button, Callout, Flex, Icon, IconButton, Stack, Toggle } from '@drizztdourden08/tessera/primitives';
+import { ConfirmIconButton, ItemList } from '@drizztdourden08/tessera/composites';
+import { Button, Callout, Flex, Icon, IconButton, Stack, Text, Toggle } from '@drizztdourden08/tessera/primitives';
 import { packSize } from '../behavior/pack-size';
 import type { StudioPack } from '../SpriteStudio.type';
 import type { PackListProps } from './PackList.type';
@@ -12,7 +12,7 @@ const stateKey = (pack: StudioPack) => {
   return pack.edited ? ('views-sprite-studio:packs.state.edited' as const) : ('views-sprite-studio:packs.state.on' as const);
 };
 
-const PackList = ({ packs, selectedId, onSelect, onCreate, onMove, onToggle, onPackage }: PackListProps) => {
+const PackList = ({ packs, selectedId, onSelect, onCreate, onMove, onToggle, onRemove, onPackage }: PackListProps) => {
   const t = useT();
   const chosen = packs.find((pack) => pack.id === selectedId);
   const mineCount = packs.filter((pack) => pack.origin === 'mine').length;
@@ -20,9 +20,12 @@ const PackList = ({ packs, selectedId, onSelect, onCreate, onMove, onToggle, onP
   const shop = t('views-sprite-studio:packs.group.hookshop', { count: packs.length - mineCount });
   const groups = useMemo(() => [{ name: mine }, { name: shop }], [mine, shop]);
 
+  const inUse = useMemo(() => packs.filter((pack) => pack.on).map((pack) => pack.id), [packs]);
+
   const render = useCallback((pack: StudioPack) => ({
     meta: t('views-sprite-studio:packs.meta', { count: packSize(pack), state: t(stateKey(pack)) }),
-  }), [t]);
+    icon: pack.on ? <Text variant="caption" mono>{inUse.indexOf(pack.id) + 1}</Text> : undefined,
+  }), [inUse, t]);
 
   const rowActions = useCallback((pack: StudioPack) => (
     <Toggle size="sm" checked={pack.on} aria-label={t('views-sprite-studio:packs.turnOn', { name: pack.name })} onChange={(on) => onToggle(pack.id, on)} />
@@ -63,6 +66,15 @@ const PackList = ({ packs, selectedId, onSelect, onCreate, onMove, onToggle, onP
             <IconButton size="sm" variant="ghost" disabled={packs.at(-1) === chosen} label={t('views-sprite-studio:packs.moveDown', { name: chosen.name })} onClick={() => onMove(chosen.id, 1)}>
               <Icon name="arrow-down" />
             </IconButton>
+            <ConfirmIconButton
+              key={chosen.id}
+              size="sm"
+              icon={<Icon name="trash-2" />}
+              label={t('views-sprite-studio:previews.remove', { name: chosen.name })}
+              confirmLabel={t('hud-editor:palette.remove-confirm')}
+              cancelLabel={t('hud-editor:palette.keep')}
+              onConfirm={() => onRemove(chosen.id)}
+            />
           </Flex>
         )}
       >

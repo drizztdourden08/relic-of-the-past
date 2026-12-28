@@ -8,7 +8,7 @@ import { packWithout } from './pack-without';
 
 const usePackActions = (host: SpriteStudioHost, pack: StudioPack | undefined, onCreated: (packId: string) => void) => {
   const t = useT();
-  const { packs, createPack, importPack, reorderPacks, savePack } = host;
+  const { packs, createPack, duplicatePack, importPack, reorderPacks, savePack } = host;
 
   const create = useCallback(async () => {
     onCreated(await createPack(t('views-sprite-studio:packs.newName')));
@@ -18,6 +18,11 @@ const usePackActions = (host: SpriteStudioHost, pack: StudioPack | undefined, on
     const packId = await importPack();
     if (packId) onCreated(packId);
   }, [importPack, onCreated]);
+
+  const copy = useCallback(async () => {
+    const packId = pack ? await duplicatePack(pack.id) : null;
+    if (packId) onCreated(packId);
+  }, [duplicatePack, onCreated, pack]);
 
   const move = useCallback((packId: string, by: number) => {
     void reorderPacks(movePack(packs.map((candidate) => candidate.id), packId, by));
@@ -35,7 +40,7 @@ const usePackActions = (host: SpriteStudioHost, pack: StudioPack | undefined, on
     if (pack) void savePack({ ...pack, edited: true, roomPatches: [...pack.roomPatches, entryId] });
   }, [pack, savePack]);
 
-  return { create, openFile, move, saveReplacement, backToGameArt, addBuilding };
+  return { create, openFile, copy, move, saveReplacement, backToGameArt, addBuilding };
 };
 
 export { usePackActions };

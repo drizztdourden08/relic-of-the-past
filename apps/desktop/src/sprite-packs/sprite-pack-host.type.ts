@@ -36,8 +36,8 @@ interface SpritePackHost {
   removePack: (packId: string) => Promise<void>;
   reorderPacks: (packIds: string[]) => Promise<void>;
   setPackOn: (packId: string, on: boolean) => Promise<void>;
-  exportPack: (request: StudioExportRequest) => Promise<void>;
-  makePackage: (request: StudioPackageRequest) => Promise<void>;
+  exportPack: (request: StudioExportRequest) => Promise<boolean>;
+  makePackage: (request: StudioPackageRequest) => Promise<boolean>;
   useInGame: (packId: string) => Promise<void>;
   importPack: () => Promise<string | null>;
   duplicatePack: (packId: string) => Promise<string | null>;

@@ -8,6 +8,7 @@ type PackListProps = {
   onCreate: () => void;
   onMove: (packId: string, by: number) => void;
   onToggle: (packId: string, on: boolean) => void;
+  onRemove: (packId: string) => void;
   onPackage: () => void;
 };
 
