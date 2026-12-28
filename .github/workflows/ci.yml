@@ -166,6 +166,8 @@ jobs:
         run: command -v xvfb-run || { sudo apt-get update && sudo apt-get install -y xvfb; }
 
       - name: Headless review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: xvfb-run -a pnpm --dir "$APP_DIR" exec brock launch main none --prod --review
 
       - name: Keep the review report
