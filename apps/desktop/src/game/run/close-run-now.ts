@@ -9,9 +9,10 @@ import { syncRunFrames } from './sync-run-frames';
 const closeRunNow = (): void => {
   if (runSession.on) syncRunFrames(wasmGetRunFrames());
   applyToRun({ kind: 'closed', at: Date.now() });
-  persistRun().catch((error: unknown) => {
+  const written = persistRun().catch((error: unknown) => {
     log.error(`[Run] ${error instanceof Error ? error.message : String(error)}`);
   });
+  runSession.queue = runSession.queue.then(() => written);
 };
 
 export { closeRunNow };
