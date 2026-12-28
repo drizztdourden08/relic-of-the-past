@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "Obraz używa koloru, którego nie ma w jego palecie. Część ma 15 kolorów i przezroczystość.",
   "refusal.no-palette": "Nie udało się odczytać palety tego sprite'a: {detail}",
   "refusal.missing-pose": "Pakiet rysuje ten sprite od nowa, ale zostawia tę pozę tak, jak rysuje ją gra: {detail}",
-  "read-game-sprites": "Odczyt sprite'ów gry"
+  "bxel.no-art": "Nie udało się odczytać grafiki tego sprite'a z gry, więc nie ma czego wysłać do Bxel.",
+  "bxel.not-opened": "Bxel się nie otworzył. Zainstaluj Bxel i spróbuj ponownie.",
+  "building.sanctuary-doorway": "Przejście w sanktuarium",
+  "read-game-sprites":"Odczyt sprite'ów gry"
 }

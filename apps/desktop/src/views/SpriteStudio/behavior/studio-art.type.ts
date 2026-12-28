@@ -1,17 +1,10 @@
 /* @layer renderer-components @kind types */
+import type { PictureHit, PictureLayout, PicturePoint, Placement } from '@rotp/packs';
 import type { StudioCells, StudioColors } from '../SpriteStudio.type';
 
 type StudioArt = { cells: StudioCells; rows: StudioColors };
 
-type Placement = { cell: string; x: number; y: number; flipX: boolean; flipY: boolean };
-
-type PictureLayout = { width: number; height: number; placements: Placement[] };
-
-type PictureHit = { cell: string; index: number };
-
-type PicturePoint = { x: number; y: number };
-
-type ArtHistory = { past: StudioArt[]; present: StudioArt; future: StudioArt[] };
+type ArtHistory = { saved: StudioArt; past: StudioArt[]; present: StudioArt; future: StudioArt[] };
 
 type StudioTool = 'pencil' | 'fill' | 'pick' | 'select' | 'mirror' | 'erase';
 

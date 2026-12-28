@@ -2,8 +2,9 @@
 import type { ExtractedTarget } from '@rotp/asset-extraction';
 import type { ScreenId, SpriteTargetRecord } from '@rotp/game-data';
 import type { PackagePick } from '@rotp/packs';
-import type { PreviewRequest, PreviewResult, PreviewSession } from '@app/game/sprite-preview';
+import type { PreviewFailure, PreviewSession, RoomPatchArt } from '@app/game/sprite-preview';
 import type { StudioPack } from '@app/stores/sprite-studio-store';
+import type { StudioBxelHost } from './bxel/studio-bxel.type';
 
 type StudioBuilding = { id: string; name: string; screens: ScreenId[] };
 
@@ -17,16 +18,19 @@ type StudioExportRequest = Pick<StudioPack, 'name' | 'author' | 'version' | 'lic
 
 type StudioPackageRequest = Pick<StudioPack, 'name' | 'author' | 'license'> & { previews: StudioPreview[]; picks: PackagePick[] };
 
-type PackPreviewRequest = Omit<PreviewRequest, 'packs'> & { packIds: readonly string[] };
+type PackPreviewRequest = { romFile: string; pack: StudioPack; target: SpriteTargetRecord | null; screens: readonly ScreenId[] };
 
-type PackPreviewSession = Omit<PreviewSession, 'showPacks'> & { showPacks: (packIds: readonly string[]) => Promise<void> };
+type PackPreviewSession = Pick<PreviewSession, 'place' | 'refusals' | 'step' | 'startAgain' | 'stop'> & {
+  showPack: (on: boolean) => Promise<void>;
+};
 
-type PackPreviewResult = { ok: true; session: PackPreviewSession } | Extract<PreviewResult, { ok: false }>;
+type PackPreviewResult = { ok: true; session: PackPreviewSession } | { ok: false; failure: PreviewFailure };
 
 interface SpritePackHost {
   packs: readonly StudioPack[];
   buildings: readonly StudioBuilding[];
   loadGameArt: (target: SpriteTargetRecord) => Promise<ExtractedTarget | null>;
+  loadBuildingArt: (buildingId: string) => Promise<RoomPatchArt | null>;
   createPack: (name: string) => Promise<string>;
   savePack: (pack: StudioPack) => Promise<void>;
   removePack: (packId: string) => Promise<void>;
@@ -38,6 +42,7 @@ interface SpritePackHost {
   importPack: () => Promise<string | null>;
   duplicatePack: (packId: string) => Promise<string | null>;
   startPreview: (request: Omit<PackPreviewRequest, 'romFile'>) => Promise<PackPreviewResult>;
+  bxel?: StudioBxelHost;
 }
 
 export type {

@@ -36,7 +36,9 @@ const usePictureEditor = ({ target, game, replacement, onSave }: PictureEditorPa
   );
   const { art, commit } = draft;
 
-  const save = useCallback(() => onSave(replacementOf(target.id, art, game)), [art, game, onSave, target.id]);
+  const drawn = useCallback(() => replacementOf(target.id, art, game), [art, game, target.id]);
+
+  const save = useCallback(() => onSave(drawn()), [drawn, onSave]);
 
   const copyGameTile = useCallback(() => {
     const cell = tools.cell;
@@ -45,7 +47,9 @@ const usePictureEditor = ({ target, game, replacement, onSave }: PictureEditorPa
 
   const backToGameArt = useCallback(() => commit(game), [commit, game]);
 
-  return { target, game, view, draft, tools, palette, clock, png, paletteOf, image, gameImage, previousImage, save, copyGameTile, backToGameArt };
+  return {
+    target, game, view, draft, tools, palette, clock, png, paletteOf, image, gameImage, previousImage, drawn, save, copyGameTile, backToGameArt,
+  };
 };
 
 export { usePictureEditor };

@@ -87,6 +87,7 @@ import app_ja_views_randomizer from '../../src/locales/ja/views-randomizer.json'
 import app_ja_views_shadow_editor from '../../src/locales/ja/views-shadow-editor.json';
 import app_ja_views_simulator from '../../src/locales/ja/views-simulator.json';
 import app_ja_views_sprite_debug from '../../src/locales/ja/views-sprite-debug.json';
+import app_ja_views_sprite_studio from '../../src/locales/ja/views-sprite-studio.json';
 import app_ja_views_store from '../../src/locales/ja/views-store.json';
 import app_ja_views_touch_controls from '../../src/locales/ja/views-touch-controls.json';
 import app_ja_widgets from '../../src/locales/ja/widgets.json';
@@ -180,6 +181,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'views-shadow-editor', kind: 'app', messages: app_ja_views_shadow_editor },
   { locale: 'ja', namespace: 'views-simulator', kind: 'app', messages: app_ja_views_simulator },
   { locale: 'ja', namespace: 'views-sprite-debug', kind: 'app', messages: app_ja_views_sprite_debug },
+  { locale: 'ja', namespace: 'views-sprite-studio', kind: 'app', messages: app_ja_views_sprite_studio },
   { locale: 'ja', namespace: 'views-store', kind: 'app', messages: app_ja_views_store },
   { locale: 'ja', namespace: 'views-touch-controls', kind: 'app', messages: app_ja_views_touch_controls },
   { locale: 'ja', namespace: 'widgets', kind: 'app', messages: app_ja_widgets },

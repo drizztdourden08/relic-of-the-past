@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Button, Flex, Icon, Pressable, SegmentedControl, Stack, Text } from '@drizztdourden08/tessera/primitives';
+import { poseLayout } from '@rotp/packs';
 import type { EditorPartProps } from '../behavior/editor-screen.type';
-import { poseLayout } from '../behavior/pose-layout';
 import { poseMirrored } from '../behavior/pose-mirrored';
 import { CLOCK_SPEEDS } from '../SpriteStudio.constants';
 import { ArtPicture } from './ArtPicture';

@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "画像にパレットにない色が使われています。1つの部分に使えるのは15色と透明です。",
   "refusal.no-palette": "このスプライトのパレットを読み取れませんでした：{detail}",
   "refusal.missing-pose": "このスプライトは描き直されていますが、次のポーズがゲームの元の絵のままです：{detail}",
-  "read-game-sprites": "ゲームのスプライトを読み込み中"
+  "bxel.no-art": "このスプライトのゲームの絵を読み込めなかったため、Bxelに送るものがありません。",
+  "bxel.not-opened": "Bxelを開けませんでした。Bxelをインストールしてから、もう一度お試しください。",
+  "building.sanctuary-doorway": "聖域の出入り口",
+  "read-game-sprites":"ゲームのスプライトを読み込み中"
 }

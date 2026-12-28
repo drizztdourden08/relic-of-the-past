@@ -4,7 +4,7 @@ import { Button, Icon } from '@drizztdourden08/tessera/primitives';
 import type { ToolGroup } from '@drizztdourden08/tessera/primitives';
 import type { PictureEditor } from './picture-editor.type';
 
-type EditorBarParams = { editor: PictureEditor; onBack: () => void; onSeeInGame?: () => void; onOpenInBxel?: () => void };
+type EditorBarParams = { editor: PictureEditor; onBack: () => void; onSeeInGame: () => void; onOpenInBxel?: () => void };
 
 const useEditorBar = ({ editor, onBack, onSeeInGame, onOpenInBxel }: EditorBarParams): ToolGroup[] => {
   const t = useT();
@@ -37,7 +37,7 @@ const useEditorBar = ({ editor, onBack, onSeeInGame, onOpenInBxel }: EditorBarPa
       label: t('views-sprite-studio:bar.finish'),
       content: (
         <>
-          <Button size="sm" variant="secondary" icon={<Icon name="eye" />} disabled={!onSeeInGame} onClick={onSeeInGame}>{t('views-sprite-studio:action.seeInGame')}</Button>
+          <Button size="sm" variant="secondary" icon={<Icon name="eye" />} onClick={onSeeInGame}>{t('views-sprite-studio:action.seeInGame')}</Button>
           <Button size="sm" variant="ghost" onClick={onBack}>{t('views-sprite-studio:action.backToList')}</Button>
           <Button size="sm" variant="primary" icon={<Icon name="save" />} disabled={draft.changes === 0} onClick={editor.save}>{t('views-sprite-studio:action.save')}</Button>
         </>

@@ -37,7 +37,7 @@ const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProp
       headerExtra={<Text variant="caption" tone="muted" mono>{SPRITE_PACK_EXTENSION}</Text>}
       actions={(
         <>
-          <Text variant="caption" tone="muted" className="sprite-studio__footer-note">{t('views-sprite-studio:export.shareNote')}</Text>
+          <Text variant="caption" tone="muted" className="sprite-studio__footer-note">{t(sharePack ? 'views-sprite-studio:export.shareNote' : 'views-sprite-studio:export.shareLater')}</Text>
           <Button variant="ghost" onClick={onClose}>{t('views-sprite-studio:action.cancel')}</Button>
           <Button variant="secondary" disabled={!sharePack || !form.canShare} onClick={() => sharePack && run(sharePack)}>
             {t('views-sprite-studio:export.share')}

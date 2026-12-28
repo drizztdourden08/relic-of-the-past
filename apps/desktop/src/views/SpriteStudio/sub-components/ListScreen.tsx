@@ -24,6 +24,9 @@ const ListScreen = ({ model }: StudioScreenProps) => {
     label: t('views-sprite-studio:bar.pack'),
     content: (
       <>
+        <Button variant="secondary" size="sm" icon={<Icon name="folder-open" />} onClick={() => void actions.openFile()}>
+          {t('views-sprite-studio:packs.import')}
+        </Button>
         {pack && target && game ? (
           <ListImport
             key={`${pack.id}/${target.id}`}

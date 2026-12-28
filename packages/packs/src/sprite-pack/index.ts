@@ -11,20 +11,23 @@ export type {
   BuiltSpriteTable, OrderedSpritePack, PlaceOfScreen, SpriteTableInput, TableSprite,
 } from './build-table/build-table.type';
 export { placeOfScreen } from './build-table/place-of-screen';
-export {
-  BXEL_ENTRIES, BXEL_FILE_EXTENSION, BXEL_FORMAT_VERSION, BXEL_ID_ALPHABET, BXEL_ID_PREFIX, BXEL_LINK_FILE, BXEL_LINK_FORMAT,
-  BXEL_LINK_VERSION, BXEL_MIMETYPE, BXEL_NAME_RE,
-} from './bxel/bxel.constants';
-export type { BxelFacing, BxelFile, BxelFrame, BxelPose } from './bxel/bxel-file.type';
-export type {
-  BxelLink, BxelLinkFile, BxelLinkFrame, BxelLinkPalette, BxelLinkPose, BxelRefusal, BxelRefusalReason, BxelReturn,
-} from './bxel/bxel-link.type';
+export { BXEL_FILE_EXTENSION } from './bxel/bxel.constants';
+export type { BxelSent, BxelSprite, BxelTaken } from './bxel/bxel.type';
+export type { BxelLink, BxelRefusal, BxelRefusalReason, BxelReturn } from './bxel/bxel-link.type';
+export { readBxelSprite } from './bxel/read-bxel-sprite';
+export { writeBxelSprite } from './bxel/write-bxel-sprite';
 export { checkSpritePack } from './check/check-sprite-pack';
 export { creditOfSprite } from './check/credit-of-sprite';
 export { gamePalettesOf } from './check/game-palettes-of';
 export type {
   CheckedCell, CheckedSprite, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
 } from './check/sprite-check.type';
+export { partPlacements } from './picture/part-placements';
+export { pictureHits } from './picture/picture-hits';
+export type { PictureHit, PictureLayout, PicturePoint, Placement } from './picture/picture.type';
+export { placementIndex } from './picture/placement-index';
+export { poseLayout } from './picture/pose-layout';
+export { sheetLayout } from './picture/sheet-layout';
 export { decodePng } from './png/decode-png';
 export { encodePng } from './png/encode-png';
 export type { PictureSize, RgbaPicture } from './png/png.type';

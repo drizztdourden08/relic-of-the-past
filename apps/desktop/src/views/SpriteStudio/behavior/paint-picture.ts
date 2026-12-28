@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { RgbaImage } from '@drizztdourden08/tessera/primitives';
+import { placementIndex } from '@rotp/packs';
 import { hexRgb } from './hex-rgb';
-import { placementIndex } from './placement-index';
 import { CELL, OPAQUE } from './studio-art.constants';
 import type { PictureLayout, Placement, StudioArt } from './studio-art.type';
 

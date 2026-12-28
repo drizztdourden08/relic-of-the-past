@@ -6,13 +6,15 @@ import { Button, Callout, Flex, Icon, List, ListItem, Stack, Status, Text } from
 import { StudioSection } from '@app/studio';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
+import { packShowing } from '../behavior/pack-showing';
 import { placeNames } from '../behavior/place-names';
 import type { StudioScreenProps } from '../behavior/studio-model.type';
 import { ArtPicture } from './ArtPicture';
+import { BuildingPictures } from './BuildingPictures';
 
 const EntryDetail = ({ model }: StudioScreenProps) => {
   const t = useT();
-  const { host, view, gameArt, actions } = model;
+  const { view, gameArt, buildingArt, actions } = model;
   const { entry, pack } = view;
   const places = useMemo(() => placeNames(entry?.screens ?? []), [entry]);
   if (!entry) return null;
@@ -43,6 +45,7 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
           <ArtPicture target={target} art={game && mergedArt(game, replacement)} box={192} label={entry.name} />
         </Flex>
       )}
+      {!target && <BuildingPictures name={entry.name} art={buildingArt[entry.id]} />}
       <StudioSection title={t('views-sprite-studio:detail.whatIsReplaced')}>
         <FactsPanel groups={facts} layout="rows" />
       </StudioSection>
@@ -65,7 +68,7 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
             {t('views-sprite-studio:detail.useDoorway')}
           </Button>
         )}
-        <Button variant="secondary" fullWidth icon={<Icon name="eye" />} disabled={!pack || !host.seeInGame} onClick={() => pack && host.seeInGame?.(pack.id, entry.id)}>
+        <Button variant="secondary" fullWidth icon={<Icon name="eye" />} disabled={!pack} onClick={() => pack && view.openPreview(packShowing(pack, entry))}>
           {t('views-sprite-studio:action.seeInGame')}
         </Button>
         <Button variant="danger" fullWidth icon={<Icon name="undo-2" />} disabled={!replaced} onClick={() => actions.backToGameArt(entry.id)}>

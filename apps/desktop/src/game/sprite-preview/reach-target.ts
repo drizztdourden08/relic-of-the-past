@@ -11,7 +11,7 @@ const reachTarget = ({ module, target, screens }: PreviewPlace): PreviewReach | 
     for (const screen of screens) {
       if (!teleportTo(module, { screen, reload: true }).ok) continue;
       devTeleport.runFrames(module, SETTLE_FRAMES);
-      if (standByTarget(module, target)) return { screen, found: true };
+      if (!target || standByTarget(module, target)) return { screen, found: true };
       last = { screen, found: false };
     }
   }

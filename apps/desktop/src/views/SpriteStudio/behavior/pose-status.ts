@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { SpriteTargetRecord, TargetPose } from '@rotp/game-data';
-import { partPlacements } from './part-placements';
+import { partPlacements } from '@rotp/packs';
 import { samePixels } from './same-pixels';
 import type { StudioArt } from './studio-art.type';
 

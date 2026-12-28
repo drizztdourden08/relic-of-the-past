@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "Das Bild verwendet eine Farbe, die nicht in seiner Palette ist. Ein Teil hat 15 Farben und Transparenz.",
   "refusal.no-palette": "Die Palette dieses Sprites konnte nicht gelesen werden: {detail}",
   "refusal.missing-pose": "Das Paket zeichnet diesen Sprite neu, lässt aber diese Pose, wie das Spiel sie zeichnet: {detail}",
-  "read-game-sprites": "Sprites des Spiels werden gelesen"
+  "bxel.no-art": "Die Spielgrafik dieses Sprites konnte nicht gelesen werden, es gibt also nichts an Bxel zu senden.",
+  "bxel.not-opened": "Bxel wurde nicht geöffnet. Installiere Bxel und versuche es erneut.",
+  "building.sanctuary-doorway": "Durchgang im Heiligtum",
+  "read-game-sprites":"Sprites des Spiels werden gelesen"
 }

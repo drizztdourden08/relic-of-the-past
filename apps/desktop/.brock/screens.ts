@@ -32,6 +32,7 @@ import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '
 import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '../src/screens/game/video/window.settings';
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
 import { meta as hudLayoutCardMeta } from '../src/screens/hud-layout.card';
+import { meta as spriteStudioCardMeta } from '../src/screens/sprite-studio.card';
 import { meta as storeCatalogueBrowsePageMeta } from '../src/screens/store/catalogue/browse.page';
 import { meta as storeCatalogueCharacterPageMeta } from '../src/screens/store/catalogue/character.page';
 import { meta as storeCatalogueLanguagePageMeta } from '../src/screens/store/catalogue/language.page';
@@ -72,6 +73,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'settings', bucket: 'game', group: 'video', id: 'window', sections: GameVideoWindowSettings, meta: gameVideoWindowSettingsMeta },
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },
   { kind: 'card', id: 'hud-layout', component: lazyComponent(() => import('../src/screens/hud-layout.card')), meta: hudLayoutCardMeta },
+  { kind: 'card', id: 'sprite-studio', component: lazyComponent(() => import('../src/screens/sprite-studio.card')), meta: spriteStudioCardMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'browse', component: lazyComponent(() => import('../src/screens/store/catalogue/browse.page')), meta: storeCatalogueBrowsePageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'character', component: lazyComponent(() => import('../src/screens/store/catalogue/character.page')), meta: storeCatalogueCharacterPageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'language', component: lazyComponent(() => import('../src/screens/store/catalogue/language.page')), meta: storeCatalogueLanguagePageMeta },

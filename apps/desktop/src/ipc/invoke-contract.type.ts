@@ -8,10 +8,11 @@ import type { DocumentsInvokeContract } from './documents-contract.type';
 import type { LanInvokeContract } from './lan-contract.type';
 import type { DevToolsInvokeContract } from './invoke/dev-tools-invoke-contract.type';
 import type { ScreenEditorInvokeContract } from './invoke/screen-editor-invoke-contract.type';
+import type { BxelInvokeContract } from './bxel-contract.type';
 
 interface InvokeContract extends
   DevToolsInvokeContract, ScreenEditorInvokeContract, MsuInvokeContract,
   FfmpegInvokeContract, SanctuaryInvokeContract, HubInvokeContract, StoreInvokeContract, LanInvokeContract,
-  DocumentsInvokeContract {}
+  DocumentsInvokeContract, BxelInvokeContract {}
 
 export type { InvokeContract };

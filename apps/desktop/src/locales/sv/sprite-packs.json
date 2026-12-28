@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "Bilden använder en färg som inte finns i dess palett. En del har 15 färger och genomskinligt.",
   "refusal.no-palette": "Paletten för den här spriten kunde inte läsas: {detail}",
   "refusal.missing-pose": "Paketet ritar om den här spriten men lämnar den här posen som spelet ritar den: {detail}",
-  "read-game-sprites": "Läser spelets sprites"
+  "bxel.no-art": "Spelets grafik för den här spriten kunde inte läsas, så det finns inget att skicka till Bxel.",
+  "bxel.not-opened": "Bxel öppnades inte. Installera Bxel och försök igen.",
+  "building.sanctuary-doorway": "Helgedomens dörröppning",
+  "read-game-sprites":"Läser spelets sprites"
 }

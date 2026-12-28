@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "The picture uses a color that is not in its palette. A part holds 15 colors and clear.",
   "refusal.no-palette": "The palette this sprite is drawn with could not be read: {detail}",
   "refusal.missing-pose": "The pack redraws this sprite but leaves this pose as the game draws it: {detail}",
-  "read-game-sprites": "Reading the sprites of the game"
+  "bxel.no-art": "The game art of this sprite could not be read, so there is nothing to send to Bxel.",
+  "bxel.not-opened": "Bxel did not open. Install Bxel, then try again.",
+  "building.sanctuary-doorway": "Sanctuary doorway",
+  "read-game-sprites":"Reading the sprites of the game"
 }

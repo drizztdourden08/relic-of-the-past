@@ -9,7 +9,7 @@ const GROUPS = ENTRY_TABS.filter((tab) => TAB_KINDS[tab] !== null);
 
 const TargetGrid = ({ model }: StudioScreenProps) => {
   const t = useT();
-  const { view, filter, gameArt } = model;
+  const { view, filter, gameArt, buildingArt } = model;
   const groups = GROUPS
     .map((tab) => ({ tab, entries: filter.visible.filter((entry) => entry.kind === TAB_KINDS[tab]) }))
     .filter((group) => group.entries.length > 0);
@@ -30,6 +30,7 @@ const TargetGrid = ({ model }: StudioScreenProps) => {
                 entry={entry}
                 pack={view.pack}
                 game={gameArt[entry.id]}
+                building={buildingArt[entry.id]}
                 selected={view.entry?.id === entry.id}
                 onSelect={view.selectEntry}
               />

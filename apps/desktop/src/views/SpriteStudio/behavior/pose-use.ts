@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { SpriteTargetRecord } from '@rotp/game-data';
-import { partPlacements } from './part-placements';
+import { partPlacements } from '@rotp/packs';
 
 type PoseUse = { used: number; mirrored: number };
 

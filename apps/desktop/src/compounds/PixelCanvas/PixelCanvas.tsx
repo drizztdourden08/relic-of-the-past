@@ -2,8 +2,8 @@
 import { useMemo } from 'react';
 import type { CSSProperties } from 'react';
 import { Box, Canvas } from '@drizztdourden08/tessera/primitives';
+import { usePixelSurface } from '@app/hooks/usePixelSurface';
 import { usePixelStroke } from './behavior/usePixelStroke';
-import { usePixelSurface } from './behavior/usePixelSurface';
 import { DEFAULT_CELL_SIZE, PIXEL_LINES_FROM_ZOOM } from './PixelCanvas.constants';
 import type { PixelCanvasProps } from './PixelCanvas.type';
 import './PixelCanvas.css';

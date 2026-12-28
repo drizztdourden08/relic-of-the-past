@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "De afbeelding gebruikt een kleur die niet in het palet zit. Een deel heeft 15 kleuren en transparant.",
   "refusal.no-palette": "Het palet van deze sprite kon niet worden gelezen: {detail}",
   "refusal.missing-pose": "Het pakket tekent deze sprite opnieuw, maar laat deze houding zoals het spel hem tekent: {detail}",
-  "read-game-sprites": "Sprites van het spel lezen"
+  "bxel.no-art": "De spelafbeeldingen van deze sprite konden niet worden gelezen, dus er is niets om naar Bxel te sturen.",
+  "bxel.not-opened": "Bxel ging niet open. Installeer Bxel en probeer het opnieuw.",
+  "building.sanctuary-doorway": "Doorgang van het heiligdom",
+  "read-game-sprites":"Sprites van het spel lezen"
 }

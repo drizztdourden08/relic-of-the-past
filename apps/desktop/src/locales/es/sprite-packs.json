@@ -18,5 +18,8 @@
   "refusal.too-many-colours": "La imagen usa un color que no está en su paleta. Una parte tiene 15 colores y transparencia.",
   "refusal.no-palette": "No se pudo leer la paleta con la que se dibuja este sprite: {detail}",
   "refusal.missing-pose": "El paquete redibuja este sprite, pero deja esta pose como la dibuja el juego: {detail}",
-  "read-game-sprites": "Leyendo los sprites del juego"
+  "bxel.no-art": "No se pudieron leer los gráficos del juego de este sprite, así que no hay nada que enviar a Bxel.",
+  "bxel.not-opened": "Bxel no se abrió. Instala Bxel e inténtalo de nuevo.",
+  "building.sanctuary-doorway": "Entrada del santuario",
+  "read-game-sprites":"Leyendo los sprites del juego"
 }

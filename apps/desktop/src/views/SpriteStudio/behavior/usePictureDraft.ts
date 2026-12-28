@@ -5,14 +5,14 @@ import { artHistory } from './art-history';
 import { mergedArt } from './merged-art';
 import type { ArtHistory, StudioArt } from './studio-art.type';
 
-const startOf = (art: StudioArt): ArtHistory => ({ past: [], present: art, future: [] });
+const startOf = (art: StudioArt): ArtHistory => ({ saved: art, past: [], present: art, future: [] });
 
 const usePictureDraft = (game: StudioArt, replacement: StudioReplacement | undefined) => {
   const saved = useMemo(() => mergedArt(game, replacement), [game, replacement]);
   const [history, step] = useReducer(artHistory, saved, startOf);
 
   useEffect(() => {
-    step({ type: 'reset', art: saved });
+    step({ type: 'saved', art: saved });
   }, [saved]);
 
   return {

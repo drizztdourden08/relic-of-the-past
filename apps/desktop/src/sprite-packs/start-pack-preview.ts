@@ -1,16 +1,15 @@
 /* @layer renderer-lib @kind logic */
 import { startSpritePreview } from '@app/game/sprite-preview';
-import { readSpritePacks } from '@app/storage/sprite-packs-store';
+import { draftContent } from './draft-content';
 import { inTurn } from './in-turn';
 import type { PackPreviewRequest, PackPreviewResult } from './sprite-pack-host.type';
 
-const startPackPreview = async ({ packIds, ...request }: PackPreviewRequest): Promise<PackPreviewResult> => {
-  const packs = await inTurn(() => readSpritePacks(packIds));
-  const started = await startSpritePreview({ ...request, packs });
-  if (!started.ok) return started;
-  const { session } = started;
-  const showPacks = async (next: readonly string[]) => session.showPacks(await inTurn(() => readSpritePacks(next)));
-  return { ok: true, session: { ...session, showPacks } };
+const startPackPreview = async ({ pack, ...request }: PackPreviewRequest): Promise<PackPreviewResult> => {
+  const shown = { packId: pack.id, content: await inTurn(() => draftContent(pack, request.romFile)) };
+  const started = await startSpritePreview({ ...request, packs: [shown] });
+  if (!started.ok) return { ok: false, failure: started.failure };
+  const { place, refusals, step, startAgain, stop, showPacks } = started.session;
+  return { ok: true, session: { place, refusals, step, startAgain, stop, showPack: (on) => showPacks(on ? [shown] : []) } };
 };
 
 export { startPackPreview };

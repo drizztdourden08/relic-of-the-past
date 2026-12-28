@@ -2,11 +2,10 @@
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Flex, Pressable, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
+import { poseLayout, sheetLayout } from '@rotp/packs';
 import { StudioSection } from '@app/studio';
 import type { EditorPartProps } from '../behavior/editor-screen.type';
-import { poseLayout } from '../behavior/pose-layout';
 import { poseStatus } from '../behavior/pose-status';
-import { sheetLayout } from '../behavior/sheet-layout';
 import { ArtPicture } from './ArtPicture';
 
 const TONES = { game: 'neutral', edited: 'warning', done: 'success' } as const;

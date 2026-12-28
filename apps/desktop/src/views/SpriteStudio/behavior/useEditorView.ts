@@ -1,9 +1,8 @@
 /* @layer renderer-hooks @kind logic */
 import { useMemo, useState } from 'react';
 import type { SpriteTargetRecord } from '@rotp/game-data';
+import { poseLayout, sheetLayout } from '@rotp/packs';
 import { DEFAULT_ZOOM, SHEET_ZOOM } from '../SpriteStudio.constants';
-import { poseLayout } from './pose-layout';
-import { sheetLayout } from './sheet-layout';
 import type { PictureMode, UnderMode } from './studio-art.type';
 import { timelineFrames } from './timeline-frames';
 

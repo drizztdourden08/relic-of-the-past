@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
 import { Status, Text } from '@drizztdourden08/tessera/primitives';
 import { STUDIO_EDITOR_MIN_WIDTH, StudioPanelContent } from '@app/studio';
+import { packWith } from '../behavior/pack-with';
 import { useEditorBar } from '../behavior/useEditorBar';
 import { useEditorTools } from '../behavior/useEditorTools';
 import { usePictureEditor } from '../behavior/usePictureEditor';
@@ -19,12 +20,16 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
   const { host, view, actions } = model;
   const replacement = pack.replacements.find((candidate) => candidate.target === target.id);
   const editor = usePictureEditor({ target, game, replacement, onSave: actions.saveReplacement });
-  const { seeInGame, bxel } = host;
+  const { bxel } = host;
   const groups = useEditorBar({
     editor,
     onBack: view.closeEditor,
-    onSeeInGame: seeInGame && (() => seeInGame(pack.id, target.id)),
-    onOpenInBxel: bxel && (() => bxel.open(pack.id, target.id)),
+    onSeeInGame: () => view.openPreview(packWith(pack, editor.drawn())),
+    onOpenInBxel: bxel && (() => {
+      const drawn = editor.drawn();
+      if (editor.draft.changes > 0) actions.saveReplacement(drawn);
+      bxel.open(packWith(pack, drawn), target.id);
+    }),
   });
   const toolbar = useEditorTools(editor);
   const follow = bxel?.follow;
