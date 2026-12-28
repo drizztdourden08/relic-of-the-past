@@ -14,8 +14,10 @@ import { palaceTopologyEdges } from './palace-topology-edges';
 import { parseRoomHeader } from './parse-room-header';
 import { parseRoomLayer } from './parse-room-layer';
 import { readRoomDoors } from './read-room-doors';
+import { readRoomObjects } from './read-room-objects';
 import { readRoomPointer } from './read-room-pointer';
 import { roomInteractionCells } from './room-interaction-cells';
+import type { GbaRoomObjectList } from './room-object.type';
 
 class GbaAlttpDungeonSource {
   readonly rom: GbaRomReader;
@@ -67,6 +69,10 @@ class GbaAlttpDungeonSource {
 
   roomDoors(roomId: number): number[] {
     return readRoomDoors(this.rom, roomId);
+  }
+
+  roomObjects(roomId: number): GbaRoomObjectList {
+    return readRoomObjects(this.rom, roomId);
   }
 
   palaceTopology(): DungeonTopologyEdge[] {

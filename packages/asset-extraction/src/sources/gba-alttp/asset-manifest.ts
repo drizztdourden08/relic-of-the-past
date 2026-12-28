@@ -35,6 +35,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
   { name: 'kGbaPalaceRoomTileAttributes', description: 'Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.' },
   { name: 'kGbaPalaceRoomBgGfxPatches', description: 'Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.' },
+  { name: 'kGbaPalaceRoomObjects', description: 'What the cartridge keeps per room beside the baked map: the floor byte, the layout byte that sets the camera, then each object as layer and subtype, id, column, row.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

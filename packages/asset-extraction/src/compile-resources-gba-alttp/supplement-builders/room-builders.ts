@@ -6,6 +6,7 @@ import { nativeHeaderBytes } from '../native-header-bytes';
 import { roomPaletteRecord } from '../room-palette-record';
 import { roomTileAttributes } from '../room-tile-attributes';
 import { serializeEntityList } from '../serialize-entity-list';
+import { serializeRoomObjects } from '../serialize-room-objects';
 import { serializeSecretList } from '../serialize-secret-list';
 import type { SupplementBuilders, SupplementContext } from './supplement-builders.type';
 
@@ -23,6 +24,8 @@ const roomBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceRoomTileAttributes: () => assets.addPacked('kGbaPalaceRoomTileAttributes', rooms.map(room => roomTileAttributes(source, room))),
     kGbaPalaceRoomBgGfxPatches: () => assets.addPacked('kGbaPalaceRoomBgGfxPatches',
       rooms.map(room => extractRoomTilePatches(rom, room.header.blockset, PALACE_BLOCKSET))),
+    kGbaPalaceRoomObjects: () => assets.addPacked('kGbaPalaceRoomObjects',
+      rooms.map(room => serializeRoomObjects(source.roomObjects(room.id)))),
     kGbaPalaceTopology: () => assets.addUint16('kGbaPalaceTopology', topology.flatMap(edge => [
       bankedRoomId(edge.fromRoomId),
       bankedRoomId(edge.toRoomId),

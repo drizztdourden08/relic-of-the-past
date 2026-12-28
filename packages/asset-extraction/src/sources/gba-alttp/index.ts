@@ -3,6 +3,7 @@ export {
   GbaAlttpDungeonSource,
   PALACE_BLOCKSET,
 } from './dungeon-source';
+export type { GbaRoomObject, GbaRoomObjectList } from './dungeon-source';
 export {
   extractDungeonPalette,
   extractDungeonSpriteGraphics,
