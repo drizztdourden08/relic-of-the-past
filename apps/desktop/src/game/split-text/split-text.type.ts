@@ -15,4 +15,17 @@ interface NamedSplit {
   event: RunEventId;
 }
 
-export type { NamedSplit, SplitEventGroup, SplitEventOption };
+type SplitClock = 'real' | 'game';
+
+type SplitLinePace = 'ahead' | 'behind' | 'none';
+
+interface SplitLine {
+  id: string;
+  name: string;
+  gap: string | null;
+  time: string | null;
+  pace: SplitLinePace;
+  reached: boolean;
+}
+
+export type { NamedSplit, SplitClock, SplitEventGroup, SplitEventOption, SplitLine, SplitLinePace };

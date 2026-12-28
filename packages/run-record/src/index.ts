@@ -66,4 +66,4 @@ export type { ShownTimes } from './clock/clock.type';
 export type { ListedSplit, SplitList, SplitLists, SplitRow } from './splits/split.type';
 export type { RunCheck, RunFileCheck, RunProblem } from './code/check-run.type';
 export type { RunView, RunViewInput, RunViewStatus } from './view/run-view.type';
-export type { RunCardFacts, RunChip, SeedCardFacts } from './card/run-card.type';
+export type { RunCardFacts, RunChip, SeedCardFacts, SeedSetup } from './card/run-card.type';

@@ -51,11 +51,21 @@ A split is a moment the run passes: a palace prize, an item, a story moment, an 
 
 ## Runs of a profile
 
-The Home tab of a profile lists its last twenty runs, newest first: the seed, the status, the date, both times and the run code. Each run has a button that saves it as a run file.
+The Home tab of a profile lists its last twenty runs, newest first: the seed, the status, the date, both times and the run code. Each run has a button that shows its card and one that saves it as a run file.
 
 ## The run code and run files
 
 A run has a code of twelve characters that stands for its setup and every event in it. A finished or given-up run shows **Save run file** under the widget. **Check a run**, beside the Runs list, opens a run file, says whether it was changed after the run and compares its code with one you type in. [Run files](../run-files.md) describes the file and how to work the code out again.
+
+## The info card
+
+A card sums up a run or a randomizer seed, so it can be shared.
+
+- The run card shows both times, the seed and its code, the goal, the sittings, the deaths, the uses of save and quit, the resets, the saved and loaded states, the load penalty, Vanilla Safe, the app version, the ROM, the marks and the run code. **Show card** under the widget opens it for a finished or given-up run, and the eye button in the Runs list opens it for any run.
+- The seed card shows the seed name, the goal, the world mode, the key and shop options, the number of other changed options, the app version, the ROM and the seed code. **Seed card**, beside the Runs list of a randomizer profile, opens it before a run. A run with a seed switches between both cards.
+- **Copy picture** puts the card on the clipboard as a picture and **Copy text** as lines of text. **Splits** lists the split times of the run under the card.
+
+The card never shows a player, slot or profile name. Two players with the same seed name and the same options see the same seed code.
 
 ## State counters on every profile
 

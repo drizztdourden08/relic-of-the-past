@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { RunSummary } from '@rotp/run-record';
+import type { RunRecord, RunSummary } from '@rotp/run-record';
 
 interface RunHistoryProps {
   profileId: string;
@@ -8,6 +8,13 @@ interface RunHistoryProps {
 interface RunHistoryRowProps {
   profileId: string;
   run: RunSummary;
+  onShow: (runId: string) => void;
 }
 
-export type { RunHistoryProps, RunHistoryRowProps };
+interface ShownRun {
+  run: RunRecord | null;
+  show: (runId: string) => void;
+  close: () => void;
+}
+
+export type { RunHistoryProps, RunHistoryRowProps, ShownRun };

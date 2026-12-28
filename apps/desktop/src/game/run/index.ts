@@ -15,3 +15,4 @@ export { giveUpRun } from './give-up-run';
 export { takeManualSplit } from './take-manual-split';
 export { readRunView } from './read-run-view';
 export { captureTimedState } from './capture-timed-state';
+export { seedFactsFor } from './seed-facts-for';

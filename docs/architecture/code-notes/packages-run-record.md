@@ -26,6 +26,12 @@ Facts about `packages/run-record` that the code cannot say on its own. Each head
 - `checkRunFile` gives the card facts with the time frozen at the stored one, so a file of a run on a break shows the time it had when it was saved.
 - `sha256Hex` is written in plain TypeScript because the package runs in the renderer, in node and on a site with the same result and no async call.
 
+## packages/run-record/src/card/
+
+- The seed code covers the seed and the options and nothing of the run, so two players with the same seed see the same code before they start. A local seed is fixed by its name and its options. An online room does not tell the app the placement, so its code covers the seed name of the room and the options of the slot.
+- `seedCardFacts` takes only the four setup fields it reads, so the card of a profile can be built before a run exists.
+- The card facts hold no player, slot or profile name.
+
 ## packages/run-record/src/store/
 
 - The index maps each of the three save files to its run and keeps a hash of the save bytes. A file whose hash differs from the one the run last saw was changed outside the run, and the run gets the `save-edited` mark.

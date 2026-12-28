@@ -1,0 +1,6 @@
+/* @layer renderer-components @kind style */
+.run-card-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
