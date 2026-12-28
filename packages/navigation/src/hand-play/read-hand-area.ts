@@ -1,41 +1,30 @@
 /* @layer bridge-wasm @kind logic */
-import { screenOriginFor } from '../flood/world-origin';
-import { stepDistances } from '../simulator/exit-order';
-import { floodRoomRun } from '../simulator/flood-room';
-import { areaGround } from './area-ground';
+import { overworldOrigin } from '../flood/world-origin';
 import { areaQuarters } from './area-quarters';
-import { areaSteps } from './area-steps';
-import { floodQuarters } from './flood-quarters';
-import { handFloodItems } from './hand-flood-items';
-import type { HandArea, HandAreaQuery, SpotTest } from './hand-play.type';
+import { TILE_PX } from './hand-play.constants';
+import type { HandArea, HandAreaQuery, WorldPoint } from './hand-play.type';
+import { obstacleFinder } from './obstacles/obstacle-finder';
+import { getRoomDoors } from '../simulator/interactables';
+import { doorThings } from './room/door-things';
 import { quarterScreen } from './quarter-screen';
-import { quarterSteps } from './quarter-steps';
-import { tilePixel } from './tile-pixel';
-import { worldTile } from './world-tile';
+import { walkGround } from './routes/walk-ground';
 
-const readHandArea = (query: HandAreaQuery): HandArea | null => {
-  const { indoors, world, standTests } = query;
+const readHandArea = (query: HandAreaQuery): HandArea => {
+  const { field, view, room, indoors, index } = query;
   const { own, others } = areaQuarters(query);
-  const origin = screenOriginFor({ isIndoors: indoors, linkX: world.x, linkY: world.y, screenIndex: own });
-  const start = worldTile(origin, world);
-  const items = handFloodItems();
-  const canStand: SpotTest = (at) => standTests.some((test) => test(at));
-  const floods = indoors
-    ? [{ screenIndex: own, origin, run: floodRoomRun(own, items, start) }]
-    : floodQuarters({ own, others, start, items, canStand });
-  const home = floods[0]?.run?.result;
-  if (!home) return null;
-  const ground = areaGround(floods);
+  const ground = walkGround(field);
+  const doors = indoors ? doorThings(field, getRoomDoors(index), room) : [];
+  const obstacles = obstacleFinder({ ground, isSolid: view.isSolid, things: [...view.things, ...doors] });
   const isSplit = others.length > 0;
-  const steps = isSplit
-    ? areaSteps(ground, canStand, worldTile(ground.origin, tilePixel(origin, home.startPos), ground.span))
-    : stepDistances(home.reachable, home.startPos, home.ledges);
-  return {
-    start,
-    ground,
-    screens: floods.map((flood) =>
-      quarterScreen(flood, isSplit ? quarterSteps(flood, ground, steps) : steps, items, query)),
-  };
+  const originOf = (screenIndex: number): WorldPoint => (isSplit ? overworldOrigin(screenIndex) : field.origin);
+  const screens = [own, ...others].map((screenIndex) => {
+    const origin = originOf(screenIndex);
+    const base = { row: (origin.y - field.origin.y) / TILE_PX, col: (origin.x - field.origin.x) / TILE_PX };
+    return quarterScreen({ screenIndex, origin, base, isSplit, ground, obstacles }, query);
+  });
+  const [home] = field.nodes;
+  const base = screens[0]?.base ?? { row: 0, col: 0 };
+  return { start: { row: (home?.row ?? 0) - base.row, col: (home?.col ?? 0) - base.col }, ground, screens, obstacles };
 };
 
 export { readHandArea };

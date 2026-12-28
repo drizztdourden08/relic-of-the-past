@@ -1,6 +1,5 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { readLiveTiles } from '@rotp/game-core';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
@@ -37,10 +36,10 @@ const listObjectsTool = defineMcpTool({
         nearMatches: OBJECT_KIND_NAMES.filter((kind) => kind.includes(wanted) || wanted.includes(kind)),
       };
     }
-    const { report, screen } = readLiveScreen(core);
-    const tiles = readLiveTiles(core, report);
+    const { report, screen, ground, quarters: [home] } = readLiveScreen(core);
+    const tiles = home?.tiles;
     if (!tiles) return { ok: false, error: NO_LIVE_TILES };
-    const all = screenObjects(screen, tiles);
+    const all = screenObjects(screen, ground, tiles);
     const counts: Record<string, number> = {};
     all.forEach(({ kind }) => { counts[kind] = (counts[kind] ?? 0) + 1; });
     return {

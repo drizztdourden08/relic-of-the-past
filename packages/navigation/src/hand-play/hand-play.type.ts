@@ -1,8 +1,9 @@
 /* @layer bridge-wasm @kind types */
-import type { CrossingOrigin, GridPos, ReachState } from '@rotp/game-core';
+import type { CrossingOrigin, GridPos, ReachState, WalkField } from '@rotp/game-core';
 import type { ConnectionKind, ConnectionSide } from '@rotp/game-data';
-import type { EdgeName } from '../simulator/exit-order';
-import type { ScreenFloodRun } from '../simulator/flood-screen/flood-screen.type';
+import type { ObstacleFinder, ObstacleView, WayBlocker } from './obstacles/obstacles.type';
+import type { RoomFacts } from './room/room.type';
+import type { WalkGround } from './routes/walk-routes.type';
 
 type WalkDirection = 'up' | 'down' | 'left' | 'right';
 
@@ -23,7 +24,16 @@ interface HandExitTarget {
   palace: number | null;
 }
 
-interface HandExit {
+interface HandStand {
+  standTile: GridPos | null;
+  standPosition: WorldPoint | null;
+  standFloor: 'upper' | 'lower' | null;
+  reachable: boolean;
+  needsLedgeHop: boolean;
+  steps: number | null;
+}
+
+interface HandExit extends HandStand {
   id: string;
   kind: ConnectionKind;
   origin: CrossingOrigin;
@@ -32,24 +42,12 @@ interface HandExit {
   label: string;
   tile: GridPos;
   position: WorldPoint;
-  standTile: GridPos | null;
-  standPosition: WorldPoint | null;
   target: HandExitTarget;
   state: HandExitState;
   requirements: readonly string[];
-  reachable: boolean;
-  needsLedgeHop: boolean;
-  steps: number | null;
+  inTheWay: readonly WayBlocker[];
+  opens: string | null;
   sameRoom: boolean;
-}
-
-type StandTest = (tile: GridPos) => boolean;
-
-type SpotTest = (at: WorldPoint) => boolean;
-
-interface StandField {
-  reaches: StandTest;
-  pathTo: (tile: GridPos) => GridPos[];
 }
 
 interface OutdoorView {
@@ -59,63 +57,37 @@ interface OutdoorView {
   blocks: Uint16Array;
 }
 
-interface HandAreaQuery {
+interface AreaPlace {
   indoors: boolean;
   index: number;
   world: WorldPoint;
   isLarge: boolean;
-  standTests: readonly SpotTest[];
+}
+
+interface HandAreaQuery extends AreaPlace {
+  entrance: number;
+  field: WalkField;
+  view: ObstacleView;
+  room: RoomFacts | null;
   outdoorsOf: (screenIndex: number) => OutdoorView | null;
-}
-
-interface SeamSide {
-  edge: EdgeName;
-  step: number;
-  row?: readonly number[];
-  col?: readonly number[];
-}
-
-interface QuarterFlood {
-  screenIndex: number;
-  origin: WorldPoint;
-  run: ScreenFloodRun | null;
 }
 
 interface HandScreen {
   indoors: boolean;
   screenIndex: number;
   origin: WorldPoint;
+  base: GridPos;
   reachable: ReachState[][];
-  distances: Uint16Array;
   exits: HandExit[];
-}
-
-interface WalkGround {
-  origin: WorldPoint;
-  span: number;
-  isReached: StandTest;
 }
 
 interface HandArea {
   start: GridPos;
   screens: HandScreen[];
   ground: WalkGround;
+  obstacles: ObstacleFinder;
 }
-
-interface StandAim {
-  tile: GridPos;
-  position: WorldPoint;
-  distance: number;
-}
-
-interface StandSpot {
-  tile: GridPos;
-  steps: number;
-}
-
-type StandFields = Pick<HandExit, 'standTile' | 'standPosition' | 'reachable' | 'needsLedgeHop' | 'steps'>;
 
 export type {
-  HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, OutdoorView, QuarterFlood, SeamSide, SpotTest,
-  StandAim, StandField, StandFields, StandSpot, StandTest, WalkDirection, WalkGround, WorldPoint,
+  AreaPlace, HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, HandStand, OutdoorView, WalkDirection, WorldPoint,
 };

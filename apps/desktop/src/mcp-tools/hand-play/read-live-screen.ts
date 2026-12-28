@@ -1,36 +1,61 @@
 /* @layer renderer-app @kind logic */
-import { devGates, readGameState } from '@rotp/game-core';
-import type { DevCore } from '@rotp/game-core';
+import { devGates, devMemory, readGameState, readLiveTiles, readWalkField } from '@rotp/game-core';
+import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { screenIdForGameId } from '@rotp/game-data';
-import { readHandArea } from '@rotp/navigation';
-import { LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
+import { areaQuarters, readHandArea } from '@rotp/navigation';
+import { areaView } from './area/area-view';
+import { roomFacts } from './area/room-facts';
+import { ENTRANCE_RAM, LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
 import { openReport } from './open-report';
 import { outdoorView } from './outdoor-view';
+import { quarterInArea } from './quarter-in-area';
 import { screenKey } from './screen-key';
 import { standProbe } from './stand-probe';
+
+const quartersOf = (core: DevCore, report: TeleportReport, isLarge: boolean) => {
+  const { own, others } = areaQuarters({ ...report, isLarge });
+  const isSplit = others.length > 0;
+  return [own, ...others].map((screenIndex) => {
+    const inArea = isSplit ? quarterInArea(screenIndex, report.index) : { x: 0, y: 0 };
+    return {
+      screenIndex,
+      origin: { x: report.areaOrigin.x + inArea.x, y: report.areaOrigin.y + inArea.y },
+      tiles: readLiveTiles(core, { ...report, inArea }),
+    };
+  });
+};
 
 const readLiveScreen = (core: DevCore): LiveScreen => {
   const report = openReport(core);
   if (!devGates.navigationData(core)) throw new Error(NO_NAVIGATION_DATA);
-  const probe = standProbe(core, report.areaOrigin);
-  const area = readHandArea({
-    indoors: report.indoors,
-    index: report.index,
-    world: report.world,
-    isLarge: report.areaSize.width >= LARGE_AREA_PX,
-    standTests: [probe.firm, probe.soft],
-    outdoorsOf: (screenIndex) => outdoorView(core, report, screenIndex),
+  const isLarge = report.areaSize.width >= LARGE_AREA_PX;
+  const field = readWalkField(core, isLarge);
+  const tiled = quartersOf(core, report, isLarge);
+  const home = tiled[0];
+  if (!field || !home) throw new Error(NO_FLOOD);
+  const { indoors, index, world } = report;
+  const room = indoors && home.tiles ? roomFacts(core, home.tiles, home.origin) : null;
+  const { start, ground, screens, obstacles } = readHandArea({
+    indoors,
+    index,
+    world,
+    isLarge,
+    entrance: devMemory.read(core, 'ram', ENTRANCE_RAM),
+    field,
+    room,
+    view: areaView(tiled, field.origin, indoors),
+    outdoorsOf: (screenIndex) => outdoorView(core, report, tiled.find((quarter) => quarter.screenIndex === screenIndex)?.tiles),
   });
-  const [screen] = area?.screens ?? [];
-  if (!area || !screen) throw new Error(NO_FLOOD);
-  const { start, ground, screens } = area;
+  const [screen] = screens;
+  if (!screen) throw new Error(NO_FLOOD);
   const { screenId } = readGameState(core);
-  const quarters = screens.map((quarter) => ({
-    screenId: quarter === screen ? screenId : screenIdForGameId({ kind: 'overworld', screen: quarter.screenIndex }),
+  const quarters = screens.map((quarter, at) => ({
+    screenId: at === 0 ? screenId : screenIdForGameId({ kind: 'overworld', screen: quarter.screenIndex }),
     screen: quarter,
+    tiles: tiled[at]?.tiles ?? null,
   }));
-  return { report, key: screenKey(report), start, screen, quarters, ground, probe };
+  return { report, key: screenKey(report), start, screen, quarters, ground, room, obstacles, probe: standProbe(core, report.areaOrigin) };
 };
 
 export { readLiveScreen };

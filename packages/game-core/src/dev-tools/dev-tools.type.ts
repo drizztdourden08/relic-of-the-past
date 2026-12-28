@@ -56,6 +56,13 @@ interface Placement {
   flags?: number;
 }
 
+interface RoomSecret {
+  floor: 0 | 1;
+  row: number;
+  col: number;
+  item: number;
+}
+
 interface RoomDoor {
   room: number;
   entrance: number;
@@ -136,6 +143,11 @@ interface FrontSpot {
   layer: 'upper' | 'lower';
 }
 
+interface BirdMap {
+  selected: number;
+  selecting: boolean;
+}
+
 interface DevGameState {
   screenId: string | null;
   screenName: string | null;
@@ -150,6 +162,7 @@ interface DevGameState {
   indoors: boolean;
   darkWorld: boolean;
   dialogueOpen: boolean;
+  birdMap: BirdMap | null;
   messageIndex: number;
   health: number;
   maxHealth: number;
@@ -158,7 +171,7 @@ interface DevGameState {
 }
 
 export type {
-  DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, FrontSubjectFound,
-  MemoryCell, MemorySpace, MemoryWidth, Named, OverworldTarget, Placement, Point, RefusalReason, RoomDoor, RoomTarget, ScreenLookup,
+  BirdMap, DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, FrontSubjectFound,
+  MemoryCell, MemorySpace, MemoryWidth, Named, OverworldTarget, Placement, Point, RefusalReason, RoomDoor, RoomSecret, RoomTarget, ScreenLookup,
   ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest, WorldName,
 };

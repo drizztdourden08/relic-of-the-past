@@ -3,8 +3,9 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { devTeleport } from '@rotp/game-core';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { buttonMask } from './direction-mask';
-import { FACE_FRAMES, NO_STAND_TILE, PLACE_STARTED_CHANGE, SETTLE_FRAMES } from './hand-play.constants';
+import { FACE_FRAMES, PLACE_STARTED_CHANGE, SETTLE_FRAMES } from './hand-play.constants';
 import { missText } from './miss-text';
+import { noStandText } from './no-stand-text';
 import { moveToPoint } from './move-to-point';
 import { screenMoved } from './screen-moved';
 import { standCrossing } from './stand-crossing';
@@ -34,9 +35,9 @@ const standAtExitTool = defineMcpTool({
   },
   run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
     const { screenId } = quarter;
-    if (!exit.standPosition) return { ok: false, error: NO_STAND_TILE, screenId, exit };
+    if (!exit.standPosition) return { ok: false, error: noStandText(exit), screenId, exit };
     const moved = await moveToPoint({
-      core, pad, live, point: exit.standPosition, place: args.place === true, facing: exit.walk,
+      core, pad, live, point: exit.standPosition, floor: exit.standFloor ?? undefined, place: args.place === true, facing: exit.walk,
     });
     const isOnSpot = moved.method === 'placed' || moved.walk.reason === 'arrived';
     if (moved.walk.reason === 'screen-changed' || moved.placeRefusal === PLACE_STARTED_CHANGE) {

@@ -10,8 +10,9 @@ const hintFor = (reason: WalkStop): string => {
 
 const missText = ({ walk, end, placeRefusal }: MoveOutcome): string => {
   const misfit = walk.misfit ? `, his body does not fit there: ${walk.misfit}` : '';
+  const by = walk.by ? `, blocked by ${walk.by}` : '';
   const hurt = walk.heartsLost > 0 ? `, ${walk.heartsLost} hearts lost on the way` : '';
-  return `Link stopped (${walk.reason}) at ${end.x},${end.y}, ${walk.distance} px from the spot${misfit}${hurt}; `
+  return `Link stopped (${walk.reason}) at ${end.x},${end.y}, ${walk.distance} px from the spot${misfit}${by}${hurt}; `
     + `${placeRefusal ?? hintFor(walk.reason)}`;
 };
 

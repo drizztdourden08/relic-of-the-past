@@ -32,6 +32,7 @@ const INDOOR_KINDS: Readonly<Record<number, ObjectKind>> = {
   0x24: { kind: 'floor-switch', size: CELL, needs: null },
   0x3a: { kind: 'star-tile', size: CELL, needs: null },
   0x3b: { kind: 'star-tile', size: CELL, needs: null },
+  0x62: { kind: 'bombable-floor', size: BLOCK, needs: 'Bombs' },
   0x66: { kind: 'lowered-peg', size: CELL, needs: null },
   0x67: { kind: 'raised-peg', size: CELL, needs: null },
 };

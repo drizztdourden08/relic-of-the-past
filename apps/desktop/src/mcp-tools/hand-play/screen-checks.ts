@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind logic */
 import { checkPlace } from '@rotp/game-core';
-import type { DevCore, DevGameState, Point } from '@rotp/game-core';
+import type { DevCore, DevGameState } from '@rotp/game-core';
 import { all } from '@rotp/game-data';
 import type { CheckRecord } from '@rotp/game-data';
 import { annotateScreen, readCompletedChecks } from '@rotp/navigation';
@@ -8,22 +8,20 @@ import { AP_LOCATION_IDS, AP_LOCATION_NAMES } from '@rotp/randomizer';
 import { checkPlaces } from './check-places';
 import { checkSale } from './check-sale';
 import { chestSpot } from './chest-spot';
-import { floorSpot } from './floor-spot';
 import { PLACED_CHECK_KINDS } from './ground-items.constants';
 import type { LiveScreen } from './hand-play.type';
-import type { CheckSpot, PlacedItem } from './screen-checks.type';
+import { NO_SPOT } from './screen-checks.constants';
+import { placedSpot } from './placed-spot';
+import { potSpot } from './pot-spot';
+import { spotReport } from './spot-report';
 
 const apNameOf = (check: CheckRecord): string | null => {
   const apId = (AP_LOCATION_IDS as Readonly<Record<string, number | undefined>>)[check.id];
   return apId === undefined ? null : (AP_LOCATION_NAMES as Readonly<Record<number, string | undefined>>)[apId] ?? null;
 };
 
-const placementOf = (item: PlacedItem, origin: Point): CheckSpot => {
-  const spot = floorSpot(origin, item.tile);
-  return { ...spot, reachable: spot.floor === 'upper' ? item.unreachable !== true : null };
-};
-
-const screenChecks = (core: DevCore, { screen }: LiveScreen, state: DevGameState): object[] => {
+const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): object[] => {
+  const { screen } = live;
   const places = checkPlaces(state);
   const done = readCompletedChecks(core);
   const location = { isIndoors: screen.indoors, roomId: screen.screenIndex, owScreenIndex: screen.screenIndex };
@@ -31,13 +29,15 @@ const screenChecks = (core: DevCore, { screen }: LiveScreen, state: DevGameState
   const rowOf = (check: CheckRecord, apName: string | null): object => {
     const { shop, pond } = checkSale(core, check);
     const item = placed.find(({ checkId }) => checkId === check.id);
-    const spot = item ? placementOf(item, screen.origin) : chestSpot(check, screen);
+    const found = check.kind === 'chest' ? chestSpot(check, live) : potSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
+    const opened = shop ? shop.item === null : done?.has(check.id) ?? null;
+    const spot = spotReport(found, live, opened === true);
     return {
       checkId: check.id,
       kind: check.kind,
       name: check.name,
       apName,
-      opened: shop ? shop.item === null : done?.has(check.id) ?? null,
+      opened,
       ...spot,
       position: shop?.position ?? spot.position,
       ...(shop ? { shop } : {}),

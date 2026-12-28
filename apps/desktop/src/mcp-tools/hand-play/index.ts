@@ -2,6 +2,7 @@
 export { actionTool } from './action-tool';
 export { clearScreenTool } from './clear-screen-tool';
 export { collectItemsTool } from './collect-items-tool';
+export { flyTool } from './fly-tool';
 export { goThroughExitTool } from './go-through-exit-tool';
 export { invincibleTool } from './invincible-tool';
 export { itemUseTool } from './item-use-tool';

@@ -4,7 +4,7 @@ import { currentScreenTool } from './current-screen-tool';
 import { exclusiveTool } from './dev-tools/exclusive-tool';
 import { gameStateTool } from './game-state-tool';
 import {
-  actionTool, clearScreenTool, collectItemsTool, goThroughExitTool, invincibleTool, itemUseTool, listExitsTool,
+  actionTool, clearScreenTool, collectItemsTool, flyTool, goThroughExitTool, invincibleTool, itemUseTool, listExitsTool,
   listItemsTool, listObjectsTool, listSpritesTool, playTurnTool, saveStateTool, screenshotTool, standAtExitTool, waitUntilTool,
   walkToTool,
 } from './hand-play';
@@ -17,7 +17,7 @@ import { writeMemoryTool } from './write-memory-tool';
 
 const DRIVING_TOOLS = [
   teleportTool, pressTool, standAtExitTool, goThroughExitTool, walkToTool, collectItemsTool, clearScreenTool,
-  itemUseTool, actionTool, waitUntilTool, saveStateTool, playTurnTool,
+  itemUseTool, actionTool, waitUntilTool, saveStateTool, playTurnTool, flyTool,
 ];
 
 const APP_MCP_TOOLS = [

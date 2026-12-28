@@ -17,15 +17,15 @@ export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFil
 export type { ChestObservation, GrantedItemObservation, LiveDoorBoundaryTile, LiveDungeonMapPosition, LiveSpriteObservation, LiveWalkBoundary, ObservedCrossing, ObservedDestKind, ObservedTransition, SpriteCombatObservation } from '../../recommendations/detection-types/observation.type';
 export {
   checkPlace, devGates, devMemory, devTeleport, killSparingBosses, MEMORY_RANGE_CAP, MEMORY_SPACE_SIZE, overworldScreenOf,
-  readGameState, readLiveSprites, readLiveTiles, readPlacedSprites, resolveScreen, statusEntries,
+  readBirdMap, readGameState, readLiveSprites, readLiveTiles, readPlacedSprites, readRoomSecrets, readWalkField, resolveScreen, statusEntries,
   statusGet,
   statusSet, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, teleportInFront, teleportTo,
 } from '../../dev-tools';
 export type {
-  DevCore, DevGameState, Facing, FrontOutcome, FrontRequest, FrontSpot, LiveSprite, LiveTiles, MemorySpace, PlacedSprite, Point, RefusalReason,
+  BirdMap, DevCore, DevGameState, Facing, FrontOutcome, FrontRequest, FrontSpot, LiveSprite, LiveTiles, MemorySpace, PlacedSprite, Point, RefusalReason, RoomSecret,
   ScreenLookup,
   ScreenTarget, StatusEntry, StatusGetOutcome, StatusSetOutcome, StatusValue, TeleportOutcome, TeleportReport,
-  TeleportRequest,
+  TeleportRequest, WalkCell, WalkEdge, WalkEdgeKind, WalkField, WalkFloor, WalkNode,
 } from '../../dev-tools';
 export type { RoomSectionSplit } from '../../simulation/types/room-section.type';
 export { readMapState } from '../../simulator/read-game-state';

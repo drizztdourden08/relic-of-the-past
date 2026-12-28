@@ -6,7 +6,7 @@ import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
-import { DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
+import { ALREADY_ACROSS, DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
 import { otherQuarterText } from './other-quarter-text';
 import { screenPlace } from './screen-place';
@@ -32,6 +32,10 @@ const goThroughExitTool = defineMcpTool({
     frames: { type: 'number', label: `frame limit, ${EXIT_FRAME_LIMIT} by default`, optional: true, min: 1, max: MAX_PRESS_FRAMES },
   },
   run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
+    if (exit.origin === 'ow-border' && exit.target.overworld === live.screen.screenIndex && quarter.screen !== live.screen) {
+      const here = screenPlace(readGameState(core));
+      return { ok: true, from: here, to: here, expected: exit.target, reason: 'changed', frames: 0, transitions: 0, matched: true, note: ALREADY_ACROSS };
+    }
     if (quarter.screen !== live.screen) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
     const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
     const from = screenPlace(readGameState(core));

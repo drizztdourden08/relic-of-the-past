@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
-import type { DevCore, GridPos, Point, TeleportReport } from '@rotp/game-core';
-import type { HandExit, HandScreen, SpotTest, WalkGround } from '@rotp/navigation';
+import type { DevCore, GridPos, LiveTiles, Point, TeleportReport } from '@rotp/game-core';
+import type { HandExit, HandScreen, ObstacleFinder, RoomFacts, WalkGround } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
@@ -20,6 +20,7 @@ interface WalkAim {
   screenId: string | null;
   tile: GridPos;
   position: Point;
+  floor: 'upper' | 'lower';
   covers: boolean;
 }
 
@@ -27,21 +28,22 @@ interface WalkOutcome {
   reason: WalkStop;
   frames: number;
   end: Point;
+  floor: 'upper' | 'lower';
   distance: number;
   heartsLost: number;
   misfit?: string | null;
+  by?: string | null;
   aim?: WalkAim;
 }
 
 interface StandProbe {
-  firm: SpotTest;
-  soft: SpotTest;
   refusalAt: (at: Point) => string | null;
 }
 
 interface LiveQuarter {
   screenId: string | null;
   screen: HandScreen;
+  tiles: LiveTiles | null;
 }
 
 interface LiveScreen {
@@ -51,6 +53,8 @@ interface LiveScreen {
   screen: HandScreen;
   quarters: readonly LiveQuarter[];
   ground: WalkGround;
+  room: RoomFacts | null;
+  obstacles: ObstacleFinder;
   probe: StandProbe;
 }
 

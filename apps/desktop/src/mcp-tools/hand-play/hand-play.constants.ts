@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind constants */
 import type { WalkStop } from './hand-play.type';
 
+const ENTRANCE_RAM = 0x10e;
 const SCREEN_PX = 512;
 const SCREEN_TILES = 64;
 const QUARTER_COLUMNS = 7;
@@ -53,8 +54,10 @@ const STAND_SCENE_NOTE = 'the game ran a short scene at the stand tile (a big do
   + 'still on this screen: go on with rotp_go_through_exit';
 const STAND_STILL_LOADING = 'the game started a screen change on the way to the stand tile and it has not ended yet: '
   + 'call rotp_wait_until with transition-done, then read rotp_game_state';
-const NO_STAND_TILE = 'no tile in front of this exit both holds Link and is reached by the flood from where he '
-  + 'stands';
+const NO_STAND_TILE = 'no way on foot leads to this exit from where Link stands: another part of the place, a jump, a fall or a '
+  + 'different door is the way there';
+
+const ALREADY_ACROSS = 'Link is on the other side of this edge already';
 
 const DIRECTION_OPTIONS = [
   { value: 'up', label: 'up' },
@@ -64,7 +67,7 @@ const DIRECTION_OPTIONS = [
 ] as const;
 
 export {
-  ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
+  ALREADY_ACROSS, ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, ENTRANCE_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
   EXIT_PASS_TILES, EXIT_STALL_FRAMES, FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, ITEM_RECEIPT_EFFECT,
   KILL_SETTLE_FRAMES, LARGE_AREA_PX, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_PLACE_HINT,
   NO_STAND_TILE, OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME,

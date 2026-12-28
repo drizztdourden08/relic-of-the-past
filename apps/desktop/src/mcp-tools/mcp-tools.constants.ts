@@ -25,6 +25,7 @@ const MCP_TOOL_NAMES = {
   waitUntil: 'rotp_wait_until',
   saveState: 'rotp_save_state',
   playTurn: 'rotp_play_turn',
+  fly: 'rotp_fly',
 } as const;
 
 export { MCP_TOOL_NAMES };
