@@ -6,6 +6,10 @@ const volumeState = {
   pendingVolume: null as number | null,
   lastRequestedVolume: DEFAULT_VOLUME,
   pendingPollId: null as ReturnType<typeof setInterval> | null,
+  tap: null as AudioNode | null,
+  keepLocal: true,
+  connectedTap: null as AudioNode | null,
+  isLocalConnected: false,
 };
 
 export { volumeState };
