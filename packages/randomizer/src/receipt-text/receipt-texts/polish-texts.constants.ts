@@ -22,6 +22,7 @@ const POLISH_TEXTS: TranslatedTexts = {
     sentItem: 'Przesyłka dla {player}: {item}!',
     sentAlone: 'Przesyłka dla {player}!',
     anotherPlayer: 'innego gracza',
+    anotherSender: 'Inny gracz',
   },
   flavours: {
     'small-key': {

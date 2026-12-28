@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF464-0xF4FD) are free.
+// 0xF41F, 0xF465-0xF4FD) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -132,6 +132,12 @@
 // Bits of shared_slots.h: both boomerangs, the shovel and the flute. Zero outside a seed.
 #define SRM_SHARED_SLOTS 0xF463
 
+// ─── 0xF464: ap_received_index.c, online items taken ahead of the index ───
+// The host hands the capacity upgrades of a batch over first, before the items in front of them
+// in the server's list. This counts the upgrades past SRM_AP_RECEIVED_INDEX the file already
+// took, so a reload in the middle of a batch does not take them again. Zero on a vanilla file.
+#define SRM_AP_TAKEN_AHEAD 0xF464
+
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end
 // of the one before it" is exactly the no-overlap property; the first and last bounds keep
@@ -166,7 +172,9 @@ _Static_assert(SRM_GEAR_OWNED >= SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT,
                "owned gear overlaps the online room hash");
 _Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
                "shared slots overlap the owned gear");
-_Static_assert(SRM_SHARED_SLOTS <= HOOK_SAVE_LAST,
+_Static_assert(SRM_AP_TAKEN_AHEAD >= SRM_SHARED_SLOTS + 1,
+               "online items taken ahead overlap the shared slots");
+_Static_assert(SRM_AP_TAKEN_AHEAD <= HOOK_SAVE_LAST,
                "hook save bytes must end at or before 0xF4FD");
 
 #endif  // GAME_HOOKS_SAVE_BYTES_H

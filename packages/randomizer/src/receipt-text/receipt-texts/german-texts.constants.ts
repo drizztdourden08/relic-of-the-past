@@ -22,6 +22,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',
     anotherPlayer: 'jemand anderen',
+    anotherSender: 'Jemand anderes',
   },
   flavours: {
     'small-key': {

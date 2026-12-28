@@ -18,6 +18,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     sentItem: '{item} sent to {player}!',
     sentAlone: 'Sent to {player}!',
     anotherPlayer: 'another player',
+    anotherSender: 'Another player',
   },
   flavours: {
     'small-key': {

@@ -169,6 +169,7 @@
   "check-kind.shop-slot": "Winkelplek",
   "check-kind.pond-slot": "Vijverplek",
   "notice.item-received": "{item} ontvangen van {player}",
+  "notice.item-received-server": "{item} ontvangen van de server",
   "notice.item-sent": "{item} verstuurd naar {player}",
   "notice.own-check": "Je hebt je eigen voorwerp gevonden: {item}",
   "notice.other-found": "{player} heeft het eigen voorwerp gevonden: {item}",

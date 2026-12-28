@@ -6,6 +6,7 @@ const trackerState: TrackerState = {
   inventoryListeners: new Set(),
   unknownItemListeners: new Set(),
   completedChecksListeners: new Set(),
+  checksRetakenListeners: new Set(),
   eventStatusListeners: new Set(),
   currentInventory: new Set(),
   currentCompletedChecks: new Set(),

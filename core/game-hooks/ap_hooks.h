@@ -105,6 +105,10 @@ void GameHook_LinkDied(void);
 uint16 WasmGetApReceivedIndex(void);
 void WasmSetApReceivedIndex(uint16 n);
 
+// Read and write how many items past the index the file took already (SRM_AP_TAKEN_AHEAD).
+uint8 WasmGetApTakenAhead(void);
+void WasmSetApTakenAhead(uint8 n);
+
 // Read and write the online room hash (SRM_AP_ROOM_HASH, save_bytes.h).
 uint32 WasmGetApRoomHash(void);
 void WasmSetApRoomHash(uint32 hash);
