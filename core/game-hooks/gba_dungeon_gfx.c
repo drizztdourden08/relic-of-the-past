@@ -91,6 +91,24 @@ void GbaAlttp_ApplyAnimatedTiles(void) {
     memcpy(&g_ram[kFrameBase + frame * kFrameBytes], frames.ptr + frame * kFrameBytes, kFrameBytes);
 }
 
+enum { kBgPaletteBytes = 6 * 16 * sizeof(uint16), kSpriteSets = 3, kSpriteSetWords = 7 };
+
+/* The three sprite palette sets of the room's header palette, as the cartridge's palette table
+   lists them. Its set numbers are the base game's, so the engine's own loaders read them; the
+   engine has no entry for this dungeon's header palettes and would pick sets of another place. */
+static void LoadSpritePaletteSets(const uint8 *sets) {
+  size_t first_sets = kPalette_SpriteAux3_SIZE / (kSpriteSetWords * sizeof(uint16));
+  size_t other_sets = kPalette_SpriteAux1_SIZE / (kSpriteSetWords * sizeof(uint16));
+  if (sets[0] >= first_sets || sets[1] >= other_sets || sets[2] >= other_sets)
+    return;
+  palette_sp0l = sets[0];
+  palette_sp5l = sets[1];
+  palette_sp6l = sets[2];
+  Palette_Load_Sp0L();
+  Palette_Load_Sp5L();
+  Palette_Load_Sp6L();
+}
+
 void GbaAlttp_ApplyDungeonPalette(void) {
   // Indoors-gated: this runs at the tail of the shared palette load, which also feeds the
   // overworld, and the room id still reads as ours after leaving, so a room-only test would
@@ -103,10 +121,12 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   if (index < 0)
     return;
   MemBlk palette = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetBgPalettes), index);
-  if (palette.size != 6 * 16 * sizeof(uint16))
+  if (palette.size < kBgPaletteBytes)
     return;
-  memcpy(main_palette_buffer + 32, palette.ptr, palette.size);
-  memcpy(aux_palette_buffer + 32, palette.ptr, palette.size);
+  if (palette.size >= kBgPaletteBytes + kSpriteSets)
+    LoadSpritePaletteSets(palette.ptr + kBgPaletteBytes);
+  memcpy(main_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
+  memcpy(aux_palette_buffer + 32, palette.ptr, kBgPaletteBytes);
   GbaAlttp_ApplyRoomSpriteRows(palette.ptr);
   /* The fixtures' sprite rows, captured from the cartridge alongside the background rows. */
   MemBlk objs = GbaAlttp_RoomHasFixtures() ? GbaAlttpAsset(kGbaAssetObjPalettes)

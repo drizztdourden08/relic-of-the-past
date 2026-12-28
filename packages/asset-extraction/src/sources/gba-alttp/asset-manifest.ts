@@ -8,7 +8,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomSecrets', description: 'Per-room native secret/item spawn list, sentinel-terminated.' },
   { name: 'kGbaPalaceBgGfxSnes4bpp', description: 'Background tile graphics, converted to SNES planar 4bpp.' },
   { name: 'kGbaPalacePaletteIds', description: 'Distinct background palette ids referenced by any palace room.' },
-  { name: 'kGbaPalaceBgPalettes', description: 'Background palette color data, one entry per id above.' },
+  { name: 'kGbaPalaceBgPalettes', description: 'Per room: the background palette colours, then the three sprite palette set numbers of the room header palette.' },
   { name: 'kGbaPalaceEnemyBlocksets', description: 'Enemy blockset id per sprite tileset.' },
   { name: 'kGbaPalaceSpriteTilesets', description: 'Sprite sheet id list per enemy tileset.' },
   { name: 'kGbaPalaceSpriteSheetIds', description: 'Native sheet id per extracted sprite sheet.' },
@@ -40,6 +40,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomTileAttributes', description: 'Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.' },
   { name: 'kGbaPalaceRoomBgGfxPatches', description: 'Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.' },
   { name: 'kGbaPalaceRoomSpritePalettes', description: 'Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.' },
+  { name: 'kGbaPalaceRoomObjects', description: 'What the cartridge keeps per room beside the baked map: the floor byte, the layout byte that sets the camera, then each object as layer and subtype, id, column, row.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

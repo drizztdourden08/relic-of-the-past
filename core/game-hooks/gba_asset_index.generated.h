@@ -16,7 +16,7 @@ enum {
   kGbaAssetRoomSecrets,  // kGbaPalaceRoomSecrets: Per-room native secret/item spawn list, sentinel-terminated.
   kGbaAssetBgGfxSnes4bpp,  // kGbaPalaceBgGfxSnes4bpp: Background tile graphics, converted to SNES planar 4bpp.
   kGbaAssetPaletteIds,  // kGbaPalacePaletteIds: Distinct background palette ids referenced by any palace room.
-  kGbaAssetBgPalettes,  // kGbaPalaceBgPalettes: Background palette color data, one entry per id above.
+  kGbaAssetBgPalettes,  // kGbaPalaceBgPalettes: Per room: the background palette colours, then the three sprite palette set numbers of the room header palette.
   kGbaAssetEnemyBlocksets,  // kGbaPalaceEnemyBlocksets: Enemy blockset id per sprite tileset.
   kGbaAssetSpriteTilesets,  // kGbaPalaceSpriteTilesets: Sprite sheet id list per enemy tileset.
   kGbaAssetSpriteSheetIds,  // kGbaPalaceSpriteSheetIds: Native sheet id per extracted sprite sheet.
@@ -48,6 +48,7 @@ enum {
   kGbaAssetRoomTileAttributes,  // kGbaPalaceRoomTileAttributes: Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.
   kGbaAssetRoomBgGfxPatches,  // kGbaPalaceRoomBgGfxPatches: Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.
   kGbaAssetRoomSpritePalettes,  // kGbaPalaceRoomSpritePalettes: Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.
+  kGbaAssetRoomObjects,  // kGbaPalaceRoomObjects: What the cartridge keeps per room beside the baked map: the floor byte, the layout byte that sets the camera, then each object as layer and subtype, id, column, row.
   kGbaAlttpAssetCount,
 };
 // clang-format on

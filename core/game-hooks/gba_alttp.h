@@ -33,6 +33,9 @@ void GbaAlttp_PinCameraBounds(void);
 bool GbaAlttp_LoadBakedRoom(void);
 bool GbaAlttp_IsBakedRoomActive(void);
 bool GbaAlttp_SkipAttrLoadForVoidRoom(void);
+/* The dark room whose middle layer is a black sheet with the lamp cones cut out; kept each frame. */
+bool GbaAlttp_IsDarkMaskRoom(void);
+void GbaAlttp_KeepDarkMaskRoom(void);
 void GbaAlttp_ApplyBakedAttrOverlay(void);
 void GbaAlttp_MirrorWaterRoomCollision(void);
 void GbaAlttp_ArmTeleportArrival(uint8 entering_left);
@@ -66,6 +69,12 @@ void GbaAlttp_ApplyAnimatedTiles(void);
    room's torches from it - the object pass the baked path returns before ever reaching. */
 void GbaAlttp_AppendTorchData(void);
 void GbaAlttp_RegisterBakedTorches(uint16 room);
+/* The cartridge's layout byte for a baked room: which quarters the camera treats as one. */
+uint8 GbaAlttp_BakedRoomLayout(uint16 room);
+/* Fill the engine's stair table from the objects the cartridge lists for a baked room. */
+void GbaAlttp_RegisterBakedStairs(uint16 room);
+/* A north or south door whose grid neighbour is not a palace room goes where the room's header says. */
+void GbaAlttp_RetargetVerticalDoor(bool up);
 uint16 GbaAlttp_TorchDataOffset(uint16 offset);
 
 /* Is one of the loaded room's torches burning, and how fast its water animates as a result. */

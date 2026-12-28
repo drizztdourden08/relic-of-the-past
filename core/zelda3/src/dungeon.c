@@ -2129,6 +2129,7 @@ void Dungeon_StartInterRoomTrans_Up() {
       Dungeon_AdjustAfterSpiralStairs();
     }
     BYTE(dungeon_room_index) -= 0x10;
+    GbaAlttp_RetargetVerticalDoor(true);
     submodule_index = 2;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
@@ -2164,6 +2165,7 @@ void Dungeon_StartInterRoomTrans_Down() {
       Dungeon_AdjustAfterSpiralStairs();
     }
     BYTE(dungeon_room_index) += 16;
+    GbaAlttp_RetargetVerticalDoor(false);
     submodule_index = 2;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
@@ -6563,6 +6565,7 @@ void Module07_Dungeon() {  // 8287a2
   if (!is_standing_in_doorway)
     Dungeon_TryScreenEdgeTransition();
 skip:
+  GbaAlttp_KeepDarkMaskRoom();
   OrientLampLightCone();
 
   int bg2x = BG2HOFS_copy2;
