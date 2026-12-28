@@ -58,7 +58,7 @@ static const uint8 *Gatekeeper(void) {
 
 static uint16 TextOf(const uint8 *record, int which) {
   const uint8 *word = record + kTextWords + which * 2;
-  return (uint16)(word[0] | word[1] << 8);
+  return GbaAlttpCartridgeLine((uint16)(word[0] | word[1] << 8));
 }
 
 static uint16 Price(const uint8 *record) {
@@ -168,6 +168,6 @@ void GbaAlttp_ShowNameCard(void) {
   uint16 card = ((const uint16 *)cards.ptr)[count - 1];
   if (card == kNeverFinished)
     return;
-  dialogue_message_index = card;
+  dialogue_message_index = GbaAlttpCartridgeLine(card);
   Main_ShowTextMessage();
 }

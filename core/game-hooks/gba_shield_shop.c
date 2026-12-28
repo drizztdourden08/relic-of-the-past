@@ -57,6 +57,10 @@ static uint16 SaleWord(const uint8 *sale, int at) {
   return (uint16)(sale[at] | sale[at + 1] << 8);
 }
 
+static uint16 SaleText(const uint8 *sale, int at) {
+  return GbaAlttpCartridgeLine(SaleWord(sale, at));
+}
+
 void GbaAlttpShieldTaken(uint8 level) {
   if (level == kMirrorShieldLevel)
     GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten, true);
@@ -101,7 +105,7 @@ static void Sale_Run(int k, const uint8 *sale, bool is_mirror) {
   if (ShopItem_CheckForAPress(k)) {
     bool refused = link_shield_type > sale[kSaleHighestShield];
     if (refused || !ShopItem_HandleCost(sale[kSalePrice])) {
-      Sprite_ShowMessageUnconditional(SaleWord(sale, refused ? kSaleRefuseText : kSaleShortText));
+      Sprite_ShowMessageUnconditional(SaleText(sale, refused ? kSaleRefuseText : kSaleShortText));
       ShopItem_PlayBeep(k);
       return;
     }
@@ -110,7 +114,7 @@ static void Sale_Run(int k, const uint8 *sale, bool is_mirror) {
       GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagMirrorShieldEaten, false);
     item_receipt_method = 0;
     Link_ReceiveItem(sale[kSaleItem], 0);
-    Sprite_ShowMessageUnconditional(SaleWord(sale, kSaleReceiptText));
+    Sprite_ShowMessageUnconditional(SaleText(sale, kSaleReceiptText));
     ShopKeeper_RapidTerminateReceiveItem();
   }
   sprite_flags4[k] = 0x1c;

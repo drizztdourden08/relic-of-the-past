@@ -41,6 +41,8 @@ bool GbaAlttpGatekeeperOffer(uint16 *entry, int *named_price, int *asked_price);
 
 /** Serves the gatekeeper's offer with the asked price when it is not the named one. */
 void GbaAlttpServeGatekeeperOffer(MemBlk *text);
+/* The index to show for a message number of the cartridge (gba_dialogue.c). */
+uint16 GbaAlttpCartridgeLine(uint16 entry);
 
 /** True for the first byte of a two-byte letter of a Japanese set. */
 bool GbaAlttpTextIsWideLead(uint8 c);

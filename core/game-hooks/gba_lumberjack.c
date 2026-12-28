@@ -112,14 +112,14 @@ int GbaAlttpRiddleCatchCooldown(void) {
 }
 
 static uint16 TextOf(const uint8 *record, int which) {
-  return WordAt(record + kTextWords + which * 2);
+  return GbaAlttpCartridgeLine(WordAt(record + kTextWords + which * 2));
 }
 
 static uint16 RiddleText(int riddle) {
   MemBlk texts = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRiddleQuest), kRiddleTextsEntry);
   if (riddle < 1 || (size_t)riddle * 2 > texts.size)
     return 0;
-  return WordAt(texts.ptr + (riddle - 1) * 2);
+  return GbaAlttpCartridgeLine(WordAt(texts.ptr + (riddle - 1) * 2));
 }
 
 // His parts use tiles the room's own sprite sheets hold other art for. They are written

@@ -25,6 +25,8 @@ const ownersOf = (items: ReadonlyMap<LocationKey, ForeignItem>): ForeignOwners =
 const shownItem = (entry: ForeignItem | undefined): ForeignItem | undefined =>
   (entry !== undefined && streamerModeOn() ? { ...entry, owner: undefined } : entry);
 
+const shownPlayerOf = (player: string): string | undefined => (streamerModeOn() ? undefined : player);
+
 const rotpApForeignHooks = async (placement: Placement, ctx: ApplyContext): Promise<ForeignHooks> => {
   if (ctx.foreign === undefined) return {};
   const items = foreignItemsOf(placement, ctx.foreign);
@@ -32,9 +34,10 @@ const rotpApForeignHooks = async (placement: Placement, ctx: ApplyContext): Prom
   stopScoutedTexts();
   const coreTookPictures = items.size > 0 && await applyForeignIcons(TAG);
   const foreignItemOf: ForeignItemOf = (location) => shownItem(items.get(location));
+  const hooks = { foreignItemOf, shownPlayerOf };
   return coreTookPictures
-    ? { foreignItemOf, foreignIconIdOf: (location: LocationKey) => foreignIconIdOfGame(items.get(location)?.game) }
-    : { foreignItemOf };
+    ? { ...hooks, foreignIconIdOf: (location: LocationKey) => foreignIconIdOfGame(items.get(location)?.game) }
+    : hooks;
 };
 
 export { rotpApForeignHooks };

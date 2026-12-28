@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind types */
-import type { AccessibilityMode, CapacityBonusSetting, CapacityProfile, DifficultySetting, DungeonItemMode, ProgressiveModeSetting, ProgressiveSetting, RetroBowSetting, OptionValue, PondProfiles, ShopScope, StoryGateSetting } from '@rotp/randomizer';
+import type { AccessibilityMode, CapacityBonusSetting, CapacityProfile, DifficultySetting, DungeonItemMode, HintsMode, ProgressiveModeSetting, ProgressiveSetting, RetroBowSetting, OptionValue, PondProfiles, ShopScope, StoryGateSetting } from '@rotp/randomizer';
 import type { ItemPowerSetting } from '@rotp/game-core';
 
 interface RandomizerOptionChoices {
@@ -15,6 +15,7 @@ interface RandomizerOptionChoices {
   shopPrices: Readonly<Record<string, OptionValue>>;
   shufflePrizes: boolean;
   fluteDigSpot: boolean;
+  hints: HintsMode;
   diggingGame: boolean;
   fourSwordPalace: boolean;
   capacityEnabled: boolean;

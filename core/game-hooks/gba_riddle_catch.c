@@ -43,7 +43,7 @@ static uint16 Prompt(int index) {
   MemBlk prompts = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRiddleQuest), kPromptsEntry);
   if ((size_t)index * 2 + 1 >= prompts.size)
     return 0;
-  return (uint16)(prompts.ptr[index * 2] | prompts.ptr[index * 2 + 1] << 8);
+  return GbaAlttpCartridgeLine((uint16)(prompts.ptr[index * 2] | prompts.ptr[index * 2 + 1] << 8));
 }
 
 static bool Paused(void) {

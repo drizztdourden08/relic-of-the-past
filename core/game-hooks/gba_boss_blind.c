@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_boss.h"
+#include "gba_alttp_internal.h"
 
 #include "src/variables.h"
 #include "src/misc.h"
@@ -147,7 +148,7 @@ static void WaitForTalk(int k) {
     Sprite_HaltAllMovement();
   if (!PlayerInBox(k, kTalkBox) || !(filtered_joypad_L & kButtonA))
     return;
-  Sprite_ShowMessageUnconditional(kTalkMessageCode - kMessageCodeBias);
+  Sprite_ShowMessageUnconditional(GbaAlttpCartridgeLine(kTalkMessageCode - kMessageCodeBias));
   sprite_C[k] = kStateShutDoors;
 }
 

@@ -1,10 +1,9 @@
 /* @layer bridge-wasm @kind logic */
+import { foreignNameOf } from '../receipt-text/foreign-name';
 import { primary } from '../receipt-text/highlight-markup/primary';
-import { drawableLines, ENGLISH_VOICE, fillText, itemText, playerText } from '../receipt-text/receipt-voice';
+import { drawableLines, ENGLISH_VOICE, fillText, playerText } from '../receipt-text/receipt-voice';
 import type { ReceiptLine } from '@rotp/game-core';
-import {
-  CHARACTER_CUTS, ELLIPSIS, GAMES_WITH_RECORDED_NAMES, NAME_TAIL, TRANSLATED_NAME_TAIL,
-} from './foreign-item-line.constants';
+import { CHARACTER_CUTS, ELLIPSIS, NAME_TAIL, TRANSLATED_NAME_TAIL } from './foreign-item-line.constants';
 import type { ReceiptVoice } from '../receipt-text/receipt-voice';
 import type { ForeignItem } from './foreign-item-line.type';
 
@@ -17,17 +16,11 @@ const shortenedNames = (item: string, tail: RegExp): string[] => {
   return unique.sort((a, b) => b.length - a.length).map((name) => `${name}${ELLIPSIS}`);
 };
 
-const foreignNameOf = (foreign: ForeignItem | undefined, voice: ReceiptVoice): string => {
-  const item = foreign?.item?.trim() ?? '';
-  if (GAMES_WITH_RECORDED_NAMES.has(foreign?.game ?? '')) return itemText(item, voice);
-  return voice.spell?.(item) ?? item;
-};
-
 const foreignItemLine = (foreign: ForeignItem | undefined, voice: ReceiptVoice = ENGLISH_VOICE): ReceiptLine => {
   const { sentAlone, sentItem } = voice.texts.arrivals;
   const player = playerText(foreign?.owner, voice);
   const alone = fillText(sentAlone, { player });
-  const item = foreignNameOf(foreign, voice);
+  const item = foreignNameOf(foreign?.item, foreign?.game, voice);
   if (item === '') return alone;
   const tail = voice.language === 'en' ? NAME_TAIL : TRANSLATED_NAME_TAIL;
   const named = [item, ...shortenedNames(item, tail)].map((name) => fillText(sentItem, { item: primary(name), player }));
