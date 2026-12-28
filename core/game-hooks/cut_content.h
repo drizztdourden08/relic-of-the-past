@@ -74,8 +74,14 @@ enum {
 };
 uint8 CutText_CommandByte(uint8 cmd);
 
-// The wanted sign's caption (cut_wanted_sign.c): takes the loaded text's end and returns the new one.
+// The wanted sign's caption (cut_wanted_sign.c) and the Japanese layout of a Hylian text
+// (cut_hylian_glyphs.c): each takes the loaded text's end and returns the new one.
 uint8 *CutWantedSign_Caption(uint8 *end);
+uint8 *CutHylian_Layout(uint8 *end);
+
+// The large glyph that stands for letter |c| of a Hylian text and the font to take it from, or -1
+// (cut_hylian_glyphs.c). Asked by GameHook_DialogWideGlyph.
+int CutHylian_Glyph(int c, MemBlk *font);
 
 // Draws the skull statues of the room being loaded (cut_skull_statue.c). Call site: dungeon.c,
 // Dungeon_LoadRoom.

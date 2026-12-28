@@ -2,8 +2,9 @@
 // The message load's one seam for the cut content options that change a loaded text.
 //
 // Text_LoadCharacterBuffer expands a message into the text buffer and then ends it. Right before the
-// end goes in, the options below see the loaded text and may add to it: the wanted sign's caption
-// (cut_wanted_sign.c). Each one tests its own gate and its own message, and hands the end back
+// end goes in, the options below see the loaded text and may write another one or add to it: the
+// wanted sign's caption (cut_wanted_sign.c) and the Japanese layout of the Hylian tablets
+// (cut_hylian_glyphs.c). Each one tests its own gate and its own message, and hands the end back
 // unmoved when it does not apply, so with every option off the buffer is the vendored one.
 #include "game_hooks_internal.h"
 #include "cut_content.h"
@@ -27,5 +28,6 @@ uint8 CutText_CommandByte(uint8 cmd) {
 // End of the message load (messaging.c, Text_LoadCharacterBuffer): |end| is where the loaded text
 // stops. Returns where it stops now.
 uint8 *GameHook_CutContentText(uint8 *end) {
+  end = CutHylian_Layout(end);
   return CutWantedSign_Caption(end);
 }
