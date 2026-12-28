@@ -8,4 +8,5 @@ export type {
   ChoiceReceiptLine,
   ReceiptLine,
   SpeechReceiptLine,
+  SpeechStyle,
 } from './receipt-line.type';

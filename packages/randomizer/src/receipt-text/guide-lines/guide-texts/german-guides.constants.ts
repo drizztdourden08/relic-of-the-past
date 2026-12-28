@@ -1,0 +1,59 @@
+/* @layer shared-game @kind data */
+import type { GuideTexts } from './guide-texts.type';
+
+const GERMAN_GUIDES: GuideTexts = {
+  maidenGoOn: [
+    ['Dank dir bin ich den Klauen der bösen Monster entkommen. Ich danke dir.'],
+    ['Allein konnte Ganon das Siegel der Weisen nicht brechen. Darum benutzte er den Zauberer Agahnim.'],
+    ['Mit unserer Kraft brach er das Siegel und schloss uns in diese Kristalle ein.'],
+    ['Aber dass du so weit kommst, hat Ganon nicht erwartet. Geh weiter und gib nicht auf. Bitte beeile dich.'],
+  ],
+  maidenTower: [
+    ['Danke, dass du so weit gekommen bist, um mich zu retten. Du bist wirklich der Held der Legende.'],
+    ['Ganon wartet in seinem Turm. Er will durch das Tor zwischen den beiden Welten gehen.'],
+    ['Ist er einmal in der Lichtwelt, hält ihn niemand mehr auf. In dieser Welt kannst du ihn noch finden.'],
+    ['Erfülle, was die Barriere verlangt, und geh an diesen Ort: {tower}. Wir brechen sie mit unserer Kraft.'],
+  ],
+  sageTest: [
+    ['Gut. Zur Probe: Kannst du mir das hier bringen: {pendant}? Es liegt an diesem Ort: {dungeon}.'],
+    ['Bringst du es her, erzähle ich dir mehr von der Legende und gebe dir etwas dafür.'],
+    ['Nun mach dich auf den Weg.'],
+  ],
+  sageTestAnywhere: [
+    ['Gut. Zur Probe: Kannst du das hier finden und mir bringen: {pendant}?'],
+    ['Dann erzähle ich dir mehr von der Legende und gebe dir etwas dafür.'],
+  ],
+  sageTestPalace: [
+    ['Gut. Zur Probe: Kannst du das Böse an diesem Ort besiegen: {dungeon}?'],
+    ['Dann erzähle ich dir mehr von der Legende und gebe dir etwas dafür.'],
+  ],
+  sageThanks: [
+    ['Oh. Du hast das Böse an diesem Ort besiegt: {dungeon}. Nun erzähle ich dir mehr von der Legende.'],
+    ['Vor langer Zeit schützten die Ritter von Hyrule die Königsfamilie und bewachten die Amulette.'],
+    ['Die meisten fielen im großen Krieg. Unter ihren Nachkommen muss ein Held erscheinen.'],
+    ['Ich verstehe. Ich glaube dir. Geh und finde die Amulette. Und nimm das hier mit.'],
+  ],
+  sageDarkWorld: [
+    ['Ich bin es, Sahasrahla. Ich spreche durch Telepathie über die Leere hinweg zu dir.'],
+    ['Dieser Ort war das Goldene Land, doch eine böse Macht machte daraus die Schattenwelt.'],
+    ['Um die Lichtwelt zu retten, musst du die Goldene Macht zurückholen und die sieben Mädchen befreien.'],
+    ['Sie sitzen in Dungeons voller Monster und Fallen. Suche in beiden Welten nach ihnen.'],
+    ['Nur auf dich kann ich zählen. Bitte erfülle den Wunsch eines alten Mannes.'],
+  ],
+  sagePearl: [
+    ['Aber ich spüre, wie hilflos du bist. Bevor du weitergehst, finde das hier: {item}.'],
+    ['Es schützt dich vor dem Zauber der Schattenwelt, damit du deine Gestalt behältst.'],
+  ],
+  sageCave: [['An diesem Ort ist etwas versteckt: {place}. Geh und hol es dir.']],
+  tileTreasure: [
+    ['Ich bin es, Sahasrahla. Berührst du diese Tafeln, kann ich durch Telepathie zu dir sprechen.'],
+    ['Ein Hinweis: In diesem Palast sind Schätze versteckt. Suche nach allen.'],
+  ],
+  tilePearl: [
+    ['Ich bin es, Sahasrahla, der Älteste. Hast du das hier: {item}? Wenn nicht, suche danach.'],
+    ['Wer es trägt, behält in der Schattenwelt seine Gestalt. Vergiss es nicht.'],
+  ],
+  tileZelda: [['Kannst du mich hören? Ich bin es, Zelda. Ich weiß, du gibst dein Bestes, aber bitte beeile dich...']],
+};
+
+export { GERMAN_GUIDES };
