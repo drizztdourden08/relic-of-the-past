@@ -1,12 +1,11 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
-import type { NoticeEntry } from '@drizztdourden08/brock-randomizer/archipelago';
-import { useShownToastsStore } from '@app/stores/shown-toasts-store';
-import type { CheckToastEntry } from '../CheckToasts.type';
+import { NOTHING_SHOWN, useShownToastsStore } from '@app/stores/shown-toasts-store';
+import type { ShownToastsStore } from '@app/stores/shown-toasts-store';
 
-const usePublishToasts = (checks: readonly CheckToastEntry[], notices: readonly NoticeEntry[]): void => {
-  useEffect(() => useShownToastsStore.setState({ checks, notices }), [checks, notices]);
-  useEffect(() => () => useShownToastsStore.setState({ checks: [], notices: [] }), []);
+const usePublishToasts = ({ checks, notices, shown }: ShownToastsStore): void => {
+  useEffect(() => useShownToastsStore.setState({ checks, notices, shown }), [checks, notices, shown]);
+  useEffect(() => () => useShownToastsStore.setState(NOTHING_SHOWN), []);
 };
 
 export { usePublishToasts };

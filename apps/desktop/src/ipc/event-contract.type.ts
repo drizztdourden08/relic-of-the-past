@@ -8,6 +8,7 @@ interface EventContract extends StreamViewsEventContract {
   'assets:marked': () => void;
   'lan:sighting': (sighting: LanSighting) => void;
   'documents:failed': () => void;
+  'bxel:saved': (folder: string, fileName: string) => void;
 }
 
 export type { EventContract };

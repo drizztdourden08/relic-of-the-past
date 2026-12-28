@@ -1,0 +1,38 @@
+/* @layer bridge-wasm @kind types */
+type CastKind = 'sprite' | 'follower' | 'credits' | 'intro' | 'item';
+
+type SpriteTablePlace = { indoors: boolean; index: number };
+
+type SpriteTableCast = { kind: CastKind; id: number; target: number; subtype?: number; place?: SpriteTablePlace };
+
+type SpriteTableCell = { target: number; sheet: number; tile: number; pixels: Uint8Array };
+
+type SpriteTablePalette = { target: number; row: number; followsGame: boolean; colors: number[] };
+
+type SpriteTableIcon = { words: number[]; colors: number[]; cells: Uint8Array[] };
+
+type SpriteTable = {
+  casts: SpriteTableCast[];
+  cells: SpriteTableCell[];
+  palettes: SpriteTablePalette[];
+  icons: SpriteTableIcon[];
+};
+
+type SpriteTableProblem =
+  | 'too-many-targets'
+  | 'too-many-casts'
+  | 'too-many-cells'
+  | 'too-many-palettes'
+  | 'too-many-icons'
+  | 'bad-cast'
+  | 'bad-cell'
+  | 'bad-palette'
+  | 'bad-icon'
+  | 'refused';
+
+type SpriteReplaceProbe = { active: boolean; slots: number; banks: number; dropped: number; loaded: boolean; gateOpen: boolean; iconTiles: number };
+
+export type {
+  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
+  SpriteTableProblem,
+};

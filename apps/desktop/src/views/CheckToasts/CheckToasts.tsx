@@ -1,24 +1,25 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
-import { shownItemOf } from '@rotp/game-data';
-import { CheckCard } from '@app/compounds/ChecksTracker';
 import { CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF } from '@app/views/ChecksWidget/ChecksWidget.constants';
 import { useSettings, useWidgetPref } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
 import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
+import { inShownOrder } from './behavior/in-shown-order';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
 import { usePublishToasts } from './behavior/usePublishToasts';
 import { useRunContext } from './behavior/useRunContext';
 import { useShownNotices } from './behavior/useShownNotices';
 import { useTrackerOpen } from './behavior/useTrackerOpen';
+import { useVisibleNotices } from './behavior/useVisibleNotices';
+import { CheckMomentToast } from './sub-components/CheckMomentToast';
 import { LayoutNotices } from './sub-components/LayoutNotices';
 import { OnlineNoticeToast } from './sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from './sub-components/PlayAreaNotice';
 import type { PlayAreaNoticeItem } from './sub-components/PlayAreaNotice.type';
 import { checkName } from '@app/game/record-text';
-import { TOAST_DURATION_MS } from './CheckToasts.constants';
+import { COMPACT_HEIGHT, MAX_VISIBLE, TOAST_DURATION_MS } from './CheckToasts.constants';
 import type { CheckToastsProps } from './CheckToasts.type';
 import './CheckToasts.css';
 
@@ -29,26 +30,15 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   const trackerOpen = useTrackerOpen();
   const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));
   const notices = useOnlineNoticeToasts();
-  usePublishToasts(entries, notices.entries);
   const shownNotices = useShownNotices(notices.entries);
   const run = useRunContext();
   const skin = useLayoutNotices(height);
 
-  const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.flatMap(({ id, check, paid }) => {
-    if (check.statusOnly) return [];
-    return [{
-      id,
-      label: checkName(check),
-      content: (
-        <Box className="check-toast">
-          <CheckCard
-            check={check} status="completed" item={shownItemOf({ check, run, receipt: paid })}
-            foreignItem={run.foreignItems?.get(check.id)}
-          />
-        </Box>
-      ),
-    }];
-  }), [entries, run]);
+  const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.map((moment) => ({
+    id: moment.id,
+    label: [moment.check, ...moment.more].map(checkName).join(', '),
+    content: <CheckMomentToast moment={moment} run={run} />,
+  })), [entries, run]);
 
   const noticeToasts: PlayAreaNoticeItem[] = useMemo(() => shownNotices.map(({ id, notice }) => ({
     id,
@@ -57,6 +47,8 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   })), [shownNotices]);
 
   const allToasts = useMemo(() => [...toasts, ...noticeToasts], [toasts, noticeToasts]);
+  const shown = useVisibleNotices(allToasts, Math.min(skin?.design.place.max ?? MAX_VISIBLE, MAX_VISIBLE));
+  usePublishToasts({ checks: entries, notices: notices.entries, shown });
   const { dismiss: dismissNotice } = notices;
   const dismissAny = useCallback((id: string) => {
     dismiss(id);
@@ -70,11 +62,11 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   }), [width, height, settings]);
 
   return (
-    <Box className="game-layer__picture check-toasts" style={style}>
-      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} run={run} onDismiss={dismissAny} />}
-      {!skin && allToasts.length > 0 && (
+    <Box className="game-layer__picture check-toasts" style={style} data-compact={height < COMPACT_HEIGHT || undefined}>
+      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} shown={shown} run={run} onDismiss={dismissAny} />}
+      {!skin && shown.length > 0 && (
         <Box className="play-area-notices">
-          {allToasts.map((item) => (
+          {inShownOrder(allToasts, shown).map((item) => (
             <PlayAreaNotice key={item.id} item={item} duration={TOAST_DURATION_MS} onDismiss={dismissAny} />
           ))}
         </Box>

@@ -5,6 +5,7 @@ import characterIcon from '@iconify-icons/lucide/person-standing';
 import languageIcon from '@iconify-icons/lucide/languages';
 import namesIcon from '@iconify-icons/lucide/tags';
 import hudIcon from '@iconify-icons/lucide/layout-dashboard';
+import spritesIcon from '@iconify-icons/lucide/ghost';
 import type { StoreKind } from '@rotp/hub-contracts';
 
 const STORE_KINDS: readonly StoreKind[] = ['music', 'character', 'language', 'names', 'hud'];
@@ -15,6 +16,7 @@ const KIND_LABELS: Record<StoreKind, string> = {
   language: 'language',
   names: 'names',
   hud: 'HUD',
+  sprites: 'sprites',
 };
 
 const KIND_PLURALS: Record<StoreKind, string> = {
@@ -23,6 +25,7 @@ const KIND_PLURALS: Record<StoreKind, string> = {
   language: 'Languages',
   names: 'Names packs',
   hud: 'HUDs',
+  sprites: 'Sprite packs',
 };
 
 const KIND_SECTIONS: Record<StoreKind, string> = {
@@ -31,6 +34,7 @@ const KIND_SECTIONS: Record<StoreKind, string> = {
   language: 'languages',
   names: 'names',
   hud: 'huds',
+  sprites: 'sprites',
 };
 
 const KIND_ICONS: Record<StoreKind, IconifyIcon> = {
@@ -39,6 +43,7 @@ const KIND_ICONS: Record<StoreKind, IconifyIcon> = {
   language: languageIcon,
   names: namesIcon,
   hud: hudIcon,
+  sprites: spritesIcon,
 };
 
 export { STORE_KINDS, KIND_LABELS, KIND_PLURALS, KIND_SECTIONS, KIND_ICONS };

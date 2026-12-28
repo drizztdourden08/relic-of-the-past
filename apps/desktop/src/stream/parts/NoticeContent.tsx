@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind component */
-import { Box } from '@drizztdourden08/tessera/primitives';
+import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { getCheck } from '@rotp/game-data';
 import type { ItemId } from '@rotp/game-data';
 import { CheckCard } from '@app/compounds/ChecksTracker';
@@ -7,7 +7,7 @@ import { OnlineNoticeToast } from '@app/views/CheckToasts/sub-components/OnlineN
 import type { NoticeContentProps } from '../stream.type';
 
 const NoticeContent = ({ notice }: NoticeContentProps) => {
-  const { card } = notice;
+  const { card, more = [] } = notice;
   if (!card) return <OnlineNoticeToast notice={notice} />;
 
   return (
@@ -18,6 +18,7 @@ const NoticeContent = ({ notice }: NoticeContentProps) => {
         item={(card.item ?? undefined) as ItemId | undefined}
         foreignItem={card.foreignItem ?? undefined}
       />
+      {more.map((line) => <Text key={line} className="check-toast__more">{line}</Text>)}
     </Box>
   );
 };

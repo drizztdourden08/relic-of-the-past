@@ -3,6 +3,7 @@ import { setSpritesBase, setSpritesRevision } from '@rotp/game-data';
 import { useSpriteAvailabilityStore } from '../stores/sprite-availability-store';
 import { log } from '../log-bus';
 import * as spritesStore from '../storage/sprites-store';
+import { shownSpriteSet } from './shown-sprite-set';
 import { ensureSpritesExtracted } from './ensure-sprites-extracted';
 
 const recordAvailability = async (romFile: string): Promise<number> => {
@@ -31,7 +32,7 @@ const extractInBackground = async (romFile: string): Promise<void> => {
 };
 
 const applySpritesForRom = async (romFile: string): Promise<void> => {
-  const base = await spritesStore.getSpritesBaseUrl(romFile);
+  const base = await spritesStore.getSpritesBaseUrl(shownSpriteSet.of(romFile));
   setSpritesBase(base);
   const count = await recordAvailability(romFile);
   const version = await spritesStore.readSpritesVersion(romFile);

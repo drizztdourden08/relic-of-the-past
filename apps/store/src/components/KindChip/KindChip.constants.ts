@@ -8,6 +8,7 @@ const KIND_TONES: Record<StoreKind, TagNormalColor> = {
   language: 'tertiary',
   names: 'neutral',
   hud: 'primary',
+  sprites: 'secondary',
 };
 
 export { KIND_TONES };

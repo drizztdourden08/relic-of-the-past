@@ -62,6 +62,7 @@ const sections: SectionDef[] = [
     title: msg('settings-graphics:section.appearance.title'),
     items: [
       { key: 'linkSprite', label: msg('settings-graphics:link-sprite.label'), description: msg('settings-graphics:link-sprite.description'), keywords: 'player sprite character appearance custom zspr' },
+      { key: 'spriteReplacement', label: msg('settings-graphics:sprite-replacement.label'), description: msg('settings-graphics:sprite-replacement.description'), keywords: 'sprite packs people enemies bosses items room doorway replace custom art rspr' },
     ],
   },
 ];

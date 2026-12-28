@@ -8,6 +8,7 @@ import { checkEntriesOf } from '../behavior/check-entries-of';
 import { checkRowsOf } from '../behavior/check-rows-of';
 import { groupDepth } from '../behavior/group-depth';
 import { treeNodeOf } from '../behavior/tree-node-of';
+import { useNameTails } from '../behavior/useNameTails';
 import { useTrackerShape } from '../behavior/useTrackerShape';
 import type { CheckRow, TrackerGroupTreeProps } from '../ChecksTracker.type';
 import { CheckRowView } from './CheckRowView';
@@ -31,6 +32,7 @@ const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
   const { narrow, short, columns } = useTrackerShape(listRef, groupDepth(node));
   const cards = viewMode === 'visual';
   const perRow = cards ? columns : 1;
+  const tails = useNameTails(node);
 
   const root = useMemo(() => treeNodeOf(node, {
     labelOf: ({ key, label }) => text(groupValueText(dimensionOf(key), label)),
@@ -38,8 +40,8 @@ const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
     rowsOf: (checks) => checkRowsOf(checkEntriesOf(checks, run, viewMode !== 'compact'), perRow),
   }), [node, text, run, viewMode, perRow, short]);
   const renderItem = useCallback(
-    (row: CheckRow) => <CheckRowView row={row} columns={perRow} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} />,
-    [perRow, statuses, eventStatus, viewMode, run],
+    (row: CheckRow) => <CheckRowView row={row} columns={perRow} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} tails={tails} />,
+    [perRow, statuses, eventStatus, viewMode, run, tails],
   );
   const handleExpanded = useCallback((next: readonly string[]) => {
     toggledKeys(expandedGroups ?? [], next).forEach((key) => onToggleGroup?.(key));

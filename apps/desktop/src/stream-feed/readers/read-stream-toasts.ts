@@ -6,6 +6,8 @@ import { inGameLanguage } from '@app/shell/game-locale';
 import { useShownToastsStore } from '@app/stores/shown-toasts-store';
 import type { ShownCheck } from '@app/stores/shown-toasts-store';
 import { checkNoticeValues } from '@app/views/CheckToasts/behavior/check-notice-values';
+import { inShownOrder } from '@app/views/CheckToasts/behavior/in-shown-order';
+import { momentLines } from '@app/views/CheckToasts/behavior/moment-lines';
 import { checkCardNow } from './check-card-now';
 import { CHECK_NOTICE_KIND, HIDDEN_NOTICE_KINDS } from '../stream-feed.constants';
 import { shownNotice } from './shown-notice';
@@ -21,16 +23,17 @@ const checkToast = (entry: ShownCheck, run: RunContext): StreamNotice => {
     parts: [{ text }],
     values: checkNoticeValues(entry, run),
     card: checkCardNow(check, run, paid),
+    more: momentLines(entry),
   };
 };
 
 const readStreamToasts = (): StreamNotice[] => {
-  const { checks, notices } = useShownToastsStore.getState();
-  if (checks.length === 0 && notices.length === 0) return [];
+  const { checks, notices, shown } = useShownToastsStore.getState();
+  if (shown.length === 0) return [];
   const run = shownRun();
   return inGameLanguage(() => [
-    ...checks.filter(({ check }) => !check.statusOnly).map((entry) => checkToast(entry, run)),
-    ...notices.filter(({ notice }) => !HIDDEN_NOTICE_KINDS.has(notice.kind)).map(shownNotice),
+    ...inShownOrder(checks, shown).map((entry) => checkToast(entry, run)),
+    ...inShownOrder(notices, shown).filter(({ notice }) => !HIDDEN_NOTICE_KINDS.has(notice.kind)).map(shownNotice),
   ]);
 };
 

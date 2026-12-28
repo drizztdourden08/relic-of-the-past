@@ -1,5 +1,5 @@
 /* @layer shared-storage @kind logic */
-import { NAMES_FILES, entryData, readZipDirectory } from '@rotp/hub-contracts';
+import { NAMES_FILES, bytesReader, entryData, readZipDirectory } from '@rotp/hub-contracts';
 import type { ZipEntry } from '@rotp/hub-contracts';
 import { NamesPackError } from './names-pack-error';
 import { MAX_NAMES_JSON_BYTES } from './names-pack.constants';
@@ -16,10 +16,7 @@ const opened = async <T>(work: Promise<T>): Promise<T> => {
 const isFile = ({ name }: ZipEntry, file: string): boolean => name.split('/').pop() === file;
 
 const readPackEntries = async (bytes: Uint8Array): Promise<PackEntries> => {
-  const source = {
-    bytes: bytes.length,
-    range: (start: number, length: number) => Promise.resolve(bytes.subarray(start, start + length)),
-  };
+  const source = bytesReader(bytes);
   const entries = await opened(readZipDirectory(source));
   const unpacked = entries.reduce((sum, entry) => sum + entry.bytes, 0);
   if (unpacked > MAX_NAMES_JSON_BYTES) throw new NamesPackError('too-large', 'This names pack is too large.');

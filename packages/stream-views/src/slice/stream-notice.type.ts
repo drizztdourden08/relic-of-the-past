@@ -12,6 +12,7 @@ interface StreamNotice {
   parts: readonly StreamNoticePart[];
   values?: HudNoticeValues;
   card?: StreamCard;
+  more?: readonly string[];
 }
 
 export type { StreamCard, StreamNotice, StreamNoticePart };

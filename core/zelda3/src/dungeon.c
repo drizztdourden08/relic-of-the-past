@@ -2431,6 +2431,7 @@ void Dungeon_PrepareNextRoomQuadrantUpload() {  // 80913f
     src += 224;
     p += 128 - 32;
   } while (p != 0x400);
+  GameHook_RoomPatchUpload(kUploadBgSrcs[ofs] / 2);
   dung_cur_quadrant_upload += 4;
   BYTE(nmi_load_target_addr) = kUploadBgDsts[ofs];
   nmi_subroutine_index = 1;

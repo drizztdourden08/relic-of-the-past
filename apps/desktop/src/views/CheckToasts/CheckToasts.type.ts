@@ -1,16 +1,20 @@
 /* @layer renderer-components @kind types */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import type { CheckRecord, ItemId } from '@rotp/game-data';
+import type { RunContext } from '@rotp/game-data';
+import type { ShownCheck } from '@app/stores/shown-toasts-store';
 
 interface CheckToastsProps {
   width: number;
   height: number;
 }
 
-interface CheckToastEntry {
-  id: string;
-  check: CheckRecord;
-  paid?: ItemId;
+type CheckToastEntry = ShownCheck;
+
+type FoundCheck = Omit<CheckToastEntry, 'more'>;
+
+interface CheckMomentToastProps {
+  moment: CheckToastEntry;
+  run: RunContext;
 }
 
 interface OnlineNoticeToastProps {
@@ -19,4 +23,4 @@ interface OnlineNoticeToastProps {
 
 type Translate = I18n['t'];
 
-export type { CheckToastEntry, CheckToastsProps, OnlineNoticeToastProps, Translate };
+export type { CheckMomentToastProps, CheckToastEntry, CheckToastsProps, FoundCheck, OnlineNoticeToastProps, Translate };

@@ -1,19 +1,29 @@
 /* @layer bridge-wasm @kind logic */
-import { getModule } from '@rotp/game-core';
+import type { CheckId } from '@rotp/game-data';
+import { getModule, wasStateJustLoaded } from '@rotp/game-core';
 import { log } from '../../../log-bus';
-import { readCompletedChecks, setsEqual, pollEventStatus, trackerState } from '@rotp/navigation';
+import { useGameUIStore } from '@app/stores/game-ui-store';
+import { keepPossessionProven, readCompletedChecks, setsEqual, pollEventStatus, trackerState } from '@rotp/navigation';
+import { isSeedArmed } from '@rotp/randomizer';
 import { notifyListeners } from './notify-listeners';
+import { FRESH_LOAD_MS } from './poll-room-flags.constants';
 import { trackedPlacement } from './tracked-placement';
 
 const ignoreRoomFlagReadFailure = (): void => undefined;
+
+const isSameFile = (): boolean => useGameUIStore.getState().mode !== 'title' && !wasStateJustLoaded(FRESH_LOAD_MS);
+
+const heldChecks = (now: Set<CheckId>, force: boolean): Set<CheckId> =>
+  (force || isSeedArmed() || !isSameFile() ? now : keepPossessionProven(trackerState.currentCompletedChecks, now));
 
 const pollRoomFlags = (force = false): void => {
   const mod = getModule();
   if (!mod) return;
 
   try {
-    const newCompleted = readCompletedChecks(mod, trackerState.currentInventory, trackedPlacement());
-    if (!newCompleted) return;
+    const read = readCompletedChecks(mod, trackerState.currentInventory, trackedPlacement());
+    if (!read) return;
+    const newCompleted = heldChecks(read, force);
     pollEventStatus(mod);
 
     if (force || !setsEqual(trackerState.currentCompletedChecks, newCompleted)) {
