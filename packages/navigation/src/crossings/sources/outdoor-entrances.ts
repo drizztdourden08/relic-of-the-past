@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScreenCrossing } from '@rotp/game-core';
 import { enrichEntrances, FALL_HOLE_ID_BASE } from '../../flood/overworld-entrances';
-import { noTarget, roomTarget } from '../resolve-target';
+import { entranceTarget, noTarget } from '../resolve-target';
 import { entranceRequirements } from '../availability';
 import { makeCrossing } from '../make-crossing';
 import type { CrossingPass } from '../crossings.type';
@@ -20,7 +20,7 @@ const outdoorEntranceCrossings = (pass: CrossingPass): ScreenCrossing[] => {
       kind: isHole ? 'hole' : 'entrance',
       origin: isHole ? 'fall-hole' : 'ow-entrance',
       tile: { row: entrance.gridRow, col: entrance.gridCol },
-      target: entrance.roomId !== 0 ? roomTarget(entrance.roomId) : noTarget(isHole ? 'pit' : 'entrance'),
+      target: entrance.roomId !== 0 ? entranceTarget(entrance.roomId, nativeId) : noTarget(isHole ? 'pit' : 'entrance'),
       edgeSig: `e${nativeId}`,
       requirements,
     }));

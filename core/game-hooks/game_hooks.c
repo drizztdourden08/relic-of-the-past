@@ -9,6 +9,7 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
   // can take back the ceremony state a second-blade receipt starts (progressive_grants.c).
   // A no-op unless a gated resolver armed it, so this precedes the notification gate.
   GameHook_ProgressiveAfterReceipt(item_id);
+  GameHook_SettleScriptedPay(item_id, method);
   // The receipt just created owns the armed one-shot message; a stale arm is dropped here
   // (receipt_messages.c). Precedes the notification gate for the same reason.
   GameHook_ReceiptMessageClaim();

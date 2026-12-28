@@ -262,7 +262,7 @@ int WasmGetRoomDoorInfo(int room_id) {
     uint8 dir = (uint8)(a & 3);
     uint8 pos = (uint8)((a >> 4) & 0xf);
     if (pos > 11) pos = 11;
-    uint8 type = (uint8)(a >> 8);
+    uint8 type = GameHook_RoomDoorLock((uint16)room_id, dir, (uint8)(a >> 8));
 
     const uint16 *tab = (dir == 0) ? kSimDoorOffs_Up : (dir == 1) ? kSimDoorOffs_Down
                                                    : (dir == 2)   ? kSimDoorOffs_Left

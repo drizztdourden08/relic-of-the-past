@@ -158,6 +158,7 @@ export { scanForRoom } from './logic/queries/palace-fallback/scan-for-room';
 export { progressTierLabel } from './logic/queries/progress-tier/progress-tier-label';
 export { progressTierOptions } from './logic/queries/progress-tier/progress-tier-options';
 export { screenForRoomIndex } from './logic/queries/room-screen';
+export { screenForEntrance } from './logic/queries/screen-for-entrance';
 export { screenBlockers } from './logic/queries/screen-validity/screen-blockers';
 export type { ScreenCandidate } from './logic/queries/screen-validity/screen-validity.type';
 export { variantBlockers } from './logic/queries/screen-validity/variant-blockers';
