@@ -34,4 +34,4 @@ interface HudMenuFrame { placed: PlacedNode[]; view: HudMenuView }
 
 interface HudQuickSource { quick: HudQuickMenu; data: HudMenuData; words?: HudWordsReader }
 
-export type { HudMenuElsewhere, HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuSource, HudMenuView, HudQuickSource };
+export type { HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuSource, HudMenuView, HudQuickSource };

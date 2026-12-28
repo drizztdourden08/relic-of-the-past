@@ -109,11 +109,15 @@ const clipOf = (value: Record<string, unknown>, path: string, issues: Issues): {
   return typeof value.clip === 'boolean' ? { clip: value.clip } : {};
 };
 
+const artFragment = ({ picture, texture }: StyleParts): HudBoxStyle => ({
+  ...(picture ? { picture } : {}),
+  ...(texture ? { texture } : {}),
+});
+
 const styleFragment = (parts: StyleParts): HudBoxStyle => {
-  const { background, border, radius, corner, shadow, outline, tint, frame, picture, texture } = parts;
+  const { background, border, radius, corner, shadow, outline, tint, frame } = parts;
   return {
-    ...(picture ? { picture } : {}),
-    ...(texture ? { texture } : {}),
+    ...artFragment(parts),
     ...(background !== undefined ? { background } : {}),
     ...(border ? { border } : {}),
     ...(radius !== undefined ? { radius } : {}),

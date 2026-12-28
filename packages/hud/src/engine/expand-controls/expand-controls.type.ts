@@ -26,5 +26,5 @@ interface ControlsPass {
 interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: { x: number; y: number; dpad: number } }
 
 export type {
-  ButtonPlace, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ExpandNode, HeldSpot,
+  ButtonPlace, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ExpandNode,
 };

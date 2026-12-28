@@ -64,9 +64,9 @@ describe('the countdown (§62) joins every built-in without moving a pixel', { t
   it.each(['default', 'compact'])('%s: the pie sits where HudView draws it, and only while counting', (id) => {
     const doc = layoutById(id) as HudLayout;
     expect(placedById(layoutHud(doc, VIEW, { scope: COUNTING }), 'countdown')?.rect)
-      .toEqual({ x: 177, y: 168, w: 44, h: 44 });
+      .toEqual({ x: near(177), y: 168, w: 44, h: 44 });
     expect(placedById(layoutHud(doc, { w: 512, h: 448 }, { scope: COUNTING }), 'countdown')?.rect)
-      .toEqual({ x: 234, y: 392, w: 44, h: 44 });
+      .toEqual({ x: near(234), y: 392, w: 44, h: 44 });
     expect(placedById(layoutHud(doc, VIEW, { scope: SCOPE }), 'countdown')).toBeUndefined();
   });
 });

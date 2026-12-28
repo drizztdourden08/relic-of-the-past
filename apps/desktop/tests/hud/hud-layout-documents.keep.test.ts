@@ -91,9 +91,7 @@ describe('a bad document fails loudly, at the line that is wrong', { tags: ['cri
 
   it('refuses a glyph that names both a position and a slot', () => {
     const errors = errorsOf(edited((doc) => {
-      const group = firstChildOf(bandOf(doc, 2), 'the first button group');
-      const cluster = firstChildOf(group, 'the first button cluster');
-      firstChildOf(cluster, 'the first button').element = { type: 'glyph', position: 'NORTH', slot: 1 };
+      firstChildOf(bandOf(doc, 2), 'the controller buttons').element = { type: 'glyph', position: 'NORTH', slot: 1 };
     }));
     expect(errors.some((e) => e.includes('either a position or a slot'))).toBe(true);
   });
