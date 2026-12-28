@@ -3,9 +3,9 @@ import { useT } from '@drizztdourden08/brock-react';
 import { Field, Select } from '@drizztdourden08/tessera/primitives';
 import { EMPTY_CHOICE, fromChoice, toChoice } from '@app/empty-choice';
 import { reloadMsuForProfile } from '@app/game/msu-pack-loader';
+import { playedLanguage } from '@app/profiles/played-language';
 import { updateProfile } from '@app/storage/profile-store';
 import { languageOptions } from '../../language-options';
-import { shownLanguage } from '../../shown-language';
 import type { ProfileEditSectionProps } from './profile-detail.type';
 
 const ProfilePackFields = (props: ProfileEditSectionProps) => {
@@ -16,7 +16,7 @@ const ProfilePackFields = (props: ProfileEditSectionProps) => {
     <>
       <Field label={t('data-manager:profile-manager.profile-pack-fields.language')}>
         <Select
-          value={shownLanguage(profile.language)}
+          value={playedLanguage(profile.language)}
           onChange={async (val) => {
             await updateProfile(profile.id, { language: val || null });
             onRefresh();

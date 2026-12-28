@@ -1,10 +1,30 @@
 /* @layer renderer-app @kind types */
+import type { LanguageSet, PackNames } from '@rotp/languages';
+
 type RecordKind = 'check' | 'screen' | 'item' | 'place';
 
 type NamedRecord = { readonly id: string; readonly name: string };
 
 type ActiveNames = ReadonlyMap<string, string>;
 
-type ActiveNamesSource = { locale: string; language: string | undefined; namePacks: readonly string[] };
+type RenamedWords = ReadonlyMap<string, string>;
 
-export type { ActiveNames, ActiveNamesSource, NamedRecord, RecordKind };
+type OriginalTextOf = (kind: RecordKind, id: string) => string | undefined;
+
+type ActiveNamesInput = {
+  locale: string;
+  set: LanguageSet | null;
+  packs: PackNames[];
+  originalOf: OriginalTextOf;
+};
+
+type ActiveNamesSource = {
+  locale: string;
+  language: string | undefined;
+  namePacks: readonly string[];
+  originalOf: OriginalTextOf;
+};
+
+export type {
+  ActiveNames, ActiveNamesInput, ActiveNamesSource, NamedRecord, OriginalTextOf, RecordKind, RenamedWords,
+};

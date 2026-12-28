@@ -30,7 +30,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
   const { pack: installed, packFor } = useInstalledKind('language', selected);
   const { confirmUninstall, uninstallError } = useConfirmUninstall(onDeleteConfirm);
   const { handleDelete, handleUninstalled } = useLanguageDelete({
-    selected, setSelected, refresh, packFor, confirmUninstall, onDeleteConfirm,
+    languages, selected, setSelected, refresh, packFor, confirmUninstall, onDeleteConfirm,
   });
 
   const { selectPack, namesPackFor, handlePackDelete, handlePackSaved, importing, revision } = useNamesPackActions({

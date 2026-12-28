@@ -2998,6 +2998,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:import.working': Record<never, never>;
     'data-manager:language-manager.delete-message': { name: string | number };
     'data-manager:language-manager.delete-title': Record<never, never>;
+    'data-manager:language-choice.source.custom': { base: string | number };
+    'data-manager:language-choice.source.hookshop': { base: string | number };
+    'data-manager:language-choice.source.patch': { base: string | number };
+    'data-manager:language-choice.source.rom': Record<never, never>;
+    'data-manager:language-manager.delete-in-use': { names: readonly string[]; fallback: string | number };
+    'data-manager:language-manager.fallback-done': { names: readonly string[]; fallback: string | number };
     'data-manager:language-manager.editor': Record<never, never>;
     'data-manager:language-manager.extracted': { name: string | number };
     'data-manager:language-manager.language-studio': Record<never, never>;
@@ -11257,6 +11263,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:deleteRom.title': Record<never, never>;
     'views-game-session:deleteRom.message': { romFile: string | number };
     'views-game-session:deleteRom.confirm': Record<never, never>;
+    'views-game-session:toast.languageGone': { name: string | number; profile: string | number; fallback: string | number };
+    'views-game-session:toast.languageUnbuilt': { name: string | number; fallback: string | number; reason: string | number };
     'views-game-session:toast.oldText': { reason: string | number };
     'views-game-session:toast.restartNeeded': Record<never, never>;
     'views-game-session:toast.enhancedFallback': Record<never, never>;

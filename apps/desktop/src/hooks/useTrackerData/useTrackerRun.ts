@@ -6,6 +6,7 @@ import type { RunContext } from '@rotp/game-data';
 import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
 import { useStreamerMode } from '../useStreamerMode';
+import { shownCheckTexts } from './shown-check-texts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
@@ -26,8 +27,9 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
       ? {
         kind: runKind, placedItems: placementView.itemByCheck,
         foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
+        shownTexts: shownCheckTexts,
       }
-      : { kind: runKind, liveItems }),
+      : { kind: runKind, liveItems, shownTexts: shownCheckTexts }),
     [placement, runKind, placementView, liveItems],
   );
 

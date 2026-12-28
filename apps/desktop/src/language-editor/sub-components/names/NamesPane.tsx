@@ -21,7 +21,7 @@ const NamesPane = (props: NamesPaneProps) => {
   const creation = useAddNameForm(view);
   const rows = useNoteRows(view);
   const editing = list.selectedKey !== null;
-  const unlinked = uses.lines.size === 0 && found !== null && found.size > 0;
+  const unlinked = pack.packed.size === 0 && uses.lines.size === 0 && found !== null && found.size > 0;
 
   return (
     <Box className="names-pane">
