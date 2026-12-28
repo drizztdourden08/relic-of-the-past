@@ -33,6 +33,9 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceObjPalettes', description: 'Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.' },
   { name: 'kGbaPalaceAnimatedTiles', description: 'Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
+  { name: 'kGbaPalaceRoomObjects', description: 'Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.' },
+  { name: 'kGbaPalaceRoomOverlays', description: "The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator." },
+  { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

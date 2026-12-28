@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "tile_detect.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
 #include "dungeon.h"
@@ -2024,6 +2025,8 @@ void Ancilla09_Arrow(int k) {  // 88a131
   Ancilla_MoveX(k);
   if (link_item_bow & 4 && !(frame_counter & 1))
     AncillaAdd_SilverArrowSparkle(k);
+  if (GbaAlttp_ArrowBreaksPot(k))
+    return;
   ancilla_S[k] = 255;
   if ((j = Ancilla_CheckSpriteCollision(k)) >= 0) {
     ancilla_x_vel[k] = ancilla_x_lo[k] - sprite_x_lo[j];

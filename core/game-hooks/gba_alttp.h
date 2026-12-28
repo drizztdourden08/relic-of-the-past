@@ -43,6 +43,15 @@ bool GbaAlttp_TeleportWalkTarget(uint8 *target);
 void GbaAlttp_TeleportArrivalDone(void);
 uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags);
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second);
+/* The tags and floor overlays this dungeon adds past the base game's tables. */
+void GbaAlttp_RunRoomTags(void);
+const uint8 *GbaAlttp_GetRoomOverlay(uint8 overlay);
+/* Count a baked room's pots and in-room stairs through the engine's own object routines. */
+void GbaAlttp_RegisterRoomObjects(uint16 room);
+/* An arrow breaks the pot under its tip. True when the arrow ended there. */
+bool GbaAlttp_ArrowBreaksPot(int k);
+/* True for a room of this dungeon whose pits hurt and return Link to the door. */
+bool GbaAlttp_IsHurtPitRoom(uint16 room);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);

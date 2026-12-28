@@ -2402,6 +2402,8 @@ uint16 Dungeon_GetTeleMsg(int room) {
 }
 
 bool Dungeon_IsPitThatHurtsPlayer() {
+  if (GbaAlttp_IsHurtPitRoom(dungeon_room_index))
+    return true;
   for (int i = kDungeonPitsHurtPlayer_SIZE / 2 - 1; i >= 0; i--) {
     if (kDungeonPitsHurtPlayer[i] == dungeon_room_index)
       return true;
@@ -4329,6 +4331,7 @@ void Dungeon_HandleRoomTags() {  // 81c2fd
     kDungTagroutines[dung_hdr_tag[0]](0);
     g_ram[14] = 1;
     kDungTagroutines[dung_hdr_tag[1]](1);
+    GbaAlttp_RunRoomTags();
   }
   flag_skip_call_tag_routines = 0;
 }
@@ -6896,7 +6899,9 @@ void Dungeon_PlayMusicIfDefeated() {  // 828bd7
 }
 
 void Module07_03_OverlayChange() {  // 828c05
-  const uint8 *overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
+  const uint8 *overlay_p = GbaAlttp_GetRoomOverlay(dung_overlay_to_load);
+  if (!overlay_p)
+    overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
   Dungeon_DrawRoomOverlay(overlay_p);
   int dst_pos = 0;
   for (;;) {
