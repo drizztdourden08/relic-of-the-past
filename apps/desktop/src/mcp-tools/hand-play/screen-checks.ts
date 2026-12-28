@@ -16,6 +16,7 @@ import { placedSpot } from './placed-spot';
 import { pondRungs } from './pond-rungs';
 import { potSpot } from './pot-spot';
 import { spotReport } from './spot-report';
+import { spriteSpot } from './sprite-spot';
 
 const apNameOf = (check: CheckRecord): string | null => {
   const apId = (AP_LOCATION_IDS as Readonly<Record<string, number | undefined>>)[check.id];
@@ -33,7 +34,7 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
     const item = placed.find(({ checkId }) => checkId === check.id);
     const found = check.kind === 'chest'
       ? chestSpot(check, live)
-      : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
+      : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : spriteSpot(core, check, live) ?? NO_SPOT);
     const opened = shop ? shop.item === null : rungs.opened.has(check.id) || (done?.has(check.id) ?? null);
     const spot = spotReport(found, live, opened === true);
     return {

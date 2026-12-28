@@ -7,7 +7,7 @@
 #include "src/tile_detect.h"
 #include <stdlib.h>
 
-enum { kRamBytes = 0x20000, kStepCap = 40, kHopCap = 260, kLedgePatience = 26, kStillLimit = 3, kSnapPx = 2, kEdgeRoomLeft = 8, kEdgeRoomRight = 489, kEdgeRoomTop = 4, kEdgeRoomBottom = 476 };
+enum { kRamBytes = 0x20000, kStepCap = 40, kHopCap = 260, kLedgePatience = 26, kSwimPatience = 64, kStillLimit = 3, kSnapPx = 2, kEdgeRoomLeft = 8, kEdgeRoomRight = 489, kEdgeRoomTop = 4, kEdgeRoomBottom = 476 };
 
 enum { kIntoSpecial = 23, kOutOfSpecial = 36 };
 
@@ -50,9 +50,9 @@ static int ProbedCell(void) {
   if (R12) return kDevWalkCell_Slope;
   if (R14 & 1) return kDevWalkCell_Wall;
   if (tiledetect_pit_tile) return kDevWalkCell_Pit;
-  if (tiledetect_deepwater) return link_item_flippers ? kDevWalkCell_Swim : kDevWalkCell_DeepWater;
   if (tiledetect_vertical_ledge | detection_of_ledge_tiles_horiz_uphoriz | tiledetect_ledges_down_leftright)
     return kDevWalkCell_Ledge;
+  if (tiledetect_deepwater) return link_item_flippers ? kDevWalkCell_Swim : kDevWalkCell_DeepWater;
   if (tiledetect_thick_grass & 0xf0) return kDevWalkCell_Trigger;
   return tiledetect_stair_tile | tiledetect_inroom_staircase ? kDevWalkCell_Stairs : kDevWalkCell_Free;
 }
@@ -168,6 +168,11 @@ static int SpecialAreaAhead(void) {
   return submodule_index == kOutOfSpecial ? kDevWalkBack : -1;
 }
 
+static int Patience(const DevWalkSpot *from) {
+  if (from->swims) return kSwimPatience;
+  return link_timer_jump_ledge < 19 ? kLedgePatience : kStillLimit;
+}
+
 static int Walked(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
   uint8 module = main_module_index;
   uint16 goal = DevWalkSim_Goal(from, dir);
@@ -207,7 +212,7 @@ static int Walked(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
       return kind;
     }
     still = link_x_coord == was_x && link_y_coord == was_y ? still + 1 : 0;
-    if (still >= (link_timer_jump_ledge < 19 || from->swims ? kLedgePatience : kStillLimit)) return kDevWalk_None;
+    if (still >= Patience(from)) return kDevWalk_None;
   }
   return kDevWalk_None;
 }

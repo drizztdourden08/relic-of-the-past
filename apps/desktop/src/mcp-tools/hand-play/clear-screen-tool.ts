@@ -14,7 +14,7 @@ import { spriteName } from './sprite-name';
 import { withPad } from './with-pad';
 
 const briefOf = ({ slot, type, world, health, immune, asleep, boss }: LiveSprite): object =>
-  ({ slot, type, name: spriteName(type), world, health, immune, asleep, boss, ...(immune ? { why: UNTOUCHABLE } : {}) });
+  ({ slot, type, name: spriteName(type), world, health, immune, asleep, boss });
 
 const fightersOf = (core: DevCore): LiveSprite[] =>
   readLiveSprites(core).filter((sprite) => sprite.hostile || sprite.asleep || sprite.boss);
@@ -47,7 +47,7 @@ const clearScreenTool = defineMcpTool({
       partial: settled < KILL_ROUNDS * KILL_ROUND_FRAMES,
       settledFrames: settled,
       killed: before.filter((sprite) => !isAlive(sprite)).map(briefOf),
-      survivors: after.map(briefOf),
+      survivors: after.map((sprite) => ({ ...briefOf(sprite), ...(sprite.immune ? { why: UNTOUCHABLE } : {}) })),
       drops: liveDrops(core),
     };
   })),
