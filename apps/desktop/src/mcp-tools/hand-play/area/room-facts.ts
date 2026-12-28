@@ -5,6 +5,7 @@ import { tilePixel } from '@rotp/navigation';
 import type { FloorSwitch, RoomFacts } from '@rotp/navigation';
 import { quarterObjects } from '../quarter-objects';
 import { linkStatus } from '../link-status';
+import { roomTorches } from './room-torches';
 import { hasTool } from './has-tool';
 import { BIG_KEYS_RAM, COVERS, FIRST_PALACE_BIT, NO_KEYS, PALACE_RAM, ROOM_TAGS_RAM, SECRET_SWITCH, SMALL_KEYS_RAM, STATUE_SPRITE, SWITCH_KIND, TAG_COUNT } from './room-facts.constants';
 
@@ -29,6 +30,7 @@ const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts =>
     hasSword: linkStatus(core).hasSword,
     tags: [...devMemory.readRange(core, 'ram', ROOM_TAGS_RAM, TAG_COUNT)], switches: [...seen, ...covered],
     pitRoom: readPitRoom(core),
+    ...roomTorches(core, origin),
     weights: readLiveSprites(core).filter(({ type }) => type === STATUE_SPRITE).map(({ world }) => world),
   };
 };
