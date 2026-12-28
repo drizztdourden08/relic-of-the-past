@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { GameSettings } from '@rotp/features';
 import { pushHapticChoice, pushLiveSettings } from '@app/game';
+import { syncRunClockSetting } from '@app/game/run';
 import { enhancedAspectAllowed, requestEnhancedFallback } from '@rotp/game-core';
 import { hostDrawnHud } from '@rotp/features';
 import { notifySettingsParent } from './notify-settings-parent';
@@ -20,6 +21,7 @@ const applySettingsSideEffects = (patch: Partial<GameSettings>, next: GameSettin
 
   if (deps.isGameRunning) {
     pushLiveSettings(next);
+    syncRunClockSetting(deps.profileId, next);
     warnRestartNeeded(deps);
   }
 };

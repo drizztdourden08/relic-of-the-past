@@ -3,6 +3,7 @@ import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
 import { getModule, getProfileId, isCoreReady, captureGameFrameBlob, memfsSavePath } from '@rotp/game-core';
 import { saveMusicPosition } from '../msu-save-glue';
+import { noteStateSaved, stateSaveRefused } from '../run';
 import { withDialogState } from '../state-dialog';
 
 const captureScreenshotBestEffort = async (): Promise<ArrayBuffer | undefined> => {
@@ -25,6 +26,7 @@ const saveState = async (slot: number): Promise<boolean> => {
     log.error(`[SaveState] Slot ${slot} not saved: the core is not running yet`);
     return false;
   }
+  if (stateSaveRefused()) return false;
   try {
     log.app(`[SaveState] Calling ccall('WasmSaveState', slot=${slot})...`);
     mod.ccall('WasmSaveState', null, ['number'], [slot]);
@@ -48,6 +50,7 @@ const saveState = async (slot: number): Promise<boolean> => {
     log.app(`[SaveState] Slot ${slot} persisted to disk`);
 
     await saveMusicPosition(profileId, 'quick', slot);
+    noteStateSaved();
 
     return true;
   } catch (err) {

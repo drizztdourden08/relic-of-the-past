@@ -215,6 +215,7 @@
   "controls.function.reset": "リセット",
   "controls.function.fullscreen": "全画面",
   "controls.function.turbo": "ターボ",
+  "controls.function.takeSplit": "区間を記録",
   "controls.function.profileNext": "次の入力プロフィール",
   "controls.function.profilePrev": "前の入力プロフィール",
   "controls.function.toggleDebugCapture": "デバッグキャプチャの切り替え",

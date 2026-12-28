@@ -10,6 +10,11 @@ interface GeneralSettings {
   turboSpeed: number;
   pauseWhenAway: boolean;
   notifyCheckFound: boolean;
+  runTimerEnabled: boolean;
+  runSaveStatesAllowed: boolean;
+  runLoadPenaltySeconds: number;
+  runTurboAllowed: boolean;
+  runCheatsAllowed: boolean;
 }
 
 export type { GeneralSettings };

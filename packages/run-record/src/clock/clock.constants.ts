@@ -1,0 +1,15 @@
+/* @layer shared-run @kind constants */
+const FRAMES_PER_SECOND = 60.0988;
+
+
+const MS_PER_SECOND = 1000;
+
+const SECONDS_PER_MINUTE = 60;
+
+const MINUTES_PER_HOUR = 60;
+
+const TENTH_MS = 100;
+
+const TENTHS_PER_SECOND = 10;
+
+export { FRAMES_PER_SECOND, MINUTES_PER_HOUR, MS_PER_SECOND, SECONDS_PER_MINUTE, TENTH_MS, TENTHS_PER_SECOND };

@@ -3,7 +3,7 @@ import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
 import { keepFilesBeforeLoad } from '../../storage/sram-backups';
 import { getProfileId, whenCoreReady } from '@rotp/game-core';
-import { loadStateFromBuffer } from '../state-buffers';
+import { loadTimedState } from '../run';
 
 const loadNamedState = async (name: string): Promise<boolean> => {
   if (!(await whenCoreReady())) {
@@ -29,7 +29,7 @@ const loadNamedState = async (name: string): Promise<boolean> => {
   }
   log.app(`[LoadState] Loading manual save "${match.name}" (${match.id}, ${buffer.byteLength} bytes)`);
   await keepFilesBeforeLoad(profileId);
-  return loadStateFromBuffer(buffer);
+  return loadTimedState(buffer);
 };
 
 export { loadNamedState };

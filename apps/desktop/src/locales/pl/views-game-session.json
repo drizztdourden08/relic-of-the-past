@@ -17,5 +17,8 @@
   "openFailed.newer": "Ten plik powstał dla nowszej wersji aplikacji. Zaktualizuj aplikację, aby go użyć.",
   "openFailed.tooLarge": "Ten plik jest za duży.",
   "openFailed.damaged": "Ten plik jest niekompletny lub uszkodzony.",
-  "openFailed.unknown": "Aplikacja nie mogła użyć tego pliku lub go zapisać."
+  "openFailed.unknown": "Aplikacja nie mogła użyć tego pliku lub go zapisać.",
+  "runRefused.stateSave": "Zasady przejścia w tym profilu nie pozwalają zapisać stanu.",
+  "runRefused.stateLoad": "Zasady przejścia w tym profilu nie pozwalają wczytać stanu.",
+  "runRefused.turbo": "Zasady przejścia w tym profilu nie pozwalają na Turbo."
 }
