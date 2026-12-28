@@ -1,5 +1,6 @@
 /* @layer tests @kind test */
 import { describe, expect, it, vi } from 'vitest';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { parseSlotData, AP_WORLD_VERSION } from '@rotp/randomizer';
 import { boot, installClientHarness, makeRoom, settle } from './ap-protocol-harness';
 import { required } from '@rotp/asset-extraction/testing';
@@ -102,8 +103,7 @@ describe('the world package version', { tags: ['critical'] }, () => {
     expect(server.of('LocationScouts')).toHaveLength(0);
     expect(parseSlotData(room.slotData)).toEqual({
       kind: 'version',
-      message: `World package version 0.0.9 does not match this app (${AP_WORLD_VERSION}). `
-        + 'Regenerate the game with the package this app saves.',
+      message: msg('randomizer-rotp:notice.refused.world-version', { world: '0.0.9', app: AP_WORLD_VERSION }),
     });
   });
 });
