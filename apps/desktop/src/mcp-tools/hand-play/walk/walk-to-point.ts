@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { devTeleport } from '@rotp/game-core';
-import type { LiveSprite, TeleportReport } from '@rotp/game-core';
-import type { WalkGround } from '@rotp/navigation';
+import type { DevCore, LiveSprite, TeleportReport } from '@rotp/game-core';
+import type { NodeTest } from '@rotp/navigation';
 import { BIG_ROCK, ARRIVE_PX } from '../hand-play.constants';
 import { heldBy } from '../held-by';
 import type { WalkOutcome, WalkStop } from '../hand-play.type';
@@ -38,12 +38,22 @@ const outcomeOf = (order: WalkOrder, run: WalkRun, plan: WalkPlan, stop: WalkSto
   };
 };
 
+const holderOf = (core: DevCore, stop: WalkStop | null): Pick<WalkOutcome, 'by'> => {
+  if (stop !== 'held') return {};
+  return { by: linkAir.holdsBigRock(core) ? BIG_ROCK : heldBy(core) };
+};
+
+const detour = (order: WalkOrder, first: WalkPlan, isLearned: NodeTest): WalkPlan | null => {
+  const ground = groundNow(order.core, order.live, isLearned);
+  const next = ground ? walkPlan(order, ground) : null;
+  return next && next.near.distance <= first.near.distance + DETOUR_PX ? next : null;
+};
+
 const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   const { core, pad, live, point } = order;
   const { world, layer } = devTeleport.playState(core);
   const barred = barredCells(core);
-  let ground: WalkGround | null = live.ground;
-  const first = walkPlan(order, ground);
+  const first = walkPlan(order, live.ground);
   if (!first) return { reason: 'no-path', frames: 0, heartsLost: 0, end: world, floor: layer, distance: pixelGap(world, point) };
   const run: WalkRun = {
     core, pad, limit: first.limit, key: screenKey(devTeleport.playState(core)), frames: 0, stalls: 0, heartsLost: linkHurt(core),
@@ -52,13 +62,10 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   let by: string | null = null;
   for (let turn = 0; ; turn += 1) {
     const { stop, leg } = await runLegs(run, plan.legs);
-    if (stop !== 'blocked' && stop !== 'strayed') {
-      return { ...outcomeOf(order, run, plan, stop), ...(stop === 'held' ? { by: linkAir.holdsBigRock(core) ? BIG_ROCK : heldBy(core) } : {}) };
-    }
+    if (stop !== 'blocked' && stop !== 'strayed') return { ...outcomeOf(order, run, plan, stop), ...holderOf(core, stop) };
     if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
-    ground = groundNow(core, live, barred.test);
-    const next = ground && turn < REPLANS ? walkPlan(order, ground) : null;
-    if (!next || next.near.distance > first.near.distance + DETOUR_PX) return { ...outcomeOf(order, run, plan, 'blocked'), by };
+    const next = turn < REPLANS ? detour(order, first, barred.test) : null;
+    if (!next) return { ...outcomeOf(order, run, plan, 'blocked'), by };
     plan = next;
     run.limit = run.frames + plan.limit;
   }

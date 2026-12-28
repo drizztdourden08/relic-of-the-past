@@ -30,13 +30,19 @@ const stateOf = (source: ExitSource, approach: ExitApproach | null, blockers: re
   return blockers.some(({ needs, has }) => needs !== null && has !== true) ? 'needs-item' : 'blocked';
 };
 
+const blockersOf = (
+  { fronts, goals = fronts, isShut }: ExitSource, { base, obstacles }: ExitPass, hasStand: boolean,
+): readonly WayBlocker[] => {
+  if (hasStand && isShut) return [];
+  return obstacles(goals.map(({ row, col }): GridPos => ({ row: base.row + row, col: base.col + col }))) ?? [];
+};
+
 const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
-  const { id, kind, origin, side, label, tile, sameRoom, fronts, goals = fronts } = source;
+  const { id, kind, origin, side, label, tile, sameRoom } = source;
   const { base, ground } = pass;
   const approach = source.approach();
   const node = approach?.stand ?? frontNode(source, pass);
-  const spots = goals.map(({ row, col }): GridPos => ({ row: base.row + row, col: base.col + col }));
-  const inTheWay = approach || (node && source.isShut) ? [] : pass.obstacles(spots) ?? [];
+  const inTheWay = approach ? [] : blockersOf(source, pass, node !== null);
   const state = stateOf(source, approach, inTheWay, pass);
   const stand = node ? standOf(pass, node) : NO_STAND;
   return {

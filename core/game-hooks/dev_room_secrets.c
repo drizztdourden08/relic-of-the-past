@@ -3,7 +3,9 @@
 #include "dev_teleport.h"
 #include "gba_alttp.h"
 
-enum { kSecretBytes = 3, kSecretCap = 64, kWhirlpoolTravel = 9 };
+enum { kSecretBytes = 3,
+       kSecretCap = 64,
+       kWhirlpoolTravel = 9 };
 
 static uint8 g_secrets[1 + kSecretCap * kSecretBytes];
 

@@ -7,8 +7,13 @@ import type { LiveScreen } from './hand-play.type';
 import { GROUND_ITEM_KIND, GROUND_ITEM_SPRITE, PERSON_KIND, SPRITE_REACH_PX } from './screen-checks.constants';
 import type { CheckSpot } from './screen-checks.type';
 
-const spriteSpot = (core: DevCore, { kind, gameId }: CheckRecord, live: LiveScreen): CheckSpot | null => {
-  const wanted = kind === PERSON_KIND ? gameId.spriteType : kind === GROUND_ITEM_KIND ? GROUND_ITEM_SPRITE : undefined;
+const spriteOf = ({ kind, gameId }: CheckRecord): number | undefined => {
+  if (kind === PERSON_KIND) return gameId.spriteType;
+  return kind === GROUND_ITEM_KIND ? GROUND_ITEM_SPRITE : undefined;
+};
+
+const spriteSpot = (core: DevCore, check: CheckRecord, live: LiveScreen): CheckSpot | null => {
+  const wanted = spriteOf(check);
   const sprite = wanted === undefined ? undefined : readLiveSprites(core).find(({ type }) => type === wanted);
   if (!sprite) return null;
   const { screen: { origin }, ground: { field, routes } } = live;

@@ -8,9 +8,7 @@ import { linkAir } from './link-air';
 import { settled } from './settled';
 import { walkOne } from './walk-one';
 import { CROSS_HOLD_FRAMES, CROSS_PUSH_FRAMES, CROSS_REACH_PX, CROSS_SETTLE_FRAMES } from './walk.constants';
-import type { LegStop, WalkLeg, WalkRun } from './walk.type';
-
-type CrossLeg = Extract<WalkLeg, { kind: 'cross' }>;
+import type { CrossLeg, LegStop, WalkRun } from './walk.type';
 
 const isUnderWay = ({ core }: WalkRun): boolean =>
   devTeleport.playState(core).code === TELEPORT_CODE.transition || linkAir.isOffGround(core);

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
-import type { CrossingOrigin, GridPos, WalkNode, Whirlpool } from '@rotp/game-core';
-import type { ConnectionKind } from '@rotp/game-data';
+import type { CrossingOrigin, CrossingTarget, GridPos, WalkNode, Whirlpool } from '@rotp/game-core';
+import type { ConnectionKind, ConnectionSide } from '@rotp/game-data';
 import type { EdgeName } from '../../simulator/exit-order';
 import type { SimDoor } from '../../simulation/types/interactable.type';
 import type { HandExitTarget, HerePlace, OutdoorView, WalkDirection, WorldPoint } from '../hand-play.type';
@@ -40,7 +40,7 @@ interface ExitSource {
   id: string;
   kind: ConnectionKind;
   origin: CrossingOrigin;
-  side: EdgeName | null;
+  side: ConnectionSide | null;
   walk: WalkDirection;
   label: string;
   tile: GridPos;
@@ -52,6 +52,10 @@ interface ExitSource {
   isShut?: boolean;
   opens?: string | null;
   approach: () => ExitApproach | null;
+}
+
+interface TeleportWay extends Pick<ExitSource, 'id' | 'label' | 'tile' | 'approach'> {
+  target: CrossingTarget;
 }
 
 interface BorderSide {
@@ -71,4 +75,4 @@ interface BorderRun {
   to: number;
 }
 
-export type { BorderRun, BorderSide, ExitApproach, ExitPass, ExitSource, WayTest };
+export type { BorderRun, BorderSide, ExitApproach, ExitPass, ExitSource, TeleportWay, WayTest };

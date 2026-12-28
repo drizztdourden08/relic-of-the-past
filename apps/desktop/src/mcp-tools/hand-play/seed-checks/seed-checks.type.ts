@@ -13,7 +13,7 @@ interface SeedShelf {
 }
 
 interface SeedCheck {
-  id: string;
+  id: CheckId;
   name: string;
   kind: string;
   area: string;

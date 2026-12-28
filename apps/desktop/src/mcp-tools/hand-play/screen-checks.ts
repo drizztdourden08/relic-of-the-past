@@ -12,6 +12,7 @@ import { PLACED_CHECK_KINDS } from './ground-items.constants';
 import { digSpot } from './dig-spot';
 import type { LiveScreen } from './hand-play.type';
 import { NO_SPOT } from './screen-checks.constants';
+import type { CheckSpot, PlacedChecks } from './screen-checks.type';
 import { placedSpot } from './placed-spot';
 import { pondRungs } from './pond-rungs';
 import { potSpot } from './pot-spot';
@@ -23,6 +24,13 @@ const apNameOf = (check: CheckRecord): string | null => {
   return apId === undefined ? null : (AP_LOCATION_NAMES as Readonly<Record<number, string | undefined>>)[apId] ?? null;
 };
 
+const spotOf = (core: DevCore, check: CheckRecord, live: LiveScreen, placed: PlacedChecks): CheckSpot => {
+  if (check.kind === 'chest') return chestSpot(check, live);
+  const item = placed.find(({ checkId }) => checkId === check.id);
+  return potSpot(core, check, live) ?? digSpot(core, check, live)
+    ?? (item ? placedSpot(item, live) : spriteSpot(core, check, live) ?? NO_SPOT);
+};
+
 const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): object[] => {
   const { screen } = live;
   const places = checkPlaces(state);
@@ -31,12 +39,8 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   const placed = annotateScreen(state.screenId ?? '', location, screen.reachable).items;
   const rowOf = (check: CheckRecord, apName: string | null): object => {
     const { shop, pond } = checkSale(core, check);
-    const item = placed.find(({ checkId }) => checkId === check.id);
-    const found = check.kind === 'chest'
-      ? chestSpot(check, live)
-      : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : spriteSpot(core, check, live) ?? NO_SPOT);
     const opened = shop ? shop.item === null : rungs.opened.has(check.id) || (done?.has(check.id) ?? null);
-    const spot = spotReport(found, live, opened === true);
+    const spot = spotReport(spotOf(core, check, live, placed), live, opened === true);
     return {
       checkId: check.id,
       kind: check.kind,

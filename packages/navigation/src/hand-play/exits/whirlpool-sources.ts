@@ -6,9 +6,8 @@ import type { WalkDirection } from '../hand-play.type';
 import { UNROUTED } from '../routes/walk-routes.constants';
 import { WHIRL_LANE_PX, WHIRL_REACH_PX, WHIRL_RISE_PX, WHIRL_WALKS } from './exits.constants';
 import type { ExitApproach, ExitPass, ExitSource } from './exits.type';
-import { handTarget } from './hand-target';
 import { nearWhirlpool } from './near-whirlpool';
-import { ringFronts } from './ring-fronts';
+import { teleportSource } from './teleport-source';
 
 const walkInto = (from: Whirlpool['at'], { at }: Whirlpool): WalkDirection | null =>
   WHIRL_WALKS.find((walk) => {
@@ -38,20 +37,7 @@ const whirlpoolSources = (pass: ExitPass): ExitSource[] => pass.whirlpools.flatM
   };
   if (tile.row < 0 || tile.col < 0 || tile.row >= GRID || tile.col >= GRID) return [];
   const { target, label } = overworldTarget(whirlpool.overworld);
-  return [{
-    id: `whirlpool:${at}`,
-    kind: 'teleport',
-    origin: 'warp-slot',
-    side: null,
-    walk: 'up',
-    label,
-    tile,
-    target: handTarget(target),
-    sameRoom: false,
-    fronts: ringFronts(tile),
-    goals: [tile],
-    approach: () => whirlApproach(whirlpool, pass),
-  }];
+  return [teleportSource({ id: `whirlpool:${at}`, label, tile, target, approach: () => whirlApproach(whirlpool, pass) })];
 });
 
 export { whirlpoolSources };

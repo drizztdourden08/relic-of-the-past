@@ -3,7 +3,9 @@
 #include "dev_teleport.h"
 #include "src/sprite.h"
 
-enum { kWeapons = 16, kSwords = 4, kDamageCap = 0xf0 };
+enum { kWeapons = 16,
+       kSwords = 4,
+       kDamageCap = 0xf0 };
 
 extern const uint8 kEnemyDamages[128];
 

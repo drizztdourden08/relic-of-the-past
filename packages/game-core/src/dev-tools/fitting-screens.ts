@@ -8,7 +8,7 @@ import { screenNeighbours } from './screen-neighbours';
 const fittingScreens = ({ room, entrance, outdoors }: RoomWay): FittingScreens => {
   const screens = find('screen', ({ gameId }) => gameId.roomIndex === room && gameId.palaceIndex === undefined);
   const neighbours = screenNeighbours();
-  const areaOf = new Map(all('screen').map(({ id, areaId }) => [id, areaId] as const));
+  const areaOf: ReadonlyMap<string, ScreenRecord['areaId']> = new Map(all('screen').map(({ id, areaId }) => [id, areaId] as const));
   const area = outdoors === undefined ? undefined : areaOf.get(outdoors);
   const placeScore = (id: string): number => {
     const near = neighbours.get(id) ?? [];

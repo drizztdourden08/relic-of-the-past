@@ -1,12 +1,16 @@
 /* @layer bridge-wasm @kind logic */
-import type { WalkFloor } from '@rotp/game-core';
+import type { WalkFloor, WalkNode } from '@rotp/game-core';
 import { NEIGHBOUR_STEPS } from '../hand-play.constants';
 import { UNROUTED } from '../routes/walk-routes.constants';
 import type { WalkGround } from '../routes/walk-routes.type';
 import { FLOOR_CHANGE_CELLS, FLOOR_CHANGE_COST } from './obstacles.constants';
 import type { CellRoutes, CellTest } from './obstacles.type';
 
-const cellRoutes = ({ field, routes, span }: WalkGround, entryOf: CellTest): CellRoutes => {
+const startNodes = ({ field, routes, span }: WalkGround): WalkNode[] => field.nodes.filter((node) =>
+  !node.fell && routes.costOf(node) < UNROUTED && node.row >= 0 && node.col >= 0 && node.row < span && node.col < span);
+
+const cellRoutes = (ground: WalkGround, entryOf: CellTest): CellRoutes => {
+  const { field, span } = ground;
   const size = span * span;
   const costs = new Array<number>(size * 2).fill(UNROUTED);
   const parents = new Int32Array(size * 2).fill(-1);
@@ -30,11 +34,7 @@ const cellRoutes = ({ field, routes, span }: WalkGround, entryOf: CellTest): Cel
     const other = (index + size) % (size * 2);
     if (FLOOR_CHANGE_CELLS.includes(field.cellAt(floor, row, col))) reach(other, cost + FLOOR_CHANGE_COST, index);
   };
-  for (const node of field.nodes) {
-    if (!node.fell && routes.costOf(node) < UNROUTED && node.row >= 0 && node.col >= 0 && node.row < span && node.col < span) {
-      reach(node.floor * size + node.row * span + node.col, 0, -1);
-    }
-  }
+  for (const { floor, row, col } of startNodes(ground)) reach(floor * size + row * span + col, 0, -1);
   for (let cost = 0; cost < lanes.length; cost += 1) {
     for (const index of lanes[cost] ?? []) if (costs[index] === cost) spread(index, cost);
   }

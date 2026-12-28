@@ -4,7 +4,8 @@
 #include "dev_walk.h"
 #include <stdlib.h>
 
-enum { kGridBytes = kDevWalkFloorCells * 2, kEmptyTile = 0x1ec };
+enum { kGridBytes = kDevWalkFloorCells * 2,
+       kEmptyTile = 0x1ec };
 
 static uint8 *g_grid;
 

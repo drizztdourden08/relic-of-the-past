@@ -14,7 +14,7 @@ const takenAt = (core: DevCore, pondId: string): number => {
 const takenGifts = (core: DevCore, { locations }: Placement): LocationKey[] => POND_INSTANCES.flatMap(({ id, slots }) => {
   const recorded = slots.filter(({ ladder }) => ladder === undefined);
   return Array.from({ length: takenAt(core, id) }, (_unused, at) => at + 1)
-    .map((rung) => recorded.find((slot) => slot.rung === rung)?.key ?? `slot-pond-${id}-${rung}` as LocationKey)
+    .map((rung): LocationKey => recorded.find((slot) => slot.rung === rung)?.key ?? `slot-pond-${id}-${rung}`)
     .filter((key) => locations[key] !== undefined);
 });
 

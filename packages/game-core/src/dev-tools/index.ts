@@ -8,7 +8,7 @@ export {
 } from './dev-tools.constants';
 export type {
   BirdMap, DevCore, DevGameState, Facing, FrontOutcome, FrontRequest, FrontSpot, MemorySpace, Point, RefusalReason, RoomSecret, ScreenLookup,
-  ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest,
+  ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest, Whirlpool,
 } from './dev-tools.type';
 export { checkPlace } from './check-place';
 export type { LiveTiles } from './live-tiles.type';

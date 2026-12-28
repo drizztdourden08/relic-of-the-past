@@ -9,7 +9,7 @@ import type { CellRoutes, ObstacleFinder, ObstacleQuery, WayBlocker } from './ob
 const keyOf = ({ kind, position }: WayBlocker): string => `${kind}:${position.x}:${position.y}`;
 
 const isRun = (one: WayBlocker, other: WayBlocker | undefined): boolean =>
-  other !== undefined && one.kind === other.kind && one.needs === other.needs
+  one.kind === other?.kind && one.needs === other.needs
   && !SINGLE_KINDS.includes(one.kind);
 
 const obstacleFinder = (query: ObstacleQuery): ObstacleFinder => {

@@ -1,4 +1,6 @@
 /* @layer renderer-app @kind types */
+import type { DevCore, LiveSprite } from '@rotp/game-core';
+
 interface HitCount {
   hits: number | null;
   hurtBy?: string[];
@@ -23,4 +25,6 @@ interface BossFight extends Partial<BossPhase> {
   parts: BossPart[];
 }
 
-export type { BossFight, BossPhase, HitCount };
+type PhaseReader = (core: DevCore, main: LiveSprite, parts: readonly LiveSprite[]) => BossPhase;
+
+export type { BossFight, BossPhase, HitCount, PhaseReader };

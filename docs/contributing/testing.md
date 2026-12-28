@@ -365,7 +365,7 @@ It is refused with the reason indoors, in the dark world, in a special area, wit
 
 ### Playing by looking
 
-`rotp_play_turn` is one turn: look, decide, send a few commands, look again. It runs the commands, pauses the game and answers with the picture of that frame, so the game does not move while the player thinks. It decides nothing by itself.
+`rotp_play_turn` runs a few commands, pauses the game and answers with the picture of that frame. The game stands still until the next call, so there is time to look at the picture and choose the next commands.
 
 `commands` is a JSON array as text, 30 entries at most. A longer or unreadable list is refused with `NOTHING WAS DONE` and the reason. An empty list is just a look. Each entry is one of these:
 
@@ -394,7 +394,7 @@ One call with a walk and a swing:
 | Tools | Needs |
 |-------|-------|
 | all eighteen | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
-| `rotp_list_exits`, `rotp_stand_at_exit`, `rotp_go_through_exit`, `rotp_walk_to`, `rotp_list_items`, `rotp_list_objects`, `rotp_collect_items` | the navigation data option of the developer tools |
+| `rotp_list_exits`, `rotp_stand_at_exit`, `rotp_go_through_exit`, `rotp_walk_to`, `rotp_list_items`, `rotp_list_objects`, `rotp_collect_items`, and the `exits` and `walkTo` of `rotp_play_turn` | the navigation data option of the developer tools |
 | `rotp_clear_screen`, `rotp_invincible` | cheats on with their combat category |
 
 With an option off the tool answers with the reason and changes nothing.

@@ -5,10 +5,9 @@ import { overworldTarget, roomTarget } from '../../crossings/resolve-target';
 import { WALK_STEP } from '../hand-play.constants';
 import { cellClusters } from './cell-clusters';
 import { OTHER_WORLD } from './exits.constants';
-import type { ExitPass, ExitSource, WayTest } from './exits.type';
-import { handTarget } from './hand-target';
-import { ringFronts } from './ring-fronts';
+import type { ExitApproach, ExitPass, ExitSource, WayTest } from './exits.type';
 import { stepBack } from './step-back';
+import { teleportSource } from './teleport-source';
 import { wayApproach } from './way-approach';
 
 const warpWay = (cells: readonly GridPos[], { base }: ExitPass): WayTest => ({ node, walk, edge }) => edge.kind === 'warp'
@@ -23,20 +22,8 @@ const warpSources = (pass: ExitPass): ExitSource[] => {
     const tile = cells[Math.floor(cells.length / 2)];
     const corner = cells[0];
     if (!tile || !corner) return [];
-    return [{
-      id: `warp-tile:${corner.row},${corner.col}`,
-      kind: 'teleport',
-      origin: 'warp-slot',
-      side: null,
-      walk: 'up',
-      label,
-      tile,
-      target: handTarget(target),
-      sameRoom: false,
-      fronts: ringFronts(tile),
-      goals: [tile],
-      approach: () => stepBack(ground, wayApproach(ground, warpWay(cells, pass))),
-    }];
+    const approach = (): ExitApproach | null => stepBack(ground, wayApproach(ground, warpWay(cells, pass)));
+    return [teleportSource({ id: `warp-tile:${corner.row},${corner.col}`, label, tile, target, approach })];
   });
 };
 

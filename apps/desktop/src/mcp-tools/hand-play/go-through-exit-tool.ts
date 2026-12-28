@@ -1,20 +1,28 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { readGameState } from '@rotp/game-core';
+import type { DevGameState } from '@rotp/game-core';
+import type { HandExit } from '@rotp/navigation';
 import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { crossMissText } from './cross-miss-text';
+import { crossRefusal } from './cross-refusal';
 import { goThrough } from './go-through';
-import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EXIT_FAR_PX, EXIT_FRAME_LIMIT, EXIT_NEAR_PX, STAND_FIRST } from './hand-play.constants';
+import type { CrossOutcome } from './go-through.type';
+import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EXIT_FRAME_LIMIT } from './hand-play.constants';
+import type { ExitVisit } from './hand-play.type';
 import { matchesTarget } from './matches-target';
-import { noStandText } from './no-stand-text';
-import { otherQuarterText } from './other-quarter-text';
-import { pixelGap } from './pixel-gap';
 import { screenPlace } from './screen-place';
 import { shutSince } from './shut-since';
 import { stepOut } from './step-out';
 import { withExit } from './with-exit';
+
+const isAcross = ({ live: { screen }, quarter, exit }: ExitVisit): boolean =>
+  exit.origin === EDGE_ORIGIN && exit.target.overworld === screen.screenIndex && quarter.screen !== screen;
+
+const isMatch = ({ reason }: CrossOutcome, { target }: HandExit, after: DevGameState): boolean =>
+  reason === 'passed' || (reason === 'changed' && matchesTarget(target, after));
 
 const goThroughExitTool = defineMcpTool({
   name: MCP_TOOL_NAMES.goThroughExit,
@@ -37,26 +45,24 @@ const goThroughExitTool = defineMcpTool({
     direction: { type: 'string', label: 'pad direction to hold, the walk of the exit by default', optional: true, options: DIRECTION_OPTIONS },
     frames: { type: 'number', label: `frame limit, ${EXIT_FRAME_LIMIT} by default`, optional: true, min: 1, max: MAX_PRESS_FRAMES },
   },
-  run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
-    if (exit.origin === EDGE_ORIGIN && exit.target.overworld === live.screen.screenIndex && quarter.screen !== live.screen) {
-      const here = screenPlace(readGameState(core));
-      return { ok: true, from: here, to: here, expected: exit.target, reason: 'changed', frames: 0, transitions: 0, matched: true, note: ALREADY_ACROSS };
-    }
-    const isBeside = exit.standPosition !== null && pixelGap(live.report.world, exit.standPosition) <= EXIT_NEAR_PX;
-    if (quarter.screen !== live.screen && !isBeside) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
-    if (!exit.standPosition) return { ok: false, error: noStandText(exit), screenId: quarter.screenId, exit };
-    if (pixelGap(live.report.world, exit.standPosition) > EXIT_FAR_PX) return { ok: false, error: STAND_FIRST, screenId: quarter.screenId, exit };
-    const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
+  run: (args) => withExit(args, async (visit) => {
+    const { core, pad, quarter: { screenId }, exit } = visit;
     const from = screenPlace(readGameState(core));
+    if (isAcross(visit)) {
+      return { ok: true, from, to: from, expected: exit.target, reason: 'changed', frames: 0, transitions: 0, matched: true, note: ALREADY_ACROSS };
+    }
+    const refusal = crossRefusal(visit);
+    if (refusal !== null) return { ok: false, error: refusal, screenId, exit };
+    const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
-    const crossed = await goThrough({ core, pad, live, quarter, exit, walk, limit });
+    const crossed = await goThrough({ ...visit, walk, limit });
     const steppedOut = crossed.transitions > 0 && CROSSED.includes(crossed.reason) ? await stepOut(core, pad) : null;
     const after = readGameState(core);
-    const matched = crossed.reason === 'passed' || (crossed.reason === 'changed' && matchesTarget(exit.target, after));
+    const matched = isMatch(crossed, exit, after);
     const result = {
       from, to: screenPlace(after), expected: exit.target, ...crossed, matched, steppedOut, partial: crossed.reason === 'time-limit', exitState: exit.state,
     };
-    return matched ? { ok: true, ...result } : { ok: false, error: `${crossMissText(crossed, exit, after)}${crossed.reason === 'blocked' ? shutSince(core, exit, quarter.screenId) : ''}`, ...result };
+    return matched ? { ok: true, ...result } : { ok: false, error: `${crossMissText(crossed, exit, after)}${crossed.reason === 'blocked' ? shutSince(core, exit, screenId) : ''}`, ...result };
   }),
 });
 

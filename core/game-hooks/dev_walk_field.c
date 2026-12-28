@@ -4,7 +4,16 @@
 #include "dev_walk.h"
 #include <stdlib.h>
 
-enum { kNodeCap = 0x7fff, kSimCap = 6000, kNoNode = 0xffff, kHeadBytes = 8, kFallenFlag = 8, kNearPx = 8, kFarPx = 24, kFarLowPx = 32, kIndexCells = kDevWalkFloorCells * 2 };
+enum { kNodeCap = 0x7fff,
+       kSimCap = 6000,
+       kNoNode = 0xffff,
+       kHeadBytes = 8,
+       kFallenFlag = 8,
+       kNearPx = 8,
+       kFarPx = 24,
+       kFarLowPx = 32,
+       kIndexCells = kDevWalkFloorCells * 2,
+       kUnknown = -1 };
 
 typedef struct {
   uint16 x, y;
@@ -65,16 +74,20 @@ static bool IsInner(uint16 x, uint16 y) {
   return rx >= kNearPx && ry >= kNearPx && rx <= g_area.w - kFarPx && ry < g_area.h - kFarLowPx - 4;
 }
 
+static int StepKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
+  if (from->doorway || (player_is_indoors && !IsInner(to->x, to->y))) return kUnknown;
+  if (cell == kDevWalkCell_Swim && from->swims) return kDevWalk_Step;
+  if (cell != kDevWalkCell_Free || from->swims) return kUnknown;
+  return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Free ? kDevWalk_Step : kUnknown;
+}
+
 static int PlainKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
   if (cell == kDevWalkCell_Wall || cell == kDevWalkCell_DeepWater) return kDevWalk_None;
-  if (!player_is_indoors && DevWalkSim_IsSpecialTile(to->x, to->y)) return -1;
+  if (!player_is_indoors && DevWalkSim_IsSpecialTile(to->x, to->y)) return kUnknown;
   if (IsPastArea(to->x, to->y)) return kDevWalk_Edge;
   if (cell == kDevWalkCell_Pit) return kDevWalk_Pit;
   if (cell == kDevWalkCell_Trigger) return kDevWalk_Warp;
-  if (from->doorway || (player_is_indoors && !IsInner(to->x, to->y))) return -1;
-  if (cell == kDevWalkCell_Swim && from->swims) return kDevWalk_Step;
-  if (cell != kDevWalkCell_Free || from->swims) return -1;
-  return DevWalkSim_CellAt(from->x, from->y, from->layer) == kDevWalkCell_Free ? kDevWalk_Step : -1;
+  return StepKind(from, to, cell);
 }
 
 static int EdgeFrom(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
@@ -82,7 +95,7 @@ static int EdgeFrom(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
   to->doorway = to->fell = 0;
   *(dir < 2 ? &to->y : &to->x) = DevWalkSim_Goal(from, dir);
   int plain = PlainKind(from, to, DevWalkSim_CellAt(to->x, to->y, to->layer));
-  if (plain >= 0) return plain;
+  if (plain != kUnknown) return plain;
   if (++g_sims > kSimCap) return kDevWalk_None;
   return DevWalkSim_Edge(from, dir, to);
 }

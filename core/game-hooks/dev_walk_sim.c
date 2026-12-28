@@ -4,37 +4,25 @@
 #include "dev_walk.h"
 #include "src/player.h"
 #include "src/overworld.h"
-#include "src/tile_detect.h"
 #include <stdlib.h>
 
-enum { kRamBytes = 0x20000, kStepCap = 40, kHopCap = 260, kLedgePatience = 26, kSwimPatience = 64, kStillLimit = 3, kSnapPx = 2, kEdgeRoomLeft = 8, kEdgeRoomRight = 489, kEdgeRoomTop = 4, kEdgeRoomBottom = 476 };
+enum { kStepCap = 40,
+       kHopCap = 260,
+       kLedgePatience = 26,
+       kSwimPatience = 64,
+       kStillLimit = 3,
+       kSnapPx = 2,
+       kEdgeRoomLeft = 8,
+       kEdgeRoomRight = 489,
+       kEdgeRoomTop = 4,
+       kEdgeRoomBottom = 476 };
 
-enum { kIntoSpecial = 23, kOutOfSpecial = 36 };
+enum { kIntoSpecial = 23,
+       kOutOfSpecial = 36,
+       kUnderWay = -1 };
 
-static uint8 *g_base;
-static bool g_dirty;
 static const uint8 kPads[4] = {8, 4, 2, 1};
-static const int8 kProbeX[3] = {0, 8, 15};
-static const int8 kProbeY[3] = {8, 16, 23};
 static const int kRoomStep[4] = {-16, 16, -1, 1};
-
-bool DevWalkSim_Open(void) {
-  if (!g_base) g_base = malloc(kRamBytes);
-  if (!g_base) return false;
-  memcpy(g_base, g_ram, kRamBytes);
-  g_dirty = false;
-  return true;
-}
-
-static void Rewind(void) {
-  if (g_dirty) memcpy(g_ram, g_base, kRamBytes);
-  g_dirty = false;
-}
-
-void DevWalkSim_Close(void) {
-  memcpy(g_ram, g_base, kRamBytes);
-  g_dirty = false;
-}
 
 static bool IsAfloat(void) {
   return link_player_handler_state == kPlayerState_Swimming;
@@ -45,36 +33,12 @@ DevWalkSpot DevWalkSim_Here(void) {
   return spot;
 }
 
-static int ProbedCell(void) {
-  if (R14 & 0x10) return kDevWalkCell_Doorway;
-  if (R12) return kDevWalkCell_Slope;
-  if (R14 & 1) return kDevWalkCell_Wall;
-  if (tiledetect_pit_tile) return kDevWalkCell_Pit;
-  if (tiledetect_vertical_ledge | detection_of_ledge_tiles_horiz_uphoriz | tiledetect_ledges_down_leftright)
-    return kDevWalkCell_Ledge;
-  if (tiledetect_deepwater) return link_item_flippers ? kDevWalkCell_Swim : kDevWalkCell_DeepWater;
-  if (tiledetect_thick_grass & 0xf0) return kDevWalkCell_Trigger;
-  return tiledetect_stair_tile | tiledetect_inroom_staircase ? kDevWalkCell_Stairs : kDevWalkCell_Free;
-}
-
-int DevWalkSim_CellAt(uint16 x, uint16 y, int layer) {
-  Rewind();
-  uint8 was_layer = link_is_on_lower_level;
-  link_is_on_lower_level = (uint8)layer;
-  TileDetect_ResetState();
-  for (int j = 0; j < 3; j++) {
-    for (int i = 0; i < 3; i++)
-      TileDetection_Execute((uint16)((x + kProbeX[i]) & tilemap_location_calc_mask) >> 3, (uint16)((y + kProbeY[j]) & tilemap_location_calc_mask), 1);
-  }
-  link_is_on_lower_level = was_layer;
-  return ProbedCell();
-}
-
 static bool IsGroundState(uint8 state) {
   return state == kPlayerState_Ground || state == kPlayerState_PermaBunny || state == kPlayerState_TempBunny;
 }
 
 static void PutLink(const DevWalkSpot *spot) {
+  enhanced_features0 &= ~kFeatures0_Haptics;
   main_module_index = player_is_indoors ? MODULE_DUNGEON : MODULE_OVERWORLD;
   submodule_index = subsubmodule_index = 0;
   link_x_coord = link_x_coord_prev = spot->x;
@@ -144,21 +108,6 @@ static void SnapTo(DevWalkSpot *to, const DevWalkSpot *from, int dir, uint16 goa
   if (abs((int16)(*across - lane)) <= kSnapPx) *across = lane;
 }
 
-bool DevWalkSim_IsSpecialTile(uint16 x, uint16 y) {
-  static const uint16 kTiles[5] = {0x105, 0x1e4, 0xad, 0xb9, 0x17c};
-  uint16 screen = overworld_screen_index;
-  if (screen != 0 && screen != 0x0f && screen != 0x2d && screen < 0x80) return false;
-  uint16 was_x = link_x_coord, was_y = link_y_coord;
-  link_x_coord = x;
-  link_y_coord = y;
-  uint16 tile = Overworld_GetMap16OfLink_Mult8()[0] & 0x1ff;
-  link_x_coord = was_x;
-  link_y_coord = was_y;
-  for (int i = 0; i < 5; i++)
-    if (kTiles[i] == tile) return true;
-  return false;
-}
-
 static int SpecialAreaAhead(void) {
   Overworld_CheckSpecialSwitchArea();
   if (submodule_index == kIntoSpecial) return dungeon_room_index;
@@ -173,54 +122,65 @@ static int Patience(const DevWalkSpot *from) {
   return link_timer_jump_ledge < 19 ? kLedgePatience : kStillLimit;
 }
 
+static int EndedByGame(const DevWalkSpot *from, int dir, uint8 module, DevWalkSpot *to) {
+  if (main_module_index != module) return main_module_index == MODULE_SPOTLIGHT_CLOSE ? kDevWalk_Leave : kDevWalk_Other;
+  if (submodule_index) {
+    int kind = DevWalkPass_Take(dir, to);
+    return kind < kDevWalk_Room ? Landed(from, to, kind) : kind;
+  }
+  if (link_player_handler_state == kPlayerState_FallingIntoHole) {
+    *to = DevWalkSim_Here();
+    to->fell = 1;
+    return kDevWalk_Pit;
+  }
+  int special = player_is_indoors ? -1 : SpecialAreaAhead();
+  if (special < 0) return kUnderWay;
+  to->x = special;
+  return kDevWalk_Room;
+}
+
+static int EndedByStep(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
+  if (player_is_indoors && !is_standing_in_doorway && IsAtRoomEdge(dir) && (link_x_vel | link_y_vel)) {
+    to->x = dungeon_room_index + kRoomStep[dir];
+    return kDevWalk_Room;
+  }
+  uint16 goal = DevWalkSim_Goal(from, dir);
+  int16 left = (int16)((dir < 2 ? link_y_coord : link_x_coord) - goal) * (dir & 1 ? -1 : 1);
+  if (left > 0) return kUnderWay;
+  int kind = Landed(from, to, kDevWalk_Step);
+  SnapTo(to, from, dir, goal);
+  return kind;
+}
+
+static int StillFrames(int still, uint16 was_x, uint16 was_y) {
+  return link_x_coord == was_x && link_y_coord == was_y ? still + 1 : 0;
+}
+
 static int Walked(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
   uint8 module = main_module_index;
-  uint16 goal = DevWalkSim_Goal(from, dir);
-  bool hops = false;
+  int cap = from->swims ? kHopCap : kStepCap;
   int still = 0;
-  for (int i = 0; i < (hops || from->swims ? kHopCap : kStepCap); i++) {
+  bool hops = false;
+  for (int i = 0; i < cap; i++) {
     uint16 was_x = link_x_coord, was_y = link_y_coord;
     RunLink(hops ? 0 : kPads[dir]);
-    if (main_module_index != module) return main_module_index == MODULE_SPOTLIGHT_CLOSE ? kDevWalk_Leave : kDevWalk_Other;
-    if (submodule_index) {
-      int kind = DevWalkPass_Take(dir, to);
-      return kind < kDevWalk_Room ? Landed(from, to, kind) : kind;
-    }
-    if (link_player_handler_state == kPlayerState_FallingIntoHole) {
-      *to = DevWalkSim_Here();
-      to->fell = 1;
-      return kDevWalk_Pit;
-    }
-    int special = player_is_indoors ? -1 : SpecialAreaAhead();
-    if (special >= 0) {
-      to->x = special;
-      return kDevWalk_Room;
-    }
-    if (!IsSettled()) {
+    int end = EndedByGame(from, dir, module, to);
+    if (end == kUnderWay && !IsSettled()) {
       hops = true;
+      cap = kHopCap;
       continue;
     }
-    if (hops) return Landed(from, to, kDevWalk_Hop);
-    if (player_is_indoors && !is_standing_in_doorway && IsAtRoomEdge(dir) && (link_x_vel | link_y_vel)) {
-      to->x = dungeon_room_index + kRoomStep[dir];
-      return kDevWalk_Room;
-    }
-    int16 left = (int16)((dir < 2 ? link_y_coord : link_x_coord) - goal) * (dir & 1 ? -1 : 1);
-    if (left <= 0) {
-      int kind = Landed(from, to, kDevWalk_Step);
-      SnapTo(to, from, dir, goal);
-      return kind;
-    }
-    still = link_x_coord == was_x && link_y_coord == was_y ? still + 1 : 0;
+    if (end == kUnderWay) end = hops ? Landed(from, to, kDevWalk_Hop) : EndedByStep(from, dir, to);
+    if (end != kUnderWay) return end;
+    still = StillFrames(still, was_x, was_y);
     if (still >= Patience(from)) return kDevWalk_None;
   }
   return kDevWalk_None;
 }
 
 int DevWalkSim_Edge(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
-  Rewind();
+  DevWalkSim_Rewind();
+  DevWalkSim_MarkDirty();
   PutLink(from);
-  int kind = Walked(from, dir, to);
-  g_dirty = true;
-  return kind;
+  return Walked(from, dir, to);
 }

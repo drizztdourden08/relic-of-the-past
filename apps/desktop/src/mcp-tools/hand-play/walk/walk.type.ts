@@ -9,6 +9,8 @@ type WalkLeg =
   | { kind: 'walk'; to: Point }
   | { kind: 'cross'; walk: WalkDirection; from: Point; to: Point };
 
+type CrossLeg = Extract<WalkLeg, { kind: 'cross' }>;
+
 interface WalkPlan {
   legs: WalkLeg[];
   near: NearNode;
@@ -46,9 +48,15 @@ interface LegEnd {
   leg: WalkLeg | null;
 }
 
+interface WalkWait {
+  waited: boolean;
+  stop: LegStop | null;
+  held: number;
+}
+
 interface BarredCells {
   learn: (leg: WalkLeg) => LiveSprite | null;
   test: NodeTest;
 }
 
-export type { BarredCells, FloorName, LegEnd, LegStop, WalkLeg, WalkMove, WalkOrder, WalkPlan, WalkRun };
+export type { BarredCells, CrossLeg, FloorName, LegEnd, LegStop, WalkLeg, WalkMove, WalkOrder, WalkPlan, WalkRun, WalkWait };

@@ -10,7 +10,7 @@ const BOSS = {
 } as const;
 
 const FIGHT_RAM = {
-  part: 0xd90, headHits: 0xf90, blindHeads: 0xb6a, trinexxFinal: 0xb10,
+  part: 0xd90, headHits: 0xf90, blindHeads: 0xb6a, trinexxSnake: 0xb10,
 } as const;
 
 const BLIND_PHASES = 3;

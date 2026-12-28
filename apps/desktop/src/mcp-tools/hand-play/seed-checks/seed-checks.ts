@@ -27,7 +27,7 @@ const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => 
     completed,
     fired: new Set([...firedLocations(), ...soldShelves(core), ...takenGifts(core, placement)]),
   });
-  const areas = new Map(all('region').map(({ id, name }) => [id, name] as const));
+  const areas: ReadonlyMap<string, string> = new Map(all('region').map(({ id, name }) => [id, name] as const));
   const regions = new Map(all('check').flatMap(({ id, name, regionId }) => [[id, regionId], [stemOf(name), regionId]] as const));
   const shelves = seedShelves(core, placement);
   return records.map((check) => {

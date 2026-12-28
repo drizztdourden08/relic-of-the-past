@@ -6,20 +6,27 @@ import type { RoomFacts } from './room.type';
 import { CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, LOCKS } from './room-tags.constants';
 import { shutterOpener } from './shutter-opener';
 
-const doorOpener = (door: SimDoor, facts: RoomFacts | null): string | null => {
-  const { kind, nativeType } = door;
-  if (nativeType === CURTAIN_DOOR_TYPE) return CURTAIN_OPENER;
-  if (nativeType === CRACKED_DOOR_TYPE) return DOOR_OPENERS.bombable ?? null;
-  if (nativeType === BLAST_WALL_TYPE) {
-    const [way] = (facts?.tags ?? []).flatMap((tag) => DOOR_TAGS[tag] ?? []);
-    return way ?? DOOR_OPENERS.bombable ?? null;
-  }
-  if (kind === 'shutter' || kind === 'trap') return facts ? shutterOpener(facts) : null;
+const blastOpener = (facts: RoomFacts | null): string | null => {
+  const [way] = (facts?.tags ?? []).flatMap((tag) => DOOR_TAGS[tag] ?? []);
+  return way ?? DOOR_OPENERS.bombable ?? null;
+};
+
+const lockOpener = (door: SimDoor): string | null => {
+  const { kind } = door;
   const key = DOOR_OPENERS[kind] ?? null;
   const other = LOCKS.includes(kind) ? facingDoor(door)?.kind : undefined;
   return other && other !== kind && LOCKS.includes(other)
     ? `${key} from this side; from the other side it takes ${DOOR_OPENERS[other]}`
     : key;
+};
+
+const doorOpener = (door: SimDoor, facts: RoomFacts | null): string | null => {
+  const { kind, nativeType } = door;
+  if (nativeType === CURTAIN_DOOR_TYPE) return CURTAIN_OPENER;
+  if (nativeType === CRACKED_DOOR_TYPE) return DOOR_OPENERS.bombable ?? null;
+  if (nativeType === BLAST_WALL_TYPE) return blastOpener(facts);
+  if (kind !== 'shutter' && kind !== 'trap') return lockOpener(door);
+  return facts ? shutterOpener(facts) : null;
 };
 
 export { doorOpener };

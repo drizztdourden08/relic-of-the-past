@@ -8,6 +8,8 @@ interface PlacedItem {
   unreachable?: boolean;
 }
 
+type PlacedChecks = readonly (PlacedItem & { checkId?: string })[];
+
 interface DigGame {
   gameOn: boolean;
   digs: number;
@@ -31,4 +33,4 @@ interface SpotReport extends Pick<CheckSpot, 'tile' | 'position' | 'floor' | 're
   inTheWay?: readonly WayBlocker[];
 }
 
-export type { CheckSpot, PlacedItem, SpotReport };
+export type { CheckSpot, PlacedChecks, PlacedItem, SpotReport };

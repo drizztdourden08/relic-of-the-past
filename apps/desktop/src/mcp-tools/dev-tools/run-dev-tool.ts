@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind logic */
 import type { McpData, McpReplyEnvelope } from '@drizztdourden08/brock-mcp';
-import { getModule, isCoreReady, readGameState } from '@rotp/game-core';
+import { devTeleport, getModule, isCoreReady, readGameState, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
 import { heldBy } from '../hand-play/held-by';
 import { CORE_NOT_RUNNING } from './dev-tools.constants';
@@ -29,6 +29,8 @@ const runDevTool = async <Result extends DevToolResult>(
 ): Promise<McpReplyEnvelope> => {
   const core = isCoreReady() ? getModule() : null;
   if (!core) return { text: CORE_NOT_RUNNING, isError: true };
+  const { code, advice } = devTeleport.playState(core);
+  if (code === TELEPORT_CODE.gateClosed) return { text: advice, isError: true };
   try {
     const result = await work(core);
     const data = toData({ ...result, state: stateFor(core) });

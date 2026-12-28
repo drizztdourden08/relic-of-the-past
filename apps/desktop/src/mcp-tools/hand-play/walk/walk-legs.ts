@@ -3,7 +3,7 @@ import type { WalkStep } from '@rotp/navigation';
 import type { WalkLeg } from './walk.type';
 
 const isTurn = (step: WalkStep, next: WalkStep | undefined): boolean =>
-  next === undefined || next.kind !== 'step' || next.walk !== step.walk
+  next?.kind !== 'step' || next.walk !== step.walk
   || (step.walk === 'up' || step.walk === 'down' ? next.to.at.x !== step.to.at.x : next.to.at.y !== step.to.at.y);
 
 const walkLegs = (path: readonly WalkStep[]): WalkLeg[] => path.flatMap((step, index): WalkLeg[] => {

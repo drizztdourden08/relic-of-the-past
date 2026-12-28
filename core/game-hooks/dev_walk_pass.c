@@ -2,7 +2,11 @@
 #include "game_hooks_internal.h"
 #include "dev_walk.h"
 
-enum { kStairCap = 400, kDoorCap = 128, kScrollX = 20, kScrollY = 48, kPitSubmodule = 7 };
+enum { kStairCap = 400,
+       kDoorCap = 128,
+       kScrollX = 20,
+       kScrollY = 48,
+       kPitSubmodule = 7 };
 
 static const int8 kStepX[4] = {0, 0, -1, 1};
 static const int8 kStepY[4] = {-1, 1, 0, 0};
