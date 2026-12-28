@@ -9359,12 +9359,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-sprites:target-talking-tree.name': Record<never, never>;
     'record-sprites:target-flute-bird.name': Record<never, never>;
     'record-sprites:target-cucco.name': Record<never, never>;
+    'record-sprites:target-dark-cucco.name': Record<never, never>;
     'record-sprites:target-forest-bird.name': Record<never, never>;
     'record-sprites:target-squirrel.name': Record<never, never>;
     'record-sprites:target-grove-ostrich.name': Record<never, never>;
     'record-sprites:target-grove-rabbit.name': Record<never, never>;
     'record-sprites:target-grove-bird.name': Record<never, never>;
     'record-sprites:target-fish.name': Record<never, never>;
+    'record-sprites:target-dark-fish.name': Record<never, never>;
     'record-sprites:target-bee.name': Record<never, never>;
     'record-sprites:target-crow.name': Record<never, never>;
     'record-sprites:target-dark-crow.name': Record<never, never>;
