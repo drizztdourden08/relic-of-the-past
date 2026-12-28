@@ -60,7 +60,7 @@
   "preview.sound-off": "Skicka spelljudet till strömmen för att använda den här sidan.",
   "address.label": "Adress",
   "address.copy": "adress",
-  "address.none": "Ingen adress medan strömvyerna är av.",
+  "address.none": "Adressen visas när strömvyerna är på.",
   "address.other": "Annan dator",
   "address.other-copy": "adress för den andra datorn",
   "address.refused": "Den här nätverksadressen kunde inte öppnas.",

@@ -60,7 +60,7 @@
   "preview.sound-off": "Set the game sound to the stream to use this page.",
   "address.label": "Address",
   "address.copy": "address",
-  "address.none": "No address while Stream views is off.",
+  "address.none": "The address shows once Stream views is on.",
   "address.other": "Other PC",
   "address.other-copy": "address for the other PC",
   "address.refused": "This network address could not be opened.",

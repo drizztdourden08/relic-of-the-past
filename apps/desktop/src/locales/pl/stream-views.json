@@ -60,7 +60,7 @@
   "preview.sound-off": "Skieruj dźwięk gry do transmisji, aby użyć tej strony.",
   "address.label": "Adres",
   "address.copy": "adres",
-  "address.none": "Brak adresu, gdy widoki transmisji są wyłączone.",
+  "address.none": "Adres pojawi się po włączeniu widoków transmisji.",
   "address.other": "Inny komputer",
   "address.other-copy": "adres dla innego komputera",
   "address.refused": "Nie udało się otworzyć tego adresu sieciowego.",

@@ -60,7 +60,7 @@
   "preview.sound-off": "Stelle den Spielton auf den Stream, um diese Seite zu nutzen.",
   "address.label": "Adresse",
   "address.copy": "Adresse",
-  "address.none": "Keine Adresse, solange die Stream-Ansichten aus sind.",
+  "address.none": "Die Adresse erscheint, sobald die Stream-Ansichten an sind.",
   "address.other": "Anderer PC",
   "address.other-copy": "Adresse für den anderen PC",
   "address.refused": "Diese Netzwerkadresse konnte nicht geöffnet werden.",

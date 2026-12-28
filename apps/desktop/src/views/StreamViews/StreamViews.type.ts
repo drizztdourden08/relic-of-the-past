@@ -60,6 +60,7 @@ interface OptionControlProps {
   option: RouteOption;
   label: string;
   value: OptionValue;
+  layouts: readonly HudLayout[];
   onChange: (value: OptionValue) => void;
 }
 

@@ -60,7 +60,7 @@
   "preview.sound-off": "Envía el sonido del juego al directo para usar esta página.",
   "address.label": "Dirección",
   "address.copy": "dirección",
-  "address.none": "No hay dirección mientras las vistas de directo están apagadas.",
+  "address.none": "La dirección aparece cuando las vistas de directo están encendidas.",
   "address.other": "Otro PC",
   "address.other-copy": "dirección para el otro PC",
   "address.refused": "No se pudo abrir esta dirección de red.",

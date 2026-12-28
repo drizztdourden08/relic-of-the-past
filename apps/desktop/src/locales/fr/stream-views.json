@@ -60,7 +60,7 @@
   "preview.sound-off": "Envoyez le son du jeu à la diffusion pour utiliser cette page.",
   "address.label": "Adresse",
   "address.copy": "l'adresse",
-  "address.none": "Pas d'adresse tant que les vues de diffusion sont arrêtées.",
+  "address.none": "L'adresse s'affiche une fois les vues de diffusion activées.",
   "address.other": "Autre PC",
   "address.other-copy": "l'adresse pour l'autre PC",
   "address.refused": "Cette adresse du réseau n'a pas pu être ouverte.",

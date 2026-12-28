@@ -60,7 +60,7 @@
   "preview.sound-off": "Envie o som do jogo para a transmissão para usar esta página.",
   "address.label": "Endereço",
   "address.copy": "endereço",
-  "address.none": "Sem endereço enquanto as vistas de transmissão estão desligadas.",
+  "address.none": "O endereço aparece quando as vistas de transmissão estão ligadas.",
   "address.other": "Outro PC",
   "address.other-copy": "endereço para o outro PC",
   "address.refused": "Não foi possível abrir este endereço de rede.",

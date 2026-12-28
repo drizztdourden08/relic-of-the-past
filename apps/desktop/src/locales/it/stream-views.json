@@ -60,7 +60,7 @@
   "preview.sound-off": "Manda l'audio del gioco allo streaming per usare questa pagina.",
   "address.label": "Indirizzo",
   "address.copy": "indirizzo",
-  "address.none": "Nessun indirizzo finché le viste per lo streaming sono spente.",
+  "address.none": "L'indirizzo appare quando le viste per lo streaming sono accese.",
   "address.other": "Altro PC",
   "address.other-copy": "indirizzo per l'altro PC",
   "address.refused": "Non è stato possibile aprire questo indirizzo di rete.",

@@ -60,7 +60,7 @@
   "preview.sound-off": "このページを使うには、ゲームの音を配信に送ってください。",
   "address.label": "アドレス",
   "address.copy": "アドレス",
-  "address.none": "配信ビューがオフの間はアドレスがありません。",
+  "address.none": "配信ビューがオンになるとアドレスが表示されます。",
   "address.other": "別のPC",
   "address.other-copy": "別のPC用のアドレス",
   "address.refused": "このネットワークアドレスを開けませんでした。",

@@ -8,7 +8,7 @@ import { RouteGroupList } from './sub-components/RouteGroupList';
 import { StreamFooter } from './sub-components/StreamFooter';
 import { StreamHeader } from './sub-components/StreamHeader';
 import { StreamNotices } from './sub-components/StreamNotices';
-import { LAYOUT_STORAGE_KEY, ROUTE_GROUPS } from './StreamViews.constants';
+import { LAYOUT_STORAGE_KEY, LIST_WIDTH, ROUTE_GROUPS } from './StreamViews.constants';
 import './StreamViews.css';
 
 const StreamViews = () => {
@@ -30,7 +30,10 @@ const StreamViews = () => {
           listLabel={t('stream-views:list.label')}
           detailLabel={t('stream-views:detail.label')}
           storageKey={LAYOUT_STORAGE_KEY}
+          listWidth={LIST_WIDTH}
+          listScroll
           detailScroll
+          className="stream-views__layout"
         />
       </Box>
       <StreamFooter model={model} />

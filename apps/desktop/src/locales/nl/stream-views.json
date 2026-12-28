@@ -60,7 +60,7 @@
   "preview.sound-off": "Stuur het spelgeluid naar de stream om deze pagina te gebruiken.",
   "address.label": "Adres",
   "address.copy": "adres",
-  "address.none": "Geen adres zolang Streamweergaven uit staat.",
+  "address.none": "Het adres verschijnt zodra Streamweergaven aan staat.",
   "address.other": "Andere pc",
   "address.other-copy": "adres voor de andere pc",
   "address.refused": "Dit netwerkadres kon niet worden geopend.",
