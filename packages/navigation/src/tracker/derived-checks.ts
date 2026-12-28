@@ -1,13 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import { all, hasTagKey, evaluateRequirement } from '@rotp/game-data';
+import { all, evaluateRequirement } from '@rotp/game-data';
 import type { CheckId, CheckRecord, ItemId } from '@rotp/game-data';
 import { EMPTY_INVENTORY } from './derived-checks.constants';
 
 const dungeonMembers = (record: CheckRecord, checks: readonly CheckRecord[]): CheckRecord[] => {
   const rule = record.derivedDungeon;
   if (!rule) return [];
-  return checks.filter((c) => c.dungeonId === rule.dungeonId && c.id !== record.id && c.kind !== 'event'
-    && ((rule.kinds?.includes(c.kind) ?? false) || (rule.tag !== undefined && hasTagKey(c.tags ?? [], rule.tag))));
+  return checks.filter((c) => c.dungeonId === rule.dungeonId && c.kind !== 'event' && c.scope !== 'fixed'
+    && (rule.kinds?.includes(c.kind) ?? false));
 };
 
 const isDerivedComplete = (

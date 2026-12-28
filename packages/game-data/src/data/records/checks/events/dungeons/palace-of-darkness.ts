@@ -15,12 +15,14 @@ const PALACE_OF_DARKNESS_EVENTS: EventSpec[] = [
     requirements: { checkId: 'check-403' } },
   { n: 105, name: 'Palace of Darkness: reward taken', group: 'dungeon', dungeonId: 'dungeon-006', gameId: { eventBit: PRIZE_TAKEN_BIT[6] },
     requirements: { checkId: 'check-404' } },
-  { n: 106, name: 'Palace of Darkness: all chests opened', group: 'dungeon', dungeonId: 'dungeon-006',
+  { n: 106, name: 'Palace of Darkness: all treasure chests opened', group: 'dungeon', dungeonId: 'dungeon-006',
     derivedDungeon: { dungeonId: 'dungeon-006', kinds: ['chest'] } },
-  { n: 107, name: 'Palace of Darkness: all keys collected', group: 'dungeon', dungeonId: 'dungeon-006',
-    derivedDungeon: { dungeonId: 'dungeon-006', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 107, name: 'Palace of Darkness: all keys, map and compass found', group: 'dungeon', dungeonId: 'dungeon-006',
+    derivedDungeon: { dungeonId: 'dungeon-006', rule: 'key-items' } },
   { n: 108, name: 'Palace of Darkness: cleared', group: 'dungeon', dungeonId: 'dungeon-006',
-    derived: { allOf: [{ checkId: 'check-406' }, { checkId: 'check-407' }, { checkId: 'check-403' }, { checkId: 'check-401' }, { checkId: 'check-404' }, { checkId: 'check-405' }] } },
+    derived: { allOf: [{ checkId: 'check-406' }, { checkId: 'check-403' }, { checkId: 'check-401' }, { checkId: 'check-404' }, { checkId: 'check-405' }] } },
+  { n: 109, name: 'Palace of Darkness: every check collected', group: 'dungeon', dungeonId: 'dungeon-006',
+    derivedDungeon: { dungeonId: 'dungeon-006', rule: 'every-check' } },
 ];
 
 export { PALACE_OF_DARKNESS_EVENTS };
