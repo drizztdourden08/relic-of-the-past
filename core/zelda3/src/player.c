@@ -2289,6 +2289,7 @@ void HandleSwordControls() {  // 879d72
     if (link_spin_attack_step_counter < 48) {
       Link_ResetSwordAndItemUsage();
     } else {
+      GbaAlttp_HurricaneRelease();
       Link_ResetSwordAndItemUsage();
       link_spin_attack_step_counter = 0;
       Link_ActivateSpinAttack();
@@ -2324,6 +2325,7 @@ void Player_Sword_SpinAttackJerks_HoldDown() {  // 879d9f
         if (link_spin_attack_step_counter >= 6 && (frame_counter & 3) == 0)
           AncillaSpawn_SwordChargeSparkle();
 
+        GbaAlttp_HurricaneCharge();
         if (link_spin_attack_step_counter < 64 && ++link_spin_attack_step_counter == 48) {
           Ancilla_Sfx2_Near(55);
           AncillaAdd_ChargedSpinAttackSparkle();
@@ -2934,6 +2936,7 @@ void LinkState_SpinAttack() {  // 87a804
   CacheCameraPropertiesIfOutdoors();
 
   if (link_auxiliary_state) {
+    GbaAlttp_HurricaneStop();
     int i = 4;
     do {
       if (ancilla_type[i] == 0x2a || ancilla_type[i] == 0x2b)
@@ -2969,7 +2972,7 @@ void LinkState_SpinAttack() {  // 87a804
 
   if (link_incapacitated_timer) {
     Link_HandleRecoilAndTimer(false);
-  } else {
+  } else if (!GbaAlttp_HurricaneMove()) {
     link_direction = 0;
     Link_HandleVelocity();
     Link_HandleCardinalCollision();
@@ -2986,7 +2989,7 @@ void LinkState_SpinAttack() {  // 87a804
   if (step_counter_for_spin_attack == 2)
     Ancilla_Sfx3_Near(35);
 
-  if (step_counter_for_spin_attack == 12) {
+  if (step_counter_for_spin_attack == 12 && !GbaAlttp_HurricaneAgain()) {
     link_cant_change_direction &= ~1;
     link_delay_timer_spin_attack = 0;
     button_b_frames = 0;

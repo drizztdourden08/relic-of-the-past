@@ -39,8 +39,10 @@ enum {
      holds. The cartridge does not save the basket's content, so neither does the port. */
   kGbaPalaceFieldRiddle = 4,
   kGbaPalaceFieldBasket = 8,
+  /* What a spin attack under way is doing. It ends with the spin, so it is not saved. */
+  kGbaPalaceFieldSpin = 12,
   kGbaPalaceFieldMask = 0xf,
-  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket,
+  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
 };
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
@@ -119,6 +121,20 @@ bool GbaAlttp_GatekeeperMain(int k);
 // the basket. True when the sprite's own routine must not run this frame. Does nothing
 // without the extra dungeon.
 bool GbaAlttp_RiddleCatch(int k);
+
+// The sword technique the riddle quest teaches. Each does nothing, and the two that answer
+// return false, without the extra dungeon or on a file that has not learned it.
+// The sword held: charges on past the spin attack's count.
+void GbaAlttp_HurricaneCharge(void);
+// A charged sword let go: notes whether the charge went past the second chime.
+void GbaAlttp_HurricaneRelease(void);
+// The spin broken off by a hit.
+void GbaAlttp_HurricaneStop(void);
+// One frame of the spin. True when it moved Link itself, so the spin's own standing frame
+// must not run.
+bool GbaAlttp_HurricaneMove(void);
+// The spin's last step. True when one more turn was bought, so the spin must not end.
+bool GbaAlttp_HurricaneAgain(void);
 
 // Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
 void GbaAlttp_ShowNameCard(void);

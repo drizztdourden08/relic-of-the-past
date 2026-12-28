@@ -50,6 +50,21 @@ interface GbaLumberjack {
   basketPicture: Buffer;
 }
 
+interface GbaHurricaneSpin {
+  climbLast: number;
+  chimeCount: number;
+  sparkleMask: number;
+  releaseAbove: number;
+  firstStep: number;
+  lastStep: number;
+  restartStep: number;
+  swordFrames: number;
+  magicCosts: number[];
+  pushes: number[];
+  speeds: number[];
+  slowSpeeds: number[];
+}
+
 interface GbaQuestRoom {
   room: number;
   sortMode: number;
@@ -58,5 +73,6 @@ interface GbaQuestRoom {
 }
 
 export type {
-  GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest, GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
+  GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest, GbaSpritePart, GbaSpriteTile,
+  GbaSwordTechnique,
 };
