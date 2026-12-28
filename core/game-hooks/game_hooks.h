@@ -57,6 +57,7 @@ uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
 #include "mushroom_held.h"
+#include "shared_slots.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla
@@ -303,12 +304,12 @@ uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
 // prize falls as.
 uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
 
-// The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
-// assigned to a dungeon that has no crystal layout of its own.
-int GameHook_CrystalCutsceneSlot(int vanilla_slot);
-
 // The palace index the maiden's message is chosen from, following the assigned crystal.
 int GameHook_PrizeCutscenePalaceX2(int vanilla_x2);
+
+bool GameHook_DungeonHoldsCrystal(void);
+
+#include "prize_scene.h"
 
 // ─── Fairy proximity (fairy_proximity.c) ───
 
@@ -654,6 +655,10 @@ void GameHook_ArmReceiptClassMessage(uint8 item_id, int fallback_msg);
 // the loaded dialogue blob carries it, |vanilla_msg| otherwise. Consumes the one-shot either way.
 // Called from the one vendored seam in ancilla.c where the receipt's message id is chosen.
 int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg);
+
+// Whether the receipt in ancilla slot |k| shows its line in one of the five shop rooms, where the
+// game shows none: a chest of a seed does.
+bool GameHook_ReceiptSpeaksInShop(int k);
 
 // ─── Tracker Notifications (game_hooks.c) ───
 

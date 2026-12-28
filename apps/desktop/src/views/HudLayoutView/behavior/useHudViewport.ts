@@ -10,6 +10,7 @@ import type { HudViewport } from '../HudLayoutView.type';
 const useHudViewport = (): HudViewport => {
   const [scale, setScale] = useState(2);
   const [view, setView] = useState<Size>({ w: SNES_WIDTH, h: SNES_HEIGHT });
+  const [isMeasured, setIsMeasured] = useState(false);
 
   const measure = useCallback((el: HTMLDivElement) => {
     const w = el.clientWidth;
@@ -21,11 +22,12 @@ const useHudViewport = (): HudViewport => {
 
     setScale(next);
     setView({ w: w / next, h: nativeH });
+    setIsMeasured(true);
   }, []);
 
   const containerRef = useResizeMeasure(measure);
 
-  return { containerRef, scale, view };
+  return { containerRef, scale, view, isMeasured };
 };
 
 export { useHudViewport };

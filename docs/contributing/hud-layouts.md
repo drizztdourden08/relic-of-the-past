@@ -104,7 +104,8 @@ buttons and the D-pad stand (`face`, `dpad`) and in which order the other button
 The layout gives the look of one button in `button`, a node of its own. Inside it these
 numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
 `side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
-the button stands (-1, 0 or 1). `pressed` works in a menu.
+the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
+which leaves room there for the letters. `pressed` works in a menu.
 
 | Field | What it does |
 |-------|--------------|
@@ -146,8 +147,17 @@ with their size and corner widths in `packages/hud/data/art.json`. A layout name
 `menu.panels` holds panels that open over the menu. The actions `open-panel`, `toggle-panel`,
 `close-panel` and `step-panel` work them, and several can be open while one has the cursor.
 A panel with `at` opens beside the part under the cursor, on the other side when there is no
-room. One with `focus: false` only shows something, and `when` opens it by itself. `enter` and
-`exit` say how it moves: `from` is the side of the screen, `distance` how far.
+room. With `outside`, the id of a box, it lines up with the cursor but stays clear of that box: the
+list of swords in Compact stands on top of the dock. One with `focus: false` only shows something, and
+`when` opens it by itself. Its texts are about the thing under the cursor, also while the cursor is in
+another panel. `enter` and `exit` say how it moves: `from` is the side of the screen, `distance` how far.
+
+A container inside the menu can have its own `transition` with `enter` and `exit`. It moves when the
+menu opens and closes, so one part can come from the bottom while another comes from the top.
+The `when` of a `transition` can read `delta`, how far a thing moved. A row that goes round uses it to
+glide by one place and to jump when an entry changes sides.
+
+The action `save` writes the file and leaves the menu open. With `"close": true` the game goes on.
 
 The list `versions` holds the versions of the thing the panel was opened on: the swords, the
 two boomerangs, the shovel and the flute (`packages/hud/data/versions.json`). The action `choose` wears or
@@ -160,6 +170,9 @@ A page with `tab: false` stays out of the row of tabs. The action `page` opens i
 A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
 middle, and the first entry follows the last. A state such as
 `{"if": "focused", "scale": 1.6}` makes that entry larger.
+
+Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
+rows that show everything, 1 for one row that goes round with the chosen item large in the middle.
 
 ## Glyph packs
 

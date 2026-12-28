@@ -10,6 +10,7 @@ interface FireRegistryState {
   fired: Set<number>;
   firedLocationKeys: Set<LocationKey>;
   firedListeners: Set<FiredLocationListener>;
+  pickupListeners: Set<FiredLocationListener>;
   nextFireId: number;
 }
 

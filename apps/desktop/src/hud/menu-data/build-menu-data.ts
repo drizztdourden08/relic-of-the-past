@@ -12,7 +12,8 @@ import { slotEntries } from './slot-entries';
 import type { MenuGame, MenuI18n, MenuSource } from './menu-data.type';
 
 const buildMenuData = (game: MenuGame, i18n: MenuI18n): HudMenuData => {
-  const cells = buildItemCells(game.inventory.items, game.inventory.bottles);
+  const { items, bottles, shared } = game.inventory;
+  const cells = buildItemCells(items, bottles, shared);
   const source: MenuSource = { game, i18n, cells };
   const lists: HudMenuData['lists'] = {
     ...itemLists(source), ...gearLists(source), ...questLists(source), passives: passiveEntries(source),

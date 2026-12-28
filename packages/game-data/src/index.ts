@@ -103,6 +103,7 @@ export { placeAssignment } from './logic/pause/place-assignment';
 export { planAssignment } from './logic/pause/plan-assignment';
 export { planConfirm } from './logic/pause/plan-confirm';
 export { settleAssigning } from './logic/pause/settle-assigning';
+export { SHARED_SLOT } from './logic/pause/shared-slot.constants';
 export { slotHolding } from './logic/pause/slot-holding';
 export { takeOffAssignment } from './logic/pause/take-off-assignment';
 export { areaOfLocation } from './logic/queries/area-locations/area-of-location';

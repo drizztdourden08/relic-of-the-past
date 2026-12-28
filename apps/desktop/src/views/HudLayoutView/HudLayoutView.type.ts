@@ -19,6 +19,7 @@ interface HudViewport {
   containerRef: RefObject<HTMLDivElement | null>;
   scale: number;
   view: Size;
+  isMeasured: boolean;
 }
 
 interface PlacedLayout {

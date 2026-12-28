@@ -3,12 +3,14 @@ import type { PlacedNode } from '../../engine/engine.type';
 import { momentOf } from '../moment';
 import { focusKey } from '../panels';
 import { focusablesOf } from './focusables-of';
+import { otherVersions } from './other-versions';
 import type { HudMenuState } from '../menu-state.type';
 import type { HudMenuFocusable, HudMenuFrame, HudMenuSource } from '../menu-view.type';
 import type { MenuMoment } from '../moment.type';
 
 const settled = (focusables: readonly HudMenuFocusable[], wanted: string | null): string | null => {
-  const held = focusables.find(({ id }) => id === wanted) ?? focusables.find(({ start }) => start) ?? focusables[0];
+  const held = focusables.find(({ id }) => id === wanted)
+    ?? focusables.find(({ id }) => otherVersions(wanted).includes(id)) ?? focusables.find(({ start }) => start) ?? focusables[0];
   return held?.id ?? null;
 };
 

@@ -10,6 +10,7 @@ interface DrawClip { rect: Rect; unit: number; style?: HudBoxStyle }
 interface PassedAnimation { rect: Rect; animations: readonly HudAnimation[] }
 
 interface PassedMove {
+  owner: string;
   rect: Rect;
   slide?: PlacedNode['slide'];
   enter?: HudEnterExitTransition;
