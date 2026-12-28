@@ -48,6 +48,7 @@ static const SubstitutionBit kSubstitutionBits[] = {
   {0xf2, 2, 0x04},  // the cave bat's meter upgrade
   // Real receive id, filed after the synthetic keys because byte 2 had the free bits:
   {0x13, 2, 0x08},  // the haunted stump's digging tool
+  {0x0d, 2, 0x10},  // the powder bag in the potion shop (its room flag is the witch's, set at the hand-over)
   // The ceremonial blade's pedestal needs no bit: its own script writes a real
   // overworld event bit at the grant, which detection already reads.
 };
