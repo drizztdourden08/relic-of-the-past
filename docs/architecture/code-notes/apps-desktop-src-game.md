@@ -940,3 +940,13 @@ progress is indeterminate.
 - `setWishPondLines` is armed after the rungs: their clear resets both lines to none.
 - `wishPondThrowsTaken` reads the rungs taken at one water on the live file: what the probes and the tracker read back.
 - Clearing empties both tables, then closes the gate: the same double lock as the rupee pond.
+
+## apps/desktop/src/game/run/
+
+- The run clock is the host side of `core/game-hooks/run_clock.c`. The core counts frames and reports events (file entered, death, save and quit, a story event, the end of the game); this folder turns them into the record of `@rotp/run-record` and writes it under the profile, never into the save bytes.
+- The profile setting `runTimerEnabled` is the gate. With it off the core switch is 0, every hook of the clock returns at once, and the lock checks answer "not refused", so saving, loading, Turbo and cheats behave as they did before the timer existed.
+- The locks read the live settings of the profile, not the rules the run started with. A player who turns a rule back on mid-run can use the thing again, and its use marks the run.
+- State counters are written for every profile, also with the timer off (`count-state-use.ts`). The simulator's loads and a bug report capture are not counted: only a state the player saves or loads.
+- A reset to the hub and a profile switch close the sitting and put the run on a break. The reset is counted.
+- `readRunView` returns the one plain object the widget draws. Another surface (a stream page) reads the same object and needs nothing else from this folder.
+- The record is written every 10 seconds, at each split, and when the session closes.

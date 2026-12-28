@@ -7,6 +7,15 @@
   gap: var(--space-md);
   block-size: 100%;
   padding: var(--space-md);
+  text-align: center;
+}
+
+.timer-widget__clocks,
+.timer-widget__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .timer-widget__digits {
@@ -16,6 +25,11 @@
   white-space: nowrap;
 }
 
-.timer-widget[data-running='true'] .timer-widget__digits {
+.timer-widget[data-status='running'] .timer-widget__digits,
+.timer-widget[data-status='finished'] .timer-widget__digits {
   color: var(--c-primary-text);
+}
+
+.timer-widget__status {
+  color: var(--c-text);
 }

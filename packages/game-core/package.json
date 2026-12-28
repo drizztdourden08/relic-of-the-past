@@ -25,6 +25,7 @@
     "@rotp/asset-extraction": "workspace:*",
     "@rotp/features": "workspace:*",
     "@rotp/game-data": "workspace:*",
-    "@rotp/input-mapping": "workspace:*"
+    "@rotp/input-mapping": "workspace:*",
+    "@rotp/run-record": "workspace:*"
   }
 }

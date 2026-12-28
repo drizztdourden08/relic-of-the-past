@@ -29,6 +29,7 @@
     "@rotp/languages": "workspace:*",
     "@rotp/msu": "workspace:*",
     "@rotp/packs": "workspace:*",
+    "@rotp/run-record": "workspace:*",
     "react": "catalog:"
   },
   "devDependencies": {

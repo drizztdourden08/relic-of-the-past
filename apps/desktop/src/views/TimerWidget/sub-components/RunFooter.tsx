@@ -1,0 +1,25 @@
+/* @layer renderer-widgets @kind component */
+import { useT } from '@drizztdourden08/brock-react';
+import { Box, Text } from '@drizztdourden08/tessera/primitives';
+import { formatRunTime } from '@rotp/run-record';
+import { runStatusText } from '../behavior/run-status-text';
+import type { RunFooterProps } from './RunFooter.type';
+
+const RunFooter = ({ view, showCode }: RunFooterProps) => {
+  const t = useT();
+  const { counts, sittings, penaltyMs, code } = view;
+  const status = runStatusText(view, t);
+
+  return (
+    <Box className="timer-widget__footer">
+      {status !== null && <Text className="timer-widget__status">{status}</Text>}
+      <Text variant="caption" tone="faint" numeric>
+        {t('widgets:timer.counts', { sittings, deaths: counts.deaths, loads: counts.stateLoads })}
+      </Text>
+      {penaltyMs > 0 && <Text variant="caption" tone="faint" numeric>{t('widgets:timer.penalty', { time: formatRunTime(penaltyMs) })}</Text>}
+      {showCode && code !== null && <Text variant="caption" tone="faint" mono>{code}</Text>}
+    </Box>
+  );
+};
+
+export { RunFooter };

@@ -7,7 +7,9 @@ const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.game
 
 const turboKeywords = 'turbo fast forward speed up faster skip hold multiplier speedrun grind';
 
-const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
+const runKeywords = 'run timer speedrun clock splits real time game time';
+
+const asMinutes =(seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
 const asCount = (value: number): string => String(value);
 const asSeconds = (value: number): string => `${value}s`;
 
@@ -42,6 +44,17 @@ const sections: SectionDef[] = [
           { key: 'turboSpeed', label: msg('settings-gameplay:turbo-speed.label'), description: msg('settings-gameplay:turbo-speed.description'), hint: msg('settings-gameplay:turbo-speed.hint'), keywords: turboKeywords },
         ],
       },
+    ],
+  },
+  {
+    id: 'run-timer',
+    title: msg('settings-gameplay:section.run-timer.title'),
+    items: [
+      { key: 'runTimerEnabled', label: msg('settings-gameplay:run-timer-enabled.label'), description: msg('settings-gameplay:run-timer-enabled.description'), keywords: runKeywords },
+      { key: 'runSaveStatesAllowed', label: msg('settings-gameplay:run-save-states-allowed.label'), description: msg('settings-gameplay:run-save-states-allowed.description'), keywords: `${runKeywords} save state load rule` },
+      { key: 'runLoadPenaltySeconds', label: msg('settings-gameplay:run-load-penalty-seconds.label'), description: msg('settings-gameplay:run-load-penalty-seconds.description'), keywords: `${runKeywords} penalty load state seconds`, control: { kind: 'range', min: 0, max: 300, step: 5, format: asSeconds } },
+      { key: 'runTurboAllowed', label: msg('settings-gameplay:run-turbo-allowed.label'), description: msg('settings-gameplay:run-turbo-allowed.description'), keywords: `${runKeywords} turbo rule` },
+      { key: 'runCheatsAllowed', label: msg('settings-gameplay:run-cheats-allowed.label'), description: msg('settings-gameplay:run-cheats-allowed.description'), keywords: `${runKeywords} cheats rule` },
     ],
   },
   {

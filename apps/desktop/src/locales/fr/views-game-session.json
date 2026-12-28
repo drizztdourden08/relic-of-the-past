@@ -15,5 +15,8 @@
   "openFailed.newer": "Ce fichier a été fait pour une version plus récente de l'appli. Mettez l'appli à jour pour l'utiliser.",
   "openFailed.tooLarge": "Ce fichier est trop volumineux.",
   "openFailed.damaged": "Ce fichier est incomplet ou endommagé.",
-  "openFailed.unknown": "L'appli n'a pas pu utiliser ce fichier ou l'enregistrer."
+  "openFailed.unknown": "L'appli n'a pas pu utiliser ce fichier ou l'enregistrer.",
+  "runRefused.stateSave": "Les règles de partie de ce profil n'autorisent pas la sauvegarde d'un état.",
+  "runRefused.stateLoad": "Les règles de partie de ce profil n'autorisent pas le chargement d'un état.",
+  "runRefused.turbo": "Les règles de partie de ce profil n'autorisent pas le Turbo."
 }

@@ -2,6 +2,7 @@
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
+import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
 import { ONLINE_NOTICE_DEFAULTS } from '../archipelago/online-notice-settings';
 import { QUIET_RECEIPT_DEFAULTS } from '@rotp/game-data';
 import { DEFAULT_TOUCH_CONTROLS } from '@rotp/input-mapping';
@@ -191,9 +192,9 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDebugLogging: false,
 
   trackerEnabled: true,
-
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,
+  ...RUN_TIMER_DEFAULTS,
 };
 
 export { DEFAULT_SETTINGS };

@@ -132,6 +132,11 @@ const LIVE_SETTING_KEYS = [
   'resumeMSU',
   'resetMSUAtTitle',
   'notifyCheckFound',
+  'runTimerEnabled',
+  'runSaveStatesAllowed',
+  'runLoadPenaltySeconds',
+  'runTurboAllowed',
+  'runCheatsAllowed',
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 

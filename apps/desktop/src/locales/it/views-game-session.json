@@ -15,5 +15,8 @@
   "openFailed.newer": "Questo file è stato fatto per una versione più recente dell'app. Aggiorna l'app per usarlo.",
   "openFailed.tooLarge": "Questo file è troppo grande.",
   "openFailed.damaged": "Questo file è incompleto o danneggiato.",
-  "openFailed.unknown": "L'app non è riuscita a usare questo file o a salvarlo."
+  "openFailed.unknown": "L'app non è riuscita a usare questo file o a salvarlo.",
+  "runRefused.stateSave": "Le regole della partita di questo profilo non consentono di salvare uno stato.",
+  "runRefused.stateLoad": "Le regole della partita di questo profilo non consentono di caricare uno stato.",
+  "runRefused.turbo": "Le regole della partita di questo profilo non consentono il Turbo."
 }
