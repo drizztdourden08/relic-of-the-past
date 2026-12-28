@@ -51,6 +51,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomObjectStreams', description: 'Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.' },
   { name: 'kGbaPalaceRoomOverlays', description: "The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator." },
   { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
+  { name: 'kGbaPalacePushBlocks', description: "The dungeon's pushable blocks from the cartridge's block table (0x08163430): room word and position word per block." },
   { name: 'kGbaPalaceSwordRooms', description: 'The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.' },
   { name: 'kGbaPalaceAltarSword', description: "The sword on a boss room's altar: its two pieces (0x08175098), their eight tiles, and the four swords' colour rows (0x083BF978)." },
   { name: 'kGbaPalaceShieldShop', description: 'The shop that sells an eaten mirror shield back: room byte, three shelf items, then per sale its item, price, highest shield allowed, item given, three text words and five drawn parts of five bytes.' },

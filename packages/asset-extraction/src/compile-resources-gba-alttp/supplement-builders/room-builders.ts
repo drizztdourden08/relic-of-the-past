@@ -3,7 +3,7 @@ import { doorListFor } from '../../extensions/second-cartridge-doors';
 import { bankedRoomId } from '../../extensions/second-cartridge-bank';
 import { PALACE_BLOCKSET, extractRoomTilePatches } from '../../sources/gba-alttp';
 import {
-  hurtPitRooms, objectStreamRecord, roomOverlayRecords, swordRooms,
+  hurtPitRooms, objectStreamRecord, pushBlocks, roomOverlayRecords, swordRooms,
 } from '../../extensions/second-cartridge-objects';
 import { nativeHeaderBytes } from '../native-header-bytes';
 import { roomPaletteRecord } from '../room-palette-record';
@@ -41,6 +41,7 @@ const roomBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceRoomOverlays: () => assets.addPacked('kGbaPalaceRoomOverlays', roomOverlayRecords(rom)),
     kGbaPalaceHurtPitRooms: () => assets.addUint16('kGbaPalaceHurtPitRooms', hurtPitRooms(rom)),
     kGbaPalaceSwordRooms: () => assets.addUint16('kGbaPalaceSwordRooms', swordRooms(rom)),
+    kGbaPalacePushBlocks: () => assets.addUint16('kGbaPalacePushBlocks', pushBlocks(rom, roomIds)),
   };
 };
 

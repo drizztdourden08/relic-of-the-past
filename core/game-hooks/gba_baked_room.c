@@ -278,6 +278,7 @@ bool GbaAlttp_LoadBakedRoom(void) {
   RegisterDoors(dungeon_room_index);
   GbaAlttp_RegisterBakedStairs(dungeon_room_index);
   GbaAlttp_RegisterRoomObjects(dungeon_room_index);
+  GbaAlttp_RegisterPushBlocks(dungeon_room_index);
   GbaAlttp_RegisterBakedTorches(dungeon_room_index);
   return true;
 }

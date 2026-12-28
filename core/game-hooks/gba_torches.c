@@ -33,6 +33,7 @@ enum {
 static uint16 g_torch_scan_end = kBaseTableBytes;
 
 void GbaAlttp_AppendTorchData(void) {
+  GbaAlttp_AppendPushBlocks();
   g_torch_scan_end = kBaseTableBytes;
   if (!GbaAlttp_IsAvailable())
     return;

@@ -74,6 +74,9 @@ void GbaAlttp_RunRoomTags(void);
 const uint8 *GbaAlttp_GetRoomOverlay(uint8 overlay);
 /* Count a baked room's pots and in-room stairs through the engine's own object routines. */
 void GbaAlttp_RegisterRoomObjects(uint16 room);
+/* This dungeon's pushable blocks: behind the engine's own in its table, then drawn and counted. */
+void GbaAlttp_AppendPushBlocks(void);
+void GbaAlttp_RegisterPushBlocks(uint16 room);
 /* An arrow breaks the pot under its tip. True when the arrow ended there. */
 bool GbaAlttp_ArrowBreaksPot(int k);
 /* With the level 4 sword a swing, the fire rod's shot and the red boomerang break pots here. */
