@@ -90,8 +90,10 @@ const EVENT_BIT = {
   areaLakeHyliaLedgeIsland: 116,
   areaBumperCaveLedge: 117,
   hookshotFairyFarSide: 118,
+  fairyHookshot: 119,
+  kakarikoKidHint: 120,
 } as const;
 
-const LAST_EVENT_BIT = EVENT_BIT.hookshotFairyFarSide;
+const LAST_EVENT_BIT = EVENT_BIT.kakarikoKidHint;
 
 export { EVENT_BIT, LAST_EVENT_BIT };

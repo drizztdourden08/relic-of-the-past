@@ -19,7 +19,7 @@
 #include "game_hooks_internal.h"
 #include "telepathic_hints.h"
 
-enum { kHintSlots = 32,
+enum { kHintSlots = 64,
        kStorytellerPairRoom = 0x10e,
        kLeftStorytellerLine = 255,
        kRightStorytellerLine = 257,
@@ -28,6 +28,7 @@ enum { kHintSlots = 32,
 typedef struct HintLine {
   uint16 vanilla_id;
   uint16 line_id;
+  int room;
 } HintLine;
 
 static HintLine g_hints[kHintSlots];
@@ -39,12 +40,17 @@ void WasmClearTelepathicHints(void) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-int WasmAddTelepathicHint(int vanilla_id, int line_id) {
+int WasmAddTelepathicHint(int vanilla_id, int line_id, int room) {
   bool valid = vanilla_id > 0 && line_id > 0 && line_id <= 0xffff && vanilla_id < line_id;
   if (!valid || g_hint_count == kHintSlots || !DialogueLineExists(line_id))
     return 0;
-  g_hints[g_hint_count++] = (HintLine){(uint16)vanilla_id, (uint16)line_id};
+  g_hints[g_hint_count++] = (HintLine){(uint16)vanilla_id, (uint16)line_id, room};
   return 1;
+}
+
+static bool SaidHere(const HintLine *hint, int line) {
+  bool here = hint->room < 0 || (player_is_indoors && dungeon_room_index == hint->room);
+  return here && hint->vanilla_id == line;
 }
 
 static int CartridgeLine(int index) {
@@ -58,7 +64,7 @@ int GameHook_TelepathicHint(int index) {
     return index;
   int line = CartridgeLine(index);
   for (int i = 0; i < g_hint_count; i++) {
-    if (g_hints[i].vanilla_id == line)
+    if (SaidHere(&g_hints[i], line))
       return DialogueLineExists(g_hints[i].line_id) ? g_hints[i].line_id : index;
   }
   return index;

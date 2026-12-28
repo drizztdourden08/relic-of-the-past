@@ -7500,6 +7500,14 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:item.bomb-upgrade': { count: number };
     'randomizer-rotp:item.arrow-upgrade': { count: number };
     'randomizer-rotp:item.wallet-upgrade': { rupees: string | number };
+    'randomizer-rotp:event.boss-item': { dungeon: string | number };
+    'randomizer-rotp:event.pedestal-item': Record<never, never>;
+    'randomizer-rotp:event.hobo-gift': Record<never, never>;
+    'randomizer-rotp:event.merchant-sale': Record<never, never>;
+    'randomizer-rotp:event.witch-ready': Record<never, never>;
+    'randomizer-rotp:event.witch-collected': Record<never, never>;
+    'randomizer-rotp:event.smiths-paid': Record<never, never>;
+    'randomizer-rotp:event.smiths-done': Record<never, never>;
     'randomizer-rotp:location.restock': { place: string | number; purchase: number };
     'randomizer-rotp:check-kind.chest': Record<never, never>;
     'randomizer-rotp:check-kind.npc': Record<never, never>;
@@ -11449,6 +11457,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:deleteProfile.title': Record<never, never>;
     'views-game-session:deleteProfile.message': { name: string | number };
     'views-game-session:deleteProfile.confirm': Record<never, never>;
+    'views-game-session:switchProfile.title': Record<never, never>;
+    'views-game-session:switchProfile.message': { running: string | number; next: string | number };
+    'views-game-session:switchProfile.confirm': Record<never, never>;
     'views-game-session:deleteRom.title': Record<never, never>;
     'views-game-session:deleteRom.message': { romFile: string | number };
     'views-game-session:deleteRom.confirm': Record<never, never>;

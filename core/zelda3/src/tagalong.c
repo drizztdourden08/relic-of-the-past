@@ -9,6 +9,7 @@
 #include "ancilla.h"
 #include "player.h"
 #include "misc.h"
+#include "game_hooks.h"
 
 static const uint8 kTagalongFlags[4] = {0x20, 0x10, 0x30, 0x20};
 static const uint8 kTagalong_Tab5[15] = {0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -204,11 +205,7 @@ void Follower_Initialize() {  // 899efc
   tagalong_var4 = 0;
   link_speed_setting = 0;
 
-  if (enhanced_features0 & kFeatures0_TurnWhileDashing) {
-    link_player_handler_state = kPlayerState_Ground;
-    link_is_running = false;
-  }
-
+  GameHook_TurnDashEnds();
 }
 
 void Sprite_BecomeFollower(int k) {  // 899f39

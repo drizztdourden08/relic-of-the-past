@@ -13,6 +13,10 @@ interface PageReceiptLine {
   readonly page: PlainReceiptLine;
 }
 
-type ReceiptLine = PlainReceiptLine | ChoiceReceiptLine | PageReceiptLine;
+interface SpeechReceiptLine {
+  readonly speech: readonly PlainReceiptLine[];
+}
 
-export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine };
+type ReceiptLine = PlainReceiptLine | ChoiceReceiptLine | PageReceiptLine | SpeechReceiptLine;
+
+export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine, SpeechReceiptLine };
