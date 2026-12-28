@@ -5,7 +5,7 @@ import type { PricedEntry } from '../../rules/rules.type';
 
 const pricedEntryLabel = ({ kind, target }: PricedEntry): string =>
   (kind === 'exit'
-    ? namedText('randomizer:pond.name.cursed', target)
+    ? namedText('randomizer-rotp:pond.name.cursed', target)
     : namedText(`record-checks:${target}.name`, getCheck(target).name));
 
 export { pricedEntryLabel };
