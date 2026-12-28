@@ -23,8 +23,10 @@ interface ControlsPass {
   expandNode: ExpandNode;
 }
 
-interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: { x: number; y: number; dpad: number } }
+interface ButtonWay { x: number; y: number; dpad: number; cross: number }
+
+interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: ButtonWay }
 
 export type {
-  ButtonPlace, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ExpandNode,
+  ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ExpandNode,
 };

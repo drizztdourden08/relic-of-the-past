@@ -42,6 +42,10 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       plain: ['{item}, empty and waiting, from {place}.', '{item}, from {place}.', '{item}.'],
       last: ['{item}, empty and waiting, from {place}. A full rack now.', '{item}, from {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, already filled, from {place}.', '{item}, from {place}.', '{item}.'],
+      last: ['{item}, already filled, from {place}. A full rack now.', '{item}, from {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item} rises out of {place}.', '{item}, from {place}.', '{item}!'],
       last: ['{item} rises out of {place}. That was the last one.', '{item}, from {place}.', '{item}!'],

@@ -50,6 +50,10 @@ const POLISH_TEXTS: TranslatedTexts = {
       plain: ['{item}, gotowa do użycia: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, gotowa do użycia: {place}. Masz już wszystkie.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, już pełna: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, już pełna: {place}. Masz teraz wszystkie.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Tu unosi się w górę: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Tu unosi się w górę: {place}. To był ostatni.', '{item}! {place}.', '{item}!'],

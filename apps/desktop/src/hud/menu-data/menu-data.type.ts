@@ -60,4 +60,6 @@ interface GearTiers {
   owned: number;
 }
 
-export type { EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource };
+export type {
+  EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource,
+};

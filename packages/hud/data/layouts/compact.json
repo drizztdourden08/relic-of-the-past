@@ -2,18 +2,20 @@
   "id": "compact",
   "name": "Compact",
   "builtIn": true,
-  "$comment": "Everything in the two top corners and small: hearts, magic and the counts at the left, the buttons at the right. The bottom of the picture stays free.",
+  "$comment": "Everything in the two top corners and small. The menu is a dock that comes up from the bottom while the game stays in sight. The dock has two rows or one: set rows on the element dock-rows of the page items to 2 or 1.",
   "palette": {
-    "panel": "rgba(0, 0, 0, 0.86)",
-    "veil": "#000000",
-    "focus": "#00d800",
-    "worn": "#00d800",
-    "picked": "#00d800",
+    "ink": "rgba(8, 10, 9, 0.66)",
+    "ink-deep": "rgba(4, 6, 5, 0.82)",
+    "label": "rgba(8, 10, 9, 0.8)",
+    "focus": "#22c629",
+    "focus-light": "#f8f8f8",
+    "edge": "#000000",
+    "line": "rgba(248, 248, 248, 0.4)",
     "missing": "#8a8684",
     "text": "#f8f8f8",
-    "text-stroke": "rgba(0, 0, 0, 0.6)",
-    "name": "#f8d048",
-    "focus-light": "#f8f8f8"
+    "order": "#d8e4d4",
+    "text-stroke": "#000000",
+    "name": "#f8d048"
   },
   "parts": {
     "notice-frame": {
@@ -48,29 +50,138 @@
         }
       }
     },
-    "row-label": {
-      "inputs": {"words": {"kind": "text"}},
+    "word": {
+      "$comment": "Every text of this HUD: the letters of the game with a dark line around them.",
+      "inputs": {
+        "words": {"kind": "text"},
+        "color": {"kind": "color", "default": "$text"},
+        "align": {"kind": "setting", "default": "start"}
+      },
+      "node": {
+        "kind": "element",
+        "id": "word",
+        "element": {
+          "type": "text",
+          "value": "@words",
+          "face": {"from": "font", "family": "game", "size": 16},
+          "color": "@color",
+          "stroke": {"width": 1.2, "color": "$text-stroke"},
+          "align": "@align"
+        },
+        "scale": 0.5
+      }
+    },
+    "number": {
+      "$comment": "A count in the same letters.",
+      "inputs": {"of": {"kind": "expression"}},
+      "node": {
+        "kind": "element",
+        "id": "number",
+        "element": {
+          "type": "text",
+          "value": {"from": "data", "expr": "@of"},
+          "face": {"from": "font", "family": "game", "size": 16},
+          "color": "$text",
+          "stroke": {"width": 1.2, "color": "$text-stroke"}
+        },
+        "scale": 0.5
+      }
+    },
+    "pane": {
+      "node": {
+        "kind": "element",
+        "id": "pane",
+        "$comment": "The window of this HUD: dark glass, a green line and a thin white one inside it.",
+        "element": {"type": "spacer"},
+        "size": {"w": "fill", "h": "fill"},
+        "place": {"column": 1, "row": 1},
+        "style": {
+          "background": "$ink",
+          "border": {"width": 0.6, "color": "$edge"},
+          "shadow": [
+            {"x": 0, "y": 0, "blur": 0, "spread": 1, "color": "$focus", "inset": true},
+            {"x": 0, "y": 0, "blur": 0, "spread": 1.6, "color": "$focus-light", "inset": true}
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$comment": "The same lines along the top of the dock.",
       "node": {
         "kind": "container",
-        "id": "row-label",
-        "direction": "row",
-        "size": {"w": {"px": 34}, "h": {"px": 20}},
-        "align": "center",
+        "id": "lip",
+        "direction": "column",
+        "size": {"w": "fill", "h": {"px": 3.2}},
+        "place": {"column": 1, "row": 1},
+        "alignSelf": "start",
         "children": [
           {
             "kind": "element",
-            "id": "row-word",
-            "element": {
-              "type": "text",
-              "value": {"words": "@words"},
-              "face": {"from": "font", "family": "game", "size": 16},
-              "color": "$text",
-              "stroke": {"width": 0.6, "color": "$text-stroke"},
-              "wrap": true,
-              "lines": 2
-            },
-            "scale": 0.44,
-            "size": {"w": {"px": 34}}
+            "id": "lip-top",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": {"px": 0.6}},
+            "style": {"background": "$edge"}
+          },
+          {
+            "kind": "element",
+            "id": "lip-green",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": {"px": 1.1}},
+            "style": {"background": "$focus"}
+          },
+          {
+            "kind": "element",
+            "id": "lip-white",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": {"px": 0.7}},
+            "style": {"background": "$focus-light"}
+          },
+          {
+            "kind": "element",
+            "id": "lip-under",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": {"px": 0.8}},
+            "style": {"background": "$edge"}
+          }
+        ]
+      }
+    },
+    "corner": {
+      "inputs": {
+        "across": {"kind": "setting"},
+        "down": {"kind": "setting"},
+        "sides": {"kind": "setting"},
+        "inset": {"kind": "setting"}
+      },
+      "node": {
+        "kind": "container",
+        "id": "corner",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "@across",
+        "alignItems": "@down",
+        "size": {"w": {"px": 6}, "h": {"px": 6}},
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "@across",
+        "alignSelf": "@down",
+        "children": [
+          {
+            "kind": "element",
+            "id": "corner-line",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 6}, "h": {"px": 6}},
+            "place": {"column": 1, "row": 1},
+            "style": {"border": {"width": 1.8, "color": "$focus", "sides": "@sides"}}
+          },
+          {
+            "kind": "element",
+            "id": "corner-light",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 4.4}, "h": {"px": 4.4}},
+            "margin": "@inset",
+            "place": {"column": 1, "row": 1},
+            "style": {"border": {"width": 0.9, "color": "$focus-light", "sides": "@sides"}}
           }
         ]
       }
@@ -84,258 +195,62 @@
         "columns": ["fill"],
         "rows": ["fill"],
         "size": {"w": "fill", "h": "fill"},
-        "margin": {"top": -1, "right": -1, "bottom": -1, "left": -1},
-        "place": {
-          "column": 1,
-          "row": 1
-        },
+        "place": {"column": 1, "row": 1},
         "visible": {"from": "data", "expr": "focused"},
         "children": [
           {
             "kind": "element",
-            "id": "corner-line-tl",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 7}, "h": {"px": 7}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
-            "alignSelf": "start",
-            "style": {
-              "border": {
-                "width": 2,
-                "color": "$focus",
-                "sides": {"top": true, "right": false, "bottom": false, "left": true}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-light-tl",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 5}, "h": {"px": 5}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
-            "alignSelf": "start",
-            "margin": {"top": 1, "left": 1},
-            "style": {
-              "border": {
-                "width": 1,
-                "color": "$focus-light",
-                "sides": {"top": true, "right": false, "bottom": false, "left": true}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-line-tr",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 7}, "h": {"px": 7}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "end",
-            "alignSelf": "start",
-            "style": {
-              "border": {
-                "width": 2,
-                "color": "$focus",
-                "sides": {"top": true, "right": true, "bottom": false, "left": false}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-light-tr",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 5}, "h": {"px": 5}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "end",
-            "alignSelf": "start",
-            "margin": {"top": 1, "right": 1},
-            "style": {
-              "border": {
-                "width": 1,
-                "color": "$focus-light",
-                "sides": {"top": true, "right": true, "bottom": false, "left": false}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-line-bl",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 7}, "h": {"px": 7}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
-            "alignSelf": "end",
-            "style": {
-              "border": {
-                "width": 2,
-                "color": "$focus",
-                "sides": {"top": false, "right": false, "bottom": true, "left": true}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-light-bl",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 5}, "h": {"px": 5}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
-            "alignSelf": "end",
-            "margin": {"bottom": 1, "left": 1},
-            "style": {
-              "border": {
-                "width": 1,
-                "color": "$focus-light",
-                "sides": {"top": false, "right": false, "bottom": true, "left": true}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-line-br",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 7}, "h": {"px": 7}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "end",
-            "alignSelf": "end",
-            "style": {
-              "border": {
-                "width": 2,
-                "color": "$focus",
-                "sides": {"top": false, "right": true, "bottom": true, "left": false}
-              }
-            }
-          },
-          {
-            "kind": "element",
-            "id": "corner-light-br",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 5}, "h": {"px": 5}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "end",
-            "alignSelf": "end",
-            "margin": {"bottom": 1, "right": 1},
-            "style": {
-              "border": {
-                "width": 1,
-                "color": "$focus-light",
-                "sides": {"top": false, "right": true, "bottom": true, "left": false}
-              }
-            }
-          }
-        ]
-      }
-    },
-    "worn-mark": {
-      "node": {
-        "kind": "element",
-        "id": "worn-mark",
-        "element": {"type": "spacer"},
-        "size": {"w": "fill", "h": "fill"},
-        "margin": {"top": 0.5, "right": 0.5, "bottom": 0.5, "left": 0.5},
-        "opacity": 0,
-        "style": {"border": {"width": 1, "color": "$worn", "style": "solid"}, "radius": 0},
-        "states": [{"if": "worn", "opacity": 1}],
-        "place": {
-          "column": 1,
-          "row": 1
-        }
-      }
-    },
-    "picture": {
-      "inputs": {
-        "states": {
-          "kind": "setting",
-          "default": [
-            {
-              "if": "owned == 0",
-              "opacity": 0.6,
-              "style": {"tint": {"color": "$missing", "mode": "replace", "amount": 0.8}}
-            }
-          ]
-        }
-      },
-      "node": {
-        "kind": "element",
-        "id": "picture",
-        "element": {
-          "type": "sprite",
-          "file": {"from": "data", "name": "item.picture"},
-          "box": {"w": 16, "h": 16}
-        },
-        "size": {"w": {"px": 16}, "h": {"px": 16}},
-        "states": "@states",
-        "place": {
-          "column": 1,
-          "row": 1
-        }
-      }
-    },
-    "tier-row": {
-      "inputs": {"words": {"kind": "text"}, "list": {"kind": "list"}},
-      "node": {
-        "kind": "container",
-        "id": "tier-row",
-        "direction": "row",
-        "gap": {"x": 0.8},
-        "align": "center",
-        "size": {"w": "auto", "h": {"px": 20}},
-        "children": [
-          {
-            "kind": "element",
-            "id": "row-label",
-            "element": {"type": "part", "name": "row-label", "with": {"words": "@words"}}
-          },
-          {
-            "kind": "element",
-            "id": "each",
+            "id": "corner-tl",
             "element": {
-              "type": "repeat",
-              "list": {"from": "@list"},
-              "child": {
-                "kind": "container",
-                "id": "box",
-                "layout": "grid",
-                "columns": ["fill"],
-                "rows": ["fill"],
-                "justifyItems": "center",
-                "alignItems": "center",
-                "size": {
-                  "w": {
-                    "px": 20
-                  },
-                  "h": {
-                    "px": 20
-                  }
-                },
-                "focus": {
-                  "presses": [
-                    {
-                      "on": "confirm",
-                      "when": "owned and worn == 0",
-                      "act": {"do": "wear"},
-                      "hint": {
-                        "words": {
-                          "en": "Wear",
-                          "de": "Anlegen",
-                          "es": "Equipar",
-                          "fr": "Équiper",
-                          "it": "Indossa",
-                          "ja": "そうび",
-                          "nl": "Draag",
-                          "pl": "Załóż",
-                          "pt": "Equipar",
-                          "sv": "Utrusta"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "children": [
-                  {"kind": "element", "id": "worn", "element": {"type": "part", "name": "worn-mark"}},
-                  {"kind": "element", "id": "picture", "element": {"type": "part", "name": "picture"}},
-                  {"kind": "element", "id": "focus", "element": {"type": "part", "name": "focus-mark"}}
-                ]
+              "type": "part",
+              "name": "corner",
+              "with": {
+                "across": "start",
+                "down": "start",
+                "inset": {"top": 0.9, "left": 0.9},
+                "sides": {"top": true, "right": false, "bottom": false, "left": true}
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "id": "corner-tr",
+            "element": {
+              "type": "part",
+              "name": "corner",
+              "with": {
+                "across": "end",
+                "down": "start",
+                "inset": {"top": 0.9, "right": 0.9},
+                "sides": {"top": true, "right": true, "bottom": false, "left": false}
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "id": "corner-bl",
+            "element": {
+              "type": "part",
+              "name": "corner",
+              "with": {
+                "across": "start",
+                "down": "end",
+                "inset": {"bottom": 0.9, "left": 0.9},
+                "sides": {"top": false, "right": false, "bottom": true, "left": true}
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "id": "corner-br",
+            "element": {
+              "type": "part",
+              "name": "corner",
+              "with": {
+                "across": "end",
+                "down": "end",
+                "inset": {"bottom": 0.9, "right": 0.9},
+                "sides": {"top": false, "right": true, "bottom": true, "left": false}
               }
             }
           }
@@ -343,7 +258,8 @@
       }
     },
     "hint": {
-      "inputs": {"press": {"kind": "press"}},
+      "$comment": "A button and what it does right now. Nothing is drawn while the button does nothing.",
+      "inputs": {"press": {"kind": "press"}, "color": {"kind": "color", "default": "$text"}},
       "node": {
         "kind": "element",
         "id": "hint",
@@ -352,64 +268,293 @@
           "list": {"from": "hints", "only": ["@press"]},
           "child": {
             "kind": "container",
-            "id": "box",
+            "id": "hint-line",
             "direction": "row",
-            "gap": {"x": 4},
+            "gap": {"x": 1.8},
             "align": "center",
             "children": [
               {
                 "kind": "element",
-                "id": "glyph",
+                "id": "hint-button",
                 "element": {"type": "glyph", "press": "@press"},
-                "size": {"w": {"px": 11}, "h": {"px": 11}}
+                "size": {"w": {"px": 8.6}, "h": {"px": 8.6}}
               },
               {
                 "kind": "element",
-                "id": "word",
-                "element": {
-                  "type": "text",
-                  "value": "{item.name}",
-                  "face": {"from": "font", "family": "game", "size": 16},
-                  "color": "$text",
-                  "stroke": {"width": 0.6, "color": "$text-stroke"}
-                },
-                "scale": 0.56
+                "id": "hint-word",
+                "element": {"type": "part", "name": "word", "with": {"words": "{item.name}", "color": "@color"}}
               }
             ]
           }
         }
       }
     },
-    "item-cell": {
-      "inputs": {"start": {"kind": "expression"}},
+    "pad-letter": {
+      "inputs": {"size": {"kind": "value"}, "at": {"kind": "setting"}},
+      "node": {
+        "kind": "element",
+        "id": "pad-letter",
+        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
+        "size": {"w": {"px": "@size"}, "h": {"px": "@size"}},
+        "margin": "@at",
+        "place": {"column": 1, "row": 1},
+        "style": {"shadow": [{"x": 0, "y": 0.3, "blur": 0.6, "color": "#000000", "opacity": 0.7}]},
+        "states": [{"if": "filled == 0", "opacity": 0.45}]
+      }
+    },
+    "pad": {
+      "$comment": "The buttons of the controller in use, placed the way that controller has them. The game draws them with pad-button, and the menu lays its marks over them with pad-lit.",
+      "inputs": {"button": {"kind": "setting"}, "ground": {"kind": "setting", "default": null}},
+      "node": {
+        "kind": "element",
+        "id": "pad",
+        "element": {
+          "type": "controls",
+          "box": 11,
+          "step": 13,
+          "gap": 0,
+          "rowGap": 3,
+          "perRow": 4,
+          "dpadGround": "@ground",
+          "button": "@button"
+        }
+      }
+    },
+    "pad-word": {
+      "$comment": "What the action button does. It grows away from the letters in the middle.",
+      "inputs": {"across": {"kind": "setting"}, "at": {"kind": "setting"}},
+      "node": {
+        "kind": "element",
+        "id": "pad-word",
+        "element": {
+          "type": "part",
+          "name": "word",
+          "with": {
+            "align": "@across",
+            "words": {
+              "words": {
+                "en": "Lift",
+                "de": "Heben",
+                "es": "Alzar",
+                "fr": "Lever",
+                "it": "Alza",
+                "ja": "もつ",
+                "nl": "Tillen",
+                "pl": "Unieś",
+                "pt": "Erguer",
+                "sv": "Lyft"
+              }
+            }
+          }
+        },
+        "scale": 0.42,
+        "max": {"w": 20},
+        "margin": "@at",
+        "place": {"column": 1, "row": 1},
+        "justifySelf": "@across",
+        "alignSelf": "center"
+      }
+    },
+    "pad-button": {
+      "$comment": "One button: its item, and its letter small towards the middle of the group. Where the buttons do not stand around a middle the letter is at the corner of the item.",
       "node": {
         "kind": "container",
-        "id": "item-cell",
+        "id": "pad-button",
         "layout": "grid",
-        "columns": ["fill"],
-        "rows": ["fill"],
-        "justifyItems": "center",
-        "alignItems": "center",
-        "size": {"w": {"px": 21}, "h": {"px": 21}},
+        "columns": [{"px": 11}],
+        "rows": [{"px": 11}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 11}, "h": {"px": 11}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "pad-item",
+            "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
+            "size": {"w": {"px": 10}, "h": {"px": 10}},
+            "margin": {"left": 0.5, "top": 0.5},
+            "place": {"column": 1, "row": 1},
+            "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
+          },
+          {
+            "kind": "element",
+            "id": "pad-letter-spot",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "dpad == 1",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-none",
+                    "element": {"type": "spacer"},
+                    "place": {"column": 1, "row": 1}
+                  }
+                },
+                {
+                  "when": "cross == 1 and y < 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-top",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 8, "at": {"left": 1.5, "top": 9.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "cross == 1 and y > 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-bottom",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 8, "at": {"left": 1.5, "top": -6.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "cross == 1 and x < 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-left",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 8, "at": {"left": 9.5, "top": 1.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "cross == 1 and x > 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-letter-right",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 8, "at": {"left": -6.5, "top": 1.5}}
+                    }
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "pad-letter-corner",
+                "element": {
+                  "type": "part",
+                  "name": "pad-letter",
+                  "with": {"size": 6, "at": {"left": -2.5, "top": -1.5}}
+                }
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "id": "pad-word",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "action == 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-word-none",
+                    "element": {"type": "spacer"},
+                    "place": {"column": 1, "row": 1}
+                  }
+                },
+                {
+                  "when": "cross == 1 and x < 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-word-left",
+                    "element": {"type": "part", "name": "pad-word", "with": {"across": "end", "at": {"right": 2}}}
+                  }
+                },
+                {
+                  "when": "cross == 1 and x > 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-word-right",
+                    "element": {"type": "part", "name": "pad-word", "with": {"across": "start", "at": {"left": 2}}}
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "pad-word-middle",
+                "element": {"type": "part", "name": "pad-word", "with": {"across": "center", "at": {}}}
+              }
+            }
+          },
+          {
+            "kind": "element",
+            "id": "pad-count-spot",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "cross == 1 and x == 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "pad-count-beside",
+                    "element": {"type": "part", "name": "number", "with": {"of": "amount"}},
+                    "scale": 0.4,
+                    "margin": {"left": 11.4, "top": 2.6},
+                    "place": {"column": 1, "row": 1},
+                    "visible": {"from": "data", "expr": "has_amount == 1 and filled == 1"}
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "pad-count-under",
+                "element": {"type": "part", "name": "number", "with": {"of": "amount"}},
+                "scale": 0.4,
+                "margin": {"right": -1, "bottom": -2.4},
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "end",
+                "alignSelf": "end",
+                "visible": {"from": "data", "expr": "has_amount == 1 and filled == 1"}
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pad-lit": {
+      "$comment": "The marks of the menu over one button: four corners around the button of the item under the cursor, and that side of the D-pad in red. An item in the hand can be put on any button that is not the action or the cancel button.",
+      "node": {
+        "kind": "container",
+        "id": "pad-lit",
+        "layout": "grid",
+        "columns": [{"px": 11}],
+        "rows": [{"px": 11}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 11}, "h": {"px": 11}},
         "focus": {
-          "start": "@start",
+          "when": "carrying == 1 and action_slot != slot and cancel_slot != slot",
           "presses": [
             {
               "on": "confirm",
-              "when": "owned and assigning == 0",
-              "act": {"do": "pick"},
+              "when": "carrying == 1",
+              "act": {"do": "assign", "slot": {"from": "data", "expr": "slot"}},
               "hint": {
                 "words": {
-                  "en": "Choose a button",
-                  "de": "Taste wählen",
-                  "es": "Elegir un botón",
-                  "fr": "Choisir un bouton",
-                  "it": "Scegli un tasto",
-                  "ja": "ボタンを えらぶ",
-                  "nl": "Kies een knop",
-                  "pl": "Wybierz przycisk",
-                  "pt": "Escolher um botão",
-                  "sv": "Välj en knapp"
+                  "en": "Put it here",
+                  "de": "Hier ablegen",
+                  "es": "Poner aquí",
+                  "fr": "Poser ici",
+                  "it": "Metti qui",
+                  "ja": "ここに置く",
+                  "nl": "Hier neerleggen",
+                  "pl": "Połóż tutaj",
+                  "pt": "Pôr aqui",
+                  "sv": "Lägg här"
                 }
               }
             }
@@ -418,118 +563,883 @@
         "children": [
           {
             "kind": "element",
-            "id": "picture",
+            "id": "lit-ground",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 12}, "h": {"px": 12}},
+            "margin": {"left": -0.5, "top": -0.5},
+            "place": {"column": 1, "row": 1},
+            "style": {"background": "rgba(8, 10, 9, 0.9)"},
+            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
+          },
+          {
+            "kind": "element",
+            "id": "lit-carried",
             "element": {
-              "type": "part",
-              "name": "picture",
-              "with": {
+              "type": "sprite",
+              "file": {"from": "data", "name": "picked.picture"},
+              "box": {"w": 16, "h": 16}
+            },
+            "size": {"w": {"px": 10}, "h": {"px": 10}},
+            "margin": {"left": 0.5, "top": 0.5},
+            "place": {"column": 1, "row": 1},
+            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
+          },
+          {
+            "kind": "element",
+            "id": "lit-mark",
+            "element": {"type": "part", "name": "focus-mark"},
+            "size": {"w": {"px": 13}, "h": {"px": 13}},
+            "margin": {"left": -1, "top": -1},
+            "visible": {
+              "from": "data",
+              "expr": "focus_slot == slot or picked_slot == slot or pressed == 1 or focused == 1"
+            }
+          },
+          {
+            "kind": "element",
+            "id": "lit-side",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "(focus_slot != slot and picked_slot != slot and pressed == 0 and focused == 0) or (cross == 1 and dpad == 0)",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-side-none",
+                    "element": {"type": "spacer"},
+                    "place": {"column": 1, "row": 1}
+                  }
+                },
+                {
+                  "when": "cross == 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-letter",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 6, "at": {"left": -2.5, "top": -1.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "y < 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-side-up",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 14, "at": {"left": -1.5, "top": 11.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "y > 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-side-down",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 14, "at": {"left": -1.5, "top": -14.5}}
+                    }
+                  }
+                },
+                {
+                  "when": "x < 0",
+                  "node": {
+                    "kind": "element",
+                    "id": "lit-side-left",
+                    "element": {
+                      "type": "part",
+                      "name": "pad-letter",
+                      "with": {"size": 14, "at": {"left": 11.5, "top": -1.5}}
+                    }
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "lit-side-right",
+                "element": {
+                  "type": "part",
+                  "name": "pad-letter",
+                  "with": {"size": 14, "at": {"left": -14.5, "top": -1.5}}
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "thing": {
+      "$comment": "One place in the dock: an item, a bottle or a piece of gear. The letter of its button stands at its corner, and a small diamond says that there is more than one version of it.",
+      "inputs": {
+        "start": {"kind": "expression", "default": null},
+        "moves": {"kind": "expression"},
+        "assigns": {"kind": "expression"},
+        "size": {"kind": "setting"},
+        "mark": {"kind": "setting"},
+        "glide": {"kind": "setting"},
+        "art": {"kind": "value"}
+      },
+      "node": {
+        "kind": "container",
+        "id": "thing",
+        "transition": "@glide",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "center",
+        "alignItems": "center",
+        "size": "@size",
+        "focus": {
+          "when": "carrying == 0 or can_swap == 1",
+          "start": "@start",
+          "presses": [
+            {
+              "on": "confirm",
+              "when": "owned == 1 and carrying == 0 and versions > 1 and group_order < 10",
+              "act": {"do": "open-panel", "panel": "versions"},
+              "hint": {
+                "words": {
+                  "en": "Choose",
+                  "de": "Wählen",
+                  "es": "Elegir",
+                  "fr": "Choisir",
+                  "it": "Scegli",
+                  "ja": "けってい",
+                  "nl": "Kies",
+                  "pl": "Wybierz",
+                  "pt": "Escolher",
+                  "sv": "Välj"
+                }
+              }
+            },
+            {
+              "on": "confirm",
+              "when": "@moves == 1 and owned == 1 and carrying == 0",
+              "act": {"do": "carry"},
+              "hint": {
+                "words": {
+                  "en": "Pick up",
+                  "de": "Aufheben",
+                  "es": "Coger",
+                  "fr": "Prendre",
+                  "it": "Prendi",
+                  "ja": "持つ",
+                  "nl": "Oppakken",
+                  "pl": "Podnieś",
+                  "pt": "Pegar",
+                  "sv": "Ta upp"
+                }
+              }
+            },
+            {
+              "on": "shoulder-left",
+              "when": "@moves == 1 and owned == 1 and carrying == 0 and versions > 1 and group_order < 10",
+              "act": {"do": "carry"},
+              "hint": {
+                "words": {
+                  "en": "Pick up",
+                  "de": "Aufheben",
+                  "es": "Coger",
+                  "fr": "Prendre",
+                  "it": "Prendi",
+                  "ja": "持つ",
+                  "nl": "Oppakken",
+                  "pl": "Podnieś",
+                  "pt": "Pegar",
+                  "sv": "Ta upp"
+                }
+              }
+            },
+            {
+              "on": "confirm",
+              "when": "carrying == 1 and can_swap == 1 and owned == 1 and picked == 0",
+              "act": {"do": "place"},
+              "hint": {
+                "words": {
+                  "en": "Swap",
+                  "de": "Tauschen",
+                  "es": "Intercambiar",
+                  "fr": "Échanger",
+                  "it": "Scambia",
+                  "ja": "入れ替える",
+                  "nl": "Wisselen",
+                  "pl": "Zamień",
+                  "pt": "Trocar",
+                  "sv": "Byt plats"
+                }
+              }
+            },
+            {
+              "on": "confirm",
+              "when": "carrying == 1 and can_swap == 1",
+              "act": {"do": "place"},
+              "hint": {
+                "words": {
+                  "en": "Put it here",
+                  "de": "Hier ablegen",
+                  "es": "Poner aquí",
+                  "fr": "Poser ici",
+                  "it": "Metti qui",
+                  "ja": "ここに置く",
+                  "nl": "Hier neerleggen",
+                  "pl": "Połóż tutaj",
+                  "pt": "Pôr aqui",
+                  "sv": "Lägg här"
+                }
+              }
+            },
+            {
+              "on": "slot-any",
+              "when": "@assigns",
+              "act": {"do": "assign", "toggle": true},
+              "hint": {
+                "words": {
+                  "en": "Press a button to put it there",
+                  "de": "Zum Belegen eine Taste drücken",
+                  "es": "Pulsa un botón para ponerlo ahí",
+                  "fr": "Appuyez sur un bouton pour l'y mettre",
+                  "it": "Premi un pulsante per metterlo lì",
+                  "ja": "ボタンを押すとそこに入る",
+                  "nl": "Druk op een knop ervoor",
+                  "pl": "Naciśnij przycisk, aby go tam dać",
+                  "pt": "Aperte um botão para pôr nele",
+                  "sv": "Tryck på en knapp och lägg det där"
+                }
+              }
+            }
+          ]
+        },
+        "children": [
+          {"kind": "element", "id": "mark", "element": {"type": "part", "name": "focus-mark"}, "size": "@mark"},
+          {
+            "kind": "container",
+            "id": "face",
+            "layout": "grid",
+            "columns": ["fill"],
+            "rows": ["fill"],
+            "justifyItems": "start",
+            "alignItems": "start",
+            "size": {"w": {"px": "@art"}, "h": {"px": "@art"}},
+            "place": {"column": 1, "row": 1},
+            "children": [
+              {
+                "kind": "element",
+                "id": "picture",
+                "element": {
+                  "type": "sprite",
+                  "file": {"from": "data", "name": "item.picture"},
+                  "box": {"w": 16, "h": 16}
+                },
+                "size": {"w": {"px": "@art"}, "h": {"px": "@art"}},
+                "place": {"column": 1, "row": 1},
                 "states": [
                   {
                     "if": "owned == 0",
                     "opacity": 0.6,
                     "style": {"tint": {"color": "$missing", "mode": "replace", "amount": 0.8}}
                   },
-                  {"if": "picked", "opacity": 0.25}
+                  {"if": "picked == 1 or (carrying == 1 and focused == 1)", "opacity": 0.25}
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "badge",
+                "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
+                "size": {"w": {"px": 6}, "h": {"px": 6}},
+                "margin": {"left": -3, "top": -2.6},
+                "place": {"column": 1, "row": 1},
+                "visible": {"from": "data", "expr": "slot > 0 and picked == 0 and (carrying == 0 or focused == 0)"},
+                "style": {
+                  "shadow": [
+                    {"x": 0, "y": 0, "blur": 0.6, "color": "#000000", "opacity": 0.9},
+                    {"x": 0, "y": 0.4, "blur": 0.8, "color": "#000000", "opacity": 0.6}
+                  ]
+                }
+              },
+              {
+                "kind": "element",
+                "id": "amount",
+                "element": {"type": "part", "name": "number", "with": {"of": "amount"}},
+                "scale": 0.4,
+                "margin": {"right": 0.6, "bottom": -3},
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "end",
+                "alignSelf": "end",
+                "visible": {
+                  "from": "data",
+                  "expr": "has_amount == 1 and picked == 0 and (carrying == 0 or focused == 0)"
+                }
+              },
+              {
+                "kind": "element",
+                "id": "more",
+                "element": {"type": "spacer"},
+                "size": {"w": {"px": 2.2}, "h": {"px": 2.2}},
+                "margin": {"top": -4.6},
+                "place": {"column": 1, "row": 1},
+                "justifySelf": "center",
+                "style": {"background": "$focus-light", "radius": 1.1, "corner": "cut"},
+                "visible": {
+                  "from": "data",
+                  "expr": "owned == 1 and versions > 1 and group_order < 10 and carrying == 0"
+                }
+              },
+              {
+                "kind": "element",
+                "id": "carried",
+                "$comment": "The item in the hand, held a little above the place the cursor is on.",
+                "element": {
+                  "type": "sprite",
+                  "file": {"from": "data", "name": "picked.picture"},
+                  "box": {"w": 16, "h": 16}
+                },
+                "size": {"w": {"px": "@art"}, "h": {"px": "@art"}},
+                "margin": {"top": -3},
+                "place": {"column": 1, "row": 1},
+                "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"},
+                "style": {"shadow": [{"x": 0, "y": 3, "blur": 1, "color": "#000000", "opacity": 0.6}]}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "things": {
+      "$comment": "One list of the dock in the order the player picked: as found, by group, by name, or by hand.",
+      "inputs": {
+        "list": {"kind": "list"},
+        "only": {"kind": "setting", "default": null},
+        "where": {"kind": "expression", "default": "1"},
+        "start": {"kind": "expression", "default": null},
+        "moves": {"kind": "expression", "default": "1"},
+        "assigns": {"kind": "expression", "default": "owned == 1 or carrying == 1"},
+        "size": {"kind": "setting"},
+        "mark": {"kind": "setting"},
+        "glide": {"kind": "setting", "default": null},
+        "art": {"kind": "value"}
+      },
+      "node": {
+        "kind": "element",
+        "id": "things",
+        "element": {
+          "type": "repeat",
+          "list": {
+            "from": "@list",
+            "only": "@only",
+            "where": "@where",
+            "sorts": [
+              {
+                "id": "acquired",
+                "by": "acquired > 0 ? acquired : 100 + index",
+                "name": {
+                  "words": {
+                    "en": "Order you found them",
+                    "de": "Nach Fundreihenfolge",
+                    "es": "Por orden de hallazgo",
+                    "fr": "Ordre des trouvailles",
+                    "it": "Ordine di ritrovamento",
+                    "ja": "見つけた順",
+                    "nl": "Volgorde van vinden",
+                    "pl": "Kolejność znalezienia",
+                    "pt": "Ordem em que achou",
+                    "sv": "I fyndordning"
+                  }
+                }
+              },
+              {
+                "id": "group",
+                "by": "group_order",
+                "name": {
+                  "words": {
+                    "en": "Logical groups",
+                    "de": "Nach Gruppen",
+                    "es": "Por grupos",
+                    "fr": "Par groupes",
+                    "it": "Per gruppi",
+                    "ja": "種類順",
+                    "nl": "Per groep",
+                    "pl": "Według grup",
+                    "pt": "Por grupos",
+                    "sv": "I grupper"
+                  }
+                }
+              },
+              {
+                "id": "name",
+                "by": "owned == 1 ? name_order : 100 + index",
+                "name": {
+                  "words": {
+                    "en": "Alphabetical",
+                    "de": "Alphabetisch",
+                    "es": "Alfabético",
+                    "fr": "Alphabétique",
+                    "it": "Alfabetico",
+                    "ja": "名前順",
+                    "nl": "Alfabetisch",
+                    "pl": "Alfabetycznie",
+                    "pt": "Alfabética",
+                    "sv": "Alfabetisk"
+                  }
+                }
+              },
+              {
+                "id": "own",
+                "by": "custom_order",
+                "own": true,
+                "name": {
+                  "words": {
+                    "en": "Custom",
+                    "de": "Eigene Ordnung",
+                    "es": "Personalizado",
+                    "fr": "Personnalisé",
+                    "it": "Personalizzato",
+                    "ja": "カスタム",
+                    "nl": "Eigen volgorde",
+                    "pl": "Własna",
+                    "pt": "Personalizada",
+                    "sv": "Egen ordning"
+                  }
+                }
+              }
+            ]
+          },
+          "child": {
+            "kind": "element",
+            "id": "each",
+            "element": {
+              "type": "part",
+              "name": "thing",
+              "with": {
+                "start": "@start",
+                "moves": "@moves",
+                "assigns": "@assigns",
+                "size": "@size",
+                "mark": "@mark",
+                "art": "@art",
+                "glide": "@glide"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dock-hints": {
+      "$comment": "What the buttons do right now: the order at the left, the item in the middle, Save and quit at the right.",
+      "node": {
+        "kind": "container",
+        "id": "dock-hints",
+        "layout": "grid",
+        "columns": ["fill", "auto", "fill"],
+        "rows": ["fill"],
+        "justifyItems": "center",
+        "alignItems": "center",
+        "gap": {"x": 8},
+        "size": {"w": "fill", "h": {"px": 8.6}},
+        "margin": {"left": 8, "right": 8, "bottom": 5.9},
+        "place": {"column": 1, "row": 1},
+        "alignSelf": "end",
+        "children": [
+          {
+            "kind": "container",
+            "id": "hints-left",
+            "direction": "row",
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "start",
+            "children": [
+              {
+                "kind": "element",
+                "id": "hint-order",
+                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-right", "color": "$order"}}
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "hints-middle",
+            "place": {"column": 2, "row": 1},
+            "direction": "row",
+            "gap": {"x": 12},
+            "align": "center",
+            "children": [
+              {
+                "kind": "element",
+                "id": "hint-confirm",
+                "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}
+              },
+              {
+                "kind": "element",
+                "id": "hint-carry",
+                "element": {"type": "part", "name": "hint", "with": {"press": "shoulder-left"}}
+              },
+              {
+                "kind": "element",
+                "id": "hint-cancel",
+                "element": {"type": "part", "name": "hint", "with": {"press": "cancel"}}
+              },
+              {
+                "kind": "element",
+                "id": "hint-pause",
+                "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "hints-right",
+            "direction": "row",
+            "align": "center",
+            "place": {"column": 3, "row": 1},
+            "justifySelf": "end",
+            "children": [
+              {
+                "kind": "element",
+                "id": "hint-save",
+                "element": {"type": "part", "name": "hint", "with": {"press": "map"}}
+              },
+              {
+                "kind": "element",
+                "id": "hint-put",
+                "element": {
+                  "type": "repeat",
+                  "list": {"from": "hints", "only": ["slot-any"], "where": "carrying == 1", "max": 1},
+                  "child": {
+                    "kind": "element",
+                    "id": "hint-put-word",
+                    "element": {
+                      "type": "part",
+                      "name": "word",
+                      "with": {"words": "{item.name}", "color": "$order"}
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dock-two": {
+      "$comment": "The dock with two rows: everything in sight, nothing moves but the cursor.",
+      "node": {
+        "kind": "container",
+        "id": "dock-two",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "size": {"w": "fill", "h": {"px": 74}},
+        "max": {"w": 352},
+        "children": [
+          {
+            "kind": "element",
+            "id": "two-glass",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1},
+            "style": {
+              "background": {
+                "gradient": "linear",
+                "angle": 180,
+                "stops": [{"at": 0, "color": "$ink"}, {"at": 1, "color": "$ink-deep"}]
+              },
+              "border": {
+                "width": 1.2,
+                "color": "$edge",
+                "sides": {"top": false, "right": true, "bottom": false, "left": true}
+              }
+            }
+          },
+          {"kind": "element", "id": "two-lip", "element": {"type": "part", "name": "lip"}},
+          {
+            "kind": "container",
+            "id": "two-rows",
+            "direction": "row",
+            "justify": "between",
+            "size": {"w": "fill"},
+            "margin": {"left": 4.7, "right": 6.9, "top": 5.5},
+            "place": {"column": 1, "row": 1},
+            "alignSelf": "start",
+            "children": [
+              {
+                "kind": "container",
+                "id": "two-items",
+                "layout": "grid",
+                "columns": ["fill", "fill", "fill", "fill", "fill", "fill", "fill", "fill", "fill", "fill"],
+                "gap": {"y": 2.5},
+                "size": {"w": {"pct": 69.4}},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "two-item",
+                    "element": {
+                      "type": "part",
+                      "name": "things",
+                      "with": {
+                        "list": "tools",
+                        "start": "index == 0",
+                        "art": 16,
+                        "size": {"w": "fill", "h": {"px": 23}},
+                        "mark": {"w": "fill", "h": {"px": 23}}
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "element",
+                "id": "two-line",
+                "element": {"type": "spacer"},
+                "size": {"w": {"px": 0.5}, "h": {"px": 45}},
+                "margin": {"top": 2.5},
+                "style": {"background": "$line"}
+              },
+              {
+                "kind": "container",
+                "id": "two-worn",
+                "layout": "grid",
+                "columns": ["fill", "fill", "fill", "fill"],
+                "gap": {"y": 2.5},
+                "size": {"w": {"pct": 27.8}},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "two-gear",
+                    "element": {
+                      "type": "part",
+                      "name": "things",
+                      "with": {
+                        "list": "gear",
+                        "only": ["sword", "shield", "mail", "gloves"],
+                        "moves": "0",
+                        "assigns": "owned == 1 and index == 0 and carrying == 0",
+                        "art": 16,
+                        "size": {"w": "fill", "h": {"px": 23}},
+                        "mark": {"w": "fill", "h": {"px": 23}}
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "two-bottle",
+                    "element": {
+                      "type": "part",
+                      "name": "things",
+                      "with": {
+                        "list": "bottles",
+                        "art": 16,
+                        "size": {"w": "fill", "h": {"px": 23}},
+                        "mark": {"w": "fill", "h": {"px": 23}}
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"kind": "element", "id": "two-hints", "element": {"type": "part", "name": "dock-hints"}}
+        ]
+      }
+    },
+    "dock-one": {
+      "$comment": "The dock with one row that goes round. The chosen item stays large in the middle. While an item is in the hand only the places it can go to are there.",
+      "node": {
+        "kind": "container",
+        "id": "dock-one",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "size": {"w": "fill", "h": {"px": 60}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "one-glass",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1},
+            "style": {
+              "background": {
+                "gradient": "linear",
+                "angle": 180,
+                "stops": [{"at": 0, "color": "$ink"}, {"at": 1, "color": "$ink-deep"}]
+              }
+            }
+          },
+          {"kind": "element", "id": "one-lip", "element": {"type": "part", "name": "lip"}},
+          {
+            "kind": "element",
+            "id": "one-glow",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 40}, "h": {"px": 33}},
+            "margin": {"top": 5},
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "center",
+            "alignSelf": "start",
+            "style": {
+              "background": {
+                "gradient": "radial",
+                "stops": [
+                  {"at": 0, "color": "rgba(34, 198, 41, 0.3)"},
+                  {"at": 0.7, "color": "rgba(34, 198, 41, 0)"}
                 ]
               }
             }
           },
           {
+            "kind": "container",
+            "id": "one-row",
+            "direction": "row",
+            "scroll": "round-x",
+            "size": {"w": "fill", "h": {"px": 37.8}},
+            "margin": {"top": 2.6},
+            "place": {"column": 1, "row": 1},
+            "alignSelf": "start",
+            "children": [
+              {
+                "kind": "element",
+                "id": "one-item",
+                "element": {
+                  "type": "part",
+                  "name": "things",
+                  "with": {
+                    "list": "tools",
+                    "where": "carrying == 0 or can_swap == 1",
+                    "start": "index == 0",
+                    "art": {"from": "data", "expr": "focused == 1 ? 28 : 17"},
+                    "size": {"w": {"from": "data", "expr": "focused == 1 ? 45 : 27"}, "h": {"px": 37.8}},
+                    "glide": {
+                      "properties": ["position", "size"],
+                      "duration": 110,
+                      "easing": "ease-out",
+                      "when": "delta > -60 and delta < 60"
+                    },
+                    "mark": {"w": {"px": 38}, "h": {"px": 35}}
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "one-bottle",
+                "element": {
+                  "type": "part",
+                  "name": "things",
+                  "with": {
+                    "list": "bottles",
+                    "where": "carrying == 0 or can_swap == 1",
+                    "art": {"from": "data", "expr": "focused == 1 ? 28 : 17"},
+                    "size": {"w": {"from": "data", "expr": "focused == 1 ? 45 : 27"}, "h": {"px": 37.8}},
+                    "glide": {
+                      "properties": ["position", "size"],
+                      "duration": 110,
+                      "easing": "ease-out",
+                      "when": "delta > -60 and delta < 60"
+                    },
+                    "mark": {"w": {"px": 38}, "h": {"px": 35}}
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "one-gear",
+                "element": {
+                  "type": "part",
+                  "name": "things",
+                  "with": {
+                    "list": "gear",
+                    "only": ["sword", "shield", "mail", "gloves"],
+                    "where": "carrying == 0",
+                    "moves": "0",
+                    "assigns": "owned == 1 and index == 0 and carrying == 0",
+                    "art": {"from": "data", "expr": "focused == 1 ? 28 : 17"},
+                    "size": {"w": {"from": "data", "expr": "focused == 1 ? 45 : 27"}, "h": {"px": 37.8}},
+                    "glide": {
+                      "properties": ["position", "size"],
+                      "duration": 110,
+                      "easing": "ease-out",
+                      "when": "delta > -60 and delta < 60"
+                    },
+                    "mark": {"w": {"px": 38}, "h": {"px": 35}}
+                  }
+                }
+              }
+            ]
+          },
+          {
             "kind": "element",
-            "id": "picked",
+            "id": "one-fade-left",
+            "$comment": "The row fades out at both ends.",
             "element": {"type": "spacer"},
-            "size": {"w": "fill", "h": "fill"},
-            "margin": {"top": 2, "right": 2, "bottom": 2, "left": 2},
-            "opacity": 0,
-            "style": {"border": {"width": 1, "color": "$picked", "style": "dashed"}, "radius": 0},
-            "states": [{"if": "picked", "opacity": 1}],
-            "place": {"column": 1, "row": 1}
+            "size": {"w": {"px": 58}, "h": {"px": 40}},
+            "margin": {"top": 3.2},
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "start",
+            "alignSelf": "start",
+            "style": {
+              "background": {
+                "gradient": "linear",
+                "angle": 90,
+                "stops": [{"at": 0, "color": "rgba(6, 12, 8, 0.85)"}, {"at": 1, "color": "rgba(6, 12, 8, 0)"}]
+              }
+            }
           },
           {
             "kind": "element",
-            "id": "focus",
-            "element": {"type": "part", "name": "focus-mark"},
-            "margin": {"top": 0, "right": 0, "bottom": 0, "left": 0}
-          },
-          {
-            "kind": "element",
-            "id": "amount",
-            "element": {
-              "type": "text",
-              "value": {"from": "data", "expr": "amount"},
-              "face": {"from": "font", "family": "game", "size": 16},
-              "color": "#f8f8f8",
-              "stroke": {"width": 1.8, "color": "#000000"},
-              "align": "end"
-            },
-            "scale": 0.42,
+            "id": "one-fade-right",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 58}, "h": {"px": 40}},
+            "margin": {"top": 3.2},
             "place": {"column": 1, "row": 1},
             "justifySelf": "end",
-            "alignSelf": "end",
-            "margin": {"right": 2.7, "bottom": 0.6},
-            "visible": {"from": "data", "expr": "has_amount == 1 and picked == 0"},
-            "$comment": "Stands inside the corner of the selected item, clear of its lines."
-          },
-          {
-            "kind": "element",
-            "id": "badge-back",
-            "element": {"type": "spacer"},
-            "size": {"w": {"px": 5.25}, "h": {"px": 3.75}},
-            "margin": {"left": 0.73, "top": 1.48},
-            "style": {"background": "#14120f", "radius": 1.5},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
             "alignSelf": "start",
-            "visible": {"from": "data", "expr": "slot > 0 and picked == 0"}
+            "style": {
+              "background": {
+                "gradient": "linear",
+                "angle": 270,
+                "stops": [{"at": 0, "color": "rgba(6, 12, 8, 0.85)"}, {"at": 1, "color": "rgba(6, 12, 8, 0)"}]
+              }
+            }
           },
-          {
-            "kind": "element",
-            "id": "badge",
-            "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}, "pack": "arrows"},
-            "size": {"w": {"px": 7.5}, "h": {"px": 7.5}},
-            "place": {"column": 1, "row": 1},
-            "justifySelf": "start",
-            "alignSelf": "start",
-            "margin": {"left": -0.4, "top": -0.4},
-            "visible": {"from": "data", "expr": "slot > 0 and picked == 0"}
-          }
+          {"kind": "element", "id": "one-hints", "element": {"type": "part", "name": "dock-hints"}}
         ]
       }
     },
-    "panel-frame": {
-      "inputs": {"art": {"kind": "setting"}},
+    "dock": {
+      "$comment": "The dock itself. rows is the one thing to change: 2 for two rows, 1 for one row with the chosen item large in the middle.",
+      "inputs": {"rows": {"kind": "value", "default": 2}},
       "node": {
         "kind": "element",
-        "id": "panel-frame",
-        "$comment": "One of the game's own menu frames: green, blue, yellow, grey or red.",
-        "element": {"type": "spacer"},
-        "size": {"w": "fill", "h": "fill"},
-        "margin": {"left": -1, "right": -1, "top": -1, "bottom": -1},
-        "style": {"background": "$panel", "frame": {"art": "@art"}},
-        "place": {
-          "column": 1,
-          "row": 1
+        "id": "dock-rows",
+        "element": {
+          "type": "switch",
+          "cases": [
+            {
+              "when": "@rows == 1",
+              "node": {"kind": "element", "id": "dock-one", "element": {"type": "part", "name": "dock-one"}}
+            }
+          ],
+          "otherwise": {"kind": "element", "id": "dock-two", "element": {"type": "part", "name": "dock-two"}}
         }
       }
     },
-    "heart-pieces": {
-      "inputs": {"file": {"kind": "picture"}},
-      "node": {
-        "kind": "element",
-        "id": "heart-pieces",
-        "element": {"type": "sprite", "file": "@file", "box": {"w": 16, "h": 16}},
-        "size": {"w": {"px": 16}, "h": {"px": 16}}
-      }
-    },
-    "action": {
-      "inputs": {"start": {"kind": "expression"}, "act": {"kind": "setting"}, "words": {"kind": "text"}},
+    "choice": {
+      "$comment": "One line to choose. The four corners of the window mark it, as they mark an item.",
+      "inputs": {
+        "start": {"kind": "expression", "default": null},
+        "act": {"kind": "setting"},
+        "words": {"kind": "text"}
+      },
       "node": {
         "kind": "container",
-        "id": "action",
-        "direction": "row",
-        "size": {"w": {"px": 96}, "h": {"px": 12}},
-        "gap": {"x": 5},
-        "align": "center",
+        "id": "choice",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "start",
+        "alignItems": "center",
+        "size": {"w": "fill", "h": {"px": 11.5}},
         "focus": {
           "start": "@start",
           "presses": [
@@ -556,173 +1466,61 @@
         "children": [
           {
             "kind": "element",
-            "id": "mark",
+            "id": "choice-light",
             "element": {"type": "spacer"},
-            "size": {"w": {"px": 9}, "h": {"px": 9}},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1},
             "opacity": 0,
-            "style": {"border": {"width": 1.5, "color": "$focus"}, "radius": 4.5},
+            "style": {"background": "rgba(34, 198, 41, 0.22)"},
             "states": [{"if": "focused", "opacity": 1}]
           },
+          {"kind": "element", "id": "choice-mark", "element": {"type": "part", "name": "focus-mark"}},
           {
             "kind": "element",
-            "id": "word",
-            "element": {
-              "type": "text",
-              "value": {"words": "@words"},
-              "face": {"from": "font", "family": "game", "size": 16},
-              "color": "$text",
-              "stroke": {"width": 0.6, "color": "$text-stroke"}
-            },
-            "scale": 0.6,
-            "max": {"w": 82}
-          }
-        ]
-      }
-    },
-    "slot-count": {
-      "inputs": {"slot": {"kind": "value"}},
-      "node": {
-        "kind": "container",
-        "id": "slot-count",
-        "layout": "grid",
-        "columns": [{"px": 6}],
-        "rows": [{"px": 8}],
-        "justifyItems": "center",
-        "alignItems": "center",
-        "size": {"w": {"px": 6}, "h": {"px": 8}},
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "visible": {"from": "data", "expr": "slot_@slot_has_amount == 1"},
-        "children": [
-          {
-            "kind": "element",
-            "id": "amount",
-            "element": {
-              "type": "text",
-              "value": {"from": "data", "expr": "slot_@slot_amount"},
-              "face": {"from": "font", "family": "game", "size": 16},
-              "color": "#f8f8f8",
-              "stroke": {"width": 1.4, "color": "#000000"},
-              "align": "center"
-            },
-            "scale": 0.4,
+            "id": "choice-word",
+            "element": {"type": "part", "name": "word", "with": {"words": {"words": "@words"}}},
+            "scale": 0.52,
+            "margin": {"left": 6, "right": 6},
             "place": {"column": 1, "row": 1}
           }
         ]
       }
     },
-    "slot-word": {
-      "inputs": {
-        "slot": {"kind": "value"},
-        "words": {
-          "kind": "text",
-          "default": {
-            "en": "Lift",
-            "de": "Heben",
-            "es": "Alzar",
-            "fr": "Lever",
-            "it": "Alza",
-            "ja": "もつ",
-            "nl": "Tillen",
-            "pl": "Unieś",
-            "pt": "Erguer",
-            "sv": "Lyft"
-          }
-        }
-      },
-      "node": {
-        "kind": "container",
-        "id": "slot-word",
-        "layout": "grid",
-        "columns": [{"px": 14}],
-        "rows": [{"px": 8}],
-        "justifyItems": "center",
-        "alignItems": "center",
-        "size": {"w": {"px": 14}, "h": {"px": 8}},
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "visible": {"from": "data", "expr": "slot_@slot_action == 1"},
-        "children": [
-          {
-            "kind": "element",
-            "id": "word",
-            "element": {
-              "type": "text",
-              "value": {"words": "@words"},
-              "face": {"from": "font", "family": "game", "size": 16},
-              "color": "#f8f8f8",
-              "stroke": {"width": 1.4, "color": "#000000"},
-              "align": "center"
-            },
-            "scale": 0.38,
-            "max": {"w": 14},
-            "place": {"column": 1, "row": 1}
-          }
-        ]
-      }
-    },
-    "slot-hint": {
-      "$comment": "While an item is being put on a button: every item button, each drawn full size, and the words of that press.",
-      "inputs": {},
+    "small-picture": {
+      "inputs": {"file": {"kind": "setting"}, "size": {"kind": "value"}},
       "node": {
         "kind": "element",
-        "id": "slot-hint",
-        "element": {
-          "type": "repeat",
-          "list": {"from": "hints", "only": ["slot-any"], "max": 1},
-          "child": {
-            "kind": "container",
-            "id": "box",
-            "direction": "column",
-            "gap": {"y": 2},
-            "align": "center",
-            "children": [
-              {
-                "kind": "container",
-                "id": "buttons",
-                "direction": "row",
-                "gap": {"x": 1},
-                "align": "center",
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "each",
-                    "element": {
-                      "type": "repeat",
-                      "list": {"from": "slots"},
-                      "child": {
-                        "kind": "element",
-                        "id": "button",
-                        "element": {
-                          "type": "glyph",
-                          "slot": {"from": "data", "expr": "slot"},
-                          "pack": "arrows"
-                        },
-                        "size": {"w": {"px": 8}, "h": {"px": 8}}
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "kind": "element",
-                "id": "word",
-                "element": {
-                  "type": "text",
-                  "value": "{item.name}",
-                  "face": {"from": "font", "family": "game", "size": 16},
-                  "color": "$text",
-                  "stroke": {"width": 0.6, "color": "$text-stroke"}
-                },
-                "scale": 0.56
-              }
-            ]
+        "id": "small-picture",
+        "element": {"type": "sprite", "file": "@file", "box": {"w": 16, "h": 16}},
+        "size": {"w": {"px": "@size"}, "h": {"px": "@size"}},
+        "states": [
+          {
+            "if": "owned == 0",
+            "opacity": 0.85,
+            "style": {"tint": {"color": "$missing", "mode": "replace", "amount": 0.8}}
           }
-        }
+        ]
+      }
+    },
+    "heart-pieces": {
+      "inputs": {"file": {"kind": "picture"}},
+      "node": {
+        "kind": "element",
+        "id": "heart-pieces",
+        "element": {"type": "sprite", "file": "@file", "box": {"w": 16, "h": 16}},
+        "size": {"w": {"px": 12}, "h": {"px": 12}},
+        "margin": {"left": 3}
+      }
+    },
+    "crystal": {
+      "inputs": {"file": {"kind": "picture"}},
+      "node": {
+        "kind": "element",
+        "id": "crystal",
+        "$comment": "The crystal picture has empty sides, so the margins let the pictures overlap and stand 10.5 apart.",
+        "element": {"type": "sprite", "file": "@file", "box": {"w": 16, "h": 8}},
+        "size": {"w": {"px": 16}, "h": {"px": 8}},
+        "margin": {"left": -2.75, "right": -2.75}
       }
     }
   },
@@ -731,16 +1529,8 @@
     "id": "screen",
     "kind": "container",
     "layout": "grid",
-    "columns": [
-      "auto",
-      "fill",
-      "auto"
-    ],
-    "rows": [
-      "auto",
-      "fill",
-      "auto"
-    ],
+    "columns": ["auto", "fill", "auto"],
+    "rows": ["auto", "fill", "auto"],
     "justifyItems": "start",
     "alignItems": "start",
     "children": [
@@ -749,14 +1539,8 @@
         "id": "vitals",
         "direction": "column",
         "gap": {"x": 2, "y": 2},
-        "margin": {
-          "left": 8,
-          "top": 6
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        },
+        "margin": {"left": 8, "top": 7},
+        "place": {"column": 1, "row": 1},
         "children": [
           {
             "kind": "container",
@@ -764,7 +1548,7 @@
             "direction": "row",
             "wrap": true,
             "gap": {"x": 0.9, "y": 0.9},
-            "size": {"w": {"px": 58.300000000000004}},
+            "size": {"w": {"px": 58.3}},
             "children": [
               {
                 "kind": "element",
@@ -818,18 +1602,24 @@
             "kind": "container",
             "id": "counts",
             "direction": "row",
-            "gap": {"x": 8, "y": 4},
+            "gap": {"x": 6},
             "align": "center",
-            "scale": 0.56,
-            "margin": {"top": 0.5},
+            "margin": {"top": 0.6, "left": -1.5},
             "children": [
               {
                 "kind": "container",
                 "id": "wallet",
                 "direction": "row",
+                "gap": {"x": 0.5},
                 "align": "center",
                 "children": [
-                  {"kind": "element", "id": "wallet-icon", "element": {"type": "sprite", "file": "hud-wallet"}},
+                  {
+                    "kind": "element",
+                    "id": "wallet-icon",
+                    "element": {"type": "rupee"},
+                    "size": {"w": {"px": 10}, "h": {"px": 10}},
+                    "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
+                  },
                   {
                     "kind": "element",
                     "id": "wallet-count",
@@ -846,10 +1636,10 @@
                               "value": {"from": "data", "expr": "rupee_current"},
                               "format": {"digits": 4, "pad": "zero"},
                               "face": {"from": "font", "family": "game", "size": 16},
-                              "color": "#f8f8f8",
-                              "stroke": {"width": 1.4, "color": "#000000"}
+                              "color": "$text",
+                              "stroke": {"width": 1.2, "color": "$text-stroke"}
                             },
-                            "scale": 0.6
+                            "scale": 0.5
                           }
                         }
                       ],
@@ -858,268 +1648,40 @@
                         "id": "wallet-count-3",
                         "element": {
                           "type": "text",
-                          "value": {
-                            "from": "data",
-                            "expr": "rupee_current"
-                          },
+                          "value": {"from": "data", "expr": "rupee_current"},
                           "format": {"digits": 3, "pad": "zero"},
                           "face": {"from": "font", "family": "game", "size": 16},
-                          "color": "#f8f8f8",
-                          "stroke": {"width": 1.4, "color": "#000000"}
+                          "color": "$text",
+                          "stroke": {"width": 1.2, "color": "$text-stroke"}
                         },
-                        "scale": 0.6
+                        "scale": 0.5
                       }
                     }
-                  }
-                ],
-                "gap": {"x": 3}
-              },
-              {
-                "kind": "container",
-                "id": "bomb-indicator",
-                "direction": "row",
-                "align": "center",
-                "children": [
-                  {
-                    "kind": "container",
-                    "id": "bomb-gutter",
-                    "size": {
-                      "w": {
-                        "px": 12
-                      },
-                      "h": {
-                        "px": 8
-                      }
-                    },
-                    "layout": "grid",
-                    "columns": [
-                      "auto"
-                    ],
-                    "rows": [
-                      "auto"
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "bomb-icon",
-                        "margin": {
-                          "left": 1
-                        },
-                        "element": {
-                          "type": "sprite",
-                          "file": "hud-bomb-icon",
-                          "box": {
-                            "w": 16,
-                            "h": 8
-                          }
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "element",
-                    "id": "bomb-gap",
-                    "size": {"w": {"px": 3}, "h": {"px": 8}},
-                    "element": {
-                      "type": "spacer"
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "bomb-count",
-                    "element": {
-                      "type": "text",
-                      "value": {
-                        "from": "data",
-                        "expr": "bomb_current"
-                      },
-                      "format": {
-                        "digits": 2,
-                        "pad": "zero"
-                      },
-                      "face": {"from": "font", "family": "game", "size": 16},
-                      "color": "#f8f8f8",
-                      "stroke": {"width": 1.4, "color": "#000000"}
-                    },
-                    "scale": 0.6
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "arrow-indicator",
-                "direction": "row",
-                "align": "center",
-                "children": [
-                  {
-                    "kind": "container",
-                    "id": "arrow-gutter",
-                    "size": {
-                      "w": {
-                        "px": 12
-                      },
-                      "h": {
-                        "px": 8
-                      }
-                    },
-                    "layout": "grid",
-                    "columns": [
-                      "auto"
-                    ],
-                    "rows": [
-                      "auto"
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "arrow-icon",
-                        "element": {
-                          "type": "switch",
-                          "cases": [
-                            {
-                              "when": "silver_arrows",
-                              "node": {
-                                "kind": "element",
-                                "id": "arrow-icon-silver",
-                                "margin": {
-                                  "left": -2
-                                },
-                                "element": {
-                                  "type": "sprite",
-                                  "file": "hud-silver-arrow-icon",
-                                  "box": {
-                                    "w": 16,
-                                    "h": 8
-                                  }
-                                }
-                              }
-                            }
-                          ],
-                          "otherwise": {
-                            "kind": "element",
-                            "id": "arrow-icon-normal",
-                            "margin": {
-                              "left": -2
-                            },
-                            "element": {
-                              "type": "sprite",
-                              "file": "hud-arrow-icon",
-                              "box": {
-                                "w": 16,
-                                "h": 8
-                              }
-                            }
-                          }
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "element",
-                    "id": "arrow-gap",
-                    "size": {"w": {"px": 3}, "h": {"px": 8}},
-                    "element": {
-                      "type": "spacer"
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "arrow-count",
-                    "element": {
-                      "type": "text",
-                      "value": {
-                        "from": "data",
-                        "expr": "arrow_current"
-                      },
-                      "format": {
-                        "digits": 2,
-                        "pad": "zero"
-                      },
-                      "face": {"from": "font", "family": "game", "size": 16},
-                      "color": "#f8f8f8",
-                      "stroke": {"width": 1.4, "color": "#000000"}
-                    },
-                    "scale": 0.6
                   }
                 ]
               },
               {
                 "kind": "container",
                 "id": "key-row",
+                "$comment": "The small keys, only where there are any to count.",
                 "direction": "row",
+                "gap": {"x": 1},
                 "align": "center",
+                "visible": {"from": "data", "expr": "key_current != 255"},
                 "children": [
                   {
-                    "kind": "container",
-                    "id": "key-gutter",
-                    "size": {
-                      "w": {
-                        "px": 12
-                      },
-                      "h": {
-                        "px": 8
-                      }
-                    },
-                    "layout": "grid",
-                    "columns": [
-                      "auto"
-                    ],
-                    "rows": [
-                      "auto"
-                    ],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "key-icon",
-                        "margin": {"left": 5},
-                        "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 8, "h": 8}},
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        }
-                      }
-                    ]
-                  },
-                  {
                     "kind": "element",
-                    "id": "key-gap",
-                    "size": {"w": {"px": 3}, "h": {"px": 8}},
-                    "element": {
-                      "type": "spacer"
-                    }
+                    "id": "key-icon",
+                    "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 8, "h": 8}},
+                    "size": {"w": {"px": 7}, "h": {"px": 7}},
+                    "style": {"shadow": [{"x": 0, "y": 0.5, "blur": 0.7, "color": "#000000", "opacity": 0.6}]}
                   },
                   {
                     "kind": "element",
                     "id": "key-count",
-                    "element": {
-                      "type": "text",
-                      "value": {"from": "data", "expr": "key_current"},
-                      "format": {
-                        "digits": 2,
-                        "pad": "zero"
-                      },
-                      "face": {"from": "font", "family": "game", "size": 16},
-                      "color": "#f8f8f8",
-                      "stroke": {"width": 1.4, "color": "#000000"}
-                    },
-                    "scale": 0.6
+                    "element": {"type": "part", "name": "number", "with": {"of": "key_current"}}
                   }
-                ],
-                "visible": {"from": "data", "expr": "key_current != 255"}
+                ]
               }
             ]
           }
@@ -1128,642 +1690,60 @@
       {
         "kind": "container",
         "id": "buttons",
-        "direction": "row",
-        "gap": {"x": 1.5},
-        "align": "center",
-        "margin": {"top": 4, "right": 4},
-        "place": {
-          "column": 3,
-          "row": 1
-        },
+        "direction": "column",
+        "align": "end",
+        "margin": {"top": 3.5, "right": 6.5},
+        "place": {"column": 3, "row": 1},
         "justifySelf": "end",
         "children": [
           {
-            "kind": "container",
-            "id": "dpad-group",
-            "layout": "grid",
-            "columns": [
-              "auto"
-            ],
-            "rows": [
-              "auto"
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "visible": {"from": "data", "expr": "slot_count >= 5"},
-            "children": [
-              {
-                "kind": "container",
-                "id": "slot-5",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 5"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-5-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 13.68, "top": 9.7},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-glyph",
-                    "element": {"type": "glyph", "slot": 5, "pack": "arrows"},
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 12.6, "top": 7.9},
-                    "dimWhenEmpty": [5],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-item",
-                    "element": {"type": "slot", "index": 5},
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 12.2, "top": 0.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 5}},
-                    "margin": {"left": 20.6, "top": 1.8}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 5}},
-                    "margin": {"left": 9.2, "top": 0.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-6",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 6"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-6-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 8.98, "top": 14.4},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-glyph",
-                    "element": {"type": "glyph", "slot": 6, "pack": "arrows"},
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 7.9, "top": 12.6},
-                    "dimWhenEmpty": [6],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-item",
-                    "element": {"type": "slot", "index": 6},
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 0.2, "top": 12.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 6}},
-                    "margin": {"left": 1.2, "top": 18.6}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 6}},
-                    "margin": {"left": -2.8, "top": 12.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-7",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 7"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-7-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 18.38, "top": 14.4},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-glyph",
-                    "element": {"type": "glyph", "slot": 7, "pack": "arrows"},
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 17.3, "top": 12.6},
-                    "dimWhenEmpty": [7],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-item",
-                    "element": {"type": "slot", "index": 7},
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 24.2, "top": 12.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 7}},
-                    "margin": {"left": 25.2, "top": 18.6}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 7}},
-                    "margin": {"left": 21.2, "top": 12.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-8",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 8"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-8-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 13.68, "top": 19.1},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-glyph",
-                    "element": {"type": "glyph", "slot": 8, "pack": "arrows"},
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 12.6, "top": 17.3},
-                    "dimWhenEmpty": [8],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-item",
-                    "element": {"type": "slot", "index": 8},
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 12.2, "top": 24.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 8}},
-                    "margin": {"left": 20.6, "top": 25.8}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 8}},
-                    "margin": {"left": 9.2, "top": 24.6}
-                  }
-                ]
+            "kind": "element",
+            "id": "controls",
+            "element": {
+              "type": "part",
+              "name": "pad",
+              "with": {
+                "button": {"kind": "element", "id": "button", "element": {"type": "part", "name": "pad-button"}},
+                "ground": {
+                  "kind": "element",
+                  "id": "cross",
+                  "$comment": "The D-pad is one picture in the middle of its four items.",
+                  "element": {"type": "glyph", "position": "DPAD"},
+                  "size": {"w": {"px": 14}, "h": {"px": 14}},
+                  "place": {"column": 1, "row": 1},
+                  "justifySelf": "center",
+                  "alignSelf": "center",
+                  "style": {"shadow": [{"x": 0, "y": 0.3, "blur": 0.6, "color": "#000000", "opacity": 0.7}]}
+                }
               }
-            ]
-          },
-          {
-            "kind": "container",
-            "id": "face-group",
-            "layout": "grid",
-            "columns": [
-              "auto"
-            ],
-            "rows": [
-              "auto"
-            ],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "children": [
-              {
-                "kind": "container",
-                "id": "slot-1",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 1"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-1-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 13.68, "top": 9.7},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-glyph",
-                    "element": {
-                      "type": "glyph",
-                      "slot": 1
-                    },
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 12.6, "top": 7.9},
-                    "dimWhenEmpty": [
-                      1
-                    ],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-item",
-                    "element": {
-                      "type": "slot",
-                      "index": 1
-                    },
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 12.2, "top": 0.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 1}},
-                    "margin": {"left": 20.6, "top": 1.8}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 1}},
-                    "margin": {"left": 9.2, "top": 0.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-2",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 2"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-2-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 8.98, "top": 14.4},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-glyph",
-                    "element": {
-                      "type": "glyph",
-                      "slot": 2
-                    },
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 7.9, "top": 12.6},
-                    "dimWhenEmpty": [
-                      2
-                    ],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-item",
-                    "element": {
-                      "type": "slot",
-                      "index": 2
-                    },
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 0.2, "top": 12.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 2}},
-                    "margin": {"left": 1.2, "top": 18.6}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 2}},
-                    "margin": {"left": -2.8, "top": 12.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-3",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 3"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-3-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 18.38, "top": 14.4},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-glyph",
-                    "element": {
-                      "type": "glyph",
-                      "slot": 3
-                    },
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 17.3, "top": 12.6},
-                    "dimWhenEmpty": [
-                      3
-                    ],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-item",
-                    "element": {
-                      "type": "slot",
-                      "index": 3
-                    },
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 24.2, "top": 12.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 3}},
-                    "margin": {"left": 25.2, "top": 18.6}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 3}},
-                    "margin": {"left": 21.2, "top": 12.6}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-4",
-                "layout": "grid",
-                "columns": [{"px": 32.4}],
-                "rows": [{"px": 32.4}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 32.4}, "h": {"px": 32.4}},
-                "place": {
-                  "column": 1,
-                  "row": 1
-                },
-                "visible": {"from": "data", "expr": "slot_count >= 4"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-4-back",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {"w": {"px": 5.04}, "h": {"px": 3.6}},
-                    "margin": {"left": 13.68, "top": 19.1},
-                    "style": {"background": "#14120f", "radius": 1.44},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-glyph",
-                    "element": {
-                      "type": "glyph",
-                      "slot": 4
-                    },
-                    "size": {"w": {"px": 7.2}, "h": {"px": 7.2}},
-                    "margin": {"left": 12.6, "top": 17.3},
-                    "dimWhenEmpty": [
-                      4
-                    ],
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-item",
-                    "element": {
-                      "type": "slot",
-                      "index": 4
-                    },
-                    "size": {"w": {"px": 8}, "h": {"px": 8}},
-                    "margin": {"left": 12.2, "top": 24.2},
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 4}},
-                    "margin": {"left": 20.6, "top": 25.8}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 4}},
-                    "margin": {"left": 9.2, "top": 24.6}
-                  }
-                ]
-              }
-            ]
+            }
           }
         ]
       },
       {
         "kind": "element",
         "id": "countdown",
-        "$comment": "The digging game and Super Bomb countdown, where the Original style draws it: centred across the screen, its box 12 px above the bottom edge, which puts the pie's disc two HUD tiles up. It spans all nine cells so it sizes no band and moves nothing else, and it is not placed at all while nothing is counting (section 62).",
-        "element": {
-          "type": "countdown"
-        },
-        "place": {
-          "column": 1,
-          "row": 1,
-          "colSpan": 3,
-          "rowSpan": 3
-        },
+        "$comment": "The digging game and Super Bomb countdown, where the Original style draws it. It spans all nine cells so it sizes no band and moves nothing else, and it is not placed at all while nothing is counting.",
+        "element": {"type": "countdown"},
+        "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3},
         "alignSelf": "end",
         "justifySelf": "center",
-        "margin": {
-          "bottom": 12
-        }
+        "margin": {"bottom": 12}
       }
     ]
   },
   "notices": {
-    "place": {"anchor": "top-right", "stack": "down", "gap": 3, "insetX": 8, "insetY": 42, "max": 4},
+    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 8, "insetY": 8, "max": 3},
     "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
-      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 56, "max": 2},
+      "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},
       "timing": {"stay": 3000, "enter": 300, "exit": 400, "slide": 3}
     },
     "splitAt": 44,
     "node": {
       "kind": "container",
       "id": "notice",
-      "$comment": "Three-quarter size like the rest: the name of a place under the hearts and buttons, the notices below it on the right.",
+      "$comment": "Small like the rest: the name of a place at the top, the notices at the bottom right, clear of the buttons.",
       "layout": "grid",
       "columns": ["auto"],
       "rows": ["auto"],
@@ -1830,55 +1810,16 @@
     }
   },
   "menu": {
-    "$comment": "The start menu. One small block in the middle of the picture, 236 wide, the same from 4:3 to 32:9. Units are SNES pixels, 224 high.",
+    "$comment": "The start menu. A dock comes up from the bottom, the status comes down at the top, and the game stays in sight between them. Units are SNES pixels, 224 high.",
     "start": "items",
     "remember": true,
+    "roleButtons": true,
     "playHud": ["vitals", "buttons"],
-    "veil": {"paint": "$veil", "opacity": 0.62},
-    "enter": {"properties": ["opacity"], "duration": 150},
-    "exit": {"properties": ["opacity"], "duration": 150},
+    "exit": {"properties": ["opacity"], "duration": 200, "easing": "ease-in"},
     "presses": [
       {
-        "on": "slot-any",
-        "when": "assigning",
-        "act": {"do": "assign"},
-        "hint": {
-          "words": {
-            "en": "Press the button you want",
-            "de": "Drücke die gewünschte Taste",
-            "es": "Pulsa el botón que quieras",
-            "fr": "Appuyez sur le bouton voulu",
-            "it": "Premi il tasto che vuoi",
-            "ja": "すきな ボタンを おして",
-            "nl": "Druk op de knop die je wilt",
-            "pl": "Naciśnij wybrany przycisk",
-            "pt": "Aperte o botão que quiser",
-            "sv": "Tryck på knappen du vill ha"
-          }
-        }
-      },
-      {
         "on": "pause",
-        "when": "assigning",
-        "act": {"do": "stop-assigning"},
-        "hint": {
-          "words": {
-            "en": "Cancel",
-            "de": "Abbrechen",
-            "es": "Cancelar",
-            "fr": "Annuler",
-            "it": "Annulla",
-            "ja": "やめる",
-            "nl": "Annuleer",
-            "pl": "Anuluj",
-            "pt": "Cancelar",
-            "sv": "Avbryt"
-          }
-        }
-      },
-      {
-        "on": "pause",
-        "when": "assigning == 0",
+        "when": "carrying == 0",
         "act": {"do": "close"},
         "hint": {
           "words": {
@@ -1895,111 +1836,362 @@
           }
         }
       },
-      {"on": "cancel", "when": "assigning == 0", "act": {"do": "close"}},
-      {"on": "shoulder-left", "when": "assigning == 0", "act": {"do": "step-page", "by": -1, "wrap": true}},
-      {"on": "shoulder-right", "when": "assigning == 0", "act": {"do": "step-page", "by": 1, "wrap": true}}
+      {"on": "cancel", "when": "carrying == 0", "act": {"do": "close"}},
+      {
+        "on": "map",
+        "when": "carrying == 0 and panel_focus == 0",
+        "act": {"do": "open-panel", "panel": "save"},
+        "hint": {
+          "words": {
+            "en": "Save and quit",
+            "de": "Speichern und beenden",
+            "es": "Guardar y salir",
+            "fr": "Sauvegarder et quitter",
+            "it": "Salva ed esci",
+            "ja": "セーブして おわる",
+            "nl": "Opslaan en stoppen",
+            "pl": "Zapisz i wyjdź",
+            "pt": "Salvar e sair",
+            "sv": "Spara och avsluta"
+          }
+        }
+      }
     ],
     "shell": {
       "kind": "container",
       "id": "menu",
-      "direction": "column",
+      "layout": "grid",
+      "columns": ["fill"],
+      "rows": ["fill"],
+      "justifyItems": "center",
+      "alignItems": "center",
       "size": {"w": "fill", "h": "fill"},
-      "align": "center",
-      "justify": "center",
-      "padding": {"top": 22},
       "children": [
         {
           "kind": "container",
-          "id": "tabs",
-          "direction": "row",
-          "margin": {"bottom": 3},
-          "gap": {"x": 5},
-          "align": "center",
+          "id": "veil",
+          "$comment": "The game gets a little darker, most of all behind the dock.",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1},
+          "transition": {
+            "properties": [],
+            "duration": 0,
+            "enter": {"properties": ["opacity"], "duration": 200},
+            "exit": {"properties": ["opacity"], "duration": 200}
+          },
           "children": [
             {
               "kind": "element",
-              "id": "tabs-left",
-              "element": {"type": "glyph", "press": "shoulder-left"},
-              "size": {"w": {"px": 10.5}, "h": {"px": 10.5}}
-            },
-            {
-              "kind": "element",
-              "id": "tabs-each",
-              "element": {
-                "type": "repeat",
-                "list": {"from": "pages"},
-                "child": {
-                  "kind": "container",
-                  "id": "tab",
-                  "direction": "column",
-                  "padding": {"top": 3.4, "left": 2, "right": 2},
-                  "gap": {"y": 2},
-                  "align": "center",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "tab-word",
-                      "element": {
-                        "type": "text",
-                        "value": "{item.name}",
-                        "face": {"from": "font", "family": "game", "size": 16},
-                        "color": "$text",
-                        "stroke": {"width": 0.6, "color": "$text-stroke"}
-                      },
-                      "scale": 0.56
-                    },
-                    {
-                      "kind": "element",
-                      "id": "tab-line",
-                      "element": {"type": "spacer"},
-                      "size": {"w": "fill", "h": {"px": 1.4}},
-                      "opacity": 0,
-                      "style": {"background": "$focus"},
-                      "states": [{"if": "active", "opacity": 1}]
-                    }
+              "id": "veil-shade",
+              "element": {"type": "spacer"},
+              "size": {"w": "fill", "h": "fill"},
+              "place": {"column": 1, "row": 1},
+              "style": {
+                "background": {
+                  "gradient": "linear",
+                  "angle": 180,
+                  "stops": [
+                    {"at": 0, "color": "rgba(0, 0, 0, 0)"},
+                    {"at": 0.4, "color": "rgba(0, 0, 0, 0.1)"},
+                    {"at": 1, "color": "rgba(0, 0, 0, 0.45)"}
                   ]
                 }
               }
-            },
+            }
+          ]
+        },
+        {
+          "kind": "container",
+          "id": "menu-buttons",
+          "$comment": "The marks over the buttons of the play screen, so it stands exactly where those stand.",
+          "direction": "column",
+          "align": "end",
+          "margin": {"top": 3.5, "right": 6.5},
+          "place": {"column": 1, "row": 1},
+          "justifySelf": "end",
+          "alignSelf": "start",
+          "children": [
             {
               "kind": "element",
-              "id": "tabs-right",
-              "element": {"type": "glyph", "press": "shoulder-right"},
-              "size": {"w": {"px": 10.5}, "h": {"px": 10.5}}
+              "id": "menu-pad",
+              "element": {
+                "type": "part",
+                "name": "pad",
+                "with": {
+                  "button": {"kind": "element", "id": "lit", "element": {"type": "part", "name": "pad-lit"}}
+                }
+              }
             }
-          ],
-          "justify": "center",
-          "size": {"w": {"px": 236}}
+          ]
+        },
+        {
+          "kind": "container",
+          "id": "status",
+          "$comment": "What Link has found so far, small at the top middle. Only to look at: the cursor never goes there.",
+          "layout": "grid",
+          "columns": ["auto"],
+          "rows": ["auto"],
+          "place": {"column": 1, "row": 1},
+          "justifySelf": "center",
+          "alignSelf": "start",
+          "margin": {"top": 4},
+          "transition": {
+            "properties": [],
+            "duration": 0,
+            "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "top"},
+            "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "top"}
+          },
+          "children": [
+            {"kind": "element", "id": "status-pane", "element": {"type": "part", "name": "pane"}},
+            {
+              "kind": "container",
+              "id": "status-line",
+              "direction": "row",
+              "gap": {"x": 4},
+              "align": "center",
+              "place": {"column": 1, "row": 1},
+              "padding": {"left": 6, "right": 5, "top": 4, "bottom": 5},
+              "children": [
+                {
+                  "kind": "container",
+                  "id": "status-found",
+                  "direction": "column",
+                  "gap": {"y": 1},
+                  "align": "center",
+                  "children": [
+                    {
+                      "kind": "container",
+                      "id": "status-top",
+                      "direction": "row",
+                      "gap": {"x": 2},
+                      "align": "center",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "pendants-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "pendants"},
+                            "child": {
+                              "kind": "element",
+                              "id": "pendant",
+                              "element": {
+                                "type": "part",
+                                "name": "small-picture",
+                                "with": {"file": {"from": "data", "name": "item.picture"}, "size": 12}
+                              },
+                              "states": []
+                            }
+                          }
+                        },
+                        {
+                          "kind": "element",
+                          "id": "pieces-heart",
+                          "element": {
+                            "type": "switch",
+                            "cases": [
+                              {
+                                "when": "heart_pieces == 1",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "heart-piece-1",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "heart-pieces",
+                                    "with": {"file": "hud-heart-piece-1"}
+                                  }
+                                }
+                              },
+                              {
+                                "when": "heart_pieces == 2",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "heart-piece-2",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "heart-pieces",
+                                    "with": {"file": "hud-heart-piece-2"}
+                                  }
+                                }
+                              },
+                              {
+                                "when": "heart_pieces == 3",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "heart-piece-3",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "heart-pieces",
+                                    "with": {"file": "hud-heart-piece-3"}
+                                  }
+                                }
+                              },
+                              {
+                                "when": "heart_pieces == 4",
+                                "node": {
+                                  "kind": "element",
+                                  "id": "heart-piece-4",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "heart-pieces",
+                                    "with": {"file": "hud-heart-piece-4"}
+                                  }
+                                }
+                              }
+                            ],
+                            "otherwise": {
+                              "kind": "element",
+                              "id": "heart-piece-0",
+                              "element": {
+                                "type": "part",
+                                "name": "heart-pieces",
+                                "with": {"file": "hud-heart-piece-0"}
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "element",
+                          "id": "pieces-count",
+                          "element": {
+                            "type": "part",
+                            "name": "word",
+                            "with": {"words": "{heart_pieces}/{heart_pieces_max}"}
+                          },
+                          "scale": 0.48
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
+                      "id": "crystals",
+                      "direction": "row",
+                      "align": "center",
+                      "padding": {"left": 2.75, "right": 2.75},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "crystals-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "crystals"},
+                            "child": {
+                              "kind": "element",
+                              "id": "crystal-state",
+                              "element": {
+                                "type": "switch",
+                                "cases": [
+                                  {
+                                    "when": "owned",
+                                    "node": {
+                                      "kind": "element",
+                                      "id": "crystal-got",
+                                      "element": {
+                                        "type": "part",
+                                        "name": "crystal",
+                                        "with": {"file": "pause-crystal-filled"}
+                                      }
+                                    }
+                                  }
+                                ],
+                                "otherwise": {
+                                  "kind": "element",
+                                  "id": "crystal-missing",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "crystal",
+                                    "with": {"file": "pause-crystal-empty"}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "id": "status-split",
+                  "element": {"type": "spacer"},
+                  "size": {"w": {"px": 0.5}, "h": {"px": 21}},
+                  "style": {"background": "$line"},
+                  "visible": {"from": "data", "expr": "in_dungeon"}
+                },
+                {
+                  "kind": "container",
+                  "id": "status-dungeon",
+                  "$comment": "Only while Link is in a dungeon.",
+                  "direction": "column",
+                  "gap": {"y": 2},
+                  "align": "center",
+                  "visible": {"from": "data", "expr": "in_dungeon"},
+                  "children": [
+                    {
+                      "kind": "container",
+                      "id": "dungeon-items",
+                      "direction": "row",
+                      "gap": {"x": 2},
+                      "align": "center",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "dungeon-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "dungeon-items"},
+                            "child": {
+                              "kind": "element",
+                              "id": "dungeon-item",
+                              "element": {
+                                "type": "part",
+                                "name": "small-picture",
+                                "with": {"file": {"from": "data", "name": "item.picture"}, "size": 11}
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
+                      "id": "small-keys",
+                      "visible": {"from": "data", "expr": "key_current != 255"},
+                      "direction": "row",
+                      "gap": {"x": 2},
+                      "align": "center",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "small-keys-picture",
+                          "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 8, "h": 8}},
+                          "size": {"w": {"px": 7}, "h": {"px": 7}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "small-keys-count",
+                          "element": {"type": "part", "name": "number", "with": {"of": "key_current"}},
+                          "scale": 0.48
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "kind": "element",
           "id": "page",
+          "$comment": "The open page is drawn here, over the whole screen.",
           "element": {"type": "page"},
-          "size": {"w": {"px": 236}, "h": {"px": 118}}
-        },
-        {
-          "kind": "container",
-          "id": "hints",
-          "$comment": "What the buttons do right now. While an item is being put on a button, slot-hint draws every item button.",
-          "direction": "row",
-          "margin": {"top": 7},
-          "gap": {"x": 12},
-          "align": "center",
-          "children": [
-            {
-              "kind": "element",
-              "id": "hint-confirm-each",
-              "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}
-            },
-            {"kind": "element", "id": "hint-slot-any-each", "element": {"type": "part", "name": "slot-hint"}},
-            {
-              "kind": "element",
-              "id": "hint-pause-each",
-              "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}
-            }
-          ],
-          "justify": "center",
-          "size": {"w": {"px": 236}}
+          "size": {"w": "fill", "h": "fill"},
+          "place": {"column": 1, "row": 1}
         }
       ]
     },
@@ -2020,1129 +2212,392 @@
             "sv": "Föremål"
           }
         },
+        "presses": [
+          {
+            "on": "cancel",
+            "when": "carrying == 1",
+            "act": {"do": "stop-assigning"},
+            "hint": {
+              "words": {
+                "en": "Put back",
+                "de": "Zurücklegen",
+                "es": "Devolver",
+                "fr": "Remettre",
+                "it": "Rimetti",
+                "ja": "元に戻す",
+                "nl": "Terugleggen",
+                "pl": "Odłóż",
+                "pt": "Devolver",
+                "sv": "Lägg tillbaka"
+              }
+            }
+          },
+          {
+            "on": "shoulder-right",
+            "when": "carrying == 0",
+            "act": {"do": "step-sort", "list": "tools"},
+            "hint": "{sort.name}"
+          }
+        ],
         "root": {
           "kind": "container",
           "id": "items-page",
-          "direction": "row",
-          "size": {"w": {"px": 236}, "h": {"px": 118}},
-          "gap": {"x": 4},
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "size": {"w": "fill", "h": "fill"},
           "children": [
             {
               "kind": "container",
-              "id": "items-panel",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 126}, "h": {"px": 118}},
+              "id": "dock",
+              "$comment": "The dock slides up from the bottom. Its rows are set on dock-rows below: 2 or 1.",
+              "direction": "column",
+              "align": "center",
+              "size": {"w": "fill"},
+              "place": {"column": 1, "row": 1},
+              "alignSelf": "end",
+              "transition": {
+                "properties": [],
+                "duration": 0,
+                "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
+                "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
+              },
               "children": [
                 {
                   "kind": "element",
-                  "id": "items-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "green"}}
-                },
+                  "id": "dock-rows",
+                  "element": {"type": "part", "name": "dock", "with": {"rows": 2}}
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "panels": [
+      {
+        "id": "versions",
+        "at": "up",
+        "outside": "dock",
+        "enter": {
+          "properties": ["opacity", "position"],
+          "duration": 120,
+          "easing": "ease-out",
+          "from": "bottom",
+          "distance": 8
+        },
+        "exit": {"properties": ["opacity"], "duration": 90},
+        "presses": [
+          {
+            "on": "cancel",
+            "act": {"do": "close-panel"},
+            "hint": {
+              "words": {
+                "en": "Back",
+                "de": "Zurück",
+                "es": "Volver",
+                "fr": "Retour",
+                "it": "Indietro",
+                "ja": "もどる",
+                "nl": "Terug",
+                "pl": "Wstecz",
+                "pt": "Voltar",
+                "sv": "Tillbaka"
+              }
+            }
+          }
+        ],
+        "root": {
+          "kind": "container",
+          "id": "versions-list",
+          "$comment": "The versions Link owns of the thing the cursor is on, the best one at the top. A green dot marks the one in use.",
+          "layout": "grid",
+          "columns": ["auto"],
+          "rows": ["auto"],
+          "justifyItems": "center",
+          "children": [
+            {"kind": "element", "id": "versions-pane", "element": {"type": "part", "name": "pane"}},
+            {
+              "kind": "container",
+              "id": "versions-column",
+              "direction": "column",
+              "gap": {"y": 1},
+              "padding": {"left": 5, "right": 5, "top": 3, "bottom": 3},
+              "place": {"column": 1, "row": 1},
+              "children": [
                 {
-                  "kind": "container",
-                  "id": "items-column",
-                  "direction": "column",
-                  "align": "center",
-                  "gap": {"y": 2.4},
-                  "place": {"column": 1, "row": 1},
-                  "children": [
-                    {
+                  "kind": "element",
+                  "id": "versions-each",
+                  "element": {
+                    "type": "repeat",
+                    "list": {
+                      "from": "versions",
+                      "where": "owned == 1",
+                      "sorts": [{"id": "best", "by": "0 - tier"}]
+                    },
+                    "child": {
                       "kind": "container",
-                      "id": "items-grid",
+                      "id": "version",
                       "layout": "grid",
-                      "columns": [{"px": 21.8}, {"px": 21.8}, {"px": 21.8}, {"px": 21.8}, {"px": 21.8}],
-                      "gap": {"x": 1},
+                      "columns": ["fill"],
+                      "rows": ["fill"],
                       "justifyItems": "center",
                       "alignItems": "center",
+                      "size": {"w": {"px": 20}, "h": {"px": 20}},
+                      "focus": {
+                        "start": "worn == 1",
+                        "presses": [
+                          {
+                            "on": "confirm",
+                            "act": {"do": "choose"},
+                            "hint": {
+                              "words": {
+                                "en": "Choose",
+                                "de": "Wählen",
+                                "es": "Elegir",
+                                "fr": "Choisir",
+                                "it": "Scegli",
+                                "ja": "けってい",
+                                "nl": "Kies",
+                                "pl": "Wybierz",
+                                "pt": "Escolher",
+                                "sv": "Välj"
+                              }
+                            }
+                          }
+                        ]
+                      },
                       "children": [
+                        {"kind": "element", "id": "version-mark", "element": {"type": "part", "name": "focus-mark"}},
                         {
                           "kind": "element",
-                          "id": "items-each",
+                          "id": "version-picture",
                           "element": {
-                            "type": "repeat",
-                            "list": {
-                              "from": "items",
-                              "only": [
-                                "bow",
-                                "boomerang",
-                                "hookshot",
-                                "bombs",
-                                "magic-powder",
-                                "mushroom",
-                                "fire-rod",
-                                "ice-rod"
-                              ]
-                            },
-                            "child": {
-                              "kind": "element",
-                              "id": "item",
-                              "element": {"type": "part", "name": "item-cell", "with": {"start": "index == 0"}}
-                            }
-                          }
+                            "type": "sprite",
+                            "file": {"from": "data", "name": "item.picture"},
+                            "box": {"w": 16, "h": 16}
+                          },
+                          "size": {"w": {"px": 16}, "h": {"px": 16}},
+                          "place": {"column": 1, "row": 1}
                         },
                         {
                           "kind": "element",
-                          "id": "medallions-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "medallions"},
-                            "child": {
-                              "kind": "element",
-                              "id": "medallion-cell",
-                              "element": {"type": "part", "name": "item-cell", "with": {"start": null}}
-                            }
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "items-each-after",
-                          "element": {
-                            "type": "repeat",
-                            "list": {
-                              "from": "items",
-                              "only": [
-                                "lamp",
-                                "hammer",
-                                "flute",
-                                "bug-net",
-                                "book",
-                                "shovel",
-                                "somaria",
-                                "byrna",
-                                "cape",
-                                "mirror"
-                              ]
-                            },
-                            "child": {
-                              "kind": "element",
-                              "id": "item-after",
-                              "element": {"type": "part", "name": "item-cell", "with": {"start": null}}
+                          "id": "version-worn",
+                          "element": {"type": "spacer"},
+                          "size": {"w": {"px": 5}, "h": {"px": 5}},
+                          "margin": {"right": -0.5, "bottom": 1.4},
+                          "place": {"column": 1, "row": 1},
+                          "justifySelf": "end",
+                          "alignSelf": "end",
+                          "style": {
+                            "background": "$focus",
+                            "border": {"width": 0.8, "color": "$edge"},
+                            "radius": 2.5
+                          },
+                          "visible": {"from": "data", "expr": "worn == 1"}
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "id": "versions-nub",
+              "$comment": "Points at the thing the list belongs to.",
+              "element": {"type": "spacer"},
+              "size": {"w": {"px": 5}, "h": {"px": 3}},
+              "margin": {"bottom": -2.6},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "center",
+              "alignSelf": "end",
+              "style": {"background": "$focus", "radius": 1.5, "corner": "cut"}
+            }
+          ]
+        }
+      },
+      {
+        "id": "name",
+        "at": "up",
+        "outside": "dock",
+        "when": "has_focus == 1 and carrying == 0",
+        "focus": false,
+        "gap": {"from": "data", "expr": "panels_open > 0 ? 10 + 21 * focus_count : 2"},
+        "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},
+        "root": {
+          "kind": "container",
+          "id": "name-label",
+          "$comment": "The name of what the cursor is on, right above it. Over the list of versions it names the version.",
+          "direction": "row",
+          "align": "center",
+          "justify": "center",
+          "size": {"h": {"px": 10}},
+          "padding": {"left": 5, "right": 5},
+          "style": {"background": "$label", "radius": 1},
+          "visible": {"from": "data", "expr": "focus_count > 0"},
+          "children": [
+            {
+              "kind": "element",
+              "id": "name-state",
+              "element": {
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "focus_owned == 1",
+                    "node": {
+                      "kind": "element",
+                      "id": "name-word",
+                      "scale": 0.52,
+                      "element": {
+                        "type": "part",
+                        "name": "word",
+                        "with": {"words": "{focus.name}", "color": "$name"}
+                      }
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "name-missing",
+                  "scale": 0.52,
+                  "element": {
+                    "type": "part",
+                    "name": "word",
+                    "with": {
+                      "color": "$order",
+                      "words": {
+                        "words": {
+                          "en": "Not found yet",
+                          "de": "Noch nicht gefunden",
+                          "es": "Aún no encontrado",
+                          "fr": "Pas encore trouvé",
+                          "it": "Non ancora trovato",
+                          "ja": "まだ みつけていない",
+                          "nl": "Nog niet gevonden",
+                          "pl": "Jeszcze nie znaleziono",
+                          "pt": "Ainda não encontrado",
+                          "sv": "Inte hittad än"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "save",
+        "enter": {"properties": ["position"], "duration": 200, "easing": "ease-out", "from": "left"},
+        "exit": {"properties": ["position"], "duration": 160, "easing": "ease-in", "from": "left"},
+        "presses": [
+          {
+            "on": "cancel",
+            "act": {"do": "close-panel"},
+            "hint": {
+              "words": {
+                "en": "Back",
+                "de": "Zurück",
+                "es": "Volver",
+                "fr": "Retour",
+                "it": "Indietro",
+                "ja": "もどる",
+                "nl": "Terug",
+                "pl": "Wstecz",
+                "pt": "Voltar",
+                "sv": "Tillbaka"
+              }
+            }
+          },
+          {"on": "map", "act": {"do": "close-panel"}}
+        ],
+        "root": {
+          "kind": "container",
+          "id": "save-side",
+          "$comment": "Save and quit slides out of the left side.",
+          "layout": "grid",
+          "columns": ["fill"],
+          "rows": ["fill"],
+          "size": {"w": "fill", "h": "fill"},
+          "children": [
+            {
+              "kind": "container",
+              "id": "save-window",
+              "layout": "grid",
+              "columns": ["auto"],
+              "rows": ["auto"],
+              "margin": {"left": -3, "top": 78},
+              "min": {"w": 96},
+              "place": {"column": 1, "row": 1},
+              "justifySelf": "start",
+              "alignSelf": "start",
+              "children": [
+                {"kind": "element", "id": "save-pane", "element": {"type": "part", "name": "pane"}},
+                {
+                  "kind": "container",
+                  "id": "save-lines",
+                  "direction": "column",
+                  "min": {"w": 96},
+                  "padding": {"left": 9, "right": 7, "top": 7.5, "bottom": 6},
+                  "place": {"column": 1, "row": 1},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "save-title",
+                      "element": {
+                        "type": "part",
+                        "name": "word",
+                        "with": {
+                          "color": "$name",
+                          "words": {
+                            "words": {
+                              "en": "Save the game?",
+                              "de": "Spiel speichern?",
+                              "es": "¿Guardar la partida?",
+                              "fr": "Sauvegarder la partie ?",
+                              "it": "Salvare la partita?",
+                              "ja": "セーブする?",
+                              "nl": "Spel opslaan?",
+                              "pl": "Zapisać grę?",
+                              "pt": "Salvar o jogo?",
+                              "sv": "Spara spelet?"
                             }
                           }
                         }
-                      ]
+                      },
+                      "scale": 0.56,
+                      "margin": {"left": 3}
                     },
                     {
                       "kind": "element",
-                      "id": "items-line",
+                      "id": "save-line",
                       "element": {"type": "spacer"},
-                      "size": {"w": {"px": 106}, "h": {"px": 0.6}},
-                      "style": {"background": "rgba(248, 248, 248, 0.35)"}
-                    },
-                    {
-                      "kind": "container",
-                      "id": "bottles-row",
-                      "direction": "row",
-                      "gap": {"x": 7},
-                      "align": "center",
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "bottles-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "bottles"},
-                            "child": {
-                              "kind": "element",
-                              "id": "bottle",
-                              "element": {"type": "part", "name": "item-cell", "with": {"start": null}}
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "container",
-              "id": "items-about",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 106}, "h": {"px": 118}},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "items-about-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "green"}}
-                },
-                {
-                  "kind": "container",
-                  "id": "items-info-words",
-                  "direction": "column",
-                  "size": {"w": "fill"},
-                  "justify": "center",
-                  "align": "center",
-                  "gap": {"y": 3},
-                  "padding": {"left": 6, "right": 6, "top": 5, "bottom": 4},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "items-about-picture",
-                      "element": {
-                        "type": "sprite",
-                        "file": {"from": "data", "name": "focus.picture"},
-                        "box": {"w": 16, "h": 16}
-                      },
-                      "size": {"w": {"px": 26}, "h": {"px": 26}},
-                      "states": [
-                        {
-                          "if": "focus_owned == 0",
-                          "opacity": 0.6,
-                          "style": {"tint": {"color": "$missing", "mode": "replace", "amount": 0.8}}
-                        }
-                      ]
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "margin": {"left": 3, "right": 3, "top": 1, "bottom": 3},
+                      "style": {"background": "$line"}
                     },
                     {
                       "kind": "element",
-                      "id": "items-name",
-                      "element": {
-                        "type": "text",
-                        "value": "{focus.name}",
-                        "face": {"from": "font", "family": "game", "size": 16},
-                        "color": "$name",
-                        "stroke": {"width": 0.6, "color": "$text-stroke"},
-                        "align": "center"
-                      },
-                      "scale": 0.68,
-                      "max": {"w": 96},
-                      "visible": {"from": "data", "expr": "focus_owned"}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "items-text",
-                      "element": {
-                        "type": "switch",
-                        "cases": [
-                          {
-                            "when": "focus_owned",
-                            "node": {
-                              "kind": "element",
-                              "id": "items-text-owned",
-                              "element": {
-                                "type": "text",
-                                "value": "{focus.text}",
-                                "face": {"from": "font", "family": "game", "size": 16},
-                                "color": "$text",
-                                "stroke": {"width": 0.6, "color": "$text-stroke"},
-                                "align": "center",
-                                "wrap": true,
-                                "lines": 4
-                              },
-                              "scale": 0.46,
-                              "size": {"w": {"px": 96}}
-                            }
-                          }
-                        ],
-                        "otherwise": {
-                          "kind": "element",
-                          "id": "items-text-missing",
-                          "element": {
-                            "type": "text",
-                            "value": {
-                              "words": {
-                                "en": "Not found yet",
-                                "de": "Noch nicht gefunden",
-                                "es": "Aún no encontrado",
-                                "fr": "Pas encore trouvé",
-                                "it": "Non ancora trovato",
-                                "ja": "まだ みつけていない",
-                                "nl": "Nog niet gevonden",
-                                "pl": "Jeszcze nie znaleziono",
-                                "pt": "Ainda não encontrado",
-                                "sv": "Inte hittad än"
-                              }
-                            },
-                            "face": {"from": "font", "family": "game", "size": 16},
-                            "color": "$text",
-                            "stroke": {"width": 0.6, "color": "$text-stroke"},
-                            "align": "center",
-                            "wrap": true,
-                            "lines": 2
-                          },
-                          "scale": 0.46,
-                          "size": {"w": {"px": 96}}
-                        }
-                      }
-                    }
-                  ],
-                  "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "has_focus"}
-                }
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "id": "gear",
-        "title": {
-          "words": {
-            "en": "Gear",
-            "de": "Ausrüstung",
-            "es": "Equipo",
-            "fr": "Équipement",
-            "it": "Dotazione",
-            "ja": "そうび",
-            "nl": "Uitrusting",
-            "pl": "Ekwipunek",
-            "pt": "Equipagem",
-            "sv": "Utrustning"
-          }
-        },
-        "root": {
-          "kind": "container",
-          "id": "gear-page",
-          "direction": "row",
-          "size": {"w": {"px": 236}, "h": {"px": 118}},
-          "gap": {"x": 4},
-          "children": [
-            {
-              "kind": "container",
-              "id": "gear-panel",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 126}, "h": {"px": 118}},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "gear-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "yellow"}}
-                },
-                {
-                  "kind": "container",
-                  "id": "gear-rows",
-                  "direction": "column",
-                  "justifySelf": "start",
-                  "alignSelf": "start",
-                  "margin": {"left": 5.4, "top": 7.5},
-                  "gap": {"y": 1},
-                  "align": "start",
-                  "children": [
-                    {
-                      "kind": "container",
-                      "id": "sword-row",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "sword-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Sword",
-                                "de": "Schwert",
-                                "es": "Espada",
-                                "fr": "Épée",
-                                "it": "Spada",
-                                "ja": "けん",
-                                "nl": "Zwaard",
-                                "pl": "Miecz",
-                                "pt": "Espada",
-                                "sv": "Svärd"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "swords-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "swords"},
-                            "child": {
-                              "kind": "container",
-                              "id": "sword",
-                              "layout": "grid",
-                              "columns": ["fill"],
-                              "rows": ["fill"],
-                              "justifyItems": "center",
-                              "alignItems": "center",
-                              "size": {"w": {"px": 20}, "h": {"px": 20}},
-                              "focus": {
-                                "start": "index == 0",
-                                "presses": [
-                                  {
-                                    "on": "confirm",
-                                    "when": "owned and worn == 0",
-                                    "act": {"do": "wear"},
-                                    "hint": {
-                                      "words": {
-                                        "en": "Wear",
-                                        "de": "Anlegen",
-                                        "es": "Equipar",
-                                        "fr": "Équiper",
-                                        "it": "Indossa",
-                                        "ja": "そうび",
-                                        "nl": "Draag",
-                                        "pl": "Załóż",
-                                        "pt": "Equipar",
-                                        "sv": "Utrusta"
-                                      }
-                                    }
-                                  }
-                                ]
-                              },
-                              "children": [
-                                {
-                                  "kind": "element",
-                                  "id": "sword-worn",
-                                  "element": {"type": "part", "name": "worn-mark"}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "sword-picture",
-                                  "element": {"type": "part", "name": "picture"}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "sword-focus",
-                                  "element": {"type": "part", "name": "focus-mark"}
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "shield-row",
+                      "id": "save-go-on",
                       "element": {
                         "type": "part",
-                        "name": "tier-row",
-                        "with": {
-                          "words": {
-                            "en": "Shield",
-                            "de": "Schild",
-                            "es": "Escudo",
-                            "fr": "Bouclier",
-                            "it": "Scudo",
-                            "ja": "たて",
-                            "nl": "Schild",
-                            "pl": "Tarcza",
-                            "pt": "Escudo",
-                            "sv": "Sköld"
-                          },
-                          "list": "shields"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "element",
-                      "id": "armor-row",
-                      "element": {
-                        "type": "part",
-                        "name": "tier-row",
-                        "with": {
-                          "words": {
-                            "en": "Armor",
-                            "de": "Rüstung",
-                            "es": "Túnica",
-                            "fr": "Armure",
-                            "it": "Tunica",
-                            "ja": "ふく",
-                            "nl": "Harnas",
-                            "pl": "Zbroja",
-                            "pt": "Túnica",
-                            "sv": "Dräkt"
-                          },
-                          "list": "mails"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "element",
-                      "id": "bow-row",
-                      "element": {
-                        "type": "part",
-                        "name": "tier-row",
-                        "with": {
-                          "words": {
-                            "en": "Bow",
-                            "de": "Bogen",
-                            "es": "Arco",
-                            "fr": "Arc",
-                            "it": "Arco",
-                            "ja": "ゆみ",
-                            "nl": "Boog",
-                            "pl": "Łuk",
-                            "pt": "Arco",
-                            "sv": "Båge"
-                          },
-                          "list": "bows"
-                        }
-                      }
-                    },
-                    {
-                      "kind": "container",
-                      "id": "always-row",
-                      "$comment": "Gloves, boots, flippers and moon pearl: they work by themselves, so there is nothing to press.",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "always-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Always on",
-                                "de": "Immer an",
-                                "es": "Siempre",
-                                "fr": "Toujours",
-                                "it": "Sempre",
-                                "ja": "いつも",
-                                "nl": "Altijd aan",
-                                "pl": "Zawsze",
-                                "pt": "Sempre",
-                                "sv": "Alltid på"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "passives-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "passives"},
-                            "child": {
-                              "kind": "container",
-                              "id": "passive",
-                              "layout": "grid",
-                              "columns": ["fill"],
-                              "rows": ["fill"],
-                              "justifyItems": "center",
-                              "alignItems": "center",
-                              "size": {"w": {"px": 20}, "h": {"px": 20}},
-                              "focus": {},
-                              "children": [
-                                {
-                                  "kind": "element",
-                                  "id": "passive-picture",
-                                  "element": {"type": "part", "name": "picture"}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "passive-focus",
-                                  "element": {"type": "part", "name": "focus-mark"}
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  ],
-                  "place": {"column": 1, "row": 1}
-                }
-              ]
-            },
-            {
-              "kind": "container",
-              "id": "gear-about",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 106}, "h": {"px": 118}},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "gear-about-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "yellow"}}
-                },
-                {
-                  "kind": "container",
-                  "id": "gear-info-words",
-                  "direction": "column",
-                  "size": {"w": "fill"},
-                  "justify": "center",
-                  "align": "center",
-                  "gap": {"y": 3},
-                  "padding": {"left": 6, "right": 6, "top": 5, "bottom": 4},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "gear-about-picture",
-                      "element": {
-                        "type": "sprite",
-                        "file": {"from": "data", "name": "focus.picture"},
-                        "box": {"w": 16, "h": 16}
-                      },
-                      "size": {"w": {"px": 26}, "h": {"px": 26}},
-                      "states": [
-                        {
-                          "if": "focus_owned == 0",
-                          "opacity": 0.6,
-                          "style": {"tint": {"color": "$missing", "mode": "replace", "amount": 0.8}}
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "element",
-                      "id": "gear-name",
-                      "element": {
-                        "type": "text",
-                        "value": "{focus.name}",
-                        "face": {"from": "font", "family": "game", "size": 16},
-                        "color": "$name",
-                        "stroke": {"width": 0.6, "color": "$text-stroke"},
-                        "align": "center"
-                      },
-                      "scale": 0.68,
-                      "max": {"w": 96},
-                      "visible": {"from": "data", "expr": "focus_owned"}
-                    },
-                    {
-                      "kind": "element",
-                      "id": "gear-text",
-                      "element": {
-                        "type": "switch",
-                        "cases": [
-                          {
-                            "when": "focus_owned",
-                            "node": {
-                              "kind": "element",
-                              "id": "gear-text-owned",
-                              "element": {
-                                "type": "text",
-                                "value": "{focus.text}",
-                                "face": {"from": "font", "family": "game", "size": 16},
-                                "color": "$text",
-                                "stroke": {"width": 0.6, "color": "$text-stroke"},
-                                "align": "center",
-                                "wrap": true,
-                                "lines": 4
-                              },
-                              "scale": 0.46,
-                              "size": {"w": {"px": 96}}
-                            }
-                          }
-                        ],
-                        "otherwise": {
-                          "kind": "element",
-                          "id": "gear-text-missing",
-                          "element": {
-                            "type": "text",
-                            "value": {
-                              "words": {
-                                "en": "Not found yet",
-                                "de": "Noch nicht gefunden",
-                                "es": "Aún no encontrado",
-                                "fr": "Pas encore trouvé",
-                                "it": "Non ancora trovato",
-                                "ja": "まだ みつけていない",
-                                "nl": "Nog niet gevonden",
-                                "pl": "Jeszcze nie znaleziono",
-                                "pt": "Ainda não encontrado",
-                                "sv": "Inte hittad än"
-                              }
-                            },
-                            "face": {"from": "font", "family": "game", "size": 16},
-                            "color": "$text",
-                            "stroke": {"width": 0.6, "color": "$text-stroke"},
-                            "align": "center",
-                            "wrap": true,
-                            "lines": 2
-                          },
-                          "scale": 0.46,
-                          "size": {"w": {"px": 96}}
-                        }
-                      }
-                    }
-                  ],
-                  "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "has_focus"}
-                }
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "id": "status",
-        "title": {
-          "words": {
-            "en": "Status",
-            "de": "Status",
-            "es": "Estado",
-            "fr": "Statut",
-            "it": "Stato",
-            "ja": "ステータス",
-            "nl": "Status",
-            "pl": "Status",
-            "pt": "Estado",
-            "sv": "Status"
-          }
-        },
-        "root": {
-          "kind": "container",
-          "id": "status-page",
-          "direction": "row",
-          "size": {"w": {"px": 236}, "h": {"px": 118}},
-          "gap": {"x": 4},
-          "children": [
-            {
-              "kind": "container",
-              "id": "status-panel",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 126}, "h": {"px": 118}},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "status-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}
-                },
-                {
-                  "kind": "container",
-                  "id": "status-rows",
-                  "direction": "column",
-                  "justifySelf": "start",
-                  "alignSelf": "start",
-                  "margin": {"left": 5.4, "top": 8},
-                  "gap": {"y": 4},
-                  "align": "start",
-                  "children": [
-                    {
-                      "kind": "container",
-                      "id": "pendants-row",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "pendants-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Pendants",
-                                "de": "Amulette",
-                                "es": "Colgantes",
-                                "fr": "Pendentifs",
-                                "it": "Ciondoli",
-                                "ja": "ペンダント",
-                                "nl": "Hangers",
-                                "pl": "Wisiory",
-                                "pt": "Pingentes",
-                                "sv": "Hängen"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "pendants-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "pendants"},
-                            "child": {
-                              "kind": "container",
-                              "id": "pendant",
-                              "layout": "grid",
-                              "columns": ["fill"],
-                              "rows": ["fill"],
-                              "justifyItems": "center",
-                              "alignItems": "center",
-                              "size": {"w": {"px": 20}, "h": {"px": 20}},
-                              "children": [
-                                {
-                                  "kind": "element",
-                                  "id": "pendant-state",
-                                  "element": {
-                                    "type": "switch",
-                                    "cases": [
-                                      {
-                                        "when": "owned",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "pendant-got",
-                                          "element": {
-                                            "type": "sprite",
-                                            "file": {"from": "data", "name": "item.picture"},
-                                            "box": {"w": 16, "h": 16}
-                                          },
-                                          "size": {"w": {"px": 16}, "h": {"px": 16}}
-                                        }
-                                      }
-                                    ],
-                                    "otherwise": {
-                                      "kind": "element",
-                                      "id": "pendant-missing",
-                                      "element": {
-                                        "type": "sprite",
-                                        "file": "pause-pendant-empty",
-                                        "box": {"w": 16, "h": 16}
-                                      },
-                                      "size": {"w": {"px": 16}, "h": {"px": 16}}
-                                    }
-                                  },
-                                  "place": {"column": 1, "row": 1}
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "container",
-                      "id": "crystals-row",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "crystals-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Crystals",
-                                "de": "Kristalle",
-                                "es": "Cristales",
-                                "fr": "Cristaux",
-                                "it": "Cristalli",
-                                "ja": "クリスタル",
-                                "nl": "Kristallen",
-                                "pl": "Kryształy",
-                                "pt": "Cristais",
-                                "sv": "Kristaller"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "container",
-                          "id": "crystals-line",
-                          "$comment": "The crystal art has empty sides, so negative margins let the pictures overlap and stand 11.8 apart.",
-                          "direction": "row",
-                          "align": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "crystals-each",
-                              "element": {
-                                "type": "repeat",
-                                "list": {"from": "crystals"},
-                                "child": {
-                                  "kind": "element",
-                                  "id": "crystal",
-                                  "element": {
-                                    "type": "switch",
-                                    "cases": [
-                                      {
-                                        "when": "owned",
-                                        "node": {
-                                          "kind": "element",
-                                          "id": "crystal-got",
-                                          "element": {
-                                            "type": "sprite",
-                                            "file": "pause-crystal-filled",
-                                            "box": {"w": 16, "h": 8}
-                                          },
-                                          "size": {"w": {"px": 16}, "h": {"px": 8}},
-                                          "margin": {"left": -2.1, "right": -2.1}
-                                        }
-                                      }
-                                    ],
-                                    "otherwise": {
-                                      "kind": "element",
-                                      "id": "crystal-missing",
-                                      "element": {
-                                        "type": "sprite",
-                                        "file": "pause-crystal-empty",
-                                        "box": {"w": 16, "h": 8}
-                                      },
-                                      "size": {"w": {"px": 16}, "h": {"px": 8}},
-                                      "margin": {"left": -2.1, "right": -2.1}
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "container",
-                      "id": "pieces-row",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "pieces-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Pieces",
-                                "de": "Teile",
-                                "es": "Piezas",
-                                "fr": "Quarts",
-                                "it": "Pezzi",
-                                "ja": "かけら",
-                                "nl": "Delen",
-                                "pl": "Części",
-                                "pt": "Partes",
-                                "sv": "Bitar"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "container",
-                          "id": "pieces",
-                          "layout": "grid",
-                          "columns": ["fill"],
-                          "rows": ["fill"],
-                          "justifyItems": "center",
-                          "alignItems": "center",
-                          "size": {"w": {"px": 20}, "h": {"px": 20}},
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "pieces-heart",
-                              "element": {
-                                "type": "switch",
-                                "cases": [
-                                  {
-                                    "when": "heart_pieces == 1",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "heart-piece-1",
-                                      "element": {
-                                        "type": "part",
-                                        "name": "heart-pieces",
-                                        "with": {"file": "hud-heart-piece-1"}
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "when": "heart_pieces == 2",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "heart-piece-2",
-                                      "element": {
-                                        "type": "part",
-                                        "name": "heart-pieces",
-                                        "with": {"file": "hud-heart-piece-2"}
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "when": "heart_pieces == 3",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "heart-piece-3",
-                                      "element": {
-                                        "type": "part",
-                                        "name": "heart-pieces",
-                                        "with": {"file": "hud-heart-piece-3"}
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "when": "heart_pieces == 4",
-                                    "node": {
-                                      "kind": "element",
-                                      "id": "heart-piece-4",
-                                      "element": {
-                                        "type": "part",
-                                        "name": "heart-pieces",
-                                        "with": {"file": "hud-heart-piece-4"}
-                                      }
-                                    }
-                                  }
-                                ],
-                                "otherwise": {
-                                  "kind": "element",
-                                  "id": "heart-piece-0",
-                                  "element": {
-                                    "type": "part",
-                                    "name": "heart-pieces",
-                                    "with": {"file": "hud-heart-piece-0"}
-                                  }
-                                }
-                              },
-                              "place": {"column": 1, "row": 1}
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "container",
-                      "id": "dungeon-row",
-                      "$comment": "Only while Link is in a dungeon.",
-                      "direction": "row",
-                      "gap": {"x": 0.8},
-                      "align": "center",
-                      "size": {"w": "auto", "h": {"px": 20}},
-                      "visible": {"from": "data", "expr": "in_dungeon"},
-                      "children": [
-                        {
-                          "kind": "element",
-                          "id": "dungeon-row-label",
-                          "element": {
-                            "type": "part",
-                            "name": "row-label",
-                            "with": {
-                              "words": {
-                                "en": "Dungeon",
-                                "de": "Verlies",
-                                "es": "Mazmorra",
-                                "fr": "Donjon",
-                                "it": "Labirinto",
-                                "ja": "ダンジョン",
-                                "nl": "Kerker",
-                                "pl": "Loch",
-                                "pt": "Masmorra",
-                                "sv": "Tempel"
-                              }
-                            }
-                          }
-                        },
-                        {
-                          "kind": "element",
-                          "id": "dungeon-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "dungeon-items"},
-                            "child": {
-                              "kind": "container",
-                              "id": "dungeon-item",
-                              "layout": "grid",
-                              "columns": ["fill"],
-                              "rows": ["fill"],
-                              "justifyItems": "center",
-                              "alignItems": "center",
-                              "size": {"w": {"px": 20}, "h": {"px": 20}},
-                              "children": [
-                                {
-                                  "kind": "element",
-                                  "id": "dungeon-item-picture",
-                                  "element": {"type": "part", "name": "picture"}
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        {
-                          "kind": "container",
-                          "id": "small-keys",
-                          "direction": "row",
-                          "size": {"w": {"px": 20}, "h": {"px": 20}},
-                          "gap": {"x": 1},
-                          "align": "center",
-                          "justify": "center",
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "small-keys-picture",
-                              "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 8, "h": 8}},
-                              "size": {"w": {"px": 8}, "h": {"px": 8}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "small-keys-count",
-                              "element": {
-                                "type": "text",
-                                "value": {"from": "data", "expr": "key_current"},
-                                "face": {"from": "font", "family": "game", "size": 16},
-                                "color": "$text",
-                                "stroke": {"width": 0.6, "color": "$text-stroke"}
-                              },
-                              "scale": 0.5
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ],
-                  "place": {"column": 1, "row": 1}
-                }
-              ]
-            },
-            {
-              "kind": "container",
-              "id": "actions-panel",
-              "layout": "grid",
-              "columns": ["fill"],
-              "rows": ["fill"],
-              "justifyItems": "center",
-              "alignItems": "center",
-              "size": {"w": {"px": 106}, "h": {"px": 118}},
-              "children": [
-                {
-                  "kind": "element",
-                  "id": "actions-panel-frame",
-                  "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}
-                },
-                {
-                  "kind": "container",
-                  "id": "actions",
-                  "direction": "column",
-                  "gap": {"y": 4},
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "continue",
-                      "element": {
-                        "type": "part",
-                        "name": "action",
+                        "name": "choice",
                         "with": {
                           "start": "1",
-                          "act": {"do": "close"},
+                          "act": {"do": "save", "close": true},
                           "words": {
-                            "en": "Continue",
-                            "de": "Weiter",
-                            "es": "Continuar",
-                            "fr": "Continuer",
-                            "it": "Continua",
-                            "ja": "つづける",
-                            "nl": "Verder",
-                            "pl": "Dalej",
-                            "pt": "Continuar",
-                            "sv": "Fortsätt"
+                            "en": "Save and go on",
+                            "de": "Speichern und weiter",
+                            "es": "Guardar y seguir",
+                            "fr": "Sauvegarder et continuer",
+                            "it": "Salva e continua",
+                            "ja": "セーブして つづける",
+                            "nl": "Opslaan en verder",
+                            "pl": "Zapisz i graj dalej",
+                            "pt": "Salvar e continuar",
+                            "sv": "Spara och fortsätt"
                           }
                         }
                       }
@@ -3152,27 +2607,48 @@
                       "id": "save-quit",
                       "element": {
                         "type": "part",
-                        "name": "action",
+                        "name": "choice",
                         "with": {
-                          "start": null,
                           "act": {"do": "save-quit"},
                           "words": {
-                            "en": "Save & quit",
-                            "de": "Sichern & Ende",
-                            "es": "Guardar & salir",
-                            "fr": "Sauver & sortir",
-                            "it": "Salva & esci",
+                            "en": "Save and quit",
+                            "de": "Speichern und beenden",
+                            "es": "Guardar y salir",
+                            "fr": "Sauvegarder et quitter",
+                            "it": "Salva ed esci",
                             "ja": "セーブして おわる",
-                            "nl": "Opslaan & stop",
-                            "pl": "Zapisz & wyjdź",
-                            "pt": "Salvar & sair",
-                            "sv": "Spara & sluta"
+                            "nl": "Opslaan en stoppen",
+                            "pl": "Zapisz i wyjdź",
+                            "pt": "Salvar e sair",
+                            "sv": "Spara och avsluta"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "save-back",
+                      "element": {
+                        "type": "part",
+                        "name": "choice",
+                        "with": {
+                          "act": {"do": "close-panel"},
+                          "words": {
+                            "en": "Back",
+                            "de": "Zurück",
+                            "es": "Volver",
+                            "fr": "Retour",
+                            "it": "Indietro",
+                            "ja": "もどる",
+                            "nl": "Terug",
+                            "pl": "Wstecz",
+                            "pt": "Voltar",
+                            "sv": "Tillbaka"
                           }
                         }
                       }
                     }
-                  ],
-                  "place": {"column": 1, "row": 1}
+                  ]
                 }
               ]
             }

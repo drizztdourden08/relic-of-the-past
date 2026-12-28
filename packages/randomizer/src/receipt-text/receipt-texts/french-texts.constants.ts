@@ -50,6 +50,10 @@ const FRENCH_TEXTS: TranslatedTexts = {
       plain: ['{item}, prête à servir: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, prête à servir: {place}. La collection est complète.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, déjà remplie: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, déjà remplie: {place}. La collection est complète.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Il s\'élève enfin: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Il s\'élève enfin: {place}. C\'était le dernier.', '{item}! {place}.', '{item}!'],

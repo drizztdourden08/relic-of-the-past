@@ -4,8 +4,8 @@ import { NO_ASSIGNMENT, hudSlotScope } from '@rotp/hud';
 import { amountOf } from './menu-data';
 import type { SlotScopeInput } from './slot-content.type';
 
-const slotScope = ({ slots, assignments, items, bottles, counts }: SlotScopeInput): Record<string, number> => {
-  const owned = new Set(buildItemCells(items, bottles).filter((cell) => cell.owned).map((cell) => cell.hudItem));
+const slotScope = ({ slots, assignments, items, bottles, shared, counts }: SlotScopeInput): Record<string, number> => {
+  const owned = new Set(buildItemCells(items, bottles, shared).filter((cell) => cell.owned).map((cell) => cell.hudItem));
   return hudSlotScope(slots.map(({ index }) => {
     const held = assignments[index] ?? NO_ASSIGNMENT;
     const isItem = held.kind === 'item';

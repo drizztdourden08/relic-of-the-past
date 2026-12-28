@@ -17,7 +17,6 @@ typedef struct {
 // Light world heads, then dark world heads (already carrying the 0x40 world bit).
 static const AreaHeadEvent kAreaHeadEvents[] = {
   {0x03, kEvent_Area_DeathMountain},
-  {0x05, kEvent_Area_EastDeathMountain},
   // Screens 0x0A and 0x4A carry no entry. The place each one names is a pocket behind a rock on a
   // screen anyone can walk onto, so the tracker reads the cave behind the rock instead
   // (packages/game-data/src/data/records/checks/events/world.ts).
@@ -56,7 +55,6 @@ static const AreaHeadEvent kAreaHeadEvents[] = {
   {0x7A, kEvent_Area_DarkDesert},
   {0x40, kEvent_Area_SkullWoods},
   {0x43, kEvent_Area_DarkDeathMountainWest},
-  {0x45, kEvent_Area_DarkDeathMountainEast},
   {0x47, kEvent_Area_TurtleRockTop},
   // Named places. A Dark World one shares its head with the region row above it, so a head
   // can record more than one event.
@@ -91,7 +89,11 @@ typedef struct {
 static const AreaBoxEvent kAreaBoxEvents[] = {
   {0x80, 0, 255, 0, 511, kEvent_Area_PedestalMeadow},              // the meadow's half; the other half is the camp under the bridge
   {0x03, 1600, 2559, 32, 343, kEvent_Area_DeathMountainTop},       // the level the tower door opens on
-  {0x05, 2992, 3583, 48, 319, kEvent_Area_EastDeathMountainTop},   // the level above the spiral cave's drop ledge
+  {0x05, 2912, 3583, 480, 1023, kEvent_Area_EastDeathMountain},        // east of the broken bridge; its west end is still the west side
+  {0x05, 3024, 3583, 0, 479, kEvent_Area_EastDeathMountain},           // past the pegs of the upper bridge
+  {0x05, 3024, 3583, 48, 319, kEvent_Area_EastDeathMountainTop},   // the level above the spiral cave's drop ledge
+  {0x45, 2912, 3583, 480, 1023, kEvent_Area_DarkDeathMountainEast},    // east of the gap
+  {0x45, 2624, 3583, 0, 479, kEvent_Area_DarkDeathMountainEast},       // the upper level, which joins both sides
   {0x05, 3424, 3487, 360, 399, kEvent_Area_MimicLedge},             // the closed ledge the Mimic Cave's door opens on; screen 0x07 above it is the open summit
   {0x35, 3144, 3367, 3480, 3639, kEvent_Area_LakeHyliaIsland},        // the island the Hylia Fairy's cave opens on, water on every side
   {0x35, 2904, 3015, 3368, 3447, kEvent_Area_LakeHyliaLedgeIsland},   // the ledge-rimmed island with the heart piece

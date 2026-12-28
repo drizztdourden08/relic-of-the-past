@@ -1522,9 +1522,10 @@ static bool WorldMap_CalculateOamCoordinates(Point16U *pt) {  // 8ac39f
 }
 
 static void WorldMap_AddSprite(int spr, uint8 big, uint8 flags, uint8 ch, uint16 x, uint16 y) {  // 8ac51c
-  if (!(frame_counter & 0x10) && ch == 100) {
-    assert(spr >= 8);
-    ch = kOverworldMapData[spr - 8];
+  int number = spr;
+  if (GameHook_MapMarkIsNumber(&number, &flags, &ch, !(frame_counter & 0x10) && ch == 100)) {
+    assert(number >= 8);
+    ch = kOverworldMapData[number - 8];
     flags = 0x32;
     big = 0;
   } else {
@@ -1542,11 +1543,11 @@ static void WorldMap_AddSprite(int spr, uint8 big, uint8 flags, uint8 ch, uint16
 }
 
 bool OverworldMap_CheckForPendant(int k) {  // 8ac5a9
-  return (savegame_map_icons_indicator == 3) && (link_which_pendants & kPendantBitMask[k]) != 0;
+  return (savegame_map_icons_indicator == 3) && GameHook_MapMarkDone(k, (link_which_pendants & kPendantBitMask[k]) != 0);
 }
 
 bool OverworldMap_CheckForCrystal(int k) {  // 8ac5c6
-  return (savegame_map_icons_indicator == 7) && (link_has_crystals & kCrystalBitMask[k]) != 0;
+  return (savegame_map_icons_indicator == 7) && GameHook_MapMarkDone(k, (link_has_crystals & kCrystalBitMask[k]) != 0);
 }
 
 void Module0E_03_DungeonMap() {  // 8ae0b0

@@ -51,6 +51,10 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
       plain: ['{item}, pronta para usar: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, pronta para usar: {place}. Agora você tem todas.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, já cheia: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, já cheia: {place}. Agora você tem todas.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Ele se ergue aqui: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Ele se ergue aqui: {place}. Era o último.', '{item}! {place}.', '{item}!'],
