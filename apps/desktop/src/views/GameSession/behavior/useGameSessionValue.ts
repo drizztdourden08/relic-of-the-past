@@ -38,6 +38,7 @@ const useGameSessionValue = (): GameSessionValue => {
     onProfileLoaded: (data) => applyLoadedProfile(data, { game, display, saveState }),
     onGameClear: () => game.clearGame(),
     onGameStop: () => game.stop(),
+    isGameRunning: game.isRunning,
   });
   const saveOverlay = useSaveOverlay(saveState, game.isRunning);
   const screenOpen = useNavigationStore((s) => s.active !== null);
