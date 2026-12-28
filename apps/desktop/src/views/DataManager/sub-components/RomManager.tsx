@@ -63,6 +63,7 @@ const RomManager = (props: RomManagerProps) => {
     <ListDetailLayout
       listShowTitle={false}
       listContainers={[{ title: t('data-manager:rom-manager.roms-title'), content: list }]}
+      onBack={flow.onBack}
       collapsed={flow.listCollapsed}
       onCollapsedChange={flow.setListCollapsed}
       listLabel={t('data-manager:rom-manager.rom-manager')}

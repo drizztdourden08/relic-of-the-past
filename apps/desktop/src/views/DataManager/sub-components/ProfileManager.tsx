@@ -52,6 +52,7 @@ const ProfileManager = (props: ProfileManagerProps) => {
       listShowTitle={false}
       listContainers={[{ title: t('views-data-home:library.profiles.title'), content: list }]}
       listLabel={t('data-manager:profile-manager.profile-manager')}
+      onBack={manager.onBack}
       collapsed={listCollapsed}
       onCollapsedChange={manager.setListCollapsed}
       detailScroll={!creating}

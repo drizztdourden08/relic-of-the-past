@@ -2,6 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { useCallback, useMemo } from 'react';
 import { Wizard } from '@drizztdourden08/tessera/composites';
+import { useWizardLayout } from '@app/hooks/useWizardLayout';
 import { joinAttempt } from '@app/randomizer/lobby/join-attempt';
 import { OptionTabContext } from '@app/randomizer/wizard/option-tab-context';
 import type { ProfileCreateWizardProps } from './ProfileCreateWizard.type';
@@ -10,6 +11,7 @@ import { StepBody } from './sub-components/StepBody';
 
 const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
   const t = useT();
+  const layout = useWizardLayout();
   const { readyRoms, languages, msuPacks, onCreateProfile, onCancel, onCreated } = props;
   const { wizard, frame, modules, optionTab, setOptionTab, handleSubStepSelect } = useProfileWizard({
     readyRoms, languages, onCreateProfile, onCreated,
@@ -27,8 +29,7 @@ const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
       <Wizard
         wizard={frame}
         title={t('wizards:profile.title')}
-        orientation="vertical"
-        stepperSize="sm"
+        {...layout}
         activeSubStepId={optionTab}
         onSubStepSelect={handleSubStepSelect}
         onExit={handleExit}

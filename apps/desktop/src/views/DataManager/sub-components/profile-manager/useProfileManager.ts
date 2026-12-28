@@ -9,7 +9,7 @@ import type { UseProfileManagerParams } from './profile-manager.type';
 const useProfileManager = ({ profiles, romStatuses, createFirst, onRefresh }: UseProfileManagerParams) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
-  const { creating, start, cancel, select, listCollapsed, setListCollapsed } = useCreateFlow({ onSelect: setSelected });
+  const { creating, start, cancel, select, listCollapsed, setListCollapsed, onBack } = useCreateFlow({ onSelect: setSelected });
   const { languages, msuPacks, settings } = useProfileLists(creating, selected);
 
   const readyRoms = readyRomsOf(romStatuses);
@@ -33,7 +33,7 @@ const useProfileManager = ({ profiles, romStatuses, createFirst, onRefresh }: Us
   return {
     selected, select,
     creating, startCreating: start, stopCreating: cancel, finishCreating,
-    listCollapsed, setListCollapsed,
+    listCollapsed, setListCollapsed, onBack,
     languages, msuPacks,
     settings,
     readyRoms,
