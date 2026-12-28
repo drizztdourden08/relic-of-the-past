@@ -278,6 +278,8 @@
   "settings-sections.label.turbo-enabled": "Turbo",
   "settings-sections.label.turbo-speed": "Turbohastighet",
   "settings-sections.label.turn-while-dashing": "Sväng under språng",
+  "settings-sections.label.item-switch-lr": "Byt föremål med L och R",
+  "settings-sections.label.item-switch-lr-limit": "L och R: endast de 4 första föremålen",
   "settings-sections.label.vanilla-safe": "Original säker",
   "settings-sections.label.viewport-constraint": "Vybegränsning",
   "settings-sections.label.vsync": "V-Sync",

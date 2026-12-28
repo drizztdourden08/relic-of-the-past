@@ -34,6 +34,8 @@ const GAMEPLAY_SECTION: SettingsSection = {
   keys: [
     { key: 'walkSpeed', label: msg('data-manager:settings-sections.label.walk-speed'), format: (v) => formatWalkSpeed(Number(v ?? 1)) },
     { key: 'turnWhileDashing', label: msg('data-manager:settings-sections.label.turn-while-dashing') },
+    { key: 'itemSwitchLR', label: msg('data-manager:settings-sections.label.item-switch-lr') },
+    { key: 'itemSwitchLRLimit', label: msg('data-manager:settings-sections.label.item-switch-lr-limit') },
     { key: 'allowDiving', label: msg('data-manager:settings-sections.label.allow-diving') },
     { key: 'mirrorToDarkworld', label: msg('data-manager:settings-sections.label.mirror-to-darkworld') },
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },

@@ -76,6 +76,8 @@
   "setting.quietArrows": "や, 矢, 受け取る, 入手, メッセージ, 静か, ランダマイザー, Quiet Arrows, quiet arrows message received randomizer archipelago online hold up",
   "setting.walkSpeed": "歩く, 歩行, 移動, 走る, 速度, 速さ, 速い, 遅い, スピード, Walking Speed, walk walking speed fast faster movement run 1.5x 2x",
   "setting.turnWhileDashing": "ペガサスのブーツ, ダッシュ, 走る, 曲がる, 方向転換, Turn While Dashing, dash turn pegasus boots direction",
+  "setting.itemSwitchLR": "LとRでアイテム切り替え, item switch cycle shoulder buttons l r previous next quick swap",
+  "setting.itemSwitchLRLimit": "最初の4つのアイテムのみ, item switch limit first four 4 l r cycle",
   "setting.mirrorToDarkworld": "魔法の鏡, まほうのかがみ, 闇の世界, 光の世界, ワープ, Mirror to Dark World, mirror warp dark world light world",
   "setting.cancelBirdTravel": "鳥, 笛, アヒル, 飛ぶ, 中止, キャンセル, Cancel Bird Travel, bird duck cancel fly",
   "setting.allowDiving": "潜る, 泳ぐ, ゾーラのヒレ, 水かき, 水中, Allow Diving with Flippers, dive diving swim underwater flippers b button dodge",

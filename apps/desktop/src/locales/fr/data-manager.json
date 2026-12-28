@@ -278,6 +278,8 @@
   "settings-sections.label.turbo-enabled": "Turbo",
   "settings-sections.label.turbo-speed": "Vitesse Turbo",
   "settings-sections.label.turn-while-dashing": "Tourner en courant",
+  "settings-sections.label.item-switch-lr": "Changer d'objet avec L et R",
+  "settings-sections.label.item-switch-lr-limit": "L et R : 4 premiers objets seulement",
   "settings-sections.label.vanilla-safe": "Original sécurisé",
   "settings-sections.label.viewport-constraint": "Contrainte de la vue",
   "settings-sections.label.vsync": "V-Sync",
