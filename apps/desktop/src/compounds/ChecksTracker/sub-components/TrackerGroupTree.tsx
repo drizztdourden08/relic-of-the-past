@@ -1,28 +1,22 @@
 /* @layer renderer-components @kind component */
 import { useT, useText } from '@drizztdourden08/brock-react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { GroupTree } from '@drizztdourden08/tessera/composites';
-import type { TreeNode } from '@drizztdourden08/tessera/composites';
-import type { Text } from '@drizztdourden08/brock-core/i18n';
-import type { GroupNode } from '@rotp/game-data';
 import { groupValueText } from '@app/game/record-text';
-import type { CheckBatch, TrackerGroupTreeProps } from '../ChecksTracker.type';
-import { CheckList } from './CheckList';
+import { checkEntriesOf } from '../behavior/check-entries-of';
+import { checkRowsOf } from '../behavior/check-rows-of';
+import { groupDepth } from '../behavior/group-depth';
+import { treeNodeOf } from '../behavior/tree-node-of';
+import { useTrackerShape } from '../behavior/useTrackerShape';
+import type { CheckRow, TrackerGroupTreeProps } from '../ChecksTracker.type';
+import { CheckRowView } from './CheckRowView';
 import { GroupCounts } from './GroupCounts';
 import './TrackerGroupTree.css';
 
 const dimensionOf = (key: string): string => key.slice(0, Math.max(key.indexOf(':'), 0));
 
-const toTreeNode = (node: GroupNode, text: (value: Text) => string): TreeNode<CheckBatch> => ({
-  key: node.key,
-  label: text(groupValueText(dimensionOf(node.key), node.label)),
-  meta: <GroupCounts stats={node.stats} />,
-  children: node.children.map((child) => toTreeNode(child, text)),
-  items: node.checks.length > 0 ? [{ key: node.key, checks: node.checks }] : [],
-});
-
-const batchKey = (batch: CheckBatch): string => batch.key;
+const rowKey = (row: CheckRow): string => row.key;
 
 const toggledKeys = (before: readonly string[], after: readonly string[]): string[] => [
   ...after.filter((key) => !before.includes(key)),
@@ -33,23 +27,33 @@ const TrackerGroupTree = (props: TrackerGroupTreeProps) => {
   const t = useT();
   const text = useText();
   const { node, statuses, eventStatus, viewMode, run, expandedGroups, onToggleGroup } = props;
+  const listRef = useRef<HTMLElement>(null);
+  const { narrow, short, columns } = useTrackerShape(listRef, groupDepth(node));
+  const cards = viewMode === 'visual';
+  const perRow = cards ? columns : 1;
 
-  const root = useMemo(() => toTreeNode(node, text), [node, text]);
+  const root = useMemo(() => treeNodeOf(node, {
+    labelOf: ({ key, label }) => text(groupValueText(dimensionOf(key), label)),
+    metaOf: ({ stats }) => <GroupCounts stats={stats} short={short} />,
+    rowsOf: (checks) => checkRowsOf(checkEntriesOf(checks, run, viewMode !== 'compact'), perRow),
+  }), [node, text, run, viewMode, perRow, short]);
   const renderItem = useCallback(
-    (batch: CheckBatch) => <CheckList checks={batch.checks} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} />,
-    [statuses, eventStatus, viewMode, run],
+    (row: CheckRow) => <CheckRowView row={row} columns={perRow} statuses={statuses} eventStatus={eventStatus} viewMode={viewMode} run={run} />,
+    [perRow, statuses, eventStatus, viewMode, run],
   );
   const handleExpanded = useCallback((next: readonly string[]) => {
     toggledKeys(expandedGroups ?? [], next).forEach((key) => onToggleGroup?.(key));
   }, [expandedGroups, onToggleGroup]);
 
   return (
-    <Box className="tracker-groups">
+    <Box ref={listRef} className="tracker-groups" data-narrow={narrow ? 'yes' : 'no'}>
       <GroupTree
         root={root}
-        getItemKey={batchKey}
+        getItemKey={rowKey}
         renderItem={renderItem}
         showCounts={false}
+        metaPlacement={narrow ? 'below' : 'trail'}
+        rowSize={cards || narrow ? 'tall' : 'normal'}
         emptyLabel={t('compounds:tracker.tree.empty')}
         expandedKeys={expandedGroups}
         onExpandedChange={expandedGroups === undefined ? undefined : handleExpanded}
