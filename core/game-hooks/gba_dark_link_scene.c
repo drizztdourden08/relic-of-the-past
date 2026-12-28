@@ -144,5 +144,6 @@ void GbaDarkLink_DrawScene(int k) {
     else if (!GbaDarkLink_IntroSword(k, i, &at, &z))
       continue;
     GbaDarkLink_DrawSword(k, i, at, z);
+    GbaDarkLink_SwordSparkle(at, z);
   }
 }

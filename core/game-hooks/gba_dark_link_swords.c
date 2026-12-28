@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "src/ancilla.h"
 #include "src/misc.h"
 
 /**
@@ -19,6 +20,9 @@
  * The six tiles are written to the second sprite page, behind the tiles the boss's own picture
  * takes, and the pieces go into the boss's place in the sprite list: it is hidden while the
  * swords fly.
+ *
+ * The engine's screen shows a sprite one line below the line it is given, and the cartridge's
+ * does not, so every piece is given the line above.
  */
 enum {
   kPiecesPerSword = 5,
@@ -42,6 +46,13 @@ enum {
   kSmallShadowRight = 4,
   kSmallShadowHeight = 0x20,
   kNoShadowHeight = 0x40,
+  kLineAbove = 1,
+  kSparkleType = 0x3c,
+  kSparkleFrames = 4,
+  kLastAncilla = 9,
+  kSparkleRight = 2,
+  kSparkleUp = 2,
+  kNearGround = 0xf8,
 };
 
 // Where each tile of the record goes, as a word address of the sprite tile memory: the square's
@@ -68,13 +79,35 @@ static void DrawShadow(OamEnt *oam, uint16 x, uint16 y, int height) {
 void GbaDarkLink_DrawSword(int k, int sword, DlPoint at, int z) {
   (void)k;
   OamEnt *oam = GetOamCurPtr() + sword * kPiecesPerSword;
-  uint16 x = at.x - BG2HOFS_copy2, ground = at.y - BG2VOFS_copy2, y = ground + z;
+  uint16 x = at.x - BG2HOFS_copy2, ground = at.y - BG2VOFS_copy2 - kLineAbove;
+  uint16 y = ground + z;
   uint8 flags = kSwordFlags | (sword + 1) << 1;
   SetOamHelper0(oam, x, y, kHiltTile, flags, kBigPiece);
   SetOamHelper0(oam + 1, x + kBladeRight, y + kBladeDown, kBladeTile, flags, 0);
   SetOamHelper0(oam + 2, x + kBladeRight, y + kBladeDown + kHalfBlade, kBladeTile + kTileRow,
                 flags, 0);
   DrawShadow(oam + 3, x + kShadowRight, ground + kShadowDown, -z);
+}
+
+// The cartridge adds the engine's sword sparkle at each sword every frame (0x08122390, the
+// engine's AncillaAdd_SwordChargeSparkle). It reads the height as the engine's upward byte
+// while this scene counts it downward, so a sword more than eight pixels up sparkles far away
+// from itself. The same is done here.
+void GbaDarkLink_SwordSparkle(DlPoint at, int z) {
+  int j = kLastAncilla;
+  while (ancilla_type[j] != 0) {
+    if (--j < 0)
+      return;
+  }
+  uint8 random = GetRandomNumber(), height = (uint8)z;
+  if (height >= kNearGround)
+    height = 0;
+  ancilla_type[j] = kSparkleType;
+  ancilla_floor[j] = link_is_on_lower_level;
+  ancilla_item_to_link[j] = 0;
+  ancilla_timer[j] = kSparkleFrames;
+  Ancilla_SetXY(j, at.x + kSparkleRight + (random >> 5),
+                at.y - kSparkleUp - height + (random & 0xf));
 }
 
 int GbaDarkLink_SceneFrames(int k) {

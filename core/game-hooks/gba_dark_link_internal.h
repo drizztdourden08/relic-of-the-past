@@ -145,6 +145,7 @@ void GbaDarkLink_Whiten(uint8 strength);
 void GbaDarkLink_DrawScene(int k);
 /** One of the four swords, with its top left at a place of the room and `z` pixels below it. */
 void GbaDarkLink_DrawSword(int k, int sword, DlPoint at, int z);
+void GbaDarkLink_SwordSparkle(DlPoint at, int z);
 void GbaDarkLink_LoadSwordTiles(void);
 /** The frames a scene has run, counted in two of the sprite's bytes. */
 int GbaDarkLink_SceneFrames(int k);
