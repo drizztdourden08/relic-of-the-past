@@ -6,8 +6,8 @@ import type { ReceiptLanguage } from '../receipt-texts/receipt-language.type';
 import type { ReceiptVoice, VoiceSources } from './receipt-voice.type';
 
 const receiptVoiceOf = (language: ReceiptLanguage, sources: VoiceSources): ReceiptVoice => {
-  if (language === 'en') return ENGLISH_VOICE;
   const { nameOf, draws } = sources;
+  if (language === 'en') return { ...ENGLISH_VOICE, renamed: nameOf };
   const texts = RECEIPT_TEXTS[language];
   if (language !== 'ja') return { language, texts, nameOf };
   const spelledNameOf = (recordId: string): string | undefined => {

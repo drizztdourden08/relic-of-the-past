@@ -11,6 +11,7 @@ import { pondPlanOf } from '../world/pond/pond-plan';
 import { isForeignItem } from '../archipelago/foreign-item';
 import { wishPondLinesOf } from './wish-pond-lines';
 import { foreignItemLine } from './foreign-item-line';
+import { appendGiverLines } from './giver-messages';
 import { appendHintLines } from './hint-messages';
 import { appendPondDemandLines } from './pond-demand-messages';
 import { NO_POND_LINES } from './receipt-plan-messages.constants';
@@ -89,7 +90,7 @@ const buildPlanReceiptTexts = (
   const pondDemandLines = appendPondDemandLines(placement, lines, voice);
   return {
     lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines,
-    hintLines: appendHintLines(placement, lines, sources),
+    hintLines: [...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources)],
   };
 };
 
