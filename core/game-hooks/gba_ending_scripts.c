@@ -58,7 +58,7 @@ void GbaEnding_RunSprite(int k, bool forced) {
   Sprite_Get16BitCoords(k);
   if (forced)
     sprite_state[k] = kActive;
-  SpriteActive_Main(k);
+  GbaEndingActor_Run(k);
 }
 
 static void CountTimers(int k, uint8 timers) {

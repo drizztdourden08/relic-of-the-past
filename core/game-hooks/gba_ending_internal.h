@@ -74,4 +74,11 @@ void GbaEndingScript_Before(int scene, int k);
 void GbaEndingScript_After(int scene, int k);
 void GbaEndingScript_Timed(int scene);
 
+/* What single sprites do only in the ending: gba_ending_actors.c and gba_ending_actors_own.c. */
+void GbaEndingActor_Run(int k);
+void GbaEndingActor_Prep(int k);
+void GbaEndingActor_Hinox(int k);
+void GbaEndingActor_Lynel(int k);
+void GbaEndingActor_Kiki(int k);
+
 #endif  // ZELDA3_GBA_ENDING_INTERNAL_H_

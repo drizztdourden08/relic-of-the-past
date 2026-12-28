@@ -16,6 +16,7 @@
 enum {
   kNoHit = 0x80,
   kActive = 9,
+  kRoomBossBeaten = 0x8000,
 };
 
 void GbaEndingCast_Type(int k, uint8 type) {
@@ -31,11 +32,16 @@ void GbaEndingCast_Range(int first, int last, uint8 type, uint8 defl) {
 }
 
 // The type's own start routine. The cartridge calls it bare; the engine only offers it together
-// with the property load and the step to the active state, so both are undone around it.
+// with the property load and the step to the active state, so both are undone around it. A boss
+// starts here even in a room it was beaten in: the cartridge skips that test (0x080ED830).
 void GbaEndingCast_Prep(int k) {
   uint8 defl = sprite_defl_bits[k] & kNoHit, state = sprite_state[k];
+  uint16 room = dung_savegame_state_bits;
+  dung_savegame_state_bits &= ~kRoomBossBeaten;
   sprite_state[k] = kActive - 1;
   SpriteModule_Initialize(k);
+  dung_savegame_state_bits = room;
+  GbaEndingActor_Prep(k);
   sprite_defl_bits[k] |= defl;
   if (sprite_state[k] == kActive)
     sprite_state[k] = state;
