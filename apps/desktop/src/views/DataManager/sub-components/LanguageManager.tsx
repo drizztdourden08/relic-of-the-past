@@ -17,7 +17,7 @@ import { useNewNamesPack } from './language-manager/useNewNamesPack';
 import type { LanguageManagerProps } from './LanguageManager.type';
 import { LanguageEditor } from '../../../language-editor';
 import { LanguageSetList } from './LanguageSetList';
-import { NamesPackPage } from './NamesPackPage';
+import { NamesPackPage } from '../../NamesPackPage';
 import { NamesPackPane } from './NamesPackPane';
 
 const LanguageManager = (props: LanguageManagerProps) => {
