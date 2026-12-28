@@ -53,8 +53,13 @@
 }
 
 @container timer-widget (max-height: 240px) {
+  .timer-widget__clocks,
   .timer-widget__footer {
     gap: 0;
+  }
+
+  .timer-widget__clocks {
+    margin-block: calc(-1 * var(--space-sm));
   }
 
   .timer-widget__detail {

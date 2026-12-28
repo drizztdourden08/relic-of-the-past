@@ -119,7 +119,7 @@
   "timer.chip.copied": "Fichier copié",
   "timer.chip.dev-tools": "Outils de développement utilisés",
   "timer.check.open": "Contrôler une partie",
-  "timer.check.intro": "Ouvre un fichier de partie pour voir s'il a été modifié après la partie et compare son code avec celui de la vidéo.",
+  "timer.check.intro": "Ouvrez un fichier de partie pour voir s'il a été modifié après la partie et comparez son code avec celui de la vidéo.",
   "timer.check.pick": "Ouvrir un fichier de partie",
   "timer.check.file": "Fichier : {name}",
   "timer.check.whole": "Ce fichier n'a pas été modifié après la partie.",

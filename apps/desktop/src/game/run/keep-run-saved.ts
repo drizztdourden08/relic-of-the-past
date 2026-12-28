@@ -10,6 +10,7 @@ const keepRunSaved = (): void => {
   const before = runSession.lastTick;
   const now = Date.now();
   runSession.lastTick = now;
+  runSession.quitWritten = false;
   if (useRunStore.getState().run?.status !== 'running') return;
   runJobNow(() => {
     if (now - before > SLEEP_GAP_MS) {

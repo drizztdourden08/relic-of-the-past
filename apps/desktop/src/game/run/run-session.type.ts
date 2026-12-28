@@ -7,6 +7,7 @@ interface RunSession {
   lastTick: number;
   queue: Promise<void>;
   saveTimer: ReturnType<typeof setInterval> | null;
+  quitWritten: boolean;
 }
 
 interface FileEntry {

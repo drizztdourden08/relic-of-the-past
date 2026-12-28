@@ -3,7 +3,7 @@ import { armRunEvents, getProfileId, liveSettingsNow } from '@rotp/game-core';
 import { log } from '../../log-bus';
 import { runData } from '../../storage/run-data';
 import { RUN_STORE_AT_REST, useRunStore } from '../../stores/run-store';
-import { closeRunNow } from './close-run-now';
+import { closeRunOnLeave } from './close-run-on-leave';
 import { handleClockEvent } from './handle-clock-event';
 import { keepRunSaved } from './keep-run-saved';
 import { SAVE_EVERY_MS } from './run.constants';
@@ -16,7 +16,7 @@ const startRunClock = (): void => {
   useRunStore.setState({ ...RUN_STORE_AT_REST, profileId });
   runSession.lastTick = Date.now();
   runSession.saveTimer = setInterval(keepRunSaved, SAVE_EVERY_MS);
-  window.addEventListener('pagehide', closeRunNow);
+  window.addEventListener('pagehide', closeRunOnLeave);
   runSession.queue = runSession.queue
     .then(async () => {
       useRunStore.setState({ index: await runData.loadIndex(profileId) });

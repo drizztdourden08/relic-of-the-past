@@ -7,14 +7,18 @@ import { persistRecord } from './persist-record';
 import { runSession } from './run-session';
 import { syncRunFrames } from './sync-run-frames';
 
-const closeRunBeforeQuit = async (): Promise<'quit'> => {
-  await runSession.queue;
+const writeClosedCopy = async (): Promise<void> => {
   if (runSession.on) syncRunFrames(wasmGetRunFrames());
   const { run } = useRunStore.getState();
-  if (run?.status !== 'running') return 'quit';
-  await persistRecord(applyRunEvent(run, { kind: 'closed', at: Date.now() })).catch((error: unknown) => {
+  if (run?.status === 'running') await persistRecord(applyRunEvent(run, { kind: 'closed', at: Date.now() }));
+};
+
+const closeRunBeforeQuit = async (): Promise<'quit'> => {
+  await runSession.queue;
+  await writeClosedCopy().catch((error: unknown) => {
     log.error(`[Run] ${error instanceof Error ? error.message : String(error)}`);
   });
+  runSession.quitWritten = true;
   return 'quit';
 };
 

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { disarmRunEvents } from '@rotp/game-core';
 import { RUN_STORE_AT_REST, useRunStore } from '../../stores/run-store';
-import { closeRunNow } from './close-run-now';
+import { closeRunOnLeave } from './close-run-on-leave';
 import { runSession } from './run-session';
 import { setRunClock } from './set-run-clock';
 
@@ -9,7 +9,7 @@ const stopRunClock = async (): Promise<void> => {
   if (runSession.saveTimer === null) return;
   clearInterval(runSession.saveTimer);
   runSession.saveTimer = null;
-  window.removeEventListener('pagehide', closeRunNow);
+  window.removeEventListener('pagehide', closeRunOnLeave);
   disarmRunEvents();
   await runSession.queue;
   setRunClock(false);
