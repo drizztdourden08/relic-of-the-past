@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { normalizeRandomizerOptions } from '@rotp/randomizer';
+import { FOUR_SWORD_PALACE_KEY, normalizeRandomizerOptions } from '@rotp/randomizer';
 import type { CreateProfileOptions } from '@app/profiles/types';
 import type { ApConnect } from '@app/launch-flags/ap-connect/ap-connect.type';
 import { runCreateProfileFlow } from '@app/views/GameSession/behavior/create-profile-flow';
@@ -16,12 +16,15 @@ const createOnlineProfile = async (active: Profile, name: string, connect: ApCon
     return null;
   }
   const { slotData } = probe;
+  const base = baseOptionsOf(active, name);
+  const options = normalizeRandomizerOptions({ schema: OPTIONS_SCHEMA, values: slotData.options });
   const opts: CreateProfileOptions = {
-    ...baseOptionsOf(active, name),
+    ...base,
+    initialConfig: { ...base.initialConfig, extraDungeon: options.values[FOUR_SWORD_PALACE_KEY] === true },
     randomizer: {
       mode: 'online',
       seed: slotData.seed ?? connect.slot,
-      options: normalizeRandomizerOptions({ schema: OPTIONS_SCHEMA, values: slotData.options }),
+      options,
       serverUrl,
       slotName: connect.slot,
       ...(connect.password === null ? {} : { password: connect.password }),
