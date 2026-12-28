@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { isBag } from '@app/hud-layout-editing/field-values';
-import { SchemaField } from './SchemaField';
+import { SchemaField } from './sub-components/SchemaField';
 import { FIELD_CONTROLS } from './SchemaFields.constants';
 import type { SchemaFieldsProps } from './SchemaFields.type';
 

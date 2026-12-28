@@ -2,8 +2,8 @@
 import { use } from 'react';
 import { wholeMark } from '@app/hud-layout-editing/part-edits';
 import { PartSlotsContext, SlotNestedContext } from '@app/hud-layout-editing/part-slots';
-import { BoundSlot } from './BoundSlot';
-import { OpenSlot } from './OpenSlot';
+import { BoundSlot } from './sub-components/BoundSlot';
+import { OpenSlot } from './sub-components/OpenSlot';
 import type { InputSlotProps } from './InputSlot.type';
 
 const InputSlot = (props: InputSlotProps) => {

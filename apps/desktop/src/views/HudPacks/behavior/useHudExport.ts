@@ -7,7 +7,7 @@ import { RHUD_EXTENSION, layoutRefsOf, slugHudPackId } from '@rotp/packs';
 import { exportHud } from '@app/hud/hud-pack-actions';
 import { FIRST_VERSION } from '../HudPacks.constants';
 import type { HudPacksCheckedProps } from '../HudPacks.type';
-import { rowsLeft } from '../ship-list';
+import { rowsLeft } from './rows-left';
 import { factsRow } from './facts-row';
 import { useShipFixes } from './useShipFixes';
 import { useTask } from './useTask';

@@ -8,7 +8,11 @@ const usage = {
   rules: ['Mount it inside GameOverlay only; it takes over the menu buttons for as long as it is mounted.'],
   a11y: ['Every line moves with the d-pad or the arrow keys, and the mouse points and clicks the same lines.'],
   tree: { path: ['something over the page', 'a dialog with its own layout'], rule: 'The pause menu when the layout has one.' },
-  example: `import { LayoutMenuView } from '@app/views/LayoutMenuView';\n\nconst Pause = ({ menu }) => <LayoutMenuView menu={menu} />;\n`,
+  example: `import type { ComponentProps } from 'react';
+import { LayoutMenuView } from '@app/views/LayoutMenuView';
+
+const Pause = ({ menu }: ComponentProps<typeof LayoutMenuView>) => <LayoutMenuView menu={menu} />;
+`,
   propsHash: '6127444a273b79a1',
 } satisfies ComponentUsage;
 

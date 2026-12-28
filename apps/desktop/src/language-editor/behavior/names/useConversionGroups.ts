@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { MatchReason } from '@rotp/languages';
 import { useT } from '@drizztdourden08/brock-react';
 import { conversionGroupsOf } from './conversion-groups';
-import type { ConversionGroupsSource } from './useConversionGroups.type';
+import type { ConversionGroupsSource } from './conversion-groups.type';
 
 const useConversionGroups = (source: ConversionGroupsSource) => {
   const { plan, set, names, accept, forms, filter } = source;
