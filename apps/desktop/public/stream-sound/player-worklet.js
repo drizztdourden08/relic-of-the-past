@@ -10,7 +10,13 @@ const LOOP_RATE = 0.05;
 
 const RATIO_LIMIT = 0.005;
 
+const DRIFT_LIMIT = 0.001;
+
+const STEADY_ERROR_SECONDS = 0.02;
+
 const REPORT_SECONDS = 1;
+
+const CUSHION_SECONDS = { step: 0.02, most: 0.2, ease: 0.00002 };
 
 const MILLION = 1e6;
 
@@ -21,7 +27,9 @@ class StreamPlayer extends AudioWorkletProcessor {
     super();
     this.size = Math.ceil(sampleRate * RING_SECONDS);
     this.ring = [new Float32Array(this.size), new Float32Array(this.size)];
-    this.targetFrames = Math.round((targetMs / 1000) * sampleRate);
+    this.baseFrames = Math.round((targetMs / 1000) * sampleRate);
+    this.targetFrames = this.baseFrames;
+    this.cushion = 0;
     this.excessFrames = Math.round(EXCESS_SECONDS * sampleRate);
     this.readAt = 0;
     this.writeAt = 0;
@@ -56,13 +64,14 @@ class StreamPlayer extends AudioWorkletProcessor {
     const seconds = frames / sampleRate;
     this.smoothFill += (this.buffered - this.smoothFill) * Math.min(1, seconds / FILL_SMOOTHING_SECONDS);
     const error = (this.smoothFill - this.targetFrames) / sampleRate;
-    this.integral = clamp(this.integral + LOOP_RATE * LOOP_RATE * error * seconds, RATIO_LIMIT);
+    if (Math.abs(error) < STEADY_ERROR_SECONDS) this.integral = clamp(this.integral + LOOP_RATE * LOOP_RATE * error * seconds, DRIFT_LIMIT);
     return 1 + clamp(2 * LOOP_RATE * error + this.integral, RATIO_LIMIT);
   }
 
   skip(frames) {
     this.readAt = (this.readAt + frames) % this.size;
     this.buffered -= frames;
+    this.smoothFill = this.targetFrames;
   }
 
   render(outputs, ratio, gainEnd) {
@@ -97,13 +106,21 @@ class StreamPlayer extends AudioWorkletProcessor {
   stall() {
     this.isPlaying = false;
     this.smoothFill = this.targetFrames;
-    if (!this.isPaused) this.underruns += 1;
+    if (this.isPaused) return;
+    this.underruns += 1;
+    this.setCushion(this.cushion + CUSHION_SECONDS.step);
+  }
+
+  setCushion(seconds) {
+    this.cushion = Math.max(0, Math.min(CUSHION_SECONDS.most, seconds));
+    this.targetFrames = this.baseFrames + Math.round(this.cushion * sampleRate);
   }
 
   report(frames) {
     this.sinceReport += frames;
     if (this.sinceReport < sampleRate * REPORT_SECONDS) return;
     this.sinceReport = 0;
+    this.setCushion(this.cushion - CUSHION_SECONDS.ease);
     this.port.postMessage({
       underruns: this.underruns,
       bufferedMs: Math.round((this.smoothFill / sampleRate) * 1000),
@@ -116,6 +133,7 @@ class StreamPlayer extends AudioWorkletProcessor {
     if (!this.isPlaying && this.buffered >= this.targetFrames) {
       this.isPlaying = true;
       this.readAt = Math.floor(this.readAt);
+      this.skip(this.buffered - this.targetFrames);
     }
     if (this.isPlaying) this.play(output);
     this.report(output[0].length);
