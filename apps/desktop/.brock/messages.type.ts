@@ -11347,10 +11347,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:msu.title': Record<never, never>;
     'wizards:profile.busy.creating': Record<never, never>;
     'wizards:profile.busy.joining': { percent: string | number };
+    'wizards:profile.buttons.cancel-join': Record<never, never>;
     'wizards:profile.buttons.create': Record<never, never>;
     'wizards:profile.none': Record<never, never>;
     'wizards:profile.preset.enhanced': Record<never, never>;
     'wizards:profile.preset.vanilla': Record<never, never>;
+    'wizards:profile.problem.join-cancelled': Record<never, never>;
     'wizards:profile.problem.no-name': Record<never, never>;
     'wizards:profile.problem.no-rom': Record<never, never>;
     'wizards:profile.profile.language': Record<never, never>;
