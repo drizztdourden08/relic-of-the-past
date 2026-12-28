@@ -14,7 +14,8 @@
  * player for 0x60 frames. The room flashes white (0x081251D0), the player holds the sword up,
  * and 0x225 frames later the screen goes dark and the cartridge leaves for its own ending
  * (gba_ending.c). The room is marked as beaten (its room word, bit 0x8000) either way. Where the
- * ending does not play, GbaAlttp_Ending_PlaysAfterWin says so, the player is free again instead.
+ * ending does not play, GbaAlttp_Ending_PlaysAfterWin says so, the player is free again instead:
+ * the door he came through opens and the dungeon's music comes back.
  */
 enum {
   kBossBeaten = 0x8000,
@@ -107,6 +108,8 @@ static void Flash(int k) {
     return;
   if (!GbaAlttp_Ending_PlaysAfterWin()) {
     EndFight(k);
+    Dung_TagRoutine_TrapdoorsUp();
+    music_control = GbaAlttp_DungeonMusic();
     return;
   }
   if (INIDISP_copy != 0) {

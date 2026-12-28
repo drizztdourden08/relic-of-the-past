@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_dark_link_internal.h"
 
+#include "src/dungeon.h"
 #include "src/misc.h"
 
 /**
@@ -20,6 +21,7 @@ enum {
   kChargeWatchFull = 0x30,
   kOamPieces = 20,
   kIntroTimer = 0x30,
+  kRoomBeaten = 0x8000,
 };
 
 typedef void DarkLinkState(int k);
@@ -81,8 +83,7 @@ static void Prepare(int k) {
 }
 
 void GbaAlttp_Sprite_F6_Init(int k) {
-  bool beaten = (dung_savegame_state_bits & 0x8000) != 0;
-  if (beaten || GbaDarkLink_Tables() == NULL) {
+  if (GbaDarkLink_Tables() == NULL) {
     sprite_state[k] = 0;
     return;
   }
@@ -112,11 +113,24 @@ static void ShakeRoom(int k) {
   bg1_y_offset = dl_shake(k) == 1 ? 0 : (dl_shake(k) & 1 ? 1 : -1);
 }
 
+/** The room is entered again after the win: the door behind the player opens and nobody comes. */
+static bool LeaveBeatenRoom(int k) {
+  if (dl_state(k) != kDl_Intro || !(dung_savegame_state_bits & kRoomBeaten))
+    return false;
+  if (!Sprite_ReturnIfInactive(k)) {
+    Dung_TagRoutine_TrapdoorsUp();
+    sprite_state[k] = 0;
+  }
+  return true;
+}
+
 void GbaAlttp_Sprite_F6_Main(int k) {
   if (GbaDarkLink_Tables() == NULL || GbaAlttp_HostedSpriteRecord(kDarkLinkType) == NULL) {
     sprite_state[k] = 0;
     return;
   }
+  if (LeaveBeatenRoom(k))
+    return;
   if (!dl_hidden(k))
     GbaDarkLink_Draw(k);
   GbaDarkLink_DrawScene(k);
