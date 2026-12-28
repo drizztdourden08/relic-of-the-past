@@ -10,6 +10,7 @@ export {
   extractPalaceSnes4bppTiles,
   extractPalaceSpritePalettes,
   extractRoomTilePatches,
+  extractSpritePaletteSets,
 } from './graphics-source';
 export {
   extractEntityHandlerTable,

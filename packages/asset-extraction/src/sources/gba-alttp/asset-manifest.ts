@@ -8,7 +8,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomSecrets', description: 'Per-room native secret/item spawn list, sentinel-terminated.' },
   { name: 'kGbaPalaceBgGfxSnes4bpp', description: 'Background tile graphics, converted to SNES planar 4bpp.' },
   { name: 'kGbaPalacePaletteIds', description: 'Distinct background palette ids referenced by any palace room.' },
-  { name: 'kGbaPalaceBgPalettes', description: 'Background palette color data, one entry per id above.' },
+  { name: 'kGbaPalaceBgPalettes', description: 'Per room: the background palette colours, then the three sprite palette set numbers of the room header palette.' },
   { name: 'kGbaPalaceEnemyBlocksets', description: 'Enemy blockset id per sprite tileset.' },
   { name: 'kGbaPalaceSpriteTilesets', description: 'Sprite sheet id list per enemy tileset.' },
   { name: 'kGbaPalaceSpriteSheetIds', description: 'Native sheet id per extracted sprite sheet.' },
