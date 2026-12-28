@@ -6,4 +6,4 @@ type PersonSheet = SheetChars & { sheet: number; palette: string };
 
 type PersonTargetSpec = Omit<SpriteTargetRecord, 'cells' | 'item'> & { sheets: PersonSheet[] };
 
-export type { PersonSheet, PersonTargetSpec };
+export type { PersonTargetSpec };
