@@ -124,6 +124,7 @@
   "impact.note.unused": "未使用",
   "impact.note.unshuffled": "シャッフルなし",
   "archipelago.not-allowed": "Archipelago を使うには、コントリビュート設定で試験的機能を有効にする必要があります",
+  "notice.refused.palace-off": "このスロットには「フォーソードの神殿」が含まれていますが、このプロファイルでは「追加ダンジョン」がオフです。GBAの設定で「追加ダンジョン」をオンにし、「オリジナルセーフ」はオフのまま、ゲームを起動し直してください。",
   "range.from-to": "{low}～{high}",
   "pond.name.capacity": "ハイリアの妖精",
   "pond.name.wishing": "滝の妖精",

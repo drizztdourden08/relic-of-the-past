@@ -124,6 +124,7 @@
   "impact.note.unused": "not used",
   "impact.note.unshuffled": "not shuffled",
   "archipelago.not-allowed": "Archipelago requires Experimental Features in Contributing settings",
+  "notice.refused.palace-off": "This slot includes the Palace of the Four Sword, but Extra Dungeon is off in this profile. Turn Extra Dungeon on in the GBA settings, leave Vanilla Safe off, then start the game again.",
   "range.from-to": "{low} to {high}",
   "pond.name.capacity": "Hylia Fairy",
   "pond.name.wishing": "Waterfall Fairy",

@@ -124,6 +124,7 @@
   "impact.note.unused": "sin usar",
   "impact.note.unshuffled": "sin mezclar",
   "archipelago.not-allowed": "Archipelago requiere las funciones experimentales en los ajustes de colaboración",
+  "notice.refused.palace-off": "Este slot incluye el Palacio de la Espada Cuádruple, pero la opción Mazmorra extra está desactivada en este perfil. Actívala en los ajustes de GBA, deja Original seguro desactivado y vuelve a iniciar el juego.",
   "range.from-to": "de {low} a {high}",
   "pond.name.capacity": "Hada de Hylia",
   "pond.name.wishing": "Hada de la Cascada",
