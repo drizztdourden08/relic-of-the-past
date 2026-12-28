@@ -741,6 +741,7 @@ int GameHook_PitFallViewModule(int effectiveModule);
 
 // ─── Game-over view and wide iris (view_gates.c, iris_wide.c): game_over_view.h ───
 #include "game_over_view.h"
+#include "south_rows.h"  // south_rows.c, scroll_both_areas.c
 
 // ─── The opening story's view budget (attract_view.c): attract_view.h ───
 #include "attract_view.h"
