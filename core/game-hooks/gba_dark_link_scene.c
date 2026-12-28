@@ -33,6 +33,7 @@ void GbaDarkLink_WinScene(int k) {
     return;
   dung_savegame_state_bits |= kBossBeaten;
   flag_block_link_menu = 0;
+  GbaDarkLink_GiveRoomColoursBack();
   sprite_state[k] = 0;
 }
 

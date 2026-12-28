@@ -61,6 +61,7 @@ static void KeepLastHealthPoint(int k) {
 }
 
 static void Prepare(int k) {
+  GbaDarkLink_ForgetRoomColours();
   const uint8 *record = GbaAlttp_HostedSpriteRecord(kDarkLinkType);
   GbaAlttp_KeepHostedSpriteProperties(k, record);
   sprite_flags3[k] = 0;

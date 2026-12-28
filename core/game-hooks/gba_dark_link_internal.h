@@ -129,6 +129,9 @@ void GbaDarkLink_Counter(int k);
 void GbaDarkLink_WinScene(int k);
 
 void GbaDarkLink_Draw(int k);
+void GbaDarkLink_ShowColours(int k);
+void GbaDarkLink_ForgetRoomColours(void);
+void GbaDarkLink_GiveRoomColoursBack(void);
 void GbaDarkLink_DrawScene(int k);
 
 #endif  // ZELDA3_GBA_DARK_LINK_INTERNAL_H_

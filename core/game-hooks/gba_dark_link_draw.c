@@ -30,8 +30,6 @@ enum {
   kSecondPageFlag = 0x01,
   kPaletteBits = 0x0e,
   kBigPiece = 0x02,
-  kFirstObjRow = 0x80,
-  kPaletteBytes = 0x20,
   kDrawLift = 4,
   kHideDebugBytes = 6,
   kSwordButton = 0x80,
@@ -123,18 +121,6 @@ static void CopyFrameTiles(void) {
   CopyTiles(0x4190, g_ram + dma_source_addr_13, 0x40);
 }
 
-// The one in the room keeps its colours while it spins out, though the count has moved on.
-static void ShowColours(int k) {
-  uint8 shown = dl_phase(k) - (dl_state(k) == kDl_Defeat ? 1 : 0);
-  const uint8 *colours = GbaDarkLink_Tables() + kDlTab_Palettes +
-                         (shown < kDarkLinkPhases ? shown : kDarkLinkLastPhase) * kPaletteBytes;
-  if (memcmp(main_palette_buffer + kFirstObjRow, colours, kPaletteBytes) == 0)
-    return;
-  memcpy(main_palette_buffer + kFirstObjRow, colours, kPaletteBytes);
-  memcpy(aux_palette_buffer + kFirstObjRow, colours, kPaletteBytes);
-  flag_update_cgram_in_nmi = 1;
-}
-
 static void HidePiece(OamEnt *oam) {
   oam->y = kHiddenY;
   g_oam_y_high[oam - oam_buf] = kOamY_Stock;
@@ -165,7 +151,7 @@ void GbaDarkLink_Draw(int k) {
   if ((uint16)(base_x + kOnScreenMargin) >= kOnScreenSpan ||
       (uint16)(base_y + kOnScreenMargin) >= kOnScreenSpan)
     return;
-  ShowColours(k);
+  GbaDarkLink_ShowColours(k);
   KeepPlayer();
   PosePlayerAsBoss(k);
   memset(bytewise_extended_oam, kUnwritten, kOamSlots);
