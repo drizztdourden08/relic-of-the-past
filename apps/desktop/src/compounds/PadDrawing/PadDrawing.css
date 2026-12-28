@@ -1,0 +1,95 @@
+/* @layer renderer-components @kind style */
+.pad-drawing {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+}
+
+.pad-drawing__art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.pad-drawing__outline {
+  fill: none;
+  stroke: var(--c-controller-line);
+  stroke-width: var(--border-width-thick);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pad-drawing__halo {
+  fill: var(--c-primary);
+  opacity: 0;
+}
+
+.pad-drawing [data-lit] > .pad-drawing__halo {
+  opacity: 1;
+}
+
+.pad-drawing__depth {
+  fill: var(--c-primary);
+}
+
+.pad-drawing__ring {
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: var(--border-width-thin);
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.pad-drawing [data-lit] > .pad-drawing__ring {
+  opacity: 1;
+}
+
+.pad-drawing__blank {
+  fill: none;
+  stroke: var(--c-text-muted);
+  stroke-width: var(--border-width-thin);
+  vector-effect: non-scaling-stroke;
+}
+
+.pad-drawing__well {
+  fill: var(--c-bg);
+  stroke: var(--c-controller-line);
+  stroke-width: var(--border-width-thick);
+  vector-effect: non-scaling-stroke;
+}
+
+.pad-drawing__cap {
+  fill: var(--c-text);
+}
+
+.pad-drawing [data-lit] > .pad-drawing__cap {
+  fill: var(--c-primary);
+}
+
+.pad-drawing__mark {
+  fill: var(--c-bg);
+  font-weight: var(--weight-semi);
+}
+
+.pad-drawing__extra {
+  fill: none;
+  stroke: var(--c-controller-line);
+  stroke-width: var(--border-width-thin);
+  vector-effect: non-scaling-stroke;
+}
+
+.pad-drawing__extra-name {
+  fill: var(--c-text-dim);
+  font-size: calc(11 * var(--size-1));
+  font-weight: var(--weight-semi);
+}
+
+.pad-drawing [data-lit] > .pad-drawing__extra {
+  fill: var(--c-primary);
+  stroke: var(--c-primary);
+}
+
+.pad-drawing [data-lit] > .pad-drawing__extra-name {
+  fill: var(--c-bg);
+}

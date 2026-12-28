@@ -2,6 +2,7 @@
 import batteryIcon from '@iconify-icons/lucide/battery-medium';
 import bookIcon from '@iconify-icons/lucide/book-open';
 import cameraIcon from '@iconify-icons/lucide/camera';
+import gamepadIcon from '@iconify-icons/lucide/gamepad-2';
 import keyboardIcon from '@iconify-icons/lucide/keyboard';
 import listIcon from '@iconify-icons/lucide/list';
 import personIcon from '@iconify-icons/lucide/person-standing';
@@ -44,6 +45,10 @@ const MENU_PIECES: readonly MenuPiece[] = [
   {
     id: 'snapshot', icon: cameraIcon, label: 'hud-editing:toolbar.snapshot', hint: 'hud-editing:toolbar.snapshot.hint',
     make: () => newFilling({ type: 'snapshot' }),
+  },
+  {
+    id: 'controller', icon: gamepadIcon, label: 'hud-editing:toolbar.controller', hint: 'hud-editing:toolbar.controller.hint',
+    make: () => newElement({ type: 'controller', color: LINK_COLOR }),
   },
 ];
 

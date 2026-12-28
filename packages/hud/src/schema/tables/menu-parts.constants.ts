@@ -32,6 +32,10 @@ const LINK_PART: HudElementTable['link'] = {
     width: { type: 'value', group: 'content', required: true, min: 0, default: 1, label: { key: 'hud:schema.link.width' } },
     bend: { type: 'choice', group: 'content', choices: HUD_LINK_BENDS, label: { key: 'hud:schema.link.bend' } },
     dot: { type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.link.dot' } },
+    slot: {
+      type: 'value', group: 'content', min: 1, label: { key: 'hud:schema.link.slot' },
+      note: { key: 'hud:schema.link.slot.note' },
+    },
   },
 };
 
@@ -71,7 +75,23 @@ const HERO_PART: HudElementTable['hero'] = {
   },
 };
 
-const MENU_PARTS: Pick<HudElementTable, 'page' | 'link' | 'bar' | 'hero' | 'snapshot'> = {
+const CONTROLLER_PART: HudElementTable['controller'] = {
+  family: 'menu',
+  label: { key: 'hud:schema.part.controller' },
+  note: { key: 'hud:schema.part.controller.note' },
+  fields: {
+    color: {
+      type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.state.color' },
+    },
+    lit: {
+      type: 'paint', group: 'content', label: { key: 'hud:schema.controller.lit' },
+      note: { key: 'hud:schema.controller.lit.note' },
+    },
+    width: { type: 'value', group: 'content', min: 0, label: { key: 'hud:schema.link.width' } },
+  },
+};
+
+const MENU_PARTS: Pick<HudElementTable, 'page' | 'link' | 'bar' | 'hero' | 'snapshot' | 'controller'> = {
   page: {
     family: 'menu',
     label: { key: 'hud:schema.part.page' },
@@ -86,6 +106,7 @@ const MENU_PARTS: Pick<HudElementTable, 'page' | 'link' | 'bar' | 'hero' | 'snap
   link: LINK_PART,
   bar: BAR_PART,
   hero: HERO_PART,
+  controller: CONTROLLER_PART,
   snapshot: {
     family: 'menu',
     label: { key: 'hud:schema.part.snapshot' },
