@@ -1,7 +1,7 @@
 /* @layer tests @kind test */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { backoffDelay, refusalText } from '@drizztdourden08/brock-randomizer/archipelago';
-import { AP_GAME } from '@rotp/randomizer';
+import { AP_GAME, AP_WORLD_VERSION } from '@rotp/randomizer';
 import { ROOM_MISMATCH, createOnlineClient, roomHashOf } from './ap-protocol-harness';
 import { createFakeServer } from './ap-fake-server';
 import { createFakeCore } from './ap-fake-core';
@@ -28,7 +28,7 @@ const makeRoom = (overrides: Partial<FakeRoom> = {}): FakeRoom => ({
   missing: [1],
   players: [{ team: 0, slot: 1, alias: 'Link', name: 'Link' }, { team: 0, slot: 2, alias: 'Zelda', name: 'Zelda' }],
   slotInfo: { 1: { name: 'Link', game: OWN, type: 1, group_members: [] } },
-  slotData: { worldVersion: '0.1.0', options: {}, medallions: { mire: 'Ether', turtleRock: 'Quake' }, deathLink: false },
+  slotData: { worldVersion: AP_WORLD_VERSION, options: {}, medallions: { mire: 'Ether', turtleRock: 'Quake' }, deathLink: false },
   placements: { 1: { item: 101, location: 1, player: 1, flags: 0 } },
   refusedUrls: new Set(),
   seedName: 'seed-A',

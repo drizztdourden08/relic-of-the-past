@@ -2311,6 +2311,7 @@ void Text_LoadCharacterBuffer() {  // 8ec4e2
   MemBlk dictionary = FindIndexInMemblk(g_zenv.dialogue_blk, 0);
   MemBlk dialogue = FindIndexInMemblk(g_zenv.dialogue_blk, 1);
   MemBlk text_str = FindIndexInMemblk(dialogue, dialogue_message_index);
+  GbaAlttp_ServeDialogueText(&text_str);
   const uint8 *src = text_str.ptr, *src_end = src + text_str.size, *src_org = src;
   uint8 *dst = messaging_text_buffer;
   while (src < src_end) {

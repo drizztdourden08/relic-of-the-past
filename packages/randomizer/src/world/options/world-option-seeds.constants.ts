@@ -2,6 +2,8 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DARK_ROOM_OPTION_SEEDS } from '../dark-rooms/dark-room-options.constants';
 import { STORY_GATE_OPTION_SEEDS } from '../story-gates/story-gate-options.constants';
+import { DIGGING_GAME_KEY } from '../digging-game/digging-game.constants';
+import { FOUR_SWORD_PALACE_KEY } from '../four-sword-palace/four-sword-palace.constants';
 import { FLUTE_DIG_SPOT_KEY } from '../flute-dig-spot/flute-dig-spot.constants';
 import { DUNGEON_ITEM_CHOICES, SMALL_KEY_CHOICES } from './option-choice-sets.constants';
 import { optionChoices } from './option-choices';
@@ -77,6 +79,28 @@ const WORLD_OPTION_SEEDS: readonly OptionSeed[] = [
     key: FLUTE_DIG_SPOT_KEY,
     displayName: msg('randomizer-world:option.flute_dig_spot'),
     group: 'world',
+    kind: 'toggle',
+    implementation: 'active',
+    sourceDefault: false,
+    baseline: false,
+    locked: false,
+    synthetic: true,
+  },
+  {
+    key: DIGGING_GAME_KEY,
+    displayName: msg('randomizer-world:option.digging_game_shuffle'),
+    group: 'world',
+    kind: 'toggle',
+    implementation: 'active',
+    sourceDefault: false,
+    baseline: false,
+    locked: false,
+    synthetic: true,
+  },
+  {
+    key: FOUR_SWORD_PALACE_KEY,
+    displayName: msg('randomizer-world:option.four_sword_palace'),
+    group: 'scope',
     kind: 'toggle',
     implementation: 'active',
     sourceDefault: false,

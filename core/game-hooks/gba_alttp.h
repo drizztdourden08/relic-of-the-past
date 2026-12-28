@@ -162,5 +162,16 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 // The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
+// Dialogue the base game has no entry for is served from the second cartridge's own text. A
+// request the base set answers, and every request without the extra dungeon, is left alone.
+void GbaAlttp_ServeDialogueText(MemBlk *text);
+
+// The extra dungeon's gatekeeper takes over the story seller's two routines inside that
+// dungeon. Each returns false, having done nothing, everywhere else.
+bool GbaAlttp_GatekeeperPrep(int k);
+bool GbaAlttp_GatekeeperMain(int k);
+
+// Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
+void GbaAlttp_ShowNameCard(void);
 
 #endif

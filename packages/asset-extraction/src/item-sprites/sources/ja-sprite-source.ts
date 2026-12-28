@@ -3,7 +3,7 @@ import { readSheetPointer } from '../../screens/read-sheet-pointers';
 import type { RomData } from '../../rom/rom-types';
 import { createSnesSpriteSource } from './create-snes-sprite-source';
 import { JA_REV1_SPRITE_ADDRESSES } from './ja-rev1';
-import { JA_V1_0_SPRITE_ADDRESSES } from './ja-v1.0';
+import { JA_V1_0_SPRITE_ADDRESSES } from './ja-v1-0';
 import { SPRITE_PALETTE_ADDRESSES } from './sprite-source.constants';
 import type { SpriteSource } from './sprite-source.type';
 

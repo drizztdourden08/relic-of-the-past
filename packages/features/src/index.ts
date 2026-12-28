@@ -30,4 +30,5 @@ export type {
 } from './settings/touch-controls-settings.type';
 export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
+export { extraDungeonOn } from './settings/extra-dungeon-on';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';

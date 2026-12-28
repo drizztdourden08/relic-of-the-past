@@ -13,7 +13,7 @@ const languageValue = (language: string | null | undefined, languages: ReadonlyA
 };
 
 const profileRows = (
-  { name, rom, preset, language, msuPack }: ProfileWizardValues,
+  { name, rom, preset, language, msuPack, palace }: ProfileWizardValues,
   languages: ReadonlyArray<ProfileLanguage>,
   t: I18n['t'],
 ): FactsPanelFact[] => [
@@ -22,6 +22,7 @@ const profileRows = (
   { label: t('wizards:profile.rows.preset'), value: presetOptions(t).find((option) => option.value === preset)?.label ?? preset },
   { label: t('wizards:profile.rows.language'), value: languageValue(language, languages, t) },
   { label: t('wizards:profile.rows.msu'), value: msuPack || t('wizards:profile.none') },
+  { label: t('wizards:profile.rows.palace'), value: palace ? t('wizards:profile.palace.label') : t('wizards:profile.none') },
 ];
 
 export { profileRows };

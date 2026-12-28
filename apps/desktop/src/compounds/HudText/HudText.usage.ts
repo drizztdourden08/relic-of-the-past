@@ -13,7 +13,7 @@ import { HudText } from '@app/compounds/HudText';
 
 const Mounted = (props: ComponentProps<typeof HudText>) => <HudText {...props} />;
 `,
-  propsHash: 'f306e42a23640f22',
+  propsHash: '2ecf27e47529db37',
 } satisfies ComponentUsage;
 
 export { usage };

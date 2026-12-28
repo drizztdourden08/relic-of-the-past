@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
+import { extraDungeonOn } from '@rotp/features';
 import { liveHidesOf } from './live-hides-of';
 import { liveSettingsState } from './live-settings-state';
 import { toMasterVolume } from './to-master-volume';
@@ -16,7 +17,7 @@ const primeLiveSettings = (settings: GameSettings): void => {
   state.masterVolume = toMasterVolume(settings);
   state.musicVol = toWasmVolume(settings.musicVolume, settings.musicMuted);
   state.sfxVol = toWasmVolume(settings.sfxVolume, settings.sfxMuted);
-  state.extraDungeon = Boolean(settings.extraDungeon);
+  state.extraDungeon = extraDungeonOn(settings);
 };
 
 export { primeLiveSettings };

@@ -6,9 +6,9 @@ import { applyProfilePreset } from '@app/views/DataManager/sub-components/profil
 import type { CreateContext, ProfileWizardValues } from '../ProfileCreateWizard.type';
 
 const createProfileFromValues = async (values: ProfileWizardValues, context: CreateContext): Promise<CreateOutcome> => {
-  const { name, rom, preset, language, msuPack } = values;
+  const { name, rom, preset, language, msuPack, palace } = values;
   const { experimental, modules, onCreateProfile } = context;
-  const overrides = applyProfilePreset(preset);
+  const overrides = { ...applyProfilePreset(preset), extraDungeon: palace };
   const opts: CreateProfileOptions = {
     name: name.trim(),
     romFile: rom,

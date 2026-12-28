@@ -80,9 +80,9 @@ The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's
 ```text
 accessibility allow_collect beemizer_total_chance beemizer_trap_chance big_key_shuffle blue_clock_time
 boss_shuffle bush_shuffle compass_shuffle countdown_start_time dark_room_light_required death_link
-difficulty_heart_cap dungeon_prize_shuffle enemy_damage enemy_health enemy_shuffle entrance_shuffle
-entrance_shuffle_seed glitch_boots glitches_required goal green_clock_time hints include_npc_checks
-include_world_items key_drop_shuffle killable_thieves map_shuffle misery_mire_medallion mode
+difficulty_heart_cap digging_game_shuffle dungeon_prize_shuffle enemy_damage enemy_health enemy_shuffle
+entrance_shuffle entrance_shuffle_seed flute_dig_spot four_sword_palace glitch_boots glitches_required goal green_clock_time
+hints include_npc_checks include_world_items key_drop_shuffle killable_thieves map_shuffle misery_mire_medallion mode
 plando_connections pot_shuffle red_clock_time restrict_dungeon_item_on_boss retro_arrow_cost_silver
 retro_arrow_cost_wood retro_bow retro_caves scams shop_item_slots shop_price_bottle shop_price_modifier
 shop_shuffle_mode shop_slot_depth shuffle_prizes small_key_shuffle start_inventory_from_pool tile_shuffle
@@ -90,7 +90,9 @@ timer triforce_pieces_available triforce_pieces_extra triforce_pieces_mode trifo
 triforce_pieces_required turtle_rock_medallion
 ```
 
-Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`). One option of the app is not in the slot data: `flute_dig_spot` works in local seeds only.
+Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`).
+
+A randomizer change works the same in a local seed, in an Archipelago room and in an Archipelia room. An option that draws something from the seed (`flute_dig_spot`, `digging_game_shuffle`) sends only its own value and the `seed`. The app draws the result from those two on both sides, through `seedTwistsOf` (`packages/randomizer/src/world/seed-twists/`).
 
 **`--lobby-join`** uses an Archipelia profile, picked the same way as for `--ap-connect`: `--profile-name=NAME` names it exactly; without that the active profile when it is an Archipelia profile, otherwise the one called `RotP-` plus the first four characters of the lobby code. A missing profile is created and joins the lobby through the code the profile form runs. Its name is also its slot name, so it must be a valid slot name (at most 16 characters, no braces). The lobby's `lobby.info` reply fixes the server, code and Archipelago build; it carries no per-slot options, so a created profile starts from the form's default options. The host and port are the lobby's, and the code is the eight-character lobby code, written with or without its dash. The port is optional and defaults to the lobby port. The launch waits (up to 15 minutes) for the lobby to start its room; when that happens the profile becomes an online profile for the room, and the game boots connected to it. A profile that already joined this lobby (same server and code) resumes its saved membership instead of joining again, also after the room started, so a relaunch with the same `--lobby-join` rejoins the same session; a profile that belongs to another lobby stops the launch with the reason. A relaunch without `--lobby-join` resumes the membership too, and the game reconnects to the room the profile points at. `--ap-connect` and `--lobby-join` cannot be combined, and neither boots the game by itself: add `--auto-state=NAME` or `--auto-start` (without one, `--lobby-join` only joins and waits).
 

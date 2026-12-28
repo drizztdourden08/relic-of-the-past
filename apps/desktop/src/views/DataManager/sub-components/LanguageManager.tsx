@@ -7,7 +7,7 @@ import { CreateListPane } from '@app/compounds/CreateListPane';
 import { useCreateFlow } from '@app/hooks/useCreateFlow';
 import { useInstalledKind } from '@app/hooks/useInstalledKind';
 import { installedOriginOf, uninstallNoticeOf, useConfirmUninstall } from '@app/views/InstalledOriginBar';
-import { LanguageCreateWizard } from './language-manager/LanguageCreateWizard';
+import { LanguageCreateWizard } from './LanguageCreateWizard';
 import { useLanguageDelete } from './language-manager/useLanguageDelete';
 import { useLanguageManagerDisplay } from './language-manager/useLanguageManagerDisplay';
 import { useLanguageSets } from './language-manager/useLanguageSets';
@@ -17,7 +17,7 @@ import { useNewNamesPack } from './language-manager/useNewNamesPack';
 import type { LanguageManagerProps } from './LanguageManager.type';
 import { LanguageEditor } from '../../../language-editor';
 import { LanguageSetList } from './LanguageSetList';
-import { NamesPackPage } from './NamesPackPage';
+import { NamesPackPage } from '../../NamesPackPage';
 import { NamesPackPane } from './NamesPackPane';
 
 const LanguageManager = (props: LanguageManagerProps) => {

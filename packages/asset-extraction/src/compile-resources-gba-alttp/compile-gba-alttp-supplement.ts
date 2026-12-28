@@ -8,6 +8,7 @@ import {
   GbaAlttpDungeonSource,
   extractDungeonSpriteGraphics,
   extractEntityHandlerTable,
+  extractGatekeeper,
   extractRoomTagHandlerTable,
   extractGbaAlttpText,
   extractPalaceSnes4bppTiles,
@@ -17,6 +18,7 @@ import { assertEnemySheetNumbering } from './assert-enemy-sheet-numbering';
 import { encodePortText } from './encode-port-text';
 import { bossBuilders } from './supplement-builders/boss-builders';
 import { graphicsBuilders } from './supplement-builders/graphics-builders';
+import { questBuilders } from './supplement-builders/quest-builders';
 import { roomBuilders } from './supplement-builders/room-builders';
 import type { SupplementContext } from './supplement-builders/supplement-builders.type';
 import { textBuilders } from './supplement-builders/text-builders';
@@ -39,9 +41,11 @@ const supplementContext = (rom: GbaRomReader, snes: RomData): SupplementContext 
     spritePalettes: extractPalaceSpritePalettes(rom),
     bgTiles: extractPalaceSnes4bppTiles(rom),
     text,
-    portText: encodePortText(text.map(message => message.plainText)),
+    portText: encodePortText(text, 'us'),
+    portTextEu: encodePortText(text, 'eu'),
     handlers: extractEntityHandlerTable(rom),
     roomTagHandlers: extractRoomTagHandlerTable(rom),
+    gatekeeper: extractGatekeeper(rom),
   };
   assertBlocksetIdentity(snes, context.bgTiles);
   assertEnemySheetNumbering(snes, spriteGraphics.sheets);
@@ -55,6 +59,7 @@ const compileGbaAlttpSupplement = (rom: GbaRomReader, snes: RomData): Buffer => 
     ...graphicsBuilders(context),
     ...textBuilders(context),
     ...bossBuilders(context),
+    ...questBuilders(context),
   };
 
   if (Object.keys(builders).length !== GBA_ALTTP_ASSET_MANIFEST.length) {

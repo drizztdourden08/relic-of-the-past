@@ -12,6 +12,8 @@ const BASE: RandomizerOptionChoices = {
   includeWorldItems: false,
   shufflePrizes: false,
   fluteDigSpot: false,
+  diggingGame: false,
+  fourSwordPalace: false,
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
   smallKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.smallKey,
   compassShuffle: DEFAULT_DUNGEON_ITEM_SETTING.compass,

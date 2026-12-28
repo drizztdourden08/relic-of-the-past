@@ -5,7 +5,8 @@ import { Button, Icon } from '@drizztdourden08/tessera/primitives';
 import { ExportHudDialog } from './sub-components/ExportHudDialog';
 import { ImportedHudsDialog } from './sub-components/ImportedHudsDialog';
 import { ShipListDialog } from './sub-components/ShipListDialog';
-import { rowsLeft, useShipRows } from './ship-list';
+import { rowsLeft } from './behavior/rows-left';
+import { useShipRows } from './behavior/useShipRows';
 import type { HudPacksPanel, HudPacksProps } from './HudPacks.type';
 
 const HudPacks = (props: HudPacksProps) => {

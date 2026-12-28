@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
+import { extraDungeonOn } from '@rotp/features';
 import { pushTurboSpeed } from '../turbo';
 import type { EmscriptenModule } from '../types';
 import { callIfExported } from './call-if-exported';
@@ -27,8 +28,8 @@ const pushDisplaySwitches = (mod: EmscriptenModule, settings: GameSettings): voi
     mod.ccall('WasmSetPauseHidden', null, ['number'], [state.pauseHidden ? 1 : 0]);
   });
   callIfExported(() => {
-    state.extraDungeon = Boolean(settings.extraDungeon);
-    mod.ccall('WasmSetExtraDungeonEnabled', null, ['number'], [settings.extraDungeon ? 1 : 0]);
+    state.extraDungeon = extraDungeonOn(settings);
+    mod.ccall('WasmSetExtraDungeonEnabled', null, ['number'], [state.extraDungeon ? 1 : 0]);
   });
 };
 

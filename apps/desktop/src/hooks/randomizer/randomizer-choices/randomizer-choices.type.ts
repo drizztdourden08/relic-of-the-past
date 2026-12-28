@@ -15,6 +15,8 @@ interface RandomizerOptionChoices {
   shopPrices: Readonly<Record<string, OptionValue>>;
   shufflePrizes: boolean;
   fluteDigSpot: boolean;
+  diggingGame: boolean;
+  fourSwordPalace: boolean;
   capacityEnabled: boolean;
   capacity: CapacityProfile;
   capacityProgressive: boolean;

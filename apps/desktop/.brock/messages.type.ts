@@ -6753,6 +6753,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.crystals_needed_for_ganon': Record<never, never>;
     'randomizer-world:desc.crystals_needed_for_gt': Record<never, never>;
     'randomizer-world:desc.death_link': Record<never, never>;
+    'randomizer-world:desc.digging_game_shuffle': Record<never, never>;
     'randomizer-world:desc.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:desc.enemy_damage': Record<never, never>;
     'randomizer-world:desc.enemy_health': Record<never, never>;
@@ -6760,6 +6761,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.entrance_shuffle': Record<never, never>;
     'randomizer-world:desc.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:desc.flute_dig_spot': Record<never, never>;
+    'randomizer-world:desc.four_sword_palace': Record<never, never>;
     'randomizer-world:desc.glitch_boots': Record<never, never>;
     'randomizer-world:desc.glitches_required': Record<never, never>;
     'randomizer-world:desc.goal': Record<never, never>;
@@ -6834,6 +6836,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.compass_shuffle': Record<never, never>;
     'randomizer-world:option.countdown_start_time': Record<never, never>;
     'randomizer-world:option.death_link': Record<never, never>;
+    'randomizer-world:option.digging_game_shuffle': Record<never, never>;
     'randomizer-world:option.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:option.enemy_damage': Record<never, never>;
     'randomizer-world:option.enemy_health': Record<never, never>;
@@ -6841,6 +6844,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.entrance_shuffle': Record<never, never>;
     'randomizer-world:option.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:option.flute_dig_spot': Record<never, never>;
+    'randomizer-world:option.four_sword_palace': Record<never, never>;
     'randomizer-world:option.glitch_boots': Record<never, never>;
     'randomizer-world:option.glitches_required': Record<never, never>;
     'randomizer-world:option.goal': Record<never, never>;
@@ -9965,6 +9969,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-cheats:rules.kill.name': Record<never, never>;
     'views-cheats:rules.unblock.label': Record<never, never>;
     'views-cheats:rules.unblock.name': Record<never, never>;
+    'views-cheats:rules.palace.label': Record<never, never>;
+    'views-cheats:rules.palace.name': Record<never, never>;
+    'views-cheats:palace.off.no-palace': Record<never, never>;
+    'views-cheats:palace.off.no-file': Record<never, never>;
+    'views-cheats:palace.off.unavailable': Record<never, never>;
     'views-cheats:rung.multiplier': { n: string | number };
     'views-cheats:rung.reduction': { n: string | number };
     'views-cheats:rung.ohko': Record<never, never>;
@@ -11351,6 +11360,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.buttons.cancel-join': Record<never, never>;
     'wizards:profile.buttons.create': Record<never, never>;
     'wizards:profile.none': Record<never, never>;
+    'wizards:profile.palace.label': Record<never, never>;
+    'wizards:profile.palace.description': Record<never, never>;
+    'wizards:profile.palace.no-rom': Record<never, never>;
+    'wizards:profile.palace.no-experimental': Record<never, never>;
+    'wizards:profile.palace.vanilla': Record<never, never>;
     'wizards:profile.preset.enhanced': Record<never, never>;
     'wizards:profile.preset.vanilla': Record<never, never>;
     'wizards:profile.problem.join-cancelled': Record<never, never>;
@@ -11366,6 +11380,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.rows.language': Record<never, never>;
     'wizards:profile.rows.msu': Record<never, never>;
     'wizards:profile.rows.name': Record<never, never>;
+    'wizards:profile.rows.palace': Record<never, never>;
     'wizards:profile.rows.preset': Record<never, never>;
     'wizards:profile.rows.rom': Record<never, never>;
     'wizards:profile.steps.profile': Record<never, never>;
