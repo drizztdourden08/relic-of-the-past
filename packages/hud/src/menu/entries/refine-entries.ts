@@ -2,6 +2,7 @@
 import { MAX_REPEAT_COUNT } from '../../data/expand-limits.constants';
 import { resolveValue } from '../../data/resolve-value';
 import { holds } from '../holds';
+import { chosenSort } from '../sorting';
 import { completeEntry } from './complete-entry';
 import type { HudList } from '../../types/hud-interact';
 import type { HudMenuEntry } from '../menu-data.type';
@@ -12,7 +13,7 @@ const chosen = (entries: readonly HudMenuEntry[], only: readonly string[] | unde
 );
 
 const sorted = (list: HudList, entries: HudMenuEntry[], { state, numbers }: MenuGround): HudMenuEntry[] => {
-  const sort = list.sorts?.find(({ id }) => id === state.sorts[list.from]) ?? list.sorts?.[0];
+  const sort = chosenSort(list, state);
   if (!sort) return entries;
   return entries
     .map((entry) => ({

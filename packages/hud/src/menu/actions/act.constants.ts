@@ -3,9 +3,11 @@ import { resolveValue } from '../../data/resolve-value';
 import { findAddress, withFocus } from '../cursor';
 import { pathTo, stepPage, visit } from '../pages';
 import { assign } from './assign';
+import { carry } from './carry';
 import { endAssigning } from './end-assigning';
 import { leave } from './leave';
 import { pick } from './pick';
+import { place } from './place';
 import { stay } from './stay';
 import { stepSort } from './step-sort';
 import { unassign } from './unassign';
@@ -27,7 +29,11 @@ const HANDLERS: Handlers = {
   'step-page': (action, { moment }, { level }) => stay(stepPage(moment, action, level)),
   focus: ({ to }, { moment, view }) => stay(withFocus(moment.state, findAddress(to, view))),
   pick: (_action, { moment }) => pick(moment),
-  assign: ({ slot }, step, { scope }) => assign(step, slot === undefined ? step.slot : resolveValue(slot, scope.numbers)),
+  carry: (_action, { moment }) => carry(moment),
+  place: (_action, step) => place(step),
+  assign: ({ slot, toggle }, step, { scope }) => (
+    assign(step, slot === undefined ? step.slot : resolveValue(slot, scope.numbers), toggle)
+  ),
   unassign: (_action, { moment }) => unassign(moment),
   'stop-assigning': (_action, step) => stay(endAssigning(step)),
   wear: (_action, { moment }) => wear(moment),

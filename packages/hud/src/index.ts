@@ -2,8 +2,8 @@
 export {
   HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES, HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS,
   HUD_VARIABLES, MAX_EXPR_LENGTH, MAX_SAFE_RESULT, clampFinite, compileExpr, compileExprCacheSize, hudDataScope,
-  hudMenuNamesFor, hudOwnedScope, hudSlotScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, resolveValue,
-  suggestVariableName,
+  hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName,
+  resolveValue, suggestVariableName,
 } from './data';
 export type {
   HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,
@@ -41,8 +41,8 @@ export {
   resolvePress,
 } from './menu';
 export type {
-  FillWords, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable, HudMenuFrame,
-  HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView,
+  FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable,
+  HudMenuFrame, HudMenuLayoutInput, HudMenuScope, HudMenuSource, HudMenuState, HudMenuStep, HudMenuTarget, HudMenuView,
   HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickSource, HudQuickState, HudQuickStep, HudWordsReader,
   LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,
   ResolvePress, ResolveStates, WithPalette,

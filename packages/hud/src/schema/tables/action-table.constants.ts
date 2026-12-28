@@ -13,8 +13,14 @@ const ACTION_TABLE: HudActionTable = {
         type: 'value', group: 'buttons', min: 1, label: { key: 'hud:schema.action.slot' },
         note: { key: 'hud:schema.action.slot.note' },
       },
+      toggle: {
+        type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.toggle' },
+        note: { key: 'hud:schema.action.toggle.note' },
+      },
     },
   },
+  carry: { label: { key: 'hud:schema.action.carry' }, note: { key: 'hud:schema.action.carry.note' }, fields: {} },
+  place: { label: { key: 'hud:schema.action.place' }, note: { key: 'hud:schema.action.place.note' }, fields: {} },
   unassign: { label: { key: 'hud:schema.action.unassign' }, fields: {} },
   'stop-assigning': { label: { key: 'hud:schema.action.stop-assigning' }, fields: {} },
   page: {

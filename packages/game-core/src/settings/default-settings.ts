@@ -152,6 +152,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudCountLayout: 'centered',
   hudCountdownStyle: 'pixel',
   hudStreamerMode: false,
+  hudMenuOrder: { sorts: {}, orders: {} },
 
   titleScreen: 'reimagined',
   originalTitle: 'us',

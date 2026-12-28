@@ -15,6 +15,10 @@ const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
   { name: 'magic', note: { key: 'hud:variable.magic.note' } },
   { name: 'magic_drain', note: { key: 'hud:variable.magic-drain.note' } },
   { name: 'action', note: { key: 'hud:variable.action.note' } },
+  { name: 'acquired', note: { key: 'hud:variable.acquired.note' } },
+  { name: 'name_order', note: { key: 'hud:variable.name-order.note' } },
+  { name: 'group_order', note: { key: 'hud:variable.group-order.note' } },
+  { name: 'custom_order', note: { key: 'hud:variable.custom-order.note' } },
 ];
 
 const CURSOR_NAMES = ['owned', 'worn', 'picked', 'focused'] as const;

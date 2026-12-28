@@ -1,9 +1,9 @@
 /* @layer renderer-hud @kind types */
-import type { I18n } from '@drizztdourden08/brock-core/i18n';
+import type { I18n, Message } from '@drizztdourden08/brock-core/i18n';
 import type { HudMenuEntry } from '@rotp/hud';
 import type { GameUIState, GearLadderKind, ItemCell, ModernSlot, SlotAssignment } from '@rotp/game-data';
 
-type MenuI18n = Pick<I18n, 't' | 'text'>;
+interface MenuI18n extends Pick<I18n, 't' | 'text'> { language: string }
 
 type MenuAssignments = Readonly<Record<number, SlotAssignment>>;
 
@@ -16,9 +16,20 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   ownedMax: Readonly<Record<GearLadderKind, number>>;
   assignments: MenuAssignments;
   slots: readonly ModernSlot[];
+  sideSlots: readonly number[];
   dungeonItems: readonly { sprite: string; owned: boolean }[];
   prizesShuffled: boolean;
   playMinutes: number;
+  mushroomHeld: boolean;
+  acquired: readonly string[];
+}
+
+interface HeldCell extends ItemCell { id: string }
+
+interface MenuRole {
+  id: string;
+  name: Message;
+  text: Message;
 }
 
 interface MenuSource {
@@ -48,4 +59,4 @@ interface GearTiers {
   owned: number;
 }
 
-export type { EntrySpec, GearLadder, GearTiers, MenuCounts, MenuGame, MenuI18n, MenuSource };
+export type { EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource };

@@ -34,6 +34,7 @@ export { readFunctionMask } from '../../scheme/function-mask/read-function-mask'
 export { menuEdges } from '../../scheme/menu-edges';
 export { menuShadowedSlots } from '../../scheme/menu-shadowed-slots';
 export { remapForScheme } from '../../scheme/remap-for-scheme';
+export { withRoleButtons } from '../../scheme/role-buttons';
 export { sameControl } from '../../scheme/same-control';
 export { addSlot } from '../../scheme/slot-list/add-slot';
 export { remapAssignments } from '../../scheme/slot-list/remap-assignments';
