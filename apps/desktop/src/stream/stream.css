@@ -1,19 +1,11 @@
 /* @layer renderer-app @kind style */
-:root {
-  --stream-bg: transparent;
-  --stream-area-rows: 1;
-  --stream-area-columns: 1;
-  --stream-digits: 8;
-  --stream-rows: 0;
-}
-
 html,
 .stream-body {
   margin: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--stream-bg);
+  background: var(--stream-bg, transparent);
 }
 
 .stream-body > div {

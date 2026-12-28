@@ -7,8 +7,4 @@ const WIDE_LETTERS = /[\u3000-\u9fff\uff00-\uffef]/g;
 
 const LEAST_SHARE = 0.015;
 
-const AREA_COLUMNS_VARIABLE = '--stream-area-columns';
-
-const AREA_ROWS_VARIABLE = '--stream-area-rows';
-
-export { AREA_COLUMNS_VARIABLE, AREA_ROOM, AREA_ROWS_VARIABLE, CHECKS_ROOM, LEAST_SHARE, WIDE_LETTERS };
+export { AREA_ROOM, CHECKS_ROOM, LEAST_SHARE, WIDE_LETTERS };

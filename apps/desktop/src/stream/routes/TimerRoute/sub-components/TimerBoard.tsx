@@ -6,7 +6,7 @@ import { SplitRows } from '@rotp/design';
 import { rowWindow } from '@rotp/run-record';
 import { splitLineOf } from '@app/game/split-text';
 import { ValueBox } from '@app/primitives/ValueBox';
-import { ROWS_VARIABLE, STATUS_KEYS } from '../TimerRoute.constants';
+import { STATUS_KEYS } from '../TimerRoute.constants';
 import type { TimerBoardProps } from '../TimerRoute.type';
 import { TimerDigits } from './TimerDigits';
 
@@ -18,7 +18,7 @@ const TimerBoard = ({ timer, clock, rows }: TimerBoardProps) => {
   const last = lines.filter(({ reached, gap }) => reached && gap !== null).at(-1);
 
   return (
-    <ValueBox className="stream-timer" data-status={timer.status} values={{ [ROWS_VARIABLE]: rows }}>
+    <ValueBox className="stream-timer" data-status={timer.status} values={{ '--stream-rows': rows }}>
       <TimerDigits timer={timer} clock={clock} />
       <Box className="stream-timer__state">
         {statusKey && <Text className="stream-timer__status">{t(statusKey)}</Text>}

@@ -5,13 +5,12 @@ import { useRoomSize } from '@app/hooks/useRoomSize';
 import { ValueBox } from '@app/primitives/ValueBox';
 import { areaNeeds } from '../behavior/area-needs';
 import { areaPlan } from '../behavior/area-plan';
-import { AREA_COLUMNS_VARIABLE, AREA_ROWS_VARIABLE } from '../ChecksRoute.constants';
 import type { AreaListProps } from '../ChecksRoute.type';
 
 const AreaList = ({ areas }: AreaListProps) => {
   const { roomRef, width, height } = useRoomSize();
   const { columns, rows } = areaPlan({ count: areas.length, needs: areaNeeds(areas), width, height });
-  const values = useMemo(() => ({ [AREA_COLUMNS_VARIABLE]: columns, [AREA_ROWS_VARIABLE]: rows }), [columns, rows]);
+  const values = useMemo(() => ({ '--stream-area-columns': columns, '--stream-area-rows': rows }), [columns, rows]);
 
   return (
     <ValueBox as="ul" ref={roomRef} className="stream-checks__areas" values={values}>
