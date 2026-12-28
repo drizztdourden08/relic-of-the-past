@@ -1,12 +1,10 @@
 /* @layer bridge-wasm @kind logic */
 import { ROOM_FLAGS_BASE } from '@rotp/game-core';
 import type { DungeonId } from '@rotp/game-data';
-import { FIRST_DOOR_BIT } from './dungeon-notices.constants';
+import { FIRST_DOOR_BIT, ROOM_WORD_BYTES } from './dungeon-notices.constants';
 import { SMALL_KEY_DOORS } from './small-key-doors.constants';
 import { wordAt } from './word-at';
 import type { DungeonSave, SmallKeyDoor, SmallKeyDoorSide } from './dungeon-notices.type';
-
-const ROOM_WORD_BYTES = 2;
 
 const isSideOpen = ({ byteAt, live }: DungeonSave, { room, door }: SmallKeyDoorSide): boolean => {
   const saved = wordAt(byteAt, ROOM_FLAGS_BASE + room * ROOM_WORD_BYTES);

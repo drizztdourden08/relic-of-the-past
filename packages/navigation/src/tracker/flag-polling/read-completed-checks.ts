@@ -6,6 +6,7 @@ import type { ProgressReaders } from '../completed-checks-core';
 import { outOfBedCheckId } from '../check-facts';
 import { withCollectedChecks } from '../collected-checks';
 import { heapDungeonSave, withDungeonNotices } from '../dungeon-notices';
+import type { DungeonSave } from '../dungeon-notices';
 import type { CheckId, ItemId } from '@rotp/game-data';
 import { BED_STATE_RAM, OUT_OF_BED_STATE, SAVE_DUNG_INFO_RAM } from './flag-polling.constants';
 import { roomWordReader } from './room-word-reader';
@@ -20,6 +21,9 @@ const byteReaders = (heap: Uint8Array, ptrs: { owPtr: number; progPtr: number; e
     readEventByte: eventPtr ? (byteIndex: number): number => heap[eventPtr + byteIndex] ?? 0 : null,
   };
 };
+
+const openDungeonSave = (heap: Uint8Array, roomPtr: number, owPtr: number): DungeonSave | null =>
+  (roomPtr !== 0 && roomPtr !== owPtr ? heapDungeonSave(heap, roomPtr) : null);
 
 const readCompletedChecks = (
   mod: WasmModule, inventory: ReadonlySet<ItemId> | null = null, placement: Placement | null = null,
@@ -45,9 +49,8 @@ const readCompletedChecks = (
     if (id) newCompleted.add(id);
   }
 
-  const isQueryOpen = roomPtr !== 0 && roomPtr !== owPtr;
   return withDungeonNotices(withCollectedChecks(newCompleted), {
-    save: isQueryOpen ? heapDungeonSave(heap, roomPtr) : null,
+    save: openDungeonSave(heap, roomPtr, owPtr),
     layout: placement,
     placement,
   });
