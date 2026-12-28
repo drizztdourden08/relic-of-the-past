@@ -61,4 +61,8 @@ uint8 GameHook_BatMagicLevel(uint8 vendored);
 // Called by GameHook_ModuleFrameEnd.
 void CutQuarterMagic_FrameEnd(void);
 
+// Draws the skull statues of the room being loaded (cut_skull_statue.c). Call site: dungeon.c,
+// Dungeon_LoadRoom.
+void GameHook_SkullStatues(void);
+
 #endif  // CUT_CONTENT_H
