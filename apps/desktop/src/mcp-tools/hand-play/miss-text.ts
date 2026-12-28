@@ -10,7 +10,7 @@ const hintFor = (reason: WalkStop): string => {
 };
 
 const missText = ({ walk, end, placeRefusal }: MoveOutcome): string => {
-  if (walk.reason === 'held') return `Link is held by a scene at ${end.x},${end.y}; ${SCENE_HINT}`;
+  if (walk.reason === 'held') return `Link is held by ${walk.by ?? 'a scene'} at ${end.x},${end.y}; ${SCENE_HINT}`;
   const misfit = walk.misfit ? `, his body does not fit there: ${walk.misfit}` : '';
   const by = walk.by ? `, blocked by ${walk.by}` : '';
   const hurt = walk.heartsLost > 0 ? `, ${walk.heartsLost} hearts lost on the way` : '';

@@ -10,7 +10,7 @@ import { WATCH_FRAMES } from '../press-watch.constants';
 import { screenKey } from '../screen-key';
 import { linkAir } from './link-air';
 import { settled } from './settled';
-import { AXIS_BUTTONS, CUT_CODES, SWIM_ARRIVE_PX, SWIM_HOLD_FRAMES, SWIM_STALL_LIMIT } from './walk.constants';
+import { AXIS_BUTTONS, CUT_CODES, HELD_FRAMES, SWIM_ARRIVE_PX, SWIM_HOLD_FRAMES, SWIM_STALL_LIMIT } from './walk.constants';
 import type { LegStop, WalkMove, WalkRun } from './walk.type';
 
 const stopOf = ({ core, key }: WalkRun, report: TeleportReport): WalkStop | null => {
@@ -52,20 +52,28 @@ const reachOf = (run: WalkRun, swims: boolean): number => {
   return run.stalls >= STEER_STALLS ? ARRIVE_PX : STEER_PX;
 };
 
-const spentStop = ({ core, stalls, pad, frames, limit }: WalkRun, swims: boolean): WalkStop | null => {
-  if (stalls >= (swims ? SWIM_STALL_LIMIT : STALL_LIMIT)) return heldBy(core) ? 'held' : 'blocked';
+const spentStop = ({ stalls, pad, frames, limit }: WalkRun, swims: boolean): WalkStop | null => {
+  if (stalls >= (swims ? SWIM_STALL_LIMIT : STALL_LIMIT)) return 'blocked';
   if (pad.isOutOfTime()) return 'time-limit';
   return frames >= limit ? 'frame-limit' : null;
 };
 
 const walkOne = async (run: WalkRun, point: Point): Promise<LegStop | null> => {
   run.stalls = 0;
+  let held = 0;
   for (;;) {
     const before = run.frames;
     const report = settled(run);
     const stop = stopOf(run, report);
     if (stop) return stop;
     if (run.frames > before) return 'strayed';
+    if (heldBy(run.core)) {
+      if (held >= HELD_FRAMES) return 'held';
+      if (!(await holdMove(run, { mask: 0, frames: WATCH_FRAMES }))) return 'core-stopped';
+      held += WATCH_FRAMES;
+      continue;
+    }
+    held = 0;
     if (linkAir.isOffGround(run.core)) {
       if (run.frames >= run.limit) return 'frame-limit';
       if (!(await holdMove(run, { mask: 0, frames: WATCH_FRAMES }))) return 'core-stopped';

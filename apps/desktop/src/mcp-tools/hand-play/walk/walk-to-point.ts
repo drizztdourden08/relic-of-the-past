@@ -2,6 +2,7 @@
 import { devTeleport } from '@rotp/game-core';
 import type { LiveSprite, TeleportReport } from '@rotp/game-core';
 import type { WalkGround } from '@rotp/navigation';
+import { heldBy } from '../held-by';
 import { ARRIVE_PX } from '../hand-play.constants';
 import type { WalkOutcome, WalkStop } from '../hand-play.type';
 import { linkHurt } from '../link-hurt';
@@ -50,7 +51,9 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   let by: string | null = null;
   for (let turn = 0; ; turn += 1) {
     const { stop, leg } = await runLegs(run, plan.legs);
-    if (stop !== 'blocked' && stop !== 'strayed') return outcomeOf(order, run, plan, stop);
+    if (stop !== 'blocked' && stop !== 'strayed') {
+      return { ...outcomeOf(order, run, plan, stop), ...(stop === 'held' ? { by: heldBy(core) } : {}) };
+    }
     if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
     ground = groundNow(core, live, barred.test);
     const next = ground && turn < REPLANS ? walkPlan(order, ground) : null;
