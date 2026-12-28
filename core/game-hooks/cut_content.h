@@ -61,6 +61,22 @@ uint8 GameHook_BatMagicLevel(uint8 vendored);
 // Called by GameHook_ModuleFrameEnd.
 void CutQuarterMagic_FrameEnd(void);
 
+// The loaded message's new end, after the options that change a loaded text (cut_text_load.c). Call
+// site: messaging.c, Text_LoadCharacterBuffer.
+uint8 *GameHook_CutContentText(uint8 *end);
+
+// The commands those options write, as messaging.c numbers them, and the byte that spells one
+// (a line start, the scroll or the wait for a button) in the loaded blob's encoding (cut_text_load.c).
+enum {
+  kCutTextCmd_Scroll = 12,
+  kCutTextCmd_Line1 = 13,
+  kCutTextCmd_Waitkey = 23,
+};
+uint8 CutText_CommandByte(uint8 cmd);
+
+// The wanted sign's caption (cut_wanted_sign.c): takes the loaded text's end and returns the new one.
+uint8 *CutWantedSign_Caption(uint8 *end);
+
 // Draws the skull statues of the room being loaded (cut_skull_statue.c). Call site: dungeon.c,
 // Dungeon_LoadRoom.
 void GameHook_SkullStatues(void);
