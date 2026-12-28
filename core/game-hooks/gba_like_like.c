@@ -158,9 +158,10 @@ static void LikeLike_Flee(int k) {
   ProjectSpeedRet toward = Sprite_ProjectSpeedTowardsLink(k, 0x10);
   sprite_y_vel[k] = -toward.y;
   sprite_x_vel[k] = -toward.x;
+  /* ROM 0x08113e22 calls 0x080c4948, the blow from the player alone: a fleeing eater never hurts. */
+  Sprite_CheckDamageFromLink(k);
   Sprite_MoveXY(k);
   Sprite_CheckTileCollision(k);
-  Sprite_CheckDamageToAndFromLink(k);
   if (sprite_delay_main[k] == 0) {
     sprite_ai_state[k] = kStateLeaving;
     GbaAlttp_SpriteSound(k, kSoundLeaving);
