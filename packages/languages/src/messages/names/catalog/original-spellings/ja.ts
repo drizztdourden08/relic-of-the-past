@@ -3,6 +3,9 @@ import type { NameValue } from '../../../variables/types';
 
 const SPELLINGS_JA: Record<string, NameValue> = {
   bow: { base: '弓' },
+  boomerang: { base: 'ブーメラン' },
+  'magical-boomerang': { base: '魔法のブーメラン' },
+  bomb: { base: 'バクダン' },
   hookshot: { base: 'フックショット' },
   mushroom: { base: 'キノコ' },
   'magic-powder': { base: '魔法の粉' },
@@ -31,7 +34,12 @@ const SPELLINGS_JA: Record<string, NameValue> = {
   'master-sword': { base: 'マスターソード' },
   'tempered-sword': { base: 'テンパードソード' },
   'golden-sword': { base: 'ゴールデンソード' },
+  'fighter-sword': { base: 'ファイターソード' },
+  'blue-shield': { base: '青いシールド' },
+  'red-shield': { base: '赤いシールド' },
   'mirror-shield': { base: 'カガミの盾' },
+  'blue-mail': { base: '青い服' },
+  'red-mail': { base: 'あかい服' },
   'moon-pearl': { base: 'ムーンパール' },
   'pegasus-boots': { base: 'ペガサスのくつ' },
   'power-glove': { base: 'パワーグラブ' },

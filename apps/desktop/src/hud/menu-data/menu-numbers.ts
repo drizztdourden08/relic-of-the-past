@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind logic */
+import { hudSideScope } from '@rotp/hud';
 import type { HudMenuData } from '@rotp/hud';
 import { flag } from './flag';
 import { gearTiersOf } from './gear-tiers-of';
@@ -6,6 +7,8 @@ import { heldBits } from './held-bits';
 import {
   CRYSTAL_DUNGEONS, HEART, HEARTS_MAX, HEART_PIECES_MAX, MINUTES_PER_HOUR, NO_PALACE, PENDANTS,
 } from './menu-data.constants';
+import { ACTION_ROLE, CANCEL_ROLE } from './menu-roles.constants';
+import { slotOf } from './slot-of';
 import type { MenuGame, MenuSource } from './menu-data.type';
 
 const fightNumbers = (game: MenuGame): HudMenuData['numbers'] => ({
@@ -35,6 +38,9 @@ const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
   play_hours: Math.floor(game.playMinutes / MINUTES_PER_HOUR),
   play_minutes_rest: game.playMinutes % MINUTES_PER_HOUR,
   file_number: game.fileNumber,
+  action_slot: slotOf(game, 'roles', ACTION_ROLE),
+  cancel_slot: slotOf(game, 'roles', CANCEL_ROLE),
+  ...hudSideScope(game.sideSlots),
 });
 
 export { menuNumbers };

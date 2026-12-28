@@ -17,7 +17,13 @@ const QUEST_AHEAD: GameUIState['dungeonProgress'] = { pendants: 0, crystals: 0, 
 const SAMPLE_PALACE = 4;
 const SAMPLE_FILE = 1;
 const SAMPLE_ACTIVE_ITEM = 1;
+const SAMPLE_ACQUIRED: readonly string[] = [
+  'lamp', 'boomerang', 'bow', 'bombs', 'bottle-1', 'bug-net', 'mushroom', 'magic-powder', 'book', 'mirror', 'bombos',
+  'hookshot', 'hammer', 'shovel', 'flute', 'bottle-2', 'ice-rod', 'cape', 'ether', 'fire-rod', 'bottle-3', 'somaria',
+  'quake', 'byrna', 'bottle-4',
+];
 const SAMPLE_PLAY_MINUTES = 754;
+const SIDE_POSITIONS: readonly string[] = ['LEFT_SHOULDER', 'RIGHT_SHOULDER', 'LEFT_TRIGGER', 'RIGHT_TRIGGER'];
 const TOP_SHIELD = 3;
 
 const MENU_ROOT = 'menu.';
@@ -26,6 +32,6 @@ const QUICK_ROOT = 'quick.';
 const NOTHING_PLACED: PlacedLayout = { all: [], buttons: [], rest: [], bounds: null };
 
 export {
-  EVERYTHING_WORN, MENU_ROOT, NOTHING_PLACED, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, QUICK_ROOT, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
-  SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, TOP_SHIELD,
+  EVERYTHING_WORN, MENU_ROOT, NOTHING_PLACED, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, QUICK_ROOT, SAMPLE_ACQUIRED,
+  SAMPLE_ACTIVE_ITEM, SAMPLE_FILE, SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, SIDE_POSITIONS, TOP_SHIELD,
 };

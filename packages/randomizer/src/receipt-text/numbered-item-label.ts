@@ -9,9 +9,10 @@ import type { ReceiptCount } from './receipt-counts';
 import type { ReceiptVoice } from './receipt-voice';
 
 const shownNameOf = (itemName: string, isTiered: boolean, voice: ReceiptVoice): string => {
-  if (voice.nameOf !== undefined) return itemText(itemName, voice);
+  const shown = itemText(itemName, voice);
+  if (voice.nameOf !== undefined) return shown;
   if (isTiered) return itemName.slice(PROGRESSIVE_PREFIX.length);
-  return itemName.replace(DUNGEON_ITEM_RE, '$1 of $2');
+  return shown.replace(DUNGEON_ITEM_RE, '$1 of $2');
 };
 
 const templateOf = (countClass: string | undefined, count: ReceiptCount, voice: ReceiptVoice): string => {

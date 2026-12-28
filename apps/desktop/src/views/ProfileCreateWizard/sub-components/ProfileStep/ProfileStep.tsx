@@ -2,8 +2,8 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Field, Grid, SegmentedControl, Select, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
 import { EMPTY_CHOICE, fromChoice, toChoice } from '@app/empty-choice';
+import { playedLanguage } from '@app/profiles/played-language';
 import { languageOptions } from '@app/views/DataManager/sub-components/language-options';
-import { shownLanguage } from '@app/views/DataManager/sub-components/shown-language';
 import { presetOptions } from '../../ProfileCreateWizard.constants';
 import type { ProfileStepProps } from './ProfileStep.type';
 
@@ -28,7 +28,7 @@ const ProfileStep = ({ values, update, readyRoms, languages, msuPacks }: Profile
     <Grid columns={2} gap="md">
       <Field label={t('wizards:profile.profile.language')}>
         <Select
-          value={shownLanguage(values.language)}
+          value={playedLanguage(values.language)}
           onChange={(language) => update({ language })}
           options={languageOptions(languages, t)}
         />

@@ -17,7 +17,7 @@ export type {
   ConnectionRect, ConnectionSide, ConnectionTile,
 } from './connection';
 export type {
-  BitState, CheckGameId, CheckKind, CheckPond, CheckRecord, CheckShop, EventGroup, PondId,
+  BitState, CheckGameId, CheckKind, CheckPond, CheckRecord, CheckShop, DungeonRule, EventGroup, PondId,
   PresenceCondition, Requirement, ShopSeamKind, ShopSlotPosition,
 } from './check';
 export type { ItemGameId, ItemRecord } from './item';

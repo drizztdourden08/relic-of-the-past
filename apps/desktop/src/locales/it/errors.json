@@ -1,6 +1,6 @@
 {
   "rom.usRequired": "Questa ROM fornisce al gioco solo la lingua; il gioco stesso usa la ROM USA. Importa la ROM USA, poi estrai di nuovo.",
-  "rom.fontMissing": "Il carattere di base per {languages, list} manca e questa ROM non può fornirlo. Importa prima la ROM di quella lingua.",
+  "rom.fontMissing": "Richiede le lettere del file di gioco {languages, list}. Importa quella ROM in Dati > ROM.",
   "rom.notFound": "File ROM non trovato: {file}",
   "rom.zip.none": "Nessun file ROM (.sfc/.smc) trovato nella sorgente",
   "rom.zip.many": "Trovati più file ROM ({count}). Indica una sola ROM.",

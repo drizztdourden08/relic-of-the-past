@@ -9,7 +9,7 @@ import type { MenuPreview, MenuPreviewArgs } from './menu-preview.type';
 const useMenuPreview = (args: MenuPreviewArgs): MenuPreview | null => {
   const { layout, root: { key }, sample: { slots }, glyphs, input } = args;
   const hero = useMenuHero(false);
-  const pressGlyph = usePreviewPress(glyphs, slots);
+  const pressGlyph = usePreviewPress(glyphs, slots, layout.menu?.roleButtons);
   const look = useMemo(() => menuShot(layout, key, input), [input, key, layout]);
 
   return useMemo(() => {

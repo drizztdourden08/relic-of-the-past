@@ -5,6 +5,8 @@ export { loadPlayTime } from './load-play-time';
 export { savePlayTime } from './save-play-time';
 export { saveTracker } from './save-tracker';
 export { loadTracker } from './load-tracker';
+export { saveAcquired } from './save-acquired';
+export { loadAcquired } from './load-acquired';
 export { saveRandomizer } from './save-randomizer';
 export { loadRandomizer } from './load-randomizer';
 export { readInputProfiles } from './read-input-profiles';

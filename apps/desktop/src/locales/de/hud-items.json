@@ -1,4 +1,8 @@
 {
+  "role.action": "Aktionstaste",
+  "role.action.text": "Hebt, redet, öffnet und rennt. In Menüs hebt sie auf und legt ab.",
+  "role.cancel": "Zurück-Taste",
+  "role.cancel.text": "Schwingt das Schwert. In Menüs geht sie zurück.",
   "rule.use": "Benutzen",
   "rule.toggle": "Benutzen, zum Beenden erneut benutzen",
   "rule.burst": "Benutzen, zum Sprengen erneut benutzen",

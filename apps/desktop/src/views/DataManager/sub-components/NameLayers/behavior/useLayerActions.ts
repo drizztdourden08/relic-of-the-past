@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useCallback } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
-import { setWithPackNames } from '@rotp/languages';
+import { linkForPacks, setWithPackNames } from '@rotp/languages';
+import { playedLanguage } from '@app/profiles/played-language';
 import { duplicateLanguageSet, getLanguageSet, listLanguageSets, saveLanguageSet } from '@app/storage/languages-store';
 import { setProfilePacks } from '@app/storage/names-packs-store';
 import { usePackWork } from '../../pack-work';
@@ -26,14 +26,15 @@ const useLayerActions = ({ profile, order, onSetCreated }: LayerActionsParams) =
   }), [run, profile, order, t]);
 
   const copyToSet = useCallback(() => run(async () => {
-    const sourceId = profile?.language ?? GAME_ROM_LANGUAGE;
+    const sourceId = playedLanguage(profile?.language);
     const source = await getLanguageSet(sourceId);
     if (!source) return null;
     const taken = new Set((await listLanguageSets()).map((one) => one.id));
     const id = freeSetId(taken, sourceId);
     const name = t('data-manager:name-layers.copy-name', { name: source.name });
     const copy = await duplicateLanguageSet(sourceId, id, name);
-    await saveLanguageSet(setWithPackNames(copy, await readPacks(order)));
+    const packs = await readPacks(order);
+    await saveLanguageSet(setWithPackNames(linkForPacks(copy, packs), packs));
     await onSetCreated();
     return t('data-manager:name-layers.copied', { name });
   }), [run, profile, order, onSetCreated, t]);

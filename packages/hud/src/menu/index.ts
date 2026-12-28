@@ -15,7 +15,7 @@ export type {
 export type {
   HudEntryEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
 } from './menu-event.type';
-export type { HudMenuState, HudMenuTarget, HudQuickState } from './menu-state.type';
+export type { HudArrangement, HudMenuState, HudMenuTarget, HudQuickState } from './menu-state.type';
 export type {
   HudMenuFocusable, HudMenuFrame, HudMenuLayoutInput, HudMenuSource, HudMenuView, HudQuickSource,
 } from './menu-view.type';

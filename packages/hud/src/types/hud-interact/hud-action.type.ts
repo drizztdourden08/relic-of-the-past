@@ -11,7 +11,9 @@ type HudAction =
   | { do: 'step-page'; by: 1 | -1; level?: number; wrap?: boolean }
   | { do: 'focus'; to: string }
   | { do: 'pick' }
-  | { do: 'assign'; slot?: Value }
+  | { do: 'carry' }
+  | { do: 'place' }
+  | { do: 'assign'; slot?: Value; toggle?: boolean }
   | { do: 'unassign' }
   | { do: 'stop-assigning' }
   | { do: 'wear' }
