@@ -21,6 +21,8 @@ interface StreamAddress {
 
 interface NetworkStatus { on: boolean; addresses: readonly StreamAddress[] }
 
+interface SoundReport { underruns: number; bufferedMs: number; driftPpm: number }
+
 interface StreamClient {
   id: number;
   from: 'this-computer' | 'network';
@@ -28,6 +30,7 @@ interface StreamClient {
   path: string;
   framesPerSecond: number;
   megabitsPerSecond: number;
+  sound: SoundReport | null;
 }
 
 interface ServerStatus {
@@ -39,4 +42,4 @@ interface ServerStatus {
   clients: readonly StreamClient[];
 }
 
-export type { ListenRefusal, NetworkStatus, RouteStatus, ServerFault, ServerStatus, StreamAddress, StreamClient };
+export type { ListenRefusal, NetworkStatus, RouteStatus, ServerFault, ServerStatus, SoundReport, StreamAddress, StreamClient };

@@ -34,6 +34,8 @@ const normalizeSettings = (raw: unknown): StreamViewsSettings => {
     enabled: source.enabled === true,
     access: source.access === 'local-network' ? 'local-network' : 'this-computer',
     networkKey: isNetworkKey(source.networkKey) ? source.networkKey : '',
+    sound: source.sound === 'stream' ? 'stream' : 'computer',
+    keepLocalSound: source.keepLocalSound !== false,
     routes: routesOf(source.routes),
     scenes: scenesOf(source.scenes),
   };

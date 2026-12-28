@@ -1,6 +1,8 @@
 /* @layer shared-types @kind types */
-import type { SliceKind } from '../route/route.type';
+import type { OptionValues, RouteId, SliceKind } from '../route/route.type';
+import type { PublicScene } from '../scene/scene.type';
 import type { StreamSlices } from '../slice/stream-slices.type';
+import type { SoundReport } from '../status/status.type';
 
 type FeedMessage = { [K in SliceKind]: { kind: K; slice: StreamSlices[K] } }[SliceKind];
 
@@ -10,4 +12,12 @@ interface FeedAsset { asset: 'glyphs'; bytes: ArrayBuffer }
 
 type FeedUpload = FeedMessage | FeedAsset | ArrayBuffer;
 
-export type { Demand, FeedAsset, FeedMessage, FeedUpload };
+interface FeedSetup {
+  setup: { route: RouteId | null; options: OptionValues; scene: PublicScene | null; fromNetwork: boolean };
+}
+
+type FeedDownload = FeedMessage | FeedSetup;
+
+interface PageReport { report: 'sound'; sound: SoundReport }
+
+export type { Demand, FeedAsset, FeedDownload, FeedMessage, FeedSetup, FeedUpload, PageReport };

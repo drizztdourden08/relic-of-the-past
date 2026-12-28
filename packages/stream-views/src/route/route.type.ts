@@ -1,8 +1,8 @@
 /* @layer shared-types @kind types */
-type RouteId = 'game' | 'game-clean' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed'
+type RouteId = 'game' | 'game-no-hud' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed'
   | 'checks' | 'inventory' | 'items' | 'controls' | 'music' | 'sound';
 
-type SliceKind = 'hud' | 'dialog' | 'notices' | 'timer' | 'tracker' | 'input' | 'music' | 'session';
+type SliceKind = 'picture' | 'viewport' | 'overlays' | 'hud' | 'dialog' | 'notices' | 'timer' | 'tracker' | 'input' | 'music' | 'session';
 
 type OptionValue = string | number | boolean;
 
@@ -23,7 +23,7 @@ interface RouteDef {
   frames: boolean;
   sound: boolean;
   needs: readonly SliceKind[];
-  size: RouteSize;
+  size: RouteSize | 'picture';
   options: readonly RouteOption[];
 }
 

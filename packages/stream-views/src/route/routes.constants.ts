@@ -1,26 +1,18 @@
 /* @layer shared-config @kind constants */
 import type { RouteDef } from './route.type';
-import { BACKGROUND, ROWS, SCALE, SHOW_NAME, SMOOTH } from './route-options.constants';
+import { BACKGROUND, ROWS, SCALE, SHOW_NAME } from './route-options.constants';
 
-const FULL = { width: 1024, height: 896 };
+const PICTURE = { frames: true, sound: false, size: 'picture', options: [SCALE, BACKGROUND] } as const;
 
 const CARD = { width: 420, height: 240 };
 
 const QUIET = { frames: false, sound: false };
 
 const STREAM_ROUTES: readonly RouteDef[] = [
+  { id: 'game', path: '/game', ...PICTURE, needs: ['picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices'] },
+  { id: 'game-no-hud', path: '/game/no-hud', ...PICTURE, needs: ['picture', 'viewport', 'overlays', 'dialog', 'notices'] },
   {
-    id: 'game', path: '/game', frames: true, sound: false, needs: ['hud', 'dialog', 'notices'], size: FULL,
-    options: [
-      SCALE, { key: 'hud', kind: 'switch', initial: true }, { key: 'notices', kind: 'switch', initial: true }, SMOOTH, BACKGROUND,
-    ],
-  },
-  {
-    id: 'game-clean', path: '/game/clean', frames: true, sound: false, needs: [], size: { width: 256, height: 224 },
-    options: [SCALE, SMOOTH, BACKGROUND],
-  },
-  {
-    id: 'hud', path: '/hud', ...QUIET, needs: ['hud'], size: FULL,
+    id: 'hud', path: '/hud', ...QUIET, needs: ['picture', 'hud'], size: 'picture',
     options: [{ key: 'layout', kind: 'name', initial: '' }, SCALE, BACKGROUND],
   },
   { id: 'dialog', path: '/dialog', ...QUIET, needs: ['dialog'], size: { width: 1024, height: 320 }, options: [SCALE, BACKGROUND] },

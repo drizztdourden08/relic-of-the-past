@@ -2,6 +2,7 @@
 import { normalizeOptions } from '../settings/normalize-options';
 import { isRecord } from '../settings/is-record';
 import { routeById } from '../route/route-by-id';
+import { sizeOfRoute } from '../route/size-of-route';
 import { isSceneId } from './is-scene-id';
 import { SCENE_LIMITS } from './scene.constants';
 import type { SceneBox, SceneDef } from './scene.type';
@@ -21,8 +22,8 @@ const boxOf = (raw: unknown): SceneBox | null => {
     route: route.id,
     x: placeOf(raw.x),
     y: placeOf(raw.y),
-    width: sideOf(raw.width, route.size.width),
-    height: sideOf(raw.height, route.size.height),
+    width: sideOf(raw.width, sizeOfRoute(route, null).width),
+    height: sideOf(raw.height, sizeOfRoute(route, null).height),
     options: normalizeOptions(route, raw.options),
   };
 };
