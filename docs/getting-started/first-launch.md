@@ -53,4 +53,4 @@ From the **Widgets** entry in the menu you can open overlay panels, among them t
 
 ## Updating the app
 
-Installed builds (Windows installer, macOS DMG, Linux AppImage/`.deb`) check for updates on startup and show a notice in the title bar when one's available; you can also check from the menu under **Advanced**, with **Check for Updates**. The portable Windows build doesn't auto-update, so grab new versions from the [Releases page](https://github.com/drizztdourden08/relic-of-the-past/releases). See [Auto-Update](../user-guide/auto-update.md) for details.
+Installed builds (Windows installer, macOS DMG, Linux AppImage/`.deb`) check for updates on startup and show a notice in the title bar when one's available; you can also check from the menu under **Advanced**, with **Check for Updates**. A copy unpacked from the Windows portable `.zip` doesn't update itself: download the new zip from the [Releases page](https://github.com/drizztdourden08/relic-of-the-past/releases), unpack it, and move your `data` folder into it if you keep one beside the program (see [Portable Mode](portable.md)). See [Auto-Update](../user-guide/auto-update.md) for details.

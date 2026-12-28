@@ -34,6 +34,28 @@ run it from.
 
 ---
 
+## The portable zip
+
+The Windows portable `.zip` on the Releases page needs no install: unpack it where you
+like and run the app's `.exe`. A copy from the zip has no `Update.exe`, so create the
+`data` folder beside the `.exe` you run:
+
+```
+Relic of the Past/
+├── (the app's .exe)        ← run this
+├── data/                   ← create this
+└── ...
+```
+
+Without a `data` folder, a copy from the zip writes to `%APPDATA%\relic-of-the-past`,
+the same place an installed copy uses. Version 0.23.0 and older ignore a `data` folder
+beside a copy from the zip.
+
+A copy from the zip does not update itself. Unpack the new zip to a new folder and move
+your `data` folder into it.
+
+---
+
 ## Bringing your existing files across
 
 Without a `data` folder, the app uses `%APPDATA%\relic-of-the-past` like any other
@@ -57,7 +79,7 @@ The same rule, in the place each platform expects.
 
 | Platform | Where `data` goes |
 |----------|-------------------|
-| Windows  | Beside `Update.exe`, in the app's folder |
+| Windows  | Beside `Update.exe`, in the app's folder; beside the `.exe` for a copy from the zip |
 | Linux    | Beside the AppImage |
 | macOS    | Next to the `.app` bundle, not inside it |
 
@@ -68,9 +90,10 @@ On Linux you can also use AppImage's own convention, a folder named
 
 ## Updating
 
-A portable copy updates itself in place, exactly like an installed one: the app tells
-you when a new version is out and applies it when you accept. Your `data` folder is
-untouched by an update.
+An installed copy with a `data` folder updates itself in place, like any installed
+copy: the app tells you when a new version is out and applies it when you accept. Your
+`data` folder is untouched by an update. A copy from the portable zip is the exception:
+it does not update itself (see above).
 
 ---
 
