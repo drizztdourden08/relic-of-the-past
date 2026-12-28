@@ -43,6 +43,8 @@ const HUD_LISTS = choicesOf<HudListName>({
   passives: { key: 'hud:schema.list-name.passives' },
   pendants: { key: 'hud:schema.list-name.pendants' },
   crystals: { key: 'hud:schema.list-name.crystals' },
+  'sword-parts': { key: 'hud:schema.list-name.sword-parts' },
+  basket: { key: 'hud:schema.list-name.basket' },
   'dungeon-items': { key: 'hud:schema.list-name.dungeon-items' },
   slots: { key: 'hud:schema.list-name.slots' },
   pages: { key: 'hud:schema.list-name.pages' },

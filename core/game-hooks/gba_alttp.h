@@ -108,6 +108,9 @@ uint8 GbaAlttp_SwordReceiptPalette(uint8 item, uint8 native);
 void GbaAlttp_SwordFrameEnd(void);
 /* Draws the four parts into the item menu's progress box. False outside this dungeon. */
 bool GbaAlttp_DrawSwordPanel(uint16 *box);
+/* What a host-drawn item menu shows of this dungeon: whether the player is in it, the sword parts
+   held (four bits) and what the riddle quest's basket holds. All 0 without the dungeon. */
+void GbaAlttp_FillMenuState(uint8 *out);
 /* Keeps that panel's tiles and colours while the item menu is open. */
 void GbaAlttp_MenuPartsFrameEnd(void);
 /* Makes room beside the heart pieces for the riddle quest's basket. Nothing without a basket. */
@@ -170,6 +173,9 @@ void GbaAlttp_ResetWaterRoom(void);
 
 /* Shade the player while he is under; a no-op the rest of the time. */
 void GbaAlttp_SyncDiveTint(void);
+/* Draws the water room's roller and cannon balls under the surface. Nothing in any other room. */
+struct Ppu;
+void GbaAlttp_BlendSpritesUnderWater(struct Ppu *ppu);
 void GbaAlttp_ApplyDungeonPalette(void);
 bool GbaAlttp_RoomHasFixtures(void);
 void GbaAlttp_ApplyPyramidEntrance();
@@ -190,6 +196,11 @@ void GbaAlttp_BossAfterPrep(int k);
 bool GbaAlttp_BossAlwaysReturns(void);
 /* Whether a sword touch on this sprite shocks the player. */
 bool GbaAlttp_BossZaps(int k);
+/* The water walkers of the water boss draw from another sheet slot in his arena (gba_boss_arrghus.c). */
+void GbaAlttp_BossWaterWalkerPictures(int k);
+/* The armoured boss shows an eye on his bare face near the end of the fight (gba_boss_helmasaur_eye.c). */
+struct PrepOamCoordsRet;
+void GbaAlttp_BossHelmasaurEye(int k, struct PrepOamCoordsRet *info);
 /* Mark the arena as beaten in place of the engine's reward; true when it did. */
 bool GbaAlttp_BossWinMarksRoom(void);
 // Sprite types the cartridge added past the engine's table (gba_hosted_sprites.c). The room

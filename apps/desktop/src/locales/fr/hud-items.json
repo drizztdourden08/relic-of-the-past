@@ -67,5 +67,8 @@
   "big-key.text": "Ouvre les grandes portes et le grand coffre.",
   "small-key.text": "Ouvre une porte verrouillée, puis disparaît.",
   "dungeon.place": "Entrée : {place}",
-  "dungeon.forest": "Plusieurs entrées dans la forêt"
+  "dungeon.forest": "Plusieurs entrées dans la forêt",
+  "sword-part.text": "L'une des quatre qui brisent la barrière du palais.",
+  "basket.name": "Panier des énigmes",
+  "basket.text": "Garde ce que vous avez attrapé en réponse à une énigme."
 }

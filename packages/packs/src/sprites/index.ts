@@ -1,4 +1,5 @@
 /* @layer shared-storage @kind barrel */
+export { addSprites } from './add-sprites';
 export { check } from './check';
 export { extractedFileNames } from './extracted-file-names';
 export { isStale } from './is-stale';

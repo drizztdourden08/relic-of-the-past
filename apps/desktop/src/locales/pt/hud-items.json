@@ -67,5 +67,8 @@
   "big-key.text": "Abre as portas grandes e o baú grande.",
   "small-key.text": "Abre uma porta trancada e é gasta.",
   "dungeon.place": "Entrada: {place}",
-  "dungeon.forest": "Várias entradas na floresta"
+  "dungeon.forest": "Várias entradas na floresta",
+  "sword-part.text": "Uma das quatro que quebram a barreira do palácio.",
+  "basket.name": "Cesta das charadas",
+  "basket.text": "Guarda o que você pegou como resposta a uma charada."
 }

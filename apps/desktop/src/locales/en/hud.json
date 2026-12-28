@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Letters in a title before it moves on to a second line.",
   "schema.notice.trim-at": "cut after",
   "schema.notice.trim-at.note": "Letters in a title before the rest is left out.",
-  "schema.notice.node": "content"
+  "schema.notice.node": "content",
+  "schema.list-name.sword-parts": "Four Sword parts",
+  "schema.list-name.basket": "Riddle basket",
+  "variable.sword-parts.note": "How many parts of the Four Sword you own.",
+  "variable.in-four-sword.note": "1 while you are inside the Palace of the Four Sword.",
+  "variable.riddle-basket.note": "1 while the riddle basket holds a catch."
 }

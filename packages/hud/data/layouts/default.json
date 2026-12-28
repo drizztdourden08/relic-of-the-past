@@ -4238,6 +4238,55 @@
                   "children": [
                     {
                       "kind": "container",
+                      "id": "sword-parts-row",
+                      "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+                      "direction": "row",
+                      "gap": {"x": 0.8},
+                      "align": "center",
+                      "size": {"w": "auto", "h": {"px": 20}},
+                      "visible": {"from": "data", "expr": "in_four_sword == 1"},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "sword-parts-row-label",
+                          "element": {
+                            "type": "part",
+                            "name": "row-label",
+                            "with": {
+                              "words": {
+                                "en": "Four Sword",
+                                "de": "Schwert der Vier",
+                                "es": "Espada Cuádruple",
+                                "fr": "Épée de Quatre",
+                                "it": "Spada Quadrupla",
+                                "ja": "フォーソード",
+                                "nl": "Vierzwaard",
+                                "pl": "Poczwórny Miecz",
+                                "pt": "Espada Quádrupla",
+                                "sv": "Fyrsvärdet"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "element",
+                          "id": "sword-parts-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "sword-parts"},
+                            "child": {
+                              "kind": "element",
+                              "id": "sword-part",
+                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 16, "h": 16}},
+                              "size": {"w": {"px": 16}, "h": {"px": 16}},
+                              "margin": {"left": 2, "right": 2}
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
                       "id": "pendants-row",
                       "direction": "row",
                       "gap": {"x": 0.8},
@@ -4319,7 +4368,8 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "visible": {"from": "data", "expr": "in_four_sword == 0"}
                     },
                     {
                       "kind": "container",
@@ -4402,7 +4452,8 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "visible": {"from": "data", "expr": "in_four_sword == 0"}
                     },
                     {
                       "kind": "container",
@@ -4512,6 +4563,21 @@
                               "place": {"column": 1, "row": 1}
                             }
                           ]
+                        },
+                        {
+                          "kind": "element",
+                          "id": "basket-each",
+                          "element": {
+                            "type": "repeat",
+                            "list": {"from": "basket"},
+                            "child": {
+                              "kind": "element",
+                              "id": "riddle-basket",
+                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 32, "h": 32}},
+                              "size": {"w": {"px": 24}, "h": {"px": 24}},
+                              "margin": {"left": 8}
+                            }
+                          }
                         }
                       ]
                     },

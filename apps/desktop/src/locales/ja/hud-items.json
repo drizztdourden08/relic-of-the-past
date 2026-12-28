@@ -67,5 +67,8 @@
   "big-key.text": "大きな扉と大きな宝箱を開ける。",
   "small-key.text": "カギのかかった扉を一つ開けるとなくなる。",
   "dungeon.place": "入口: {place}",
-  "dungeon.forest": "森の中に入口がいくつもある"
+  "dungeon.forest": "森の中に入口がいくつもある",
+  "sword-part.text": "4本そろうと神殿の結界を破れる。",
+  "basket.name": "なぞなぞのかご",
+  "basket.text": "なぞなぞの答えとしてつかまえたものを入れる。"
 }

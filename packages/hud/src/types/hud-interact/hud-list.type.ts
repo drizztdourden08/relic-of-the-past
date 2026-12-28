@@ -1,7 +1,7 @@
 /* @layer shared-types @kind types */
 type HudListName =
   | 'items' | 'bottles' | 'medallions' | 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'gear' | 'passives'
-  | 'pendants' | 'crystals' | 'dungeon-items' | 'slots' | 'pages' | 'hints';
+  | 'pendants' | 'crystals' | 'sword-parts' | 'basket' | 'dungeon-items' | 'slots' | 'pages' | 'hints';
 
 interface HudListSort { id: string; by: string }
 

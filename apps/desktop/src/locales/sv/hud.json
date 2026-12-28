@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Bokstäver i en titel innan en andra rad börjar.",
   "schema.notice.trim-at": "korta efter",
   "schema.notice.trim-at.note": "Bokstäver i en titel innan resten tas bort.",
-  "schema.notice.node": "innehåll"
+  "schema.notice.node": "innehåll",
+  "schema.list-name.sword-parts": "Fyrsvärdets delar",
+  "schema.list-name.basket": "Gåtkorgen",
+  "variable.sword-parts.note": "Hur många delar av Fyrsvärdet du har.",
+  "variable.in-four-sword.note": "1 medan du är i De fyra svärdens palats.",
+  "variable.riddle-basket.note": "1 medan det ligger en fångst i gåtkorgen."
 }

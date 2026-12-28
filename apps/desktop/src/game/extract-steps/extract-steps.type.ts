@@ -5,7 +5,7 @@ import type {
 import type { SetBakeInput } from '@rotp/languages';
 import type { SupplementRoms } from '../../storage/asset-files';
 
-type ExtractStepId = 'assets' | 'japanese-graphics' | 'language' | 'menu-text' | 'patched-language' | 'sprites';
+type ExtractStepId = 'assets' | 'japanese-graphics' | 'language' | 'menu-text' | 'palace-pictures' | 'patched-language' | 'sprites';
 
 interface ExtractData {
   romBytes: Uint8Array;
@@ -36,6 +36,7 @@ interface ExtractInputs {
   'japanese-graphics': undefined;
   language: undefined;
   'menu-text': undefined;
+  'palace-pictures': undefined;
   'patched-language': PatchedLanguageStepInput;
   sprites: { defs: SpriteDef[] };
 }

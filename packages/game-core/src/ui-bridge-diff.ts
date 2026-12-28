@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameUIState } from '@rotp/game-data';
 import {
-  COUNTDOWN_FIELDS, DUNGEON_PROGRESS_FIELDS, EQUIPMENT_FIELDS, FLOOR_INDICATOR_FIELDS, GAME_MODE_FIELDS, HOST_MENU_FIELDS,
+  COUNTDOWN_FIELDS, DUNGEON_PROGRESS_FIELDS, EQUIPMENT_FIELDS, FLOOR_INDICATOR_FIELDS, FOUR_SWORD_FIELDS, GAME_MODE_FIELDS,
+  HOST_MENU_FIELDS,
   HUD_FIELDS, INVENTORY_BOTTLE_SLOTS, INVENTORY_ITEM_SLOTS, INVENTORY_ORDER_SLOTS, MAP_FIELDS, SAVE_MENU_FIELDS,
   TEXT_FIELDS,
 } from './ui-bridge-diff.constants';
@@ -32,6 +33,7 @@ const stateChanged = (a: GameUIState, b: GameUIState): boolean =>
   || fieldsDiffer(a.countdown, b.countdown, COUNTDOWN_FIELDS)
   || fieldsDiffer(a.saveMenu, b.saveMenu, SAVE_MENU_FIELDS)
   || fieldsDiffer(a.hostMenu, b.hostMenu, HOST_MENU_FIELDS)
+  || fieldsDiffer(a.fourSword, b.fourSword, FOUR_SWORD_FIELDS)
   || inventoryChanged(a, b);
 
 export { stateChanged };

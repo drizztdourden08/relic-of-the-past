@@ -9,7 +9,7 @@ type MenuAssignments = Readonly<Record<number, SlotAssignment>>;
 
 interface MenuCounts { hud: Pick<GameUIState['hud'], 'arrows' | 'bombs'> }
 
-interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' | 'dungeonProgress'> {
+interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' | 'dungeonProgress' | 'fourSword'> {
   palaceIndex: number;
   fileNumber: number;
   activeItem: number;

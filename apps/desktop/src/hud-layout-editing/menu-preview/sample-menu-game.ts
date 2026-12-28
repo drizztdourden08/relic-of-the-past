@@ -25,6 +25,7 @@ const sampleMenuGame = (
     inventory: { ...inventory, items: [...items], bottles: [...bottles] },
     equipment: { ...worn, sword: swordTier, armor: mail },
     dungeonProgress: isEmptyHanded ? QUEST_AHEAD : QUEST_UNDER_WAY,
+    fourSword: INITIAL_GAME_UI_STATE.fourSword,
     palaceIndex: SAMPLE_PALACE,
     fileNumber: SAMPLE_FILE,
     activeItem: isEmptyHanded ? 0 : SAMPLE_ACTIVE_ITEM,

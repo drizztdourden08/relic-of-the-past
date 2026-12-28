@@ -168,6 +168,7 @@ void PpuBeginDrawing(Ppu *ppu, uint8_t *pixels, size_t pitch, uint32_t render_fl
   ppu->renderFlags = render_flags;
   ppu->window1Wide = false;
   ppu->lockShiftSomeFixed = false;
+  ppu->blendSomeSprites = false;
   ppu->edgeTileLayers = 0;
   ppu->renderPitch = (uint)pitch;
   ppu->renderBuffer = pixels;
@@ -1642,7 +1643,7 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
       row = spriteSize - 1 - row;
     // fetch all tiles in x-range
     int paletteBase = 0x80 + 16 * ((oam1 & 0xe00) >> 9);
-    int prio = SPRITE_PRIO_TO_PRIO((oam1 & 0x3000) >> 12, (oam1 & 0x800) == 0);
+    int prio = SPRITE_PRIO_TO_PRIO((oam1 & 0x3000) >> 12, (oam1 & 0x800) == 0 || (ppu->blendSomeSprites && !ppu->oamBlends[index >> 1]));
     PpuZbufType z = paletteBase + (prio << 8);
     // Mark the player's own body so its pixels resolve against the private bank rather than the shared row.
     if (ppu->playerPalActive && ppu->oamIsPlayer[index >> 1])

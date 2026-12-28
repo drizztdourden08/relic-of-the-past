@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Lettere del titolo prima di passare a una seconda riga.",
   "schema.notice.trim-at": "taglia dopo",
   "schema.notice.trim-at.note": "Lettere del titolo prima che il resto venga tolto.",
-  "schema.notice.node": "contenuto"
+  "schema.notice.node": "contenuto",
+  "schema.list-name.sword-parts": "Parti della Spada Quadrupla",
+  "schema.list-name.basket": "Cesto degli indovinelli",
+  "variable.sword-parts.note": "Quante parti della Spada Quadrupla possiedi.",
+  "variable.in-four-sword.note": "1 mentre sei nel Palazzo della Spada Quadrupla.",
+  "variable.riddle-basket.note": "1 finché il cesto degli indovinelli contiene una cattura."
 }

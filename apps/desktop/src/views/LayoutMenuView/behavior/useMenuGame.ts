@@ -12,6 +12,7 @@ const useMenuGame = (): MenuGame => {
   const equipment = useGameUIStore((s) => s.equipment);
   const hud = useGameUIStore((s) => s.hud);
   const dungeonProgress = useGameUIStore((s) => s.dungeonProgress);
+  const fourSword = useGameUIStore((s) => s.fourSword);
   const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
   const fileNumber = useGameUIStore((s) => s.saveMenu.fileNumber);
   const activeItem = useGameUIStore((s) => s.hostMenu.activeItem);
@@ -19,14 +20,14 @@ const useMenuGame = (): MenuGame => {
   const dungeonItems = useStatusModel();
 
   return useMemo(() => ({
-    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
+    inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems,
     activeItem: wantedActiveItem() || activeItem,
     ownedMax: ownedMax(),
     slots: scheme === 'modern' ? (bindings?.slots ?? []) : [],
     prizesShuffled: sessionGateArmed('prizeShuffle'),
     playMinutes: playMinutes(getProfileId()),
   }), [
-    activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
+    activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, fourSword, hud, inventory,
     palaceIndex, scheme,
   ]);
 };

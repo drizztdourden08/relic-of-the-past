@@ -11,7 +11,7 @@ import { EquipDots } from './sub-components/EquipDots';
 import { EquipFooter } from './sub-components/EquipFooter';
 
 const PauseEquipmentPanel = (props: PauseEquipmentPanelProps) => {
-  const { sword, shield, armor, heartPieces, isInDungeon, headings, scale, spritesBase, className } = props;
+  const { sword, shield, armor, heartPieces, isInDungeon, basket = 0, headings, scale, spritesBase, className } = props;
   const tile = 8 * scale;
   const flags = dungeonFlags(props);
 
@@ -38,6 +38,7 @@ const PauseEquipmentPanel = (props: PauseEquipmentPanelProps) => {
       <EquipFooter
         isInDungeon={isInDungeon}
         heartPieces={heartPieces}
+        basket={basket}
         hasMap={flags.hasMap}
         hasCompass={flags.hasCompass}
         hasBigKey={flags.hasBigKey}

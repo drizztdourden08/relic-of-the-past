@@ -67,5 +67,8 @@
   "big-key.text": "Opens the big doors and the big chest.",
   "small-key.text": "Opens one locked door and is then used up.",
   "dungeon.place": "Entrance: {place}",
-  "dungeon.forest": "Several entrances in the forest"
+  "dungeon.forest": "Several entrances in the forest",
+  "sword-part.text": "One of four that break the barrier of the palace.",
+  "basket.name": "Riddle basket",
+  "basket.text": "Holds what you caught as the answer to a riddle."
 }

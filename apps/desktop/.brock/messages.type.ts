@@ -7286,6 +7286,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:impact.note.unused': Record<never, never>;
     'randomizer-rotp:impact.note.unshuffled': Record<never, never>;
     'randomizer-rotp:archipelago.not-allowed': Record<never, never>;
+    'randomizer-rotp:notice.refused.palace-off': Record<never, never>;
     'randomizer-rotp:range.from-to': { low: string | number; high: string | number };
     'randomizer-rotp:pond.name.capacity': Record<never, never>;
     'randomizer-rotp:pond.name.wishing': Record<never, never>;

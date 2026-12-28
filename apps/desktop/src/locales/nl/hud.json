@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Letters in een titel voordat er een tweede regel begint.",
   "schema.notice.trim-at": "afkappen na",
   "schema.notice.trim-at.note": "Letters in een titel voordat de rest wegvalt.",
-  "schema.notice.node": "inhoud"
+  "schema.notice.node": "inhoud",
+  "schema.list-name.sword-parts": "Delen van het Vierzwaard",
+  "schema.list-name.basket": "Raadselmand",
+  "variable.sword-parts.note": "Hoeveel delen van het Vierzwaard je hebt.",
+  "variable.in-four-sword.note": "1 zolang je in het Paleis van het Vierzwaard bent.",
+  "variable.riddle-basket.note": "1 zolang er een vangst in de raadselmand zit."
 }

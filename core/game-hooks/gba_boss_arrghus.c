@@ -24,6 +24,10 @@ enum {
   kTypeWaterWalker = 0x9a,
   kWaterWalkerTopSlot = 8,
   kWaterWalkerTouchDamage = 5,
+  kWaterWalkerPieces = 4,
+  kEnemySheetPage = 1,
+  kSheetSlotBits = 0xc0,
+  kThirdSheetSlot = 0x80,
   kStateJump = 3,
   kStateLand = 4,
   kStateSwim = 5,
@@ -41,7 +45,9 @@ enum {
   kSmallLoose = 1,
   kSmallFlashing = 2,
   kSmallFlashTime = 0x80,
-  kSmallFlashPalette = 0x0e,
+  kSmallPieces = 4,
+  kSmallZapPicture = 2,
+  kTypeBari = 0x23,
 };
 
 static void SpawnWaterWalker(int k) {
@@ -277,7 +283,7 @@ static void SmallPrepTimer(int k) {
 void GbaBoss_ArrghiPrep(int k) {
   sprite_bump_damage[k] = (sprite_bump_damage[k] & 0xf0) | kTouchDamageClass;
   sprite_health[k] <<= 2;
-  sprite_flags2[k] = 2;
+  sprite_flags2[k] = kSmallPieces;
   SmallPrepTimer(k);
 }
 
@@ -285,14 +291,36 @@ bool GbaBoss_ArrghiZaps(int k) {
   return sprite_delay_aux2[k] != 0;
 }
 
-/** The cartridge has a drawing of its own for the flash. Here the flash is a palette change. */
+/** This room keeps the water walker's sheet in the last of the four sheet slots, where the engine's
+    drawing expects the third (second picture set of routine 0x0810AC70). */
+void GbaAlttp_BossWaterWalkerPictures(int k) {
+  if (GbaBoss_ArenaRoom() != kGbaBossRoomArrghus || sprite_pause[k])
+    return;
+  OamEnt *oam = GetOamCurPtr();
+  for (int i = 0; i < kWaterWalkerPieces; i++) {
+    if (oam[i].flags & kEnemySheetPage && (oam[i].charnum & kSheetSlotBits) == kThirdSheetSlot)
+      oam[i].charnum |= kSheetSlotBits;
+  }
+}
+
+/** In this room the small ones wear the jellyfish enemy's pictures (routine 0x080E1544), its
+    zap included, and keep their own colours. */
 static void SmallDraw(int k) {
-  bool flash = sprite_delay_aux2[k] && (frame_counter & 4);
-  uint8 saved = sprite_oam_flags[k];
-  if (flash)
-    sprite_oam_flags[k] ^= kSmallFlashPalette;
+  if (sprite_graphics[k] != kSmallZapPicture) {
+    RedBari_Draw(k);
+    return;
+  }
+  uint8 type = sprite_type[k];
+  sprite_type[k] = kTypeBari;
   SpriteDraw_SingleLarge(k);
-  sprite_oam_flags[k] = saved;
+  sprite_type[k] = type;
+}
+
+/** Its two swimming pictures in turn, and the zap every other time while it flashes. */
+static uint8 SmallPicture(int k) {
+  static const uint8 kGfx[8] = { 0, 1, 0, 0, 0, 0, 0, 1 };
+  uint8 swim = kGfx[++sprite_subtype2[k] >> 3 & 7];
+  return sprite_delay_aux2[k] ? frame_counter >> 1 & 2 : swim;
 }
 
 static bool SmallOnHook(int k) {
@@ -347,12 +375,11 @@ static void SmallFlashStep(int k) {
 }
 
 void GbaBoss_Arrghi(int k) {
-  static const uint8 kGfx[8] = { 0, 1, 2, 2, 2, 2, 2, 1 };
   sprite_obj_prio[k] |= 0x30;
   SmallDraw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
-  sprite_graphics[k] = kGfx[++sprite_subtype2[k] >> 3 & 7];
+  sprite_graphics[k] = SmallPicture(k);
   if (SmallOnHook(k))
     return;
   if (!sprite_delay_main[k])

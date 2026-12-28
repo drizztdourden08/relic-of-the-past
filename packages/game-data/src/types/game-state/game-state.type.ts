@@ -120,6 +120,12 @@ interface GameModeState {
   subSubModule: number;
 }
 
+interface FourSwordState {
+  isInside: boolean;
+  parts: number;
+  basket: number;
+}
+
 interface GameUIState {
   mode: UIMode;
   gameMode: GameModeState;
@@ -133,6 +139,7 @@ interface GameUIState {
   countdown: CountdownState;
   saveMenu: SaveMenuState;
   hostMenu: HostMenuState;
+  fourSword: FourSwordState;
 }
 
 export type {
@@ -140,6 +147,7 @@ export type {
   DungeonProgressState,
   EquipmentState,
   FloorIndicatorState,
+  FourSwordState,
   GameModeState,
   GameUIState,
   HostMenuState,

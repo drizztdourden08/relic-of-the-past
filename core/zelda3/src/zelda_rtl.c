@@ -278,7 +278,7 @@ static int g_dun_src_shift_x, g_dun_src_shift_y;
 static bool g_dun_src_valid;
 // Dissolve state: the incoming room fades in from the void at transition start, and the room
 // just left fades back to the void once the transition completes.
-enum { kDunFadeFrames = 24, kDunDitherFull = 17 };
+enum { kDunFadeFrames = 24, kDunDitherFull = 17, kDunShakeMargin = 64 };
 static int g_dun_fade_in, g_dun_fade_out;
 
 void ZeldaSnapshotDungeonTransitionSource(void) {
@@ -351,6 +351,12 @@ static bool BuildDungeonWorldTilemap(bool in_transition) {
   int target_level = in_transition ? kDunDitherFull * g_dun_fade_in / kDunFadeFrames : kDunDitherFull;
   int targetX = (dungeon_room_index & 0xf) << 9;
   int targetY = (dungeon_room_index & 0xff0) << 5;
+  // A warp names the next room while the camera still stands in the old one, so outside a scroll the
+  // room is where the camera is. The margin keeps a shaken camera in its own room.
+  if (!in_transition) {
+    targetX = (BG2HOFS_copy2 + kDunShakeMargin) & ~0x1ff;
+    targetY = (BG2VOFS_copy2 + kDunShakeMargin) & ~0x1ff;
+  }
   int srcX = targetX, srcY = targetY;
   if (with_source)
     srcX += g_dun_src_shift_x, srcY += g_dun_src_shift_y;
@@ -617,7 +623,7 @@ static void ConfigurePpuSideSpace() {
       // Before the view is noted, so a held view keeps the ring it was drawn with.
       if (GbaAlttp_IsBakedRoomActive() && g_oam_wide_budget != 0
           && !(hdr_dungeon_dark_with_lantern && TS_copy != 0)) {
-        bool inTrans = submodule_index == 2;
+        bool inTrans = main_module_index == 7 && submodule_index == 2;
         bool smooth = (enhanced_features0 & kFeatures0_SmoothTransitions) != 0;
         if ((!inTrans || smooth) && BuildDungeonWorldTilemap(inTrans && smooth)) {
           extra_left = extra_right = (int)g_oam_wide_budget;
@@ -762,6 +768,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   }
   // Sprites placed for the base frame on a frame whose scene the camera lock shifts: they keep their place.
   g_zenv.ppu->lockShiftSomeFixed = GameHook_LockFixedSlots(g_zenv.ppu->oamLockFixed);
+  GbaAlttp_BlendSpritesUnderWater(g_zenv.ppu);
 
   // The iris writes its circle to the window through this indirect table. On the frames that widen it,
   // each transferred line also hands the renderer the circle's unclamped edges (iris_wide.c).

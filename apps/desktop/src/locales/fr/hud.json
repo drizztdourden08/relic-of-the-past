@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Lettres dans le titre avant de passer à une deuxième ligne.",
   "schema.notice.trim-at": "couper après",
   "schema.notice.trim-at.note": "Lettres dans le titre avant que le reste soit retiré.",
-  "schema.notice.node": "contenu"
+  "schema.notice.node": "contenu",
+  "schema.list-name.sword-parts": "Parties de l'Épée de Quatre",
+  "schema.list-name.basket": "Panier des énigmes",
+  "variable.sword-parts.note": "Combien de parties de l'Épée de Quatre vous avez.",
+  "variable.in-four-sword.note": "1 tant que vous êtes dans le Palais de l'Épée de Quatre.",
+  "variable.riddle-basket.note": "1 tant que le panier des énigmes contient une prise."
 }

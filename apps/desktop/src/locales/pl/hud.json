@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Liczba liter tytułu, zanim zacznie się drugi wiersz.",
   "schema.notice.trim-at": "obetnij po",
   "schema.notice.trim-at.note": "Liczba liter tytułu, zanim reszta zostanie pominięta.",
-  "schema.notice.node": "zawartość"
+  "schema.notice.node": "zawartość",
+  "schema.list-name.sword-parts": "Części Poczwórnego Miecza",
+  "schema.list-name.basket": "Koszyk zagadek",
+  "variable.sword-parts.note": "Ile części Poczwórnego Miecza masz.",
+  "variable.in-four-sword.note": "1, gdy jesteś w Pałacu Poczwórnego Miecza.",
+  "variable.riddle-basket.note": "1, gdy w koszyku zagadek jest zdobycz."
 }

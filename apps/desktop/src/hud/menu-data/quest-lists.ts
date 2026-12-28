@@ -4,7 +4,8 @@ import { hudItemTexts } from '../item-texts';
 import { buildEntry } from './build-entry';
 import { flag } from './flag';
 import {
-  CRYSTAL_DUNGEONS, DUNGEON_ITEMS, EMPTY_CRYSTAL, EMPTY_PENDANT, FILLED_CRYSTAL, PENDANTS,
+  CRYSTAL_DUNGEONS, DUNGEON_ITEMS, EMPTY_CRYSTAL, EMPTY_PENDANT, FILLED_CRYSTAL, MISSING_SWORD_PART, PENDANTS,
+  SWORD_PARTS,
 } from './menu-data.constants';
 import type { MenuSource } from './menu-data.type';
 
@@ -23,6 +24,16 @@ const crystalEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => CRYSTAL_D
   return place ? { ...entry, texts: { ...entry.texts, name: place.name } } : entry;
 });
 
+const swordPartEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => SWORD_PARTS.map((color, index) => {
+  const held = (game.fourSword.parts & (1 << index)) !== 0;
+  const picture = held ? `palace-sword-${color}` : MISSING_SWORD_PART;
+  return buildEntry({ id: `sword-part-${color}`, i18n, picture, numbers: { owned: flag(held) } });
+});
+
+const basketEntries = ({ game: { fourSword }, i18n }: MenuSource): HudMenuEntry[] => (fourSword.basket === 0 ? [] : [
+  buildEntry({ id: 'basket', i18n, picture: `palace-basket-${fourSword.basket}`, numbers: { owned: 1 } }),
+]);
+
 const dungeonItemEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => DUNGEON_ITEMS.map((id, index) => {
   const cell = game.dungeonItems[index];
   return buildEntry({ id, i18n, picture: cell?.sprite ?? '', numbers: { owned: flag(Boolean(cell?.owned)) } });
@@ -31,6 +42,8 @@ const dungeonItemEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => DUNGE
 const questLists = (source: MenuSource): HudMenuData['lists'] => ({
   pendants: pendantEntries(source),
   crystals: crystalEntries(source),
+  'sword-parts': swordPartEntries(source),
+  basket: basketEntries(source),
   'dungeon-items': dungeonItemEntries(source),
 });
 

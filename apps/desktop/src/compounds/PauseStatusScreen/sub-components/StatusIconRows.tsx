@@ -1,42 +1,21 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../primitives/HudBox';
 import { HudSprite } from '../../../primitives/HudSprite';
-import { PauseCrystalIcon } from '../../../composites/PauseCrystalIcon';
-import { PausePendantIcon } from '../../../composites/PausePendantIcon';
-import {
-  CRYSTALS_Y, CRYSTAL_COUNT, CRYSTAL_DROP, CRYSTAL_PITCH, DUNGEON_Y, ICON_PITCH, ICON_SIZE,
-  PENDANT_VARIANTS, PENDANTS_Y,
-} from '../PauseStatusScreen.constants';
+import { DUNGEON_Y, ICON_PITCH, ICON_SIZE } from '../PauseStatusScreen.constants';
 import type { StatusIconRowsProps } from '../PauseStatusScreen.type';
 import { PauseStatusRow } from './PauseStatusRow';
+import { PrizeRows } from './PrizeRows';
+import { SwordPartsRow } from './SwordPartsRow';
 
-const StatusIconRows = ({ pendants, crystals, dungeonItems, labels, scale, spritesBase }: StatusIconRowsProps) => {
+const StatusIconRows = (props: StatusIconRowsProps) => {
+  const { pendants, crystals, swordParts, dungeonItems, labels, scale, spritesBase } = props;
   const px = (n: number): number => n * scale;
 
   return (
     <>
-      <PauseStatusRow label={labels.pendants} top={PENDANTS_Y} scale={scale} spritesBase={spritesBase}>
-        {PENDANT_VARIANTS.map((variant, bit) => (
-          <HudBox key={variant} style={{ width: px(ICON_PITCH) }}>
-            <PausePendantIcon
-              variant={(pendants & (1 << bit)) ? variant : 'empty'}
-              scale={scale}
-              spritesBase={spritesBase}
-            />
-          </HudBox>
-        ))}
-      </PauseStatusRow>
-
-      <PauseStatusRow
-        label={labels.crystals} top={CRYSTALS_Y} valueTop={CRYSTAL_DROP}
-        scale={scale} spritesBase={spritesBase}
-      >
-        {Array.from({ length: CRYSTAL_COUNT }, (_, bit) => (
-          <HudBox key={bit} style={{ width: px(CRYSTAL_PITCH) }}>
-            <PauseCrystalIcon filled={Boolean(crystals & (1 << bit))} scale={scale} spritesBase={spritesBase} />
-          </HudBox>
-        ))}
-      </PauseStatusRow>
+      {swordParts === undefined
+        ? <PrizeRows pendants={pendants} crystals={crystals} labels={labels} scale={scale} spritesBase={spritesBase} />
+        : <SwordPartsRow parts={swordParts} label={labels['four-sword']} scale={scale} spritesBase={spritesBase} />}
 
       <PauseStatusRow label={labels.dungeon} top={DUNGEON_Y} scale={scale} spritesBase={spritesBase}>
         {dungeonItems.map((item) => (

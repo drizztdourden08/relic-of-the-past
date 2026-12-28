@@ -431,5 +431,10 @@
   "schema.notice.split-at.note": "Letras do título antes de passar para uma segunda linha.",
   "schema.notice.trim-at": "cortar após",
   "schema.notice.trim-at.note": "Letras do título antes de o resto ser removido.",
-  "schema.notice.node": "conteúdo"
+  "schema.notice.node": "conteúdo",
+  "schema.list-name.sword-parts": "Partes da Espada Quádrupla",
+  "schema.list-name.basket": "Cesta das charadas",
+  "variable.sword-parts.note": "Quantas partes da Espada Quádrupla você tem.",
+  "variable.in-four-sword.note": "1 enquanto você está no Palácio da Espada Quádrupla.",
+  "variable.riddle-basket.note": "1 enquanto a cesta das charadas guarda uma captura."
 }

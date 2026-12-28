@@ -19651,6 +19651,7 @@ void HelmasaurKing_Draw(int k) {  // 9e853b
   KingHelmasaur_OperateTail(k, &info);
   SpriteDraw_KingHelmasaur_Eyes(k, &info);
   KingHelmasaurMask(k, &info);
+  GbaAlttp_BossHelmasaurEye(k, &info);
   SpriteDraw_KingHelmasaur_Body(k, &info);
   SpriteDraw_KingHelmasaur_Legs(k, &info);
   SpriteDraw_KingHelmasaur_Mouth(k, &info);
@@ -21120,6 +21121,7 @@ void Kyameron_Draw(int k) {  // 9ea158
   } else {
     Sprite_DrawMultiple(k, &kKyameron_Dmd[(j - 12) * 4], 4, NULL);
   }
+  GbaAlttp_BossWaterWalkerPictures(k);
 }
 
 void Sprite_99_Pengator(int k) {  // 9ea196
