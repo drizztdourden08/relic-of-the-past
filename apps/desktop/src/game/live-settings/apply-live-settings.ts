@@ -2,7 +2,7 @@
 import type { GameSettings } from '@rotp/features';
 import { updateHapticBridgeSettings, updateHapticsProfileEnabled } from '@rotp/input-mapping';
 import { log } from '../../log-bus';
-import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
+import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, keepOwnedGear, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
 import { setGameplayGateBits } from '../item-power';
 import { pushDialogLive } from '../live-settings-dialog';
 import { setSettingsStoryGates } from '../story-gates';
@@ -24,6 +24,7 @@ const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number
 const applyLiveSettings = (settings: GameSettings): void => {
   const mod = getModule();
   if (!mod) return;
+  keepOwnedGear(liveSettingsState.settings, settings);
   liveSettingsState.settings = settings;
   const features = pushFeatureWords(mod, settings);
   const ppuFlags = buildPpuFlags(settings);
