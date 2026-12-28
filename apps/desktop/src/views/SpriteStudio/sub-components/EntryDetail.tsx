@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { FactsPanel } from '@drizztdourden08/tessera/composites';
 import { Callout, Flex, List, ListItem, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
 import { StudioSection } from '@app/studio';
+import { entryFacts } from '../behavior/entry-facts';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
 import type { StudioScreenProps } from '../behavior/studio-model.type';
@@ -27,15 +28,6 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
   const replaced = entryInPack(entry, pack);
   const replacement = pack?.replacements.find((candidate) => candidate.target === entry.id);
   const game = gameArt[entry.id];
-  const poses = target?.poses.length ?? 0;
-  const facts = target
-    ? [[
-      { label: t('views-sprite-studio:detail.pictures'), value: t('views-sprite-studio:detail.picturesOf', { changed: Object.keys(replacement?.cells ?? {}).length, total: target.cells.length }) },
-      ...(poses > 0 ? [{ label: t('views-sprite-studio:detail.poses'), value: String(poses) }] : []),
-      { label: t('views-sprite-studio:detail.colors'), value: t('views-sprite-studio:detail.palettes', { count: Object.keys(replacement?.palettes ?? {}).length }) },
-      { label: t('views-sprite-studio:detail.size'), value: t('views-sprite-studio:detail.sameSize') },
-    ]]
-    : [[{ label: t('views-sprite-studio:detail.kind'), value: t('views-sprite-studio:detail.doorwayChoice') }]];
 
   return (
     <Stack gap="lg" className="sprite-studio__detail">
@@ -52,7 +44,7 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
       )}
       {!target && <BuildingPictures name={entry.name} art={buildingArt[entry.id]} />}
       <StudioSection title={t('views-sprite-studio:detail.whatIsReplaced')}>
-        <FactsPanel groups={facts} layout="rows" />
+        <FactsPanel groups={entryFacts(t, entry, replacement)} layout="rows" />
       </StudioSection>
       <StudioSection title={t('views-sprite-studio:detail.where')}>
         <List>{places.map((place) => <ListItem key={place}>{place}</ListItem>)}</List>

@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { SpriteTargetRecord } from '@rotp/game-data';
 import { partPlacements } from '@rotp/packs';
-
-type PoseUse = { used: number; mirrored: number };
+import type { PoseUse } from './pose-use.type';
 
 const poseUse = (target: SpriteTargetRecord, cell: string): PoseUse => {
   const use: PoseUse = { used: 0, mirrored: 0 };

@@ -27,4 +27,4 @@ type BxelSession = {
   returned: BxelReturn | null;
 };
 
-export type { BxelSession, StudioBxelFollow, StudioBxelHost, StudioBxelParams, StudioBxelSent };
+export type { BxelSession, StudioBxelFollow, StudioBxelHost, StudioBxelParams };

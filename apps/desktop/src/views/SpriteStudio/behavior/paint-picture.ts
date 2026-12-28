@@ -3,10 +3,8 @@ import type { RgbaImage } from '@drizztdourden08/tessera/primitives';
 import { placementIndex } from '@rotp/packs';
 import { itemAt } from '@app/checked-access';
 import { hexRgb } from './hex-rgb';
-import { CELL, OPAQUE } from './studio-art.constants';
+import { CELL, OPAQUE, RGBA } from './studio-art.constants';
 import type { PictureLayout, Placement, StudioArt } from './studio-art.type';
-
-const RGBA = 4;
 
 const paintPlacement = (image: RgbaImage, placement: Placement, pixels: Uint8Array, row: readonly string[]): void => {
   for (let y = placement.y; y < placement.y + CELL; y += 1) {

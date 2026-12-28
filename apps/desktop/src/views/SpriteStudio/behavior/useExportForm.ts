@@ -2,10 +2,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { StudioEntry, StudioExportRequest, StudioPack } from '../SpriteStudio.type';
 import { colorsInRange } from './colors-in-range';
+import type { ExportFields } from './export-form.type';
 import { exportRows } from './export-rows';
 import { usePreviewList } from './usePreviewList';
-
-type ExportFields = Pick<StudioExportRequest, 'name' | 'author' | 'version' | 'license' | 'description'>;
 
 const fieldsOf = ({ name, author, version, license, description }: StudioPack): ExportFields => ({ name, author, version, license, description });
 

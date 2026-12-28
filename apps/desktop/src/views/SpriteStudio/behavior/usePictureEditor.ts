@@ -1,24 +1,15 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useMemo } from 'react';
-import type { SpriteTargetRecord } from '@rotp/game-data';
-import type { StudioReplacement } from '../SpriteStudio.type';
 import { paintPicture } from './paint-picture';
 import { paletteOfCell } from './palette-of-cell';
+import type { PictureEditorParams } from './picture-editor.type';
 import { replacementOf } from './replacement-of';
-import type { StudioArt } from './studio-art.type';
 import { useEditorView } from './useEditorView';
 import { usePaletteEdit } from './usePaletteEdit';
 import { usePictureDraft } from './usePictureDraft';
 import { usePictureTools } from './usePictureTools';
 import { usePngTransfer } from './usePngTransfer';
 import { usePoseClock } from './usePoseClock';
-
-type PictureEditorParams = {
-  target: SpriteTargetRecord;
-  game: StudioArt;
-  replacement: StudioReplacement | undefined;
-  onSave: (replacement: StudioReplacement) => void;
-};
 
 const usePictureEditor = ({ target, game, replacement, onSave }: PictureEditorParams) => {
   const view = useEditorView(target);

@@ -2,12 +2,7 @@
 import { useEffect, useState } from 'react';
 import { itemAt } from '@app/checked-access';
 import { GAME_FRAME_MS } from '../SpriteStudio.constants';
-
-type ClockSpeed = 'game' | 'half';
-
-type ClockFrame = { pose: { id: string }; frames: number };
-
-type PoseClockParams = { frames: readonly ClockFrame[]; poseId: string | undefined; onPose: (poseId: string) => void };
+import type { ClockSpeed, PoseClockParams } from './pose-clock.type';
 
 const usePoseClock = ({ frames, poseId, onPose }: PoseClockParams) => {
   const [playing, setPlaying] = useState(false);

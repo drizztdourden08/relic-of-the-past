@@ -1,15 +1,15 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { StudioLayout } from '@drizztdourden08/tessera/composites';
-import { Status, Text } from '@drizztdourden08/tessera/primitives';
+import { Status } from '@drizztdourden08/tessera/primitives';
 import { STUDIO_EDITOR_MIN_WIDTH, StudioPanelContent } from '@app/studio';
 import { packWith } from '../behavior/pack-with';
 import { useEditorBar } from '../behavior/useEditorBar';
 import { useEditorTools } from '../behavior/useEditorTools';
 import { usePictureEditor } from '../behavior/usePictureEditor';
 import { COLOR_PANEL_WIDTH, POSE_PANEL_WIDTH } from '../SpriteStudio.constants';
-import { BxelNotice } from './BxelNotice';
 import { ColorSection } from './ColorSection';
+import { EditorNotices } from './EditorNotices';
 import type { EditScreenProps } from './EditScreen.type';
 import { PictureStage } from './PictureStage';
 import { PoseList } from './PoseList';
@@ -32,8 +32,6 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
     }),
   });
   const toolbar = useEditorTools(editor);
-  const follow = bxel?.follow;
-  const followed = follow?.packId === pack.id && follow.targetId === target.id ? follow : null;
 
   return (
     <StudioLayout
@@ -48,12 +46,7 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
           </Status>
         ),
         groups,
-        notices: (
-          <>
-            {editor.png.notice && <Text variant="caption" tone="muted">{editor.png.notice}</Text>}
-            {bxel && followed && <BxelNotice target={target} follow={followed} bxel={bxel} />}
-          </>
-        ),
+        notices: <EditorNotices editor={editor} packId={pack.id} bxel={bxel} />,
       }}
       toolbar={toolbar}
       start={{

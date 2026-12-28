@@ -1,18 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { StudioEntry, StudioPack } from '../SpriteStudio.type';
-
-type PackageRow = {
-  key: string;
-  packId: string;
-  packName: string;
-  target: string;
-  name: string;
-  building: boolean;
-  tiles: number;
-  allowed: boolean;
-};
-
-type RowContent = Pick<PackageRow, 'target' | 'building' | 'tiles'>;
+import type { PackageRow, RowContent } from './package-rows.type';
 
 const rowOf = (pack: StudioPack, entries: readonly StudioEntry[], content: RowContent): PackageRow => ({
   ...content,
@@ -29,4 +17,3 @@ const packageRows = (packs: readonly StudioPack[], entries: readonly StudioEntry
 ]);
 
 export { packageRows };
-export type { PackageRow };

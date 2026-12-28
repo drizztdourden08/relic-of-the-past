@@ -1,7 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { StudioEntry, StudioPack } from '../SpriteStudio.type';
-
-type ExportRow = { id: string; name: string; building: boolean; changed: number; total: number; palettes: number };
+import type { ExportRow } from './export-rows.type';
 
 const exportRows = (pack: StudioPack, entries: readonly StudioEntry[]): ExportRow[] => {
   const nameOf = (id: string): string => entries.find((entry) => entry.id === id)?.name ?? id;
@@ -18,4 +17,3 @@ const exportRows = (pack: StudioPack, entries: readonly StudioEntry[]): ExportRo
 };
 
 export { exportRows };
-export type { ExportRow };

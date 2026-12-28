@@ -5,12 +5,11 @@ import { Box, Button, Checkbox, Field, Stack, Text, Textarea } from '@drizztdour
 import { SPRITE_PACK_EXTENSION, SPRITE_PACK_TEXT_LIMITS } from '@rotp/hub-contracts';
 import { StudioSection } from '@app/studio';
 import { useExportForm } from '../behavior/useExportForm';
+import { FIELDS } from './ExportPackDialog.constants';
 import type { ExportPackDialogProps } from './ExportPackDialog.type';
 import { ExportTable } from './ExportTable';
 import { PackTextFields } from './PackTextFields';
 import { PreviewField } from './PreviewField';
-
-const FIELDS = ['name', 'author', 'version', 'license'] as const;
 
 const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProps) => {
   const t = useT();

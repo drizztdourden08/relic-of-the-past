@@ -18,4 +18,4 @@ interface SpriteStudioState {
   forget: (packId: string) => void;
 }
 
-export type { SpriteStudioState, StudioDraft, StudioDrafts };
+export type { SpriteStudioState, StudioDrafts };

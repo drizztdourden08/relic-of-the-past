@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { itemAt } from '@app/checked-access';
 import { hexRgb } from './hex-rgb';
-
-type ColorSpan = { row: readonly string[]; first: number; count: number };
+import type { ColorSpan } from './nearest-color.type';
 
 const nearestColor = ({ row, first, count }: ColorSpan, rgb: readonly number[]): number => {
   let best = first;

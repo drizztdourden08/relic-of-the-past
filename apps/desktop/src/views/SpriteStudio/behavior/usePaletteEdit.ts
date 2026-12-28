@@ -1,21 +1,12 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useState } from 'react';
 import { getPlatform } from '@drizztdourden08/brock-react';
-import type { SpriteTargetRecord } from '@rotp/game-data';
 import type { COLOR_SOURCES } from '../SpriteStudio.constants';
 import { colorSpan } from './color-span';
 import { decodePng } from './decode-png';
+import type { PaletteEditParams } from './palette-edit.type';
 import { paletteOfCell } from './palette-of-cell';
 import { pictureColors } from './picture-colors';
-import type { StudioArt } from './studio-art.type';
-
-type PaletteEditParams = {
-  target: SpriteTargetRecord;
-  art: StudioArt;
-  game: StudioArt;
-  cell: string | null;
-  commit: (art: StudioArt) => void;
-};
 
 const usePaletteEdit = ({ target, art, game, cell, commit }: PaletteEditParams) => {
   const [chosen, setChosen] = useState<string | null>(null);

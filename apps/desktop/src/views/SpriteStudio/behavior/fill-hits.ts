@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
+import { STEPS } from './fill-hits.constants';
 import { hitPicture } from './hit-picture';
 import type { PictureHit, PictureLayout, PicturePoint, StudioArt } from './studio-art.type';
-
-const STEPS: readonly PicturePoint[] = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
 
 const valueAt = (art: StudioArt, hit: PictureHit | null): number => (hit ? art.cells[hit.cell]?.[hit.index] ?? 0 : -1);
 

@@ -1,23 +1,13 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useState } from 'react';
 import { getPlatform, useT } from '@drizztdourden08/brock-react';
-import type { SpriteTargetRecord } from '@rotp/game-data';
 import { decodePng } from './decode-png';
 import { encodePng } from './encode-png';
 import { importPicture } from './import-picture';
 import { paintPicture } from './paint-picture';
 import { paletteOfCell } from './palette-of-cell';
-import type { PictureLayout, StudioArt } from './studio-art.type';
-
-const PNG = 'png';
-
-type PngTransferParams = {
-  target: SpriteTargetRecord;
-  layout: PictureLayout;
-  art: StudioArt;
-  fileName: string;
-  commit: (art: StudioArt) => void;
-};
+import { PNG } from './png-transfer.constants';
+import type { PngTransferParams } from './png-transfer.type';
 
 const usePngTransfer = ({ target, layout, art, fileName, commit }: PngTransferParams) => {
   const t = useT();
@@ -27,7 +17,7 @@ const usePngTransfer = ({ target, layout, art, fileName, commit }: PngTransferPa
     const picked = await getPlatform().filePicker.pickFile({ extensions: [PNG] });
     const image = picked ? await decodePng(picked.bytes) : null;
     if (!picked) return;
-    if (!image || image.width !== layout.width || image.height !== layout.height) {
+    if (image?.width !== layout.width || image.height !== layout.height) {
       setNotice(t('views-sprite-studio:png.wrongSize', { width: layout.width, height: layout.height }));
       return;
     }

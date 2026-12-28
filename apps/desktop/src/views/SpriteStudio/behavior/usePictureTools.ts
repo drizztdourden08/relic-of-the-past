@@ -1,17 +1,13 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useState } from 'react';
-import type { SpriteTargetRecord } from '@rotp/game-data';
 import type { PixelCanvasPhase, PixelCanvasPoint } from '@app/compounds/PixelCanvas/PixelCanvas.type';
 import { FIRST_COLOR } from '../SpriteStudio.constants';
 import { applyTool } from './apply-tool';
 import { colorSpan } from './color-span';
 import { hitPicture } from './hit-picture';
 import { paletteOfCell } from './palette-of-cell';
-import type { PictureLayout, StudioArt, StudioTool } from './studio-art.type';
-
-type ToolDraft = { art: StudioArt; commit: (art: StudioArt) => void; amend: (art: StudioArt) => void };
-
-type PictureToolsParams = { target: SpriteTargetRecord; layout: PictureLayout; draft: ToolDraft };
+import type { PictureToolsParams } from './picture-tools.type';
+import type { StudioTool } from './studio-art.type';
 
 const usePictureTools = ({ target, layout, draft }: PictureToolsParams) => {
   const [tool, setTool] = useState<StudioTool>('pencil');

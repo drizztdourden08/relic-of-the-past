@@ -7,12 +7,11 @@ import { itemAt } from '@app/checked-access';
 import { StudioSection } from '@app/studio';
 import { usePackageForm } from '../behavior/usePackageForm';
 import { PackageClashes } from './PackageClashes';
+import { FIELDS } from './PackageDialog.constants';
 import type { PackageDialogProps } from './PackageDialog.type';
 import { PackageRows } from './PackageRows';
 import { PackTextFields } from './PackTextFields';
 import { PreviewField } from './PreviewField';
-
-const FIELDS = ['name', 'author', 'license'] as const;
 
 const PackageDialog = ({ entries, host, onClose }: PackageDialogProps) => {
   const t = useT();

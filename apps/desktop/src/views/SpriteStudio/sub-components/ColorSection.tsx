@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Box, Button, ColorSwatch, Field, Icon, SegmentedControl, Select, Stack, Text, TextInput } from '@drizztdourden08/tessera/primitives';
+import { Button, Field, Icon, SegmentedControl, Select, Stack, Text, TextInput } from '@drizztdourden08/tessera/primitives';
 import { SPRITE_COLOR_RE } from '@rotp/hub-contracts';
 import type { EditorPartProps } from '../behavior/editor-screen.type';
 import { COLOR_SOURCES } from '../SpriteStudio.constants';
+import { ColorSwatches } from './ColorSwatches';
 
 const ColorSection = ({ editor }: EditorPartProps) => {
   const t = useT();
@@ -38,21 +39,7 @@ const ColorSection = ({ editor }: EditorPartProps) => {
           onChange={palette.setPaletteId}
         />
       )}
-      <Box className="sprite-studio__swatches">
-        {row.map((color, index) => (
-          <ColorSwatch
-            key={label(index)}
-            size="sm"
-            color={color}
-            aria-label={label(index)}
-            transparent={index === 0}
-            unused={index > 0 && !inSpan(index)}
-            selected={tools.color === index}
-            disabled={index > 0 && !inSpan(index)}
-            onClick={() => tools.setColor(index)}
-          />
-        ))}
-      </Box>
+      <ColorSwatches row={row} selected={tools.color} labelOf={label} isUsable={inSpan} onPick={tools.setColor} />
       <Field size="sm" label={label(tools.color)} hint={t(fixed ? 'views-sprite-studio:colors.gameHint' : 'views-sprite-studio:colors.hexHint')}>
         <TextInput
           key={`${source}-${paletteId}-${tools.color}-${hex}`}

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import type { ExportRow } from './export-rows';
+import type { ExportRow } from './export-rows.type';
 
 const savedAsKey = ({ building, changed, palettes }: ExportRow) => {
   if (building) return 'views-sprite-studio:saved.line' as const;

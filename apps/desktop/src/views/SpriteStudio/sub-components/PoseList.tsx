@@ -7,8 +7,7 @@ import { StudioSection } from '@app/studio';
 import type { EditorPartProps } from '../behavior/editor-screen.type';
 import { poseStatus } from '../behavior/pose-status';
 import { ArtPicture } from './ArtPicture';
-
-const TONES = { game: 'neutral', edited: 'warning', done: 'success' } as const;
+import { TONES } from './PoseList.constants';
 
 const PoseList = ({ editor }: EditorPartProps) => {
   const t = useT();

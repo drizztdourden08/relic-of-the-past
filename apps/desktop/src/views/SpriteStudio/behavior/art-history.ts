@@ -1,15 +1,9 @@
 /* @layer renderer-components @kind logic */
+import type { HistoryStep } from './art-history.type';
 import { rebasedArt } from './rebased-art';
 import { sameArt } from './same-art';
 import { HISTORY_LIMIT } from './studio-art.constants';
 import type { ArtHistory, StudioArt } from './studio-art.type';
-
-type HistoryStep =
-  | { type: 'saved'; art: StudioArt }
-  | { type: 'commit'; art: StudioArt }
-  | { type: 'amend'; art: StudioArt }
-  | { type: 'undo' }
-  | { type: 'redo' };
 
 const undo = (history: ArtHistory): ArtHistory => {
   const previous = history.past.at(-1);
@@ -35,7 +29,7 @@ const artHistory = (history: ArtHistory, step: HistoryStep): ArtHistory => {
     case 'commit': return { ...history, past: [...history.past, history.present].slice(-HISTORY_LIMIT), present: step.art, future: [] };
     case 'amend': return { ...history, present: step.art };
     case 'undo': return undo(history);
-    default: return redo(history);
+    case 'redo': return redo(history);
   }
 };
 
