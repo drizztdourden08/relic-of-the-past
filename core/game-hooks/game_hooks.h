@@ -303,12 +303,20 @@ uint8 GameHook_FallingPrizeKind(uint8 vanilla_kind);
 // prize falls as.
 uint8 GameHook_FallingPrizeGrantId(uint8 falling_item);
 
-// The kCrystal_Tab0 slot the rising-crystal cutscene draws from, kept in range for a crystal
-// assigned to a dungeon that has no crystal layout of its own.
-int GameHook_CrystalCutsceneSlot(int vanilla_slot);
-
 // The palace index the maiden's message is chosen from, following the assigned crystal.
 int GameHook_PrizeCutscenePalaceX2(int vanilla_x2);
+
+bool GameHook_DungeonHoldsCrystal(void);
+
+// ─── Crystal scene (crystal_scene.c) ───
+int GameHook_CrystalCutsceneSlot(int vanilla_slot);
+void GameHook_PlaceCrystalScene(int maiden);
+
+// ─── Prize marks of the world map (map_prize_marks.c) ───
+int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
+bool GameHook_PalacePrizeTaken(int palace);
+bool GameHook_MapMarkDone(int mark, bool vanilla_done);
+bool GameHook_MapMarkIsNumber(int *spr, uint8 *flags, uint8 *ch, bool vanilla_number);
 
 // ─── Fairy proximity (fairy_proximity.c) ───
 

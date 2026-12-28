@@ -8858,7 +8858,7 @@ void CrystalCutscene_SpawnMaiden() {  // 9ecd48
   sprite_floor[j] = 0;
   sprite_A[j] = Ancilla_TerminateSelectInteractives(j);
   item_receipt_method = 0;
-  if (BYTE(cur_palace_index_x2) == 24) {
+  if (GameHook_PrizeCutscenePalaceX2(BYTE(cur_palace_index_x2)) == 24) {
     sprite_oam_flags[j] = 9;
     follower_indicator = 1;
   } else {
@@ -8868,6 +8868,7 @@ void CrystalCutscene_SpawnMaiden() {  // 9ecd48
   follower_indicator = 0;
   dung_floor_x_offs = BG2HOFS_copy2 - link_x_coord + 0x79;
   dung_floor_y_offs = 0x30 - (uint8)BG1VOFS_copy2;
+  GameHook_PlaceCrystalScene(j);
   dung_hdr_collision_2_mirror = 1;
 }
 
