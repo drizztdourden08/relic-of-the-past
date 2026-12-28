@@ -45,6 +45,8 @@ enum {
   kGbaAssetGatekeeper,  // kGbaPalaceGatekeeper: The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part.
   kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.
   kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
+  kGbaAssetQuestRooms,  // kGbaAlttpQuestRooms: Base rooms the riddle quest adds a person to: room id words, then one sprite list per room in the engine format.
+  kGbaAssetLumberjack,  // kGbaAlttpLumberjack: The riddle quest giver: his record, his sprite tiles (tile number then 32 bytes each), the basket picture.
   kGbaAlttpAssetCount,
 };
 // clang-format on

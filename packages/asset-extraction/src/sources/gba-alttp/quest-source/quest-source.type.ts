@@ -24,4 +24,39 @@ interface GbaRiddleQuest {
   promptTexts: number[];
 }
 
-export type { GbaPalaceGatekeeper, GbaRiddleQuest, GbaSpritePart };
+interface GbaSpriteTile {
+  tile: number;
+  snes4bpp: Buffer;
+}
+
+interface GbaSwordTechnique {
+  graphics: number[];
+  learnedText: number;
+}
+
+interface GbaLumberjack {
+  entityType: number;
+  room: number;
+  properties: number[];
+  xNudge: number;
+  catchCooldown: number;
+  basketCarrier: number;
+  techniqueCarrier: number;
+  carvingRiddles: number[];
+  technique: GbaSwordTechnique;
+  texts: number[];
+  parts: GbaSpritePart[];
+  tiles: GbaSpriteTile[];
+  basketPicture: Buffer;
+}
+
+interface GbaQuestRoom {
+  room: number;
+  sortMode: number;
+  hostedTypes: number[];
+  records: Buffer[];
+}
+
+export type {
+  GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest, GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
+};

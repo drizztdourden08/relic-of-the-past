@@ -54,7 +54,7 @@ const hookSrcs = [
   'host_menu', 'host_menu_gear',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
-  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room', 'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit',
+  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room', 'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_riddle_catch', 'gba_quest_receipt',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'death_link',
 ].map((f) => h(`${f}.c`));
 

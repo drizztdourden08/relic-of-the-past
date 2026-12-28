@@ -1222,6 +1222,8 @@ void Sprite_Get16BitCoords(int k) {  // 8684c1
 }
 
 void Sprite_ExecuteSingle(int k) {  // 8684e2
+  if (GbaAlttp_RiddleCatch(k))
+    return;
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);

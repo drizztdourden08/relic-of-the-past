@@ -31,9 +31,21 @@ void GameHook_BankSaveLoad(int sram_offset);
 void GameHook_BankSaveErase(int slot);
 void GameHook_BankSaveCopy(int to_slot, int from_slot);
 /* The dungeon's own per-file flags, kept with the bank. Always clear without the extra dungeon. */
-enum { kGbaPalaceFlagGatePaid = 1 };
+enum {
+  kGbaPalaceFlagGatePaid = 1,
+  /* The riddle quest's reward was taught on this file. */
+  kGbaPalaceFlagTechnique = 2,
+  /* Four-bit fields of the same word: the riddle the quest stands at, and what the basket
+     holds. The cartridge does not save the basket's content, so neither does the port. */
+  kGbaPalaceFieldRiddle = 4,
+  kGbaPalaceFieldBasket = 8,
+  kGbaPalaceFieldMask = 0xf,
+  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket,
+};
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
+int GbaAlttp_PalaceFileField(int shift);
+void GbaAlttp_SetPalaceFileField(int shift, int value);
 void GbaAlttp_SanitizeSaveBank(void);
 void GbaAlttp_PatchTransAuxStaging(void);
 void GbaAlttp_PinCameraBounds(void);
@@ -102,6 +114,11 @@ void GbaAlttp_ServeDialogueText(MemBlk *text);
 // dungeon. Each returns false, having done nothing, everywhere else.
 bool GbaAlttp_GatekeeperPrep(int k);
 bool GbaAlttp_GatekeeperMain(int k);
+
+// The riddle quest: a sprite the quest's riddle names is caught with the net and offered for
+// the basket. True when the sprite's own routine must not run this frame. Does nothing
+// without the extra dungeon.
+bool GbaAlttp_RiddleCatch(int k);
 
 // Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
 void GbaAlttp_ShowNameCard(void);

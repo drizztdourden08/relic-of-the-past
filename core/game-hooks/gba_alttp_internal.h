@@ -34,4 +34,35 @@ int GbaAlttpTextTokenSize(const uint8 *at);
  *  box. Returns the line's new length. */
 int GbaAlttpFitTextRow(uint8 *line, int length, int capacity, int changed_at);
 
+/** Writes a person's property bytes, as the cartridge's table has them, and nudges him. */
+void GbaAlttpPersonPrep(int k, const uint8 *property, uint8 x_nudge);
+
+/** Draws a person from five-byte parts (x, y, tile and flags word, size) with his shadow. */
+void GbaAlttpPersonDraw(int k, const uint8 *part_bytes, int count);
+
+/** True when the people and pictures the cartridge adds to base rooms exist. */
+bool GbaAlttpQuestOn(void);
+
+/** The cartridge's sprite list of a base room it changes, or NULL for the room's own. */
+const uint8 *GbaAlttpQuestRoomSprites(uint16 room);
+
+/** The riddle quest's giver, hosted by the gatekeeper's engine type. False when the sprite
+ *  is not him. */
+bool GbaAlttpLumberjackPrep(int k);
+bool GbaAlttpLumberjackMain(int k);
+
+/** Frames a creature let go cannot be caught again, from the cartridge. */
+int GbaAlttpRiddleCatchCooldown(void);
+
+/** Starts the hold-up of a gift that is no item of the base game, through an item it is held
+ *  up like. False when no hold-up could start. */
+bool GbaAlttpHoldUpPicture(uint8 carrier, MemBlk picture);
+bool GbaAlttpHoldUpSword(uint8 carrier, const uint8 *graphic_of_level);
+
+/** Writes the gift's picture again while its hold-up lives. */
+void GbaAlttpKeepHeldPicture(uint8 carrier, MemBlk picture);
+
+/** True at the frame the base game shows a held item's text, and when no hold-up lives. */
+bool GbaAlttpHeldAtMessagePoint(uint8 carrier);
+
 #endif  // ZELDA3_GBA_ALTTP_INTERNAL_H_
