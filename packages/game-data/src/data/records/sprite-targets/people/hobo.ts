@@ -19,7 +19,7 @@ const HOBO: CharacterTargetSpec = {
     [['s55-2b', -5, 3, 8], ['s55-08', 3, 3, 16], ['s55-26', -5, 3, 16]],
   ],
   animations: [],
-  screens: ['screen-036'],
+  screens: ['screen-026'],
 };
 
 export { HOBO };

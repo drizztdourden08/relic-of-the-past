@@ -14,6 +14,10 @@ const ENEMY_BOMB: CharacterTargetSpec = {
     { from: 'streamed', sheet: 10, high: true, palette: 'row4', tiles: [0x2e, 0x2f, 0x3e, 0x3f] },
   ],
   palettes: [
+    {
+      id: 'row0', row: 0, label: 'Row 0', followsGame: true, source: { table: 'spriteAux3', first: 21, count: 7, at: 1 },
+      more: [{ table: 'spriteMisc', first: 63, count: 7, at: 9 }],
+    },
     { id: 'row1', row: 1, label: 'Row 1', followsGame: true, source: { table: 'spriteMain', first: 60, count: 15, at: 1 } },
     { id: 'row2', row: 2, label: 'Row 2', followsGame: true, source: { table: 'spriteMain', first: 75, count: 15, at: 1 } },
     { id: 'row3', row: 3, label: 'Row 3', followsGame: true, source: { table: 'spriteMain', first: 90, count: 15, at: 1 } },

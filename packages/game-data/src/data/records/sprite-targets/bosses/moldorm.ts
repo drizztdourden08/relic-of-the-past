@@ -56,7 +56,7 @@ const MOLDORM: CharacterTargetSpec = {
     ],
   ],
   animations: [],
-  screens: ['screen-101', 'screen-365'],
+  screens: ['screen-365', 'screen-101'],
 };
 
 export { MOLDORM };

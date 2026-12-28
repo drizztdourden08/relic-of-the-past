@@ -21,14 +21,14 @@ const FLUTE_BIRD: CharacterTargetSpec = {
   poses: [
     [['v88-04', 0, 0, 16]],
     [['v88-02', 0, 0, 16]],
+    [['v88-0e', 0, 0, 16]],
     [['v88-04', 0, 0, 16, 'x']],
     [['v88-02', 0, 0, 16, 'x']],
-    [['v88-0e', 0, 0, 16]],
   ],
   animations: [
     [[1, 4], [0, 8]],
   ],
-  screens: ['screen-072', 'screen-059', 'screen-031', 'screen-324', 'screen-280'],
+  screens: ['screen-324', 'screen-280', 'screen-072', 'screen-059', 'screen-031'],
 };
 
 export { FLUTE_BIRD };

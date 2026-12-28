@@ -29,7 +29,7 @@ const HOBOS_CAMPFIRE: CharacterTargetSpec = {
     [[1, 16], [5, 16], [4, 16], [3, 16]],
     [[2, 8], [0, 8]],
   ],
-  screens: ['screen-036'],
+  screens: ['screen-026'],
 };
 
 export { HOBOS_CAMPFIRE };

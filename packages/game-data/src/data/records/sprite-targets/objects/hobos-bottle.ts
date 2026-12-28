@@ -19,7 +19,7 @@ const HOBOS_BOTTLE: CharacterTargetSpec = {
     [['s55-0a', 5, -11, 16]],
   ],
   animations: [],
-  screens: ['screen-036'],
+  screens: ['screen-026'],
 };
 
 export { HOBOS_BOTTLE };

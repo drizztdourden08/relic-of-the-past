@@ -17,7 +17,7 @@ const AGAHNIMS_SHADOW: CharacterTargetSpec = {
     { from: 'sheet', sheet: 67, palette: 'row5', tiles: [0x1f, 0x2c, 0x2d, 0x2e, 0x2f, 0x3c, 0x3d, 0x3e, 0x3f] },
   ],
   palettes: [
-    { id: 'row5', row: 5, label: 'Row 5', followsGame: true, source: { table: 'spriteAux1', first: 98, count: 7, at: 1 } },
+    { id: 'row5', row: 5, label: 'Row 5', followsGame: true, everyRow: true, source: { table: 'spriteAux1', first: 98, count: 7, at: 1 } },
   ],
   poses: [
     [['s67-2e', 6, 6, 16, 'xy'], ['s67-2e', -6, 6, 16, 'y'], ['s67-2e', 6, -6, 16, 'x'], ['s67-2e', -6, -6, 16]],

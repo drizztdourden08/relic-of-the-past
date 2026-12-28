@@ -127,6 +127,7 @@ const SHADOW: CharacterTargetSpec = {
     { by: 'sprite', spriteType: 0xe1 },
     { by: 'sprite', spriteType: 0xe3 },
     { by: 'sprite', spriteType: 0xe4 },
+    { by: 'sprite', spriteType: 0xe6 },
     { by: 'sprite', spriteType: 0xe9 },
     { by: 'sprite', spriteType: 0xea },
     { by: 'sprite', spriteType: 0xeb },

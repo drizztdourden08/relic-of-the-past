@@ -24,7 +24,6 @@ const UNCLES_SHIELD: CharacterTargetSpec = {
   poses: [
     [['h95-04', -10, -17, 16]],
     [['h95-08', -6, 0, 16, 'x']],
-    [['h95-08', -10, -17, 16]],
   ],
   animations: [],
   screens: ['screen-171', 'screen-204'],
