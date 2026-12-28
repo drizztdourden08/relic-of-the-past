@@ -24,7 +24,9 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   acquired: readonly string[];
 }
 
-interface HeldCell extends ItemCell { id: string; apart: boolean }
+interface HeldCell extends ItemCell { id: string; apart: boolean; textId?: string; value?: number }
+
+interface SharedEntry { hudItem: number; value: number }
 
 interface MenuRole {
   id: string;
@@ -59,4 +61,6 @@ interface GearTiers {
   owned: number;
 }
 
-export type { EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource };
+export type {
+  EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource, SharedEntry,
+};

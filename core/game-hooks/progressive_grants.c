@@ -37,6 +37,7 @@
 // hold-up ancilla continues as a plain blade receipt. Nothing here is reachable outside
 // the gated grant seams; see GrantSeamOpen (game_hooks_internal.h).
 #include "game_hooks_internal.h"
+#include "save_bytes.h"
 
 #define PROGRESSIVE_VIRT_FIRST 0x62
 #define PROGRESSIVE_VIRT_LAST 0x66
@@ -93,7 +94,7 @@ static int NextPresentTier(int family, int tier) {
 // The tier the player holds right now, read from the same save bytes the native
 // receipt writes. The bow byte encodes ammo in its low bit (1/2 first bow, 3/4 second),
 // so its tier is the halved value.
-static int CurrentTier(int family) {
+static int LiveTier(int family) {
   switch (family) {
     // While the smiths keep the sword the byte reads 255; the level they keep is the tier.
     case 0: return GameHook_SwordLevelOwned();
@@ -102,9 +103,23 @@ static int CurrentTier(int family) {
     case 3: return link_armor;
     case 4: return (link_item_bow + 1) >> 1;
     // The byte shares its slot with the shovel (1); 2 is the flute, 3 the woken flute.
-    default: return link_item_flute >= 3 ? 2 : link_item_flute == 2 ? 1
-                                                                    : 0;
+    default: {
+      uint8 held = GameHook_SharedSlotsHeld();
+      return held & kShared_FluteAwake ? 2 : held & kShared_Flute ? 1
+                                                                  : 0;
+    }
   }
+}
+
+static int CurrentTier(int family) {
+  int live = LiveTier(family);
+  int kind = family == 0 ? 0 : family == 1 ? 1
+                           : family == 3   ? 2
+                                           : -1;
+  if (family == 4) return live != 0 && g_ram[SRM_GEAR_OWNED + 3] ? 2 : live;
+  if (kind < 0 || !GrantSeamOpen()) return live;
+  int owned = g_ram[SRM_GEAR_OWNED + kind];
+  return owned > live ? owned : live;
 }
 
 bool GameHook_IsProgressiveVirtualId(uint8 item) {

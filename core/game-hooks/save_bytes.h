@@ -127,6 +127,10 @@
 #define SRM_GEAR_OWNED 0xF45D
 #define SRM_GEAR_OWNED_COUNT 4
 
+// ─── 0xF461: shared_slots.c, items that share one byte ───
+// Bits of shared_slots.h: both boomerangs, the shovel and the flute. Zero outside a seed.
+#define SRM_SHARED_SLOTS 0xF461
+
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end
 // of the one before it" is exactly the no-overlap property; the first and last bounds keep
@@ -159,7 +163,9 @@ _Static_assert(SRM_AP_ROOM_HASH >= SRM_AP_RECEIVED_INDEX + SRM_AP_RECEIVED_INDEX
                "online room hash overlaps the online received index");
 _Static_assert(SRM_GEAR_OWNED >= SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT,
                "owned gear overlaps the online room hash");
-_Static_assert(SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT - 1 <= HOOK_SAVE_LAST,
+_Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
+               "shared slots overlap the owned gear");
+_Static_assert(SRM_SHARED_SLOTS <= HOOK_SAVE_LAST,
                "hook save bytes must end at or before 0xF4FD");
 
 #endif  // GAME_HOOKS_SAVE_BYTES_H

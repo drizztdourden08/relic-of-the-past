@@ -40,6 +40,7 @@ interface InventoryState {
   items: number[];
   bottles: number[];
   order: number[];
+  shared: number;
 }
 
 interface EquipmentState {

@@ -8,6 +8,7 @@ interface SlotContentInput {
   assignments: Readonly<Record<SlotIndex, SlotAssignment>>;
   items: readonly number[];
   bottles: readonly number[];
+  shared?: number;
   swordTier: number;
   packId: string;
   packs: readonly GlyphPack[];
@@ -15,7 +16,7 @@ interface SlotContentInput {
   counts: { arrows: number; bombs: number };
 }
 
-type SlotScopeInput = Pick<SlotContentInput, 'slots' | 'assignments' | 'items' | 'bottles' | 'counts'>;
+type SlotScopeInput = Pick<SlotContentInput, 'slots' | 'assignments' | 'items' | 'bottles' | 'shared' | 'counts'>;
 
 interface PackSlotGlyphInput {
   slot: ModernSlot;

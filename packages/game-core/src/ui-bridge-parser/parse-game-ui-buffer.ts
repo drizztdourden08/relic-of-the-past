@@ -43,10 +43,11 @@ const hudOf = ({ u8, u16 }: UiBufferReader): HUDState => ({
   maxArrows: u8(O.maxArrows),
 });
 
-const inventoryOf = ({ run }: UiBufferReader): InventoryState => ({
+const inventoryOf = ({ run, u8 }: UiBufferReader): InventoryState => ({
   items: run(O.items, INVENTORY_ITEM_COUNT),
   bottles: run(O.bottles, BOTTLE_COUNT),
   order: run(O.order, INVENTORY_ORDER_COUNT),
+  shared: u8(O.sharedSlots),
 });
 
 const equipmentOf = ({ u8 }: UiBufferReader): EquipmentState => ({

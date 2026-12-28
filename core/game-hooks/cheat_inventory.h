@@ -10,6 +10,8 @@
 
 enum {
   kCheatSlot_PauseFirst = 0,
+  kCheatSlot_Boomerang = 1,
+  kCheatSlot_Flute = 12,
   kCheatSlot_BottleIndex = 15,
   kCheatSlot_PauseLast = 19,
   kCheatSlot_Gloves = 20,

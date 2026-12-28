@@ -732,7 +732,7 @@ void AncillaAdd_ItemReceipt(uint8 ain, uint8 yin, int chest_pos) {  // 8985e8
   uint8 v = kValueToGiveItemTo[j];
   uint8 *p = GameHook_ReceiptTargetByte(j, &g_ram[kMemoryLocationToGiveItemTo[j]]);
   if (!sign8(v))
-    *p = GameHook_ReceiptPayout(j, v);
+    *p = GameHook_SlotReceiptValue(j, *p, GameHook_ReceiptPayout(j, v));
 
   if (j == 0x1f)
     link_is_bunny = 0;

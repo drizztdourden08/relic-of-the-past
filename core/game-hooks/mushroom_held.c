@@ -22,11 +22,17 @@
 #define SLOT_EMPTY 0
 #define SLOT_MUSHROOM 1
 #define SLOT_POWDER 2
+#define MUSHROOM_BEHIND 1
+#define POWDER_BEHIND 2
 
 #define srm_mushroom_behind_powder (*(uint8 *)(g_ram + SRM_MUSHROOM_BEHIND_POWDER))
 
 static bool BehindPowder(void) {
-  return GrantSeamOpen() && link_item_mushroom == SLOT_POWDER && srm_mushroom_behind_powder != 0;
+  return GrantSeamOpen() && link_item_mushroom == SLOT_POWDER && srm_mushroom_behind_powder == MUSHROOM_BEHIND;
+}
+
+static bool PowderBehind(void) {
+  return GrantSeamOpen() && link_item_mushroom == SLOT_MUSHROOM && srm_mushroom_behind_powder == POWDER_BEHIND;
 }
 
 // misc.c's receipt, right before it applies |item| to its byte. A Mushroom or a Powder that
@@ -43,7 +49,7 @@ void GameHook_MushroomSlotReceipt(uint8 item) {
     return;
   }
   if (held == arriving) return;
-  srm_mushroom_behind_powder = 1;
+  srm_mushroom_behind_powder = MUSHROOM_BEHIND;
   printf("[Randomizer] Mushroom slot: receipt 0x%02x with slot value %d held, Mushroom kept behind the Powder\n",
          item, held);
 }
@@ -53,13 +59,30 @@ bool GameHook_MushroomHeld(bool vanilla_held) {
   return vanilla_held || BehindPowder();
 }
 
+bool GameHook_PowderHeld(void) {
+  return link_item_mushroom == SLOT_POWDER || PowderBehind();
+}
+
+bool GameHook_ShowInPouch(int value) {
+  if (link_item_mushroom == value) return true;
+  if (value == SLOT_MUSHROOM && BehindPowder()) {
+    srm_mushroom_behind_powder = POWDER_BEHIND;
+    link_item_mushroom = SLOT_MUSHROOM;
+    return true;
+  }
+  if (value != SLOT_POWDER || !PowderBehind()) return false;
+  srm_mushroom_behind_powder = MUSHROOM_BEHIND;
+  link_item_mushroom = SLOT_POWDER;
+  return true;
+}
+
 // The witch takes the Mushroom: what the slot byte reads afterwards. The game writes 0; a
 // Mushroom taken from behind the Powder leaves the Powder where it is.
 uint8 GameHook_MushroomSlotAfterWitch(void) {
-  bool behind = BehindPowder();
+  bool behind = BehindPowder() || PowderBehind();
   if (GrantSeamOpen()) srm_mushroom_behind_powder = 0;
   if (!behind) return SLOT_EMPTY;
-  printf("[Randomizer] Mushroom slot: the witch took the Mushroom from behind the Powder\n");
+  printf("[Randomizer] Mushroom slot: the witch took the Mushroom, the Powder stays\n");
   return SLOT_POWDER;
 }
 

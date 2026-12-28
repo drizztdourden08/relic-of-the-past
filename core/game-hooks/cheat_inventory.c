@@ -95,6 +95,7 @@ void WasmCheatSetInventorySlot(int slot, int value) {
   g_ram[kCheatSlotOffset[slot]] = (uint8)value;
   // The Mushroom and the Powder share this byte: the value set here is the whole slot.
   if (&g_ram[kCheatSlotOffset[slot]] == &link_item_mushroom) GameHook_MushroomSlotSetExactly();
+  if (slot == kCheatSlot_Boomerang || slot == kCheatSlot_Flute) GameHook_SharedSlotsSetExactly();
   AfterSlotWrite(slot, value);
   printf("[Cheat] SetInventorySlot: slot=%d value=%d\n", slot, value);
 }

@@ -57,6 +57,7 @@ uint8 GameHook_StumpyFluteSlot(void);
 bool GameHook_StumpyFinished(void);
 #include "smith_sword.h"
 #include "mushroom_held.h"
+#include "shared_slots.h"
 
 // Whether the continue/death menu offers the third (mountain) spawn: the real
 // completion bit while the elder's grant is overridden this session, the vanilla
@@ -311,8 +312,8 @@ bool GameHook_DungeonHoldsCrystal(void);
 // ─── Crystal scene (crystal_scene.c) ───
 int GameHook_CrystalCutsceneSlot(int vanilla_slot);
 void GameHook_PlaceCrystalScene(int maiden);
-
 void GameHook_ForeignSceneEnds(void);
+
 // ─── Prize marks of the world map (map_prize_marks.c) ───
 int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
 bool GameHook_PalacePrizeTaken(int palace);
@@ -659,11 +660,11 @@ void GameHook_ArmReceiptClassMessage(uint8 item_id, int fallback_msg);
 // Called from the one vendored seam in ancilla.c where the receipt's message id is chosen.
 int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg);
 
-// ─── Tracker Notifications (game_hooks.c) ───
 // Whether the receipt in ancilla slot |k| shows its line in one of the five shop rooms, where the
 // game shows none: a chest of a seed does.
 bool GameHook_ReceiptSpeaksInShop(int k);
 
+// ─── Tracker Notifications (game_hooks.c) ───
 
 // Called from Link_ReceiveItem() whenever the player receives an item.
 void GameHook_NotifyItemReceived(uint8 item_id, uint8 method);

@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { INVENTORY_SLOT, SRM_SWORD_AT_SMITHS, blockOffsetOf, inventoryOffset } from '@rotp/game-core';
+import { INVENTORY_SLOT, SRM_SHARED_SLOTS, SRM_SWORD_AT_SMITHS, blockOffsetOf, inventoryOffset } from '@rotp/game-core';
 import type { ItemId } from '@rotp/game-data';
 import { inventoryStateOf, inventoryToItemSet } from '../../tracker/inventory';
 import { mushroomHeldIn } from './mushroom-held-in';
@@ -23,6 +23,7 @@ const blockInventory = (block: Uint8Array): Set<ItemId> => {
     bombsEverHeld: Number(holdsBombs),
     swordAtSmiths: at(blockOffsetOf(SRM_SWORD_AT_SMITHS)),
     mushroomHeld: Number(mushroomHeldIn(block)),
+    sharedSlots: at(blockOffsetOf(SRM_SHARED_SLOTS)),
   }));
 };
 
