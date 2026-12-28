@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-type RouteId = 'game' | 'game-no-hud' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed'
+type RouteId = 'game' | 'game-no-hud' | 'hud' | 'dialog' | 'notices' | 'timer'
   | 'checks' | 'inventory' | 'items' | 'controls' | 'music' | 'sound';
 
 type SliceKind = 'picture' | 'viewport' | 'overlays' | 'hud' | 'dialog' | 'notices' | 'timer' | 'tracker' | 'input' | 'music' | 'session'

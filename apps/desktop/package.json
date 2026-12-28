@@ -19,7 +19,7 @@
   },
   "scripts": {
     "dev": "brock dev",
-    "build": "brock build",
+    "build": "brock build --no-sync",
     "package": "brock package",
     "start": "brock start",
     "start:headless": "brock start -- --no-focus --muted",

@@ -9,6 +9,7 @@ const ROUTE_PAGES: Partial<Record<RouteId, RoutePage>> = {
   hud: lazy(async () => ({ default: (await import('./HudRoute')).HudRoute })),
   dialog: lazy(async () => ({ default: (await import('./DialogRoute')).DialogRoute })),
   notices: lazy(async () => ({ default: (await import('./NoticesRoute')).NoticesRoute })),
+  timer: lazy(async () => ({ default: (await import('./TimerRoute')).TimerRoute })),
   checks: lazy(async () => ({ default: (await import('./ChecksRoute')).ChecksRoute })),
   inventory: lazy(async () => ({ default: (await import('./InventoryRoute')).InventoryRoute })),
   items: lazy(async () => ({ default: (await import('./ItemsRoute')).ItemsRoute })),

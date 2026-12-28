@@ -171,3 +171,20 @@ html,
   visibility: hidden;
   pointer-events: none;
 }
+
+.stream-timer {
+  position: absolute;
+  inset: 0;
+  align-items: stretch;
+}
+
+.stream-timer__digits {
+  font-size: 18vw;
+  text-align: center;
+  text-shadow: 0 0 0.12em var(--c-bg);
+}
+
+.stream-timer__row {
+  display: flex;
+  justify-content: space-between;
+}

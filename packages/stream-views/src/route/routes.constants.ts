@@ -1,6 +1,6 @@
 /* @layer shared-config @kind constants */
 import type { RouteDef } from './route.type';
-import { BACKGROUND, ROWS, SCALE, SHOW_NAME } from './route-options.constants';
+import { BACKGROUND, ROWS, SCALE } from './route-options.constants';
 
 const PICTURE = { frames: true, sound: false, size: 'picture', options: [SCALE, BACKGROUND] } as const;
 
@@ -29,8 +29,6 @@ const STREAM_ROUTES: readonly RouteDef[] = [
     id: 'timer', path: '/timer', ...QUIET, needs: ['timer'], size: { width: 420, height: 300 },
     options: [{ key: 'clock', kind: 'switch', initial: true }, { key: 'rows', kind: 'number', min: 0, max: 20, initial: 6 }, BACKGROUND],
   },
-  { id: 'run', path: '/run', ...QUIET, needs: ['timer', 'session'], size: CARD, options: [SHOW_NAME, BACKGROUND] },
-  { id: 'seed', path: '/seed', ...QUIET, needs: ['timer', 'session'], size: CARD, options: [SHOW_NAME, BACKGROUND] },
   {
     id: 'checks', path: '/checks', ...QUIET, needs: ['tracker'], size: { width: 420, height: 330 },
     options: [ROWS, { key: 'group', kind: 'choice', values: ['none', 'area'], initial: 'none' }, BACKGROUND],

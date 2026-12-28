@@ -19,6 +19,4 @@ const SCALE: RouteOption = { key: 'scale', kind: 'number', min: 0, max: 8, initi
 
 const ROWS: RouteOption = { key: 'rows', kind: 'number', min: 1, max: 20, initial: 5 };
 
-const SHOW_NAME: RouteOption = { key: 'name', kind: 'switch', initial: true };
-
-export { BACKGROUND, COLOR_SHAPE, NAME_SHAPE, PICTURE_SIZE_FALLBACK, ROWS, SCALE, SHOW_NAME, SWITCH_WORDS, TRANSPARENT };
+export { BACKGROUND, COLOR_SHAPE, NAME_SHAPE, PICTURE_SIZE_FALLBACK, ROWS, SCALE, SWITCH_WORDS, TRANSPARENT };

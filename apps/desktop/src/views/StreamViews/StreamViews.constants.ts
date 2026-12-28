@@ -8,7 +8,7 @@ const ROUTE_GROUPS: readonly RouteGroup[] = [
   { id: 'game', routes: ['game', 'game-no-hud'] },
   { id: 'hud', routes: ['hud', 'dialog', 'notices'] },
   { id: 'trackers', routes: ['checks', 'inventory', 'items', 'controls', 'music', 'sound'] },
-  { id: 'run', routes: ['timer', 'run', 'seed'] },
+  { id: 'run', routes: ['timer'] },
 ];
 
 const PHASE_TONES: Readonly<Record<ServerPhase, StatusTone>> = {
