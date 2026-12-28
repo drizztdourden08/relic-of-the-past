@@ -8,3 +8,12 @@
 .lobby-setup__address {
   max-width: 100%;
 }
+
+.lobby-setup--streamer .lobby-setup__code input,
+.lobby-setup--streamer .lobby-setup__address input {
+  -webkit-text-security: disc;
+}
+
+.lobby-setup--streamer .lobby-setup__address .dynamic-input__panel--panel {
+  display: none;
+}

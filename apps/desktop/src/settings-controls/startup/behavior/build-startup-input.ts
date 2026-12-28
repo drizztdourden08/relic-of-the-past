@@ -27,11 +27,12 @@ const quickSlotInput = ({ options, patch, text }: StartupInputContext): Settings
   onChange: (value) => patch({ load: { kind: 'quick', slot: Number(value) - 1 } }),
 });
 
-const saveNameInput = ({ options, patch, saveNames, text }: StartupInputContext): SettingsInput => {
+const saveNameInput = ({ options, patch, saveNames, streaming, text }: StartupInputContext): SettingsInput => {
   const value = options.load.kind === 'named' ? options.load.name : '';
   const onChange = (name: string): void => patch({ load: { kind: 'named', name } });
   if (options.profile === null) return { kind: 'text', value, onChange, placeholder: text(msg('settings-startup:save-name.placeholder')) };
-  return { kind: 'select', value, onChange, options: saveNames.map((name) => ({ value: name, label: name })) };
+  const labelOf = (name: string, index: number): string => (streaming ? text(msg('views-game-layer:streamer.save', { number: index + 1 })) : name);
+  return { kind: 'select', value, onChange, options: saveNames.map((name, index) => ({ value: name, label: labelOf(name, index) })) };
 };
 
 const buildStartupInput = (context: StartupInputContext): SettingsInput => {

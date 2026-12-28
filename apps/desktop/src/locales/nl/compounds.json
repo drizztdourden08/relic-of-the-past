@@ -96,6 +96,7 @@
   "lobby-setup.row.closed": "Gesloten",
   "lobby-setup.row.no-build": "Geen build, {address}",
   "lobby-setup.seat": "Plek",
+  "lobby-setup.seat-number": "Plek {number}",
   "lobby-setup.server-address": "Serveradres",
   "mode-badge.aria": "Modus {mode}",
   "mode-badge.randomizer": "Randomizer",

@@ -16,6 +16,7 @@ type SessionSlice = {
   status: SessionStatus;
   placement: Placement | null;
   foreignOwners: ForeignOwners;
+  streamer: boolean;
 };
 
 type SpriteSlice = { romFile: string | null; available: boolean; base: string; revision: number };
