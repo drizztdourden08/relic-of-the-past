@@ -18,6 +18,7 @@ const NOTHING_FED: FedCore = {
   menu: null,
   quick: null,
   family: null,
+  controllerKind: null,
   buttons: [],
   functions: [],
   hero: null,

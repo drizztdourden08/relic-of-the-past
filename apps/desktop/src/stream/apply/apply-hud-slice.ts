@@ -10,8 +10,8 @@ import { applyWhenNew } from './apply-when-new';
 
 const applyHudSlice = ({ values, layout }: HudSlice): void => {
   const { game, countdown, controls, extraArmorPct } = values;
-  const { family, scheme, ...assigned } = controls;
-  useFedCoreStore.getState().take({ extraArmorPct, family });
+  const { family, controllerKind, scheme, ...assigned } = controls;
+  useFedCoreStore.getState().take({ extraArmorPct, family, controllerKind });
   applyWhenNew('layout', layout, () => useHudLayoutStore.getState().setLayout(layout));
   applyWhenNew('controls', controls, () => useControlSchemeStore.setState({ ...assigned, scheme: scheme as ControlSchemeId }));
   useGameUIStore.setState(game);
