@@ -6,6 +6,7 @@ interface AcquiredState {
   record: AcquiredRecord | null;
   opened: boolean;
   settle: boolean;
+  mushroom: boolean;
   unfollow: (() => void) | null;
 }
 

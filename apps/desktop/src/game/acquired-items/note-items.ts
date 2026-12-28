@@ -17,9 +17,10 @@ const noteItems = ({ mode, inventory, saveMenu: { fileNumber } }: GameUIState): 
     void openRecord(profileId);
     return;
   }
-  acquiredState.settle = false;
+  const mushroomHeld = isMushroomHeld();
+  Object.assign(acquiredState, { settle: false, mushroom: mushroomHeld });
   const known = record[fileNumber] ?? [];
-  const owned = ownedItemIds({ inventory, mushroomHeld: isMushroomHeld() });
+  const owned = ownedItemIds({ inventory, mushroomHeld });
   const next = nextAcquired(known, { owned, settle });
   if (next === known) return;
   acquiredState.record = { ...record, [fileNumber]: next };

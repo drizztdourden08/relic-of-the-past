@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import type { HudMenuEntry } from '@rotp/hud';
+import { acquiredPlace } from './acquired-place';
 import { amountOf } from './amount-of';
 import { buildEntry } from './build-entry';
 import { flag } from './flag';
@@ -19,7 +20,7 @@ const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => 
     id, i18n, picture: sprite, textAmount: saved,
     numbers: {
       owned: flag(owned), worn: inUse, active: inUse, slot, side: flag(game.sideSlots.includes(slot)),
-      acquired: owned ? game.acquired.indexOf(id) + 1 : 0, group_order: groupOrderOf(id, saved),
+      acquired: owned ? acquiredPlace(game.acquired, id) : 0, group_order: groupOrderOf(id, saved),
       ...amountOf(game, hudItem, owned), ...magicOf(id, game.hud.magicLevel),
     },
   });
