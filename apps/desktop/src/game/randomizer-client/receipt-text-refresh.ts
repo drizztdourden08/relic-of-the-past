@@ -41,10 +41,8 @@ const startSessionReceiptTexts = (
     log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed`);
   };
   const refreshNow = (): void => refresh(getCompletedChecks());
-  const unsubscribeChecks = onCompletedChecksChanged(refresh);
-  const unsubscribeFired = onFiredLocation(refreshNow);
-  const unsubscribeStreamer = onStreamerModeChanged(refreshNow);
-  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); unsubscribeStreamer(); };
+  const unsubscribes = [onCompletedChecksChanged(refresh), onFiredLocation(refreshNow), onStreamerModeChanged(refreshNow)];
+  const stop = (): void => { for (const unsubscribe of unsubscribes) unsubscribe(); };
 
   const idAt = (index: number | undefined): number | undefined =>
     (messageIds !== null && index !== undefined ? messageIds[index] : undefined);
