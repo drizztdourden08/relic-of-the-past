@@ -64,8 +64,15 @@ interface AreaPlace {
   isLarge: boolean;
 }
 
+interface HerePlace {
+  screenId: string | null;
+  name: string | null;
+}
+
 interface HandAreaQuery extends AreaPlace {
   entrance: number;
+  cameFrom: number;
+  here: HerePlace;
   field: WalkField;
   view: ObstacleView;
   room: RoomFacts | null;
@@ -89,5 +96,5 @@ interface HandArea {
 }
 
 export type {
-  AreaPlace, HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, HandStand, OutdoorView, WalkDirection, WorldPoint,
+  AreaPlace, HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, HandStand, HerePlace, OutdoorView, WalkDirection, WorldPoint,
 };

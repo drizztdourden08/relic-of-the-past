@@ -20,7 +20,7 @@ const labelOf = ({ cellLock, kind, nativeType }: SimDoor, side: string): string 
   return `${nativeType === CRACKED_DOOR_TYPE ? 'bombable' : kind} door ${side}`;
 };
 
-const doorSource = (door: SimDoor, { ground, room }: ExitPass): ExitSource => {
+const doorSource = (door: SimDoor, { ground, room, here }: ExitPass): ExitSource => {
   const { side, tile, walk } = doorFront(door);
   const beyond = isOuterDoor(door) ? ROOM_EDGE_ADJ[side](door.roomId) : null;
   const isShut = isDoorShut(ground.field, door);
@@ -33,7 +33,7 @@ const doorSource = (door: SimDoor, { ground, room }: ExitPass): ExitSource => {
     walk,
     label: labelOf(door, side),
     tile,
-    target,
+    target: beyond === null ? { ...target, ...here } : target,
     sameRoom: beyond === null,
     fronts: doorFronts(tile, walk),
     goals: [tile],

@@ -17,7 +17,7 @@ const cellEntry = ({ ground, isSolid, things }: ObstacleQuery): CellTest => {
     if (terrain) {
       const position = { x: origin.x + col * TILE_PX, y: origin.y + (row - 1) * TILE_PX };
       const opens = cell === 'ledge' ? LEDGE_NOTE : null;
-      return { cost: terrain.cost, blockers: [{ kind: terrain.kind, needs: terrain.needs, position, opens }] };
+      return { cost: terrain.cost, blockers: [{ kind: terrain.kind, needs: terrain.needs, has: terrain.needs ? false : null, position, opens }] };
     }
     if (cell !== 'wall') return { cost: OPEN_COST, blockers: [] };
     const solid = CELL_TILES.filter(([down, right]) => isSolid(floor, row + down, col + right));

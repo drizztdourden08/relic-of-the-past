@@ -3,10 +3,10 @@ import type { ScreenCrossing } from '@rotp/game-core';
 import { collectCrossings } from '../../crossings';
 import { HOLE_ORIGIN, WALK_STEP } from '../hand-play.constants';
 import { doorFronts } from './door-fronts';
+import { entranceTarget } from './entrance-target';
 import { entranceApproach } from './entrance-approach';
 import { PIT_REACH } from './exits.constants';
 import type { ExitPass, ExitSource, WayTest } from './exits.type';
-import { handTarget } from './hand-target';
 import { ringFronts } from './ring-fronts';
 import { wayApproach } from './way-approach';
 
@@ -19,7 +19,8 @@ const holeWay = ({ tile }: ScreenCrossing, { base, ground }: ExitPass): WayTest 
 };
 
 const outdoorSource = (crossing: ScreenCrossing, pass: ExitPass): ExitSource => {
-  const { id, kind, origin, label, tile, target } = crossing;
+  const { id, kind, origin, label, tile } = crossing;
+  const target = entranceTarget(crossing, pass);
   const isHole = origin === HOLE_ORIGIN;
   return {
     id,
@@ -27,9 +28,9 @@ const outdoorSource = (crossing: ScreenCrossing, pass: ExitPass): ExitSource => 
     origin,
     side: null,
     walk: 'up',
-    label,
+    label: target.name ?? label,
     tile,
-    target: handTarget(target),
+    target,
     sameRoom: false,
     fronts: isHole ? ringFronts(tile) : doorFronts({ row: tile.row + 1, col: tile.col + 1 }, 'up'),
     ...(isHole ? { goals: [tile, { row: tile.row + 1, col: tile.col }, { row: tile.row, col: tile.col + 1 }] } : {}),

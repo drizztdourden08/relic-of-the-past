@@ -26,7 +26,7 @@ const exitsOf = (pass: ExitPass): HandExit[] => {
 };
 
 const quarterScreen = ({ screenIndex, origin, base, isSplit, ground, obstacles }: QuarterSpot, query: HandAreaQuery): HandScreen => {
-  const { indoors, entrance, outdoorsOf, room } = query;
+  const { indoors, entrance, cameFrom, here, outdoorsOf, room } = query;
   const outdoors = outdoorsOf(screenIndex);
   const reachable = Array.from({ length: GRID }, (_row, row) => Array.from({ length: GRID }, (_col, col): ReachState =>
     (ground.routes.nodeAt(base.row + row, base.col + col, 0) ? 1 : 0)));
@@ -34,6 +34,8 @@ const quarterScreen = ({ screenIndex, origin, base, isSplit, ground, obstacles }
     indoors,
     screenIndex,
     entrance,
+    cameFrom,
+    here,
     origin,
     base,
     ground,

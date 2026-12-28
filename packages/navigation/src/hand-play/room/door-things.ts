@@ -31,6 +31,14 @@ const wordsOf = ({ kind, nativeType }: SimDoor): { kind: string; needs: string |
   return { kind: DOOR_WORDS[known], needs: DOOR_ITEMS[known] ?? null };
 };
 
+const hasFor = (needs: string | null, facts: RoomFacts | null): boolean | null => {
+  if (!facts) return null;
+  if (needs === 'small key') return facts.smallKeys > 0;
+  if (needs === 'big key') return facts.hasBigKey;
+  if (needs === 'Bombs') return facts.hasBombs;
+  return needs === 'sword' ? facts.hasSword : null;
+};
+
 const doorThings = (field: WalkField, doors: readonly SimDoor[], facts: RoomFacts | null): TileThing[] =>
   doors.filter((door) => isDoorShut(field, door)).flatMap((door) => {
     const { axis, along, depth, tile } = doorFront(door);
@@ -40,7 +48,8 @@ const doorThings = (field: WalkField, doors: readonly SimDoor[], facts: RoomFact
     const place = axis === 'col'
       ? { tile: { row: from, col: along }, rows: deep, cols: DOOR_SPAN }
       : { tile: { row: along, col: from }, rows: DOOR_SPAN, cols: deep };
-    const blocker = { ...wordsOf(door), position: tilePixel(field.origin, tile), opens: doorOpener(door, facts) };
+    const words = wordsOf(door);
+    const blocker = { ...words, has: hasFor(words.needs, facts), position: tilePixel(field.origin, tile), opens: doorOpener(door, facts) };
     return FLOORS.map((floor) => ({ floor, ...place, blocker }));
   });
 

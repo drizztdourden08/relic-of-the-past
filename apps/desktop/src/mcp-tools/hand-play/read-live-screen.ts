@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { devGates, devMemory, readGameState, readLiveTiles, readWalkField } from '@rotp/game-core';
+import { cameFrom, devGates, devMemory, readGameState, readLiveTiles, readWalkField } from '@rotp/game-core';
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { screenIdForGameId } from '@rotp/game-data';
 import { areaQuarters, readHandArea } from '@rotp/navigation';
@@ -36,20 +36,22 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
   if (!field || !home) throw new Error(NO_FLOOD);
   const { indoors, index, world } = report;
   const room = indoors && home.tiles ? roomFacts(core, home.tiles, home.origin) : null;
+  const { screenId, screenName } = readGameState(core);
   const { start, ground, screens, obstacles } = readHandArea({
     indoors,
     index,
     world,
     isLarge,
     entrance: devMemory.read(core, 'ram', ENTRANCE_RAM),
+    cameFrom: cameFrom(core),
+    here: { screenId, name: screenName },
     field,
     room,
-    view: areaView(tiled, field.origin, indoors),
+    view: areaView(core, tiled, field.origin, indoors),
     outdoorsOf: (screenIndex) => outdoorView(core, report, tiled.find((quarter) => quarter.screenIndex === screenIndex)?.tiles),
   });
   const [screen] = screens;
   if (!screen) throw new Error(NO_FLOOD);
-  const { screenId } = readGameState(core);
   const quarters = screens.map((quarter, at) => ({
     screenId: at === 0 ? screenId : screenIdForGameId({ kind: 'overworld', screen: quarter.screenIndex }),
     screen: quarter,

@@ -6,10 +6,11 @@ import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
-import { ALREADY_ACROSS, DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
+import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
 import { otherQuarterText } from './other-quarter-text';
 import { screenPlace } from './screen-place';
+import { stepOut } from './step-out';
 import { withExit } from './with-exit';
 
 const goThroughExitTool = defineMcpTool({
@@ -23,6 +24,8 @@ const goThroughExitTool = defineMcpTool({
     + 'the screen reached is the expected one; for an exit inside the same room (sameRoom) it is true when Link '
     + 'went through it. A false matched is a failed call. direction overrides the pad direction; frames is the limit, 600 by default. '
     + 'A hop off a ledge and a fall into a hole are waited for, so a hole answers after the landing in the room below. '
+    + 'On the far side he takes the few steps out of the doorway or off the stair, and steppedOut is the point he reached; '
+    + 'null means he stood free already. '
     + 'After 10 seconds the call ends with partial:true and reason time-limit: call again to hold on.',
   destructive: true,
   args: {
@@ -41,10 +44,11 @@ const goThroughExitTool = defineMcpTool({
     const from = screenPlace(readGameState(core));
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
     const crossed = await goThrough({ core, pad, live, quarter, exit, walk, limit });
+    const steppedOut = crossed.transitions > 0 && CROSSED.includes(crossed.reason) ? await stepOut(core, pad) : null;
     const after = readGameState(core);
     const matched = crossed.reason === 'passed' || (crossed.reason === 'changed' && matchesTarget(exit.target, after));
     const result = {
-      from, to: screenPlace(after), expected: exit.target, ...crossed, matched, partial: crossed.reason === 'time-limit', exitState: exit.state,
+      from, to: screenPlace(after), expected: exit.target, ...crossed, matched, steppedOut, partial: crossed.reason === 'time-limit', exitState: exit.state,
     };
     return matched ? { ok: true, ...result } : { ok: false, error: crossMissText(crossed, exit, after), ...result };
   }),

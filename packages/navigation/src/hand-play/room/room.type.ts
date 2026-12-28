@@ -7,6 +7,10 @@ interface FloorSwitch {
 }
 
 interface RoomFacts {
+  smallKeys: number;
+  hasBigKey: boolean;
+  hasBombs: boolean;
+  hasSword: boolean;
   tags: readonly number[];
   switches: readonly FloorSwitch[];
 }

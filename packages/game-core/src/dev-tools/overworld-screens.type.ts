@@ -21,4 +21,17 @@ interface SharedRoom {
   note: string | null;
 }
 
-export type { GamePlace, SharedRoom, SpecialArea };
+interface RoomWay {
+  room: number;
+  entrance: number;
+  outdoors: string | undefined;
+}
+
+interface FittingScreens {
+  screens: readonly ScreenRecord[];
+  fitting: readonly ScreenRecord[];
+  isSure: boolean;
+}
+
+export type {
+  FittingScreens, RoomWay, GamePlace, SharedRoom, SpecialArea };

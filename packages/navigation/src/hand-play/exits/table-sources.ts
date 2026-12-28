@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScreenCrossing } from '@rotp/game-core';
 import { collectCrossings } from '../../crossings';
+import { overworldTarget } from '../../crossings/resolve-target';
+import { usesCachedEntrance } from '../../simulator/screen-resolve/uses-cached-entrance';
 import { SIDE_WALK } from '../hand-play.constants';
 import { LEAVE_REACH, STAIR_REACH } from './exits.constants';
 import type { ExitPass, ExitSource, WayTest } from './exits.type';
@@ -18,8 +20,10 @@ const nearWay = ({ origin, tile }: ScreenCrossing, isLeaving: boolean): WayTest 
   return fits && Math.abs(node.row - tile.row) <= reach && Math.abs(node.col - tile.col) <= reach;
 };
 
-const tableSource = (crossing: ScreenCrossing, { ground }: ExitPass): ExitSource => {
+const tableSource = (crossing: ScreenCrossing, { ground, screenIndex, cameFrom }: ExitPass): ExitSource => {
   const { id, kind, origin, side, label, tile, target } = crossing;
+  const isCached = origin === 'room-door' && usesCachedEntrance(screenIndex);
+  const way = isCached ? overworldTarget(cameFrom) : { target, label };
   const isLeaving = origin === 'room-door' || origin === 'exit-table';
   return {
     id,
@@ -27,9 +31,9 @@ const tableSource = (crossing: ScreenCrossing, { ground }: ExitPass): ExitSource
     origin,
     side: side ?? null,
     walk: (side && SIDE_WALK[side]) ?? 'up',
-    label,
+    label: way.label,
     tile,
-    target: handTarget(target),
+    target: handTarget(way.target),
     sameRoom: false,
     fronts: ringFronts(tile),
     approach: () => wayApproach(ground, nearWay(crossing, isLeaving)),

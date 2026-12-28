@@ -1,15 +1,11 @@
 /* @layer renderer-app @kind logic */
-import { readGameState, readLiveSprites, statusGet } from '@rotp/game-core';
+import { readGameState, readLiveSprites } from '@rotp/game-core';
 import type { DevCore, Point } from '@rotp/game-core';
 import { HEALTH_PER_HEART } from './link-bytes.constants';
 import { NEAREST_COUNT } from './play-turn.constants';
 import { readLiveScreen } from './read-live-screen';
 import { spriteName } from './sprite-name';
-
-const statusValue = (core: DevCore, name: string): number | null => {
-  const outcome = statusGet(core, name);
-  return outcome.ok ? outcome.values[0]?.value ?? null : null;
-};
+import { statusValue } from './status-value';
 
 const nearest = <Thing>(things: readonly Thing[], at: (thing: Thing) => Point, link: Point): Thing[] => {
   const gap = (thing: Thing): number => Math.hypot(at(thing).x - link.x, at(thing).y - link.y);

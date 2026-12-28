@@ -39,7 +39,7 @@ const stateOf = (source: ExitSource, approach: ExitApproach | null, blockers: re
   if (approach) return 'open';
   if (source.isShut) return shutState(source);
   if (source.origin === 'ow-entrance' && pass.isEventPending && blockers.length === 0) return 'closed';
-  return blockers.some(({ needs }) => needs !== null) ? 'needs-item' : 'blocked';
+  return blockers.some(({ needs, has }) => needs !== null && has !== true) ? 'needs-item' : 'blocked';
 };
 
 const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
@@ -63,7 +63,7 @@ const toHandExit = (source: ExitSource, pass: ExitPass): HandExit => {
     ...stand,
     target: source.target,
     state,
-    requirements: inTheWay.flatMap(({ needs }) => needs ?? []),
+    requirements: [...new Set(inTheWay.flatMap(({ needs, has }) => (needs && has !== true ? [needs] : [])))],
     inTheWay,
     opens: approach ? null : source.opens ?? null,
     sameRoom,

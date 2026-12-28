@@ -7,6 +7,7 @@ interface WayBlocker {
   kind: string;
   position: WorldPoint;
   needs: string | null;
+  has: boolean | null;
   opens: string | null;
 }
 

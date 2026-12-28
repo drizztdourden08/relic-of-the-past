@@ -8,11 +8,12 @@ import { doorFront } from './door-front';
 import { borderRuns } from './border-runs';
 import { EDGE_WAYS } from './exits.constants';
 import type { BorderRun, ExitApproach, ExitPass, ExitSource, WayTest } from './exits.type';
+import { isOuterDoor } from './is-outer-door';
 import { handTarget } from './hand-target';
 import { seamWays } from './seam-ways';
 import { wayApproach } from './way-approach';
 
-const isAtDoor = ({ side, from, to }: BorderRun, { doors }: ExitPass): boolean => doors.some((door) => {
+const isAtDoor = ({ side, from, to }: BorderRun, { doors }: ExitPass): boolean => doors.filter(isOuterDoor).some((door) => {
   const front = doorFront(door);
   return front.side === side.side && front.tile[front.axis] >= from - 1 && front.tile[front.axis] <= to + 1;
 });

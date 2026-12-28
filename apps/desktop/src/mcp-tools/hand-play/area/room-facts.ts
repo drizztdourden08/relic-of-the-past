@@ -4,7 +4,9 @@ import type { DevCore, LiveTiles, Point } from '@rotp/game-core';
 import { tilePixel } from '@rotp/navigation';
 import type { FloorSwitch, RoomFacts } from '@rotp/navigation';
 import { quarterObjects } from '../quarter-objects';
-import { COVERS, ROOM_TAGS_RAM, SECRET_SWITCH, SWITCH_KIND, TAG_COUNT } from './room-facts.constants';
+import { linkStatus } from '../link-status';
+import { hasTool } from './has-tool';
+import { BIG_KEYS_RAM, COVERS, FIRST_PALACE_BIT, NO_KEYS, PALACE_RAM, ROOM_TAGS_RAM, SECRET_SWITCH, SMALL_KEYS_RAM, SWITCH_KIND, TAG_COUNT } from './room-facts.constants';
 
 const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts => {
   const objects = quarterObjects(tiles);
@@ -18,7 +20,15 @@ const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts =>
         COVERS.includes(found.kind) && on === floor && tile.row === row && tile.col === col);
       return cover ? [{ position: tilePixel(origin, { row, col }), under: cover.found.kind }] : [];
     });
-  return { tags: [...devMemory.readRange(core, 'ram', ROOM_TAGS_RAM, TAG_COUNT)], switches: [...seen, ...covered] };
+  const palace = devMemory.read(core, 'ram', PALACE_RAM);
+  const smallKeys = devMemory.read(core, 'ram', SMALL_KEYS_RAM);
+  return {
+    smallKeys: smallKeys === NO_KEYS ? 0 : smallKeys,
+    hasBigKey: (devMemory.read(core, 'ram', BIG_KEYS_RAM, 2) & (FIRST_PALACE_BIT >> (palace / 2))) !== 0,
+    hasBombs: hasTool(core, 'Bombs') === true,
+    hasSword: linkStatus(core).hasSword,
+    tags: [...devMemory.readRange(core, 'ram', ROOM_TAGS_RAM, TAG_COUNT)], switches: [...seen, ...covered],
+  };
 };
 
 export { roomFacts };

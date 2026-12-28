@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export { cameFrom } from './came-from';
 export { devGates } from './dev-gates';
 export { devMemory } from './dev-memory';
 export { devTeleport } from './dev-teleport';
@@ -11,6 +12,7 @@ export type {
 } from './dev-tools.type';
 export { checkPlace } from './check-place';
 export type { LiveTiles } from './live-tiles.type';
+export { fittingScreens } from './fitting-screens';
 export { killSparingBosses } from './live-sprites/kill-sparing-bosses';
 export { readLiveSprites } from './live-sprites/read-live-sprites';
 export { readPlacedSprites } from './live-sprites/read-placed-sprites';
