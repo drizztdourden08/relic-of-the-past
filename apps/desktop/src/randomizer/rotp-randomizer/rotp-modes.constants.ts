@@ -8,6 +8,9 @@ const ROTP_MODES: readonly RandomizerGameMode[] = [
   { id: 'archipelia', label: 'Archipelia', rank: 200 },
 ];
 
-const ROTP_LABELS: Partial<RandomizerLabels> = { modes: { online: 'Archipelago' }, counters: ROTP_COUNTER_LABELS };
+const ROTP_LABELS: Partial<RandomizerLabels> = {
+  modes: { online: 'Archipelago', archipelia: 'Archipelia' },
+  counters: ROTP_COUNTER_LABELS,
+};
 
 export { ROTP_LABELS, ROTP_MODES };

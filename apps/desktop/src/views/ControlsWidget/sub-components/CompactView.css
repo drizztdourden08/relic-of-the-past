@@ -1,32 +1,11 @@
 /* @layer renderer-widgets @kind style */
-.controls-stage {
-  display: flex;
-  block-size: 100%;
-  min-block-size: 0;
-  padding: var(--space-md);
-}
-
-.controls-stage__pad {
-  display: flex;
-  flex: 1;
-  min-inline-size: 0;
-  min-block-size: 0;
-}
-
-.controls-stage__named {
-  display: flex;
-  inline-size: calc(860 * var(--size-1));
-  block-size: calc(600 * var(--size-1));
-}
-
 .compact-input {
-  --compact-tile: calc(48 * var(--size-1));
+  --compact-tile: var(--size-48);
 
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  align-content: center;
-  justify-content: center;
+  place-content: center;
   block-size: 100%;
   margin: 0;
   padding: var(--space-md);
@@ -35,14 +14,12 @@
 }
 
 .compact-input[data-line='row'] {
-  align-content: center;
-  justify-content: flex-start;
+  place-content: center flex-start;
 }
 
 .compact-input[data-line='column'] {
   flex-direction: column;
-  align-content: center;
-  justify-content: flex-start;
+  place-content: center flex-start;
 }
 
 .compact-input[data-line='grid'] {
@@ -71,7 +48,7 @@
   border-color: var(--c-primary);
 }
 
-.compact-input__art {
+.compact-input .compact-input__art {
   inline-size: calc(var(--compact-tile) - var(--space-sm));
   block-size: calc(var(--compact-tile) - var(--space-sm));
 }
@@ -84,13 +61,7 @@
   white-space: nowrap;
 }
 
-.compact-input .shortcut--pressed {
-  --c-surface: var(--c-primary);
-  --c-sunken: var(--c-primary);
-  --c-primary-text: var(--c-on-primary);
-}
-
-.compact-input .compact-input__cap {
+.compact-input .key-cap {
   font-size: var(--text-lg);
 }
 
@@ -99,7 +70,11 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  grid-column: span var(--key-span);
-  inline-size: calc(var(--key-span) * var(--compact-tile) + (var(--key-span) - 1) * var(--space-xs));
+  inline-size: var(--compact-tile);
   block-size: var(--compact-tile);
+}
+
+.compact-input__key[data-wide] {
+  grid-column: span 2;
+  inline-size: calc(2 * var(--compact-tile) + var(--space-xs));
 }

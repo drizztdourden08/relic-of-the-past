@@ -8,16 +8,21 @@ const anchorIdOf = (slot: ControllerSlotId): ControllerSilhouetteAnchorId => {
   return (group === 'face' || group === 'dpad' ? group : `${group}.${side}`) as ControllerSilhouetteAnchorId;
 };
 
+const spotWithin = (anchor: ControllerSlotId, size: number): PadSpot => {
+  const way = FACE_WAYS[anchor];
+  if (!way) return { x: 0, y: 0, r: size };
+  const own = size * FACE_RATIO;
+  const reach = size - own;
+  return { x: way.x * reach, y: way.y * reach, r: own };
+};
+
 const spotOf = ({ part, shape }: PadSpotArgs): PadSpot | null => {
   const id = anchorIdOf(part.anchor);
   const at = shape.anchors[id];
   if (!at) return null;
   const { nudge = { dx: 0, dy: 0 }, scale = 1 } = part;
-  const way = FACE_WAYS[part.anchor];
-  const size = at.r ?? EDGE_RADIUS[id] ?? 0;
-  const own = way ? size * FACE_RATIO : size;
-  const reach = way ? size - own : 0;
-  return { x: at.x + (way?.x ?? 0) * reach + nudge.dx, y: at.y + (way?.y ?? 0) * reach + nudge.dy, r: own * scale };
+  const { x, y, r } = spotWithin(part.anchor, at.r ?? EDGE_RADIUS[id] ?? 0);
+  return { x: at.x + x + nudge.dx, y: at.y + y + nudge.dy, r: r * scale };
 };
 
 export { spotOf };

@@ -5,15 +5,21 @@
 // routine, read from the cartridge: he turns to face Link, aims, fires a cannonball, is pushed back
 // by the shot, rests, and steps forward again.
 //
-// One thing differs from the cut code, needed for a soldier that can be fought: he recoils from a
-// hit like every other soldier. The cut code never ran the recoil step, so a hit left him flashing
-// for good.
+// Two things differ from the cut code, both needed for a soldier that can be fought. He recoils from
+// a hit like every other soldier: the cut code never ran the recoil step, so a hit left him flashing
+// for good. And his body meets the walls a soldier meets: his shared number carries the collision of
+// a flying shot, which ignores the trim along a wall and let a hit push him 12 pixels into it. The
+// ball is spawned with that collision as before.
 //
 // He stands in for one soldier at five posts of Agahnim's Tower (rooms 0xE0, 0xD0 and 0xB0, which
-// already load sheet 70), each an open floor with a clear line of fire. The swap happens when the
+// already load sheet 70), each on an open floor 176 by 160 pixels wide. The swap happens when the
 // room's sprites load, so the room's own death flags, kill counts and prizes treat him as the
-// soldier he replaced. It steps aside in every randomizer session, local or online, where enemy
-// placement belongs to the seed.
+// soldier he replaced.
+//
+// Randomizer sessions, local, Archipelago or Archipelia, get him too. No post holds a key, every
+// weapon that hurts the soldier he replaces hurts him at least as much, and he counts toward the
+// same clear checks, so a seed's logic holds unchanged. A list entry of another type is left alone,
+// so a seed that moves enemies keeps its own.
 #include "game_hooks_internal.h"
 #include "cut_content.h"
 #include "src/sprite.h"
@@ -36,6 +42,7 @@ enum {
   kCannonCharCount = 5,
   kCannonPaletteKeep = 0xf1,
   kCannonPalette = 0x06,
+  kShotCollision = 0x08,
   kBallFuse = 0x20
 };
 
@@ -86,7 +93,7 @@ static const uint8 kDrawBig[60] = {
   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0};
 
 static bool PostsManned(void) {
-  return (enhanced_features4 & kCutContent_CannonTroopers) != 0 && (enhanced_features3 & kFeatures3_ReceiptExport) == 0 && !GbaAlttp_IsBakedRoomActive();
+  return (enhanced_features4 & kCutContent_CannonTroopers) != 0 && !GbaAlttp_IsBakedRoomActive();
 }
 
 static void Draw(int k) {
@@ -188,6 +195,7 @@ void GameHook_CannonTrooper(int k) {
   sprite_D[k] = facing;
   if (Sprite_ReturnIfInactive(k))
     return;
+  sprite_defl_bits[k] &= ~kShotCollision;
   if (Sprite_ReturnIfRecoiling(k))
     return;
   Sprite_CheckDamageToAndFromLink(k);
