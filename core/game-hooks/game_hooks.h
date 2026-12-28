@@ -496,6 +496,7 @@ int GameHook_CapacityFixedLine(int family, int from_rung, int jump);
 #include "icon_overlays.h"
 // The capacity pickup bonus (upgrade_bonus.c): upgrade_bonus.h.
 #include "upgrade_bonus.h"
+#include "receipt_pay.h"
 
 // ─── Progressive virtual receive ids (progressive_grants.c) ───
 
