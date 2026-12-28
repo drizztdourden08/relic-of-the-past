@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_boss.h"
+#include "gba_boss_blind_internal.h"
 
 #include "src/variables.h"
 #include "src/misc.h"
@@ -18,10 +19,6 @@
  */
 
 enum {
-  kPartHead = 2,
-  kPartStruckHead = 3,
-  kStateInRobe = 6,
-  kStateRerobe = 7,
   kSpitMask = 0x7f,
   kRestTime = 0x58,
   kAimedShotEvery = 4,
@@ -68,7 +65,7 @@ static bool HeadRuns(int k) {
 static void SwordAndTouch(int k) {
   if (Sprite_CheckDamageFromLink(k)) {
     ProjectSpeedRet toward = Sprite_ProjectSpeedTowardsLink(k, kStruckSpeed);
-    sprite_A[k] = kPartStruckHead;
+    sprite_A[k] = kBlindPart_StruckHead;
     sprite_x_vel[k] = (uint8)-toward.x;
     sprite_y_vel[k] = (uint8)-toward.y;
     sprite_ai_state[k] = 0;
@@ -142,7 +139,7 @@ static int8 Quarter(uint8 speed) {
 /** After three walls the head drifts again from where it is, at a quarter of its speed. */
 static void CalmDown(int k) {
   uint8 ground_y = sprite_y_lo[k] - sprite_z[k];
-  sprite_A[k] = kPartHead;
+  sprite_A[k] = kBlindPart_Head;
   sprite_ai_state[k] = 0;
   sprite_x_vel[k] = (uint8)Quarter(sprite_x_vel[k]);
   sprite_y_vel[k] = (uint8)Quarter(sprite_y_vel[k]);
@@ -164,7 +161,7 @@ void GbaBoss_BlindStruckHead(int k) {
   uint8 walls = Sprite_CheckTileCollision(k);
   if (walls == 0) {
     int body = GbaBoss_BlindBody();
-    if (body >= 0 && sprite_C[body] != kStateInRobe && sprite_C[body] != kStateRerobe && TouchesBody(k, body))
+    if (body >= 0 && sprite_C[body] != kBlind_InRobe && sprite_C[body] != kBlind_Rerobe && TouchesBody(k, body))
       GbaBoss_BlindHeadHitsBody(k, body);
     return;
   }
