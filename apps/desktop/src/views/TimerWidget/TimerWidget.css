@@ -37,3 +37,9 @@
 .timer-widget__splits {
   max-inline-size: 100%;
 }
+
+.timer-widget__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

@@ -27,6 +27,8 @@ export { UploadRow } from './compounds/UploadRow';
 export { UploadTray } from './compounds/UploadTray';
 export { SplitRows } from './run/SplitRows';
 export type { SplitPace, SplitRowLine } from './run/SplitRows';
+export { CheckRun } from './run/CheckRun';
+export type { CheckRunWords, PickedRunFile } from './run/CheckRun';
 export { navigate } from './hooks/useLocation';
 export { useNoticeRun } from './hooks/useNoticeRun/useNoticeRun';
 export { useRecheckAccess } from './hooks/useRecheckAccess/useRecheckAccess';

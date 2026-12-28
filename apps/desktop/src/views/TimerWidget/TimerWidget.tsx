@@ -2,6 +2,7 @@
 import { useT, useWidgetPref } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { useRunView } from './behavior/useRunView';
+import { RunActions } from './sub-components/RunActions';
 import { RunClocks } from './sub-components/RunClocks';
 import { RunFooter } from './sub-components/RunFooter';
 import { RunNotice } from './sub-components/RunNotice';
@@ -27,6 +28,7 @@ const TimerWidgetContent = () => {
       <RunClocks view={view} large={large} />
       <RunSplits rows={view.rows} large={large} count={splitRows} />
       <RunFooter view={view} showCode={showCode} />
+      <RunActions />
     </Box>
   );
 };

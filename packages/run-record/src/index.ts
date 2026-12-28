@@ -39,6 +39,9 @@ export { checkRun } from './code/check-run';
 export { isRunRecord } from './code/is-run-record';
 export { runFileText } from './code/run-file-text';
 export { parseRunFile } from './code/parse-run-file';
+export { checkRunFile } from './code/check-run-file';
+export { sameCode } from './code/same-code';
+export { RUN_FILE_EXTENSION } from './code/code.constants';
 export { runView } from './view/run-view';
 export { emptyRunView } from './view/empty-run-view';
 export { runCardFacts } from './card/run-card-facts';
@@ -61,6 +64,6 @@ export type {
 export type { RunEvent } from './events/run-event.type';
 export type { ShownTimes } from './clock/clock.type';
 export type { ListedSplit, SplitList, SplitLists, SplitRow } from './splits/split.type';
-export type { RunCheck, RunProblem } from './code/check-run.type';
+export type { RunCheck, RunFileCheck, RunProblem } from './code/check-run.type';
 export type { RunView, RunViewInput, RunViewStatus } from './view/run-view.type';
 export type { RunCardFacts, RunChip, SeedCardFacts } from './card/run-card.type';

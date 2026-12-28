@@ -51,7 +51,11 @@ A split is a moment the run passes: a palace prize, an item, a story moment, an 
 
 ## Runs of a profile
 
-The Home tab of a profile lists its last twenty runs, newest first: the seed, the status, the date, both times and the run code.
+The Home tab of a profile lists its last twenty runs, newest first: the seed, the status, the date, both times and the run code. Each run has a button that saves it as a run file.
+
+## The run code and run files
+
+A run has a code of twelve characters that stands for its setup and every event in it. A finished or given-up run shows **Save run file** under the widget. **Check a run**, beside the Runs list, opens a run file, says whether it was changed after the run and compares its code with one you type in. [Run files](../run-files.md) describes the file and how to work the code out again.
 
 ## State counters on every profile
 
@@ -67,4 +71,5 @@ a copied file and a crash. A mark cannot be removed.
 > The record and its rules are in `packages/run-record/`, the frame clock in
 > `core/game-hooks/run_clock.c`, the session glue in `apps/desktop/src/game/run/`, the store in
 > `apps/desktop/src/stores/run-store/`, the widget in `apps/desktop/src/views/TimerWidget/`, the split editor in
-> `apps/desktop/src/views/SplitEditor/` and the split lists in `apps/desktop/src/storage/split-lists-store/`.
+> `apps/desktop/src/views/SplitEditor/`, the split lists in `apps/desktop/src/storage/split-lists-store/`, the run file
+> helpers in `apps/desktop/src/storage/run-files/` and the check in `packages/design/src/run/CheckRun/`.
