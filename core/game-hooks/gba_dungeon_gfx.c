@@ -22,6 +22,12 @@ bool GbaAlttp_ApplyDungeonTileAttr(void) {
   if (!GbaAlttp_IsPalaceActive())
     return false;
   MemBlk bank = GbaAlttpAsset(kGbaAssetTileAttributes);
+  /* A room on another tile set than the shared one reads its own bank, as the cartridge does. */
+  int room = GbaAlttpFindRoom(dungeon_room_index);
+  MemBlk own = room < 0 ? (MemBlk){0, 0}
+                        : FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomTileAttributes), (size_t)room);
+  if (own.size == 0x80)
+    bank = own;
   if (bank.size != 0x80)
     return false;
   memcpy(&attributes_for_tile[0x140], bank.ptr, 0x80);
@@ -51,12 +57,15 @@ bool GbaAlttp_ApplyDungeonTileAttr(void) {
 void GbaAlttp_PatchTransAuxStaging(void) {
   enum { kStaging = 0x10000,
          kAuxByteOffset = (0x2c00 - 0x2000) * 2,
-         kAuxBytes = 4 * 0x800 };
+         kAuxBytes = 4 * 0x800,
+         kAuxFirstTile = kAuxByteOffset / 32,
+         kAuxTiles = kAuxBytes / 32 };
   if (!GbaAlttp_IsPalaceActive())
     return;
   if (g_gba_alttp_asset_sizes[kGbaAssetBgGfxSnes4bpp] != 512 * 32)
     return;
   memcpy(&g_ram[kStaging], g_gba_alttp_asset_ptrs[kGbaAssetBgGfxSnes4bpp] + kAuxByteOffset, kAuxBytes);
+  GbaAlttpPatchRoomTiles(&g_ram[kStaging], kAuxFirstTile, kAuxTiles);
 }
 
 /**

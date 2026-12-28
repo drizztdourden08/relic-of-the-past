@@ -41,6 +41,8 @@ enum {
   kGbaAssetObjPalettes,  // kGbaPalaceObjPalettes: Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.
   kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
+  kGbaAssetRoomTileAttributes,  // kGbaPalaceRoomTileAttributes: Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.
+  kGbaAssetRoomBgGfxPatches,  // kGbaPalaceRoomBgGfxPatches: Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.
   kGbaAlttpAssetCount,
 };
 // clang-format on
