@@ -1,23 +1,27 @@
 /* @layer renderer-app @kind logic */
+import type { PictureKind } from '@rotp/stream-views';
 import type { FrameShot } from '../stream.type';
 
-const held = { last: null as FrameShot | null, fresh: true, listeners: new Set<() => void>() };
+const held = { shots: new Map<PictureKind, FrameShot>(), stale: new Set<PictureKind>(), listeners: new Set<() => void>() };
+
+const tell = (): void => held.listeners.forEach((listener) => listener());
 
 const frameHub = {
-  last: (): FrameShot | null => held.last,
+  last: (kind: PictureKind): FrameShot | null => held.shots.get(kind) ?? null,
   restart: (): void => {
-    held.fresh = true;
+    held.stale = new Set(held.shots.keys());
   },
   clear: (): void => {
-    held.last = null;
-    held.fresh = true;
-    held.listeners.forEach((listener) => listener());
+    held.shots.clear();
+    held.stale.clear();
+    tell();
   },
   take: (shot: FrameShot): void => {
-    if (!held.fresh && held.last && shot.sequence <= held.last.sequence) return;
-    held.fresh = false;
-    held.last = shot;
-    held.listeners.forEach((listener) => listener());
+    const last = held.shots.get(shot.kind);
+    if (last && !held.stale.has(shot.kind) && shot.sequence <= last.sequence) return;
+    held.stale.delete(shot.kind);
+    held.shots.set(shot.kind, shot);
+    tell();
   },
   listen: (listener: () => void): (() => void) => {
     held.listeners.add(listener);

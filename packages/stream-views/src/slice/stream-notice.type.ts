@@ -1,6 +1,17 @@
 /* @layer shared-types @kind types */
+import type { HudNoticeValues } from '@rotp/hud';
+
 interface StreamNoticePart { text: string; tone?: string }
 
-interface StreamNotice { id: string; kind: string; text: string; parts: readonly StreamNoticePart[] }
+interface StreamCard { checkId: string; item: string | null; foreignItem: string | null }
 
-export type { StreamNotice, StreamNoticePart };
+interface StreamNotice {
+  id: string;
+  kind: string;
+  text: string;
+  parts: readonly StreamNoticePart[];
+  values?: HudNoticeValues;
+  card?: StreamCard;
+}
+
+export type { StreamCard, StreamNotice, StreamNoticePart };

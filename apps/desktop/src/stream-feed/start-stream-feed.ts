@@ -35,7 +35,7 @@ const startStreamFeed = ({ port, sound }: StreamFeedDeps): StreamFeedRun => {
       if (wanted.has(kind)) open(kind);
       else close(kind);
     });
-    frames.watch(demand.frames);
+    frames.watch(demand);
     applySound();
   };
   return {

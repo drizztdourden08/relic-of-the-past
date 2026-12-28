@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
 import type { ShadowCastingProject, ViewportInfo } from '@rotp/game-core';
+import type { TitleFrame } from '@rotp/game-data';
 import type { RouteSize } from '../route/route.type';
 
 type PictureAlign = string;
@@ -17,6 +18,13 @@ interface PictureSlice {
   align: PictureAlign;
 }
 
-interface ViewportSlice { info: ViewportInfo | null }
+interface StreamTitle {
+  frame: TitleFrame;
+  hidden: boolean;
+  poly: readonly number[] | null;
+  palette: number[] | null;
+}
 
-export type { PictureAlign, PictureSlice, ViewportSlice };
+interface ViewportSlice { info: ViewportInfo | null; title: StreamTitle | null }
+
+export type { PictureAlign, PictureSlice, StreamTitle, ViewportSlice };

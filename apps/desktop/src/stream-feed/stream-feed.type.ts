@@ -22,8 +22,10 @@ interface SliceSender {
   forget: (kind: SliceKind) => void;
 }
 
+type FrameWish = Pick<Demand, 'frames' | 'bare'>;
+
 interface FrameTap {
-  watch: (wanted: boolean) => void;
+  watch: (wish: FrameWish) => void;
 }
 
 interface Book<T> {
@@ -57,6 +59,6 @@ interface FeedLink {
 }
 
 export type {
-  Book, BookAttach, BookEdit, FeedLink, FeedPort, FrameTap, Pulse, SliceSender, SliceSources, SoundSettings, Stop,
+  Book, BookAttach, BookEdit, FeedLink, FeedPort, FrameTap, FrameWish, Pulse, SliceSender, SliceSources, SoundSettings, Stop,
   StreamFeedDeps, StreamFeedRun, Watch,
 };

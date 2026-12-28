@@ -40,10 +40,11 @@ interface ServerMessage { type: 'status'; status: ServerStatus }
 
 type ClientOrigin = 'this-computer' | 'network';
 
-interface Watch { path: string; route: RouteId | null; needs: readonly SliceKind[]; frames: boolean; sound: boolean }
+interface Watch { path: string; route: RouteId | null; needs: readonly SliceKind[]; frames: boolean; bare: boolean; sound: boolean }
 
 interface Client extends Watch {
   id: number;
+  preview: boolean;
   socket: Socket;
   from: ClientOrigin;
   address: string;

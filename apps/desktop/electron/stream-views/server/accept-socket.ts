@@ -5,6 +5,7 @@ import type { Duplex } from 'stream';
 import type { Socket } from 'net';
 import { checkRequest } from '@rotp/stream-views';
 import type { FeedSetup } from '@rotp/stream-views';
+import { isPreview } from './is-preview';
 import { readTarget, requestFacts } from './request-facts';
 import { sendText } from './send-to-client';
 import { WEBSOCKET_GUID } from './server.constants';
@@ -45,7 +46,7 @@ const createAcceptSocket = (scope: ListenerScope, state: ServerState) => (reques
   const accept = createHash('sha1').update(`${String(request.headers['sec-websocket-key'])}${WEBSOCKET_GUID}`).digest('base64');
   socket.write(`HTTP/1.1 101 Switching Protocols\r\nupgrade: websocket\r\nconnection: Upgrade\r\nsec-websocket-accept: ${accept}\r\n\r\n`);
   socket.setNoDelay(true);
-  const client = state.clients.add(socket, watch, scope.from);
+  const client = state.clients.add(socket, watch, { from: scope.from, preview: isPreview(request, scope) });
   socket.on('data', (chunk: Buffer) => takePageData(client, chunk));
   sendText(client, JSON.stringify(setupOf(watch, state.config(), scope.from === 'network')));
   state.store.greet(client);

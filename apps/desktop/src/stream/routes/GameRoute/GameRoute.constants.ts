@@ -1,5 +1,7 @@
 /* @layer renderer-app @kind constants */
+import { BINARY_KIND } from '@rotp/stream-views';
 import type { GlowSource, ShadowSource } from '@app/views/GameLayer/behavior/picture-source.type';
+import { frameHub } from '../../feed/frame-hub';
 import { useStreamStore } from '../../store/useStreamStore';
 
 const CANVAS_KEY = 0;
@@ -10,9 +12,16 @@ const project = () => useStreamStore.getState().slices.picture?.shadowProject ??
 
 const watched = { changed: false };
 
+const cleanFrame: GlowSource['cleanFrame'] = () => {
+  const shot = frameHub.last(BINARY_KIND.clean);
+  if (!shot) return null;
+  const { width, height, pixels } = shot;
+  return { width, height, data: new Uint8Array(pixels.buffer, pixels.byteOffset, pixels.byteLength) };
+};
+
 const FEED_GLOW_SOURCE: GlowSource = {
   viewport,
-  cleanFrame: () => null,
+  cleanFrame,
   drawn: () => undefined,
 };
 

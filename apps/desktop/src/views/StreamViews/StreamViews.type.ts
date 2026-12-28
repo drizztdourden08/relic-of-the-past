@@ -28,6 +28,7 @@ interface NetworkLink {
 
 interface RouteLinks {
   local: string | null;
+  preview: string | null;
   network: readonly NetworkLink[];
 }
 

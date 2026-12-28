@@ -1,9 +1,10 @@
 /* @layer shared-types @kind types */
-import type { GameUIState, ModernBindings, SlotAssignment, SlotIndex } from '@rotp/game-data';
+import type { DeviceFamily, GameUIState, ModernBindings, SlotAssignment, SlotIndex } from '@rotp/game-data';
 import type { CountdownTrack, HudLayout } from '@rotp/hud';
 
 interface StreamHudControls {
   scheme: string;
+  family: DeviceFamily | null;
   bindings: ModernBindings | null;
   assignments: Record<SlotIndex, SlotAssignment>;
 }

@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
 import type { ComponentType, ReactNode } from 'react';
-import type { FeedMessage, FeedSetup, OptionValue, RouteDef, RouteId, StreamNotice, StreamSlices } from '@rotp/stream-views';
+import type { FeedMessage, FeedSetup, OptionValue, PictureKind, RouteDef, RouteId, StreamNotice, StreamSlices } from '@rotp/stream-views';
 
 type StreamSetup = FeedSetup['setup'];
 
@@ -18,6 +18,7 @@ interface StreamStore {
 }
 
 interface FrameShot {
+  kind: PictureKind;
   width: number;
   height: number;
   sequence: number;

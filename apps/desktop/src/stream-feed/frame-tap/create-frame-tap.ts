@@ -1,24 +1,44 @@
 /* @layer renderer-lib @kind logic */
-import { wasmStreamFrame } from '@rotp/game-core';
-import { packFrame } from './pack-frame';
+import { wasmStreamBareFrame, wasmStreamFrame } from '@rotp/game-core';
+import type { StreamPicture } from '@rotp/game-core';
+import { BINARY_KIND } from '@rotp/stream-views';
+import type { PictureKind } from '@rotp/stream-views';
 import { streamPulse } from '../pulse/stream-pulse';
-import type { FeedPort, FrameTap, Stop } from '../stream-feed.type';
+import { NO_FRAMES } from '../stream-feed.constants';
+import type { FeedPort, FrameTap, FrameWish, Stop } from '../stream-feed.type';
+import { glowFrameNow } from './glow-frame-now';
+import { packFrame } from './pack-frame';
 
 const createFrameTap = (port: FeedPort): FrameTap => {
-  const state: { stop: Stop | null; serial: number } = { stop: null, serial: 0 };
-  const onBeat = (): void => {
-    const frame = wasmStreamFrame();
-    if (frame === null || frame.serial === state.serial) return;
-    state.serial = frame.serial;
-    const packet = packFrame(frame, performance.timeOrigin + performance.now());
+  const state: { stop: Stop | null; wish: FrameWish; serial: number; glowSerial: number } = {
+    stop: null, wish: NO_FRAMES, serial: 0, glowSerial: 0,
+  };
+  const post = (kind: PictureKind, picture: StreamPicture): void => {
+    const packet = packFrame(kind, picture, performance.timeOrigin + performance.now());
     port.postMessage(packet, [packet]);
   };
+  const postGlow = (): void => {
+    const glow = glowFrameNow();
+    if (glow === null || glow.serial === state.glowSerial) return;
+    state.glowSerial = glow.serial;
+    post(BINARY_KIND.clean, glow);
+  };
+  const onBeat = (): void => {
+    const drawn = wasmStreamFrame();
+    if (drawn === null || drawn.serial === state.serial) return;
+    state.serial = drawn.serial;
+    postGlow();
+    if (state.wish.frames) post(BINARY_KIND.frame, drawn);
+    if (state.wish.bare) post(BINARY_KIND.bare, wasmStreamBareFrame(drawn));
+  };
   return {
-    watch: (wanted) => {
-      if (wanted === (state.stop !== null)) return;
+    watch: ({ frames, bare }) => {
+      if (frames === state.wish.frames && bare === state.wish.bare) return;
       state.stop?.();
-      state.stop = wanted ? streamPulse.beat(onBeat) : null;
+      state.wish = { frames, bare };
       state.serial = 0;
+      state.glowSerial = 0;
+      state.stop = frames || bare ? streamPulse.beat(onBeat) : null;
     },
   };
 };

@@ -2,46 +2,37 @@
 import {
   BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, STREAM_ROUTES, isRecord, readAudioHeader, readBinaryKind, readFrameHeader,
 } from '@rotp/stream-views';
-import type { Demand, SliceKind } from '@rotp/stream-views';
+import type { Demand, PictureKind, SliceKind } from '@rotp/stream-views';
 import type { Clients } from './create-clients';
-import { packFrame } from './pack-frame';
+import { createFrameStore } from './create-frame-store';
 import { sendNewest, sendText } from './send-to-client';
 import type { Client } from './server.type';
-
-interface KeptFrame { raw: Buffer; packed: Buffer | null }
 
 const SLICE_KINDS: ReadonlySet<string> = new Set(STREAM_ROUTES.flatMap(({ needs }) => needs));
 
 const viewOf = (data: Buffer): DataView => new DataView(data.buffer, data.byteOffset, data.byteLength);
 
-const isFrame = (data: Buffer): boolean => {
+const pictureKindOf = (data: Buffer): PictureKind | null => {
   const header = readFrameHeader(viewOf(data));
-  return header !== null && data.length === BINARY_HEADER_BYTES + header.width * header.height * BYTES_PER_PIXEL;
+  if (!header) return null;
+  return data.length === BINARY_HEADER_BYTES + header.width * header.height * BYTES_PER_PIXEL ? header.kind : null;
 };
 
 const createFeedStore = (clients: Clients) => {
   const slices = new Map<SliceKind, string>();
-  const kept: { frame: KeptFrame | null; glyphs: Buffer | null } = { frame: null, glyphs: null };
+  const frames = createFrameStore(clients);
+  const kept: { glyphs: Buffer | null } = { glyphs: null };
 
-  const frameFor = (frame: KeptFrame, client: Client): Buffer => {
-    if (client.from === 'this-computer') return frame.raw;
-    frame.packed ??= packFrame(frame.raw);
-    return frame.packed;
-  };
-
-  const sendFrame = (client: Client): void => {
-    if (kept.frame && client.frames && sendNewest(client, frameFor(kept.frame, client))) client.sentFrames += 1;
+  const takeAudio = (data: Buffer): void => {
+    if (!readAudioHeader(viewOf(data))) return;
+    for (const client of clients.list()) if (client.sound) sendNewest(client, data);
   };
 
   const takeBinary = (data: Buffer): void => {
-    const kind = readBinaryKind(viewOf(data));
-    if (kind === BINARY_KIND.frame && isFrame(data)) {
-      kept.frame = { raw: data, packed: null };
-      clients.list().forEach(sendFrame);
-    }
-    if (kind === BINARY_KIND.audio && readAudioHeader(viewOf(data))) {
-      for (const client of clients.list()) if (client.sound) sendNewest(client, data);
-    }
+    if (readBinaryKind(viewOf(data)) === BINARY_KIND.audio) return takeAudio(data);
+    const kind = pictureKindOf(data);
+    if (kind !== null) frames.take(kind, data);
+    return undefined;
   };
 
   const takeSlice = (kind: SliceKind, message: unknown): void => {
@@ -64,17 +55,17 @@ const createFeedStore = (clients: Clients) => {
       const text = slices.get(kind);
       if (text !== undefined) sendText(client, text);
     }
-    sendFrame(client);
+    frames.greet(client);
   };
 
-  const prune = ({ kinds, frames }: Demand): void => {
-    for (const kind of [...slices.keys()]) if (!kinds.includes(kind)) slices.delete(kind);
-    if (!frames) kept.frame = null;
+  const prune = (demand: Demand): void => {
+    for (const kind of [...slices.keys()]) if (!demand.kinds.includes(kind)) slices.delete(kind);
+    frames.prune(demand);
   };
 
   const clear = (): void => {
     slices.clear();
-    kept.frame = null;
+    frames.clear();
   };
 
   return { take, greet, prune, clear, glyphs: (): Buffer | null => kept.glyphs };

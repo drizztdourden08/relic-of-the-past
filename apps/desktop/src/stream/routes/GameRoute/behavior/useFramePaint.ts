@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind hook */
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
+import type { PictureKind } from '@rotp/stream-views';
 import { GAME_VIEW_RESIZED_EVENT } from '@app/hooks/live-aspect.constants';
 import { frameHub } from '../../../feed/frame-hub';
 import type { FrameShot } from '../../../stream.type';
@@ -14,7 +15,7 @@ const paintShot = (canvas: HTMLCanvasElement, { width, height, pixels }: FrameSh
   canvas.getContext('2d')?.putImageData(new ImageData(pixels, width, height), 0, 0);
 };
 
-const useFramePaint = (canvasRef: RefObject<HTMLCanvasElement | null>): boolean => {
+const useFramePaint = (canvasRef: RefObject<HTMLCanvasElement | null>, kind: PictureKind): boolean => {
   const [painted, setPainted] = useState(false);
 
   useEffect(() => {
@@ -22,7 +23,7 @@ const useFramePaint = (canvasRef: RefObject<HTMLCanvasElement | null>): boolean 
     const paint = (): void => {
       state.frameRequest = 0;
       const canvas = canvasRef.current;
-      const shot = frameHub.last();
+      const shot = frameHub.last(kind);
       if (!canvas || !shot || shot === state.shown) return;
       paintShot(canvas, shot);
       state.shown = shot;
@@ -37,7 +38,7 @@ const useFramePaint = (canvasRef: RefObject<HTMLCanvasElement | null>): boolean 
       stop();
       cancelAnimationFrame(state.frameRequest);
     };
-  }, [canvasRef]);
+  }, [canvasRef, kind]);
 
   return painted;
 };

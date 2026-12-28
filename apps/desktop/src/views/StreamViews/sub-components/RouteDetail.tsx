@@ -20,7 +20,7 @@ const RouteDetail = ({ model, route }: RoutePartProps) => {
     <Box className="stream-views__detail">
       <Stack gap="md">
         <Text variant="title">{name}</Text>
-        <RoutePreview route={route} name={name} src={links.local} note={noteKey === null ? null : t(noteKey)} />
+        <RoutePreview route={route} name={name} src={links.preview} note={noteKey === null ? null : t(noteKey)} />
         <RouteAddresses route={route} links={links} />
         {rate > 0 && <Text variant="caption" tone="dim">{t('stream-views:stats.frames', { rate: Math.round(rate) })}</Text>}
       </Stack>

@@ -2,6 +2,8 @@
 export { wasmGetViewportInfo } from './wasm-get-viewport-info';
 export { wasmRenderCleanFrame } from './wasm-render-clean-frame';
 export { wasmSetExtendedAspect } from './wasm-set-extended-aspect';
+export { wasmStreamBareFrame } from './wasm-stream-bare-frame';
+export { wasmStreamCleanFrame } from './wasm-stream-clean-frame';
 export { wasmStreamFrame } from './wasm-stream-frame';
 export type { ViewportInfo } from './render.type';
-export type { StreamFrame } from './stream-frame.type';
+export type { StreamFrame, StreamPicture } from './stream-frame.type';

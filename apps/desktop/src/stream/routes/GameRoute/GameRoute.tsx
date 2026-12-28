@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import type { EdgeGlowRenderer, ShadowCastingProject, ShadowRenderer } from '@rotp/game-core';
+import { BINARY_KIND } from '@rotp/stream-views';
 import { useCanvasBufferSize } from '@app/views/GameLayer/behavior/useCanvasBufferSize';
 import { useCanvasDisplaySize } from '@app/views/GameLayer/behavior/useCanvasDisplaySize';
 import { usePictureGlowLoop } from '@app/views/GameLayer/behavior/usePictureGlowLoop';
@@ -29,7 +30,8 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
   shadowCastingRef.current = picture?.shadowCasting ?? false;
   const edgeEffectRef = useRef(false);
   edgeEffectRef.current = picture?.edgeEffect ?? false;
-  const running = useFramePaint(canvasRef);
+  const withHud = route === 'game';
+  const running = useFramePaint(canvasRef, withHud ? BINARY_KIND.frame : BINARY_KIND.bare);
   const status = running ? 'running' : 'idle';
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, CANVAS_KEY);
   const fitSize = usePictureFit({ containerRef, bufSize, picture, scale: Number(options.scale ?? 0) });
@@ -52,7 +54,7 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
         fxCanvasRef={fxCanvasRef}
         shadowCanvasRef={shadowCanvasRef}
       />
-      {running && <StreamOverlays width={fitSize.width} height={fitSize.height} withHud={route === 'game'} />}
+      {running && <StreamOverlays width={fitSize.width} height={fitSize.height} withHud={withHud} />}
     </Box>
   );
 };
