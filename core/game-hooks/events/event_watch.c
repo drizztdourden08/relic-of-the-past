@@ -24,6 +24,8 @@
 #define AGINAH_LAST_LINE 0x129
 #define MODULE_MESSAGING 14
 #define SUBMODULE_DIALOGUE 2
+#define KAKARIKO_KID_HINT_LINE 0x147
+#define KAKARIKO_KID_LATER_LINE 0x148
 #define DESERT_PRAYER_SCREEN 0x30
 #define DAM_ROOM 0x10B
 #define DAM_LEVER_PULLED_BIT 0x800
@@ -103,6 +105,9 @@ static void RecordLevels(void) {
       && submodule_index == SUBMODULE_DIALOGUE && dialogue_message_index >= AGINAH_FIRST_LINE
       && dialogue_message_index <= AGINAH_LAST_LINE)
     GameHook_RecordEvent(kEvent_AginahTalked);
+  if (!player_is_indoors && main_module_index == MODULE_MESSAGING && submodule_index == SUBMODULE_DIALOGUE
+      && (dialogue_message_index == KAKARIKO_KID_HINT_LINE || dialogue_message_index == KAKARIKO_KID_LATER_LINE))
+    GameHook_RecordEvent(kEvent_KakarikoKidHint);
   if (player_is_indoors && dungeon_room_index == AGAHNIM_ALTAR_ROOM && (dung_savegame_state_bits & ALTAR_SCENE_DONE_BIT))
     GameHook_RecordEvent(kEvent_AgahnimAltar);
   // The heart-container hook records every other boss; Agahnim's fights have none to spawn.

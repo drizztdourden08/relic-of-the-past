@@ -24,7 +24,6 @@ static const AreaHeadEvent kAreaHeadEvents[] = {
   {0x1B, kEvent_Area_CastleGrounds},
   {0x30, kEvent_Area_Desert},
   {0x35, kEvent_Area_LakeHylia},
-  {0x80, kEvent_Area_PedestalMeadow},
   {0x81, kEvent_Area_ZorasDomain},
   {0x5B, kEvent_Area_EastDarkWorld},
   {0x5D, kEvent_Area_EastDarkWorld},
@@ -90,6 +89,7 @@ typedef struct {
 } AreaBoxEvent;
 
 static const AreaBoxEvent kAreaBoxEvents[] = {
+  {0x80, 0, 255, 0, 511, kEvent_Area_PedestalMeadow},              // the meadow's half; the other half is the camp under the bridge
   {0x03, 1600, 2559, 32, 343, kEvent_Area_DeathMountainTop},       // the level the tower door opens on
   {0x05, 2992, 3583, 48, 319, kEvent_Area_EastDeathMountainTop},   // the level above the spiral cave's drop ledge
   {0x05, 3424, 3487, 360, 399, kEvent_Area_MimicLedge},             // the closed ledge the Mimic Cave's door opens on; screen 0x07 above it is the open summit
@@ -123,6 +123,7 @@ static const EntranceEvent kEntranceEvents[] = {
   {0x5E, 0x43, kEvent_Fairy_DarkDeathMountain},
   {0x71, 0x2B, kEvent_Fairy_BonkLight},
   {0x71, 0x6B, kEvent_Fairy_BonkDark},
+  {0x50, ANY_EXIT_SCREEN, kEvent_Fairy_Hookshot},
   // Skull Woods front: two holes and three doors that meet inside.
   {0x28, ANY_EXIT_SCREEN, kEvent_SkullWoodsEntrance_0},
   {0x79, ANY_EXIT_SCREEN, kEvent_SkullWoodsEntrance_0},
