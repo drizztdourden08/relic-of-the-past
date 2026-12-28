@@ -2,8 +2,8 @@
 import { Box, Svg, SvgPath } from '@drizztdourden08/tessera/primitives';
 import { drawnSpot, PAD_SHAPES } from '@app/input/pad-art';
 import type { PadDrawingProps } from './PadDrawing.type';
-import { PART_ART } from './sub-components/pad-part-art.constants';
 import { PadExtras } from './sub-components/PadExtras';
+import { PART_ART } from './sub-components/PadPartIcon.constants';
 import './PadDrawing.css';
 
 const PadDrawing = (props: PadDrawingProps) => {

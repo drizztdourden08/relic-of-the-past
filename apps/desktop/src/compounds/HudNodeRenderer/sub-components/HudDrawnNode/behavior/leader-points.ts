@@ -6,11 +6,9 @@ import type { PadSpot } from '@app/input/pad-art';
 import type { LinePoint } from '../HudDrawnNode.type';
 import { leaderLane } from './leader-lane';
 import { leaderOf } from './leader-of';
-import { STRAIGHT } from './leader-points.constants';
+import { DPAD_SPOTS, STRAIGHT } from './leader-points.constants';
 import type { Leader, LeaderArgs } from './leader-points.type';
 import { padFit } from './pad-fit';
-
-const DPAD_SPOTS = ['DPAD_UP', 'DPAD_DOWN', 'DPAD_LEFT', 'DPAD_RIGHT'];
 
 const leaderPoints = ({ placed, nodes, pad, controller, dataScope }: LeaderArgs): LinePoint[] => {
   if (!controller || controller.look === 'keyboard') return [];

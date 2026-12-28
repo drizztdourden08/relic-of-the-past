@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { ALL_KEY_PLACES } from './all-key-places';
+import { ALL_KEY_PLACES } from './all-key-places.constants';
 import { closedGaps } from './closed-gaps';
 import type { KeyPlace, KeySetPlan } from './key-places.type';
 

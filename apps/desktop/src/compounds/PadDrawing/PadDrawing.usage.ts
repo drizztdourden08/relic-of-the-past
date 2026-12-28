@@ -4,12 +4,10 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'A drawn controller of one family with every button, stick, trigger and extra key, lit from a live state.',
   useWhen: ['A screen, a widget or a HUD menu shows a controller without names around it.'],
-  avoidWhen: [
-    { case: 'The controller with a name and a value beside each part.', use: 'PadOverlay' },
-    { case: 'One button in a line of text.', use: 'InputGlyph' },
-  ],
+  avoidWhen: [{ case: 'One button in a line of text.', use: 'InputIcon' }],
   rules: [
-    'Pass the look of the pad and the parts of padPartsOf; the same parts and state fit PadOverlay.',
+    'Pass the look of the pad and the parts of padPartsOf.',
+    'For a name and a value beside each part, pass the same parts and state to PadOverlay of brock-input.',
     'It fills the box it is in. Set the tokens of its lines and inks on a parent to recolor it.',
   ],
   a11y: ['It is a figure named by label; the drawing itself is hidden from screen readers.'],

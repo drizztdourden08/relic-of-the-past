@@ -5,7 +5,6 @@ import { CompactView } from './sub-components/CompactView';
 import { ControllerView } from './sub-components/ControllerView';
 import { MappingView } from './sub-components/MappingView';
 import './ControlsWidget.css';
-import './sub-components/LiveInput.css';
 
 const ControlsWidgetContent = () => {
   const display = useInputDisplay();

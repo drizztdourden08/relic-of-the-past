@@ -21,6 +21,8 @@ const ICON_SPOT: Readonly<Record<PadPart['kind'], PadSpot>> = {
 
 const EXTRA_ROW = { perRow: 4, centre: 200, top: 222, height: 18, gap: 6, letter: 7, room: 14, step: 24 };
 
+const EXTRA_HALF_HEIGHT = EXTRA_ROW.height / 2;
+
 export {
-  CAP_RATIO, C_STICK, EXTRA_ROW, HALO_ROOM, ICON_BOX, ICON_SPOT, IDLE_CROSS, STICK_MARKS, WELL_GAP,
+  CAP_RATIO, C_STICK, EXTRA_HALF_HEIGHT, EXTRA_ROW,HALO_ROOM, ICON_BOX, ICON_SPOT, IDLE_CROSS, STICK_MARKS, WELL_GAP,
 };
