@@ -32,6 +32,7 @@ export { hudFacts } from '../../store/manifest/facts-for/hud-facts';
 export { inflateRaw } from '../../store/manifest/inflate-raw';
 export { musicFacts } from '../../store/manifest/facts-for/music-facts';
 export { spritesFacts } from '../../store/manifest/facts-for/sprites-facts';
+export type { RangeReader } from '../../store/manifest/range-reader.type';
 export { readFirstEntry } from '../../store/manifest/read-first-entry/read-first-entry';
 export type { FirstEntry, FirstEntryFailure } from '../../store/manifest/read-first-entry/read-first-entry.type';
 export { bytesReader } from '../../store/manifest/zip-directory/bytes-reader';

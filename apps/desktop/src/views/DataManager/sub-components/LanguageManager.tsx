@@ -71,6 +71,7 @@ const LanguageManager = (props: LanguageManagerProps) => {
         { title: t('data-manager:language-manager.sets'), content: list },
         { title: t('data-manager:names-packs.title'), content: packList },
       ]}
+      onBack={flow.onBack}
       collapsed={flow.listCollapsed}
       onCollapsedChange={flow.setListCollapsed}
       detail={detail}
