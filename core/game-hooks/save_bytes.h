@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF465-0xF4FD) are free.
+// 0xF41F, 0xF466-0xF4FD) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -128,13 +128,17 @@
 #define SRM_GEAR_OWNED 0xF45D
 #define SRM_GEAR_OWNED_COUNT 6
 
-// ─── 0xF463-0xF464: gba_sword_parts.c, the Four Sword of the extra dungeon ───
+// ─── 0xF463: shared_slots.c, items that share one byte ───
+// Bits of shared_slots.h: both boomerangs, the shovel and the flute. Zero outside a seed.
+#define SRM_SHARED_SLOTS 0xF463
+
+// ─── 0xF464-0xF465: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
 // boss room was emptied; bit 4, the last fight of the dungeon was won. Only written inside
 // the extra dungeon or by one of its items arriving, so both are zero on every other file.
-#define SRM_FOUR_SWORD_PARTS 0xF463
-#define SRM_PALACE_DONE 0xF464
+#define SRM_FOUR_SWORD_PARTS 0xF464
+#define SRM_PALACE_DONE 0xF465
 
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end
@@ -168,8 +172,10 @@ _Static_assert(SRM_AP_ROOM_HASH >= SRM_AP_RECEIVED_INDEX + SRM_AP_RECEIVED_INDEX
                "online room hash overlaps the online received index");
 _Static_assert(SRM_GEAR_OWNED >= SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT,
                "owned gear overlaps the online room hash");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
-               "the Four Sword parts overlap the owned gear");
+_Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
+               "shared slots overlap the owned gear");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_SHARED_SLOTS + 1,
+               "the Four Sword parts overlap the shared slots");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

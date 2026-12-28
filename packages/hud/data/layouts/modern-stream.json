@@ -642,6 +642,27 @@
                           "start": "index == 0",
                           "presses": [
                             {
+                              "on": "map",
+                              "act": {
+                                "do": "wear"
+                              },
+                              "when": "has_pair == 1 and carrying == 0",
+                              "hint": {
+                                "words": {
+                                  "en": "Swap",
+                                  "de": "Tauschen",
+                                  "es": "Cambiar",
+                                  "fr": "Échanger",
+                                  "it": "Cambia",
+                                  "ja": "きりかえる",
+                                  "nl": "Wisselen",
+                                  "pl": "Zamień",
+                                  "pt": "Trocar",
+                                  "sv": "Byt"
+                                }
+                              }
+                            },
+                            {
                               "on": "confirm",
                               "act": {
                                 "do": "carry"
@@ -3106,6 +3127,10 @@
                     "kind": "element",
                     "id": "control-letter",
                     "style": {
+                      "outline": {
+                        "width": 1,
+                        "color": "#000000"
+                      },
                       "shadow": [
                         {
                           "x": 0,

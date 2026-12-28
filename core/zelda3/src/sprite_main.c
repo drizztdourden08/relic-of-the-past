@@ -6809,7 +6809,7 @@ void Sprite_E9_PotionShop(int k) {  // 85f633
 }
 
 void Sprite_BagOfPowder(int k) {  // 85f644
-  MagicPowderItem_Draw(k);
+  if (!GameHook_DrawWorldItemOverride(k, 0xd)) MagicPowderItem_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   Sprite_BehaveAsBarrier(k);

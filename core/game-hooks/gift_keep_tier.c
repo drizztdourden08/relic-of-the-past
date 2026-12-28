@@ -11,8 +11,9 @@
 // So while the console's item category is on, the tiers held when a gift starts are put back over a
 // lower one right after it, before any frame runs. The gift itself is untouched: its scene, its
 // hold-up, its message and its save bits are the game's own. A grant that already carries its final
-// item (the console, a delivery) says so through |assigned| and is never raised. A seed decides its
-// own items and tiers, so nothing is kept while its tables are armed.
+// item (the console, a delivery) says so through |assigned| and is never raised. In a seed the receipt
+// itself keeps the better item and records both of a shared slot (shared_slots.c), so nothing is
+// done here.
 //
 // The flute is kept without the console too, while the giver re-offers read the ledger
 // (kFeatures5_GiverReoffer): the stump then offers his shovel to a Link who holds the flute, where
@@ -37,14 +38,10 @@ static const uint8 kKeptSlots[] = {
 static uint8 g_held[countof(kKeptSlots)];
 static bool g_armed;
 
-static bool StoryGiftsAreTheGames(void) {
-  return (enhanced_features3 & (kFeatures3_ItemOverrides | kFeatures3_NpcOverrides)) == 0;
-}
-
 void GiftKeepTier_Before(bool assigned) {
   bool console = CheatGate(kFeatures3_CheatItemGrant);
   bool stump = (enhanced_features5 & kFeatures5_GiverReoffer) != 0;
-  g_armed = !assigned && (console || stump) && StoryGiftsAreTheGames();
+  g_armed = !assigned && (console || stump) && !GrantSeamOpen();
   if (!g_armed) return;
   for (int i = 0; i < countof(kKeptSlots); i++) {
     uint8 held = *CheatInventory_Slot(kKeptSlots[i]);

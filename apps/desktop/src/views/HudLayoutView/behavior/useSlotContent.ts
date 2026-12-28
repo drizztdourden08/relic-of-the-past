@@ -17,6 +17,7 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
   const assignments = useControlSchemeStore((s: ControlSchemeSlice) => s.assignments);
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);
+  const shared = useGameUIStore((s) => s.inventory.shared);
   const swordTier = useGameUIStore((s) => s.equipment.sword);
   const arrows = useGameUIStore((s) => s.hud.arrows);
   const bombs = useGameUIStore((s) => s.hud.bombs);
@@ -30,6 +31,7 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
       assignments,
       items,
       bottles,
+      shared,
       swordTier,
       packId,
       packs,
@@ -37,7 +39,7 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
       kind: activeControllerKind(slots, family),
       counts: { arrows, bombs },
     });
-  }, [arrows, assignments, bindings, bombs, bottles, items, packId, packs, swordTier]);
+  }, [arrows, assignments, bindings, bombs, bottles, items, packId, packs, shared, swordTier]);
 };
 
 export { useSlotContent };

@@ -562,10 +562,10 @@ static bool Hud_DoWeHaveThisItem(uint8 item) {  // 8ddeb0
     return true;  // for the x item, 0 is valid
 
   if (item == kHudItem_Flute && kNewStyleInventory)
-    return link_item_flute >= 2;
+    return GameHook_SharedCellHeld(item, link_item_flute >= 2);
 
   if (item == kHudItem_Shovel && kNewStyleInventory)
-    return link_item_flute >= 1;
+    return GameHook_SharedCellHeld(item, link_item_flute >= 1);
 
   if (item >= kHudItem_Bottle1)
     return link_bottle_info[item - kHudItem_Bottle1] != 0;
@@ -665,8 +665,10 @@ void Hud_NormalMenu() {  // 8ddf15
       sound_effect_2 = 32;
     }
   }
+  GameHook_MenuSwapsSharedSlot();
   Hud_DrawYButtonItems();
   Hud_DrawSelectedYButtonItem();
+  GameHook_MarkSwappableItem(uvram_screen.row[0].col + (kNewStyleInventory ? 1 : 0));
   if (hud_cur_item == kHudItem_BottleOld && !kNewStyleInventory)
     overworld_map_state = 7;
 
@@ -706,6 +708,7 @@ void Hud_UpdateEquippedItem() {  // 8ddfaf
     link_item_bottle_index = hud_cur_item - kHudItem_Bottle1 + 1;
 
   assert(hud_cur_item < 25);
+  GameHook_EquipFromSharedSlot(hud_cur_item, kNewStyleInventory || GameHook_HostMenuNewStyleItems());
   current_item_y = Hud_LookupInventoryItem(hud_cur_item);
 }
 

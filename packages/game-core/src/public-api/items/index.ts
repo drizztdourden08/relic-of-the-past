@@ -1,4 +1,5 @@
 /* @layer package @kind barrel */
+export { wasmHostSetSharedSlot } from '../../bridge/host-menu/wasm-host-set-shared-slot';
 export { clearCurrencySymbols } from '../../currency-symbols/clear-currency-symbols';
 export { CURRENCY_SYMBOLS_MEMFS_PATH } from '../../currency-symbols/currency-symbols.constants';
 export { isFollowerActive } from '../../follower-state';

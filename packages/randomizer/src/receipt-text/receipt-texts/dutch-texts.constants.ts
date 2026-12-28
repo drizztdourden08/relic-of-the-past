@@ -42,6 +42,10 @@ const DUTCH_TEXTS: TranslatedTexts = {
       plain: ['{item}, klaar voor gebruik: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, klaar voor gebruik: {place}. Nu heb je ze allemaal.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, al gevuld: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, al gevuld: {place}. Nu heb je ze allemaal.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Hier rijst het op: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Hier rijst het op: {place}. Dat was het laatste.', '{item}! {place}.', '{item}!'],

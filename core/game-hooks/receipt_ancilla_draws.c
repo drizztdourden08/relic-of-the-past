@@ -112,12 +112,12 @@ static OamEnt *DrawAncillaAsReceiptItem(int k, int grant, ReceiptArt art, int x,
 // The falling milestone prize. Returns the advanced OAM pointer when the assigned
 // item was drawn, NULL when the caller must draw vanilla art itself.
 OamEnt *GameHook_DrawFallingPrizeOverride(int k, int x, int y) {
-  uint8 vanilla = ancilla_item_to_link[k];
+  uint8 vanilla = GameHook_FallingPrizeGrantId(ancilla_item_to_link[k]);
   int item = GameHook_PeekNpcGrantItem(vanilla);
   if (item < 0 || kReceiveItemGfx[item] == 0xff) return NULL;
-  // Keep the vanilla art for the frames a live receipt holds the slot; the decode
-  // would corrupt the held-up item's tiles mid-animation.
-  if (ReceiptOwnsDecodeSlot()) return NULL;
+  // Nothing is drawn for the frames a live receipt holds the slot: the tiles in it are
+  // the held-up item's, so the prize would wear that item's picture.
+  if (ReceiptOwnsDecodeSlot()) return GetOamCurPtr();
   int grant = GameHook_PeekNpcGrantRaw(vanilla);
   return DrawAncillaAsReceiptItem(k, grant, ReceiptArtOf(grant, item), x, y);
 }

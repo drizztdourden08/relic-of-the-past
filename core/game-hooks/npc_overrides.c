@@ -254,6 +254,15 @@ int GameHook_PeekNpcGrantRaw(uint8 vanilla_item) {
   return -1;
 }
 
+int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item) {
+  if (!(enhanced_features3 & kFeatures3_NpcOverrides)) return -1;
+  for (int i = 0; i < g_npc_override_count; i++) {
+    const NpcGrantOverride *entry = &g_npc_overrides[i];
+    if (entry->room_id == room && entry->vanilla_item == vanilla_item) return entry->new_item;
+  }
+  return -1;
+}
+
 // Upsert one entry, keyed by (room, vanilla item, sprite discriminator).
 static void RecordNpcOverride(uint16 room, uint8 vanilla_item, uint8 sprite,
                               uint8 new_item, int16 msg, int16 fire_id) {

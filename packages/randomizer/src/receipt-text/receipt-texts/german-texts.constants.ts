@@ -42,6 +42,10 @@ const GERMAN_TEXTS: TranslatedTexts = {
       plain: ['{item}, einsatzbereit: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, einsatzbereit: {place}. Damit hast du alle.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, schon gefüllt: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, schon gefüllt: {place}. Damit hast du alle.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Hier steigt er empor: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Hier steigt er empor: {place}. Das war der letzte.', '{item}! {place}.', '{item}!'],

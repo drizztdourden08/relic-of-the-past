@@ -25,6 +25,7 @@ interface HudPanel {
   when?: string;
   focus?: boolean;
   at?: HudPanelSide;
+  outside?: string;
   gap?: Value;
   enter?: HudEnterExitTransition;
   exit?: HudEnterExitTransition;

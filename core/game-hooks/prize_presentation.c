@@ -124,33 +124,12 @@ uint8 GameHook_FallingPrizeGrantId(uint8 falling_item) {
   if (!PrizeGate()) return falling_item;
   if (KindOfPrizeItem(falling_item) == PRIZE_KIND_NONE) return falling_item;
   if (AssignedPrizeItem() < 0) return falling_item;
-  uint8 vanilla = kVanillaPrizeItem[CurPalace()];
-  if (vanilla != falling_item) {
-    printf("[Randomizer] Falling prize grant id: 0x%02x -> 0x%02x (this dungeon's own key)\n",
-           falling_item, vanilla);
-  }
-  return vanilla;
+  return kVanillaPrizeItem[CurPalace()];
 }
 
-/**
- * The kCrystal_Tab0 slot the rising-crystal cutscene draws from (dungeon.c's
- * Module07_18_RescuedMaiden). |vanilla_slot| is the caller's own kBossRooms index - 4, which is
- * only in range for the seven dungeons that hold a crystal in vanilla. A crystal assigned
- * anywhere else lands outside that table, so the slot is redirected to the one the assigned
- * crystal's own dungeon uses instead of reading off the end.
- */
-int GameHook_CrystalCutsceneSlot(int vanilla_slot) {
-  if (!PrizeGate()) return vanilla_slot;
-  if (vanilla_slot >= 0 && vanilla_slot < PRIZE_VIRT_COUNT) return vanilla_slot;
-  int palace = AssignedCrystalPalace();
-  // The tile offsets are a property of the ROOM's layout, and a dungeon that never shows a
-  // crystal in vanilla has no offset of its own. The assigned crystal's own dungeon is the
-  // closest thing to a right answer, and unlike the vendored expression it is always in range.
-  int slot = (palace < 0) ? 0 : (palace <= 9 ? palace - 5 : palace - 6);
-  if (slot < 0 || slot >= PRIZE_VIRT_COUNT) slot = 0;
-  printf("[Randomizer] Crystal cutscene slot: %d -> %d (out of range for this dungeon)\n",
-         vanilla_slot, slot);
-  return slot;
+bool GameHook_DungeonHoldsCrystal(void) {
+  int palace = CurPalace();
+  return palace >= 0 && palace < 13 && kVanillaPrizeItem[palace] == 0x20;
 }
 
 /**
@@ -162,7 +141,7 @@ int GameHook_CrystalCutsceneSlot(int vanilla_slot) {
 int GameHook_PrizeCutscenePalaceX2(int vanilla_x2) {
   if (!PrizeGate()) return vanilla_x2;
   int palace = vanilla_x2 >> 1;
-  if (palace >= 0 && palace < 13 && kVanillaPrizeItem[palace] == 0x20) return vanilla_x2;
+  if (GameHook_DungeonHoldsCrystal()) return vanilla_x2;
   int assigned = AssignedCrystalPalace();
   if (assigned < 0) return vanilla_x2;
   printf("[Randomizer] Crystal cutscene palace: %d -> %d (assigned crystal's own dungeon)\n",

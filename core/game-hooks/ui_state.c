@@ -166,9 +166,10 @@ int WasmGetGameUIState(void) {
 
   // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
   b[134] = GameHook_WalletUpgrades() ? 1 : 0;
+  b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
 
-  // ─── Bytes 135-137: The extra dungeon (gba_menu_state.c) ───
-  GbaAlttp_FillMenuState(b + 135);
+  // ─── Bytes 136-138: The extra dungeon (gba_menu_state.c) ───
+  GbaAlttp_FillMenuState(b + 136);
 
   return (int)g_ui_state_buf;
 }

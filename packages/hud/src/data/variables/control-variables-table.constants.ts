@@ -13,6 +13,7 @@ const HUD_CONTROL_VARIABLES: readonly HudVariableDef[] = [
   { name: 'x', note: { key: 'hud:variable.control-x.note' } },
   { name: 'y', note: { key: 'hud:variable.control-y.note' } },
   { name: 'dpad', note: { key: 'hud:variable.control-dpad.note' } },
+  { name: 'cross', note: { key: 'hud:variable.control-cross.note' } },
 ];
 
 export { HUD_CONTROL_VARIABLES };
