@@ -3870,7 +3870,7 @@ void Dungeon_LoadSingleOverlord(const uint8 *src) {  // 89c3e8
   int k = AllocOverlord();
   if (k < 0)
     return;
-  uint8 y = src[0], x = src[1], type = src[2];
+  uint8 y = src[0], x = src[1], type = GbaAlttp_RoomOverlordType(src[2]);
   overlord_type[k] = type;
   overlord_floor[k] = (y >> 7);
   int t = ((y << 4) & 0x1ff) + (byte_7E0FB1 << 8);

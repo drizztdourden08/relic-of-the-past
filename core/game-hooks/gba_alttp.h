@@ -115,6 +115,12 @@ bool GbaAlttp_IsHostedSpriteType(int k, uint8 type);
 // the engine's handler table must not be used. False for every engine state.
 bool GbaAlttp_RunHeldPlayerState(void);
 
+// Overlords of this dungeon's rooms (gba_room_overlords.c). The cartridge numbers the
+// overlords from 0x10 up differently; this turns a room list type into the engine's.
+uint8 GbaAlttp_RoomOverlordType(uint8 type);
+// True when overlord k is the falling floor path the cartridge added and its routine ran.
+bool GbaAlttp_RunRoomOverlord(int k);
+
 // The three sprite palette numbers of the room being loaded, as the cartridge's own table
 // has them for the room's header palette (gba_room_sprite_palettes.c).
 void GbaAlttp_SelectRoomSpritePalettes(void);
