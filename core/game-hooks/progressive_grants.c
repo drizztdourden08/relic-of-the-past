@@ -46,6 +46,8 @@
 #define PROGRESSIVE_CAP_ITEM 0x36
 // The blade tier whose native receipt starts the pedestal ceremony.
 #define PEDESTAL_BLADE_ID 0x01
+#define PEDESTAL_AREA 0x180
+#define SPECIAL_SCREEN_FIRST 0x80
 
 typedef struct {
   const uint8 *ids;
@@ -141,12 +143,22 @@ static void ArmCeremonyGuard(void) {
   g_ceremony_guard.filter_countdown = BYTE(palette_filter_countdown);
 }
 
+static bool IsBladeAwayFromPedestal(uint8 item) {
+  bool at_pedestal = !player_is_indoors && overworld_screen_index >= SPECIAL_SCREEN_FIRST && dungeon_room_index == PEDESTAL_AREA;
+  return item == PEDESTAL_BLADE_ID && item_receipt_method != 2 && !at_pedestal;
+}
+
 // Consumed by the receive seam right after AncillaAdd_ItemReceipt ran. Undoes exactly
 // the ceremony branch of that routine: the module state it redirected, the flash
 // ancilla it spawned, the receipt's timer-driven mode, and the pedestal chime it queued
 // in place of the item jingle. The pond receipt (method 2) never enters that branch.
 void GameHook_ProgressiveAfterReceipt(uint8 item) {
-  if (!g_ceremony_guard.armed) return;
+  if (!g_ceremony_guard.armed) {
+    if (!IsBladeAwayFromPedestal(item)) return;
+    g_ceremony_guard.submodule = 0;
+    g_ceremony_guard.filter_countdown = 0;
+    GameHook_ArmReceiptClassMessage(item, kReceiptMsg_Delivered);
+  }
   g_ceremony_guard.armed = false;
   if (item != PEDESTAL_BLADE_ID || item_receipt_method == 2) return;
   submodule_index = g_ceremony_guard.submodule;
