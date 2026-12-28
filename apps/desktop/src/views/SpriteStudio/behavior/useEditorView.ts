@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { SpriteTargetRecord } from '@rotp/game-data';
 import { poseLayout, sheetLayout } from '@rotp/packs';
-import { DEFAULT_ZOOM, SHEET_ZOOM } from '../SpriteStudio.constants';
+import { fittingZoom } from './fitting-zoom';
 import type { PictureMode, UnderMode } from './studio-art.type';
 import { timelineFrames } from './timeline-frames';
 
@@ -33,7 +33,7 @@ const useEditorView = (target: SpriteTargetRecord) => {
     setMode,
     under,
     setUnder,
-    zoom: zoom ?? (sheet ? SHEET_ZOOM : DEFAULT_ZOOM),
+    zoom: zoom ?? fittingZoom(layout, window.innerHeight),
     setZoom,
     sheet,
     layout,

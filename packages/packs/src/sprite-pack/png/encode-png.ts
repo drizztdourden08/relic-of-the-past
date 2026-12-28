@@ -1,5 +1,6 @@
 /* @layer shared-storage @kind logic */
 import { crc32 } from './crc32';
+import { joinBytes } from './join-bytes';
 import { DATA_AT, PNG_CHUNK_FRAME, PNG_COLOR, PNG_DEPTH, PNG_HEADER_BYTES, PNG_MARK, RGBA, TYPE_AT } from './png.constants';
 import type { RgbaPicture } from './png.type';
 import { storedZlib } from './stored-zlib';
@@ -30,20 +31,11 @@ const rows = ({ width, height, rgba }: RgbaPicture): Uint8Array => {
   return out;
 };
 
-const encodePng = (picture: RgbaPicture): Uint8Array => {
-  const parts = [
-    Uint8Array.from(PNG_MARK),
-    chunk('IHDR', header(picture)),
-    chunk('IDAT', storedZlib(rows(picture))),
-    chunk('IEND', new Uint8Array(0)),
-  ];
-  const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
-  let at = 0;
-  for (const part of parts) {
-    out.set(part, at);
-    at += part.length;
-  }
-  return out;
-};
+const encodePng = (picture: RgbaPicture): Uint8Array => joinBytes([
+  Uint8Array.from(PNG_MARK),
+  chunk('IHDR', header(picture)),
+  chunk('IDAT', storedZlib(rows(picture))),
+  chunk('IEND', new Uint8Array(0)),
+]);
 
 export { encodePng };

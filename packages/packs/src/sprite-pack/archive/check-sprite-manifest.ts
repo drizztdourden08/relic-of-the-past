@@ -11,14 +11,17 @@ const isNewer = (value: unknown): boolean => {
   return format === SPRITE_PACK_FORMAT && typeof formatVersion === 'number' && formatVersion > SPRITE_PACK_FORMAT_VERSION;
 };
 
-const checkSpriteManifest = (bytes: Uint8Array | null): SpritePackManifest => {
-  if (!bytes) throw new SpritePackError('not-a-pack');
-  let value: unknown = null;
+const parsed = (bytes: Uint8Array): unknown => {
   try {
-    value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) as unknown;
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   } catch {
     throw new SpritePackError('bad-manifest');
   }
+};
+
+const checkSpriteManifest = (bytes: Uint8Array | null): SpritePackManifest => {
+  if (!bytes) throw new SpritePackError('not-a-pack');
+  const value = parsed(bytes);
   if (isNewer(value)) throw new SpritePackError('newer');
   if (!isSpritePackManifest(value)) throw new SpritePackError('bad-manifest');
   const unsafe = unsafeSpriteText(value);

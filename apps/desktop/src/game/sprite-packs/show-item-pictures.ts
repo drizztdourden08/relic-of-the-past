@@ -19,8 +19,11 @@ const publish = async (romFile: string, set: string | null): Promise<void> => {
   store.noteSpritesRewritten();
 };
 
-const change = async (romFile: string, { key, items }: GameSprites): Promise<void> => {
-  const wanted = items.length === 0 ? NO_KEY : key;
+const keyOf = (romFile: string, items: GameSprites['items']): string =>
+  (items.length === 0 ? NO_KEY : [romFile, ...items.map(({ files, colors, pixels }) => [files, colors, pixels].join())].join('\n'));
+
+const change = async (romFile: string, { items }: GameSprites): Promise<void> => {
+  const wanted = keyOf(romFile, items);
   if (wanted === shown.key) return;
   shown.key = wanted;
   const files = platformFiles();
