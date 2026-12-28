@@ -11,7 +11,7 @@ import { StreamPage } from './StreamPage';
 
 preparePage();
 
-createRoot(document.getElementById('root') as HTMLElement).render(
+createRoot(document.getElementById('stream-root') as HTMLElement).render(
   <StrictMode>
     <StreamPage />
   </StrictMode>,

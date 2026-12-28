@@ -5,7 +5,7 @@ import type { RouteOptions } from '../stream.type';
 
 const useBackground = ({ bg }: RouteOptions): void => {
   useEffect(() => {
-    const color = typeof bg === 'string' && CSS.supports('color', bg) ? bg : TRANSPARENT;
+    const color = typeof bg === 'string' && bg !== TRANSPARENT ? `#${bg}` : TRANSPARENT;
     document.documentElement.style.setProperty(BACKGROUND_VARIABLE, color);
   }, [bg]);
 };

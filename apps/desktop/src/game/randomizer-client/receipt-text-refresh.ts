@@ -6,6 +6,7 @@ import { setSessionReceiptMessages } from '../session-dialogue';
 import { getCompletedChecks, onCompletedChecksChanged } from '../tracker';
 import { firedLocations, onFiredLocation } from './override-fire-registry';
 import { itemAt } from '@app/checked-access';
+import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import type { CheckId } from '@rotp/game-data';
 
 const completedKeysOf = (checks: ReadonlySet<CheckId>): Set<LocationKey> =>
@@ -41,7 +42,10 @@ const startSessionReceiptTexts = (
   };
   const unsubscribeChecks = onCompletedChecksChanged(refresh);
   const unsubscribeFired = onFiredLocation(() => refresh(getCompletedChecks()));
-  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); };
+  const unsubscribeStreamer = useHudSettingsStore.subscribe(({ streamer }, previous) => {
+    if (streamer !== previous.streamer) refresh(getCompletedChecks());
+  });
+  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); unsubscribeStreamer(); };
 
   const idAt = (index: number | undefined): number | undefined =>
     (messageIds !== null && index !== undefined ? messageIds[index] : undefined);

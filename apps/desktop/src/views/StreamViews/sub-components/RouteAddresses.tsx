@@ -2,12 +2,12 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { CopyValue } from '@drizztdourden08/tessera/composites';
 import { Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { sizeOfRoute } from '@rotp/stream-views';
 import type { RouteAddressesProps } from '../StreamViews.type';
+import { useRouteSize } from '../behavior/useRouteSize';
 
 const RouteAddresses = ({ route, links }: RouteAddressesProps) => {
   const t = useT();
-  const { width, height } = sizeOfRoute(route, null);
+  const { width, height } = useRouteSize(route);
   if (links.local === null) return <Text variant="caption" tone="dim">{t('stream-views:address.none')}</Text>;
 
   return (

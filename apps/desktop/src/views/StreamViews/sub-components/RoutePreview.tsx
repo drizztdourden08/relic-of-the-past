@@ -2,12 +2,12 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { LivePreview } from '@drizztdourden08/tessera/composites';
 import { Box, EmptyState, Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { sizeOfRoute } from '@rotp/stream-views';
 import type { RoutePreviewProps } from '../StreamViews.type';
+import { useRouteSize } from '../behavior/useRouteSize';
 
 const RoutePreview = ({ route, name, src, note }: RoutePreviewProps) => {
   const t = useT();
-  const { width, height } = sizeOfRoute(route, null);
+  const { width, height } = useRouteSize(route);
   if (note !== null || src === null) return <EmptyState size="sm" message={note ?? t('stream-views:preview.off')} />;
 
   return (

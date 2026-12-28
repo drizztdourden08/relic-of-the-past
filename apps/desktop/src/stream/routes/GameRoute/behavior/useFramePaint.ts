@@ -11,20 +11,22 @@ const useFramePaint = (canvasRef: RefObject<HTMLCanvasElement | null>, kind: Pic
   const [painted, setPainted] = useState(false);
 
   useEffect(() => {
-    const state = { frameRequest: 0, shown: null as FrameShot | null };
+    const state = { frameRequest: 0 };
     const paintShot = createShotPainter();
-    const paint = (): void => {
-      state.frameRequest = 0;
+    const show = (shot: FrameShot | null): void => {
       const canvas = canvasRef.current;
-      const shot = frameHub.last(kind);
-      if (!canvas || !shot || shot === state.shown) return;
+      if (!canvas || !shot) return;
       paintShot(canvas, shot, useStreamStore.getState().slices.picture);
-      state.shown = shot;
       setPainted(true);
+    };
+    const paint = (): void => {
+      show(frameHub.next(kind));
+      state.frameRequest = frameHub.hasNext(kind) ? requestAnimationFrame(paint) : 0;
     };
     const ask = (): void => {
       if (state.frameRequest === 0) state.frameRequest = requestAnimationFrame(paint);
     };
+    show(frameHub.last(kind));
     ask();
     const stop = frameHub.listen(ask);
     return () => {

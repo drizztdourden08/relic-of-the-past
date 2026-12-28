@@ -6,14 +6,14 @@ import type { ArchipelagoGame } from '@drizztdourden08/brock-randomizer';
 import { rotpApIsFromServer } from './rotp-ap-is-from-server';
 import { deliveryItemText } from '@app/game/delivery-api/delivery-item-text';
 import { isGrantable } from '@app/game/delivery-api/is-grantable';
-import { receiptVoiceState } from '@app/game/randomizer-client/receipt-voice';
+import { receiptVoiceState, shownSenderOf } from '@app/game/randomizer-client/receipt-voice';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '@app/game/session-dialogue';
 
 const rotpApReceivedAction: ArchipelagoGame<unknown, DeliveryAction>['receivedAction'] = (item) => {
   const localId = resolveServerItemLocalId(item.itemName);
   if (localId === undefined || !isGrantable(localId)) return null;
   const sender = rotpApIsFromServer(item) ? null : item.senderName;
-  const line = arrivalLineOf(sender, item.itemName, receiptVoiceState.current);
+  const line = arrivalLineOf(shownSenderOf(sender), item.itemName, receiptVoiceState.current);
   let arrival: number | null = null;
   const messageOf = (): number => {
     arrival ??= appendSessionReceiptMessage(line);
