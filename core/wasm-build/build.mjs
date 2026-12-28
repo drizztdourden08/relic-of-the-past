@@ -55,7 +55,7 @@ const hookSrcs = [
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
-  'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids',
+  'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids', 'gba_room_sprite_palettes',
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'death_link',

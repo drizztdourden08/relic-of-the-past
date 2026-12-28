@@ -38,6 +38,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceDarkLink', description: "The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528." },
   { name: 'kGbaPalaceRoomTileAttributes', description: 'Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.' },
   { name: 'kGbaPalaceRoomBgGfxPatches', description: 'Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.' },
+  { name: 'kGbaPalaceRoomSpritePalettes', description: 'Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

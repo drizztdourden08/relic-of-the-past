@@ -107,6 +107,7 @@ void GbaAlttp_ApplyDungeonPalette(void) {
     return;
   memcpy(main_palette_buffer + 32, palette.ptr, palette.size);
   memcpy(aux_palette_buffer + 32, palette.ptr, palette.size);
+  GbaAlttp_ApplyRoomSpriteRows(palette.ptr);
   /* The fixtures' sprite rows, captured from the cartridge alongside the background rows. */
   MemBlk objs = GbaAlttp_RoomHasFixtures() ? GbaAlttpAsset(kGbaAssetObjPalettes)
                                            : (MemBlk){0, 0};

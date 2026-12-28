@@ -110,6 +110,15 @@ uint8 GbaAlttp_AttackBoxSize(uint8 engine_size);
 void GbaAlttp_LikeLike_Init(int k);
 void GbaAlttp_LikeLike_Main(int k);
 
+// The three sprite palette numbers of the room being loaded, as the cartridge's own table
+// has them for the room's header palette (gba_room_sprite_palettes.c).
+void GbaAlttp_SelectRoomSpritePalettes(void);
+
+// The sprite rows this dungeon holds on the cartridge and the engine does not load indoors:
+// the dark world's main set and the background colours repeated in sprite row 0. `background`
+// is the room's background set, six rows of 16 colours.
+void GbaAlttp_ApplyRoomSpriteRows(const uint8 *background);
+
 // A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
