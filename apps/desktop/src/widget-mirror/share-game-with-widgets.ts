@@ -6,6 +6,7 @@ import { subscribeGameState } from '@rotp/game-core';
 import { onActiveNamesChanged } from '@app/game/record-text/on-active-names-changed';
 import { onFiredLocation, subscribeSessionStore } from '@app/game/randomizer-client';
 import { onCompletedChecksChanged, onEventStatusChanged, onInventoryChanged } from '@app/game/tracker';
+import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import { readNamesSlice } from './read-names-slice';
 import { readSessionSlice } from './read-session-slice';
@@ -15,6 +16,10 @@ import { sliceSource } from './slice-source';
 import { steadyLists } from './steady-lists';
 import { MIRROR_SLICE } from './widget-mirror.constants';
 import type { NamesSlice, SessionSlice, SpriteSlice, TrackerSlice } from './widget-mirror.type';
+
+const sessionSource = (): SharedStore<SessionSlice> => sliceSource(readSessionSlice, [
+  subscribeSessionStore, useHudSettingsStore.subscribe, useSpriteAvailabilityStore.subscribe,
+]);
 
 const trackerSource = (): SharedStore<TrackerSlice> => sliceSource(readTrackerSlice, [
   onInventoryChanged, onCompletedChecksChanged, onEventStatusChanged, onFiredLocation,
@@ -28,9 +33,7 @@ const shareGameWithWidgets = (): void => {
   shareWithWidgets(sliceSource(readNamesSlice, [onActiveNamesChanged]), {
     kind: MIRROR_SLICE.names, pick: (state: NamesSlice) => state,
   });
-  shareWithWidgets(sliceSource(readSessionSlice, [subscribeSessionStore]), {
-    kind: MIRROR_SLICE.session, pick: (state: SessionSlice) => state,
-  });
+  shareWithWidgets(sessionSource(), { kind: MIRROR_SLICE.session, pick: (state: SessionSlice) => state });
   shareWithWidgets(trackerSource(), { kind: MIRROR_SLICE.tracker, pick: steadyLists<TrackerSlice>() });
 };
 
