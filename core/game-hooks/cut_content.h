@@ -28,4 +28,8 @@ enum {
 // same way (cut_soldier_helmet.c). Call site: sprite_main.c, Recruit_Draw.
 uint8 GameHook_SoldierHelmet(int k, uint8 vendored_char);
 
+// Whether the duck picture |frame| is uploaded this frame: the vendored test (|frame| not 0), or also
+// the first picture while a flute duck is out (cut_duck_wing.c). Call site: nmi.c.
+bool GameHook_DuckPictureWanted(uint8 frame);
+
 #endif  // CUT_CONTENT_H
