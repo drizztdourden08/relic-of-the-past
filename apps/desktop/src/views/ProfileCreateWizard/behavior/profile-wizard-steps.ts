@@ -8,6 +8,7 @@ import type { ProfileWizardValues, StepContext } from '../ProfileCreateWizard.ty
 import { CancelJoin } from '../sub-components/CancelJoin';
 import { profileProblem } from './profile-problem';
 import { profileSummary } from './profile-summary';
+import { timerSummary } from './timer-summary';
 
 const busyHintOf = (joining: number | null, t: I18n['t']): string =>
   (joining === null ? t('wizards:profile.busy.creating') : t('wizards:profile.busy.joining', { percent: Math.round(joining * 100) }));
@@ -20,6 +21,11 @@ const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonl
         label: stepLabels(t).profile,
         validate: (values) => profileProblem(values, t),
         summary: profileSummary,
+      },
+      {
+        id: STEP_IDS.timer,
+        label: stepLabels(t).timer,
+        summary: (values) => timerSummary(values, t),
       },
       {
         id: STEP_IDS.review,

@@ -215,6 +215,7 @@
   "controls.function.reset": "Reset",
   "controls.function.fullscreen": "Fullscreen",
   "controls.function.turbo": "Turbo",
+  "controls.function.takeSplit": "Take Split",
   "controls.function.profileNext": "Next Input Profile",
   "controls.function.profilePrev": "Previous Input Profile",
   "controls.function.toggleDebugCapture": "Toggle Debug Capture",

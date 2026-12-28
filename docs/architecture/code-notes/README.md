@@ -25,6 +25,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/packs](packages-packs.md) | 14 |
 | [packages/randomizer](packages-randomizer.md) | 405 |
 | [packages/roms](packages-roms.md) | 7 |
+| [packages/run-record](packages-run-record.md) | 5 |
 
 ## Desktop app
 
@@ -40,7 +41,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [apps/desktop/src/composites](apps-desktop-src-composites.md) | 11 |
 | [apps/desktop/src/compounds](apps-desktop-src-compounds.md) | 119 |
 | [apps/desktop/src/data-inspector](apps-desktop-src-data-inspector.md) | 21 |
-| [apps/desktop/src/game](apps-desktop-src-game.md) | 106 |
+| [apps/desktop/src/game](apps-desktop-src-game.md) | 107 |
 | [apps/desktop/src/hooks](apps-desktop-src-hooks.md) | 40 |
 | [apps/desktop/src/hud-layout-editing](apps-desktop-src-hud-layout-editing.md) | 56 |
 | [apps/desktop/src/hud](apps-desktop-src-hud.md) | 7 |

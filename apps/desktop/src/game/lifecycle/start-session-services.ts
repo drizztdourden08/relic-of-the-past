@@ -9,6 +9,7 @@ import { deliveryQueue } from '../delivery-queue';
 import { initDialogBridge, initTransitionEventsBridge, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
 import { startHostSubscriptions } from '../host-subscriptions';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
+import { startRunClock } from '../run';
 import { startSession } from '../session-tracker';
 import { startSramSync } from '../sram-sync';
 import { initTrackerBridge } from '../tracker';
@@ -20,6 +21,7 @@ const startProfileServices = (): void => {
   if (!profileId) return;
   startSession(profileId);
   startSramSync();
+  startRunClock();
   const config = lifecycleState.activeAutoSaveConfig;
   if (config?.enabled) startAutoSave(config.intervalSeconds, config.maxEntries);
 };

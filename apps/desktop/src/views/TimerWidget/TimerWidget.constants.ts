@@ -1,10 +1,25 @@
 /* @layer renderer-widgets @kind constants */
-const MS_PER_TENTH = 100;
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
+import type { Hint, SegmentOption } from '@drizztdourden08/tessera/primitives';
+import type { LargeClock } from './TimerWidget.type';
 
-const TENTHS_PER_SECOND = 10;
+const TIMER_PREF_KEY = 'timer';
+const LARGE_CLOCK_PREF = 'largeClock';
+const LARGE_CLOCK_DEFAULT: LargeClock = 'real';
+const SHOW_CODE_PREF = 'showCode';
+const SPLIT_ROWS_PREF = 'splitRows';
+const SPLIT_ROWS_DEFAULT = 5;
+const SPLIT_ROWS_MAX = 20;
+const RUN_VIEW_TICK_MS = 100;
 
-const SECONDS_PER_MINUTE = 60;
+const largeClockOptions = (t: I18n['t']): SegmentOption<LargeClock>[] => [
+  { value: 'real', label: t('widgets:timer.real') },
+  { value: 'game', label: t('widgets:timer.game') },
+];
 
-const MINUTES_PER_HOUR = 60;
+const giveUpHint = (t: I18n['t']): Hint => ({ label: t('widgets:timer.settings.giveUp.label'), description: t('widgets:timer.settings.giveUp.description') });
 
-export { MINUTES_PER_HOUR, MS_PER_TENTH, SECONDS_PER_MINUTE, TENTHS_PER_SECOND };
+export {
+  giveUpHint, LARGE_CLOCK_DEFAULT, LARGE_CLOCK_PREF, largeClockOptions, RUN_VIEW_TICK_MS, SHOW_CODE_PREF,
+  SPLIT_ROWS_DEFAULT, SPLIT_ROWS_MAX, SPLIT_ROWS_PREF, TIMER_PREF_KEY,
+};

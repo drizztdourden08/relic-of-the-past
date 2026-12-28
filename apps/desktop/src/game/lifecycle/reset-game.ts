@@ -5,6 +5,7 @@ import { getPlatform } from '@drizztdourden08/brock-react';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
+import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
 import { destroyTrackerBridge } from '../tracker';
@@ -32,6 +33,8 @@ const stopSessionServices = (): void => {
 
 const resetGame = async (): Promise<void> => {
   await saveBeforeQuit();
+  countRunReset();
+  await stopRunClock();
   await endSession();
   stopSessionServices();
   rotpCore.stop();

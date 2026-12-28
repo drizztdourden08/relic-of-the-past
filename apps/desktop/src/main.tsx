@@ -25,6 +25,7 @@ import { rotpBugReport } from './bug-report/rotp-bug-report';
 import { installAppShim } from './platform/api-shim';
 import { installWidgetMirror } from './widget-mirror';
 import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
+import { closeRunBeforeQuit } from './game/run';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
@@ -79,6 +80,7 @@ const App = () => {
       developerTools={DEVELOPER_TOOLS}
       screenTree={appTree}
       modules={modules}
+      onBeforeQuit={closeRunBeforeQuit}
       bootTasks={rendererBootTasks}
       widgets={appWidgets}
       widgetLayout={appWidgetLayout}

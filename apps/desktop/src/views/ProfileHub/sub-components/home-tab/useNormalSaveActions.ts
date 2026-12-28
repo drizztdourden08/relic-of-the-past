@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useState, useCallback } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { captureStateBuffer } from '@app/game';
+import { captureTimedState } from '@app/game/run';
 import { saveMusicPosition } from '@app/game/msu-save-glue';
 import { log } from '@app/log-bus';
 import * as savesStore from '@app/storage/saves-store';
@@ -20,7 +20,7 @@ const useNormalSaveActions = (params: UseNormalSaveActionsParams) => {
   const [busyNormal, setBusyNormal] = useState<string | null>(null);
 
   const handleCreateNormalSave = useCallback(async (typed: string): Promise<string | null> => {
-    const state = captureStateBuffer();
+    const state = captureTimedState();
     if (!state) return null;
     const name = typed.trim() || defaultSaveName(t, dates);
     log.app(`Creating normal save: "${name}"`);
@@ -38,7 +38,7 @@ const useNormalSaveActions = (params: UseNormalSaveActionsParams) => {
   }, [profileId, isGameRunning, onStartGame, t]);
 
   const handleOverwriteNormal = useCallback(async (id: string) => {
-    const state = captureStateBuffer();
+    const state = captureTimedState();
     if (!state) return;
     setBusyNormal(id);
     log.app(`Overwriting normal save: ${id}`);

@@ -12,6 +12,11 @@ export { wasmGetPlayerStateInfo } from '../bridge/player-state';
 export type { PlayerStateInfo } from '../bridge/player-state';
 
 export { wasmGetFramesRun } from '../bridge/wasm-get-frames-run';
+export { wasmGetRunFrames } from '../bridge/wasm-get-run-frames';
+export { wasmGetRunSlot } from '../bridge/wasm-get-run-slot';
+export { wasmGetRunSlotHash } from '../bridge/wasm-get-run-slot-hash';
+export { wasmRunClockResync } from '../bridge/wasm-run-clock-resync';
+export { wasmSetRunClock } from '../bridge/wasm-set-run-clock';
 export { wasmGetPaused } from '../bridge/wasm-get-paused';
 export { wasmGetPendingSteps } from '../bridge/wasm-get-pending-steps';
 export { wasmSetPaused } from '../bridge/wasm-set-paused';

@@ -215,6 +215,7 @@
   "controls.function.reset": "Reiniciar",
   "controls.function.fullscreen": "Tela cheia",
   "controls.function.turbo": "Turbo",
+  "controls.function.takeSplit": "Marcar parcial",
   "controls.function.profileNext": "Próximo perfil de entrada",
   "controls.function.profilePrev": "Perfil de entrada anterior",
   "controls.function.toggleDebugCapture": "Alternar captura de depuração",
