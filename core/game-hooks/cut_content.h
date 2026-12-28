@@ -32,4 +32,12 @@ uint8 GameHook_SoldierHelmet(int k, uint8 vendored_char);
 // the first picture while a flute duck is out (cut_duck_wing.c). Call site: nmi.c.
 bool GameHook_DuckPictureWanted(uint8 frame);
 
+// Runs the soldier half of sprite 0x6B, the Cannon Trooper (cut_cannon_trooper.c). Call site:
+// sprite_main.c, Sprite_6B_CannonTrooper.
+void GameHook_CannonTrooper(int k);
+
+// The sprite the room list entry in slot |k| loads as: |type|, or the Cannon Trooper at one of his
+// posts in Agahnim's Tower (cut_cannon_trooper.c). Call site: sprite.c, Dungeon_LoadSingleSprite.
+uint8 GameHook_TowerPostSprite(int k, uint8 type);
+
 #endif  // CUT_CONTENT_H

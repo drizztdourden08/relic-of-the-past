@@ -1430,7 +1430,7 @@ void Sprite_6B_CannonTrooper(int k) {
     Sprite_Cannonball(k);
     return;
   }
-  assert(0);
+  GameHook_CannonTrooper(k);
 }
 
 void Bee_PutInBottle(int k) {
