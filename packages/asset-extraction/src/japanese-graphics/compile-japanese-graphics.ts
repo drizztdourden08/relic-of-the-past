@@ -11,7 +11,7 @@ import { PAUSE_TABLES } from '../screens/screens.constants';
 import { JA_COPYRIGHT_SHEET, JA_COPYRIGHT_TILES } from '../screens/japanese/japanese-screens.constants';
 import { japaneseFontEntries } from './japanese-font-entries';
 import {
-  JA_GFX_BG_BASE, JA_GFX_COPYRIGHT_OAM_ID, JA_GFX_HUD_SPR_SHEETS, JA_GFX_HUD_TEXT_BASE, JA_GFX_INTRO_BG_SHEETS, JA_GFX_INTRO_TILEMAP_ID, JA_GFX_OAM_ENTRY_BYTES,
+  JA_GFX_BG_BASE, JA_GFX_COPYRIGHT_OAM_ID, JA_GFX_CUT_BG_SHEETS, JA_GFX_HUD_SPR_SHEETS, JA_GFX_HUD_TEXT_BASE, JA_GFX_INTRO_BG_SHEETS, JA_GFX_INTRO_TILEMAP_ID, JA_GFX_OAM_ENTRY_BYTES,
   JA_GFX_PATCH_BASE,
   JA_GFX_PLATE_OAM_ID,
   JA_GFX_SPR_BASE,
@@ -53,7 +53,7 @@ const compileJapaneseGraphics = (rom: RomData): JapaneseGraphicEntry[] => {
   const table = jaScreenAddressesOf(rom.revision);
   return [
     { id: JA_GFX_INTRO_TILEMAP_ID, bytes: Uint8Array.from(readStripeTable(rom, table.menuTilemaps[0] ?? 0)) },
-    ...JA_GFX_INTRO_BG_SHEETS.map((index) => ({
+    ...[...JA_GFX_INTRO_BG_SHEETS, ...JA_GFX_CUT_BG_SHEETS].map((index) => ({
       id: JA_GFX_BG_BASE + index,
       bytes: readSheet(rom, table, 'bg', index).data,
     })),

@@ -40,4 +40,9 @@ void GameHook_CannonTrooper(int k);
 // posts in Agahnim's Tower (cut_cannon_trooper.c). Call site: sprite.c, Dungeon_LoadSingleSprite.
 uint8 GameHook_TowerPostSprite(int k, uint8 type);
 
+// True with |out| set to the Japanese copy of background sheet |idx|, for the two Eastern Palace wall
+// sheets while the pack holds them (cut_eastern_symbol.c). Call site: emscripten_io.c,
+// FindInAssetArray.
+bool GameHook_EasternSymbolSheet(int asset, int idx, MemBlk *out);
+
 #endif  // CUT_CONTENT_H
