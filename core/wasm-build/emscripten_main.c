@@ -157,6 +157,7 @@ static void MainFrameCallback(void) {
                              &pixel_buffer, &pitch);
   ZeldaDrawPpuFrame(pixel_buffer, pitch, g_ppu_render_flags);
   g_renderer_funcs.EndDraw();
+  GameHook_StreamFramePresented(pixel_buffer, pitch, g_snes_width * render_scale, g_snes_height * render_scale, inputs);
 }
 
 // ---------------------------------------------------------------------------
