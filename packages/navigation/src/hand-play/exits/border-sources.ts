@@ -5,7 +5,7 @@ import { getAdjacentScreen } from '../../pathfinding/core/get-adjacent-screen';
 import { getAdjacentRoom } from '../../pathfinding/flood-fill/get-adjacent-room';
 import { doorFront } from './door-front';
 import { borderRuns } from './border-runs';
-import { EDGE_WAYS } from './exits.constants';
+import { EDGE_WAYS, SPECIAL_FROM } from './exits.constants';
 import type { BorderRun, ExitApproach, ExitPass, ExitSource, WayTest } from './exits.type';
 import { isOuterDoor } from './is-outer-door';
 import { handTarget } from './hand-target';
@@ -26,7 +26,7 @@ const tileOf = ({ side, lines, isSeam, from, to }: BorderRun): GridPos => {
 
 const runWay = ({ side, floor, from, to }: BorderRun, { base }: ExitPass): WayTest => ({ node, walk, edge }) => {
   const lane = side.axis === 'row' ? node.col - base.col : node.row - base.row;
-  return walk === side.walk && node.floor === floor && EDGE_WAYS.includes(edge.kind) && lane >= from && lane <= to;
+  return walk === side.walk && node.floor === floor && EDGE_WAYS.includes(edge.kind) && (edge.room ?? 0) < SPECIAL_FROM && lane >= from && lane <= to;
 };
 
 const frontsOf = ({ side, lines, from, to }: BorderRun): GridPos[] =>

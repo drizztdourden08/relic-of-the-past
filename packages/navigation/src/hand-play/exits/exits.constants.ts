@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 import type { WalkCell, WalkEdgeKind, WalkFloor } from '@rotp/game-core';
-import type { HandStand } from '../hand-play.type';
+import type { HandStand, WalkDirection } from '../hand-play.type';
 import type { BorderSide } from './exits.type';
 
 const INDOOR_SIDES: readonly BorderSide[] = [
@@ -42,6 +42,20 @@ const CLEAR_CELLS: readonly WalkCell[] = ['free', 'water', 'doorway', 'stairs', 
 
 const FLOORS: readonly WalkFloor[] = [0, 1];
 const OTHER_WORLD = 0x40;
+const WHIRL_WIDE_PX = 16;
+const WHIRL_HIGH_PX = 12;
+const WHIRL_RISE_PX = 8;
+const WHIRL_REACH_PX = 40;
+const WHIRL_LANE_PX = 4;
+const WHIRL_WALKS: readonly WalkDirection[] = ['up', 'down', 'left', 'right'];
+const BACK_ROOM = 0x1ff;
+const SPECIAL_FROM = 0x180;
+const SPECIAL_PLACES: Readonly<Record<number, { overworld: number; name: string | null }>> = {
+  0x180: { overworld: 0x80, name: null },
+  0x181: { overworld: 0x80, name: 'the camp under the bridge' },
+  0x182: { overworld: 0x81, name: null },
+  0x189: { overworld: 0x88, name: null },
+};
 const MAT_PX = 16;
 const FEET_PX = 7;
 
@@ -58,7 +72,8 @@ const NO_STAND: HandStand = {
 };
 
 export {
-  BLAST_WALL_TYPE, CLEAR_CELLS, CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, DOOR_FRAME_CELLS, DOOR_KINDS, DOOR_LANE_SLACK, DOOR_LENGTH, EDGE_WAYS,
+  BACK_ROOM, BLAST_WALL_TYPE, CLEAR_CELLS, CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, DOOR_FRAME_CELLS, DOOR_KINDS, DOOR_LANE_SLACK, DOOR_LENGTH, EDGE_WAYS,
   EXIT_DOOR_TYPES, FEET_PX, FLOORS, FRONT_REACH, INDOOR_SIDES, LEAVE_REACH, MAT_PX, NO_STAND, OTHER_WORLD, OUTDOOR_SIDES, PIT_REACH,
-  RING_REACH, SHUT_CELLS, STAIR_REACH, STANDING_CELLS, TABLE_REACH, VOID_CORNERS, WARP_DOOR_TYPE,
+  RING_REACH, SHUT_CELLS, SPECIAL_FROM, SPECIAL_PLACES, STAIR_REACH, STANDING_CELLS, TABLE_REACH, VOID_CORNERS, WARP_DOOR_TYPE, WHIRL_HIGH_PX, WHIRL_LANE_PX, WHIRL_REACH_PX,
+  WHIRL_RISE_PX, WHIRL_WALKS, WHIRL_WIDE_PX,
 };

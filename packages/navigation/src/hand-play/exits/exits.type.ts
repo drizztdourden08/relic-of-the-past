@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { CrossingOrigin, GridPos, WalkNode } from '@rotp/game-core';
+import type { CrossingOrigin, GridPos, WalkNode, Whirlpool } from '@rotp/game-core';
 import type { ConnectionKind } from '@rotp/game-data';
 import type { EdgeName } from '../../simulator/exit-order';
 import type { SimDoor } from '../../simulation/types/interactable.type';
@@ -23,6 +23,7 @@ interface ExitPass {
   isSplit: boolean;
   obstacles: ObstacleFinder;
   room: RoomFacts | null;
+  whirlpools: readonly Whirlpool[];
 }
 
 interface ExitApproach {

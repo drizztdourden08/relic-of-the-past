@@ -74,6 +74,7 @@ const walkOne = async (run: WalkRun, point: Point): Promise<LegStop | null> => {
       continue;
     }
     held = 0;
+    if (linkAir.holdsBigRock(run.core)) return 'held';
     if (linkAir.isOffGround(run.core)) {
       if (run.frames >= run.limit) return 'frame-limit';
       if (!(await holdMove(run, { mask: 0, frames: WATCH_FRAMES }))) return 'core-stopped';

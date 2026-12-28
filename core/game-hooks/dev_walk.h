@@ -35,6 +35,8 @@ enum {
   kDevWalkCell_Pending = 12,
 };
 
+enum { kDevWalkBack = 0x1ff };
+
 enum { kDevWalkSpan = 128, kDevWalkFloorCells = kDevWalkSpan * kDevWalkSpan };
 
 typedef struct {
@@ -46,6 +48,7 @@ bool DevWalkSim_Open(void);
 void DevWalkSim_Close(void);
 int DevWalkSim_CellAt(uint16 x, uint16 y, int layer);
 DevWalkSpot DevWalkSim_Here(void);
+bool DevWalkSim_IsSpecialTile(uint16 x, uint16 y);
 uint16 DevWalkSim_Goal(const DevWalkSpot *from, int dir);
 int DevWalkPass_Take(int dir, DevWalkSpot *to);
 bool DevWalkGrid_Allocate(void);

@@ -8,8 +8,7 @@ import { EVENT_KIND, STATE_OF } from './seed-checks.constants';
 import type { SeedCheck, SeedCheckState, SeedShelf } from './seed-checks.type';
 import { seedShelves } from './seed-shelves';
 import { soldShelves } from './sold-shelves';
-
-const stemOf = (name: string): string => name.replace(/ \d+$/, '');
+import { stemOf } from './stem-of';
 
 const shelfState = ({ bought, onSale }: SeedShelf, state: SeedCheckState): SeedCheckState => {
   if (bought) return 'opened';

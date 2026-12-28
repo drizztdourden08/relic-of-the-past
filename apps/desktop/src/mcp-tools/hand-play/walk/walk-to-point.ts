@@ -2,8 +2,8 @@
 import { devTeleport } from '@rotp/game-core';
 import type { LiveSprite, TeleportReport } from '@rotp/game-core';
 import type { WalkGround } from '@rotp/navigation';
+import { BIG_ROCK, ARRIVE_PX } from '../hand-play.constants';
 import { heldBy } from '../held-by';
-import { ARRIVE_PX } from '../hand-play.constants';
 import type { WalkOutcome, WalkStop } from '../hand-play.type';
 import { linkHurt } from '../link-hurt';
 import { pixelGap } from '../pixel-gap';
@@ -11,6 +11,7 @@ import { screenKey } from '../screen-key';
 import { spriteName } from '../sprite-name';
 import { barredCells } from './barred-cells';
 import { groundNow } from './ground-now';
+import { linkAir } from './link-air';
 import { runLegs } from './run-legs';
 import { walkPlan } from './walk-plan';
 import { DETOUR_PX, REPLANS, SWIM_ARRIVE_PX } from './walk.constants';
@@ -52,7 +53,7 @@ const walkToPoint = async (order: WalkOrder): Promise<WalkOutcome> => {
   for (let turn = 0; ; turn += 1) {
     const { stop, leg } = await runLegs(run, plan.legs);
     if (stop !== 'blocked' && stop !== 'strayed') {
-      return { ...outcomeOf(order, run, plan, stop), ...(stop === 'held' ? { by: heldBy(core) } : {}) };
+      return { ...outcomeOf(order, run, plan, stop), ...(stop === 'held' ? { by: linkAir.holdsBigRock(core) ? BIG_ROCK : heldBy(core) } : {}) };
     }
     if (stop === 'blocked' && leg) by = blockerText(barred.learn(leg)) ?? by;
     ground = groundNow(core, live, barred.test);

@@ -67,6 +67,7 @@ static bool IsInner(uint16 x, uint16 y) {
 
 static int PlainKind(const DevWalkSpot *from, const DevWalkSpot *to, int cell) {
   if (cell == kDevWalkCell_Wall || cell == kDevWalkCell_DeepWater) return kDevWalk_None;
+  if (!player_is_indoors && DevWalkSim_IsSpecialTile(to->x, to->y)) return -1;
   if (IsPastArea(to->x, to->y)) return kDevWalk_Edge;
   if (cell == kDevWalkCell_Pit) return kDevWalk_Pit;
   if (cell == kDevWalkCell_Trigger) return kDevWalk_Warp;

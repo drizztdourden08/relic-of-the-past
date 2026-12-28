@@ -3,10 +3,13 @@
 #include "dev_teleport.h"
 #include "dev_walk.h"
 #include "src/player.h"
+#include "src/overworld.h"
 #include "src/tile_detect.h"
 #include <stdlib.h>
 
 enum { kRamBytes = 0x20000, kStepCap = 40, kHopCap = 260, kLedgePatience = 26, kStillLimit = 3, kSnapPx = 2, kEdgeRoomLeft = 8, kEdgeRoomRight = 489, kEdgeRoomTop = 4, kEdgeRoomBottom = 476 };
+
+enum { kIntoSpecial = 23, kOutOfSpecial = 36 };
 
 static uint8 *g_base;
 static bool g_dirty;
@@ -141,6 +144,30 @@ static void SnapTo(DevWalkSpot *to, const DevWalkSpot *from, int dir, uint16 goa
   if (abs((int16)(*across - lane)) <= kSnapPx) *across = lane;
 }
 
+bool DevWalkSim_IsSpecialTile(uint16 x, uint16 y) {
+  static const uint16 kTiles[5] = {0x105, 0x1e4, 0xad, 0xb9, 0x17c};
+  uint16 screen = overworld_screen_index;
+  if (screen != 0 && screen != 0x0f && screen != 0x2d && screen < 0x80) return false;
+  uint16 was_x = link_x_coord, was_y = link_y_coord;
+  link_x_coord = x;
+  link_y_coord = y;
+  uint16 tile = Overworld_GetMap16OfLink_Mult8()[0] & 0x1ff;
+  link_x_coord = was_x;
+  link_y_coord = was_y;
+  for (int i = 0; i < 5; i++)
+    if (kTiles[i] == tile) return true;
+  return false;
+}
+
+static int SpecialAreaAhead(void) {
+  Overworld_CheckSpecialSwitchArea();
+  if (submodule_index == kIntoSpecial) return dungeon_room_index;
+  if (overworld_screen_index < 0x80) return -1;
+  BYTE(overworld_screen_trans_dir_bits2) = 0;
+  ScrollAndCheckForSOWExit();
+  return submodule_index == kOutOfSpecial ? kDevWalkBack : -1;
+}
+
 static int Walked(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
   uint8 module = main_module_index;
   uint16 goal = DevWalkSim_Goal(from, dir);
@@ -158,6 +185,11 @@ static int Walked(const DevWalkSpot *from, int dir, DevWalkSpot *to) {
       *to = DevWalkSim_Here();
       to->fell = 1;
       return kDevWalk_Pit;
+    }
+    int special = player_is_indoors ? -1 : SpecialAreaAhead();
+    if (special >= 0) {
+      to->x = special;
+      return kDevWalk_Room;
     }
     if (!IsSettled()) {
       hops = true;

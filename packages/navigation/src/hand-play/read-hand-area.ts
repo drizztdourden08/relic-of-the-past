@@ -2,6 +2,7 @@
 import { overworldOrigin } from '../flood/world-origin';
 import { areaQuarters } from './area-quarters';
 import { entranceMats } from './exits/entrance-mats';
+import { nearWhirlpool } from './exits/near-whirlpool';
 import { TILE_PX } from './hand-play.constants';
 import type { HandArea, HandAreaQuery, WorldPoint } from './hand-play.type';
 import { obstacleFinder } from './obstacles/obstacle-finder';
@@ -12,9 +13,11 @@ import { walkGround } from './routes/walk-ground';
 import type { NodeTest } from './routes/walk-routes.type';
 
 const readHandArea = (query: HandAreaQuery): HandArea => {
-  const { field, view, room, indoors, index } = query;
+  const { field, view, room, indoors, index, world, whirlpools } = query;
   const { own, others } = areaQuarters(query);
-  const isBarred: NodeTest = indoors ? () => false : entranceMats([own, ...others]);
+  const isMat: NodeTest = indoors ? () => false : entranceMats([own, ...others]);
+  const live = whirlpools.filter((whirlpool) => !nearWhirlpool(world, whirlpool));
+  const isBarred: NodeTest = (node) => isMat(node) || live.some((whirlpool) => nearWhirlpool(node.at, whirlpool));
   const ground = walkGround(field, isBarred);
   const doors = indoors ? doorThings(field, getRoomDoors(index), room) : [];
   const obstacles = obstacleFinder({ ground, isSolid: view.isSolid, things: [...view.things, ...doors] });

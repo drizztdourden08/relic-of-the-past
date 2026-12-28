@@ -8,7 +8,8 @@ import { readLiveScreen } from './read-live-screen';
 
 const listExitsTool = defineMcpTool({
   name: MCP_TOOL_NAMES.listExits,
-  description: 'Lists every way out of the screen Link is on now: screen edges, doors, stairs, cave and house entrances and holes. '
+  description: 'Lists every way out of the screen Link is on now: screen edges, doors, stairs, cave and house entrances, holes, warp tiles and whirlpools. '
+    + 'special:N is the way into a special area (the Master Sword meadow, the camp under the bridge, the river of the Zora), special:back leads out of it. '
     + 'Each exit has an id that stays the same while Link is in the room or area, its kind and origin, the side and the pad '
     + 'direction to walk (walk), its tile and world pixel position, a free spot before it (standTile, standPosition, standFloor), '
     + 'the target (screenId, name, room or overworld number, palace; the real shop or house behind a door that shares its '

@@ -5,9 +5,9 @@ import { linkStatus } from '../link-status';
 import { ownsItem } from '../owns-item';
 import { sceneText } from '../scene-text';
 import {
-  AT_WEATHERVANE, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_RAM, HANDS_FULL, INDOORS, NO_FLUTE, SPECIAL_AREA,
-  SPECIAL_AREAS_FROM, WEATHERVANE,
+  AT_WEATHERVANE, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_RAM, HANDS_FULL, INDOORS, NO_FLUTE, SPECIAL_AREA, WEATHERVANE,
 } from './fly.constants';
+import { SPECIAL_AREAS_FROM } from '../hand-play.constants';
 
 const isAtWeathervane = ({ index, world }: TeleportReport): boolean => index === WEATHERVANE.area
   && world.x >= WEATHERVANE.left && world.x < WEATHERVANE.right && world.y >= WEATHERVANE.top && world.y < WEATHERVANE.bottom;

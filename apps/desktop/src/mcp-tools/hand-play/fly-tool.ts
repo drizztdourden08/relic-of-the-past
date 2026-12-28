@@ -33,7 +33,7 @@ const flyTool = defineMcpTool({
     const run: FlyRun = { core, pad, landing, frames: 0 };
     const stop = await fly(run);
     const to = screenPlace(readGameState(core));
-    const result = { landing, frames: run.frames, from, to, selected: readBirdMap(core)?.selected ?? null };
+    const result = { landing, frames: run.frames, from, to, selected: stop ? readBirdMap(core)?.selected ?? null : landing };
     return stop ? { ok: false, partial: stop.partial === true, ...result, error: stop.error } : { ok: true, ...result };
   })),
 });

@@ -1,12 +1,12 @@
 /* @layer renderer-app @kind logic */
-import { cameFrom, devGates, devMemory, readGameState, readLiveTiles, readWalkField } from '@rotp/game-core';
+import { cameFrom, devGates, devMemory, readGameState, readLiveTiles, readWalkField, readWhirlpools } from '@rotp/game-core';
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { screenIdForGameId } from '@rotp/game-data';
 import { areaQuarters, readHandArea } from '@rotp/navigation';
 import type { ScreenQuarter } from './area/area.type';
 import { areaView } from './area/area-view';
 import { roomFacts } from './area/room-facts';
-import { ENTRANCE_RAM, LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
+import { ENTRANCE_RAM, LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA, SPECIAL_AREAS_FROM } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
 import { openReport } from './open-report';
 import { outdoorView } from './outdoor-view';
@@ -44,10 +44,11 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
     world,
     isLarge,
     entrance: devMemory.read(core, 'ram', ENTRANCE_RAM),
-    cameFrom: cameFrom(core),
+    cameFrom: cameFrom(core, !indoors && index >= SPECIAL_AREAS_FROM),
     here: { screenId, name: screenName },
     field,
     room,
+    whirlpools: readWhirlpools(core),
     view: areaView(core, tiled, field.origin, indoors),
     outdoorsOf: (screenIndex) => outdoorView(core, report, tiled.find((quarter) => quarter.screenIndex === screenIndex)?.tiles),
   });

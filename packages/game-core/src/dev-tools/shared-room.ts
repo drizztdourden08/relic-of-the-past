@@ -12,7 +12,7 @@ const labelsOf = (screens: readonly ScreenRecord[]): string => screens.map(({ id
 
 const sharedRoom = (core: DevCore, room: number): SharedRoom | null => {
   const entrance = devMemory.read(core, 'ram', ENTRANCE_RAM);
-  const { screens, fitting, isSure } = fittingScreens({ room, entrance, outdoors: overworldRecord(cameFrom(core))?.id });
+  const { screens, fitting, isSure } = fittingScreens({ room, entrance, outdoors: overworldRecord(cameFrom(core, false))?.id });
   const [first] = screens;
   if (first === undefined || screens.length === 1) return null;
   const note = fitting.length === 1 && isSure ? null

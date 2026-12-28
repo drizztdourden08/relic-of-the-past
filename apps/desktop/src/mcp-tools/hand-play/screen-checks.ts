@@ -13,6 +13,7 @@ import { digSpot } from './dig-spot';
 import type { LiveScreen } from './hand-play.type';
 import { NO_SPOT } from './screen-checks.constants';
 import { placedSpot } from './placed-spot';
+import { pondRungs } from './pond-rungs';
 import { potSpot } from './pot-spot';
 import { spotReport } from './spot-report';
 
@@ -30,8 +31,10 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   const rowOf = (check: CheckRecord, apName: string | null): object => {
     const { shop, pond } = checkSale(core, check);
     const item = placed.find(({ checkId }) => checkId === check.id);
-    const found = check.kind === 'chest' ? chestSpot(check, live) : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
-    const opened = shop ? shop.item === null : done?.has(check.id) ?? null;
+    const found = check.kind === 'chest'
+      ? chestSpot(check, live)
+      : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
+    const opened = shop ? shop.item === null : rungs.opened.has(check.id) || (done?.has(check.id) ?? null);
     const spot = spotReport(found, live, opened === true);
     return {
       checkId: check.id,
@@ -45,15 +48,21 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
       ...(pond ? { pond } : {}),
     };
   };
-  return all('check').flatMap((check) => {
+  const here = all('check').filter((check) => {
+    const place = checkPlace(check);
+    return place !== undefined && places.has(place);
+  });
+  const rungs = pondRungs(core, here);
+  const rows = here.flatMap((check) => {
     const place = checkPlace(check);
     const apName = apNameOf(check);
-    if (place === undefined || !places.has(place)) return [];
+    if (place === undefined) return [];
     if (!PLACED_CHECK_KINDS.includes(check.kind) && apName === null) return [];
     const isAreaOnly = place.startsWith('overworld:') && place !== `overworld:${screen.screenIndex}`;
     const isShared = check.screenId === place && place !== state.screenId;
     return [{ ...rowOf(check, apName), somewhereInArea: isAreaOnly, ...(isShared ? { filedUnder: place } : {}) }];
   });
+  return [...rows, ...rungs.rows];
 };
 
 export { screenChecks };

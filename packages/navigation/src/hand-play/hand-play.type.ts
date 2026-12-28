@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { CrossingOrigin, GridPos, ReachState, WalkField } from '@rotp/game-core';
+import type { CrossingOrigin, GridPos, ReachState, WalkField, Whirlpool } from '@rotp/game-core';
 import type { ConnectionKind, ConnectionSide } from '@rotp/game-data';
 import type { ObstacleFinder, ObstacleView, WayBlocker } from './obstacles/obstacles.type';
 import type { RoomFacts } from './room/room.type';
@@ -76,6 +76,7 @@ interface HandAreaQuery extends AreaPlace {
   field: WalkField;
   view: ObstacleView;
   room: RoomFacts | null;
+  whirlpools: readonly Whirlpool[];
   outdoorsOf: (screenIndex: number) => OutdoorView | null;
 }
 

@@ -2,11 +2,12 @@
 import { devMemory } from './dev-memory';
 import type { DevCore } from './dev-tools.type';
 import { overworldScreenOf } from './overworld-screen-of';
-import { EXIT_AREA_RAM, EXIT_X_RAM, EXIT_Y_RAM } from './overworld-screens.constants';
+import { ROOM_EXIT_RAM, SPECIAL_EXIT_RAM } from './overworld-screens.constants';
 
-const cameFrom = (core: DevCore): number => {
-  const at = { x: devMemory.read(core, 'ram', EXIT_X_RAM, 2), y: devMemory.read(core, 'ram', EXIT_Y_RAM, 2) };
-  return overworldScreenOf(at, devMemory.read(core, 'ram', EXIT_AREA_RAM, 2));
+const cameFrom = (core: DevCore, isSpecialArea: boolean): number => {
+  const word = (address: number): number => devMemory.read(core, 'ram', address, 2);
+  const { area, x, y } = isSpecialArea ? SPECIAL_EXIT_RAM : ROOM_EXIT_RAM;
+  return overworldScreenOf({ x: word(x), y: word(y) }, word(area));
 };
 
 export { cameFrom };

@@ -170,8 +170,13 @@ interface DevGameState {
   playState: { code: number; advice: string };
 }
 
+interface Whirlpool {
+  at: Point;
+  overworld: number;
+}
+
 export type {
   BirdMap, DevCore, DevGameState, Facing, FrontOutcome, FrontRefusal, FrontRequest, FrontSpot, FrontSubject, FrontSubjectFound,
   MemoryCell, MemorySpace, MemoryWidth, Named, OverworldTarget, Placement, Point, RefusalReason, RoomDoor, RoomSecret, RoomTarget, ScreenLookup,
-  ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest, WorldName,
+  ScreenTarget, TeleportOutcome, TeleportReport, TeleportRequest, WorldName, Whirlpool,
 };
