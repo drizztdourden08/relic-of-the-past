@@ -13,11 +13,9 @@ const rollArchipelia = async (config: RandomizerProfileConfig, ctx: RollContext)
   if (lobbyCheck.kind !== 'ok') throw new LocalizedError(NO_LOBBY_MESSAGE);
   Object.assign(config, withDeliverable({ name: '', romFile: '', randomizer: config }).randomizer);
   ctx.onProgress?.(0);
-  const joined = await joinAttempt.run(
-    (onProgress) => joinFromForm(lobbyCheck, config, { wanted: lobby.seat, onProgress }),
-    (fraction) => ctx.onProgress?.(fraction),
-  );
-  if (!joined.ok) throw new Error(joined.error);
+  const onProgress = (fraction: number): void => ctx.onProgress?.(fraction);
+  const joined = await joinAttempt.run((signal) => joinFromForm(lobbyCheck, config, { wanted: lobby.seat, onProgress, signal }));
+  if (!joined.ok) throw typeof joined.error === 'string' ? new Error(joined.error) : new LocalizedError(joined.error);
   return joinedRoll(joined);
 };
 

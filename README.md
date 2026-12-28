@@ -54,7 +54,7 @@ Download the latest build for your platform from the
 
 | Platform | Download |
 |----------|----------|
-| Windows  | Portable `.exe` or Installer `.exe` |
+| Windows  | Installer `.exe`, or portable `.zip` to unpack and run |
 | macOS \* | `.dmg` |
 | Linux    | `.AppImage` or `.deb` |
 

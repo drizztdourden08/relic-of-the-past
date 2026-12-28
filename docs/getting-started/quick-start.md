@@ -5,7 +5,7 @@ Get playing in about five minutes. You'll need your own legally obtained US copy
 
 ## 1 · Install
 
-Download the latest build for your platform from the [Releases](https://github.com/drizztdourden08/relic-of-the-past/releases) page (Windows portable or installer `.exe`, macOS `.dmg`, or Linux `.AppImage`/`.deb`) and launch it.
+Download the latest build for your platform from the [Releases](https://github.com/drizztdourden08/relic-of-the-past/releases) page (Windows installer `.exe` or portable `.zip`, macOS `.dmg`, or Linux `.AppImage`/`.deb`) and launch it.
 
 Full details: [Installation](installation.md).
 
