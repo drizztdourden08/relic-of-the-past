@@ -29,6 +29,9 @@ const uint8 *GbaAlttpRoomTile(int tile);
 /** Bring the uploaded background tiles in line with the room being loaded. */
 void GbaAlttpSyncRoomTiles(void);
 
+/** Stack a room's three layers onto the engine's two map buffers (gba_baked_layers.c). */
+void GbaAlttpFoldLayers(const uint8 *header, const uint16 *bottom, const uint16 *middle, const uint16 *top);
+
 /** A shield eater took the player's shield of this level for good. */
 void GbaAlttpShieldTaken(uint8 level);
 

@@ -5,7 +5,7 @@ export { startGame, resetGame, setAutoSaveConfig, setLinkSpriteData } from './li
 export { applyPlayerSprite, clearPlayerSprite } from './player-sprite';
 export { saveState, loadState, loadStateRef, loadLastAutoSave } from './save-states';
 export { captureStateBuffer, loadStateFromBuffer } from './state-buffers';
-export { pushLiveSettings, reassertFeatureFlags, primeLiveSettings, LIVE_SETTINGS } from './live-settings';
+export { pushHapticChoice, pushLiveSettings, reassertFeatureFlags, primeLiveSettings, LIVE_SETTINGS } from './live-settings';
 export { grantFromCheck, planCheckGrant } from './cheat-check-grant';
 export type { CheckGrantPlan } from './cheat-check-grant';
 export { getInputManager } from '@app/input/input-manager/get-input-manager';

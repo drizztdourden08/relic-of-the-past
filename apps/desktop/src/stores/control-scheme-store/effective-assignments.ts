@@ -1,0 +1,13 @@
+/* @layer renderer-stores @kind logic */
+import type { GameSettings } from '@rotp/features';
+import { schemeDefaultAssignments } from '@rotp/input-mapping';
+import type { Assignments } from './control-scheme-store.type';
+import { defaultItem } from './default-item';
+import { usesDefaultButtons } from './uses-default-buttons';
+
+const effectiveAssignments = (settings: GameSettings): Assignments => {
+  if (!usesDefaultButtons(settings)) return settings.modernScheme.assignments;
+  return schemeDefaultAssignments(defaultItem(settings));
+};
+
+export { effectiveAssignments };

@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 
 interface RotpPreRolled {
   pondDemands?: unknown;
@@ -19,6 +20,6 @@ interface RotpSlotData {
 type ParsedSlotData =
   | { kind: 'ok'; slotData: RotpSlotData }
   | { kind: 'malformed' }
-  | { kind: 'version'; message: string };
+  | { kind: 'version'; message: Message };
 
 export type { ParsedSlotData, RotpPreRolled, RotpSlotData };

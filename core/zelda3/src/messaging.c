@@ -2352,6 +2352,7 @@ void Text_LoadCharacterBuffer() {  // 8ec4e2
     }
     src += TEXTCMD_MULTIBYTE(cmd);
   }
+  dst = GameHook_CutContentText(dst);
   *dst = 0x7f;
   dialogue_msg_read_pos = 0;
 }

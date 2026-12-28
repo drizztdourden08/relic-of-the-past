@@ -27,10 +27,8 @@ enum { kCellsPerLayer = 4096,
        kLayerBytes = 0x2000,
        kAttrBytes = 0x1000,
        kLayersPerRoom = 3 };
-enum { kAttrSolid = 0x01,
-       kPriority = 0x2000 };
-enum { kModeWater = 4,
-       kModeLowerStorey = 6 };
+enum { kAttrSolid = 0x01 };
+
 bool GbaAlttp_IsBakedRoomActive(void) {
   return player_is_indoors && GbaAlttp_IsBankRoom(dungeon_room_index);
 }
@@ -45,16 +43,6 @@ bool GbaAlttp_IsBakedRoomActive(void) {
  */
 bool GbaAlttp_SkipAttrLoadForVoidRoom(void) {
   return GbaAlttp_IsBakedRoomActive() && GbaAlttpFindRoom(dungeon_room_index) < 0;
-}
-
-static bool TileHasVisiblePixels(uint16 map_word) {
-  int tile = map_word & 0x3ff;
-  const uint8 *gfx = GbaAlttpRoomTile(tile);
-  for (int i = 0; i < 32; i++) {
-    if (gfx[i])
-      return true;
-  }
-  return false;
 }
 
 static void InstallVoidRoom(void) {
@@ -80,95 +68,6 @@ void GbaAlttp_ApplyBakedAttrOverlay(void) {
     (overlay.ptr[at] ? dung_bg1_attr_table : dung_bg2_attr_table)[cell] = overlay.ptr[at + 3];
   }
   GbaAlttp_MirrorWaterRoomCollision();
-}
-
-/**
- * Whether this room spawns the fixtures whose palettes differ from the base game's.
- *
- * The adjustment belongs only to those rooms: applied everywhere it would recolour other
- * rooms' enemies, which share the same characters.
- */
-bool GbaAlttp_RoomHasFixtures(void) {
-  static uint16 cached_room = 0xffff;
-  static bool cached_result;
-  if (!GbaAlttp_IsPalaceActive())
-    return false;
-  if (dungeon_room_index != cached_room) {
-    cached_room = dungeon_room_index;
-    cached_result = false;
-    const uint8 *src = GbaAlttp_GetRoomSprites(dungeon_room_index);
-    if (src) {
-      for (src++; *src != 0xff; src += 3) {
-        uint8 type = src[2];
-        if (type == 0x5d || type == 0x66 || type == 0x67) {
-          cached_result = true;
-          break;
-        }
-      }
-    }
-  }
-  return cached_result;
-}
-
-/**
- * Palettes for the dungeon's fixtures.
- *
- * Their art is already in the room's own sheets and the engine names the right characters
- * for it; what the cartridge does differently is the palette each one draws with, read from
- * its live object attribute memory in the room itself. The cannons also rise to the top
- * object priority: on the cartridge they draw in front of the covering layer (objects win
- * priority ties there), and this engine's equivalent is the priority level that beats a
- * priority-promoted upper layer.
- */
-enum {
-  kOamPaletteMask = 0x0e,
-  kOamPaletteShift = 1,
-  kOamPriorityMask = 0x30,
-  kOamPriorityShift = 4,
-  kPriorityInFront = 3,  /* every fixture: measured at one depth on the cartridge, all in front */
-  kCannonCharClosed = 0x2e,
-  kCannonCharOpen = 0x0e,
-  kBallChar = 0x24,
-  kRollerCharFirst = 0x88,
-  kRollerCharLast = 0x9e,
-  kCannonPalette = 6,
-  kBallPalette = 4,
-  kRollerPalette = 6,
-  kNoPalette = 0xff,
-};
-
-/**
- * Palette and depth for one fixture character.
- *
- * Depth needs translating, not copying: on the cartridge these objects sit in front of every
- * background but the topmost, while the level this engine gives them draws behind even plain
- * floor - which is why a roller could damage the player without ever appearing.
- */
-static uint8 FixturePalette(uint8 charnum, uint8 *priority) {
-  if (charnum == kCannonCharClosed || charnum == kCannonCharOpen) {
-    *priority = kPriorityInFront;
-    return kCannonPalette;
-  }
-  if (charnum == kBallChar) {
-    *priority = kPriorityInFront;
-    return kBallPalette;
-  }
-  if (charnum >= kRollerCharFirst && charnum <= kRollerCharLast) {
-    *priority = kPriorityInFront;
-    return kRollerPalette;
-  }
-  return kNoPalette;
-}
-
-uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags) {
-  if (!GbaAlttp_RoomHasFixtures())
-    return flags;
-  uint8 priority = 0;
-  uint8 palette = FixturePalette(charnum, &priority);
-  if (palette == kNoPalette)
-    return flags;
-  flags = (uint8)((flags & ~kOamPaletteMask) | (palette << kOamPaletteShift));
-  return (uint8)((flags & ~kOamPriorityMask) | (priority << kOamPriorityShift));
 }
 
 /**
@@ -209,43 +108,6 @@ static void RegisterDoors(uint16 room) {
   overworld_map_state = pass_step;
 }
 
-/**
- * Stack the cartridge's three layers onto the engine's two.
- *
- * The cartridge draws a floor, a middle layer and a top layer whose visible tiles cover the
- * player. What the middle layer is decides the stacking, and the room header says which:
- *
- * - Most rooms leave it empty, so the top layer takes the upper map with its priority bit.
- * - A water room (mode 4) uses it for the half-transparent surface, which the engine's
- *   translucent mode renders from the upper map; the top layer folds into the floor.
- * - A room with a lower storey (mode 6) uses it for the floor seen through the gaps of the
- *   upper one. The engine shows the upper map behind the lower one in that mode, so the
- *   middle layer goes there alone and the top layer folds into the floor with its priority.
- * - A dark room uses it for the black mask with the lamp's cone cut out, in front of
- *   everything, so it takes the upper map with priority and the top layer folds down too.
- *
- * Folding the top layer into the floor loses nothing where both hold the same tile, which is
- * every folded cell of the lower-storey room and all but 40 of the dark room's.
- */
-static void FoldLayers(const uint8 *header, const uint16 *bottom, const uint16 *middle, const uint16 *top) {
-  int mode = header ? header[0] >> 5 : 0;
-  bool dark_mask = GbaAlttp_IsDarkMaskRoom();
-  bool middle_alone = mode == kModeWater || mode == kModeLowerStorey || dark_mask;
-  uint16 top_bits = mode == kModeWater ? 0 : kPriority;
-  uint16 middle_bits = dark_mask ? kPriority : 0;
-  for (int i = 0; i < kCellsPerLayer; i++) {
-    bool top_visible = TileHasVisiblePixels(top[i]);
-    uint16 covering = (uint16)(top[i] | top_bits);
-    if (middle_alone) {
-      dung_bg2[i] = top_visible ? covering : bottom[i];
-      dung_bg1[i] = (uint16)(middle[i] | middle_bits);
-    } else {
-      dung_bg2[i] = bottom[i];
-      dung_bg1[i] = top_visible ? covering : middle[i];
-    }
-  }
-}
-
 bool GbaAlttp_LoadBakedRoom(void) {
   if (!GbaAlttp_IsBakedRoomActive())
     return false;
@@ -264,7 +126,7 @@ bool GbaAlttp_LoadBakedRoom(void) {
   }
 
   GbaAlttpSyncRoomTiles();
-  FoldLayers(GbaAlttp_GetRoomHeader(dungeon_room_index), (const uint16 *)bottom.ptr,
+  GbaAlttpFoldLayers(GbaAlttp_GetRoomHeader(dungeon_room_index), (const uint16 *)bottom.ptr,
              (const uint16 *)middle.ptr, (const uint16 *)top.ptr);
 
   /* The engine only refreshes the animated tile frames on a full dungeon load, while a room

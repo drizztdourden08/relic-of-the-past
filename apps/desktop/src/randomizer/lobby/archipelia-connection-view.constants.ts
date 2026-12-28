@@ -12,7 +12,8 @@ const ARCHIPELIA_CONNECTION: ConnectionView = {
   Body: ArchipeliaConnectionSlot,
   validate: (connection) => {
     const { lobby, lobbyCheck } = rotpLobbyOfConnection(connection);
-    return slotNameError(lobby.slotName) ?? (lobbyCheck.kind === 'ok' ? null : textOf(NO_LOBBY_ERROR));
+    const problem = slotNameError(lobby.slotName) ?? (lobbyCheck.kind === 'ok' ? null : NO_LOBBY_ERROR);
+    return problem === null ? null : textOf(problem);
   },
   summary: (connection) => {
     const { lobby, lobbyCheck } = rotpLobbyOfConnection(connection);

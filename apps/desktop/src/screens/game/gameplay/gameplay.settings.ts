@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
+import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
 
@@ -116,6 +117,23 @@ const sections: SectionDef[] = [
       { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
       { key: 'archeryNeedsBow', label: msg('settings-gameplay:archery-needs-bow.label'), description: msg('settings-gameplay:archery-needs-bow.description'), keywords: 'archery shooting gallery target bow arrow minigame game refund fee rupees' },
       { key: 'mapOnSelect', label: msg('settings-gameplay:map-on-select.label'), description: msg('settings-gameplay:map-on-select.description'), keywords: 'map select button shortcut' },
+      { key: 'itemSwitchLR', label: msg('settings-gameplay:item-switch-lr.label'), description: msg('settings-gameplay:item-switch-lr.description'), keywords: 'item switch cycle shoulder buttons l r previous next quick swap', visible: itemSwitchOffered },
+      { key: 'itemSwitchLRLimit', label: msg('settings-gameplay:item-switch-lr-limit.label'), description: msg('settings-gameplay:item-switch-lr-limit.description'), keywords: 'item switch limit first four 4 l r cycle', visible: itemSwitchOffered },
+    ],
+  },
+  {
+    id: 'cut-content',
+    title: msg('settings-gameplay:section.cut-content.title'),
+    items: [
+      { key: 'skullStatue', label: msg('settings-gameplay:skull-statue.label'), description: msg('settings-gameplay:skull-statue.description'), keywords: 'skull statue skull woods unused cut content decoration' },
+      { key: 'quarterMagic', label: msg('settings-gameplay:quarter-magic.label'), description: msg('settings-gameplay:quarter-magic.description'), keywords: 'quarter magic bat half consumption unused cut content smithy' },
+      { key: 'duckWingFrame', label: msg('settings-gameplay:duck-wing-frame.label'), description: msg('settings-gameplay:duck-wing-frame.description'), keywords: 'duck bird flute wing frame flap animation unused cut content' },
+      { key: 'bullyFriendSad', label: msg('settings-gameplay:bully-friend-sad.label'), description: msg('settings-gameplay:bully-friend-sad.description'), keywords: 'bully friend pink ball kicked sad face japanese rom unused cut content' },
+      { key: 'soldierHelmets', label: msg('settings-gameplay:soldier-helmets.label'), description: msg('settings-gameplay:soldier-helmets.description'), keywords: 'soldier helmet horns guard castle random unused cut content' },
+      { key: 'cannonTroopers', label: msg('settings-gameplay:cannon-troopers.label'), description: msg('settings-gameplay:cannon-troopers.description'), keywords: 'cannon trooper soldier castle tower agahnim enemy unused cut content' },
+      { key: 'largeHylianGlyphs', label: msg('settings-gameplay:large-hylian-glyphs.label'), description: msg('settings-gameplay:large-hylian-glyphs.description'), keywords: 'hylian script glyphs hieroglyphs book mudora japanese large cut content' },
+      { key: 'wantedSignName', label: msg('settings-gameplay:wanted-sign-name.label'), description: msg('settings-gameplay:wanted-sign-name.description'), keywords: 'wanted sign kakariko name file poster japanese cut content' },
+      { key: 'originalEasternSymbol', label: msg('settings-gameplay:original-eastern-symbol.label'), description: msg('settings-gameplay:original-eastern-symbol.description'), keywords: 'eastern palace symbol emblem japanese original cut content' },
     ],
   },
   {

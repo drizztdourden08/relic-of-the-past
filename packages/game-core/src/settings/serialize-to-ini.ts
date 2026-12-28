@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
 import { extraDungeonOn } from '@rotp/features';
+import { itemSwitchBits } from '../live-settings-flags/item-switch-bits';
+import { FEATURE_FLAGS } from '../live-settings-flags/live-settings-flags.constants';
 import { allowedRatio, effectiveExtendY, ratioToString, renderHeight, rendersExtended } from '../ratio-capability';
 import { boolToIni } from './bool-to-ini';
 import { offscreenEnemyMode } from './offscreen-enemy-mode';
@@ -47,6 +49,8 @@ const serializeToIni = (settings: GameSettings, msuPath?: string, language?: str
   const msuEnabledIni = settings.vanillaSafe ? 'false' : nativeMsuMode;
   const msuPathIni = settings.vanillaSafe ? undefined : msuPath;
 
+  const switchBits = itemSwitchBits(settings);
+
   const linkGraphicsIni = !settings.vanillaSafe && settings.linkSprite ? LINK_GRAPHICS_LINE : '';
 
   return `[General]
@@ -76,7 +80,9 @@ ${optionalLine('MSUPath', msuPathIni)}
 AutoSkipDialog = ${boolToIni(settings.autoSkipDialog)}
 PrefillFileName = ${boolToIni(settings.prefillFileName)}
 TurnWhileDashing = ${boolToIni(settings.turnWhileDashing)}
-AllowDiving = ${boolToIni(settings.allowDiving || extraDungeonOn(settings))}
+ItemSwitchLR = ${boolToIni((switchBits & FEATURE_FLAGS.switchLR) !== 0)}
+ItemSwitchLRLimit = ${boolToIni((switchBits & FEATURE_FLAGS.switchLRLimit) !== 0)}
+AllowDiving = ${boolToIni((settings.allowDiving && !settings.vanillaSafe) || extraDungeonOn(settings))}
 MirrorToDarkworld = ${boolToIni(settings.mirrorToDarkworld)}
 CollectItemsWithSword = ${boolToIni(settings.collectItemsWithSword)}
 BreakPotsWithSword = ${boolToIni(settings.breakPotsWithSword)}

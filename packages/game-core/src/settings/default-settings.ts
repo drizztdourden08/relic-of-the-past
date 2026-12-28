@@ -3,6 +3,7 @@ import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { ONLINE_NOTICE_DEFAULTS } from '../archipelago/online-notice-settings';
+import { CUT_CONTENT_DEFAULTS } from './cut-content-defaults.constants';
 import { QUIET_RECEIPT_DEFAULTS } from '@rotp/game-data';
 import { DEFAULT_TOUCH_CONTROLS } from '@rotp/input-mapping';
 
@@ -60,6 +61,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDiving: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
+  itemSwitchLR: false,
+  itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,
@@ -96,6 +99,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   overworldEdgeEffect: true,
   postProcessingShadows: false,
   hideSpaceBeyondWalls: true,
+  clearOldRoomEnemies: false,
 
   coloredRupees: true,
   itemSheen: false,
@@ -186,9 +190,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   experimentalFeaturesEnabled: false,
   devNavigationData: true,
   allowDebugLogging: false,
-
   trackerEnabled: true,
-
+  ...CUT_CONTENT_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,
 };

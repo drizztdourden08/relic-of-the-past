@@ -110,6 +110,13 @@ bool GameHook_CarriesDarkRoomLight(void);
 // control; a clear field, the dash, stairs, door frames and scripted walks return it untouched.
 uint8 GameHook_WalkSpeed(uint8 vel);
 
+// ─── Old room's enemies (room_sprite_clear.c) ───
+
+// True when the enemies of the room being left must not stay on screen during the room change,
+// because the next room replaces an enemy sheet. Vanilla: false, always kept. False too while
+// kFeatures4_ClearOldRoomEnemies is clear.
+bool GameHook_ClearsOldRoomSprites(void);
+
 // ─── Swordless paths (swordless_paths.c) ───
 //
 // What stands in for a blade when a seed can never hand one over, gated on kRam_Features4
@@ -991,5 +998,8 @@ uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla);
 
 // ─── Sound (sound_hooks.c): the channels, the host's claims and the sound trace ───
 #include "sound_hooks.h"
+
+// ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
+#include "cut_content.h"
 
 #endif // GAME_HOOKS_H

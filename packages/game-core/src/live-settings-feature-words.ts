@@ -42,7 +42,7 @@ const buildFeatureWords = (s: GameSettings): { features1: number; features2: num
   if (effective.has('titleOverride')) f2 |= FEATURES2_FLAGS.titleOverride;
   if (modernControlsWanted(s)) f2 |= FEATURES2_FLAGS.modernControls;
   if (hostMenuWanted(s)) f2 |= FEATURES2_FLAGS.hostMenu;
-  if (s.allowDiving || extraDungeonOn(s)) f2 |= FEATURES2_FLAGS.allowDiving;
+  if ((s.allowDiving && !s.vanillaSafe) || extraDungeonOn(s)) f2 |= FEATURES2_FLAGS.allowDiving;
   if (effective.has('extendedLetters')) f2 |= FEATURES2_FLAGS.extendedLetters;
   if (effective.has('languageScreens')) f2 |= FEATURES2_FLAGS.languageScreens;
   return { features1, features2: f2 | graphicsBits(effective) };
