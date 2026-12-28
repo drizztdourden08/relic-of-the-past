@@ -136,7 +136,6 @@ static void RecordLevels(void) {
 // Whether a file is being played. Before it (the title, the file screens, naming, the load)
 // and in the title demo and the closing credits, the area and position bytes describe no file:
 // the area index reads 0, the Lost Woods, and the ledger wrote that into the file being named.
-#define MODULE_CREDITS 26
 static bool FileInPlay(void) {
   const uint8 module = main_module_index;
   return module >= MODULE_PRE_DUNGEON && module != MODULE_ATTRACT && module < MODULE_CREDITS;

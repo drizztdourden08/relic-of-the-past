@@ -1,14 +1,15 @@
 /* @layer renderer-components @kind logic */
-import { SCREEN_KEY, pagePathsOf, valueAt } from '../layout-roots';
+import { SCREEN_KEY, pagePathsOf, panelPathsOf, valueAt } from '../layout-roots';
 import { wordsAt } from '../words-text';
-import { PAGE_ICON, PLAY_ICON, SCREEN_KINDS } from './layout-screens.constants';
+import { PAGE_ICON, PANEL_ICON, PLAY_ICON, SCREEN_KINDS } from './layout-screens.constants';
 import { pagePlaceOf } from './page-place-of';
+import { rootKeyOf } from './root-key-of';
 import type { RootPath } from '../layout-roots';
 import type { ScreenRow } from './layout-screens.type';
 import type { RowsInput } from './screen-rows-of.type';
 
 const pageRow = ({ layout, say }: RowsInput, path: RootPath): ScreenRow => ({
-  key: [...path, 'root'].join('.'),
+  key: rootKeyOf(path),
   depth: (path.length - 1) / 2,
   name: wordsAt(layout, [...path, 'title'], say) || String(valueAt(layout, [...path, 'id']) ?? ''),
   icon: PAGE_ICON,
@@ -24,6 +25,10 @@ const screenRowsOf = (input: RowsInput): readonly ScreenRow[] => {
     { key: SCREEN_KEY, depth: 0, name: t('hud-editor:root.screen'), hint: t('hud-editor:screens.hint.screen'), icon: PLAY_ICON },
     ...kinds,
     ...pagePathsOf(layout).map((path) => pageRow(input, path)),
+    ...panelPathsOf(layout).map((path, at) => ({
+      key: rootKeyOf(path), depth: 1, name: String(valueAt(layout, [...path, 'id']) ?? ''),
+      hint: t('hud-editor:screens.hint.panel'), icon: PANEL_ICON, panel: at,
+    })),
   ];
 };
 

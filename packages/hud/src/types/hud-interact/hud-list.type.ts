@@ -2,8 +2,9 @@
 import type { HudWords } from './hud-words.type';
 
 type HudListName =
-  | 'items' | 'bottles' | 'medallions' | 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'gear' | 'passives'
-  | 'pendants' | 'crystals' | 'sword-parts' | 'basket' | 'dungeon-items' | 'slots' | 'roles' | 'pages' | 'hints';
+  | 'items' | 'bottles' | 'medallions' | 'tools' | 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'boomerangs' | 'gear'
+  | 'passives' | 'versions' | 'pendants' | 'crystals' | 'dungeon-items' | 'slots' | 'roles' | 'pages' | 'hints'
+  | 'sword-parts' | 'basket';
 
 interface HudListSort { id: string; by: string; name?: HudWords; own?: boolean }
 

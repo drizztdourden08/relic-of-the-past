@@ -8,6 +8,8 @@ const ownedMax = (): GearTiers => ({
   shield: wasmHostGearOwned(GEAR_KIND_ARG.shield),
   mail: wasmHostGearOwned(GEAR_KIND_ARG.mail),
   bow: wasmHostGearOwned(GEAR_KIND_ARG.bow),
+  gloves: wasmHostGearOwned(GEAR_KIND_ARG.gloves),
+  boomerang: wasmHostGearOwned(GEAR_KIND_ARG.boomerang),
 });
 
 export { ownedMax };

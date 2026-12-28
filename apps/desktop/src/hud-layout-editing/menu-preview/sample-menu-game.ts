@@ -8,7 +8,7 @@ import type { EditorPreview } from '../preview';
 import { sampleSlotAssignments } from '../sample-state';
 import {
   EVERYTHING_WORN, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, SAMPLE_ACQUIRED, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
-  SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, SIDE_POSITIONS, TOP_SHIELD,
+  SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, SIDE_POSITIONS, TOP_GLOVES, TOP_SHIELD,
 } from './menu-preview.constants';
 
 const dungeonItemsOf = (owned: boolean): MenuGame['dungeonItems'] =>
@@ -29,7 +29,10 @@ const sampleMenuGame = (
     palaceIndex: SAMPLE_PALACE,
     fileNumber: SAMPLE_FILE,
     activeItem: isEmptyHanded ? 0 : SAMPLE_ACTIVE_ITEM,
-    ownedMax: { sword: swordTier, shield: isEmptyHanded ? 0 : TOP_SHIELD, mail, bow: items[0] ?? 0 },
+    ownedMax: {
+      sword: swordTier, shield: isEmptyHanded ? 0 : TOP_SHIELD, mail, bow: items[0] ?? 0,
+      gloves: isEmptyHanded ? 0 : TOP_GLOVES, boomerang: items[1] ?? 0,
+    },
     assignments: sampleSlotAssignments(slots, isEmptyHanded),
     slots,
     sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),

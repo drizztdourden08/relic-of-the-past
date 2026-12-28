@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties } from 'react';
 import type { HudAnimation, HudBoxStyle, HudTransitionProperty, PlacedNode } from '@rotp/hud';
+import type { NodeContext } from './drawn-node.type';
 
 type MotionScope = Readonly<Record<string, number>>;
 
@@ -23,18 +24,13 @@ interface NodeAnimationResult {
   opacityMultiplier: number;
 }
 
-interface Ghost { placed: PlacedNode; removeAt: number }
-
-interface EnterExitResult {
-  renderNodes: readonly PlacedNode[];
-  enterStyle: (id: string) => CSSProperties;
-  exitStyle: (id: string) => CSSProperties;
-  transitionCss: (id: string) => string | undefined;
-}
+interface Ghost { placed: PlacedNode; context: NodeContext }
 
 interface HudNodeMotionResult {
   renderNodes: readonly PlacedNode[];
+  contextFor: (placed: PlacedNode) => NodeContext;
   styleFor: (placed: PlacedNode) => CSSProperties;
+  moveFor: (placed: PlacedNode) => CSSProperties;
   opacityFor: (placed: PlacedNode) => number;
 }
 
@@ -46,11 +42,12 @@ interface MotionInput {
   displayScale: number;
   clockOverrideMs?: number | null;
   isDrawn: (placed: PlacedNode) => boolean;
+  contextOf: (placed: PlacedNode) => NodeContext;
 }
 
 interface NodeSnapshot { w: number; h: number; x: number; y: number; opacity: number }
 
 export type {
-  CssPropertyTable, EnterExitResult, Ghost, HudNodeMotionResult, MotionInput, MotionScope, NodeAnimationInput,
-  NodeAnimationResult, NodeSnapshot, SampledProperties,
+  CssPropertyTable, Ghost, HudNodeMotionResult, MotionInput, MotionScope, NodeAnimationInput, NodeAnimationResult,
+  NodeSnapshot, SampledProperties,
 };

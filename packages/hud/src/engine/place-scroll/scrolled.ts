@@ -1,13 +1,11 @@
 /* @layer shared-hud @kind logic */
 import { holdsCursor } from './holds-cursor';
+import { moved } from './moved';
+import { spanOf } from './span-of';
 import type { MenuCursor } from '../engine.type';
 import type { ChildBox } from '../place-flow.type';
 import type { Rect } from '../../layouts/geometry.type';
-import type { Span } from './scrolled.type';
-
-const spanOf = ({ x, y, w, h }: Rect, axis: 'x' | 'y'): Span => (
-  axis === 'x' ? { from: x, to: x + w } : { from: y, to: y + h }
-);
+import type { Axis, Span } from './scrolled.type';
 
 const shiftFor = (content: Span, room: Span, target: Span | null): number => {
   const atStart = room.from - content.from;
@@ -16,12 +14,8 @@ const shiftFor = (content: Span, room: Span, target: Span | null): number => {
   return Math.max(room.to - content.to, Math.min(atStart, centred));
 };
 
-const moved = (box: Rect, axis: 'x' | 'y', by: number): Rect => (
-  axis === 'x' ? { ...box, x: box.x + by } : { ...box, y: box.y + by }
-);
-
 const scrolled = (
-  boxes: ChildBox[], area: Rect, axis: 'x' | 'y', cursor: MenuCursor | undefined,
+  boxes: ChildBox[], area: Rect, axis: Axis, cursor: MenuCursor | undefined,
 ): ChildBox[] => {
   const spans = boxes.map(({ box }) => spanOf(box, axis));
   const room = spanOf(area, axis);

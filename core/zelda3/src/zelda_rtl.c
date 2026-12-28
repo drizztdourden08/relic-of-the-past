@@ -512,15 +512,13 @@ static void ConfigurePpuSideSpace() {
         // centered on the destination — no jump when the stationary lock takes over at submodule 0 — for any
         // source/dest size combination. Any other sub-state (dungeon-exit walk, mosaic) holds the current-area
         // lock, exactly like the stationary branch.
-        if (enhanced_features0 & kFeatures0_CameraLockToViewport) {
+        if ((enhanced_features0 & kFeatures0_CameraLockToViewport) || GameHook_ScrollShowsBothAreas()) {
           int dir = overworld_screen_transition & 3;  // 0 up, 1 down, 2 left, 3 right
           int destArea = g_ow_src_area + kOverworld_Func6B_AreaDelta[dir];
-          // The smooth 2-area transition is its own opt-in. Off, control falls to the sibling branch
-          // below, which holds the current area's stationary lock and builds that one area's tilemap: a
-          // complete path already used for every non-scroll sub-state, and the stock wrapped-edge seam the
-          // setting describes. Only the interpolated 2-area pan is gated here.
+          // The pan of the lock is its own opt-in (GameHook_ScrollPanSteps). The map of both areas is not:
+          // every scroll in a wide or tall view draws from it (scroll_both_areas.c).
           if (submodule_index <= 8 && (unsigned)destArea < 64
-              && (enhanced_features0 & kFeatures0_SmoothTransitions)) {
+              && ((enhanced_features0 & kFeatures0_SmoothTransitions) || GameHook_ScrollShowsBothAreas())) {
             int big = !kOverworldMapIsSmall[destArea];
             int destXs = kOverworld_OffsetBaseX[destArea], destYs = kOverworld_OffsetBaseY[destArea];
             int destXe = destXs + kOverworld_Size2[big], destYe = destYs + kOverworld_Size1[big];
@@ -542,6 +540,7 @@ static void ConfigurePpuSideSpace() {
               num = movCam - movLast; if (num < 0) num = -num; if (num > den) num = den;
               if (den <= 0) num = den = 1;
             }
+            num = GameHook_ScrollPanSteps(num);
             // Destination camera per axis: the perpendicular axis never moves (use the live camera); the
             // moving axis targets its landing while scrolling (submodule 6), then the live camera once landed,
             // so the shift lands exactly on the stationary clamp (the walk-in nudges the camera a few px).
@@ -584,7 +583,7 @@ static void ConfigurePpuSideSpace() {
             // shows through transparent terrain (tree bases, doorways) is left untouched. (PpuBeginDrawing
             // resets renderFlags every frame, so this only affects the transition.)
             g_zenv.ppu->renderFlags |= kPpuRenderFlags_BlackBackdrop;
-          } else {
+          } else if (enhanced_features0 & kFeatures0_CameraLockToViewport) {
             // Non-scroll sub-state (dungeon-exit walk, mosaic, ...): hold the current-area stationary lock.
             int clampedH = CameraLockClamp((int)BG2HOFS_copy2, (int)ow_scroll_vars0.xstart, (int)ow_scroll_vars0.xend, (int)g_oam_wide_budget);
             int clampedV = CameraLockClamp((int)BG2VOFS_copy2, (int)ow_scroll_vars0.ystart, (int)ow_scroll_vars0.yend, (int)g_oam_tall_budget);
@@ -681,6 +680,7 @@ static void ConfigurePpuSideSpace() {
   g_render_extra_right = (int)g_zenv.ppu->extraRightCur;
   g_render_extra_top = (int)g_zenv.ppu->extraTopCur;
   g_render_extra_bottom = (int)g_zenv.ppu->extraBottomCur;
+  GameHook_SouthRowsView(mod == 9 || isSpecialArea, mod == 7);
   GameHook_EntranceFadeView();
 }
 

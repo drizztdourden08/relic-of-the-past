@@ -164,8 +164,11 @@ int WasmGetGameUIState(void) {
   // ─── Byte 133: Save file number (1 to 3) ───
   b[133] = g_zenv.sram ? (uint8)(srm_var1 >> 1) : 0;
 
-  // ─── Bytes 134-136: The extra dungeon (gba_menu_state.c) ───
-  GbaAlttp_FillMenuState(b + 134);
+  // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
+  b[134] = GameHook_WalletUpgrades() ? 1 : 0;
+
+  // ─── Bytes 135-137: The extra dungeon (gba_menu_state.c) ───
+  GbaAlttp_FillMenuState(b + 135);
 
   return (int)g_ui_state_buf;
 }

@@ -2,6 +2,7 @@
 import { ENTRY_MARK } from '../../engine/with-parts/with-parts.constants';
 import { ISSUE } from '../issue-texts';
 import { isRecord } from '../validate-box';
+import { PANEL_ACTIONS } from './validate-references.constants';
 import type { ReferenceSite } from './validate-references.type';
 
 const checkNode = (raw: unknown, path: string, { issues, known }: ReferenceSite): void => {
@@ -15,6 +16,9 @@ const checkAction = (record: Record<string, unknown>, site: ReferenceSite): void
   if (record.do === 'focus') checkNode(record.to, `${path}.to`, site);
   if (record.do === 'page' && typeof record.to === 'string' && !known.pages.has(record.to)) {
     issues.push({ path: `${path}.to`, message: ISSUE.noPage(record.to) });
+  }
+  if (PANEL_ACTIONS.has(record.do) && typeof record.panel === 'string' && !known.panels.has(record.panel)) {
+    issues.push({ path: `${path}.panel`, message: ISSUE.noPanel(record.panel) });
   }
 };
 

@@ -1,6 +1,7 @@
 #pragma once
 #include "types.h"
 #include "variables.h"
+#include "south_rows.h"
 
 
 typedef struct PrepOamCoordsRet {
@@ -84,6 +85,7 @@ static inline void OamSetY(OamEnt *oam, uint16 y) {
     }
   } else {
     oam->y = (uint16)(y + 0x10) < 0x100 ? (uint8)y : 0xf0;
+    GameHook_OamRowAbove(oam, y);
   }
 }
 

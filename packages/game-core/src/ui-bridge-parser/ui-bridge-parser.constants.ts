@@ -111,9 +111,10 @@ const UI_BUFFER = {
   hostMenuHolding: 131,
   hostMenuActiveItem: 132,
   fileNumber: 133,
-  isInFourSwordPalace: 134,
-  swordParts: 135,
-  riddleBasket: 136,
+  walletUpgrades: 134,
+  isInFourSwordPalace: 135,
+  swordParts: 136,
+  riddleBasket: 137,
 } as const;
 
 export {

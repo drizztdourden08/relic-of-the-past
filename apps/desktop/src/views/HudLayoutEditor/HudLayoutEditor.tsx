@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, DensityScope } from '@drizztdourden08/tessera/primitives';
 import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
+import { takesMenuParts } from '@app/hud-layout-editing/layout-refs';
 import { MotionPreviewContext, useMotionPreviewState } from '@app/hud-layout-editing/motion-preview';
 import { useHudLayoutEditor } from '@app/hud-layout-editing/useHudLayoutEditor';
 import { targetTitle } from '@app/hud-layout-editing/node-name';
@@ -56,6 +57,7 @@ const HudLayoutEditor = (props: HudLayoutEditorProps) => {
                 targetLabel={targetTitle(root.doc, target, t, sample.slots)}
                 parts={layout.parts}
                 openPart={partView.opened?.name}
+                inMenu={takesMenuParts(root.picked)}
               />
 
               <EditorBody editor={editor} />

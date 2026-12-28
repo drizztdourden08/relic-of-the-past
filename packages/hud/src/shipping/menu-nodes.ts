@@ -11,9 +11,10 @@ const pageNodes = ({ root, pages = [] }: HudPage): HudNode[] => {
   return !root || showsPage(own) ? [...own, ...pages.flatMap(pageNodes)] : own;
 };
 
-const menuNodes = ({ shell, pages }: HudMenu): HudNode[] => {
+const menuNodes = ({ shell, pages, panels = [] }: HudMenu): HudNode[] => {
   const frame = nodesIn(shell);
-  return showsPage(frame) ? [...frame, ...pages.flatMap(pageNodes)] : frame;
+  const beside = panels.flatMap(({ root }) => nodesIn(root));
+  return [...frame, ...(showsPage(frame) ? pages.flatMap(pageNodes) : []), ...beside];
 };
 
 export { menuNodes };

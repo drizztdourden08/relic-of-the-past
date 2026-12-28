@@ -8,6 +8,7 @@ export type {
   HudGridJustifyItems,
   HudGuide,
   HudRingContainer,
+  HudScroll,
 } from './hud-container.type';
 export type {
   HudDataPicture, HudElement, HudElementSpec, HudGlyphPosition, HudRepeatSpec, HudSwitchCase, HudSwitchSpec,

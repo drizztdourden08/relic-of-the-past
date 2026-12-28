@@ -180,6 +180,8 @@
   "toolbar.snapshot.hint": "Spelet som det såg ut när menyn öppnades.",
   "toolbar.controller": "Handkontroll",
   "toolbar.controller.hint": "Handkontrollen eller tangentbordet som används, ritat.",
+  "toolbar.controls": "Handkontrollens knappar",
+  "toolbar.rupee": "Rupie",
   "node.container": "behållare",
   "summary.image": "bild",
   "summary.linear": "linjär",

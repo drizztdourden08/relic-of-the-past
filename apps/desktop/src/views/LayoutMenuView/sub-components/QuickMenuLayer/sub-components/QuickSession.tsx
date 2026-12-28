@@ -21,7 +21,8 @@ const QuickSession = (props: QuickSessionProps) => {
   const { ctx, art } = useHudDrawing(scale, glyphPack);
   const { game, data } = useMenuFeed(art.dataScope);
   const { state, send } = useQuickEngine({ quick, relay, data, words: art.words }, game);
-  const placed = useQuickPlaced(quick, state, { data, size: view, words: art.words, filledSlots: ctx.filledSlots });
+  const { filledSlots, controls } = ctx;
+  const placed = useQuickPlaced(quick, state, { data, size: view, words: art.words, filledSlots, controls });
   const drawing = useQuickDrawing({ quick, state, placed, send });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...data.numbers }), [art.dataScope, data.numbers]);
 

@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { mapControlNodes } from '../engine/control-nodes';
 import { NOTICE_PICTURE_MARK, NOTICE_TEXT_MARKS } from './notices.constants';
 import type { HudContainer, HudElementSpec } from '../types/hud-node';
 import type { HudNoticeValues } from '../types/hud-notices';
@@ -13,6 +14,7 @@ const boundSpec = (spec: HudElementSpec, values: HudNoticeValues, bind: Bind): H
   if (spec.type === 'text' && typeof spec.value === 'string') return { ...spec, value: filled(spec.value, values) };
   if (spec.type === 'sprite' && spec.file === NOTICE_PICTURE_MARK) return { ...spec, file: values.picture ?? '' };
   if (spec.type === 'repeat') return { ...spec, child: bind(spec.child) };
+  if (spec.type === 'controls') return mapControlNodes(spec, bind);
   if (spec.type === 'switch') {
     return {
       ...spec,

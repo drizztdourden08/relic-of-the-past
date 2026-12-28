@@ -30,6 +30,7 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
+  padding-inline-start: var(--space-md);
   overflow-y: auto;
   scrollbar-gutter: stable;
 }

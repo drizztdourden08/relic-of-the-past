@@ -27,6 +27,7 @@ interface HudVitalsContent {
   hasSilverArrows: boolean;
   rupees: number;
   maxRupees: number;
+  walletUpgrades?: boolean;
   showMaxInYellow: boolean;
 }
 

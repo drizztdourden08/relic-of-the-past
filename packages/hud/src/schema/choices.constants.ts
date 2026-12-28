@@ -1,8 +1,8 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
 import type {
-  HudBarSpec, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress, HudNoticeAnchor,
-  HudNoticeStack, HudQuickMenu,
+  HudBarSpec, HudBlend, HudCorner, HudFrameArt, HudHeroPose, HudHeroSpec, HudLinkSpec, HudListName, HudMenuPress,
+  HudNoticeAnchor, HudNoticeStack, HudQuickMenu, HudScroll,
 } from '../types';
 
 const HUD_SIDES = choicesOf<'up' | 'down' | 'left' | 'right'>({
@@ -34,13 +34,16 @@ const HUD_LISTS = choicesOf<HudListName>({
   items: { key: 'hud:schema.list-name.items' },
   bottles: { key: 'hud:schema.list-name.bottles' },
   medallions: { key: 'hud:schema.list-name.medallions' },
+  tools: { key: 'hud:schema.list-name.tools' },
   swords: { key: 'hud:schema.list-name.swords' },
   shields: { key: 'hud:schema.list-name.shields' },
   mails: { key: 'hud:schema.list-name.mails' },
   gloves: { key: 'hud:schema.list-name.gloves' },
   bows: { key: 'hud:schema.list-name.bows' },
+  boomerangs: { key: 'hud:schema.list-name.boomerangs' },
   gear: { key: 'hud:schema.list-name.gear' },
   passives: { key: 'hud:schema.list-name.passives' },
+  versions: { key: 'hud:schema.list-name.versions' },
   pendants: { key: 'hud:schema.list-name.pendants' },
   crystals: { key: 'hud:schema.list-name.crystals' },
   'sword-parts': { key: 'hud:schema.list-name.sword-parts' },
@@ -88,9 +91,11 @@ const HUD_GAME_SPEEDS = choicesOf<HudQuickMenu['game']>({
   run: { key: 'hud:schema.game.run' },
 });
 
-const HUD_SCROLLS = choicesOf<'x' | 'y'>({
+const HUD_SCROLLS = choicesOf<HudScroll>({
   x: { key: 'hud:schema.scroll.x' },
   y: { key: 'hud:schema.scroll.y' },
+  'round-x': { key: 'hud:schema.scroll.round-x' },
+  'round-y': { key: 'hud:schema.scroll.round-y' },
 });
 
 const HUD_CORNERS = choicesOf<HudCorner>({
@@ -104,6 +109,14 @@ const HUD_FRAMES = choicesOf<HudFrameArt>({
   yellow: { key: 'hud:schema.frame.yellow' },
   grey: { key: 'hud:schema.frame.grey' },
   red: { key: 'hud:schema.frame.red' },
+});
+
+const HUD_BLENDS = choicesOf<HudBlend>({
+  normal: { key: 'hud:schema.blend.normal' },
+  multiply: { key: 'hud:schema.blend.multiply' },
+  screen: { key: 'hud:schema.blend.screen' },
+  overlay: { key: 'hud:schema.blend.overlay' },
+  'soft-light': { key: 'hud:schema.blend.soft-light' },
 });
 
 const HUD_NOTICE_ANCHORS = choicesOf<HudNoticeAnchor>({
@@ -121,6 +134,6 @@ const HUD_NOTICE_STACKS = choicesOf<HudNoticeStack>({
 });
 
 export {
-  HUD_BAR_WAYS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
+  HUD_BAR_WAYS, HUD_BLENDS, HUD_CORNERS, HUD_FRAMES, HUD_GAME_SPEEDS, HUD_HERO_PLACES, HUD_LINK_BENDS, HUD_LISTS,
   HUD_NOTICE_ANCHORS, HUD_NOTICE_STACKS, HUD_POSES, HUD_PRESSES, HUD_RELEASES, HUD_SCROLLS, HUD_SIDES,
 };

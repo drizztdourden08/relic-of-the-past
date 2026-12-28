@@ -25,6 +25,7 @@ interface HudVitalsSource {
   keys: number;
   rupees: number;
   maxRupees: number;
+  walletUpgrades?: boolean;
   hasSilverArrows: boolean;
 }
 

@@ -449,6 +449,9 @@ uint8 GameHook_WalletLadderIndex(void);
 // True when a wallet step has nothing left to climb (cap reached, or no Custom wallet).
 bool GameHook_WalletLadderAtCap(void);
 
+// True while the wallet grows by upgrades: a Custom wallet under the gate.
+bool GameHook_WalletUpgrades(void);
+
 // Climb |steps| rungs up to the profile's final index; true when any step was surplus.
 // Writes nothing without a Custom wallet under the gate.
 bool GameHook_WalletLadderClimb(int steps);
@@ -738,6 +741,7 @@ int GameHook_PitFallViewModule(int effectiveModule);
 
 // ─── Game-over view and wide iris (view_gates.c, iris_wide.c): game_over_view.h ───
 #include "game_over_view.h"
+#include "south_rows.h"  // south_rows.c, scroll_both_areas.c
 
 // ─── The opening story's view budget (attract_view.c): attract_view.h ───
 #include "attract_view.h"

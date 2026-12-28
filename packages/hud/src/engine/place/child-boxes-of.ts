@@ -1,10 +1,9 @@
 /* @layer shared-hud @kind logic */
-import { paddedArea } from '../flow';
 import { isLink } from '../is-link';
 import { childBoxes } from '../place-flow';
 import { childBoxesGrid } from '../place-grid';
 import { childBoxesRing } from '../place-ring';
-import { scrolled } from '../place-scroll';
+import { inView } from '../place-scroll';
 import { resolveVisible } from '../resolve-box';
 import type { HudContainer } from '../../types/hud-node';
 import type { MeasureContext } from '../engine.type';
@@ -18,10 +17,7 @@ const flowedBoxes = (node: HudContainer, box: Rect, unit: number, ctx: MeasureCo
 };
 
 const childBoxesOf = (node: HudContainer, box: Rect, unit: number, ctx: MeasureContext): ChildBox[] => {
-  const flowed = flowedBoxes(node, box, unit, ctx);
-  const boxes = node.scroll
-    ? scrolled(flowed, paddedArea(node.padding, box, unit), node.scroll, ctx.menu?.cursor)
-    : flowed;
+  const boxes = inView(node, flowedBoxes(node, box, unit, ctx), { box, unit }, ctx);
   if (!node.children.some(isLink)) return boxes;
   const links = node.children.filter((child) => isLink(child) && resolveVisible(child, ctx));
   return [...links.map((link) => ({ node: link, box })), ...boxes];

@@ -8,6 +8,7 @@ const ITEM_IDS: readonly string[] = [
 ];
 
 const BOW_ITEM = 1;
+const BOOMERANG_ITEM = 2;
 const BOMB_ITEM = 4;
 const POWDER_ITEM = 5;
 const MUSHROOM = 'mushroom';
@@ -19,13 +20,13 @@ const LAST_MEDALLION = 10;
 const FIRST_BOTTLE = 21;
 
 const GEAR_LADDERS: readonly GearLadder[] = [
-  { kind: 'sword', list: 'swords', entry: 'sword', firstTier: 1 },
-  { kind: 'shield', list: 'shields', entry: 'shield', firstTier: 1 },
-  { kind: 'mail', list: 'mails', entry: 'mail', firstTier: 0 },
+  { kind: 'sword', list: 'swords', entry: 'sword', firstTier: 1, takesOff: true },
+  { kind: 'shield', list: 'shields', entry: 'shield', firstTier: 1, takesOff: true },
+  { kind: 'mail', list: 'mails', entry: 'mail', firstTier: 0, takesOff: true },
+  { kind: 'gloves', list: 'gloves', entry: 'glove', firstTier: 1 },
   { kind: 'bow', list: 'bows', entry: 'bow', firstTier: 0 },
+  { kind: 'boomerang', list: 'boomerangs', entry: 'boomerang', firstTier: 1 },
 ];
-
-const GLOVE_RECORDS: readonly string[] = ['item-028', 'item-029'];
 
 const PENDANTS: readonly { color: string; bit: number }[] = [
   { color: 'green', bit: 4 }, { color: 'blue', bit: 2 }, { color: 'red', bit: 1 },
@@ -48,8 +49,8 @@ const HEART_PIECES_MAX = 4;
 const MINUTES_PER_HOUR = 60;
 
 export {
-  BOMB_ITEM, BOW_ITEM, CRYSTAL_DUNGEONS, DUNGEON_ITEMS, EMPTY_CRYSTAL, EMPTY_PENDANT, FILLED_CRYSTAL, FIRST_BOTTLE,
-  FIRST_MEDALLION, GEAR_LADDERS, GLOVE_RECORDS, HEART, HEARTS_MAX, HEART_PIECES_MAX, ITEM_IDS, LAST_MEDALLION,
-  MINUTES_PER_HOUR, MISSING_SWORD_PART, MUSHROOM, MUSHROOM_RECORD, MUSHROOM_VALUE, NO_PALACE, PENDANTS, POWDER_ITEM,
-  POWDER_RECORD, SWORD_PARTS,
+  BOMB_ITEM, BOOMERANG_ITEM, BOW_ITEM, CRYSTAL_DUNGEONS, DUNGEON_ITEMS, EMPTY_CRYSTAL, EMPTY_PENDANT, FILLED_CRYSTAL, FIRST_BOTTLE,
+  FIRST_MEDALLION, GEAR_LADDERS, HEART, HEARTS_MAX, HEART_PIECES_MAX, ITEM_IDS, LAST_MEDALLION,
+  MINUTES_PER_HOUR, MUSHROOM, MUSHROOM_RECORD, MUSHROOM_VALUE, NO_PALACE, PENDANTS, POWDER_ITEM, POWDER_RECORD,
+  MISSING_SWORD_PART, SWORD_PARTS,
 };

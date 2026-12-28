@@ -1,11 +1,13 @@
 /* @layer shared-types @kind types */
 import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
+import type { HudControlsSpec } from '../hud-controls';
 import type { HudCountdownSpec } from '../hud-countdown';
 import type {
   HudBarSpec, HudControllerSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
 } from '../hud-interact';
 import type { HudPartSpec } from '../hud-part';
+import type { HudRupeeSpec } from '../hud-rupee';
 import type { HudShapeSpec } from '../hud-shape';
 import type { HudTextSpec } from '../hud-text';
 import type { Value } from '../hud-value';
@@ -39,6 +41,8 @@ type HudElementSpec =
   | HudHeroSpec
   | HudSnapshotSpec
   | HudControllerSpec
+  | HudControlsSpec
+  | HudRupeeSpec
   | HudPartSpec;
 
 interface HudElement extends HudBox {
