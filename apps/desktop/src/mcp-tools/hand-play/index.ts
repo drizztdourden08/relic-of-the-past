@@ -9,6 +9,7 @@ export { itemUseTool } from './item-use-tool';
 export { listExitsTool } from './list-exits-tool';
 export { listItemsTool } from './list-items-tool';
 export { listObjectsTool } from './list-objects-tool';
+export { listSeedChecksTool } from './list-seed-checks-tool';
 export { listSpritesTool } from './list-sprites-tool';
 export { playTurnTool } from './play-turn-tool';
 export { saveStateTool } from './save-state-tool';
