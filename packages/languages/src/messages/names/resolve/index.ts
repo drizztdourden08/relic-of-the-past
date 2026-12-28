@@ -1,5 +1,6 @@
 /* @layer shared-game @kind barrel */
 export { applyCasing } from './apply-casing';
+export { languageKeyFor } from './language-key-for';
 export { layerNames } from './layer-names';
 export { isMenuOnly } from './is-menu-only';
 export { menuOnlyValue } from './menu-only-value';

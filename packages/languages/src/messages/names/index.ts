@@ -14,7 +14,7 @@ export { menuNames, originalMenuNames, withoutMisreadNames } from './menu';
 export { BASE_FORM, MENU_FORM, PLURAL_FORM, isOtherSpelling, languageFamily, rulesFor, sameLanguage } from './grammar';
 export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
 export {
-  applyCasing, isMenuOnly, layerNames, menuOnlyValue, nameText, packKeyFor, resolveNames, setHasChangedName, valueText,
+  applyCasing, isMenuOnly, languageKeyFor, layerNames, menuOnlyValue, nameText, packKeyFor, resolveNames, setHasChangedName, valueText,
 } from './resolve';
 export { isFoundSpelling, withoutBreakCodes, withoutTextSpellings } from './resolve/text-spelling';
 export type { LayerSet, NameEntry, NameIndex, NameLayer, NameLayers, NameSource, PackNames, PackValues } from './resolve';

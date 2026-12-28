@@ -13,7 +13,7 @@ const optionOf = (language: ProfileLanguage, t: I18n['t']): LanguageOption => {
   return {
     value: code,
     label: name,
-    description: t(`data-manager:language-choice.source.${source}`, { base: languageLabel(base, t) }),
+    description: reason ?? t(`data-manager:language-choice.source.${source}`, { base: languageLabel(base, t) }),
     ...(reason === null ? {} : { disabled: reason }),
   };
 };
