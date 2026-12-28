@@ -790,6 +790,25 @@
               }
             },
             {
+              "on": "map",
+              "act": {"do": "wear"},
+              "when": "has_pair == 1 and assigning == 0",
+              "hint": {
+                "words": {
+                  "en": "Swap",
+                  "de": "Tauschen",
+                  "es": "Cambiar",
+                  "fr": "Échanger",
+                  "it": "Cambia",
+                  "ja": "きりかえる",
+                  "nl": "Wisselen",
+                  "pl": "Zamień",
+                  "pt": "Trocar",
+                  "sv": "Byt"
+                }
+              }
+            },
+            {
               "on": "face-top",
               "when": "slot > 0 and assigning == 0",
               "act": {"do": "unassign"},
@@ -1973,6 +1992,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       5
                     ],
@@ -2115,6 +2135,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       6
                     ],
@@ -2257,6 +2278,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       7
                     ],
@@ -2399,6 +2421,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       8
                     ],
@@ -2587,6 +2610,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       1
                     ],
@@ -2736,6 +2760,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       2
                     ],
@@ -2885,6 +2910,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       3
                     ],
@@ -3034,6 +3060,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       4
                     ],
@@ -3198,6 +3225,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       9
                     ],
@@ -3340,6 +3368,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       10
                     ],
@@ -3482,6 +3511,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       11
                     ],
@@ -3624,6 +3654,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       12
                     ],
@@ -3766,6 +3797,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       13
                     ],
@@ -3908,6 +3940,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       14
                     ],
@@ -4050,6 +4083,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       15
                     ],
@@ -4192,6 +4226,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       16
                     ],
@@ -5507,6 +5542,11 @@
               "kind": "element",
               "id": "hint-face-top-each",
               "element": {"type": "part", "name": "hint", "with": {"press": "face-top"}}
+            },
+            {
+              "kind": "element",
+              "id": "hint-map-each",
+              "element": {"type": "part", "name": "hint", "with": {"press": "map"}}
             },
             {
               "kind": "element",

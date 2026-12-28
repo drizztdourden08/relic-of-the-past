@@ -25,8 +25,8 @@ const fixedGearSprite = (assignment: SlotAssignment, swordSprite: string): strin
   (assignment.kind === 'sword' ? (swordSprite || null) : null);
 
 const buildSlotContent = (input: SlotContentInput): SlotContent => {
-  const { slots, assignments, items, bottles, swordTier, packId, packs, family, kind } = input;
-  const itemCells = new Map(buildItemCells(items, bottles).map((cell) => [cell.hudItem, cell]));
+  const { slots, assignments, items, bottles, shared, swordTier, packId, packs, family, kind } = input;
+  const itemCells = new Map(buildItemCells(items, bottles, shared).map((cell) => [cell.hudItem, cell]));
   const swordSprite = equippedSwordSprite(swordTier);
 
   const content: Record<SlotIndex, HudSlotContent> = {};

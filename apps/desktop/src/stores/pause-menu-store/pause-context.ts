@@ -12,7 +12,7 @@ const slotCount = (): number => {
 
 const pauseContext = (): PauseContext => {
   const ui = useGameUIStore.getState();
-  const cells = buildItemCells(ui.inventory.items, ui.inventory.bottles);
+  const cells = buildItemCells(ui.inventory.items, ui.inventory.bottles, ui.inventory.shared);
   return {
     owned: cells.map((cell) => cell.owned),
     bottles: ui.inventory.bottles,

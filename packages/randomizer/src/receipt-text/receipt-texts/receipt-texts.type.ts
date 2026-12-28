@@ -44,6 +44,7 @@ interface FlavourTexts {
   'heart-piece': ClosingFlavour;
   'heart-container': ClosingFlavour;
   bottle: ClosingFlavour;
+  'filled-bottle': ClosingFlavour;
   crystal: ClosingFlavour;
   pendant: ClosingFlavour;
   triforce: PlainFlavour;

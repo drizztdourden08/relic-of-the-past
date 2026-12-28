@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind logic */
 import type { CSSProperties } from 'react';
+import { promptEdgeFilter } from './prompt-edge-filter';
 import { promptTextStyle } from './prompt-text-style';
 
 const keycapStyle = (height: number, ink: string, stroke: string): CSSProperties => ({
@@ -13,6 +14,7 @@ const keycapStyle = (height: number, ink: string, stroke: string): CSSProperties
   justifyContent: 'center',
   border: `${Math.max(1, Math.round(height / 10))}px solid ${ink}`,
   borderRadius: Math.round(height / 5),
+  filter: promptEdgeFilter(height, stroke),
 });
 
 export { keycapStyle };

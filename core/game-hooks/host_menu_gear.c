@@ -42,6 +42,20 @@ static bool SwapHeld(uint8 *held, int tier, int max) {
   return true;
 }
 
+// In a seed the two boomerangs are items of their own (shared_slots.c): only one the player found
+// can be taken in hand.
+static bool SwapBoomerang(int tier) {
+  if (GrantSeamOpen())
+    return GameHook_SetSharedSlot(kHudItem_Boomerang, clampi(tier, 1, kMaxBoomerang));
+  return SwapHeld(&link_item_boomerang, tier, kMaxBoomerang);
+}
+
+static uint8 BestBoomerang(void) {
+  if (GrantSeamOpen() && (GameHook_SharedSlotsHeld() & kShared_RedBoomerang) != 0)
+    return kMaxBoomerang;
+  return link_item_boomerang <= kMaxBoomerang ? link_item_boomerang : 0;
+}
+
 // The launcher register encodes TWO facts in one byte, which is why it cannot be written the way the
 // three tier fields are:
 //
@@ -79,7 +93,7 @@ static uint8 WornGear(int kind) {
     case kGearKind_Mail: return link_armor <= kMaxMailTier ? link_armor : 0;
     case kGearKind_Arrows: return link_item_bow == 3 || link_item_bow == 4 ? 1 : 0;
     case kGearKind_Gloves: return link_item_gloves <= kMaxGlovesTier ? link_item_gloves : 0;
-    case kGearKind_Boomerang: return link_item_boomerang <= kMaxBoomerang ? link_item_boomerang : 0;
+    case kGearKind_Boomerang: return BestBoomerang();
     default: return 0;
   }
 }
@@ -136,7 +150,7 @@ void WasmHostSetGear(int kind, int tier) {
         return;
       break;
     case kGearKind_Boomerang:
-      if (!SwapHeld(&link_item_boomerang, tier, kMaxBoomerang))
+      if (!SwapBoomerang(tier))
         return;
       break;
     default:

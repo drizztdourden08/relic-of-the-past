@@ -14,9 +14,10 @@ const indexOf = (section: ItemsSection, cursor: number): number =>
 const useItemModel = (section: ItemsSection, cursor: number): ItemModel => {
   const items = useGameUIStore((s) => s.inventory.items);
   const bottles = useGameUIStore((s) => s.inventory.bottles);
+  const shared = useGameUIStore((s) => s.inventory.shared);
   const { itemName, bottleName } = useLocalizedNames();
 
-  const cells = useMemo(() => buildItemCells(items, bottles), [bottles, items]);
+  const cells = useMemo(() => buildItemCells(items, bottles, shared), [bottles, items, shared]);
 
   const nameOf = (key: PauseNameKey | undefined): string => {
     if (!key) return '';

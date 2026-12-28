@@ -40,6 +40,7 @@ const checkLinks = (record: Record<string, unknown>, site: ReferenceSite): void 
   if (isRecord(record.neighbours)) {
     Object.entries(record.neighbours).forEach(([side, id]) => checkNode(id, `${path}.neighbours.${side}`, site));
   }
+  checkNode(record.outside, `${path}.outside`, site);
   checkAction(record, site);
   checkPlayHud(record.playHud, site);
 };

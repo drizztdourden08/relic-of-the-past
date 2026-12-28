@@ -6,6 +6,7 @@ import { buildEntry } from './build-entry';
 import { flag } from './flag';
 import { gearTiersOf } from './gear-tiers-of';
 import { BOW_ITEM } from './menu-data.constants';
+import { ownsTier } from './owns-tier';
 import { slotOf } from './slot-of';
 import type { GearLadder, MenuSource } from './menu-data.type';
 
@@ -13,7 +14,7 @@ const tierEntries = ({ kind, list, entry, firstTier }: GearLadder, { game, i18n 
   const { worn, owned } = gearTiersOf(kind, game);
   return gearTierCells(kind, owned).filter(({ tier }) => tier >= firstTier).map(({ tier, sprite }) => {
     const id = `${entry}-${tier}`;
-    const has = tier <= owned;
+    const has = ownsTier(kind, { tier, owned }, game.inventory.shared);
     return buildEntry({
       id, i18n, picture: sprite,
       numbers: {

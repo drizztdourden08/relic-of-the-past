@@ -5918,6 +5918,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.step-sort': Record<never, never>;
     'hud:schema.action.list': Record<never, never>;
     'hud:schema.action.save': Record<never, never>;
+    'hud:schema.action.save-close': Record<never, never>;
     'hud:schema.action.save-quit': Record<never, never>;
     'hud:schema.action.options': Record<never, never>;
     'hud:schema.action.close': Record<never, never>;
@@ -5930,6 +5931,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.has-amount.note': Record<never, never>;
     'hud:variable.tier.note': Record<never, never>;
     'hud:variable.tiers.note': Record<never, never>;
+    'hud:variable.has-pair.note': Record<never, never>;
     'hud:variable.slot.note': Record<never, never>;
     'hud:variable.magic.note': Record<never, never>;
     'hud:variable.magic-drain.note': Record<never, never>;
@@ -5978,6 +5980,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.control-x.note': Record<never, never>;
     'hud:variable.control-y.note': Record<never, never>;
     'hud:variable.control-dpad.note': Record<never, never>;
+    'hud:variable.control-cross.note': Record<never, never>;
     'hud:variable.pressed-slot.note': Record<never, never>;
     'hud:variable.pressed.note': Record<never, never>;
     'hud:variable.wallet-upgrades.note': Record<never, never>;
@@ -6230,6 +6233,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.panel.focus.note': Record<never, never>;
     'hud:schema.panel.at': Record<never, never>;
     'hud:schema.panel.at.note': Record<never, never>;
+    'hud:schema.panel.outside': Record<never, never>;
+    'hud:schema.panel.outside.note': Record<never, never>;
     'hud:schema.panel.gap': Record<never, never>;
     'hud:schema.panel.presses': Record<never, never>;
     'hud:schema.panel.presses.note': Record<never, never>;

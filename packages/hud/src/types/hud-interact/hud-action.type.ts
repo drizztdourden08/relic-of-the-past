@@ -24,7 +24,7 @@ type HudAction =
   | { do: 'close-panel'; panel?: string }
   | { do: 'step-panel'; by: 1 | -1 }
   | { do: 'choose' }
-  | { do: 'save' }
+  | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }
   | { do: 'close' };

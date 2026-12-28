@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { momentOf } from '../moment';
-import { shownPanels } from '../panels';
+import { shownPanels, takesFocus } from '../panels';
 import { layPanel } from './lay-panel';
 import { layScreen } from './lay-screen';
 import { placeRoot } from './place-root';
@@ -20,9 +20,14 @@ const layoutMenu: LayoutMenu = (menu, state, input) => {
   if (!menu.panels?.length) return page;
 
   const moment = momentOf(state, page.view);
-  const layers = shownPanels(moment).map((panel) => layPanel(panel, { page, moment, state, input }));
-  const active = layers.find(({ view }) => view.panel === state.panel) ?? page;
-  const speaking = active === page ? undefined : momentOf(state, active.view);
+  const panels = shownPanels(moment);
+  const front = panels.find((panel) => panel.id === state.panel && takesFocus(panel));
+  const pass = { page, moment, state, input };
+  const active = front ? layPanel(front, pass) : page;
+  const speaking = front && momentOf(state, active.view);
+  const layers = panels.map((panel) => (
+    panel === front ? active : layPanel(panel, { ...pass, moment: speaking ?? moment })
+  ));
   const under = speaking ? placeRoot(menu.shell, moment, input, speaking) : page.placed;
   return {
     placed: [...under, ...layers.flatMap(({ placed }) => placed)],

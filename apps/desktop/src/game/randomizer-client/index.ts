@@ -8,4 +8,4 @@ export { probeDeliverablePondLocations, probeDeliverableNpcLocations, probeDeliv
 export { namedPlacementView } from './named-placement-view';
 export { runKindOfProfile, runKindOfSession } from './run-kind';
 export { reconnectProfileSession } from './profile-reconnect';
-export { firedLocations, onFiredLocation } from './override-fire-registry';
+export { firedLocations, onFiredLocation, onPickup } from './override-fire-registry';

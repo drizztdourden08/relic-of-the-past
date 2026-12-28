@@ -9,6 +9,7 @@ const ITEM_SLOTS: Readonly<Record<string, number>> = {
   'hookshot': 3,
   'bombs': 4,
   'powder': 5,
+  'mushroom': 5,
   'fire-rod': 6,
   'ice-rod': 7,
   'bombos': 8,
