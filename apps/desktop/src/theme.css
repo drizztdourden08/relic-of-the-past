@@ -51,6 +51,7 @@
   --input-cal-input-min: calc(200 * var(--size-1));
   --input-cal-panel-max: calc(200 * var(--size-1));
   --input-cal-step-tracking: calc(0.5 * var(--size-1));
+  --key-set-unit: calc(44 * var(--size-1));
   --line-row-h: calc(var(--game-line-h) + var(--space-2xs));
   --line-gutter-w: calc(var(--space-2xl) * 5);
   --line-text-x: calc(var(--line-gutter-w) + var(--space-sm));

@@ -894,7 +894,8 @@ its loader, because the vault dataset imports it from there.
   name earlier records. `fallback` is what a plain file answers from when the game keeps no flag.
   `now` is the live side of a reversible event, shown as a status and never unticking the row.
   `statusOnly` rows have no "ever" fact. `derivedDungeon` completes when every record of a dungeon
-  of the listed kinds, or with the tag, is complete. `visualNote` and `sourceFunc` are
+  of the listed `kinds` is complete, or when its `rule` holds (`key-items`, `every-check`; see
+  `tracker/dungeon-notices` in packages/navigation). `visualNote` and `sourceFunc` are
   documentation only.
 
 ## packages/game-data/src/data/types/connection/

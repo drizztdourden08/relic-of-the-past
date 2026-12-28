@@ -1,8 +1,10 @@
 /* @layer shared-hud @kind logic */
 import { fillWords } from '../../engine/resolve-text';
 import { ENTRY_NUMBERS, FOCUS_PREFIX, PICKED_PREFIX } from '../menu.constants';
+import { openSort } from '../sorting';
 import { withPrefix } from '../with-prefix';
 import { slotName } from './slot-name';
+import type { HudWords } from '../../types/hud-interact';
 import type { HudMenuEntry, HudMenuScope } from '../menu-data.type';
 import type { LocatedNode, MenuGround } from '../moment.type';
 
@@ -22,12 +24,15 @@ const scopeAt = (ground: MenuGround, located: LocatedNode | null): HudMenuScope 
   const picked = prefixed(pickedEntry(ground), PICKED_PREFIX);
   const all = { ...focus.numbers, ...picked.numbers, ...numbers, has_focus: located ? 1 : 0 };
   const texts = { ...data.texts, ...focus.texts, ...picked.texts };
-  const title = chain.at(-1)?.title;
+  const said = (one: HudWords | undefined): string => (
+    one === undefined ? '' : fillWords(one, { numbers: all, texts }, words)
+  );
   return {
     numbers: all,
     texts: {
       ...texts,
-      'page.title': title === undefined ? '' : fillWords(title, { numbers: all, texts }, words),
+      'page.title': said(chain.at(-1)?.title),
+      'sort.name': said(openSort(ground, located)?.name),
       'slot.name': slotName(data, located?.entry?.numbers.slot ?? 0),
     },
   };

@@ -25,8 +25,10 @@ const useTextureLoop = (canvasRef: RefObject<HTMLCanvasElement | null>, params: 
       });
     };
     if (texture === 'none' || motion === 'none') {
-      paint(performance.now());
-      return;
+      const paintNow = (): void => paint(performance.now());
+      paintNow();
+      canvas.addEventListener('contextrestored', paintNow);
+      return () => canvas.removeEventListener('contextrestored', paintNow);
     }
     let raf = requestAnimationFrame(function loop(now) {
       paint(now);

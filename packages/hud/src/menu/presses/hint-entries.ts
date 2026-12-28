@@ -7,8 +7,8 @@ import type { HudMenuPress } from '../../types/hud-interact';
 import type { HudMenuEntry } from '../menu-data.type';
 import type { MenuMoment } from '../moment.type';
 
-const takenBySlots = (on: HudMenuPress, { state, numbers }: MenuMoment): boolean => (
-  state.picked !== null && (numbers.slot_count ?? 0) >= SLOT_PRESSES.size && SLOT_PRESSES.has(on)
+const takenBySlots = (on: HudMenuPress, { numbers }: MenuMoment): boolean => (
+  numbers.assigning === 1 && (numbers.slot_count ?? 0) >= SLOT_PRESSES.size && SLOT_PRESSES.has(on)
 );
 
 const hintEntries = (moment: MenuMoment): HudMenuEntry[] => {

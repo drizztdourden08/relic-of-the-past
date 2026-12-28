@@ -41,6 +41,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         vitals,
         slots: content.slots,
         glyph: content.glyph,
+        controller: content.controller,
         countdown: {
           variant: countdownStyle,
           total: SAMPLE_COUNTDOWN.total,

@@ -10,6 +10,8 @@ const HEART_SHAPE_SIZE: Size = { w: HEART_SIZE, h: HEART_SIZE };
 
 const EMPTY_SIZE: Size = { w: 0, h: 0 };
 
+const CONTROLLER_SIZE: Size = { w: 166, h: 136 };
+
 const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   glyph: TILE_SIZE,
   slot: TILE_SIZE,
@@ -23,6 +25,7 @@ const FIXED_SIZES: Readonly<Record<FixedSizeType, Size>> = {
   link: EMPTY_SIZE,
   bar: EMPTY_SIZE,
   snapshot: EMPTY_SIZE,
+  controller: CONTROLLER_SIZE,
 };
 
 export { FIXED_SIZES, HEART_SHAPE_SIZE, TILE, TILE_SIZE };

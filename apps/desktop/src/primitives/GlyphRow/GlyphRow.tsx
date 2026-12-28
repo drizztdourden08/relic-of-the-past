@@ -14,7 +14,7 @@ const paintRow = (canvas: HTMLCanvasElement, props: GlyphRowProps): void => {
   const height = Math.max(1, Math.round(CELL_H * unit * ratio));
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, width, height);

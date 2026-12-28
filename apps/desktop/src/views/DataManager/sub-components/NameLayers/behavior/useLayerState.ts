@@ -1,18 +1,19 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useState } from 'react';
-import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
-import { layerReport, packCoverage } from '@rotp/languages';
+import { layerReport, linkForPacks, packCoverage } from '@rotp/languages';
 import type { NamePackSummary, PackCoverage } from '@rotp/languages';
 import { loadSetFont } from '@app/language-editor/behavior/load-set-font';
+import { playedLanguage } from '@app/profiles/played-language';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { EMPTY_LAYER_STATE } from '../NameLayers.constants';
 import type { LayerState } from '../NameLayers.type';
 import { readPacks } from './read-packs';
 
 const readState = async (language: string | undefined, order: readonly string[]): Promise<LayerState> => {
-  const set = await getLanguageSet(language ?? GAME_ROM_LANGUAGE);
-  if (!set) return { ...EMPTY_LAYER_STATE, loading: false };
+  const stored = await getLanguageSet(playedLanguage(language));
+  if (!stored) return { ...EMPTY_LAYER_STATE, loading: false };
   const packs = await readPacks(order);
+  const set = linkForPacks(stored, packs);
   const coverage: Record<string, PackCoverage> = {};
   for (const pack of packs) coverage[pack.id] = packCoverage(set, pack);
   const font = await loadSetFont(set.base);

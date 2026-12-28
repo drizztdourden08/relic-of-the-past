@@ -1,0 +1,9 @@
+/* @layer shared-storage @kind logic */
+import type { FileStore } from '@drizztdourden08/brock-core';
+import { readJson } from '@drizztdourden08/brock-core';
+import { profileDataPath } from './profile-data-path';
+
+const loadAcquired = (files: FileStore, p: string): Promise<unknown> =>
+  readJson<unknown>(files, profileDataPath(p, 'acquired'), null);
+
+export { loadAcquired };

@@ -6,9 +6,11 @@ import { hudItemOf } from './hud-item-of';
 import type { MenuSource } from './menu-data.type';
 import { EMPTY } from './slot-entries.constants';
 
-const itemHeld = (hudItem: number, lists: HudMenuData['lists']): HudMenuEntry | undefined =>
-  [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
-    .find(({ id }) => hudItemOf('items', id) === hudItem);
+const itemHeld = (hudItem: number, lists: HudMenuData['lists']): HudMenuEntry | undefined => {
+  const same = [...(lists.items ?? []), ...(lists.medallions ?? []), ...(lists.bottles ?? [])]
+    .filter(({ id }) => hudItemOf('items', id) === hudItem);
+  return same.find(({ numbers }) => numbers.owned === 1) ?? same[0];
+};
 
 const heldBy = (
   target: SlotAssignment | undefined,

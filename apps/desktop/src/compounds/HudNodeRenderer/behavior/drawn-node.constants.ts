@@ -2,7 +2,7 @@
 import type { HudElementSpec, HudTransitionProperty } from '@rotp/hud';
 import type { NodeContext } from './drawn-node.type';
 
-const NEW_PARTS: ReadonlySet<HudElementSpec['type']> = new Set(['page', 'link', 'bar', 'hero', 'snapshot']);
+const NEW_PARTS: ReadonlySet<HudElementSpec['type']> = new Set(['page', 'link', 'bar', 'hero', 'snapshot', 'controller']);
 
 const NO_CONTEXT: NodeContext = { clip: null };
 

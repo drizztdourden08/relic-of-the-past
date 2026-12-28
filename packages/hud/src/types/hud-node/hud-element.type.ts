@@ -3,7 +3,7 @@ import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
 import type { HudCountdownSpec } from '../hud-countdown';
 import type {
-  HudBarSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
+  HudBarSpec, HudControllerSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
 } from '../hud-interact';
 import type { HudPartSpec } from '../hud-part';
 import type { HudShapeSpec } from '../hud-shape';
@@ -38,6 +38,7 @@ type HudElementSpec =
   | HudBarSpec
   | HudHeroSpec
   | HudSnapshotSpec
+  | HudControllerSpec
   | HudPartSpec;
 
 interface HudElement extends HudBox {

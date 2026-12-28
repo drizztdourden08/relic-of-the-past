@@ -10,6 +10,12 @@ const SORT_TABLE: HudFieldTable<HudListSort> = {
     type: 'expr', group: 'content', required: true, default: 'index', label: { key: 'hud:schema.sort.by' },
     note: { key: 'hud:schema.sort.by.note' },
   },
+  name: {
+    type: 'words', group: 'content', label: { key: 'hud:schema.sort.name' }, note: { key: 'hud:schema.sort.name.note' },
+  },
+  own: {
+    type: 'flag', group: 'content', label: { key: 'hud:schema.sort.own' }, note: { key: 'hud:schema.sort.own.note' },
+  },
 };
 
 const LIST_TABLE: HudFieldTable<HudList> = {
@@ -19,6 +25,9 @@ const LIST_TABLE: HudFieldTable<HudList> = {
   },
   only: {
     type: 'names', group: 'content', label: { key: 'hud:schema.list.only' }, note: { key: 'hud:schema.list.only.note' },
+  },
+  apart: {
+    type: 'flag', group: 'content', label: { key: 'hud:schema.list.apart' }, note: { key: 'hud:schema.list.apart.note' },
   },
   where: {
     type: 'expr', group: 'when', label: { key: 'hud:schema.list.where' }, note: { key: 'hud:schema.list.where.note' },

@@ -21,6 +21,7 @@ interface HudMenu {
   pages: HudPage[];
   start?: string;
   remember?: boolean;
+  roleButtons?: boolean;
   presses: HudPress[];
   veil?: HudMenuVeil;
   playHud?: 'keep' | 'hide' | string[];

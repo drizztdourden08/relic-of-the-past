@@ -103,8 +103,8 @@ describe('T6: event records', { tags: ['critical'] }, () => {
     h.ledger.add(EVENT_BIT.bossKilled[10]);
     h.ledger.add(EVENT_BIT.prizeTaken[10]);
     const done = sweep(h);
-    expect(done.has(byName('Tower of Hera: all chests opened').id)).toBe(true);
-    expect(done.has(byName('Tower of Hera: all keys collected').id)).toBe(true);
+    expect(done.has(byName('Tower of Hera: all treasure chests opened').id)).toBe(true);
+    expect(done.has(byName('Tower of Hera: all keys, map and compass found').id)).toBe(false);
     expect(done.has(byName('Tower of Hera: cleared').id)).toBe(true);
     expect(done.has(byName('All Light World dungeons cleared').id)).toBe(false);
   });

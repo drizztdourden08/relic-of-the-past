@@ -11,12 +11,14 @@ const CASTLE_TOWER_EVENTS: EventSpec[] = [
     requirements: { allOf: [hasSword, canSeeInDarkRooms] } },
   { n: 94, name: "Agahnim's Tower: heart container taken", group: 'dungeon', dungeonId: 'dungeon-002', gameId: { roomId: 0x20, mask: 0x800 },
     requirements: { checkId: 'check-393' } },
-  { n: 96, name: "Agahnim's Tower: all chests opened", group: 'dungeon', dungeonId: 'dungeon-002',
+  { n: 96, name: "Agahnim's Tower: all treasure chests opened", group: 'dungeon', dungeonId: 'dungeon-002',
     derivedDungeon: { dungeonId: 'dungeon-002', kinds: ['chest'] } },
-  { n: 97, name: "Agahnim's Tower: all keys collected", group: 'dungeon', dungeonId: 'dungeon-002',
-    derivedDungeon: { dungeonId: 'dungeon-002', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 97, name: "Agahnim's Tower: all small keys found", group: 'dungeon', dungeonId: 'dungeon-002',
+    derivedDungeon: { dungeonId: 'dungeon-002', rule: 'key-items' } },
   { n: 98, name: "Agahnim's Tower: cleared", group: 'dungeon', dungeonId: 'dungeon-002',
-    derived: { allOf: [{ checkId: 'check-396' }, { checkId: 'check-397' }, { checkId: 'check-393' }] } },
+    derived: { allOf: [{ checkId: 'check-396' }, { checkId: 'check-114' }, { checkId: 'check-115' }, { checkId: 'check-393' }] } },
+  { n: 99, name: "Agahnim's Tower: every check collected", group: 'dungeon', dungeonId: 'dungeon-002',
+    derivedDungeon: { dungeonId: 'dungeon-002', rule: 'every-check' } },
 ];
 
 export { CASTLE_TOWER_EVENTS };
