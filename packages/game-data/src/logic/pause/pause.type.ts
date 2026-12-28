@@ -42,7 +42,7 @@ type AssignTarget =
 type AssignPlan =
   | { outcome: 'ignored' }
   | { outcome: 'refused' }
-  | { outcome: 'assign'; target: AssignTarget; clear: readonly SlotIndex[] };
+  | { outcome: 'assign'; assignments: SlotAssignments };
 
 type PauseNameKey =
   | { kind: 'item'; recordId: string; tier: number }
@@ -104,8 +104,18 @@ type ConfirmPlan =
 
 type SlotAssignments = Readonly<Record<SlotIndex, SlotAssignment>>;
 
+interface SlotLayout {
+  assignments: SlotAssignments;
+  slot: SlotIndex;
+  slots: readonly SlotIndex[];
+}
+
+interface SlotPlacement extends SlotLayout {
+  target: SlotAssignment;
+}
+
 export type {
   AssignPlan, AssignTarget, AssigningState, BrowsingState, ConfirmPlan, ConfirmTarget, ConfirmVerb, CursorPos, GearKind,
   GearLadderKind, GearTierCell, GridPoint, ItemCell, NavigationEvent, PauseContext, PauseEvent, PauseNameKey, PauseScreen,
-  PauseSection, PauseState, RowCell, RowSegment, SlotAssignments,
+  PauseSection, PauseState, RowCell, RowSegment, SlotAssignments, SlotLayout, SlotPlacement,
 };

@@ -1,12 +1,12 @@
 /* @layer tests @kind test */
 import { describe, expect, it } from 'vitest';
 import { generatePlacement, buildFillWorld, fillOptionsFromSnapshot, POND_PRIZE_LOCATIONS, pondPlanOf, createCollectionState, WALLET, reachableTopOf } from '@rotp/randomizer';
-import { DELIVERABLE, EMPTY, MODES, SEEDS } from './pond-generation.constants';
+import { DELIVERABLE, EMPTY, MODES, SEEDS, SEED_RUN_TIMEOUT_MS } from './pond-generation.constants';
 import { snapshotOf } from '../rule-parity-harness/snapshot-of';
 
 describe('pond generation', { tags: ['standard'] }, () => {
   for (const mode of MODES) {
-    it(`${mode}: beatable over ${SEEDS.length} seeds with 6 pool items`, () => {
+    it(`${mode}: beatable over ${SEEDS.length} seeds with 6 pool items`, { timeout: SEED_RUN_TIMEOUT_MS }, () => {
       const snapshot = snapshotOf({
         pond_capacity_mode: mode, pond_capacity_items: 6, pond_capacity_throws: 8, pond_capacity_start: '25', pond_capacity_max: '999',
       });

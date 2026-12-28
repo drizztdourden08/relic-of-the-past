@@ -1423,6 +1423,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:export.seedText.description': Record<never, never>;
     'randomizer:export.preRolled.description': Record<never, never>;
     'randomizer:lobby.code.placeholder': Record<never, never>;
+    'randomizer:streamer.hidden': Record<never, never>;
+    'randomizer:streamer.seedHidden': Record<never, never>;
     'brock-app:errors.page': Record<never, never>;
     'brock-app:errors.reload': Record<never, never>;
     'brock-app:errors.home': Record<never, never>;
@@ -5140,6 +5142,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
     'hud-editor:layout.name.bottom-right': Record<never, never>;
+    'hud-editor:layout.name.modern-stream': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
     'hud-editor:preset-bar.meta.custom': Record<never, never>;
     'hud-editor:editor-toolbar.text.into': { target: string | number };

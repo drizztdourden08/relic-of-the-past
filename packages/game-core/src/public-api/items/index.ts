@@ -5,6 +5,7 @@ export { isFollowerActive } from '../../follower-state';
 export { clearGearIcons } from '../../gear-icons/clear-gear-icons';
 export { GEAR_ICONS_MEMFS_PATH } from '../../gear-icons/gear-icons.constants';
 export type { GearTiers } from '../../gear-ownership/gear-ownership.type';
+export { keepOwnedGear } from '../../gear-ownership/keep-owned-gear';
 export { ownedMax } from '../../gear-ownership/owned-max';
 export { itemPowerState } from '../../item-power/item-power-state';
 export { itemPowerWordOf } from '../../item-power/item-power-word-of';

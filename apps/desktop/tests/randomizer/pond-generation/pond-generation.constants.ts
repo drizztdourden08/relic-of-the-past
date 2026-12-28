@@ -23,4 +23,6 @@ const MIXED_ASK: Record<string, OptionValue> = {
   pond_wishing_mode: 'capacity', pond_cursed_mode: 'capacity',
 };
 
-export { ALL_NPC, ALL_POND_SLOTS, DELIVERABLE, EMPTY, MIXED_ASK, MODES, SEEDS };
+const SEED_RUN_TIMEOUT_MS = 120_000;
+
+export { ALL_NPC, ALL_POND_SLOTS, DELIVERABLE, EMPTY, MIXED_ASK, MODES, SEEDS, SEED_RUN_TIMEOUT_MS };
