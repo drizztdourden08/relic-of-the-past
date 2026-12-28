@@ -182,6 +182,7 @@
   "setting.hideSpaceBeyondWalls": "verbergen, zwart, achtergrond, huis, grot, binnen, muur, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
   "setting.clearOldRoomEnemies": "vijanden, kamer, deur, overgang, wissen, verdwijnen, kapotte graphics, blokken, Clear Enemies Between Rooms, enemy enemies room door transition scroll scrambled garbled glitch blocks sprite graphics clear disappear",
   "setting.linkSprite": "veranderen, aangepast, eigen, personage, uiterlijk, Link, kostuum, Player Sprite, player sprite character appearance custom zspr",
+  "setting.spriteReplacement": "pakketten, personen, vijanden, bazen, vervangen, deur, Sprite packs, sprite packs people enemies bosses items room doorway replace custom art rspr",
   "screen.game.picture": "beeldsnelheid, FPS, verticale synchronisatie, resolutie, scherm, breedbeeld, breed scherm, beeldverhouding, schermverhouding, Picture, picture widescreen aspect ratio fps vsync",
   "setting.extendedRendering": "uitbreiden, groter beeld, hoog, ultrabreed, breedbeeld, breed scherm, beeldverhouding, schermverhouding, Extended Rendering, widescreen wide tall ultrawide extended aspect ratio ppu resolution vanilla",
   "setting.linearWorldTilemap": "bovenwereld, tegels, geheugen, ultrabreed, breedbeeld, breed scherm, Linear World Tilemap, linear tilemap world bg wrap 21:9 ultrawide memory overworld",

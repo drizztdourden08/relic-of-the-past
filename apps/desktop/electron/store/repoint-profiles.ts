@@ -4,7 +4,7 @@ import { getUserDataPath, readJsonFile, writeJsonFile } from '@drizztdourden08/b
 import type { Profile } from '@drizztdourden08/brock-core/storage';
 import { hudPackLayoutId, repointHudLayout } from '@rotp/packs';
 import { storeFiles } from './store-files';
-import type { SelectedPack } from './repoint-profiles.type';
+import type { PackList, SelectedPack } from './repoint-profiles.type';
 
 const profileFile = (id: string): string => getUserDataPath('profiles', id, 'profile.json');
 
@@ -25,12 +25,12 @@ const save = async (profile: Profile): Promise<boolean> => {
   return true;
 };
 
-const repointNames = (profile: Profile, installedName: string, replacement: string | null): Promise<boolean> => {
-  const packs = profile.namePacks ?? [];
+const repointList = (profile: Profile, list: PackList, installedName: string, replacement: string | null): Promise<boolean> => {
+  const packs = profile[list] ?? [];
   if (!packs.includes(installedName)) return Promise.resolve(false);
-  const swap = replacement === null ? [] : [replacement];
+  const swap = replacement === null || packs.includes(replacement) ? [] : [replacement];
   const next = packs.flatMap((id) => (id === installedName ? swap : [id]));
-  return save({ ...profile, namePacks: next.length > 0 ? next : undefined });
+  return save({ ...profile, [list]: next.length > 0 ? next : undefined });
 };
 
 const repointSprite = async (profile: Profile, installedName: string, replacement: string | null): Promise<boolean> => {
@@ -53,7 +53,8 @@ const repointOne = (profile: Profile, pack: SelectedPack, replacement: string | 
   if (kind === 'language') {
     return profile.language === installedName ? save({ ...profile, language: value }) : Promise.resolve(false);
   }
-  if (kind === 'names') return repointNames(profile, installedName, replacement);
+  if (kind === 'names') return repointList(profile, 'namePacks', installedName, replacement);
+  if (kind === 'sprites') return repointList(profile, 'spritePacks', installedName, replacement);
   if (kind === 'hud') return repointHud(profile, installedName, replacement);
   return repointSprite(profile, installedName, replacement);
 };

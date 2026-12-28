@@ -256,6 +256,7 @@
   "settings-sections.label.ja-file-select-style": "日本版のファイル選択スタイル",
   "settings-sections.label.linear-filtering": "リニアフィルタリング",
   "settings-sections.label.link-sprite": "リンクのスプライト",
+  "settings-sections.label.sprite-replacement": "スプライトパック",
   "settings-sections.label.map-on-select": "セレクトでマップ",
   "settings-sections.label.master-volume": "マスター音量",
   "settings-sections.label.mirror-to-darkworld": "鏡で闇の世界へ",

@@ -182,6 +182,7 @@
   "setting.hideSpaceBeyondWalls": "dölja, svart, bakgrund, hus, grotta, inomhus, vägg, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
   "setting.clearOldRoomEnemies": "fiender, rum, dörr, övergång, ta bort, försvinna, trasig grafik, block, Clear Enemies Between Rooms, enemy enemies room door transition scroll scrambled garbled glitch blocks sprite graphics clear disappear",
   "setting.linkSprite": "ändra, byta, egen, figur, utseende, Link, dräkt, Player Sprite, player sprite character appearance custom zspr",
+  "setting.spriteReplacement": "paket, personer, fiender, bossar, ersätta, dörr, Sprite packs, sprite packs people enemies bosses items room doorway replace custom art rspr",
   "screen.game.picture": "bildfrekvens, FPS, vertikal synk, upplösning, skärm, bredbild, bred skärm, widescreen, bildformat, bildförhållande, Picture, picture widescreen aspect ratio fps vsync",
   "setting.extendedRendering": "utöka, större bild, hög, ultrabred, bredbild, bred skärm, widescreen, bildformat, bildförhållande, Extended Rendering, widescreen wide tall ultrawide extended aspect ratio ppu resolution vanilla",
   "setting.linearWorldTilemap": "övervärlden, brickor, minne, ultrabred, bredbild, bred skärm, widescreen, Linear World Tilemap, linear tilemap world bg wrap 21:9 ultrawide memory overworld",

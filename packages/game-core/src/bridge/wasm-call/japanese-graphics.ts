@@ -1,15 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import type { ScreenTable } from '@rotp/asset-extraction';
 import type { EmscriptenModule } from '../../types';
+import { pushBytes } from './push-bytes';
 
-const pushOne = (mod: EmscriptenModule, table: ScreenTable): boolean => {
-  const ptr = mod.ccall('malloc', 'number', ['number'], [table.bytes.length]);
-  if (ptr === 0) return false;
-  mod.HEAPU8.set(table.bytes, ptr);
-  const taken = mod.ccall('WasmSetJapaneseGraphic', 'number', ['number', 'number', 'number'], [table.id, ptr, table.bytes.length]);
-  mod.ccall('free', null, ['number'], [ptr]);
-  return taken === 1;
-};
+const pushOne = (mod: EmscriptenModule, { id, bytes }: ScreenTable): boolean => pushBytes(mod, 'WasmSetJapaneseGraphic', bytes, id);
 
 const pushJapaneseGraphics = (mod: EmscriptenModule, tables: readonly ScreenTable[]): number[] => {
   mod.ccall('WasmClearJapaneseGraphics', null, [], []);

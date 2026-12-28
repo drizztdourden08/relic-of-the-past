@@ -1,0 +1,21 @@
+/* @layer bridge-wasm @kind constants */
+const ROOM_PATCH_GATE_WORD = 4;
+
+const ROOM_PATCH_GATE_BIT = 30;
+
+const ROOM_PATCH_GATE_MASK = (1 << ROOM_PATCH_GATE_BIT) >>> 0;
+
+const ROOM_PATCH_PIECE_BYTES = 6;
+
+const ROOM_PATCH_MAX_PIECES = 64;
+
+const ROOM_PATCH_SIDES = { south: 1 } as const;
+
+const ROOM_PATCH_DOOR_POSITIONS = 12;
+
+const ROOM_PATCH_PROBE = { pieces: 0, uploads: 1, gateOpen: 2, roomPatched: 3 } as const;
+
+export {
+  ROOM_PATCH_DOOR_POSITIONS, ROOM_PATCH_GATE_BIT, ROOM_PATCH_GATE_MASK, ROOM_PATCH_GATE_WORD, ROOM_PATCH_MAX_PIECES,
+  ROOM_PATCH_PIECE_BYTES, ROOM_PATCH_PROBE, ROOM_PATCH_SIDES,
+};

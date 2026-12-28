@@ -70,6 +70,7 @@ static void WriteReceiptOam(int k, int grant, PrepOamCoordsRet *info, int x_adj,
   if (ext == 0)
     SetOamHelper0(oam + 1, x, y + 8, (uint8)(art + SPRITE_ART_ROW_STRIDE), flags, 0);
   GameHook_ForeignIconWorldOam((uint8)grant, oam, oam + (ext == 0 ? 2 : 1));
+  GameHook_ReplaceWorldItemOam((uint8)grant, oam, oam + (ext == 0 ? 2 : 1));
   if (fits && (sprite_flags3[k] & 0x10))
     SpriteDraw_Shadow(k, info);
 }
