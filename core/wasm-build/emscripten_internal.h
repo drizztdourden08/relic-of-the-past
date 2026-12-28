@@ -18,6 +18,7 @@ extern SDL_Window *g_window;
 
 // ── Extended view sizing (defined in emscripten_view.c) ──
 void ApplyExtendedView(void);
+void ApplyRenderFlags(int flags);
 extern int g_ppu_render_flags;
 
 // ── Input (defined in emscripten_main.c) ──

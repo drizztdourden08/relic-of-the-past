@@ -95,3 +95,13 @@ void WasmSetExtendedAspect(int extra_cols, int extra_rows) {
   if (g_snes_width != old_w || g_snes_height != old_h)
     ResizeDisplay();
 }
+
+void ApplyRenderFlags(int flags) {
+  int previous = g_ppu_render_flags;
+  flags &= ~kPpuRenderFlags_Height240;
+  if (g_config.extend_y)
+    flags |= kPpuRenderFlags_Height240;
+  g_ppu_render_flags = flags;
+  if ((previous ^ flags) & kPpuRenderFlags_4x4Mode7)
+    SdlRenderer_Resize();
+}

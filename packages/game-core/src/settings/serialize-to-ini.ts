@@ -59,8 +59,8 @@ ExtendedAspectRatio = ${aspectValue}
 [Graphics]
 WindowSize = Auto
 NewRenderer = ${boolToIni(settings.newRenderer)}
-EnhancedMode7 = ${boolToIni(settings.enhancedMode7)}
-NoSpriteLimits = ${boolToIni(settings.noSpriteLimits)}
+EnhancedMode7 = ${boolToIni(!settings.vanillaSafe && settings.enhancedMode7)}
+NoSpriteLimits = ${boolToIni(!settings.vanillaSafe && settings.noSpriteLimits)}
 LinearFiltering = ${boolToIni(settings.linearFiltering && !settings.pixelPerfect)}
 DimFlashes = ${boolToIni(settings.dimFlashes)}
 ${linkGraphicsIni}
