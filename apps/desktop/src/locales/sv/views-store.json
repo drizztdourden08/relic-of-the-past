@@ -42,5 +42,6 @@
   "screen.group.mine": "På den här datorn",
   "kind.names": "Namnpaket",
   "unavailable": "Hookshop finns inte i den här versionen av appen.",
-  "kind.hud": "HUD-paket"
+  "kind.hud": "HUD-paket",
+  "kind.sprites": "Sprite-paket"
 }

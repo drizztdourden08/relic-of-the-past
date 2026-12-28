@@ -1,11 +1,14 @@
 /* @layer shared-storage @kind types */
 import type { BasedOn } from '@rotp/game-data';
 
+type SpriteCredit = { name: string; pack: string; license: string };
+
 type SpriteReplacement = {
   target: string;
   sheet?: string;
   cells: string[];
   palettes: Record<string, string[]>;
+  credit?: SpriteCredit;
 };
 
 type SpritePackManifest = {
@@ -25,4 +28,4 @@ type SpritePackManifest = {
 
 type SpritePackMeta = Pick<SpritePackManifest, 'id' | 'name' | 'author' | 'version' | 'license' | 'description'>;
 
-export type { SpritePackManifest, SpritePackMeta, SpriteReplacement };
+export type { SpriteCredit, SpritePackManifest, SpritePackMeta, SpriteReplacement };

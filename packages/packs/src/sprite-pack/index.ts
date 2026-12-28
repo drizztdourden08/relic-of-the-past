@@ -1,5 +1,16 @@
 /* @layer package @kind barrel */
-export type { PackageClash, PackageCredit, PackagePick, PackagePlan, PackageRefusal } from './build-package/build-package.type';
+export { readSpritePack } from './archive/read-sprite-pack';
+export { writeSpritePack } from './archive/write-sprite-pack';
+export { buildPackage } from './build-package/build-package';
+export type {
+  PackageClash, PackageCredit, PackageInput, PackagePick, PackagePlan, PackageRefusal, PackageRequest, PackageResult,
+} from './build-package/build-package.type';
+export { planPackage } from './build-package/plan-package';
+export { buildSpriteTable } from './build-table/build-sprite-table';
+export type {
+  BuiltSpriteTable, OrderedSpritePack, PlaceOfScreen, SpriteTableInput, TableSprite,
+} from './build-table/build-table.type';
+export { placeOfScreen } from './build-table/place-of-screen';
 export {
   BXEL_ENTRIES, BXEL_FILE_EXTENSION, BXEL_FORMAT_VERSION, BXEL_ID_ALPHABET, BXEL_ID_PREFIX, BXEL_LINK_FILE, BXEL_LINK_FORMAT,
   BXEL_LINK_VERSION, BXEL_MIMETYPE, BXEL_NAME_RE,
@@ -8,4 +19,21 @@ export type { BxelFacing, BxelFile, BxelFrame, BxelPose } from './bxel/bxel-file
 export type {
   BxelLink, BxelLinkFile, BxelLinkFrame, BxelLinkPalette, BxelLinkPose, BxelRefusal, BxelRefusalReason, BxelReturn,
 } from './bxel/bxel-link.type';
+export { checkSpritePack } from './check/check-sprite-pack';
+export { creditOfSprite } from './check/credit-of-sprite';
+export type {
+  CheckedCell, CheckedSprite, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
+} from './check/sprite-check.type';
+export { decodePng } from './png/decode-png';
+export { encodePng } from './png/encode-png';
+export type { PictureSize, RgbaPicture } from './png/png.type';
+export { SpritePackError } from './problem/sprite-pack-error';
+export type { SpritePackProblem } from './problem/sprite-pack-problem.type';
+export { SPRITE_CELL_SIZE, SPRITE_SHEET_WIDTH } from './sprite-pack.constants';
 export type { SpritePackContent, SpritePackEntry } from './sprite-pack.type';
+export { duplicateSpritePack } from './store/duplicate-sprite-pack';
+export { getSpritePack } from './store/get-sprite-pack';
+export { importSpritePack } from './store/import-sprite-pack';
+export { listSpritePacks } from './store/list-sprite-packs';
+export { removeSpritePack } from './store/remove-sprite-pack';
+export { saveSpritePack } from './store/save-sprite-pack';

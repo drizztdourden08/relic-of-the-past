@@ -1,4 +1,8 @@
 /* @layer shared-storage @kind types */
+import type { SpritePackMeta } from '@rotp/hub-contracts';
+import type { OrderedSpritePack } from '../build-table/build-table.type';
+import type { SpritePackContent } from '../sprite-pack.type';
+
 type PackagePick = { packId: string; target: string };
 
 type PackageClash = { target: string; packIds: string[] };
@@ -14,4 +18,14 @@ type PackagePlan = {
   refused: PackageRefusal[];
 };
 
-export type { PackageClash, PackageCredit, PackagePick, PackagePlan, PackageRefusal };
+type PackageInput = {
+  packs: readonly OrderedSpritePack[];
+  answers?: readonly PackagePick[];
+  targets?: readonly string[];
+};
+
+type PackageResult = { ok: true; plan: PackagePlan; content: SpritePackContent } | { ok: false; plan: PackagePlan };
+
+type PackageRequest = PackageInput & { meta: SpritePackMeta };
+
+export type { PackageClash, PackageCredit, PackageInput, PackagePick, PackagePlan, PackageRefusal, PackageRequest, PackageResult };

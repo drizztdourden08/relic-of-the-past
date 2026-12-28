@@ -1,5 +1,6 @@
 /* @layer shared-storage @kind logic */
 import { isRecord } from '../validation/is-record';
+import { isSpriteCredit } from './is-sprite-credit';
 import {
   MAX_REPLACEMENT_CELLS, MAX_REPLACEMENT_PALETTES, SPRITE_COLOR_RE, SPRITE_PALETTE_COLORS, SPRITE_PART_KEY_RE, SPRITE_SHEET_RE,
   SPRITE_TARGET_RE,
@@ -23,9 +24,10 @@ const isCellList = (value: unknown): boolean =>
 
 const isSpriteReplacement = (value: unknown): value is SpriteReplacement => {
   if (!isRecord(value)) return false;
-  const { target, sheet, cells, palettes } = value;
+  const { target, sheet, cells, palettes, credit } = value;
   const drawn = sheet === undefined ? Array.isArray(cells) && cells.length === 0 : matches(sheet, SPRITE_SHEET_RE);
-  return matches(target, SPRITE_TARGET_RE) && drawn && isCellList(cells) && isPaletteMap(palettes);
+  const credited = credit === undefined || isSpriteCredit(credit);
+  return matches(target, SPRITE_TARGET_RE) && drawn && credited && isCellList(cells) && isPaletteMap(palettes);
 };
 
 export { isSpriteReplacement };
