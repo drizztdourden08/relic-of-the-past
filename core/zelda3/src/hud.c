@@ -4,6 +4,7 @@
 #include "variables.h"
 #include "messaging.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 
 uint8 g_hud_hide_mask;
 uint8 g_pause_hide_mask;
@@ -1068,6 +1069,7 @@ void Hud_DrawAbilityBox() {  // 8de6b6
 }
 
 void Hud_DrawProgressIcons() {  // 8de9c8
+  if (GbaAlttp_DrawSwordPanel(uvram_screen.row[0].col + (kNewStyleInventory ? HUDXY(22, 11) : HUDXY(21, 11)))) return;
   if (sram_progress_indicator < 3)
     Hud_DrawProgressIcons_Pendants();
   else

@@ -29,6 +29,7 @@ export {
 } from './hosted-sprite-source';
 export { extractDarkLinkRecord } from './dark-link-source';
 export { extractAltarSwordRecord } from './altar-sword-source';
+export { extractMenuPartsRecord } from './menu-parts-source';
 export { extractAddedFallingPath } from './overlord-source';
 export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
 export { extractShieldShop } from './shop-source';

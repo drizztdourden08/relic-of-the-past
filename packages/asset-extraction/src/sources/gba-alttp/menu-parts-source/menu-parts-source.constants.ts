@@ -1,0 +1,16 @@
+/* @layer shared-asset-extraction @kind constants */
+const MENU_PARTS_SHEET = 0x0827c5cc;
+const MENU_PARTS_SHEET_TILES = [0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x6e, 0x6f, 0x7e, 0x7f];
+const MENU_PARTS_TILE_BYTES = 32;
+const MENU_PARTS_LAST_COLOURS = 0x083bf7da;
+const MENU_PARTS_COLOUR_BYTES = 6;
+const MENU_PARTS_SHADES = [0, 1, 2, 3, 3, 1, 2, 1, 3, 3, 3, 3, 3, 3, 3, 3];
+
+export {
+  MENU_PARTS_COLOUR_BYTES,
+  MENU_PARTS_LAST_COLOURS,
+  MENU_PARTS_SHADES,
+  MENU_PARTS_SHEET,
+  MENU_PARTS_SHEET_TILES,
+  MENU_PARTS_TILE_BYTES,
+};
