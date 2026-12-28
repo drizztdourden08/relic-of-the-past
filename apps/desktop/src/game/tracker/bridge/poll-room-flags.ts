@@ -3,7 +3,7 @@ import type { CheckId } from '@rotp/game-data';
 import { getModule, wasStateJustLoaded } from '@rotp/game-core';
 import { log } from '../../../log-bus';
 import { useGameUIStore } from '@app/stores/game-ui-store';
-import { keepPossessionProven, readCompletedChecks, setsEqual, pollEventStatus, trackerState } from '@rotp/navigation';
+import { keepPossessionProven, readCompletedChecks, setsEqual, pollEventStatus, takeRetakenChecks, trackerState } from '@rotp/navigation';
 import { isSeedArmed } from '@rotp/randomizer';
 import { notifyListeners } from './notify-listeners';
 import { FRESH_LOAD_MS } from './poll-room-flags.constants';
@@ -25,6 +25,8 @@ const pollRoomFlags = (force = false): void => {
     if (!read) return;
     const newCompleted = heldChecks(read, force);
     pollEventStatus(mod);
+    const retaken = takeRetakenChecks();
+    if (retaken.length > 0) notifyListeners(trackerState.checksRetakenListeners, retaken);
 
     if (force || !setsEqual(trackerState.currentCompletedChecks, newCompleted)) {
       log.app(`[Tracker] Completed checks: ${newCompleted.size} (was ${trackerState.currentCompletedChecks.size})`);

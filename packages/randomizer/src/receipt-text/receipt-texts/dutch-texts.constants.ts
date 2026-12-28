@@ -22,6 +22,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
     sentItem: 'Verstuurd naar {player}: {item}!',
     sentAlone: 'Verstuurd naar {player}!',
     anotherPlayer: 'een andere speler',
+    anotherSender: 'Een andere speler',
   },
   flavours: {
     'small-key': {

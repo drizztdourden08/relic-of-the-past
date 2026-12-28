@@ -13,6 +13,7 @@ export { resolveFunctionMappingIcon } from '@rotp/input-mapping';
 export {
   onItemReceived,
   onInventoryChanged,
+  onChecksRetaken,
   onCompletedChecksChanged,
   getCurrentInventory,
   getCompletedChecks,

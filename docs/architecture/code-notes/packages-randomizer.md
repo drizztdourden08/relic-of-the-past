@@ -724,7 +724,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/client/received-batch-order.ts
 
-- The server sorts a collect or a release by item id, which puts every wallet and bag upgrade at the end, after the rupees, bombs and arrows they would have held. Capacity upgrades go first, so the ammunition and rupees of the same batch land in a bag or wallet that can hold them. Within each group, the server's own order stands.
+- The server sorts a collect or a release by item id, which puts every wallet and bag upgrade at the end, after the rupees, bombs and arrows they would have held. Capacity upgrades go first, so the ammunition and rupees of the same batch land in a bag or wallet that can hold them. Within each group, the server's own order stands. An upgrade handed over this way sits past the saved index, so the save counts it (`ap-taken-ahead`, SRM_AP_TAKEN_AHEAD): a reload in the middle of a batch takes the first that many upgrades of the list as held already (`apps/desktop/src/randomizer/rotp-randomizer/taken-ahead`).
 - `index` is the item's position in the server's received list.
 
 ## packages/randomizer/src/client/received-cursor/

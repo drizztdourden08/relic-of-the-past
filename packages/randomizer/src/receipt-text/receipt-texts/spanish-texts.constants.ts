@@ -23,6 +23,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     sentItem: 'Enviado a {player}: {item}.',
     sentAlone: 'Enviado a {player}.',
     anotherPlayer: 'otro jugador',
+    anotherSender: 'Otro jugador',
   },
   flavours: {
     'small-key': {

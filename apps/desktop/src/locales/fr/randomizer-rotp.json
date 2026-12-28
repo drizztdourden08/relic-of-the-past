@@ -170,6 +170,7 @@
   "check-kind.shop-slot": "Emplacement de boutique",
   "check-kind.pond-slot": "Emplacement de bassin",
   "notice.item-received": "{item} reçu de la part de {player}",
+  "notice.item-received-server": "{item} reçu de la part du serveur",
   "notice.item-sent": "{item} envoyé à {player}",
   "notice.own-check": "Vous avez trouvé votre objet : {item}",
   "notice.other-found": "{player} a trouvé son objet : {item}",

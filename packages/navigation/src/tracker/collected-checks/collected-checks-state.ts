@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { CheckId } from '@rotp/game-data';
+import type { CollectedChecksState } from './collected-checks-state.type';
 
-const collectedChecksState: { collected: Set<CheckId> } = { collected: new Set<CheckId>() };
+const collectedChecksState: CollectedChecksState = { collected: new Set(), inSave: new Set(), settled: null };
 
 export { collectedChecksState };

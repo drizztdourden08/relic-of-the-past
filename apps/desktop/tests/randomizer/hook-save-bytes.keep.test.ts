@@ -35,6 +35,7 @@ const CLAIMS: ReadonlyArray<readonly [string, string]> = [
   ['SRM_AP_ROOM_HASH', 'SRM_AP_ROOM_HASH_COUNT'],
   ['SRM_GEAR_OWNED', 'SRM_GEAR_OWNED_COUNT'],
   ['SRM_SHARED_SLOTS', ''],
+  ['SRM_AP_TAKEN_AHEAD', ''],
   ['SRM_FOUR_SWORD_PARTS', ''],
   ['SRM_PALACE_DONE', ''],
 ];

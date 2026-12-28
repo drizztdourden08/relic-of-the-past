@@ -29,6 +29,7 @@ const JAPANESE_TEXTS: TranslatedTexts = {
     sentItem: '{player}に {item}を おくった!',
     sentAlone: '{player}に おくった!',
     anotherPlayer: 'ほかの プレイヤー',
+    anotherSender: 'ほかの プレイヤー',
   },
   flavours: JAPANESE_FLAVOURS,
   capacity: {

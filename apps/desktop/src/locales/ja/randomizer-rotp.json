@@ -170,6 +170,7 @@
   "check-kind.shop-slot": "お店の棚",
   "check-kind.pond-slot": "泉の枠",
   "notice.item-received": "{player}から{item}を受け取った",
+  "notice.item-received-server": "サーバーから{item}を受け取った",
   "notice.item-sent": "{item}を{player}に送った",
   "notice.own-check": "自分の{item}を見つけた",
   "notice.other-found": "{player}が自分の{item}を見つけた",

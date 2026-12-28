@@ -10,7 +10,7 @@ import { armSessionFromPlacement } from '@app/game/randomizer-client/session-sta
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
 import { rotpApForeignHooks } from './rotp-ap-foreign';
-import { rotpApServerGrants } from './rotp-ap-server-grants';
+import { rotpApGrantedInWorld } from './rotp-ap-granted-in-world';
 
 const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
   apply: async (placement, ctx) => {
@@ -28,7 +28,7 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
     }
     scoutedTextsState.active = armed.receiptTexts;
     const seed = armedSeedOf({ ...armed, pollEntries: [...armed.pollEntries, ...baselineEntriesOf(armed.plan)] });
-    return { ok: true, armed: { ...seed, serverGrants: rotpApServerGrants(armed.plan) } };
+    return { ok: true, armed: { ...seed, serverGrants: rotpApGrantedInWorld(armed.plan) } };
   },
   revert: disarmSession,
 };
