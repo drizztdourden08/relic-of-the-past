@@ -2241,7 +2241,7 @@ Which rows of the dataset a seed fills, read off the record and nothing else. A 
 
 - What a seed changes in the game besides the items: the dig spot of the Flute and the rules of the Digging Game. Each one is drawn from the seed text and its own option, with its own rng stream, so no item placement moves.
 - `seedTwistsOf` is the only place that draws them. A local seed calls it in `finishPlacement` and an online slot in `scoutsToPlacement`, so the same seed and options give the same result in a local seed, an Archipelago room and an Archipelia room. That is a standing rule for every randomizer change.
-- A new option of this kind (the hint options, for example) adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
+- A new option of this kind adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The hint option is not of this kind: its result depends on where the items of every world are, so the world package writes it (`world/telepathic-hints/`). The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
 - A field is present only when its option is on, so a seed without the options is the same as one made before they existed.
 
 ## packages/randomizer/src/world/shops/shop-list-name.ts
@@ -2363,6 +2363,15 @@ Which recorded event each of the game's story gates reads, and what the count ga
 ## packages/randomizer/src/world/story-gates/story-gates.constants.ts
 
 The default story gates: the story as the game tells it. The scenes read their recorded event, the counts are the original numbers. A snapshot with no row reads the same way.
+
+## packages/randomizer/src/world/telepathic-hints/
+
+- The lines the telepathic tiles tell when `hints` is `on` or `full`, drawn from the seed after the fill. The draw has its own rng stream and reads the finished placement, so no item of a seed moves. The placement carries `telepathicHints` only when the option is not `off`.
+- The counts are those of the Archipelago world without an entrance shuffle. There are 20 spots: 15 tiles, the talking tree of room 0x11a and the four storytellers who ask for 20 rupees (two in room 0x10e, one each in rooms 0x112 and 0x114). Five spots name what an awkward check holds, eight (`on`) or the rest (`full`) name where an item of the player is, and what is left gets a filler line that is never told twice. The sign north of the house says which mode the seed has.
+- A hint names an item that counts for progression, a mail, or a dungeon key when that key can leave its vanilla chest. A check whose item is locked in place is told last.
+- A message id is the index of the vanilla line in the dialogue table. `telepathic_hints.c` answers that index with the line the host armed, and the vanilla index stays in RAM. Both storytellers of room 0x10e ask for line 257 in the vendored core, where the cartridge gives the left one line 255. With hints armed the left half of the room answers with the hint of 255, so no hint is lost.
+- An online seed tells the same hints. A client knows what its own checks hold and not where its items are in other worlds, so the Archipelago world writes the list. `hintPlanOfSeed` draws what does not depend on the placement (the spots, the awkward places, the count and the names of the hinted items, the filler order) with the stream and the first two draws of the local generator, and the player file carries it as `pre_rolled.hints`. `hints.py` of the world package fills it in after the fill and writes `telepathic_hints` into the slot data. `parseTelepathicHints` reads it, `onlineHintsOf` keeps the hints whose places the placement holds, and a slot without the key keeps the game's own text.
+- An online hint has two shapes a local seed never has: `foreign` on a `place` or `pair` hint (the item belongs to another player) and the `far` kind (an item of this player in another world, with the Archipelago name of the place). A player's name is cut at 16 characters, and a word longer than 16 characters in a name from another game is cut with three dots, so no row of the text box passes its 164 pixels. `shownPlayerOf` hides the names while Streamer Mode is on. The hint list is never logged.
 
 ## packages/randomizer/src/world/update-reachable-regions.ts
 

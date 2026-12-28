@@ -6,7 +6,7 @@ import { setSessionReceiptMessages } from '../session-dialogue';
 import { getCompletedChecks, onCompletedChecksChanged } from '../tracker';
 import { firedLocations, onFiredLocation } from './override-fire-registry';
 import { itemAt } from '@app/checked-access';
-import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { onStreamerModeChanged } from '@app/hooks/on-streamer-mode-changed';
 import type { CheckId } from '@rotp/game-data';
 
 const completedKeysOf = (checks: ReadonlySet<CheckId>): Set<LocationKey> =>
@@ -38,14 +38,11 @@ const startSessionReceiptTexts = (
       log.randomizer(`${tag} Receipt text: refresh refused, the previous lines stand`, 'warn');
       return;
     }
-    log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed for the tracker's new counts`);
+    log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed`);
   };
-  const unsubscribeChecks = onCompletedChecksChanged(refresh);
-  const unsubscribeFired = onFiredLocation(() => refresh(getCompletedChecks()));
-  const unsubscribeStreamer = useHudSettingsStore.subscribe(({ streamer }, previous) => {
-    if (streamer !== previous.streamer) refresh(getCompletedChecks());
-  });
-  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); unsubscribeStreamer(); };
+  const refreshNow = (): void => refresh(getCompletedChecks());
+  const unsubscribes = [onCompletedChecksChanged(refresh), onFiredLocation(refreshNow), onStreamerModeChanged(refreshNow)];
+  const stop = (): void => { for (const unsubscribe of unsubscribes) unsubscribe(); };
 
   const idAt = (index: number | undefined): number | undefined =>
     (messageIds !== null && index !== undefined ? messageIds[index] : undefined);
@@ -74,6 +71,8 @@ const startSessionReceiptTexts = (
       const idOf = (index: number | undefined): number => (index !== undefined ? idOrNative(index) : -1);
       return { askMessageId: idOf(at?.ask), refuseMessageId: idOf(at?.refuse), awardMessageId: idOf(at?.award) };
     },
+    hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index }) =>
+      ({ vanillaId, messageId: itemAt(messageIds, index) })),
     stop,
   };
 };

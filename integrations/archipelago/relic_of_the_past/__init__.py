@@ -11,6 +11,7 @@ from worlds.AutoWorld import WebWorld, World
 
 from .data import GAME, GOAL_EVENT, REGIONS, WORLD_VERSION
 from .dungeon_fill import prefill
+from .hints import telepathic_hints
 from .items import ITEM_NAME_TO_ID, KEY_BY_NAME, RotpItem, make_event_item, make_item, name_of_item
 from .locations import LOCATION_BY_KEY, LOCATION_NAME_TO_ID
 from .model import model_of, slot_pre_rolled
@@ -130,7 +131,7 @@ class RotpWorld(World):
 
     def fill_slot_data(self) -> dict:
         readings = self.model["readings"]
-        return {
+        slot_data = {
             "worldVersion": WORLD_VERSION,
             "seed": self.options.seed_text.value,
             "options": self.model["options"],
@@ -138,3 +139,7 @@ class RotpWorld(World):
             "preRolled": slot_pre_rolled(self),
             "deathLink": bool(self.options.death_link.value),
         }
+        hints = telepathic_hints(self)
+        if hints is not None:
+            slot_data["telepathic_hints"] = hints
+        return slot_data

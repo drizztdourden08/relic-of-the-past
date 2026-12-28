@@ -76,8 +76,20 @@ interface CheckCardProps {
   now?: boolean;
 }
 
-interface CheckListProps {
-  checks: readonly CheckRecord[];
+interface CheckEntry {
+  key: string;
+  check: CheckRecord;
+  item?: ItemId;
+}
+
+interface CheckRow {
+  key: string;
+  entries: readonly CheckEntry[];
+}
+
+interface CheckRowViewProps {
+  row: CheckRow;
+  columns: number;
   statuses: ReadonlyMap<string, CheckStatus>;
   eventStatus?: ReadonlyMap<string, boolean>;
   viewMode: ViewMode;
@@ -140,9 +152,21 @@ interface TrackerGroupTreeProps {
   onToggleGroup?: (key: string) => void;
 }
 
-interface CheckBatch {
-  key: string;
-  checks: readonly CheckRecord[];
+interface TrackerShape {
+  narrow: boolean;
+  short: boolean;
+  columns: number;
+}
+
+interface GroupCountsProps {
+  stats: GroupNode['stats'];
+  short: boolean;
+}
+
+interface GroupNodeLook {
+  labelOf: (node: GroupNode) => string;
+  metaOf: (node: GroupNode) => ReactNode;
+  rowsOf: (checks: readonly CheckRecord[]) => readonly CheckRow[];
 }
 
 interface TrackerSummaryProps {
@@ -153,7 +177,7 @@ interface TrackerSummaryProps {
 }
 
 export type {
-  CheckBatch, CheckCardProps, CheckListProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, NowPillProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
-  TrackerLogicTogglesProps, TrackerPanels, TrackerSummaryProps, ViewMode,
+  CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
+  FilterSearchProps, GroupCountsProps, GroupNodeLook, NowPillProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
+  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
 };

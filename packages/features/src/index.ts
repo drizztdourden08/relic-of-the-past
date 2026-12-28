@@ -2,6 +2,7 @@
 export { ONLINE_NOTICE_KINDS } from './archipelago/online-notice-settings/online-notice-kinds.constants';
 export type { OnlineNoticeKind, OnlineNoticeSettingKey, OnlineNoticeSettings } from './archipelago/online-notice-settings/online-notice-settings.type';
 export { BUNDLE_FIXES } from './bundle-fixes.constants';
+export { CUT_CONTENT_KEYS } from './cut-content/cut-content-keys.constants';
 export { CHEAT_ACTIONS, DEFAULT_FUNCTION_MAPPINGS, FUNCTION_ACTION_LABELS, SHORTCUT_ACTIONS } from './controls/functions/functions.constants';
 export type { FunctionAction, FunctionMapping } from './controls/functions/functions.type';
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
@@ -22,6 +23,7 @@ export { suggestionsFor } from './resolve-features/suggestions-for';
 export { resolveGates } from './resolve-gates';
 export type { ControlSchemeId, RemapResult } from './scheme/remap.type';
 export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
+export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
 export type {
   DynamicStick, FixedStick, MovementType, OrientationLayout, SnapCell, TouchButton, TouchButtonForm,
