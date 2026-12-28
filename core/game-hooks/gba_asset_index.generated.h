@@ -47,6 +47,7 @@ enum {
   kGbaAssetRoomTileAttributes,  // kGbaPalaceRoomTileAttributes: Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.
   kGbaAssetRoomBgGfxPatches,  // kGbaPalaceRoomBgGfxPatches: Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.
   kGbaAssetRoomSpritePalettes,  // kGbaPalaceRoomSpritePalettes: Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.
+  kGbaAssetEnding,  // kGbaPalaceEnding: The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.
   kGbaAlttpAssetCount,
 };
 // clang-format on

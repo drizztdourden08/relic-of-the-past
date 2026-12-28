@@ -123,4 +123,12 @@ void GbaAlttp_ApplyRoomSpriteRows(const uint8 *background);
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 
+// The cartridge's own ending after the last boss of the extra dungeon (gba_ending.c).
+// PlaysAfterWin is the one place that decides what the win leads to: the ending in a normal
+// file, nothing more in a randomizer file. Run is the credits module's hook; false leaves the
+// frame to the engine.
+bool GbaAlttp_Ending_PlaysAfterWin(void);
+void GbaAlttp_Ending_Start(void);
+bool GbaAlttp_Ending_Run(void);
+
 #endif

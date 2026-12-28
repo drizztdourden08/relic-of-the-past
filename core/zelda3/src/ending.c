@@ -7,6 +7,7 @@
 #include "ending.h"
 #include "overworld.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
 #include "messaging.h"
@@ -1311,6 +1312,8 @@ void Module1A_Credits() {  // 8e986e
   oam_region_base[1] = 0x1d0;
   oam_region_base[2] = 0x0;
 
+  if (GbaAlttp_Ending_Run())
+    return;
   kEndSequence_Funcs[submodule_index]();
 }
 
