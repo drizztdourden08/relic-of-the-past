@@ -19,9 +19,10 @@ const openPreview = async (
   if (entered === 'empty-file' || entered === 'never-in-play') return refused(entered);
   if (entered) return refused('core-failed');
 
-  const startAgain = () => withQuietHooks(() => reachTarget({ module, target, screens }));
+  const goThere = () => withQuietHooks(() => reachTarget({ module, target, screens }));
+  const startAgain = () => (withQuietHooks(() => enterFile(module, 0)) === null ? goThere() : null);
   withQuietHooks(() => showPreviewSprites(module, sprites));
-  const place = startAgain();
+  const place = goThere();
   if (!place) return refused('place-refused');
 
   const session: PreviewSession = {
