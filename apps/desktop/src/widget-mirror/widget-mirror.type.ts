@@ -1,0 +1,27 @@
+/* @layer renderer-app @kind types */
+import type { SessionStatus } from '@drizztdourden08/brock-randomizer/session';
+import type { CheckId, ItemId } from '@rotp/game-data';
+import type { ForeignOwners, Placement } from '@rotp/randomizer';
+
+type TrackerSlice = {
+  items: readonly ItemId[];
+  completed: readonly CheckId[];
+  eventsOn: readonly CheckId[];
+  eventsOff: readonly CheckId[];
+  reported: readonly string[];
+};
+
+type SessionSlice = {
+  kind: string | null;
+  status: SessionStatus;
+  placement: Placement | null;
+  foreignOwners: ForeignOwners;
+};
+
+type SpriteSlice = { romFile: string | null; available: boolean; base: string; revision: number };
+
+type NamesSlice = Readonly<Record<string, string>>;
+
+type Watch = (listener: () => void) => () => void;
+
+export type { NamesSlice, SessionSlice, SpriteSlice, TrackerSlice, Watch };
