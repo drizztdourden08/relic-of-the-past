@@ -200,7 +200,10 @@ void GbaAlttp_LikeLike_Main(int k) {
   if (sprite_ai_state[k] == kStateLeaving)
     sprite_obj_prio[k] |= 0x30;
   memcpy(&g_zenv.vram[kSecondSpritePage], asset + kTiles, kTileCount * kTileBytes);
-  Sprite_DrawMultiple(k, kLikeLikeFrames[sprite_graphics[k] & 1], kOamPieces, NULL);
+  PrepOamCoordsRet info;
+  Sprite_DrawMultiple(k, kLikeLikeFrames[sprite_graphics[k] & 1], kOamPieces, &info);
+  if (sprite_ai_state[k] == kStateLeaving)
+    SpriteDraw_Shadow(k, &info);  // 0x08114098: a shadow stays on the floor while it rises
 
   if (Sprite_ReturnIfInactive(k))
     return;
