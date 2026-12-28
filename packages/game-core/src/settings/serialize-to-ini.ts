@@ -81,7 +81,7 @@ PrefillFileName = ${boolToIni(settings.prefillFileName)}
 TurnWhileDashing = ${boolToIni(settings.turnWhileDashing)}
 ItemSwitchLR = ${boolToIni((switchBits & FEATURE_FLAGS.switchLR) !== 0)}
 ItemSwitchLRLimit = ${boolToIni((switchBits & FEATURE_FLAGS.switchLRLimit) !== 0)}
-AllowDiving = ${boolToIni(settings.allowDiving || settings.extraDungeon)}
+AllowDiving = ${boolToIni(!settings.vanillaSafe && (settings.allowDiving || settings.extraDungeon))}
 MirrorToDarkworld = ${boolToIni(settings.mirrorToDarkworld)}
 CollectItemsWithSword = ${boolToIni(settings.collectItemsWithSword)}
 BreakPotsWithSword = ${boolToIni(settings.breakPotsWithSword)}
