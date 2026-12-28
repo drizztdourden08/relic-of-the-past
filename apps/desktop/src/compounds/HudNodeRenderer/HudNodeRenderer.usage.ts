@@ -13,7 +13,7 @@ import { HudNodeRenderer } from '@app/compounds/HudNodeRenderer';
 
 const Mounted = (props: ComponentProps<typeof HudNodeRenderer>) => <HudNodeRenderer {...props} />;
 `,
-  propsHash: '37256ddc9134961f',
+  propsHash: '789c04bac5b9c47c',
 } satisfies ComponentUsage;
 
 export { usage };
