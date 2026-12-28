@@ -14,6 +14,7 @@ interface Profile {
   language?: string;
   msuPack?: string;
   namePacks?: string[];
+  spritePacks?: string[];
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
 }
@@ -28,7 +29,7 @@ interface CreateProfileOptions {
 }
 
 type CreateProfileResult =
-  | { success: true; profile: Profile }
+  | { success: true; profile: Profile; opened?: boolean }
   | { success: false; error: string; code?: string };
 
 interface ProfilePatch {
@@ -36,6 +37,7 @@ interface ProfilePatch {
   language?: string | null;
   msuPack?: string | null;
   namePacks?: string[] | null;
+  spritePacks?: string[] | null;
   randomizerConnection?: RandomizerConnectionPatch;
 }
 

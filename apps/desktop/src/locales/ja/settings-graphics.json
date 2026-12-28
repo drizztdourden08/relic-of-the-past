@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "次の部屋が別の敵の画像を使うとき、画面がスクロールする前に元の部屋の敵を消します。オリジナルでは敵が崩れたブロックに見えることがあります",
   "section.appearance.title": "外観",
   "link-sprite.label": "プレイヤースプライト",
-  "link-sprite.description": "ライブラリからカスタムのプレイヤースプライトを選びます。"
+  "link-sprite.description": "ライブラリからカスタムのプレイヤースプライトを選びます。",
+  "sprite-replacement.label": "スプライトパック",
+  "sprite-replacement.description": "人物、敵、ボス、アイテムをスプライトパックの絵で描きます。変わるのは見た目だけです"
 }

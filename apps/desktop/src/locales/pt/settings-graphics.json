@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "Quando a próxima sala usa outras imagens de inimigos, os da sala que você deixa somem antes de a vista rolar. No jogo original eles podem virar blocos embaralhados",
   "section.appearance.title": "Aparência",
   "link-sprite.label": "Sprite do jogador",
-  "link-sprite.description": "Escolha um sprite de jogador personalizado da sua biblioteca."
+  "link-sprite.description": "Escolha um sprite de jogador personalizado da sua biblioteca.",
+  "sprite-replacement.label": "Pacotes de sprites",
+  "sprite-replacement.description": "Desenha pessoas, inimigos, chefes e itens com a arte dos seus pacotes de sprites. Só a imagem muda"
 }

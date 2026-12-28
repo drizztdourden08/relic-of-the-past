@@ -7,6 +7,7 @@ interface ProgressReaders {
   readProgByte: ((bufferIndex: number) => number) | null;
   readEventByte?: ((byteIndex: number) => number) | null;
   inventory?: ReadonlySet<ItemId> | null;
+  isSeed?: boolean;
 }
 
 export type { ProgressReaders };

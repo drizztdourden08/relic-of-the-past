@@ -8,7 +8,7 @@ const RAW_FEATURE_KEYS = [
   'perGroupVolume', 'autoSkipDialog',
   'prefillFileName', 'extendedLetters',
   'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'wallmastersStayDefeated',
-  'clearOldRoomEnemies',
+  'clearOldRoomEnemies', 'spriteReplacement',
   'jaFileSelectStyle',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
   ...CUT_CONTENT_KEYS,

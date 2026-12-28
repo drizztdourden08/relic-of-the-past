@@ -1,0 +1,21 @@
+/* @layer renderer-components @kind style */
+
+.tracker-place {
+  display: flex;
+}
+
+.tracker-place__head {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.tracker-place__tail {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}

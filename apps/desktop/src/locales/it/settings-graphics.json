@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "Quando la stanza successiva usa altre immagini di nemici, quelli della stanza che lasci spariscono prima che la vista scorra. Nel gioco originale possono diventare blocchi confusi",
   "section.appearance.title": "Aspetto",
   "link-sprite.label": "Sprite del giocatore",
-  "link-sprite.description": "Scegli uno sprite del giocatore personalizzato dalla tua libreria."
+  "link-sprite.description": "Scegli uno sprite del giocatore personalizzato dalla tua libreria.",
+  "sprite-replacement.label": "Pacchetti di sprite",
+  "sprite-replacement.description": "Disegna persone, nemici, boss e oggetti con le immagini dei tuoi pacchetti di sprite. Cambia solo l'immagine"
 }

@@ -33,4 +33,7 @@ const ACTION_GOALS: Readonly<Record<string, ActionGoal>> = {
   },
 };
 
-export { ACTION_GOALS, ACTION_NEEDS };
+const THROW_ACTION = 'throw';
+const THROW_TRIES = 8;
+
+export { ACTION_GOALS, ACTION_NEEDS, THROW_ACTION, THROW_TRIES };

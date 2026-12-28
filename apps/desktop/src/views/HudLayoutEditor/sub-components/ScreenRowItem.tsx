@@ -3,7 +3,7 @@ import ellipsisIcon from '@iconify-icons/lucide/ellipsis';
 import { Box, Icon } from '@drizztdourden08/tessera/primitives';
 import { DropdownMenu, ListItemRow } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
-import { useStyleVars } from '../behavior/useStyleVars';
+import { useStyleVars } from '@app/hooks/useStyleVars';
 import type { ScreenRowItemProps } from './ScreensPanel.type';
 
 const ScreenRowItem = (props: ScreenRowItemProps) => {

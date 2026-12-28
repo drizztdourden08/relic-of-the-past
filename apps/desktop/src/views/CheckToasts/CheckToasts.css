@@ -56,6 +56,46 @@
   font-size: var(--text-sm);
 }
 
+.check-toast .tracker-card__item-name,
+.check-toast .tracker-card__check-name {
+  white-space: normal;
+}
+
+.check-toast__more {
+  display: block;
+  padding: var(--space-2xs) var(--space-sm) 0;
+  color: var(--c-text-dim);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+.check-toasts[data-compact] .play-area-notices {
+  bottom: var(--space-xs);
+  left: var(--space-xs);
+  gap: var(--space-xs);
+}
+
+.check-toasts[data-compact] .play-area-notice {
+  padding: 0;
+}
+
+.check-toasts[data-compact] .check-toast,
+.check-toasts[data-compact] .online-notice-toast {
+  min-width: 0;
+  max-width: var(--size-224);
+}
+
+.check-toasts[data-compact] .check-toast .tracker-card__sprite,
+.check-toasts[data-compact] .check-toast .tracker-card__sprite-placeholder {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.check-toasts[data-compact] .check-toast .tracker-card__item-name,
+.check-toasts[data-compact] .online-notice-toast__line {
+  font-size: var(--text-xs);
+}
+
 .online-notice-toast {
   min-width: var(--size-224);
   max-width: calc(22 * var(--text-base));

@@ -1459,7 +1459,7 @@ void Credits_ScrollScene_Overworld() {  // 8e9958
   }
 
   Credits_OperateScrollingAndTileMap();
-  Credits_HandleSceneFade();
+  GameHook_ReplaceRun(kReplaceCast_Credits, submodule_index >> 1, &Credits_HandleSceneFade);
 }
 
 void Credits_ScrollScene_Dungeon() {  // 8e99c5
@@ -1474,7 +1474,7 @@ void Credits_ScrollScene_Dungeon() {  // 8e99c5
     if (BG2HOFS_copy2 != kEnding1_TargetScrollX[i])
       BG2HOFS_copy2 += kEnding1_Xvel[i];
   }
-  Credits_HandleSceneFade();
+  GameHook_ReplaceRun(kReplaceCast_Credits, submodule_index >> 1, &Credits_HandleSceneFade);
 }
 
 void Credits_HandleSceneFade() {  // 8e9a2a

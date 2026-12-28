@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
-import type { DevCore, GridPos, Point, TeleportReport } from '@rotp/game-core';
-import type { HandExit, HandScreen, SpotTest, WalkGround } from '@rotp/navigation';
+import type { DevCore, GridPos, LiveSprite, LiveTiles, Point, TeleportReport } from '@rotp/game-core';
+import type { HandExit, HandScreen, NodeTest, ObstacleFinder, RoomFacts, WalkGround } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
@@ -14,12 +14,13 @@ interface ItemPick {
 
 type EndingStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'time-limit' | 'core-stopped';
 
-type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | EndingStop;
+type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | 'held' | EndingStop;
 
 interface WalkAim {
   screenId: string | null;
   tile: GridPos;
   position: Point;
+  floor: 'upper' | 'lower';
   covers: boolean;
 }
 
@@ -27,21 +28,22 @@ interface WalkOutcome {
   reason: WalkStop;
   frames: number;
   end: Point;
+  floor: 'upper' | 'lower';
   distance: number;
   heartsLost: number;
   misfit?: string | null;
+  by?: string | null;
   aim?: WalkAim;
 }
 
 interface StandProbe {
-  firm: SpotTest;
-  soft: SpotTest;
   refusalAt: (at: Point) => string | null;
 }
 
 interface LiveQuarter {
   screenId: string | null;
   screen: HandScreen;
+  tiles: LiveTiles | null;
 }
 
 interface LiveScreen {
@@ -51,6 +53,9 @@ interface LiveScreen {
   screen: HandScreen;
   quarters: readonly LiveQuarter[];
   ground: WalkGround;
+  room: RoomFacts | null;
+  obstacles: ObstacleFinder;
+  isBarred: NodeTest;
   probe: StandProbe;
 }
 
@@ -86,7 +91,13 @@ interface ButtonPlay {
   idle: number;
 }
 
+interface KillRounds {
+  before: LiveSprite[];
+  settled: number;
+}
+
 export type {
+  KillRounds,
   ButtonPlay, EndingStop, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveQuarter, LiveScreen, MoveMethod, MoveOutcome, Pad,
   StandProbe, WalkAim, WalkOutcome, WalkStop,
 };

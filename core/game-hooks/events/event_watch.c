@@ -11,6 +11,7 @@
 // edge seen once too many (a state loaded straight into a room) records a place the player was in.
 #include "../game_hooks_internal.h"
 #include "event_areas.h"
+#include "../run_clock.h"
 
 #define AGAHNIM_ALTAR_ROOM 0x30
 #define ALTAR_SCENE_DONE_BIT 0x4000
@@ -24,6 +25,8 @@
 #define AGINAH_LAST_LINE 0x129
 #define MODULE_MESSAGING 14
 #define SUBMODULE_DIALOGUE 2
+#define KAKARIKO_KID_HINT_LINE 0x147
+#define KAKARIKO_KID_LATER_LINE 0x148
 #define DESERT_PRAYER_SCREEN 0x30
 #define DAM_ROOM 0x10B
 #define DAM_LEVER_PULLED_BIT 0x800
@@ -42,8 +45,10 @@
 static uint16 s_prev_area = 0xFFFF;
 static uint8 s_prev_indoors = 0xFF;
 
+// The recorders run for the ledger, and for the run clock when the ledger is off: they only
+// call GameHook_RecordEvent, which writes a save byte under the ledger's gate alone.
 static bool LedgerOn(void) {
-  return (enhanced_features5 & kFeatures5_EventLedger) != 0;
+  return (enhanced_features5 & kFeatures5_EventLedger) != 0 || RunClock_On();
 }
 
 static void RecordArea(void) {
@@ -103,6 +108,9 @@ static void RecordLevels(void) {
       && submodule_index == SUBMODULE_DIALOGUE && dialogue_message_index >= AGINAH_FIRST_LINE
       && dialogue_message_index <= AGINAH_LAST_LINE)
     GameHook_RecordEvent(kEvent_AginahTalked);
+  if (!player_is_indoors && main_module_index == MODULE_MESSAGING && submodule_index == SUBMODULE_DIALOGUE
+      && (dialogue_message_index == KAKARIKO_KID_HINT_LINE || dialogue_message_index == KAKARIKO_KID_LATER_LINE))
+    GameHook_RecordEvent(kEvent_KakarikoKidHint);
   if (player_is_indoors && dungeon_room_index == AGAHNIM_ALTAR_ROOM && (dung_savegame_state_bits & ALTAR_SCENE_DONE_BIT))
     GameHook_RecordEvent(kEvent_AgahnimAltar);
   // The heart-container hook records every other boss; Agahnim's fights have none to spawn.

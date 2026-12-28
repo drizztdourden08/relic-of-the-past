@@ -602,6 +602,12 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
+// ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
+#include "sprite_replace.h"
+
+// ─── Room patches: one door place of a room drawn as another door type (room_patch.c) ───
+#include "room_patch.h"
+
 // ─── Receipt grants + contextual receipt messages (receipt_grant.c / receipt_messages.c) ───
 
 // Message ids of the randomizer template lines the language bake appends after the 397 canonical
@@ -773,6 +779,8 @@ void GameHook_PlayerMapHeadDrawn(int slot);
 // The overworld or dungeon map just closed. Puts the bunny palette back where the map left mail
 // colors, and re-lands a custom sheet's bank for the form the player is in.
 void GameHook_MapClosed(void);
+
+void GameHook_TurnDashEnds(void);
 
 // ─── Hide Space Beyond Walls (hide_space_beyond_walls.c) ───
 

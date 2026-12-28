@@ -39,6 +39,11 @@ const factRows = (facts: KindFacts): FactRow[] => {
       { label: 'made by', value: orDash(facts.author) },
       { label: 'parts', value: orDash(facts.parts.map((part) => ENGLISH_PACK_WORDS.hud.parts[part]).join(', ')) },
     ];
+    case 'sprites': return [
+      { label: 'title', value: facts.title },
+      { label: 'made by', value: orDash(facts.author) },
+      { label: 'sprites', value: String(facts.targets.length) },
+    ];
     default: return [];
   }
 };
