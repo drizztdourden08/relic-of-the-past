@@ -55,6 +55,9 @@ void GameHook_ModuleFrameEnd(void) {
   // Pure C-side repair under its own gate (kFeatures3_ReceiptMessages), which runs even
   // when developer tools are off, ahead of the host-call gate below.
   GameHook_ReceiptPoseGfxGuard();
+  // A held up part of the Four Sword and the colours of its altar (gba_sword_receipt.c). Idle
+  // unless a part was taken or received, which needs the extra dungeon's gate.
+  GbaAlttp_SwordFrameEnd();
   // The coloured gem over a wide rupee receipt's hold-up (kFeatures3_ColoredRupees), ahead
   // of the capacity icon repair so a wallet upgrade presenting as the 50 keeps its icon.
   GameHook_RupeeGemHoldUpFrameEnd();

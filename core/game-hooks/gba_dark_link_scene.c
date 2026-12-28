@@ -83,6 +83,7 @@ static void EndFight(int k) {
   link_force_hold_sword_up = 0;
   flag_is_link_immobilized = 0;
   dung_savegame_state_bits |= kBossBeaten;
+  GbaAlttp_LastFightWon();
   flag_block_link_menu = 0;
   GbaDarkLink_GiveRoomColoursBack();
   sprite_state[k] = 0;

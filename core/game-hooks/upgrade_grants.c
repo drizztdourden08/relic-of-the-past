@@ -31,6 +31,7 @@
 // family may reach answers to kFeatures3_CapacityProfile (capacity_profile.c); with
 // that gate closed the bound is the native eighth level, byte-for-byte.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "capacity_tiers.h"
 
 // The whole virtual span: counter upgrades, progressive equipment, the wallet slots, then
@@ -56,6 +57,7 @@ bool GameHook_IsVirtualGrantId(uint8 item) {
   // bound check here deliberately refuses.
   // The foreign-item sentinel joins only while its gate is set (foreign_item.c). The ocarina's
   // progressive id sits above the prize span too (progressive_grants.c).
+  if (GbaAlttp_IsSwordPartGrantId(item)) return true;
   return GameHook_IsDungeonItemGrantId(item) || GameHook_IsForeignGrantId(item)
       || GameHook_IsProgressiveVirtualId(item);
 }
@@ -82,6 +84,8 @@ int GameHook_UpgradeFamilyOf(uint8 item) {
 // receipt, a native id as itself.
 uint8 GameHook_GrantPresentationOf(uint8 item) {
   if (GameHook_IsForeignGrantId(item)) return GameHook_ForeignPresentationOf(item);
+  // A part of the second cartridge's Four Sword (gba_sword_parts.c), only while its dungeon is offered.
+  if (GbaAlttp_IsSwordPartGrantId(item)) return GbaAlttp_SwordPartPresentation();
   if (GameHook_IsDungeonItemGrantId(item)) return GameHook_DungeonItemPresentationOf(item);
   if (GameHook_IsProgressiveCapacityId(item)) return GameHook_ProgressiveCapacityPresentationOf(item);
   if (GameHook_IsProgressiveVirtualId(item)) return GameHook_ProgressivePresentationOf(item);
@@ -118,6 +122,7 @@ bool GameHook_CapacityStep(int kind) {
 // enters any vanilla receive path.
 uint8 GameHook_ResolveGrantItem(uint8 item) {
   if (GameHook_IsForeignGrantId(item)) return GameHook_ResolveForeignItem(item);
+  if (GbaAlttp_IsSwordPartGrantId(item)) return GbaAlttp_ResolveSwordPartGrant(item);
   if (GameHook_IsDungeonItemGrantId(item)) return GameHook_ResolveDungeonItemGrant(item);
   if (GameHook_IsProgressiveCapacityId(item)) return GameHook_ResolveProgressiveCapacityItem(item);
   if (GameHook_IsProgressiveVirtualId(item)) return GameHook_ResolveProgressiveItem(item);

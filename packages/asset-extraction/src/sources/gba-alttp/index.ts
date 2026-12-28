@@ -28,6 +28,7 @@ export {
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
 export { extractDarkLinkRecord } from './dark-link-source';
+export { extractAltarSwordRecord } from './altar-sword-source';
 export { extractAddedFallingPath } from './overlord-source';
 export { extractPalaceEntranceMusic } from './entrance-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';

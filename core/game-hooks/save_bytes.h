@@ -127,6 +127,14 @@
 #define SRM_GEAR_OWNED 0xF45D
 #define SRM_GEAR_OWNED_COUNT 4
 
+// ─── 0xF461-0xF462: gba_sword_parts.c, the Four Sword of the extra dungeon ───
+// SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
+// the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
+// boss room was emptied; bit 4, the last fight of the dungeon was won. Only written inside
+// the extra dungeon or by one of its items arriving, so both are zero on every other file.
+#define SRM_FOUR_SWORD_PARTS 0xF461
+#define SRM_PALACE_DONE 0xF462
+
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end
 // of the one before it" is exactly the no-overlap property; the first and last bounds keep
@@ -159,7 +167,11 @@ _Static_assert(SRM_AP_ROOM_HASH >= SRM_AP_RECEIVED_INDEX + SRM_AP_RECEIVED_INDEX
                "online room hash overlaps the online received index");
 _Static_assert(SRM_GEAR_OWNED >= SRM_AP_ROOM_HASH + SRM_AP_ROOM_HASH_COUNT,
                "owned gear overlaps the online room hash");
-_Static_assert(SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT - 1 <= HOOK_SAVE_LAST,
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
+               "the Four Sword parts overlap the owned gear");
+_Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
+               "the extra dungeon's done bits overlap the Four Sword parts");
+_Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,
                "hook save bytes must end at or before 0xF4FD");
 
 #endif  // GAME_HOOKS_SAVE_BYTES_H

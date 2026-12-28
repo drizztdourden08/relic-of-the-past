@@ -28,6 +28,7 @@
 // only once a file was applied. With either missing nothing is written and the refill
 // presentation shows, byte for byte. Nothing here touches the save block.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "src/util.h"
 #include <stdlib.h>
 
@@ -80,6 +81,8 @@ void GameHook_ArmUpgradeIcon(int family) {
 void GameHook_ReceiptTilesDecoded(uint8 item) {
   // A foreign item's game icon rides the same seam (foreign_icon.c, kFeatures5_ApOnline).
   GameHook_ForeignIconTilesDecoded(item);
+  // A held up part of the Four Sword shows the sword (gba_sword_receipt.c).
+  GbaAlttp_SwordReceiptTilesDecoded(item);
   int family = g_armed_family;
   g_armed_family = -1;
   if (family < 0 || family >= ICON_FAMILY_COUNT || !IconGate()) return;
@@ -124,7 +127,8 @@ void GameHook_WriteUpgradeIconFor(uint8 grant_id) {
 // The hold-up seam's palette read: the icon's row while the live receipt shows one.
 // A foreign item's game icon answers when no capacity icon does (foreign_icon.c).
 uint8 GameHook_ReceiptPalette(uint8 item, uint8 native) {
-  return IconShown(g_live_family, item) ? ICON_PALETTE_ROW : GameHook_ForeignIconPalette(item, native);
+  if (IconShown(g_live_family, item)) return ICON_PALETTE_ROW;
+  return GbaAlttp_SwordReceiptPalette(item, GameHook_ForeignIconPalette(item, native));
 }
 
 // The sprite-side draw's palette read: the icon's row when |grant_id| draws as one.

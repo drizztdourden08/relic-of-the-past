@@ -55,8 +55,28 @@ void GbaAlttp_RegisterRoomObjects(uint16 room);
 bool GbaAlttp_ArrowBreaksPot(int k);
 /* True for a room of this dungeon whose pits hurt and return Link to the door. */
 bool GbaAlttp_IsHurtPitRoom(uint16 room);
-/* True when all four boss rooms of this dungeon gave their part of the Four Sword. */
+/* True when the file holds all four parts of the Four Sword. */
 bool GbaAlttp_HasFourSwordParts(void);
+/* Which altars of this dungeon were emptied (bits 0 to 3) and whether its last fight was won (0x10). */
+uint8 GbaAlttp_PalaceDoneBits(void);
+/* The last fight of this dungeon was won. */
+void GbaAlttp_LastFightWon(void);
+/* Runs the door prize tag of a boss room of this dungeon. False outside the dungeon. */
+bool GbaAlttp_RunPrizeDoorTag(int k);
+/* True for one of the four Four Sword items of a seed, while this dungeon is offered. */
+bool GbaAlttp_IsSwordPartGrantId(uint8 item);
+/* The receipt a Four Sword item is shown as. */
+uint8 GbaAlttp_SwordPartPresentation(void);
+/* Gives a Four Sword item: the part's bit, and the receipt Link holds up. */
+uint8 GbaAlttp_ResolveSwordPartGrant(uint8 item);
+/* True while the receipt is a held up part of the Four Sword, which hands nothing else over. */
+bool GbaAlttp_SwordReceiptPaysNothing(uint8 item);
+/* Puts the sword's tiles in place of the receipt's while a part is held up. */
+void GbaAlttp_SwordReceiptTilesDecoded(uint8 item);
+/* The colour row of the receipt while a part is held up, else the given one. */
+uint8 GbaAlttp_SwordReceiptPalette(uint8 item, uint8 native);
+/* Closes a frame for the held up part and the altar's colours. */
+void GbaAlttp_SwordFrameEnd(void);
 /* Runs the prize tag of a boss room of this dungeon. False outside the dungeon. */
 bool GbaAlttp_RunPrizeTag(int k);
 /* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */

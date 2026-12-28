@@ -4500,6 +4500,8 @@ void RoomTag_RoomTrigger_BlockDoor(int k) {  // 81c4e7
 
 // Used for bosses
 void RoomTag_PrizeTriggerDoorDoor(int k) {  // 81c508
+  if (GbaAlttp_RunPrizeDoorTag(k))
+    return;
   int t = savegame_is_darkworld ? link_has_crystals : link_which_pendants;
   if (GameHook_DungeonPrizeTaken(t & kDungeonCrystalPendantBit[BYTE(cur_palace_index_x2) >> 1])) {
     dung_flag_trapdoors_down = 0;

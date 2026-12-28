@@ -2,6 +2,7 @@
 #include "gba_boss.h"
 
 #include "gba_alttp_internal.h"
+#include "gba_sword_parts.h"
 
 #include "src/variables.h"
 #include "src/sprite.h"
@@ -13,6 +14,7 @@ enum {
   kTypeArrghi = 0x8d,
   kTypeHelmasaurKing = 0x92,
   kTypeBlind = 0xce,
+  kTypeAltarSword = 0x62,
   kBossDefeatedBit = 0x8000,
 };
 
@@ -57,6 +59,8 @@ bool GbaAlttp_RunBossSprite(int k) {
     GbaBoss_Arrghi(k);
   } else if (room == kGbaBossRoomBlind && type == kTypeBlind) {
     return GbaBoss_Blind(k);
+  } else if (type == kTypeAltarSword && GbaSwordParts_RoomPart() >= 0) {
+    GbaAltarSword_Run(k);
   } else {
     return false;
   }

@@ -6,7 +6,7 @@ import { convertGbaSheetToSnes4bpp } from '../../graphics/gba-native';
 import { torchTableRecord } from '../../extensions/second-cartridge-torches';
 import { readEnemyDamageClasses } from '../../compile-dungeons';
 import {
-  extractAddedFallingPath, extractDarkLinkRecord, extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
+  extractAddedFallingPath, extractAltarSwordRecord, extractDarkLinkRecord, extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
   extractRoomSpritePaletteSet, extractRoomSpriteRows,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
@@ -36,6 +36,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceHostedSprites: () => assets.addPacked('kGbaPalaceHostedSprites', extractHostedSpriteRecords(rom)),
     kGbaPalaceLikeLike: () => assets.addUint8('kGbaPalaceLikeLike', [...extractLikeLikeRecord(rom)]),
     kGbaPalaceDarkLink: () => assets.addUint8('kGbaPalaceDarkLink', [...extractDarkLinkRecord(rom)]),
+    kGbaPalaceAltarSword: () => assets.addUint8('kGbaPalaceAltarSword', [...extractAltarSwordRecord(rom)]),
     kGbaPalaceRoomSpritePalettes: () => assets.addUint8('kGbaPalaceRoomSpritePalettes',
       rooms.flatMap(room => [...extractRoomSpritePaletteSet(rom, room.header.palette)])),
     kGbaPalaceRoomSpriteRows: () => assets.addPacked('kGbaPalaceRoomSpriteRows',

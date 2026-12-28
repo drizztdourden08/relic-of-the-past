@@ -52,6 +52,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomOverlays', description: "The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator." },
   { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
   { name: 'kGbaPalaceSwordRooms', description: 'The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.' },
+  { name: 'kGbaPalaceAltarSword', description: "The sword on a boss room's altar: its two pieces (0x08175098), their eight tiles, and the four swords' colour rows (0x083BF978)." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };
