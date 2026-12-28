@@ -11,6 +11,10 @@
  * bank's words live in the unused tail past the mirror copies. Only the dungeon's own rooms
  * are stored - the rest of the bank is empty by construction - which keeps a slot's extension
  * to one small fixed block.
+ *
+ * The block's last word holds the dungeon's own per-file flags, which sit in WRAM right after
+ * the room words. Erasing a file forgets its block and copying a file copies it, so a new file
+ * never inherits the dungeon's progress from the one that was in its place.
  */
 #include "gba_alttp_internal.h"
 
@@ -37,8 +41,35 @@ enum {
      were meant to open were open on arrival. There is no format migration to do, because a block
      without this word is one nothing ever wrote. */
   kBankStoredMagic = 0x5242,
-  kBankSavedRoomsMax = (kBankSramSlotStride - 2) / 2,
+  kBankFlagsOffset = kBankSramSlotStride - 2,
+  kBankSavedRoomsMax = (kBankFlagsOffset - 2) / 2,
+  kBankSlots = 3,
 };
+
+#define palace_file_flags save_dung_info_bank1[kBankRooms]
+
+static uint16 ReadWord(const uint8 *at) {
+  return (uint16)(at[0] | at[1] << 8);
+}
+
+static void WriteWord(uint8 *at, uint16 word) {
+  at[0] = (uint8)word;
+  at[1] = (uint8)(word >> 8);
+}
+
+static uint8 *SlotBlock(int slot) {
+  return g_zenv.sram + kBankSramBase + slot * kBankSramSlotStride;
+}
+
+bool GbaAlttp_PalaceFileFlag(uint16 flag) {
+  return GbaAlttp_IsBankRoom(kBankFirstRoom) && (palace_file_flags & flag) != 0;
+}
+
+void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on) {
+  if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
+    return;
+  palace_file_flags = on ? (palace_file_flags | flag) : (palace_file_flags & ~flag);
+}
 
 uint16 *SaveDungInfoFor(int room) {
   // Gated on the same predicate as every bank behaviour: with the dungeon absent or disabled,
@@ -62,17 +93,14 @@ void GameHook_BankSaveStore(int sram_offset) {
   // profile's SRAM image is byte-identical to one produced without this code.
   if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
     return;
-  uint8 *dst = g_zenv.sram + kBankSramBase + (sram_offset / 0x500) * kBankSramSlotStride;
+  uint8 *dst = SlotBlock(sram_offset / 0x500);
   memset(dst, 0, kBankSramSlotStride);
-  dst[0] = (uint8)kBankStoredMagic;
-  dst[1] = (uint8)(kBankStoredMagic >> 8);
+  WriteWord(dst, kBankStoredMagic);
   const uint16 *rooms;
   int count = BankRoomList(&rooms);
-  for (int i = 0; i < count; i++) {
-    uint16 word = *SaveDungInfoFor(rooms[i]);
-    dst[2 + i * 2] = (uint8)word;
-    dst[3 + i * 2] = (uint8)(word >> 8);
-  }
+  for (int i = 0; i < count; i++)
+    WriteWord(dst + 2 + i * 2, *SaveDungInfoFor(rooms[i]));
+  WriteWord(dst + kBankFlagsOffset, palace_file_flags);
 }
 
 void GameHook_BankSaveLoad(int sram_offset) {
@@ -80,14 +108,34 @@ void GameHook_BankSaveLoad(int sram_offset) {
     return;
   /* The whole bank clears first: a slot that never visited the dungeon must not inherit
      another slot's progress through leftover WRAM. */
-  memset(save_dung_info_bank1, 0, kBankRooms * sizeof(uint16));
-  const uint8 *src = g_zenv.sram + kBankSramBase + (sram_offset / 0x500) * kBankSramSlotStride;
-  if ((uint16)(src[0] | (src[1] << 8)) != kBankStoredMagic)
+  memset(save_dung_info_bank1, 0, (kBankRooms + 1) * sizeof(uint16));
+  const uint8 *src = SlotBlock(sram_offset / 0x500);
+  if (ReadWord(src) != kBankStoredMagic)
     return;  /* nothing ever stored this slot's bank, so the cleared array is the truth */
   const uint16 *rooms;
   int count = BankRoomList(&rooms);
   for (int i = 0; i < count; i++)
-    *SaveDungInfoFor(rooms[i]) = (uint16)(src[2 + i * 2] | (src[3 + i * 2] << 8));
+    *SaveDungInfoFor(rooms[i]) = ReadWord(src + 2 + i * 2);
+  palace_file_flags = ReadWord(src + kBankFlagsOffset);
+}
+
+/**
+ * A file that is erased takes its block with it. Only a block this code stored is touched, so
+ * save RAM that never held the dungeon keeps every byte.
+ */
+void GameHook_BankSaveErase(int slot) {
+  if ((unsigned)slot >= kBankSlots || ReadWord(SlotBlock(slot)) != kBankStoredMagic)
+    return;
+  memset(SlotBlock(slot), 0, kBankSramSlotStride);
+}
+
+/** A copied file carries its block along; a source without one leaves the copy without one. */
+void GameHook_BankSaveCopy(int to_slot, int from_slot) {
+  if ((unsigned)to_slot >= kBankSlots || (unsigned)from_slot >= kBankSlots || to_slot == from_slot)
+    return;
+  GameHook_BankSaveErase(to_slot);
+  if (ReadWord(SlotBlock(from_slot)) == kBankStoredMagic)
+    memcpy(SlotBlock(to_slot), SlotBlock(from_slot), kBankSramSlotStride);
 }
 
 /**

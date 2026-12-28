@@ -7520,6 +7520,7 @@ void Module07_0F_01_OperateSpotlight() {  // 829334
     subsubmodule_index = 0;
     if (queued_music_control != 0xff)
       music_control = queued_music_control;
+    GbaAlttp_ShowNameCard();
   }
 }
 

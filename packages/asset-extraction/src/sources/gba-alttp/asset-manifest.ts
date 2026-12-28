@@ -19,7 +19,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceTopology', description: 'Room-to-room connection edges (from, to, quadrant, door slot/hole).' },
   { name: 'kGbaAlttpTextIds', description: 'Native message id per dialogue entry.' },
   { name: 'kGbaAlttpTextNative', description: 'Raw native-encoded dialogue bytes, one entry per message.' },
-  { name: 'kGbaAlttpTextPortUs', description: 'Re-encoded (US dialogue font) text, one entry per message.' },
+  { name: 'kGbaAlttpTextPortUs', description: 'Dialogue re-encoded for the US text format, commands kept, one entry per message.' },
   { name: 'kGbaAlttpEntityHandlerTypes', description: 'Entity handler type byte per entry in the handler table.' },
   { name: 'kGbaAlttpEntityHandlers', description: 'Entity handler THUMB entry-point addresses, packed as uint32.' },
   { name: 'kGbaAlttpRoomTagHandlerTags', description: 'Room tag byte per entry in the room-tag handler table.' },
@@ -39,6 +39,10 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomSpriteRows', description: "Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same)." },
   { name: 'kGbaPalaceFallingPath', description: "The falling floor path the cartridge added: four X and four Y steps by direction, then one direction per fallen tile." },
   { name: 'kGbaPalaceEntranceMusic', description: "The engine's music number of the dungeon's entrance: the one of a base game entrance with the same cartridge music number." },
+  { name: 'kGbaAlttpTextPortEu', description: 'Dialogue re-encoded for the second text format, commands kept, one entry per message.' },
+  { name: 'kGbaPalaceGatekeeper', description: "The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part." },
+  { name: 'kGbaAlttpNameCards', description: 'Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.' },
+  { name: 'kGbaAlttpRiddleQuest', description: 'Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

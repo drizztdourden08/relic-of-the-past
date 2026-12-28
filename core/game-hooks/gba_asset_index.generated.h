@@ -27,7 +27,7 @@ enum {
   kGbaAssetTopology,  // kGbaPalaceTopology: Room-to-room connection edges (from, to, quadrant, door slot/hole).
   kGbaAssetTextIds,  // kGbaAlttpTextIds: Native message id per dialogue entry.
   kGbaAssetTextNative,  // kGbaAlttpTextNative: Raw native-encoded dialogue bytes, one entry per message.
-  kGbaAssetTextPortUs,  // kGbaAlttpTextPortUs: Re-encoded (US dialogue font) text, one entry per message.
+  kGbaAssetTextPortUs,  // kGbaAlttpTextPortUs: Dialogue re-encoded for the US text format, commands kept, one entry per message.
   kGbaAssetEntityHandlerTypes,  // kGbaAlttpEntityHandlerTypes: Entity handler type byte per entry in the handler table.
   kGbaAssetEntityHandlers,  // kGbaAlttpEntityHandlers: Entity handler THUMB entry-point addresses, packed as uint32.
   kGbaAssetRoomTagHandlerTags,  // kGbaAlttpRoomTagHandlerTags: Room tag byte per entry in the room-tag handler table.
@@ -47,6 +47,10 @@ enum {
   kGbaAssetRoomSpriteRows,  // kGbaPalaceRoomSpriteRows: Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same).
   kGbaAssetFallingPath,  // kGbaPalaceFallingPath: The falling floor path the cartridge added: four X and four Y steps by direction, then one direction per fallen tile.
   kGbaAssetEntranceMusic,  // kGbaPalaceEntranceMusic: The engine's music number of the dungeon's entrance: the one of a base game entrance with the same cartridge music number.
+  kGbaAssetTextPortEu,  // kGbaAlttpTextPortEu: Dialogue re-encoded for the second text format, commands kept, one entry per message.
+  kGbaAssetGatekeeper,  // kGbaPalaceGatekeeper: The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part.
+  kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.
+  kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
   kGbaAlttpAssetCount,
 };
 // clang-format on
