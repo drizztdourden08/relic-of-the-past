@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "een tussenruimte kan niet negatief zijn",
   "issue.one-or-four": "verwacht: één waarde of een lijst van vier",
   "issue.position": "geen SDL-positie en ook niet ''DPAD'': {got}",
-  "issue.file-or-picture": "verwacht: een bestand, of '{ from: ''data'', name }' met de naam van een afbeelding",
+  "issue.file-or-picture": "verwacht: een bestand, of '{' from: ''data'', name '}' met de naam van een afbeelding",
   "issue.words": "verwacht: een tekst, '{ key }' of '{ words }'",
   "issue.paint": "verwacht: een kleur als tekst, '{ gradient, stops }' of '{ image }'",
   "issue.own-colour": "verwacht: een kleur zoals #e8a33d, en niet de naam van een andere",

@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "a gap cannot be negative",
   "issue.one-or-four": "expected one value or an array of four",
   "issue.position": "not an SDL position or ''DPAD'': {got}",
-  "issue.file-or-picture": "expected a file, or '{ from: ''data'', name }' with the name of a picture",
+  "issue.file-or-picture": "expected a file, or '{' from: ''data'', name '}' with the name of a picture",
   "issue.words": "expected a text, '{ key }' or '{ words }'",
   "issue.paint": "expected a colour string, '{ gradient, stops }' or '{ image }'",
   "issue.own-colour": "expected a colour such as #e8a33d, and not the name of another one",

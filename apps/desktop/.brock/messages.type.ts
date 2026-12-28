@@ -5240,7 +5240,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:issue.no-negative-gap': Record<never, never>;
     'hud:issue.one-or-four': Record<never, never>;
     'hud:issue.position': { got: string | number };
-    'hud:issue.file-or-picture': Record<string, string | number>;
+    'hud:issue.file-or-picture': Record<never, never>;
     'hud:issue.words': Record<never, never>;
     'hud:issue.paint': Record<never, never>;
     'hud:issue.own-colour': Record<never, never>;
