@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { ExportRow } from '../behavior/export-rows';
+import type { ExportRow } from '../behavior/export-rows.type';
 
 type ExportTableProps = { rows: readonly ExportRow[] };
 

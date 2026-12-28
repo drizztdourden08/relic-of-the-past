@@ -36,7 +36,7 @@
   "check.colors": "Chaque pixel utilise une couleur que le jeu peut afficher",
   "check.left": "Les tuiles que vous n'avez pas changées ne sont pas incluses",
   "check.leftDetail": "{count, plural, one {# tuile} other {# tuiles}}. Chaque joueur les voit depuis sa propre ROM.",
-  "check.own": "J'ai dessiné ces images ou j'ai le droit de les partager",
+  "check.own": "Ces images sont de moi ou leur partage m'est permis",
   "check.ownDetail": "Requis avant que le pack puisse aller sur le Hookshop.",
   "check.size": "Chaque image a la taille utilisée par le jeu",
   "check.texts": "Le nom, l'auteur et la licence sont remplis",

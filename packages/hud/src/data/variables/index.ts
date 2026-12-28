@@ -2,6 +2,7 @@
 export { hudDataScope } from './hud-data-scope';
 export { hudMenuNamesFor } from './hud-menu-names-for';
 export { hudOwnedScope } from './hud-owned-scope';
+export { hudSideScope } from './hud-side-scope';
 export { hudSlotScope } from './hud-slot-scope';
 export { hudVariableNamesFor } from './hud-variable-names-for';
 export { isHudScopeExtra } from './is-hud-scope-extra';

@@ -1,6 +1,6 @@
 {
   "rom.usRequired": "Ten ROM dostarcza grze tylko język; sama gra działa na ROM-ie USA. Zaimportuj ROM USA, a potem wyodrębnij ponownie.",
-  "rom.fontMissing": "Brakuje podstawowej czcionki dla: {languages, list}, a ten ROM jej nie dostarcza. Najpierw zaimportuj ROM tego języka.",
+  "rom.fontMissing": "Wymaga liter z pliku gry: {languages, list}. Zaimportuj ten ROM w Dane > ROM-y.",
   "rom.notFound": "Nie znaleziono pliku ROM: {file}",
   "rom.zip.none": "Nie znaleziono pliku ROM (.sfc/.smc) w źródle",
   "rom.zip.many": "Znaleziono wiele plików ROM ({count}). Podaj dokładnie jeden ROM.",

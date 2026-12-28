@@ -11,6 +11,14 @@ interface HudLinkSpec {
   width: Value;
   bend?: 'straight' | 'elbow';
   dot?: Value;
+  slot?: Value;
+}
+
+interface HudControllerSpec {
+  type: 'controller';
+  color: Paint;
+  lit?: Paint;
+  width?: Value;
 }
 
 interface HudBarSpec {
@@ -39,5 +47,5 @@ interface HudHeroSpec {
 interface HudSnapshotSpec { type: 'snapshot'; dim?: Value }
 
 export type {
-  HudBarSpec, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudPageOutletSpec, HudSnapshotSpec,
+  HudBarSpec, HudControllerSpec, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudPageOutletSpec, HudSnapshotSpec,
 };

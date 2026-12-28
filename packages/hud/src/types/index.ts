@@ -1,7 +1,7 @@
 /* @layer shared-types @kind barrel */
 export type {
-  HudAction, HudBarSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec, HudList,
-  HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
+  HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec,
+  HudList, HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
 } from './hud-interact';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
 export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';

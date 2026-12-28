@@ -1,11 +1,10 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useMemo, useState } from 'react';
 import type { StudioEntry, StudioPack, StudioPackageRequest } from '../SpriteStudio.type';
+import type { PackageFields } from './package-form.type';
 import { packagePlan } from './package-plan';
 import { packageRows } from './package-rows';
 import { usePreviewList } from './usePreviewList';
-
-type PackageFields = Pick<StudioPackageRequest, 'name' | 'author' | 'license'>;
 
 const usePackageForm = (packs: readonly StudioPack[], entries: readonly StudioEntry[], start: PackageFields) => {
   const rows = useMemo(() => packageRows(packs, entries), [entries, packs]);

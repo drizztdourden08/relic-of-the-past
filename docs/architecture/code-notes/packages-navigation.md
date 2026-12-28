@@ -1295,7 +1295,24 @@ combined event names the records it is made of (`derived`), a dungeon-wide event
 and the kinds it sums (`derivedDungeon`), and a check the game keeps no flag for answers from a
 vanilla `fallback`. Records are visited in dataset order, so a combined event only names records
 that come before it; one pass is enough. `armed` lists the rows a seed has armed: their own taken
-bit is the only answer, never a fallback.
+bit is the only answer, never a fallback. A `fixed` pickup is no member of a dungeon: no seed fills
+it and the cartridge has no flag for it.
+
+## packages/navigation/src/tracker/dungeon-notices/
+
+The two dungeon events that need more than places (`derivedDungeon.rule`). They are worked out in
+the app from memory it already reads; they own no ledger bit.
+
+- `key-items` follows items. The big key, map and compass are bits of the save block, set by every
+  way an item can arrive. A small key counts while held and after it is spent: a spent key is a
+  locked door that is open now (`SMALL_KEY_DOORS`, one row per door, both rooms). A key found at a
+  completed place of the seed counts too, and the larger of the two sums wins.
+- A door of `bigKeySide` can be opened from its other side with the big key. Once that side is open
+  and the big key is held, the door proves no small key, so the notice can come late, never early.
+- `every-check` counts the locations of the run's own placement: a key drop is a member only when
+  the seed shuffles key drops. An online session without its placement gives no notice yet.
+- Room words, live keys and door bits change at different frames of a room change. `heapDungeonSave`
+  keeps the last settled reading until play resumes, so a notice never flickers.
 
 ## packages/navigation/src/tracker/event-status/
 

@@ -17,7 +17,7 @@ import { TargetCard } from '@app/compounds/TargetCard';
 
 const Mounted = (props: ComponentProps<typeof TargetCard>) => <TargetCard {...props} />;
 `,
-  propsHash: '0000000000000000',
+  propsHash: '75479ff854995da6',
 } satisfies ComponentUsage;
 
 export { usage };

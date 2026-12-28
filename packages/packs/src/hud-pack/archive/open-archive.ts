@@ -1,5 +1,5 @@
 /* @layer shared-storage @kind logic */
-import { entryData, readZipDirectory } from '@rotp/hub-contracts';
+import { bytesReader, entryData, readZipDirectory } from '@rotp/hub-contracts';
 import type { ZipEntry } from '@rotp/hub-contracts';
 import { HUD_PACK_LIMITS } from '../hud-pack.constants';
 import { HudPackError } from '../problem/hud-pack-error';
@@ -22,10 +22,7 @@ const isZipFile = (bytes: Uint8Array): boolean => bytes[0] === 0x50 && bytes[1] 
 
 const openArchive = async (bytes: Uint8Array): Promise<OpenArchive> => {
   if (!isZipFile(bytes)) throw new HudPackError('not-a-pack');
-  const source = {
-    bytes: bytes.length,
-    range: (start: number, length: number) => Promise.resolve(bytes.subarray(start, start + length)),
-  };
+  const source = bytesReader(bytes);
   const entries = await readZipDirectory(source).catch(() => { throw new HudPackError('damaged'); });
   checkEntries(entries);
   const byName = new Map(entries.map((entry) => [entry.name, entry]));

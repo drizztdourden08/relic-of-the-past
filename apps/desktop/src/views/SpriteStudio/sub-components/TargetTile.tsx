@@ -5,9 +5,10 @@ import { PixelThumbnail } from '@drizztdourden08/tessera/primitives';
 import { TargetCard } from '@app/compounds/TargetCard';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
-import { pictureCount } from '../behavior/picture-count';
+import { tileDetail } from '../behavior/tile-detail';
 import { useEntryPlaces } from '../behavior/useEntryPlaces';
 import { ArtPicture } from './ArtPicture';
+import { GameArtPicture } from './GameArtPicture';
 import type { TargetTileProps } from './TargetTile.type';
 
 const TargetTile = ({ entry, pack, game, building, selected, onSelect }: TargetTileProps) => {
@@ -17,21 +18,16 @@ const TargetTile = ({ entry, pack, game, building, selected, onSelect }: TargetT
   const replacement = pack?.replacements.find((candidate) => candidate.target === entry.id);
   const places = useEntryPlaces(entry).length;
   const art = useMemo(() => (game && replacement ? mergedArt(game, replacement) : undefined), [game, replacement]);
-  const labels = { game: t('views-sprite-studio:art.game', { name }), new: t('views-sprite-studio:art.new', { name }) };
-  const detail = target
-    ? t(pictureCount(target).tiles ? 'views-sprite-studio:entry.tiles' : 'views-sprite-studio:entry.pictures', { count: pictureCount(target).count, places })
-    : t('views-sprite-studio:entry.doorway', { places });
-  const spriteArt = target && art ? <ArtPicture target={target} art={art} label={labels.new} /> : undefined;
-  const roomArt = replaced && building ? <PixelThumbnail image={building.patched} box={64} fit="contain" label={labels.new} /> : undefined;
+  const newLabel = t('views-sprite-studio:art.new', { name });
+  const spriteArt = target && art ? <ArtPicture target={target} art={art} label={newLabel} /> : undefined;
+  const roomArt = replaced && building ? <PixelThumbnail image={building.patched} box={64} fit="contain" label={newLabel} /> : undefined;
 
   return (
     <TargetCard
       name={name}
-      detail={detail}
+      detail={tileDetail(t, entry, places)}
       status={t(replaced ? 'views-sprite-studio:entry.inPack' : 'views-sprite-studio:entry.gameArt')}
-      gameArt={target
-        ? <ArtPicture target={target} art={game} label={labels.game} />
-        : <PixelThumbnail image={building?.game ?? null} box={64} fit="contain" label={labels.game} />}
+      gameArt={<GameArtPicture entry={entry} game={game} building={building} label={t('views-sprite-studio:art.game', { name })} />}
       newArt={spriteArt ?? roomArt}
       replaced={replaced}
       selected={selected}

@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { extractTarget } from '@rotp/asset-extraction';
-import { loadRomFromBuffer } from '@rotp/asset-extraction/buffer';
+import { extractTarget, loadRomFromBuffer } from '@rotp/asset-extraction/buffer';
 import { defineStep } from './define-step';
 
 const spriteTargetsStep = defineStep<'sprite-targets'>(({ targets }, { romBytes }) => {

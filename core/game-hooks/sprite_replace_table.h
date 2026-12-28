@@ -79,6 +79,14 @@ struct Ppu;
 void ReplaceIcons_HandOver(struct Ppu *ppu, bool open);
 void ReplaceIcons_DrawEnd(struct Ppu *ppu);
 
+// What the last hand-over did (sprite_replace.c), for the probe in sprite_replace_probe.c: the slots
+// redrawn, the banks in use, and the targets left as the game draws them for want of a bank.
+typedef struct ReplaceDrawn {
+  int slots, banks, dropped;
+} ReplaceDrawn;
+
+ReplaceDrawn SpriteReplace_LastDrawn(void);
+
 // Writes the sixteen colors of a bank: the pack colors |pack|, carried through whatever the game is
 // doing to sprite row |row| of |cgram| right now when |follows| is set.
 void ReplacePalette_Fill(uint16 *bank, const uint16 *pack, int row, bool follows, const uint16 *cgram);

@@ -4,6 +4,9 @@ import { UNCHANGED_NAMES } from './unchanged-names';
 
 const SPELLINGS_DE: Record<string, NameValue> = {
   bow: { base: 'Bogen', grammar: { gender: 'm' } },
+  boomerang: { base: 'Bumerang', grammar: { gender: 'm' } },
+  'magical-boomerang': { base: 'Zauber-Bumerang', grammar: { gender: 'm' } },
+  bomb: { base: 'Bombe', grammar: { gender: 'f' }, forms: { menu: 'BOMBEN', plural: 'Bomben' } },
   hookshot: { base: 'Enterhaken', grammar: { gender: 'm' } },
   mushroom: { base: 'Pilz', grammar: { gender: 'm' } },
   'magic-powder': { base: 'Zauberpulver', grammar: { gender: 'n' } },
@@ -34,7 +37,12 @@ const SPELLINGS_DE: Record<string, NameValue> = {
     base: 'Gehärtetes Schwert', grammar: { gender: 'n' }, forms: { 'alt-1': 'gehärtetes Schwert' },
   },
   'golden-sword': { base: 'Goldschwert', grammar: { gender: 'n' } },
+  'fighter-sword': { base: 'Kämpferschwert', grammar: { gender: 'n' } },
+  'blue-shield': { base: 'Blauer Schild', grammar: { gender: 'm' } },
+  'red-shield': { base: 'Roter Schild', grammar: { gender: 'm' } },
   'mirror-shield': { base: 'Spiegelschild', grammar: { gender: 'm' } },
+  'blue-mail': { base: 'Blaue Rüstung', grammar: { gender: 'f' } },
+  'red-mail': { base: 'Rote Rüstung', grammar: { gender: 'f' } },
   'moon-pearl': { base: 'Mondperle', grammar: { gender: 'f' } },
   'pegasus-boots': { base: 'Pegasus-Schuhe', grammar: { number: 'pl' } },
   'power-glove': { base: 'Krafthandschuh', grammar: { gender: 'm' } },

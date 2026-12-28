@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
-import type { SpriteTargetRecord, TargetPose } from '@rotp/game-data';
+import type { SpriteTargetRecord } from '@rotp/game-data';
 import { FALLBACK_STEP_FRAMES } from '../SpriteStudio.constants';
-
-type TimelineFrame = { pose: TargetPose; frames: number };
+import type { TimelineFrame } from './timeline-frames.type';
 
 const timelineFrames = (target: SpriteTargetRecord, animationId: string | null): TimelineFrame[] => {
   const animation = target.animations.find((candidate) => candidate.id === animationId);

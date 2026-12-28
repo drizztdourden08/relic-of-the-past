@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Checkbox, Stack } from '@drizztdourden08/tessera/primitives';
-import type { PackageRow } from '../behavior/package-rows';
+import type { PackageRow } from '../behavior/package-rows.type';
 import { PackageRowLabel } from './PackageRowLabel';
 import type { PackageRowsProps } from './PackageRows.type';
 

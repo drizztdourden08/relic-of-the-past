@@ -149,21 +149,6 @@ void GameHook_ReplaceDrawEnd(Ppu *ppu) {
   ReplaceIcons_DrawEnd(ppu);
 }
 
-// What the last drawn frame replaced, for a test that follows a pack: 0 the PPU's switch, 1 the slots
-// redrawn, 2 the banks in use, 3 the targets left as the game draws them for want of a bank, 4 whether a
-// table is loaded, 5 whether the gate is open in WRAM, 6 the item tiles on the HUD layer. -1 without
-// Developer Tools.
-EMSCRIPTEN_KEEPALIVE
-int WasmProbeSpriteReplace(int what) {
-  if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools)) return -1;
-  switch (what) {
-    case 0: return g_zenv.ppu->replaceActive;
-    case 1: return s_last_slots;
-    case 2: return s_bank_count;
-    case 3: return s_last_dropped;
-    case 4: return ReplaceTable_Loaded();
-    case 5: return (enhanced_features4 & kSpriteReplace_Gate) != 0;
-    case 6: return g_zenv.ppu->replaceIconCount;
-  }
-  return -1;
+ReplaceDrawn SpriteReplace_LastDrawn(void) {
+  return (ReplaceDrawn){.slots = s_last_slots, .banks = s_bank_count, .dropped = s_last_dropped};
 }

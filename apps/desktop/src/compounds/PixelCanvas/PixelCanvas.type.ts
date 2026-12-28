@@ -19,4 +19,4 @@ interface PixelCanvasProps {
   onStroke?: PixelCanvasStroke;
 }
 
-export type { PixelCanvasMark, PixelCanvasPhase, PixelCanvasPoint, PixelCanvasProps, PixelCanvasStroke };
+export type { PixelCanvasPhase, PixelCanvasPoint, PixelCanvasProps, PixelCanvasStroke };

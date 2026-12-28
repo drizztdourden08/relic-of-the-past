@@ -34,6 +34,7 @@ export { musicFacts } from '../../store/manifest/facts-for/music-facts';
 export { spritesFacts } from '../../store/manifest/facts-for/sprites-facts';
 export { readFirstEntry } from '../../store/manifest/read-first-entry/read-first-entry';
 export type { FirstEntry, FirstEntryFailure } from '../../store/manifest/read-first-entry/read-first-entry.type';
+export { bytesReader } from '../../store/manifest/zip-directory/bytes-reader';
 export { entryData } from '../../store/manifest/zip-directory/entry-data';
 export { readZipDirectory } from '../../store/manifest/zip-directory/read-zip-directory';
 export type { ZipEntry } from '../../store/manifest/zip-directory/zip-directory.type';

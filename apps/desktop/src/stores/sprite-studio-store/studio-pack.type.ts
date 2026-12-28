@@ -18,4 +18,4 @@ type StudioPack = {
   roomPatches: string[];
 };
 
-export type { StudioPack, StudioPackOrigin, StudioReplacement };
+export type { StudioPack, StudioReplacement };

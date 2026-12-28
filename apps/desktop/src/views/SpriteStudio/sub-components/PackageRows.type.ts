@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { PackageRow } from '../behavior/package-rows';
+import type { PackageRow } from '../behavior/package-rows.type';
 
 type PackageRowsProps = {
   rows: readonly PackageRow[];

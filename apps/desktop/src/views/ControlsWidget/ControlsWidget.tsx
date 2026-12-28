@@ -1,24 +1,17 @@
 /* @layer renderer-widgets @kind component */
-import { useT } from '@drizztdourden08/brock-react';
-import { Box, EmptyState } from '@drizztdourden08/tessera/primitives';
-import { sectionsForDevice } from './behavior/sections-for-device';
-import { useControlSections } from './behavior/useControlSections';
-import { usePressedControls } from './behavior/usePressedControls';
-import { ControlSection } from './sub-components/ControlSection';
+import { useInputDisplay } from '@app/input-display';
+import { useControlsPrefs } from './behavior/useControlsPrefs';
+import { CompactView } from './sub-components/CompactView';
+import { ControllerView } from './sub-components/ControllerView';
+import { MappingView } from './sub-components/MappingView';
 import './ControlsWidget.css';
 
 const ControlsWidgetContent = () => {
-  const t = useT();
-  const sections = useControlSections();
-  const { ids, device } = usePressedControls(sections);
-
-  if (sections.every(({ controls }) => controls.length === 0)) return <EmptyState message={t('widgets:controls.empty')} />;
-
-  return (
-    <Box className="controls-widget">
-      {sectionsForDevice(sections, device).map((section) => <ControlSection key={section.id} section={section} pressed={ids} />)}
-    </Box>
-  );
+  const display = useInputDisplay();
+  const [prefs] = useControlsPrefs();
+  if (prefs.view === 'controller') return <ControllerView display={display} prefs={prefs} />;
+  if (prefs.view === 'compact') return <CompactView display={display} prefs={prefs} />;
+  return <MappingView display={display} />;
 };
 
 export { ControlsWidgetContent };

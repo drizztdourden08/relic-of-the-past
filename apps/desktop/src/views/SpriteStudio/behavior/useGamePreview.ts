@@ -1,14 +1,9 @@
 /* @layer renderer-hooks @kind logic */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RgbaImage } from '@drizztdourden08/tessera/primitives';
-import type { PackPreviewResult, PackPreviewSession, SpriteStudioHost, StudioEntry, StudioPack } from '../SpriteStudio.type';
+import type { PackPreviewSession } from '../SpriteStudio.type';
+import type { GamePreviewParams, PreviewFailure, PreviewSource } from './game-preview.type';
 import { usePreviewClock } from './usePreviewClock';
-
-type GamePreviewParams = { startPreview: SpriteStudioHost['startPreview']; pack: StudioPack; entry: StudioEntry };
-
-type PreviewSource = 'pack' | 'game';
-
-type PreviewFailure = Extract<PackPreviewResult, { ok: false }>['failure'];
 
 const useGamePreview = ({ startPreview, pack, entry }: GamePreviewParams) => {
   const request = useRef({ pack, target: entry.target, screens: entry.screens });

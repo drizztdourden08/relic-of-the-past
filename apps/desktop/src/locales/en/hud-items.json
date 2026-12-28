@@ -1,4 +1,8 @@
 {
+  "role.action": "Action button",
+  "role.action.text": "Lifts, talks, opens and dashes. In menus it picks up and places.",
+  "role.cancel": "Cancel button",
+  "role.cancel.text": "Swings the sword. In menus it goes back.",
   "rule.use": "Use",
   "rule.toggle": "Use, then use again to stop",
   "rule.burst": "Use, then use again to burst it",

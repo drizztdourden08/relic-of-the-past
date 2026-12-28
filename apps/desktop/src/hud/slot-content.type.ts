@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind types */
 import type { DeviceFamily, ModernSlot, SlotAssignment, SlotIndex } from '@rotp/game-data';
 import type { GlyphPack, GlyphSource } from '@rotp/input-mapping';
-import type { HudGlyphSpec, HudSlotContent } from '@app/compounds/HudNodeRenderer';
+import type { HudControllerContent, HudGlyphSpec, HudSlotContent } from '@app/compounds/HudNodeRenderer';
 
 interface SlotContentInput {
   slots: readonly ModernSlot[];
@@ -29,6 +29,7 @@ interface SlotContent {
   slots: Record<SlotIndex, HudSlotContent>;
   filledSlots: number[];
   glyph: (spec: HudGlyphSpec) => GlyphSource | null;
+  controller: HudControllerContent;
   signature: string;
   scope: Record<string, number>;
 }

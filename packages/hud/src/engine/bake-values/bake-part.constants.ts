@@ -3,9 +3,10 @@ import type { HudElementSpec } from '../../types/hud-node';
 
 const PART_VALUES: Partial<Record<HudElementSpec['type'], readonly string[]>> = {
   bar: ['value', 'max', 'segments', 'gap'],
+  controller: ['width'],
   glyph: ['slot'],
   hero: ['zoom'],
-  link: ['width', 'dot'],
+  link: ['width', 'dot', 'slot'],
   slot: ['index'],
   snapshot: ['dim'],
 };

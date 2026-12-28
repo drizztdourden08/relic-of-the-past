@@ -1,11 +1,10 @@
 /* @layer shared-game @kind logic */
 import type { SlotAssignment, SlotIndex } from '../../controls/scheme';
 import type { SlotAssignments, SlotPlacement } from './pause.type';
+import { keepsAButton } from './keeps-a-button';
 import { sameAssignment } from './same-assignment';
 
 const isFree = (assignment: SlotAssignment | undefined): boolean => !assignment || assignment.kind === 'none';
-
-const keepsAButton = (assignment: SlotAssignment): boolean => assignment.kind === 'sword' || assignment.kind === 'action';
 
 const placeAssignment = ({ assignments, slot, target, slots }: SlotPlacement): SlotAssignments | null => {
   const from = Object.keys(assignments).map(Number)

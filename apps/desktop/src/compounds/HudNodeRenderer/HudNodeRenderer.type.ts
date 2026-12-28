@@ -4,6 +4,7 @@ import type { HudCountdownVariant } from '../HudCountdown';
 import type { PlacedNode, HudElementSpec, HudWordsReader } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
 import type { GlyphSource } from '@rotp/input-mapping';
+import type { PadLook, PadPart } from '@app/input/pad-art';
 import type { HudMenuDrawing } from './behavior/hud-menu-drawing.type';
 
 type HudGlyphSpec = Omit<Extract<HudElementSpec, { type: 'glyph' }>, 'slot'> & { slot?: SlotIndex };
@@ -42,11 +43,19 @@ interface HudCountdownContent {
   fractionLeft: number;
 }
 
+interface HudControllerContent {
+  look: PadLook | 'keyboard';
+  parts: readonly PadPart[];
+  positions: Readonly<Record<SlotIndex, string | null>>;
+  keys: readonly string[];
+}
+
 interface HudNodeContent {
   vitals: HudVitalsContent;
   slots: Readonly<Record<SlotIndex, HudSlotContent>>;
   glyph: (spec: HudGlyphSpec) => GlyphSource | null;
   countdown?: HudCountdownContent;
+  controller?: HudControllerContent;
 }
 
 interface HudNodeRendererProps {
@@ -65,6 +74,6 @@ interface HudNodeRendererProps {
 interface DrawOrigin { x: number; y: number }
 
 export type {
-  DrawOrigin, HudCountdownContent, HudGlyphSpec, HudNodeContent, HudNodeRendererProps, HudSlotContent,
+  DrawOrigin, HudControllerContent, HudCountdownContent, HudGlyphSpec, HudNodeContent, HudNodeRendererProps, HudSlotContent,
   HudVitalsContent,
 };

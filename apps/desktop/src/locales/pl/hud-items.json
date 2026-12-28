@@ -1,4 +1,8 @@
 {
+  "role.action": "Przycisk akcji",
+  "role.action.text": "Podnosi, rozmawia, otwiera i biegnie. W menu podnosi i odkłada.",
+  "role.cancel": "Przycisk powrotu",
+  "role.cancel.text": "Zamach mieczem. W menu cofa.",
   "rule.use": "Użyj",
   "rule.toggle": "Użyj, użyj ponownie, by przerwać",
   "rule.burst": "Użyj, użyj ponownie, by rozbić",

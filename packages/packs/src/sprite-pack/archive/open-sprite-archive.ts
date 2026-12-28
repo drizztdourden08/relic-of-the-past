@@ -1,5 +1,5 @@
 /* @layer shared-storage @kind logic */
-import { entryData, readZipDirectory } from '@rotp/hub-contracts';
+import { bytesReader, entryData, readZipDirectory } from '@rotp/hub-contracts';
 import type { ZipEntry } from '@rotp/hub-contracts';
 import { SpritePackError } from '../problem/sprite-pack-error';
 import { SPRITE_DETAIL_MAX, SPRITE_PACK_LIMITS } from '../sprite-pack.constants';
@@ -28,10 +28,7 @@ const refuseEntries = (entries: readonly ZipEntry[]): void => {
 
 const openSpriteArchive = async (bytes: Uint8Array): Promise<SpriteArchive> => {
   if (ZIP_MARK.some((mark, at) => bytes[at] !== mark)) throw new SpritePackError('not-a-pack');
-  const source = {
-    bytes: bytes.length,
-    range: (start: number, length: number) => Promise.resolve(bytes.subarray(start, start + length)),
-  };
+  const source = bytesReader(bytes);
   const entries = await readZipDirectory(source).catch(() => { throw new SpritePackError('damaged'); });
   refuseEntries(entries);
   const entryOf = new Map(entries.map((entry) => [entry.name, entry]));

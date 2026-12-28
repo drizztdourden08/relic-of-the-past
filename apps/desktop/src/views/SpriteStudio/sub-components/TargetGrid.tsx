@@ -2,10 +2,9 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, EmptyState, SectionHeader, Stack } from '@drizztdourden08/tessera/primitives';
 import type { StudioScreenProps } from '../behavior/studio-model.type';
-import { ENTRY_TABS, TAB_KINDS } from '../SpriteStudio.constants';
+import { TAB_KINDS } from '../SpriteStudio.constants';
+import { GROUPS } from './TargetGrid.constants';
 import { TargetTile } from './TargetTile';
-
-const GROUPS = ENTRY_TABS.filter((tab) => TAB_KINDS[tab] !== null);
 
 const TargetGrid = ({ model }: StudioScreenProps) => {
   const t = useT();

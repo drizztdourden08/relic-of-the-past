@@ -19,7 +19,7 @@ import { SpriteStudio } from '@app/views/SpriteStudio';
 
 const Layer = () => <SpriteStudio host={useSpritePackHost()} />;
 `,
-  propsHash: '0000000000000000',
+  propsHash: '1d27eeb9a9b9480f',
 } satisfies ComponentUsage;
 
 export { usage };

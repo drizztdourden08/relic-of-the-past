@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { PackagePlan } from '@rotp/packs';
 import type { StudioPack } from '../SpriteStudio.type';
-
-type PlanRow = { key: string; packId: string; target: string; allowed: boolean };
+import type { PlanRow } from './package-plan.type';
 
 const packagePlan = (rows: readonly PlanRow[], checked: ReadonlySet<string>, packs: readonly StudioPack[]): PackagePlan => {
   const picks = rows.filter((row) => row.allowed && checked.has(row.key)).map(({ packId, target }) => ({ packId, target }));
