@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "歩く速さを1.5倍または2倍にします。ダッシュ、泳ぎ、そのほかの世界の速さは変わりません。バニラ同等には「標準」のままにしてください。",
   "feature.wallmastersStayDefeated.label": "ウォールマスターは倒したまま",
   "feature.wallmastersStayDefeated.message": "ウォールマスターを倒すと、部屋を出るまで天井から新しく落ちてきません。自分で天井に戻ったものは、また落ちてきます。",
+  "feature.clearOldRoomEnemies.label": "部屋の移動時に敵を消す",
+  "feature.clearOldRoomEnemies.message": "次の部屋が別の敵の画像を使うとき、画面がスクロールする前に元の部屋の敵を消すため、敵が崩れたブロックに見えることがなくなります。オリジナルにはないため、バニラ同等にはオフにしてください。",
   "feature.turnWhileDashing.label": "ダッシュ中に曲がる",
   "feature.turnWhileDashing.message": "ダッシュ中に最初の向きに固定されず、曲がれるようにします。操作感が変わるため、バニラ同等にはオフにしてください。",
   "feature.mirrorToDarkworld.label": "鏡で闇の世界へワープ",

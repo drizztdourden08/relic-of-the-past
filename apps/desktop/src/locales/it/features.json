@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Cammini 1,5 o 2 volte più veloce. Lo scatto, il nuoto e il resto del mondo mantengono il loro ritmo. Lascia su Normale per la parità con l'originale.",
   "feature.wallmastersStayDefeated.label": "I Wallmaster restano sconfitti",
   "feature.wallmastersStayDefeated.message": "Dopo aver sconfitto un Wallmaster, non ne cadono altri dal soffitto finché non esci dalla stanza. Uno che risale da solo torna comunque.",
+  "feature.clearOldRoomEnemies.label": "Rimuovi i nemici tra le stanze",
+  "feature.clearOldRoomEnemies.message": "Quando la stanza successiva usa altre immagini di nemici, quelli della stanza che lasci spariscono prima che la vista scorra, così non diventano mai blocchi confusi. Non presente nel gioco originale, quindi lascialo disattivato per la parità con l'originale.",
   "feature.turnWhileDashing.label": "Gira durante lo scatto",
   "feature.turnWhileDashing.message": "Permette di girare durante lo scatto invece di restare nella direzione iniziale. Cambia la sensazione del movimento, quindi lascialo disattivato per la parità con l'originale.",
   "feature.mirrorToDarkworld.label": "Specchio verso il Mondo Oscuro",

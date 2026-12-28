@@ -236,6 +236,7 @@
   "settings-sections.label.game-changing-bug-fixes": "Bugfixes die het spel veranderen",
   "settings-sections.label.haptics-enabled": "Haptiek",
   "settings-sections.label.hide-space-beyond-walls": "Ruimte voorbij muren verbergen",
+  "settings-sections.label.clear-old-room-enemies": "Vijanden tussen kamers wissen",
   "settings-sections.label.hud-count-layout": "Tellerindeling",
   "settings-sections.label.hud-countdown-style": "Aftelstijl",
   "settings-sections.label.hud-streamer-mode": "Streamermodus",

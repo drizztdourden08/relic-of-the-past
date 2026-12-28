@@ -236,6 +236,7 @@
   "settings-sections.label.game-changing-bug-fixes": "ゲームプレイが変わるバグ修正",
   "settings-sections.label.haptics-enabled": "触覚フィードバック",
   "settings-sections.label.hide-space-beyond-walls": "壁の向こうを隠す",
+  "settings-sections.label.clear-old-room-enemies": "部屋の移動時に敵を消す",
   "settings-sections.label.hud-count-layout": "カウンターの配置",
   "settings-sections.label.hud-countdown-style": "カウントダウンのスタイル",
   "settings-sections.label.hud-streamer-mode": "配信者モード",

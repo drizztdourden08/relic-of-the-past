@@ -25,6 +25,8 @@
   "section.enhancements-indoor.title": "屋内 / ダンジョン",
   "hide-space-beyond-walls.label": "壁の向こうを隠す",
   "hide-space-beyond-walls.description": "家、洞窟、聖域の壁の外側を黒く塗りつぶします。部屋自体とダンジョンには影響しません",
+  "clear-old-room-enemies.label": "部屋の移動時に敵を消す",
+  "clear-old-room-enemies.description": "次の部屋が別の敵の画像を使うとき、画面がスクロールする前に元の部屋の敵を消します。オリジナルでは敵が崩れたブロックに見えることがあります",
   "section.appearance.title": "外観",
   "link-sprite.label": "プレイヤースプライト",
   "link-sprite.description": "ライブラリからカスタムのプレイヤースプライトを選びます。"
