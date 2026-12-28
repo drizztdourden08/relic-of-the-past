@@ -950,6 +950,7 @@ void Ancilla02_FireRodShot(int k) {  // 8886d2
       ancilla_dir[k] &= ~0xC;
       if (((byte_7E0333 = ancilla_L[k]) & 0xf0) == 0xc0 || ((byte_7E0333 = ancilla_tile_attr[k]) & 0xf0) == 0xc0)
         Dungeon_LightTorch();
+      GbaAlttp_ShotBreaksPot(k);
     }
     FireShot_Draw(k);
   } else {
@@ -1387,6 +1388,8 @@ void Ancilla05_Boomerang(int k) {  // 8890fc
   // endif_2
   if (ancilla_G[k] && !(frame_counter & 1))
     AncillaAdd_SwordChargeSparkle(k);
+  if (ancilla_G[k])
+    GbaAlttp_ShotBreaksPot(k);
 
   if (ancilla_item_to_link[k]) {
     if (ancilla_K[k])

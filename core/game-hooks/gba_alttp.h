@@ -76,6 +76,9 @@ const uint8 *GbaAlttp_GetRoomOverlay(uint8 overlay);
 void GbaAlttp_RegisterRoomObjects(uint16 room);
 /* An arrow breaks the pot under its tip. True when the arrow ended there. */
 bool GbaAlttp_ArrowBreaksPot(int k);
+/* With the level 4 sword a swing, the fire rod's shot and the red boomerang break pots here. */
+bool GbaAlttp_SwordBreaksPots(void);
+void GbaAlttp_ShotBreaksPot(int k);
 /* True for a room of this dungeon whose pits hurt and return Link to the door. */
 bool GbaAlttp_IsHurtPitRoom(uint16 room);
 /* True when the file holds all four parts of the Four Sword. */
