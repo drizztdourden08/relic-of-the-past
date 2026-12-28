@@ -38,10 +38,6 @@
   height: var(--size-12);
 }
 
-.stream-checks__count[data-started] .progress-bar__fill {
-  min-width: var(--size-6);
-}
-
 .stream-checks__areas {
   display: grid;
   flex: 1 1 0;

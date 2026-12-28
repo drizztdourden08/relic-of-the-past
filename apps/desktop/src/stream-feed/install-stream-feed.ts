@@ -14,6 +14,8 @@ const link: FeedLink = {
 
 const installed = { done: false };
 
+const streamApi = (): StreamViewsApi | undefined => requireHostApi().streamViews;
+
 const drop = (): void => {
   link.run?.stop();
   link.run = null;
@@ -65,7 +67,7 @@ const installStreamFeed = (): void => {
     return;
   }
   installed.done = true;
-  const { streamViews: api }: { streamViews?: StreamViewsApi } = requireHostApi();
+  const api = streamApi();
   if (api === undefined) return;
   const seen: { settings: StreamViewsSettings | null; status: ServerStatus | null } = { settings: null, status: null };
   const judge = (): void => {

@@ -41,7 +41,7 @@ const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled, 
       ) : (
         <>
           <Field label={t('compounds:lobby-setup.address')}>
-            <RemoteAddress value={typedAddressOf(value)} disabled={disabled} onChange={(address) => onChange({ address })} />
+            <RemoteAddress value={typedAddressOf(value)} disabled={disabled} streamer={streamer} onChange={(address) => onChange({ address })} />
           </Field>
           <LobbyCodeField
             value={value.code} error={lobby.kind === 'error' ? text(lobby.text) : undefined} disabled={disabled}

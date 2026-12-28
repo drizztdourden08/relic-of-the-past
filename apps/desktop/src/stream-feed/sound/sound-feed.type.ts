@@ -33,4 +33,4 @@ interface FeedState {
   isStopped: boolean;
 }
 
-export type { FeedState, SoundFeed, SoundFeedDeps, SoundTap, SoundWant, TapSource };
+export type { FeedState, SoundFeed, SoundFeedDeps, SoundTap, TapSource };

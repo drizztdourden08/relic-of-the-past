@@ -5,7 +5,7 @@
   gap: var(--space-md);
   min-width: 0;
   padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--c-border);
+  border: var(--border-width-thin) solid var(--c-border);
   border-radius: var(--radius-md);
   background: var(--c-surface);
   color: var(--c-text);
@@ -43,7 +43,7 @@
   white-space: nowrap;
 }
 
-.now-playing__title { font-weight: 600; }
+.now-playing__title { font-weight: var(--weight-semi); }
 
 .now-playing__pack {
   color: var(--c-text-muted);

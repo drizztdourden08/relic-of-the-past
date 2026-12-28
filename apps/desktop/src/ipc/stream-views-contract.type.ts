@@ -26,4 +26,4 @@ interface StreamViewsApi {
   onSettingsChanged: (callback: StreamViewsEventContract['streamViews:settingsChanged']) => () => void;
 }
 
-export type { FeedConnectArgs, StreamViewsApi, StreamViewsEventContract, StreamViewsInvokeContract };
+export type { StreamViewsApi, StreamViewsEventContract, StreamViewsInvokeContract };

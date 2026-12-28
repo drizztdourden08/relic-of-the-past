@@ -22,4 +22,4 @@ interface MasterRoute {
   keepLocal: boolean;
 }
 
-export type { GameSoundNode, MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };
+export type { MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };

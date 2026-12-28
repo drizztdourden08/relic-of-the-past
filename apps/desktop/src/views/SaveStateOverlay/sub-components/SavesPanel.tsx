@@ -3,9 +3,9 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { SaveSlot } from '../../../compounds/SaveSlot';
 import { useSlotTrack } from '../behavior/useSlotTrack';
 import { SHORTCUT_KEYS, SLOT_COUNT } from '../SaveStateOverlay.constants';
-import '../SaveStateOverlay.css';
 import { OverlayHints } from './OverlayHints';
 import type { SavesPanelProps } from './SavesPanel.type';
+import './SavesPanel.css';
 
 const SavesPanel = ({ shown, pictures, onClose, onSave, onLoad }: SavesPanelProps) => {
   const { animating, busy, highlightedSlot, holdProgress, hints, times } = shown;

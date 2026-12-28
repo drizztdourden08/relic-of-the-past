@@ -6,13 +6,13 @@ import type { OptionValue } from '@rotp/stream-views';
 import { useInputDisplay } from '@app/input-display';
 import { optionTextKey } from '../behavior/option-text-key';
 import { shownOptions } from '../behavior/shown-options';
-import { useStreamLayouts } from '../behavior/useStreamLayouts';
+import { useHudLayouts } from '@app/hooks/useHudLayouts';
 import { OptionControl } from './OptionControl';
 import type { RoutePartProps } from '../StreamViews.type';
 
 const RouteOptions = ({ model, route }: RoutePartProps) => {
   const t = useT();
-  const layouts = useStreamLayouts();
+  const layouts = useHudLayouts();
   const { pads } = useInputDisplay();
   const { options } = model.settings.routes[route.id];
   const save = (next: Record<string, OptionValue>) => model.changeRoute(route.id, { options: next });

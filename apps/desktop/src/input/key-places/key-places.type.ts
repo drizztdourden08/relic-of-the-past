@@ -11,4 +11,4 @@ interface AxisSpan { at: number; size: number }
 
 interface KeySetPlan { keys: readonly KeyPlace[]; columns: number; rows: number }
 
-export type { AxisSpan, KeyPlace, KeyRowDef, KeySetPlan, KeySpot };
+export type { AxisSpan, KeyPlace, KeyRowDef, KeySetPlan };

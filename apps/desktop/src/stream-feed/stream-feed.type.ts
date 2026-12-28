@@ -60,6 +60,18 @@ interface FeedLink {
   sound: SoundSettings;
 }
 
+interface OccasionBook<T> {
+  current: () => T;
+  watch: Watch;
+}
+
+interface OccasionBookDeps<T> {
+  atRest: T;
+  occasionNow: () => string;
+  load: () => Promise<T>;
+  sources: readonly Watch[];
+}
+
 interface CardParts {
   run: RunRecord | null;
   seed: SeedCardFacts | null;
@@ -75,6 +87,7 @@ interface HeldRun {
 interface CountedArea extends TrackerArea { latest: number }
 
 export type {
-  Book, BookAttach, BookEdit, CardParts, CountedArea, FeedLink, FeedPort, FrameTap, FrameWish, HeldRun, Pulse, SliceSender, SliceSources, SoundSettings, Stop,
+  Book, BookAttach, BookEdit, CardParts, CountedArea, FeedLink, FeedPort, FrameTap, FrameWish, HeldRun, OccasionBook, OccasionBookDeps, Pulse,
+  SliceSender, SliceSources, SoundSettings, Stop,
   StreamFeedDeps, StreamFeedRun, Watch,
 };

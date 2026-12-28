@@ -29,4 +29,4 @@ interface StatusParts {
   clients: readonly StreamClient[];
 }
 
-export type { Clients, FeedStore, Listener, ListenerPlan, ListenerScope, ServerState, StatusParts };
+export type { Clients, Listener, ListenerPlan, ListenerScope, ServerState, StatusParts };

@@ -31,4 +31,4 @@ interface PadPartsArgs {
 
 interface PartDef { anchor: ControllerSlotId; kind: PadPart['kind']; position: string }
 
-export type { PadBox, PadLook, PadPart, PadPartsArgs, PadShape, PadSpot, PadSpotArgs, PadTweaks, PartDef };
+export type { PadBox, PadLook, PadPart, PadPartsArgs, PadShape, PadSpot, PadSpotArgs, PartDef };

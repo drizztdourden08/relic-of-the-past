@@ -9,4 +9,4 @@ interface ValueBoxProps extends Omit<BoxProps, 'style'> {
   values: BoxValues;
 }
 
-export type { BoxValues, ValueBoxProps };
+export type { ValueBoxProps };

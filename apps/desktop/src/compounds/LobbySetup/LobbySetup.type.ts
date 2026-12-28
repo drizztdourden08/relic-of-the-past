@@ -81,6 +81,7 @@ interface RemoteAddressProps {
   value: PatternValue;
   onChange: (next: PatternValue) => void;
   disabled: boolean;
+  streamer: boolean;
 }
 
 interface SeatFieldProps {

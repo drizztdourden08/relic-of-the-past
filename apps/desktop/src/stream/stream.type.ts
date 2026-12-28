@@ -51,6 +51,10 @@ interface NoticeListProps {
   notices: readonly StreamNotice[];
 }
 
+interface NoticePageProps extends NoticeListProps {
+  rows: number;
+}
+
 interface NoticeContentProps {
   notice: StreamNotice;
 }
@@ -90,4 +94,4 @@ interface RouteStageProps {
 
 type RoutePage = ComponentType<RoutePageProps>;
 
-export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, HeldItem, LeastRoom, LeastRoomOf, LeastRoomWish, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, RunTimes, StreamCardProps, StreamSetup, StreamStore, WholeFit, WholePageProps };
+export type { NoticeContentProps, NoticeListProps, NoticePageProps, SizeCanvasProps, FeedHandlers, FrameShot, HeldItem, LeastRoom, LeastRoomOf, LeastRoomWish, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, RunTimes, StreamCardProps, StreamSetup, StreamStore, WholeFit, WholePageProps };
