@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Fixar att man är utelåst från sparmenyn när man dör direkt efter att ha kastat en medaljong.",
   "feature.fixBunnyPaletteAfterMap.label": "Kaninfärger efter kartan",
   "feature.fixBunnyPaletteAfterMap.message": "Fixa att kaninen behåller Links tunikafärger efter att kartskärmen stängts i Mörka världen.",
+  "feature.mountainGraphics.label": "Dödsbergets grafik",
+  "feature.mountainGraphics.message": "Dödsberget behåller sin egen grafik när du flyger dit medan det fortfarande regnar, eller när du går över dess kant.",
   "controls.function.saveState": "Spara tillstånd {slot}",
   "controls.function.loadState": "Läs in tillstånd {slot}",
   "controls.function.pause": "Paus",

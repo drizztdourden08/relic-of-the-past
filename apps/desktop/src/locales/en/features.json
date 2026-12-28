@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Fixes being locked out of the save menu when you die right after casting a medallion.",
   "feature.fixBunnyPaletteAfterMap.label": "Bunny colors after the map",
   "feature.fixBunnyPaletteAfterMap.message": "Fix the bunny keeping Link's mail colors after the map screen closes in the Dark World.",
+  "feature.mountainGraphics.label": "Death Mountain graphics",
+  "feature.mountainGraphics.message": "Death Mountain keeps its own graphics when you fly there while it still rains, or when you walk over its edge.",
   "controls.function.saveState": "Save State {slot}",
   "controls.function.loadState": "Load State {slot}",
   "controls.function.pause": "Pause",

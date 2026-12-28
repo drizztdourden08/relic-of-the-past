@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Corrige quedarse sin acceso al menú de guardado cuando mueres justo después de lanzar un medallón.",
   "feature.fixBunnyPaletteAfterMap.label": "Colores del conejo tras el mapa",
   "feature.fixBunnyPaletteAfterMap.message": "Corrige que el conejo conserve los colores de la túnica de Link tras cerrar la pantalla del mapa en el Mundo Oscuro.",
+  "feature.mountainGraphics.label": "Gráficos de la Montaña de la Muerte",
+  "feature.mountainGraphics.message": "La Montaña de la Muerte conserva sus propios gráficos cuando llegas volando mientras aún llueve, o cuando cruzas su borde a pie.",
   "controls.function.saveState": "Guardar estado {slot}",
   "controls.function.loadState": "Cargar estado {slot}",
   "controls.function.pause": "Pausa",

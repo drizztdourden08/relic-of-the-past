@@ -3703,6 +3703,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.saveMenuLockoutAfterMedallionFix.message': Record<never, never>;
     'features:feature.fixBunnyPaletteAfterMap.label': Record<never, never>;
     'features:feature.fixBunnyPaletteAfterMap.message': Record<never, never>;
+    'features:feature.mountainGraphics.label': Record<never, never>;
+    'features:feature.mountainGraphics.message': Record<never, never>;
     'features:controls.function.saveState': { slot: string | number };
     'features:controls.function.loadState': { slot: string | number };
     'features:controls.function.pause': Record<never, never>;

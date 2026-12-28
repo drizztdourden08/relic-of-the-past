@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Behebt, dass du aus dem Speichermenü ausgesperrt bist, wenn du direkt nach einem Medaillon-Zauber stirbst.",
   "feature.fixBunnyPaletteAfterMap.label": "Hasenfarben nach der Karte",
   "feature.fixBunnyPaletteAfterMap.message": "Behebt, dass der Hase nach dem Schließen des Kartenbildschirms in der Dunklen Welt die Gewandfarben von Link behält.",
+  "feature.mountainGraphics.label": "Grafik des Todesbergs",
+  "feature.mountainGraphics.message": "Der Todesberg behält seine eigene Grafik, wenn du hinfliegst, während es noch regnet, oder wenn du zu Fuß über seinen Rand gehst.",
   "controls.function.saveState": "Spielstand speichern {slot}",
   "controls.function.loadState": "Spielstand laden {slot}",
   "controls.function.pause": "Pause",

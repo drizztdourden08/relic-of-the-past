@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Corregge il blocco del menu di salvataggio quando muori subito dopo aver usato un medaglione.",
   "feature.fixBunnyPaletteAfterMap.label": "Colori del coniglio dopo la mappa",
   "feature.fixBunnyPaletteAfterMap.message": "Corregge il coniglio che mantiene i colori della tunica di Link dopo la chiusura della mappa nel Mondo Oscuro.",
+  "feature.mountainGraphics.label": "Grafica del Monte della Morte",
+  "feature.mountainGraphics.message": "Il Monte della Morte mantiene la propria grafica quando ci arrivi in volo mentre piove ancora, o quando ne superi il bordo a piedi.",
   "controls.function.saveState": "Salva stato {slot}",
   "controls.function.loadState": "Carica stato {slot}",
   "controls.function.pause": "Pausa",

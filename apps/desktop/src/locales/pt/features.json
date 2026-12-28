@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Corrige ficar sem acesso ao menu de save ao morrer logo após usar um medalhão.",
   "feature.fixBunnyPaletteAfterMap.label": "Cores do coelho após o mapa",
   "feature.fixBunnyPaletteAfterMap.message": "Corrige o coelho manter as cores da túnica do Link após fechar o mapa no Mundo Sombrio.",
+  "feature.mountainGraphics.label": "Gráficos da Montanha da Morte",
+  "feature.mountainGraphics.message": "A Montanha da Morte mantém seus próprios gráficos quando você voa até lá enquanto ainda chove, ou quando atravessa a borda dela a pé.",
   "controls.function.saveState": "Salvar estado {slot}",
   "controls.function.loadState": "Carregar estado {slot}",
   "controls.function.pause": "Pausar",

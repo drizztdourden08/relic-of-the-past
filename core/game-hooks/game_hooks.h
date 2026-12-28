@@ -1003,5 +1003,6 @@ uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla);
 
 // ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
 #include "cut_content.h"
+#include "area_graphics.h"
 
 #endif // GAME_HOOKS_H

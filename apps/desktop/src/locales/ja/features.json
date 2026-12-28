@@ -209,6 +209,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "メダルを発動した直後に死亡すると、セーブメニューが使えなくなる問題を修正します。",
   "feature.fixBunnyPaletteAfterMap.label": "マップを閉じた後のウサギの色",
   "feature.fixBunnyPaletteAfterMap.message": "闇の世界でマップ画面を閉じた後、ウサギがリンクの服の色のままになる問題を修正します。",
+  "feature.mountainGraphics.label": "デスマウンテンのグラフィック",
+  "feature.mountainGraphics.message": "まだ雨が降っているうちに飛んで行ったときや、歩いて山の端を越えたときも、デスマウンテン本来のグラフィックを表示します。",
   "controls.function.saveState": "ステートセーブ {slot}",
   "controls.function.loadState": "ステートロード {slot}",
   "controls.function.pause": "ポーズ",
