@@ -36,19 +36,11 @@ html,
   overflow: hidden;
 }
 
-.stream-picture-space--fill {
+.stream-picture-space--shifted {
+  bottom: auto;
   width: 100%;
   height: auto;
-}
-
-.stream-picture-space--top {
   margin-top: 0;
-  bottom: auto;
-}
-
-.stream-picture-space--bottom {
-  margin-bottom: 0;
-  top: auto;
 }
 
 .stream-list {

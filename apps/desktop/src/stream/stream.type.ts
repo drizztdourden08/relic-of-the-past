@@ -47,8 +47,7 @@ interface NoticeContentProps {
 
 interface SizeCanvasProps {
   scale: number;
-  anchor?: 'top' | 'bottom';
-  fill?: boolean;
+  shift?: number;
   children: ReactNode;
 }
 
