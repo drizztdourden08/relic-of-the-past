@@ -34,10 +34,9 @@ const swordFiles = (rom: GbaRomReader): SpriteBuffer[] => {
 const basketFiles = (rom: GbaRomReader): SpriteBuffer[] => {
   const { colours, pictures } = extractBasketPanel(rom);
   const row = Array.from({ length: ROW_COLOURS }, (_, at) => colours.readUInt16LE(at * 2));
-  return pictures.flatMap((picture, held) => {
-    if (held === 0) return [];
+  return pictures.map((picture, at) => {
     const tiles = decode4bppTileset(picture, picture.length / TILE_BYTES);
-    return [asFile(`${PALACE_BASKET_FILE}-${held}`, clearOutside(paintTiles(tiles, BASKET_COLUMNS, row)))];
+    return asFile(`${PALACE_BASKET_FILE}-${at + 1}`, clearOutside(paintTiles(tiles, BASKET_COLUMNS, row)));
   });
 };
 
