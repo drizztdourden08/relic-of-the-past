@@ -8,6 +8,7 @@ interface RunHistoryProps {
 interface RunHistoryRowProps {
   profileId: string;
   run: RunSummary;
+  narrow: boolean;
   onShow: (runId: string) => void;
 }
 

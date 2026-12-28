@@ -3,6 +3,7 @@ import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { RunStatus } from '@rotp/run-record';
 
 const RUN_HISTORY_ROWS = 20;
+const ALL_COLUMNS_MIN_REM = 28;
 
 const runStatusNames = (t: I18n['t']): Record<RunStatus, string> => ({
   running: t('profiles:home.runs.status.running'),
@@ -11,4 +12,4 @@ const runStatusNames = (t: I18n['t']): Record<RunStatus, string> => ({
   'given-up': t('profiles:home.runs.status.given-up'),
 });
 
-export { RUN_HISTORY_ROWS, runStatusNames };
+export { ALL_COLUMNS_MIN_REM, RUN_HISTORY_ROWS, runStatusNames };
