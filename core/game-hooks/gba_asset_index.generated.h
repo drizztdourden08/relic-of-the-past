@@ -66,6 +66,7 @@ enum {
   kGbaAssetQuestRooms,  // kGbaAlttpQuestRooms: Base rooms the riddle quest adds a person to: room id words, then one sprite list per room in the engine format.
   kGbaAssetLumberjack,  // kGbaAlttpLumberjack: The riddle quest giver: his record, his sprite tiles (tile number then 32 bytes each), the basket picture.
   kGbaAssetHurricaneSpin,  // kGbaAlttpHurricaneSpin: The sword technique the riddle quest teaches: last climbing charge count, chime count, sparkle frame mask, release count, first and last step that take the button, restart step, sword frames, three magic costs, four pushes by facing, straight and diagonal speed, slowed speed on the ground and on stairs.
+  kGbaAssetMenuParts,  // kGbaPalaceMenuParts: The item menu's panel of the Four Sword in the dungeon: its title's six tiles and the sword's four, as 2bpp tiles (sheet 0x0827C5CC), then three colours of the last sword (0x083BF7DA).
   kGbaAlttpAssetCount,
 };
 // clang-format on

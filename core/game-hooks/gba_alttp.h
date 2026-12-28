@@ -100,6 +100,10 @@ void GbaAlttp_SwordReceiptTilesDecoded(uint8 item);
 uint8 GbaAlttp_SwordReceiptPalette(uint8 item, uint8 native);
 /* Closes a frame for the held up part and the altar's colours. */
 void GbaAlttp_SwordFrameEnd(void);
+/* Draws the four parts into the item menu's progress box. False outside this dungeon. */
+bool GbaAlttp_DrawSwordPanel(uint16 *box);
+/* Keeps that panel's tiles and colours while the item menu is open. */
+void GbaAlttp_MenuPartsFrameEnd(void);
 /* Runs the prize tag of a boss room of this dungeon. False outside the dungeon. */
 bool GbaAlttp_RunPrizeTag(int k);
 /* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */
