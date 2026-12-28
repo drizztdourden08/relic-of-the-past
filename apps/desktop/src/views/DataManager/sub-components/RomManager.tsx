@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { RomList } from './rom-manager/RomList';
 import { RomDetailPanel } from './rom-manager/RomDetailPanel';
-import { RomCreateWizard } from './rom-manager/RomCreateWizard';
+import { RomCreateWizard } from './RomCreateWizard';
 import { useRomManager } from './rom-manager/useRomManager';
 import { useRomExtraction } from './rom-manager/useRomExtraction';
 import { FirstProfileCallout } from './rom-manager/FirstProfileCallout';
