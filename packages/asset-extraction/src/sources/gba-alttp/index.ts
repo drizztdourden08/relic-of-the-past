@@ -22,6 +22,7 @@ export {
   extractLikeLikeRecord,
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
+export { extractDarkLinkRecord } from './dark-link-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';
 export { compareSpriteSheets } from './sprite-sheet-identity';

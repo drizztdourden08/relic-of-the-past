@@ -2923,7 +2923,7 @@ void Sprite_DoHitBoxesFast(int k, SpriteHitBox *hb) {  // 86f645
   t = Sprite_GetY(k) + (int8)BYTE(dungmap_var8);
   hb->r5_spr_ylo = t;
   hb->r11_spr_yhi = t >> 8;
-  hb->r6_spr_xsize = hb->r7_spr_ysize = (sprite_type[k] == 0x6a) ? 16 : 3;
+  hb->r6_spr_xsize = hb->r7_spr_ysize = GbaAlttp_AttackBoxSize((sprite_type[k] == 0x6a) ? 16 : 3);
 }
 
 void Sprite_ApplyRecoilToLink(int k, uint8 vel) {  // 86f688

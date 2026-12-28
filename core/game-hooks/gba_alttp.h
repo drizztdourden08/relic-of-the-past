@@ -100,6 +100,12 @@ void GbaAlttp_KeepHostedSpriteProperties(int k, const uint8 *record);
 // Type 0xF6, the dungeon's last boss. Weak no-ops until the file that owns the fight defines them.
 void GbaAlttp_Sprite_F6_Init(int k);
 void GbaAlttp_Sprite_F6_Main(int k);
+// The pose and frame of the player draw, changed only while the last boss is drawn as the player
+// (gba_dark_link_draw.c).
+void GbaAlttp_LinkPose(uint8 *pose, uint8 *frame);
+// The size of a sprite's attack box. The engine's own unless the last boss is striking
+// (gba_dark_link_strike.c).
+uint8 GbaAlttp_AttackBoxSize(uint8 engine_size);
 // Type 0xF8, the shield eater (gba_like_like.c).
 void GbaAlttp_LikeLike_Init(int k);
 void GbaAlttp_LikeLike_Main(int k);

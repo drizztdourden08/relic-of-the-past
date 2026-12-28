@@ -43,6 +43,7 @@ enum {
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
   kGbaAssetHostedSprites,  // kGbaPalaceHostedSprites: Per added sprite type: type byte, eight property bytes, sixteen damage classes.
   kGbaAssetLikeLike,  // kGbaPalaceLikeLike: The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).
+  kGbaAssetDarkLink,  // kGbaPalaceDarkLink: The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528.
   kGbaAlttpAssetCount,
 };
 // clang-format on

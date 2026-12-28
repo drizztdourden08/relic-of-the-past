@@ -35,6 +35,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
   { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },
   { name: 'kGbaPalaceLikeLike', description: 'The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).' },
+  { name: 'kGbaPalaceDarkLink', description: "The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

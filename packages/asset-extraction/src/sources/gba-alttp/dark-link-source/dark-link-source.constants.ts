@@ -1,0 +1,12 @@
+/* @layer shared-asset-extraction @kind constants */
+const DARK_LINK_TABLES = 0x0817d6a0;
+const DARK_LINK_TABLES_END = 0x0817d854;
+const FOUR_SWORDS_TABLES = 0x081804c0;
+const FOUR_SWORDS_TABLES_END = 0x08180528;
+
+export {
+  DARK_LINK_TABLES,
+  DARK_LINK_TABLES_END,
+  FOUR_SWORDS_TABLES,
+  FOUR_SWORDS_TABLES_END,
+};

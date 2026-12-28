@@ -4,7 +4,7 @@ import { objPaletteRecords } from '../../extensions/second-cartridge-palettes';
 import { ANIMATED_TILES_GBA_4BPP } from '../../extensions/second-cartridge-animated-tiles';
 import { convertGbaSheetToSnes4bpp } from '../../graphics/gba-native';
 import { torchTableRecord } from '../../extensions/second-cartridge-torches';
-import { extractHostedSpriteRecords, extractLikeLikeRecord } from '../../sources/gba-alttp';
+import { extractDarkLinkRecord, extractHostedSpriteRecords, extractLikeLikeRecord } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
 import type { SupplementBuilders, SupplementContext } from './supplement-builders.type';
@@ -30,6 +30,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
       [...torchTableRecord(rom, snes, new Set(rooms.map(room => room.id)))]),
     kGbaPalaceHostedSprites: () => assets.addPacked('kGbaPalaceHostedSprites', extractHostedSpriteRecords(rom)),
     kGbaPalaceLikeLike: () => assets.addUint8('kGbaPalaceLikeLike', [...extractLikeLikeRecord(rom)]),
+    kGbaPalaceDarkLink: () => assets.addUint8('kGbaPalaceDarkLink', [...extractDarkLinkRecord(rom)]),
   };
 };
 
