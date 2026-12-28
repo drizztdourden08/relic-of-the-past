@@ -4,7 +4,6 @@ import { ACCESSIBILITY_KEY, accessibilityFromSnapshot } from '../../world/access
 import { deliverableListsOf } from '../../world/fill/deliverable-lists';
 import { AP_GAME } from '../ap-game';
 import { preRolledOfSnapshot } from '../pre-rolled';
-import { onlineValuesOf } from './online-values-of';
 import { rotpOptionRows } from './rotp-option-rows';
 import type { PlayerFile } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { RandomizerOptionsSnapshot } from '../../world/options.type';
@@ -18,10 +17,9 @@ const preRolledOf = (input: PlayerFileInput, options: RandomizerOptionsSnapshot)
 
 const rotpPlayerFileOf = (input: PlayerFileInput): PlayerFile => {
   const { deathLink } = input;
-  const values = onlineValuesOf(input.options.values);
   const options: RandomizerOptionsSnapshot = {
     ...input.options,
-    values: deathLink === undefined ? values : { ...values, [DEATH_LINK_KEY]: deathLink },
+    values: deathLink === undefined ? input.options.values : { ...input.options.values, [DEATH_LINK_KEY]: deathLink },
   };
   return playerFileOf({
     game: AP_GAME,

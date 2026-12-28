@@ -22,7 +22,6 @@ export { FLUTE_DIG_SPOT_KEY } from '../../world/flute-dig-spot';
 export type { OptionDescription } from '../../world/option-description.type';
 export { detailsOf, plainTextOf } from '../../world/option-description';
 export { MEDALLION_OPTION_KEYS, OPTION_GROUPS, baselineValues, optionByKey, optionCatalog, optionText, setExportOptionMessages, setOptionTextResolver } from '../../world/options';
-export { LOCAL_ONLY_OPTION_KEYS } from '../../world/options/local-only-option-keys.constants';
 export type { OptionDef, OptionGroup, OptionValue, RandomizerOptionsSnapshot } from '../../world/options.type';
 export { POTION_CAULDRONS, blockedContentNote, blockedContentsOf, potionPriceOverrides, potionPriceStateOfValues, reconcilePotionPrices } from '../../world/potion-price';
 export { RETRO_BOW_KEY, RETRO_QUIVER_ITEM, RETRO_QUIVER_PRICE, RETRO_SILVER_COST_KEY, RETRO_WOOD_COST_KEY } from '../../world/retro/retro-bow.constants';
