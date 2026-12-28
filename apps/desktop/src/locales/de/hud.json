@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "ein Abstand kann nicht negativ sein",
   "issue.one-or-four": "erwartet: ein Wert oder eine Liste von vier",
   "issue.position": "weder eine SDL-Position noch ''DPAD'': {got}",
-  "issue.file-or-picture": "erwartet: eine Datei, oder '{ from: ''data'', name }' mit dem Namen eines Bildes",
+  "issue.file-or-picture": "erwartet: eine Datei, oder '{' from: ''data'', name '}' mit dem Namen eines Bildes",
   "issue.words": "erwartet: ein Text, '{ key }' oder '{ words }'",
   "issue.paint": "erwartet: eine Farbe als Text, '{ gradient, stops }' oder '{ image }'",
   "issue.own-colour": "erwartet: eine Farbe wie #e8a33d, nicht der Name einer anderen",

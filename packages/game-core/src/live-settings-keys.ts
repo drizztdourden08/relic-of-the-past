@@ -128,6 +128,7 @@ const LIVE_SETTING_KEYS = [
   'linkSprite',
   'resumeMSU',
   'resetMSUAtTitle',
+  'notifyCheckFound',
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 

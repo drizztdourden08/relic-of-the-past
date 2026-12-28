@@ -66,6 +66,7 @@
   "section.hud-display.title": "Skärm",
   "hud-mode.label": "HUD-läge",
   "hud-mode.description": "Original renderar HUD:en på spelytan. Förbättrad ersätter valda delar med ett högkvalitativt överlägg som stöder bredbild och mjuka animationer.",
+  "hud-mode.hint": "Hög rendering använder alltid Förbättrad.",
   "hud-enhanced-parts.label": "Förbättrade delar",
   "hud-enhanced-parts.description": "Välj vilka HUD-komponenter som ersätts av det förbättrade överlägget. Delar som inte väljs fortsätter använda spelets originalrendering.",
   "hud-style.label": "Stil",

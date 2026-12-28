@@ -48,6 +48,25 @@ const ABILITY_MESSAGES = {
 
 const NAME_PANEL_GRID: NameGrid = { maxCols: 8, maxLines: 2 };
 
+const ENGLISH = 'en';
+const TIER_NAME_RECORDS: Readonly<Record<string, string>> = { 'item-012-2': 'item-060' };
+const TRAILING_NOTE = /\s*[(\uff08][^)\uff09]*[)\uff09]\s*$/;
+
+const TOOL_NAME_MESSAGES: Readonly<Record<string, MessageKey>> = {
+  'item-013-1': 'game-labels:inv.name.boomerang',
+};
+
+const PLAIN_BOTTLE = 2;
+const PLAIN_BOTTLE_RECORD = 'item-023';
+const BOTTLE_MESSAGES: Readonly<Record<number, MessageKey>> = {
+  3: 'views-cheats:bottle.contents.red-potion',
+  4: 'views-cheats:bottle.contents.green-potion',
+  5: 'views-cheats:bottle.contents.blue-potion',
+  6: 'views-cheats:bottle.contents.fairy',
+  7: 'views-cheats:bottle.contents.bee',
+  8: 'views-cheats:bottle.contents.good-bee',
+};
+
 // eslint-disable-next-line local/no-em-dash
 const SEPARATORS = new Set(['-', '‐', '‑', '‒', '–', '—', '_', '/', '\\', '·']);
 
@@ -60,6 +79,7 @@ const SPECIAL_FOLDS: Record<string, string> = {
 };
 
 export {
-  ABILITY_MESSAGES, ABILITY_SLOT_PREFIX, AMPERSAND_COLS, BOTTLE_ITEM_SLOT, BOTTLE_PHASE_CLASS, HEADING_MESSAGES,
-  LABEL_SLOT_PREFIX, MENU_H, NAME_PANEL_GRID, PAUSE_NAMES_GROUP, SEPARATORS, SLOT_RECORD_IDS, SPECIAL_FOLDS,
+  ABILITY_MESSAGES, ABILITY_SLOT_PREFIX, AMPERSAND_COLS, BOTTLE_ITEM_SLOT, BOTTLE_MESSAGES, BOTTLE_PHASE_CLASS, ENGLISH,
+  HEADING_MESSAGES, LABEL_SLOT_PREFIX, MENU_H, NAME_PANEL_GRID, PAUSE_NAMES_GROUP, PLAIN_BOTTLE, PLAIN_BOTTLE_RECORD,
+  SEPARATORS, SLOT_RECORD_IDS, SPECIAL_FOLDS, TIER_NAME_RECORDS, TOOL_NAME_MESSAGES, TRAILING_NOTE,
 };

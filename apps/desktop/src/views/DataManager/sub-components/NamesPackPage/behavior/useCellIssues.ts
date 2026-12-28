@@ -15,7 +15,8 @@ const useCellIssues = (pack: NamePack, drafts: PackCellDrafts, reasonOf: (cell: 
     const reason = reasonOf(cell);
     if (reason === null) return [];
     const id = cellIdOf(cell);
-    return { id, key: cell.key, waiting: id in drafts, text: t('language-names:blocked', { name: nameOf(cell), reason }) };
+    const text = t('language-names:blocked', { name: nameOf(cell), reason });
+    return { id, key: cell.key, typed: cell.text, waiting: id in drafts, text };
   }), [t, nameOf, pack, drafts, reasonOf]);
 };
 

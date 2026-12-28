@@ -66,6 +66,7 @@
   "section.hud-display.title": "Pantalla",
   "hud-mode.label": "Modo del HUD",
   "hud-mode.description": "Original dibuja el HUD en el lienzo del juego. Mejorado sustituye las partes elegidas por una capa de alta calidad que admite pantalla ancha y animaciones suaves.",
+  "hud-mode.hint": "Con Renderizado alto siempre se usa Mejorado.",
   "hud-enhanced-parts.label": "Partes mejoradas",
   "hud-enhanced-parts.description": "Elige qué componentes del HUD sustituye la capa mejorada. Las partes no elegidas siguen con el dibujo original del juego.",
   "hud-style.label": "Estilo",

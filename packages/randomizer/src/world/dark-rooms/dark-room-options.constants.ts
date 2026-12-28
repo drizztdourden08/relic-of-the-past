@@ -10,7 +10,7 @@ const DARK_ROOM_OPTION_SEEDS: readonly OptionSeed[] = [
   {
     ...DARK_ROOM_TOGGLE,
     key: DARK_ROOM_REQUIRED_KEY,
-    displayName: msg('randomizer:darkRooms.required.name'),
+    displayName: msg('randomizer-rotp:darkRooms.required.name'),
     sourceDefault: DEFAULT_DARK_ROOM_SETTING.requireLight,
     baseline: DEFAULT_DARK_ROOM_SETTING.requireLight,
   },
