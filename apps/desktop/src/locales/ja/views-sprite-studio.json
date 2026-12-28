@@ -1,5 +1,5 @@
 {
-  "title": "スプライト",
+  "title": "スプライトスタジオ",
   "list.label": "スプライトパックで置き換えられるものすべて",
   "action.backToGameArt": "ゲームの絵に戻す",
   "action.backToList": "一覧に戻る",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "置き換えるもの",
   "detail.where": "登場する場所",
   "editor.changes": "{count, plural, other {#件の変更}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "{name}の絵",
   "editor.tools": "ツール",
   "editor.under": "下に表示",

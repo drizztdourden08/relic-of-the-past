@@ -1,5 +1,5 @@
 {
-  "title": "Sprites",
+  "title": "Estudio de sprites",
   "list.label": "Todo lo que un paquete de sprites puede reemplazar",
   "action.backToGameArt": "Volver al arte del juego",
   "action.backToList": "Volver a la lista",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "Qué se reemplaza",
   "detail.where": "Dónde aparece",
   "editor.changes": "{count, plural, one {# cambio} other {# cambios}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Imágenes de {name}",
   "editor.tools": "Herramientas",
   "editor.under": "Debajo",

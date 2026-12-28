@@ -1,5 +1,5 @@
 {
-  "title": "Sprites",
+  "title": "Sprite Studio",
   "list.label": "Everything a sprite pack can replace",
   "action.backToGameArt": "Back to game art",
   "action.backToList": "Back to the list",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "What is replaced",
   "detail.where": "Where it appears",
   "editor.changes": "{count, plural, one {# change} other {# changes}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Pictures of {name}",
   "editor.tools": "Tools",
   "editor.under": "Under it",

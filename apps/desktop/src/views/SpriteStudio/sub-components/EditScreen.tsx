@@ -36,10 +36,11 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
   return (
     <StudioLayout
       editorLabel={t('views-sprite-studio:editor.label', { name: target.name })}
+      compactToolbar
       editorMinWidth={STUDIO_EDITOR_MIN_WIDTH}
       bar={{
-        title: t('views-sprite-studio:title'),
-        caption: t('views-sprite-studio:editor.crumb', { pack: pack.name, name: target.name }),
+        title: target.name,
+        caption: pack.name,
         status: (
           <Status tone={editor.draft.changes > 0 ? 'warning' : 'neutral'} variant="pill" size="sm">
             {t('views-sprite-studio:editor.changes', { count: editor.draft.changes })}

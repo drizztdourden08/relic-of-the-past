@@ -1,5 +1,5 @@
 {
-  "title": "Sprites",
+  "title": "Spritestudio",
   "list.label": "Alles wat een spritepakket kan vervangen",
   "action.backToGameArt": "Terug naar de spelbeelden",
   "action.backToList": "Terug naar de lijst",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "Wat wordt vervangen",
   "detail.where": "Waar het voorkomt",
   "editor.changes": "{count, plural, one {# wijziging} other {# wijzigingen}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Afbeeldingen van {name}",
   "editor.tools": "Gereedschap",
   "editor.under": "Eronder",

@@ -5,13 +5,21 @@ import { isExperimental } from '@app/shell/show-rules';
 import { useSpritePackHost } from '@app/sprite-packs';
 import { SpriteStudio } from '@app/views/SpriteStudio';
 
-const meta: ScreenMeta = { title: msg('views-sprite-studio:title'), icon: 'image', bare: true, menu: 'Advanced', when: isExperimental, keywords: ['sprite', 'sprites', 'pack', 'pixel', 'art', 'studio'] };
+const meta: ScreenMeta = {
+  title: msg('views-sprite-studio:title'),
+  icon: 'image',
+  showHeader: true,
+  order: 5,
+  fill: true,
+  when: isExperimental,
+  keywords: ['sprite', 'sprites', 'pack', 'pixel', 'art', 'studio', 'npc', 'enemy', 'boss'],
+};
 
-const SpriteStudioCard = () => {
+const SpritePacksPage = () => {
   const host = useSpritePackHost();
 
   return <SpriteStudio host={host} />;
 };
 
-export default SpriteStudioCard;
+export default SpritePacksPage;
 export { meta };

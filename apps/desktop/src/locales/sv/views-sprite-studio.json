@@ -1,5 +1,5 @@
 {
-  "title": "Spriter",
+  "title": "Spritestudio",
   "list.label": "Allt som ett spritepaket kan ersätta",
   "action.backToGameArt": "Tillbaka till spelets bilder",
   "action.backToList": "Tillbaka till listan",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "Vad som ersätts",
   "detail.where": "Var det syns",
   "editor.changes": "{count, plural, one {# ändring} other {# ändringar}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Bilder av {name}",
   "editor.tools": "Verktyg",
   "editor.under": "Under",

@@ -24,7 +24,7 @@ const HOBOS_SLEEP_BUBBLE: CharacterTargetSpec = {
     [[1, 16], [0, 16]],
     [[2, 15], [0, 16]],
   ],
-  screens: ['screen-026'],
+  screens: ['screen-080'],
 };
 
 export { HOBOS_SLEEP_BUBBLE };

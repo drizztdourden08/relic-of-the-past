@@ -28,7 +28,7 @@ const FLUTE_BIRD: CharacterTargetSpec = {
   animations: [
     [[1, 4], [0, 8]],
   ],
-  screens: ['screen-324', 'screen-280', 'screen-072', 'screen-059', 'screen-031'],
+  screens: ['screen-031'],
 };
 
 export { FLUTE_BIRD };

@@ -1,5 +1,5 @@
 {
-  "title": "Sprite'y",
+  "title": "Studio sprite'ów",
   "list.label": "Wszystko, co paczka sprite'ów może zastąpić",
   "action.backToGameArt": "Wróć do grafiki z gry",
   "action.backToList": "Wróć do listy",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "Co jest zastępowane",
   "detail.where": "Gdzie się pojawia",
   "editor.changes": "{count, plural, one {# zmiana} few {# zmiany} many {# zmian} other {# zmian}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Obrazy: {name}",
   "editor.tools": "Narzędzia",
   "editor.under": "Pod spodem",

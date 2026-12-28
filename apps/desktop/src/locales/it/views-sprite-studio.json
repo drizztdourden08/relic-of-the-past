@@ -1,5 +1,5 @@
 {
-  "title": "Sprite",
+  "title": "Studio sprite",
   "list.label": "Tutto ciò che un pacchetto di sprite può sostituire",
   "action.backToGameArt": "Torna alla grafica del gioco",
   "action.backToList": "Torna all'elenco",
@@ -75,7 +75,6 @@
   "detail.whatIsReplaced": "Che cosa viene sostituito",
   "detail.where": "Dove appare",
   "editor.changes": "{count, plural, one {# modifica} other {# modifiche}}",
-  "editor.crumb": "{pack} / {name}",
   "editor.label": "Immagini di {name}",
   "editor.tools": "Strumenti",
   "editor.under": "Sotto",

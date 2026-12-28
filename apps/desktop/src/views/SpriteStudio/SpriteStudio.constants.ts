@@ -17,7 +17,7 @@ const TAB_KINDS: Readonly<Record<EntryTab, StudioEntryKind | null>> = {
   buildings: 'building',
 };
 
-const ANY_REGION = '';
+const ANY_REGION = 'any';
 
 const MENU_PICTURE_PREFIX = 'hud-';
 

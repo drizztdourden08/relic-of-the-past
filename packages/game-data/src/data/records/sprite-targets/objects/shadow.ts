@@ -169,8 +169,8 @@ const SHADOW: CharacterTargetSpec = {
     [[0, 2], [2, 1]],
   ],
   screens: [
-    'screen-317', 'screen-113', 'screen-386', 'screen-028', 'screen-052', 'screen-092', 'screen-073', 'screen-081',
-    'screen-097', 'screen-058', 'screen-066', 'screen-074',
+    'screen-335', 'screen-445', 'screen-317', 'screen-113', 'screen-386', 'screen-028', 'screen-052', 'screen-092',
+    'screen-073', 'screen-081', 'screen-097', 'screen-058',
   ],
 };
 
