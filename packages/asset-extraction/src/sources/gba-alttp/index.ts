@@ -24,6 +24,7 @@ export {
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
 export { extractAddedFallingPath } from './overlord-source';
+export { extractPalaceEntranceMusic } from './entrance-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';

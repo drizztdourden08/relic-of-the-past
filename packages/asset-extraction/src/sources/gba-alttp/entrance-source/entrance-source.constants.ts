@@ -1,0 +1,16 @@
+/* @layer shared-asset-extraction @kind constants */
+const ENTRANCE_RECORDS = 0x08150ec4;
+const ENTRANCE_RECORD_BYTES = 44;
+const ENTRANCE_RECORD_MUSIC = 40;
+const PALACE_ENTRANCE = 0x85;
+const BASE_ENTRANCE_MUSIC = 0x82d82e;
+const NO_MUSIC = 0;
+
+export {
+  BASE_ENTRANCE_MUSIC,
+  ENTRANCE_RECORDS,
+  ENTRANCE_RECORD_BYTES,
+  ENTRANCE_RECORD_MUSIC,
+  NO_MUSIC,
+  PALACE_ENTRANCE,
+};

@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "gba_alttp_internal.h"
 
+#include "src/assets.h"
 #include "src/misc.h"
 #include "src/variables.h"
 
@@ -11,8 +12,9 @@
  * (table 0x08198C94, four bytes per sound, numbers 0x00 to 0x84), so a number read from its
  * code means nothing to the engine and several are above anything a set holds. No table on
  * the cartridge pairs the two lists. Each pair below was found by comparing a cartridge
- * routine with the engine routine it was made from: the same sprite, the same moment, one
- * number on each side. A number with set 0 has no proven pair yet and stays silent.
+ * routine with the engine routine it was made from: the same sprite or the same player
+ * move, the same moment, one number on each side. A number that is not listed, or has set 0,
+ * has no proven pair and stays silent.
  */
 enum { kNoSet = 0 };
 
@@ -27,11 +29,13 @@ static const SoundPair kSoundPairs[] = {
   {0x47, 3, 0x1d}, {0x55, 3, 0x17}, {0x58, 3, 0x07}, {0x5a, 3, 0x27}, {0x5c, 3, 0x29},
   {0x5f, 3, 0x36}, {0x62, 2, 0x30}, {0x64, 3, 0x1e}, {0x68, 2, 0x02}, {0x6a, 2, 0x04},
   {0x6c, 2, 0x20}, {0x6d, 2, 0x1f}, {0x6e, 2, 0x28}, {0x70, 3, 0x0b}, {0x79, 3, 0x32},
-  // The shield being taken. No engine routine shares this moment, so it borrows the sound
-  // the engine plays when its own thief takes something.
-  {0x5d, 1, 0x26},
-  // Used by the dungeon's added sprites only, so there is no engine routine to compare with.
-  {0x1a, kNoSet, 0}, {0x24, kNoSet, 0}, {0x60, kNoSet, 0}, {0x6b, kNoSet, 0}, {0x78, kNoSet, 0},
+  // The six below are played by the dungeon's added sprites, and by base game code as well:
+  // 0x1a the dash wind-up (0x08098FA8), 0x24 the shovel's dig (0x080A290E), 0x5d the Cane of
+  // Byrna's start (0x080A30AE) and the hand that takes the player (0x080FE08E), 0x60 a boss
+  // starting to die (0x080ED8BE), 0x6b a medallion's charge (0x0809C210) and 0x78 the dash
+  // bouncing off a wall (0x080994A6).
+  {0x1a, 2, 0x23}, {0x24, 2, 0x12}, {0x5d, 3, 0x2a}, {0x60, 3, 0x22}, {0x6b, 3, 0x23},
+  {0x78, 3, 0x03},
 };
 
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id) {
@@ -43,6 +47,19 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id) {
     }
   }
   return false;
+}
+
+// The engine's music number for an entrance. The cartridge numbers its music differently
+// (entrance records at 0x08150EC4, 44 bytes each, music at byte 40), so the number in this
+// dungeon's record cannot be used as it is. The extraction looks up a base game entrance with
+// the same cartridge number and stores the engine's number of that one. Every entrance that
+// does not lead into this dungeon keeps |engine_music|.
+uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music) {
+  MemBlk music = GbaAlttpAsset(kGbaAssetEntranceMusic);
+  size_t entrances = kEntranceData_rooms_SIZE / sizeof(uint16);
+  if (entrance < 0 || (size_t)entrance >= entrances || music.size == 0 || music.ptr[0] == 0)
+    return engine_music;
+  return GbaAlttp_IsBankRoom(kEntranceData_rooms[entrance]) ? music.ptr[0] : engine_music;
 }
 
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id) {

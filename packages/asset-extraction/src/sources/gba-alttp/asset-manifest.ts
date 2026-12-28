@@ -38,6 +38,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomSpritePalettes', description: 'Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.' },
   { name: 'kGbaPalaceRoomSpriteRows', description: "Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same)." },
   { name: 'kGbaPalaceFallingPath', description: "The falling floor path the cartridge added: four X and four Y steps by direction, then one direction per fallen tile." },
+  { name: 'kGbaPalaceEntranceMusic', description: "The engine's music number of the dungeon's entrance: the one of a base game entrance with the same cartridge music number." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

@@ -46,6 +46,7 @@ enum {
   kGbaAssetRoomSpritePalettes,  // kGbaPalaceRoomSpritePalettes: Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.
   kGbaAssetRoomSpriteRows,  // kGbaPalaceRoomSpriteRows: Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same).
   kGbaAssetFallingPath,  // kGbaPalaceFallingPath: The falling floor path the cartridge added: four X and four Y steps by direction, then one direction per fallen tile.
+  kGbaAssetEntranceMusic,  // kGbaPalaceEntranceMusic: The engine's music number of the dungeon's entrance: the one of a base game entrance with the same cartridge music number.
   kGbaAlttpAssetCount,
 };
 // clang-format on
