@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useRef } from 'react';
-import { DRAWN_CSS_PROPERTIES } from './drawn/drawn-node.constants';
+import { DRAWN_CSS_PROPERTIES } from './drawn-node.constants';
 import { CSS_PROPERTIES } from './hud-node-motion.constants';
 import { transitionCssValue } from './resolve-node-transition';
 import type { PlacedNode } from '@rotp/hud';

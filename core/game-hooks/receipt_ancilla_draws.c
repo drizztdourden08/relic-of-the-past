@@ -16,7 +16,8 @@
 #include "src/load_gfx.h"
 
 // The buried instrument's own receipt id.
-enum { kInstrumentReceipt = 0x14, kOamPriorityBits = 0x30 };
+enum { kInstrumentReceipt = 0x14,
+       kOamPriorityBits = 0x30 };
 
 // True while a hold-up receipt owns the shared animated-tile decode slot (the same
 // guard as the sprite-side draw overrides; these ancillae are killed before their

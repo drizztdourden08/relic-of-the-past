@@ -13,6 +13,7 @@ const LobbySetup = (props: LobbySetupProps) => {
   const t = useT();
   const text = useText();
   const { value, onChange, lobbies, lobby, access, disabled = false } = props;
+  const nameError = slotNameError(value.slotName);
 
   return (
     <Stack gap="md" className="lobby-setup">
@@ -27,7 +28,7 @@ const LobbySetup = (props: LobbySetupProps) => {
         {lobby.kind === 'ok' && lobby.seats.length > 0 && (
           <SeatField seats={lobby.seats} picked={value.seat} onPick={(seat) => onChange({ seat })} disabled={disabled} />
         )}
-        <Field label={t('compounds:lobby-setup.name')} error={slotNameError(value.slotName) ?? undefined}>
+        <Field label={t('compounds:lobby-setup.name')} error={nameError === null ? undefined : text(nameError)}>
           <TextInput
             type="text" value={value.slotName} spellCheck={false} placeholder={t('compounds:lobby-setup.name-placeholder')} disabled={disabled}
             onChange={(e) => onChange({ slotName: e.target.value })}

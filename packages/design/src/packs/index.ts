@@ -35,13 +35,13 @@ export type { NamesPackViewerProps, NamesPackViewerWords } from './names/NamesPa
 export {
   ConversionTable, FitReport, NameFitPreview, NameFormsCard, NameValuesGrid, NamesList,
   AddNameForm, filterNameRows, nameRowsOf,
-} from './language/compounds/names';
+} from './names';
 export type {
   ConversionFilter, ConversionFormOption, ConversionGroup, ConversionRow, ConversionTableWords, FitReportRow,
   FitReportWords, NameFieldHint, NameFitLine, NameFitPreviewWords, NameFitTone, NameFormRow,
   NameFormsCardWords, NameListRow, NameRowFilter, NameRowState,
   NameValuesGridWords, NamesListWords, AddNameFormWords,
-} from './language/compounds/names';
+} from './names';
 export { clock } from './music/behavior/clock';
 export { startFileAudition, stopFileAudition } from './music/behavior/file-audition';
 export type { Audition } from './music/behavior/file-audition';

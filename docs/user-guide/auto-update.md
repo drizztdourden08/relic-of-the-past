@@ -25,7 +25,8 @@ downloaded, so a typical update is a few MB, not the whole app.
 | Platform | Build | Auto-Update |
 |----------|-------|-------------|
 | Windows | Installer | Yes, downloading only what changed |
-| Windows | Portable | Yes, in place |
+| Windows | Installed, with a `data` folder (portable mode) | Yes, in place |
+| Windows | Portable `.zip` | No, download and unpack the new zip |
 | Linux | AppImage | Yes, replaces the AppImage |
 | Linux | .deb | No, download a new package |
 | macOS | DMG | Partial: checks and tells you, but you download it yourself |
