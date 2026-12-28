@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { applyMasterRoute } from './apply-master-route';
 import { PENDING_POLL_MS } from './audio-volume.constants';
 import { armGestureResume } from './arm-gesture-resume';
 import { clearPendingPoll } from './clear-pending-poll';
@@ -47,7 +48,9 @@ const initMasterVolume = (volume: number): void => {
   gainNode.gain.value = volume / 100;
   source.disconnect();
   source.connect(gainNode);
-  gainNode.connect(ctx.destination);
+  volumeState.connectedTap = null;
+  volumeState.isLocalConnected = false;
+  applyMasterRoute();
 };
 
 export { initMasterVolume };
