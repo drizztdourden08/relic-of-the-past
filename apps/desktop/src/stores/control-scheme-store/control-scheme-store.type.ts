@@ -10,11 +10,13 @@ interface ControlSchemeStore {
   assignments: Assignments;
   setAssignment: (slot: SlotIndex, assignment: SlotAssignment) => void;
   clearAssignment: (slot: SlotIndex) => void;
+  setAssignments: (assignments: Assignments) => void;
   _sync: (next: Partial<ControlSchemeStore>) => void;
 }
 
 interface ControlSettingsMemo {
   lastApplied: GameSettings | null;
+  item: number;
 }
 
 export type { Assignments, ControlSchemeStore, ControlSettingsMemo };

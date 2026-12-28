@@ -545,7 +545,7 @@ void NMI_DoUpdates() {  // 8089e0
     memcpy(&g_zenv.vram[0x4320], &g_ram[dma_source_addr_19], 0x40);
     memcpy(&g_zenv.vram[0x4340], &g_ram[0xbd80], 0x40);
 
-    if (BYTE(flag_travel_bird)) {
+    if (GameHook_DuckPictureWanted(BYTE(flag_travel_bird))) {
       memcpy(&g_zenv.vram[0x40e0], &g_ram[dma_source_addr_20], 0x40);
       memcpy(&g_zenv.vram[0x41e0], &g_ram[dma_source_addr_21], 0x40);
     }

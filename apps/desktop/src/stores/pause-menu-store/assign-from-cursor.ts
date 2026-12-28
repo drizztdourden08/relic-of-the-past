@@ -4,11 +4,11 @@ import { planAssignment } from '@rotp/game-data';
 import { useControlSchemeStore } from '../control-scheme-store';
 
 const assignFromCursor = (state: PauseState, slot: SlotIndex, ctx: PauseContext): boolean => {
-  const { assignments, clearAssignment, setAssignment } = useControlSchemeStore.getState();
-  const plan = planAssignment(state, ctx, slot, assignments);
+  const { assignments, bindings, setAssignments } = useControlSchemeStore.getState();
+  const slots = (bindings?.slots ?? []).map(({ index }) => index);
+  const plan = planAssignment(state, ctx, { assignments, slot, slots });
   if (plan.outcome !== 'assign') return plan.outcome === 'refused';
-  plan.clear.forEach((index) => clearAssignment(index));
-  setAssignment(slot, plan.target);
+  setAssignments(plan.assignments);
   return false;
 };
 

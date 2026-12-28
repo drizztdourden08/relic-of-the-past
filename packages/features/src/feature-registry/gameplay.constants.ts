@@ -16,7 +16,7 @@ const GAMEPLAY_FEATURES: FeatureDef[] = [
     bit: 536870912,
     default: false,
     requires: [],
-    affectsVanillaParity: false,
+    affectsVanillaParity: true,
     live: true,
   },
   {

@@ -8,6 +8,8 @@ const useJapaneseGraphicsStore = create<JapaneseGraphicsStore>()((set) => ({
   menus: false,
   pause: false,
   ending: false,
+  bullyFriend: false,
+  easternSymbol: false,
   setStatus: (status) => set(status),
 }));
 
