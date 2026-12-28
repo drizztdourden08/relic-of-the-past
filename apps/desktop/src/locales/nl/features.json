@@ -217,6 +217,7 @@
   "controls.function.reset": "Reset",
   "controls.function.fullscreen": "Volledig scherm",
   "controls.function.turbo": "Turbo",
+  "controls.function.takeSplit": "Tussentijd vastleggen",
   "controls.function.profileNext": "Volgend invoerprofiel",
   "controls.function.profilePrev": "Vorig invoerprofiel",
   "controls.function.toggleDebugCapture": "Debugopname omschakelen",

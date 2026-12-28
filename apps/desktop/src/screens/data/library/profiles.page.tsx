@@ -18,12 +18,12 @@ const ProfilesPage = (props: PageProps) => {
   const openRoms = useCallback(() => open(ROMS_ROUTE), [open]);
 
   const selectProfile = useCallback((profile: Profile) => {
-    void handleSelectProfile(profile).then(() => open('game'));
+    void handleSelectProfile(profile).then((opened) => { if (opened) open('game'); });
   }, [handleSelectProfile, open]);
 
   const createProfile = useCallback(async (opts: CreateProfileOptions) => {
     const result = await handleCreateProfile(opts);
-    if (result.success && opts.randomizer?.mode !== 'archipelia') open('game');
+    if (result.success && result.opened) open('game');
     return result;
   }, [handleCreateProfile, open]);
 

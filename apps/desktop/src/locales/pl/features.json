@@ -217,6 +217,7 @@
   "controls.function.reset": "Reset",
   "controls.function.fullscreen": "Pełny ekran",
   "controls.function.turbo": "Turbo",
+  "controls.function.takeSplit": "Zapisz międzyczas",
   "controls.function.profileNext": "Następny profil wejścia",
   "controls.function.profilePrev": "Poprzedni profil wejścia",
   "controls.function.toggleDebugCapture": "Przełącz przechwytywanie debugowania",

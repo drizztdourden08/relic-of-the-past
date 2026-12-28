@@ -17,6 +17,7 @@
     "@rotp/design": "workspace:*",
     "@rotp/hub-client": "workspace:*",
     "@rotp/hub-contracts": "workspace:*",
+    "@rotp/run-record": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

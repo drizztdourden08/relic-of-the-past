@@ -14,11 +14,17 @@ const SPRITE_RAM = {
   floor: 0xf20,
   height: 0xf70,
   timer: 0xb58,
+  dieDelay: 0xdf0,
+  givenDamage: 0xce2,
   flags5: 0xbe0,
   bumpDamage: 0xcd2,
 } as const;
 
 const PLACED_SPRITES = { table: 0x1df80, length: 0x1000, overlordMin: 0xf4, started: 0x1ef80, startedLength: 0x200 } as const;
+
+const WALLMASTER = 0x90;
+const DYING_STATE = 6;
+const DYING_FRAMES = 16;
 
 const ALIVE_STATES: readonly number[] = [9, 10, 11];
 const BUMP_DAMAGE_MASK = 0x0f;
@@ -52,6 +58,6 @@ const DROP_KINDS: Readonly<Record<number, string>> = {
 };
 
 export {
-  ALIVE_STATES, BOSS_SPRITE_TYPES, BUMP_DAMAGE_MASK, DROP_KINDS, HARMFUL_FLAG5, HIGH_BYTE_SHIFT, IMMUNE_FLAG3,
-  LOWER_FLOOR_BIT, PLACED_SPRITES, SIGN_SHIFT, SPRITE_RAM, SPRITE_SLOTS,
+  ALIVE_STATES, BOSS_SPRITE_TYPES, BUMP_DAMAGE_MASK, DROP_KINDS, DYING_FRAMES, DYING_STATE, HARMFUL_FLAG5, HIGH_BYTE_SHIFT, IMMUNE_FLAG3,
+  LOWER_FLOOR_BIT, PLACED_SPRITES, SIGN_SHIFT, SPRITE_RAM, SPRITE_SLOTS, WALLMASTER,
 };

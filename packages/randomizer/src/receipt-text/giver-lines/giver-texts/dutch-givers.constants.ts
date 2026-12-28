@@ -1,0 +1,65 @@
+/* @layer shared-game @kind verbatim @source the words of the people who give an item in a seed, shown in the game's text box */
+import type { GiverTexts } from './giver-texts.type';
+
+const DUTCH_GIVERS: GiverTexts = {
+  uncle: [
+    ['Uhh... Ik wilde jou hier niet bij hebben... Je moest toch thuisblijven...'],
+    ['Pak dit en luister: {item}.', '{item}. Pak het en luister.'],
+    ['Een zwaard kan kracht verzamelen: houd de B-knop vast en laat dan los.'],
+    ['Je kunt het! Red de Prinses... Zelda is jouw... ...'],
+  ],
+  zoraGreets: {
+    ask: ['Wah ha ha! Wat wil je, kleine man? Wil je mij iets vragen?'],
+    prompt: ['Wat wil je?'],
+    yes: 'Wat verkoop je?',
+    no: 'Ik kijk maar wat',
+  },
+  zoraPrice: {
+    ask: ['Wah ha ha! Hier is niets gratis. Voor 500 Rupees: {item}.', 'Voor 500 Rupees: {item}.'],
+    prompt: ['Wat doe je?'],
+    yes: 'Betaal 500 Rupees',
+    no: 'Toch maar niet',
+  },
+  zoraSells: [
+    ['Wah ha ha! Alsjeblieft: {item}. Je krijgt er nog iets gratis bij.', 'Alsjeblieft: {item}.'],
+    ['Je mag de magische waterwegen gebruiken. Ze verbinden meren en rivieren.'],
+    ['Zie je een draaikolk, duik er dan in. Wie weet waar je bovenkomt!'],
+  ],
+  sickKid: [
+    ['Ik mag niet naar buiten, want ik ben ziek... Kuch kuch...'],
+    ['Ze zeggen dat het door de boze lucht van de berg komt... Snif...'],
+    ['Dit is voor jou: {item}. In bed heb ik er niets aan.', 'Voor jou: {item}.'],
+  ],
+  oldMan: [
+    ['De vermiste meisjes leven nog. Ik geloof dat een Held ze zal redden...'],
+    ['Uhh... Ik praat te veel. Bedankt dat je zo goed was voor een oude man.'],
+    ['Uhh... Dit wilde ik je geven: {item}.', 'Voor jou: {item}.'],
+  ],
+  stumpy: [['Dan geef ik je dit: {item}. Veel succes!', 'Voor jou: {item}.']],
+  mazeRace: [['Gehaald! Gefeliciteerd! Dit is je prijs: {item}!', 'Gefeliciteerd! Voor jou: {item}!']],
+  merchantOffers: {
+    ask: ['Kom maar kijken! Nu te koop voor maar 100 Rupees: {item}!', 'Voor 100 Rupees: {item}!'],
+    prompt: ['Interesse?'],
+    yes: 'Ik neem het',
+    no: 'Niet nodig',
+  },
+  merchantSoldOut: [['Alles is uitverkocht. Kom later terug, oké?']],
+  smithsOffer: {
+    ask: ['Dit maken wij voor jou: {item}. Grote korting! Maar 10 Rupees!', 'Voor 10 Rupees: {item}!'],
+    prompt: ['Afgesproken?'],
+    yes: 'Betaal 10 Rupees',
+    no: 'Wacht even',
+  },
+  smithsAskAgain: { ask: ['Weet je het zeker?'], prompt: ['Zeker weten?'], yes: 'Ja', no: 'Toch maar niet' },
+  smithsDone: [['Het werk is klaar: {item}! Hier, pak aan!', 'Klaar: {item}!']],
+  generousGuy: [['Neem dit, maar vertel het niemand: {item}. Dit blijft onder ons!', 'Neem dit: {item}. Dit blijft onder ons!']],
+  capeSign: [['Wie de Cape draagt, krijgt dit van mij: {item}.', 'Voor de drager van de Cape: {item}.']],
+  tablet: [['Houd het Meesterzwaard omhoog en je krijgt dit: {item}.', 'Houd het Meesterzwaard omhoog: {item}.']],
+  bombShop: [['Verse waar op de toonbank! Koop iets, meneer, alstublieft!']],
+  bombShopWithSuperBomb: [
+    ['Verse waar op de toonbank! Koop iets, meneer, alstublieft!'],
+    ['Ik heb ook een nieuwe Superbom voor maar 100 Rupees! Koop die ook!'],
+  ],
+};
+
+export { DUTCH_GIVERS };

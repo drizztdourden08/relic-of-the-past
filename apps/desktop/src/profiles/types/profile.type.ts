@@ -29,7 +29,7 @@ interface CreateProfileOptions {
 }
 
 type CreateProfileResult =
-  | { success: true; profile: Profile }
+  | { success: true; profile: Profile; opened?: boolean }
   | { success: false; error: string; code?: string };
 
 interface ProfilePatch {

@@ -1,10 +1,13 @@
 /* @layer renderer-app @kind logic */
-import type { Point } from '@rotp/game-core';
-import { worldTile } from '@rotp/navigation';
+import type { DevCore, Point } from '@rotp/game-core';
+import { nearNode } from '@rotp/navigation';
+import { TILE_PX } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
-import { walkField } from './walk-field';
+import { groundNow } from './walk/ground-now';
 
-const canWalkBack = (live: LiveScreen, from: Point, home: Point): boolean =>
-  walkField(live, home).reaches(worldTile(live.ground.origin, from, live.ground.span));
+const canWalkBack = (core: DevCore, live: LiveScreen, home: Point): boolean => {
+  const ground = groundNow(core, live);
+  return ground !== null && (nearNode(ground, home)?.distance ?? TILE_PX + 1) <= TILE_PX;
+};
 
 export { canWalkBack };

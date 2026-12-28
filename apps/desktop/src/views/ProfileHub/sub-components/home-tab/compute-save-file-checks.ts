@@ -34,12 +34,13 @@ const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promi
   if (!sramBuf || !placement) return null;
 
   const sram = new Uint8Array(sramBuf);
-  const armed = armedCheckIdsOfPlacement(placement);
+  const isSeed = runKind === 'seed';
+  const armed: ReadonlySet<string> = isSeed ? armedCheckIdsOfPlacement(placement) : new Set();
   const isArmed = (checkId: string): boolean => armed.has(checkId);
   const checks = all('check');
   const rows: SaveFileChecks[] = [];
   for (let slot = 0; slot < SRAM_SLOT_COUNT; slot++) {
-    const completed = offlineCompletedChecks(sram, slot, isArmed);
+    const completed = offlineCompletedChecks(sram, slot, isArmed, isSeed);
     if (completed === null) continue;
     const snapshot = computeTrackerSnapshot(placement, completed, checks);
     rows.push(countStatuses(slot, offlinePlayerName(sram, slot), snapshot));

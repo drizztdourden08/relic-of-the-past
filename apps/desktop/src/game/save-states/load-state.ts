@@ -7,9 +7,10 @@ import { pollInventoryState } from '../tracker';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { notifyStateLoaded } from '@app/randomizer/rotp-randomizer/notify-state-loaded';
 import { restoreMusicPosition } from '../msu-save-glue';
+import { noteStateLoaded, stateLoadRefused } from '../run';
 import { resumeDialogAfterLoad } from '../state-dialog';
 
-const loadState = async (slot: number): Promise<boolean> => {
+const loadSlot = async (slot: number): Promise<boolean> => {
   log.app(`[LoadState] loadState(${slot}) called`);
   if (!(await whenCoreReady())) {
     log.error(`[LoadState] Slot ${slot} not loaded: the core never became ready`);
@@ -55,9 +56,8 @@ const loadState = async (slot: number): Promise<boolean> => {
     notifyStateLoaded();
     reassertAfterSaveLoad();
     markStateLoaded();
-
+    noteStateLoaded(verdict.stamp.run);
     await restoreMusicPosition(profileId, 'quick', slot);
-
     pollInventoryState(true);
 
     return true;
@@ -67,5 +67,7 @@ const loadState = async (slot: number): Promise<boolean> => {
     return false;
   }
 };
+
+const loadState = (slot: number): Promise<boolean> => (stateLoadRefused() ? Promise.resolve(false) : loadSlot(slot));
 
 export { loadState };

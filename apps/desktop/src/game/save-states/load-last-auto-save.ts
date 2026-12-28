@@ -4,7 +4,7 @@ import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
 import { keepFilesBeforeLoad } from '../../storage/sram-backups';
 import { restoreMusicPosition } from '../msu-save-glue';
-import { loadStateFromBuffer } from '../state-buffers';
+import { loadTimedState } from '../run';
 
 const loadLastAutoSave = async (profileId: string): Promise<boolean> => {
   if (!(await whenCoreReady())) {
@@ -23,7 +23,7 @@ const loadLastAutoSave = async (profileId: string): Promise<boolean> => {
   }
   log.app(`[LoadState] Loading auto-save ${latest.id} (${buffer.byteLength} bytes)`);
   await keepFilesBeforeLoad(profileId);
-  if (!loadStateFromBuffer(buffer)) return false;
+  if (!loadTimedState(buffer)) return false;
   await restoreMusicPosition(profileId, 'auto', latest.id);
   return true;
 };

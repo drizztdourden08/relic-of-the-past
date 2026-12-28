@@ -8,6 +8,7 @@ const offlineCompletedChecks = (
   sram: Uint8Array,
   slot: number,
   isArmed: (checkId: string) => boolean,
+  isSeed = false,
 ): Set<CheckId> | null => {
   const base = slotBlockOffset(sram, slot);
   if (base === null) return null;
@@ -19,7 +20,7 @@ const offlineCompletedChecks = (
     return offset === null || offset === undefined ? 0 : itemAt(sram, base + offset);
   };
   const readEventByte = (byteIndex: number): number => sram[base + blockOffsetOf(SRM_EVENT_LEDGER) + byteIndex] ?? 0;
-  return computeCompletedChecks({ readRoomWord, readOwByte, readProgByte, readEventByte }, isArmed);
+  return computeCompletedChecks({ readRoomWord, readOwByte, readProgByte, readEventByte, isSeed }, isArmed);
 };
 
 export { offlineCompletedChecks };

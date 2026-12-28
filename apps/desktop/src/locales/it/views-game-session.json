@@ -3,6 +3,9 @@
   "deleteProfile.title": "Elimina profilo",
   "deleteProfile.message": "Eliminare \"{name}\"? I suoi dati di salvataggio andranno persi. Non si può annullare.",
   "deleteProfile.confirm": "Elimina profilo",
+  "switchProfile.title": "Fermare il gioco e cambiare?",
+  "switchProfile.message": "\"{running}\" è ancora in corso. Il gioco si ferma come con il pulsante Ferma, poi si apre \"{next}\".",
+  "switchProfile.confirm": "Ferma e cambia",
   "deleteRom.title": "Elimina ROM",
   "deleteRom.message": "Verranno rimossi \"{romFile}\" e tutte le sue risorse estratte. Verranno eliminati anche i profili che usano questa ROM. Non si può annullare.",
   "deleteRom.confirm": "Elimina ROM",
@@ -17,5 +20,8 @@
   "openFailed.newer": "Questo file è stato fatto per una versione più recente dell'app. Aggiorna l'app per usarlo.",
   "openFailed.tooLarge": "Questo file è troppo grande.",
   "openFailed.damaged": "Questo file è incompleto o danneggiato.",
-  "openFailed.unknown": "L'app non è riuscita a usare questo file o a salvarlo."
+  "openFailed.unknown": "L'app non è riuscita a usare questo file o a salvarlo.",
+  "runRefused.stateSave": "Le regole della partita di questo profilo non consentono di salvare uno stato.",
+  "runRefused.stateLoad": "Le regole della partita di questo profilo non consentono di caricare uno stato.",
+  "runRefused.turbo": "Le regole della partita di questo profilo non consentono il Turbo."
 }

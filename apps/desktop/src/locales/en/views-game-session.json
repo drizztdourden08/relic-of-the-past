@@ -3,6 +3,9 @@
   "deleteProfile.title": "Delete Profile",
   "deleteProfile.message": "Delete \"{name}\"? Its save data will be lost. This cannot be undone.",
   "deleteProfile.confirm": "Delete Profile",
+  "switchProfile.title": "Stop the game and switch?",
+  "switchProfile.message": "\"{running}\" is still running. The game stops the same way as with the Stop button, then \"{next}\" opens.",
+  "switchProfile.confirm": "Stop and Switch",
   "deleteRom.title": "Delete ROM",
   "deleteRom.message": "This will remove \"{romFile}\" and all its extracted assets. Profiles using this ROM will also be deleted. This cannot be undone.",
   "deleteRom.confirm": "Delete ROM",
@@ -17,5 +20,8 @@
   "openFailed.newer": "This file was made for a newer version of the app. Update the app to use it.",
   "openFailed.tooLarge": "This file is too large.",
   "openFailed.damaged": "This file is incomplete or damaged.",
-  "openFailed.unknown": "The app could not use this file or store it."
+  "openFailed.unknown": "The app could not use this file or store it.",
+  "runRefused.stateSave": "The run rules of this profile do not allow saving a state.",
+  "runRefused.stateLoad": "The run rules of this profile do not allow loading a state.",
+  "runRefused.turbo": "The run rules of this profile do not allow Turbo."
 }
