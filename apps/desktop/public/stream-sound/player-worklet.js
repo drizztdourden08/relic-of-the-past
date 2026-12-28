@@ -2,7 +2,7 @@ const FULL_SCALE = 32768;
 
 const RING_SECONDS = 2;
 
-const EXCESS_SECONDS = 0.25;
+const EXCESS_SECONDS = 0.08;
 
 const FILL_SMOOTHING_SECONDS = 1;
 
@@ -16,7 +16,7 @@ const STEADY_ERROR_SECONDS = 0.02;
 
 const REPORT_SECONDS = 1;
 
-const CUSHION_SECONDS = { step: 0.02, most: 0.2, ease: 0.00002 };
+const CUSHION_SECONDS = { step: 0.02, most: 0.12, ease: 0.001 };
 
 const MILLION = 1e6;
 

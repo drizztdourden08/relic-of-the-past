@@ -102,7 +102,7 @@ html,
 }
 
 .stream-grid__cell[data-held='false'] {
-  opacity: 0.28;
+  opacity: 0.42;
   filter: grayscale(1);
 }
 
