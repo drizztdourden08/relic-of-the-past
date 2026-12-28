@@ -1,5 +1,4 @@
 /* @layer renderer-components @kind types */
-import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { RunContext } from '@rotp/game-data';
 import type { ShownCheck } from '@app/stores/shown-toasts-store';
 
@@ -21,6 +20,4 @@ interface OnlineNoticeToastProps {
   notice: { parts: readonly { text: string; tone?: string }[] };
 }
 
-type Translate = I18n['t'];
-
-export type { CheckMomentToastProps, CheckToastEntry, CheckToastsProps, FoundCheck, OnlineNoticeToastProps, Translate };
+export type { CheckMomentToastProps, CheckToastEntry, CheckToastsProps, FoundCheck, OnlineNoticeToastProps };
