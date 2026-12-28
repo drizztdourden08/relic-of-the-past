@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Field, Flex, SectionHeader, Stack } from '@drizztdourden08/tessera/primitives';
 import { connectModeOf } from '@app/hooks/randomizer/lobby-setup';
 import type { ConnectionSectionProps } from '../LobbySetup.type';
@@ -12,6 +12,7 @@ import { RemoteAddress } from './RemoteAddress';
 
 const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled }: ConnectionSectionProps) => {
   const t = useT();
+  const text = useText();
   const mode = connectModeOf(value);
 
   return (
@@ -42,7 +43,7 @@ const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled }
             <RemoteAddress value={value.address} disabled={disabled} onChange={(address) => onChange({ address })} />
           </Field>
           <LobbyCodeField
-            value={value.code} error={lobby.kind === 'error' ? lobby.text : undefined} disabled={disabled}
+            value={value.code} error={lobby.kind === 'error' ? text(lobby.text) : undefined} disabled={disabled}
             onChange={(code) => onChange({ code })}
           />
         </>
