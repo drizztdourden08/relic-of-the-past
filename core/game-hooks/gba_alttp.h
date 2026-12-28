@@ -118,6 +118,12 @@ bool GbaAlttp_RunHostedSprite(int k);
 // The cartridge's record of an added type: type, eight property bytes, sixteen damage classes.
 const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type);
 void GbaAlttp_KeepHostedSpriteProperties(int k, const uint8 *record);
+// An engine type in a room of this dungeon gets the cartridge's property bytes in place of
+// the engine's. Does nothing in every other room and for a type no room of the dungeon lists.
+void GbaAlttp_ApplyRoomSpriteProperties(int k);
+// The damage class for the hit on sprite k: the cartridge's in a room of this dungeon where
+// it differs, otherwise the engine's, which is passed in.
+uint8 GbaAlttp_RoomSpriteDamageClass(int k, uint8 engine_class);
 // Type 0xF6, the dungeon's last boss. Weak no-ops until the file that owns the fight defines them.
 void GbaAlttp_Sprite_F6_Init(int k);
 void GbaAlttp_Sprite_F6_Main(int k);
@@ -130,6 +136,17 @@ uint8 GbaAlttp_AttackBoxSize(uint8 engine_size);
 // Type 0xF8, the shield eater (gba_like_like.c).
 void GbaAlttp_LikeLike_Init(int k);
 void GbaAlttp_LikeLike_Main(int k);
+// True when sprite k is the added type `type` in a room of this dungeon.
+bool GbaAlttp_IsHostedSpriteType(int k, uint8 type);
+// The cartridge's player state 0x1F, held by a shield eater. True means the state ran and
+// the engine's handler table must not be used. False for every engine state.
+bool GbaAlttp_RunHeldPlayerState(void);
+
+// Overlords of this dungeon's rooms (gba_room_overlords.c). The cartridge numbers the
+// overlords from 0x10 up differently; this turns a room list type into the engine's.
+uint8 GbaAlttp_RoomOverlordType(uint8 type);
+// True when overlord k is the falling floor path the cartridge added and its routine ran.
+bool GbaAlttp_RunRoomOverlord(int k);
 
 // The three sprite palette numbers of the room being loaded, as the cartridge's own table
 // has them for the room's header palette (gba_room_sprite_palettes.c).
@@ -143,5 +160,7 @@ void GbaAlttp_ApplyRoomSpriteRows(const uint8 *background);
 // A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
+// The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
+uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
 
 #endif

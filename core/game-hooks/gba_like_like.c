@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "src/misc.h"
+#include "src/player.h"
 #include "src/sprite.h"
 #include "src/variables.h"
 
@@ -32,7 +33,11 @@ enum {
   kTiles = 8,
   kTileBytes = 32,
   kTileCount = 4,
-  kLikeLikeBytes = kTiles + kTileCount * kTileBytes,
+  kFacings = kTiles + kTileCount * kTileBytes,
+  kFacingCount = 6,
+  kLikeLikeBytes = kFacings + kFacingCount,
+  kPlayerStateHeld = 0x1f,
+  kSpriteSlots = 16,
   kSecondSpritePage = 0x5000,
   kSecondSpritePageFlag = 0x01,
   kOamPieces = 4,
@@ -56,6 +61,11 @@ static const uint8 *LikeLikeAsset(void) {
   return asset.size >= kLikeLikeBytes ? asset.ptr : NULL;
 }
 
+static void LikeLike_FreePlayer(void) {
+  link_player_handler_state = kPlayerState_Ground;
+  link_disable_sprite_damage = 0;
+}
+
 static void LikeLike_Release(int k, bool timed_out) {
   if (timed_out && link_shield_type != 0) {
     sprite_ai_state[k] = kStateFleeing;
@@ -69,10 +79,39 @@ static void LikeLike_Release(int k, bool timed_out) {
     sprite_delay_aux1[k] = 0xbf;
   }
   sprite_flags3[k] &= ~kHeldFlag;
+  LikeLike_FreePlayer();
 }
 
+// The cartridge's five tests at 0x08113AFC.
 static bool LikeLike_CanGrab(int k) {
-  return link_shield_type != 0 && sprite_delay_aux1[k] == 0 && link_auxiliary_state == 0;
+  return !flag_is_link_immobilized && link_player_handler_state == kPlayerState_Ground &&
+         link_shield_type != 0 && sprite_delay_aux1[k] == 0 && link_health_current != 0;
+}
+
+static bool LikeLike_AnyHolding(void) {
+  for (int k = 0; k < kSpriteSlots; k++) {
+    if (sprite_state[k] != 0 && sprite_ai_state[k] == kStateHolding &&
+        GbaAlttp_IsHostedSpriteType(k, kLikeLikeType))
+      return true;
+  }
+  return false;
+}
+
+// The cartridge's player state 0x1F (handler 0x0809E930, entry 0x1F of the table at
+// 0x081680AC): the player stays in place and the pad only turns him, through the facing
+// table at 0x081680A6. The engine's handler table ends at 0x1E, so the state is run here.
+// A holder that is gone without letting go (removed from the room) would leave the player
+// held for good, so the state ends when no shield eater is holding.
+bool GbaAlttp_RunHeldPlayerState(void) {
+  if (link_player_handler_state != kPlayerStateHeld)
+    return false;
+  const uint8 *asset = LikeLikeAsset();
+  uint8 pad = joypad1H_last & 0xf;
+  if (asset == NULL || !LikeLike_AnyHolding())
+    LikeLike_FreePlayer();
+  else if (pad != 0 && (pad >> 1) < kFacingCount)
+    link_direction_facing = asset[kFacings + (pad >> 1)];
+  return true;
 }
 
 static void LikeLike_Wander(int k, const uint8 *asset) {
@@ -83,6 +122,8 @@ static void LikeLike_Wander(int k, const uint8 *asset) {
     sprite_ai_state[k] = kStateHolding;
     sprite_delay_main[k] = 0x7f;
     sprite_flags3[k] |= kHeldFlag;
+    link_player_handler_state = kPlayerStateHeld;
+    link_disable_sprite_damage = 1;
   } else {
     Sprite_MoveXY(k);
     Sprite_CheckTileCollision(k);

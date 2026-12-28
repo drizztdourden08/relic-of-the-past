@@ -24,9 +24,12 @@ export type { GbaAlttpTextMessage } from './text-source';
 export {
   extractHostedSpriteRecords,
   extractLikeLikeRecord,
+  extractRoomSpriteRows,
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
 export { extractDarkLinkRecord } from './dark-link-source';
+export { extractAddedFallingPath } from './overlord-source';
+export { extractPalaceEntranceMusic } from './entrance-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';

@@ -31,6 +31,8 @@ enum {
   kRecordDeflBits,
   kRecordDamageClasses,
   kRecordBytes = kRecordDamageClasses + 16,
+  kPieceCountBits = 0x1f,
+  kSameClass = 0xff,
 };
 
 typedef struct HostedSprite {
@@ -71,8 +73,8 @@ static const HostedSprite *HostedByHost(uint8 host) {
   return NULL;
 }
 
-const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type) {
-  MemBlk all = GbaAlttpAsset(kGbaAssetHostedSprites);
+static const uint8 *RecordOfType(int asset, uint8 type) {
+  MemBlk all = GbaAlttpAsset(asset);
   for (size_t i = 0;; i++) {
     MemBlk record = FindIndexInMemblk(all, i);
     if (record.ptr == NULL || record.size < kRecordBytes)
@@ -80,6 +82,42 @@ const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type) {
     if (record.ptr[kRecordType] == type)
       return record.ptr;
   }
+}
+
+const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type) {
+  return RecordOfType(kGbaAssetHostedSprites, type);
+}
+
+// The cartridge's row of an engine type that a room of this dungeon spawns. NULL outside the
+// dungeon and for every other type, so the engine's own rows stay in force there.
+static const uint8 *RoomSpriteRow(int k) {
+  if (!player_is_indoors || !GbaAlttp_IsBankRoom(dungeon_room_index2))
+    return NULL;
+  return RecordOfType(kGbaAssetRoomSpriteRows, sprite_type[k]);
+}
+
+// After the engine copied a type's property rows. The low five bits of the second flags byte
+// stay the engine's: they count the pieces the engine's draw routine writes, and the
+// cartridge's count belongs to its own draw routine.
+void GbaAlttp_ApplyRoomSpriteProperties(int k) {
+  const uint8 *row = RoomSpriteRow(k);
+  if (row == NULL)
+    return;
+  uint8 pieces = sprite_flags2[k] & kPieceCountBits;
+  GbaAlttp_KeepHostedSpriteProperties(k, row);
+  sprite_flags2[k] = (row[kRecordFlags2] & ~kPieceCountBits) | pieces;
+  sprite_flags3[k] = row[kRecordFlags3];
+  sprite_health[k] = row[kRecordHealth];
+}
+
+// The damage class the engine read for a hit on sprite k. The row holds kSameClass where the
+// cartridge agrees with the engine, which also keeps the classes the engine rewrites in play.
+uint8 GbaAlttp_RoomSpriteDamageClass(int k, uint8 engine_class) {
+  const uint8 *row = RoomSpriteRow(k);
+  if (row == NULL)
+    return engine_class;
+  uint8 cartridge_class = row[kRecordDamageClasses + (damage_type_determiner & 0xf)];
+  return cartridge_class == kSameClass ? engine_class : cartridge_class;
 }
 
 // Everything the engine copies from its per-type rows when a sprite is prepared, except health.
@@ -110,6 +148,11 @@ static const HostedSprite *HostedSpriteAt(int k) {
   if (!player_is_indoors || !HostingRoom())
     return NULL;
   return HostedByHost(sprite_type[k]);
+}
+
+bool GbaAlttp_IsHostedSpriteType(int k, uint8 type) {
+  const HostedSprite *hosted = HostedSpriteAt(k);
+  return hosted != NULL && hosted->type == type;
 }
 
 // After the engine loaded the host's properties: put the cartridge's in their place and run
