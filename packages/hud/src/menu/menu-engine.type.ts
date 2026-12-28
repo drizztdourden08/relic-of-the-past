@@ -15,7 +15,9 @@ type OpenMenu = (menu: HudMenu, data: HudMenuData, last?: HudMenuState | null) =
 
 type LayoutMenu = (menu: HudMenu, state: HudMenuState, input: HudMenuLayoutInput) => HudMenuFrame;
 
-type ReduceMenu = (state: HudMenuState, event: HudMenuEvent, view: HudMenuView) => HudMenuStep;
+type ShowPanel = (menu: HudMenu, id: string, input: HudMenuLayoutInput) => HudMenuState;
+
+type ReduceMenu =(state: HudMenuState, event: HudMenuEvent, view: HudMenuView) => HudMenuStep;
 
 type MenuEntries = (list: HudList, state: HudMenuState, source: HudMenuSource) => HudMenuEntry[];
 
@@ -39,5 +41,5 @@ type WithPalette = (layout: HudLayout) => HudLayout;
 
 export type {
   FillWords, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,
-  ResolvePress, ResolveStates, WithPalette,
+  ResolvePress, ResolveStates, ShowPanel, WithPalette,
 };

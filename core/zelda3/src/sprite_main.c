@@ -1137,6 +1137,7 @@ void Sprite_WishPond3(int k) {
   switch (sprite_ai_state[k]) {
   case 0:
     flag_is_link_immobilized = 0;
+    GameHook_WishPondWatch(k);
     if (sprite_delay_main[k] || Sprite_CheckIfLinkIsBusy())
       return;
     if (GameHook_WishPondContact(k))

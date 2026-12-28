@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind component */
 import { Box, NumberInput, SegmentedControl, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { EXTRA_ARMOR_STEP, FREE_SHAPE, MAIL_LABELS, MAX_EXTRA_ARMOR, PREVIEW_SHAPES } from '@app/hud-layout-editing/preview';
+import { ControllerPicker } from './ControllerPicker';
 import { GroundPicker } from './GroundPicker';
 import { PreviewField } from './PreviewField';
 import { PreviewValues } from './PreviewValues';
@@ -37,6 +38,11 @@ const PreviewBar = (props: PreviewBarProps) => {
               if (next) preview.setState(next.id);
             }}
           />
+        </Box>
+      </PreviewField>
+      <PreviewField label={t('hud-editor:preview.controller')} hint={t('hud-editor:preview.controller.hint')}>
+        <Box className="hud-preview-bar__state">
+          <ControllerPicker value={preview.controller} onChange={preview.setController} />
         </Box>
       </PreviewField>
       <PreviewField label={t('hud-editor:preview.armor')} hint={t('hud-editor:preview.armor.hint')}>

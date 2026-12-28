@@ -1,5 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { HudBoxStyle } from '@rotp/hud';
+import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
+import type { HudBoxStyle, HudTableName } from '@rotp/hud';
+import type { FieldBag } from '@app/hud-layout-editing/field-values';
 
 interface StyleGroupProps {
   style: HudBoxStyle;
@@ -11,4 +13,18 @@ interface StyleGroupProps {
   insideRepeat?: boolean;
 }
 
-export type { StyleGroupProps };
+type StyleArtPart = 'picture' | 'texture';
+
+interface StyleArtGroupProps extends StyleGroupProps { part: StyleArtPart }
+
+interface StyleArtKind {
+  table: HudTableName;
+  title: MessageKey;
+  first: HudBoxStyle;
+  none: HudBoxStyle;
+  patched: (style: HudBoxStyle, patch: FieldBag) => HudBoxStyle;
+}
+
+type StyleArtKinds = Readonly<Record<StyleArtPart, StyleArtKind>>;
+
+export type { StyleArtGroupProps, StyleArtKinds, StyleGroupProps };

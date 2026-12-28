@@ -3,6 +3,7 @@ import bellIcon from '@iconify-icons/lucide/bell';
 import castIcon from '@iconify-icons/lucide/cast';
 import fileIcon from '@iconify-icons/lucide/file';
 import monitorIcon from '@iconify-icons/lucide/monitor';
+import panelIcon from '@iconify-icons/lucide/panel-left';
 import pauseIcon from '@iconify-icons/lucide/pause';
 import zapIcon from '@iconify-icons/lucide/zap';
 import type { RootPath } from '../layout-roots';
@@ -10,6 +11,7 @@ import type { ScreenKind } from './layout-screens.type';
 
 const PLAY_ICON = monitorIcon;
 const PAGE_ICON = fileIcon;
+const PANEL_ICON = panelIcon;
 
 const PAGES_PATH: RootPath = ['menu', 'pages'];
 
@@ -20,4 +22,4 @@ const SCREEN_KINDS: readonly ScreenKind[] = [
   { slot: 'menu', key: 'menu.shell', label: 'hud-editor:root.menu-shell', hint: 'hud-editor:screens.hint.menu', icon: pauseIcon },
 ];
 
-export { PAGES_PATH, PAGE_ICON, PLAY_ICON, SCREEN_KINDS };
+export { PAGES_PATH, PAGE_ICON, PANEL_ICON, PLAY_ICON, SCREEN_KINDS };

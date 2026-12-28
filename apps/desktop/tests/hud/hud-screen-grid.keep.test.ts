@@ -18,28 +18,28 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
 
   it('puts the screen at exactly the view and the three bands at their corners', () => {
     expect(rect('screen')).toEqual({ x: 0, y: 0, w: 398, h: 224 });
-    expect(rect('vitals')).toEqual({ x: 8, y: 6, w: 70, h: 21 });
-    expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(105), h: near(11.2) });
-    expect(rect('buttons')).toEqual({ x: 337, y: 6, w: 55, h: 47 });
+    expect(rect('vitals')).toEqual({ x: 8, y: 6, w: 70, h: 20 });
+    expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(95.788), h: near(11.2) });
+    expect(rect('buttons')).toEqual({ x: 355, y: 6, w: 37, h: 78 });
   });
 
   it('keeps the face cluster a diamond, letter over item over plate, not a flattened row', () => {
-    expect(rect('face-group')).toEqual({ x: 359, y: 20, w: 33, h: 33 });
-    expect(rect('slot-1')).toEqual({ x: 369, y: 20, w: 13, h: 13 });
-    expect(rect('slot-2')).toEqual({ x: 359, y: 30, w: 13, h: 13 });
-    expect(rect('slot-3')).toEqual({ x: 379, y: 30, w: 13, h: 13 });
-    expect(rect('slot-4')).toEqual({ x: 369, y: 40, w: 13, h: 13 });
-    expect(rect('slot-4-item')).toEqual({ x: 372.5, y: 43.5, w: 8, h: 8 });
-    expect(rect('slot-4-cap')).toEqual({ x: 369, y: 40, w: 6, h: 6 });
+    expect(rect('controls.face')).toEqual({ x: 355, y: 6, w: 37, h: 37 });
+    expect(rect('control#1')).toEqual({ x: 367, y: 6, w: 13, h: 13 });
+    expect(rect('control#2')).toEqual({ x: 355, y: 18, w: 13, h: 13 });
+    expect(rect('control#3')).toEqual({ x: 379, y: 18, w: 13, h: 13 });
+    expect(rect('control#4')).toEqual({ x: 367, y: 30, w: 13, h: 13 });
+    expect(rect('control-item#4')).toEqual({ x: 370.5, y: 33.5, w: 8, h: 8 });
+    expect(rect('control-letter#4')).toEqual({ x: 367, y: 30, w: 6, h: 6 });
     const ids = placed.map((node) => node.id);
-    expect(ids.indexOf('slot-4-item')).toBeGreaterThan(ids.indexOf('slot-4-plate'));
-    expect(ids.indexOf('slot-4-cap')).toBeGreaterThan(ids.indexOf('slot-4-item'));
+    expect(ids.indexOf('control-item#4')).toBeGreaterThan(ids.indexOf('control-plate#4'));
+    expect(ids.indexOf('control-letter#4')).toBeGreaterThan(ids.indexOf('control-item#4'));
   });
 
-  it('keeps the d-pad cross centred in its satellites, in a layout that draws one', () => {
-    const cornered = layoutHud(layoutById('bottom-right') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
-    expect(placedById(cornered, 'dpad-group')?.rect).toEqual({ x: 338, y: 144, w: 52, h: 52 });
-    expect(placedById(cornered, 'dpad-glyph')?.rect).toEqual({ x: 354, y: 160, w: 20, h: 20 });
+  it('puts the d-pad cross right under the face buttons, on the same middle', () => {
+    expect(rect('controls.dpad')).toEqual({ x: 355, y: 47, w: 37, h: 37 });
+    expect(rect('control#5')).toEqual({ x: 367, y: 47, w: 13, h: 13 });
+    expect(rect('control#8')).toEqual({ x: 367, y: 71, w: 13, h: 13 });
   });
 });
 
@@ -49,7 +49,7 @@ describe('the countdown (§62) joins every built-in without moving a pixel', { t
   const without = (doc: HudLayout): HudLayout =>
     ({ ...doc, screen: { ...doc.screen, children: doc.screen.children.filter((c) => c.id !== 'countdown') } });
 
-  it.each(['default', 'compact', 'bottom-right'])('%s: every other node is where it was, counting or not', (id) => {
+  it.each(['default', 'compact'])('%s: every other node is where it was, counting or not', (id) => {
     const doc = layoutById(id) as HudLayout;
     for (const view of VIEWS) {
       for (const scope of [SCOPE, COUNTING]) {
@@ -61,12 +61,12 @@ describe('the countdown (§62) joins every built-in without moving a pixel', { t
     }
   });
 
-  it.each(['default', 'compact', 'bottom-right'])('%s: the pie sits where HudView draws it, and only while counting', (id) => {
+  it.each(['default', 'compact'])('%s: the pie sits where HudView draws it, and only while counting', (id) => {
     const doc = layoutById(id) as HudLayout;
     expect(placedById(layoutHud(doc, VIEW, { scope: COUNTING }), 'countdown')?.rect)
-      .toEqual({ x: 177, y: 168, w: 44, h: 44 });
+      .toEqual({ x: near(177), y: 168, w: 44, h: 44 });
     expect(placedById(layoutHud(doc, { w: 512, h: 448 }, { scope: COUNTING }), 'countdown')?.rect)
-      .toEqual({ x: 234, y: 392, w: 44, h: 44 });
+      .toEqual({ x: near(234), y: 392, w: 44, h: 44 });
     expect(placedById(layoutHud(doc, VIEW, { scope: SCOPE }), 'countdown')).toBeUndefined();
   });
 });

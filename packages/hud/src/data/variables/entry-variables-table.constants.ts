@@ -19,6 +19,8 @@ const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
   { name: 'acquired', note: { key: 'hud:variable.acquired.note' } },
   { name: 'name_order', note: { key: 'hud:variable.name-order.note' } },
   { name: 'group_order', note: { key: 'hud:variable.group-order.note' } },
+  { name: 'can_swap', note: { key: 'hud:variable.can-swap.note' } },
+  { name: 'versions', note: { key: 'hud:variable.versions.note' } },
   { name: 'custom_order', note: { key: 'hud:variable.custom-order.note' } },
 ];
 

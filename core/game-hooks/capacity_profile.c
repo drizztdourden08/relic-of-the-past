@@ -251,6 +251,11 @@ uint8 GameHook_WalletLadderIndex(void) {
   return srm_wallet_ladder_index;
 }
 
+// True while the wallet has a ladder of its own to climb (the UI bridge).
+bool GameHook_WalletUpgrades(void) {
+  return FamilyCustom(kFamily_Wallet);
+}
+
 // True when a wallet step has nothing left to climb: the profile's final index is
 // reached, or there is no Custom wallet to climb at all.
 bool GameHook_WalletLadderAtCap(void) {

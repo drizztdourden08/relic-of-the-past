@@ -2,11 +2,15 @@
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { HudNode } from '../types/hud-node';
 
-interface HudPreset {
+interface HudPresetInfo {
   id: string;
   name: Message;
   icon: string;
-  template: HudNode;
+  menu?: boolean;
 }
 
-export type { HudPreset };
+interface HudPresetSource extends HudPresetInfo { json: unknown }
+
+interface HudPreset extends HudPresetInfo { template: HudNode }
+
+export type { HudPreset, HudPresetSource };

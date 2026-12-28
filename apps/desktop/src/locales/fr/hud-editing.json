@@ -180,6 +180,8 @@
   "toolbar.snapshot.hint": "Le jeu tel qu'il était à l'ouverture du menu.",
   "toolbar.controller": "Manette",
   "toolbar.controller.hint": "La manette ou le clavier utilisé, dessiné.",
+  "toolbar.controls": "Boutons de la manette",
+  "toolbar.rupee": "Rubis",
   "node.container": "conteneur",
   "summary.image": "image",
   "summary.linear": "linéaire",

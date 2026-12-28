@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "cheat_inventory.h"
 
 // ─── Tracker Notifications ───
 // Thin JS interop callbacks that don't belong to any larger domain.
@@ -9,6 +10,9 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method) {
   // can take back the ceremony state a second-blade receipt starts (progressive_grants.c).
   // A no-op unless a gated resolver armed it, so this precedes the notification gate.
   GameHook_ProgressiveAfterReceipt(item_id);
+  // A gift that wrote a lower tier than the console gave hands the better one back (gift_keep_tier.c).
+  GiftKeepTier_After();
+  GameHook_SettleScriptedPay(item_id, method);
   // The receipt just created owns the armed one-shot message; a stale arm is dropped here
   // (receipt_messages.c). Precedes the notification gate for the same reason.
   GameHook_ReceiptMessageClaim();

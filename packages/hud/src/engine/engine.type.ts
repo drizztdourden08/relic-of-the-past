@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind types */
 import type { HudMenuEntry, HudMenuScope, HudWordsReader } from '../menu/menu-data.type';
+import type { HudControls } from '../types/hud-controls';
 import type { HudList, HudListName } from '../types/hud-interact';
 import type { HudContainer, HudNode } from '../types/hud-node';
 import type { Rect, Size } from '../layouts/geometry.type';
@@ -24,8 +25,13 @@ interface MeasureContext {
   scope?: Scope;
   words?: HudWordsReader;
   menu?: MeasureMenu;
+  controls?: HudControls;
   sizes?: Map<HudNode, Size>;
 }
+
+interface Shift { x: number; y: number }
+
+interface NodeSlide { enter?: Shift; exit?: Shift }
 
 interface PlacedNode {
   id: string;
@@ -34,6 +40,7 @@ interface PlacedNode {
   scale: number;
   opacity: number;
   dimmed: boolean;
+  slide?: NodeSlide;
 }
 
-export type { MeasureContext, MeasureMenu, MenuCursor, MenuPageRoot, PlacedNode, Scope };
+export type { MeasureContext, MeasureMenu, MenuCursor, MenuPageRoot, NodeSlide, PlacedNode, Scope, Shift };

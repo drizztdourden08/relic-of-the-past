@@ -13,6 +13,7 @@ interface HudData {
   equippedY: number;
   items: number[];
   maxRupees: number;
+  walletUpgrades: boolean;
   maxBombs: number;
   maxArrows: number;
 }

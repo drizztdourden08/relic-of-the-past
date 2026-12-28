@@ -2,6 +2,7 @@
 import type { HudLayout, HudPage } from '@rotp/hud';
 import { QUICK_ROOT } from '../menu-preview.constants';
 import { pageTrail } from '../page-trail';
+import { panelAt } from '../panel-at';
 import { PAGES_KEY, SHELL_KEY, SHELL_LEVEL } from './menu-trouble.constants';
 import type { MenuScreen } from './menu-trouble.type';
 
@@ -18,6 +19,8 @@ const pageScreens = (
 const menuChain = ({ menu, quick }: HudLayout, key: string): readonly MenuScreen[] => {
   if (key.startsWith(QUICK_ROOT)) return quick ? [{ key, level: SHELL_LEVEL, root: quick.root }] : [];
   if (!menu) return [];
+  const panel = panelAt(menu, key);
+  if (panel) return [{ key, level: SHELL_LEVEL, root: panel.root }];
   const shell = { key: SHELL_KEY, level: SHELL_LEVEL, root: menu.shell };
   return [shell, ...pageScreens(menu.pages, pageTrail(key), PAGES_KEY, 0)];
 };

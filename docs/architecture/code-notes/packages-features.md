@@ -126,7 +126,8 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `ultrawideRendering` unlocks ratios above 19:9 up to 32:9 (the engine's full 1024px budget). Requires `linearWorldTilemap`. Default true when the linear tilemap is on.
 - `tallRendering` allows ratios taller than 4:3 (extra rows above and below the game image). It is symmetric with wide rendering but independent: a ratio can be both wide and tall. Default false.
 - `cameraLockToViewport` locks the overworld camera to the wide or tall view so its edges stop at the area boundary (no out of area black band); Link still walks to the screen edge. Off is the original 224x256 camera.
-- `smoothTransitions` pans through area transitions using a 2 area world tilemap in place of the wrapping 512px tilemap, which removes the wrapped edge slice at screen seams. Requires `cameraLockToViewport`.
+- `smoothTransitions` pans the camera lock along with the scroll between two areas. Off, the lock changes hands when the scroll lands. The map of both areas is drawn either way while `widescreenVisualFixes` is on (`core/game-hooks/scroll_both_areas.c`). Requires `cameraLockToViewport`.
+- The sixteen rows a 240 line picture adds below the original belong to neither lock setting: with `cameraLockToViewport` or `widescreenVisualFixes` on, a wide view stops sixteen rows earlier at the south edge of an area (`core/game-hooks/south_rows.c`). The original ratio is left alone.
 - `widescreenPlayArea` extends hazards, spawns and clear room checks to the whole wide or tall view. Off means the extra width is scenery only. It changes gameplay; default off.
 - `offscreenAI` sets how sprites in the wide or tall extra band behave before reaching the stock 4:3 screen: `idle` (move and animate but cannot act on the player), `vanilla` (full behaviour, matches the original) or `paused` (frozen). Default `idle`.
 

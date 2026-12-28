@@ -33,7 +33,10 @@ const PREVIEW_STATES: readonly PreviewState[] = [
     label: 'hud-editor:preview.state.all-items',
     sample: {
       ...BASE,
-      counters: { ...BASE.counters, bombs: 50, maxBombs: 50, arrows: 70, maxArrows: 70, rupees: 999 },
+      counters: {
+        ...BASE.counters, bombs: 50, maxBombs: 50, arrows: 70, maxArrows: 70, rupees: 9999, maxRupees: 9999,
+        walletUpgrades: true,
+      },
       items: ALL_ITEMS,
       bottles: ALL_BOTTLES,
       swordTier: 4,

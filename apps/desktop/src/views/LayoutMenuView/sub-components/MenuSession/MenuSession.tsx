@@ -8,6 +8,7 @@ import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionB
 import { eventOfTap } from '../../behavior/event-of-tap';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
+import { usePressedSlot } from '../../behavior/usePressedSlot';
 import { useSessionDrawing } from '../../behavior/useSessionDrawing';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
 
@@ -17,16 +18,21 @@ const MenuSession = (props: MenuSessionProps) => {
   const glyphPack = useHudLayoutStore((s) => s.layout.glyphPack);
   const { containerRef, scale, view } = useHudViewport();
   const { ctx, art } = useHudDrawing(scale, glyphPack);
-  const feed = useMenuFeed(art.dataScope);
+  const { pressed, notePress } = usePressedSlot();
+  const scope = useMemo(() => ({ ...art.dataScope, pressed_slot: pressed }), [art.dataScope, pressed]);
+  const feed = useMenuFeed(scope);
   const { placed, focus, numbers, send } = useMenuEngine({ menu, feed, size: view, ctx });
   const drawing = useSessionDrawing({ menu, hero, snapshot, open, focus, send });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
 
   useEffect(() => {
     if (!open) return;
-    relay.listen((tap) => send(eventOfTap(tap)));
+    relay.listen((tap) => {
+      notePress(tap);
+      send(eventOfTap(tap));
+    });
     return () => relay.listen(null);
-  }, [open, relay, send]);
+  }, [notePress, open, relay, send]);
 
   return (
     <HudSessionBox ref={containerRef} touchable={open} fade={fade}>

@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind logic */
+import { controlNodes } from '@rotp/hud';
 import type { HudMenu, HudNode, HudPage } from '@rotp/hud';
 
 const showsSnapshot = (node: HudNode): boolean => {
@@ -6,6 +7,7 @@ const showsSnapshot = (node: HudNode): boolean => {
   const { element } = node;
   if (element.type === 'snapshot') return true;
   if (element.type === 'repeat') return showsSnapshot(element.child);
+  if (element.type === 'controls') return controlNodes(element).some(showsSnapshot);
   if (element.type !== 'switch') return false;
   return element.cases.some((one) => showsSnapshot(one.node)) || Boolean(element.otherwise && showsSnapshot(element.otherwise));
 };

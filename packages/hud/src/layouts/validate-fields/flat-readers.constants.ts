@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind constants */
 import { HUD_LISTS, choiceValues } from '../../schema';
 import { ISSUE } from '../issue-texts';
-import { nonEmptyText, numberAt, oneOf } from '../validate-box';
+import { artFileAt, nonEmptyText, numberAt, oneOf } from '../validate-box';
 import { enterExitAt, gateAt } from '../validate-motion';
 import { paintAt, validateStyle } from '../validate-style';
 import { validateValue } from '../validate-value';
@@ -53,8 +53,10 @@ const FLAT_READERS: Readonly<Record<FlatFieldType, FieldReader>> = {
   motion: (raw, _field, { path, ctx }) => enterExitAt(raw, path, ctx.issues, ctx.context),
   node: nameReader('node'),
   page: nameReader('page'),
+  panel: nameReader('panel'),
   'app-page': nameReader('app-page'),
   picture: nameReader('picture'),
+  art: (raw, _field, { path, ctx }) => artFileAt(raw, path, ctx.issues),
   'list-ref': (raw, _field, { path, ctx }) => oneOf(raw, choiceValues(HUD_LISTS), path, ctx.issues),
   names: (raw, _field, site) => namesAt(raw, site),
   'play-hud': (raw, _field, site) => (raw === 'keep' || raw === 'hide' ? raw : namesAt(raw, site)),

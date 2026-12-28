@@ -5,6 +5,7 @@ interface KnownNames {
   nodes: ReadonlySet<string>;
   screen: ReadonlySet<string>;
   pages: ReadonlySet<string>;
+  panels: ReadonlySet<string>;
   colors: ReadonlySet<string>;
 }
 
