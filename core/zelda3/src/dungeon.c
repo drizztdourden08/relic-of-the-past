@@ -3734,6 +3734,7 @@ void Dungeon_LoadHeader() {  // 81b564
   palette_sp0l = dpi->pal1;
   palette_sp5l = dpi->pal2;
   palette_sp6l = dpi->pal3;
+  GbaAlttp_SelectRoomSpritePalettes();
   aux_tile_theme_index = hdr_ptr[2];
   sprite_graphics_index = hdr_ptr[3] + 0x40;
   dung_hdr_collision_2 = hdr_ptr[4];

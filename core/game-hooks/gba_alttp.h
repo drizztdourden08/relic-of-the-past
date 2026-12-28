@@ -104,6 +104,10 @@ void GbaAlttp_Sprite_F6_Main(int k);
 void GbaAlttp_LikeLike_Init(int k);
 void GbaAlttp_LikeLike_Main(int k);
 
+// The three sprite palette numbers of the room being loaded, as the cartridge's own table
+// has them for the room's header palette (gba_room_sprite_palettes.c).
+void GbaAlttp_SelectRoomSpritePalettes(void);
+
 // A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
