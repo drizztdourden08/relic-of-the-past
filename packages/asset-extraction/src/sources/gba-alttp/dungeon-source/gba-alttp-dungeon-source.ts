@@ -7,12 +7,13 @@ import { itemAt } from '../../../checked-read';
 import { headerRecordLengths } from '../header-record-length';
 import { parseEntities, parseSecrets } from '../room-records';
 import {
-  ENTITY_POINTER_TABLE, HEADER_POINTER_TABLE, LAYER_POINTER_TABLES, PALACE_BLOCKSET, PALACE_ROOM_IDS, ROOM_COUNT,
+  ENTITY_POINTER_TABLE, HEADER_POINTER_TABLE, LAYER_POINTER_TABLES, PALACE_ROOM_IDS, ROOM_COUNT,
   ROOM_POINTER_BYTES, SECRET_POINTER_TABLE, TILE_ATTRIBUTE_BANK_POINTERS, TILE_ATTRIBUTE_BANK_SIZE,
 } from './dungeon-source.constants';
 import { palaceTopologyEdges } from './palace-topology-edges';
 import { parseRoomHeader } from './parse-room-header';
 import { parseRoomLayer } from './parse-room-layer';
+import { readRoomDoors } from './read-room-doors';
 import { readRoomPointer } from './read-room-pointer';
 import { roomInteractionCells } from './room-interaction-cells';
 
@@ -27,7 +28,7 @@ class GbaAlttpDungeonSource {
   }
 
   private tileAttributeBankPointer(blockset: number): number {
-    return this.rom.romUint32(TILE_ATTRIBUTE_BANK_POINTERS + (blockset + 1) * ROOM_POINTER_BYTES);
+    return this.rom.romUint32(TILE_ATTRIBUTE_BANK_POINTERS + blockset * ROOM_POINTER_BYTES);
   }
 
   dungeonTileAttributes(blockset: number): Buffer {
@@ -61,13 +62,11 @@ class GbaAlttpDungeonSource {
   }
 
   palaceRooms(): DungeonRoomRecord[] {
-    const rooms = PALACE_ROOM_IDS.map(roomId => this.room(roomId));
-    for (const room of rooms) {
-      if (room.header.blockset !== PALACE_BLOCKSET) {
-        throw new Error(`Palace room 0x${room.id.toString(16)} does not use blockset ${PALACE_BLOCKSET}`);
-      }
-    }
-    return rooms;
+    return PALACE_ROOM_IDS.map(roomId => this.room(roomId));
+  }
+
+  roomDoors(roomId: number): number[] {
+    return readRoomDoors(this.rom, roomId);
   }
 
   palaceTopology(): DungeonTopologyEdge[] {

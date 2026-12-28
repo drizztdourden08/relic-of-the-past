@@ -34,6 +34,12 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceAnimatedTiles', description: 'Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
   { name: 'kGbaPalaceBossTables', description: 'Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.' },
+  { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },
+  { name: 'kGbaPalaceLikeLike', description: 'The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).' },
+  { name: 'kGbaPalaceDarkLink', description: "The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528." },
+  { name: 'kGbaPalaceRoomTileAttributes', description: 'Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.' },
+  { name: 'kGbaPalaceRoomBgGfxPatches', description: 'Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.' },
+  { name: 'kGbaPalaceRoomSpritePalettes', description: 'Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

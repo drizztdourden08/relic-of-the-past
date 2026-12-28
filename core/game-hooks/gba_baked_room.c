@@ -47,7 +47,7 @@ bool GbaAlttp_SkipAttrLoadForVoidRoom(void) {
 
 static bool TileHasVisiblePixels(uint16 map_word) {
   int tile = map_word & 0x3ff;
-  const uint8 *gfx = g_gba_alttp_asset_ptrs[kGbaAssetBgGfxSnes4bpp] + tile * 32;
+  const uint8 *gfx = GbaAlttpRoomTile(tile);
   for (int i = 0; i < 32; i++) {
     if (gfx[i])
       return true;
@@ -239,6 +239,7 @@ bool GbaAlttp_LoadBakedRoom(void) {
     return true;
   }
 
+  GbaAlttpSyncRoomTiles();
   memcpy(dung_bg2, bottom.ptr, kLayerBytes);
   const uint16 *bottom_words = (const uint16 *)bottom.ptr;
   const uint16 *middle_words = (const uint16 *)middle.ptr;

@@ -2923,7 +2923,7 @@ void Sprite_DoHitBoxesFast(int k, SpriteHitBox *hb) {  // 86f645
   t = Sprite_GetY(k) + (int8)BYTE(dungmap_var8);
   hb->r5_spr_ylo = t;
   hb->r11_spr_yhi = t >> 8;
-  hb->r6_spr_xsize = hb->r7_spr_ysize = (sprite_type[k] == 0x6a) ? 16 : 3;
+  hb->r6_spr_xsize = hb->r7_spr_ysize = GbaAlttp_AttackBoxSize((sprite_type[k] == 0x6a) ? 16 : 3);
 }
 
 void Sprite_ApplyRecoilToLink(int k, uint8 vel) {  // 86f688
@@ -3839,7 +3839,7 @@ void Sprite_ManuallySetDeathFlagUW(int k) {  // 89c2f5
 }
 
 int Dungeon_LoadSingleSprite(int k, const uint8 *src) {  // 89c327
-  uint8 y = src[0], x = src[1], type = src[2];
+  uint8 y = src[0], x = src[1], type = GbaAlttp_HostSpriteType(src[2]);
   if (type == 0xe4) {
     if (y == 0xfe || y == 0xfd) {
       sprite_die_action[k - 1] = (y == 0xfe) ? 1 : 2;

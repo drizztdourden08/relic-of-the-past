@@ -99,5 +99,40 @@ bool GbaAlttp_BossAlwaysReturns(void);
 bool GbaAlttp_BossZaps(int k);
 /* Mark the arena as beaten in place of the engine's reward; true when it did. */
 bool GbaAlttp_BossWinMarksRoom(void);
+// Sprite types the cartridge added past the engine's table (gba_hosted_sprites.c). The room
+// list keeps the cartridge's type; the loader swaps it for the engine type that hosts it.
+uint8 GbaAlttp_HostSpriteType(uint8 type);
+// True when sprite k is an added type and its own preparation ran.
+bool GbaAlttp_InitHostedSprite(int k);
+// True when sprite k is an added type and its own routine ran.
+bool GbaAlttp_RunHostedSprite(int k);
+// The cartridge's record of an added type: type, eight property bytes, sixteen damage classes.
+const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type);
+void GbaAlttp_KeepHostedSpriteProperties(int k, const uint8 *record);
+// Type 0xF6, the dungeon's last boss. Weak no-ops until the file that owns the fight defines them.
+void GbaAlttp_Sprite_F6_Init(int k);
+void GbaAlttp_Sprite_F6_Main(int k);
+// The pose and frame of the player draw, changed only while the last boss is drawn as the player
+// (gba_dark_link_draw.c).
+void GbaAlttp_LinkPose(uint8 *pose, uint8 *frame);
+// The size of a sprite's attack box. The engine's own unless the last boss is striking
+// (gba_dark_link_strike.c).
+uint8 GbaAlttp_AttackBoxSize(uint8 engine_size);
+// Type 0xF8, the shield eater (gba_like_like.c).
+void GbaAlttp_LikeLike_Init(int k);
+void GbaAlttp_LikeLike_Main(int k);
+
+// The three sprite palette numbers of the room being loaded, as the cartridge's own table
+// has them for the room's header palette (gba_room_sprite_palettes.c).
+void GbaAlttp_SelectRoomSpritePalettes(void);
+
+// The sprite rows this dungeon holds on the cartridge and the engine does not load indoors:
+// the dark world's main set and the background colours repeated in sprite row 0. `background`
+// is the room's background set, six rows of 16 colours.
+void GbaAlttp_ApplyRoomSpriteRows(const uint8 *background);
+
+// A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
+bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
+void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 
 #endif

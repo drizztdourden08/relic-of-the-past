@@ -42,6 +42,12 @@ enum {
   kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
   kGbaAssetBossTables,  // kGbaPalaceBossTables: Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.
+  kGbaAssetHostedSprites,  // kGbaPalaceHostedSprites: Per added sprite type: type byte, eight property bytes, sixteen damage classes.
+  kGbaAssetLikeLike,  // kGbaPalaceLikeLike: The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).
+  kGbaAssetDarkLink,  // kGbaPalaceDarkLink: The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528.
+  kGbaAssetRoomTileAttributes,  // kGbaPalaceRoomTileAttributes: Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.
+  kGbaAssetRoomBgGfxPatches,  // kGbaPalaceRoomBgGfxPatches: Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.
+  kGbaAssetRoomSpritePalettes,  // kGbaPalaceRoomSpritePalettes: Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.
   kGbaAlttpAssetCount,
 };
 // clang-format on

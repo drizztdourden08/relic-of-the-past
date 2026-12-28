@@ -7260,6 +7260,8 @@ void SpritePrep_ThrowableScenery(int k) {  // 86850f
 void SpriteModule_Initialize(int k) {  // 86864d
   SpritePrep_LoadProperties(k);
   sprite_state[k]++;
+  if (GbaAlttp_InitHostedSprite(k))
+    return;
   kSpritePrep_Main[sprite_type[k]](k);
   GbaAlttp_BossAfterPrep(k);
 }
@@ -8282,6 +8284,8 @@ void SpritePrep_KeySetItemDrop(int k) {  // 869267
 void SpriteActive_Main(int k) {  // 869271
   uint8 type = sprite_type[k];
   if (GbaAlttp_RunBossSprite(k)) return;
+  if (GbaAlttp_RunHostedSprite(k))
+    return;
   kSpriteActiveRoutines[type](k);
 }
 
