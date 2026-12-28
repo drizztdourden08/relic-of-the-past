@@ -2,7 +2,7 @@
 import { HudBox } from '../../../primitives/HudBox';
 import { HudImage } from '../../../primitives/HudImage';
 import { GLYPH_SIZE, PauseText } from '../../../composites/PauseText';
-import { CELL_FIT } from '../PauseAbilitiesPanel.constants';
+import { WORD_FIT } from '../PauseAbilitiesPanel.constants';
 import type { AbilityCellProps } from '../PauseAbilitiesPanel.type';
 import './AbilityCell.css';
 
@@ -22,7 +22,7 @@ const AbilityCell = ({ label, word, levelled, owned, liftLevel, tile, spritesBas
       <PauseText
         text={word}
         scale={tile / GLYPH_SIZE}
-        fit={levelled ? CELL_FIT - GLYPH_SIZE : CELL_FIT}
+        fit={levelled ? WORD_FIT - GLYPH_SIZE : WORD_FIT}
         spritesBase={spritesBase}
       />
     )}

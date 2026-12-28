@@ -9642,6 +9642,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:section.hud-display.title': Record<never, never>;
     'settings-hud:hud-mode.label': Record<never, never>;
     'settings-hud:hud-mode.description': Record<never, never>;
+    'settings-hud:hud-mode.hint': Record<never, never>;
     'settings-hud:hud-enhanced-parts.label': Record<never, never>;
     'settings-hud:hud-enhanced-parts.description': Record<never, never>;
     'settings-hud:hud-style.label': Record<never, never>;

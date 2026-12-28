@@ -1,6 +1,8 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../primitives/HudBox';
-import { ABILITY_GRID, GRID_COLS, GRID_COLUMNS, LEVELLED_ABILITY } from '../PauseAbilitiesPanel.constants';
+import {
+  ABILITY_GRID, GRID_COLS, GRID_COLUMNS, GRID_INSET, LEVELLED_ABILITY, WORD_GRID_COLS,
+} from '../PauseAbilitiesPanel.constants';
 import type { AbilityGridProps } from '../PauseAbilitiesPanel.type';
 import { AbilityCell } from './AbilityCell';
 
@@ -8,8 +10,8 @@ const AbilityGrid = ({ abilityFlags, abilityWords, liftLevel, tile, spritesBase 
   <HudBox style={{
     position: 'absolute',
     top: tile * 2 / 3,
-    left: tile * 2,
-    width: tile * GRID_COLS,
+    left: tile * GRID_INSET,
+    width: tile * (abilityWords ? WORD_GRID_COLS : GRID_COLS),
     display: 'grid',
     gridTemplateColumns: `repeat(${GRID_COLUMNS}, 1fr)`,
     gridTemplateRows: 'repeat(2, 1fr)',

@@ -2,6 +2,7 @@
 import type { DialogCell } from '@rotp/game-data';
 import { isPictureGlyph } from '@rotp/game-data';
 import { GlyphRow } from '../GlyphRow';
+import { typefaceEntry } from './behavior/typeface-entry';
 import { typefaceTextStyle } from './behavior/typeface-text-style';
 import type { TypefaceRowProps } from './TypefaceRow.type';
 
@@ -14,7 +15,7 @@ const TypefaceRow = (props: TypefaceRowProps) => {
   return (
     <>
       {cells.map((cell, index) => {
-        const entry = alphabet[cell.glyph] ?? '';
+        const entry = typefaceEntry(alphabet[cell.glyph]);
         const key = `${index}-${cell.x}`;
         if (isPictureGlyph(entry) && atlas) {
           const single = [{ ...cell, x: 0 }];

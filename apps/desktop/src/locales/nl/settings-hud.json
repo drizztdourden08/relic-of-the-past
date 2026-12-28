@@ -66,6 +66,7 @@
   "section.hud-display.title": "Weergave",
   "hud-mode.label": "HUD-modus",
   "hud-mode.description": "Origineel tekent de HUD op het spelvlak. Verbeterd vervangt gekozen onderdelen door een hoogwaardige overlay die breedbeeld en vloeiende animaties ondersteunt.",
+  "hud-mode.hint": "Hoge weergave gebruikt altijd Verbeterd.",
   "hud-enhanced-parts.label": "Verbeterde onderdelen",
   "hud-enhanced-parts.description": "Kies welke HUD-onderdelen door de verbeterde overlay worden vervangen. Niet gekozen onderdelen blijven de originele spelweergave gebruiken.",
   "hud-style.label": "Stijl",
