@@ -3,6 +3,7 @@ import type { PackedLangEntry } from '@rotp/asset-extraction';
 import { buildPackedEntry, kLanguages, randomizerTemplateTexts } from '@rotp/asset-extraction';
 import { bakedLetterTable, withCyrillicLetters } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
+import { linkForPacks } from '../names/convert/link-for-packs';
 import type { LanguageSet } from '../types';
 import type { NameBake, NameBakeOptions, SetFont } from './compile.type';
 import { bakedMenuNames } from './baked-menu-names';
@@ -21,7 +22,8 @@ const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, nam
   return { texts: dialogue.texts, screens: menu.screens };
 };
 
-const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}): PackedLangEntry => {
+const compileSet = (stored: LanguageSet, font: SetFont, names: NameBakeOptions = {}): PackedLangEntry => {
+  const set = linkForPacks(stored, names.namePacks ?? []);
   const bake = nameBakeOf(set, names.namePacks);
   if (set.script === 'japanese') return compileJapaneseSet(set, bake, names);
   const cfg = kLanguages[set.base];

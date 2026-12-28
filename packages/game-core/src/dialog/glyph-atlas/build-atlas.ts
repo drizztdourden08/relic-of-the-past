@@ -13,7 +13,7 @@ const buildAtlas = (tiles: Uint8Array, widths: Uint8Array, palette: number[], ke
   const canvas = document.createElement('canvas');
   canvas.width = COLUMNS * CELL_W;
   canvas.height = (GLYPHS / COLUMNS) * CELL_H;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   const tileCount = Math.floor(tiles.length / TILE_BYTES);
   for (let glyph = 0; glyph < GLYPHS; glyph++) {

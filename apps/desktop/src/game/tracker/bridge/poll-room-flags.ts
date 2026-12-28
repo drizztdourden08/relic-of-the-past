@@ -3,6 +3,7 @@ import { getModule } from '@rotp/game-core';
 import { log } from '../../../log-bus';
 import { readCompletedChecks, setsEqual, pollEventStatus, trackerState } from '@rotp/navigation';
 import { notifyListeners } from './notify-listeners';
+import { trackedPlacement } from './tracked-placement';
 
 const ignoreRoomFlagReadFailure = (): void => undefined;
 
@@ -11,7 +12,7 @@ const pollRoomFlags = (force = false): void => {
   if (!mod) return;
 
   try {
-    const newCompleted = readCompletedChecks(mod, trackerState.currentInventory);
+    const newCompleted = readCompletedChecks(mod, trackerState.currentInventory, trackedPlacement());
     if (!newCompleted) return;
     pollEventStatus(mod);
 

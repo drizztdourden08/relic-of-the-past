@@ -1,26 +1,25 @@
 /* @layer renderer-hud @kind logic */
-import { GAME_ROM_LANGUAGE } from '@rotp/asset-extraction';
 import {
   layerNames, loadPackNames, menuNames, nameCatalog, originalMenuNames, rulesFor, setHasChangedName, withoutMisreadNames,
 } from '@rotp/languages';
 import type { LanguageSet, NameTable } from '@rotp/languages';
+import { playedLanguage } from '@app/profiles/played-language';
 import { listProfiles } from '@app/storage/profile-store';
 import { getLanguageSet } from '@app/storage/languages-store';
 import { platformFiles } from '@app/storage/platform-files';
 import { PAUSE_NAMES_GROUP } from '../PauseMenuView.constants';
 import type { SetPauseNames } from '../PauseMenuView.type';
 import type { ProfileText } from './load-name-table.type';
-
-const textByProfile = new Map<string, Promise<ProfileText | null>>();
-const namesByText = new Map<string, Promise<SetPauseNames | null>>();
+import { nameTableCache } from './name-table-cache';
 
 const readProfileText = (profileId: string): Promise<ProfileText | null> => {
+  const { textByProfile } = nameTableCache;
   const cached = textByProfile.get(profileId);
   if (cached) return cached;
   const pending = listProfiles()
     .then((profiles) => {
       const profile = profiles.find((one) => one.id === profileId);
-      return { languageId: profile?.language ?? GAME_ROM_LANGUAGE, namePacks: profile?.namePacks ?? [] };
+      return { languageId: playedLanguage(profile?.language), namePacks: profile?.namePacks ?? [] };
     })
     .catch(() => null);
   textByProfile.set(profileId, pending);
@@ -46,6 +45,7 @@ const readSetNames = async (set: LanguageSet, namePacks: string[]): Promise<SetP
 });
 
 const readNames = ({ languageId, namePacks }: ProfileText): Promise<SetPauseNames | null> => {
+  const { namesByText } = nameTableCache;
   const key = [languageId, ...namePacks].join('\n');
   const cached = namesByText.get(key);
   if (cached) return cached;

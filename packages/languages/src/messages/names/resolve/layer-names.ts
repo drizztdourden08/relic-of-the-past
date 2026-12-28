@@ -50,7 +50,7 @@ const layerNames = ({ catalog, set, packs }: NameLayers): NameIndex => {
   for (const declaration of [...catalog, ...packs.flatMap((pack) => pack.declares)]) {
     if (!declarations.has(declaration.key)) declarations.set(declaration.key, declaration);
   }
-  for (const row of rows.values()) declarations.set(row.key, declarationOf(row));
+  for (const row of rows.values()) declarations.set(row.key, declarationOf(row, declarations.get(row.key)));
 
   const index: NameIndex = new Map();
   for (const declaration of declarations.values()) {

@@ -99,6 +99,7 @@ export { compileJapaneseGraphics, decodeJapaneseGraphicsPack, encodeJapaneseGrap
 export type { JapaneseGraphicEntry } from './japanese-graphics';
 export { readSheetPointer } from './screens/read-sheet-pointers';
 export { PAUSE_TABLES, SELECT_FILE_TABLES } from './screens/screens.constants';
+export { HUD_TILE_BYTES, PORT_EXTRA_FIRST_TILE, PORT_EXTRA_TILE_COUNT } from './screens/hud-extra-tiles/hud-extra-tiles.constants';
 export {
   COPY_SCREEN_ID, CREDITS_DIGITS_ID, CREDITS_MAP_ID, CREDITS_OFFSETS_ID, CREDITS_SCROLL_Y_ID, CREDITS_TEXT_ID,
   DUNGEON_MAP_LABELS_ID, ENDING_CAPTION_DATA_ID, ENDING_CAPTION_OFFSETS_ID, FLOOR_LABELS_ID, HUD_EXTRA_TILES_ID, HUD_LIFE_ROW_ID, NAME_GRID_ID,

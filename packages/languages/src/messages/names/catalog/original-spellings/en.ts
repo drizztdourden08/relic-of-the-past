@@ -3,6 +3,9 @@ import type { NameValue } from '../../../variables/types';
 
 const SPELLINGS_EN: Record<string, NameValue> = {
   bow: { base: 'Bow' },
+  boomerang: { base: 'Boomerang' },
+  'magical-boomerang': { base: 'Magical Boomerang' },
+  bomb: { base: 'Bomb', forms: { 'alt-1': 'bomb' } },
   hookshot: { base: 'Hook Shot', forms: { menu: 'HOOKSHOT' } },
   mushroom: { base: 'Mushroom', forms: { 'alt-1': 'mushroom' } },
   'magic-powder': { base: 'Magic Powder' },
@@ -36,7 +39,12 @@ const SPELLINGS_EN: Record<string, NameValue> = {
   'master-sword': { base: 'Master Sword' },
   'tempered-sword': { base: 'Tempered Sword' },
   'golden-sword': { base: 'Golden Sword' },
+  'fighter-sword': { base: 'Fighter Sword' },
+  'blue-shield': { base: 'Blue Shield' },
+  'red-shield': { base: 'Red Shield' },
   'mirror-shield': { base: 'Mirror Shield' },
+  'blue-mail': { base: 'Blue Mail' },
+  'red-mail': { base: 'Red Mail' },
   'moon-pearl': { base: 'Moon Pearl' },
   'pegasus-boots': { base: 'Pegasus Shoes', grammar: { number: 'pl' } },
   'power-glove': { base: 'Power Glove' },

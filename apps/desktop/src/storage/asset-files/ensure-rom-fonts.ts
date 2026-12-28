@@ -3,8 +3,8 @@ import type { FileStore } from '@drizztdourden08/brock-core';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { languages } from '@rotp/languages';
 import type { ExtractedPack } from '@rotp/languages';
+import { log } from '@app/log-bus';
 import { runExtractStep } from '../extraction-client';
-import { LocalizedError } from '../localized-error';
 
 const ensureRomFonts = async (files: FileStore, romBytes: Uint8Array): Promise<void> => {
   const missing = await languages.missingRomFonts(files);
@@ -15,7 +15,7 @@ const ensureRomFonts = async (files: FileStore, romBytes: Uint8Array): Promise<v
   await languages.writeRomFont(files, pack.code, { fontData: pack.fontData, fontWidth: pack.fontWidth });
   const lacking = missing.filter((base) => base !== pack.code);
   if (lacking.length > 0) {
-    throw new LocalizedError(msg('errors:rom.fontMissing', { languages: lacking }));
+    log.app(`[Languages] No letters for ${lacking.join(', ')}: the sets built on them stay out of the game until that game file is imported`, 'warn');
   }
 };
 

@@ -3,7 +3,10 @@ import type { NameDeclaration } from '../../variables/types';
 import { declareName } from './declare-name';
 
 const ITEM_NAMES: NameDeclaration[] = [
-  declareName('bow', 'item', 'Bow', { menuSlots: ['item-012-1'], items: ['item-012'] }),
+  declareName('bow', 'item', 'Bow', { menuSlots: ['item-012-1', 'item-012-2'], items: ['item-012'] }),
+  declareName('boomerang', 'item', 'Boomerang', { menuSlots: ['item-013-1'], items: ['item-013'] }),
+  declareName('magical-boomerang', 'item', 'Magical Boomerang', { items: ['item-043'] }),
+  declareName('bomb', 'item', 'Bomb', { menuSlots: ['item-041-1'], items: ['item-040'] }),
   declareName('hookshot', 'item', 'Hookshot', { menuSlots: ['item-011-1'], items: ['item-011'] }),
   declareName('mushroom', 'item', 'Mushroom', { menuSlots: ['item-042-1'], items: ['item-042'] }),
   declareName('magic-powder', 'item', 'Magic Powder', { menuSlots: ['item-014-1'], items: ['item-014'] }),
@@ -29,10 +32,15 @@ const ITEM_NAMES: NameDeclaration[] = [
   declareName('fairy', 'item', 'Fairy', { menuSlots: ['bottle-6'] }),
   declareName('bee', 'item', 'Bee', { menuSlots: ['bottle-7'], items: ['item-015'] }),
   declareName('good-bee', 'item', 'Good Bee', { menuSlots: ['bottle-8'] }),
+  declareName('fighter-sword', 'item', 'Fighter Sword', { items: ['item-074'] }),
   declareName('master-sword', 'item', 'Master Sword', { items: ['item-002'] }),
   declareName('tempered-sword', 'item', 'Tempered Sword', { items: ['item-003'] }),
   declareName('golden-sword', 'item', 'Golden Sword', { items: ['item-004'] }),
+  declareName('blue-shield', 'item', 'Blue Shield', { items: ['item-005'] }),
+  declareName('red-shield', 'item', 'Red Shield', { items: ['item-006'] }),
   declareName('mirror-shield', 'item', 'Mirror Shield', { items: ['item-007'] }),
+  declareName('blue-mail', 'item', 'Blue Mail', { items: ['item-035'] }),
+  declareName('red-mail', 'item', 'Red Mail', { items: ['item-036'] }),
   declareName('moon-pearl', 'item', 'Moon Pearl', { items: ['item-032'] }),
   declareName('pegasus-boots', 'item', 'Pegasus Boots', { items: ['item-076'] }),
   declareName('power-glove', 'item', 'Power Glove', { items: ['item-028'] }),
@@ -48,7 +56,7 @@ const ITEM_NAMES: NameDeclaration[] = [
   declareName('green-pendant', 'item', 'Green Pendant', { items: ['item-056'] }),
   declareName('blue-pendant', 'item', 'Blue Pendant', { items: ['item-058'] }),
   declareName('red-pendant', 'item', 'Red Pendant', { items: ['item-057'] }),
-  declareName('silver-arrows', 'item', 'Silver Arrows', { items: ['item-078'] }),
+  declareName('silver-arrows', 'item', 'Silver Arrows', { menuSlots: ['item-012-2'], items: ['item-078'] }),
 ];
 
 export { ITEM_NAMES };

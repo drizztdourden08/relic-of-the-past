@@ -15,12 +15,14 @@ const EASTERN_PALACE_EVENTS: EventSpec[] = [
     requirements: { checkId: 'check-363' } },
   { n: 65, name: 'Eastern Palace: reward taken', group: 'dungeon', dungeonId: 'dungeon-003', gameId: { eventBit: PRIZE_TAKEN_BIT[2] },
     requirements: { checkId: 'check-364' } },
-  { n: 66, name: 'Eastern Palace: all chests opened', group: 'dungeon', dungeonId: 'dungeon-003',
+  { n: 66, name: 'Eastern Palace: all treasure chests opened', group: 'dungeon', dungeonId: 'dungeon-003',
     derivedDungeon: { dungeonId: 'dungeon-003', kinds: ['chest'] } },
-  { n: 67, name: 'Eastern Palace: all keys collected', group: 'dungeon', dungeonId: 'dungeon-003',
-    derivedDungeon: { dungeonId: 'dungeon-003', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 67, name: 'Eastern Palace: all keys, map and compass found', group: 'dungeon', dungeonId: 'dungeon-003',
+    derivedDungeon: { dungeonId: 'dungeon-003', rule: 'key-items' } },
   { n: 68, name: 'Eastern Palace: cleared', group: 'dungeon', dungeonId: 'dungeon-003',
-    derived: { allOf: [{ checkId: 'check-366' }, { checkId: 'check-367' }, { checkId: 'check-363' }, { checkId: 'check-361' }, { checkId: 'check-364' }, { checkId: 'check-365' }] } },
+    derived: { allOf: [{ checkId: 'check-366' }, { checkId: 'check-123' }, { checkId: 'check-124' }, { checkId: 'check-363' }, { checkId: 'check-361' }, { checkId: 'check-364' }, { checkId: 'check-365' }] } },
+  { n: 69, name: 'Eastern Palace: every check collected', group: 'dungeon', dungeonId: 'dungeon-003',
+    derivedDungeon: { dungeonId: 'dungeon-003', rule: 'every-check' } },
 ];
 
 export { EASTERN_PALACE_EVENTS };

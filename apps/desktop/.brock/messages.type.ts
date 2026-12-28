@@ -2998,6 +2998,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:import.working': Record<never, never>;
     'data-manager:language-manager.delete-message': { name: string | number };
     'data-manager:language-manager.delete-title': Record<never, never>;
+    'data-manager:language-choice.source.custom': { base: string | number };
+    'data-manager:language-choice.source.hookshop': { base: string | number };
+    'data-manager:language-choice.source.patch': { base: string | number };
+    'data-manager:language-choice.source.rom': Record<never, never>;
+    'data-manager:language-manager.delete-in-use': { names: readonly string[]; fallback: string | number };
+    'data-manager:language-manager.fallback-done': { names: readonly string[]; fallback: string | number };
     'data-manager:language-manager.editor': Record<never, never>;
     'data-manager:language-manager.extracted': { name: string | number };
     'data-manager:language-manager.language-studio': Record<never, never>;
@@ -8204,6 +8210,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-366.name': Record<never, never>;
     'record-checks:check-367.name': Record<never, never>;
     'record-checks:check-368.name': Record<never, never>;
+    'record-checks:check-369.name': Record<never, never>;
     'record-checks:check-370.name': Record<never, never>;
     'record-checks:check-371.name': Record<never, never>;
     'record-checks:check-372.name': Record<never, never>;
@@ -8213,6 +8220,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-376.name': Record<never, never>;
     'record-checks:check-377.name': Record<never, never>;
     'record-checks:check-378.name': Record<never, never>;
+    'record-checks:check-379.name': Record<never, never>;
     'record-checks:check-380.name': Record<never, never>;
     'record-checks:check-381.name': Record<never, never>;
     'record-checks:check-382.name': Record<never, never>;
@@ -8222,6 +8230,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-386.name': Record<never, never>;
     'record-checks:check-387.name': Record<never, never>;
     'record-checks:check-388.name': Record<never, never>;
+    'record-checks:check-389.name': Record<never, never>;
     'record-checks:check-390.name': Record<never, never>;
     'record-checks:check-392.name': Record<never, never>;
     'record-checks:check-393.name': Record<never, never>;
@@ -8229,6 +8238,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-396.name': Record<never, never>;
     'record-checks:check-397.name': Record<never, never>;
     'record-checks:check-398.name': Record<never, never>;
+    'record-checks:check-399.name': Record<never, never>;
     'record-checks:check-400.name': Record<never, never>;
     'record-checks:check-401.name': Record<never, never>;
     'record-checks:check-402.name': Record<never, never>;
@@ -8238,6 +8248,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-406.name': Record<never, never>;
     'record-checks:check-407.name': Record<never, never>;
     'record-checks:check-408.name': Record<never, never>;
+    'record-checks:check-409.name': Record<never, never>;
     'record-checks:check-410.name': Record<never, never>;
     'record-checks:check-412.name': Record<never, never>;
     'record-checks:check-413.name': Record<never, never>;
@@ -8246,6 +8257,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-416.name': Record<never, never>;
     'record-checks:check-417.name': Record<never, never>;
     'record-checks:check-418.name': Record<never, never>;
+    'record-checks:check-419.name': Record<never, never>;
     'record-checks:check-420.name': Record<never, never>;
     'record-checks:check-422.name': Record<never, never>;
     'record-checks:check-423.name': Record<never, never>;
@@ -8254,6 +8266,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-426.name': Record<never, never>;
     'record-checks:check-427.name': Record<never, never>;
     'record-checks:check-428.name': Record<never, never>;
+    'record-checks:check-429.name': Record<never, never>;
     'record-checks:check-430.name': Record<never, never>;
     'record-checks:check-431.name': Record<never, never>;
     'record-checks:check-432.name': Record<never, never>;
@@ -8263,6 +8276,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-436.name': Record<never, never>;
     'record-checks:check-437.name': Record<never, never>;
     'record-checks:check-438.name': Record<never, never>;
+    'record-checks:check-439.name': Record<never, never>;
     'record-checks:check-440.name': Record<never, never>;
     'record-checks:check-441.name': Record<never, never>;
     'record-checks:check-442.name': Record<never, never>;
@@ -8272,6 +8286,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-446.name': Record<never, never>;
     'record-checks:check-447.name': Record<never, never>;
     'record-checks:check-448.name': Record<never, never>;
+    'record-checks:check-449.name': Record<never, never>;
     'record-checks:check-450.name': Record<never, never>;
     'record-checks:check-451.name': Record<never, never>;
     'record-checks:check-452.name': Record<never, never>;
@@ -8281,6 +8296,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-456.name': Record<never, never>;
     'record-checks:check-457.name': Record<never, never>;
     'record-checks:check-458.name': Record<never, never>;
+    'record-checks:check-459.name': Record<never, never>;
     'record-checks:check-460.name': Record<never, never>;
     'record-checks:check-461.name': Record<never, never>;
     'record-checks:check-462.name': Record<never, never>;
@@ -8290,6 +8306,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-466.name': Record<never, never>;
     'record-checks:check-467.name': Record<never, never>;
     'record-checks:check-468.name': Record<never, never>;
+    'record-checks:check-469.name': Record<never, never>;
     'record-checks:check-470.name': Record<never, never>;
     'record-checks:check-471.name': Record<never, never>;
     'record-checks:check-472.name': Record<never, never>;
@@ -8298,6 +8315,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-476.name': Record<never, never>;
     'record-checks:check-477.name': Record<never, never>;
     'record-checks:check-478.name': Record<never, never>;
+    'record-checks:check-479.name': Record<never, never>;
     'record-checks:check-480.name': Record<never, never>;
     'record-checks:check-481.name': Record<never, never>;
     'record-checks:check-482.name': Record<never, never>;
@@ -11290,6 +11308,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:controller.doubleClick': Record<never, never>;
     'views-game-layer:controller.resume': Record<never, never>;
     'views-game-layer:controller.switchProfile': Record<never, never>;
+    'views-game-layer:picture.lost.title': Record<never, never>;
+    'views-game-layer:picture.lost.message': Record<never, never>;
+    'views-game-layer:picture.lost.reload': Record<never, never>;
     'views-game-layer:notice.dismiss': Record<never, never>;
     'views-game-layer:streamer.player': Record<never, never>;
     'views-game-layer:streamer.chat': Record<never, never>;
@@ -11374,6 +11395,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-session:deleteRom.title': Record<never, never>;
     'views-game-session:deleteRom.message': { romFile: string | number };
     'views-game-session:deleteRom.confirm': Record<never, never>;
+    'views-game-session:toast.languageGone': { name: string | number; profile: string | number; fallback: string | number };
+    'views-game-session:toast.languageUnbuilt': { name: string | number; fallback: string | number; reason: string | number };
     'views-game-session:toast.oldText': { reason: string | number };
     'views-game-session:toast.restartNeeded': Record<never, never>;
     'views-game-session:toast.enhancedFallback': Record<never, never>;

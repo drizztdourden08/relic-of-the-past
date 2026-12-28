@@ -15,12 +15,14 @@ const MISERY_MIRE_EVENTS: EventSpec[] = [
     requirements: { checkId: 'check-453' } },
   { n: 155, name: 'Misery Mire: reward taken', group: 'dungeon', dungeonId: 'dungeon-011', gameId: { eventBit: PRIZE_TAKEN_BIT[7] },
     requirements: { checkId: 'check-454' } },
-  { n: 156, name: 'Misery Mire: all chests opened', group: 'dungeon', dungeonId: 'dungeon-011',
+  { n: 156, name: 'Misery Mire: all treasure chests opened', group: 'dungeon', dungeonId: 'dungeon-011',
     derivedDungeon: { dungeonId: 'dungeon-011', kinds: ['chest'] } },
-  { n: 157, name: 'Misery Mire: all keys collected', group: 'dungeon', dungeonId: 'dungeon-011',
-    derivedDungeon: { dungeonId: 'dungeon-011', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 157, name: 'Misery Mire: all keys, map and compass found', group: 'dungeon', dungeonId: 'dungeon-011',
+    derivedDungeon: { dungeonId: 'dungeon-011', rule: 'key-items' } },
   { n: 158, name: 'Misery Mire: cleared', group: 'dungeon', dungeonId: 'dungeon-011',
-    derived: { allOf: [{ checkId: 'check-456' }, { checkId: 'check-457' }, { checkId: 'check-453' }, { checkId: 'check-451' }, { checkId: 'check-454' }, { checkId: 'check-455' }] } },
+    derived: { allOf: [{ checkId: 'check-456' }, { checkId: 'check-217' }, { checkId: 'check-218' }, { checkId: 'check-219' }, { checkId: 'check-453' }, { checkId: 'check-451' }, { checkId: 'check-454' }, { checkId: 'check-455' }] } },
+  { n: 159, name: 'Misery Mire: every check collected', group: 'dungeon', dungeonId: 'dungeon-011',
+    derivedDungeon: { dungeonId: 'dungeon-011', rule: 'every-check' } },
 ];
 
 export { MISERY_MIRE_EVENTS };
