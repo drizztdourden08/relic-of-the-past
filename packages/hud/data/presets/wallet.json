@@ -17,8 +17,15 @@
       "kind": "element",
       "id": "wallet-icon",
       "element": {
-        "type": "sprite",
-        "file": "hud-wallet"
+        "type": "rupee"
+      },
+      "size": {
+        "w": {
+          "px": 16
+        },
+        "h": {
+          "px": 16
+        }
       }
     },
     {

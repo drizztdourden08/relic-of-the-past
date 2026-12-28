@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { insetsOf } from '../flow';
-import { measureBox } from '../measure';
+import { measureBox, wrappedIn } from '../measure';
 import { resolveExtent } from '../resolve-extent';
 import { clampToBox } from '../resolve-box';
 import type { Extent, HudNode } from '../../types/hud-node';
@@ -26,8 +26,9 @@ const placeInCell = (
   const justify = node.justifySelf ?? node.alignSelf ?? items.justify;
   const align = node.alignSelf ?? items.align;
   const rawW = resolveExtent(extentFor(node.size?.w, justify), natural.w, innerW, ctx);
-  const rawH = resolveExtent(extentFor(node.size?.h, align), natural.h, innerH, ctx);
   const w = clampToBox(node, 'w', rawW === 'fill' ? innerW : rawW, ctx);
+  const tall = wrappedIn(node, w, ctx)?.height ?? natural.h;
+  const rawH = resolveExtent(extentFor(node.size?.h, align), tall, innerH, ctx);
   const h = clampToBox(node, 'h', rawH === 'fill' ? innerH : rawH, ctx);
   const x = margin.left + offsetIn(justify, innerW - w);
   const y = margin.top + offsetIn(align, innerH - h);

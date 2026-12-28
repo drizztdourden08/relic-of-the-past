@@ -12,7 +12,7 @@ const ScreensPanel = (props: ScreensPanelProps) => {
   const say = useSayWords();
   const { editor } = props;
   const { layout, root, draft } = editor;
-  const { groupsFor, addGroups, insertPage } = useScreenMenus({ layout, apply: draft.apply, open: root.open });
+  const { groupsFor, addGroups, insertPage, insertPanel } = useScreenMenus({ layout, apply: draft.apply, open: root.open });
 
   return (
     <Box className="hud-screens">
@@ -30,12 +30,20 @@ const ScreensPanel = (props: ScreensPanelProps) => {
       </ListItemList>
       <Box className="hud-screens__tools">
         {layout.menu && (
-          <Button
-            variant="secondary"
-            size="sm"
-            icon={<Icon name="plus" size={14} aria-hidden />}
-            onClick={() => insertPage(PAGES_PATH)}
-          >{t('hud-editor:screens.add-page')}</Button>
+          <>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Icon name="plus" size={14} aria-hidden />}
+              onClick={() => insertPage(PAGES_PATH)}
+            >{t('hud-editor:screens.add-page')}</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Icon name="plus" size={14} aria-hidden />}
+              onClick={insertPanel}
+            >{t('hud-editor:screens.add-panel')}</Button>
+          </>
         )}
         {addGroups.length > 0 && (
           <DropdownMenu

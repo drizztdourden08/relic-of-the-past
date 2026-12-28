@@ -16,10 +16,12 @@ import { performEffect } from './perform-effect';
 
 const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine => {
   const { game, data } = feed;
-  const { words, filledSlots } = ctx;
+  const { words, filledSlots, controls } = ctx;
   const [held, setState] = useState<HudMenuState>(() => openMenuState(menu, data));
   const state = useFedCoreStore((s) => s.fed?.menu) ?? held;
-  const input = useMemo<HudMenuLayoutInput>(() => ({ data, size, words, filledSlots }), [data, filledSlots, size, words]);
+  const input = useMemo<HudMenuLayoutInput>(
+    () => ({ data, size, words, filledSlots, controls }), [controls, data, filledSlots, size, words],
+  );
   const live = useRef({ state, input, game });
 
   useEffect(() => { live.current = { state, input, game }; }, [game, input, state]);

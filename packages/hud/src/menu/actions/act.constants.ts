@@ -2,8 +2,10 @@
 import { resolveValue } from '../../data/resolve-value';
 import { findAddress, withFocus } from '../cursor';
 import { pathTo, stepPage, visit } from '../pages';
+import { closePanel, openPanel, stepPanel } from '../panels';
 import { assign } from './assign';
 import { carry } from './carry';
+import { choose } from './choose';
 import { endAssigning } from './end-assigning';
 import { leave } from './leave';
 import { pick } from './pick';
@@ -39,6 +41,13 @@ const HANDLERS: Handlers = {
   wear: (_action, { moment }) => wear(moment),
   use: (_action, { moment }) => use(moment),
   'step-sort': ({ list }, { moment }) => stay(stepSort(moment, list)),
+  'open-panel': ({ panel }, { moment }) => stay(openPanel(moment, panel)),
+  'toggle-panel': ({ panel }, { moment }) => stay(
+    moment.state.panels.some(({ id }) => id === panel) ? closePanel(moment, panel) : openPanel(moment, panel),
+  ),
+  'close-panel': ({ panel }, { moment }) => stay(closePanel(moment, panel)),
+  'step-panel': ({ by }, { moment }) => stay(stepPanel(moment, by)),
+  choose: (_action, { moment }) => choose(moment),
   save: plain,
   'save-quit': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),

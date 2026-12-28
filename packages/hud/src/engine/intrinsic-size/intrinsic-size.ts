@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { FLAT_MAGIC_SIZE, MAGIC_SIZE } from '../../layouts/element-sizes';
 import { drawnTextSize, resolveTextContent, textIntrinsicSize } from '../resolve-text';
+import { HUD_ART } from '../../data/art';
 import { resolveValue } from '../../data/resolve-value';
 import { SPRITE_BOX_BY_FILE, poseCanvasSize } from '@rotp/game-data';
 import { FIXED_SIZES, HEART_SHAPE_SIZE, TILE_SIZE } from './intrinsic-size.constants';
@@ -9,8 +10,9 @@ import type { MeasureContext } from '../engine.type';
 import type { Size } from '../../layouts/geometry.type';
 
 const spriteSize = (spec: Extract<HudElementSpec, { type: 'sprite' }>): Size => {
-  const box = spec.box ?? (typeof spec.file === 'string' ? SPRITE_BOX_BY_FILE[spec.file] : undefined);
-  return box ? { ...box } : { ...TILE_SIZE };
+  const { file, box: asked } = spec;
+  const box = asked ?? (typeof file === 'string' ? HUD_ART[file] ?? SPRITE_BOX_BY_FILE[file] : undefined);
+  return box ? { w: box.w, h: box.h } : { ...TILE_SIZE };
 };
 
 const shapeSize = (spec: Extract<HudElementSpec, { type: 'shape' }>): Size => {

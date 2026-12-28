@@ -2,6 +2,8 @@
 import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp/game-data';
 import { resolveGlyph } from '@rotp/input-mapping';
 import { controllerContent } from './controller-content';
+import { controlsOf } from './controller-kind';
+import { namedPackGlyph } from './named-pack-glyph';
 import { packSlotGlyph } from './pack-slot-glyph';
 import { slotScope } from './slot-scope';
 import { GROUP_GLYPH_ART } from '@app/compounds/HudNodeRenderer';
@@ -23,12 +25,13 @@ const fixedGearSprite = (assignment: SlotAssignment, swordSprite: string): strin
   (assignment.kind === 'sword' ? (swordSprite || null) : null);
 
 const buildSlotContent = (input: SlotContentInput): SlotContent => {
-  const { slots, assignments, items, bottles, swordTier, packId, packs, family } = input;
+  const { slots, assignments, items, bottles, swordTier, packId, packs, family, kind } = input;
   const itemCells = new Map(buildItemCells(items, bottles).map((cell) => [cell.hudItem, cell]));
   const swordSprite = equippedSwordSprite(swordTier);
 
   const content: Record<SlotIndex, HudSlotContent> = {};
   const glyphs = new Map<SlotIndex, GlyphSource | null>();
+  const positions = new Map(slots.map(({ index, position }) => [index, position]));
   const filledSlots: number[] = [];
 
   slots.forEach((slot, order) => {
@@ -47,19 +50,23 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
   const glyph = (spec: HudGlyphSpec): GlyphSource | null => {
     const pack = spec.pack ?? packId;
     if (spec.position === 'DPAD') return GROUP_GLYPH_ART.DPAD ?? null;
-    if (spec.slot !== undefined) return glyphs.get(spec.slot) ?? null;
+    if (spec.slot !== undefined) {
+      return namedPackGlyph(spec.pack, positions.get(spec.slot), packs) ?? glyphs.get(spec.slot) ?? null;
+    }
     if (!spec.position) return null;
     return resolveGlyph(pack, spec.position, family, packs);
   };
 
   const signature = [
-    family,
+    kind,
     ...slots.map((slot) => `${slot.index}=${assignmentToken(assignments[slot.index])}`),
   ].join('|');
 
   const controller = controllerContent({ slots, family, packId, glyph });
 
-  return { slots: content, filledSlots, glyph, controller, signature, scope: slotScope(input) };
+  return {
+    slots: content, filledSlots, glyph, controller, controls: controlsOf(kind, slots), signature, scope: slotScope(input),
+  };
 };
 
 export { buildSlotContent };

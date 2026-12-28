@@ -6,6 +6,22 @@
   100% { opacity: 1; }
 }
 
+@keyframes hud-enter-fade {
+  from { opacity: 0; }
+}
+
+@keyframes hud-enter-move {
+  from { transform: var(--hud-move); }
+}
+
+@keyframes hud-leave-fade {
+  to { opacity: 0; }
+}
+
+@keyframes hud-leave-move {
+  to { transform: var(--hud-move); }
+}
+
 @keyframes bottle-panel-expand {
   from { clip-path: inset(100% 0 0 0); }
   to   { clip-path: inset(0 0 0 0); }

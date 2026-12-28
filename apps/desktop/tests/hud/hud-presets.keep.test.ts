@@ -7,6 +7,7 @@ import type { HudLayout, HudNode } from '@rotp/hud';
 const VIEW = { w: 398, h: 224 };
 
 const PRESET_IDS = [
+  'controls-plate', 'controls-ring', 'controls-bare', 'controls-beside', 'controls-map',
   'hearts', 'magic-bar', 'arrow-indicator', 'bomb-indicator', 'key-indicator', 'wallet', 'face-group', 'dpad-group',
 ];
 
@@ -21,7 +22,7 @@ const everyId = (node: HudNode, out: string[] = []): string[] => {
   return out;
 };
 
-describe('the eight presets - every one is a valid, self-contained subtree', { tags: ['critical'] }, () => {
+describe('the thirteen presets - every one is a valid, self-contained subtree', { tags: ['critical'] }, () => {
   it('ships exactly the presets the plan names, each a real node', () => {
     expect(HUD_PRESETS.map((p) => p.id).sort()).toEqual([...PRESET_IDS].sort());
     HUD_PRESETS.forEach((preset) => {

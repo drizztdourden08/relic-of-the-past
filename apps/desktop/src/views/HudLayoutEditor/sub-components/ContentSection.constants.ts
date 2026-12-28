@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind constants */
 import { ButtonContent } from './ButtonContent';
+import { ControlsContent } from './ControlsContent';
 import { CountdownContent } from './CountdownContent';
 import { GlyphContent } from './GlyphContent';
 import { PartContent } from './PartContent';
@@ -15,6 +16,7 @@ import type { ElementContentTable } from './ContentSection.type';
 
 const ELEMENT_CONTENT: ElementContentTable = {
   button: ButtonContent,
+  controls: ControlsContent,
   countdown: CountdownContent,
   glyph: GlyphContent,
   part: PartContent,

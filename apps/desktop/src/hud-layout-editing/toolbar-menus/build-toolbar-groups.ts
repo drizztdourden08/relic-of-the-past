@@ -12,10 +12,12 @@ import typeIcon from '@iconify-icons/lucide/type';
 import circleDotIcon from '@iconify-icons/lucide/circle-dot';
 import repeatIcon from '@iconify-icons/lucide/repeat';
 import gitBranchIcon from '@iconify-icons/lucide/git-branch';
+import gamepadIcon from '@iconify-icons/lucide/gamepad-2';
+import gemIcon from '@iconify-icons/lucide/gem';
 import zapIcon from '@iconify-icons/lucide/zap';
 import timerIcon from '@iconify-icons/lucide/timer';
 import {
-  newButton, newContainer, newCountdown, newElement, newGrid, newOverlap, newRepeat, newRing, newSwitch, newText,
+  newButton, newContainer, newControls, newCountdown, newElement, newGrid, newOverlap, newRepeat, newRing, newSwitch, newText,
 } from '../new-node';
 import { menuIcon } from './menu-icon';
 import { menuItems } from './menu-items';
@@ -33,6 +35,8 @@ const containerItems = (deps: MenuDeps): MenuNode[] => ([
 
 const dynamicsItems = (deps: MenuDeps): MenuNode[] => ([
   { id: 'text', icon: menuIcon(typeIcon), label: deps.t('hud-editing:toolbar.text'), onSelect: () => deps.insert(newText(deps.t('hud-editing:new.text'))) },
+  { id: 'controls', icon: menuIcon(gamepadIcon), label: deps.t('hud-editing:toolbar.controls'), onSelect: () => deps.insert(newControls()) },
+  { id: 'rupee', icon: menuIcon(gemIcon), label: deps.t('hud-editing:toolbar.rupee'), onSelect: () => deps.insert(newElement({ type: 'rupee' })) },
   { id: 'button', icon: menuIcon(circleDotIcon), label: deps.t('hud-editing:toolbar.button'), onSelect: () => deps.insert(newButton()) },
   { id: 'repeat', icon: menuIcon(repeatIcon), label: deps.t('hud-editing:toolbar.repeat'), onSelect: () => deps.insert(newRepeat()) },
   { id: 'switch', icon: menuIcon(gitBranchIcon), label: deps.t('hud-editing:toolbar.switch'), onSelect: () => deps.insert(newSwitch()) },

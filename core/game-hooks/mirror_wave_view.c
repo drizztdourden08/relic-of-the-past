@@ -32,7 +32,8 @@ static int WaveLineOfRow(int row) {
 }
 
 void GameHook_MirrorWaveRow(int row) {
-  if (!GameHook_HdmaWaitsForPicture() || !MirrorWaveDraws())
+  bool moved = GameHook_HdmaWaitsForPicture() || g_zenv.ppu->cameraLockShiftY != 0;
+  if (!moved || !MirrorWaveDraws())
     return;
   uint16 scroll = hdma_table_dynamic[WaveLineOfRow(row)];
   zelda_ppu_write(BG1HOFS, scroll);

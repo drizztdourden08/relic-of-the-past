@@ -1,0 +1,201 @@
+{
+  "kind": "element",
+  "id": "controls",
+  "element": {
+    "type": "controls",
+    "box": 18,
+    "step": 18,
+    "gap": 4,
+    "button": {
+      "kind": "container",
+      "id": "control",
+      "layout": "grid",
+      "columns": [
+        {
+          "px": 18
+        }
+      ],
+      "rows": [
+        {
+          "px": 18
+        }
+      ],
+      "justifyItems": "start",
+      "alignItems": "start",
+      "size": {
+        "w": {
+          "px": 18
+        },
+        "h": {
+          "px": 18
+        }
+      },
+      "children": [
+        {
+          "kind": "element",
+          "id": "control-letter",
+          "element": {
+            "type": "glyph",
+            "slot": {
+              "from": "data",
+              "expr": "slot"
+            }
+          },
+          "size": {
+            "w": {
+              "px": 8
+            },
+            "h": {
+              "px": 8
+            }
+          },
+          "margin": {
+            "left": 0,
+            "top": 0
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "states": [
+            {
+              "if": "filled == 0",
+              "opacity": 0.45
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "id": "control-item",
+          "element": {
+            "type": "slot",
+            "index": {
+              "from": "data",
+              "expr": "slot"
+            }
+          },
+          "size": {
+            "w": {
+              "px": 11
+            },
+            "h": {
+              "px": 11
+            }
+          },
+          "margin": {
+            "left": 7,
+            "top": 3.5
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "style": {
+            "shadow": [
+              {
+                "x": 0,
+                "y": 0,
+                "blur": 0.6,
+                "color": "#000000",
+                "opacity": 0.9
+              },
+              {
+                "x": 0.5,
+                "y": 0.8,
+                "blur": 1.2,
+                "color": "#000000",
+                "opacity": 0.55
+              }
+            ]
+          }
+        },
+        {
+          "kind": "element",
+          "id": "control-count",
+          "element": {
+            "type": "text",
+            "value": {
+              "from": "data",
+              "expr": "amount"
+            },
+            "face": {
+              "from": "font",
+              "family": "sans",
+              "size": 4.5,
+              "weight": 600
+            },
+            "color": "#ffffff",
+            "stroke": {
+              "width": 0.6,
+              "color": "rgba(0, 0, 0, 0.8)"
+            }
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "justifySelf": "end",
+          "alignSelf": "end",
+          "margin": {
+            "right": 0,
+            "bottom": 1
+          },
+          "visible": {
+            "from": "data",
+            "expr": "has_amount == 1 and filled == 1"
+          }
+        },
+        {
+          "kind": "element",
+          "id": "control-word",
+          "element": {
+            "type": "text",
+            "value": {
+              "words": {
+                "en": "Action",
+                "de": "Aktion",
+                "es": "Acción",
+                "fr": "Action",
+                "it": "Azione",
+                "ja": "行動",
+                "nl": "Actie",
+                "pl": "Akcja",
+                "pt": "Ação",
+                "sv": "Agera"
+              }
+            },
+            "face": {
+              "from": "font",
+              "family": "sans",
+              "size": 4.5,
+              "weight": 600
+            },
+            "color": "#ffffff",
+            "align": "center",
+            "stroke": {
+              "width": 0.6,
+              "color": "rgba(0, 0, 0, 0.8)"
+            }
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "justifySelf": "center",
+          "alignSelf": "center",
+          "margin": {
+            "left": 8,
+            "top": 2
+          },
+          "max": {
+            "w": 10
+          },
+          "visible": {
+            "from": "data",
+            "expr": "action == 1"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -5,6 +5,7 @@ import cameraIcon from '@iconify-icons/lucide/camera';
 import circleDotIcon from '@iconify-icons/lucide/circle-dot';
 import columnsIcon from '@iconify-icons/lucide/columns';
 import gamepadIcon from '@iconify-icons/lucide/gamepad-2';
+import gemIcon from '@iconify-icons/lucide/gem';
 import gitBranchIcon from '@iconify-icons/lucide/git-branch';
 import gridIcon from '@iconify-icons/lucide/grid-3x3';
 import heartIcon from '@iconify-icons/lucide/heart';
@@ -44,6 +45,8 @@ const NODE_ICONS: Readonly<Record<string, IconifyIcon>> = {
   hero: personIcon,
   snapshot: cameraIcon,
   controller: gamepadIcon,
+  controls: gamepadIcon,
+  rupee: gemIcon,
   part: puzzleIcon,
 };
 

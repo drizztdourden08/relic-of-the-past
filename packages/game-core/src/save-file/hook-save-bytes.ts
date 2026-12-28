@@ -39,7 +39,7 @@ const SRM_AP_ROOM_HASH = 0xf459;
 const SRM_AP_ROOM_HASH_COUNT = 4;
 
 const SRM_GEAR_OWNED = 0xf45d;
-const SRM_GEAR_OWNED_COUNT = 4;
+const SRM_GEAR_OWNED_COUNT = 6;
 
 export {
   HOOK_SAVE_FIRST,

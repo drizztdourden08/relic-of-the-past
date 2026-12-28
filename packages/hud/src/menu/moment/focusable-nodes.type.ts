@@ -1,6 +1,9 @@
 /* @layer shared-hud @kind types */
+import type { HudControlsSpec } from '../../types/hud-controls';
 import type { HudNode, HudRepeatSpec } from '../../types/hud-node';
 
-interface FocusPlace { node: HudNode; repeats: readonly HudRepeatSpec[] }
+type Repeater = HudRepeatSpec | HudControlsSpec;
 
-export type { FocusPlace };
+interface FocusPlace { node: HudNode; repeats: readonly Repeater[] }
+
+export type { FocusPlace, Repeater };
