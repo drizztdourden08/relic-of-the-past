@@ -28,6 +28,11 @@
   align-items: baseline;
   gap: var(--space-sm);
   min-width: 0;
+  margin-left: auto;
+}
+
+.tracker-groups[data-narrow='yes'] .tracker-check__facts {
+  margin-left: 0;
 }
 
 .tracker-groups[data-narrow='yes'] .tracker-check__text {
