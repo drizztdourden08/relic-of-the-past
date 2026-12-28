@@ -1,8 +1,8 @@
 /* @layer shared-asset-extraction @kind logic */
 import type { PortTextEncoding } from './port-text-encoding.type';
 import {
-  TEXT_CONTROL_CODE_OFFSET, TEXT_CONTROL_PAGE_OFFSET, TEXT_CONTROL_PARAM_OFFSET, TEXT_GLYPH_PAGE, UNUSED_COMMAND_PREFIX,
-  US_TEXT_CONFIG,
+  COLOR_COMMAND, PORT_COLORS, TEXT_CONTROL_CODE_OFFSET, TEXT_CONTROL_PAGE_OFFSET, TEXT_CONTROL_PARAM_OFFSET,
+  TEXT_GLYPH_PAGE, UNUSED_COMMAND_PREFIX, US_TEXT_CONFIG,
 } from './text-source.constants';
 import { textConfig } from './text-config';
 
@@ -21,7 +21,8 @@ const portControlBytes = (sequence: Buffer, encoding: PortTextEncoding): number[
   if (name === undefined || name.startsWith(UNUSED_COMMAND_PREFIX)) return [];
   if (us.commandLengths[slot] === 1) return encoding.command(name, null);
   const param = sequence[TEXT_CONTROL_PARAM_OFFSET];
-  return param === undefined ? [] : encoding.command(name, param);
+  if (param === undefined) return [];
+  return encoding.command(name, name === COLOR_COMMAND ? PORT_COLORS.get(param) ?? param : param);
 };
 
 export { portControlBytes };

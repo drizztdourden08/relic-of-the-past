@@ -29,10 +29,14 @@ const TEXT_SPACE = 0x20;
 const UNUSED_COMMAND_PREFIX = 'Unused';
 const US_TEXT_CONFIG = 'us';
 const EU_TEXT_CONFIG = 'de';
+const COLOR_COMMAND = 'Color';
+const PORT_COLORS: ReadonlyMap<number, number> = new Map([[12, 14]]);
 const PORT_GLYPH_SUBSTITUTES: Readonly<Record<string, string>> = { ':': ',', '\u0085': '[...]' };
 
 export {
+  COLOR_COMMAND,
   EU_TEXT_CONFIG,
+  PORT_COLORS,
   PORT_GLYPH_SUBSTITUTES,
   ROM_ADDRESS_END,
   TEXT_BASE,
