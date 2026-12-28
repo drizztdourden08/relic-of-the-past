@@ -6,10 +6,12 @@ import type { LocationKey } from '@rotp/randomizer';
 import { getCompletedChecks, onCompletedChecksChanged, onItemReceived } from '@app/game';
 import { isToastQuiet } from '@app/game/play-quiet';
 import { firedLocations, onFiredLocation } from '@app/game/randomizer-client';
-import { LOAD_QUIET_MS, MAX_BURST, MAX_VISIBLE, RECEIPT_WINDOW_MS } from '../CheckToasts.constants';
+import { LOAD_QUIET_MS, MAX_BURST, MAX_WAITING, RECEIPT_WINDOW_MS } from '../CheckToasts.constants';
 import type { CheckToastEntry } from '../CheckToasts.type';
+import { mayAnnounce } from './may-announce';
 import { recordOfLocation } from './record-of-location';
 import { recordsOfLocations } from './records-of-locations';
+import { withFoundCheck } from './with-found-check';
 
 const unpaid = (): undefined => undefined;
 
@@ -34,16 +36,14 @@ const useCheckToasts = (enabled: boolean) => {
 
   const show = useCallback((rows: readonly CheckRecord[], paid: (check: CheckRecord) => ItemId | undefined) => {
     if (!enabledRef.current || rows.length === 0 || rows.length > MAX_BURST || isToastQuiet(LOAD_QUIET_MS)) return;
-    setEntries((prev) => [
-      ...prev,
-      ...rows.map((check) => ({ id: `check-toast-${serial.current++}`, check, paid: paid(check) })),
-    ].slice(-MAX_VISIBLE));
+    const at = Date.now();
+    const found = rows.filter(mayAnnounce).map((check) => ({ id: `check-toast-${serial.current++}`, check, paid: paid(check), at }));
+    setEntries((prev) => found.reduce(withFoundCheck, prev).slice(-MAX_WAITING));
   }, []);
 
   useEffect(() => onCompletedChecksChanged((checks) => {
-    const next = new Set<CheckId>(checks);
-    const added = [...next].filter((id) => !known.current.has(id) && !reported.current.has(id));
-    known.current = next;
+    const added = [...checks].filter((id) => !known.current.has(id) && !reported.current.has(id));
+    known.current = new Set<CheckId>(isToastQuiet(LOAD_QUIET_MS) ? checks : [...known.current, ...checks]);
     show(added.map((id) => getCheck(id)), paidBy);
   }), [show]);
 

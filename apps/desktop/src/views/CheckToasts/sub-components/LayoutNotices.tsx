@@ -5,6 +5,8 @@ import { HudNotice } from '@app/compounds/HudNotice';
 import { HudNoticeStack } from '@app/primitives/HudNoticeStack';
 import { checkNoticeValues } from '../behavior/check-notice-values';
 import { onlineNoticeValues } from '../behavior/online-notice-values';
+import { useVisibleNotices } from '../behavior/useVisibleNotices';
+import { MAX_VISIBLE } from '../CheckToasts.constants';
 import { PlayAreaNotice } from './PlayAreaNotice';
 import type { LayoutNoticesProps } from './LayoutNotices.type';
 import type { PlayAreaNoticeItem } from './PlayAreaNotice.type';
@@ -22,17 +24,17 @@ const LayoutNotices = ({ skin, checks, notices, run, onDismiss }: LayoutNoticesP
         />
       ),
     });
-    const found = checks.filter(({ check }) => !check.statusOnly);
     return [
-      ...found.map((entry) => drawn(entry.id, checkNoticeValues(entry, run))),
+      ...checks.map((entry) => drawn(entry.id, checkNoticeValues(entry, run))),
       ...notices.map(({ id, notice }) => drawn(id, onlineNoticeValues(notice))),
-    ].slice(0, design.place.max);
+    ];
   }, [checks, notices, run, design, streamer, scale, spritesBase, words]);
-  if (!items.length) return null;
+  const visible = useVisibleNotices(items, Math.min(design.place.max ?? MAX_VISIBLE, MAX_VISIBLE));
+  if (!visible.length) return null;
 
   return (
     <HudNoticeStack place={design.place} scale={scale}>
-      {items.map((item) => (
+      {visible.map((item) => (
         <PlayAreaNotice key={item.id} item={item} bare duration={design.timing.stay} onDismiss={onDismiss} />
       ))}
     </HudNoticeStack>
