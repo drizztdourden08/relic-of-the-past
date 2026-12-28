@@ -3814,6 +3814,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'game-labels:group.other': Record<never, never>;
     'game-labels:group.outsideSweep': Record<never, never>;
     'game-labels:group.allChecks': Record<never, never>;
+    'game-labels:group.extraDungeon': Record<never, never>;
     'game-labels:group.unknown': Record<never, never>;
     'game-labels:group.sphere': { n: string | number };
     'game-labels:sprite.wallet': Record<never, never>;
