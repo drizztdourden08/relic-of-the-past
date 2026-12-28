@@ -20,7 +20,7 @@ export { engineVariables } from './messages';
 export {
   BASE_FORM, MENU_FORM, PLURAL_FORM, applyCasing, applyConversion, closestLetters, fitEntry,
   fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, foldLegacyVariables, fontReader, glyphReaderFor, inlineName,
-  isFoundSpelling, isMenuOnly, isOtherSpelling, languageFamily, layerNames, menuNames, menuOnlyValue, menuReader,
+  isFoundSpelling, isMenuOnly, isOtherSpelling, languageFamily, layerNames, linkForPacks, menuNames, menuOnlyValue, menuReader,
   nameCatalog, nameText, namesInDialogue,
   originalMenuNames, originalValue, packKeyFor, planConversion, renamedSince, resolveNames, rewrapEntry, rulesFor,
   sameLanguage, setHasChangedName, strangeLetters, undoTextChange,

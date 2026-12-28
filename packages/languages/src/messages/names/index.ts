@@ -1,6 +1,6 @@
 /* @layer shared-game @kind barrel */
 export { nameCatalog, originalValue } from './catalog';
-export { applyConversion, inlineName, namesInDialogue, planConversion, renamedSince, undoTextChange } from './convert';
+export { applyConversion, inlineName, linkForPacks, namesInDialogue, planConversion, renamedSince, undoTextChange } from './convert';
 export type { ConversionPlan, ConversionResult, MatchReason, NamedText, NameMatch, TextChange } from './convert';
 export {
   closestLetters, fitEntry, fitJapaneseSet, fitMenuName, fitSet, fitWithPacks, fontReader, glyphReaderFor, menuReader,
