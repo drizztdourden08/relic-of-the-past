@@ -14,10 +14,11 @@ const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => 
   const { items, bottles } = game.inventory;
   const saved = (hudItem >= FIRST_BOTTLE ? bottles[hudItem - FIRST_BOTTLE] : items[saveIndex]) ?? 0;
   const inUse = flag(owned && game.activeItem === hudItem);
+  const slot = owned ? slotOf(game, 'items', id) : 0;
   const entry = buildEntry({
     id, i18n, picture: sprite, textAmount: saved,
     numbers: {
-      owned: flag(owned), worn: inUse, active: inUse, slot: owned ? slotOf(game, 'items', id) : 0,
+      owned: flag(owned), worn: inUse, active: inUse, slot, side: flag(game.sideSlots.includes(slot)),
       acquired: owned ? game.acquired.indexOf(id) + 1 : 0, group_order: groupOrderOf(id, saved),
       ...amountOf(game, hudItem, owned), ...magicOf(id, game.hud.magicLevel),
     },

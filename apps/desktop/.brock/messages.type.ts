@@ -5887,6 +5887,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.play-minutes-rest.note': Record<never, never>;
     'hud:variable.file-number.note': Record<never, never>;
     'hud:variable.action.note': Record<never, never>;
+    'hud:variable.slot-filled.note': Record<never, never>;
+    'hud:variable.side.note': Record<never, never>;
     'hud:text.name.note': Record<never, never>;
     'hud:text.text.note': Record<never, never>;
     'hud:text.picture.note': Record<never, never>;

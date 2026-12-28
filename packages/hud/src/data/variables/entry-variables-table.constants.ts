@@ -12,6 +12,7 @@ const HUD_ENTRY_VARIABLES: readonly HudVariableDef[] = [
   { name: 'tier', note: { key: 'hud:variable.tier.note' } },
   { name: 'tiers', note: { key: 'hud:variable.tiers.note' } },
   { name: 'slot', note: { key: 'hud:variable.slot.note' } },
+  { name: 'side', note: { key: 'hud:variable.side.note' } },
   { name: 'magic', note: { key: 'hud:variable.magic.note' } },
   { name: 'magic_drain', note: { key: 'hud:variable.magic-drain.note' } },
   { name: 'action', note: { key: 'hud:variable.action.note' } },

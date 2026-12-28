@@ -249,6 +249,8 @@
   "variable.play-minutes-rest.note": "Minuten nach der letzten vollen Stunde, 0 bis 59.",
   "variable.file-number.note": "Welchen Spielstand du spielst, 1 bis 3.",
   "variable.action.note": "1, wenn diese Taste die Aktion ausführt: heben, reden, lesen, öffnen.",
+  "variable.slot-filled.note": "1, wenn auf dieser Taste etwas liegt, das du besitzt, das Schwert oder die Aktion.",
+  "variable.side.note": "1, wenn er auf einer Taste liegt, die auch die Seiten des Menüs wechselt.",
   "text.name.note": "Der Name in der Sprache des Spielers.",
   "text.text.note": "Ein kurzer Text dazu.",
   "text.picture.note": "Sein Bild. Nutze es als Datei eines Sprites.",

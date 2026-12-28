@@ -249,6 +249,8 @@
   "variable.play-minutes-rest.note": "Minutos depois da última hora inteira, de 0 a 59.",
   "variable.file-number.note": "Qual arquivo de save você joga, de 1 a 3.",
   "variable.action.note": "1 quando este botão faz a ação: erguer, falar, ler, abrir.",
+  "variable.slot-filled.note": "1 quando este botão tem algo que você possui, a espada ou a ação.",
+  "variable.side.note": "1 quando está em um botão que também vira as páginas do menu.",
   "text.name.note": "O nome, no idioma do jogador.",
   "text.text.note": "Um texto curto sobre isso.",
   "text.picture.note": "A imagem. Use como arquivo de um sprite.",
