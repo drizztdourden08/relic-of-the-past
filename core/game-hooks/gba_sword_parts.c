@@ -95,7 +95,8 @@ bool GbaAlttp_RunPrizeTag(int k) {
 }
 
 // The cartridge's tag 0x15 in these rooms: with the boss beaten the doors open as the engine
-// opens them, the tag is cleared and the sword is put on the altar.
+// opens them, the tag is cleared, the dungeon's music comes back after the boss music and the
+// sword is put on the altar.
 bool GbaAlttp_RunPrizeDoorTag(int k) {
   if (!GbaAlttp_IsBakedRoomActive())
     return false;
@@ -106,6 +107,7 @@ bool GbaAlttp_RunPrizeDoorTag(int k) {
   door_animation_step_indicator = 0;
   submodule_index = 5;
   dung_hdr_tag[k] = 0;
+  music_control = GbaAlttp_DungeonMusic();
   GbaAltarSword_Spawn();
   return true;
 }

@@ -163,3 +163,13 @@ void WasmDebugShiftOverworld(int dx, int dy) {
 // the map screen and the HUD refuse on.
 EMSCRIPTEN_KEEPALIVE
 int WasmDebugGetPalaceIndex(void) { return (int)(uint8)BYTE(cur_palace_index_x2); }
+
+// Plays a sound by the second cartridge's number at sprite k, as ported code does.
+EMSCRIPTEN_KEEPALIVE
+void WasmDebugGbaSound(int k, int cartridge_id) { GbaAlttp_SpriteSound(k, cartridge_id); }
+
+// Renders what is left of the cartridge sounds that play into |out|, with nothing else.
+EMSCRIPTEN_KEEPALIVE
+void WasmDebugGbaMixTones(int16 *out, int frames, int channels) {
+  GbaAlttp_MixTones(out, frames, channels);
+}
