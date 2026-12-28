@@ -1,0 +1,27 @@
+/* @layer core-game-hooks @kind native */
+// The cut content options: parts the cartridge holds but never shows, or that only the Japanese
+// game shows. One gate bit each, in the WRAM gate word kRam_Features4.
+#ifndef CUT_CONTENT_H
+#define CUT_CONTENT_H
+
+#include "src/types.h"
+
+// The bits below 21 are listed in features.h, flute_dig_spot.h and digging_game.h (20 is kept for
+// the sprite studio). GameHook_ParityMask strips every bit here under Vanilla Safe, so with the
+// option off or Vanilla Safe on each hook below hands back what the vendored code gave it.
+enum {
+  kCutContent_SkullStatue = 1u << 21,         // the big skull of Skull Woods (cut_skull_statue.c)
+  kCutContent_QuarterMagic = 1u << 22,        // the bat's second visit (cut_quarter_magic.c)
+  kCutContent_DuckWingFrame = 1u << 23,       // the flute duck's skipped picture (cut_duck_wing.c)
+  kCutContent_BullyFriendSad = 1u << 24,      // the sad faces of the bully's friend (cut_bully_friend.c)
+  kCutContent_SoldierHelmets = 1u << 25,      // the horned helmet (cut_soldier_helmet.c)
+  kCutContent_CannonTroopers = 1u << 26,      // the soldier with a cannon (cut_cannon_trooper.c)
+  kCutContent_LargeHylianGlyphs = 1u << 27,   // the Japanese game's Hylian glyphs (cut_hylian_glyphs.c)
+  kCutContent_WantedSignName = 1u << 28,      // the file name on the wanted signs (cut_wanted_sign.c)
+  kCutContent_EasternSymbol = 1u << 29,       // the Japanese game's Eastern Palace symbol (cut_eastern_symbol.c)
+  kCutContent_All = kCutContent_SkullStatue | kCutContent_QuarterMagic | kCutContent_DuckWingFrame |
+                    kCutContent_BullyFriendSad | kCutContent_SoldierHelmets | kCutContent_CannonTroopers |
+                    kCutContent_LargeHylianGlyphs | kCutContent_WantedSignName | kCutContent_EasternSymbol,
+};
+
+#endif  // CUT_CONTENT_H
