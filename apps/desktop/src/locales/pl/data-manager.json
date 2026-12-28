@@ -236,6 +236,7 @@
   "settings-sections.label.game-changing-bug-fixes": "Poprawki zmieniające rozgrywkę",
   "settings-sections.label.haptics-enabled": "Wibracje",
   "settings-sections.label.hide-space-beyond-walls": "Ukryj przestrzeń za ścianami",
+  "settings-sections.label.clear-old-room-enemies": "Usuwaj wrogów między salami",
   "settings-sections.label.hud-count-layout": "Układ liczników",
   "settings-sections.label.hud-countdown-style": "Styl odliczania",
   "settings-sections.label.hud-streamer-mode": "Tryb streamera",

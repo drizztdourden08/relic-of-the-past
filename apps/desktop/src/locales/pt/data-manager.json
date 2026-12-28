@@ -236,6 +236,7 @@
   "settings-sections.label.game-changing-bug-fixes": "Correções que alteram a jogabilidade",
   "settings-sections.label.haptics-enabled": "Háptico",
   "settings-sections.label.hide-space-beyond-walls": "Ocultar espaço além das paredes",
+  "settings-sections.label.clear-old-room-enemies": "Remover inimigos entre salas",
   "settings-sections.label.hud-count-layout": "Layout dos contadores",
   "settings-sections.label.hud-countdown-style": "Estilo da contagem regressiva",
   "settings-sections.label.hud-streamer-mode": "Modo streamer",

@@ -71,6 +71,7 @@ const FEATURE_FLAGS_3 = {
 
 const FEATURE_FLAGS_4 = {
   wallmastersStayDefeated: 16384,
+  clearOldRoomEnemies: 524288,
 } as const;
 
 const CHEAT_PERMISSION_BITS =

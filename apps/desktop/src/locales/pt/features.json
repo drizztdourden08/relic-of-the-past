@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Você anda 1,5 ou 2 vezes mais rápido. A corrida, o nado e o resto do mundo mantêm o ritmo. Deixe em Normal para manter a paridade com o original.",
   "feature.wallmastersStayDefeated.label": "Wallmasters continuam derrotados",
   "feature.wallmastersStayDefeated.message": "Depois de derrotar um Wallmaster, nenhum outro cai do teto até você sair da sala. Um que sobe de volta ainda retorna.",
+  "feature.clearOldRoomEnemies.label": "Remover inimigos entre salas",
+  "feature.clearOldRoomEnemies.message": "Quando a próxima sala usa outras imagens de inimigos, os da sala que você deixa somem antes de a vista rolar, então nunca viram blocos embaralhados. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
   "feature.turnWhileDashing.label": "Virar ao correr",
   "feature.turnWhileDashing.message": "Permite virar durante a corrida em vez de manter a direção inicial. Muda a sensação do movimento, então deixe desligado para manter a paridade com o original.",
   "feature.mirrorToDarkworld.label": "Teletransporte do espelho para o Mundo Sombrio",
