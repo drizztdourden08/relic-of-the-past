@@ -30,6 +30,7 @@ interface ArrivalTexts {
   sentItem: string;
   sentAlone: string;
   anotherPlayer: string;
+  anotherSender: string;
 }
 
 interface PlainFlavour { plain: Lines }

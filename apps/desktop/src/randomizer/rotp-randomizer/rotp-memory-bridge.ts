@@ -3,7 +3,7 @@ import { getModule } from '@rotp/game-core';
 import { buildHeapReads } from '@rotp/randomizer';
 import type { MemoryBridge } from '@drizztdourden08/brock-randomizer/session';
 import { memoryViewOf } from './rotp-memory-view';
-import { onStateLoaded } from './on-state-loaded';
+import { onSaveReplaced } from './on-save-replaced';
 
 const rotpMemoryBridge: MemoryBridge = {
   view: () => {
@@ -12,7 +12,7 @@ const rotpMemoryBridge: MemoryBridge = {
     const reads = buildHeapReads(mod);
     return reads ? memoryViewOf(reads) : null;
   },
-  onStateLoaded,
+  onStateLoaded: onSaveReplaced,
 };
 
 export { rotpMemoryBridge };

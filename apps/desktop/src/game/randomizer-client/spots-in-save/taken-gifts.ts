@@ -1,8 +1,8 @@
-/* @layer renderer-app @kind logic */
+/* @layer bridge-wasm @kind logic */
 import type { DevCore } from '@rotp/game-core';
 import { POND_INSTANCES } from '@rotp/randomizer';
 import type { LocationKey, Placement } from '@rotp/randomizer';
-import { WISH_PONDS } from './seed-checks.constants';
+import { WISH_PONDS } from './wish-ponds.constants';
 
 const takenAt = (core: DevCore, pondId: string): number => {
   const pond = WISH_PONDS.indexOf(pondId);

@@ -1,4 +1,4 @@
-/* @layer renderer-app @kind logic */
+/* @layer bridge-wasm @kind logic */
 import type { DevCore } from '@rotp/game-core';
 import { ALL_SHOP_SLOT_LOCATIONS } from '@rotp/randomizer';
 import type { LocationKey } from '@rotp/randomizer';

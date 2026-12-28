@@ -22,6 +22,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     sentItem: 'Skickat till {player}: {item}!',
     sentAlone: 'Skickat till {player}!',
     anotherPlayer: 'en annan spelare',
+    anotherSender: 'En annan spelare',
   },
   flavours: {
     'small-key': {

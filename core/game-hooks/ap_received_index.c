@@ -21,3 +21,15 @@ void WasmSetApReceivedIndex(uint16 n) {
   p[0] = (uint8)n;
   p[1] = (uint8)(n >> 8);
 }
+
+// How many items past the index the file took already (save_bytes.h SRM_AP_TAKEN_AHEAD). Pure
+// storage too, owned by the host.
+EMSCRIPTEN_KEEPALIVE
+uint8 WasmGetApTakenAhead(void) {
+  return g_ram[SRM_AP_TAKEN_AHEAD];
+}
+
+EMSCRIPTEN_KEEPALIVE
+void WasmSetApTakenAhead(uint8 n) {
+  g_ram[SRM_AP_TAKEN_AHEAD] = n;
+}

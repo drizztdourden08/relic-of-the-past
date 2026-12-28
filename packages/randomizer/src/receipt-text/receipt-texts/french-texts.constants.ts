@@ -22,6 +22,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     sentItem: 'Envoyé à {player}: {item}!',
     sentAlone: 'Envoyé à {player}!',
     anotherPlayer: 'un autre joueur',
+    anotherSender: 'Un autre joueur',
   },
   flavours: {
     'small-key': {
