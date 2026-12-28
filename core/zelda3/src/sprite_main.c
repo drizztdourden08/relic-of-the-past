@@ -11105,7 +11105,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
   case 0:  // wait for summon
     if (GameHook_BatGrantTaken())
       return;
-    if (GameHook_GiverTaken(kEvent_MagicBatSummoned, link_magic_consumption >= 2))
+    if (GameHook_BatVisitTaken(GameHook_GiverTaken(kEvent_MagicBatSummoned, link_magic_consumption >= 2)))
       return;
     if (!Sprite_CheckDamageToLink_same_layer(k))
       return;
@@ -11157,7 +11157,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
       Palette_Restore_BG_And_HUD();
       flag_update_cgram_in_nmi++;
       sprite_ai_state[k]++;
-      link_magic_consumption = 1;
+      link_magic_consumption = GameHook_BatMagicLevel(1);
       GameHook_RecordEvent(kEvent_MagicBatSummoned);
       Hud_RefreshIcon();
     } else if (sprite_delay_aux1[k] == 0x10) {

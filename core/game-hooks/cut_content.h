@@ -49,4 +49,16 @@ bool GameHook_EasternSymbolSheet(int asset, int idx, MemBlk *out);
 // (cut_bully_friend.c). Call site: sprite_main.c, Sprite_PinkBall.
 void GameHook_BullyFriendFace(int k);
 
+// Whether the magic bat stays away: |vendored|, or only once the consumption level is a quarter
+// (cut_quarter_magic.c). Call site: sprite_main.c, the bat's wait for the powder.
+bool GameHook_BatVisitTaken(bool vendored);
+
+// The consumption level the bat stores: |vendored|, or a quarter on a visit made at half
+// (cut_quarter_magic.c). Call site: sprite_main.c, the bat's grant.
+uint8 GameHook_BatMagicLevel(uint8 vendored);
+
+// Frame end: keeps the digit of the magic meter's label in step with the level (cut_quarter_magic.c).
+// Called by GameHook_ModuleFrameEnd.
+void CutQuarterMagic_FrameEnd(void);
+
 #endif  // CUT_CONTENT_H
