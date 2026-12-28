@@ -6074,6 +6074,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.sword-parts.note': Record<never, never>;
     'hud:variable.in-four-sword.note': Record<never, never>;
     'hud:variable.riddle-basket.note': Record<never, never>;
+    'hud:variable.sword-part.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;

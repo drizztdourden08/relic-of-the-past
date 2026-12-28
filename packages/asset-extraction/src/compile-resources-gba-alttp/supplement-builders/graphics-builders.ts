@@ -1,12 +1,10 @@
 /* @layer shared-asset-extraction @kind logic */
 import { attrOverlayRecord, tileAttrOverridesRecord } from '../../extensions/second-cartridge-attrs';
 import { objPaletteRecords } from '../../extensions/second-cartridge-palettes';
-import { ANIMATED_TILES_GBA_4BPP } from '../../extensions/second-cartridge-animated-tiles';
-import { convertGbaSheetToSnes4bpp } from '../../graphics/gba-native';
 import { torchTableRecord } from '../../extensions/second-cartridge-torches';
 import { readEnemyDamageClasses } from '../../compile-dungeons';
 import {
-  extractAddedFallingPath, extractAltarSwordRecord, extractDarkLinkRecord, extractEndingRecord,
+  extractAddedFallingPath, extractAltarSwordRecord, extractAnimatedTiles, extractDarkLinkRecord, extractEndingRecord,
   extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
   extractMenuPartsRecord, extractPalaceEntrancePalace,
   extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop,
@@ -32,8 +30,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceAttrOverlays: () => assets.addPacked('kGbaPalaceAttrOverlays', rooms.map(room => attrOverlayRecord(room))),
     kGbaPalaceTileAttrOverrides: () => assets.addUint8('kGbaPalaceTileAttrOverrides', [...tileAttrOverridesRecord()]),
     kGbaPalaceObjPalettes: () => assets.addUint8('kGbaPalaceObjPalettes', [...objPaletteRecords()]),
-    kGbaPalaceAnimatedTiles: () => assets.addUint8('kGbaPalaceAnimatedTiles',
-      [...convertGbaSheetToSnes4bpp(ANIMATED_TILES_GBA_4BPP)]),
+    kGbaPalaceAnimatedTiles: () => assets.addUint8('kGbaPalaceAnimatedTiles', [...extractAnimatedTiles(rom)]),
     kGbaPalaceTorches: () => assets.addUint8('kGbaPalaceTorches',
       [...torchTableRecord(rom, snes, new Set(rooms.map(room => room.id)))]),
     kGbaPalaceHostedSprites: () => assets.addPacked('kGbaPalaceHostedSprites', extractHostedSpriteRecords(rom)),

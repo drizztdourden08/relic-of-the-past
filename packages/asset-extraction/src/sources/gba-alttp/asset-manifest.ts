@@ -31,7 +31,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceAttrOverlays', description: 'Per-room attribute corrections applied after collision installs: layer, cell, attribute records.' },
   { name: 'kGbaPalaceTileAttrOverrides', description: 'Per-tile attribute corrections for ids the port re-drew: tile word, attribute byte records.' },
   { name: 'kGbaPalaceObjPalettes', description: 'Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.' },
-  { name: 'kGbaPalaceAnimatedTiles', description: 'Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.' },
+  { name: 'kGbaPalaceAnimatedTiles', description: 'Animated background tiles, three frames of 32 tiles in cycle order: the set of the dungeon, then the set of its conveyor room.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
   { name: 'kGbaPalaceBossTables', description: 'Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.' },
   { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },

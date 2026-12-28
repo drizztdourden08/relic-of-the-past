@@ -76,19 +76,23 @@ void GbaAlttp_PatchTransAuxStaging(void) {
  * reference tiles inside that window, so without its own frames there the base game's
  * animation overwrites them - the art is in the shipped sheet, uploaded correctly,
  * and then replaced a frame later. Writing the frames into the same buffers hands the whole
- * mechanism, cycling included, back to the engine.
+ * mechanism, cycling included, back to the engine. The room with the conveyor belts has a set
+ * of its own, the second one of the asset.
  */
 void GbaAlttp_ApplyAnimatedTiles(void) {
   enum { kFrameBase = 0xa680,
          kFrameBytes = 0x400,
-         kFrames = 3 };
+         kFrames = 3,
+         kSets = 2,
+         kConveyorRoom = 0x79 };
   if (!GbaAlttp_IsPalaceActive())
     return;
   MemBlk frames = GbaAlttpAsset(kGbaAssetAnimatedTiles);
-  if (frames.size != kFrames * kFrameBytes)
+  if (frames.size != kSets * kFrames * kFrameBytes)
     return;
+  const uint8 *set = frames.ptr + ((uint8)dungeon_room_index == kConveyorRoom ? kFrames * kFrameBytes : 0);
   for (int frame = 0; frame < kFrames; frame++)
-    memcpy(&g_ram[kFrameBase + frame * kFrameBytes], frames.ptr + frame * kFrameBytes, kFrameBytes);
+    memcpy(&g_ram[kFrameBase + frame * kFrameBytes], set + frame * kFrameBytes, kFrameBytes);
 }
 
 enum { kBgPaletteBytes = 6 * 16 * sizeof(uint16), kSpriteSets = 3, kSpriteSetWords = 7 };

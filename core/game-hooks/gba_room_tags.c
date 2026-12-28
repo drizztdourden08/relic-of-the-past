@@ -50,7 +50,7 @@ enum {
   kStairsSize = 4,
   kStairsTiles = 0x10e8,
   kStairsRimTile = 0x5fa,
-  kStairsFloorTiles = 4,
+  kFloorPatternRows = 2,
   kStairsKind = 2,
   kSfxSecret = 0x1b,
   kSfxDoorOpens = 0x25,
@@ -158,7 +158,7 @@ static void DrawStairs(int j) {
   for (int c = 0; c < kStairsSize; c++) {
     for (int r = 0; r < kStairsSize; r++)
       dung_bg2[j + r * kRow + c] = steps[c * kStairsSize + r];
-    dung_bg2[j + kStairsSize * kRow + c] = SrcPtr(dung_floor_1_filler_tiles + kStairsFloorTiles + 2 * (c & 1))[0];
+    dung_bg2[j + kStairsSize * kRow + c] = dung_bg2[j + (kStairsSize + kFloorPatternRows) * kRow + c];
   }
   int dst = 0;
   for (int block = 0; block < 4; block++)

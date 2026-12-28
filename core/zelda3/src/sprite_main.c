@@ -13871,6 +13871,7 @@ void Mothula_Draw(int k) {  // 9afdb5
   };
   oam_cur_ptr = 0x920;
   oam_ext_cur_ptr = 0xa68;
+  GbaAlttp_BossMothOam(k);
   PrepOamCoordsRet info;
   Sprite_DrawMultiple(k, &kMothula_Dmd[sprite_graphics[k] * 8], 8, &info);
   if (sprite_pause[k])
@@ -13882,7 +13883,7 @@ void Mothula_Draw(int k) {  // 9afdb5
   };
   OamEnt *oam = GetOamCurPtr() + 10;
   int g = sprite_graphics[k];
-  for (int i = 8; i >= 0; i--, oam++) {
+  for (int i = GbaAlttp_BossMothLastShadow(8); i >= 0; i--, oam++) {
     SetOamHelper0(oam, info.x + kMothula_Draw_X[g * 9 + i], info.y + 16,
                   0x6c, 0x24, 2);
   }
