@@ -235,7 +235,8 @@ enum {
   // dungeon's own earned-key count when that dungeon is not the loaded one, and the bit a
   // compass, big key or map sets becomes the named dungeon's bit. No save byte of its own —
   // both destinations are vanilla save-block bytes. Off: both seams return the caller's own
-  // expression verbatim and no target is ever banked.
+  // expression verbatim and no target is ever banked. It also owns two_lock_doors.c: a door that
+  // takes a small key from one side and the big key from the other takes the big key from both.
   kFeatures3_DungeonItemGrants     = 268435456,
 
   // Retro bow (core/game-hooks/retro_bow.c). Independent gate like
