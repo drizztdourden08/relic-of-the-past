@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
+import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
 
@@ -116,6 +117,8 @@ const sections: SectionDef[] = [
       { key: 'prefillFileName', label: msg('settings-gameplay:prefill-file-name.label'), description: msg('settings-gameplay:prefill-file-name.description'), keywords: 'name file link new save naming end default' },
       { key: 'archeryNeedsBow', label: msg('settings-gameplay:archery-needs-bow.label'), description: msg('settings-gameplay:archery-needs-bow.description'), keywords: 'archery shooting gallery target bow arrow minigame game refund fee rupees' },
       { key: 'mapOnSelect', label: msg('settings-gameplay:map-on-select.label'), description: msg('settings-gameplay:map-on-select.description'), keywords: 'map select button shortcut' },
+      { key: 'itemSwitchLR', label: msg('settings-gameplay:item-switch-lr.label'), description: msg('settings-gameplay:item-switch-lr.description'), keywords: 'item switch cycle shoulder buttons l r previous next quick swap', visible: itemSwitchOffered },
+      { key: 'itemSwitchLRLimit', label: msg('settings-gameplay:item-switch-lr-limit.label'), description: msg('settings-gameplay:item-switch-lr-limit.description'), keywords: 'item switch limit first four 4 l r cycle', visible: itemSwitchOffered },
     ],
   },
   {

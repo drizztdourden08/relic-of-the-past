@@ -195,6 +195,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `pixelPerfect` snaps the canvas to a whole number of source pixels, measured in device pixels so display scaling cannot reintroduce uneven pixel sizes. It trades a little image size for a scroll that never shimmers. Renderer only (not serialized to the INI). Only meaningful when `viewportConstraint` is `none`, because the other modes bypass the fit math. It forces `linearFiltering` off while enabled.
 - `renderIntoNotch` (mobile): true (default) renders under the camera cutout, full bleed; false keeps UI and canvas inside the usable screen. Renderer only (not serialized to the INI).
 - `hideSpaceBeyondWalls` paints the space past the walls of a house, a cave or the sanctuary black. The core decides per frame (hide_space_beyond_walls.c), so dungeons and the overworld are never touched.
+- `clearOldRoomEnemies` drops the enemies of the room being left when the next room brings other enemy sheets (room_sprite_clear.c), so none is drawn from a sheet that is being replaced. A room change that keeps the sheets is untouched. Non vanilla, off by default.
 - `coloredRupees` draws a rupee reward lying in the world as the plain coloured gem, not the game's numbered picture. `itemSheen` sweeps a slow glint across a world item's pixels.
 
 ## packages/features/src/settings/haptic-settings.type.ts

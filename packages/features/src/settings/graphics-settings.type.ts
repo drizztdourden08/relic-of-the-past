@@ -17,6 +17,7 @@ interface GraphicsSettings {
   overworldEdgeEffect: boolean;
   postProcessingShadows: boolean;
   hideSpaceBeyondWalls: boolean;
+  clearOldRoomEnemies: boolean;
   coloredRupees: boolean;
   itemSheen: boolean;
 }

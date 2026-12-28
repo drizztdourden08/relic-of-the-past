@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deathLinkToastText } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { DeathLinkNotice, OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
+import { AP_WORLD_VERSION } from '@rotp/randomizer';
 import { createFakeServer } from './ap-fake-server';
 import { createFakeCore } from './ap-fake-core';
 import { collectNotices, createOnlineClient } from './ap-protocol-harness';
@@ -30,7 +31,7 @@ const room = (): FakeRoom => ({
     2: { name: 'Drizztdourden_', game: 'Other', type: 1, group_members: [] },
   },
   slotData: {
-    worldVersion: '0.1.0', options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
+    worldVersion: AP_WORLD_VERSION, options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
     preRolled: { shopPrices: [10] }, deathLink: true,
   },
   placements: { 1: { item: 100, location: 1, player: 1, flags: 0 } },

@@ -7,6 +7,7 @@ export { heldBackPresses } from '../../runtime/scheme-runtime/held-back-presses'
 export { holdUntilRelease } from '../../runtime/scheme-runtime/hold-until-release';
 export { onSchemeBindings } from '../../runtime/scheme-runtime/on-scheme-bindings';
 export { rebuildSchemeBindings } from '../../runtime/scheme-runtime/rebuild-scheme-bindings';
+export { schemeDefaultAssignments } from '../../runtime/scheme-runtime/scheme-default-assignments';
 export { schemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime-state';
 export type { MenuReader, MenuReading, SchemeRuntime } from '../../runtime/scheme-runtime/scheme-runtime.type';
 export { setControlScheme } from '../../runtime/scheme-runtime/set-control-scheme';

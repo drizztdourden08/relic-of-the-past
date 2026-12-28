@@ -24,6 +24,8 @@ interface GameplaySettings {
   extraDungeon: boolean;
   wallmastersStayDefeated: boolean;
   walkSpeed: number;
+  itemSwitchLR: boolean;
+  itemSwitchLRLimit: boolean;
 }
 
 export type { GameplaySettings };
