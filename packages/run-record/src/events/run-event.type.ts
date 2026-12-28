@@ -9,7 +9,7 @@ type RunEvent =
   | { kind: 'closed'; at: number }
   | { kind: 'state-loaded'; at: number; splits: readonly string[] }
   | { kind: 'game-saved' }
-  | { kind: 'split'; id: string; at: number }
+  | { kind: 'split'; id: string; at: number; held?: boolean }
   | { kind: 'mark'; mark: RunMark; at: number }
   | { kind: 'finished'; at: number }
   | { kind: 'given-up'; at: number }

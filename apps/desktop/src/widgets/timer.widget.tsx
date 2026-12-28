@@ -10,7 +10,7 @@ const meta: WidgetMeta = {
   order: 9,
   defaultSide: 'right',
   defaultDockedSize: 240,
-  defaultFloatingSize: { width: 260, height: 200 },
+  defaultFloatingSize: { width: 260, height: 340 },
   settings: TimerWidgetSettings,
 };
 

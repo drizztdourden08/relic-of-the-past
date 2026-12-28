@@ -46,7 +46,7 @@ A split is a moment the run passes: a palace prize, an item, a story moment, an 
 - The lists belong to the app, so every profile uses the same ones. The list picked in the editor is the one the next run uses.
 - "All palaces" is the list the app starts with. "New list" starts from it, "Copy" starts from the list on screen, and "Back to default" puts its rows back.
 - A row can be renamed, moved up or down, switched off or removed. A row that is switched off stays in the list and is left out of the run.
-- A "By hand" row is taken with the **Take Split** shortcut. It has no key until you set one under Controls, Shortcuts. Each press takes the next open row.
+- A "By hand" row is taken with the **Take Split** shortcut. It has no key until you set one under Controls, Shortcuts & Functions. Each press takes the next open row.
 - The Triforce room is always the last split. It cannot be moved, renamed, switched off or removed.
 - A run keeps the list it started with. An edit applies to the next run.
 

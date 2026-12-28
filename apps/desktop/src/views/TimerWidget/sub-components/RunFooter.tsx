@@ -13,10 +13,10 @@ const RunFooter = ({ view, showCode }: RunFooterProps) => {
   return (
     <Box className="timer-widget__footer">
       {status !== null && <Text className="timer-widget__status">{status}</Text>}
-      <Text variant="caption" tone="faint" numeric>
+      <Text variant="caption" tone="faint" numeric className="timer-widget__detail">
         {t('widgets:timer.counts', { sittings, deaths: counts.deaths, loads: counts.stateLoads })}
       </Text>
-      {penaltyMs > 0 && <Text variant="caption" tone="faint" numeric>{t('widgets:timer.penalty', { time: formatRunTime(penaltyMs) })}</Text>}
+      {penaltyMs > 0 && <Text variant="caption" tone="faint" numeric className="timer-widget__detail">{t('widgets:timer.penalty', { time: formatRunTime(penaltyMs) })}</Text>}
       {showCode && code !== null && <Text variant="caption" tone="faint" mono>{code}</Text>}
     </Box>
   );

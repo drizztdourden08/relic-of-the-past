@@ -15,7 +15,7 @@ const runClockJob = (event: RunClockEvent, at: number): void | Promise<void> => 
     case 'save-quit': return applyToRun({ kind: 'save-quit' });
     case 'death': return applyToRun({ kind: 'death' });
     case 'finished': return onFinished(at);
-    case 'story': return onStory(event.code, at);
+    case 'story': return onStory(event, at);
     case 'saved': return onSaved(event.hash);
   }
 };

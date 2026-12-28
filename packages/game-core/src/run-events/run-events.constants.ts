@@ -7,7 +7,7 @@ const RUN_EVENT_DECODERS: Readonly<Record<number, (raw: RawRunEvent) => RunClock
   3: ({ frames }) => ({ kind: 'save-quit', frames }),
   4: ({ frames }) => ({ kind: 'death', frames }),
   5: ({ frames }) => ({ kind: 'finished', frames }),
-  6: ({ a, frames }) => ({ kind: 'story', code: a, frames }),
+  6: ({ a, b, frames }) => ({ kind: 'story', code: a, held: b !== 0, frames }),
   7: ({ a, frames }) => ({ kind: 'saved', hash: a >>> 0, frames }),
 };
 

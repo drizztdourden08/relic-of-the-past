@@ -5,7 +5,7 @@ type RunClockEvent =
   | { kind: 'save-quit'; frames: number }
   | { kind: 'death'; frames: number }
   | { kind: 'finished'; frames: number }
-  | { kind: 'story'; code: number; frames: number }
+  | { kind: 'story'; code: number; held: boolean; frames: number }
   | { kind: 'saved'; hash: number; frames: number };
 
 type RunClockHandler = (event: RunClockEvent) => void;

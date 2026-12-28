@@ -12,7 +12,9 @@
 //
 // Host calls, all through window.__onRunEvent(kind, a, b, frames):
 //   1 file entered (slot, hash of the slot's save block)   2 new file (slot)
-//   3 save and quit   4 death   5 the triforce room   6 story event (code)   7 saved (hash)
+//   3 save and quit   4 death   5 the triforce room   6 story event (code, held)   7 saved (hash)
+// A story event is held when the file already had it on the first frame of play after an entry,
+// a state load or a new run on the same file: it did not happen in front of this clock.
 // A story event code is an event ledger id, or 1000 (the captive is safe in the sanctuary) or
 // 1001 (the sword is out of the pedestal), two facts the game records by itself. Each code is
 // sent once per file entry; the host keeps a split it already has.
@@ -41,6 +43,7 @@ enum { kRunEvent_FileEntered = 1,
 static bool s_on;
 static bool s_in_file;
 static bool s_scan_due;
+static bool s_held;
 static bool s_escape_sent;
 static bool s_sword_sent;
 static bool s_finish_sent;
@@ -108,18 +111,20 @@ static void ScanLedger(void) {
 }
 
 static void WatchLevels(void) {
+  s_held = s_scan_due;
   if (s_scan_due) {
     s_scan_due = false;
     ScanLedger();
   }
   if (!s_escape_sent && sram_progress_indicator >= PROGRESS_CAPTIVE_SAFE) {
     s_escape_sent = true;
-    Emit(kRunEvent_Story, STORY_CODE_ESCAPE, 0);
+    Emit(kRunEvent_Story, STORY_CODE_ESCAPE, s_held);
   }
   if (!s_sword_sent && (save_ow_event_info[PEDESTAL_AREA] & PEDESTAL_PULLED_BIT)) {
     s_sword_sent = true;
-    Emit(kRunEvent_Story, STORY_CODE_SWORD, 0);
+    Emit(kRunEvent_Story, STORY_CODE_SWORD, s_held);
   }
+  s_held = false;
 }
 
 bool RunClock_On(void) {
@@ -158,7 +163,7 @@ void RunClock_Event(int id) {
   uint8 mask = (uint8)(1u << (id & 7));
   if (*byte & mask) return;
   *byte |= mask;
-  Emit(kRunEvent_Story, id, 0);
+  Emit(kRunEvent_Story, id, s_held);
 }
 
 void RunClock_NewFile(void) {

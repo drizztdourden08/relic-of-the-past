@@ -3,16 +3,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: var(--space-md);
   block-size: 100%;
   padding: var(--space-md);
+  overflow-y: auto;
   text-align: center;
+  container: timer-widget / size;
 }
 
 .timer-widget__clocks,
 .timer-widget__footer {
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
@@ -35,11 +38,26 @@
 }
 
 .timer-widget__splits {
+  flex: 0 1 auto;
   max-inline-size: 100%;
+  min-block-size: 0;
+  overflow-y: auto;
 }
 
 .timer-widget__actions {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   gap: var(--space-xs);
+  justify-content: center;
+}
+
+@container timer-widget (max-height: 240px) {
+  .timer-widget__footer {
+    gap: 0;
+  }
+
+  .timer-widget__detail {
+    display: none;
+  }
 }
