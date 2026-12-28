@@ -1407,6 +1407,7 @@
             "id": "cap",
             "element": {"type": "glyph", "slot": "@slot"},
             "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
+            "style": {"outline": {"width": 1, "color": "#000000"}},
             "dimWhenEmpty": ["@slot"],
             "place": {"column": 1, "row": 1}
           },
@@ -1818,6 +1819,7 @@
                 "kind": "element",
                 "id": "dpad-glyph",
                 "element": {"type": "glyph", "position": "DPAD"},
+                "style": {"outline": {"width": 1, "color": "#000000"}},
                 "size": {"w": {"px": 9.1}, "h": {"px": 9.1}},
                 "margin": {"left": 5.2, "top": 5.2},
                 "opacity": 0.85,

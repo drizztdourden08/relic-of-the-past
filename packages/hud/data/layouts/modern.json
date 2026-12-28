@@ -1014,7 +1014,8 @@
           "value": {"words": "@words"},
           "face": {"from": "font", "family": "sans", "size": "@size", "weight": 600},
           "align": "center",
-          "color": "#ffffff"
+          "color": "#ffffff",
+          "stroke": {"width": 0.6, "color": "rgba(0, 0, 0, 0.8)"}
         },
         "place": {"column": 1, "row": 1},
         "justifySelf": "center",
@@ -1392,6 +1393,7 @@
             "id": "cap",
             "element": {"type": "glyph", "slot": "@slot"},
             "size": {"w": {"px": 6}, "h": {"px": 6}},
+            "style": {"outline": {"width": 1, "color": "#000000"}},
             "dimWhenEmpty": ["@slot"],
             "place": {"column": 1, "row": 1}
           },
@@ -1799,6 +1801,7 @@
                 "kind": "element",
                 "id": "dpad-glyph",
                 "element": {"type": "glyph", "position": "DPAD"},
+                "style": {"outline": {"width": 1, "color": "#000000"}},
                 "size": {"w": {"px": 7}, "h": {"px": 7}},
                 "margin": {"left": 4, "top": 4},
                 "opacity": 0.85,

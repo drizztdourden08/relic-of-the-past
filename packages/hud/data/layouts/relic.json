@@ -1107,7 +1107,8 @@
           "value": {"words": "@words"},
           "face": {"from": "font", "family": "sans", "size": 3.5, "weight": 700},
           "align": "center",
-          "color": "$text"
+          "color": "$text",
+          "stroke": {"width": 0.6, "color": "#000000"}
         },
         "place": {"column": 1, "row": 1},
         "justifySelf": "center",
@@ -1792,6 +1793,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       5
                     ],
@@ -1926,6 +1928,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       6
                     ],
@@ -2060,6 +2063,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       7
                     ],
@@ -2194,6 +2198,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       8
                     ],
@@ -2371,6 +2376,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       1
                     ],
@@ -2509,6 +2515,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       2
                     ],
@@ -2647,6 +2654,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       3
                     ],
@@ -2785,6 +2793,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       4
                     ],
@@ -2941,6 +2950,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       9
                     ],
@@ -3075,6 +3085,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       10
                     ],
@@ -3209,6 +3220,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       11
                     ],
@@ -3343,6 +3355,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       12
                     ],
@@ -3477,6 +3490,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       13
                     ],
@@ -3611,6 +3625,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       14
                     ],
@@ -3745,6 +3760,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       15
                     ],
@@ -3879,6 +3895,7 @@
                         "px": 6
                       }
                     },
+                    "style": {"outline": {"width": 1, "color": "#000000"}},
                     "dimWhenEmpty": [
                       16
                     ],
