@@ -36,6 +36,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomObjects', description: 'Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.' },
   { name: 'kGbaPalaceRoomOverlays', description: "The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator." },
   { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
+  { name: 'kGbaPalaceCrumblePath', description: 'Steps of the falling floor the cartridge adds as overlord 0x10: one direction per tile.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

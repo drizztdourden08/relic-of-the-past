@@ -2,7 +2,7 @@
 import { itemAt } from '../../checked-read';
 import { doorListFor } from '../../extensions/second-cartridge-doors';
 import { bankedRoomId } from '../../extensions/second-cartridge-bank';
-import { hurtPitRooms, objectStreamRecord, roomOverlayRecords } from '../../extensions/second-cartridge-objects';
+import { crumblePath, hurtPitRooms, objectStreamRecord, roomOverlayRecords } from '../../extensions/second-cartridge-objects';
 import { nativeHeaderBytes } from '../native-header-bytes';
 import { roomPaletteRecord } from '../room-palette-record';
 import { serializeEntityList } from '../serialize-entity-list';
@@ -31,6 +31,7 @@ const roomBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceRoomObjects: () => assets.addPacked('kGbaPalaceRoomObjects', rooms.map(room => objectStreamRecord(rom, room.id))),
     kGbaPalaceRoomOverlays: () => assets.addPacked('kGbaPalaceRoomOverlays', roomOverlayRecords(rom)),
     kGbaPalaceHurtPitRooms: () => assets.addUint16('kGbaPalaceHurtPitRooms', hurtPitRooms(rom)),
+    kGbaPalaceCrumblePath: () => assets.addUint8('kGbaPalaceCrumblePath', crumblePath(rom)),
   };
 };
 

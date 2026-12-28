@@ -2,6 +2,7 @@
 #include "sprite.h"
 #include "misc.h"
 #include "sprite_main.h"
+#include "gba_alttp.h"
 
 uint16 Overlord_GetX(int k) { return (overlord_x_lo[k] | overlord_x_hi[k] << 8); }
 uint16 Overlord_GetY(int k) { return (overlord_y_lo[k] | overlord_y_hi[k] << 8); }
@@ -104,6 +105,8 @@ void Overlord_ExecuteAll() {  // 89b77e
 void Overlord_ExecuteSingle(int k) {  // 89b793
   int j = overlord_type[k];
   Overlord_CheckIfActive(k);
+  if (GbaAlttp_RunFallingFloor(k))
+    return;
   kOverlordFuncs[j - 1](k);
 }
 

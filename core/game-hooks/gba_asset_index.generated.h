@@ -44,6 +44,7 @@ enum {
   kGbaAssetRoomObjects,  // kGbaPalaceRoomObjects: Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.
   kGbaAssetRoomOverlays,  // kGbaPalaceRoomOverlays: The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator.
   kGbaAssetHurtPitRooms,  // kGbaPalaceHurtPitRooms: Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.
+  kGbaAssetCrumblePath,  // kGbaPalaceCrumblePath: Steps of the falling floor the cartridge adds as overlord 0x10: one direction per tile.
   kGbaAlttpAssetCount,
 };
 // clang-format on

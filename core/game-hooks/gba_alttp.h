@@ -52,6 +52,8 @@ void GbaAlttp_RegisterRoomObjects(uint16 room);
 bool GbaAlttp_ArrowBreaksPot(int k);
 /* True for a room of this dungeon whose pits hurt and return Link to the door. */
 bool GbaAlttp_IsHurtPitRoom(uint16 room);
+/* Runs overlord k as this dungeon's falling floor. False when it is another overlord. */
+bool GbaAlttp_RunFallingFloor(int k);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);
