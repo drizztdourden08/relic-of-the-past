@@ -1,7 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import { DEFAULT_SPLITS } from '@rotp/run-record';
+import { activeListOf, runSplitsOf } from '@rotp/run-record';
 import type { SplitDef } from '@rotp/run-record';
+import { loadSplitLists } from '../../storage/split-lists-store';
 
-const activeSplits = (): Promise<readonly SplitDef[]> => Promise.resolve(DEFAULT_SPLITS);
+const activeSplits = async (): Promise<SplitDef[]> => runSplitsOf(activeListOf(await loadSplitLists()));
 
 export { activeSplits };

@@ -1,10 +1,19 @@
 /* @layer shared-run @kind types */
 import type { RunEventId, SplitDef } from '../record/run-record.type';
 
+interface ListedSplit extends SplitDef {
+  off?: boolean;
+}
+
 interface SplitList {
   id: string;
   name: string;
-  splits: SplitDef[];
+  splits: ListedSplit[];
+}
+
+interface SplitLists {
+  activeId: string;
+  lists: SplitList[];
 }
 
 interface SplitRow {
@@ -17,4 +26,4 @@ interface SplitRow {
   gapMs: number | null;
 }
 
-export type { SplitList, SplitRow };
+export type { ListedSplit, SplitList, SplitLists, SplitRow };

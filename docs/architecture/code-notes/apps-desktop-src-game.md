@@ -950,3 +950,8 @@ progress is indeterminate.
 - A reset to the hub and a profile switch close the sitting and put the run on a break. The reset is counted.
 - `readRunView` returns the one plain object the widget draws. Another surface (a stream page) reads the same object and needs nothing else from this folder.
 - The record is written every 10 seconds, at each split, and when the session closes.
+
+## apps/desktop/src/game/split-text/
+
+- A split with no name of its own is named by the app: five fixed names from the locale files, the palace of a prize event, or the name of the check behind the event. A name the player typed always wins.
+- The events offered by the split editor are the host events of the run record (except the finish event, which is always the last split), every event of the story-event ledger that has a check record, and one by-hand event.

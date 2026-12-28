@@ -34,8 +34,24 @@ The large clock, the other clock under it, then the number of sittings, deaths a
 penalty when there is one, and the run code. A run that waits shows "On a break" with the file to
 open. A finished run shows its gap to the best time of the same seed and split list.
 
-The gear menu picks which clock is large, hides the run code, and holds **Give up this run**. Giving
+Between the clocks and the counters the widget lists the splits around the current one: the name, the gap to the best run of the same seed and split list, and the time. The gear menu sets how many rows show, from 0 to 20.
+
+The gear menu picks which clock is large, hides the run code, opens the split editor, and holds **Give up this run**. Giving
 up ends the run and starts a new one at zero on the same file, marked as started late.
+
+## Splits
+
+A split is a moment the run passes: a palace prize, an item, a story moment, an area reached, or a key you press. The split editor opens from the gear menu of the widget and from the Runs list on the profile's Home tab.
+
+- The lists belong to the app, so every profile uses the same ones. The list picked in the editor is the one the next run uses.
+- "All palaces" is the list the app starts with. "New list" starts from it, "Copy" starts from the list on screen, and "Back to default" puts its rows back.
+- A row can be renamed, moved up or down, switched off or removed. A row that is switched off stays in the list and is left out of the run.
+- The Triforce room is always the last split. It cannot be moved, renamed, switched off or removed.
+- A run keeps the list it started with. An edit applies to the next run.
+
+## Runs of a profile
+
+The Home tab of a profile lists its last twenty runs, newest first: the seed, the status, the date, both times and the run code.
 
 ## State counters on every profile
 
@@ -50,4 +66,5 @@ a copied file and a crash. A mark cannot be removed.
 
 > The record and its rules are in `packages/run-record/`, the frame clock in
 > `core/game-hooks/run_clock.c`, the session glue in `apps/desktop/src/game/run/`, the store in
-> `apps/desktop/src/stores/run-store/` and the widget in `apps/desktop/src/views/TimerWidget/`.
+> `apps/desktop/src/stores/run-store/`, the widget in `apps/desktop/src/views/TimerWidget/`, the split editor in
+> `apps/desktop/src/views/SplitEditor/` and the split lists in `apps/desktop/src/storage/split-lists-store/`.

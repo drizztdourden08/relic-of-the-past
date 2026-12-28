@@ -1,0 +1,7 @@
+/* @layer renderer-components @kind style */
+.run-history__head {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+}

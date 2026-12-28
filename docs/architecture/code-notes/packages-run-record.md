@@ -27,3 +27,10 @@ Facts about `packages/run-record` that the code cannot say on its own. Each head
 ## packages/run-record/src/store/
 
 - The index maps each of the three save files to its run and keeps a hash of the save bytes. A file whose hash differs from the one the run last saw was changed outside the run, and the run gets the `save-edited` mark.
+
+## packages/run-record/src/splits/
+
+- A split list is app data, not run data. A run copies the active list into its setup when it starts, so the list in a record never changes and an edit reaches only the next run.
+- The finish split is put last by `withFinish` after every edit and every read, so no stored list and no edit can lose it or move it.
+- A switched off split stays in the list with `off` set. `runSplitsOf` leaves it out of the run and strips the field, so the setup of a run, and with it the run code, holds only the splits that count.
+- The default list is stored with an empty name. The app shows its translated name, and a stored file without the default list gets it back on read.

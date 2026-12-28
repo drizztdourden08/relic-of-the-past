@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box } from '@drizztdourden08/tessera/primitives';
+import { RunHistory } from '@app/views/RunHistory';
 import { AutoSavesSection } from './sections/AutoSavesSection';
 import { NormalSavesSection } from './sections/NormalSavesSection';
 import { PlaySessionsSection } from './sections/PlaySessionsSection';
@@ -19,6 +20,7 @@ const HomeTabColumns = (props: HomeTabColumnsProps) => (
     <Box className="home-tab__col-right">
       <NormalSavesSection {...props} />
       <AutoSavesSection {...props} />
+      <RunHistory profileId={props.profileId} />
     </Box>
   </Box>
 );

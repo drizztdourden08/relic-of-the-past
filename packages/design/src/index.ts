@@ -25,6 +25,8 @@ export { UploadLayer } from './compounds/UploadLayer';
 export { UploadProgressDialog } from './compounds/UploadProgressDialog';
 export { UploadRow } from './compounds/UploadRow';
 export { UploadTray } from './compounds/UploadTray';
+export { SplitRows } from './run/SplitRows';
+export type { SplitPace, SplitRowLine } from './run/SplitRows';
 export { navigate } from './hooks/useLocation';
 export { useNoticeRun } from './hooks/useNoticeRun/useNoticeRun';
 export { useRecheckAccess } from './hooks/useRecheckAccess/useRecheckAccess';

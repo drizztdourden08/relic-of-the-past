@@ -33,3 +33,7 @@
 .timer-widget__status {
   color: var(--c-text);
 }
+
+.timer-widget__splits {
+  max-inline-size: 100%;
+}
