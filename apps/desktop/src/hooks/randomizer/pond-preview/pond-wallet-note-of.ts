@@ -14,7 +14,7 @@ const pondWalletNoteOf = (
   const reach = charges.slice(0, (last === -1 ? charges.length : last) + 1);
   const dearest = reach.reduce((top, charge) => Math.max(top, charge.rupees), 0);
   if (dearest === 0) return undefined;
-  return text(msg('randomizer:pond-preview.wallet', { amount: dearest, gems: gemsTextOf(dearest, text) }));
+  return text(msg('randomizer-rotp:pond-preview.wallet', { amount: dearest, gems: gemsTextOf(dearest, text) }));
 };
 
 export { pondWalletNoteOf };

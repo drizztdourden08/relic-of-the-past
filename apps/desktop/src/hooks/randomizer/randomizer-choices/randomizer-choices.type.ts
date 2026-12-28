@@ -14,6 +14,7 @@ interface RandomizerOptionChoices {
   shops: ShopScope;
   shopPrices: Readonly<Record<string, OptionValue>>;
   shufflePrizes: boolean;
+  fluteDigSpot: boolean;
   capacityEnabled: boolean;
   capacity: CapacityProfile;
   capacityProgressive: boolean;

@@ -10,7 +10,7 @@ export type {
   FitContext, FitEntryInput, FitEntryOutput, FitResult, FitStatus, FitWhere, GlyphReader, MenuFit, WrapContext,
 } from './fit';
 export { foldLegacyVariables } from './fold-legacy-variables';
-export { menuNames } from './menu';
+export { menuNames, originalMenuNames, withoutMisreadNames } from './menu';
 export { BASE_FORM, MENU_FORM, PLURAL_FORM, isOtherSpelling, languageFamily, rulesFor, sameLanguage } from './grammar';
 export type { FormSpec, GrammarRules, LanguageFamily } from './grammar';
 export {

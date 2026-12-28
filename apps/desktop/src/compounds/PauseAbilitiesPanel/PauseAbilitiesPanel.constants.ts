@@ -7,7 +7,10 @@ const INNER_ROWS = 7;
 
 const GRID_COLS = 16.7;
 const GRID_COLUMNS = 3;
-const CELL_FIT = Math.floor((GRID_COLS / GRID_COLUMNS) * GLYPH_SIZE);
+const GRID_INSET = 2;
+const WORD_GRID_COLS = INNER_COLS - GRID_INSET;
+const WORD_GAP = 2;
+const WORD_FIT = Math.floor((WORD_GRID_COLS / GRID_COLUMNS) * GLYPH_SIZE) - WORD_GAP;
 const HEADING_INSET = 2;
 
 const LEVELLED_ABILITY: PauseAbilityId = 'lift';
@@ -21,4 +24,7 @@ const ABILITY_GRID: readonly { id: PauseAbilityId; label: string; bit: number }[
   { id: 'swim', label: 'SWIM', bit: 1 },
 ];
 
-export { ABILITY_GRID, CELL_FIT, GRID_COLS, GRID_COLUMNS, HEADING_INSET, INNER_COLS, INNER_ROWS, LEVELLED_ABILITY };
+export {
+  ABILITY_GRID, GRID_COLS, GRID_COLUMNS, GRID_INSET, HEADING_INSET, INNER_COLS, INNER_ROWS, LEVELLED_ABILITY, WORD_FIT,
+  WORD_GRID_COLS,
+};

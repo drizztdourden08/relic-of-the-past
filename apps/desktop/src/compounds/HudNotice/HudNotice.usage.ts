@@ -13,7 +13,7 @@ import { HudNotice } from '@app/compounds/HudNotice';
 
 const Mounted = (props: ComponentProps<typeof HudNotice>) => <HudNotice {...props} />;
 `,
-  propsHash: 'b196ad1713b408b5',
+  propsHash: 'd2fe1196f93f3449',
 } satisfies ComponentUsage;
 
 export { usage };

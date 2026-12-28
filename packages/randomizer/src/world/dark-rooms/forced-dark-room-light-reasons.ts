@@ -11,7 +11,7 @@ const forcedDarkRoomLightReasons = (
 ): ReadonlyMap<DarkRoomLightField, Message> => new Map(
   includeWorldItems ? [] : LIGHTS_BEHIND_WORLD_SHUFFLE.map((field) => [
     field,
-    msg('randomizer:dark-room.world-shuffle-reason', { get name() { return itemNameText(DARK_ROOM_LIGHT_ITEMS[field]); } }),
+    msg('randomizer-rotp:dark-room.world-shuffle-reason', { get name() { return itemNameText(DARK_ROOM_LIGHT_ITEMS[field]); } }),
   ]),
 );
 

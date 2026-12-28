@@ -803,3 +803,9 @@ state.
 
 - The font shares one drawing between a digit and a letter, and between a button and a letter. The neighbours of the character decide which one is meant.
 - The menu screens of a Cyrillic patch are pictures: their letters live in other tiles than the dialogue font. The screens are kept as tiles and no text is read from them.
+
+## packages/asset-extraction/src/screens/patched-hud/
+
+- The core always places the HUD cells the way the US release does, so a language set may only bring HUD sheets drawn for that layout. A patch whose HUD table at `0x8dfe77` differs from the US one outside the label above the hearts has a HUD of its own, and its sheets put other pictures under the same tile numbers. Such a set carries no HUD sheets, and the whole US HUD is drawn.
+- The same patches move the code around the HUD, so the words of the equipment box are no longer at the US address. That table is left empty and the US words are used.
+- A patch with the US layout keeps its own sheets. When it also rewrote the label above the hearts, those six cells go with the set.

@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Select, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { VirtualList } from '@drizztdourden08/tessera/composites';
 import type { NamesPackViewerProps, RenameRow } from './NamesPackViewer.type';
-import { renameGroups } from './rename-groups';
+import { renameGroups } from './behavior/rename-groups';
 import { NameRow } from './sub-components/NameRow';
 
 const keyOf = (row: RenameRow): string => row.key;

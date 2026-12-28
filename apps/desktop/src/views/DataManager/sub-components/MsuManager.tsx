@@ -3,7 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { useCallback, useState } from 'react';
 import { EmptyState } from '@drizztdourden08/tessera/primitives';
 import { ListDetailLayout } from '@drizztdourden08/tessera/composites';
-import { MsuCreateWizard } from './msu-manager/MsuCreateWizard';
+import { MsuCreateWizard } from './MsuCreateWizard';
 import { MsuListPane } from './msu-manager/MsuListPane';
 import { useMsuPackActions } from './msu-manager/useMsuPackActions';
 import { CreateListPane } from '@app/compounds/CreateListPane';

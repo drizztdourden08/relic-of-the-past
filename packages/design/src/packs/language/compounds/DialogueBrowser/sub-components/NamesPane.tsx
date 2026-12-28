@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useMemo, useState } from 'react';
 import { Box, SearchInput } from '@drizztdourden08/tessera/primitives';
-import { NamesList, filterNameRows, nameRowsOf } from '../../names';
+import { NamesList, filterNameRows, nameRowsOf } from '../../../../names';
 import { countVariableUses } from '../../../behavior/entry-selectors/index';
 import { NAME_FILTER, NO_PROBLEMS } from '../DialogueBrowser.constants';
 import type { NamesPaneProps } from '../DialogueBrowser.type';

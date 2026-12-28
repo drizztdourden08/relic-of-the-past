@@ -1,5 +1,9 @@
 {
   "cheats.label": "Fusk",
+  "controls.empty": "Den här inmatningsprofilen har inga tilldelade kontroller.",
+  "controls.label": "Livekontroller",
+  "controls.slot": "Plats {index}",
+  "controls.slot.use": "Plats {index}: {use}",
   "dataset.label": "Live-datainspektör",
   "debug.label": "Spelstatus",
   "music.label": "Musikfelsökare",
@@ -9,5 +13,9 @@
   "shadow.editor.kit.requires": "Starta ett spel för att använda skuggredigeraren.",
   "shadow.editor.label": "Skuggredigerare",
   "shadow.elements.label": "Skuggelement",
-  "simulator.label": "Simulator"
+  "simulator.label": "Simulator",
+  "timer.label": "Timer",
+  "timer.reset": "Återställ",
+  "timer.start": "Starta",
+  "timer.stop": "Stoppa"
 }

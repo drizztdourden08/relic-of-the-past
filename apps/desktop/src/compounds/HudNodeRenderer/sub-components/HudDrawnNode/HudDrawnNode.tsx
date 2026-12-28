@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../../primitives/HudBox';
-import { passedOrigin } from '../../behavior/drawn/passed-origin';
-import { pointerProps } from '../../behavior/drawn/pointer-props';
+import { passedOrigin } from '../../behavior/passed-origin';
+import { pointerProps } from '../../behavior/pointer-props';
 import { filterCss } from '../../behavior/filter-css';
 import type { HudDrawnNodeProps } from './HudDrawnNode.type';
 import { ClipBox } from './sub-components/ClipBox';
