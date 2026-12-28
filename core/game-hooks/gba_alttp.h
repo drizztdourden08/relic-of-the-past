@@ -46,6 +46,31 @@ bool GbaAlttp_TeleportWalkTarget(uint8 *target);
 void GbaAlttp_TeleportArrivalDone(void);
 uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags);
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second);
+/* The tags and floor overlays this dungeon adds past the base game's tables. */
+void GbaAlttp_RunRoomTags(void);
+const uint8 *GbaAlttp_GetRoomOverlay(uint8 overlay);
+/* Count a baked room's pots and in-room stairs through the engine's own object routines. */
+void GbaAlttp_RegisterRoomObjects(uint16 room);
+/* An arrow breaks the pot under its tip. True when the arrow ended there. */
+bool GbaAlttp_ArrowBreaksPot(int k);
+/* True for a room of this dungeon whose pits hurt and return Link to the door. */
+bool GbaAlttp_IsHurtPitRoom(uint16 room);
+/* True when all four boss rooms of this dungeon gave their part of the Four Sword. */
+bool GbaAlttp_HasFourSwordParts(void);
+/* Runs the prize tag of a boss room of this dungeon. False outside the dungeon. */
+bool GbaAlttp_RunPrizeTag(int k);
+/* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */
+bool GbaAlttp_BarrierRepels(bool *repels);
+/* The word of looked-under pots a room uses. */
+int GbaAlttp_PotsRevealedIndex(uint16 room);
+/* How long a torch burns once lit, in the engine's own counts. */
+uint8 GbaAlttp_TorchBurnTime(uint8 vanilla);
+/* True while a fade has left the room's colours black on screen. */
+bool GbaAlttp_PictureIsFadedOut(void);
+/* Puts the black picture back after a palette load, when it was black before. */
+void GbaAlttp_KeepPictureFadedOut(bool faded_out);
+/* Puts Link in the half of a palace room that a door inside the room scrolled to. */
+void GbaAlttp_LandInScrolledHalf(void);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);

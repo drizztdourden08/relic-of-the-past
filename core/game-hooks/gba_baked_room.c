@@ -221,7 +221,11 @@ static void RegisterDoors(uint16 room) {
   Dungeon_PrepDoorDrawLayer();
   for (int i = 0; doors[i] != 0xffff; i++)
     RoomData_DrawObject_Door(doors[i]);
+  /* The door pass advances the step counter of the attribute pass. A warp, a fall and a
+     staircase run that pass over the frames after this load and need it to start at zero. */
+  uint8 pass_step = overworld_map_state;
   Dungeon_LoadDoorAttribute();
+  overworld_map_state = pass_step;
 }
 
 /**
@@ -292,6 +296,7 @@ bool GbaAlttp_LoadBakedRoom(void) {
   GbaAlttp_ResetWaterRoom();
   RegisterDoors(dungeon_room_index);
   GbaAlttp_RegisterBakedStairs(dungeon_room_index);
+  GbaAlttp_RegisterRoomObjects(dungeon_room_index);
   GbaAlttp_RegisterBakedTorches(dungeon_room_index);
   return true;
 }

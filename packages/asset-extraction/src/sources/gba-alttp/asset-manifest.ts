@@ -48,6 +48,10 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceGatekeeper', description: "The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part." },
   { name: 'kGbaAlttpNameCards', description: 'Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.' },
   { name: 'kGbaAlttpRiddleQuest', description: 'Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.' },
+  { name: 'kGbaPalaceRoomObjectStreams', description: 'Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.' },
+  { name: 'kGbaPalaceRoomOverlays', description: "The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator." },
+  { name: 'kGbaPalaceHurtPitRooms', description: 'Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.' },
+  { name: 'kGbaPalaceSwordRooms', description: 'The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

@@ -2404,6 +2404,8 @@ uint16 Dungeon_GetTeleMsg(int room) {
 }
 
 bool Dungeon_IsPitThatHurtsPlayer() {
+  if (GbaAlttp_IsHurtPitRoom(dungeon_room_index))
+    return true;
   for (int i = kDungeonPitsHurtPlayer_SIZE / 2 - 1; i >= 0; i--) {
     if (kDungeonPitsHurtPlayer[i] == dungeon_room_index)
       return true;
@@ -4332,6 +4334,7 @@ void Dungeon_HandleRoomTags() {  // 81c2fd
     kDungTagroutines[dung_hdr_tag[0]](0);
     g_ram[14] = 1;
     kDungTagroutines[dung_hdr_tag[1]](1);
+    GbaAlttp_RunRoomTags();
   }
   flag_skip_call_tag_routines = 0;
 }
@@ -4620,6 +4623,8 @@ void Dung_TagRoutine_BlastWallStuff(int k) {  // 81c68c
 
 // Used for bosses
 void RoomTag_GetHeartForPrize(int k) {  // 81c709
+  if (GbaAlttp_RunPrizeTag(k))
+    return;
   static const uint8 kBossFinishedFallingItem[15] = { 0, 0, 1, 2, 0, 6, 6, 6, 6, 6, 3, 6, 6, 6, 6 };
   if (!(dung_savegame_state_bits & 0x8000))
     return;
@@ -5660,7 +5665,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (data < 0x80) {
     if (data != 8) {
       uint16 mask = 1 << index;
-      uint16 *pr = &pots_revealed_in_room[dungeon_room_index];
+      uint16 *pr = &pots_revealed_in_room[GbaAlttp_PotsRevealedIndex(dungeon_room_index)];
       if (*pr & mask)
         return;
       *pr |= mask;
@@ -6900,7 +6905,9 @@ void Dungeon_PlayMusicIfDefeated() {  // 828bd7
 }
 
 void Module07_03_OverlayChange() {  // 828c05
-  const uint8 *overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
+  const uint8 *overlay_p = GbaAlttp_GetRoomOverlay(dung_overlay_to_load);
+  if (!overlay_p)
+    overlay_p = kDungeonRoomOverlay + kDungeonRoomOverlayOffs[dung_overlay_to_load];
   Dungeon_DrawRoomOverlay(overlay_p);
   int dst_pos = 0;
   for (;;) {
@@ -8274,6 +8281,7 @@ void Module07_11_0A_ScrollCamera() {  // 82be75
 void DungeonTransition_FindSubtileLanding() {  // 82c110
   Dungeon_ResetTorchBackgroundAndPlayerInner();
   SubtileTransitionCalculateLanding();
+  GbaAlttp_LandInScrolledHalf();
   subsubmodule_index++;
   (*SaveDungInfoFor(dungeon_room_index)) |= dung_quadrants_visited;
 }

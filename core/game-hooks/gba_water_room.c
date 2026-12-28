@@ -1,10 +1,12 @@
 /* @layer core-game-hooks @kind native */
 /**
- * The water current, and the torch that stops it.
+ * The water current, and the torch that slows it.
  *
- * The cartridge marks these rooms with a layer effect of its own, which the extraction maps
- * onto this engine's flowing-water effect. Two differences: the channel runs top to bottom
- * instead of sideways, and lighting the room's torch stills the water. Returning true from the
+ * The cartridge marks these rooms with a layer effect of its own (number 8, ROM 0x080ab254),
+ * which the extraction maps onto this engine's flowing-water effect. Two differences: the
+ * channel runs top to bottom instead of sideways, and the room's torch sets its speed. With
+ * the torch out the water moves two pixels a frame, faster than anyone swims. While it burns
+ * the water moves half a pixel a frame, the base game's own rapids. Returning true from the
  * current means the vanilla sideways rapids must not also run.
  */
 #include "gba_alttp_internal.h"
@@ -82,7 +84,7 @@ bool GbaAlttp_WaterCurrentCarries(void) {
          kDeepWater = 0x08,
          kAhead = 24 };
   static const uint8 kProbeX[] = {0, 8, 15};
-  if (!g_water_room || !GbaAlttp_IsBakedRoomActive() || GbaAlttp_RoomTorchLit())
+  if (!g_water_room || !GbaAlttp_IsBakedRoomActive())
     return false;
   if (link_player_handler_state != kPlayerSwimming || link_auxiliary_state != 0)
     return false;
@@ -95,16 +97,17 @@ bool GbaAlttp_WaterCurrentCarries(void) {
 }
 
 bool GbaAlttp_ApplyWaterCurrent(void) {
-  enum { kCurrentStep = 0x100 };
+  enum { kSlowStep = 0x80,
+         kFastPixels = 2 };
   if (!GbaAlttp_IsBakedRoomActive())
     return false;
   g_water_room = true;
   dung_floor_x_vel = 0;
-  if (GbaAlttp_RoomTorchLit()) {
-    dung_floor_y_vel = 0;
+  if (!GbaAlttp_RoomTorchLit()) {
+    dung_floor_y_vel = kFastPixels;
     return true;
   }
-  int subpixel = dung_some_subpixel[1] + kCurrentStep;
+  int subpixel = dung_some_subpixel[1] + kSlowStep;
   dung_some_subpixel[1] = (uint8)subpixel;
   dung_floor_y_vel = (uint16)(subpixel >> 8);
   return true;
@@ -114,8 +117,8 @@ bool GbaAlttp_ApplyWaterCurrent(void) {
  * How long a frame of the water animation holds.
  *
  * The surface reads as moving water, not shimmering water, and it settles when the current
- * does, so the animation is part of the mechanic and not decoration. Measured off the
- * cartridge at three frames a step while the current runs; stilled water falls back to the
+ * does, so the animation is part of the mechanic and not decoration. The cartridge steps it
+ * every three frames while the torch is out (ROM 0x0812d178); slowed water falls back to the
  * engine's own water speed, which is what the rest of the game shimmers at.
  */
 uint8 GbaAlttp_AnimationPeriod(uint8 vanilla) {

@@ -56,6 +56,10 @@ enum {
   kGbaAssetGatekeeper,  // kGbaPalaceGatekeeper: The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part.
   kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.
   kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
+  kGbaAssetRoomObjectStreams,  // kGbaPalaceRoomObjectStreams: Per-room object list left beside the baked map: floor byte, layout byte, three object layers with their door words.
+  kGbaAssetRoomOverlays,  // kGbaPalaceRoomOverlays: The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator.
+  kGbaAssetHurtPitRooms,  // kGbaPalaceHurtPitRooms: Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.
+  kGbaAssetSwordRooms,  // kGbaPalaceSwordRooms: The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.
   kGbaAlttpAssetCount,
 };
 // clang-format on
