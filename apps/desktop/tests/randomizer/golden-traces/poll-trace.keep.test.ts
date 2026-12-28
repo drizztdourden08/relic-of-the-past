@@ -20,7 +20,7 @@ vi.mock('@app/game/tracker', async () => {
 });
 vi.mock('@rotp/randomizer', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  rescanShopCatchUp: (): void => undefined,
+  countedLocations: (): never[] => [],
 }));
 
 const write = (writes: Array<[number, number]>): void => {

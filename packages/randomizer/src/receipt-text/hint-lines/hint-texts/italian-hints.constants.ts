@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const ITALIAN_HINTS: HintTexts = {
   place: ['{place}. Contenuto: {item}.', '{place}: {item}.'],
+  giver: ['{place} ha questo: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, i due forzieri a ovest: {first} e {second}.', '{dungeon}, a ovest: {first}, {second}.'],
   item: ['{item}. Nascondiglio: {place}.', '{item}: {place}.'],
   owned: '{item} per {player}',

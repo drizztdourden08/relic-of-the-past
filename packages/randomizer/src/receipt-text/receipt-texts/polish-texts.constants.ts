@@ -69,6 +69,7 @@ const POLISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Teraz łuk wreszcie się przyda: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Cały czas w ukryciu: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! Kto to miał cały czas? {place}!', '{item}! Od: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

@@ -9,6 +9,7 @@ interface FireRegistryState {
   armedCheckIds: Set<string>;
   fired: Set<number>;
   firedLocationKeys: Set<LocationKey>;
+  collectedKeys: Set<LocationKey>;
   firedListeners: Set<FiredLocationListener>;
   pickupListeners: Set<FiredLocationListener>;
   nextFireId: number;

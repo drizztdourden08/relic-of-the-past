@@ -19,6 +19,6 @@ export { isHighlightMarker } from '../../receipt-text/highlight-markup/is-highli
 export { receiptLineCandidates, receiptLineTexts } from '../../receipt-text/receipt-line.type';
 export type { ChoiceReceiptLine, ReceiptLine } from '../../receipt-text/receipt-line.type';
 export { isChoiceLine } from '../../receipt-text/receipt-line.type/is-choice-line';
-export type { PageReceiptLine, PlainReceiptLine, SpeechReceiptLine } from '../../receipt-text/receipt-line.type/receipt-line.type';
+export type { PageReceiptLine, PlainReceiptLine, SpeechReceiptLine, SpeechStyle } from '../../receipt-text/receipt-line.type/receipt-line.type';
 export { clearUpgradeIcons } from '../../upgrade-icons/clear-upgrade-icons';
 export { UPGRADE_ICONS_MEMFS_PATH } from '../../upgrade-icons/upgrade-icons.constants';

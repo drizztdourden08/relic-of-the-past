@@ -8,6 +8,7 @@ interface ReceiptMessageParams {
   kind: ReceiptGrantKind;
   itemName: string;
   locationName: string;
+  fromGiver?: boolean;
   count?: ReceiptCount;
   voice?: ReceiptVoice;
 }

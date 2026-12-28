@@ -70,6 +70,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Agora o arco vale a pena: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Estava aqui esse tempo todo: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} guardou isto esse tempo todo.', '{item}! De: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

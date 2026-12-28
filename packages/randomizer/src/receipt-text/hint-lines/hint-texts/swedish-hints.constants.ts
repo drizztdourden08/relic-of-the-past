@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const SWEDISH_HINTS: HintTexts = {
   place: ['{place}. Innehåll: {item}.', '{place}: {item}.'],
+  giver: ['{place} har det här: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, de två kistorna i väster: {first} och {second}.', '{dungeon}, i väster: {first}, {second}.'],
   item: ['{item}. Gömställe: {place}.', '{item}: {place}.'],
   owned: '{item} till {player}',

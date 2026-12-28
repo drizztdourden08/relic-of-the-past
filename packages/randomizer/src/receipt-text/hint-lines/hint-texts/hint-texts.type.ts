@@ -10,6 +10,7 @@ interface OwnerTexts {
 
 interface HintTexts extends OwnerTexts {
   place: Lines;
+  giver: Lines;
   pair: Lines;
   item: Lines;
   hidden: OwnerTexts;

@@ -69,6 +69,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Nu heb je echt iets aan de boog: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Al die tijd hier verstopt: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} had het al die tijd.', '{item}! Van: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {
