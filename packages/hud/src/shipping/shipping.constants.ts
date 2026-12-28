@@ -3,6 +3,7 @@ import type { HudListName } from '../types/hud-interact';
 import type { HudNoticeKind, HudNoticeTone } from '../types/hud-notices';
 
 const REACHED_LISTS = ['items', 'bottles', 'medallions'] as const satisfies readonly HudListName[];
+const IN_TOOLS: ReadonlySet<HudListName> = new Set<HudListName>(['items', 'medallions']);
 
 const NOTICE_KINDS: readonly HudNoticeKind[] = ['item', 'check', 'connection', 'place'];
 const NOTICE_TONES: readonly HudNoticeTone[] = ['plain', 'good', 'warning', 'bad'];
@@ -23,6 +24,6 @@ const SCREEN_OF_FIELD: ReadonlyMap<string, string> = new Map([
 ]);
 
 export {
-  FIRST_PAGE, MENU_FRAME, MENU_PAGES, MENU_PANELS, NOTICES_SCREEN, NOTICE_KINDS, NOTICE_TONES, REACHED_LISTS, SAMPLE_TITLE,
-  SCREEN_OF_FIELD,
+  FIRST_PAGE, IN_TOOLS, MENU_FRAME, MENU_PAGES, MENU_PANELS, NOTICES_SCREEN, NOTICE_KINDS, NOTICE_TONES,
+  REACHED_LISTS, SAMPLE_TITLE, SCREEN_OF_FIELD,
 };

@@ -11,14 +11,21 @@ const linesOf = (slots: readonly number[], perRow: number): number[][] => {
 
 const moreGroup = (pass: ControlsPass, slots: readonly number[]): HudContainer[] => {
   if (slots.length === 0) return [];
-  const { id, suffix, metrics: { rowGap, perRow } } = pass;
-  return linesOf(slots, perRow).map((line, at) => ({
+  const { id, suffix, spec: { arrange, align = 'end' }, metrics: { rowGap, perRow } } = pass;
+  return [{
     kind: 'container',
-    id: `${id}.more-${at + 1}${suffix}`,
-    direction: 'row',
-    gap: { x: rowGap, y: 0 },
-    children: line.map((slot) => drawButton(pass, { slot, size: PLAIN_SIZE, left: 0, top: 0 })),
-  }));
+    id: `${id}.more${suffix}`,
+    direction: 'column',
+    align: arrange === 'pad' ? 'center' : align,
+    gap: { x: 0, y: rowGap },
+    children: linesOf(slots, perRow).map((line, at) => ({
+      kind: 'container',
+      id: `${id}.more-${at + 1}${suffix}`,
+      direction: 'row',
+      gap: { x: rowGap, y: 0 },
+      children: line.map((slot) => drawButton(pass, { slot, size: PLAIN_SIZE, left: 0, top: 0 })),
+    })),
+  }];
 };
 
 export { moreGroup };

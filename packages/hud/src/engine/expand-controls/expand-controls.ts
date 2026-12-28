@@ -43,12 +43,13 @@ const expandControls = (
   const face = crossGroup(pass, 'face', groups.face);
   const dpad = crossGroup(pass, 'dpad', groups.dpad);
   const isPad = spec.arrange === 'pad';
+  const { gap, rowGap } = pass.metrics;
   return {
     ...box,
     kind: 'container',
     direction: 'column',
     align: isPad ? 'center' : spec.align ?? 'end',
-    gap: { x: 0, y: pass.metrics.gap },
+    gap: { x: 0, y: isPad ? rowGap : gap },
     children: [...(isPad ? sideBySide(pass, [...dpad, ...face]) : [...face, ...dpad]), ...moreGroup(pass, groups.more)],
   };
 };

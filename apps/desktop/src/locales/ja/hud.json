@@ -312,6 +312,7 @@
   "schema.list-name.roles": "アクションと戻るボタン",
   "schema.list-name.boomerangs": "ブーメラン",
   "schema.list-name.versions": "選んだものの種類",
+  "schema.list-name.tools": "アイテムとメダル",
   "schema.list.apart": "キノコと粉を分ける",
   "schema.list.apart.note": "キノコと魔法の粉はゲームでは同じ場所を使います。オンにすると別々の場所になります。",
   "schema.bar.gap": "区切りの間隔",

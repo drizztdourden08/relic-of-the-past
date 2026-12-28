@@ -34,6 +34,7 @@ const HUD_LISTS = choicesOf<HudListName>({
   items: { key: 'hud:schema.list-name.items' },
   bottles: { key: 'hud:schema.list-name.bottles' },
   medallions: { key: 'hud:schema.list-name.medallions' },
+  tools: { key: 'hud:schema.list-name.tools' },
   swords: { key: 'hud:schema.list-name.swords' },
   shields: { key: 'hud:schema.list-name.shields' },
   mails: { key: 'hud:schema.list-name.mails' },

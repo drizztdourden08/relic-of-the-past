@@ -5148,7 +5148,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.arrows': Record<never, never>;
     'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
-    'hud-editor:layout.name.bottom-right': Record<never, never>;
     'hud-editor:layout.name.modern-stream': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
     'hud-editor:preset-bar.meta.custom': Record<never, never>;
@@ -5991,6 +5990,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.list-name.roles': Record<never, never>;
     'hud:schema.list-name.boomerangs': Record<never, never>;
     'hud:schema.list-name.versions': Record<never, never>;
+    'hud:schema.list-name.tools': Record<never, never>;
     'hud:schema.list.apart': Record<never, never>;
     'hud:schema.list.apart.note': Record<never, never>;
     'hud:schema.bar.gap': Record<never, never>;

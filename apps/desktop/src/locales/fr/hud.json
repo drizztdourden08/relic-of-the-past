@@ -312,6 +312,7 @@
   "schema.list-name.roles": "Boutons action et retour",
   "schema.list-name.boomerangs": "Boomerangs",
   "schema.list-name.versions": "Versions de la chose choisie",
+  "schema.list-name.tools": "Objets et médaillons",
   "schema.list.apart": "Champignon et poudre séparés",
   "schema.list.apart.note": "Le champignon et la poudre magique partagent une place dans le jeu. Activé, chacun a la sienne.",
   "schema.bar.gap": "espace entre morceaux",

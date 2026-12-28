@@ -312,6 +312,7 @@
   "schema.list-name.roles": "Pulsanti azione e indietro",
   "schema.list-name.boomerangs": "Boomerang",
   "schema.list-name.versions": "Versioni della cosa scelta",
+  "schema.list-name.tools": "Oggetti e medaglioni",
   "schema.list.apart": "Fungo e polvere separati",
   "schema.list.apart.note": "Il fungo e la polvere magica condividono un posto nel gioco. Se attivo, ognuno ha il suo.",
   "schema.bar.gap": "spazio tra i pezzi",

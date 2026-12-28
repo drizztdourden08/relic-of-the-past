@@ -312,6 +312,7 @@
   "schema.list-name.roles": "Botones de acción y de volver",
   "schema.list-name.boomerangs": "Bumeranes",
   "schema.list-name.versions": "Versiones de lo elegido",
+  "schema.list-name.tools": "Objetos y medallones",
   "schema.list.apart": "Seta y polvo por separado",
   "schema.list.apart.note": "La seta y el polvo mágico comparten un sitio en el juego. Activado, cada uno tiene el suyo.",
   "schema.bar.gap": "espacio entre trozos",
