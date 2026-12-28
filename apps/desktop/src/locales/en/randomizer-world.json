@@ -108,7 +108,7 @@
   "desc.goal": "What ends the seed and what it asks of you first.",
   "desc.green_clock_time": "Minutes a green clock adds or takes away.",
   "desc.heart_cap": "Hearts a lower ceiling takes out of the seed come back as rupee pickups.",
-  "desc.hints": "The telepathic tiles tell you where items are. On mixes in lines that tell nothing, Full gives only hints.",
+  "desc.hints": "The telepathic tiles and the Dark World storytellers tell you where items are. On mixes in lines that tell nothing, Full gives only hints.",
   "desc.include_npc_checks": "Rewards from characters, bosses and story events join the shuffle.",
   "desc.include_world_items": "Ledge and island items, dig and dash prizes, the tablets, the pedestal and the keys standing on dungeon floors.",
   "desc.item_power_byrna_barrier": "The blue barrier makes you invulnerable while it is up.",

@@ -2354,9 +2354,9 @@ The default story gates: the story as the game tells it. The scenes read their r
 ## packages/randomizer/src/world/telepathic-hints/
 
 - The lines the telepathic tiles tell when `hints` is `on` or `full`, drawn from the seed after the fill. The draw has its own rng stream and reads the finished placement, so no item of a seed moves. The placement carries `telepathicHints` only when the option is not `off`.
-- The counts are those of the Archipelago world without an entrance shuffle. There are 20 spots: 15 tiles, the talking tree and the four lines of the storyteller of the dark sanctuary. Five spots name what an awkward check holds, eight (`on`) or the rest (`full`) name where an item of the player is, and what is left gets a filler line that is never told twice. The sign north of the house says which mode the seed has.
+- The counts are those of the Archipelago world without an entrance shuffle. There are 20 spots: 15 tiles, the talking tree of room 0x11a and the four storytellers who ask for 20 rupees (two in room 0x10e, one each in rooms 0x112 and 0x114). Five spots name what an awkward check holds, eight (`on`) or the rest (`full`) name where an item of the player is, and what is left gets a filler line that is never told twice. The sign north of the house says which mode the seed has.
 - A hint names an item that counts for progression, a mail, or a dungeon key when that key can leave its vanilla chest. A check whose item is locked in place is told last.
-- A message id is the index of the vanilla line in the dialogue table. `telepathic_hints.c` answers that index with the line the host armed, and the vanilla index stays in RAM.
+- A message id is the index of the vanilla line in the dialogue table. `telepathic_hints.c` answers that index with the line the host armed, and the vanilla index stays in RAM. Both storytellers of room 0x10e ask for line 257 in the vendored core, where the cartridge gives the left one line 255. With hints armed the left half of the room answers with the hint of 255, so no hint is lost.
 - The option is locked in online seeds (`LOCKED_ONLINE_OPTION_KEYS`). The world package keeps listing it as not implemented, and an online game reads it as `off`: the server tells a client what its own checks hold, not where its items are in other worlds.
 
 ## packages/randomizer/src/world/update-reachable-regions.ts

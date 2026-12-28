@@ -108,7 +108,7 @@
   "desc.goal": "Vad som avslutar seeden och vad den först kräver av dig.",
   "desc.green_clock_time": "Minuter som den gröna klockan lägger till eller tar bort.",
   "desc.heart_cap": "Hjärtan som en lägre gräns tar bort ur seeden kommer tillbaka som rupier att plocka upp.",
-  "desc.hints": "De telepatiska plattorna berättar var föremål finns. På blandar in rader utan tips, Fullt ger bara tips.",
+  "desc.hints": "De telepatiska plattorna och berättarna i Mörka världen berättar var föremål finns. På blandar in rader utan tips, Fullt ger bara tips.",
   "desc.include_npc_checks": "Belöningar från karaktärer, bossar och berättelsehändelser går in i blandningen.",
   "desc.include_world_items": "Föremål på avsatser och öar, belöningar för grävning och rusning, tavlor, piedestalen och nycklar som ligger på fängelsehålornas golv.",
   "desc.item_power_byrna_barrier": "Den blå barriären gör dig oskadbar så länge den verkar.",

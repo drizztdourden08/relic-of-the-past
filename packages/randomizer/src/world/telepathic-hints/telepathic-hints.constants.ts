@@ -11,11 +11,11 @@ const TILE_MESSAGE_IDS: readonly number[] = [
   180, 181, 184, 185, 186, 187, 191, 192, 193, 194, 195, 196, 197, 198, 377,
 ];
 
-const DARK_SANCTUARY_MESSAGE_IDS: readonly number[] = [255, 257, 258, 259];
+const STORYTELLER_MESSAGE_IDS: readonly number[] = [255, 257, 258, 259];
 
 const TREE_MESSAGE_ID = 329;
 
-const HINT_MESSAGE_IDS: readonly number[] = [...TILE_MESSAGE_IDS, ...DARK_SANCTUARY_MESSAGE_IDS, TREE_MESSAGE_ID];
+const HINT_MESSAGE_IDS: readonly number[] = [...TILE_MESSAGE_IDS, ...STORYTELLER_MESSAGE_IDS, TREE_MESSAGE_ID];
 
 const HINT_SIGN_MESSAGE_ID = 59;
 
