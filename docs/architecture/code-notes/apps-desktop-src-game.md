@@ -385,9 +385,6 @@ The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camer
 - A placed rupee, bomb or arrow takes the silent line when its kind is quiet (packages/game-data/src/quiet-receipts).
 - A boss reward substitutes through the npc table like any other scripted grant, but the core must also stop reading the dungeon's own pendant or crystal bit as "reward claimed", so the prize shuffle gate is armed exactly when such a row is armed.
 - A wish pond rung is skipped here because it arms together with every other rung of both waters in one call (wish-pond-session.ts).
-- Armed shop entries are kept for rescanShopCatchUp: arming can run before the profile's SRAM is the active WRAM state (the test harness's --auto-state loads a slot into an already running module after the session armed against whatever booted), so a single check at arm time can read stale sold counters. The tracker bridge's poll loop reruns the scan on an interval, which is correct whenever the real SRAM becomes current.
-- A shelf's Nth purchase already happened when N is below its SRAM sold counter (core/game-hooks/shop_table.c). The counter survives save and reload; a purchase from an earlier session has no live fire id event left, so the persisted counter is read directly.
-- The rescan is safe to repeat: markLocationFired is a no-op on a location already marked.
 
 ## apps/desktop/src/game/randomizer-client/capacity-rung-messages.ts
 
@@ -450,7 +447,7 @@ The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camer
 - Two sources, one per row. The plan's own detection stays because it is not always the record's own: a locked capacity family's compare is rebased on its starting rung (withProgressBaseline), and only the plan knows that. A row with no plan detection reads the tracker's own completion sweep (packages/navigation/src/tracker/completed-checks-core.ts over packages/navigation/src/tracker/check-facts), which reads every mode a record can carry including the event ledger; without it a row recorded only in the ledger was logged poll blind and never reported.
 - Never both for one row: the sweep also resolves records from other records (derived-checks.ts), and a row that already reads straight from memory must not gain a second, looser way to fire.
 - A PollEntry has the session key it reports under, the record behind it when there is one, and the plan's own read when it carries one. At least one of the two answers, or the plan would not have kept the entry.
-- `baselineOnly` rows are read at a baseline only, from the tracker's completed set: an armed override whose completion the substitution seam reports live. An online baseline reports it when its server lacks it, which is a pickup made while no client was connected. A shelf slot or a pond gift has no check record, so its row carries its own location key, and the pass that settles a baseline adds the shelves the save has sold and the gifts it has taken (`spots-in-save`).
+- `baselineOnly` rows are read at a baseline only, from the tracker's completed set: an armed override whose completion the substitution seam reports live. An online baseline reports it when its server lacks it, which is a pickup made while no client was connected. A shelf slot or a pond gift has no check record, so its row carries its own location key, and each pass adds the shelves the save has sold and the gifts it has taken (`saved-locations`).
 - A baseline is asked for when a save state loads and when a file is entered from the title screen, so a purchase made offline is reported after a normal continue too.
 - The shop catch up rescan runs every tick, not once at arm time: a shelf armed before the profile's real SRAM became the active WRAM state (a test harness loading a state into an already running module) would otherwise read a stale sold counter forever.
 - A pending rebaseline is resolved on a tick, never at the load call itself: the flag words the detections read only latch into WRAM a frame after the load reasserts them, so reading immediately would see a zeroed buffer and rearm every check.
@@ -604,6 +601,16 @@ The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camer
 - The seed case carries its placement, so a caller that needs one gets it from the same answer.
 - The live question reads the session, for a surface showing the run in progress. The profile question reads the frozen config, for a surface that answers before a game is running (the home screen's per-save readout). A local randomized profile is a seed even before its placement is loaded.
 - An online session that ended (stopped, or refused with an error) is no run at all. A live online session is online even once its scouts became a placement for the Spoiler tab; an ended one is plain play, never a seed, whatever placement it left.
+
+## apps/desktop/src/game/randomizer-client/saved-locations/
+
+- A shelf sold and a pond gift taken in an earlier session have no fire id event left and no flag of their own. The save counts them (the sold counter per shelf, the throws taken per pond), and `countedLocations` in packages/randomizer/src/client/save-counters turns the counters into locations. The live game, the home page (from the battery file) and the seed check tool all read this one function.
+- The scan runs again on every poll. Arming can run before the profile's save is the active WRAM state, so a single scan at arm time can read stale counters.
+- A loaded save state or a file entered from the title starts the record again: `forgetFired` drops what this session saw, then the save is read. Locations the multiworld room holds as checked stay.
+
+## apps/desktop/src/game/randomizer-client/server-gifts/
+
+- The numbers in the item texts count what other players sent. The server sends its whole list on every connection, so the list is read from the socket, and the received index of the save says how much of it this save has taken.
 
 ## apps/desktop/src/game/randomizer-client/server-delivery/
 

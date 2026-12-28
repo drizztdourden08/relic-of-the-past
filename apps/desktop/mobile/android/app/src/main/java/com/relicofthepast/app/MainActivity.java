@@ -5,6 +5,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Display;
+import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
 
@@ -20,6 +21,9 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static final String FOCUSED_FIELD_BOTTOM = "(function(){var f=document.activeElement;"
+        + "return f?f.getBoundingClientRect().bottom+16:0;})()";
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,6 +35,7 @@ public class MainActivity extends BridgeActivity {
             webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
             // Black, not the default grey, behind the WebView (cutout, transient bars).
             webView.setBackgroundColor(Color.BLACK);
+            ((View) webView.getParent()).setBackgroundColor(Color.BLACK);
         }
 
         // Window black and system bars transparent, so the cutout and bar regions
@@ -50,6 +55,7 @@ public class MainActivity extends BridgeActivity {
         // env(safe-area-inset-*), so the cutout insets go to the web as --sai-* first.
         ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, insets) -> {
             injectSafeAreaInsets(insets);
+            keepFieldAboveKeyboard(insets);
             return WindowInsetsCompat.CONSUMED;
         });
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -109,6 +115,21 @@ public class MainActivity extends BridgeActivity {
             + "s.setProperty('--sai-bottom','" + (cut.bottom / d) + "px');"
             + "window.dispatchEvent(new Event('rotpinsets'));})();";
         webView.evaluateJavascript(js, null);
+    }
+
+    // The page keeps its size when the keyboard opens and slides up instead: in landscape the
+    // keyboard leaves too little height for the page header and the field together.
+    private void keepFieldAboveKeyboard(WindowInsetsCompat insets) {
+        final WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+        if (webView == null) return;
+        final int keyboard = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+        if (keyboard == 0) {
+            webView.setTranslationY(0);
+            return;
+        }
+        final float density = getResources().getDisplayMetrics().density;
+        webView.evaluateJavascript(FOCUSED_FIELD_BOTTOM, (bottom) ->
+            webView.setTranslationY(Math.min(0, webView.getHeight() - keyboard - Float.parseFloat(bottom) * density)));
     }
 
     // The game draws 60 frames a second. A faster panel (120 Hz) shows nothing new on the extra

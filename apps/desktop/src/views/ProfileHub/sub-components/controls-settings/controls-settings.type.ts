@@ -22,6 +22,7 @@ interface CreateProfileStoreArgs {
   profileId: string;
   latest: RefObject<LatestSettings>;
   keyboardName: string;
+  touchName: string;
 }
 
 export type { CreateProfileStoreArgs,SettingsChange, UseControlsArgs, UseProfileStoreArgs };

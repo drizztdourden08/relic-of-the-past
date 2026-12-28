@@ -4,6 +4,8 @@ import type { ItemId } from '@rotp/game-data';
 import { textOf } from '@app/shell/text-bridge';
 import { EVENT_MARK } from '@app/compounds/ChecksTracker/ChecksTracker.constants';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
+import { getCurrentInventory } from '@app/game/tracker';
+import { missingArtOf } from './missing-art-of';
 import { trackerCheckOf } from './rotp-tracker-check-of';
 import { TRACKER_EVENT_KIND } from './rotp-tracker.constants';
 import { NOTHING_HELD, SLOTS } from './rotp-tracker-art.constants';
@@ -32,7 +34,8 @@ const itemArt = (key: string): string | null => {
 const rotpArtOf = (key: string): string | null => {
   if (trackerCheckOf(key)?.kind === TRACKER_EVENT_KIND) return EVENT_MARK;
   if (!useSpriteAvailabilityStore.getState().available) return null;
-  return tierArt(key) ?? slotArt(key) ?? itemArt(key);
+  const picture = tierArt(key) ?? slotArt(key) ?? itemArt(key);
+  return picture === null || getCurrentInventory().has(key as ItemId) ? picture : missingArtOf(picture);
 };
 
 export { rotpArtOf };

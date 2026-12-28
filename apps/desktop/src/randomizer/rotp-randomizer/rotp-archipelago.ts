@@ -16,6 +16,7 @@ import { rotpApOnSwap } from './rotp-ap-on-swap';
 import { rotpApReceivedAction } from './rotp-ap-received-action';
 import { rotpApReceivedOrder } from './rotp-ap-received-order';
 import { rotpApSlot } from './rotp-ap-slot';
+import { rotpApSocket } from './rotp-ap-socket';
 
 const rotpArchipelago: ArchipelagoGame<Placement, DeliveryAction> = {
   name: AP_GAME,
@@ -34,6 +35,7 @@ const rotpArchipelago: ArchipelagoGame<Placement, DeliveryAction> = {
   markCollected: rotpApMarkCollected,
   arm: rotpApArm,
   disarm: rotpApDisarm,
+  createSocket: rotpApSocket,
   ...rotpApGate,
 };
 

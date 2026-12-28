@@ -1,8 +1,10 @@
 /* @layer shared-hud @kind logic */
 import type { PlacedNode } from '../../engine/engine.type';
+import type { Rect } from '../../layouts/geometry.type';
 import type { HudPanel } from '../../types/hud-menu';
 import { groundOf } from '../moment';
 import { panelRoot, takesFocus } from '../panels';
+import { anchorOf } from './anchor-of';
 import { layScreen } from './lay-screen';
 import type { PanelPass } from './lay-panel.type';
 import { placeBeside } from './place-beside';
@@ -11,10 +13,11 @@ import type { HudMenuFrame } from '../menu-view.type';
 import type { MenuMoment } from '../moment.type';
 
 const drawPanel = (panel: HudPanel, { page, input }: PanelPass) => (moment: MenuMoment): PlacedNode[] => {
-  const { at } = panel;
-  const from = moment.opened?.at ?? page.view.focused;
-  const anchor = page.placed.find(({ id }) => id === from)?.rect;
-  return at && anchor ? placeBeside({ ...panel, at }, anchor, moment, input) : placeRoot(panelRoot(panel), moment, input);
+  const { at, outside } = panel;
+  const rectOf = (wanted: string | null | undefined): Rect | undefined => page.placed.find(({ id }) => id === wanted)?.rect;
+  const cell = rectOf(moment.opened?.at ?? page.view.focused);
+  if (!at || !cell) return placeRoot(panelRoot(panel), moment, input);
+  return placeBeside({ ...panel, at }, anchorOf(at, cell, rectOf(outside)), moment, input);
 };
 
 const layPanel = (panel: HudPanel, pass: PanelPass): HudMenuFrame => {

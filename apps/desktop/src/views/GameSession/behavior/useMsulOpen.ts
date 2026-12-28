@@ -19,7 +19,7 @@ const importPack = async (filePath: string, onFailed: (problem: PackFileProblem)
   log.app(`[MSU] Opening pack file ${filePath}`);
   try {
     const buffer = await readPack(filePath);
-    const result = await installMsulFile(new Uint8Array(buffer), stemOf(filePath));
+    const result = await installMsulFile(new Blob([buffer]), stemOf(filePath));
     log.app(`[MSU] Imported "${result.pack}" with ${result.fileCount} files and ${result.trackCount} slots`);
   } catch (err) {
     log.error(`[MSU] Could not import that pack: ${err instanceof Error ? err.message : String(err)}`);

@@ -52,6 +52,7 @@ interface FlavourTexts {
   progressive: ClosingFlavour;
   quiver: PlainFlavour;
   standard: PlainFlavour;
+  giver: PlainFlavour;
 }
 
 interface CapacityTexts {

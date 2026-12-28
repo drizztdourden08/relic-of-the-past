@@ -19,9 +19,9 @@ import type { HudMenuStep, HudPlainEffect } from '../menu-event.type';
 import type { PressStep } from '../moment.type';
 import type { Handlers } from './act.type';
 
-const plain = ({ do: effect }: { do: HudPlainEffect }, { moment }: PressStep): HudMenuStep => (
-  { state: moment.state, effect: { do: effect } }
-);
+const plain = (
+  { do: effect, close = false }: { do: HudPlainEffect; close?: boolean }, { moment: { state } }: PressStep,
+): HudMenuStep => ({ state: close ? leave(state).state : state, effect: { do: effect } });
 
 const HANDLERS: Handlers = {
   page: ({ to }, { moment }) => {

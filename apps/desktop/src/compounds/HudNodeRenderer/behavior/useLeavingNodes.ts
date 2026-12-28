@@ -18,7 +18,9 @@ const useLeavingNodes = (
 
   useLayoutEffect(() => {
     const here = new Set(nodes.map(({ id }) => id));
-    const gone = still ? [] : before.current.filter(({ placed, context }) => !here.has(placed.id) && context.move?.exit);
+    const gone = still ? [] : before.current.filter(({ placed, context: { move } }) => (
+      !here.has(placed.id) && move?.exit && !here.has(move.owner)
+    ));
     before.current = nodes.map((placed) => ({ placed, context: contextOf(placed) }));
     if (gone.length === 0) return;
     setGhosts((prev) => [...prev, ...gone]);

@@ -12,5 +12,5 @@ export type {
   HandArea, HandAreaQuery, HandExit, HandExitState, HandExitTarget, HandScreen, OutdoorView, WalkDirection, WorldPoint,
 } from './hand-play.type';
 export type { ObstacleFinder, ObstacleView, TileThing, WayBlocker } from './obstacles/obstacles.type';
-export type { FloorSwitch, RoomFacts } from './room/room.type';
+export type { FloorSwitch, RoomFacts, RoomTorch } from './room/room.type';
 export type { NearNode, NodeTest, WalkGround, WalkRoutes, WalkStep } from './routes/walk-routes.type';

@@ -309,16 +309,7 @@ int GameHook_PrizeCutscenePalaceX2(int vanilla_x2);
 
 bool GameHook_DungeonHoldsCrystal(void);
 
-// ─── Crystal scene (crystal_scene.c) ───
-int GameHook_CrystalCutsceneSlot(int vanilla_slot);
-void GameHook_PlaceCrystalScene(int maiden);
-void GameHook_ForeignSceneEnds(void);
-
-// ─── Prize marks of the world map (map_prize_marks.c) ───
-int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
-bool GameHook_PalacePrizeTaken(int palace);
-bool GameHook_MapMarkDone(int mark, bool vanilla_done);
-bool GameHook_MapMarkIsNumber(int *spr, uint8 *flags, uint8 *ch, bool vanilla_number);
+#include "prize_scene.h"
 
 // ─── Fairy proximity (fairy_proximity.c) ───
 
@@ -798,7 +789,7 @@ void GameHook_PlayerMapHeadDrawn(int slot);
 // colors, and re-lands a custom sheet's bank for the form the player is in.
 void GameHook_MapClosed(void);
 
-void GameHook_TurnDashEnds(void);
+#include "bunny_state.h"
 
 // ─── Hide Space Beyond Walls (hide_space_beyond_walls.c) ───
 

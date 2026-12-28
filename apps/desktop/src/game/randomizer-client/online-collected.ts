@@ -2,8 +2,7 @@
 import { pollRoomFlags } from '../tracker';
 import { addCollectedChecks } from '@rotp/navigation';
 import { suppressLocationReport } from './location-poller';
-import { markLocationFired } from './override-fire-registry';
-import { checkIdOfLocation } from '@rotp/randomizer';
+import { checkIdOfLocation, markLocationCollected } from '@rotp/randomizer';
 import type { CheckId } from '@rotp/game-data';
 import type { LocationKey } from '@rotp/randomizer';
 
@@ -12,7 +11,7 @@ const markCollected = (keys: readonly LocationKey[]): void => {
   for (const key of keys) {
     suppressLocationReport(key);
     const checkId = checkIdOfLocation(key);
-    if (checkId === undefined) markLocationFired(key);
+    if (checkId === undefined) markLocationCollected(key);
     else checkIds.push(checkId);
   }
   if (addCollectedChecks(checkIds)) pollRoomFlags(true);

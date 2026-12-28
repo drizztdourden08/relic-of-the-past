@@ -10,7 +10,6 @@ import { armSessionFromPlacement } from '@app/game/randomizer-client/session-sta
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
 import { rotpApForeignHooks } from './rotp-ap-foreign';
-import { pollEntriesOfPlan } from './poll-entries-of-plan';
 import { rotpApGrantedInWorld } from './rotp-ap-granted-in-world';
 
 const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
@@ -22,15 +21,14 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
       return { ok: false, refusal: `${armed.plan.errors.length} plan errors`, counts: { ...armed.plan.counts } };
     }
     suppressSink.current = ctx.suppress;
-    const seed = armedSeedOf(armed);
     if (ctx.foreign === undefined) {
       localStats.current = armed.plan.counts;
       logLocalArmed(armed.plan.counts);
-      return { ok: true, armed: seed };
+      return { ok: true, armed: armedSeedOf(armed) };
     }
     scoutedTextsState.active = armed.receiptTexts;
-    const polled = [...(seed.polled ?? []), ...pollEntriesOfPlan(baselineEntriesOf(armed.plan))];
-    return { ok: true, armed: { ...seed, polled, serverGrants: rotpApGrantedInWorld(armed.plan) } };
+    const seed = armedSeedOf({ ...armed, pollEntries: [...armed.pollEntries, ...baselineEntriesOf(armed.plan)] });
+    return { ok: true, armed: { ...seed, serverGrants: rotpApGrantedInWorld(armed.plan) } };
   },
   revert: disarmSession,
 };

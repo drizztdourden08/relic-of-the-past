@@ -3,36 +3,36 @@
     {
       "slot": 0,
       "name": "AAAAAA",
-      "taken": 48,
+      "taken": 47,
       "available": 3,
-      "left": 548,
-      "total": 599
+      "left": 265,
+      "total": 315
     },
     {
       "slot": 2,
       "name": "AAAAAA",
-      "taken": 268,
-      "available": 39,
-      "left": 292,
-      "total": 599
+      "taken": 222,
+      "available": 63,
+      "left": 30,
+      "total": 315
     }
   ],
   "normal": [
     {
       "slot": 0,
       "name": "AAAAAA",
-      "taken": 79,
+      "taken": 72,
       "available": 5,
-      "left": 515,
-      "total": 599
+      "left": 178,
+      "total": 255
     },
     {
       "slot": 1,
       "name": "AAAAAA",
-      "taken": 23,
+      "taken": 22,
       "available": 5,
-      "left": 571,
-      "total": 599
+      "left": 228,
+      "total": 255
     }
   ],
   "online": null,

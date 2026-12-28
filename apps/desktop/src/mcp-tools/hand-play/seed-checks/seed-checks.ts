@@ -2,9 +2,9 @@
 import type { DevCore } from '@rotp/game-core';
 import { all } from '@rotp/game-data';
 import { getCurrentInventory, readCompletedChecks, trackerCheckRecords, trackerStatuses } from '@rotp/navigation';
+import { countedLocations, liveSaveCounters } from '@rotp/randomizer';
 import type { Placement } from '@rotp/randomizer';
 import { firedLocations } from '@app/game/randomizer-client';
-import { spotsInSave } from '@app/game/randomizer-client/spots-in-save';
 import { EVENT_KIND, STATE_OF } from './seed-checks.constants';
 import type { SeedCheck, SeedCheckState, SeedShelf } from './seed-checks.type';
 import { seedShelves } from './seed-shelves';
@@ -24,7 +24,7 @@ const seedChecks = (core: DevCore, placement: Placement): SeedCheck[] | null => 
     checks: records,
     inventory: getCurrentInventory(),
     completed,
-    fired: new Set([...firedLocations(), ...spotsInSave(core, placement)]),
+    fired: new Set([...firedLocations(), ...countedLocations(liveSaveCounters(core), placement)]),
   });
   const areas: ReadonlyMap<string, string> = new Map(all('region').map(({ id, name }) => [id, name] as const));
   const regions = new Map(all('check').flatMap(({ id, name, regionId }) => [[id, regionId], [stemOf(name), regionId]] as const));

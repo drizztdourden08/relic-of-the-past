@@ -62,6 +62,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Ora l\'arco serve a qualcosa: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Era qui fin dall\'inizio: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} ce l\'aveva fin dall\'inizio.', '{item}! Da: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {
