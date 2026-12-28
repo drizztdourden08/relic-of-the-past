@@ -31,10 +31,19 @@ void GameHook_ReplaceRun(int kind, int id, void (*run)(void));
 // Frame end (GameHook_ModuleFrameEnd): a frame in which no cast member drew drops the old tags.
 void GameHook_ReplaceFrameEnd(void);
 
+// Items (sprite_replace_items.c). The hold-up draw just wrote the entries |from|..|to| as receipt |item|;
+// a world draw wrote them for the assigned grant |grant|; or a hook drew them as receipt |item|, or as a
+// picture no pack replaces when |item| is -1. A pack that casts the item redraws them.
+void GameHook_ReplaceHoldUpOam(uint8 item, const OamEnt *from, const OamEnt *to);
+void GameHook_ReplaceWorldItemOam(uint8 grant, const OamEnt *from, const OamEnt *to);
+void GameHook_ReplaceItemOam(int item, const OamEnt *from, const OamEnt *to);
+
 // Before a frame is drawn (ZeldaDrawPpuFrame): turns the tags into the PPU's per-slot cells and banks,
-// and fills the banks from the colors on screen so fades carry over. Leaves the PPU untouched when
-// nothing is tagged.
+// and fills the banks from the colors on screen so fades carry over; and puts a pack's items on the HUD
+// layer. Leaves the PPU untouched when nothing is tagged and no such item is on that layer.
 struct Ppu;
-void GameHook_ReplaceHandOver(struct Ppu *ppu);
+void GameHook_ReplaceHandOver(struct Ppu *ppu, uint32 render_flags);
+// After the draw: puts back the HUD tiles the hand-over blanked.
+void GameHook_ReplaceDrawEnd(struct Ppu *ppu);
 
 #endif  // GAME_HOOKS_SPRITE_REPLACE_H

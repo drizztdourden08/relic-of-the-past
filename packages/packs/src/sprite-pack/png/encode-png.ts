@@ -1,14 +1,8 @@
 /* @layer shared-storage @kind logic */
 import { crc32 } from './crc32';
-import { PNG_CHUNK_FRAME, PNG_COLOR, PNG_DEPTH, PNG_HEADER_BYTES, PNG_MARK } from './png.constants';
+import { DATA_AT, PNG_CHUNK_FRAME, PNG_COLOR, PNG_DEPTH, PNG_HEADER_BYTES, PNG_MARK, RGBA, TYPE_AT } from './png.constants';
 import type { RgbaPicture } from './png.type';
 import { storedZlib } from './stored-zlib';
-
-const RGBA = 4;
-
-const TYPE_AT = 4;
-
-const DATA_AT = 8;
 
 const chunk = (type: string, data: Uint8Array): Uint8Array => {
   const out = new Uint8Array(PNG_CHUNK_FRAME + data.length);

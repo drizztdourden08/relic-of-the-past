@@ -91,6 +91,7 @@ void ppu_reset(Ppu* ppu) {
   memset(ppu->oamReplaceBank, kPpuReplaceNone, sizeof(ppu->oamReplaceBank));
   memset(ppu->oamReplaceCell, 0, sizeof(ppu->oamReplaceCell));
   ppu->replaceActive = false;
+  ppu->replaceIconCount = 0;
   ppu->oamAdr = 0;
   ppu->oamSecondWrite = false;
   ppu->oamBuffer = 0;
@@ -830,6 +831,12 @@ static void PpuDrawBackground_2bpp_mosaic(Ppu *ppu, int y, bool sub, uint layer,
 #define ZBUF_IS_REPLACED(z) (((z) & (ZBUF_PLAYER_LAYER_BIT | 0x80)) == ZBUF_PLAYER_LAYER_BIT)
 #define ZBUF_REPLACE(bank, highRow) (ZBUF_PLAYER_LAYER_BIT | (((bank) & 4) << 6) | (((bank) & 3) << 4) | ((highRow) ? ZBUF_REPLACE_HIGH_ROW : 0))
 
+// A replaced item picture on the HUD layer is marked the same way and told from a replaced sprite by bit 10,
+// which both sprite layer types (4 and 6) have and BG3's (2) has not. It has no row to remember, so bits 4-6
+// and 8 all count its bank.
+#define ZBUF_SPRITE_LAYER_BIT 0x400
+#define ZBUF_REPLACE_ICON(bank) (0xf200 | ZBUF_PLAYER_LAYER_BIT | (((bank) & 8) << 5) | (((bank) & 7) << 4))
+
 // CGRAM entry a z-buffer value resolves to. The player reads its private bank by color index alone, so it
 // keeps the sheet's colors whichever hardware palette its OAM entry happens to name — including palette 0,
 // where the translucency swap parks the player in rooms with a see-through layer. A foreign icon reads its
@@ -837,6 +844,8 @@ static void PpuDrawBackground_2bpp_mosaic(Ppu *ppu, int y, bool sub, uint layer,
 static inline uint32 ZbufToCgram(PpuZbufType z) {
   if (!(z & ZBUF_PLAYER_LAYER_BIT))
     return z & 0xff;
+  if (!(z & (0x80 | ZBUF_SPRITE_LAYER_BIT)))
+    return kPpuReplaceIconPalBase + (z & 0x7f) + ((z & ZBUF_FOREIGN_ICON_BIT) >> 1);
   if (!(z & 0x80))
     return kPpuReplacePalBase + (z & 0x3f) + ((z & ZBUF_FOREIGN_ICON_BIT) >> 2);
   return ((z & ZBUF_FOREIGN_ICON_BIT) ? kPpuForeignIconPalBase : kPpuPlayerPalBase) | (z & 0xf);
@@ -845,6 +854,41 @@ static inline uint32 ZbufToCgram(PpuZbufType z) {
 // True for a sprite pixel from one of the rows 0-3, which never takes part in color math.
 static inline bool ZbufSpriteLowRow(PpuZbufType z) {
   return ZBUF_IS_REPLACED(z) ? !(z & ZBUF_REPLACE_HIGH_ROW) : (z & 0xff) < 0xc0;
+}
+
+// The replaced item pictures of the HUD layer (sprite_replace_icons.c), over the BG3 line just drawn. The hand-over
+// blanked the game's own tiles under them. They move with BG3's scroll, end at its windows and take its top
+// priority, as the tiles they stand for do.
+static void PpuDrawReplacedIcons(Ppu *ppu, uint y, bool sub) {
+  enum { kLayer = 2 };
+  if (!IS_SCREEN_ENABLED(ppu, sub, kLayer))
+    return;
+  PpuWindows win;
+  IS_SCREEN_WINDOWED(ppu, sub, kLayer) ? PpuWindows_Calc(&win, ppu, kLayer) : PpuWindows_Clear(&win, ppu, kLayer);
+  const BgLayer *bg = &ppu->bgLayer[kLayer];
+  const int wide = bg->tilemapWider ? 512 : 256, high = bg->tilemapHigher ? 512 : 256;
+  for (int i = 0; i < ppu->replaceIconCount; i++) {
+    const struct PpuReplaceIcon *icon = &ppu->replaceIcon[i];
+    int row = (int)((y + bg->vScroll) & (high - 1)) - icon->y;
+    if (row < 0 || row >= 8)
+      continue;
+    const uint32 plane = icon->cell[row] | (uint32)icon->cell[row + 8] << 16;
+    for (int left = (icon->x - bg->hScroll) & (wide - 1); left > -8; left -= wide) {
+      for (size_t windex = 0; windex < win.nr; windex++) {
+        if (win.bits & (1 << windex))
+          continue;
+        int from = IntMax(left, win.edges[windex]), to = IntMin(left + 8, win.edges[windex + 1]);
+        for (int x = from; x < to; x++) {
+          int shift = 7 - (x - left);
+          int pixel = (plane >> shift & 1) | (plane >> (shift + 7) & 2) | (plane >> (shift + 14) & 4) | (plane >> (shift + 21) & 8);
+          PpuZbufType *dst = &ppu->bgBuffers[sub].data[x + kPpuExtraLeftRight];
+          PpuZbufType z = ZBUF_REPLACE_ICON(icon->bank) + pixel;
+          if (pixel && z > *dst)
+            *dst = z;
+        }
+      }
+    }
+  }
 }
 
 static void PpuDrawSprites(Ppu *ppu, uint y, uint sub, bool clear_backdrop) {
@@ -1129,6 +1173,8 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
         PpuDrawBackground_2bpp_mosaic(ppu, y, sub, 2, 0xf200, 0x1200);
       else
         PpuDrawBackground_2bpp(ppu, y, sub, 2, 0xf200, 0x1200);
+      if (ppu->replaceIconCount)
+        PpuDrawReplacedIcons(ppu, y, sub);
     }
   } else {
     // mode 7

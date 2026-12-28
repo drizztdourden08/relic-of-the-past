@@ -15,10 +15,10 @@ const prepareGameSprites = async (choice: SpritePackChoice): Promise<GameSprites
   try {
     const packs = await readSpritePacks(choice.packIds);
     const art = await romTargetArt(choice.romFile, targetsOfPacks(packs));
-    const { table, patches, used, refusals } = await buildGameSprites({ packs, art });
+    const { table, patches, items, used, refusals } = await buildGameSprites({ packs, art });
     logRefusals(refusals);
     log.app(`[SpritePacks] ${packs.length} packs on, ${used.length} sprites replaced, ${patches.length} rooms changed`);
-    return { key, table, patches };
+    return { key, table, patches, items };
   } catch (err) {
     log.error(`[SpritePacks] The sprite packs could not be prepared: ${err instanceof Error ? err.message : err}`);
     return { ...NO_SPRITES, key };

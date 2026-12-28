@@ -1,16 +1,15 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const BLACKSMITHS: SpriteTargetRecord = {
+const BLACKSMITHS: PersonTargetSpec = {
   id: 'target-blacksmiths',
   name: 'Blacksmiths',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x1a },
   ],
-  cells: [
-    ...sheetCells(77, 'row4', { big: [0x140, 0x142, 0x144, 0x160, 0x162, 0x164] }),
+  sheets: [
+    { sheet: 77, palette: 'row4', big: [0x140, 0x142, 0x144, 0x160, 0x162, 0x164] },
   ],
   palettes: [
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },

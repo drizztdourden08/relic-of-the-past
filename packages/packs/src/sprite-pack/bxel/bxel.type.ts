@@ -1,7 +1,7 @@
 /* @layer shared-storage @kind types */
 import type { SpriteTargetRecord } from '@rotp/game-data';
 import type { PictureLayout } from '../picture/picture.type';
-import type { BxelLink, BxelReturn } from './bxel-link.type';
+import type { BxelLink, BxelRefusalReason, BxelReturn } from './bxel-link.type';
 
 type BxelArt = { cells: Readonly<Record<string, Uint8Array>>; palettes: Readonly<Record<string, readonly string[]>> };
 
@@ -36,7 +36,21 @@ type ReadBxel = {
 
 type PixelWrite = { cell: string; index: number; value: number };
 
+type SlotPicture = { target: SpriteTargetRecord; layout: PictureLayout; cells: BxelArt['cells']; spans: readonly SlotSpan[] };
+
+type FrameSlots = { slots: Int16Array } | { reason: BxelRefusalReason };
+
+type FrameRequest = { file: ReadBxel; frameId: string; layout: PictureLayout; slotOf: ReadonlyMap<number, number> };
+
+type ChangedPicture = {
+  sprite: BxelSprite;
+  spans: readonly SlotSpan[];
+  layout: PictureLayout;
+  before: ArrayLike<number>;
+  after: ArrayLike<number>;
+};
+
 export type {
-  BxelArt, BxelEntries, BxelPicture, BxelSent, BxelSprite, BxelStep, BxelTag, BxelTaken, PixelWrite, ReadBxel, ReadFrame,
-  ReadSprite, ReadSwatch, SlotSpan,
+  BxelArt, BxelEntries, BxelPicture, BxelSent, BxelSprite, BxelStep, BxelTag, BxelTaken, ChangedPicture, FrameRequest,
+  FrameSlots, PixelWrite, ReadBxel, ReadFrame, ReadSprite, ReadSwatch, SlotPicture, SlotSpan,
 };

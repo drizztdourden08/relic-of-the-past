@@ -1,16 +1,15 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const SAHASRAHLA: SpriteTargetRecord = {
+const SAHASRAHLA: PersonTargetSpec = {
   id: 'target-sahasrahla',
   name: 'Sahasrahla',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x16, when: { screen: ['screen-209'] } },
   ],
-  cells: [
-    ...sheetCells(76, 'row6', { big: [0x1a0, 0x1a2, 0x1a4] }),
+  sheets: [
+    { sheet: 76, palette: 'row6', big: [0x1a0, 0x1a2, 0x1a4] },
   ],
   palettes: [
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteAux1', first: 70, count: 7, at: 1 } },

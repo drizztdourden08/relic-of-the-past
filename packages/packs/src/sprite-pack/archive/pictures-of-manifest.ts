@@ -1,8 +1,7 @@
 /* @layer shared-storage @kind logic */
 import type { SpritePackManifest } from '@rotp/hub-contracts';
 import { SpritePackError } from '../problem/sprite-pack-error';
-
-type ManifestPictures = { sheets: string[]; previews: string[] };
+import type { ManifestPictures } from './sprite-archive.type';
 
 const picturesOfManifest = ({ replacements, previews }: SpritePackManifest): ManifestPictures => {
   const sheets = new Set(replacements.flatMap(({ sheet }) => (sheet === undefined ? [] : [sheet])));

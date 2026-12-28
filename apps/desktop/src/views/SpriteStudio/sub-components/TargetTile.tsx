@@ -6,7 +6,7 @@ import { TargetCard } from '@app/compounds/TargetCard';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
 import { pictureCount } from '../behavior/picture-count';
-import { placeNames } from '../behavior/place-names';
+import { useEntryPlaces } from '../behavior/useEntryPlaces';
 import { ArtPicture } from './ArtPicture';
 import type { TargetTileProps } from './TargetTile.type';
 
@@ -15,7 +15,7 @@ const TargetTile = ({ entry, pack, game, building, selected, onSelect }: TargetT
   const { target, name } = entry;
   const replaced = entryInPack(entry, pack);
   const replacement = pack?.replacements.find((candidate) => candidate.target === entry.id);
-  const places = useMemo(() => placeNames(entry.screens).length, [entry.screens]);
+  const places = useEntryPlaces(entry).length;
   const art = useMemo(() => (game && replacement ? mergedArt(game, replacement) : undefined), [game, replacement]);
   const labels = { game: t('views-sprite-studio:art.game', { name }), new: t('views-sprite-studio:art.new', { name }) };
   const detail = target

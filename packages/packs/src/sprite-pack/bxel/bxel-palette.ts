@@ -1,10 +1,8 @@
 /* @layer shared-storage @kind logic */
 import { bxelId } from './bxel-id';
 import type { BxelLinkPalette } from './bxel-link.type';
-import { BXEL_PALETTE_CAP } from './bxel.constants';
+import { BXEL_PALETTE_CAP, NO_COLOR } from './bxel.constants';
 import type { BxelArt, SlotSpan } from './bxel.type';
-
-const NO_COLOR = '#000000';
 
 const bxelPalette = (name: string, palettes: BxelArt['palettes'], spans: readonly SlotSpan[]) => {
   const links: BxelLinkPalette[] = spans.map(({ palette, first, count }) => ({

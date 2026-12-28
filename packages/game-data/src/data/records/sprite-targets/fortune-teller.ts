@@ -1,17 +1,16 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const FORTUNE_TELLER: SpriteTargetRecord = {
+const FORTUNE_TELLER: PersonTargetSpec = {
   id: 'target-fortune-teller',
   name: 'Fortune Teller',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x31 },
   ],
-  cells: [
-    ...sheetCells(75, 'row6', { big: [0x10a, 0x10c], small: [0x12a, 0x12c] }),
-    ...sheetCells(77, 'row6', { big: [0x166, 0x168] }),
+  sheets: [
+    { sheet: 75, palette: 'row6', big: [0x10a, 0x10c], small: [0x12a, 0x12c] },
+    { sheet: 77, palette: 'row6', big: [0x166, 0x168] },
   ],
   palettes: [
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteAux1', first: 119, count: 7, at: 1 } },

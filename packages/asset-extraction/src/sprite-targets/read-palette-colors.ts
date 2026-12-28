@@ -2,8 +2,7 @@
 import { snesToRgba } from '../graphics/palette';
 import type { SpriteSource } from '../item-sprites/sources';
 import type { PaletteSource } from './palette-source.type';
-
-const HEX = 16;
+import { HEX } from './sprite-cell.constants';
 
 const colorHex = (word: number): string => {
   const [red, green, blue] = snesToRgba(word);

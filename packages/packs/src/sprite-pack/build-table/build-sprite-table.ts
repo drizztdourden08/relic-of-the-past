@@ -4,11 +4,14 @@ import { checkSpritePack } from '../check/check-sprite-pack';
 import type { CheckedSprite, SpriteRefusal } from '../check/sprite-check.type';
 import type { BuiltSpriteTable, SpriteTableInput } from './build-table.type';
 import { castsOfTarget } from './casts-of-target';
+import { iconsOfItems } from './items/icons-of-items';
+import { itemArtOf } from './items/item-art-of';
 import { placeOfScreen } from './place-of-screen';
 import { rowsOfSprite } from './rows-of-sprite';
+import { shownCells } from './shown-cells';
 
 const buildSpriteTable = async (input: SpriteTableInput): Promise<BuiltSpriteTable> => {
-  const { packs, targets, gamePalettes, placeOf = placeOfScreen, draft } = input;
+  const { packs, targets, gamePalettes, gameCells, placeOf = placeOfScreen, draft } = input;
   const winners = new Map<string, CheckedSprite>();
   const refusals: SpriteRefusal[] = [];
   for (const { packId, content } of packs) {
@@ -17,15 +20,17 @@ const buildSpriteTable = async (input: SpriteTableInput): Promise<BuiltSpriteTab
     for (const sprite of check.sprites) if (!winners.has(sprite.target.id)) winners.set(sprite.target.id, sprite);
   }
 
-  const table: SpriteTable = { casts: [], cells: [], palettes: [] };
+  const table: SpriteTable = { casts: [], cells: [], palettes: [], icons: [] };
   [...winners.values()].forEach((sprite, target) => {
-    const rows = rowsOfSprite(sprite, target);
+    const rows = rowsOfSprite(sprite, shownCells(sprite, gameCells), target);
     table.casts.push(...castsOfTarget(sprite.target, target, placeOf));
     table.cells.push(...rows.cells);
     table.palettes.push(...rows.palettes);
   });
+  const items = [...winners.values()].flatMap((sprite) => itemArtOf(sprite, { gameCells, gamePalettes }));
+  table.icons.push(...iconsOfItems(items));
   const used = [...winners.values()].map(({ target, packId, credit }) => ({ target: target.id, packId, credit }));
-  return { table, used, refusals };
+  return { table, used, items, refusals };
 };
 
 export { buildSpriteTable };

@@ -1,9 +1,7 @@
 /* @layer shared-storage @kind logic */
 import type { SpriteTableCast } from '@rotp/game-core';
 import type { CastCondition, SpriteTargetRecord, TargetCast } from '@rotp/game-data';
-import type { PlaceOfScreen } from './build-table.type';
-
-type Slot = Pick<SpriteTableCast, 'kind' | 'id' | 'target'>;
+import type { PlaceOfScreen, Slot } from './build-table.type';
 
 const spriteCasts = (slot: Slot, when: CastCondition | undefined, placeOf: PlaceOfScreen): SpriteTableCast[] => {
   const base = when?.subtype === undefined ? slot : { ...slot, subtype: when.subtype };

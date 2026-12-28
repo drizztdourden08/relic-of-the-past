@@ -4,4 +4,6 @@ type SpriteArchive = {
   read: (name: string) => Promise<Uint8Array | null>;
 };
 
-export type { SpriteArchive };
+type ManifestPictures = { sheets: string[]; previews: string[] };
+
+export type { ManifestPictures, SpriteArchive };

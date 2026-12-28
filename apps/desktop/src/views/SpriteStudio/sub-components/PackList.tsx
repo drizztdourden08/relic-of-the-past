@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { ConfirmIconButton, ItemList } from '@drizztdourden08/tessera/composites';
-import { Button, Callout, Flex, Icon, IconButton, Stack, Text, Toggle } from '@drizztdourden08/tessera/primitives';
+import { ItemList } from '@drizztdourden08/tessera/composites';
+import { Button, Callout, Icon, Stack, Text, Toggle } from '@drizztdourden08/tessera/primitives';
 import { packSize } from '../behavior/pack-size';
 import type { StudioPack } from '../SpriteStudio.type';
 import type { PackListProps } from './PackList.type';
+import { PackOrder } from './PackOrder';
 
 const stateKey = (pack: StudioPack) => {
   if (!pack.on) return 'views-sprite-studio:packs.state.off' as const;
@@ -58,25 +59,7 @@ const PackList = ({ packs, selectedId, onSelect, onCreate, onMove, onToggle, onR
       <Callout
         tone="info"
         variant="footnote"
-        action={chosen && (
-          <Flex gap="2xs">
-            <IconButton size="sm" variant="ghost" disabled={packs[0] === chosen} label={t('views-sprite-studio:packs.moveUp', { name: chosen.name })} onClick={() => onMove(chosen.id, -1)}>
-              <Icon name="arrow-up" />
-            </IconButton>
-            <IconButton size="sm" variant="ghost" disabled={packs.at(-1) === chosen} label={t('views-sprite-studio:packs.moveDown', { name: chosen.name })} onClick={() => onMove(chosen.id, 1)}>
-              <Icon name="arrow-down" />
-            </IconButton>
-            <ConfirmIconButton
-              key={chosen.id}
-              size="sm"
-              icon={<Icon name="trash-2" />}
-              label={t('views-sprite-studio:previews.remove', { name: chosen.name })}
-              confirmLabel={t('hud-editor:palette.remove-confirm')}
-              cancelLabel={t('hud-editor:palette.keep')}
-              onConfirm={() => onRemove(chosen.id)}
-            />
-          </Flex>
-        )}
+        action={chosen && <PackOrder packs={packs} chosen={chosen} onMove={onMove} onRemove={onRemove} />}
       >
         {t('views-sprite-studio:packs.orderNote')}
       </Callout>

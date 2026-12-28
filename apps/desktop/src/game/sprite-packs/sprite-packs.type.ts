@@ -2,7 +2,7 @@
 import type { ExtractedTarget } from '@rotp/asset-extraction';
 import type { SpriteTable } from '@rotp/game-core';
 import type { RoomPatchRecord } from '@rotp/game-data';
-import type { OrderedSpritePack, SpriteRefusal, TableSprite } from '@rotp/packs';
+import type { ItemArt, OrderedSpritePack, SpriteRefusal, TableSprite } from '@rotp/packs';
 
 type TargetArtMap = ReadonlyMap<string, ExtractedTarget>;
 
@@ -12,10 +12,11 @@ type BuiltGameSprites = {
   table: SpriteTable;
   patches: RoomPatchRecord[];
   used: TableSprite[];
+  items: ItemArt[];
   refusals: SpriteRefusal[];
 };
 
-type GameSprites = Pick<BuiltGameSprites, 'table' | 'patches'> & { key: string };
+type GameSprites = Pick<BuiltGameSprites, 'table' | 'patches' | 'items'> & { key: string };
 
 type SpritePackChoice = { romFile: string; packIds: readonly string[] };
 

@@ -13,6 +13,7 @@ const readSpriteReplaceProbe = (mod: EmscriptenModule): SpriteReplaceProbe | nul
     dropped: read(SPRITE_REPLACE_PROBE.dropped),
     loaded: read(SPRITE_REPLACE_PROBE.loaded) === 1,
     gateOpen: read(SPRITE_REPLACE_PROBE.gateOpen) === 1,
+    iconTiles: read(SPRITE_REPLACE_PROBE.iconTiles),
   };
 };
 

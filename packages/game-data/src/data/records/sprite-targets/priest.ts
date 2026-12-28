@@ -1,17 +1,16 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const PRIEST: SpriteTargetRecord = {
+const PRIEST: PersonTargetSpec = {
   id: 'target-priest',
   name: 'Priest',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x73, when: { subtype: 1 } },
   ],
-  cells: [
-    ...sheetCells(71, 'row4', { big: [0x10a, 0x10c, 0x10e, 0x120, 0x122] }),
-    ...sheetCells(71, 'row4', { big: [0x124, 0x126, 0x128, 0x12a] }),
+  sheets: [
+    { sheet: 71, palette: 'row4', big: [0x10a, 0x10c, 0x10e, 0x120, 0x122] },
+    { sheet: 71, palette: 'row4', big: [0x124, 0x126, 0x128, 0x12a] },
   ],
   palettes: [
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },

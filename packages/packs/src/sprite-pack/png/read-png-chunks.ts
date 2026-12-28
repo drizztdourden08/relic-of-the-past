@@ -1,10 +1,6 @@
 /* @layer shared-storage @kind logic */
-import { PNG_CHUNK_FRAME, PNG_MARK } from './png.constants';
+import { DATA_AT, PNG_CHUNK_FRAME, PNG_MARK, TYPE_AT } from './png.constants';
 import type { PngChunk } from './png.type';
-
-const TYPE_AT = 4;
-
-const DATA_AT = 8;
 
 const readPngChunks = (bytes: Uint8Array): PngChunk[] | null => {
   if (PNG_MARK.some((mark, at) => bytes[at] !== mark)) return null;

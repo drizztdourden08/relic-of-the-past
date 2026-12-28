@@ -1,14 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { PNG_HEADER_BYTES, PNG_MARK } from './png.constants';
 import type { PictureSize } from './png.type';
-
-const HEADER_NAME = 0x49484452;
-
-const NAME_AT = PNG_MARK.length + 4;
-
-const WIDTH_AT = NAME_AT + 4;
-
-const HEIGHT_AT = WIDTH_AT + 4;
+import { HEADER_NAME, NAME_AT, WIDTH_AT, HEIGHT_AT } from './png-size.constants';
 
 const pngSize = (bytes: Uint8Array): PictureSize | null => {
   if (bytes.length < WIDTH_AT + PNG_HEADER_BYTES || PNG_MARK.some((mark, at) => bytes[at] !== mark)) return null;

@@ -1,14 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { PNG_HEADER_BYTES } from './png.constants';
 import type { PngChunk, PngHeader } from './png.type';
-
-const HEIGHT_AT = 4;
-
-const DEPTH_AT = 8;
-
-const COLOR_AT = 9;
-
-const INTERLACE_AT = 12;
+import { HEIGHT_AT, DEPTH_AT, COLOR_AT, INTERLACE_AT } from './png-header.constants';
 
 const pngHeaderOf = (chunks: readonly PngChunk[]): PngHeader | null => {
   const [first] = chunks;

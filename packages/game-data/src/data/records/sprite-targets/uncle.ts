@@ -1,17 +1,16 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const UNCLE: SpriteTargetRecord = {
+const UNCLE: PersonTargetSpec = {
   id: 'target-uncle',
   name: 'Uncle',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x73, when: { subtype: 0 } },
   ],
-  cells: [
-    ...sheetCells(81, 'row4', { big: [0x100, 0x102, 0x108] }),
-    ...sheetCells(81, 'row5', { big: [0x104, 0x106, 0x120, 0x123, 0x125] }),
+  sheets: [
+    { sheet: 81, palette: 'row4', big: [0x100, 0x102, 0x108] },
+    { sheet: 81, palette: 'row5', big: [0x104, 0x106, 0x120, 0x123, 0x125] },
   ],
   palettes: [
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },

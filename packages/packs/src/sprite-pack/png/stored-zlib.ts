@@ -1,7 +1,5 @@
 /* @layer shared-storage @kind logic */
-import { ADLER_MOD, STORED_BLOCK_MAX, ZLIB_STORED_HEAD, ZLIB_TAIL_BYTES } from './png.constants';
-
-const BLOCK_HEAD = 5;
+import { ADLER_MOD, BLOCK_HEAD, STORED_BLOCK_MAX, ZLIB_STORED_HEAD, ZLIB_TAIL_BYTES } from './png.constants';
 
 const adler32 = (bytes: Uint8Array): number => {
   let low = 1;

@@ -1,12 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { SPRITE_TABLE_BYTES } from '@rotp/game-core';
 import { SPRITE_CELL_SIZE } from '../sprite-pack.constants';
-
-const PLANES = 4;
-
-const PLANE_PAIR_BYTES = 16;
-
-const LEFT_BIT = 0x80;
+import { PLANES, PLANE_PAIR_BYTES, LEFT_BIT } from './planar-cell.constants';
 
 const planarCell = (pixels: Uint8Array): Uint8Array => {
   const out = new Uint8Array(SPRITE_TABLE_BYTES.cellPixels);

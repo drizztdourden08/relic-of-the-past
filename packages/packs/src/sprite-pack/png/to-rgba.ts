@@ -1,10 +1,6 @@
 /* @layer shared-storage @kind logic */
-import { OPAQUE, PNG_COLOR } from './png.constants';
+import { OPAQUE, PNG_COLOR, RGB, RGBA } from './png.constants';
 import type { PngChunk } from './png.type';
-
-const RGB = 3;
-
-const RGBA = 4;
 
 const dataOf = (chunks: readonly PngChunk[], type: string): Uint8Array =>
   chunks.find((chunk) => chunk.type === type)?.data ?? new Uint8Array(0);

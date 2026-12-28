@@ -1,9 +1,9 @@
 /* @layer shared-asset-extraction @kind logic */
 import { spriteSourceOf } from '../item-sprites/sources';
 import type { RomData } from '../rom/rom-types';
+import { extractPalette } from './extract-palette';
 import type { ExtractedTarget, TargetArt } from './extract-target.type';
 import { readCell } from './read-cell';
-import { readPaletteColors } from './read-palette-colors';
 
 const extractTarget = (rom: RomData, art: TargetArt): ExtractedTarget => {
   const source = spriteSourceOf(rom);
@@ -17,11 +17,7 @@ const extractTarget = (rom: RomData, art: TargetArt): ExtractedTarget => {
   };
   return {
     cells: art.cells.map((cell) => ({ id: cell.id, pixels: readCell(cell.source, sheetOf) })),
-    palettes: art.palettes.map((palette) => ({
-      id: palette.id,
-      at: palette.source.at,
-      colors: readPaletteColors(source, palette.source),
-    })),
+    palettes: art.palettes.map((palette) => extractPalette(source, palette)),
   };
 };
 

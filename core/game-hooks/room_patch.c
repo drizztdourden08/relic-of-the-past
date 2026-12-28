@@ -95,7 +95,7 @@ int WasmSetRoomPatches(const uint8 *bytes, int len) {
   int count = len / kPieceBytes;
   for (int i = 0; i < count; i++) {
     const uint8 *b = bytes + i * kPieceBytes;
-    RoomPatchPiece p = { (uint16)(b[0] | b[1] << 8), b[2], b[3], b[4] };
+    RoomPatchPiece p = {(uint16)(b[0] | b[1] << 8), b[2], b[3], b[4]};
     if (!PieceValid(&p)) return 0;
     s_pieces[i] = p;
   }
@@ -110,10 +110,10 @@ EMSCRIPTEN_KEEPALIVE
 int WasmProbeRoomPatch(int what) {
   if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools)) return -1;
   switch (what) {
-  case 0: return s_count;
-  case 1: return s_uploads;
-  case 2: return (enhanced_features4 & kRoomPatch_Gate) != 0;
-  case 3: return RoomHasPiece(dungeon_room_index);
+    case 0: return s_count;
+    case 1: return s_uploads;
+    case 2: return (enhanced_features4 & kRoomPatch_Gate) != 0;
+    case 3: return RoomHasPiece(dungeon_room_index);
   }
   return -1;
 }

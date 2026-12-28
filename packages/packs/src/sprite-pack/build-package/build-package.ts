@@ -4,10 +4,8 @@ import type { SpriteReplacement } from '@rotp/hub-contracts';
 import type { OrderedSpritePack } from '../build-table/build-table.type';
 import { creditOfSprite } from '../check/credit-of-sprite';
 import type { SpritePackContent } from '../sprite-pack.type';
-import type { PackagePick, PackageRequest, PackageResult } from './build-package.type';
+import type { Carried, PackagePick, PackageRequest, PackageResult } from './build-package.type';
 import { planPackage } from './plan-package';
-
-type Carried = { sprite: SpriteReplacement; sheet: Uint8Array | null };
 
 const carry = (packs: readonly OrderedSpritePack[], { packId, target }: PackagePick): Carried[] => {
   const content = packs.find((pack) => pack.packId === packId)?.content;

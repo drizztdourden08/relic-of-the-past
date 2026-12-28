@@ -7,6 +7,7 @@ import { useSpritePacksStore } from '@app/stores/sprite-packs-store';
 import { prepareGameSprites } from '../prepare-game-sprites';
 import { pushGameSprites } from '../push-game-sprites';
 import { pushedKey } from '../pushed-key';
+import { showItemPictures } from '../show-item-pictures';
 import { NO_PACK_IDS } from '../sprite-packs.constants';
 import { spritePacksAllowed } from '../sprite-packs-allowed';
 import { spritesKey } from '../sprites-key';
@@ -28,7 +29,9 @@ const useSpritePacksInGame = (isRunning: boolean): void => {
     if (pushedKey.of(module) === spritesKey(choice)) return undefined;
     let live = true;
     void prepareGameSprites(choice).then((sprites) => {
-      if (live) pushGameSprites(module, sprites);
+      if (!live) return;
+      pushGameSprites(module, sprites);
+      void showItemPictures(romFile, sprites);
     });
     return () => { live = false; };
   }, [allowed, hydrated, isRunning, packsKey, revision, romFile]);

@@ -4,7 +4,7 @@ import type { PaletteSource } from './palette-source.type';
 
 type TargetArtCell = { id: string; source: CellSource };
 
-type TargetArtPalette = { id: string; source: PaletteSource };
+type TargetArtPalette = { id: string; source: PaletteSource; more?: readonly PaletteSource[] };
 
 type TargetArt = { cells: readonly TargetArtCell[]; palettes: readonly TargetArtPalette[] };
 

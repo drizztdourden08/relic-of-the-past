@@ -3,12 +3,8 @@ import JSZip from 'jszip';
 import { crc32 } from '../png/crc32';
 import { bxelDocument } from './bxel-document';
 import { bxelName } from './bxel-name';
-import { BXEL_ENTRIES, BXEL_FILE_EXTENSION, BXEL_FORMAT_VERSION, BXEL_MIMETYPE, BXEL_WRITER } from './bxel.constants';
+import { BXEL_ENTRIES, BXEL_FILE_EXTENSION, BXEL_FORMAT_VERSION, BXEL_MIMETYPE, BXEL_WRITER, CRC_DIGITS, HEX } from './bxel.constants';
 import type { BxelEntries, BxelSent, BxelSprite } from './bxel.type';
-
-const HEX = 16;
-
-const CRC_DIGITS = 8;
 
 const manifestOf = (assetId: string, name: string, entries: BxelEntries) => ({
   format: 'bxel',

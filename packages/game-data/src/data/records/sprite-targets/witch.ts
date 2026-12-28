@@ -1,17 +1,16 @@
 /* @layer shared-game @kind data */
-import { sheetCells } from '../../sprite-targets/sheet-cells';
-import type { SpriteTargetRecord } from '../../sprite-targets/types';
+import type { PersonTargetSpec } from '../../sprite-targets/person-target';
 
-const WITCH: SpriteTargetRecord = {
+const WITCH: PersonTargetSpec = {
   id: 'target-witch',
   name: 'Witch',
   kind: 'character',
   cast: [
     { by: 'sprite', spriteType: 0x36 },
   ],
-  cells: [
-    ...sheetCells(76, 'row4', { big: [0x180, 0x182, 0x184], small: [0x1ae, 0x1af, 0x1be, 0x1bf] }),
-    ...sheetCells(76, 'row6', { big: [0x186] }),
+  sheets: [
+    { sheet: 76, palette: 'row4', big: [0x180, 0x182, 0x184], small: [0x1ae, 0x1af, 0x1be, 0x1bf] },
+    { sheet: 76, palette: 'row6', big: [0x186] },
   ],
   palettes: [
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },

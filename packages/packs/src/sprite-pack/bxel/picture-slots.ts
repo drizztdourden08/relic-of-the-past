@@ -1,10 +1,6 @@
 /* @layer shared-storage @kind logic */
-import type { SpriteTargetRecord } from '@rotp/game-data';
 import { pictureHits } from '../picture/picture-hits';
-import type { PictureLayout } from '../picture/picture.type';
-import type { BxelArt, SlotSpan } from './bxel.type';
-
-type SlotPicture = { target: SpriteTargetRecord; layout: PictureLayout; cells: BxelArt['cells']; spans: readonly SlotSpan[] };
+import type { SlotPicture } from './bxel.type';
 
 const pictureSlots = ({ target, layout, cells, spans }: SlotPicture): Uint8Array => {
   const spanOf = new Map(target.cells.map(({ id, palette }) => [id, spans.find((span) => span.palette === palette)]));

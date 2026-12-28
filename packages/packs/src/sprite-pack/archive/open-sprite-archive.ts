@@ -5,8 +5,7 @@ import { SpritePackError } from '../problem/sprite-pack-error';
 import { SPRITE_DETAIL_MAX, SPRITE_PACK_LIMITS } from '../sprite-pack.constants';
 import { entryLimit } from './entry-limit';
 import type { SpriteArchive } from './sprite-archive.type';
-
-const ZIP_MARK = [0x50, 0x4b];
+import { ZIP_MARK } from './sprite-archive.constants';
 
 const refuseEntry = ({ name, bytes }: ZipEntry): void => {
   const limit = entryLimit(name);

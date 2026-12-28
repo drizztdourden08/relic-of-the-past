@@ -1,15 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { pictureHits } from '../picture/picture-hits';
-import type { PictureHit, PictureLayout } from '../picture/picture.type';
-import type { BxelSprite, PixelWrite, SlotSpan } from './bxel.type';
-
-type ChangedPicture = {
-  sprite: BxelSprite;
-  spans: readonly SlotSpan[];
-  layout: PictureLayout;
-  before: ArrayLike<number>;
-  after: ArrayLike<number>;
-};
+import type { PictureHit } from '../picture/picture.type';
+import type { ChangedPicture, PixelWrite } from './bxel.type';
 
 const writesOfPicture = ({ sprite, spans, layout, before, after }: ChangedPicture): PixelWrite[] | null => {
   const paletteOf = new Map(sprite.target.cells.map(({ id, palette }) => [id, palette]));

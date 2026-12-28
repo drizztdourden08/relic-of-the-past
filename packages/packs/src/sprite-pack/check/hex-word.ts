@@ -1,11 +1,6 @@
 /* @layer shared-storage @kind logic */
 import { colorWord } from './color-word';
-
-const HEX = 16;
-
-const RED_SHIFT = 16;
-
-const GREEN_SHIFT = 8;
+import { HEX, RED_SHIFT, GREEN_SHIFT } from './hex-word.constants';
 
 const hexWord = (hex: string): number => {
   const value = Number.parseInt(hex.slice(1), HEX);

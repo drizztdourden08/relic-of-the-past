@@ -2,7 +2,7 @@
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { EntryTab, PackPreviewResult, ShowFilter, StudioEntryKind } from './SpriteStudio.type';
 
-const ENTRY_TABS: readonly EntryTab[] = ['all', 'characters', 'bosses', 'items', 'icons', 'buildings'];
+const ENTRY_TABS: readonly EntryTab[] = ['all', 'characters', 'bosses', 'items', 'buildings'];
 
 const SHOW_FILTERS: readonly ShowFilter[] = ['all', 'replaced', 'game'];
 
@@ -11,9 +11,10 @@ const TAB_KINDS: Readonly<Record<EntryTab, StudioEntryKind | null>> = {
   characters: 'character',
   bosses: 'boss',
   items: 'item',
-  icons: 'icon',
   buildings: 'building',
 };
+
+const MENU_PICTURE_PREFIX = 'hud-';
 
 const LIST_PANEL_WIDTH = 288;
 const DETAIL_PANEL_WIDTH = 384;
@@ -44,6 +45,6 @@ const PREVIEW_FAILURES: Readonly<Record<Extract<PackPreviewResult, { ok: false }
 
 export {
   CARD_MIN_WIDTH, CLOCK_SPEEDS, COLOR_PANEL_WIDTH, COLOR_SOURCES, DEFAULT_ZOOM, DETAIL_PANEL_WIDTH, ENTRY_TABS, FALLBACK_STEP_FRAMES, FIRST_COLOR,
-  GAME_FRAME_MS, LIST_PANEL_WIDTH, PICTURE_MODES, POSE_PANEL_WIDTH, PREVIEW_CATCH_UP_FRAMES, PREVIEW_FAILURES, PREVIEW_SOURCES,
+  GAME_FRAME_MS, LIST_PANEL_WIDTH, MENU_PICTURE_PREFIX, PICTURE_MODES, POSE_PANEL_WIDTH, PREVIEW_CATCH_UP_FRAMES, PREVIEW_FAILURES, PREVIEW_SOURCES,
   SHEET_ZOOM, SHOW_FILTERS, STUDIO_TOOLS, TAB_KINDS, UNDER_MODES, ZOOM_STEPS,
 };

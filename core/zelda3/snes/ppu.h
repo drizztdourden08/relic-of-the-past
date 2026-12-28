@@ -65,8 +65,14 @@ enum {
   kPpuReplaceStockRow = kPpuReplaceBanks,
   // An OAM slot no pack touches.
   kPpuReplaceNone = 0xff,
-  // Total CGRAM entries: the hardware's 256, the player's and the icons' banks, then the replaced sprites'.
-  kPpuCgramEntries = 0x1a0,
+  // First entry of the replaced item pictures' banks on the HUD layer (core/game-hooks/sprite_replace_icons.c),
+  // and how many of them and of their 8x8 tiles one frame holds.
+  kPpuReplaceIconPalBase = 0x1a0,
+  kPpuReplaceIconBanks = 16,
+  kPpuReplaceIconTiles = 256,
+  // Total CGRAM entries: the hardware's 256, the player's and the icons' banks, then the replaced sprites'
+  // and the replaced item pictures'.
+  kPpuCgramEntries = 0x2a0,
 };
 
 typedef uint16_t PpuZbufType;
@@ -204,6 +210,15 @@ struct Ppu {
   bool replaceActive;
   uint8_t oamReplaceBank[128];
   const uint16_t *oamReplaceCell[128][4];
+  // The item pictures a sprite pack puts on the HUD layer (sprite_replace_icons.c), one entry per 8x8 tile:
+  // its pixel place in the BG3 tilemap, its cell and its bank. Zero unless such an item is on the HUD or in
+  // the menu, which keeps every other frame on exactly the path it had before.
+  int replaceIconCount;
+  struct PpuReplaceIcon {
+    const uint16_t *cell;
+    uint16_t x, y;
+    uint8_t bank;
+  } replaceIcon[kPpuReplaceIconTiles];
   // The ceiling block as tilemap words, handed over each frame by ZeldaDrawPpuFrame (PpuSetHiddenTiles).
   // A BG2 tile equal to one of them is the void past the room's walls and draws as the gap sentinel
   // instead of its graphics, which BlackBackdrop then renders black. The sentinel also replaces a sprite

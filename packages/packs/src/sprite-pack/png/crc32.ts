@@ -1,7 +1,5 @@
 /* @layer shared-storage @kind logic */
-const POLYNOMIAL = 0xedb88320;
-
-const BITS = 8;
+import { POLYNOMIAL, BITS } from './crc32.constants';
 
 const TABLE = Uint32Array.from({ length: 256 }, (_, value) => {
   let rest = value;

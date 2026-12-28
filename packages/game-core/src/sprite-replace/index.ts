@@ -5,12 +5,13 @@ export { encodeSpriteTable } from './encode-sprite-table';
 export { readSpriteReplaceProbe } from './read-sprite-replace-probe';
 export {
   CAST_ANY_PLACE, CAST_ANY_SUBTYPE, CAST_KIND_CODES, CAST_WHERE, COLOR_MAX, FIRST_PAGE_SHEET, FIRST_PAGE_TILES,
+  ICON_WORDS, ITEM_SHEET,
   PALETTE_FOLLOWS_GAME, PALETTE_ROW_COLORS, PALETTE_ROWS, SHEET_SLOT_TILES, SPRITE_REPLACE_BANKS, SPRITE_REPLACE_GATE_BIT,
   SPRITE_REPLACE_GATE_MASK, SPRITE_REPLACE_GATE_WORD, SPRITE_REPLACE_PROBE, SPRITE_TABLE_BYTES, SPRITE_TABLE_LIMITS, SPRITE_TABLE_MAGIC,
   SPRITE_TABLE_VERSION,
 } from './sprite-replace.constants';
 export type {
-  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTablePalette, SpriteTablePlace,
+  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
   SpriteTableProblem,
 } from './sprite-replace.type';
 export { spriteTableProblem } from './sprite-table-problem';

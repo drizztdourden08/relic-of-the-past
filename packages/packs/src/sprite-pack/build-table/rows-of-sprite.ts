@@ -1,21 +1,28 @@
 /* @layer shared-storage @kind logic */
-import { FIRST_PAGE_SHEET } from '@rotp/game-core';
-import type { SpriteTableCell, SpriteTablePalette } from '@rotp/game-core';
+import { PALETTE_ROWS } from '@rotp/game-core';
+import type { TargetPalette } from '@rotp/game-data';
 import { hexWord } from '../check/hex-word';
-import type { CheckedSprite } from '../check/sprite-check.type';
+import type { CheckedCell, CheckedSprite } from '../check/sprite-check.type';
 import { planarCell } from './planar-cell';
+import { tableSlotOf } from './table-slot-of';
+import type { SpriteRows } from './build-table.type';
 
-type SpriteRows = { cells: SpriteTableCell[]; palettes: SpriteTablePalette[] };
+const rowsOf = ({ row, everyRow }: TargetPalette): number[] =>
+  (everyRow ? Array.from({ length: PALETTE_ROWS }, (_, at) => at) : [row]);
 
-const rowsOfSprite = ({ target: record, cells, replacement }: CheckedSprite, target: number): SpriteRows => ({
-  cells: cells.flatMap(({ id, pixels }) => {
-    const source = record.cells.find((cell) => cell.id === id)?.source;
-    if (source?.from === 'sheet') return [{ target, sheet: source.sheet, tile: source.tile, pixels: planarCell(pixels) }];
-    return source?.from === 'common' ? [{ target, sheet: FIRST_PAGE_SHEET, tile: source.tile, pixels: planarCell(pixels) }] : [];
+const rowsOfSprite = ({ target: record, replacement }: CheckedSprite, shown: readonly CheckedCell[], target: number): SpriteRows => ({
+  cells: shown.flatMap(({ id, pixels }) => {
+    const cell = record.cells.find((known) => known.id === id);
+    if (!cell) return [];
+    const planar = planarCell(pixels);
+    return [cell.source, ...(cell.also ?? [])].flatMap((source) => {
+      const slot = tableSlotOf(source);
+      return slot ? [{ target, ...slot, pixels: planar }] : [];
+    });
   }),
-  palettes: record.palettes.flatMap(({ id, row, followsGame }) => {
-    const colors = replacement.palettes[id];
-    return colors ? [{ target, row, followsGame, colors: colors.map(hexWord) }] : [];
+  palettes: record.palettes.flatMap((palette) => {
+    const colors = replacement.palettes[palette.id]?.map(hexWord);
+    return colors ? rowsOf(palette).map((row) => ({ target, row, followsGame: palette.followsGame, colors })) : [];
   }),
 });
 

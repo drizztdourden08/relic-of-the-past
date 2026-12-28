@@ -15,4 +15,13 @@ const HIGH_HALF_SHEETS: readonly number[] = [0x52, 0x53, 0x5a, 0x5b, 0x5c, 0x5e,
 
 const HIGH_HALF_OFFSET = 8;
 
-export { CELL_BYTES, CELL_COLORS, CELL_SIZE, COMMON_TILES, HIGH_HALF_OFFSET, HIGH_HALF_SHEETS, SHEET_CELL_BYTES, SHEET_TILES };
+const COMMON_SHEETS = [{ sheet: 0, high: true }, { sheet: 10, high: true }, { sheet: 6, high: false }, { sheet: 7, high: false }] as const;
+
+const NO_COLOR = '#000000';
+
+const HEX = 16;
+
+export {
+  CELL_BYTES, CELL_COLORS, CELL_SIZE, COMMON_SHEETS, COMMON_TILES, HEX, HIGH_HALF_OFFSET, HIGH_HALF_SHEETS, NO_COLOR, SHEET_CELL_BYTES,
+  SHEET_TILES,
+};

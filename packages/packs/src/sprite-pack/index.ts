@@ -7,6 +7,9 @@ export type {
 } from './build-package/build-package.type';
 export { planPackage } from './build-package/plan-package';
 export { buildSpriteTable } from './build-table/build-sprite-table';
+export { gameCellsOf } from './build-table/game-cells-of';
+export type { ItemArt } from './build-table/items/item-art.type';
+export { pngOfItem } from './build-table/items/png-of-item';
 export type {
   BuiltSpriteTable, OrderedSpritePack, PlaceOfScreen, SpriteTableInput, TableSprite,
 } from './build-table/build-table.type';
@@ -20,7 +23,7 @@ export { checkSpritePack } from './check/check-sprite-pack';
 export { creditOfSprite } from './check/credit-of-sprite';
 export { gamePalettesOf } from './check/game-palettes-of';
 export type {
-  CheckedCell, CheckedSprite, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
+  CheckedCell, CheckedSprite, GameCells, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
 } from './check/sprite-check.type';
 export { partPlacements } from './picture/part-placements';
 export { pictureHits } from './picture/picture-hits';

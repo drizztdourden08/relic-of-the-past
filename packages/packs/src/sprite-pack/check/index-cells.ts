@@ -7,10 +7,7 @@ import { colorWord } from './color-word';
 import { hexWord } from './hex-word';
 import type { CheckedCell } from './sprite-check.type';
 import { SpriteRefused } from './sprite-refused';
-
-const RGBA = 4;
-
-const SOLID_FROM = 128;
+import { RGBA, SOLID_FROM } from './index-cells.constants';
 
 const indexCell = (picture: RgbaPicture, slot: number, words: readonly number[]): Uint8Array | null => {
   const left = (slot % SPRITE_SHEET_COLUMNS) * SPRITE_CELL_SIZE;

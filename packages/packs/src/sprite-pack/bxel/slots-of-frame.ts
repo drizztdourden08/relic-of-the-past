@@ -1,13 +1,6 @@
 /* @layer shared-storage @kind logic */
-import type { PictureLayout } from '../picture/picture.type';
-import type { BxelRefusalReason } from './bxel-link.type';
-import type { ReadBxel } from './bxel.type';
-
-type FrameSlots = { slots: Int16Array } | { reason: BxelRefusalReason };
-
-type FrameRequest = { file: ReadBxel; frameId: string; layout: PictureLayout; slotOf: ReadonlyMap<number, number> };
-
-const UNKNOWN_SLOT = -1;
+import type { FrameRequest, FrameSlots } from './bxel.type';
+import { UNKNOWN_SLOT } from './bxel.constants';
 
 const slotsOfFrame = async ({ file, frameId, layout, slotOf }: FrameRequest): Promise<FrameSlots> => {
   const frame = file.frames.find(({ id }) => id === frameId);

@@ -1,11 +1,7 @@
 /* @layer shared-storage @kind logic */
 import { bxelId } from './bxel-id';
-import { BXEL_ENTRIES } from './bxel.constants';
+import { BXEL_ENTRIES, CORNER, UNLOCKED } from './bxel.constants';
 import type { BxelPicture } from './bxel.type';
-
-const UNLOCKED = { pixels: false, transparency: false, position: false };
-
-const CORNER = { x2: 0, y2: 0 };
 
 const bxelDrawing = ({ label, layout }: BxelPicture, name: string, bankId: string, durationMs: number) => {
   const cel = bxelId('cel');

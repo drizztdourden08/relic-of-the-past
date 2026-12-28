@@ -1,9 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import {
-  CAST_ANY_PLACE, CAST_KIND_CODES, COLOR_MAX, FIRST_PAGE_SHEET, FIRST_PAGE_TILES, PALETTE_ROW_COLORS, PALETTE_ROWS,
+  CAST_ANY_PLACE, CAST_KIND_CODES, COLOR_MAX, FIRST_PAGE_SHEET, FIRST_PAGE_TILES, ICON_WORDS, PALETTE_ROW_COLORS, PALETTE_ROWS,
   SHEET_SLOT_TILES, SPRITE_TABLE_BYTES, SPRITE_TABLE_LIMITS,
 } from './sprite-replace.constants';
-import type { SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTablePalette, SpriteTableProblem } from './sprite-replace.type';
+import type {
+  SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTableProblem,
+} from './sprite-replace.type';
 
 const isIndex = (value: number, limit: number): boolean => Number.isInteger(value) && value >= 0 && value < limit;
 
@@ -18,15 +20,22 @@ const isCell = (cell: SpriteTableCell): boolean => {
   return isIndex(cell.sheet, 256) && isIndex(cell.tile, tiles) && cell.pixels.length === SPRITE_TABLE_BYTES.cellPixels;
 };
 
-const isPalette = (palette: SpriteTablePalette): boolean =>
-  isIndex(palette.row, PALETTE_ROWS)
-  && palette.colors.length === PALETTE_ROW_COLORS
-  && palette.colors.every((color) => isIndex(color, COLOR_MAX + 1));
+const isColorRow = (colors: readonly number[]): boolean =>
+  colors.length === PALETTE_ROW_COLORS && colors.every((color) => isIndex(color, COLOR_MAX + 1));
+
+const isPalette = (palette: SpriteTablePalette): boolean => isIndex(palette.row, PALETTE_ROWS) && isColorRow(palette.colors);
+
+const isIcon = ({ words, colors, cells }: SpriteTableIcon): boolean =>
+  words.length === ICON_WORDS
+  && isColorRow(colors)
+  && cells.length === ICON_WORDS
+  && cells.every((pixels) => pixels.length === SPRITE_TABLE_BYTES.cellPixels);
 
 const sizeProblem = (table: SpriteTable): SpriteTableProblem | null => {
   if (table.casts.length > SPRITE_TABLE_LIMITS.casts) return 'too-many-casts';
   if (table.cells.length > SPRITE_TABLE_LIMITS.cells) return 'too-many-cells';
   if (table.palettes.length > SPRITE_TABLE_LIMITS.palettes) return 'too-many-palettes';
+  if (table.icons.length > SPRITE_TABLE_LIMITS.icons) return 'too-many-icons';
   const targets = [...table.casts, ...table.cells, ...table.palettes].map((row) => row.target);
   return targets.every((target) => isIndex(target, SPRITE_TABLE_LIMITS.targets)) ? null : 'too-many-targets';
 };
@@ -36,7 +45,8 @@ const spriteTableProblem = (table: SpriteTable): SpriteTableProblem | null => {
   if (size !== null) return size;
   if (!table.casts.every(isCast)) return 'bad-cast';
   if (!table.cells.every(isCell)) return 'bad-cell';
-  return table.palettes.every(isPalette) ? null : 'bad-palette';
+  if (!table.palettes.every(isPalette)) return 'bad-palette';
+  return table.icons.every(isIcon) ? null : 'bad-icon';
 };
 
 export { spriteTableProblem };

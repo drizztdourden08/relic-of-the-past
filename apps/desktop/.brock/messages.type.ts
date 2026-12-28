@@ -12002,6 +12002,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:detail.goodToKnow': Record<never, never>;
     'views-sprite-studio:detail.kind': Record<never, never>;
     'views-sprite-studio:detail.noteDoorway': Record<never, never>;
+    'views-sprite-studio:detail.noteItem': Record<never, never>;
     'views-sprite-studio:detail.noteSprite': Record<never, never>;
     'views-sprite-studio:detail.palettes': { count: number };
     'views-sprite-studio:detail.pictures': Record<never, never>;
@@ -12026,6 +12027,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:entry.inPack': Record<never, never>;
     'views-sprite-studio:entry.pictures': { count: number; places: number };
     'views-sprite-studio:entry.tiles': { count: number; places: number };
+    'views-sprite-studio:itemPlace.ground': Record<never, never>;
+    'views-sprite-studio:itemPlace.held': Record<never, never>;
+    'views-sprite-studio:itemPlace.menu': Record<never, never>;
     'views-sprite-studio:export.column.colors': Record<never, never>;
     'views-sprite-studio:export.column.pictures': Record<never, never>;
     'views-sprite-studio:export.column.replacement': Record<never, never>;
@@ -12115,9 +12119,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:tab.bosses': Record<never, never>;
     'views-sprite-studio:tab.buildings': Record<never, never>;
     'views-sprite-studio:tab.characters': Record<never, never>;
-    'views-sprite-studio:tab.icons': Record<never, never>;
     'views-sprite-studio:tab.items': Record<never, never>;
     'views-sprite-studio:target.agahnim': Record<never, never>;
+    'views-sprite-studio:target.bowAndArrows': Record<never, never>;
     'views-sprite-studio:target.blacksmiths': Record<never, never>;
     'views-sprite-studio:target.fortuneTeller': Record<never, never>;
     'views-sprite-studio:target.priest': Record<never, never>;

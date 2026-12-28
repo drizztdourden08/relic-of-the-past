@@ -28,7 +28,9 @@
 #include "game_hooks_internal.h"
 #include "sprite_replace_table.h"
 
-enum { kLevels = 32, kRowColors = 16, kNoLevel = -1 };
+enum { kLevels = 32,
+       kRowColors = 16,
+       kNoLevel = -1 };
 
 typedef struct Curve {
   int sum[kLevels], n[kLevels];
@@ -74,10 +76,10 @@ static bool IsFade(const Curve *each) {
 // far for the first two and the level the fade has reached for the last two.
 static int StepValue(int model, int v, int amount) {
   switch (model) {
-  case 0: return v + amount > 31 ? 31 : v + amount;
-  case 1: return v - amount < 0 ? 0 : v - amount;
-  case 2: return v > amount ? v : amount;
-  default: return v < amount ? v : amount;
+    case 0: return v + amount > 31 ? 31 : v + amount;
+    case 1: return v - amount < 0 ? 0 : v - amount;
+    case 2: return v > amount ? v : amount;
+    default: return v < amount ? v : amount;
   }
 }
 
@@ -86,7 +88,7 @@ static bool SolveBySteps(Curve *curve, int first, int last) {
   // A row gone all white or all black no longer tells how far the filter went: taken as all the way.
   const int up = curve->out[first] == 31 ? 31 : curve->out[first] - first;
   const int down = curve->out[last] == 0 ? 31 : last - curve->out[last];
-  const int amounts[4] = { up, down, curve->out[first], curve->out[last] };
+  const int amounts[4] = {up, down, curve->out[first], curve->out[last]};
   for (int model = 0; model < 4; model++) {
     bool fits = amounts[model] >= 0;
     for (int v = 0; v < kLevels && fits; v++)
@@ -117,7 +119,10 @@ static void CurveSolve(Curve *curve) {
   if (SolveBySteps(curve, first, last)) return;
   int rise = curve->out[last] - curve->out[first], run = last - first;
   for (int v = 0, lo = kNoLevel; v < kLevels; v++) {
-    if (curve->n[v] != 0) { lo = v; continue; }
+    if (curve->n[v] != 0) {
+      lo = v;
+      continue;
+    }
     int hi = v;
     while (hi < kLevels && curve->n[hi] == 0) hi++;
     int value;
@@ -129,7 +134,8 @@ static void CurveSolve(Curve *curve) {
       value = curve->out[first] - (rise * (first - v) * 2 + run) / (run * 2);
     else
       value = curve->out[last] + (rise * (v - last) * 2 + run) / (run * 2);
-    curve->out[v] = (int8)(value < 0 ? 0 : value > 31 ? 31 : value);
+    curve->out[v] = (int8)(value < 0 ? 0 : value > 31 ? 31
+                                                      : value);
   }
 }
 
@@ -191,7 +197,8 @@ static void HintsAdopt(Curve *curve, const Curve *hint) {
 // all the sprite rows at once: the levels this row lacks are read off the other rows that are fading,
 // when they tell one story and it is the row's own.
 static void AddHints(Curve *shared, Curve *each) {
-  enum { kHalf = kRowColors / 2, kHalves = 16 };
+  enum { kHalf = kRowColors / 2,
+         kHalves = 16 };
   Curve hint_shared, hint_each[3];
   memset(&hint_shared, 0, sizeof(hint_shared));
   memset(hint_each, 0, sizeof(hint_each));
@@ -241,7 +248,7 @@ static bool FillRange(uint16 *bank, const uint16 *pack, const uint16 *ref, const
 void ReplacePalette_Fill(uint16 *bank, const uint16 *pack, int row, bool follows, const uint16 *cgram) {
   enum { kHalf = kRowColors / 2 };
   const uint16 *cur = cgram + 0x80 + row * kRowColors;
-  uint16 ref[kRowColors] = { 0 };
+  uint16 ref[kRowColors] = {0};
   s_cgram = cgram;
   RestRange(row, 1, kHalf, ref);
   RestRange(row, kHalf, kRowColors, ref);

@@ -24,7 +24,9 @@ type StudioEntry = {
   target: SpriteTargetRecord | null;
 };
 
-type EntryTab = 'all' | 'characters' | 'bosses' | 'items' | 'icons' | 'buildings';
+type EntryTab = 'all' | 'characters' | 'bosses' | 'items' | 'buildings';
+
+type ItemPlace = 'menu' | 'held' | 'ground';
 
 type ShowFilter = 'all' | 'replaced' | 'game';
 
@@ -36,7 +38,7 @@ interface SpriteStudioProps {
 }
 
 export type {
-  BuildingArt, EntryTab, PackPreviewResult, PackPreviewSession, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
+  BuildingArt, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
   StudioBxelFollow, StudioBxelHost, StudioCells, StudioColors, StudioDialog, StudioEntry, StudioEntryKind, StudioExportRequest,
   StudioPack, StudioPackageRequest, StudioPreview, StudioReplacement,
 };

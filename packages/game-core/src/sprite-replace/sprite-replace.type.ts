@@ -9,10 +9,13 @@ type SpriteTableCell = { target: number; sheet: number; tile: number; pixels: Ui
 
 type SpriteTablePalette = { target: number; row: number; followsGame: boolean; colors: number[] };
 
+type SpriteTableIcon = { words: number[]; colors: number[]; cells: Uint8Array[] };
+
 type SpriteTable = {
   casts: SpriteTableCast[];
   cells: SpriteTableCell[];
   palettes: SpriteTablePalette[];
+  icons: SpriteTableIcon[];
 };
 
 type SpriteTableProblem =
@@ -20,14 +23,16 @@ type SpriteTableProblem =
   | 'too-many-casts'
   | 'too-many-cells'
   | 'too-many-palettes'
+  | 'too-many-icons'
   | 'bad-cast'
   | 'bad-cell'
   | 'bad-palette'
+  | 'bad-icon'
   | 'refused';
 
-type SpriteReplaceProbe = { active: boolean; slots: number; banks: number; dropped: number; loaded: boolean; gateOpen: boolean };
+type SpriteReplaceProbe = { active: boolean; slots: number; banks: number; dropped: number; loaded: boolean; gateOpen: boolean; iconTiles: number };
 
 export type {
-  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTablePalette, SpriteTablePlace,
+  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
   SpriteTableProblem,
 };

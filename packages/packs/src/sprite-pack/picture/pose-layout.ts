@@ -2,13 +2,12 @@
 import type { SpriteTargetRecord, TargetPose } from '@rotp/game-data';
 import { SPRITE_CELL_SIZE } from '../sprite-pack.constants';
 import { partPlacements } from './part-placements';
+import { EMPTY_LAYOUT } from './picture.constants';
 import type { PictureLayout } from './picture.type';
-
-const EMPTY: PictureLayout = { left: 0, top: 0, width: SPRITE_CELL_SIZE, height: SPRITE_CELL_SIZE, placements: [] };
 
 const poseLayout = (target: SpriteTargetRecord, pose: TargetPose): PictureLayout => {
   const placements = [...pose.parts].reverse().flatMap((part) => partPlacements(target, part));
-  if (placements.length === 0) return EMPTY;
+  if (placements.length === 0) return EMPTY_LAYOUT;
   const left = Math.min(...placements.map(({ x }) => x));
   const top = Math.min(...placements.map(({ y }) => y));
   return {

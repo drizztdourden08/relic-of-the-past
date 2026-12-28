@@ -18,6 +18,8 @@ type SpriteRefusal = { packId: string; target: string; reason: SpriteRefusalReas
 
 type GamePalettes = (target: string, palette: string) => readonly string[] | null;
 
+type GameCells = (target: string, cell: string) => Uint8Array | null;
+
 type CheckedCell = { id: string; pixels: Uint8Array };
 
 type CheckedSprite = {
@@ -38,4 +40,6 @@ type SpriteCheckInput = {
 
 type SpritePackCheck = { sprites: CheckedSprite[]; refusals: SpriteRefusal[] };
 
-export type { CheckedCell, CheckedSprite, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason };
+export type {
+  CheckedCell, CheckedSprite, GameCells, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
+};

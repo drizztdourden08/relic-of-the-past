@@ -33,6 +33,9 @@ enum {
 typedef struct ReplaceGroup {
   uint8 targets[kReplaceGroupTargets];
   uint8 count;
+  // An item's entries: their tiles count from |first_tile|, where its picture was streamed to.
+  bool item;
+  uint8 first_tile;
 } ReplaceGroup;
 
 typedef struct ReplaceBank {
@@ -44,6 +47,7 @@ static ReplaceGroup s_groups[kMaxGroups];
 static int s_group_count;
 static uint8 s_slot_group[kOamSlots];
 static uint8 s_slot_bytes[kOamSlots][4];
+static bool s_slot_item[kOamSlots];
 static uint8 s_before[kOamBytes];
 static int s_open = -1;
 static bool s_frame_touched, s_tagged;
@@ -60,6 +64,7 @@ static bool Dropped(int target) {
 
 static void ClearTags(void) {
   memset(s_slot_group, kNoGroup, sizeof(s_slot_group));
+  memset(s_slot_item, 0, sizeof(s_slot_item));
   s_group_count = 0;
   s_tagged = false;
 }
@@ -74,20 +79,27 @@ static bool GateOpen(void) {
   return (enhanced_features4 & kSpriteReplace_Gate) != 0 && ReplaceTable_Loaded();
 }
 
-// Opens a draw for the cast member (|kind|, |id|). False when no pack casts it here, or when another
-// member's draw is still open (a handler that runs another sprite keeps the outer tag).
-static bool Open(int kind, int id, int subtype) {
-  if (!GateOpen() || s_open >= 0) return false;
-  ReplaceGroup group;
-  group.count = (uint8)ReplaceTable_Cast(kind, id, subtype, group.targets, kReplaceGroupTargets);
-  if (group.count == 0) return false;
+// Keeps |group| for this frame. Its number, or -1 when no pack casts it or the frame has no room left.
+static int AddGroup(const ReplaceGroup *group) {
+  if (group->count == 0) return -1;
   if (!s_frame_touched) {
     ClearTags();
     s_frame_touched = true;
   }
-  if (s_group_count >= kMaxGroups) return false;
-  s_groups[s_group_count] = group;
-  s_open = s_group_count++;
+  if (s_group_count >= kMaxGroups) return -1;
+  s_groups[s_group_count] = *group;
+  return s_group_count++;
+}
+
+// Opens a draw for the cast member (|kind|, |id|). False when no pack casts it here, or when another
+// member's draw is still open (a handler that runs another sprite keeps the outer tag).
+static bool Open(int kind, int id, int subtype) {
+  if (!GateOpen() || s_open >= 0) return false;
+  ReplaceGroup group = {0};
+  group.count = (uint8)ReplaceTable_Cast(kind, id, subtype, group.targets, kReplaceGroupTargets);
+  int added = AddGroup(&group);
+  if (added < 0) return false;
+  s_open = added;
   memcpy(s_before, oam_buf, kOamBytes);
   return true;
 }
@@ -96,6 +108,8 @@ static void Close(void) {
   const uint8 *now = (const uint8 *)oam_buf;
   for (int i = 0; i < kOamSlots; i++) {
     if (memcmp(now + i * 4, s_before + i * 4, 4) == 0) continue;
+    if (s_slot_item[i] && memcmp(now + i * 4, s_slot_bytes[i], 4) == 0) continue;
+    s_slot_item[i] = false;
     s_slot_group[i] = (uint8)s_open;
     memcpy(s_slot_bytes[i], now + i * 4, 4);
     s_tagged = true;
@@ -115,6 +129,22 @@ void GameHook_ReplaceRun(int kind, int id, void (*run)(void)) {
   if (tagged) Close();
 }
 
+void SpriteReplace_TagItem(int item, const OamEnt *from, const OamEnt *to) {
+  if (!GateOpen() || from >= to) return;
+  ReplaceGroup group = {.item = true, .first_tile = from->charnum};
+  if (item >= 0) group.count = (uint8)ReplaceTable_Cast(kReplaceCast_Item, item, 0xff, group.targets, kReplaceGroupTargets);
+  int added = AddGroup(&group);
+  if (added < 0 && s_open < 0) return;
+  for (const OamEnt *e = from; e < to; e++) {
+    int slot = (int)(e - oam_buf);
+    if (slot < 0 || slot >= kOamSlots) continue;
+    s_slot_group[slot] = added < 0 ? kNoGroup : (uint8)added;
+    s_slot_item[slot] = true;
+    memcpy(s_slot_bytes[slot], e, 4);
+  }
+  if (added >= 0) s_tagged = true;
+}
+
 void GameHook_ReplaceFrameEnd(void) {
   if (!s_frame_touched && s_tagged) ClearTags();
   s_frame_touched = false;
@@ -129,7 +159,7 @@ static int BankFor(int target, int row) {
   const uint16 *colors = ReplaceTable_Palette(target, row, &flags);
   if (colors == NULL) return kPpuReplaceStockRow;
   if (s_bank_count >= kPpuReplaceBanks) return kPpuReplaceNone;
-  s_banks[s_bank_count] = (ReplaceBank){ (uint8)target, (uint8)row, flags, colors };
+  s_banks[s_bank_count] = (ReplaceBank){(uint8)target, (uint8)row, flags, colors};
   return s_bank_count++;
 }
 
@@ -145,10 +175,16 @@ static int SlotCells(Ppu *ppu, int i) {
     int tile = ((((oam1 & 0xff) >> 4) + (q >> 1)) << 4 | (((oam1 & 0xf) + (q & 1)) & 0xf)) & 0xff;
     int sheet = (oam1 & 0x100) ? sheets[tile >> 6] : kReplaceSheet_FirstPage;
     if (oam1 & 0x100) tile &= 0x3f;
+    if (group->item) {
+      int step = tile - group->first_tile;
+      if (step & ~0x11) continue;
+      sheet = kReplaceSheet_Item;
+      tile = (step >> 3) | (step & 1);
+    }
     uint8 found = kNoTarget, one = (uint8)target;
     const uint16 *cell = target == kNoTarget
-        ? ReplaceTable_Cell(sheet, tile, group->targets, group->count, &found)
-        : ReplaceTable_Cell(sheet, tile, &one, 1, &found);
+                         ? ReplaceTable_Cell(sheet, tile, group->targets, group->count, &found)
+                         : ReplaceTable_Cell(sheet, tile, &one, 1, &found);
     if (cell == NULL) continue;
     ppu->oamReplaceCell[i][q] = cell;
     target = found;
@@ -158,8 +194,7 @@ static int SlotCells(Ppu *ppu, int i) {
 
 static bool SlotStillTagged(const Ppu *ppu, int i) {
   const uint8 *b = s_slot_bytes[i];
-  return s_slot_group[i] != kNoGroup && ppu->oam[i * 2] == (b[0] | b[1] << 8) &&
-         ppu->oam[i * 2 + 1] == (b[2] | b[3] << 8);
+  return s_slot_group[i] != kNoGroup && ppu->oam[i * 2] == (b[0] | b[1] << 8) && ppu->oam[i * 2 + 1] == (b[2] | b[3] << 8);
 }
 
 // A target that found no free bank is drawn as the game draws it, whole, so a person is never half
@@ -174,8 +209,10 @@ static void DropTarget(Ppu *ppu, int target) {
   s_last_dropped++;
 }
 
-void GameHook_ReplaceHandOver(Ppu *ppu) {
-  if (!s_tagged || !GateOpen()) {
+void GameHook_ReplaceHandOver(Ppu *ppu, uint32 render_flags) {
+  bool open = GateOpen();
+  ReplaceIcons_HandOver(ppu, open && (render_flags & kPpuRenderFlags_NewRenderer) != 0);
+  if (!s_tagged || !open) {
     if (ppu->replaceActive) {
       ppu->replaceActive = false;
       s_last_slots = s_bank_count = s_last_dropped = 0;
@@ -203,19 +240,25 @@ void GameHook_ReplaceHandOver(Ppu *ppu) {
   ppu->replaceActive = s_last_slots != 0;
 }
 
+void GameHook_ReplaceDrawEnd(Ppu *ppu) {
+  ReplaceIcons_DrawEnd(ppu);
+}
+
 // What the last drawn frame replaced, for a test that follows a pack: 0 the PPU's switch, 1 the slots
 // redrawn, 2 the banks in use, 3 the targets left as the game draws them for want of a bank, 4 whether a
-// table is loaded, 5 whether the gate is open in WRAM. -1 without Developer Tools.
+// table is loaded, 5 whether the gate is open in WRAM, 6 the item tiles on the HUD layer. -1 without
+// Developer Tools.
 EMSCRIPTEN_KEEPALIVE
 int WasmProbeSpriteReplace(int what) {
   if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools)) return -1;
   switch (what) {
-  case 0: return g_zenv.ppu->replaceActive;
-  case 1: return s_last_slots;
-  case 2: return s_bank_count;
-  case 3: return s_last_dropped;
-  case 4: return ReplaceTable_Loaded();
-  case 5: return (enhanced_features4 & kSpriteReplace_Gate) != 0;
+    case 0: return g_zenv.ppu->replaceActive;
+    case 1: return s_last_slots;
+    case 2: return s_bank_count;
+    case 3: return s_last_dropped;
+    case 4: return ReplaceTable_Loaded();
+    case 5: return (enhanced_features4 & kSpriteReplace_Gate) != 0;
+    case 6: return g_zenv.ppu->replaceIconCount;
   }
   return -1;
 }

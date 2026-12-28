@@ -7,4 +7,6 @@ type PngHeader = PictureSize & { depth: number; color: number; interlace: number
 
 type PngChunk = { type: string; data: Uint8Array };
 
-export type { PictureSize, PngChunk, PngHeader, RgbaPicture };
+type Near = { left: number; up: number; corner: number };
+
+export type { Near, PictureSize, PngChunk, PngHeader, RgbaPicture };

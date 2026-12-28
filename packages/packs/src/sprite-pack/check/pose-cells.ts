@@ -1,10 +1,6 @@
 /* @layer shared-storage @kind logic */
 import type { PosePart, SpriteTargetRecord, TargetCell } from '@rotp/game-data';
-import { SPRITE_SHEET_COLUMNS } from '@rotp/hub-contracts';
-
-const BIG_PART = 16;
-
-const BIG_STEPS: readonly number[] = [0, 1, SPRITE_SHEET_COLUMNS, SPRITE_SHEET_COLUMNS + 1];
+import { BIG_PART, BIG_STEPS } from './pose-cells.constants';
 
 const groupOf = ({ source }: TargetCell): string => JSON.stringify({ ...source, tile: 0 });
 

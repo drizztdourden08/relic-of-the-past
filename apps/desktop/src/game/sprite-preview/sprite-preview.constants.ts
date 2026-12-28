@@ -1,9 +1,16 @@
 /* @layer bridge-wasm @kind constants */
 import { FEATURES_BY_ID } from '@rotp/features';
+import type { ScreenId } from '@rotp/game-data';
 
 const SPRITE_GATE_WORD = 4;
 
 const SPRITE_GATE_BITS = FEATURES_BY_ID.spriteReplacement?.bit ?? 0;
+
+const CHEAT_GATE_WORD = 3;
+
+const CHEAT_GATE_BITS = 5;
+
+const ITEM_PREVIEW_SCREEN: ScreenId = 'screen-204';
 
 const PREVIEW_PLAYER = 'LINK';
 
@@ -24,6 +31,6 @@ const CHANNELS = 4;
 const SOLID = 255;
 
 export {
-  BELOW_SPRITE, CHANNELS, PREVIEW_PLAYER, PREVIEW_STAGES, PREVIEW_WIDTH, ROOM_PATCH_MARGIN,
+  BELOW_SPRITE, CHANNELS, CHEAT_GATE_BITS, CHEAT_GATE_WORD, ITEM_PREVIEW_SCREEN, PREVIEW_PLAYER, PREVIEW_STAGES, PREVIEW_WIDTH, ROOM_PATCH_MARGIN,
   SETTLE_FRAMES, SOLID, SPRITE_GATE_BITS, SPRITE_GATE_WORD, WAKE_FRAMES,
 };
