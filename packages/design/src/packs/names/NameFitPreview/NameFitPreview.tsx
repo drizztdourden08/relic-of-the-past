@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box, Button, EmptyState, Flex, SectionHeader, Stack, Status, Text } from '@drizztdourden08/tessera/primitives';
-import { PreviewView } from '../../preview';
+import { PreviewView } from '../../language/compounds/preview';
 import type { NameFitPreviewProps } from './NameFitPreview.type';
 import './NameFitPreview.css';
 

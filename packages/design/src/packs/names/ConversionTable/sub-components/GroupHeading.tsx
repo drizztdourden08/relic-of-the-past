@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback } from 'react';
 import { Box, Checkbox, Icon, Pressable, Status, Text } from '@drizztdourden08/tessera/primitives';
-import type { GroupHeadingProps } from '../../ConversionTable.type';
+import type { GroupHeadingProps } from '../ConversionTable.type';
 
 const GroupHeading = (props: GroupHeadingProps) => {
   const { group, open, words, onToggle, onAccept } = props;

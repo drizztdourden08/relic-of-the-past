@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { NameGrammar } from '@rotp/languages';
-import { GENDERS, NUMBERS } from './NameValuesGrid.constants';
+import { GENDERS, NUMBERS } from '../NameValuesGrid.constants';
 
 const withGender = (grammar: NameGrammar, picked: string): NameGrammar => {
   const { gender: _dropped, ...rest } = grammar;

@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback } from 'react';
 import { Field, Stack, Status, TextInput } from '@drizztdourden08/tessera/primitives';
-import { NameGrammarFields } from './NameGrammarFields';
+import { NameGrammarFields } from './sub-components/NameGrammarFields';
 import type { ChangeEvent } from 'react';
 import type { NameValuesGridProps } from './NameValuesGrid.type';
 

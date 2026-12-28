@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind component */
 import { useCallback, useMemo } from 'react';
 import { Checkbox, Field, Grid, Select } from '@drizztdourden08/tessera/primitives';
-import { grammarWith } from './grammar-with';
-import { GENDERS, GRAMMAR_COLUMN_WIDTH, NUMBERS, UNSET } from './NameValuesGrid.constants';
-import type { NameGrammarFieldsProps } from './NameValuesGrid.type';
+import { grammarWith } from '../behavior/grammar-with';
+import { GENDERS, GRAMMAR_COLUMN_WIDTH, NUMBERS, UNSET } from '../NameValuesGrid.constants';
+import type { NameGrammarFieldsProps } from '../NameValuesGrid.type';
 
 const NameGrammarFields = (props: NameGrammarFieldsProps) => {
   const { grammar, facts, readOnly, words, onGrammarChange } = props;

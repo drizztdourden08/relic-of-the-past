@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { EmptyState, Table, TableCell, TableRow, TableSection } from '@drizztdourden08/tessera/primitives';
-import { FitReportLine } from './FitReportLine';
+import { FitReportLine } from './sub-components/FitReportLine';
 import type { FitReportProps } from './FitReport.type';
 
 const FitReport = (props: FitReportProps) => {

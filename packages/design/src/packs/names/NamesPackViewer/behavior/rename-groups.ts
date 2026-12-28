@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { isMenuOnly, languageFamily, nameCatalog, originalValue } from '@rotp/languages';
 import type { NamePack, PackLanguage } from '@rotp/languages';
-import type { RenameGroup } from './NamesPackViewer.type';
+import type { RenameGroup } from '../NamesPackViewer.type';
 
 const familyOf = ({ key, family }: PackLanguage) => languageFamily(key) ?? family ?? null;
 

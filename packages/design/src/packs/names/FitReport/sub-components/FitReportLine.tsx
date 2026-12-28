@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback } from 'react';
 import { Button, Status, TableCell, TableRow, Text } from '@drizztdourden08/tessera/primitives';
-import type { FitReportRowProps } from './FitReport.type';
+import type { FitReportRowProps } from '../FitReport.type';
 
 const FitReportLine = (props: FitReportRowProps) => {
   const { row, words, onOpen } = props;

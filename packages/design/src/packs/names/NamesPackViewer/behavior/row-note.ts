@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import type { NamesPackViewerWords, RenameRow } from '../../NamesPackViewer.type';
+import type { NamesPackViewerWords, RenameRow } from '../NamesPackViewer.type';
 
 const rowNote = ({ label, value, menuOnly, original, isNew }: RenameRow, words: NamesPackViewerWords): string => {
   if (menuOnly) return words.menuOnly(original ?? label);

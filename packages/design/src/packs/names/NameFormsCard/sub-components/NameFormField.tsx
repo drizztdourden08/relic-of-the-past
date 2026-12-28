@@ -2,7 +2,7 @@
 import { useCallback } from 'react';
 import { Field, Status, TextInput } from '@drizztdourden08/tessera/primitives';
 import type { ChangeEvent } from 'react';
-import type { NameFormFieldProps } from './NameFormsCard.type';
+import type { NameFormFieldProps } from '../NameFormsCard.type';
 
 const NameFormField = (props: NameFormFieldProps) => {
   const { form, readOnly, words, onOverride } = props;

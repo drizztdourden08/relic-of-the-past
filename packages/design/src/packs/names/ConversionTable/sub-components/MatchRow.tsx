@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useCallback } from 'react';
 import { Box, Checkbox, Select, Status, Text } from '@drizztdourden08/tessera/primitives';
-import type { MatchRowProps } from '../../ConversionTable.type';
+import type { MatchRowProps } from '../ConversionTable.type';
 
 const MatchRow = (props: MatchRowProps) => {
   const { row, forms, words, onAccept, onFormChange } = props;

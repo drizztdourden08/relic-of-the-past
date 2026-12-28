@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { BlockDoc, GlossaryTerm, GlyphMetrics, GlyphSheet } from '@rotp/languages';
-import type { PreviewWords } from '../../preview';
+import type { PreviewWords } from '../../language/compounds/preview';
 import type { NameFitTone } from '../names.type';
 
 type NameFitLine = {

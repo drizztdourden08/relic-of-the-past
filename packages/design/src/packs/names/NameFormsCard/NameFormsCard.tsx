@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Grid, SectionHeader, Stack } from '@drizztdourden08/tessera/primitives';
-import { NameFormField } from './NameFormField';
+import { NameFormField } from './sub-components/NameFormField';
 import { FORM_COLUMN_WIDTH } from './NameFormsCard.constants';
 import type { NameFormsCardProps } from './NameFormsCard.type';
 
