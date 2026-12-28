@@ -22,9 +22,14 @@ interface AreaPlan {
   rows: number;
 }
 
+interface AreaNeeds {
+  width: number;
+  row: number;
+}
+
 interface AreaPlanArgs {
   count: number;
-  needs: number;
+  needs: AreaNeeds;
   width: number;
   height: number;
 }
@@ -33,4 +38,4 @@ interface LastChecksProps {
   found: readonly FoundCheck[];
 }
 
-export type { AreaListProps, AreaPlan, AreaPlanArgs, CountBarProps, FoundCheck, LastChecksProps };
+export type { AreaListProps, AreaNeeds, AreaPlan, AreaPlanArgs, CountBarProps, FoundCheck, LastChecksProps };

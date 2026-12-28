@@ -14,7 +14,7 @@ const Mounted = () => (
   <StreamRouteRow name="Timer" path="/timer" state="ready" stateLabel="ready" switchLabel="Offer Timer" on onSelect={() => undefined} onToggle={() => undefined} />
 );
 `,
-  propsHash: '0000000000000000',
+  propsHash: '9f6bf4383a48f808',
 } satisfies ComponentUsage;
 
 export { usage };

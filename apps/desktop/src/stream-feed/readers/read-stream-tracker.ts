@@ -7,6 +7,7 @@ import type { TrackerSlice } from '@rotp/stream-views';
 import { firedLocations, getSessionState } from '@app/game/randomizer-client';
 import { getCompletedChecks, getCurrentInventory } from '@app/game/tracker';
 import { rotpKindOf } from '@app/randomizer/rotp-randomizer/rotp-tracker/rotp-tracker-kind-of';
+import { inGameLanguage } from '@app/shell/game-locale';
 import { KEPT_ROWS } from '../stream-feed.constants';
 import { checkCardNow } from './check-card-now';
 import { shownRun } from './shown-run';
@@ -21,7 +22,7 @@ const readStreamTracker = (): TrackerSlice => {
   const inOrder = takenInOrder(new Set(checks)).filter((id) => listed.has(locationKeyOfCheck(id)));
   const fired = [...completedLocationKeys([], firedLocations())];
   const taken = [...fired, ...inOrder.map((id) => locationKeyOfCheck(id))];
-  const areas = trackerAreas(locations, taken);
+  const areas = inGameLanguage(() => trackerAreas(locations, taken));
   const run = shownRun();
   return {
     items: [...getCurrentInventory()],

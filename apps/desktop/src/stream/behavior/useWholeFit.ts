@@ -43,9 +43,13 @@ const useWholeFit = (least: LeastRoomWish): WholeFit => {
     sizes.observe(room);
     const changes = new MutationObserver(fit);
     changes.observe(drawn, { childList: true, subtree: true });
+    drawn.addEventListener('load', fit, true);
+    document.fonts.addEventListener('loadingdone', fit);
     return () => {
       sizes.disconnect();
       changes.disconnect();
+      drawn.removeEventListener('load', fit, true);
+      document.fonts.removeEventListener('loadingdone', fit);
     };
   }, [least]);
 

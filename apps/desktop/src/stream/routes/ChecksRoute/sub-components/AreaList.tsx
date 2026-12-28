@@ -3,14 +3,14 @@ import { useMemo } from 'react';
 import { Box, ProgressBar, Text } from '@drizztdourden08/tessera/primitives';
 import { useRoomSize } from '@app/hooks/useRoomSize';
 import { ValueBox } from '@app/primitives/ValueBox';
+import { areaNeeds } from '../behavior/area-needs';
 import { areaPlan } from '../behavior/area-plan';
-import { areaWidth } from '../behavior/area-width';
 import { AREA_COLUMNS_VARIABLE, AREA_ROWS_VARIABLE } from '../ChecksRoute.constants';
 import type { AreaListProps } from '../ChecksRoute.type';
 
 const AreaList = ({ areas }: AreaListProps) => {
   const { roomRef, width, height } = useRoomSize();
-  const { columns, rows } = areaPlan({ count: areas.length, needs: areaWidth(areas), width, height });
+  const { columns, rows } = areaPlan({ count: areas.length, needs: areaNeeds(areas), width, height });
   const values = useMemo(() => ({ [AREA_COLUMNS_VARIABLE]: columns, [AREA_ROWS_VARIABLE]: rows }), [columns, rows]);
 
   return (
