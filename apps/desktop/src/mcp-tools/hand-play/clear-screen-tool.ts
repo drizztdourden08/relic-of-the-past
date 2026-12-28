@@ -9,6 +9,7 @@ import { isWallmasterHold } from './is-wallmaster-hold';
 import { killRounds } from './kill-rounds';
 import { liveDrops } from './live-drops';
 import { openPlay } from './open-play';
+import { passFade } from './pass-fade';
 import { spriteName } from './sprite-name';
 import { withPad } from './with-pad';
 
@@ -31,7 +32,10 @@ const clearScreenTool = defineMcpTool({
   destructive: true,
   args: {},
   run: () => runDevTool((core) => withPad(async (pad) => {
-    if (!isWallmasterHold(core)) openPlay(core);
+    if (!isWallmasterHold(core)) {
+      await passFade(core, pad);
+      openPlay(core);
+    }
     if (!cheatCategoryAllowed('combat')) return { ok: false, error: NO_COMBAT_CHEATS };
     const { before, settled } = await killRounds(core, pad);
     const after = fightersOf(core);

@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind logic */
 import type { SimDoor } from '../../simulation/types/interactable.type';
 import { BLAST_WALL_TYPE, CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE } from '../exits/exits.constants';
+import { facingDoor } from '../exits/facing-door';
 import type { RoomFacts } from './room.type';
-import { CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS } from './room-tags.constants';
+import { CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, LOCKS } from './room-tags.constants';
 import { shutterOpener } from './shutter-opener';
 
-const doorOpener = ({ kind, nativeType }: SimDoor, facts: RoomFacts | null): string | null => {
+const doorOpener = (door: SimDoor, facts: RoomFacts | null): string | null => {
+  const { kind, nativeType } = door;
   if (nativeType === CURTAIN_DOOR_TYPE) return CURTAIN_OPENER;
   if (nativeType === CRACKED_DOOR_TYPE) return DOOR_OPENERS.bombable ?? null;
   if (nativeType === BLAST_WALL_TYPE) {
@@ -13,7 +15,11 @@ const doorOpener = ({ kind, nativeType }: SimDoor, facts: RoomFacts | null): str
     return way ?? DOOR_OPENERS.bombable ?? null;
   }
   if (kind === 'shutter' || kind === 'trap') return facts ? shutterOpener(facts) : null;
-  return DOOR_OPENERS[kind] ?? null;
+  const key = DOOR_OPENERS[kind] ?? null;
+  const other = LOCKS.includes(kind) ? facingDoor(door)?.kind : undefined;
+  return other && other !== kind && LOCKS.includes(other)
+    ? `${key} from this side; from the other side it takes ${DOOR_OPENERS[other]}`
+    : key;
 };
 
 export { doorOpener };

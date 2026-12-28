@@ -5,10 +5,12 @@ import { missText } from './miss-text';
 import { moveToPoint } from './move-to-point';
 import { offAreaText } from './off-area-text';
 import { onScreen } from './on-screen';
+import { passFade } from './pass-fade';
 import { playLiveScreen } from './play-live-screen';
 import type { WalkReport, WalkRequest } from './walk-to-live.type';
 
 const walkToLive = async (core: DevCore, pad: Pad, { point, floor, place }: WalkRequest): Promise<WalkReport> => {
+  await passFade(core, pad);
   const live = playLiveScreen(core);
   if (!onScreen(live, point)) return { ok: false, error: offAreaText(live), areaOrigin: live.ground.origin };
   const moved = await moveToPoint({ core, pad, live, point, floor, place });

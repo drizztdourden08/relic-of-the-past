@@ -9,6 +9,7 @@ import { itemMiss } from './item-miss';
 import { itemRefusal } from './item-refusal';
 import { ITEM_NAMES, SELECTED_ONLY } from './item-use-tool.constants';
 import type { ItemPads, ItemReport, NamedItem } from './play-named-item.type';
+import { passFade } from './pass-fade';
 import { playButton } from './play-button';
 import { selectItem } from './select-item';
 
@@ -21,6 +22,7 @@ const playNamedItem = async (core: DevCore, { menu, play }: ItemPads, order: Nam
   const item = order.item.toLowerCase();
   const slot = ITEM_SLOTS[item];
   if (slot === undefined) return unknownItem(item);
+  await passFade(core, menu);
   const refusal = await selectItem(core, menu, { item, slot }) ?? itemRefusal(core, item);
   if (refusal) return { ok: false, error: refusal, item, selectedSlot: devMemory.read(core, 'ram', ITEM_Y_RAM) };
   if (menu.isOutOfTime()) return { ok: false, error: SELECTED_ONLY, partial: true, item, selectedSlot: slot };

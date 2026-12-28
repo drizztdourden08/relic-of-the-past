@@ -7,7 +7,7 @@ import { CELL } from '../object-kinds.constants';
 import { quarterObjects } from '../quarter-objects';
 import { hasTool } from './has-tool';
 import type { TiledQuarter } from './area.type';
-import { INDOOR_SOLIDS, OUTDOOR_SOLIDS, PASSED_KINDS, PEG_OPENER } from './solid-attrs.constants';
+import { INDOOR_SOLIDS, OUTDOOR_SOLIDS, OBJECT_OPENERS, PASSED_KINDS } from './solid-attrs.constants';
 
 const thingsOf = (core: DevCore, { origin, tiles }: TiledQuarter, corner: Point): TileThing[] => {
   if (!tiles) return [];
@@ -20,7 +20,7 @@ const thingsOf = (core: DevCore, { origin, tiles }: TiledQuarter, corner: Point)
       tile: { row: tile.row + down, col: tile.col + right },
       rows: Math.max(CELL, size),
       cols: Math.max(CELL, size),
-      blocker: { kind, needs, has: hasTool(core, needs), position: tilePixel(origin, tile), opens: kind === 'raised-peg' ? PEG_OPENER : null },
+      blocker: { kind, needs, has: hasTool(core, needs), position: tilePixel(origin, tile), opens: OBJECT_OPENERS[kind] ?? null },
     }));
 };
 

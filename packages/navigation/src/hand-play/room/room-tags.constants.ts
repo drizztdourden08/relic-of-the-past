@@ -34,9 +34,10 @@ const FROM_BEYOND = 'nothing in this room: it opens from the other side';
 const DOOR_OPENERS: Readonly<Record<string, string>> = {
   'small-key': 'a small key', 'big-key': 'the big key', 'bombable': 'a bomb at the wall', 'switch': 'a switch', 'trap': 'the trap being over',
 };
+const LOCKS: readonly string[] = ['small-key', 'big-key'];
 const CURTAIN_OPENER = 'a sword swing';
 
 export {
   BLOCK_DOOR_TAG, CHEST_TAGS, CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, FROM_BEYOND, HOLD_NOTE, HOLD_SWITCH_DOOR, KILL_AREAS,
-  KILL_CHEST_TAG, KILL_DOOR_TAG, NO_SWITCH, ROOM_AREA, SWITCH_CHEST, TOGGLE_SWITCH_DOOR,
+  KILL_CHEST_TAG, KILL_DOOR_TAG, LOCKS, NO_SWITCH, ROOM_AREA, SWITCH_CHEST, TOGGLE_SWITCH_DOOR,
 };

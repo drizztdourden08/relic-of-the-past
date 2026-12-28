@@ -14,6 +14,9 @@ const PASSED_KINDS: ReadonlySet<string> = new Set([
   'raised-peg',
 ]);
 
-const PEG_OPENER = 'a hit on the crystal switch';
+const OBJECT_OPENERS: Readonly<Record<string, string>> = {
+  'raised-peg': 'a hit on the crystal switch',
+  'push-block': 'a push: it slides one block length away from Link, and only once',
+};
 
-export { INDOOR_SOLIDS, OUTDOOR_SOLIDS, PASSED_KINDS, PEG_OPENER };
+export { INDOOR_SOLIDS, OUTDOOR_SOLIDS, OBJECT_OPENERS, PASSED_KINDS };

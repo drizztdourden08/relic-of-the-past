@@ -6,8 +6,9 @@ import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
-import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EXIT_FRAME_LIMIT, EXIT_NEAR_PX } from './hand-play.constants';
+import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EXIT_FAR_PX, EXIT_FRAME_LIMIT, EXIT_NEAR_PX, STAND_FIRST } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
+import { noStandText } from './no-stand-text';
 import { otherQuarterText } from './other-quarter-text';
 import { pixelGap } from './pixel-gap';
 import { screenPlace } from './screen-place';
@@ -43,6 +44,8 @@ const goThroughExitTool = defineMcpTool({
     }
     const isBeside = exit.standPosition !== null && pixelGap(live.report.world, exit.standPosition) <= EXIT_NEAR_PX;
     if (quarter.screen !== live.screen && !isBeside) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
+    if (!exit.standPosition) return { ok: false, error: noStandText(exit), screenId: quarter.screenId, exit };
+    if (pixelGap(live.report.world, exit.standPosition) > EXIT_FAR_PX) return { ok: false, error: STAND_FIRST, screenId: quarter.screenId, exit };
     const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
     const from = screenPlace(readGameState(core));
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
