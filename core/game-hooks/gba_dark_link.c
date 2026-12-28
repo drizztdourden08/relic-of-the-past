@@ -18,7 +18,7 @@
 enum {
   kRecordHealth = 2,
   kChargeWatchFull = 0x30,
-  kOamPieces = 12,
+  kOamPieces = 20,
   kIntroTimer = 0x30,
 };
 

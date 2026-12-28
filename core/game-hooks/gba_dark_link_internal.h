@@ -35,7 +35,8 @@ enum {
 enum { kDlFace_Up, kDlFace_Down, kDlFace_Left, kDlFace_Right };
 
 // Offsets into kGbaAssetDarkLink: the cartridge's block 0x0817D6A0 to 0x0817D854, then the four
-// swords' block 0x081804C0 to 0x08180528. The two speed tables are indexed by facing.
+// swords' block 0x081804C0 to 0x08180528, six tiles of the sheet at 0x0823482C and the four
+// swords' colour rows from 0x083BF978. The two speed tables are indexed by facing.
 enum {
   kDlTab_Palettes = 0x000, kDlTab_ShotOffsets = 0x080, kDlTab_HitX = 0x098, kDlTab_HitY = 0x0e0,
   kDlTab_SpinFrames = 0x128, kDlTab_SpinTimers = 0x158, kDlTab_LeapFrames = 0x164,
@@ -43,7 +44,8 @@ enum {
   kDlTab_ChargeSpeedY = 0x177, kDlTab_ChargeAimX = 0x17b, kDlTab_ChargeAimY = 0x17f,
   kDlTab_SpawnPoints = 0x184, kDlTab_DefeatFrames = 0x194, kDlTab_DefeatTimers = 0x1a3,
   kDlTab_JumpBackTimers = 0x1b2, kDlTab_SwordPlaces = 0x1b4, kDlTab_SwordCorners = 0x1c4,
-  kDlTab_SwordWaits = 0x1d4, kDlTab_Sine = 0x1dc, kDlTab_Size = 0x21c,
+  kDlTab_SwordWaits = 0x1d4, kDlTab_Sine = 0x1dc, kDlTab_SwordTiles = 0x21c,
+  kDlTab_SwordColours = 0x2dc, kDlTab_Size = 0x35c,
 };
 
 // The cartridge's sound numbers (gba_sound_ids.c pairs them with the engine's).
@@ -68,6 +70,10 @@ enum {
 #define dl_charge_watch(k) sprite_unk3[k]
 #define dl_hidden(k) sprite_subtype2[k]
 #define dl_shake(k) sprite_delay_aux4[k]
+
+typedef struct DlPoint {
+  int x, y;
+} DlPoint;
 
 /** The boss's tables, or NULL when the supplement does not carry them. */
 const uint8 *GbaDarkLink_Tables(void);
@@ -132,6 +138,22 @@ void GbaDarkLink_Draw(int k);
 void GbaDarkLink_ShowColours(int k);
 void GbaDarkLink_ForgetRoomColours(void);
 void GbaDarkLink_GiveRoomColoursBack(void);
+void GbaDarkLink_ShowSwordColours(void);
+void GbaDarkLink_HideSwordColours(void);
+/** Every colour on screen, `strength` sixteenths of the way to white. */
+void GbaDarkLink_Whiten(uint8 strength);
 void GbaDarkLink_DrawScene(int k);
+/** One of the four swords, with its top left at a place of the room and `z` pixels below it. */
+void GbaDarkLink_DrawSword(int k, int sword, DlPoint at, int z);
+void GbaDarkLink_LoadSwordTiles(void);
+/** The frames a scene has run, counted in two of the sprite's bytes. */
+int GbaDarkLink_SceneFrames(int k);
+void GbaDarkLink_CountSceneFrame(int k);
+int GbaDarkLink_LongerSide(DlPoint from, DlPoint to);
+/** The place `moved` pixels along the longer side of the way between two places. */
+DlPoint GbaDarkLink_FlyPoint(DlPoint from, DlPoint to, int moved);
+DlPoint GbaDarkLink_PlayerPoint(void);
+/** Where a sword of the first scene is. False once it has left the room. */
+bool GbaDarkLink_IntroSword(int k, int sword, DlPoint *at, int *z);
 
 #endif  // ZELDA3_GBA_DARK_LINK_INTERNAL_H_
