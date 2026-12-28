@@ -15,12 +15,14 @@ const TOWER_OF_HERA_EVENTS: EventSpec[] = [
     requirements: { checkId: 'check-383' } },
   { n: 85, name: 'Tower of Hera: reward taken', group: 'dungeon', dungeonId: 'dungeon-005', gameId: { eventBit: PRIZE_TAKEN_BIT[10] },
     requirements: { checkId: 'check-384' } },
-  { n: 86, name: 'Tower of Hera: all chests opened', group: 'dungeon', dungeonId: 'dungeon-005',
+  { n: 86, name: 'Tower of Hera: all treasure chests opened', group: 'dungeon', dungeonId: 'dungeon-005',
     derivedDungeon: { dungeonId: 'dungeon-005', kinds: ['chest'] } },
-  { n: 87, name: 'Tower of Hera: all keys collected', group: 'dungeon', dungeonId: 'dungeon-005',
-    derivedDungeon: { dungeonId: 'dungeon-005', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 87, name: 'Tower of Hera: all keys, map and compass found', group: 'dungeon', dungeonId: 'dungeon-005',
+    derivedDungeon: { dungeonId: 'dungeon-005', rule: 'key-items' } },
   { n: 88, name: 'Tower of Hera: cleared', group: 'dungeon', dungeonId: 'dungeon-005',
-    derived: { allOf: [{ checkId: 'check-386' }, { checkId: 'check-387' }, { checkId: 'check-383' }, { checkId: 'check-381' }, { checkId: 'check-384' }, { checkId: 'check-385' }] } },
+    derived: { allOf: [{ checkId: 'check-386' }, { checkId: 'check-135' }, { checkId: 'check-383' }, { checkId: 'check-381' }, { checkId: 'check-384' }, { checkId: 'check-385' }] } },
+  { n: 89, name: 'Tower of Hera: every check collected', group: 'dungeon', dungeonId: 'dungeon-005',
+    derivedDungeon: { dungeonId: 'dungeon-005', rule: 'every-check' } },
 ];
 
 export { TOWER_OF_HERA_EVENTS };

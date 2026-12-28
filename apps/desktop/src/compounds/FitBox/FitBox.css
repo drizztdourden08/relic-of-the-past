@@ -1,0 +1,7 @@
+/* @layer renderer-components @kind style */
+.fit-box {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}

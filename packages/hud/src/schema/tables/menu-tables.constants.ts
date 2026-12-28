@@ -47,6 +47,10 @@ const MENU_TABLE: HudFieldTable<HudMenu> = {
     type: 'page', group: 'identity', label: { key: 'hud:schema.menu.start' }, note: { key: 'hud:schema.menu.start.note' },
   },
   remember: { type: 'flag', group: 'identity', label: { key: 'hud:schema.menu.remember' } },
+  roleButtons: {
+    type: 'flag', group: 'buttons', label: { key: 'hud:schema.menu.role-buttons' },
+    note: { key: 'hud:schema.menu.role-buttons.note' },
+  },
   presses: {
     type: 'objects', of: 'press', group: 'buttons', required: true, label: { key: 'hud:schema.menu.presses' },
     note: { key: 'hud:schema.menu.presses.note' },

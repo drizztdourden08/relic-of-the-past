@@ -21,6 +21,7 @@ const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
   ...textsOf('picked'),
   { name: 'page.title', note: { key: 'hud:text.page-title.note' } },
   { name: 'slot.name', note: { key: 'hud:text.slot-name.note' } },
+  { name: 'sort.name', note: { key: 'hud:text.sort-name.note' } },
   { name: 'dungeon_name', note: { key: 'hud:text.dungeon-name.note' } },
 ];
 

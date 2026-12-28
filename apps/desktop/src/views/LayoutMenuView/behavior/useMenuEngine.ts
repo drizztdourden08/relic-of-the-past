@@ -6,6 +6,8 @@ import { NOTHING_DRAWN } from '../LayoutMenuView.constants';
 import type { MenuEngine, MenuEngineInput, MenuEventOf } from '../LayoutMenuView.type';
 import { dropLayoutMenu } from './drop-layout-menu';
 import { errorText } from './error-text';
+import { holdButtons } from './hold-buttons';
+import { keepArrangement } from './keep-arrangement';
 import { leaveFor } from './leave-for';
 import { menuMemory } from './menu-memory';
 import { openMenuState } from './open-menu-state';
@@ -40,7 +42,10 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
       if (!leaveFor(next.open, effect)) return;
       live.current = { ...now, state: next };
       setState(next);
-      if (effect) performEffect(effect, now.game);
+      keepArrangement(now.state, next);
+      if (!effect) return;
+      holdButtons(effect);
+      performEffect(effect, now.game);
     } catch (e: unknown) {
       dropLayoutMenu(errorText(e));
     }

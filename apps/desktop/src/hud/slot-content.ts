@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { buildItemCells, clampGearTier, gearTierCells, maxGearTier } from '@rotp/game-data';
 import { resolveGlyph } from '@rotp/input-mapping';
+import { controllerContent } from './controller-content';
 import { packSlotGlyph } from './pack-slot-glyph';
 import { slotScope } from './slot-scope';
 import { GROUP_GLYPH_ART } from '@app/compounds/HudNodeRenderer';
@@ -56,7 +57,9 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
     ...slots.map((slot) => `${slot.index}=${assignmentToken(assignments[slot.index])}`),
   ].join('|');
 
-  return { slots: content, filledSlots, glyph, signature, scope: slotScope(input) };
+  const controller = controllerContent({ slots, family, packId, glyph });
+
+  return { slots: content, filledSlots, glyph, controller, signature, scope: slotScope(input) };
 };
 
 export { buildSlotContent };

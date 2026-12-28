@@ -1,4 +1,8 @@
 {
+  "role.action": "Botón de acción",
+  "role.action.text": "Levanta, habla, abre y corre. En los menús coge y coloca.",
+  "role.cancel": "Botón de volver",
+  "role.cancel.text": "Usa la espada. En los menús vuelve atrás.",
   "rule.use": "Usar",
   "rule.toggle": "Usar, y usar otra vez para parar",
   "rule.burst": "Usar, y usar otra vez para romperlo",

@@ -27,7 +27,7 @@ const NameEditorPane = (props: NameEditorPaneProps) => {
   return (
     <Box className="name-editor">
       <NameEditorHead label={declaration.label} nameKey={declaration.key} onClose={list.back} />
-      {presence === 'unlinked' && showUnlinked ? (
+      {presence === 'unlinked' && showUnlinked && !packed ? (
         <LinkNotice readOnly={readOnly} onConvert={conversion.start}>{presenceText(t, presence)}</LinkNotice>
       ) : null}
       {packed ? <Callout tone="info">{t('language-names:pack.wins', packed)}</Callout> : null}

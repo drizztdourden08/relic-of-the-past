@@ -12,6 +12,11 @@ export { wasmGetPlayerStateInfo } from '../bridge/player-state';
 export type { PlayerStateInfo } from '../bridge/player-state';
 
 export { wasmGetFramesRun } from '../bridge/wasm-get-frames-run';
+export { wasmGetRunFrames } from '../bridge/wasm-get-run-frames';
+export { wasmGetRunSlot } from '../bridge/wasm-get-run-slot';
+export { wasmGetRunSlotHash } from '../bridge/wasm-get-run-slot-hash';
+export { wasmRunClockResync } from '../bridge/wasm-run-clock-resync';
+export { wasmSetRunClock } from '../bridge/wasm-set-run-clock';
 export { wasmGetPaused } from '../bridge/wasm-get-paused';
 export { wasmGetPendingSteps } from '../bridge/wasm-get-pending-steps';
 export { wasmSetPaused } from '../bridge/wasm-set-paused';
@@ -20,7 +25,7 @@ export {
   wasmHostMenuClose, wasmHostMenuIsHolding, wasmHostMenuSaveAndQuit, wasmHostMenuSetTakeover,
   wasmHostSetActiveItem, wasmHostSetGear,
 } from '../bridge/host-menu';
-export { wasmGetViewportInfo, wasmRenderCleanFrame, wasmSetExtendedAspect } from '../bridge/render';
+export { wasmGetViewportInfo, wasmRebuildPicture, wasmRenderCleanFrame, wasmSetExtendedAspect } from '../bridge/render';
 export { wasmGetGameUIState, wasmSetUIOverlayMode, wasmGetUIOverlayMode, wasmGetMenuState } from '../bridge/ui-state';
 export {
   wasmGetDialogState, wasmSetDialogPacing, wasmSetDialogHidden, wasmGetDialogFont, wasmGetDialogPalette,

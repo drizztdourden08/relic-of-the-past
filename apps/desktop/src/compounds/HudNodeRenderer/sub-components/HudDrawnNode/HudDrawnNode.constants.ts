@@ -17,4 +17,14 @@ const FILL_EDGE: Record<Toward, CSSProperties> = {
   down: { top: 0, left: 0, right: 0 },
 };
 
-export { BAR_FLOW, FACINGS, FILL_EDGE };
+const CONTROLLER_LINE = 0.7;
+
+const IDLE_PAD = {};
+
+const PAD_EDGE = 75;
+
+const KEY_EDGE = 35;
+
+const KEY_INK = 55;
+
+export { BAR_FLOW, CONTROLLER_LINE, FACINGS, FILL_EDGE, IDLE_PAD, KEY_EDGE, KEY_INK, PAD_EDGE };

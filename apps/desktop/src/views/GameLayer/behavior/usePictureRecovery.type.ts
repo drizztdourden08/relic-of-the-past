@@ -1,0 +1,12 @@
+/* @layer renderer-components @kind types */
+import type React from 'react';
+
+interface PictureRecoveryParams {
+  status: string;
+  canvasKey: number;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
+  fxCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+  shadowCanvasRef: React.RefObject<HTMLCanvasElement | null>;
+}
+
+export type { PictureRecoveryParams };

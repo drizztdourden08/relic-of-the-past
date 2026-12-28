@@ -1,0 +1,34 @@
+/* @layer shared-run @kind types */
+import type { RunCounts, RunMark, RunSeed, RunSetup, RunStatus } from '../record/run-record.type';
+
+type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools';
+
+interface RunCardFacts {
+  status: RunStatus;
+  realMs: number;
+  gameMs: number;
+  penaltyMs: number;
+  seed: RunSeed | null;
+  seedCode: string | null;
+  sittings: number;
+  counts: RunCounts;
+  vanillaSafe: boolean;
+  app: string;
+  core: string;
+  romSha1: string;
+  chips: RunChip[];
+  marks: RunMark[];
+  code: string;
+}
+
+interface SeedCardFacts {
+  seed: RunSeed;
+  seedCode: string;
+  options: Readonly<Record<string, string | number | boolean>>;
+  app: string;
+  romSha1: string;
+}
+
+type SeedSetup = Pick<RunSetup, 'seed' | 'options' | 'app' | 'romSha1'>;
+
+export type { RunCardFacts, RunChip, SeedCardFacts, SeedSetup };

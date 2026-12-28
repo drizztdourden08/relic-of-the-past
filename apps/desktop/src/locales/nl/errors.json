@@ -1,6 +1,6 @@
 {
   "rom.usRequired": "Deze ROM levert alleen de taal van het spel; het spel zelf draait op de Amerikaanse ROM. Importeer de Amerikaanse ROM en pak daarna opnieuw uit.",
-  "rom.fontMissing": "Het basislettertype voor {languages, list} ontbreekt en deze ROM kan het niet leveren. Importeer eerst de ROM van die taal.",
+  "rom.fontMissing": "Vereist de letters van het spelbestand {languages, list}. Importeer die ROM via Gegevens > ROM's.",
   "rom.notFound": "ROM-bestand niet gevonden: {file}",
   "rom.zip.none": "Geen ROM-bestand (.sfc/.smc) gevonden in de bron",
   "rom.zip.many": "Meerdere ROM-bestanden gevonden ({count}). Geef precies één ROM op.",

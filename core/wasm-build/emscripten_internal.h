@@ -18,6 +18,7 @@ extern SDL_Window *g_window;
 
 // ── Extended view sizing (defined in emscripten_view.c) ──
 void ApplyExtendedView(void);
+void ApplyRenderFlags(int flags);
 extern int g_ppu_render_flags;
 
 // ── Input (defined in emscripten_main.c) ──
@@ -61,6 +62,9 @@ void FlushPendingVolumes(void);
 // ── SDL renderer/input handlers (defined in emscripten_sdl.c) ──
 extern const struct RendererFuncs kSdlRendererFuncs;
 void SdlRenderer_Resize(void);
+bool SdlRenderer_Rebuild(bool software);
+bool SdlRenderer_IsReady(void);
+void DrawGameFrame(void);
 void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len);
 void HandleInput(int keyCode, bool pressed);
 void HandleCommand(int keyCode);

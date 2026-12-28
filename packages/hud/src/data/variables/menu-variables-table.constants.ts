@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
+import { SIDE_VARIABLES } from './side-variables-table.constants';
 import type { HudVariableDef } from './variables.type';
 
 const ENTRY_NAMES = ['index', 'count', ...HUD_ENTRY_VARIABLES.map(({ name }) => name)];
@@ -29,6 +30,10 @@ const PROGRESS_VARIABLES: readonly HudVariableDef[] = [
 const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
   { name: 'has_focus', note: { key: 'hud:variable.has-focus.note' } },
   { name: 'assigning', note: { key: 'hud:variable.assigning.note' } },
+  { name: 'carrying', note: { key: 'hud:variable.carrying.note' } },
+  { name: 'action_slot', note: { key: 'hud:variable.action-slot.note' } },
+  { name: 'cancel_slot', note: { key: 'hud:variable.cancel-slot.note' } },
+  ...SIDE_VARIABLES,
   ...ENTRY_NAMES.map((name) => ({
     name: `focus_${name}`, note: { key: 'hud:variable.under-cursor.note', values: { name } } as const,
   })),

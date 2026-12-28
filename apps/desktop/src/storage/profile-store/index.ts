@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind barrel */
 export { listProfiles } from './list-profiles';
 export { createProfile } from './create-profile';
+export { refreshProfiles } from './refresh-profiles';
 export { updateProfile } from './update-profile';
 export { setLastProfile } from './set-last-profile';
 export { updateLastPlayed } from './update-last-played';

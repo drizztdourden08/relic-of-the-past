@@ -1,6 +1,6 @@
 /* @layer store-site @kind logic */
 import { HASH_MAX_BYTES } from '@rotp/hub-client';
-import { createSha256 } from './sha256';
+import { createSha256 } from '@rotp/run-record';
 import { SLICE_BYTES } from './hash-pack.constants';
 
 const toHex = (digest: ArrayBuffer) =>

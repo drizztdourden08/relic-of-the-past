@@ -12,6 +12,7 @@ interface RunContext {
   foreignItems?: ReadonlyMap<string, string>;
   spheres?: ReadonlyMap<string, number>;
   liveItems?: ReadonlyMap<string, ItemId>;
+  shownTexts?: (check: CheckRecord, items: readonly ItemId[]) => readonly string[];
 }
 
 type GroupValueOf = (check: CheckRecord, screen: ScreenRecord | undefined, run?: RunContext) => string;

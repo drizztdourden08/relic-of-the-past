@@ -1,0 +1,12 @@
+/* @layer renderer-app @kind style */
+.unit-box {
+  box-sizing: border-box;
+  inline-size: calc(var(--unit-w) * var(--unit));
+  block-size: calc(var(--unit-h) * var(--unit));
+}
+
+.unit-box[data-placed] {
+  position: absolute;
+  inset-block-start: calc(var(--unit-y) * var(--unit));
+  inset-inline-start: calc(var(--unit-x) * var(--unit));
+}

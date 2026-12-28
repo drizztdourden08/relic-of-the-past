@@ -1,7 +1,7 @@
 /* @layer renderer-widgets @kind component */
 import type { WidgetMeta } from '@drizztdourden08/brock-react';
 import { msg } from '@drizztdourden08/brock-core/i18n';
-import { ControlsWidgetContent } from '@app/views/ControlsWidget';
+import { ControlsWidgetContent, ControlsWidgetSettings } from '@app/views/ControlsWidget';
 
 const meta: WidgetMeta = {
   label: msg('widgets:controls.label'),
@@ -12,6 +12,7 @@ const meta: WidgetMeta = {
   defaultDockedSize: 320,
   defaultFloatingSize: { width: 340, height: 360 },
   context: 'game',
+  settings: ControlsWidgetSettings,
 };
 
 const ControlsWidget = () => <ControlsWidgetContent />;

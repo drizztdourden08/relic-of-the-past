@@ -1,0 +1,36 @@
+/* @layer renderer-components @kind style */
+.picture-lost-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-scrim);
+  z-index: var(--z-panel);
+}
+
+.picture-lost-overlay__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  max-width: calc(440 * var(--size-1));
+  padding: var(--space-2xl);
+  border: var(--border-width-thick) solid var(--c-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  text-align: center;
+}
+
+.picture-lost-overlay__title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.picture-lost-overlay__message {
+  margin: 0;
+  color: var(--c-text-dim);
+  font-size: var(--text-base);
+}
