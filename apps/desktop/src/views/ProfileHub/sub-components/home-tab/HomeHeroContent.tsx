@@ -71,7 +71,7 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
       {lastSave && <Aside><HeroLastSaveTile save={lastSave} /></Aside>}
       {progress && <Panel><HeroProgress files={progress} /></Panel>}
       <Box className="home-tab">
-        <HomeTabColumns saves={saves} isGameRunning={isGameRunning} />
+        <HomeTabColumns profileId={profileId} saves={saves} isGameRunning={isGameRunning} />
         <HomeTabDialogs saves={saves} />
       </Box>
     </>

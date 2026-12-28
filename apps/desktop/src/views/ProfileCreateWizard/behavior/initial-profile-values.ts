@@ -10,6 +10,11 @@ const initialProfileValues = (modules: readonly ProfileWizardStepDef[]): Profile
   language: '',
   msuPack: '',
   palace: false,
+  runTimer: true,
+  runSaveStates: true,
+  runLoadPenalty: 0,
+  runTurbo: true,
+  runCheats: true,
   ...wizardInitialSlices(modules),
 });
 

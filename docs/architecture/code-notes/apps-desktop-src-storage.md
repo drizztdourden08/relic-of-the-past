@@ -157,3 +157,11 @@ is dropped. Rapid saves collapse into one write about 400 ms later. A save befor
 loaded waits for the load first, because writing early would clobber every other
 collection's saved layout with a file holding only this key. Entries that are not well formed
 snapshots are dropped on load.
+
+## apps/desktop/src/storage/split-lists-store/
+
+The split lists of the run timer, one file at the data root (`split-lists.json`), shared by every profile. The file is read through `readSplitLists`, which drops entries that are not well formed and puts the default list back, so a file edited by hand cannot break the editor or a run.
+
+## apps/desktop/src/storage/run-files/
+
+A run leaves the app as a run file through the file picker of the platform, named after its run code. A picked file comes back as text, and the check runs on that text in `@rotp/run-record`, so nothing here judges a file.

@@ -13,6 +13,11 @@ type ProfileWizardValues = Record<string, unknown> & {
   language: string;
   msuPack: string;
   palace: boolean;
+  runTimer: boolean;
+  runSaveStates: boolean;
+  runLoadPenalty: number;
+  runTurbo: boolean;
+  runCheats: boolean;
 };
 
 interface PalaceFacts {

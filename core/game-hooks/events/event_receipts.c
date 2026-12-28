@@ -8,6 +8,7 @@
 // falling boss reward is the one grant with no sprite, and it carries its own receipt method.
 #include "../game_hooks_internal.h"
 #include "event_ids.h"
+#include "../run_clock.h"
 
 // Sprite types that grant an item once and never write a durable bit of their own.
 #define SPRITE_SAHASRAHLA 0x16    // shared with the desert cave elder, who grants nothing
@@ -21,8 +22,10 @@
 #define RECEIPT_METHOD_FALLING_PRIZE 3
 #define RECEIPT_METHOD_NPC 0
 
+// The recorders run for the ledger, and for the run clock when the ledger is off: they only
+// call GameHook_RecordEvent, which writes a save byte under the ledger's gate alone.
 static bool LedgerOn(void) {
-  return (enhanced_features5 & kFeatures5_EventLedger) != 0;
+  return (enhanced_features5 & kFeatures5_EventLedger) != 0 || RunClock_On();
 }
 
 static bool IsPrizeItem(uint8 item_id) {

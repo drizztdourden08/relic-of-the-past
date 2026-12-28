@@ -8,6 +8,7 @@ import { CancelJoin } from '../sub-components/CancelJoin';
 import { busyHintOf } from './busy-hint-of';
 import { profileProblem } from './profile-problem';
 import { profileSummary } from './profile-summary';
+import { timerSummary } from './timer-summary';
 
 const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonly WizardStepDef<ProfileWizardValues>[] =>
   placeWizardSteps<ProfileWizardValues>(
@@ -17,6 +18,11 @@ const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonl
         label: stepLabels(t).profile,
         validate: (values) => profileProblem(values, t),
         summary: profileSummary,
+      },
+      {
+        id: STEP_IDS.timer,
+        label: stepLabels(t).timer,
+        summary: (values) => timerSummary(values, t),
       },
       {
         id: STEP_IDS.review,

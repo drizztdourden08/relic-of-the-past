@@ -4,11 +4,12 @@ import type { CreateOutcome } from '@drizztdourden08/tessera/composites';
 import type { CreateProfileOptions } from '@app/profiles/types';
 import { applyProfilePreset } from '@app/views/DataManager/sub-components/profile-manager/profile-presets';
 import type { CreateContext, ProfileWizardValues } from '../ProfileCreateWizard.type';
+import { timerConfigOf } from './timer-config-of';
 
 const createProfileFromValues = async (values: ProfileWizardValues, context: CreateContext): Promise<CreateOutcome> => {
   const { name, rom, preset, language, msuPack, palace } = values;
   const { experimental, modules, onCreateProfile } = context;
-  const overrides = { ...applyProfilePreset(preset), extraDungeon: palace };
+  const overrides = { ...applyProfilePreset(preset), ...timerConfigOf(values), extraDungeon: palace };
   const opts: CreateProfileOptions = {
     name: name.trim(),
     romFile: rom,

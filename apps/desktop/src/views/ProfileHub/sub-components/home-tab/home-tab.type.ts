@@ -100,6 +100,7 @@ interface UseAutoSaveActionsParams extends SaveActionsBase {
 type HomeTabSaves = ReturnType<typeof useHomeTabSaves>;
 
 interface HomeTabColumnsProps {
+  profileId: string;
   saves: HomeTabSaves;
   isGameRunning: boolean;
 }

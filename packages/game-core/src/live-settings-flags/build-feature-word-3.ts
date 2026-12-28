@@ -2,6 +2,7 @@
 import type { GameSettings } from '@rotp/features';
 import { effectiveFeatureIds } from '../live-settings-gate';
 import { sessionGateArmed } from '../session-gate-flags';
+import { cheatsPermitted } from './cheats-permitted';
 import {
   CHEAT_PERMISSION_BITS,
   FEATURE_FLAGS_3,
@@ -19,7 +20,7 @@ const dialogControlsWanted = (s: GameSettings): boolean =>
 const divergenceBits = (s: GameSettings): number => {
   if (s.vanillaSafe) return 0;
   let flags = FEATURE_FLAGS_3.trackerNotifications;
-  if (s.cheatsEnabled) flags |= CHEAT_PERMISSION_BITS;
+  if (cheatsPermitted(s)) flags |= CHEAT_PERMISSION_BITS;
   for (const gate of PARITY_SESSION_GATES) {
     if (sessionGateArmed(gate)) flags |= FEATURE_FLAGS_3[gate];
   }
@@ -35,7 +36,7 @@ const hostDataBits = (s: GameSettings): number => {
   let flags = FEATURE_FLAGS_3.renderQueries | FEATURE_FLAGS_3.overlayQueries;
   if (s.trackerEnabled) flags |= FEATURE_FLAGS_3.trackerQueries;
   if (s.developerToolsEnabled && s.devNavigationData) flags |= FEATURE_FLAGS_3.navigationQueries;
-  const cheatsCanDeliver = s.cheatsEnabled && !s.vanillaSafe;
+  const cheatsCanDeliver = cheatsPermitted(s) && !s.vanillaSafe;
   if (cheatsCanDeliver || sessionGateArmed('itemOverrides') || sessionGateArmed('receiptGrants')) flags |= FEATURE_FLAGS_3.deliveryQueries;
   return flags;
 };

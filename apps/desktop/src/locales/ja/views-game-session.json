@@ -17,5 +17,8 @@
   "openFailed.newer": "このファイルは新しいバージョンのアプリ用です。使うにはアプリを更新してください。",
   "openFailed.tooLarge": "このファイルは大きすぎます。",
   "openFailed.damaged": "このファイルは不完全か、壊れています。",
-  "openFailed.unknown": "このファイルを使用または保存できませんでした。"
+  "openFailed.unknown": "このファイルを使用または保存できませんでした。",
+  "runRefused.stateSave": "このプロファイルのランのルールでは、ステートをセーブできません。",
+  "runRefused.stateLoad": "このプロファイルのランのルールでは、ステートを読み込めません。",
+  "runRefused.turbo": "このプロファイルのランのルールでは、ターボを使えません。"
 }
