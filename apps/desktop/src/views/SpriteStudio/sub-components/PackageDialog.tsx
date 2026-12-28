@@ -7,6 +7,7 @@ import { StudioSection } from '@app/studio';
 import { usePackageForm } from '../behavior/usePackageForm';
 import { PackageClashes } from './PackageClashes';
 import type { PackageDialogProps } from './PackageDialog.type';
+import { PackageRowLabel } from './PackageRowLabel';
 import { PackTextFields } from './PackTextFields';
 import { PreviewField } from './PreviewField';
 
@@ -53,8 +54,7 @@ const PackageDialog = ({ entries, host, onClose }: PackageDialogProps) => {
                 boxed
                 checked={row.allowed && form.checked.has(row.key)}
                 disabled={!row.allowed}
-                label={row.name}
-                help={t(row.allowed ? 'views-sprite-studio:package.from' : 'views-sprite-studio:package.refused', { pack: row.packName })}
+                label={<PackageRowLabel name={row.name} note={t(row.allowed ? 'views-sprite-studio:package.from' : 'views-sprite-studio:package.refused', { pack: row.packName })} />}
                 onChange={(on) => form.toggle(row.key, on)}
               />
             ))}
