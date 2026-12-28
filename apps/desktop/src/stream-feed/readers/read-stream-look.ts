@@ -4,6 +4,7 @@ import type { StreamSlices } from '@rotp/stream-views';
 import { getInputManager } from '@app/input/input-manager/get-input-manager';
 import { mappingIcon } from '@app/input/mapping-icon';
 import { gameI18n } from '@app/shell/game-locale';
+import { useShownSavesStore } from '@app/stores/shown-saves-store';
 import { readStores } from '@app/stream-stores';
 import { readNamesSlice } from '@app/widget-mirror/read-names-slice';
 import { lookFiles } from '../books/look-files';
@@ -25,6 +26,7 @@ const readStreamLook = (): StreamSlices['look'] => ({
   letters: readStreamLetters(),
   buttons: buttonsNow(),
   files: lookFiles.current(),
+  savePictures: useShownSavesStore.getState().pictures,
 });
 
 export { readStreamLook };

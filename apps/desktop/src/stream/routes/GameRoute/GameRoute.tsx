@@ -10,12 +10,16 @@ import { usePictureShadowLoop } from '@app/views/GameLayer/behavior/usePictureSh
 import { usePublishFitSize } from '@app/views/GameLayer/behavior/usePublishFitSize';
 import { GameLayerCanvases } from '@app/views/GameLayer/sub-components/GameLayerCanvases';
 import '@app/views/GameLayer/GameLayer.css';
+import { useStreamerPanel } from '@app/views/GameView/behavior/useStreamerPanel';
+import '@app/views/GameView/GameView.css';
+import { HudStreamerPanel } from '@app/views/HudLayoutView';
 import { useStreamStore } from '../../store/useStreamStore';
 import type { RoutePageProps } from '../../stream.type';
 import { useFramePaint } from './behavior/useFramePaint';
 import { usePictureFit } from './behavior/usePictureFit';
 import { CANVAS_KEY, FEED_GLOW_SOURCE, FEED_SHADOW_SOURCE } from './GameRoute.constants';
 import { StreamOverlays } from './sub-components/StreamOverlays';
+import { StreamSaves } from './sub-components/StreamSaves';
 
 const GameRoute = ({ route, options }: RoutePageProps) => {
   const picture = useStreamStore((s) => s.slices.picture);
@@ -32,6 +36,8 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
   edgeEffectRef.current = picture?.edgeEffect ?? false;
   const withHud = route === 'game';
   const running = useFramePaint(canvasRef, withHud ? BINARY_KIND.frame : BINARY_KIND.bare);
+  const besideHud = useStreamStore((s) => s.slices.overlays?.streamerPanel ?? false);
+  const { rootRef, layout, panel, onWidth } = useStreamerPanel(running && withHud && besideHud);
   const status = running ? 'running' : 'idle';
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, CANVAS_KEY);
   const fitSize = usePictureFit({ containerRef, bufSize, picture, scale: Number(options.scale ?? 0) });
@@ -45,16 +51,20 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
   );
 
   return (
-    <Box className="game-layer stream-game" ref={containerRef} data-align={picture?.align} data-filtering={picture?.filtering}>
-      <GameLayerCanvases
-        canvasKey={CANVAS_KEY}
-        running={running}
-        shadowDebugMode={false}
-        canvasRef={canvasRef}
-        fxCanvasRef={fxCanvasRef}
-        shadowCanvasRef={shadowCanvasRef}
-      />
-      {running && <StreamOverlays width={fitSize.width} height={fitSize.height} withHud={withHud} />}
+    <Box ref={rootRef} className="game-view">
+      <Box className="game-layer stream-game" ref={containerRef} data-align={picture?.align} data-filtering={picture?.filtering}>
+        <GameLayerCanvases
+          canvasKey={CANVAS_KEY}
+          running={running}
+          shadowDebugMode={false}
+          canvasRef={canvasRef}
+          fxCanvasRef={fxCanvasRef}
+          shadowCanvasRef={shadowCanvasRef}
+        />
+        {running && <StreamOverlays width={fitSize.width} height={fitSize.height} withHud={withHud} />}
+      </Box>
+      {panel && <HudStreamerPanel layout={layout} panel={panel} onWidth={onWidth} />}
+      <StreamSaves />
     </Box>
   );
 };

@@ -33,6 +33,7 @@ interface LookSlice {
   letters: StreamLetters;
   buttons: ButtonMapping[];
   files: LookFiles;
+  savePictures: readonly (string | null)[];
 }
 
 export type { LookFiles, LookSlice, PackedLetters, PackedPlayerSheet, StoreSnapshots, StreamLetters };

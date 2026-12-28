@@ -11,9 +11,11 @@ import { useGameFitStore } from '@app/stores/game-fit-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useHudCountdownStore } from '@app/stores/hud-countdown-store';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
+import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useLayoutMenuStore } from '@app/stores/layout-menu-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { useShadowEditorStore } from '@app/stores/shadow-editor-store';
+import { useShownSavesStore } from '@app/stores/shown-saves-store';
 import { useShownToastsStore } from '@app/stores/shown-toasts-store';
 import { useTimerStore } from '@app/stores/timer-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
@@ -49,13 +51,14 @@ const sliceSources: SliceSources = {
     useGameUIStore.subscribe, usePauseMenuStore.subscribe, useLayoutMenuStore.subscribe,
     useDialogSettingsStore.subscribe, useTitleSettingsStore.subscribe, useDeliveryQueueStore.subscribe,
     watchGameEvents.pause, watchLocation, useShownToastsStore.subscribe,
+    useShownSavesStore.subscribe, useHudSettingsStore.subscribe,
   ]),
   hud: sliceSource(readStreamHud, [
     useGameUIStore.subscribe, useHudLayoutStore.subscribe, useControlSchemeStore.subscribe,
     useHudCountdownStore.subscribe, watchGameEvents.profile,
   ]),
   look: sliceSource(readStreamLook, [
-    watchStores('look'), lookFiles.watch, useDialogStore.subscribe, onActiveNamesChanged, gameI18n.subscribe,
+    watchStores('look'), lookFiles.watch, useShownSavesStore.subscribe, useDialogStore.subscribe, onActiveNamesChanged, gameI18n.subscribe,
     watchGameEvents.profile,
   ]),
   menus: sliceSource(readStreamMenus, [

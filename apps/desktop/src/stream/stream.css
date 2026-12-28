@@ -21,7 +21,7 @@ html,
 }
 
 .stream-game.game-layer {
-  inset: 0;
+  inset: 0 var(--game-view-panel) 0 0;
   background: transparent;
 }
 

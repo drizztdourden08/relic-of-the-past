@@ -22,7 +22,7 @@ export type { HudSlice, StreamHudControls, StreamHudValues } from './slice/hud-s
 export type { LookFiles, LookSlice, PackedLetters, PackedPlayerSheet, StoreSnapshots, StreamLetters } from './slice/look-slice.type';
 export type { LostController, MenuCore, MenusSlice } from './slice/menus-slice.type';
 export type { NavigationSlice } from './slice/navigation-slice.type';
-export type { OverlaysSlice, PauseOverlay } from './slice/overlays-slice.type';
+export type { OverlaysSlice, PauseOverlay, SavesHint, SavesPicture } from './slice/overlays-slice.type';
 export type { PictureAlign, PictureSlice, StreamTitle, ViewportSlice } from './slice/picture-slice.type';
 export type { StreamCard, StreamNotice, StreamNoticePart } from './slice/stream-notice.type';
 export type { SessionKind, SplitRow, StreamSlices } from './slice/stream-slices.type';
