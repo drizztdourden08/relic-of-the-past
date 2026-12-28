@@ -7,7 +7,7 @@ import { torchTableRecord } from '../../extensions/second-cartridge-torches';
 import { readEnemyDamageClasses } from '../../compile-dungeons';
 import {
   extractAddedFallingPath, extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
-  extractRoomSpritePaletteSet, extractRoomSpriteRows,
+  extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
@@ -42,6 +42,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceFallingPath: () => assets.addUint8('kGbaPalaceFallingPath', [...extractAddedFallingPath(rom)]),
     kGbaPalaceEntranceMusic: () => assets.addUint8('kGbaPalaceEntranceMusic',
       [extractPalaceEntranceMusic(rom, snes)]),
+    kGbaPalaceShieldShop: () => assets.addUint8('kGbaPalaceShieldShop', extractShieldShop(rom)),
   };
 };
 

@@ -31,7 +31,7 @@ void GameHook_BankSaveLoad(int sram_offset);
 void GameHook_BankSaveErase(int slot);
 void GameHook_BankSaveCopy(int to_slot, int from_slot);
 /* The dungeon's own per-file flags, kept with the bank. Always clear without the extra dungeon. */
-enum { kGbaPalaceFlagGatePaid = 1 };
+enum { kGbaPalaceFlagGatePaid = 1, kGbaPalaceFlagMirrorShieldEaten = 0x8000 };
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
 void GbaAlttp_SanitizeSaveBank(void);
@@ -142,6 +142,14 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 // The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
+
+// The mirror shield a shield eater kept (gba_shield_shop.c). While the file remembers it, the
+// shop of the cartridge's shield shop room sells it back: StockShop fills the shelves and
+// answers true, RunShopItem runs a shelf the base game has no item for and answers true.
+// ShieldReturned is the pickup of a dropped shield of that level.
+bool GbaAlttp_StockShop(int k);
+bool GbaAlttp_RunShopItem(int k);
+void GbaAlttp_ShieldReturned(uint8 level);
 
 // Dialogue the base game has no entry for is served from the second cartridge's own text. A
 // request the base set answers, and every request without the extra dungeon, is left alone.

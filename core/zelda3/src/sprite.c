@@ -1424,6 +1424,7 @@ void Sprite_HandleAbsorptionByPlayer(int k) {  // 86d13c
     break;
   case 14:
     link_shield_type = sprite_subtype[k];
+    GbaAlttp_ShieldReturned(link_shield_type);
     // Shield needs to have the right palette after pikit
     if (enhanced_features1 & kFeatures1_ReloadShieldPaletteAfterPikit)
       Palette_Load_Shield();

@@ -17,6 +17,9 @@ MemBlk GbaAlttpAsset(int index);
 /** Index of a room within this dungeon's room list, or -1 when it is not one of ours. */
 int GbaAlttpFindRoom(uint16 room);
 
+/** A shield eater took the player's shield of this level for good. */
+void GbaAlttpShieldTaken(uint8 level);
+
 /** The gatekeeper's offer: its message, the price that message names and the price asked now.
  *  False outside the extra dungeon. */
 bool GbaAlttpGatekeeperOffer(uint16 *entry, int *named_price, int *asked_price);
