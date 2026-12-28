@@ -27,7 +27,7 @@ enum {
   kGbaAssetTopology,  // kGbaPalaceTopology: Room-to-room connection edges (from, to, quadrant, door slot/hole).
   kGbaAssetTextIds,  // kGbaAlttpTextIds: Native message id per dialogue entry.
   kGbaAssetTextNative,  // kGbaAlttpTextNative: Raw native-encoded dialogue bytes, one entry per message.
-  kGbaAssetTextPortUs,  // kGbaAlttpTextPortUs: Re-encoded (US dialogue font) text, one entry per message.
+  kGbaAssetTextPortUs,  // kGbaAlttpTextPortUs: Dialogue re-encoded for the US text format, commands kept, one entry per message.
   kGbaAssetEntityHandlerTypes,  // kGbaAlttpEntityHandlerTypes: Entity handler type byte per entry in the handler table.
   kGbaAssetEntityHandlers,  // kGbaAlttpEntityHandlers: Entity handler THUMB entry-point addresses, packed as uint32.
   kGbaAssetRoomTagHandlerTags,  // kGbaAlttpRoomTagHandlerTags: Room tag byte per entry in the room-tag handler table.
@@ -41,6 +41,10 @@ enum {
   kGbaAssetObjPalettes,  // kGbaPalaceObjPalettes: Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.
   kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
+  kGbaAssetTextPortEu,  // kGbaAlttpTextPortEu: Dialogue re-encoded for the second text format, commands kept, one entry per message.
+  kGbaAssetGatekeeper,  // kGbaPalaceGatekeeper: The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part.
+  kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none.
+  kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
   kGbaAlttpAssetCount,
 };
 // clang-format on

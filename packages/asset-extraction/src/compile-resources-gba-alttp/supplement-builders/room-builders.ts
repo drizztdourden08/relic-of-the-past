@@ -9,11 +9,11 @@ import { serializeSecretList } from '../serialize-secret-list';
 import type { SupplementBuilders, SupplementContext } from './supplement-builders.type';
 
 const roomBuilders = (context: SupplementContext): SupplementBuilders => {
-  const { rom, assets, source, rooms, roomIds, paletteIds, topology, bgTiles } = context;
+  const { rom, assets, source, rooms, roomIds, paletteIds, topology, bgTiles, gatekeeper } = context;
   return {
     kGbaPalaceRoomIds: () => assets.addUint16('kGbaPalaceRoomIds', rooms.map(room => bankedRoomId(room.id))),
     kGbaPalaceRoomHeaders: () => assets.addPacked('kGbaPalaceRoomHeaders', rooms.map(room => nativeHeaderBytes(room, roomIds))),
-    kGbaPalaceRoomEntities: () => assets.addPacked('kGbaPalaceRoomEntities', rooms.map(serializeEntityList)),
+    kGbaPalaceRoomEntities: () => assets.addPacked('kGbaPalaceRoomEntities', rooms.map(room => serializeEntityList(room, gatekeeper.entityType))),
     kGbaPalaceRoomSecrets: () => assets.addPacked('kGbaPalaceRoomSecrets', rooms.map(serializeSecretList)),
     kGbaPalaceBgGfxSnes4bpp: () => assets.addUint8('kGbaPalaceBgGfxSnes4bpp', [...bgTiles]),
     kGbaPalacePaletteIds: () => assets.addUint8('kGbaPalacePaletteIds', paletteIds),

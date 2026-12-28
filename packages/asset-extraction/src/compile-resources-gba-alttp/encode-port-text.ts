@@ -1,11 +1,8 @@
 /* @layer shared-asset-extraction @kind logic */
-import { compressStrings } from '../text/dialogue-encoder';
+import { toPortDialogue } from '../sources/gba-alttp';
+import type { GbaAlttpTextMessage, PortTextFormat } from '../sources/gba-alttp';
 
-const encodePortText = (plainTexts: readonly string[]): ReturnType<typeof compressStrings> =>
-  compressStrings(plainTexts.map(plainText => plainText
-    .replace(/\+ Control Pad/g, 'Control Pad')
-    .replace(/:/g, ',')
-    .replace(/\s+/g, ' ')
-    .trim()), 'us');
+const encodePortText = (messages: readonly GbaAlttpTextMessage[], format: PortTextFormat): Buffer[] =>
+  messages.map(message => toPortDialogue(message.bytes, format));
 
 export { encodePortText };
