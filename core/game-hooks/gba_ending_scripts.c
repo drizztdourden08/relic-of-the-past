@@ -88,8 +88,15 @@ static void RunMortal(int scene, int k) {
   }
 }
 
+// In front of the ground or, one floor down, between the layers: what the engine gives every sprite
+// before its code runs in play. Nothing else here does it, and a sprite without it is hidden.
+static void SetPriority(int k) {
+  sprite_obj_prio[k] = sprite_obj_prio[k] & 0xcf | (sprite_floor[k] ? 0x10 : 0x20);
+}
+
 static void RunOne(int scene, int k, const Script *script) {
   CountTimers(k, script->timers);
+  SetPriority(k);
   if (script->flags & kHasLink) {
     link_x_coord = script->x + (script->flags & kSway ? kSinusLookupTable[frame_counter] >> 2 : 0);
     link_y_coord = script->y;

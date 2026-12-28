@@ -6,14 +6,16 @@
  *
  * The cartridge keeps one tile list a scene (pointer table 0x08197DA0) in the engine's own stripe
  * layout and hands it to the tilemap upload while the scene loads. The record holds each list with
- * its tiles already as this engine's numbers. The cartridge's screen is 240 by 160 and sits in the
- * middle of this one, so every stripe moves right by one tile and down by four.
+ * its tiles already as this engine's numbers. The cartridge shows its text layer scrolled by 8 and
+ * 51 pixels on a screen of 240 by 160, which sits in the middle of this one. Two rows up and three
+ * pixels of scroll put every caption where the cartridge shows it over the place.
  */
 
 enum {
   kClearBytes = 6,
   kStripeHeader = 4,
-  kShift = 4 * 32 + 1,
+  kShift = -2 * 32,
+  kScroll = 3,
   kLengthMask = 0x3fff,
   kRepeat = 0x4000,
 };
@@ -30,6 +32,8 @@ void GbaEnding_ShowCaption(int scene) {
     dst[at + 1] = position;
     at += kStripeHeader + (size & kRepeat ? 2 : (size & kLengthMask) + 1);
   }
+  BG3HOFS_copy2 = 0;
+  BG3VOFS_copy2 = kScroll;
   dst[length] = 0xff;
   vram_upload_offset = length;
   nmi_load_bg_from_vram = 1;
