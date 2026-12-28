@@ -322,7 +322,7 @@
   "schema.text.wrap": "Flera rader",
   "schema.text.wrap.note": "En lång text fortsätter på nästa rad när delen är för smal.",
   "schema.text.lines": "högst antal rader",
-  "schema.text.lines.note": "Det som inte får plats på raderna kortas av med tre punkter.",
+  "schema.text.lines.note": "En text som behöver fler rader blir mindre, ner till halva storleken.",
   "schema.hero.time": "visas i (ms)",
   "schema.hero.time.note": "Hur länge posen visas innan nästa i listan. Tomt: den visas så länge regeln stämmer.",
   "schema.hero.step": "per bild (ms)",

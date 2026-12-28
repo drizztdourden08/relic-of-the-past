@@ -1,5 +1,4 @@
 /* @layer renderer-hud @kind logic */
-import type { CSSProperties } from 'react';
 import { HUD_ART, resolveValue } from '@rotp/hud';
 import type { HudStretched } from '@rotp/hud';
 import { pictureUrl } from '@app/hud/picture-url';
@@ -20,7 +19,7 @@ const stretchedCss = (picture: HudStretched, scope: StyleScope, unit: number): S
       borderStyle: 'solid', borderColor: 'transparent', borderWidth: widths, boxSizing: 'border-box',
       borderImage: `${image} ${slices} fill / ${widths} ${tail}`,
     },
-    mask: { WebkitMaskBoxImage: `${image} ${slices} fill / ${widths} ${tail}` } as CSSProperties,
+    mask: { WebkitMaskBoxImage: `${image} ${slices} fill / ${widths} ${tail}` },
   };
 };
 

@@ -8,5 +8,6 @@ export { snapGameFontSize } from './snap-game-font-size';
 export { stemForSpriteChar } from './stem-for-sprite-char';
 export { textIntrinsicSize } from './text-intrinsic-size';
 export { textLineHeight } from './text-line-height';
+export { wrapFit } from './wrap-fit';
 export { wrapText } from './wrap-text';
 export { wrappedTextSize } from './wrapped-text-size';

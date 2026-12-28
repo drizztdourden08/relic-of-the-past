@@ -322,7 +322,7 @@
   "schema.text.wrap": "Più righe",
   "schema.text.wrap.note": "Un testo lungo continua nella riga dopo se la parte è troppo stretta.",
   "schema.text.lines": "righe al massimo",
-  "schema.text.lines.note": "Quello che non entra in queste righe viene tagliato con tre puntini.",
+  "schema.text.lines.note": "Un testo che richiede più righe diventa più piccolo, fino a metà della sua dimensione.",
   "schema.hero.time": "mostrata per (ms)",
   "schema.hero.time.note": "Quanto resta questa posa prima della prossima dell'elenco. Vuoto: resta finché la sua regola è vera.",
   "schema.hero.step": "per immagine (ms)",

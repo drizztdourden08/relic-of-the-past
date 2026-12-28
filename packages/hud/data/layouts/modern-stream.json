@@ -714,7 +714,7 @@
                               "hint": {
                                 "words": {
                                   "en": "Press a button to put it there",
-                                  "de": "Drücke eine Taste, um ihn darauf zu legen",
+                                  "de": "Zum Belegen eine Taste drücken",
                                   "es": "Pulsa un botón para ponerlo ahí",
                                   "fr": "Appuyez sur un bouton pour l'y mettre",
                                   "it": "Premi un pulsante per metterlo lì",
@@ -722,7 +722,7 @@
                                   "nl": "Druk op een knop om het daar te zetten",
                                   "pl": "Naciśnij przycisk, aby go tam dać",
                                   "pt": "Aperte um botão para pôr nele",
-                                  "sv": "Tryck på en knapp för att lägga det där"
+                                  "sv": "Tryck på en knapp och lägg det där"
                                 }
                               }
                             },
@@ -2063,7 +2063,7 @@
                   "face": {
                     "from": "font",
                     "family": "sans",
-                    "size": 8,
+                    "size": 6.5,
                     "weight": 700
                   },
                   "color": "$ink-soft",
@@ -2073,8 +2073,8 @@
                   "w": "fill"
                 },
                 "margin": {
-                  "left": 5,
-                  "right": 5,
+                  "left": 2,
+                  "right": 2,
                   "top": 2.5
                 },
                 "place": {
@@ -2090,8 +2090,8 @@
             "element": {
               "type": "controls",
               "box": 13,
-              "step": 10,
-              "gap": 22,
+              "step": 11,
+              "gap": 20,
               "rowGap": 1.5,
               "arrange": "pad",
               "align": "center",
@@ -2973,7 +2973,7 @@
             "element": {
               "type": "controls",
               "box": 16.9,
-              "step": 13,
+              "step": 15.6,
               "gap": 5.2,
               "rowGap": 1,
               "button": {
@@ -3105,6 +3105,24 @@
                   {
                     "kind": "element",
                     "id": "control-letter",
+                    "style": {
+                      "shadow": [
+                        {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0.6,
+                          "color": "#000000",
+                          "opacity": 0.9
+                        },
+                        {
+                          "x": 0,
+                          "y": 0.3,
+                          "blur": 0.6,
+                          "color": "#000000",
+                          "opacity": 0.7
+                        }
+                      ]
+                    },
                     "element": {
                       "type": "glyph",
                       "slot": {
@@ -4284,11 +4302,13 @@
                                 "face": {
                                   "from": "font",
                                   "family": "sans",
-                                  "size": 10,
+                                  "size": 9,
                                   "weight": 700
                                 },
                                 "color": "$ink",
-                                "align": "start"
+                                "align": "start",
+                                "wrap": true,
+                                "lines": 2
                               },
                               "place": {
                                 "column": 2,
@@ -4303,10 +4323,7 @@
                                 }
                               ],
                               "max": {
-                                "w": 80
-                              },
-                              "size": {
-                                "w": "fill"
+                                "w": 72
                               }
                             },
                             {
@@ -5950,19 +5967,20 @@
                   }
                 },
                 {
-                  "kind": "element",
-                  "id": "card-name",
-                  "element": {
-                    "type": "text",
-                    "value": "{focus.name}",
-                    "face": {
-                      "from": "font",
-                      "family": "sans",
-                      "size": 13,
-                      "weight": 700
-                    },
-                    "color": "$ink",
-                    "align": "start"
+                  "kind": "container",
+                  "id": "card-head",
+                  "layout": "grid",
+                  "columns": [
+                    "fill"
+                  ],
+                  "rows": [
+                    "fill"
+                  ],
+                  "size": {
+                    "w": "fill",
+                    "h": {
+                      "px": 27
+                    }
                   },
                   "visible": {
                     "from": "data",
@@ -5970,16 +5988,37 @@
                   },
                   "margin": {
                     "left": 29,
-                    "right": 6,
-                    "top": 8.5
+                    "right": 4,
+                    "top": 1.2
                   },
                   "place": {
                     "column": 1,
                     "row": 1
                   },
-                  "size": {
-                    "w": "fill"
-                  }
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "card-name",
+                      "element": {
+                        "type": "text",
+                        "value": "{focus.name}",
+                        "face": {
+                          "from": "font",
+                          "family": "sans",
+                          "size": 11,
+                          "weight": 700
+                        },
+                        "color": "$ink",
+                        "align": "start",
+                        "wrap": true,
+                        "lines": 2
+                      },
+                      "size": {
+                        "w": "fill"
+                      },
+                      "alignSelf": "center"
+                    }
+                  ]
                 },
                 {
                   "kind": "element",
@@ -6601,32 +6640,54 @@
                   }
                 },
                 {
-                  "kind": "element",
-                  "id": "carry-name",
-                  "element": {
-                    "type": "text",
-                    "value": "{picked.name}",
-                    "face": {
-                      "from": "font",
-                      "family": "sans",
-                      "size": 13,
-                      "weight": 700
-                    },
-                    "color": "$ink",
-                    "align": "start"
+                  "kind": "container",
+                  "id": "carry-head",
+                  "layout": "grid",
+                  "columns": [
+                    "fill"
+                  ],
+                  "rows": [
+                    "fill"
+                  ],
+                  "size": {
+                    "w": "fill",
+                    "h": {
+                      "px": 27
+                    }
                   },
                   "margin": {
                     "left": 29,
-                    "right": 6,
-                    "top": 8.5
+                    "right": 4,
+                    "top": 1.2
                   },
                   "place": {
                     "column": 1,
                     "row": 1
                   },
-                  "size": {
-                    "w": "fill"
-                  }
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "carry-name",
+                      "element": {
+                        "type": "text",
+                        "value": "{picked.name}",
+                        "face": {
+                          "from": "font",
+                          "family": "sans",
+                          "size": 11,
+                          "weight": 700
+                        },
+                        "color": "$ink",
+                        "align": "start",
+                        "wrap": true,
+                        "lines": 2
+                      },
+                      "size": {
+                        "w": "fill"
+                      },
+                      "alignSelf": "center"
+                    }
+                  ]
                 },
                 {
                   "kind": "element",

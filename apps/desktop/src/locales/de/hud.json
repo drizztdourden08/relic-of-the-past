@@ -322,7 +322,7 @@
   "schema.text.wrap": "Mehrere Zeilen",
   "schema.text.wrap.note": "Ein langer Text geht in der nächsten Zeile weiter, wenn das Teil zu schmal ist.",
   "schema.text.lines": "Zeilen höchstens",
-  "schema.text.lines.note": "Was nicht in diese Zeilen passt, wird mit drei Punkten abgekürzt.",
+  "schema.text.lines.note": "Ein Text, der mehr Zeilen braucht, wird kleiner, höchstens bis zur halben Größe.",
   "schema.hero.time": "Dauer (ms)",
   "schema.hero.time.note": "Wie lange diese Pose bleibt, bevor die nächste der Liste kommt. Leer: Sie bleibt, solange ihre Regel zutrifft.",
   "schema.hero.step": "je Bild (ms)",

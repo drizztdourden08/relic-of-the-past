@@ -322,7 +322,7 @@
   "schema.text.wrap": "Várias linhas",
   "schema.text.wrap.note": "Um texto longo continua na linha seguinte quando a peça é estreita demais.",
   "schema.text.lines": "máximo de linhas",
-  "schema.text.lines.note": "O que não cabe nestas linhas é cortado com três pontos.",
+  "schema.text.lines.note": "Um texto que precisa de mais linhas fica menor, até a metade do tamanho.",
   "schema.hero.time": "mostrada por (ms)",
   "schema.hero.time.note": "Quanto tempo esta pose fica antes da seguinte da lista. Vazio: fica enquanto a regra for verdadeira.",
   "schema.hero.step": "por imagem (ms)",

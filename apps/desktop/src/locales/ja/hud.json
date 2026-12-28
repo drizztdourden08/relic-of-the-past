@@ -322,7 +322,7 @@
   "schema.text.wrap": "複数行",
   "schema.text.wrap.note": "パーツの幅が足りないとき、長い文は次の行に続きます。",
   "schema.text.lines": "最大行数",
-  "schema.text.lines.note": "この行数に入らない部分は「...」で省略します。",
+  "schema.text.lines.note": "この行数に入らない文は、半分の大きさまで小さくなります。",
   "schema.hero.time": "表示時間 (ms)",
   "schema.hero.time.note": "リストの次のポーズに移るまでの時間です。空のときは、条件が正しい間ずっと続きます。",
   "schema.hero.step": "1枚の時間 (ms)",

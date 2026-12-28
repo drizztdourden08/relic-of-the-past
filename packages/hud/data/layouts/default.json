@@ -755,7 +755,7 @@
               "hint": {
                 "words": {
                   "en": "Press a button to put it there",
-                  "de": "Drücke eine Taste, um ihn darauf zu legen",
+                  "de": "Zum Belegen eine Taste drücken",
                   "es": "Pulsa un botón para ponerlo ahí",
                   "fr": "Appuyez sur un bouton pour l'y mettre",
                   "it": "Premi un pulsante per metterlo lì",
@@ -763,7 +763,7 @@
                   "nl": "Druk op een knop om het daar te zetten",
                   "pl": "Naciśnij przycisk, aby go tam dać",
                   "pt": "Aperte um botão para pôr nele",
-                  "sv": "Tryck på en knapp för att lägga det där"
+                  "sv": "Tryck på en knapp och lägg det där"
                 }
               }
             }
@@ -1468,8 +1468,8 @@
             "element": {
               "type": "controls",
               "box": 13,
-              "step": 10,
-              "gap": 20,
+              "step": 12,
+              "gap": 16,
               "rowGap": 1.5,
               "arrange": "pad",
               "hide": "none",
@@ -2409,7 +2409,7 @@
             "element": {
               "type": "controls",
               "box": 13,
-              "step": 10,
+              "step": 12,
               "gap": 4,
               "rowGap": 1,
               "button": {
@@ -2504,6 +2504,24 @@
                   {
                     "kind": "element",
                     "id": "control-letter",
+                    "style": {
+                      "shadow": [
+                        {
+                          "x": 0,
+                          "y": 0,
+                          "blur": 0.6,
+                          "color": "#000000",
+                          "opacity": 0.9
+                        },
+                        {
+                          "x": 0,
+                          "y": 0.3,
+                          "blur": 0.6,
+                          "color": "#000000",
+                          "opacity": 0.7
+                        }
+                      ]
+                    },
                     "element": {
                       "type": "glyph",
                       "slot": {
@@ -2576,7 +2594,7 @@
                       "top": 2
                     },
                     "max": {
-                      "w": 14
+                      "w": 20
                     },
                     "visible": {
                       "from": "data",
@@ -3907,7 +3925,7 @@
                                     "hint": {
                                       "words": {
                                         "en": "Press a button to put it there",
-                                        "de": "Drücke eine Taste, um ihn darauf zu legen",
+                                        "de": "Zum Belegen eine Taste drücken",
                                         "es": "Pulsa un botón para ponerlo ahí",
                                         "fr": "Appuyez sur un bouton pour l'y mettre",
                                         "it": "Premi un pulsante per metterlo lì",
@@ -3915,7 +3933,7 @@
                                         "nl": "Druk op een knop om het daar te zetten",
                                         "pl": "Naciśnij przycisk, aby go tam dać",
                                         "pt": "Aperte um botão para pôr nele",
-                                        "sv": "Tryck på en knapp för att lägga det där"
+                                        "sv": "Tryck på en knapp och lägg det där"
                                       }
                                     }
                                   }

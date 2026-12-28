@@ -122,6 +122,14 @@ The `rupee` element is a rupee whose colour follows the size of the wallet. It i
 unless the wallet grows by upgrades. Then `packages/hud/data/rupees.json` picks the picture by
 the most the wallet holds. A layout can bring its own `rules`.
 
+### Texts in two lines
+
+A text without `wrap` shrinks until it fits its box, which makes a long name in some languages
+hard to read. With `"wrap": true, "lines": 2` it first takes a second line at its full size. It
+shrinks only when it needs more lines, or when one word is wider than the box. A text that
+fits one line at 85 % of its size stays on one line. In a grid cell the height follows the
+lines, so `alignSelf: "center"` keeps one line and two lines on the same middle.
+
 ### Shadows, drawings and textures
 
 `style.shadow` follows the outline of a picture, a letter or a button, and the box when the

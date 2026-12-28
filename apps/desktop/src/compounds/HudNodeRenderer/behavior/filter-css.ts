@@ -20,8 +20,8 @@ const filterCss = (node: HudNode, scope: StyleScope, unit: number): string | und
     if (outline) filters.push(outline);
   }
   if (style.tint) {
-    const amount = style.tint.amount !== undefined ? resolveValue(style.tint.amount, scope) : 1;
-    filters.push(tintFilter(flatColor(style.tint.color), style.tint.mode ?? 'multiply', amount));
+    const { color, mode = 'multiply', amount = 1 } = style.tint;
+    filters.push(tintFilter(flatColor(color), mode, resolveValue(amount, scope)));
   }
   if (style.shadow && shadesItsArt(node)) {
     filters.push(...style.shadow.filter(({ inset }) => !inset).map((layer) => shadowFilter(layer, scope, unit)));

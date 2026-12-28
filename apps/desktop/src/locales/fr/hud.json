@@ -322,7 +322,7 @@
   "schema.text.wrap": "Plusieurs lignes",
   "schema.text.wrap.note": "Un long texte continue à la ligne suivante quand la pièce est trop étroite.",
   "schema.text.lines": "lignes au plus",
-  "schema.text.lines.note": "Ce qui ne tient pas dans ces lignes est coupé avec trois points.",
+  "schema.text.lines.note": "Un texte qui demande plus de lignes devient plus petit, jusqu'à la moitié de sa taille.",
   "schema.hero.time": "affichée (ms)",
   "schema.hero.time.note": "Durée de cette pose avant la suivante de la liste. Vide : elle reste tant que sa règle est vraie.",
   "schema.hero.step": "par image (ms)",

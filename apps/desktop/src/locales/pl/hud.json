@@ -322,7 +322,7 @@
   "schema.text.wrap": "Kilka wierszy",
   "schema.text.wrap.note": "Długi tekst przechodzi do następnego wiersza, gdy część jest za wąska.",
   "schema.text.lines": "maks. liczba wierszy",
-  "schema.text.lines.note": "To, co nie mieści się w tych wierszach, jest ucinane trzema kropkami.",
+  "schema.text.lines.note": "Tekst, który potrzebuje więcej wierszy, zmniejsza się, najwyżej do połowy rozmiaru.",
   "schema.hero.time": "widoczna (ms)",
   "schema.hero.time.note": "Jak długo trwa ta poza przed następną z listy. Puste: trwa, dopóki jej warunek jest prawdziwy.",
   "schema.hero.step": "na obraz (ms)",

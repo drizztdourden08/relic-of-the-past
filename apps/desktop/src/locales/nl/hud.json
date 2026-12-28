@@ -322,7 +322,7 @@
   "schema.text.wrap": "Meerdere regels",
   "schema.text.wrap.note": "Een lange tekst gaat op de volgende regel verder als het onderdeel te smal is.",
   "schema.text.lines": "maximaal aantal regels",
-  "schema.text.lines.note": "Wat niet in deze regels past, wordt met drie puntjes afgekapt.",
+  "schema.text.lines.note": "Een tekst die meer regels nodig heeft, wordt kleiner, tot de helft van zijn grootte.",
   "schema.hero.time": "getoond (ms)",
   "schema.hero.time.note": "Hoe lang deze houding blijft voor de volgende in de lijst. Leeg: hij blijft zolang de regel klopt.",
   "schema.hero.step": "per beeld (ms)",

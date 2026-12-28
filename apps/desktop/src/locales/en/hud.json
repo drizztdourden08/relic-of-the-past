@@ -322,7 +322,7 @@
   "schema.text.wrap": "Several lines",
   "schema.text.wrap.note": "A long text continues on the next line when the part is too narrow.",
   "schema.text.lines": "lines at most",
-  "schema.text.lines.note": "What does not fit in these lines is cut off with three dots.",
+  "schema.text.lines.note": "A text that needs more lines gets smaller, down to half its size.",
   "schema.hero.time": "shown for (ms)",
   "schema.hero.time.note": "How long this pose stays before the next one in the list. Empty: it stays as long as its rule is true.",
   "schema.hero.step": "per picture (ms)",

@@ -7,8 +7,8 @@ const usePressedSlot = (): { pressed: number; notePress: (tap: MenuTap) => void 
   const [pressed, setPressed] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const notePress = useCallback(({ slot = 0 }: MenuTap) => {
-    if (slot <= 0) return;
+  const notePress = useCallback(({ slot }: MenuTap) => {
+    if (!slot || slot <= 0) return;
     clearTimeout(timer.current);
     setPressed(slot);
     timer.current = setTimeout(() => setPressed(0), PRESSED_MS);
