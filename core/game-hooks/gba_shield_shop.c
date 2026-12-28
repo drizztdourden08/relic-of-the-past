@@ -20,9 +20,6 @@
  * extra dungeon, so the shop is then the base game's. It also stays the base game's while the
  * randomizer owns the shelves.
  *
- * The cartridge draws the mirror shield with the player's own shield picture: its routine
- * moves that drawn part onto the page that holds the player's pictures. On this side that is
- * the same character of the first sprite page, so the part is drawn as the record has it.
  * Shelves, prices, shield levels, items, messages and drawn parts come from the cartridge.
  */
 enum {
@@ -40,6 +37,7 @@ enum {
   kSaleReceiptText = 8,
   kSaleParts = 10,
   kSalePartCount = 5,
+  kSaleArtPart = 3,
   kSalePartSize = 5,
   kSaleBytes = kSaleParts + kSalePartCount * kSalePartSize,
   kShopBytes = kShopSales + kSaleCount * kSaleBytes,
@@ -82,7 +80,7 @@ bool GbaAlttp_StockShop(int k) {
   return true;
 }
 
-static void Sale_Draw(int k, const uint8 *sale) {
+static void Sale_Draw(int k, const uint8 *sale, bool is_mirror) {
   DrawMultipleData parts[kSalePartCount];
   for (int i = 0; i < kSalePartCount; i++) {
     const uint8 *part = sale + kSaleParts + i * kSalePartSize;
@@ -91,13 +89,18 @@ static void Sale_Draw(int k, const uint8 *sale) {
     parts[i].char_flags = (uint16)(part[2] | part[3] << 8);
     parts[i].ext = part[4];
   }
-  Sprite_DrawMultiplePlayerDeferred(k, parts, kSalePartCount, NULL);
+  if (!is_mirror) {
+    Sprite_DrawMultiplePlayerDeferred(k, parts, kSalePartCount, NULL);
+    return;
+  }
+  parts[kSaleArtPart] = parts[kSalePartCount - 1];
+  GbaAlttpDrawMirrorShelf(k, sale[kSaleItem], parts, kSalePartCount - 1);
 }
 
 // The engine's own shield shelf with the cartridge's numbers. The receipt is not the engine's
 // routine, whose message list ends at the last base game shelf item.
 static void Sale_Run(int k, const uint8 *sale, bool is_mirror) {
-  Sale_Draw(k, sale);
+  Sale_Draw(k, sale, is_mirror);
   if (Sprite_ReturnIfInactive(k))
     return;
   Sprite_BehaveAsBarrier(k);

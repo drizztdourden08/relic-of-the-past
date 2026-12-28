@@ -9,6 +9,7 @@
 #define ZELDA3_GBA_ALTTP_INTERNAL_H_
 
 #include "gba_alttp.h"
+#include "src/sprite.h"
 #include "src/zelda_rtl.h"
 
 /** One asset of the supplement container, as a block. */
@@ -34,6 +35,9 @@ void GbaAlttpFoldLayers(const uint8 *header, const uint16 *bottom, const uint16 
 
 /** A shield eater took the player's shield of this level for good. */
 void GbaAlttpShieldTaken(uint8 level);
+
+/** The shelf with the mirror shield: the received item's picture with |around| (price, shadow). */
+void GbaAlttpDrawMirrorShelf(int k, uint8 item, const DrawMultipleData *around, int count);
 
 /** The gatekeeper's offer: its message, the price that message names and the price asked now.
  *  False outside the extra dungeon. */

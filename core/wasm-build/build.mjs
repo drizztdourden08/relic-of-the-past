@@ -60,7 +60,7 @@ const hookSrcs = [
   'gba_boss', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw', 'gba_boss_arrghus', 'gba_boss_blind', 'gba_boss_blind_head',
   'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_riddle_catch', 'gba_quest_receipt', 'gba_hurricane_spin', 'gba_carvings', 'gba_basket_panel',
   'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids', 'gba_room_sprite_palettes', 'gba_room_overlords',
-  'gba_shield_shop', 'gba_entrance_palace', 'gba_tones',
+  'gba_shield_shop', 'gba_mirror_shelf', 'gba_entrance_palace', 'gba_tones',
   'gba_dark_link', 'gba_dark_link_aim', 'gba_dark_link_entry', 'gba_dark_link_moves', 'gba_dark_link_phases',
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'gba_dark_link_colours', 'gba_dark_link_swords', 'gba_dark_link_intro',
