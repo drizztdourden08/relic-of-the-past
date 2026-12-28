@@ -582,26 +582,6 @@
         "place": {"column": 1, "row": 1}
       }
     },
-    "pad-face": {
-      "node": {
-        "kind": "element",
-        "id": "pad-face",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 6}, "h": {"px": 6}},
-        "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-        "place": {"column": 1, "row": 1}
-      }
-    },
-    "pad-point": {
-      "node": {
-        "kind": "element",
-        "id": "pad-point",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-        "style": {},
-        "place": {"column": 1, "row": 1}
-      }
-    },
     "pad-line": {
       "inputs": {"slot": {"kind": "value"}},
       "node": {
@@ -610,10 +590,10 @@
         "element": {
           "type": "link",
           "from": "system-slot-@slot.end",
-          "to": "pad-point-@slot",
+          "to": "pad",
           "color": "$line-soft",
           "width": 0.4,
-          "bend": "elbow"
+          "slot": "@slot"
         },
         "size": {"w": "fill", "h": "fill"},
         "visible": {"from": "data", "expr": "slot_count >= @slot"},
@@ -5412,13 +5392,13 @@
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-7",
-                          "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
+                          "id": "system-slot-8",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-8",
-                          "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
+                          "id": "system-slot-7",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
                         }
                       ],
                       "size": {"w": {"px": 38.5}, "h": {"px": 79}}
@@ -5434,149 +5414,11 @@
                       "size": {"w": "fill", "h": {"px": 79}},
                       "children": [
                         {
-                          "kind": "container",
+                          "kind": "element",
                           "id": "pad",
-                          "layout": "grid",
-                          "columns": [
-                            {"pct": 15},
-                            {"pct": 16},
-                            {"pct": 25},
-                            {"pct": 14},
-                            {"pct": 7},
-                            {"pct": 7},
-                            "fill"
-                          ],
-                          "rows": ["fill"],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "size": {"w": "fill", "h": {"px": 56}},
-                          "margin": {"top": 10},
-                          "place": {"column": 2, "row": 1},
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "pad-body",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": {"px": 56}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": [18, 18, 26, 26]},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-left-stick",
-                              "element": {"type": "spacer"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-                              "margin": {"top": 9},
-                              "place": {"column": 2, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-right-stick",
-                              "element": {"type": "spacer"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-                              "margin": {"top": 27},
-                              "place": {"column": 4, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-cross",
-                              "element": {"type": "glyph", "position": "DPAD"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "opacity": 0.8,
-                              "margin": {"top": 27},
-                              "place": {"column": 3, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-1",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 9},
-                              "place": {"column": 6, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-2",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 16},
-                              "place": {"column": 5, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-3",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 16},
-                              "place": {"column": 7, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-4",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 23},
-                              "place": {"column": 6, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-1",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 18},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-2",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 23},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-3",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 28},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-4",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 33},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-5",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 18},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-6",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 23},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-7",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 28},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-8",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 33},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            }
-                          ]
+                          "element": {"type": "controller", "color": "$ink", "lit": "$accent", "width": 1},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 2, "row": 1}
                         }
                       ]
                     },
@@ -5593,11 +5435,6 @@
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-2",
-                          "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
-                        },
-                        {
-                          "kind": "element",
                           "id": "system-slot-3",
                           "element": {"type": "part", "name": "button-right", "with": {"slot": 3}}
                         },
@@ -5605,6 +5442,11 @@
                           "kind": "element",
                           "id": "system-slot-4",
                           "element": {"type": "part", "name": "button-right", "with": {"slot": 4}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-2",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
                         }
                       ],
                       "size": {"w": {"px": 38.5}, "h": {"px": 79}}
