@@ -7,9 +7,9 @@
 
 #include "src/types.h"
 
-// This feature's bit in the WRAM gate word kRam_Features4. The bits below it are listed in features.h,
-// flute_dig_spot.h and digging_game.h; GameHook_ParityMask strips this one under Vanilla Safe.
-enum { kSpriteReplace_Gate = 1u << 20 };
+// This feature's bit in the WRAM gate word kRam_Features4: the top one. The bits below it are listed in
+// features.h, flute_dig_spot.h and digging_game.h; GameHook_ParityMask strips this one under Vanilla Safe.
+enum { kSpriteReplace_Gate = 1u << 31 };
 
 // Who draws: a sprite slot (its type is the cast id), the follower (its kind is the id), or a whole
 // scene of the credits or of the intro (the scene number is the id). The values are the table's.
