@@ -21,7 +21,15 @@ const FRENCH_TEXTS: TranslatedTexts = {
     progressive: ['{item}: c\'est mieux qu\'avant.'],
     sentItem: 'Envoyé à {player}: {item}!',
     sentAlone: 'Envoyé à {player}!',
-    anotherPlayer: 'un autre joueur',
+    hidden: {
+      online: [
+        'Un autre joueur a déniché ceci pour toi dans son monde: {item}.',
+        'Un autre joueur t\'envoie: {item}!',
+        'D\'un autre joueur: {item}',
+      ],
+      sentItem: 'Envoyé à un autre joueur: {item}!',
+      sentAlone: 'Envoyé à un autre joueur!',
+    },
   },
   flavours: {
     'small-key': {

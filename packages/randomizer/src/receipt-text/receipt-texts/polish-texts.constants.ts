@@ -21,7 +21,15 @@ const POLISH_TEXTS: TranslatedTexts = {
     progressive: ['{item}: lepiej niż przedtem.'],
     sentItem: 'Przesyłka dla {player}: {item}!',
     sentAlone: 'Przesyłka dla {player}!',
-    anotherPlayer: 'innego gracza',
+    hidden: {
+      online: [
+        'Inny gracz ma dla ciebie coś ze swojego świata: {item}.',
+        'Inny gracz przysyła: {item}!',
+        'Od innego gracza: {item}',
+      ],
+      sentItem: 'Przesyłka dla innego gracza: {item}!',
+      sentAlone: 'Przesyłka dla innego gracza!',
+    },
   },
   flavours: {
     'small-key': {

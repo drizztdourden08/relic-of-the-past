@@ -21,7 +21,15 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     progressive: ['{item}: bättre än förut.'],
     sentItem: 'Skickat till {player}: {item}!',
     sentAlone: 'Skickat till {player}!',
-    anotherPlayer: 'en annan spelare',
+    hidden: {
+      online: [
+        'En annan spelare hittade något åt dig i sin värld: {item}.',
+        'En annan spelare skickar dig: {item}!',
+        'Från en annan spelare: {item}',
+      ],
+      sentItem: 'Skickat till en annan spelare: {item}!',
+      sentAlone: 'Skickat till en annan spelare!',
+    },
   },
   flavours: {
     'small-key': {

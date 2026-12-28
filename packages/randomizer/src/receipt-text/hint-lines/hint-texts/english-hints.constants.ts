@@ -12,6 +12,12 @@ const ENGLISH_HINTS: HintTexts = {
   ownedAlone: 'an item for {player}',
   far: ['{item} waits in the world of {player}: {place}.', '{item}: {place}, world of {player}.'],
   farAlone: ['{item} waits in the world of {player}.'],
+  hidden: {
+    owned: '{item} for another player',
+    ownedAlone: 'an item for another player',
+    far: ['{item} waits in the world of another player: {place}.', '{item}: {place}, world of another player.'],
+    farAlone: ['{item} waits in the world of another player.'],
+  },
   sign: {
     on: ['The telepathic tiles may hold a hint for your journey.'],
     full: ['Every telepathic tile holds a hint for your journey.'],

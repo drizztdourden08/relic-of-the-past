@@ -22,7 +22,15 @@ const SPANISH_TEXTS: TranslatedTexts = {
     progressive: ['{item}: mejor que antes.'],
     sentItem: 'Enviado a {player}: {item}.',
     sentAlone: 'Enviado a {player}.',
-    anotherPlayer: 'otro jugador',
+    hidden: {
+      online: [
+        'Otro jugador ha encontrado esto para ti en su mundo: {item}.',
+        'Otro jugador te envía: {item}.',
+        'De otro jugador: {item}',
+      ],
+      sentItem: 'Enviado a otro jugador: {item}.',
+      sentAlone: 'Enviado a otro jugador.',
+    },
   },
   flavours: {
     'small-key': {

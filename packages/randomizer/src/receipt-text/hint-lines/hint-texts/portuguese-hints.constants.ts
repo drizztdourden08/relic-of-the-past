@@ -9,6 +9,12 @@ const PORTUGUESE_HINTS: HintTexts = {
   ownedAlone: 'um item para {player}',
   far: ['{item}. Esconderijo no mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
   farAlone: ['{item}. Esconderijo: o mundo de {player}.'],
+  hidden: {
+    owned: '{item} para outro jogador',
+    ownedAlone: 'um item para outro jogador',
+    far: ['{item}. Esconderijo no mundo de outro jogador: {place}.', '{item}: {place}, mundo de outro jogador.'],
+    farAlone: ['{item}. Esconderijo: o mundo de outro jogador.'],
+  },
   sign: {
     on: ['As placas telepáticas às vezes têm uma pista para você.'],
     full: ['Cada placa telepática tem uma pista para você.'],

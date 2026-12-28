@@ -9,6 +9,12 @@ const POLISH_HINTS: HintTexts = {
   ownedAlone: 'przedmiot dla {player}',
   far: ['{item}. Kryjówka w świecie {player}: {place}.', '{item}: {place}, świat {player}.'],
   farAlone: ['{item}. Kryjówka: świat {player}.'],
+  hidden: {
+    owned: '{item} dla innego gracza',
+    ownedAlone: 'przedmiot dla innego gracza',
+    far: ['{item}. Kryjówka w świecie innego gracza: {place}.', '{item}: {place}, świat innego gracza.'],
+    farAlone: ['{item}. Kryjówka: świat innego gracza.'],
+  },
   sign: {
     on: ['Telepatyczne płyty czasem mają dla ciebie wskazówkę.'],
     full: ['Każda telepatyczna płyta ma dla ciebie wskazówkę.'],

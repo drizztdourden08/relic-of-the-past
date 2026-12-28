@@ -9,6 +9,12 @@ const SPANISH_HINTS: HintTexts = {
   ownedAlone: 'un objeto para {player}',
   far: ['{item}. Escondite en el mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
   farAlone: ['{item}. Escondite: el mundo de {player}.'],
+  hidden: {
+    owned: '{item} para otro jugador',
+    ownedAlone: 'un objeto para otro jugador',
+    far: ['{item}. Escondite en el mundo de otro jugador: {place}.', '{item}: {place}, mundo de otro jugador.'],
+    farAlone: ['{item}. Escondite: el mundo de otro jugador.'],
+  },
   sign: {
     on: ['Las losas telepáticas a veces guardan una pista para ti.'],
     full: ['Cada losa telepática guarda una pista para ti.'],

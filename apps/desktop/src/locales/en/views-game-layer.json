@@ -55,7 +55,6 @@
   "picture.lost.message": "The graphics driver restarted and the picture did not come back. The game is paused and nothing is lost.",
   "picture.lost.reload": "Reload the picture",
   "notice.dismiss": "Dismiss",
-  "streamer.player": "another player",
   "streamer.chat": "New chat message",
   "streamer.connection": "The online connection changed",
   "streamer.death": "Another player's death took you along",

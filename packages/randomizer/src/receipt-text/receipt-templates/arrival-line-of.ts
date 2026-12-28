@@ -6,13 +6,13 @@ import { renderOnline } from './render-online';
 import type { ReceiptLine } from '@rotp/game-core';
 import type { ReceiptVoice } from '../receipt-voice';
 
-const arrivalLineOf = (sender: string | null, itemName: string, voice?: ReceiptVoice): ReceiptLine => {
+const arrivalLineOf = (sender: string | null | undefined, itemName: string, voice?: ReceiptVoice): ReceiptLine => {
   if (voice === undefined) return sender === null ? renderFromServer(itemName) : renderOnline(sender, itemName);
-  const { fromServer, online } = voice.texts.arrivals;
+  const { arrivals } = voice.texts;
   const item = primary(itemText(itemName, voice));
-  return sender === null
-    ? fillLines(fromServer, { item }, voice)
-    : fillLines(online, { item, player: playerText(sender, voice) }, voice);
+  if (sender === null) return fillLines(arrivals.fromServer, { item }, voice);
+  const player = playerText(sender, voice);
+  return player === undefined ? fillLines(arrivals.hidden.online, { item }, voice) : fillLines(arrivals.online, { item, player }, voice);
 };
 
 export { arrivalLineOf };

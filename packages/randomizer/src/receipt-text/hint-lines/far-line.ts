@@ -9,13 +9,15 @@ import type { HintLineSources, HintOf } from './hint-lines.type';
 
 const farLine = ({ item, place, player }: HintOf<'far'>, sources: HintLineSources): ReceiptLine => {
   const { voice } = sources;
-  const { far, farAlone } = HINT_TEXTS[voice.language];
+  const texts = HINT_TEXTS[voice.language];
+  const shownPlayer = hintPlayerText(player, sources);
+  const { far, farAlone } = shownPlayer === undefined ? texts.hidden : texts;
   const shownPlace = cutWords(voice.spell?.(place) ?? place);
   const isDrawn = shownPlace !== '' && (voice.draws?.(shownPlace) ?? true);
   const values = {
     item: numberedItemLabel(item, undefined, voice),
     place: shownPlace,
-    player: hintPlayerText(player, sources),
+    player: shownPlayer ?? '',
   };
   return fillLines(isDrawn ? far : farAlone, values, voice);
 };

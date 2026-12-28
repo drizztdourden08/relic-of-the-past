@@ -55,7 +55,6 @@
   "picture.lost.message": "グラフィックドライバーが再起動し、画面の表示が戻りませんでした。ゲームは一時停止中で、進行状況は失われていません。",
   "picture.lost.reload": "画面を再読み込み",
   "notice.dismiss": "閉じる",
-  "streamer.player": "ほかのプレイヤー",
   "streamer.chat": "新しいチャットメッセージ",
   "streamer.connection": "オンライン接続の状態が変わりました",
   "streamer.death": "ほかのプレイヤーの死に巻き込まれました",

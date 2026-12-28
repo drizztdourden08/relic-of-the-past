@@ -1,22 +1,23 @@
 /* @layer renderer-components @kind logic */
-import { HINT_STATUSES } from './hint-statuses.constants';
-import { NAMED_VALUES } from './localize-line.constants';
-import { COUNT, STATUS } from './notice-rule.constants';
-import type { NoticeRule, ResolveText } from './localize-notice.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { NoticeText } from '@drizztdourden08/brock-randomizer/archipelago';
+import { HIDDEN_NOTICE_KEYS, NOTICE_KEYS } from './notice-keys.constants';
+import { recordedValues } from './recorded-values';
 
-const valueOf = (name: string, given: string, text: ResolveText): string | number => {
-  if (name === COUNT) return Number(given);
-  return name === STATUS ? text(HINT_STATUSES[given] ?? given) : given;
-};
+const translated = (message: Message): Message => ({ ...message, key: NOTICE_KEYS[message.key] ?? message.key });
 
-const localizeLine = (line: string, rules: readonly NoticeRule[], text: ResolveText): string | undefined => {
-  for (const { pattern, key } of rules) {
-    const match = pattern.exec(line);
-    if (match === null) continue;
-    const captured = Object.entries(match.groups ?? {}).map(([name, given]) => [name, valueOf(name, given, text)] as const);
-    return text({ key, values: { ...NAMED_VALUES, ...Object.fromEntries(captured) } });
-  }
-  return undefined;
+const localizeLine = ({ message, tones = {}, nested = {} }: NoticeText, streaming: boolean): NoticeText => {
+  const secrets = streaming ? Object.keys(tones).filter((name) => tones[name] === 'player' && nested[name] === undefined) : [];
+  const { key } = translated(message);
+  return {
+    message: { key: (secrets.length > 0 ? HIDDEN_NOTICE_KEYS[message.key] : undefined) ?? key, values: recordedValues(message) },
+    tones,
+    nested: {
+      ...Object.fromEntries(Object.entries(nested).map(([name, value]) => [name, translated(value)])),
+      ...Object.fromEntries(secrets.map((name) => [name, msg('views-game-layer:streamer.hidden')])),
+    },
+  };
 };
 
 export { localizeLine };

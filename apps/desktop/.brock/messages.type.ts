@@ -7405,6 +7405,18 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:notice.collected': { player: string | number };
     'randomizer-rotp:notice.hint': { player: string | number; item: string | number; location: string | number; other: string | number; status: string | number };
     'randomizer-rotp:notice.hint-entrance': { player: string | number; item: string | number; location: string | number; other: string | number; entrance: string | number; status: string | number };
+    'randomizer-rotp:notice.hidden.item-received': { item: string | number };
+    'randomizer-rotp:notice.hidden.item-sent': { item: string | number };
+    'randomizer-rotp:notice.hidden.other-found': { item: string | number };
+    'randomizer-rotp:notice.hidden.other-sent': { item: string | number };
+    'randomizer-rotp:notice.hidden.joined-playing': { game: string | number };
+    'randomizer-rotp:notice.hidden.joined': Record<never, never>;
+    'randomizer-rotp:notice.hidden.left': Record<never, never>;
+    'randomizer-rotp:notice.hidden.goal': Record<never, never>;
+    'randomizer-rotp:notice.hidden.released': Record<never, never>;
+    'randomizer-rotp:notice.hidden.collected': Record<never, never>;
+    'randomizer-rotp:notice.hidden.hint': { item: string | number; location: string | number; status: string | number };
+    'randomizer-rotp:notice.hidden.hint-entrance': { item: string | number; location: string | number; entrance: string | number; status: string | number };
     'randomizer-rotp:notice.hint-status.found': Record<never, never>;
     'randomizer-rotp:notice.hint-status.not-found': Record<never, never>;
     'randomizer-rotp:notice.hint-status.unspecified': Record<never, never>;
@@ -11346,7 +11358,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-game-layer:picture.lost.message': Record<never, never>;
     'views-game-layer:picture.lost.reload': Record<never, never>;
     'views-game-layer:notice.dismiss': Record<never, never>;
-    'views-game-layer:streamer.player': Record<never, never>;
     'views-game-layer:streamer.chat': Record<never, never>;
     'views-game-layer:streamer.connection': Record<never, never>;
     'views-game-layer:streamer.death': Record<never, never>;

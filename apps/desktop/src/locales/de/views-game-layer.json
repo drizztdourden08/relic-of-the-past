@@ -55,7 +55,6 @@
   "picture.lost.message": "Der Grafiktreiber wurde neu gestartet und das Bild kam nicht zurück. Das Spiel ist pausiert und nichts geht verloren.",
   "picture.lost.reload": "Bild neu laden",
   "notice.dismiss": "Schließen",
-  "streamer.player": "ein anderer Spieler",
   "streamer.chat": "Neue Chatnachricht",
   "streamer.connection": "Die Online-Verbindung hat sich geändert",
   "streamer.death": "Der Tod eines anderen Spielers hat dich mitgerissen",

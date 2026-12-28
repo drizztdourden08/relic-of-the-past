@@ -9,6 +9,12 @@ const GERMAN_HINTS: HintTexts = {
   ownedAlone: 'ein Gegenstand für {player}',
   far: ['{item}. Fundort: {place}. Frag {player}.', '{item}: {place}. Frag {player}.'],
   farAlone: ['{item}: Frag {player}.'],
+  hidden: {
+    owned: '{item} für einen anderen Spieler',
+    ownedAlone: 'ein Gegenstand für einen anderen Spieler',
+    far: ['{item}. Fundort in der Welt eines anderen Spielers: {place}.', '{item}: {place}, in einer anderen Welt.'],
+    farAlone: ['{item}. Fundort: die Welt eines anderen Spielers.'],
+  },
   sign: {
     on: ['Die Telepathie-Platten haben manchmal einen Hinweis für dich.'],
     full: ['Jede Telepathie-Platte hat einen Hinweis für dich.'],
