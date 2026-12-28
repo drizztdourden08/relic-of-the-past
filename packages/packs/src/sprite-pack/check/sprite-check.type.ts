@@ -33,6 +33,7 @@ type SpriteCheckInput = {
   content: SpritePackContent;
   targets: readonly SpriteTargetRecord[];
   gamePalettes: GamePalettes;
+  draft?: boolean;
 };
 
 type SpritePackCheck = { sprites: CheckedSprite[]; refusals: SpriteRefusal[] };

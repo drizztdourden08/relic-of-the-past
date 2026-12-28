@@ -6,7 +6,7 @@ import type { OrderedSpritePack, SpriteRefusal, TableSprite } from '@rotp/packs'
 
 type TargetArtMap = ReadonlyMap<string, ExtractedTarget>;
 
-type GameSpritesInput = { packs: readonly OrderedSpritePack[]; art: TargetArtMap };
+type GameSpritesInput = { packs: readonly OrderedSpritePack[]; art: TargetArtMap; draft?: boolean };
 
 type BuiltGameSprites = {
   table: SpriteTable;

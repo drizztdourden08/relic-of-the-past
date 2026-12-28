@@ -14,6 +14,7 @@ type SpriteTableInput = {
   targets: readonly SpriteTargetRecord[];
   gamePalettes: GamePalettes;
   placeOf?: PlaceOfScreen;
+  draft?: boolean;
 };
 
 type TableSprite = { target: string; packId: string; credit: SpriteCredit };

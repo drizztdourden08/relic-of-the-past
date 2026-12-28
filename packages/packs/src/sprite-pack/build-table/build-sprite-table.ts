@@ -8,11 +8,11 @@ import { placeOfScreen } from './place-of-screen';
 import { rowsOfSprite } from './rows-of-sprite';
 
 const buildSpriteTable = async (input: SpriteTableInput): Promise<BuiltSpriteTable> => {
-  const { packs, targets, gamePalettes, placeOf = placeOfScreen } = input;
+  const { packs, targets, gamePalettes, placeOf = placeOfScreen, draft } = input;
   const winners = new Map<string, CheckedSprite>();
   const refusals: SpriteRefusal[] = [];
   for (const { packId, content } of packs) {
-    const check = await checkSpritePack({ packId, content, targets, gamePalettes });
+    const check = await checkSpritePack({ packId, content, targets, gamePalettes, draft });
     refusals.push(...check.refusals);
     for (const sprite of check.sprites) if (!winners.has(sprite.target.id)) winners.set(sprite.target.id, sprite);
   }

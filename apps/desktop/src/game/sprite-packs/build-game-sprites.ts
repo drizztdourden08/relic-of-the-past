@@ -4,8 +4,8 @@ import { patchesOfPacks } from './patches-of-packs';
 import type { BuiltGameSprites, GameSpritesInput } from './sprite-packs.type';
 import { targetsOfPacks } from './targets-of-packs';
 
-const buildGameSprites = async ({ packs, art }: GameSpritesInput): Promise<BuiltGameSprites> => {
-  const built = await buildSpriteTable({ packs, targets: targetsOfPacks(packs), gamePalettes: gamePalettesOf(art) });
+const buildGameSprites = async ({ packs, art, draft }: GameSpritesInput): Promise<BuiltGameSprites> => {
+  const built = await buildSpriteTable({ packs, targets: targetsOfPacks(packs), gamePalettes: gamePalettesOf(art), draft });
   return { ...built, patches: patchesOfPacks(packs) };
 };
 
