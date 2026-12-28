@@ -4812,6 +4812,30 @@
           {"kind": "element", "id": "panel-rule-row-4", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
+            "id": "panel-sword-parts",
+            "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+            "direction": "row",
+            "gap": {"x": 4, "y": 4},
+            "visible": {"from": "data", "expr": "in_four_sword == 1"},
+            "children": [
+              {
+                "kind": "element",
+                "id": "panel-sword-parts-each",
+                "element": {
+                  "type": "repeat",
+                  "list": {"from": "sword-parts"},
+                  "child": {
+                    "kind": "element",
+                    "id": "panel-sword-part",
+                    "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 16, "h": 16}},
+                    "size": {"w": {"px": 13}, "h": {"px": 13}}
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "container",
             "id": "panel-pendants",
             "direction": "row",
             "gap": {"x": 9, "y": 9},
@@ -4861,7 +4885,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "visible": {"from": "data", "expr": "in_four_sword == 0"}
           },
           {
             "kind": "container",
@@ -4974,7 +4999,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "visible": {"from": "data", "expr": "in_four_sword == 0"}
           }
         ]
       }
@@ -6640,7 +6666,7 @@
                   "size": {"w": {"px": 162}, "h": {"px": 8.4}},
                   "margin": {"left": 9, "top": 119},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 0"}
+                  "visible": {"from": "data", "expr": "in_dungeon == 0 and in_four_sword == 0"}
                 }
               ]
             },
@@ -6669,8 +6695,8 @@
                   "kind": "element",
                   "id": "about-sword-parts-picture",
                   "element": {"type": "sprite", "file": "palace-sword-green"},
-                  "size": {"w": {"px": 40}, "h": {"px": 40}},
-                  "margin": {"left": 43, "top": 1},
+                  "size": {"w": {"px": 32}, "h": {"px": 32}},
+                  "margin": {"left": 47, "top": 5},
                   "place": {"column": 1, "row": 1},
                   "visible": {"from": "data", "expr": "in_four_sword == 1"}
                 },

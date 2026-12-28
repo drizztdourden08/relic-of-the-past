@@ -2,7 +2,6 @@
 #include "gba_boss.h"
 
 #include "src/variables.h"
-#include "src/load_gfx.h"
 #include "src/misc.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
@@ -36,7 +35,8 @@ enum {
   kGraphicsBack = 9,
   kGraphicsRobe = 10,
   kGraphicsFigure = 0x15,
-  kFigurePalette = 1,
+  kFigurePalette = 7,
+  kFigureParts = 3,
   kEnginePalette = 1,
   kArenaPalette = 9,
   kHiddenY = 0xf0,
@@ -62,7 +62,6 @@ enum {
   kMessageCodeBias = 3,
   kBossMusic = 21,
   kDoorSubmodule = 5,
-  kFollowerMaiden = 6,
   kSoundHit = 8,
   kSoundHitBoss = 0x21,
   kSoundBossDies = 0x22,
@@ -116,17 +115,14 @@ static bool PlayerInBox(int k, const int8 *box) {
   return CheckIfHitBoxesOverlap(&hb);
 }
 
-/** The figure's picture comes from the follower tiles, loaded as if the maiden followed. */
-static void LoadFigureTiles(void) {
-  uint8 follower = follower_indicator;
-  follower_indicator = kFollowerMaiden;
-  LoadFollowerGraphics();
-  follower_indicator = follower;
-}
-
-static void KeepFigureTiles(void) {
-  BYTE(dma_var6) = 0;
-  BYTE(dma_var7) = 0xa0;
+/** He waits in the shape of the wounded uncle, whose sheet the room carries (table 0x0817B2D4). */
+static void DrawFigure(int k) {
+  static const DrawMultipleData kFigure[kFigureParts] = {
+    {  0, 0, 0x0e08, 2 },
+    { -8, 9, 0x0c20, 2 },
+    {  8, 9, 0x4c20, 2 },
+  };
+  Sprite_DrawMultiplePlayerDeferred(k, kFigure, kFigureParts, NULL);
 }
 
 void GbaBoss_BlindPrep(int k) {
@@ -143,8 +139,6 @@ void GbaBoss_BlindPrep(int k) {
   sprite_x_lo[k] += 8;
   SetTouchDamage(k);
   byte_7E0B69 = 0;
-  LoadFigureTiles();
-  KeepFigureTiles();
 }
 
 static void WaitForTalk(int k) {
@@ -173,17 +167,14 @@ static void Appear(int k) {
   sprite_C[k] = kStateRetreat;
   sprite_delay_aux2[k] = kAppearTime;
   sprite_graphics[k] = kGraphicsBack;
+  sprite_oam_flags[k] = kArenaPalette;
   sprite_y_lo[k] -= 8;
-  if (follower_indicator != 0)
-    LoadFollowerGraphics();
 }
 
 static void RunIntro(int k) {
-  sprite_obj_prio[k] |= 0x30;
-  KeepFigureTiles();
   sprite_graphics[k] = kGraphicsFigure;
   sprite_oam_flags[k] = kFigurePalette;
-  Blind_Draw(k);
+  DrawFigure(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   if (sprite_C[k] == kStateWait)

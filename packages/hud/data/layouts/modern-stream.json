@@ -2831,7 +2831,7 @@
                                 "wrap": true
                               },
                               "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "size": {"w": {"px": 63}, "h": {"px": 19.2}}
+                              "size": {"w": {"px": 50}, "h": {"px": 19.2}}
                             }
                           ]
                         }
@@ -3373,7 +3373,8 @@
                   "size": {"w": "fill"}
                 }
               ]
-            }
+            },
+            "when": "in_four_sword == 0"
           },
           {
             "id": "log-basket",

@@ -2793,7 +2793,7 @@
                   "kind": "container",
                   "id": "sword-part-row",
                   "direction": "row",
-                  "gap": {"x": 10, "y": 2},
+                  "gap": {"x": 4, "y": 2},
                   "align": "center",
                   "children": [
                     {
@@ -2828,7 +2828,7 @@
                                 "wrap": true
                               },
                               "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "max": {"w": 66},
+                              "max": {"w": 50},
                               "size": {"h": {"px": 15.6}}
                             }
                           ]
@@ -3357,7 +3357,8 @@
                   "size": {"w": "fill"}
                 }
               ]
-            }
+            },
+            "when": "in_four_sword == 0"
           },
           {
             "id": "log-basket",
