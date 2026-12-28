@@ -3,7 +3,7 @@ import { Box, Button, Field, Select } from '@drizztdourden08/tessera/primitives'
 import { useT } from '@drizztdourden08/brock-react';
 import { INPUT_MARK } from '@app/hud-layout-editing/part-edits';
 import { fittingInputs } from '@app/hud-layout-editing/part-slots';
-import type { BoundSlotProps } from './InputSlot.type';
+import type { BoundSlotProps } from '../InputSlot.type';
 
 const BoundSlot = (props: BoundSlotProps) => {
   const t = useT();

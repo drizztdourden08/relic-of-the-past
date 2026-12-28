@@ -2,7 +2,7 @@
 import { Select } from '@drizztdourden08/tessera/primitives';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { textsForPlace, useLayoutRefs } from '@app/hud-layout-editing/layout-refs';
-import type { WordsInsertProps } from './WordsField.type';
+import type { WordsInsertProps } from '../WordsField.type';
 
 const WordsInsert = (props: WordsInsertProps) => {
   const t = useT();

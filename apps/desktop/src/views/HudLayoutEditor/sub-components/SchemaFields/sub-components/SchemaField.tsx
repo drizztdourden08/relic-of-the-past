@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind component */
 import { useText } from '@drizztdourden08/brock-react';
 import { kindsOfField } from '@app/hud-layout-editing/part-slots';
-import { InputSlot } from '../InputSlot';
-import { FIELD_CONTROLS } from './SchemaFields.constants';
-import type { FieldControlProps } from './SchemaFields.type';
+import { InputSlot } from '../../InputSlot';
+import { FIELD_CONTROLS } from '../SchemaFields.constants';
+import type { FieldControlProps } from '../SchemaFields.type';
 
 const SchemaField = (props: Omit<FieldControlProps, 'label' | 'hint'>) => {
   const text = useText();

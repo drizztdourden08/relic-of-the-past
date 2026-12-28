@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind component */
 import { Box, Text, TextInput } from '@drizztdourden08/tessera/primitives';
 import { Dialog } from '@drizztdourden08/tessera/composites';
-import { useNameEntry } from './behavior/useNameEntry';
+import { useNameEntry } from '../behavior/useNameEntry';
 import './NameDialog.css';
-import type { NameDialogProps } from './LayoutNameDialog.type';
+import type { NameDialogProps } from '../LayoutNameDialog.type';
 
 const NameDialog = (props: NameDialogProps) => {
   const { naming, title, message, confirmLabel, fieldLabel, placeholder, children } = props;

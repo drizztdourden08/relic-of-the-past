@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { NameDialog } from './NameDialog';
+import { NameDialog } from './sub-components/NameDialog';
 import type { LayoutNameDialogProps } from './LayoutNameDialog.type';
 
 const LayoutNameDialog = (props: LayoutNameDialogProps) => {

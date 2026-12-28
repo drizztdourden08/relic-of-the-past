@@ -3,8 +3,8 @@ import { Box, Button, Field, SegmentedControl } from '@drizztdourden08/tessera/p
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useSayWords, wordsInMode, wordsModeOf } from '@app/hud-layout-editing/words-text';
 import { WordsBody } from './WordsBody';
-import { WORDS_MODES } from './WordsField.constants';
-import type { WordsFieldProps } from './WordsField.type';
+import { WORDS_MODES } from '../WordsField.constants';
+import type { WordsFieldProps } from '../WordsField.type';
 
 const WordsFieldBody = (props: WordsFieldProps) => {
   const t = useT();

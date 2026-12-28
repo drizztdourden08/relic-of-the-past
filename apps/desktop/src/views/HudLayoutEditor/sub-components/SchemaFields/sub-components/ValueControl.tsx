@@ -3,7 +3,7 @@ import { isValue } from '@app/hud-layout-editing/field-values';
 import { wholeMark } from '@app/hud-layout-editing/part-edits';
 import { COUNT_STEP } from '../../../HudLayoutEditor.constants';
 import { ValueInput } from '../../ValueInput';
-import { FINE_BELOW, FINE_STEP } from './controls.constants';
+import { FINE_BELOW, FINE_STEP } from '../behavior/controls.constants';
 import type { Value } from '@rotp/hud';
 import type { FieldControlProps } from '../SchemaFields.type';
 

@@ -6,7 +6,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { INPUT_MARK } from '@app/hud-layout-editing/part-edits';
 import { fittingInputs, slotStart } from '@app/hud-layout-editing/part-slots';
 import type { MenuGroup } from '@drizztdourden08/tessera/composites';
-import type { SlotViewProps } from './InputSlot.type';
+import type { SlotViewProps } from '../InputSlot.type';
 
 const OpenSlot = (props: SlotViewProps) => {
   const t = useT();

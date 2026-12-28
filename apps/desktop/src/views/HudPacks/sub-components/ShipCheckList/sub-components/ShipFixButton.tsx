@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Button } from '@drizztdourden08/tessera/primitives';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
-import type { ShipFixButtonProps } from './ShipCheckList.type';
+import type { ShipFixButtonProps } from '../ShipCheckList.type';
 
 const ShipFixButton = (props: ShipFixButtonProps) => {
   const { row: { add, place }, fixes } = props;

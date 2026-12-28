@@ -2,16 +2,16 @@
 import { Box, Field } from '@drizztdourden08/tessera/primitives';
 import { useKnownNames } from '@app/hud-layout-editing/layout-refs';
 import { useSampledFormula } from '@app/hud-layout-editing/part-slots';
-import { hintOf } from './behavior/hint-of';
-import { readFormula } from './behavior/read-formula';
-import { usePromoteOverlay } from './behavior/usePromoteOverlay';
-import { valueErrorOf } from './behavior/value-error-of';
-import { useValueInput } from './behavior/useValueInput';
-import { FormulaMenu } from './sub-components/FormulaMenu';
-import { ValueInputFeedback } from './sub-components/ValueInputFeedback';
-import { ScrubLabel } from './sub-components/ScrubLabel';
-import { ValueInputRow } from './sub-components/ValueInputRow';
-import type { ValueInputProps } from './ValueInput.type';
+import { hintOf } from '../behavior/hint-of';
+import { readFormula } from '../behavior/read-formula';
+import { usePromoteOverlay } from '../behavior/usePromoteOverlay';
+import { valueErrorOf } from '../behavior/value-error-of';
+import { useValueInput } from '../behavior/useValueInput';
+import { FormulaMenu } from './FormulaMenu';
+import { ValueInputFeedback } from './ValueInputFeedback';
+import { ScrubLabel } from './ScrubLabel';
+import { ValueInputRow } from './ValueInputRow';
+import type { ValueInputProps } from '../ValueInput.type';
 import { useText } from '@drizztdourden08/brock-react';
 
 const ValueInputBody = (props: ValueInputProps) => {

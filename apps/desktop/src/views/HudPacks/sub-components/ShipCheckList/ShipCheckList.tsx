@@ -4,9 +4,9 @@ import { useT } from '@drizztdourden08/brock-react';
 import { CheckList } from '@drizztdourden08/tessera/composites';
 import type { Check } from '@drizztdourden08/tessera/composites';
 import { Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { rowsLeft } from '../../ship-list';
+import { rowsLeft } from '../../behavior/rows-left';
 import type { ShipCheckListProps } from './ShipCheckList.type';
-import { ShipFixButton } from './ShipFixButton';
+import { ShipFixButton } from './sub-components/ShipFixButton';
 
 const ShipCheckList = (props: ShipCheckListProps) => {
   const { rows, fixes } = props;

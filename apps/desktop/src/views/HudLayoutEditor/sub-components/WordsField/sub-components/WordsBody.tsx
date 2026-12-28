@@ -3,8 +3,8 @@ import { TextInput } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
 import { WordsInsert } from './WordsInsert';
 import { WordsPerLanguage } from './WordsPerLanguage';
-import { KEY_SAMPLE } from './WordsField.constants';
-import type { WordsFieldProps } from './WordsField.type';
+import { KEY_SAMPLE } from '../WordsField.constants';
+import type { WordsFieldProps } from '../WordsField.type';
 
 const WordsBody = (props: WordsFieldProps) => {
   const t = useT();

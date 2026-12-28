@@ -4,7 +4,7 @@ import { HUD_ACTIONS, actionOf } from '@rotp/hud';
 import { useText } from '@drizztdourden08/brock-react';
 import { isBag, withoutUnset } from '@app/hud-layout-editing/field-values';
 import type { FieldControlProps } from '../SchemaFields.type';
-import { useActionStart } from './useActionStart';
+import { useActionStart } from '../behavior/useActionStart';
 
 const ActionControl = (props: FieldControlProps) => {
   const text = useText();

@@ -5,7 +5,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { HUD_TABLES } from '@rotp/hud';
 import { MoveButtons } from '../../MoveButtons';
 import { SubsectionGroup } from '../../SubsectionGroup';
-import { useEntrySummary } from './useEntrySummary';
+import { useEntrySummary } from '../behavior/useEntrySummary';
 import type { EntryRowProps } from './EntryRow.type';
 
 const EntryRow = (props: EntryRowProps) => {

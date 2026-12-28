@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { EditorTitleBarProps } from './EditorTitleBar.type';
+import type { EditorTitleBarProps } from '../EditorTitleBar.type';
 
 interface TitleBarSaveProps extends Pick<EditorTitleBarProps, 'dirty' | 'busy' | 'onSave' | 'onSaveAs'> {
   builtIn: boolean;

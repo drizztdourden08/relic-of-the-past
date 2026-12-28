@@ -2,8 +2,8 @@
 import { Box, Field, Flex, Icon, IconButton, Select, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useLocale, useT } from '@drizztdourden08/brock-react';
 import { languageName } from '@app/hud-layout-editing/words-text';
-import { WORDS_LANGUAGES } from './WordsField.constants';
-import type { WordsPerLanguageProps } from './WordsField.type';
+import { WORDS_LANGUAGES } from '../WordsField.constants';
+import type { WordsPerLanguageProps } from '../WordsField.type';
 
 const WordsPerLanguage = (props: WordsPerLanguageProps) => {
   const t = useT();

@@ -2,8 +2,8 @@
 import { Box, Field, SegmentedControl, Select } from '@drizztdourden08/tessera/primitives';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { useLayoutRefs } from '@app/hud-layout-editing/layout-refs';
-import { PLAY_HUD_MODES } from './controls.constants';
-import { playHudMode } from './play-hud-mode';
+import { PLAY_HUD_MODES } from '../behavior/controls.constants';
+import { playHudMode } from '../behavior/play-hud-mode';
 import type { FieldControlProps } from '../SchemaFields.type';
 
 const PlayHudControl = (props: FieldControlProps) => {

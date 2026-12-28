@@ -3,7 +3,7 @@ import { HUD_TABLES } from '@rotp/hud';
 import { blankOf, isBag, withoutUnset } from '@app/hud-layout-editing/field-values';
 import { useLayoutRefs } from '@app/hud-layout-editing/layout-refs';
 import { OptionalGroup } from '../../OptionalGroup';
-import { useEntrySummary } from './useEntrySummary';
+import { useEntrySummary } from '../behavior/useEntrySummary';
 import type { FieldControlProps } from '../SchemaFields.type';
 
 const GroupControl = (props: FieldControlProps) => {

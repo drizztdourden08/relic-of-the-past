@@ -2,8 +2,8 @@
 import type { MouseEvent } from 'react';
 import { gateTruthy } from '@rotp/hud';
 import type { PlacedNode } from '@rotp/hud';
-import type { StyleScope } from '../hud-node-style.type';
-import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
+import type { StyleScope } from './hud-node-style.type';
+import type { HudMenuDrawing } from './hud-menu-drawing.type';
 import { PASSED_THROUGH, TOUCHED } from './pointer-props.constants';
 import type { PointerProps } from './pointer-props.type';
 

@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { HudHeroFrame, HudHeroSpot } from '../../../hud-menu-drawing.type';
+import type { HudHeroFrame, HudHeroSpot } from '../../../behavior/hud-menu-drawing.type';
 
 interface HeroPlace { x: number; y: number; unit: number }
 
