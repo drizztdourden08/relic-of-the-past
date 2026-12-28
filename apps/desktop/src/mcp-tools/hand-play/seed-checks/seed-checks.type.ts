@@ -1,14 +1,15 @@
 /* @layer renderer-app @kind types */
-import type { CheckStatus } from '@rotp/game-data';
+import type { CheckId, CheckStatus } from '@rotp/game-data';
 
 type SeedCheckState = 'opened' | 'open-now' | 'closed';
 
 interface SeedShelf {
-  sold: number;
-  steps: number;
+  shelfCheck: CheckId;
+  place: number;
   item: string | null;
   price: string | null;
   bought: boolean;
+  onSale: boolean;
 }
 
 interface SeedCheck {

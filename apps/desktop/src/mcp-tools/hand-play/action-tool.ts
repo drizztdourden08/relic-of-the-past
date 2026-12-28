@@ -13,7 +13,7 @@ const actionTool = defineMcpTool({
   name: MCP_TOOL_NAMES.action,
   description: `Plays a named move with real pad input. action is one of ${ACTION_NAMES.join(', ')}: sword taps B, spin `
     + 'holds B until the charge is full and lets go, dash holds A so Link runs the way he faces (boots needed), lift and '
-    + 'throw tap A in front of a pot, bush or rock, interact taps A to talk, read or open a chest. direction taps that '
+    + 'throw tap A in front of a pot, bush or rock (throw presses again while a big rock is still being raised), interact taps A to talk, read or open a chest. direction taps that '
     + 'way first so Link faces it. The reply has effect, what the game did (screen-change, item, dialogue, '
     + 'dialogue-closed, lifted, released, moved or none), carrying, from and to. dash, lift, throw and interact fail '
     + 'when the game did not do the move; sword and spin only say the swing was played, so read rotp_list_sprites for a '

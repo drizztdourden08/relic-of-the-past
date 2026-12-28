@@ -9,6 +9,7 @@ import { checkPlaces } from './check-places';
 import { checkSale } from './check-sale';
 import { chestSpot } from './chest-spot';
 import { PLACED_CHECK_KINDS } from './ground-items.constants';
+import { digSpot } from './dig-spot';
 import type { LiveScreen } from './hand-play.type';
 import { NO_SPOT } from './screen-checks.constants';
 import { placedSpot } from './placed-spot';
@@ -29,7 +30,7 @@ const screenChecks = (core: DevCore, live: LiveScreen, state: DevGameState): obj
   const rowOf = (check: CheckRecord, apName: string | null): object => {
     const { shop, pond } = checkSale(core, check);
     const item = placed.find(({ checkId }) => checkId === check.id);
-    const found = check.kind === 'chest' ? chestSpot(check, live) : potSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
+    const found = check.kind === 'chest' ? chestSpot(check, live) : potSpot(core, check, live) ?? digSpot(core, check, live) ?? (item ? placedSpot(item, live) : NO_SPOT);
     const opened = shop ? shop.item === null : done?.has(check.id) ?? null;
     const spot = spotReport(found, live, opened === true);
     return {

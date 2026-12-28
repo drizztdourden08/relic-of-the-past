@@ -13,6 +13,7 @@ export type {
 export { checkPlace } from './check-place';
 export type { LiveTiles } from './live-tiles.type';
 export { fittingScreens } from './fitting-screens';
+export { hitDamage } from './hit-damage';
 export { killSparingBosses } from './live-sprites/kill-sparing-bosses';
 export { readLiveSprites } from './live-sprites/read-live-sprites';
 export { readPlacedSprites } from './live-sprites/read-placed-sprites';

@@ -8,6 +8,7 @@ import { LEAVE_REACH, STAIR_REACH } from './exits.constants';
 import type { ExitPass, ExitSource, WayTest } from './exits.type';
 import { handTarget } from './hand-target';
 import { ringFronts } from './ring-fronts';
+import { stepBack } from './step-back';
 import { wayApproach } from './way-approach';
 
 const REACHES: Readonly<Record<string, number>> = {
@@ -36,7 +37,10 @@ const tableSource = (crossing: ScreenCrossing, { ground, screenIndex, cameFrom }
     target: handTarget(way.target),
     sameRoom: false,
     fronts: ringFronts(tile),
-    approach: () => wayApproach(ground, nearWay(crossing, isLeaving)),
+    approach: () => {
+      const approach = wayApproach(ground, nearWay(crossing, isLeaving));
+      return origin === 'room-stair' ? stepBack(ground, approach) : approach;
+    },
   };
 };
 

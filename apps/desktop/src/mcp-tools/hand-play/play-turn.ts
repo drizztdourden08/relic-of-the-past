@@ -5,6 +5,7 @@ import type { DevCore } from '@rotp/game-core';
 import { toolArg } from '../dev-tools/tool-arg';
 import { openReport } from './open-report';
 import { parseCommands } from './parse-commands';
+import { passFade } from './pass-fade';
 import { PICTURE_NAME, REDRAW_FRAMES, SETTLE_CAUSES, SETTLE_FRAMES } from './play-turn.constants';
 import type { TurnReport } from './play-turn.type';
 import { runCommands } from './run-commands';
@@ -24,6 +25,7 @@ const playTurn = async (core: DevCore, args: McpArgs, images: McpImage[]): Promi
   const { run, picture } = await withPad(async (raw) => {
     const played = await runCommands({ core, raw, watched: watchedPad(core, raw) }, parsed.list);
     await raw.hold(0, SETTLE_CAUSES.includes(played.cause) ? SETTLE_FRAMES : REDRAW_FRAMES);
+    await passFade(core, raw);
     return { run: played, picture: await takeTurnPicture(name) };
   });
   wasmSetPaused(freeze);

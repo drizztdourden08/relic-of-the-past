@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
 import type { DevCore, GridPos, LiveTiles, Point, TeleportReport } from '@rotp/game-core';
-import type { HandExit, HandScreen, ObstacleFinder, RoomFacts, WalkGround } from '@rotp/navigation';
+import type { HandExit, HandScreen, NodeTest, ObstacleFinder, RoomFacts, WalkGround } from '@rotp/navigation';
 
 interface Pad {
   hold: (mask: number, frames: number) => Promise<boolean>;
@@ -14,7 +14,7 @@ interface ItemPick {
 
 type EndingStop = 'screen-changed' | 'dialogue' | 'menu' | 'not-in-play' | 'time-limit' | 'core-stopped';
 
-type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | EndingStop;
+type WalkStop = 'arrived' | 'nearest' | 'blocked' | 'no-path' | 'frame-limit' | 'held' | EndingStop;
 
 interface WalkAim {
   screenId: string | null;
@@ -55,6 +55,7 @@ interface LiveScreen {
   ground: WalkGround;
   room: RoomFacts | null;
   obstacles: ObstacleFinder;
+  isBarred: NodeTest;
   probe: StandProbe;
 }
 

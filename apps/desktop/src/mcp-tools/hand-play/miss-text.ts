@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { NO_PLACE_HINT, PLACE_HINT, PLACE_STOPS } from './hand-play.constants';
 import type { MoveOutcome, WalkStop } from './hand-play.type';
+import { SCENE_HINT } from './scene-text.constants';
 import { WALK_ON_HINT } from './time-budget.constants';
 
 const hintFor = (reason: WalkStop): string => {
@@ -9,6 +10,7 @@ const hintFor = (reason: WalkStop): string => {
 };
 
 const missText = ({ walk, end, placeRefusal }: MoveOutcome): string => {
+  if (walk.reason === 'held') return `Link is held by a scene at ${end.x},${end.y}; ${SCENE_HINT}`;
   const misfit = walk.misfit ? `, his body does not fit there: ${walk.misfit}` : '';
   const by = walk.by ? `, blocked by ${walk.by}` : '';
   const hurt = walk.heartsLost > 0 ? `, ${walk.heartsLost} hearts lost on the way` : '';

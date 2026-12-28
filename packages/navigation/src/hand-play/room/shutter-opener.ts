@@ -5,12 +5,15 @@ import {
 } from './room-tags.constants';
 import { switchText } from './switch-text';
 
-const tagText = (tag: number, { switches }: RoomFacts): string | null => {
+const tagText = (tag: number, { switches, weights }: RoomFacts): string | null => {
   const area = KILL_AREAS[tag - KILL_DOOR_TAG];
   if (area) return `defeating every enemy in the ${area}`;
   if (tag >= BLOCK_DOOR_TAG && tag <= BLOCK_DOOR_TAG + ROOM_AREA) return 'pushing the movable block';
   if (tag === TOGGLE_SWITCH_DOOR) return switchText(switches);
-  if (tag === HOLD_SWITCH_DOOR) return `${switchText(switches)}, ${HOLD_NOTE}`;
+  if (tag === HOLD_SWITCH_DOOR) {
+    const statues = weights.map(({ x, y }) => `${x},${y}`).join(' or ');
+    return `${switchText(switches)}, ${HOLD_NOTE}${statues ? `: push the statue at ${statues} on it` : ''}`;
+  }
   return DOOR_TAGS[tag] ?? null;
 };
 

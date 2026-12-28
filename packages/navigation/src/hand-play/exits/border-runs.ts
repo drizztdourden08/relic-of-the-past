@@ -22,7 +22,7 @@ const runsOf = (side: BorderSide, floor: WalkFloor, pass: ExitPass): BorderRun[]
     return !SHUT_CELLS.includes(field.cellAt(floor, base.row + row, base.col + col)) && !empty?.has(row * GRID + col);
   };
   const lanes = Array.from({ length: GRID }, (_unused, lane) => lane)
-    .filter((lane) => lines.every((line) => isPassable(line, lane)));
+    .filter((lane) => (lane > 1 || side.axis === 'row' || base.row === 0) && lines.every((line) => isPassable(line, lane)));
   return contiguousRuns(lanes).flatMap((run) => (run[0] === undefined
     ? []
     : [{ side, floor, lines, isSeam, from: run[0], to: run.at(-1) ?? run[0] }]));

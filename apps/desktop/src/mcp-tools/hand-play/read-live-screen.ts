@@ -37,7 +37,7 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
   const { indoors, index, world } = report;
   const room = indoors && home.tiles ? roomFacts(core, home.tiles, home.origin) : null;
   const { screenId, screenName } = readGameState(core);
-  const { start, ground, screens, obstacles } = readHandArea({
+  const { start, ground, screens, obstacles, isBarred } = readHandArea({
     indoors,
     index,
     world,
@@ -57,7 +57,7 @@ const readLiveScreen = (core: DevCore): LiveScreen => {
     screen: quarter,
     tiles: tiled[at]?.tiles ?? null,
   }));
-  return { report, key: screenKey(report), start, screen, quarters, ground, room, obstacles, probe: standProbe(core, report.areaOrigin) };
+  return { report, key: screenKey(report), start, screen, quarters, ground, room, obstacles, isBarred, probe: standProbe(core, report.areaOrigin) };
 };
 
 export { readLiveScreen };

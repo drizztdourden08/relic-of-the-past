@@ -4,7 +4,7 @@ import type { WayBlocker } from '@rotp/navigation';
 import type { LiveScreen } from './hand-play.type';
 import type { CheckSpot } from './screen-checks.type';
 
-interface SpotReport extends Pick<CheckSpot, 'tile' | 'position' | 'floor' | 'reachable' | 'note'> {
+interface SpotReport extends Pick<CheckSpot, 'tile' | 'position' | 'floor' | 'reachable' | 'note' | 'dig'> {
   hiddenUntil?: string;
   inTheWay?: readonly WayBlocker[];
 }

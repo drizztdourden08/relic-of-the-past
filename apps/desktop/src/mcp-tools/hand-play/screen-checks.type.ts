@@ -7,6 +7,13 @@ interface PlacedItem {
   unreachable?: boolean;
 }
 
+interface DigGame {
+  gameOn: boolean;
+  digs: number;
+  prizeOut: boolean;
+  dug: Point[];
+}
+
 interface CheckSpot {
   tile: GridPos | null;
   position: Point | null;
@@ -15,6 +22,7 @@ interface CheckSpot {
   isHidden?: boolean;
   fronts?: readonly GridPos[];
   note?: string;
+  dig?: DigGame;
 }
 
-export type { CheckSpot, PlacedItem };
+export type { CheckSpot, DigGame, PlacedItem };

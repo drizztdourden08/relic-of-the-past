@@ -1,12 +1,12 @@
 /* @layer renderer-app @kind logic */
-import { devMemory, readRoomSecrets } from '@rotp/game-core';
+import { devMemory, readLiveSprites, readRoomSecrets } from '@rotp/game-core';
 import type { DevCore, LiveTiles, Point } from '@rotp/game-core';
 import { tilePixel } from '@rotp/navigation';
 import type { FloorSwitch, RoomFacts } from '@rotp/navigation';
 import { quarterObjects } from '../quarter-objects';
 import { linkStatus } from '../link-status';
 import { hasTool } from './has-tool';
-import { BIG_KEYS_RAM, COVERS, FIRST_PALACE_BIT, NO_KEYS, PALACE_RAM, ROOM_TAGS_RAM, SECRET_SWITCH, SMALL_KEYS_RAM, SWITCH_KIND, TAG_COUNT } from './room-facts.constants';
+import { BIG_KEYS_RAM, COVERS, FIRST_PALACE_BIT, NO_KEYS, PALACE_RAM, ROOM_TAGS_RAM, SECRET_SWITCH, SMALL_KEYS_RAM, STATUE_SPRITE, SWITCH_KIND, TAG_COUNT } from './room-facts.constants';
 
 const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts => {
   const objects = quarterObjects(tiles);
@@ -28,6 +28,7 @@ const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts =>
     hasBombs: hasTool(core, 'Bombs') === true,
     hasSword: linkStatus(core).hasSword,
     tags: [...devMemory.readRange(core, 'ram', ROOM_TAGS_RAM, TAG_COUNT)], switches: [...seen, ...covered],
+    weights: readLiveSprites(core).filter(({ type }) => type === STATUE_SPRITE).map(({ world }) => world),
   };
 };
 

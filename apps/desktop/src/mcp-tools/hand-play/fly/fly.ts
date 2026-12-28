@@ -6,8 +6,9 @@ import { selectItem } from '../select-item';
 import { flyRefusal } from './fly-refusal';
 import { flyStage } from './fly-stage';
 import {
-  FLUTE, FLUTE_ASLEEP, FLUTE_RAM, FLY_ON, LAND_WAIT_FRAMES, LANDINGS, LOST, MAP_WAIT_FRAMES, NO_BIRD, NOT_ACTIVE, PICK_TAPS, PRESS_FRAMES,
-  SETTLE_FRAMES, SOUND_FRAMES, STEP_FRAMES,
+  FLUTE, FLUTE_ASLEEP, FLUTE_FRAMES, FLUTE_RAM, FLY_ON, LAND_WAIT_FRAMES, LANDINGS, LOST, MAP_WAIT_FRAMES, NO_BIRD, NOT_ACTIVE, PICK_TAPS, PRESS_FRAMES,
+  SETTLE_FRAMES, SOUND_FRAMES, STEP_FRAMES, Y_ITEM_BUSY,
+  Y_ITEM_RAM,
 } from './fly.constants';
 import type { FlyRun, FlyStage, FlyStep } from './fly.type';
 
@@ -29,6 +30,8 @@ const callBird = async (run: FlyRun): Promise<FlyStep> => {
   const { core, pad } = run;
   const refusal = flyRefusal(core, devTeleport.playState(core)) ?? await selectItem(core, pad, FLUTE);
   if (refusal) return { error: refusal };
+  const stillPlays = await waitFor(run, () => (devMemory.read(core, 'ram', Y_ITEM_RAM) & Y_ITEM_BUSY) === 0, FLUTE_FRAMES, NO_BIRD);
+  if (stillPlays) return stillPlays;
   await step(run, buttonMask('Y'), PRESS_FRAMES);
   const late = devMemory.read(core, 'ram', FLUTE_RAM) === FLUTE_ASLEEP ? NOT_ACTIVE : NO_BIRD;
   return waitFor(run, () => flyStage(core) !== 'ground', SOUND_FRAMES, late);

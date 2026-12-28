@@ -6,10 +6,12 @@ import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { crossMissText } from './cross-miss-text';
 import { goThrough } from './go-through';
-import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EXIT_FRAME_LIMIT } from './hand-play.constants';
+import { ALREADY_ACROSS, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EXIT_FRAME_LIMIT, EXIT_NEAR_PX } from './hand-play.constants';
 import { matchesTarget } from './matches-target';
 import { otherQuarterText } from './other-quarter-text';
+import { pixelGap } from './pixel-gap';
 import { screenPlace } from './screen-place';
+import { shutSince } from './shut-since';
 import { stepOut } from './step-out';
 import { withExit } from './with-exit';
 
@@ -35,11 +37,12 @@ const goThroughExitTool = defineMcpTool({
     frames: { type: 'number', label: `frame limit, ${EXIT_FRAME_LIMIT} by default`, optional: true, min: 1, max: MAX_PRESS_FRAMES },
   },
   run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
-    if (exit.origin === 'ow-border' && exit.target.overworld === live.screen.screenIndex && quarter.screen !== live.screen) {
+    if (exit.origin === EDGE_ORIGIN && exit.target.overworld === live.screen.screenIndex && quarter.screen !== live.screen) {
       const here = screenPlace(readGameState(core));
       return { ok: true, from: here, to: here, expected: exit.target, reason: 'changed', frames: 0, transitions: 0, matched: true, note: ALREADY_ACROSS };
     }
-    if (quarter.screen !== live.screen) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
+    const isBeside = exit.standPosition !== null && pixelGap(live.report.world, exit.standPosition) <= EXIT_NEAR_PX;
+    if (quarter.screen !== live.screen && !isBeside) return { ok: false, error: otherQuarterText(live, quarter), screenId: quarter.screenId, exit };
     const walk = toolArg.word(args.direction, DIRECTION_OPTIONS) ?? exit.walk;
     const from = screenPlace(readGameState(core));
     const limit = toolArg.number(args.frames) ?? EXIT_FRAME_LIMIT;
@@ -50,7 +53,7 @@ const goThroughExitTool = defineMcpTool({
     const result = {
       from, to: screenPlace(after), expected: exit.target, ...crossed, matched, steppedOut, partial: crossed.reason === 'time-limit', exitState: exit.state,
     };
-    return matched ? { ok: true, ...result } : { ok: false, error: crossMissText(crossed, exit, after), ...result };
+    return matched ? { ok: true, ...result } : { ok: false, error: `${crossMissText(crossed, exit, after)}${crossed.reason === 'blocked' ? shutSince(core, exit, quarter.screenId) : ''}`, ...result };
   }),
 });
 

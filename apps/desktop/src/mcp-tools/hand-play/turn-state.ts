@@ -3,6 +3,8 @@ import { readGameState, readLiveSprites } from '@rotp/game-core';
 import type { DevCore, Point } from '@rotp/game-core';
 import { HEALTH_PER_HEART } from './link-bytes.constants';
 import { NEAREST_COUNT } from './play-turn.constants';
+import { bossFight } from './fight/boss-fight';
+import { heldBy } from './held-by';
 import { readLiveScreen } from './read-live-screen';
 import { spriteName } from './sprite-name';
 import { statusValue } from './status-value';
@@ -18,7 +20,10 @@ const spritesNear = (core: DevCore, link: Point): unknown[] =>
 
 const exitsNear = (core: DevCore, link: Point): unknown => {
   try {
-    const exits = readLiveScreen(core).quarters.flatMap(({ screen }) => screen.exits);
+    const { quarters } = readLiveScreen(core);
+    const loaded = quarters.map(({ screen }) => screen.screenIndex);
+    const exits = quarters.flatMap(({ screen }) => screen.exits)
+      .filter(({ origin, target }) => origin !== 'ow-border' || target.overworld === null || !loaded.includes(target.overworld));
     return nearest(exits, (exit) => exit.position, link)
       .map(({ id, position, state }) => [id, position.x, position.y, state]);
   } catch (error) {
@@ -27,7 +32,9 @@ const exitsNear = (core: DevCore, link: Point): unknown => {
 };
 
 const turnState = (core: DevCore): Record<string, unknown> => {
-  const { screenId, screenName, position, facing, dialogueOpen, health, maxHealth } = readGameState(core);
+  const { screenId, screenName, position, facing, dialogueOpen, health, maxHealth, birdMap } = readGameState(core);
+  const held = heldBy(core);
+  const boss = bossFight(core);
   const link = position.world;
   return {
     screen: [screenId, screenName],
@@ -37,6 +44,9 @@ const turnState = (core: DevCore): Record<string, unknown> => {
     magic: statusValue(core, 'magic'),
     rupees: statusValue(core, 'rupees'),
     dialogue: dialogueOpen,
+    ...(held ? { heldBy: held } : {}),
+    ...(birdMap ? { birdMap: birdMap.selected } : {}),
+    ...(boss ? { boss: { name: boss.boss, phase: boss.phase, phases: boss.phases, hitsLeft: boss.hitsLeft, note: boss.note } } : {}),
     sprites: spritesNear(core, link),
     exits: exitsNear(core, link),
   };

@@ -3,7 +3,7 @@ import type { CrossingOrigin, GridPos, ReachState, WalkField } from '@rotp/game-
 import type { ConnectionKind, ConnectionSide } from '@rotp/game-data';
 import type { ObstacleFinder, ObstacleView, WayBlocker } from './obstacles/obstacles.type';
 import type { RoomFacts } from './room/room.type';
-import type { WalkGround } from './routes/walk-routes.type';
+import type { NodeTest, WalkGround } from './routes/walk-routes.type';
 
 type WalkDirection = 'up' | 'down' | 'left' | 'right';
 
@@ -93,6 +93,7 @@ interface HandArea {
   screens: HandScreen[];
   ground: WalkGround;
   obstacles: ObstacleFinder;
+  isBarred: NodeTest;
 }
 
 export type {

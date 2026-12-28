@@ -14,7 +14,7 @@ const playTurnTool = defineMcpTool({
     + 'commands is a look. The list stops early, with stopped.at (the command, from 1) and stopped.reason, when a text '
     + 'box or menu opens, the screen changes, Link is hurt, a command is refused or the 10 seconds of one call are over '
     + '(partial:true); left holds the commands not started. The game stays paused until the next driving tool, which '
-    + 'leaves it paused; freeze:false lets it run again. A look advances one frame to redraw. The reply has did, one '
+    + 'leaves it paused; freeze:false lets it run again. A look advances one frame to redraw, and a fade or a screen change is run to its end first, so the picture never shows one. The reply has did, one '
     + 'line per command run; screen [id, name]; link [x, y] in world pixels; facing; hearts; magic; rupees; dialogue; '
     + 'sprites, the 8 nearest as [name, x, y, health, hostile]; exits, the 8 nearest as [id, x, y, state]; picture with '
     + 'path, size, origin and scale: world = origin + pixel / scale. The image is also saved as <name>.png under '

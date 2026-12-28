@@ -72,10 +72,13 @@ const listOf = (text: string): unknown => {
 
 const parseCommands = (text: string | undefined): ParsedCommands => {
   const entries = listOf(text ?? '[]');
-  if (!Array.isArray(entries) || entries.length > MAX_COMMANDS) return { error: COMMANDS_SHAPE };
+  if (!Array.isArray(entries)) return { error: `NOTHING WAS DONE, commands is not a JSON array: ${COMMANDS_SHAPE}` };
+  if (entries.length > MAX_COMMANDS) {
+    return { error: `NOTHING WAS DONE: ${entries.length} commands were given and one turn takes ${MAX_COMMANDS} at most. Send them in two turns` };
+  }
   const list = entries.map(parseOne);
   const bad = list.findIndex((entry) => entry === null);
-  if (bad >= 0) return { error: `command ${bad + 1} is not understood, so nothing was done: ${COMMANDS_SHAPE}` };
+  if (bad >= 0) return { error: `NOTHING WAS DONE, command ${bad + 1} is not understood: ${COMMANDS_SHAPE}` };
   return { list: list.filter((entry) => entry !== null) };
 };
 

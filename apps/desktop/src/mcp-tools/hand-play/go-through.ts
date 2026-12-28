@@ -6,9 +6,10 @@ import { boxStop } from './box-stop';
 import { buttonMask } from './direction-mask';
 import type { CrossOutcome, CrossRequest, CrossRun, CrossStop } from './go-through.type';
 import { HALT_STOPS } from './halt-stops.constants';
-import { EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
+import { EDGE_ORIGIN, EXIT_CHUNK_FRAMES, EXIT_PASS_TILES, EXIT_STALL_FRAMES } from './hand-play.constants';
 import { isCarried } from './is-carried';
 import { quarterKey } from './quarter-key';
+import { screenKey } from './screen-key';
 
 const isPast = ({ live, exit, walk }: CrossRequest, report: TeleportReport): boolean => {
   const tile = worldTile(live.screen.origin, report.world);
@@ -19,7 +20,8 @@ const isPast = ({ live, exit, walk }: CrossRequest, report: TeleportReport): boo
 const stopOf = (request: CrossRequest, report: TeleportReport, transitions: number): CrossStop | null => {
   const halt = HALT_STOPS[report.code];
   if (halt) return halt;
-  if (quarterKey(report) !== quarterKey(request.live.report)) return 'changed';
+  const keyOf = request.exit.origin === EDGE_ORIGIN ? quarterKey : screenKey;
+  if (keyOf(report) !== keyOf(request.live.report)) return 'changed';
   if (report.code === TELEPORT_CODE.dialogOrMenu) return boxStop(request.core);
   if (report.code !== TELEPORT_CODE.ok) return 'not-in-play';
   return request.exit.sameRoom && (transitions > 0 || isPast(request, report)) ? 'passed' : null;

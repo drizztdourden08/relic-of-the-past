@@ -5,6 +5,7 @@ import { boxStop } from '../box-stop';
 import { buttonMask } from '../direction-mask';
 import { ARRIVE_PX, MAX_HOLD_FRAMES, PX_PER_HOLD_FRAME, STALL_LIMIT, STEER_PX, STEER_STALLS } from '../hand-play.constants';
 import type { WalkStop } from '../hand-play.type';
+import { heldBy } from '../held-by';
 import { WATCH_FRAMES } from '../press-watch.constants';
 import { screenKey } from '../screen-key';
 import { linkAir } from './link-air';
@@ -51,8 +52,8 @@ const reachOf = (run: WalkRun, swims: boolean): number => {
   return run.stalls >= STEER_STALLS ? ARRIVE_PX : STEER_PX;
 };
 
-const spentStop = ({ stalls, pad, frames, limit }: WalkRun, swims: boolean): WalkStop | null => {
-  if (stalls >= (swims ? SWIM_STALL_LIMIT : STALL_LIMIT)) return 'blocked';
+const spentStop = ({ core, stalls, pad, frames, limit }: WalkRun, swims: boolean): WalkStop | null => {
+  if (stalls >= (swims ? SWIM_STALL_LIMIT : STALL_LIMIT)) return heldBy(core) ? 'held' : 'blocked';
   if (pad.isOutOfTime()) return 'time-limit';
   return frames >= limit ? 'frame-limit' : null;
 };

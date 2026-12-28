@@ -2,6 +2,7 @@
 import type { McpData, McpReplyEnvelope } from '@drizztdourden08/brock-mcp';
 import { getModule, isCoreReady, readGameState } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
+import { heldBy } from '../hand-play/held-by';
 import { CORE_NOT_RUNNING } from './dev-tools.constants';
 import type { DevToolResult } from './dev-tools.type';
 
@@ -9,7 +10,7 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 
 const stateOf = (core: DevCore): unknown => {
   try {
-    return readGameState(core);
+    return { ...readGameState(core), heldBy: heldBy(core) };
   } catch (error) {
     return { error: messageOf(error) };
   }

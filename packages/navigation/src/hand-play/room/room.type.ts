@@ -13,6 +13,7 @@ interface RoomFacts {
   hasSword: boolean;
   tags: readonly number[];
   switches: readonly FloorSwitch[];
+  weights: readonly WorldPoint[];
 }
 
 export type { FloorSwitch, RoomFacts };
