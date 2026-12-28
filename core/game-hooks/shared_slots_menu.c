@@ -1,11 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
-#include "save_bytes.h"
 
 enum {
-  kHudItem_Bow = 1,
-  kOwnedArrows = 3,
-  kSilverStep = 2,
   kFirstSilverBow = 3,
   kSfx_Cursor = 32,
   kCursorShown = 16,
@@ -21,21 +17,9 @@ bool GameHook_SharedCellHeld(uint8 hud_item, bool vanilla_held) {
   return (GameHook_SharedSlotsHeld() & (hud_item == kHudItem_Shovel ? kShared_Shovel : kShared_Flute)) != 0;
 }
 
-static bool SwapBow(void) {
-  uint8 *silver_owned = g_ram + SRM_GEAR_OWNED + kOwnedArrows;
-  if (link_item_bow >= kFirstSilverBow) {
-    *silver_owned = 1;
-    link_item_bow -= kSilverStep;
-    return true;
-  }
-  if (link_item_bow == 0 || *silver_owned == 0) return false;
-  link_item_bow += kSilverStep;
-  return true;
-}
-
 static bool SwapItem(uint8 hud_item) {
   switch (hud_item) {
-    case kHudItem_Bow: return SwapBow();
+    case kHudItem_Bow: return GameHook_SetSharedSlot(hud_item, link_item_bow >= kFirstSilverBow ? 1 : 2);
     case kHudItem_Boomerang: return GameHook_SetSharedSlot(hud_item, link_item_boomerang == 1 ? 2 : 1);
     case kHudItem_Mushroom: return GameHook_SetSharedSlot(hud_item, link_item_mushroom == 1 ? 2 : 1);
     case kHudItem_Flute: return GameHook_SetSharedSlot(hud_item, link_item_flute == 1 ? 2 : 1);
@@ -49,7 +33,7 @@ static bool HoldsBoth(uint8 pair) {
 
 static bool CanSwap(uint8 hud_item) {
   switch (hud_item) {
-    case kHudItem_Bow: return link_item_bow >= kFirstSilverBow || (link_item_bow != 0 && g_ram[SRM_GEAR_OWNED + kOwnedArrows] != 0);
+    case kHudItem_Bow: return HoldsBoth(kShared_BothBows);
     case kHudItem_Boomerang: return HoldsBoth(kShared_BlueBoomerang | kShared_RedBoomerang);
     case kHudItem_Mushroom: return HoldsBoth(kShared_Mushroom | kShared_Powder);
     case kHudItem_Flute: return HoldsBoth(kShared_Shovel | kShared_Flute);

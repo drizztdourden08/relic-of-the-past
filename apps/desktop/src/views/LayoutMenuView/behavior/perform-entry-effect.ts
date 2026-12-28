@@ -5,9 +5,14 @@ import type { MenuGame } from '@app/hud/menu-data';
 import { pressItemOnce } from '@app/input/item-press';
 import { assignSlot } from './assign-slot';
 import type { EntryEffect } from './perform-entry-effect.type';
+import { swapItem } from './swap-item';
 import { takeOffSlot } from './take-off-slot';
 
 const wear = (effect: Extract<EntryEffect, { do: 'wear' }>, game: MenuGame): void => {
+  if (effect.list === 'items') {
+    swapItem(effect.entry, game);
+    return;
+  }
   const target = wearTarget(effect, game);
   if (target) setGear(target.kind, target.tier);
 };

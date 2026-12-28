@@ -1,7 +1,13 @@
 /* @layer shared-hud @kind types */
 import type { HudListName } from '../types/hud-interact';
 
-interface HudMenuEntry { id: string; numbers: Record<string, number>; texts: Record<string, string>; apart?: boolean }
+interface HudMenuEntry {
+  id: string;
+  pairOf?: string;
+  numbers: Record<string, number>;
+  texts: Record<string, string>;
+  apart?: boolean;
+}
 
 interface HudMenuData {
   lists: Partial<Record<HudListName, HudMenuEntry[]>>;

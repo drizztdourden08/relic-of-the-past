@@ -14,10 +14,15 @@ enum {
   kFlute_Asleep = 2,
   kFlute_Awake = 3,
   kSwordAway = 255,
+  kFirstSilverBow = 3,
+  kSilverStep = 2,
+  kOwnedArrows = 3,
+  kBow_Silver = 2,
   kSlots_Boomerangs = kShared_BlueBoomerang | kShared_RedBoomerang,
   kSlots_Flute = kShared_Shovel | kShared_Flute | kShared_FluteAwake,
 };
 
+#define srm_silver_owned (*(uint8 *)(g_ram + SRM_GEAR_OWNED + kOwnedArrows))
 #define srm_shared_slots (*(uint8 *)(g_ram + SRM_SHARED_SLOTS))
 
 static uint8 BoomerangsHeld(void) {
@@ -38,8 +43,13 @@ static uint8 PouchHeld(void) {
   return powder | (GameHook_MushroomHeld(link_item_mushroom == 1) ? kShared_Mushroom : 0);
 }
 
+static uint8 BowsHeld(void) {
+  if (link_item_bow == 0) return 0;
+  return link_item_bow >= kFirstSilverBow || srm_silver_owned != 0 ? kShared_BothBows : 0;
+}
+
 uint8 GameHook_SharedSlotsHeld(void) {
-  return BoomerangsHeld() | FluteSlotHeld() | PouchHeld();
+  return BoomerangsHeld() | FluteSlotHeld() | PouchHeld() | BowsHeld();
 }
 
 static uint8 BitOfReceipt(uint8 item) {
@@ -83,11 +93,21 @@ static bool SetFlute(uint8 held, int value) {
   return true;
 }
 
+static bool SetBow(uint8 held, int value) {
+  if ((held & kShared_BothBows) == 0) return false;
+  srm_silver_owned = 1;
+  bool is_silver = link_item_bow >= kFirstSilverBow;
+  if (is_silver == (value == kBow_Silver)) return true;
+  link_item_bow += is_silver ? -kSilverStep : kSilverStep;
+  return true;
+}
+
 bool GameHook_SetSharedSlot(int hud_item, int value) {
   if (!GrantSeamOpen()) return false;
   uint8 held = GameHook_SharedSlotsHeld();
   srm_shared_slots = held & (kSlots_Boomerangs | kSlots_Flute);
   switch (hud_item) {
+    case kHudItem_Bow: return SetBow(held, value);
     case kHudItem_Boomerang: return SetBoomerang(held, value);
     case kHudItem_Mushroom: return GameHook_ShowInPouch(value);
     case kHudItem_Flute: return SetFlute(held, value);

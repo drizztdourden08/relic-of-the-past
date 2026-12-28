@@ -7,6 +7,7 @@ const SHARED_SLOT = {
   fluteAwake: 0x10,
   mushroom: 0x20,
   powder: 0x40,
+  bothBows: 0x80,
 } as const;
 
 export { SHARED_SLOT };

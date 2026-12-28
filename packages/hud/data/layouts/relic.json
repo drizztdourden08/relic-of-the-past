@@ -646,6 +646,25 @@
                   "sv": "Ta bort"
                 }
               }
+            },
+            {
+              "on": "face-left",
+              "when": "has_pair == 1 and assigning == 0",
+              "act": {"do": "wear"},
+              "hint": {
+                "words": {
+                  "en": "Swap",
+                  "de": "Tauschen",
+                  "es": "Cambiar",
+                  "fr": "Échanger",
+                  "it": "Cambia",
+                  "ja": "きりかえる",
+                  "nl": "Wisselen",
+                  "pl": "Zamień",
+                  "pt": "Trocar",
+                  "sv": "Byt"
+                }
+              }
             }
           ]
         },
@@ -5154,6 +5173,11 @@
               "kind": "element",
               "id": "hint-face-top-each",
               "element": {"type": "part", "name": "hint", "with": {"press": "face-top"}}
+            },
+            {
+              "kind": "element",
+              "id": "hint-face-left-each",
+              "element": {"type": "part", "name": "hint", "with": {"press": "face-left"}}
             },
             {
               "kind": "element",

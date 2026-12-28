@@ -190,7 +190,7 @@ Call it with the MCP `tools/call` request, once or many times while the app runs
 { "name": "rotp_check_location", "arguments": { "name": "Blind's Hideout - Top" } }
 ```
 
-The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. Load a game and connect first.
+The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. With Developer Tools off it is refused, like the tools below. Load a game and connect first.
 
 ## Moving Link and reading the game without playing it
 
@@ -336,7 +336,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 ### Buttons
 
-- `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, by the shortest way over the rows and columns, then holds Y.
+- `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `mushroom`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, by the shortest way over the rows and columns, then holds Y. In a seed Link can own both items of a shared slot, such as the shovel and the flute. When the menu shows the other one, the tool swaps them with A.
 - `rotp_action` is for a named move: `sword`, `spin`, `dash`, `lift`, `throw`, `interact`. A `direction` turns Link first, and the button follows only once he faces that way. `throw` waits until a big rock is raised.
 - `rotp_press` is for any other button sequence.
 - `rotp_wait_until` runs frames until `play`, `dialogue`, `dialogue-closed`, `transition-done` or `item-text` holds, 600 frames at most unless `frames` says otherwise. `play` does not hold while Link sleeps in his bed or while a scene holds him, and a miss says what is in the way (a text box still open, for example).

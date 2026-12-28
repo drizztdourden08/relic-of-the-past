@@ -16,12 +16,12 @@ const heldCells = (
   const saved = inventory.items[cell.saveIndex] ?? 0;
   const powder = saved > MUSHROOM_VALUE;
   const hasPowder = powder || (inventory.shared & SHARED_SLOT.powder) !== 0;
+  const hasMushroom = saved === MUSHROOM_VALUE || mushroomHeld;
+  const isPair = hasPowder && hasMushroom && inventory.shared !== 0;
+  const pairOf = (other: string): Pick<HeldCell, 'pairOf'> => (isPair ? { pairOf: other } : {});
   return [
-    { ...cell, id, sprite: spriteOf(POWDER_RECORD), owned: hasPowder, apart: !powder },
-    {
-      ...cell, id: MUSHROOM, sprite: spriteOf(MUSHROOM_RECORD), owned: saved === MUSHROOM_VALUE || mushroomHeld,
-      apart: powder,
-    },
+    { ...cell, id, sprite: spriteOf(POWDER_RECORD), owned: hasPowder, apart: !powder, ...pairOf(MUSHROOM) },
+    { ...cell, id: MUSHROOM, sprite: spriteOf(MUSHROOM_RECORD), owned: hasMushroom, apart: powder, ...pairOf(id) },
   ];
 });
 

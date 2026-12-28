@@ -5883,6 +5883,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.has-amount.note': Record<never, never>;
     'hud:variable.tier.note': Record<never, never>;
     'hud:variable.tiers.note': Record<never, never>;
+    'hud:variable.has-pair.note': Record<never, never>;
     'hud:variable.slot.note': Record<never, never>;
     'hud:variable.magic.note': Record<never, never>;
     'hud:variable.magic-drain.note': Record<never, never>;

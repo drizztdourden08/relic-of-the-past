@@ -233,6 +233,7 @@
   "variable.has-amount.note": "1 cuando esta entrada tiene una cantidad que mostrar.",
   "variable.tier.note": "Qué versión tienes ahora: 1 es la primera, 0 es ninguna.",
   "variable.tiers.note": "La mejor versión que tienes.",
+  "variable.has-pair.note": "1 cuando también tienes el otro objeto del mismo hueco.",
   "variable.slot.note": "El número del botón de objeto en el que está, 0 si no está en ninguno.",
   "variable.magic.note": "Cuánta magia cuesta cada uso, 0 si no cuesta nada.",
   "variable.magic-drain.note": "1 cuando gasta magia mientras está activo.",

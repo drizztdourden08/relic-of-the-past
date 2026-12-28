@@ -10,8 +10,11 @@ const boomerangCells = (cell: ItemCell, id: string, { items, shared }: MenuGame[
   if ((shared & BOTH_BOOMERANGS) !== BOTH_BOOMERANGS) return [{ ...cell, id, apart: false }];
   const isRed = items[cell.saveIndex] === SHARED_ENTRIES[RED_BOOMERANG]?.value;
   return [
-    { ...cell, id, sprite: spriteOf(BLUE_BOOMERANG_RECORD), apart: isRed, value: 1 },
-    { ...cell, id: RED_BOOMERANG, textId: id, sprite: spriteOf(RED_BOOMERANG_RECORD), apart: !isRed, value: 2 },
+    { ...cell, id, sprite: spriteOf(BLUE_BOOMERANG_RECORD), apart: isRed, value: 1, pairOf: RED_BOOMERANG },
+    {
+      ...cell, id: RED_BOOMERANG, textId: id, sprite: spriteOf(RED_BOOMERANG_RECORD), apart: !isRed, value: 2,
+      pairOf: id,
+    },
   ];
 };
 

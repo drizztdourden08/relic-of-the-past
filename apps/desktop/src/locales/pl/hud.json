@@ -233,6 +233,7 @@
   "variable.has-amount.note": "1, gdy ten wpis ma liczbę do pokazania.",
   "variable.tier.note": "Którą wersję masz teraz: 1 to pierwsza, 0 to żadna.",
   "variable.tiers.note": "Najlepsza wersja, jaką masz.",
+  "variable.has-pair.note": "1, gdy masz też drugi przedmiot z tego samego miejsca.",
   "variable.slot.note": "Numer przycisku przedmiotu, na którym leży, 0 gdy na żadnym.",
   "variable.magic.note": "Ile magii kosztuje jedno użycie, 0 gdy nic.",
   "variable.magic-drain.note": "1, gdy zużywa magię przez cały czas działania.",

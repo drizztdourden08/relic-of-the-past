@@ -12,6 +12,8 @@ enum {
   kShared_FluteAwake = 0x10,
   kShared_Mushroom = 0x20,
   kShared_Powder = 0x40,
+  kShared_BothBows = 0x80,
+  kHudItem_Bow = 1,
   kHudItem_Boomerang = 2,
 };
 

@@ -233,6 +233,7 @@
   "variable.has-amount.note": "1 when this entry has a number worth showing.",
   "variable.tier.note": "Which version you have now: 1 is the first, 0 is none.",
   "variable.tiers.note": "The best version you own.",
+  "variable.has-pair.note": "1 when you also own the other item of the same slot.",
   "variable.slot.note": "The number of the item button it is on, 0 when it is on none.",
   "variable.magic.note": "How much magic one use costs, 0 when it costs none.",
   "variable.magic-drain.note": "1 when it keeps draining magic while it is on.",
