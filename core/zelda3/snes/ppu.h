@@ -57,8 +57,16 @@ enum {
   // shown as another game's icon is drawn in colors no sprite row holds, so its own OAM slots resolve
   // against this bank and nothing else on screen can change color. See Ppu.cgram.
   kPpuForeignIconPalBase = 0x110,
-  // Total CGRAM entries: the hardware's 256, then the two private banks.
-  kPpuCgramEntries = 0x120,
+  // First entry of the replaced sprites' private banks (core/game-hooks/sprite_replace.c): eight banks of
+  // 16 colors, handed out per frame to the people a sprite pack redraws in colors of its own.
+  kPpuReplacePalBase = 0x120,
+  kPpuReplaceBanks = 8,
+  // An OAM slot whose replaced cells keep the colors of the row its entry names.
+  kPpuReplaceStockRow = kPpuReplaceBanks,
+  // An OAM slot no pack touches.
+  kPpuReplaceNone = 0xff,
+  // Total CGRAM entries: the hardware's 256, the player's and the icons' banks, then the replaced sprites'.
+  kPpuCgramEntries = 0x1a0,
 };
 
 typedef uint16_t PpuZbufType;
@@ -188,6 +196,14 @@ struct Ppu {
   // frame on exactly the path it had before the bank existed.
   uint8_t oamIsForeignIcon[128];
   bool foreignIconPalActive;
+  // Sprite packs (core/game-hooks/sprite_replace.c). Per OAM slot: the bank its pixels read (0-7),
+  // kPpuReplaceStockRow for pack cells in the row's own colors, or kPpuReplaceNone; and one cell per 8x8
+  // quarter of the entry (row half * 2 + column half, before flips), sixteen words laid out like VRAM, or
+  // NULL where the tile in VRAM is drawn. replaceActive is false unless a slot is marked this frame, which
+  // keeps every other frame on exactly the path it had before.
+  bool replaceActive;
+  uint8_t oamReplaceBank[128];
+  const uint16_t *oamReplaceCell[128][4];
   // The ceiling block as tilemap words, handed over each frame by ZeldaDrawPpuFrame (PpuSetHiddenTiles).
   // A BG2 tile equal to one of them is the void past the room's walls and draws as the gap sentinel
   // instead of its graphics, which BlackBackdrop then renders black. The sentinel also replaces a sprite

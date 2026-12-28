@@ -598,6 +598,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
+// ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
+#include "sprite_replace.h"
+
 // ─── Receipt grants + contextual receipt messages (receipt_grant.c / receipt_messages.c) ───
 
 // Message ids of the randomizer template lines the language bake appends after the 397 canonical

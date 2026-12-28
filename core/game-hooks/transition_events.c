@@ -76,6 +76,8 @@ void GameHook_ModuleFrameEnd(void) {
   // which each substituted sprite's own tiles can be written (sprite_art_slots.c). A no-op
   // on every frame no gated seam claimed a block, which is every frame with them off.
   GameHook_SpriteArtFrameEnd();
+  // A frame in which no cast member of a sprite pack drew drops the old tags (sprite_replace.c).
+  GameHook_ReplaceFrameEnd();
   // The event ledger's watcher (events/event_watch.c), under its own gate
   // (kFeatures5_EventLedger): edges on the game's own bytes, no host call.
   GameHook_EventWatchFrameEnd();

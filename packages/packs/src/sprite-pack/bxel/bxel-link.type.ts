@@ -1,23 +1,33 @@
 /* @layer shared-storage @kind types */
-import type { AnimationStep } from '@rotp/game-data';
+import type { SpriteTargetId } from '@rotp/game-data';
 
-type BxelPose = { id: string; width: number; height: number; pixels: Uint8Array };
+type BxelLinkFrame = { frameId: string; pose: string };
 
-type BxelAnimation = { id: string; steps: AnimationStep[] };
+type BxelLinkPose = { tagId: string; animation: string | null; frames: BxelLinkFrame[] };
 
-type BxelPalette = { id: string; colors: string[] };
+type BxelLinkPalette = { palette: string; firstSlot: number; count: number };
 
-type BxelSprite = {
-  target: string;
-  poses: BxelPose[];
-  animations: BxelAnimation[];
-  palettes: BxelPalette[];
+type BxelLinkFile = {
+  animationId: string;
+  fileName: string;
+  width: number;
+  height: number;
+  sentHash: string;
+  poses: BxelLinkPose[];
+  palettes: BxelLinkPalette[];
 };
 
-type BxelRefusalReason = 'size' | 'colors' | 'missing';
+type BxelLink = {
+  format: 'rotp-bxel-link';
+  version: 1;
+  target: SpriteTargetId;
+  files: BxelLinkFile[];
+};
 
-type BxelRefusal = { pose: string; reason: BxelRefusalReason };
+type BxelRefusalReason = 'size' | 'colors' | 'missing' | 'conflict' | 'unreadable';
 
-type BxelReturn = { taken: string[]; refused: BxelRefusal[] };
+type BxelRefusal = { fileName: string; pose: string | null; reason: BxelRefusalReason };
 
-export type { BxelAnimation, BxelPalette, BxelPose, BxelRefusal, BxelRefusalReason, BxelReturn, BxelSprite };
+type BxelReturn = { target: SpriteTargetId; taken: string[]; unchanged: string[]; refused: BxelRefusal[] };
+
+export type { BxelLink, BxelLinkFile, BxelLinkFrame, BxelLinkPalette, BxelLinkPose, BxelRefusal, BxelRefusalReason, BxelReturn };

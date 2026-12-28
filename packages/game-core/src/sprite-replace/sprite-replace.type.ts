@@ -15,6 +15,19 @@ type SpriteTable = {
   palettes: SpriteTablePalette[];
 };
 
-type SpriteTableProblem = 'too-many-targets' | 'too-many-casts' | 'too-many-cells' | 'too-many-palettes' | 'bad-cell' | 'bad-palette';
+type SpriteTableProblem =
+  | 'too-many-targets'
+  | 'too-many-casts'
+  | 'too-many-cells'
+  | 'too-many-palettes'
+  | 'bad-cast'
+  | 'bad-cell'
+  | 'bad-palette'
+  | 'refused';
 
-export type { CastKind, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTablePalette, SpriteTablePlace, SpriteTableProblem };
+type SpriteReplaceProbe = { active: boolean; slots: number; banks: number; dropped: number; loaded: boolean; gateOpen: boolean };
+
+export type {
+  CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTablePalette, SpriteTablePlace,
+  SpriteTableProblem,
+};
