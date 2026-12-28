@@ -7,14 +7,14 @@ import { offeredPresetsOf } from '../capacity-row-state';
 
 const curveOptionsOf = (capacityFamily: CapacityFamily, t: I18n['t'], text: (text: Text) => string): readonly SelectGroup[] => [
   {
-    label: t('randomizer:curve.group.curves'),
+    label: t('randomizer-rotp:curve.group.curves'),
     options: [...CURVE_IDS, 'free' as const].map((curve) => ({ value: curve, label: text(CURVE_LABELS[curve]) })),
   },
   {
-    label: t('randomizer:curve.group.presets'),
+    label: t('randomizer-rotp:curve.group.presets'),
     options: offeredPresetsOf(capacityFamily).map((preset) => ({
       value: `preset:${preset.id}`,
-      label: t('randomizer:curve.preset', { name: text(preset.label) }),
+      label: t('randomizer-rotp:curve.preset', { name: text(preset.label) }),
     })),
   },
 ];

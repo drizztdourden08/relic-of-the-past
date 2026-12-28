@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "una separación no puede ser negativa",
   "issue.one-or-four": "se esperaba un valor o una lista de cuatro",
   "issue.position": "no es una posición de SDL ni ''DPAD'': {got}",
-  "issue.file-or-picture": "se esperaba un archivo, o '{ from: ''data'', name }' con el nombre de una imagen",
+  "issue.file-or-picture": "se esperaba un archivo, o '{' from: ''data'', name '}' con el nombre de una imagen",
   "issue.words": "se esperaba un texto, '{ key }' o '{ words }'",
   "issue.paint": "se esperaba un color como texto, '{ gradient, stops }' o '{ image }'",
   "issue.own-colour": "se esperaba un color como #e8a33d, y no el nombre de otro",

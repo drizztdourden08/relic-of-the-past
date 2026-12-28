@@ -6,12 +6,12 @@ import type { CurveId } from '../capacity-profile.type';
 const CURVE_IDS: readonly CurveId[] = ['equal', 'front', 'ramp', 'reverse-fib', 'geometric'];
 
 const CURVE_LABELS: Readonly<Record<CurveId | 'free', Message>> = {
-  equal: msg('randomizer:curve.equal'),
-  front: msg('randomizer:curve.front'),
-  ramp: msg('randomizer:curve.ramp'),
-  'reverse-fib': msg('randomizer:curve.reverseFib'),
-  geometric: msg('randomizer:curve.geometric'),
-  free: msg('randomizer:curve.free'),
+  equal: msg('randomizer-rotp:curve.equal'),
+  front: msg('randomizer-rotp:curve.front'),
+  ramp: msg('randomizer-rotp:curve.ramp'),
+  'reverse-fib': msg('randomizer-rotp:curve.reverseFib'),
+  geometric: msg('randomizer-rotp:curve.geometric'),
+  free: msg('randomizer-rotp:curve.free'),
 };
 
 export { CURVE_IDS, CURVE_LABELS };

@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "un espacement ne peut pas être négatif",
   "issue.one-or-four": "attendu : une valeur ou une liste de quatre",
   "issue.position": "ni une position SDL ni ''DPAD'' : {got}",
-  "issue.file-or-picture": "attendu : un fichier, ou '{ from: ''data'', name }' avec le nom d''une image",
+  "issue.file-or-picture": "attendu : un fichier, ou '{' from: ''data'', name '}' avec le nom d''une image",
   "issue.words": "attendu : un texte, '{ key }' ou '{ words }'",
   "issue.paint": "attendu : une couleur en texte, '{ gradient, stops }' ou '{ image }'",
   "issue.own-colour": "attendu : une couleur comme #e8a33d, et non le nom d''une autre",
