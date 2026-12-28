@@ -1,7 +1,7 @@
 /* @layer shared-types @kind types */
 import type { Container, PackFileProblem } from '@rotp/hub-contracts';
 import type { HudIssue } from '@rotp/hud';
-import type { HudPackProblem } from '@rotp/packs';
+import type { HudPackProblem, SpritePackProblem } from '@rotp/packs';
 
 interface FailedHudPack {
   container: 'rhud';
@@ -11,16 +11,23 @@ interface FailedHudPack {
   issue: HudIssue | null;
 }
 
+interface FailedSpritePack {
+  container: 'rspr';
+  file: string;
+  problem: SpritePackProblem | 'unknown';
+  detail: string;
+}
+
 interface FailedPackFile {
-  container: Exclude<Container, 'rhud'>;
+  container: Exclude<Container, 'rhud' | 'rspr'>;
   file: string;
   problem: PackFileProblem;
 }
 
-type FailedDocument = FailedHudPack | FailedPackFile;
+type FailedDocument = FailedHudPack | FailedSpritePack | FailedPackFile;
 
 interface DocumentsInvokeContract {
   'documents:takeFailed': () => Promise<FailedDocument[]>;
 }
 
-export type { DocumentsInvokeContract, FailedDocument };
+export type { DocumentsInvokeContract, FailedDocument, FailedSpritePack };

@@ -131,3 +131,11 @@ export type {
   FontReference, GlyphHow, GlyphNaming, PatchedLanguage, PatchedLanguageInput, PatchedPartId, PatchedPartReport,
   PatchedPartStatus,
 } from './text/patched-language';
+export type { CellSource, CommonCellSource, ReceiptCellSource, SheetCellSource, StreamedCellSource } from './sprite-targets';
+export type {
+  ExtractedCell, ExtractedPalette, ExtractedTarget, PaletteSource, PaletteSourceTable, TargetArt, TargetArtCell, TargetArtPalette,
+} from './sprite-targets';
+export {
+  CELL_BYTES, CELL_COLORS, CELL_SIZE, COMMON_TILES, extractTarget, HIGH_HALF_OFFSET, HIGH_HALF_SHEETS, readCell, SHEET_CELL_BYTES,
+  SHEET_TILES,
+} from './sprite-targets';

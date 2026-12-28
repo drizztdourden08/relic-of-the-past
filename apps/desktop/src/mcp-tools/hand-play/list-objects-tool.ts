@@ -1,6 +1,5 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
-import { readLiveTiles } from '@rotp/game-core';
 import { runDevTool } from '../dev-tools/run-dev-tool';
 import { toolArg } from '../dev-tools/tool-arg';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
@@ -20,7 +19,7 @@ const listObjectsTool = defineMcpTool({
     + 'tiles, and position is where Link stands to cover it, so walk there for a warp-tile, a floor-switch or a '
     + 'star-tile. sides are the spots next to it that Link can reach now, each with the direction to face: give the '
     + 'position to rotp_walk_to, then act with rotp_action or rotp_use_item, or hold the direction with rotp_press to '
-    + 'push. An empty sides means nothing next to it is reached; null means the lower floor, where reach is not known. '
+    + 'push. An empty sides means nothing next to it is reached. '
     + 'kind lists one kind only, and an unknown kind is refused with the valid ones; counts always has every kind. A push-block does not say whether it can move. A warp '
     + 'tile under a rock shows once the rock is lifted. Crystal switches, levers, statues and people are sprites: read '
     + 'rotp_list_sprites. Hookshot targets are not listed.',
@@ -37,10 +36,10 @@ const listObjectsTool = defineMcpTool({
         nearMatches: OBJECT_KIND_NAMES.filter((kind) => kind.includes(wanted) || wanted.includes(kind)),
       };
     }
-    const { report, screen } = readLiveScreen(core);
-    const tiles = readLiveTiles(core, report);
+    const { report, screen, ground, quarters: [home] } = readLiveScreen(core);
+    const tiles = home?.tiles;
     if (!tiles) return { ok: false, error: NO_LIVE_TILES };
-    const all = screenObjects(screen, tiles);
+    const all = screenObjects(screen, ground, tiles);
     const counts: Record<string, number> = {};
     all.forEach(({ kind }) => { counts[kind] = (counts[kind] ?? 0) + 1; });
     return {

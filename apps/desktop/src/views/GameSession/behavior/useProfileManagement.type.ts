@@ -16,6 +16,15 @@ interface ProfileManagementParams {
   onProfileLoaded: (data: ProfileLoadedData) => void;
   onGameClear: () => void;
   onGameStop: () => Promise<void>;
+  isGameRunning: boolean;
+}
+
+interface OpenProfileDeps {
+  activeProfile: Profile | null;
+  isGameRunning: boolean;
+  isLoading: boolean;
+  stopGame: () => Promise<void>;
+  select: (profile: Profile) => Promise<void>;
 }
 
 interface LoadProfileForGameDeps {
@@ -47,4 +56,4 @@ interface DeleteProfileDeps {
   dismissDialog: () => void;
 }
 
-export type { DeleteProfileDeps, DeleteRomDeps, LoadProfileForGameDeps, ProfileLoadedData, ProfileManagementParams, RomActionsDeps };
+export type { DeleteProfileDeps, DeleteRomDeps, LoadProfileForGameDeps, OpenProfileDeps, ProfileLoadedData, ProfileManagementParams, RomActionsDeps };

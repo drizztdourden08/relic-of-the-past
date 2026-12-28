@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "When the next room uses other enemy pictures, the enemies of the room you leave disappear before the view scrolls. In the original game they can turn into scrambled blocks",
   "section.appearance.title": "Appearance",
   "link-sprite.label": "Player Sprite",
-  "link-sprite.description": "Choose a custom player sprite from your library."
+  "link-sprite.description": "Choose a custom player sprite from your library.",
+  "sprite-replacement.label": "Sprite packs",
+  "sprite-replacement.description": "Draw people, enemies, bosses and items with the art of your sprite packs. Only the picture changes"
 }

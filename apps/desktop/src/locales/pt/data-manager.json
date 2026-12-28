@@ -256,6 +256,7 @@
   "settings-sections.label.ja-file-select-style": "Estilo japonês de seleção de arquivo",
   "settings-sections.label.linear-filtering": "Filtro linear",
   "settings-sections.label.link-sprite": "Sprite do Link",
+  "settings-sections.label.sprite-replacement": "Pacotes de sprites",
   "settings-sections.label.map-on-select": "Mapa no Select",
   "settings-sections.label.master-volume": "Volume geral",
   "settings-sections.label.mirror-to-darkworld": "Espelho para o Mundo Sombrio",

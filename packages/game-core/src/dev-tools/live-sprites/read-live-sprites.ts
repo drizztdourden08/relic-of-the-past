@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { getActorByGameId } from '@rotp/game-data';
 import { devMemory } from '../dev-memory';
 import type { DevCore } from '../dev-tools.type';
 import {
@@ -19,6 +20,7 @@ const spriteAt = (table: SpriteTable, slot: number): LiveSprite => {
   const byte = (name: keyof SpriteTable): number => table[name][slot] ?? 0;
   const type = byte('type');
   const state = byte('state');
+  const isAlive = ALIVE_STATES.includes(state) && DROP_KINDS[type] === undefined;
   const harmful = (byte('bumpDamage') & BUMP_DAMAGE_MASK) !== 0 || (byte('flags5') & HARMFUL_FLAG5) !== 0;
   return {
     slot,
@@ -29,7 +31,8 @@ const spriteAt = (table: SpriteTable, slot: number): LiveSprite => {
     height: (byte('height') << SIGN_SHIFT) >> SIGN_SHIFT,
     health: byte('health'),
     floor: (byte('floor') & LOWER_FLOOR_BIT) === 0 ? 'upper' : 'lower',
-    hostile: ALIVE_STATES.includes(state) && harmful && DROP_KINDS[type] === undefined,
+    hostile: isAlive && harmful,
+    asleep: isAlive && !harmful && getActorByGameId({ spriteType: type })?.kind === 'enemy',
     immune: (byte('flags3') & IMMUNE_FLAG3) !== 0,
     boss: BOSS_SPRITE_TYPES.includes(type),
     drop: DROP_KINDS[type] ?? null,

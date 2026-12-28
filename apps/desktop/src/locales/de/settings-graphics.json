@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "Nutzt der nächste Raum andere Gegnerbilder, verschwinden die Gegner des verlassenen Raums, bevor das Bild scrollt. Im Originalspiel können sie zu wirren Blöcken werden",
   "section.appearance.title": "Aussehen",
   "link-sprite.label": "Spieler-Sprite",
-  "link-sprite.description": "Wähle ein eigenes Spieler-Sprite aus deiner Bibliothek."
+  "link-sprite.description": "Wähle ein eigenes Spieler-Sprite aus deiner Bibliothek.",
+  "sprite-replacement.label": "Sprite-Pakete",
+  "sprite-replacement.description": "Zeichnet Personen, Gegner, Bosse und Items mit den Bildern deiner Sprite-Pakete. Nur das Bild ändert sich"
 }

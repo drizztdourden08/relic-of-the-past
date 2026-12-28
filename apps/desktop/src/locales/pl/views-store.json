@@ -42,5 +42,6 @@
   "screen.group.mine": "Na tym komputerze",
   "kind.names": "Pakiet nazw",
   "unavailable": "Hookshop nie jest dostępny w tej wersji aplikacji.",
-  "kind.hud": "Pakiet HUD"
+  "kind.hud": "Pakiet HUD",
+  "kind.sprites": "Pakiet sprite'ów"
 }

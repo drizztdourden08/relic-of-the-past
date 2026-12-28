@@ -1133,7 +1133,7 @@ void Sprite_Main() {  // 868328
     drag_player_x = drag_player_y = 0;
   Oam_ResetRegionBases();
   Garnish_ExecuteUpperSlots();
-  Follower_Main();
+  GameHook_ReplaceRun(kReplaceCast_Follower, follower_indicator, &Follower_Main);
   byte_7E0FB2 = flag_is_sprite_to_pick_up;
   flag_is_sprite_to_pick_up = 0;
   HIBYTE(dungmap_var8) = 0x80;
@@ -1225,7 +1225,7 @@ void Sprite_ExecuteSingle(int k) {  // 8684e2
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);
-  kSprite_ExecuteSingle[st](k);
+  GameHook_ReplaceRunSprite(k, kSprite_ExecuteSingle[st]);
 }
 
 void Sprite_inactiveSprite(int k) {  // 868510

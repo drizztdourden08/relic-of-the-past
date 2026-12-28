@@ -12,7 +12,7 @@ const BOOT_FRAMES = 4;
 
 const PLAY_WAIT_FRAMES = 600;
 
-const CONFIRM_ROUNDS = 40;
+const CONFIRM_ROUNDS = 160;
 
 const CONFIRM_HELD_FRAMES = 3;
 

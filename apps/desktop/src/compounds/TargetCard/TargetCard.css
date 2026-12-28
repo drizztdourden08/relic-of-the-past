@@ -1,0 +1,51 @@
+/* @layer renderer-components @kind style */
+
+.target-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  align-items: flex-start;
+  padding: var(--space-sm);
+  background: var(--c-surface);
+  border: var(--border-width-thin) solid var(--c-border);
+  border-radius: var(--radius-md);
+  color: var(--c-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.target-card:hover {
+  border-color: var(--c-border-strong);
+}
+
+.target-card[data-replaced] {
+  border-color: var(--c-primary-dim);
+}
+
+.target-card[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.target-card__art {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--size-96);
+  background: var(--c-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.target-card__picture[data-dimmed] {
+  filter: grayscale(1);
+  opacity: var(--opacity-muted);
+}
+
+.target-card__name {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

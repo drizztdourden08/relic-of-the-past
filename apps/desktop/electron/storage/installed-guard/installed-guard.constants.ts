@@ -6,9 +6,10 @@ const INSTALLED_ROOTS: Record<StoreKind, (name: string) => string> = {
   language: (name) => `languages/${name}`,
   names: (name) => `names/${name}`,
   hud: (name) => `hud-packs/${name}`,
+  sprites: (name) => `sprite-packs/${name}`,
   character: (name) => `link-sprites/${name}`,
 };
 
-const GUARDED_TOP = new Set(['msu', 'languages', 'names', 'hud-packs', 'link-sprites']);
+const GUARDED_TOP = new Set(['msu', 'languages', 'names', 'hud-packs', 'sprite-packs', 'link-sprites']);
 
 export { INSTALLED_ROOTS, GUARDED_TOP };

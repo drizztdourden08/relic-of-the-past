@@ -14,6 +14,7 @@ const MCP_TOOL_NAMES = {
   goThroughExit: 'rotp_go_through_exit',
   walkTo: 'rotp_walk_to',
   listItems: 'rotp_list_items',
+  listSeedChecks: 'rotp_list_seed_checks',
   listSprites: 'rotp_list_sprites',
   listObjects: 'rotp_list_objects',
   collectItems: 'rotp_collect_items',
@@ -24,6 +25,8 @@ const MCP_TOOL_NAMES = {
   screenshot: 'rotp_screenshot',
   waitUntil: 'rotp_wait_until',
   saveState: 'rotp_save_state',
+  playTurn: 'rotp_play_turn',
+  fly: 'rotp_fly',
 } as const;
 
 export { MCP_TOOL_NAMES };

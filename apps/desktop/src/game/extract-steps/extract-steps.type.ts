@@ -2,10 +2,18 @@
 import type {
   FontReference, PatchedPartReport, RomLanguage, ScreenPayload, SpriteDef,
 } from '@rotp/asset-extraction';
+import type { SpriteTargetRecord } from '@rotp/game-data';
 import type { SetBakeInput } from '@rotp/languages';
 import type { SupplementRoms } from '../../storage/asset-files';
 
-type ExtractStepId = 'assets' | 'japanese-graphics' | 'language' | 'menu-text' | 'patched-language' | 'sprites';
+type ExtractStepId =
+  | 'assets'
+  | 'japanese-graphics'
+  | 'language'
+  | 'menu-text'
+  | 'patched-language'
+  | 'sprites'
+  | 'sprite-targets';
 
 interface ExtractData {
   romBytes: Uint8Array;
@@ -38,6 +46,7 @@ interface ExtractInputs {
   'menu-text': undefined;
   'patched-language': PatchedLanguageStepInput;
   sprites: { defs: SpriteDef[] };
+  'sprite-targets': { targets: readonly SpriteTargetRecord[] };
 }
 
 export type { ExtractData, ExtractInputs, ExtractStepId, PatchedLanguageOutput };

@@ -3,10 +3,12 @@ import { defineMcpTool } from '@drizztdourden08/brock-mcp';
 import { devTeleport } from '@rotp/game-core';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { buttonMask } from './direction-mask';
-import { FACE_FRAMES, NO_STAND_TILE, PLACE_STARTED_CHANGE, SETTLE_FRAMES } from './hand-play.constants';
+import { FACE_FRAMES, PLACE_STARTED_CHANGE, SETTLE_FRAMES } from './hand-play.constants';
 import { missText } from './miss-text';
-import { moveToPoint } from './move-to-point';
+import { noStandText } from './no-stand-text';
+import { moveToExit } from './move-to-exit';
 import { screenMoved } from './screen-moved';
+import { shutSince } from './shut-since';
 import { standCrossing } from './stand-crossing';
 import { withExit } from './with-exit';
 
@@ -32,18 +34,16 @@ const standAtExitTool = defineMcpTool({
     screen: { type: 'string', label: 'screenId of the quarter the exit is on, for a large area', optional: true },
     place: { type: 'boolean', label: 'set the position on this screen when walking does not arrive', optional: true },
   },
-  run: (args) => withExit(args, async ({ core, pad, live, quarter, exit }) => {
-    const { screenId } = quarter;
-    if (!exit.standPosition) return { ok: false, error: NO_STAND_TILE, screenId, exit };
-    const moved = await moveToPoint({
-      core, pad, live, point: exit.standPosition, place: args.place === true, facing: exit.walk,
-    });
+  run: (args) => withExit(args, async (visit) => {
+    const { core, pad, live, quarter: { screenId }, exit } = visit;
+    const moved = await moveToExit(visit, args.place === true);
+    if (!moved) return { ok: false, error: noStandText(exit), screenId, exit };
     const isOnSpot = moved.method === 'placed' || moved.walk.reason === 'arrived';
     if (moved.walk.reason === 'screen-changed' || moved.placeRefusal === PLACE_STARTED_CHANGE) {
       return { ...moved, screenId, exit, ...standCrossing(core, live, exit) };
     }
     if (!isOnSpot) {
-      return { ok: false, error: missText(moved), partial: moved.walk.reason === 'time-limit', ...moved, screenId, exit };
+      return { ok: false, error: `${missText(moved)}${shutSince(core, exit, screenId)}`, partial: moved.walk.reason === 'time-limit', ...moved, screenId, exit };
     }
     if (devTeleport.playState(core).facing !== exit.walk) await pad.hold(buttonMask(exit.walk), FACE_FRAMES);
     await pad.hold(0, SETTLE_FRAMES);

@@ -74,6 +74,15 @@ interface CheckCardProps {
   item?: ItemId;
   foreignItem?: string;
   now?: boolean;
+  tailAt?: number;
+}
+
+type NameTails = ReadonlyMap<string, number>;
+
+interface PlaceNameProps {
+  name: string;
+  tailAt?: number;
+  className?: string;
 }
 
 interface CheckEntry {
@@ -94,6 +103,7 @@ interface CheckRowViewProps {
   eventStatus?: ReadonlyMap<string, boolean>;
   viewMode: ViewMode;
   run?: RunContext;
+  tails: NameTails;
 }
 
 type StatusKey = CheckStatus | 'total';
@@ -115,6 +125,7 @@ interface TrackerCheckRowProps {
   item?: ItemId;
   foreignItem?: string;
   now?: boolean;
+  tailAt?: number;
 }
 
 interface NowPillProps {
@@ -178,6 +189,6 @@ interface TrackerSummaryProps {
 
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GroupCountsProps, GroupNodeLook, NowPillProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
+  FilterSearchProps, GroupCountsProps, GroupNodeLook, NameTails, NowPillProps, PlaceNameProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
   TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
 };

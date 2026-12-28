@@ -63,6 +63,8 @@
   "feature.originalEasternSymbol.message": "Le Palais de l'Est montre le symbole du jeu japonais. Demande une ROM japonaise importée.",
   "feature.clearOldRoomEnemies.label": "Effacer les ennemis entre les salles",
   "feature.clearOldRoomEnemies.message": "Quand la salle suivante utilise d'autres images d'ennemis, ceux de la salle que vous quittez disparaissent avant le défilement et ne deviennent jamais des blocs brouillés. Absent du jeu d'origine : laissez désactivé pour la parité vanilla.",
+  "feature.spriteReplacement.label": "Packs de sprites",
+  "feature.spriteReplacement.message": "Dessine les personnages, les ennemis, les boss et les objets avec les images des packs de sprites du profil, et change les portes qu'un pack change. Seule l'image change. Absent du jeu d'origine : laissez désactivé pour la parité vanilla.",
   "feature.turnWhileDashing.label": "Tourner en courant",
   "feature.turnWhileDashing.message": "Permet de tourner pendant la course au lieu de garder la direction initiale. Change la sensation de déplacement : laissez désactivé pour la parité vanilla.",
   "feature.mirrorToDarkworld.label": "Téléportation par le miroir vers le Monde des Ténèbres",

@@ -6,6 +6,7 @@ interface GraphicsSettings {
   linearFiltering: boolean;
   dimFlashes: boolean;
   linkSprite: string | null;
+  spriteReplacement: boolean;
   windowMode: 'windowed' | 'borderless' | 'fullscreen';
   displayMonitor: string;
   syncedRateInFullscreen: boolean;
