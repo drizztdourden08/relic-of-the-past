@@ -13,7 +13,7 @@ type OpenPack = KeptPack & { saved: NamePack | null };
 
 type CellPlace = Omit<PackCell, 'text'>;
 
-type CellIssue = { id: string; key: string; text: string; waiting: boolean };
+type CellIssue = { id: string; key: string; typed: string; text: string; waiting: boolean };
 
 type PackCells = {
   issues: CellIssue[];

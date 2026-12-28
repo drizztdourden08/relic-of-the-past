@@ -5,6 +5,7 @@ import { DataTable } from '@drizztdourden08/tessera/composites';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { usePackDefaults } from '../../behavior/usePackDefaults';
 import type { PackRow } from '../../NamesPackPage.type';
+import { keepEnterInField } from './behavior/keep-enter-in-field';
 import { packColumns } from './behavior/pack-columns';
 import { usePackSchema } from './behavior/usePackSchema';
 import type { PackTableProps } from './PackTable.type';
@@ -26,7 +27,7 @@ const PackTable = ({ pack, rows, sets, cells, readOnly, onChange }: PackTablePro
   const rowTone = useCallback((row: PackRow) => (cells.marked.has(row.key) ? 'danger' : undefined), [cells]);
 
   return (
-    <Box className="pack-table">
+    <Box className="pack-table" onKeyDown={keepEnterInField}>
       <DataTable
         key={columns.map(({ path }) => path).join(' ')}
         rows={rows}
