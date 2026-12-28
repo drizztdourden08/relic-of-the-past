@@ -38,6 +38,8 @@ enum {
   kItemMenuModule = 14,
   kItemMenuSub = 1,
   kMenuTop = 256,
+  /* The first screen line shows a layer's row 1 and a sprite's row 0. */
+  kLayerFirstRow = 1,
   kPieces = 4,
   kPieceSide = 16,
   kPieceTiles = 2,
@@ -143,7 +145,7 @@ void GbaAlttp_BasketFrameEnd(void) {
   int column = PlaceColumn();
   if (column < 0 || !FindBlocks())
     return;
-  int top = kTopRow * 8 - kMenuTop - (int16)BG3VOFS_copy2;
+  int top = kTopRow * 8 - kMenuTop - kLayerFirstRow - (int16)BG3VOFS_copy2;
   for (int i = 0; i < kPieces; i++) {
     EmptySlot(i);
     SetOamHelper0(&oam_buf[i], column * 8 + (i & 1) * kPieceSide, top + (i >> 1) * kPieceSide, s_blocks[i], kFront, kLarge);
