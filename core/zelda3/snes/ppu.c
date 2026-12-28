@@ -1656,7 +1656,7 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
     // as tall coordinates (see kOamY_* in sprite.h) and so which ones mean a real row by that byte. Without
     // it, every sprite crossing either row blanks for the frame it lands there and flickers as the view
     // pans. Entries with no marker keep the sentinel, exactly as they always have.
-    int tallY = tall_view ? ppu->oamHighY[index >> 1] : 0;
+    int tallY = tall_view || ppu->cameraLockShiftY ? ppu->oamHighY[index >> 1] : 0;
     if (tallY == 0 && yy == 0xf0)
       continue;  // this works for zelda because sprites are always 8 or 16.
     int highOam = ppu->oam[0x100 + (index >> 4)] >> (index & 15);
@@ -1673,6 +1673,13 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
       // The view shift applies after decoding the coordinate.
       yy += PpuSpriteLockShift(ppu, index, ppu->cameraLockShiftY);
       row = line - yy;
+      if (row < 0 || row >= spriteSize)
+        continue;
+    } else if (ppu->cameraLockShiftY) {
+      // The scene moved down to fill the rows below the original picture, so rows above the camera show.
+      // Their entries wrap to the top of the byte, or carry how far above they start in the marker.
+      yy = yy == 0xf0 ? -tallY : yy > 0xf0 ? yy - 0x100 : yy;
+      row = line - yy - PpuSpriteLockShift(ppu, index, ppu->cameraLockShiftY);
       if (row < 0 || row >= spriteSize)
         continue;
     } else {
