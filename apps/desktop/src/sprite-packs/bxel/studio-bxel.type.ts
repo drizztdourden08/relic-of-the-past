@@ -14,6 +14,8 @@ type StudioBxelHost = {
   takeBack: () => void;
 };
 
+type StudioBxelParams = { romFile: string; packs: readonly StudioPack[]; savePack: (pack: StudioPack) => Promise<void> };
+
 type BxelSession = {
   folder: string;
   packId: string;
@@ -25,4 +27,4 @@ type BxelSession = {
   returned: BxelReturn | null;
 };
 
-export type { BxelSession, StudioBxelFollow, StudioBxelHost, StudioBxelSent };
+export type { BxelSession, StudioBxelFollow, StudioBxelHost, StudioBxelParams, StudioBxelSent };

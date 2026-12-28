@@ -13,7 +13,7 @@ const usePixelStroke = (zoom: number, onStroke: PixelCanvasStroke | undefined) =
 
   const onPointerDown = useCallback((event: PointerEvent<HTMLElement>) => {
     drawing.current = true;
-    event.currentTarget.setPointerCapture?.(event.pointerId);
+    event.currentTarget.setPointerCapture(event.pointerId);
     send(event, 'start');
   }, [send]);
 

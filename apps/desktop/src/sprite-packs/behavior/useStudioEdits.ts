@@ -7,6 +7,7 @@ import { markSpritePacksChanged } from '@app/stores/sprite-packs-store';
 import { useSpriteStudioStore } from '@app/stores/sprite-studio-store';
 import type { StudioPack } from '@app/stores/sprite-studio-store';
 import { emptyContent } from '../empty-content';
+import { idsWithout } from '../ids-without';
 import { inTurn } from '../in-turn';
 import { writeDraft } from '../write-draft';
 import type { useOnPacks } from './useOnPacks';
@@ -32,7 +33,7 @@ const useStudioEdits = ({ romFile, setOnIds }: Pick<ReturnType<typeof useOnPacks
   const removePack = useCallback((packId: string) => run(async () => {
     const installed = packFor(packId);
     if (installed && !(await uninstall(installed))) return;
-    await setOnIds((now) => now.filter((id) => id !== packId));
+    await setOnIds((now) => idsWithout(now, packId));
     useSpriteStudioStore.getState().forget(packId);
     if (installed) markSpritePacksChanged();
     else await inTurn(() => removeSpritePack(packId));

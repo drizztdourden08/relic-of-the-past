@@ -9,6 +9,7 @@ import { addSpritePack, keepSpritePack, newSpritePack, readSpritePacks } from '@
 import { useSpriteStudioStore } from '@app/stores/sprite-studio-store';
 import { inTurn } from '../in-turn';
 import { packageContent } from '../package-content';
+import { packsOfRequest } from '../packs-of-request';
 import { savePackFile } from '../save-pack-file';
 import { RSPR_FILE } from '../sprite-pack-host.constants';
 import type { StudioExportRequest, StudioPackageRequest } from '../sprite-pack-host.type';
@@ -42,7 +43,7 @@ const useStudioFiles = () => {
   }), false), [packFor, run]);
 
   const makePackage = useCallback((request: StudioPackageRequest) => run(() => inTurn(async () => {
-    const packs = await readSpritePacks([...new Set(request.picks.map(({ packId }) => packId))]);
+    const packs = await readSpritePacks(packsOfRequest(request));
     const id = await newSpritePack(packageContent(packs, request));
     useSpriteStudioStore.getState().setEdited(id, true);
     return true;

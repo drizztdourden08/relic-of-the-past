@@ -1,10 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { StudioPack } from '@app/stores/sprite-studio-store';
+import type { Parts, Taken } from './pack-with-bxel.type';
 import type { BxelSession } from './studio-bxel.type';
-
-type Parts<T> = Record<string, T>;
-
-type Taken = { cells: Parts<Uint8Array>; palettes: Parts<string[]> };
 
 const only = <T>(parts: Parts<T>, keep: (id: string) => boolean): Parts<T> =>
   Object.fromEntries(Object.entries(parts).filter(([id]) => keep(id)));

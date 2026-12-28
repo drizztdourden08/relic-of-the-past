@@ -46,7 +46,7 @@ interface ExtractInputs {
   'menu-text': undefined;
   'patched-language': PatchedLanguageStepInput;
   sprites: { defs: SpriteDef[] };
-  'sprite-targets': { targets: SpriteTargetRecord[] };
+  'sprite-targets': { targets: readonly SpriteTargetRecord[] };
 }
 
 export type { ExtractData, ExtractInputs, ExtractStepId, PatchedLanguageOutput };

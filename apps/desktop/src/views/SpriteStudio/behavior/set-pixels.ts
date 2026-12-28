@@ -7,11 +7,10 @@ const setPixels = (art: StudioArt, hits: readonly PictureHit[], value: number): 
   for (const hit of hits) {
     const source = cells[hit.cell];
     if (!source) continue;
-    if (!copied.has(hit.cell)) {
-      cells[hit.cell] = source.slice();
-      copied.add(hit.cell);
-    }
-    cells[hit.cell][hit.index] = value;
+    const mine = copied.has(hit.cell) ? source : source.slice();
+    mine[hit.index] = value;
+    cells[hit.cell] = mine;
+    copied.add(hit.cell);
   }
   return { ...art, cells };
 };

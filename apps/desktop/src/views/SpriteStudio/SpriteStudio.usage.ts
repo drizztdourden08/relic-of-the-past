@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The sprite studio: the list of everything a sprite pack can replace, the editor of one sprite, and the export and package dialogs.',
   useWhen: ['As the body of the sprite studio screen, in a window of 1920 by 1080 or larger.'],
-  avoidWhen: [{ case: 'The sprite of the player.', use: 'PlayerSpriteStudio' }],
+  avoidWhen: [{ case: 'Rows of records to sort and filter.', use: 'DataTable' }],
   rules: [
     'Pass host: the packs, the game art reader and the actions; the view keeps no pack of its own.',
     'Keep loadGameArt the same function between renders, or every picture loads again.',

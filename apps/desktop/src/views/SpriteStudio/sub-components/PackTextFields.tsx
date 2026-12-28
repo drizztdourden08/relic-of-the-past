@@ -8,12 +8,13 @@ import type { PackTextField, PackTextFieldsProps } from './PackTextFields.type';
 const PackTextFields = <F extends PackTextField>({ fields, values, onChange }: PackTextFieldsProps<F>) => {
   const t = useT();
   const paired = fields.some((field) => field === 'version');
+  const labelOf = (field: PackTextField): string => t(`views-sprite-studio:field.${field}`);
   const isWide = (field: F): boolean => field === 'name' || field === 'author' || !paired;
 
   return (
     <Box className="sprite-studio__fields">
       {fields.map((field) => (
-        <Field key={field} label={t(`views-sprite-studio:field.${field}`)} className={isWide(field) ? 'sprite-studio__field-wide' : undefined}>
+        <Field key={field} label={labelOf(field)} className={isWide(field) ? 'sprite-studio__field-wide' : undefined}>
           {field === 'license' ? (
             <LicenseSelect value={values[field]} aria-label={t('views-sprite-studio:field.license')} onChange={(license) => onChange(field, license)} />
           ) : (

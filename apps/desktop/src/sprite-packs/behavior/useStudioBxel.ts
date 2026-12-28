@@ -6,11 +6,9 @@ import type { StudioPack } from '@app/stores/sprite-studio-store';
 import { followOf } from '../bxel/follow-of';
 import { openBxelSession } from '../bxel/open-bxel-session';
 import { packWithBxel } from '../bxel/pack-with-bxel';
-import type { BxelSession, StudioBxelHost } from '../bxel/studio-bxel.type';
+import type { BxelSession, StudioBxelHost, StudioBxelParams } from '../bxel/studio-bxel.type';
 import { takeFromBxel } from '../bxel/take-from-bxel';
 import { useStudioTask } from './useStudioTask';
-
-type StudioBxelParams = { romFile: string; packs: readonly StudioPack[]; savePack: (pack: StudioPack) => Promise<void> };
 
 const useStudioBxel = ({ romFile, packs, savePack }: StudioBxelParams): StudioBxelHost | undefined => {
   const run = useStudioTask();

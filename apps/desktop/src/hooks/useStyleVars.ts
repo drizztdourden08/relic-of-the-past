@@ -1,4 +1,4 @@
-/* @layer renderer-components @kind hook */
+/* @layer renderer-hooks @kind hook */
 import { useLayoutEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
