@@ -11,15 +11,19 @@ const stretchedAt = (value: unknown, path: string, issues: Issues, context: Valu
   if (value === undefined) return undefined;
   if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ file, zoom?, repeat?, cut? }') }); return undefined; }
   checkKeys(value, fieldNames(HUD_TABLES.stretched), path, issues);
-  const flagAt = (name: 'repeat' | 'cut'): Partial<HudStretched> => {
+  const flagAt = (name: 'repeat' | 'cut'): boolean | undefined => {
     const { [name]: flag } = value;
-    if (flag !== undefined && typeof flag !== 'boolean') issues.push({ path: `${path}.${name}`, message: ISSUE.trueFalse() });
-    return typeof flag === 'boolean' ? { [name]: flag } : {};
+    if (flag === undefined || typeof flag === 'boolean') return flag;
+    issues.push({ path: `${path}.${name}`, message: ISSUE.trueFalse() });
+    return undefined;
   };
   const file = artFileAt(value.file, `${path}.file`, issues);
   const zoom = zoomAt(value.zoom, `${path}.zoom`, issues, context);
-  const flags = { ...flagAt('repeat'), ...flagAt('cut') };
-  return file ? { file, ...(zoom !== undefined ? { zoom } : {}), ...flags } : undefined;
+  const [repeat, cut] = [flagAt('repeat'), flagAt('cut')];
+  if (!file) return undefined;
+  return {
+    file, ...(zoom !== undefined ? { zoom } : {}), ...(repeat !== undefined ? { repeat } : {}), ...(cut !== undefined ? { cut } : {}),
+  };
 };
 
 export { stretchedAt };

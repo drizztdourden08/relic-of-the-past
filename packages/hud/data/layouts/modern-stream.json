@@ -3050,10 +3050,10 @@
                     },
                     "size": {
                       "w": {
-                        "px": 22
+                        "px": 20
                       },
                       "h": {
-                        "px": 9.5
+                        "px": 9
                       }
                     },
                     "margin": {
@@ -3189,7 +3189,7 @@
                       "face": {
                         "from": "font",
                         "family": "sans",
-                        "size": 5.5,
+                        "size": 5,
                         "weight": 800
                       },
                       "color": "#ffffff",
@@ -3210,7 +3210,7 @@
                       "top": 2.6
                     },
                     "max": {
-                      "w": 20
+                      "w": 18
                     },
                     "visible": {
                       "from": "data",

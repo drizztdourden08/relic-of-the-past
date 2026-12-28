@@ -84,11 +84,74 @@ magic bar under it at 28..44, and the counts column beside the hearts at x 94. T
 went sideways because stacked three deep they reached y 74, eighteen pixels past
 the pause panels' origin at y 56, in a column with eight pixels of slack. A save
 with three hearts leaves the second heart row's space empty instead of having the
-whole block shuffle as containers are collected. `compact` and `bottom-right` map over the default's
-placements, so they inherit that clearance and only widen it.
+whole block shuffle as containers are collected.
 
 A layout becomes rectangles once per frame: filter to `visible`, ask for the natural
 size, then `place`.
+
+## The parts every layout shares
+
+A layout is data, so a part below is an element or a field in the JSON, and the editor has the
+same fields. `packages/hud/data/presets/` holds a ready-made example of most of them.
+
+### Buttons of the controller in use
+
+The `controls` element draws one button per slot, placed the way the controller in use has
+them. One file per controller family in `packages/hud/data/controllers/` says where the face
+buttons and the D-pad stand (`face`, `dpad`) and in which order the other buttons follow
+(`more`). A keyboard lists its rows of keys, and only the keys in use take room.
+
+The layout gives the look of one button in `button`, a node of its own. Inside it these
+numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
+`side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
+the button stands (-1, 0 or 1). `pressed` works in a menu.
+
+| Field | What it does |
+|-------|--------------|
+| `box`, `step`, `gap`, `rowGap` | the size of one button and the distances |
+| `arrange` | `stack` puts the D-pad under the face buttons, `pad` puts it to their left |
+| `hide` | which empty buttons disappear: `none`, `more` (the extra ones) or `all` |
+| `only` | draws only some of the groups |
+| `faceGround`, `dpadGround` | something to draw behind a group |
+
+The same element is the play screen's button block and a menu's button map.
+
+### Rupee
+
+The `rupee` element is a rupee whose colour follows the size of the wallet. It is green
+unless the wallet grows by upgrades. Then `packages/hud/data/rupees.json` picks the picture by
+the most the wallet holds. A layout can bring its own `rules`.
+
+### Shadows, drawings and textures
+
+`style.shadow` follows the outline of a picture, a letter or a button, and the box when the
+node draws one. `style.picture` stretches a drawing between corners that keep their size;
+`cut` trims the background and the texture to that drawing. `style.texture` repeats a drawing
+over the box, with a size, an opacity and a way to mix.
+
+Drawings that ship with the app are SVG files in `apps/desktop/public/hud-art/<layout>/`, listed
+with their size and corner widths in `packages/hud/data/art.json`. A layout names one as
+`art/<layout>/<name>`, in a picture field too. Only drawings made for this project go there.
+
+### Panels, versions and pages without a tab
+
+`menu.panels` holds panels that open over the menu. The actions `open-panel`, `toggle-panel`,
+`close-panel` and `step-panel` work them, and several can be open while one has the cursor.
+A panel with `at` opens beside the part under the cursor, on the other side when there is no
+room. One with `focus: false` only shows something, and `when` opens it by itself. `enter` and
+`exit` say how it moves: `from` is the side of the screen, `distance` how far.
+
+The list `versions` holds the versions of the thing the panel was opened on: the swords, the
+two boomerangs, the shovel and the flute (`packages/hud/data/versions.json`). The action `choose` wears or
+picks one and closes the panel. An entry's `versions` says how many the player has.
+
+A page with `tab: false` stays out of the row of tabs. The action `page` opens it.
+
+### Lists that go round
+
+A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
+middle, and the first entry follows the last. A state such as
+`{"if": "focused", "scale": 1.6}` makes that entry larger.
 
 ## Glyph packs
 
@@ -157,7 +220,7 @@ same route every other per-profile blob takes.
 
 | What | Path |
 |------|------|
-| Custom layouts | `profiles/<profileId>/hud-layouts.json` |
+| Custom layouts | `profiles/<profileId>/hud-documents.json` |
 | Custom pack manifest | `profiles/<profileId>/hud-glyph-packs.json` |
 | Imported glyph images | `profiles/<profileId>/hud-glyphs/<packId>__<POSITION>.<ext>` |
 | Imported HUDs, shared by every profile | `hud-packs/<id>/` |
@@ -240,22 +303,20 @@ does not draw it. Do not migrate stored files for this.
 
 The published plan proposed three **per-family** presets (`switch-pro-2`,
 `snes-classic`, `minimal`), a `HudLayout.forGamepadTypes` field, and a pad being
-plugged in picking its own preset. The shipped presets are `default`, `compact` and
-`bottom-right`, all family-agnostic, and `HudLayout` has no `forGamepadTypes`. That
+plugged in picking its own preset. The shipped presets are `default`, `relic`, `modern`,
+`modern-stream` and `compact`, all family-agnostic, and `HudLayout` has no `forGamepadTypes`. That
 was a decision, not an oversight:
 
 - **Glyph packs already follow the device family.** With `glyphPack: 'auto'`, the pad
   in hand already changes what the cluster *draws*. A per-family *layout* would only
   change where things sit, and where things sit is a taste preference, not a fact
   about the hardware.
-- **The cluster's geometry already adapts to the pad by itself.** Rows appear and
-  disappear per bound control and the cross only forms at four, so the per-family
-  sizing the plan wanted falls out of the geometry for free.
+- **The button part already places itself per controller.** The `controls` element reads the
+  arrangement of the controller in use, so no layout needs a version per family.
 - **Auto-switching on a pad drop would move the player's HUD without being asked**,
   and would fight a layout they had deliberately chosen.
-- The three shipped presets instead differ along the axes players ask about:
-  overall size (`compact` is the baseline at 0.75) and which corner the cluster sits
-  in (`bottom-right`).
+- Life and magic sit top left and the buttons top right in every shipped preset. The presets
+  differ in look and in how their menus work.
 
 Re-adding a per-family layout later is purely additive. It takes a `forGamepadTypes` field
 and a lookup at the point `hudLayoutId` is resolved. Nothing in the current model

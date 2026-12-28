@@ -296,6 +296,7 @@
   "variable.versions.note": "Hoeveel versies hiervan de speler heeft.",
   "variable.panels-open.note": "Hoeveel panelen een knop opende.",
   "variable.panel-focus.note": "In een paneel: 1 zolang de cursor erin staat. Elders: 1 zolang hij in een paneel staat.",
+  "variable.can-swap.note": "1 als het voorwerp in de hand met dit van plaats kan wisselen.",
   "schema.sort.name": "getoond als",
   "schema.sort.name.note": "De naam die de speler voor deze volgorde ziet. De tekst sort.name schrijft hem.",
   "schema.sort.own": "De eigen volgorde van de speler",

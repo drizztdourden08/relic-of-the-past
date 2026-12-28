@@ -5974,6 +5974,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.versions.note': Record<never, never>;
     'hud:variable.panels-open.note': Record<never, never>;
     'hud:variable.panel-focus.note': Record<never, never>;
+    'hud:variable.can-swap.note': Record<never, never>;
     'hud:schema.sort.name': Record<never, never>;
     'hud:schema.sort.name.note': Record<never, never>;
     'hud:schema.sort.own': Record<never, never>;

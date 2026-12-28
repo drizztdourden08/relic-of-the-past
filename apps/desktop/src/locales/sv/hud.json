@@ -296,6 +296,7 @@
   "variable.versions.note": "Hur många versioner av detta spelaren har.",
   "variable.panels-open.note": "Hur många paneler en knapp har öppnat.",
   "variable.panel-focus.note": "I en panel: 1 medan markören är där. Annars: 1 medan den är i någon panel.",
+  "variable.can-swap.note": "1 när föremålet i handen kan byta plats med detta.",
   "schema.sort.name": "visas som",
   "schema.sort.name.note": "Namnet spelaren ser för den här ordningen. Texten sort.name skriver det.",
   "schema.sort.own": "Spelarens egen ordning",

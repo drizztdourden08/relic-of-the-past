@@ -296,6 +296,7 @@
   "variable.versions.note": "Quante versioni di questa cosa ha il giocatore.",
   "variable.panels-open.note": "Quanti pannelli ha aperto un pulsante.",
   "variable.panel-focus.note": "In un pannello: 1 mentre il cursore è lì. Altrove: 1 mentre è in un pannello qualsiasi.",
+  "variable.can-swap.note": "1 quando l'oggetto in mano può scambiarsi di posto con questo.",
   "schema.sort.name": "mostrato come",
   "schema.sort.name.note": "Il nome che il giocatore vede per questo ordine. Il testo sort.name lo scrive.",
   "schema.sort.own": "L'ordine del giocatore",

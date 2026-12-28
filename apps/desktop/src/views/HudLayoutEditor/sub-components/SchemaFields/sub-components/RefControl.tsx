@@ -6,7 +6,7 @@ import type { FieldControlProps } from '../SchemaFields.type';
 const RefControl = (props: FieldControlProps) => {
   const { field, label, hint, value, onChange } = props;
   const { nodes, pages, panels } = useLayoutRefs();
-  const named = { page: pages, panel: panels }[field.type as string] ?? nodes;
+  const named = new Map([['page', pages], ['panel', panels]]).get(field.type) ?? nodes;
 
   return (
     <PickField

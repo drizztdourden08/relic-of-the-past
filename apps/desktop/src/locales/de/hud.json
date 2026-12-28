@@ -296,6 +296,7 @@
   "variable.versions.note": "Wie viele Varianten davon der Spieler hat.",
   "variable.panels-open.note": "Wie viele Fenster eine Taste geöffnet hat.",
   "variable.panel-focus.note": "In einem Fenster: 1, solange der Cursor darin ist. Sonst: 1, solange er in irgendeinem Fenster ist.",
+  "variable.can-swap.note": "1, wenn das gehaltene Item mit diesem den Platz tauschen kann.",
   "schema.sort.name": "Anzeige",
   "schema.sort.name.note": "Der Name, den der Spieler für diese Reihenfolge sieht. Der Text sort.name schreibt ihn.",
   "schema.sort.own": "Eigene Reihenfolge des Spielers",

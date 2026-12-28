@@ -296,6 +296,7 @@
   "variable.versions.note": "プレイヤーが持っている種類の数です。",
   "variable.panels-open.note": "ボタンで開いたパネルの数です。",
   "variable.panel-focus.note": "パネル内：カーソルがそこにある間は1。それ以外：カーソルがどれかのパネルにある間は1。",
+  "variable.can-swap.note": "手に持っているアイテムがこれと入れ替えられる時は1です。",
   "schema.sort.name": "表示名",
   "schema.sort.name.note": "プレイヤーに見えるこの並び順の名前です。テキストsort.nameで表示します。",
   "schema.sort.own": "プレイヤー自身の並び順",

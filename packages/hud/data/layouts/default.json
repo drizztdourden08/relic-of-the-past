@@ -708,7 +708,7 @@
               "act": {
                 "do": "place"
               },
-              "when": "carrying == 1 and owned == 1 and picked == 0",
+              "when": "carrying == 1 and owned == 1 and picked == 0 and can_swap == 1",
               "hint": {
                 "words": {
                   "en": "Swap",
@@ -729,7 +729,7 @@
               "act": {
                 "do": "place"
               },
-              "when": "carrying == 1",
+              "when": "carrying == 1 and can_swap == 1",
               "hint": {
                 "words": {
                   "en": "Put it here",
@@ -767,7 +767,8 @@
                 }
               }
             }
-          ]
+          ],
+          "when": "carrying == 0 or can_swap == 1"
         },
         "children": [
           {
@@ -5110,6 +5111,7 @@
           ]
         }
       }
-    ]
+    ],
+    "roleButtons": true
   }
 }

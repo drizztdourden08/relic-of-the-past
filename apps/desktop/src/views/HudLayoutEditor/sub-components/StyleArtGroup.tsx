@@ -1,7 +1,6 @@
 /* @layer renderer-components @kind component */
 import { HUD_TABLES } from '@rotp/hud';
 import { useT } from '@drizztdourden08/brock-react';
-import { withoutUnset } from '@app/hud-layout-editing/field-values';
 import { spriteLabel } from '@app/hud-layout-editing/node-art';
 import { SchemaFields } from './SchemaFields';
 import { STYLE_ART } from './StyleArtGroup.constants';
@@ -11,7 +10,7 @@ import type { StyleArtGroupProps } from './StyleGroup.type';
 const StyleArtGroup = (props: StyleArtGroupProps) => {
   const t = useT();
   const { part, style, setStyle, open, onToggle, onEnable, scope, insideRepeat } = props;
-  const { table, title, first } = STYLE_ART[part];
+  const { table, title, first, none, patched } = STYLE_ART[part];
   const look = style[part];
 
   return (
@@ -21,13 +20,13 @@ const StyleArtGroup = (props: StyleArtGroupProps) => {
       open={open}
       onToggle={onToggle}
       enabled={look !== undefined}
-      onEnabledChange={(on) => onEnable(on, { [part]: on ? first : undefined })}
+      onEnabledChange={(on) => onEnable(on, on ? first : none)}
     >
       {look && (
         <SchemaFields
           fields={HUD_TABLES[table]}
           value={look}
-          onPatch={(patch) => setStyle({ [part]: withoutUnset({ ...look, ...patch }) })}
+          onPatch={(patch) => setStyle(patched(style, patch))}
           scope={scope}
           insideRepeat={insideRepeat}
         />

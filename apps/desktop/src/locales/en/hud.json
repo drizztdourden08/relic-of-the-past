@@ -296,6 +296,7 @@
   "variable.versions.note": "How many versions of this thing the player has.",
   "variable.panels-open.note": "How many panels a button opened.",
   "variable.panel-focus.note": "Inside a panel: 1 while the cursor is in it. Elsewhere: 1 while the cursor is in any panel.",
+  "variable.can-swap.note": "1 when the item in the hand can change places with this one.",
   "schema.sort.name": "shown as",
   "schema.sort.name.note": "The name the player sees for this order. The text sort.name writes it.",
   "schema.sort.own": "The player's own order",

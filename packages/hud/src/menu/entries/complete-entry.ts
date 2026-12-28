@@ -19,6 +19,7 @@ const completeEntry = (
     index,
     custom_order: ownPlace(orders[from], entry.id, index),
     picked: picked?.list === from && picked.entry === entry.id ? 1 : 0,
+    can_swap: picked?.moving === true && picked.list === from ? 1 : 0,
   },
 });
 
