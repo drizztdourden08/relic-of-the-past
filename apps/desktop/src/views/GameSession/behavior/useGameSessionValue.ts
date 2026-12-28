@@ -10,6 +10,7 @@ import { useDebugLaunchHooks } from './useDebugLaunchHooks';
 import { useDisplaySettings } from './useDisplaySettings';
 import { useFailedDocuments } from './useFailedDocuments';
 import { useGameLifecycle } from './useGameLifecycle';
+import { useGamePacks } from './useGamePacks';
 import { useLobbyWatchBoot } from './useLobbyWatchBoot';
 import { useMsulOpen } from './useMsulOpen';
 import { useOpenHubOnStart } from './useOpenHubOnStart';
@@ -18,8 +19,6 @@ import { useRandomizerRuntime } from './useRandomizerRuntime';
 import { useRunRefusalToast } from './useRunRefusalToast';
 import { useSaveOverlay } from './useSaveOverlay';
 import { useSaveStateSettings } from './useSaveStateSettings';
-import { useActiveNames } from '@app/game/record-text';
-import { useSpritePacksInGame } from '@app/game/sprite-packs';
 import { useSettingsBridge } from './useSettingsBridge';
 import { useShellBridges } from './useShellBridges';
 import { useStartupFullscreen } from './useStartupFullscreen';
@@ -45,8 +44,7 @@ const useGameSessionValue = (): GameSessionValue => {
   const screenOpen = useNavigationStore((s) => s.active !== null);
   const profileId = profileMgmt.activeProfile?.id ?? null;
 
-  useActiveNames();
-  useSpritePacksInGame(game.isRunning);
+  useGamePacks(game.isRunning);
   useSettingsBridge({
     isGameRunning: game.isRunning,
     callbacks: {
