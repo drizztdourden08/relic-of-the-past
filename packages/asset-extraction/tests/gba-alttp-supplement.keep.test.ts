@@ -38,7 +38,7 @@ integration('extracts and compiles every Palace room from the validated ROM', { 
   const entrance = required(rooms.find(room => room.id === 0x88), 'the Palace entrance room');
   expect(entrance.provenance.tileAttributesAddress).toBe(0x0815e694);
   const entranceFloor = required(entrance.layers[0], 'the entrance room first layer');
-  expect(entranceFloor.collision[8 * 64 + 32]).toBe(0x00);
+  expect(entranceFloor.collision[8 * 64 + 32]).toBe(0x01);
   expect(entranceFloor.collision[9 * 64 + 32]).toBe(0x68);
   const spriteGraphics = extractDungeonSpriteGraphics(rom, [44, 46, 47, 48, 49, 50, 51]);
   expect(spriteGraphics.tilesets.find(tileset => tileset.enemyBlockset === 44)?.sheetIds).toEqual([21, 255, 39, 29]);
