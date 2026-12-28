@@ -1430,7 +1430,7 @@ void Sprite_6B_CannonTrooper(int k) {
     Sprite_Cannonball(k);
     return;
   }
-  assert(0);
+  GameHook_CannonTrooper(k);
 }
 
 void Bee_PutInBottle(int k) {
@@ -4396,7 +4396,7 @@ void Recruit_Draw(int k) {  // 85bd7e
     return;
   OamEnt *oam = GetOamCurPtr();
   int hd = sprite_head_dir[k];
-  SetOamHelper0(oam + 0, info.x, info.y - 11, kSoldier_Draw1_Char[hd], kSoldier_Draw1_Flags[hd] | info.flags, 2);
+  SetOamHelper0(oam + 0, info.x, info.y - 11, GameHook_SoldierHelmet(k, kSoldier_Draw1_Char[hd]), kSoldier_Draw1_Flags[hd] | info.flags, 2);
   int r6 = sprite_graphics[k];
   SetOamHelper0(oam + 1, info.x + kRecruit_Draw_X[r6], info.y, kRecruit_Draw_Char[r6], kRecruit_Draw_Flags[r6] | info.flags, 2);
   SpriteDraw_Shadow(k, &info);
@@ -11105,7 +11105,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
   case 0:  // wait for summon
     if (GameHook_BatGrantTaken())
       return;
-    if (GameHook_GiverTaken(kEvent_MagicBatSummoned, link_magic_consumption >= 2))
+    if (GameHook_BatVisitTaken(GameHook_GiverTaken(kEvent_MagicBatSummoned, link_magic_consumption >= 2)))
       return;
     if (!Sprite_CheckDamageToLink_same_layer(k))
       return;
@@ -11157,7 +11157,7 @@ void Sprite_3A_MagicBat(int k) {  // 86c044
       Palette_Restore_BG_And_HUD();
       flag_update_cgram_in_nmi++;
       sprite_ai_state[k]++;
-      link_magic_consumption = 1;
+      link_magic_consumption = GameHook_BatMagicLevel(1);
       GameHook_RecordEvent(kEvent_MagicBatSummoned);
       Hud_RefreshIcon();
     } else if (sprite_delay_aux1[k] == 0x10) {
@@ -24810,6 +24810,7 @@ void Sprite_B9_BullyAndPinkBall(int k) {  // 9eeb33
 void Sprite_PinkBall(int k) {  // 9eeb40
   Oam_AllocateDeferToPlayer(k);
   SpriteDraw_SingleLarge(k);
+  GameHook_BullyFriendFace(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   PinkBall_HandleMessage(k);

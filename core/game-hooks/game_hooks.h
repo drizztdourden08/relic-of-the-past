@@ -1005,4 +1005,7 @@ uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla);
 // ─── Sound (sound_hooks.c): the channels, the host's claims and the sound trace ───
 #include "sound_hooks.h"
 
+// ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
+#include "cut_content.h"
+
 #endif // GAME_HOOKS_H
