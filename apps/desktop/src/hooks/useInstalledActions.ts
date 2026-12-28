@@ -5,9 +5,12 @@ import { useCallback, useState } from 'react';
 import { catalogApi, useCatalogInstalled } from '@drizztdourden08/brock-catalog/renderer';
 import type { InstalledPack } from '@rotp/hub-contracts';
 import { NO_CATALOG } from '@app/hookshop-reads';
+import { refreshProfiles } from '@app/storage/profile-store';
+import { useLanguageUsers } from './useLanguageUsers';
 
 const useInstalledActions = () => {
   const text = useText();
+  const { usersOf, tellFallback } = useLanguageUsers();
   const reload = useCatalogInstalled((state) => state.reload);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Text | null>(null);
@@ -24,11 +27,16 @@ const useInstalledActions = () => {
   }, [reload]);
 
   const uninstall = useCallback(async (pack: InstalledPack): Promise<boolean> => {
+    const players = pack.kind === 'language' ? usersOf(pack.installedName) : [];
     begin();
     const result = (await catalogApi()?.uninstall(pack.itemId)) ?? NO_CATALOG;
+    if (result.ok) {
+      await refreshProfiles();
+      tellFallback(players);
+    }
     await finish(result.ok ? null : result.error);
     return result.ok;
-  }, [begin, finish]);
+  }, [begin, finish, tellFallback, usersOf]);
 
   const duplicate = useCallback(async (pack: InstalledPack): Promise<string | null> => {
     begin();

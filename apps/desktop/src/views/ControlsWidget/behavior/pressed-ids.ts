@@ -1,19 +1,18 @@
 /* @layer renderer-widgets @kind logic */
 import { ANY_DEVICE, buildInputSample, isBindingDown } from '@rotp/input-mapping';
 import type { InputSample } from '@rotp/input-mapping';
-import { KEYBOARD } from '../ControlsWidget.constants';
+import { KEYBOARD_KEY } from '@app/input-display';
 import type { LiveControl, PressSource } from '../ControlsWidget.type';
 
-const statesOf = (hidStates: PressSource['hidStates'], device: string): PressSource['hidStates'] => {
-  if (device === ANY_DEVICE || device === KEYBOARD) return hidStates;
-  const state = hidStates.get(device);
-  return new Map(state ? [[device, state]] : []);
-};
-
-const pressedIds = (controls: readonly LiveControl[], { allPressedKeys, hidStates, allowed }: PressSource): ReadonlySet<string> => {
+const pressedIds = (controls: readonly LiveControl[], { keys, readings, mapping }: PressSource): ReadonlySet<string> => {
+  if (!mapping) return new Set();
+  const held = new Set(keys);
+  const allowed = { keyboard: mapping.allowed.keyboard, gamepadKeys: new Set(mapping.allowed.pads) };
   const samples = new Map<string, InputSample>();
   const sampleFor = (device: string): InputSample => {
-    const sample = samples.get(device) ?? buildInputSample(allPressedKeys, statesOf(hidStates, device), allowed);
+    const isOnePad = device !== ANY_DEVICE && device !== KEYBOARD_KEY;
+    const states = Object.entries(readings).filter(([key]) => !isOnePad || key === device);
+    const sample = samples.get(device) ?? buildInputSample(held, new Map(states), allowed);
     samples.set(device, sample);
     return sample;
   };

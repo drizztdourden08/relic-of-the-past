@@ -5,7 +5,7 @@ import type { ProfileLanguage } from '@app/views/DataManager/sub-components/prof
 import type { ProfileWizardValues, TextLanguageContext } from '../ProfileCreateWizard.type';
 
 const isAvailable = (code: string, languages: readonly ProfileLanguage[]): boolean =>
-  code === GAME_ROM_LANGUAGE || languages.some((language) => language.code === code && !language.locked);
+  code === GAME_ROM_LANGUAGE || languages.some((language) => language.code === code && language.lock === null);
 
 const languageFollowingRom = ({ romLanguage, languages }: TextLanguageContext): string => {
   if (romLanguage === null || sameLanguage(romLanguage, GAME_ROM_LANGUAGE)) return '';

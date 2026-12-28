@@ -8,7 +8,7 @@ import { strokeCss } from '../behavior/stroke-css';
 import { wrapCss } from '../behavior/wrap-css';
 
 const FontText = (props: FontTextProps) => {
-  const { text, spec, face, scope, scale, wrap = false, lines } = props;
+  const { text, spec, face, scope, scale, breaks, lines } = props;
   const size = (face.family === 'game' ? snapGameFontSize(face.size) : face.size) * scale;
   const stroke = spec.stroke ?? (face.family === 'game' ? DEFAULT_GAME_STROKE : undefined);
   const color = textColor(spec, face.family === 'game');
@@ -21,7 +21,7 @@ const FontText = (props: FontTextProps) => {
         fontWeight: face.weight,
         color,
         letterSpacing: spec.tracking !== undefined ? spec.tracking * scale : undefined,
-        ...(wrap ? wrapCss(spec.align, lines) : LINE_CSS),
+        ...(breaks ? { ...wrapCss(spec.align, lines), ...breaks } : LINE_CSS),
         ...(stroke ? strokeCss(stroke, scope, scale) : {}),
       }}
     >

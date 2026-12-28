@@ -17,6 +17,7 @@ const LIST_IDS: Partial<Record<HudListName, readonly string[]>> = {
   medallions: ['bombos', 'ether', 'quake'],
   passives: ['boots', 'flippers', 'moon-pearl', 'half-magic'],
   pendants: ['pendant-green', 'pendant-blue', 'pendant-red'],
+  roles: ['action', 'cancel'],
   shields: ['shield-1', 'shield-2', 'shield-3'],
   swords: ['sword-1', 'sword-2', 'sword-3', 'sword-4'],
 };

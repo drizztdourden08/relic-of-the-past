@@ -13,7 +13,9 @@ import type { ProfileWizardApi, ProfileWizardValues, UseProfileWizardParams } fr
 import { createProfileFromValues } from './create-profile-from-values';
 import { initialProfileValues } from './initial-profile-values';
 import { profileWizardSteps } from './profile-wizard-steps';
+import { useForgetCancelledJoin } from './useForgetCancelledJoin';
 import { useRomLanguages } from './useRomLanguages';
+import { whileJoining } from './while-joining';
 import { withStepFacts } from './with-step-facts';
 import { withTextLanguage } from './with-text-language';
 
@@ -41,16 +43,18 @@ const useProfileWizard = (params: UseProfileWizardParams) => {
   }, [experimental, languages, modules, onCreateProfile, romLanguages, text]);
 
   const api = useWizard({ steps, initialValues, onFinish: handleFinish, onFinished: onCreated });
+  useForgetCancelledJoin(api);
   const wizard = useMemo<ProfileWizardApi>(() => {
     const romLanguage = romLanguages.get(api.values.rom) ?? null;
     return { ...api, values: withTextLanguage(api.values, { romLanguage, languages }) };
   }, [api, languages, romLanguages]);
+  const frame = useMemo(() => whileJoining(wizard, joining, t), [wizard, joining, t]);
 
   const handleSubStepSelect = useCallback((stepId: string, subStepId: string) => {
     if (stepId === OPTIONS_STEP_ID) setOptionTab(subStepId as PanelTab);
   }, []);
 
-  return { wizard, modules, optionTab, setOptionTab, handleSubStepSelect };
+  return { wizard, frame, modules, optionTab, setOptionTab, handleSubStepSelect };
 };
 
 export { useProfileWizard };
