@@ -22,15 +22,19 @@ const SHOWN_MS = 30000;
 
 const CHECK_NOTICE_KIND = 'check';
 
+const ITEM_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['itemReceived', 'ownCheck']);
+
+const KEPT_ROWS = 20;
+
 const LOCATION_SHOWN_MS = 4000;
 
-const NO_LOOK_FILES: LookFiles = { hero: null, progress: DEFAULT_PROGRESS, pauseNames: null, glyphPacks: [], glyphPictures: {} };
+const NO_LOOK_FILES: LookFiles = { hero: null, progress: DEFAULT_PROGRESS, pauseNames: null, glyphPacks: [], glyphPictures: {}, layouts: {} };
 
 const PNG_TYPE = 'image/png';
 
 const HIDDEN_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['hintOwn', 'hintOther']);
 
 export {
-  CHECK_NOTICE_KIND, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
+  CHECK_NOTICE_KIND, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
   SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
 };

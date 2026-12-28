@@ -22,6 +22,7 @@ import { useTitleSettingsStore } from '@app/stores/title-settings-store';
 import { watchStores } from '@app/stream-stores';
 import { sliceSource } from '@app/widget-mirror/slice-source';
 import { lookFiles } from '../books/look-files';
+import { itemBook } from '../books/item-book';
 import { noticeBook } from '../books/notice-book';
 import { streamPulse } from '../pulse/stream-pulse';
 import { readStreamDialog } from '../readers/read-stream-dialog';
@@ -64,11 +65,11 @@ const sliceSources: SliceSources = {
   menus: sliceSource(readStreamMenus, [
     watchStores('menus'), useHudLayoutStore.subscribe, watchGameEvents.pause, watchGameEvents.profile, streamPulse.beat,
   ]),
-  navigation: sliceSource(readStreamNavigation, [watchStores('navigation')]),
+  navigation: sliceSource(readStreamNavigation, [watchStores('navigation'), useHudSettingsStore.subscribe]),
   dialog: sliceSource(readStreamDialog, [useDialogStore.subscribe]),
-  notices: sliceSource(readStreamNotices, [noticeBook.watch]),
+  notices: sliceSource(readStreamNotices, [noticeBook.watch, itemBook.watch, useHudSettingsStore.subscribe]),
   timer: sliceSource(readStreamTimer, [useTimerStore.subscribe]),
-  tracker: sliceSource(readStreamTracker, [onInventoryChanged, onCompletedChecksChanged, subscribeSessionStore]),
+  tracker: sliceSource(readStreamTracker, [onInventoryChanged, onCompletedChecksChanged, subscribeSessionStore, useHudSettingsStore.subscribe]),
   input: sliceSource(readStreamInput, [watchGameEvents.input]),
   music: sliceSource(readStreamMusic, [streamPulse.slow]),
   session: sliceSource(readStreamSession, [subscribeSessionStore]),

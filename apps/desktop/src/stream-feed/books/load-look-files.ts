@@ -5,6 +5,7 @@ import type { LookFiles, PackedPlayerSheet } from '@rotp/stream-views';
 import { getActiveProfileId } from '@app/game';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { readWornSheet } from '@app/game/player-sheet/read-worn-sheet';
+import { listLayouts } from '@app/hud/layout-document-io';
 import { allGlyphPacks, readGlyphPictures } from '@app/hud/custom-glyph-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
 import { bytesText } from '@app/stream-stores/bytes-text';
@@ -34,15 +35,19 @@ const picturesOf = async (packs: readonly GlyphPack[]): Promise<LookFiles['glyph
   ]));
 };
 
+const ownLayouts = async (): Promise<LookFiles['layouts']> =>
+  Object.fromEntries((await listLayouts()).filter(({ builtIn }) => !builtIn).map((layout) => [layout.id, layout]));
+
 const loadLookFiles = async (): Promise<LookFiles> => {
   const profileId = getActiveProfileId();
-  const [hero, progress, pauseNames, glyphPacks] = await Promise.all([
+  const [hero, progress, pauseNames, glyphPacks, layouts] = await Promise.all([
     settled(heroNow(), NO_LOOK_FILES.hero),
     settled(profileId ? readTitleProgress(profileId) : Promise.resolve(NO_LOOK_FILES.progress), NO_LOOK_FILES.progress),
     settled<object | null>(loadNameTable(profileId), null),
     settled<readonly GlyphPack[]>(allGlyphPacks(), []),
+    settled(ownLayouts(), NO_LOOK_FILES.layouts),
   ]);
-  return { hero, progress, pauseNames, glyphPacks, glyphPictures: await settled(picturesOf(glyphPacks), {}) };
+  return { hero, progress, pauseNames, glyphPacks, layouts, glyphPictures: await settled(picturesOf(glyphPacks), {}) };
 };
 
 export { loadLookFiles };

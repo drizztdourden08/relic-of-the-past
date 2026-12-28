@@ -24,7 +24,7 @@
   "from.this-computer": "このコンピューター",
   "from.network": "ローカルネットワーク",
   "footer.label": "開いているページ",
-  "footer.read-only": "ページからゲームは変更できません。隠したアイテムはどのページでも隠れたままです。",
+  "footer.read-only": "ページにはアプリと同じ内容が表示されます。配信者モードにすると、どのページでも名前とネタバレが隠れます。",
   "list.label": "ページ",
   "detail.label": "選択中のページ",
   "group.game": "ゲーム",

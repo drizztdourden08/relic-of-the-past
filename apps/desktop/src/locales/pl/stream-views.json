@@ -24,7 +24,7 @@
   "from.this-computer": "Ten komputer",
   "from.network": "Sieć lokalna",
   "footer.label": "Otwarte strony",
-  "footer.read-only": "Strona nie może zmienić gry. Ukryte przedmioty pozostają ukryte na każdej stronie.",
+  "footer.read-only": "Strona pokazuje to samo co aplikacja. Tryb streamera ukrywa imiona i spoilery na każdej stronie.",
   "list.label": "Strony",
   "detail.label": "Wybrana strona",
   "group.game": "Gra",

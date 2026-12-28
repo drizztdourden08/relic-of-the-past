@@ -6,7 +6,7 @@ import type { MenusSlice } from './menus-slice.type';
 import type { NavigationSlice } from './navigation-slice.type';
 import type { OverlaysSlice } from './overlays-slice.type';
 import type { PictureSlice, ViewportSlice } from './picture-slice.type';
-import type { StreamNotice } from './stream-notice.type';
+import type { StreamCard, StreamNotice } from './stream-notice.type';
 
 interface SplitRow { label: string; elapsedMs: number | null }
 
@@ -18,12 +18,12 @@ interface StreamSlices {
   overlays: OverlaysSlice;
   hud: HudSlice;
   dialog: { frame: DialogFrame | null };
-  notices: { shown: readonly StreamNotice[] };
+  notices: { shown: readonly StreamNotice[]; items: readonly StreamNotice[] };
   look: LookSlice;
   menus: MenusSlice;
   navigation: NavigationSlice;
   timer: { elapsedMs: number; running: boolean; readAt: number; splits: readonly SplitRow[] };
-  tracker: { items: readonly string[]; completed: readonly string[]; total: number };
+  tracker: { items: readonly string[]; taken: number; total: number; cards: readonly StreamCard[] };
   input: { pressed: readonly string[] };
   music: { title: string | null; pack: string | null };
   session: { kind: SessionKind; seedLabel: string | null };

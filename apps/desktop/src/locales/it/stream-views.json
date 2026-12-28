@@ -24,7 +24,7 @@
   "from.this-computer": "Questo computer",
   "from.network": "Rete locale",
   "footer.label": "Pagine aperte",
-  "footer.read-only": "Una pagina non può cambiare il gioco. Gli oggetti nascosti restano nascosti in ogni pagina.",
+  "footer.read-only": "Una pagina mostra ciò che mostra l'app. La modalità streamer nasconde nomi e spoiler in ogni pagina.",
   "list.label": "Pagine",
   "detail.label": "Pagina scelta",
   "group.game": "Gioco",

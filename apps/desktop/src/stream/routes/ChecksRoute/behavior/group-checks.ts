@@ -1,8 +1,9 @@
 /* @layer renderer-app @kind logic */
 import { getCheck, getLocation, getScreen } from '@rotp/game-data';
-import type { CheckId, CheckRecord } from '@rotp/game-data';
+import type { CheckId, CheckRecord, ItemId } from '@rotp/game-data';
+import type { StreamCard } from '@rotp/stream-views';
 import { placeName } from '@app/game/record-text';
-import type { CheckGroup } from '../ChecksRoute.type';
+import type { CheckGroup, FoundCheck } from '../ChecksRoute.type';
 
 const known = <T>(read: () => T): T | null => {
   try {
@@ -18,15 +19,20 @@ const placeOf = (check: CheckRecord): string | null => {
   return known(() => placeName(getLocation(getScreen(screenId).locationId)));
 };
 
-const groupChecks = (ids: readonly string[], rows: number, byArea: boolean): CheckGroup[] => {
-  const checks = ids.flatMap((id) => known(() => getCheck(id as CheckId)) ?? []).slice(-rows);
-  if (!byArea) return checks.length > 0 ? [{ place: null, checks }] : [];
+const foundOf = ({ checkId, item, foreignItem }: StreamCard): FoundCheck[] => {
+  const check = known(() => getCheck(checkId as CheckId));
+  return check === null ? [] : [{ check, item: (item ?? undefined) as ItemId | undefined, foreignItem: foreignItem ?? undefined }];
+};
+
+const groupChecks = (cards: readonly StreamCard[], rows: number, byArea: boolean): CheckGroup[] => {
+  const found = cards.slice(-rows).flatMap(foundOf);
+  if (!byArea) return found.length > 0 ? [{ place: null, found }] : [];
   const groups: CheckGroup[] = [];
-  checks.forEach((check) => {
-    const place = placeOf(check);
+  found.forEach((entry) => {
+    const place = placeOf(entry.check);
     const last = groups.at(-1);
-    if (last && last.place === place) last.checks.push(check);
-    else groups.push({ place, checks: [check] });
+    if (last && last.place === place) last.found.push(entry);
+    else groups.push({ place, found: [entry] });
   });
   return groups;
 };

@@ -2,7 +2,7 @@
 import { SHOWN_MS } from '../stream-feed.constants';
 import type { Book, BookAttach, Stop } from '../stream-feed.type';
 
-const createBook = <T extends { id: string }>(attach: BookAttach<T>): Book<T> => {
+const createBook = <T extends { id: string }>(attach: BookAttach<T>, shownMs: number | null = SHOWN_MS): Book<T> => {
   const listeners = new Set<() => void>();
   const timers = new Set<ReturnType<typeof setTimeout>>();
   const state: { entries: readonly T[]; detach: Stop | null } = { entries: [], detach: null };
@@ -12,7 +12,7 @@ const createBook = <T extends { id: string }>(attach: BookAttach<T>): Book<T> =>
       timers.delete(timer);
       state.entries = state.entries.filter((entry) => !ids.has(entry.id));
       tell();
-    }, SHOWN_MS);
+    }, shownMs ?? 0);
     timers.add(timer);
   };
   const edit = (change: (entries: readonly T[]) => readonly T[]): void => {
@@ -21,7 +21,7 @@ const createBook = <T extends { id: string }>(attach: BookAttach<T>): Book<T> =>
     if (next === state.entries) return;
     state.entries = next;
     const added = new Set(next.map((entry) => entry.id).filter((id) => !before.has(id)));
-    if (added.size > 0) expire(added);
+    if (shownMs !== null && added.size > 0) expire(added);
     tell();
   };
   const close = (): void => {

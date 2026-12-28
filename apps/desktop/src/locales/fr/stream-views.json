@@ -24,7 +24,7 @@
   "from.this-computer": "Cet ordinateur",
   "from.network": "Réseau local",
   "footer.label": "Pages ouvertes",
-  "footer.read-only": "Une page ne peut pas modifier le jeu. Les objets cachés restent cachés sur toutes les pages.",
+  "footer.read-only": "Une page montre ce que montre l'application. Le mode streamer cache les noms et les spoilers sur toutes les pages.",
   "list.label": "Pages",
   "detail.label": "Page choisie",
   "group.game": "Jeu",

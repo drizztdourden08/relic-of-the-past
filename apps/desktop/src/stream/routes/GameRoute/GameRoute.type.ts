@@ -22,6 +22,7 @@ interface PictureFitParams {
   containerRef: RefObject<HTMLElement | null>;
   bufSize: BufferSize;
   picture: PictureSlice | undefined;
+  isBeside: boolean;
   scale: number;
 }
 

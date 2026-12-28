@@ -1,9 +1,15 @@
 /* @layer renderer-app @kind types */
-import type { CheckRecord } from '@rotp/game-data';
+import type { CheckRecord, ItemId } from '@rotp/game-data';
+
+interface FoundCheck {
+  check: CheckRecord;
+  item?: ItemId;
+  foreignItem?: string;
+}
 
 interface CheckGroup {
   place: string | null;
-  checks: CheckRecord[];
+  found: FoundCheck[];
 }
 
-export type { CheckGroup };
+export type { CheckGroup, FoundCheck };

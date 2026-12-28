@@ -14,6 +14,7 @@ import { maskAnnotations } from './mask-annotations';
 import { maskDeliveries } from './mask-deliveries';
 import { maskLocations } from './mask-locations';
 import { mirrorStore } from './mirror-store';
+import { whenStreaming } from './when-streaming';
 import type { MirrorGroup, MirroredStore } from './stream-stores.type';
 
 const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> = {
@@ -39,7 +40,6 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
         'mode', 'style', 'ratio', 'customW', 'customH', 'enhancedParts', 'heartMode', 'magicMode', 'countLayout',
         'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords',
       ],
-      mask: () => ({ streamer: true }),
     }),
     mirrorStore({ name: 'sprites', store: useSpriteAvailabilityStore, keys: ['available', 'revision'] }),
     mirrorStore({ name: 'language', store: useLanguageGraphicsStore, keys: ['pieces', 'japanese'] }),
@@ -52,7 +52,7 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
       name: 'pause', store: usePauseMenuStore, keys: ['state', 'open', 'refusals', 'canConfirm', 'cursorActions'],
     }),
     mirrorStore({ name: 'quick', store: useLayoutMenuStore, keys: ['quickOpen'] }),
-    mirrorStore({ name: 'delivery', store: useDeliveryQueueStore, keys: ['pending', 'delivering'], mask: maskDeliveries }),
+    mirrorStore({ name: 'delivery', store: useDeliveryQueueStore, keys: ['pending', 'delivering'], mask: whenStreaming(maskDeliveries) }),
     mirrorStore({
       name: 'location',
       store: useLocationNotificationStore,
@@ -68,7 +68,7 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
         'visible', 'mode', 'result', 'results', 'connections', 'fallHoleSpawns', 'respawnEntIds', 'crossings',
         'annotations', 'hiddenKinds', 'lockedTarget', 'lockedPath',
       ],
-      mask: maskAnnotations,
+      mask: whenStreaming(maskAnnotations),
     }),
   ],
 };

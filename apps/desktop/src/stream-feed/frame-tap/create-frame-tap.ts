@@ -7,15 +7,16 @@ import { streamPulse } from '../pulse/stream-pulse';
 import { NO_FRAMES } from '../stream-feed.constants';
 import type { FeedPort, FrameTap, FrameWish, Stop } from '../stream-feed.type';
 import { glowFrameNow } from './glow-frame-now';
-import { packFrame } from './pack-frame';
+import { createFramePacker } from './create-frame-packer';
 
 const createFrameTap = (port: FeedPort): FrameTap => {
   const state: { stop: Stop | null; wish: FrameWish; serial: number; glowSerial: number } = {
     stop: null, wish: NO_FRAMES, serial: 0, glowSerial: 0,
   };
+  const packFrame = createFramePacker();
   const post = (kind: PictureKind, picture: StreamPicture): void => {
     const packet = packFrame(kind, picture, performance.timeOrigin + performance.now());
-    port.postMessage(packet, [packet]);
+    port.postMessage(packet);
   };
   const postGlow = (): void => {
     const glow = glowFrameNow();

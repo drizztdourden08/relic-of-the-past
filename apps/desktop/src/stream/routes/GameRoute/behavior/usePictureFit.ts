@@ -5,9 +5,9 @@ import { BUFFER_OVERSAMPLE } from '@app/hooks/use-canvas-fit.constants';
 import type { FitSize } from '@app/hooks/use-canvas-fit.type';
 import type { PictureFitParams } from '../GameRoute.type';
 
-const usePictureFit = ({ containerRef, bufSize, picture, scale }: PictureFitParams): FitSize => {
+const usePictureFit = ({ containerRef, bufSize, picture, isBeside, scale }: PictureFitParams): FitSize => {
   const fitted = useCanvasFit({
-    containerRef, bufW: bufSize.w, bufH: bufSize.h, stretch: picture?.stretch, pixelPerfect: picture?.pixelPerfect,
+    containerRef, bufW: bufSize.w, bufH: bufSize.h, stretch: picture?.stretch && !isBeside, pixelPerfect: picture?.pixelPerfect,
   });
   const fixed = useMemo(
     () => ({ width: (bufSize.w / BUFFER_OVERSAMPLE) * scale, height: (bufSize.h / BUFFER_OVERSAMPLE) * scale }),

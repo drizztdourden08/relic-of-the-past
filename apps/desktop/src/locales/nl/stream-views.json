@@ -24,7 +24,7 @@
   "from.this-computer": "Deze computer",
   "from.network": "Lokaal netwerk",
   "footer.label": "Open pagina's",
-  "footer.read-only": "Een pagina kan het spel niet veranderen. Verborgen voorwerpen blijven op elke pagina verborgen.",
+  "footer.read-only": "Een pagina toont wat de app toont. De streamermodus verbergt namen en spoilers op elke pagina.",
   "list.label": "Pagina's",
   "detail.label": "Gekozen pagina",
   "group.game": "Spel",

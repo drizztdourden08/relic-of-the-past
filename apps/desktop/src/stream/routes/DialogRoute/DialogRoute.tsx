@@ -5,13 +5,14 @@ import '@app/views/GameOverlay/GameOverlay.css';
 import { PictureSpace } from '../../parts/PictureSpace';
 import { useStreamStore } from '../../store/useStreamStore';
 import type { RoutePageProps } from '../../stream.type';
+import { boxSide } from './behavior/box-side';
 
 const DialogRoute = ({ options }: RoutePageProps) => {
-  const active = useStreamStore((s) => s.slices.dialog?.frame?.active ?? false);
-  if (!active) return null;
+  const frame = useStreamStore((s) => s.slices.dialog?.frame);
+  if (!frame?.active) return null;
 
   return (
-    <PictureSpace scale={Number(options.scale ?? 0)} anchor="bottom">
+    <PictureSpace scale={Number(options.scale ?? 0)} anchor={boxSide(frame)} fill>
       <DialogView />
     </PictureSpace>
   );

@@ -1,5 +1,6 @@
 /* @layer shared-types @kind types */
 import type { ButtonMapping, PlayerSheet, TitleProgress } from '@rotp/game-data';
+import type { HudLayout } from '@rotp/hud';
 
 type StoreSnapshots = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 
@@ -24,6 +25,7 @@ interface LookFiles {
   pauseNames: object | null;
   glyphPacks: readonly object[];
   glyphPictures: Readonly<Record<string, string>>;
+  layouts: Readonly<Record<string, HudLayout>>;
 }
 
 interface LookSlice {

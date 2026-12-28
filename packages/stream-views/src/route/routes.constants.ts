@@ -35,7 +35,7 @@ const STREAM_ROUTES: readonly RouteDef[] = [
   },
   {
     id: 'inventory', path: '/inventory', ...QUIET, needs: ['tracker'], size: { width: 420, height: 300 },
-    options: [{ key: 'columns', kind: 'number', min: 4, max: 12, initial: 6 }, BACKGROUND],
+    options: [{ key: 'columns', kind: 'number', min: 4, max: 12, initial: 8 }, BACKGROUND],
   },
   { id: 'items', path: '/items', ...QUIET, needs: ['notices'], size: CARD, options: [ROWS, BACKGROUND] },
   {

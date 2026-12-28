@@ -40,7 +40,7 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
   const { rootRef, layout, panel, onWidth } = useStreamerPanel(running && withHud && besideHud);
   const status = running ? 'running' : 'idle';
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, CANVAS_KEY);
-  const fitSize = usePictureFit({ containerRef, bufSize, picture, scale: Number(options.scale ?? 0) });
+  const fitSize = usePictureFit({ containerRef, bufSize, picture, isBeside: panel !== undefined, scale: Number(options.scale ?? 0) });
 
   useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef], fitSize, status);
   usePublishFitSize(fitSize);

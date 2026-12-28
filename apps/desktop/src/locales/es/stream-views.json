@@ -24,7 +24,7 @@
   "from.this-computer": "Este equipo",
   "from.network": "Red local",
   "footer.label": "Páginas abiertas",
-  "footer.read-only": "Una página no puede cambiar el juego. Los objetos ocultos siguen ocultos en todas las páginas.",
+  "footer.read-only": "Una página muestra lo que muestra la aplicación. El modo streamer oculta nombres y spoilers en todas las páginas.",
   "list.label": "Páginas",
   "detail.label": "Página elegida",
   "group.game": "Juego",

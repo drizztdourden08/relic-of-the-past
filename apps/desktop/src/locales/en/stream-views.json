@@ -24,7 +24,7 @@
   "from.this-computer": "This computer",
   "from.network": "Local network",
   "footer.label": "Open pages",
-  "footer.read-only": "A page cannot change the game. Hidden items stay hidden on every page.",
+  "footer.read-only": "A page shows what the app shows. Streamer Mode hides names and spoilers on every page.",
   "list.label": "Pages",
   "detail.label": "Selected page",
   "group.game": "Game",

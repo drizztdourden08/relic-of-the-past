@@ -25,11 +25,6 @@ html,
   background: transparent;
 }
 
-.stream-game[data-filtering='linear'] .game-layer__canvas,
-.stream-game[data-filtering='linear'] .game-layer__fx-canvas {
-  image-rendering: auto;
-}
-
 .stream-game .game-layer__pause-overlay {
   animation: none;
 }
@@ -41,12 +36,19 @@ html,
   overflow: hidden;
 }
 
+.stream-picture-space--fill {
+  width: 100%;
+  height: auto;
+}
+
 .stream-picture-space--top {
   margin-top: 0;
+  bottom: auto;
 }
 
 .stream-picture-space--bottom {
   margin-bottom: 0;
+  top: auto;
 }
 
 .stream-list {
@@ -58,6 +60,13 @@ html,
   gap: var(--space-sm);
   padding: var(--space-sm);
   overflow: hidden;
+}
+
+.stream-list__count {
+  margin-bottom: auto;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
 }
 
 .stream-list__group {
@@ -73,19 +82,37 @@ html,
   letter-spacing: 0.08em;
 }
 
+.stream-list .play-area-notices {
+  position: static;
+}
+
+.stream-list .check-toast,
+.stream-list .online-notice-toast {
+  max-width: none;
+}
+
 .stream-grid {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(var(--stream-columns), 1fr);
-  align-content: start;
+  grid-auto-rows: minmax(0, 1fr);
   gap: var(--space-xs);
   padding: var(--space-sm);
 }
 
+.stream-grid__cell[data-held='false'] {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+
 .stream-grid__cell {
+  min-height: 0;
+}
+
+.stream-grid__art {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -178,7 +205,7 @@ html,
   align-items: stretch;
 }
 
-.stream-timer__digits {
+.stream-timer .timer-widget__digits {
   font-size: 18vw;
   text-align: center;
   text-shadow: 0 0 0.12em var(--c-bg);

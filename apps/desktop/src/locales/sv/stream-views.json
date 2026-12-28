@@ -24,7 +24,7 @@
   "from.this-computer": "Den här datorn",
   "from.network": "Lokalt nätverk",
   "footer.label": "Öppna sidor",
-  "footer.read-only": "En sida kan inte ändra spelet. Dolda föremål förblir dolda på varje sida.",
+  "footer.read-only": "En sida visar det som appen visar. Streamerläget döljer namn och spoilers på varje sida.",
   "list.label": "Sidor",
   "detail.label": "Vald sida",
   "group.game": "Spel",

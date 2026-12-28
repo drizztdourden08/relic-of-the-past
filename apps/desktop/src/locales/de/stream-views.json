@@ -24,7 +24,7 @@
   "from.this-computer": "Dieser Computer",
   "from.network": "Lokales Netzwerk",
   "footer.label": "Offene Seiten",
-  "footer.read-only": "Eine Seite kann das Spiel nicht ändern. Verborgene Gegenstände bleiben auf jeder Seite verborgen.",
+  "footer.read-only": "Eine Seite zeigt, was die App zeigt. Der Streamer-Modus verbirgt Namen und Spoiler auf jeder Seite.",
   "list.label": "Seiten",
   "detail.label": "Gewählte Seite",
   "group.game": "Spiel",
