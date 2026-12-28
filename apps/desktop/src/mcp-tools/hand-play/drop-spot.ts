@@ -16,7 +16,7 @@ const dropSpot = ({ origin, span, routes }: WalkGround, drop: GroundDrop): DropS
     .flatMap((down) => AROUND.map((right) => ({ row: centre.row + down, col: centre.col + right })))
     .flatMap(({ row, col }) => routes.nodeAt(row, col, floorIndex(drop.floor)) ?? [])
     .map((node) => ({ node, position: tilePixel(origin, node) }))
-    .filter(({ position }) => besideDrop(drop, position))
+    .filter(({ node, position }) => besideDrop(drop, position) && !routes.pathTo(node).some(({ kind }) => kind !== 'step'))
     .sort((one, other) => pixelGap(one.position, aim) - pixelGap(other.position, aim));
   return nearest ? { position: nearest.position, steps: routes.costOf(nearest.node) } : null;
 };

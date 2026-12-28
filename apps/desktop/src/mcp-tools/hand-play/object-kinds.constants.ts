@@ -1,4 +1,5 @@
 /* @layer renderer-app @kind constants */
+import type { WalkFloor } from '@rotp/game-core';
 import type { ObjectKind } from './screen-objects.type';
 
 const CELL = 2;
@@ -56,7 +57,10 @@ const TORCH_GROUP = 0xc0;
 const NO_LIVE_TILES = 'the live tiles of this screen could not be read: wait for normal play (rotp_wait_until play), '
   + 'then call again; if it stays, the game core is older than this tool and has to be rebuilt';
 
+const OBJECT_FLOORS: readonly WalkFloor[] = [0, 1];
+const NUDGES: readonly number[] = [0, 1, -1];
+
 export {
-  CELL, GROUP_MASK, HAMMER_PEG, INDOOR_KINDS, LAST_BLOCK_STATE, NO_LIVE_TILES, OBJECT_GROUP, OUTDOOR_KINDS, PEG_BLOCK,
-  PUSH_BLOCK, SLOT_MASK, STATE_KINDS, STATE_MASK, TORCH, TORCH_GROUP,
+  CELL, GROUP_MASK, HAMMER_PEG, INDOOR_KINDS, LAST_BLOCK_STATE, NO_LIVE_TILES, NUDGES, OBJECT_FLOORS, OBJECT_GROUP,
+  OUTDOOR_KINDS, PEG_BLOCK, PUSH_BLOCK, SLOT_MASK, STATE_KINDS, STATE_MASK, TORCH, TORCH_GROUP,
 };

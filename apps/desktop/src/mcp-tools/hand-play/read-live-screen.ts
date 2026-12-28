@@ -3,6 +3,7 @@ import { cameFrom, devGates, devMemory, readGameState, readLiveTiles, readWalkFi
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { screenIdForGameId } from '@rotp/game-data';
 import { areaQuarters, readHandArea } from '@rotp/navigation';
+import type { ScreenQuarter } from './area/area.type';
 import { areaView } from './area/area-view';
 import { roomFacts } from './area/room-facts';
 import { ENTRANCE_RAM, LARGE_AREA_PX, NO_FLOOD, NO_NAVIGATION_DATA } from './hand-play.constants';
@@ -13,7 +14,7 @@ import { quarterInArea } from './quarter-in-area';
 import { screenKey } from './screen-key';
 import { standProbe } from './stand-probe';
 
-const quartersOf = (core: DevCore, report: TeleportReport, isLarge: boolean) => {
+const quartersOf = (core: DevCore, report: TeleportReport, isLarge: boolean): ScreenQuarter[] => {
   const { own, others } = areaQuarters({ ...report, isLarge });
   const isSplit = others.length > 0;
   return [own, ...others].map((screenIndex) => {

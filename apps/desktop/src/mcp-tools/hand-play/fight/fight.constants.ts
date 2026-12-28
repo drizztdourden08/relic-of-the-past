@@ -17,4 +17,6 @@ const BLIND_PHASES = 3;
 const BLIND_HITS = 3;
 const UNMASKED_HEALTH = 31;
 
-export { BLIND_HITS, BLIND_PHASES, BOSS, FIGHT_RAM, UNMASKED_HEALTH, WEAPONS };
+const MAIN_TYPES: readonly number[] = [BOSS.kholdstare, BOSS.trinexx, BOSS.arrghus, BOSS.vitreous, BOSS.helmasaur, BOSS.blind];
+
+export { BLIND_HITS, BLIND_PHASES, BOSS, FIGHT_RAM, MAIN_TYPES, UNMASKED_HEALTH, WEAPONS };

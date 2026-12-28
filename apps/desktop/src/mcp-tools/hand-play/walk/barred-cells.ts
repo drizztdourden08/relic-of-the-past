@@ -1,17 +1,12 @@
 /* @layer renderer-app @kind logic */
 import { devTeleport, readLiveSprites } from '@rotp/game-core';
-import type { DevCore, LiveSprite, Point, WalkNode } from '@rotp/game-core';
-import type { NodeTest, WalkDirection } from '@rotp/navigation';
+import type { DevCore, Point, WalkNode } from '@rotp/game-core';
 import { WALK_STEP } from '@rotp/navigation';
+import type { WalkDirection } from '@rotp/navigation';
 import { HITBOX_TOP_PX, TILE_PX } from '../hand-play.constants';
 import { pixelGap } from '../pixel-gap';
 import { BAR_BOX_PX, BAR_NEAR_PX } from './walk.constants';
-import type { WalkLeg } from './walk.type';
-
-interface BarredCells {
-  learn: (leg: WalkLeg) => LiveSprite | null;
-  test: NodeTest;
-}
+import type { BarredCells } from './walk.type';
 
 const headingOf = (from: Point, to: Point): WalkDirection => {
   const gapX = to.x - from.x;
@@ -42,4 +37,3 @@ const barredCells = (core: DevCore): BarredCells => {
 };
 
 export { barredCells };
-export type { BarredCells };

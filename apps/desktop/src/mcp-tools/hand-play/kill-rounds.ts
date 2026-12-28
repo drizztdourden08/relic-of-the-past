@@ -2,13 +2,8 @@
 import { killSparingBosses, readLiveSprites } from '@rotp/game-core';
 import type { DevCore, LiveSprite } from '@rotp/game-core';
 import { KILL_ROUND_FRAMES, KILL_ROUNDS } from './hand-play.constants';
-import type { Pad } from './hand-play.type';
+import type { KillRounds, Pad } from './hand-play.type';
 import { holdWhileTime } from './hold-while-time';
-
-interface KillRounds {
-  before: LiveSprite[];
-  settled: number;
-}
 
 const isPrey = ({ hostile, asleep, boss }: LiveSprite): boolean => (hostile || asleep) && !boss;
 

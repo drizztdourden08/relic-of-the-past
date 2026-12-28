@@ -42,4 +42,4 @@ interface CellRoutes {
 
 type CellTest = (floor: WalkFloor, row: number, col: number) => CellEntry | null;
 
-export type { CellEntry, CellRoutes, CellTest, ObstacleFinder, ObstacleQuery, ObstacleView, TileThing, WayBlocker };
+export type { CellRoutes, CellTest, ObstacleFinder, ObstacleQuery, ObstacleView, TileThing, WayBlocker };

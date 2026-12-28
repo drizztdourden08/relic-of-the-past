@@ -3,11 +3,9 @@ import { devMemory, readLiveSprites } from '@rotp/game-core';
 import type { DevCore, LiveSprite } from '@rotp/game-core';
 import { spriteName } from '../sprite-name';
 import { bossPhase } from './boss-phase';
-import { BOSS, FIGHT_RAM } from './fight.constants';
+import { BOSS, FIGHT_RAM, MAIN_TYPES } from './fight.constants';
 import type { BossFight } from './fight.type';
 import { hitCount } from './hit-count';
-
-const MAIN_TYPES: readonly number[] = [BOSS.kholdstare, BOSS.trinexx, BOSS.arrghus, BOSS.vitreous, BOSS.helmasaur, BOSS.blind];
 
 const mainOf = (core: DevCore, parts: readonly LiveSprite[]): LiveSprite | undefined =>
   parts.find(({ type, slot }) => MAIN_TYPES.includes(type)

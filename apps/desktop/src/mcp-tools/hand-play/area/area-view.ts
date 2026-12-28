@@ -1,17 +1,13 @@
 /* @layer renderer-app @kind logic */
-import type { DevCore, LiveTiles, Point } from '@rotp/game-core';
+import type { DevCore, Point } from '@rotp/game-core';
 import type { ObstacleView, TileThing } from '@rotp/navigation';
 import { tilePixel } from '@rotp/navigation';
 import { SCREEN_TILES, TILE_PX } from '../hand-play.constants';
 import { CELL } from '../object-kinds.constants';
 import { quarterObjects } from '../quarter-objects';
 import { hasTool } from './has-tool';
+import type { TiledQuarter } from './area.type';
 import { INDOOR_SOLIDS, OUTDOOR_SOLIDS, PASSED_KINDS, PEG_OPENER } from './solid-attrs.constants';
-
-interface TiledQuarter {
-  origin: Point;
-  tiles: LiveTiles | null;
-}
 
 const thingsOf = (core: DevCore, { origin, tiles }: TiledQuarter, corner: Point): TileThing[] => {
   if (!tiles) return [];

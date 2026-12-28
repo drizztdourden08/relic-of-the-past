@@ -9,4 +9,6 @@ const POT_FACES = [
   { row: 2, col: 0 }, { row: -2, col: 0 }, { row: 0, col: 2 }, { row: 0, col: -2 },
 ] as const;
 
-export { CHEST_ATTR, FRONT_ROWS, NO_SPOT, POT_FACES, TOUCH_PX };
+const NOT_SHOWN = 'the room shows it';
+
+export { CHEST_ATTR, FRONT_ROWS, NO_SPOT, NOT_SHOWN, POT_FACES, TOUCH_PX };

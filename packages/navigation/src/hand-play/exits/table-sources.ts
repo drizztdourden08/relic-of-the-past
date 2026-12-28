@@ -4,19 +4,15 @@ import { collectCrossings } from '../../crossings';
 import { overworldTarget } from '../../crossings/resolve-target';
 import { usesCachedEntrance } from '../../simulator/screen-resolve/uses-cached-entrance';
 import { SIDE_WALK } from '../hand-play.constants';
-import { LEAVE_REACH, STAIR_REACH } from './exits.constants';
+import { TABLE_REACH } from './exits.constants';
 import type { ExitPass, ExitSource, WayTest } from './exits.type';
 import { handTarget } from './hand-target';
 import { ringFronts } from './ring-fronts';
 import { stepBack } from './step-back';
 import { wayApproach } from './way-approach';
 
-const REACHES: Readonly<Record<string, number>> = {
-  'room-door': LEAVE_REACH, 'exit-table': LEAVE_REACH * 4, 'room-stair': STAIR_REACH, 'room-border': STAIR_REACH, 'warp-slot': STAIR_REACH,
-};
-
 const nearWay = ({ origin, tile }: ScreenCrossing, isLeaving: boolean): WayTest => ({ node, edge }) => {
-  const reach = REACHES[origin] ?? 0;
+  const reach = TABLE_REACH[origin] ?? 0;
   const fits = isLeaving ? edge.kind === 'leave' : edge.kind === 'room' || edge.kind === 'other';
   return fits && Math.abs(node.row - tile.row) <= reach && Math.abs(node.col - tile.col) <= reach;
 };

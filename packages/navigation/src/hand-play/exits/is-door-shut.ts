@@ -2,9 +2,7 @@
 import type { WalkField, WalkFloor } from '@rotp/game-core';
 import type { SimDoor } from '../../simulation/types/interactable.type';
 import { doorFront } from './door-front';
-import { BLAST_WALL_TYPE, DOOR_LENGTH, SHUT_CELLS } from './exits.constants';
-
-const FLOORS: readonly WalkFloor[] = [0, 1];
+import { BLAST_WALL_TYPE, DOOR_LENGTH, FLOORS, SHUT_CELLS } from './exits.constants';
 
 const isDoorShut = ({ cellAt }: WalkField, door: SimDoor): boolean => {
   if (door.cellLock || (door.opened && door.nativeType === BLAST_WALL_TYPE)) return !door.opened;

@@ -22,6 +22,7 @@ export { overworldScreenOf } from './overworld-screen-of';
 export { readBirdMap } from './read-bird-map';
 export { readGameState } from './read-game-state';
 export { readLiveTiles } from './read-live-tiles';
+export { readPitRoom } from './read-pit-room';
 export { readRoomSecrets } from './read-room-secrets';
 export { resolveScreen } from './resolve-screen';
 export { statusEntries } from './status/status-entries';

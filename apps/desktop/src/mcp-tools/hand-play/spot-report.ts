@@ -1,15 +1,8 @@
 /* @layer renderer-app @kind logic */
 import { chestRevealer } from '@rotp/navigation';
-import type { WayBlocker } from '@rotp/navigation';
 import type { LiveScreen } from './hand-play.type';
-import type { CheckSpot } from './screen-checks.type';
-
-interface SpotReport extends Pick<CheckSpot, 'tile' | 'position' | 'floor' | 'reachable' | 'note' | 'dig'> {
-  hiddenUntil?: string;
-  inTheWay?: readonly WayBlocker[];
-}
-
-const NOT_SHOWN = 'the room shows it';
+import { NOT_SHOWN } from './screen-checks.constants';
+import type { CheckSpot, SpotReport } from './screen-checks.type';
 
 const spotReport = ({ isHidden, fronts, ...spot }: CheckSpot, { room, obstacles }: LiveScreen, isOpened: boolean): SpotReport => {
   if (isOpened) return spot;

@@ -3,12 +3,10 @@ import type { WalkNode } from '@rotp/game-core';
 import { collectCrossings } from '../../crossings';
 import { overworldOrigin } from '../../flood/world-origin';
 import { ENTRANCE_ORIGIN, TILE_PX } from '../hand-play.constants';
+import { FEET_PX, MAT_PX } from './exits.constants';
 import type { NodeTest } from '../routes/walk-routes.type';
 
-const BLOCK_PX = 16;
-const FEET_PX = 7;
-
-const blockKey = (x: number, y: number): string => `${Math.floor(x / BLOCK_PX)}:${Math.floor(y / BLOCK_PX)}`;
+const blockKey = (x: number, y: number): string => `${Math.floor(x / MAT_PX)}:${Math.floor(y / MAT_PX)}`;
 
 const entranceMats = (screens: readonly number[]): NodeTest => {
   const mats = new Set(screens.flatMap((screenIndex) => {

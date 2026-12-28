@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind constants */
-import type { WalkCell, WalkEdgeKind } from '@rotp/game-core';
+import type { WalkCell, WalkEdgeKind, WalkFloor } from '@rotp/game-core';
+import type { HandStand } from '../hand-play.type';
 import type { BorderSide } from './exits.type';
 
 const INDOOR_SIDES: readonly BorderSide[] = [
@@ -18,7 +19,6 @@ const OUTDOOR_SIDES: readonly BorderSide[] = [
 
 const SHUT_CELLS: readonly WalkCell[] = ['wall', 'out', 'void'];
 const VOID_CORNERS = [{ row: 1, col: 0 }, { row: 1, col: 63 }, { row: 62, col: 0 }, { row: 62, col: 63 }] as const;
-const SMALL_POCKET = 16;
 
 const DOOR_KINDS: readonly WalkEdgeKind[] = ['door', 'room', 'leave', 'other'];
 const EDGE_WAYS: readonly WalkEdgeKind[] = ['edge', 'room'];
@@ -39,8 +39,25 @@ const CURTAIN_DOOR_TYPE = 0x32;
 const STANDING_CELLS: readonly WalkCell[] = ['free', 'water'];
 const CLEAR_CELLS: readonly WalkCell[] = ['free', 'water', 'doorway', 'stairs', 'slope'];
 
+const FLOORS: readonly WalkFloor[] = [0, 1];
+const OTHER_WORLD = 0x40;
+const MAT_PX = 16;
+const FEET_PX = 7;
+
+const TABLE_REACH: Readonly<Record<string, number>> = {
+  'room-door': LEAVE_REACH,
+  'exit-table': LEAVE_REACH * 4,
+  'room-stair': STAIR_REACH,
+  'room-border': STAIR_REACH,
+  'warp-slot': STAIR_REACH,
+};
+
+const NO_STAND: HandStand = {
+  standTile: null, standPosition: null, standFloor: null, reachable: false, needsLedgeHop: false, steps: null,
+};
+
 export {
   BLAST_WALL_TYPE, CLEAR_CELLS, CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, DOOR_KINDS, DOOR_LANE_SLACK, DOOR_LENGTH, EDGE_WAYS,
-  EXIT_DOOR_TYPES, FRONT_REACH, INDOOR_SIDES, LEAVE_REACH, OUTDOOR_SIDES, PIT_REACH, RING_REACH, SHUT_CELLS, SMALL_POCKET,
-  STAIR_REACH, STANDING_CELLS, VOID_CORNERS, WARP_DOOR_TYPE,
+  EXIT_DOOR_TYPES, FEET_PX, FLOORS, FRONT_REACH, INDOOR_SIDES, LEAVE_REACH, MAT_PX, NO_STAND, OTHER_WORLD, OUTDOOR_SIDES, PIT_REACH,
+  RING_REACH, SHUT_CELLS, STAIR_REACH, STANDING_CELLS, TABLE_REACH, VOID_CORNERS, WARP_DOOR_TYPE,
 };

@@ -17,7 +17,7 @@ export type { BorderEdge, BorderSummary, CollisionGrid, ConnectionInfo, FloodFil
 export type { ChestObservation, GrantedItemObservation, LiveDoorBoundaryTile, LiveDungeonMapPosition, LiveSpriteObservation, LiveWalkBoundary, ObservedCrossing, ObservedDestKind, ObservedTransition, SpriteCombatObservation } from '../../recommendations/detection-types/observation.type';
 export {
   cameFrom, checkPlace, devGates, devMemory, devTeleport, fittingScreens, hitDamage, killSparingBosses, MEMORY_RANGE_CAP, MEMORY_SPACE_SIZE, overworldScreenOf,
-  readBirdMap, readGameState, readLiveSprites, readLiveTiles, readPlacedSprites, readRoomSecrets, readWalkField, resolveScreen, statusEntries,
+  readBirdMap, readGameState, readLiveSprites, readLiveTiles, readPlacedSprites, readPitRoom, readRoomSecrets, readWalkField, resolveScreen, statusEntries,
   statusGet,
   statusSet, TELEPORT_ADVICE, TELEPORT_CODE, TELEPORT_FLAG, teleportInFront, teleportTo,
 } from '../../dev-tools';

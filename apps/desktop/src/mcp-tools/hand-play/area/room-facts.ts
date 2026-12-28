@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { devMemory, readLiveSprites, readRoomSecrets } from '@rotp/game-core';
+import { devMemory, readLiveSprites, readPitRoom, readRoomSecrets } from '@rotp/game-core';
 import type { DevCore, LiveTiles, Point } from '@rotp/game-core';
 import { tilePixel } from '@rotp/navigation';
 import type { FloorSwitch, RoomFacts } from '@rotp/navigation';
@@ -28,6 +28,7 @@ const roomFacts = (core: DevCore, tiles: LiveTiles, origin: Point): RoomFacts =>
     hasBombs: hasTool(core, 'Bombs') === true,
     hasSword: linkStatus(core).hasSword,
     tags: [...devMemory.readRange(core, 'ram', ROOM_TAGS_RAM, TAG_COUNT)], switches: [...seen, ...covered],
+    pitRoom: readPitRoom(core),
     weights: readLiveSprites(core).filter(({ type }) => type === STATUE_SPRITE).map(({ world }) => world),
   };
 };

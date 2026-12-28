@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind types */
 import type { GridPos, Point } from '@rotp/game-core';
+import type { WayBlocker } from '@rotp/navigation';
 import type { FloorName } from './walk/walk.type';
 
 interface PlacedItem {
@@ -25,4 +26,9 @@ interface CheckSpot {
   dig?: DigGame;
 }
 
-export type { CheckSpot, DigGame, PlacedItem };
+interface SpotReport extends Pick<CheckSpot, 'tile' | 'position' | 'floor' | 'reachable' | 'note' | 'dig'> {
+  hiddenUntil?: string;
+  inTheWay?: readonly WayBlocker[];
+}
+
+export type { CheckSpot, PlacedItem, SpotReport };

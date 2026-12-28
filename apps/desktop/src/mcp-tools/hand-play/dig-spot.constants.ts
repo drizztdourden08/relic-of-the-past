@@ -5,4 +5,6 @@ const DUG_BLOCK = 0xdc9;
 const DIG_NOTE = 'the prize has no fixed spot: every dig in soil not dug yet, north of y 2840, has a chance, a better one after '
   + 'many digs. position is the nearest such soil and dug the soil already used';
 
-export { DIG_GAME, DIG_NOTE, DUG_BLOCK, SOIL_ATTR };
+const BLOCK_SPAN = 32;
+
+export { BLOCK_SPAN, DIG_GAME, DIG_NOTE, DUG_BLOCK, SOIL_ATTR };

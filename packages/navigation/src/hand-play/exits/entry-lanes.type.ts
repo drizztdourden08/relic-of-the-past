@@ -16,4 +16,4 @@ interface OpenLane {
   gate: EntranceGate;
 }
 
-export type { EntranceGate, EntryLane, OpenLane };
+export type { EntryLane, OpenLane };

@@ -20,3 +20,9 @@ int WasmDevRoomSecrets(void) {
   g_secrets[0] = count;
   return (int)(uintptr_t)g_secrets;
 }
+
+EMSCRIPTEN_KEEPALIVE
+int WasmDevPitRoom(void) {
+  if (!DevTeleport_Gate() || !player_is_indoors || Dungeon_IsPitThatHurtsPlayer()) return -1;
+  return (dungeon_room_index & 0xff00) | dung_hdr_travel_destinations[0];
+}

@@ -1,8 +1,8 @@
 /* @layer bridge-wasm @kind constants */
-import type { ConnectionSide, TileReq } from '@rotp/game-data';
+import type { ConnectionSide } from '@rotp/game-data';
 import type { EdgeName } from '../simulator/exit-order';
 import type { SimDoor } from '../simulation/types/interactable.type';
-import type { HandExitState, SeamSide, WalkDirection } from './hand-play.type';
+import type { HandExitState, WalkDirection } from './hand-play.type';
 
 const GRID = 64;
 const QUARTER_STEPS: readonly number[] = [0, 1, 8, 9];

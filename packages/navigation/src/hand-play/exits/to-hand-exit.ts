@@ -5,12 +5,8 @@ import type { HandExit, HandExitState, HandStand } from '../hand-play.type';
 import type { WayBlocker } from '../obstacles/obstacles.type';
 import { UNROUTED } from '../routes/walk-routes.constants';
 import { tilePixel } from '../tile-pixel';
-import { CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE } from './exits.constants';
+import { CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, NO_STAND } from './exits.constants';
 import type { ExitApproach, ExitPass, ExitSource } from './exits.type';
-
-const NO_STAND: HandStand = {
-  standTile: null, standPosition: null, standFloor: null, reachable: false, needsLedgeHop: false, steps: null,
-};
 
 const standOf = ({ base, ground: { routes } }: ExitPass, node: WalkNode): HandStand => ({
   standTile: { row: node.row - base.row, col: node.col - base.col },

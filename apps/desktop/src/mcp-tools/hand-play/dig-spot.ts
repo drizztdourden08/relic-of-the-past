@@ -3,13 +3,11 @@ import { devMemory } from '@rotp/game-core';
 import type { DevCore, WalkNode } from '@rotp/game-core';
 import type { CheckRecord } from '@rotp/game-data';
 import { tilePixel, UNROUTED } from '@rotp/navigation';
-import { DIG_GAME, DIG_NOTE, DUG_BLOCK, SOIL_ATTR } from './dig-spot.constants';
+import { BLOCK_SPAN, DIG_GAME, DIG_NOTE, DUG_BLOCK, SOIL_ATTR } from './dig-spot.constants';
 import { SCREEN_TILES } from './hand-play.constants';
 import type { LiveScreen } from './hand-play.type';
 import { CELL } from './object-kinds.constants';
 import type { CheckSpot } from './screen-checks.type';
-
-const BLOCK_SPAN = SCREEN_TILES / CELL;
 
 const digSpot = (core: DevCore, { kind, gameId }: CheckRecord, live: LiveScreen): CheckSpot | null => {
   const { report, screen: { origin }, ground: { field, routes }, quarters: [home] } = live;

@@ -1,9 +1,7 @@
 /* @layer renderer-app @kind logic */
 import type { HandScreen, WalkGround } from '@rotp/navigation';
-import { CELL } from './object-kinds.constants';
+import { CELL, NUDGES } from './object-kinds.constants';
 import type { FloorObject, ObjectSide } from './screen-objects.type';
-
-const NUDGES: readonly number[] = [0, 1, -1];
 
 const objectSides = ({ base }: HandScreen, { routes }: WalkGround, { tile, found, floor }: FloorObject): ObjectSide[] => {
   const { row, col } = tile;

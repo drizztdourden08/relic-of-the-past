@@ -1,10 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { coreNumberCall } from './core-number-call';
+import { FLOOR_CELLS, SECRET_BYTES, SECRET_SPAN } from './dev-tools.constants';
 import type { DevCore, RoomSecret } from './dev-tools.type';
-
-const SECRET_BYTES = 3;
-const FLOOR_CELLS = 0x1000;
-const SPAN = 64;
 
 const readRoomSecrets = (core: DevCore): RoomSecret[] => {
   const base = coreNumberCall(core, 'WasmDevRoomSecrets');
@@ -15,8 +12,8 @@ const readRoomSecrets = (core: DevCore): RoomSecret[] => {
     const cell = ((bytes[at] ?? 0) | ((bytes[at + 1] ?? 0) << 8)) >> 1;
     return {
       floor: cell >= FLOOR_CELLS ? 1 : 0,
-      row: Math.floor((cell % FLOOR_CELLS) / SPAN),
-      col: cell % SPAN,
+      row: Math.floor((cell % FLOOR_CELLS) / SECRET_SPAN),
+      col: cell % SECRET_SPAN,
       item: bytes[at + 2] ?? 0,
     };
   });

@@ -23,4 +23,4 @@ interface BossFight extends Partial<BossPhase> {
   parts: BossPart[];
 }
 
-export type { BossFight, BossPart, BossPhase, HitCount };
+export type { BossFight, BossPhase, HitCount };

@@ -36,8 +36,11 @@ const NO_BIRD = 'the flute was played and no bird came: Link may stand where he 
 const LOST = 'the flight did not end as expected: read rotp_game_state';
 const FLY_ON = 'the time of one call was over during the flight: call again with the same landing, and the flight goes on';
 
+const SPECIAL_AREAS_FROM = 0x80;
+
 export {
   AT_WEATHERVANE, BIRD_EFFECT, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_FRAMES, FLUTE_RAM, FLY_ON, HANDS_FULL, INDOORS,
   LAND_WAIT_FRAMES, LANDINGS, LOST, MAP_PICKED_STATE, MAP_STATE_RAM, MAP_WAIT_FRAMES, NO_BIRD, NO_FLUTE, NOT_ACTIVE,
-  PICK_TAPS, PRESS_FRAMES, SETTLE_FRAMES, SOUND_FRAMES, SPECIAL_AREA, STEP_FRAMES, WEATHERVANE, WRONG_LANDING, Y_ITEM_BUSY, Y_ITEM_RAM,
+  PICK_TAPS, PRESS_FRAMES, SETTLE_FRAMES, SOUND_FRAMES, SPECIAL_AREA, SPECIAL_AREAS_FROM, STEP_FRAMES, WEATHERVANE,
+  WRONG_LANDING, Y_ITEM_BUSY, Y_ITEM_RAM,
 };

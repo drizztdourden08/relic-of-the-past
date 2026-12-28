@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind types */
-import type { DevCore, GridPos, LiveTiles, Point, TeleportReport } from '@rotp/game-core';
+import type { DevCore, GridPos, LiveSprite, LiveTiles, Point, TeleportReport } from '@rotp/game-core';
 import type { HandExit, HandScreen, NodeTest, ObstacleFinder, RoomFacts, WalkGround } from '@rotp/navigation';
 
 interface Pad {
@@ -91,7 +91,13 @@ interface ButtonPlay {
   idle: number;
 }
 
+interface KillRounds {
+  before: LiveSprite[];
+  settled: number;
+}
+
 export type {
+  KillRounds,
   ButtonPlay, EndingStop, ExitVisit, FloorSpot, HaltStop, ItemPick, LiveQuarter, LiveScreen, MoveMethod, MoveOutcome, Pad,
   StandProbe, WalkAim, WalkOutcome, WalkStop,
 };

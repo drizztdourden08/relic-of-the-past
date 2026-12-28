@@ -18,4 +18,10 @@ const LEDGE_NOTE = 'Link only jumps down it, from the other side';
 
 const FLOOR_CHANGE_CELLS: readonly WalkCell[] = ['stairs', 'ledge'];
 
-export { FLOOR_CHANGE_CELLS, FLOOR_CHANGE_COST, LEDGE_NOTE, OPEN_COST, TERRAIN, THING_COST };
+const CELL_TILES = [[0, 0], [0, 1], [1, 0], [1, 1]] as const;
+const CLOSED_CELLS: readonly WalkCell[] = ['out', 'void'];
+const SINGLE_KINDS: readonly string[] = ['bush', 'pot'];
+
+export {
+  CELL_TILES, CLOSED_CELLS, FLOOR_CHANGE_CELLS, FLOOR_CHANGE_COST, LEDGE_NOTE, OPEN_COST, SINGLE_KINDS, TERRAIN, THING_COST,
+};

@@ -13,6 +13,7 @@ interface RoomFacts {
   hasSword: boolean;
   tags: readonly number[];
   switches: readonly FloorSwitch[];
+  pitRoom: number | null;
   weights: readonly WorldPoint[];
 }
 

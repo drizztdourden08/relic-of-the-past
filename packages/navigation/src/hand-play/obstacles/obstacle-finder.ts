@@ -1,16 +1,16 @@
 /* @layer bridge-wasm @kind logic */
-import type { WalkFloor } from '@rotp/game-core';
+import { FLOORS } from '../exits/exits.constants';
 import { UNROUTED } from '../routes/walk-routes.constants';
 import { cellEntry } from './cell-entry';
 import { cellRoutes } from './cell-routes';
+import { SINGLE_KINDS } from './obstacles.constants';
 import type { CellRoutes, ObstacleFinder, ObstacleQuery, WayBlocker } from './obstacles.type';
-
-const FLOORS: readonly WalkFloor[] = [0, 1];
 
 const keyOf = ({ kind, position }: WayBlocker): string => `${kind}:${position.x}:${position.y}`;
 
 const isRun = (one: WayBlocker, other: WayBlocker | undefined): boolean =>
-  other !== undefined && one.kind === other.kind && one.needs === other.needs && one.kind !== 'bush' && one.kind !== 'pot';
+  other !== undefined && one.kind === other.kind && one.needs === other.needs
+  && !SINGLE_KINDS.includes(one.kind);
 
 const obstacleFinder = (query: ObstacleQuery): ObstacleFinder => {
   const { ground: { span } } = query;

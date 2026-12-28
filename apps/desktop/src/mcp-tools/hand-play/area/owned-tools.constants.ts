@@ -1,8 +1,5 @@
 /* @layer renderer-app @kind constants */
-interface ToolStatus {
-  status: string;
-  from: number;
-}
+import type { ToolStatus } from './area.type';
 
 const TOOL_STATUS: Readonly<Record<string, readonly ToolStatus[]>> = {
   'Power Glove': [{ status: 'gloves', from: 1 }],

@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
-import type { DevCore, Point } from '@rotp/game-core';
-import type { NearNode, WalkDirection } from '@rotp/navigation';
+import type { DevCore, LiveSprite, Point } from '@rotp/game-core';
+import type { NearNode, NodeTest, WalkDirection } from '@rotp/navigation';
 import type { LiveScreen, Pad, WalkAim, WalkStop } from '../hand-play.type';
 
 type FloorName = 'upper' | 'lower';
@@ -46,4 +46,9 @@ interface LegEnd {
   leg: WalkLeg | null;
 }
 
-export type { FloorName, LegEnd, LegStop, WalkLeg, WalkMove, WalkOrder, WalkPlan, WalkRun };
+interface BarredCells {
+  learn: (leg: WalkLeg) => LiveSprite | null;
+  test: NodeTest;
+}
+
+export type { BarredCells, FloorName, LegEnd, LegStop, WalkLeg, WalkMove, WalkOrder, WalkPlan, WalkRun };

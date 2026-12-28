@@ -199,7 +199,7 @@ Seven more app tools sit beside `rotp_check_location` on the same bridge, with t
 | Tool | Arguments | What it does |
 |------|-----------|--------------|
 | `rotp_teleport` | `screen`, `x`, `y`, `unit` (`px`, `tile` or `world`), `facing` (`up` `down` `left` `right`), `actor`, `check`, `force`, `reload`, `layer` (`upper` `lower`), `world` (`light` `dark`), `wait` | loads a screen through the game's own loaders, then places Link |
-| `rotp_game_state` | none | the exact screen (`screenId`, `screenName`, `gameId`), the whole outdoor `area`, `placeNote`, position (`world`, `inScreen`, `inArea`, `tile`), facing, layer, module and submodule, dialogue open, message index, health, stage |
+| `rotp_game_state` | none | the exact screen (`screenId`, `screenName`, `gameId`), the whole outdoor `area`, `placeNote`, position (`world`, `inScreen`, `inArea`, `tile`), facing, layer, module and submodule, dialogue open, message index, the bird map (`birdMap`), what holds Link (`heldBy`), health, stage |
 | `rotp_read_memory` | `space` (`ram` or `save`), `address`, `length` | reads up to 4096 bytes |
 | `rotp_write_memory` | `space`, `address`, then `value` with `width` (1 or 2), or `bytes` as hex pairs | writes bytes, with no linked effect |
 | `rotp_status_get` | `name` (leave out to list every fixed status) | reads a named status |
@@ -264,16 +264,17 @@ const { dialogueOpen, messageIndex } = readGameState(core);
 
 ## Playing a seed by hand through the tools
 
-Sixteen more app tools let a player on the bridge finish a whole seed with the game's own moves: walk to an exit, go through it, clear the screen, pick up what dropped, open each check. None of them loads another screen. A screen changes only because Link walked into a door, a stair, a hole or a screen edge and the game ran its transition, so a broken transition shows as a failed call.
+Eighteen more app tools let a player on the bridge finish a whole seed with the game's own moves: walk to an exit, go through it, clear the screen, pick up what dropped, open each check. None of them loads another screen. A screen changes only because Link walked into a door, a stair, a hole or a screen edge and the game ran its transition, so a broken transition shows as a failed call.
 
 All positions are world pixels, the same frame as `position.world` of `rotp_game_state`. Every reply carries `ok` and the `state` object of `rotp_game_state`; a refusal carries `error`, and `nearMatches` when a name was close. The lists also carry `playNote`, which is null in normal play and otherwise says why the list can be wrong (a menu, a text box, a load). The tools that move Link refuse outside normal play, except `rotp_action` with `interact`, which also answers an open text box. The walking and exit tools also refuse while Link sleeps in his bed at the start of the game: close the message, then wake him with `rotp_press` A.
 
-One tool drives the game at a time. While a teleport, a button, walking, exit, collect, clear, wait, save or turn tool runs, a second one of them is refused with the name of the first, and nothing happens. The lists and the memory and status tools can still be called.
+One tool drives the game at a time. While a teleport, a button, walking, exit, collect, clear, wait, save, flute or turn tool runs, a second one of them is refused with the name of the first, and nothing happens. The lists and the memory and status tools can still be called.
 
 The bridge drops an answer after 15 seconds, so a call that drives the game ends by itself after 10. It then answers `partial: true` and says how to go on:
 
 - `rotp_play_turn` names the command it stopped at in `stopped` and gives the commands not started in `left`.
 - `rotp_wait_until` gives `framesLeft`, the `frames` to call again with.
+- `rotp_fly` leaves the bird on its way; call again with the same `landing`.
 - `rotp_press` gives `left`, with the `frames` and `then` that did not run.
 - The walking tools and `rotp_go_through_exit` stop with the reason `time-limit`; call again with the same arguments.
 - `rotp_collect_items` lists what is still on the ground in `left`, each drop with its `reason`; call again.
@@ -285,9 +286,11 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 | `rotp_list_exits` | none | `screen` (`indoors`, `index`, `screenIndex`, `origin`), `link` (`world`, `tile`), `quarters`, `exits` |
 | `rotp_stand_at_exit` | `id`, `screen`, `place` | `method` (`walked` `placed` `missed`), `walk`, `facing`, `exit`, `end`, `transitionStarted`, `wentThrough`, `to`, `note` |
 | `rotp_go_through_exit` | `id`, `screen`, `direction`, `frames` | `from`, `to`, `expected`, `frames`, `transitions`, `reason`, `matched`, `exitState` |
-| `rotp_walk_to` | `x`, `y`, `place` | `target`, `method`, `arrived`, `walk` (`reason`, `frames`, `end`, `distance`, `aim`) |
+| `rotp_walk_to` | `x`, `y`, `floor`, `place` | `target`, `method`, `arrived`, `walk` (`reason`, `frames`, `end`, `floor`, `distance`, `by`, `aim`) |
+| `rotp_fly` | `landing` | `from`, `to`, `frames`, `selected` |
 | `rotp_list_items` | none | `drops`, `checks`, `chests`, `playNote` |
-| `rotp_list_sprites` | none | `sprites`, `asleep`, `playNote` |
+| `rotp_list_seed_checks` | `show`, `area` | `counts`, `areas` (each with `opened`, `total`, `checks`) |
+| `rotp_list_sprites` | none | `sprites`, `boss`, `asleep`, `playNote` |
 | `rotp_list_objects` | `kind` | `counts`, `objects`, `playNote` |
 | `rotp_collect_items` | `place` | `drops` (each with `picked`, `method`, `stop`, `reason`), `left` (each with `reason`), `before`, `after`, `stranded` |
 | `rotp_clear_screen` | none | `cleared`, `killed`, `survivors`, `drops`, `settledFrames` |
@@ -301,40 +304,56 @@ The bridge drops an answer after 15 seconds, so a call that drives the game ends
 
 ### Exits
 
-`rotp_list_exits` lists every way out of the screen Link stands on: screen edges, doors, stairs, cave and house entrances, holes and warp tiles. Each exit has:
+`rotp_list_exits` lists every way out of the screen Link stands on: screen edges, doors, stairs, cave and house entrances, holes, the pits of a room that lead to another one, and warp tiles. Each exit has:
 
-- `id`, stable for the screen, `screenId`, the screen or quarter it is on, and `label`.
+- `id`, the same as long as Link is in the room or area, `screenId`, the screen or quarter it is on, and `label`.
 - `kind` and `origin`, which say what the exit is, `side`, and `walk`, the pad direction that takes it.
-- `tile` and `position`, where the exit is, and `standTile` and `standPosition`, a free spot a few tiles before it.
-- `target`: `screenId`, `name`, `room`, `overworld`, `palace`. A field the data does not know is null.
-- `state`: `open`, `locked-small-key`, `locked-big-key`, `bombable`, `shutter`, `switch-door`, `trap-door`, `needs-item` or `blocked`, with `requirements` naming the items. A hole under a bush or a rock is `open` once that is lifted: the live tile decides.
-- `reachable`, true when Link can walk there now, `steps`, the walking distance in tiles, and `needsLedgeHop`, true when the only way is a ledge jump.
+- `tile` and `position`, where the exit is, and `standTile`, `standPosition` and `standFloor`, a free spot before it.
+- `target`: `screenId`, `name`, `room`, `overworld`, `palace`. A field the data does not know is null. The name is the real shop or house, also when several of them share one room.
+- `state`: `open`, `locked-small-key`, `locked-big-key`, `bombable`, `shutter`, `switch-door`, `trap-door`, `needs-item`, `blocked` or `closed`. `open` means Link walks there and through it now. A door that a switch opened is `open`: the live tiles decide.
+- `opens`, what opens a shut door, read from the room: the floor switch at a point (and the pot it is under), the enemies to defeat, the block to push, the statue to hold a switch with, a key, a bomb.
+- `inTheWay`, what stands between Link and the exit, in order, each with `kind` (`bush`, `pot`, `light-rock`, `push-block`, `bombable wall`, `shutter`, `raised-peg`, `deep-water`, `ledge`, `pit` and so on), `position`, `needs` (the item), `has` (whether he has it) and `opens`. `requirements` names the items he lacks. An empty list on a blocked exit means that no way on foot leads there from this part of the place.
+- `reachable`, true when Link can walk there now, `steps`, the walking distance in tiles, with 60 for a ledge jump, and `needsLedgeHop`, true when the way takes one.
 - `sameRoom`, true for a door between two parts of one room.
 
-The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing. While Link hops off a ledge or falls, the frames in which he does not move are not counted as `blocked`.
+The usual sequence is `rotp_stand_at_exit`, then `rotp_go_through_exit` with the same id. `rotp_go_through_exit` holds the direction until the screen key changes, and `matched` says whether the game arrived at `expected`. Its `reason` is `changed`, `passed` (a door inside one room), `dialogue`, `menu`, `blocked`, `frame-limit`, `time-limit`, `core-stopped`, `still-loading`, `link-dead` or `not-in-play`. A fall into a hole counts as a transition, and the call answers after the landing. While Link hops off a ledge or falls, the frames in which he does not move are not counted as `blocked`. On the far side he walks the few steps out of the doorway or off the stair, and `steppedOut` is the point he reached.
 
 The game can act by itself at a stand tile: the big door of the castle opens as Link comes near, and play stops for that scene. `rotp_stand_at_exit` waits for it and answers with `to`, the place Link is at afterwards. Still on the same screen, the call is `ok` with a `note`, and `rotp_go_through_exit` is next. On another screen `transitionStarted` is true: the call is `ok` with `wentThrough: true` when that screen is the target of the exit, so `rotp_go_through_exit` is not needed, and it is a failed call when Link arrived somewhere else or the change has not ended.
 
-A large outdoor area is loaded as a whole, and its four quarters are one ground to walk on. `quarters` lists them with `screenId`, `screenIndex`, `origin` and `linkIsHere`, and `exits` holds the exits of all four. The same `id` can exist on two quarters, so pass `screen` with the `screenId` of the exit; without it the exit of Link's own quarter is taken, and an `id` that several other quarters hold is refused with their names. `rotp_stand_at_exit` walks to an exit of any quarter. `rotp_go_through_exit` takes only an exit of the quarter Link stands on, and says so otherwise. The `steps` of a large area are counted across the quarters and are approximate; 999 means that only a ledge jump leads there.
+A large outdoor area is loaded as a whole, and its four quarters are one ground to walk on. `quarters` lists them with `screenId`, `screenIndex`, `origin` and `linkIsHere`, and `exits` holds the exits of all four. The same `id` can exist on two quarters, so pass `screen` with the `screenId` of the exit; without it the exit of Link's own quarter is taken, and an `id` that several other quarters hold is refused with their names. `rotp_stand_at_exit` walks to an exit of any quarter. `rotp_go_through_exit` takes only an exit of the quarter Link stands on, and says so otherwise.
 
 ### Walking
 
-`rotp_walk_to`, `rotp_stand_at_exit` and `rotp_collect_items` walk with real pad input along the pathfinder route. `walk.reason` is `arrived`, `nearest`, `blocked`, `no-path`, `screen-changed`, `dialogue`, `menu`, `not-in-play`, `frame-limit`, `time-limit` or `core-stopped`. `nearest` means Link's body does not fit at the point, so he stands on the closest tile that holds him. The walker takes no ledge jumps. `place: true` is the fallback: it sets the position in the same loaded area, after the game's own position check. All three reach every quarter of a large outdoor area, and `walk.aim` names the `screenId` its tile belongs to. A point outside the loaded area is refused with the world bounds of that area.
+`rotp_walk_to`, `rotp_stand_at_exit` and `rotp_collect_items` walk with real pad input. The route comes from the game's own movement code: the core moves a copy of Link from tile to tile, on both floors, and puts everything back. So the ways are the ones the game allows: under the walkways of a two storey room, through tunnels and doorways, up and down stairs, down a ledge, through water with the Flippers, and also when he starts in a doorway or on a stair. `walk.reason` is `arrived`, `nearest`, `blocked`, `no-path`, `screen-changed`, `dialogue`, `menu`, `held`, `not-in-play`, `frame-limit`, `time-limit` or `core-stopped`. `nearest` means Link's body does not fit at the point, so he stands on the closest tile that holds him. When a person or a thing stops him he looks for a way around it; `blocked` means there is none, and `walk.by` names what stopped him. `held` means a scene holds him. `floor` picks the upper or the lower floor of a room where one lies over the other. `place: true` is the fallback: it sets the position in the same loaded area, after the game's own position check. All three reach every quarter of a large outdoor area, and `walk.aim` names the `screenId` its tile belongs to. A point outside the loaded area is refused with the world bounds of that area.
 
 ### Items and enemies
 
-`rotp_list_items` reads the live pickups from the sprite table (`slot`, `kind`, `world`, `standAt`, `timer`, `floor`, `height`), the randomizer locations of the screen (`checkId`, `kind`, `name`, `apName`, `opened`, `tile`, `position`, `floor`, `reachable`) and the room's chests. A check with `somewhereInArea` is known only for the whole large area. A check with `filedUnder` belongs to another screen record that uses the same room. The place of a chest check comes from the chests of the room. A shop shelf carries `shop` with the item and price on it now, and a fairy pond carries `pond` with what it asks for. `rotp_clear_screen` uses the kill-all cheat, then runs 60 frames so the drops appear. `rotp_invincible` sets the damage-taken rule of the cheat console to full armor; the rule holds until it is turned off.
+`rotp_list_items` reads the live pickups from the sprite table (`slot`, `kind`, `world`, `standAt`, `timer`, `floor`, `height`), the randomizer locations of the screen (`checkId`, `kind`, `name`, `apName`, `opened`, `tile`, `position`, `floor`, `reachable`) and the room's chests. A check with `somewhereInArea` is known only for the whole large area. A check with `filedUnder` belongs to another screen record that uses the same room. The place of a chest check comes from the chests of the room, and the place of a pot key is its pot. `reachable` says whether Link walks to it now, and `inTheWay` names what is between, as for an exit. A chest the room has not shown yet is not reachable and carries `hiddenUntil`: the floor switch at a point, the enemies to defeat, the torches to light. The Digging Game carries `dig` with the digs made and the spots dug, and its `position` is the nearest soil not dug yet. A shop shelf carries `shop` with the item and price on it now, and a fairy pond carries `pond` with what it asks for. `rotp_clear_screen` uses the kill-all cheat in three rounds of 20 frames, so an enemy that appears late dies too and the drops appear. Sleeping enemies and a Wallmaster that holds Link die with them. A survivor that nothing hurts at the moment carries `why`. `rotp_invincible` sets the damage-taken rule of the cheat console to full armor; the rule holds until it is turned off.
 
 `rotp_collect_items` moves Link to each pickup, so the game's pickup code runs. He walks to the nearest one first, over the whole loaded area, and never over a stair or warp tile. A drop still in the air is waited for until it lands. A drop he cannot walk to never stops the others: it comes back in `left` with a `reason`, such as the pit or the wall between it and the closest spot he walks to. With `place: true` each drop left after the walk is tried by position: Link is set on it, or beside it when it lies over a pit or in a wall, on the same screen and only where the game's own position check accepts him. When he could not walk away from there, he is set back to where he stood. A drop with no such spot stays in `left`. `stranded` appears when he could not be set back, because a text box opened for example, and its `home` is the point to pass to `rotp_walk_to` with `place: true`. A drop that faded before he touched it is listed with `picked: false`. The call is `ok` only when every drop was picked.
 
-`rotp_list_sprites` names every sprite in play with its position, height above the ground and health, so a hit or a boss fight can be followed, and lists under `asleep` the sprites of an outdoor area the game has not started yet. `rotp_list_objects` reads the live tiles: bushes, rocks, signs, pegs and warp tiles outdoors; pots, blocks, torches, floor switches and crystal barriers in a room. `needs` names the item an object asks for, and `sides` holds the reachable spots next to it with the direction to face. A `kind` that does not exist is refused with the list of the valid ones.
+`rotp_list_sprites` names every sprite in play with its position, height above the ground and health, and lists under `asleep` the sprites of an outdoor area the game has not started yet. An enemy carries `hits`, the blows left with the sword Link holds, or `hurtBy` when the sword does nothing. `boss` is the fight that is on: `phase` of `phases`, `hitsLeft` where the game counts blows (Blind), a `note` that says what the phase asks for, and its `parts`. `rotp_list_objects` reads the live tiles: bushes, rocks, signs, pegs and warp tiles outdoors; pots, blocks, torches, floor switches and crystal barriers in a room. `needs` names the item an object asks for, and `sides` holds the reachable spots next to it with the direction to face. A `kind` that does not exist is refused with the list of the valid ones.
 
 ### Buttons
 
 - `rotp_use_item` is for a Y item: `bow`, `boomerang`, `hookshot`, `bombs`, `powder`, `fire-rod`, `ice-rod`, `bombos`, `ether`, `quake`, `lamp`, `hammer`, `flute`, `shovel`, `net`, `book`, `bottle`, `somaria`, `byrna`, `cape`, `mirror`. It selects the item through the item menu when another one is selected, by the shortest way over the rows and columns, then holds Y.
-- `rotp_action` is for a named move: `sword`, `spin`, `dash`, `lift`, `throw`, `interact`.
+- `rotp_action` is for a named move: `sword`, `spin`, `dash`, `lift`, `throw`, `interact`. A `direction` turns Link first, and the button follows only once he faces that way. `throw` waits until a big rock is raised.
 - `rotp_press` is for any other button sequence.
-- `rotp_wait_until` runs frames until `play`, `dialogue`, `dialogue-closed`, `transition-done` or `item-text` holds, 600 frames at most unless `frames` says otherwise. `play` does not hold while Link sleeps in his bed.
+- `rotp_wait_until` runs frames until `play`, `dialogue`, `dialogue-closed`, `transition-done` or `item-text` holds, 600 frames at most unless `frames` says otherwise. `play` does not hold while Link sleeps in his bed or while a scene holds him, and a miss says what is in the way (a text box still open, for example).
+
+### Flying
+
+`rotp_fly` with a `landing` from 1 to 8 does what a player does with the flute: it selects and plays it, waits for the bird, moves the number on the map, presses A and answers when Link stands on the ground, with the screen reached in `to`. The numbers are those of the map: 1 Death Mountain, 2 the witch's hut, 3 Kakariko, 4 Link's house, 5 the cul-de-sac south of the Eastern Palace, 6 the Desert of Mystery, 7 the Great Swamp, 8 the south-east shore of Lake Hylia. With the map open already it goes on from there.
+
+It is refused with the reason indoors, in the dark world, in a special area, without the flute or with one that has not woken the bird, as a bunny, with something in hand, and while a text or a scene holds Link. While the map is open, `state.birdMap.selected` is the number under the cursor.
+
+### The checks of the seed
+
+`rotp_list_seed_checks` lists the checks of the whole seed by area, as the running save has them. `state` is `opened`, `open-now` (the logic of the seed says Link can reach it with what he has) or `closed`. `show` picks `left` (the default), `open-now`, `opened`, `shops` or `all`, and `area` keeps the areas with that text in their name. `counts` covers the whole seed every time. Every good of a shop shelf is a check of its own with `shelf`: its `place` on the shelf, `item` and `price` once it has lain there, `bought` and `onSale`. The item behind any other check is not told.
+
+### When Link does not obey
+
+`state.heldBy` names what holds Link while the pad does nothing: the item he holds up, a medallion, the scene of the catfish or of a maiden, a Wallmaster. It is null when the pad works. The tools that move him refuse with the same words.
 
 ### Saving
 
@@ -348,7 +367,7 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 `rotp_play_turn` is one turn: look, decide, send a few commands, look again. It runs the commands, pauses the game and answers with the picture of that frame, so the game does not move while the player thinks. It decides nothing by itself.
 
-`commands` is a JSON array as text, 12 entries at most. An empty list is just a look. Each entry is one of these:
+`commands` is a JSON array as text, 30 entries at most. A longer or unreadable list is refused with `NOTHING WAS DONE` and the reason. An empty list is just a look. Each entry is one of these:
 
 | Command | Works as |
 |---------|----------|
@@ -360,9 +379,9 @@ A large outdoor area is loaded as a whole, and its four quarters are one ground 
 
 The list stops early when a text box or a menu opens, the screen changes, Link is hurt, a command is refused or the 10 seconds are over. `stopped` gives the command, counted from 1, and the reason.
 
-The game stays paused until the next tool that drives it, and that tool leaves it paused. `freeze: false` lets it run again. A look runs one frame to redraw the screen.
+The game stays paused until the next tool that drives it, and that tool leaves it paused. `freeze: false` lets it run again. A look runs one frame to redraw the screen. A fade or a screen change is run to its end before the picture is taken.
 
-`sprites` are the 8 nearest as `[name, x, y, health]`, with `hostile` after an enemy. `exits` are the 8 nearest as `[id, x, y, state]`. A point of the picture is in the world at `origin + pixel / scale`. The picture is saved as `<name>.png` under `Data/screenshots`, `rotp-turn.png` by default. The CRT filter can bend the picture, so positions near its edges are then approximate.
+`sprites` are the 8 nearest as `[name, x, y, health]`, with `hostile` after an enemy. `exits` are the 8 nearest as `[id, x, y, state]`, without the edges between the quarters of one area. `boss`, `heldBy` and `birdMap` appear while there is one. A point of the picture is in the world at `origin + pixel / scale`. The picture is saved as `<name>.png` under `Data/screenshots`, `rotp-turn.png` by default. The CRT filter can bend the picture, so positions near its edges are then approximate.
 
 One call with a walk and a swing:
 
@@ -374,7 +393,7 @@ One call with a walk and a swing:
 
 | Tools | Needs |
 |-------|-------|
-| all sixteen | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
+| all eighteen | Developer Tools on for the profile (an automation launch creates its profile with it on), a game in play |
 | `rotp_list_exits`, `rotp_stand_at_exit`, `rotp_go_through_exit`, `rotp_walk_to`, `rotp_list_items`, `rotp_list_objects`, `rotp_collect_items` | the navigation data option of the developer tools |
 | `rotp_clear_screen`, `rotp_invincible` | cheats on with their combat category |
 
