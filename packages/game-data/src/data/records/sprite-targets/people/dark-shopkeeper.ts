@@ -21,7 +21,7 @@ const DARK_SHOPKEEPER: CharacterTargetSpec = {
   animations: [
     [[0, 8], [1, 8]],
   ],
-  screens: ['screen-483'],
+  screens: ['screen-483', 'screen-470'],
 };
 
 export { DARK_SHOPKEEPER };

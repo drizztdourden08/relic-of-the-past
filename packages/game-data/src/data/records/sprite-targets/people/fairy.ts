@@ -25,7 +25,10 @@ const FAIRY: CharacterTargetSpec = {
     [[0, 8], [1, 8]],
     [[2, 8], [3, 8]],
   ],
-  screens: ['screen-333'],
+  screens: [
+    'screen-333', 'screen-344', 'screen-458', 'screen-367', 'screen-375', 'screen-136', 'screen-140', 'screen-142',
+    'screen-428', 'screen-226', 'screen-180', 'screen-194',
+  ],
 };
 
 export { FAIRY };

@@ -28,7 +28,7 @@ const MAIDEN: CharacterTargetSpec = {
     { id: 'row3', row: 3, label: 'Row 3', followsGame: true, source: { table: 'spriteMain', first: 30, count: 15, at: 1 } },
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },
     {
-      id: 'row5', row: 5, label: 'Row 5', followsGame: true, source: { table: 'spriteAux1', first: 112, count: 7, at: 1 },
+      id: 'row5', row: 5, label: 'Row 5', followsGame: true, source: { table: 'spriteAux1', first: 140, count: 7, at: 1 },
       more: [{ table: 'sword', first: 3, count: 3, at: 9 }, { table: 'shield', first: 4, count: 4, at: 12 }],
     },
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteAux1', first: 70, count: 7, at: 1 } },
@@ -36,7 +36,7 @@ const MAIDEN: CharacterTargetSpec = {
   ],
   poses: [
     [['v101-04', 1, -7, 16], ['v101-08', 1, 3, 16]],
-    [['v101-00', 80, -39, 16], ['v101-0a', 80, -29, 16]],
+    [['v101-00', -3, -55, 16], ['v101-0a', -3, -45, 16]],
     [['v101-04', 1, -7, 16, 'x'], ['v101-08', 1, 3, 16, 'x']],
     [['v101-02', 1, -7, 16], ['v101-0c', 1, 3, 16]],
     [['v101-02', 0, 0, 16], ['v101-0c', 0, 10, 16, 'x']],

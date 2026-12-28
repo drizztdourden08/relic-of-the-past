@@ -27,7 +27,7 @@ const BEE: CharacterTargetSpec = {
     [[1, 2], [2, 2]],
     [[0, 2], [3, 2]],
   ],
-  screens: [],
+  screens: ['screen-052'],
 };
 
 export { BEE };

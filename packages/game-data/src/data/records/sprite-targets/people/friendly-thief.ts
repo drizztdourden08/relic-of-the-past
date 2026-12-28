@@ -19,7 +19,7 @@ const FRIENDLY_THIEF: CharacterTargetSpec = {
   ],
   palettes: [
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteAux1', first: 70, count: 7, at: 1 } },
-    { id: 'row7', row: 7, label: 'Row 7', followsGame: true, source: { table: 'armor', first: 0, count: 7, at: 1 } },
+    { id: 'row7', row: 7, label: 'Row 7', followsGame: true, source: { table: 'armor', first: 0, count: 15, at: 1 } },
   ],
   poses: [
     [['s14-00', 0, -6, 16], ['s14-20', 0, 0, 16]],
@@ -34,7 +34,7 @@ const FRIENDLY_THIEF: CharacterTargetSpec = {
     [[0, 64], [1, 120]],
     [[0, 84], [2, 64]],
   ],
-  screens: ['screen-176'],
+  screens: ['screen-176', 'screen-215', 'screen-166', 'screen-158', 'screen-477'],
 };
 
 export { FRIENDLY_THIEF };

@@ -29,7 +29,7 @@ const BROTHERS: CharacterTargetSpec = {
     [[0, 120], [1, 120]],
     [[0, 5], [2, 32]],
   ],
-  screens: ['screen-222'],
+  screens: ['screen-222', 'screen-492'],
 };
 
 export { BROTHERS };

@@ -32,7 +32,7 @@ const CUCCO: CharacterTargetSpec = {
     [[2, 4], [6, 4]],
     [[3, 4], [7, 4]],
   ],
-  screens: ['screen-200', 'screen-246'],
+  screens: ['screen-200', 'screen-246', 'screen-045', 'screen-031', 'screen-055', 'screen-247', 'screen-273'],
 };
 
 export { CUCCO };

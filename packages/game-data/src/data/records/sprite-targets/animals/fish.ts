@@ -30,7 +30,7 @@ const FISH: CharacterTargetSpec = {
     [['h1-1f', 0, 8, 8, 'x'], ['h1-1e', 8, 8, 8, 'x']],
   ],
   animations: [],
-  screens: [],
+  screens: ['screen-081'],
 };
 
 export { FISH };

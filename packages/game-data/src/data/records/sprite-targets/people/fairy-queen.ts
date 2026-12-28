@@ -30,7 +30,7 @@ const FAIRY_QUEEN: CharacterTargetSpec = {
     ],
   ],
   animations: [],
-  screens: ['screen-454'],
+  screens: ['screen-454', 'screen-467'],
 };
 
 export { FAIRY_QUEEN };

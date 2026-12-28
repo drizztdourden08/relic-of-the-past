@@ -21,7 +21,7 @@ const SHOPKEEPER: CharacterTargetSpec = {
   animations: [
     [[1, 16], [0, 16]],
   ],
-  screens: ['screen-173'],
+  screens: ['screen-173', 'screen-483', 'screen-476', 'screen-453', 'screen-177'],
 };
 
 export { SHOPKEEPER };

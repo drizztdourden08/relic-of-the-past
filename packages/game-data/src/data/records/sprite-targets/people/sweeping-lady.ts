@@ -16,7 +16,7 @@ const SWEEPING_LADY: CharacterTargetSpec = {
   ],
   palettes: [
     { id: 'row3', row: 3, label: 'Row 3', followsGame: true, source: { table: 'spriteMain', first: 30, count: 15, at: 1 } },
-    { id: 'row7', row: 7, label: 'Row 7', followsGame: true, source: { table: 'armor', first: 0, count: 7, at: 1 } },
+    { id: 'row7', row: 7, label: 'Row 7', followsGame: true, source: { table: 'armor', first: 0, count: 15, at: 1 } },
   ],
   poses: [
     [['s74-0e', 0, -8, 16], ['s74-0c', 0, 4, 16]],

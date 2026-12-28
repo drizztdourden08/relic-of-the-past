@@ -29,7 +29,7 @@ const TALKING_TREE: CharacterTargetSpec = {
     [[2, 11], [4, 13], [3, 16], [2, 13], [4, 11]],
     [[5, 11], [6, 13], [7, 16], [5, 13], [6, 11]],
   ],
-  screens: ['screen-296', 'screen-246', 'screen-272'],
+  screens: ['screen-296', 'screen-246', 'screen-272', 'screen-247', 'screen-282', 'screen-275'],
 };
 
 export { TALKING_TREE };

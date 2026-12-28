@@ -25,7 +25,7 @@ const GREAT_FAIRY: CharacterTargetSpec = {
   animations: [
     [[2, 6], [0, 6], [1, 6], [0, 6]],
   ],
-  screens: ['screen-493'],
+  screens: ['screen-493', 'screen-458', 'screen-454'],
 };
 
 export { GREAT_FAIRY };
