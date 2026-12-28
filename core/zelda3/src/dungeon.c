@@ -4620,6 +4620,8 @@ void Dung_TagRoutine_BlastWallStuff(int k) {  // 81c68c
 
 // Used for bosses
 void RoomTag_GetHeartForPrize(int k) {  // 81c709
+  if (GbaAlttp_RunPrizeTag(k))
+    return;
   static const uint8 kBossFinishedFallingItem[15] = { 0, 0, 1, 2, 0, 6, 6, 6, 6, 6, 3, 6, 6, 6, 6 };
   if (!(dung_savegame_state_bits & 0x8000))
     return;

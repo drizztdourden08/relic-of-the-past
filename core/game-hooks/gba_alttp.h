@@ -54,6 +54,12 @@ bool GbaAlttp_ArrowBreaksPot(int k);
 bool GbaAlttp_IsHurtPitRoom(uint16 room);
 /* Runs overlord k as this dungeon's falling floor. False when it is another overlord. */
 bool GbaAlttp_RunFallingFloor(int k);
+/* True when all four boss rooms of this dungeon gave their part of the Four Sword. */
+bool GbaAlttp_HasFourSwordParts(void);
+/* Runs the prize tag of a boss room of this dungeon. False outside the dungeon. */
+bool GbaAlttp_RunPrizeTag(int k);
+/* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */
+bool GbaAlttp_BarrierRepels(bool *repels);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);

@@ -45,6 +45,7 @@ enum {
   kGbaAssetRoomOverlays,  // kGbaPalaceRoomOverlays: The dungeon's own floor overlays, in overlay order after the base game's: three-byte objects, terminator.
   kGbaAssetHurtPitRooms,  // kGbaPalaceHurtPitRooms: Rooms whose pits hurt and put Link back at the door, as the cartridge adds them to the base list.
   kGbaAssetCrumblePath,  // kGbaPalaceCrumblePath: Steps of the falling floor the cartridge adds as overlord 0x10: one direction per tile.
+  kGbaAssetSwordRooms,  // kGbaPalaceSwordRooms: The four boss rooms that each hold one part of the Four Sword, in the order of its four bits.
   kGbaAlttpAssetCount,
 };
 // clang-format on
