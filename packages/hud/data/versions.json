@@ -1,0 +1,12 @@
+{
+  "sword": { "from": "swords" },
+  "shield": { "from": "shields" },
+  "mail": { "from": "mails" },
+  "gloves": { "from": "gloves" },
+  "bow": { "from": "bows" },
+  "boomerang": { "from": "boomerangs" },
+  "shovel": { "from": "items", "only": ["shovel", "flute"] },
+  "flute": { "from": "items", "only": ["shovel", "flute"] },
+  "magic-powder": { "from": "items", "only": ["magic-powder", "mushroom"] },
+  "mushroom": { "from": "items", "only": ["magic-powder", "mushroom"] }
+}

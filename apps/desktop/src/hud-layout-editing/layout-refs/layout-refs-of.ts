@@ -28,6 +28,7 @@ const layoutRefsOf = (input: LayoutRefsInput): LayoutRefs => {
     nodes: near.flatMap((root) => nodesOf(input, root.node)),
     screenNodes: nodesOf(input, layout.screen),
     pages: pagesOf(input),
+    panels: (layout.menu?.panels ?? []).map(({ id }) => ({ id, name: id })),
     palette: layout.palette ?? EMPTY_REFS.palette,
     parts: layout.parts ?? EMPTY_REFS.parts,
   };

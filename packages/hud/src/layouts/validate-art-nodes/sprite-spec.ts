@@ -1,7 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { fieldNames } from '../../schema';
+import { isHudArt } from '../../data/art';
 import { ISSUE } from '../issue-texts';
-import { checkKeys, isRecord, nonEmptyText, numberAt } from '../validate-box';
+import { artFileAt, checkKeys, isRecord, nonEmptyText, numberAt } from '../validate-box';
 import { readFields } from '../validate-fields';
 import { SPRITE_FIELDS } from './sprite-spec.constants';
 import type { HudDataPicture } from '../../types/hud-node';
@@ -37,6 +38,7 @@ const fileAt = (raw: unknown, path: string, ctx: NodeContext): SpriteSpec['file'
   if (isRecord(raw)) return dataPictureAt(raw, path, ctx);
   const file = nonEmptyText(raw);
   if (!file) ctx.issues.push({ path, message: ISSUE.needs('sprite', 'file') });
+  if (file && isHudArt(file)) return artFileAt(file, path, ctx.issues) ?? null;
   return file ? String(raw) : null;
 };
 

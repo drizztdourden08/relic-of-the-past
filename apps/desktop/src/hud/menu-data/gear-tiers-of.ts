@@ -5,7 +5,8 @@ import type { GearLadder, GearTiers, MenuGame } from './menu-data.type';
 
 const wornTier = (kind: GearLadder['kind'], { equipment, inventory }: MenuGame): number => {
   if (kind === 'bow') return arrowTypeOf(inventory.items[0] ?? 0);
-  const saved = { sword: equipment.sword, shield: equipment.shield, mail: equipment.armor }[kind];
+  const { sword, shield, armor: mail, gloves } = equipment;
+  const saved = { sword, shield, mail, gloves, boomerang: inventory.items[1] ?? 0 }[kind];
   return saved > maxGearTier(kind) ? 0 : saved;
 };
 

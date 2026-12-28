@@ -7,6 +7,7 @@ export { openMenu } from './open-menu';
 export { layoutQuick, openQuick, reduceQuick } from './quick';
 export { reduceMenu } from './reduce';
 export { resolvePress } from './resolve-press';
+export { showPanel } from './show-panel';
 export type { HudMenuData, HudMenuEntry, HudMenuScope, HudWordsReader } from './menu-data.type';
 export type {
   FillWords, LayoutMenu, LayoutQuick, MenuEntries, MenuHints, MenuScope, OpenMenu, OpenQuick, ReduceMenu, ReduceQuick,

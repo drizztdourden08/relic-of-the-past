@@ -14,7 +14,7 @@ type IssueText =
   | 'id' | 'text' | 'expression' | 'filled-expression' | 'colour' | 'file' | 'language' | 'text-key'
   | 'credit' | 'based-on' | 'glyph-pack';
 
-type IssueName = 'text' | 'node' | 'page' | 'app-page' | 'picture';
+type IssueName = 'text' | 'node' | 'page' | 'panel' | 'app-page' | 'picture';
 
 type IssueItems = 'slots' | 'extents' | 'shadows' | 'animations' | 'ids';
 
@@ -24,7 +24,7 @@ type IssueOwner =
 
 type IssueInput = 'value' | 'expression' | 'text' | 'picture' | 'color' | 'element' | 'setting';
 
-type IssueBox = 'screen' | 'streamer' | 'menu' | 'page' | 'quick';
+type IssueBox = 'screen' | 'streamer' | 'menu' | 'page' | 'panel' | 'quick';
 
 type IssueMenuThing = 'presses' | 'lists' | 'cursor';
 

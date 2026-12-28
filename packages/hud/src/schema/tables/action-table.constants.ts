@@ -51,6 +51,25 @@ const ACTION_TABLE: HudActionTable = {
       },
     },
   },
+  'open-panel': {
+    label: { key: 'hud:schema.action.open-panel' }, note: { key: 'hud:schema.action.open-panel.note' },
+    fields: { panel: { type: 'panel', group: 'buttons', required: true, label: { key: 'hud:schema.action.panel' } } },
+  },
+  'toggle-panel': {
+    label: { key: 'hud:schema.action.toggle-panel' },
+    fields: { panel: { type: 'panel', group: 'buttons', required: true, label: { key: 'hud:schema.action.panel' } } },
+  },
+  'close-panel': {
+    label: { key: 'hud:schema.action.close-panel' }, note: { key: 'hud:schema.action.close-panel.note' },
+    fields: { panel: { type: 'panel', group: 'buttons', label: { key: 'hud:schema.action.panel' } } },
+  },
+  'step-panel': {
+    label: { key: 'hud:schema.action.step-panel' }, note: { key: 'hud:schema.action.step-panel.note' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+    },
+  },
+  choose: { label: { key: 'hud:schema.action.choose' }, note: { key: 'hud:schema.action.choose.note' }, fields: {} },
   save: { label: { key: 'hud:schema.action.save' }, fields: {} },
   'save-quit': { label: { key: 'hud:schema.action.save-quit' }, fields: {} },
   options: {

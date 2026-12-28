@@ -2,7 +2,7 @@
 
 .hud-stage-frame {
   display: grid;
-  grid-template: var(--size-16) minmax(0, 1fr) / var(--size-20) minmax(0, 1fr);
+  grid-template: var(--size-16) minmax(0, 1fr) / var(--size-32) minmax(0, 1fr);
   flex: 1 1 0;
   min-height: var(--size-160);
   background: var(--c-sunken);

@@ -449,6 +449,9 @@ uint8 GameHook_WalletLadderIndex(void);
 // True when a wallet step has nothing left to climb (cap reached, or no Custom wallet).
 bool GameHook_WalletLadderAtCap(void);
 
+// True while the wallet grows by upgrades: a Custom wallet under the gate.
+bool GameHook_WalletUpgrades(void);
+
 // Climb |steps| rungs up to the profile's final index; true when any step was surplus.
 // Writes nothing without a Custom wallet under the gate.
 bool GameHook_WalletLadderClimb(int steps);

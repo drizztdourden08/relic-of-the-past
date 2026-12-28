@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind logic */
+import { mapControlNodes } from '@rotp/hud';
 import type { HudElement, HudNode, HudRepeatSpec, Value } from '@rotp/hud';
 import { embeddedOf } from '../node-edits';
 import { ALWAYS } from './hidden-part.constants';
@@ -14,8 +15,13 @@ const openRepeat = (spec: HudRepeatSpec, child: HudNode, dropsLists: boolean): H
 
 const openElement = (node: HudElement, id: string, dropsLists: boolean): HudNode | null => {
   const { element } = node;
-  const opened = embeddedOf(node).map((inner) => openTo(inner, id, dropsLists)).find((inner) => inner !== null);
+  const inside = embeddedOf(node).map((inner) => openTo(inner, id, dropsLists));
+  const opened = inside.find((inner) => inner !== null);
   if (!opened) return null;
+  if (element.type === 'controls') {
+    const looks = embeddedOf(node);
+    return { ...node, element: { ...mapControlNodes(element, (look) => inside[looks.indexOf(look)] ?? look), hide: 'none' } };
+  }
   if (element.type === 'repeat') return { ...node, element: openRepeat(element, opened, dropsLists) };
   return { ...node, element: { type: 'switch', cases: [{ when: ALWAYS, node: opened }] } };
 };

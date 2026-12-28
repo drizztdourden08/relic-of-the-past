@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind types */
+import type { HudControls } from '../types/hud-controls';
 import type { HudWordsReader } from '../menu/menu-data.type';
 import type { HudNode } from '../types/hud-node';
 import type { MeasureMenu, Scope } from './engine.type';
@@ -16,7 +17,7 @@ interface MenuPass {
   words?: HudWordsReader;
 }
 
-interface ExpandState { scope: Scope; budget: Budget; insideRepeat: boolean; pass: MenuPass | null }
+interface ExpandState { scope: Scope; budget: Budget; insideRepeat: boolean; pass: MenuPass | null; controls?: HudControls }
 
 interface MenuState extends ExpandState { pass: MenuPass }
 

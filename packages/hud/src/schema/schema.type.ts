@@ -4,7 +4,7 @@ import type { HudAction, HudElementSpec, HudInputKind } from '../types';
 
 type HudFieldType =
   | 'value' | 'expr' | 'integer' | 'step' | 'flag' | 'choice' | 'text' | 'words' | 'paint' | 'style' | 'motion'
-  | 'node' | 'page' | 'app-page' | 'list-ref' | 'picture' | 'names' | 'play-hud' | 'action' | 'object' | 'objects'
+  | 'node' | 'page' | 'panel' | 'app-page' | 'list-ref' | 'picture' | 'art' | 'names' | 'play-hud' | 'action' | 'object' | 'objects'
   | 'lists' | 'root' | 'custom';
 
 type HudFieldGroup =
@@ -12,7 +12,8 @@ type HudFieldGroup =
 
 type HudTableName =
   | 'focus' | 'neighbours' | 'press' | 'state' | 'list' | 'sort' | 'menu' | 'page' | 'quick' | 'veil' | 'pose' | 'frame'
-  | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing';
+  | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing' | 'rupee-rule' | 'panel'
+  | 'stretched' | 'texture';
 
 interface HudFieldChoice<T extends string = string> { value: T; label: Message }
 
