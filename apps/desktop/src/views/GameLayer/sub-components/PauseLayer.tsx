@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind component */
-import { Box } from '@drizztdourden08/tessera/primitives';
 import { useControllerOverlay } from '../behavior/useControllerOverlay';
 import { useControllerPause } from '../behavior/useControllerPause';
 import { MANUAL_PAUSE_NAME } from '../GameLayer.constants';
 import { ControllerDisconnectOverlay } from './ControllerDisconnectOverlay';
+import { PauseMark } from './PauseMark';
 import type { PauseLayerProps } from './PauseLayer.type';
 
 const PauseLayer = (props: PauseLayerProps) => {
@@ -26,14 +26,7 @@ const PauseLayer = (props: PauseLayerProps) => {
     );
   }
 
-  return (
-    <Box className="game-layer__pause-overlay">
-      <Box className="game-layer__pause-icon">
-        <Box className="game-layer__pause-bar" />
-        <Box className="game-layer__pause-bar" />
-      </Box>
-    </Box>
-  );
+  return <PauseMark />;
 };
 
 export { PauseLayer };
