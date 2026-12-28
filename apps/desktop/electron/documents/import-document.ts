@@ -3,7 +3,7 @@ import { readFile, stat } from 'fs/promises';
 import { basename } from 'path';
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { CONTAINER_KIND, PackFileError, STORE_LIMITS } from '@rotp/hub-contracts';
-import { HudPackError, selectInstaller, unreadableFile } from '@rotp/packs';
+import { HudPackError, SpritePackError, selectInstaller, unreadableFile } from '@rotp/packs';
 import { changeLanguages } from '../assets/text-changes';
 import { createNodeFileStore } from '../lib/node-file-store';
 import { mainText } from '../lib/main-text';
@@ -14,8 +14,11 @@ import type { OpenedContainer } from './import-document.type';
 
 const files = createNodeFileStore();
 
-const tooLarge = (container: OpenedContainer): Error =>
-  (container === 'rhud' ? new HudPackError('too-large') : new PackFileError('too-large', mainText(msg('main:documents.tooLarge'))));
+const tooLarge = (container: OpenedContainer): Error => {
+  if (container === 'rhud') return new HudPackError('too-large');
+  if (container === 'rspr') return new SpritePackError('too-large');
+  return new PackFileError('too-large', mainText(msg('main:documents.tooLarge')));
+};
 
 const failRead = (err: unknown): never => { throw unreadableFile(err); };
 

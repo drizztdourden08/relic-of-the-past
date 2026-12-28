@@ -42,5 +42,6 @@
   "screen.group.mine": "En este equipo",
   "kind.names": "Paquete de nombres",
   "unavailable": "Hookshop no está disponible en esta versión de la app.",
-  "kind.hud": "Paquete de HUD"
+  "kind.hud": "Paquete de HUD",
+  "kind.sprites": "Paquete de sprites"
 }

@@ -1,5 +1,7 @@
 /* @layer shared-storage @kind barrel */
 export { check } from './check';
+export { dress } from './dress';
+export { undress } from './undress';
 export { extractedFileNames } from './extracted-file-names';
 export { isStale } from './is-stale';
 export { missing } from './missing';

@@ -103,6 +103,7 @@ static OamEnt *DrawAncillaAsReceiptItem(int k, int grant, ReceiptArt art, int x,
   }
   // A foreign item's game icon reads the icons' own palette bank (foreign_icon_bank.c).
   if (art.icon) GameHook_ForeignIconWorldOam((uint8)grant, start, oam);
+  GameHook_ReplaceItemOam(art.icon ? -1 : art.item, start, oam);
   ancilla_item_to_link[k] = saved_item;
   ancilla_arr4[k] = saved_pal;
   return oam;

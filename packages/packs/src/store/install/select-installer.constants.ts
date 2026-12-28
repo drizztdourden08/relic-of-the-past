@@ -4,6 +4,7 @@ import { msulInstaller } from '@rotp/msu/main';
 import { rlangInstaller, rnamesInstaller } from '@rotp/languages';
 import { rhudInstaller } from './install-rhud';
 import { rspInstaller } from './install-rsp';
+import { rsprInstaller } from './install-rspr';
 
 const INSTALLERS: Record<Container, PackInstaller> = {
   msul: msulInstaller,
@@ -11,6 +12,7 @@ const INSTALLERS: Record<Container, PackInstaller> = {
   rlang: rlangInstaller,
   rnames: rnamesInstaller,
   rhud: rhudInstaller,
+  rspr: rsprInstaller,
 };
 
 export { INSTALLERS };

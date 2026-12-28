@@ -1,10 +1,12 @@
 /* @layer renderer-app @kind constants */
 import type { WalkStop } from './hand-play.type';
 
+const ENTRANCE_RAM = 0x10e;
 const SCREEN_PX = 512;
 const SCREEN_TILES = 64;
 const QUARTER_COLUMNS = 7;
 const QUARTER_ROW_SHIFT = 3;
+const SPECIAL_AREAS_FROM = 0x80;
 const LARGE_AREA_PX = 768;
 const TILE_PX = 8;
 const HITBOX_TOP_PX = 8;
@@ -21,15 +23,23 @@ const FACE_FRAMES = 1;
 const SETTLE_FRAMES = 4;
 const PLACE_SETTLE_FRAMES = 12;
 const PLACE_STOPS: readonly WalkStop[] = ['nearest', 'no-path', 'blocked', 'frame-limit'];
-const OPEN_SPOT = 'open';
-const STEP_REFUSAL = 'trigger-tile';
 
+const EDGE_ORIGIN = 'ow-border';
+const EXIT_NEAR_PX = 24;
+const LANE_SLACK_PX = 1;
+const EXIT_FAR_PX = 56;
+const STAND_FIRST = 'nothing was done, Link does not stand before this exit: call rotp_stand_at_exit with the same id first';
 const EXIT_CHUNK_FRAMES = 4;
 const EXIT_FRAME_LIMIT = 600;
 const EXIT_STALL_FRAMES = 60;
 const EXIT_PASS_TILES = 3;
+const STEP_OUT_COST = 12;
 
-const KILL_SETTLE_FRAMES = 60;
+const UNTOUCHABLE = 'nothing hurts it as it is now (closed, hidden, armoured or a trap): go near or wait until it moves, then call again';
+const BIG_ROCK = 'a big rock';
+const THROW_FIRST = 'Link holds a big rock over his head and cannot walk with it, so throw it first with rotp_action throw';
+const KILL_ROUNDS = 3;
+const KILL_ROUND_FRAMES = 20;
 const FULL_ARMOR_PCT = 100;
 
 const WAIT_CHUNK_FRAMES = 2;
@@ -53,8 +63,11 @@ const STAND_SCENE_NOTE = 'the game ran a short scene at the stand tile (a big do
   + 'still on this screen: go on with rotp_go_through_exit';
 const STAND_STILL_LOADING = 'the game started a screen change on the way to the stand tile and it has not ended yet: '
   + 'call rotp_wait_until with transition-done, then read rotp_game_state';
-const NO_STAND_TILE = 'no tile in front of this exit both holds Link and is reached by the flood from where he '
-  + 'stands';
+const NO_STAND_TILE = 'no way on foot leads to this exit from where Link stands: another part of the place, a jump, a fall or a '
+  + 'different door is the way there';
+
+const CROSSED: readonly string[] = ['changed', 'passed'];
+const ALREADY_ACROSS = 'Link is on the other side of this edge already';
 
 const DIRECTION_OPTIONS = [
   { value: 'up', label: 'up' },
@@ -64,10 +77,10 @@ const DIRECTION_OPTIONS = [
 ] as const;
 
 export {
-  ARRIVE_PX, CORE_STOPPED, DIRECTION_OPTIONS, EFFECT_SLOTS, EFFECT_TYPES_RAM, EXIT_CHUNK_FRAMES, EXIT_FRAME_LIMIT,
+  ALREADY_ACROSS, ARRIVE_PX, CORE_STOPPED, CROSSED, DIRECTION_OPTIONS, EDGE_ORIGIN, EFFECT_SLOTS, EFFECT_TYPES_RAM, ENTRANCE_RAM, EXIT_CHUNK_FRAMES, EXIT_FAR_PX, EXIT_FRAME_LIMIT, EXIT_NEAR_PX,
   EXIT_PASS_TILES, EXIT_STALL_FRAMES, FACE_FRAMES, FULL_ARMOR_PCT, HITBOX_TOP_PX, ITEM_POSE_RAM, ITEM_RECEIPT_EFFECT,
-  KILL_SETTLE_FRAMES, LARGE_AREA_PX, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_PLACE_HINT,
-  NO_STAND_TILE, OPEN_SPOT, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME,
-  QUARTER_COLUMNS, QUARTER_ROW_SHIFT, SCREEN_PX, SCREEN_TILES, SETTLE_FRAMES, STALL_LIMIT, STAND_SCENE_NOTE,
-  STAND_STILL_LOADING, STEER_PX, STEER_STALLS, STEP_REFUSAL, TILE_PX, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
+  KILL_ROUND_FRAMES, KILL_ROUNDS, LANE_SLACK_PX, LARGE_AREA_PX, MAX_HOLD_FRAMES, MAX_WAIT_FRAMES, NO_COMBAT_CHEATS, NO_FLOOD, NO_NAVIGATION_DATA, NO_PLACE_HINT,
+  NO_STAND_TILE, PLACE_HINT, PLACE_SETTLE_FRAMES, PLACE_STARTED_CHANGE, PLACE_STOPS, PX_PER_HOLD_FRAME,
+  QUARTER_COLUMNS, QUARTER_ROW_SHIFT, SCREEN_PX, SCREEN_TILES, SETTLE_FRAMES, SPECIAL_AREAS_FROM, STALL_LIMIT, STAND_FIRST, STAND_SCENE_NOTE,
+  STAND_STILL_LOADING, STEER_PX, STEER_STALLS, STEP_OUT_COST, TILE_PX, BIG_ROCK, THROW_FIRST, UNTOUCHABLE, WAIT_CHUNK_FRAMES, WAIT_FRAME_LIMIT, WALK_FRAMES_PER_TILE, WALK_FRAME_BASE,
 };

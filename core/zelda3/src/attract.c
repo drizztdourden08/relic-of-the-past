@@ -387,10 +387,10 @@ void Module14_Attract() {  // 8cedad
   case 2: Attract_FadeOutSequence(); break;
   case 3: Attract_LoadNewScene(); break;
   case 4: Attract_FadeInSequence(); break;
-  case 5: Attract_EnactStory(); break;
+  case 5: GameHook_ReplaceRun(kReplaceCast_Intro, attract_sequence, &Attract_EnactStory); break;
   case 6: Attract_FadeOutSequence(); break;
   case 7: Attract_LoadNewScene(); break;
-  case 8: Attract_EnactStory(); break;
+  case 8: GameHook_ReplaceRun(kReplaceCast_Intro, attract_sequence, &Attract_EnactStory); break;
   case 9: Attract_SkipToFileSelect(); break;
   }
   GameHook_TitleNoteAttractFrame();

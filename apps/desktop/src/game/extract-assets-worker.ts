@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind logic */
 import { serveAssetSteps } from '@drizztdourden08/brock-port-kit/web-worker';
-import { assetsStep, japaneseGraphicsStep, languageStep, menuTextStep, patchedLanguageStep, spritesStep } from './extract-steps';
+import {
+  assetsStep, japaneseGraphicsStep, languageStep, menuTextStep, patchedLanguageStep, spriteTargetsStep, spritesStep,
+} from './extract-steps';
 
 serveAssetSteps({
   assets: assetsStep,
@@ -9,4 +11,5 @@ serveAssetSteps({
   'menu-text': menuTextStep,
   'patched-language': patchedLanguageStep,
   sprites: spritesStep,
+  'sprite-targets': spriteTargetsStep,
 });

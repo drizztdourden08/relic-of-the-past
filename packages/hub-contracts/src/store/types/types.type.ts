@@ -3,9 +3,9 @@ import type { HudPackPart } from '../../hud-pack/hud-pack.type';
 import type { FileVersion } from '../../sanctuary/file-types';
 import type { ListingEditState, Review } from '../review-types';
 
-type StoreKind = 'music' | 'character' | 'language' | 'names' | 'hud';
+type StoreKind = 'music' | 'character' | 'language' | 'names' | 'hud' | 'sprites';
 
-type Container = 'msul' | 'rsp' | 'rlang' | 'rnames' | 'rhud';
+type Container = 'msul' | 'rsp' | 'rlang' | 'rnames' | 'rhud' | 'rspr';
 
 type Person = { userId: string; displayName: string };
 
@@ -23,7 +23,8 @@ type CharacterFacts = { kind: 'character'; title: string; author: string };
 type LanguageFacts = { kind: 'language'; title: string; base: string; origin: 'rom' | 'patch' | 'custom' };
 type NamesFacts = { kind: 'names'; title: string; languages: string[]; count: number };
 type HudFacts = { kind: 'hud'; title: string; author: string; parts: HudPackPart[] };
-type KindFacts = MusicFacts | CharacterFacts | LanguageFacts | NamesFacts | HudFacts;
+type SpritesFacts = { kind: 'sprites'; title: string; author: string; targets: string[] };
+type KindFacts = MusicFacts | CharacterFacts | LanguageFacts | NamesFacts | HudFacts | SpritesFacts;
 
 type RemovalReason = 'deleted' | 'rejected-expired' | 'ready-expired' | 'pruned';
 

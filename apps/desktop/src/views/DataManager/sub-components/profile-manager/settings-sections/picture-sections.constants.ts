@@ -34,6 +34,7 @@ const GRAPHICS_SECTION: SettingsSection = {
     { key: 'hideSpaceBeyondWalls', label: msg('data-manager:settings-sections.label.hide-space-beyond-walls') },
     { key: 'clearOldRoomEnemies', label: msg('data-manager:settings-sections.label.clear-old-room-enemies') },
     { key: 'linkSprite', label: msg('data-manager:settings-sections.label.link-sprite'), format: (v, t) => (v ? String(v) : t('data-manager:settings-sections.value.original')) },
+    { key: 'spriteReplacement', label: msg('data-manager:settings-sections.label.sprite-replacement') },
   ],
 };
 

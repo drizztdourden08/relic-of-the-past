@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "Als de volgende kamer andere vijandplaatjes gebruikt, verdwijnen de vijanden van de kamer die je verlaat voordat het beeld scrolt. In het originele spel kunnen ze veranderen in verhaspelde blokken",
   "section.appearance.title": "Uiterlijk",
   "link-sprite.label": "Spelersprite",
-  "link-sprite.description": "Kies een eigen spelersprite uit je bibliotheek."
+  "link-sprite.description": "Kies een eigen spelersprite uit je bibliotheek.",
+  "sprite-replacement.label": "Sprite-pakketten",
+  "sprite-replacement.description": "Tekent personen, vijanden, bazen en voorwerpen met de afbeeldingen van je sprite-pakketten. Alleen het beeld verandert"
 }
