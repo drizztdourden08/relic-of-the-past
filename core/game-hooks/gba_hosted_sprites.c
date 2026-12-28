@@ -112,6 +112,11 @@ static const HostedSprite *HostedSpriteAt(int k) {
   return HostedByHost(sprite_type[k]);
 }
 
+bool GbaAlttp_IsHostedSpriteType(int k, uint8 type) {
+  const HostedSprite *hosted = HostedSpriteAt(k);
+  return hosted != NULL && hosted->type == type;
+}
+
 // After the engine loaded the host's properties: put the cartridge's in their place and run
 // the added type's own preparation. True means the host's preparation must not run.
 bool GbaAlttp_InitHostedSprite(int k) {

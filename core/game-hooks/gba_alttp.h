@@ -103,6 +103,11 @@ void GbaAlttp_Sprite_F6_Main(int k);
 // Type 0xF8, the shield eater (gba_like_like.c).
 void GbaAlttp_LikeLike_Init(int k);
 void GbaAlttp_LikeLike_Main(int k);
+// True when sprite k is the added type `type` in a room of this dungeon.
+bool GbaAlttp_IsHostedSpriteType(int k, uint8 type);
+// The cartridge's player state 0x1F, held by a shield eater. True means the state ran and
+// the engine's handler table must not be used. False for every engine state.
+bool GbaAlttp_RunHeldPlayerState(void);
 
 // The three sprite palette numbers of the room being loaded, as the cartridge's own table
 // has them for the room's header palette (gba_room_sprite_palettes.c).

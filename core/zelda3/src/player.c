@@ -221,6 +221,8 @@ skip_damage:;
   if (link_player_handler_state != kPlayerState_Swimming)
     g_ram[kRam_DiveTimer] = 0;
   GbaAlttp_SyncDiveTint();
+  if (GbaAlttp_RunHeldPlayerState())
+    return;
   kPlayerHandlers[link_player_handler_state]();
 }
 
