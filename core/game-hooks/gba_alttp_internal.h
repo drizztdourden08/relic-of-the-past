@@ -49,7 +49,10 @@ int GbaAlttpTextTokenSize(const uint8 *at);
  *  box. Returns the line's new length. */
 int GbaAlttpFitTextRow(uint8 *line, int length, int capacity, int changed_at);
 
-/** Writes a person's property bytes, as the cartridge's table has them, and nudges him. */
+/** Writes the eight property bytes of an added sprite, as the cartridge's tables have them. */
+void GbaAlttpApplyProperties(int k, const uint8 *property);
+
+/** The same for a person, who also stops projectiles and is nudged to his spot. */
 void GbaAlttpPersonPrep(int k, const uint8 *property, uint8 x_nudge);
 
 /** Draws a person from five-byte parts (x, y, tile and flags word, size) with his shadow. */
@@ -65,6 +68,11 @@ const uint8 *GbaAlttpQuestRoomSprites(uint16 room);
  *  is not him. */
 bool GbaAlttpLumberjackPrep(int k);
 bool GbaAlttpLumberjackMain(int k);
+
+/** The carvings the riddle quest leaves in the player's house, hosted by the same engine
+ *  type. False when the sprite is not one of them. */
+bool GbaAlttpCarvingsPrep(int k);
+bool GbaAlttpCarvingsMain(int k);
 
 /** Frames a creature let go cannot be caught again, from the cartridge. */
 int GbaAlttpRiddleCatchCooldown(void);

@@ -1288,6 +1288,7 @@ void Hud_DrawEquipmentBox() {  // 8ded29
     for (int i = 0; i < 8; i++)
       dst[HUDXY(22 + i, 26)] = 0x24F5;
     Hud_DrawItem(dst + HUDXY(25, 27), &kHudItemHeartPieces[link_heart_pieces]);
+    GbaAlttp_DrawBasketPlace(dst);
   }
   Hud_DrawItem(dst + HUDXY(22, 23), &kHudItemSword[link_sword_type == 0xff ? 0 : link_sword_type]);
   Hud_DrawItem(dst + HUDXY(25, 23), &kHudItemShield[link_shield_type]);

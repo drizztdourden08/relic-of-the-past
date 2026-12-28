@@ -3,7 +3,7 @@ import type { GbaRomReader } from '../../../rom/gba-rom';
 import { ENTITY_POINTER_TABLE } from '../dungeon-source/dungeon-source.constants';
 import { readRoomPointer } from '../dungeon-source/read-room-pointer';
 import { parseEntities } from '../room-records';
-import { QUEST_ROOMS } from './lumberjack.constants';
+import { QUEST_ROOMS } from './quest-rooms.constants';
 import type { GbaQuestRoom } from './quest-source.type';
 
 const extractQuestRooms = (rom: GbaRomReader): GbaQuestRoom[] => QUEST_ROOMS.map(({ room, hostedTypes }) => {
