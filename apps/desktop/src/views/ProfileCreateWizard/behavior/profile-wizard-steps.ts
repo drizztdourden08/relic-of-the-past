@@ -1,17 +1,14 @@
 /* @layer renderer-components @kind logic */
 import { createElement } from 'react';
-import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { placeWizardSteps } from '@drizztdourden08/brock-react';
 import type { WizardStepDef } from '@drizztdourden08/tessera/composites';
 import { STEP_IDS, stepLabels } from '../ProfileCreateWizard.constants';
 import type { ProfileWizardValues, StepContext } from '../ProfileCreateWizard.type';
 import { CancelJoin } from '../sub-components/CancelJoin';
+import { busyHintOf } from './busy-hint-of';
 import { profileProblem } from './profile-problem';
 import { profileSummary } from './profile-summary';
 import { timerSummary } from './timer-summary';
-
-const busyHintOf = (joining: number | null, t: I18n['t']): string =>
-  (joining === null ? t('wizards:profile.busy.creating') : t('wizards:profile.busy.joining', { percent: Math.round(joining * 100) }));
 
 const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonly WizardStepDef<ProfileWizardValues>[] =>
   placeWizardSteps<ProfileWizardValues>(
