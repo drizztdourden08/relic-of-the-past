@@ -12,7 +12,7 @@ const ROTP_RANDOMIZER_VIEWS: RandomizerViews = {
   Spoiler: SpoilerSlot,
   Checks: ChecksWidgetContent,
   Online: RotpOnlineSettings,
-  checksWidget: { context: 'game', order: 2, padding: 'none', icon: 'map', settings: ChecksWidgetSettings },
+  checksWidget: { context: 'game', order: 2, padding: 'none', icon: 'map', popOut: true, settings: ChecksWidgetSettings },
   optionTabs,
   optionsAside: RotpOptionsAside,
   get optionsAsideLabel() {

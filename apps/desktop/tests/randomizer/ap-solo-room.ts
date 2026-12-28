@@ -1,5 +1,5 @@
 /* @layer tests @kind helper */
-import { AP_GAME, AP_ITEM_IDS, AP_LOCATION_IDS } from '@rotp/randomizer';
+import { AP_GAME, AP_ITEM_IDS, AP_LOCATION_IDS, AP_WORLD_VERSION } from '@rotp/randomizer';
 import type { ItemKey, LocationKey, Placement, RandomizerOptionsSnapshot, DeliverableLists } from '@rotp/randomizer';
 import type { ApNetworkItem } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { FakeRoom } from './ap-fake-server';
@@ -30,7 +30,7 @@ const soloRoomOf = (
     players: [{ team: 0, slot: SLOT, alias: 'Link', name: 'Link' }],
     slotInfo: { [SLOT]: { name: 'Link', game: AP_GAME, type: 1, group_members: [] } },
     slotData: {
-      worldVersion: '0.1.0',
+      worldVersion: AP_WORLD_VERSION,
       seed: placement.seed,
       options: snapshot.values,
       medallions: placement.medallions,

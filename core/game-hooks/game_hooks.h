@@ -595,6 +595,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The buried instrument's tile (flute_dig_spot.c) ───
 #include "flute_dig_spot.h"
 
+// ─── The digging game's odds and number of digs (digging_game.c) ───
+#include "digging_game.h"
+
 // ─── Receipt grants + contextual receipt messages (receipt_grant.c / receipt_messages.c) ───
 
 // Message ids of the randomizer template lines the language bake appends after the 397 canonical

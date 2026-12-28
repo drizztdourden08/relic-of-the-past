@@ -16,6 +16,7 @@ const BASE_CHOICES: Omit<RandomizerOptionChoices, 'capacityEnabled' | 'capacity'
   includeWorldItems: false,
   shufflePrizes: false,
   fluteDigSpot: false,
+  diggingGame: false,
   shops: defaultShopScope(),
   shopPrices: {},
   capacityProgressive: true,

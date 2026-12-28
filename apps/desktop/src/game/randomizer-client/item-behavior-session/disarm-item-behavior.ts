@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { clearDiggingGame } from '../../digging-game';
 import { clearFluteDigSpot } from '../../flute-dig-spot';
 import { clearItemPower } from '../../item-power';
 import { clearProgressiveTiers } from '../../progressive-tiers';
@@ -10,6 +11,7 @@ const disarmItemBehavior = (): void => {
   setSessionStoryGates(null);
   clearProgressiveTiers();
   clearFluteDigSpot();
+  clearDiggingGame();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();
