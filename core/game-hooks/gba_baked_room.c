@@ -125,7 +125,10 @@ bool GbaAlttp_LoadBakedRoom(void) {
     return true;
   }
 
+  /* The room's tiles bring what each of them does along. A door loads the map alone, so the last
+     room would otherwise keep the walls and floors of the tile set before it. */
   GbaAlttpSyncRoomTiles();
+  GbaAlttp_ApplyDungeonTileAttr();
   GbaAlttpFoldLayers(GbaAlttp_GetRoomHeader(dungeon_room_index), (const uint16 *)bottom.ptr,
              (const uint16 *)middle.ptr, (const uint16 *)top.ptr);
 

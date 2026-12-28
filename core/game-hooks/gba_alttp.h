@@ -199,6 +199,9 @@ bool GbaAlttp_BossZaps(int k);
 /* The water walkers of the water boss draw from another sheet slot in his arena (gba_boss_arrghus.c). */
 void GbaAlttp_BossWaterWalkerPictures(int k);
 /* The armoured boss shows an eye on his bare face near the end of the fight (gba_boss_helmasaur_eye.c). */
+/* Rows of a room that has no side walls go on into the wide view (gba_open_sides.c). |world| is the
+   linear tilemap, |room_x| and |room_y| the cell in it where the room starts. */
+void GbaAlttp_ContinueOpenSides(uint16 *world, int width, int room_x, int room_y, const uint16 *room);
 /* The boss and her copies each draw into their own part of the sprite list, with a one piece
    shadow (gba_boss_mothula_draw.c). */
 void GbaAlttp_BossMothOam(int k);

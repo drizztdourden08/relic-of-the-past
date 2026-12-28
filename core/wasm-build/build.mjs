@@ -56,7 +56,7 @@ const hookSrcs = [
   'host_menu', 'host_menu_gear',
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room', 'gba_baked_layers', 'gba_fixture_palettes',
-  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room', 'gba_water_blend', 'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door',
+  'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room', 'gba_water_blend', 'gba_open_sides', 'gba_dialogue', 'gba_gatekeeper', 'gba_gatekeeper_offer', 'gba_text_fit', 'gba_dark_mask_room', 'gba_room_objects', 'gba_vertical_door',
   'gba_boss', 'gba_boss_helmasaur', 'gba_boss_helmasaur_eye', 'gba_boss_mothula', 'gba_boss_mothula_bees', 'gba_boss_mothula_draw', 'gba_boss_arrghus', 'gba_boss_blind', 'gba_boss_blind_head',
   'gba_person', 'gba_quest_rooms', 'gba_lumberjack', 'gba_riddle_catch', 'gba_quest_receipt', 'gba_hurricane_spin', 'gba_carvings', 'gba_basket_panel',
   'gba_hosted_sprites', 'gba_like_like', 'gba_sound_ids', 'gba_room_sprite_palettes', 'gba_room_overlords',

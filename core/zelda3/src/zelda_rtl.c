@@ -383,6 +383,8 @@ static bool BuildDungeonWorldTilemap(bool in_transition) {
       BlitRoomWords(bg->world, w, h, snap[li], (srcX - left) >> 3, (srcY - top) >> 3, src_level);
     BlitRoomWords(bg->world, w, h, live[li], (targetX - left) >> 3, (targetY - top) >> 3,
                   with_source ? target_level : kDunDitherFull);
+    if (li == 0 && !with_source)
+      GbaAlttp_ContinueOpenSides(bg->world, w, (targetX - left) >> 3, (targetY - top) >> 3, live[li]);
     bg->worldW = w, bg->worldH = h;
     bg->worldOffX = ((int)BG2HOFS_copy2 & ~0x3ff) - left;
     bg->worldOffY = ((int)BG2VOFS_copy2 & ~0x3ff) - top;
