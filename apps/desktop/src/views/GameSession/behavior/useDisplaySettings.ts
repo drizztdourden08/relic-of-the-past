@@ -4,7 +4,6 @@ import type { GameSettings } from '@rotp/features';
 import { usePlatform } from '@drizztdourden08/brock-react';
 import { useFullscreenState } from './useFullscreenState';
 import { useAspectRatioLock } from './useAspectRatioLock';
-import { useTitleBarHint } from './useTitleBarHint';
 import type { DisplayInit } from './useDisplaySettings.type';
 
 const useDisplaySettings = (params: { isGameRunning: boolean }) => {
@@ -26,8 +25,6 @@ const useDisplaySettings = (params: { isGameRunning: boolean }) => {
   }, []);
 
   useAspectRatioLock({ win, isGameRunning, viewportConstraint, aspectRatio, windowMode, isFullscreen });
-
-  useTitleBarHint(windowMode);
 
   const initFromSettings = useCallback((settings: DisplayInit) => {
     setWindowMode(settings.windowMode);

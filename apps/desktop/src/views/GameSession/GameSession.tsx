@@ -8,7 +8,6 @@ import { useLanguageGraphicsRefresh } from '@app/hooks/useLanguageGraphicsRefres
 import { MainWindowSession } from './sub-components/MainWindowSession';
 import { DATA_VIEW_STORAGE } from './GameSession.constants';
 import type { GameSessionProps } from './GameSession.type';
-import './GameSession.css';
 
 const GameSession = (props: GameSessionProps) => {
   const { children } = props;
