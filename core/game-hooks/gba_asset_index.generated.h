@@ -41,6 +41,7 @@ enum {
   kGbaAssetObjPalettes,  // kGbaPalaceObjPalettes: Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.
   kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
+  kGbaAssetBossTables,  // kGbaPalaceBossTables: Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.
   kGbaAlttpAssetCount,
 };
 // clang-format on

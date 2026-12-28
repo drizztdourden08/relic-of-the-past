@@ -33,6 +33,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceObjPalettes', description: 'Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.' },
   { name: 'kGbaPalaceAnimatedTiles', description: 'Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
+  { name: 'kGbaPalaceBossTables', description: 'Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

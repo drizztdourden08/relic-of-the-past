@@ -55,6 +55,7 @@ const hookSrcs = [
   'save_studio_enter_file',
   'gba_alttp', 'gba_dungeon_room', 'gba_dungeon_gfx', 'gba_pyramid_entrance', 'gba_save_bank', 'gba_camera_bounds', 'gba_baked_room',
   'gba_teleport_arrival', 'gba_torches', 'gba_dive_tint', 'gba_water_room',
+  'gba_boss', 'gba_boss_helmasaur', 'gba_boss_mothula', 'gba_boss_arrghus', 'gba_boss_blind', 'gba_boss_blind_head',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'death_link',
 ].map((f) => h(`${f}.c`));
 

@@ -87,4 +87,17 @@ void GbaAlttp_ApplyPyramidEntrance();
 // cells that opening draws. The position table still decides where anything actually opens.
 bool GbaAlttp_IsExtraEntranceTilePair(uint16 lower_left, uint16 lower_right);
 
+// The four returning bosses are stronger in the extra dungeon's arenas. Each call below is a
+// no-op outside those arenas, where the engine runs its own routines unchanged.
+/* Run the arena's version of a boss sprite; true when it ran in place of the engine's routine. */
+bool GbaAlttp_RunBossSprite(int k);
+/* The arena's additions to a sprite the room just loaded. */
+void GbaAlttp_BossAfterPrep(int k);
+/* In the arenas a beaten boss is back on every visit. */
+bool GbaAlttp_BossAlwaysReturns(void);
+/* Whether a sword touch on this sprite shocks the player. */
+bool GbaAlttp_BossZaps(int k);
+/* Mark the arena as beaten in place of the engine's reward; true when it did. */
+bool GbaAlttp_BossWinMarksRoom(void);
+
 #endif

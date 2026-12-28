@@ -7261,6 +7261,7 @@ void SpriteModule_Initialize(int k) {  // 86864d
   SpritePrep_LoadProperties(k);
   sprite_state[k]++;
   kSpritePrep_Main[sprite_type[k]](k);
+  GbaAlttp_BossAfterPrep(k);
 }
 
 void SpritePrep_Mantle(int k) {  // 868841
@@ -7926,7 +7927,7 @@ void SpritePrep_KingZora(int k) {  // 868f0f
 }
 
 bool Sprite_ReturnIfBossFinished(int k) {  // 868f1c
-  if (dung_savegame_state_bits & 0x8000) {
+  if ((dung_savegame_state_bits & 0x8000) && !GbaAlttp_BossAlwaysReturns()) {
     sprite_state[k] = 0;
     return true;
   }
@@ -8280,6 +8281,7 @@ void SpritePrep_KeySetItemDrop(int k) {  // 869267
 
 void SpriteActive_Main(int k) {  // 869271
   uint8 type = sprite_type[k];
+  if (GbaAlttp_RunBossSprite(k)) return;
   kSpriteActiveRoutines[type](k);
 }
 
