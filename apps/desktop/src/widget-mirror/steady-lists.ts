@@ -1,10 +1,10 @@
 /* @layer renderer-app @kind logic */
-type Lists = Readonly<Record<string, readonly string[]>>;
+import type { NamedLists } from './widget-mirror.type';
 
 const sameList = (a: readonly string[] | undefined, b: readonly string[] | undefined): boolean =>
-  a !== undefined && b !== undefined && a.length === b.length && a.every((entry, at) => entry === b[at]);
+  b !== undefined && a?.length === b.length && a.every((entry, at) => entry === b[at]);
 
-const steadyLists = <T extends Lists>(): ((next: T) => T) => {
+const steadyLists = <T extends NamedLists>(): ((next: T) => T) => {
   let kept: T | null = null;
   return (next) => {
     const last = kept;
