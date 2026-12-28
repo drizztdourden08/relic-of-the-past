@@ -1,9 +1,9 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties } from 'react';
 import type { HudBarSpec, HudElementSpec, HudHeroPose, HudWordsReader, PlacedNode } from '@rotp/hud';
-import type { NodeContext } from '../../behavior/drawn/drawn-node.type';
+import type { NodeContext } from '../../behavior/drawn-node.type';
 import type { StyleScope } from '../../behavior/hud-node-style.type';
-import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
+import type { HudMenuDrawing } from '../../behavior/hud-menu-drawing.type';
 import type { DrawOrigin, HudNodeContent } from '../../HudNodeRenderer.type';
 
 interface DrawnSurface {

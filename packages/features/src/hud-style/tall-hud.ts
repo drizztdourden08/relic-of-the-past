@@ -1,7 +1,6 @@
 /* @layer shared-features @kind logic */
 import type { GameSettings } from '../settings';
-
-type TallHudInput = Pick<GameSettings, 'tallRendering' | 'hudMode' | 'hudEnhancedParts'>;
+import type { TallHudInput } from './tall-hud.type';
 
 const tallHud = ({ tallRendering, hudMode, hudEnhancedParts }: TallHudInput): Partial<GameSettings> => {
   if (!tallRendering) return {};
