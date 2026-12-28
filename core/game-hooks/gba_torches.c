@@ -45,7 +45,7 @@ static uint16 TorchScanEnd(void) {
 
 void GbaAlttp_AppendTorchData(void) {
   GbaAlttp_AppendPushBlocks();
-  if (!GbaAlttp_IsAvailable())
+  if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
     return;
   MemBlk entries = GbaAlttpAsset(kGbaAssetTorches);
   if (entries.size == 0 || kBaseTableBytes + entries.size > kTorchDataBytes)
