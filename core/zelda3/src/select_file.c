@@ -7,6 +7,7 @@
 #include "messaging.h"
 #include "sprite.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 
 #define selectfile_R16 g_ram[0xc8]
 #define selectfile_R17 g_ram[0xc9]
@@ -135,6 +136,7 @@ void SelectFile_Func16() {
       selectfile_arr1[k] = 0;
       memset(g_zenv.sram + k * 0x500, 0, 0x500);
       memset(g_zenv.sram + k * 0x500 + 0xf00, 0, 0x500);
+      GameHook_BankSaveErase(k);
       ZeldaWriteSram();
     }
     ReturnToFileSelect();
@@ -622,6 +624,7 @@ void CopyFile_HandleConfirmation() {  // 8cd371
     sound_effect_1 = 0x2c;
     if (selectfile_R16 == 0) {
       memcpy(g_zenv.sram + (selectfile_R18 >> 1) * 0x500, g_zenv.sram + (selectfile_R20 >> 1) * 0x500, 0x500);
+      GameHook_BankSaveCopy(selectfile_R18 >> 1, selectfile_R20 >> 1);
       selectfile_arr1[(selectfile_R18 >> 1)] = 1;
       ZeldaWriteSram();
     }

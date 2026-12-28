@@ -27,6 +27,13 @@ bool GbaAlttp_IsBankRoom(uint16 room);
 uint16 *SaveDungInfoFor(int room);
 void GameHook_BankSaveStore(int sram_offset);
 void GameHook_BankSaveLoad(int sram_offset);
+/* A file erased or copied on the file screen: its stored block follows it. */
+void GameHook_BankSaveErase(int slot);
+void GameHook_BankSaveCopy(int to_slot, int from_slot);
+/* The dungeon's own per-file flags, kept with the bank. Always clear without the extra dungeon. */
+enum { kGbaPalaceFlagGatePaid = 1 };
+bool GbaAlttp_PalaceFileFlag(uint16 flag);
+void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
 void GbaAlttp_SanitizeSaveBank(void);
 void GbaAlttp_PatchTransAuxStaging(void);
 void GbaAlttp_PinCameraBounds(void);
