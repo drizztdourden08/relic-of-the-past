@@ -137,9 +137,14 @@ void GbaAlttp_SelectRoomSpritePalettes(void);
 // is the room's background set, six rows of 16 colours.
 void GbaAlttp_ApplyRoomSpriteRows(const uint8 *background);
 
-// A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
+// A sound by the cartridge's own number (gba_sound_ids.c). One with no pair in the engine is
+// played from the cartridge's own samples, or stays silent when there are none.
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
+// The sounds taken from the cartridge (gba_tones.c). PlayTone starts one for sprite k and
+// answers false when it has no samples; MixTones adds what plays to a finished audio block.
+bool GbaAlttp_PlayTone(int k, uint8 cartridge_id);
+void GbaAlttp_MixTones(int16 *out, int frames, int channels);
 // The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
 // The palace byte an entrance sets (gba_entrance_palace.c): the cartridge's own for this

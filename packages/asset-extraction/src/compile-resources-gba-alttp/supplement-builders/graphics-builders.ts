@@ -9,6 +9,7 @@ import {
   extractAddedFallingPath, extractHostedSpriteRecords, extractLikeLikeRecord, extractPalaceEntranceMusic,
   extractPalaceEntrancePalace,
   extractRoomSpritePaletteSet, extractRoomSpriteRows, extractShieldShop,
+  extractTones,
 } from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
@@ -45,6 +46,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
       [extractPalaceEntranceMusic(rom, snes)]),
     kGbaPalaceEntrancePalace: () => assets.addUint8('kGbaPalaceEntrancePalace', [extractPalaceEntrancePalace(rom)]),
     kGbaPalaceShieldShop: () => assets.addUint8('kGbaPalaceShieldShop', extractShieldShop(rom)),
+    kGbaPalaceTones: () => assets.addPacked('kGbaPalaceTones', extractTones(rom)),
   };
 };
 

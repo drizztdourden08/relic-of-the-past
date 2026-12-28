@@ -53,6 +53,7 @@ enum {
   kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
   kGbaAssetShieldShop,  // kGbaPalaceShieldShop: The shop that sells an eaten mirror shield back: room byte, three shelf items, then per sale its item, price, highest shield allowed, item given, three text words and five drawn parts of five bytes.
   kGbaAssetEntrancePalace,  // kGbaPalaceEntrancePalace: The palace byte of the dungeon's entrance record on the cartridge, one byte.
+  kGbaAssetTones,  // kGbaPalaceTones: Sounds of the dungeon no base game sound matches, one entry per sound: cartridge number, panned byte, sample rate word, then signed 16-bit samples.
   kGbaAlttpAssetCount,
 };
 // clang-format on
