@@ -15,6 +15,4 @@ const HUD_CONTROL_VARIABLES: readonly HudVariableDef[] = [
   { name: 'dpad', note: { key: 'hud:variable.control-dpad.note' } },
 ];
 
-const CONTROL_NAMES: readonly string[] = HUD_CONTROL_VARIABLES.map(({ name }) => name);
-
-export { CONTROL_NAMES, HUD_CONTROL_VARIABLES };
+export { HUD_CONTROL_VARIABLES };

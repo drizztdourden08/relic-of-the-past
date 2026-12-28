@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind logic */
-import { CONTROL_NAMES } from '../../data/variables';
+import { HUD_CONTROL_VARIABLES } from '../../data/variables';
 import { HUD_CONTROL_GROUPS, choiceValues, fieldNames } from '../../schema';
 import { ISSUE } from '../issue-texts';
 import { checkKeys, isRecord } from '../validate-box';
@@ -23,7 +23,8 @@ const controlsSpec = (
   checkKeys(value, ['type', ...fieldNames(CONTROLS_FIELDS)], path, issues);
   const own = readFields<Omit<HudControlsSpec, 'type' | 'button'>>(value, CONTROLS_FIELDS, { path, ctx });
   checkGroups(own.only, path, ctx);
-  const inside = { ...context, insideRepeat: true, extraNames: [...context.extraNames ?? [], ...CONTROL_NAMES] };
+  const names = HUD_CONTROL_VARIABLES.map(({ name }) => name);
+  const inside = { ...context, insideRepeat: true, extraNames: [...context.extraNames ?? [], ...names] };
   const lookAt = (field: 'button' | 'faceGround' | 'dpadGround'): HudNode | null => {
     const look = value[field];
     if (look === undefined) return null;

@@ -24,7 +24,9 @@ const CONTROLLER_MAPS: Readonly<Record<HudControllerKind, HudControllerMap>> = {
   touch: touchJson,
 };
 
-const HUD_CONTROLLER_KINDS = Object.keys(CONTROLLER_MAPS) as HudControllerKind[];
+const HUD_CONTROLLER_KINDS: readonly HudControllerKind[] = [
+  'snes', 'xbox', 'playstation', 'switch-pro', 'joycon', 'gamecube', 'switch-2', 'generic', 'keyboard', 'touch',
+];
 
 const SMALL_PAD: readonly string[] = ['NORTH', 'WEST', 'EAST', 'SOUTH', 'LEFT_SHOULDER', 'RIGHT_SHOULDER'];
 

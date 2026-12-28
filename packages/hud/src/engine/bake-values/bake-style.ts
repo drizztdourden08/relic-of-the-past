@@ -17,6 +17,12 @@ const bakeRadius = (radius: HudRadius | undefined, scope: Scope): HudRadius | un
   return bakeValue(radius, scope);
 };
 
+const bakeArt = ({ frame, picture, texture }: HudBoxStyle, scope: Scope): HudBoxStyle => ({
+  ...(frame ? { frame: bakeFields(frame, ['size'], scope) } : {}),
+  ...(picture ? { picture: bakeFields(picture, ['zoom'], scope) } : {}),
+  ...(texture ? { texture: bakeFields(texture, ['zoom', 'opacity'], scope) } : {}),
+});
+
 const bakeStyle = (style: HudBoxStyle | undefined, scope: Scope): HudBoxStyle | undefined => {
   if (style === undefined) return undefined;
   return {
@@ -24,9 +30,7 @@ const bakeStyle = (style: HudBoxStyle | undefined, scope: Scope): HudBoxStyle | 
     ...(style.background !== undefined ? { background: bakePaint(style.background, scope) } : {}),
     ...(style.border ? { border: { ...style.border, width: bakeValue(style.border.width, scope) as Value, color: bakePaint(style.border.color, scope) as Paint } } : {}),
     ...(style.radius !== undefined ? { radius: bakeRadius(style.radius, scope) } : {}),
-    ...(style.frame ? { frame: bakeFields(style.frame, ['size'], scope) } : {}),
-    ...(style.picture ? { picture: bakeFields(style.picture, ['zoom'], scope) } : {}),
-    ...(style.texture ? { texture: bakeFields(style.texture, ['zoom', 'opacity'], scope) } : {}),
+    ...bakeArt(style, scope),
     ...(style.shadow ? {
       shadow: style.shadow.map((s) => ({
         ...s,

@@ -15,6 +15,11 @@ const shapeOf = (shift: { x: number; y: number } | undefined, scale: number, fro
   ...(from === null ? [] : [`scale(${from})`]),
 ].join(' ');
 
+const namesOf = (way: 'enter' | 'exit', fades: boolean, moves: boolean): string[] => {
+  const { fade, shape } = MOVE_NAMES[way];
+  return [...(fades ? [fade] : []), ...(moves ? [shape] : [])];
+};
+
 const moveCss = (
   move: PassedMove | undefined, way: 'enter' | 'exit', own: Rect, { scale, scope }: { scale: number; scope: MotionScope },
 ): CSSProperties => {
@@ -23,11 +28,9 @@ const moveCss = (
   const { properties, duration, easing = 'ease-out', scaleFrom = HIDDEN_NODE_SCALE } = spec;
   const scales = properties.includes('scale');
   const steps = shapeOf(move.slide?.[way], scale, scales ? resolveValue(scaleFrom, scope) : null);
-  const { fade, shape, fill } = MOVE_NAMES[way];
-  const names = [...(properties.includes('opacity') ? [fade] : []), ...(steps ? [shape] : [])];
-  const timing = `${Math.max(0, resolveValue(duration, scope))}ms ${easing}${fill}`;
+  const timing = `${Math.max(0, resolveValue(duration, scope))}ms ${easing}${MOVE_NAMES[way].fill}`;
   return {
-    animation: names.map((name) => `${name} ${timing}`).join(', '),
+    animation: namesOf(way, properties.includes('opacity'), steps !== '').map((name) => `${name} ${timing}`).join(', '),
     '--hud-move': steps,
     ...(scales ? { transformOrigin: originIn(move.rect, own, scale) } : {}),
   } as CSSProperties;

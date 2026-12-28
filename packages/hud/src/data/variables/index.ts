@@ -9,7 +9,7 @@ export { hudVariableNamesFor } from './hud-variable-names-for';
 export { isHudScopeExtra } from './is-hud-scope-extra';
 export { isHudVariableName } from './is-hud-variable-name';
 export { suggestVariableName } from './suggest-variable-name';
-export { CONTROL_NAMES, HUD_CONTROL_VARIABLES } from './control-variables-table.constants';
+export { HUD_CONTROL_VARIABLES } from './control-variables-table.constants';
 export { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
 export { HUD_MENU_VARIABLES } from './menu-variables-table.constants';
 export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS } from './texts-table.constants';
