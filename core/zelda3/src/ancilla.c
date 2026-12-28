@@ -3116,6 +3116,8 @@ void Powder_ApplyDamageToSprites(int k) {  // 88bb58
     if (!CheckIfHitBoxesOverlap(&hb))
       continue;
 
+    if (GbaAlttp_CarvingPowdered(j))
+      continue;
     if ((a = sprite_type[j]) != 0xb || (a = player_is_indoors) == 0 || (a = dungeon_room_index2 - 1) != 0) {
       if (a != 0xd) {
         Ancilla_CheckDamageToSprite_preset(j, 10);

@@ -66,6 +66,7 @@ enum {
   kGbaAssetQuestRooms,  // kGbaAlttpQuestRooms: Base rooms the riddle quest adds a person to: room id words, then one sprite list per room in the engine format.
   kGbaAssetLumberjack,  // kGbaAlttpLumberjack: The riddle quest giver: his record, his sprite tiles (tile number then 32 bytes each), the basket picture.
   kGbaAssetHurricaneSpin,  // kGbaAlttpHurricaneSpin: The sword technique the riddle quest teaches: last climbing charge count, chime count, sparkle frame mask, release count, first and last step that take the button, restart step, sword frames, three magic costs, four pushes by facing, straight and diagonal speed, slowed speed on the ground and on stairs.
+  kGbaAssetCarvings,  // kGbaAlttpCarvings: The riddle quest's carvings: record (room word, eight property bytes, three riddle thresholds, three x and y offsets, wood palette, first wood colour), wood colour words, then per look and carving its palette, part count, five bytes per part and its tiles (tile number then 32 bytes each).
   kGbaAlttpAssetCount,
 };
 // clang-format on

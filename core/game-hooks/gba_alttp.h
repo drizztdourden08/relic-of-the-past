@@ -256,6 +256,10 @@ bool GbaAlttp_GatekeeperMain(int k);
 // without the extra dungeon.
 bool GbaAlttp_RiddleCatch(int k);
 
+// Magic Powder reached sprite k. True when it is one of the quest's carvings, whose look
+// changes instead of the powder's usual effect. False without the extra dungeon.
+bool GbaAlttp_CarvingPowdered(int k);
+
 // The sword technique the riddle quest teaches. Each does nothing, and the two that answer
 // return false, without the extra dungeon or on a file that has not learned it.
 // The sword held: charges on past the spin attack's count.

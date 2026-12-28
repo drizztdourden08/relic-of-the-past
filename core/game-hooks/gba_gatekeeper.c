@@ -93,7 +93,7 @@ static void Answer(int k, const uint8 *record) {
 }
 
 bool GbaAlttp_GatekeeperPrep(int k) {
-  if (GbaAlttpLumberjackPrep(k))
+  if (GbaAlttpLumberjackPrep(k) || GbaAlttpCarvingsPrep(k))
     return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)
@@ -109,7 +109,7 @@ bool GbaAlttp_GatekeeperPrep(int k) {
 }
 
 bool GbaAlttp_GatekeeperMain(int k) {
-  if (GbaAlttpLumberjackMain(k))
+  if (GbaAlttpLumberjackMain(k) || GbaAlttpCarvingsMain(k))
     return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)

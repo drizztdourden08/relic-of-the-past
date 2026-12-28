@@ -17,7 +17,7 @@ enum {
   kMaxParts = 4,
 };
 
-void GbaAlttpPersonPrep(int k, const uint8 *property, uint8 x_nudge) {
+void GbaAlttpApplyProperties(int k, const uint8 *property) {
   sprite_flags2[k] = property[0];
   sprite_health[k] = property[1];
   sprite_bump_damage[k] = property[2];
@@ -27,6 +27,10 @@ void GbaAlttpPersonPrep(int k, const uint8 *property, uint8 x_nudge) {
   sprite_flags[k] = property[5];
   sprite_flags5[k] = property[6];
   sprite_defl_bits[k] = property[7];
+}
+
+void GbaAlttpPersonPrep(int k, const uint8 *property, uint8 x_nudge) {
+  GbaAlttpApplyProperties(k, property);
   sprite_ignore_projectile[k]++;
   Sprite_SetX(k, Sprite_GetX(k) + x_nudge);
 }

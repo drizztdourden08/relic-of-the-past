@@ -72,7 +72,24 @@ interface GbaQuestRoom {
   records: Buffer[];
 }
 
+interface GbaCarvingPicture {
+  palette: number;
+  parts: GbaSpritePart[];
+  tiles: GbaSpriteTile[];
+}
+
+interface GbaCarvings {
+  room: number;
+  properties: number[];
+  aboveRiddles: number[];
+  offsets: { x: number; y: number }[];
+  woodPalette: number;
+  woodFirstColour: number;
+  woodColours: number[];
+  pictures: GbaCarvingPicture[];
+}
+
 export type {
-  GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest, GbaSpritePart, GbaSpriteTile,
-  GbaSwordTechnique,
+  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
+  GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
 };
