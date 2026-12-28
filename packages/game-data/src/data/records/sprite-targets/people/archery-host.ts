@@ -18,7 +18,6 @@ const ARCHERY_HOST: CharacterTargetSpec = {
   ],
   poses: [
     [['s75-06', 0, -10, 16], ['s75-26', 0, 0, 16]],
-    [['s75-06', 1, -10, 16], ['s75-26', 0, 0, 16]],
   ],
   animations: [],
   screens: ['screen-469'],
