@@ -2,6 +2,7 @@
 import { createAutomationFlags } from '@drizztdourden08/brock-core';
 import { GAME_LAUNCH_FLAGS, ROTP_AUTOMATION_FLAGS, SCREENSHOT_FLAG } from './automation-flags.constants';
 import { forwardedValueFlags } from './forwarded-value-flags';
+import { isMutedLaunch } from './is-muted-launch';
 import { startupRendererFlags } from './startup-renderer-flags';
 
 const widgetsOf = (argv: readonly string[]): string[] =>
@@ -19,7 +20,7 @@ const rotpRendererFlags = (argv: string[]): string[] => {
   if (widgets.length > 0) flags.push(`--startup-widgets=${widgets.join(',')}`);
   if (argv.includes('--auto-start')) flags.push('--startup-auto-start');
   if (argv.includes('--auto-flood')) flags.push('--startup-auto-flood');
-  if (createAutomationFlags(ROTP_AUTOMATION_FLAGS).isHeadlessLaunch(argv) && !argv.includes('--sound')) flags.push('--startup-muted');
+  if (isMutedLaunch(argv)) flags.push('--startup-muted');
   const startPage = createAutomationFlags(ROTP_AUTOMATION_FLAGS).flagValue('--start-page', argv);
   if (startPage) flags.push(`--startup-start-page=${startPage}`);
   const frames = createAutomationFlags(ROTP_AUTOMATION_FLAGS).flagValue('--screenshot-frames', argv);
