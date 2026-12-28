@@ -36,6 +36,7 @@ const normalizeSettings = (raw: unknown): StreamViewsSettings => {
     networkKey: isNetworkKey(source.networkKey) ? source.networkKey : '',
     sound: source.sound === 'stream' ? 'stream' : 'computer',
     keepLocalSound: source.keepLocalSound !== false,
+    timing: source.timing === 'fastest' ? 'fastest' : 'in-step',
     routes: routesOf(source.routes),
     scenes: scenesOf(source.scenes),
   };

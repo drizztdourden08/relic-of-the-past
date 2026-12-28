@@ -9,7 +9,7 @@ const createSliceSender = (port: FeedPort): SliceSender => {
     send: (kind, slice) => {
       if (sameSlice(sent.get(kind), slice)) return;
       sent.set(kind, slice);
-      port.postMessage({ kind, slice });
+      port.postMessage({ kind, slice, at: Date.now() });
     },
     forget: (kind) => {
       sent.delete(kind);

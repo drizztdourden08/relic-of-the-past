@@ -2,6 +2,7 @@
 import { FEED_PATH_PREFIX, loopbackHosts } from '@rotp/stream-views';
 import { createClients } from './create-clients';
 import { createFeedStore } from './create-feed-store';
+import { createHolds } from './create-holds';
 import { createNetworkListeners } from './create-network-listeners';
 import { createStatusClock } from './create-status-clock';
 import { openListener } from './open-listener';
@@ -11,7 +12,7 @@ import { statusOf } from './status-of';
 import { watchOf } from './watch-of';
 
 const createStreamServer = (first: ServerConfig, { peerKindOf, onStatus }: ServerDeps): StreamServer => {
-  const live: { config: ServerConfig; feed: FeedPort | null } = { config: first, feed: null };
+  const live: { config: ServerConfig; feed: FeedPort | null; sound: FeedPort | null } = { config: first, feed: null, sound: null };
   const hooks = { clientsChanged: (): void => undefined, report: (): void => undefined };
   const clients = createClients(() => hooks.clientsChanged());
   const store = createFeedStore(clients);
@@ -20,7 +21,9 @@ const createStreamServer = (first: ServerConfig, { peerKindOf, onStatus }: Serve
   const scope = { from: 'this-computer', hosts: loopbackHosts(port) } as const;
   const loopback = openListener({ address: loopbackAddress, port, scope, onState: () => hooks.report() }, state);
   const network = createNetworkListeners(port, state, () => hooks.report());
+  const holds = createHolds(clients, () => live.config.pictureInStep);
   const clock = createStatusClock((seconds) => {
+    holds.tell();
     onStatus(statusOf({ config: live.config, loopback, network: network.open, clients: clients.takeRates(seconds) }));
   });
 
@@ -44,11 +47,23 @@ const createStreamServer = (first: ServerConfig, { peerKindOf, onStatus }: Serve
     clock.tick();
   };
 
+  const acceptSound = (port: FeedPort | null): void => {
+    live.sound?.close();
+    live.sound = port;
+    port?.on('message', ({ data }) => store.take(data));
+    port?.start();
+  };
+
   const acceptFeed = (feed: FeedPort): void => {
     live.feed?.close();
     live.feed = feed;
+    acceptSound(null);
     store.clear();
-    feed.on('message', ({ data }) => store.take(data));
+    feed.on('message', ({ data, ports }) => {
+      const soundPort = ports?.[0];
+      if (soundPort) acceptSound(soundPort);
+      else store.take(data);
+    });
     feed.start();
     feed.postMessage(clients.demand());
   };
@@ -56,6 +71,7 @@ const createStreamServer = (first: ServerConfig, { peerKindOf, onStatus }: Serve
   const close = (): void => {
     clock.stop();
     live.feed?.close();
+    acceptSound(null);
     loopback.close();
     network.close();
   };

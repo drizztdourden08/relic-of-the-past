@@ -1,17 +1,20 @@
 /* @layer bridge-wasm @kind types */
+type GameSoundNode = AudioNode & { readonly bufferSize: number };
+
 interface Sdl2Audio {
   audioContext: AudioContext;
-  scriptProcessorNode: AudioNode;
+  scriptProcessorNode: GameSoundNode;
 }
 
 interface Sdl2ModuleAudio {
   audioContext?: AudioContext;
-  audio?: { scriptProcessorNode?: AudioNode };
+  audio?: { scriptProcessorNode?: GameSoundNode };
 }
 
 interface MasterAudioTarget {
   ctx: AudioContext;
   node: AudioNode;
+  bufferMs: number;
 }
 
 interface MasterRoute {
@@ -19,4 +22,4 @@ interface MasterRoute {
   keepLocal: boolean;
 }
 
-export type { MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };
+export type { GameSoundNode, MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };

@@ -1,8 +1,11 @@
 /* @layer renderer-app @kind constants */
-const FACE_KEYS = ['X', 'Y', 'A', 'B'] as const;
+import type { ControlsPrefs } from '@app/views/ControlsWidget';
+import type { LeastRoom } from '../../stream.type';
 
-const SHOULDER_KEYS = ['L', 'R'] as const;
+const LEAST_ROOM: Readonly<Record<ControlsPrefs['view'], LeastRoom>> = {
+  mapping: { width: 280, height: 160 },
+  controller: { width: 540, height: 330 },
+  compact: { width: 110, height: 58 },
+};
 
-const MIDDLE_KEYS = ['Select', 'Start'] as const;
-
-export { FACE_KEYS, MIDDLE_KEYS, SHOULDER_KEYS };
+export { LEAST_ROOM };

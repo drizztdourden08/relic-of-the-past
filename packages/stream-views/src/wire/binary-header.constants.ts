@@ -13,7 +13,7 @@ const AUDIO_SHAPE = { channels: 2, bitsPerSample: 16, bytesPerSampleFrame: 4 } a
 
 const HEADER_AT = { kind: 0, format: 1, sequence: 4, width: 8, height: 10, bodyBytes: 12, time: 16 } as const;
 
-const AUDIO_HEADER_AT = { kind: 0, format: 1, sequence: 4, sampleRate: 8, sampleFrames: 12, position: 16 } as const;
+const AUDIO_HEADER_AT = { kind: 0, format: 1, sequence: 4, sampleRate: 8, sampleFrames: 12, time: 16 } as const;
 
 const BYTES_PER_PIXEL = 4;
 

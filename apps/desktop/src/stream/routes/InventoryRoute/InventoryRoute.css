@@ -1,0 +1,18 @@
+/* @layer renderer-app @kind style */
+.stream-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+}
+
+.stream-grid__cell[data-held='false'] {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+
+.stream-grid__cell .stream-grid__art {
+  width: 100%;
+  height: 100%;
+}

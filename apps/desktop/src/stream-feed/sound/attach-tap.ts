@@ -1,9 +1,9 @@
 /* @layer renderer-lib @kind logic */
-import { BINARY_HEADER_BYTES } from '@rotp/stream-views';
+import { AUDIO_HEADER_AT } from '@rotp/stream-views';
 import { publicAsset } from '@app/public-asset/public-asset';
-import { TAP_CHUNK_FRAMES, TAP_PROCESSOR, TAP_WORKLET_FILE } from './sound-feed.constants';
-import type { SoundFeedDeps, SoundTap, TapChunk } from './sound-feed.type';
-import { writeSoundPacket } from './write-sound-packet';
+import { GAME_SOUND_LAG, TAP_CHUNK_FRAMES, TAP_PROCESSOR, TAP_WORKLET_FILE } from './sound-feed.constants';
+import type { SoundFeedDeps, SoundTap, TapSource } from './sound-feed.type';
+import { soundHeader } from './sound-header';
 
 const loaded = new WeakMap<AudioContext, Promise<void>>();
 
@@ -13,29 +13,30 @@ const loadTapModule = (context: AudioContext): Promise<void> => {
   return known;
 };
 
-const attachTap = async (context: AudioContext, { post }: SoundFeedDeps): Promise<SoundTap> => {
+const attachTap = async ({ context, bufferMs }: TapSource, { post, handOver }: SoundFeedDeps): Promise<SoundTap> => {
   await loadTapModule(context);
   const node = new AudioWorkletNode(context, TAP_PROCESSOR, {
     numberOfInputs: 1,
     numberOfOutputs: 0,
     channelCount: 2,
     channelCountMode: 'explicit',
-    processorOptions: { headerBytes: BINARY_HEADER_BYTES, chunkFrames: TAP_CHUNK_FRAMES },
+    processorOptions: {
+      header: soundHeader(context.sampleRate, TAP_CHUNK_FRAMES),
+      at: { sequence: AUDIO_HEADER_AT.sequence, time: AUDIO_HEADER_AT.time },
+      chunkFrames: TAP_CHUNK_FRAMES,
+      lagMs: bufferMs * GAME_SOUND_LAG.buffers + GAME_SOUND_LAG.queueMs,
+    },
   });
-  const counter = { sequence: 0 };
-  const send = (packet: ArrayBuffer, sampleFrames: number, position: number): void => {
-    counter.sequence += 1;
-    post(writeSoundPacket(packet, { sequence: counter.sequence, sampleRate: context.sampleRate, sampleFrames, position }));
-  };
+  const { port1, port2 } = new MessageChannel();
+  node.port.postMessage({ out: port1 }, [port1]);
+  handOver(port2);
   const sendPause = (): void => {
-    if (context.state !== 'running') send(new ArrayBuffer(BINARY_HEADER_BYTES), 0, 0);
+    if (context.state !== 'running') post(soundHeader(context.sampleRate, 0));
   };
-  node.port.onmessage = ({ data }: MessageEvent<TapChunk>) => send(data.packet, data.sampleFrames, data.position);
   context.addEventListener('statechange', sendPause);
 
   const detach = (): void => {
     context.removeEventListener('statechange', sendPause);
-    node.port.onmessage = null;
     node.port.postMessage({ stop: true });
     node.port.close();
   };

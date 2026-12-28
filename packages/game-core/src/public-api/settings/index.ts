@@ -3,6 +3,7 @@ export { SLOT, activeStates } from '../../active-states';
 export type { ActiveState, StateSnapshot } from '../../active-states';
 export { ASPECT_LIMITS, aspectRatioValue } from '../../aspect-ratio';
 export { getMasterAudioTarget, initMasterVolume, resetMasterVolume, resumeAudio, routeMasterOutput, setMasterVolume, suspendAudio } from '../../audio-volume';
+export type { MasterAudioTarget } from '../../audio-volume';
 export { DEFAULT_ZELDA3_INI } from '../../config.constants';
 export { darkRoomLightWordOf } from '../../dark-room-lights';
 export { createEdgeGlowRenderer } from '../../edge-glow';

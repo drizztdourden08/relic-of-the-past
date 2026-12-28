@@ -1,6 +1,6 @@
 /* @layer shared-config @kind constants */
 import type { RouteDef } from './route.type';
-import { BACKGROUND, ROWS, SCALE } from './route-options.constants';
+import { BACKGROUND, CONTROLS_OPTIONS, ROWS, SCALE } from './route-options.constants';
 
 const PICTURE = { frames: true, sound: false, size: 'picture', options: [SCALE, BACKGROUND] } as const;
 
@@ -26,22 +26,24 @@ const STREAM_ROUTES: readonly RouteDef[] = [
     ],
   },
   {
-    id: 'timer', path: '/timer', ...QUIET, needs: ['timer'], size: { width: 420, height: 300 },
-    options: [{ key: 'clock', kind: 'switch', initial: true }, { key: 'rows', kind: 'number', min: 0, max: 20, initial: 6 }, BACKGROUND],
+    id: 'timer', path: '/timer', ...QUIET, needs: ['timer', 'look'], size: { width: 440, height: 340 },
+    options: [
+      { key: 'clock', kind: 'choice', values: ['real', 'game'], initial: 'real' }, { key: 'rows', kind: 'number', min: 0, max: 20, initial: 6 },
+      BACKGROUND,
+    ],
   },
+  { id: 'run', path: '/run', ...QUIET, needs: ['timer', 'run', 'look'], size: { width: 440, height: 480 }, options: [BACKGROUND] },
+  { id: 'seed', path: '/seed', ...QUIET, needs: ['seed', 'look'], size: { width: 440, height: 340 }, options: [BACKGROUND] },
   {
-    id: 'checks', path: '/checks', ...QUIET, needs: ['tracker'], size: { width: 420, height: 330 },
-    options: [ROWS, { key: 'group', kind: 'choice', values: ['none', 'area'], initial: 'none' }, BACKGROUND],
+    id: 'checks', path: '/checks', ...QUIET, needs: ['tracker', 'look'], size: { width: 440, height: 400 },
+    options: [{ key: 'rows', kind: 'number', min: 0, max: 20, initial: 3 }, { key: 'areas', kind: 'switch', initial: true }, BACKGROUND],
   },
   {
     id: 'inventory', path: '/inventory', ...QUIET, needs: ['tracker'], size: { width: 420, height: 300 },
-    options: [{ key: 'columns', kind: 'number', min: 4, max: 12, initial: 8 }, BACKGROUND],
+    options: [{ key: 'columns', kind: 'number', min: 0, max: 20, initial: 0 }, BACKGROUND],
   },
-  { id: 'items', path: '/items', ...QUIET, needs: ['notices'], size: CARD, options: [ROWS, BACKGROUND] },
-  {
-    id: 'controls', path: '/controls', ...QUIET, needs: ['input'], size: { width: 420, height: 160 },
-    options: [{ key: 'style', kind: 'choice', values: ['pad', 'flat'], initial: 'pad' }, BACKGROUND],
-  },
+  { id: 'items', path: '/items', ...QUIET, needs: ['notices', 'look'], size: CARD, options: [ROWS, BACKGROUND] },
+  { id: 'controls', path: '/controls', ...QUIET, needs: ['input', 'mapping', 'look'], size: { width: 480, height: 300 }, options: CONTROLS_OPTIONS },
   { id: 'music', path: '/music', ...QUIET, needs: ['music'], size: { width: 420, height: 90 }, options: [BACKGROUND] },
   { id: 'sound', path: '/sound', frames: false, sound: true, needs: [], size: { width: 16, height: 16 }, options: [] },
 ];

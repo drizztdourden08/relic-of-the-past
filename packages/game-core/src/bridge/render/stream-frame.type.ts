@@ -9,6 +9,7 @@ interface StreamPicture {
 
 interface StreamFrame extends StreamPicture {
   inputs: number;
+  song: number;
 }
 
 export type { StreamFrame, StreamPicture };

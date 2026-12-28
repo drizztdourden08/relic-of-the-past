@@ -6,9 +6,9 @@ import type { MenusSlice } from './menus-slice.type';
 import type { NavigationSlice } from './navigation-slice.type';
 import type { OverlaysSlice } from './overlays-slice.type';
 import type { PictureSlice, ViewportSlice } from './picture-slice.type';
-import type { StreamCard, StreamNotice } from './stream-notice.type';
-
-interface SplitRow { label: string; elapsedMs: number | null }
+import type { StreamCardContent, TimerSlice } from './run-slice.type';
+import type { StreamNotice } from './stream-notice.type';
+import type { TrackerSlice } from './tracker-slice.type';
 
 type SessionKind = 'none' | 'local' | 'online' | 'archipelia';
 
@@ -22,11 +22,14 @@ interface StreamSlices {
   look: LookSlice;
   menus: MenusSlice;
   navigation: NavigationSlice;
-  timer: { elapsedMs: number; running: boolean; readAt: number; splits: readonly SplitRow[] };
-  tracker: { items: readonly string[]; taken: number; total: number; cards: readonly StreamCard[] };
-  input: { pressed: readonly string[] };
+  timer: TimerSlice;
+  run: { card: StreamCardContent | null };
+  seed: { card: StreamCardContent | null };
+  tracker: TrackerSlice;
+  input: { live: object };
+  mapping: { setup: object };
   music: { title: string | null; pack: string | null };
   session: { kind: SessionKind; seedLabel: string | null };
 }
 
-export type { SessionKind, SplitRow, StreamSlices };
+export type { SessionKind, StreamSlices };

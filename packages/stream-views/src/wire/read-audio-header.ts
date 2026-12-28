@@ -13,7 +13,7 @@ const readAudioHeader = (source: DataView): AudioHeader | null => {
     sequence: source.getUint32(AUDIO_HEADER_AT.sequence, true),
     sampleRate,
     sampleFrames,
-    position: source.getFloat64(AUDIO_HEADER_AT.position, true),
+    time: source.getFloat64(AUDIO_HEADER_AT.time, true),
   };
 };
 

@@ -15,7 +15,7 @@ const createFrameTap = (port: FeedPort): FrameTap => {
   };
   const packFrame = createFramePacker();
   const post = (kind: PictureKind, picture: StreamPicture): void => {
-    const packet = packFrame(kind, picture, performance.timeOrigin + performance.now());
+    const packet = packFrame(kind, picture, Date.now());
     port.postMessage(packet);
   };
   const postGlow = (): void => {

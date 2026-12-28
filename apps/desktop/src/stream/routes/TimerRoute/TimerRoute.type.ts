@@ -1,8 +1,14 @@
 /* @layer renderer-app @kind types */
-import type { StreamSlices } from '@rotp/stream-views';
+import type { TimerSlice } from '@rotp/stream-views';
 
-type TimerSlice = StreamSlices['timer'];
+type RunViewStatus = TimerSlice['status'];
 
-interface TimerClockProps { timer: TimerSlice }
+interface TimerBoardProps {
+  timer: TimerSlice;
+  clock: 'real' | 'game';
+  rows: number;
+}
 
-export type { TimerClockProps, TimerSlice };
+type TimerDigitsProps = Omit<TimerBoardProps, 'rows'>;
+
+export type { RunViewStatus, TimerBoardProps, TimerDigitsProps };

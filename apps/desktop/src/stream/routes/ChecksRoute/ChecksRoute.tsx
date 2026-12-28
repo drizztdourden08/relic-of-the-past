@@ -1,48 +1,34 @@
 /* @layer renderer-app @kind component */
 import { useMemo } from 'react';
-import { useT } from '@drizztdourden08/brock-react';
-import { Box, ProgressBar, Text } from '@drizztdourden08/tessera/primitives';
-import { CheckCard } from '@app/compounds/ChecksTracker';
-import '@app/views/CheckToasts/CheckToasts.css';
+import { Box } from '@drizztdourden08/tessera/primitives';
+import { WholePage } from '../../parts/WholePage';
 import { useStreamStore } from '../../store/useStreamStore';
-import { GROUP_BY_AREA, NO_CARDS } from '../../stream.constants';
+import { NO_AREAS, NO_CARDS } from '../../stream.constants';
 import type { RoutePageProps } from '../../stream.type';
-import { groupChecks } from './behavior/group-checks';
+import { lastChecks } from './behavior/last-checks';
+import { leastRoom } from './behavior/least-room';
+import { AreaList } from './sub-components/AreaList';
+import { CountBar } from './sub-components/CountBar';
+import { LastChecks } from './sub-components/LastChecks';
+import './ChecksRoute.css';
 
 const ChecksRoute = ({ options }: RoutePageProps) => {
-  const cards = useStreamStore((s) => s.slices.tracker?.cards) ?? NO_CARDS;
-  const taken = useStreamStore((s) => s.slices.tracker?.taken) ?? 0;
-  const total = useStreamStore((s) => s.slices.tracker?.total) ?? 0;
-  const t = useT();
+  const tracker = useStreamStore((s) => s.slices.tracker);
+  const cards = tracker?.cards ?? NO_CARDS;
   const rows = Number(options.rows);
-  const byArea = options.group === GROUP_BY_AREA;
-  const groups = useMemo(() => groupChecks(cards, rows, byArea), [cards, rows, byArea]);
+  const found = useMemo(() => lastChecks(cards, rows), [cards, rows]);
+  const withAreas = options.areas !== false;
+  const least = useMemo(() => leastRoom(rows, withAreas), [rows, withAreas]);
+  if (!tracker) return null;
 
   return (
-    <Box className="stream-list">
-      {total > 0 && (
-        <Box className="stream-list__count">
-          <ProgressBar
-            value={taken}
-            max={total}
-            tone="secondary"
-            label={t('stream-views:route.checks')}
-            showValue
-            formatValue={() => `${t('stream-views:route.checks')} ${taken} / ${total}`}
-          />
-        </Box>
-      )}
-      {groups.map(({ place, found }) => (
-        <Box key={`${place ?? ''}:${found[0]?.check.id ?? ''}`} className="stream-list__group">
-          {place !== null && <Text className="stream-list__place">{place}</Text>}
-          {found.map(({ check, item, foreignItem }) => (
-            <Box key={check.id} className="check-toast">
-              <CheckCard check={check} status="completed" item={item} foreignItem={foreignItem} />
-            </Box>
-          ))}
-        </Box>
-      ))}
-    </Box>
+    <WholePage least={least}>
+      <Box className="stream-checks">
+        <CountBar taken={tracker.taken} total={tracker.total} />
+        {withAreas && <AreaList areas={tracker.areas ?? NO_AREAS} />}
+        {found.length > 0 && <LastChecks found={found} />}
+      </Box>
+    </WholePage>
   );
 };
 

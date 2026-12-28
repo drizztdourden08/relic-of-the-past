@@ -1,64 +1,12 @@
 /* @layer renderer-app @kind style */
-.stream-pad {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding: var(--space-md);
+.stream-whole .controls-widget {
+  overflow: hidden;
+  scrollbar-gutter: auto;
 }
 
-.stream-pad__center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
+.stream-whole .controls-widget,
+.stream-whole .controls-stage,
+.stream-whole .compact-input {
+  box-sizing: border-box;
+  padding: var(--space-2xs);
 }
-
-.stream-pad__cross {
-  height: 80%;
-}
-
-.stream-pad__middle,
-.stream-pad__shoulders {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-.stream-pad__face {
-  display: grid;
-  grid-template-columns: repeat(3, var(--size-32));
-  grid-template-rows: repeat(3, var(--size-32));
-}
-
-.stream-pad__key {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--size-32);
-  height: var(--size-32);
-  padding: 0 var(--space-xs);
-  border: var(--border-width-thin) solid var(--c-border-strong);
-  border-radius: var(--radius-round);
-  background: var(--c-surface);
-  color: var(--c-text-dim);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.stream-pad[data-style='flat'] .stream-pad__key {
-  border-radius: var(--radius-sm);
-  background: transparent;
-}
-
-.stream-pad__key[data-pressed] {
-  background: var(--c-primary);
-  border-color: var(--c-primary);
-  color: var(--c-bg);
-}
-
-.stream-pad__key[data-at='X'] { grid-area: 1 / 2; }
-.stream-pad__key[data-at='Y'] { grid-area: 2 / 1; }
-.stream-pad__key[data-at='A'] { grid-area: 2 / 3; }
-.stream-pad__key[data-at='B'] { grid-area: 3 / 2; }

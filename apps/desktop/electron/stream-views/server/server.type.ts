@@ -17,11 +17,12 @@ interface ServerConfig {
   networkKey: string | null;
   networkAddresses: readonly NetworkAddress[];
   soundLabel: string;
+  pictureInStep: boolean;
 }
 
 interface FeedPort {
   postMessage: (message: unknown) => void;
-  on: (event: 'message', listener: (event: { data: unknown }) => void) => unknown;
+  on: (event: 'message', listener: (event: { data: unknown; ports?: FeedPort[] }) => void) => unknown;
   start: () => void;
   close: () => void;
 }
@@ -55,6 +56,7 @@ interface Client extends Watch {
   sentBytes: number;
   pending: Buffer;
   soundReport: SoundReport | null;
+  hold: number | null;
 }
 
 interface ListenerState { listening: boolean; refused: ListenRefusal | null }

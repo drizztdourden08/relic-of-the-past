@@ -11,7 +11,10 @@ import type { SoundSettings, Stop, StreamFeedDeps, StreamFeedRun } from './strea
 const startStreamFeed = ({ port, sound }: StreamFeedDeps): StreamFeedRun => {
   const sender = createSliceSender(port);
   const frames = createFrameTap(port);
-  const soundFeed = createSoundFeed({ post: (packet) => port.postMessage(packet) });
+  const soundFeed = createSoundFeed({
+    post: (packet) => port.postMessage(packet),
+    handOver: (soundPort) => port.postMessage({ sound: true }, [soundPort]),
+  });
   const stopItems = itemBook.watch(() => undefined);
   const live = new Map<SliceKind, Stop>();
   const state: { demand: Demand; sound: SoundSettings } = { demand: NO_DEMAND, sound };

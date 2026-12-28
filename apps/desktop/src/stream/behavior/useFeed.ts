@@ -5,6 +5,7 @@ import { useDialogStore } from '@app/stores/dialog-store';
 import { connectFeed } from '../feed/connect-feed';
 import { feedUrl } from '../feed/feed-url';
 import { frameHub } from '../feed/frame-hub';
+import { holdLine } from '../feed/hold-line';
 import { takeBinary } from '../feed/take-binary';
 import { takeText } from '../feed/take-text';
 import { useStreamStore } from '../store/useStreamStore';
@@ -17,6 +18,7 @@ const useFeed = (): void => {
       useStreamStore.getState().goAway();
       useDialogStore.getState()._setFrame(INACTIVE_FRAME);
       frameHub.clear();
+      holdLine.clear();
     };
     const onLive = (live: boolean): void => {
       useStreamStore.getState().setLive(live);

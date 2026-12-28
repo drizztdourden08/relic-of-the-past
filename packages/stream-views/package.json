@@ -12,6 +12,7 @@
   "dependencies": {
     "@rotp/game-core": "workspace:*",
     "@rotp/game-data": "workspace:*",
-    "@rotp/hud": "workspace:*"
+    "@rotp/hud": "workspace:*",
+    "@rotp/run-record": "workspace:*"
   }
 }

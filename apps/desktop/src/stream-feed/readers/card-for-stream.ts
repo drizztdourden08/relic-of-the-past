@@ -1,0 +1,32 @@
+/* @layer renderer-lib @kind logic */
+import type { StreamCardContent } from '@rotp/stream-views';
+import type { RunRecord, SeedCardFacts } from '@rotp/run-record';
+import { streamerModeOn } from '@app/hooks/streamer-mode-on';
+import { gameI18n } from '@app/shell/game-locale';
+import { runCardWords } from '@app/views/RunCardDialog/RunCardDialog.constants';
+import type { CardFace } from '@app/views/RunCardDialog/RunCardDialog.type';
+import { cardOf } from '@app/views/RunCardDialog/behavior/card-of';
+import { SEED_MASK } from '../stream-feed.constants';
+
+interface CardParts {
+  run: RunRecord | null;
+  seed: SeedCardFacts | null;
+  face: CardFace;
+}
+
+const withoutSeed = (card: StreamCardContent, { seed, seedCode }: { seed: string; seedCode: string }): StreamCardContent => ({
+  ...card,
+  title: null,
+  facts: card.facts.map((fact) => ([seed, seedCode].includes(fact.label) ? { ...fact, value: SEED_MASK } : fact)),
+  code: card.codeLabel === seedCode ? SEED_MASK : card.code,
+});
+
+const cardForStream = (parts: CardParts): StreamCardContent | null => {
+  const words = runCardWords(gameI18n.t);
+  const card = cardOf({ ...parts, words, text: gameI18n.text });
+  if (card === null) return null;
+  const still = { ...card, clock: null };
+  return streamerModeOn() ? withoutSeed(still, words) : still;
+};
+
+export { cardForStream };

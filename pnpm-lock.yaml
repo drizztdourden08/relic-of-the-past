@@ -1043,6 +1043,9 @@ importers:
       '@rotp/hud':
         specifier: workspace:*
         version: link:../hud
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
 
   tooling/analyze:
     dependencies:

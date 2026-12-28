@@ -3,7 +3,7 @@ import type { RouteOption } from './route.type';
 
 const TRANSPARENT = 'transparent';
 
-const NAME_SHAPE = /^[\w-]{0,64}$/;
+const NAME_SHAPE = /^[\w:-]{0,64}$/;
 
 const COLOR_SHAPE = /^(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
@@ -19,4 +19,20 @@ const SCALE: RouteOption = { key: 'scale', kind: 'number', min: 0, max: 8, initi
 
 const ROWS: RouteOption = { key: 'rows', kind: 'number', min: 1, max: 20, initial: 5 };
 
-export { BACKGROUND, COLOR_SHAPE, NAME_SHAPE, PICTURE_SIZE_FALLBACK, ROWS, SCALE, SWITCH_WORDS, TRANSPARENT };
+const DRAWN = { key: 'view', is: ['controller', 'compact'] } as const;
+
+const ON_CONTROLLER = { key: 'view', is: ['controller'] } as const;
+
+const ON_COMPACT = { key: 'view', is: ['compact'] } as const;
+
+const CONTROLS_OPTIONS: readonly RouteOption[] = [
+  { key: 'view', kind: 'choice', values: ['mapping', 'controller', 'compact'], initial: 'controller' },
+  { key: 'device', kind: 'name', initial: 'active', when: DRAWN },
+  { key: 'names', kind: 'switch', initial: false, when: ON_CONTROLLER },
+  { key: 'keyboard', kind: 'choice', values: ['used', 'full'], initial: 'used', when: ON_CONTROLLER },
+  { key: 'shown', kind: 'choice', values: ['pressed', 'all'], initial: 'all', when: ON_COMPACT },
+  { key: 'line', kind: 'choice', values: ['column', 'row', 'grid'], initial: 'grid', when: ON_COMPACT },
+  BACKGROUND,
+];
+
+export { BACKGROUND, COLOR_SHAPE, CONTROLS_OPTIONS, NAME_SHAPE, PICTURE_SIZE_FALLBACK, ROWS, SCALE, SWITCH_WORDS, TRANSPARENT };

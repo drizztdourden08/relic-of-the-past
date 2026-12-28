@@ -20,6 +20,7 @@ const wasmStreamFrame = (): StreamFrame | null =>
       height,
       serial,
       inputs: field(STREAM_FRAME_AT.inputs),
+      song: field(STREAM_FRAME_AT.song),
     };
   });
 

@@ -7,7 +7,8 @@ const readSoundPacket = (packet) => {
   const sampleFrames = view.getUint32(HEADER_AT.sampleFrames, true);
   const isAudio = view.getUint8(HEADER_AT.kind) === AUDIO_KIND && view.getUint8(HEADER_AT.format) === 0;
   const fits = packet.byteLength === HEADER_BYTES + sampleFrames * BYTES_PER_SAMPLE_FRAME;
-  return isAudio && fits && sampleRate > 0 ? { sampleRate, sampleFrames } : null;
+  const time = view.getFloat64(HEADER_AT.time, true);
+  return isAudio && fits && sampleRate > 0 ? { sampleRate, sampleFrames, time } : null;
 };
 
 export { readSoundPacket };

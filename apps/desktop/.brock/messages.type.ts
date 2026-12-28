@@ -10680,6 +10680,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'stream-views:sound.stream': Record<never, never>;
     'stream-views:sound.both': Record<never, never>;
     'stream-views:sound.note': Record<never, never>;
+    'stream-views:timing.label': Record<never, never>;
+    'stream-views:timing.in-step': Record<never, never>;
+    'stream-views:timing.fastest': Record<never, never>;
+    'stream-views:timing.note': Record<never, never>;
     'stream-views:pages-open': { count: number };
     'stream-views:from.this-computer': Record<never, never>;
     'stream-views:from.network': Record<never, never>;
@@ -10718,6 +10722,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'stream-views:preview.route-off': Record<never, never>;
     'stream-views:preview.sound': Record<never, never>;
     'stream-views:preview.sound-off': Record<never, never>;
+    'stream-views:note.timer': Record<never, never>;
+    'stream-views:note.seed': Record<never, never>;
+    'stream-views:note.music': Record<never, never>;
     'stream-views:address.label': Record<never, never>;
     'stream-views:address.copy': Record<never, never>;
     'stream-views:address.none': Record<never, never>;
@@ -10748,16 +10755,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'stream-views:option.layout.app': Record<never, never>;
     'stream-views:option.max': Record<never, never>;
     'stream-views:option.seconds': Record<never, never>;
-    'stream-views:option.clock': Record<never, never>;
     'stream-views:option.rows': Record<never, never>;
-    'stream-views:option.name': Record<never, never>;
-    'stream-views:option.group': Record<never, never>;
-    'stream-views:option.group.none': Record<never, never>;
-    'stream-views:option.group.area': Record<never, never>;
+    'stream-views:option.areas': Record<never, never>;
     'stream-views:option.columns': Record<never, never>;
-    'stream-views:option.style': Record<never, never>;
-    'stream-views:option.style.pad': Record<never, never>;
-    'stream-views:option.style.flat': Record<never, never>;
     'views-bug-report-recordings:title': Record<never, never>;
     'views-bug-report-recordings:showSent': Record<never, never>;
     'views-bug-report-recordings:empty.new': Record<never, never>;

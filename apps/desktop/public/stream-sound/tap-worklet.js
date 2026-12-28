@@ -4,36 +4,56 @@ const CHANNELS = 2;
 
 const RENDER_QUANTUM_FRAMES = 128;
 
+const MS_PER_SECOND = 1000;
+
+const CLOCK_CREEP_MS = 0.002;
+
+const CLOCK_JUMP_MS = 100;
+
 const toSample = (value) => Math.round(Math.max(-1, Math.min(1, value)) * FULL_SCALE);
 
 class StreamTap extends AudioWorkletProcessor {
-  constructor({ processorOptions: { headerBytes, chunkFrames } }) {
+  constructor({ processorOptions: { header, at, chunkFrames, lagMs } }) {
     super();
-    this.headerBytes = headerBytes;
+    this.at = at;
+    this.lagMs = lagMs;
     this.chunkFrames = chunkFrames;
-    this.position = 0;
-    this.isStopped = false;
-    this.port.onmessage = ({ data }) => {
-      if (data.stop) this.isStopped = true;
-    };
-    this.startChunk();
-  }
-
-  startChunk() {
-    this.packet = new ArrayBuffer(this.headerBytes + this.chunkFrames * CHANNELS * Int16Array.BYTES_PER_ELEMENT);
-    this.samples = new Int16Array(this.packet, this.headerBytes);
+    this.packet = new ArrayBuffer(header.byteLength + chunkFrames * CHANNELS * Int16Array.BYTES_PER_ELEMENT);
+    new Uint8Array(this.packet).set(new Uint8Array(header));
+    this.head = new DataView(this.packet, 0, header.byteLength);
+    this.samples = new Int16Array(this.packet, header.byteLength);
     this.filled = 0;
+    this.sequence = 0;
+    this.epoch = Number.POSITIVE_INFINITY;
+    this.out = null;
+    this.isStopped = false;
+    this.port.onmessage = ({ data }) => this.obey(data);
   }
 
-  sendChunk() {
-    const { packet, chunkFrames } = this;
-    this.port.postMessage({ packet, position: this.position, sampleFrames: chunkFrames }, [packet]);
-    this.position += chunkFrames;
-    this.startChunk();
+  obey({ out, stop }) {
+    if (out) this.out = out;
+    if (!stop) return;
+    this.isStopped = true;
+    this.out?.close();
+    this.out = null;
+  }
+
+  followClock() {
+    const now = Date.now() - (currentFrame / sampleRate) * MS_PER_SECOND;
+    this.epoch = now - this.epoch > CLOCK_JUMP_MS ? now : Math.min(this.epoch + CLOCK_CREEP_MS, now);
+  }
+
+  sendChunk(endFrame) {
+    this.sequence += 1;
+    this.head.setUint32(this.at.sequence, this.sequence, true);
+    this.head.setFloat64(this.at.time, this.epoch + ((endFrame - this.chunkFrames) / sampleRate) * MS_PER_SECOND - this.lagMs, true);
+    this.out?.postMessage(this.packet);
+    this.filled = 0;
   }
 
   process([input]) {
     if (this.isStopped) return false;
+    this.followClock();
     const left = input[0];
     const right = input[1] ?? left;
     const frames = left?.length ?? RENDER_QUANTUM_FRAMES;
@@ -41,7 +61,7 @@ class StreamTap extends AudioWorkletProcessor {
       this.samples[this.filled * CHANNELS] = left ? toSample(left[frame]) : 0;
       this.samples[this.filled * CHANNELS + 1] = right ? toSample(right[frame]) : 0;
       this.filled += 1;
-      if (this.filled === this.chunkFrames) this.sendChunk();
+      if (this.filled === this.chunkFrames) this.sendChunk(currentFrame + frame + 1);
     }
     return true;
   }

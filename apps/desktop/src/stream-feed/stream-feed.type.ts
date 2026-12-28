@@ -14,7 +14,7 @@ interface Pulse {
 }
 
 interface FeedPort {
-  postMessage: (message: unknown) => void;
+  postMessage: (message: unknown, transfer?: Transferable[]) => void;
 }
 
 interface SliceSender {

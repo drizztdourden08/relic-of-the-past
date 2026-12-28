@@ -1,4 +1,4 @@
-import { HEADER_BYTES, PLAYER_PROCESSOR, PLAYER_WORKLET_PATH } from './sound-page.constants.js';
+import { HEADER_BYTES, MS_PER_SECOND, PLAYER_PROCESSOR, PLAYER_WORKLET_PATH } from './sound-page.constants.js';
 
 const createPlayer = async ({ sampleRate, targetMs, onReport, onState }) => {
   const context = new AudioContext({ sampleRate, latencyHint: 'interactive' });
@@ -6,16 +6,16 @@ const createPlayer = async ({ sampleRate, targetMs, onReport, onState }) => {
   const node = new AudioWorkletNode(context, PLAYER_PROCESSOR, {
     numberOfInputs: 0,
     outputChannelCount: [2],
-    processorOptions: { targetMs },
+    processorOptions: { targetMs, headerBytes: HEADER_BYTES },
   });
-  node.port.onmessage = ({ data }) => onReport(data);
+  node.port.onmessage = ({ data }) => {
+    const heardMs = (context.outputLatency || context.baseLatency || 0) * MS_PER_SECOND;
+    onReport({ ...data, delayMs: data.delayMs === null ? null : Math.round(data.delayMs + heardMs) });
+  };
   node.connect(context.destination);
   context.onstatechange = () => onState(context.state);
-  onState(context.state);
-
-  const push = (packet, sampleFrames) => {
-    if (context.state === 'running') node.port.postMessage({ packet, offset: HEADER_BYTES, sampleFrames }, [packet]);
-  };
+  const { port1, port2 } = new MessageChannel();
+  node.port.postMessage({ feed: port1 }, [port1]);
 
   const close = () => {
     context.onstatechange = null;
@@ -23,7 +23,7 @@ const createPlayer = async ({ sampleRate, targetMs, onReport, onState }) => {
     return context.close();
   };
 
-  return { sampleRate, push, resume: () => context.resume(), close };
+  return { context, port: port2, resume: () => context.resume(), close };
 };
 
 export { createPlayer };

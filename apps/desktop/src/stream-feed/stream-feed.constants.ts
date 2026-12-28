@@ -4,9 +4,15 @@ import type { Demand, LookFiles, SliceKind } from '@rotp/stream-views';
 import type { NoticeKind } from '@drizztdourden08/brock-randomizer/archipelago';
 
 const SLICE_KINDS: readonly SliceKind[] = [
-  'picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices', 'timer', 'tracker', 'input', 'music', 'session',
+  'picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices', 'timer', 'run', 'seed', 'tracker', 'input', 'mapping', 'music', 'session',
   'look', 'menus', 'navigation',
 ];
+
+const AREA_GROUPING = 'area';
+
+const CLOCK_SLACK_MS = 60;
+
+const SEED_MASK = '******';
 
 const NO_FRAMES = { frames: false, bare: false };
 
@@ -35,6 +41,6 @@ const PNG_TYPE = 'image/png';
 const HIDDEN_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['hintOwn', 'hintOther']);
 
 export {
-  CHECK_NOTICE_KIND, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
-  SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
+  AREA_GROUPING, CHECK_NOTICE_KIND, CLOCK_SLACK_MS, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
+  SEED_MASK, SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
 };

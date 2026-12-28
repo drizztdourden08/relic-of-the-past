@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind types */
 interface SoundFeedDeps {
   post: (packet: ArrayBuffer) => void;
+  handOver: (port: MessagePort) => void;
 }
 
 interface SoundWant {
@@ -13,10 +14,9 @@ interface SoundFeed {
   stop: () => void;
 }
 
-interface TapChunk {
-  packet: ArrayBuffer;
-  position: number;
-  sampleFrames: number;
+interface TapSource {
+  context: AudioContext;
+  bufferMs: number;
 }
 
 interface SoundTap {
@@ -25,4 +25,4 @@ interface SoundTap {
   detach: () => void;
 }
 
-export type { SoundFeed, SoundFeedDeps, SoundTap, SoundWant, TapChunk };
+export type { SoundFeed, SoundFeedDeps, SoundTap, SoundWant, TapSource };

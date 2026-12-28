@@ -21,7 +21,7 @@ interface StreamAddress {
 
 interface NetworkStatus { on: boolean; addresses: readonly StreamAddress[] }
 
-interface SoundReport { underruns: number; bufferedMs: number; driftPpm: number }
+interface SoundReport { underruns: number; bufferedMs: number; driftPpm: number; delayMs: number | null }
 
 interface StreamClient {
   id: number;

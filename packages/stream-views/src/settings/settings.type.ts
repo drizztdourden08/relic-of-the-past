@@ -6,6 +6,8 @@ type StreamAccess = 'this-computer' | 'local-network';
 
 type StreamSound = 'computer' | 'stream';
 
+type PictureTiming = 'in-step' | 'fastest';
+
 interface RouteSettings { on: boolean; options: Record<string, OptionValue> }
 
 interface StreamViewsSettings {
@@ -14,8 +16,9 @@ interface StreamViewsSettings {
   networkKey: string;
   sound: StreamSound;
   keepLocalSound: boolean;
+  timing: PictureTiming;
   routes: Record<RouteId, RouteSettings>;
   scenes: readonly SceneDef[];
 }
 
-export type { RouteSettings, StreamAccess, StreamSound, StreamViewsSettings };
+export type { PictureTiming, RouteSettings, StreamAccess, StreamSound, StreamViewsSettings };

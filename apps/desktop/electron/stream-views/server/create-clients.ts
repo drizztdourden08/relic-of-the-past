@@ -17,7 +17,7 @@ const createClients = (onChange: () => void) => {
 
   const add = (socket: Socket, watch: Watch, { from, preview }: Pick<Client, 'from' | 'preview'>): Client => {
     const client: Client = {
-      ...watch, id: nextId, socket, from, preview, address: socket.remoteAddress ?? '', sentFrames: 0, sentBytes: 0, pending: Buffer.alloc(0), soundReport: null,
+      ...watch, id: nextId, socket, from, preview, address: socket.remoteAddress ?? '', sentFrames: 0, sentBytes: 0, pending: Buffer.alloc(0), soundReport: null, hold: null,
     };
     nextId += 1;
     all.set(client.id, client);

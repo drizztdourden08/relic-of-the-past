@@ -1,13 +1,6 @@
-import { FEED_PATH, KEY_PARAM, RETRY_MS } from './sound-page.constants.js';
+import { RETRY_MS } from './sound-page.constants.js';
 
-const feedUrl = () => {
-  const { protocol, host, search } = window.location;
-  const key = new URLSearchParams(search).get(KEY_PARAM);
-  const query = key === null ? '' : `?${KEY_PARAM}=${encodeURIComponent(key)}`;
-  return `${protocol === 'https:' ? 'wss:' : 'ws:'}//${host}${FEED_PATH}${query}`;
-};
-
-const openFeed = ({ onSetup, onPacket }) => {
+const openFeed = ({ url, onSetup, onPacket }) => {
   const state = { socket: null, wait: RETRY_MS.first };
 
   const takeText = (text) => {
@@ -16,7 +9,7 @@ const openFeed = ({ onSetup, onPacket }) => {
   };
 
   const connect = () => {
-    const socket = new WebSocket(feedUrl());
+    const socket = new WebSocket(url);
     socket.binaryType = 'arraybuffer';
     state.socket = socket;
     socket.onopen = () => {

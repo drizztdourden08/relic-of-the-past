@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind types */
 import type { ComponentType, ReactNode } from 'react';
-import type { FeedMessage, FeedSetup, OptionValue, PictureKind, RouteDef, RouteId, StreamNotice, StreamSlices } from '@rotp/stream-views';
+import type { FeedMessage, FeedSetup, OptionValue, PictureKind, RouteDef, RouteId, StreamCardContent, StreamNotice, StreamSlices } from '@rotp/stream-views';
 
 type StreamSetup = FeedSetup['setup'];
 
@@ -23,6 +23,16 @@ interface FrameShot {
   height: number;
   sequence: number;
   pixels: Uint8ClampedArray<ArrayBuffer>;
+}
+
+interface RunTimes {
+  real: string;
+  game: string;
+}
+
+interface HeldItem {
+  at: number;
+  run: () => void;
 }
 
 interface FeedHandlers {
@@ -51,10 +61,24 @@ interface SizeCanvasProps {
   children: ReactNode;
 }
 
+interface LeastRoom {
+  width: number;
+  height: number;
+}
+
+interface WholePageProps {
+  least: LeastRoom;
+  children: ReactNode;
+}
+
+interface StreamCardProps {
+  card: StreamCardContent;
+}
+
 interface RouteStageProps {
   route: RouteDef;
 }
 
 type RoutePage = ComponentType<RoutePageProps>;
 
-export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, StreamSetup, StreamStore };
+export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, HeldItem, LeastRoom, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, RunTimes, StreamCardProps, StreamSetup, StreamStore, WholePageProps };

@@ -2,6 +2,7 @@
 import type { HudLayout } from '@rotp/hud';
 import type { Translate } from '@app/hud-layout-editing/translate.type';
 import type { OptionValue, RouteDef, RouteOption, ServerFault, RouteId, RouteSettings, ServerStatus, StreamViewsSettings } from '@rotp/stream-views';
+import type { DisplayPad } from '@app/input-display';
 import type { StreamRouteState } from '@app/compounds/StreamRouteRow';
 
 type ServerPhase = 'off' | 'starting' | 'on' | 'error';
@@ -55,6 +56,7 @@ interface PreviewFacts {
 interface ChoiceContext {
   t: Translate;
   layouts: readonly HudLayout[];
+  pads: readonly DisplayPad[];
 }
 
 interface OptionControlProps {
@@ -62,6 +64,7 @@ interface OptionControlProps {
   label: string;
   value: OptionValue;
   layouts: readonly HudLayout[];
+  pads: readonly DisplayPad[];
   onChange: (value: OptionValue) => void;
 }
 

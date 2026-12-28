@@ -1,8 +1,9 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Button, Callout, Stack, Text } from '@drizztdourden08/tessera/primitives';
+import { Button, Callout, Stack } from '@drizztdourden08/tessera/primitives';
 import { FAULT_KEYS } from '../StreamViews.constants';
 import type { StreamPartProps } from '../StreamViews.type';
+import { TimingRow } from './TimingRow';
 
 const StreamNotices = ({ model }: StreamPartProps) => {
   const t = useT();
@@ -23,7 +24,7 @@ const StreamNotices = ({ model }: StreamPartProps) => {
           {t('stream-views:key.note')} {t('stream-views:access.note')}
         </Callout>
       )}
-      {soundAsked && <Text variant="caption" tone="dim">{t('stream-views:sound.note')}</Text>}
+      {soundAsked && <TimingRow model={model} />}
     </Stack>
   );
 };

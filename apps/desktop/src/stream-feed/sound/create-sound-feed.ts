@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { getMasterAudioTarget, routeMasterOutput, subscribeGameState } from '@rotp/game-core';
+import type { MasterAudioTarget } from '@rotp/game-core';
 import { attachTap } from './attach-tap';
 import { TARGET_RETRY_MS } from './sound-feed.constants';
 import type { SoundFeed, SoundFeedDeps, SoundTap, SoundWant } from './sound-feed.type';
@@ -26,10 +27,10 @@ const createSoundFeed = (deps: SoundFeedDeps): SoundFeed => {
     state.retry = null;
   };
 
-  const attach = async (context: AudioContext): Promise<void> => {
+  const attach = async ({ ctx: context, bufferMs }: MasterAudioTarget): Promise<void> => {
     state.attaching = context;
     try {
-      const tap = await attachTap(context, deps);
+      const tap = await attachTap({ context, bufferMs }, deps);
       if (state.attaching !== context || !state.want.wanted) return tap.detach();
       state.tap = tap;
     } catch {
@@ -51,7 +52,7 @@ const createSoundFeed = (deps: SoundFeedDeps): SoundFeed => {
     }
     if (state.tap && state.tap.context !== target.ctx) release();
     if (state.tap) return routeMasterOutput({ tap: state.tap.node, keepLocal: state.want.keepLocal });
-    if (state.attaching !== target.ctx) void attach(target.ctx).then(sync);
+    if (state.attaching !== target.ctx) void attach(target).then(sync);
     return undefined;
   };
 

@@ -9,7 +9,7 @@ import { privateAddresses } from './private-addresses';
 
 const serverConfigOf = (settings: StreamViewsSettings, deps: HostDeps, spriteFolder: string | null): ServerConfig => {
   const { port, pageRoots, devServer, spritesRoot, allowNetwork, soundLabel } = deps;
-  const { access, networkKey, routes, scenes, sound } = settings;
+  const { access, networkKey, routes, scenes, sound, timing } = settings;
   const networkOn = allowNetwork && access === 'local-network' && isNetworkKey(networkKey);
   return {
     port,
@@ -22,6 +22,7 @@ const serverConfigOf = (settings: StreamViewsSettings, deps: HostDeps, spriteFol
     networkKey: networkOn ? networkKey : null,
     networkAddresses: networkOn ? privateAddresses() : [],
     soundLabel: soundLabel(),
+    pictureInStep: timing === 'in-step',
   };
 };
 

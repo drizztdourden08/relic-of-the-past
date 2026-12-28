@@ -11,6 +11,6 @@ type AudioFormat = (typeof AUDIO_FORMAT)[keyof typeof AUDIO_FORMAT];
 
 interface FrameHeader { kind: PictureKind; format: FrameFormat; sequence: number; width: number; height: number; time: number }
 
-interface AudioHeader { format: AudioFormat; sequence: number; sampleRate: number; sampleFrames: number; position: number }
+interface AudioHeader { format: AudioFormat; sequence: number; sampleRate: number; sampleFrames: number; time: number }
 
 export type { AudioFormat, AudioHeader, BinaryKind, FrameFormat, FrameHeader, PictureKind };

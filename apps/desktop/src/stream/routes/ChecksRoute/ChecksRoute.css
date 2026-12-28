@@ -1,0 +1,110 @@
+/* @layer renderer-app @kind style */
+.stream-checks {
+  --stream-area-row: var(--size-32);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  overflow: hidden;
+  container: stream-checks / inline-size;
+}
+
+.stream-checks__count {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  row-gap: var(--space-xs);
+  align-items: baseline;
+}
+
+.stream-checks__label {
+  color: var(--c-text-dim);
+  font-size: var(--text-lg);
+}
+
+.stream-checks__number {
+  color: var(--c-primary-text);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semi);
+  line-height: 1;
+}
+
+.stream-checks .stream-checks__bar {
+  grid-column: 1 / -1;
+  background: var(--c-border-strong);
+}
+
+.stream-checks__count .stream-checks__bar {
+  height: var(--size-12);
+}
+
+.stream-checks__count[data-started] .progress-bar__fill {
+  min-width: var(--size-6);
+}
+
+.stream-checks__areas {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: repeat(auto-fill, var(--stream-area-row));
+  grid-auto-columns: calc((100% - var(--space-md)) / 2);
+  grid-auto-flow: column;
+  gap: var(--space-2xs) var(--space-md);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+@container stream-checks (max-width: 340px) {
+  .stream-checks__areas {
+    grid-auto-columns: 100%;
+  }
+}
+
+@container stream-checks (min-width: 660px) {
+  .stream-checks__areas {
+    grid-auto-columns: calc((100% - 2 * var(--space-md)) / 3);
+  }
+}
+
+.stream-checks__area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-xs);
+  align-content: center;
+  color: var(--c-text-dim);
+  font-size: var(--text-sm);
+}
+
+.stream-checks__area[data-started] {
+  color: var(--c-text);
+}
+
+.stream-checks__area[data-done] {
+  color: var(--c-success-bright);
+}
+
+.stream-checks__area .stream-checks__bar {
+  height: var(--size-4);
+}
+
+.stream-checks__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stream-checks__last {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stream-checks__last .check-toast {
+  max-width: none;
+}

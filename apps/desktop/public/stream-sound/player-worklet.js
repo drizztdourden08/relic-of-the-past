@@ -20,11 +20,19 @@ const CUSHION_SECONDS = { step: 0.02, most: 0.12, ease: 0.001 };
 
 const MILLION = 1e6;
 
+const MS_PER_SECOND = 1000;
+
+const AWAKE_LEVEL = 1e-7;
+
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
 class StreamPlayer extends AudioWorkletProcessor {
-  constructor({ processorOptions: { targetMs } }) {
+  constructor({ processorOptions: { targetMs, headerBytes } }) {
     super();
+    this.headerBytes = headerBytes;
+    this.endTime = 0;
+    this.delays = { sum: 0, count: 0 };
+    this.delayMs = null;
     this.size = Math.ceil(sampleRate * RING_SECONDS);
     this.ring = [new Float32Array(this.size), new Float32Array(this.size)];
     this.baseFrames = Math.round((targetMs / 1000) * sampleRate);
@@ -41,16 +49,19 @@ class StreamPlayer extends AudioWorkletProcessor {
     this.integral = 0;
     this.underruns = 0;
     this.sinceReport = 0;
-    this.port.onmessage = ({ data }) => this.take(data);
+    this.port.onmessage = ({ data: { feed } }) => {
+      feed.onmessage = ({ data }) => this.take(data);
+    };
   }
 
-  take({ packet, offset, sampleFrames }) {
+  take({ packet, sampleFrames, time }) {
     if (sampleFrames === 0) {
       this.isPaused = true;
       return;
     }
     this.isPaused = false;
-    const samples = new Int16Array(packet, offset, sampleFrames * 2);
+    this.endTime = time + (sampleFrames / sampleRate) * MS_PER_SECOND;
+    const samples = new Int16Array(packet, this.headerBytes, sampleFrames * 2);
     const [left, right] = this.ring;
     for (let frame = 0; frame < sampleFrames; frame += 1) {
       left[this.writeAt] = samples[frame * 2] / FULL_SCALE;
@@ -99,6 +110,8 @@ class StreamPlayer extends AudioWorkletProcessor {
     const isLong = this.buffered > this.targetFrames + this.excessFrames;
     this.render(outputs, ratio, isShort || isLong ? 0 : 1);
     this.buffered -= (Math.floor(this.readAt) - before + this.size) % this.size;
+    this.delays.sum += Date.now() - this.endTime + (this.buffered / sampleRate) * MS_PER_SECOND;
+    this.delays.count += 1;
     if (isShort) this.stall();
     if (isLong) this.skip(this.buffered - this.targetFrames);
   }
@@ -121,7 +134,11 @@ class StreamPlayer extends AudioWorkletProcessor {
     if (this.sinceReport < sampleRate * REPORT_SECONDS) return;
     this.sinceReport = 0;
     this.setCushion(this.cushion - CUSHION_SECONDS.ease);
+    const { sum, count } = this.delays;
+    this.delays = { sum: 0, count: 0 };
+    if (count > 0) this.delayMs = sum / count;
     this.port.postMessage({
+      delayMs: this.delayMs,
       underruns: this.underruns,
       bufferedMs: Math.round((this.smoothFill / sampleRate) * 1000),
       driftPpm: Math.round(this.integral * MILLION),
@@ -136,6 +153,7 @@ class StreamPlayer extends AudioWorkletProcessor {
       this.skip(this.buffered - this.targetFrames);
     }
     if (this.isPlaying) this.play(output);
+    output[0][0] += AWAKE_LEVEL;
     this.report(output[0].length);
     return true;
   }

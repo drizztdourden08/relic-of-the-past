@@ -12,6 +12,7 @@ typedef struct StreamFrameInfo {
   uint32 height;
   uint32 serial;
   uint32 inputs;
+  uint32 song;
 } StreamFrameInfo;
 
 static StreamFrameInfo g_stream_frame;
@@ -22,11 +23,13 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
   g_stream_frame.width = (uint32)width;
   g_stream_frame.height = (uint32)height;
   g_stream_frame.inputs = (uint32)inputs;
+  if ((music_unk1 & 0xf0) != 0xf0) g_stream_frame.song = music_unk1;
   g_stream_frame.serial++;
 }
 
-// Six little-endian uint32: pixels, pitch, width, height, serial, inputs. |serial| is 0 until the
-// first frame is drawn and goes up by one per drawn frame. |inputs| is the pad word that frame ran with.
+// Seven little-endian uint32: pixels, pitch, width, height, serial, inputs, song. |serial| is 0 until
+// the first frame is drawn and goes up by one per drawn frame. |inputs| is the pad word that frame ran
+// with. |song| is the last track number the game chose, 0 for none; a fade command (0xf0 to 0xff) keeps it.
 EMSCRIPTEN_KEEPALIVE
 int WasmStreamFrameInfo(void) {
   return (int)(uintptr_t)&g_stream_frame;
