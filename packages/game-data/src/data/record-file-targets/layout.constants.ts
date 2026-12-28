@@ -40,7 +40,6 @@ const SPLIT_BY_HALF: Readonly<Record<string, readonly string[]>> = {
 
 const PLACELESS = 'interiors/special';
 
-/** The second cartridge's dungeon has no dungeon record. Its rooms are the ones past every room of the base game. */
 const EXTRA_DUNGEON = { firstRoom: 0x200, fileStem: 'four-sword-palace' } as const;
 
 export { AREA_FOLDERS, DUNGEON_FLOORS, EXTRA_DUNGEON, PLACELESS, SPLIT_BY_HALF };
