@@ -18,4 +18,4 @@ type CharacterTargetSpec = Omit<SpriteTargetRecord, 'cells' | 'poses' | 'animati
   animations: ReadonlyArray<readonly CharacterStep[]>;
 };
 
-export type { CharacterCells, CharacterFlip, CharacterPart, CharacterStep, CharacterTargetSpec };
+export type { CharacterCells, CharacterPart, CharacterTargetSpec };

@@ -3,13 +3,13 @@ import type { PosePart, SpriteTargetRecord } from '../types';
 import { characterCells } from './character-cells';
 import type { CharacterPart, CharacterTargetSpec } from './character-target.type';
 
-const partOf = ([cell, x, y, size, flip = '' as const]: CharacterPart): PosePart => ({
+const partOf = ([cell, x, y, size, flip]: CharacterPart): PosePart => ({
   cell,
   x,
   y,
   size,
-  ...(flip.includes('x') ? { flipX: true as const } : {}),
-  ...(flip.includes('y') ? { flipY: true as const } : {}),
+  ...(flip?.includes('x') ? { flipX: true as const } : {}),
+  ...(flip?.includes('y') ? { flipY: true as const } : {}),
 });
 
 const characterTarget = ({ cells, poses, animations, ...character }: CharacterTargetSpec): SpriteTargetRecord => ({

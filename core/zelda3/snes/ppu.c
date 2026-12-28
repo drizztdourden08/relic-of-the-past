@@ -1736,11 +1736,12 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
         int usedCol = oam1 & 0x4000 ? spriteSize - 1 - col : col;
         int usedTile = ((((oam1 & 0xff) >> 4) + (row >> 3)) << 4) | (((oam1 & 0xf) + (usedCol >> 3)) & 0xf);
         const uint16 *addr = &ppu->vram[(objAdr + usedTile * 16 + (row & 0x7)) & 0x7fff];
-        const uint16 *cell = replaceCells == NULL ? NULL : replaceCells[((row >> 3) & 1) * 2 + ((usedCol >> 3) & 1)];
-        if (cell != NULL)
-          addr = cell + (row & 0x7);
-        else
-          addr = GameHook_SoldierHelmetTile(index >> 1, row, usedCol, addr);
+        if (replaceCells != NULL) {
+          const uint16 *cell = replaceCells[((row >> 3) & 1) * 2 + ((usedCol >> 3) & 1)];
+          if (cell != NULL)
+            addr = cell + (row & 0x7);
+        }
+        addr = GameHook_SoldierHelmetTile(index >> 1, row, usedCol, addr);
         uint32 plane = addr[0] | addr[8] << 16;
         // go over each pixel
         int px_left = IntMax(-(col + x + kPpuExtraLeftRight), 0);

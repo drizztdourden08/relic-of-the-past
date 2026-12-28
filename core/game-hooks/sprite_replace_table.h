@@ -53,6 +53,8 @@ const uint16 *ReplaceTable_Cell(int sheet, int tile, const uint16 *targets, int 
 // The same for a tile the game streams into a place of its choice, known by what it shows: |shown| is the
 // tile in VRAM as it stands. Used when no sheet names the tile.
 const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, int count, bool scene, uint16 *target_out);
+// Whether |tile| is one of the pack's own tiles, as the two above return them.
+bool ReplaceTable_HoldsTile(const uint16 *tile);
 // The pack colors of |target| for sprite row |row|: sixteen words, the first unused; or NULL.
 const uint16 *ReplaceTable_Palette(int target, int row, uint8 *flags_out);
 // Whether the pack brings colors for any row of |target|.

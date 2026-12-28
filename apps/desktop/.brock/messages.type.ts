@@ -12429,6 +12429,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:itemPlace.ground': Record<never, never>;
     'views-sprite-studio:itemPlace.held': Record<never, never>;
     'views-sprite-studio:itemPlace.menu': Record<never, never>;
+    'views-sprite-studio:leave.discard': Record<never, never>;
+    'views-sprite-studio:leave.keep': Record<never, never>;
+    'views-sprite-studio:leave.message': { name: string | number };
+    'views-sprite-studio:leave.title': Record<never, never>;
     'views-sprite-studio:mode.picture': Record<never, never>;
     'views-sprite-studio:mode.sheet': Record<never, never>;
     'views-sprite-studio:mode.side': Record<never, never>;

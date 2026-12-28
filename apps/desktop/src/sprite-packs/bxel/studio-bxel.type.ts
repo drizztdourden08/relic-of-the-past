@@ -14,7 +14,7 @@ type StudioBxelHost = {
   takeBack: () => void;
 };
 
-type StudioBxelParams = { romFile: string; packs: readonly StudioPack[]; savePack: (pack: StudioPack) => Promise<void> };
+type StudioBxelParams = { romFile: string; packs: readonly StudioPack[]; savePack: (pack: StudioPack) => Promise<boolean> };
 
 type BxelSession = {
   folder: string;

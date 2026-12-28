@@ -212,6 +212,11 @@ const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, 
   return NULL;
 }
 
+bool ReplaceTable_HoldsTile(const uint16 *tile) {
+  const uint8 *at = (const uint8 *)tile;
+  return s_blob != NULL && at >= s_cells && at < s_palettes;
+}
+
 const uint16 *ReplaceTable_Palette(int target, int row, uint8 *flags_out) {
   for (int i = 0; i < s_palette_count; i++) {
     const uint8 *entry = s_palettes + i * kTable_PaletteBytes;
