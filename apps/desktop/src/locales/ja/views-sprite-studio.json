@@ -61,6 +61,8 @@
   "detail.noteItem": "1枚の絵がどこでもそのアイテムを表します。メニュー、HUD、頭の上、宝箱、地面のすべてです。アイテムを使っている間は、ゲームの絵のまま表示されます。",
   "detail.noteSprite": "置き換えても、大きさ、ポーズ、タイミングはゲームのままです。変わるのは絵と色だけです。",
   "detail.palettes": "{count, plural, other {#パレット}}",
+  "detail.partOf": "持ち主",
+  "detail.parts": "別に描かれる物",
   "detail.pictures": "描き直したタイル",
   "detail.picturesOf": "{total}個のうち{changed}個",
   "detail.poses": "絵",

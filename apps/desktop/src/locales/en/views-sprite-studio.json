@@ -61,6 +61,8 @@
   "detail.noteItem": "One picture stands for the item everywhere: in the menu, in the HUD, over your head, from a chest and on the ground. While you use the item it still looks as the game draws it.",
   "detail.noteSprite": "A replacement keeps the size, the poses and the timing of the game. Only the pictures and the colors change.",
   "detail.palettes": "{count, plural, one {# palette} other {# palettes}}",
+  "detail.partOf": "Belongs to",
+  "detail.parts": "Drawn apart",
   "detail.pictures": "Tiles redrawn",
   "detail.picturesOf": "{changed} of {total}",
   "detail.poses": "Pictures",

@@ -61,6 +61,8 @@
   "detail.noteItem": "Una sola imagen representa el objeto en todas partes: en el menú, en el HUD, sobre tu cabeza, al salir de un cofre y en el suelo. Mientras usas el objeto, se sigue viendo como lo dibuja el juego.",
   "detail.noteSprite": "Un reemplazo mantiene el tamaño, las poses y el ritmo del juego. Solo cambian las imágenes y los colores.",
   "detail.palettes": "{count, plural, one {# paleta} other {# paletas}}",
+  "detail.partOf": "Pertenece a",
+  "detail.parts": "Dibujado aparte",
   "detail.pictures": "Mosaicos redibujados",
   "detail.picturesOf": "{changed} de {total}",
   "detail.poses": "Imágenes",

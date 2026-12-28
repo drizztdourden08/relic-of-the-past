@@ -24,6 +24,8 @@ type StudioEntry = {
   target: SpriteTargetRecord | null;
 };
 
+type EntryFamily = { owners: StudioEntry[]; parts: StudioEntry[] };
+
 type EntryTab = 'all' | 'people' | 'animals' | 'enemies' | 'bosses' | 'things' | 'items' | 'buildings';
 
 type StudioRegion = { id: string; name: string };
@@ -42,7 +44,7 @@ interface SpriteStudioProps {
 }
 
 export type {
-  BuildingArt, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ScenePlace, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
+  BuildingArt, EntryFamily, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ScenePlace, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
   StudioBxelFollow, StudioBxelHost, StudioCells, StudioColors, StudioDialog, StudioEntry, StudioEntryKind, StudioExportRequest,
   StudioPack, StudioPackageRequest, StudioPreview, StudioRegion, StudioReplacement,
 };

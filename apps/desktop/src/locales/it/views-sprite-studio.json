@@ -61,6 +61,8 @@
   "detail.noteItem": "Una sola immagine rappresenta l'oggetto ovunque: nel menu, nell'HUD, sopra la tua testa, da un forziere e a terra. Mentre usi l'oggetto, resta come lo disegna il gioco.",
   "detail.noteSprite": "Una sostituzione mantiene misura, pose e tempi del gioco. Cambiano solo le immagini e i colori.",
   "detail.palettes": "{count, plural, one {# tavolozza} other {# tavolozze}}",
+  "detail.partOf": "Appartiene a",
+  "detail.parts": "Disegnato a parte",
   "detail.pictures": "Tessere ridisegnate",
   "detail.picturesOf": "{changed} di {total}",
   "detail.poses": "Immagini",

@@ -61,6 +61,8 @@
   "detail.noteItem": "Uma única imagem representa o item em todo lugar: no menu, no HUD, sobre a sua cabeça, ao sair de um baú e no chão. Enquanto você usa o item, ele continua como o jogo o desenha.",
   "detail.noteSprite": "Uma substituição mantém o tamanho, as poses e o ritmo do jogo. Só as imagens e as cores mudam.",
   "detail.palettes": "{count, plural, one {# paleta} other {# paletas}}",
+  "detail.partOf": "Pertence a",
+  "detail.parts": "Desenhado à parte",
   "detail.pictures": "Blocos redesenhados",
   "detail.picturesOf": "{changed} de {total}",
   "detail.poses": "Imagens",

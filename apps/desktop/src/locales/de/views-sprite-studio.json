@@ -61,6 +61,8 @@
   "detail.noteItem": "Ein Bild steht überall für den Gegenstand: im Menü, im HUD, über deinem Kopf, aus einer Truhe und am Boden. Während du ihn benutzt, sieht er weiter so aus, wie das Spiel ihn zeichnet.",
   "detail.noteSprite": "Ein Ersatz behält Größe, Posen und Tempo des Spiels. Nur die Bilder und die Farben ändern sich.",
   "detail.palettes": "{count, plural, one {# Palette} other {# Paletten}}",
+  "detail.partOf": "Gehört zu",
+  "detail.parts": "Einzeln gezeichnet",
   "detail.pictures": "Neu gezeichnete Kacheln",
   "detail.picturesOf": "{changed} von {total}",
   "detail.poses": "Bilder",

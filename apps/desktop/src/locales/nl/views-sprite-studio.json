@@ -61,6 +61,8 @@
   "detail.noteItem": "Eén plaatje staat overal voor het voorwerp: in het menu, in de HUD, boven je hoofd, uit een kist en op de grond. Terwijl je het voorwerp gebruikt, blijft het zoals het spel het tekent.",
   "detail.noteSprite": "Een vervanging houdt de maat, de houdingen en het tempo van het spel. Alleen de afbeeldingen en de kleuren veranderen.",
   "detail.palettes": "{count, plural, one {# palet} other {# paletten}}",
+  "detail.partOf": "Hoort bij",
+  "detail.parts": "Apart getekend",
   "detail.pictures": "Opnieuw getekende tegels",
   "detail.picturesOf": "{changed} van {total}",
   "detail.poses": "Afbeeldingen",

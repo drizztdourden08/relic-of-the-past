@@ -61,6 +61,8 @@
   "detail.noteItem": "Jeden obrazek przedstawia przedmiot wszędzie: w menu, w HUD, nad twoją głową, ze skrzyni i na ziemi. Gdy używasz przedmiotu, nadal wygląda tak, jak rysuje go gra.",
   "detail.noteSprite": "Zamiana zachowuje rozmiar, pozy i tempo z gry. Zmieniają się tylko obrazy i kolory.",
   "detail.palettes": "{count, plural, one {# paleta} few {# palety} many {# palet} other {# palet}}",
+  "detail.partOf": "Należy do",
+  "detail.parts": "Rysowane osobno",
   "detail.pictures": "Przerysowane kafelki",
   "detail.picturesOf": "{changed} z {total}",
   "detail.poses": "Obrazy",

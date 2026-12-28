@@ -61,6 +61,8 @@
   "detail.noteItem": "En bild står för föremålet överallt: i menyn, i HUD, över ditt huvud, ur en kista och på marken. Medan du använder föremålet ser det ut som spelet ritar det.",
   "detail.noteSprite": "En ersättning behåller spelets storlek, poser och takt. Bara bilderna och färgerna ändras.",
   "detail.palettes": "{count, plural, one {# palett} other {# paletter}}",
+  "detail.partOf": "Hör till",
+  "detail.parts": "Ritas för sig",
   "detail.pictures": "Omritade rutor",
   "detail.picturesOf": "{changed} av {total}",
   "detail.poses": "Bilder",

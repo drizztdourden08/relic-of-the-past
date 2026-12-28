@@ -61,6 +61,8 @@
   "detail.noteItem": "Une seule image représente l'objet partout : dans le menu, dans le HUD, au-dessus de votre tête, à la sortie d'un coffre et au sol. Pendant que vous l'utilisez, l'objet garde le dessin du jeu.",
   "detail.noteSprite": "Un remplacement garde la taille, les poses et le rythme du jeu. Seules les images et les couleurs changent.",
   "detail.palettes": "{count, plural, one {# palette} other {# palettes}}",
+  "detail.partOf": "Appartient à",
+  "detail.parts": "Dessiné à part",
   "detail.pictures": "Tuiles redessinées",
   "detail.picturesOf": "{changed} sur {total}",
   "detail.poses": "Images",

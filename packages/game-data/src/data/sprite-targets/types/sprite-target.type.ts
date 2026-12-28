@@ -16,6 +16,7 @@ type SpriteTargetRecord = {
   id: SpriteTargetId;
   name: string;
   kind: SpriteTargetKind;
+  partOf?: readonly SpriteTargetId[];
   cast: TargetCast[];
   cells: TargetCell[];
   palettes: TargetPalette[];
