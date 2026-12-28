@@ -17,7 +17,7 @@ const STREAM_ROUTES: readonly RouteDef[] = [
     id: 'hud', path: '/hud', ...QUIET, needs: ['picture', 'hud', 'look'], size: 'picture',
     options: [{ key: 'layout', kind: 'name', initial: '' }, SCALE, BACKGROUND],
   },
-  { id: 'dialog', path: '/dialog', ...QUIET, needs: ['dialog', 'look'], size: { width: 1024, height: 320 }, options: [SCALE, BACKGROUND] },
+  { id: 'dialog', path: '/dialog', ...QUIET, needs: ['dialog', 'look'], size: { width: 1024, height: 336 }, options: [SCALE, BACKGROUND] },
   {
     id: 'notices', path: '/notices', ...QUIET, needs: ['notices', 'look'], size: { width: 640, height: 240 },
     options: [

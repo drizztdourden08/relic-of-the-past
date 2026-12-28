@@ -7,6 +7,7 @@ import { NO_IDS } from '../../stream.constants';
 import type { RoutePageProps } from '../../stream.type';
 import { FACE_KEYS, MIDDLE_KEYS, SHOULDER_KEYS } from './ControlsRoute.constants';
 import { PadKeys } from './sub-components/PadKeys';
+import './ControlsRoute.css';
 
 const ControlsRoute = ({ options }: RoutePageProps) => {
   const held = useStreamStore((s) => s.slices.input?.pressed) ?? NO_IDS;
