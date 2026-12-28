@@ -1,28 +1,23 @@
 /* @layer shared-game @kind logic */
 import { KEY_DROP_LOCATIONS } from '../../world/scope-tables';
+import { classTally } from './class-tally';
 import { countClassOf } from './count-class-of';
+import type { ItemKey } from '../../world/item-ids';
 import type { LocationKey } from '../../world/location-key';
 import type { ReceiptCount, ReceiptCountOf, ReceiptCountSource } from './receipt-counts.type';
 
 const receiptCountsOf = (source: ReceiptCountSource): ReceiptCountOf => {
-  const { locations, keyDropShuffle, completed, triforceRequired } = source;
-  const classByLocation = new Map<LocationKey, string>();
-  const totals = new Map<string, number>();
-  const found = new Map<string, number>();
-  for (const [where, item] of Object.entries(locations)) {
-    const location = where as LocationKey;
-    if (!keyDropShuffle && KEY_DROP_LOCATIONS.has(location)) continue;
-    const countClass = countClassOf(item);
-    if (countClass === undefined) continue;
-    classByLocation.set(location, countClass);
-    totals.set(countClass, (totals.get(countClass) ?? 0) + 1);
-    if (completed.has(location)) found.set(countClass, (found.get(countClass) ?? 0) + 1);
-  }
+  const { locations, keyDropShuffle, completed, triforceRequired, ownItems, gifts = [] } = source;
+  const placed = Object.entries(locations) as [LocationKey, ItemKey][];
+  const here = new Map(placed.filter(([where]) => keyDropShuffle || !KEY_DROP_LOCATIONS.has(where)));
+  const totals = classTally(ownItems ?? here.values());
+  const found = classTally([...[...here].filter(([where]) => completed.has(where)).map(([, item]) => item), ...gifts]);
   return (location) => {
-    const countClass = classByLocation.get(location);
+    const item = here.get(location);
+    const countClass = item === undefined ? undefined : countClassOf(item);
     if (countClass === undefined) return undefined;
-    const others = (found.get(countClass) ?? 0) - (completed.has(location) ? 1 : 0);
-    const count: ReceiptCount = { ordinal: others + 1, total: totals.get(countClass) ?? 0 };
+    const ordinal = (found.get(countClass) ?? 0) + (completed.has(location) ? 0 : 1);
+    const count: ReceiptCount = { ordinal, total: Math.max(totals.get(countClass) ?? 0, ordinal) };
     return countClass === 'triforce' && triforceRequired !== undefined ? { ...count, required: triforceRequired } : count;
   };
 };

@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind logic */
 import { POLL_INTERVAL_MS } from '@drizztdourden08/brock-randomizer/session';
 import { firedLocations } from '@rotp/randomizer';
+import { announceGifts } from '@app/game/randomizer-client/server-gifts';
 import { syncCountedLocations } from '@app/game/randomizer-client/saved-locations';
 import { getCompletedChecks } from '@app/game/tracker';
 import type { RandomizerGame } from '@drizztdourden08/brock-randomizer';
@@ -14,6 +15,7 @@ const rotpPoll: NonNullable<RandomizerGame['poll']> = {
   },
   beforePoll: () => {
     syncCountedLocations();
+    announceGifts();
   },
 };
 
