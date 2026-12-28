@@ -63,6 +63,9 @@ enum {
   kGbaAssetAltarSword,  // kGbaPalaceAltarSword: The sword on a boss room's altar: its two pieces (0x08175098), their eight tiles, and the four swords' colour rows (0x083BF978).
   kGbaAssetShieldShop,  // kGbaPalaceShieldShop: The shop that sells an eaten mirror shield back: room byte, three shelf items, then per sale its item, price, highest shield allowed, item given, three text words and five drawn parts of five bytes.
   kGbaAssetEntrancePalace,  // kGbaPalaceEntrancePalace: The palace byte of the dungeon's entrance record on the cartridge, one byte.
+  kGbaAssetQuestRooms,  // kGbaAlttpQuestRooms: Base rooms the riddle quest adds a person to: room id words, then one sprite list per room in the engine format.
+  kGbaAssetLumberjack,  // kGbaAlttpLumberjack: The riddle quest giver: his record, his sprite tiles (tile number then 32 bytes each), the basket picture.
+  kGbaAssetHurricaneSpin,  // kGbaAlttpHurricaneSpin: The sword technique the riddle quest teaches: last climbing charge count, chime count, sparkle frame mask, release count, first and last step that take the button, restart step, sword frames, three magic costs, four pushes by facing, straight and diagonal speed, slowed speed on the ground and on stairs.
   kGbaAlttpAssetCount,
 };
 // clang-format on

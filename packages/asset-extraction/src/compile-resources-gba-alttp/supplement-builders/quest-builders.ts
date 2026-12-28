@@ -1,6 +1,12 @@
 /* @layer shared-asset-extraction @kind logic */
-import { extractNameCards, extractPalaceNameCard, extractRiddleQuest } from '../../sources/gba-alttp';
+import {
+  extractHurricaneSpin, extractLumberjack, extractNameCards, extractPalaceNameCard, extractQuestRooms,
+  extractRiddleQuest,
+} from '../../sources/gba-alttp';
 import { serializeGatekeeper } from '../serialize-gatekeeper';
+import { serializeHurricaneSpin } from '../serialize-hurricane-spin';
+import { serializeLumberjack } from '../serialize-lumberjack';
+import { serializeQuestRoom } from '../serialize-quest-room';
 import { wordsToBuffer } from '../words-to-buffer';
 import type { SupplementBuilders, SupplementContext } from './supplement-builders.type';
 
@@ -17,6 +23,23 @@ const questBuilders = (context: SupplementContext): SupplementBuilders => {
         wordsToBuffer(Uint16Array.from(quest.promptTexts)),
       ]);
     },
+    kGbaAlttpQuestRooms: () => {
+      const rooms = extractQuestRooms(rom);
+      assets.addPacked('kGbaAlttpQuestRooms', [
+        wordsToBuffer(Uint16Array.from(rooms.map(({ room }) => room))),
+        ...rooms.map(serializeQuestRoom),
+      ]);
+    },
+    kGbaAlttpLumberjack: () => {
+      const lumberjack = extractLumberjack(rom);
+      assets.addPacked('kGbaAlttpLumberjack', [
+        Buffer.from(serializeLumberjack(lumberjack)),
+        Buffer.concat(lumberjack.tiles.map(({ tile, snes4bpp }) => Buffer.concat([Buffer.from([tile]), snes4bpp]))),
+        lumberjack.basketPicture,
+      ]);
+    },
+    kGbaAlttpHurricaneSpin: () =>
+      assets.addUint8('kGbaAlttpHurricaneSpin', serializeHurricaneSpin(extractHurricaneSpin(rom))),
   };
 };
 

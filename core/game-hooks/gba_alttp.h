@@ -31,9 +31,25 @@ void GameHook_BankSaveLoad(int sram_offset);
 void GameHook_BankSaveErase(int slot);
 void GameHook_BankSaveCopy(int to_slot, int from_slot);
 /* The dungeon's own per-file flags, kept with the bank. Always clear without the extra dungeon. */
-enum { kGbaPalaceFlagGatePaid = 1, kGbaPalaceFlagMirrorShieldEaten = 0x8000 };
+enum {
+  kGbaPalaceFlagGatePaid = 1,
+  /* The riddle quest's reward was taught on this file. */
+  kGbaPalaceFlagTechnique = 2,
+  /* A shield eater kept the mirror shield; the shield shop sells it back. */
+  kGbaPalaceFlagMirrorShieldEaten = 4,
+  /* Four-bit fields of the same word: the riddle the quest stands at, and what the basket
+     holds. The cartridge does not save the basket's content, so neither does the port. */
+  kGbaPalaceFieldRiddle = 4,
+  kGbaPalaceFieldBasket = 8,
+  /* What a spin attack under way is doing. It ends with the spin, so it is not saved. */
+  kGbaPalaceFieldSpin = 12,
+  kGbaPalaceFieldMask = 0xf,
+  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
+};
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
+int GbaAlttp_PalaceFileField(int shift);
+void GbaAlttp_SetPalaceFileField(int shift, int value);
 void GbaAlttp_SanitizeSaveBank(void);
 void GbaAlttp_PatchTransAuxStaging(void);
 void GbaAlttp_PinCameraBounds(void);
@@ -234,6 +250,25 @@ void GbaAlttp_ServeDialogueText(MemBlk *text);
 // dungeon. Each returns false, having done nothing, everywhere else.
 bool GbaAlttp_GatekeeperPrep(int k);
 bool GbaAlttp_GatekeeperMain(int k);
+
+// The riddle quest: a sprite the quest's riddle names is caught with the net and offered for
+// the basket. True when the sprite's own routine must not run this frame. Does nothing
+// without the extra dungeon.
+bool GbaAlttp_RiddleCatch(int k);
+
+// The sword technique the riddle quest teaches. Each does nothing, and the two that answer
+// return false, without the extra dungeon or on a file that has not learned it.
+// The sword held: charges on past the spin attack's count.
+void GbaAlttp_HurricaneCharge(void);
+// A charged sword let go: notes whether the charge went past the second chime.
+void GbaAlttp_HurricaneRelease(void);
+// The spin broken off by a hit.
+void GbaAlttp_HurricaneStop(void);
+// One frame of the spin. True when it moved Link itself, so the spin's own standing frame
+// must not run.
+bool GbaAlttp_HurricaneMove(void);
+// The spin's last step. True when one more turn was bought, so the spin must not end.
+bool GbaAlttp_HurricaneAgain(void);
 
 // Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
 void GbaAlttp_ShowNameCard(void);

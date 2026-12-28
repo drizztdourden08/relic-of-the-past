@@ -33,7 +33,6 @@ enum {
   kTextWords = 12,
   kPartBytes = 20,
   kPartSize = 5,
-  kMaxParts = 4,
   kOfferText = 0,
   kRefuseText = 1,
   kThanksText = 3,
@@ -83,23 +82,6 @@ bool GbaAlttpGatekeeperOffer(uint16 *entry, int *named_price, int *asked_price) 
   return true;
 }
 
-static void Draw(int k, const uint8 *record) {
-  DrawMultipleData parts[kMaxParts];
-  int count = record[kPartCountByte] < kMaxParts ? record[kPartCountByte] : kMaxParts;
-  if (count == 0)
-    return;
-  for (int i = 0; i < count; i++) {
-    const uint8 *part = record + kPartBytes + i * kPartSize;
-    parts[i].x = (int8)part[0];
-    parts[i].y = (int8)part[1];
-    parts[i].char_flags = (uint16)(part[2] | part[3] << 8);
-    parts[i].ext = part[4];
-  }
-  PrepOamCoordsRet info;
-  Sprite_DrawMultiplePlayerDeferred(k, parts, count, &info);
-  SpriteDraw_Shadow(k, &info);
-}
-
 static void Answer(int k, const uint8 *record) {
   if (choice_in_multiselect_box != 0 || !PayPrice(Price(record))) {
     Sprite_ShowMessageUnconditional(TextOf(record, kRefuseText));
@@ -111,35 +93,28 @@ static void Answer(int k, const uint8 *record) {
 }
 
 bool GbaAlttp_GatekeeperPrep(int k) {
+  if (GbaAlttpLumberjackPrep(k))
+    return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)
     return false;
-  const uint8 *property = record + kPropertyBytes;
-  sprite_flags2[k] = property[0];
-  sprite_health[k] = property[1];
-  sprite_bump_damage[k] = property[2];
-  sprite_flags3[k] = property[3];
-  sprite_oam_flags[k] = property[3] & 0xf;
-  sprite_flags4[k] = property[4];
-  sprite_flags[k] = property[5];
-  sprite_flags5[k] = property[6];
-  sprite_defl_bits[k] = property[7];
   // Paid on this file, he is gone for good. Reached from inside the dungeon he is gone too:
   // the player stands north of his spot.
   if (GbaAlttp_PalaceFileFlag(kGbaPalaceFlagGatePaid) || (int16)(Sprite_GetY(k) - link_y_coord) > 0) {
     sprite_state[k] = 0;
     return true;
   }
-  sprite_ignore_projectile[k]++;
-  Sprite_SetX(k, Sprite_GetX(k) + record[kNudgeByte]);
+  GbaAlttpPersonPrep(k, record + kPropertyBytes, record[kNudgeByte]);
   return true;
 }
 
 bool GbaAlttp_GatekeeperMain(int k) {
+  if (GbaAlttpLumberjackMain(k))
+    return true;
   const uint8 *record = Gatekeeper();
   if (record == NULL)
     return false;
-  Draw(k, record);
+  GbaAlttpPersonDraw(k, record + kPartBytes, record[kPartCountByte]);
   if (Sprite_ReturnIfInactive(k))
     return true;
   Sprite_BehaveAsBarrier(k);
