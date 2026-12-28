@@ -4,10 +4,9 @@ import { MAX_PRESS_FRAMES } from '../dev-tools/dev-tools.constants';
 import { USE_FRAMES, USE_IDLE_FRAMES } from './ground-items.constants';
 import { COMMAND_KEYS, COMMANDS_SHAPE, MAX_COMMANDS } from './play-turn.constants';
 import type { ParsedCommand, ParsedCommands, TurnCommand } from './play-turn.type';
+import type { CommandKey, CommandSource } from './parse-commands.type';
 
-type Source = Record<string, unknown>;
-
-const isObject = (value: unknown): value is Source => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isObject = (value: unknown): value is CommandSource => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 const framesOf = (value: unknown): number | undefined =>
   (typeof value === 'number' && Number.isFinite(value) ? Math.min(MAX_PRESS_FRAMES, Math.max(0, Math.trunc(value))) : undefined);
@@ -24,34 +23,42 @@ const waitOf = (value: unknown): TurnCommand | null => {
   return frames === undefined ? null : { kind: 'wait', frames };
 };
 
-const READERS: Readonly<Record<(typeof COMMAND_KEYS)[number], (source: Source) => TurnCommand | null>> = {
-  press: ({ press, frames, then }) => {
-    const buttons = textOf(press);
-    return buttons === undefined
-      ? null
-      : { kind: 'press', buttons, frames: framesOf(frames) ?? PRESS_FRAMES, then: framesOf(then) ?? 0 };
-  },
-  wait: ({ wait }) => waitOf(wait),
-  walkTo: ({ walkTo }) => walkOf(walkTo),
-  use: ({ use, direction, frames, then }) => {
-    const item = textOf(use);
-    return item === undefined ? null : {
-      kind: 'use', item, direction: textOf(direction), frames: framesOf(frames) ?? USE_FRAMES, then: framesOf(then) ?? USE_IDLE_FRAMES,
-    };
-  },
-  action: ({ action, direction, frames, then }) => {
-    const move = textOf(action);
-    return move === undefined
-      ? null
-      : { kind: 'action', action: move, direction: textOf(direction), frames: framesOf(frames), then: framesOf(then) };
-  },
+const pressOf = ({ press, frames, then }: CommandSource): TurnCommand | null => {
+  const buttons = textOf(press);
+  return buttons === undefined
+    ? null
+    : { kind: 'press', buttons, frames: framesOf(frames) ?? PRESS_FRAMES, then: framesOf(then) ?? 0 };
+};
+
+const itemUseOf = ({ use, direction, frames, then }: CommandSource): TurnCommand | null => {
+  const item = textOf(use);
+  return item === undefined ? null : {
+    kind: 'use', item, direction: textOf(direction), frames: framesOf(frames) ?? USE_FRAMES, then: framesOf(then) ?? USE_IDLE_FRAMES,
+  };
+};
+
+const actionOf = ({ action, direction, frames, then }: CommandSource): TurnCommand | null => {
+  const move = textOf(action);
+  return move === undefined
+    ? null
+    : { kind: 'action', action: move, direction: textOf(direction), frames: framesOf(frames), then: framesOf(then) };
+};
+
+const readCommand = (key: CommandKey, source: CommandSource): TurnCommand | null => {
+  switch (key) {
+    case 'press': return pressOf(source);
+    case 'wait': return waitOf(source.wait);
+    case 'walkTo': return walkOf(source.walkTo);
+    case 'use': return itemUseOf(source);
+    case 'action': return actionOf(source);
+  }
 };
 
 const parseOne = (source: unknown): ParsedCommand | null => {
   if (!isObject(source)) return null;
   const [key, ...more] = COMMAND_KEYS.filter((name) => name in source);
   if (key === undefined || more.length > 0) return null;
-  const command = READERS[key](source);
+  const command = readCommand(key, source);
   return command ? { command, source } : null;
 };
 
