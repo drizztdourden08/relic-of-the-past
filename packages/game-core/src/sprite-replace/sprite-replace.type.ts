@@ -7,7 +7,7 @@ type SpriteTableCast = { kind: CastKind; id: number; target: number; subtype?: n
 
 type SpriteTableCell = { target: number; sheet: number; tile: number; pixels: Uint8Array };
 
-type SpriteTableStreamed = { target: number; shown: Uint8Array; pixels: Uint8Array };
+type SpriteTableStreamed = { target: number; shown: Uint8Array; pixels: Uint8Array; notInScenes: boolean };
 
 type SpriteTablePalette = { target: number; row: number; followsGame: boolean; colors: number[] };
 

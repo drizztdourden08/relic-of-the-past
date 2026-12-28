@@ -53,11 +53,28 @@ static int BankFor(int target, int row) {
   return s_bank_count++;
 }
 
+// The targets of |group| that may own an entry on |row|, those with colors for that row first: two persons of
+// one scene may share a tile and differ in the row they wear. In a scene a target with colors for other rows
+// only is left out, because the entry is somebody else's. Returns how many.
+static int Wearers(const ReplaceGroup *group, int row, uint16 *order) {
+  int count = 0;
+  uint8 flags;
+  for (int i = 0; i < group->count; i++)
+    if (ReplaceTable_Palette(group->targets[i], row, &flags) != NULL) order[count++] = group->targets[i];
+  for (int i = 0; i < group->count; i++) {
+    if (ReplaceTable_Palette(group->targets[i], row, &flags) != NULL) continue;
+    if (!group->scene || !ReplaceTable_HasColors(group->targets[i])) order[count++] = group->targets[i];
+  }
+  return count;
+}
+
 // Fills slot |i|'s cells from the group that drew it. Returns the target it draws, or kNoTarget.
 static int SlotCells(Ppu *ppu, const ReplaceGroup *group, int i) {
   int oam1 = ppu->oam[i * 2 + 1], target = kNoTarget;
   bool large = (ppu->oam[0x100 + (i >> 3)] >> ((i & 7) * 2 + 1)) & 1;
   const uint8 *sheets = &sprite_gfx_subset_0;
+  uint16 order[kReplaceGroupTargets];
+  int wearers = Wearers(group, (oam1 >> 9) & 7, order);
   int page = (oam1 & 0x100) ? ppu->objTileAdr2 : ppu->objTileAdr1;
   for (int q = 0; q < 4; q++) {
     ppu->oamReplaceCell[i][q] = NULL;
@@ -72,11 +89,11 @@ static int SlotCells(Ppu *ppu, const ReplaceGroup *group, int i) {
       tile = (step >> 3) | (step & 1);
     }
     uint16 found = kNoTarget, one = (uint16)target;
-    const uint16 *targets = target == kNoTarget ? group->targets : &one;
-    int count = target == kNoTarget ? group->count : 1;
+    const uint16 *targets = target == kNoTarget ? order : &one;
+    int count = target == kNoTarget ? wearers : 1;
     const uint16 *cell = ReplaceTable_Cell(sheet, tile, targets, count, &found);
     if (cell == NULL && !group->item)
-      cell = ReplaceTable_Streamed(&ppu->vram[(page + (chr << 4)) & 0x7fff], targets, count, &found);
+      cell = ReplaceTable_Streamed(&ppu->vram[(page + (chr << 4)) & 0x7fff], targets, count, group->scene, &found);
     if (cell == NULL) continue;
     ppu->oamReplaceCell[i][q] = cell;
     target = found;

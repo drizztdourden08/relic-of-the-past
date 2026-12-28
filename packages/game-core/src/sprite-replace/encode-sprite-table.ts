@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import {
   CAST_ANY_PLACE, CAST_ANY_SUBTYPE, CAST_KIND_CODES, CAST_WHERE, ICON_CELLS_AT, ICON_COLORS_AT, PALETTE_FOLLOWS_GAME, SPRITE_TABLE_BYTES,
-  SPRITE_TABLE_MAGIC, SPRITE_TABLE_VERSION,
+  SPRITE_TABLE_MAGIC, SPRITE_TABLE_VERSION, STREAMED_NOT_IN_SCENES,
 } from './sprite-replace.constants';
 import type {
   SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTableStreamed,
@@ -28,8 +28,10 @@ const writeCell = (bytes: Uint8Array, at: number, cell: SpriteTableCell): void =
   bytes.set(cell.pixels, at + 4);
 };
 
-const writeStreamed = (bytes: Uint8Array, at: number, { target, shown, pixels }: SpriteTableStreamed): void => {
-  new DataView(bytes.buffer).setUint16(at, target, true);
+const writeStreamed = (bytes: Uint8Array, at: number, { target, shown, pixels, notInScenes }: SpriteTableStreamed): void => {
+  const view = new DataView(bytes.buffer);
+  view.setUint16(at, target, true);
+  view.setUint16(at + 2, notInScenes ? STREAMED_NOT_IN_SCENES : 0, true);
   bytes.set(shown, at + 4);
   bytes.set(pixels, at + 4 + SPRITE_TABLE_BYTES.cellPixels);
 };

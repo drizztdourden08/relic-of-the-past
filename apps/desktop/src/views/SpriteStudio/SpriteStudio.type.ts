@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { ScreenId, SpriteTargetKind, SpriteTargetRecord } from '@rotp/game-data';
+import type { SceneName, ScreenId, SpriteTargetKind, SpriteTargetRecord } from '@rotp/game-data';
 import type {
   PackPreviewResult, PackPreviewSession, SpritePackHost, StudioBuilding, StudioBxelFollow, StudioBxelHost, StudioExportRequest,
   StudioPackageRequest, StudioPreview,
@@ -24,9 +24,13 @@ type StudioEntry = {
   target: SpriteTargetRecord | null;
 };
 
-type EntryTab = 'all' | 'characters' | 'bosses' | 'items' | 'buildings';
+type EntryTab = 'all' | 'people' | 'animals' | 'enemies' | 'bosses' | 'things' | 'items' | 'buildings';
+
+type StudioRegion = { id: string; name: string };
 
 type ItemPlace = 'menu' | 'held' | 'ground';
+
+type ScenePlace = SceneName;
 
 type ShowFilter = 'all' | 'replaced' | 'game';
 
@@ -38,7 +42,7 @@ interface SpriteStudioProps {
 }
 
 export type {
-  BuildingArt, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
+  BuildingArt, EntryTab, ItemPlace, PackPreviewResult, PackPreviewSession, ScenePlace, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding,
   StudioBxelFollow, StudioBxelHost, StudioCells, StudioColors, StudioDialog, StudioEntry, StudioEntryKind, StudioExportRequest,
-  StudioPack, StudioPackageRequest, StudioPreview, StudioReplacement,
+  StudioPack, StudioPackageRequest, StudioPreview, StudioRegion, StudioReplacement,
 };

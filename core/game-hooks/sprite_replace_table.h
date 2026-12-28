@@ -19,6 +19,8 @@ enum {
   kReplaceNoTarget = 0xffff,
   // Palette row flag: the colors take part in the game's fades and flashes.
   kReplacePalette_FollowsGame = 1,
+  // Streamed row flag: the tile is also the player's (his sword and shield), so it is left alone in a scene.
+  kReplaceStreamed_NotInScenes = 1,
   // Targets one cast member can stand for at once: the persons of one sprite type, or a scene of the credits.
   kReplaceGroupTargets = 32,
 };
@@ -28,6 +30,8 @@ typedef struct ReplaceGroup {
   uint8 count;
   // An item's entries: their tiles count from |first_tile|, where its picture was streamed to.
   bool item;
+  // A whole scene of the credits or of the opening story: the player may be among those it draws.
+  bool scene;
   uint8 first_tile;
 } ReplaceGroup;
 
@@ -48,9 +52,11 @@ int ReplaceTable_Cast(int kind, int id, int subtype, uint16 *targets, int max);
 const uint16 *ReplaceTable_Cell(int sheet, int tile, const uint16 *targets, int count, uint16 *target_out);
 // The same for a tile the game streams into a place of its choice, known by what it shows: |shown| is the
 // tile in VRAM as it stands. Used when no sheet names the tile.
-const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, int count, uint16 *target_out);
+const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, int count, bool scene, uint16 *target_out);
 // The pack colors of |target| for sprite row |row|: sixteen words, the first unused; or NULL.
 const uint16 *ReplaceTable_Palette(int target, int row, uint8 *flags_out);
+// Whether the pack brings colors for any row of |target|.
+bool ReplaceTable_HasColors(int target);
 
 // One item picture of the HUD layer: the four tilemap words the game draws the item with, left to right
 // and top to bottom, and what the pack shows in their place.

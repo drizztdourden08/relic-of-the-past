@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind types */
-type RecordKind = 'check' | 'screen' | 'item' | 'place';
+type RecordKind = 'check' | 'screen' | 'item' | 'place' | 'sprite';
 
 type NamedRecord = { readonly id: string; readonly name: string };
 

@@ -10,7 +10,7 @@
 //                     2 an overworld area), place u16 (room or area number, 0xffff any)
 //   cell, 36 bytes:   target u16, sheet u8, tile u8, then the 32 bytes of a 4bpp tile.
 //                     Sorted by sheet, then tile.
-//   streamed, 68 bytes: target u16, zero u16, the 32 bytes of the game's tile, the 32 bytes shown for it.
+//   streamed, 68 bytes: target u16, flags u16, the 32 bytes of the game's tile, the 32 bytes shown for it.
 //                     Sorted by target.
 //   palette, 36 bytes: target u16, row u8, flags u8, then 16 colors (the first unused).
 //   icon, 172 bytes: a ReplaceIcon (sprite_replace_table.h).
@@ -198,11 +198,12 @@ static int FirstStreamedOf(int target) {
   return lo;
 }
 
-const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, int count, uint16 *target_out) {
+const uint16 *ReplaceTable_Streamed(const uint16 *shown, const uint16 *targets, int count, bool scene, uint16 *target_out) {
   for (int t = 0; t < count && s_streamed_count != 0; t++) {
     for (int i = FirstStreamedOf(targets[t]); i < s_streamed_count; i++) {
       const uint8 *row = s_streamed + i * kTable_StreamedBytes;
       if (ReadU16(row) != targets[t]) break;
+      if (scene && (ReadU16(row + 2) & kReplaceStreamed_NotInScenes)) continue;
       if (memcmp(row + 4, shown, kTable_TileBytes) != 0) continue;
       *target_out = targets[t];
       return (const uint16 *)(row + 4 + kTable_TileBytes);
@@ -219,6 +220,12 @@ const uint16 *ReplaceTable_Palette(int target, int row, uint8 *flags_out) {
     return (const uint16 *)(entry + 4);
   }
   return NULL;
+}
+
+bool ReplaceTable_HasColors(int target) {
+  for (int i = 0; i < s_palette_count; i++)
+    if (ReadU16(s_palettes + i * kTable_PaletteBytes) == target) return true;
+  return false;
 }
 
 const ReplaceIcon *ReplaceTable_Icons(int *count_out) {

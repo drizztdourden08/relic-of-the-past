@@ -1,7 +1,7 @@
 /* @layer shared-asset-extraction @kind types */
 type SheetCellSource = { from: 'sheet'; sheet: number; tile: number };
 
-type StreamedCellSource = { from: 'streamed'; sheet: number; tile: number; high?: true };
+type StreamedCellSource = { from: 'streamed'; sheet: number; tile: number; high?: true; playerHasIt?: true };
 
 type ReceiptCellSource = { from: 'receipt'; receiptId: number; tile: number };
 

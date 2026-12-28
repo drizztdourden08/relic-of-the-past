@@ -60,7 +60,7 @@ static int AddGroup(const ReplaceGroup *group) {
 // member's draw is still open (a handler that runs another sprite keeps the outer tag).
 static bool Open(int kind, int id, int subtype) {
   if (!ReplaceTags_GateOpen() || s_open >= 0) return false;
-  ReplaceGroup group = {0};
+  ReplaceGroup group = {.scene = kind == kReplaceCast_Credits || kind == kReplaceCast_Intro};
   group.count = (uint8)ReplaceTable_Cast(kind, id, subtype, group.targets, kReplaceGroupTargets);
   int added = AddGroup(&group);
   if (added < 0) return false;

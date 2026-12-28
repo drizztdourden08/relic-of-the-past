@@ -3,7 +3,7 @@ import type { SpriteTargetRecord } from '../types';
 
 type CharacterCells =
   | { from: 'sheet'; sheet: number; palette: string; tiles: readonly number[] }
-  | { from: 'streamed'; sheet: number; high?: true; palette: string; tiles: readonly number[] }
+  | { from: 'streamed'; sheet: number; high?: true; playerHasIt?: true; palette: string; tiles: readonly number[] }
   | { from: 'common'; palette: string; tiles: readonly number[] };
 
 type CharacterFlip = 'x' | 'y' | 'xy';

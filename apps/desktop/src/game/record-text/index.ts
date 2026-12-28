@@ -9,4 +9,5 @@ export { recordNameMatches } from './record-name-matches';
 export { screenLabel } from './screen-label';
 export { screenName } from './screen-name';
 export { slotLocationText } from './slot-location-text';
+export { spriteName } from './sprite-name';
 export { useActiveNames } from './behavior/useActiveNames';
