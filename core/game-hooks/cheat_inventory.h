@@ -32,6 +32,17 @@ enum {
 // shares BG3 with the message box. Defined in cheat_capacity.c.
 bool CheatConsole_InPlay(void);
 
+// The save byte of a console slot, and the derived state a direct write to it leaves to redo: the
+// gear graphics and palettes, the ability bits, the HUD's item box (cheat_inventory.c).
+uint8 *CheatInventory_Slot(int slot);
+void CheatInventory_AfterSlotWrite(int slot, int value);
+
+// Around a receipt (gift_keep_tier.c): the tiers held before it are put back over a lower one it
+// wrote, while the console's item category is on. |assigned| is a grant that already carries its
+// final item, the console's own or a delivery's.
+void GiftKeepTier_Before(bool assigned);
+void GiftKeepTier_After(void);
+
 // The four dungeon-item families, in the order dungeon_item_ids.h uses for its kind nibble.
 enum {
   kCheatDungeonItem_SmallKey = 0,
