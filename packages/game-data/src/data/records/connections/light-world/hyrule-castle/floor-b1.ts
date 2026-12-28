@@ -206,7 +206,7 @@ const LW_HYRULE_CASTLE_FLOOR_B1_CONNECTIONS: ConnectionRecord[] = [
   },
   {
     id: 'connection-1366',
-    screenId: 'screen-102',
+    screenId: 'screen-105',
     toConnectionId: 'connection-201',
     kind: 'entrance',
     placement: { form: 'area', tiles: [], rect: { x: 0, y: 0, w: 0, h: 0 } },
