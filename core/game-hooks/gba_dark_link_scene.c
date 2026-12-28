@@ -2,6 +2,7 @@
 #include "gba_dark_link_internal.h"
 
 #include "src/ancilla.h"
+#include "src/dungeon.h"
 
 /**
  * The four swords after the last of the four is beaten: the cartridge's routine at 0x08124D04,
@@ -11,8 +12,9 @@
  * ring closes from 0x80 pixels to 0x28. After 0x50 steps the player may walk. Once the player
  * stands in the middle and the ring is at its start, the swords wait 0x20 frames and fly to the
  * player for 0x60 frames. The room flashes white (0x081251D0), the player holds the sword up,
- * and 0x225 frames later the cartridge leaves for its own ending, which the port does not have:
- * the room is marked as beaten (its room word, bit 0x8000) and the player is free again.
+ * and 0x225 frames later the screen goes dark and the cartridge leaves for its own ending
+ * (gba_ending.c). The room is marked as beaten (its room word, bit 0x8000) either way. Where the
+ * ending does not play, GbaAlttp_Ending_PlaysAfterWin says so, the player is free again instead.
  */
 enum {
   kBossBeaten = 0x8000,
@@ -26,6 +28,7 @@ enum {
   kGatherFrames = 0x60, kGatherSpeed = 6, kSpeedUnit = 16,
   kFlashHalf = 0x0f, kFlashEnd = 0x1e, kSceneEnd = 0x225,
   kSound_Gather = 0x4f, kSound_Flash = 0x0f,
+  kEndingMusicAt = 0x32, kMusic_Ending = 33,
 };
 
 enum { kWin_Wait, kWin_Ring, kWin_Hold, kWin_Gather, kWin_Flash };
@@ -98,8 +101,21 @@ static void Flash(int k) {
     GbaDarkLink_Whiten(frames < kFlashHalf ? frames : kFlashEnd - frames);
   if (frames == kFlashHalf)
     link_force_hold_sword_up = 1;
-  if (frames > kSceneEnd)
+  if (frames == kEndingMusicAt && GbaAlttp_Ending_PlaysAfterWin())
+    music_control = kMusic_Ending;
+  if (frames <= kSceneEnd)
+    return;
+  if (!GbaAlttp_Ending_PlaysAfterWin()) {
     EndFight(k);
+    return;
+  }
+  if (INIDISP_copy != 0) {
+    INIDISP_copy--;
+    return;
+  }
+  EndFight(k);
+  Dungeon_FlagRoomData_Quadrants();
+  GbaAlttp_Ending_Start();
 }
 
 static void StartStage(int k, uint8 stage, uint8 timer) {

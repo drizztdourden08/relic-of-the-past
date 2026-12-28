@@ -63,6 +63,8 @@ const hookSrcs = [
   'gba_dark_link_attacks', 'gba_dark_link_charge', 'gba_dark_link_strike', 'gba_dark_link_draw', 'gba_dark_link_scene',
   'gba_dark_link_colours', 'gba_dark_link_swords', 'gba_dark_link_intro',
   'gba_room_object_replay', 'gba_room_tags', 'gba_arrow_pots', 'gba_hurt_pits', 'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_menu_parts','gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
+  'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
+  'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'death_link',
 ].map((f) => h(`${f}.c`));
 

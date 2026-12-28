@@ -70,6 +70,7 @@ enum {
   kGbaAssetMenuParts,  // kGbaPalaceMenuParts: The item menu's panel of the Four Sword in the dungeon: its title's six tiles and the sword's four, as 2bpp tiles (sheet 0x0827C5CC), then three colours of the last sword (0x083BF7DA).
   kGbaAssetBasketPanel,  // kGbaAlttpBasketPanel: The riddle quest's basket in the item menu: its sixteen colours (0x083BF818), then per content a picture of four by four tiles, 32 bytes each (contents 0x0816BBE0).
   kGbaAssetTones,  // kGbaPalaceTones: Sounds of the dungeon no base game sound matches, one entry per sound: cartridge number, panned byte, sample rate word, then signed 16-bit samples.
+  kGbaAssetEnding,  // kGbaPalaceEnding: The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.
   kGbaAlttpAssetCount,
 };
 // clang-format on

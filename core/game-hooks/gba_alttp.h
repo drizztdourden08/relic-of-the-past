@@ -297,4 +297,12 @@ bool GbaAlttp_HurricaneAgain(void);
 // Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
 void GbaAlttp_ShowNameCard(void);
 
+// The cartridge's own ending after the last boss of the extra dungeon (gba_ending.c).
+// PlaysAfterWin is the one place that decides what the win leads to: the ending in a normal
+// file, nothing more in a randomizer file. Run is the credits module's hook; false leaves the
+// frame to the engine.
+bool GbaAlttp_Ending_PlaysAfterWin(void);
+void GbaAlttp_Ending_Start(void);
+bool GbaAlttp_Ending_Run(void);
+
 #endif
