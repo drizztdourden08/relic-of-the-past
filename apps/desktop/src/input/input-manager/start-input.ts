@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind logic */
-import { KEYBOARD_DEFAULT, profileFromPreset, DEVICE_POLL_MS } from '@rotp/input-mapping';
+import { DEVICE_POLL_MS } from '@rotp/input-mapping';
+import { defaultInputProfile } from '../touch-pad/default-input-profile';
 import type { InputManager } from './input-manager';
 import { loadCalibrations } from './load-calibrations';
 import { subscribeControllers } from './subscribe-controllers';
@@ -9,7 +10,7 @@ const startInput = (m: InputManager): void => {
   m.running = true;
 
   if (!m.activeProfile) {
-    m.setProfile(profileFromPreset(KEYBOARD_DEFAULT));
+    m.setProfile(defaultInputProfile());
   }
 
   if (!m.calibrationLoaded) {

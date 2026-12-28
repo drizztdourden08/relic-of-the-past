@@ -1,6 +1,7 @@
 /* @layer renderer-views @kind view */
 import { useT } from '@drizztdourden08/brock-react';
 import { Wizard } from '@drizztdourden08/tessera/composites';
+import { useWizardLayout } from '@app/hooks/useWizardLayout';
 import { STEP_IDS } from './MsuCreateWizard.constants';
 import type { MsuCreateWizardProps } from './MsuCreateWizard.type';
 import { useMsuWizard } from './behavior/useMsuWizard';
@@ -11,6 +12,7 @@ import { SourceStep } from './sub-components/SourceStep';
 const MsuCreateWizard = (props: MsuCreateWizardProps) => {
   const { refresh, isTaken, onCancel, onCreated } = props;
   const t = useT();
+  const layout = useWizardLayout();
   const { wizard, progress } = useMsuWizard({ refresh, isTaken, onCreated });
   const { values, update } = wizard;
 
@@ -26,7 +28,7 @@ const MsuCreateWizard = (props: MsuCreateWizardProps) => {
   })();
 
   return (
-    <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:msu.title')} orientation="vertical" stepperSize="sm" onExit={onCancel}>
+    <Wizard wizard={wizard} busy={wizard.busy} title={t('wizards:msu.title')} {...layout} onExit={onCancel}>
       {body}
     </Wizard>
   );

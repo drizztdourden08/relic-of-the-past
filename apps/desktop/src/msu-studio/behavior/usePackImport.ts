@@ -14,8 +14,7 @@ const usePackImport = (params: PackImportParams) => {
 
   const importMsul = useCallback(async (file: File, desiredName: string): Promise<ActionResult> => {
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const result = await installMsulFile(bytes, desiredName || stemOf(file.name));
+      const result = await installMsulFile(file, desiredName || stemOf(file.name));
       await refresh();
       onImported(result.pack);
       const values = { pack: result.pack, files: result.fileCount, slots: result.trackCount };

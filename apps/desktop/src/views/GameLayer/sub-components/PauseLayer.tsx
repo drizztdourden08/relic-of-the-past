@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind component */
+import { isMobileHost } from '@app/platform/is-mobile-host';
 import { useControllerOverlay } from '../behavior/useControllerOverlay';
 import { useControllerPause } from '../behavior/useControllerPause';
 import { MANUAL_PAUSE_NAME } from '../GameLayer.constants';
@@ -26,7 +27,7 @@ const PauseLayer = (props: PauseLayerProps) => {
     );
   }
 
-  return <PauseMark />;
+  return <PauseMark onResume={isMobileHost() ? overlay.onResume : undefined} />;
 };
 
 export { PauseLayer };

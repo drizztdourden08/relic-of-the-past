@@ -53,6 +53,7 @@ const SpriteManager = (props: SpriteManagerProps) => {
     <ListDetailLayout
       listShowTitle={false}
       listContainers={[{ title: t('data-manager:sprite-manager.title'), content: list }]}
+      onBack={flow.onBack}
       collapsed={flow.listCollapsed}
       onCollapsedChange={flow.setListCollapsed}
       listLabel={t('data-manager:sprite-manager.sprite-manager')}
