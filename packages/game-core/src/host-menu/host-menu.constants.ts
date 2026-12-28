@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind constants */
-import type { GearLadderKind } from '@rotp/game-data';
+import type { HeldLadderKind } from '@rotp/game-data';
 
-const GEAR_KIND_ARG: Record<GearLadderKind, number> = { sword: 0, shield: 1, mail: 2, bow: 3 };
+const GEAR_KIND_ARG: Record<HeldLadderKind, number> = { sword: 0, shield: 1, mail: 2, bow: 3, gloves: 4, boomerang: 5 };
 
 const FIRST_HUD_ITEM = 1;
 const LAST_HUD_ITEM = 24;

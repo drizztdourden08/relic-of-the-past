@@ -1,40 +1,48 @@
 /* @layer renderer-hud @kind hook */
+import { moveCss } from './move-css';
+import { ownMove } from './own-move';
 import { resolveNodeAnimationStyle } from './resolve-node-animation';
-import { useEnterExit } from './useEnterExit';
+import { useLeavingNodes } from './useLeavingNodes';
 import { useMotionClock } from './useMotionClock';
 import { useNodeTransitionCss } from './useNodeTransitionCss';
 import { useReducedMotion } from './useReducedMotion';
 import type { CSSProperties } from 'react';
 import type { PlacedNode } from '@rotp/hud';
-import type { HudNodeMotionResult, MotionInput } from './hud-node-motion.type';
+import type { HudNodeMotionResult, MotionInput, NodeAnimationResult } from './hud-node-motion.type';
 
 const useHudNodeMotion = (input: MotionInput): HudNodeMotionResult => {
-  const { nodes, dataScope, displayScale, clockOverrideMs } = input;
+  const { nodes, dataScope, displayScale, clockOverrideMs, contextOf } = input;
   const reducedMotion = useReducedMotion();
   const hasAnimation = nodes.some((p) => (p.node.animation?.length ?? 0) > 0);
   const nowMs = useMotionClock(hasAnimation && !reducedMotion, clockOverrideMs);
   const transitionCss = useNodeTransitionCss(input);
-  const { renderNodes, enterStyle, exitStyle, transitionCss: enterExitTransitionCss } = useEnterExit(nodes);
+  const leaving = useLeavingNodes(nodes, contextOf, dataScope, reducedMotion);
+  const ghostOf = new Map(leaving.map((ghost) => [ghost.placed, ghost]));
+
+  const animated = ({ node: { animation, style } }: PlacedNode): NodeAnimationResult => resolveNodeAnimationStyle({
+    animations: animation, nowMs, scope: dataScope, reducedMotion, style, displayScale,
+  });
+
+  const contextFor: HudNodeMotionResult['contextFor'] = (placed) => ghostOf.get(placed)?.context ?? contextOf(placed);
 
   const styleFor = (placed: PlacedNode): CSSProperties => {
-    const { css } = resolveNodeAnimationStyle({
-      animations: placed.node.animation, nowMs, scope: dataScope, reducedMotion, style: placed.node.style, displayScale,
-    });
-    const { transform } = { ...enterStyle(placed.id), ...exitStyle(placed.id) };
-    const transition = enterExitTransitionCss(placed.id) ?? transitionCss.get(placed.id);
-    return { ...css, ...(transform ? { transform } : {}), ...(transition ? { transition } : {}) };
+    const transition = transitionCss.get(placed.id);
+    return { ...animated(placed).css, ...(transition ? { transition } : {}) };
   };
 
-  const opacityFor = (placed: PlacedNode): number => {
-    const { opacityMultiplier } = resolveNodeAnimationStyle({
-      animations: placed.node.animation, nowMs, scope: dataScope, reducedMotion, style: placed.node.style, displayScale,
-    });
-    const enterExitOpacity = (enterStyle(placed.id).opacity as number | undefined)
-      ?? (exitStyle(placed.id).opacity as number | undefined);
-    return placed.opacity * opacityMultiplier * (enterExitOpacity ?? 1);
+  const moveFor = (placed: PlacedNode): CSSProperties => {
+    if (reducedMotion) return {};
+    const move = ownMove(placed) ?? contextFor(placed).move;
+    return moveCss(move, ghostOf.has(placed) ? 'exit' : 'enter', placed.rect, { scale: displayScale, scope: dataScope });
   };
 
-  return { renderNodes, styleFor, opacityFor };
+  return {
+    renderNodes: [...nodes, ...leaving.map(({ placed }) => placed)],
+    contextFor,
+    styleFor,
+    moveFor,
+    opacityFor: (placed) => placed.opacity * animated(placed).opacityMultiplier,
+  };
 };
 
 export { useHudNodeMotion };

@@ -9,6 +9,7 @@ interface HudPage {
   title: HudWords;
   icon?: string;
   when?: string;
+  tab?: boolean;
   root?: HudContainer;
   pages?: HudPage[];
   presses?: HudPress[];
@@ -16,9 +17,24 @@ interface HudPage {
 
 interface HudMenuVeil { paint?: Paint; blur?: Value; opacity?: Value }
 
+type HudPanelSide = 'up' | 'down' | 'left' | 'right';
+
+interface HudPanel {
+  id: string;
+  root: HudContainer;
+  when?: string;
+  focus?: boolean;
+  at?: HudPanelSide;
+  gap?: Value;
+  enter?: HudEnterExitTransition;
+  exit?: HudEnterExitTransition;
+  presses?: HudPress[];
+}
+
 interface HudMenu {
   shell: HudContainer;
   pages: HudPage[];
+  panels?: HudPanel[];
   start?: string;
   remember?: boolean;
   roleButtons?: boolean;
@@ -43,4 +59,4 @@ interface HudQuickMenu {
   playHud?: 'keep' | 'hide' | string[];
 }
 
-export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu };
+export type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu };

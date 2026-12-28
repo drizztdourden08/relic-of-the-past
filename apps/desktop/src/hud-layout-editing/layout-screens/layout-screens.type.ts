@@ -29,6 +29,7 @@ interface ScreenRow {
   icon: IconifyIcon;
   slot?: ScreenSlot;
   page?: PagePlace;
+  panel?: number;
 }
 
 interface SettingsTarget { table: HudTableName; path: RootPath }

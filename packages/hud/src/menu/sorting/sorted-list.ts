@@ -12,7 +12,10 @@ const rootsWithin = (pages: readonly HudPage[]): HudContainer[] => (
 );
 
 const sortedList = (ground: MenuGround, name: string): HudList | undefined => (
-  [...openLists(ground), ...rootsWithin(ground.menu.pages).flatMap(listsOf)]
+  [
+    ...openLists(ground),
+    ...[...rootsWithin(ground.menu.pages), ...(ground.menu.panels ?? []).map(({ root }) => root)].flatMap(listsOf),
+  ]
     .find((list) => list.from === name && hasSorts(list))
 );
 

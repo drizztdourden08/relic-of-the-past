@@ -12,6 +12,7 @@ const STARTERS: Partial<Record<HudFieldType, (field: HudField, refs: LayoutRefs)
   node: (_field, refs) => refs.nodes[0]?.id ?? '',
   objects: () => [],
   page: (_field, refs) => refs.pages[0]?.id ?? '',
+  panel: (_field, refs) => refs.panels[0]?.id ?? '',
   paint: (field) => field.default ?? '#ffffff',
   value: (field) => field.default ?? field.min ?? 0,
 };

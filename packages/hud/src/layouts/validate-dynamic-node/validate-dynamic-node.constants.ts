@@ -3,5 +3,6 @@ import { elementKindOf } from '../../schema';
 
 const SWITCH_KEYS = ['type', 'cases', 'otherwise'] as const;
 const REPEAT_FIELDS = elementKindOf('repeat')?.fields ?? [];
+const CONTROLS_FIELDS = elementKindOf('controls')?.fields ?? [];
 
-export { REPEAT_FIELDS, SWITCH_KEYS };
+export { CONTROLS_FIELDS, REPEAT_FIELDS, SWITCH_KEYS };

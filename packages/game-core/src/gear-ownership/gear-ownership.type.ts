@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
-import type { GearLadderKind } from '@rotp/game-data';
+import type { HeldLadderKind } from '@rotp/game-data';
 
-type GearTiers = Record<GearLadderKind, number>;
+type GearTiers = Record<HeldLadderKind, number>;
 
 export type { GearTiers };

@@ -5,7 +5,7 @@ import { hudDataScope } from '@rotp/hud';
 import { getSpritesBase } from '@rotp/game-data';
 import { buildSlotContent } from '@app/hud/slot-content';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
-import { deviceFamilyOf } from '@app/views/HudLayoutView/behavior/device-family';
+import { samplePadOf } from './sample-pads';
 import { SAMPLE_COUNTDOWN, sampleSlotAssignments, sampleSlots, sampleVitals } from './sample-state';
 import { HEALTH_PER_HEART } from './sample-state.constants';
 import type { EditorSampleState, SampleStateArgs } from './sample-state.type';
@@ -13,12 +13,12 @@ import type { EditorSampleState, SampleStateArgs } from './sample-state.type';
 const useSampleState = (args: SampleStateArgs): EditorSampleState => {
   const t = useT();
   const { packId, packs, slots: schemeSlots, preview } = args;
-  const { view, sample, mail, extraArmorPct, values } = preview;
+  const { view, sample, mail, extraArmorPct, values, controller } = preview;
   const { heartMode, showMaxInYellow, countdownStyle } = useHudSettingsStore();
 
   return useMemo(() => {
     const { counters, items, bottles, swordTier, isEmptyHanded } = sample;
-    const slots = schemeSlots.length > 0 ? schemeSlots : sampleSlots(t);
+    const { slots, family, kind } = samplePadOf(controller, schemeSlots.length > 0 ? schemeSlots : sampleSlots(t));
     const content = buildSlotContent({
       slots,
       assignments: sampleSlotAssignments(slots, isEmptyHanded),
@@ -27,7 +27,8 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
       swordTier,
       packId,
       packs,
-      family: deviceFamilyOf(slots),
+      family,
+      kind,
       counts: counters,
     });
 
@@ -50,6 +51,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         },
       },
       filledSlots: content.filledSlots,
+      controls: content.controls,
       hearts: Math.floor(counters.healthCapacity / HEALTH_PER_HEART),
       dataScope: {
         ...hudDataScope(vitals, slots.length, {
@@ -61,7 +63,10 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
       view,
       spritesBase: getSpritesBase(),
     };
-  }, [countdownStyle, extraArmorPct, heartMode, mail, packId, packs, sample, schemeSlots, showMaxInYellow, t, values, view]);
+  }, [
+    controller, countdownStyle, extraArmorPct, heartMode, mail, packId, packs, sample, schemeSlots, showMaxInYellow, t,
+    values, view,
+  ]);
 };
 
 export { useSampleState };

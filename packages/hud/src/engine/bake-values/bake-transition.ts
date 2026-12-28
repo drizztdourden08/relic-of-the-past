@@ -1,4 +1,5 @@
 /* @layer shared-hud @kind logic */
+import { bakeEnterExit } from './bake-enter-exit';
 import { bakeGate } from './bake-gate';
 import { bakeValue } from './bake-value';
 import type { HudTransition } from '../../types/hud-motion';
@@ -11,10 +12,8 @@ const bakeTransition = (transition: HudTransition | undefined, scope: Scope): Hu
     ...transition,
     duration: bakeValue(transition.duration, scope) as Value,
     ...(transition.when !== undefined ? { when: bakeGate(transition.when, scope) } : {}),
-    ...(transition.enter
-      ? { enter: { ...transition.enter, duration: bakeValue(transition.enter.duration, scope) as Value } } : {}),
-    ...(transition.exit
-      ? { exit: { ...transition.exit, duration: bakeValue(transition.exit.duration, scope) as Value } } : {}),
+    ...(transition.enter ? { enter: bakeEnterExit(transition.enter, scope) } : {}),
+    ...(transition.exit ? { exit: bakeEnterExit(transition.exit, scope) } : {}),
   };
 };
 

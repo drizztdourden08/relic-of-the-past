@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind logic */
+import { mapControlNodes } from '@rotp/hud';
 import type { HudElementSpec, HudNode, HudSwitchCase } from '@rotp/hud';
 
 const visitElementSpec = (spec: HudElementSpec, visit: (node: HudNode) => HudNode | null): HudElementSpec => {
@@ -6,6 +7,7 @@ const visitElementSpec = (spec: HudElementSpec, visit: (node: HudNode) => HudNod
     const child = visit(spec.child);
     return child ? { ...spec, child } : spec;
   }
+  if (spec.type === 'controls') return mapControlNodes(spec, visit);
   if (spec.type === 'switch') {
     const cases = spec.cases
       .map((c): HudSwitchCase | null => { const node = visit(c.node); return node ? { ...c, node } : null; })

@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { Size } from '@rotp/hud';
+import type { PreviewController } from '../sample-pads';
 import type { SAMPLE_HUD } from '../sample-state';
 
 type PreviewStateId = 'game' | 'full' | 'low' | 'no-magic' | 'twenty' | 'all-items' | 'no-items' | 'menu';
@@ -46,6 +47,8 @@ interface EditorPreview {
   setMail: (mail: number) => void;
   extraArmorPct: number;
   setExtraArmorPct: (percent: number) => void;
+  controller: PreviewController;
+  setController: (controller: PreviewController) => void;
 }
 
 export type { EditorPreview, PreviewSample, PreviewShape, PreviewState, PreviewStateId, PreviewStates };

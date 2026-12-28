@@ -1,8 +1,11 @@
 /* @layer shared-hud @kind barrel */
+export { HUD_ART, isHudArt } from './art';
+export { HUD_CONTROLLER_KINDS, sampleControls } from './controllers';
+export { rupeePicture } from './rupees';
 export {
-  HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES, HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES,
-  hudDataScope, hudMenuNamesFor, hudOwnedScope, hudSideScope, hudSlotScope, hudVariableNamesFor, isHudScopeExtra,
-  isHudVariableName, suggestVariableName,
+  HUD_CONTROL_VARIABLES, HUD_ENTRY_TEXTS, HUD_ENTRY_VARIABLES, HUD_MENU_TEXTS, HUD_MENU_VARIABLES,
+  HUD_NOTICE_TEXTS, HUD_SCOPE_EXTRAS, HUD_VARIABLES, hudControlScope, hudDataScope, hudMenuNamesFor, hudOwnedScope,
+  hudSideScope, hudSlotScope, hudVariableNamesFor, isHudScopeExtra, isHudVariableName, suggestVariableName,
 } from './variables';
 export type {
   HudCountdownSource, HudMenuNames, HudOwnedSource, HudSlotSource, HudVariableDef, HudVitalsSource,

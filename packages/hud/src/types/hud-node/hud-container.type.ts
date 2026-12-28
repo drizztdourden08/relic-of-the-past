@@ -7,11 +7,13 @@ interface HudGap { x?: Value; y?: Value }
 
 interface HudGuide { show: boolean; color: string }
 
+type HudScroll = 'x' | 'y' | 'round-x' | 'round-y';
+
 interface HudContainerBase extends HudBox {
   kind: 'container';
   gap?: HudGap;
   guide?: HudGuide;
-  scroll?: 'x' | 'y';
+  scroll?: HudScroll;
   children: HudNode[];
 }
 
@@ -52,4 +54,5 @@ export type {
   HudGridJustifyItems,
   HudGuide,
   HudRingContainer,
+  HudScroll,
 };
