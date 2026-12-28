@@ -3,7 +3,7 @@ import type { DialogueEntry, LanguageSet } from '@rotp/languages';
 import type { SetFontAssets, SetVariables } from '../../behavior/language-behavior.type';
 import type { SetNames } from '../../behavior/set-names';
 import type { EntryWords } from '../entry';
-import type { NamesListWords } from '../names';
+import type { NamesListWords } from '../../../names';
 import type { PreviewWords } from '../preview';
 
 type BrowserTab = 'dialogue' | 'names';

@@ -4,7 +4,7 @@ import type { HudCountdownVariant } from '../HudCountdown';
 import type { PlacedNode, HudElementSpec, HudWordsReader } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
 import type { GlyphSource } from '@rotp/input-mapping';
-import type { HudMenuDrawing } from './hud-menu-drawing.type';
+import type { HudMenuDrawing } from './behavior/hud-menu-drawing.type';
 
 type HudGlyphSpec = Omit<Extract<HudElementSpec, { type: 'glyph' }>, 'slot'> & { slot?: SlotIndex };
 

@@ -2,7 +2,7 @@
 import type { PlacedNode } from '@rotp/hud';
 import { EMPTY_SCOPE, ORIGIN } from './HudNodeRenderer.constants';
 import type { HudNodeRendererProps } from './HudNodeRenderer.type';
-import { useDrawnNodes } from './behavior/drawn/useDrawnNodes';
+import { useDrawnNodes } from './behavior/useDrawnNodes';
 import { slotOf } from './behavior/slot-of';
 import { useHudNodeMotion } from './behavior/useHudNodeMotion';
 import { HudClassicNode } from './sub-components/HudClassicNode';
