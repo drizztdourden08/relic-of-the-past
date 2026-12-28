@@ -13,7 +13,6 @@ import { clearSessionDialogue } from '../session-dialogue';
 import { clearGearIcons } from '../gear-icons';
 import { clearQuiverIcon } from '../quiver-icon';
 import { clearCurrencySymbols } from '../currency-symbols';
-import { clearArmedShopEntries } from './apply-overrides';
 import { disarmCapacitySession } from './capacity-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { disarmItemBehavior } from './item-behavior-session';
@@ -24,7 +23,6 @@ import { receiptVoiceState } from './receipt-voice';
 const disarmSession = (): void => {
   stopLocationPolling();
   disarmFireReporting();
-  clearArmedShopEntries();
   clearItemOverrides();
   clearNpcGrantOverrides();
   clearDropOverrides();

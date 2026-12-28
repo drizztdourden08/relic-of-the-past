@@ -8,6 +8,7 @@ const disarmFireReporting = (): void => {
   fireRegistryState.armedCheckIds.clear();
   fireRegistryState.fired.clear();
   fireRegistryState.firedLocationKeys.clear();
+  fireRegistryState.collectedKeys.clear();
   fireRegistryState.nextFireId = 0;
 };
 

@@ -10,6 +10,8 @@ const BLOCK_DOOR_TAG = 0x0b;
 const KILL_CHEST_TAG = 0x29;
 const ROOM_AREA = 9;
 
+const TORCH_DOOR_TAG = 0x33;
+const FRAMES_A_SECOND = 60;
 const HOLD_SWITCH_DOOR = 0x16;
 const TOGGLE_SWITCH_DOOR = 0x17;
 const SWITCH_CHEST = 0x27;
@@ -19,7 +21,6 @@ const DOOR_TAGS: Readonly<Record<number, string>> = {
   0x20: 'the switch that blows up the wall',
   0x26: 'defeating every enemy of the room, which frees the block',
   0x28: 'pulling the lever that blows up the wall',
-  0x33: 'lighting the torches of the room',
 };
 
 const CHEST_TAGS: Readonly<Record<number, string>> = {
@@ -38,6 +39,7 @@ const LOCKS: readonly string[] = ['small-key', 'big-key'];
 const CURTAIN_OPENER = 'a sword swing';
 
 export {
-  BLOCK_DOOR_TAG, CHEST_TAGS, CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, FROM_BEYOND, HOLD_NOTE, HOLD_SWITCH_DOOR, KILL_AREAS,
+  BLOCK_DOOR_TAG, CHEST_TAGS, CURTAIN_OPENER, DOOR_OPENERS, DOOR_TAGS, FRAMES_A_SECOND, FROM_BEYOND, HOLD_NOTE, HOLD_SWITCH_DOOR, KILL_AREAS,
   KILL_CHEST_TAG, KILL_DOOR_TAG, LOCKS, NO_SWITCH, ROOM_AREA, SWITCH_CHEST, TOGGLE_SWITCH_DOOR,
+  TORCH_DOOR_TAG,
 };

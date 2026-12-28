@@ -1,18 +1,19 @@
 /* @layer shared-game @kind logic */
 import { classifyReceiptItem } from './receipt-item-class';
-import { flavourKeyOf } from './receipt-flavour';
+import { flavourKeyOf, giverFlavourOf } from './receipt-flavour';
 import { numberedItemLabel } from './numbered-item-label';
 import { renderDelivered, renderFoundItem, renderJunk, renderProgressive } from './receipt-templates';
 import type { ReceiptLine } from '@rotp/game-core';
 import type { ReceiptMessageParams } from './render-receipt-message.type';
 
 const renderReceiptMessage = (params: ReceiptMessageParams): ReceiptLine => {
-  const { kind, itemName, locationName, count, voice } = params;
+  const { kind, itemName, locationName, fromGiver = false, count, voice } = params;
   const label = numberedItemLabel(itemName, count, voice);
   if (kind === 'delivered') return renderDelivered(locationName, label, voice);
   const itemClass = classifyReceiptItem(itemName);
+  const key = flavourKeyOf(itemName, itemClass.kind === 'dungeon-item');
   const found = (): ReceiptLine => renderFoundItem({
-    key: flavourKeyOf(itemName, itemClass.kind === 'dungeon-item'),
+    key: fromGiver ? giverFlavourOf(key) : key,
     label,
     source: locationName,
     count,

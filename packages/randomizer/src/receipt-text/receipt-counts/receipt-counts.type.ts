@@ -12,6 +12,8 @@ interface ReceiptCountSource {
   locations: Readonly<Record<LocationKey, ItemKey>>;
   keyDropShuffle: boolean;
   completed: ReadonlySet<LocationKey>;
+  ownItems?: readonly ItemKey[];
+  gifts?: readonly ItemKey[];
   triforceRequired?: number;
 }
 

@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { isGiverLocation } from '../../world/location-record';
 import { locationTextOf } from '../location-text';
 import { fillLines } from '../receipt-voice';
 import { HINT_TEXTS } from './hint-texts/hint-texts.constants';
@@ -14,7 +15,8 @@ const locationLine = (hint: HintOf<'place' | 'item'>, sources: HintLineSources):
   const item = foreign === undefined
     ? placedItemText(location, sources)
     : ownedItemText(foreign, sources);
-  return fillLines(HINT_TEXTS[voice.language][kind], { item, place: locationTextOf(location, voice) }, voice);
+  const says = isGiverLocation(location) ? 'giver' : kind;
+  return fillLines(HINT_TEXTS[voice.language][says], { item, place: locationTextOf(location, voice) }, voice);
 };
 
 export { locationLine };
