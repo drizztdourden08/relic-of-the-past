@@ -440,6 +440,7 @@
   "glyph-pack.name.keyboard": "Keyboard",
   "glyph-pack.name.snes": "Console",
   "glyph-pack.name.generic": "Generic",
+  "glyph-pack.name.arrows": "Arrows",
   "layout.name.default": "Default",
   "layout.name.compact": "Compact",
   "layout.name.bottom-right": "Buttons bottom right",

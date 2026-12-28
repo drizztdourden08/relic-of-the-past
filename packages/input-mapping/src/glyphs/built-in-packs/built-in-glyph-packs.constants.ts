@@ -1,5 +1,6 @@
 /* @layer shared-input @kind constants */
 import { GAMECUBE_FAMILY, GENERIC_FAMILY, NINTENDO_FAMILY, PLAYSTATION_FAMILY, XBOX_FAMILY } from '@drizztdourden08/brock-input';
+import { arrowPack } from './arrow-pack';
 import { GENERIC_PACK_ID } from './built-in-packs.constants';
 import { GENERIC_PACK_ART } from './built-in-pack-art.constants';
 import { keyboardPack } from './keyboard-pack';
@@ -15,6 +16,7 @@ const BUILT_IN_GLYPH_PACKS: readonly GlyphPack[] = [
   snesPack(),
   packFromFamily(GENERIC_PACK_ID, 'Generic', GENERIC_FAMILY, GENERIC_PACK_ART),
   keyboardPack(),
+  arrowPack(),
 ];
 
 export { BUILT_IN_GLYPH_PACKS };

@@ -5139,6 +5139,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.keyboard': Record<never, never>;
     'hud-editor:glyph-pack.name.snes': Record<never, never>;
     'hud-editor:glyph-pack.name.generic': Record<never, never>;
+    'hud-editor:glyph-pack.name.arrows': Record<never, never>;
     'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
     'hud-editor:layout.name.bottom-right': Record<never, never>;
