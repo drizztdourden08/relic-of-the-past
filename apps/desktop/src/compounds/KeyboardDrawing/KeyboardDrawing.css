@@ -1,0 +1,63 @@
+/* @layer renderer-components @kind style */
+.keyboard-drawing {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+}
+
+.key-cap[data-held] {
+  --c-surface: var(--c-primary);
+  --c-sunken: var(--c-primary);
+  --c-primary-text: var(--c-on-primary);
+}
+
+.key-block {
+  --unit: var(--size-40);
+
+  padding: var(--space-sm);
+  background: var(--c-sunken);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--c-border);
+}
+
+.key-block .key-cap {
+  font-size: var(--text-xs);
+}
+
+.key-set {
+  --unit: var(--key-set-unit);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.key-set .key-cap {
+  font-size: var(--text-lg);
+}
+
+.key-grid {
+  position: relative;
+}
+
+.key-grid__key,
+.key-set__other {
+  display: flex;
+  padding: var(--space-2xs);
+}
+
+.key-set__others {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--unit);
+}
+
+.key-set__code {
+  padding-inline: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--c-primary-text);
+}

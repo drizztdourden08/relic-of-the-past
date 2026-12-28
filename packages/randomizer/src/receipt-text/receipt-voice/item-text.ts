@@ -13,8 +13,8 @@ const upgradeText = (itemName: string, voice: ReceiptVoice): string | undefined 
 };
 
 const itemText = (itemName: string, voice: ReceiptVoice): string => {
-  const { nameOf, spell } = voice;
-  if (nameOf === undefined) return itemName;
+  const { nameOf, renamed, spell } = voice;
+  if (nameOf === undefined) return renamed?.(itemKeyOfName(itemName)) ?? itemName;
   return nameOf(itemKeyOfName(itemName)) ?? upgradeText(itemName, voice) ?? spell?.(itemName) ?? itemName;
 };
 

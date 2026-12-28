@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
-import { extraDungeonOn } from '@rotp/features';
 import { itemSwitchBits } from '../live-settings-flags/item-switch-bits';
 import { FEATURE_FLAGS } from '../live-settings-flags/live-settings-flags.constants';
 import { allowedRatio, effectiveExtendY, ratioToString, renderHeight, rendersExtended } from '../ratio-capability';
@@ -40,8 +39,10 @@ const renderFlagsIni = (settings: GameSettings, extendedRendering: boolean): str
 
 const optionalLine = (key: string, value: string | undefined): string => (value ? `${key} = ${value}\n` : '');
 
+const outsideVanilla = (settings: GameSettings, on: boolean): boolean => !settings.vanillaSafe && on;
+
 const serializeToIni = (settings: GameSettings, msuPath?: string, language?: string): string => {
-  const er = !settings.vanillaSafe && settings.extendedRendering;
+  const er = outsideVanilla(settings, settings.extendedRendering);
   const aspectValue = aspectRatioIni(settings, er);
   const renderFlags = renderFlagsIni(settings, er);
 
@@ -60,8 +61,8 @@ ExtendedAspectRatio = ${aspectValue}
 [Graphics]
 WindowSize = Auto
 NewRenderer = ${boolToIni(settings.newRenderer)}
-EnhancedMode7 = ${boolToIni(settings.enhancedMode7)}
-NoSpriteLimits = ${boolToIni(settings.noSpriteLimits)}
+EnhancedMode7 = ${boolToIni(outsideVanilla(settings, settings.enhancedMode7))}
+NoSpriteLimits = ${boolToIni(outsideVanilla(settings, settings.noSpriteLimits))}
 LinearFiltering = ${boolToIni(settings.linearFiltering && !settings.pixelPerfect)}
 DimFlashes = ${boolToIni(settings.dimFlashes)}
 ${linkGraphicsIni}
@@ -82,7 +83,7 @@ PrefillFileName = ${boolToIni(settings.prefillFileName)}
 TurnWhileDashing = ${boolToIni(settings.turnWhileDashing)}
 ItemSwitchLR = ${boolToIni((switchBits & FEATURE_FLAGS.switchLR) !== 0)}
 ItemSwitchLRLimit = ${boolToIni((switchBits & FEATURE_FLAGS.switchLRLimit) !== 0)}
-AllowDiving = ${boolToIni((settings.allowDiving && !settings.vanillaSafe) || extraDungeonOn(settings))}
+AllowDiving = ${boolToIni(outsideVanilla(settings, settings.allowDiving || settings.extraDungeon))}
 MirrorToDarkworld = ${boolToIni(settings.mirrorToDarkworld)}
 CollectItemsWithSword = ${boolToIni(settings.collectItemsWithSword)}
 BreakPotsWithSword = ${boolToIni(settings.breakPotsWithSword)}

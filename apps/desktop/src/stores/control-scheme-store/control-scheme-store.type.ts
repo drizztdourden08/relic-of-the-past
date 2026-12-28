@@ -9,7 +9,6 @@ interface ControlSchemeStore {
   bindings: ModernBindings | null;
   assignments: Assignments;
   setAssignment: (slot: SlotIndex, assignment: SlotAssignment) => void;
-  clearAssignment: (slot: SlotIndex) => void;
   setAssignments: (assignments: Assignments) => void;
   _sync: (next: Partial<ControlSchemeStore>) => void;
 }

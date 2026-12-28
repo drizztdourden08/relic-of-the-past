@@ -1,13 +1,16 @@
 /* @layer shared-types @kind types */
+import type { HudWords } from './hud-words.type';
+
 type HudListName =
   | 'items' | 'bottles' | 'medallions' | 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'gear' | 'passives'
-  | 'pendants' | 'crystals' | 'sword-parts' | 'basket' | 'dungeon-items' | 'slots' | 'pages' | 'hints';
+  | 'pendants' | 'crystals' | 'sword-parts' | 'basket' | 'dungeon-items' | 'slots' | 'roles' | 'pages' | 'hints';
 
-interface HudListSort { id: string; by: string }
+interface HudListSort { id: string; by: string; name?: HudWords; own?: boolean }
 
 interface HudList {
   from: HudListName;
   only?: string[];
+  apart?: boolean;
   where?: string;
   sorts?: HudListSort[];
   level?: number;

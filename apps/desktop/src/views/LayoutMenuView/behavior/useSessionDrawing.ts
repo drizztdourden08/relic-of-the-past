@@ -5,7 +5,7 @@ import type { DrawingInput } from './session-drawing.type';
 import { usePressGlyph } from './usePressGlyph';
 
 const useSessionDrawing = ({ menu, hero, snapshot, open, focus, send }: DrawingInput): HudMenuDrawing => {
-  const pressGlyph = usePressGlyph();
+  const pressGlyph = usePressGlyph(menu.roleButtons);
   const { veil } = menu;
 
   const onHover = useCallback((at: string) => {

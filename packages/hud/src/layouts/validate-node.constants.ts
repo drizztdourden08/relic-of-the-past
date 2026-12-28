@@ -27,6 +27,7 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   bar: menuPartSpec('bar'),
   hero: menuPartSpec('hero'),
   snapshot: menuPartSpec('snapshot'),
+  controller: menuPartSpec('controller'),
   part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 

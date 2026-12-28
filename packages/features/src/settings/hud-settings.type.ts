@@ -1,7 +1,13 @@
 /* @layer shared-types @kind types */
 import type { TitleSword } from '@rotp/game-data';
 
+interface HudMenuOrder {
+  sorts: Partial<Record<string, string>>;
+  orders: Partial<Record<string, readonly string[]>>;
+}
+
 interface HudSettings {
+  hudMenuOrder: HudMenuOrder;
   hudMode: 'original' | 'enhanced';
   hudStyle: 'vanilla' | 'modern';
   hudRatio: 'match' | '4:3' | '3:2' | '16:9' | '16:10' | 'custom';

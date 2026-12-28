@@ -1,15 +1,15 @@
 /* @layer renderer-components @kind logic */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { FactsPanelFact } from '@drizztdourden08/tessera/composites';
+import { playedLanguage } from '@app/profiles/played-language';
 import { languageLabel } from '@app/views/DataManager/sub-components/language-label';
-import { shownLanguage } from '@app/views/DataManager/sub-components/shown-language';
 import { presetOptions } from '../ProfileCreateWizard.constants';
 import type { ProfileLanguage } from '@app/views/DataManager/sub-components/profile-language.type';
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
 
 const languageValue = (language: string | null | undefined, languages: ReadonlyArray<ProfileLanguage>, t: I18n['t']): string => {
-  const code = shownLanguage(language);
-  return languageLabel(code, t, languages.find((entry) => entry.code === code)?.name);
+  const code = playedLanguage(language);
+  return languages.find((entry) => entry.code === code)?.name ?? languageLabel(code, t);
 };
 
 const profileRows = (

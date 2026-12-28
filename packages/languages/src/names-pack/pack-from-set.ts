@@ -22,7 +22,7 @@ const packFromSet = (set: LanguageSet, meta: NamePackMeta, scope: PackScope = 'c
     ...meta,
     format: NAMES_PACK_FORMAT,
     languages: [target],
-    declares: rows.filter((row) => row.origin === 'user').map(declarationOf),
+    declares: rows.filter((row) => row.origin === 'user').map((row) => declarationOf(row)),
     values: { [target.key]: Object.fromEntries(rows.map((row) => [row.key, valueOf(row)])) },
   };
 };

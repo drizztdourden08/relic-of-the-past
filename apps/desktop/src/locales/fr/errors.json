@@ -1,6 +1,6 @@
 {
   "rom.usRequired": "Cette ROM ne fournit que la langue du jeu ; le jeu lui-même tourne sur la ROM USA. Importez la ROM USA, puis extrayez à nouveau.",
-  "rom.fontMissing": "La police de base pour {languages, list} est absente et cette ROM ne peut pas la fournir. Importez d'abord la ROM de cette langue.",
+  "rom.fontMissing": "Nécessite les lettres du fichier de jeu {languages, list}. Importez cette ROM dans Données > ROM.",
   "rom.notFound": "Fichier ROM introuvable : {file}",
   "rom.zip.none": "Aucun fichier ROM (.sfc/.smc) trouvé dans la source",
   "rom.zip.many": "Plusieurs fichiers ROM trouvés ({count}). Fournissez une seule ROM.",

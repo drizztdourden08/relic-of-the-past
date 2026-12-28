@@ -38,6 +38,7 @@ interface HudSlotSource {
   slot: number;
   amount: number | null;
   action: boolean;
+  filled: boolean;
 }
 
 interface HudOwnedSource {

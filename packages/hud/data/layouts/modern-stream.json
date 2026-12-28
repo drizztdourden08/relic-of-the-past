@@ -20,7 +20,12 @@
     "heart": "#e0283c",
     "heart-empty": "rgba(20, 4, 7, 0.8)",
     "heart-rim": "#140407",
-    "clear": "rgba(0, 0, 0, 0)"
+    "clear": "rgba(0, 0, 0, 0)",
+    "glow-fill": "rgba(255, 233, 74, 0.04)",
+    "glow-in": "rgba(255, 233, 74, 0.42)",
+    "glow-out": "rgba(255, 233, 74, 0.4)",
+    "glow-in-strong": "rgba(255, 233, 74, 0.6)",
+    "glow-out-strong": "rgba(255, 233, 74, 0.55)"
   },
   "parts": {
     "hint": {
@@ -153,14 +158,35 @@
     "slot-badge": {
       "inputs": {"slot": {"kind": "expression"}},
       "node": {
-        "kind": "element",
+        "kind": "container",
         "id": "slot-badge",
-        "$comment": "The button something is on.",
-        "element": {"type": "glyph", "slot": {"from": "data", "expr": "@slot"}},
-        "size": {"w": {"px": 8}, "h": {"px": 8}},
-        "margin": {"left": 1, "top": 1},
+        "$comment": "The button something is on. The letter is cut out of its disc, so a dark disc behind it keeps it readable.",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "center",
+        "alignItems": "center",
+        "size": {"w": {"px": 7}, "h": {"px": 7}},
+        "margin": {"left": 1.5, "top": 1.5},
         "place": {"column": 1, "row": 1},
-        "visible": {"from": "data", "expr": "@slot > 0"}
+        "visible": {"from": "data", "expr": "@slot > 0"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "back",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 4.6}, "h": {"px": 4.6}},
+            "style": {"background": "#14120f", "radius": 999},
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "button",
+            "element": {"type": "glyph", "slot": {"from": "data", "expr": "@slot"}},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1}
+          }
+        ]
       }
     },
     "item-page": {
@@ -168,7 +194,6 @@
         "columns": {"kind": "setting"},
         "gridWidth": {"kind": "value"},
         "list": {"kind": "list"},
-        "sorts": {"kind": "setting", "default": null},
         "leftEdge": {"kind": "expression"},
         "rightEdge": {"kind": "expression"}
       },
@@ -183,13 +208,52 @@
         "children": [
           {
             "kind": "container",
+            "id": "order-line",
+            "direction": "row",
+            "gap": {"x": 0, "y": 0},
+            "align": "start",
+            "size": {"w": "fill"},
+            "place": {"column": 1, "row": 1},
+            "margin": {"top": 25.5},
+            "children": [
+              {
+                "kind": "element",
+                "id": "order-space",
+                "element": {"type": "spacer"},
+                "size": {"w": {"pct": 44}, "h": {"px": 1}},
+                "style": {}
+              },
+              {
+                "kind": "element",
+                "id": "order-name",
+                "element": {
+                  "type": "text",
+                  "value": "{sort.name}",
+                  "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 700},
+                  "color": "$ink-soft",
+                  "align": "end"
+                },
+                "size": {"w": "fill"},
+                "max": {"w": 74}
+              },
+              {
+                "kind": "element",
+                "id": "order-end",
+                "element": {"type": "spacer"},
+                "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                "style": {}
+              }
+            ]
+          },
+          {
+            "kind": "container",
             "id": "grid-line",
             "direction": "row",
             "gap": {"x": 0, "y": 0},
             "align": "start",
             "size": {"w": "fill"},
             "place": {"column": 1, "row": 1},
-            "margin": {"top": 37},
+            "margin": {"top": 33},
             "children": [
               {
                 "kind": "element",
@@ -206,7 +270,7 @@
                 "justifyItems": "start",
                 "alignItems": "start",
                 "gap": {"x": 4.4, "y": 3.2},
-                "size": {"w": "fill", "h": {"px": 128}},
+                "size": {"w": "fill", "h": {"px": 136}},
                 "scroll": "y",
                 "children": [
                   {
@@ -214,7 +278,85 @@
                     "id": "items",
                     "element": {
                       "type": "repeat",
-                      "list": {"from": "@list", "sorts": "@sorts"},
+                      "list": {
+                        "from": "@list",
+                        "apart": true,
+                        "sorts": [
+                          {
+                            "id": "acquired",
+                            "by": "acquired > 0 ? acquired : 100 + index",
+                            "name": {
+                              "words": {
+                                "en": "Acquired order",
+                                "de": "Nach Erhalt",
+                                "es": "Por obtención",
+                                "fr": "Ordre d'obtention",
+                                "it": "Ordine di ritrovamento",
+                                "ja": "入手順",
+                                "nl": "Volgorde van vinden",
+                                "pl": "Kolejność zdobycia",
+                                "pt": "Ordem de obtenção",
+                                "sv": "I fyndordning"
+                              }
+                            }
+                          },
+                          {
+                            "id": "group",
+                            "by": "group_order",
+                            "name": {
+                              "words": {
+                                "en": "Logical groups",
+                                "de": "Nach Gruppen",
+                                "es": "Por grupos",
+                                "fr": "Par groupes",
+                                "it": "Per gruppi",
+                                "ja": "種類順",
+                                "nl": "Per groep",
+                                "pl": "Według grup",
+                                "pt": "Por grupos",
+                                "sv": "I grupper"
+                              }
+                            }
+                          },
+                          {
+                            "id": "name",
+                            "by": "owned == 1 ? name_order : 100 + index",
+                            "name": {
+                              "words": {
+                                "en": "Alphabetical",
+                                "de": "Alphabetisch",
+                                "es": "Alfabético",
+                                "fr": "Alphabétique",
+                                "it": "Alfabetico",
+                                "ja": "名前順",
+                                "nl": "Alfabetisch",
+                                "pl": "Alfabetycznie",
+                                "pt": "Alfabética",
+                                "sv": "Alfabetisk"
+                              }
+                            }
+                          },
+                          {
+                            "id": "own",
+                            "by": "custom_order",
+                            "own": true,
+                            "name": {
+                              "words": {
+                                "en": "Custom",
+                                "de": "Eigene Ordnung",
+                                "es": "Personalizado",
+                                "fr": "Personnalisé",
+                                "it": "Personalizzato",
+                                "ja": "カスタム",
+                                "nl": "Eigen volgorde",
+                                "pl": "Własna",
+                                "pt": "Personalizada",
+                                "sv": "Egen ordning"
+                              }
+                            }
+                          }
+                        ]
+                      },
                       "child": {
                         "kind": "container",
                         "id": "tile",
@@ -229,39 +371,77 @@
                           "presses": [
                             {
                               "on": "confirm",
-                              "act": {"do": "pick"},
-                              "when": "owned == 1 and assigning == 0",
+                              "act": {"do": "carry"},
+                              "when": "owned == 1 and carrying == 0",
                               "hint": {
                                 "words": {
-                                  "en": "Put on a button",
-                                  "de": "Auf eine Taste legen",
-                                  "es": "Poner en un botón",
-                                  "fr": "Mettre sur un bouton",
-                                  "it": "Metti su un pulsante",
-                                  "ja": "ボタンに設定",
-                                  "nl": "Op een knop zetten",
-                                  "pl": "Daj na przycisk",
-                                  "pt": "Pôr em um botão",
-                                  "sv": "Lägg på en knapp"
+                                  "en": "Pick up",
+                                  "de": "Aufheben",
+                                  "es": "Coger",
+                                  "fr": "Prendre",
+                                  "it": "Prendi",
+                                  "ja": "持つ",
+                                  "nl": "Oppakken",
+                                  "pl": "Podnieś",
+                                  "pt": "Pegar",
+                                  "sv": "Ta upp"
                                 }
                               }
                             },
                             {
-                              "on": "face-left",
-                              "act": {"do": "unassign"},
-                              "when": "slot > 0 and assigning == 0",
+                              "on": "confirm",
+                              "act": {"do": "place"},
+                              "when": "carrying == 1 and owned == 1 and picked == 0",
                               "hint": {
                                 "words": {
-                                  "en": "Take off",
-                                  "de": "Von der Taste",
-                                  "es": "Quitar",
-                                  "fr": "Enlever",
-                                  "it": "Togli",
-                                  "ja": "外す",
-                                  "nl": "Weghalen",
-                                  "pl": "Zdejmij",
-                                  "pt": "Tirar",
-                                  "sv": "Ta bort"
+                                  "en": "Swap",
+                                  "de": "Tauschen",
+                                  "es": "Intercambiar",
+                                  "fr": "Échanger",
+                                  "it": "Scambia",
+                                  "ja": "入れ替える",
+                                  "nl": "Wisselen",
+                                  "pl": "Zamień",
+                                  "pt": "Trocar",
+                                  "sv": "Byt plats"
+                                }
+                              }
+                            },
+                            {
+                              "on": "confirm",
+                              "act": {"do": "place"},
+                              "when": "carrying == 1",
+                              "hint": {
+                                "words": {
+                                  "en": "Put it here",
+                                  "de": "Hier ablegen",
+                                  "es": "Poner aquí",
+                                  "fr": "Poser ici",
+                                  "it": "Metti qui",
+                                  "ja": "ここに置く",
+                                  "nl": "Hier neerleggen",
+                                  "pl": "Połóż tutaj",
+                                  "pt": "Pôr aqui",
+                                  "sv": "Lägg här"
+                                }
+                              }
+                            },
+                            {
+                              "on": "slot-any",
+                              "act": {"do": "assign", "toggle": true},
+                              "when": "owned == 1 or carrying == 1",
+                              "hint": {
+                                "words": {
+                                  "en": "Press a button to put it there",
+                                  "de": "Drücke eine Taste, um ihn darauf zu legen",
+                                  "es": "Pulsa un botón para ponerlo ahí",
+                                  "fr": "Appuyez sur un bouton pour l'y mettre",
+                                  "it": "Premi un pulsante per metterlo lì",
+                                  "ja": "ボタンを押すとそこに入る",
+                                  "nl": "Druk op een knop om het daar te zetten",
+                                  "pl": "Naciśnij przycisk, aby go tam dać",
+                                  "pt": "Aperte um botão para pôr nele",
+                                  "sv": "Tryck på en knapp för att lägga det där"
                                 }
                               }
                             },
@@ -283,11 +463,7 @@
                             "id": "tile-frame",
                             "element": {"type": "spacer"},
                             "size": {"w": "fill", "h": "fill"},
-                            "style": {
-                              "background": "$tile",
-                              "border": {"width": 1, "color": "$line"},
-                              "radius": 0.5
-                            },
+                            "style": {"background": "$tile", "border": {"width": 1, "color": "$line"}, "radius": 0.5},
                             "place": {"column": 1, "row": 1},
                             "states": [
                               {
@@ -296,16 +472,43 @@
                               },
                               {"if": "worn == 1", "style": {"border": {"width": 1, "color": "$ink"}}},
                               {
-                                "if": "focused == 1",
+                                "if": "picked == 1",
                                 "style": {
-                                  "background": "$accent-back",
-                                  "border": {"width": 1, "color": "$accent"},
-                                  "outline": {"width": 1, "color": "$accent"}
+                                  "background": "$tile",
+                                  "border": {"width": 1, "color": "$accent", "style": "dashed"},
+                                  "radius": 1.6
                                 }
                               },
                               {
-                                "if": "picked == 1",
-                                "style": {"background": "$accent", "border": {"width": 1, "color": "$accent"}}
+                                "if": "focused == 1",
+                                "style": {
+                                  "background": "$glow-fill",
+                                  "border": {"width": 1, "color": "$accent"},
+                                  "radius": 1.6,
+                                  "shadow": [
+                                    {"x": 0, "y": 0, "blur": 6, "spread": 0.4, "color": "$glow-in", "inset": true},
+                                    {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                  ]
+                                }
+                              },
+                              {
+                                "if": "focused == 1 and carrying == 1",
+                                "style": {
+                                  "background": "$glow-fill",
+                                  "border": {"width": 1, "color": "$ink", "style": "dashed"},
+                                  "radius": 1.6,
+                                  "shadow": [
+                                    {
+                                      "x": 0,
+                                      "y": 0,
+                                      "blur": 6,
+                                      "spread": 0.4,
+                                      "color": "$glow-in-strong",
+                                      "inset": true
+                                    },
+                                    {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out-strong"}
+                                  ]
+                                }
                               }
                             ]
                           },
@@ -317,7 +520,10 @@
                             "place": {"column": 1, "row": 1},
                             "justifySelf": "center",
                             "alignSelf": "center",
-                            "states": [{"if": "owned == 0", "opacity": 0.18}]
+                            "states": [
+                              {"if": "owned == 0", "opacity": 0.18},
+                              {"if": "carrying == 1 and focused != picked", "opacity": 0.3}
+                            ]
                           },
                           {
                             "kind": "element",
@@ -332,21 +538,51 @@
                               "value": {"from": "data", "expr": "amount"},
                               "face": {"from": "font", "family": "sans", "size": 8, "weight": 800},
                               "color": "$ink",
-                              "align": "end",
-                              "stroke": {"width": 1, "color": "#000000"}
+                              "stroke": {"width": 1, "color": "#000000"},
+                              "align": "end"
                             },
                             "place": {"column": 1, "row": 1},
                             "justifySelf": "end",
                             "alignSelf": "end",
                             "margin": {"right": 1.5, "bottom": 0.5},
                             "visible": {"from": "data", "expr": "has_amount == 1 and owned == 1"}
+                          },
+                          {
+                            "kind": "element",
+                            "id": "tile-shade",
+                            "element": {"type": "spacer"},
+                            "size": {"w": {"px": 9}, "h": {"px": 0.6}},
+                            "justifySelf": "center",
+                            "alignSelf": "end",
+                            "margin": {"bottom": 4},
+                            "place": {"column": 1, "row": 1},
+                            "style": {
+                              "background": "rgba(0, 0, 0, 0.55)",
+                              "radius": 0.3,
+                              "shadow": [{"x": 0, "y": 0, "blur": 2.4, "spread": 0.9, "color": "rgba(0, 0, 0, 0.8)"}]
+                            },
+                            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
+                          },
+                          {
+                            "kind": "element",
+                            "id": "tile-carried",
+                            "$comment": "The item in the hand, drawn over the place the cursor is on.",
+                            "element": {"type": "sprite", "file": {"from": "data", "name": "picked.picture"}},
+                            "size": {"w": {"px": 20}, "h": {"px": 20}},
+                            "place": {"column": 1, "row": 1},
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {"bottom": 5},
+                            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
                           }
                         ]
                       }
                     }
                   }
                 ],
-                "max": {"w": "@gridWidth"}
+                "max": {"w": "@gridWidth"},
+                "padding": {"top": 4, "right": 4, "bottom": 4, "left": 4},
+                "margin": {"left": -4}
               },
               {
                 "kind": "element",
@@ -382,7 +618,7 @@
                   "place": "here",
                   "zoom": 2.2,
                   "facing": "down",
-                  "poses": [{"when": "assigning == 1", "pose": "use"}, {"pose": "stand"}]
+                  "poses": [{"when": "carrying == 1", "pose": "use"}, {"pose": "stand"}]
                 },
                 "size": {"w": "fill", "h": {"px": 48}},
                 "max": {"w": 37}
@@ -397,9 +633,10 @@
         "kind": "element",
         "id": "gear-point",
         "element": {"type": "spacer"},
-        "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-        "style": {},
-        "place": {"column": 1, "row": 1}
+        "size": {"w": {"px": 2.2}, "h": {"px": 2.2}},
+        "style": {"background": "$ink", "radius": 999},
+        "place": {"column": 1, "row": 1},
+        "$comment": "Where a line ends on Link. It is drawn over him, the line itself goes behind him."
       }
     },
     "gear-line": {
@@ -407,36 +644,8 @@
       "node": {
         "kind": "element",
         "id": "gear-line",
-        "element": {
-          "type": "link",
-          "from": "@from",
-          "to": "@to",
-          "color": "$line",
-          "width": 0.4,
-          "bend": "elbow",
-          "dot": 1.8
-        },
+        "element": {"type": "link", "from": "@from", "to": "@to", "color": "$line", "width": 0.4, "bend": "elbow"},
         "size": {"w": "fill", "h": "fill"},
-        "place": {"column": 1, "row": 1}
-      }
-    },
-    "pad-face": {
-      "node": {
-        "kind": "element",
-        "id": "pad-face",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 6}, "h": {"px": 6}},
-        "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-        "place": {"column": 1, "row": 1}
-      }
-    },
-    "pad-point": {
-      "node": {
-        "kind": "element",
-        "id": "pad-point",
-        "element": {"type": "spacer"},
-        "size": {"w": {"px": 0.5}, "h": {"px": 0.5}},
-        "style": {},
         "place": {"column": 1, "row": 1}
       }
     },
@@ -448,10 +657,10 @@
         "element": {
           "type": "link",
           "from": "system-slot-@slot.end",
-          "to": "pad-point-@slot",
+          "to": "pad",
           "color": "$line-soft",
           "width": 0.4,
-          "bend": "elbow"
+          "slot": "@slot"
         },
         "size": {"w": "fill", "h": "fill"},
         "visible": {"from": "data", "expr": "slot_count >= @slot"},
@@ -476,11 +685,30 @@
             "size": {"w": {"px": 10}, "h": {"px": 10}}
           },
           {
-            "kind": "element",
-            "id": "item",
-            "element": {"type": "slot", "index": "@slot"},
+            "kind": "container",
+            "id": "item-room",
+            "layout": "grid",
+            "columns": [{"px": 16}],
+            "rows": [{"px": 16}],
+            "justifyItems": "center",
+            "alignItems": "center",
             "size": {"w": {"px": 16}, "h": {"px": 16}},
-            "dimWhenEmpty": ["@slot"]
+            "children": [
+              {
+                "kind": "element",
+                "id": "item",
+                "element": {"type": "slot", "index": "@slot"},
+                "size": {"w": {"px": 16}, "h": {"px": 16}},
+                "dimWhenEmpty": ["@slot"],
+                "place": {"column": 1, "row": 1}
+              },
+              {
+                "kind": "element",
+                "id": "word",
+                "element": {"type": "part", "name": "slot-word", "with": {"slot": "@slot", "size": 6.5, "room": 24}},
+                "margin": {"left": 0, "top": 0}
+              }
+            ]
           },
           {
             "kind": "element",
@@ -517,11 +745,30 @@
             "size": {"w": {"px": 10}, "h": {"px": 10}}
           },
           {
-            "kind": "element",
-            "id": "item",
-            "element": {"type": "slot", "index": "@slot"},
+            "kind": "container",
+            "id": "item-room",
+            "layout": "grid",
+            "columns": [{"px": 16}],
+            "rows": [{"px": 16}],
+            "justifyItems": "center",
+            "alignItems": "center",
             "size": {"w": {"px": 16}, "h": {"px": 16}},
-            "dimWhenEmpty": ["@slot"]
+            "children": [
+              {
+                "kind": "element",
+                "id": "item",
+                "element": {"type": "slot", "index": "@slot"},
+                "size": {"w": {"px": 16}, "h": {"px": 16}},
+                "dimWhenEmpty": ["@slot"],
+                "place": {"column": 1, "row": 1}
+              },
+              {
+                "kind": "element",
+                "id": "word",
+                "element": {"type": "part", "name": "slot-word", "with": {"slot": "@slot", "size": 6.5, "room": 24}},
+                "margin": {"left": 3, "top": 0}
+              }
+            ]
           }
         ]
       }
@@ -676,7 +923,15 @@
                 "states": [
                   {
                     "if": "focused == 1",
-                    "style": {"background": "$accent-back", "border": {"width": 1, "color": "$accent"}}
+                    "style": {
+                      "background": "$glow-fill",
+                      "border": {"width": 1, "color": "$accent"},
+                      "radius": 1.6,
+                      "shadow": [
+                        {"x": 0, "y": 0, "blur": 6, "spread": 0.4, "color": "$glow-in", "inset": true},
+                        {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                      ]
+                    }
                   }
                 ]
               },
@@ -736,18 +991,20 @@
         "words": {
           "kind": "text",
           "default": {
-            "en": "Lift",
-            "de": "Heben",
-            "es": "Alzar",
-            "fr": "Lever",
-            "it": "Alza",
-            "ja": "もつ",
-            "nl": "Tillen",
-            "pl": "Unieś",
-            "pt": "Erguer",
-            "sv": "Lyft"
+            "en": "Action",
+            "de": "Aktion",
+            "es": "Acción",
+            "fr": "Action",
+            "it": "Azione",
+            "ja": "行動",
+            "nl": "Actie",
+            "pl": "Akcja",
+            "pt": "Ação",
+            "sv": "Agera"
           }
-        }
+        },
+        "size": {"kind": "value", "default": 4.2},
+        "room": {"kind": "value", "default": 16}
       },
       "node": {
         "kind": "element",
@@ -756,7 +1013,7 @@
         "element": {
           "type": "text",
           "value": {"words": "@words"},
-          "face": {"from": "font", "family": "sans", "size": 5.5, "weight": 800},
+          "face": {"from": "font", "family": "sans", "size": "@size", "weight": 800},
           "align": "center",
           "color": "#ffffff",
           "stroke": {"width": 0.8, "color": "#000000"}
@@ -765,59 +1022,453 @@
         "justifySelf": "center",
         "alignSelf": "center",
         "margin": {"left": 2.6, "top": 2.6},
-        "max": {"w": 20},
+        "max": {"w": "@room"},
         "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
       }
     },
-    "slot-hint": {
-      "$comment": "While an item is being put on a button: every item button, each drawn full size, and the words of that press.",
+    "count-icon": {
+      "$comment": "The picture beside a count. Every picture shows its art about 8 wide, in a box of one size.",
+      "inputs": {"file": {"kind": "picture"}, "w": {"kind": "value"}, "h": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "count-icon",
+        "layout": "grid",
+        "columns": [{"px": 15.6}],
+        "rows": [{"px": 13}],
+        "justifyItems": "center",
+        "alignItems": "center",
+        "size": {"w": {"px": 15.6}, "h": {"px": 13}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "picture",
+            "element": {"type": "sprite", "file": "@file", "box": {"w": "@w", "h": "@h"}},
+            "size": {"w": {"px": "@w"}, "h": {"px": "@h"}},
+            "place": {"column": 1, "row": 1}
+          }
+        ]
+      }
+    },
+    "map-button": {
+      "$comment": "One item button on the map: what is on it, lit when the thing under the cursor is on it. While an item is carried the cursor can go here. The buttons that turn the pages are dim until then.",
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "map-button",
+        "layout": "grid",
+        "columns": [{"px": 13}],
+        "rows": [{"px": 13}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 13}, "h": {"px": 13}},
+        "visible": {"from": "data", "expr": "slot_count >= @slot"},
+        "states": [{"if": "slot_@slot_side == 1 and carrying == 0", "opacity": 0.5}],
+        "focus": {
+          "when": "carrying == 1 and action_slot != @slot and cancel_slot != @slot",
+          "presses": [
+            {
+              "on": "confirm",
+              "act": {"do": "assign", "slot": "@slot"},
+              "when": "carrying == 1",
+              "hint": {
+                "words": {
+                  "en": "Put it here",
+                  "de": "Hier ablegen",
+                  "es": "Poner aquí",
+                  "fr": "Poser ici",
+                  "it": "Metti qui",
+                  "ja": "ここに置く",
+                  "nl": "Hier neerleggen",
+                  "pl": "Połóż tutaj",
+                  "pt": "Pôr aqui",
+                  "sv": "Lägg här"
+                }
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "kind": "element",
+            "id": "plate",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 11}, "h": {"px": 11}},
+            "margin": {"left": 2, "top": 2},
+            "style": {"background": "$tile", "border": {"width": 1, "color": "$line-soft"}, "radius": 999},
+            "place": {"column": 1, "row": 1},
+            "states": [
+              {
+                "if": "focus_slot == @slot or picked_slot == @slot",
+                "style": {"background": "$accent-back", "border": {"width": 1, "color": "$accent"}}
+              },
+              {
+                "if": "focused == 1",
+                "style": {
+                  "background": "$glow-fill",
+                  "border": {"width": 1, "color": "$ink", "style": "dashed"},
+                  "shadow": [{"x": 0, "y": 0, "blur": 4, "color": "$glow-out-strong"}]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "element",
+            "id": "item",
+            "element": {"type": "slot", "index": "@slot"},
+            "size": {"w": {"px": 8}, "h": {"px": 8}},
+            "margin": {"left": 3.5, "top": 3.5},
+            "place": {"column": 1, "row": 1},
+            "states": [{"if": "focused == 1", "opacity": 0.2}]
+          },
+          {
+            "kind": "element",
+            "id": "carried",
+            "element": {"type": "sprite", "file": {"from": "data", "name": "picked.picture"}},
+            "size": {"w": {"px": 10}, "h": {"px": 10}},
+            "margin": {"left": 2.5, "top": 1.5},
+            "place": {"column": 1, "row": 1},
+            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
+          },
+          {
+            "kind": "element",
+            "id": "cap",
+            "element": {"type": "glyph", "slot": "@slot"},
+            "size": {"w": {"px": 6}, "h": {"px": 6}},
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "word",
+            "element": {"type": "part", "name": "slot-word", "with": {"slot": "@slot", "size": 4.2, "room": 8.6}}
+          }
+        ]
+      }
+    },
+    "button-map": {
+      "$comment": "Every item button of the controls and what is on it. The line above says what a press does to the thing under the cursor.",
       "inputs": {},
       "node": {
-        "kind": "element",
-        "id": "slot-hint",
-        "element": {
-          "type": "repeat",
-          "list": {"from": "hints", "only": ["slot-any"], "max": 1},
-          "child": {
+        "kind": "container",
+        "id": "button-map",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": [{"px": 62}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": "fill", "h": {"px": 62}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "map-plate",
+            "element": {"type": "spacer"},
+            "size": {"w": "fill", "h": "fill"},
+            "style": {"background": "$card", "border": {"width": 1, "color": "$card-rim"}, "radius": 3},
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "map-hint",
+            "element": {
+              "type": "repeat",
+              "list": {"from": "hints", "only": ["slot-any"], "max": 1},
+              "child": {
+                "kind": "element",
+                "id": "map-words",
+                "element": {
+                  "type": "text",
+                  "value": "{item.name}",
+                  "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                  "color": "$ink-soft",
+                  "align": "center"
+                },
+                "size": {"w": "fill"},
+                "margin": {"left": 5, "right": 5, "top": 2.5},
+                "place": {"column": 1, "row": 1}
+              }
+            }
+          },
+          {
             "kind": "container",
-            "id": "box",
-            "direction": "column",
-            "gap": {"y": 1},
-            "align": "center",
+            "id": "map-crosses",
+            "direction": "row",
+            "gap": {"x": 0, "y": 0},
+            "align": "start",
+            "justify": "center",
+            "size": {"w": "fill"},
+            "margin": {"top": 11},
+            "place": {"column": 1, "row": 1},
             "children": [
               {
                 "kind": "container",
-                "id": "buttons",
-                "direction": "row",
-                "gap": {"x": 1},
-                "align": "center",
+                "id": "map-dpad",
+                "layout": "grid",
+                "columns": [{"px": 10}, {"px": 10}, {"px": 13}],
+                "rows": [{"px": 10}, {"px": 10}, {"px": 13}],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {"w": {"px": 33}, "h": {"px": 33}},
+                "visible": {"from": "data", "expr": "slot_count >= 8"},
                 "children": [
                   {
                     "kind": "element",
-                    "id": "each",
-                    "element": {
-                      "type": "repeat",
-                      "list": {"from": "slots"},
-                      "child": {
-                        "kind": "element",
-                        "id": "button",
-                        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
-                        "size": {"w": {"px": 8}, "h": {"px": 8}}
-                      }
-                    }
+                    "id": "map-slot-5",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 5}},
+                    "place": {"column": 2, "row": 1}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-6",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 6}},
+                    "place": {"column": 1, "row": 2}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-7",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 7}},
+                    "place": {"column": 3, "row": 2}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-8",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 8}},
+                    "place": {"column": 2, "row": 3}
                   }
                 ]
               },
               {
                 "kind": "element",
-                "id": "words",
+                "id": "map-gap",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": {"px": 0.5}},
+                "style": {},
+                "max": {"w": 14},
+                "visible": {"from": "data", "expr": "slot_count >= 8"}
+              },
+              {
+                "kind": "container",
+                "id": "map-face",
+                "layout": "grid",
+                "columns": [{"px": 10}, {"px": 10}, {"px": 13}],
+                "rows": [{"px": 10}, {"px": 10}, {"px": 13}],
+                "justifyItems": "start",
+                "alignItems": "start",
+                "size": {"w": {"px": 33}, "h": {"px": 33}},
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "map-slot-1",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 1}},
+                    "place": {"column": 2, "row": 1}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-2",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 2}},
+                    "place": {"column": 1, "row": 2}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-3",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 3}},
+                    "place": {"column": 3, "row": 2}
+                  },
+                  {
+                    "kind": "element",
+                    "id": "map-slot-4",
+                    "element": {"type": "part", "name": "map-button", "with": {"slot": 4}},
+                    "place": {"column": 2, "row": 3}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "map-more",
+            "direction": "row",
+            "gap": {"x": 0, "y": 0},
+            "align": "start",
+            "justify": "center",
+            "size": {"w": "fill"},
+            "margin": {"top": 46.5},
+            "place": {"column": 1, "row": 1},
+            "visible": {"from": "data", "expr": "slot_count >= 5"},
+            "children": [
+              {
+                "kind": "element",
+                "id": "map-more-5",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 5}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_count >= 5"}
+              },
+              {
+                "kind": "element",
+                "id": "map-more-6",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 6}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_count >= 6"}
+              },
+              {
+                "kind": "element",
+                "id": "map-more-7",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 7}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_count >= 7"}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-9",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 9}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-10",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 10}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-11",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 11}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-12",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 12}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-13",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 13}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-14",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 14}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-15",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 15}}
+              },
+              {
+                "kind": "element",
+                "id": "map-slot-16",
+                "element": {"type": "part", "name": "map-button", "with": {"slot": 16}}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "play-button": {
+      "$comment": "One item button in play: a quiet disc, what is on it and the button itself at the corner.",
+      "inputs": {"slot": {"kind": "value"}},
+      "node": {
+        "kind": "container",
+        "id": "play-button",
+        "layout": "grid",
+        "columns": [{"px": 16.9}],
+        "rows": [{"px": 16.9}],
+        "justifyItems": "start",
+        "alignItems": "start",
+        "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
+        "children": [
+          {
+            "kind": "element",
+            "id": "plate",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
+            "margin": {"left": 2.6, "top": 2.6},
+            "style": {"background": "rgba(0, 0, 0, 0.8)", "border": {"width": 1, "color": "#ffffff"}, "radius": 999},
+            "place": {"column": 1, "row": 1},
+            "states": [{"if": "slot_@slot_filled == 0", "opacity": 0.35}],
+            "visible": {"from": "data", "expr": "slot_@slot_action == 0"}
+          },
+          {
+            "kind": "element",
+            "id": "word-plate",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 22}, "h": {"px": 9.5}},
+            "margin": {"left": 2.6, "top": 2.6},
+            "justifySelf": "center",
+            "alignSelf": "center",
+            "style": {"background": "rgba(0, 0, 0, 0.8)", "radius": 999},
+            "place": {"column": 1, "row": 1},
+            "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
+          },
+          {
+            "kind": "element",
+            "id": "item",
+            "element": {"type": "slot", "index": "@slot"},
+            "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
+            "margin": {"left": 4.6, "top": 4.6},
+            "dimWhenEmpty": ["@slot"],
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "cap",
+            "element": {"type": "glyph", "slot": "@slot"},
+            "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
+            "dimWhenEmpty": ["@slot"],
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "count",
+            "element": {"type": "part", "name": "slot-count", "with": {"slot": "@slot"}}
+          },
+          {
+            "kind": "element",
+            "id": "word",
+            "element": {"type": "part", "name": "slot-word", "with": {"slot": "@slot", "size": 5.5, "room": 20}}
+          }
+        ]
+      }
+    },
+    "dungeon-list": {
+      "inputs": {"from": {"kind": "value"}, "to": {"kind": "value"}},
+      "node": {
+        "kind": "element",
+        "id": "dungeon-list",
+        "element": {
+          "type": "repeat",
+          "list": {"from": "dungeon-items", "where": "index >= @from and index <= @to"},
+          "child": {
+            "kind": "container",
+            "id": "dungeon-thing",
+            "direction": "column",
+            "gap": {"x": 0, "y": 2},
+            "align": "center",
+            "children": [
+              {
+                "kind": "element",
+                "id": "dungeon-thing-picture",
+                "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                "size": {"w": {"px": 24}, "h": {"px": 24}},
+                "states": [{"if": "owned == 0", "opacity": 0.4}]
+              },
+              {
+                "kind": "element",
+                "id": "dungeon-thing-name",
                 "element": {
                   "type": "text",
                   "value": "{item.name}",
-                  "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 700},
-                  "color": "$ink"
+                  "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                  "color": "$ink",
+                  "align": "center",
+                  "wrap": true
                 },
-                "max": {"w": 120}
+                "states": [{"if": "owned == 0", "color": "$ink-dim"}],
+                "size": {"w": {"px": 50}}
+              },
+              {
+                "kind": "element",
+                "id": "dungeon-thing-count",
+                "element": {
+                  "type": "text",
+                  "value": {"from": "data", "expr": "amount"},
+                  "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 800},
+                  "color": "$accent"
+                },
+                "visible": {"from": "data", "expr": "has_amount == 1"}
               }
             ]
           }
@@ -896,201 +1547,14 @@
               "colors": {"fill": "#00d800", "empty": "rgba(16, 16, 16, 0.45)", "rim": "#101010"},
               "outline": {"width": 0.7, "steps": [{"from": 0, "color": "rgba(244, 236, 236, 0.85)"}]}
             },
-            "size": {"w": {"px": 89.7}},
-            "visible": {"from": "data", "expr": "magic_max > 0"}
-          },
-          {
-            "kind": "container",
-            "id": "dpad-group",
-            "layout": "grid",
-            "columns": [{"px": 13}, {"px": 13}, {"px": 16.9}],
-            "rows": [{"px": 13}, {"px": 13}, {"px": 16.9}],
-            "justifyItems": "start",
-            "alignItems": "start",
-            "size": {"w": {"px": 42.9}, "h": {"px": 42.9}},
-            "margin": {"top": 1.3},
-            "visible": {"from": "data", "expr": "slot_count >= 5"},
-            "children": [
-              {
-                "kind": "container",
-                "id": "slot-5",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 5"},
-                "place": {"column": 2, "row": 1},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-5-item",
-                    "element": {"type": "slot", "index": 5},
-                    "size": {"w": {"px": 13}, "h": {"px": 13}},
-                    "margin": {"left": 3.3, "top": 3.3},
-                    "dimWhenEmpty": [5],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-cap",
-                    "element": {"type": "glyph", "slot": 5},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [5],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 5}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-5-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 5}}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-6",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 6"},
-                "place": {"column": 1, "row": 2},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-6-item",
-                    "element": {"type": "slot", "index": 6},
-                    "size": {"w": {"px": 13}, "h": {"px": 13}},
-                    "margin": {"left": 3.3, "top": 3.3},
-                    "dimWhenEmpty": [6],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-cap",
-                    "element": {"type": "glyph", "slot": 6},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [6],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 6}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-6-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 6}}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-7",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 7"},
-                "place": {"column": 3, "row": 2},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-7-item",
-                    "element": {"type": "slot", "index": 7},
-                    "size": {"w": {"px": 13}, "h": {"px": 13}},
-                    "margin": {"left": 3.3, "top": 3.3},
-                    "dimWhenEmpty": [7],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-cap",
-                    "element": {"type": "glyph", "slot": 7},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [7],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 7}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-7-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 7}}
-                  }
-                ]
-              },
-              {
-                "kind": "container",
-                "id": "slot-8",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 8"},
-                "place": {"column": 2, "row": 3},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-8-item",
-                    "element": {"type": "slot", "index": 8},
-                    "size": {"w": {"px": 13}, "h": {"px": 13}},
-                    "margin": {"left": 3.3, "top": 3.3},
-                    "dimWhenEmpty": [8],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-cap",
-                    "element": {"type": "glyph", "slot": 8},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [8],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 8}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-8-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 8}}
-                  }
-                ]
-              },
-              {
-                "kind": "element",
-                "id": "dpad-glyph",
-                "element": {"type": "glyph", "position": "DPAD"},
-                "size": {"w": {"px": 9.1}, "h": {"px": 9.1}},
-                "margin": {"left": 3.9, "top": 3.9},
-                "opacity": 0.85,
-                "place": {"column": 2, "row": 2}
-              }
-            ]
+            "visible": {"from": "data", "expr": "magic_max > 0"},
+            "scale": 1.12
           },
           {
             "kind": "container",
             "id": "counts",
             "direction": "column",
-            "gap": {"x": 2.6, "y": 2.6},
+            "gap": {"x": 2.6, "y": 2},
             "align": "start",
             "scale": 0.9,
             "margin": {"top": 2.6},
@@ -1100,9 +1564,17 @@
                 "id": "wallet",
                 "direction": "row",
                 "align": "center",
-                "size": {"w": {"px": 62.4}, "h": {"px": 20.8}},
+                "gap": {"x": 3.9, "y": 0},
                 "children": [
-                  {"kind": "element", "id": "wallet-icon", "element": {"type": "sprite", "file": "hud-wallet"}},
+                  {
+                    "kind": "element",
+                    "id": "wallet-icon",
+                    "element": {
+                      "type": "part",
+                      "name": "count-icon",
+                      "with": {"file": "hud-rupee-icon", "w": 13.9, "h": 13.9}
+                    }
+                  },
                   {
                     "kind": "element",
                     "id": "wallet-count",
@@ -1144,31 +1616,16 @@
                 "id": "bomb-indicator",
                 "direction": "row",
                 "align": "center",
+                "gap": {"x": 3.9, "y": 0},
                 "children": [
                   {
-                    "kind": "container",
-                    "id": "bomb-gutter",
-                    "size": {"w": {"px": 15.6}, "h": {"px": 10.4}},
-                    "layout": "grid",
-                    "columns": ["auto"],
-                    "rows": ["auto"],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "bomb-icon",
-                        "margin": {"left": 1.3},
-                        "element": {"type": "sprite", "file": "hud-bomb-icon", "box": {"w": 20.8, "h": 10.4}},
-                        "place": {"column": 1, "row": 1}
-                      }
-                    ]
-                  },
-                  {
                     "kind": "element",
-                    "id": "bomb-gap",
-                    "size": {"w": {"px": 2.6}, "h": {"px": 10.4}},
-                    "element": {"type": "spacer"}
+                    "id": "bomb-icon",
+                    "element": {
+                      "type": "part",
+                      "name": "count-icon",
+                      "with": {"file": "hud-bomb-icon", "w": 27.8, "h": 13.9}
+                    }
                   },
                   {
                     "kind": "element",
@@ -1188,53 +1645,37 @@
                 "id": "arrow-indicator",
                 "direction": "row",
                 "align": "center",
+                "gap": {"x": 3.9, "y": 0},
                 "children": [
                   {
-                    "kind": "container",
-                    "id": "arrow-gutter",
-                    "size": {"w": {"px": 15.6}, "h": {"px": 10.4}},
-                    "layout": "grid",
-                    "columns": ["auto"],
-                    "rows": ["auto"],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "arrow-icon",
-                        "element": {
-                          "type": "switch",
-                          "cases": [
-                            {
-                              "when": "silver_arrows",
-                              "node": {
-                                "kind": "element",
-                                "id": "arrow-icon-silver",
-                                "margin": {"left": -2.6},
-                                "element": {
-                                  "type": "sprite",
-                                  "file": "hud-silver-arrow-icon",
-                                  "box": {"w": 20.8, "h": 10.4}
-                                }
-                              }
-                            }
-                          ],
-                          "otherwise": {
-                            "kind": "element",
-                            "id": "arrow-icon-normal",
-                            "margin": {"left": -2.6},
-                            "element": {"type": "sprite", "file": "hud-arrow-icon", "box": {"w": 20.8, "h": 10.4}}
-                          }
-                        },
-                        "place": {"column": 1, "row": 1}
-                      }
-                    ]
-                  },
-                  {
                     "kind": "element",
-                    "id": "arrow-gap",
-                    "size": {"w": {"px": 2.6}, "h": {"px": 10.4}},
-                    "element": {"type": "spacer"}
+                    "id": "arrow-icon",
+                    "element": {
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "silver_arrows",
+                          "node": {
+                            "kind": "element",
+                            "id": "arrow-icon-silver",
+                            "element": {
+                              "type": "part",
+                              "name": "count-icon",
+                              "with": {"file": "hud-silver-arrow-icon", "w": 19.1, "h": 9.6}
+                            }
+                          }
+                        }
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "arrow-icon-normal",
+                        "element": {
+                          "type": "part",
+                          "name": "count-icon",
+                          "with": {"file": "hud-arrow-icon", "w": 19.1, "h": 9.6}
+                        }
+                      }
+                    }
                   },
                   {
                     "kind": "element",
@@ -1254,31 +1695,16 @@
                 "id": "key-row",
                 "direction": "row",
                 "align": "center",
+                "gap": {"x": 3.9, "y": 0},
                 "children": [
                   {
-                    "kind": "container",
-                    "id": "key-gutter",
-                    "size": {"w": {"px": 15.6}, "h": {"px": 10.4}},
-                    "layout": "grid",
-                    "columns": ["auto"],
-                    "rows": ["auto"],
-                    "justifyItems": "start",
-                    "alignItems": "start",
-                    "children": [
-                      {
-                        "kind": "element",
-                        "id": "key-icon",
-                        "margin": {"left": 6.5},
-                        "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 10.4, "h": 10.4}},
-                        "place": {"column": 1, "row": 1}
-                      }
-                    ]
-                  },
-                  {
                     "kind": "element",
-                    "id": "key-gap",
-                    "size": {"w": {"px": 2.6}, "h": {"px": 10.4}},
-                    "element": {"type": "spacer"}
+                    "id": "key-icon",
+                    "element": {
+                      "type": "part",
+                      "name": "count-icon",
+                      "with": {"file": "hud-key-icon", "w": 13.9, "h": 13.9}
+                    }
                   },
                   {
                     "kind": "element",
@@ -1312,663 +1738,167 @@
             "kind": "container",
             "id": "face-group",
             "layout": "grid",
-            "columns": [{"px": 13}, {"px": 13}, {"px": 16.9}],
-            "rows": [{"px": 13}, {"px": 13}, {"px": 16.9}],
+            "columns": [{"px": 14.3}, {"px": 14.3}, {"px": 16.9}],
+            "rows": [{"px": 14.3}, {"px": 14.3}, {"px": 16.9}],
             "justifyItems": "start",
             "alignItems": "start",
-            "size": {"w": {"px": 42.9}, "h": {"px": 42.9}},
+            "size": {"w": {"px": 45.5}, "h": {"px": 45.5}},
             "children": [
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-1",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 1}},
                 "visible": {"from": "data", "expr": "slot_count >= 1"},
-                "place": {"column": 2, "row": 1},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-1-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-item",
-                    "element": {"type": "slot", "index": 1},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [1],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-cap",
-                    "element": {"type": "glyph", "slot": 1},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [1],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 1}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-1-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 1}}
-                  }
-                ]
+                "place": {"column": 2, "row": 1}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-2",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 2}},
                 "visible": {"from": "data", "expr": "slot_count >= 2"},
-                "place": {"column": 1, "row": 2},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-2-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-item",
-                    "element": {"type": "slot", "index": 2},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [2],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-cap",
-                    "element": {"type": "glyph", "slot": 2},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [2],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 2}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-2-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 2}}
-                  }
-                ]
+                "place": {"column": 1, "row": 2}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-3",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 3}},
                 "visible": {"from": "data", "expr": "slot_count >= 3"},
-                "place": {"column": 3, "row": 2},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-3-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-item",
-                    "element": {"type": "slot", "index": 3},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [3],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-cap",
-                    "element": {"type": "glyph", "slot": 3},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [3],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 3}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-3-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 3}}
-                  }
-                ]
+                "place": {"column": 3, "row": 2}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-4",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 4}},
                 "visible": {"from": "data", "expr": "slot_count >= 4"},
-                "place": {"column": 2, "row": 3},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-4-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-item",
-                    "element": {"type": "slot", "index": 4},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [4],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-cap",
-                    "element": {"type": "glyph", "slot": 4},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [4],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 4}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-4-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 4}}
-                  }
-                ]
+                "place": {"column": 2, "row": 3}
+              }
+            ]
+          },
+          {
+            "kind": "container",
+            "id": "dpad-group",
+            "layout": "grid",
+            "columns": [{"px": 14.3}, {"px": 14.3}, {"px": 16.9}],
+            "rows": [{"px": 14.3}, {"px": 14.3}, {"px": 16.9}],
+            "justifyItems": "start",
+            "alignItems": "start",
+            "size": {"w": {"px": 45.5}, "h": {"px": 45.5}},
+            "margin": {"top": 3.9},
+            "visible": {"from": "data", "expr": "slot_count >= 8"},
+            "children": [
+              {
+                "kind": "element",
+                "id": "slot-5",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 5}},
+                "visible": {"from": "data", "expr": "slot_count >= 5"},
+                "place": {"column": 2, "row": 1}
+              },
+              {
+                "kind": "element",
+                "id": "slot-6",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 6}},
+                "visible": {"from": "data", "expr": "slot_count >= 6"},
+                "place": {"column": 1, "row": 2}
+              },
+              {
+                "kind": "element",
+                "id": "slot-7",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 7}},
+                "visible": {"from": "data", "expr": "slot_count >= 7"},
+                "place": {"column": 3, "row": 2}
+              },
+              {
+                "kind": "element",
+                "id": "slot-8",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 8}},
+                "visible": {"from": "data", "expr": "slot_count >= 8"},
+                "place": {"column": 2, "row": 3}
+              },
+              {
+                "kind": "element",
+                "id": "dpad-glyph",
+                "element": {"type": "glyph", "position": "DPAD"},
+                "size": {"w": {"px": 9.1}, "h": {"px": 9.1}},
+                "margin": {"left": 5.2, "top": 5.2},
+                "opacity": 0.85,
+                "place": {"column": 2, "row": 2}
               }
             ]
           },
           {
             "kind": "container",
             "id": "more-slots",
+            "$comment": "The other buttons, in one row and only while something is on them.",
             "direction": "row",
-            "gap": {"x": 1.3, "y": 1.3},
-            "wrap": true,
+            "gap": {"x": 1.3, "y": 0},
             "justify": "end",
-            "size": {"w": {"px": 71.5}},
-            "visible": {"from": "data", "expr": "slot_count >= 9"},
+            "margin": {"top": 3.9},
             "children": [
               {
-                "kind": "container",
+                "kind": "element",
+                "id": "more-slot-5",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 5}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_5_filled == 1"}
+              },
+              {
+                "kind": "element",
+                "id": "more-slot-6",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 6}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_6_filled == 1"}
+              },
+              {
+                "kind": "element",
+                "id": "more-slot-7",
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 7}},
+                "visible": {"from": "data", "expr": "slot_count < 8 and slot_7_filled == 1"}
+              },
+              {
+                "kind": "element",
                 "id": "slot-9",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 9"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-9-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-9-item",
-                    "element": {"type": "slot", "index": 9},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [9],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-9-cap",
-                    "element": {"type": "glyph", "slot": 9},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [9],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-9-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 9}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-9-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 9}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 9}},
+                "visible": {"from": "data", "expr": "slot_count >= 9 and slot_9_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-10",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 10"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-10-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-10-item",
-                    "element": {"type": "slot", "index": 10},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [10],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-10-cap",
-                    "element": {"type": "glyph", "slot": 10},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [10],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-10-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 10}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-10-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 10}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 10}},
+                "visible": {"from": "data", "expr": "slot_count >= 10 and slot_10_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-11",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 11"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-11-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-11-item",
-                    "element": {"type": "slot", "index": 11},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [11],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-11-cap",
-                    "element": {"type": "glyph", "slot": 11},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [11],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-11-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 11}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-11-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 11}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 11}},
+                "visible": {"from": "data", "expr": "slot_count >= 11 and slot_11_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-12",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 12"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-12-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-12-item",
-                    "element": {"type": "slot", "index": 12},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [12],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-12-cap",
-                    "element": {"type": "glyph", "slot": 12},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [12],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-12-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 12}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-12-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 12}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 12}},
+                "visible": {"from": "data", "expr": "slot_count >= 12 and slot_12_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-13",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 13"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-13-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-13-item",
-                    "element": {"type": "slot", "index": 13},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [13],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-13-cap",
-                    "element": {"type": "glyph", "slot": 13},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [13],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-13-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 13}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-13-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 13}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 13}},
+                "visible": {"from": "data", "expr": "slot_count >= 13 and slot_13_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-14",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 14"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-14-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-14-item",
-                    "element": {"type": "slot", "index": 14},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [14],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-14-cap",
-                    "element": {"type": "glyph", "slot": 14},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [14],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-14-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 14}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-14-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 14}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 14}},
+                "visible": {"from": "data", "expr": "slot_count >= 14 and slot_14_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-15",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 15"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-15-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-15-item",
-                    "element": {"type": "slot", "index": 15},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [15],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-15-cap",
-                    "element": {"type": "glyph", "slot": 15},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [15],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-15-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 15}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-15-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 15}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 15}},
+                "visible": {"from": "data", "expr": "slot_count >= 15 and slot_15_filled == 1"}
               },
               {
-                "kind": "container",
+                "kind": "element",
                 "id": "slot-16",
-                "layout": "grid",
-                "columns": [{"px": 16.9}],
-                "rows": [{"px": 16.9}],
-                "justifyItems": "start",
-                "alignItems": "start",
-                "size": {"w": {"px": 16.9}, "h": {"px": 16.9}},
-                "visible": {"from": "data", "expr": "slot_count >= 16"},
-                "children": [
-                  {
-                    "kind": "element",
-                    "id": "slot-16-plate",
-                    "element": {"type": "spacer"},
-                    "size": {"w": {"px": 14.3}, "h": {"px": 14.3}},
-                    "margin": {"left": 2.6, "top": 2.6},
-                    "style": {
-                      "background": "rgba(0, 0, 0, 0.8)",
-                      "border": {"width": 1, "color": "#ffffff"},
-                      "radius": 999
-                    },
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-16-item",
-                    "element": {"type": "slot", "index": 16},
-                    "size": {"w": {"px": 10.4}, "h": {"px": 10.4}},
-                    "margin": {"left": 4.6, "top": 4.6},
-                    "dimWhenEmpty": [16],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-16-cap",
-                    "element": {"type": "glyph", "slot": 16},
-                    "size": {"w": {"px": 7.8}, "h": {"px": 7.8}},
-                    "dimWhenEmpty": [16],
-                    "place": {"column": 1, "row": 1}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-16-count",
-                    "element": {"type": "part", "name": "slot-count", "with": {"slot": 16}}
-                  },
-                  {
-                    "kind": "element",
-                    "id": "slot-16-word",
-                    "element": {"type": "part", "name": "slot-word", "with": {"slot": 16}}
-                  }
-                ]
+                "element": {"type": "part", "name": "play-button", "with": {"slot": 16}},
+                "visible": {"from": "data", "expr": "slot_count >= 16 and slot_16_filled == 1"}
               }
             ]
           }
@@ -2297,12 +2227,12 @@
                       "direction": "row",
                       "gap": {"x": 4, "y": 0},
                       "align": "center",
-                      "visible": {"from": "data", "expr": "has_focus == 1 and assigning == 0"},
+                      "visible": {"from": "data", "expr": "has_focus == 1"},
                       "children": [
                         {
                           "kind": "element",
                           "id": "hint-move-button",
-                          "element": {"type": "glyph", "position": "DPAD"},
+                          "element": {"type": "glyph", "press": "up"},
                           "size": {"w": {"px": 10}, "h": {"px": 10}}
                         },
                         {
@@ -2337,14 +2267,53 @@
                       "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}
                     },
                     {
-                      "kind": "element",
-                      "id": "hint-face-left-list",
-                      "element": {"type": "part", "name": "hint", "with": {"press": "face-left"}}
+                      "kind": "container",
+                      "id": "hint-take-off",
+                      "$comment": "The button the item under the cursor is on: pressing it takes the item off.",
+                      "direction": "row",
+                      "gap": {"x": 4, "y": 0},
+                      "align": "center",
+                      "visible": {
+                        "from": "data",
+                        "expr": "focus_slot > 0 and focus_owned == 1 and focus_tiers == 0 and carrying == 0 and focus_side == 0 and focus_slot != action_slot and focus_slot != cancel_slot"
+                      },
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "hint-take-off-button",
+                          "element": {"type": "glyph", "slot": {"from": "data", "expr": "focus_slot"}},
+                          "size": {"w": {"px": 10}, "h": {"px": 10}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "hint-take-off-words",
+                          "element": {
+                            "type": "text",
+                            "value": {
+                              "words": {
+                                "en": "Take off",
+                                "de": "Von der Taste",
+                                "es": "Quitar",
+                                "fr": "Enlever",
+                                "it": "Togli",
+                                "ja": "外す",
+                                "nl": "Weghalen",
+                                "pl": "Zdejmij",
+                                "pt": "Tirar",
+                                "sv": "Ta bort"
+                              }
+                            },
+                            "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 700},
+                            "color": "$ink"
+                          },
+                          "max": {"w": 76}
+                        }
+                      ]
                     },
                     {
                       "kind": "element",
-                      "id": "hint-face-top-list",
-                      "element": {"type": "part", "name": "hint", "with": {"press": "face-top"}}
+                      "id": "hint-map-list",
+                      "element": {"type": "part", "name": "hint", "with": {"press": "map"}}
                     },
                     {
                       "kind": "element",
@@ -2353,8 +2322,8 @@
                     },
                     {
                       "kind": "element",
-                      "id": "hint-slot-any-list",
-                      "element": {"type": "part", "name": "slot-hint"}
+                      "id": "hint-cancel-list",
+                      "element": {"type": "part", "name": "hint", "with": {"press": "cancel"}}
                     },
                     {
                       "kind": "element",
@@ -3138,11 +3107,7 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-1",
-                              "element": {
-                                "type": "part",
-                                "name": "heart-pieces",
-                                "with": {"file": "hud-heart-piece-1"}
-                              }
+                              "element": {"type": "part", "name": "heart-pieces", "with": {"file": "hud-heart-piece-1"}}
                             }
                           },
                           {
@@ -3150,11 +3115,7 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-2",
-                              "element": {
-                                "type": "part",
-                                "name": "heart-pieces",
-                                "with": {"file": "hud-heart-piece-2"}
-                              }
+                              "element": {"type": "part", "name": "heart-pieces", "with": {"file": "hud-heart-piece-2"}}
                             }
                           },
                           {
@@ -3162,11 +3123,7 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-3",
-                              "element": {
-                                "type": "part",
-                                "name": "heart-pieces",
-                                "with": {"file": "hud-heart-piece-3"}
-                              }
+                              "element": {"type": "part", "name": "heart-pieces", "with": {"file": "hud-heart-piece-3"}}
                             }
                           },
                           {
@@ -3174,22 +3131,14 @@
                             "node": {
                               "kind": "element",
                               "id": "pieces-art-4",
-                              "element": {
-                                "type": "part",
-                                "name": "heart-pieces",
-                                "with": {"file": "hud-heart-piece-4"}
-                              }
+                              "element": {"type": "part", "name": "heart-pieces", "with": {"file": "hud-heart-piece-4"}}
                             }
                           }
                         ],
                         "otherwise": {
                           "kind": "element",
                           "id": "pieces-art-0",
-                          "element": {
-                            "type": "part",
-                            "name": "heart-pieces",
-                            "with": {"file": "hud-heart-piece-0"}
-                          }
+                          "element": {"type": "part", "name": "heart-pieces", "with": {"file": "hud-heart-piece-0"}}
                         }
                       }
                     },
@@ -3280,67 +3229,118 @@
                   "kind": "container",
                   "id": "dungeon-things",
                   "direction": "row",
-                  "gap": {"x": 6, "y": 6},
-                  "align": "center",
+                  "gap": {"x": 2, "y": 6},
+                  "align": "start",
                   "justify": "center",
                   "wrap": true,
-                  "size": {"w": "fill", "h": {"px": 74}},
+                  "size": {"w": "fill"},
                   "visible": {"from": "data", "expr": "in_dungeon == 1"},
                   "children": [
                     {
-                      "kind": "element",
-                      "id": "dungeon-list",
-                      "element": {
-                        "type": "repeat",
-                        "list": {"from": "dungeon-items"},
-                        "child": {
+                      "kind": "container",
+                      "id": "dungeon-first",
+                      "direction": "row",
+                      "gap": {"x": 2, "y": 0},
+                      "align": "start",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "dungeon-first-list",
+                          "element": {"type": "part", "name": "dungeon-list", "with": {"from": 0, "to": 1}}
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "container",
+                      "id": "dungeon-second",
+                      "direction": "row",
+                      "gap": {"x": 2, "y": 0},
+                      "align": "start",
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "dungeon-second-list",
+                          "element": {"type": "part", "name": "dungeon-list", "with": {"from": 2, "to": 9}}
+                        },
+                        {
                           "kind": "container",
-                          "id": "dungeon-thing",
+                          "id": "dungeon-keys",
                           "direction": "column",
                           "gap": {"x": 0, "y": 2},
                           "align": "center",
                           "children": [
                             {
-                              "kind": "element",
-                              "id": "dungeon-thing-picture",
-                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                              "kind": "container",
+                              "id": "dungeon-keys-face",
+                              "layout": "grid",
+                              "columns": [{"px": 24}],
+                              "rows": [{"px": 24}],
+                              "justifyItems": "start",
+                              "alignItems": "start",
                               "size": {"w": {"px": 24}, "h": {"px": 24}},
-                              "states": [{"if": "owned == 0", "opacity": 0.4}]
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "dungeon-keys-picture",
+                                  "element": {"type": "sprite", "file": "hud-key-icon", "box": {"w": 24, "h": 24}},
+                                  "size": {"w": {"px": 24}, "h": {"px": 24}},
+                                  "place": {"column": 1, "row": 1},
+                                  "states": [{"if": "key_current == 0", "opacity": 0.4}]
+                                },
+                                {
+                                  "kind": "element",
+                                  "id": "dungeon-keys-count",
+                                  "element": {
+                                    "type": "text",
+                                    "value": {"from": "data", "expr": "key_current"},
+                                    "face": {"from": "font", "family": "sans", "size": 10.5, "weight": 800},
+                                    "color": "$ink",
+                                    "stroke": {"width": 1, "color": "#000000"},
+                                    "align": "end"
+                                  },
+                                  "place": {"column": 1, "row": 1},
+                                  "justifySelf": "end",
+                                  "alignSelf": "end",
+                                  "margin": {"right": -1, "bottom": -1}
+                                }
+                              ]
                             },
                             {
                               "kind": "element",
-                              "id": "dungeon-thing-name",
+                              "id": "dungeon-keys-name",
                               "element": {
                                 "type": "text",
-                                "value": "{item.name}",
+                                "value": {
+                                  "words": {
+                                    "en": "Small keys",
+                                    "de": "Kleine Schlüssel",
+                                    "es": "Llaves pequeñas",
+                                    "fr": "Petites clés",
+                                    "it": "Chiavi piccole",
+                                    "ja": "小さなカギ",
+                                    "nl": "Kleine sleutels",
+                                    "pl": "Małe klucze",
+                                    "pt": "Chaves pequenas",
+                                    "sv": "Små nycklar"
+                                  }
+                                },
                                 "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
                                 "color": "$ink",
                                 "align": "center",
                                 "wrap": true
                               },
-                              "states": [{"if": "owned == 0", "color": "$ink-dim"}],
-                              "size": {"w": {"px": 54}}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "dungeon-thing-count",
-                              "element": {
-                                "type": "text",
-                                "value": {"from": "data", "expr": "amount"},
-                                "face": {"from": "font", "family": "sans", "size": 8.5, "weight": 800},
-                                "color": "$accent"
-                              },
-                              "visible": {"from": "data", "expr": "has_amount == 1"}
+                              "states": [{"if": "key_current == 0", "color": "$ink-dim"}],
+                              "size": {"w": {"px": 50}}
                             }
                           ]
                         }
-                      }
+                      ]
                     }
                   ],
                   "justifySelf": "center",
                   "alignSelf": "center",
                   "place": {"column": 1, "row": 1},
-                  "max": {"w": 230}
+                  "max": {"w": 260}
                 },
                 {
                   "kind": "element",
@@ -3542,10 +3542,7 @@
                               "states": [
                                 {
                                   "if": "active == 1",
-                                  "style": {
-                                    "border": {"width": 1, "color": "$accent"},
-                                    "background": "$accent-back"
-                                  }
+                                  "style": {"border": {"width": 1, "color": "$accent"}, "background": "$accent-back"}
                                 }
                               ]
                             },
@@ -3610,11 +3607,11 @@
               "id": "card",
               "layout": "grid",
               "columns": ["fill"],
-              "rows": [{"px": 137}],
+              "rows": [{"px": 94}],
               "justifyItems": "start",
               "alignItems": "start",
-              "size": {"w": "fill", "h": {"px": 137}},
-              "visible": {"from": "data", "expr": "has_focus == 1"},
+              "size": {"w": "fill", "h": {"px": 94}},
+              "visible": {"from": "data", "expr": "has_focus == 1 and carrying == 0"},
               "margin": {"top": 11.7, "right": 8},
               "place": {"column": 2, "row": 1, "colSpan": 2},
               "children": [
@@ -3630,11 +3627,19 @@
                   "kind": "element",
                   "id": "card-picture",
                   "element": {"type": "sprite", "file": {"from": "data", "name": "focus.picture"}},
-                  "size": {"w": {"px": 26}, "h": {"px": 26}},
+                  "size": {"w": {"px": 18}, "h": {"px": 18}},
                   "place": {"column": 1, "row": 1},
-                  "justifySelf": "center",
-                  "margin": {"top": 10},
+                  "margin": {"left": 7, "top": 6},
                   "states": [{"if": "focus_owned == 0", "opacity": 0.18}]
+                },
+                {
+                  "kind": "element",
+                  "id": "card-action-button",
+                  "element": {"type": "glyph", "slot": {"from": "data", "expr": "focus_slot"}},
+                  "size": {"w": {"px": 16}, "h": {"px": 16}},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"left": 8, "top": 7},
+                  "visible": {"from": "data", "expr": "focus_action == 1"}
                 },
                 {
                   "kind": "element",
@@ -3647,7 +3652,7 @@
                     "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 41},
+                  "margin": {"left": 29, "right": 6, "top": 8.5},
                   "place": {"column": 1, "row": 1},
                   "size": {"w": "fill"}
                 },
@@ -3675,7 +3680,7 @@
                     "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 0"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 42},
+                  "margin": {"left": 29, "right": 6, "top": 10},
                   "place": {"column": 1, "row": 1},
                   "size": {"w": "fill"}
                 },
@@ -3685,7 +3690,7 @@
                   "element": {"type": "spacer"},
                   "size": {"w": "fill", "h": {"px": 1}},
                   "style": {"background": "$line"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 59},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 28},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -3701,7 +3706,7 @@
                     "align": "start"
                   },
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 63},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 31.5},
                   "place": {"column": 1, "row": 1},
                   "size": {"w": "fill", "h": {"px": 32}}
                 },
@@ -3715,7 +3720,7 @@
                     "from": "data",
                     "expr": "focus_owned == 1 and (focus_tiers > 1 or focus_has_amount == 1)"
                   },
-                  "margin": {"left": 8.2, "right": 8.3, "top": 97.3},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 65},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -3728,7 +3733,7 @@
                   "alignItems": "start",
                   "size": {"w": "fill", "h": {"px": 14}},
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 98.8},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 65.5},
                   "place": {"column": 1, "row": 1},
                   "children": [
                     {
@@ -3839,11 +3844,8 @@
                   "element": {"type": "spacer"},
                   "size": {"w": "fill", "h": {"px": 1}},
                   "style": {"background": "$line-soft"},
-                  "visible": {
-                    "from": "data",
-                    "expr": "focus_owned == 1 and (assigning == 1 or focus_slot > 0 or focus_worn == 1)"
-                  },
-                  "margin": {"left": 8.2, "right": 8.3, "top": 113.8},
+                  "visible": {"from": "data", "expr": "focus_owned == 1 and (focus_slot > 0 or focus_worn == 1)"},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 79.5},
                   "place": {"column": 1, "row": 1}
                 },
                 {
@@ -3856,7 +3858,7 @@
                   "alignItems": "start",
                   "size": {"w": "fill", "h": {"px": 14}},
                   "visible": {"from": "data", "expr": "focus_owned == 1"},
-                  "margin": {"left": 8.2, "right": 8.3, "top": 117},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 79.8},
                   "place": {"column": 1, "row": 1},
                   "children": [
                     {
@@ -3865,37 +3867,6 @@
                       "element": {
                         "type": "switch",
                         "cases": [
-                          {
-                            "when": "assigning == 1",
-                            "node": {
-                              "kind": "element",
-                              "id": "card-press",
-                              "element": {
-                                "type": "text",
-                                "value": {
-                                  "words": {
-                                    "en": "Press a button for it",
-                                    "de": "Drücke eine Taste dafür",
-                                    "es": "Pulsa un botón",
-                                    "fr": "Appuyez sur un bouton",
-                                    "it": "Premi un pulsante",
-                                    "ja": "ボタンを押して決める",
-                                    "nl": "Druk op een knop",
-                                    "pl": "Naciśnij przycisk",
-                                    "pt": "Aperte um botão",
-                                    "sv": "Tryck på en knapp"
-                                  }
-                                },
-                                "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
-                                "color": "$accent",
-                                "align": "start"
-                              },
-                              "justifySelf": "start",
-                              "alignSelf": "center",
-                              "place": {"column": 1, "row": 1},
-                              "size": {"w": "fill"}
-                            }
-                          },
                           {
                             "when": "focus_slot > 0",
                             "node": {
@@ -3979,57 +3950,143 @@
                   ]
                 }
               ]
+            },
+            {
+              "kind": "container",
+              "id": "carry-card",
+              "$comment": "What the card shows while an item is in the hand.",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": [{"px": 94}],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "size": {"w": "fill", "h": {"px": 94}},
+              "visible": {"from": "data", "expr": "carrying == 1"},
+              "margin": {"top": 11.7, "right": 8},
+              "place": {"column": 2, "row": 1, "colSpan": 2},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "carry-plate",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": "fill"},
+                  "style": {"background": "$card", "border": {"width": 1, "color": "$accent"}, "radius": 3},
+                  "place": {"column": 1, "row": 1}
+                },
+                {
+                  "kind": "element",
+                  "id": "carry-picture",
+                  "element": {"type": "sprite", "file": {"from": "data", "name": "picked.picture"}},
+                  "size": {"w": {"px": 18}, "h": {"px": 18}},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"left": 7, "top": 6}
+                },
+                {
+                  "kind": "element",
+                  "id": "carry-name",
+                  "element": {
+                    "type": "text",
+                    "value": "{picked.name}",
+                    "face": {"from": "font", "family": "sans", "size": 13, "weight": 700},
+                    "color": "$ink",
+                    "align": "start"
+                  },
+                  "margin": {"left": 29, "right": 6, "top": 8.5},
+                  "place": {"column": 1, "row": 1},
+                  "size": {"w": "fill"}
+                },
+                {
+                  "kind": "element",
+                  "id": "carry-line",
+                  "element": {"type": "spacer"},
+                  "size": {"w": "fill", "h": {"px": 1}},
+                  "style": {"background": "$line"},
+                  "margin": {"left": 8.2, "right": 8.3, "top": 28},
+                  "place": {"column": 1, "row": 1}
+                },
+                {
+                  "kind": "element",
+                  "id": "carry-text",
+                  "element": {
+                    "type": "text",
+                    "value": {
+                      "words": {
+                        "en": "Put it on another place, or press the button you want it on.",
+                        "de": "Lege ihn an einen anderen Platz oder drücke die Taste, auf die er soll.",
+                        "es": "Ponlo en otro sitio o pulsa el botón en el que lo quieres.",
+                        "fr": "Posez-le ailleurs ou appuyez sur le bouton où vous le voulez.",
+                        "it": "Mettilo in un altro posto o premi il pulsante su cui lo vuoi.",
+                        "ja": "別の場所に置くか、入れたいボタンを押してください。",
+                        "nl": "Leg het op een andere plek of druk op de knop waar je het wilt.",
+                        "pl": "Połóż go w innym miejscu lub naciśnij przycisk, na którym ma być.",
+                        "pt": "Coloque em outro lugar ou aperte o botão em que você o quer.",
+                        "sv": "Lägg det på en annan plats eller tryck på knappen där du vill ha det."
+                      }
+                    },
+                    "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                    "color": "$ink",
+                    "wrap": true,
+                    "lines": 5,
+                    "align": "start"
+                  },
+                  "margin": {"left": 8.2, "right": 8.3, "top": 31.5},
+                  "place": {"column": 1, "row": 1},
+                  "size": {"w": "fill", "h": {"px": 58}}
+                }
+              ]
+            },
+            {
+              "kind": "container",
+              "id": "map-room",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": [{"px": 62}],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "size": {"w": "fill", "h": {"px": 62}},
+              "visible": {"from": "data", "expr": "slot_count >= 1"},
+              "margin": {"top": 108.7, "right": 8},
+              "place": {"column": 2, "row": 1, "colSpan": 2},
+              "children": [
+                {
+                  "kind": "element",
+                  "id": "map",
+                  "element": {"type": "part", "name": "button-map"},
+                  "place": {"column": 1, "row": 1}
+                }
+              ]
             }
           ]
         },
         "presses": [
           {
-            "on": "slot-any",
-            "act": {"do": "assign"},
-            "when": "assigning == 1",
-            "hint": {
-              "words": {
-                "en": "Press the button you want",
-                "de": "Drücke die gewünschte Taste",
-                "es": "Pulsa el botón que quieras",
-                "fr": "Appuyez sur le bouton voulu",
-                "it": "Premi il tasto che vuoi",
-                "ja": "すきな ボタンを おして",
-                "nl": "Druk op de knop die je wilt",
-                "pl": "Naciśnij wybrany przycisk",
-                "pt": "Aperte o botão que quiser",
-                "sv": "Tryck på knappen du vill ha"
-              }
-            }
-          },
-          {
-            "on": "pause",
+            "on": "cancel",
             "act": {"do": "stop-assigning"},
-            "when": "assigning == 1",
+            "when": "carrying == 1",
             "hint": {
               "words": {
-                "en": "Stop",
-                "de": "Abbrechen",
-                "es": "Cancelar",
-                "fr": "Annuler",
-                "it": "Annulla",
-                "ja": "やめる",
-                "nl": "Stoppen",
-                "pl": "Przerwij",
-                "pt": "Cancelar",
-                "sv": "Avbryt"
+                "en": "Put back",
+                "de": "Zurücklegen",
+                "es": "Devolver",
+                "fr": "Remettre",
+                "it": "Rimetti",
+                "ja": "元に戻す",
+                "nl": "Terugleggen",
+                "pl": "Odłóż",
+                "pt": "Devolver",
+                "sv": "Lägg tillbaka"
               }
             }
           },
           {
             "on": "trigger-left",
             "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
-            "when": "assigning == 0"
+            "when": "carrying == 0"
           },
           {
             "on": "trigger-right",
             "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
-            "when": "assigning == 0"
+            "when": "carrying == 0"
           }
         ],
         "pages": [
@@ -4058,23 +4115,18 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill", "fill", "fill"],
-                  "gridWidth": 167.6,
+                  "gridWidth": 175.6,
                   "list": "items",
-                  "sorts": [
-                    {"id": "game", "by": "index"},
-                    {"id": "on-buttons", "by": "slot > 0 ? slot : 99"},
-                    {"id": "found", "by": "1 - owned"}
-                  ],
-                  "leftEdge": "index % 5 == 0 and assigning == 0",
-                  "rightEdge": "(index % 5 == 4 or index == count - 1) and assigning == 0"
+                  "leftEdge": "index % 5 == 0 and carrying == 0",
+                  "rightEdge": "(index % 5 == 4 or index == count - 1) and carrying == 0"
                 }
               }
             },
             "presses": [
               {
-                "on": "face-top",
+                "on": "map",
                 "act": {"do": "step-sort", "list": "items"},
-                "when": "assigning == 0",
+                "when": "carrying == 0",
                 "hint": {
                   "words": {
                     "en": "Sort",
@@ -4117,13 +4169,34 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill", "fill"],
-                  "gridWidth": 133.2,
+                  "gridWidth": 141.2,
                   "list": "bottles",
-                  "leftEdge": "index % 4 == 0 and assigning == 0",
-                  "rightEdge": "(index % 4 == 3 or index == count - 1) and assigning == 0"
+                  "leftEdge": "index % 4 == 0 and carrying == 0",
+                  "rightEdge": "(index % 4 == 3 or index == count - 1) and carrying == 0"
                 }
               }
-            }
+            },
+            "presses": [
+              {
+                "on": "map",
+                "act": {"do": "step-sort", "list": "bottles"},
+                "when": "carrying == 0",
+                "hint": {
+                  "words": {
+                    "en": "Sort",
+                    "de": "Sortieren",
+                    "es": "Ordenar",
+                    "fr": "Trier",
+                    "it": "Ordina",
+                    "ja": "ならべかえ",
+                    "nl": "Sorteren",
+                    "pl": "Sortuj",
+                    "pt": "Ordenar",
+                    "sv": "Sortera"
+                  }
+                }
+              }
+            ]
           },
           {
             "id": "medallions",
@@ -4150,13 +4223,34 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill"],
-                  "gridWidth": 98.8,
+                  "gridWidth": 106.8,
                   "list": "medallions",
-                  "leftEdge": "index % 3 == 0 and assigning == 0",
-                  "rightEdge": "(index % 3 == 2 or index == count - 1) and assigning == 0"
+                  "leftEdge": "index % 3 == 0 and carrying == 0",
+                  "rightEdge": "(index % 3 == 2 or index == count - 1) and carrying == 0"
                 }
               }
-            }
+            },
+            "presses": [
+              {
+                "on": "map",
+                "act": {"do": "step-sort", "list": "medallions"},
+                "when": "carrying == 0",
+                "hint": {
+                  "words": {
+                    "en": "Sort",
+                    "de": "Sortieren",
+                    "es": "Ordenar",
+                    "fr": "Trier",
+                    "it": "Ordina",
+                    "ja": "ならべかえ",
+                    "nl": "Sorteren",
+                    "pl": "Sortuj",
+                    "pt": "Ordenar",
+                    "sv": "Sortera"
+                  }
+                }
+              }
+            ]
           },
           {
             "id": "gear",
@@ -4206,7 +4300,7 @@
                       "kind": "container",
                       "id": "gear-rows",
                       "direction": "column",
-                      "gap": {"x": 0, "y": 2.2},
+                      "gap": {"x": 0, "y": 1.6},
                       "children": [
                         {
                           "kind": "element",
@@ -4226,7 +4320,7 @@
                                   {
                                     "on": "confirm",
                                     "act": {"do": "wear"},
-                                    "when": "owned == 1 and assigning == 0",
+                                    "when": "owned == 1",
                                     "hint": {
                                       "words": {
                                         "en": "Use this one",
@@ -4260,10 +4354,10 @@
                                   "id": "gear-tile",
                                   "layout": "grid",
                                   "columns": [{"px": 21.7}],
-                                  "rows": [{"px": 22.1}],
+                                  "rows": [{"px": 19.6}],
                                   "justifyItems": "start",
                                   "alignItems": "start",
-                                  "size": {"w": {"px": 21.7}, "h": {"px": 22.1}},
+                                  "size": {"w": {"px": 21.7}, "h": {"px": 19.6}},
                                   "children": [
                                     {
                                       "kind": "element",
@@ -4288,9 +4382,20 @@
                                         {
                                           "if": "focused == 1",
                                           "style": {
-                                            "background": "$accent-back",
+                                            "background": "$glow-fill",
                                             "border": {"width": 1, "color": "$accent"},
-                                            "outline": {"width": 1, "color": "$accent"}
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
                                           }
                                         }
                                       ]
@@ -4298,10 +4403,7 @@
                                     {
                                       "kind": "element",
                                       "id": "gear-picture",
-                                      "element": {
-                                        "type": "sprite",
-                                        "file": {"from": "data", "name": "item.picture"}
-                                      },
+                                      "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
                                       "size": {"w": {"px": 16}, "h": {"px": 16}},
                                       "place": {"column": 1, "row": 1},
                                       "justifySelf": "center",
@@ -4452,43 +4554,43 @@
                               "element": {
                                 "type": "hero",
                                 "place": "here",
-                                "zoom": 3,
+                                "zoom": 2.7,
                                 "facing": "down",
                                 "poses": [{"pose": "stand"}]
                               },
-                              "size": {"w": {"px": 51}, "h": {"px": 68}},
-                              "margin": {"left": 26.3, "top": 16.8},
+                              "size": {"w": {"px": 86.4}, "h": {"px": 94.5}},
+                              "margin": {"left": 8.8, "top": 0.3},
                               "place": {"column": 1, "row": 1}
                             },
                             {
                               "kind": "element",
                               "id": "gear-point-sword",
                               "element": {"type": "part", "name": "gear-point"},
-                              "margin": {"left": 16.5, "top": 25}
+                              "margin": {"left": 34.3, "top": 46.2}
                             },
                             {
                               "kind": "element",
                               "id": "gear-point-shield",
                               "element": {"type": "part", "name": "gear-point"},
-                              "margin": {"left": 15, "top": 43}
+                              "margin": {"left": 30.7, "top": 49.9}
                             },
                             {
                               "kind": "element",
                               "id": "gear-point-mail",
                               "element": {"type": "part", "name": "gear-point"},
-                              "margin": {"left": 18, "top": 62}
+                              "margin": {"left": 43.5, "top": 54.4}
                             },
                             {
                               "kind": "element",
                               "id": "gear-point-gloves",
                               "element": {"type": "part", "name": "gear-point"},
-                              "margin": {"left": 21.5, "top": 76}
+                              "margin": {"left": 30.7, "top": 58.1}
                             },
                             {
                               "kind": "element",
                               "id": "gear-point-bow",
                               "element": {"type": "part", "name": "gear-point"},
-                              "margin": {"left": 27.7, "top": 87.6}
+                              "margin": {"left": 34.3, "top": 63.2}
                             }
                           ]
                         }
@@ -4549,7 +4651,7 @@
                   "align": "start",
                   "size": {"w": "fill"},
                   "place": {"column": 1, "row": 1},
-                  "margin": {"top": 146.5},
+                  "margin": {"top": 140.5},
                   "children": [
                     {
                       "kind": "element",
@@ -4625,6 +4727,236 @@
                         }
                       ],
                       "min": {"w": 117}
+                    }
+                  ]
+                },
+                {
+                  "kind": "container",
+                  "id": "roles-line",
+                  "$comment": "The two buttons that keep a fixed job: action and cancel, in play and in the menu.",
+                  "direction": "row",
+                  "gap": {"x": 0, "y": 0},
+                  "align": "start",
+                  "size": {"w": "fill"},
+                  "place": {"column": 1, "row": 1},
+                  "margin": {"top": 151},
+                  "visible": {"from": "data", "expr": "slot_count >= 1"},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "roles-space",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"pct": 7.5147}, "h": {"px": 0.5}},
+                      "style": {}
+                    },
+                    {
+                      "kind": "container",
+                      "id": "roles",
+                      "direction": "column",
+                      "gap": {"x": 0, "y": 0.5},
+                      "align": "start",
+                      "size": {"w": "fill"},
+                      "max": {"w": 232},
+                      "children": [
+                        {
+                          "kind": "container",
+                          "id": "roles-head",
+                          "direction": "row",
+                          "gap": {"x": 4, "y": 0},
+                          "align": "center",
+                          "size": {"w": "fill"},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "roles-title",
+                              "element": {
+                                "type": "text",
+                                "value": {
+                                  "words": {
+                                    "en": "Main buttons",
+                                    "de": "Haupttasten",
+                                    "es": "Botones principales",
+                                    "fr": "Boutons principaux",
+                                    "it": "Pulsanti principali",
+                                    "ja": "メインボタン",
+                                    "nl": "Hoofdknoppen",
+                                    "pl": "Główne przyciski",
+                                    "pt": "Botões principais",
+                                    "sv": "Huvudknappar"
+                                  }
+                                },
+                                "face": {"from": "font", "family": "sans", "size": 7.5, "weight": 700},
+                                "color": "$ink-soft"
+                              },
+                              "max": {"w": 110}
+                            },
+                            {
+                              "kind": "element",
+                              "id": "roles-rule",
+                              "element": {"type": "spacer"},
+                              "size": {"w": "fill", "h": {"px": 0.7}},
+                              "style": {"background": "$line-soft"}
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "container",
+                          "id": "roles-row",
+                          "margin": {"top": -6},
+                          "direction": "row",
+                          "gap": {"x": 5, "y": 0},
+                          "align": "center",
+                          "size": {"w": "fill"},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "role-list",
+                              "element": {
+                                "type": "repeat",
+                                "list": {"from": "roles"},
+                                "child": {
+                                  "kind": "container",
+                                  "id": "role",
+                                  "layout": "grid",
+                                  "columns": ["fill"],
+                                  "rows": [{"px": 17}],
+                                  "justifyItems": "start",
+                                  "alignItems": "end",
+                                  "size": {"w": {"px": 82}, "h": {"px": 17}},
+                                  "focus": {
+                                    "presses": [
+                                      {
+                                        "on": "confirm",
+                                        "act": {
+                                          "do": "assign",
+                                          "slot": {"from": "data", "expr": "action == 1 ? cancel_slot : action_slot"}
+                                        },
+                                        "when": "action_slot > 0 and cancel_slot > 0",
+                                        "hint": {
+                                          "words": {
+                                            "en": "Swap the two",
+                                            "de": "Beide tauschen",
+                                            "es": "Intercambiar los dos",
+                                            "fr": "Échanger les deux",
+                                            "it": "Scambia i due",
+                                            "ja": "2つを入れ替える",
+                                            "nl": "Beide wisselen",
+                                            "pl": "Zamień oba",
+                                            "pt": "Trocar os dois",
+                                            "sv": "Byt plats på dem"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "on": "slot-any",
+                                        "act": {"do": "assign"},
+                                        "hint": {
+                                          "words": {
+                                            "en": "Press the button you want",
+                                            "de": "Drücke die gewünschte Taste",
+                                            "es": "Pulsa el botón que quieras",
+                                            "fr": "Appuyez sur le bouton voulu",
+                                            "it": "Premi il tasto che vuoi",
+                                            "ja": "使いたいボタンを押す",
+                                            "nl": "Druk op de knop die je wilt",
+                                            "pl": "Naciśnij wybrany przycisk",
+                                            "pt": "Aperte o botão que quiser",
+                                            "sv": "Tryck på knappen du vill ha"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "on": "left",
+                                        "act": {"do": "step-page", "by": -1, "level": 1, "wrap": true},
+                                        "when": "index == 0"
+                                      },
+                                      {
+                                        "on": "right",
+                                        "act": {"do": "step-page", "by": 1, "level": 1, "wrap": true},
+                                        "when": "index == count - 1"
+                                      }
+                                    ]
+                                  },
+                                  "children": [
+                                    {
+                                      "kind": "element",
+                                      "id": "role-frame",
+                                      "element": {"type": "spacer"},
+                                      "size": {"w": "fill", "h": {"px": 11}},
+                                      "style": {
+                                        "background": "$clear",
+                                        "border": {"width": 1, "color": "$clear"},
+                                        "radius": 0.5
+                                      },
+                                      "place": {"column": 1, "row": 1},
+                                      "states": [
+                                        {
+                                          "if": "focused == 1",
+                                          "style": {
+                                            "background": "$glow-fill",
+                                            "border": {"width": 1, "color": "$accent"},
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "container",
+                                      "id": "role-face",
+                                      "direction": "row",
+                                      "gap": {"x": 3, "y": 0},
+                                      "align": "center",
+                                      "size": {"w": "fill", "h": {"px": 11}},
+                                      "margin": {"left": 2, "right": 2},
+                                      "place": {"column": 1, "row": 1},
+                                      "children": [
+                                        {
+                                          "kind": "element",
+                                          "id": "role-button",
+                                          "element": {"type": "part", "name": "slot-badge", "with": {"slot": "slot"}},
+                                          "size": {"w": {"px": 8}, "h": {"px": 8}},
+                                          "margin": {"left": 0, "top": 0}
+                                        },
+                                        {
+                                          "kind": "element",
+                                          "id": "role-name",
+                                          "element": {
+                                            "type": "text",
+                                            "value": "{item.name}",
+                                            "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                                            "color": "$ink",
+                                            "stroke": {"width": 0.9, "color": "rgba(0, 0, 0, 0.85)"},
+                                            "align": "start"
+                                          },
+                                          "size": {"w": "fill"}
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "element",
+                      "id": "roles-end",
+                      "element": {"type": "spacer"},
+                      "size": {"w": {"px": 4}, "h": {"px": 0.5}},
+                      "style": {}
                     }
                   ]
                 }
@@ -4743,9 +5075,20 @@
                                         {
                                           "if": "focused == 1",
                                           "style": {
-                                            "background": "$accent-back",
+                                            "background": "$glow-fill",
                                             "border": {"width": 1, "color": "$accent"},
-                                            "outline": {"width": 1, "color": "$accent"}
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
                                           }
                                         }
                                       ]
@@ -4753,10 +5096,7 @@
                                     {
                                       "kind": "element",
                                       "id": "always-picture",
-                                      "element": {
-                                        "type": "sprite",
-                                        "file": {"from": "data", "name": "item.picture"}
-                                      },
+                                      "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
                                       "size": {"w": {"px": 16}, "h": {"px": 16}},
                                       "place": {"column": 1, "row": 1},
                                       "justifySelf": "center",
@@ -5358,13 +5698,13 @@
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-7",
-                          "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
+                          "id": "system-slot-8",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-8",
-                          "element": {"type": "part", "name": "button-left", "with": {"slot": 8}}
+                          "id": "system-slot-7",
+                          "element": {"type": "part", "name": "button-left", "with": {"slot": 7}}
                         }
                       ],
                       "size": {"w": {"px": 38.5}, "h": {"px": 79}}
@@ -5380,149 +5720,11 @@
                       "size": {"w": "fill", "h": {"px": 79}},
                       "children": [
                         {
-                          "kind": "container",
+                          "kind": "element",
                           "id": "pad",
-                          "layout": "grid",
-                          "columns": [
-                            {"pct": 15},
-                            {"pct": 16},
-                            {"pct": 25},
-                            {"pct": 14},
-                            {"pct": 7},
-                            {"pct": 7},
-                            "fill"
-                          ],
-                          "rows": ["fill"],
-                          "justifyItems": "start",
-                          "alignItems": "start",
-                          "size": {"w": "fill", "h": {"px": 56}},
-                          "margin": {"top": 10},
-                          "place": {"column": 2, "row": 1},
-                          "children": [
-                            {
-                              "kind": "element",
-                              "id": "pad-body",
-                              "element": {"type": "spacer"},
-                              "size": {"w": "fill", "h": {"px": 56}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": [18, 18, 26, 26]},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-left-stick",
-                              "element": {"type": "spacer"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-                              "margin": {"top": 9},
-                              "place": {"column": 2, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-right-stick",
-                              "element": {"type": "spacer"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "style": {"border": {"width": 1, "color": "$line"}, "radius": 999},
-                              "margin": {"top": 27},
-                              "place": {"column": 4, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-cross",
-                              "element": {"type": "glyph", "position": "DPAD"},
-                              "size": {"w": {"px": 13}, "h": {"px": 13}},
-                              "opacity": 0.8,
-                              "margin": {"top": 27},
-                              "place": {"column": 3, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-1",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 9},
-                              "place": {"column": 6, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-2",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 16},
-                              "place": {"column": 5, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-3",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 16},
-                              "place": {"column": 7, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-face-4",
-                              "element": {"type": "part", "name": "pad-face"},
-                              "margin": {"top": 23},
-                              "place": {"column": 6, "row": 1}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-1",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 18},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-2",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 23},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-3",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 28},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-4",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 33},
-                              "place": {"column": 1, "row": 1, "colSpan": 7},
-                              "justifySelf": "end"
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-5",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 18},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-6",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 23},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-7",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 28},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            },
-                            {
-                              "kind": "element",
-                              "id": "pad-point-8",
-                              "element": {"type": "part", "name": "pad-point"},
-                              "margin": {"top": 33},
-                              "place": {"column": 1, "row": 1, "colSpan": 7}
-                            }
-                          ]
+                          "element": {"type": "controller", "color": "$ink", "lit": "$accent", "width": 1},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 2, "row": 1}
                         }
                       ]
                     },
@@ -5539,11 +5741,6 @@
                         },
                         {
                           "kind": "element",
-                          "id": "system-slot-2",
-                          "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
-                        },
-                        {
-                          "kind": "element",
                           "id": "system-slot-3",
                           "element": {"type": "part", "name": "button-right", "with": {"slot": 3}}
                         },
@@ -5551,6 +5748,11 @@
                           "kind": "element",
                           "id": "system-slot-4",
                           "element": {"type": "part", "name": "button-right", "with": {"slot": 4}}
+                        },
+                        {
+                          "kind": "element",
+                          "id": "system-slot-2",
+                          "element": {"type": "part", "name": "button-right", "with": {"slot": 2}}
                         }
                       ],
                       "size": {"w": {"px": 38.5}, "h": {"px": 79}}
@@ -5613,21 +5815,14 @@
     ],
     "start": "inventory",
     "remember": true,
+    "roleButtons": true,
     "presses": [
-      {
-        "on": "shoulder-left",
-        "act": {"do": "step-page", "by": -1, "level": 0, "wrap": true},
-        "when": "assigning == 0"
-      },
-      {
-        "on": "shoulder-right",
-        "act": {"do": "step-page", "by": 1, "level": 0, "wrap": true},
-        "when": "assigning == 0"
-      },
+      {"on": "shoulder-left", "act": {"do": "step-page", "by": -1, "level": 0, "wrap": true}, "when": "carrying == 0"},
+      {"on": "shoulder-right", "act": {"do": "step-page", "by": 1, "level": 0, "wrap": true}, "when": "carrying == 0"},
       {
         "on": "pause",
         "act": {"do": "close"},
-        "when": "assigning == 0",
+        "when": "carrying == 0",
         "hint": {
           "words": {
             "en": "Close",
@@ -5643,7 +5838,7 @@
           }
         }
       },
-      {"on": "cancel", "act": {"do": "close"}, "when": "assigning == 0"}
+      {"on": "cancel", "act": {"do": "close"}, "when": "carrying == 0"}
     ],
     "veil": {"paint": "$veil", "opacity": 0.94},
     "playHud": "hide",

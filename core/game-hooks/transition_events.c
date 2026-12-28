@@ -31,6 +31,7 @@ void GameHook_ModuleFrameEnd(void) {
   // The riddle quest's basket in the same menu's equipment box (gba_basket_panel.c).
   GbaAlttp_BasketFrameEnd();
   CutQuarterMagic_FrameEnd();
+  CutSoldierHelmet_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its

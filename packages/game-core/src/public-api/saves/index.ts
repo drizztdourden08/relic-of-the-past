@@ -24,6 +24,9 @@ export type {
 export {
   ALL_SAVE_FIELDS, INVENTORY_SLOT, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, inventoryOffset, readField, writeField,
 } from '../../save-file/save-fields';
+export {
+  BIG_KEY_OFFSET, COMPASS_OFFSET, DUNGEON_KEYS_OFFSET, MAP_OFFSET,
+} from '../../save-file/save-fields/save-field-offsets.constants';
 export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
 export { settleAbilities, settleBottles, slotOffset } from '../../save-file/save-links';
 export {

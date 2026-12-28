@@ -178,6 +178,8 @@
   "toolbar.hero.hint": "Dibuja a Link tal como está, o lo acerca dentro del juego.",
   "toolbar.snapshot": "Imagen del juego",
   "toolbar.snapshot.hint": "El juego tal como estaba al abrir el menú.",
+  "toolbar.controller": "Mando",
+  "toolbar.controller.hint": "El mando o teclado en uso, dibujado.",
   "node.container": "contenedor",
   "summary.image": "imagen",
   "summary.linear": "lineal",

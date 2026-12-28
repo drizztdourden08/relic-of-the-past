@@ -50,14 +50,7 @@ void SDLCALL AudioCallback(void *userdata, Uint8 *stream, int len) {
 // ---------------------------------------------------------------------------
 // Renderer (SDL2 software path only)
 // ---------------------------------------------------------------------------
-static bool SdlRenderer_Init(SDL_Window *window) {
-  // Match native: use PRESENTVSYNC to synchronize rendering with display refresh.
-  // Without this, SDL_RenderPresent returns instantly and the game runs uncapped.
-  SDL_Renderer *renderer = SDL_CreateRenderer(window, -1,
-    SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-  if (!renderer) {
-    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
-  }
+static bool UseRenderer(SDL_Renderer *renderer) {
   if (!renderer) {
     fprintf(stderr, "Failed to create renderer: %s\n", SDL_GetError());
     return false;
@@ -78,6 +71,17 @@ static bool SdlRenderer_Init(SDL_Window *window) {
     return false;
   }
   return true;
+}
+
+static bool SdlRenderer_Init(SDL_Window *window) {
+  // Match native: use PRESENTVSYNC to synchronize rendering with display refresh.
+  // Without this, SDL_RenderPresent returns instantly and the game runs uncapped.
+  SDL_Renderer *renderer = SDL_CreateRenderer(window, -1,
+    SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+  if (!renderer) {
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
+  }
+  return UseRenderer(renderer);
 }
 
 // Live size change: the texture is sized to the frame at creation, so a different g_snes_width/height
@@ -102,6 +106,18 @@ void SdlRenderer_Resize(void) {
 static void SdlRenderer_Destroy(void) {
   SDL_DestroyTexture(g_texture);
   SDL_DestroyRenderer(g_renderer);
+  g_texture = NULL;
+  g_renderer = NULL;
+}
+
+bool SdlRenderer_Rebuild(bool software) {
+  SdlRenderer_Destroy();
+  SDL_DestroyWindowSurface(g_window);
+  return UseRenderer(SDL_CreateRenderer(g_window, -1, software ? SDL_RENDERER_SOFTWARE : SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC));
+}
+
+bool SdlRenderer_IsReady(void) {
+  return g_renderer != NULL && g_texture != NULL;
 }
 
 static void SdlRenderer_BeginDraw(int width, int height, uint8 **pixels, int *pitch) {
