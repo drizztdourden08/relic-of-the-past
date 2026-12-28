@@ -23,6 +23,8 @@ type SpriteSlice = { romFile: string | null; available: boolean; base: string; r
 
 type NamesSlice = Readonly<Record<string, string>>;
 
+type NamedLists = Readonly<Record<string, readonly string[]>>;
+
 type Watch = (listener: () => void) => () => void;
 
-export type { NamesSlice, SessionSlice, SpriteSlice, TrackerSlice, Watch };
+export type { NamedLists, NamesSlice, SessionSlice, SpriteSlice, TrackerSlice, Watch };
