@@ -6,6 +6,7 @@ import { setSessionReceiptMessages } from '../session-dialogue';
 import { getCompletedChecks, onCompletedChecksChanged } from '../tracker';
 import { firedLocations, onFiredLocation } from './override-fire-registry';
 import { itemAt } from '@app/checked-access';
+import { onStreamerModeChanged } from '@app/hooks/on-streamer-mode-changed';
 import type { CheckId } from '@rotp/game-data';
 
 const completedKeysOf = (checks: ReadonlySet<CheckId>): Set<LocationKey> =>
@@ -37,11 +38,13 @@ const startSessionReceiptTexts = (
       log.randomizer(`${tag} Receipt text: refresh refused, the previous lines stand`, 'warn');
       return;
     }
-    log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed for the tracker's new counts`);
+    log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed`);
   };
+  const refreshNow = (): void => refresh(getCompletedChecks());
   const unsubscribeChecks = onCompletedChecksChanged(refresh);
-  const unsubscribeFired = onFiredLocation(() => refresh(getCompletedChecks()));
-  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); };
+  const unsubscribeFired = onFiredLocation(refreshNow);
+  const unsubscribeStreamer = onStreamerModeChanged(refreshNow);
+  const stop = (): void => { unsubscribeChecks(); unsubscribeFired(); unsubscribeStreamer(); };
 
   const idAt = (index: number | undefined): number | undefined =>
     (messageIds !== null && index !== undefined ? messageIds[index] : undefined);
