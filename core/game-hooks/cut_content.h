@@ -24,4 +24,8 @@ enum {
                     kCutContent_LargeHylianGlyphs | kCutContent_WantedSignName | kCutContent_EasternSymbol,
 };
 
+// The head character of short-sword soldier |k|: |vendored_char|, or the horned helmet facing the
+// same way (cut_soldier_helmet.c). Call site: sprite_main.c, Recruit_Draw.
+uint8 GameHook_SoldierHelmet(int k, uint8 vendored_char);
+
 #endif  // CUT_CONTENT_H

@@ -4396,7 +4396,7 @@ void Recruit_Draw(int k) {  // 85bd7e
     return;
   OamEnt *oam = GetOamCurPtr();
   int hd = sprite_head_dir[k];
-  SetOamHelper0(oam + 0, info.x, info.y - 11, kSoldier_Draw1_Char[hd], kSoldier_Draw1_Flags[hd] | info.flags, 2);
+  SetOamHelper0(oam + 0, info.x, info.y - 11, GameHook_SoldierHelmet(k, kSoldier_Draw1_Char[hd]), kSoldier_Draw1_Flags[hd] | info.flags, 2);
   int r6 = sprite_graphics[k];
   SetOamHelper0(oam + 1, info.x + kRecruit_Draw_X[r6], info.y, kRecruit_Draw_Char[r6], kRecruit_Draw_Flags[r6] | info.flags, 2);
   SpriteDraw_Shadow(k, &info);
