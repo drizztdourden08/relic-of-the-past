@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import { ZELDA3_SHA1 } from '@rotp/asset-extraction';
+import { ZELDA3_SHA1 } from '@rotp/asset-extraction/release';
 import { ROM_HASH_SHOWN } from '../RunCardDialog.constants';
 
 const romLabel = (romSha1: string): string => {

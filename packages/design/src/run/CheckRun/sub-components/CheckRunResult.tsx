@@ -1,7 +1,7 @@
 /* @layer site-kit @kind component */
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
-import { verdictOf } from './behavior/verdict-of';
-import type { CheckRunResultProps } from './CheckRun.type';
+import { verdictOf } from '../behavior/verdict-of';
+import type { CheckRunResultProps } from '../CheckRun.type';
 import { CheckRunCompare } from './CheckRunCompare';
 import { CheckRunFacts } from './CheckRunFacts';
 

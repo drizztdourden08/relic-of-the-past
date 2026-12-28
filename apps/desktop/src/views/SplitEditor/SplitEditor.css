@@ -24,7 +24,7 @@
 }
 
 .split-editor__row[data-off='yes'] {
-  color: var(--c-text-disabled);
+  color: var(--c-text-faint);
 }
 
 .split-editor__row--fixed {

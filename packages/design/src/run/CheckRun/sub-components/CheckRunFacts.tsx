@@ -1,7 +1,7 @@
 /* @layer site-kit @kind component */
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { formatRunTime } from '@rotp/run-record';
-import type { CheckRunFactsProps } from './CheckRun.type';
+import type { CheckRunFactsProps } from '../CheckRun.type';
 
 const CheckRunFacts = ({ words, facts }: CheckRunFactsProps) => {
   const { realMs, gameMs, marks } = facts;

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { sha1Hex } from '@drizztdourden08/brock-port-kit';
-import { stripSmcHeader } from '@rotp/asset-extraction';
+import { stripSmcHeader } from '@rotp/asset-extraction/release';
 import { assets } from '@rotp/roms';
 import { platformFiles } from '../../storage/platform-files';
 import { UNKNOWN_ROM } from './run.constants';

@@ -8,7 +8,6 @@ import type { SplitEditorDialogProps } from '../SplitEditor.type';
 import { SplitEventPicker } from './SplitEventPicker';
 import { SplitListBar } from './SplitListBar';
 import { SplitListRows } from './SplitListRows';
-import '../SplitEditor.css';
 
 const SplitEditorDialog = ({ open, onClose }: SplitEditorDialogProps) => {
   const t = useT();

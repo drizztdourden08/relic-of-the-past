@@ -4,6 +4,7 @@ import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
 import { ONLINE_NOTICE_DEFAULTS } from '../archipelago/online-notice-settings';
+import { CUT_CONTENT_DEFAULTS } from './cut-content-defaults.constants';
 import { QUIET_RECEIPT_DEFAULTS } from '@rotp/game-data';
 import { DEFAULT_TOUCH_CONTROLS } from '@rotp/input-mapping';
 
@@ -190,8 +191,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   experimentalFeaturesEnabled: false,
   devNavigationData: true,
   allowDebugLogging: false,
-
   trackerEnabled: true,
+  ...CUT_CONTENT_DEFAULTS,
   ...ONLINE_NOTICE_DEFAULTS,
   ...QUIET_RECEIPT_DEFAULTS,
   ...RUN_TIMER_DEFAULTS,

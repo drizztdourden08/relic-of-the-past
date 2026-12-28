@@ -24,7 +24,7 @@ Facts about `packages/run-record` that the code cannot say on its own. Each head
 - The chain holds no secret, so it shows that a file is whole and was not edited by hand. It is not proof against a player who rebuilds the chain, and no text in the app says "verified".
 - `sameCode` reads a typed code the way a person copies one from a video: no dashes, any case, and the look-alike letters O, I and L taken as 0 and 1. The alphabet of the code has none of those letters, so no two codes meet.
 - `checkRunFile` gives the card facts with the time frozen at the stored one, so a file of a run on a break shows the time it had when it was saved.
-- `sha256Hex` is written in plain TypeScript because the package runs in the renderer, in node and on a site with the same result and no async call.
+- `createSha256` is written in plain TypeScript because the package runs in the renderer, in node and on a site with the same result and no async call. The store site uses the same code for a pack that is too large for `crypto.subtle.digest`.
 
 ## packages/run-record/src/card/
 

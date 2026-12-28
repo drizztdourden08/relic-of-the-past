@@ -9,4 +9,4 @@ const penaltyLabel = (seconds: number, t: I18n['t']): string =>
 const penaltyOptions = (t: I18n['t']): { value: string; label: string }[] =>
   LOAD_PENALTY_CHOICES.map((seconds) => ({ value: String(seconds), label: penaltyLabel(seconds, t) }));
 
-export { LOAD_PENALTY_CHOICES, penaltyLabel, penaltyOptions };
+export { penaltyLabel, penaltyOptions };

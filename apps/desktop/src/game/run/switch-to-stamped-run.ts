@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { applyRunEvent, isLocked, recoverRun } from '@rotp/run-record';
 import type { RunRecord, StateStampRun } from '@rotp/run-record';
-import { loadRun } from '../../storage/profile-data-store';
+import { runData } from '../../storage/run-data';
 import { useRunStore } from '../../stores/run-store';
 import { activateRun } from './activate-run';
 import { closeActiveRun } from './close-active-run';
@@ -15,7 +15,7 @@ const loadedInto = (run: RunRecord, stamp: StateStampRun, at: number): RunRecord
 const switchToStampedRun = async (stamp: StateStampRun | undefined, at: number): Promise<void> => {
   const { profileId } = useRunStore.getState();
   await closeActiveRun(at);
-  const other = stamp === undefined || profileId === null ? null : await loadRun(profileId, stamp.id);
+  const other = stamp === undefined || profileId === null ? null : await runData.load(profileId, stamp.id);
   await activateRun(other === null || stamp === undefined ? null : loadedInto(other, stamp, at));
 };
 

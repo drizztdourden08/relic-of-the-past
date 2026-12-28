@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The info card of a run or of a seed: a heading, the clocks, a list of facts, the chips of the run and its code.',
   useWhen: ['To show a finished run or a randomizer seed as one block that can be copied as a picture or as text.'],
-  avoidWhen: [{ case: 'The split rows of a run.', use: 'SplitRows' }],
+  avoidWhen: [{ case: 'Facts in groups that are only read.', use: 'FactsPanel' }],
   rules: [
     'Pass texts that are already formatted and translated; the part formats nothing.',
     'A card never holds a player, slot or profile name.',

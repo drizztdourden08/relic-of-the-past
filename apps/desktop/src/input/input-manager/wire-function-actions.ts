@@ -2,7 +2,7 @@
 import { cheatSetHealth, cheatSetMaxHealth, cheatKillAllEnemies, cheatRefillMagic, cheatSetIgnoreCollision, getIgnoreCollisionEnabled, getProfileId, setTurboHeld } from '@rotp/game-core';
 import { useDebugCaptureStore } from '@app/stores/debug-capture-store';
 import { liveSettingsNow } from '@app/game/live-settings';
-import { noteTurboUsed, turboRefused } from '@app/game/run';
+import { noteTurboUsed, takeManualSplit, turboRefused } from '@app/game/run';
 import type { InputManager } from './input-manager';
 import { FULL_HEALTH } from '@rotp/input-mapping';
 import { cycleActiveProfile } from './cycle-active-profile';
@@ -53,6 +53,7 @@ const wireFunctionActions = (m: InputManager): void => {
   wireCheatActions(m);
   wireDebugCaptureAction(m);
   wireTurboAction(m);
+  m.functionActions.onAction('take-split', takeManualSplit);
 };
 
 export { wireFunctionActions };

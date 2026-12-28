@@ -69,7 +69,7 @@
   "timer.editor.group.areas": "到達したエリア",
   "timer.editor.group.fairies": "妖精",
   "timer.editor.group.manual": "手動",
-  "timer.editor.manualHint": "自分で押すキー",
+  "timer.editor.manualHint": "ショートカット「区間を記録」",
   "timer.editor.toDefault": "初期設定に戻す",
   "timer.editor.cancel": "キャンセル",
   "timer.editor.save": "保存",

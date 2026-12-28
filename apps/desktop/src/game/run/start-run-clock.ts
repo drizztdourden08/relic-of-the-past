@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { armRunEvents, getProfileId, liveSettingsNow } from '@rotp/game-core';
 import { log } from '../../log-bus';
-import { loadRunIndex } from '../../storage/profile-data-store';
+import { runData } from '../../storage/run-data';
 import { RUN_STORE_AT_REST, useRunStore } from '../../stores/run-store';
 import { closeRunNow } from './close-run-now';
 import { handleClockEvent } from './handle-clock-event';
@@ -19,7 +19,7 @@ const startRunClock = (): void => {
   window.addEventListener('pagehide', closeRunNow);
   runSession.queue = runSession.queue
     .then(async () => {
-      useRunStore.setState({ index: await loadRunIndex(profileId) });
+      useRunStore.setState({ index: await runData.loadIndex(profileId) });
       armRunEvents(handleClockEvent);
       setRunClock(liveSettingsNow()?.runTimerEnabled ?? false);
     })

@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { applyRunEvent } from '@rotp/run-record';
 import type { RunSlot } from '@rotp/run-record';
-import { loadRun } from '../../storage/profile-data-store';
+import { runData } from '../../storage/run-data';
 import { useRunStore } from '../../stores/run-store';
 import { applyToRun } from './apply-to-run';
 import { persistRecord } from './persist-record';
@@ -11,7 +11,7 @@ import { setSlotEntry } from './set-slot-entry';
 
 const giveUpStored = async (runId: string, at: number): Promise<void> => {
   const { profileId } = useRunStore.getState();
-  const stored = profileId === null ? null : await loadRun(profileId, runId);
+  const stored = profileId === null ? null : await runData.load(profileId, runId);
   if (stored !== null) await persistRecord(applyRunEvent(stored, { kind: 'given-up', at }));
 };
 

@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The check of a run file: it opens a file, says whether its chain is whole, shows the run code and compares it with a code typed by the reader.',
   useWhen: ['In the app and on a site, where somebody wants to compare a run file with the code seen in a video.'],
-  avoidWhen: [{ case: 'The split rows of a run.', use: 'SplitRows' }],
+  avoidWhen: [{ case: 'Picking a file with no check of its content.', use: 'DropZone' }],
   rules: [
     'Pass every text in words and a pick callback that returns the name and the text of the chosen file.',
     'It reads nothing itself and sends nothing anywhere: the check runs on the text it is handed.',

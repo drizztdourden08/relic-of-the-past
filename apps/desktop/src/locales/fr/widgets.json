@@ -69,7 +69,7 @@
   "timer.editor.group.areas": "Zones atteintes",
   "timer.editor.group.fairies": "Fées",
   "timer.editor.group.manual": "À la main",
-  "timer.editor.manualHint": "Une touche que tu presses",
+  "timer.editor.manualHint": "Le raccourci Marquer un temps intermédiaire",
   "timer.editor.toDefault": "Revenir au défaut",
   "timer.editor.cancel": "Annuler",
   "timer.editor.save": "Enregistrer",

@@ -443,6 +443,7 @@
   "layout.name.default": "Domyślny",
   "layout.name.compact": "Kompaktowy",
   "layout.name.bottom-right": "Przyciski w prawym dolnym rogu",
+  "layout.name.modern-stream": "Modern do transmisji",
   "preset-bar.meta.built-in": "wbudowany",
   "preset-bar.meta.custom": "własny",
   "editor-toolbar.text.into": "do {target}",

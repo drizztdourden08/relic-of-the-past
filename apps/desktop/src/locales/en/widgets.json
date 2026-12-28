@@ -69,7 +69,7 @@
   "timer.editor.group.areas": "Areas reached",
   "timer.editor.group.fairies": "Fairies",
   "timer.editor.group.manual": "By hand",
-  "timer.editor.manualHint": "A key you press",
+  "timer.editor.manualHint": "The Take Split shortcut",
   "timer.editor.toDefault": "Back to default",
   "timer.editor.cancel": "Cancel",
   "timer.editor.save": "Save",

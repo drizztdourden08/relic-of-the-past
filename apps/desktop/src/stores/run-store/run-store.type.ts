@@ -17,4 +17,4 @@ interface RunStore {
   refusal: RunRefusal | null;
 }
 
-export type { RunRefusal, RunRefusalKind, RunStore };
+export type { RunRefusalKind, RunStore };

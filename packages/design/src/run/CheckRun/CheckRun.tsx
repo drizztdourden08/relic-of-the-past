@@ -2,7 +2,7 @@
 import { Box, Button, Text } from '@drizztdourden08/tessera/primitives';
 import { useCheckRun } from './behavior/useCheckRun';
 import type { CheckRunProps } from './CheckRun.type';
-import { CheckRunResult } from './CheckRunResult';
+import { CheckRunResult } from './sub-components/CheckRunResult';
 import './CheckRun.css';
 
 const CheckRun = (props: CheckRunProps) => {

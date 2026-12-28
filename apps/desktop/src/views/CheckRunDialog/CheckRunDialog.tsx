@@ -1,18 +1,17 @@
 /* @layer renderer-components @kind component */
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { DialogShell } from '@drizztdourden08/tessera/composites';
 import { Button } from '@drizztdourden08/tessera/primitives';
 import { CheckRun } from '@rotp/design';
+import { useOpenState } from '@app/hooks/useOpenState';
 import { pickRunFile } from '@app/storage/run-files';
 import { checkRunWords } from './CheckRunDialog.constants';
 
 const CheckRunDialog = () => {
   const t = useT();
-  const [open, setOpen] = useState(false);
+  const { open, handleOpen, handleClose } = useOpenState();
   const words = useMemo(() => checkRunWords(t), [t]);
-  const handleOpen = useCallback(() => setOpen(true), []);
-  const handleClose = useCallback(() => setOpen(false), []);
 
   return (
     <>

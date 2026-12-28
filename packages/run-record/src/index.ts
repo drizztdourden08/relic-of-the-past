@@ -29,6 +29,7 @@ export { listEdits } from './splits/list-edits';
 export { listSetEdits } from './splits/list-set-edits';
 export { rowWindow } from './splits/row-window';
 export { canonicalJson } from './code/canonical-json';
+export { createSha256 } from './code/create-sha256';
 export { sha256Hex } from './code/sha256-hex';
 export { chainLink } from './code/chain-link';
 export { shortCode } from './code/short-code';

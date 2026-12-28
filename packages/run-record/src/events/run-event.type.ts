@@ -22,4 +22,4 @@ type RunEventOf<K extends RunEventKind> = Extract<RunEvent, { kind: K }>;
 
 type RunEventHandlers = { [K in RunEventKind]: (run: RunRecord, event: RunEventOf<K>) => RunRecord };
 
-export type { CountedEvent, RunEvent, RunEventHandlers, RunEventKind, RunEventOf };
+export type { CountedEvent, RunEvent, RunEventHandlers, RunEventOf };

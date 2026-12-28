@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The info card of a run or of a randomizer seed in a dialog, with buttons that copy it as a picture or as text, save the run file and show the splits.',
   useWhen: ['From a finished run in the timer widget, from a run in the list of a profile, and from the seed of a randomizer profile before a run.'],
-  avoidWhen: [{ case: 'Checking a run file somebody sent.', use: 'CheckRunDialog' }],
+  avoidWhen: [{ case: 'Facts in groups inside a page.', use: 'FactsPanel' }],
   rules: [
     'Pass a run to show its card; a run with a seed also offers the seed card.',
     'Pass only seed facts to show the seed card before a run.',

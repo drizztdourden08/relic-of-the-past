@@ -50,8 +50,7 @@ static uint32 s_hash;
 static uint8 s_seen[(kEventCount + 7) / 8];
 
 static void Emit(int kind, int a, int b) {
-  EM_ASM({ if (typeof window !== 'undefined' && window.__onRunEvent) window.__onRunEvent($0, $1, $2, $3); },
-         kind, a, b, (int)s_frames);
+  EM_ASM({ if (typeof window !== 'undefined' && window.__onRunEvent) window.__onRunEvent($0, $1, $2, $3); }, kind, a, b, (int)s_frames);
 }
 
 static int Slot(void) {

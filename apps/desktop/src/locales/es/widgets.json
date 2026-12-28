@@ -69,7 +69,7 @@
   "timer.editor.group.areas": "Zonas alcanzadas",
   "timer.editor.group.fairies": "Hadas",
   "timer.editor.group.manual": "A mano",
-  "timer.editor.manualHint": "Una tecla que pulsas",
+  "timer.editor.manualHint": "El atajo Marcar parcial",
   "timer.editor.toDefault": "Volver al valor inicial",
   "timer.editor.cancel": "Cancelar",
   "timer.editor.save": "Guardar",

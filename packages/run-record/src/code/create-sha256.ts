@@ -1,4 +1,4 @@
-/* @layer store-site @kind logic */
+/* @layer shared-run @kind logic */
 import { BLOCK, INITIAL, LENGTH_AT, ROUND_CONSTANTS, TWO_POW_32 } from './sha256.constants';
 
 const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));

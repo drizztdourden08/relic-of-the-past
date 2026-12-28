@@ -41,4 +41,4 @@ interface CardLine {
   bold?: boolean;
 }
 
-export type { CardFace, CardInk, CardLine, CardPalette, CardPicture, CardTextOp };
+export type { CardLine, CardPalette, CardPicture, CardTextOp };

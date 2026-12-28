@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
-import { useCallback, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Button } from '@drizztdourden08/tessera/primitives';
+import { useOpenState } from '@app/hooks/useOpenState';
 import { RunCardDialog } from '@app/views/RunCardDialog';
 import { useSeedFacts } from '../behavior/useSeedFacts';
 import type { RunHistoryProps } from '../RunHistory.type';
@@ -9,9 +9,7 @@ import type { RunHistoryProps } from '../RunHistory.type';
 const SeedCardButton = ({ profileId }: RunHistoryProps) => {
   const t = useT();
   const seed = useSeedFacts(profileId);
-  const [open, setOpen] = useState(false);
-  const handleOpen = useCallback(() => setOpen(true), []);
-  const handleClose = useCallback(() => setOpen(false), []);
+  const { open, handleOpen, handleClose } = useOpenState();
 
   if (seed === null) return null;
   return (
