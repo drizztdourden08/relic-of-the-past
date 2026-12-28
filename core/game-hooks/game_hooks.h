@@ -660,6 +660,10 @@ void GameHook_ArmReceiptClassMessage(uint8 item_id, int fallback_msg);
 int GameHook_ReceiptMessageOverride(uint8 item_id, int vanilla_msg);
 
 // ─── Tracker Notifications (game_hooks.c) ───
+// Whether the receipt in ancilla slot |k| shows its line in one of the five shop rooms, where the
+// game shows none: a chest of a seed does.
+bool GameHook_ReceiptSpeaksInShop(int k);
+
 
 // Called from Link_ReceiveItem() whenever the player receives an item.
 void GameHook_NotifyItemReceived(uint8 item_id, uint8 method);
