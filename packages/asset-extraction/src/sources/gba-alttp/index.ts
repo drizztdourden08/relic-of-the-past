@@ -1,12 +1,14 @@
 /* @layer shared-asset-extraction @kind barrel */
 export {
   GbaAlttpDungeonSource,
+  PALACE_BLOCKSET,
 } from './dungeon-source';
 export {
   extractDungeonPalette,
   extractDungeonSpriteGraphics,
   extractPalaceSnes4bppTiles,
   extractPalaceSpritePalettes,
+  extractRoomTilePatches,
 } from './graphics-source';
 export {
   extractEntityHandlerTable,

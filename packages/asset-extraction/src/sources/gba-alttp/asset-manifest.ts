@@ -36,6 +36,8 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },
   { name: 'kGbaPalaceLikeLike', description: 'The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).' },
   { name: 'kGbaPalaceDarkLink', description: "The last boss: the cartridge's table block 0x0817D6A0 to 0x0817D854 (four palettes, offsets, frames, timers, spawn points), then the four swords' block 0x081804C0 to 0x08180528." },
+  { name: 'kGbaPalaceRoomTileAttributes', description: 'Tile collision-attribute bank per room whose blockset is not the shared one; empty for the other rooms.' },
+  { name: 'kGbaPalaceRoomBgGfxPatches', description: 'Background tiles a room swaps into the shared block: first tile, tile count, then SNES planar 4bpp tiles; empty for most rooms.' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };
