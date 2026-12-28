@@ -1,4 +1,8 @@
 {
+  "role.action": "Actieknop",
+  "role.action.text": "Tilt, praat, opent en rent. In menu's pakt hij op en legt hij neer.",
+  "role.cancel": "Terugknop",
+  "role.cancel.text": "Slaat met het zwaard. In menu's gaat hij terug.",
   "rule.use": "Gebruiken",
   "rule.toggle": "Gebruiken, nog eens om te stoppen",
   "rule.burst": "Gebruiken, nog eens om te breken",

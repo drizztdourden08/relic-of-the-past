@@ -8,8 +8,15 @@ const slotScope = ({ slots, assignments, items, bottles, counts }: SlotScopeInpu
   const owned = new Set(buildItemCells(items, bottles).filter((cell) => cell.owned).map((cell) => cell.hudItem));
   return hudSlotScope(slots.map(({ index }) => {
     const held = assignments[index] ?? NO_ASSIGNMENT;
-    const carried = held.kind === 'item' ? amountOf({ hud: counts }, held.hudItem, owned.has(held.hudItem)) : {};
-    return { slot: index, action: held.kind === 'action', amount: 'amount' in carried ? carried.amount : null };
+    const isItem = held.kind === 'item';
+    const isOwned = isItem && owned.has(held.hudItem);
+    const carried = isItem ? amountOf({ hud: counts }, held.hudItem, isOwned) : {};
+    return {
+      slot: index,
+      action: held.kind === 'action',
+      filled: isItem ? isOwned : held.kind !== 'none',
+      amount: 'amount' in carried ? carried.amount : null,
+    };
   }));
 };
 

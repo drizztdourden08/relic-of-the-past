@@ -4,15 +4,16 @@ import { ANY_DEVICE, extraVerbBinding } from '@rotp/input-mapping';
 import { mappingIcon } from '@app/input/mapping-icon';
 import { assignmentLabel } from '@app/views/ProfileHub/sub-components/controls-settings/assignment-label';
 import { coreVerbDefs, coreVerbGroups } from '@app/views/ProfileHub/sub-components/controls-settings/core-verbs.constants';
-import { KEYBOARD } from '../ControlsWidget.constants';
+import { KEYBOARD_KEY } from '@app/input-display';
 import type { ControlSectionData, LiveControl, SlotSectionArgs } from '../ControlsWidget.type';
 import { schemeIconSource } from './scheme-icon-source';
 
 const boundOnly = ({ binding }: LiveControl): boolean => binding.type !== 'none';
 
 const modernSections = (args: SlotSectionArgs): ControlSectionData[] => {
-  const { setup, bindings, assignments, others, extraVerbs, t } = args;
-  const source = schemeIconSource(setup.profile);
+  const { mapping, bindings, t } = args;
+  const { profile, devices, assignments, others, extraVerbs } = mapping;
+  const source = schemeIconSource(profile);
   const names = new Map(coreVerbDefs(t).map(({ id, label }) => [id, label]));
 
   const control = (id: string, label: string, binding: InputBinding, icon: ButtonIcon | null = null): LiveControl => ({
@@ -20,8 +21,8 @@ const modernSections = (args: SlotSectionArgs): ControlSectionData[] => {
     action: id,
     label,
     binding,
-    icon: mappingIcon(source, binding, setup.devices) ?? icon,
-    device: binding.type === 'keyboard' ? KEYBOARD : ANY_DEVICE,
+    icon: mappingIcon(source, binding, devices) ?? icon,
+    device: binding.type === 'keyboard' ? KEYBOARD_KEY : ANY_DEVICE,
   });
 
   const bindingOf = (verb: string): InputBinding => {

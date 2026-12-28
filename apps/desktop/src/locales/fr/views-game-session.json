@@ -9,6 +9,8 @@
   "deleteRom.title": "Supprimer la ROM",
   "deleteRom.message": "Cela supprimera « {romFile} » et toutes ses ressources extraites. Les profils utilisant cette ROM seront aussi supprimés. Cette action est irréversible.",
   "deleteRom.confirm": "Supprimer la ROM",
+  "toast.languageGone": "La langue « {name} » n'est plus installée. « {profile} » joue maintenant en {fallback}.",
+  "toast.languageUnbuilt": "Le jeu ne peut pas encore afficher « {name} » et démarre en {fallback}. {reason}",
   "toast.oldText": "Le nouveau texte n'a pas pu être créé. Le jeu démarre avec l'ancien texte. Raison : {reason}",
   "toast.restartNeeded": "Certaines modifications nécessitent de redémarrer le jeu pour prendre effet",
   "toast.enhancedFallback": "Le style d'ATH Moderne nécessite un écran 16:9 ou plus large, le style est donc revenu à Original",
@@ -18,5 +20,8 @@
   "openFailed.newer": "Ce fichier a été fait pour une version plus récente de l'appli. Mettez l'appli à jour pour l'utiliser.",
   "openFailed.tooLarge": "Ce fichier est trop volumineux.",
   "openFailed.damaged": "Ce fichier est incomplet ou endommagé.",
-  "openFailed.unknown": "L'appli n'a pas pu utiliser ce fichier ou l'enregistrer."
+  "openFailed.unknown": "L'appli n'a pas pu utiliser ce fichier ou l'enregistrer.",
+  "runRefused.stateSave": "Les règles de partie de ce profil n'autorisent pas la sauvegarde d'un état.",
+  "runRefused.stateLoad": "Les règles de partie de ce profil n'autorisent pas le chargement d'un état.",
+  "runRefused.turbo": "Les règles de partie de ce profil n'autorisent pas le Turbo."
 }

@@ -9,6 +9,8 @@
   "deleteRom.title": "Delete ROM",
   "deleteRom.message": "This will remove \"{romFile}\" and all its extracted assets. Profiles using this ROM will also be deleted. This cannot be undone.",
   "deleteRom.confirm": "Delete ROM",
+  "toast.languageGone": "The language \"{name}\" is not installed any more. \"{profile}\" plays in {fallback} now.",
+  "toast.languageUnbuilt": "The game cannot show \"{name}\" yet, so it starts in {fallback}. {reason}",
   "toast.oldText": "The new text could not be built. The game starts with the old text. Reason: {reason}",
   "toast.restartNeeded": "Some changes require a game restart to take effect",
   "toast.enhancedFallback": "The Modern HUD style needs a 16:9 or wider display, so the style is back to Original",
@@ -18,5 +20,8 @@
   "openFailed.newer": "This file was made for a newer version of the app. Update the app to use it.",
   "openFailed.tooLarge": "This file is too large.",
   "openFailed.damaged": "This file is incomplete or damaged.",
-  "openFailed.unknown": "The app could not use this file or store it."
+  "openFailed.unknown": "The app could not use this file or store it.",
+  "runRefused.stateSave": "The run rules of this profile do not allow saving a state.",
+  "runRefused.stateLoad": "The run rules of this profile do not allow loading a state.",
+  "runRefused.turbo": "The run rules of this profile do not allow Turbo."
 }

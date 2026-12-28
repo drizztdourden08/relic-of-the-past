@@ -9,6 +9,8 @@
   "deleteRom.title": "ROM verwijderen",
   "deleteRom.message": "Hiermee worden \"{romFile}\" en alle uitgepakte assets verwijderd. Profielen die deze ROM gebruiken worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
   "deleteRom.confirm": "ROM verwijderen",
+  "toast.languageGone": "De taal \"{name}\" is niet meer geïnstalleerd. \"{profile}\" speelt nu in {fallback}.",
+  "toast.languageUnbuilt": "Het spel kan \"{name}\" nog niet tonen en start in {fallback}. {reason}",
   "toast.oldText": "De nieuwe tekst kon niet worden gemaakt. Het spel start met de oude tekst. Reden: {reason}",
   "toast.restartNeeded": "Voor sommige wijzigingen moet het spel opnieuw worden gestart",
   "toast.enhancedFallback": "De moderne HUD-stijl vereist een scherm van 16:9 of breder, dus de stijl is teruggezet naar Origineel",
@@ -18,5 +20,8 @@
   "openFailed.newer": "Dit bestand is gemaakt voor een nieuwere versie van de app. Werk de app bij om het te gebruiken.",
   "openFailed.tooLarge": "Dit bestand is te groot.",
   "openFailed.damaged": "Dit bestand is onvolledig of beschadigd.",
-  "openFailed.unknown": "De app kon dit bestand niet gebruiken of opslaan."
+  "openFailed.unknown": "De app kon dit bestand niet gebruiken of opslaan.",
+  "runRefused.stateSave": "De runregels van dit profiel staan het opslaan van een state niet toe.",
+  "runRefused.stateLoad": "De runregels van dit profiel staan het laden van een state niet toe.",
+  "runRefused.turbo": "De runregels van dit profiel staan Turbo niet toe."
 }

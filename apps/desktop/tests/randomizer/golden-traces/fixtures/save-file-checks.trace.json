@@ -5,16 +5,16 @@
       "name": "AAAAAA",
       "taken": 48,
       "available": 3,
-      "left": 536,
-      "total": 587
+      "left": 548,
+      "total": 599
     },
     {
       "slot": 2,
       "name": "AAAAAA",
-      "taken": 280,
+      "taken": 268,
       "available": 39,
-      "left": 268,
-      "total": 587
+      "left": 292,
+      "total": 599
     }
   ],
   "normal": [
@@ -23,16 +23,16 @@
       "name": "AAAAAA",
       "taken": 79,
       "available": 5,
-      "left": 503,
-      "total": 587
+      "left": 515,
+      "total": 599
     },
     {
       "slot": 1,
       "name": "AAAAAA",
       "taken": 23,
       "available": 5,
-      "left": 559,
-      "total": 587
+      "left": 571,
+      "total": 599
     }
   ],
   "online": null,

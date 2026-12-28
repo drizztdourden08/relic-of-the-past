@@ -22,6 +22,7 @@
 // so both seams leave the vendored code exactly as it was. The arm is session state and never
 // saved.
 #include "game_hooks_internal.h"
+#include "run_clock.h"
 
 enum { kDeathCause_Game = 0,
        kDeathCause_Remote = 1 };
@@ -60,6 +61,7 @@ void GameHook_LinkDied(void) {
   int cause = g_kill_applied ? kDeathCause_Remote : kDeathCause_Game;
   g_kill_pending = false;
   g_kill_applied = false;
+  RunClock_Death();
   if (!DeathLinkGate()) return;
   EM_ASM({ if (typeof window !== 'undefined' && window.__onLinkDied) window.__onLinkDied($0); }, cause);
 }

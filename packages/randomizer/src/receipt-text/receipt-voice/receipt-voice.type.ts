@@ -8,6 +8,7 @@ type DrawsText = (text: string) => boolean;
 
 interface VoiceSources {
   nameOf: RecordNameOf;
+  renamed?: RecordNameOf;
   draws?: DrawsText;
 }
 

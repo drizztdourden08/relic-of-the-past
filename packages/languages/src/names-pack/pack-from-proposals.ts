@@ -15,7 +15,7 @@ const packFromProposals = (base: Pick<LanguageSet, 'base' | 'nameVariables'>, pr
     ...meta,
     format: NAMES_PACK_FORMAT,
     languages: [language],
-    declares: (base.nameVariables ?? []).filter((row) => row.origin === 'user' && picked.has(row.key)).map(declarationOf),
+    declares: (base.nameVariables ?? []).filter((row) => row.origin === 'user' && picked.has(row.key)).map((row) => declarationOf(row)),
     values: { [language.key]: Object.fromEntries(proposals.map(({ key, value }) => [key, value])) },
   };
 };

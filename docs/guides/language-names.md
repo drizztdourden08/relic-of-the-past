@@ -33,6 +33,9 @@ A names pack holds names and nothing else. It works on any language set that has
 3. Order the layers. The top one wins when two packs rename the same thing.
 4. Choose **Use for this profile**. The game text is rebuilt with the new names.
 
+The pack finds its names in the dialogue by itself, also in a language set that was never converted. The
+language set stays as it is. With **Vanilla Safe** on, the game starts with the original text.
+
 Remove every pack from the profile to go back to the names of the language set.
 
 ## Share your names

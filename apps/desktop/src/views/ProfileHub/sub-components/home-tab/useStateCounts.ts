@@ -1,0 +1,23 @@
+/* @layer renderer-components @kind hook */
+import { useEffect, useState } from 'react';
+import { EMPTY_STATE_COUNTS } from '@rotp/run-record';
+import type { StateCounts } from '@rotp/run-record';
+import { runData } from '@app/storage/run-data';
+
+const useStateCounts = (profileId: string, refreshKey: unknown): StateCounts => {
+  const [counts, setCounts] = useState<StateCounts>(EMPTY_STATE_COUNTS);
+
+  useEffect(() => {
+    let live = true;
+    void runData.loadStateCounts(profileId).then((next) => {
+      if (live) setCounts(next);
+    });
+    return () => {
+      live = false;
+    };
+  }, [profileId, refreshKey]);
+
+  return counts;
+};
+
+export { useStateCounts };

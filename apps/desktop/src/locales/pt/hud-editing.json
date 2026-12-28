@@ -178,6 +178,8 @@
   "toolbar.hero.hint": "Desenha Link como ele está agora, ou o mostra de perto no jogo.",
   "toolbar.snapshot": "Imagem do jogo",
   "toolbar.snapshot.hint": "O jogo como estava quando o menu abriu.",
+  "toolbar.controller": "Controle",
+  "toolbar.controller.hint": "O controle ou teclado em uso, desenhado.",
   "node.container": "contêiner",
   "summary.image": "imagem",
   "summary.linear": "linear",

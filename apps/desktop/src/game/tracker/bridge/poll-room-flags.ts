@@ -7,6 +7,7 @@ import { keepPossessionProven, readCompletedChecks, setsEqual, pollEventStatus, 
 import { isSeedArmed } from '@rotp/randomizer';
 import { notifyListeners } from './notify-listeners';
 import { FRESH_LOAD_MS } from './poll-room-flags.constants';
+import { trackedPlacement } from './tracked-placement';
 
 const ignoreRoomFlagReadFailure = (): void => undefined;
 
@@ -20,7 +21,7 @@ const pollRoomFlags = (force = false): void => {
   if (!mod) return;
 
   try {
-    const read = readCompletedChecks(mod, trackerState.currentInventory);
+    const read = readCompletedChecks(mod, trackerState.currentInventory, trackedPlacement());
     if (!read) return;
     const newCompleted = heldChecks(read, force);
     pollEventStatus(mod);

@@ -9,6 +9,8 @@
   "deleteRom.title": "Excluir ROM",
   "deleteRom.message": "Isso removerá \"{romFile}\" e todos os seus recursos extraídos. Os perfis que usam esta ROM também serão excluídos. Isso não pode ser desfeito.",
   "deleteRom.confirm": "Excluir ROM",
+  "toast.languageGone": "O idioma \"{name}\" não está mais instalado. \"{profile}\" agora joga em {fallback}.",
+  "toast.languageUnbuilt": "O jogo ainda não pode mostrar \"{name}\" e começa em {fallback}. {reason}",
   "toast.oldText": "Não foi possível criar o texto novo. O jogo começa com o texto anterior. Motivo: {reason}",
   "toast.restartNeeded": "Algumas alterações requerem reiniciar o jogo para ter efeito",
   "toast.enhancedFallback": "O estilo de HUD Moderno requer um ecrã 16:9 ou mais largo, por isso o estilo voltou a Original",
@@ -18,5 +20,8 @@
   "openFailed.newer": "Este arquivo foi feito para uma versão mais nova do app. Atualize o app para usá-lo.",
   "openFailed.tooLarge": "Este arquivo é grande demais.",
   "openFailed.damaged": "Este arquivo está incompleto ou danificado.",
-  "openFailed.unknown": "O app não conseguiu usar este arquivo ou salvá-lo."
+  "openFailed.unknown": "O app não conseguiu usar este arquivo ou salvá-lo.",
+  "runRefused.stateSave": "As regras de partida deste perfil não permitem salvar um estado.",
+  "runRefused.stateLoad": "As regras de partida deste perfil não permitem carregar um estado.",
+  "runRefused.turbo": "As regras de partida deste perfil não permitem o Turbo."
 }

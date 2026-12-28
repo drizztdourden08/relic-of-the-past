@@ -363,6 +363,9 @@ importers:
       '@rotp/roms':
         specifier: workspace:*
         version: link:../../packages/roms
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../../packages/run-record
       '@tiptap/core':
         specifier: ^3.30.2
         version: 3.30.2(@tiptap/pm@3.30.2)
@@ -622,6 +625,9 @@ importers:
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../../packages/hub-contracts
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../../packages/run-record
       react:
         specifier: 'catalog:'
         version: 19.2.7
@@ -745,6 +751,9 @@ importers:
       '@rotp/packs':
         specifier: workspace:*
         version: link:../packs
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
       react:
         specifier: 'catalog:'
         version: 19.2.7
@@ -789,6 +798,9 @@ importers:
       '@rotp/input-mapping':
         specifier: workspace:*
         version: link:../input-mapping
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
 
   packages/game-data:
     dependencies:
@@ -1014,6 +1026,8 @@ importers:
       jszip:
         specifier: ^3.10.1
         version: 3.10.1
+
+  packages/run-record: {}
 
   tooling/analyze:
     dependencies:

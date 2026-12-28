@@ -1,6 +1,6 @@
 {
   "rom.usRequired": "Denna ROM ger bara spelet dess språk; själva spelet körs på den amerikanska ROM:en. Importera den amerikanska ROM:en och extrahera igen.",
-  "rom.fontMissing": "Grundtypsnittet för {languages, list} saknas och denna ROM kan inte tillhandahålla det. Importera det språkets ROM först.",
+  "rom.fontMissing": "Kräver bokstäverna i spelfilen för {languages, list}. Importera den ROM:en under Data > ROM:ar.",
   "rom.notFound": "ROM-filen hittades inte: {file}",
   "rom.zip.none": "Ingen ROM-fil (.sfc/.smc) hittades i källan",
   "rom.zip.many": "Flera ROM-filer hittades ({count}). Ange exakt en ROM.",

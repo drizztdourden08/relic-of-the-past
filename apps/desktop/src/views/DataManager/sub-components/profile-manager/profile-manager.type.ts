@@ -1,5 +1,4 @@
 /* @layer renderer-components @kind types */
-import type { LanguageSummary } from '@rotp/asset-extraction';
 import type { RomGap } from '../../behavior/rom-gap-of.type';
 import type { useProfileManager } from './useProfileManager';
 
@@ -33,8 +32,4 @@ interface ProfileRowsProps {
   onDelete: (id: string) => void;
 }
 
-interface NamedLanguage extends LanguageSummary {
-  name: string;
-}
-
-export type { NamedLanguage, ProfileEmptyDetailProps, ProfileListPaneProps, ProfileRowsProps, UseProfileManagerParams };
+export type { ProfileEmptyDetailProps, ProfileListPaneProps, ProfileRowsProps, UseProfileManagerParams };

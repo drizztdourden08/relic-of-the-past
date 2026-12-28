@@ -13,7 +13,8 @@ const useMenuInput = ({ sample, words, preview }: Pick<StageArgs, 'sample' | 'wo
   const text = useText();
 
   return useMemo(() => {
-    const built = buildMenuData(sampleMenuGame({ sample: owned, mail }, slots), { t, text });
+    const { language } = words;
+    const built = buildMenuData(sampleMenuGame({ sample: owned, mail }, slots), { t, text, language });
     return {
       data: { ...built, numbers: { ...dataScope, ...built.numbers, ...values } }, size, words, filledSlots,
     };

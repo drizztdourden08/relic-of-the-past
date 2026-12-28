@@ -6,12 +6,13 @@ import type { ReceiptLanguage } from '../receipt-texts/receipt-language.type';
 import type { ReceiptVoice, VoiceSources } from './receipt-voice.type';
 
 const receiptVoiceOf = (language: ReceiptLanguage, sources: VoiceSources): ReceiptVoice => {
-  const { nameOf, draws } = sources;
-  if (language === 'en') return { ...ENGLISH_VOICE, renamed: nameOf };
+  const { nameOf, renamed, draws } = sources;
+  if (language === 'en') return renamed === undefined ? ENGLISH_VOICE : { ...ENGLISH_VOICE, renamed };
   const texts = RECEIPT_TEXTS[language];
-  if (language !== 'ja') return { language, texts, nameOf };
+  const shownNameOf = (recordId: string): string | undefined => renamed?.(recordId) ?? nameOf(recordId);
+  if (language !== 'ja') return { language, texts, nameOf: shownNameOf };
   const spelledNameOf = (recordId: string): string | undefined => {
-    const name = nameOf(recordId);
+    const name = shownNameOf(recordId);
     return name === undefined ? undefined : spellForJapaneseFont(name);
   };
   return { language, texts, nameOf: spelledNameOf, draws, spell: spellForJapaneseFont };
