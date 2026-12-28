@@ -13,7 +13,7 @@ import { NamesPackPage } from '@app/views/NamesPackPage';
 
 const Mounted = (props: ComponentProps<typeof NamesPackPage>) => <NamesPackPage {...props} />;
 `,
-  propsHash: '0000000000000000',
+  propsHash: '2b857c751cea5e45',
 } satisfies ComponentUsage;
 
 export { usage };
