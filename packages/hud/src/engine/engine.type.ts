@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind types */
 import type { HudMenuEntry, HudMenuScope, HudWordsReader } from '../menu/menu-data.type';
+import type { HudControls } from '../types/hud-controls';
 import type { HudList, HudListName } from '../types/hud-interact';
 import type { HudContainer, HudNode } from '../types/hud-node';
 import type { Rect, Size } from '../layouts/geometry.type';
@@ -24,6 +25,7 @@ interface MeasureContext {
   scope?: Scope;
   words?: HudWordsReader;
   menu?: MeasureMenu;
+  controls?: HudControls;
   sizes?: Map<HudNode, Size>;
 }
 

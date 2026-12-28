@@ -22,6 +22,7 @@ interface HudShadow {
   blur: Value;
   spread?: Value;
   color: Paint;
+  opacity?: Value;
   inset?: boolean;
 }
 

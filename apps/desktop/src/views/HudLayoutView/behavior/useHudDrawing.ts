@@ -11,7 +11,7 @@ import { useVitalsContent } from './useVitalsContent';
 import type { HudDrawing } from '../HudLayoutView.type';
 
 const useHudDrawing = (scale: number, glyphPack: string = AUTO_PACK_ID): HudDrawing => {
-  const { slots, glyph, controller, filledSlots, signature, scope: held } = useSlotContent(glyphPack);
+  const { slots, glyph, controller, controls, filledSlots, signature, scope: held } = useSlotContent(glyphPack);
   const { vitals, hearts, spritesBase } = useVitalsContent(scale);
   const { countdown, source } = useCountdownContent();
   const streamer = useHudSettingsStore((s) => s.streamer);
@@ -24,8 +24,8 @@ const useHudDrawing = (scale: number, glyphPack: string = AUTO_PACK_ID): HudDraw
     [held, owned, slotCount, source, streamer, vitals],
   );
   const ctx = useMemo(
-    () => ({ hearts, filledSlots, scope: dataScope, words }),
-    [dataScope, filledSlots, hearts, words],
+    () => ({ hearts, filledSlots, controls, scope: dataScope, words }),
+    [controls, dataScope, filledSlots, hearts, words],
   );
   const content = useMemo(() => ({ vitals, slots, glyph, controller, countdown }), [controller, countdown, glyph, slots, vitals]);
 

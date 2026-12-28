@@ -3,6 +3,9 @@ export type {
   HudAction, HudBarSpec, HudControllerSpec, HudFocus, HudFocusNeighbours, HudHeroPose, HudHeroPoseRule, HudHeroSpec, HudLinkSpec,
   HudList, HudListName, HudListSort, HudMenuPress, HudPageOutletSpec, HudPress, HudSnapshotSpec, HudWords, HudWordsByLanguage,
 } from './hud-interact';
+export type {
+  HudControlSlot, HudControllerKind, HudControls, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec,
+} from './hud-controls';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
 export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';
 export type {
@@ -34,6 +37,7 @@ export type {
   HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
   HudTint, HudTintMode,
 } from './hud-style';
+export type { HudRupeeRule, HudRupeeSpec } from './hud-rupee';
 export type { GradientStop, Paint, Value } from './hud-value';
 export type {
   HudFontFamily,

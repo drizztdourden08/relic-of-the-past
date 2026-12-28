@@ -12,6 +12,7 @@ import {
 import type { StyleParts } from './validate-style.type';
 import type { Issues } from '../validate-box';
 import type { ValueContext } from '../validate-value.type';
+import type { Value } from '../../types/hud-value';
 import type {
   HudBorder, HudBorderSides, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint,
 } from '../../types/hud-style';
@@ -60,6 +61,12 @@ const insetOf = (value: Record<string, unknown>, path: string, issues: Issues): 
   return typeof value.inset === 'boolean' ? { inset: value.inset } : {};
 };
 
+const shareAt = (value: unknown, path: string, issues: Issues, context: ValueContext): Value | undefined => {
+  const share = validateValue(value, path, issues, context);
+  if (typeof share === 'number' && (share < 0 || share > 1)) issues.push({ path, message: ISSUE.between(0, 1) });
+  return share;
+};
+
 const shadowEntryAt = (value: unknown, path: string, issues: Issues, context: ValueContext = {}): HudShadow | undefined => {
   if (!isRecord(value)) { issues.push({ path, message: ISSUE.shape('{ x, y, blur, color }') }); return undefined; }
   checkKeys(value, SHADOW_KEYS, path, issues);
@@ -68,10 +75,11 @@ const shadowEntryAt = (value: unknown, path: string, issues: Issues, context: Va
   const blur = validateValue(value.blur, `${path}.blur`, issues, context);
   const spread = validateValue(value.spread, `${path}.spread`, issues, context);
   const color = paintAt(value.color, `${path}.color`, issues, { required: true, context });
+  const opacity = shareAt(value.opacity, `${path}.opacity`, issues, context);
   const inset = insetOf(value, path, issues);
   if (x === undefined || y === undefined || blur === undefined || color === undefined) return undefined;
   return {
-    x, y, blur, ...(spread !== undefined ? { spread } : {}), color, ...inset,
+    x, y, blur, ...(spread !== undefined ? { spread } : {}), color, ...(opacity !== undefined ? { opacity } : {}), ...inset,
   };
 };
 

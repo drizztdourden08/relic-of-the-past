@@ -6,12 +6,13 @@ import type { MeasureContext } from '../../engine/engine.type';
 import type { MenuMoment } from '../moment.type';
 import type { HudMenuLayoutInput } from '../menu-view.type';
 
-const measureMenu = (moment: MenuMoment, { words, filledSlots }: HudMenuLayoutInput): MeasureContext => {
+const measureMenu = (moment: MenuMoment, { words, filledSlots, controls }: HudMenuLayoutInput): MeasureContext => {
   const { scope, located, data } = moment;
   return {
     scope: scope.numbers,
     words,
     filledSlots,
+    controls,
     sizes: new Map(),
     menu: {
       scope,

@@ -1,0 +1,8 @@
+[
+  { "upTo": 299, "picture": "receipt-rupee-1" },
+  { "upTo": 599, "picture": "receipt-rupee-5" },
+  { "upTo": 999, "picture": "receipt-rupee-20" },
+  { "upTo": 2999, "picture": "receipt-rupee-purple" },
+  { "upTo": 6999, "picture": "receipt-rupee-silver" },
+  { "upTo": 9999, "picture": "receipt-rupee-gold" }
+]

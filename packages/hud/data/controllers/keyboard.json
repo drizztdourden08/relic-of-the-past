@@ -1,0 +1,17 @@
+{
+  "id": "keyboard",
+  "face": [],
+  "dpad": [
+    { "at": "ArrowUp", "x": 1, "y": 0 },
+    { "at": "ArrowLeft", "x": 0, "y": 1 },
+    { "at": "ArrowRight", "x": 2, "y": 1 },
+    { "at": "ArrowDown", "x": 1, "y": 2 }
+  ],
+  "keys": [
+    ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Digit0"],
+    ["KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP"],
+    ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon"],
+    ["KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM", "Comma", "Period", "Slash"]
+  ],
+  "more": ["Space", "ShiftLeft", "ControlLeft", "AltLeft", "ShiftRight", "ControlRight", "Enter"]
+}

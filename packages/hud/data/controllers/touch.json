@@ -1,0 +1,16 @@
+{
+  "id": "touch",
+  "face": [
+    { "at": "NORTH", "x": 1, "y": 0 },
+    { "at": "WEST", "x": 0, "y": 1 },
+    { "at": "EAST", "x": 2, "y": 1 },
+    { "at": "SOUTH", "x": 1, "y": 2 }
+  ],
+  "dpad": [
+    { "at": "DPAD_UP", "x": 1, "y": 0 },
+    { "at": "DPAD_LEFT", "x": 0, "y": 1 },
+    { "at": "DPAD_RIGHT", "x": 2, "y": 1 },
+    { "at": "DPAD_DOWN", "x": 1, "y": 2 }
+  ],
+  "more": ["LEFT_TRIGGER", "LEFT_SHOULDER", "RIGHT_SHOULDER", "RIGHT_TRIGGER"]
+}

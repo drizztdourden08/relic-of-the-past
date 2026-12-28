@@ -24,7 +24,7 @@ const HudDrawnNode = (props: HudDrawnNodeProps) => {
         position: 'absolute',
         left: (rect.x - from.x) * scale, top: (rect.y - from.y) * scale,
         width: rect.w * scale, height: rect.h * scale,
-        opacity, filter: filterCss(node.style, dataScope),
+        opacity, filter: filterCss(node, dataScope, scale),
         ...motionStyle, ...passedOrigin(placed, context, scale), ...pointer.style,
       }}
     >

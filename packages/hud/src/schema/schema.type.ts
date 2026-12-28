@@ -12,7 +12,7 @@ type HudFieldGroup =
 
 type HudTableName =
   | 'focus' | 'neighbours' | 'press' | 'state' | 'list' | 'sort' | 'menu' | 'page' | 'quick' | 'veil' | 'pose' | 'frame'
-  | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing';
+  | 'notices' | 'notice-show' | 'notice-place' | 'notice-timing' | 'rupee-rule';
 
 interface HudFieldChoice<T extends string = string> { value: T; label: Message }
 

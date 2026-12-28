@@ -1,6 +1,7 @@
 /* @layer shared-hud @kind types */
 import type { PlacedNode } from '../engine/engine.type';
 import type { Rect, Size } from '../layouts/geometry.type';
+import type { HudControls } from '../types/hud-controls';
 import type { HudMenu, HudQuickMenu } from '../types/hud-menu';
 import type { HudMenuData, HudWordsReader } from './menu-data.type';
 
@@ -15,6 +16,7 @@ interface HudMenuLayoutInput {
   size: Size;
   words?: HudWordsReader;
   filledSlots?: readonly number[];
+  controls?: HudControls;
 }
 
 interface HudMenuFrame { placed: PlacedNode[]; view: HudMenuView }

@@ -2,6 +2,7 @@
 import { fieldsOf } from './fields-of';
 import { ACTION_TABLE } from './tables/action-table.constants';
 import { FLEX_TABLE, GRID_TABLE, RING_TABLE } from './tables/container-tables.constants';
+import { CONTROL_PARTS, RUPEE_RULE_TABLE } from './tables/control-parts.constants';
 import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables/focus-tables.constants';
 import { INPUT_TABLE } from './tables/input-table.constants';
 import { LIST_TABLE, SORT_TABLE } from './tables/list-tables.constants';
@@ -18,7 +19,7 @@ import type {
   HudActionEntry, HudActionName, HudElementKind, HudElementTable, HudElementType, HudField, HudInputEntry, HudTableName,
 } from './schema.type';
 
-const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...MENU_PARTS };
+const ELEMENT_TABLE: HudElementTable = { ...PLAY_PARTS, ...CONTROL_PARTS, ...MENU_PARTS };
 
 const HUD_ELEMENT_KINDS: readonly HudElementKind[] = (Object.keys(ELEMENT_TABLE) as HudElementType[])
   .map((type) => ({ ...ELEMENT_TABLE[type], type, fields: fieldsOf(ELEMENT_TABLE[type].fields) }));
@@ -54,6 +55,7 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   'notice-show': fieldsOf(NOTICE_SHOW_TABLE),
   'notice-place': fieldsOf(NOTICE_PLACE_TABLE),
   'notice-timing': fieldsOf(NOTICE_TIMING_TABLE),
+  'rupee-rule': fieldsOf(RUPEE_RULE_TABLE),
 };
 
 export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_ELEMENT_KINDS, HUD_INPUT_KINDS, HUD_NODE_FIELDS, HUD_TABLES };

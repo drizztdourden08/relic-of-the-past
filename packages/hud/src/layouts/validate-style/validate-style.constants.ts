@@ -8,7 +8,7 @@ const IMAGE_SIZES = ['contain', 'cover', 'tile'] as const;
 const GRADIENTS = ['linear', 'radial'] as const;
 const BORDER_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 const SIDES_SHAPE = `{ ${BORDER_SIDES.map((side) => `${side}?`).join(', ')} }`;
-const SHADOW_KEYS = ['x', 'y', 'blur', 'spread', 'color', 'inset'] as const;
+const SHADOW_KEYS = ['x', 'y', 'blur', 'spread', 'color', 'opacity', 'inset'] as const;
 const STYLE_KEYS = [
   'background', 'border', 'radius', 'corner', 'shadow', 'outline', 'tint', 'clip', 'frame',
 ] as const;

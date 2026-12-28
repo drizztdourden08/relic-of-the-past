@@ -10,6 +10,7 @@ import { useLayoutActions } from './useLayoutActions';
 import { useJump } from './useJump';
 import { useNodeEdits } from './useNodeEdits';
 import { useEditorSchemes } from './useEditorSchemes';
+import { padCore } from './sample-pads';
 import { useSampleState } from './useSampleState';
 import { usePreview } from './preview';
 import { useOpenedDraft } from './useOpenedDraft';
@@ -43,11 +44,12 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const packId = layout.glyphPack ?? AUTO_PACK_ID;
   const { slots = NO_SLOTS, core = null } = schemes.selected ?? {};
   const { packs } = glyphs;
+  const pressCore = useMemo(() => padCore(preview.controller, core), [core, preview.controller]);
 
   const base = useSampleState({ packId, packs, slots, preview });
   const words = useHudWords();
   const stage = useStagePlacing(
-    { ...partView.stage, sample: base, words, preview, glyphs: { core, packId, packs } },
+    { ...partView.stage, sample: base, words, preview, glyphs: { core: pressCore, packId, packs } },
     { doc: root.doc, selectedId: edits.selectedId },
   );
   const { sample } = stage;

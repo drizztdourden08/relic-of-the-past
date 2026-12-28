@@ -21,7 +21,7 @@ const HudClassicNode = (props: HudClassicNodeProps) => {
         top: (at.y - origin.y) * scale,
         opacity,
         ...plate.css,
-        ...resolveNodeStyle(placed.node.style, dataScope, plate.unit),
+        ...resolveNodeStyle(placed.node, dataScope, { plate: plate.unit, art: scale }),
         ...motionStyle,
         ...(press ? { pointerEvents: 'auto' as const, cursor: 'pointer' } : {}),
       }}

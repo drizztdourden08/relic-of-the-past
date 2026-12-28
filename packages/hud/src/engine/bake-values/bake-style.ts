@@ -32,6 +32,7 @@ const bakeStyle = (style: HudBoxStyle | undefined, scope: Scope): HudBoxStyle | 
         y: bakeValue(s.y, scope) as Value,
         blur: bakeValue(s.blur, scope) as Value,
         ...(s.spread !== undefined ? { spread: bakeValue(s.spread, scope) } : {}),
+        ...(s.opacity !== undefined ? { opacity: bakeValue(s.opacity, scope) } : {}),
         color: bakePaint(s.color, scope) as Paint,
       })),
     } : {}),
