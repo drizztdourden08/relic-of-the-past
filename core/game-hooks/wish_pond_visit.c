@@ -3,12 +3,11 @@
 // tables, the lines and the counters they read are wish_pond_plan.c.
 //
 // A planned visit, by ai state of Sprite_WishPond3:
-//   0   contact, EDGE triggered: the player has to be out of the water for a frame before the
-//       pond answers again, since none of the three outcomes below puts a box the player must
-//       clear first. A rung that asks for a demand puts the demand's yes/no question in place of the
-//       contact line (state 1). Any other rung left skips the contact line, its yes/no, the item
-//       menu and the toss, holds the player and goes straight to the rise (state 3). A spent
-//       water shows its closing line and stays at state 0.
+//   0   contact, EDGE triggered: the player has to leave the water or walk into it anew before
+//       the pond answers again (the latch below). A rung that asks for a demand puts the demand's
+//       yes/no question in place of the contact line (state 1). Any other rung left skips the
+//       contact line, its yes/no, the item menu and the toss, holds the player and goes straight
+//       to the rise (state 3). A spent water shows its closing line and stays at state 0.
 //   1   the answer to a demand. No keeps the vendored refusal. Yes from a player who cannot pay
 //       shows what she wants and ends the visit; yes from one who can takes the payment, throws
 //       it in and goes to the rise (state 3). The shared visit is pond_demand_visit.c.
@@ -38,6 +37,7 @@
 #define WISH_POND_REST 255
 // The wait per volley of a thrown payment, the rupee pond's own.
 #define WISH_POND_TOSS_WAIT 80
+#define WISH_POND_PAD_UP 8
 
 // The vendored lines that stand in when the host composed none, so every beat this file takes
 // from the handler still leaves a box on screen: the water's own decline line, and the plain
@@ -49,24 +49,18 @@
 #define WISH_POND_ASK_MSG 0x14a
 
 /**
- * The contact latch: set when a visit begins, cleared on the first frame the player is not
- * touching the water. All three outcomes a planned water can have at contact run without a box
- * to answer first, so without this a player standing in the water would take rung after rung,
- * one every rest, with no input at all. The vendored pond is safe standing still because it
- * always puts a question up first, and this leaves that untouched: the latch is written only
- * while a plan owns the water.
+ * The contact latch: set when a visit begins, so a player standing in the water never takes rung
+ * after rung with no input. Letting go of Up loosens it, and the next press of Up walks into the
+ * water again; leaving the water clears it. GameHook_WishPondWatch reads both on every frame of
+ * state 0, the vendored rest included, and ends that rest once either one happens.
  *
- * sprite_G is the slot's own spare scratch, and a one-shot flag is what the decompiled game
- * keeps there (sprite_main.c Soldier_Func12). No pond handler reads or writes it, the slot's
- * init zeroes it when a room loads, and it is WRAM, so a save state carries it like every other
- * sprite byte and no save byte is spent.
- *
- * The pond can only SEE the player leave on a frame it runs, and it sleeps through its own rest
- * (the vendored state 0 returns early while sprite_delay_main stands), so a player who steps out
- * and back in inside that rest is still latched and has to step out once more. That errs toward
- * never firing unasked, which is the point.
+ * sprite_G is the slot's own spare scratch: no pond handler touches it, the slot's init zeroes it
+ * when a room loads, and a save state carries it like every other sprite byte.
  */
-#define wish_pond_visited sprite_G
+#define wish_pond_latch sprite_G
+enum { kPondLatch_Clear = 0,
+       kPondLatch_Held = 1,
+       kPondLatch_Loose = 2 };
 
 // Show one beat's line: the host's when it composed one, the vendored |stand_in| when it did
 // not. It always puts a box up, and that is the whole point of the function, since the box is
@@ -94,7 +88,6 @@ static bool GrantRung(void) {
     Link_ReceiveItem((uint8)new_item, 0);
     return true;
   }
-  GameHook_OweScriptedPay();
   if (GameHook_ForeignSentinelStranded((uint8)new_item)) {
     printf("[Randomizer] Wish pond rung held another player's item with the online gate clear\n");
     return true;
@@ -103,6 +96,7 @@ static bool GrantRung(void) {
   uint8 grant = GameHook_ResolvePrizeItem(GameHook_ResolveGrantItem((uint8)new_item));
   if (msg < 0) GameHook_ArmReceiptClassMessage(grant, kReceiptMsg_Generic);
   GameHook_NpcOverrideBypassOnce();
+  GameHook_OweScriptedPay();
   Link_ReceiveItem(grant, 0);
   printf("[Randomizer] Wish pond assigned rung: 0x%02x -> receipt 0x%02x (msg %d)\n", new_item, grant, msg);
   return true;
@@ -124,16 +118,26 @@ static void FaceTheWater(int k) {
   sprite_graphics[k] = 0;
 }
 
+static bool PushingUp(void) {
+  return (joypad1H_last & WISH_POND_PAD_UP) != 0;
+}
+
+void GameHook_WishPondWatch(int k) {
+  if (!GameHook_WishPondPlanOpen() || wish_pond_latch[k] == kPondLatch_Clear) return;
+  bool touching = Sprite_CheckDamageToLink_same_layer(k);
+  if (touching && PushingUp()) return;
+  wish_pond_latch[k] = touching ? kPondLatch_Loose : kPondLatch_Clear;
+  sprite_delay_main[k] = 0;
+}
+
 // The contact seam (ai state 0, after the vendored busy test). True means the plan owns the
 // contact and the vendored contact line is skipped.
 bool GameHook_WishPondContact(int k) {
   if (!GameHook_WishPondPlanOpen()) return false;
-  if (!Sprite_CheckDamageToLink_same_layer(k)) {
-    wish_pond_visited[k] = 0;
-    return true;
-  }
-  if (link_auxiliary_state == 2 || wish_pond_visited[k]) return true;
-  wish_pond_visited[k] = 1;
+  if (link_auxiliary_state == 2 || !Sprite_CheckDamageToLink_same_layer(k)) return true;
+  uint8 latch = wish_pond_latch[k];
+  if (latch == kPondLatch_Held || (latch == kPondLatch_Loose && !PushingUp())) return true;
+  wish_pond_latch[k] = kPondLatch_Held;
   if (GameHook_PondVisitAsks()) {
     // The vendored contact shape, with the demand's question in place of its line.
     ShowLine(GameHook_PondVisitQuestion(WISH_POND_ASK_MSG), WISH_POND_ASK_MSG);
