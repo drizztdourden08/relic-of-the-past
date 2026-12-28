@@ -1,13 +1,9 @@
 /* @layer renderer-lib @kind logic */
 import { routeInputFrame } from '../frame-router';
-import { isAutomationLaunch } from '@drizztdourden08/brock-react';
 import type { InputManager } from './input-manager';
 import { notifyQuietly } from '@rotp/input-mapping';
-import { liveSettingsNow } from '@app/game/live-settings';
-
-const windowHasFocus = (): boolean => document.hasFocus() || isAutomationLaunch();
-
-const unfocusedInputAllowed = (): boolean => liveSettingsNow()?.inputWhileUnfocused === true;
+import { unfocusedInputAllowed } from './unfocused-input-allowed';
+import { windowHasFocus } from './window-has-focus';
 
 const publishStates = (m: InputManager): void => {
   if (m.stateListeners.size === 0) return;

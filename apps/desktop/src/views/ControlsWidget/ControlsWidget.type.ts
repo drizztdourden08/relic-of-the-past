@@ -1,8 +1,11 @@
 /* @layer renderer-widgets @kind types */
-import type { DetectedDevice, ExtraVerb, InputProfile } from '@rotp/input-mapping';
-import type { ButtonIcon, InputBinding, ModernBindings, SlotAssignment, SlotIndex, SnesButton } from '@rotp/game-data';
+import type { ReactNode } from 'react';
+import type { PadOverlayState } from '@drizztdourden08/brock-input/renderer';
+import type { ButtonIcon, InputBinding, ModernBindings, SnesButton } from '@rotp/game-data';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
-import type { InputManager } from '@app/input/input-manager/input-manager';
+import type { DisplayMapping, DisplayPad, InputDisplay, PadReading } from '@app/input-display';
+import type { PadExtraKey } from '@app/compounds/PadDrawing';
+import type { PadPart } from '@app/input/pad-art';
 
 interface LiveControl {
   id: string;
@@ -19,31 +22,18 @@ interface ControlSectionData {
   controls: LiveControl[];
 }
 
-interface InputSetup {
-  profile: InputProfile | null;
-  devices: DetectedDevice[];
-}
-
 interface ClassicSectionArgs {
-  setup: InputSetup;
+  mapping: DisplayMapping;
   nameOf: (button: SnesButton) => string;
 }
 
 interface SlotSectionArgs {
-  setup: InputSetup;
+  mapping: DisplayMapping;
   bindings: ModernBindings;
-  assignments: Readonly<Record<SlotIndex, SlotAssignment>>;
-  others: readonly InputBinding[];
-  extraVerbs: readonly ExtraVerb[];
   t: I18n['t'];
 }
 
-interface LivePress {
-  ids: ReadonlySet<string>;
-  device: string | null;
-}
-
-type PressSource = Pick<InputManager, 'allPressedKeys' | 'hidStates' | 'allowed'>;
+type PressSource = Pick<InputDisplay, 'keys' | 'readings' | 'mapping'>;
 
 interface ControlSectionProps {
   section: ControlSectionData;
@@ -55,6 +45,48 @@ interface ControlTileProps {
   pressed: boolean;
 }
 
+type ControlsView = 'mapping' | 'controller' | 'compact';
+
+type CompactShown = 'pressed' | 'all';
+
+type CompactLine = 'row' | 'column' | 'grid';
+
+type KeyboardShown = 'used' | 'full';
+
+interface ControlsPrefs {
+  view: ControlsView;
+  device: string;
+  names: boolean;
+  keyboard: KeyboardShown;
+  shown: CompactShown;
+  line: CompactLine;
+}
+
+type PrefSetter = <K extends keyof ControlsPrefs>(key: K, value: ControlsPrefs[K]) => void;
+
+interface LiveViewProps { display: InputDisplay; prefs: ControlsPrefs }
+
+interface PadSource { pad: DisplayPad; reading: PadReading | undefined }
+
+interface PadView {
+  pad: DisplayPad;
+  parts: PadPart[];
+  state: PadOverlayState;
+  extras: PadExtraKey[];
+}
+
+interface PadFigureProps extends PadSource { names: boolean }
+
+interface CompactPadProps extends PadSource { shown: CompactShown }
+
+interface CompactTileProps { name: string; held: boolean; shown: CompactShown; wide?: boolean; children: ReactNode }
+
+interface CompactKeysProps { used: readonly string[]; pressed: readonly string[]; shown: CompactShown }
+
+interface ViewRowsProps { prefs: ControlsPrefs; setPref: PrefSetter }
+
 export type {
-  ClassicSectionArgs, ControlSectionData, ControlSectionProps, ControlTileProps, InputSetup, LiveControl, LivePress, SlotSectionArgs, PressSource,
+  ClassicSectionArgs, CompactKeysProps, CompactLine, CompactPadProps, CompactShown, CompactTileProps, ControlSectionData, ControlSectionProps,
+  ControlsPrefs, ControlsView, ControlTileProps, KeyboardShown, LiveControl, LiveViewProps, PadFigureProps, PadView,
+  PrefSetter, PressSource, SlotSectionArgs, ViewRowsProps,
 };

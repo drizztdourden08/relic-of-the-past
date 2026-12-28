@@ -178,6 +178,8 @@
   "toolbar.hero.hint": "Rysuje Linka tak, jak teraz wygląda, albo przybliża go w grze.",
   "toolbar.snapshot": "Obraz gry",
   "toolbar.snapshot.hint": "Gra w chwili otwarcia menu.",
+  "toolbar.controller": "Kontroler",
+  "toolbar.controller.hint": "Rysunek używanego kontrolera lub klawiatury.",
   "node.container": "kontener",
   "summary.image": "obraz",
   "summary.linear": "liniowy",

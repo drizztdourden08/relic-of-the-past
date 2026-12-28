@@ -73,7 +73,7 @@ export type {
   HudNoticeTiming, HudNoticeTone, HudNoticeValues, HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart,
   HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu, HudRadius, HudRepeatSpec, HudRingContainer,
   HudShadow, HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
-  HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
+  HudControllerSpec, HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,
   HudWordsByLanguage, Paint, Value,
 } from './types';
