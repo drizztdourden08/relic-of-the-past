@@ -1,4 +1,4 @@
-/* @layer shared-game @kind logic */
+/* @layer shared-game @kind constants */
 import { FILLER_LINE_COUNT } from '../../../world/telepathic-hints';
 import { foreignThingOf } from './foreign-thing-of';
 import { knownPairOf } from './known-pair-of';
