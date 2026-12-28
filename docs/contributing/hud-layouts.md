@@ -130,7 +130,9 @@ which reads it back off the icon key the device layer already stamped on each sl
 path. A keyboard reports no SDL position at all, so it is the one case decided by the
 binding.
 
-Built-in packs: `switch`, `xbox`, `playstation`, `gc`, `snes`, `generic`, `keyboard`.
+Built-in packs: `switch`, `xbox`, `playstation`, `gc`, `snes`, `generic`, `keyboard`, `arrows`.
+`arrows` holds only the four directions of the D-pad. A layout names it on one glyph (`{"type": "glyph", "slot": 5,
+"pack": "arrows"}`), and any other button in that slot keeps its usual picture.
 None of them re-state which glyph a position gets. They are built from the family
 tables in `packages/input-mapping/src/family/`, so a family gaining a position shows up for free and
 cannot drift.

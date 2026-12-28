@@ -2,6 +2,7 @@
 import { resolveValue } from '@rotp/hud';
 import type { HudBoxStyle, Paint } from '@rotp/hud';
 import type { StyleScope } from './hud-node-style.type';
+import { isDrawnBox } from './is-drawn-box';
 import { outlineFilter } from './outline-filter';
 import { tintFilter } from './tint-filter';
 
@@ -9,7 +10,7 @@ const flatColor = (paint: Paint): string => (typeof paint === 'string' ? paint :
 
 const filterCss = (style: HudBoxStyle | undefined, scope: StyleScope): string | undefined => {
   const filters: string[] = [];
-  if (style?.outline) {
+  if (style?.outline && !isDrawnBox(style)) {
     const width = resolveValue(style.outline.width, scope);
     const outline = outlineFilter(width, flatColor(style.outline.color));
     if (outline) filters.push(outline);
