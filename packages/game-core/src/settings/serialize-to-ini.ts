@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
+import { extraDungeonOn } from '@rotp/features';
 import { allowedRatio, effectiveExtendY, ratioToString, renderHeight, rendersExtended } from '../ratio-capability';
 import { boolToIni } from './bool-to-ini';
 import { offscreenEnemyMode } from './offscreen-enemy-mode';
@@ -75,7 +76,7 @@ ${optionalLine('MSUPath', msuPathIni)}
 AutoSkipDialog = ${boolToIni(settings.autoSkipDialog)}
 PrefillFileName = ${boolToIni(settings.prefillFileName)}
 TurnWhileDashing = ${boolToIni(settings.turnWhileDashing)}
-AllowDiving = ${boolToIni(settings.allowDiving || settings.extraDungeon)}
+AllowDiving = ${boolToIni(settings.allowDiving || extraDungeonOn(settings))}
 MirrorToDarkworld = ${boolToIni(settings.mirrorToDarkworld)}
 CollectItemsWithSword = ${boolToIni(settings.collectItemsWithSword)}
 BreakPotsWithSword = ${boolToIni(settings.breakPotsWithSword)}

@@ -9969,6 +9969,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-cheats:rules.kill.name': Record<never, never>;
     'views-cheats:rules.unblock.label': Record<never, never>;
     'views-cheats:rules.unblock.name': Record<never, never>;
+    'views-cheats:rules.palace.label': Record<never, never>;
+    'views-cheats:rules.palace.name': Record<never, never>;
+    'views-cheats:palace.off.no-palace': Record<never, never>;
+    'views-cheats:palace.off.no-file': Record<never, never>;
+    'views-cheats:palace.off.unavailable': Record<never, never>;
     'views-cheats:rung.multiplier': { n: string | number };
     'views-cheats:rung.reduction': { n: string | number };
     'views-cheats:rung.ohko': Record<never, never>;
