@@ -66,6 +66,7 @@
   "section.hud-display.title": "Anzeige",
   "hud-mode.label": "HUD-Modus",
   "hud-mode.description": "Original rendert das HUD auf der Spielfläche. Erweitert ersetzt ausgewählte Teile durch eine hochwertige Überlagerung mit Breitbild und weichen Animationen.",
+  "hud-mode.hint": "Hohes Rendering verwendet immer Erweitert.",
   "hud-enhanced-parts.label": "Erweiterte Teile",
   "hud-enhanced-parts.description": "Wähle, welche HUD-Komponenten durch die erweiterte Überlagerung ersetzt werden. Nicht gewählte Teile nutzen weiter die Darstellung des Originalspiels.",
   "hud-style.label": "Stil",

@@ -1,12 +1,13 @@
 /* @layer shared-game @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 import { AP_WORLD_VERSION } from './ap-game';
 import { MALFORMED_SLOT_DATA } from './archipelago.constants';
 import { isRecord, parseMedallions, parseOptions, parsePreRolled } from './slot-data-fields';
 import type { ParsedSlotData } from './slot-data.type';
 
-const versionMessage = (worldVersion: string): string =>
-  `World package version ${worldVersion} does not match this app (${AP_WORLD_VERSION}). `
-  + 'Regenerate the game with the package this app saves.';
+const versionMessage = (worldVersion: string): Message =>
+  msg('randomizer-rotp:notice.refused.world-version', { world: worldVersion, app: AP_WORLD_VERSION });
 
 const parseSlotData = (raw: unknown): ParsedSlotData => {
   if (!isRecord(raw)) return MALFORMED_SLOT_DATA;

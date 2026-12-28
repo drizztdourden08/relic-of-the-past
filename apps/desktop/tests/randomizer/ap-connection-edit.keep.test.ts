@@ -154,9 +154,9 @@ describe('the address fields', { tags: ['critical'] }, () => {
   });
 
   it('checks the port range, the host and the slot', () => {
-    expect(['0', '1', '65535', '65536', 'x', ''].map((port) => serverAddressError({ host: 'h', port }))).toEqual([
-      'Port is 1 to 65535.', null, null, 'Port is 1 to 65535.', 'Port is 1 to 65535.', 'Port is 1 to 65535.',
-    ]);
-    expect(serverAddressError({ host: ' ', port: '1' })).toBe('Enter a host.');
+    const range = 'randomizer:address.port-range';
+    expect(['0', '1', '65535', '65536', 'x', ''].map((port) => serverAddressError({ host: 'h', port })?.key ?? null))
+      .toEqual([range, null, null, range, range, range]);
+    expect(serverAddressError({ host: ' ', port: '1' })?.key).toBe('randomizer:address.no-host');
   });
 });

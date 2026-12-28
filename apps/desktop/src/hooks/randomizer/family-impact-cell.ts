@@ -5,7 +5,7 @@ import type { ImpactCell } from '@app/compounds/PoolImpactCell';
 import { signedCount } from './signed-count';
 
 const familyImpactCell = (spotIsCheck: boolean, upgrades: number, text: (text: Text) => string): ImpactCell => ({
-  text: text(msg('randomizer:impact.locUpgrades', { loc: signedCount(spotIsCheck ? 1 : 0), upgrades })),
+  text: text(msg('randomizer-rotp:impact.locUpgrades', { loc: signedCount(spotIsCheck ? 1 : 0), upgrades })),
   muted: upgrades === 0 && !spotIsCheck,
 });
 

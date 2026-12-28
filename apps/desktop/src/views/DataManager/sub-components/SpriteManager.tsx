@@ -6,7 +6,7 @@ import { CreateListPane } from '@app/compounds/CreateListPane';
 import { useCreateFlow } from '@app/hooks/useCreateFlow';
 import { SpriteGrid } from './SpriteGrid';
 import { ImportedSpriteList } from './sprite-manager/ImportedSpriteList';
-import { SpriteCreateWizard } from './sprite-manager/SpriteCreateWizard';
+import { SpriteCreateWizard } from './SpriteCreateWizard';
 import { useSpriteActions } from './sprite-manager/useSpriteActions';
 import { useSpriteBaseUrl } from './sprite-manager/useSpriteBaseUrl';
 import { useSpriteLibrary } from './sprite-manager/useSpriteLibrary';

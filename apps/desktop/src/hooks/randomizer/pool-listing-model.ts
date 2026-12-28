@@ -23,12 +23,12 @@ const groupOf = (id: string, label: string, items: readonly ItemKey[], spritesAv
 const poolListingGroupsOf = (pool: ItemPool, spritesAvailable: boolean, t: I18n['t']): PoolListingGroup[] => {
   const group = (id: string, label: string, items: readonly ItemKey[]) => groupOf(id, label, items, spritesAvailable);
   return [
-    group('progression', t('randomizer:pool-listing.progression'), pool.progression),
-    group('useful', t('randomizer:pool-listing.useful'), pool.useful),
-    group('filler', t('randomizer:pool-listing.filler'), pool.filler),
-    ...(pool.uncleWeapon === undefined ? [] : [group('starting-weapon', t('randomizer:pool-listing.starting-weapon'), [pool.uncleWeapon])]),
-    ...[...pool.dungeonItems].map(([dungeon, items]) => group(`dungeon:${dungeon}`, t('randomizer:pool-listing.dungeon-items', { dungeon: dungeonNameOf(dungeon) }), items)),
-    group('prizes', t('randomizer:pool-listing.prizes'), pool.prizes),
+    group('progression', t('randomizer-rotp:pool-listing.progression'), pool.progression),
+    group('useful', t('randomizer-rotp:pool-listing.useful'), pool.useful),
+    group('filler', t('randomizer-rotp:pool-listing.filler'), pool.filler),
+    ...(pool.uncleWeapon === undefined ? [] : [group('starting-weapon', t('randomizer-rotp:pool-listing.starting-weapon'), [pool.uncleWeapon])]),
+    ...[...pool.dungeonItems].map(([dungeon, items]) => group(`dungeon:${dungeon}`, t('randomizer-rotp:pool-listing.dungeon-items', { dungeon: dungeonNameOf(dungeon) }), items)),
+    group('prizes', t('randomizer-rotp:pool-listing.prizes'), pool.prizes),
   ].filter((entry) => entry.total > 0);
 };
 

@@ -66,6 +66,7 @@
   "section.hud-display.title": "Wyświetlanie",
   "hud-mode.label": "Tryb HUD",
   "hud-mode.description": "Oryginalny rysuje HUD na płótnie gry. Ulepszony zastępuje wybrane części wysokiej jakości nakładką wspierającą szeroki ekran i płynne animacje.",
+  "hud-mode.hint": "Wysokie renderowanie zawsze używa trybu Ulepszony.",
   "hud-enhanced-parts.label": "Ulepszone części",
   "hud-enhanced-parts.description": "Wybierz, które elementy HUD zastępuje ulepszona nakładka. Niewybrane części nadal używają oryginalnego renderowania gry.",
   "hud-style.label": "Styl",

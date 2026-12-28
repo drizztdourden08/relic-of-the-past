@@ -3,7 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import type { PauseLabelKey } from '@rotp/languages';
 import { defaultPauseNames } from '@rotp/languages';
 import { getActiveProfileId } from '@app/game';
+import { gameBottleName } from './game-bottle-name';
+import { gameItemName } from './game-item-name';
 import { loadNameTable } from './load-name-table';
+import { useGameTag } from './useGameTag';
 import { ABILITY_SLOT_PREFIX, LABEL_SLOT_PREFIX } from '../PauseMenuView.constants';
 import type { LocalizedNames, SetPauseNames } from '../PauseMenuView.type';
 
@@ -13,7 +16,9 @@ const pick = (value: string | undefined, fallback: string): string =>
 const useLocalizedNames = (): LocalizedNames => {
   const profileId = getActiveProfileId();
   const [names, setNames] = useState<SetPauseNames | null>(null);
+  const locale = useGameTag();
   const table = names?.table;
+  const original = names?.original;
   const typed = names?.typed;
 
   useEffect(() => {
@@ -23,15 +28,15 @@ const useLocalizedNames = (): LocalizedNames => {
   }, [profileId]);
 
   const itemName = useCallback((recordId: string, tier: number): string => {
-    const { items } = defaultPauseNames;
     const key = `${recordId}-${tier}`;
-    const baseKey = `${recordId}-1`;
-    const translated = pick(table?.items[key], pick(table?.items[baseKey], ''));
-    return pick(translated, pick(items[key], items[baseKey] ?? ''));
-  }, [table]);
+    const stored = pick(table?.items[key], table?.items[`${recordId}-1`] ?? '');
+    return pick(stored, pick(original?.items[key], gameItemName(recordId, tier, locale)));
+  }, [locale, original, table]);
 
-  const bottleName = useCallback((content: number): string =>
-    pick(table?.bottles[content], defaultPauseNames.bottles[content] ?? ''), [table]);
+  const bottleName = useCallback((content: number): string => {
+    const cartridge = pick(original?.bottles[content], gameBottleName(content, locale));
+    return pick(table?.bottles[content], cartridge);
+  }, [locale, original, table]);
 
   const label = useCallback((key: PauseLabelKey): string =>
     pick(typed?.[`${LABEL_SLOT_PREFIX}${key}`], pick(table?.labels[key], defaultPauseNames.labels[key])), [table, typed]);
@@ -39,10 +44,7 @@ const useLocalizedNames = (): LocalizedNames => {
   const ability = useCallback((id: string): string =>
     pick(typed?.[`${ABILITY_SLOT_PREFIX}${id}`], ''), [typed]);
 
-  const setItemName = useCallback((recordId: string, tier: number): string =>
-    pick(table?.items[`${recordId}-${tier}`], ''), [table]);
-
-  return { itemName, bottleName, label, ability, setItemName };
+  return { itemName, bottleName, label, ability };
 };
 
 export { useLocalizedNames };

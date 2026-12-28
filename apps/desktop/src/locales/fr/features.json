@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Vous marchez 1,5 ou 2 fois plus vite. La course, la nage et le reste du monde gardent leur rythme. Laissez sur Normale pour la parité vanilla.",
   "feature.wallmastersStayDefeated.label": "Les Wallmasters restent vaincus",
   "feature.wallmastersStayDefeated.message": "Après avoir vaincu un Wallmaster, plus aucun ne tombe du plafond tant que vous restez dans la salle. Celui qui remonte de lui-même revient toujours.",
+  "feature.clearOldRoomEnemies.label": "Effacer les ennemis entre les salles",
+  "feature.clearOldRoomEnemies.message": "Quand la salle suivante utilise d'autres images d'ennemis, ceux de la salle que vous quittez disparaissent avant le défilement et ne deviennent jamais des blocs brouillés. Absent du jeu d'origine : laissez désactivé pour la parité vanilla.",
   "feature.turnWhileDashing.label": "Tourner en courant",
   "feature.turnWhileDashing.message": "Permet de tourner pendant la course au lieu de garder la direction initiale. Change la sensation de déplacement : laissez désactivé pour la parité vanilla.",
   "feature.mirrorToDarkworld.label": "Téléportation par le miroir vers le Monde des Ténèbres",

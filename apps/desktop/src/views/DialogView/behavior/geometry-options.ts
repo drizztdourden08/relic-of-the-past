@@ -7,7 +7,7 @@ const geometryOptionsOf = (frame: DialogFrame, look: DialogBoxSettings, chrome: 
   const { native, padX, padY } = chrome;
   return {
     mode: native ? 'native' : look.boxFit,
-    fontScale: native ? 1 : look.fontScale,
+    fontScale: native || look.font === 'original' ? 1 : look.fontScale,
     padX,
     padY,
     shiftX: native ? frame.layerScrollX : 0,

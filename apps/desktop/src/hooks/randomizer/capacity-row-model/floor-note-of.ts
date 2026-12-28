@@ -11,9 +11,9 @@ const floorNoteOf = (
   const floor = capacityFamily.ladder[maxRungFloorOf(capacityFamily, walletFloor)];
   if (floor === undefined) return undefined;
   if (capacityFamily.id === 'wallet') {
-    return t('randomizer:capacity-row.floor-note.wallet', { label: walletFloor.label, need: walletFloor.need, floor });
+    return t('randomizer-rotp:capacity-row.floor-note.wallet', { label: walletFloor.label, need: walletFloor.need, floor });
   }
-  return t('randomizer:capacity-row.floor-note.projectiles', { hits: FINAL_FIGHT_SILVER_HITS, floor });
+  return t('randomizer-rotp:capacity-row.floor-note.projectiles', { hits: FINAL_FIGHT_SILVER_HITS, floor });
 };
 
 export { floorNoteOf };

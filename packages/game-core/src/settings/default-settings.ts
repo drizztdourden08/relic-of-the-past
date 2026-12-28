@@ -60,6 +60,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDiving: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
+  itemSwitchLR: false,
+  itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
   collectItemsWithSword: false,
   breakPotsWithSword: false,
@@ -96,6 +98,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   overworldEdgeEffect: true,
   postProcessingShadows: false,
   hideSpaceBeyondWalls: true,
+  clearOldRoomEnemies: false,
 
   coloredRupees: true,
   itemSheen: false,

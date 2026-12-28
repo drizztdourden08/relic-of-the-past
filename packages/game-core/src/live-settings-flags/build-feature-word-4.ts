@@ -8,6 +8,7 @@ const buildFeatureWord4 = (s: GameSettings): number => {
   const effective = effectiveFeatureIds(s);
   let flags = 0;
   if (effective.has('wallmastersStayDefeated')) flags |= FEATURE_FLAGS_4.wallmastersStayDefeated;
+  if (effective.has('clearOldRoomEnemies')) flags |= FEATURE_FLAGS_4.clearOldRoomEnemies;
   if (effective.has('walkSpeed')) flags |= walkSpeedMode(s.walkSpeed) << WALK_SPEED_SHIFT;
   return flags;
 };

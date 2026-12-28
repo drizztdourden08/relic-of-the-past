@@ -16,7 +16,7 @@ installClientHarness();
 
 describe('the toast queue', { tags: ['critical'] }, () => {
   const received = (from: string): OnlineNotice => ({
-    kind: 'itemReceived', text: `Received Bow from ${from}`, counterpart: from,
+    kind: 'itemReceived', lines: [], text: `Received Bow from ${from}`, counterpart: from,
     parts: [{ text: 'Received ' }, { text: 'Bow', tone: 'item' }, { text: ' from ' }, { text: from, tone: 'player' }],
   });
   const run = (notices: readonly OnlineNotice[], settings = ONLINE_NOTICE_DEFAULTS, step = 0): readonly NoticeEntry[] => {
@@ -30,7 +30,7 @@ describe('the toast queue', { tags: ['critical'] }, () => {
 
   it('a kind turned off queues nothing; the defaults leave the room\'s other finds off', () => {
     expect(run([received('Drizztdourden_')], { ...ONLINE_NOTICE_DEFAULTS, apNotifyItemReceived: false })).toEqual([]);
-    const other: OnlineNotice = { kind: 'otherCheck', text: 'x', parts: [{ text: 'x' }] };
+    const other: OnlineNotice = { kind: 'otherCheck', lines: [], text: 'x', parts: [{ text: 'x' }] };
     expect(run([other])).toEqual([]);
     expect(run([other], { ...ONLINE_NOTICE_DEFAULTS, apNotifyOtherCheck: true })).toHaveLength(1);
   });
@@ -47,7 +47,7 @@ describe('the toast queue', { tags: ['critical'] }, () => {
   });
 
   it('a burst forming never pushes out the lines before it', () => {
-    const line = (kind: OnlineNotice['kind'], text: string): OnlineNotice => ({ kind, text, parts: [{ text }] });
+    const line = (kind: OnlineNotice['kind'], text: string): OnlineNotice => ({ kind, lines: [], text, parts: [{ text }] });
     const before = [line('goal', 'goal'), line('release', 'release'), line('itemSent', 's'), line('connection', 'c')];
     const queue = run([...before, ...Array<OnlineNotice>(40).fill(received('Drizztdourden_'))]);
     expect(queue.map((entry) => entry.notice.text)).toEqual(['goal', 'release', 's', 'c', '40 items received from Drizztdourden_']);

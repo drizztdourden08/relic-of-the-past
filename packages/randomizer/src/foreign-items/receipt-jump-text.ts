@@ -10,7 +10,7 @@ const receiptJumpText = (
 ): Text | undefined => {
   const family = upgradeFamilyOfReceiveId(receiveId);
   if (family === undefined) return undefined;
-  if (isProgressiveCapacityReceiveId(receiveId)) return msg('randomizer:receipt-jump.next-step', { family });
+  if (isProgressiveCapacityReceiveId(receiveId)) return msg('randomizer-rotp:receipt-jump.next-step', { family });
   const jump = upgradeJumpOfReceiveId(receiveId, walletTable);
   return jump === undefined ? undefined : receiptJumpMessage(family, jump);
 };

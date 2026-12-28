@@ -17,7 +17,7 @@ const startingWeaponGroupOf = (pool: readonly ItemKey[], spritesAvailable: boole
   const rows = uncleWeaponCandidates(pool)
     .sort((a, b) => REFERENCE_ORDER.indexOf(a) - REFERENCE_ORDER.indexOf(b))
     .map((item) => rowOf(item, spritesAvailable));
-  return { id: STARTING_WEAPON_GROUP_ID, label: t('randomizer:pool-listing.starting-weapon-one-of'), total: 1, rows };
+  return { id: STARTING_WEAPON_GROUP_ID, label: t('randomizer-rotp:pool-listing.starting-weapon-one-of'), total: 1, rows };
 };
 
 export { startingWeaponGroupOf };

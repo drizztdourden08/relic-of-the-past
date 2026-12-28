@@ -52,6 +52,7 @@ const sections: SectionDef[] = [
         title: msg('settings-graphics:section.enhancements-indoor.title'),
         items: [
           { key: 'hideSpaceBeyondWalls', label: msg('settings-graphics:hide-space-beyond-walls.label'), description: msg('settings-graphics:hide-space-beyond-walls.description'), keywords: 'hide space beyond walls backdrop background black indoor house cave sanctuary surround' },
+          { key: 'clearOldRoomEnemies', label: msg('settings-graphics:clear-old-room-enemies.label'), description: msg('settings-graphics:clear-old-room-enemies.description'), keywords: 'enemy enemies room door transition scroll scrambled garbled glitch blocks sprite graphics clear disappear' },
         ],
       },
     ],

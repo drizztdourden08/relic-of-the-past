@@ -66,6 +66,7 @@
   "section.hud-display.title": "Display",
   "hud-mode.label": "HUD Mode",
   "hud-mode.description": "Original renders the HUD on the game canvas. Enhanced replaces selected parts with a high-quality overlay that supports widescreen and smooth animations.",
+  "hud-mode.hint": "Tall Rendering always uses Enhanced.",
   "hud-enhanced-parts.label": "Enhanced Parts",
   "hud-enhanced-parts.description": "Choose which HUD components are replaced by the enhanced overlay. Parts not selected will continue using the original game rendering.",
   "hud-style.label": "Style",

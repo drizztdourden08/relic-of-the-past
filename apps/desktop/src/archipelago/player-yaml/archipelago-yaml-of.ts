@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { deliverableSetsOf, rotpPlayerFileOf, setExportOptionMessages } from '@rotp/randomizer';
-import english from '@app/locales/en/randomizer.json';
+import english from '@app/locales/en/randomizer-rotp.json';
 import englishWorld from '@app/locales/en/randomizer-world.json';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 

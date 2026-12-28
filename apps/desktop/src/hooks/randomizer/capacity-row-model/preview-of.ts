@@ -12,7 +12,7 @@ import { stopsOf } from './stops-of';
 
 const noteOf = (setting: FamilySetting, plan: FamilyPlan, t: I18n['t'], text: (text: Text) => string): string | undefined => {
   const count = plan.items.length;
-  if (setting.mode === 'vanilla-in-pool') return t('randomizer:capacity-row.items-to-find', { count });
+  if (setting.mode === 'vanilla-in-pool') return t('randomizer-rotp:capacity-row.items-to-find', { count });
   return plan.progressive && count > 0 ? text(PROGRESSIVE_NOTE) : undefined;
 };
 
@@ -25,7 +25,7 @@ const previewOf = (input: PreviewInput): CapacityPreviewModel => {
       const jump = index === 0 ? text(START_LABEL) : JUMP_LABEL[capacityFamily.id](itemAt(jumps, index - 1), t);
       return {
         key: `step-${index}`,
-        label: surplus && index === ladder.length - 1 ? t('randomizer:capacity-row.surplus-step', { jump, surplus: text(SURPLUS_LABEL) }) : jump,
+        label: surplus && index === ladder.length - 1 ? t('randomizer-rotp:capacity-row.surplus-step', { jump, surplus: text(SURPLUS_LABEL) }) : jump,
         sprite,
         value: itemAt(stops, capacityFamily.indexOf(value)),
         active,

@@ -66,6 +66,7 @@
   "section.hud-display.title": "Affichage",
   "hud-mode.label": "Mode du HUD",
   "hud-mode.description": "Original affiche le HUD sur le canevas du jeu. Amélioré remplace certaines parties par une surcouche de haute qualité qui gère le grand écran et les animations fluides.",
+  "hud-mode.hint": "Rendu haut utilise toujours Amélioré.",
   "hud-enhanced-parts.label": "Parties améliorées",
   "hud-enhanced-parts.description": "Choisissez quels éléments du HUD sont remplacés par la surcouche améliorée. Les parties non choisies gardent le rendu d'origine du jeu.",
   "hud-style.label": "Style",

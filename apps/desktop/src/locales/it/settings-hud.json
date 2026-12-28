@@ -66,6 +66,7 @@
   "section.hud-display.title": "Schermo",
   "hud-mode.label": "Modalità HUD",
   "hud-mode.description": "Originale disegna l'HUD sull'area di gioco. Migliorato sostituisce le parti scelte con una sovrapposizione di alta qualità che supporta schermo largo e animazioni fluide.",
+  "hud-mode.hint": "Con Rendering alto si usa sempre Migliorato.",
   "hud-enhanced-parts.label": "Parti migliorate",
   "hud-enhanced-parts.description": "Scegli quali componenti dell'HUD sono sostituiti dalla sovrapposizione migliorata. Le parti non selezionate continuano a usare il rendering originale del gioco.",
   "hud-style.label": "Stile",

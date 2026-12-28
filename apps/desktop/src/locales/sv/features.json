@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Du går 1,5 eller 2 gånger så fort. Språng, simning och resten av världen behåller sin takt. Låt stå på Normal för vanillaparitet.",
   "feature.wallmastersStayDefeated.label": "Wallmasters förblir besegrade",
   "feature.wallmastersStayDefeated.message": "När du har besegrat en Wallmaster faller ingen ny från taket förrän du lämnar rummet. En som klättrar upp igen kommer fortfarande tillbaka.",
+  "feature.clearOldRoomEnemies.label": "Ta bort fiender mellan rum",
+  "feature.clearOldRoomEnemies.message": "När nästa rum använder andra fiendebilder försvinner fienderna i rummet du lämnar innan vyn rullar, så att de aldrig förvandlas till förvrängda block. Finns inte i originalspelet, så låt vara av för vanillaparitet.",
   "feature.turnWhileDashing.label": "Sväng under språng",
   "feature.turnWhileDashing.message": "Låter dig svänga under språng i stället för att binda dig till startriktningen. Ändrar hur rörelsen känns, så låt vara av för vanillaparitet.",
   "feature.mirrorToDarkworld.label": "Spegelteleportering till Mörka världen",

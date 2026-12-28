@@ -25,7 +25,7 @@ const pondPreviewOf = (
     const charge = itemAt(charges, index);
     return {
       key: `throw-${index}`,
-      label: text(entry.prize >= 0 ? msg('randomizer:pond-preview.prize', { number: entry.prize + 1 }) : NO_PRIZE_LABEL),
+      label: text(entry.prize >= 0 ? msg('randomizer-rotp:pond-preview.prize', { number: entry.prize + 1 }) : NO_PRIZE_LABEL),
       sprite: charge.demand === undefined ? currencySpriteOf('rupees') : priceSpriteOf(charge.demand),
       value: chipTextOf(charge, entry.price),
       active: setting.mode !== 'capacity',

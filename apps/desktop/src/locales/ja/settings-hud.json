@@ -66,6 +66,7 @@
   "section.hud-display.title": "表示",
   "hud-mode.label": "ステータス表示モード",
   "hud-mode.description": "オリジナルはステータス表示をゲームのキャンバスに描画します。拡張は選んだ部分を、ワイド画面となめらかなアニメーションに対応した高品質のオーバーレイに置き換えます。",
+  "hud-mode.hint": "縦長描画では常に拡張を使います。",
   "hud-enhanced-parts.label": "拡張する部分",
   "hud-enhanced-parts.description": "拡張オーバーレイに置き換えるステータス表示の構成要素を選びます。選ばなかった部分は引き続きゲーム本来の描画を使います。",
   "hud-style.label": "スタイル",

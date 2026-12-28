@@ -934,7 +934,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/foreign-items/receipt-jump-text.ts
 
-- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer:receipt-jump.*`), so it follows the app language, not the language of the game's text.
+- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer-rotp:receipt-jump.*`), so it follows the app language, not the language of the game's text.
 - The step families carry the jump in the id; a wallet slot resolves through the session's jump table (the same table the core climbs by), so the text can never disagree with the grant.
 - Never a running total: see receipt-jump-message.ts. A progressive id carries no jump of its own, so its label names the next planned step.
 - Undefined for a non upgrade id or an unarmed wallet slot.
@@ -1302,6 +1302,12 @@ The numbers the setting is built from, each read off something real.
 
 `asCopyMultiplier` brings a stored number back to the three stops; `asHeartCap` brings it back inside the range the game can honour. `isReferenceDifficulty` is true while the setting still describes the reference pool.
 
+## packages/randomizer/src/world/digging-game/
+
+- `digging_game_shuffle` draws two numbers: `firstDig` (5 to 25), the first counted dig that can turn up the main prize, and `odds` (64 to 256, out of 256), how often the prize roll succeeds from then on. The original game is 25 and 64, the hardest end of both ranges, so the option never makes the main prize harder to win and a seed stays completable.
+- The prizes and the chance of each small prize stay as they are. The core rolls the main prize on one dig in eight, and `odds` applies to that roll.
+- The core refuses values outside 1 to 25 and 64 to 256 and then plays by the original rules.
+
 ## packages/randomizer/src/world/display-names/item-key-name/
 
 The engine keys items by id. This is the only place a name is made, and only for something shown: a receipt line, a spoiler line, a tracker row. An item with no record carries its own name behind the unrecorded prefix (see `item-ids.constants.ts`), so one call answers for both. Another player's item from an online placement has no record either, and answers with the foreign item name.
@@ -1499,7 +1505,7 @@ What the final fight asks of the bow, read off the core. The evidence, all in th
 
 - The tile that hides the item of `check-008` on `screen-056`, drawn from the seed when `flute_dig_spot` is on. The draw has its own rng stream, so no other draw of a seed moves. The placement carries the field only when the option is on, and a placement without it keeps the original tile (row 9, column 9).
 - The tiles are the measured set, not every diggable one. On each of them the core digs the item up from every side a player can dig from, and the item lands where he can walk to it. The two rows on the south edge of the area are left out. The game compares the low byte of the position to know that it dug something, so column 0 of an even row never works.
-- The option is a local one (`LOCAL_ONLY_OPTION_KEYS`). The world package and the player file do not carry it, and an online seed keeps the original tile.
+- An online slot carries the option and the seed text, and the app draws the same tile from them. See `seed-twists`.
 
 ## packages/randomizer/src/world/item-groups/
 
@@ -2230,6 +2236,13 @@ The scope tables, read off the records and keyed by check id. Which app-scope sw
 ## packages/randomizer/src/world/seed-locations.ts
 
 Which rows of the dataset a seed fills, read off the record and nothing else. A row scoped `fixed` is never one: it is a real pickup the seed leaves alone, so no switch reaches it. A shop slot is never one here: a shelf opens through the shop scope, which decides how many slots a shop sells and how deep each restocks, so the world builder adds those rows from the shop surface. An event is never one: it is a thing that happened, which the tracker reads from the ledger; the few the rules ask about are found by the sweep where they happen, and none holds a reward. An NPC row is one only under a scope: a scripted giver carries `scope: 'npc'`, while a scope-less npc row reads a rung of a counter ladder (the fairy's bomb and arrow counts) and stands for no spot. Everything else is one: a chest, a key drop, a boss, a prize, a standing item, a dig spot, a pond slot. The rule replaces four transcribed lists of location names, one per half of the map; its set is pinned in `apps/desktop/tests/randomizer/world-from-records`.
+
+## packages/randomizer/src/world/seed-twists/
+
+- What a seed changes in the game besides the items: the dig spot of the Flute and the rules of the Digging Game. Each one is drawn from the seed text and its own option, with its own rng stream, so no item placement moves.
+- `seedTwistsOf` is the only place that draws them. A local seed calls it in `finishPlacement` and an online slot in `scoutsToPlacement`, so the same seed and options give the same result in a local seed, an Archipelago room and an Archipelia room. That is a standing rule for every randomizer change.
+- A new option of this kind (the hint options, for example) adds a field to `SeedTwists`, a draw in `seedTwistsOf` and a row in the option catalog. The world package, the slot data and the player file take the row from the catalog. `AP_WORLD_VERSION` goes up when the rows change.
+- A field is present only when its option is on, so a seed without the options is the same as one made before they existed.
 
 ## packages/randomizer/src/world/shops/shop-list-name.ts
 

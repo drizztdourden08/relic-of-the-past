@@ -38,14 +38,14 @@ describe('progressive tick consequences', { tags: ['critical'] }, () => {
 
   it('names all five rules when no blade is in the pool', () => {
     expect(termsOf(NO_BLADE)).toEqual([
-      'randomizer:tick.pullable-curtains.term', 'randomizer:tick.swordless-medallions.term', 'randomizer:tick.hammer-tablets.term',
-      'randomizer:tick.hammer-tower-seal.term', 'randomizer:tick.hammer-last-fight.term',
+      'randomizer-rotp:tick.pullable-curtains.term', 'randomizer-rotp:tick.swordless-medallions.term', 'randomizer-rotp:tick.hammer-tablets.term',
+      'randomizer-rotp:tick.hammer-tower-seal.term', 'randomizer-rotp:tick.hammer-last-fight.term',
     ]);
   });
 
   it('names only the beam three when the first rung alone is ticked', () => {
     expect(termsOf(FIRST_RUNG_ONLY)).toEqual([
-      'randomizer:tick.hammer-tablets.term', 'randomizer:tick.hammer-tower-seal.term', 'randomizer:tick.hammer-last-fight.term',
+      'randomizer-rotp:tick.hammer-tablets.term', 'randomizer-rotp:tick.hammer-tower-seal.term', 'randomizer-rotp:tick.hammer-last-fight.term',
     ]);
   });
 

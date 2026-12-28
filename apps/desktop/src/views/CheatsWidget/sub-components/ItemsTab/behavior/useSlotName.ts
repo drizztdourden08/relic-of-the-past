@@ -6,7 +6,7 @@ import type { SlotName, SlotSpec } from '@app/compounds/InventoryEditor';
 import { BOTTLE_SLOT_INDEX, EMPTY_BOTTLE, EMPTY_NAME } from '@app/compounds/InventoryEditor/InventoryEditor.constants';
 import { useLocalizedNames } from '@app/views/PauseMenuView/behavior/useLocalizedNames';
 import { itemNameKeyForSlot } from '@app/views/PauseMenuView/behavior/item-name-key';
-import { wrapName } from '@app/views/PauseMenuView/behavior/wrap-name';
+import { wrapItemName } from '@app/views/PauseMenuView/behavior/wrap-item-name';
 import type { NamedView } from '../ItemsTab.type';
 
 const useSlotName = (specs: Map<number, SlotSpec>, view: NamedView) => {
@@ -22,9 +22,9 @@ const useSlotName = (specs: Map<number, SlotSpec>, view: NamedView) => {
     if (slot === BOTTLE_SLOT_INDEX) {
       const content = owned ? (bottles[held - 1] ?? 0) : EMPTY_BOTTLE;
       const name = owned ? bottleName(content) : keyName;
-      return { lines: wrapName(name), sprite: getSlotSprite(slot, content), owned };
+      return { lines: wrapItemName(name), sprite: getSlotSprite(slot, content), owned };
     }
-    return { lines: wrapName(keyName), sprite: getSlotSprite(slot, probe[slot] ?? 1), owned };
+    return { lines: wrapItemName(keyName), sprite: getSlotSprite(slot, probe[slot] ?? 1), owned };
   }, [items, bottles, itemName, bottleName]);
 
   const equipName = useCallback((spec: SlotSpec): SlotName => {
@@ -32,7 +32,7 @@ const useSlotName = (specs: Map<number, SlotSpec>, view: NamedView) => {
     const owned = isSlotOwned(spec, value);
     const shown = owned ? spec.tiers.find((t) => t.value === value) : spec.tiers.find((t) => t.value > 0);
     if (!shown) return EMPTY_NAME;
-    return { lines: wrapName(shown.label), sprite: shown.sprite, owned };
+    return { lines: wrapItemName(shown.label), sprite: shown.sprite, owned };
   }, [items, equipment]);
 
   return useCallback((slot: number | null): SlotName => {

@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "uno spazio non può essere negativo",
   "issue.one-or-four": "atteso: un valore o un elenco di quattro",
   "issue.position": "né una posizione SDL né ''DPAD'': {got}",
-  "issue.file-or-picture": "atteso: un file, o '{ from: ''data'', name }' con il nome di un''immagine",
+  "issue.file-or-picture": "atteso: un file, o '{' from: ''data'', name '}' con il nome di un''immagine",
   "issue.words": "atteso: un testo, '{ key }' o '{ words }'",
   "issue.paint": "atteso: un colore come testo, '{ gradient, stops }' o '{ image }'",
   "issue.own-colour": "atteso: un colore come #e8a33d, e non il nome di un altro",

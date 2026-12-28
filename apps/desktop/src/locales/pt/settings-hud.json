@@ -66,6 +66,7 @@
   "section.hud-display.title": "Exibição",
   "hud-mode.label": "Modo do HUD",
   "hud-mode.description": "Original desenha o HUD no canvas do jogo. Aprimorado substitui partes escolhidas por uma sobreposição de alta qualidade, com suporte a widescreen e animações suaves.",
+  "hud-mode.hint": "Renderização alta usa sempre Aprimorado.",
   "hud-enhanced-parts.label": "Partes aprimoradas",
   "hud-enhanced-parts.description": "Escolha quais componentes do HUD são substituídos pela sobreposição aprimorada. As partes não escolhidas continuam com o desenho original do jogo.",
   "hud-style.label": "Estilo",

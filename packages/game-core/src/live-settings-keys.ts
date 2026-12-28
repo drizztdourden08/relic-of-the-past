@@ -7,6 +7,8 @@ const LIVE_SETTING_KEYS = [
   'allowDiving',
   'wallmastersStayDefeated',
   'walkSpeed',
+  'itemSwitchLR',
+  'itemSwitchLRLimit',
   'mirrorToDarkworld',
   'collectItemsWithSword',
   'breakPotsWithSword',
@@ -110,6 +112,7 @@ const LIVE_SETTING_KEYS = [
   'inputWhileUnfocused',
   'overworldEdgeEffect',
   'hideSpaceBeyondWalls',
+  'clearOldRoomEnemies',
   'hudMode',
   'hudStyle',
   'hudRatio',
@@ -128,6 +131,7 @@ const LIVE_SETTING_KEYS = [
   'linkSprite',
   'resumeMSU',
   'resetMSUAtTitle',
+  'notifyCheckFound',
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 
