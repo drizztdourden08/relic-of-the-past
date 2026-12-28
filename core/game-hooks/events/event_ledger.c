@@ -13,6 +13,7 @@
 #include "../game_hooks_internal.h"
 #include "../save_bytes.h"
 #include "event_ids.h"
+#include "../run_clock.h"
 
 #define srm_event_byte(i) (*(uint8 *)(g_ram + SRM_EVENT_LEDGER + (i)))
 
@@ -21,7 +22,10 @@ static bool LedgerOn(void) {
 }
 
 void GameHook_RecordEvent(EventId id) {
-  if (!LedgerOn() || (unsigned)id >= (unsigned)kEventCount) return;
+  if ((unsigned)id >= (unsigned)kEventCount) return;
+  // The run clock hears every event, ledger or not; it writes nothing (run_clock.c).
+  RunClock_Event((int)id);
+  if (!LedgerOn()) return;
   uint8 *byte = &srm_event_byte(id >> 3);
   uint8 mask = (uint8)(1u << (id & 7));
   if (*byte & mask) return;

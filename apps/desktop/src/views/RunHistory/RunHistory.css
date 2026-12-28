@@ -1,0 +1,14 @@
+/* @layer renderer-components @kind style */
+.run-history__head {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.run-history__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+}

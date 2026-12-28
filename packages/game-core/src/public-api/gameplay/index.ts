@@ -32,3 +32,5 @@ export { readMapState } from '../../simulator/read-game-state';
 export type { EmscriptenFS, EmscriptenModule, GameState, GameStatus } from '../../types';
 export type { DarkRoomLightField, DarkRoomLights, DarkRoomSetting } from '../../world/dark-rooms/dark-room.type';
 export type { ItemPowerSetting } from '../../world/item-power/item-power.type';
+export { armRunEvents, decodeRunEvent, disarmRunEvents } from '../../run-events';
+export type { RunClockEvent, RunClockHandler } from '../../run-events';

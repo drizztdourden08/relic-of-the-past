@@ -12,6 +12,11 @@ type ProfileWizardValues = Record<string, unknown> & {
   preset: ProfilePresetId;
   language: string;
   msuPack: string;
+  runTimer: boolean;
+  runSaveStates: boolean;
+  runLoadPenalty: number;
+  runTurbo: boolean;
+  runCheats: boolean;
 };
 
 type ProfileWizardApi = WizardApi<ProfileWizardValues>;

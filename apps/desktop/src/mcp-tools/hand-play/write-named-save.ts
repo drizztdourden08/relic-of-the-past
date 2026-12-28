@@ -1,13 +1,13 @@
 /* @layer renderer-app @kind logic */
 import { captureGameFrameBlob } from '@rotp/game-core';
 import { saveMusicPosition } from '@app/game/msu-save-glue';
-import { captureStateBuffer } from '@app/game/state-buffers';
+import { captureTimedState } from '@app/game/run';
 import * as savesStore from '@app/storage/saves-store';
 import type { SaveAnswer, SaveRequest } from './save-state.type';
 
 const writeNamedSave = async ({ profileId, name, overwrite }: SaveRequest): Promise<SaveAnswer> => {
-  const state = captureStateBuffer();
-  if (!state) return { ok: false, error: 'the game core gave no state, so nothing was saved: check that a game is loaded' };
+  const state = captureTimedState();
+  if (!state) return { ok: false, error: 'no state was saved: check that a game is loaded and that the profile allows save states' };
   const key = name.toLowerCase();
   const old = (await savesStore.listNormalSaves(profileId)).find((save) => save.name.toLowerCase() === key);
   if (old && !overwrite) {
