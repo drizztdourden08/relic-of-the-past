@@ -29,5 +29,7 @@
   "clear-old-room-enemies.description": "Cuando la sala siguiente usa otras imágenes de enemigos, los de la sala que dejas desaparecen antes de que la vista se desplace. En el juego original pueden convertirse en bloques revueltos",
   "section.appearance.title": "Apariencia",
   "link-sprite.label": "Sprite del jugador",
-  "link-sprite.description": "Elige un sprite de jugador personalizado de tu biblioteca."
+  "link-sprite.description": "Elige un sprite de jugador personalizado de tu biblioteca.",
+  "sprite-replacement.label": "Paquetes de sprites",
+  "sprite-replacement.description": "Dibuja personas, enemigos, jefes y objetos con el arte de tus paquetes de sprites. Solo cambia la imagen"
 }

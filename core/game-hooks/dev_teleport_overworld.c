@@ -75,6 +75,9 @@ static int LoadArea(int screen) {
   ow_entrance_value = 0;
   big_rock_starting_address = 0;
   dungeon_room_index = kDoorwayRoom;
+  // The area takes its sprite sheets from a table the game fills for the story stage when a file
+  // is entered, so a stage set by a developer tool needs the table filled again.
+  Sprite_LoadGraphicsProperties();
   main_module_index = kModulePreOverworld;
   submodule_index = 0;
   subsubmodule_index = 0;

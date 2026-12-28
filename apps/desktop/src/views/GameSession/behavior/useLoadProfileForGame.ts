@@ -7,6 +7,7 @@ import { serializeToIni, mergeSettings } from '@rotp/game-core';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
+import { loadSpritePacks } from '@app/game/sprite-packs';
 import { gateRandomizerBoot } from '@drizztdourden08/brock-randomizer/renderer';
 import { resetSession, setOnlineAllowed } from '@app/game/randomizer-client';
 import { DEFAULT_SLOT_NAME } from '@rotp/randomizer';
@@ -36,6 +37,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     await loadMsuPack(profile, settings);
     await loadPlayerSprite(settings);
     await loadJapaneseGraphics();
+    await loadSpritePacks(profile, settings);
 
     log.app(`Loaded profile settings (aspect: ${settings.aspectRatio}, viewport: ${settings.viewportConstraint}, renderer: ${settings.newRenderer ? 'new' : 'old'}, language: ${profile.language ?? 'us'})`);
 

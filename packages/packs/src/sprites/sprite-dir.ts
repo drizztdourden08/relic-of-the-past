@@ -1,4 +1,6 @@
 /* @layer shared-storage @kind logic */
-const spriteDir = (romFile: string): string => `sprites/${romFile.replace(/\.(sfc|smc)$/i, '')}`;
+import { SPRITES_DIR } from './sprites.constants';
+
+const spriteDir = (romFile: string): string => `${SPRITES_DIR}/${romFile.replace(/\.(sfc|smc)$/i, '')}`;
 
 export { spriteDir };

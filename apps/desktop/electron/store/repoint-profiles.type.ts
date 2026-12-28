@@ -3,4 +3,6 @@ import type { InstalledPack } from '@rotp/hub-contracts';
 
 type SelectedPack = Pick<InstalledPack, 'kind' | 'installedName'>;
 
-export type { SelectedPack };
+type PackList = 'namePacks' | 'spritePacks';
+
+export type { PackList, SelectedPack };

@@ -63,6 +63,8 @@
   "feature.originalEasternSymbol.message": "O Palácio Oriental mostra o símbolo do jogo japonês. Requer uma ROM japonesa importada.",
   "feature.clearOldRoomEnemies.label": "Remover inimigos entre salas",
   "feature.clearOldRoomEnemies.message": "Quando a próxima sala usa outras imagens de inimigos, os da sala que você deixa somem antes de a vista rolar, então nunca viram blocos embaralhados. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
+  "feature.spriteReplacement.label": "Pacotes de sprites",
+  "feature.spriteReplacement.message": "Desenha pessoas, inimigos, chefes e itens com a arte dos pacotes de sprites do perfil e muda as portas que um pacote muda. Só a imagem muda. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
   "feature.turnWhileDashing.label": "Virar ao correr",
   "feature.turnWhileDashing.message": "Permite virar durante a corrida em vez de manter a direção inicial. Muda a sensação do movimento, então deixe desligado para manter a paridade com o original.",
   "feature.mirrorToDarkworld.label": "Teletransporte do espelho para o Mundo Sombrio",

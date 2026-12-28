@@ -56,6 +56,7 @@ import app_en_settings_online from '../src/locales/en/settings-online.json';
 import app_en_settings_picture from '../src/locales/en/settings-picture.json';
 import app_en_settings_startup from '../src/locales/en/settings-startup.json';
 import app_en_settings_window from '../src/locales/en/settings-window.json';
+import app_en_sprite_packs from '../src/locales/en/sprite-packs.json';
 import app_en_views_bug_report_recordings from '../src/locales/en/views-bug-report-recordings.json';
 import app_en_views_cheats from '../src/locales/en/views-cheats.json';
 import app_en_views_checks from '../src/locales/en/views-checks.json';
@@ -74,6 +75,7 @@ import app_en_views_randomizer from '../src/locales/en/views-randomizer.json';
 import app_en_views_shadow_editor from '../src/locales/en/views-shadow-editor.json';
 import app_en_views_simulator from '../src/locales/en/views-simulator.json';
 import app_en_views_sprite_debug from '../src/locales/en/views-sprite-debug.json';
+import app_en_views_sprite_studio from '../src/locales/en/views-sprite-studio.json';
 import app_en_views_store from '../src/locales/en/views-store.json';
 import app_en_views_touch_controls from '../src/locales/en/views-touch-controls.json';
 import app_en_widgets from '../src/locales/en/widgets.json';
@@ -135,6 +137,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'settings-picture', kind: 'app', messages: app_en_settings_picture },
   { locale: 'en', namespace: 'settings-startup', kind: 'app', messages: app_en_settings_startup },
   { locale: 'en', namespace: 'settings-window', kind: 'app', messages: app_en_settings_window },
+  { locale: 'en', namespace: 'sprite-packs', kind: 'app', messages: app_en_sprite_packs },
   { locale: 'en', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_en_views_bug_report_recordings },
   { locale: 'en', namespace: 'views-cheats', kind: 'app', messages: app_en_views_cheats },
   { locale: 'en', namespace: 'views-checks', kind: 'app', messages: app_en_views_checks },
@@ -153,6 +156,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'views-shadow-editor', kind: 'app', messages: app_en_views_shadow_editor },
   { locale: 'en', namespace: 'views-simulator', kind: 'app', messages: app_en_views_simulator },
   { locale: 'en', namespace: 'views-sprite-debug', kind: 'app', messages: app_en_views_sprite_debug },
+  { locale: 'en', namespace: 'views-sprite-studio', kind: 'app', messages: app_en_views_sprite_studio },
   { locale: 'en', namespace: 'views-store', kind: 'app', messages: app_en_views_store },
   { locale: 'en', namespace: 'views-touch-controls', kind: 'app', messages: app_en_views_touch_controls },
   { locale: 'en', namespace: 'widgets', kind: 'app', messages: app_en_widgets },

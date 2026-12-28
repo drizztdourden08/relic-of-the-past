@@ -63,6 +63,8 @@
   "feature.originalEasternSymbol.message": "Östra palatset visar symbolen från det japanska spelet. Kräver en importerad japansk ROM.",
   "feature.clearOldRoomEnemies.label": "Ta bort fiender mellan rum",
   "feature.clearOldRoomEnemies.message": "När nästa rum använder andra fiendebilder försvinner fienderna i rummet du lämnar innan vyn rullar, så att de aldrig förvandlas till förvrängda block. Finns inte i originalspelet, så låt vara av för vanillaparitet.",
+  "feature.spriteReplacement.label": "Sprite-paket",
+  "feature.spriteReplacement.message": "Ritar personer, fiender, bossar och föremål med bilderna i profilens sprite-paket och ändrar de dörrar som ett paket ändrar. Bara bilden ändras. Finns inte i originalspelet, så låt vara av för vanillaparitet.",
   "feature.turnWhileDashing.label": "Sväng under språng",
   "feature.turnWhileDashing.message": "Låter dig svänga under språng i stället för att binda dig till startriktningen. Ändrar hur rörelsen känns, så låt vara av för vanillaparitet.",
   "feature.mirrorToDarkworld.label": "Spegelteleportering till Mörka världen",
