@@ -8,6 +8,8 @@ type SpriteCheck = { extracted: boolean; count: number };
 
 type SpriteBuffer = { name: string; bytes: Uint8Array };
 
+type DressRequest = { romFile: string; pictures: readonly SpriteBuffer[]; turn: number };
+
 type SpriteRemoval = { success: boolean; error?: string };
 
-export type { ExtractionReceipt, SpriteBuffer, SpriteCheck, SpriteRemoval };
+export type { DressRequest, ExtractionReceipt, SpriteBuffer, SpriteCheck, SpriteRemoval };

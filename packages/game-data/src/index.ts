@@ -158,6 +158,7 @@ export { scanForRoom } from './logic/queries/palace-fallback/scan-for-room';
 export { progressTierLabel } from './logic/queries/progress-tier/progress-tier-label';
 export { progressTierOptions } from './logic/queries/progress-tier/progress-tier-options';
 export { screenForRoomIndex } from './logic/queries/room-screen';
+export { screenForEntrance } from './logic/queries/screen-for-entrance';
 export { screenBlockers } from './logic/queries/screen-validity/screen-blockers';
 export type { ScreenCandidate } from './logic/queries/screen-validity/screen-validity.type';
 export { variantBlockers } from './logic/queries/screen-validity/variant-blockers';
@@ -186,3 +187,10 @@ export { resolveTitleSword } from './title/title-swords/resolve-title-sword';
 export { titleSwordLabel } from './title/title-swords/title-sword-label';
 export type { TitleSword, TitleSwordPicture } from './title/title-swords/title-swords.type';
 export type { CountdownState, DungeonProgressState, EquipmentState, FloorIndicatorState, FourSwordState, GameModeState, GameUIState, HUDState, HostMenuState, InventoryState, MapState, SaveMenuState, TextState, UIMode } from './types/game-state/game-state.type';
+export { allRoomPatches, getRoomPatch } from './data/room-patches';
+export type { DoorPiece, RoomPatchId, RoomPatchRecord } from './data/room-patches';
+export { allSpriteTargets, getSpriteTarget, paletteSpan, sheetCellId } from './data/sprite-targets';
+export type {
+  AnimationStep, CastCondition, ItemPicture, PosePart, SceneName, SpriteTargetId, SpriteTargetKind, SpriteTargetRecord, TargetAnimation,
+  TargetCast, TargetCell, TargetItem, TargetPalette, TargetPose,
+} from './data/sprite-targets';

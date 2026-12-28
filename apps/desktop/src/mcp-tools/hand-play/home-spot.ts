@@ -1,10 +1,13 @@
 /* @layer renderer-app @kind logic */
-import type { Point } from '@rotp/game-core';
-import { standNear } from '@rotp/navigation';
+import type { DevCore, Point } from '@rotp/game-core';
+import { nearNode } from '@rotp/navigation';
 import type { LiveScreen } from './hand-play.type';
-import { walkField } from './walk-field';
+import { groundNow } from './walk/ground-now';
 
-const homeSpot = (live: LiveScreen, world: Point): Point | null =>
-  (live.probe.firm(world) ? world : standNear(walkField(live, world), live.ground, world)?.position ?? null);
+const homeSpot = (core: DevCore, live: LiveScreen, world: Point): Point | null => {
+  if (live.probe.refusalAt(world) === null) return world;
+  const ground = groundNow(core, live);
+  return ground ? nearNode(ground, world)?.node.at ?? null : null;
+};
 
 export { homeSpot };

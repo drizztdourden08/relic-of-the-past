@@ -6,9 +6,9 @@
 
 #include "src/types.h"
 
-// The bits below 21 are listed in features.h, flute_dig_spot.h and digging_game.h (20 is kept for
-// the sprite studio). GameHook_ParityMask strips every bit here under Vanilla Safe, so with the
-// option off or Vanilla Safe on each hook below hands back what the vendored code gave it.
+// The bits below 21 are listed in features.h, flute_dig_spot.h and digging_game.h (20 is free,
+// 30 and 31 are the sprite packs). GameHook_ParityMask strips every bit here under Vanilla Safe,
+// so with the option off or Vanilla Safe on each hook below hands back what the vendored code gave it.
 enum {
   kCutContent_SkullStatue = 1u << 21,         // the big skull of Skull Woods (cut_skull_statue.c)
   kCutContent_QuarterMagic = 1u << 22,        // the bat's second visit (cut_quarter_magic.c)

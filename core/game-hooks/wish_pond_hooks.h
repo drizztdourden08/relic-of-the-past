@@ -43,6 +43,7 @@ void GameHook_WishPondClearRungInFlight(void);
 uint8 GameHook_WishPondThrowsTaken(int pond);
 
 // The handler seams (wish_pond_visit.c), in the order a planned visit meets them:
+//   GameHook_WishPondWatch          ai state 0, every frame: loosen the latch of the last visit.
 //   GameHook_WishPondContact        ai state 0: ask for the rung's demand, skip the contact line
 //                                   and go to the rise, or show the closing line of a spent pond.
 //   GameHook_WishPondAnswer         ai state 1: a yes to the demand, refused or paid and thrown.
@@ -50,6 +51,7 @@ uint8 GameHook_WishPondThrowsTaken(int pond);
 //   GameHook_WishPondHidesHeldItem  WishPond2_Draw: nothing was thrown, so nothing is held up.
 //   GameHook_WishPondPlanTakes      ai state 6: skip the branch list.
 //   GameHook_WishPondGrant          ai state 9: hand over this visit's one rung.
+void GameHook_WishPondWatch(int k);
 bool GameHook_WishPondContact(int k);
 bool GameHook_WishPondAnswer(int k);
 bool GameHook_WishPondRiseLine(void);

@@ -89,6 +89,10 @@ void ppu_reset(Ppu* ppu) {
   ppu->playerPalActive = false;
   memset(ppu->oamIsForeignIcon, 0, sizeof(ppu->oamIsForeignIcon));
   ppu->foreignIconPalActive = false;
+  memset(ppu->oamReplaceBank, kPpuReplaceNone, sizeof(ppu->oamReplaceBank));
+  memset(ppu->oamReplaceCell, 0, sizeof(ppu->oamReplaceCell));
+  ppu->replaceActive = false;
+  ppu->replaceIconCount = 0;
   ppu->oamAdr = 0;
   ppu->oamSecondWrite = false;
   ppu->oamBuffer = 0;
@@ -820,6 +824,21 @@ static void PpuDrawBackground_2bpp_mosaic(Ppu *ppu, int y, bool sub, uint layer,
 #define ZBUF_PRIVATE_BITS (ZBUF_PLAYER_LAYER_BIT | ZBUF_FOREIGN_ICON_BIT)
 #define ZBUF_LAYER(z) ((((z) >> 8) & 7) & ~(((z) >> 11) & 1))
 
+// A replaced sprite's pixel (sprite_replace.c) also raises bit 11, and is told from the player and the icon
+// by bit 7: those two always carry a sprite row (0x80 and up) in the low byte, a replaced pixel never does.
+// Its low byte holds the color index in bits 0-3, the low two bits of its bank in bits 4-5 and, in bit 6,
+// whether its OAM entry named one of the rows 4-7; bit 8 holds the third bank bit, cleared again by
+// ZBUF_LAYER like the icon's. Color math is decided by the layer type, which still comes from the entry.
+#define ZBUF_REPLACE_HIGH_ROW 0x40
+#define ZBUF_IS_REPLACED(z) (((z) & (ZBUF_PLAYER_LAYER_BIT | 0x80)) == ZBUF_PLAYER_LAYER_BIT)
+#define ZBUF_REPLACE(bank, highRow) (ZBUF_PLAYER_LAYER_BIT | (((bank) & 4) << 6) | (((bank) & 3) << 4) | ((highRow) ? ZBUF_REPLACE_HIGH_ROW : 0))
+
+// A replaced item picture on the HUD layer is marked the same way and told from a replaced sprite by bit 10,
+// which both sprite layer types (4 and 6) have and BG3's (2) has not. It has no row to remember, so bits 4-6
+// and 8 all count its bank.
+#define ZBUF_SPRITE_LAYER_BIT 0x400
+#define ZBUF_REPLACE_ICON(bank) (0xf200 | ZBUF_PLAYER_LAYER_BIT | (((bank) & 8) << 5) | (((bank) & 7) << 4))
+
 // CGRAM entry a z-buffer value resolves to. The player reads its private bank by color index alone, so it
 // keeps the sheet's colors whichever hardware palette its OAM entry happens to name — including palette 0,
 // where the translucency swap parks the player in rooms with a see-through layer. A foreign icon reads its
@@ -827,7 +846,51 @@ static void PpuDrawBackground_2bpp_mosaic(Ppu *ppu, int y, bool sub, uint layer,
 static inline uint32 ZbufToCgram(PpuZbufType z) {
   if (!(z & ZBUF_PLAYER_LAYER_BIT))
     return z & 0xff;
+  if (!(z & (0x80 | ZBUF_SPRITE_LAYER_BIT)))
+    return kPpuReplaceIconPalBase + (z & 0x7f) + ((z & ZBUF_FOREIGN_ICON_BIT) >> 1);
+  if (!(z & 0x80))
+    return kPpuReplacePalBase + (z & 0x3f) + ((z & ZBUF_FOREIGN_ICON_BIT) >> 2);
   return ((z & ZBUF_FOREIGN_ICON_BIT) ? kPpuForeignIconPalBase : kPpuPlayerPalBase) | (z & 0xf);
+}
+
+// True for a sprite pixel from one of the rows 0-3, which never takes part in color math.
+static inline bool ZbufSpriteLowRow(PpuZbufType z) {
+  return ZBUF_IS_REPLACED(z) ? !(z & ZBUF_REPLACE_HIGH_ROW) : (z & 0xff) < 0xc0;
+}
+
+// The replaced item pictures of the HUD layer (sprite_replace_icons.c), over the BG3 line just drawn. The hand-over
+// blanked the game's own tiles under them. They move with BG3's scroll, end at its windows and take its top
+// priority, as the tiles they stand for do.
+static void PpuDrawReplacedIcons(Ppu *ppu, uint y, bool sub) {
+  enum { kLayer = 2 };
+  if (!IS_SCREEN_ENABLED(ppu, sub, kLayer))
+    return;
+  PpuWindows win;
+  IS_SCREEN_WINDOWED(ppu, sub, kLayer) ? PpuWindows_Calc(&win, ppu, kLayer) : PpuWindows_Clear(&win, ppu, kLayer);
+  const BgLayer *bg = &ppu->bgLayer[kLayer];
+  const int wide = bg->tilemapWider ? 512 : 256, high = bg->tilemapHigher ? 512 : 256;
+  for (int i = 0; i < ppu->replaceIconCount; i++) {
+    const struct PpuReplaceIcon *icon = &ppu->replaceIcon[i];
+    int row = (int)((y + bg->vScroll) & (high - 1)) - icon->y;
+    if (row < 0 || row >= 8)
+      continue;
+    const uint32 plane = icon->cell[row] | (uint32)icon->cell[row + 8] << 16;
+    for (int left = (icon->x - bg->hScroll) & (wide - 1); left > -8; left -= wide) {
+      for (size_t windex = 0; windex < win.nr; windex++) {
+        if (win.bits & (1 << windex))
+          continue;
+        int from = IntMax(left, win.edges[windex]), to = IntMin(left + 8, win.edges[windex + 1]);
+        for (int x = from; x < to; x++) {
+          int shift = 7 - (x - left);
+          int pixel = (plane >> shift & 1) | (plane >> (shift + 7) & 2) | (plane >> (shift + 14) & 4) | (plane >> (shift + 21) & 8);
+          PpuZbufType *dst = &ppu->bgBuffers[sub].data[x + kPpuExtraLeftRight];
+          PpuZbufType z = ZBUF_REPLACE_ICON(icon->bank) + pixel;
+          if (pixel && z > *dst)
+            *dst = z;
+        }
+      }
+    }
+  }
 }
 
 static void PpuDrawSprites(Ppu *ppu, uint y, uint sub, bool clear_backdrop) {
@@ -1112,6 +1175,8 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
         PpuDrawBackground_2bpp_mosaic(ppu, y, sub, 2, 0xf200, 0x1200);
       else
         PpuDrawBackground_2bpp(ppu, y, sub, 2, 0xf200, 0x1200);
+      if (ppu->replaceIconCount)
+        PpuDrawReplacedIcons(ppu, y, sub);
     }
   } else {
     // mode 7
@@ -1427,7 +1492,7 @@ static int ppu_getPixel(Ppu *ppu, int x, int y, bool sub, int *r, int *g, int *b
   *r = color & 0x1f;
   *g = (color >> 5) & 0x1f;
   *b = (color >> 10) & 0x1f;
-  if (layer == 4 && (pixel & 0xff) < 0xc0) layer = 6; // sprites with palette color < 0xc0
+  if (layer == 4 && ZbufSpriteLowRow(pixel)) layer = 6; // sprites with palette color < 0xc0
   return layer;
 
 }
@@ -1652,6 +1717,14 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
     // And a foreign item's game icon against its own bank (foreign_icon_bank.c).
     else if (ppu->foreignIconPalActive && ppu->oamIsForeignIcon[index >> 1])
       z += ZBUF_PRIVATE_BITS;
+    // A slot a sprite pack redraws: its own cells, and its own bank when the pack colors this row.
+    const uint16_t *const *replaceCells = NULL;
+    if (ppu->replaceActive && ppu->oamReplaceBank[index >> 1] != kPpuReplaceNone && spriteSize <= 16) {
+      int bank = ppu->oamReplaceBank[index >> 1];
+      replaceCells = ppu->oamReplaceCell[index >> 1];
+      if (bank < kPpuReplaceBanks)
+        z = (prio << 8) + ZBUF_REPLACE(bank, (oam1 & 0x800) != 0);
+    }
     
     for (int col = 0; col < spriteSize; col += 8) {
       if (col + x > -8 - extra_left_right && col + x < 256 + extra_left_right) {
@@ -1663,7 +1736,13 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
         // figure out which tile this uses, looping within 16x16 pages, and get it's data
         int usedCol = oam1 & 0x4000 ? spriteSize - 1 - col : col;
         int usedTile = ((((oam1 & 0xff) >> 4) + (row >> 3)) << 4) | (((oam1 & 0xf) + (usedCol >> 3)) & 0xf);
-        const uint16 *addr = GameHook_SoldierHelmetTile(index >> 1, row, usedCol, &ppu->vram[(objAdr + usedTile * 16 + (row & 0x7)) & 0x7fff]);
+        const uint16 *addr = &ppu->vram[(objAdr + usedTile * 16 + (row & 0x7)) & 0x7fff];
+        if (replaceCells != NULL) {
+          const uint16 *cell = replaceCells[((row >> 3) & 1) * 2 + ((usedCol >> 3) & 1)];
+          if (cell != NULL)
+            addr = cell + (row & 0x7);
+        }
+        addr = GameHook_SoldierHelmetTile(index >> 1, row, usedCol, addr);
         uint32 plane = addr[0] | addr[8] << 16;
         // go over each pixel
         int px_left = IntMax(-(col + x + kPpuExtraLeftRight), 0);

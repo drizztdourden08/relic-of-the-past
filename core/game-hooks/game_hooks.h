@@ -496,6 +496,8 @@ int GameHook_CapacityFixedLine(int family, int from_rung, int jump);
 #include "icon_overlays.h"
 // The capacity pickup bonus (upgrade_bonus.c): upgrade_bonus.h.
 #include "upgrade_bonus.h"
+#include "receipt_pay.h"
+#include "two_lock_doors.h"
 
 // ─── Progressive virtual receive ids (progressive_grants.c) ───
 
@@ -599,6 +601,12 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 #include "telepathic_hints.h"
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
+
+// ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
+#include "sprite_replace.h"
+
+// ─── Room patches: one door place of a room drawn as another door type (room_patch.c) ───
+#include "room_patch.h"
 
 // ─── Receipt grants + contextual receipt messages (receipt_grant.c / receipt_messages.c) ───
 
@@ -771,6 +779,8 @@ void GameHook_PlayerMapHeadDrawn(int slot);
 // The overworld or dungeon map just closed. Puts the bunny palette back where the map left mail
 // colors, and re-lands a custom sheet's bank for the form the player is in.
 void GameHook_MapClosed(void);
+
+void GameHook_TurnDashEnds(void);
 
 // ─── Hide Space Beyond Walls (hide_space_beyond_walls.c) ───
 

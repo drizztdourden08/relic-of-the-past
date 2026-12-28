@@ -256,6 +256,7 @@
   "settings-sections.label.ja-file-select-style": "Style de sélection de fichier japonais",
   "settings-sections.label.linear-filtering": "Filtrage linéaire",
   "settings-sections.label.link-sprite": "Sprite de Link",
+  "settings-sections.label.sprite-replacement": "Packs de sprites",
   "settings-sections.label.map-on-select": "Carte avec Select",
   "settings-sections.label.master-volume": "Volume principal",
   "settings-sections.label.mirror-to-darkworld": "Miroir vers le Monde des Ténèbres",

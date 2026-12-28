@@ -10,7 +10,7 @@ const rotpProfileHooks: ProfileStoreHooks = {
       ...(msuPack ? { msuPack } : {}),
     };
   },
-  patchable: ['language', 'msuPack', 'namePacks'],
+  patchable: ['language', 'msuPack', 'namePacks', 'spritePacks'],
   onCreate: async (profile, files) => {
     await files.mkdir(`profiles/${profile.id}/saves`);
   },

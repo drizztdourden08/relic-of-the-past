@@ -13,3 +13,4 @@ export { compileGbaAlttpSupplement } from '../compile-resources-gba-alttp';
 export { wordsToBuffer } from '../compile-resources-gba-alttp/words-to-buffer';
 export { compileAlttpAssetSet } from '../compile-alttp-asset-set';
 export { compileResources } from '../compile-resources';
+export { extractTarget } from '../sprite-targets';

@@ -182,6 +182,7 @@
   "setting.hideSpaceBeyondWalls": "hide space beyond walls backdrop background black indoor house cave sanctuary surround",
   "setting.clearOldRoomEnemies": "enemy enemies room door transition scroll scrambled garbled glitch blocks sprite graphics clear disappear",
   "setting.linkSprite": "player sprite character appearance custom zspr",
+  "setting.spriteReplacement": "sprite packs people enemies bosses items room doorway replace custom art rspr",
   "screen.game.picture": "picture widescreen aspect ratio fps vsync",
   "setting.extendedRendering": "widescreen wide tall ultrawide extended aspect ratio ppu resolution vanilla",
   "setting.linearWorldTilemap": "linear tilemap world bg wrap 21:9 ultrawide memory overworld",

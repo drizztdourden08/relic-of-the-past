@@ -65,6 +65,7 @@ import app_es_settings_online from '../../src/locales/es/settings-online.json';
 import app_es_settings_picture from '../../src/locales/es/settings-picture.json';
 import app_es_settings_startup from '../../src/locales/es/settings-startup.json';
 import app_es_settings_window from '../../src/locales/es/settings-window.json';
+import app_es_sprite_packs from '../../src/locales/es/sprite-packs.json';
 import app_es_tessera from '../../src/locales/es/tessera.json';
 import app_es_tools from '../../src/locales/es/tools.json';
 import app_es_updater from '../../src/locales/es/updater.json';
@@ -86,6 +87,7 @@ import app_es_views_randomizer from '../../src/locales/es/views-randomizer.json'
 import app_es_views_shadow_editor from '../../src/locales/es/views-shadow-editor.json';
 import app_es_views_simulator from '../../src/locales/es/views-simulator.json';
 import app_es_views_sprite_debug from '../../src/locales/es/views-sprite-debug.json';
+import app_es_views_sprite_studio from '../../src/locales/es/views-sprite-studio.json';
 import app_es_views_store from '../../src/locales/es/views-store.json';
 import app_es_views_touch_controls from '../../src/locales/es/views-touch-controls.json';
 import app_es_widgets from '../../src/locales/es/widgets.json';
@@ -157,6 +159,7 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'settings-picture', kind: 'app', messages: app_es_settings_picture },
   { locale: 'es', namespace: 'settings-startup', kind: 'app', messages: app_es_settings_startup },
   { locale: 'es', namespace: 'settings-window', kind: 'app', messages: app_es_settings_window },
+  { locale: 'es', namespace: 'sprite-packs', kind: 'app', messages: app_es_sprite_packs },
   { locale: 'es', namespace: 'tessera', kind: 'app', messages: app_es_tessera },
   { locale: 'es', namespace: 'tools', kind: 'app', messages: app_es_tools },
   { locale: 'es', namespace: 'updater', kind: 'app', messages: app_es_updater },
@@ -178,6 +181,7 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'views-shadow-editor', kind: 'app', messages: app_es_views_shadow_editor },
   { locale: 'es', namespace: 'views-simulator', kind: 'app', messages: app_es_views_simulator },
   { locale: 'es', namespace: 'views-sprite-debug', kind: 'app', messages: app_es_views_sprite_debug },
+  { locale: 'es', namespace: 'views-sprite-studio', kind: 'app', messages: app_es_views_sprite_studio },
   { locale: 'es', namespace: 'views-store', kind: 'app', messages: app_es_views_store },
   { locale: 'es', namespace: 'views-touch-controls', kind: 'app', messages: app_es_views_touch_controls },
   { locale: 'es', namespace: 'widgets', kind: 'app', messages: app_es_widgets },

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
-import { useStyleVars } from '../behavior/useStyleVars';
+import { useStyleVars } from '@app/hooks/useStyleVars';
 import type { StageShownMarkProps } from './StageShownMarks.type';
 
 const StageShownMark = (props: StageShownMarkProps) => {

@@ -7,23 +7,25 @@ import { displayItemOf } from '../behavior/display-item';
 import type { CheckCardProps } from '../ChecksTracker.type';
 import { CardSpritePlaceholder } from './CardSpritePlaceholder';
 import { NowPill } from './NowPill';
+import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, now }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, now, tailAt }: CheckCardProps) => {
   const t = useT();
-  const isEvent =check.kind === 'event';
+  const isEvent = check.kind === 'event';
+  const place = checkName(check);
   const { shownId, name } = displayItemOf(item, foreignItem);
   const sprite = cardSpriteOf(isEvent, shownId);
 
   return (
-    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={checkName(check)}>
+    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place}>
       {sprite
         ? <Image className="tracker-card__sprite" src={sprite} alt={name ?? ''} draggable={false} fallback={<CardSpritePlaceholder />} />
         : <CardSpritePlaceholder />}
       <Box className="tracker-card__text">
-        <Text className="tracker-card__item-name">{isEvent ? checkName(check) : (name ?? '???')}</Text>
-        <Text className="tracker-card__check-name">{isEvent ? t('compounds:tracker.event') : checkName(check)}</Text>
+        {isEvent ? <PlaceName className="tracker-card__item-name" name={place} tailAt={tailAt} /> : <Text className="tracker-card__item-name">{name ?? '???'}</Text>}
+        {isEvent ? <Text className="tracker-card__check-name">{t('compounds:tracker.event')}</Text> : <PlaceName className="tracker-card__check-name" name={place} tailAt={tailAt} />}
       </Box>
       <NowPill className="tracker-card__now" now={now} status={status} />
       <SwapBadge check={check} shown={shownId} />

@@ -7,6 +7,7 @@ const KIND_FOLDER: Record<StoreKind, string> = {
   language: 'languages',
   names: 'names',
   hud: 'huds',
+  sprites: 'sprites',
 };
 
 const PREFIX = { incoming: 'incoming/', packs: 'packs/', media: 'media/' } as const;

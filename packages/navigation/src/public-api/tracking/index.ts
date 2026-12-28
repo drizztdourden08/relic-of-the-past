@@ -28,6 +28,7 @@ export { inventoryToItemSet, parseInventoryBuffer, setsEqual } from '../../track
 export type { RawInventoryState } from '../../tracker/inventory';
 export { BY_VALUE, LADDERS, MIRROR, SIMPLE } from '../../tracker/item-ids';
 export { normalPlacement } from '../../tracker/normal-placement-ref';
+export { isLinkNearCheck, isPossessionProven, keepPossessionProven } from '../../tracker/possession-proof';
 export { grantedInventory, recordRowOverrides } from '../../tracker/record-row-inputs';
 export { trackerCheckRecords } from '../../tracker/tracker-roster';
 export { isCountedCheck } from '../../tracker/tracker-count';

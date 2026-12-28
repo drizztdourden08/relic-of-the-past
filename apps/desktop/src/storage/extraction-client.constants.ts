@@ -10,6 +10,7 @@ const STEP_JOB_OPTIONS: Record<ExtractStepId, Pick<AssetWebWorkerJobOptions, 'vi
   'palace-pictures': { onDuplicate: 'join', visible: false },
   'patched-language': { onDuplicate: 'parallel' },
   sprites: { onDuplicate: 'join' },
+  'sprite-targets': { onDuplicate: 'parallel', visible: false },
 };
 
 export { STEP_JOB_OPTIONS };

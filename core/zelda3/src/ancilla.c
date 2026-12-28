@@ -3661,6 +3661,7 @@ OamEnt *Ancilla_ReceiveItem_Draw(int k, int x, int y) {  // 88c690
     oam++;
   }
   GameHook_ForeignIconHoldUpOam(j, GetOamCurPtr(), oam);
+  GameHook_ReplaceHoldUpOam(j, GetOamCurPtr(), oam);
   return oam;
 }
 

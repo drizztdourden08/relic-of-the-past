@@ -256,6 +256,7 @@
   "settings-sections.label.ja-file-select-style": "Japanischer Dateiauswahlstil",
   "settings-sections.label.linear-filtering": "Lineare Filterung",
   "settings-sections.label.link-sprite": "Link-Sprite",
+  "settings-sections.label.sprite-replacement": "Sprite-Pakete",
   "settings-sections.label.map-on-select": "Karte mit Select",
   "settings-sections.label.master-volume": "Gesamtlautstärke",
   "settings-sections.label.mirror-to-darkworld": "Spiegel zur Dunklen Welt",

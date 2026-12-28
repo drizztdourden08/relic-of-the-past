@@ -5,8 +5,9 @@ import { ITEM_GROUP_IDS } from '../../../item-groups';
 import { canLiftHeavyRocks, canSeeInDarkRooms, hasBeamSword, hasFireSource, hasSword } from '../../../requirements/helpers';
 import { EVENT_BIT as E } from './event-bits.constants';
 
-const P = { indicator: 0, flags: 1, indicator3: 2, follower: 13, startPoint: 19, mapIcons: 20 } as const;
+const P = { indicator: 0, flags: 1, indicator3: 2, follower: 13, startPoint: 19 } as const;
 
+const MET_SAHASRAHLA: Requirement = { anyOf: [{ checkId: 'check-308' }, { checkId: 'check-310' }] };
 const UNCLE = { checkId: 'check-002' } as const;
 const CASTLE_BIG_KEY: Requirement = { itemId: 'item-095' };
 const SANCTUARY = { checkId: 'check-004' } as const;
@@ -27,9 +28,9 @@ const STORY_EVENTS: EventSpec[] = [
   { n: 2, name: "Zelda's cell unlocked", group: 'story', ...IN_CASTLE, gameId: { roomId: 0x80, mask: 0x20 }, requirements: { allOf: [UNCLE, CASTLE_BIG_KEY] } },
   { n: 3, name: 'Zelda freed', group: 'story', ...IN_CASTLE, gameId: { eventBit: E.zeldaFreed }, now: { followerEq: 1 }, requirements: { checkId: 'check-302' } },
   { n: 6, name: 'Intro complete', group: 'story', ...IN_CASTLE, derived: SANCTUARY },
-  { n: 7, name: "Kakariko kid's hint", group: 'story', gameId: { bufferIndex: P.mapIcons, compare: 'gte', value: 2 }, requirements: SANCTUARY },
+  { n: 7, name: "Kakariko kid's hint", group: 'story', gameId: { eventBit: E.kakarikoKidHint }, requirements: SANCTUARY },
   { n: 8, name: "Sahasrahla's quest", group: 'story', gameId: { eventBit: E.sahasrahlaMapHint }, requirements: SANCTUARY },
-  { n: 9, name: 'Sahasrahla marks the map', group: 'story', gameId: { bufferIndex: P.mapIcons, compare: 'gte', value: 3 }, requirements: { checkId: 'check-308' } },
+  { n: 9, name: 'Sahasrahla marks the map', group: 'story', derived: MET_SAHASRAHLA, requirements: { checkId: 'check-308' } },
   { n: 10, name: "Sahasrahla's trial passed", group: 'story', gameId: { eventBit: E.sahasrahlaGift }, requirements: { itemId: 'item-056' } },
   { n: 11, name: 'Talked to Aginah', group: 'story', gameId: { eventBit: E.aginahTalked }, requirements: SANCTUARY },
   { n: 12, name: 'Master Sword pulled', group: 'story', gameId: { owScreen: 0x80, mask: 0x40 },
@@ -141,7 +142,8 @@ const EARLY_STORY_EVENTS: CheckRecord[] = [
   },
   {
     id: 'check-005',
-    gameId: { bufferIndex: 20, compare: 'gte', value: 3 },
+    gameId: {},
+    derived: MET_SAHASRAHLA,
     kind: 'event',
     screenId: 'screen-209',
     regionId: 'region-088',

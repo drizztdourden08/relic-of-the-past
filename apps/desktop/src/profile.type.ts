@@ -7,6 +7,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     language?: string;
     msuPack?: string;
     namePacks?: string[];
+    spritePacks?: string[];
   }
   interface ProfileCreateExtension {
     romFile?: string;
@@ -17,6 +18,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     language?: string | null;
     msuPack?: string | null;
     namePacks?: string[] | null;
+    spritePacks?: string[] | null;
   }
 }
 

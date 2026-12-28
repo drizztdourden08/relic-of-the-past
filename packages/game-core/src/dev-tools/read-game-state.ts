@@ -6,6 +6,7 @@ import {
 } from './dev-tools.constants';
 import type { DevCore, DevGameState, TeleportReport } from './dev-tools.type';
 import type { GamePlace } from './overworld-screens.type';
+import { readBirdMap } from './read-bird-map';
 import { readPlace } from './read-place';
 import { screenCorner } from './screen-corner';
 import { resolveStatus } from './status/resolve-status';
@@ -45,6 +46,7 @@ const readGameState = (core: DevCore): DevGameState => {
     indoors: report.indoors,
     darkWorld: report.darkWorld,
     dialogueOpen: isDialogueOpen(report),
+    birdMap: readBirdMap(core),
     messageIndex: devMemory.read(core, 'ram', MESSAGE_INDEX_RAM, 2),
     health: statusOf(core, 'health'),
     maxHealth: statusOf(core, 'max-health'),

@@ -86,6 +86,8 @@ void GameHook_ModuleFrameEnd(void) {
   // which each substituted sprite's own tiles can be written (sprite_art_slots.c). A no-op
   // on every frame no gated seam claimed a block, which is every frame with them off.
   GameHook_SpriteArtFrameEnd();
+  // A frame in which no cast member of a sprite pack drew drops the old tags (sprite_replace.c).
+  GameHook_ReplaceFrameEnd();
   // The run clock (run_clock.c), under the host's own switch: reads only, and ahead of the
   // watcher below so an event of a file's first frame already has a file to belong to.
   RunClock_FrameEnd();

@@ -1,20 +1,13 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
 import {
-  allOf, anyOf, either, hasItem, hasKeys, placedIn,
+  allOf, anyOf, hasItem, hasKeys,
 } from '../../combinators';
 import { bombs, canLiftRocks, canMeltThings } from '../../helper-rules';
 import { dungeonBossDefeat } from '../bosses';
 import type { RuleEntry } from '../../rule-entry.type';
 
 const BOMBS = bombs();
-
-const BIG_KEY_BEYOND_EAST_DOOR = placedIn(ITEM.bigKeyIcePalace, [
-  'check-199',
-  'check-206',
-  'check-200',
-  'check-201',
-]);
 
 const ICE_RULES: readonly RuleEntry[] = [
   { kind: 'location', target: 'check-204', mode: 'set', rule: canMeltThings },
@@ -42,14 +35,7 @@ const ICE_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'exit', target: 'Ice Palace (East)', mode: 'set',
-    rule: anyOf(
-      hasItem(ITEM.hookshot),
-      either(
-        BIG_KEY_BEYOND_EAST_DOOR,
-        hasKeys(ITEM.smallKeyIcePalace, 4),
-        hasKeys(ITEM.smallKeyIcePalace, 6),
-      ),
-    ),
+    rule: anyOf(hasItem(ITEM.hookshot), hasKeys(ITEM.smallKeyIcePalace, 6)),
   },
   {
     kind: 'exit', target: 'Ice Palace (East Top)', mode: 'set',

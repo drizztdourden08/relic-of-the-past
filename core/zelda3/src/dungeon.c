@@ -2435,6 +2435,7 @@ void Dungeon_PrepareNextRoomQuadrantUpload() {  // 80913f
     src += 224;
     p += 128 - 32;
   } while (p != 0x400);
+  GameHook_RoomPatchUpload(kUploadBgSrcs[ofs] / 2);
   dung_cur_quadrant_upload += 4;
   BYTE(nmi_load_target_addr) = kUploadBgDsts[ofs];
   nmi_subroutine_index = 1;
@@ -5106,7 +5107,7 @@ void Dungeon_ProcessTorchesAndDoors() {  // 81ce70
       if ((dung_door_direction[k] & 3) != dir)
         goto not_openable;
 
-      uint8 door_type = door_type_and_slot[k] & 0xfe;
+      uint8 door_type = GameHook_DoorLock(k, door_type_and_slot[k] & 0xfe);
       if (door_type == kDoorType_BreakableWall) {
         if (link_is_running && link_dash_ctr < 63) {
           dung_cur_door_pos = pos;

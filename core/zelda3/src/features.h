@@ -235,7 +235,8 @@ enum {
   // dungeon's own earned-key count when that dungeon is not the loaded one, and the bit a
   // compass, big key or map sets becomes the named dungeon's bit. No save byte of its own —
   // both destinations are vanilla save-block bytes. Off: both seams return the caller's own
-  // expression verbatim and no target is ever banked.
+  // expression verbatim and no target is ever banked. It also owns two_lock_doors.c: a door that
+  // takes a small key from one side and the big key from the other takes the big key from both.
   kFeatures3_DungeonItemGrants     = 268435456,
 
   // Retro bow (core/game-hooks/retro_bow.c). Independent gate like
@@ -300,7 +301,7 @@ enum {
   kFeatures4_WalkSpeedShift          = 15,
   kFeatures4_WalkSpeedMask           = 98304,
   // A room change that brings other enemy sheets does not keep the old room's enemies on screen
-  // (core/game-hooks/room_sprite_clear.c). Bits 17 and 18 belong to hooks that name their own bit.
+  // (core/game-hooks/room_sprite_clear.c). Bits 17, 18 and 31 belong to hooks that name their own bit.
   kFeatures4_ClearOldRoomEnemies     = 1u << 19,
 };
 

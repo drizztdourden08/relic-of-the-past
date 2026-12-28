@@ -11,7 +11,8 @@ import type { ReceiptVoice } from './receipt-voice';
 const shownNameOf = (itemName: string, isTiered: boolean, voice: ReceiptVoice): string => {
   const shown = itemText(itemName, voice);
   if (voice.nameOf !== undefined) return shown;
-  if (isTiered) return itemName.slice(PROGRESSIVE_PREFIX.length);
+  const isRenamed = voice.renamed?.(itemKeyOfName(itemName)) !== undefined;
+  if (isTiered && !isRenamed) return itemName.slice(PROGRESSIVE_PREFIX.length);
   return shown.replace(DUNGEON_ITEM_RE, '$1 of $2');
 };
 
