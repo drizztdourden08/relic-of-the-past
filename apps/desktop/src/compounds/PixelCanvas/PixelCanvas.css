@@ -1,0 +1,56 @@
+/* @layer renderer-components @kind style */
+
+.pixel-canvas {
+  position: relative;
+  flex: none;
+  background: repeating-conic-gradient(var(--c-checker-b) 0% 25%, var(--c-checker-a) 0% 50%) 0 0 / var(--checker-size) var(--checker-size);
+  border: var(--border-width-thin) solid var(--c-border-strong);
+  box-sizing: content-box;
+  touch-action: none;
+  user-select: none;
+}
+
+.pixel-canvas[data-editable] {
+  cursor: crosshair;
+}
+
+.pixel-canvas__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.pixel-canvas__layer--under {
+  opacity: var(--opacity-muted);
+}
+
+.pixel-canvas__lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--c-primary) var(--border-width-thin), transparent var(--border-width-thin)),
+    linear-gradient(to bottom, var(--c-primary) var(--border-width-thin), transparent var(--border-width-thin));
+  background-size: var(--pixel-canvas-cell) var(--pixel-canvas-cell);
+}
+
+.pixel-canvas[data-pixel-lines] .pixel-canvas__lines {
+  background-image:
+    linear-gradient(to right, var(--c-primary) var(--border-width-thin), transparent var(--border-width-thin)),
+    linear-gradient(to bottom, var(--c-primary) var(--border-width-thin), transparent var(--border-width-thin)),
+    linear-gradient(to right, var(--c-border) var(--border-width-thin), transparent var(--border-width-thin)),
+    linear-gradient(to bottom, var(--c-border) var(--border-width-thin), transparent var(--border-width-thin));
+  background-size:
+    var(--pixel-canvas-cell) var(--pixel-canvas-cell),
+    var(--pixel-canvas-cell) var(--pixel-canvas-cell),
+    var(--pixel-canvas-zoom) var(--pixel-canvas-zoom),
+    var(--pixel-canvas-zoom) var(--pixel-canvas-zoom);
+}
+
+.pixel-canvas__mark {
+  position: absolute;
+  pointer-events: none;
+  outline: var(--border-width-thick) solid var(--c-primary-bright);
+}
