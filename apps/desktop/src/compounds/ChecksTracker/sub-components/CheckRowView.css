@@ -1,0 +1,7 @@
+/* @layer renderer-components @kind style */
+
+.tracker-row {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--space-xs);
+}

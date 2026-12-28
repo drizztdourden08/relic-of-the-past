@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
 import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { TelepathicHint } from '../world/telepathic-hints';
 
 interface RotpPreRolled {
   pondDemands?: unknown;
@@ -14,6 +15,7 @@ interface RotpSlotData {
   options: Record<string, string | number | boolean>;
   medallions: { mire: string; turtleRock: string };
   preRolled?: RotpPreRolled;
+  telepathicHints?: readonly TelepathicHint[];
   deathLink: boolean;
 }
 

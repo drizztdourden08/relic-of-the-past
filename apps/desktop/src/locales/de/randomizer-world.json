@@ -109,7 +109,7 @@
   "desc.goal": "Was den Seed beendet und was er zuerst von dir verlangt.",
   "desc.green_clock_time": "Minuten, die eine grüne Uhr hinzufügt oder abzieht.",
   "desc.heart_cap": "Herzen, die eine niedrigere Obergrenze aus dem Seed nimmt, kommen als Rubine zum Aufsammeln zurück.",
-  "desc.hints": "Ob telepathische Kacheln und Steine dir sagen, wo Dinge liegen.",
+  "desc.hints": "Die telepathischen Kacheln und die Geschichtenerzähler der Dunklen Welt sagen dir, wo Gegenstände liegen. Bei An sind Sätze ohne Hinweis dabei, Vollständig gibt nur Hinweise.",
   "desc.include_npc_checks": "Belohnungen von Figuren, Bossen und Story-Ereignissen kommen in die Mischung.",
   "desc.include_world_items": "Gegenstände auf Felsvorsprüngen und Inseln, Grab- und Dash-Preise, die Tafeln, der Sockel und die Schlüssel, die auf Dungeonböden liegen.",
   "desc.item_power_byrna_barrier": "Die blaue Barriere macht dich unverwundbar, solange sie steht.",

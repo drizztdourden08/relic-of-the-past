@@ -595,6 +595,8 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The buried instrument's tile (flute_dig_spot.c) ───
 #include "flute_dig_spot.h"
 
+// ─── Hints on the telepathic tiles (telepathic_hints.c) ───
+#include "telepathic_hints.h"
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
