@@ -40,6 +40,7 @@ import { meta as storeCatalogueNamesPageMeta } from '../src/screens/store/catalo
 import { meta as storeHomeHeroMeta } from '../src/screens/store/home.hero';
 import { meta as storeMineInstalledPageMeta } from '../src/screens/store/mine/installed.page';
 import { meta as storeMineUpdatesPageMeta } from '../src/screens/store/mine/updates.page';
+import { meta as streamViewsCardMeta } from '../src/screens/stream-views.card';
 
 const screenTree = buildScreenTree(config, [
   { kind: 'card', id: 'credits', component: lazyComponent(() => import('../src/screens/credits.card')), meta: creditsCardMeta },
@@ -80,6 +81,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'hero', bucket: 'store', id: 'home', component: lazyComponent(() => import('../src/screens/store/home.hero')), meta: storeHomeHeroMeta },
   { kind: 'page', bucket: 'store', group: 'mine', id: 'installed', component: lazyComponent(() => import('../src/screens/store/mine/installed.page')), meta: storeMineInstalledPageMeta },
   { kind: 'page', bucket: 'store', group: 'mine', id: 'updates', component: lazyComponent(() => import('../src/screens/store/mine/updates.page')), meta: storeMineUpdatesPageMeta },
+  { kind: 'card', id: 'stream-views', component: lazyComponent(() => import('../src/screens/stream-views.card')), meta: streamViewsCardMeta },
   ...devScreens,
 ], searchIndex);
 

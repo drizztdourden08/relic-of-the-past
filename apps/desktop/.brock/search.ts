@@ -41,6 +41,7 @@ const searchIndex = buildSearchIndex(config, [
   {"kind":"hero","id":"home","bucket":"store","title":{"key":"views-mobile-shell:menu.home"},"icon":"house","keywords":["hookshop","store","shop","packs","install","download","sign","in","account"]},
   {"kind":"page","id":"installed","bucket":"store","group":"mine","title":{"key":"views-store:screen.installed"},"icon":"hard-drive","keywords":["uninstall","library","packs","on","this","computer"]},
   {"kind":"page","id":"updates","bucket":"store","group":"mine","title":{"key":"views-store:screen.updates"},"icon":"refresh-cw","keywords":["update","new","version","outdated"]},
+  {"kind":"card","id":"stream-views","title":{"key":"stream-views:title"},"icon":"radio","keywords":["stream","obs","browser","source","overlay","capture"]},
   ...devSearchSeeds,
 ]);
 

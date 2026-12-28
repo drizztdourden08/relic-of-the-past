@@ -56,6 +56,7 @@ import app_en_settings_online from '../src/locales/en/settings-online.json';
 import app_en_settings_picture from '../src/locales/en/settings-picture.json';
 import app_en_settings_startup from '../src/locales/en/settings-startup.json';
 import app_en_settings_window from '../src/locales/en/settings-window.json';
+import app_en_stream_views from '../src/locales/en/stream-views.json';
 import app_en_views_bug_report_recordings from '../src/locales/en/views-bug-report-recordings.json';
 import app_en_views_cheats from '../src/locales/en/views-cheats.json';
 import app_en_views_checks from '../src/locales/en/views-checks.json';
@@ -135,6 +136,7 @@ const baseLayers: readonly Layer[] = [
   { locale: 'en', namespace: 'settings-picture', kind: 'app', messages: app_en_settings_picture },
   { locale: 'en', namespace: 'settings-startup', kind: 'app', messages: app_en_settings_startup },
   { locale: 'en', namespace: 'settings-window', kind: 'app', messages: app_en_settings_window },
+  { locale: 'en', namespace: 'stream-views', kind: 'app', messages: app_en_stream_views },
   { locale: 'en', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_en_views_bug_report_recordings },
   { locale: 'en', namespace: 'views-cheats', kind: 'app', messages: app_en_views_cheats },
   { locale: 'en', namespace: 'views-checks', kind: 'app', messages: app_en_views_checks },

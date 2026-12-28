@@ -65,6 +65,7 @@ import app_nl_settings_online from '../../src/locales/nl/settings-online.json';
 import app_nl_settings_picture from '../../src/locales/nl/settings-picture.json';
 import app_nl_settings_startup from '../../src/locales/nl/settings-startup.json';
 import app_nl_settings_window from '../../src/locales/nl/settings-window.json';
+import app_nl_stream_views from '../../src/locales/nl/stream-views.json';
 import app_nl_tessera from '../../src/locales/nl/tessera.json';
 import app_nl_tools from '../../src/locales/nl/tools.json';
 import app_nl_updater from '../../src/locales/nl/updater.json';
@@ -157,6 +158,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'settings-picture', kind: 'app', messages: app_nl_settings_picture },
   { locale: 'nl', namespace: 'settings-startup', kind: 'app', messages: app_nl_settings_startup },
   { locale: 'nl', namespace: 'settings-window', kind: 'app', messages: app_nl_settings_window },
+  { locale: 'nl', namespace: 'stream-views', kind: 'app', messages: app_nl_stream_views },
   { locale: 'nl', namespace: 'tessera', kind: 'app', messages: app_nl_tessera },
   { locale: 'nl', namespace: 'tools', kind: 'app', messages: app_nl_tools },
   { locale: 'nl', namespace: 'updater', kind: 'app', messages: app_nl_updater },
