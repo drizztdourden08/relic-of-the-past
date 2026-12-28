@@ -25,7 +25,7 @@ export type { NavigationSlice } from './slice/navigation-slice.type';
 export type { OverlaysSlice, PauseOverlay } from './slice/overlays-slice.type';
 export type { PictureAlign, PictureSlice, StreamTitle, ViewportSlice } from './slice/picture-slice.type';
 export type { StreamCard, StreamNotice, StreamNoticePart } from './slice/stream-notice.type';
-export type { SessionKind, SplitRow, StreamPrompt, StreamSlices } from './slice/stream-slices.type';
+export type { SessionKind, SplitRow, StreamSlices } from './slice/stream-slices.type';
 export type { ListenRefusal, NetworkStatus, RouteStatus, ServerFault, ServerStatus, SoundReport, StreamAddress, StreamClient } from './status/status.type';
 export { stoppedStatus } from './status/stopped-status';
 export {

@@ -1,13 +1,10 @@
 /* @layer renderer-app @kind component */
 import { Box } from '@drizztdourden08/tessera/primitives';
-import type { OnlineNoticeToastProps } from '@app/views/CheckToasts/CheckToasts.type';
-import { OnlineNoticeToast } from '@app/views/CheckToasts/sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from '@app/views/CheckToasts/sub-components/PlayAreaNotice';
 import '@app/views/CheckToasts/CheckToasts.css';
-import { TOAST_STAY_MS } from '../stream.constants';
+import { DO_NOTHING, TOAST_STAY_MS } from '../stream.constants';
 import type { NoticeListProps } from '../stream.type';
-
-const keepShown = (): void => undefined;
+import { NoticeContent } from './NoticeContent';
 
 const NoticeList = ({ notices }: NoticeListProps) => {
   if (notices.length === 0) return null;
@@ -18,12 +15,8 @@ const NoticeList = ({ notices }: NoticeListProps) => {
         <PlayAreaNotice
           key={notice.id}
           duration={TOAST_STAY_MS}
-          onDismiss={keepShown}
-          item={{
-            id: notice.id,
-            label: notice.text,
-            content: <OnlineNoticeToast notice={notice as unknown as OnlineNoticeToastProps['notice']} />,
-          }}
+          onDismiss={DO_NOTHING}
+          item={{ id: notice.id, label: notice.text, content: <NoticeContent notice={notice} /> }}
         />
       ))}
     </Box>

@@ -9,6 +9,7 @@ import type { AppSettings } from '@app/settings.type';
 import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
+import { usePublishToasts } from './behavior/usePublishToasts';
 import { useRunContext } from './behavior/useRunContext';
 import { useShownNotices } from './behavior/useShownNotices';
 import { useTrackerOpen } from './behavior/useTrackerOpen';
@@ -28,6 +29,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   const trackerOpen = useTrackerOpen();
   const { entries, dismiss } = useCheckToasts(notify && (trackerOpen || notifyWhenClosed));
   const notices = useOnlineNoticeToasts();
+  usePublishToasts(entries, notices.entries);
   const shownNotices = useShownNotices(notices.entries);
   const run = useRunContext();
   const skin = useLayoutNotices(height);

@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-import type { PlayerSheet, TitleProgress } from '@rotp/game-data';
+import type { ButtonMapping, PlayerSheet, TitleProgress } from '@rotp/game-data';
 
 type StoreSnapshots = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 
@@ -21,6 +21,7 @@ type PackedPlayerSheet = Omit<PlayerSheet, 'pixels'> & { pixels: string };
 interface LookFiles {
   hero: PackedPlayerSheet | null;
   progress: TitleProgress;
+  pauseNames: object | null;
   glyphPacks: readonly object[];
   glyphPictures: Readonly<Record<string, string>>;
 }
@@ -30,6 +31,7 @@ interface LookSlice {
   language: string;
   names: Readonly<Record<string, string>>;
   letters: StreamLetters;
+  buttons: ButtonMapping[];
   files: LookFiles;
 }
 

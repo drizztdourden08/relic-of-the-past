@@ -10,12 +10,6 @@ import type { StreamNotice } from './stream-notice.type';
 
 interface SplitRow { label: string; elapsedMs: number | null }
 
-interface StreamPrompt {
-  glyphs: { src: string; label: string }[];
-  label: string;
-  hold?: boolean;
-}
-
 type SessionKind = 'none' | 'local' | 'online' | 'archipelia';
 
 interface StreamSlices {
@@ -23,7 +17,7 @@ interface StreamSlices {
   viewport: ViewportSlice;
   overlays: OverlaysSlice;
   hud: HudSlice;
-  dialog: { frame: DialogFrame | null; prompts: StreamPrompt[] };
+  dialog: { frame: DialogFrame | null };
   notices: { shown: readonly StreamNotice[] };
   look: LookSlice;
   menus: MenusSlice;
@@ -35,4 +29,4 @@ interface StreamSlices {
   session: { kind: SessionKind; seedLabel: string | null };
 }
 
-export type { SessionKind, SplitRow, StreamPrompt, StreamSlices };
+export type { SessionKind, SplitRow, StreamSlices };

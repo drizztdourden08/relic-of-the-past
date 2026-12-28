@@ -1,4 +1,5 @@
 /* @layer renderer-app @kind constants */
+import type { FunctionMapping } from '@rotp/features';
 import type { StreamNotice } from '@rotp/stream-views';
 import type { RouteOptions } from './stream.type';
 
@@ -14,9 +15,11 @@ const GROUP_BY_AREA = 'area';
 
 const COLUMNS_VARIABLE = '--stream-columns';
 
-const NO_PROMPTS: never[] = [];
+const PICTURE_CANVAS_ID = 'canvas';
 
-const NO_WIDTHS = new Uint8Array(0);
+const NO_FUNCTIONS: FunctionMapping[] = [];
+
+const DO_NOTHING = (): void => undefined;
 
 const ITEM_NOTICE_KIND = 'item';
 
@@ -42,4 +45,4 @@ const GREEN_MASK = 0xff00;
 
 const LOW_BYTE = 0xff;
 
-export { ALPHA_FULL, BLUE_SHIFT, GREEN_MASK, LOW_BYTE, COLUMNS_VARIABLE, GROUP_BY_AREA, NO_IDS, NO_NOTICES, ITEM_NOTICE_KIND, MS_PER_SECOND, NOTICE_TICK_MS, NO_PROMPTS, NO_WIDTHS, NO_SAVED_OPTIONS, TOAST_STAY_MS, AWAY_AFTER_MS, BACKGROUND_VARIABLE, NATIVE_ROWS_PER_LINE, RETRY_MS, TRANSPARENT };
+export { ALPHA_FULL, BLUE_SHIFT, GREEN_MASK, LOW_BYTE, COLUMNS_VARIABLE, GROUP_BY_AREA, NO_IDS, NO_NOTICES, ITEM_NOTICE_KIND, MS_PER_SECOND, NOTICE_TICK_MS, DO_NOTHING, NO_FUNCTIONS, PICTURE_CANVAS_ID, NO_SAVED_OPTIONS, TOAST_STAY_MS, AWAY_AFTER_MS, BACKGROUND_VARIABLE, NATIVE_ROWS_PER_LINE, RETRY_MS, TRANSPARENT };

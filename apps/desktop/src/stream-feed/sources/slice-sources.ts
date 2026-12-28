@@ -1,6 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import { subscribeSessionStore } from '@app/game/randomizer-client';
+import { onActiveNamesChanged } from '@app/game/record-text/on-active-names-changed';
 import { onCompletedChecksChanged, onInventoryChanged } from '@app/game/tracker';
+import { gameI18n } from '@app/shell/game-locale';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useDeliveryQueueStore } from '@app/stores/delivery-queue-store';
 import { useDialogSettingsStore } from '@app/stores/dialog-settings-store';
@@ -12,16 +14,21 @@ import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { useLayoutMenuStore } from '@app/stores/layout-menu-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { useShadowEditorStore } from '@app/stores/shadow-editor-store';
+import { useShownToastsStore } from '@app/stores/shown-toasts-store';
 import { useTimerStore } from '@app/stores/timer-store';
 import { useTitleSettingsStore } from '@app/stores/title-settings-store';
+import { watchStores } from '@app/stream-stores';
 import { sliceSource } from '@app/widget-mirror/slice-source';
+import { lookFiles } from '../books/look-files';
 import { noticeBook } from '../books/notice-book';
-import { toastBook } from '../books/toast-book';
 import { streamPulse } from '../pulse/stream-pulse';
 import { readStreamDialog } from '../readers/read-stream-dialog';
 import { readStreamHud } from '../readers/read-stream-hud';
 import { readStreamInput } from '../readers/read-stream-input';
+import { readStreamLook } from '../readers/read-stream-look';
+import { readStreamMenus } from '../readers/read-stream-menus';
 import { readStreamMusic } from '../readers/read-stream-music';
+import { readStreamNavigation } from '../readers/read-stream-navigation';
 import { readStreamNotices } from '../readers/read-stream-notices';
 import { readStreamOverlays } from '../readers/read-stream-overlays';
 import { readStreamPicture } from '../readers/read-stream-picture';
@@ -41,12 +48,20 @@ const sliceSources: SliceSources = {
   overlays: sliceSource(readStreamOverlays, [
     useGameUIStore.subscribe, usePauseMenuStore.subscribe, useLayoutMenuStore.subscribe,
     useDialogSettingsStore.subscribe, useTitleSettingsStore.subscribe, useDeliveryQueueStore.subscribe,
-    watchGameEvents.pause, watchLocation, toastBook.watch,
+    watchGameEvents.pause, watchLocation, useShownToastsStore.subscribe,
   ]),
   hud: sliceSource(readStreamHud, [
     useGameUIStore.subscribe, useHudLayoutStore.subscribe, useControlSchemeStore.subscribe,
-    useHudCountdownStore.subscribe,
+    useHudCountdownStore.subscribe, watchGameEvents.profile,
   ]),
+  look: sliceSource(readStreamLook, [
+    watchStores('look'), lookFiles.watch, useDialogStore.subscribe, onActiveNamesChanged, gameI18n.subscribe,
+    watchGameEvents.profile,
+  ]),
+  menus: sliceSource(readStreamMenus, [
+    watchStores('menus'), useHudLayoutStore.subscribe, watchGameEvents.pause, watchGameEvents.profile, streamPulse.beat,
+  ]),
+  navigation: sliceSource(readStreamNavigation, [watchStores('navigation')]),
   dialog: sliceSource(readStreamDialog, [useDialogStore.subscribe]),
   notices: sliceSource(readStreamNotices, [noticeBook.watch]),
   timer: sliceSource(readStreamTimer, [useTimerStore.subscribe]),

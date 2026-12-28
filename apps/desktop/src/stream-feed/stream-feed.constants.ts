@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind constants */
-import type { Demand, SliceKind } from '@rotp/stream-views';
+import { DEFAULT_PROGRESS } from '@rotp/game-data';
+import type { Demand, LookFiles, SliceKind } from '@rotp/stream-views';
 import type { NoticeKind } from '@drizztdourden08/brock-randomizer/archipelago';
 
 const SLICE_KINDS: readonly SliceKind[] = [
@@ -17,19 +18,19 @@ const GAME_CANVAS_ID = 'canvas';
 
 const MANUAL_PAUSE = 'Manual pause';
 
-const SHOWN_MS = 5000;
+const SHOWN_MS = 30000;
+
+const CHECK_NOTICE_KIND = 'check';
 
 const LOCATION_SHOWN_MS = 4000;
 
-const TOAST_MAX_VISIBLE = 4;
+const NO_LOOK_FILES: LookFiles = { hero: null, progress: DEFAULT_PROGRESS, pauseNames: null, glyphPacks: [], glyphPictures: {} };
 
-const TOAST_MAX_BURST = 6;
-
-const TOAST_LOAD_QUIET_MS = 2000;
+const PNG_TYPE = 'image/png';
 
 const HIDDEN_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['hintOwn', 'hintOther']);
 
 export {
-  GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, SHOWN_MS,
-  SLICE_KINDS, SLOW_BEATS, TOAST_LOAD_QUIET_MS, TOAST_MAX_BURST, TOAST_MAX_VISIBLE,
+  CHECK_NOTICE_KIND, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
+  SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
 };

@@ -41,6 +41,10 @@ interface NoticeListProps {
   notices: readonly StreamNotice[];
 }
 
+interface NoticeContentProps {
+  notice: StreamNotice;
+}
+
 interface SizeCanvasProps {
   scale: number;
   anchor?: 'top' | 'bottom';
@@ -53,4 +57,4 @@ interface RouteStageProps {
 
 type RoutePage = ComponentType<RoutePageProps>;
 
-export type { NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, StreamSetup, StreamStore };
+export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, StreamSetup, StreamStore };

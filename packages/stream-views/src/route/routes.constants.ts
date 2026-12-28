@@ -4,7 +4,7 @@ import { BACKGROUND, ROWS, SCALE, SHOW_NAME } from './route-options.constants';
 
 const PICTURE = { frames: true, sound: false, size: 'picture', options: [SCALE, BACKGROUND] } as const;
 
-const GAME_NEEDS = ['picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices', 'look', 'menus', 'navigation'] as const;
+const GAME_NEEDS = ['picture', 'viewport', 'overlays', 'hud', 'dialog', 'look', 'menus', 'navigation'] as const;
 
 const CARD = { width: 420, height: 240 };
 
