@@ -1,19 +1,20 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
-import type { GroupNode } from '@rotp/game-data';
+import type { GroupCountsProps } from '../ChecksTracker.type';
 import { GroupCountsSeparator } from './GroupCountsSeparator';
 import './GroupCounts.css';
 
-const GroupCounts = ({ stats }: { stats: GroupNode['stats'] }) => {
+const GroupCounts = ({ stats, short }: GroupCountsProps) => {
   const t = useT();
+  const { completed, reachable, blocked } = stats;
   return (
     <Box as="span" className="tracker-group__counts" title={t('compounds:tracker.group.title')}>
-      <Text className="tracker-group__count--completed">{t('compounds:tracker.group.taken', { count: stats.completed })}</Text>
+      <Text variant="caption" className="tracker-group__count--completed">{short ? completed : t('compounds:tracker.group.taken', { count: completed })}</Text>
       <GroupCountsSeparator />
-      <Text className="tracker-group__count--reachable">{t('compounds:tracker.group.open', { count: stats.reachable })}</Text>
+      <Text variant="caption" className="tracker-group__count--reachable">{short ? reachable : t('compounds:tracker.group.open', { count: reachable })}</Text>
       <GroupCountsSeparator />
-      <Text className="tracker-group__count--blocked">{t('compounds:tracker.group.left', { count: stats.blocked })}</Text>
+      <Text variant="caption" className="tracker-group__count--blocked">{short ? blocked : t('compounds:tracker.group.left', { count: blocked })}</Text>
     </Box>
   );
 };
