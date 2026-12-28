@@ -8,10 +8,10 @@ import type { LocatedNode, MenuGround } from '../moment.type';
 import type { FocusPlace, Repeater } from './focusable-nodes.type';
 import type { LeveledRoot } from './locate.type';
 
-const rootsOf = ({ menu, chain }: MenuGround): LeveledRoot[] => [
+const rootsOf = ({ menu, chain, panel }: MenuGround): LeveledRoot[] => (panel ? [{ root: panel.root, level: 0 }] : [
   { root: menu.shell, level: 0 },
   ...chain.flatMap(({ root }, depth) => (root ? [{ root, level: depth + 1 }] : [])),
-];
+]);
 
 const listOf = (repeater: Repeater | undefined): HudList | undefined => (
   repeater?.type === 'repeat' ? repeater.list : undefined

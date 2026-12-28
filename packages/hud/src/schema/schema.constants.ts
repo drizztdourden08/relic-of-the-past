@@ -7,7 +7,7 @@ import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables
 import { INPUT_TABLE } from './tables/input-table.constants';
 import { LIST_TABLE, SORT_TABLE } from './tables/list-tables.constants';
 import { MENU_PARTS, POSE_TABLE } from './tables/menu-parts.constants';
-import { MENU_TABLE, PAGE_TABLE, QUICK_TABLE, VEIL_TABLE } from './tables/menu-tables.constants';
+import { MENU_TABLE, PAGE_TABLE, PANEL_TABLE, QUICK_TABLE, VEIL_TABLE } from './tables/menu-tables.constants';
 import { NODE_TABLE } from './tables/node-table.constants';
 import {
   NOTICES_TABLE, NOTICE_PLACE_TABLE, NOTICE_SHOW_TABLE, NOTICE_TIMING_TABLE,
@@ -47,6 +47,7 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   sort: fieldsOf(SORT_TABLE),
   menu: fieldsOf(MENU_TABLE),
   page: fieldsOf(PAGE_TABLE),
+  panel: fieldsOf(PANEL_TABLE),
   quick: fieldsOf(QUICK_TABLE),
   veil: fieldsOf(VEIL_TABLE),
   pose: fieldsOf(POSE_TABLE),

@@ -7,7 +7,7 @@ import type { HudClassicNodeProps } from './HudClassicNode.type';
 import { HudNodeArt } from './HudNodeArt';
 
 const HudClassicNode = (props: HudClassicNodeProps) => {
-  const { placed, surface, opacity, motionStyle, press } = props;
+  const { placed, surface, opacity, motionStyle, moveStyle, press } = props;
   const { scale, origin, content, spritesBase, dataScope, words } = surface;
   const at = drawOrigin(placed);
   const plate = plateBox(placed, scale);
@@ -23,6 +23,7 @@ const HudClassicNode = (props: HudClassicNodeProps) => {
         ...plate.css,
         ...resolveNodeStyle(placed.node, dataScope, { plate: plate.unit, art: scale }),
         ...motionStyle,
+        ...moveStyle,
         ...(press ? { pointerEvents: 'auto' as const, cursor: 'pointer' } : {}),
       }}
     >

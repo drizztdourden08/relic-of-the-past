@@ -39,7 +39,7 @@ export { validateAnimations, validateTransition } from './layouts/validate-motio
 export { INPUT_NAME, inputProblem } from './layouts/validate-parts';
 export {
   layoutMenu, layoutQuick, menuEntries, menuHints, menuScope, openMenu, openQuick, reduceMenu, reduceQuick,
-  resolvePress,
+  resolvePress, showPanel,
 } from './menu';
 export type {
   FillWords, HudArrangement, HudEntryEffect, HudMenuData, HudMenuEffect, HudMenuEntry, HudMenuEvent, HudMenuFocusable,
@@ -73,7 +73,7 @@ export type {
   HudMenuVeil, HudNamedEasing, HudNode, HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack,
   HudNoticeTiming, HudNoticeTone, HudNoticeValues, HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart,
   HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu, HudRadius, HudRepeatSpec, HudRingContainer,
-  HudShadow, HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+  HudPanel, HudPanelSide, HudScreenSide, HudShadow, HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
   HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudRupeeRule, HudRupeeSpec,
   HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,

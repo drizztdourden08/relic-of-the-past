@@ -37,6 +37,7 @@ const FIELD_CONTROLS: Partial<Record<HudFieldType, FieldControl>> = {
   object: GroupControl,
   objects: EntriesControl,
   page: RefControl,
+  panel: RefControl,
   paint: PaintControl,
   picture: PictureControl,
   'play-hud': PlayHudControl,

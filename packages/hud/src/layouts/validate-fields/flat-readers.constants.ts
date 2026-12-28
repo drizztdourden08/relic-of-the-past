@@ -53,6 +53,7 @@ const FLAT_READERS: Readonly<Record<FlatFieldType, FieldReader>> = {
   motion: (raw, _field, { path, ctx }) => enterExitAt(raw, path, ctx.issues, ctx.context),
   node: nameReader('node'),
   page: nameReader('page'),
+  panel: nameReader('panel'),
   'app-page': nameReader('app-page'),
   picture: nameReader('picture'),
   'list-ref': (raw, _field, { path, ctx }) => oneOf(raw, choiceValues(HUD_LISTS), path, ctx.issues),

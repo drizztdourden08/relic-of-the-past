@@ -11,6 +11,7 @@ const SAMPLE_TITLE = 'notice-title-sample';
 const NOTICES_SCREEN = 'notices.node';
 const MENU_FRAME = 'menu.shell';
 const MENU_PAGES = 'menu.pages';
+const MENU_PANELS = 'menu.panels';
 const FIRST_PAGE = `${MENU_PAGES}.0.root`;
 
 const SCREEN_OF_FIELD: ReadonlyMap<string, string> = new Map([
@@ -22,6 +23,6 @@ const SCREEN_OF_FIELD: ReadonlyMap<string, string> = new Map([
 ]);
 
 export {
-  FIRST_PAGE, MENU_FRAME, MENU_PAGES, NOTICES_SCREEN, NOTICE_KINDS, NOTICE_TONES, REACHED_LISTS, SAMPLE_TITLE,
+  FIRST_PAGE, MENU_FRAME, MENU_PAGES, MENU_PANELS, NOTICES_SCREEN, NOTICE_KINDS, NOTICE_TONES, REACHED_LISTS, SAMPLE_TITLE,
   SCREEN_OF_FIELD,
 };

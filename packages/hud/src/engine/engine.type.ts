@@ -29,6 +29,10 @@ interface MeasureContext {
   sizes?: Map<HudNode, Size>;
 }
 
+interface Shift { x: number; y: number }
+
+interface NodeSlide { enter?: Shift; exit?: Shift }
+
 interface PlacedNode {
   id: string;
   node: HudNode;
@@ -36,6 +40,7 @@ interface PlacedNode {
   scale: number;
   opacity: number;
   dimmed: boolean;
+  slide?: NodeSlide;
 }
 
-export type { MeasureContext, MeasureMenu, MenuCursor, MenuPageRoot, PlacedNode, Scope };
+export type { MeasureContext, MeasureMenu, MenuCursor, MenuPageRoot, NodeSlide, PlacedNode, Scope, Shift };

@@ -7,7 +7,7 @@ export type {
   HudControlSlot, HudControllerKind, HudControls, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec,
 } from './hud-controls';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
-export type { HudMenu, HudMenuVeil, HudPage, HudQuickMenu } from './hud-menu';
+export type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu } from './hud-menu';
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
   HudNoticeValues, HudNotices,
@@ -61,5 +61,5 @@ export type {
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {
   HudAnimatableProperty, HudAnimation, HudAnimationKeyframe, HudAnimationLoop, HudEasing, HudEnterExitProperty,
-  HudEnterExitTransition, HudNamedEasing, HudTransition, HudTransitionProperty,
+  HudEnterExitTransition, HudNamedEasing, HudScreenSide, HudTransition, HudTransitionProperty,
 } from './hud-motion';

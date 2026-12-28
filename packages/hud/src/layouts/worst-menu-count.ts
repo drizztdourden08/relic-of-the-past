@@ -7,6 +7,8 @@ const worstPageCount = (pages: readonly HudPage[] = []): number => pages.reduce(
   return Math.max(worst, below, root ? worstCaseNodeCount(root, below) : 0);
 }, 0);
 
-const worstMenuCount = ({ shell, pages }: HudMenu): number => worstCaseNodeCount(shell, worstPageCount(pages));
+const worstMenuCount = ({ shell, pages, panels = [] }: HudMenu): number => Math.max(
+  worstCaseNodeCount(shell, worstPageCount(pages)), ...panels.map(({ root }) => worstCaseNodeCount(root)),
+);
 
 export { worstMenuCount };

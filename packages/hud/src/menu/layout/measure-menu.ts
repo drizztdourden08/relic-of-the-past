@@ -6,7 +6,9 @@ import type { MeasureContext } from '../../engine/engine.type';
 import type { MenuMoment } from '../moment.type';
 import type { HudMenuLayoutInput } from '../menu-view.type';
 
-const measureMenu = (moment: MenuMoment, { words, filledSlots, controls }: HudMenuLayoutInput): MeasureContext => {
+const measureMenu = (
+  moment: MenuMoment, { words, filledSlots, controls }: HudMenuLayoutInput, speaking: MenuMoment = moment,
+): MeasureContext => {
   const { scope, located, data } = moment;
   return {
     scope: scope.numbers,
@@ -22,7 +24,7 @@ const measureMenu = (moment: MenuMoment, { words, filledSlots, controls }: HudMe
         entry: located?.entry?.id ?? null,
         root: located?.node,
       },
-      entriesOf: (list, level) => momentEntries(list, moment, level),
+      entriesOf: (list, level) => momentEntries(list, list.from === 'hints' ? speaking : moment, level),
       pageAt: (level) => pageRootAt(moment, level),
       slotName: (slot) => slotName(data, slot),
     },

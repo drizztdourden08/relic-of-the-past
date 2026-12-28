@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { HudBarSpec, HudElementSpec, HudHeroPose, HudWordsReader, PlacedNode } from '@rotp/hud';
-import type { NodeContext } from '../../behavior/drawn-node.type';
+import type { DrawClip, NodeContext } from '../../behavior/drawn-node.type';
 import type { StyleScope } from '../../behavior/hud-node-style.type';
 import type { HudMenuDrawing } from '../../behavior/hud-menu-drawing.type';
 import type { DrawOrigin, HudNodeContent } from '../../HudNodeRenderer.type';
@@ -24,7 +24,15 @@ interface HudDrawnNodeProps {
   surface: DrawnSurface;
   opacity: number;
   motionStyle: CSSProperties;
+  moveStyle?: CSSProperties;
   press?: () => void;
+}
+
+interface ClipBoxProps {
+  clip: DrawClip;
+  surface: DrawnSurface;
+  moveStyle?: CSSProperties;
+  children: ReactNode;
 }
 
 interface DrawnPartProps { placed: PlacedNode; surface: DrawnSurface }
@@ -37,4 +45,4 @@ interface LinePoint { x: number; y: number }
 
 type Toward = NonNullable<HudBarSpec['toward']>;
 
-export type { DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps, Toward };
+export type { ClipBoxProps, DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps, Toward };
