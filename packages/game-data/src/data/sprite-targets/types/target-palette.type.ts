@@ -1,4 +1,6 @@
 /* @layer shared-game @kind types */
-type TargetPalette = { id: string; row: number; label: string; followsGame: boolean };
+import type { PaletteSource } from '@rotp/asset-extraction';
+
+type TargetPalette = { id: string; row: number; label: string; followsGame: boolean; source: PaletteSource };
 
 export type { TargetPalette };

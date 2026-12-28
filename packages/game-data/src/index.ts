@@ -183,7 +183,8 @@ export { titleSwordLabel } from './title/title-swords/title-sword-label';
 export type { TitleSword, TitleSwordPicture } from './title/title-swords/title-swords.type';
 export type { CountdownState, DungeonProgressState, EquipmentState, FloorIndicatorState, GameModeState, GameUIState, HUDState, HostMenuState, InventoryState, MapState, SaveMenuState, TextState, UIMode } from './types/game-state/game-state.type';
 export type { DoorPiece, RoomPatchId, RoomPatchRecord } from './data/room-patches/room-patch.type';
+export { allSpriteTargets, getSpriteTarget, sheetCellId } from './data/sprite-targets';
 export type {
   AnimationStep, CastCondition, PosePart, SceneName, SpriteTargetId, SpriteTargetKind, SpriteTargetRecord, TargetAnimation,
   TargetCast, TargetCell, TargetPalette, TargetPose,
-} from './data/sprite-targets/types';
+} from './data/sprite-targets';
