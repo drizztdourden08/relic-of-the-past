@@ -7,8 +7,8 @@ import { DUNGEON_RECORDS } from '@app/views/EnhancedPauseView/EnhancedPauseView.
 import type { EditorPreview } from '../preview';
 import { sampleSlotAssignments } from '../sample-state';
 import {
-  EVERYTHING_WORN, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE, SAMPLE_PALACE,
-  SAMPLE_PLAY_MINUTES, TOP_SHIELD,
+  EVERYTHING_WORN, NOTHING_WORN, QUEST_AHEAD, QUEST_UNDER_WAY, SAMPLE_ACQUIRED, SAMPLE_ACTIVE_ITEM, SAMPLE_FILE,
+  SAMPLE_PALACE, SAMPLE_PLAY_MINUTES, SIDE_POSITIONS, TOP_SHIELD,
 } from './menu-preview.constants';
 
 const dungeonItemsOf = (owned: boolean): MenuGame['dungeonItems'] =>
@@ -31,10 +31,13 @@ const sampleMenuGame = (
     ownedMax: { sword: swordTier, shield: isEmptyHanded ? 0 : TOP_SHIELD, mail, bow: items[0] ?? 0 },
     assignments: sampleSlotAssignments(slots, isEmptyHanded),
     slots,
+    sideSlots: slots.filter(({ position }) => position && SIDE_POSITIONS.includes(position)).map(({ index }) => index),
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,
     isTrueQuarter: false,
     playMinutes: SAMPLE_PLAY_MINUTES,
+    mushroomHeld: !isEmptyHanded,
+    acquired: isEmptyHanded ? [] : SAMPLE_ACQUIRED,
   };
 };
 

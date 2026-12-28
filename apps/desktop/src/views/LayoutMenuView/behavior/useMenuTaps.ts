@@ -5,13 +5,13 @@ import { createMenuReader } from '@app/input/menu-presses';
 import { createTapRelay } from './create-tap-relay';
 import type { TapRelay } from '../LayoutMenuView.type';
 
-const useMenuTaps = (): TapRelay => {
+const useMenuTaps = (roleButtons = false): TapRelay => {
   const [relay] = useState(createTapRelay);
 
   useEffect(() => {
-    setMenuSinkReader(createMenuReader(relay.onTap));
+    setMenuSinkReader(createMenuReader(relay.onTap, roleButtons));
     return () => setMenuSinkReader(null);
-  }, [relay]);
+  }, [relay, roleButtons]);
 
   return relay;
 };

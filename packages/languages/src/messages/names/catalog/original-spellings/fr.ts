@@ -4,6 +4,9 @@ import { UNCHANGED_NAMES } from './unchanged-names';
 
 const SPELLINGS_FR: Record<string, NameValue> = {
   bow: { base: 'Arc', grammar: { gender: 'm', elides: true } },
+  boomerang: { base: 'Boomerang', grammar: { gender: 'm' } },
+  'magical-boomerang': { base: 'Boomerang Magique', grammar: { gender: 'm' } },
+  bomb: { base: 'Bombe', grammar: { gender: 'f' }, forms: { 'alt-1': 'bombe' } },
   hookshot: { base: 'Grappin', grammar: { gender: 'm' } },
   mushroom: { base: 'Champignon', grammar: { gender: 'm' }, forms: { 'alt-1': 'champignon' } },
   'magic-powder': { base: 'Poudre Magique', grammar: { gender: 'f' } },
@@ -38,7 +41,12 @@ const SPELLINGS_FR: Record<string, NameValue> = {
   'master-sword': { base: 'Excalibur', grammar: { elides: true } },
   'tempered-sword': { base: 'Epée trempée', grammar: { gender: 'f', elides: true } },
   'golden-sword': { base: "Epée d'or", grammar: { gender: 'f', elides: true } },
+  'fighter-sword': { base: 'Epée de combat', grammar: { gender: 'f', elides: true } },
+  'blue-shield': { base: 'Bouclier bleu', grammar: { gender: 'm' } },
+  'red-shield': { base: 'Bouclier rouge', grammar: { gender: 'm' } },
   'mirror-shield': { base: 'Bouclier Miroir', grammar: { gender: 'm' } },
+  'blue-mail': { base: 'Cotte de Maille Bleue', grammar: { gender: 'f' } },
+  'red-mail': { base: 'Cotte de Maille Rouge', grammar: { gender: 'f' } },
   'moon-pearl': { base: 'Perle de Lune', grammar: { gender: 'f' } },
   'pegasus-boots': { base: 'Bottes de Pégase', grammar: { gender: 'f', number: 'pl' } },
   'power-glove': { base: 'Gant de la Puissance', grammar: { gender: 'm' } },

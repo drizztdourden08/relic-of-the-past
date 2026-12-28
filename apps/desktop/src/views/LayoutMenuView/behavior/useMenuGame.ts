@@ -1,11 +1,13 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { getProfileId, isTrueQuarterMagic, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
+import { acquiredNow, isMushroomHeld } from '@app/game/acquired-items';
 import { playMinutes } from '@app/game/session-tracker';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
+import { menuButtons } from './menu-buttons';
 
 const useMenuGame = (): MenuGame => {
   const inventory = useGameUIStore((s) => s.inventory);
@@ -22,10 +24,12 @@ const useMenuGame = (): MenuGame => {
     inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
     activeItem: wantedActiveItem() || activeItem,
     ownedMax: ownedMax(),
-    slots: scheme === 'modern' ? (bindings?.slots ?? []) : [],
+    ...menuButtons(scheme === 'modern' ? bindings : null, assignments),
     prizesShuffled: sessionGateArmed('prizeShuffle'),
     isTrueQuarter: isTrueQuarterMagic(),
     playMinutes: playMinutes(getProfileId()),
+    mushroomHeld: isMushroomHeld(),
+    acquired: acquiredNow(fileNumber),
   }), [
     activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
     palaceIndex, scheme,

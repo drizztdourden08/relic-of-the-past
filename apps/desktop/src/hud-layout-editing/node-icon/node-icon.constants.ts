@@ -43,6 +43,7 @@ const NODE_ICONS: Readonly<Record<string, IconifyIcon>> = {
   bar: batteryIcon,
   hero: personIcon,
   snapshot: cameraIcon,
+  controller: gamepadIcon,
   part: puzzleIcon,
 };
 

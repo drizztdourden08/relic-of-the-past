@@ -29,7 +29,11 @@ const SceneBackdrop = (props: SceneBackdropProps) => {
     canvas.width = scene.geometry.width;
     canvas.height = scene.geometry.height;
     const ctx = canvas.getContext('2d');
-    if (ctx) scene.draw(ctx, STILL);
+    if (!ctx) return;
+    const draw = (): void => scene.draw(ctx, STILL);
+    draw();
+    canvas.addEventListener('contextrestored', draw);
+    return () => canvas.removeEventListener('contextrestored', draw);
   }, [scene]);
 
   return (

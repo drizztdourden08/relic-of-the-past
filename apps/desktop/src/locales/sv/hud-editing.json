@@ -178,6 +178,8 @@
   "toolbar.hero.hint": "Ritar Link som han ser ut nu, eller zoomar in på honom i spelet.",
   "toolbar.snapshot": "Bild av spelet",
   "toolbar.snapshot.hint": "Spelet som det såg ut när menyn öppnades.",
+  "toolbar.controller": "Handkontroll",
+  "toolbar.controller.hint": "Handkontrollen eller tangentbordet som används, ritat.",
   "node.container": "behållare",
   "summary.image": "bild",
   "summary.linear": "linjär",

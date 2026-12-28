@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind types */
+import type { CSSProperties } from 'react';
 import type { HudTextFace, HudTextSpec, HudWordsReader, Size } from '@rotp/hud';
 
 interface HudTextProps {
@@ -23,7 +24,7 @@ interface FontTextProps {
   face: Extract<HudTextFace, { from: 'font' }>;
   scope: Readonly<Record<string, number>>;
   scale: number;
-  wrap?: boolean;
+  breaks?: CSSProperties;
   lines?: number;
 }
 

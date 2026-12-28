@@ -1,11 +1,12 @@
 /* @layer shared-hud @kind logic */
 import { ENTRY_NUMBERS } from '../menu.constants';
+import { ownPlace } from './own-place';
 import type { HudList } from '../../types/hud-interact';
 import type { HudMenuEntry } from '../menu-data.type';
 import type { MenuGround } from '../moment.type';
 
 const completeEntry = (
-  { from }: HudList, entry: HudMenuEntry, index: number, { state: { picked } }: MenuGround,
+  { from }: HudList, entry: HudMenuEntry, index: number, { state: { picked, orders } }: MenuGround,
 ): HudMenuEntry => ({
   ...entry,
   numbers: {
@@ -14,6 +15,7 @@ const completeEntry = (
     slot: from === 'slots' ? index + 1 : 0,
     ...entry.numbers,
     index,
+    custom_order: ownPlace(orders[from], entry.id, index),
     picked: picked?.list === from && picked.entry === entry.id ? 1 : 0,
   },
 });

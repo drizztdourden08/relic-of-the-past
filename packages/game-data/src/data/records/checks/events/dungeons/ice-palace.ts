@@ -15,12 +15,14 @@ const ICE_PALACE_EVENTS: EventSpec[] = [
     requirements: { checkId: 'check-443' } },
   { n: 145, name: 'Ice Palace: reward taken', group: 'dungeon', dungeonId: 'dungeon-010', gameId: { eventBit: PRIZE_TAKEN_BIT[9] },
     requirements: { checkId: 'check-444' } },
-  { n: 146, name: 'Ice Palace: all chests opened', group: 'dungeon', dungeonId: 'dungeon-010',
+  { n: 146, name: 'Ice Palace: all treasure chests opened', group: 'dungeon', dungeonId: 'dungeon-010',
     derivedDungeon: { dungeonId: 'dungeon-010', kinds: ['chest'] } },
-  { n: 147, name: 'Ice Palace: all keys collected', group: 'dungeon', dungeonId: 'dungeon-010',
-    derivedDungeon: { dungeonId: 'dungeon-010', kinds: ['keyDrop', 'potItem'], tag: 'content:key' } },
+  { n: 147, name: 'Ice Palace: all keys, map and compass found', group: 'dungeon', dungeonId: 'dungeon-010',
+    derivedDungeon: { dungeonId: 'dungeon-010', rule: 'key-items' } },
   { n: 148, name: 'Ice Palace: cleared', group: 'dungeon', dungeonId: 'dungeon-010',
-    derived: { allOf: [{ checkId: 'check-446' }, { checkId: 'check-447' }, { checkId: 'check-443' }, { checkId: 'check-441' }, { checkId: 'check-444' }, { checkId: 'check-445' }] } },
+    derived: { allOf: [{ checkId: 'check-446' }, { checkId: 'check-204' }, { checkId: 'check-205' }, { checkId: 'check-206' }, { checkId: 'check-207' }, { checkId: 'check-443' }, { checkId: 'check-441' }, { checkId: 'check-444' }, { checkId: 'check-445' }] } },
+  { n: 149, name: 'Ice Palace: every check collected', group: 'dungeon', dungeonId: 'dungeon-010',
+    derivedDungeon: { dungeonId: 'dungeon-010', rule: 'every-check' } },
 ];
 
 export { ICE_PALACE_EVENTS };
