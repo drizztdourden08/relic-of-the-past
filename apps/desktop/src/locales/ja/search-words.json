@@ -168,6 +168,7 @@
   "setting.hideSpaceBeyondWalls": "隠す, 黒, 背景, 家, 洞窟, 屋内, 壁, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
   "setting.clearOldRoomEnemies": "敵, 部屋, 扉, 移動, 消す, 画像の乱れ, 文字化け, ブロック, Clear Enemies Between Rooms, enemy enemies room door transition scroll scrambled garbled glitch blocks sprite graphics clear disappear",
   "setting.linkSprite": "変更, 着せ替え, カスタム, キャラクター, 見た目, リンク, 衣装, Player Sprite, player sprite character appearance custom zspr",
+  "setting.spriteReplacement": "パック, 人物, 敵, ボス, 置き換え, 出入口, Sprite packs, sprite packs people enemies bosses items room doorway replace custom art rspr",
   "screen.game.picture": "画面, フレームレート, FPS, 垂直同期, 解像度, ワイドスクリーン, ワイド画面, 横長, アスペクト比, 画面比率, 縦横比, Picture, picture widescreen aspect ratio fps vsync",
   "setting.extendedRendering": "広げる, 拡張, 縦長, ウルトラワイド, ワイドスクリーン, ワイド画面, 横長, アスペクト比, 画面比率, 縦横比, Extended Rendering, widescreen wide tall ultrawide extended aspect ratio ppu resolution vanilla",
   "setting.linearWorldTilemap": "地上, タイル, メモリ, ウルトラワイド, ワイドスクリーン, ワイド画面, 横長, Linear World Tilemap, linear tilemap world bg wrap 21:9 ultrawide memory overworld",

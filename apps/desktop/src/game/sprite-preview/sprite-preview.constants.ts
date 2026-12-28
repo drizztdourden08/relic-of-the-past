@@ -1,0 +1,14 @@
+/* @layer bridge-wasm @kind constants */
+import { FEATURES_BY_ID } from '@rotp/features';
+
+const SPRITE_GATE_WORD = 4;
+
+const SPRITE_GATE_BITS = FEATURES_BY_ID.spriteReplacement?.bit ?? 0;
+
+const PREVIEW_PLAYER = 'LINK';
+
+const PREVIEW_STAGES = [2, 3, 1, 0] as const;
+
+const SETTLE_FRAMES = 30;
+
+export { PREVIEW_PLAYER, PREVIEW_STAGES, SETTLE_FRAMES, SPRITE_GATE_BITS, SPRITE_GATE_WORD };

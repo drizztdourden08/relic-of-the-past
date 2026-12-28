@@ -65,6 +65,7 @@ import app_pl_settings_online from '../../src/locales/pl/settings-online.json';
 import app_pl_settings_picture from '../../src/locales/pl/settings-picture.json';
 import app_pl_settings_startup from '../../src/locales/pl/settings-startup.json';
 import app_pl_settings_window from '../../src/locales/pl/settings-window.json';
+import app_pl_sprite_packs from '../../src/locales/pl/sprite-packs.json';
 import app_pl_tessera from '../../src/locales/pl/tessera.json';
 import app_pl_tools from '../../src/locales/pl/tools.json';
 import app_pl_updater from '../../src/locales/pl/updater.json';
@@ -157,6 +158,7 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'settings-picture', kind: 'app', messages: app_pl_settings_picture },
   { locale: 'pl', namespace: 'settings-startup', kind: 'app', messages: app_pl_settings_startup },
   { locale: 'pl', namespace: 'settings-window', kind: 'app', messages: app_pl_settings_window },
+  { locale: 'pl', namespace: 'sprite-packs', kind: 'app', messages: app_pl_sprite_packs },
   { locale: 'pl', namespace: 'tessera', kind: 'app', messages: app_pl_tessera },
   { locale: 'pl', namespace: 'tools', kind: 'app', messages: app_pl_tools },
   { locale: 'pl', namespace: 'updater', kind: 'app', messages: app_pl_updater },

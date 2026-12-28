@@ -21,6 +21,7 @@ export type {
 } from './bxel/bxel-link.type';
 export { checkSpritePack } from './check/check-sprite-pack';
 export { creditOfSprite } from './check/credit-of-sprite';
+export { gamePalettesOf } from './check/game-palettes-of';
 export type {
   CheckedCell, CheckedSprite, GamePalettes, SpriteCheckInput, SpritePackCheck, SpriteRefusal, SpriteRefusalReason,
 } from './check/sprite-check.type';
@@ -29,11 +30,15 @@ export { encodePng } from './png/encode-png';
 export type { PictureSize, RgbaPicture } from './png/png.type';
 export { SpritePackError } from './problem/sprite-pack-error';
 export type { SpritePackProblem } from './problem/sprite-pack-problem.type';
+export { cellsOfSheet } from './sheet/cells-of-sheet';
+export { sheetOfCells } from './sheet/sheet-of-cells';
+export type { DrawnSheet, SheetDrawing, SheetSource } from './sheet/sheet.type';
 export { SPRITE_CELL_SIZE, SPRITE_SHEET_WIDTH } from './sprite-pack.constants';
 export type { SpritePackContent, SpritePackEntry } from './sprite-pack.type';
 export { duplicateSpritePack } from './store/duplicate-sprite-pack';
 export { getSpritePack } from './store/get-sprite-pack';
 export { importSpritePack } from './store/import-sprite-pack';
 export { listSpritePacks } from './store/list-sprite-packs';
+export { pickFreeSpritePackId } from './store/pick-free-sprite-pack-id';
 export { removeSpritePack } from './store/remove-sprite-pack';
 export { saveSpritePack } from './store/save-sprite-pack';

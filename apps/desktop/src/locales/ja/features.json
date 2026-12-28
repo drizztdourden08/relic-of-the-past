@@ -45,6 +45,8 @@
   "feature.wallmastersStayDefeated.message": "ウォールマスターを倒すと、部屋を出るまで天井から新しく落ちてきません。自分で天井に戻ったものは、また落ちてきます。",
   "feature.clearOldRoomEnemies.label": "部屋の移動時に敵を消す",
   "feature.clearOldRoomEnemies.message": "次の部屋が別の敵の画像を使うとき、画面がスクロールする前に元の部屋の敵を消すため、敵が崩れたブロックに見えることがなくなります。オリジナルにはないため、バニラ同等にはオフにしてください。",
+  "feature.spriteReplacement.label": "スプライトパック",
+  "feature.spriteReplacement.message": "人物、敵、ボス、アイテムをプロフィールのスプライトパックの絵で描き、パックが変える出入口も変えます。変わるのは見た目だけです。オリジナルにはないため、バニラ同等にはオフにしてください。",
   "feature.turnWhileDashing.label": "ダッシュ中に曲がる",
   "feature.turnWhileDashing.message": "ダッシュ中に最初の向きに固定されず、曲がれるようにします。操作感が変わるため、バニラ同等にはオフにしてください。",
   "feature.mirrorToDarkworld.label": "鏡で闇の世界へワープ",

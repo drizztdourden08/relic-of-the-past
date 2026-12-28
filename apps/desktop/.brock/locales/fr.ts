@@ -65,6 +65,7 @@ import app_fr_settings_online from '../../src/locales/fr/settings-online.json';
 import app_fr_settings_picture from '../../src/locales/fr/settings-picture.json';
 import app_fr_settings_startup from '../../src/locales/fr/settings-startup.json';
 import app_fr_settings_window from '../../src/locales/fr/settings-window.json';
+import app_fr_sprite_packs from '../../src/locales/fr/sprite-packs.json';
 import app_fr_tessera from '../../src/locales/fr/tessera.json';
 import app_fr_tools from '../../src/locales/fr/tools.json';
 import app_fr_updater from '../../src/locales/fr/updater.json';
@@ -157,6 +158,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'settings-picture', kind: 'app', messages: app_fr_settings_picture },
   { locale: 'fr', namespace: 'settings-startup', kind: 'app', messages: app_fr_settings_startup },
   { locale: 'fr', namespace: 'settings-window', kind: 'app', messages: app_fr_settings_window },
+  { locale: 'fr', namespace: 'sprite-packs', kind: 'app', messages: app_fr_sprite_packs },
   { locale: 'fr', namespace: 'tessera', kind: 'app', messages: app_fr_tessera },
   { locale: 'fr', namespace: 'tools', kind: 'app', messages: app_fr_tools },
   { locale: 'fr', namespace: 'updater', kind: 'app', messages: app_fr_updater },

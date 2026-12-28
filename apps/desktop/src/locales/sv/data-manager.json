@@ -250,6 +250,7 @@
   "settings-sections.label.ja-file-select-style": "Japansk filvalsstil",
   "settings-sections.label.linear-filtering": "Linjär filtrering",
   "settings-sections.label.link-sprite": "Links sprite",
+  "settings-sections.label.sprite-replacement": "Sprite-paket",
   "settings-sections.label.map-on-select": "Karta på Select",
   "settings-sections.label.master-volume": "Huvudvolym",
   "settings-sections.label.mirror-to-darkworld": "Spegla till Mörka världen",

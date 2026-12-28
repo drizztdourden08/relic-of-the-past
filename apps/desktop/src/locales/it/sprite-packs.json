@@ -1,0 +1,22 @@
+{
+  "problem.too-large": "Questo pacchetto di sprite è troppo grande.",
+  "problem.not-a-pack": "Questo file non è un pacchetto di sprite.",
+  "problem.damaged": "Questo pacchetto di sprite è danneggiato e non può essere letto.",
+  "problem.newer": "Questo pacchetto di sprite è stato fatto per una versione più recente dell'app. Aggiorna l'app per usarlo.",
+  "problem.bad-manifest": "Le informazioni di questo pacchetto di sprite non sono valide.",
+  "problem.bad-file": "Questo pacchetto di sprite contiene un file non consentito: {detail}",
+  "problem.bad-picture": "Questo pacchetto di sprite contiene un'immagine che non è un PNG di una dimensione consentita: {detail}",
+  "problem.unsafe": "Questo pacchetto di sprite contiene un link o uno script, e non è consentito: {detail}",
+  "problem.missing": "Questo pacchetto di sprite non c'è più.",
+  "problem.unknown": "L'app non è riuscita a leggere il file o a salvare il pacchetto di sprite.",
+  "refusal.unknown-target": "Questa versione dell'app non conosce questo sprite, quindi il gioco lo disegna come prima.",
+  "refusal.repeated-target": "Il pacchetto sostituisce questo sprite due volte. Viene usato solo il primo.",
+  "refusal.unknown-cell": "Il pacchetto disegna una parte che questo sprite non ha: {detail}",
+  "refusal.unknown-palette": "Il pacchetto ricolora una tavolozza che questo sprite non ha: {detail}",
+  "refusal.wrong-size": "L'immagine di questo sprite ha la dimensione sbagliata: {detail}",
+  "refusal.bad-picture": "L'immagine di questo sprite è danneggiata o non è un semplice file PNG.",
+  "refusal.too-many-colours": "L'immagine usa un colore che non è nella sua tavolozza. Una parte ha 15 colori e la trasparenza.",
+  "refusal.no-palette": "Non è stato possibile leggere la tavolozza di questo sprite: {detail}",
+  "refusal.missing-pose": "Il pacchetto ridisegna questo sprite ma lascia questa posa come la disegna il gioco: {detail}",
+  "read-game-sprites": "Lettura degli sprite del gioco"
+}

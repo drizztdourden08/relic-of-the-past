@@ -1,0 +1,22 @@
+{
+  "problem.too-large": "Ten pakiet sprite'ów jest za duży.",
+  "problem.not-a-pack": "Ten plik nie jest pakietem sprite'ów.",
+  "problem.damaged": "Ten pakiet sprite'ów jest uszkodzony i nie można go odczytać.",
+  "problem.newer": "Ten pakiet sprite'ów powstał dla nowszej wersji aplikacji. Zaktualizuj aplikację, aby go użyć.",
+  "problem.bad-manifest": "Informacje w tym pakiecie sprite'ów są nieprawidłowe.",
+  "problem.bad-file": "Ten pakiet sprite'ów zawiera niedozwolony plik: {detail}",
+  "problem.bad-picture": "Ten pakiet sprite'ów zawiera obraz, który nie jest plikiem PNG o dozwolonym rozmiarze: {detail}",
+  "problem.unsafe": "Ten pakiet sprite'ów zawiera link lub skrypt, a to jest niedozwolone: {detail}",
+  "problem.missing": "Tego pakietu sprite'ów już nie ma.",
+  "problem.unknown": "Aplikacja nie mogła odczytać pliku lub zapisać pakietu sprite'ów.",
+  "refusal.unknown-target": "Ta wersja aplikacji nie zna tego sprite'a, więc gra rysuje go jak dotąd.",
+  "refusal.repeated-target": "Pakiet zastępuje ten sprite dwa razy. Używany jest tylko pierwszy.",
+  "refusal.unknown-cell": "Pakiet rysuje część, której ten sprite nie ma: {detail}",
+  "refusal.unknown-palette": "Pakiet zmienia kolory palety, której ten sprite nie ma: {detail}",
+  "refusal.wrong-size": "Obraz tego sprite'a ma zły rozmiar: {detail}",
+  "refusal.bad-picture": "Obraz tego sprite'a jest uszkodzony lub nie jest zwykłym plikiem PNG.",
+  "refusal.too-many-colours": "Obraz używa koloru, którego nie ma w jego palecie. Część ma 15 kolorów i przezroczystość.",
+  "refusal.no-palette": "Nie udało się odczytać palety tego sprite'a: {detail}",
+  "refusal.missing-pose": "Pakiet rysuje ten sprite od nowa, ale zostawia tę pozę tak, jak rysuje ją gra: {detail}",
+  "read-game-sprites": "Odczyt sprite'ów gry"
+}

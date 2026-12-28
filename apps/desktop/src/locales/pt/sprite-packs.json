@@ -1,0 +1,22 @@
+{
+  "problem.too-large": "Este pacote de sprites é grande demais.",
+  "problem.not-a-pack": "Este arquivo não é um pacote de sprites.",
+  "problem.damaged": "Este pacote de sprites está danificado e não pode ser lido.",
+  "problem.newer": "Este pacote de sprites foi feito para uma versão mais nova do app. Atualize o app para usá-lo.",
+  "problem.bad-manifest": "As informações deste pacote de sprites não são válidas.",
+  "problem.bad-file": "Este pacote de sprites contém um arquivo não permitido: {detail}",
+  "problem.bad-picture": "Este pacote de sprites contém uma imagem que não é um PNG de um tamanho permitido: {detail}",
+  "problem.unsafe": "Este pacote de sprites contém um link ou um script, o que não é permitido: {detail}",
+  "problem.missing": "Este pacote de sprites não existe mais.",
+  "problem.unknown": "O app não conseguiu ler o arquivo ou salvar o pacote de sprites.",
+  "refusal.unknown-target": "Esta versão do app não conhece este sprite, então o jogo o desenha como antes.",
+  "refusal.repeated-target": "O pacote substitui este sprite duas vezes. Só o primeiro é usado.",
+  "refusal.unknown-cell": "O pacote desenha uma parte que este sprite não tem: {detail}",
+  "refusal.unknown-palette": "O pacote muda as cores de uma paleta que este sprite não tem: {detail}",
+  "refusal.wrong-size": "A imagem deste sprite tem o tamanho errado: {detail}",
+  "refusal.bad-picture": "A imagem deste sprite está danificada ou não é um arquivo PNG simples.",
+  "refusal.too-many-colours": "A imagem usa uma cor que não está na paleta dela. Uma parte tem 15 cores e transparência.",
+  "refusal.no-palette": "Não foi possível ler a paleta deste sprite: {detail}",
+  "refusal.missing-pose": "O pacote redesenha este sprite, mas deixa esta pose como o jogo a desenha: {detail}",
+  "read-game-sprites": "Lendo os sprites do jogo"
+}

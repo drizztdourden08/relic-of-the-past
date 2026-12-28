@@ -129,6 +129,7 @@ const LIVE_SETTING_KEYS = [
   'developerToolsEnabled',
   'cheatsEnabled',
   'linkSprite',
+  'spriteReplacement',
   'resumeMSU',
   'resetMSUAtTitle',
   'notifyCheckFound',

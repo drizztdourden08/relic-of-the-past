@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   linearFiltering: false,
   dimFlashes: false,
   linkSprite: null,
+  spriteReplacement: false,
 
   ...DEFAULT_DISPLAY_SETTINGS,
   viewportConstraint: 'none',

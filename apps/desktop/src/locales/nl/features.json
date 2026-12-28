@@ -45,6 +45,8 @@
   "feature.wallmastersStayDefeated.message": "Na het verslaan van een Wallmaster valt er geen nieuwe uit het plafond tot je de kamer verlaat. Eentje die zelf weer omhoog klimt, komt nog wel terug.",
   "feature.clearOldRoomEnemies.label": "Vijanden tussen kamers wissen",
   "feature.clearOldRoomEnemies.message": "Als de volgende kamer andere vijandplaatjes gebruikt, verdwijnen de vijanden van de kamer die je verlaat voordat het beeld scrolt, zodat ze nooit veranderen in verhaspelde blokken. Niet in het originele spel, dus laat uit voor vanilla-pariteit.",
+  "feature.spriteReplacement.label": "Sprite-pakketten",
+  "feature.spriteReplacement.message": "Tekent personen, vijanden, bazen en voorwerpen met de afbeeldingen van de sprite-pakketten van het profiel, en verandert de deuren die een pakket verandert. Alleen het beeld verandert. Niet in het originele spel, dus laat uit voor vanilla-pariteit.",
   "feature.turnWhileDashing.label": "Draaien tijdens sprint",
   "feature.turnWhileDashing.message": "Laat je draaien tijdens een sprint in plaats van vast te zitten aan de beginrichting. Verandert hoe bewegen voelt, dus laat uit voor vanilla-pariteit.",
   "feature.mirrorToDarkworld.label": "Spiegelwarp naar de Donkere Wereld",

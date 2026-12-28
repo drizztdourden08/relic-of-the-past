@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind constants */
 import type { GameSettings } from '@rotp/features';
+import { ROOM_PATCH_GATE_MASK } from '../room-patch/room-patch.constants';
 import type { SessionGate } from '../session-gate-flags';
+import { SPRITE_REPLACE_GATE_MASK } from '../sprite-replace/sprite-replace.constants';
 
 const FEATURE_FLAGS = {
   extendScreen64:         1,
@@ -74,6 +76,7 @@ const FEATURE_FLAGS_3 = {
 const FEATURE_FLAGS_4 = {
   wallmastersStayDefeated: 16384,
   clearOldRoomEnemies: 524288,
+  spriteReplacement: SPRITE_REPLACE_GATE_MASK | ROOM_PATCH_GATE_MASK,
 } as const;
 
 const CHEAT_PERMISSION_BITS =

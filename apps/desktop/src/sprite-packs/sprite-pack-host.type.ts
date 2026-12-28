@@ -1,0 +1,46 @@
+/* @layer renderer-lib @kind types */
+import type { ExtractedTarget } from '@rotp/asset-extraction';
+import type { ScreenId, SpriteTargetRecord } from '@rotp/game-data';
+import type { PackagePick } from '@rotp/packs';
+import type { PreviewRequest, PreviewResult, PreviewSession } from '@app/game/sprite-preview';
+import type { StudioPack } from '@app/stores/sprite-studio-store';
+
+type StudioBuilding = { id: string; name: string; screens: ScreenId[] };
+
+type StudioPreview = { name: string; bytes: Uint8Array };
+
+type StudioExportRequest = Pick<StudioPack, 'name' | 'author' | 'version' | 'license' | 'description'> & {
+  packId: string;
+  previews: StudioPreview[];
+  ownWork: boolean;
+};
+
+type StudioPackageRequest = Pick<StudioPack, 'name' | 'author' | 'license'> & { previews: StudioPreview[]; picks: PackagePick[] };
+
+type PackPreviewRequest = Omit<PreviewRequest, 'packs'> & { packIds: readonly string[] };
+
+type PackPreviewSession = Omit<PreviewSession, 'showPacks'> & { showPacks: (packIds: readonly string[]) => Promise<void> };
+
+type PackPreviewResult = { ok: true; session: PackPreviewSession } | Extract<PreviewResult, { ok: false }>;
+
+interface SpritePackHost {
+  packs: readonly StudioPack[];
+  buildings: readonly StudioBuilding[];
+  loadGameArt: (target: SpriteTargetRecord) => Promise<ExtractedTarget | null>;
+  createPack: (name: string) => Promise<string>;
+  savePack: (pack: StudioPack) => Promise<void>;
+  removePack: (packId: string) => Promise<void>;
+  reorderPacks: (packIds: string[]) => Promise<void>;
+  setPackOn: (packId: string, on: boolean) => Promise<void>;
+  exportPack: (request: StudioExportRequest) => Promise<void>;
+  makePackage: (request: StudioPackageRequest) => Promise<void>;
+  useInGame: (packId: string) => Promise<void>;
+  importPack: () => Promise<string | null>;
+  duplicatePack: (packId: string) => Promise<string | null>;
+  startPreview: (request: Omit<PackPreviewRequest, 'romFile'>) => Promise<PackPreviewResult>;
+}
+
+export type {
+  PackPreviewRequest, PackPreviewResult, PackPreviewSession, SpritePackHost, StudioBuilding, StudioExportRequest,
+  StudioPackageRequest, StudioPreview,
+};

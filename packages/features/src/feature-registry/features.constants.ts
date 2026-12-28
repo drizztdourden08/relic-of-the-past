@@ -12,9 +12,11 @@ import { GAMEPLAY_RULE_FEATURES } from './gameplay-rules.constants';
 import { HOST_QUERY_FEATURES } from './host-query.constants';
 import { INPUT_FEATURES } from './input.constants';
 import { REWARD_RULE_FEATURES } from './reward-rules.constants';
+import { SPRITE_PACK_FEATURES } from './sprite-packs.constants';
 
 const FEATURES: FeatureDef[] = [
   ...DISPLAY_FEATURES,
+  ...SPRITE_PACK_FEATURES,
   ...AUDIO_FEATURES,
   ...INPUT_FEATURES,
   ...GAMEPLAY_FEATURES,

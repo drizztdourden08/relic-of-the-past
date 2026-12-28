@@ -1,0 +1,22 @@
+{
+  "problem.too-large": "Det här sprite-paketet är för stort.",
+  "problem.not-a-pack": "Den här filen är inget sprite-paket.",
+  "problem.damaged": "Det här sprite-paketet är skadat och kan inte läsas.",
+  "problem.newer": "Det här sprite-paketet gjordes för en nyare version av appen. Uppdatera appen för att använda det.",
+  "problem.bad-manifest": "Uppgifterna i det här sprite-paketet är ogiltiga.",
+  "problem.bad-file": "Det här sprite-paketet innehåller en fil som inte är tillåten: {detail}",
+  "problem.bad-picture": "Det här sprite-paketet innehåller en bild som inte är en PNG i en tillåten storlek: {detail}",
+  "problem.unsafe": "Det här sprite-paketet innehåller en länk eller ett skript, vilket inte är tillåtet: {detail}",
+  "problem.missing": "Det här sprite-paketet finns inte längre.",
+  "problem.unknown": "Appen kunde inte läsa filen eller spara sprite-paketet.",
+  "refusal.unknown-target": "Den här versionen av appen känner inte till den här spriten, så spelet ritar den som förut.",
+  "refusal.repeated-target": "Paketet ersätter den här spriten två gånger. Bara den första används.",
+  "refusal.unknown-cell": "Paketet ritar en del som den här spriten inte har: {detail}",
+  "refusal.unknown-palette": "Paketet färgar om en palett som den här spriten inte har: {detail}",
+  "refusal.wrong-size": "Bilden av den här spriten har fel storlek: {detail}",
+  "refusal.bad-picture": "Bilden av den här spriten är trasig eller är ingen vanlig PNG-fil.",
+  "refusal.too-many-colours": "Bilden använder en färg som inte finns i dess palett. En del har 15 färger och genomskinligt.",
+  "refusal.no-palette": "Paletten för den här spriten kunde inte läsas: {detail}",
+  "refusal.missing-pose": "Paketet ritar om den här spriten men lämnar den här posen som spelet ritar den: {detail}",
+  "read-game-sprites": "Läser spelets sprites"
+}
