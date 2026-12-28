@@ -7,14 +7,13 @@ import { flag } from './flag';
 import { groupOrderOf } from './group-order-of';
 import { magicOf } from './magic-of';
 import { hasPair } from './has-pair';
-import { FIRST_BOTTLE } from './menu-data.constants';
+import { savedValueOf } from './saved-value-of';
 import { slotOf } from './slot-of';
 import type { HeldCell, MenuSource } from './menu-data.type';
 
 const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => {
-  const { id, textId = id, pairOf, hudItem, saveIndex, sprite, owned, apart } = cell;
-  const { items, bottles } = game.inventory;
-  const saved = cell.value ?? (hudItem >= FIRST_BOTTLE ? bottles[hudItem - FIRST_BOTTLE] : items[saveIndex]) ?? 0;
+  const { id, textId = id, pairOf, hudItem, sprite, owned, apart } = cell;
+  const saved = savedValueOf(cell, game.inventory);
   const inUse = flag(owned && !apart && game.activeItem === hudItem);
   const slot = owned ? slotOf(game, 'items', id) : 0;
   const entry = buildEntry({
