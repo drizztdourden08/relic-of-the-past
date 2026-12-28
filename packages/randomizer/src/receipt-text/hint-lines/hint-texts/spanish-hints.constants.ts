@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const SPANISH_HINTS: HintTexts = {
   place: ['{place}. Contenido: {item}.', '{place}: {item}.'],
+  giver: ['{place} tiene esto: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, los dos cofres del oeste: {first} y {second}.', '{dungeon}, al oeste: {first}, {second}.'],
   item: ['{item}. Escondite: {place}.', '{item}: {place}.'],
   owned: '{item} para {player}',

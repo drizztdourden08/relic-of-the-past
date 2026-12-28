@@ -3,6 +3,7 @@ import type { Lines } from '../../receipt-texts/receipt-texts.type';
 
 interface HintTexts {
   place: Lines;
+  giver: Lines;
   pair: Lines;
   item: Lines;
   owned: string;

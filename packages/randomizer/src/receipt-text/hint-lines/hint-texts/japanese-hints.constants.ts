@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const JAPANESE_HINTS: HintTexts = {
   place: ['{place}に {item}が ある。', '{place}に {item}。'],
+  giver: ['{place}が {item}を 持って いる。', '{place}に {item}。'],
   pair: ['{dungeon}の にしの 箱 2つに {first}と {second}が ある。', '{dungeon} にしの 箱 {first}と {second}。'],
   item: ['{item}の ばしょは {place}。', '{item}は {place}。'],
   owned: '{player}の {item}',

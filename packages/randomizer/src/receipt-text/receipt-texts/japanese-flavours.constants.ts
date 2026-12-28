@@ -132,6 +132,14 @@ const JAPANESE_FLAVOURS: TranslatedTexts['flavours'] = {
       'アイテムを 手に入れた!',
     ],
   },
+  giver: {
+    plain: [
+      '{item}は ずっと {place}が 持って いた!',
+      '{place}の {item}だ!',
+      '{item}を 手に入れた!',
+      'アイテムを 手に入れた!',
+    ],
+  },
 };
 
 export { JAPANESE_FLAVOURS };
