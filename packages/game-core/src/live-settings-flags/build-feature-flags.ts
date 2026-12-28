@@ -3,6 +3,7 @@ import type { GameSettings } from '@rotp/features';
 import { effectiveFeatureIds } from '../live-settings-gate';
 import { offscreenEnemyMode, rendersExtended } from '../settings';
 import { featureOverrides } from './feature-overrides';
+import { itemSwitchBits } from './item-switch-bits';
 import { FEATURE_FLAGS, UNREGISTERED_QUALITY_OF_LIFE_KEYS } from './live-settings-flags.constants';
 
 const flagsFrom = (bits: readonly (readonly [boolean, number])[]): number =>
@@ -41,6 +42,6 @@ const unregisteredBits = (s: GameSettings): number => {
 };
 
 const buildFeatureFlags = (s: GameSettings): number =>
-  (registeredBits(s) | unregisteredBits(s)) >>> 0;
+  (registeredBits(s) | unregisteredBits(s) | itemSwitchBits(s)) >>> 0;
 
 export { buildFeatureFlags };

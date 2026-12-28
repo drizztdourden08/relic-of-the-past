@@ -19,6 +19,7 @@ const useControlSchemeStore = create<ControlSchemeStore>()((set, get) => ({
     const { [slot]: _dropped, ...rest } = get().assignments;
     commit(set, rest);
   },
+  setAssignments: (assignments) => commit(set, { ...assignments }),
   _sync: (next) => set(next),
 }));
 

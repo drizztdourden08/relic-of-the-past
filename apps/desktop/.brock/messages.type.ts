@@ -3226,6 +3226,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.game-changing-bug-fixes': Record<never, never>;
     'data-manager:settings-sections.label.haptics-enabled': Record<never, never>;
     'data-manager:settings-sections.label.hide-space-beyond-walls': Record<never, never>;
+    'data-manager:settings-sections.label.clear-old-room-enemies': Record<never, never>;
     'data-manager:settings-sections.label.hud-count-layout': Record<never, never>;
     'data-manager:settings-sections.label.hud-countdown-style': Record<never, never>;
     'data-manager:settings-sections.label.hud-streamer-mode': Record<never, never>;
@@ -3268,6 +3269,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.turbo-enabled': Record<never, never>;
     'data-manager:settings-sections.label.turbo-speed': Record<never, never>;
     'data-manager:settings-sections.label.turn-while-dashing': Record<never, never>;
+    'data-manager:settings-sections.label.item-switch-lr': Record<never, never>;
+    'data-manager:settings-sections.label.item-switch-lr-limit': Record<never, never>;
     'data-manager:settings-sections.label.vanilla-safe': Record<never, never>;
     'data-manager:settings-sections.label.viewport-constraint': Record<never, never>;
     'data-manager:settings-sections.label.vsync': Record<never, never>;
@@ -3525,6 +3528,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'features:feature.walkSpeed.message': Record<never, never>;
     'features:feature.wallmastersStayDefeated.label': Record<never, never>;
     'features:feature.wallmastersStayDefeated.message': Record<never, never>;
+    'features:feature.clearOldRoomEnemies.label': Record<never, never>;
+    'features:feature.clearOldRoomEnemies.message': Record<never, never>;
     'features:feature.turnWhileDashing.label': Record<never, never>;
     'features:feature.turnWhileDashing.message': Record<never, never>;
     'features:feature.mirrorToDarkworld.label': Record<never, never>;
@@ -5110,6 +5115,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
     'hud-editor:layout.name.bottom-right': Record<never, never>;
+    'hud-editor:layout.name.modern-stream': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
     'hud-editor:preset-bar.meta.custom': Record<never, never>;
     'hud-editor:editor-toolbar.text.into': { target: string | number };
@@ -7444,6 +7450,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.crystals_needed_for_ganon': Record<never, never>;
     'randomizer-world:desc.crystals_needed_for_gt': Record<never, never>;
     'randomizer-world:desc.death_link': Record<never, never>;
+    'randomizer-world:desc.digging_game_shuffle': Record<never, never>;
     'randomizer-world:desc.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:desc.enemy_damage': Record<never, never>;
     'randomizer-world:desc.enemy_health': Record<never, never>;
@@ -7525,6 +7532,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.compass_shuffle': Record<never, never>;
     'randomizer-world:option.countdown_start_time': Record<never, never>;
     'randomizer-world:option.death_link': Record<never, never>;
+    'randomizer-world:option.digging_game_shuffle': Record<never, never>;
     'randomizer-world:option.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:option.enemy_damage': Record<never, never>;
     'randomizer-world:option.enemy_health': Record<never, never>;
@@ -9867,6 +9875,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.quietArrows': Record<never, never>;
     'search-words:setting.walkSpeed': Record<never, never>;
     'search-words:setting.turnWhileDashing': Record<never, never>;
+    'search-words:setting.itemSwitchLR': Record<never, never>;
+    'search-words:setting.itemSwitchLRLimit': Record<never, never>;
     'search-words:setting.mirrorToDarkworld': Record<never, never>;
     'search-words:setting.cancelBirdTravel': Record<never, never>;
     'search-words:setting.allowDiving': Record<never, never>;
@@ -9955,6 +9965,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.coloredRupees': Record<never, never>;
     'search-words:setting.itemSheen': Record<never, never>;
     'search-words:setting.hideSpaceBeyondWalls': Record<never, never>;
+    'search-words:setting.clearOldRoomEnemies': Record<never, never>;
     'search-words:setting.linkSprite': Record<never, never>;
     'search-words:screen.game.picture': Record<never, never>;
     'search-words:setting.extendedRendering': Record<never, never>;
@@ -10152,6 +10163,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:section.movement.title': Record<never, never>;
     'settings-gameplay:turn-while-dashing.label': Record<never, never>;
     'settings-gameplay:turn-while-dashing.description': Record<never, never>;
+    'settings-gameplay:item-switch-lr.label': Record<never, never>;
+    'settings-gameplay:item-switch-lr.description': Record<never, never>;
+    'settings-gameplay:item-switch-lr-limit.label': Record<never, never>;
+    'settings-gameplay:item-switch-lr-limit.description': Record<never, never>;
     'settings-gameplay:mirror-to-darkworld.label': Record<never, never>;
     'settings-gameplay:mirror-to-darkworld.description': Record<never, never>;
     'settings-gameplay:cancel-bird-travel.label': Record<never, never>;
@@ -10242,6 +10257,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-graphics:section.enhancements-indoor.title': Record<never, never>;
     'settings-graphics:hide-space-beyond-walls.label': Record<never, never>;
     'settings-graphics:hide-space-beyond-walls.description': Record<never, never>;
+    'settings-graphics:clear-old-room-enemies.label': Record<never, never>;
+    'settings-graphics:clear-old-room-enemies.description': Record<never, never>;
     'settings-graphics:section.appearance.title': Record<never, never>;
     'settings-graphics:link-sprite.label': Record<never, never>;
     'settings-graphics:link-sprite.description': Record<never, never>;

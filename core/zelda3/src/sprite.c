@@ -3735,7 +3735,7 @@ static void Dungeon_ResetSpritesInner() {
   // Bank rooms carry per-room sprite sheets, and the new set is already in VRAM by the time
   // the pan starts - cached leaving-room sprites would render from it as garbage. They
   // despawn at the transition instead; the arriving room's sprites are correct from frame one.
-  if (!GbaAlttp_IsBakedRoomActive())
+  if (!GbaAlttp_IsBakedRoomActive() && !GameHook_ClearsOldRoomSprites())
     Dungeon_CacheTransSprites();
   link_picking_throw_state = 0;
   link_state_bits = 0;

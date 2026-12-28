@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { GameSettings } from '@rotp/features';
-import { pushLiveSettings } from '@app/game';
+import { pushHapticChoice, pushLiveSettings } from '@app/game';
 import { enhancedAspectAllowed, requestEnhancedFallback } from '@rotp/game-core';
 import { hostDrawnHud } from '@rotp/features';
 import { notifySettingsParent } from './notify-settings-parent';
@@ -10,6 +10,7 @@ import { warnRestartNeeded } from './warn-restart-needed';
 import type { SettingsEffectDeps } from './settings-effects.type';
 
 const applySettingsSideEffects = (patch: Partial<GameSettings>, next: GameSettings, deps: SettingsEffectDeps): void => {
+  pushHapticChoice(next);
   notifySettingsParent(patch, next, deps);
   syncStoresForPatch(patch, next);
 

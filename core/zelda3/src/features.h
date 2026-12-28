@@ -299,6 +299,9 @@ enum {
   // one and a half times, 2 is double. Only the player's own walking is scaled.
   kFeatures4_WalkSpeedShift          = 15,
   kFeatures4_WalkSpeedMask           = 98304,
+  // A room change that brings other enemy sheets does not keep the old room's enemies on screen
+  // (core/game-hooks/room_sprite_clear.c). Bits 17 and 18 belong to hooks that name their own bit.
+  kFeatures4_ClearOldRoomEnemies     = 1u << 19,
 };
 
 // Enum values for kRam_Features5 — randomizer capacity extras. Same contract as word 4: every bit is a

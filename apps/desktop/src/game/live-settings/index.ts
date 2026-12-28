@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
 export { LIVE_SETTINGS, liveSettingsNow, primeLiveSettings, reassertFeatureFlags, reassertGateWord3 } from '@rotp/game-core';
+export { pushHapticChoice } from './push-haptic-choice';
 export { pushLiveSettings } from './push-live-settings';
 export { reassertLiveFlagsAfterLoad } from './reassert-live-flags-after-load';

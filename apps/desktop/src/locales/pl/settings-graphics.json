@@ -25,6 +25,8 @@
   "section.enhancements-indoor.title": "Wnętrza / lochy",
   "hide-space-beyond-walls.label": "Ukryj przestrzeń za ścianami",
   "hide-space-beyond-walls.description": "Zaciemnia przestrzeń za ścianami domu, jaskini lub sanktuarium. Sam pokój i lochy pozostają bez zmian",
+  "clear-old-room-enemies.label": "Usuwaj wrogów między salami",
+  "clear-old-room-enemies.description": "Gdy następna sala używa innych obrazków wrogów, wrogowie z opuszczanej sali znikają, zanim widok się przewinie. W oryginalnej grze mogą zmienić się w pomieszane bloki",
   "section.appearance.title": "Wygląd",
   "link-sprite.label": "Sprite gracza",
   "link-sprite.description": "Wybierz własny sprite gracza z biblioteki."

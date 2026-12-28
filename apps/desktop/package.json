@@ -130,7 +130,7 @@
     "vitest": "catalog:"
   },
   "brock": {
-    "version": "0.127.1",
+    "version": "0.128.0",
     "tessera": "0.142.0"
   },
   "portKit": {

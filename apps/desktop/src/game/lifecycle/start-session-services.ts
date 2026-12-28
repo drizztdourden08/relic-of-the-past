@@ -6,7 +6,7 @@ import { useDialogStore } from '../../stores/dialog-store';
 import { useGameUIStore } from '../../stores/game-ui-store';
 import { saveOnQuit, startAutoSave } from '../auto-save';
 import { deliveryQueue } from '../delivery-queue';
-import { initDialogBridge, initTransitionEventsBridge, DEFAULT_SETTINGS, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
+import { initDialogBridge, initTransitionEventsBridge, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
 import { startHostSubscriptions } from '../host-subscriptions';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { startSession } from '../session-tracker';
@@ -31,7 +31,7 @@ const startSessionServices = (): void => {
   inputMgr.setWasmBridge(setInput);
   inputMgr.start();
   initTrackerBridge();
-  initHapticBridge(DEFAULT_SETTINGS.haptics);
+  initHapticBridge();
   initTransitionEventsBridge();
   getPlatform().device.keepAwake();
   lifecycleState.appPauseUnsub = getPlatform().device.onAppPause(() => { void saveOnQuit(); });
