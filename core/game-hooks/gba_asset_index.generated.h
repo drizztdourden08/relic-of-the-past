@@ -43,7 +43,7 @@ enum {
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
   kGbaAssetTextPortEu,  // kGbaAlttpTextPortEu: Dialogue re-encoded for the second text format, commands kept, one entry per message.
   kGbaAssetGatekeeper,  // kGbaPalaceGatekeeper: The dungeon's gatekeeper: entity type, eight property bytes, x nudge, price, part count, four message words, then five bytes per drawn part.
-  kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none.
+  kGbaAssetNameCards,  // kGbaAlttpNameCards: Dialogue entry of the name card per palace index, 0xffff for none, then the entry of the extra dungeon.
   kGbaAssetRiddleQuest,  // kGbaAlttpRiddleQuest: Riddle quest tables: riddle text words, answer sprite types, catch prompt text words.
   kGbaAlttpAssetCount,
 };

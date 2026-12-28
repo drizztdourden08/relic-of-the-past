@@ -7710,6 +7710,8 @@ void SpritePrep_Shopkeeper(int k) {  // 868bf1
 }
 
 void SpritePrep_Storyteller(int k) {  // 868c9e
+  if (GbaAlttp_GatekeeperPrep(k))
+    return;
   static const uint8 kStoryTellerRooms[5] = {0xe, 0xe, 0x12, 0x1a, 0x14};
   int r = FindInByteArray(kStoryTellerRooms, BYTE(dungeon_room_index), 5);
   if (r == 0 && sprite_x_hi[k] & 1)
@@ -9738,6 +9740,8 @@ void Sprite_TransmuteToBomb(int k) {  // 86ad50
 }
 
 void Sprite_28_DarkWorldHintNPC(int k) {  // 86ad6f
+  if (GbaAlttp_GatekeeperMain(k))
+    return;
   StoryTeller_1_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;

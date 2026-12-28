@@ -21,6 +21,7 @@ export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';
 export {
   extractGatekeeper,
   extractNameCards,
+  extractPalaceNameCard,
   extractRiddleQuest,
 } from './quest-source';
 export type { GbaPalaceGatekeeper, GbaRiddleQuest, GbaSpritePart } from './quest-source';

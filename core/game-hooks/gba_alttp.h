@@ -87,4 +87,16 @@ void GbaAlttp_ApplyPyramidEntrance();
 // cells that opening draws. The position table still decides where anything actually opens.
 bool GbaAlttp_IsExtraEntranceTilePair(uint16 lower_left, uint16 lower_right);
 
+// Dialogue the base game has no entry for is served from the second cartridge's own text. A
+// request the base set answers, and every request without the extra dungeon, is left alone.
+void GbaAlttp_ServeDialogueText(MemBlk *text);
+
+// The extra dungeon's gatekeeper takes over the story seller's two routines inside that
+// dungeon. Each returns false, having done nothing, everywhere else.
+bool GbaAlttp_GatekeeperPrep(int k);
+bool GbaAlttp_GatekeeperMain(int k);
+
+// Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
+void GbaAlttp_ShowNameCard(void);
+
 #endif
