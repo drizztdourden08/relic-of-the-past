@@ -5,6 +5,10 @@ const POLISH_HINTS: HintTexts = {
   place: ['{place}. W środku: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, dwie skrzynie na zachodzie: {first} i {second}.', '{dungeon}, na zachodzie: {first}, {second}.'],
   item: ['{item}. Kryjówka: {place}.', '{item}: {place}.'],
+  owned: '{item} dla {player}',
+  ownedAlone: 'przedmiot dla {player}',
+  far: ['{item}. Kryjówka w świecie {player}: {place}.', '{item}: {place}, świat {player}.'],
+  farAlone: ['{item}. Kryjówka: świat {player}.'],
   sign: {
     on: ['Telepatyczne płyty czasem mają dla ciebie wskazówkę.'],
     full: ['Każda telepatyczna płyta ma dla ciebie wskazówkę.'],

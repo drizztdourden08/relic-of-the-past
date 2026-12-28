@@ -8,6 +8,10 @@ const FRENCH_HINTS: HintTexts = {
     '{dungeon}, à l\'ouest: {first}, {second}.',
   ],
   item: ['{item}. Cachette: {place}.', '{item}: {place}.'],
+  owned: '{item} pour {player}',
+  ownedAlone: 'un objet pour {player}',
+  far: ['{item}. Cachette chez {player}: {place}.', '{item}: {place}, chez {player}.'],
+  farAlone: ['{item}. Cachette: chez {player}.'],
   sign: {
     on: ['Les dalles télépathiques ont parfois un indice pour toi.'],
     full: ['Chaque dalle télépathique a un indice pour toi.'],

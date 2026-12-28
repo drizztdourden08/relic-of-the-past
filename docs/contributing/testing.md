@@ -90,7 +90,7 @@ timer triforce_pieces_available triforce_pieces_extra triforce_pieces_mode trifo
 triforce_pieces_required turtle_rock_medallion
 ```
 
-Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`). One option of the app works in local seeds only: `hints`, which is `off` in every online seed.
+Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`). Every option of the app works in an online seed. With `hints` on or full the slot data also holds `telepathic_hints`, the 21 hint lines the world wrote after the fill (`integrations/archipelago/README.md` lists the fields); the app reads them into the placement (`parseTelepathicHints`, `onlineHintsOf`), and a slot without the key keeps the game's own text.
 
 A randomizer change works the same in a local seed, in an Archipelago room and in an Archipelia room. An option that draws something from the seed (`flute_dig_spot`, `digging_game_shuffle`) sends only its own value and the `seed`. The app draws the result from those two on both sides, through `seedTwistsOf` (`packages/randomizer/src/world/seed-twists/`).
 

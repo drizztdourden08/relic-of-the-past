@@ -5,6 +5,10 @@ const ITALIAN_HINTS: HintTexts = {
   place: ['{place}. Contenuto: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, i due forzieri a ovest: {first} e {second}.', '{dungeon}, a ovest: {first}, {second}.'],
   item: ['{item}. Nascondiglio: {place}.', '{item}: {place}.'],
+  owned: '{item} per {player}',
+  ownedAlone: 'un oggetto per {player}',
+  far: ['{item}. Nascondiglio nel mondo di {player}: {place}.', '{item}: {place}, mondo di {player}.'],
+  farAlone: ['{item}. Nascondiglio: il mondo di {player}.'],
   sign: {
     on: ['Le lastre telepatiche a volte hanno un indizio per te.'],
     full: ['Ogni lastra telepatica ha un indizio per te.'],

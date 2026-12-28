@@ -32,6 +32,8 @@ The data folder, the manifest and the build output are generated and gitignored.
 | Rule trees, locations, regions, items, options | the package (`data/*.json`), the same for every player |
 | Which locations exist, the pool, locked spots, readings, seed values | the player file, `pre_rolled.world` |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
+| The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |
+| The telepathic hints themselves, with the real placement | the package (`hints.py`), written after the fill into the slot data as `telepathic_hints` |
 
 The app writes the player file (`renderPlayerYaml` in `packages/randomizer/src/archipelago/player-yaml/`)
 from the profile's options and seed. The world model under `pre_rolled.world` is built from the
@@ -118,8 +120,32 @@ Every option of the app is in this file. A randomizer change must work the same 
 an Archipelago room and in an Archipelia room, so no option is held back. An option that draws
 something from the seed (`flute_dig_spot`, `digging_game_shuffle`) needs no Python: its value and
 `seed_text` go out in the slot data as `options` and `seed`, and the app draws the result from them
-with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). When a row is added
-or changed, raise `AP_WORLD_VERSION`: the app refuses slot data of another world version.
+with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). An option whose
+result depends on where the items of every world ended up (`hints`) has a part in Python: the app
+sends the plan in `pre_rolled`, and the package fills it in after the fill (see the telepathic hints
+below). When a row is added or changed, raise `AP_WORLD_VERSION`: the app refuses slot data of
+another world version.
+
+### The telepathic hints in the slot data
+
+With `hints` on or full, `fill_slot_data` adds `telepathic_hints`: 21 entries, one per telepathic
+tile, storyteller and the tree (20), and one for the sign that announces the hints. With `hints` off
+the key is absent and the game keeps its own text. Each entry has `message_id`, the game message it
+replaces, and a `kind`:
+
+| `kind` | Fields | What the game says |
+|---|---|---|
+| `place` | `location` (a key of this world), `item`, and `player` and `game` when the item is another slot's | what sits in an awkward place of this world |
+| `pair` | `locations` (two keys), `items` (two of `item`, `player`, `game`) | the two west chests of one dungeon |
+| `item` | `item`, `location` (the Archipelago name), `key` when the place is in this world, else `player` and `game` of the world that holds it | where a hinted item of this slot is |
+| `filler` | `line` | one of the ten joke lines |
+| `sign` | `mode` | that the tiles hold hints |
+
+Item and location names are the Archipelago names, unchanged. The list is drawn with a generator
+seeded from the multiworld seed, the slot and `seed_text`, so a rerun of the same seed writes the same
+list. Nothing of it is printed, logged or written to the spoiler: it exists in the slot data only,
+which the server hands to the slot's own client. The app hides the other players' names in these
+lines while Streamer Mode is on.
 
 ### game.json
 

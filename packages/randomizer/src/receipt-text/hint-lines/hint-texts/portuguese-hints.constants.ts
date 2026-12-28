@@ -5,6 +5,10 @@ const PORTUGUESE_HINTS: HintTexts = {
   place: ['{place}. Conteúdo: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, os dois baús do oeste: {first} e {second}.', '{dungeon}, a oeste: {first}, {second}.'],
   item: ['{item}. Esconderijo: {place}.', '{item}: {place}.'],
+  owned: '{item} para {player}',
+  ownedAlone: 'um item para {player}',
+  far: ['{item}. Esconderijo no mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  farAlone: ['{item}. Esconderijo: o mundo de {player}.'],
   sign: {
     on: ['As placas telepáticas às vezes têm uma pista para você.'],
     full: ['Cada placa telepática tem uma pista para você.'],

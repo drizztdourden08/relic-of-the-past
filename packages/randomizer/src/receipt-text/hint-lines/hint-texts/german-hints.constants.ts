@@ -5,6 +5,10 @@ const GERMAN_HINTS: HintTexts = {
   place: ['{place}. Inhalt: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, die zwei Truhen im Westen: {first} und {second}.', '{dungeon}, im Westen: {first}, {second}.'],
   item: ['{item}. Fundort: {place}.', '{item}: {place}.'],
+  owned: '{item} für {player}',
+  ownedAlone: 'ein Gegenstand für {player}',
+  far: ['{item}. Fundort: {place}. Frag {player}.', '{item}: {place}. Frag {player}.'],
+  farAlone: ['{item}: Frag {player}.'],
   sign: {
     on: ['Die Telepathie-Platten haben manchmal einen Hinweis für dich.'],
     full: ['Jede Telepathie-Platte hat einen Hinweis für dich.'],

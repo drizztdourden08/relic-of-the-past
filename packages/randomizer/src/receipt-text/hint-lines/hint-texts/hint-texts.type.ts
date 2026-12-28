@@ -5,6 +5,10 @@ interface HintTexts {
   place: Lines;
   pair: Lines;
   item: Lines;
+  owned: string;
+  ownedAlone: string;
+  far: Lines;
+  farAlone: Lines;
   sign: Readonly<Record<'on' | 'full', Lines>>;
   fillers: readonly Lines[];
 }

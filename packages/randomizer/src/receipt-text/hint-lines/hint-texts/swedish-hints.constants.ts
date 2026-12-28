@@ -5,6 +5,10 @@ const SWEDISH_HINTS: HintTexts = {
   place: ['{place}. Innehåll: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, de två kistorna i väster: {first} och {second}.', '{dungeon}, i väster: {first}, {second}.'],
   item: ['{item}. Gömställe: {place}.', '{item}: {place}.'],
+  owned: '{item} till {player}',
+  ownedAlone: 'ett föremål till {player}',
+  far: ['{item}. Gömställe hos {player}: {place}.', '{item}: {place}, hos {player}.'],
+  farAlone: ['{item}. Gömställe: hos {player}.'],
   sign: {
     on: ['De telepatiska plattorna har ibland en ledtråd åt dig.'],
     full: ['Varje telepatisk platta har en ledtråd åt dig.'],

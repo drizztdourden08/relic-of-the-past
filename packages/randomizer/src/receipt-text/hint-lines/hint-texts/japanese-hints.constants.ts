@@ -5,6 +5,10 @@ const JAPANESE_HINTS: HintTexts = {
   place: ['{place}に {item}が ある。', '{place}に {item}。'],
   pair: ['{dungeon}の にしの 箱 2つに {first}と {second}が ある。', '{dungeon} にしの 箱 {first}と {second}。'],
   item: ['{item}の ばしょは {place}。', '{item}は {place}。'],
+  owned: '{player}の {item}',
+  ownedAlone: '{player}の アイテム',
+  far: ['{item}の ばしょは {player}の せかいの {place}。', '{item}は {player}の {place}。'],
+  farAlone: ['{item}は {player}の せかいに ある。'],
   sign: {
     on: ['テレパシーの かべが ヒントを くれる ことが ある。'],
     full: ['テレパシーの かべは みな ヒントを くれる。'],

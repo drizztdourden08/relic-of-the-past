@@ -9,10 +9,23 @@ type HintsMode = 'off' | 'on' | 'full';
 
 type HintPair = readonly [first: CheckId, second: CheckId];
 
-type HintContent =
+interface HintForeignItem {
+  item: string;
+  player?: string;
+  game?: string;
+}
+
+type HintForeignPair = readonly [first: HintForeignItem | undefined, second: HintForeignItem | undefined];
+
+type AwkwardHint =
   | { kind: 'place'; location: LocationKey }
-  | { kind: 'pair'; locations: HintPair }
+  | { kind: 'pair'; locations: HintPair };
+
+type HintContent =
+  | { kind: 'place'; location: LocationKey; foreign?: HintForeignItem }
+  | { kind: 'pair'; locations: HintPair; foreign?: HintForeignPair }
   | { kind: 'item'; location: LocationKey }
+  | { kind: 'far'; item: string; place: string; player?: string }
   | { kind: 'filler'; line: number }
   | { kind: 'sign'; mode: Exclude<HintsMode, 'off'> };
 
@@ -25,4 +38,26 @@ interface HintSources {
   locations: Readonly<Record<LocationKey, ItemKey>>;
 }
 
-export type { HintContent, HintPair, HintSources, HintsMode, TelepathicHint };
+interface HintPlan {
+  mode: Exclude<HintsMode, 'off'>;
+  spots: readonly number[];
+  sign: number;
+  awkward: readonly AwkwardHint[];
+  itemCount: number;
+  items: readonly ItemKey[];
+  fillers: readonly number[];
+}
+
+interface HintPlanSources {
+  seed: string;
+  snapshot: RandomizerOptionsSnapshot;
+  fillWorld: FillWorld;
+  itemUniverse: readonly ItemKey[];
+}
+
+type ShownPlayerOf = (player: string) => string | undefined;
+
+export type {
+  AwkwardHint, HintContent, HintForeignItem, HintForeignPair, HintPair, HintPlan, HintPlanSources, HintSources, HintsMode,
+  ShownPlayerOf, TelepathicHint,
+};

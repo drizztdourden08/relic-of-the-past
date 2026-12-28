@@ -43,8 +43,8 @@ const armSessionFromPlacement = async (
   const plan = withForeignIcons(buildPhysicalPlan(placement), hooks.foreignIconIdOf);
   logPlanSummary(plan, tag);
   if (plan.errors.length > 0) return refuseSession(plan, tag);
-  const { foreignItemOf, voice } = hooks;
-  const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, voice });
+  const { foreignItemOf, shownPlayerOf, voice } = hooks;
+  const receiptTexts = startSessionReceiptTexts(plan, placement, tag, { foreignItemOf, shownPlayerOf, voice });
   const { messageIdOf } = receiptTexts;
   if (receiptTexts.composed) {
     log.randomizer(`${tag} Receipt text: contextual message lines composed and armed, following the tracker`);

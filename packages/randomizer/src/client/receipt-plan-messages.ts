@@ -89,7 +89,7 @@ const buildPlanReceiptTexts = (
   const pondDemandLines = appendPondDemandLines(placement, lines, voice);
   return {
     lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines,
-    hintLines: appendHintLines(placement, lines, voice),
+    hintLines: appendHintLines(placement, lines, sources),
   };
 };
 

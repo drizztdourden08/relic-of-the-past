@@ -5,6 +5,10 @@ const SPANISH_HINTS: HintTexts = {
   place: ['{place}. Contenido: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, los dos cofres del oeste: {first} y {second}.', '{dungeon}, al oeste: {first}, {second}.'],
   item: ['{item}. Escondite: {place}.', '{item}: {place}.'],
+  owned: '{item} para {player}',
+  ownedAlone: 'un objeto para {player}',
+  far: ['{item}. Escondite en el mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  farAlone: ['{item}. Escondite: el mundo de {player}.'],
   sign: {
     on: ['Las losas telepáticas a veces guardan una pista para ti.'],
     full: ['Cada losa telepática guarda una pista para ti.'],

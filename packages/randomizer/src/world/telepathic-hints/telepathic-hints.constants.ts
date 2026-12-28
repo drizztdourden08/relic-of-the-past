@@ -25,6 +25,8 @@ const AWKWARD_CHECKS: readonly (CheckId | HintPair)[] = [
   'check-137', 'check-119', 'check-178', 'check-197', 'check-254', 'check-040', 'check-046', 'check-074',
 ];
 
+const HINT_PAIRS: readonly HintPair[] = AWKWARD_CHECKS.filter((place): place is HintPair => typeof place !== 'string');
+
 const AWKWARD_HINT_COUNT = 5;
 
 const ITEM_HINT_COUNT: Readonly<Record<Exclude<HintsMode, 'off'>, number>> = { on: 8, full: HINT_MESSAGE_IDS.length };
@@ -37,5 +39,5 @@ const HINTED_KEY_MODES: ReadonlySet<DungeonItemMode> = new Set<DungeonItemMode>(
 
 export {
   AWKWARD_CHECKS, AWKWARD_HINT_COUNT, DEFAULT_HINTS, FILLER_LINE_COUNT, HINTED_KEY_MODES, HINTS_KEY, HINT_MESSAGE_IDS,
-  HINT_SIGN_MESSAGE_ID, ITEM_HINT_COUNT,
+  HINT_PAIRS, HINT_SIGN_MESSAGE_ID, ITEM_HINT_COUNT,
 };
