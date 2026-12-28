@@ -26,7 +26,7 @@ const goHome = (run: DropRun, { facing, layer }: TeleportReport, home: Point): S
 const fetchByPlace = async (run: DropRun, item: DropCase): Promise<Stranding | null> => {
   const { core, live, watch } = run;
   const before = devTeleport.playState(core);
-  const home = homeSpot(live, before.world);
+  const home = homeSpot(core, live, before.world);
   const flags = dropKeepingFlags(item.drop.floor);
   const spot = home && placeSpot(run, item.drop, flags);
   if (!home || !spot) {
@@ -38,7 +38,7 @@ const fetchByPlace = async (run: DropRun, item: DropCase): Promise<Stranding | n
   watch.look();
   item.reason = item.fate === 'ground' ? await waitForPickup(run, item) : undefined;
   const there = devTeleport.playState(core);
-  if (there.layer === before.layer && canWalkBack(live, there.world, home)) return null;
+  if (there.layer === before.layer && canWalkBack(core, live, home)) return null;
   return goHome(run, before, home);
 };
 

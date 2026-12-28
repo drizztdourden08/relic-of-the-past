@@ -24,7 +24,10 @@ const listItemsTool = defineMcpTool({
     + 'side, sold (steps bought), item and price of the offer on the shelf now (item null when sold out) and the live '
     + 'position; stand touching it and press A to buy. A fairy pond carries pond: the rung, item and what it asks for. '
     + 'chests are the chests of the room with their live opened state. floor tells the upper from the lower floor of a '
-    + 'room; reachable is only known for the upper one. A pot or a bush with no check behind it is not listed. '
+    + 'room; reachable says whether Link walks to it now, on either floor. When he does not, inTheWay names what is between, '
+    + 'in order: bush, pot, light-rock, push-block, bombable wall, shutter and so on, with position, needs (the item) and opens. '
+    + 'The Digging Game carries dig: gameOn, digs made, prizeOut and the spots dug. '
+    + 'hiddenUntil is on a chest the room has not shown yet and says what shows it. A pot or a bush with no check behind it is not listed. '
     + 'playNote says why the lists can be wrong when the game is not in normal play. rotp_collect_items gathers the '
     + 'drops; rotp_teleport with check stands Link in front of a chest on this screen.',
   readOnly: true,
