@@ -104,6 +104,12 @@ void GbaAlttp_SwordFrameEnd(void);
 bool GbaAlttp_DrawSwordPanel(uint16 *box);
 /* Keeps that panel's tiles and colours while the item menu is open. */
 void GbaAlttp_MenuPartsFrameEnd(void);
+/* Makes room beside the heart pieces for the riddle quest's basket. Nothing without a basket. */
+void GbaAlttp_DrawBasketPlace(uint16 *box);
+/* Puts the basket's sprites behind that room while the item menu is open. */
+void GbaAlttp_BasketFrameEnd(void);
+/* Puts the basket's tiles and colours in, after the engine's own uploads of the frame. */
+void GbaAlttp_BasketTilesUploaded(void);
 /* Runs the prize tag of a boss room of this dungeon. False outside the dungeon. */
 bool GbaAlttp_RunPrizeTag(int k);
 /* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */

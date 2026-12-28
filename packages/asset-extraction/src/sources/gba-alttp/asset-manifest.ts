@@ -60,6 +60,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpHurricaneSpin', description: 'The sword technique the riddle quest teaches: last climbing charge count, chime count, sparkle frame mask, release count, first and last step that take the button, restart step, sword frames, three magic costs, four pushes by facing, straight and diagonal speed, slowed speed on the ground and on stairs.' },
   { name: 'kGbaAlttpCarvings', description: "The riddle quest's carvings: record (room word, eight property bytes, three riddle thresholds, three x and y offsets, wood palette, first wood colour), wood colour words, then per look and carving its palette, part count, five bytes per part and its tiles (tile number then 32 bytes each)." },
   { name: 'kGbaPalaceMenuParts', description: 'The item menu\'s panel of the Four Sword in the dungeon: its title\'s six tiles and the sword\'s four, as 2bpp tiles (sheet 0x0827C5CC), then three colours of the last sword (0x083BF7DA).' },
+  { name: 'kGbaAlttpBasketPanel', description: "The riddle quest's basket in the item menu: its sixteen colours (0x083BF818), then per content a picture of four by four tiles, 32 bytes each (contents 0x0816BBE0)." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

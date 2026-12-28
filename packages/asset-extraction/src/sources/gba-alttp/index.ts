@@ -36,6 +36,7 @@ export { extractShieldShop } from './shop-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export type { GbaAlttpTextMessage, PortTextFormat } from './text-source';
 export {
+  extractBasketPanel,
   extractCarvings,
   extractGatekeeper,
   extractHurricaneSpin,

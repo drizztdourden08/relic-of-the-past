@@ -89,7 +89,12 @@ interface GbaCarvings {
   pictures: GbaCarvingPicture[];
 }
 
+interface GbaBasketPanel {
+  colours: Buffer;
+  pictures: Buffer[];
+}
+
 export type {
-  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
+  GbaBasketPanel, GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
   GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
 };
