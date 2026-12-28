@@ -11360,6 +11360,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.buttons.cancel-join': Record<never, never>;
     'wizards:profile.buttons.create': Record<never, never>;
     'wizards:profile.none': Record<never, never>;
+    'wizards:profile.palace.label': Record<never, never>;
+    'wizards:profile.palace.description': Record<never, never>;
+    'wizards:profile.palace.no-rom': Record<never, never>;
+    'wizards:profile.palace.no-experimental': Record<never, never>;
+    'wizards:profile.palace.vanilla': Record<never, never>;
     'wizards:profile.preset.enhanced': Record<never, never>;
     'wizards:profile.preset.vanilla': Record<never, never>;
     'wizards:profile.problem.join-cancelled': Record<never, never>;
@@ -11375,6 +11380,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'wizards:profile.rows.language': Record<never, never>;
     'wizards:profile.rows.msu': Record<never, never>;
     'wizards:profile.rows.name': Record<never, never>;
+    'wizards:profile.rows.palace': Record<never, never>;
     'wizards:profile.rows.preset': Record<never, never>;
     'wizards:profile.rows.rom': Record<never, never>;
     'wizards:profile.steps.profile': Record<never, never>;

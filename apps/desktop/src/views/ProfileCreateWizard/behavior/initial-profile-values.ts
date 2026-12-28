@@ -9,6 +9,7 @@ const initialProfileValues = (modules: readonly ProfileWizardStepDef[]): Profile
   preset: 'enhanced',
   language: '',
   msuPack: '',
+  palace: false,
   ...wizardInitialSlices(modules),
 });
 
