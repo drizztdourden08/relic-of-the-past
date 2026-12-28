@@ -125,27 +125,41 @@ static void DrawGlyph(const uint8 *glyph, int pen, int width) {
   DrawTile(glyph + 3 * kTileBytes, line + kBottomHalfOffset, pen + kHalfWidth, width - kHalfWidth);
 }
 
-// VWF_RenderSingle: the whole draw for a Japanese glyph. False leaves the vanilla draw to run.
-bool GameHook_DialogWideGlyph(int c) {
-  if (!JapaneseOn()) return false;
-  if (c != kSpaceGlyph) sound_effect_2 = kSoundBlip;
+// The whole draw of the wide glyph |glyph| of |font|. |c| is the letter the text holds for it, which
+// is what the host's mirror of the box is told.
+static void DrawWide(int c, int glyph, MemBlk font) {
+  if (glyph != kSpaceGlyph) sound_effect_2 = kSoundBlip;
   vwf_line_speed_cur = vwf_line_speed;
   if (vwf_flag_next_line) {
     vwf_line_ptr = kRenderPos[vwf_curline >> 1];
     vwf_var1 = kLinePositions[vwf_curline >> 1];
     vwf_flag_next_line = 0;
   }
-  MemBlk sheet = FindIndexInMemblk(g_zenv.dialogue_font_blk, 0);
-  MemBlk widths = FindIndexInMemblk(g_zenv.dialogue_font_blk, 1);
-  bool known = c >= 0 && c < kGlyphCount && widths.ptr != NULL && (size_t)c < widths.size;
-  uint8 width = known ? widths.ptr[c] : kMaxWidth;
+  MemBlk sheet = FindIndexInMemblk(font, 0);
+  MemBlk widths = FindIndexInMemblk(font, 1);
+  bool known = glyph >= 0 && glyph < kGlyphCount && widths.ptr != NULL && (size_t)glyph < widths.size;
+  uint8 width = known ? widths.ptr[glyph] : kMaxWidth;
   if (width > kMaxWidth) width = kMaxWidth;
   GameHook_DialogGlyph((uint16)c, vwf_curline >> 1, vwf_arr[vwf_var1], width);
   int i = vwf_var1++;
   uint8 pen = vwf_arr[i];
   vwf_arr[i + 1] = (uint8)(pen + width);
-  if (known && sheet.ptr != NULL && sheet.size >= (size_t)(c + 1) * kGlyphBytes && pen + width <= kLineWidthPx)
-    DrawGlyph(sheet.ptr + c * kGlyphBytes, pen, width);
+  if (known && sheet.ptr != NULL && sheet.size >= (size_t)(glyph + 1) * kGlyphBytes && pen + width <= kLineWidthPx)
+    DrawGlyph(sheet.ptr + glyph * kGlyphBytes, pen, width);
   GameHook_DialogGlyphDrawn();
+}
+
+// VWF_RenderSingle: the whole draw for a Japanese glyph, and for a letter of a Hylian text that the
+// cut content option shows with the Japanese font (cut_hylian_glyphs.c). False leaves the vanilla
+// draw to run.
+bool GameHook_DialogWideGlyph(int c) {
+  if (JapaneseOn()) {
+    DrawWide(c, c, g_zenv.dialogue_font_blk);
+    return true;
+  }
+  MemBlk font;
+  int glyph = CutHylian_Glyph(c, &font);
+  if (glyph < 0) return false;
+  DrawWide(c, glyph, font);
   return true;
 }
