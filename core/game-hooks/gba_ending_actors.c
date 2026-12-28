@@ -27,14 +27,21 @@ enum {
 
 typedef struct Belongings {
   uint16 rupees_goal, rupees;
-  uint8 bombs, arrows, shield, health, damage, hearts;
+  uint8 bombs, arrows, shield, health, damage, hearts, knocked, helpless;
 } Belongings;
 
 static Belongings Keep(void) {
   return (Belongings){
     link_rupees_goal, link_rupees_actual, link_item_bombs, link_num_arrows,
     link_shield_type, link_health_current, link_give_damage, link_hearts_filler,
+    link_auxiliary_state, link_incapacitated_timer,
   };
+}
+
+// A hit knocks the player back, and until the player's own code ends that nobody else can hit. That
+// code does not run in a scene, so each of the cast meets a player who stands free.
+static void StandFree(void) {
+  link_auxiliary_state = link_incapacitated_timer = 0;
 }
 
 static void GiveBack(const Belongings *kept) {
@@ -42,6 +49,7 @@ static void GiveBack(const Belongings *kept) {
   link_item_bombs = kept->bombs, link_num_arrows = kept->arrows;
   link_shield_type = kept->shield, link_health_current = kept->health;
   link_give_damage = kept->damage, link_hearts_filler = kept->hearts;
+  link_auxiliary_state = kept->knocked, link_incapacitated_timer = kept->helpless;
 }
 
 // There is always something to steal in the scene, whatever the player owns.
@@ -135,6 +143,7 @@ static void Run(int k) {
 
 void GbaEndingActor_Run(int k) {
   Belongings kept = Keep();
+  StandFree();
   Run(k);
   GiveBack(&kept);
 }

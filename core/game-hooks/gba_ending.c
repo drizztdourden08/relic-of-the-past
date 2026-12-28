@@ -54,7 +54,7 @@ bool GbaAlttp_Ending_PlaysAfterWin(void) {
   return IsOn() && !GrantSeamOpen();
 }
 
-/** Leave the fight for the first scene, as the cartridge does once its screen has gone dark. */
+/** Leave the fight for the first scene once the screen has gone dark. */
 void GbaAlttp_Ending_Start(void) {
   main_module_index = kEndingCreditsModule;
   submodule_index = kEndingFirstSubmodule;
@@ -119,8 +119,7 @@ static void ScrollOutdoors(int scene, bool moving) {
   Credits_OperateScrollingAndTileMap();
 }
 
-// The floor of two boss rooms slides under the fight; the cartridge runs the room's own layer
-// routine for them (its play routine at 0x080B87E8).
+// Two boss rooms have a sliding floor: the room's own layer routine runs for them (0x080B87E8).
 static void ScrollIndoors(int scene, bool moving) {
   if (moving) {
     if (!AtGoal(scene, kEw_TargetY, BG2VOFS_copy2, kEndingViewY, 0, 0xffff))
@@ -135,8 +134,7 @@ static void ScrollIndoors(int scene, bool moving) {
   BG1VOFS_copy2 = BG2VOFS_copy2 + dung_floor_y_offs;
 }
 
-// The cartridge fades its palette in eight steps, one every fourth frame (0x080B8960); on this
-// screen that is two brightness levels a step.
+// The cartridge fades in eight steps, one every fourth frame (0x080B8960): two levels a step here.
 static void Fade(int scene) {
   bool step = (R16 & 3) == 0;
   if (R16 < GbaEnding_Word(scene, kEw_Duration)) {
@@ -176,18 +174,20 @@ static void PlayScene(int scene) {
     BG1HOFS_copy2--;
   }
   Fade(scene);
+  // A boss that bursts asks for the explosion's own sheet half (the cartridge's 0x0812FA28).
+  Graphics_LoadChrHalfSlot();
 }
 
 /**
  * One frame of the ending, called by the credits module before its own table. False hands the
- * frame to the engine: always when the feature is off, and again once the last scene has faded,
- * when the engine's staff roll takes over.
+ * frame to the engine: always in its own credits, and once the last scene has faded, when its staff
+ * roll takes over. That happens at once when the feature is turned off in the middle of a scene.
  */
 bool GbaAlttp_Ending_Run(void) {
-  if (submodule_index < kEndingFirstSubmodule || !IsOn())
+  if (submodule_index < kEndingFirstSubmodule)
     return false;
   int scene = (submodule_index - kEndingFirstSubmodule) >> 1;
-  if (scene >= kEndingScenes) {
+  if (scene >= kEndingScenes || !IsOn()) {
     submodule_index = kEndingStaffRoll;
     subsubmodule_index = 0;
     return false;

@@ -143,6 +143,14 @@ static void SetRoomLayers(void) {
   Dungeon_ResetTorchBackgroundAndPlayer();
 }
 
+// The walls the cast runs into, and the room's corner that sprites with fixed spots count from.
+static void SetRoomGround(void) {
+  Dungeon_LoadCustomTileAttr();
+  Dungeon_LoadAttributeTable();
+  byte_7E0FB1 = dungeon_room_index2 >> 3 & 0xfe;
+  byte_7E0FB0 = (dungeon_room_index2 & 0xf) << 1;
+}
+
 void GbaEnding_LoadDungeon(int scene) {
   EnableForceBlank();
   EraseTileMaps_normal();
@@ -162,6 +170,7 @@ void GbaEnding_LoadDungeon(int scene) {
   palette_sp6r_indoors = 10;
   Dungeon_LoadPalettes();
   SetRoomLayers();
+  SetRoomGround();
   BGMODE_copy = 9;
   INIDISP_copy = 0;
   // The boss is there again for the scene. Only this copy of the room's word changes, not the file.

@@ -15,7 +15,7 @@ enum {
   kAloneSlot = 4,
   kHoldTime = 0x40, kThrowAt = 0x20, kRestTime = 2,
   kSfx_Catch = 0xd, kSfx_Toss = 0xb, kSfx3_Rupee = 0xa,
-  kBombFlag = 4, kRedBomb = 8,
+  kBombFlag = 4, kRedBomb = 2,  // The cartridge names colour row 4, its red one; here that is row 1.
   kKikiThrows = 4,
   kMirrorShield = 3,
 };

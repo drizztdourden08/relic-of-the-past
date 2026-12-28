@@ -52,10 +52,14 @@ static const Script kScripts[kEndingScenes] = {
   {0x178, 0x80, kHasLink | kGarnish | kTidy, kAux1 | kAux2 | kAux4},  // 0x080BD300
 };
 
-void GbaEnding_RunSprite(int k, bool forced) {
+static void MakeCurrent(int k) {
   cur_object_index = k;
   Oam_AllocateFromRegionA(((sprite_flags2[k] & 0x1f) + 1) * 4);
   Sprite_Get16BitCoords(k);
+}
+
+void GbaEnding_RunSprite(int k, bool forced) {
+  MakeCurrent(k);
   if (forced)
     sprite_state[k] = kActive;
   GbaEndingActor_Run(k);
@@ -79,8 +83,10 @@ static void RunMortal(int scene, int k) {
     GbaEnding_RunSprite(k, false);
     GbaEndingScript_After(scene, k);
   } else if (sprite_state[k] == kDying) {
+    MakeCurrent(k);
     SpriteModule_Die(k);
   } else if (sprite_state[k] == kExploding && scene == kLastRoomScene) {
+    MakeCurrent(k);
     sprite_obj_prio[k] |= 0x30;
     SpriteModule_Explode(k);
   } else {
@@ -92,6 +98,21 @@ static void RunMortal(int scene, int k) {
 // before its code runs in play. Nothing else here does it, and a sprite without it is hidden.
 static void SetPriority(int k) {
   sprite_obj_prio[k] = sprite_obj_prio[k] & 0xcf | (sprite_floor[k] ? 0x10 : 0x20);
+}
+
+static uint16 InUse(void) {
+  uint16 slots = 0;
+  for (int k = 15; k >= 0; k--)
+    slots |= (sprite_state[k] != 0) << k;
+  return slots;
+}
+
+// A sprite another one took, such as a stolen rupee or a caught bomb, leaves its slot at once: the
+// loop would wake it again next frame.
+static void Tidy(uint16 before) {
+  for (int k = 15; k >= 0; k--)
+    if (before >> k & 1 && sprite_state[k] == 0)
+      sprite_type[k] = 0;
 }
 
 static void RunOne(int scene, int k, const Script *script) {
@@ -106,10 +127,11 @@ static void RunOne(int scene, int k, const Script *script) {
     RunMortal(scene, k);
     return;
   }
+  uint16 before = InUse() | 1 << k;
   GbaEnding_RunSprite(k, true);
   GbaEndingScript_After(scene, k);
-  if (script->flags & kTidy && sprite_state[k] == 0)
-    sprite_type[k] = 0;
+  if (script->flags & kTidy)
+    Tidy(before);
 }
 
 void GbaEnding_RunSprites(int scene) {
