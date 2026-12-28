@@ -18,6 +18,10 @@ const CONNECT_OPTIONS: { value: LobbyConnect; label: Message }[] = [
   { value: 'manual', label: msg('compounds:lobby-setup.connect.manual') },
 ];
 
+const BASE_CLASS = 'lobby-setup';
+
+const STREAMER_CLASS = `${BASE_CLASS} lobby-setup--streamer`;
+
 const NO_LOBBIES_HINT = msg('compounds:lobby-setup.no-lobbies-hint');
 
 const REMOTE_NEEDS_ADDRESS = msg('compounds:lobby-setup.remote-needs-address');
@@ -70,5 +74,6 @@ const addressSlots = (text: TextOf): PatternSlotConfigs => ({
 });
 
 export {
-  ANY_SEAT, ANY_SEAT_LABEL, CODE_PATTERN, CONNECT_OPTIONS, HOST_PATTERN, IP_PATTERN, LOCATION_OPTIONS, NO_LOBBIES_HINT, REMOTE_NEEDS_ADDRESS, addressLists, addressSlots, codeSlots,
+  ANY_SEAT, ANY_SEAT_LABEL, BASE_CLASS, CODE_PATTERN, CONNECT_OPTIONS, HOST_PATTERN, IP_PATTERN, LOCATION_OPTIONS, NO_LOBBIES_HINT, REMOTE_NEEDS_ADDRESS,
+  STREAMER_CLASS, addressLists, addressSlots, codeSlots,
 };

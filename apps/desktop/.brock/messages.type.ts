@@ -1423,6 +1423,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:export.seedText.description': Record<never, never>;
     'randomizer:export.preRolled.description': Record<never, never>;
     'randomizer:lobby.code.placeholder': Record<never, never>;
+    'randomizer:streamer.hidden': Record<never, never>;
+    'randomizer:streamer.seedHidden': Record<never, never>;
     'brock-app:errors.page': Record<never, never>;
     'brock-app:errors.reload': Record<never, never>;
     'brock-app:errors.home': Record<never, never>;
@@ -2778,6 +2780,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'compounds:lobby-setup.row.closed': Record<never, never>;
     'compounds:lobby-setup.row.no-build': { address: string | number };
     'compounds:lobby-setup.seat': Record<never, never>;
+    'compounds:lobby-setup.seat-number': { number: string | number };
     'compounds:lobby-setup.server-address': Record<never, never>;
     'compounds:mode-badge.aria': { mode: string | number };
     'compounds:mode-badge.randomizer': Record<never, never>;

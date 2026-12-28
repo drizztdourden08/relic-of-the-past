@@ -10,7 +10,7 @@ import { NetworkWarning } from './NetworkWarning';
 import { RefreshButton } from './RefreshButton';
 import { RemoteAddress } from './RemoteAddress';
 
-const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled }: ConnectionSectionProps) => {
+const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled, streamer }: ConnectionSectionProps) => {
   const t = useT();
   const text = useText();
   const mode = connectModeOf(value);
@@ -33,6 +33,7 @@ const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled }
             lobbies={lobbies}
             picked={value.joinToken}
             disabled={disabled}
+            streamer={streamer}
             onPick={(row) => onChange({ joinToken: row.id, lobbyServer: row.address })}
           />
           {access?.blocked && <NetworkWarning onAllow={access.onAllow} />}

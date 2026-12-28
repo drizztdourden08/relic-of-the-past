@@ -13,7 +13,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/brock-core": "^0.127.1",
+    "@drizztdourden08/brock-core": "^0.127.2",
     "js-yaml": "^4.1.1",
     "pngjs": "catalog:"
   },
