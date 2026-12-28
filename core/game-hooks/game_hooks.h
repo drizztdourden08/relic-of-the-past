@@ -110,6 +110,13 @@ bool GameHook_CarriesDarkRoomLight(void);
 // control; a clear field, the dash, stairs, door frames and scripted walks return it untouched.
 uint8 GameHook_WalkSpeed(uint8 vel);
 
+// ─── Old room's enemies (room_sprite_clear.c) ───
+
+// True when the enemies of the room being left must not stay on screen during the room change,
+// because the next room replaces an enemy sheet. Vanilla: false, always kept. False too while
+// kFeatures4_ClearOldRoomEnemies is clear.
+bool GameHook_ClearsOldRoomSprites(void);
+
 // ─── Swordless paths (swordless_paths.c) ───
 //
 // What stands in for a blade when a seed can never hand one over, gated on kRam_Features4
@@ -590,6 +597,8 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 
 // ─── Hints on the telepathic tiles (telepathic_hints.c) ───
 #include "telepathic_hints.h"
+// ─── The digging game's odds and number of digs (digging_game.c) ───
+#include "digging_game.h"
 
 // ─── Receipt grants + contextual receipt messages (receipt_grant.c / receipt_messages.c) ───
 

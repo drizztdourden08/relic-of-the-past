@@ -11,6 +11,7 @@ import type { CapacityPoolCounts, CapacityProfile } from '../capacity/capacity-p
 import type { CapacityBonusSetting } from '../capacity/bonus/capacity-bonus.type';
 import type { PondDemandView } from '../pond/pond-ask.type';
 import type { PondProfiles } from '../pond/pond-profiles.type';
+import type { SeedTwists } from '../seed-twists';
 import type { ProgressiveModeSetting, ProgressiveSetting } from '../progressive/progressive.type';
 import type { RetroBowSetting } from '../retro/retro.type';
 import type { ShopScope } from '../shops/shop-scope.type';
@@ -46,7 +47,7 @@ interface PlacementStats {
   sphereCount: number;
 }
 
-interface Placement {
+interface Placement extends SeedTwists {
   seed: string;
   medallions: {
     mire: MedallionId;
@@ -55,7 +56,6 @@ interface Placement {
   locations: Record<LocationKey, ItemKey>;
   shopPrices: ShopPriceView;
   pondDemands: PondDemandView;
-  fluteDigSpot?: number;
   telepathicHints?: readonly TelepathicHint[];
   spheres: PlacementSphere[];
   stats: PlacementStats;

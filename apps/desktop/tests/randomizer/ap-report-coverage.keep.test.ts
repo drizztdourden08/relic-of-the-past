@@ -1,6 +1,6 @@
 /* @layer tests @kind test */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildOptionsSnapshot, generateFromSnapshot, AP_ITEM_IDS, AP_LOCATION_IDS, ROTP_AP_IDS, checkIdOfLocation } from '@rotp/randomizer';
+import { buildOptionsSnapshot, generateFromSnapshot, AP_ITEM_IDS, AP_LOCATION_IDS, AP_WORLD_VERSION, ROTP_AP_IDS, checkIdOfLocation } from '@rotp/randomizer';
 import { find } from '@rotp/game-data';
 import type { ItemKey, LocationKey, OptionValue } from '@rotp/randomizer';
 import type { CheckId } from '@rotp/game-data';
@@ -89,7 +89,7 @@ const roomOf = (overrides: Record<string, OptionValue>, foreignEvery: number | u
       player: foreignEvery !== undefined && index % foreignEvery === 0 ? OTHER_SLOT : SLOT,
     }));
   const reading = rotpApSlot({
-    worldVersion: '0.1.0', seed: placement.seed, options: snapshot.values, medallions: placement.medallions,
+    worldVersion: AP_WORLD_VERSION, seed: placement.seed, options: snapshot.values, medallions: placement.medallions,
     preRolled: { pondDemands: placement.pondDemands, shopPrices: placement.shopPrices }, deathLink: false,
   });
   if (reading.kind !== 'ok') throw new Error(`slot data: ${reading.kind}`);

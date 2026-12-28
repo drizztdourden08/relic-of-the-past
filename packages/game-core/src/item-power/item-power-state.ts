@@ -5,6 +5,7 @@ const itemPowerState: ItemPowerState = {
   settingsWord: 0,
   wishPondPlanArmed: false,
   fluteDigSpotArmed: false,
+  diggingGameArmed: false,
   telepathicHintsArmed: false,
   gameplayBits: 0,
 };

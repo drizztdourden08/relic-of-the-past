@@ -5,10 +5,12 @@ import { log } from '../../log-bus';
 import { setSettingsStoryGates } from '../story-gates';
 import { applyLiveSettings } from './apply-live-settings';
 import { currentCoreCalls } from './current-core-calls';
+import { pushHapticChoice } from './push-haptic-choice';
 
 const liveSettings = createLiveSettings<GameSettings>({ calls: currentCoreCalls, apply: applyLiveSettings });
 
 const pushLiveSettings = (settings: GameSettings): boolean => {
+  pushHapticChoice(settings);
   setSettingsStoryGates(settings.vanillaSafe);
   try {
     return liveSettings.push(settings);

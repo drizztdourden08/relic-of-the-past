@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { LayoutPlace } from '@app/hud-layout-editing/place-name';
-import type { ShipAddition, ShipRow } from '../../ship-list';
+import type { ShipAddition, ShipRow } from '../../behavior/ship-list.type';
 
 interface ShipFixes {
   needsCopy: boolean;

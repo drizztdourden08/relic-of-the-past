@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useCallback, useState } from 'react';
 import { useInstalledKind } from '@app/hooks/useInstalledKind';
-import { packJournal } from '../NamesPackPage/behavior/pack-journal';
-import { NOTHING_KEPT } from '../NamesPackPage/NamesPackPage.constants';
+import { packJournal } from '../../../NamesPackPage/behavior/pack-journal';
+import { NOTHING_KEPT } from '../../../NamesPackPage/NamesPackPage.constants';
 import type { NamesPackActionsParams } from './names-pack-actions.type';
 import { useNamesPackDelete } from './useNamesPackDelete';
 import { useNamesPackImport } from './useNamesPackImport';

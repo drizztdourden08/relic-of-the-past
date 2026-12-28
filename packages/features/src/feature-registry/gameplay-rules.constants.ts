@@ -21,6 +21,23 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'clearOldRoomEnemies',
+    label: msg('features:feature.clearOldRoomEnemies.label'),
+    description:
+      'A room change replaces the enemy sheets in video memory while the view moves, and the enemies of the room being left stay on screen meanwhile. With this on they are not kept when a sheet is about to change; a change that brings the same sheets keeps them, as the game does. Every indoor room change goes through the same reset, so doors, stairs, holes and warps are all covered. Keeps no state of its own.',
+    userMessage: msg('features:feature.clearOldRoomEnemies.message'),
+    group: 'Quality of life',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFeatures4_ClearOldRoomEnemies',
+    word: 4,
+    bit: 524288,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'walkSpeed',
     label: msg('features:feature.walkSpeed.label'),
     description:

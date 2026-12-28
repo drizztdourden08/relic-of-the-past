@@ -6,8 +6,9 @@
 #include "src/types.h"
 
 // This feature's bit in the WRAM gate word kRam_Features4. The bits below it are listed in
-// features.h; GameHook_ParityMask strips this one under Vanilla Safe.
-enum { kTelepathicHints_Gate = 1u << 18 };
+// features.h, flute_dig_spot.h and digging_game.h (bit 19 is kFeatures4_ClearOldRoomEnemies);
+// GameHook_ParityMask strips this one under Vanilla Safe.
+enum { kTelepathicHints_Gate = 1u << 20 };
 
 // The dialogue line a text box reads for message |index|: the seed's when one is armed for it, else
 // |index| itself (messaging.c, Text_LoadCharacterBuffer).

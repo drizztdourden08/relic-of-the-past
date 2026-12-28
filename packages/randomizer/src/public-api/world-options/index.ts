@@ -17,12 +17,13 @@ export { defaultDifficulty, difficultyOfValues, difficultyValuesOf } from '../..
 export { DIFFICULTY_OPTION_KEYS, HEART_CAP_KEY, difficultyCopiesKeyOf, isDifficultyOptionKey } from '../../world/difficulty/difficulty-option-keys';
 export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEARTS, asCopyMultiplier } from '../../world/difficulty/difficulty';
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
+export { DIGGING_GAME_KEY } from '../../world/digging-game';
+export type { DiggingGameRules } from '../../world/digging-game';
 export { FINAL_FIGHT_SILVER_HITS } from '../../world/final-fight';
 export { FLUTE_DIG_SPOT_KEY } from '../../world/flute-dig-spot';
 export type { OptionDescription } from '../../world/option-description.type';
 export { detailsOf, plainTextOf } from '../../world/option-description';
 export { MEDALLION_OPTION_KEYS, OPTION_GROUPS, baselineValues, optionByKey, optionCatalog, optionText, setExportOptionMessages, setOptionTextResolver } from '../../world/options';
-export { LOCAL_ONLY_OPTION_KEYS } from '../../world/options/local-only-option-keys.constants';
 export { LOCKED_ONLINE_OPTION_KEYS } from '../../world/options/locked-online-option-keys.constants';
 export type { OptionDef, OptionGroup, OptionValue, RandomizerOptionsSnapshot } from '../../world/options.type';
 export { POTION_CAULDRONS, blockedContentNote, blockedContentsOf, potionPriceOverrides, potionPriceStateOfValues, reconcilePotionPrices } from '../../world/potion-price';

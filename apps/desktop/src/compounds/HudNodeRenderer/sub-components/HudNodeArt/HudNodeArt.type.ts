@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { HudElementSpec, HudWordsReader, PlacedNode, Size } from '@rotp/hud';
 import type { StyleScope } from '../../behavior/hud-node-style.type';
-import type { HudMenuDrawing } from '../../hud-menu-drawing.type';
+import type { HudMenuDrawing } from '../../behavior/hud-menu-drawing.type';
 import type { HudNodeContent } from '../../HudNodeRenderer.type';
 
 interface HudNodeArtProps {

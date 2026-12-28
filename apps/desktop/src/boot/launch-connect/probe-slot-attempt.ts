@@ -2,13 +2,14 @@
 import { buildConnectPacket, clientUuid, createBrowserSocket, parseServerPackets, versionOf } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { ApConnectedPacket, ApRoomInfoPacket, ApServerPacket, ArchipelagoSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import { AP_GAME, parseSlotData } from '@rotp/randomizer';
+import { textOf } from '@app/shell/text-bridge';
 import { SLOT_PROBE_MS } from './launch-connect.constants';
 import type { ProbeAttempt, ProbeTarget, SlotProbe } from './slot-probe.type';
 
 const slotDataResult = (packet: ApConnectedPacket): SlotProbe => {
   const parsed = parseSlotData(packet.slot_data);
   if (parsed.kind === 'ok') return { ok: true, slotData: parsed.slotData };
-  if (parsed.kind === 'version') return { ok: false, error: parsed.message };
+  if (parsed.kind === 'version') return { ok: false, error: textOf(parsed.message) };
   return { ok: false, error: 'the slot data is missing or not this world\'s shape' };
 };
 

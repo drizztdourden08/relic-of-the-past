@@ -16,6 +16,7 @@ interface RandomizerOptionChoices {
   shufflePrizes: boolean;
   fluteDigSpot: boolean;
   hints: HintsMode;
+  diggingGame: boolean;
   capacityEnabled: boolean;
   capacity: CapacityProfile;
   capacityProgressive: boolean;

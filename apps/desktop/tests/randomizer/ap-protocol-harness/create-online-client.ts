@@ -40,7 +40,7 @@ const createOnlineClient = (
   core.report = (id) => client.reportCheck(id);
   const lastReason = { text: '' };
   client.onEvent((event) => {
-    if (event.type === 'disconnected') lastReason.text = event.reason;
+    if (event.type === 'disconnected') lastReason.text = typeof event.reason === 'string' ? event.reason : event.reason.key;
     if (event.type === 'connected') lastReason.text = '';
   });
   const connection: OnlineConnection = {

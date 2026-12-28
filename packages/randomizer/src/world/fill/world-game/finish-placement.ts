@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { fluteDigSpotOfSeed } from '../../flute-dig-spot';
+import { seedTwistsOf } from '../../seed-twists';
 import { telepathicHintsOfSeed } from '../../telepathic-hints';
 import { placementStatsOf } from '../placement-stats';
 import { verifiedLocationsOf } from '../verified-locations-of';
@@ -10,7 +10,6 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
   const { fillWorld, shopPrices, shufflePrizes, deliverable } = build;
   const { seed, snapshot } = request;
   const locations = verifiedLocationsOf(fillWorld, sweep);
-  const fluteDigSpot = fluteDigSpotOfSeed(seed, snapshot.values);
   const telepathicHints = telepathicHintsOfSeed({ seed, snapshot, fillWorld, locations });
   return {
     seed,
@@ -18,7 +17,7 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
     locations,
     shopPrices,
     pondDemands: prep.pondDemands,
-    ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
+    ...seedTwistsOf(seed, snapshot.values),
     ...(telepathicHints === undefined ? {} : { telepathicHints }),
     spheres: sweep.spheres,
     stats: placementStatsOf({

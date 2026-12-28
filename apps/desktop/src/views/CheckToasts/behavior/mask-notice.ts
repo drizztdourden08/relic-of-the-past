@@ -7,6 +7,7 @@ const isPlayer = ({ tone }: NoticePart): boolean => tone === 'player';
 
 const withParts = (notice: OnlineNotice, parts: readonly NoticePart[]): OnlineNotice => ({
   kind: notice.kind,
+  lines: [],
   text: parts.map((part) => part.text).join(''),
   parts,
 });

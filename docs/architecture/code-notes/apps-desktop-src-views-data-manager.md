@@ -19,7 +19,7 @@ The duplicate source list leaves installed sets out. An installed set is copied 
 
 `refreshThenSelect` rereads the list first, because after a duplicate or an update the set to show may be one the list has not read yet.
 
-## apps/desktop/src/views/DataManager/sub-components/language-manager/LanguageCreateWizard/
+## apps/desktop/src/views/DataManager/sub-components/LanguageCreateWizard/
 
 Four ways to make a set: extract an official ROM, import a fan-patched ROM, copy an own set, or start blank from a base language. The name of a patched set is typed by the user, because nothing in a patched ROM says reliably what language it carries. The base is one of the five official releases, listed with its ROM name and SHA-1 taken from the asset-extraction hash table. The license and the notes or credits are each typed or dropped as a file, and both are kept as written.
 

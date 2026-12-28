@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
+import { armDiggingGame } from '../digging-game';
 import { armFluteDigSpot } from '../flute-dig-spot';
 import { armReceiptGates } from '../receipt-grants';
 import { armDungeonItemGrants } from '../dungeon-item-grants';
@@ -52,6 +53,7 @@ const armSessionFromPlacement = async (
   }
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
+  armDiggingGame(placement.diggingGame);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);

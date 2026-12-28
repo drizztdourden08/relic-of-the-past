@@ -4,6 +4,7 @@ import type { SessionGate } from '../session-gate-flags';
 
 const FEATURE_FLAGS = {
   extendScreen64:         1,
+  switchLR:               2,
   turnWhileDashing:       4,
   mirrorToDarkworld:      8,
   collectItemsWithSword:  16,
@@ -17,6 +18,7 @@ const FEATURE_FLAGS = {
   miscBugFixes:           4096,
   cancelBirdTravel:       8192,
   gameChangingBugFixes:   16384,
+  switchLRLimit:          32768,
   dimFlashes:             65536,
   disableTelepathy:       131072,
   cameraLockToViewport:   262144,
@@ -71,6 +73,7 @@ const FEATURE_FLAGS_3 = {
 
 const FEATURE_FLAGS_4 = {
   wallmastersStayDefeated: 16384,
+  clearOldRoomEnemies: 524288,
 } as const;
 
 const CHEAT_PERMISSION_BITS =

@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { Message } from '@drizztdourden08/brock-core/i18n';
+import type { Message, Text } from '@drizztdourden08/brock-core/i18n';
 import type { PatternValue } from '@drizztdourden08/tessera/composites';
 import type { LobbyConnect, LobbyDraft, LobbyLocation } from '@app/hooks/randomizer/lobby-setup';
 
@@ -17,7 +17,7 @@ type LobbyLineState =
   | { kind: 'idle' }
   | { kind: 'checking' }
   | { kind: 'ok'; name: string; ap: string; approval: boolean; seats: readonly string[]; open?: { total: number; free: number } }
-  | { kind: 'error'; text: string };
+  | { kind: 'error'; text: Text };
 
 interface LobbyAccess {
   refreshing: boolean;

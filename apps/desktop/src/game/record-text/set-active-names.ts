@@ -5,6 +5,7 @@ import type { ActiveNames } from './record-text.type';
 
 const setActiveNames = (next: ActiveNames): void => {
   activeNamesState.names = next.size === 0 ? NO_NAMES : next;
+  for (const listener of activeNamesState.listeners) listener();
 };
 
 export { setActiveNames };

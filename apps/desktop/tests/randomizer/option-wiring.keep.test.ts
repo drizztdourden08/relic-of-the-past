@@ -13,6 +13,7 @@ const BASE: RandomizerOptionChoices = {
   shufflePrizes: false,
   fluteDigSpot: false,
   hints: 'off',
+  diggingGame: false,
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
   smallKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.smallKey,
   compassShuffle: DEFAULT_DUNGEON_ITEM_SETTING.compass,

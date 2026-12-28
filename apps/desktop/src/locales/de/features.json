@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Du gehst 1,5- oder 2-mal so schnell. Sprint, Schwimmen und der Rest der Welt behalten ihr Tempo. Für Original-Parität auf Normal lassen.",
   "feature.wallmastersStayDefeated.label": "Wallmaster bleiben besiegt",
   "feature.wallmastersStayDefeated.message": "Nach einem besiegten Wallmaster fällt keiner mehr von der Decke, bis du den Raum verlässt. Einer, der wieder nach oben klettert, kommt weiterhin zurück.",
+  "feature.clearOldRoomEnemies.label": "Gegner beim Raumwechsel entfernen",
+  "feature.clearOldRoomEnemies.message": "Nutzt der nächste Raum andere Gegnerbilder, verschwinden die Gegner des verlassenen Raums, bevor das Bild scrollt, und werden so nie zu wirren Blöcken. Nicht im Originalspiel; für Original-Parität aus lassen.",
   "feature.turnWhileDashing.label": "Beim Sprint drehen",
   "feature.turnWhileDashing.message": "Erlaubt, beim Sprint die Richtung zu ändern, statt auf die anfängliche festgelegt zu sein. Ändert das Bewegungsgefühl; für Original-Parität aus lassen.",
   "feature.mirrorToDarkworld.label": "Spiegel-Warp zur Dunklen Welt",
