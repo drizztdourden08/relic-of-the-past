@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
 import type { CheckId } from '@rotp/game-data';
+import type { Rng } from '../../rng';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
 import type { FillWorld } from '../fill/fill-world.type';
@@ -38,12 +39,16 @@ interface HintSources {
   locations: Readonly<Record<LocationKey, ItemKey>>;
 }
 
-interface HintPlan {
+interface HintDraw {
   mode: Exclude<HintsMode, 'off'>;
+  rng: Rng;
   spots: readonly number[];
-  sign: number;
   awkward: readonly AwkwardHint[];
   itemCount: number;
+}
+
+interface HintPlan extends Omit<HintDraw, 'rng'> {
+  sign: number;
   items: readonly ItemKey[];
   fillers: readonly number[];
 }
@@ -58,6 +63,6 @@ interface HintPlanSources {
 type ShownPlayerOf = (player: string) => string | undefined;
 
 export type {
-  AwkwardHint, HintContent, HintForeignItem, HintForeignPair, HintPair, HintPlan, HintPlanSources, HintSources, HintsMode,
+  AwkwardHint, HintContent, HintDraw, HintForeignItem, HintForeignPair, HintPair, HintPlan, HintPlanSources, HintSources, HintsMode,
   ShownPlayerOf, TelepathicHint,
 };
