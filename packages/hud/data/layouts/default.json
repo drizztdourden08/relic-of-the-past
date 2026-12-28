@@ -11,7 +11,8 @@
     "picked": "#00d800",
     "missing": "#8a8684",
     "text": "#f8f8f8",
-    "text-stroke": "rgba(0, 0, 0, 0.6)"
+    "text-stroke": "rgba(0, 0, 0, 0.6)",
+    "name": "#f8d048"
   },
   "parts": {
     "row-label": {
@@ -20,7 +21,7 @@
         "kind": "container",
         "id": "row-label",
         "direction": "row",
-        "size": {"w": {"px": 43.3}, "h": {"px": 20}},
+        "size": {"w": {"px": 34}, "h": {"px": 20}},
         "align": "center",
         "children": [
           {
@@ -29,11 +30,14 @@
             "element": {
               "type": "text",
               "value": {"words": "@words"},
-              "face": {"from": "sprite", "set": "pause-letters"},
-              "letterCase": "upper"
+              "face": {"from": "font", "family": "game", "size": 16},
+              "color": "$text",
+              "stroke": {"width": 0.6, "color": "$text-stroke"},
+              "wrap": true,
+              "lines": 2
             },
-            "scale": 0.75,
-            "max": {"w": 41}
+            "scale": 0.44,
+            "size": {"w": {"px": 34}}
           }
         ]
       }
@@ -177,7 +181,7 @@
             "kind": "container",
             "id": "box",
             "direction": "row",
-            "gap": {"x": 6},
+            "gap": {"x": 4},
             "align": "center",
             "children": [
               {
@@ -192,10 +196,11 @@
                 "element": {
                   "type": "text",
                   "value": "{item.name}",
-                  "face": {"from": "sprite", "set": "pause-letters"},
-                  "letterCase": "upper"
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "$text",
+                  "stroke": {"width": 0.6, "color": "$text-stroke"}
                 },
-                "scale": 0.75
+                "scale": 0.56
               }
             ]
           }
@@ -212,7 +217,7 @@
         "rows": ["fill"],
         "justifyItems": "center",
         "alignItems": "center",
-        "size": {"w": {"px": 24}, "h": {"px": 24}},
+        "size": {"w": {"px": 22.5}, "h": {"px": 22.5}},
         "focus": {
           "start": "@start",
           "presses": [
@@ -272,6 +277,47 @@
             "id": "focus",
             "element": {"type": "part", "name": "focus-mark", "with": {"radius": 13}},
             "margin": {"top": -0.5, "right": -0.5, "bottom": -0.5, "left": -0.5}
+          },
+          {
+            "kind": "element",
+            "id": "amount",
+            "element": {
+              "type": "text",
+              "value": {"from": "data", "expr": "amount"},
+              "face": {"from": "font", "family": "game", "size": 16},
+              "color": "#f8f8f8",
+              "stroke": {"width": 1.4, "color": "#000000"},
+              "align": "end"
+            },
+            "scale": 0.42,
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "end",
+            "alignSelf": "end",
+            "margin": {"right": 0.8, "bottom": -1.6},
+            "visible": {"from": "data", "expr": "has_amount == 1 and picked == 0"}
+          },
+          {
+            "kind": "element",
+            "id": "badge-back",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 5.25}, "h": {"px": 3.75}},
+            "margin": {"left": 0.73, "top": 1.48},
+            "style": {"background": "#14120f", "radius": 1.5},
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "start",
+            "alignSelf": "start",
+            "visible": {"from": "data", "expr": "slot > 0 and picked == 0"}
+          },
+          {
+            "kind": "element",
+            "id": "badge",
+            "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}, "pack": "arrows"},
+            "size": {"w": {"px": 7.5}, "h": {"px": 7.5}},
+            "place": {"column": 1, "row": 1},
+            "justifySelf": "start",
+            "alignSelf": "start",
+            "margin": {"left": -0.4, "top": -0.4},
+            "visible": {"from": "data", "expr": "slot > 0 and picked == 0"}
           }
         ]
       }
@@ -309,7 +355,7 @@
         "rows": ["auto"],
         "justifyItems": "center",
         "alignItems": "center",
-        "size": {"w": {"px": 121}},
+        "size": {"w": {"px": 108}},
         "visible": {"from": "data", "expr": "has_focus"},
         "justifySelf": "end",
         "alignSelf": "center",
@@ -327,8 +373,8 @@
             "size": {"w": "fill"},
             "justify": "center",
             "align": "center",
-            "gap": {"y": 1},
-            "padding": {"left": 6, "right": 6, "top": 7, "bottom": 5},
+            "gap": {"y": 1.5},
+            "padding": {"left": 6, "right": 6, "top": 5, "bottom": 4},
             "children": [
               {
                 "kind": "element",
@@ -336,11 +382,13 @@
                 "element": {
                   "type": "text",
                   "value": "{focus.name}",
-                  "face": {"from": "sprite", "set": "pause-letters"},
-                  "letterCase": "upper",
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "$name",
+                  "stroke": {"width": 0.6, "color": "$text-stroke"},
                   "align": "center"
                 },
-                "size": {"w": "fill", "h": {"px": 8}},
+                "scale": 0.68,
+                "max": {"w": 96},
                 "visible": {"from": "data", "expr": "focus_owned"}
               },
               {
@@ -361,11 +409,11 @@
                           "color": "$text",
                           "stroke": {"width": 0.6, "color": "$text-stroke"},
                           "align": "center",
-                          "letterCase": "upper",
                           "wrap": true,
                           "lines": 4
                         },
-                        "size": {"w": {"px": 109}}
+                        "scale": 0.46,
+                        "size": {"w": {"px": 96}}
                       }
                     }
                   ],
@@ -392,9 +440,11 @@
                       "color": "$text",
                       "stroke": {"width": 0.6, "color": "$text-stroke"},
                       "align": "center",
-                      "letterCase": "upper"
+                      "wrap": true,
+                      "lines": 2
                     },
-                    "size": {"w": "fill", "h": {"px": 14}}
+                    "scale": 0.46,
+                    "size": {"w": {"px": 96}}
                   }
                 }
               }
@@ -402,7 +452,10 @@
             "place": {"column": 1, "row": 1}
           }
         ],
-        "place": {"column": 1, "row": 1}
+        "place": {
+          "column": 1,
+          "row": 1
+        }
       }
     },
     "action": {
@@ -411,7 +464,7 @@
         "kind": "container",
         "id": "action",
         "direction": "row",
-        "size": {"w": {"px": 110}, "h": {"px": 12}},
+        "size": {"w": {"px": 96}, "h": {"px": 12}},
         "gap": {"x": 5},
         "align": "center",
         "focus": {
@@ -453,11 +506,12 @@
             "element": {
               "type": "text",
               "value": {"words": "@words"},
-              "face": {"from": "sprite", "set": "pause-letters"},
-              "letterCase": "upper"
+              "face": {"from": "font", "family": "game", "size": 16},
+              "color": "$text",
+              "stroke": {"width": 0.6, "color": "$text-stroke"}
             },
-            "scale": 0.8,
-            "max": {"w": 92}
+            "scale": 0.6,
+            "max": {"w": 82}
           }
         ]
       }
@@ -467,17 +521,23 @@
       "node": {
         "kind": "element",
         "id": "slot-count",
-        "$comment": "How many the item on a button has left: arrows, bombs.",
         "element": {
           "type": "text",
           "value": {"from": "data", "expr": "slot_@slot_amount"},
-          "face": {"from": "sprite", "set": "hud-digits"}
+          "face": {"from": "font", "family": "game", "size": 16},
+          "color": "#f8f8f8",
+          "stroke": {"width": 1.4, "color": "#000000"},
+          "align": "center"
         },
-        "scale": 0.5,
-        "place": {"column": 1, "row": 1},
-        "justifySelf": "end",
+        "$comment": "Hangs from the lower rim of the button, clear of the picture.",
+        "scale": 0.42,
+        "place": {
+          "column": 1,
+          "row": 1
+        },
+        "justifySelf": "center",
         "alignSelf": "end",
-        "margin": {"right": 0, "bottom": 0},
+        "margin": {"left": 2, "bottom": -4.8},
         "visible": {"from": "data", "expr": "slot_@slot_has_amount == 1"}
       }
     },
@@ -503,20 +563,23 @@
       "node": {
         "kind": "element",
         "id": "slot-word",
-        "$comment": "The word on the button that does the action.",
         "element": {
           "type": "text",
           "value": {"words": "@words"},
-          "face": {"from": "sprite", "set": "pause-letters"},
-          "align": "center",
-          "letterCase": "upper"
+          "face": {"from": "font", "family": "game", "size": 16},
+          "color": "$text",
+          "stroke": {"width": 1, "color": "#000000"},
+          "align": "center"
         },
-        "scale": 0.3,
-        "place": {"column": 1, "row": 1},
+        "scale": 0.4,
+        "place": {
+          "column": 1,
+          "row": 1
+        },
         "justifySelf": "center",
         "alignSelf": "center",
         "margin": {"left": 2, "top": 2},
-        "max": {"w": 10},
+        "max": {"w": 10.6},
         "visible": {"from": "data", "expr": "slot_@slot_action == 1"}
       }
     },
@@ -552,7 +615,11 @@
                       "child": {
                         "kind": "element",
                         "id": "button",
-                        "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
+                        "element": {
+                          "type": "glyph",
+                          "slot": {"from": "data", "expr": "slot"},
+                          "pack": "arrows"
+                        },
                         "size": {"w": {"px": 8}, "h": {"px": 8}}
                       }
                     }
@@ -565,10 +632,11 @@
                 "element": {
                   "type": "text",
                   "value": "{item.name}",
-                  "face": {"from": "sprite", "set": "pause-letters"},
-                  "letterCase": "upper"
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "$text",
+                  "stroke": {"width": 0.6, "color": "$text-stroke"}
                 },
-                "scale": 0.75
+                "scale": 0.56
               }
             ]
           }
@@ -733,10 +801,7 @@
         "kind": "container",
         "id": "counts",
         "direction": "row",
-        "gap": {
-          "x": 4,
-          "y": 4
-        },
+        "gap": {"x": 7, "y": 4},
         "align": "center",
         "scale": 0.7,
         "margin": {
@@ -755,14 +820,6 @@
             "id": "wallet",
             "direction": "row",
             "align": "center",
-            "size": {
-              "w": {
-                "px": 48
-              },
-              "h": {
-                "px": 16
-              }
-            },
             "children": [
               {
                 "kind": "element",
@@ -793,11 +850,11 @@
                             "digits": 4,
                             "pad": "zero"
                           },
-                          "face": {
-                            "from": "sprite",
-                            "set": "hud-digits"
-                          }
-                        }
+                          "face": {"from": "font", "family": "game", "size": 16},
+                          "color": "#f8f8f8",
+                          "stroke": {"width": 1.4, "color": "#000000"}
+                        },
+                        "scale": 0.6
                       }
                     }
                   ],
@@ -814,15 +871,16 @@
                         "digits": 3,
                         "pad": "zero"
                       },
-                      "face": {
-                        "from": "sprite",
-                        "set": "hud-digits"
-                      }
-                    }
+                      "face": {"from": "font", "family": "game", "size": 16},
+                      "color": "#f8f8f8",
+                      "stroke": {"width": 1.4, "color": "#000000"}
+                    },
+                    "scale": 0.6
                   }
                 }
               }
-            ]
+            ],
+            "gap": {"x": 3}
           },
           {
             "kind": "container",
@@ -875,14 +933,7 @@
               {
                 "kind": "element",
                 "id": "bomb-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
+                "size": {"w": {"px": 3}, "h": {"px": 8}},
                 "element": {
                   "type": "spacer"
                 }
@@ -900,11 +951,11 @@
                     "digits": 2,
                     "pad": "zero"
                   },
-                  "face": {
-                    "from": "sprite",
-                    "set": "hud-digits"
-                  }
-                }
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "#f8f8f8",
+                  "stroke": {"width": 1.4, "color": "#000000"}
+                },
+                "scale": 0.6
               }
             ]
           },
@@ -986,14 +1037,7 @@
               {
                 "kind": "element",
                 "id": "arrow-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
+                "size": {"w": {"px": 3}, "h": {"px": 8}},
                 "element": {
                   "type": "spacer"
                 }
@@ -1011,11 +1055,11 @@
                     "digits": 2,
                     "pad": "zero"
                   },
-                  "face": {
-                    "from": "sprite",
-                    "set": "hud-digits"
-                  }
-                }
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "#f8f8f8",
+                  "stroke": {"width": 1.4, "color": "#000000"}
+                },
+                "scale": 0.6
               }
             ]
           },
@@ -1070,14 +1114,7 @@
               {
                 "kind": "element",
                 "id": "key-gap",
-                "size": {
-                  "w": {
-                    "px": 2
-                  },
-                  "h": {
-                    "px": 8
-                  }
-                },
+                "size": {"w": {"px": 3}, "h": {"px": 8}},
                 "element": {
                   "type": "spacer"
                 }
@@ -1095,11 +1132,11 @@
                     "digits": 2,
                     "pad": "zero"
                   },
-                  "face": {
-                    "from": "sprite",
-                    "set": "hud-digits"
-                  }
-                }
+                  "face": {"from": "font", "family": "game", "size": 16},
+                  "color": "#f8f8f8",
+                  "stroke": {"width": 1.4, "color": "#000000"}
+                },
+                "scale": 0.6
               }
             ],
             "visible": {
@@ -1114,10 +1151,7 @@
         "id": "buttons",
         "direction": "column",
         "align": "end",
-        "gap": {
-          "x": 1,
-          "y": 1
-        },
+        "gap": {"x": 1, "y": 2.5},
         "margin": {
           "top": 6,
           "right": 6
@@ -1226,11 +1260,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-5-cap",
+                    "id": "slot-5-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 5
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-5-cap",
+                    "element": {"type": "glyph", "slot": 5, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -1360,11 +1405,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-6-cap",
+                    "id": "slot-6-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 6
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-6-cap",
+                    "element": {"type": "glyph", "slot": 6, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -1494,11 +1550,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-7-cap",
+                    "id": "slot-7-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 7
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-7-cap",
+                    "element": {"type": "glyph", "slot": 7, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -1628,11 +1695,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-8-cap",
+                    "id": "slot-8-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 8
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-8-cap",
+                    "element": {"type": "glyph", "slot": 8, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -1805,6 +1883,20 @@
                   },
                   {
                     "kind": "element",
+                    "id": "slot-1-cap-back",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
                     "id": "slot-1-cap",
                     "element": {
                       "type": "glyph",
@@ -1936,6 +2028,20 @@
                     "dimWhenEmpty": [
                       2
                     ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-2-cap-back",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
                     "place": {
                       "column": 1,
                       "row": 1
@@ -2081,6 +2187,20 @@
                   },
                   {
                     "kind": "element",
+                    "id": "slot-3-cap-back",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
                     "id": "slot-3-cap",
                     "element": {
                       "type": "glyph",
@@ -2212,6 +2332,20 @@
                     "dimWhenEmpty": [
                       4
                     ],
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-4-cap-back",
+                    "element": {
+                      "type": "spacer"
+                    },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
                     "place": {
                       "column": 1,
                       "row": 1
@@ -2375,11 +2509,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-9-cap",
+                    "id": "slot-9-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 9
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-9-cap",
+                    "element": {"type": "glyph", "slot": 9, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -2509,11 +2654,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-10-cap",
+                    "id": "slot-10-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 10
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-10-cap",
+                    "element": {"type": "glyph", "slot": 10, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -2643,11 +2799,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-11-cap",
+                    "id": "slot-11-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 11
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-11-cap",
+                    "element": {"type": "glyph", "slot": 11, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -2777,11 +2944,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-12-cap",
+                    "id": "slot-12-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 12
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-12-cap",
+                    "element": {"type": "glyph", "slot": 12, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -2911,11 +3089,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-13-cap",
+                    "id": "slot-13-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 13
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-13-cap",
+                    "element": {"type": "glyph", "slot": 13, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -3045,11 +3234,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-14-cap",
+                    "id": "slot-14-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 14
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-14-cap",
+                    "element": {"type": "glyph", "slot": 14, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -3179,11 +3379,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-15-cap",
+                    "id": "slot-15-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 15
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-15-cap",
+                    "element": {"type": "glyph", "slot": 15, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -3313,11 +3524,22 @@
                   },
                   {
                     "kind": "element",
-                    "id": "slot-16-cap",
+                    "id": "slot-16-cap-back",
                     "element": {
-                      "type": "glyph",
-                      "slot": 16
+                      "type": "spacer"
                     },
+                    "size": {"w": {"px": 4.2}, "h": {"px": 3}},
+                    "margin": {"left": 0.9, "top": 1.5},
+                    "style": {"background": "#14120f", "radius": 1.2},
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "slot-16-cap",
+                    "element": {"type": "glyph", "slot": 16, "pack": "arrows"},
                     "size": {
                       "w": {
                         "px": 6
@@ -3613,8 +3835,8 @@
           "direction": "row",
           "justifySelf": "start",
           "alignSelf": "start",
-          "margin": {"left": 10.7, "top": 45.2},
-          "gap": {"x": 6},
+          "margin": {"left": 10.7, "top": 43},
+          "gap": {"x": 5},
           "align": "center",
           "children": [
             {
@@ -3643,10 +3865,11 @@
                       "element": {
                         "type": "text",
                         "value": "{item.name}",
-                        "face": {"from": "sprite", "set": "pause-letters"},
-                        "letterCase": "upper"
+                        "face": {"from": "font", "family": "game", "size": 16},
+                        "color": "$text",
+                        "stroke": {"width": 0.6, "color": "$text-stroke"}
                       },
-                      "scale": 0.67
+                      "scale": 0.56
                     },
                     {
                       "kind": "element",
@@ -3678,7 +3901,7 @@
           "alignSelf": "end",
           "justifySelf": "center",
           "margin": {"bottom": 8},
-          "gap": {"x": 16},
+          "gap": {"x": 12},
           "align": "center",
           "children": [
             {
@@ -3733,7 +3956,7 @@
               "rows": ["fill"],
               "justifyItems": "center",
               "alignItems": "center",
-              "size": {"w": {"px": 138}, "h": {"px": 104}},
+              "size": {"w": {"px": 126}, "h": {"px": 99}},
               "justifySelf": "start",
               "alignSelf": "start",
               "margin": {"left": 10, "top": 61},
@@ -3747,7 +3970,7 @@
                   "kind": "container",
                   "id": "items-grid",
                   "layout": "grid",
-                  "columns": [{"px": 24}, {"px": 24}, {"px": 24}, {"px": 24}, {"px": 24}],
+                  "columns": [{"px": 22.5}, {"px": 22.5}, {"px": 22.5}, {"px": 22.5}, {"px": 22.5}],
                   "gap": {"x": 1},
                   "justifyItems": "center",
                   "alignItems": "center",
@@ -3831,10 +4054,10 @@
               "rows": ["fill"],
               "justifyItems": "center",
               "alignItems": "center",
-              "size": {"w": {"px": 138}, "h": {"px": 31}},
+              "size": {"w": {"px": 126}, "h": {"px": 30}},
               "justifySelf": "start",
               "alignSelf": "start",
-              "margin": {"left": 10, "top": 168},
+              "margin": {"left": 10, "top": 165},
               "children": [
                 {
                   "kind": "element",
@@ -3845,7 +4068,7 @@
                   "kind": "container",
                   "id": "bottles-row",
                   "direction": "row",
-                  "gap": {"x": 6},
+                  "gap": {"x": 5},
                   "align": "center",
                   "children": [
                     {
@@ -3909,7 +4132,7 @@
               "rows": ["fill"],
               "justifyItems": "center",
               "alignItems": "center",
-              "size": {"w": {"px": 138}, "h": {"px": 139}},
+              "size": {"w": {"px": 126}, "h": {"px": 132}},
               "justifySelf": "start",
               "alignSelf": "start",
               "margin": {"left": 10, "top": 61},
@@ -3925,7 +4148,7 @@
                   "direction": "column",
                   "justifySelf": "start",
                   "alignSelf": "start",
-                  "margin": {"left": 7.4, "top": 8.3},
+                  "margin": {"left": 5.4, "top": 6.5},
                   "gap": {"y": 2.6},
                   "align": "start",
                   "children": [
@@ -4008,21 +4231,6 @@
                                   "kind": "element",
                                   "id": "sword-picture",
                                   "element": {"type": "part", "name": "picture"}
-                                },
-                                {
-                                  "kind": "element",
-                                  "id": "sword-tier",
-                                  "element": {
-                                    "type": "text",
-                                    "value": {"from": "data", "expr": "tier"},
-                                    "face": {"from": "sprite", "set": "hud-digits"}
-                                  },
-                                  "scale": 0.75,
-                                  "justifySelf": "end",
-                                  "alignSelf": "end",
-                                  "margin": {"right": 1, "bottom": 1},
-                                  "states": [{"if": "owned == 0", "opacity": 0.6}],
-                                  "place": {"column": 1, "row": 1}
                                 },
                                 {
                                   "kind": "element",
@@ -4216,7 +4424,7 @@
               "rows": ["fill"],
               "justifyItems": "center",
               "alignItems": "center",
-              "size": {"w": {"px": 138}, "h": {"px": 104}},
+              "size": {"w": {"px": 126}, "h": {"px": 99}},
               "justifySelf": "start",
               "alignSelf": "start",
               "margin": {"left": 10, "top": 61},
@@ -4232,7 +4440,7 @@
                   "direction": "column",
                   "justifySelf": "start",
                   "alignSelf": "start",
-                  "margin": {"left": 7.4, "top": 8.3},
+                  "margin": {"left": 5.4, "top": 6.5},
                   "gap": {"y": 2.6},
                   "align": "start",
                   "children": [
@@ -4593,8 +4801,11 @@
                               "element": {
                                 "type": "text",
                                 "value": {"from": "data", "expr": "key_current"},
-                                "face": {"from": "sprite", "set": "hud-digits"}
-                              }
+                                "face": {"from": "font", "family": "game", "size": 16},
+                                "color": "$text",
+                                "stroke": {"width": 0.6, "color": "$text-stroke"}
+                              },
+                              "scale": 0.5
                             }
                           ]
                         }
@@ -4614,7 +4825,7 @@
               "rows": ["fill"],
               "justifyItems": "center",
               "alignItems": "center",
-              "size": {"w": {"px": 121}, "h": {"px": 44}},
+              "size": {"w": {"px": 108}, "h": {"px": 40}},
               "justifySelf": "end",
               "alignSelf": "start",
               "margin": {"right": 8.4, "top": 120},
