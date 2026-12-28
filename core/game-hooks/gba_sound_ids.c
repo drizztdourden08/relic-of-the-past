@@ -36,6 +36,14 @@ static const SoundPair kSoundPairs[] = {
   // bouncing off a wall (0x080994A6).
   {0x1a, 2, 0x23}, {0x24, 2, 0x12}, {0x5d, 3, 0x2a}, {0x60, 3, 0x22}, {0x6b, 3, 0x23},
   {0x78, 3, 0x03},
+  // The six below are played by the last fight, and by base game code as well: 0x0d the player
+  // landing (0x08099AE6, 0x0809AC52), 0x0f and 0x29 the Quake medallion's steps 10 and 11
+  // (0x0809C4BA, 0x0809C4C6), 0x14 and 0x15 the cape going on and off, each after its puff of
+  // smoke (0x08098808, 0x08098B52), and 0x1d the boomerang in flight (0x08121D14).
+  // Sounds 0x4e and 0x4f of that fight's sword scene are played by no base game code
+  // (0x08124F7C and 0x08125180 are their only users), so they have no pair and stay silent.
+  {0x0d, 2, 0x21}, {0x0f, 2, 0x2c}, {0x14, 2, 0x14}, {0x15, 2, 0x15}, {0x1d, 2, 0x09},
+  {0x29, 2, 0x0c},
 };
 
 bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id) {
