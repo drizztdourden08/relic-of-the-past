@@ -688,6 +688,7 @@
   "picture.kind": "{label}: 画像の種類",
   "picture.fixed": "いつも同じ",
   "picture.live": "ゲームから",
+  "picture.drawings": "HUDの絵",
   "corner.label": "角の形",
   "corner.hint": "角の切り方です。大きさは半径で決まります。",
   "corner.each": "角ごとに決める",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "取り除く",
   "controls-content.dpad-ground": "十字ボタンの後ろ",
   "controls-content.dpad-ground.add": "十字ボタンの後ろに追加",
-  "controls-content.dpad-ground.remove": "取り除く"
+  "controls-content.dpad-ground.remove": "取り除く",
+  "style-art.picture": "絵の枠",
+  "style-art.texture": "模様"
 }

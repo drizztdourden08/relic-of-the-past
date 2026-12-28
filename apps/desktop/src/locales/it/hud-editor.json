@@ -718,6 +718,7 @@
   "picture.kind": "{label}: tipo di immagine",
   "picture.fixed": "sempre questa",
   "picture.live": "dal gioco",
+  "picture.drawings": "Disegni degli HUD",
   "corner.label": "Forma degli angoli",
   "corner.hint": "Come sono tagliati gli angoli. La loro misura è il raggio.",
   "corner.each": "Ogni angolo a parte",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Rimuovilo",
   "controls-content.dpad-ground": "Dietro la croce direzionale",
   "controls-content.dpad-ground.add": "Aggiungi qualcosa dietro la croce direzionale",
-  "controls-content.dpad-ground.remove": "Rimuovilo"
+  "controls-content.dpad-ground.remove": "Rimuovilo",
+  "style-art.picture": "Cornice disegnata",
+  "style-art.texture": "Trama"
 }

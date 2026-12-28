@@ -5391,6 +5391,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:picture.kind': { label: string | number };
     'hud-editor:picture.fixed': Record<never, never>;
     'hud-editor:picture.live': Record<never, never>;
+    'hud-editor:picture.drawings': Record<never, never>;
     'hud-editor:corner.label': Record<never, never>;
     'hud-editor:corner.hint': Record<never, never>;
     'hud-editor:corner.each': Record<never, never>;
@@ -5602,6 +5603,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:controls-content.dpad-ground': Record<never, never>;
     'hud-editor:controls-content.dpad-ground.add': Record<never, never>;
     'hud-editor:controls-content.dpad-ground.remove': Record<never, never>;
+    'hud-editor:style-art.picture': Record<never, never>;
+    'hud-editor:style-art.texture': Record<never, never>;
     'hud-items:role.action': Record<never, never>;
     'hud-items:role.action.text': Record<never, never>;
     'hud-items:role.cancel': Record<never, never>;
@@ -5830,6 +5833,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.container.scroll.note': Record<never, never>;
     'hud:schema.scroll.x': Record<never, never>;
     'hud:schema.scroll.y': Record<never, never>;
+    'hud:schema.scroll.round-x': Record<never, never>;
+    'hud:schema.scroll.round-y': Record<never, never>;
     'hud:schema.ring.start': Record<never, never>;
     'hud:schema.ring.start.note': Record<never, never>;
     'hud:schema.ring.sweep': Record<never, never>;
@@ -6217,6 +6222,19 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.panel.gap': Record<never, never>;
     'hud:schema.panel.presses': Record<never, never>;
     'hud:schema.panel.presses.note': Record<never, never>;
+    'hud:schema.style-art.file': Record<never, never>;
+    'hud:schema.style-art.file.note': Record<never, never>;
+    'hud:schema.style-art.zoom': Record<never, never>;
+    'hud:schema.style-art.zoom.note': Record<never, never>;
+    'hud:schema.stretched.repeat': Record<never, never>;
+    'hud:schema.stretched.cut': Record<never, never>;
+    'hud:schema.stretched.cut.note': Record<never, never>;
+    'hud:schema.texture.blend': Record<never, never>;
+    'hud:schema.blend.normal': Record<never, never>;
+    'hud:schema.blend.multiply': Record<never, never>;
+    'hud:schema.blend.screen': Record<never, never>;
+    'hud:schema.blend.overlay': Record<never, never>;
+    'hud:schema.blend.soft-light': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;

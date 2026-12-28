@@ -688,6 +688,7 @@
   "picture.kind": "{label}: tipo de imagen",
   "picture.fixed": "siempre esta",
   "picture.live": "del juego",
+  "picture.drawings": "Dibujos de los HUD",
   "corner.label": "Forma de las esquinas",
   "corner.hint": "Cómo se cortan las esquinas. Su tamaño es el radio.",
   "corner.each": "Cada esquina por separado",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Quitarlo",
   "controls-content.dpad-ground": "Detrás de la cruceta",
   "controls-content.dpad-ground.add": "Añadir algo detrás de la cruceta",
-  "controls-content.dpad-ground.remove": "Quitarlo"
+  "controls-content.dpad-ground.remove": "Quitarlo",
+  "style-art.picture": "Marco dibujado",
+  "style-art.texture": "Textura"
 }

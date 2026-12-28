@@ -13,7 +13,7 @@ import {
   NOTICES_TABLE, NOTICE_PLACE_TABLE, NOTICE_SHOW_TABLE, NOTICE_TIMING_TABLE,
 } from './tables/notice-tables.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
-import { FRAME_TABLE } from './tables/style-tables.constants';
+import { FRAME_TABLE, STRETCHED_TABLE, TEXTURE_TABLE } from './tables/style-tables.constants';
 import type { HudInputKind } from '../types';
 import type {
   HudActionEntry, HudActionName, HudElementKind, HudElementTable, HudElementType, HudField, HudInputEntry, HudTableName,
@@ -52,6 +52,8 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   veil: fieldsOf(VEIL_TABLE),
   pose: fieldsOf(POSE_TABLE),
   frame: fieldsOf(FRAME_TABLE),
+  stretched: fieldsOf(STRETCHED_TABLE),
+  texture: fieldsOf(TEXTURE_TABLE),
   notices: fieldsOf(NOTICES_TABLE),
   'notice-show': fieldsOf(NOTICE_SHOW_TABLE),
   'notice-place': fieldsOf(NOTICE_PLACE_TABLE),

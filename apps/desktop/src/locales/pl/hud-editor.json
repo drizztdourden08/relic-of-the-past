@@ -718,6 +718,7 @@
   "picture.kind": "{label}: rodzaj obrazu",
   "picture.fixed": "zawsze ten",
   "picture.live": "z gry",
+  "picture.drawings": "Rysunki z HUD-ów",
   "corner.label": "Kształt rogów",
   "corner.hint": "Jak ścięte są rogi. Ich rozmiar to promień.",
   "corner.each": "Każdy róg osobno",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Usuń",
   "controls-content.dpad-ground": "Za krzyżakiem",
   "controls-content.dpad-ground.add": "Dodaj coś za krzyżakiem",
-  "controls-content.dpad-ground.remove": "Usuń"
+  "controls-content.dpad-ground.remove": "Usuń",
+  "style-art.picture": "Rysowana ramka",
+  "style-art.texture": "Wzór"
 }

@@ -718,6 +718,7 @@
   "picture.kind": "{label} : type d'image",
   "picture.fixed": "toujours celle-ci",
   "picture.live": "du jeu",
+  "picture.drawings": "Dessins des HUD",
   "corner.label": "Forme des coins",
   "corner.hint": "Comment les coins sont coupés. Leur taille est le rayon.",
   "corner.each": "Chaque coin séparément",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Le retirer",
   "controls-content.dpad-ground": "Derrière la croix",
   "controls-content.dpad-ground.add": "Ajouter un fond à la croix",
-  "controls-content.dpad-ground.remove": "Le retirer"
+  "controls-content.dpad-ground.remove": "Le retirer",
+  "style-art.picture": "Cadre dessiné",
+  "style-art.texture": "Texture"
 }

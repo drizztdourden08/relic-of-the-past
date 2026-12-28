@@ -688,6 +688,7 @@
   "picture.kind": "{label}: kind of picture",
   "picture.fixed": "always this one",
   "picture.live": "from the game",
+  "picture.drawings": "Drawings of the HUDs",
   "corner.label": "Corner shape",
   "corner.hint": "How the corners are cut. Their size is the radius.",
   "corner.each": "Each corner on its own",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Remove it",
   "controls-content.dpad-ground": "Behind the D-pad",
   "controls-content.dpad-ground.add": "Add something behind the D-pad",
-  "controls-content.dpad-ground.remove": "Remove it"
+  "controls-content.dpad-ground.remove": "Remove it",
+  "style-art.picture": "Drawn frame",
+  "style-art.texture": "Texture"
 }

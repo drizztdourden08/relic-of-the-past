@@ -688,6 +688,7 @@
   "picture.kind": "{label}: typ av bild",
   "picture.fixed": "alltid den här",
   "picture.live": "från spelet",
+  "picture.drawings": "HUD-teckningar",
   "corner.label": "Hörnform",
   "corner.hint": "Hur hörnen är skurna. Storleken är radien.",
   "corner.each": "Varje hörn för sig",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Ta bort",
   "controls-content.dpad-ground": "Bakom styrkorset",
   "controls-content.dpad-ground.add": "Lägg något bakom styrkorset",
-  "controls-content.dpad-ground.remove": "Ta bort"
+  "controls-content.dpad-ground.remove": "Ta bort",
+  "style-art.picture": "Ritad ram",
+  "style-art.texture": "Mönster"
 }

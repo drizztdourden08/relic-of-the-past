@@ -25,6 +25,8 @@ const bakeStyle = (style: HudBoxStyle | undefined, scope: Scope): HudBoxStyle | 
     ...(style.border ? { border: { ...style.border, width: bakeValue(style.border.width, scope) as Value, color: bakePaint(style.border.color, scope) as Paint } } : {}),
     ...(style.radius !== undefined ? { radius: bakeRadius(style.radius, scope) } : {}),
     ...(style.frame ? { frame: bakeFields(style.frame, ['size'], scope) } : {}),
+    ...(style.picture ? { picture: bakeFields(style.picture, ['zoom'], scope) } : {}),
+    ...(style.texture ? { texture: bakeFields(style.texture, ['zoom', 'opacity'], scope) } : {}),
     ...(style.shadow ? {
       shadow: style.shadow.map((s) => ({
         ...s,

@@ -20,6 +20,7 @@ const useHud = (scale: number): UseHudResult => {
     equippedY: hud.equippedY,
     items,
     maxRupees: hud.maxRupees,
+    walletUpgrades: hud.walletUpgrades,
     maxBombs: hud.maxBombs,
     maxArrows: hud.maxArrows,
   };

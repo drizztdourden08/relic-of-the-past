@@ -28,14 +28,15 @@ export type {
   HudPlace,
   HudRepeatSpec,
   HudRingContainer,
+  HudScroll,
   HudState,
   HudSwitchCase,
   HudSwitchSpec,
 } from './hud-node';
 export type { HudInputKind, HudInputValue, HudPart, HudPartInput, HudPartSpec, HudPartTree } from './hud-part';
 export type {
-  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
-  HudTint, HudTintMode,
+  HudBlend, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius,
+  HudShadow, HudStretched, HudTexture, HudTint, HudTintMode,
 } from './hud-style';
 export type { HudRupeeRule, HudRupeeSpec } from './hud-rupee';
 export type { GradientStop, Paint, Value } from './hud-value';

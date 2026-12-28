@@ -46,7 +46,25 @@ interface HudFrame {
   size?: Value;
 }
 
+interface HudStretched {
+  file: string;
+  zoom?: Value;
+  repeat?: boolean;
+  cut?: boolean;
+}
+
+type HudBlend = 'normal' | 'multiply' | 'screen' | 'overlay' | 'soft-light';
+
+interface HudTexture {
+  file: string;
+  zoom?: Value;
+  opacity?: Value;
+  blend?: HudBlend;
+}
+
 interface HudBoxStyle {
+  picture?: HudStretched;
+  texture?: HudTexture;
   background?: Paint;
   border?: HudBorder;
   radius?: HudRadius;
@@ -59,6 +77,6 @@ interface HudBoxStyle {
 }
 
 export type {
-  HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
-  HudTint, HudTintMode,
+  HudBlend, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius, HudShadow,
+  HudStretched, HudTexture, HudTint, HudTintMode,
 };

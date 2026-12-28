@@ -688,6 +688,7 @@
   "picture.kind": "{label}: Art des Bildes",
   "picture.fixed": "immer dieses",
   "picture.live": "aus dem Spiel",
+  "picture.drawings": "Zeichnungen der HUDs",
   "corner.label": "Eckenform",
   "corner.hint": "Wie die Ecken geformt sind. Ihre Größe ist der Radius.",
   "corner.each": "Jede Ecke einzeln",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Entfernen",
   "controls-content.dpad-ground": "Hinter dem Steuerkreuz",
   "controls-content.dpad-ground.add": "Etwas hinter das Steuerkreuz legen",
-  "controls-content.dpad-ground.remove": "Entfernen"
+  "controls-content.dpad-ground.remove": "Entfernen",
+  "style-art.picture": "Gezeichneter Rahmen",
+  "style-art.texture": "Muster"
 }

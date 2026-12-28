@@ -688,6 +688,7 @@
   "picture.kind": "{label}: soort afbeelding",
   "picture.fixed": "altijd deze afbeelding",
   "picture.live": "uit het spel",
+  "picture.drawings": "Tekeningen van de HUD's",
   "corner.label": "Hoekvorm",
   "corner.hint": "Hoe de hoeken zijn gesneden. Hun grootte is de straal.",
   "corner.each": "Elke hoek apart",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Weghalen",
   "controls-content.dpad-ground": "Achter de D-pad",
   "controls-content.dpad-ground.add": "Iets achter de D-pad zetten",
-  "controls-content.dpad-ground.remove": "Weghalen"
+  "controls-content.dpad-ground.remove": "Weghalen",
+  "style-art.picture": "Getekend kader",
+  "style-art.texture": "Patroon"
 }

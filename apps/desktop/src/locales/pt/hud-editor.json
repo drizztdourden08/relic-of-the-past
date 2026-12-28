@@ -718,6 +718,7 @@
   "picture.kind": "{label}: tipo de imagem",
   "picture.fixed": "sempre esta",
   "picture.live": "do jogo",
+  "picture.drawings": "Desenhos dos HUDs",
   "corner.label": "Forma dos cantos",
   "corner.hint": "Como os cantos são cortados. O tamanho é o raio.",
   "corner.each": "Cada canto separadamente",
@@ -898,5 +899,7 @@
   "controls-content.face-ground.remove": "Remover",
   "controls-content.dpad-ground": "Atrás do direcional",
   "controls-content.dpad-ground.add": "Adicionar algo atrás do direcional",
-  "controls-content.dpad-ground.remove": "Remover"
+  "controls-content.dpad-ground.remove": "Remover",
+  "style-art.picture": "Moldura desenhada",
+  "style-art.texture": "Textura"
 }

@@ -5,6 +5,9 @@ import { validateValue } from '../validate-value';
 import { cornerAt } from './corner-at';
 import { frameAt } from './frame-at';
 import { paintAt } from './paint-at';
+import { shareAt } from './share-at';
+import { stretchedAt } from './stretched-at';
+import { textureAt } from './texture-at';
 import { widthColorAt } from './width-color-at';
 import {
   BORDER_SIDES, BORDER_STYLES, SHADOW_KEYS, SIDES_SHAPE, STYLE_KEYS, TINT_MODES,
@@ -12,7 +15,6 @@ import {
 import type { StyleParts } from './validate-style.type';
 import type { Issues } from '../validate-box';
 import type { ValueContext } from '../validate-value.type';
-import type { Value } from '../../types/hud-value';
 import type {
   HudBorder, HudBorderSides, HudBoxStyle, HudOutline, HudRadius, HudShadow, HudTint,
 } from '../../types/hud-style';
@@ -59,12 +61,6 @@ const insetOf = (value: Record<string, unknown>, path: string, issues: Issues): 
     issues.push({ path: `${path}.inset`, message: ISSUE.trueFalse() });
   }
   return typeof value.inset === 'boolean' ? { inset: value.inset } : {};
-};
-
-const shareAt = (value: unknown, path: string, issues: Issues, context: ValueContext): Value | undefined => {
-  const share = validateValue(value, path, issues, context);
-  if (typeof share === 'number' && (share < 0 || share > 1)) issues.push({ path, message: ISSUE.between(0, 1) });
-  return share;
 };
 
 const shadowEntryAt = (value: unknown, path: string, issues: Issues, context: ValueContext = {}): HudShadow | undefined => {
@@ -114,8 +110,10 @@ const clipOf = (value: Record<string, unknown>, path: string, issues: Issues): {
 };
 
 const styleFragment = (parts: StyleParts): HudBoxStyle => {
-  const { background, border, radius, corner, shadow, outline, tint, frame } = parts;
+  const { background, border, radius, corner, shadow, outline, tint, frame, picture, texture } = parts;
   return {
+    ...(picture ? { picture } : {}),
+    ...(texture ? { texture } : {}),
     ...(background !== undefined ? { background } : {}),
     ...(border ? { border } : {}),
     ...(radius !== undefined ? { radius } : {}),
@@ -135,6 +133,8 @@ const validateStyle = (value: unknown, path: string, issues: Issues, context: Va
     background: paintAt(value.background, `${path}.background`, issues, { context }),
     corner: cornerAt(value.corner, `${path}.corner`, issues),
     frame: frameAt(value.frame, `${path}.frame`, issues, context),
+    picture: stretchedAt(value.picture, `${path}.picture`, issues, context),
+    texture: textureAt(value.texture, `${path}.texture`, issues, context),
     border: borderAt(value.border, `${path}.border`, issues, context),
     radius: radiusAt(value.radius, `${path}.radius`, issues, context),
     shadow: shadowAt(value.shadow, `${path}.shadow`, issues, context),

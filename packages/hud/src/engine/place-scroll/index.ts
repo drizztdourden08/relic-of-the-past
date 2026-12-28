@@ -1,2 +1,2 @@
 /* @layer shared-hud @kind barrel */
-export { scrolled } from './scrolled';
+export { inView } from './in-view';

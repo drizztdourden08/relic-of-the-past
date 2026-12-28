@@ -58,9 +58,10 @@ interface ItemCell {
 
 type GearKind = 'sword' | 'shield' | 'mail';
 type GearLadderKind = GearKind | 'bow';
+type HeldLadderKind = GearLadderKind | 'gloves' | 'boomerang';
 
 interface GearTierCell {
-  kind: GearLadderKind;
+  kind: HeldLadderKind;
   tier: number;
   sprite: string;
   owned: boolean;
@@ -116,6 +117,6 @@ interface SlotPlacement extends SlotLayout {
 
 export type {
   AssignPlan, AssignTarget, AssigningState, BrowsingState, ConfirmPlan, ConfirmTarget, ConfirmVerb, CursorPos, GearKind,
-  GearLadderKind, GearTierCell, GridPoint, ItemCell, NavigationEvent, PauseContext, PauseEvent, PauseNameKey, PauseScreen,
-  PauseSection, PauseState, RowCell, RowSegment, SlotAssignments, SlotLayout, SlotPlacement,
+  GearLadderKind, GearTierCell, GridPoint, HeldLadderKind, ItemCell, NavigationEvent, PauseContext, PauseEvent, PauseNameKey,
+  PauseScreen, PauseSection, PauseState, RowCell, RowSegment, SlotAssignments, SlotLayout, SlotPlacement,
 };
