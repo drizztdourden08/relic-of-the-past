@@ -3,6 +3,7 @@ import type { FeatureDef } from '../feature.type';
 import { BUNDLE_FIXES } from '../bundle-fixes.constants';
 import { AUDIO_FEATURES } from './audio.constants';
 import { BUG_FIXES_FEATURES } from './bug-fixes.constants';
+import { CUT_CONTENT_FEATURES } from './cut-content.constants';
 import { DEV_FEATURES } from './dev.constants';
 import { DIALOG_LANGUAGE_FEATURES } from './dialog-language.constants';
 import { LANGUAGE_GRAPHICS_FEATURES } from './language-graphics.constants';
@@ -20,6 +21,7 @@ const FEATURES: FeatureDef[] = [
   ...GAMEPLAY_FEATURES,
   ...GAMEPLAY_RULE_FEATURES,
   ...REWARD_RULE_FEATURES,
+  ...CUT_CONTENT_FEATURES,
   ...DIALOG_LANGUAGE_FEATURES,
   ...LANGUAGE_GRAPHICS_FEATURES,
   ...BUG_FIXES_FEATURES,

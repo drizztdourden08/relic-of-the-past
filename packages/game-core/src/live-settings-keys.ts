@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind data */
+import { CUT_CONTENT_KEYS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { ONLINE_NOTICE_SETTING_KEYS } from './archipelago/online-notice-settings';
 
@@ -133,6 +134,7 @@ const LIVE_SETTING_KEYS = [
   'resumeMSU',
   'resetMSUAtTitle',
   'notifyCheckFound',
+  ...CUT_CONTENT_KEYS,
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 

@@ -3,6 +3,8 @@ interface JapanesePieces {
   menus: boolean;
   pause: boolean;
   ending: boolean;
+  bullyFriend: boolean;
+  easternSymbol: boolean;
 }
 
 interface JapaneseGraphicsStatus extends JapanesePieces {
