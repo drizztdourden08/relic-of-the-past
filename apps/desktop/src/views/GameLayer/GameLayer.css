@@ -87,6 +87,8 @@
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
   align-items: center;
   justify-content: center;
   background: var(--c-scrim-game);

@@ -62,6 +62,10 @@ const PANEL_TABLE: HudFieldTable<HudPanel> = {
     type: 'choice', group: 'placement', choices: HUD_SIDES, label: { key: 'hud:schema.panel.at' },
     note: { key: 'hud:schema.panel.at.note' },
   },
+  outside: {
+    type: 'node', group: 'placement', label: { key: 'hud:schema.panel.outside' },
+    note: { key: 'hud:schema.panel.outside.note' },
+  },
   gap: { type: 'value', group: 'placement', min: 0, default: 0, label: { key: 'hud:schema.panel.gap' } },
   enter: { type: 'motion', group: 'motion', label: { key: 'hud:schema.menu.enter' } },
   exit: { type: 'motion', group: 'motion', label: { key: 'hud:schema.menu.exit' } },

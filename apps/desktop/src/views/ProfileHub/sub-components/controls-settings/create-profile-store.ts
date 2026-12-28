@@ -1,13 +1,13 @@
 /* @layer renderer-components @kind logic */
 import type { InputProfileStore } from '@drizztdourden08/brock-input/renderer';
-import { KEYBOARD_DEFAULT, profileFromPreset } from '@rotp/input-mapping';
 import { getInputManager } from '@app/input/input-manager/get-input-manager';
+import { defaultInputProfile } from '@app/input/touch-pad/default-input-profile';
 import { readInputProfiles, writeInputProfiles } from '@app/storage/profile-data-store';
 import type { CreateProfileStoreArgs } from './controls-settings.type';
 import { toBrockProfile } from './to-brock-profile';
 import { toRotpProfile } from './to-rotp-profile';
 
-const createProfileStore = ({ profileId, latest, keyboardName }: CreateProfileStoreArgs): InputProfileStore => {
+const createProfileStore = ({ profileId, latest, keyboardName, touchName }: CreateProfileStoreArgs): InputProfileStore => {
   const rememberActive = (id: string) => {
     const { settings, onChange } = latest.current;
     if (settings.activeInputProfileId !== id) onChange({ activeInputProfileId: id });
@@ -17,7 +17,7 @@ const createProfileStore = ({ profileId, latest, keyboardName }: CreateProfileSt
     load: async () => {
       let loaded = await readInputProfiles(profileId);
       if (loaded.length === 0) {
-        loaded = [profileFromPreset(KEYBOARD_DEFAULT)];
+        loaded = [defaultInputProfile(touchName)];
         await writeInputProfiles(profileId, loaded);
       }
       getInputManager().setProfiles(loaded);
