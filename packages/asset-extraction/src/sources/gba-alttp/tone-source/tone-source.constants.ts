@@ -1,0 +1,41 @@
+/* @layer shared-asset-extraction @kind constants */
+import type { CartridgeTone } from './tone-source.type';
+
+const TONES: readonly CartridgeTone[] = [
+  { sound: 0x4e, song: 0x0d },
+  { sound: 0x4f, song: 0x0b },
+];
+
+const SOUND_TABLE = 0x08198c94;
+const SOUND_BYTES = 4;
+const SOUND_PANNED_BYTE = 3;
+const SONG_TRACKS = 0x08199340;
+const INSTRUMENTS = 0x0819ac70;
+const INSTRUMENT_SAMPLE = 0;
+const SAMPLES = 0x0819b41c;
+const SAMPLE_DATA = 16;
+const PITCH_TABLE = 0x08199040;
+const PITCH_NATIVE = 0x30;
+const PITCH_LAST = 0x78;
+
+const NOTE_WITH_LENGTH = 0x60;
+const COMMAND_REST = 0xc0;
+const COMMAND_REST_LENGTH = 0xc1;
+const COMMAND_PROGRAM = 0xc2;
+const COMMAND_TIE_ON = 0xc5;
+const COMMAND_TIE_OFF = 0xc6;
+const COMMAND_SLIDE_FROM_LAST = 0xd4;
+const COMMAND_SLIDE_OFF = 0xe8;
+const COMMAND_END = 0xff;
+
+const ENVELOPE_END = 0xffff;
+const RELEASE_BASE = 0xe6;
+const MIX_RATE = 0x2910;
+const MIX_FRAME = 176;
+
+export {
+  COMMAND_END, COMMAND_PROGRAM, COMMAND_REST, COMMAND_REST_LENGTH, COMMAND_SLIDE_FROM_LAST, COMMAND_SLIDE_OFF,
+  COMMAND_TIE_OFF, COMMAND_TIE_ON, ENVELOPE_END, INSTRUMENTS, INSTRUMENT_SAMPLE, MIX_FRAME, MIX_RATE,
+  NOTE_WITH_LENGTH, PITCH_LAST, PITCH_NATIVE, PITCH_TABLE, RELEASE_BASE, SAMPLES, SAMPLE_DATA, SONG_TRACKS,
+  SOUND_BYTES, SOUND_PANNED_BYTE, SOUND_TABLE, TONES,
+};

@@ -14,7 +14,8 @@
  * the cartridge pairs the two lists. Each pair below was found by comparing a cartridge
  * routine with the engine routine it was made from: the same sprite or the same player
  * move, the same moment, one number on each side. A number that is not listed, or has set 0,
- * has no proven pair and stays silent.
+ * has no proven pair: it is played from the cartridge's samples (gba_tones.c) if they were
+ * extracted, and stays silent if not.
  */
 enum { kNoSet = 0 };
 
@@ -41,7 +42,7 @@ static const SoundPair kSoundPairs[] = {
   // (0x0809C4BA, 0x0809C4C6), 0x14 and 0x15 the cape going on and off, each after its puff of
   // smoke (0x08098808, 0x08098B52), and 0x1d the boomerang in flight (0x08121D14).
   // Sounds 0x4e and 0x4f of that fight's sword scene are played by no base game code
-  // (0x08124F7C and 0x08125180 are their only users), so they have no pair and stay silent.
+  // (0x08124F7C and 0x08125180 are their only users), so they have no pair and come from gba_tones.c.
   {0x0d, 2, 0x21}, {0x0f, 2, 0x2c}, {0x14, 2, 0x14}, {0x15, 2, 0x15}, {0x1d, 2, 0x09},
   {0x29, 2, 0x0c},
 };
@@ -78,8 +79,10 @@ uint8 GbaAlttp_DungeonMusic(void) {
 
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id) {
   uint8 set, id;
-  if (!GbaAlttp_FindSound(cartridge_id, &set, &id))
+  if (!GbaAlttp_FindSound(cartridge_id, &set, &id)) {
+    GbaAlttp_PlayTone(k, cartridge_id);
     return;
+  }
   if (set == 1)
     SpriteSfx_QueueSfx1WithPan(k, id);
   else if (set == 2)
