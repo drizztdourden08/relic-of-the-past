@@ -281,6 +281,8 @@
   "schema.action.place": "Place the item here",
   "schema.action.place.note": "It trades places with what is there. The list needs an order of the player's own.",
   "schema.list-name.roles": "Action and cancel buttons",
+  "schema.list.apart": "Mushroom and powder apart",
+  "schema.list.apart.note": "The Mushroom and the Magic Powder share one place in the game. On, each has its own.",
   "schema.bar.gap": "space between pieces",
   "schema.sprite.outline": "own outline",
   "schema.sprite.outline.note": "Keeps the dark outline the picture has in the game.",

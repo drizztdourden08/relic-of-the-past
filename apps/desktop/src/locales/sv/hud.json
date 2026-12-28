@@ -281,6 +281,8 @@
   "schema.action.place": "Lägg föremålet här",
   "schema.action.place.note": "Det byter plats med det som ligger där. Listan behöver en egen ordning för spelaren.",
   "schema.list-name.roles": "Handlings- och tillbakaknapp",
+  "schema.list.apart": "Svamp och pulver var för sig",
+  "schema.list.apart.note": "Svampen och det magiska pulvret delar en plats i spelet. På: båda har en egen.",
   "schema.bar.gap": "avstånd mellan bitar",
   "schema.sprite.outline": "egen kontur",
   "schema.sprite.outline.note": "Behåller den mörka kontur bilden har i spelet.",

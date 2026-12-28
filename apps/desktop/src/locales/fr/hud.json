@@ -281,6 +281,8 @@
   "schema.action.place": "Poser l'objet ici",
   "schema.action.place.note": "Il échange sa place avec ce qui s'y trouve. La liste a besoin d'un ordre du joueur.",
   "schema.list-name.roles": "Boutons action et retour",
+  "schema.list.apart": "Champignon et poudre séparés",
+  "schema.list.apart.note": "Le champignon et la poudre magique partagent une place dans le jeu. Activé, chacun a la sienne.",
   "schema.bar.gap": "espace entre morceaux",
   "schema.sprite.outline": "contour d'origine",
   "schema.sprite.outline.note": "Garde le contour sombre que l'image a dans le jeu.",

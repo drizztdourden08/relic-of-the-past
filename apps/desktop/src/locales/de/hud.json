@@ -281,6 +281,8 @@
   "schema.action.place": "Gegenstand hier ablegen",
   "schema.action.place.note": "Er tauscht den Platz mit dem, was dort liegt. Die Liste braucht eine eigene Reihenfolge des Spielers.",
   "schema.list-name.roles": "Aktions- und Zurück-Taste",
+  "schema.list.apart": "Pilz und Pulver getrennt",
+  "schema.list.apart.note": "Pilz und Zauberpulver teilen sich im Spiel einen Platz. Eingeschaltet hat jeder seinen eigenen.",
   "schema.bar.gap": "Abstand der Stücke",
   "schema.sprite.outline": "eigene Kontur",
   "schema.sprite.outline.note": "Behält die dunkle Kontur, die das Bild im Spiel hat.",

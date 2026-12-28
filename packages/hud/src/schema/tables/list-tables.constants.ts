@@ -26,6 +26,9 @@ const LIST_TABLE: HudFieldTable<HudList> = {
   only: {
     type: 'names', group: 'content', label: { key: 'hud:schema.list.only' }, note: { key: 'hud:schema.list.only.note' },
   },
+  apart: {
+    type: 'flag', group: 'content', label: { key: 'hud:schema.list.apart' }, note: { key: 'hud:schema.list.apart.note' },
+  },
   where: {
     type: 'expr', group: 'when', label: { key: 'hud:schema.list.where' }, note: { key: 'hud:schema.list.where.note' },
   },

@@ -1,17 +1,18 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameUIState } from '@rotp/game-data';
 import { ownedItemIds } from '@app/hud/menu-data';
-import { useControlSchemeStore } from '../../stores/control-scheme-store';
 import { log } from '../../log-bus';
 import { saveAcquired } from '../../storage/profile-data-store';
+import { liveSettingsNow } from '../live-settings';
 import { acquiredState } from './acquired-state';
 import { isMushroomHeld } from './is-mushroom-held';
 import { nextAcquired } from './next-acquired';
 import { openRecord } from './open-record';
+import { recordsItems } from './records-items';
 
 const noteItems = ({ mode, inventory, saveMenu: { fileNumber } }: GameUIState): void => {
   const { profileId, record, settle } = acquiredState;
-  if (!profileId || mode !== 'gameplay' || useControlSchemeStore.getState().scheme !== 'modern') return;
+  if (!profileId || mode !== 'gameplay' || !recordsItems(liveSettingsNow())) return;
   if (!record) {
     void openRecord(profileId);
     return;

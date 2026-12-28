@@ -281,6 +281,8 @@
   "schema.action.place": "Leg het voorwerp hier",
   "schema.action.place.note": "Het wisselt van plek met wat er ligt. De lijst heeft een eigen volgorde van de speler nodig.",
   "schema.list-name.roles": "Actieknop en terugknop",
+  "schema.list.apart": "Paddenstoel en poeder apart",
+  "schema.list.apart.note": "De paddenstoel en het magische poeder delen één plek in het spel. Aan: elk heeft een eigen plek.",
   "schema.bar.gap": "ruimte tussen stukken",
   "schema.sprite.outline": "eigen omlijning",
   "schema.sprite.outline.note": "Houdt de donkere omlijning die de afbeelding in het spel heeft.",

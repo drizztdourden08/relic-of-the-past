@@ -5892,6 +5892,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.place': Record<never, never>;
     'hud:schema.action.place.note': Record<never, never>;
     'hud:schema.list-name.roles': Record<never, never>;
+    'hud:schema.list.apart': Record<never, never>;
+    'hud:schema.list.apart.note': Record<never, never>;
     'hud:schema.bar.gap': Record<never, never>;
     'hud:schema.sprite.outline': Record<never, never>;
     'hud:schema.sprite.outline.note': Record<never, never>;

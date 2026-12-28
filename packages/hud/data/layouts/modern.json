@@ -255,6 +255,7 @@
                       "type": "repeat",
                       "list": {
                         "from": "@list",
+                        "apart": true,
                         "sorts": [
                           {
                             "id": "acquired",

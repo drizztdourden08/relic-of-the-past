@@ -281,6 +281,8 @@
   "schema.action.place": "アイテムをここに置く",
   "schema.action.place.note": "そこにあるものと入れ替わります。リストにプレイヤー自身の並び順が必要です。",
   "schema.list-name.roles": "アクションと戻るボタン",
+  "schema.list.apart": "キノコと粉を分ける",
+  "schema.list.apart.note": "キノコと魔法の粉はゲームでは同じ場所を使います。オンにすると別々の場所になります。",
   "schema.bar.gap": "区切りの間隔",
   "schema.sprite.outline": "元の輪郭",
   "schema.sprite.outline.note": "ゲーム内の画像にある暗い輪郭を残します。",

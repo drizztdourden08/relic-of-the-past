@@ -281,6 +281,8 @@
   "schema.action.place": "Posa l'oggetto qui",
   "schema.action.place.note": "Si scambia con quello che c'è. L'elenco ha bisogno di un ordine del giocatore.",
   "schema.list-name.roles": "Pulsanti azione e indietro",
+  "schema.list.apart": "Fungo e polvere separati",
+  "schema.list.apart.note": "Il fungo e la polvere magica condividono un posto nel gioco. Se attivo, ognuno ha il suo.",
   "schema.bar.gap": "spazio tra i pezzi",
   "schema.sprite.outline": "contorno originale",
   "schema.sprite.outline.note": "Mantiene il contorno scuro che l'immagine ha nel gioco.",

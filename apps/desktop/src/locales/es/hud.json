@@ -281,6 +281,8 @@
   "schema.action.place": "Colocar el objeto aquí",
   "schema.action.place.note": "Cambia de sitio con lo que hay. La lista necesita un orden propio del jugador.",
   "schema.list-name.roles": "Botones de acción y de volver",
+  "schema.list.apart": "Seta y polvo por separado",
+  "schema.list.apart.note": "La seta y el polvo mágico comparten un sitio en el juego. Activado, cada uno tiene el suyo.",
   "schema.bar.gap": "espacio entre trozos",
   "schema.sprite.outline": "contorno propio",
   "schema.sprite.outline.note": "Conserva el contorno oscuro que la imagen tiene en el juego.",

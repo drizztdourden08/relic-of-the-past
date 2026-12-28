@@ -281,6 +281,8 @@
   "schema.action.place": "Połóż przedmiot tutaj",
   "schema.action.place.note": "Zamienia się miejscem z tym, co tam jest. Lista potrzebuje własnej kolejności gracza.",
   "schema.list-name.roles": "Przyciski akcji i powrotu",
+  "schema.list.apart": "Grzyb i proszek osobno",
+  "schema.list.apart.note": "Grzyb i magiczny proszek dzielą w grze jedno miejsce. Po włączeniu każde ma własne.",
   "schema.bar.gap": "odstęp między częściami",
   "schema.sprite.outline": "własny obrys",
   "schema.sprite.outline.note": "Zachowuje ciemny obrys, który obraz ma w grze.",

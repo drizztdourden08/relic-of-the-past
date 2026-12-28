@@ -10,11 +10,11 @@ import { slotOf } from './slot-of';
 import type { HeldCell, MenuSource } from './menu-data.type';
 
 const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => {
-  const { id, hudItem, saveIndex, sprite, owned } = cell;
+  const { id, hudItem, saveIndex, sprite, owned, apart } = cell;
   const { items, bottles } = game.inventory;
   const saved = (hudItem >= FIRST_BOTTLE ? bottles[hudItem - FIRST_BOTTLE] : items[saveIndex]) ?? 0;
   const inUse = flag(owned && game.activeItem === hudItem);
-  return buildEntry({
+  const entry = buildEntry({
     id, i18n, picture: sprite, textAmount: saved,
     numbers: {
       owned: flag(owned), worn: inUse, active: inUse, slot: owned ? slotOf(game, 'items', id) : 0,
@@ -22,6 +22,7 @@ const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => 
       ...amountOf(game, hudItem, owned), ...magicOf(id, game.hud.magicLevel),
     },
   });
+  return apart ? { ...entry, apart } : entry;
 };
 
 export { itemEntry };

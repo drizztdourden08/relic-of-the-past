@@ -24,7 +24,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   acquired: readonly string[];
 }
 
-interface HeldCell extends ItemCell { id: string }
+interface HeldCell extends ItemCell { id: string; apart: boolean }
 
 interface MenuRole {
   id: string;

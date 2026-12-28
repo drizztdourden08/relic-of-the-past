@@ -24,7 +24,9 @@ const sorted = (list: HudList, entries: HudMenuEntry[], { state, numbers }: Menu
 };
 
 const refineEntries = (list: HudList, source: readonly HudMenuEntry[], ground: MenuGround): HudMenuEntry[] => {
-  const complete = source.map((entry, index) => completeEntry(list, entry, index, ground));
+  const complete = source
+    .filter(({ apart }) => !apart || list.apart === true)
+    .map((entry, index) => completeEntry(list, entry, index, ground));
   const count = complete.length;
   const kept = chosen(complete, list.only)
     .map((entry) => ({ ...entry, numbers: { ...entry.numbers, count } }))

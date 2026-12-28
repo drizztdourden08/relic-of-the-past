@@ -8,11 +8,15 @@ const heldCells = (
   cells: readonly ItemCell[], { inventory: { items }, mushroomHeld }: Pick<MenuGame, 'inventory' | 'mushroomHeld'>,
 ): HeldCell[] => cells.flatMap((cell): HeldCell[] => {
   const id = ITEM_IDS[cell.hudItem - 1] ?? '';
-  if (cell.hudItem !== POWDER_ITEM) return [{ ...cell, id }];
+  if (cell.hudItem !== POWDER_ITEM) return [{ ...cell, id, apart: false }];
   const saved = items[cell.saveIndex] ?? 0;
+  const powder = saved > MUSHROOM_VALUE;
   return [
-    { ...cell, id, sprite: spriteOf(POWDER_RECORD), owned: saved > MUSHROOM_VALUE },
-    { ...cell, id: MUSHROOM, sprite: spriteOf(MUSHROOM_RECORD), owned: saved === MUSHROOM_VALUE || mushroomHeld },
+    { ...cell, id, sprite: spriteOf(POWDER_RECORD), owned: powder, apart: !powder },
+    {
+      ...cell, id: MUSHROOM, sprite: spriteOf(MUSHROOM_RECORD), owned: saved === MUSHROOM_VALUE || mushroomHeld,
+      apart: powder,
+    },
   ];
 });
 

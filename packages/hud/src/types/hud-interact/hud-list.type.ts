@@ -10,6 +10,7 @@ interface HudListSort { id: string; by: string; name?: HudWords; own?: boolean }
 interface HudList {
   from: HudListName;
   only?: string[];
+  apart?: boolean;
   where?: string;
   sorts?: HudListSort[];
   level?: number;
