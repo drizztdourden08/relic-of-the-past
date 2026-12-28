@@ -15,6 +15,7 @@ const BASE: Omit<RandomizerOptionChoices, 'shops' | 'shopPrices'> = {
   shufflePrizes: false,
   fluteDigSpot: false,
   diggingGame: false,
+  fourSwordPalace: false,
   capacityEnabled: true,
   capacity: {
     explosives: customSetting(10, 15, 1),

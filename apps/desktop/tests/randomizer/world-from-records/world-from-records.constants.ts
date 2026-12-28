@@ -1,6 +1,6 @@
 /* @layer tests @kind constants */
-const REGION_COUNT = 239;
-const SEED_LOCATIONS = 261;
+const REGION_COUNT = 245;
+const SEED_LOCATIONS = 266;
 const WORLD_LOCATIONS = 255;
 const WORLD_LOCATIONS_NO_KEY_DROPS = 222;
 const WORLD_EVENTS = 8;

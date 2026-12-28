@@ -1,4 +1,5 @@
 /* @layer shared-game @kind logic */
+import { PALACE_LOCATIONS } from '../../world/four-sword-palace';
 import { isShopSlotLocation } from '../../world/shops/shop-slots';
 import { isRotpLocation } from './is-rotp-location';
 import type { LocationRequires } from '@drizztdourden08/brock-randomizer/archipelago';
@@ -8,6 +9,7 @@ import type { RotpKeys } from '../../world/rotp-keys.type';
 const locationRequiresOf = (location: BaseWorldLocation<RotpKeys>): LocationRequires => {
   if (!isRotpLocation(location)) throw new Error(`not a RotP location: ${location.key}`);
   if (isShopSlotLocation(location.key)) return { present: 'shop' };
+  if (PALACE_LOCATIONS.has(location.key)) return { present: 'palace' };
   return location.pondSlot ? { present: 'pond' } : { always: true };
 };
 

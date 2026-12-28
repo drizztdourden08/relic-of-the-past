@@ -20,6 +20,7 @@ export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
 export { DIGGING_GAME_KEY } from '../../world/digging-game';
 export type { DiggingGameRules } from '../../world/digging-game';
 export { FINAL_FIGHT_SILVER_HITS } from '../../world/final-fight';
+export { FOUR_SWORD_PALACE_KEY } from '../../world/four-sword-palace';
 export { FLUTE_DIG_SPOT_KEY } from '../../world/flute-dig-spot';
 export type { OptionDescription } from '../../world/option-description.type';
 export { detailsOf, plainTextOf } from '../../world/option-description';

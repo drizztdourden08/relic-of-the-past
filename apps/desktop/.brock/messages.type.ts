@@ -6761,6 +6761,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.entrance_shuffle': Record<never, never>;
     'randomizer-world:desc.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:desc.flute_dig_spot': Record<never, never>;
+    'randomizer-world:desc.four_sword_palace': Record<never, never>;
     'randomizer-world:desc.glitch_boots': Record<never, never>;
     'randomizer-world:desc.glitches_required': Record<never, never>;
     'randomizer-world:desc.goal': Record<never, never>;
@@ -6843,6 +6844,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.entrance_shuffle': Record<never, never>;
     'randomizer-world:option.entrance_shuffle_seed': Record<never, never>;
     'randomizer-world:option.flute_dig_spot': Record<never, never>;
+    'randomizer-world:option.four_sword_palace': Record<never, never>;
     'randomizer-world:option.glitch_boots': Record<never, never>;
     'randomizer-world:option.glitches_required': Record<never, never>;
     'randomizer-world:option.goal': Record<never, never>;

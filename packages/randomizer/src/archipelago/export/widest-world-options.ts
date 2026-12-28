@@ -11,6 +11,7 @@ const widestWorldOptions = (): WorldOptions => ({
   pondLocations: [...POND_EXTRA_LOCATIONS, ...capacityPondSpots()],
   pondPrizeLocations: POND_PRIZE_LOCATIONS,
   shops: WIDEST_SHOP_SCOPE,
+  fourSwordPalace: true,
 });
 
 export { widestWorldOptions };
