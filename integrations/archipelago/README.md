@@ -130,7 +130,7 @@ another world version.
 
 With `hints` on or full, `fill_slot_data` adds `telepathic_hints`: 21 entries, one per telepathic
 tile, storyteller and the tree (20), and one for the sign that announces the hints. With `hints` off
-the key is absent and the game keeps its own text. Each entry has `message_id`, the game message it
+the field is missing and the game keeps its own text. Each entry has `message_id`, the game message it
 replaces, and a `kind`:
 
 | `kind` | Fields | What the game says |
