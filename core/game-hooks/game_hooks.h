@@ -312,6 +312,7 @@ bool GameHook_DungeonHoldsCrystal(void);
 int GameHook_CrystalCutsceneSlot(int vanilla_slot);
 void GameHook_PlaceCrystalScene(int maiden);
 
+void GameHook_ForeignSceneEnds(void);
 // ─── Prize marks of the world map (map_prize_marks.c) ───
 int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
 bool GameHook_PalacePrizeTaken(int palace);

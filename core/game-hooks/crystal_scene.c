@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "src/load_gfx.h"
 #include "src/sprite.h"
 
 enum {
@@ -29,4 +30,9 @@ void GameHook_PlaceCrystalScene(int maiden) {
   dung_floor_y_offs = crystal_y - kCrystalScreenY - BG2VOFS_copy2;
   Sprite_SetX(maiden, crystal_x + kMaidenInCrystalX);
   Sprite_SetY(maiden, crystal_y + kMaidenInCrystalY);
+}
+
+void GameHook_ForeignSceneEnds(void) {
+  if ((enhanced_features3 & kFeatures3_PrizeShuffle) == 0 || !palette_swap_flag) return;
+  Palette_RevertTranslucencySwap();
 }

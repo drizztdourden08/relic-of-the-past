@@ -596,6 +596,7 @@ void Module05_LoadFile() {  // 828136
 }
 
 void Module13_BossVictory_Pendant() {  // 829c4a
+  GameHook_ForeignSceneEnds();
   kModule_BossVictory[submodule_index]();
   Sprite_Main();
   LinkOam_Main();
