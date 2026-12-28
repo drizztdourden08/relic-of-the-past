@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind logic */
 import { defineMcpTool } from '@drizztdourden08/brock-mcp';
+import { runDevTool } from './dev-tools/run-dev-tool';
 import { MCP_TOOL_NAMES } from './mcp-tools.constants';
 import { openLocationCheck } from './open-location-check';
 
@@ -9,10 +10,7 @@ const checkLocationTool = defineMcpTool({
     + 'The running session reports it to the AP server on its next poll. An unknown name lists near matches.',
   destructive: true,
   args: { name: { type: 'string', label: 'Archipelago location name' } },
-  run: ({ name }) => {
-    const result = openLocationCheck(String(name));
-    return result.ok ? { data: result } : { text: result.error, isError: true };
-  },
+  run: ({ name }) => runDevTool(() => openLocationCheck(String(name))),
 });
 
 export { checkLocationTool };
