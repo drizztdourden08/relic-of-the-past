@@ -43,7 +43,7 @@ const CUT_CONTENT_ROWS: readonly Pick<FeatureDef, 'id' | 'label' | 'userMessage'
     id: 'soldierHelmets',
     label: msg('features:feature.soldierHelmets.label'),
     userMessage: msg('features:feature.soldierHelmets.message'),
-    description: 'Some short-sword soldiers draw the horned head of sprite sheet 19. The choice comes from the slot and the spawn position, never from the random number generator of the game (core/game-hooks/cut_soldier_helmet.c).',
+    description: 'About half the soldiers of seven kinds (0x41, 0x42, 0x43, 0x45, 0x46, 0x47, 0x4B) show the horned head of sprite sheet 19 wherever the head sheet of the light world is loaded. Only the picture changes: OAM, video memory and game state stay as they are. The choice comes from the place the soldier was loaded from, never from the random number generator of the game (core/game-hooks/cut_soldier_helmet.c).',
     flag: 'kCutContent_SoldierHelmets',
     bit: 33554432,
     default: true,
