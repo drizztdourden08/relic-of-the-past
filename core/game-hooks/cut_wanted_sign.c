@@ -10,8 +10,8 @@
 // and scrolls up one line first, as the game's own long texts do. The portrait is repeated only when the sign's own text draws it (the letter pair 0x4A 0x4B),
 // so a set without that picture gets the name alone.
 //
-// Left alone: a Japanese set, whose sign already has the name, and any set whose sign text holds the
-// name command already. With the option off or Vanilla Safe on the loaded text is not touched.
+// Left alone: a Japanese set, whose sign already has the name, any set whose sign text holds the
+// name command already, and a seed whose hints put another line on the sign (telepathic_hints.c). With the option off or Vanilla Safe on the loaded text is not touched.
 #include "game_hooks_internal.h"
 #include "cut_content.h"
 
@@ -77,6 +77,7 @@ static void Survey(const uint8 *buf, const uint8 *end, int *line, bool *portrait
 uint8 *CutWantedSign_Caption(uint8 *end) {
   if ((enhanced_features4 & kCutContent_WantedSignName) == 0 || dialogue_message_index != kWantedSignMessage) return end;
   if ((g_zenv.dialogue_flags & kJapaneseFlag) != 0 || SourceNamesThePlayer()) return end;
+  if (GameHook_TelepathicHint(kWantedSignMessage) != kWantedSignMessage) return end;
   const uint8 *buf = messaging_text_buffer;
   if (end - buf > kTextBufferBytes - kCaptionMaxBytes) return end;
   int line = 0;
