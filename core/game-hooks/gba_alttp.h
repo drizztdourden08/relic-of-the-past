@@ -142,6 +142,9 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 // The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
+// The palace byte an entrance sets (gba_entrance_palace.c): the cartridge's own for this
+// dungeon's, |engine_palace| else.
+uint8 GbaAlttp_EntrancePalace(int entrance, uint8 engine_palace);
 
 // The mirror shield a shield eater kept (gba_shield_shop.c). While the file remembers it, the
 // shop of the cartridge's shield shop room sells it back: StockShop fills the shelves and

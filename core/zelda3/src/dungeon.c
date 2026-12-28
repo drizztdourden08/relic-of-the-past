@@ -8478,7 +8478,7 @@ void Dungeon_LoadEntrance() {  // 82d8b3
       queued_music_control = 18;
 
     dung_cur_floor = kEntranceData_floor[i];
-    BYTE(cur_palace_index_x2) = kEntranceData_palace[i];
+    BYTE(cur_palace_index_x2) = GbaAlttp_EntrancePalace(i, kEntranceData_palace[i]);
     is_standing_in_doorway = kEntranceData_doorwayOrientation[i];
     link_is_on_lower_level = kEntranceData_startingBg[i] >> 4;
     link_is_on_lower_level_mirror = kEntranceData_startingBg[i] & 0xf;

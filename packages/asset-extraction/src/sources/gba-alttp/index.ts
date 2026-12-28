@@ -25,7 +25,7 @@ export {
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
 export { extractAddedFallingPath } from './overlord-source';
-export { extractPalaceEntranceMusic } from './entrance-source';
+export { extractPalaceEntranceMusic, extractPalaceEntrancePalace } from './entrance-source';
 export { extractShieldShop } from './shop-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
 export {
