@@ -96,8 +96,10 @@ static void RunMortal(int scene, int k) {
 
 // In front of the ground or, one floor down, between the layers: what the engine gives every sprite
 // before its code runs in play. Nothing else here does it, and a sprite without it is hidden.
+// The monkey and its money carry their own in their colour byte, which the drawing code mixes in.
 static void SetPriority(int k) {
-  sprite_obj_prio[k] = sprite_obj_prio[k] & 0xcf | (sprite_floor[k] ? 0x10 : 0x20);
+  uint8 level = sprite_oam_flags[k] & 0x30 ? 0 : sprite_floor[k] ? 0x10 : 0x20;
+  sprite_obj_prio[k] = sprite_obj_prio[k] & 0xcf | level;
 }
 
 static uint16 InUse(void) {

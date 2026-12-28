@@ -120,6 +120,7 @@ static void ThrowRupee(int k) {
   sprite_x_vel[j] = -8;
   sprite_z_vel[j] = 0x28;
   sprite_stunned[j] = 0xff;
+  sprite_delay_aux3[j] = 0xff;  // It flies over the edge of the roof, which would turn it back.
   sprite_flags3[j] &= ~0x10;
   sprite_oam_flags[j] |= 0x30;
 }

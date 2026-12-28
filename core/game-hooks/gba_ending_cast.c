@@ -82,7 +82,7 @@ void GbaEnding_PrepSprites(int scene) {
   for (int k = 15; k >= 0; k--) {
     SpritePrep_ResetProperties(k);
     sprite_state[k] = sprite_type[k] = 0;
-    sprite_flags5[k] = sprite_defl_bits[k] = 0;
+    sprite_flags5[k] = sprite_defl_bits[k] = sprite_floor[k] = 0;
   }
   memset(garnish_type, 0, 30);
   memset(overlord_type, 0, 8);
