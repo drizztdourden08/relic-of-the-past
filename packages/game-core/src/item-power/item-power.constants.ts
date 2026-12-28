@@ -13,6 +13,7 @@ const ITEM_POWER_BIT = {
   wishPondPlan: 8192,
   fluteDigSpot: 131072,
   diggingGame: 262144,
+  telepathicHints: 1048576,
 } as const;
 
 const ITEM_POWER_GATE_WORD = 4;

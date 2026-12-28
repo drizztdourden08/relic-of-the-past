@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The Japanese graphics pack and the option bits that switch it in. See ja_graphics.h.
 #include "game_hooks_internal.h"
+#include "cut_content.h"
 #include "src/features.h"
 #include <stdlib.h>
 
@@ -53,7 +54,7 @@ static uint32 SheetOption(int kind, int index) {
 }
 
 uint32 GameHook_ParityMask(int word) {
-  if (word == 4) return kFluteDigSpot_Gate | kDiggingGame_Gate;
+  if (word == 4) return kFluteDigSpot_Gate | kDiggingGame_Gate | kTelepathicHints_Gate | kCutContent_All;
   return word == 2 ? kJaGfx_Title | kJaGfx_Intro | kJaGfx_Hud | kJaGfx_Copyright | kJaGfx_FileSelect | kLangGfx_Menus | kLangGfx_Pause | kLangGfx_Maps | kLangGfx_Ending
                    : 0;
 }

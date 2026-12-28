@@ -595,6 +595,8 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The buried instrument's tile (flute_dig_spot.c) ───
 #include "flute_dig_spot.h"
 
+// ─── Hints on the telepathic tiles (telepathic_hints.c) ───
+#include "telepathic_hints.h"
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
@@ -998,5 +1000,8 @@ uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla);
 
 // ─── Sound (sound_hooks.c): the channels, the host's claims and the sound trace ───
 #include "sound_hooks.h"
+
+// ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
+#include "cut_content.h"
 
 #endif // GAME_HOOKS_H

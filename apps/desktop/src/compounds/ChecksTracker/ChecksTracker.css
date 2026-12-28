@@ -25,8 +25,8 @@
 
 .checks-tracker[data-sticky='yes'] .checks-tracker__list {
   flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+  min-height: var(--size-128);
+  overflow: hidden;
 }
 
 .checks-tracker__subtotal {

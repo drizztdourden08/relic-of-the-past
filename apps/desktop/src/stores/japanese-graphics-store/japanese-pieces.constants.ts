@@ -5,4 +5,8 @@ const JA_PAUSE_IDS: readonly number[] = [0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x5
 
 const JA_ENDING_IDS: readonly number[] = [0x4b];
 
-export { JA_ENDING_IDS, JA_MENUS_IDS, JA_PAUSE_IDS };
+const JA_BULLY_FRIEND_IDS: readonly number[] = [0x100 + 43];
+
+const JA_EASTERN_SYMBOL_IDS: readonly number[] = [0x200 + 25, 0x200 + 26];
+
+export { JA_BULLY_FRIEND_IDS, JA_EASTERN_SYMBOL_IDS, JA_ENDING_IDS, JA_MENUS_IDS, JA_PAUSE_IDS };
