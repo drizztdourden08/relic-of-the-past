@@ -436,5 +436,6 @@
   "schema.list-name.basket": "Cesta de acertijos",
   "variable.sword-parts.note": "Cuántas partes de la Espada Cuádruple tienes.",
   "variable.in-four-sword.note": "1 mientras estás dentro del Palacio de la Espada Cuádruple.",
-  "variable.riddle-basket.note": "1 mientras la cesta de acertijos guarda una captura."
+  "variable.riddle-basket.note": "1 mientras la cesta de acertijos guarda una captura.",
+  "variable.sword-part.note": "1 cuando tienes esta parte de la Espada Cuádruple."
 }

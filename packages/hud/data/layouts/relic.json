@@ -4820,15 +4820,61 @@
             "children": [
               {
                 "kind": "element",
-                "id": "panel-sword-parts-each",
+                "id": "panel-sword-part-green",
                 "element": {
-                  "type": "repeat",
-                  "list": {"from": "sword-parts"},
-                  "child": {
-                    "kind": "element",
-                    "id": "panel-sword-part",
-                    "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 16, "h": 16}},
-                    "size": {"w": {"px": 13}, "h": {"px": 13}}
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_green",
+                    "found": "palace-sword-green",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-red",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_red",
+                    "found": "palace-sword-red",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-blue",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_blue",
+                    "found": "palace-sword-blue",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-purple",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_purple",
+                    "found": "palace-sword-purple",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
                   }
                 }
               }

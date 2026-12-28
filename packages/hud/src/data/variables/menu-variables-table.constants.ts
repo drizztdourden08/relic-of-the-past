@@ -20,7 +20,6 @@ const PROGRESS_VARIABLES: readonly HudVariableDef[] = [
   { name: 'dungeons_done', note: { key: 'hud:variable.dungeons-done.note' } },
   { name: 'dungeons_max', note: { key: 'hud:variable.max-of.note', values: { name: 'dungeons_done' } } },
   { name: 'in_dungeon', note: { key: 'hud:variable.in-dungeon.note' } },
-  { name: 'in_four_sword', note: { key: 'hud:variable.in-four-sword.note' } },
   { name: 'riddle_basket', note: { key: 'hud:variable.riddle-basket.note' } },
   { name: 'attack', note: { key: 'hud:variable.attack.note' } },
   { name: 'defence', note: { key: 'hud:variable.defence.note' } },

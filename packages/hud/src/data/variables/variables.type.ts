@@ -46,6 +46,7 @@ interface HudOwnedSource {
   gear: { boots: number; flippers: number; gloves: number; moonPearl: number };
   pendants: number;
   crystals: number;
+  fourSword: { isInside: boolean; parts: number };
 }
 
 export type {
