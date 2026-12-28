@@ -234,6 +234,8 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
 // The music an entrance starts: the cartridge's own for this dungeon's, |engine_music| else.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music);
+// This dungeon's own music, by the engine's number.
+uint8 GbaAlttp_DungeonMusic(void);
 // The palace byte an entrance sets (gba_entrance_palace.c): the cartridge's own for this
 // dungeon's, |engine_palace| else.
 uint8 GbaAlttp_EntrancePalace(int entrance, uint8 engine_palace);

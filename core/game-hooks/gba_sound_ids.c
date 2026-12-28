@@ -63,11 +63,17 @@ bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id) {
 // the same cartridge number and stores the engine's number of that one. Every entrance that
 // does not lead into this dungeon keeps |engine_music|.
 uint8 GbaAlttp_EntranceMusic(int entrance, uint8 engine_music) {
-  MemBlk music = GbaAlttpAsset(kGbaAssetEntranceMusic);
+  uint8 music = GbaAlttp_DungeonMusic();
   size_t entrances = kEntranceData_rooms_SIZE / sizeof(uint16);
-  if (entrance < 0 || (size_t)entrance >= entrances || music.size == 0 || music.ptr[0] == 0)
+  if (entrance < 0 || (size_t)entrance >= entrances || music == 0)
     return engine_music;
-  return GbaAlttp_IsBankRoom(kEntranceData_rooms[entrance]) ? music.ptr[0] : engine_music;
+  return GbaAlttp_IsBankRoom(kEntranceData_rooms[entrance]) ? music : engine_music;
+}
+
+// The engine's number of this dungeon's music, 0 (no change of music) without it.
+uint8 GbaAlttp_DungeonMusic(void) {
+  MemBlk music = GbaAlttpAsset(kGbaAssetEntranceMusic);
+  return music.size == 0 ? 0 : music.ptr[0];
 }
 
 void GbaAlttp_SpriteSound(int k, uint8 cartridge_id) {
