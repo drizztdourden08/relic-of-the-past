@@ -14,6 +14,7 @@ const CRYSTAL_SWITCH: CharacterTargetSpec = {
   ],
   palettes: [
     { id: 'row1', row: 1, label: 'Row 1', followsGame: true, source: { table: 'spriteMain', first: 0, count: 15, at: 1 } },
+    { id: 'row2', row: 2, label: 'Row 2', followsGame: true, source: { table: 'spriteMain', first: 15, count: 15, at: 1 } },
   ],
   poses: [
     [['s82-24', 0, 0, 16]],

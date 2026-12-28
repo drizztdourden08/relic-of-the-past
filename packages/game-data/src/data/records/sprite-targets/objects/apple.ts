@@ -18,7 +18,7 @@ const APPLE: CharacterTargetSpec = {
     [['c-e5', 0, 0, 16]],
   ],
   animations: [],
-  screens: ['screen-078', 'screen-062'],
+  screens: ['screen-078'],
 };
 
 export { APPLE };

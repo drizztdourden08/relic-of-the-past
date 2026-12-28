@@ -49,8 +49,8 @@ const BEAMOS_LASER: CharacterTargetSpec = {
   ],
   animations: [],
   screens: [
-    'screen-121', 'screen-387', 'screen-138', 'screen-137', 'screen-129', 'screen-425', 'screen-444', 'screen-445',
-    'screen-125', 'screen-136',
+    'screen-121', 'screen-387', 'screen-138', 'screen-137', 'screen-129', 'screen-425', 'screen-445', 'screen-444',
+    'screen-125', 'screen-136', 'screen-376',
   ],
 };
 

@@ -4,6 +4,7 @@ import type { TargetPalette } from '@rotp/game-data';
 import { hexWord } from '../check/hex-word';
 import type { CheckedSprite } from '../check/sprite-check.type';
 import type { SpriteRows, SpriteRowsInput } from './build-table.type';
+import { colorsOfPalette } from './colors-of-palette';
 import { rowsOfCell } from './rows-of-cell';
 
 const rowsOf = ({ row, everyRow }: TargetPalette): number[] =>
@@ -19,7 +20,7 @@ const rowsOfSprite = ({ target: record, replacement }: CheckedSprite, { shown, g
     cells: rows.flatMap(({ cells }) => cells),
     streamed: rows.flatMap(({ streamed }) => streamed),
     palettes: record.palettes.flatMap((palette) => {
-      const colors = replacement.palettes[palette.id]?.map(hexWord);
+      const colors = colorsOfPalette(record, replacement, palette)?.map(hexWord);
       return colors ? rowsOf(palette).map((row) => ({ target, row, followsGame: palette.followsGame, colors })) : [];
     }),
   };

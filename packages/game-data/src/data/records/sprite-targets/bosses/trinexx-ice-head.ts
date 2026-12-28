@@ -14,6 +14,7 @@ const TRINEXX_ICE_HEAD: CharacterTargetSpec = {
     ] },
   ],
   palettes: [
+    { id: 'row1', row: 1, label: 'Row 1', followsGame: true, source: { table: 'spriteMain', first: 0, count: 15, at: 1 } },
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteAux1', first: 84, count: 7, at: 1 } },
   ],
   poses: [

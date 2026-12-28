@@ -15,6 +15,7 @@ const HARDHAT_BEETLE: CharacterTargetSpec = {
     ] },
   ],
   palettes: [
+    { id: 'row3', row: 3, label: 'Row 3', followsGame: true, source: { table: 'spriteMain', first: 30, count: 15, at: 1 } },
     { id: 'row4', row: 4, label: 'Row 4', followsGame: true, source: { table: 'spriteMain', first: 45, count: 15, at: 1 } },
   ],
   poses: [

@@ -16,8 +16,8 @@ const TOPPO: CharacterTargetSpec = {
   ],
   poses: [
     [['s17-00', 0, 0, 16]],
-    [['s17-02', 0, 0, 16]],
     [['s17-02', 0, 0, 16, 'x']],
+    [['s17-02', 0, 0, 16]],
   ],
   animations: [],
   screens: ['screen-073', 'screen-066'],

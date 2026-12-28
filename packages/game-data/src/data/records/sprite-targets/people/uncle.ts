@@ -23,8 +23,8 @@ const UNCLE: CharacterTargetSpec = {
     { id: 'row5', row: 5, label: 'Row 5', followsGame: true, source: { table: 'spriteAux1', first: 21, count: 7, at: 1 } },
   ],
   poses: [
-    [['s81-00', 0, -10, 16], ['s81-06', 0, 0, 16]],
     [['s81-08', 0, -28, 16], ['s81-20', -8, -19, 16], ['s81-20', 8, -19, 16, 'x']],
+    [['s81-00', 0, -10, 16], ['s81-06', 0, 0, 16]],
     [['s81-00', 0, 0, 16], ['s81-2c', 0, 10, 16]],
     [['s81-00', 0, -9, 16], ['s81-04', 0, 1, 16, 'x']],
     [['s81-00', 0, -10, 16], ['s81-04', 0, 0, 16]],
@@ -37,7 +37,7 @@ const UNCLE: CharacterTargetSpec = {
     [[4, 8], [3, 8]],
     [[8, 8], [7, 8]],
   ],
-  screens: ['screen-204', 'screen-171'],
+  screens: ['screen-171', 'screen-204'],
 };
 
 export { UNCLE };

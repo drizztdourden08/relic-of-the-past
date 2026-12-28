@@ -18,6 +18,10 @@ const THROWN_THINGS: CharacterTargetSpec = {
     ] },
   ],
   palettes: [
+    {
+      id: 'row0', row: 0, label: 'Row 0', followsGame: true, source: { table: 'spriteAux3', first: 21, count: 7, at: 1 },
+      more: [{ table: 'spriteMisc', first: 63, count: 7, at: 9 }],
+    },
     { id: 'row6', row: 6, label: 'Row 6', followsGame: true, source: { table: 'spriteMisc', first: 70, count: 7, at: 9 } },
   ],
   poses: [
