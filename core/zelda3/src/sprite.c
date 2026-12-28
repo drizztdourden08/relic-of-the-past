@@ -2389,7 +2389,8 @@ void Sprite_CalculateSwordDamage(int k) {  // 86ed3f
 void Sprite_ApplyCalculatedDamage(int k, int a) {  // 86ed89
   if ((sprite_flags3[k] & 0x40) || sprite_type[k] >= 0xD8)
     return;
-  uint8 dmg = GameHook_BarrierDamage(k, kEnemyDamages[damage_type_determiner * 8 | enemy_damage_data[sprite_type[k] * 16 | damage_type_determiner]]);
+  uint8 damage_class = GbaAlttp_RoomSpriteDamageClass(k, enemy_damage_data[sprite_type[k] * 16 | damage_type_determiner]);
+  uint8 dmg = GameHook_BarrierDamage(k, kEnemyDamages[damage_type_determiner * 8 | damage_class]);
   Sprite_GiveDamage(k, dmg, a);
 }
 
@@ -4289,6 +4290,7 @@ void SpritePrep_LoadProperties(int k) {  // 8db818
   sprite_room[k] = player_is_indoors ? dungeon_room_index2 : overworld_area_index;
   sprite_flags3[k] = kSpriteInit_Flags3[j];
   sprite_oam_flags[k] = kSpriteInit_Flags3[j] & 0xf;
+  GbaAlttp_ApplyRoomSpriteProperties(k);
 }
 
 void SpritePrep_LoadPalette(int k) {  // 8db85c

@@ -44,6 +44,7 @@ enum {
   kGbaAssetHostedSprites,  // kGbaPalaceHostedSprites: Per added sprite type: type byte, eight property bytes, sixteen damage classes.
   kGbaAssetLikeLike,  // kGbaPalaceLikeLike: The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).
   kGbaAssetRoomSpritePalettes,  // kGbaPalaceRoomSpritePalettes: Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.
+  kGbaAssetRoomSpriteRows,  // kGbaPalaceRoomSpriteRows: Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same).
   kGbaAlttpAssetCount,
 };
 // clang-format on

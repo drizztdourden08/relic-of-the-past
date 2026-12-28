@@ -97,6 +97,12 @@ bool GbaAlttp_RunHostedSprite(int k);
 // The cartridge's record of an added type: type, eight property bytes, sixteen damage classes.
 const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type);
 void GbaAlttp_KeepHostedSpriteProperties(int k, const uint8 *record);
+// An engine type in a room of this dungeon gets the cartridge's property bytes in place of
+// the engine's. Does nothing in every other room and for a type no room of the dungeon lists.
+void GbaAlttp_ApplyRoomSpriteProperties(int k);
+// The damage class for the hit on sprite k: the cartridge's in a room of this dungeon where
+// it differs, otherwise the engine's, which is passed in.
+uint8 GbaAlttp_RoomSpriteDamageClass(int k, uint8 engine_class);
 // Type 0xF6, the dungeon's last boss. Weak no-ops until the file that owns the fight defines them.
 void GbaAlttp_Sprite_F6_Init(int k);
 void GbaAlttp_Sprite_F6_Main(int k);

@@ -36,6 +36,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },
   { name: 'kGbaPalaceLikeLike', description: 'The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).' },
   { name: 'kGbaPalaceRoomSpritePalettes', description: 'Per room, the three sprite palette numbers of its header palette, as the cartridge table has them.' },
+  { name: 'kGbaPalaceRoomSpriteRows', description: "Per engine sprite type the rooms spawn: type byte, the cartridge's eight property bytes, sixteen damage classes (0xFF where the engine's is the same)." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

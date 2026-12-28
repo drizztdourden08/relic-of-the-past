@@ -6,3 +6,4 @@ export { buildDungeonRooms } from './build-dungeon-rooms';
 export { buildDungeonSecrets } from './build-dungeon-secrets';
 export { buildDungeonSprites } from './build-dungeon-sprites';
 export { buildEnemyDamageData } from './build-enemy-damage-data';
+export { readEnemyDamageClasses } from './read-enemy-damage-classes';

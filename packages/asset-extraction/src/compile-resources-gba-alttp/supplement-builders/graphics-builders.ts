@@ -4,9 +4,13 @@ import { objPaletteRecords } from '../../extensions/second-cartridge-palettes';
 import { ANIMATED_TILES_GBA_4BPP } from '../../extensions/second-cartridge-animated-tiles';
 import { convertGbaSheetToSnes4bpp } from '../../graphics/gba-native';
 import { torchTableRecord } from '../../extensions/second-cartridge-torches';
-import { extractHostedSpriteRecords, extractLikeLikeRecord, extractRoomSpritePaletteSet } from '../../sources/gba-alttp';
+import { readEnemyDamageClasses } from '../../compile-dungeons';
+import {
+  extractHostedSpriteRecords, extractLikeLikeRecord, extractRoomSpritePaletteSet, extractRoomSpriteRows,
+} from '../../sources/gba-alttp';
 import { roomLayersWithOccludersOnTop } from '../room-layers-with-occluders-on-top';
 import { roomMajorLayerBuffers } from '../room-major-layer-buffers';
+import { roomSpriteTypes } from '../room-sprite-types';
 import type { SupplementBuilders, SupplementContext } from './supplement-builders.type';
 
 const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
@@ -32,6 +36,8 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceLikeLike: () => assets.addUint8('kGbaPalaceLikeLike', [...extractLikeLikeRecord(rom)]),
     kGbaPalaceRoomSpritePalettes: () => assets.addUint8('kGbaPalaceRoomSpritePalettes',
       rooms.flatMap(room => [...extractRoomSpritePaletteSet(rom, room.header.palette)])),
+    kGbaPalaceRoomSpriteRows: () => assets.addPacked('kGbaPalaceRoomSpriteRows',
+      extractRoomSpriteRows(rom, readEnemyDamageClasses(snes), roomSpriteTypes(rooms))),
   };
 };
 

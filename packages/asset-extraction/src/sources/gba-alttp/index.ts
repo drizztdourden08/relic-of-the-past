@@ -20,6 +20,7 @@ export type { GbaAlttpTextMessage } from './text-source';
 export {
   extractHostedSpriteRecords,
   extractLikeLikeRecord,
+  extractRoomSpriteRows,
   HOSTED_SPRITE_TYPES,
 } from './hosted-sprite-source';
 export { extractRoomSpritePaletteSet } from './sprite-palette-source';
