@@ -6,6 +6,7 @@ const clearItemPower = (): void => {
   itemPowerState.settingsWord = 0;
   itemPowerState.wishPondPlanArmed = false;
   itemPowerState.fluteDigSpotArmed = false;
+  itemPowerState.telepathicHintsArmed = false;
   itemPowerState.diggingGameArmed = false;
   pushItemPowerWord();
 };

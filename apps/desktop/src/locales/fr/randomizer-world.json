@@ -109,7 +109,7 @@
   "desc.goal": "Ce qui met fin à la seed et ce qu'elle exige de vous d'abord.",
   "desc.green_clock_time": "Minutes qu'une horloge verte ajoute ou retire.",
   "desc.heart_cap": "Les cœurs qu'un plafond plus bas retire de la seed reviennent sous forme de rubis à ramasser.",
-  "desc.hints": "Indique si les dalles et les pierres télépathiques vous disent où sont les choses.",
+  "desc.hints": "Les dalles télépathiques et les conteurs du Monde des Ténèbres vous disent où sont les objets. Activé y mêle des phrases sans indice, Complet ne donne que des indices.",
   "desc.include_npc_checks": "Les récompenses des personnages, des boss et des événements de l'histoire entrent dans le mélange.",
   "desc.include_world_items": "Objets des corniches et des îles, trésors à déterrer ou à atteindre en dash, tablettes, piédestal et clés posées au sol des donjons.",
   "desc.item_power_byrna_barrier": "La barrière bleue rend invulnérable tant qu'elle est active.",
