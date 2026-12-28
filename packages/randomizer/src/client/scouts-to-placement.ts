@@ -6,6 +6,7 @@ import { pondDemandsOfSnapshot } from '../world/fill/pond-demands-of-snapshot';
 import { placementStatsOf } from '../world/fill/placement-stats';
 import { sweepPlacementSpheres } from '../world/fill/verify-placement';
 import { seedTwistsOf } from '../world/seed-twists';
+import { onlineHintsOf } from './online-hints-of';
 import {
   probeDeliverableNpcLocations, probeDeliverablePondLocations, probeDeliverableWorldLocations,
 } from './npc-capability';
@@ -66,13 +67,15 @@ const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
     if (item !== undefined) locations[key] = item;
   }
   const sweep = sweepPlacementSpheres(world);
+  const placed = locations as Record<LocationKey, ItemKey>;
   return {
     seed,
     medallions: world.options.medallions,
-    locations: locations as Record<LocationKey, ItemKey>,
+    locations: placed,
     shopPrices,
     pondDemands,
     ...seedTwistsOf(seed, snapshot.values),
+    ...onlineHintsOf(slotData, placed),
     spheres: sweep.spheres,
     stats: placementStatsOf({
       fillWorld, attempts: 1, shufflePrizes: shufflePrizesFromSnapshot(snapshot), deliverable,

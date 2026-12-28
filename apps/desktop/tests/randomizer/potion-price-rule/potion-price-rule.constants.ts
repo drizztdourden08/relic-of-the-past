@@ -14,6 +14,7 @@ const BASE: Omit<RandomizerOptionChoices, 'shops' | 'shopPrices'> = {
   includeWorldItems: false,
   shufflePrizes: false,
   fluteDigSpot: false,
+  hints: 'off',
   diggingGame: false,
   capacityEnabled: true,
   capacity: {
