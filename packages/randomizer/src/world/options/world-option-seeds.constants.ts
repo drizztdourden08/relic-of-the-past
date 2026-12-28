@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DARK_ROOM_OPTION_SEEDS } from '../dark-rooms/dark-room-options.constants';
 import { STORY_GATE_OPTION_SEEDS } from '../story-gates/story-gate-options.constants';
+import { FLUTE_DIG_SPOT_KEY } from '../flute-dig-spot/flute-dig-spot.constants';
 import { DUNGEON_ITEM_CHOICES, SMALL_KEY_CHOICES } from './option-choice-sets.constants';
 import { optionChoices } from './option-choices';
 import { lockedChoice } from './locked-choice';
@@ -72,6 +73,17 @@ const WORLD_OPTION_SEEDS: readonly OptionSeed[] = [
     ['simple', 4], ['restricted', 5], ['full', 6], ['crossed', 7], ['insanity', 8],
   ), 'vanilla'),
   lockedText({ key: 'entrance_shuffle_seed', displayName: msg('randomizer-world:option.entrance_shuffle_seed'), group: 'world', implementation: 'not-implemented' }, 'random'),
+  {
+    key: FLUTE_DIG_SPOT_KEY,
+    displayName: msg('randomizer-world:option.flute_dig_spot'),
+    group: 'world',
+    kind: 'toggle',
+    implementation: 'active',
+    sourceDefault: false,
+    baseline: false,
+    locked: false,
+    synthetic: true,
+  },
   unlocked(lockedChoice({ key: 'big_key_shuffle', displayName: msg('randomizer-world:option.big_key_shuffle'), group: 'dungeon-items', implementation: 'active' }, DUNGEON_ITEM_CHOICES, 'original_dungeon')),
   unlocked(lockedChoice({ key: 'small_key_shuffle', displayName: msg('randomizer-world:option.small_key_shuffle'), group: 'dungeon-items', implementation: 'active' }, SMALL_KEY_CHOICES, 'original_dungeon')),
   {

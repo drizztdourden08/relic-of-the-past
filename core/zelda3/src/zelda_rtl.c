@@ -814,6 +814,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     }
     if (iris_wide)
       SetIrisWideWindow(i);
+    GameHook_MirrorWaveRow(i);  // the mirror warp's wave in a tall view (mirror_wave_view.c)
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }

@@ -934,7 +934,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/foreign-items/receipt-jump-text.ts
 
-- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer:receipt-jump.*`), so it follows the app language, not the language of the game's text.
+- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer-rotp:receipt-jump.*`), so it follows the app language, not the language of the game's text.
 - The step families carry the jump in the id; a wallet slot resolves through the session's jump table (the same table the core climbs by), so the text can never disagree with the grant.
 - Never a running total: see receipt-jump-message.ts. A progressive id carries no jump of its own, so its label names the next planned step.
 - Undefined for a non upgrade id or an unarmed wallet slot.
@@ -1494,6 +1494,12 @@ Standard-mode structural checks on a finished placement. The reference guarantee
 ## packages/randomizer/src/world/final-fight.constants.ts
 
 What the final fight asks of the bow, read off the core. The evidence, all in the vendored core (read only, never edited here): in `sprite_main.c`, the boss sprite's state 16, after the fourth ceiling fall the last phase opens with `sprite_health[k] = 96`. In the boss sprite's invincibility helper, a blade hit that lands while the hit timer reads 26 stuns the boss for 127 frames and switches its sprite type from 0xD6 to 0xD7 (`sprite_type[k] = 215`); state 19 switches it back. In `ancilla.c` `Ancilla_CheckDamageToSprite_aggressive`, an arrow (damage class 6) fired from the silver bow (`link_item_bow >= 3`) is promoted to class 9, and a class-9 hit on type 0xD7 starts the 32-frame recoil. The enemy damage table the ROM ships (asset `kEnemyDamageData` at 0x83e800, one nibble per damage class, unpacked by `DecompressEnemyDamageSubclasses`) gives type 0xD7 bucket 2 for class 9 and bucket 0 for every other class, and type 0xD6 bucket 0 for both arrow classes, so only a silver shot on the stunned form scores at all. In `sprite.c`, `kEnemyDamages[9 * 8 + 2] = 24` per such hit, and `Sprite_GiveDamage` ends the sprite the moment health minus damage reaches zero. 96 / 24 = 4 exactly: four silver shots, each landed on a fresh stun, and nothing can be farmed between them. Every reading that depends on the count (the final fight's rule, the retro wallet floor, the arrow capacity floor) takes it from here. `final-fight` re-exports these under the path the app imports.
+
+## packages/randomizer/src/world/flute-dig-spot/
+
+- The tile that hides the item of `check-008` on `screen-056`, drawn from the seed when `flute_dig_spot` is on. The draw has its own rng stream, so no other draw of a seed moves. The placement carries the field only when the option is on, and a placement without it keeps the original tile (row 9, column 9).
+- The tiles are the measured set, not every diggable one. On each of them the core digs the item up from every side a player can dig from, and the item lands where he can walk to it. The two rows on the south edge of the area are left out. The game compares the low byte of the position to know that it dug something, so column 0 of an even row never works.
+- The option is a local one (`LOCAL_ONLY_OPTION_KEYS`). The world package and the player file do not carry it, and an online seed keeps the original tile.
 
 ## packages/randomizer/src/world/item-groups/
 

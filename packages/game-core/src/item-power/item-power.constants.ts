@@ -11,6 +11,7 @@ const ITEM_POWER_BIT = {
   hammerLastFight: 256,
   hammerBreaksSeal: 512,
   wishPondPlan: 8192,
+  fluteDigSpot: 131072,
 } as const;
 
 const ITEM_POWER_GATE_WORD = 4;

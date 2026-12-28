@@ -13,6 +13,6 @@ const FORCED_WITHOUT_BEAM: readonly string[] = [
   ITEM_POWER_KEY.hammerTowerSeal,
 ];
 
-const FORCED_ON_REASON: Message = { key: 'randomizer:item-power.forced-reason' };
+const FORCED_ON_REASON: Message = { key: 'randomizer-rotp:item-power.forced-reason' };
 
 export { FORCED_ON_REASON, FORCED_WITHOUT_BEAM, FORCED_WITHOUT_BLADE };

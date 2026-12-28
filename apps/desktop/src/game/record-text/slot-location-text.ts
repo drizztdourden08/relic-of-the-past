@@ -10,12 +10,12 @@ const shelfText = (location: string): string | undefined => {
   if (purchase === undefined) return undefined;
   const { id, name } = getCheck(purchase.slot.checkId);
   const place = recordText('check', id, name);
-  return purchase.depthIndex === 0 ? place : textOf(msg('randomizer:location.restock', { place, purchase: purchase.depthIndex + 1 }));
+  return purchase.depthIndex === 0 ? place : textOf(msg('randomizer-rotp:location.restock', { place, purchase: purchase.depthIndex + 1 }));
 };
 
 const pondText = (location: string): string | undefined => {
   const pond = pondRungOf(location);
-  return pond && `${textOf(msg(`randomizer:pond.name.${pond.pondId}`))} ${pond.rung}`;
+  return pond && `${textOf(msg(`randomizer-rotp:pond.name.${pond.pondId}`))} ${pond.rung}`;
 };
 
 const slotLocationText = (location: string): string | undefined => shelfText(location) ?? pondText(location);

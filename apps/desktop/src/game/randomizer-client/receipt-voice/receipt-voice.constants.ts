@@ -5,7 +5,7 @@ const ENGLISH = 'en';
 
 const JAPANESE = 'ja';
 
-const NAME_NAMESPACES: ReadonlySet<string> = new Set(['record-items', 'record-checks', 'record-places', 'randomizer']);
+const NAME_NAMESPACES: ReadonlySet<string> = new Set(['record-items', 'record-checks', 'record-places', 'randomizer-rotp']);
 
 const LATIN_LANGUAGES: readonly ReceiptLanguage[] = ['fr', 'de', 'it', 'es', 'pt', 'pl', 'nl', 'sv'];
 

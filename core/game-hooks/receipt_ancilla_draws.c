@@ -15,6 +15,9 @@
 #include "src/ancilla.h"
 #include "src/load_gfx.h"
 
+// The buried instrument's own receipt id.
+enum { kInstrumentReceipt = 0x14, kOamPriorityBits = 0x30 };
+
 // True while a hold-up receipt owns the shared animated-tile decode slot (the same
 // guard as the sprite-side draw overrides; these ancillae are killed before their
 // pickup spawns that receipt, so this only defers for an unrelated concurrent grant).
@@ -119,13 +122,12 @@ OamEnt *GameHook_DrawFallingPrizeOverride(int k, int x, int y) {
 
 // The dug-up instrument reveal. Its vanilla grant id is 0x14; its vanilla draw is a
 // single fixed animated tile, decoded once at spawn. True when the assigned item was
-// drawn instead: the caller skips its own OAM write but keeps its off-screen check
-// (the receipt draw writes the same first OAM entry with the same clamping).
-bool GameHook_DrawDugUpItemOverride(int k, int x, int y) {
-  int item = GameHook_PeekNpcGrantItem(0x14);
+// drawn in its place.
+static bool DrawAssignedDugUpItem(int k, int x, int y) {
+  int item = GameHook_PeekNpcGrantItem(kInstrumentReceipt);
   if (item < 0 || kReceiveItemGfx[item] == 0xff) return false;
   if (ReceiptOwnsDecodeSlot()) return false;
-  int grant = GameHook_PeekNpcGrantRaw(0x14);
+  int grant = GameHook_PeekNpcGrantRaw(kInstrumentReceipt);
   ReceiptArt art = ReceiptArtOf(grant, item);
   // This ancilla's per-frame OAM allocation is a single entry; a two-tile receipt
   // shape needs a second. Grow the allocation and let this one frame (the reveal's
@@ -138,4 +140,29 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y) {
   }
   DrawAncillaAsReceiptItem(k, grant, art, x, y);
   return true;
+}
+
+// The instrument itself, through the receipt draw: the same tile, palette and shape as the caller's
+// own write, from the tiles the spawn already decoded. The receipt draw puts everything in front, so
+// the sprite gets the layer priority of the caller's own write back.
+static void DrawInstrument(int k, int x, int y) {
+  OamEnt *oam = GetOamCurPtr();
+  uint8 priority = HIBYTE(oam_priority_value);
+  uint8 saved_item = ancilla_item_to_link[k];
+  ancilla_item_to_link[k] = kInstrumentReceipt;
+  Ancilla_ReceiveItem_Draw(k, x, y);
+  ancilla_item_to_link[k] = saved_item;
+  oam->flags = (oam->flags & ~kOamPriorityBits) | priority;
+}
+
+// True when the caller skips its own OAM write. It keeps its off-screen check either way (the
+// receipt draw writes the same first OAM entry with the same clamping). On the frame a seed's tile
+// moves the item (flute_dig_spot.c) the caller's coordinates are the old ones, so this draws even
+// the vanilla art.
+bool GameHook_DrawDugUpItemOverride(int k, int x, int y) {
+  int dx = 0, dy = 0;
+  bool moved = FluteDigSpot_MoveSpawn(k, &dx, &dy);
+  if (DrawAssignedDugUpItem(k, x + dx, y + dy)) return true;
+  if (moved) DrawInstrument(k, x + dx, y + dy);
+  return moved;
 }

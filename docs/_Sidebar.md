@@ -50,9 +50,11 @@
 - [Inventory](widgets/inventory.md)
 - [Checks](widgets/checks.md)
 - [Cheats](widgets/cheats.md)
+- [Live Controls](widgets/controls.md)
 - [Navigation](widgets/navigation.md)
 - [Debug](widgets/debug.md)
 - [Logs](widgets/logs.md)
+- [Timer](widgets/timer.md)
 
 **Architecture**
 
