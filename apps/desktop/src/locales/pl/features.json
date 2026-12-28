@@ -63,6 +63,8 @@
   "feature.originalEasternSymbol.message": "Wschodni Pałac pokazuje symbol z japońskiej gry. Wymaga zaimportowanego japońskiego ROM-u.",
   "feature.clearOldRoomEnemies.label": "Usuwaj wrogów między salami",
   "feature.clearOldRoomEnemies.message": "Gdy następna sala używa innych obrazków wrogów, wrogowie z opuszczanej sali znikają, zanim widok się przewinie, więc nigdy nie zmieniają się w pomieszane bloki. Nie ma tego w oryginalnej grze, więc zostaw wyłączone dla zgodności z oryginałem.",
+  "feature.spriteReplacement.label": "Pakiety sprite'ów",
+  "feature.spriteReplacement.message": "Rysuje postacie, wrogów, bossów i przedmioty obrazami z pakietów sprite'ów profilu i zmienia drzwi, które zmienia pakiet. Zmienia się tylko obraz. Nie ma tego w oryginalnej grze, więc zostaw wyłączone dla zgodności z oryginałem.",
   "feature.turnWhileDashing.label": "Skręcaj podczas biegu",
   "feature.turnWhileDashing.message": "Pozwala skręcać podczas biegu zamiast trzymać się początkowego kierunku. Zmienia odczucie ruchu, więc zostaw wyłączone dla zgodności z oryginałem.",
   "feature.mirrorToDarkworld.label": "Teleport lustrem do Mrocznego Świata",

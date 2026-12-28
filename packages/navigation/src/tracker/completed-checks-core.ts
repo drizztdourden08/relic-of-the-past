@@ -1,9 +1,9 @@
 /* @layer bridge-wasm @kind logic */
 import { all } from '@rotp/game-data';
-import type { CheckGameId, CheckId } from '@rotp/game-data';
+import type { CheckGameId, CheckId, CheckRecord } from '@rotp/game-data';
 import { isEventFactMet, isOutOfBedFallbackMet, isOverworldFactMet, isProgressFactMet, isRoomFactMet } from './check-facts';
 import { resolveDerivedChecks } from './derived-checks';
-import { completionBitOf } from '@rotp/randomizer';
+import { completionBitOf, isPossessionByte } from '@rotp/randomizer';
 import type { ProgressReaders } from './completed-checks-core.type';
 
 const isFlagFactMet = (gameId: CheckGameId, readers: ProgressReaders): boolean => {
@@ -18,25 +18,31 @@ const isProgressOrEventMet = (gameId: CheckGameId, readers: ProgressReaders): bo
   return Boolean(readEventByte && isEventFactMet(gameId, readEventByte));
 };
 
+const isFactMet = ({ gameId }: CheckRecord, readers: ProgressReaders): boolean => {
+  if (readers.isSeed === true && isPossessionByte(gameId.bufferIndex)) return false;
+  return isFlagFactMet(gameId, readers) || isProgressOrEventMet(gameId, readers);
+};
+
+const isBitSet = (
+  { bufferIndex, mask }: { bufferIndex: number; mask: number },
+  readProgByte: ProgressReaders['readProgByte'],
+): boolean => Boolean(readProgByte && (readProgByte(bufferIndex) & mask) !== 0);
+
 const computeCompletedChecks = (
   readers: ProgressReaders,
   isArmed: (checkId: string) => boolean,
 ): Set<CheckId> => {
-  const { readProgByte, inventory = null } = readers;
+  const { readProgByte, inventory = null, isSeed = false } = readers;
   const completed = new Set<CheckId>();
-  const armed = new Set<CheckId>();
+  const onOwnProof = new Set<CheckId>();
   const checks = all('check');
   for (const check of checks) {
-    const { gameId } = check;
-    const realBit = completionBitOf(check.id);
-    if (realBit !== undefined && isArmed(check.id)) {
-      if (readProgByte && (readProgByte(realBit.bufferIndex) & realBit.mask) !== 0) completed.add(check.id);
-      armed.add(check.id);
-      continue;
-    }
-    if (isFlagFactMet(gameId, readers) || isProgressOrEventMet(gameId, readers)) completed.add(check.id);
+    const realBit = isArmed(check.id) ? completionBitOf(check.id) : undefined;
+    if (realBit !== undefined || (isSeed && check.fallback !== undefined)) onOwnProof.add(check.id);
+    const isDone = realBit === undefined ? isFactMet(check, readers) : isBitSet(realBit, readProgByte);
+    if (isDone) completed.add(check.id);
   }
-  return resolveDerivedChecks(completed, inventory, checks, armed);
+  return resolveDerivedChecks(completed, inventory, checks, onOwnProof);
 };
 
 export { computeCompletedChecks };

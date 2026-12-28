@@ -695,6 +695,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   g_ppu_diag = (enhanced_features0 & kFeatures0_DeveloperTools) ? 1 : 0;
 
   GameHook_DialogHighlightDrawBegin();  // undone by the End call after the draw (dialog_highlight_draw.c)
+  GameHook_ReplaceHandOver(g_zenv.ppu, render_flags);  // undone by GameHook_ReplaceDrawEnd after the draw
   PpuBeginDrawing(g_zenv.ppu, pixel_buffer, pitch, render_flags);
 
   dma_startDma(g_zenv.dma, HDMAEN_copy, true);
@@ -821,6 +822,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // After the draw, so the OAM and the rasteriser's own account of what it drew describe the same frame.
   GameHook_CaptureOamFrame();
   GameHook_HideSpaceBeyondWallsDone();
+  GameHook_ReplaceDrawEnd(g_zenv.ppu);
   GameHook_DialogHighlightDrawEnd();
 }
 

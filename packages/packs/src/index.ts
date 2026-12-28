@@ -1,6 +1,7 @@
 /* @layer package @kind barrel */
 export { selectDuplicate } from './duplicate/select-duplicate';
 export * from './hud-pack';
+export * from './sprite-pack';
 export * as library from './link-sprites/link-sprites';
 export { safeFileName, spriteStem } from './link-sprites/link-sprites';
 export { isRspName, parseRsp } from './link-sprites/parse-rsp';

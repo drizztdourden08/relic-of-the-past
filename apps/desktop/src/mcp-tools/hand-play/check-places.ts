@@ -3,8 +3,8 @@ import type { DevGameState } from '@rotp/game-core';
 import { find } from '@rotp/game-data';
 
 const sharingScreens = ({ gameId }: DevGameState): string[] => {
-  if (gameId.kind !== 'room' || gameId.palace !== undefined) return [];
-  return find('screen', ({ gameId: { roomIndex, palaceIndex } }) => roomIndex === gameId.room && palaceIndex === undefined)
+  if (gameId.kind !== 'room') return [];
+  return find('screen', ({ gameId: { roomIndex, palaceIndex } }) => roomIndex === gameId.room && palaceIndex === gameId.palace)
     .map(({ id }) => id);
 };
 

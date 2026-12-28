@@ -1,7 +1,8 @@
 /* @layer renderer-app @kind logic */
 import type { McpData, McpReplyEnvelope } from '@drizztdourden08/brock-mcp';
-import { getModule, isCoreReady, readGameState } from '@rotp/game-core';
+import { devTeleport, getModule, isCoreReady, readGameState, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
+import { heldBy } from '../hand-play/held-by';
 import { CORE_NOT_RUNNING } from './dev-tools.constants';
 import type { DevToolResult } from './dev-tools.type';
 
@@ -9,7 +10,7 @@ const messageOf = (error: unknown): string => (error instanceof Error ? error.me
 
 const stateOf = (core: DevCore): unknown => {
   try {
-    return readGameState(core);
+    return { ...readGameState(core), heldBy: heldBy(core) };
   } catch (error) {
     return { error: messageOf(error) };
   }
@@ -24,15 +25,18 @@ const errorText = ({ error, nearMatches }: DevToolResult): string => {
 
 const runDevTool = async <Result extends DevToolResult>(
   work: (core: DevCore) => Result | Promise<Result>,
+  stateFor: (core: DevCore) => unknown = stateOf,
 ): Promise<McpReplyEnvelope> => {
   const core = isCoreReady() ? getModule() : null;
   if (!core) return { text: CORE_NOT_RUNNING, isError: true };
+  const { code, advice } = devTeleport.playState(core);
+  if (code === TELEPORT_CODE.gateClosed) return { text: advice, isError: true };
   try {
     const result = await work(core);
-    const data = toData({ ...result, state: stateOf(core) });
+    const data = toData({ ...result, state: stateFor(core) });
     return result.ok ? { data } : { text: errorText(result), data, isError: true };
   } catch (error) {
-    return { text: messageOf(error), data: toData({ ok: false, state: stateOf(core) }), isError: true };
+    return { text: messageOf(error), data: toData({ ok: false, state: stateFor(core) }), isError: true };
   }
 };
 

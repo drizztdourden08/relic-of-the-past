@@ -4,6 +4,7 @@ import { runDevTool } from '../dev-tools/run-dev-tool';
 import { MCP_TOOL_NAMES } from '../mcp-tools.constants';
 import { collectDrops } from './collect-drops';
 import { collectMissText } from './collect-miss-text';
+import { passFade } from './pass-fade';
 import { playLiveScreen } from './play-live-screen';
 import { readCounters } from './read-counters';
 import { withPad } from './with-pad';
@@ -24,6 +25,7 @@ const collectItemsTool = defineMcpTool({
     place: { type: 'boolean', label: 'set the position on this screen for a drop the walk does not reach', optional: true },
   },
   run: (args) => runDevTool((core) => withPad(async (pad) => {
+    await passFade(core, pad);
     const live = playLiveScreen(core);
     const before = readCounters();
     const isPlaced = args.place === true;

@@ -63,6 +63,8 @@
   "feature.originalEasternSymbol.message": "The Eastern Palace shows the symbol of the Japanese game. Needs a Japanese ROM imported.",
   "feature.clearOldRoomEnemies.label": "Clear enemies between rooms",
   "feature.clearOldRoomEnemies.message": "When the next room uses other enemy pictures, the enemies of the room you leave disappear before the view scrolls, so they never turn into scrambled blocks. Not in the original game, so leave off for vanilla parity.",
+  "feature.spriteReplacement.label": "Sprite packs",
+  "feature.spriteReplacement.message": "Draws people, enemies, bosses and items with the art of the sprite packs of the profile, and changes the doorways a pack changes. Only the picture changes. Not in the original game, so leave off for vanilla parity.",
   "feature.turnWhileDashing.label": "Turn while dashing",
   "feature.turnWhileDashing.message": "Lets you turn while dashing instead of committing to the initial direction. Changes how movement feels, so leave off for vanilla parity.",
   "feature.mirrorToDarkworld.label": "Mirror warping to the dark world",

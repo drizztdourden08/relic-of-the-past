@@ -5,13 +5,13 @@ import type { EndingStop } from './hand-play.type';
 import { isEnding } from './is-ending';
 import { nearestDrop } from './nearest-drop';
 import { waitForPickup } from './wait-for-pickup';
-import { walkToPoint } from './walk-to-point';
+import { walkToPoint } from './walk/walk-to-point';
 
 const walkToDrop = async (run: DropRun, { item, spot }: DropTarget): Promise<EndingStop | null> => {
   const { core, live, watch } = run;
   item.tries += 1;
   item.aimed = item.drop.world;
-  const walk = await walkToPoint(core, watch.pad, live, spot.position);
+  const walk = await walkToPoint({ core, pad: watch.pad, live, point: spot.position, floor: item.drop.floor });
   if (item.fate === 'ground') item.stop = walk.reason;
   if (isEnding(walk.reason)) return walk.reason;
   if (item.fate !== 'ground') return null;
