@@ -1,6 +1,7 @@
 /* @layer tests @kind test */
 import { describe, expect, it, vi } from 'vitest';
 import type { ApServerPacket, OnlineNotice } from '@drizztdourden08/brock-randomizer/archipelago';
+import { AP_WORLD_VERSION } from '@rotp/randomizer';
 import { createFakeServer } from '../ap-fake-server';
 import type { FakeRoom } from '../ap-fake-server';
 import { createFakeCore } from '../ap-fake-core';
@@ -34,7 +35,7 @@ const room = (password?: string): FakeRoom => ({
     3: { name: 'Zelda', game: OTHER, type: 1, group_members: [] },
   },
   slotData: {
-    worldVersion: '0.1.0', options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
+    worldVersion: AP_WORLD_VERSION, options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
     preRolled: { shopPrices: [10] }, deathLink: true,
   },
   placements: { 1: { item: 100, location: 1, player: 1, flags: 0 } },

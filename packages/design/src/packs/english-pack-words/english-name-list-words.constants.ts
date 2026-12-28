@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind constants */
-import type { NamesListWords } from '../language/compounds/names';
+import type { NamesListWords } from '../names';
 import { plural } from './plural';
 
 const ENGLISH_NAME_LIST_WORDS: NamesListWords = {

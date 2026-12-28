@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { HudBox } from '../../../../../primitives/HudBox';
 import { cornerCss } from '../../../behavior/corner-css';
 import { radiusCss } from '../../../behavior/radius-css';
-import type { DrawClip } from '../../../behavior/drawn/drawn-node.type';
+import type { DrawClip } from '../../../behavior/drawn-node.type';
 import type { DrawnSurface } from '../HudDrawnNode.type';
 
 const ClipBox = ({ clip, surface, children }: { clip: DrawClip; surface: DrawnSurface; children: ReactNode }) => {

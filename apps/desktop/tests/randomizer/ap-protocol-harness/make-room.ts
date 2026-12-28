@@ -1,4 +1,5 @@
 /* @layer tests @kind helper */
+import { AP_WORLD_VERSION } from '@rotp/randomizer';
 import type { FakeRoom } from '../ap-fake-server';
 import { OWN } from './ap-protocol-harness.constants';
 
@@ -20,7 +21,7 @@ const makeRoom = (overrides: Partial<FakeRoom> = {}): FakeRoom => ({
     2: { name: 'Zelda', game: 'Other', type: 1, group_members: [] },
   },
   slotData: {
-    worldVersion: '0.1.0', options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
+    worldVersion: AP_WORLD_VERSION, options: { goal: 'ganon' }, medallions: { mire: 'Ether', turtleRock: 'Quake' },
     preRolled: { shopPrices: [10] }, deathLink: false,
   },
   placements: {
