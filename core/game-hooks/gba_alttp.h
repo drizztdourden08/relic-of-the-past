@@ -87,4 +87,25 @@ void GbaAlttp_ApplyPyramidEntrance();
 // cells that opening draws. The position table still decides where anything actually opens.
 bool GbaAlttp_IsExtraEntranceTilePair(uint16 lower_left, uint16 lower_right);
 
+// Sprite types the cartridge added past the engine's table (gba_hosted_sprites.c). The room
+// list keeps the cartridge's type; the loader swaps it for the engine type that hosts it.
+uint8 GbaAlttp_HostSpriteType(uint8 type);
+// True when sprite k is an added type and its own preparation ran.
+bool GbaAlttp_InitHostedSprite(int k);
+// True when sprite k is an added type and its own routine ran.
+bool GbaAlttp_RunHostedSprite(int k);
+// The cartridge's record of an added type: type, eight property bytes, sixteen damage classes.
+const uint8 *GbaAlttp_HostedSpriteRecord(uint8 type);
+void GbaAlttp_KeepHostedSpriteProperties(int k, const uint8 *record);
+// Type 0xF6, the dungeon's last boss. Weak no-ops until the file that owns the fight defines them.
+void GbaAlttp_Sprite_F6_Init(int k);
+void GbaAlttp_Sprite_F6_Main(int k);
+// Type 0xF8, the shield eater (gba_like_like.c).
+void GbaAlttp_LikeLike_Init(int k);
+void GbaAlttp_LikeLike_Main(int k);
+
+// A sound by the cartridge's own number (gba_sound_ids.c). Silent when no pair is known.
+bool GbaAlttp_FindSound(uint8 cartridge_id, uint8 *set, uint8 *id);
+void GbaAlttp_SpriteSound(int k, uint8 cartridge_id);
+
 #endif

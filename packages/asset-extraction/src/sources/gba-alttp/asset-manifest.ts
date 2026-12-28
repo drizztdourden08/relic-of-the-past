@@ -33,6 +33,8 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceObjPalettes', description: 'Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.' },
   { name: 'kGbaPalaceAnimatedTiles', description: 'Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
+  { name: 'kGbaPalaceHostedSprites', description: 'Per added sprite type: type byte, eight property bytes, sixteen damage classes.' },
+  { name: 'kGbaPalaceLikeLike', description: 'The shield eater: four X and four Y speeds by direction, then four tiles (two frames, top and bottom left halves).' },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

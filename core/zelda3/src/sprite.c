@@ -3839,7 +3839,7 @@ void Sprite_ManuallySetDeathFlagUW(int k) {  // 89c2f5
 }
 
 int Dungeon_LoadSingleSprite(int k, const uint8 *src) {  // 89c327
-  uint8 y = src[0], x = src[1], type = src[2];
+  uint8 y = src[0], x = src[1], type = GbaAlttp_HostSpriteType(src[2]);
   if (type == 0xe4) {
     if (y == 0xfe || y == 0xfd) {
       sprite_die_action[k - 1] = (y == 0xfe) ? 1 : 2;

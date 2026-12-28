@@ -17,6 +17,11 @@ export {
   extractGbaAlttpText,
 } from './text-source';
 export type { GbaAlttpTextMessage } from './text-source';
+export {
+  extractHostedSpriteRecords,
+  extractLikeLikeRecord,
+  HOSTED_SPRITE_TYPES,
+} from './hosted-sprite-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';
 export { compareSpriteSheets } from './sprite-sheet-identity';
