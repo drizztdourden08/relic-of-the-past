@@ -20,7 +20,7 @@ enum {
 uint8 GameHook_SharedSlotsHeld(void);
 uint8 GameHook_SlotReceiptValue(uint8 item, uint8 held, int arriving);
 bool GameHook_SetSharedSlot(int hud_item, int value);
-void GameHook_SharedSlotsSetExactly(void);
+void GameHook_SharedSlotSetExactly(uint8 hud_item);
 void GameHook_EquipFromSharedSlot(uint8 hud_item, bool split_cells);
 bool GameHook_SharedCellHeld(uint8 hud_item, bool vanilla_held);
 void GameHook_MenuSwapsSharedSlot(void);

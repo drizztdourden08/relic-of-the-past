@@ -115,9 +115,14 @@ bool GameHook_SetSharedSlot(int hud_item, int value) {
   }
 }
 
-void GameHook_SharedSlotsSetExactly(void) {
+void GameHook_SharedSlotSetExactly(uint8 hud_item) {
   if (!GrantSeamOpen()) return;
-  srm_shared_slots = 0;
+  switch (hud_item) {
+    case kHudItem_Bow: srm_silver_owned = 0; break;
+    case kHudItem_Boomerang: srm_shared_slots &= (uint8)~kSlots_Boomerangs; break;
+    case kHudItem_Flute: srm_shared_slots &= (uint8)~kSlots_Flute; break;
+    default: break;
+  }
 }
 
 void GameHook_EquipFromSharedSlot(uint8 hud_item, bool split_cells) {

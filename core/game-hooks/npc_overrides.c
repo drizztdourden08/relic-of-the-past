@@ -20,10 +20,13 @@
 // having substituted upstream at the chest seam (GameHook_OverrideChestItem).
 #include "game_hooks_internal.h"
 #include "save_bytes.h"
+#include "cheat_inventory.h"
+#include "events/event_ids.h"
 
 #define MAX_NPC_OVERRIDES 64
 #define NPC_OVERRIDE_ROOM_ANY 0xFFFF
 #define NPC_OVERRIDE_SPRITE_NONE 0xFF
+#define OLD_MAN_MIRROR 0x1a
 
 typedef struct {
   uint16 room_id;
@@ -71,6 +74,10 @@ bool GameHook_GiftOverrideArmed(uint8 vanilla_item) {
 bool GameHook_GiftGateClosed(uint8 vanilla_item, bool vanilla_closed) {
   if (GameHook_GiftOverrideArmed(vanilla_item))
     return GameHook_SubstitutedGiftTaken(vanilla_item);
+  // The Old Man carries more than his mirror: he follows Link home, and that opens the mountain
+  // start point (kGate_MountainRespawn). A mirror from elsewhere must not send him away, so the
+  // ledger's record of the rescue answers for him (kFeatures5_GiverReoffer).
+  if (vanilla_item == OLD_MAN_MIRROR) return GameHook_GiverTaken(kEvent_OldManRescued, vanilla_closed);
   return vanilla_closed;
 }
 
@@ -78,7 +85,7 @@ bool GameHook_GiftGateClosed(uint8 vanilla_item, bool vanilla_closed) {
 // on owning the elder's gift, so it must follow his gate exactly (real completion bit
 // while his grant is overridden, the vanilla possession test otherwise).
 bool GameHook_MountainSpawnUnlocked(void) {
-  return GameHook_StoryGate(kGate_MountainRespawn, GameHook_GiftGateClosed(0x1a, link_item_mirror == 2));
+  return GameHook_StoryGate(kGate_MountainRespawn, GameHook_GiftGateClosed(OLD_MAN_MIRROR, link_item_mirror == 2));
 }
 
 void GameHook_NpcOverrideBypassOnce(void) {
@@ -143,6 +150,7 @@ uint8 GameHook_OverrideNpcGrantItem(uint8 item) {
   bool anywhere = g_match_anywhere_once;
   g_bypass_once = false;
   g_match_anywhere_once = false;
+  GiftKeepTier_Before(bypass);
   // The receipt cleanup tests the id it ends up holding, so the id it was MEANT to test is
   // recorded here, before any table lookup can replace it (boss_exit_gate.c).
   GameHook_NoteReceiptVanillaId(item);
