@@ -443,6 +443,7 @@
   "layout.name.default": "Padrão",
   "layout.name.compact": "Compacto",
   "layout.name.bottom-right": "Botões embaixo à direita",
+  "layout.name.modern-stream": "Modern para transmissões",
   "preset-bar.meta.built-in": "integrado",
   "preset-bar.meta.custom": "personalizado",
   "editor-toolbar.text.into": "para {target}",

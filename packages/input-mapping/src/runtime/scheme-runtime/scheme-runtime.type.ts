@@ -2,7 +2,9 @@
 import type { ControlSchemeId } from '@rotp/features';
 import type { InputSample } from '../../scheme/binding-pressed.type';
 import type { FunctionMask } from '../../scheme/function-mask/function-mask.type';
-import type { PauseEvent, CoreBindings, InputBinding, ModernBindings, ModernScheme } from '@rotp/game-data';
+import type {
+  ButtonMapping, PauseEvent, CoreBindings, InputBinding, ModernBindings, ModernScheme,
+} from '@rotp/game-data';
 
 interface MenuReading {
   sample: InputSample;
@@ -30,6 +32,7 @@ interface SchemeRuntime {
   scheme: ControlSchemeId;
   bindings: ModernBindings | null;
   core: CoreBindings | null;
+  mappings: readonly ButtonMapping[];
   assignments: ModernScheme;
   mapOnSelect: boolean;
   menuSink: MenuSink;
