@@ -735,7 +735,7 @@ void Ancilla_ExecuteAll() {  // 88832b
   for (int i = 9; i >= 0; i--) {
     cur_object_index = i;
     if (ancilla_type[i])
-      Ancilla_ExecuteOne(ancilla_type[i], i);
+      GameHook_ReplaceRunAncilla(ancilla_type[i], i, &Ancilla_ExecuteOne);
   }
 }
 

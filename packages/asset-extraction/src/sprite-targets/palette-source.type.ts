@@ -1,5 +1,5 @@
 /* @layer shared-asset-extraction @kind types */
-type PaletteSourceTable = 'spriteMain' | 'spriteAux1' | 'spriteAux3' | 'sword' | 'shield';
+type PaletteSourceTable = 'spriteMain' | 'spriteAux1' | 'spriteAux3' | 'spriteMisc' | 'sword' | 'shield';
 
 type PaletteSource = { table: PaletteSourceTable; first: number; count: number; at: number };
 

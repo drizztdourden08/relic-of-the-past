@@ -11,13 +11,13 @@ const SPRITE_REPLACE_BANKS = 8;
 
 const SPRITE_TABLE_MAGIC = 0x54505352;
 
-const SPRITE_TABLE_VERSION = 2;
+const SPRITE_TABLE_VERSION = 3;
 
-const SPRITE_TABLE_BYTES = { header: 16, cast: 8, cell: 36, palette: 36, icon: 172, cellPixels: 32 } as const;
+const SPRITE_TABLE_BYTES = { header: 20, cast: 8, cell: 36, streamed: 68, palette: 36, icon: 172, cellPixels: 32 } as const;
 
-const SPRITE_TABLE_LIMITS = { targets: 255, casts: 1024, cells: 4096, palettes: 1024, icons: 256 } as const;
+const SPRITE_TABLE_LIMITS = { targets: 1024, casts: 4096, cells: 32768, streamed: 8192, palettes: 4096, icons: 256 } as const;
 
-const CAST_KIND_CODES: Record<CastKind, number> = { sprite: 0, follower: 1, credits: 2, intro: 3, item: 4 };
+const CAST_KIND_CODES: Record<CastKind, number> = { sprite: 0, follower: 1, credits: 2, intro: 3, item: 4, ancilla: 5 };
 
 const CAST_WHERE = { any: 0, indoors: 1, overworld: 2 } as const;
 

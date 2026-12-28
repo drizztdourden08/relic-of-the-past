@@ -10,7 +10,7 @@ type PoseStatus = 'game' | 'edited' | 'done';
 type PoseStatusParams = { target: SpriteTargetRecord; pose: TargetPose; draft: StudioArt; saved: StudioArt; game: StudioArt };
 
 const poseStatus = ({ target, pose, draft, saved, game }: PoseStatusParams): PoseStatus => {
-  const cells = pose.parts.flatMap((part) => partPlacements(target, part)).map((placement) => placement.cell);
+  const cells = pose.parts.flatMap((part) => partPlacements(part)).map((placement) => placement.cell);
   const paletteOf = paletteOfCell(target);
   const differs = (other: StudioArt): boolean => cells.some((cell) => {
     const row = paletteOf(cell);

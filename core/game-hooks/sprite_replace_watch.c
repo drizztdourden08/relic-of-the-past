@@ -1,0 +1,71 @@
+/* @layer core-game-hooks @kind native */
+// Who drew what: one record per OAM entry, for a tool that follows a run of the headless core and writes
+// down the tiles, places and colors of every character (the records of packages/game-data come from it).
+//
+// The record uses the seams of the sprite packs (sprite_replace.c) and their rule: the entries that changed
+// while a draw ran are that draw's. Nothing is recorded until a tool asks, and the game reads none of it.
+#include "game_hooks_internal.h"
+#include "sprite_replace.h"
+#include "sprite_replace_table.h"
+
+enum {
+  kWatchSlots = 128,
+  kWatchBytes = kWatchSlots * 4,
+  kWatchNobody = 0xff,
+};
+
+typedef struct WatchOwner {
+  uint8 kind, id, subtype, slot;
+} WatchOwner;
+
+static WatchOwner s_now[kWatchSlots], s_last[kWatchSlots], s_open_owner;
+static uint8 s_before[kWatchBytes], s_item_bytes[kWatchSlots][4];
+static bool s_on, s_open;
+
+bool ReplaceWatch_Open(int kind, int id, int subtype, int slot) {
+  if (!s_on || s_open) return false;
+  s_open = true;
+  s_open_owner = (WatchOwner){(uint8)kind, (uint8)id, (uint8)subtype, (uint8)slot};
+  memcpy(s_before, oam_buf, kWatchBytes);
+  return true;
+}
+
+void ReplaceWatch_Close(void) {
+  const uint8 *now = (const uint8 *)oam_buf;
+  for (int i = 0; i < kWatchSlots; i++) {
+    const uint8 *entry = now + i * 4;
+    if (memcmp(entry, s_before + i * 4, 4) == 0) continue;
+    if (s_now[i].kind == kReplaceCast_Item && memcmp(entry, s_item_bytes[i], 4) == 0) continue;
+    s_now[i] = s_open_owner;
+  }
+  s_open = false;
+}
+
+void ReplaceWatch_Item(const OamEnt *from, const OamEnt *to) {
+  if (!s_on) return;
+  for (const OamEnt *e = from; e < to; e++) {
+    int slot = (int)(e - oam_buf);
+    if (slot < 0 || slot >= kWatchSlots) continue;
+    s_now[slot] = (WatchOwner){kReplaceCast_Item, 0, 0xff, 0};
+    memcpy(s_item_bytes[slot], e, 4);
+  }
+}
+
+void ReplaceWatch_FrameEnd(void) {
+  if (!s_on) return;
+  memcpy(s_last, s_now, sizeof(s_last));
+  memset(s_now, kWatchNobody, sizeof(s_now));
+}
+
+// Starts the record when |on| is set and ends it when it is not. Returns the address of the last frame's
+// 128 owners, four bytes each: cast kind, id, subtype and slot, 0xff where nobody drew. 0 without Developer
+// Tools.
+EMSCRIPTEN_KEEPALIVE
+int WasmDevWatchSpriteDraws(int on) {
+  if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools)) return 0;
+  s_on = on != 0;
+  s_open = false;
+  memset(s_now, kWatchNobody, sizeof(s_now));
+  memset(s_last, kWatchNobody, sizeof(s_last));
+  return (int)(uintptr_t)s_last;
+}
