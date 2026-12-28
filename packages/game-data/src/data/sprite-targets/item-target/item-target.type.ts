@@ -10,6 +10,7 @@ type ItemPictureSpec = {
   receipts: readonly number[];
   files: readonly string[];
   tiles?: readonly number[];
+  shopTile?: number;
 };
 
 type ItemDropSpec = { size: 8 | 16; narrow?: true; tiles: readonly number[]; row: number; files: readonly string[] };

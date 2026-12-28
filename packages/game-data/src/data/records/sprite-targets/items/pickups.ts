@@ -5,7 +5,7 @@ const PICKUP_ITEMS: readonly ItemTargetSpec[] = [
   {
     id: 'small-heart', name: 'Small Heart', item: 'item-125',
     drops: [
-      { size: 8, tiles: [0x29], row: 1, files: ['drop-heart-refill'] },
+      { size: 8, tiles: [0x29, 0x39], row: 1, files: ['drop-heart-refill'] },
     ],
     cast: [{ by: 'sprite', spriteType: 0xd8 }, { by: 'sprite', spriteType: 0xbb }],
   },
@@ -51,7 +51,7 @@ const PICKUP_ITEMS: readonly ItemTargetSpec[] = [
   },
   {
     id: 'bombs-10', name: 'Bombs (10)', item: 'item-050',
-    held: { row: 2, receipts: [49], files: ['receipt-bomb-10'], tiles: [0xe8] },
+    held: { row: 2, receipts: [49], files: ['receipt-bomb-10'], shopTile: 0x28 },
     cast: [{ by: 'sprite', spriteType: 0xbb }],
   },
   {
@@ -61,7 +61,7 @@ const PICKUP_ITEMS: readonly ItemTargetSpec[] = [
   },
   {
     id: 'arrows-10', name: 'Arrows (10)', item: 'item-069',
-    held: { row: 2, receipts: [68], files: ['receipt-arrow-10'], tiles: [0xc4] },
+    held: { row: 2, receipts: [68], files: ['receipt-arrow-10'], shopTile: 0x04 },
     cast: [{ by: 'sprite', spriteType: 0xbb }],
   },
   {

@@ -29,7 +29,7 @@ const TOOL_ITEMS: readonly ItemTargetSpec[] = [
   },
   {
     id: 'red-potion', name: 'Bottle (Red Potion)', item: 'item-044',
-    held: { row: 1, receipts: [43, 46], files: ['hud-bottle-red', 'receipt-bottle-red-potion'], tiles: [0xc0] },
+    held: { row: 1, receipts: [43, 46], files: ['hud-bottle-red', 'receipt-bottle-red-potion'], shopTile: 0x00 },
     cast: [{ by: 'sprite', spriteType: 0xbb }],
   },
   {

@@ -1,11 +1,17 @@
 /* @layer shared-game @kind logic */
+import type { CellSource } from '@rotp/asset-extraction';
 import type { TargetCell, TargetPose } from '../types';
-import { CELL_SIZE, HELD_COLUMNS, HELD_POSE, ITEM_PALETTE, NARROW_QUARTERS, TILE_ROW, WIDE_QUARTERS } from './item-target.constants';
+import { CELL_SIZE, HELD_COLUMNS, HELD_POSE, ITEM_PALETTE, NARROW_QUARTERS, SHOP_SHEET, TILE_ROW, WIDE_QUARTERS } from './item-target.constants';
 import type { ItemPictureSpec } from './item-target.type';
 
-const heldPicture = ({ narrow, receipts, tiles = [] }: ItemPictureSpec): { cells: TargetCell[]; pose: TargetPose } => {
-  const [receiptId = 0] = receipts;
-  const quarters = narrow ? NARROW_QUARTERS : WIDE_QUARTERS;
+const placesOf = ({ tiles = [], shopTile }: ItemPictureSpec, step: number): CellSource[] => [
+  ...tiles.map((first) => ({ from: 'common' as const, tile: first + step })),
+  ...(shopTile === undefined ? [] : [{ from: 'sheet' as const, sheet: SHOP_SHEET, tile: shopTile + step }]),
+];
+
+const heldPicture = (spec: ItemPictureSpec): { cells: TargetCell[]; pose: TargetPose } => {
+  const [receiptId = 0] = spec.receipts;
+  const quarters = spec.narrow ? NARROW_QUARTERS : WIDE_QUARTERS;
   const placeOf = (quarter: number) => ({ column: quarter % HELD_COLUMNS, row: Math.floor(quarter / HELD_COLUMNS) });
   const cells = quarters.map((quarter): TargetCell => {
     const { column, row } = placeOf(quarter);
@@ -13,7 +19,7 @@ const heldPicture = ({ narrow, receipts, tiles = [] }: ItemPictureSpec): { cells
       id: `held-${quarter}`,
       source: { from: 'receipt', receiptId, tile: quarter },
       palette: ITEM_PALETTE,
-      also: tiles.map((first) => ({ from: 'common', tile: first + column + row * TILE_ROW })),
+      also: placesOf(spec, column + row * TILE_ROW),
     };
   });
   const parts = quarters.map((quarter) => {

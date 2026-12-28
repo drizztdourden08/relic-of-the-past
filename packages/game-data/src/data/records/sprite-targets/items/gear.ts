@@ -9,7 +9,7 @@ const GEAR_ITEMS: readonly ItemTargetSpec[] = [
   },
   {
     id: 'fire-shield', name: 'Red Shield', item: 'item-006',
-    held: { row: 5, receipts: [5], files: ['hud-fire-shield', 'receipt-fire-shield'], tiles: [0xcc] },
+    held: { row: 5, receipts: [5], files: ['hud-fire-shield', 'receipt-fire-shield'], shopTile: 0x0c },
     cast: [{ by: 'sprite', spriteType: 0xbb }],
     gear: { sword: 0, shield: 1 },
   },

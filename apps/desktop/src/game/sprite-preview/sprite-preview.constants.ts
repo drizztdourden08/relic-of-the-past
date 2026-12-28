@@ -10,7 +10,7 @@ const CHEAT_GATE_WORD = 3;
 
 const CHEAT_GATE_BITS = 5;
 
-const ITEM_PREVIEW_SCREEN: ScreenId = 'screen-204';
+const ITEM_PREVIEW_SCREEN: ScreenId = 'screen-103';
 
 const ITEM_PREVIEW_STAGE = 2;
 
