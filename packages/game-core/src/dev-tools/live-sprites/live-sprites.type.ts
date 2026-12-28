@@ -11,6 +11,7 @@ interface LiveSprite {
   health: number;
   floor: 'upper' | 'lower';
   hostile: boolean;
+  asleep: boolean;
   immune: boolean;
   boss: boolean;
   drop: string | null;

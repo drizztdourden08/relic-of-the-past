@@ -29,6 +29,7 @@ const BARRIERS: Readonly<Record<string, string>> = {
 };
 
 const NO_ROUTE = 'no walking route leads to it';
+const ONE_WAY = 'a ledge jump, a stair or a door is on the way, so he was not sent there: rotp_walk_to takes him';
 const GONE = 'it was gone before Link touched it: most drops fade after about 8 seconds, and the game removes a drop far '
   + 'from Link';
 const OTHER_FLOOR = 'it lies on the other floor of the room';
@@ -40,5 +41,5 @@ const NO_PLACE_SPOT = 'the game refuses Link at every spot from which he touches
 
 export {
   BARRIER_STEP_PX, BARRIERS, DROP_MOVED_PX, DROP_TRIES, ENDING_STOPS, FALL_WAIT_FRAMES, FLED, GONE, LIES, NO_HOME,
-  NO_PLACE_SPOT, NO_ROUTE, NOT_TAKEN, OTHER_FLOOR, PICKUP_WAIT_FRAMES, STILL_IN_AIR, WATCH_SLACK_PX,
+  NO_PLACE_SPOT, NO_ROUTE, NOT_TAKEN, ONE_WAY, OTHER_FLOOR, PICKUP_WAIT_FRAMES, STILL_IN_AIR, WATCH_SLACK_PX,
 };

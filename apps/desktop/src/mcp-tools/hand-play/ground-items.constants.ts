@@ -30,6 +30,7 @@ const ITEM_SLOTS: Readonly<Record<string, number>> = {
 const USE_FRAMES = 3;
 const USE_IDLE_FRAMES = 30;
 const FACE_TAP_FRAMES = 2;
+const FACE_TURNS = 24;
 
 const ACTIONS: Readonly<Record<string, { button: string; frames: number; then: number }>> = {
   sword: { button: 'B', frames: 3, then: 20 },
@@ -45,5 +46,5 @@ const PLACED_CHECK_KINDS: ReadonlyArray<CheckRecord['kind']> = [
 ];
 
 export {
-  ACTIONS, FACE_TAP_FRAMES, ITEM_SLOTS, ITEM_Y_RAM, PLACED_CHECK_KINDS, USE_FRAMES, USE_IDLE_FRAMES,
+  ACTIONS, FACE_TAP_FRAMES, FACE_TURNS, ITEM_SLOTS, ITEM_Y_RAM, PLACED_CHECK_KINDS, USE_FRAMES, USE_IDLE_FRAMES,
 };
