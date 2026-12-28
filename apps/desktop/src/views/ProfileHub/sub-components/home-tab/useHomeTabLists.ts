@@ -8,6 +8,7 @@ import { fetchQuickSlots } from './fetch-quick-slots';
 import { fetchNormalSaves } from './fetch-normal-saves';
 import { fetchAutoSaves } from './fetch-auto-saves';
 import type { SlotInfo } from './home-tab.type';
+import { useStateCounts } from './useStateCounts';
 
 const useHomeTabLists = (profileId: string) => {
   const [slots, setSlots] = useState<SlotInfo[]>(() =>
@@ -18,6 +19,7 @@ const useHomeTabLists = (profileId: string) => {
   const [autoSaves, setAutoSaves] = useState<AutoSaveInfo[]>([]);
   const [autoScreenshots, setAutoScreenshots] = useState<Record<string, string>>({});
   const [sessions, setSessions] = useState<PlaySession[]>([]);
+  const stateCounts = useStateCounts(profileId, slots);
 
   const loadQuickSlots = useCallback(async () => {
     const d = await fetchQuickSlots(profileId);
@@ -49,7 +51,7 @@ const useHomeTabLists = (profileId: string) => {
   useEffect(() => onAutoSavesChanged(() => { void loadAutoSaves(); }), [loadAutoSaves]);
 
   return {
-    slots, normalSaves, normalScreenshots, autoSaves, autoScreenshots, sessions,
+    slots, normalSaves, normalScreenshots, autoSaves, autoScreenshots, sessions, stateCounts,
     loadQuickSlots, loadNormalSaves, loadAutoSaves,
   };
 };

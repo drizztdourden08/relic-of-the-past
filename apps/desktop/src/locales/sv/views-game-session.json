@@ -17,5 +17,8 @@
   "openFailed.newer": "Den här filen gjordes för en nyare version av appen. Uppdatera appen för att använda den.",
   "openFailed.tooLarge": "Den här filen är för stor.",
   "openFailed.damaged": "Den här filen är ofullständig eller skadad.",
-  "openFailed.unknown": "Appen kunde inte använda filen eller spara den."
+  "openFailed.unknown": "Appen kunde inte använda filen eller spara den.",
+  "runRefused.stateSave": "Körningsreglerna för den här profilen tillåter inte att spara ett läge.",
+  "runRefused.stateLoad": "Körningsreglerna för den här profilen tillåter inte att ladda ett läge.",
+  "runRefused.turbo": "Körningsreglerna för den här profilen tillåter inte Turbo."
 }

@@ -11,6 +11,7 @@
 // edge seen once too many (a state loaded straight into a room) records a place the player was in.
 #include "../game_hooks_internal.h"
 #include "event_areas.h"
+#include "../run_clock.h"
 
 #define AGAHNIM_ALTAR_ROOM 0x30
 #define ALTAR_SCENE_DONE_BIT 0x4000
@@ -42,8 +43,10 @@
 static uint16 s_prev_area = 0xFFFF;
 static uint8 s_prev_indoors = 0xFF;
 
+// The recorders run for the ledger, and for the run clock when the ledger is off: they only
+// call GameHook_RecordEvent, which writes a save byte under the ledger's gate alone.
 static bool LedgerOn(void) {
-  return (enhanced_features5 & kFeatures5_EventLedger) != 0;
+  return (enhanced_features5 & kFeatures5_EventLedger) != 0 || RunClock_On();
 }
 
 static void RecordArea(void) {

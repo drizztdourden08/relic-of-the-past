@@ -76,6 +76,7 @@
     "@rotp/packs": "workspace:*",
     "@rotp/randomizer": "workspace:*",
     "@rotp/roms": "workspace:*",
+    "@rotp/run-record": "workspace:*",
     "@tiptap/core": "^3.30.2",
     "@tiptap/extension-document": "^3.30.2",
     "@tiptap/extension-paragraph": "^3.30.2",

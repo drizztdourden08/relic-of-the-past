@@ -3,10 +3,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: var(--space-md);
   block-size: 100%;
   padding: var(--space-md);
+  overflow-y: auto;
+  text-align: center;
+  container: timer-widget / size;
+}
+
+.timer-widget__clocks,
+.timer-widget__footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .timer-widget__digits {
@@ -16,6 +28,41 @@
   white-space: nowrap;
 }
 
-.timer-widget[data-running='true'] .timer-widget__digits {
+.timer-widget[data-status='running'] .timer-widget__digits,
+.timer-widget[data-status='finished'] .timer-widget__digits {
   color: var(--c-primary-text);
+}
+
+.timer-widget__status {
+  color: var(--c-text);
+}
+
+.timer-widget__splits {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.timer-widget__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: center;
+}
+
+@container timer-widget (max-height: 240px) {
+  .timer-widget__clocks,
+  .timer-widget__footer {
+    gap: 0;
+  }
+
+  .timer-widget__clocks {
+    margin-block: calc(-1 * var(--space-sm));
+  }
+
+  .timer-widget__detail {
+    display: none;
+  }
 }

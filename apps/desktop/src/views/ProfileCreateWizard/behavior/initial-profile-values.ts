@@ -9,6 +9,11 @@ const initialProfileValues = (modules: readonly ProfileWizardStepDef[]): Profile
   preset: 'enhanced',
   language: '',
   msuPack: '',
+  runTimer: true,
+  runSaveStates: true,
+  runLoadPenalty: 0,
+  runTurbo: true,
+  runCheats: true,
   ...wizardInitialSlices(modules),
 });
 

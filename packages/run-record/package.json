@@ -1,0 +1,12 @@
+{
+  "name": "@rotp/run-record",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The record of a timed run: clocks, splits, counts and the check code.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  }
+}

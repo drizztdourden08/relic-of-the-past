@@ -51,5 +51,5 @@ interface InputDisplaySource {
 }
 
 export type {
-  DisplayControl, DisplayFrame, DisplayLive, DisplayMapping, DisplayPad, DisplaySetup, InputDisplay, InputDisplaySource, PadReading, PadReadings,
+  DisplayFrame, DisplayLive, DisplayMapping, DisplayPad, DisplaySetup, InputDisplay, InputDisplaySource, PadReading,
 };
