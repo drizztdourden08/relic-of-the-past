@@ -9,6 +9,8 @@ interface MenuCore {
   ownedMax: GearTiers;
   prizeShuffle: boolean;
   playMinutes: number;
+  mushroomHeld: boolean;
+  acquired: readonly string[];
 }
 
 interface LostController {

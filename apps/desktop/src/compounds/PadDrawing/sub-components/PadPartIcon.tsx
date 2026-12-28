@@ -2,7 +2,7 @@
 import { Svg } from '@drizztdourden08/tessera/primitives';
 import { ICON_BOX, ICON_SPOT } from '../PadDrawing.constants';
 import type { PadPartIconProps } from '../PadDrawing.type';
-import { PART_ART } from './pad-part-art.constants';
+import { PART_ART } from './PadPartIcon.constants';
 
 const PadPartIcon = ({ part, look, state, className }: PadPartIconProps) => {
   const Art = PART_ART[part.kind];

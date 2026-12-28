@@ -6,14 +6,27 @@
   margin: 0;
 }
 
-.keyboard-drawing .shortcut--pressed {
+.key-cap[data-held] {
   --c-surface: var(--c-primary);
   --c-sunken: var(--c-primary);
   --c-primary-text: var(--c-on-primary);
 }
 
+.key-block {
+  --unit: var(--size-40);
+
+  padding: var(--space-sm);
+  background: var(--c-sunken);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--c-border);
+}
+
+.key-block .key-cap {
+  font-size: var(--text-xs);
+}
+
 .key-set {
-  --key-unit: calc(44 * var(--size-1));
+  --unit: var(--key-set-unit);
 
   display: flex;
   flex-direction: column;
@@ -21,37 +34,25 @@
   gap: var(--space-sm);
 }
 
-.key-set__keys {
-  position: relative;
-  inline-size: calc(var(--key-columns) * var(--key-unit));
-  block-size: calc(var(--key-rows) * var(--key-unit));
+.key-set .key-cap {
+  font-size: var(--text-lg);
 }
 
-.key-set__key,
+.key-grid {
+  position: relative;
+}
+
+.key-grid__key,
 .key-set__other {
   display: flex;
-  box-sizing: border-box;
-  inline-size: calc(var(--key-w) * var(--key-unit));
-  block-size: var(--key-unit);
   padding: var(--space-2xs);
-}
-
-.key-set__key {
-  position: absolute;
-  inset-block-start: calc(var(--key-y) * var(--key-unit));
-  inset-inline-start: calc(var(--key-x) * var(--key-unit));
-  block-size: calc(var(--key-h) * var(--key-unit));
-}
-
-.key-set .key-set__cap {
-  font-size: var(--text-lg);
 }
 
 .key-set__others {
   display: flex;
   align-items: center;
   justify-content: center;
-  block-size: var(--key-unit);
+  block-size: var(--unit);
 }
 
 .key-set__code {

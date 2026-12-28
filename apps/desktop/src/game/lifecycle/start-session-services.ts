@@ -4,6 +4,7 @@ import { initHapticBridge } from '@app/input/haptic-bridge/init-haptic-bridge';
 import { getPlatform } from '@drizztdourden08/brock-react';
 import { useDialogStore } from '../../stores/dialog-store';
 import { useGameUIStore } from '../../stores/game-ui-store';
+import { followItems } from '../acquired-items';
 import { saveOnQuit, startAutoSave } from '../auto-save';
 import { deliveryQueue } from '../delivery-queue';
 import { initDialogBridge, initTransitionEventsBridge, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
@@ -22,6 +23,7 @@ const startProfileServices = (): void => {
   startSession(profileId);
   startSramSync();
   startRunClock();
+  followItems(profileId);
   const config = lifecycleState.activeAutoSaveConfig;
   if (config?.enabled) startAutoSave(config.intervalSeconds, config.maxEntries);
 };

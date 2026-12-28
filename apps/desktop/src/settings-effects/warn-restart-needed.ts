@@ -1,12 +1,15 @@
 /* @layer renderer-components @kind logic */
+import { useProfilesStore } from '@drizztdourden08/brock-react';
 import { toast } from '@drizztdourden08/tessera/composites';
 import { LIVE_SETTINGS } from '@app/game';
 import { RESTART_TOAST_ID } from './settings-effects.constants';
 import type { SettingsEffectDeps } from './settings-effects.type';
 
+const playsWithNamesPack = (): boolean => (useProfilesStore.getState().active?.namePacks?.length ?? 0) > 0;
+
 const warnRestartNeeded = (deps: SettingsEffectDeps): void => {
   const { changedKeys, restartToastShownRef, restartMessage } = deps;
-  const restartKeys = changedKeys.filter((k) => !LIVE_SETTINGS.has(k));
+  const restartKeys = changedKeys.filter((k) => !LIVE_SETTINGS.has(k) || (k === 'vanillaSafe' && playsWithNamesPack()));
   if (restartKeys.length > 0 && !restartToastShownRef.current) {
     restartToastShownRef.current = true;
     toast({

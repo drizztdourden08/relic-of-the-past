@@ -6,6 +6,7 @@ import { usedKeys } from '@app/input-display';
 import { shownPad } from '../behavior/shown-pad';
 import type { LiveViewProps } from '../ControlsWidget.type';
 import { PadFigure } from './PadFigure';
+import './ControllerView.css';
 
 const ControllerView = ({ display, prefs }: LiveViewProps) => {
   const t = useT();

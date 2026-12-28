@@ -2,6 +2,7 @@
 import { getInputManager } from '@app/input/input-manager/get-input-manager';
 import { destroyHapticBridge } from '@rotp/input-mapping';
 import { getPlatform } from '@drizztdourden08/brock-react';
+import { followItems } from '../acquired-items';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
@@ -16,6 +17,7 @@ import { saveBeforeQuit } from './save-before-quit';
 const stopSessionServices = (): void => {
   stopAutoSave();
   stopSramSync();
+  followItems(null);
   stopUIBridge();
   stopDialogBridge();
   clearGlyphAtlas();

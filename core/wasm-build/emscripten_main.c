@@ -82,6 +82,22 @@ void NORETURN Die(const char *error) {
 void ZeldaApuLock(void) { /* no-op in WASM */ }
 void ZeldaApuUnlock(void) { /* no-op in WASM */ }
 
+void DrawGameFrame(void) {
+  if (!SdlRenderer_IsReady())
+    return;
+  int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
+  uint8 *pixel_buffer = NULL;
+  int pitch = 0;
+  g_renderer_funcs.BeginDraw(g_snes_width * render_scale,
+                             g_snes_height * render_scale,
+                             &pixel_buffer, &pitch);
+  if (pixel_buffer == NULL)
+    return;
+  ZeldaDrawPpuFrame(pixel_buffer, pitch, g_ppu_render_flags);
+  g_renderer_funcs.EndDraw();
+  GameHook_StreamFramePresented(pixel_buffer, pitch, g_snes_width * render_scale, g_snes_height * render_scale, g_input1_state);
+}
+
 // ---------------------------------------------------------------------------
 // Frame callback for emscripten_set_main_loop
 // ---------------------------------------------------------------------------
@@ -148,16 +164,7 @@ static void MainFrameCallback(void) {
     g_frames_run++;
   }
 
-  // Draw
-  int render_scale = PpuGetCurrentRenderScale(g_zenv.ppu, g_ppu_render_flags);
-  uint8 *pixel_buffer = NULL;
-  int pitch = 0;
-  g_renderer_funcs.BeginDraw(g_snes_width * render_scale,
-                             g_snes_height * render_scale,
-                             &pixel_buffer, &pitch);
-  ZeldaDrawPpuFrame(pixel_buffer, pitch, g_ppu_render_flags);
-  g_renderer_funcs.EndDraw();
-  GameHook_StreamFramePresented(pixel_buffer, pitch, g_snes_width * render_scale, g_snes_height * render_scale, inputs);
+  DrawGameFrame();
 }
 
 // ---------------------------------------------------------------------------

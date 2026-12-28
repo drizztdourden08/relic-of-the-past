@@ -2,9 +2,9 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { PatternLists, PatternSlotConfigs } from '@drizztdourden08/tessera/composites';
-import { HOST_NAME } from '@app/hooks/randomizer/lobby-setup';
+import { HOST_NAME, LOCAL_HOST } from '@app/hooks/randomizer/lobby-setup';
 import type { LobbyConnect, LobbyLocation } from '@app/hooks/randomizer/lobby-setup';
-import { LOBBY_CODE_ALPHABET } from '@drizztdourden08/brock-randomizer/archipelago';
+import { LOBBY_CODE_ALPHABET, serverAddressError } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { TextOf } from './LobbySetup.type';
 
 const LOCATION_OPTIONS: { value: LobbyLocation; label: Message }[] = [
@@ -44,7 +44,13 @@ const HOST_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789.-';
 const hostNameMessage = (text: TextOf) => (host: unknown): string | undefined =>
   host === null || host === undefined || HOST_NAME.test(String(host)) ? undefined : text(msg('compounds:lobby-setup.address.invalid-host'));
 
-const PORT_SLOT = '{port:number 1..65535}';
+const portMessage = (text: TextOf) => (port: unknown): string | undefined => {
+  if (port === null || port === undefined) return undefined;
+  const problem = serverAddressError({ host: LOCAL_HOST, port: String(port) });
+  return problem === null ? undefined : text(problem);
+};
+
+const PORT_SLOT = '{port:text max5 digits}';
 
 const HOST_PATTERN = `{kind:choice @kinds} {host:text max253 lower}:${PORT_SLOT}`;
 
@@ -70,7 +76,11 @@ const addressSlots = (text: TextOf): PatternSlotConfigs => ({
   b: { label: text(msg('compounds:lobby-setup.address.second-number')), placeholder: '0' },
   c: { label: text(msg('compounds:lobby-setup.address.third-number')), placeholder: '0' },
   d: { label: text(msg('compounds:lobby-setup.address.fourth-number')), placeholder: '0' },
-  port: { label: text(msg('compounds:lobby-setup.address.port')), placeholder: text(msg('compounds:lobby-setup.address.port-placeholder')) },
+  port: {
+    label: text(msg('compounds:lobby-setup.address.port')),
+    placeholder: text(msg('compounds:lobby-setup.address.port-placeholder')),
+    validate: portMessage(text),
+  },
 });
 
 export {

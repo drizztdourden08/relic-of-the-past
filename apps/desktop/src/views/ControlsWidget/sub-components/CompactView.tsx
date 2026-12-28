@@ -5,6 +5,7 @@ import { shownPad } from '../behavior/shown-pad';
 import type { LiveViewProps } from '../ControlsWidget.type';
 import { CompactKeys } from './CompactKeys';
 import { CompactPad } from './CompactPad';
+import './CompactView.css';
 
 const CompactView = ({ display, prefs }: LiveViewProps) => {
   const { device, line, shown } = prefs;

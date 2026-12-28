@@ -10,6 +10,8 @@ const NOTHING_FED: FedCore = {
   ownedMax: { sword: 0, shield: 0, mail: 0, bow: 0 },
   prizeShuffle: false,
   playMinutes: 0,
+  mushroomHeld: false,
+  acquired: [],
   viewport: null,
   title: null,
   progress: DEFAULT_PROGRESS,

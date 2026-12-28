@@ -31,7 +31,7 @@ interface SettleExtractionParams {
   setSelected: SelectSet;
 }
 
-type LanguageDeleteParams = PackRemovalBase;
+type LanguageDeleteParams = PackRemovalBase & { languages: readonly LanguageSetSummary[] };
 
 interface LanguageManagerDisplayParams {
   languages: LanguageSetSummary[];

@@ -1,0 +1,20 @@
+/* @layer renderer-widgets @kind style */
+.controls-stage {
+  display: flex;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: var(--space-md);
+}
+
+.controls-stage__pad {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.controls-stage__named {
+  display: flex;
+  inline-size: calc(860 * var(--size-1));
+  block-size: calc(600 * var(--size-1));
+}

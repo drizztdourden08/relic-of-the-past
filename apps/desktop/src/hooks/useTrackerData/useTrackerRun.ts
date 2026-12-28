@@ -7,6 +7,7 @@ import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
 import { useStreamerMode } from '../useStreamerMode';
 import { hideUnopened } from './hide-unopened';
+import { shownCheckTexts } from './shown-check-texts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
@@ -24,11 +25,12 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
     [runKind, checkRecords, inventory, completed],
   );
   const run: RunContext = useMemo(() => {
-    if (!placement) return { kind: runKind, liveItems };
-    if (streaming) return hideUnopened(placementView, completed);
+    if (!placement) return { kind: runKind, liveItems, shownTexts: shownCheckTexts };
+    if (streaming) return { ...hideUnopened(placementView, completed), shownTexts: shownCheckTexts };
     return {
       kind: runKind, placedItems: placementView.itemByCheck,
       foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
+      shownTexts: shownCheckTexts,
     };
   }, [placement, runKind, placementView, liveItems, streaming, completed]);
 

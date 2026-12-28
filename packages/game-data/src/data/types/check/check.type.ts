@@ -72,6 +72,14 @@ type Requirement =
 
 type EventGroup = 'story' | 'dungeon' | 'held' | 'fairy' | 'area' | 'combined' | 'status';
 
+type DungeonRule = 'key-items' | 'every-check';
+
+interface DerivedDungeon {
+  dungeonId: DungeonId;
+  kinds?: readonly CheckKind[];
+  rule?: DungeonRule;
+}
+
 interface CheckRecord {
   id: CheckId;
   gameId: CheckGameId;
@@ -99,11 +107,11 @@ interface CheckRecord {
   now?: PresenceCondition;
   statusOnly?: true;
   eventGroup?: EventGroup;
-  derivedDungeon?: { dungeonId: DungeonId; kinds?: readonly CheckKind[]; tag?: string };
+  derivedDungeon?: DerivedDungeon;
   review?: ReviewMark;
 }
 
 export type {
-  BitState, CheckGameId, CheckKind, CheckPond, CheckRecord, CheckShop, EventGroup, PondId,
+  BitState, CheckGameId, CheckKind, CheckPond, CheckRecord, CheckShop, DungeonRule, EventGroup, PondId,
   PresenceCondition, Requirement, ShopSeamKind, ShopSlotPosition,
 };

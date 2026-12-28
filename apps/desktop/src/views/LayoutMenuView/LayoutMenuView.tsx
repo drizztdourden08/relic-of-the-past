@@ -16,7 +16,7 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
 
   const layoutId = useHudLayoutStore((s) => s.layout.id);
   const open = useMenuOpen();
-  const relay = useMenuTaps();
+  const relay = useMenuTaps(menu.roleButtons);
   const { drawn, session, style } = useMenuFade({ open, enter: menu.enter, exit: menu.exit });
   const hero = useMenuHero(drawn);
   const wanted = useMemo(() => menuShowsSnapshot(menu), [menu]);

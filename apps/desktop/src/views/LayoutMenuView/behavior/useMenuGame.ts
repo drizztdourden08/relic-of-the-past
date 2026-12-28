@@ -1,13 +1,13 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
-import { playMinutes } from '@app/game/session-tracker';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
+import { menuButtons } from './menu-buttons';
+import { menuCoreNow } from './menu-core-now';
 
 const useMenuGame = (): MenuGame => {
   const inventory = useGameUIStore((s) => s.inventory);
@@ -21,16 +21,19 @@ const useMenuGame = (): MenuGame => {
   const dungeonItems = useStatusModel();
   const fed = useFedCoreStore(useShallow(({ fed: core }) => core && {
     wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle, playMinutes: core.playMinutes,
+    mushroomHeld: core.mushroomHeld, acquired: core.acquired, functions: core.functions,
   }));
 
-  return useMemo(() => ({
-    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
-    activeItem: (fed?.wantedItem ?? wantedActiveItem()) || activeItem,
-    ownedMax: fed?.ownedMax ?? ownedMax(),
-    slots: scheme === 'modern' ? (bindings?.slots ?? []) : [],
-    prizesShuffled: fed?.prizeShuffle ?? sessionGateArmed('prizeShuffle'),
-    playMinutes: fed?.playMinutes ?? playMinutes(getProfileId()),
-  }), [
+  return useMemo(() => {
+    const { wantedItem, prizeShuffle, ...core } = fed ?? menuCoreNow(fileNumber);
+    return {
+      inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
+      ...menuButtons(scheme === 'modern' ? bindings : null, assignments, fed?.functions),
+      ...core,
+      activeItem: wantedItem || activeItem,
+      prizesShuffled: prizeShuffle,
+    };
+  }, [
     activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fed, fileNumber, hud, inventory,
     palaceIndex, scheme,
   ]);

@@ -130,7 +130,7 @@ uint32_t WasmGetFeatures2(void) {
 
 EMSCRIPTEN_KEEPALIVE
 void WasmSetPpuRenderFlags(int flags) {
-  g_ppu_render_flags = flags;
+  ApplyRenderFlags(flags);
 }
 
 // Hiding the native HUD/pause menu requires kFeatures3_HudOverride. Both exports only record the

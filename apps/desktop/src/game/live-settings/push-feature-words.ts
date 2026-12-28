@@ -1,0 +1,20 @@
+/* @layer bridge-wasm @kind logic */
+import type { GameSettings } from '@rotp/features';
+import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, callIfExported, FEATURES3_GATE_WORD } from '@rotp/game-core';
+import type { EmscriptenModule } from '@rotp/game-core';
+import { setGameplayGateBits } from '../item-power';
+import { setSettingsStoryGates } from '../story-gates';
+
+const pushFeatureWords = (mod: EmscriptenModule, settings: GameSettings): number => {
+  const features = buildFeatureFlags(settings);
+  mod.ccall('WasmSetFeatures', null, ['number'], [features]);
+  const { features1, features2 } = buildFeatureWords(settings);
+  callIfExported(() => mod.ccall('WasmSetFeatures1', null, ['number'], [features1]));
+  callIfExported(() => mod.ccall('WasmSetFeatures2', null, ['number'], [features2]));
+  callIfExported(() => mod.ccall('WasmSetGateWord', null, ['number', 'number'], [FEATURES3_GATE_WORD, buildFeatureWord3(settings)]));
+  setGameplayGateBits(buildFeatureWord4(settings));
+  setSettingsStoryGates(settings.vanillaSafe);
+  return features;
+};
+
+export { pushFeatureWords };

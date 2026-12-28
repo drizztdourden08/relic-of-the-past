@@ -6,7 +6,7 @@ import type { GlyphSource } from '@rotp/input-mapping';
 import type { PackSlotGlyphInput } from './slot-content.type';
 
 const gamecubeGlyph = ({ icon }: PackSlotGlyphInput['slot']): GlyphSource | null => {
-  const assetPath = icon?.key?.startsWith(GAMECUBE_ICON) ? BUTTON_ICON_PATHS[icon.key] : undefined;
+  const assetPath = icon?.key.startsWith(GAMECUBE_ICON) ? BUTTON_ICON_PATHS[icon.key] : undefined;
   return assetPath ? { kind: 'built-in', assetPath } : null;
 };
 
