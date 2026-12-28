@@ -13,7 +13,7 @@ interface FeedAsset { asset: 'glyphs'; bytes: ArrayBuffer }
 type FeedUpload = FeedMessage | FeedAsset | ArrayBuffer;
 
 interface FeedSetup {
-  setup: { route: RouteId | null; options: OptionValues; scene: PublicScene | null; fromNetwork: boolean };
+  setup: { route: RouteId | null; options: OptionValues; scene: PublicScene | null; fromNetwork: boolean; labels: { play: string } };
 }
 
 type FeedDownload = FeedMessage | FeedSetup;

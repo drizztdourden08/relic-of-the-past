@@ -1,0 +1,55 @@
+/* @layer electron-main @kind constants */
+const QUEUE_LIMIT_BYTES = 4 * 1024 * 1024;
+
+const STUCK_LIMIT_BYTES = 6 * QUEUE_LIMIT_BYTES;
+
+const CLIENT_FRAME_LIMIT_BYTES = 4096;
+
+const WEBSOCKET_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+
+const OPCODE = { text: 1, binary: 2, close: 8 } as const;
+
+const STATUS_INTERVAL_MS = 1000;
+
+const PACK_LEVEL = 1;
+
+const KEY_COOKIE = 'rotp-stream-key';
+
+const PAGE_FILE = 'stream/index.html';
+
+const SOUND_PAGE_FILE = 'stream-sound/index.html';
+
+const STATIC_PREFIXES = ['/assets/', '/stream/', '/stream-sound/'] as const;
+
+const SAFE_RELATIVE_PATH = /^[\w-][\w.-]*(?:\/[\w-][\w.-]*)*$/;
+
+const SPRITE_FILE = /^[\w-][\w.-]*\.png$/;
+
+const COMMON_HEADERS = {
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'cross-origin-resource-policy': 'same-origin',
+  'referrer-policy': 'no-referrer',
+} as const;
+
+const CONTENT_TYPES: ReadonlyMap<string, string> = new Map([
+  ['.html', 'text/html; charset=utf-8'],
+  ['.js', 'text/javascript; charset=utf-8'],
+  ['.css', 'text/css; charset=utf-8'],
+  ['.json', 'application/json; charset=utf-8'],
+  ['.png', 'image/png'],
+  ['.svg', 'image/svg+xml'],
+  ['.woff2', 'font/woff2'],
+  ['.wasm', 'application/wasm'],
+]);
+
+const LISTEN_REFUSALS: ReadonlyMap<string, 'port-in-use' | 'not-allowed' | 'address-gone'> = new Map([
+  ['EADDRINUSE', 'port-in-use'],
+  ['EACCES', 'not-allowed'],
+  ['EADDRNOTAVAIL', 'address-gone'],
+]);
+
+export {
+  CLIENT_FRAME_LIMIT_BYTES, COMMON_HEADERS, CONTENT_TYPES, KEY_COOKIE, LISTEN_REFUSALS, OPCODE, PACK_LEVEL, PAGE_FILE, QUEUE_LIMIT_BYTES,
+  SAFE_RELATIVE_PATH, SOUND_PAGE_FILE, SPRITE_FILE, STATIC_PREFIXES, STATUS_INTERVAL_MS, STUCK_LIMIT_BYTES, WEBSOCKET_GUID,
+};

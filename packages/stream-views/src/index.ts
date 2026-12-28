@@ -15,6 +15,7 @@ export {
 export { isSceneId } from './scene/is-scene-id';
 export type { PublicScene, SceneBox, SceneDef } from './scene/scene.type';
 export { sceneIdOfPath } from './scene/scene-id-of-path';
+export { isRecord } from './settings/is-record';
 export { normalizeSettings } from './settings/normalize-settings';
 export type { RouteSettings, StreamAccess, StreamSound, StreamViewsSettings } from './settings/settings.type';
 export type { OverlaysSlice, PauseOverlay } from './slice/overlays-slice.type';
@@ -24,7 +25,7 @@ export type { SessionKind, SplitRow, StreamSlices } from './slice/stream-slices.
 export type { ListenRefusal, NetworkStatus, RouteStatus, ServerFault, ServerStatus, SoundReport, StreamAddress, StreamClient } from './status/status.type';
 export { stoppedStatus } from './status/stopped-status';
 export {
-  AUDIO_FORMAT, AUDIO_SHAPE, BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, FEED_PORT_MESSAGE, FRAME_FORMAT, HEADER_AT,
+  AUDIO_FORMAT, AUDIO_SHAPE, BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, FEED_PORT_CHANNEL, FEED_PORT_MESSAGE, FRAME_FORMAT, HEADER_AT,
 } from './wire/binary-header.constants';
 export type { AudioFormat, AudioHeader, BinaryKind, FrameFormat, FrameHeader } from './wire/binary-header.type';
 export type { Demand, FeedAsset, FeedDownload, FeedMessage, FeedSetup, FeedUpload, PageReport } from './wire/feed-message.type';

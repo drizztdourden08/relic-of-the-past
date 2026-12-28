@@ -1,0 +1,60 @@
+/* @layer electron-main @kind types */
+import type { Socket } from 'net';
+import type { ListenRefusal, PeerKind, PublicScene, RouteId, RouteSettings, ServerStatus, SliceKind, SoundReport } from '@rotp/stream-views';
+
+interface NetworkAddress { address: string; interface: string }
+
+interface ServerConfig {
+  port: number;
+  loopbackAddress: string;
+  pageRoots: readonly string[];
+  spritesDir: string | null;
+  routes: Record<RouteId, RouteSettings>;
+  scenes: readonly PublicScene[];
+  networkKey: string | null;
+  networkAddresses: readonly NetworkAddress[];
+  soundLabel: string;
+}
+
+interface FeedPort {
+  postMessage: (message: unknown) => void;
+  on: (event: 'message', listener: (event: { data: unknown }) => void) => unknown;
+  start: () => void;
+  close: () => void;
+}
+
+interface ServerDeps {
+  peerKindOf: (remoteAddress: string | undefined) => PeerKind;
+  onStatus: (status: ServerStatus) => void;
+}
+
+interface StreamServer {
+  configure: (config: ServerConfig) => void;
+  acceptFeed: (port: FeedPort) => void;
+  close: () => void;
+}
+
+type HostMessage = { type: 'configure'; config: ServerConfig } | { type: 'feed' };
+
+interface ServerMessage { type: 'status'; status: ServerStatus }
+
+type ClientOrigin = 'this-computer' | 'network';
+
+interface Watch { path: string; route: RouteId | null; needs: readonly SliceKind[]; frames: boolean; sound: boolean }
+
+interface Client extends Watch {
+  id: number;
+  socket: Socket;
+  from: ClientOrigin;
+  address: string;
+  sentFrames: number;
+  sentBytes: number;
+  pending: Buffer;
+  soundReport: SoundReport | null;
+}
+
+interface ListenerState { listening: boolean; refused: ListenRefusal | null }
+
+export type {
+  Client, ClientOrigin, FeedPort, HostMessage, ListenerState, NetworkAddress, ServerConfig, ServerDeps, ServerMessage, StreamServer, Watch,
+};
