@@ -15,8 +15,7 @@ import type { LoadProfileForGameDeps } from './useProfileManagement.type';
 import { ensureProfileAssets } from './ensure-profile-assets';
 import { loadInputProfile } from './load-input-profile';
 import { loadPlayerSprite } from './load-player-sprite';
-import { loadLanguageScreens } from './load-language-screens';
-import { profileNames } from './profile-names';
+import { loadProfileText } from './load-profile-text';
 import { loadJapaneseGraphics } from './load-japanese-graphics';
 
 const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile, setLoadingProfile }: LoadProfileForGameDeps) =>
@@ -52,9 +51,8 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
       setLoadingProfile(null);
       return;
     }
-    const { buffer, language, namePacks } = await profileNames(profile, cached);
+    const { buffer, language } = await loadProfileText(profile, cached, settings);
     const ini = serializeToIni(settings, undefined, language);
-    await loadLanguageScreens(profile.language, namePacks);
 
     resetSession();
 

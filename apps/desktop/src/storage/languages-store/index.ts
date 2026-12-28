@@ -1,5 +1,4 @@
 /* @layer renderer-lib @kind barrel */
-export { listLanguages } from './list-languages';
 export { extractLanguageFromFile } from './extract-language-from-file';
 export { extractLanguageFromUrl } from './extract-language-from-url';
 export { deleteLanguage } from './delete-language';
@@ -8,6 +7,7 @@ export { getPlayedLanguageSet } from './get-played-language-set';
 export { saveLanguageSet } from './save-language-set';
 export { settleLanguageSet } from './settle-language-set';
 export { listLanguageSets } from './list-language-sets';
+export { listSelectableSets } from './list-selectable-sets';
 export { createLanguageSet } from './create-language-set';
 export { duplicateLanguageSet } from './duplicate-language-set';
 export { getLanguageRomFont } from './get-language-rom-font';
