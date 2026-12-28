@@ -6755,6 +6755,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:desc.crystals_needed_for_ganon': Record<never, never>;
     'randomizer-world:desc.crystals_needed_for_gt': Record<never, never>;
     'randomizer-world:desc.death_link': Record<never, never>;
+    'randomizer-world:desc.digging_game_shuffle': Record<never, never>;
     'randomizer-world:desc.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:desc.enemy_damage': Record<never, never>;
     'randomizer-world:desc.enemy_health': Record<never, never>;
@@ -6836,6 +6837,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:option.compass_shuffle': Record<never, never>;
     'randomizer-world:option.countdown_start_time': Record<never, never>;
     'randomizer-world:option.death_link': Record<never, never>;
+    'randomizer-world:option.digging_game_shuffle': Record<never, never>;
     'randomizer-world:option.dungeon_prize_shuffle': Record<never, never>;
     'randomizer-world:option.enemy_damage': Record<never, never>;
     'randomizer-world:option.enemy_health': Record<never, never>;
