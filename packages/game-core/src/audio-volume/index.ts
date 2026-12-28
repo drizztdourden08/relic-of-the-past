@@ -3,5 +3,6 @@ export { getMasterAudioTarget } from './get-master-audio-target';
 export { initMasterVolume } from './init-master-volume';
 export { resetMasterVolume } from './reset-master-volume';
 export { resumeAudio } from './resume-audio';
+export { routeMasterOutput } from './route-master-output';
 export { setMasterVolume } from './set-master-volume';
 export { suspendAudio } from './suspend-audio';
