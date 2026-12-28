@@ -9,7 +9,7 @@
     ".": "./src/index.ts",
     "./buffer": "./src/buffer/index.ts",
     "./node": "./src/node/index.ts",
-    "./release": "./src/release/index.ts",
+    "./rom-release": "./src/rom-release/index.ts",
     "./testing": "./src/testing/index.ts",
     "./package.json": "./package.json"
   },
