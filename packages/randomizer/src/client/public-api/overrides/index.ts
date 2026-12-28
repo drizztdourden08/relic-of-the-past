@@ -6,7 +6,7 @@ export { armedShopState } from '../../apply-overrides/armed-shop-state';
 export { clearArmedShopEntries } from '../../apply-overrides/clear-armed-shop-entries';
 export { rescanShopCatchUp } from '../../apply-overrides/rescan-shop-catch-up';
 export { baselineEntriesOf } from '../../baseline-entries';
-export { detectionOf, isReportableCheck } from '../../check-detection';
+export { detectionOf, isPossessionByte, isReportableCheck } from '../../check-detection';
 export type { CheckDetection } from '../../check-detection';
 export { onDeliveryReady } from '../../delivery-ready';
 export { FIRE_REPORTED_CLASSES } from '../../fire-reported-classes';
@@ -16,6 +16,7 @@ export { disarmFireReporting } from '../../override-fire-registry/disarm-fire-re
 export { fireRegistryState } from '../../override-fire-registry/fire-registry-state';
 export { firedLocations } from '../../override-fire-registry/fired-locations';
 export { isCheckPhysicallyArmed } from '../../override-fire-registry/is-check-physically-armed';
+export { isSeedArmed } from '../../override-fire-registry/is-seed-armed';
 export { markLocationFired } from '../../override-fire-registry/mark-location-fired';
 export { onFiredLocation } from '../../override-fire-registry/on-fired-location';
 export type { FireReportingSession } from '../../override-fire-registry/override-fire-registry.type';

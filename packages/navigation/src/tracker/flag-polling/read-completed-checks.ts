@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { isCheckPhysicallyArmed } from '@rotp/randomizer';
+import { isCheckPhysicallyArmed, isSeedArmed } from '@rotp/randomizer';
 import { computeCompletedChecks } from '../completed-checks-core';
 import type { ProgressReaders } from '../completed-checks-core';
 import { outOfBedCheckId } from '../check-facts';
@@ -34,6 +34,7 @@ const readCompletedChecks = (mod: WasmModule, inventory: ReadonlySet<ItemId> | n
     readRoomWord: roomPtr ? roomWordReader(heap, roomPtr, livePtr).read : null,
     ...byteReaders(heap, { owPtr, progPtr, eventPtr }),
     inventory,
+    isSeed: isSeedArmed(),
   }, isCheckPhysicallyArmed);
 
   if (roomPtr && itemAt(heap, roomPtr - SAVE_DUNG_INFO_RAM + BED_STATE_RAM) >= OUT_OF_BED_STATE) {
