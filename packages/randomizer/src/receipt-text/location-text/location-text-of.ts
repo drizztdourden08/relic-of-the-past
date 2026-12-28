@@ -28,7 +28,7 @@ const shopText = (key: LocationKey, voice: NamedVoice): string | undefined => {
 
 const locationTextOf = (key: LocationKey, voice: ReceiptVoice = ENGLISH_VOICE): string => {
   const { nameOf, texts: { names } } = voice;
-  if (nameOf === undefined || names === undefined) return locationDisplayName(key);
+  if (nameOf === undefined || names === undefined) return voice.renamed?.(key) ?? locationDisplayName(key);
   const named = { names, nameOf };
   return shopText(key, named) ?? (isSlotKey(key) ? pondText(key, named) : checkText(getCheck(key), named));
 };

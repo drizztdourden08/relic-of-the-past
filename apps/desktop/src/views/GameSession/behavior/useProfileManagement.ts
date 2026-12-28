@@ -9,11 +9,12 @@ import * as romsStore from '@app/storage/roms-store';
 import { useReloadTarget } from './useReloadTarget';
 import type { ProfileManagementParams } from './useProfileManagement.type';
 import { useLoadProfileForGame } from './useLoadProfileForGame';
-import { useRomActions } from './useRomActions';
+import { useOpenProfile } from './useOpenProfile';
+import { useRomActions }from './useRomActions';
 import { useDeleteProfile } from './useDeleteProfile';
 
 const useProfileManagement = (params: ProfileManagementParams) => {
-  const { showDialog, dismissDialog, onProfileLoaded, onGameClear, onGameStop } = params;
+  const { showDialog, dismissDialog, onProfileLoaded, onGameClear, onGameStop, isGameRunning } = params;
   const { profiles, active: activeProfile, select, refresh, removeConfirmed } = useProfiles();
 
   const [romStatuses, setRomStatuses] = useState<RomInfo[]>([]);
@@ -38,16 +39,16 @@ const useProfileManagement = (params: ProfileManagementParams) => {
 
   useReloadTarget(activeProfile, loadProfileForGame);
 
-  const handleSelectProfile = useCallback(async (profile: Profile) => {
-    await select(profile);
-  }, [select]);
+  const handleSelectProfile = useOpenProfile({
+    activeProfile, isGameRunning, isLoading: loadingProfile !== null, stopGame: onGameStop, select,
+  });
 
   const handleCreateProfile = useCallback(async (opts: CreateProfileOptions): Promise<CreateProfileResult> => {
     const result = await runCreateProfileFlow(opts);
     if (!result.success) return result;
     await refreshProfilesAndRoms();
-    if (opts.randomizer?.mode !== 'archipelia') await handleSelectProfile(result.profile);
-    return result;
+    if (opts.randomizer?.mode === 'archipelia') return result;
+    return { ...result, opened: await handleSelectProfile(result.profile) };
   }, [refreshProfilesAndRoms, handleSelectProfile]);
 
   const handleDeleteProfile = useDeleteProfile({

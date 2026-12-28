@@ -20,12 +20,12 @@ const HELD_EVENTS: EventSpec[] = [
 ];
 
 const FAIRY_EVENTS: EventSpec[] = [
-  { n: 220, name: 'Waterfall Fairy entered', group: 'fairy', gameId: { roomId: 0x114, mask: VISITED } },
+  { n: 220, name: 'Waterfall Fairy entered', group: 'fairy', gameId: { roomId: 0x114, mask: 0x0a } },
   { n: 221, name: 'Hylia Fairy entered', group: 'fairy', gameId: { roomId: 0x115, mask: 0x0a } },
   { n: 222, name: 'Pyramid Fairy entered', group: 'fairy', gameId: { roomId: 0x116, mask: VISITED } },
   { n: 223, name: 'North Fairy Cave entered', group: 'fairy', gameId: { roomId: 0x08, mask: VISITED } },
   { n: 224, name: 'Long Fairy Cave entered', group: 'fairy', gameId: { roomId: 0x11e, mask: 0x0a } },
-  { n: 225, name: 'Hookshot Fairy Cave entered', group: 'fairy', gameId: { roomId: 0x10c, mask: 0x0a } },
+  { n: 225, name: 'Hookshot Fairy Cave entered', group: 'fairy', gameId: { eventBit: E.fairyHookshot } },
   { n: 235, name: 'Hookshot Fairy Cave far side reached', group: 'fairy', gameId: { eventBit: E.hookshotFairyFarSide },
     requirements: { itemId: 'item-011' } },
   { n: 226, name: 'Lake Hylia Fairy entered', group: 'fairy', gameId: { eventBit: E.fairyLakeHylia } },

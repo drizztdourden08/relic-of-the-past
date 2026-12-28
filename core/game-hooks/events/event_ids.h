@@ -153,6 +153,8 @@ typedef enum {
   // Standing past the water in the Hookshot Fairy's cave. The game marks that tall room visited
   // whole on entry, so its own bits cannot tell the far side from the doorway.
   kEvent_HookshotFairyFarSide,
+  kEvent_Fairy_Hookshot,
+  kEvent_KakarikoKidHint,
   kEventCount,
 } EventId;
 

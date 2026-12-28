@@ -1,7 +1,6 @@
 /* @layer renderer-appshell @kind hook */
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { nav, useNavigationStore, widgets } from '@drizztdourden08/brock-react';
-import { subscribeGameState } from '@rotp/game-core';
 import type { GameSessionValue } from '../GameSession.type';
 import { applyLoadedProfile } from './apply-loaded-profile';
 import { useAppMainEffects } from './useAppMainEffects';
@@ -12,6 +11,7 @@ import { useFailedDocuments } from './useFailedDocuments';
 import { useGameLifecycle } from './useGameLifecycle';
 import { useGamePacks } from './useGamePacks';
 import { useLobbyWatchBoot } from './useLobbyWatchBoot';
+import { useLogsOnError } from './useLogsOnError';
 import { useMsulOpen } from './useMsulOpen';
 import { useOpenHubOnStart } from './useOpenHubOnStart';
 import { useProfileManagement } from './useProfileManagement';
@@ -39,6 +39,7 @@ const useGameSessionValue = (): GameSessionValue => {
     onProfileLoaded: (data) => applyLoadedProfile(data, { game, display, saveState }),
     onGameClear: () => game.clearGame(),
     onGameStop: () => game.stop(),
+    isGameRunning: game.isRunning,
   });
   const saveOverlay = useSaveOverlay(saveState, game.isRunning);
   const screenOpen = useNavigationStore((s) => s.active !== null);
@@ -70,9 +71,7 @@ const useGameSessionValue = (): GameSessionValue => {
   useShellBridges(game.isRunning);
   useStartupVolume();
   useAppMainEffects({ isGameRunning: game.isRunning, screenOpen, openNavWidget });
-  useEffect(() => subscribeGameState((state) => {
-    if (state.status === 'error') widgets.open('logs');
-  }), []);
+  useLogsOnError();
 
   const { activeProfile, loadProfileForGame } = profileMgmt;
   const startGame = useCallback(() => {
