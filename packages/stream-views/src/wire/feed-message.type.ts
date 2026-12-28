@@ -6,7 +6,7 @@ import type { SoundReport } from '../status/status.type';
 
 type FeedMessage = { [K in SliceKind]: { kind: K; slice: StreamSlices[K] } }[SliceKind];
 
-interface Demand { kinds: readonly SliceKind[]; frames: boolean; sound: boolean }
+interface Demand { kinds: readonly SliceKind[]; frames: boolean; sound: boolean; bare: boolean }
 
 interface FeedAsset { asset: 'glyphs'; bytes: ArrayBuffer }
 

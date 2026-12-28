@@ -2,7 +2,8 @@
 type RouteId = 'game' | 'game-no-hud' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed'
   | 'checks' | 'inventory' | 'items' | 'controls' | 'music' | 'sound';
 
-type SliceKind = 'picture' | 'viewport' | 'overlays' | 'hud' | 'dialog' | 'notices' | 'timer' | 'tracker' | 'input' | 'music' | 'session';
+type SliceKind = 'picture' | 'viewport' | 'overlays' | 'hud' | 'dialog' | 'notices' | 'timer' | 'tracker' | 'input' | 'music' | 'session'
+  | 'look' | 'menus' | 'navigation';
 
 type OptionValue = string | number | boolean;
 
@@ -21,6 +22,7 @@ interface RouteDef {
   id: RouteId;
   path: string;
   frames: boolean;
+  bare?: boolean;
   sound: boolean;
   needs: readonly SliceKind[];
   size: RouteSize | 'picture';

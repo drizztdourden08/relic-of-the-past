@@ -4,20 +4,22 @@ import { BACKGROUND, ROWS, SCALE, SHOW_NAME } from './route-options.constants';
 
 const PICTURE = { frames: true, sound: false, size: 'picture', options: [SCALE, BACKGROUND] } as const;
 
+const GAME_NEEDS = ['picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices', 'look', 'menus', 'navigation'] as const;
+
 const CARD = { width: 420, height: 240 };
 
 const QUIET = { frames: false, sound: false };
 
 const STREAM_ROUTES: readonly RouteDef[] = [
-  { id: 'game', path: '/game', ...PICTURE, needs: ['picture', 'viewport', 'overlays', 'hud', 'dialog', 'notices'] },
-  { id: 'game-no-hud', path: '/game/no-hud', ...PICTURE, needs: ['picture', 'viewport', 'overlays', 'dialog', 'notices'] },
+  { id: 'game', path: '/game', ...PICTURE, needs: GAME_NEEDS },
+  { id: 'game-no-hud', path: '/game/no-hud', ...PICTURE, bare: true, needs: GAME_NEEDS },
   {
-    id: 'hud', path: '/hud', ...QUIET, needs: ['picture', 'hud'], size: 'picture',
+    id: 'hud', path: '/hud', ...QUIET, needs: ['picture', 'hud', 'look'], size: 'picture',
     options: [{ key: 'layout', kind: 'name', initial: '' }, SCALE, BACKGROUND],
   },
-  { id: 'dialog', path: '/dialog', ...QUIET, needs: ['dialog'], size: { width: 1024, height: 320 }, options: [SCALE, BACKGROUND] },
+  { id: 'dialog', path: '/dialog', ...QUIET, needs: ['dialog', 'look'], size: { width: 1024, height: 320 }, options: [SCALE, BACKGROUND] },
   {
-    id: 'notices', path: '/notices', ...QUIET, needs: ['notices'], size: { width: 640, height: 240 },
+    id: 'notices', path: '/notices', ...QUIET, needs: ['notices', 'look'], size: { width: 640, height: 240 },
     options: [
       { key: 'max', kind: 'number', min: 1, max: 8, initial: 3 }, { key: 'seconds', kind: 'number', min: 1, max: 30, initial: 5 },
       BACKGROUND,

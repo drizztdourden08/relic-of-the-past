@@ -25,9 +25,9 @@ export type { SessionKind, SplitRow, StreamSlices } from './slice/stream-slices.
 export type { ListenRefusal, NetworkStatus, RouteStatus, ServerFault, ServerStatus, SoundReport, StreamAddress, StreamClient } from './status/status.type';
 export { stoppedStatus } from './status/stopped-status';
 export {
-  AUDIO_FORMAT, AUDIO_SHAPE, BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, FEED_PORT_CHANNEL, FEED_PORT_MESSAGE, FRAME_FORMAT, HEADER_AT,
+  AUDIO_FORMAT, AUDIO_SHAPE, BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, FEED_PORT_CHANNEL, FEED_PORT_MESSAGE, FRAME_FORMAT, HEADER_AT, PICTURE_KINDS,
 } from './wire/binary-header.constants';
-export type { AudioFormat, AudioHeader, BinaryKind, FrameFormat, FrameHeader } from './wire/binary-header.type';
+export type { AudioFormat, AudioHeader, BinaryKind, FrameFormat, FrameHeader, PictureKind } from './wire/binary-header.type';
 export type { Demand, FeedAsset, FeedDownload, FeedMessage, FeedSetup, FeedUpload, PageReport } from './wire/feed-message.type';
 export { readAudioHeader } from './wire/read-audio-header';
 export { readBinaryKind } from './wire/read-binary-kind';
