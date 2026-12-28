@@ -45,4 +45,8 @@ uint8 GameHook_TowerPostSprite(int k, uint8 type);
 // FindInAssetArray.
 bool GameHook_EasternSymbolSheet(int asset, int idx, MemBlk *out);
 
+// Repoints the entry the bully's friend |k| just drew at a sad picture, while he is kicked
+// (cut_bully_friend.c). Call site: sprite_main.c, Sprite_PinkBall.
+void GameHook_BullyFriendFace(int k);
+
 #endif  // CUT_CONTENT_H

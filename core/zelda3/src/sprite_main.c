@@ -24810,6 +24810,7 @@ void Sprite_B9_BullyAndPinkBall(int k) {  // 9eeb33
 void Sprite_PinkBall(int k) {  // 9eeb40
   Oam_AllocateDeferToPlayer(k);
   SpriteDraw_SingleLarge(k);
+  GameHook_BullyFriendFace(k);
   if (Sprite_ReturnIfInactive(k))
     return;
   PinkBall_HandleMessage(k);
