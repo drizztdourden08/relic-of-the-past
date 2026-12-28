@@ -951,7 +951,7 @@ progress is indeterminate.
 - `readRunView` returns the one plain object the widget draws. Another surface (a stream page) reads the same object and needs nothing else from this folder.
 - The record is written every 10 seconds, at each split, and when the session closes.
 - `closeRunBeforeQuit` is the `onBeforeQuit` step of the app shell, which waits for it. A write started in `pagehide` does not arrive before the window is gone, so without this step each normal quit would lose seconds and mark the run as a crash. It writes a closed copy and leaves the run in the store open, because another quit step can still keep the app running. The `pagehide` write is skipped after it, or the cut off write would leave a temporary file behind.
-- Switching profiles pushes the settings of the new profile into the session that is still ending. `syncRunClockSetting` takes only the settings of the profile the clock was started for, so a profile with the timer off gets no run from it.
+- The clock does not follow the live settings push. While profiles switch, that push carries the settings of one profile into the session of another. `startRunClock` reads the stored setting of its own profile, and `syncRunClockSetting` runs only for a change the player makes on that profile.
 
 ## apps/desktop/src/game/split-text/
 

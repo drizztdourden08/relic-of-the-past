@@ -4,7 +4,6 @@ import { log } from '../../log-bus';
 import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, keepOwnedGear, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
 import { setGameplayGateBits } from '../item-power';
 import { pushDialogLive } from '../live-settings-dialog';
-import { syncRunClockSetting } from '../run';
 import { setSettingsStoryGates } from '../story-gates';
 import type { EmscriptenModule } from '@rotp/game-core';
 import { pushVolumes } from '@rotp/msu';
@@ -32,7 +31,6 @@ const applyLiveSettings = (settings: GameSettings): void => {
   pushVolumes(mod, settings);
   pushDisplaySwitches(mod, settings);
   pushDialogLive(settings);
-  syncRunClockSetting(settings);
   log.app(`Live settings pushed: features 0x${features.toString(16)}, ppu 0x${ppuFlags.toString(16)}`);
 };
 
