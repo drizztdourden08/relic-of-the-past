@@ -5662,7 +5662,7 @@ void RevealPotItem(uint16 pos6, uint16 pos4) {  // 81e6b2
   if (data < 0x80) {
     if (data != 8) {
       uint16 mask = 1 << index;
-      uint16 *pr = &pots_revealed_in_room[dungeon_room_index];
+      uint16 *pr = &pots_revealed_in_room[GbaAlttp_PotsRevealedIndex(dungeon_room_index)];
       if (*pr & mask)
         return;
       *pr |= mask;

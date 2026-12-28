@@ -81,3 +81,16 @@ void GbaAlttp_RegisterBakedTorches(uint16 room) {
       return;
   }
 }
+
+/**
+ * How long a torch burns once lit.
+ *
+ * The cartridge's lighting routine (ROM 0x0808a4cc) gives the torch of its water room 0xE0
+ * counts where every other room gets the base game's 0xC0 (the compare is at ROM 0x0808a510).
+ * A count is four frames, so the water stays slow for 896 frames, long enough to swim the
+ * channel against it.
+ */
+uint8 GbaAlttp_TorchBurnTime(uint8 vanilla) {
+  enum { kWaterRoomBurnTime = 0xe0 };
+  return GbaAlttp_IsWaterRoom() ? kWaterRoomBurnTime : vanilla;
+}

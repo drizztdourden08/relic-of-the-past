@@ -93,6 +93,7 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   int index = GbaAlttpFindRoom(dungeon_room_index);
   if (index < 0)
     return;
+  bool faded_out = GbaAlttp_PictureIsFadedOut();
   MemBlk palette = FindIndexInMemblk(GbaAlttpAsset(kGbaAssetBgPalettes), index);
   if (palette.size != 6 * 16 * sizeof(uint16))
     return;
@@ -108,6 +109,7 @@ void GbaAlttp_ApplyDungeonPalette(void) {
   }
   /* Rooms of this dungeon can differ in palette; the engine never pushes the buffers to the
      palette memory on a same-dungeon transition because base rooms never change sets. */
+  GbaAlttp_KeepPictureFadedOut(faded_out);
   flag_update_cgram_in_nmi = 1;
 }
 

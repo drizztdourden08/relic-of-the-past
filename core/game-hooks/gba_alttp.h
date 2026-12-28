@@ -60,6 +60,14 @@ bool GbaAlttp_HasFourSwordParts(void);
 bool GbaAlttp_RunPrizeTag(int k);
 /* Answers for this dungeon's barrier whether it throws a blow back. False outside the dungeon. */
 bool GbaAlttp_BarrierRepels(bool *repels);
+/* The word of looked-under pots a room uses. */
+int GbaAlttp_PotsRevealedIndex(uint16 room);
+/* How long a torch burns once lit, in the engine's own counts. */
+uint8 GbaAlttp_TorchBurnTime(uint8 vanilla);
+/* True while a fade has left the room's colours black on screen. */
+bool GbaAlttp_PictureIsFadedOut(void);
+/* Puts the black picture back after a palette load, when it was black before. */
+void GbaAlttp_KeepPictureFadedOut(bool faded_out);
 bool GbaAlttp_ApplyWaterCurrent(void);
 bool GbaAlttp_WaterCurrentCarries(void);
 void GbaAlttp_ApplyDungeonGraphics(void);
