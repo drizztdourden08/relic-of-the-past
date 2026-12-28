@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { Box, Button, Flex, Icon, Pressable, SegmentedControl, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import type { EditorPartProps } from '../behavior/editor-screen.type';
 import { poseLayout } from '../behavior/pose-layout';
+import { poseMirrored } from '../behavior/pose-mirrored';
 import { CLOCK_SPEEDS } from '../SpriteStudio.constants';
 import { ArtPicture } from './ArtPicture';
 
@@ -27,7 +28,7 @@ const PoseTimeline = ({ editor }: EditorPartProps) => {
         </Button>
         <SegmentedControl
           size="sm"
-          label={t('views-sprite-studio:timeline.speedLabel')}
+          aria-label={t('views-sprite-studio:timeline.speedLabel')}
           value={clock.speed}
           options={CLOCK_SPEEDS.map((speed) => ({ value: speed, label: t(`views-sprite-studio:timeline.speed.${speed}`) }))}
           onChange={clock.setSpeed}
@@ -47,7 +48,9 @@ const PoseTimeline = ({ editor }: EditorPartProps) => {
             <Box className="sprite-studio__frame-art">
               <ArtPicture target={target} art={draft.art} layout={poseLayout(target, frame.pose)} box={48} label="" />
             </Box>
-            <Text variant="caption" tone="muted">{t('views-sprite-studio:timeline.frames', { count: frame.frames })}</Text>
+            <Text variant="caption" tone="muted">
+              {t(poseMirrored(frame.pose) ? 'views-sprite-studio:timeline.mirrored' : 'views-sprite-studio:timeline.frames', { count: frame.frames })}
+</Text>
           </Pressable>
         ))}
       </Flex>

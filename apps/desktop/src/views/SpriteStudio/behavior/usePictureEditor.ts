@@ -24,7 +24,7 @@ const usePictureEditor = ({ target, game, replacement, onSave }: PictureEditorPa
   const view = useEditorView(target);
   const draft = usePictureDraft(game, replacement);
   const tools = usePictureTools({ target, layout: view.layout, draft });
-  const palette = usePaletteEdit({ target, art: draft.art, cell: tools.cell, commit: draft.commit });
+  const palette = usePaletteEdit({ target, art: draft.art, game, cell: tools.cell, commit: draft.commit });
   const clock = usePoseClock({ frames: view.frames, poseId: view.pose?.id, onPose: view.setPoseId });
   const png = usePngTransfer({ target, layout: view.layout, art: draft.art, fileName: target.name, commit: draft.commit });
   const paletteOf = useMemo(() => paletteOfCell(target), [target]);

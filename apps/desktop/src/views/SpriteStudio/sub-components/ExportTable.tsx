@@ -1,14 +1,11 @@
 /* @layer renderer-components @kind component */
-import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Table, TableCell, TableRow, TableSection } from '@drizztdourden08/tessera/primitives';
-import { SPRITE_PACK_FILES } from '@rotp/hub-contracts';
-import { exportRows } from '../behavior/export-rows';
+import { savedAsKey } from '../behavior/saved-as-key';
 import type { ExportTableProps } from './ExportTable.type';
 
-const ExportTable = ({ pack, entries }: ExportTableProps) => {
+const ExportTable = ({ rows }: ExportTableProps) => {
   const t = useT();
-  const rows = useMemo(() => exportRows(pack, entries), [entries, pack]);
 
   return (
     <Table striped>
@@ -25,10 +22,12 @@ const ExportTable = ({ pack, entries }: ExportTableProps) => {
           <TableRow key={row.id}>
             <TableCell>{row.name}</TableCell>
             <TableCell>
-              {row.building ? t('views-sprite-studio:export.doorway') : t('views-sprite-studio:detail.picturesOf', { changed: row.changed, total: row.total })}
+              {t(row.building ? 'views-sprite-studio:export.doorway' : 'views-sprite-studio:detail.picturesOf', { changed: row.changed, total: row.total })}
             </TableCell>
-            <TableCell>{row.building ? '' : t('views-sprite-studio:detail.palettes', { count: row.palettes })}</TableCell>
-            <TableCell>{row.building ? SPRITE_PACK_FILES.manifest : `${SPRITE_PACK_FILES.sheets}${row.id}.png`}</TableCell>
+            <TableCell>
+              {row.building || row.palettes === 0 ? t('views-sprite-studio:under.game') : t('views-sprite-studio:detail.palettes', { count: row.palettes })}
+            </TableCell>
+            <TableCell>{t(savedAsKey(row))}</TableCell>
           </TableRow>
         ))}
       </TableSection>

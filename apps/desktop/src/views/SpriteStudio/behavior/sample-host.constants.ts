@@ -12,6 +12,6 @@ const SAMPLE_BUILDINGS: readonly StudioBuilding[] = [
 
 const SAMPLE_AUTHOR = 'Sample author';
 
-const SAMPLE_LICENSE = 'CC BY 4.0';
+const SAMPLE_LICENSE = 'CC-BY-4.0';
 
 export { SAMPLE_AUTHOR, SAMPLE_BUILDINGS, SAMPLE_COLORS, SAMPLE_LICENSE };

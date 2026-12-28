@@ -18,3 +18,4 @@ const exportRows = (pack: StudioPack, entries: readonly StudioEntry[]): ExportRo
 };
 
 export { exportRows };
+export type { ExportRow };

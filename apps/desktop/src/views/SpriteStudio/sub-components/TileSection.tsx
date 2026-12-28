@@ -36,7 +36,7 @@ const TileSection = ({ editor }: EditorPartProps) => {
           <Button size="sm" variant="secondary" fullWidth disabled={!tools.cell} onClick={editor.copyGameTile}>
             {t('views-sprite-studio:gameArt.copy')}
           </Button>
-          <Button size="sm" variant="ghost" fullWidth icon={<Icon name="undo-2" />} disabled={draft.art === game} onClick={editor.backToGameArt}>
+          <Button size="sm" variant="danger" fullWidth icon={<Icon name="undo-2" />} disabled={draft.art === game} onClick={editor.backToGameArt}>
             {t('views-sprite-studio:action.backToGameArt')}
           </Button>
         </Stack>

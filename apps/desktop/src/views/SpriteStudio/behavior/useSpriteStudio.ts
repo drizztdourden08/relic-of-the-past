@@ -1,15 +1,15 @@
 /* @layer renderer-hooks @kind logic */
 import { useMemo } from 'react';
-import { allSpriteTargets } from '@rotp/game-data';
 import type { SpriteStudioProps } from '../SpriteStudio.type';
 import { studioEntries } from './studio-entries';
 import { useGameArt } from './useGameArt';
+import { useNamedTargets } from './useNamedTargets';
 import { usePackActions } from './usePackActions';
 import { useStudioView } from './useStudioView';
 import { useTargetFilter } from './useTargetFilter';
 
 const useSpriteStudio = ({ host, targets }: SpriteStudioProps) => {
-  const records = useMemo(() => targets ?? allSpriteTargets(), [targets]);
+  const records = useNamedTargets(targets);
   const entries = useMemo(() => studioEntries(records, host.buildings), [host.buildings, records]);
   const view = useStudioView(host.packs, entries);
   const filter = useTargetFilter(entries, view.pack);

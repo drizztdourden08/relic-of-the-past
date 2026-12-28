@@ -1,18 +1,21 @@
 /* @layer renderer-hooks @kind logic */
 import { useMemo, useRef, useState } from 'react';
 import { allSpriteTargets } from '@rotp/game-data';
+import type { BxelReturn } from '@rotp/packs';
 import type { SpriteStudioHost, StudioPack } from '../SpriteStudio.type';
 import { packagePack } from './package-pack';
 import { SAMPLE_AUTHOR, SAMPLE_BUILDINGS, SAMPLE_LICENSE } from './sample-host.constants';
 import { samplePacks } from './sample-packs';
+import { useSampleBxel } from './useSampleBxel';
 
-type SampleHostOptions = Pick<SpriteStudioHost, 'loadGameArt'>;
+type SampleHostOptions = Pick<SpriteStudioHost, 'loadGameArt'> & { bxelReturn?: (targetId: string) => BxelReturn | null };
 
 const NO_ART: SampleHostOptions = { loadGameArt: () => Promise.resolve(null) };
 
 const done = (): Promise<void> => Promise.resolve();
 
-const useSampleHost = ({ loadGameArt }: SampleHostOptions = NO_ART): SpriteStudioHost => {
+const useSampleHost = ({ loadGameArt, bxelReturn }: SampleHostOptions = NO_ART): SpriteStudioHost => {
+  const bxel = useSampleBxel(bxelReturn);
   const [packs, setPacks] = useState<StudioPack[]>(() => samplePacks(allSpriteTargets()));
   const made = useRef(0);
 
@@ -54,8 +57,9 @@ const useSampleHost = ({ loadGameArt }: SampleHostOptions = NO_ART): SpriteStudi
         return done();
       },
       useInGame: (packId) => change(packId, { on: true }),
+      bxel,
     };
-  }, [loadGameArt, packs]);
+  }, [bxel, loadGameArt, packs]);
 };
 
 export { useSampleHost };

@@ -7,6 +7,7 @@ import { useEditorBar } from '../behavior/useEditorBar';
 import { useEditorTools } from '../behavior/useEditorTools';
 import { usePictureEditor } from '../behavior/usePictureEditor';
 import { COLOR_PANEL_WIDTH, POSE_PANEL_WIDTH } from '../SpriteStudio.constants';
+import { BxelNotice } from './BxelNotice';
 import { ColorSection } from './ColorSection';
 import type { EditScreenProps } from './EditScreen.type';
 import { PictureStage } from './PictureStage';
@@ -18,14 +19,16 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
   const { host, view, actions } = model;
   const replacement = pack.replacements.find((candidate) => candidate.target === target.id);
   const editor = usePictureEditor({ target, game, replacement, onSave: actions.saveReplacement });
-  const { seeInGame, openInBxel } = host;
+  const { seeInGame, bxel } = host;
   const groups = useEditorBar({
     editor,
     onBack: view.closeEditor,
     onSeeInGame: seeInGame && (() => seeInGame(pack.id, target.id)),
-    onOpenInBxel: openInBxel && (() => openInBxel(pack.id, target.id)),
+    onOpenInBxel: bxel && (() => bxel.open(pack.id, target.id)),
   });
   const toolbar = useEditorTools(editor);
+  const follow = bxel?.follow;
+  const followed = follow?.packId === pack.id && follow.targetId === target.id ? follow : null;
 
   return (
     <StudioLayout
@@ -40,7 +43,12 @@ const EditScreen = ({ model, pack, target, game }: EditScreenProps) => {
           </Status>
         ),
         groups,
-        notices: editor.png.notice ? <Text variant="caption" tone="muted">{editor.png.notice}</Text> : undefined,
+        notices: (
+          <>
+            {editor.png.notice && <Text variant="caption" tone="muted">{editor.png.notice}</Text>}
+            {bxel && followed && <BxelNotice target={target} follow={followed} bxel={bxel} />}
+          </>
+        ),
       }}
       toolbar={toolbar}
       start={{

@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { CheckList, DialogShell } from '@drizztdourden08/tessera/composites';
-import { Button, Checkbox, Field, Stack, Text, Textarea } from '@drizztdourden08/tessera/primitives';
+import { Box, Button, Checkbox, Field, Stack, Text, Textarea } from '@drizztdourden08/tessera/primitives';
 import { SPRITE_PACK_EXTENSION, SPRITE_PACK_TEXT_LIMITS } from '@rotp/hub-contracts';
 import { StudioSection } from '@app/studio';
 import { useExportForm } from '../behavior/useExportForm';
@@ -16,13 +16,12 @@ const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProp
   const t = useT();
   const form = useExportForm(pack, entries);
   const { sharePack } = host;
-  const state = (ok: boolean) => (ok ? 'pass' : 'fail');
-  const filled = FIELDS.every((field) => field === 'version' || form.fields[field].trim() !== '');
+  const state = (ok: boolean) => (ok ? ('pass' as const) : ('fail' as const));
   const checks = [
-    { id: 'size', label: t('views-sprite-studio:check.size'), state: 'pass' as const },
+    { id: 'size', label: t('views-sprite-studio:check.size'), state: state(true) },
     { id: 'colors', label: t('views-sprite-studio:check.colors'), state: state(form.inRange) },
-    { id: 'texts', label: t('views-sprite-studio:check.texts'), state: state(filled) },
-    { id: 'own', label: t('views-sprite-studio:check.own'), detail: t('views-sprite-studio:check.ownDetail'), state: form.ownWork ? ('pass' as const) : ('warn' as const) },
+    { id: 'left', label: t('views-sprite-studio:check.left'), detail: t('views-sprite-studio:check.leftDetail', { count: form.untouched }), state: state(true) },
+    { id: 'texts', label: t('views-sprite-studio:check.texts'), state: state(form.filled) },
   ];
   const run = (send: typeof host.exportPack) => {
     void send(form.request).then(onClose);
@@ -32,11 +31,13 @@ const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProp
     <DialogShell
       open
       size="lg"
+      steady
       onClose={onClose}
       title={t('views-sprite-studio:export.title', { name: pack.name })}
       headerExtra={<Text variant="caption" tone="muted" mono>{SPRITE_PACK_EXTENSION}</Text>}
       actions={(
         <>
+          <Text variant="caption" tone="muted" className="sprite-studio__footer-note">{t('views-sprite-studio:export.shareNote')}</Text>
           <Button variant="ghost" onClick={onClose}>{t('views-sprite-studio:action.cancel')}</Button>
           <Button variant="secondary" disabled={!sharePack || !form.canShare} onClick={() => sharePack && run(sharePack)}>
             {t('views-sprite-studio:export.share')}
@@ -45,28 +46,29 @@ const ExportPackDialog = ({ pack, entries, host, onClose }: ExportPackDialogProp
         </>
       )}
     >
-      <Stack gap="lg" className="sprite-studio__dialog">
-        <PackTextFields fields={FIELDS} values={form.fields} onChange={form.setField} />
-        <Field label={t('views-sprite-studio:field.description')}>
-          <Textarea
-            rows={3}
-            value={form.fields.description}
-            maxLength={SPRITE_PACK_TEXT_LIMITS.description}
-            onChange={(event) => form.setField('description', event.currentTarget.value)}
-          />
-        </Field>
-        <PreviewField previews={form.previewList.previews} full={form.previewList.full} onAdd={() => void form.previewList.add()} onRemove={form.previewList.remove} />
-        <StudioSection title={t('views-sprite-studio:export.contents')}>
-          <ExportTable pack={pack} entries={entries} />
-        </StudioSection>
-        <StudioSection title={t('views-sprite-studio:export.ready')}>
-          <Stack gap="sm">
+      <Box className="sprite-studio__dialog">
+        <Stack gap="md">
+          <PackTextFields fields={FIELDS} values={form.fields} onChange={form.setField} />
+          <Field label={t('views-sprite-studio:field.description')}>
+            <Textarea
+              rows={4}
+              value={form.fields.description}
+              maxLength={SPRITE_PACK_TEXT_LIMITS.description}
+              onChange={(event) => form.setField('description', event.currentTarget.value)}
+            />
+          </Field>
+          <PreviewField previews={form.previewList.previews} full={form.previewList.full} onAdd={() => void form.previewList.add()} onRemove={form.previewList.remove} />
+        </Stack>
+        <Stack gap="md">
+          <StudioSection title={t('views-sprite-studio:export.contents')}>
+            <ExportTable rows={form.rows} />
+          </StudioSection>
+          <StudioSection title={t('views-sprite-studio:export.ready')}>
             <CheckList label={t('views-sprite-studio:export.ready')} checks={checks} compact />
             <Checkbox checked={form.ownWork} onChange={form.setOwnWork} label={t('views-sprite-studio:check.own')} help={t('views-sprite-studio:check.ownDetail')} />
-          </Stack>
-        </StudioSection>
-        <Text variant="caption" tone="muted">{t('views-sprite-studio:export.shareNote')}</Text>
-      </Stack>
+          </StudioSection>
+        </Stack>
+      </Box>
     </DialogShell>
   );
 };

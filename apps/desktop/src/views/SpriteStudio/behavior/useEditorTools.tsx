@@ -17,7 +17,7 @@ const useEditorTools = (editor: PictureEditor): ToolGroup[] => {
       content: (
         <SegmentedControl
           size="sm"
-          label={t('views-sprite-studio:editor.view')}
+          aria-label={t('views-sprite-studio:editor.view')}
           value={view.sheet ? 'sheet' : view.mode}
           options={modes.map((mode) => ({ value: mode, label: t(`views-sprite-studio:mode.${mode}`) }))}
           onChange={view.setMode}
@@ -56,7 +56,7 @@ const useEditorTools = (editor: PictureEditor): ToolGroup[] => {
       content: (
         <SegmentedControl
           size="sm"
-          label={t('views-sprite-studio:editor.tools')}
+          aria-label={t('views-sprite-studio:editor.tools')}
           value={tools.tool}
           options={STUDIO_TOOLS.map((tool) => ({ value: tool, label: t(`views-sprite-studio:tool.${tool}`) }))}
           onChange={tools.setTool}

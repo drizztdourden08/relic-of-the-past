@@ -117,10 +117,46 @@
 
 .sprite-studio__fields {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 2fr;
   gap: var(--space-md);
 }
 
+.sprite-studio__field-wide {
+  grid-column: 1 / -1;
+}
+
 .sprite-studio__dialog {
+  display: grid;
+  grid-template-columns: var(--size-288) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.sprite-studio__footer-note {
+  margin-inline-end: auto;
+}
+
+.sprite-studio__package-row {
+  width: 100%;
+}
+
+.sprite-studio__package-row > .checkbox__label {
+  flex: 1;
   min-width: 0;
+}
+
+.sprite-studio__previews {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.sprite-studio__preview {
+  position: relative;
+}
+
+.sprite-studio__preview-remove {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
 }

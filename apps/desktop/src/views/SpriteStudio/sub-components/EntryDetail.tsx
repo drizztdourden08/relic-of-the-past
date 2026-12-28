@@ -6,7 +6,6 @@ import { Button, Callout, Flex, Icon, List, ListItem, Stack, Status, Text } from
 import { StudioSection } from '@app/studio';
 import { entryInPack } from '../behavior/entry-in-pack';
 import { mergedArt } from '../behavior/merged-art';
-import { pictureCount } from '../behavior/picture-count';
 import { placeNames } from '../behavior/place-names';
 import type { StudioScreenProps } from '../behavior/studio-model.type';
 import { ArtPicture } from './ArtPicture';
@@ -21,11 +20,11 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
   const replaced = entryInPack(entry, pack);
   const replacement = pack?.replacements.find((candidate) => candidate.target === entry.id);
   const game = gameArt[entry.id];
-  const total = target ? pictureCount(target).count : 0;
+  const poses = target?.poses.length ?? 0;
   const facts = target
     ? [[
       { label: t('views-sprite-studio:detail.pictures'), value: t('views-sprite-studio:detail.picturesOf', { changed: Object.keys(replacement?.cells ?? {}).length, total: target.cells.length }) },
-      { label: t('views-sprite-studio:detail.poses'), value: String(total) },
+      ...(poses > 0 ? [{ label: t('views-sprite-studio:detail.poses'), value: String(poses) }] : []),
       { label: t('views-sprite-studio:detail.colors'), value: t('views-sprite-studio:detail.palettes', { count: Object.keys(replacement?.palettes ?? {}).length }) },
       { label: t('views-sprite-studio:detail.size'), value: t('views-sprite-studio:detail.sameSize') },
     ]]
@@ -69,7 +68,7 @@ const EntryDetail = ({ model }: StudioScreenProps) => {
         <Button variant="secondary" fullWidth icon={<Icon name="eye" />} disabled={!pack || !host.seeInGame} onClick={() => pack && host.seeInGame?.(pack.id, entry.id)}>
           {t('views-sprite-studio:action.seeInGame')}
         </Button>
-        <Button variant="ghost" fullWidth icon={<Icon name="undo-2" />} disabled={!replaced} onClick={() => actions.backToGameArt(entry.id)}>
+        <Button variant="danger" fullWidth icon={<Icon name="undo-2" />} disabled={!replaced} onClick={() => actions.backToGameArt(entry.id)}>
           {t('views-sprite-studio:action.backToGameArt')}
         </Button>
       </Stack>

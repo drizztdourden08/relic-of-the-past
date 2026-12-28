@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ExtractedTarget } from '@rotp/asset-extraction';
 import type { ScreenId, SpriteTargetKind, SpriteTargetRecord } from '@rotp/game-data';
-import type { PackagePick } from '@rotp/packs';
+import type { BxelReturn, PackagePick } from '@rotp/packs';
 
 type StudioCells = Record<string, Uint8Array>;
 type StudioColors = Record<string, string[]>;
@@ -42,6 +42,17 @@ type StudioExportRequest = {
 
 type StudioPackageRequest = { name: string; author: string; license: string; previews: StudioPreview[]; picks: PackagePick[] };
 
+type StudioBxelSent = { pictures: number; animations: number; palettes: number };
+
+type StudioBxelFollow = { packId: string; targetId: string; sent: StudioBxelSent; returned: BxelReturn | null };
+
+type StudioBxelHost = {
+  follow: StudioBxelFollow | null;
+  open: (packId: string, targetId: string) => void;
+  stopFollowing: () => void;
+  takeBack: () => void;
+};
+
 type SpriteStudioHost = {
   packs: readonly StudioPack[];
   buildings: readonly StudioBuilding[];
@@ -56,7 +67,7 @@ type SpriteStudioHost = {
   useInGame: (packId: string) => Promise<void>;
   sharePack?: (request: StudioExportRequest) => Promise<void>;
   seeInGame?: (packId: string, targetId: string) => void;
-  openInBxel?: (packId: string, targetId: string) => void;
+  bxel?: StudioBxelHost;
 };
 
 type StudioEntryKind = SpriteTargetKind | 'building';
@@ -81,7 +92,7 @@ interface SpriteStudioProps {
 }
 
 export type {
-  EntryTab, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding, StudioCells, StudioColors, StudioDialog, StudioEntry,
-  StudioEntryKind, StudioExportRequest, StudioPack, StudioPackageRequest, StudioPackOrigin, StudioPreview,
+  EntryTab, ShowFilter, SpriteStudioHost, SpriteStudioProps, StudioBuilding, StudioBxelFollow, StudioBxelHost, StudioCells,
+  StudioColors, StudioDialog, StudioEntry, StudioEntryKind, StudioExportRequest, StudioPack, StudioPackageRequest, StudioPackOrigin, StudioPreview,
   StudioReplacement,
 };

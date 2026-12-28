@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Button, Callout, Flex, Stack } from '@drizztdourden08/tessera/primitives';
+import { Button, Callout, Flex, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import type { PackageClashesProps } from './PackageClashes.type';
 
 const PackageClashes = ({ clashes, nameOf, packNameOf, onKeep }: PackageClashesProps) => {
@@ -13,7 +13,9 @@ const PackageClashes = ({ clashes, nameOf, packNameOf, onKeep }: PackageClashesP
           key={clash.target}
           tone="warning"
           title={t('views-sprite-studio:package.clash', { name: nameOf(clash.target), count: clash.packIds.length })}
-          action={(
+        >
+          <Stack gap="sm">
+            <Text variant="caption">{t('views-sprite-studio:package.clashAsk')}</Text>
             <Flex gap="sm" wrap>
               {clash.packIds.map((packId) => (
                 <Button key={packId} size="sm" variant="secondary" onClick={() => onKeep(clash.target, packId)}>
@@ -21,9 +23,7 @@ const PackageClashes = ({ clashes, nameOf, packNameOf, onKeep }: PackageClashesP
                 </Button>
               ))}
             </Flex>
-          )}
-        >
-          {t('views-sprite-studio:package.clashAsk')}
+          </Stack>
         </Callout>
       ))}
     </Stack>

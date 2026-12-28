@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
-import type { StudioEntry, StudioPack } from '../SpriteStudio.type';
+import type { ExportRow } from '../behavior/export-rows';
 
-type ExportTableProps = { pack: StudioPack; entries: readonly StudioEntry[] };
+type ExportTableProps = { rows: readonly ExportRow[] };
 
 export type { ExportTableProps };
