@@ -24103,6 +24103,8 @@ void Bee_Main(int k) {  // 9edd45
   if (sprite_head_dir[k])
     Sprite_SpawnSparkleGarnish(k);
   Bee_Bzzt(k);
+  if (GbaAlttp_BossBeeIsHome(k))
+    return;
   Sprite_MoveXY(k);
   sprite_graphics[k] = (k ^ frame_counter) >> 1 & 1;
   if (!sprite_delay_aux4[k]) {

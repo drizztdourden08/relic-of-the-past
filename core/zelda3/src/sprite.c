@@ -2547,6 +2547,8 @@ void Sprite_MiniMoldorm_Recoil(int k) {  // 86eec8
     link_picking_throw_state = 0;
   }
   sprite_state[k] = 6;
+  if (GbaAlttp_BossCopyBursts(k))
+    return;
 
   if (type == 0xc) {
     Sprite_Func3(k);
