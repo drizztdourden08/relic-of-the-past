@@ -35,6 +35,7 @@ const APP_CHANNELS = defineChannels({
   takeFailedDocuments: invoke<RotpInvoke['documents:takeFailed']>()('documents:takeFailed'),
   openInBxel: invoke<RotpInvoke['bxel:open']>()('bxel:open'),
   stopBxel: invoke<RotpInvoke['bxel:stop']>()('bxel:stop'),
+  capturePlayView: invoke<RotpInvoke['playView:capture']>()('playView:capture'),
   onMsuOptimizeProgress: event<RotpEvent['msu:optimize:progress']>()('msu:optimize:progress'),
   onAssetsMarked: event<RotpEvent['assets:marked']>()('assets:marked'),
   onLanSighting: event<RotpEvent['lan:sighting']>()('lan:sighting'),

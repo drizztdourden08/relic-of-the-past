@@ -9,12 +9,13 @@ import { ffmpegHandlers } from '../electron/handlers/ffmpeg-handlers';
 import { hubHandlers } from '../electron/handlers/hub-handlers';
 import { lanHandlers } from '../electron/handlers/lan-handlers';
 import { msuHandlers } from '../electron/handlers/msu-handlers';
+import { playViewHandlers } from '../electron/handlers/play-view-handlers';
 import { recommendationsHandlers } from '../electron/handlers/recommendations-handlers';
 import { sanctuaryHandlers } from '../electron/handlers/sanctuary-handlers';
 import { shadowCastingHandlers } from '../electron/handlers/shadow-casting-handlers';
 import { storeHandlers } from '../electron/handlers/store-handlers';
 import { testHandlers } from '../electron/handlers/test-handlers';
 
-const mainHandlers: HandlerGroup[] = [bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, testHandlers, ...devHandlers];
+const mainHandlers: HandlerGroup[] = [bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, playViewHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, testHandlers, ...devHandlers];
 
 export { mainHandlers };

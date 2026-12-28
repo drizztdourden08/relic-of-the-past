@@ -5,15 +5,15 @@ import type { MoveMethod, MoveOutcome, WalkOutcome } from './hand-play.type';
 import type { MoveRequest } from './move-to-point.type';
 import { placeOnScreen } from './place-on-screen';
 import { screenMoved } from './screen-moved';
-import { walkToPoint } from './walk-to-point';
+import { walkToPoint } from './walk/walk-to-point';
 
 const methodOf = ({ reason, aim }: WalkOutcome): MoveMethod => {
   if (reason === 'arrived') return 'walked';
   return reason === 'nearest' && aim?.covers === true ? 'walked' : 'missed';
 };
 
-const moveToPoint = async ({ core, pad, live, point, place, facing }: MoveRequest): Promise<MoveOutcome> => {
-  const walk = await walkToPoint(core, pad, live, point);
+const moveToPoint = async ({ core, pad, live, point, floor, place, facing }: MoveRequest): Promise<MoveOutcome> => {
+  const walk = await walkToPoint({ core, pad, live, point, floor });
   const walked: MoveOutcome = { method: methodOf(walk), walk, end: walk.end };
   if (!place || !PLACE_STOPS.includes(walk.reason)) return walked;
   const placeRefusal = placeOnScreen({ core, live, point, facing });

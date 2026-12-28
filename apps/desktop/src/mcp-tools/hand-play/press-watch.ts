@@ -2,6 +2,7 @@
 import { devTeleport, TELEPORT_CODE } from '@rotp/game-core';
 import type { DevCore, TeleportReport } from '@rotp/game-core';
 import { boxStop } from './box-stop';
+import { SCENE_WAIT_FRAMES } from './press-watch.constants';
 import { HALT_STOPS } from './halt-stops.constants';
 import type { PressStop, WatchLook } from './press-watch.type';
 import { screenKey } from './screen-key';
@@ -25,7 +26,7 @@ const pressWatch = (core: DevCore): (() => WatchLook) => {
   return () => {
     const now = devTeleport.playState(core);
     if (now.code !== TELEPORT_CODE.transition) return { stop: stopOf(now), waited: 0 };
-    const settled = devTeleport.wait(core);
+    const settled = devTeleport.wait(core, SCENE_WAIT_FRAMES);
     return { stop: stopOf(settled), waited: settled.framesRun };
   };
 };
