@@ -29,6 +29,7 @@
 // first-level file, never an out-of-grid index.
 #include "game_hooks_internal.h"
 #include "capacity_tiers.h"
+#include "run_clock.h"
 #include "save_bytes.h"
 #include "wallet_cheat.h"
 
@@ -136,6 +137,7 @@ void WasmClearCapacityProfile(void) {
 // holds nothing: the shipped block already starts it at 0, written again here so the
 // file opens at 0 whatever the template says. Never runs on a file load.
 void GameHook_InitNewFileCounters(uint8 *block) {
+  RunClock_NewFile();
   if (!ProfileOpen()) return;
   static const uint16 kTierByte[3] = {WRAM_BOMB_TIER, WRAM_ARROW_TIER, WRAM_METER_LEVEL};
   for (int family = kFamily_Explosives; family <= kFamily_Meter; family++) {

@@ -8,6 +8,7 @@ import type { ProfileLanguage } from '@app/views/DataManager/sub-components/prof
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
 import { filledSeedRows } from './filled-seed-rows';
 import { profileRows } from './profile-rows';
+import { timerRows } from './timer-rows';
 
 const drawnSeedOf = (values: ProfileWizardValues, t: I18n['t']): string | null =>
   (wizardFactsOf(values).mode === 'local' ? t('data-manager:profile-wizard.random-seed') : null);
@@ -16,6 +17,7 @@ const reviewSections = (
   values: ProfileWizardValues, languages: ReadonlyArray<ProfileLanguage>, t: I18n['t'], text: (value: Text) => string,
 ): WizardReviewSection[] => [
   { stepId: STEP_IDS.profile, title: stepLabels(t).profile, rows: profileRows(values, languages, t) },
+  { stepId: STEP_IDS.timer, title: stepLabels(t).timer, rows: timerRows(values, t) },
   ...randomizerReviewSections(values, text).map((section) =>
     (section.stepId === RANDOMIZER_STEP_ID ? { ...section, rows: filledSeedRows(section.rows, drawnSeedOf(values, t)) } : section)),
 ];

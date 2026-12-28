@@ -17,5 +17,8 @@
   "openFailed.newer": "Diese Datei wurde für eine neuere Version der App erstellt. Aktualisiere die App, um sie zu verwenden.",
   "openFailed.tooLarge": "Diese Datei ist zu groß.",
   "openFailed.damaged": "Diese Datei ist unvollständig oder beschädigt.",
-  "openFailed.unknown": "Die App konnte diese Datei nicht verwenden oder speichern."
+  "openFailed.unknown": "Die App konnte diese Datei nicht verwenden oder speichern.",
+  "runRefused.stateSave": "Die Lauf-Regeln dieses Profils erlauben das Speichern eines Zustands nicht.",
+  "runRefused.stateLoad": "Die Lauf-Regeln dieses Profils erlauben das Laden eines Zustands nicht.",
+  "runRefused.turbo": "Die Lauf-Regeln dieses Profils erlauben Turbo nicht."
 }
