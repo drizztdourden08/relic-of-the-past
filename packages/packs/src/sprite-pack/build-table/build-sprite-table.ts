@@ -1,0 +1,31 @@
+/* @layer shared-storage @kind logic */
+import type { SpriteTable } from '@rotp/game-core';
+import { checkSpritePack } from '../check/check-sprite-pack';
+import type { CheckedSprite, SpriteRefusal } from '../check/sprite-check.type';
+import type { BuiltSpriteTable, SpriteTableInput } from './build-table.type';
+import { castsOfTarget } from './casts-of-target';
+import { placeOfScreen } from './place-of-screen';
+import { rowsOfSprite } from './rows-of-sprite';
+
+const buildSpriteTable = async (input: SpriteTableInput): Promise<BuiltSpriteTable> => {
+  const { packs, targets, gamePalettes, placeOf = placeOfScreen } = input;
+  const winners = new Map<string, CheckedSprite>();
+  const refusals: SpriteRefusal[] = [];
+  for (const { packId, content } of packs) {
+    const check = await checkSpritePack({ packId, content, targets, gamePalettes });
+    refusals.push(...check.refusals);
+    for (const sprite of check.sprites) if (!winners.has(sprite.target.id)) winners.set(sprite.target.id, sprite);
+  }
+
+  const table: SpriteTable = { casts: [], cells: [], palettes: [] };
+  [...winners.values()].forEach((sprite, target) => {
+    const rows = rowsOfSprite(sprite, target);
+    table.casts.push(...castsOfTarget(sprite.target, target, placeOf));
+    table.cells.push(...rows.cells);
+    table.palettes.push(...rows.palettes);
+  });
+  const used = [...winners.values()].map(({ target, packId, credit }) => ({ target: target.id, packId, credit }));
+  return { table, used, refusals };
+};
+
+export { buildSpriteTable };

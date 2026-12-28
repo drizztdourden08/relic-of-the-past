@@ -5,6 +5,7 @@ import { duplicateLanguage } from './duplicate-language';
 import { duplicateNames } from './duplicate-names';
 import { duplicateMsu } from './duplicate-msu';
 import { duplicateSprite } from './duplicate-sprite';
+import { duplicateSprites } from './duplicate-sprites';
 import type { DuplicateInstalled } from './duplicate.type';
 
 const DUPLICATES: Record<StoreKind, DuplicateInstalled> = {
@@ -13,6 +14,7 @@ const DUPLICATES: Record<StoreKind, DuplicateInstalled> = {
   names: duplicateNames,
   character: duplicateSprite,
   hud: duplicateHud,
+  sprites: duplicateSprites,
 };
 
 export { DUPLICATES };

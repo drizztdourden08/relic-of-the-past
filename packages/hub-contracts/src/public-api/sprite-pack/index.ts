@@ -1,4 +1,5 @@
 /* @layer package @kind barrel */
+export { isSpriteCredit } from '../../sprite-pack/is-sprite-credit';
 export { isSpritePackManifest } from '../../sprite-pack/is-sprite-pack-manifest';
 export {
   MAX_REPLACEMENT_CELLS, MAX_REPLACEMENT_PALETTES, MAX_ROOM_PATCHES, MAX_SPRITE_PREVIEWS, MAX_SPRITE_REPLACEMENTS,
@@ -6,4 +7,4 @@ export {
   SPRITE_PACK_TEXT_LIMITS, SPRITE_PALETTE_COLORS, SPRITE_PART_KEY_RE, SPRITE_PREVIEW_RE, SPRITE_SHEET_COLUMNS, SPRITE_SHEET_RE,
   SPRITE_TARGET_RE,
 } from '../../sprite-pack/sprite-pack.constants';
-export type { SpritePackManifest, SpritePackMeta, SpriteReplacement } from '../../sprite-pack/sprite-pack.type';
+export type { SpriteCredit, SpritePackManifest, SpritePackMeta, SpriteReplacement } from '../../sprite-pack/sprite-pack.type';
