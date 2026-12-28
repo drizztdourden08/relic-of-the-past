@@ -7,6 +7,8 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'packReplaceAmbient',
   'packReplaceSfx',
   'linkSprite',
+  'itemSwitchLR',
+  'itemSwitchLRLimit',
   'hudMode',
   'hudEnhancedParts',
   'hudStyle',

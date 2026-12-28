@@ -7,6 +7,8 @@ const LIVE_SETTING_KEYS = [
   'allowDiving',
   'wallmastersStayDefeated',
   'walkSpeed',
+  'itemSwitchLR',
+  'itemSwitchLRLimit',
   'mirrorToDarkworld',
   'collectItemsWithSword',
   'breakPotsWithSword',
