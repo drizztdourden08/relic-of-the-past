@@ -45,7 +45,7 @@ describe('another player\'s item in the game itself', { tags: ['standard'] }, ()
   it('names the item and the player, underscore and all', () => {
     expect(shown(foreignItemLine({ owner: 'Drizztdourden_', item: 'Progressive Scale' })))
       .toBe('Progressive Scale sent to Drizztdourden_!');
-    expect(foreignItemLine(undefined)).toBe('Sent to another player!');
+    expect(foreignItemLine(undefined)).toBe('Sent to another player.');
   });
 
   it('shortens a long item name with an ellipsis before it ever drops the player', () => {
