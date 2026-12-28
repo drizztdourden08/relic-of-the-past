@@ -20,7 +20,12 @@
     "heart": "#e0283c",
     "heart-empty": "rgba(20, 4, 7, 0.8)",
     "heart-rim": "#140407",
-    "clear": "rgba(0, 0, 0, 0)"
+    "clear": "rgba(0, 0, 0, 0)",
+    "glow-fill": "rgba(255, 233, 74, 0.04)",
+    "glow-in": "rgba(255, 233, 74, 0.42)",
+    "glow-out": "rgba(255, 233, 74, 0.4)",
+    "glow-in-strong": "rgba(255, 233, 74, 0.6)",
+    "glow-out-strong": "rgba(255, 233, 74, 0.55)"
   },
   "parts": {
     "hint": {
@@ -153,15 +158,35 @@
     "slot-badge": {
       "inputs": {"slot": {"kind": "expression"}},
       "node": {
-        "kind": "element",
+        "kind": "container",
         "id": "slot-badge",
-        "$comment": "The button something is on. The dark back keeps the letter readable on the chosen tile.",
-        "element": {"type": "glyph", "slot": {"from": "data", "expr": "@slot"}},
-        "size": {"w": {"px": 8}, "h": {"px": 8}},
-        "style": {"background": "rgba(0, 0, 0, 0.85)", "radius": 2.2},
-        "margin": {"left": 1, "top": 1},
+        "$comment": "The button something is on. The letter is cut out of its disc, so a dark disc behind it keeps it readable.",
+        "layout": "grid",
+        "columns": ["fill"],
+        "rows": ["fill"],
+        "justifyItems": "center",
+        "alignItems": "center",
+        "size": {"w": {"px": 7}, "h": {"px": 7}},
+        "margin": {"left": 1.5, "top": 1.5},
         "place": {"column": 1, "row": 1},
-        "visible": {"from": "data", "expr": "@slot > 0"}
+        "visible": {"from": "data", "expr": "@slot > 0"},
+        "children": [
+          {
+            "kind": "element",
+            "id": "back",
+            "element": {"type": "spacer"},
+            "size": {"w": {"px": 4.6}, "h": {"px": 4.6}},
+            "style": {"background": "#14120f", "radius": 999},
+            "place": {"column": 1, "row": 1}
+          },
+          {
+            "kind": "element",
+            "id": "button",
+            "element": {"type": "glyph", "slot": {"from": "data", "expr": "@slot"}},
+            "size": {"w": "fill", "h": "fill"},
+            "place": {"column": 1, "row": 1}
+          }
+        ]
       }
     },
     "item-page": {
@@ -228,7 +253,7 @@
             "align": "start",
             "size": {"w": "fill"},
             "place": {"column": 1, "row": 1},
-            "margin": {"top": 37},
+            "margin": {"top": 33},
             "children": [
               {
                 "kind": "element",
@@ -245,7 +270,7 @@
                 "justifyItems": "start",
                 "alignItems": "start",
                 "gap": {"x": 4.4, "y": 3.2},
-                "size": {"w": "fill", "h": {"px": 128}},
+                "size": {"w": "fill", "h": {"px": 136}},
                 "scroll": "y",
                 "children": [
                   {
@@ -450,15 +475,39 @@
                                 "if": "picked == 1",
                                 "style": {
                                   "background": "$tile",
-                                  "border": {"width": 1, "color": "$accent", "style": "dashed"}
+                                  "border": {"width": 1, "color": "$accent", "style": "dashed"},
+                                  "radius": 1.6
                                 }
                               },
                               {
                                 "if": "focused == 1",
                                 "style": {
-                                  "background": "$accent-back",
+                                  "background": "$glow-fill",
                                   "border": {"width": 1, "color": "$accent"},
-                                  "outline": {"width": 1, "color": "$accent"}
+                                  "radius": 1.6,
+                                  "shadow": [
+                                    {"x": 0, "y": 0, "blur": 6, "spread": 0.4, "color": "$glow-in", "inset": true},
+                                    {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                  ]
+                                }
+                              },
+                              {
+                                "if": "focused == 1 and carrying == 1",
+                                "style": {
+                                  "background": "$glow-fill",
+                                  "border": {"width": 1, "color": "$ink", "style": "dashed"},
+                                  "radius": 1.6,
+                                  "shadow": [
+                                    {
+                                      "x": 0,
+                                      "y": 0,
+                                      "blur": 6,
+                                      "spread": 0.4,
+                                      "color": "$glow-in-strong",
+                                      "inset": true
+                                    },
+                                    {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out-strong"}
+                                  ]
                                 }
                               }
                             ]
@@ -500,6 +549,22 @@
                           },
                           {
                             "kind": "element",
+                            "id": "tile-shade",
+                            "element": {"type": "spacer"},
+                            "size": {"w": {"px": 9}, "h": {"px": 0.6}},
+                            "justifySelf": "center",
+                            "alignSelf": "end",
+                            "margin": {"bottom": 4},
+                            "place": {"column": 1, "row": 1},
+                            "style": {
+                              "background": "rgba(0, 0, 0, 0.55)",
+                              "radius": 0.3,
+                              "shadow": [{"x": 0, "y": 0, "blur": 2.4, "spread": 0.9, "color": "rgba(0, 0, 0, 0.8)"}]
+                            },
+                            "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
+                          },
+                          {
+                            "kind": "element",
                             "id": "tile-carried",
                             "$comment": "The item in the hand, drawn over the place the cursor is on.",
                             "element": {"type": "sprite", "file": {"from": "data", "name": "picked.picture"}},
@@ -515,7 +580,9 @@
                     }
                   }
                 ],
-                "max": {"w": "@gridWidth"}
+                "max": {"w": "@gridWidth"},
+                "padding": {"top": 4, "right": 4, "bottom": 4, "left": 4},
+                "margin": {"left": -4}
               },
               {
                 "kind": "element",
@@ -856,7 +923,15 @@
                 "states": [
                   {
                     "if": "focused == 1",
-                    "style": {"background": "$accent-back", "border": {"width": 1, "color": "$accent"}}
+                    "style": {
+                      "background": "$glow-fill",
+                      "border": {"width": 1, "color": "$accent"},
+                      "radius": 1.6,
+                      "shadow": [
+                        {"x": 0, "y": 0, "blur": 6, "spread": 0.4, "color": "$glow-in", "inset": true},
+                        {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                      ]
+                    }
                   }
                 ]
               },
@@ -1028,7 +1103,11 @@
               },
               {
                 "if": "focused == 1",
-                "style": {"background": "$accent-back", "border": {"width": 1.2, "color": "$accent"}}
+                "style": {
+                  "background": "$glow-fill",
+                  "border": {"width": 1, "color": "$ink", "style": "dashed"},
+                  "shadow": [{"x": 0, "y": 0, "blur": 4, "color": "$glow-out-strong"}]
+                }
               }
             ]
           },
@@ -3842,7 +3921,7 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill", "fill", "fill"],
-                  "gridWidth": 167.6,
+                  "gridWidth": 175.6,
                   "list": "items",
                   "leftEdge": "index % 5 == 0 and carrying == 0",
                   "rightEdge": "(index % 5 == 4 or index == count - 1) and carrying == 0"
@@ -3896,7 +3975,7 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill", "fill"],
-                  "gridWidth": 133.2,
+                  "gridWidth": 141.2,
                   "list": "bottles",
                   "leftEdge": "index % 4 == 0 and carrying == 0",
                   "rightEdge": "(index % 4 == 3 or index == count - 1) and carrying == 0"
@@ -3950,7 +4029,7 @@
                 "name": "item-page",
                 "with": {
                   "columns": ["fill", "fill", "fill"],
-                  "gridWidth": 98.8,
+                  "gridWidth": 106.8,
                   "list": "medallions",
                   "leftEdge": "index % 3 == 0 and carrying == 0",
                   "rightEdge": "(index % 3 == 2 or index == count - 1) and carrying == 0"
@@ -4109,9 +4188,20 @@
                                         {
                                           "if": "focused == 1",
                                           "style": {
-                                            "background": "$accent-back",
+                                            "background": "$glow-fill",
                                             "border": {"width": 1, "color": "$accent"},
-                                            "outline": {"width": 1, "color": "$accent"}
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
                                           }
                                         }
                                       ]
@@ -4609,9 +4699,20 @@
                                         {
                                           "if": "focused == 1",
                                           "style": {
-                                            "background": "$accent-back",
+                                            "background": "$glow-fill",
                                             "border": {"width": 1, "color": "$accent"},
-                                            "outline": {"width": 1, "color": "$accent"}
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
                                           }
                                         }
                                       ]
@@ -4780,9 +4881,20 @@
                                         {
                                           "if": "focused == 1",
                                           "style": {
-                                            "background": "$accent-back",
+                                            "background": "$glow-fill",
                                             "border": {"width": 1, "color": "$accent"},
-                                            "outline": {"width": 1, "color": "$accent"}
+                                            "radius": 1.6,
+                                            "shadow": [
+                                              {
+                                                "x": 0,
+                                                "y": 0,
+                                                "blur": 6,
+                                                "spread": 0.4,
+                                                "color": "$glow-in",
+                                                "inset": true
+                                              },
+                                              {"x": 0, "y": 0, "blur": 4.5, "color": "$glow-out"}
+                                            ]
                                           }
                                         }
                                       ]
