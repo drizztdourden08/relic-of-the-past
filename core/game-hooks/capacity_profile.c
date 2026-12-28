@@ -168,10 +168,11 @@ int GameHook_CapacityMax(int kind, int level) {
   return (level == 0 && srm_empty_rung(kind)) ? 0 : native;
 }
 
-// The meter cost seam (player.c LinkCheckMagicCost): |cost| back untouched unless a Custom
-// meter under the gate stands on the empty rung, where no use is payable.
-uint8 GameHook_MagicCost(uint8 cost) {
-  if (!FamilyCustom(kFamily_Meter) || FamilyRung(kFamily_Meter) != 0) return cost;
+// The meter cost seam (player.c LinkCheckMagicCost): the |cost| of row |item| back untouched unless a
+// Custom meter under the gate stands on the empty rung, where no use is payable, or the lamp burns at
+// a true quarter (cut_quarter_magic.c).
+uint8 GameHook_MagicCost(uint8 item, uint8 cost) {
+  if (!FamilyCustom(kFamily_Meter) || FamilyRung(kFamily_Meter) != 0) return CutQuarterMagic_Cost(item, cost);
   return MAGIC_COST_UNPAYABLE;
 }
 

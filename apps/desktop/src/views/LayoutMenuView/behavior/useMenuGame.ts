@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
-import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
+import { getProfileId, isTrueQuarterMagic, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
 import { playMinutes } from '@app/game/session-tracker';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
@@ -24,6 +24,7 @@ const useMenuGame = (): MenuGame => {
     ownedMax: ownedMax(),
     slots: scheme === 'modern' ? (bindings?.slots ?? []) : [],
     prizesShuffled: sessionGateArmed('prizeShuffle'),
+    isTrueQuarter: isTrueQuarterMagic(),
     playMinutes: playMinutes(getProfileId()),
   }), [
     activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,

@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { PackedLangEntry } from '@rotp/asset-extraction';
-import { buildPackedEntry, kLanguages, randomizerTemplateTexts } from '@rotp/asset-extraction';
+import { buildPackedEntry, kLanguages, receiptTemplateTexts, templateLanguage } from '@rotp/asset-extraction';
 import { bakedLetterTable, withCyrillicLetters } from '@rotp/game-data';
 import type { GlyphMetrics } from '../layout/types';
 import type { LanguageSet } from '../types';
@@ -13,6 +13,7 @@ import { compileScreens } from './compile-screens';
 import type { NamedParts } from './compile-set.type';
 import { NON_BASE_INDEX } from './compile.constants';
 import { nameBakeOf } from './name-bake';
+import { quarterMagicTexts } from './quarter-magic-texts';
 
 const namedParts = (set: LanguageSet, bake: NameBake, metrics: GlyphMetrics, names: NameBakeOptions): NamedParts => {
   const dialogue = bakedNamedTexts(set, bake, metrics);
@@ -28,9 +29,12 @@ const compileSet = (set: LanguageSet, font: SetFont, names: NameBakeOptions = {}
   if (!cfg) throw new Error(`compileSet: unknown base language "${set.base}" for set "${set.id}"`);
 
   const own = { sheet: font.fontData, widths: Uint8Array.from(font.fontWidth), alphabet: cfg.alphabet };
-  const named = bake === null ? null : namedParts(set, bake, withCyrillicLetters(own), names);
+  const metrics = withCyrillicLetters(own);
+  const named = bake === null ? null : namedParts(set, bake, metrics, names);
   const texts = named === null ? bakedTexts(set) : named.texts;
-  const table = bakedLetterTable([...texts, ...randomizerTemplateTexts(set.id, set.base)], set.base);
+  const language = templateLanguage(set.id, set.base);
+  const quarterMagic = quarterMagicTexts({ set, packs: names.namePacks ?? [], language, metrics });
+  const table = bakedLetterTable([...texts, ...receiptTemplateTexts(language), ...quarterMagic], set.base);
   const packed = buildPackedEntry({
     code: set.base,
     texts: table.texts.slice(0, texts.length),

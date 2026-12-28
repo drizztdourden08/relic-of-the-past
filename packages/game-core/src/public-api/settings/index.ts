@@ -12,6 +12,7 @@ export { getFps } from '../../fps';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, saveHostMenu, setActiveItem, setGear, setTakeover, showPlayer, wantedActiveItem } from '../../host-menu';
 export { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, setAutoSkipDialogOverride, setCapacityProfileActive, setDeveloperToolsOverride, setDropOverridesActive, setDungeonItemGrantsActive, setGearArtActive, setItemOverridesActive, setNpcOverridesActive, setPondPlanActive, setPrizeShuffleActive, setReceiptGrantsActive, setRetroBowActive, setScriptedGrantsActive, setShopOverridesActive, setStandingOverridesActive } from '../../live-settings-flags';
 export { callIfExported } from '../../live-settings/call-if-exported';
+export { isTrueQuarterMagic } from '../../live-settings/is-true-quarter-magic';
 export { liveSettingsNow } from '../../live-settings/live-settings-now';
 export { liveSettingsState } from '../../live-settings/live-settings-state';
 export { FEATURES3_GATE_WORD, LIVE_SETTINGS } from '../../live-settings/live-settings.constants';

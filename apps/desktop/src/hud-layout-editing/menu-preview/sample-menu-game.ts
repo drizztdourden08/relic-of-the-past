@@ -33,6 +33,7 @@ const sampleMenuGame = (
     slots,
     dungeonItems: dungeonItemsOf(!isEmptyHanded),
     prizesShuffled: false,
+    isTrueQuarter: false,
     playMinutes: SAMPLE_PLAY_MINUTES,
   };
 };

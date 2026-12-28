@@ -20,7 +20,7 @@ const itemEntry = (cell: ItemCell, { game, i18n }: MenuSource): HudMenuEntry => 
     id, i18n, picture: sprite, textAmount: saved,
     numbers: {
       owned: flag(owned), worn: inUse, active: inUse, slot: slotOf(game, 'items', id),
-      ...amountOf(game, hudItem, owned), ...magicOf(id, game.hud.magicLevel),
+      ...amountOf(game, hudItem, owned), ...magicOf(id, game),
     },
   });
 };

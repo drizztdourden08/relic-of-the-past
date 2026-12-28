@@ -11,7 +11,7 @@
 // option off or Vanilla Safe on each hook below hands back what the vendored code gave it.
 enum {
   kCutContent_SkullStatue = 1u << 21,         // the big skull of Skull Woods (cut_skull_statue.c)
-  kCutContent_QuarterMagic = 1u << 22,        // the bat's second visit (cut_quarter_magic.c)
+  kCutContent_QuarterMagic = 1u << 22,        // the powder in the Pyramid's pond (cut_quarter_magic.c)
   kCutContent_DuckWingFrame = 1u << 23,       // the flute duck's skipped picture (cut_duck_wing.c)
   kCutContent_BullyFriendSad = 1u << 24,      // the sad faces of the bully's friend (cut_bully_friend.c)
   kCutContent_SoldierHelmets = 1u << 25,      // the horned helmet (cut_soldier_helmet.c)
@@ -57,13 +57,29 @@ bool GameHook_EasternSymbolSheet(int asset, int idx, MemBlk *out);
 // (cut_bully_friend.c). Call site: sprite_main.c, Sprite_PinkBall.
 void GameHook_BullyFriendFace(int k);
 
-// Whether the magic bat stays away: |vendored|, or only once the consumption level is a quarter
-// (cut_quarter_magic.c). Call site: sprite_main.c, the bat's wait for the powder.
+// Quarter magic (cut_quarter_magic.c). The fairy's answer to the powder in the pond of the Pyramid and
+// the gift itself, called by wish_pond_visit.c at ai states 6 and 9. True means she has answered.
+bool CutQuarterMagic_PondAnswer(int k);
+void CutQuarterMagic_PondGift(int k);
+
+// The pond's closing line: |vendored|, or what the gift changed (cut_quarter_magic.c). Call site:
+// sprite_main.c, Sprite_WishPond3, ai state 10.
+uint16 GameHook_WishPondClosingLine(int k, uint16 vendored);
+
+// The message of the fortune teller's reading |turn|: |readings| at |slots|, with one more reading
+// while Link is at a half (cut_quarter_magic.c). Call site: sprite_main.c,
+// FortuneTeller_PerformPseudoScience.
+uint16 GameHook_FortuneReading(const uint8 *slots, int turn, const uint8 *readings);
+
+// Whether the magic bat stays away: |vendored|, and always at a quarter (cut_quarter_magic.c). Call
+// site: sprite_main.c, the bat's wait for the powder.
 bool GameHook_BatVisitTaken(bool vendored);
 
-// The consumption level the bat stores: |vendored|, or a quarter on a visit made at half
-// (cut_quarter_magic.c). Call site: sprite_main.c, the bat's grant.
-uint8 GameHook_BatMagicLevel(uint8 vendored);
+// The two costs that are not a quarter at the third level, the lamp's and the cape's: the value they
+// were given, or the true quarter (cut_quarter_magic.c). Called by GameHook_MagicCost and
+// GameHook_CapeDrainRate.
+uint8 CutQuarterMagic_Cost(uint8 item, uint8 cost);
+uint8 CutQuarterMagic_CapeFrames(uint8 frames);
 
 // Frame end: keeps the digit of the magic meter's label in step with the level (cut_quarter_magic.c).
 // Called by GameHook_ModuleFrameEnd.

@@ -18,6 +18,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   slots: readonly ModernSlot[];
   dungeonItems: readonly { sprite: string; owned: boolean }[];
   prizesShuffled: boolean;
+  isTrueQuarter: boolean;
   playMinutes: number;
 }
 

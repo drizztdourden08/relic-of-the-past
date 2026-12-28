@@ -190,20 +190,22 @@ bool GameHook_WishPondHidesHeldItem(int k) {
 }
 
 // The branch seam (ai state 6): the vendored branch list reads the thrown item to pick an
-// upgrade family, so a planned water skips it whole.
+// upgrade family, so a planned water skips it whole. The powder in the Pyramid has an answer of its
+// own outside a seed (cut_quarter_magic.c).
 bool GameHook_WishPondPlanTakes(int k) {
-  (void)k;
-  return GameHook_WishPondPlanOpen();
+  return GameHook_WishPondPlanOpen() || CutQuarterMagic_PondAnswer(k);
 }
 
 // The receipt seam (ai state 9): the one rung of this visit. True means the plan owns the
 // receipt, and the vendored grant of the thrown item is skipped. A planned water with no rung
 // left hands over nothing here; it never falls back to that grant, whose item would be the
-// parked zero.
+// parked zero. An unplanned one hands the thrown item back, with quarter magic when she promised it.
 bool GameHook_WishPondGrant(int k) {
-  (void)k;
   GameHook_WishPondClearRungInFlight();
-  if (!GameHook_WishPondPlanOpen()) return false;
+  if (!GameHook_WishPondPlanOpen()) {
+    CutQuarterMagic_PondGift(k);
+    return false;
+  }
   GrantRung();
   return true;
 }

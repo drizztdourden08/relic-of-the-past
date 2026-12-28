@@ -126,7 +126,7 @@ const sections: SectionDef[] = [
     title: msg('settings-gameplay:section.cut-content.title'),
     items: [
       { key: 'skullStatue', label: msg('settings-gameplay:skull-statue.label'), description: msg('settings-gameplay:skull-statue.description'), keywords: 'skull statue skull woods unused cut content decoration' },
-      { key: 'quarterMagic', label: msg('settings-gameplay:quarter-magic.label'), description: msg('settings-gameplay:quarter-magic.description'), keywords: 'quarter magic bat half consumption unused cut content smithy' },
+      { key: 'quarterMagic', label: msg('settings-gameplay:quarter-magic.label'), description: msg('settings-gameplay:quarter-magic.description'), keywords: 'quarter magic pyramid fairy pond powder fortune teller half consumption unused cut content' },
       { key: 'duckWingFrame', label: msg('settings-gameplay:duck-wing-frame.label'), description: msg('settings-gameplay:duck-wing-frame.description'), keywords: 'duck bird flute wing frame flap animation unused cut content' },
       { key: 'bullyFriendSad', label: msg('settings-gameplay:bully-friend-sad.label'), description: msg('settings-gameplay:bully-friend-sad.description'), keywords: 'bully friend pink ball kicked sad face japanese rom unused cut content' },
       { key: 'soldierHelmets', label: msg('settings-gameplay:soldier-helmets.label'), description: msg('settings-gameplay:soldier-helmets.description'), keywords: 'soldier helmet horns guard castle random unused cut content' },
