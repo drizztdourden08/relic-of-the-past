@@ -42,6 +42,10 @@ const SWEDISH_TEXTS: TranslatedTexts = {
       plain: ['{item}, redo att fyllas: {place}.', '{item}. {place}.', '{item}.'],
       last: ['{item}, redo att fyllas: {place}. Nu har du alla.', '{item}. {place}.', '{item}.'],
     },
+    'filled-bottle': {
+      plain: ['{item}, redan fylld: {place}.', '{item}. {place}.', '{item}.'],
+      last: ['{item}, redan fylld: {place}. Nu har du alla.', '{item}. {place}.', '{item}.'],
+    },
     crystal: {
       plain: ['{item}! Här stiger den upp: {place}.', '{item}! {place}.', '{item}!'],
       last: ['{item}! Här stiger den upp: {place}. Det var den sista.', '{item}! {place}.', '{item}!'],
