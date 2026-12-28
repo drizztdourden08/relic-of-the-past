@@ -178,6 +178,8 @@
   "toolbar.hero.hint": "Tekent Link zoals hij er nu uitziet, of zoomt in het spel op hem in.",
   "toolbar.snapshot": "Beeld van het spel",
   "toolbar.snapshot.hint": "Het spel zoals het was toen het menu openging.",
+  "toolbar.controller": "Controller",
+  "toolbar.controller.hint": "De gebruikte controller of het toetsenbord, getekend.",
   "node.container": "container",
   "summary.image": "afbeelding",
   "summary.linear": "lineair",
