@@ -17,14 +17,15 @@ enum {
   kSwordPartFirstId = 0x83,
   kSwordPartLastId = 0x86,
   kSwordRowColours = 16,
+  kSwordOwnFirst = 9,
 };
 
 /** The part the current room's altar holds, 0 to 3, or -1 outside the four boss rooms. */
 int GbaSwordParts_RoomPart(void);
 /** True when this altar's sword was taken. */
 bool GbaSwordParts_AltarEmptied(int part);
-/** The player takes the sword of this altar. */
-void GbaSwordParts_TakeFromAltar(int part);
+/** The player takes what stands on this altar, sprite |k|. */
+void GbaSwordParts_TakeFromAltar(int k, int part);
 /** The file now holds this part. */
 void GbaSwordParts_Hold(int part);
 

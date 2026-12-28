@@ -85,14 +85,12 @@ static void LikeLike_Release(int k, bool timed_out) {
 
 // The cartridge's five tests at 0x08113AFC.
 static bool LikeLike_CanGrab(int k) {
-  return !flag_is_link_immobilized && link_player_handler_state == kPlayerState_Ground &&
-         link_shield_type != 0 && sprite_delay_aux1[k] == 0 && link_health_current != 0;
+  return !flag_is_link_immobilized && link_player_handler_state == kPlayerState_Ground && link_shield_type != 0 && sprite_delay_aux1[k] == 0 && link_health_current != 0;
 }
 
 static bool LikeLike_AnyHolding(void) {
   for (int k = 0; k < kSpriteSlots; k++) {
-    if (sprite_state[k] != 0 && sprite_ai_state[k] == kStateHolding &&
-        GbaAlttp_IsHostedSpriteType(k, kLikeLikeType))
+    if (sprite_state[k] != 0 && sprite_ai_state[k] == kStateHolding && GbaAlttp_IsHostedSpriteType(k, kLikeLikeType))
       return true;
   }
   return false;
@@ -117,9 +115,7 @@ bool GbaAlttp_RunHeldPlayerState(void) {
 
 static void LikeLike_Wander(int k, const uint8 *asset) {
   bool can_grab = LikeLike_CanGrab(k);
-  if (can_grab &&
-      (uint16)(link_x_coord - Sprite_GetX(k) + 12) < 24 &&
-      (uint16)(link_y_coord - Sprite_GetY(k) + 12) < 24) {
+  if (can_grab && (uint16)(link_x_coord - Sprite_GetX(k) + 12) < 24 && (uint16)(link_y_coord - Sprite_GetY(k) + 12) < 24) {
     sprite_ai_state[k] = kStateHolding;
     sprite_delay_main[k] = 0x7f;
     sprite_flags3[k] |= kHeldFlag;
@@ -212,9 +208,9 @@ void GbaAlttp_LikeLike_Main(int k) {
   if (Sprite_ReturnIfRecoiling(k))
     return;
   switch (sprite_ai_state[k]) {
-  case kStateWander: LikeLike_Wander(k, asset); break;
-  case kStateHolding: LikeLike_Hold(k); break;
-  case kStateFleeing: LikeLike_Flee(k); break;
-  default: LikeLike_Leave(k); break;
+    case kStateWander: LikeLike_Wander(k, asset); break;
+    case kStateHolding: LikeLike_Hold(k); break;
+    case kStateFleeing: LikeLike_Flee(k); break;
+    default: LikeLike_Leave(k); break;
   }
 }

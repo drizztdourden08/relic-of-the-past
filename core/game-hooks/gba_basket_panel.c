@@ -58,13 +58,13 @@ enum {
 };
 
 /* The first tiles of the blocks of four the engine uploads every frame (NMI_DoUpdates). */
-static const uint8 kBlocks[] = { 0x24, 0x22, 0x20, 0x0c, 0x09, 0x07, 0x05 };
+static const uint8 kBlocks[] = {0x24, 0x22, 0x20, 0x0c, 0x09, 0x07, 0x05};
 
 static uint8 s_blocks[kPieces];
 static bool s_shown;
 
 static MemBlk BasketPicture(void) {
-  MemBlk none = { NULL, 0 };
+  MemBlk none = {NULL, 0};
   int held = GbaAlttpQuestOn() ? GbaAlttp_PalaceFileField(kGbaPalaceFieldBasket) : 0;
   if (held == 0 || g_pause_hide_mask & PAUSE_HIDE_ITEMS)
     return none;
@@ -154,7 +154,7 @@ void GbaAlttp_BasketFrameEnd(void) {
 }
 
 void GbaAlttp_BasketTilesUploaded(void) {
-  MemBlk picture = s_shown ? BasketPicture() : (MemBlk){ NULL, 0 };
+  MemBlk picture = s_shown ? BasketPicture() : (MemBlk){NULL, 0};
   Ppu *ppu = g_zenv.ppu;
   if (picture.size == 0 || ppu == NULL)
     return;

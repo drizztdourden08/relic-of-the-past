@@ -53,7 +53,7 @@ static bool InstallEyeTiles(void) {
 }
 
 void GbaAlttp_BossHelmasaurEye(int k, struct PrepOamCoordsRet *info) {
-  static const DrawMultipleData kEye = { 0, kEyeY, kEyeCharacter, kLarge };
+  static const DrawMultipleData kEye = {0, kEyeY, kEyeCharacter, kLarge};
   if (GbaBoss_ArenaRoom() != kGbaBossRoomHelmasaur || sprite_health[k] >= kEyeHealth || !InstallEyeTiles())
     return;
   Sprite_DrawMultiple(k, &kEye, 1, info);

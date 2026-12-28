@@ -94,7 +94,12 @@ interface GbaBasketPanel {
   pictures: Buffer[];
 }
 
+interface GbaTileSheet {
+  firstTile: number;
+  data: Uint8Array;
+}
+
 export type {
   GbaBasketPanel, GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
-  GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
+  GbaSpritePart, GbaSpriteTile, GbaSwordTechnique, GbaTileSheet,
 };

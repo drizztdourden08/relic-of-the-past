@@ -1,11 +1,10 @@
 /* @layer shared-asset-extraction @kind logic */
-import { OBJ_PALETTE_ROWS } from './second-cartridge-palettes.constants';
+import type { GbaRomReader } from '../../rom/gba-rom';
+import { COLOUR_BYTES, HALF_ROW_COLOURS, OBJ_PALETTE_ROWS } from './second-cartridge-palettes.constants';
 
-const objPaletteRecords = (): Buffer => Buffer.concat(OBJ_PALETTE_ROWS.map(({ row, colors }) => {
-  const record = Buffer.alloc(1 + colors.length * 2);
-  record[0] = row;
-  colors.forEach((color, i) => record.writeUInt16LE(color, 1 + i * 2));
-  return record;
-}));
+const objPaletteRecords = (rom: GbaRomReader): Buffer => Buffer.concat(OBJ_PALETTE_ROWS.flatMap(({ row, halves }) => [
+  Buffer.from([row]),
+  ...halves.flatMap(address => [Buffer.alloc(COLOUR_BYTES), rom.romSlice(address, HALF_ROW_COLOURS * COLOUR_BYTES)]),
+]));
 
 export { objPaletteRecords };

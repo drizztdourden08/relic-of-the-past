@@ -36,8 +36,8 @@ enum {
   kInRoom = 0x1f8,
 };
 
-static const int8 kTipX[4] = { 8, 8, 0, 16 };
-static const int8 kTipY[4] = { 0, 16, 5, 5 };
+static const int8 kTipX[4] = {8, 8, 0, 16};
+static const int8 kTipY[4] = {0, 16, 5, 5};
 
 static uint16 CellAt(uint16 column, uint16 y) {
   return (((y & kInRoom) << 3) + column) | (link_is_on_lower_level ? 0x1000 : 0);

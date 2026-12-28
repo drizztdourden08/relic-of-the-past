@@ -69,8 +69,7 @@ static bool QuestRuns(void) {
 }
 
 static bool Swung(int k) {
-  return (link_position_mode & kNetSwing) != 0 && !Sprite_ReturnIfInactive(k) &&
-         (Sprite_CheckDamageFromLink(k) & kCheckDamageFromPlayer_Ne) != 0;
+  return (link_position_mode & kNetSwing) != 0 && !Sprite_ReturnIfInactive(k) && (Sprite_CheckDamageFromLink(k) & kCheckDamageFromPlayer_Ne) != 0;
 }
 
 bool GbaAlttp_RiddleCatch(int k) {

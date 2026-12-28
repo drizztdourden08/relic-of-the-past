@@ -19,7 +19,10 @@ enum {
   kGarnish = 4,
   kMayDie = 8,
   kTidy = 16,
-  kAux1 = 1, kAux2 = 2, kAux3 = 4, kAux4 = 8,
+  kAux1 = 1,
+  kAux2 = 2,
+  kAux3 = 4,
+  kAux4 = 8,
   kActive = 9,
   kDying = 6,
   kExploding = 4,
@@ -98,7 +101,8 @@ static void RunMortal(int scene, int k) {
 // before its code runs in play. Nothing else here does it, and a sprite without it is hidden.
 // The monkey and its money carry their own in their colour byte, which the drawing code mixes in.
 static void SetPriority(int k) {
-  uint8 level = sprite_oam_flags[k] & 0x30 ? 0 : sprite_floor[k] ? 0x10 : 0x20;
+  uint8 level = sprite_oam_flags[k] & 0x30 ? 0 : sprite_floor[k] ? 0x10
+                                                                 : 0x20;
   sprite_obj_prio[k] = sprite_obj_prio[k] & 0xcf | level;
 }
 

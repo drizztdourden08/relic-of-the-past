@@ -27,8 +27,7 @@ uint8 GbaBoss_ArenaRoom(void) {
   if (!GbaAlttp_IsPalaceActive() || !GbaAlttp_IsBankRoom(dungeon_room_index))
     return 0;
   uint8 room = (uint8)dungeon_room_index;
-  if (room == kGbaBossRoomHelmasaur || room == kGbaBossRoomMothula || room == kGbaBossRoomArrghus ||
-      room == kGbaBossRoomBlind)
+  if (room == kGbaBossRoomHelmasaur || room == kGbaBossRoomMothula || room == kGbaBossRoomArrghus || room == kGbaBossRoomBlind)
     return room;
   return 0;
 }
@@ -36,7 +35,7 @@ uint8 GbaBoss_ArenaRoom(void) {
 MemBlk GbaBoss_Table(int index) {
   MemBlk tables = GbaAlttpAsset(kGbaAssetBossTables);
   if (tables.ptr == NULL || tables.size == 0)
-    return (MemBlk){ NULL, 0 };
+    return (MemBlk){NULL, 0};
   return FindIndexInMemblk(tables, index);
 }
 

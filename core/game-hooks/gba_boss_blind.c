@@ -68,9 +68,9 @@ enum {
   kSoundBossDies = 0x22,
 };
 
-static const int8 kBarrierBox[4] = { 0, 0, 0x10, 0x18 };
-static const int8 kTalkBox[4] = { -8, 0x10, 0x20, 0x10 };
-static const uint8 kHeadEntry[10] = { 4, 4, 4, 5, 5, 0, 0, 0, 0, 0 };
+static const int8 kBarrierBox[4] = {0, 0, 0x10, 0x18};
+static const int8 kTalkBox[4] = {-8, 0x10, 0x20, 0x10};
+static const uint8 kHeadEntry[10] = {4, 4, 4, 5, 5, 0, 0, 0, 0, 0};
 
 static uint8 HeadsLeft(int body) {
   return sprite_anim_clock[body] & 0x0f;
@@ -119,9 +119,9 @@ static bool PlayerInBox(int k, const int8 *box) {
 /** He waits in the shape of the wounded uncle, whose sheet the room carries (table 0x0817B2D4). */
 static void DrawFigure(int k) {
   static const DrawMultipleData kFigure[kFigureParts] = {
-    {  0, 0, 0x0e08, 2 },
-    { -8, 9, 0x0c20, 2 },
-    {  8, 9, 0x4c20, 2 },
+    {0, 0, 0x0e08, 2},
+    {-8, 9, 0x0c20, 2},
+    {8, 9, 0x4c20, 2},
   };
   Sprite_DrawMultiplePlayerDeferred(k, kFigure, kFigureParts, NULL);
 }
@@ -155,7 +155,8 @@ static void WaitForTalk(int k) {
 static void ShutDoors(int k) {
   sprite_C[k] = kStateAppear;
   if (BYTE(dung_flag_trapdoors_down) == 0) {
-    BYTE(dung_flag_trapdoors_down)++;
+    BYTE(dung_flag_trapdoors_down)
+    ++;
     BYTE(dung_cur_door_pos) = 0;
     BYTE(door_animation_step_indicator) = 0;
     submodule_index = kDoorSubmodule;

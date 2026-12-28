@@ -4,8 +4,9 @@ import { BASE_ENTITY_TYPE_COUNT, ENTITY_TYPE_BYTE, GATEKEEPER_ENGINE_TYPE } from
 
 const engineRecord = (native: Buffer, hostedTypes: number[]): Buffer | null => {
   const record = Buffer.from(native);
-  if (hostedTypes.includes(record[ENTITY_TYPE_BYTE])) record[ENTITY_TYPE_BYTE] = GATEKEEPER_ENGINE_TYPE;
-  else if (record[ENTITY_TYPE_BYTE] >= BASE_ENTITY_TYPE_COUNT) return null;
+  const type = record.readUInt8(ENTITY_TYPE_BYTE);
+  if (hostedTypes.includes(type)) record[ENTITY_TYPE_BYTE] = GATEKEEPER_ENGINE_TYPE;
+  else if (type >= BASE_ENTITY_TYPE_COUNT) return null;
   return record;
 };
 

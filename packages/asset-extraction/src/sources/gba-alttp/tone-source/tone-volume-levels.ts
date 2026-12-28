@@ -1,5 +1,7 @@
 /* @layer shared-asset-extraction @kind logic */
-import type { ToneInstrument, ToneNote, ToneVoice } from './tone-source.type';
+import { itemAt } from '../../../checked-read';
+import { noteAt } from './note-at';
+import type { ToneInstrument, ToneVoice } from './tone-source.type';
 import { RELEASE_BASE } from './tone-source.constants';
 
 const envelopeLevels = (envelope: ToneInstrument['envelope'], frames: number): number[] => {
@@ -15,14 +17,11 @@ const envelopeLevels = (envelope: ToneInstrument['envelope'], frames: number): n
   return levels;
 };
 
-const noteAt = (notes: readonly ToneNote[], frame: number): ToneNote =>
-  notes.findLast(note => note.frame <= frame) ?? notes[0];
-
 const outputVolume = (level: number): number => (level * 3) >> 9;
 
 const toneVolumeLevels = (instrument: ToneInstrument, voice: ToneVoice): number[] => {
   const { notes, releaseFrame } = voice;
-  const start = notes[0].frame;
+  const start = itemAt(notes, 0, 'Tone note').frame;
   const held = envelopeLevels(instrument.envelope, releaseFrame - start)
     .slice(0, releaseFrame - start)
     .map((envelope, index) => (noteAt(notes, start + index).velocity * 16 * envelope) >> 11);
@@ -35,4 +34,4 @@ const toneVolumeLevels = (instrument: ToneInstrument, voice: ToneVoice): number[
   }
 };
 
-export { noteAt, toneVolumeLevels };
+export { toneVolumeLevels };

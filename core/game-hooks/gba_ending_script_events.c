@@ -10,9 +10,17 @@
 
 enum {
   kActive = 9,
-  kScene_Birds = 1, kScene_Thief = 2, kScene_Pair = 3, kScene_Guards = 6,
-  kScene_Lanmolas = 9, kScene_Arrghus = 10, kScene_Mothula = 11, kScene_Blind = 12,
-  kScene_Kholdstare = 13, kScene_Vitreous = 14, kScene_Trinexx = 15,
+  kScene_Birds = 1,
+  kScene_Thief = 2,
+  kScene_Pair = 3,
+  kScene_Guards = 6,
+  kScene_Lanmolas = 9,
+  kScene_Arrghus = 10,
+  kScene_Mothula = 11,
+  kScene_Blind = 12,
+  kScene_Kholdstare = 13,
+  kScene_Vitreous = 14,
+  kScene_Trinexx = 15,
 };
 
 static uint16 pair_x, pair_y;

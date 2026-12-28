@@ -17,6 +17,9 @@
  * The eight tiles go to the second sprite page, into tiles no sprite of the four boss rooms
  * draws. They are written again every frame the sword is drawn.
  *
+ * In a seed the item of the place stands there instead (standing_overrides.c), taken by the
+ * same rule. One of the four swords of a seed is drawn as the cartridge draws it.
+ *
  * The engine's screen shows a sprite one line below the line it is given, and the cartridge's
  * does not, so each piece is given the line above.
  */
@@ -24,6 +27,7 @@
 
 #include <string.h>
 
+#include "game_hooks_internal.h"
 #include "src/misc.h"
 #include "src/sprite.h"
 #include "src/variables.h"
@@ -49,8 +53,9 @@ enum {
   kBigPiece = 0x02,
   kLineAbove = 1,
   kFirstObjRow = 0x80,
-  kOwnFirst = 9,
   kOwnColours = 7,
+  kItemX = -6,
+  kItemY = 0,
 };
 
 #define altar_part(k) sprite_A[k]
@@ -58,9 +63,16 @@ enum {
 // Where each tile goes, as a word address of the sprite tile memory: the four of the upper
 // piece (tile 0x100 of the second page), then the four of the lower one (tile 0x102).
 static const uint16 kTilePlaces[kTileCount] = {
-  0x5000, 0x5010, 0x5100, 0x5110, 0x5020, 0x5030, 0x5120, 0x5130,
+  0x5000,
+  0x5010,
+  0x5100,
+  0x5110,
+  0x5020,
+  0x5030,
+  0x5120,
+  0x5130,
 };
-static const uint8 kPieceTiles[kPieces] = { 0x00, 0x02 };
+static const uint8 kPieceTiles[kPieces] = {0x00, 0x02};
 
 static uint16 s_room_colours[kOwnColours];
 static uint16 s_shown_colours[kOwnColours];
@@ -75,7 +87,7 @@ const uint8 *GbaAltarSword_Colours(int part) {
 }
 
 static uint16 *RowColours(uint16 *buffer) {
-  return buffer + kFirstObjRow + kSwordRow * kSwordRowColours + kOwnFirst;
+  return buffer + kFirstObjRow + kSwordRow * kSwordRowColours + kSwordOwnFirst;
 }
 
 static void PutColours(const void *colours) {
@@ -89,7 +101,7 @@ static bool ShowsOurColours(const uint16 *buffer) {
 }
 
 void GbaAltarSword_ShowColours(int part) {
-  const uint8 *own = GbaAltarSword_Colours(part) + kOwnFirst * sizeof(uint16);
+  const uint8 *own = GbaAltarSword_Colours(part) + kSwordOwnFirst * sizeof(uint16);
   uint16 *shown = RowColours(main_palette_buffer);
   if (!ShowsOurColours(shown)) {
     memcpy(s_room_colours, shown, sizeof(s_room_colours));
@@ -142,12 +154,12 @@ static void LoadTiles(void) {
     memcpy(&g_zenv.vram[kTilePlaces[i]], tiles + i * kTileBytes, kTileBytes);
 }
 
-static void Draw(int k) {
+static void DrawSword(int k, int part) {
   PrepOamCoordsRet info;
   if (Sprite_PrepOamCoordOrDoubleRet(k, &info))
     return;
   LoadTiles();
-  GbaAltarSword_ShowColours(altar_part(k));
+  GbaAltarSword_ShowColours(part);
   OamEnt *oam = GetOamCurPtr();
   uint8 flags = (info.flags & kPriority) | kSwordRow << 1 | kSecondPage;
   for (int i = 0; i < kPieces; i++) {
@@ -157,11 +169,29 @@ static void Draw(int k) {
   }
 }
 
+// The middle of a sixteen pixel item on the middle of the sword's two pieces. While Link holds
+// an item up the shared tiles are that item's, so the kept picture is drawn.
+static void DrawSeedItem(int k, int item) {
+  if (GameHook_HoldUpReceiptLive())
+    GameHook_DrawSpriteArtFromMemo(k, item, kItemX, kItemY);
+  else if (GameHook_DrawStandingOverrideAt(k, kItemX, kItemY))
+    GameHook_MemoSpriteArt(k, item);
+}
+
+static void DrawWhatStands(int k) {
+  int item = GameHook_StandingOverrideItem(k);
+  if (item < 0)
+    DrawSword(k, altar_part(k));
+  else if (GbaAlttp_IsSwordPartGrantId((uint8)item))
+    DrawSword(k, item - kSwordPartFirstId);
+  else
+    DrawSeedItem(k, item);
+}
+
 void GbaAltarSword_Run(int k) {
-  Draw(k);
-  if (Sprite_CheckIfLinkIsBusy() || !Sprite_CheckDamageToLink_same_layer(k) ||
-      link_direction_facing != kFacingDown || !(filtered_joypad_L & kButtonA))
+  DrawWhatStands(k);
+  if (Sprite_CheckIfLinkIsBusy() || !Sprite_CheckDamageToLink_same_layer(k) || link_direction_facing != kFacingDown || !(filtered_joypad_L & kButtonA))
     return;
   sprite_state[k] = 0;
-  GbaSwordParts_TakeFromAltar(altar_part(k));
+  GbaSwordParts_TakeFromAltar(k, altar_part(k));
 }

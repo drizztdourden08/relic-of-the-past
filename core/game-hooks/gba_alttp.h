@@ -96,6 +96,11 @@ bool GbaAlttp_RunPrizeDoorTag(int k);
 bool GbaAlttp_IsSwordPartGrantId(uint8 item);
 /* The receipt a Four Sword item is shown as. */
 uint8 GbaAlttp_SwordPartPresentation(void);
+/* A Four Sword item lying in the world: its picture in place of the receipt's, the colour row that
+   picture reads and its shape. The last two answer the given value for any other item. */
+void GbaAlttp_WriteSwordArtFor(uint8 grant_id);
+uint8 GbaAlttp_SwordArtPaletteFor(uint8 grant_id, uint8 native);
+uint8 GbaAlttp_SwordArtShapeFor(uint8 grant_id, uint8 native);
 /* Gives a Four Sword item: the part's bit, and the receipt Link holds up. */
 uint8 GbaAlttp_ResolveSwordPartGrant(uint8 item);
 /* True while the receipt is a held up part of the Four Sword, which hands nothing else over. */
@@ -173,9 +178,14 @@ void GbaAlttp_ResetWaterRoom(void);
 
 /* Shade the player while he is under; a no-op the rest of the time. */
 void GbaAlttp_SyncDiveTint(void);
-/* Draws the water room's roller and cannon balls under the surface. Nothing in any other room. */
+/* Draws the water room's roller and cannon balls under the surface, and the water itself while the
+   screen scrolls away from it. Nothing in any other room. */
 struct Ppu;
 void GbaAlttp_BlendSpritesUnderWater(struct Ppu *ppu);
+/* A scroll to another room starts: keeps the water of the room being left. */
+void GbaAlttp_KeepLeftWater(void);
+/* The wide view's own copy of that room's upper map reads the colours kept with it. */
+void GbaAlttp_LendLeftWaterRow(uint16 *upper_map);
 void GbaAlttp_ApplyDungeonPalette(void);
 bool GbaAlttp_RoomHasFixtures(void);
 void GbaAlttp_ApplyPyramidEntrance();

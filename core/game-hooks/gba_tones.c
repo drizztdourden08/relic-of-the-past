@@ -44,7 +44,8 @@ static uint8 PanOf(int k, bool follows_sprite) {
   if (!follows_sprite)
     return kPanCentre;
   int x = (int16)(Sprite_GetX(k) - BG2HOFS_copy2);
-  return x < 0 ? 0 : x > kScreenWidth ? kPanRight : x * kPanRight / kScreenWidth;
+  return x < 0 ? 0 : x > kScreenWidth ? kPanRight
+                                      : x * kPanRight / kScreenWidth;
 }
 
 bool GbaAlttp_PlayTone(int k, uint8 cartridge_id) {
@@ -62,7 +63,8 @@ bool GbaAlttp_PlayTone(int k, uint8 cartridge_id) {
 
 static int16 AddClipped(int16 sample, int added) {
   int sum = sample + added;
-  return sum < -32768 ? -32768 : sum > 32767 ? 32767 : sum;
+  return sum < -32768 ? -32768 : sum > 32767 ? 32767
+                                             : sum;
 }
 
 static void MixOne(Tone *tone, MemBlk record, int volume, int16 *out, int frames, int channels) {

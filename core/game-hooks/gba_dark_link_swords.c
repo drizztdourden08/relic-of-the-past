@@ -57,7 +57,7 @@ enum {
 
 // Where each tile of the record goes, as a word address of the sprite tile memory: the square's
 // four, then the blade's two.
-static const uint16 kTilePlaces[kSwordTiles] = { 0x5200, 0x5210, 0x5300, 0x5310, 0x5220, 0x5320 };
+static const uint16 kTilePlaces[kSwordTiles] = {0x5200, 0x5210, 0x5300, 0x5310, 0x5220, 0x5320};
 
 void GbaDarkLink_LoadSwordTiles(void) {
   const uint8 *tiles = GbaDarkLink_Tables() + kDlTab_SwordTiles;
@@ -130,11 +130,11 @@ DlPoint GbaDarkLink_FlyPoint(DlPoint from, DlPoint to, int moved) {
   int span = GbaDarkLink_LongerSide(from, to);
   if (moved >= span)
     return to;
-  DlPoint at = { from.x + (to.x - from.x) * moved / span, from.y + (to.y - from.y) * moved / span };
+  DlPoint at = {from.x + (to.x - from.x) * moved / span, from.y + (to.y - from.y) * moved / span};
   return at;
 }
 
 DlPoint GbaDarkLink_PlayerPoint(void) {
-  DlPoint at = { link_x_coord, link_y_coord };
+  DlPoint at = {link_x_coord, link_y_coord};
   return at;
 }

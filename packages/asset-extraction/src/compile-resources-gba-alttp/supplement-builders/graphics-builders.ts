@@ -29,7 +29,7 @@ const graphicsBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceRoomCollision: () => assets.addPacked('kGbaPalaceRoomCollision', roomMajorLayerBuffers(rooms, layer => Buffer.from(layer.collision))),
     kGbaPalaceAttrOverlays: () => assets.addPacked('kGbaPalaceAttrOverlays', rooms.map(room => attrOverlayRecord(room))),
     kGbaPalaceTileAttrOverrides: () => assets.addUint8('kGbaPalaceTileAttrOverrides', [...tileAttrOverridesRecord()]),
-    kGbaPalaceObjPalettes: () => assets.addUint8('kGbaPalaceObjPalettes', [...objPaletteRecords()]),
+    kGbaPalaceObjPalettes: () => assets.addUint8('kGbaPalaceObjPalettes', [...objPaletteRecords(rom)]),
     kGbaPalaceAnimatedTiles: () => assets.addUint8('kGbaPalaceAnimatedTiles', [...extractAnimatedTiles(rom)]),
     kGbaPalaceTorches: () => assets.addUint8('kGbaPalaceTorches',
       [...torchTableRecord(rom, snes, new Set(rooms.map(room => room.id)))]),

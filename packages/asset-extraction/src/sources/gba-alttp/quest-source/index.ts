@@ -9,6 +9,5 @@ export { extractPalaceNameCard } from './extract-palace-name-card';
 export { extractQuestRooms } from './extract-quest-rooms';
 export { extractRiddleQuest } from './extract-riddle-quest';
 export type {
-  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
-  GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
+  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom,
 } from './quest-source.type';

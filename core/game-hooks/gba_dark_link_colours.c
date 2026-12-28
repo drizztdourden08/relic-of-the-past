@@ -48,8 +48,7 @@ static bool ShowsColours(int first, const void *colours, int count) {
 // The one that is falling still wears its own colours: the phase counts up before it is gone.
 void GbaDarkLink_ShowColours(int k) {
   uint8 shown = dl_phase(k) - (dl_state(k) == kDl_Defeat ? 1 : 0);
-  const uint8 *colours = GbaDarkLink_Tables() + kDlTab_Palettes +
-      (shown < kDarkLinkPhases ? shown : kDarkLinkLastPhase) * kRowColours * sizeof(uint16);
+  const uint8 *colours = GbaDarkLink_Tables() + kDlTab_Palettes + (shown < kDarkLinkPhases ? shown : kDarkLinkLastPhase) * kRowColours * sizeof(uint16);
   if (!ShowsColours(0, colours, kRowColours))
     PutColours(0, colours, kRowColours);
 }

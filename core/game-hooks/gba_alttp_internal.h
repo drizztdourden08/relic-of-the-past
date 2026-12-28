@@ -83,6 +83,10 @@ bool GbaAlttpLumberjackMain(int k);
 bool GbaAlttpCarvingsPrep(int k);
 bool GbaAlttpCarvingsMain(int k);
 
+/** Draws the water of the room being left on a frame of the scroll. Nothing on any other frame. */
+struct Ppu;
+void GbaAlttpDrawLeftWater(struct Ppu *ppu);
+
 /** Frames a creature let go cannot be caught again, from the cartridge. */
 int GbaAlttpRiddleCatchCooldown(void);
 

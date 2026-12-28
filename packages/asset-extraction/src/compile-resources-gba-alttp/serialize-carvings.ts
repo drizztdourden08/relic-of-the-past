@@ -1,11 +1,9 @@
 /* @layer shared-asset-extraction @kind logic */
-import type { GbaCarvings } from '../sources/gba-alttp';
+import type { GbaCarvingPicture, GbaCarvings } from '../sources/gba-alttp';
 import { LUMBERJACK_CARVING_COUNT } from './quest-records.constants';
 import { wordsToBuffer } from './words-to-buffer';
 
-type CarvingPicture = GbaCarvings['pictures'][number];
-
-const serializePicture = ({ palette, parts, tiles }: CarvingPicture): Buffer => Buffer.concat([
+const serializePicture = ({ palette, parts, tiles }: GbaCarvingPicture): Buffer => Buffer.concat([
   Buffer.from([palette, parts.length]),
   ...parts.map(part => Buffer.from([part.x & 0xff, part.y & 0xff, part.charFlags & 0xff, part.charFlags >>> 8, part.size])),
   ...tiles.flatMap(({ tile, snes4bpp }) => [Buffer.from([tile]), snes4bpp]),

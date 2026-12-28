@@ -26,8 +26,8 @@ enum {
 
 static DlPoint Corner(int k, int sword) {
   int entry = kDlTab_SwordCorners + sword * 4;
-  DlPoint at = { GbaDarkLink_RoomX(k, GbaDarkLink_Word(entry)),
-                 GbaDarkLink_RoomY(k, GbaDarkLink_Word(entry + 2)) - kCornerLift };
+  DlPoint at = {GbaDarkLink_RoomX(k, GbaDarkLink_Word(entry)),
+                GbaDarkLink_RoomY(k, GbaDarkLink_Word(entry + 2)) - kCornerLift};
   return at;
 }
 

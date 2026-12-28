@@ -1,27 +1,26 @@
 /* @layer shared-asset-extraction @kind logic */
+import { itemAt } from '../../../checked-read';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import type { ToneVoice } from './tone-source.type';
+import { loopedPosition } from './looped-position';
+import { noteAt } from './note-at';
 import { readToneInstrument } from './read-tone-instrument';
 import { readToneVoices } from './read-tone-voices';
 import { toneSampleStep } from './tone-sample-step';
-import { noteAt, toneVolumeLevels } from './tone-volume-levels';
-import { MIX_FRAME } from './tone-source.constants';
+import { toneVolumeLevels } from './tone-volume-levels';
+import { MIX_FRAME, SAMPLE_ENDED } from './tone-source.constants';
 
 const mixVoice = (rom: GbaRomReader, voice: ToneVoice, mix: number[]): void => {
   const instrument = readToneInstrument(rom, voice.program);
-  const { sample, loopStart, loopEnd } = instrument;
-  const end = loopEnd === 0 ? sample.length : loopEnd;
-  const start = voice.notes[0].frame;
+  const start = itemAt(voice.notes, 0, 'Tone note').frame;
   let position = 0;
   for (const [index, volume] of toneVolumeLevels(instrument, voice).entries()) {
     const frame = start + index;
     const step = toneSampleStep(rom, instrument, noteAt(voice.notes, frame), frame);
     for (let at = frame * MIX_FRAME; at < (frame + 1) * MIX_FRAME; at++) {
-      if (position >> 8 >= end) {
-        if (loopEnd === 0) return;
-        position -= (loopEnd - loopStart) << 8;
-      }
-      mix[at] = (mix[at] ?? 0) + sample.readInt8(position >> 8) * volume;
+      position = loopedPosition(instrument, position);
+      if (position === SAMPLE_ENDED) return;
+      mix[at] = (mix[at] ?? 0) + instrument.sample.readInt8(position >> 8) * volume;
       position += step;
     }
   }

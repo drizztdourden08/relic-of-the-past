@@ -11,9 +11,8 @@
  *
  * The bits are kept in SRM_FOUR_SWORD_PARTS, in the cartridge's order. SRM_PALACE_DONE says
  * which altars were emptied and whether the last fight was won. In a file whose items are
- * handed out by a seed, taking a sword from its altar empties the altar and gives no part:
- * the seed's item for that place arrives through the receipt export, and a part arrives as
- * one of the four items kSwordPartFirstId to kSwordPartLastId.
+ * handed out by a seed, the altar shows and gives the seed's item for that place
+ * (standing_overrides.c), and a part arrives as one of the four items kSwordPartFirstId to kSwordPartLastId.
  *
  * Gate: every entry point answers for the base game unless the dungeon's data is loaded and
  * its setting is on. The two save bytes are only written from inside the dungeon's rooms or
@@ -54,11 +53,12 @@ void GbaSwordParts_Hold(int part) {
   g_ram[SRM_FOUR_SWORD_PARTS] |= 1 << part;
 }
 
-// The seed hands its own item out for this place (the session reads the done bit through the
-// progress buffer), so the altar gives no part by itself.
-void GbaSwordParts_TakeFromAltar(int part) {
+// In a seed the item of this place is received here, as at any other standing item. A session
+// that armed none reads the done bit through the progress buffer and hands its item out later,
+// so the altar gives no part by itself.
+void GbaSwordParts_TakeFromAltar(int k, int part) {
   g_ram[SRM_PALACE_DONE] |= 1 << part;
-  if (GrantSeamOpen())
+  if (GameHook_OverrideAltarGrant(k) || GrantSeamOpen())
     return;
   GbaSwordParts_Hold(part);
   item_receipt_method = 0;

@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The four sword parts of the extra dungeon, in place of the pendants or crystals box of the original pause menu.',
   useWhen: ['Inside PauseMenuView, while the player is in the extra dungeon.'],
-  avoidWhen: [{ case: 'The pendants or the crystals.', use: 'PauseProgressPanel' }],
+  avoidWhen: [{ case: 'A panel of the enhanced pause menu.', use: 'Card' }],
   rules: ['Pass parts as four bits, in the order green, red, blue, purple.', 'Pass the heading in the interface language.'],
   a11y: ['It draws game art over the game picture.'],
   buildingBlock: true,

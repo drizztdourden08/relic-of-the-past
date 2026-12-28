@@ -29,8 +29,18 @@ enum {
 
 // The words of one scene in the record. The first 26 are the cartridge's own place record.
 enum {
-  kEw_TargetY = 26, kEw_TargetX, kEw_VelY, kEw_VelX, kEw_Duration, kEw_SpritePack, kEw_SpritePalette,
-  kEw_SpriteCount, kEw_SpriteOffset, kEw_CaptionOffset, kEw_CaptionLength, kEw_FacingOffset,
+  kEw_TargetY = 26,
+  kEw_TargetX,
+  kEw_VelY,
+  kEw_VelX,
+  kEw_Duration,
+  kEw_SpritePack,
+  kEw_SpritePalette,
+  kEw_SpriteCount,
+  kEw_SpriteOffset,
+  kEw_CaptionOffset,
+  kEw_CaptionLength,
+  kEw_FacingOffset,
   kEw_FacingCount,
 };
 

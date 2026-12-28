@@ -78,8 +78,7 @@ int GbaAlttp_PalaceFileField(int shift) {
 void GbaAlttp_SetPalaceFileField(int shift, int value) {
   if (!GbaAlttp_IsBankRoom(kBankFirstRoom))
     return;
-  palace_file_flags = (uint16)((palace_file_flags & ~(kGbaPalaceFieldMask << shift)) |
-                               (value & kGbaPalaceFieldMask) << shift);
+  palace_file_flags = (uint16)((palace_file_flags & ~(kGbaPalaceFieldMask << shift)) | (value & kGbaPalaceFieldMask) << shift);
 }
 
 uint16 *SaveDungInfoFor(int room) {

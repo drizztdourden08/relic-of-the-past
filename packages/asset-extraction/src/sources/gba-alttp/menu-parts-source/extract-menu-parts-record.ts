@@ -4,14 +4,13 @@ import { decodeGbaPacked4bppTile, encodeSnesPlanar4bppTile } from '../../../grap
 import { gbaAddressToOffset } from '../../../rom/gba-rom';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import {
-  MENU_PARTS_COLOUR_BYTES, MENU_PARTS_LAST_COLOURS, MENU_PARTS_SHADES, MENU_PARTS_SHEET, MENU_PARTS_SHEET_TILES, MENU_PARTS_TILE_BYTES,
+  MENU_PARTS_COLOUR_BYTES, MENU_PARTS_LAST_COLOURS, MENU_PARTS_SHADED_TILE_BYTES, MENU_PARTS_SHADES, MENU_PARTS_SHEET,
+  MENU_PARTS_SHEET_TILES, MENU_PARTS_TILE_BYTES,
 } from './menu-parts-source.constants';
-
-const FOUR_COLOUR_TILE_BYTES = 16;
 
 const fourColourTile = (sheet: Uint8Array, tile: number): Buffer => {
   const shades = decodeGbaPacked4bppTile(sheet, tile * MENU_PARTS_TILE_BYTES).map(colour => MENU_PARTS_SHADES[colour] ?? 0);
-  return encodeSnesPlanar4bppTile(shades).subarray(0, FOUR_COLOUR_TILE_BYTES);
+  return encodeSnesPlanar4bppTile(shades).subarray(0, MENU_PARTS_SHADED_TILE_BYTES);
 };
 
 const extractMenuPartsRecord = (rom: GbaRomReader): Buffer => {

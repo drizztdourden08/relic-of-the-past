@@ -21,7 +21,8 @@ enum {
   kFullBright = 15,
   kFogScene = 2,
   kHalfSlotStep = 3,
-  kRoom_Mothula = 0x29, kRoom_Trinexx = 0xa4,
+  kRoom_Mothula = 0x29,
+  kRoom_Trinexx = 0xa4,
 };
 
 // The extra sprite sheet half a scene loads after its cast (the cartridge's scene routines at

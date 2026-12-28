@@ -30,7 +30,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceRoomCollision', description: 'Per-layer collision attribute bytes per room, as the port ships them.' },
   { name: 'kGbaPalaceAttrOverlays', description: 'Per-room attribute corrections applied after collision installs: layer, cell, attribute records.' },
   { name: 'kGbaPalaceTileAttrOverrides', description: 'Per-tile attribute corrections for ids the port re-drew: tile word, attribute byte records.' },
-  { name: 'kGbaPalaceObjPalettes', description: 'Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.' },
+  { name: 'kGbaPalaceObjPalettes', description: 'Sprite palette rows of the fixtures: row byte then sixteen BGR555 colors per record.' },
   { name: 'kGbaPalaceAnimatedTiles', description: 'Animated background tiles, three frames of 32 tiles in cycle order: the set of the dungeon, then the set of its conveyor room.' },
   { name: 'kGbaPalaceTorches', description: "The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator." },
   { name: 'kGbaPalaceBossTables', description: 'Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.' },
@@ -64,6 +64,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpBasketPanel', description: "The riddle quest's basket in the item menu: its sixteen colours (0x083BF818), then per content a picture of four by four tiles, 32 bytes each (contents 0x0816BBE0)." },
   { name: 'kGbaPalaceTones', description: 'Sounds of the dungeon no base game sound matches, one entry per sound: cartridge number, panned byte, sample rate word, then signed 16-bit samples.' },
   { name: 'kGbaPalaceEnding', description: 'The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.' },
+  { name: 'kGbaAlttpTextPortJa', description: "The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

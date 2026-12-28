@@ -4,9 +4,10 @@ import type { RunKind, CheckId } from '@rotp/game-data';
 import type { Placement } from '@rotp/randomizer';
 import * as savesStore from '@app/storage/saves-store';
 import { loadRandomizerPlacement } from '@app/randomizer-placement-io';
-import { offlineCompletedChecks, normalPlacement } from '@rotp/navigation';
+import { checksOfRun, offlineCompletedChecks, normalPlacement } from '@rotp/navigation';
 import { offlinePlayerName, SRAM_SLOT_COUNT } from '@rotp/game-core';
 import { armedCheckIdsOfPlacement, computeTrackerSnapshot } from '@app/game/randomizer-client';
+import { profileHasPalace } from './profile-has-palace';
 import type { SaveFileChecks } from './home-tab.type';
 
 const countStatuses = (slot: number, name: string | null, snapshot: ReadonlyMap<CheckId, string>): SaveFileChecks => {
@@ -23,7 +24,7 @@ const countStatuses = (slot: number, name: string | null, snapshot: ReadonlyMap<
 
 const placementFor = async (profileId: string, runKind: RunKind): Promise<Placement | null> => {
   if (runKind === 'online') return null;
-  return runKind === 'seed' ? loadRandomizerPlacement(profileId) : normalPlacement();
+  return runKind === 'seed' ? loadRandomizerPlacement(profileId) : normalPlacement(await profileHasPalace(profileId));
 };
 
 const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promise<SaveFileChecks[] | null> => {
@@ -36,7 +37,7 @@ const computeSaveFileChecks = async (profileId: string, runKind: RunKind): Promi
   const sram = new Uint8Array(sramBuf);
   const armed = armedCheckIdsOfPlacement(placement);
   const isArmed = (checkId: string): boolean => armed.has(checkId);
-  const checks = all('check');
+  const checks = checksOfRun(all('check'), placement);
   const rows: SaveFileChecks[] = [];
   for (let slot = 0; slot < SRAM_SLOT_COUNT; slot++) {
     const completed = offlineCompletedChecks(sram, slot, isArmed);

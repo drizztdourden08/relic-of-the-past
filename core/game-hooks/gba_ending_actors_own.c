@@ -10,12 +10,18 @@
  */
 
 enum {
-  kType_Bomb = 0x4a, kType_GreenRupee = 0xd9,
+  kType_Bomb = 0x4a,
+  kType_GreenRupee = 0xd9,
   kNoHit = 0x80,
   kAloneSlot = 4,
-  kHoldTime = 0x40, kThrowAt = 0x20, kRestTime = 2,
-  kSfx_Catch = 0xd, kSfx_Toss = 0xb, kSfx3_Rupee = 0xa,
-  kBombFlag = 4, kRedBomb = 2,  // The cartridge names colour row 4, its red one; here that is row 1.
+  kHoldTime = 0x40,
+  kThrowAt = 0x20,
+  kRestTime = 2,
+  kSfx_Catch = 0xd,
+  kSfx_Toss = 0xb,
+  kSfx3_Rupee = 0xa,
+  kBombFlag = 4,
+  kRedBomb = 2,  // The cartridge names colour row 4, its red one; here that is row 1.
   kKikiThrows = 4,
   kMirrorShield = 3,
 };
@@ -25,8 +31,7 @@ static bool CatchBomb(int k) {
   for (int j = 15; j >= 0; j--) {
     if (j == k || !sprite_state[j] || sprite_type[j] != kType_Bomb)
       continue;
-    if ((uint16)(cur_sprite_x - Sprite_GetX(j) + 0xc) >= 0x20 ||
-        (uint16)(cur_sprite_y - (Sprite_GetY(j) - sprite_z[j]) + 0xc) >= 0x20)
+    if ((uint16)(cur_sprite_x - Sprite_GetX(j) + 0xc) >= 0x20 || (uint16)(cur_sprite_y - (Sprite_GetY(j) - sprite_z[j]) + 0xc) >= 0x20)
       continue;
     sprite_state[j] = 0;
     return true;

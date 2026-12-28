@@ -1,4 +1,5 @@
 /* @layer shared-asset-extraction @kind logic */
+import { itemAt } from '../../../checked-read';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import { assertItemHeldLike } from './assert-item-held-like';
 import { extractItemPicture } from './extract-item-picture';
@@ -43,7 +44,7 @@ const basketPicture = (rom: GbaRomReader): Buffer => {
 
 const extractLumberjack = (rom: GbaRomReader): GbaLumberjack => {
   const properties = ENTITY_PROPERTY_TABLES.map(table => rom.romByte(table + LUMBERJACK_ENTITY_TYPE));
-  if ((properties[SPRITE_PROPERTY_OAM] & SPRITE_PAGE_BIT) === 0) throw new Error('The lumberjack does not draw from the room sprite sheets');
+  if ((itemAt(properties, SPRITE_PROPERTY_OAM, 'Lumberjack properties') & SPRITE_PAGE_BIT) === 0) throw new Error('The lumberjack does not draw from the room sprite sheets');
   const parts = extractSpriteParts(rom, LUMBERJACK_PART_TABLE, thumbImmediate(rom, LUMBERJACK_PART_COUNT_MOVE, THUMB_MOVE));
   return {
     entityType: LUMBERJACK_ENTITY_TYPE,

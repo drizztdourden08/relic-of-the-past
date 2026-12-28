@@ -42,6 +42,13 @@ void GameHook_DecodeReceiptTiles(uint8 gfx);
 void GameHook_MemoSpriteArt(int k, int grant);
 bool GameHook_DrawSpriteArtFromMemo(int k, int grant, int x_adj, int y_adj);
 
+// The standing override table for a sprite that keeps its own taken bit and its own rule for
+// being picked up (standing_overrides.c, used by gba_altar_sword.c): the assigned id of sprite
+// |k| or -1, its picture moved by the two offsets, and its grant alone.
+int GameHook_StandingOverrideItem(int k);
+bool GameHook_DrawStandingOverrideAt(int k, int x_adj, int y_adj);
+bool GameHook_OverrideAltarGrant(int k);
+
 // The armed contextual one-shot, consumed, for a seam that shows the line itself
 // (receipt_messages.c); -1 when the gate is down, nothing is armed, or the blob lacks it.
 int GameHook_TakeReceiptMessage(void);

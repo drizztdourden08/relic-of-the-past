@@ -282,11 +282,13 @@ enum { kDunFadeFrames = 24, kDunDitherFull = 17, kDunShakeMargin = 64 };
 static int g_dun_fade_in, g_dun_fade_out;
 
 void ZeldaSnapshotDungeonTransitionSource(void) {
+  GbaAlttp_KeepLeftWater();
   g_dun_src_valid = false;
   if (!(enhanced_features0 & kFeatures0_SmoothTransitions) || !GbaAlttp_IsBakedRoomActive())
     return;
   memcpy(g_dun_src_bg2, dung_bg2, sizeof(g_dun_src_bg2));
   memcpy(g_dun_src_bg1, dung_bg1, sizeof(g_dun_src_bg1));
+  GbaAlttp_LendLeftWaterRow(g_dun_src_bg1);
   int st = overworld_screen_transition;
   g_dun_src_shift_x = st == 2 ? -512 : st == 3 ? 512 : 0;
   g_dun_src_shift_y = st == 0 ? -512 : st == 1 ? 512 : 0;

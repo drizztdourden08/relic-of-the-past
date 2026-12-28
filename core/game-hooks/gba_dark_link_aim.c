@@ -35,8 +35,7 @@ uint32 GbaDarkLink_DistanceSquared(int k) {
 }
 
 bool GbaDarkLink_PlayerHoldsCharge(void) {
-  return (link_cant_change_direction & 1) && button_b_frames >= kChargedSwordFrames &&
-         !sign8(button_b_frames);
+  return (link_cant_change_direction & 1) && button_b_frames >= kChargedSwordFrames && !sign8(button_b_frames);
 }
 
 bool GbaDarkLink_PlayerSpins(void) {

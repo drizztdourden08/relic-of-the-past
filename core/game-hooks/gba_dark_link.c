@@ -27,9 +27,19 @@ enum {
 typedef void DarkLinkState(int k);
 
 static DarkLinkState *const kStates[kDl_StateCount] = {
-  GbaDarkLink_Idle, GbaDarkLink_Walk, GbaDarkLink_Slash, GbaDarkLink_SpinDash, GbaDarkLink_Leap,
-  GbaDarkLink_Hit, GbaDarkLink_Charge, GbaDarkLink_Arriving, GbaDarkLink_Defeat,
-  GbaDarkLink_JumpBack, GbaDarkLink_ShotSlash, GbaDarkLink_Intro, GbaDarkLink_Counter,
+  GbaDarkLink_Idle,
+  GbaDarkLink_Walk,
+  GbaDarkLink_Slash,
+  GbaDarkLink_SpinDash,
+  GbaDarkLink_Leap,
+  GbaDarkLink_Hit,
+  GbaDarkLink_Charge,
+  GbaDarkLink_Arriving,
+  GbaDarkLink_Defeat,
+  GbaDarkLink_JumpBack,
+  GbaDarkLink_ShotSlash,
+  GbaDarkLink_Intro,
+  GbaDarkLink_Counter,
   GbaDarkLink_WinScene,
 };
 

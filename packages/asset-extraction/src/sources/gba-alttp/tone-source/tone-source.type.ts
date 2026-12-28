@@ -19,4 +19,16 @@ type ToneNote = { frame: number; key: number; velocity: number; slide: ToneSlide
 
 type ToneVoice = { program: number; notes: ToneNote[]; releaseFrame: number };
 
-export type { CartridgeTone, ToneEnvelopeStep, ToneInstrument, ToneNote, ToneSlide, ToneVoice };
+type SongState = {
+  next: () => number;
+  voices: ToneVoice[];
+  frame: number;
+  program: number;
+  tied: boolean;
+  length: number;
+  velocity: number;
+  rest: number;
+  slide: { key: number; share: number } | null;
+};
+
+export type { CartridgeTone, SongState, ToneEnvelopeStep, ToneInstrument, ToneNote, ToneVoice };

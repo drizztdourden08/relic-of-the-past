@@ -85,8 +85,7 @@ bool GbaAlttp_RunRoomOverlord(int k) {
   if (overlord_type[k] < kAddedPath)
     return false;
   MemBlk path = GbaAlttpAsset(kGbaAssetFallingPath);
-  bool runs = overlord_type[k] == kAddedPath && player_is_indoors &&
-              GbaAlttp_IsBankRoom(dungeon_room_index2) && path.size > kPathDirections;
+  bool runs = overlord_type[k] == kAddedPath && player_is_indoors && GbaAlttp_IsBankRoom(dungeon_room_index2) && path.size > kPathDirections;
   if (runs)
     AddedPath_Run(k, path);
   else

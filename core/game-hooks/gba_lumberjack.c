@@ -224,32 +224,32 @@ static void ShowLearned(int k, const uint8 *record) {
 static void Act(int k, const uint8 *record) {
   int riddle = GbaAlttp_PalaceFileField(kGbaPalaceFieldRiddle);
   switch (sprite_ai_state[k]) {
-  case kStateClosed: Sprite_ShowSolicitedMessage(k, TextOf(record, kTextClosed)); break;
-  case kStateOffer:
-    if (Asked(k, TextOf(record, kTextOffer)))
-      sprite_ai_state[k] = kStateAnswer;
-    break;
-  case kStateAnswer: Answer(k, record); break;
-  case kStateGiveBasket: GiveBasket(k, record); break;
-  case kStateExplain:
-    Sprite_ShowMessageUnconditional(TextOf(record, kTextExplain));
-    sprite_ai_state[k] = kStateAskRiddle;
-    break;
-  case kStateAskRiddle:
-    Sprite_ShowMessageUnconditional(RiddleText(riddle));
-    sprite_ai_state[k] = kStateWaiting;
-    break;
-  case kStateWaiting: Sprite_ShowSolicitedMessage(k, RiddleText(riddle)); break;
-  case kStateWrong:
-    if (Asked(k, TextOf(record, kTextWrong))) {
-      EmptyBasket();
+    case kStateClosed: Sprite_ShowSolicitedMessage(k, TextOf(record, kTextClosed)); break;
+    case kStateOffer:
+      if (Asked(k, TextOf(record, kTextOffer)))
+        sprite_ai_state[k] = kStateAnswer;
+      break;
+    case kStateAnswer: Answer(k, record); break;
+    case kStateGiveBasket: GiveBasket(k, record); break;
+    case kStateExplain:
+      Sprite_ShowMessageUnconditional(TextOf(record, kTextExplain));
+      sprite_ai_state[k] = kStateAskRiddle;
+      break;
+    case kStateAskRiddle:
+      Sprite_ShowMessageUnconditional(RiddleText(riddle));
       sprite_ai_state[k] = kStateWaiting;
-    }
-    break;
-  case kStateLastRight: JudgeLastRight(k, record); break;
-  case kStateRight: JudgeRight(k, record); break;
-  case kStateTeach: Teach(k, record); break;
-  case kStateDone: Sprite_ShowSolicitedMessage(k, TextOf(record, kTextDone)); break;
+      break;
+    case kStateWaiting: Sprite_ShowSolicitedMessage(k, RiddleText(riddle)); break;
+    case kStateWrong:
+      if (Asked(k, TextOf(record, kTextWrong))) {
+        EmptyBasket();
+        sprite_ai_state[k] = kStateWaiting;
+      }
+      break;
+    case kStateLastRight: JudgeLastRight(k, record); break;
+    case kStateRight: JudgeRight(k, record); break;
+    case kStateTeach: Teach(k, record); break;
+    case kStateDone: Sprite_ShowSolicitedMessage(k, TextOf(record, kTextDone)); break;
   }
 }
 

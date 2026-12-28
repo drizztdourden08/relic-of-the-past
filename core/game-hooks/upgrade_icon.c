@@ -120,6 +120,8 @@ static bool IconShown(int family, uint8 item) {
 // that still climbs gets its icon; a surplus replacement keeps its own picture.
 void GameHook_WriteUpgradeIconFor(uint8 grant_id) {
   GameHook_WriteForeignIconFor(grant_id);
+  // One of the four swords of a seed shows the sword (gba_sword_world_art.c).
+  GbaAlttp_WriteSwordArtFor(grant_id);
   int family = GameHook_UpgradeFamilyOf(grant_id);
   if (IconShown(family, GameHook_GrantPresentationOf(grant_id))) GameHook_WriteUpgradeIcon(family);
 }
@@ -136,7 +138,7 @@ uint8 GameHook_ReceiptPaletteFor(uint8 grant_id, uint8 native) {
   int family = GameHook_UpgradeFamilyOf(grant_id);
   return IconShown(family, GameHook_GrantPresentationOf(grant_id))
          ? ICON_PALETTE_ROW
-         : GameHook_ForeignIconPaletteFor(grant_id, native);
+         : GbaAlttp_SwordArtPaletteFor(grant_id, GameHook_ForeignIconPaletteFor(grant_id, native));
 }
 
 // The hold-up seam's OAM size read: a wide receipt's while the live receipt shows an icon,
@@ -150,7 +152,7 @@ uint8 GameHook_ReceiptShapeFor(uint8 grant_id, uint8 native) {
   int family = GameHook_UpgradeFamilyOf(grant_id);
   return IconShown(family, GameHook_GrantPresentationOf(grant_id))
          ? ICON_OAM_SIZE
-         : GameHook_ForeignIconShapeFor(grant_id, native);
+         : GbaAlttp_SwordArtShapeFor(grant_id, GameHook_ForeignIconShapeFor(grant_id, native));
 }
 
 // The hold-up spawn of |item| computed a narrow receipt's spot: moved to a wide one's while

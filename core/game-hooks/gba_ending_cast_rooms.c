@@ -63,14 +63,14 @@ static void Scene_Ganon(int scene) {
 
 void GbaEnding_CastRoom(int scene) {
   switch (scene) {
-  case 9: Scene_OneBoss(scene, 0x92), sprite_delay_aux2[0] = 0x7f; break;                        // 0x080BD9CC
-  case 10: Scene_080BC6A0(scene); break;
-  case 11: Scene_OneBoss(scene, 0x88); break;                                                     // 0x080BDA10
-  case 12: Scene_080BCA5C(scene); break;
-  case 13: Scene_080BDA48(scene); break;
-  case 14: Scene_OneBoss(scene, 0xbd), sprite_state[0] = kActive, sprite_A[0] = 0x30; break;      // 0x080BDAA8
-  case 15: Scene_080BCF04(scene); break;
-  case 16: Scene_OneBoss(scene, 0x7a), sprite_ai_state[0] = 6, sprite_delay_main[0] = 0x20; break;  // 0x080BDAF8
-  case 17: Scene_Ganon(scene); break;                                                             // 0x080BD27C
+    case 9: Scene_OneBoss(scene, 0x92), sprite_delay_aux2[0] = 0x7f; break;                        // 0x080BD9CC
+    case 10: Scene_080BC6A0(scene); break;
+    case 11: Scene_OneBoss(scene, 0x88); break;                                                     // 0x080BDA10
+    case 12: Scene_080BCA5C(scene); break;
+    case 13: Scene_080BDA48(scene); break;
+    case 14: Scene_OneBoss(scene, 0xbd), sprite_state[0] = kActive, sprite_A[0] = 0x30; break;      // 0x080BDAA8
+    case 15: Scene_080BCF04(scene); break;
+    case 16: Scene_OneBoss(scene, 0x7a), sprite_ai_state[0] = 6, sprite_delay_main[0] = 0x20; break;  // 0x080BDAF8
+    case 17: Scene_Ganon(scene); break;                                                             // 0x080BD27C
   }
 }

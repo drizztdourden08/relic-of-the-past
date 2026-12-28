@@ -1,4 +1,5 @@
 /* @layer shared-asset-extraction @kind logic */
+import { itemAt } from '../../../checked-read';
 import type { GbaRomReader } from '../../../rom/gba-rom';
 import { extractSpriteParts } from '../quest-source/extract-sprite-parts';
 import { messageTextIndex } from '../quest-source/message-text-index';
@@ -31,7 +32,7 @@ const extractShieldShop = (rom: GbaRomReader): number[] => {
   return [
     rom.romByte(SHOP_ROOMS + SHIELD_SHOP),
     ...stock,
-    ...SHIELD_SALES.flatMap(sale => shieldSale(rom, sale, stock[sale.place])),
+    ...SHIELD_SALES.flatMap(sale => shieldSale(rom, sale, itemAt(stock, sale.place, 'Shield shop shelf'))),
   ];
 };
 

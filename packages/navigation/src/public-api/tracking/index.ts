@@ -18,6 +18,7 @@ export { onItemReceived } from '../../tracker/bridge/on-item-received';
 export { onUnknownItem } from '../../tracker/bridge/on-unknown-item';
 export { pollEventStatus } from '../../tracker/bridge/poll-event-status';
 export { trackerState } from '../../tracker/bridge/tracker-state';
+export { checksOfRun } from '../../tracker/checks-of-run';
 export { addCollectedChecks, clearCollectedChecks, withCollectedChecks } from '../../tracker/collected-checks';
 export { computeCompletedChecks } from '../../tracker/completed-checks-core';
 export type { ProgressReaders } from '../../tracker/completed-checks-core';

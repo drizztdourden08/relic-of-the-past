@@ -4,11 +4,10 @@ import { registerBunnyRules } from '../bunny';
 import { registerPriceRules } from '../prices';
 import { registerPondDemandRules } from '../pond-demands';
 import { seedValuesOfWorld } from '../seed-values';
-import { PALACE_RULES } from '../tables/four-sword-palace';
-import { RULE_TABLES } from './register.constants';
 import { applyEntry } from './apply-entry';
 import { closeCoverage } from './close-coverage';
 import { openShopSlots } from './open-shop-slots';
+import { ruleTablesOf } from './rule-tables-of';
 import type { World } from '../../world.type';
 import type { RuleCoverageReport } from '../rules.type';
 
@@ -17,11 +16,8 @@ const registerRules = (world: World): RuleCoverageReport => {
   for (const region of world.regions.values()) {
     for (const exit of region.exits) exitNames.add(exit.name);
   }
-  for (const table of RULE_TABLES) {
+  for (const table of ruleTablesOf(world)) {
     for (const entry of table) applyEntry(world, exitNames, entry);
-  }
-  if (world.options.fourSwordPalace === true) {
-    for (const entry of PALACE_RULES) applyEntry(world, exitNames, entry);
   }
   registerBunnyRules(world);
   for (const entry of buildItemRuleEntries(world)) {

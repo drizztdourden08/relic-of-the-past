@@ -23,7 +23,7 @@ const extractPartTiles = (rom: GbaRomReader, room: number, parts: GbaSpritePart[
   const sheetIds = rom.romSlice(SPRITE_TILESET_TABLE + (spriteSet + ENEMY_TILESET_OFFSET) * SHEETS_PER_TILESET, SHEETS_PER_TILESET);
   const tiles = [...new Set(parts.flatMap(tilesOfPart))].sort((a, b) => a - b);
   return tiles.map(tile => {
-    const sheet = readSpriteSheet(rom, sheetIds[tile >>> SHEET_TILE_SHIFT]);
+    const sheet = readSpriteSheet(rom, sheetIds.readUInt8(tile >>> SHEET_TILE_SHIFT));
     const offset = (tile & SHEET_TILE_MASK) * TILE_BYTES;
     return { tile, snes4bpp: convertGbaSheetToSnes4bpp(sheet.subarray(offset, offset + TILE_BYTES)) };
   });

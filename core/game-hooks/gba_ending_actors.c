@@ -14,11 +14,20 @@
  */
 
 enum {
-  kType_Octorok = 0x08, kType_Hinox = 0x11, kType_Moblin = 0x12, kType_Ropa = 0x22,
-  kType_Pikit = 0xaa, kType_Kiki = 0xb6, kType_Bully = 0xb9, kType_Thief = 0xc4,
-  kType_Swamola = 0xcf, kType_Lynel = 0xd0, kType_Ganon = 0xd6,
+  kType_Octorok = 0x08,
+  kType_Hinox = 0x11,
+  kType_Moblin = 0x12,
+  kType_Ropa = 0x22,
+  kType_Pikit = 0xaa,
+  kType_Kiki = 0xb6,
+  kType_Bully = 0xb9,
+  kType_Thief = 0xc4,
+  kType_Swamola = 0xcf,
+  kType_Lynel = 0xd0,
+  kType_Ganon = 0xd6,
   kRopaHop = 0x1b,
-  kOctorokWalk = 0x3f, kOctorokTurnWalk = 0x4f,
+  kOctorokWalk = 0x3f,
+  kOctorokTurnWalk = 0x4f,
   kPikitAimedJump = 3,
   kSwamolaShift = 0xc0,
   kLoot = 50,
@@ -32,9 +41,16 @@ typedef struct Belongings {
 
 static Belongings Keep(void) {
   return (Belongings){
-    link_rupees_goal, link_rupees_actual, link_item_bombs, link_num_arrows,
-    link_shield_type, link_health_current, link_give_damage, link_hearts_filler,
-    link_auxiliary_state, link_incapacitated_timer,
+    link_rupees_goal,
+    link_rupees_actual,
+    link_item_bombs,
+    link_num_arrows,
+    link_shield_type,
+    link_health_current,
+    link_give_damage,
+    link_hearts_filler,
+    link_auxiliary_state,
+    link_incapacitated_timer,
   };
 }
 
@@ -117,27 +133,27 @@ static void RunMoblin(int k) {
 static void Run(int k) {
   uint8 state = sprite_ai_state[k], facing = sprite_D[k], screen = sprite_x_hi[k];
   switch (sprite_type[k]) {
-  case kType_Hinox: GbaEndingActor_Hinox(k); return;
-  case kType_Lynel: GbaEndingActor_Lynel(k); return;
-  case kType_Kiki: GbaEndingActor_Kiki(k); return;
-  case kType_Thief: RunThief(k); return;
-  case kType_Bully: RunBully(k); return;
-  case kType_Moblin: RunMoblin(k); return;
-  case kType_Pikit:
-    ShowLoot();
-    if (state == 0)
-      sprite_C[k] = kPikitAimedJump;
-    break;
-  case kType_Ganon:
-    if (state == 0)
-      sprite_delay_main[k] = 0;
-    break;
+    case kType_Hinox: GbaEndingActor_Hinox(k); return;
+    case kType_Lynel: GbaEndingActor_Lynel(k); return;
+    case kType_Kiki: GbaEndingActor_Kiki(k); return;
+    case kType_Thief: RunThief(k); return;
+    case kType_Bully: RunBully(k); return;
+    case kType_Moblin: RunMoblin(k); return;
+    case kType_Pikit:
+      ShowLoot();
+      if (state == 0)
+        sprite_C[k] = kPikitAimedJump;
+      break;
+    case kType_Ganon:
+      if (state == 0)
+        sprite_delay_main[k] = 0;
+      break;
   }
   SpriteActive_Main(k);
   switch (sprite_type[k]) {
-  case kType_Ropa: AfterRopa(k, state); break;
-  case kType_Octorok: AfterOctorok(k, state, facing); break;
-  case kType_Swamola: AfterSwamola(k, state, screen); break;
+    case kType_Ropa: AfterRopa(k, state); break;
+    case kType_Octorok: AfterOctorok(k, state, facing); break;
+    case kType_Swamola: AfterSwamola(k, state, screen); break;
   }
 }
 

@@ -3,7 +3,7 @@ export {
   GbaAlttpDungeonSource,
   PALACE_BLOCKSET,
 } from './dungeon-source';
-export type { GbaRoomObject, GbaRoomObjectList } from './dungeon-source';
+export type { GbaRoomObjectList } from './dungeon-source';
 export {
   extractAnimatedTiles,
   extractDungeonPalette,
@@ -50,8 +50,7 @@ export {
   extractRiddleQuest,
 } from './quest-source';
 export type {
-  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom, GbaRiddleQuest,
-  GbaSpritePart, GbaSpriteTile, GbaSwordTechnique,
+  GbaCarvingPicture, GbaCarvings, GbaHurricaneSpin, GbaLumberjack, GbaPalaceGatekeeper, GbaQuestRoom,
 } from './quest-source';
 export { GBA_ALTTP_ASSET_MANIFEST } from './asset-manifest';
 export { AUX_TILE_THEME, assertBlocksetIdentity } from './blockset-identity';

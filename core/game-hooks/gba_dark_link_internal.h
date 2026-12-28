@@ -16,43 +16,91 @@
 enum {
   kDarkLinkType = 0xf6,
   kDarkLinkPhases = 4,
-  kDarkLinkLastPhase = 3, kDlDamageClasses = 16,
+  kDarkLinkLastPhase = 3,
+  kDlDamageClasses = 16,
 };
 
 // The cartridge's routine numbers (its table at 0x0817D854), then the scene after the last win.
 enum {
-  kDl_Idle, kDl_Walk, kDl_Slash, kDl_SpinDash, kDl_Leap, kDl_Hit, kDl_Charge, kDl_Arrive,
-  kDl_Defeat, kDl_JumpBack, kDl_ShotSlash, kDl_Intro, kDl_Counter, kDl_WinScene, kDl_StateCount,
+  kDl_Idle,
+  kDl_Walk,
+  kDl_Slash,
+  kDl_SpinDash,
+  kDl_Leap,
+  kDl_Hit,
+  kDl_Charge,
+  kDl_Arrive,
+  kDl_Defeat,
+  kDl_JumpBack,
+  kDl_ShotSlash,
+  kDl_Intro,
+  kDl_Counter,
+  kDl_WinScene,
+  kDl_StateCount,
 };
 
 // The player's own pose numbers, as the player's draw routine counts them.
 enum {
-  kDlPose_Walk = 0, kDlPose_SwordOut = 2, kDlPose_Fall = 4, kDlPose_Recoil = 5, kDlPose_Land = 10,
-  kDlPose_Spin = 0xf, kDlPose_Leap = 0x15, kDlPose_Twirl = 0x1b, kDlPose_Slash = 0x27,
+  kDlPose_Walk = 0,
+  kDlPose_SwordOut = 2,
+  kDlPose_Fall = 4,
+  kDlPose_Recoil = 5,
+  kDlPose_Land = 10,
+  kDlPose_Spin = 0xf,
+  kDlPose_Leap = 0x15,
+  kDlPose_Twirl = 0x1b,
+  kDlPose_Slash = 0x27,
 };
 
 // Facing, counted as the player's own: the cartridge keeps twice this number.
-enum { kDlFace_Up, kDlFace_Down, kDlFace_Left, kDlFace_Right };
+enum { kDlFace_Up,
+       kDlFace_Down,
+       kDlFace_Left,
+       kDlFace_Right };
 
 // Offsets into kGbaAssetDarkLink: the cartridge's block 0x0817D6A0 to 0x0817D854, then the four
 // swords' block 0x081804C0 to 0x08180528, six tiles of the sheet at 0x0823482C and the four
 // swords' colour rows from 0x083BF978. The two speed tables are indexed by facing.
 enum {
-  kDlTab_Palettes = 0x000, kDlTab_ShotOffsets = 0x080, kDlTab_HitX = 0x098, kDlTab_HitY = 0x0e0,
-  kDlTab_SpinFrames = 0x128, kDlTab_SpinTimers = 0x158, kDlTab_LeapFrames = 0x164,
-  kDlTab_LeapTimers = 0x169, kDlTab_LastLeapTimers = 0x16e, kDlTab_ChargeSpeedX = 0x173,
-  kDlTab_ChargeSpeedY = 0x177, kDlTab_ChargeAimX = 0x17b, kDlTab_ChargeAimY = 0x17f,
-  kDlTab_SpawnPoints = 0x184, kDlTab_DefeatFrames = 0x194, kDlTab_DefeatTimers = 0x1a3,
-  kDlTab_JumpBackTimers = 0x1b2, kDlTab_SwordPlaces = 0x1b4, kDlTab_SwordCorners = 0x1c4,
-  kDlTab_SwordWaits = 0x1d4, kDlTab_Sine = 0x1dc, kDlTab_SwordTiles = 0x21c,
-  kDlTab_SwordColours = 0x2dc, kDlTab_Size = 0x35c,
+  kDlTab_Palettes = 0x000,
+  kDlTab_ShotOffsets = 0x080,
+  kDlTab_HitX = 0x098,
+  kDlTab_HitY = 0x0e0,
+  kDlTab_SpinFrames = 0x128,
+  kDlTab_SpinTimers = 0x158,
+  kDlTab_LeapFrames = 0x164,
+  kDlTab_LeapTimers = 0x169,
+  kDlTab_LastLeapTimers = 0x16e,
+  kDlTab_ChargeSpeedX = 0x173,
+  kDlTab_ChargeSpeedY = 0x177,
+  kDlTab_ChargeAimX = 0x17b,
+  kDlTab_ChargeAimY = 0x17f,
+  kDlTab_SpawnPoints = 0x184,
+  kDlTab_DefeatFrames = 0x194,
+  kDlTab_DefeatTimers = 0x1a3,
+  kDlTab_JumpBackTimers = 0x1b2,
+  kDlTab_SwordPlaces = 0x1b4,
+  kDlTab_SwordCorners = 0x1c4,
+  kDlTab_SwordWaits = 0x1d4,
+  kDlTab_Sine = 0x1dc,
+  kDlTab_SwordTiles = 0x21c,
+  kDlTab_SwordColours = 0x2dc,
+  kDlTab_Size = 0x35c,
 };
 
 // The cartridge's sound numbers (gba_sound_ids.c pairs them with the engine's).
 enum {
-  kDlSound_Land = 0x0d, kDlSound_Vanish = 0x14, kDlSound_Appear = 0x15, kDlSound_Dash = 0x1a,
-  kDlSound_JumpBack = 0x1d, kDlSound_Slam = 0x29, kDlSound_Defeat = 0x60, kDlSound_Slash = 0x6a,
-  kDlSound_Spin = 0x6b, kDlSound_Leap = 0x6c, kDlSound_WallHit = 0x78,
+  kDlSound_Land = 0x0d,
+  kDlSound_Vanish = 0x14,
+  kDlSound_Appear = 0x15,
+  kDlSound_Dash = 0x1a,
+  kDlSound_JumpBack = 0x1d,
+  kDlSound_Slam = 0x29,
+  kDlSound_Defeat = 0x60,
+  kDlSound_Slash = 0x6a,
+  kDlSound_Spin = 0x6b,
+  kDlSound_Leap = 0x6c,
+  kDlSound_WallHit = 0x78,
 };
 
 // What the cartridge keeps per boss. Its three counters at 0xF62, 0xF72 and 0xF82 are a, b and c;

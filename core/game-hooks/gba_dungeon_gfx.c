@@ -95,7 +95,9 @@ void GbaAlttp_ApplyAnimatedTiles(void) {
     memcpy(&g_ram[kFrameBase + frame * kFrameBytes], set + frame * kFrameBytes, kFrameBytes);
 }
 
-enum { kBgPaletteBytes = 6 * 16 * sizeof(uint16), kSpriteSets = 3, kSpriteSetWords = 7 };
+enum { kBgPaletteBytes = 6 * 16 * sizeof(uint16),
+       kSpriteSets = 3,
+       kSpriteSetWords = 7 };
 
 /* The three sprite palette sets of the room's header palette, as the cartridge's palette table
    lists them. Its set numbers are the base game's, so the engine's own loaders read them; the

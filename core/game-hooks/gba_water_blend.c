@@ -30,6 +30,7 @@ static bool LiesUnderWater(uint16 entry) {
 }
 
 void GbaAlttp_BlendSpritesUnderWater(struct Ppu *ppu) {
+  GbaAlttpDrawLeftWater(ppu);
   if (!GbaAlttp_IsWaterRoom())
     return;
   for (int slot = 0; slot < kSlots; slot++)

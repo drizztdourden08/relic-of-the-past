@@ -130,7 +130,7 @@ bool GbaAlttp_LoadBakedRoom(void) {
   GbaAlttpSyncRoomTiles();
   GbaAlttp_ApplyDungeonTileAttr();
   GbaAlttpFoldLayers(GbaAlttp_GetRoomHeader(dungeon_room_index), (const uint16 *)bottom.ptr,
-             (const uint16 *)middle.ptr, (const uint16 *)top.ptr);
+                     (const uint16 *)middle.ptr, (const uint16 *)top.ptr);
 
   /* The engine only refreshes the animated tile frames on a full dungeon load, while a room
      transition leaves the base game's frames sitting in the window this dungeon draws from. */

@@ -15,7 +15,8 @@
 
 #include "src/variables.h"
 
-enum { kHalfBit = 0x100, kMovesAlongX = 2 };
+enum { kHalfBit = 0x100,
+       kMovesAlongX = 2 };
 
 void GbaAlttp_LandInScrolledHalf(void) {
   if (!GbaAlttp_IsBakedRoomActive())

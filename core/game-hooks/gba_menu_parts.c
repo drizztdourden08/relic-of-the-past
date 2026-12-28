@@ -53,7 +53,7 @@ enum {
 };
 
 // The menu's colour rows of the four parts, in the order of their bits.
-static const uint8 kPartRows[kParts] = { 7, 1, 3, kPurpleRow };
+static const uint8 kPartRows[kParts] = {7, 1, 3, kPurpleRow};
 
 static uint16 BoxCell(int x, int y) {
   bool side = x == 0 || x == kBoxWidth - 1;

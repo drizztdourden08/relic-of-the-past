@@ -16,12 +16,30 @@
  */
 
 // The words of the cartridge's exit record.
-enum { kExit_Room, kExit_Screen, kExit_ScrollX = 10, kExit_ScrollY, kExit_Y, kExit_X, kExit_CameraY,
-       kExit_CameraX, kExit_Door = 18, kExit_FancyDoor };
+enum { kExit_Room,
+       kExit_Screen,
+       kExit_ScrollX = 10,
+       kExit_ScrollY,
+       kExit_Y,
+       kExit_X,
+       kExit_CameraY,
+       kExit_CameraX,
+       kExit_Door = 18,
+       kExit_FancyDoor };
 
 // The words of the cartridge's entrance record.
-enum { kEnt_Room, kEnt_BoundsY, kEnt_BoundsX = 5, kEnt_ScrollX = 9, kEnt_ScrollY, kEnt_Y, kEnt_X,
-       kEnt_CameraY, kEnt_CameraX, kEnt_TilesFloor, kEnt_Palace, kEnt_Quadrant = 18 };
+enum { kEnt_Room,
+       kEnt_BoundsY,
+       kEnt_BoundsX = 5,
+       kEnt_ScrollX = 9,
+       kEnt_ScrollY,
+       kEnt_Y,
+       kEnt_X,
+       kEnt_CameraY,
+       kEnt_CameraX,
+       kEnt_TilesFloor,
+       kEnt_Palace,
+       kEnt_Quadrant = 18 };
 
 enum {
   kBorrowedEntrance = 4,
@@ -30,7 +48,8 @@ enum {
 };
 
 static uint16 Clamp(int value, uint16 lo, uint16 hi) {
-  return value < lo ? lo : value > hi ? hi : value;
+  return value < lo ? lo : value > hi ? hi
+                                      : value;
 }
 
 // Where the map loader starts reading: the 16 pixel cell under the top left of the view, counted
@@ -137,7 +156,8 @@ static void PlaceIndoors(int scene) {
 static void SetRoomLayers(void) {
   WORD(dung_want_lights_out) = 0;
   CGWSEL_copy = 2;
-  CGADSUB_copy = dung_hdr_bg2_properties == 7 ? 0x32 : dung_hdr_bg2_properties == 4 ? 0x62 : 0x20;
+  CGADSUB_copy = dung_hdr_bg2_properties == 7 ? 0x32 : dung_hdr_bg2_properties == 4 ? 0x62
+                                                                                    : 0x20;
   overworld_fixed_color_plusminus = kLitTorchesColorPlus[3];
   Dungeon_ApproachFixedColor_variable(overworld_fixed_color_plusminus);
   Dungeon_ResetTorchBackgroundAndPlayer();

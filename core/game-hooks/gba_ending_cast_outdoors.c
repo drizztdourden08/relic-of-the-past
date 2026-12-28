@@ -8,7 +8,8 @@
  * address of the cartridge routine it follows.
  */
 
-enum { kNoHit = 0x80, kTagDistance = 0x32 };
+enum { kNoHit = 0x80,
+       kTagDistance = 0x32 };
 
 static void Scene_080BB754(int scene) {
   for (int k = 9; k >= 0; k--) {
@@ -92,14 +93,14 @@ static void Scene_080BC420(int scene) {
 
 void GbaEnding_CastOutdoors(int scene) {
   switch (scene) {
-  case 0: Scene_080BB754(scene); break;
-  case 1: Scene_080BB87C(scene); break;
-  case 2: Scene_080BBB74(scene); break;
-  case 3: Scene_080BBD34(scene); break;
-  case 4: Scene_080BBF44(scene); break;
-  case 5: Scene_080BD920(scene); break;
-  case 6: Scene_080BC198(scene); break;
-  case 7: Scene_080BD970(scene); break;
-  case 8: Scene_080BC420(scene); break;
+    case 0: Scene_080BB754(scene); break;
+    case 1: Scene_080BB87C(scene); break;
+    case 2: Scene_080BBB74(scene); break;
+    case 3: Scene_080BBD34(scene); break;
+    case 4: Scene_080BBF44(scene); break;
+    case 5: Scene_080BD920(scene); break;
+    case 6: Scene_080BC198(scene); break;
+    case 7: Scene_080BD970(scene); break;
+    case 8: Scene_080BC420(scene); break;
   }
 }

@@ -58,7 +58,7 @@ enum {
 
 /** The engine's switch test, narrowed to the two attribute words one tag answers to. */
 static bool SteppedOn(uint16 first, uint16 second, uint16 *found) {
-  static const int8 kProbeStep[] = { 0, kRow, 1 - kRow, kRow };
+  static const int8 kProbeStep[] = {0, kRow, 1 - kRow, kRow};
   word_7E04B6 = 0;
   if (flag_is_link_immobilized || link_auxiliary_state)
     return false;
@@ -109,8 +109,7 @@ static bool BlockDecidesDoor(uint16 *down) {
 static void RunPlateHoldsDoor(void) {
   uint16 plate, down;
   if (!BlockDecidesDoor(&down))
-    down = !dung_flag_somaria_block_switch && !dung_flag_statechange_waterpuzzle &&
-           !SteppedOn(kAttrPlate, kAttrPlate, &plate);
+    down = !dung_flag_somaria_block_switch && !dung_flag_statechange_waterpuzzle && !SteppedOn(kAttrPlate, kAttrPlate, &plate);
   if (down == dung_flag_trapdoors_down)
     return;
   dung_flag_trapdoors_down = down;
@@ -131,8 +130,8 @@ static bool LeftHalfIsClear(void) {
 }
 
 static void WriteStairsCollision(int j) {
-  static const uint8 kEnds[] = { kAttrStairPost, 0, 0, kAttrStairPost };
-  static const uint8 kSteps[] = { kAttrStairSide, kAttrStairs, kAttrStairs, kAttrStairSide };
+  static const uint8 kEnds[] = {kAttrStairPost, 0, 0, kAttrStairPost};
+  static const uint8 kSteps[] = {kAttrStairSide, kAttrStairs, kAttrStairs, kAttrStairSide};
   for (int c = 0; c < kStairsSize; c++) {
     dung_bg1_attr_table[j + c] = kEnds[c];
     dung_bg1_attr_table[j + kRow + c] = kSteps[c];

@@ -21,18 +21,34 @@ enum {
   kBossBeaten = 0x8000,
   kSwords = 4,
   kWinWait = 0x40,
-  kRingX = 0x1575, kRingY = 0x1170,
-  kRingStart = 0x80, kRingEnd = 0x28, kRingSteps = 0x40, kRingQuarter = 0x10,
+  kRingX = 0x1575,
+  kRingY = 0x1170,
+  kRingStart = 0x80,
+  kRingEnd = 0x28,
+  kRingSteps = 0x40,
+  kRingQuarter = 0x10,
   kRingDelay = 0x50,
-  kMiddleX = 0x1571, kMiddleY = 0x1171, kMiddleSpan = 0x0f,
+  kMiddleX = 0x1571,
+  kMiddleY = 0x1171,
+  kMiddleSpan = 0x0f,
   kHoldFrames = 0x20,
-  kGatherFrames = 0x60, kGatherSpeed = 6, kSpeedUnit = 16,
-  kFlashHalf = 0x0f, kFlashEnd = 0x1e, kSceneEnd = 0x225,
-  kSound_Gather = 0x4f, kSound_Flash = 0x0f,
-  kEndingMusicAt = 0x32, kMusic_Ending = 33,
+  kGatherFrames = 0x60,
+  kGatherSpeed = 6,
+  kSpeedUnit = 16,
+  kFlashHalf = 0x0f,
+  kFlashEnd = 0x1e,
+  kSceneEnd = 0x225,
+  kSound_Gather = 0x4f,
+  kSound_Flash = 0x0f,
+  kEndingMusicAt = 0x32,
+  kMusic_Ending = 33,
 };
 
-enum { kWin_Wait, kWin_Ring, kWin_Hold, kWin_Gather, kWin_Flash };
+enum { kWin_Wait,
+       kWin_Ring,
+       kWin_Hold,
+       kWin_Gather,
+       kWin_Flash };
 
 #define dl_scene(k) sprite_graphics[k]
 
@@ -48,9 +64,9 @@ void GbaDarkLink_StartWinScene(int k) {
 
 static DlPoint RingPoint(int k, int sword) {
   AncillaRadialProjection ring =
-      Ancilla_GetRadialProjection((dl_a(k) + sword * kRingQuarter) & (kRingSteps - 1), dl_b(k));
-  DlPoint at = { GbaDarkLink_RoomX(k, kRingX) + (ring.r6 ? -ring.r4 : ring.r4),
-                 GbaDarkLink_RoomY(k, kRingY) + (ring.r2 ? -ring.r0 : ring.r0) };
+    Ancilla_GetRadialProjection((dl_a(k) + sword * kRingQuarter) & (kRingSteps - 1), dl_b(k));
+  DlPoint at = {GbaDarkLink_RoomX(k, kRingX) + (ring.r6 ? -ring.r4 : ring.r4),
+                GbaDarkLink_RoomY(k, kRingY) + (ring.r2 ? -ring.r0 : ring.r0)};
   return at;
 }
 
@@ -62,8 +78,7 @@ static DlPoint WinSword(int k, int sword) {
 }
 
 static bool PlayerInMiddle(int k) {
-  return (uint16)(link_x_coord - GbaDarkLink_RoomX(k, kMiddleX)) < kMiddleSpan &&
-         (uint16)(link_y_coord - GbaDarkLink_RoomY(k, kMiddleY)) < kMiddleSpan;
+  return (uint16)(link_x_coord - GbaDarkLink_RoomX(k, kMiddleX)) < kMiddleSpan && (uint16)(link_y_coord - GbaDarkLink_RoomY(k, kMiddleY)) < kMiddleSpan;
 }
 
 static void TurnRing(int k) {

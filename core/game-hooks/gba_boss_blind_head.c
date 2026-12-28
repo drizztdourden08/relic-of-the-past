@@ -32,13 +32,13 @@ enum {
   kCalmGuardTime = 0x30,
 };
 
-static const uint8 kHeadChar[16] = { 0x86, 0x86, 0x84, 0x82, 0x80, 0x82, 0x84, 0x86,
-                                     0x86, 0x86, 0x88, 0x8a, 0x8c, 0x8a, 0x88, 0x86 };
-static const uint8 kHeadFlip[16] = { 0, 0, 0, 0, 0, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0, 0, 0, 0 };
-static const int8 kDriftSpeedX[2] = { 32, -32 };
-static const int8 kDriftSpeedY[2] = { 24, -24 };
-static const uint8 kTurnAtX[2] = { 0x98, 0x58 };
-static const uint8 kTurnAtY[2] = { 0xb0, 0x50 };
+static const uint8 kHeadChar[16] = {0x86, 0x86, 0x84, 0x82, 0x80, 0x82, 0x84, 0x86,
+                                    0x86, 0x86, 0x88, 0x8a, 0x8c, 0x8a, 0x88, 0x86};
+static const uint8 kHeadFlip[16] = {0, 0, 0, 0, 0, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0, 0, 0, 0};
+static const int8 kDriftSpeedX[2] = {32, -32};
+static const int8 kDriftSpeedY[2] = {24, -24};
+static const uint8 kTurnAtX[2] = {0x98, 0x58};
+static const uint8 kTurnAtY[2] = {0xb0, 0x50};
 
 static void DrawHead(int k) {
   sprite_obj_prio[k] |= 0x30;
@@ -124,7 +124,7 @@ void GbaBoss_BlindHead(int k) {
 }
 
 static bool TouchesBody(int k, int body) {
-  SpriteHitBox hb = { 0 };
+  SpriteHitBox hb = {0};
   hb.r0_xlo = sprite_x_lo[k];
   hb.r8_xhi = sprite_x_hi[k];
   hb.r1_ylo = sprite_y_lo[k];

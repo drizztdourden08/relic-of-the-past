@@ -178,7 +178,7 @@ static void SetVelocity(const uint8 *spin) {
 static void TakePress(const uint8 *spin) {
   int marker = Marker();
   bool in_window =
-      step_counter_for_spin_attack >= spin[kFirstStep] && step_counter_for_spin_attack <= spin[kLastStep];
+    step_counter_for_spin_attack >= spin[kFirstStep] && step_counter_for_spin_attack <= spin[kLastStep];
   if ((marker & kSpinCharged) && (filtered_joypad_H & kJoypadH_B) && in_window)
     SetMarker(marker | kSpinPressed);
 }

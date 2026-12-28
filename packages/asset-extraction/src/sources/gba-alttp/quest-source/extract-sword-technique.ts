@@ -19,7 +19,7 @@ const extractSwordTechnique = (rom: GbaRomReader): GbaSwordTechnique => {
   for (const item of items) assertItemHeldLike(rom, item, TECHNIQUE_CARRIER_ITEM);
   return {
     graphics: items.map(item => rom.romByte(ITEM_GRAPHIC_TABLE + item)),
-    learnedText: messageTextIndex([...texts][0]),
+    learnedText: messageTextIndex(rom.romWord(ITEM_MESSAGE_TABLE + first * 2)),
   };
 };
 

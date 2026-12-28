@@ -112,8 +112,7 @@ static void CircleMove(int k) {
   ProjectSpeedRet pt = Sprite_ProjectSpeedTowardsLocation(k, x, y, CircleSpeed(sprite_delay_main[k]));
   sprite_x_vel[k] = -pt.y;
   sprite_y_vel[k] = pt.x;
-  if ((uint8)(pt.xdiff + kCircleFarLimit) >= kCircleFarLimit * 2 ||
-      (uint8)(pt.ydiff + kCircleFarLimit) >= kCircleFarLimit * 2) {
+  if ((uint8)(pt.xdiff + kCircleFarLimit) >= kCircleFarLimit * 2 || (uint8)(pt.ydiff + kCircleFarLimit) >= kCircleFarLimit * 2) {
     sprite_y_vel[k] += (int8)pt.y / 2;
     sprite_x_vel[k] += (int8)pt.x / 2;
   }
@@ -152,7 +151,7 @@ static void Rise(int k) {
 }
 
 static void PickFlight(int k) {
-  static const int8 kXYvel[10] = { -16, -12, 0, 12, 16, 12, 0, -12, -16, -12 };
+  static const int8 kXYvel[10] = {-16, -12, 0, 12, 16, 12, 0, -12, -16, -12};
   sprite_C[k]++;
   if (sprite_y_lo[k] < kTopWallY)
     sprite_C[k] = kChargeCount;
@@ -192,8 +191,8 @@ static void Fly(int k) {
 }
 
 static void SpawnBeams(int k) {
-  static const int8 kXvel[3] = { -16, 0, 16 };
-  static const int8 kYvel[3] = { 24, 32, 24 };
+  static const int8 kXvel[3] = {-16, 0, 16};
+  static const int8 kYvel[3] = {24, 32, 24};
   SpriteSfx_QueueSfx3WithPan(k, 0x36);
   for (int i = 2; i >= 0; i -= 2) {
     SpriteSpawnInfo info;
@@ -226,25 +225,25 @@ static void Beams(int k) {
 
 static void RunState(int k) {
   switch (sprite_ai_state[k]) {
-  case 0:
-    if (!sprite_delay_main[k])
-      sprite_ai_state[k] = kStateRise;
-    break;
-  case kStateRise:
-    Rise(k);
-    break;
-  case kStateFly:
-    Fly(k);
-    break;
-  case kStateBeams:
-    Beams(k);
-    break;
-  case kStateCircle:
-    Circle(k);
-    break;
-  case kStateCopy:
-    Copy(k);
-    break;
+    case 0:
+      if (!sprite_delay_main[k])
+        sprite_ai_state[k] = kStateRise;
+      break;
+    case kStateRise:
+      Rise(k);
+      break;
+    case kStateFly:
+      Fly(k);
+      break;
+    case kStateBeams:
+      Beams(k);
+      break;
+    case kStateCircle:
+      Circle(k);
+      break;
+    case kStateCopy:
+      Copy(k);
+      break;
   }
 }
 

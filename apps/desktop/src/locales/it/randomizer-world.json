@@ -104,7 +104,7 @@
   "desc.entrance_shuffle": "Dove portano gli ingressi, dalle sole porte dei dungeon fino a ogni porta di entrambi i mondi.",
   "desc.entrance_shuffle_seed": "Il seed da cui viene estratto il mescolamento degli ingressi.",
   "desc.flute_dig_spot": "Il seed sceglie la casella del Boschetto infestato in cui la pala dissotterra l'oggetto. Se disattivato, resta nella casella originale.",
-  "desc.four_sword_palace": "Aggiunge al seed il dungeon extra della versione GBA e le sue cinque posizioni. Richiede una ROM GBA importata e l’impostazione Dungeon extra.",
+  "desc.four_sword_palace": "Aggiunge al seed il dungeon extra della versione GBA e le sue cinque posizioni. Richiede una ROM GBA importata e l'impostazione Dungeon extra.",
   "desc.glitch_boots": "Ti dà gli stivali all'inizio quando l'impostazione dei glitch li richiede.",
   "desc.glitches_required": "Quanta conoscenza di trucchi il seed può aspettarsi prima di considerare qualcosa raggiungibile.",
   "desc.goal": "Ciò che conclude il seed e ciò che ti chiede per prima cosa.",

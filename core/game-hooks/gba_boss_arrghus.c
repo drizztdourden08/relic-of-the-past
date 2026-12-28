@@ -241,7 +241,7 @@ static void MeetWall(int k) {
 }
 
 static void RunState(int k) {
-  static void (*const kStates[8])(int k) = { Drift, Slow, SwellRing, Jump, Land, Swim, GoToTop, Charge };
+  static void (*const kStates[8])(int k) = {Drift, Slow, SwellRing, Jump, Land, Swim, GoToTop, Charge};
   if (sprite_ai_state[k] < 8)
     kStates[sprite_ai_state[k]](k);
 }
@@ -253,7 +253,7 @@ void GbaBoss_ArrghusPrep(int k) {
 }
 
 void GbaBoss_Arrghus(int k) {
-  static const uint8 kGfx[9] = { 1, 1, 1, 2, 2, 1, 1, 0, 0 };
+  static const uint8 kGfx[9] = {1, 1, 1, 2, 2, 1, 1, 0, 0};
   sprite_obj_prio[k] |= 0x30;
   Arrghus_Draw(k);
   if ((sprite_state[k] != 9 || sprite_z[k] < 96) && Sprite_ReturnIfInactive(k))
@@ -318,7 +318,7 @@ static void SmallDraw(int k) {
 
 /** Its two swimming pictures in turn, and the zap every other time while it flashes. */
 static uint8 SmallPicture(int k) {
-  static const uint8 kGfx[8] = { 0, 1, 0, 0, 0, 0, 0, 1 };
+  static const uint8 kGfx[8] = {0, 1, 0, 0, 0, 0, 0, 1};
   uint8 swim = kGfx[++sprite_subtype2[k] >> 3 & 7];
   return sprite_delay_aux2[k] ? frame_counter >> 1 & 2 : swim;
 }

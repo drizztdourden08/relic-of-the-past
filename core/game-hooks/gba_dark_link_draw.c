@@ -76,8 +76,7 @@ static void PutPlayerBack(void) {
 }
 
 static bool PoseHoldsSword(uint8 pose) {
-  return pose == kDlPose_SwordOut || pose == kDlPose_Slash || pose == kDlPose_Spin ||
-         pose == kDlPose_Leap;
+  return pose == kDlPose_SwordOut || pose == kDlPose_Slash || pose == kDlPose_Spin || pose == kDlPose_Leap;
 }
 
 static void PosePlayerAsBoss(int k) {
@@ -148,8 +147,7 @@ void GbaDarkLink_Draw(int k) {
   uint8 sizes[kLinkPieces];
   uint16 base_x = Sprite_GetX(k) - BG2HOFS_copy2;
   uint16 base_y = Sprite_GetY(k) - kDrawLift - BG2VOFS_copy2;
-  if ((uint16)(base_x + kOnScreenMargin) >= kOnScreenSpan ||
-      (uint16)(base_y + kOnScreenMargin) >= kOnScreenSpan)
+  if ((uint16)(base_x + kOnScreenMargin) >= kOnScreenSpan || (uint16)(base_y + kOnScreenMargin) >= kOnScreenSpan)
     return;
   GbaDarkLink_ShowColours(k);
   KeepPlayer();

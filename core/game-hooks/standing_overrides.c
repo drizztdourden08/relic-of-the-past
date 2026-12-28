@@ -105,10 +105,28 @@ bool GameHook_OverrideBonkKeyGrant(int k) {
   return true;
 }
 
-bool GameHook_DrawStandingOverride(int k) {
+// Grant seam for the altars of the second cartridge's dungeon (gba_altar_sword.c). The altar
+// keeps its own taken bit and removes its own sprite, so only the assigned item is received.
+bool GameHook_OverrideAltarGrant(int k) {
   const StandingOverride *entry = FindStandingOverride(k);
   if (entry == NULL) return false;
-  bool drawn = GameHook_DrawSpriteAsReceiptItem(k, entry->new_item, 0, 0);
+  GrantStandingEntry(entry);
+  return true;
+}
+
+int GameHook_StandingOverrideItem(int k) {
+  const StandingOverride *entry = FindStandingOverride(k);
+  return entry == NULL ? -1 : entry->new_item;
+}
+
+bool GameHook_DrawStandingOverride(int k) {
+  return GameHook_DrawStandingOverrideAt(k, 0, 0);
+}
+
+bool GameHook_DrawStandingOverrideAt(int k, int x_adj, int y_adj) {
+  const StandingOverride *entry = FindStandingOverride(k);
+  if (entry == NULL) return false;
+  bool drawn = GameHook_DrawSpriteAsReceiptItem(k, entry->new_item, x_adj, y_adj);
   // A capacity upgrade shows its own icon over the presentation's fresh decode.
   if (drawn) GameHook_WriteUpgradeIconFor(entry->new_item);
   // Last write before the upload, so the glint runs over the icon and the art.

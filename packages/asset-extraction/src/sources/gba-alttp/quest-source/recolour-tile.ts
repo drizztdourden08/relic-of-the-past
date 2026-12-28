@@ -1,19 +1,19 @@
 /* @layer shared-asset-extraction @kind logic */
-const TILE_ROWS = 8;
-const PLANE_OFFSETS = [0, 1, 16, 17] as const;
-const PIXELS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+import { SNES_TILE_PIXELS, SNES_TILE_PLANE_OFFSETS, SNES_TILE_ROWS } from './quest-source.constants';
 
-const planeBit = (tile: Buffer, row: number, plane: number, pixel: number): number =>
-  (tile[row * 2 + PLANE_OFFSETS[plane]] >>> (7 - pixel)) & 1;
+const planeBit = (tile: Buffer, at: number, pixel: number): number => (tile.readUInt8(at) >>> (7 - pixel)) & 1;
 
 const recolourTile = (tile: Buffer, colourOf: (value: number) => number): Buffer => {
   const recoloured = Buffer.alloc(tile.length);
-  for (let row = 0; row < TILE_ROWS; row++) {
-    for (const pixel of PIXELS) {
-      const value = PLANE_OFFSETS.reduce((sum, _, plane) => sum | (planeBit(tile, row, plane, pixel) << plane), 0);
+  for (let row = 0; row < SNES_TILE_ROWS; row++) {
+    for (const pixel of SNES_TILE_PIXELS) {
+      const value = SNES_TILE_PLANE_OFFSETS.reduce<number>(
+        (sum, offset, plane) => sum | (planeBit(tile, row * 2 + offset, pixel) << plane), 0,
+      );
       const colour = colourOf(value);
-      PLANE_OFFSETS.forEach((offset, plane) => {
-        recoloured[row * 2 + offset] |= ((colour >>> plane) & 1) << (7 - pixel);
+      SNES_TILE_PLANE_OFFSETS.forEach((offset, plane) => {
+        const at = row * 2 + offset;
+        recoloured[at] = recoloured.readUInt8(at) | (((colour >>> plane) & 1) << (7 - pixel));
       });
     }
   }

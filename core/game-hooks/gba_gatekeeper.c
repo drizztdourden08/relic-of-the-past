@@ -123,18 +123,18 @@ bool GbaAlttp_GatekeeperMain(int k) {
   if (GbaAlttp_PalaceFileFlag(kGbaPalaceFlagGatePaid))
     sprite_ai_state[k] = kStateLeave;
   switch (sprite_ai_state[k]) {
-  case kStateAsk:
-    if (Sprite_ShowSolicitedMessage(k, TextOf(record, kOfferText)) & kTalkedBit)
-      sprite_ai_state[k] = kStateAnswer;
-    break;
-  case kStateAnswer:
-    Answer(k, record);
-    break;
-  case kStateLeave:
-    GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagGatePaid, true);
-    Sprite_SpawnSuperficialBombBlast(k);
-    sprite_state[k] = 0;
-    break;
+    case kStateAsk:
+      if (Sprite_ShowSolicitedMessage(k, TextOf(record, kOfferText)) & kTalkedBit)
+        sprite_ai_state[k] = kStateAnswer;
+      break;
+    case kStateAnswer:
+      Answer(k, record);
+      break;
+    case kStateLeave:
+      GbaAlttp_SetPalaceFileFlag(kGbaPalaceFlagGatePaid, true);
+      Sprite_SpawnSuperficialBombBlast(k);
+      sprite_state[k] = 0;
+      break;
   }
   return true;
 }

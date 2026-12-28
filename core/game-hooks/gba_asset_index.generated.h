@@ -38,8 +38,8 @@ enum {
   kGbaAssetRoomCollision,  // kGbaPalaceRoomCollision: Per-layer collision attribute bytes per room, as the port ships them.
   kGbaAssetAttrOverlays,  // kGbaPalaceAttrOverlays: Per-room attribute corrections applied after collision installs: layer, cell, attribute records.
   kGbaAssetTileAttrOverrides,  // kGbaPalaceTileAttrOverrides: Per-tile attribute corrections for ids the port re-drew: tile word, attribute byte records.
-  kGbaAssetObjPalettes,  // kGbaPalaceObjPalettes: Hardware-captured sprite palette rows: row byte then sixteen BGR555 colors per record.
-  kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Hardware-captured animated background tiles: three frames of 32 tiles, in cycle order.
+  kGbaAssetObjPalettes,  // kGbaPalaceObjPalettes: Sprite palette rows of the fixtures: row byte then sixteen BGR555 colors per record.
+  kGbaAssetAnimatedTiles,  // kGbaPalaceAnimatedTiles: Animated background tiles, three frames of 32 tiles in cycle order: the set of the dungeon, then the set of its conveyor room.
   kGbaAssetTorches,  // kGbaPalaceTorches: The dungeon's lightable-torch entries, appended to the engine's torch table: room, positions, terminator.
   kGbaAssetBossTables,  // kGbaPalaceBossTables: Tables of the returning bosses: mask stage by health, then the x and the y offsets of the three blasts.
   kGbaAssetHostedSprites,  // kGbaPalaceHostedSprites: Per added sprite type: type byte, eight property bytes, sixteen damage classes.
@@ -72,6 +72,7 @@ enum {
   kGbaAssetBasketPanel,  // kGbaAlttpBasketPanel: The riddle quest's basket in the item menu: its sixteen colours (0x083BF818), then per content a picture of four by four tiles, 32 bytes each (contents 0x0816BBE0).
   kGbaAssetTones,  // kGbaPalaceTones: Sounds of the dungeon no base game sound matches, one entry per sound: cartridge number, panned byte, sample rate word, then signed 16-bit samples.
   kGbaAssetEnding,  // kGbaPalaceEnding: The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.
+  kGbaAssetTextPortJa,  // kGbaAlttpTextPortJa: The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none.
   kGbaAlttpAssetCount,
 };
 // clang-format on

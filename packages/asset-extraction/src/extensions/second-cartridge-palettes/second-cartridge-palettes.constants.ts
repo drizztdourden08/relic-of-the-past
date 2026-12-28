@@ -1,15 +1,13 @@
-/* @layer shared-asset-extraction @kind data */
+/* @layer shared-asset-extraction @kind constants */
 import type { ObjPaletteRow } from './second-cartridge-palettes.type';
 
+const HALF_ROW_COLOURS = 7;
+
+const COLOUR_BYTES = 2;
+
 const OBJ_PALETTE_ROWS: readonly ObjPaletteRow[] = [
-  { row: 4, colors: [
-    0x0000, 0x7fff, 0x319b, 0x1596, 0x369e, 0x14a5, 0x7e56, 0x65ca,
-    0x0000, 0x7fff, 0x0cd9, 0x1a49, 0x3b53, 0x14a5, 0x1f5f, 0x1237,
-  ] },
-  { row: 6, colors: [
-    0x0000, 0x7fff, 0x1966, 0x0d9c, 0x02bb, 0x14a5, 0x4b0a, 0x2e28,
-    0x0000, 0x18c6, 0x2d6b, 0x29f5, 0x1aba, 0x252f, 0x77bd, 0x5294,
-  ] },
+  { row: 4, halves: [0x083b56ee, 0x083b56fe] },
+  { row: 6, halves: [0x083bdc3a, 0x083bdaaa] },
 ];
 
-export { OBJ_PALETTE_ROWS };
+export { COLOUR_BYTES, HALF_ROW_COLOURS, OBJ_PALETTE_ROWS };

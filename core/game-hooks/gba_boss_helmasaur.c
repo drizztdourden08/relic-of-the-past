@@ -59,8 +59,7 @@ static void PinBlasts(int k) {
 /** The cartridge draws the mask's pieces with another palette than the engine. */
 static void RecolorDebris(void) {
   for (int j = 0; j < 16; j++) {
-    if (sprite_state[j] != 0 && sprite_type[j] == kTypeSelf && sprite_C[j] == kDebrisMarker &&
-        (sprite_oam_flags[j] & 0xf) == kDebrisPaletteEngine)
+    if (sprite_state[j] != 0 && sprite_type[j] == kTypeSelf && sprite_C[j] == kDebrisMarker && (sprite_oam_flags[j] & 0xf) == kDebrisPaletteEngine)
       sprite_oam_flags[j] = (sprite_oam_flags[j] & 0xf0) | kDebrisPaletteArena;
   }
 }
@@ -117,8 +116,8 @@ static void MouthAttack(int k) {
 }
 
 static void StartStep(int k) {
-  static const int8 kXvel[8] = { -12, -12, -4, 0, 4, 12, 12, 0 };
-  static const int8 kYvel[8] = { 0, 4, 12, 12, 12, 4, 0, 12 };
+  static const int8 kXvel[8] = {-12, -12, -4, 0, 4, 12, 12, 0};
+  static const int8 kYvel[8] = {0, 4, 12, 12, 12, 4, 0, 12};
   if (!(sprite_hit_timer[k] || !sprite_delay_main[k]) || HelmasaurKing_MaybeFireball(k))
     return;
   int j = GetRandomNumber() & 7;
@@ -146,26 +145,26 @@ static void StartStepBack(int k) {
 
 static void Walk(int k) {
   switch (sprite_ai_state[k]) {
-  case 0:
-    StartStep(k);
-    break;
-  case 1:
-    HelmasaurKing_HandleMovement(k);
-    if (!sprite_delay_main[k]) {
-      sprite_delay_main[k] = 32;
-      sprite_ai_state[k]++;
-    }
-    break;
-  case 2:
-    StartStepBack(k);
-    break;
-  case 3:
-    HelmasaurKing_HandleMovement(k);
-    if (!sprite_delay_main[k]) {
-      sprite_ai_state[k] = 0;
-      sprite_delay_main[k] = 64;
-    }
-    break;
+    case 0:
+      StartStep(k);
+      break;
+    case 1:
+      HelmasaurKing_HandleMovement(k);
+      if (!sprite_delay_main[k]) {
+        sprite_delay_main[k] = 32;
+        sprite_ai_state[k]++;
+      }
+      break;
+    case 2:
+      StartStepBack(k);
+      break;
+    case 3:
+      HelmasaurKing_HandleMovement(k);
+      if (!sprite_delay_main[k]) {
+        sprite_ai_state[k] = 0;
+        sprite_delay_main[k] = 64;
+      }
+      break;
   }
 }
 
