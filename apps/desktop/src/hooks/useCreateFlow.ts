@@ -21,7 +21,7 @@ const useCreateFlow = ({ onSelect }: CreateFlowParams) => {
     cancel();
   }, [onSelect, cancel]);
 
-  return { creating, start, cancel, select, listCollapsed, setListCollapsed };
+  return { creating, start, cancel, select, listCollapsed, setListCollapsed, onBack: creating ? cancel : undefined };
 };
 
 export { useCreateFlow };

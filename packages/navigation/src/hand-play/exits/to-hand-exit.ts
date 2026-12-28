@@ -4,7 +4,7 @@ import { DOOR_STATES } from '../hand-play.constants';
 import type { HandExit, HandExitState, HandStand } from '../hand-play.type';
 import type { WayBlocker } from '../obstacles/obstacles.type';
 import { tilePixel } from '../tile-pixel';
-import { CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, NO_STAND } from './exits.constants';
+import { CRACKED_DOOR_TYPE, CURTAIN_DOOR_TYPE, NO_STAND, WATCHED_DOOR_TYPE } from './exits.constants';
 import { frontNode } from './front-node';
 import type { ExitApproach, ExitPass, ExitSource } from './exits.type';
 
@@ -20,6 +20,7 @@ const standOf = ({ base, ground: { routes } }: ExitPass, node: WalkNode): HandSt
 const shutState = ({ door }: ExitSource): HandExitState => {
   if (!door) return 'blocked';
   if (door.nativeType === CRACKED_DOOR_TYPE) return 'bombable';
+  if (door.nativeType === WATCHED_DOOR_TYPE) return 'shutter';
   return door.nativeType === CURTAIN_DOOR_TYPE ? 'needs-item' : DOOR_STATES[door.kind];
 };
 

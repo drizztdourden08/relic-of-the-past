@@ -13,10 +13,13 @@ interface PageReceiptLine {
   readonly page: PlainReceiptLine;
 }
 
+type SpeechStyle = 'maiden' | 'telepathy' | 'tile';
+
 interface SpeechReceiptLine {
   readonly speech: readonly PlainReceiptLine[];
+  readonly style?: SpeechStyle;
 }
 
 type ReceiptLine = PlainReceiptLine | ChoiceReceiptLine | PageReceiptLine | SpeechReceiptLine;
 
-export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine, SpeechReceiptLine };
+export type { ChoiceReceiptLine, PageReceiptLine, PlainReceiptLine, ReceiptLine, SpeechReceiptLine, SpeechStyle };

@@ -61,6 +61,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Nu är bågen värd att bära: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Gömt här hela tiden: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} hade det hela tiden.', '{item}! Från: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

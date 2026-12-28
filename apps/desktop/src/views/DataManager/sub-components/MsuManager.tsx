@@ -70,6 +70,7 @@ const MsuManager = (props: MsuManagerProps) => {
     <ListDetailLayout
       listShowTitle={false}
       listContainers={[{ title: t('data-manager:msu-manager.packs'), content: list }]}
+      onBack={flow.onBack}
       collapsed={flow.listCollapsed}
       onCollapsedChange={flow.setListCollapsed}
       detail={detail}

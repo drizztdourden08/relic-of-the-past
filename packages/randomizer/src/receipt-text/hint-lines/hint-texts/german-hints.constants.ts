@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const GERMAN_HINTS: HintTexts = {
   place: ['{place}. Inhalt: {item}.', '{place}: {item}.'],
+  giver: ['{place} hat das hier: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, die zwei Truhen im Westen: {first} und {second}.', '{dungeon}, im Westen: {first}, {second}.'],
   item: ['{item}. Fundort: {place}.', '{item}: {place}.'],
   owned: '{item} für {player}',

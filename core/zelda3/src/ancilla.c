@@ -3521,7 +3521,7 @@ label_a:
     sound_effect_ambient = 5;
     music_control = 2;
   }
-  link_player_handler_state = link_is_in_deep_water ? kPlayerState_Swimming : 0;
+  link_player_handler_state = GameHook_StateAfterReceipt(link_is_in_deep_water ? kPlayerState_Swimming : 0);
   link_receiveitem_index = 0;
   link_pose_for_item = 0;
   link_disable_sprite_damage = 0;

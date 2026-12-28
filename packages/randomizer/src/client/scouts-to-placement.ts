@@ -3,6 +3,7 @@ import { FOREIGN_ITEM_KEY } from '../archipelago/foreign-item';
 import { buildFillWorld } from '../world/fill/fill-world';
 import { fillOptionsFromSnapshot, shufflePrizesFromSnapshot } from '../world/fill/fill-options-from-snapshot';
 import { pondDemandsOfSnapshot } from '../world/fill/pond-demands-of-snapshot';
+import { ownItemsOf } from '../world/fill/own-items-of';
 import { placementStatsOf } from '../world/fill/placement-stats';
 import { sweepPlacementSpheres } from '../world/fill/verify-placement';
 import { seedTwistsOf } from '../world/seed-twists';
@@ -72,6 +73,7 @@ const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
     seed,
     medallions: world.options.medallions,
     locations: placed,
+    ownItems: ownItemsOf(fillWorld),
     shopPrices,
     pondDemands,
     ...seedTwistsOf(seed, snapshot.values),

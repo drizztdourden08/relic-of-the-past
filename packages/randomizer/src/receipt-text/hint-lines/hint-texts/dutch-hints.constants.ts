@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const DUTCH_HINTS: HintTexts = {
   place: ['{place}. Inhoud: {item}.', '{place}: {item}.'],
+  giver: ['{place} heeft dit: {item}.', '{place}: {item}.'],
   pair: [
     '{dungeon}, de twee kisten in het westen: {first} en {second}.',
     '{dungeon}, in het westen: {first}, {second}.',
