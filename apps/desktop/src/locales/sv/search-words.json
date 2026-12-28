@@ -76,6 +76,8 @@
   "setting.quietArrows": "pilar, mottagen, meddelande, tyst, randomizer, Quiet Arrows, quiet arrows message received randomizer archipelago online hold up",
   "setting.walkSpeed": "gå, gång, springa, rörelse, hastighet, snabb, långsam, fart, Walking Speed, walk walking speed fast faster movement run 1.5x 2x",
   "setting.turnWhileDashing": "pegasusstövlar, springa, språng, svänga, riktning, Turn While Dashing, dash turn pegasus boots direction",
+  "setting.itemSwitchLR": "Byt föremål med L och R, item switch cycle shoulder buttons l r previous next quick swap",
+  "setting.itemSwitchLRLimit": "Endast de 4 första föremålen, item switch limit first four 4 l r cycle",
   "setting.mirrorToDarkworld": "magisk spegel, Mörka världen, Ljusa världen, teleportera, Mirror to Dark World, mirror warp dark world light world",
   "setting.cancelBirdTravel": "fågel, flöjt, anka, flyga, flygtur, avbryta, snabbresa, Cancel Bird Travel, bird duck cancel fly",
   "setting.allowDiving": "dyka, simma, simfenor, vatten, under vattnet, Allow Diving with Flippers, dive diving swim underwater flippers b button dodge",

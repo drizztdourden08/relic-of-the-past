@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
 import type { GameSettings } from '@rotp/features';
-import { updateHapticBridgeSettings, updateHapticsProfileEnabled } from '@rotp/input-mapping';
 import { log } from '../../log-bus';
 import { buildFeatureFlags, buildFeatureWord3, buildFeatureWord4, buildFeatureWords, buildPpuFlags, getModule, callIfExported, FEATURES3_GATE_WORD, liveSettingsState, pushDisplaySwitches } from '@rotp/game-core';
 import { setGameplayGateBits } from '../item-power';
@@ -31,8 +30,6 @@ const applyLiveSettings = (settings: GameSettings): void => {
   pushVolumes(mod, settings);
   pushDisplaySwitches(mod, settings);
   pushDialogLive(settings);
-  updateHapticBridgeSettings(settings.haptics);
-  updateHapticsProfileEnabled(settings.hapticsEnabled);
   log.app(`Live settings pushed: features 0x${features.toString(16)}, ppu 0x${ppuFlags.toString(16)}`);
 };
 

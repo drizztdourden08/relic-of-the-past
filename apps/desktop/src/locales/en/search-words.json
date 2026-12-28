@@ -76,6 +76,8 @@
   "setting.quietArrows": "quiet arrows message received randomizer archipelago online hold up",
   "setting.walkSpeed": "walk walking speed fast faster movement run 1.5x 2x",
   "setting.turnWhileDashing": "dash turn pegasus boots direction",
+  "setting.itemSwitchLR": "item switch cycle shoulder buttons l r previous next quick swap",
+  "setting.itemSwitchLRLimit": "item switch limit first four 4 l r cycle",
   "setting.mirrorToDarkworld": "mirror warp dark world light world",
   "setting.cancelBirdTravel": "bird duck cancel fly",
   "setting.allowDiving": "dive diving swim underwater flippers b button dodge",

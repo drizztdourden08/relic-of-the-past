@@ -2578,6 +2578,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.turbo-enabled': Record<never, never>;
     'data-manager:settings-sections.label.turbo-speed': Record<never, never>;
     'data-manager:settings-sections.label.turn-while-dashing': Record<never, never>;
+    'data-manager:settings-sections.label.item-switch-lr': Record<never, never>;
+    'data-manager:settings-sections.label.item-switch-lr-limit': Record<never, never>;
     'data-manager:settings-sections.label.vanilla-safe': Record<never, never>;
     'data-manager:settings-sections.label.viewport-constraint': Record<never, never>;
     'data-manager:settings-sections.label.vsync': Record<never, never>;
@@ -9176,6 +9178,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.quietArrows': Record<never, never>;
     'search-words:setting.walkSpeed': Record<never, never>;
     'search-words:setting.turnWhileDashing': Record<never, never>;
+    'search-words:setting.itemSwitchLR': Record<never, never>;
+    'search-words:setting.itemSwitchLRLimit': Record<never, never>;
     'search-words:setting.mirrorToDarkworld': Record<never, never>;
     'search-words:setting.cancelBirdTravel': Record<never, never>;
     'search-words:setting.allowDiving': Record<never, never>;
@@ -9461,6 +9465,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-gameplay:section.movement.title': Record<never, never>;
     'settings-gameplay:turn-while-dashing.label': Record<never, never>;
     'settings-gameplay:turn-while-dashing.description': Record<never, never>;
+    'settings-gameplay:item-switch-lr.label': Record<never, never>;
+    'settings-gameplay:item-switch-lr.description': Record<never, never>;
+    'settings-gameplay:item-switch-lr-limit.label': Record<never, never>;
+    'settings-gameplay:item-switch-lr-limit.description': Record<never, never>;
     'settings-gameplay:mirror-to-darkworld.label': Record<never, never>;
     'settings-gameplay:mirror-to-darkworld.description': Record<never, never>;
     'settings-gameplay:cancel-bird-travel.label': Record<never, never>;

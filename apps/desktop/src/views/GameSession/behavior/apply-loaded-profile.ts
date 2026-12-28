@@ -1,10 +1,11 @@
 /* @layer renderer-app @kind logic */
-import { primeLiveSettings } from '@app/game';
+import { primeLiveSettings, pushHapticChoice } from '@app/game';
 import { applyNotchMode } from '@drizztdourden08/brock-react';
 import type { LoadedProfile, LoadedProfileTargets } from '../GameSession.type';
 
 const applyLoadedProfile = (data: LoadedProfile, targets: LoadedProfileTargets): void => {
   const { game, display, saveState } = targets;
+  pushHapticChoice(data.settings);
   primeLiveSettings(data.settings);
   applyNotchMode(data.settings.renderIntoNotch);
   game.setGameData(data.assetData, data.configIni);

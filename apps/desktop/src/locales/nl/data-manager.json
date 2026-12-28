@@ -278,6 +278,8 @@
   "settings-sections.label.turbo-enabled": "Turbo",
   "settings-sections.label.turbo-speed": "Turbosnelheid",
   "settings-sections.label.turn-while-dashing": "Draaien tijdens sprint",
+  "settings-sections.label.item-switch-lr": "Voorwerp wisselen met L en R",
+  "settings-sections.label.item-switch-lr-limit": "L en R: alleen de eerste 4 voorwerpen",
   "settings-sections.label.vanilla-safe": "Origineel veilig",
   "settings-sections.label.viewport-constraint": "Beeldbeperking",
   "settings-sections.label.vsync": "V-Sync",

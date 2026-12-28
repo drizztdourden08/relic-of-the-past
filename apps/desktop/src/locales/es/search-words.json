@@ -76,6 +76,8 @@
   "setting.quietArrows": "flechas, recibido, mensaje, silencioso, randomizer, Quiet Arrows, quiet arrows message received randomizer archipelago online hold up",
   "setting.walkSpeed": "caminar, andar, correr, movimiento, velocidad, rápido, lento, Walking Speed, walk walking speed fast faster movement run 1.5x 2x",
   "setting.turnWhileDashing": "botas de Pegaso, correr, girar, dirección, Turn While Dashing, dash turn pegasus boots direction",
+  "setting.itemSwitchLR": "Cambiar de objeto con L y R, item switch cycle shoulder buttons l r previous next quick swap",
+  "setting.itemSwitchLRLimit": "Solo los 4 primeros objetos, item switch limit first four 4 l r cycle",
   "setting.mirrorToDarkworld": "espejo mágico, Mundo Oscuro, Mundo de la Luz, teletransporte, Mirror to Dark World, mirror warp dark world light world",
   "setting.cancelBirdTravel": "pájaro, flauta, pato, volar, vuelo, cancelar, viaje rápido, Cancel Bird Travel, bird duck cancel fly",
   "setting.allowDiving": "bucear, sumergirse, nadar, aletas, agua, Allow Diving with Flippers, dive diving swim underwater flippers b button dodge",
