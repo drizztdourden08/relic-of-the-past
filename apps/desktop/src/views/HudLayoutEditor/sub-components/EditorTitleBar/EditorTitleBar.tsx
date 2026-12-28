@@ -6,7 +6,7 @@ import { creditText } from '@app/hud/hud-copy/credit-text';
 import { layoutLabel } from '@app/hud-layout-editing/layout-label';
 import { layoutStateText } from '@app/hud-layout-editing/layout-state-text';
 import { TITLE_BAR_ICONS, TITLE_BAR_ICON_SIZE } from './EditorTitleBar.constants';
-import { TitleBarSave } from './TitleBarSave';
+import { TitleBarSave } from './sub-components/TitleBarSave';
 import './EditorTitleBar.css';
 import type { EditorTitleBarProps } from './EditorTitleBar.type';
 

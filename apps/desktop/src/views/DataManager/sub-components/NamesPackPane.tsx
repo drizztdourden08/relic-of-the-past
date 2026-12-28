@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useState } from 'react';
-import { NamesFromPatch } from './language-manager/NamesFromPatch';
+import { NamesFromPatch } from './NamesFromPatch';
 import { NamesPackList } from './NamesPackList';
 import type { NamesPackPaneProps } from './NamesPackPane.type';
 import { PackageNamesDialog } from './PackageNamesDialog';

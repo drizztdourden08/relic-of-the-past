@@ -2,7 +2,7 @@
 import './ValueInput.css';
 import { wholeMark } from '@app/hud-layout-editing/part-edits';
 import { InputSlot } from '../InputSlot';
-import { ValueInputBody } from './ValueInputBody';
+import { ValueInputBody } from './sub-components/ValueInputBody';
 import { GATE_KINDS, VALUE_KINDS } from './ValueInput.constants';
 import type { HudInputKind, HudInputValue, Value } from '@rotp/hud';
 import type { ValueInputProps } from './ValueInput.type';
