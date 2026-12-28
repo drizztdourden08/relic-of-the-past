@@ -65,7 +65,7 @@ enum {
 #define dl_pose(k) sprite_head_dir[k]
 #define dl_phase(k) sprite_G[k]
 #define dl_untouchable(k) sprite_anim_clock[k]
-#define dl_charge_watch(k) sprite_subtype[k]
+#define dl_charge_watch(k) sprite_unk3[k]
 #define dl_hidden(k) sprite_subtype2[k]
 #define dl_shake(k) sprite_delay_aux4[k]
 
