@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind logic */
+import { serverAddressError } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { PatternValue } from '@drizztdourden08/tessera/composites';
 import { HOST_NAME, OCTETS } from './lobby-draft.constants';
 import { slotText } from './slot-text';
@@ -15,7 +16,8 @@ const hostOf = (address: PatternValue): string | null => {
 const remoteAddressOf = (address: PatternValue): string | null => {
   const host = hostOf(address);
   const port = slotText(address.port);
-  return host === null || port === '' ? null : `${host}:${port}`;
+  if (host === null || serverAddressError({ host, port }) !== null) return null;
+  return `${host}:${port}`;
 };
 
 export { remoteAddressOf };
