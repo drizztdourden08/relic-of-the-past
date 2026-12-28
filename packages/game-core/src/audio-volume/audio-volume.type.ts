@@ -14,4 +14,9 @@ interface MasterAudioTarget {
   node: AudioNode;
 }
 
-export type { Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };
+interface MasterRoute {
+  tap: AudioNode | null;
+  keepLocal: boolean;
+}
+
+export type { MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };

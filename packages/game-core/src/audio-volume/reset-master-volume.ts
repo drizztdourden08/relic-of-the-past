@@ -5,6 +5,8 @@ import { volumeState } from './volume-state';
 
 const resetMasterVolume = (): void => {
   volumeState.gainNode = null;
+  volumeState.connectedTap = null;
+  volumeState.isLocalConnected = false;
   volumeState.pendingVolume = null;
   clearPendingPoll();
   disarmGestureResume();
