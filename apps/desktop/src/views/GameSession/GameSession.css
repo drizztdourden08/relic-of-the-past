@@ -1,0 +1,9 @@
+/* @layer renderer-app @kind style */
+:root:not([data-title-bar-hint]) .window-title-bar__strip {
+  display: none;
+}
+
+:root[data-title-bar-hint] .window-title-bar__strip {
+  --c-warning: var(--c-primary);
+  --c-warning-soft: var(--c-primary-soft);
+}

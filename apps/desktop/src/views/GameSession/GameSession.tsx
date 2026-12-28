@@ -10,6 +10,7 @@ import { MainWindowSession } from './sub-components/MainWindowSession';
 import { WidgetMirror } from './sub-components/WidgetMirror';
 import { DATA_VIEW_STORAGE } from './GameSession.constants';
 import type { GameSessionProps } from './GameSession.type';
+import './GameSession.css';
 
 const GameSession = (props: GameSessionProps) => {
   const { children } = props;
