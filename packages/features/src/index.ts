@@ -10,6 +10,7 @@ export type { GbaDifference, GbaGroup, GbaStatus } from './gba-difference.type';
 export { GBA_DIFFERENCES } from './gba-differences.constants';
 export { controlSchemeOf } from './hud-style/control-scheme-of';
 export { hostDrawnHud } from './hud-style/host-drawn-hud';
+export { tallHud } from './hud-style/tall-hud';
 export { detectMsuMismatch } from './msu-auto-config/detect-msu-mismatch';
 export { detectMsuPackProfile } from './msu-auto-config/detect-msu-pack-profile';
 export type { MsuPackProfile, ResolvedAudioConfig } from './msu-auto-config/msu-auto-config.type';

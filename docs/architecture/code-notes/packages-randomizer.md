@@ -934,7 +934,7 @@ Each folder is one concept of the package's public surface, and the package `ind
 
 ## packages/randomizer/src/foreign-items/receipt-jump-text.ts
 
-- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer:receipt-jump.*`), so it follows the app language, not the language of the game's text.
+- The delivery queue's label for a capacity upgrade addressed by its virtual receive id, for example "Explosives +2 tiers" or "Wallet +500 rupees". It is a catalogue message (`randomizer-rotp:receipt-jump.*`), so it follows the app language, not the language of the game's text.
 - The step families carry the jump in the id; a wallet slot resolves through the session's jump table (the same table the core climbs by), so the text can never disagree with the grant.
 - Never a running total: see receipt-jump-message.ts. A progressive id carries no jump of its own, so its label names the next planned step.
 - Undefined for a non upgrade id or an unarmed wallet slot.

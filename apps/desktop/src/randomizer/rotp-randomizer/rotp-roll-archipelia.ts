@@ -2,6 +2,7 @@
 import { joinedRoll } from '@drizztdourden08/brock-randomizer';
 import type { RandomizerProfileConfig, RollContext } from '@drizztdourden08/brock-randomizer';
 import { joinFromForm } from '@drizztdourden08/brock-randomizer/renderer';
+import { joinAttempt } from '../lobby/join-attempt';
 import { rotpLobbyOfConnection } from '../lobby/rotp-lobby-of-connection';
 import { withDeliverable } from '@app/views/GameSession/behavior/with-deliverable';
 import { LocalizedError } from '@app/storage/localized-error';
@@ -12,10 +13,10 @@ const rollArchipelia = async (config: RandomizerProfileConfig, ctx: RollContext)
   if (lobbyCheck.kind !== 'ok') throw new LocalizedError(NO_LOBBY_MESSAGE);
   Object.assign(config, withDeliverable({ name: '', romFile: '', randomizer: config }).randomizer);
   ctx.onProgress?.(0);
-  const joined = await joinFromForm(lobbyCheck, config, {
-    wanted: lobby.seat,
-    onProgress: (fraction) => ctx.onProgress?.(fraction),
-  });
+  const joined = await joinAttempt.run(
+    (onProgress) => joinFromForm(lobbyCheck, config, { wanted: lobby.seat, onProgress }),
+    (fraction) => ctx.onProgress?.(fraction),
+  );
   if (!joined.ok) throw new Error(joined.error);
   return joinedRoll(joined);
 };

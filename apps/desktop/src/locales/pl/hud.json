@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "odstęp nie może być ujemny",
   "issue.one-or-four": "oczekiwano: jedna wartość lub lista czterech",
   "issue.position": "to nie jest pozycja SDL ani ''DPAD'': {got}",
-  "issue.file-or-picture": "oczekiwano: plik lub '{ from: ''data'', name }' z nazwą obrazu",
+  "issue.file-or-picture": "oczekiwano: plik lub '{' from: ''data'', name '}' z nazwą obrazu",
   "issue.words": "oczekiwano: tekst, '{ key }' lub '{ words }'",
   "issue.paint": "oczekiwano: kolor jako tekst, '{ gradient, stops }' lub '{ image }'",
   "issue.own-colour": "oczekiwano: kolor, na przykład #e8a33d, a nie nazwa innego koloru",

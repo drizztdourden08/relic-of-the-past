@@ -5,9 +5,9 @@ import type { CapacityFamilyId } from '@rotp/game-data';
 import { WALLET_STEP_RUPEES } from './receipt-jump-message.constants';
 
 const receiptJumpMessage = (family: CapacityFamilyId, jump: number): Message => {
-  if (family === 'wallet') return msg('randomizer:receipt-jump.rupees', { count: jump * WALLET_STEP_RUPEES });
-  if (family === 'meter') return msg('randomizer:receipt-jump.levels', { count: jump });
-  return msg('randomizer:receipt-jump.tiers', { family, count: jump });
+  if (family === 'wallet') return msg('randomizer-rotp:receipt-jump.rupees', { count: jump * WALLET_STEP_RUPEES });
+  if (family === 'meter') return msg('randomizer-rotp:receipt-jump.levels', { count: jump });
+  return msg('randomizer-rotp:receipt-jump.tiers', { family, count: jump });
 };
 
 export { receiptJumpMessage };

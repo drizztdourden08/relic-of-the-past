@@ -16,7 +16,7 @@ const pondFieldSeedOf = (pond: PondInstance, field: PondField, rows: OptionValue
   const base = { key, group: 'items' as const, implementation: 'active' as const, locked: false, synthetic: true, sourceDefault: value, baseline: value };
   switch (field) {
     case 'mode':
-      return { ...base, displayName: msg(`randomizer:pond.name.${pond.id}`), kind: 'choice', choices: POND_MODE_CHOICES };
+      return { ...base, displayName: msg(`randomizer-rotp:pond.name.${pond.id}`), kind: 'choice', choices: POND_MODE_CHOICES };
     case 'throws':
       return { ...base, displayName: msg('randomizer-world:tpl.pond.throws', named), kind: 'range', range: { min: 1, max: POND_MAX_THROWS } };
     case 'items':

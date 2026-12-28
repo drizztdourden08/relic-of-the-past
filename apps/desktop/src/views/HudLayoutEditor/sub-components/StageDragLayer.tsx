@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind component */
 import { useNudgeKeys, useStageDrag } from '@app/hud-layout-editing/stage-drag';
-import { useNodeMarks } from '@app/hud-layout-editing/node-marks';
+import { pickIdOf, useNodeMarks } from '@app/hud-layout-editing/node-marks';
 import { DragGhost } from './DragGhost';
 import { StageDropMark } from './StageDropMark';
 import { StageSelection } from './StageSelection';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { StageDragLayerProps } from './StageDragLayer.type';
 
 const StageDragLayer = (props: StageDragLayerProps) => {
@@ -13,6 +14,10 @@ const StageDragLayer = (props: StageDragLayerProps) => {
   const { selectedId } = edits;
   useNudgeKeys({ doc, edits, isPinned: pinned.isOn });
   const pickable = placed.filter(({ id }) => !hidden.isOn(id) && (id === selectedId || !pinned.isOn(id)));
+  const startDrag = (event: ReactPointerEvent, placedId: string): void => {
+    const id = pickIdOf(doc, placedId);
+    if (!pinned.isOn(id)) drag.start(event, id);
+  };
 
   return (
     <>
@@ -22,8 +27,8 @@ const StageDragLayer = (props: StageDragLayerProps) => {
         scale={scale}
         selectedId={selectedId}
         draggingId={drag.sourceId}
-        onSelect={edits.select}
-        onDragStart={(event, id) => { if (!pinned.isOn(id)) drag.start(event, id); }}
+        onSelect={(id) => edits.select(pickIdOf(doc, id))}
+        onDragStart={startDrag}
       />
       <DragGhost model={drag.ghost} />
     </>

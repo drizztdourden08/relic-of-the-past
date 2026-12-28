@@ -6,9 +6,9 @@ import { CURVE_LABELS } from '../capacity/curves/curve-ids.constants';
 import type { OptionChoice } from '../options.type';
 
 const CAPACITY_MODE_CHOICES: readonly OptionChoice[] = [
-  { value: 'vanilla', sourceValue: 0, label: msg('randomizer:capacityMode.vanilla') },
-  { value: 'vanilla-in-pool', sourceValue: 1, label: msg('randomizer:capacityMode.vanillaInPool') },
-  { value: 'custom', sourceValue: 2, label: msg('randomizer:capacityMode.custom') },
+  { value: 'vanilla', sourceValue: 0, label: msg('randomizer-rotp:capacityMode.vanilla') },
+  { value: 'vanilla-in-pool', sourceValue: 1, label: msg('randomizer-rotp:capacityMode.vanillaInPool') },
+  { value: 'custom', sourceValue: 2, label: msg('randomizer-rotp:capacityMode.custom') },
 ];
 
 const WALLET_MODE_CHOICES: readonly OptionChoice[] = CAPACITY_MODE_CHOICES

@@ -11,9 +11,9 @@ import { RUPEES_PER_WALLET_STEP } from './item-key-text.constants';
 const upgradeText = (name: string): string => {
   const upgrade = upgradeItemOfName(name);
   switch (upgrade?.family) {
-    case 'explosives': return textOf(msg('randomizer:item.bomb-upgrade', { count: upgrade.jump }));
-    case 'projectiles': return textOf(msg('randomizer:item.arrow-upgrade', { count: upgrade.jump }));
-    case 'wallet': return textOf(msg('randomizer:item.wallet-upgrade', { rupees: String(upgrade.jump * RUPEES_PER_WALLET_STEP) }));
+    case 'explosives': return textOf(msg('randomizer-rotp:item.bomb-upgrade', { count: upgrade.jump }));
+    case 'projectiles': return textOf(msg('randomizer-rotp:item.arrow-upgrade', { count: upgrade.jump }));
+    case 'wallet': return textOf(msg('randomizer-rotp:item.wallet-upgrade', { rupees: String(upgrade.jump * RUPEES_PER_WALLET_STEP) }));
     case 'meter':
     case undefined:
     default: return name;

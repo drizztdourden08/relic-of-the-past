@@ -25,6 +25,7 @@ import app_sv_msu_studio from '../../src/locales/sv/msu-studio.json';
 import app_sv_msu from '../../src/locales/sv/msu.json';
 import app_sv_nav_labels from '../../src/locales/sv/nav-labels.json';
 import app_sv_profiles from '../../src/locales/sv/profiles.json';
+import app_sv_randomizer_rotp from '../../src/locales/sv/randomizer-rotp.json';
 import app_sv_randomizer_world from '../../src/locales/sv/randomizer-world.json';
 import app_sv_randomizer from '../../src/locales/sv/randomizer.json';
 import app_sv_record_checks from '../../src/locales/sv/record-checks.json';
@@ -116,6 +117,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'msu', kind: 'app', messages: app_sv_msu },
   { locale: 'sv', namespace: 'nav-labels', kind: 'app', messages: app_sv_nav_labels },
   { locale: 'sv', namespace: 'profiles', kind: 'app', messages: app_sv_profiles },
+  { locale: 'sv', namespace: 'randomizer-rotp', kind: 'app', messages: app_sv_randomizer_rotp },
   { locale: 'sv', namespace: 'randomizer-world', kind: 'app', messages: app_sv_randomizer_world },
   { locale: 'sv', namespace: 'randomizer', kind: 'app', messages: app_sv_randomizer },
   { locale: 'sv', namespace: 'record-checks', kind: 'app', messages: app_sv_record_checks },

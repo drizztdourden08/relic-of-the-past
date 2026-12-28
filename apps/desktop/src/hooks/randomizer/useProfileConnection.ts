@@ -17,12 +17,12 @@ const useProfileConnection = (profile: Profile | null): ProfileConnection => {
   const config = saved ?? profile?.randomizer ?? null;
 
   const saveConnection = useCallback(async (patch: RandomizerConnectionPatch) => {
-    if (profileId === null) throw new LocalizedError(msg('randomizer:profile-connection.no-profile'));
+    if (profileId === null) throw new LocalizedError(msg('randomizer-rotp:profile-connection.no-profile'));
     const stored = await loadProfile(profileId);
-    if (!stored) throw new LocalizedError(msg('randomizer:profile-connection.profile-gone'));
+    if (!stored) throw new LocalizedError(msg('randomizer-rotp:profile-connection.profile-gone'));
     const randomizer = applyConnectionPatch(stored.randomizer, patch);
     const updated = await updateProfile(profileId, { randomizer });
-    if (!updated?.randomizer) throw new LocalizedError(msg('randomizer:profile-connection.profile-gone'));
+    if (!updated?.randomizer) throw new LocalizedError(msg('randomizer-rotp:profile-connection.profile-gone'));
     setSaved(profileId, updated.randomizer);
     reconnectProfileSession(profileId, updated.randomizer);
   }, [profileId, setSaved]);

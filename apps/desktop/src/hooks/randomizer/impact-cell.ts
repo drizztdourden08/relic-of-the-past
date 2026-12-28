@@ -9,7 +9,7 @@ import { signedCount } from './signed-count';
 const poolImpactCell = (impact: PoolImpact, text: (text: Text) => string): ImpactCell => (impact.note !== ''
   ? { text: text(NOTE_LABEL[impact.note] ?? impact.note), muted: true }
   : {
-    text: text(msg('randomizer:impact.locItems', { loc: signedCount(impact.locations), items: signedCount(impact.items) })),
+    text: text(msg('randomizer-rotp:impact.locItems', { loc: signedCount(impact.locations), items: signedCount(impact.items) })),
     muted: impact.locations === 0 && impact.items === 0,
   });
 

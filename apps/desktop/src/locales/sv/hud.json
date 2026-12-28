@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "ett mellanrum kan inte vara negativt",
   "issue.one-or-four": "väntade ett värde eller en lista med fyra",
   "issue.position": "varken en SDL-position eller ''DPAD'': {got}",
-  "issue.file-or-picture": "väntade en fil, eller '{ from: ''data'', name }' med namnet på en bild",
+  "issue.file-or-picture": "väntade en fil, eller '{' from: ''data'', name '}' med namnet på en bild",
   "issue.words": "väntade en text, '{ key }' eller '{ words }'",
   "issue.paint": "väntade en färg som text, '{ gradient, stops }' eller '{ image }'",
   "issue.own-colour": "väntade en färg som #e8a33d, och inte namnet på en annan",

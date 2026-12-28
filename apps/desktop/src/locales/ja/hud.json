@@ -329,7 +329,7 @@
   "issue.no-negative-gap": "間隔を負の値にはできません",
   "issue.one-or-four": "必要な値：1つの値、または4つの値のリスト",
   "issue.position": "SDLの位置でも ''DPAD'' でもありません：{got}",
-  "issue.file-or-picture": "必要な値：ファイル、または画像の名前を入れた '{ from: ''data'', name }'",
+  "issue.file-or-picture": "必要な値：ファイル、または画像の名前を入れた '{' from: ''data'', name '}'",
   "issue.words": "必要な値：テキスト、'{ key }' または '{ words }'",
   "issue.paint": "必要な値：テキストで書いた色、'{ gradient, stops }' または '{ image }'",
   "issue.own-colour": "必要な値：#e8a33d のような色（別の色の名前は使えません）",

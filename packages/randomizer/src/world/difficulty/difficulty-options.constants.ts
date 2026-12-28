@@ -9,7 +9,7 @@ import type { OptionDescriptionSource } from '../option-description.type';
 
 const HEART_CAP_SEED: OptionSeed = {
   key: HEART_CAP_KEY,
-  displayName: msg('randomizer:difficulty.heartCap.name'),
+  displayName: msg('randomizer-rotp:difficulty.heartCap.name'),
   group: 'items',
   kind: 'range',
   implementation: 'active',
