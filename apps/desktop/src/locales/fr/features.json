@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Second casque pour les soldats",
   "feature.soldierHelmets.message": "Certains soldats faibles à épée portent le casque à cornes inutilisé. Le choix est aléatoire et un soldat garde le sien.",
   "feature.cannonTroopers.label": "Soldats au canon dans la Tour du Château",
-  "feature.cannonTroopers.message": "Le soldat au canon inutilisé remplace quelques ennemis dans les salles ouvertes de la Tour du Château. Désactivé dans les seeds du randomizer, locales et en ligne, pour qu'une seed se joue pareil pour tous.",
+  "feature.cannonTroopers.message": "Le soldat au canon inutilisé remplace quelques ennemis dans les salles ouvertes de la Tour du Château. Aussi dans les seeds du randomizer, locales et en ligne.",
   "feature.largeHylianGlyphs.label": "Grande écriture hylienne",
   "feature.largeHylianGlyphs.message": "Les trois textes hyliens utilisent les grands signes du jeu japonais. Demande une ROM japonaise importée.",
   "feature.wantedSignName.label": "Votre nom sur les avis de recherche",

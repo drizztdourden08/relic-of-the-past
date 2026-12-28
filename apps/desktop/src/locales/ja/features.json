@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "兵士の2つ目のかぶと",
   "feature.soldierHelmets.message": "弱い剣の兵士の一部が、未使用の角つきかぶとをかぶります。だれがかぶるかはランダムで、その兵士はずっと同じかぶとです。",
   "feature.cannonTroopers.label": "城の塔の大砲兵",
-  "feature.cannonTroopers.message": "未使用の大砲を持つ兵士が、城の塔の広い部屋で一部の敵と入れ替わります。ランダマイザーのシードでは、ローカルでもオンラインでもオフです。シードが全員で同じになるためです。",
+  "feature.cannonTroopers.message": "未使用の大砲を持つ兵士が、城の塔の広い部屋で一部の敵と入れ替わります。ランダマイザーのシードでも、ローカルとオンラインの両方で登場します。",
   "feature.largeHylianGlyphs.label": "大きなハイリア文字",
   "feature.largeHylianGlyphs.message": "3つのハイリア文字の文章に、日本版の大きな文字を使います。日本版ROMの取り込みが必要です。",
   "feature.wantedSignName.label": "手配書に自分の名前",

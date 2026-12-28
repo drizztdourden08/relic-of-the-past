@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Second helmet for soldiers",
   "feature.soldierHelmets.message": "Some of the weak sword soldiers wear the unused horned helmet. Who gets it is random, and a soldier keeps his.",
   "feature.cannonTroopers.label": "Cannon Troopers in the Castle Tower",
-  "feature.cannonTroopers.message": "The unused soldier with a cannon replaces some enemies in the open rooms of the Castle Tower. Off in randomizer seeds, local and online, so a seed plays the same for everyone.",
+  "feature.cannonTroopers.message": "The unused soldier with a cannon replaces some enemies in the open rooms of the Castle Tower. Also in randomizer seeds, local and online.",
   "feature.largeHylianGlyphs.label": "Large Hylian script",
   "feature.largeHylianGlyphs.message": "The three Hylian texts use the larger glyphs of the Japanese game. Needs a Japanese ROM imported.",
   "feature.wantedSignName.label": "Your name on the wanted signs",

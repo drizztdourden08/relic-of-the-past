@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Secondo elmo per i soldati",
   "feature.soldierHelmets.message": "Alcuni dei soldati deboli con la spada portano l'elmo con le corna inutilizzato. Chi lo riceve è casuale, e ogni soldato tiene il suo.",
   "feature.cannonTroopers.label": "Soldati con cannone nella Torre del Castello",
-  "feature.cannonTroopers.message": "Il soldato con cannone inutilizzato sostituisce alcuni nemici nelle stanze aperte della Torre del Castello. Disattivato nei seed del randomizer, locali e online, così un seed si gioca uguale per tutti.",
+  "feature.cannonTroopers.message": "Il soldato con cannone inutilizzato sostituisce alcuni nemici nelle stanze aperte della Torre del Castello. Anche nei seed del randomizer, locali e online.",
   "feature.largeHylianGlyphs.label": "Scrittura hylian grande",
   "feature.largeHylianGlyphs.message": "I tre testi hylian usano i segni più grandi del gioco giapponese. Richiede una ROM giapponese importata.",
   "feature.wantedSignName.label": "Il tuo nome sui cartelli dei ricercati",

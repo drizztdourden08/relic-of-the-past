@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Zweiter Helm für Soldaten",
   "feature.soldierHelmets.message": "Einige der schwachen Schwertsoldaten tragen den ungenutzten Helm mit Hörnern. Wer ihn bekommt, ist Zufall, und ein Soldat behält seinen.",
   "feature.cannonTroopers.label": "Kanonensoldaten im Schlossturm",
-  "feature.cannonTroopers.message": "Der ungenutzte Soldat mit Kanone ersetzt einige Gegner in den offenen Räumen des Schlossturms. Aus in Randomizer-Seeds, lokal und online, damit ein Seed für alle gleich spielt.",
+  "feature.cannonTroopers.message": "Der ungenutzte Soldat mit Kanone ersetzt einige Gegner in den offenen Räumen des Schlossturms. Auch in Randomizer-Seeds, lokal und online.",
   "feature.largeHylianGlyphs.label": "Große hylianische Schrift",
   "feature.largeHylianGlyphs.message": "Die drei hylianischen Texte nutzen die größeren Zeichen des japanischen Spiels. Braucht ein importiertes japanisches ROM.",
   "feature.wantedSignName.label": "Dein Name auf den Steckbriefen",

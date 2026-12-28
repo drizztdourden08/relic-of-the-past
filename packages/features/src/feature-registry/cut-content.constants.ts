@@ -52,7 +52,7 @@ const CUT_CONTENT_ROWS: readonly Pick<FeatureDef, 'id' | 'label' | 'userMessage'
     id: 'cannonTroopers',
     label: msg('features:feature.cannonTroopers.label'),
     userMessage: msg('features:feature.cannonTroopers.message'),
-    description: 'Sprite 0x6B runs its soldier half and replaces listed enemies of the Castle Tower rooms whose sheets hold his pictures. Off while a randomizer session runs, local or online (core/game-hooks/cut_cannon_trooper.c).',
+    description: 'Sprite 0x6B runs its soldier half and replaces listed enemies of the Castle Tower rooms whose sheets hold his pictures, in randomizer sessions too: no post holds a key and he counts toward the same clear checks (core/game-hooks/cut_cannon_trooper.c).',
     flag: 'kCutContent_CannonTroopers',
     bit: 67108864,
     default: true,

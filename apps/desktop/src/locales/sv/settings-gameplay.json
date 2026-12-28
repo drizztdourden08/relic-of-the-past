@@ -66,7 +66,7 @@
   "soldier-helmets.label": "Andra hjälmen för soldater",
   "soldier-helmets.description": "Några av de svaga svärdssoldaterna bär den oanvända hjälmen med horn. Vem som får den är slumpen, och en soldat behåller sin.",
   "cannon-troopers.label": "Kanonsoldater i Slottstornet",
-  "cannon-troopers.description": "Den oanvända soldaten med kanon ersätter några fiender i de öppna rummen i Slottstornet. Av i randomizer-seeds, lokalt och online, så att en seed spelas lika för alla.",
+  "cannon-troopers.description": "Den oanvända soldaten med kanon ersätter några fiender i de öppna rummen i Slottstornet. Även i randomizer-seeds, lokalt och online.",
   "large-hylian-glyphs.label": "Stor hylisk skrift",
   "large-hylian-glyphs.description": "De tre hyliska texterna använder de större tecknen från det japanska spelet. Kräver en importerad japansk ROM.",
   "wanted-sign-name.label": "Ditt namn på efterlysningarna",

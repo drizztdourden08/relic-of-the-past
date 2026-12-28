@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Tweede helm voor soldaten",
   "feature.soldierHelmets.message": "Sommige zwakke zwaardsoldaten dragen de ongebruikte helm met hoorns. Wie hem krijgt is willekeurig, en een soldaat houdt de zijne.",
   "feature.cannonTroopers.label": "Kanonsoldaten in de Kasteeltoren",
-  "feature.cannonTroopers.message": "De ongebruikte soldaat met een kanon vervangt enkele vijanden in de open kamers van de Kasteeltoren. Uit in randomizer-seeds, lokaal en online, zodat een seed voor iedereen gelijk speelt.",
+  "feature.cannonTroopers.message": "De ongebruikte soldaat met een kanon vervangt enkele vijanden in de open kamers van de Kasteeltoren. Ook in randomizer-seeds, lokaal en online.",
   "feature.largeHylianGlyphs.label": "Groot Hyliaans schrift",
   "feature.largeHylianGlyphs.message": "De drie Hyliaanse teksten gebruiken de grotere tekens van het Japanse spel. Vereist een geïmporteerde Japanse ROM.",
   "feature.wantedSignName.label": "Je naam op de opsporingsborden",

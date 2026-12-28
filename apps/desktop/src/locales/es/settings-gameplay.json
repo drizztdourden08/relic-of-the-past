@@ -66,7 +66,7 @@
   "soldier-helmets.label": "Segundo casco para los soldados",
   "soldier-helmets.description": "Algunos de los soldados débiles con espada llevan el casco con cuernos sin usar. Quién lo recibe es al azar, y cada soldado conserva el suyo.",
   "cannon-troopers.label": "Soldados con cañón en la Torre del Castillo",
-  "cannon-troopers.description": "El soldado con cañón sin usar reemplaza a algunos enemigos en las salas abiertas de la Torre del Castillo. Desactivado en las seeds del randomizer, locales y en línea, para que una seed se juegue igual para todos.",
+  "cannon-troopers.description": "El soldado con cañón sin usar reemplaza a algunos enemigos en las salas abiertas de la Torre del Castillo. También en las seeds del randomizer, locales y en línea.",
   "large-hylian-glyphs.label": "Escritura hyliana grande",
   "large-hylian-glyphs.description": "Los tres textos hylianos usan los signos más grandes del juego japonés. Requiere una ROM japonesa importada.",
   "wanted-sign-name.label": "Tu nombre en los carteles de búsqueda",

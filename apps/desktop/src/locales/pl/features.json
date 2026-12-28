@@ -54,7 +54,7 @@
   "feature.soldierHelmets.label": "Drugi hełm dla żołnierzy",
   "feature.soldierHelmets.message": "Niektórzy słabi żołnierze z mieczem noszą nieużywany hełm z rogami. To, kto go dostanie, jest losowe, a żołnierz zachowuje swój.",
   "feature.cannonTroopers.label": "Żołnierze z armatą w Wieży Zamkowej",
-  "feature.cannonTroopers.message": "Nieużywany żołnierz z armatą zastępuje część wrogów w otwartych komnatach Wieży Zamkowej. Wyłączone w seedach randomizera, lokalnych i online, żeby seed był taki sam dla wszystkich.",
+  "feature.cannonTroopers.message": "Nieużywany żołnierz z armatą zastępuje część wrogów w otwartych komnatach Wieży Zamkowej. Także w seedach randomizera, lokalnych i online.",
   "feature.largeHylianGlyphs.label": "Duże pismo hyliańskie",
   "feature.largeHylianGlyphs.message": "Trzy teksty hyliańskie używają większych znaków z japońskiej gry. Wymaga zaimportowanego japońskiego ROM-u.",
   "feature.wantedSignName.label": "Twoje imię na listach gończych",
