@@ -4,6 +4,7 @@ import type { QuietReceiptSettings } from '@rotp/game-data';
 import type { AspectSettings } from './aspect-settings.type';
 import type { AudioSettings } from './audio-settings.type';
 import type { ControlSettings } from './control-settings.type';
+import type { CutContentSettings } from './cut-content-settings.type';
 import type { DeveloperSettings } from './developer-settings.type';
 import type { DialogSettings } from './dialog-settings.type';
 import type { GameplaySettings } from './gameplay-settings.type';
@@ -18,6 +19,7 @@ interface GameSettings extends
   AspectSettings,
   GraphicsSettings,
   GameplaySettings,
+  CutContentSettings,
   AudioSettings,
   DialogSettings,
   HudSettings,

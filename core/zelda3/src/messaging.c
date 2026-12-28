@@ -2310,7 +2310,7 @@ uint32 Text_DecodeCmd(uint8 a, const uint8 *src) {
 void Text_LoadCharacterBuffer() {  // 8ec4e2
   MemBlk dictionary = FindIndexInMemblk(g_zenv.dialogue_blk, 0);
   MemBlk dialogue = FindIndexInMemblk(g_zenv.dialogue_blk, 1);
-  MemBlk text_str = FindIndexInMemblk(dialogue, dialogue_message_index);
+  MemBlk text_str = FindIndexInMemblk(dialogue, GameHook_TelepathicHint(dialogue_message_index));
   const uint8 *src = text_str.ptr, *src_end = src + text_str.size, *src_org = src;
   uint8 *dst = messaging_text_buffer;
   while (src < src_end) {
@@ -2351,6 +2351,7 @@ void Text_LoadCharacterBuffer() {  // 8ec4e2
     }
     src += TEXTCMD_MULTIBYTE(cmd);
   }
+  dst = GameHook_CutContentText(dst);
   *dst = 0x7f;
   dialogue_msg_read_pos = 0;
 }

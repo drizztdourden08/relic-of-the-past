@@ -3857,7 +3857,7 @@ int Dungeon_LoadSingleSprite(int k, const uint8 *src) {  // 89c327
   Sprite_SetY(k, ((y << 4) & 0x1ff) + (byte_7E0FB1 << 8));
   byte_7E0FB6 = x;
   Sprite_SetX(k, ((x << 4) & 0x1ff) + (byte_7E0FB0 << 8));
-  sprite_type[k] = type;
+  sprite_type[k] = GameHook_TowerPostSprite(k, type);
   tmp_counter = (tmp_counter & 0x60) >> 2;
   sprite_subtype[k] = tmp_counter | byte_7E0FB6 >> 5;
   sprite_N[k] = k;

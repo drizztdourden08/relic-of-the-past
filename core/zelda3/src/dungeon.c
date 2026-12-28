@@ -2652,6 +2652,7 @@ void Dungeon_LoadRoom() {  // 81873a
 
   memcpy(&dung_line_ptrs_row0, kDungeon_DrawObjectOffsets_BG1, 33);
   RoomDraw_DrawAllObjects(cur_p0);  // Draw Layer 3 objects to BG2
+  GameHook_SkullStatues();
 
   for (dung_load_ptr_offs = 0; dung_load_ptr_offs != 0x18C; dung_load_ptr_offs += 4) {
     MovableBlockData m = movable_block_datas[dung_load_ptr_offs >> 2];

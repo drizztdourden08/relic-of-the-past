@@ -109,7 +109,7 @@
   "desc.goal": "Co kończy seed i czego najpierw od ciebie wymaga.",
   "desc.green_clock_time": "Minuty, które zielony zegar dodaje lub zabiera.",
   "desc.heart_cap": "Serca, które niższy limit usuwa z seeda, wracają jako rupie do zebrania.",
-  "desc.hints": "Czy telepatyczne płytki i kamienie mówią ci, gdzie co leży.",
+  "desc.hints": "Telepatyczne płytki i bajarze Mrocznego Świata mówią ci, gdzie są przedmioty. Włączone dodaje zdania bez wskazówek, Pełna daje same wskazówki.",
   "desc.include_npc_checks": "Nagrody od postaci, bossów i wydarzeń fabularnych trafiają do tasowania.",
   "desc.include_world_items": "Przedmioty na półkach skalnych i wyspach, nagrody z kopania i szarży, tablice, piedestał oraz klucze leżące na podłogach lochów.",
   "desc.item_power_byrna_barrier": "Niebieska bariera czyni cię nietykalnym, dopóki działa.",

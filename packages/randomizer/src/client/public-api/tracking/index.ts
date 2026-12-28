@@ -12,6 +12,7 @@ export type { PondDemandSessionPlan } from '../../pond-demand-rows';
 export { completionBitOf } from '../../randomizer-completion-bits';
 export { buildPlanReceiptTexts } from '../../receipt-plan-messages';
 export type { ReceiptTextSources } from '../../receipt-plan-messages.type';
+export type { HintMessageArm } from '../../hint-messages.type';
 export type { PondDemandMessageIds, PondDemandMessagesOf, PondMessageIds, SessionReceiptTexts, WishPondMessageIds } from '../../receipt-text-refresh.type';
 export { receivedBatchOrder } from '../../received-batch-order';
 export { scoutsToPlacement } from '../../scouts-to-placement';
