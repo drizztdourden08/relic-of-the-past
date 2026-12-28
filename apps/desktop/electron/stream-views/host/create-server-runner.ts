@@ -2,8 +2,7 @@
 import { stoppedStatus } from '@rotp/stream-views';
 import type { ServerStatus } from '@rotp/stream-views';
 import { forkServer } from './fork-server';
-import type { ServerChild } from './fork-server';
-import type { HostDeps } from './host.type';
+import type { HostDeps, ServerChild } from './host.type';
 
 const createServerRunner = ({ port, onStatus, log }: Pick<HostDeps, 'port' | 'onStatus' | 'log'>) => {
   const state: { child: ServerChild | null; status: ServerStatus } = { child: null, status: stoppedStatus() };

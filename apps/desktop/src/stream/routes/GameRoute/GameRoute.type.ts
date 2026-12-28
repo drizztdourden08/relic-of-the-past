@@ -2,6 +2,7 @@
 import type { RefObject } from 'react';
 import type { PictureSlice } from '@rotp/stream-views';
 import type { BufferSize } from '@app/views/GameLayer/GameLayer.type';
+import type { EdgeGlowLoopParams } from '@app/views/GameLayer/behavior/useEdgeGlowLoop.type';
 import type { HudRenderable, MenuSlide } from '@app/views/GameOverlay/GameOverlay.type';
 
 interface PictureSize {
@@ -26,4 +27,12 @@ interface PictureFitParams {
   scale: number;
 }
 
-export type { PictureFitParams, PictureSize, StreamHudProps, StreamOverlaysProps };
+interface PictureEffectsParams extends Pick<EdgeGlowLoopParams, 'canvasRef' | 'status' | 'setBufSize'> {
+  picture: PictureSlice | undefined;
+}
+
+type PictureEffects = Record<'fxCanvasRef' | 'shadowCanvasRef', RefObject<HTMLCanvasElement | null>>;
+
+type PictureBuffer = PictureSlice['buffer'];
+
+export type { PictureBuffer, PictureEffects, PictureEffectsParams, PictureFitParams, PictureSize, StreamHudProps, StreamOverlaysProps };

@@ -2,7 +2,6 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { hudLayoutOffered } from '@app/settings-controls/hud/hud-layout-offered';
-import { streamerModeOffered } from '@app/settings-controls/hud/streamer-mode-offered';
 
 const meta: ScreenMeta = { title: msg('settings-hud:screen.title'), icon: 'layout-grid', order: 3, keywords: ['hud', 'hearts', 'magic', 'dialog box', 'title screen', 'overlay'] };
 
@@ -63,7 +62,7 @@ const sections: SectionDef[] = [
       { key: 'hudEnhancedParts', label: msg('settings-hud:hud-enhanced-parts.label'), description: msg('settings-hud:hud-enhanced-parts.description'), keywords: 'hud parts main pause enhanced toggle', control: { kind: 'multi', options: enhancedParts } },
       { key: 'hudStyle', label: msg('settings-hud:hud-style.label'), description: msg('settings-hud:hud-style.description'), keywords: 'hud style original modern theme sprites widescreen pause menu control scheme slots' },
       { key: 'hudLayout', label: msg('settings-hud:hud-layout.label'), description: msg('settings-hud:hud-layout.description'), keywords: 'hud layout modern arrange editor majora relic own custom', visible: hudLayoutOffered },
-      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide hides player names server address room code seed spoiler save panel privacy', visible: streamerModeOffered },
+      { key: 'hudStreamerMode', label: msg('settings-hud:hud-streamer-mode.label'), description: msg('settings-hud:hud-streamer-mode.description'), keywords: 'hud streamer mode stream hide hides player names server address room code seed spoiler save panel privacy' },
       { key: 'hudRatio', label: msg('settings-hud:hud-ratio.label'), description: msg('settings-hud:hud-ratio.description'), keywords: 'hud ratio aspect match widescreen' },
     ],
   },

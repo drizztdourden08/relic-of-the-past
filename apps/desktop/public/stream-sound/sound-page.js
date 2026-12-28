@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind entry */
 import { createPlayer } from './create-player.js';
 import { feedUrl } from './feed-url.js';
 import { FEED_WORKER_PATH, TARGET_MS } from './sound-page.constants.js';

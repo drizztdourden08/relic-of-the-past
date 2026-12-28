@@ -1,7 +1,7 @@
 /* @layer electron-main @kind logic */
-import type { Clients } from './create-clients';
-import { sendText } from './send-to-client';
+import { sendText } from './send-text';
 import { HOLD_STEP_MS } from './server.constants';
+import type { Clients } from './server-state.type';
 import type { Client } from './server.type';
 
 const soundDelayFor = ({ address }: Client, all: readonly Client[]): number | null => {

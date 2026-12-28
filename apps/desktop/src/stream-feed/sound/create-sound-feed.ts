@@ -3,15 +3,7 @@ import { getMasterAudioTarget, routeMasterOutput, subscribeGameState } from '@ro
 import type { MasterAudioTarget } from '@rotp/game-core';
 import { attachTap } from './attach-tap';
 import { TARGET_RETRY_MS } from './sound-feed.constants';
-import type { SoundFeed, SoundFeedDeps, SoundTap, SoundWant } from './sound-feed.type';
-
-interface FeedState {
-  want: SoundWant;
-  tap: SoundTap | null;
-  attaching: AudioContext | null;
-  retry: ReturnType<typeof setTimeout> | null;
-  isStopped: boolean;
-}
+import type { FeedState, SoundFeed, SoundFeedDeps } from './sound-feed.type';
 
 const createSoundFeed = (deps: SoundFeedDeps): SoundFeed => {
   const state: FeedState = { want: { wanted: false, keepLocal: true }, tap: null, attaching: null, retry: null, isStopped: false };

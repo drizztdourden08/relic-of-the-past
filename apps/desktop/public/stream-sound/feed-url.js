@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind logic */
 import { FEED_PATH, KEY_PARAM } from './sound-page.constants.js';
 
 const feedUrl = ({ protocol, host, search }) => {

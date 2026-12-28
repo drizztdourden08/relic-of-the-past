@@ -102,6 +102,8 @@ void DrawGameFrame(void) {
 // Frame callback for emscripten_set_main_loop
 // ---------------------------------------------------------------------------
 static void MainFrameCallback(void) {
+  PaceTimerTick();
+
   // Apply deferred sub-volumes once the player/DSP are initialized
   FlushPendingVolumes();
 

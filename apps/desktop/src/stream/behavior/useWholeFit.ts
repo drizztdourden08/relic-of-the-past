@@ -1,13 +1,8 @@
 /* @layer renderer-app @kind hook */
 import { useLayoutEffect, useRef } from 'react';
-import type { RefObject } from 'react';
 import { FIT_LIMITS } from '../stream.constants';
-import type { LeastRoom } from '../stream.type';
-
-interface WholeFit {
-  roomRef: RefObject<HTMLElement | null>;
-  drawnRef: RefObject<HTMLElement | null>;
-}
+import type { LeastRoomWish, WholeFit } from '../stream.type';
+import { roomScale } from './room-scale';
 
 const place = (drawn: HTMLElement, { clientWidth, clientHeight }: HTMLElement, scale: number): void => {
   drawn.style.width = `${clientWidth / scale}px`;
@@ -18,9 +13,10 @@ const place = (drawn: HTMLElement, { clientWidth, clientHeight }: HTMLElement, s
 const isWhole = ({ firstElementChild: page }: HTMLElement): boolean =>
   page === null || (page.scrollHeight <= page.clientHeight + 1 && page.scrollWidth <= page.clientWidth + 1);
 
-const fitWhole = (room: HTMLElement, drawn: HTMLElement, { width, height }: LeastRoom): void => {
-  if (room.clientWidth === 0 || room.clientHeight === 0) return;
-  const most = Math.min(FIT_LIMITS.most, room.clientWidth / width, room.clientHeight / height);
+const fitWhole = (room: HTMLElement, drawn: HTMLElement, least: LeastRoomWish): void => {
+  const size = { width: room.clientWidth, height: room.clientHeight };
+  if (size.width === 0 || size.height === 0) return;
+  const most = roomScale(size, typeof least === 'function' ? least(size) : least);
   place(drawn, room, most);
   if (isWhole(drawn)) return;
   const range = { low: most * FIT_LIMITS.leastShare, high: most };
@@ -33,7 +29,7 @@ const fitWhole = (room: HTMLElement, drawn: HTMLElement, { width, height }: Leas
   place(drawn, room, range.low);
 };
 
-const useWholeFit = ({ width, height }: LeastRoom): WholeFit => {
+const useWholeFit = (least: LeastRoomWish): WholeFit => {
   const roomRef = useRef<HTMLElement>(null);
   const drawnRef = useRef<HTMLElement>(null);
 
@@ -41,7 +37,7 @@ const useWholeFit = ({ width, height }: LeastRoom): WholeFit => {
     const room = roomRef.current;
     const drawn = drawnRef.current;
     if (!room || !drawn) return undefined;
-    const fit = (): void => fitWhole(room, drawn, { width, height });
+    const fit = (): void => fitWhole(room, drawn, least);
     fit();
     const sizes = new ResizeObserver(fit);
     sizes.observe(room);
@@ -51,7 +47,7 @@ const useWholeFit = ({ width, height }: LeastRoom): WholeFit => {
       sizes.disconnect();
       changes.disconnect();
     };
-  }, [width, height]);
+  }, [least]);
 
   return { roomRef, drawnRef };
 };

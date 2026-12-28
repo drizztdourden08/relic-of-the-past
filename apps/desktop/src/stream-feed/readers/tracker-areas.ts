@@ -2,8 +2,7 @@
 import type { TrackerArea } from '@rotp/stream-views';
 import { rotpGroupOf } from '@app/randomizer/rotp-randomizer/rotp-tracker/rotp-tracker-group-of';
 import { AREA_GROUPING } from '../stream-feed.constants';
-
-type CountedArea = TrackerArea & { latest: number };
+import type { CountedArea } from '../stream-feed.type';
 
 const rankOf = ({ taken, total }: CountedArea): number => {
   if (taken === total) return 2;

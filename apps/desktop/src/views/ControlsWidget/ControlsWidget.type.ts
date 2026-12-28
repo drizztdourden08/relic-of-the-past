@@ -75,6 +75,8 @@ interface PadView {
   extras: PadExtraKey[];
 }
 
+interface FigureSize { width: number; height: number }
+
 interface PadFigureProps extends PadSource { names: boolean }
 
 interface CompactPadProps extends PadSource { shown: CompactShown }
@@ -87,6 +89,6 @@ interface ViewRowsProps { prefs: ControlsPrefs; setPref: PrefSetter }
 
 export type {
   ClassicSectionArgs, CompactKeysProps, CompactLine, CompactPadProps, CompactShown, CompactTileProps, ControlSectionData, ControlSectionProps,
-  ControlsPrefs, ControlsView, ControlTileProps, KeyboardShown, LiveControl, LiveViewProps, PadFigureProps, PadView,
+  ControlsPrefs, ControlsView, ControlTileProps, FigureSize, KeyboardShown, LiveControl, LiveViewProps, PadFigureProps, PadView,
   PrefSetter, PressSource, SlotSectionArgs, ViewRowsProps,
 };

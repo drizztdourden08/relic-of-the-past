@@ -19,6 +19,8 @@ type RouteOption = OptionBase & (
   | { kind: 'color'; initial: string }
 );
 
+type OptionReaders = { [K in RouteOption['kind']]: (option: Extract<RouteOption, { kind: K }>, text: string) => OptionValue | null };
+
 interface RouteSize { width: number; height: number }
 
 interface RouteDef {
@@ -32,4 +34,4 @@ interface RouteDef {
   options: readonly RouteOption[];
 }
 
-export type { OptionValue, OptionValues, RouteDef, RouteId, RouteOption, RouteSize, SliceKind };
+export type { OptionReaders, OptionValue, OptionValues, RouteDef, RouteId, RouteOption, RouteSize, SliceKind };

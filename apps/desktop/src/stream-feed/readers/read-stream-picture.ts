@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind logic */
+import { DEFAULT_SETTINGS } from '@rotp/game-core';
 import type { StreamSlices } from '@rotp/stream-views';
 import { liveSettingsNow } from '@app/game/live-settings';
 import { useGameFitStore } from '@app/stores/game-fit-store';
@@ -11,20 +12,20 @@ const bufferSize = (): { width: number; height: number } => {
 };
 
 const readStreamPicture = (): StreamSlices['picture'] => {
-  const settings = liveSettingsNow();
+  const settings = liveSettingsNow() ?? DEFAULT_SETTINGS;
   const fit = useGameFitStore.getState();
   const shadows = useShadowEditorStore.getState();
   return {
     buffer: bufferSize(),
     display: { width: fit.width, height: fit.height },
     pixelRatio: window.devicePixelRatio,
-    stretch: (settings?.viewportConstraint ?? 'none') !== 'none',
-    pixelPerfect: settings?.pixelPerfect ?? false,
-    filtering: settings?.linearFiltering === true ? 'linear' : 'nearest',
-    edgeEffect: settings?.overworldEdgeEffect ?? false,
-    shadowCasting: settings?.postProcessingShadows ?? false,
+    stretch: settings.viewportConstraint !== 'none',
+    pixelPerfect: settings.pixelPerfect,
+    filtering: settings.linearFiltering ? 'linear' : 'nearest',
+    edgeEffect: settings.overworldEdgeEffect,
+    shadowCasting: settings.postProcessingShadows,
     shadowProject: shadows.loaded ? shadows.project : null,
-    align: settings?.pictureAlign ?? 'center',
+    align: settings.pictureAlign,
   };
 };
 

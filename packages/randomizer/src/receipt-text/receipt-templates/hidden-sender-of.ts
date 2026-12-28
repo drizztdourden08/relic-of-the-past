@@ -1,8 +1,7 @@
 /* @layer shared-game @kind logic */
 import { ENGLISH_VOICE } from '../receipt-voice';
 import type { ReceiptVoice } from '../receipt-voice';
-
-const PLAYER_SLOT = '{player}';
+import { PLAYER_SLOT } from './hidden-sender-of.constants';
 
 const hiddenSenderOf = (voice: ReceiptVoice = ENGLISH_VOICE): string => {
   const { anotherPlayer, online } = voice.texts.arrivals;

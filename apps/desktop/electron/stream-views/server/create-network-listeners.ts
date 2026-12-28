@@ -1,8 +1,7 @@
 /* @layer electron-main @kind logic */
 import { openListener } from './open-listener';
-import type { Listener } from './open-listener';
 import type { ServerConfig } from './server.type';
-import type { ServerState } from './server-state.type';
+import type { Listener, ServerState } from './server-state.type';
 
 const createNetworkListeners = (port: number, state: ServerState, onState: () => void) => {
   const open = new Map<string, Listener>();

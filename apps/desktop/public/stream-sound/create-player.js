@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind logic */
 import { HEADER_BYTES, MS_PER_SECOND, PLAYER_PROCESSOR, PLAYER_WORKLET_PATH } from './sound-page.constants.js';
 
 const createPlayer = async ({ sampleRate, targetMs, onReport, onState }) => {

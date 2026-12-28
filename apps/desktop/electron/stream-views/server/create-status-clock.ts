@@ -1,13 +1,11 @@
 /* @layer electron-main @kind logic */
-import { STATUS_INTERVAL_MS } from './server.constants';
-
-const MS = 1000;
+import { MS_PER_SECOND, STATUS_INTERVAL_MS } from './server.constants';
 
 const createStatusClock = (onTick: (seconds: number) => void) => {
   const clock: { timer: NodeJS.Timeout | null; at: number } = { timer: null, at: Date.now() };
 
   const tick = (): void => {
-    const seconds = Math.max((Date.now() - clock.at) / MS, 1 / MS);
+    const seconds = Math.max((Date.now() - clock.at) / MS_PER_SECOND, 1 / MS_PER_SECOND);
     clock.at = Date.now();
     onTick(seconds);
   };

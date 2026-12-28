@@ -1,8 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { DeliveryEntry } from '@app/game/delivery-queue';
 import { DETAIL_SEPARATOR } from './stream-stores.constants';
-
-type DeliveryRows = { pending: readonly DeliveryEntry[]; delivering: DeliveryEntry | null };
+import type { DeliveryRows } from './stream-stores.type';
 
 const shownEntry = ({ id, message, source }: DeliveryEntry): object => ({
   id, message, source: source.split(DETAIL_SEPARATOR)[0] ?? source,

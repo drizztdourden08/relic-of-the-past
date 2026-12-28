@@ -17,15 +17,15 @@ const ChecksRoute = ({ options }: RoutePageProps) => {
   const cards = tracker?.cards ?? NO_CARDS;
   const rows = Number(options.rows);
   const found = useMemo(() => lastChecks(cards, rows), [cards, rows]);
-  const withAreas = options.areas !== false;
-  const least = useMemo(() => leastRoom(rows, withAreas), [rows, withAreas]);
+  const areas = options.areas === false ? NO_AREAS : tracker?.areas ?? NO_AREAS;
+  const least = useMemo(() => leastRoom(rows, areas), [rows, areas]);
   if (!tracker) return null;
 
   return (
     <WholePage least={least}>
       <Box className="stream-checks">
         <CountBar taken={tracker.taken} total={tracker.total} />
-        {withAreas && <AreaList areas={tracker.areas ?? NO_AREAS} />}
+        {areas.length > 0 && <AreaList areas={areas} />}
         {found.length > 0 && <LastChecks found={found} />}
       </Box>
     </WholePage>

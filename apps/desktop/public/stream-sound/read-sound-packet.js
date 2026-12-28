@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind logic */
 import { AUDIO_KIND, BYTES_PER_SAMPLE_FRAME, HEADER_AT, HEADER_BYTES } from './sound-page.constants.js';
 
 const readSoundPacket = (packet) => {

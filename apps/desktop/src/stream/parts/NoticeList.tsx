@@ -1,7 +1,6 @@
 /* @layer renderer-app @kind component */
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { PlayAreaNotice } from '@app/views/CheckToasts/sub-components/PlayAreaNotice';
-import '@app/views/CheckToasts/CheckToasts.css';
 import { DO_NOTHING, TOAST_STAY_MS } from '../stream.constants';
 import type { NoticeListProps } from '../stream.type';
 import { NoticeContent } from './NoticeContent';

@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind types */
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, ReactNode, RefObject } from 'react';
 import type { FeedMessage, FeedSetup, OptionValue, PictureKind, RouteDef, RouteId, StreamCardContent, StreamNotice, StreamSlices } from '@rotp/stream-views';
 
 type StreamSetup = FeedSetup['setup'];
@@ -66,8 +66,17 @@ interface LeastRoom {
   height: number;
 }
 
+type LeastRoomOf = (room: LeastRoom) => LeastRoom;
+
+type LeastRoomWish = LeastRoom | LeastRoomOf;
+
+interface WholeFit {
+  roomRef: RefObject<HTMLElement | null>;
+  drawnRef: RefObject<HTMLElement | null>;
+}
+
 interface WholePageProps {
-  least: LeastRoom;
+  least: LeastRoomWish;
   children: ReactNode;
 }
 
@@ -81,4 +90,4 @@ interface RouteStageProps {
 
 type RoutePage = ComponentType<RoutePageProps>;
 
-export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, HeldItem, LeastRoom, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, RunTimes, StreamCardProps, StreamSetup, StreamStore, WholePageProps };
+export type { NoticeContentProps, NoticeListProps, SizeCanvasProps, FeedHandlers, FrameShot, HeldItem, LeastRoom, LeastRoomOf, LeastRoomWish, RouteOptions, RoutePage, RoutePageProps, RouteStageProps, RunTimes, StreamCardProps, StreamSetup, StreamStore, WholeFit, WholePageProps };

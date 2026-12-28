@@ -1,9 +1,8 @@
 /* @layer electron-main @kind logic */
 import type { Socket } from 'net';
 import type { Demand, SliceKind, StreamClient } from '@rotp/stream-views';
+import { MEGABIT } from './server.constants';
 import type { Client, Watch } from './server.type';
-
-const MEGABIT = 1_000_000;
 
 const round = (value: number): number => Math.round(value * 10) / 10;
 
@@ -58,7 +57,4 @@ const createClients = (onChange: () => void) => {
   return { add, demand, drop, takeRates, list: (): Client[] => [...all.values()], size: (): number => all.size };
 };
 
-type Clients = ReturnType<typeof createClients>;
-
 export { createClients };
-export type { Clients };

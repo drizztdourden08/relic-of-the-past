@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind constants */
 const HEADER_BYTES = 24;
 
 const AUDIO_KIND = 2;

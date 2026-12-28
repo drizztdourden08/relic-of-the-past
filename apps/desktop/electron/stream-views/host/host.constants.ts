@@ -5,4 +5,6 @@ const KEY_BYTES = 16;
 
 const SPRITE_FOLDER = /^(?!\.)[^\\/:*?"<>|\0]+$/;
 
-export { KEY_BYTES, LOOPBACK_ADDRESS, SPRITE_FOLDER };
+const SETTINGS_PATH = ['config', 'stream-views.json'] as const;
+
+export { KEY_BYTES, LOOPBACK_ADDRESS, SETTINGS_PATH, SPRITE_FOLDER };

@@ -25,4 +25,12 @@ interface SoundTap {
   detach: () => void;
 }
 
-export type { SoundFeed, SoundFeedDeps, SoundTap, SoundWant, TapSource };
+interface FeedState {
+  want: SoundWant;
+  tap: SoundTap | null;
+  attaching: AudioContext | null;
+  retry: ReturnType<typeof setTimeout> | null;
+  isStopped: boolean;
+}
+
+export type { FeedState, SoundFeed, SoundFeedDeps, SoundTap, SoundWant, TapSource };

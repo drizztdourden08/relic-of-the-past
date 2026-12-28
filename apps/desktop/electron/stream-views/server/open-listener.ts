@@ -5,9 +5,7 @@ import { createAcceptSocket } from './accept-socket';
 import { createAnswerRequest } from './answer-request';
 import { LISTEN_REFUSALS } from './server.constants';
 import type { ListenerState } from './server.type';
-import type { ListenerScope, ServerState } from './server-state.type';
-
-interface ListenerPlan { address: string; port: number; scope: ListenerScope; onState: () => void }
+import type { ListenerPlan, ServerState } from './server-state.type';
 
 const openListener = ({ address, port, scope, onState }: ListenerPlan, serverState: ServerState) => {
   const sockets = new Set<Socket>();
@@ -38,7 +36,4 @@ const openListener = ({ address, port, scope, onState }: ListenerPlan, serverSta
   return { address, state, close };
 };
 
-type Listener = ReturnType<typeof openListener>;
-
 export { openListener };
-export type { Listener };

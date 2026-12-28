@@ -1,15 +1,7 @@
 /* @layer electron-main @kind logic */
 import { STREAM_ROUTES } from '@rotp/stream-views';
-import type { RouteId, RouteStatus, ServerFault, ServerStatus, StreamClient } from '@rotp/stream-views';
-import type { Listener } from './open-listener';
-import type { ServerConfig } from './server.type';
-
-interface StatusParts {
-  config: ServerConfig;
-  loopback: Listener;
-  network: ReadonlyMap<string, Listener>;
-  clients: readonly StreamClient[];
-}
+import type { RouteId, RouteStatus, ServerFault, ServerStatus } from '@rotp/stream-views';
+import type { Listener, StatusParts } from './server-state.type';
 
 const faultOf = ({ state }: Listener): ServerFault | null => {
   if (state.refused === null) return null;

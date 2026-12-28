@@ -1,14 +1,14 @@
 /* @layer electron-main @kind logic */
 import {
-  BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, STREAM_ROUTES, isRecord, readAudioHeader, readBinaryKind, readFrameHeader,
+  BINARY_HEADER_BYTES, BINARY_KIND, BYTES_PER_PIXEL, isRecord, readAudioHeader, readBinaryKind, readFrameHeader,
 } from '@rotp/stream-views';
 import type { Demand, PictureKind, SliceKind } from '@rotp/stream-views';
-import type { Clients } from './create-clients';
 import { createFrameStore } from './create-frame-store';
-import { sendNewest, sendText } from './send-to-client';
+import { sendNewest } from './send-newest';
+import { sendText } from './send-text';
+import { SLICE_KINDS } from './server.constants';
 import type { Client } from './server.type';
-
-const SLICE_KINDS: ReadonlySet<string> = new Set(STREAM_ROUTES.flatMap(({ needs }) => needs));
+import type { Clients } from './server-state.type';
 
 const viewOf = (data: Buffer): DataView => new DataView(data.buffer, data.byteOffset, data.byteLength);
 
@@ -71,7 +71,4 @@ const createFeedStore = (clients: Clients) => {
   return { take, greet, prune, clear, glyphs: (): Buffer | null => kept.glyphs };
 };
 
-type FeedStore = ReturnType<typeof createFeedStore>;
-
 export { createFeedStore };
-export type { FeedStore };

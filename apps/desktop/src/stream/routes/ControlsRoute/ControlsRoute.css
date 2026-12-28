@@ -4,6 +4,10 @@
   scrollbar-gutter: auto;
 }
 
+.stream-whole .key-set__others {
+  display: none;
+}
+
 .stream-whole .controls-widget,
 .stream-whole .controls-stage,
 .stream-whole .compact-input {

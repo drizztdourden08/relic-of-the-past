@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind constants */
 import { DEFAULT_PROGRESS } from '@rotp/game-data';
-import type { Demand, LookFiles, SliceKind } from '@rotp/stream-views';
+import type { RunKind } from '@rotp/game-data';
+import type { Demand, LookFiles, SessionKind, SliceKind } from '@rotp/stream-views';
 import type { NoticeKind } from '@drizztdourden08/brock-randomizer/archipelago';
 
 const SLICE_KINDS: readonly SliceKind[] = [
@@ -38,9 +39,11 @@ const NO_LOOK_FILES: LookFiles = { hero: null, progress: DEFAULT_PROGRESS, pause
 
 const PNG_TYPE = 'image/png';
 
+const KIND_OF_RUN: Readonly<Record<RunKind, SessionKind>> = { normal: 'none', seed: 'local', online: 'online' };
+
 const HIDDEN_NOTICE_KINDS: ReadonlySet<NoticeKind> = new Set<NoticeKind>(['hintOwn', 'hintOther']);
 
 export {
-  AREA_GROUPING, CHECK_NOTICE_KIND, CLOCK_SLACK_MS, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE,
-  SEED_MASK, SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
+  AREA_GROUPING, CHECK_NOTICE_KIND, CLOCK_SLACK_MS, GAME_CANVAS_ID, HIDDEN_NOTICE_KINDS, ITEM_NOTICE_KINDS, KEPT_ROWS, KIND_OF_RUN,
+  LOCATION_SHOWN_MS, MANUAL_PAUSE, NO_DEMAND, NO_FRAMES, NO_LOOK_FILES, PNG_TYPE, SEED_MASK, SHOWN_MS, SLICE_KINDS, SLOW_BEATS,
 };

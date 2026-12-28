@@ -13,7 +13,7 @@ const ControlsRoute = ({ options }: RoutePageProps) => {
   const live = useStreamStore((s) => s.slices.input?.live);
   const setup = useStreamStore((s) => s.slices.mapping?.setup);
   const display = useMemo(() => ({ ...setup, ...live }) as InputDisplay, [setup, live]);
-  const prefs = useMemo(() => ({ ...DEFAULT_PREFS, ...options }) as ControlsPrefs, [options]);
+  const prefs: ControlsPrefs = useMemo(() => ({ ...DEFAULT_PREFS, ...options }), [options]);
   if (!live || !setup) return null;
 
   return (

@@ -1,9 +1,7 @@
 /* @layer renderer-lib @kind logic */
-import type { SessionKind, StreamSlices } from '@rotp/stream-views';
-import type { RunKind } from '@rotp/game-data';
+import type { StreamSlices } from '@rotp/stream-views';
 import { getSessionState, runKindOfSession } from '@app/game/randomizer-client';
-
-const KIND_OF_RUN: Readonly<Record<RunKind, SessionKind>> = { normal: 'none', seed: 'local', online: 'online' };
+import { KIND_OF_RUN } from '../stream-feed.constants';
 
 const readStreamSession = (): StreamSlices['session'] => {
   const state = getSessionState();

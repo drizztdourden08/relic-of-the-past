@@ -5,7 +5,7 @@ import type { InventoryCell } from '../InventoryRoute.type';
 
 const inventoryCells = (held: ReadonlySet<string>): InventoryCell[] =>
   defaultLayout().areas.flatMap(({ rows }) => rows.flat()).flatMap(({ id, tiers }) => {
-    const best = tiers.findLast((tier) => held.has(tier));
+    const best = tiers.filter((tier) => held.has(tier)).at(-1);
     const art = rotpArtOf(best ?? tiers[0] ?? id);
     return art === null ? [] : [{ id, art, isHeld: best !== undefined }];
   });

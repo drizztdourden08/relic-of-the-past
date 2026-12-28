@@ -1,4 +1,5 @@
 /* @layer electron-main @kind types */
+import type { IncomingMessage } from 'http';
 import type { Socket } from 'net';
 import type { ListenRefusal, PeerKind, PublicScene, RouteId, RouteSettings, ServerStatus, SliceKind, SoundReport } from '@rotp/stream-views';
 
@@ -59,8 +60,21 @@ interface Client extends Watch {
   hold: number | null;
 }
 
+interface KeptFrame { raw: Buffer; packed: Buffer | null }
+
+interface ClientFrame { opcode: number; payload: Buffer; rest: Buffer }
+
+type PageTarget = { roots: readonly string[]; relative: string; page: boolean } | { bytes: Buffer; type: string };
+
+interface DevRequest {
+  devServer: string;
+  url: URL;
+  page: boolean;
+  request: IncomingMessage;
+}
+
 interface ListenerState { listening: boolean; refused: ListenRefusal | null }
 
 export type {
-  Answer, Client, ClientOrigin, FeedPort, HostMessage, ListenerState, NetworkAddress, ServerConfig, ServerDeps, ServerMessage, StreamServer, Watch,
+  Answer, Client, ClientFrame, ClientOrigin, DevRequest, FeedPort, HostMessage, KeptFrame, ListenerState, NetworkAddress, PageTarget, ServerConfig, ServerDeps, ServerMessage, StreamServer, Watch,
 };

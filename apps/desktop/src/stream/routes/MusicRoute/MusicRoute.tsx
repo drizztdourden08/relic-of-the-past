@@ -7,7 +7,7 @@ import { SONG_ROOM } from '../../stream.constants';
 
 const MusicRoute = () => {
   const music = useStreamStore((s) => s.slices.music);
-  if (!music || music.title === null) return null;
+  if (typeof music?.title !== 'string') return null;
 
   return (
     <WholePage least={SONG_ROOM}>

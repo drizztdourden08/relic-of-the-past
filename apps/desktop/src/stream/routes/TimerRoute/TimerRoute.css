@@ -12,8 +12,12 @@
   container: stream-timer / size;
 }
 
-.stream-timer__digits {
+.stream-timer__clock {
   grid-column: 1 / -1;
+}
+
+.stream-timer__digits {
+  display: block;
   color: var(--c-text-dim);
   font-size: min(calc(156cqw / var(--stream-digits)), calc((100cqh - var(--stream-rows) * var(--size-24) - var(--size-32)) / 1.1));
   font-weight: var(--weight-semi);
@@ -28,11 +32,8 @@
 }
 
 .stream-timer__small {
-  overflow: hidden;
   color: var(--c-text-dim);
   font-size: var(--text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .stream-timer__state {
@@ -62,7 +63,7 @@
 
 .stream-timer .split-rows__row {
   box-sizing: border-box;
-  block-size: var(--size-24);
+  min-block-size: var(--size-24);
   padding: 0 var(--space-xs);
   align-items: center;
   border-radius: var(--radius-sm);

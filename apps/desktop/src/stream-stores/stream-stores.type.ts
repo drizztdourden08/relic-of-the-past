@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { StoreApi } from 'zustand';
+import type { DeliveryEntry } from '@app/game/delivery-queue';
 
 interface MirroredStore {
   name: string;
@@ -19,4 +20,8 @@ type MirrorGroup = 'look' | 'menus' | 'navigation';
 
 interface PackedSet { set: unknown[] }
 
-export type { MirrorGroup, MirrorParams, MirroredStore, PackedSet };
+interface DeliveryRows { pending: readonly DeliveryEntry[]; delivering: DeliveryEntry | null }
+
+type Stamped = { timestamp: number } | null;
+
+export type { DeliveryRows, MirrorGroup, MirrorParams, MirroredStore, PackedSet, Stamped };

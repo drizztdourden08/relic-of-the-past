@@ -102,6 +102,17 @@ html,
   display: none;
 }
 
+.stream-stage .tracker-card__item-name,
+.stream-stage .tracker-card__check-name,
+.stream-stage .split-rows__name,
+.stream-stage .now-playing__title,
+.stream-stage .now-playing__pack {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .stream-size-canvas {
   position: absolute;
   visibility: hidden;

@@ -1,8 +1,6 @@
 /* @layer shared-config @kind logic */
-import type { OptionValue, RouteOption } from './route.type';
+import type { OptionReaders, OptionValue, RouteOption } from './route.type';
 import { COLOR_SHAPE, NAME_SHAPE, SWITCH_WORDS, TRANSPARENT } from './route-options.constants';
-
-type OptionReaders = { [K in RouteOption['kind']]: (option: Extract<RouteOption, { kind: K }>, text: string) => OptionValue | null };
 
 const numberIn = (text: string, min: number, max: number): number | null => {
   const value = Number(text);

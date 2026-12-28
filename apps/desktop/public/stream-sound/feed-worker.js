@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind entry */
 import { openFeed } from './open-feed.js';
 import { readSoundPacket } from './read-sound-packet.js';
 

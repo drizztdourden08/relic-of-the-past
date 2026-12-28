@@ -3,10 +3,9 @@ import type { PictureSlice } from '@rotp/stream-views';
 import { GAME_VIEW_RESIZED_EVENT } from '@app/hooks/live-aspect.constants';
 import { BUFFER_OVERSAMPLE } from '@app/hooks/use-canvas-fit.constants';
 import type { FrameShot } from '../../../stream.type';
+import type { PictureBuffer } from '../GameRoute.type';
 
-type Buffer = PictureSlice['buffer'];
-
-const bufferFor = ({ width, height }: FrameShot, buffer: Buffer | undefined): Buffer =>
+const bufferFor = ({ width, height }: FrameShot, buffer: PictureBuffer | undefined): PictureBuffer =>
   (buffer && buffer.width > 0 && buffer.width * height === buffer.height * width
     ? buffer
     : { width: width * BUFFER_OVERSAMPLE, height: height * BUFFER_OVERSAMPLE });

@@ -1,6 +1,7 @@
 /* @layer electron-main @kind types */
 import type { WebContents } from 'electron';
 import type { ServerStatus, StreamViewsSettings } from '@rotp/stream-views';
+import type { forkServer } from './fork-server';
 
 interface HostDeps {
   settingsFile: string;
@@ -15,6 +16,10 @@ interface HostDeps {
   log: (message: string, level?: 'info' | 'warn' | 'error') => void;
 }
 
+interface ForkHooks { onStatus: (status: ServerStatus) => void; onExit: () => void }
+
+type ServerChild = ReturnType<typeof forkServer>;
+
 interface FeedRequest { sender: WebContents; spriteFolder: string | null }
 
 interface StreamViewsHost {
@@ -27,4 +32,4 @@ interface StreamViewsHost {
   stop: () => void;
 }
 
-export type { FeedRequest, HostDeps, StreamViewsHost };
+export type { FeedRequest, ForkHooks, HostDeps, ServerChild, StreamViewsHost };

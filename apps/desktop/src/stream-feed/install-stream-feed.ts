@@ -65,7 +65,7 @@ const installStreamFeed = (): void => {
     return;
   }
   installed.done = true;
-  const api: StreamViewsApi | undefined = requireHostApi().streamViews;
+  const { streamViews: api }: { streamViews?: StreamViewsApi } = requireHostApi();
   if (api === undefined) return;
   const seen: { settings: StreamViewsSettings | null; status: ServerStatus | null } = { settings: null, status: null };
   const judge = (): void => {

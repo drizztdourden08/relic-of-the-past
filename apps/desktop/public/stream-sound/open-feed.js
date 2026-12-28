@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind logic */
 import { RETRY_MS } from './sound-page.constants.js';
 
 const openFeed = ({ url, onSetup, onPacket }) => {

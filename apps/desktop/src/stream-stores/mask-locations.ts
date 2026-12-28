@@ -1,7 +1,6 @@
 /* @layer renderer-lib @kind logic */
 import { SCREEN_DISMISS_MS, TRANSITION_DISMISS_MS } from '@app/hooks/hooks.constants';
-
-type Stamped = { timestamp: number } | null;
+import type { Stamped } from './stream-stores.type';
 
 const whileFresh = <T extends Stamped>(entry: T, shownMs: number): T | null =>
   (entry === null || Date.now() - entry.timestamp >= shownMs ? null : entry);

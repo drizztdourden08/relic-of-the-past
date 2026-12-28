@@ -6,8 +6,9 @@ import { createServerRunner } from './create-server-runner';
 import { SPRITE_FOLDER } from './host.constants';
 import type { FeedRequest, HostDeps, StreamViewsHost } from './host.type';
 import { newNetworkKey } from './new-network-key';
+import { readStreamSettings } from './read-stream-settings';
 import { serverConfigOf } from './server-config-of';
-import { readStreamSettings, writeStreamSettings } from './stream-settings-file';
+import { writeStreamSettings } from './write-stream-settings';
 
 const createStreamViewsHost = (deps: HostDeps): StreamViewsHost => {
   const { settingsFile, onSettings } = deps;

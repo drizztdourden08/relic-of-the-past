@@ -1,12 +1,10 @@
 /* @layer electron-main @kind logic */
 import { BINARY_KIND } from '@rotp/stream-views';
 import type { Demand, PictureKind } from '@rotp/stream-views';
-import type { Clients } from './create-clients';
 import { packFrame } from './pack-frame';
-import { sendNewest } from './send-to-client';
-import type { Client } from './server.type';
-
-interface KeptFrame { raw: Buffer; packed: Buffer | null }
+import { sendNewest } from './send-newest';
+import type { Client, KeptFrame } from './server.type';
+import type { Clients } from './server-state.type';
 
 const wants = ({ frames, bare }: Client | Demand, kind: PictureKind): boolean => {
   if (kind === BINARY_KIND.frame) return frames;

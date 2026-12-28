@@ -1,9 +1,7 @@
 /* @layer electron-main @kind logic */
 import { GLYPH_SHEET_PATH, SPRITES_PATH_PREFIX, routeByPath, sceneIdOfPath } from '@rotp/stream-views';
 import { PAGE_FILE, SAFE_RELATIVE_PATH, SOUND_PAGE_FILE, SPRITE_FILE, STATIC_PREFIXES } from './server.constants';
-import type { ServerConfig } from './server.type';
-
-type PageTarget = { roots: readonly string[]; relative: string; page: boolean } | { bytes: Buffer; type: string };
+import type { PageTarget, ServerConfig } from './server.type';
 
 const pageFileFor = (path: string, { routes, scenes }: ServerConfig): string | null => {
   const route = routeByPath(path);
@@ -33,4 +31,3 @@ const pageTargetOf = (path: string, config: ServerConfig, glyphs: Buffer | null)
 };
 
 export { pageTargetOf };
-export type { PageTarget };

@@ -1,7 +1,6 @@
 /* @layer shared-run @kind constants */
 const FRAMES_PER_SECOND = 60.0988;
 
-
 const MS_PER_SECOND = 1000;
 
 const SECONDS_PER_MINUTE = 60;

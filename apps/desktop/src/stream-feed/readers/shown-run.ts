@@ -1,14 +1,12 @@
 /* @layer renderer-lib @kind logic */
-import type { RunContext } from '@rotp/game-data';
 import { getSessionState, namedPlacementView, runKindOfSession } from '@app/game/randomizer-client';
 import { streamerModeOn } from '@app/hooks/streamer-mode-on';
 import { gameI18n } from '@app/shell/game-locale';
+import type { HeldRun } from '../stream-feed.type';
 
-type SessionNow = ReturnType<typeof getSessionState>;
+const held: HeldRun = { state: null, streaming: false, run: {} };
 
-const held: { state: SessionNow | null; streaming: boolean; run: RunContext } = { state: null, streaming: false, run: {} };
-
-const shownRun = (): RunContext => {
+const shownRun = (): HeldRun['run'] => {
   const state = getSessionState();
   const streaming = streamerModeOn();
   if (held.state === state && held.streaming === streaming) return held.run;

@@ -25,6 +25,16 @@ const ONE_SOURCE_FACADE = {
   },
 };
 
+const BROWSER_NAMES = ['AudioContext', 'AudioWorkletNode', 'MessageChannel', 'URLSearchParams', 'WebSocket', 'Worker', 'document', 'self', 'window'];
+
+const WORKLET_NAMES = ['AudioWorkletProcessor', 'currentFrame', 'registerProcessor', 'sampleRate'];
+
+const namesOf = (names) => ({ languageOptions: { globals: Object.fromEntries(names.map((name) => [name, 'readonly'])) } });
+
+const SOUND_PAGE = { files: ['apps/desktop/public/stream-sound/*.js'], ...namesOf(BROWSER_NAMES) };
+
+const SOUND_WORKLETS = { files: ['apps/desktop/public/stream-sound/*-worklet.js'], ...namesOf(WORKLET_NAMES) };
+
 const rotpExtension = {
   id: 'rotp',
   description: 'Relic of the Past: the dataset facade, the primitives tiers and the HUD inline styles',
@@ -145,7 +155,7 @@ const rotpExtension = {
         'packages/input-mapping/src/runtime/scheme-runtime/rebuild-scheme-bindings.ts',
       ],
     },
-    configs: [ONE_SOURCE_FACADE],
+    configs: [ONE_SOURCE_FACADE, SOUND_PAGE, SOUND_WORKLETS],
   },
 };
 

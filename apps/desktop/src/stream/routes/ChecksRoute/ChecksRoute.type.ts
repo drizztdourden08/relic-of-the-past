@@ -17,8 +17,20 @@ interface AreaListProps {
   areas: readonly TrackerArea[];
 }
 
+interface AreaPlan {
+  columns: number;
+  rows: number;
+}
+
+interface AreaPlanArgs {
+  count: number;
+  needs: number;
+  width: number;
+  height: number;
+}
+
 interface LastChecksProps {
   found: readonly FoundCheck[];
 }
 
-export type { AreaListProps, CountBarProps, FoundCheck, LastChecksProps };
+export type { AreaListProps, AreaPlan, AreaPlanArgs, CountBarProps, FoundCheck, LastChecksProps };

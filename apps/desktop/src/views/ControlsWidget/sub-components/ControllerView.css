@@ -15,6 +15,4 @@
 
 .controls-stage__named {
   display: flex;
-  inline-size: calc(860 * var(--size-1));
-  block-size: calc(600 * var(--size-1));
 }

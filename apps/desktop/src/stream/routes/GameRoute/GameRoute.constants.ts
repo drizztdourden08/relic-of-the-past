@@ -27,7 +27,7 @@ const FEED_GLOW_SOURCE: GlowSource = {
 
 const FEED_SHADOW_SOURCE: ShadowSource = {
   viewport,
-  loadProject: async () => project(),
+  loadProject: () => Promise.resolve(project()),
   watchProject: (set) => useStreamStore.subscribe((state, before) => {
     if (state.slices.picture?.shadowProject === before.slices.picture?.shadowProject) return;
     watched.changed = true;

@@ -1,3 +1,4 @@
+/* @layer renderer-app @kind entry */
 const FULL_SCALE = 32767;
 
 const CHANNELS = 2;

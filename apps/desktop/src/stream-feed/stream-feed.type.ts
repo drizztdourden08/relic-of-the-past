@@ -1,6 +1,10 @@
 /* @layer renderer-lib @kind types */
 import type { SharedStore } from '@drizztdourden08/brock-react';
-import type { Demand, SliceKind, StreamSlices, StreamViewsSettings } from '@rotp/stream-views';
+import type { RunContext } from '@rotp/game-data';
+import type { RunRecord, SeedCardFacts } from '@rotp/run-record';
+import type { Demand, SliceKind, StreamSlices, StreamViewsSettings, TrackerArea } from '@rotp/stream-views';
+import type { getSessionState } from '@app/game/randomizer-client';
+import type { CardFace } from '@app/views/RunCardDialog/RunCardDialog.type';
 
 type Stop = () => void;
 
@@ -13,9 +17,7 @@ interface Pulse {
   slow: Watch;
 }
 
-interface FeedPort {
-  postMessage: (message: unknown, transfer?: Transferable[]) => void;
-}
+type FeedPort = Pick<MessagePort, 'postMessage'>;
 
 interface SliceSender {
   send: <K extends SliceKind>(kind: K, slice: StreamSlices[K]) => void;
@@ -58,7 +60,21 @@ interface FeedLink {
   sound: SoundSettings;
 }
 
+interface CardParts {
+  run: RunRecord | null;
+  seed: SeedCardFacts | null;
+  face: CardFace;
+}
+
+interface HeldRun {
+  state: ReturnType<typeof getSessionState> | null;
+  streaming: boolean;
+  run: RunContext;
+}
+
+interface CountedArea extends TrackerArea { latest: number }
+
 export type {
-  Book, BookAttach, BookEdit, FeedLink, FeedPort, FrameTap, FrameWish, Pulse, SliceSender, SliceSources, SoundSettings, Stop,
+  Book, BookAttach, BookEdit, CardParts, CountedArea, FeedLink, FeedPort, FrameTap, FrameWish, HeldRun, Pulse, SliceSender, SliceSources, SoundSettings, Stop,
   StreamFeedDeps, StreamFeedRun, Watch,
 };

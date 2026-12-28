@@ -2,9 +2,8 @@
 import { readJsonFile } from '@drizztdourden08/brock-electron/main';
 import type { HandlerGroup, MainContext } from '@drizztdourden08/brock-electron/main';
 import { loadStreamViewsHost } from '../stream-views/host/load-stream-views-host';
+import { SETTINGS_PATH } from '../stream-views/host/host.constants';
 import type { StreamViewsHost } from '../stream-views/host/host.type';
-
-const SETTINGS_PATH = ['config', 'stream-views.json'] as const;
 
 const register = (ctx: MainContext): void => {
   const settingsFile = ctx.paths.data(...SETTINGS_PATH);
@@ -14,8 +13,8 @@ const register = (ctx: MainContext): void => {
   ctx.handle('streamViews:getSettings', async () => host().getSettings());
   ctx.handle('streamViews:saveSettings', async (_event, settings) => host().saveSettings(settings));
   ctx.handle('streamViews:newKey', async () => host().newKey());
-  ctx.handle('streamViews:status', async () => host().status());
-  ctx.handle('streamViews:connectFeed', async ({ sender }, { spriteFolder }) => host().connectFeed({ sender, spriteFolder }));
+  ctx.handle('streamViews:status', () => Promise.resolve(host().status()));
+  ctx.handle('streamViews:connectFeed', ({ sender }, { spriteFolder }) => Promise.resolve(host().connectFeed({ sender, spriteFolder })));
 
   void readJsonFile<{ enabled?: unknown } | null>(settingsFile, null)
     .then((saved) => (saved?.enabled === true ? host().start() : undefined))
