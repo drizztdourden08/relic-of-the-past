@@ -12,10 +12,10 @@ const dress = async (files: FileStore, { romFile, pictures, turn }: DressRequest
   const dressed = `${dressedStemOf(romFile)} ${turn}).sfc`;
   const replaced = new Map(pictures.map(({ name, bytes }) => [name, bytes]));
   await files.remove(spriteDir(dressed));
-  for (const name of names) {
+  await Promise.all([...names].map(async (name) => {
     const bytes = replaced.get(name) ?? await files.readBytes(`${spriteDir(romFile)}/${name}`);
     if (bytes) await files.writeBytes(`${spriteDir(dressed)}/${name}`, bytes);
-  }
+  }));
   await undress(files, romFile, dressed);
   return dressed;
 };

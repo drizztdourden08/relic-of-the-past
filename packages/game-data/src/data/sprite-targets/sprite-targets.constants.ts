@@ -18,7 +18,7 @@ import { personTarget } from './person-target';
 import type { SpriteTargetRecord } from './types';
 
 const SPRITE_TARGETS: readonly SpriteTargetRecord[] = [
-  ...[AGAHNIM, UNCLE, PRIEST, SAHASRAHLA, SICK_KID, FORTUNE_TELLER, WITCH, BLACKSMITHS].map(personTarget),
+  ...[UNCLE, PRIEST, SAHASRAHLA, SICK_KID, FORTUNE_TELLER, WITCH, BLACKSMITHS, AGAHNIM].map(personTarget),
   ...[...WEAPON_ITEMS, ...MAGIC_ITEMS, ...TOOL_ITEMS, ...GEAR_ITEMS, ...DUNGEON_ITEMS, ...PICKUP_ITEMS].map(itemTarget),
 ];
 
