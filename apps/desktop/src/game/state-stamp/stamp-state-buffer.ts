@@ -2,6 +2,7 @@
 import { requireHostApi } from '@drizztdourden08/brock-react';
 import { CURRENT_STATE_FORMAT, appendStamp, readSnapshotBytes, readStamp, stateStampState, STAMP_VERSION, UNKNOWN_APP_VERSION } from '@rotp/game-core';
 import { log } from '../../log-bus';
+import { runStamp } from '../run';
 
 const appVersion = async (): Promise<string> => {
   stateStampState.cachedVersion ??= await Promise.resolve()
@@ -25,12 +26,14 @@ const stampStateBuffer = async (data: ArrayBuffer): Promise<ArrayBuffer> => {
   if (produced !== CURRENT_STATE_FORMAT.totalBytes) reportDriftOncePerSession(produced);
 
   const dialog = readStamp(data)?.dialog;
+  const run = runStamp();
   return appendStamp(data, {
     v: STAMP_VERSION,
     app: await appVersion(),
     formatId: CURRENT_STATE_FORMAT.id,
     at: Date.now(),
     ...(dialog ? { dialog } : {}),
+    ...(run ? { run } : {}),
   });
 };
 

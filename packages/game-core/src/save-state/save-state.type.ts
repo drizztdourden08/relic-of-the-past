@@ -1,4 +1,6 @@
 /* @layer shared-game @kind types */
+import type { StateStampRun } from '@rotp/run-record';
+
 interface KnownFormat {
   id: string;
   since: string;
@@ -11,6 +13,7 @@ interface StateStamp {
   formatId: string;
   at: number;
   dialog?: string;
+  run?: StateStampRun;
 }
 
 type Loadability =

@@ -3,6 +3,7 @@ import { STEP_IDS } from '../../ProfileCreateWizard.constants';
 import { ModuleStep } from '../ModuleStep';
 import { ProfileStep } from '../ProfileStep';
 import { ReviewStep } from '../ReviewStep';
+import { TimerStep } from '../TimerStep';
 import type { StepBodyProps } from './StepBody.type';
 
 const StepBody = (props: StepBodyProps) => {
@@ -12,6 +13,8 @@ const StepBody = (props: StepBodyProps) => {
   switch (wizard.current.id) {
     case STEP_IDS.profile:
       return <ProfileStep values={values} update={update} readyRoms={readyRoms} languages={languages} msuPacks={msuPacks} />;
+    case STEP_IDS.timer:
+      return <TimerStep values={values} update={update} />;
     case STEP_IDS.review:
       return <ReviewStep wizard={wizard} languages={languages} />;
     default:

@@ -1,6 +1,7 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
 #include "gba_alttp.h"
+#include "run_clock.h"
 #include "sprite_art_slots.h"
 
 // ─── Transition Settled Events ───
@@ -80,6 +81,9 @@ void GameHook_ModuleFrameEnd(void) {
   GameHook_SpriteArtFrameEnd();
   // A frame in which no cast member of a sprite pack drew drops the old tags (sprite_replace.c).
   GameHook_ReplaceFrameEnd();
+  // The run clock (run_clock.c), under the host's own switch: reads only, and ahead of the
+  // watcher below so an event of a file's first frame already has a file to belong to.
+  RunClock_FrameEnd();
   // The event ledger's watcher (events/event_watch.c), under its own gate
   // (kFeatures5_EventLedger): edges on the game's own bytes, no host call.
   GameHook_EventWatchFrameEnd();
