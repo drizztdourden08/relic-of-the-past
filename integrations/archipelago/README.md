@@ -114,6 +114,13 @@ writes a choice whose value is the word `random` as its id, because Archipelago 
 its own "roll one" keyword; the package maps the id back to `random`. Two rows exist
 only for the package: `seed_text` (the profile seed) and `pre_rolled` (a dict, written by the app).
 
+Every option of the app is in this file. A randomizer change must work the same in a local seed, in
+an Archipelago room and in an Archipelia room, so no option is held back. An option that draws
+something from the seed (`flute_dig_spot`, `digging_game_shuffle`) needs no Python: its value and
+`seed_text` go out in the slot data as `options` and `seed`, and the app draws the result from them
+with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). When a row is added
+or changed, raise `AP_WORLD_VERSION`: the app refuses slot data of another world version.
+
 ### game.json
 
 The game name, the world version and the key of the goal event (`goalEvent`, a key of
