@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
 import { MAX_EXPANDED_NODES, worstCaseNodeCount } from '@rotp/hud';
-import { siteOf, walkNodes } from '../node-edits';
+import { embeddedOf, siteOf, walkNodes } from '../node-edits';
 import { moveAll } from './move-all';
 import type { HudContainer, HudLayout, HudNode, HudPlace } from '@rotp/hud';
 import type { Stop } from './drop-intent.type';
@@ -8,8 +8,7 @@ import type { Stop } from './drop-intent.type';
 const subtreeIds = (doc: HudLayout, node: HudNode): Set<string> =>
   new Set(walkNodes({ ...doc, screen: node as HudContainer }).map((site) => site.node.id));
 
-const isEmbedHost = (node: HudNode): boolean =>
-  node.kind === 'element' && (node.element.type === 'repeat' || node.element.type === 'switch');
+const isEmbedHost = (node: HudNode): boolean => embeddedOf(node).length > 0;
 
 const sourceStop = (doc: HudLayout, id: string, parentId: string): Stop | null => {
   const site = siteOf(doc, id);

@@ -9,7 +9,8 @@ const settlePath = (
 ): string[] => {
   const shown = shownPages(pages, landing.numbers);
   const last = landing.visited[pathKey(above)];
-  const page = shown.find(({ id }) => id === wanted[0]) ?? shown.find(({ id }) => id === last) ?? shown[0];
+  const tabs = shown.filter(({ tab }) => tab !== false);
+  const page = shown.find(({ id }) => id === wanted[0]) ?? tabs.find(({ id }) => id === last) ?? tabs[0] ?? shown[0];
   if (!page) return [...above];
   const rest = page.id === wanted[0] ? wanted.slice(1) : [];
   return settlePath(page.pages, rest, landing, [...above, page.id]);

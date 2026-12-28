@@ -19,6 +19,11 @@ type HudAction =
   | { do: 'wear' }
   | { do: 'use' }
   | { do: 'step-sort'; list: string }
+  | { do: 'open-panel'; panel: string }
+  | { do: 'toggle-panel'; panel: string }
+  | { do: 'close-panel'; panel?: string }
+  | { do: 'step-panel'; by: 1 | -1 }
+  | { do: 'choose' }
   | { do: 'save' }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }

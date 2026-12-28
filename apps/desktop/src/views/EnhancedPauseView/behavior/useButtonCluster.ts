@@ -21,8 +21,8 @@ const useButtonCluster = (scale: number, view: Size): ButtonCluster => {
     [nodeVitals, slotCount, slots.scope],
   );
   const ctx = useMemo(
-    () => ({ hearts, filledSlots: slots.filledSlots, scope: dataScope }),
-    [dataScope, hearts, slots.filledSlots],
+    () => ({ hearts, filledSlots: slots.filledSlots, controls: slots.controls, scope: dataScope }),
+    [dataScope, hearts, slots.controls, slots.filledSlots],
   );
   const placed = usePlacedLayout(layout, view, ctx);
   const content = useMemo(

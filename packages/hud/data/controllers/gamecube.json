@@ -1,0 +1,16 @@
+{
+  "id": "gamecube",
+  "face": [
+    { "at": "NORTH", "x": 0.95, "y": 0, "size": 0.95 },
+    { "at": "WEST", "x": 0.1, "y": 2.15, "size": 0.85 },
+    { "at": "EAST", "x": 2.35, "y": 0.95, "size": 0.95 },
+    { "at": "SOUTH", "x": 1.15, "y": 1.35, "size": 1.4 }
+  ],
+  "dpad": [
+    { "at": "DPAD_UP", "x": 1, "y": 0.1, "size": 0.9 },
+    { "at": "DPAD_LEFT", "x": 0.1, "y": 1, "size": 0.9 },
+    { "at": "DPAD_RIGHT", "x": 1.9, "y": 1, "size": 0.9 },
+    { "at": "DPAD_DOWN", "x": 1, "y": 1.9, "size": 0.9 }
+  ],
+  "more": ["LEFT_TRIGGER", "RIGHT_TRIGGER", "RIGHT_SHOULDER", "START"]
+}

@@ -9,4 +9,9 @@ interface EnterExitFieldProps {
   insideRepeat?: boolean;
 }
 
-export type { EnterExitFieldProps };
+interface SlideFieldsProps extends Pick<EnterExitFieldProps, 'insideRepeat' | 'scope'> {
+  value: HudEnterExitTransition;
+  onChange: (patch: Partial<HudEnterExitTransition>) => void;
+}
+
+export type { EnterExitFieldProps, SlideFieldsProps };

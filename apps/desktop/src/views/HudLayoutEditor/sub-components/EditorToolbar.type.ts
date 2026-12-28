@@ -12,6 +12,7 @@ interface EditorToolbarProps {
   targetLabel: string;
   parts?: HudLayout['parts'];
   openPart?: string | null;
+  inMenu: boolean;
 }
 
 export type { EditorToolbarProps };

@@ -3,10 +3,10 @@ import type { HudListName } from '../types/hud-interact';
 
 interface HudMenuEntry {
   id: string;
-  pairOf?: string;
   numbers: Record<string, number>;
   texts: Record<string, string>;
   apart?: boolean;
+  list?: HudListName;
 }
 
 interface HudMenuData {

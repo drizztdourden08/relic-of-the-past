@@ -2,7 +2,7 @@
 import { ISSUE } from './issue-texts';
 import { checkKeys } from './validate-box';
 import { glyphSpec, slotSpec, spriteSpec } from './validate-art-nodes';
-import { repeatSpec, switchSpec } from './validate-dynamic-node';
+import { controlsSpec, repeatSpec, switchSpec } from './validate-dynamic-node';
 import { shapeSpec } from './validate-shape-node';
 import { countdownSpec } from './validate-countdown-node';
 import { buttonSpec } from './validate-button-node';
@@ -28,6 +28,8 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   hero: menuPartSpec('hero'),
   snapshot: menuPartSpec('snapshot'),
   controller: menuPartSpec('controller'),
+  controls: controlsSpec,
+  rupee: menuPartSpec('rupee'),
   part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 

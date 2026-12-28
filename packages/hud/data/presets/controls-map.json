@@ -1,0 +1,247 @@
+{
+  "kind": "element",
+  "id": "controls",
+  "element": {
+    "type": "controls",
+    "box": 13,
+    "step": 11,
+    "gap": 4,
+    "arrange": "pad",
+    "hide": "none",
+    "perRow": 8,
+    "button": {
+      "kind": "container",
+      "id": "control",
+      "layout": "grid",
+      "columns": [
+        {
+          "px": 13
+        }
+      ],
+      "rows": [
+        {
+          "px": 13
+        }
+      ],
+      "justifyItems": "start",
+      "alignItems": "start",
+      "size": {
+        "w": {
+          "px": 13
+        },
+        "h": {
+          "px": 13
+        }
+      },
+      "children": [
+        {
+          "kind": "element",
+          "id": "control-plate",
+          "element": {
+            "type": "spacer"
+          },
+          "size": {
+            "w": {
+              "px": 11
+            },
+            "h": {
+              "px": 11
+            }
+          },
+          "margin": {
+            "left": 2,
+            "top": 2
+          },
+          "style": {
+            "background": "rgba(0, 0, 0, 0.35)",
+            "border": {
+              "width": 0.5,
+              "color": "rgba(255, 255, 255, 0.45)"
+            },
+            "radius": 999
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "states": [
+            {
+              "if": "focus_slot == slot or picked_slot == slot",
+              "style": {
+                "background": "rgba(245, 238, 140, 0.18)",
+                "border": {
+                  "width": 0.8,
+                  "color": "#f5ee8c"
+                }
+              }
+            },
+            {
+              "if": "pressed == 1 or focused == 1",
+              "style": {
+                "background": "rgba(245, 238, 140, 0.4)",
+                "border": {
+                  "width": 0.9,
+                  "color": "#ffffff"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "id": "control-item",
+          "element": {
+            "type": "slot",
+            "index": {
+              "from": "data",
+              "expr": "slot"
+            }
+          },
+          "size": {
+            "w": {
+              "px": 8
+            },
+            "h": {
+              "px": 8
+            }
+          },
+          "margin": {
+            "left": 3.5,
+            "top": 3.5
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          }
+        },
+        {
+          "kind": "element",
+          "id": "control-letter",
+          "element": {
+            "type": "glyph",
+            "slot": {
+              "from": "data",
+              "expr": "slot"
+            }
+          },
+          "size": {
+            "w": {
+              "px": 6
+            },
+            "h": {
+              "px": 6
+            }
+          },
+          "margin": {
+            "left": 0,
+            "top": 0
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "states": [
+            {
+              "if": "filled == 0",
+              "opacity": 0.45
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "id": "control-count",
+          "element": {
+            "type": "text",
+            "value": {
+              "from": "data",
+              "expr": "amount"
+            },
+            "face": {
+              "from": "font",
+              "family": "sans",
+              "size": 4.5,
+              "weight": 600
+            },
+            "color": "#ffffff",
+            "stroke": {
+              "width": 0.6,
+              "color": "rgba(0, 0, 0, 0.8)"
+            }
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "justifySelf": "end",
+          "alignSelf": "end",
+          "visible": {
+            "from": "data",
+            "expr": "has_amount == 1 and filled == 1"
+          }
+        },
+        {
+          "kind": "element",
+          "id": "control-word",
+          "element": {
+            "type": "text",
+            "value": {
+              "words": {
+                "en": "Action",
+                "de": "Aktion",
+                "es": "Acción",
+                "fr": "Action",
+                "it": "Azione",
+                "ja": "行動",
+                "nl": "Actie",
+                "pl": "Akcja",
+                "pt": "Ação",
+                "sv": "Agera"
+              }
+            },
+            "face": {
+              "from": "font",
+              "family": "sans",
+              "size": 3.5,
+              "weight": 600
+            },
+            "color": "#ffffff",
+            "align": "center"
+          },
+          "place": {
+            "column": 1,
+            "row": 1
+          },
+          "justifySelf": "center",
+          "alignSelf": "center",
+          "margin": {
+            "left": 2,
+            "top": 2
+          },
+          "max": {
+            "w": 10
+          },
+          "visible": {
+            "from": "data",
+            "expr": "action == 1"
+          }
+        }
+      ],
+      "focus": {
+        "when": "carrying == 1 and action == 0",
+        "presses": [
+          {
+            "on": "confirm",
+            "act": {
+              "do": "assign",
+              "slot": {
+                "from": "data",
+                "expr": "slot"
+              }
+            },
+            "when": "carrying == 1"
+          }
+        ]
+      }
+    }
+  }
+}

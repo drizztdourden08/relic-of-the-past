@@ -111,12 +111,13 @@ static int LiveTier(int family) {
   }
 }
 
+// The host_menu_gear.c kind of each family; -1 where that file keeps none.
+static const int8 kOwnedKinds[PROGRESSIVE_FAMILY_COUNT] = {0, 1, 4, 2, 3, -1};
+
 static int CurrentTier(int family) {
   int live = LiveTier(family);
-  int kind = family == 0 ? 0 : family == 1 ? 1
-                           : family == 3   ? 2
-                                           : -1;
-  if (family == 4) return live != 0 && g_ram[SRM_GEAR_OWNED + 3] ? 2 : live;
+  int kind = kOwnedKinds[family];
+  if (family == 4) return live != 0 && g_ram[SRM_GEAR_OWNED + kind] ? 2 : live;
   if (kind < 0 || !GrantSeamOpen()) return live;
   int owned = g_ram[SRM_GEAR_OWNED + kind];
   return owned > live ? owned : live;

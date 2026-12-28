@@ -1,13 +1,16 @@
 /* @layer renderer-hud @kind logic */
 import type { CSSProperties } from 'react';
-import type { HudBoxStyle } from '@rotp/hud';
+import type { HudNode } from '@rotp/hud';
 import { filterCss } from './filter-css';
 import type { StyleScope } from './hud-node-style.type';
+import { plateStyle } from './plate-style';
 import { styleToCss } from './style-to-css';
 
-const resolveNodeStyle = (style: HudBoxStyle | undefined, scope: StyleScope, unit = 1): CSSProperties => {
-  const css = styleToCss(style, scope, unit);
-  const filter = filterCss(style, scope);
+const resolveNodeStyle = (
+  node: HudNode, scope: StyleScope, units: { plate: number; art: number },
+): CSSProperties => {
+  const css = styleToCss(plateStyle(node), scope, units.plate);
+  const filter = filterCss(node, scope, units.art);
   return filter ? { ...css, filter } : css;
 };
 

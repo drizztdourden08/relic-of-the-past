@@ -197,6 +197,7 @@ uint8 GameHook_OverrideNpcGrantItem(uint8 item) {
     // A boss's heart container performs its own unfreeze from the receipt cleanup's id-specific
     // branch, which stops matching the moment this table substitutes the id (boss_receipt_gate.c).
     GameHook_MarkSubstitutedBossHeart(item);
+    GameHook_OweScriptedPay();
     // A virtual id (upgrade, progressive or prize crystal) resolves at this last moment
     // before the receive flow. The two resolvers own disjoint id spans and each passes a
     // foreign id straight through, so composing them handles either family in one line.

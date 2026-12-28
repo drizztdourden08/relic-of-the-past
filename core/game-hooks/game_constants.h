@@ -12,6 +12,8 @@
 #define MODULE_PRE_DUNGEON 6   // Module_PreDungeon: entrance load, the room comes up under force blank
 #define MODULE_DUNGEON 7   // indoor gameplay (house / cave / palace)
 #define MODULE_OVERWORLD 9   // outdoor gameplay
+#define OVERWORLD_SUB_SCROLL_RUNS 6  // Overworld_RunScrollTransition: the camera moves to the next area
+#define OVERWORLD_SUB_SCROLL_LAST 8  // Overworld_FinalizeEntryOntoScreen: the last step of a screen change
 #define MODULE_MENU 14  // text / inventory / map overlay
 #define MENU_SUB_WORLD_MAP 7  // Messaging_OverworldMap: the overworld map the player opens outdoors
 #define MENU_SUB_FLUTE_MAP 10  // Module0E_0A_FluteMenu: the same map picture, opened by the flute to pick a landing spot
@@ -30,6 +32,7 @@
 #define MODULE_TRIFORCE_SCENE 25  // Module19: fades out, then stands the player in a special area
 #define MODULE_BOSS_VICTORY_CRYSTAL 22  // Module16: the crystal flavour of 19
 #define MODULE_SAVE_AND_QUIT 23  // Module17: the room fading out under the menu's choice
+#define MODULE_CREDITS 26  // Module1A_Credits: the ending
 #define MODULE_GAME_OVER 18  // Module12_GameOver: the fall, the red fill, the GAME OVER letters, the save
                                     // menu and the revival fairy, drawn over the interrupted play
 #define GAME_OVER_SUB_IRIS_WIPE 3  // kModule_Death: the circle closing on the player

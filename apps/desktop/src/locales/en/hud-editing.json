@@ -180,6 +180,8 @@
   "toolbar.snapshot.hint": "The game as it was when the menu opened.",
   "toolbar.controller": "Controller",
   "toolbar.controller.hint": "The controller or keyboard in use, drawn.",
+  "toolbar.controls": "Controller buttons",
+  "toolbar.rupee": "Rupee",
   "node.container": "container",
   "summary.image": "image",
   "summary.linear": "linear",

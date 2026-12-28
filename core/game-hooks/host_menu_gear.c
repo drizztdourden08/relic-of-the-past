@@ -17,7 +17,9 @@ enum {
   kGearKind_Shield = 1,
   kGearKind_Mail = 2,
   kGearKind_Arrows = 3,
-  kGearKind_Count = 4,
+  kGearKind_Gloves = 4,
+  kGearKind_Boomerang = 5,
+  kGearKind_Count = 6,
 };
 
 _Static_assert(SRM_GEAR_OWNED_COUNT == kGearKind_Count, "one owned byte per gear kind");
@@ -27,7 +29,32 @@ enum {
   kMaxShieldTier = 3,  // 0 = none, 1-3
   kMaxMailTier = 2,    // 0-2, the three outfits
   kMaxArrowType = 1,   // 0 = plain, 1 = silver. A TYPE, not a rank
+  kMaxGlovesTier = 2,  // 0 = none, 1-2
+  kMaxBoomerang = 2,   // 0 = none, 1 = blue, 2 = red
 };
+
+// Gloves and the boomerang are swapped, never taken off: with none held there is nothing to
+// swap, and tier 0 would take the item away. Returns false when the write was declined.
+static bool SwapHeld(uint8 *held, int tier, int max) {
+  if (*held == 0)
+    return false;
+  *held = (uint8)clampi(tier, 1, max);
+  return true;
+}
+
+// In a seed the two boomerangs are items of their own (shared_slots.c): only one the player found
+// can be taken in hand.
+static bool SwapBoomerang(int tier) {
+  if (GrantSeamOpen())
+    return GameHook_SetSharedSlot(kHudItem_Boomerang, clampi(tier, 1, kMaxBoomerang));
+  return SwapHeld(&link_item_boomerang, tier, kMaxBoomerang);
+}
+
+static uint8 BestBoomerang(void) {
+  if (GrantSeamOpen() && (GameHook_SharedSlotsHeld() & kShared_RedBoomerang) != 0)
+    return kMaxBoomerang;
+  return link_item_boomerang <= kMaxBoomerang ? link_item_boomerang : 0;
+}
 
 // The launcher register encodes TWO facts in one byte, which is why it cannot be written the way the
 // three tier fields are:
@@ -65,6 +92,8 @@ static uint8 WornGear(int kind) {
     case kGearKind_Shield: return link_shield_type <= kMaxShieldTier ? link_shield_type : 0;
     case kGearKind_Mail: return link_armor <= kMaxMailTier ? link_armor : 0;
     case kGearKind_Arrows: return link_item_bow == 3 || link_item_bow == 4 ? 1 : 0;
+    case kGearKind_Gloves: return link_item_gloves <= kMaxGlovesTier ? link_item_gloves : 0;
+    case kGearKind_Boomerang: return BestBoomerang();
     default: return 0;
   }
 }
@@ -114,6 +143,14 @@ void WasmHostSetGear(int kind, int tier) {
       // Nothing held: no write, and no repaint either, because the tail below would cost an NMI update for a
       // frame in which nothing changed.
       if (!SetArrowType(tier))
+        return;
+      break;
+    case kGearKind_Gloves:
+      if (!SwapHeld(&link_item_gloves, tier, kMaxGlovesTier))
+        return;
+      break;
+    case kGearKind_Boomerang:
+      if (!SwapBoomerang(tier))
         return;
       break;
     default:

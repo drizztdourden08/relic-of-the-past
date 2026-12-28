@@ -1,0 +1,5 @@
+{
+  "art/plain/frame": { "w": 48, "h": 48, "edges": [10, 10, 10, 10] },
+  "art/plain/ribbon": { "w": 60, "h": 16, "edges": [0, 9, 0, 9] },
+  "art/plain/weave": { "w": 12, "h": 12 }
+}

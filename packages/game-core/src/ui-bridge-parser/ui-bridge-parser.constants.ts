@@ -111,7 +111,8 @@ const UI_BUFFER = {
   hostMenuHolding: 131,
   hostMenuActiveItem: 132,
   fileNumber: 133,
-  sharedSlots: 134,
+  walletUpgrades: 134,
+  sharedSlots: 135,
 } as const;
 
 export {

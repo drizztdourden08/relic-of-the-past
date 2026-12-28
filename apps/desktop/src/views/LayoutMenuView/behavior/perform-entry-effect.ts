@@ -1,15 +1,16 @@
 /* @layer renderer-hud @kind logic */
 import { setActiveItem, setGear, wasmHostSetSharedSlot } from '@rotp/game-core';
-import { hudItemOf, SHARED_ENTRIES, wearTarget } from '@app/hud/menu-data';
+import { hudItemOf, POUCH_VALUES, wearTarget } from '@app/hud/menu-data';
 import type { MenuGame } from '@app/hud/menu-data';
 import { pressItemOnce } from '@app/input/item-press';
 import { assignSlot } from './assign-slot';
 import type { EntryEffect } from './perform-entry-effect.type';
 import { swapItem } from './swap-item';
+import { SWAP_LISTS } from './swap-item.constants';
 import { takeOffSlot } from './take-off-slot';
 
 const wear = (effect: Extract<EntryEffect, { do: 'wear' }>, game: MenuGame): void => {
-  if (effect.list === 'items') {
+  if (SWAP_LISTS.has(effect.list)) {
     swapItem(effect.entry, game);
     return;
   }
@@ -18,8 +19,8 @@ const wear = (effect: Extract<EntryEffect, { do: 'wear' }>, game: MenuGame): voi
 };
 
 const takeOut = (entry: string): void => {
-  const shared = SHARED_ENTRIES[entry];
-  if (shared) wasmHostSetSharedSlot(shared.hudItem, shared.value);
+  const value = POUCH_VALUES[entry];
+  if (value !== undefined) wasmHostSetSharedSlot(hudItemOf('items', entry), value);
 };
 
 const pick = ({ list, entry }: { list: string; entry: string }): void => {

@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { AUTO_PACK_ID } from '@rotp/input-mapping';
+import { activeControllerKind } from '@app/hud/controller-kind';
 import { buildSlotContent } from '@app/hud/slot-content';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
@@ -24,6 +25,7 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
 
   return useMemo(() => {
     const slots: readonly ModernSlot[] = bindings?.slots ?? [];
+    const family = deviceFamilyOf(slots, declaredDeviceFamily());
     return buildSlotContent({
       slots,
       assignments,
@@ -33,7 +35,8 @@ const useSlotContent = (packId: string = AUTO_PACK_ID): SlotContent => {
       swordTier,
       packId,
       packs,
-      family: deviceFamilyOf(slots, declaredDeviceFamily()),
+      family,
+      kind: activeControllerKind(slots, family),
       counts: { arrows, bombs },
     });
   }, [arrows, assignments, bindings, bombs, bottles, items, packId, packs, shared, swordTier]);

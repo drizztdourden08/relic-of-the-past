@@ -20,6 +20,7 @@ const sampleVitals = (input: SampleVitalsInput): SampleVitals => {
     hasSilverArrows: bowTier >= SILVER_ARROW_TIER,
     rupees: counters.rupees,
     maxRupees: counters.maxRupees,
+    walletUpgrades: counters.walletUpgrades,
     showMaxInYellow,
   };
 };

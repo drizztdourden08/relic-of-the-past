@@ -1,18 +1,17 @@
 /* @layer renderer-hud @kind constants */
 import { SHARED_SLOT } from '@rotp/game-data';
-import type { SharedEntry } from './menu-data.type';
+import { BOOMERANG_ITEM, BOW_ITEM, MUSHROOM, POWDER_ITEM } from './menu-data.constants';
 
-const BOOMERANG_ITEM = 2;
-const RED_BOOMERANG = 'red-boomerang';
-const BLUE_BOOMERANG_RECORD = 'item-013';
-const RED_BOOMERANG_RECORD = 'item-043';
-const BOTH_BOOMERANGS = SHARED_SLOT.blueBoomerang | SHARED_SLOT.redBoomerang;
-
-const SHARED_ENTRIES: Readonly<Record<string, SharedEntry>> = {
-  'boomerang': { hudItem: BOOMERANG_ITEM, value: 1 },
-  [RED_BOOMERANG]: { hudItem: BOOMERANG_ITEM, value: 2 },
-  'mushroom': { hudItem: 5, value: 1 },
-  'magic-powder': { hudItem: 5, value: 2 },
+const PAIR_BITS: Readonly<Record<number, number>> = {
+  [BOW_ITEM]: SHARED_SLOT.bothBows,
+  [BOOMERANG_ITEM]: SHARED_SLOT.blueBoomerang | SHARED_SLOT.redBoomerang,
+  [POWDER_ITEM]: SHARED_SLOT.mushroom | SHARED_SLOT.powder,
 };
 
-export { BLUE_BOOMERANG_RECORD, BOOMERANG_ITEM, BOTH_BOOMERANGS, RED_BOOMERANG, RED_BOOMERANG_RECORD, SHARED_ENTRIES };
+const BOOMERANG_BITS: Readonly<Record<number, number>> = {
+  1: SHARED_SLOT.blueBoomerang, 2: SHARED_SLOT.redBoomerang,
+};
+
+const POUCH_VALUES: Readonly<Record<string, number>> = { [MUSHROOM]: 1, 'magic-powder': 2 };
+
+export { BOOMERANG_BITS, PAIR_BITS, POUCH_VALUES };

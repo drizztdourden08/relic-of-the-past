@@ -22,6 +22,8 @@ const GEAR_LINES: HudItemLineTable = {
   'mail-2': { name: msg('views-cheats:item.mail-red'), rule: ALWAYS, text: msg('hud-items:mail-2.text') },
   'bow-0': { name: msg('views-cheats:item.bow'), rule: USE, text: msg('hud-items:bow.text') },
   'bow-1': { name: msg('views-cheats:item.silver-bow'), rule: USE, text: msg('hud-items:silver-bow.text') },
+  'boomerang-1': { name: msg('views-cheats:item.boomerang-blue'), rule: USE, text: msg('hud-items:boomerang.text') },
+  'boomerang-2': { name: msg('views-cheats:item.boomerang-red'), rule: USE, text: msg('hud-items:red-boomerang.text') },
   gloves: POWER_GLOVE,
   'glove-1': POWER_GLOVE,
   'glove-2': { name: msg('views-cheats:item.titans-mitt'), rule: ALWAYS, text: msg('hud-items:glove-2.text') },

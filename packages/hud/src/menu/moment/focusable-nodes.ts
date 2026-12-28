@@ -1,10 +1,10 @@
 /* @layer shared-hud @kind logic */
-import type { HudContainer, HudNode, HudRepeatSpec } from '../../types/hud-node';
-import type { FocusPlace } from './focusable-nodes.type';
+import type { HudContainer, HudNode } from '../../types/hud-node';
+import type { FocusPlace, Repeater } from './focusable-nodes.type';
 
 const known = new WeakMap<HudContainer, ReadonlyMap<string, FocusPlace>>();
 
-const collect = (node: HudNode, repeats: readonly HudRepeatSpec[], found: Map<string, FocusPlace>): void => {
+const collect = (node: HudNode, repeats: readonly Repeater[], found: Map<string, FocusPlace>): void => {
   if (node.focus) found.set(node.id, { node, repeats });
   if (node.kind === 'container') {
     node.children.forEach((child) => collect(child, repeats, found));
@@ -12,6 +12,7 @@ const collect = (node: HudNode, repeats: readonly HudRepeatSpec[], found: Map<st
   }
   const { element } = node;
   if (element.type === 'repeat') collect(element.child, [element, ...repeats], found);
+  if (element.type === 'controls') collect(element.button, [element, ...repeats], found);
   if (element.type !== 'switch') return;
   element.cases.forEach((one) => collect(one.node, repeats, found));
   if (element.otherwise) collect(element.otherwise, repeats, found);

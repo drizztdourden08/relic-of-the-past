@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { I18n, Message } from '@drizztdourden08/brock-core/i18n';
 import type { HudMenuEntry } from '@rotp/hud';
-import type { GameUIState, GearLadderKind, ItemCell, ModernSlot, SlotAssignment } from '@rotp/game-data';
+import type { GameUIState, HeldLadderKind, ItemCell, ModernSlot, SlotAssignment } from '@rotp/game-data';
 
 interface MenuI18n extends Pick<I18n, 't' | 'text'> { language: string }
 
@@ -13,7 +13,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   palaceIndex: number;
   fileNumber: number;
   activeItem: number;
-  ownedMax: Readonly<Record<GearLadderKind, number>>;
+  ownedMax: Readonly<Record<HeldLadderKind, number>>;
   assignments: MenuAssignments;
   slots: readonly ModernSlot[];
   sideSlots: readonly number[];
@@ -24,9 +24,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   acquired: readonly string[];
 }
 
-interface HeldCell extends ItemCell { id: string; apart: boolean; textId?: string; value?: number; pairOf?: string }
-
-interface SharedEntry { hudItem: number; value: number }
+interface HeldCell extends ItemCell { id: string; apart: boolean }
 
 interface MenuRole {
   id: string;
@@ -50,10 +48,11 @@ interface EntrySpec {
 }
 
 interface GearLadder {
-  kind: GearLadderKind;
-  list: 'swords' | 'shields' | 'mails' | 'bows';
+  kind: HeldLadderKind;
+  list: 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'boomerangs';
   entry: string;
   firstTier: 0 | 1;
+  takesOff?: boolean;
 }
 
 interface GearTiers {
@@ -62,5 +61,5 @@ interface GearTiers {
 }
 
 export type {
-  EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource, SharedEntry,
+  EntrySpec, GearLadder, GearTiers, HeldCell, MenuCounts, MenuGame, MenuI18n, MenuRole, MenuSource,
 };

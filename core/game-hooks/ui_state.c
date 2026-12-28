@@ -162,7 +162,10 @@ int WasmGetGameUIState(void) {
 
   // ─── Byte 133: Save file number (1 to 3) ───
   b[133] = g_zenv.sram ? (uint8)(srm_var1 >> 1) : 0;
-  b[134] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
+
+  // ─── Byte 134: 1 while the wallet grows by upgrades (a Custom wallet ladder) ───
+  b[134] = GameHook_WalletUpgrades() ? 1 : 0;
+  b[135] = GrantSeamOpen() ? GameHook_SharedSlotsHeld() : 0;
 
   return (int)g_ui_state_buf;
 }

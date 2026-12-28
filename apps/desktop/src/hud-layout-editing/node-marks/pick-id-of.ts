@@ -4,7 +4,9 @@ import { embeddedOf } from '../node-edits';
 import { baseId } from './base-id';
 import type { HudLayout, HudNode } from '@rotp/hud';
 
-const isRepeat = (node: HudNode): boolean => node.kind === 'element' && node.element.type === 'repeat';
+const isRepeat = (node: HudNode): boolean => (
+  node.kind === 'element' && (node.element.type === 'repeat' || node.element.type === 'controls')
+);
 
 const insideOf = (node: HudNode): readonly HudNode[] =>
   (node.kind === 'container' ? node.children : embeddedOf(node));

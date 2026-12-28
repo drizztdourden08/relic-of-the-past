@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF461-0xF4FD) are free.
+// 0xF41F, 0xF464-0xF4FD) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -119,17 +119,18 @@
 #define SRM_AP_ROOM_HASH 0xF459
 #define SRM_AP_ROOM_HASH_COUNT 4
 
-// ─── 0xF45D-0xF460: host_menu_gear.c, the best gear this file has held ───
-// One byte per gear kind of WasmHostSetGear, in its order: sword, shield, mail, arrow type.
+// ─── 0xF45D-0xF462: host_menu_gear.c, the best gear this file has held ───
+// One byte per gear kind of WasmHostSetGear, in its order: sword, shield, mail, arrow type,
+// gloves, boomerang.
 // The host menu lets the player wear less than the best, so the worn tier cannot say what the
 // file owns. Only raised, and only while the host's takeover is in force. Zero on a new file
 // and on any file the host menu never opened on.
 #define SRM_GEAR_OWNED 0xF45D
-#define SRM_GEAR_OWNED_COUNT 4
+#define SRM_GEAR_OWNED_COUNT 6
 
-// ─── 0xF461: shared_slots.c, items that share one byte ───
+// ─── 0xF463: shared_slots.c, items that share one byte ───
 // Bits of shared_slots.h: both boomerangs, the shovel and the flute. Zero outside a seed.
-#define SRM_SHARED_SLOTS 0xF461
+#define SRM_SHARED_SLOTS 0xF463
 
 // ─── Compile-time checks ───
 // Claims are listed in ascending address order above, so "each base is at or past the end

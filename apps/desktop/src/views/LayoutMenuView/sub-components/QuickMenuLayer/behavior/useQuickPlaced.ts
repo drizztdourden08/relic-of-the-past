@@ -6,15 +6,15 @@ import { dropLayoutMenu } from '../../../behavior/drop-layout-menu';
 import { errorText } from '../../../behavior/error-text';
 
 const useQuickPlaced = (quick: HudQuickMenu, state: HudQuickState, input: HudMenuLayoutInput): readonly PlacedNode[] => {
-  const { data, size, words, filledSlots } = input;
+  const { data, size, words, filledSlots, controls } = input;
 
   const { placed, failure } = useMemo((): { placed: readonly PlacedNode[]; failure: string | null } => {
     try {
-      return { placed: layoutQuick(quick, state, { data, size, words, filledSlots }), failure: null };
+      return { placed: layoutQuick(quick, state, { data, size, words, filledSlots, controls }), failure: null };
     } catch (e: unknown) {
       return { placed: [], failure: errorText(e) };
     }
-  }, [data, filledSlots, quick, size, state, words]);
+  }, [controls, data, filledSlots, quick, size, state, words]);
 
   useEffect(() => { if (failure !== null) dropLayoutMenu(failure); }, [failure]);
 

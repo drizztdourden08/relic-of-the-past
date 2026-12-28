@@ -10,6 +10,7 @@ import { FrameGroup } from './FrameGroup';
 import { OutlineGroup } from './OutlineGroup';
 import { RadiusFields } from './RadiusFields';
 import { ShadowListEditor } from './ShadowListEditor';
+import { StyleArtGroup } from './StyleArtGroup';
 import { TintGroup } from './TintGroup';
 import type { HudBoxStyle } from '@rotp/hud';
 import type { StyleFieldsProps } from './StyleFields.type';
@@ -32,6 +33,8 @@ const StyleFields = (props: StyleFieldsProps) => {
     <Box className="hud-inspect__group">
       <BackgroundGroup {...groupProps('background')} />
       <FrameGroup {...groupProps('frame')} />
+      <StyleArtGroup part="picture" {...groupProps('picture')} />
+      <StyleArtGroup part="texture" {...groupProps('texture')} />
       <BorderGroup {...groupProps('border')} />
       <OutlineGroup {...groupProps('outline')} />
       <TintGroup {...groupProps('tint')} />

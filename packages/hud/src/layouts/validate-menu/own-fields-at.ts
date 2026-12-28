@@ -5,7 +5,7 @@ import { readFields } from '../validate-fields';
 import type { FieldSite } from '../validate-fields';
 
 const ownFieldsAt = <T extends object>(
-  value: Record<string, unknown>, table: 'menu' | 'page' | 'quick', site: FieldSite,
+  value: Record<string, unknown>, table: 'menu' | 'page' | 'panel' | 'quick', site: FieldSite,
 ): T | null => {
   const fields = HUD_TABLES[table];
   checkKeys(value, fieldNames(fields), site.path, site.ctx.issues);

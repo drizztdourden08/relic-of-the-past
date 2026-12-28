@@ -8,12 +8,9 @@ import type { HudList } from '../../types/hud-interact';
 import type { HudMenuEntry } from '../menu-data.type';
 import type { MenuGround } from '../moment.type';
 
-const chosen = (entries: readonly HudMenuEntry[], only: readonly string[] | undefined): readonly HudMenuEntry[] => {
-  if (!only) return entries;
-  const isNamed = ({ id, pairOf }: HudMenuEntry, name: string): boolean =>
-    id === name || (pairOf === name && !only.includes(id));
-  return only.flatMap((name) => entries.filter((entry) => isNamed(entry, name)));
-};
+const chosen = (entries: readonly HudMenuEntry[], only: readonly string[] | undefined): readonly HudMenuEntry[] => (
+  only ? only.flatMap((id) => entries.filter((entry) => entry.id === id)) : entries
+);
 
 const sorted = (list: HudList, entries: HudMenuEntry[], { state, numbers }: MenuGround): HudMenuEntry[] => {
   const sort = chosenSort(list, state);
