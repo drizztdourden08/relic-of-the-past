@@ -5,7 +5,6 @@ interface ItemPowerState {
   settingsWord: number;
   wishPondPlanArmed: boolean;
   fluteDigSpotArmed: boolean;
-  /** What the seed has a table for in the core. They all share one gate bit. */
   seedTables: Set<SeedTable>;
   telepathicHintsArmed: boolean;
   gameplayBits: number;

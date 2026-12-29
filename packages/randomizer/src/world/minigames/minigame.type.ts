@@ -30,7 +30,6 @@ interface PriceSetting {
   rounds: number;
 }
 
-/** Results of a game in the order they come. The last `tail` of them repeat for ever. */
 interface ResultList {
   results: readonly number[];
   tail: number;

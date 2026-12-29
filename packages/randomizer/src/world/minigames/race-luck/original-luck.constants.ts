@@ -3,7 +3,6 @@ import type { ListGameId, ListGameSettings } from '../settings/minigame-settings
 
 const NO_WIN = { way: 'chance', items: 0, percent: 0, places: [1, 1], latest: 1 } as const;
 
-/** The odds of the original games as lists: the shares of their own prize tables, and how often the main prize comes. */
 const ORIGINAL_LUCK: Readonly<Record<ListGameId, ListGameSettings>> = {
   chest: {
     win: { ...NO_WIN, items: 1, percent: 12 },

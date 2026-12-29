@@ -14,7 +14,6 @@ const closedPairs = (cells: ReadonlySet<number>, open: ReadonlySet<number>): (re
     .filter((next) => next > cell && next !== goal && !open.has(passageBetween(cell, next)))
     .map((next) => [cell, next] as const));
 
-/** Opens a share of the walls, but none that would make the way shorter than `least` cells. */
 const openLoops = (cells: ReadonlySet<number>, open: Set<number>, rng: Rng, { share, least }: { share: number; least: number }): void => {
   const pairs = rng.shuffle(closedPairs(cells, open)).filter(() => rng.next() < share);
   for (const [cell, next] of pairs) {

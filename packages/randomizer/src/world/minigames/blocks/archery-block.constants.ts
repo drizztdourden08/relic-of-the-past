@@ -4,7 +4,8 @@ import type { FieldValues, NumberField, SettingBlock } from '../../setting-patte
 import { archeryPreview } from '../preview/archery-preview';
 import type { ArcheryFields } from './block-fields.type';
 import { archeryProblem } from './archery-problem';
-import { blockChoice, blockText } from './block-text';
+import { blockChoice } from './block-choice';
+import { blockText } from './block-text';
 import { presetOf } from './preset-of';
 import { HARD_PRICE } from './presets.constants';
 import { PRICE_FIELDS } from './price-fields.constants';
@@ -46,4 +47,4 @@ const ARCHERY_BLOCK: SettingBlock<ArcheryFields> = {
   problem: archeryProblem,
 };
 
-export { ARCHERY_BLOCK, GOALS };
+export { ARCHERY_BLOCK };

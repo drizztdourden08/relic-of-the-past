@@ -5,7 +5,6 @@ import type { MinigameWorld } from './minigame-world.type';
 
 const originalPrizes: ReadonlySet<LocationKey> = new Set(ORIGINAL_PRIZES);
 
-/** False for a prize of the original game that the settings took out. */
 const minigameKeepsLocation = (minigames: MinigameWorld | undefined, key: LocationKey): boolean =>
   minigames === undefined || !originalPrizes.has(key) || minigames.present.includes(key);
 

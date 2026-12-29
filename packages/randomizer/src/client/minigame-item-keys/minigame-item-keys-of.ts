@@ -5,7 +5,6 @@ import { MINIGAME_PLACES } from '../../world/minigames/places';
 import type { MinigameSettings } from '../../world/minigames/settings';
 import type { MinigameItemKey } from './minigame-item-keys.type';
 
-/** The items the core hands over from a list or for a goal. A game that keeps its own rules has none here. */
 const minigameItemKeysOf = ({ lists, archery }: MinigameSettings): ReadonlyMap<LocationKey, MinigameItemKey> => new Map(
   MINIGAME_PLACES
     .filter(({ id }) => (id === 'archery' ? archery : lists[id]) !== undefined)

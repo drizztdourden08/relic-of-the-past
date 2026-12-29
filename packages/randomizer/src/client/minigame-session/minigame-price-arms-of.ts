@@ -3,12 +3,7 @@ import type { MinigamePricesArm } from '@rotp/game-core';
 import { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 import type { MinigameTables } from '../../world/minigames/tables';
 import { nativeDemandOf } from '../pond-demand-native';
-import type { MinigamePriceMessagesOf } from './minigame-session.type';
-
-interface MinigamePriceContext {
-  priceMessagesOf: MinigamePriceMessagesOf;
-  receiveIdOf: (item: string) => number | undefined;
-}
+import type { MinigamePriceContext } from './minigame-session.type';
 
 const minigamePriceArmsOf = ({ prices }: MinigameTables, { priceMessagesOf, receiveIdOf }: MinigamePriceContext): MinigamePricesArm[] =>
   prices.map(({ game, list }) => {
@@ -25,4 +20,3 @@ const minigamePriceArmsOf = ({ prices }: MinigameTables, { priceMessagesOf, rece
   });
 
 export { minigamePriceArmsOf };
-export type { MinigamePriceContext };

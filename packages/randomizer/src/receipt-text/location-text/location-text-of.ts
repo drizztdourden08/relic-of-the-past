@@ -19,7 +19,6 @@ const pondText = (key: LocationKey, { nameOf }: NamedVoice): string => {
   return pond === undefined ? key : `${nameOf(`${POND_NAME_PREFIX}${pond.id}`) ?? pond.label} ${rung?.[2] ?? ''}`;
 };
 
-/** The name of the game alone: a line in the game never tells which of its items it is about. */
 const minigameText = (key: LocationKey, voice: NamedVoice): string | undefined => {
   const place = isSlotKey(key) ? MINIGAME_PLACE_BY_LOCATION.get(key) : undefined;
   if (place === undefined) return undefined;

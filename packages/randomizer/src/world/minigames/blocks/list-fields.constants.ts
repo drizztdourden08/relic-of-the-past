@@ -2,7 +2,8 @@
 import type { FieldValues, SettingShares } from '../../setting-pattern';
 import { PRIZE_RESULT } from '../results/result-codes.constants';
 import type { ListFields } from './block-fields.type';
-import { blockChoice, blockText } from './block-text';
+import { blockChoice } from './block-choice';
+import { blockText } from './block-text';
 
 const START_CONTENTS: SettingShares = {
   'rupees-1': 5, 'rupees-5': 10, 'rupees-20': 30, 'rupees-50': 15, 'rupees-100': 5, 'rupees-300': 0, 'bombs-1': 5, 'bombs-3': 5, 'bombs-10': 0,

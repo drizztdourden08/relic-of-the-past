@@ -1,9 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import type { MinigamePriceArm } from './minigame-arms.type';
+import { PRICE_BYTES } from './encode-minigame-prices.constants';
 
-const PRICE_BYTES = 8;
-
-/** The layout of WasmSetMinigamePrices. A message id of -1 becomes 0xffff, which the core reads as none. */
 const encodeMinigamePrices = (prices: readonly MinigamePriceArm[]): Uint8Array => {
   const bytes = new Uint8Array(prices.length * PRICE_BYTES);
   const view = new DataView(bytes.buffer);

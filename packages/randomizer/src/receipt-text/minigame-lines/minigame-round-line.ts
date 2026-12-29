@@ -14,7 +14,6 @@ const priceTextOf = (price: ShopPrice, { cost, show, free }: MinigameTexts, voic
   return fillText(price.currency === 'item' ? show : cost, { want: primary(demandLabelOf(price, voice)) });
 };
 
-/** The question a host asks before a round: what the player gets, and what it costs. */
 const minigameRoundLine = ({ game, chests, seconds, shots }: MinigameRound, price: ShopPrice, voice: ReceiptVoice): ReceiptLine => {
   const texts = MINIGAME_TEXTS[voice.language];
   const offer = game === 'digging' || game === 'archery' ? texts[game] : texts.chest;

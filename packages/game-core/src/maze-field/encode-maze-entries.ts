@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { MazeFieldEntry } from './maze-field.type';
-
-const ENTRY_BYTES = 4;
+import { ENTRY_BYTES } from './encode-maze-entries.constants';
 
 const encodeMazeEntries = (entries: readonly MazeFieldEntry[]): Uint8Array => {
   const bytes = new Uint8Array(entries.length * ENTRY_BYTES);

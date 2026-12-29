@@ -20,7 +20,6 @@ const roundOf = (game: MinigameId, { lists, archery }: MinigameSettings): Miniga
   return { game, chests: list?.chests ?? chests[game], seconds: list?.seconds ?? seconds, shots: archery?.shots ?? shots };
 };
 
-/** The question and the refusal of every price a game can ask. The same words are one line. */
 const appendMinigameLines = ({ seed, minigames }: Placement, lines: ReceiptLine[], voice: ReceiptVoice = ENGLISH_VOICE): PlanMinigameLines => {
   const byPrice = new Map<string, MinigamePriceLines>();
   if (minigames === undefined) return byPrice;

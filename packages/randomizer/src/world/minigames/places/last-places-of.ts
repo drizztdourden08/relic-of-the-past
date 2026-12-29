@@ -4,7 +4,6 @@ import type { MinigameSettings } from '../settings/minigame-settings.type';
 import { MINIGAME_PLACES } from './minigame-places.constants';
 import { presentPlacesOf } from './present-places-of';
 
-/** The item of each changed game that takes the longest to win. */
 const lastPlacesOf = (settings: MinigameSettings): readonly LocationKey[] => {
   const present = new Set(presentPlacesOf(settings));
   const { lists, archery } = settings;

@@ -33,4 +33,4 @@ const DIGGING_BLOCK: SettingBlock<DiggingFields> = {
   problem: priceProblem,
 };
 
-export { DIGGING_BLOCK, DIGGING_PLACES };
+export { DIGGING_BLOCK };

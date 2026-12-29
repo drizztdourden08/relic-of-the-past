@@ -10,7 +10,6 @@ const MOST_ITEMS = 10;
 const numbered = (game: MinigameId, from: number, to: number): readonly LocationKey[] =>
   Array.from({ length: to - from + 1 }, (_unused, step) => minigameSlotKey(game, from + step));
 
-/** The prizes the original game has. The rest of the places come with the settings. */
 const ORIGINAL_PRIZES = ['check-270', 'check-079'] as const;
 const [CHEST_PRIZE, DIGGING_PRIZE] = ORIGINAL_PRIZES;
 

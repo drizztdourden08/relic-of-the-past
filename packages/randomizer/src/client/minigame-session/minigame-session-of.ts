@@ -5,11 +5,9 @@ import { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 import { minigameTablesOfSeed } from '../../world/minigames/tables';
 import type { PhysicalPlan } from '../physical-plan.type';
 import { minigameItemArmsOf } from './minigame-item-arms-of';
-import type { MinigameItemContext } from './minigame-item-arms-of';
 import { minigamePriceArmsOf } from './minigame-price-arms-of';
-import type { MinigamePriceContext } from './minigame-price-arms-of';
+import type { MinigameItemContext, MinigamePriceContext } from './minigame-session.type';
 
-/** Everything to arm for the minigames of a seed, or undefined when it leaves them alone. */
 const minigameSessionOf = (
   { seed, minigames }: Placement, plan: PhysicalPlan, context: MinigameItemContext & MinigamePriceContext,
 ): MinigameArms | undefined => {

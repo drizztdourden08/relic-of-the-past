@@ -14,13 +14,12 @@ const risingPrices = (setting: PriceSetting, draw: (share: number) => ShopPrice)
   return { prices, tail: 1 };
 };
 
-/** The price of every round, or undefined for the game's own fee. `item` is the name of the one an item price asks to see. */
 const priceListOf = (rng: Rng, setting: PriceSetting, item: string): PriceList | undefined => {
   if (setting.way === 'original') return undefined;
   const kinds = usableKinds(setting);
   const draw = (share: number): ShopPrice => {
     const kind = drawTicked(rng, kinds);
-    return kind === undefined ? { currency: 'rupees', amount: 0 } : priceAt(rng, kind, share, setting, item);
+    return kind === undefined ? { currency: 'rupees', amount: 0 } : priceAt(rng, { kind, share, item }, setting);
   };
   if (setting.way === 'by-seed') return { prices: [draw(rng.next())], tail: 1 };
   if (setting.way === 'rising') return risingPrices(setting, draw);

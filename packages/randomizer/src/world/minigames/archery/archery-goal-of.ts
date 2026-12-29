@@ -1,10 +1,6 @@
 /* @layer shared-game @kind logic */
-interface ArcheryGoal {
-  hits: number;
-  inARow: number;
-}
+import type { ArcheryGoal } from './archery-goal.type';
 
-/** A goal is named by its kind and its number, such as `hits-3` or `row-5`. */
 const archeryGoalOf = (goal: string): ArcheryGoal => {
   const [kind, count] = goal.split('-');
   const needed = Number(count);
@@ -12,4 +8,3 @@ const archeryGoalOf = (goal: string): ArcheryGoal => {
 };
 
 export { archeryGoalOf };
-export type { ArcheryGoal };

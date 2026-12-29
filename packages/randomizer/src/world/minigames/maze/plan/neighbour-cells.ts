@@ -1,7 +1,6 @@
 /* @layer shared-game @kind logic */
 import { CELL_STEP, ROW_TILES } from '../maze-place.constants';
-
-const STEPS = [-ROW_TILES, ROW_TILES, -1, 1].map((step) => step * CELL_STEP);
+import { STEPS } from './neighbour-cells.constants';
 
 const neighbourCells = (cells: ReadonlySet<number>, cell: number): number[] =>
   STEPS.map((step) => cell + step)

@@ -7,7 +7,6 @@ import { compileRule } from '../rule-eval';
 import { all } from '../rule-node-build';
 import { seedKey, seededPriceNode } from '../seeded-price';
 
-/** An item of a game needs everything the game can ever ask for, so no price can stop the player. */
 const registerMinigamePrices = (world: World): void => {
   for (const { id, locations } of MINIGAME_PLACES) {
     const payable = compileRule(all(...PRICE_SLOTS.map((slot) => seededPriceNode(seedKey.minigamePrice(id, slot)))));

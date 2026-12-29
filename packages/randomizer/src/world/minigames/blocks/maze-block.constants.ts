@@ -3,7 +3,8 @@ import { ORIGINAL_PRESET, WAY } from '../../setting-blocks/setting-words.constan
 import type { FieldValues, SettingBlock } from '../../setting-pattern';
 import { mazePreview } from '../preview/maze-preview';
 import type { MazeFields } from './block-fields.type';
-import { blockChoice, blockText } from './block-text';
+import { blockChoice } from './block-choice';
+import { blockText } from './block-text';
 import { presetOf } from './preset-of';
 
 const isNew = ({ way }: FieldValues): boolean => way !== 'original';

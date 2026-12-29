@@ -15,7 +15,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Do you want to play?',
     yes: 'I\'ll play',
     no: 'Not now',
-    begin: 'You may open {chests}. Good luck!',
+    begin: 'You may open {chests}. Good luck.',
   },
   fr: {
     chests: { one: '{count} coffre', other: '{count} coffres' },
@@ -29,7 +29,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Tu veux jouer?',
     yes: 'Je joue',
     no: 'Pas maintenant',
-    begin: 'Tu peux ouvrir {chests}. Bonne chance!',
+    begin: 'Tu peux ouvrir {chests}. Bonne chance.',
   },
   de: {
     chests: { one: '{count} Truhe', other: '{count} Truhen' },
@@ -43,7 +43,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Willst du spielen?',
     yes: 'Ich spiele',
     no: 'Jetzt nicht',
-    begin: 'Du darfst {chests} öffnen. Viel Glück!',
+    begin: 'Du darfst {chests} öffnen. Viel Glück.',
   },
   it: {
     chests: { one: '{count} forziere', other: '{count} forzieri' },
@@ -57,7 +57,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Vuoi giocare?',
     yes: 'Gioco',
     no: 'Non ora',
-    begin: 'Puoi aprire {chests}. Buona fortuna!',
+    begin: 'Puoi aprire {chests}. Buona fortuna.',
   },
   es: {
     chests: { one: '{count} cofre', other: '{count} cofres' },
@@ -71,7 +71,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: '¿Quieres jugar?',
     yes: 'Juego',
     no: 'Ahora no',
-    begin: 'Puedes abrir {chests}. ¡Suerte!',
+    begin: 'Puedes abrir {chests}. Suerte.',
   },
   pt: {
     chests: { one: '{count} baú', other: '{count} baús' },
@@ -85,7 +85,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Quer jogar?',
     yes: 'Vou jogar',
     no: 'Agora não',
-    begin: 'Você pode abrir {chests}. Boa sorte!',
+    begin: 'Você pode abrir {chests}. Boa sorte.',
   },
   pl: {
     chests: { one: '{count} skrzynię', few: '{count} skrzynie', other: '{count} skrzyń' },
@@ -99,7 +99,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Chcesz zagrać?',
     yes: 'Gram',
     no: 'Nie teraz',
-    begin: 'Możesz otworzyć {chests}. Powodzenia!',
+    begin: 'Możesz otworzyć {chests}. Powodzenia.',
   },
   nl: {
     chests: { one: '{count} kist', other: '{count} kisten' },
@@ -113,7 +113,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Wil je spelen?',
     yes: 'Ik speel',
     no: 'Niet nu',
-    begin: 'Je mag {chests} openen. Succes!',
+    begin: 'Je mag {chests} openen. Succes.',
   },
   sv: {
     chests: { one: '{count} kista', other: '{count} kistor' },
@@ -127,7 +127,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'Vill du spela?',
     yes: 'Jag spelar',
     no: 'Inte nu',
-    begin: 'Du får öppna {chests}. Lycka till!',
+    begin: 'Du får öppna {chests}. Lycka till.',
   },
   ja: {
     chests: { other: 'たからばこ{count}こ' },
@@ -141,7 +141,7 @@ const MINIGAME_TEXTS: Readonly<Record<ReceiptLanguage, MinigameTexts>> = {
     prompt: 'やりますか?',
     yes: 'やる',
     no: 'やめておく',
-    begin: '{chests}を あけて ください!',
+    begin: '{chests}を あけて ください。',
   },
 };
 
