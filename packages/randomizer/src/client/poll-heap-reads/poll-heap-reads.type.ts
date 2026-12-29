@@ -5,4 +5,11 @@ interface HeapReads {
   progByte: (bufferIndex: number) => number;
 }
 
-export type { HeapReads };
+interface RoomWordSource {
+  heap: Uint8Array;
+  roomPtr: number;
+  livePtr: number;
+  palacePtr: number;
+}
+
+export type { HeapReads, RoomWordSource };

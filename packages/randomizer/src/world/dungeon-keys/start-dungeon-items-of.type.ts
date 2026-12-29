@@ -10,6 +10,7 @@ interface StartDungeonItemsInput {
   lockedScope: ReadonlySet<LocationKey>;
   dungeonItems: DungeonItemSetting;
   dungeonKeys: DungeonKeySetting;
+  fourSwordPalace: boolean | undefined;
 }
 
 export type { StartDungeonItemsInput };

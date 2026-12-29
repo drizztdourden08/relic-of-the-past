@@ -39,22 +39,29 @@ enum {
   kStairsNorthFirst = 0x1b,
   kStairsNorthSecond = 0x1c,
   kPot = 0x2f,
+  kChest = 0x19,
 };
+
+/* A chest shows whether it is still hidden, closed or open, so its own picture stays. */
+typedef enum ReplayPass { kPictureThrownAway,
+                          kPictureKept } ReplayPass;
 
 static uint16 g_saved_bg2[kLayerBytes / 2];
 static uint16 g_saved_bg1[kLayerBytes / 2];
 
 /** Whether the engine's own draw call for this object is one this loader wants to happen. */
-static bool ObjectIsReplayed(const uint8 *object) {
+static bool ObjectIsReplayed(const uint8 *object, ReplayPass pass) {
   uint16 head = WORD(object[0]);
   uint8 index = object[2];
   if ((head & 0xfc) == 0xfc) {
     index &= 0x3f;
-    return index == kStairsDownSouth || index == kStairsSingleLevel;
+    return pass == kPictureThrownAway && (index == kStairsDownSouth || index == kStairsSingleLevel);
   }
   if (index < 0xf8)
     return false;
   index = (uint8)((index & 7) << 4 | ((head >> 8) & 3) << 2 | (head & 3));
+  if (pass == kPictureKept)
+    return index == kChest;
   return index == kPot || index == kStairsNorthFirst || index == kStairsNorthSecond;
 }
 
@@ -69,7 +76,7 @@ static void SelectLayer(int layer) {
 }
 
 /** Replay one layer's objects and return the offset just past its end marker. */
-static size_t ReplayLayer(MemBlk stream, size_t at) {
+static size_t ReplayLayer(MemBlk stream, size_t at, ReplayPass pass) {
   bool doors = false;
   while (at + kWordBytes <= stream.size) {
     uint16 head = WORD(stream.ptr[at]);
@@ -83,13 +90,21 @@ static size_t ReplayLayer(MemBlk stream, size_t at) {
     }
     if (at + kObjectBytes > stream.size)
       break;
-    if (ObjectIsReplayed(stream.ptr + at)) {
+    if (ObjectIsReplayed(stream.ptr + at, pass)) {
       dung_load_ptr_offs = (uint16)at;
       RoomData_DrawObject(head, stream.ptr);
     }
     at += kObjectBytes;
   }
   return stream.size;
+}
+
+static void ReplayLayers(MemBlk stream, ReplayPass pass) {
+  size_t at = kStreamHeaderBytes;
+  for (int layer = 0; layer < kStreamLayers; layer++) {
+    SelectLayer(layer);
+    at = ReplayLayer(stream, at, pass);
+  }
 }
 
 void GbaAlttp_RegisterRoomObjects(uint16 room) {
@@ -111,13 +126,10 @@ void GbaAlttp_RegisterRoomObjects(uint16 room) {
   uint16 saved_height = dung_draw_height_indicator;
   memcpy(g_saved_bg2, dung_bg2, kLayerBytes);
   memcpy(g_saved_bg1, dung_bg1, kLayerBytes);
-  size_t at = kStreamHeaderBytes;
-  for (int layer = 0; layer < kStreamLayers; layer++) {
-    SelectLayer(layer);
-    at = ReplayLayer(stream, at);
-  }
+  ReplayLayers(stream, kPictureThrownAway);
   memcpy(dung_bg2, g_saved_bg2, kLayerBytes);
   memcpy(dung_bg1, g_saved_bg1, kLayerBytes);
+  ReplayLayers(stream, kPictureKept);
   dung_load_ptr_offs = saved_offset;
   dung_draw_width_indicator = saved_width;
   dung_draw_height_indicator = saved_height;

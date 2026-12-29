@@ -36,7 +36,7 @@ interface WorldDungeon {
   name: string;
   regions: readonly RegionId[];
   bigKey: ItemId | null;
-  smallKey: ItemId;
+  smallKey: ItemId | null;
   smallKeyCount: number;
   map: ItemId | null;
   compass: ItemId | null;

@@ -59,6 +59,7 @@ type InventoryEquipment = EquipmentBytes & {
 
 type InventoryDungeon = {
   palaceIndex: number;
+  hasBigKey: boolean;
   maps: number;
   compasses: number;
   bigKeys: number;

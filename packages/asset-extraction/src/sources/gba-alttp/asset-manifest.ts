@@ -25,7 +25,7 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaAlttpRoomTagHandlerTags', description: 'Room tag byte per entry in the room-tag handler table.' },
   { name: 'kGbaAlttpRoomTagHandlers', description: 'Room-tag handler THUMB entry-point addresses, packed as uint32.' },
   { name: 'kGbaPalaceRoomDoors', description: 'Per-room native door records, sentinel-terminated.' },
-  { name: 'kGbaPalaceCameraBounds', description: 'Per-room camera pin: flags word, then camera min and max X, for rooms whose baked sides are padding.' },
+  { name: 'kGbaPalaceCameraBounds', description: 'Per-room camera pin: flags word (1 holds X, 2 holds Y), then camera min and max X, for rooms whose baked sides are padding, and min and max Y, for a chamber in the middle of its room.' },
   { name: 'kGbaPalaceRoomLayersSnes', description: 'Baked tilemap words per room layer (three layers per room), translated to SNES layout.' },
   { name: 'kGbaPalaceRoomCollision', description: 'Per-layer collision attribute bytes per room, as the port ships them.' },
   { name: 'kGbaPalaceAttrOverlays', description: 'Per-room attribute corrections applied after collision installs: layer, cell, attribute records.' },
@@ -65,6 +65,8 @@ const GBA_ALTTP_ASSET_MANIFEST: readonly GbaAlttpAssetManifestEntry[] = [
   { name: 'kGbaPalaceTones', description: 'Sounds of the dungeon no base game sound matches, one entry per sound: cartridge number, panned byte, sample rate word, then signed 16-bit samples.' },
   { name: 'kGbaPalaceEnding', description: 'The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.' },
   { name: 'kGbaAlttpTextPortJa', description: "The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none." },
+  { name: 'kGbaPalaceRoomChests', description: "The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest." },
+  { name: 'kGbaPalaceStaffRoll', description: "The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles." },
 ];
 
 export { GBA_ALTTP_ASSET_MANIFEST };

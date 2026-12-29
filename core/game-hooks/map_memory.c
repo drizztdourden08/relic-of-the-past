@@ -94,6 +94,8 @@ static const MapSeen kMapSeen[] = {
   {kSeen_Light, 0x2bd},
   {kSeen_Light, 0x2e9},
   {kSeen_Light, 0x2fc},
+  {kSeen_Chest, 0x287},
+  {kSeen_Chest, 0x289},
 };
 
 _Static_assert(countof(kMapSeen) <= SRM_MAP_SEEN_COUNT * 8, "the map memory list outgrew its save bytes");
