@@ -1,6 +1,8 @@
 /* @layer shared-features @kind data */
 const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'cheatsEnabled',
+  'flyingTileDesign',
+  'flyingTileSet',
   'enableMSU',
   'resumeMSU',
   'resetMSUAtTitle',

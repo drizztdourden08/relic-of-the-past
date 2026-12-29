@@ -9,6 +9,7 @@ export { darkRoomLightWordOf } from '../../dark-room-lights';
 export { createEdgeGlowRenderer } from '../../edge-glow';
 export type { EdgeGlowRenderer } from '../../edge-glow';
 export { ENHANCED_FALLBACK_EVENT, ENHANCED_FALLBACK_TOAST_ID, requestEnhancedFallback } from '../../enhanced-fallback';
+export { pushFlyingTiles } from '../../flying-tiles';
 export { getFps } from '../../fps';
 export { closeHostMenu, initHostMenu, reassertActiveItem, reassertAfterSaveLoad, reassertHostMenu, reconcileHostMenu, saveAndQuitHostMenu, saveHostMenu, setActiveItem, setGear, setMapWanted, setTakeover, showPlayer, wantedActiveItem } from '../../host-menu';
 export { wasmHostMapAsked } from '../../bridge/host-menu';

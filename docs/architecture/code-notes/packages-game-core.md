@@ -365,6 +365,12 @@ frame, when given, is uploaded separately and mirrored with its blue and red cha
 - The settings screen owns the correction either way, because it alone holds the profile's settings and the toast queue. Both routes ask through this one event instead of each dropping the style and raising its own message: one rule, one wording, one toast id, so a player who trips it twice sees the notice replaced, not stacked.
 - requestEnhancedFallback asks the settings owner to drop back to the Original style and say why.
 
+## packages/game-core/src/flying-tiles/
+
+- `flyingTileTable` packs all designs for `WasmSetFlyingTiles` (core/game-hooks/flying_tiles_table.c): for each one the wide and then the small layout, each as a width, a height, the number of drawing steps, the number of tiles that rise, a byte per small tile (its step in the low five bits, its look above), the spots and the waits in steps of two frames. A layout that does not exist is a single 0.
+- `allowedFlyingTiles` is one bit per design. The core picks among the set bits as the room is entered and skips the design of the time before.
+- The gate is bit 13 of gate word 2 (`kFlyingTiles_Gate`), so Vanilla Safe strips it. In the Vanilla mode the bit is down and no table is sent.
+
 ## packages/game-core/src/follower-state.ts
 
 - Who follows the player, read from live game state. `follower_indicator` (RAM 0xF3CC) is the game's own tagalong id, mirrored into the flag snapshot's progress buffer (slot 13) by state_queries.c. It is what the game believes now, not a flag the simulator set when it triggered the rescue, so a run resumed from a save state, or a state walked into by hand, reports the truth.
