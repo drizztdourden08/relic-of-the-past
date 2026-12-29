@@ -15,14 +15,18 @@ uint8 OriginalQuirks_WantedByte(void) {
   return (g_wanted_gate_words[3] & kFeatures3_VanillaSafe) ? 0 : g_wanted_original_quirks;
 }
 
+enum {
+  kPad_UpDown = 0x30,
+  kPad_LeftRight = 0xc0,
+};
+
 int GameHook_PadDirections(int inputs) {
-  enum { kUpDown = 0x30, kLeftRight = 0xc0 };
   if (OriginalQuirks_WantedByte() & kOriginalQuirk_OppositeDirections)
     return inputs;
-  if ((inputs & kUpDown) == kUpDown)
-    inputs &= ~kUpDown;
-  if ((inputs & kLeftRight) == kLeftRight)
-    inputs &= ~kLeftRight;
+  if ((inputs & kPad_UpDown) == kPad_UpDown)
+    inputs &= ~kPad_UpDown;
+  if ((inputs & kPad_LeftRight) == kPad_LeftRight)
+    inputs &= ~kPad_LeftRight;
   return inputs;
 }
 
