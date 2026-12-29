@@ -32,7 +32,8 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 
 ## packages/game-core/src/audio-volume/
 
-- Master volume is a Web Audio GainNode inserted between SDL2's ScriptProcessorNode and the AudioContext destination.
+- Master volume is a Web Audio GainNode inserted between SDL2's ScriptProcessorNode and the AudioContext destination. The sound of a music pack has a second one with the same value, so a tap can take the two apart.
+- The game's own sound leaves the core later than the picture of the same moment, by its buffers. The sound of a pack starts at that moment. The stream tap takes the pack through a delay of the same length, so both arrive in step with the picture. What the player hears on this computer has no delay added.
 - Mobile WebViews and browsers create the AudioContext suspended (autoplay policy). The game start tap's user activation has expired by the time the context exists, so the next real interaction resumes it, and the listeners remove themselves once the context runs.
 - Arming the gesture listeners again is harmless: duplicate listeners are de-duplicated by identity.
 - lastRequestedVolume is kept so a gain node created on demand starts at the last volume anyone asked for.

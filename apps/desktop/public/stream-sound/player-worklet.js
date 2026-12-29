@@ -1,4 +1,6 @@
 /* @layer renderer-app @kind entry */
+import { createRingReader } from './create-ring-reader.js';
+
 const FULL_SCALE = 32768;
 
 const RING_SECONDS = 2;
@@ -17,7 +19,7 @@ const STEADY_ERROR_SECONDS = 0.02;
 
 const REPORT_SECONDS = 1;
 
-const CUSHION_SECONDS = { step: 0.02, most: 0.12, ease: 0.001 };
+const CUSHION_SECONDS = { step: 0.04, most: 0.16, ease: 0.0002 };
 
 const MILLION = 1e6;
 
@@ -40,6 +42,7 @@ class StreamPlayer extends AudioWorkletProcessor {
     this.targetFrames = this.baseFrames;
     this.cushion = 0;
     this.excessFrames = Math.round(EXCESS_SECONDS * sampleRate);
+    this.readFrame = createRingReader(this.ring);
     this.readAt = 0;
     this.writeAt = 0;
     this.buffered = 0;
@@ -87,16 +90,11 @@ class StreamPlayer extends AudioWorkletProcessor {
   }
 
   render(outputs, ratio, gainEnd) {
-    const [left, right] = this.ring;
     const frames = outputs[0].length;
     const gainStep = (gainEnd - this.gain) / frames;
     for (let frame = 0; frame < frames; frame += 1) {
-      const at = Math.floor(this.readAt);
-      const next = (at + 1) % this.size;
-      const part = this.readAt - at;
       this.gain += gainStep;
-      outputs[0][frame] = (left[at] + (left[next] - left[at]) * part) * this.gain;
-      outputs[1][frame] = (right[at] + (right[next] - right[at]) * part) * this.gain;
+      this.readFrame(this.readAt, outputs, frame, this.gain);
       this.readAt += ratio;
       if (this.readAt >= this.size) this.readAt -= this.size;
     }

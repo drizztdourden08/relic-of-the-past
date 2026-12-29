@@ -1,4 +1,6 @@
 /* @layer renderer-lib @kind types */
+import type { MasterTap } from '@rotp/game-core';
+
 interface SoundFeedDeps {
   post: (packet: ArrayBuffer) => void;
   handOver: (port: MessagePort) => void;
@@ -21,7 +23,7 @@ interface TapSource {
 
 interface SoundTap {
   context: AudioContext;
-  node: AudioWorkletNode;
+  inputs: MasterTap;
   detach: () => void;
 }
 

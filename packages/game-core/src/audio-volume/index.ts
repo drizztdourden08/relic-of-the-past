@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
-export type { MasterAudioTarget } from './audio-volume.type';
+export type { MasterAudioTarget, MasterTap } from './audio-volume.type';
 export { getMasterAudioTarget } from './get-master-audio-target';
 export { initMasterVolume } from './init-master-volume';
 export { resetMasterVolume } from './reset-master-volume';
