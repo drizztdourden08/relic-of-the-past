@@ -6,6 +6,8 @@
   "choice.items": "Föremål",
   "choice.minimal": "Minimalt",
   "choice.normal": "Normalt",
+  "choice.double": "Dubbelt",
+  "choice.triple": "Tredubbelt",
   "choice.off": "Av",
   "choice.on": "På",
   "choice.order.progressive": "I ordning",

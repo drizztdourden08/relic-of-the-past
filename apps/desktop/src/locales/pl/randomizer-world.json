@@ -6,6 +6,8 @@
   "choice.items": "Przedmioty",
   "choice.minimal": "Minimalna",
   "choice.normal": "Normalne",
+  "choice.double": "Podwójnie",
+  "choice.triple": "Potrójnie",
   "choice.off": "Wyłączone",
   "choice.on": "Włączone",
   "choice.order.progressive": "Po kolei",
