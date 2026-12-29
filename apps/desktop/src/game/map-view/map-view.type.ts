@@ -1,11 +1,11 @@
 /* @layer renderer-lib @kind types */
-import type { DungeonMap, DungeonMapKey, InteriorMaps, MapItems, MapSave, WorldMap, WorldMapKey } from '@rotp/game-data';
+import type { DungeonMap, DungeonMapKey, InteriorMaps, MapItems, MapSave, SpecialPlace, WorldMap, WorldMapKey } from '@rotp/game-data';
 import type { MapDoorway, MapMark, MapPiece } from '@app/compounds/HudMap';
 
 type MapPlace =
   | { kind: 'dungeon'; key: DungeonMapKey; room: number }
   | { kind: 'interior'; room: number }
-  | { kind: 'outdoor'; key: WorldMapKey };
+  | { kind: 'outdoor'; key: WorldMapKey; special: SpecialPlace | null };
 
 type MapFile =
   | { kind: 'dungeon'; map: DungeonMap }
@@ -22,6 +22,8 @@ interface MapAround { pieces: MapPiece[]; marks: MapMark[]; doors: MapDoorway[] 
 
 interface CellPoint { x: number; y: number }
 
+interface BossSpot { floor: number; corner: CellPoint; x: number; y: number }
+
 interface Span { from: number; size: number }
 
-export type { CellPoint, MapAround, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup, Span };
+export type { BossSpot, CellPoint, MapAround, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup, Span };
