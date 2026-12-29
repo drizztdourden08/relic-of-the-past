@@ -53,6 +53,10 @@ export type { WorldMapPicture, WorldMapSide } from '../../world-map';
 export { createWorldMapPainter } from '../../world-map-painter';
 export { createPlainWater, createWaterEffect } from '../../world-map-water';
 export type { WaterEffect } from '../../world-map-water';
+export {
+  decodeWorldMapFacts, wasmGetWorldMapFacts, wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted,
+} from '../../bridge/world-map';
+export type { OutdoorPlace, StoryMark, WorldMapFacts } from '../../bridge/world-map';
 export { heroHeadPicture, readWorldSigns } from '../../world-map-signs';
 export type { SignPicture, WorldSignName, WorldSigns } from '../../world-map-signs';
 export type {

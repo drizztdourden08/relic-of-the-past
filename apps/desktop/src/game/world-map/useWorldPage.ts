@@ -6,6 +6,7 @@ import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useMapPageStore } from '@app/stores/map-page-store';
 import { hiddenScreens } from './hidden-screens';
 import { useMarkPictures } from './useMarkPictures';
+import { useWorldLists } from './useWorldLists';
 import { worldPictures } from './world-pictures';
 import { worldSight } from './world-sight';
 import { worldSpot } from './world-spot';
@@ -20,10 +21,11 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
   const facts = useMapFacts(isOutside);
   const pictures = useMemo(() => (isOutside ? worldPictures() : null), [isOutside]);
   const pictureOf = useMarkPictures(isOutside);
+  const lists = useWorldLists(isOutside);
   const zoom = useMapPageStore((s) => s.zoom);
 
   return useMemo(() => {
-    if (!facts || !pictures) return null;
+    if (!facts || !pictures || !lists) return null;
     const side = area < DARK_AREA ? 'light' : 'dark';
     const { linkX, linkY } = useGameUIStore.getState().map;
     const hero = worldSpot(linkX, linkY);
@@ -31,10 +33,10 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
       numbers: { world_ready: 1, map_zoom: zoom },
       view: {
         pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full', movesWater, pictureOf,
-        pins: [], marks: [{ id: 'hero', kind: 'hero', ...hero }], sight: () => worldSight(hero, zoom),
+        pins: [], marks: lists.marks, sight: () => worldSight(hero, zoom),
       },
     };
-  }, [area, facts, hidesUnseen, movesWater, pictureOf, pictures, zoom]);
+  }, [area, facts, hidesUnseen, lists, movesWater, pictureOf, pictures, zoom]);
 };
 
 export { useWorldPage };
