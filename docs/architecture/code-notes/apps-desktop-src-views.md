@@ -63,6 +63,13 @@ line of its own. A chest the room already holds as collected raises its toast wh
 connection is announced once, not at every try. No line shows on the title screen, so the last connection
 line that came there, such as a refused room, shows when a file is entered.
 
+These rules live in one feed (`start-notice-feed.ts`), and every place that shows notices hears it through
+`watchOnlineNotices`: the window, which the stream page `/game` repeats, and `/notices`, which keeps its own list.
+`/items` lists what `noticeOfEvent` makes of the same events. An item that comes again after an older save is
+loaded moves to the end of that list instead of standing there twice. Both lists start with the feed, before a
+page has connected, so an item that waited for the app is on the pages too. In Streamer Mode each place words the
+hidden player with the same keys (`HIDDEN_NOTICE_KEYS`), and the game's text box and the hints ask `shownSenderOf`.
+
 ## apps/desktop/src/views/DataHome/DataHome.constants.ts
 
 The card copy of the data home, one entry per page of the data area. Each item id is the page id (`data/<id>`), and each icon and title repeats the `meta` of that page. The page files are not imported here: a screen module loads on its own when its page opens, and the home must not pull every manager into its chunk. When a page is added, renamed or given another icon, change its entry here too. The groups follow the navigation groups, and Storage has no group in the navigation, so it sits under Data folder.

@@ -11,6 +11,12 @@ const SWEDISH_HINTS: HintTexts = {
   far: ['{item}. Plats hos {player}: {place}.', '{item}: {place}, hos {player}.'],
   farGiver: ['{place} hos {player} har det här: {item}.', '{place}, hos {player}: {item}.'],
   farAlone: ['{item}. Gömställe: hos {player}.'],
+  hidden: {
+    owned: '{item} till en annan spelare',
+    ownedAlone: 'ett föremål till en annan spelare',
+    far: ['{item}. Gömställe hos en annan spelare: {place}.', '{item}: {place}, hos en annan spelare.'],
+    farAlone: ['{item}. Gömställe: hos en annan spelare.'],
+  },
   sign: {
     on: ['De telepatiska plattorna har ibland en ledtråd åt dig.'],
     full: ['Varje telepatisk platta har en ledtråd åt dig.'],

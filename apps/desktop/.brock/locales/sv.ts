@@ -67,6 +67,7 @@ import app_sv_settings_picture from '../../src/locales/sv/settings-picture.json'
 import app_sv_settings_startup from '../../src/locales/sv/settings-startup.json';
 import app_sv_settings_window from '../../src/locales/sv/settings-window.json';
 import app_sv_sprite_packs from '../../src/locales/sv/sprite-packs.json';
+import app_sv_stream_views from '../../src/locales/sv/stream-views.json';
 import app_sv_tessera from '../../src/locales/sv/tessera.json';
 import app_sv_tools from '../../src/locales/sv/tools.json';
 import app_sv_updater from '../../src/locales/sv/updater.json';
@@ -162,6 +163,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'settings-startup', kind: 'app', messages: app_sv_settings_startup },
   { locale: 'sv', namespace: 'settings-window', kind: 'app', messages: app_sv_settings_window },
   { locale: 'sv', namespace: 'sprite-packs', kind: 'app', messages: app_sv_sprite_packs },
+  { locale: 'sv', namespace: 'stream-views', kind: 'app', messages: app_sv_stream_views },
   { locale: 'sv', namespace: 'tessera', kind: 'app', messages: app_sv_tessera },
   { locale: 'sv', namespace: 'tools', kind: 'app', messages: app_sv_tools },
   { locale: 'sv', namespace: 'updater', kind: 'app', messages: app_sv_updater },

@@ -1,5 +1,5 @@
 /* @layer renderer-widgets @kind types */
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { PadOverlayState } from '@drizztdourden08/brock-input/renderer';
 import type { ButtonIcon, InputBinding, ModernBindings, SnesButton } from '@rotp/game-data';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
@@ -75,6 +75,14 @@ interface PadView {
   extras: PadExtraKey[];
 }
 
+type FigureSize = { width: number; height: number };
+
+interface InkBounds { x: number; y: number; width: number; height: number }
+
+interface InkFit { drawnRef: RefObject<HTMLElement | null>; ink: InkBounds | null }
+
+interface NamedPadProps extends FigureSize, Pick<PadView, 'pad' | 'parts' | 'state'> {}
+
 interface PadFigureProps extends PadSource { names: boolean }
 
 interface CompactPadProps extends PadSource { shown: CompactShown }
@@ -87,6 +95,6 @@ interface ViewRowsProps { prefs: ControlsPrefs; setPref: PrefSetter }
 
 export type {
   ClassicSectionArgs, CompactKeysProps, CompactLine, CompactPadProps, CompactShown, CompactTileProps, ControlSectionData, ControlSectionProps,
-  ControlsPrefs, ControlsView, ControlTileProps, KeyboardShown, LiveControl, LiveViewProps, PadFigureProps, PadView,
+  ControlsPrefs, ControlsView, ControlTileProps, FigureSize, InkBounds, InkFit, KeyboardShown, NamedPadProps, LiveControl, LiveViewProps, PadFigureProps, PadView,
   PrefSetter, PressSource, SlotSectionArgs, ViewRowsProps,
 };

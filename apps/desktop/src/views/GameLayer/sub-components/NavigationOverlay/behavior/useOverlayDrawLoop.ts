@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useRef, useEffect } from 'react';
+import { useFedCoreStore } from '../../../../../stores/fed-core-store';
 import { useNavigationOverlayStore } from '../../../../../stores/navigation-overlay-store';
 import { useGameUIStore } from '../../../../../stores/game-ui-store';
 import { wasmGetViewportInfo } from '../../../../../game';
@@ -30,7 +31,7 @@ const useOverlayDrawLoop = (params: OverlayDrawLoopParams): void => {
 
     const overlay = { results, connections, fallHoleSpawns, crossings, annotations, hiddenKinds, setLockedPath };
     const draw = () => {
-      const vp = wasmGetViewportInfo();
+      const vp = useFedCoreStore.getState().fed?.viewport ?? wasmGetViewportInfo();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (vp?.isGameplay) {
         drawOverlayFrame({ ctx, vp, width, height, result, isIndoors, activeScreenIndex, perLayer, mouseState: mouseStateRef.current, overlay });

@@ -45,5 +45,6 @@
   "store.duplicateFailed": "\"{name}\" kon niet worden gedupliceerd. De details staan in het logboek.",
   "store.installFailed": "Deze download kon niet worden geïnstalleerd. De details staan in het logboek.",
   "store.uninstallFailed": "Dit item kon niet worden verwijderd. De details staan in het logboek.",
-  "hub.token.label": "Aanmelding bij Sanctuary en Hookshop"
+  "hub.token.label": "Aanmelding bij Sanctuary en Hookshop",
+  "streamViews.playSound": "Het spelgeluid afspelen"
 }

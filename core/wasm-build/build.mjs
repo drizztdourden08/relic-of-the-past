@@ -25,6 +25,7 @@ const snesSrcs = [
 
 const hookSrcs = [
   'area_graphics',
+  'stream_frame',
   'game_hooks', 'state_queries', 'state_queries_sprites', 'state_queries_grids',
   'state_queries_room_grid', 'state_queries_progress',
   'state_queries_tables', 'state_queries_rooms', 'state_queries_room_exits',
@@ -77,7 +78,7 @@ const hookSrcs = [
 
 const emMain = [
   'emscripten_main.c', 'emscripten_sdl.c', 'emscripten_api.c', 'emscripten_io.c',
-  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_view.c',
+  'emscripten_pacing.c', 'emscripten_sound_preview.c', 'emscripten_volumes.c', 'emscripten_clean_frame.c', 'emscripten_bare_frame.c', 'emscripten_view.c',
   'emscripten_debug_gba.c', 'object_probe.c', 'room_probe.c',
 ].map((f) => join(here, f));
 

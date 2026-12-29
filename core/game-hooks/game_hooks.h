@@ -1024,6 +1024,11 @@ uint8 GameHook_StartingPointMusic(int starting_point, uint8 vanilla);
 // that entrance, so the host's remap can reach it. Identity unless external music is on.
 uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla);
 
+// ─── Stream picture (stream_frame.c) ───
+// Called by the main loop once per drawn frame with the buffer it handed to the PPU, so a host can
+// read the drawn picture through WasmStreamFrameInfo. Stores five numbers and returns.
+void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, int height, int inputs);
+
 // ─── Sound (sound_hooks.c): the channels, the host's claims and the sound trace ───
 #include "sound_hooks.h"
 

@@ -8,6 +8,7 @@ import { palaceOn } from '@app/game/live-settings';
 import { trackerCheckRecords } from '@rotp/navigation';
 import { recordNameMatches } from '@app/game/record-text';
 import { getSessionState, subscribeSessionStore } from '@app/game/randomizer-client';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { useT, useWidgetPref } from '@drizztdourden08/brock-react';
 import { DisabledOverlay } from '@drizztdourden08/tessera/composites';
 import type { CheatTabProps } from '../../CheatsWidget.type';
@@ -18,6 +19,7 @@ import './ChecksTab.css';
 
 const ChecksTab = ({ gates }: CheatTabProps) => {
   const t = useT();
+  const streaming = useStreamerMode();
   const [search, setSearch] = useWidgetPref<string>('cheats', 'itemsSearch', '');
   const [completedChecks, setCompletedChecks] = useState<Set<CheckId>>(() => getCompletedChecks());
   const [sessionState, setSessionState] = useState(() => getSessionState());
@@ -39,8 +41,8 @@ const ChecksTab = ({ gates }: CheatTabProps) => {
   }, [search, allChecks]);
 
   const plans = useMemo(
-    () => new Map(filteredChecks.map((check) => [check.id, planCheckGrant(check, t)] as const)),
-    [filteredChecks, sessionState, t],
+    () => new Map(filteredChecks.map((check) => [check.id, planCheckGrant(check, t, streaming)] as const)),
+    [filteredChecks, sessionState, t, streaming],
   );
   return (
     <DisabledOverlay active={!gates.allowed.items} message={gates.reason('items')} contained className="cheats-fill">

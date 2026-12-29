@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind types */
+import type { RefObject } from 'react';
 import type { GameUIState } from '@rotp/game-data';
 import type { HudNotices, HudWordsReader } from '@rotp/hud';
 
@@ -82,6 +83,12 @@ interface LayoutNoticeSkin {
   words: HudWordsReader;
 }
 
+interface RoomSize {
+  roomRef: RefObject<HTMLElement | null>;
+  width: number;
+  height: number;
+}
+
 export type {
-  HudConfig, HudData, HudDrawChoice, LayoutNoticeSkin, PauseMenuConfig, PauseMenuData, UseHudResult, UsePauseMenuResult,
+  HudConfig, HudData, HudDrawChoice, LayoutNoticeSkin, PauseMenuConfig, PauseMenuData, RoomSize, UseHudResult, UsePauseMenuResult,
 };

@@ -21,17 +21,21 @@ interface LabelTexts {
   triforceGoal: string;
 }
 
-interface ArrivalTexts {
-  delivered: Lines;
-  fromServer: Lines;
+interface PlayerTexts {
   online: Lines;
   junk: Lines;
   money: Lines;
   progressive: Lines;
   sentItem: string;
   sentAlone: string;
-  anotherPlayer: string;
-  anotherSender: string;
+}
+
+interface ArrivalTexts extends PlayerTexts {
+  delivered: Lines;
+  fromServer: Lines;
+  junk: Lines;
+  progressive: Lines;
+  hidden: PlayerTexts;
 }
 
 interface PlainFlavour { plain: Lines }

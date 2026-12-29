@@ -1,15 +1,15 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
-import { getProfileId, isTrueQuarterMagic, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
-import { acquiredNow, isMushroomHeld } from '@app/game/acquired-items';
-import { playMinutes } from '@app/game/session-tracker';
+import { useShallow } from 'zustand/react/shallow';
 import { useTouchProfileActive } from '@app/input/touch-pad/useTouchProfileActive';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
 import { usePadBindings } from '@app/hud/touch-pad-place';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
 import { menuButtons } from './menu-buttons';
+import { menuCoreNow } from './menu-core-now';
 
 const useMenuGame = (): MenuGame => {
   const inventory = useGameUIStore((s) => s.inventory);
@@ -24,19 +24,22 @@ const useMenuGame = (): MenuGame => {
   const bindings = usePadBindings();
   const dungeonItems = useStatusModel();
   const byTouch = useTouchProfileActive();
+  const fed = useFedCoreStore(useShallow(({ fed: core }) => core && {
+    wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle, playMinutes: core.playMinutes,
+    mushroomHeld: core.mushroomHeld, acquired: core.acquired, functions: core.functions,
+  }));
 
-  return useMemo(() => ({
-    inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
-    activeItem: wantedActiveItem() || activeItem,
-    ownedMax: ownedMax(),
-    ...menuButtons(scheme === 'modern' ? bindings : null, assignments),
-    prizesShuffled: sessionGateArmed('prizeShuffle'),
-    isTrueQuarter: isTrueQuarterMagic(),
-    playMinutes: playMinutes(getProfileId()),
-    mushroomHeld: isMushroomHeld(),
-    acquired: acquiredNow(fileNumber),
-  }), [
-    activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fileNumber, fourSword, hud, inventory,
+  return useMemo(() => {
+    const { wantedItem, prizeShuffle, ...core } = fed ?? menuCoreNow(fileNumber);
+    return {
+      inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
+      ...menuButtons(scheme === 'modern' ? bindings : null, assignments, fed?.functions),
+      ...core,
+      activeItem: wantedItem || activeItem,
+      prizesShuffled: prizeShuffle,
+    };
+  }, [
+    activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fed, fileNumber, fourSword, hud, inventory,
     palaceIndex, scheme,
   ]);
 };

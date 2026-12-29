@@ -8,7 +8,7 @@ import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { translateKeyLabel } from '@app/input/key-label';
 import { mappingIcon } from './mapping-icon';
 
-const snesButtonGlyph = (profile: InputProfile | null, snes: SnesButton, devices: DetectedDevice[], t: I18n['t']): ButtonGlyph => {
+const snesButtonGlyph = (profile: Pick<InputProfile, 'mappings'> | null, snes: SnesButton, devices: DetectedDevice[], t: I18n['t']): ButtonGlyph => {
   const mapping = profile?.mappings.find((m) => m.snesButton === snes);
   const binding = mapping?.binding;
   if (!mapping || !binding || binding.type === 'none') return { src: getSnesIconUrl(snes), label: snes };
