@@ -3105,7 +3105,7 @@
       "stack": "up",
       "gap": 3,
       "insetX": 6,
-      "insetY": 8,
+      "insetY": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4 ? minimap_size * 3.98 + minimap_name * 10 + 9 : 8"},
       "max": 3
     },
     "timing": {

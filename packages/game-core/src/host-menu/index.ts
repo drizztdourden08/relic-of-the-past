@@ -9,6 +9,7 @@ export { saveAndQuitHostMenu } from './save-and-quit-host-menu';
 export { saveHostMenu } from './save-host-menu';
 export { setActiveItem } from './set-active-item';
 export { setGear } from './set-gear';
+export { setMapWanted } from './set-map-wanted';
 export { setTakeover } from './set-takeover';
 export { showPlayer } from './show-player';
 export { wantedActiveItem } from './wanted-active-item';

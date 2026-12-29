@@ -4,7 +4,7 @@ import type { GameSettings } from '@rotp/features';
 const HUD_STORE_KEYS: (keyof GameSettings)[] = [
   'hudMode', 'hudStyle', 'hudRatio', 'customHudAspectW', 'customHudAspectH', 'hudEnhancedParts',
   'hudHeartMode', 'hudMagicMode', 'hudCountLayout', 'hudCountdownStyle', 'hudStreamerMode',
-  'hudMaps', 'minimap', 'minimapShape', 'minimapCorner', 'minimapSize', 'minimapZoom', 'minimapStrength', 'minimapSigns', 'minimapTurns',
+  'hudMaps', 'mapMemory', 'minimap', 'minimapShape', 'minimapCorner', 'minimapSize', 'minimapZoom', 'minimapStrength', 'minimapSigns', 'minimapTurns',
   'vanillaSafe', 'langPauseWords', 'showMaxItemsInYellow',
 ];
 

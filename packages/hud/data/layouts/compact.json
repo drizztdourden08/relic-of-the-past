@@ -1915,7 +1915,7 @@
     ]
   },
   "notices": {
-    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 8, "insetY": 8, "max": 3},
+    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 8, "insetY": {"from": "data", "expr": "minimap == 1 and minimap_corner == 4 ? minimap_size * 3.98 + minimap_name * 10 + 9 : 8"}, "max": 3},
     "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
       "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},

@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind component */
 import { useEffect, useMemo } from 'react';
+import { useMapPage } from '@app/game/map-view';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
 import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
@@ -7,6 +8,8 @@ import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
 import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
 import { stayingNodes } from '../../behavior/staying-nodes';
+import { useMapOpening } from '../../behavior/useMapOpening';
+import { useMapPageFocus } from '../../behavior/useMapPageFocus';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
 import { useMenuEscape } from '../../behavior/useMenuEscape';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
@@ -27,14 +30,20 @@ const MenuSession = (props: MenuSessionProps) => {
   const { ctx, art } = hud;
   const { pressed, notePress } = usePressedSlot();
   const scope = useMemo(() => ({ ...art.dataScope, pressed_slot: pressed }), [art.dataScope, pressed]);
-  const feed = useMenuFeed(scope);
+  const page = useMapPage();
+  const feed = useMenuFeed(scope, page);
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;
   const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
   const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
   useMenuEscape(open, send);
+  useMapPageFocus(focus);
+  useMapOpening(menu, page !== null, send);
   const drawing = useSessionDrawing({ menu, hero, snapshot, focus });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
+  const content = useMemo(
+    () => ({ ...art.content, map: { around: art.content.map?.around ?? null, floor: page?.view ?? null } }), [art.content, page],
+  );
   const nodes = useMemo(() => {
     if (!isMeasured) return [];
     return open ? placed : stayingNodes(placed);
@@ -58,7 +67,7 @@ const MenuSession = (props: MenuSessionProps) => {
       spills={showsButtons}
       handlers={handlers}
     >
-      <HudNodeRenderer nodes={nodes} {...art} dataScope={dataScope} menu={drawing} />
+      <HudNodeRenderer nodes={nodes} {...art} content={content} dataScope={dataScope} menu={drawing} />
       {showsButtons && (
         <TouchTargets spots={spots} scale={scale}><HudNodeRenderer nodes={onButtons} {...art} /></TouchTargets>
       )}
