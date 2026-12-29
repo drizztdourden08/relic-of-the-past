@@ -12,7 +12,7 @@ const usage = {
 
 const Mounted = () => <RaceRoom />;
 `,
-  propsHash: '',
+  propsHash: '69a6789bb8733db8',
 } satisfies ComponentUsage;
 
 export { usage };
