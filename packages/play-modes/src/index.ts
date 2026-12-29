@@ -34,5 +34,8 @@ export { nextFindWatch } from './hide-and-seek/found/next-find-watch';
 export { samePlace } from './hide-and-seek/found/same-place';
 export { countClose } from './hide-and-seek/found/count-close';
 export { mayHiderBeAt } from './hide-and-seek/found/may-hider-be-at';
+export type { HidingPlace } from './hide-and-seek/found/hiding-place.type';
+export { SHUT_ROOM_GROUPS } from './hide-and-seek/found/shut-rooms.constants';
+export { isShutRoom } from './hide-and-seek/found/is-shut-room';
 export { mayHideIn } from './hide-and-seek/found/may-hide-in';
 export { lastGoodGround } from './hide-and-seek/found/last-good-ground';

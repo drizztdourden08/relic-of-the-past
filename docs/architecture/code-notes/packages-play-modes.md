@@ -7,7 +7,7 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 
 - The package imports nothing: no other `@rotp` package, no clock, no random source. Time comes in with each event and chance comes from the seed text, so the app and a server get the same result from the same events.
 - What a server without the game can run, because it is only numbers and texts: `rules/`, `game/`, `round/`, `points/`, `picture/step-at`, `picture/ms-to-next-step`, `picture/clues-at-step`, `found/next-find-watch`, `found/count-close` and `found/may-hider-be-at`. A place is compared, never understood.
-- What needs the game: filling a `Spot` from the running core, the kind and region of a place for `mayHideIn`, whether ground can be walked to for `lastGoodGround`, the words of a clue, the distance for `warmthOf`, the picture that `pieceOfStep` cuts, and carrying out `items`, `enemies` and `flyInBothWorlds`.
+- What needs the game: filling a `Spot` from the running core, the kind and region of a hiding place for `mayHideIn`, whether ground can be walked to for `lastGoodGround`, the words of a clue, the distance for `warmthOf`, the picture that `pieceOfStep` cuts, and carrying out `items`, `enemies` and `flyInBothWorlds`.
 
 ## packages/play-modes/src/hide-and-seek/rules/
 
@@ -40,3 +40,4 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 - `Place` has the shape of the plan for playing together. `firm` is false while the game changes the screen. `entrance` is set only for a room that several houses share, and null otherwise. Two players in one dungeon room would count as apart if they came in by different doors.
 - Near counts the wider of the two distances between the players, in tiles of 16 pixels. Touching is one tile. A wall between them is not seen here.
 - After a change of screen the hider cannot be found for 5 seconds. A seeker who changes the screen has no wait, or he would stand beside the hider for 5 seconds.
+- `SHUT_ROOM_GROUPS` names every room no seeker can walk to, grouped by the reason, and `mayHideIn` refuses them all. `lastRoom` has no way out. `noWayIn` has no door that leads in. `caneOnly` is crossed only on platforms the cane makes. `blockedHole` needs a fall through a hole that stands behind blocks. `optionalPalace` is a palace that exists only when its own option is on. A room outside the list can still hold ground nobody reaches, which is what `lastGoodGround` is for.

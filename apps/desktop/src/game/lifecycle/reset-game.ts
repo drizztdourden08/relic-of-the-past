@@ -6,6 +6,7 @@ import { followItems } from '../acquired-items';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
+import { forgetRound } from '../prepared-round/forget-round';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
@@ -44,6 +45,7 @@ const resetGame = async (): Promise<void> => {
   setProfileId(null);
   Object.assign(window, { __zelda3Module: null });
   resetHostGates();
+  forgetRound();
   setState({ status: 'idle', error: null });
 };
 

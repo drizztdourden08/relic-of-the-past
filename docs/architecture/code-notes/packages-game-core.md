@@ -105,6 +105,12 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Area heads: the 64-entry table that groups screens into big areas.
 - Entrance spawns carry playerX, playerY and startingBg; the starting layer is the high nibble of the fifth byte.
 
+## packages/game-core/src/bridge/open-world/
+
+- `OPEN_WORLD_SWITCH` mirrors the enum of `core/game-hooks/open_world.h`. The core keeps the wish outside the save state and copies it into one recorded WRAM byte each frame, so it stays on through a state load and must be cleared by hand when the round ends.
+- Doors, floors and blocks are read while a room loads. A room that is already on the screen keeps its own until Link leaves it.
+- Under Vanilla Safe the core runs with the byte at 0, whatever was asked for.
+
 ## packages/game-core/src/bridge/player-state.ts
 
 - Live player-state bytes for the widget's state chips (WasmGetPlayerStateInfo). Byte layout mirrors state_queries.c.
