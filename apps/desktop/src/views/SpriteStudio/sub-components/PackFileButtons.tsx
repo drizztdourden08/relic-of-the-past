@@ -22,7 +22,7 @@ const PackFileButtons = ({ model }: StudioScreenProps) => {
           target={target}
           game={game}
           replacement={pack.replacements.find((candidate) => candidate.target === target.id)}
-          onSave={actions.saveReplacement}
+          onSave={(replacement) => void actions.saveReplacement(replacement)}
         />
       ) : (
         <Button variant="secondary" size="sm" icon={<Icon name="upload" />} disabled>{t('views-sprite-studio:action.importPng')}</Button>

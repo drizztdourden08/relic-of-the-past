@@ -1,16 +1,17 @@
 /* @layer renderer-components @kind component */
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { DynamicInput } from '@drizztdourden08/tessera/composites';
-import { HOST_PATTERN, IP_PATTERN, addressLists, addressSlots } from '../LobbySetup.constants';
+import { HIDDEN_IP_PATTERN, HOST_PATTERN, IP_PATTERN, addressLists, addressSlots } from '../LobbySetup.constants';
 import type { RemoteAddressProps } from '../LobbySetup.type';
 
-const RemoteAddress = ({ value, onChange, disabled }: RemoteAddressProps) => {
+const RemoteAddress = ({ value, onChange, disabled, streamer }: RemoteAddressProps) => {
   const t = useT();
   const text = useText();
+  const ipPattern = streamer ? HIDDEN_IP_PATTERN : IP_PATTERN;
   return (
     <DynamicInput
       className="lobby-setup__address"
-      pattern={value.kind === 'ip' ? IP_PATTERN : HOST_PATTERN}
+      pattern={value.kind === 'ip' ? ipPattern : HOST_PATTERN}
       lists={addressLists(text)}
       slots={addressSlots(text)}
       value={value}

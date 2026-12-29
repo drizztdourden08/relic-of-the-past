@@ -3,20 +3,22 @@ import { useMemo, useState } from 'react';
 import { Callout, Field, Select, Stack } from '@drizztdourden08/tessera/primitives';
 import { Dialog } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import type { ImportDialogProps } from '../SlotDialogs.type';
 
 const ImportDialog = ({ source, file, replaced, onImport, onClose }: ImportDialogProps) => {
   const t = useT();
+  const streaming = useStreamerMode();
   const { fileName, files } = source;
   const [picked, setPicked] = useState<string | null>(null);
   const chosen = files.find(({ slot }) => String(slot) === picked) ?? files[0] ?? null;
 
   const options = useMemo(() => files.map(({ slot, name }) => ({
     value: String(slot),
-    label: name === null
+    label: name === null || streaming
       ? t('save-studio:slot.file', { file: slot + 1 })
       : t('save-studio:slot.option', { file: slot + 1, name }),
-  })), [files, t]);
+  })), [files, streaming, t]);
 
   return (
     <Dialog

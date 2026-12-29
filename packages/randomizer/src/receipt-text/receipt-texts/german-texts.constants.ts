@@ -22,8 +22,15 @@ const GERMAN_TEXTS: TranslatedTexts = {
     progressive: ['{item}: besser als zuvor.'],
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',
-    anotherPlayer: 'jemand anderen',
-    anotherSender: 'Jemand anderes',
+    hidden: {
+      online: [
+        'Ein anderer Spieler hat in seiner Welt etwas für dich gefunden: {item}.',
+        'Ein anderer Spieler schickt dir: {item}!',
+        'Von einem anderen Spieler: {item}',
+      ],
+      sentItem: 'An einen anderen Spieler geschickt: {item}!',
+      sentAlone: 'An einen anderen Spieler geschickt!',
+    },
   },
   flavours: {
     'small-key': {

@@ -1,5 +1,8 @@
 /* @layer bridge-wasm @kind logic */
-import { dungeonItemReceiveIdOfRecord, getItem, prizeReceiveIdOfName, progressiveReceiveIdOfName, upgradeReceiveIdOfName } from '@rotp/game-data';
+import {
+  dungeonItemReceiveIdOfRecord, fourSwordReceiveIdOfName, getItem, prizeReceiveIdOfName, progressiveReceiveIdOfName,
+  upgradeReceiveIdOfName,
+} from '@rotp/game-data';
 import { itemKeyName } from '../../world/display-names/item-key-name';
 import { RETRO_QUIVER_GRANT_ITEM, RETRO_QUIVER_ITEM } from '../../world/retro/retro-bow.constants';
 import { sessionWalletTable } from '../session-wallet-table';
@@ -13,6 +16,7 @@ const resolveLocalItemId = (
   const crystalOrPrize = prizeReceiveIdOfName(standardItemName);
   if (crystalOrPrize !== undefined) return crystalOrPrize;
   const virtual = progressiveReceiveIdOfName(standardItemName)
+    ?? fourSwordReceiveIdOfName(standardItemName)
     ?? upgradeReceiveIdOfName(standardItemName, walletTable);
   if (virtual !== undefined) return virtual;
   if (standardItemName === itemKeyName(RETRO_QUIVER_ITEM)) return receiveIdOf(getItem(RETRO_QUIVER_GRANT_ITEM));

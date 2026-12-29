@@ -3,11 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { reduceQuick } from '@rotp/hud';
 import type { HudQuickEvent, HudQuickState } from '@rotp/hud';
 import type { MenuGame } from '@app/hud/menu-data';
+import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { dropLayoutMenu } from '../../../behavior/drop-layout-menu';
 import { errorText } from '../../../behavior/error-text';
 import { performEffect } from '../../../behavior/perform-effect';
 import type { QuickEngineInput, QuickRelay } from '../QuickMenuLayer.type';
 import { openQuickState } from './open-quick-state';
+import { quickLive } from './quick-live';
 import { quickMemory } from './quick-memory';
 
 const useQuickEngine = (
@@ -15,8 +17,11 @@ const useQuickEngine = (
   game: MenuGame,
 ): { state: HudQuickState; send: QuickRelay['send'] } => {
   const source = useMemo(() => ({ quick, data, words }), [data, quick, words]);
-  const [state, setState] = useState<HudQuickState>(() => openQuickState(source));
+  const [held, setState] = useState<HudQuickState>(() => openQuickState(source));
+  const state = useFedCoreStore((s) => s.fed?.quick) ?? held;
   const live = useRef({ state, source, game });
+
+  useEffect(() => { quickLive.state = state; }, [state]);
 
   useEffect(() => { live.current = { state, source, game }; }, [game, source, state]);
 

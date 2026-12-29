@@ -86,8 +86,13 @@ export { extractLangEntry } from './text/build-language-entry/extract-lang-entry
 export { kFontTypes } from './text/data/font-data';
 export { GLYPH_RAMP } from './text/data/glyph-ramp';
 export { usesNewFormat } from './text/data/language-data/uses-new-format';
+export { plainQuarterMagicLines } from './text/data/quarter-magic-lines/plain-quarter-magic-lines';
+export type { QuarterMagicLanguage } from './text/data/quarter-magic-lines/quarter-magic-lines.type';
+export { quarterMagicText } from './text/data/quarter-magic-lines/quarter-magic-text';
 export { encodableTemplates } from './text/data/randomizer-templates/encodable-templates';
 export { randomizerTemplateTexts } from './text/data/randomizer-templates/randomizer-template-texts';
+export { receiptTemplateTexts } from './text/data/randomizer-templates/receipt-template-texts';
+export { templateLanguage } from './text/data/randomizer-templates/template-language';
 export { RANDOMIZER_MSG_BASE, RANDOMIZER_RECEIPT_MSG } from './text/data/randomizer-templates/randomizer-templates.constants';
 export { formatDialogueText } from './text/dialogue-decoder/format-dialogue-text';
 export { kCmdInfo } from './text/dialogue-encoder/cmd-info';

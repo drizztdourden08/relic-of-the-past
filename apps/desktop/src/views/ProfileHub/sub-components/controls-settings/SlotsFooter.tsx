@@ -2,6 +2,7 @@
 import { useCallback, useMemo } from 'react';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { DEFAULT_LAYOUT } from '@rotp/hud';
+import { useHudLayouts } from '@app/hooks/useHudLayouts';
 import { AbsentAssignments } from './AbsentAssignments';
 import type { InputProfile } from '@drizztdourden08/brock-input';
 import { clashName } from './clash-name';
@@ -13,7 +14,6 @@ import { profileLayoutId } from './profile-layout-id';
 import { SchemeLayoutRow } from './SchemeLayoutRow';
 import { SlotClashes } from './SlotClashes';
 import type { SlotsFooterProps } from './slots-footer.type';
-import { useHudLayouts } from './useHudLayouts';
 import './SlotsFooter.css';
 
 const SlotsFooter = ({ context, assignments, functions, onChange }: SlotsFooterProps) => {

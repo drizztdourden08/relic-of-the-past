@@ -13,6 +13,7 @@ import { meta as dataStudiosCharactersPageMeta } from '../src/screens/data/studi
 import { meta as dataStudiosLanguagesPageMeta } from '../src/screens/data/studios/languages.page';
 import { meta as dataStudiosMsuPageMeta } from '../src/screens/data/studios/msu.page';
 import { meta as dataStudiosSavesPageMeta } from '../src/screens/data/studios/saves.page';
+import { meta as dataStudiosSpritePacksPageMeta } from '../src/screens/data/studios/sprite-packs.page';
 import GameAppContributingSettings, { meta as gameAppContributingSettingsMeta } from '../src/screens/game/app/contributing.settings';
 import GameAppStartupSettings, { meta as gameAppStartupSettingsMeta } from '../src/screens/game/app/startup.settings';
 import GameExtrasBugfixesSettings, { meta as gameExtrasBugfixesSettingsMeta } from '../src/screens/game/extras/bugfixes.settings';
@@ -32,7 +33,6 @@ import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '
 import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '../src/screens/game/video/window.settings';
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
 import { meta as hudLayoutCardMeta } from '../src/screens/hud-layout.card';
-import { meta as spriteStudioCardMeta } from '../src/screens/sprite-studio.card';
 import { meta as storeCatalogueBrowsePageMeta } from '../src/screens/store/catalogue/browse.page';
 import { meta as storeCatalogueCharacterPageMeta } from '../src/screens/store/catalogue/character.page';
 import { meta as storeCatalogueLanguagePageMeta } from '../src/screens/store/catalogue/language.page';
@@ -41,6 +41,7 @@ import { meta as storeCatalogueNamesPageMeta } from '../src/screens/store/catalo
 import { meta as storeHomeHeroMeta } from '../src/screens/store/home.hero';
 import { meta as storeMineInstalledPageMeta } from '../src/screens/store/mine/installed.page';
 import { meta as storeMineUpdatesPageMeta } from '../src/screens/store/mine/updates.page';
+import { meta as streamViewsCardMeta } from '../src/screens/stream-views.card';
 
 const screenTree = buildScreenTree(config, [
   { kind: 'card', id: 'credits', component: lazyComponent(() => import('../src/screens/credits.card')), meta: creditsCardMeta },
@@ -53,6 +54,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'page', bucket: 'data', group: 'studios', id: 'languages', component: lazyComponent(() => import('../src/screens/data/studios/languages.page')), meta: dataStudiosLanguagesPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'msu', component: lazyComponent(() => import('../src/screens/data/studios/msu.page')), meta: dataStudiosMsuPageMeta },
   { kind: 'page', bucket: 'data', group: 'studios', id: 'saves', component: lazyComponent(() => import('../src/screens/data/studios/saves.page')), meta: dataStudiosSavesPageMeta },
+  { kind: 'page', bucket: 'data', group: 'studios', id: 'sprite-packs', component: lazyComponent(() => import('../src/screens/data/studios/sprite-packs.page')), meta: dataStudiosSpritePacksPageMeta },
   { kind: 'settings', bucket: 'game', group: 'app', id: 'contributing', sections: GameAppContributingSettings, meta: gameAppContributingSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'app', id: 'startup', sections: GameAppStartupSettings, meta: gameAppStartupSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'extras', id: 'bugfixes', sections: GameExtrasBugfixesSettings, meta: gameExtrasBugfixesSettingsMeta },
@@ -73,7 +75,6 @@ const screenTree = buildScreenTree(config, [
   { kind: 'settings', bucket: 'game', group: 'video', id: 'window', sections: GameVideoWindowSettings, meta: gameVideoWindowSettingsMeta },
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },
   { kind: 'card', id: 'hud-layout', component: lazyComponent(() => import('../src/screens/hud-layout.card')), meta: hudLayoutCardMeta },
-  { kind: 'card', id: 'sprite-studio', component: lazyComponent(() => import('../src/screens/sprite-studio.card')), meta: spriteStudioCardMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'browse', component: lazyComponent(() => import('../src/screens/store/catalogue/browse.page')), meta: storeCatalogueBrowsePageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'character', component: lazyComponent(() => import('../src/screens/store/catalogue/character.page')), meta: storeCatalogueCharacterPageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'language', component: lazyComponent(() => import('../src/screens/store/catalogue/language.page')), meta: storeCatalogueLanguagePageMeta },
@@ -82,6 +83,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'hero', bucket: 'store', id: 'home', component: lazyComponent(() => import('../src/screens/store/home.hero')), meta: storeHomeHeroMeta },
   { kind: 'page', bucket: 'store', group: 'mine', id: 'installed', component: lazyComponent(() => import('../src/screens/store/mine/installed.page')), meta: storeMineInstalledPageMeta },
   { kind: 'page', bucket: 'store', group: 'mine', id: 'updates', component: lazyComponent(() => import('../src/screens/store/mine/updates.page')), meta: storeMineUpdatesPageMeta },
+  { kind: 'card', id: 'stream-views', component: lazyComponent(() => import('../src/screens/stream-views.card')), meta: streamViewsCardMeta },
   ...devScreens,
 ], searchIndex);
 

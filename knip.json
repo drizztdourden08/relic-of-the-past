@@ -54,6 +54,7 @@
         "electron/main.ts",
         "electron/preload.ts",
         "src/main.tsx",
+        "src/stream/main.tsx",
         "src/ipc/contract.type.ts",
         "src/augment.ts",
         "src/profile.type.ts",

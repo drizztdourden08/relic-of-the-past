@@ -12,10 +12,11 @@ const useOwnedScope = (): Record<string, number> => {
   const moonPearl = useGameUIStore((s) => s.equipment.moonPearl);
   const pendants = useGameUIStore((s) => s.dungeonProgress.pendants);
   const crystals = useGameUIStore((s) => s.dungeonProgress.crystals);
+  const fourSword = useGameUIStore((s) => s.fourSword);
 
   return useMemo(
-    () => hudOwnedScope({ items, bottles, gear: { boots, flippers, gloves, moonPearl }, pendants, crystals }),
-    [boots, bottles, crystals, flippers, gloves, items, moonPearl, pendants],
+    () => hudOwnedScope({ items, bottles, gear: { boots, flippers, gloves, moonPearl }, pendants, crystals, fourSword }),
+    [boots, bottles, crystals, flippers, fourSword, gloves, items, moonPearl, pendants],
   );
 };
 

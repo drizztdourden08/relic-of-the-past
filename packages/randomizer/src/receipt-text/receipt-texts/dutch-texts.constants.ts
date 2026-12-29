@@ -22,8 +22,15 @@ const DUTCH_TEXTS: TranslatedTexts = {
     progressive: ['{item}: beter dan eerst.'],
     sentItem: 'Verstuurd naar {player}: {item}!',
     sentAlone: 'Verstuurd naar {player}!',
-    anotherPlayer: 'een andere speler',
-    anotherSender: 'Een andere speler',
+    hidden: {
+      online: [
+        'Een andere speler vond iets voor jou in zijn eigen wereld: {item}.',
+        'Een andere speler stuurt je: {item}!',
+        'Van een andere speler: {item}',
+      ],
+      sentItem: 'Verstuurd naar een andere speler: {item}!',
+      sentAlone: 'Verstuurd naar een andere speler!',
+    },
   },
   flavours: {
     'small-key': {

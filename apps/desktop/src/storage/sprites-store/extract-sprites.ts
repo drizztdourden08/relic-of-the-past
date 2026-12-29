@@ -7,6 +7,7 @@ import { runImportJob } from '../import-job';
 import { platformFiles } from '../platform-files';
 import { errorText } from '../localized-error';
 import { extractJapaneseGraphics } from './extract-japanese-graphics';
+import { storePalacePictures } from './store-palace-pictures';
 import { spriteRomBytes } from './sprite-rom-bytes';
 import { SPRITE_DEFS } from './sprites-store.constants';
 import type { SpritesResult } from './sprites-store.type';
@@ -28,6 +29,7 @@ const extractSprites = async (romFile: string): Promise<{ success: boolean; coun
         const extracted = await usSpriteFallback(romFile, spriteRom, result);
         await sprites.writeSprites(platformFiles(), romFile, extracted);
         await extractJapaneseGraphics(romFile, romBytes);
+        await storePalacePictures(romFile);
         return extracted;
       },
     });

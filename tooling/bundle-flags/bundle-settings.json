@@ -430,6 +430,16 @@
       "sites": [
         "core/zelda3/src/messaging.c (WorldMap_ExitMap, DungeonMap_RecoverGFX) via GameHook_MapClosed"
       ]
+    },
+    {
+      "id": "mountainGraphics",
+      "name": "Death Mountain graphics",
+      "userMessage": "Death Mountain keeps its own graphics when you fly there before the story allows it, or walk over its edge.",
+      "category": "visual-only",
+      "bundleFlag": "MiscBugFixes",
+      "sites": [
+        "core/zelda3/src/overworld.c (OverworldOverlay_HandleRain, OverworldHandleTransitions, PreOverworld_LoadOverlays, Module09_LoadNewSprites) via area_graphics.c"
+      ]
     }
   ]
 }

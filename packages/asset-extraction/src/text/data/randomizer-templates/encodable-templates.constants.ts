@@ -1,4 +1,4 @@
 /* @layer shared-asset-extraction @kind constants */
-const ROW_COMMAND = /\[\d\]/g;
+const TEXT_COMMAND = /\[(?:[123]|Scroll|Waitkey|Position \d+)\]/g;
 
-export { ROW_COMMAND };
+export { TEXT_COMMAND };

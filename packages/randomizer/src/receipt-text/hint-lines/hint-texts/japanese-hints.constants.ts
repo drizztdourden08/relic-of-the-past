@@ -11,6 +11,12 @@ const JAPANESE_HINTS: HintTexts = {
   far: [['{item}は {player}の せかいに ある。', '{item}は {player}の せかい。'], ['ばしょは {place}。']],
   farGiver: [['{player}の せかいの {place}が', '{player}の {place}が'], ['{item}を 持って いる。']],
   farAlone: ['{item}は {player}の せかいに ある。'],
+  hidden: {
+    owned: 'ほかの プレイヤーの {item}',
+    ownedAlone: 'ほかの プレイヤーの アイテム',
+    far: ['{item}の ばしょは ほかの プレイヤーの せかいの {place}。', '{item}は べつの せかいの {place}。'],
+    farAlone: ['{item}は ほかの プレイヤーの せかいに ある。'],
+  },
   sign: {
     on: ['テレパシーの かべが ヒントを くれる ことが ある。'],
     full: ['テレパシーの かべは みな ヒントを くれる。'],

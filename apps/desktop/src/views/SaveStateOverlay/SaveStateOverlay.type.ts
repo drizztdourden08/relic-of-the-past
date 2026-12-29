@@ -2,6 +2,7 @@
 import type { RefObject } from 'react';
 import type { InputBinding, ButtonIcon } from '@rotp/game-data';
 import type { FunctionMapping } from '@rotp/features';
+import type { SavesPicture } from '@rotp/stream-views';
 import type { getInputManager } from '../../game';
 
 type HintAction = 'tap-load' | 'hold-save' | 'esc-cancel' | 'holding-save';
@@ -73,8 +74,23 @@ interface SlotActionSpec {
 
 type InputManager = ReturnType<typeof getInputManager>;
 
+interface ShownSavesParams {
+  slots: readonly SlotInfo[];
+  visible: boolean;
+  animating: SavesPicture['animating'];
+  busy: number | null;
+  highlightedSlot: number | null;
+  holdProgress: number;
+  hints: readonly SlotHint[] | undefined;
+}
+
+interface ShownSaves {
+  shown: SavesPicture | null;
+  pictures: readonly (string | null)[];
+}
+
 interface OverlayHintsProps {
-  hints: SlotHint[];
+  hints: readonly SlotHint[];
   holdProgress: number | undefined;
 }
 
@@ -98,6 +114,8 @@ export type {
   SaveSlotShortcutState,
   SaveStateOverlayProps,
   ShortcutContext,
+  ShownSaves,
+  ShownSavesParams,
   SlotActionSpec,
   SlotHint,
   SlotInfo,

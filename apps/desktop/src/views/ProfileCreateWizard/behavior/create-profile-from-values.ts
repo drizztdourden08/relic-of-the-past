@@ -7,9 +7,9 @@ import type { CreateContext, ProfileWizardValues } from '../ProfileCreateWizard.
 import { timerConfigOf } from './timer-config-of';
 
 const createProfileFromValues = async (values: ProfileWizardValues, context: CreateContext): Promise<CreateOutcome> => {
-  const { name, rom, preset, language, msuPack } = values;
+  const { name, rom, preset, language, msuPack, palace } = values;
   const { experimental, modules, onCreateProfile } = context;
-  const overrides = { ...applyProfilePreset(preset), ...timerConfigOf(values) };
+  const overrides = { ...applyProfilePreset(preset), ...timerConfigOf(values), extraDungeon: palace };
   const opts: CreateProfileOptions = {
     name: name.trim(),
     romFile: rom,

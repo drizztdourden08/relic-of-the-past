@@ -12,6 +12,6 @@ export {
 } from './sprite-replace.constants';
 export type {
   CastKind, SpriteReplaceProbe, SpriteTable, SpriteTableCast, SpriteTableCell, SpriteTableIcon, SpriteTablePalette, SpriteTablePlace,
-  SpriteTableProblem,
+  SpriteTableProblem, SpriteTableStreamed,
 } from './sprite-replace.type';
 export { spriteTableProblem } from './sprite-table-problem';

@@ -17,6 +17,7 @@ interface MagicCost {
     amount: readonly [number, number, number];
     frames: readonly [number, number, number];
   };
+  trueQuarter?: MagicUse;
 }
 
 export type { MagicCost, MagicDrain, MagicLevel, MagicUse };

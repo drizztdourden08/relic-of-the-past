@@ -13,4 +13,8 @@ type CapacityKind = 'bombs' | 'arrows' | 'magic' | 'wallet';
 
 type CapacityRung = { rung: number; cap: number };
 
-export type { BottleContentsValue, BottleSlot, CapacityKind, CapacityRung, CheatCategory, DungeonItemKind };
+type PalaceGateState = 'open' | 'closed' | 'no-palace' | 'unavailable';
+
+export type {
+  BottleContentsValue, BottleSlot, CapacityKind, CapacityRung, CheatCategory, DungeonItemKind, PalaceGateState,
+};

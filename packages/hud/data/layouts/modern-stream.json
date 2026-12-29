@@ -4210,7 +4210,7 @@
                               },
                               "states": [
                                 {
-                                  "if": "(index == 0 and pendants > 0 and pendants >= pendants_max) or (index == 1 and crystals > 0 and crystals >= crystals_max) or (index == 2 and heart_pieces > 0 and heart_pieces >= heart_pieces_max)",
+                                  "if": "(in_four_sword == 1 and index == 0 and sword_parts >= sword_parts_max) or (in_four_sword == 0 and index == 0 and pendants > 0 and pendants >= pendants_max) or (in_four_sword == 0 and index == 1 and crystals > 0 and crystals >= crystals_max) or (index == 2 - in_four_sword and heart_pieces > 0 and heart_pieces >= heart_pieces_max)",
                                   "style": {
                                     "background": "$ink"
                                   }
@@ -4268,7 +4268,32 @@
                                 "type": "switch",
                                 "cases": [
                                   {
-                                    "when": "index == 0",
+                                    "when": "in_four_sword == 1 and index == 0",
+                                    "node": {
+                                      "kind": "element",
+                                      "id": "log-count-sword-parts",
+                                      "element": {
+                                        "type": "part",
+                                        "name": "log-count-words",
+                                        "with": {
+                                          "words": {
+                                            "en": "{sword_parts} of {sword_parts_max}",
+                                            "de": "{sword_parts} von {sword_parts_max}",
+                                            "es": "{sword_parts} de {sword_parts_max}",
+                                            "fr": "{sword_parts} sur {sword_parts_max}",
+                                            "it": "{sword_parts} di {sword_parts_max}",
+                                            "ja": "{sword_parts} / {sword_parts_max}",
+                                            "nl": "{sword_parts} van {sword_parts_max}",
+                                            "pl": "{sword_parts} z {sword_parts_max}",
+                                            "pt": "{sword_parts} de {sword_parts_max}",
+                                            "sv": "{sword_parts} av {sword_parts_max}"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "when": "index == 0 and in_four_sword == 0",
                                     "node": {
                                       "kind": "element",
                                       "id": "log-count-pendants",
@@ -4293,7 +4318,7 @@
                                     }
                                   },
                                   {
-                                    "when": "index == 1",
+                                    "when": "index == 1 and in_four_sword == 0",
                                     "node": {
                                       "kind": "element",
                                       "id": "log-count-crystals",
@@ -4318,7 +4343,7 @@
                                     }
                                   },
                                   {
-                                    "when": "index == 2",
+                                    "when": "index == 2 - in_four_sword",
                                     "node": {
                                       "kind": "element",
                                       "id": "log-count-heart-pieces",
@@ -4607,6 +4632,89 @@
         ],
         "pages": [
           {
+            "id": "log-four-sword",
+            "title": {
+              "words": {
+                "en": "Four Sword",
+                "de": "Schwert der Vier",
+                "es": "Espada Cuádruple",
+                "fr": "Épée de Quatre",
+                "it": "Spada Quadrupla",
+                "ja": "フォーソード",
+                "nl": "Vierzwaard",
+                "pl": "Poczwórny Miecz",
+                "pt": "Espada Quádrupla",
+                "sv": "Fyrsvärdet"
+              }
+            },
+            "root": {
+              "kind": "container",
+              "id": "log-four-sword-page",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": ["fill"],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "children": [
+                {
+                  "kind": "container",
+                  "id": "sword-part-row",
+                  "direction": "row",
+                  "gap": {"x": 2, "y": 2},
+                  "align": "center",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "sword-part-list",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "sword-parts"},
+                        "child": {
+                          "kind": "container",
+                          "id": "sword-part",
+                          "direction": "column",
+                          "gap": {"x": 0, "y": 2},
+                          "align": "center",
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "sword-part-picture",
+                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                              "size": {"w": {"px": 28}, "h": {"px": 28}},
+                              "states": [{"if": "owned == 0", "opacity": 0.4}]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "sword-part-name",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 7.8, "weight": 700},
+                                "color": "$ink",
+                                "align": "center",
+                                "wrap": true
+                              },
+                              "states": [{"if": "owned == 0", "color": "$ink-dim"}],
+                              "size": {"w": {"px": 50}, "h": {"px": 19.2}}
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "justifySelf": "center",
+                  "alignSelf": "center",
+                  "place": {"column": 1, "row": 1},
+                  "wrap": true,
+                  "justify": "center",
+                  "size": {"w": "fill", "h": {"px": 93.2}},
+                  "margin": {"top": 7.8}
+                }
+              ]
+            },
+            "when": "in_four_sword == 1"
+          },
+          {
             "id": "log-pendants",
             "title": {
               "words": {
@@ -4743,7 +4851,8 @@
                   }
                 }
               ]
-            }
+            },
+            "when": "in_four_sword == 0"
           },
           {
             "id": "log-crystals",
@@ -4990,7 +5099,8 @@
                   }
                 }
               ]
-            }
+            },
+            "when": "in_four_sword == 0"
           },
           {
             "id": "log-heart-pieces",
@@ -5478,7 +5588,91 @@
                   }
                 }
               ]
-            }
+            },
+            "when": "in_four_sword == 0"
+          },
+          {
+            "id": "log-basket",
+            "title": {
+              "words": {
+                "en": "Riddle basket",
+                "de": "Rätselkorb",
+                "es": "Cesta de acertijos",
+                "fr": "Panier des énigmes",
+                "it": "Cesto degli indovinelli",
+                "ja": "なぞなぞのかご",
+                "nl": "Raadselmand",
+                "pl": "Koszyk zagadek",
+                "pt": "Cesta das charadas",
+                "sv": "Gåtkorgen"
+              }
+            },
+            "root": {
+              "kind": "container",
+              "id": "log-basket-page",
+              "layout": "grid",
+              "columns": ["fill"],
+              "rows": ["fill"],
+              "justifyItems": "start",
+              "alignItems": "start",
+              "children": [
+                {
+                  "kind": "container",
+                  "id": "riddle-basket-row",
+                  "direction": "row",
+                  "gap": {"x": 2, "y": 2},
+                  "align": "center",
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "riddle-basket-list",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "basket"},
+                        "child": {
+                          "kind": "container",
+                          "id": "riddle-basket",
+                          "direction": "column",
+                          "gap": {"x": 0, "y": 2},
+                          "align": "center",
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "riddle-basket-picture",
+                              "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}},
+                              "size": {"w": {"px": 28}, "h": {"px": 28}},
+                              "states": [{"if": "owned == 0", "opacity": 0.4}]
+                            },
+                            {
+                              "kind": "element",
+                              "id": "riddle-basket-name",
+                              "element": {
+                                "type": "text",
+                                "value": "{item.name}",
+                                "face": {"from": "font", "family": "sans", "size": 7.8, "weight": 700},
+                                "color": "$ink",
+                                "align": "center",
+                                "wrap": true
+                              },
+                              "states": [{"if": "owned == 0", "color": "$ink-dim"}],
+                              "size": {"w": {"px": 63}, "h": {"px": 19.2}}
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "justifySelf": "center",
+                  "alignSelf": "center",
+                  "place": {"column": 1, "row": 1},
+                  "wrap": true,
+                  "justify": "center",
+                  "size": {"w": "fill", "h": {"px": 93.2}},
+                  "margin": {"top": 7.8}
+                }
+              ]
+            },
+            "when": "riddle_basket == 1"
           }
         ]
       },

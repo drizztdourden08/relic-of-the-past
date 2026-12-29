@@ -5,8 +5,10 @@ import { CHECKS_PREF_KEY, NOTIFY_WHEN_CLOSED_PREF } from '@app/views/ChecksWidge
 import { useSettings, useWidgetPref } from '@drizztdourden08/brock-react';
 import type { AppSettings } from '@app/settings.type';
 import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
+import { inShownOrder } from './behavior/in-shown-order';
 import { useCheckToasts } from './behavior/useCheckToasts';
 import { useOnlineNoticeToasts } from './behavior/useOnlineNoticeToasts';
+import { usePublishToasts } from './behavior/usePublishToasts';
 import { useRunContext } from './behavior/useRunContext';
 import { useShownNotices } from './behavior/useShownNotices';
 import { useTrackerOpen } from './behavior/useTrackerOpen';
@@ -17,7 +19,8 @@ import { OnlineNoticeToast } from './sub-components/OnlineNoticeToast';
 import { PlayAreaNotice } from './sub-components/PlayAreaNotice';
 import type { PlayAreaNoticeItem } from './sub-components/PlayAreaNotice.type';
 import { checkName } from '@app/game/record-text';
-import { COMPACT_HEIGHT, MAX_VISIBLE,TOAST_DURATION_MS } from './CheckToasts.constants';
+import { inGameLanguage } from '@app/shell/game-locale';
+import { COMPACT_HEIGHT, MAX_VISIBLE, TOAST_DURATION_MS } from './CheckToasts.constants';
 import type { CheckToastsProps } from './CheckToasts.type';
 import './CheckToasts.css';
 
@@ -34,7 +37,7 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
 
   const toasts: PlayAreaNoticeItem[] = useMemo(() => entries.map((moment) => ({
     id: moment.id,
-    label: [moment.check, ...moment.more].map(checkName).join(', '),
+    label: inGameLanguage(() => [moment.check, ...moment.more].map(checkName).join(', ')),
     content: <CheckMomentToast moment={moment} run={run} />,
   })), [entries, run]);
 
@@ -45,7 +48,8 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
   })), [shownNotices]);
 
   const allToasts = useMemo(() => [...toasts, ...noticeToasts], [toasts, noticeToasts]);
-  const visible = useVisibleNotices(allToasts, MAX_VISIBLE);
+  const shown = useVisibleNotices(allToasts, Math.min(skin?.design.place.max ?? MAX_VISIBLE, MAX_VISIBLE));
+  usePublishToasts({ checks: entries, notices: notices.entries, shown });
   const { dismiss: dismissNotice } = notices;
   const dismissAny = useCallback((id: string) => {
     dismiss(id);
@@ -60,10 +64,10 @@ const CheckToasts = ({ width, height }: CheckToastsProps) => {
 
   return (
     <Box className="game-layer__picture check-toasts" style={style} data-compact={height < COMPACT_HEIGHT || undefined}>
-      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} run={run} onDismiss={dismissAny} />}
-      {!skin && visible.length > 0 && (
+      {skin && <LayoutNotices skin={skin} checks={entries} notices={shownNotices} shown={shown} run={run} onDismiss={dismissAny} />}
+      {!skin && shown.length > 0 && (
         <Box className="play-area-notices">
-          {visible.map((item) => (
+          {inShownOrder(allToasts, shown).map((item) => (
             <PlayAreaNotice key={item.id} item={item} duration={TOAST_DURATION_MS} onDismiss={dismissAny} />
           ))}
         </Box>

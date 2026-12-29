@@ -733,7 +733,7 @@ void Module09_Overworld() {  // 82a475
 void OverworldOverlay_HandleRain() {  // 82a4cd
   static const uint8 kOverworld_DrawBadWeather_X[4] = { 1, 0, 1, 0 };
   static const uint8 kOverworld_DrawBadWeather_Y[4] = { 0, 17, 0, 17 };
-  if (BYTE(overworld_screen_index) != 0x70 && sram_progress_indicator >= 2 || (save_ow_event_info[0x70] & 0x20))
+  if (BYTE(overworld_screen_index) != 0x70 && sram_progress_indicator >= 2 || (save_ow_event_info[0x70] & 0x20) || !GameHook_RainMayRun())
     return;
   if (frame_counter == 3 || frame_counter == 88) {
     CGADSUB_copy = 0x32;
@@ -843,7 +843,7 @@ after:
   BYTE(big_rock_starting_address) = 0;
   transition_counter = 0;
 
-  if (!(old_screen & 0x3f) || !(overworld_screen_index & 0xbf)) {
+  if (!(old_screen & 0x3f) || !(overworld_screen_index & 0xbf) || GameHook_AreaNeedsFade()) {
     subsubmodule_index = 0;
     submodule_index = 13;
     MOSAIC_copy = 0;
@@ -858,6 +858,7 @@ after:
 void Overworld_LoadGFXAndScreenSize() {  // 82ab08
   int i = BYTE(overworld_screen_index);
   incremental_counter_for_vram = 0;
+  GameHook_AreaSpriteTables();
   sprite_graphics_index = overworld_sprite_gfx[i];
   aux_tile_theme_index = kOverworldAuxTileThemeIndexes[i];
 
@@ -938,6 +939,8 @@ void Module09_LoadNewSprites() {  // 82abed
   num_memorized_tiles = 0;
   if (sram_progress_indicator >= 2 && submodule_index != 18)
     Overworld_SetFixedColAndScroll();
+  else
+    GameHook_AreaScrollLoad();
   Overworld_StartScrollTransition();
 }
 
@@ -1101,6 +1104,7 @@ void Overworld_LoadOverlays() {  // 82af0b
 }
 
 void PreOverworld_LoadOverlays() {  // 82af19
+  GameHook_AreaFadeLoad();
   sound_effect_ambient = 5;
   Overworld_LoadOverlays2();
 }

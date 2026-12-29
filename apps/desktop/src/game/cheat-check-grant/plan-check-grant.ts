@@ -8,7 +8,7 @@ import type { CheckGrantPlan } from '@rotp/randomizer';
 import { MARK_REFUSAL_MESSAGES } from './cheat-check-grant.constants';
 import { planNormalGrant } from './plan-normal-grant';
 
-const planCheckGrant = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
+const planCheckGrant = (check: CheckRecord, t: I18n['t'], hideItem = false): CheckGrantPlan => {
   const run = currentRun();
   if (run.kind === 'online') {
     return {
@@ -27,7 +27,7 @@ const planCheckGrant = (check: CheckRecord, t: I18n['t']): CheckGrantPlan => {
   if (item === undefined) {
     return { kind: 'blocked', reason: t('views-cheats:grant.blocked.nothingPlaced') };
   }
-  const itemLabel = itemKeyText(item);
+  const itemLabel = hideItem ? t('views-game-layer:streamer.hidden') : itemKeyText(item);
   const itemId = resolveLocalItemId(itemKeyName(item));
   if (itemId === undefined) {
     return { kind: 'blocked', reason: t('views-cheats:grant.blocked.noDirect', { item: itemLabel }) };

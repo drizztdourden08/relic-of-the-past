@@ -1,8 +1,10 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../world/item-ids';
 import { REFERENCE_DARK_ROOM_SETTING } from '../world/dark-rooms/dark-room-lights.constants';
+import { PALACE_LOCATION } from '../world/four-sword-palace';
 import { VANILLA_MEDALLIONS } from '../world/item-groups';
 import type { ItemId } from '@rotp/game-data';
+import type { LocationKey } from '../world/location-key';
 import type { DungeonItemField } from './normal-placement.type';
 
 const ORIGINAL_MEDALLIONS = VANILLA_MEDALLIONS;
@@ -18,4 +20,6 @@ const DUNGEON_FIELD_OF_GENERIC_ITEM: ReadonlyMap<ItemId, DungeonItemField> = new
   [ITEM.compass, 'compass' as const],
 ]);
 
-export { DUNGEON_FIELD_OF_GENERIC_ITEM, NORMAL_DARK_ROOMS, NORMAL_SEED, ORIGINAL_MEDALLIONS };
+const EMPTY_IN_NORMAL_PLAY: ReadonlySet<LocationKey> = new Set([PALACE_LOCATION.darkLinks]);
+
+export { DUNGEON_FIELD_OF_GENERIC_ITEM, EMPTY_IN_NORMAL_PLAY, NORMAL_DARK_ROOMS, NORMAL_SEED, ORIGINAL_MEDALLIONS };

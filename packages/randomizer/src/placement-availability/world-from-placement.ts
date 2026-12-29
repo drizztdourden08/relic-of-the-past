@@ -35,6 +35,7 @@ const worldFromPlacement = (
     itemPower: stats.itemPower,
     dungeonItems: stats.dungeonItems,
     accessibility: stats.accessibility,
+    fourSwordPalace: placement.fourSwordPalace === true,
     medallions: placement.medallions,
     deliverableCapacityLocations: placementPondSpots(placement),
   });

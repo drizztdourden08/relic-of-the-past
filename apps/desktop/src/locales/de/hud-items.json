@@ -72,5 +72,8 @@
   "big-key.text": "Öffnet die großen Türen und die große Truhe.",
   "small-key.text": "Öffnet eine verschlossene Tür und ist dann verbraucht.",
   "dungeon.place": "Eingang: {place}",
-  "dungeon.forest": "Mehrere Eingänge im Wald"
+  "dungeon.forest": "Mehrere Eingänge im Wald",
+  "sword-part.text": "Eines von vieren, die die Barriere des Palasts brechen.",
+  "basket.name": "Rätselkorb",
+  "basket.text": "Hält, was du als Antwort auf ein Rätsel gefangen hast."
 }

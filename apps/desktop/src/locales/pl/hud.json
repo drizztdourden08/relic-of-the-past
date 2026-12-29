@@ -588,5 +588,11 @@
   "schema.blend.multiply": "Przyciemnia",
   "schema.blend.screen": "Rozjaśnia",
   "schema.blend.overlay": "Większy kontrast",
-  "schema.blend.soft-light": "Miękko"
+  "schema.blend.soft-light": "Miękko",
+  "schema.list-name.sword-parts": "Części Poczwórnego Miecza",
+  "schema.list-name.basket": "Koszyk zagadek",
+  "variable.sword-parts.note": "Ile części Poczwórnego Miecza masz.",
+  "variable.in-four-sword.note": "1, gdy jesteś w Pałacu Poczwórnego Miecza.",
+  "variable.riddle-basket.note": "1, gdy w koszyku zagadek jest zdobycz.",
+  "variable.sword-part.note": "1, gdy masz tę część Poczwórnego Miecza."
 }
