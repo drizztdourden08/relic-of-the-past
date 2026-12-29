@@ -1,9 +1,8 @@
 /* @layer shared-game @kind logic */
 import type { MapRoom } from '../../data';
 import type { MapItems, MapSave } from './map-save.type';
+import { FIRST_QUARTER_BIT } from './map-view.constants';
 import type { QuarterView, QuarterViews } from './map-view.type';
-
-const FIRST_QUARTER_BIT = 8;
 
 const quarterViews = (id: number, room: MapRoom, items: MapItems, save: MapSave): QuarterViews => {
   const word = save.roomWord(id);

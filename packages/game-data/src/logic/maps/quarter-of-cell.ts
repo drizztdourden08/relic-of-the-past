@@ -1,9 +1,7 @@
 /* @layer shared-game @kind logic */
-import { MAP_SCREEN_CELLS } from '../../data';
 import type { MapCell } from '../../data';
+import { QUARTER_CELLS } from './map-view.constants';
 
-const HALF = MAP_SCREEN_CELLS / 2;
-
-const quarterOfCell = ([x, y]: MapCell): number => (y >= HALF ? 2 : 0) + (x >= HALF ? 1 : 0);
+const quarterOfCell = ([x, y]: MapCell): number => (y >= QUARTER_CELLS ? 2 : 0) + (x >= QUARTER_CELLS ? 1 : 0);
 
 export { quarterOfCell };

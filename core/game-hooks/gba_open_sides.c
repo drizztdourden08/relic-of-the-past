@@ -15,16 +15,22 @@ enum {
   kVoidWord = 0x1c15,
 };
 
-/** A walled room can touch its edge with the corner of a slanted wall, so one cell is no opening. */
-static bool SideIsOpen(const uint16 *room, int column) {
+/**
+ * A room is open at a side when its rows arrive there in their repeat. A walled room can reach the
+ * edge of its map as well, with the outer face of its side wall, and a wall is no repeat of what
+ * stands before it.
+ */
+static bool SideIsOpen(const uint16 *room, int column, int inward) {
   int rows = 0;
-  for (int y = 0; y < kRoomCells; y++)
-    rows += room[y * kRoomCells + column] != kVoidWord;
+  for (int y = 0; y < kRoomCells; y++) {
+    const uint16 *cell = room + y * kRoomCells + column;
+    rows += cell[0] != kVoidWord && cell[0] == cell[inward * kRepeat];
+  }
   return rows >= kOpenRows;
 }
 
 void GbaAlttp_ContinueOpenSides(uint16 *world, int width, int room_x, int room_y, const uint16 *room) {
-  bool left = SideIsOpen(room, 0), right = SideIsOpen(room, kRoomCells - 1);
+  bool left = SideIsOpen(room, 0, 1), right = SideIsOpen(room, kRoomCells - 1, -1);
   for (int y = 0; (left || right) && y < kRoomCells; y++) {
     const uint16 *cells = room + y * kRoomCells;
     uint16 *row = world + (room_y + y) * width + room_x;

@@ -5,6 +5,7 @@ import { PALACE_BLOCKSET, extractRoomTilePatches } from '../../sources/gba-alttp
 import {
   hurtPitRooms, objectStreamRecord, pushBlocks, roomOverlayRecords, swordRooms,
 } from '../../extensions/second-cartridge-objects';
+import { blackLampRim } from '../black-lamp-rim';
 import { nativeHeaderBytes } from '../native-header-bytes';
 import { roomPaletteRecord } from '../room-palette-record';
 import { roomTileAttributes } from '../room-tile-attributes';
@@ -20,7 +21,7 @@ const roomBuilders = (context: SupplementContext): SupplementBuilders => {
     kGbaPalaceRoomHeaders: () => assets.addPacked('kGbaPalaceRoomHeaders', rooms.map(room => nativeHeaderBytes(room, roomIds))),
     kGbaPalaceRoomEntities: () => assets.addPacked('kGbaPalaceRoomEntities', rooms.map(room => serializeEntityList(room, gatekeeper.entityType))),
     kGbaPalaceRoomSecrets: () => assets.addPacked('kGbaPalaceRoomSecrets', rooms.map(serializeSecretList)),
-    kGbaPalaceBgGfxSnes4bpp: () => assets.addUint8('kGbaPalaceBgGfxSnes4bpp', [...bgTiles]),
+    kGbaPalaceBgGfxSnes4bpp: () => assets.addUint8('kGbaPalaceBgGfxSnes4bpp', [...blackLampRim(bgTiles, rooms)]),
     kGbaPalacePaletteIds: () => assets.addUint8('kGbaPalacePaletteIds', paletteIds),
     kGbaPalaceBgPalettes: () => assets.addPacked('kGbaPalaceBgPalettes', rooms.map(room => roomPaletteRecord(rom, room))),
     kGbaPalaceTileAttributes: () => assets.addUint8('kGbaPalaceTileAttributes', [...source.dungeonTileAttributes(PALACE_BLOCKSET)]),
