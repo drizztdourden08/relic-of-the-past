@@ -82,6 +82,8 @@
   "hud-count-layout.description": "Położenie liczników rupii, bomb, strzał i kluczy względem ekranu.",
   "hud-countdown-style.label": "Zegar odliczania",
   "hud-countdown-style.description": "Jak rysowane jest odliczanie zdarzeń czasowych, takich jak gra w kopanie lub superbomba.",
+  "map-memory.label": "Pamięć mapy",
+  "map-memory.description": "Zapamiętuje dla map HUD, gdzie byłeś na zewnątrz i co pokazało ci pomieszczenie.",
   "hud-streamer-mode.label": "Tryb streamera",
   "hud-streamer-mode.description": "Ukrywa seedy, dziennik spoilerów, nazwy zapisów, adresy serwerów, kody pokojów i imiona innych graczy. HUD Relic przenosi się do panelu obok obrazu.",
   "section.hud-dialog.title": "Okno dialogowe",

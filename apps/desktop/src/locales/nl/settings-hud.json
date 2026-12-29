@@ -82,6 +82,8 @@
   "hud-count-layout.description": "Positie van de tellers voor rupees, bommen, pijlen en sleutels ten opzichte van het scherm.",
   "hud-countdown-style.label": "Afteltimer",
   "hud-countdown-style.description": "Hoe de aftelling voor gebeurtenissen met tijdslimiet, zoals het graafspel of de superbom, wordt getekend.",
+  "map-memory.label": "Kaartgeheugen",
+  "map-memory.description": "Onthoudt voor de kaarten van de HUD waar je buiten bent geweest en wat een kamer je heeft laten zien.",
   "hud-streamer-mode.label": "Streamermodus",
   "hud-streamer-mode.description": "Verbergt seeds, het spoilerlogboek, namen van saves, serveradressen, kamercodes en namen van andere spelers. De Relic-HUD verhuist naar een paneel naast het beeld.",
   "section.hud-dialog.title": "Dialoogvak",

@@ -1,12 +1,15 @@
 /* @layer bridge-wasm @kind logic */
 import { wasmGetPlayerPose, wasmSetPlayTogether } from '@rotp/game-core';
-import { createSession, readPose } from '@rotp/play-together';
-import type { Channel, OtherPlayer } from '@rotp/play-together';
+import { createSession, readPose, SHARE_PRESETS } from '@rotp/play-together';
+import type { OtherPlayer, RoomRules } from '@rotp/play-together';
 import { usePlayerNamesStore } from '@app/stores/player-names-store';
 import { createPicture } from './create-picture';
 import { isSharedRoom } from './is-shared-room';
 import { nameSpots } from './name-spots';
 import { readWornSheet } from './read-worn-sheet';
+import { seedLadders } from './seed-ladders';
+import { shareProgress } from './share-progress';
+import type { JoinChoice, RoomLink } from './together.type';
 
 const publishNames = (players: readonly OtherPlayer[]): void => {
   const { names, setNames } = usePlayerNamesStore.getState();
@@ -15,9 +18,11 @@ const publishNames = (players: readonly OtherPlayer[]): void => {
   if (!isSame) setNames(players.map(({ id, name, isBusy }) => ({ id, name, isBusy })));
 };
 
-const startTogether = (channel: Channel, name: string): (() => void) => {
+const startTogether = ({ channel, list }: RoomLink, { name, share }: JoinChoice, onRules: (rules: RoomRules) => void): (() => void) => {
   wasmSetPlayTogether(true);
   const session = createSession({ channel, name, sheet: readWornSheet(), isSharedRoom, now: () => performance.now() });
+  const rules = (): RoomRules => ({ id: crypto.randomUUID(), ...SHARE_PRESETS[share], progressive: seedLadders.now() });
+  const progress = shareProgress(list, name, rules, onRules);
   const draw = createPicture();
   let frame = 0;
 
@@ -30,12 +35,14 @@ const startTogether = (channel: Channel, name: string): (() => void) => {
     const block = wasmGetPlayerPose();
     const own = block === null ? null : readPose(block);
     show(session.tick(own), own !== null && own.entries.length > 0);
+    progress.tick();
     frame = requestAnimationFrame(loop);
   };
   frame = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(frame);
+    progress.stop();
     session.close();
     show([], false);
     wasmSetPlayTogether(false);

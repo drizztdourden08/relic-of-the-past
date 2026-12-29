@@ -27,6 +27,7 @@ enum {
   kMiniTouchDamage = 6,
   kMiniPalette = 9,
   kLowHealth = 0x20,
+  kFastStep = 1,
   kLastStandHealth = 12,
   kSpawnTimeFirst = 0x40,
   kSpawnTimeSecond = 0x20,
@@ -128,15 +129,18 @@ static void StartStep(int k) {
     sprite_x_vel[k] <<= 1;
     sprite_y_vel[k] <<= 1;
     sprite_delay_main[k] >>= 1;
+    sprite_B[k] = kFastStep;
   }
   sprite_ai_state[k]++;
 }
 
+/** The way back lasts as long as the way out, also when the mask is back on (0x080FC104). By the
+    mask alone a fast step with it on would come back twice as far, and out of the arena in time. */
 static void StartStepBack(int k) {
   if (!(sprite_hit_timer[k] || !sprite_delay_main[k]) || HelmasaurKing_MaybeFireball(k))
     return;
   sprite_delay_main[k] = 64;
-  if (sprite_E[k] >= kMaskOff)
+  if (sprite_B[k] == kFastStep)
     sprite_delay_main[k] >>= 1;
   sprite_x_vel[k] = -sprite_x_vel[k];
   sprite_y_vel[k] = -sprite_y_vel[k];

@@ -85,7 +85,7 @@ void GbaAlttp_ApplyAnimatedTiles(void) {
          kFrames = 3,
          kSets = 2,
          kConveyorRoom = 0x79 };
-  if (!GbaAlttp_IsPalaceActive())
+  if (!GbaAlttp_IsPalaceActive() || GbaAlttp_AnimatedTilesWait())
     return;
   MemBlk frames = GbaAlttpAsset(kGbaAssetAnimatedTiles);
   if (frames.size != kSets * kFrames * kFrameBytes)
