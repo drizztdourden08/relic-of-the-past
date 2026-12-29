@@ -1,6 +1,6 @@
 /* @layer shared-types @kind types */
 type RouteId = 'game' | 'game-no-hud' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed'
-  | 'checks' | 'inventory' | 'items' | 'controls' | 'music' | 'sound';
+  | 'checks' | 'inventory' | 'items' | 'controls' | 'music' | 'sound' | 'minimap' | 'map';
 
 type SliceKind = 'picture' | 'viewport' | 'overlays' | 'hud' | 'dialog' | 'notices' | 'timer' | 'run' | 'seed' | 'tracker'
   | 'input' | 'mapping' | 'music' | 'session' | 'look' | 'menus' | 'navigation';

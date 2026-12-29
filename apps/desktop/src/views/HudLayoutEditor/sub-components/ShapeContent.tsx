@@ -3,9 +3,12 @@ import { Box } from '@drizztdourden08/tessera/primitives';
 import { BoundedValueField } from './BoundedValueField';
 import { ChoiceField } from './ChoiceField';
 import { ShapeColorFields } from './ShapeColorFields';
+import { SchemaFields } from './SchemaFields';
 import { ShapeOutlineFields } from './ShapeOutlineFields';
+import { withoutUnset } from '@app/hud-layout-editing/field-values';
 import { SHAPE_NAMES } from '@app/hud-layout-editing/value-names';
-import { LOOK_LABELS, SHAPE_NUMBERS } from './ShapeContent.constants';
+import { FIRST_PICTURES, LOOK_LABELS, NO_LOOK, SHAPE_NUMBERS } from './ShapeContent.constants';
+import { HUD_TABLES } from '@rotp/hud';
 import type { HudShapeKind } from '@rotp/hud';
 import type { ShapeContentProps, ShapeLook } from './ShapeContent.type';
 import { useT } from '@drizztdourden08/brock-react';
@@ -19,7 +22,7 @@ const ShapeContent = (props: ShapeContentProps) => {
 
   const setShape = (shape: HudShapeKind): void => onChange({ shape, armor: undefined, bands: undefined });
   const setLook = (next: ShapeLook): void =>
-    onChange(next === 'flat' ? { look: next } : { look: next, outline: undefined, colors: undefined });
+    onChange({ ...NO_LOOK, look: next, ...(next === 'picture' ? { pictures: FIRST_PICTURES } : {}) });
 
   return (
     <Box className="hud-inspect__group">
@@ -49,6 +52,15 @@ const ShapeContent = (props: ShapeContentProps) => {
           <ShapeColorFields spec={spec} onChange={onChange} />
           <ShapeOutlineFields {...props} />
         </>
+      )}
+      {spec.pictures && (
+        <SchemaFields
+          fields={HUD_TABLES['shape-pictures']}
+          value={spec.pictures}
+          onPatch={(patch) => onChange({ pictures: withoutUnset({ ...FIRST_PICTURES, ...spec.pictures, ...patch }) })}
+          scope={scope}
+          insideRepeat={insideRepeat}
+        />
       )}
     </Box>
   );

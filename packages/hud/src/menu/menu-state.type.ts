@@ -8,6 +8,7 @@ interface HudPicked extends HudMenuTarget { home: string | null; moving?: boolea
 interface HudArrangement {
   sorts: Partial<Record<HudListName, string>>;
   orders: Partial<Record<HudListName, readonly string[]>>;
+  choices: Partial<Record<string, number>>;
 }
 
 interface HudOpenPanel { id: string; on: HudMenuTarget | null; at: string | null }
@@ -20,6 +21,8 @@ interface HudMenuState extends HudArrangement {
   picked: HudPicked | null;
   panels: readonly HudOpenPanel[];
   panel: string | null;
+  pageStep?: 1 | -1;
+  turned?: number;
 }
 
 interface HudQuickState { open: boolean; entry: string | null; list?: HudListName | null }

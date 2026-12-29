@@ -4,7 +4,7 @@ import type { HudWords } from './hud-words.type';
 type HudListName =
   | 'items' | 'bottles' | 'medallions' | 'tools' | 'swords' | 'shields' | 'mails' | 'gloves' | 'bows' | 'boomerangs' | 'gear'
   | 'passives' | 'versions' | 'pendants' | 'crystals' | 'dungeon-items' | 'slots' | 'roles' | 'pages' | 'hints'
-  | 'sword-parts' | 'basket';
+  | 'sword-parts' | 'basket' | 'map-rooms' | 'map-floors';
 
 interface HudListSort { id: string; by: string; name?: HudWords; own?: boolean }
 

@@ -200,6 +200,7 @@ const BUTTON_ICON_PATHS: Record<string, string> = {
 
   'generic-btn':        `${GENERIC_BASE}/generic_button.svg`,
   'generic-btn-circle': `${GENERIC_BASE}/generic_button_circle.svg`,
+  'generic-btn-circle-fill': `${GENERIC_BASE}/generic_button_circle_fill.svg`,
   'generic-btn-square': `${GENERIC_BASE}/generic_button_square.svg`,
   'generic-trigger-a':  `${GENERIC_BASE}/generic_button_trigger_a.svg`,
   'generic-trigger-b':  `${GENERIC_BASE}/generic_button_trigger_b.svg`,

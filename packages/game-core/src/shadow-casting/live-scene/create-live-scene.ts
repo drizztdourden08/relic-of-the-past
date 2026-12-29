@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { ShadowCastingProject } from '../../shadow-casting-types';
+import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import { readAreaPixels } from '../area-tiles';
 import { standingCasts } from '../core-frame';
 import type { CoreLightFrame } from '../core-frame';
@@ -7,7 +7,7 @@ import { buildLightScene } from '../height-scene';
 import type { LightScene } from '../height-scene';
 import { isCut } from './is-cut';
 import { AREA_GRID, AREA_PX, FADE_PER_MS, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE } from './live-scene.constants';
-import type { LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
+import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { pickMood } from './pick-mood';
 import { sameWords } from './same-words';
 
@@ -47,27 +47,35 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     renderer.clear();
   };
 
+  const show = (scene: LightScene, mood: ShadowMood, { core, view, time }: LiveFrame): void => {
+    state.mood = mood;
+    const left = view.left - (state.area % AREA_GRID) * AREA_PX;
+    const top = view.top - (Math.floor(state.area / AREA_GRID) % AREA_GRID) * AREA_PX;
+    renderer.render({
+      picture: view.picture, view: { left, top, width: view.width, height: view.height }, mask: core.mask,
+      casts: standingCasts(core.casts, { left, top }, scene), mood, time, strength: state.strength,
+    });
+  };
+
+  const follow = ({ project, core, time }: LiveFrame): void => {
+    const isWanted = isLit(project, core);
+    if (isCut(state.area, core)) state.strength = 0;
+    const isElsewhere = state.area !== NO_AREA && state.area !== core.area;
+    fade(isWanted && !isElsewhere, time);
+    if (isWanted && (!isElsewhere || state.strength === 0)) look(project, core);
+  };
+
   return {
     rest,
-    draw: ({ project, core, view, time }) => {
-      const isWanted = isLit(project, core);
-      if (isCut(state.area, core)) state.strength = 0;
-      const isElsewhere = state.area !== NO_AREA && state.area !== core.area;
-      fade(isWanted && !isElsewhere, time);
-      if (isWanted && (!isElsewhere || state.strength === 0)) look(project, core);
-      const mood = pickMood(project, core) ?? state.mood;
-      if (state.strength === 0 || !built.scene || !mood) {
-        renderer.clear();
-        return false;
+    draw: (frame) => {
+      follow(frame);
+      const mood = pickMood(frame.project, frame.core) ?? state.mood;
+      if (state.strength > 0 && built.scene && mood) {
+        show(built.scene, mood, frame);
+        return true;
       }
-      state.mood = mood;
-      const left = view.left - (state.area % AREA_GRID) * AREA_PX;
-      const top = view.top - (Math.floor(state.area / AREA_GRID) % AREA_GRID) * AREA_PX;
-      renderer.render({
-        picture: view.picture, view: { left, top, width: view.width, height: view.height }, mask: core.mask,
-        casts: standingCasts(core.casts, { left, top }, built.scene), mood, time, strength: state.strength,
-      });
-      return true;
+      renderer.clear();
+      return false;
     },
   };
 };

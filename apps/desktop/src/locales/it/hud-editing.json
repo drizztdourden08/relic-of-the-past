@@ -186,5 +186,7 @@
   "summary.image": "immagine",
   "summary.linear": "lineare",
   "summary.radial": "radiale",
-  "summary.inset": "interna"
+  "summary.inset": "interna",
+  "toolbar.map": "Mappa",
+  "toolbar.map.hint": "Il terreno intorno a Link o un piano di un dungeon."
 }

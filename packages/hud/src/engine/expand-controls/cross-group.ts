@@ -7,9 +7,9 @@ import type { HudContainer, HudNode } from '../../types/hud-node';
 import type { ControlCross, ControlMetrics, ControlsPass } from './expand-controls.type';
 import { waysOf } from './ways-of';
 
-const cornerOf = ({ x, y, size = PLAIN_SIZE }: HudControlSpot, { box, step }: ControlMetrics) => {
+const cornerOf = ({ x, y, size = PLAIN_SIZE }: HudControlSpot, { box, step, rowStep }: ControlMetrics) => {
   const side = box * size;
-  return { left: x * step - side / 2, top: y * step - side / 2, side };
+  return { left: x * step - side / 2, top: y * rowStep - side / 2, side };
 };
 
 const groundOf = (pass: ControlsPass, name: 'face' | 'dpad', size: HudContainer['size']): HudNode[] => {
@@ -24,7 +24,9 @@ const groundOf = (pass: ControlsPass, name: 'face' | 'dpad', size: HudContainer[
 
 const crossGroup = (pass: ControlsPass, name: 'face' | 'dpad', { frame, held }: ControlCross): HudContainer[] => {
   if (held.length === 0) return [];
-  const { id, suffix, metrics } = pass;
+  const { id, suffix } = pass;
+  const { dpadStep } = pass.metrics;
+  const metrics = name === 'dpad' ? { ...pass.metrics, step: dpadStep, rowStep: dpadStep } : pass.metrics;
   const corners = frame.map((spot) => cornerOf(spot, metrics));
   const left = Math.min(...corners.map((corner) => corner.left));
   const top = Math.min(...corners.map((corner) => corner.top));

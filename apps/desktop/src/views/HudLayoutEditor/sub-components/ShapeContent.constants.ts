@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind constants */
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
-import type { HudShapeKind } from '@rotp/hud';
+import type { HudShapeKind, HudShapePictures } from '@rotp/hud';
 import type {
   OutlineNumberField, ShapeColorKey, ShapeColors, ShapeLook, ShapeNumberField, ShapeOutline, ShapeOutlineStep,
 } from './ShapeContent.type';
@@ -8,7 +8,12 @@ import type {
 const LOOK_LABELS: Readonly<Record<ShapeLook, MessageKey>> = {
   glossy: 'hud-editor:shape-look.glossy',
   flat: 'hud-editor:shape-look.flat',
+  picture: 'hud-editor:shape-look.picture',
 };
+
+const NO_LOOK = { outline: undefined, colors: undefined, pictures: undefined } as const;
+
+const FIRST_PICTURES: HudShapePictures = { full: 'art/majora/heart', empty: 'art/majora/heart-empty' };
 
 const SHAPE_NUMBERS: readonly ShapeNumberField[] = [
   { key: 'fill', label: 'hud-editor:shape-content.label.fill', fallback: 1, min: 0, max: 1, step: 0.05 },
@@ -57,5 +62,6 @@ const NEW_OUTLINES: Readonly<Record<HudShapeKind, ShapeOutline>> = {
 };
 
 export {
-  BASE_COLORS, FIRST_STEP, LOOK_LABELS, NEW_OUTLINES, OUTLINE_NUMBERS, SHAPE_COLOR_LABELS, SHAPE_NUMBERS, STEP_GAP,
+  BASE_COLORS, FIRST_PICTURES, FIRST_STEP, LOOK_LABELS, NEW_OUTLINES, NO_LOOK, OUTLINE_NUMBERS, SHAPE_COLOR_LABELS,
+  SHAPE_NUMBERS, STEP_GAP,
 };

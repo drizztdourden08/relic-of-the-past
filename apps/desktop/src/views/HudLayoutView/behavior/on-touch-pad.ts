@@ -7,7 +7,7 @@ const onTouchPad = (placed: PlacedLayout, pad: HudTouchPad | null): PlacedLayout
   if (!pad) return placed;
   return {
     ...placed,
-    buttons: onTouchButtons(placed.buttons, pad.spots),
+    buttons: onTouchButtons(placed.buttons, pad.spots, pad.view),
     rest: clearOfTouch(placed.bands, pad),
   };
 };

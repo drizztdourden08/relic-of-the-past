@@ -1,0 +1,16 @@
+/* @layer renderer-components @kind style */
+.pad-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.pad-button__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.pad-button__hold {
+  font-size: var(--text-sm);
+}

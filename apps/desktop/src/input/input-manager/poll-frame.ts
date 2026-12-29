@@ -2,7 +2,7 @@
 import { routeInputFrame } from '../frame-router';
 import type { InputManager } from './input-manager';
 import { notifyQuietly } from '@rotp/input-mapping';
-import { unfocusedInputAllowed } from './unfocused-input-allowed';
+import { isGameInputLive } from './is-game-input-live';
 import { windowHasFocus } from './window-has-focus';
 
 const publishStates = (m: InputManager): void => {
@@ -18,7 +18,7 @@ const pollFrame = (m: InputManager): void => {
   if (!m.running) return;
 
   const windowFocused = windowHasFocus();
-  const gameInputLive = !m.inputSuppressed && (windowFocused || unfocusedInputAllowed());
+  const gameInputLive = isGameInputLive(m);
 
   if (gameInputLive && !m.pauseManager.isPaused) {
     routeInputFrame(m);

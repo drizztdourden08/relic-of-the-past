@@ -2,7 +2,7 @@
 import type { LayoutPlace, LayoutRefs } from './layout-refs.type';
 
 const EMPTY_REFS: LayoutRefs = {
-  place: 'screen', nodes: [], screenNodes: [], pages: [], panels: [], palette: {}, parts: {},
+  place: 'screen', nodes: [], screenNodes: [], pages: [], panels: [], choices: [], palette: {}, parts: {},
 };
 
 const MENU_PLACES: ReadonlySet<LayoutPlace> = new Set(['menu', 'quick']);

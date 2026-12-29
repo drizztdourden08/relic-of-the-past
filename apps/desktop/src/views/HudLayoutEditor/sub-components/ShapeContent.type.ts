@@ -2,7 +2,7 @@
 import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { HudShapeKind, HudShapeSpec, Value } from '@rotp/hud';
 
-type ShapeLook = 'glossy' | 'flat';
+type ShapeLook = 'glossy' | 'flat' | 'picture';
 
 type ShapeColorKey = 'fill' | 'empty' | 'rim';
 

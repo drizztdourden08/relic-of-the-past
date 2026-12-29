@@ -11,8 +11,15 @@ interface LiveView {
   height: number;
 }
 
+interface LiveFrame {
+  project: ShadowCastingProject;
+  core: CoreLightFrame;
+  view: LiveView;
+  time: number;
+}
+
 interface LiveScene {
-  draw: (options: { project: ShadowCastingProject; core: CoreLightFrame; view: LiveView; time: number }) => boolean;
+  draw: (frame: LiveFrame) => boolean;
   rest: () => void;
 }
 
@@ -28,4 +35,4 @@ interface LiveState {
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-export type { LiveScene, LiveState, ShadowRenderer, Story };
+export type { LiveFrame, LiveScene, LiveState, ShadowRenderer, Story };

@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
+import { MAP_PAGE_VARIABLES } from './map-page-variables-table.constants';
 import { SIDE_VARIABLES } from './side-variables-table.constants';
 import type { HudVariableDef } from './variables.type';
 
@@ -40,8 +41,14 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
   { name: 'by_touch', note: { key: 'hud:variable.by-touch.note' } },
   { name: 'panels_open', note: { key: 'hud:variable.panels-open.note' } },
   { name: 'panel_focus', note: { key: 'hud:variable.panel-focus.note' } },
+  { name: 'page_index', note: { key: 'hud:variable.page-index.note' } },
+  { name: 'page_count', note: { key: 'hud:variable.page-count.note' } },
+  { name: 'page_step', note: { key: 'hud:variable.page-step.note' } },
+  { name: 'turned', note: { key: 'hud:variable.turned.note' } },
   { name: 'action_slot', note: { key: 'hud:variable.action-slot.note' } },
   { name: 'cancel_slot', note: { key: 'hud:variable.cancel-slot.note' } },
+  { name: 'trigger_left_free', note: { key: 'hud:variable.trigger-left-free.note' } },
+  { name: 'trigger_right_free', note: { key: 'hud:variable.trigger-right-free.note' } },
   ...SIDE_VARIABLES,
   ...ENTRY_NAMES.map((name) => ({
     name: `focus_${name}`, note: { key: 'hud:variable.under-cursor.note', values: { name } } as const,
@@ -50,6 +57,7 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
     name: `picked_${name}`, note: { key: 'hud:variable.being-placed.note', values: { name } } as const,
   })),
   ...PROGRESS_VARIABLES,
+  ...MAP_PAGE_VARIABLES,
 ];
 
 export { HUD_MENU_VARIABLES };

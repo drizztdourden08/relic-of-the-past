@@ -22,4 +22,12 @@ const FIXED_PRESSES: readonly HudMenuPress[] = [...MOVE_PRESSES, 'pause'];
 
 const SIDE_PRESSES: readonly HudMenuPress[] = ['shoulder-left', 'shoulder-right', 'trigger-left', 'trigger-right'];
 
-export { CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, NO_BINDING, SIDE_PRESSES };
+const TRIGGER_POSITIONS: ReadonlyMap<HudMenuPress, string> = new Map([
+  ['trigger-left', 'LEFT_TRIGGER'], ['trigger-right', 'RIGHT_TRIGGER'],
+]);
+
+const RIGHT_STICK_Y = 3;
+
+const STICK_REST = 0.25;
+
+export { CORE_PRESSES, EXTRA_PRESSES, FIXED_PRESSES, NO_BINDING, RIGHT_STICK_Y, SIDE_PRESSES, STICK_REST, TRIGGER_POSITIONS };

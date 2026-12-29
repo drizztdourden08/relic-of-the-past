@@ -4,9 +4,23 @@ import type { TitleSword } from '@rotp/game-data';
 interface HudMenuOrder {
   sorts: Partial<Record<string, string>>;
   orders: Partial<Record<string, readonly string[]>>;
+  choices: Partial<Record<string, number>>;
 }
 
-interface HudSettings {
+type MinimapSign = 'doors' | 'caves' | 'stairs' | 'chests' | 'name';
+
+interface MinimapSettings {
+  minimap: 'hud' | 'on' | 'outside' | 'dungeons' | 'off';
+  minimapShape: 'hud' | 'round' | 'square';
+  minimapCorner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  minimapSize: number;
+  minimapZoom: 'near' | 'middle' | 'far' | 'room';
+  minimapStrength: number;
+  minimapSigns: MinimapSign[];
+  minimapTurns: boolean;
+}
+
+interface HudSettings extends MinimapSettings {
   hudMenuOrder: HudMenuOrder;
   hudMode: 'original' | 'enhanced';
   hudStyle: 'vanilla' | 'modern';
@@ -20,6 +34,8 @@ interface HudSettings {
   hudCountLayout: 'centered' | 'original';
   hudCountdownStyle: 'pixel' | 'smooth';
   hudStreamerMode: boolean;
+  hudButtonSize: number;
+  hudMaps: 'hud' | 'original';
   mapMemory: boolean;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
@@ -32,4 +48,4 @@ interface HudSettings {
   langEndingCredits: boolean;
 }
 
-export type { HudSettings };
+export type { HudSettings, MinimapSettings, MinimapSign };
