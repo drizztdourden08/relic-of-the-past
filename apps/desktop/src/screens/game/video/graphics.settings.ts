@@ -37,6 +37,7 @@ const sections: SectionDef[] = [
         title: msg('settings-graphics:section.enhancements-overworld.title'),
         items: [
           { key: 'overworldEdgeEffect', label: msg('settings-graphics:overworld-edge-effect.label'), description: msg('settings-graphics:overworld-edge-effect.description'), keywords: 'edge glow mirror blur voronoi overworld widescreen border' },
+          { key: 'postProcessingShadows', label: msg('settings-graphics:light-and-shadows.label'), description: msg('settings-graphics:light-and-shadows.description'), keywords: 'light shadow shadows sun lamp window night rain dawn evening 2d hd' },
         ],
       },
       {

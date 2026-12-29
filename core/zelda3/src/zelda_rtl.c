@@ -15,6 +15,7 @@
 #include "assets.h"
 #include "gba_alttp.h"
 #include "game_hooks.h"
+#include "light_scene.h"
 #include "other_players.h"
 ZeldaEnv g_zenv;
 uint8 g_ram[131072];
@@ -828,6 +829,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
         iris_wide = true;
   }
 
+  GameHook_LightSceneBegin(g_zenv.ppu, height);  // undone by the End call after the lines (light_scene.h)
   for (int i = 0; i <= height; i++) {
     if (irq_flag && i == GameHook_FileSelectSplitLine() + topBudget) {  // file-select BG3 split, content line shifted down by the top budget
       zelda_ppu_write(BG3HOFS, selectfile_var8);
@@ -850,6 +852,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
     // The world fetch follows a scroll the transfers just moved across a 1024 px block (world_scroll_carry.c).
     GameHook_WorldFetchFollowsScroll(i == height);
   }
+  GameHook_LightSceneEnd(g_zenv.ppu);
   // After the draw, so the OAM and the rasteriser's own account of what it drew describe the same frame.
   GameHook_CaptureOamFrame();
   GameHook_HideSpaceBeyondWallsDone();

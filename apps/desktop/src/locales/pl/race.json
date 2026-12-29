@@ -97,5 +97,7 @@
   "widget-code": "Kod wyścigu {code}",
   "history": "Wyścig {code}",
   "chip.rules-changed": "Zasady zmienione",
-  "check.clock-behind": "Rozegrano więcej, niż pozwala zegar, albo cofnięto zegar."
+  "check.clock-behind": "Rozegrano więcej, niż pozwala zegar, albo cofnięto zegar.",
+  "allow.path": "Droga do kontroli",
+  "allow.path.description": "Kliknięcie w trackerze rysuje w grze drogę do kontroli."
 }

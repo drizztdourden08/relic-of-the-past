@@ -97,5 +97,7 @@
   "widget-code": "Renncode {code}",
   "history": "Rennen {code}",
   "chip.rules-changed": "Regeln geändert",
-  "check.clock-behind": "Es wurde mehr gespielt, als die Uhr erlaubt, oder die Uhr wurde zurückgestellt."
+  "check.clock-behind": "Es wurde mehr gespielt, als die Uhr erlaubt, oder die Uhr wurde zurückgestellt.",
+  "allow.path": "Der Weg zu einem Check",
+  "allow.path.description": "Ein Klick im Tracker zeichnet den Weg zu einem Check ins Spiel."
 }

@@ -26,7 +26,9 @@ const CELLS: readonly WalkCell[] = [
   'free', 'out', 'wall', 'pit', 'deep-water', 'ledge', 'warp', 'slope', 'doorway', 'water', 'stairs', 'void',
 ];
 
+const DEV_FIELD_EXPORTS = { field: 'WasmDevWalkField', grid: 'WasmDevWalkGrid' } as const;
+
 export {
-  CELL_BYTES, CELL_PX, CELLS, DIRECTIONS, DOORWAY_FLAGS, EDGE_KINDS, FELL_FLAG, FLOOR_CELLS, GRID_SPAN, HALF_CELL_PX, HEAD_BYTES,
+  CELL_BYTES, CELL_PX, CELLS, DEV_FIELD_EXPORTS, DIRECTIONS, DOORWAY_FLAGS, EDGE_KINDS, FELL_FLAG, FLOOR_CELLS, GRID_SPAN, HALF_CELL_PX, HEAD_BYTES,
   NO_TARGET_NODE, NODE_AT, NODE_BYTES, SCREEN_SPAN, SWIMS_FLAG, TOP_PX,
 };

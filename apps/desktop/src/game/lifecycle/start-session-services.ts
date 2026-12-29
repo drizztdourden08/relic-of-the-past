@@ -8,6 +8,7 @@ import { followItems } from '../acquired-items';
 import { saveOnQuit, startAutoSave } from '../auto-save';
 import { deliveryQueue } from '../delivery-queue';
 import { initDialogBridge, initTransitionEventsBridge, getProfileId, setInput, lifecycleState } from '@rotp/game-core';
+import { hideLobby } from '../hide-lobby';
 import { startHostSubscriptions } from '../host-subscriptions';
 import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { startRunClock } from '../run';
@@ -45,6 +46,7 @@ const startSessionServices = (): void => {
   deliveryQueue.startProcessing();
   installStreamFeed();
   localTogether.start();
+  void hideLobby.resume();
   startProfileServices();
 };
 

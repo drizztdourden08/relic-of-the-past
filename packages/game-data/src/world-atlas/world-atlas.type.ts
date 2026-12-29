@@ -1,0 +1,60 @@
+/* @layer shared-game @kind types */
+
+type AtlasPlaceId = string;
+
+type AtlasCell = number;
+
+type AtlasDirection = 0 | 1 | 2 | 3;
+
+type AtlasWayKind =
+  | 'door' | 'stairs' | 'hole' | 'entrance' | 'warp' | 'whirlpool' | 'border' | 'hookshot' | 'edge';
+
+type AtlasMove = readonly [from: AtlasCell, to: AtlasCell, cost: number];
+
+type AtlasThing = readonly [need: string, floor: number, row: number, column: number, rows: number, columns: number];
+
+type AtlasAsk = readonly [need: string, cells: readonly AtlasCell[]];
+
+type AtlasBorder = readonly [direction: AtlasDirection, line: number, first: number, last: number];
+
+interface AtlasWay {
+  kind: AtlasWayKind;
+  from: AtlasCell;
+  walk: AtlasDirection;
+  to: AtlasPlaceId;
+  land: AtlasCell;
+  cost: number;
+  needs?: readonly string[];
+  entrance?: number;
+}
+
+interface AtlasPlaceRecord {
+  origin: readonly [x: number, y: number];
+  span: number;
+  palace?: number;
+  dark?: boolean;
+  darkWorld?: boolean;
+  rows: readonly string[];
+  lower?: readonly string[];
+  walls?: readonly (readonly [cell: AtlasCell, direction: AtlasDirection])[];
+  moves?: readonly AtlasMove[];
+  things?: readonly AtlasThing[];
+  asks?: readonly AtlasAsk[];
+  borders?: readonly AtlasBorder[];
+  ways: readonly AtlasWay[];
+}
+
+interface AtlasCheckRecord {
+  place: AtlasPlaceId;
+  cells: readonly AtlasCell[];
+}
+
+interface AtlasFile {
+  places: Readonly<Record<AtlasPlaceId, AtlasPlaceRecord>>;
+  checks?: Readonly<Record<string, AtlasCheckRecord>>;
+  flights?: readonly { place: AtlasPlaceId; cell: AtlasCell }[];
+}
+
+export type {
+  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasThing, AtlasWay, AtlasWayKind,
+};

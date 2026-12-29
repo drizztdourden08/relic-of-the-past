@@ -1,0 +1,18 @@
+/* @layer renderer-lib @kind logic */
+import { openPlayLobby } from '@drizztdourden08/brock-randomizer/archipelago';
+import type { PlayOpenResult } from '@drizztdourden08/brock-randomizer/archipelago';
+import { createMainSocket } from '@drizztdourden08/brock-randomizer/renderer';
+import { GAME_ID } from '@rotp/race-lobby';
+import { appVersion } from '../run/app-version';
+import type { OpenLobby } from './play-lobby.type';
+
+const openLobby = async ({ server, password, title, play, options }: OpenLobby): Promise<PlayOpenResult> => openPlayLobby({
+  server,
+  name: title,
+  play,
+  room: 'self',
+  setup: { game: { id: GAME_ID, version: await appVersion() }, play, options, facts: [] },
+  ...(password === '' ? {} : { password }),
+}, { createSocket: createMainSocket });
+
+export { openLobby };

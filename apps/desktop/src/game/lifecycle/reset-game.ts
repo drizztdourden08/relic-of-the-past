@@ -6,6 +6,7 @@ import { followItems } from '../acquired-items';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
+import { hideLobby } from '../hide-lobby';
 import { forgetRound } from '../prepared-round/forget-round';
 import { endProof } from '../race-proof';
 import { raceHold } from '../race/race-hold';
@@ -19,6 +20,7 @@ import { rotpCore } from './rotp-core';
 import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
+  hideLobby.stop();
   localTogether.leave();
   stopAutoSave();
   stopSramSync();

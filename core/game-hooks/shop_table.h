@@ -37,7 +37,7 @@ typedef struct {
   int16 ow_area;      // SHOP_OW_AREA_ANY when no door of its own reaches the shop
   uint8 subtype;      // the selling sprite's own subtype
   uint8 depth_index;  // which purchase of the slot this entry is
-  uint8 depth;        // how many purchases the slot carries in total
+  uint8 depth;        // how many purchases the slot carries in total, 0 for a shelf that never runs out
   uint8 currency;
   uint16 amount;   // rupees/arrows/bombs/whole hearts, or the bottle value demanded
   uint8 new_item;

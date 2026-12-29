@@ -97,5 +97,7 @@
   "widget-code": "Codice gara {code}",
   "history": "Gara {code}",
   "chip.rules-changed": "Regole cambiate",
-  "check.clock-behind": "Si è giocato più di quanto il tempo permetta, o l'orologio è stato riportato indietro."
+  "check.clock-behind": "Si è giocato più di quanto il tempo permetta, o l'orologio è stato riportato indietro.",
+  "allow.path": "La via verso un controllo",
+  "allow.path.description": "Un clic nel tracker disegna nel gioco la via verso un controllo."
 }

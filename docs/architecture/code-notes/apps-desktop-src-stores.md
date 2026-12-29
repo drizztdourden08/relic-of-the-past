@@ -208,11 +208,13 @@ The item is asserted again on both edges. On open, because the native menu's ini
 
 The randomizer config each profile was last saved with from a connection edit, by profile id. The app's profile object is a snapshot from when it was loaded, so every screen that shows or edits a connection (the Randomizer page, the profile's Online settings) reads the saved config through here and sees the same values the moment one of them saves. Never persisted: the profile file is the record, and the next load reads it from there.
 
-## apps/desktop/src/stores/shadow-editor-store/
+## apps/desktop/src/stores/light-studio-store/
 
-The undo history keeps the last `UNDO_DEPTH` screen states before the current one.
+The light project as the game shows it now, and its history. `change` takes the next project and an optional step name: changes with the same name in a row are one undo step, and `endStep` closes it, so a whole drag or a whole pull on a slider is undone at once. The game's light loop reads the project from here, so an edit in the studio shows in the game too.
 
-`loaded` is set by the first `loadProject` of the run. The game's shadow renderer follows the store's project from then on, so edits show in the game while the Shadow Editor kit is open and stay in effect after it closes until the app restarts.
+## apps/desktop/src/stores/light-stage-store/
+
+What the studio's stage shows: the tool, the picture, the selection, the brush and the view. A zoom of 0 means "fit the area", which the drawing loop does as soon as it knows the size of the stage.
 
 ## apps/desktop/src/stores/simulator-store/
 

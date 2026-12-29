@@ -33,4 +33,9 @@ interface WalkField {
   cellAt: (floor: WalkFloor, row: number, col: number) => WalkCell;
 }
 
-export type { WalkCell, WalkEdge, WalkEdgeKind, WalkField, WalkFloor, WalkNode };
+interface WalkFieldExports {
+  field: string;
+  grid: string;
+}
+
+export type { WalkCell, WalkEdge, WalkEdgeKind, WalkField, WalkFieldExports, WalkFloor, WalkNode };

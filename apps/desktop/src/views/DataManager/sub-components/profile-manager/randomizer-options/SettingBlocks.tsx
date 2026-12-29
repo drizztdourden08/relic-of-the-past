@@ -12,7 +12,7 @@ import type { TabBlocksProps } from './OptionTabBody.type';
 const SettingBlocks = ({ tab, context }: TabBlocksProps) => {
   const text = useText();
   const { choices, values, edit } = context;
-  return settingBlocksOfTab(tab).map((block) => (
+  return settingBlocksOfTab(tab, values).map((block) => (
     <SettingBlock
       key={block.key}
       block={block}
