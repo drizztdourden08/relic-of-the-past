@@ -9,4 +9,14 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 const WATER_STRENGTH = 1;
 
-export { EASE_MS, PIN_EDGE, SMALLEST_STEP, REDUCED_MOTION, WATER_STRENGTH };
+const APART_TURNS = 8;
+
+const APART = 2.1;
+
+const DOT = '#ffffff';
+
+const NEXT_DOT = '#ffd76a';
+
+const SHADOW = 'rgba(12, 14, 30, 0.45)';
+
+export { APART, APART_TURNS, DOT, EASE_MS, NEXT_DOT, PIN_EDGE, REDUCED_MOTION, SHADOW, SMALLEST_STEP, WATER_STRENGTH };
