@@ -13,7 +13,7 @@
 //
 // The rung is the prize the visit hands over: the current throw's prize ordinal at the rupee
 // pond, the next rung of the ladder at a wish pond. The tests and the payment are the shelf's
-// own (shop_payment.c), so a pond and a shelf charge a currency identically; the possession read
+// own (minigames/demand_payment.c, shop_payment.c), so a pond and a shelf charge a currency identically; the possession read
 // an item needs is pond_demand_items.c, the throw pond_demand_toss.c.
 //
 // Gate: every answer runs through a plan being open for the pond the player stands in, under
@@ -24,7 +24,7 @@
 // call, so a save state taken mid-visit carries nothing this file would have to restore.
 #include "game_hooks_internal.h"
 #include "pond_toss.h"
-#include "shop_payment.h"
+#include "minigames/demand_payment.h"
 
 // The longest a handler's wait byte holds.
 #define POND_VISIT_MAX_DELAY 255
@@ -45,15 +45,6 @@ static bool VisitDemand(PondDemand *demand, PondDemandLines *lines) {
   return true;
 }
 
-static bool CanPay(const PondDemand *demand) {
-  if (demand->kind == kPondDemand_Item) return PondItemHeld(demand->native_id);
-  // A bottle demand counts bottles of the content it names, which no shelf does.
-  if (demand->kind == kPondDemand_Bottle) {
-    return ShopBottlesHeld(demand->native_id) >= PondDemandBottles(demand);
-  }
-  return ShopCanPay((uint8)(demand->kind - 1), demand->amount);
-}
-
 bool GameHook_PondVisitAsks(void) {
   PondDemand demand;
   PondDemandLines lines;
@@ -70,7 +61,7 @@ int GameHook_PondVisitQuestion(int vanilla) {
 bool GameHook_PondVisitCanPay(void) {
   PondDemand demand;
   PondDemandLines lines;
-  return VisitDemand(&demand, &lines) && CanPay(&demand);
+  return VisitDemand(&demand, &lines) && DemandCanPay(&demand);
 }
 
 int GameHook_PondVisitRefusal(int vanilla) {
@@ -98,17 +89,13 @@ bool GameHook_PondVisitPay(void) {
   PondDemand demand;
   PondDemandLines lines;
   if (!VisitDemand(&demand, &lines)) return false;
-  if (!CanPay(&demand)) {
+  if (!DemandCanPay(&demand)) {
     printf("[Randomizer] Pond demand kind %d no longer payable; nothing taken\n", demand.kind);
     return true;
   }
   // The picture is read before the take, which empties a bottle's slot.
   bool thrown = PondDemandToss(&demand);
-  if (demand.kind == kPondDemand_Bottle) {
-    ShopTakeBottles(demand.native_id, PondDemandBottles(&demand));
-  } else if (demand.kind != kPondDemand_Item) {
-    ShopTakePayment((uint8)(demand.kind - 1), demand.amount);
-  }
+  DemandTake(&demand);
   printf("[Randomizer] Pond demand paid: kind %d, amount %d, id 0x%02x%s%s\n", demand.kind, demand.amount,
          demand.native_id, demand.kind == kPondDemand_Item ? ", shown and kept" : "", thrown ? "" : ", not drawn");
   return true;

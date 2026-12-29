@@ -49,7 +49,7 @@ export type {
   TouchControlsSettings, TouchDpad, TouchEmit, TouchGroup, TouchMovements, TouchOrientation, TouchPoint,
   TouchRect, TouchSnap,
 } from './settings/touch-controls-settings.type';
-export type { MinimapSettings, MinimapSign } from './settings/hud-settings.type';
+export type { MinimapSettings, MinimapSign, WorldMapPin } from './settings/hud-settings.type';
 export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';

@@ -241,6 +241,13 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Table layout: `countBytes` is the count header size (1 is u8, 2 is little-endian u16); `dataStart` is where the first row begins; `maxCount` is a defensive clamp, because several C tables cap their length.
 - Gated tables: byte 0 is a status flag, 0 when the export's gate was closed or the argument out of range, 1 when the count-prefixed table at byte 1 was filled. A closed gate returns null, not an empty array, so "not allowed" and "nothing here" stay distinct. C side: WasmGetRoomChests and friends (sim_queries.c).
 
+## packages/game-core/src/bridge/world-map/
+
+- `wasmGetWorldMapFacts` reads what the game's own world map would show: Link's place, the marks of the story stage, the mirror's way back and whether the bird comes. Null while the map memory is off, under Vanilla Safe included. The layout is written in `core/game-hooks/world_map_facts.c`.
+- Positions are outdoor pixels of the whole world, as the game counts them.
+- `hero` is null after a file that starts indoors, because the game knows no door then. The app takes the entrance from the map data in that case.
+- `wasmHostBirdSetWanted` holds the flute's map screen before it changes anything. `wasmHostBirdAsked` is true while the game waits, `wasmHostBirdChoose` gives it a landing from 1 to 8, or null to stay. Only a page that can take the choice may set the wish, or the game waits for ever.
+
 ## packages/game-core/src/canvas-context.ts
 
 - A stopped game loses its canvas WebGL context to free the GPU (apps/desktop/src/game/lifecycle stopGame). The canvas hands that same lost context back on the next getContext, SDL's renderer then fails to initialise on it, falls through to a 2d context the canvas can no longer give, and the core dies on "createImageData of null". So a restart first asks the canvas to restore the context and waits for the restored event (or a timeout).
@@ -1000,6 +1007,21 @@ call them at runtime, so the re-export cycle is safe.
 Shared WebGL helpers for every fullscreen post process pipeline (shadow casting, edge glow).
 Filter and draw mode are parameters so each pipeline supplies only what differs; `label`
 prefixes compile and link errors.
+
+## packages/game-core/src/world-map-signs/
+
+- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 8. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
+- The signs lie in the second half of sprite sheet 5, the sheet the game loads for its map. The bird is sheet 0x58, which is compressed. The map sheet uses the upper half of a palette row, the bird the lower half.
+- `heroHeadPicture` takes the head tile of a player sheet, the one the maps of the game use, so it follows the mail and a chosen player sprite.
+- Every picture is 18 pixels wide and tall: the sign in the middle and one dark pixel around it.
+
+## packages/game-core/src/world-map-water/
+
+- The moving water of the world map. `createWaterEffect` is the effect for the painter, `createPlainWater` gives whole pictures for a canvas without WebGL 2. Both read the same levels, so they look the same. Nothing of the map is stored: colours and mask come in with the picture.
+- `createWaterMotion` makes a field once per picture and one level per pixel for each step in time, ten steps a second. A level lies between the two tones the water has in the picture; 0 leaves the pixel alone. Every pattern repeats after 320 steps, so the loop has no jump.
+- The field: a body of water is a lake (wide, or small and round), a river or a fall. The course of a river is its distance to the largest lake, across bridges of up to 14 pixels, and dashes move towards a smaller distance. Lanes run along the banks. A fall is a tile with 20 light pixels, and its light pixels run down inside the tile.
+- The rim of the water keeps its picture. Only a stream two pixels wide moves as a whole. The shader drops every fragment whose own map pixel does not move, so nothing outside the mask can change at any zoom.
+- The tones of the dark world lie close together. `toneReach` makes the steps larger there.
 
 ## packages/game-core/src/world/dark-rooms/dark-room.type.ts
 

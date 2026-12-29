@@ -44,6 +44,9 @@ class RotpWorld(World):
         self.primitives = Primitives(self.player, self.model["primitives"])
         self.tiers = {name_of_item(key): [name_of_item(tier) for tier in tiers]
                       for key, tiers in self.model["tiers"].items()}
+        # "Own World" items: Archipelago's own local items keep them out of every other game.
+        self.options.local_items.value |= {name_of_item(key) for key in self.model["localItems"]}
+        self.options.non_local_items.value |= {name_of_item(key) for key in self.model["nonLocalItems"]}
 
     def create_item_by_key(self, key: str) -> RotpItem:
         return make_item(key, self.player, self.model)

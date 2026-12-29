@@ -2,6 +2,7 @@
 import { seedTwistsOf } from '../../seed-twists';
 import { telepathicHintsOfSeed } from '../../telepathic-hints';
 import { placementStatsOf } from '../placement-stats';
+import { startItemsOf } from '../start-items-of';
 import { verifiedLocationsOf } from '../verified-locations-of';
 import type { Placement } from '../placement.type';
 import type { FinishedAttempt } from './rotp-world-game.type';
@@ -15,6 +16,7 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
     seed,
     medallions: fillWorld.world.options.medallions,
     locations,
+    ...startItemsOf(fillWorld),
     shopPrices,
     pondDemands: prep.pondDemands,
     ...seedTwistsOf(seed, snapshot.values),

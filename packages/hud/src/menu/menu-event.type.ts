@@ -23,8 +23,11 @@ type HudMapEffect =
   | { do: 'step-floor' | 'step-zoom'; by: 1 | -1 }
   | { do: 'show-floor'; floor: string };
 
+type HudWorldEffect = { do: 'set-pin' | 'other-world' };
+
 type HudMenuEffect =
   | HudMapEffect
+  | HudWorldEffect
   | { do: 'assign'; list: HudListName; entry: string; slot: number; clear: number[] }
   | { do: 'unassign'; list: HudListName; entry: string; slot: number }
   | { do: 'wear'; list: HudListName; entry: string; on: boolean }
@@ -39,5 +42,5 @@ interface HudQuickStep { state: HudQuickState; effect: HudMenuEffect | null }
 interface HudPressMatch { press: HudPress; level: number }
 
 export type {
-  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
+  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudWorldEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
 };

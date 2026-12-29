@@ -6,7 +6,7 @@ Facts about `packages/race-lobby` that the code cannot say on its own. Each head
 ## packages/race-lobby/src/block/shared-race-of.ts
 
 - The rules of a race travel as one sealed block, the canonical text of the race setup. An Archipelia server stores it and passes it on, and never reads it.
-- The block holds the seed, so every racer's app has it. The facts beside the block are open to the server: the hash of the ROM, the race code, and whether the extra dungeon is in.
+- The block holds the seed, so every racer's app has it. The facts beside the block are open to the server: the hash of the ROM, the race code, and whether the extra dungeon is in. All of them are always sent, because an Archipelia server that has our world refuses a setup with a missing fact.
 
 ## packages/race-lobby/src/check/
 
@@ -20,3 +20,10 @@ Facts about `packages/race-lobby` that the code cannot say on its own. Each head
 ## packages/race-lobby/src/port/
 
 - The types are the ones of the lobby client in `brock-randomizer` (`openPlayLobby`, `joinPlayLobby`), as far as the app uses them. The app asks for the client in one place, `apps/desktop/src/game/race-lobby/race-lobby-port.ts`.
+
+## packages/race-lobby/src/world/
+
+- This is Relic of the Past's Archipelia world, one file of plain data that tells an Archipelia server how our game races. The build writes it to `build/archipelago/archipelia.world.json`, beside the apworld it names. A server owner puts it into a folder of its own under the server's `worlds` data folder, and installs the apworld.
+- It lists no options. The server reads them from `data/options.json` of the named apworld, and only when the version is the same. The app sends the options that differ from the default, so the server can check and show them. More than 64 changed options are not sent, the limit of the protocol. When the server refuses the options, the app opens the race without them, because the sealed rules hold them all.
+- It offers a race on the lobby's own room only. For a race in Archipelago rooms the server writes the player file from the options alone, and our apworld refuses a file without the `pre_rolled` block, which only the app can make.
+- The labels are English, because the format has one text for each.

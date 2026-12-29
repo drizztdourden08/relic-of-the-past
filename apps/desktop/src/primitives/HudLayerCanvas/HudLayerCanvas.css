@@ -1,0 +1,12 @@
+/* @layer renderer-hud @kind style */
+.hud-layer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-layer-canvas--handled {
+  pointer-events: auto;
+  touch-action: none;
+}

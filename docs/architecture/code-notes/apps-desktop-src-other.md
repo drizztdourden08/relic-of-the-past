@@ -284,4 +284,3 @@ repeated on the next profile switch. The manual buttons keep their own path.
 ## apps/desktop/src/widgets/
 
 Every app widget sets `padding: 'none'`. The widget body default adds its own padding around views that already pad themselves, which narrowed the content by about 20 px and truncated rows that fit before.
-

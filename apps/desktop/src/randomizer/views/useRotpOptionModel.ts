@@ -5,7 +5,7 @@ import { parseCapacityProfile } from '@rotp/randomizer';
 import type { OptionDef, OptionValue } from '@rotp/randomizer';
 import { catalogByLock } from '@app/compounds/RandomizerOptionRow';
 import { choicesOfSnapshot } from '@app/hooks/randomizer/choices-of-snapshot';
-import { splitLockedGroups, splitUnlockedGroups } from '@app/hooks/randomizer/option-tab-model';
+import { splitUnlockedGroups } from '@app/hooks/randomizer/option-tab-model';
 import { choiceEditsOf } from '@app/hooks/randomizer/randomizer-choices';
 import type { RandomizerOptionChoices } from '@app/hooks/randomizer/randomizer-choices';
 import { settledOptionsOf } from '@app/hooks/randomizer/settled-options-of';
@@ -25,7 +25,6 @@ const useRotpOptionModel = (props: OptionTabProps): RotpOptionModel => {
   const notes = useMemo(() => parseCapacityProfile(snapshot.values).notes, [snapshot]);
   const pondDemands = usePondDemands(snapshot, seed);
   const groups = useMemo(() => splitUnlockedGroups(groupsForMode(catalogByLock.unlockedGroups, mode)), [mode]);
-  const fixed = useMemo(() => splitLockedGroups(groupsForMode(catalogByLock.lockedGroups, mode)), [mode]);
 
   const valueOf = (option: OptionDef): OptionValue => (frozen
     ? snapshot.values[option.key] ?? option.baseline
@@ -41,7 +40,7 @@ const useRotpOptionModel = (props: OptionTabProps): RotpOptionModel => {
       if (changed !== choices) handleChange(changed);
     };
 
-  return { snapshot, choices, accounting, error, cellOf, notes, pondDemands, groups, fixed, valueOf, handleChange, handleRowChange };
+  return { snapshot, choices, accounting, error, cellOf, notes, pondDemands, groups, valueOf, handleChange, handleRowChange };
 };
 
 export { useRotpOptionModel };

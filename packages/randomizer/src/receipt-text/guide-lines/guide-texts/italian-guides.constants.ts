@@ -102,6 +102,11 @@ const ITALIAN_GUIDES: GuideTexts = {
     ['Eh eh. Grazie. In realtà è la magia dei mostri che fa piovere sulla palude.'],
     ['Là il segno per terra mostra quale magia ti serve. Allora forse la pioggia smetterà.'],
   ],
+  gossipSwampSecret: [
+    ['Eh eh. Grazie. In realtà è la magia dei mostri che fa piovere sulla palude.'],
+    ['Là c\'è un segno per terra, ma è consumato. La magia giusta devi trovarla da solo.'],
+  ],
+  gossipSwampOpen: [['Eh eh. Grazie. Sulla palude non piove più. Dicono che le rovine siano aperte.']],
   fortuneTower: [['Abracadabra. Il vero Eroe troverà un tesoro nella torre della montagna.']],
 };
 

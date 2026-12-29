@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { buildAlwaysAllowEntries, buildItemRuleEntries } from '../tables/item-rules';
 import { registerBunnyRules } from '../bunny';
+import { registerMinigamePrices, registerMinigameSlots } from '../minigame-rules';
 import { registerPriceRules } from '../prices';
 import { registerPondDemandRules } from '../pond-demands';
 import { seedValuesOfWorld } from '../seed-values';
@@ -19,6 +20,7 @@ const registerRules = (world: World): RuleCoverageReport => {
   for (const table of ruleTablesOf(world)) {
     for (const entry of table) applyEntry(world, exitNames, entry);
   }
+  registerMinigameSlots(world);
   registerBunnyRules(world);
   for (const entry of buildItemRuleEntries(world)) {
     if (!world.locationsByKey.has(entry.location)) continue;
@@ -34,6 +36,7 @@ const registerRules = (world: World): RuleCoverageReport => {
   closeCoverage(world.eventsByKey.keys(), world.eventRules);
   registerPriceRules(world);
   registerPondDemandRules(world);
+  registerMinigamePrices(world);
   for (const [key, value] of seedValuesOfWorld(world)) world.seedValues.set(key, value);
   return {
     ruledExits: exits.ruled,

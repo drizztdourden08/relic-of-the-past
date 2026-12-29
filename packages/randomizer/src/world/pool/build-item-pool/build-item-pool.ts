@@ -10,6 +10,7 @@ import { capacityPlansOf } from '../../capacity/family-plan';
 import { capacityPoolItems } from '../capacity-pool-items';
 import { meterPoolItemsOf } from '../meter-pool-items-of';
 import { palacePoolItems } from '../../four-sword-palace';
+import { minigamePoolDelta } from '../../minigames/world-part';
 import { balanceFiller } from '../balance-filler';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
@@ -21,6 +22,7 @@ import { dungeonItemSetsOf } from './dungeon-item-sets-of';
 import { isMeterLocked } from './is-meter-locked';
 import { openCapacitySpots } from './open-capacity-spots';
 import { poolSettingsOf } from './pool-settings-of';
+import { takeBossContainers } from './take-boss-containers';
 import { takeUncleForPool } from './take-uncle-for-pool';
 import { itemAt } from '../../../checked-access';
 import type { World } from '../../world.type';
@@ -53,12 +55,15 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const extraCopies = applyCopyMultipliers(pool, modes, difficulty.copies);
   const pondSlots = (world.options.pondPairAsPrizes?.length ?? 0) + uncoveredGrants;
   balanceFiller(
-    pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots,
+    pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots
+      + minigamePoolDelta(world.options.minigames),
     pickFiller);
+  takeBossContainers(pool, world, lockedScope, pickFiller);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro });
-  const { dungeonItems, escaped } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
+  const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
+  balanceFiller(pool, -freed, pickFiller);
   pool.push(...escaped);
   return classifiedPoolOf(pool, capacity, dungeonItems, uncleWeapon);
 };

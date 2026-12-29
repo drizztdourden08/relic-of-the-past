@@ -23,6 +23,9 @@ reproducibly (the same inputs give the same bytes). It writes to `build/archipel
 its `file`, `sha256`, `size` and the name of its `.sigstore.json` signature bundle). The app build
 runs it first and ships the folder in `resources/archipelago`. Archipelago loads a world by its
 folder name, so a build saved for a host is named `relic_of_the_past.apworld`.
+The same build writes `archipelia.world.json`, the Archipelia world: it tells an Archipelia server how
+the game races, and names this apworld by folder and version for the options
+(`packages/race-lobby/src/world/`).
 The data folder, the manifest and the build output are generated and gitignored.
 
 ## Where each value comes from
@@ -31,6 +34,8 @@ The data folder, the manifest and the build output are generated and gitignored.
 |---|---|
 | Rule trees, locations, regions, items, options | the package (`data/*.json`), the same for every player |
 | Which locations exist, the pool, locked spots, readings, seed values | the player file, `pre_rolled.world` |
+| Which items stay in the player's own world ("Own World" keys, maps and compasses) | the player file, `pre_rolled.world.localItems`; the package adds them to Archipelago's own local items |
+| Which items must lie in another player's world ("Different World" keys, maps and compasses) | the player file, `pre_rolled.world.nonLocalItems`; the package adds them to Archipelago's own non-local items |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
 | The rules of a race | the player file, `pre_rolled.race`, handed back unchanged in the slot data as `preRolled.race` |
 | The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |
@@ -48,7 +53,7 @@ profile seed with `--seed <text>` (it defaults to the slot name, so a rerun writ
 options with `--options <file.json|yaml>` (a flat `key: value` map), `--set key=value ...`, or both
 (`--set` wins). An unknown key or a value its option does not take fails with the list of valid ones.
 For example: `node tooling/apworld/write-player-file.mjs --name RotP-B --out RotP-B.yaml --set death_link=true
-pot_shuffle=true bush_shuffle=true killable_thieves=true`. It prints the written path.
+small_key_shuffle=own_world shop_item_slots=6`. It prints the written path.
 
 ## A race in an Archipelago room
 
@@ -74,7 +79,7 @@ restock, the key drops):
 ```
 
 `requires` is `{ "always": true }` for a location every world
-holds, or `{ "present": "pond" }` / `{ "present": "shop" }` for one that exists only while the
+holds, or `{ "present": "pond" }` / `{ "present": "shop" }` / `{ "present": "minigame" }` for one that exists only while the
 world model lists it. `rule` is the engine's own rule tree (`packages/randomizer/src/world/rules/rule-node.type.ts`).
 
 ### regions.json
@@ -129,7 +134,7 @@ only for the package: `seed_text` (the profile seed) and `pre_rolled` (a dict, w
 
 Every option of the app is in this file. A randomizer change must work the same in a local seed, in
 an Archipelago room and in an Archipelia room, so no option is held back. An option that draws
-something from the seed (`flute_dig_spot`, `digging_game_shuffle`) needs no Python: its value and
+something from the seed (`flute_dig_spot`, the results and the maze of the minigames) needs no Python: its value and
 `seed_text` go out in the slot data as `options` and `seed`, and the app draws the result from them
 with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). An option whose
 result depends on where the items of every world ended up (`hints`) has a part in Python: the app
@@ -171,7 +176,7 @@ The game name, the world version and the key of the goal event (`goalEvent`, a k
   spends the meter is unusable on the meter's empty rung. `countGroup` is the raw count.
 - `option` tests and `{ "option": key }` arguments read `pre_rolled.world.readings`.
 - `seed` tests and `{ "seed": key }` arguments read `pre_rolled.world.seedValues`: each shelf's
-  price, each pond rung's demand, each pond slot's wallet price. The trees never carry a value, so
+  price, each pond rung's demand, each pond slot's wallet price, the dearest price of each minigame. The trees never carry a value, so
   one package serves every seed.
 - `exit` is looked up by name when asked, never inlined, because passages can refer to each other.
 - A progressive item also counts as its tier (`pre_rolled.world.tiers`), as the engine's collect does.

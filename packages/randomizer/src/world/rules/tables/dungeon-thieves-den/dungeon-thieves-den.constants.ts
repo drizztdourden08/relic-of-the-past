@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys, placedAt,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, hasKeys, placedAt } from '../../combinators';
 import { bombs } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { dungeonBossDefeat } from '../bosses';
@@ -10,7 +8,7 @@ import type { RuleEntry } from '../../rule-entry.type';
 
 const THIEVES_DEN_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: 'Thieves Town', mode: 'set', rule: allOf(hasItem(ITEM.moonPearl), actGate('check-333')) },
-  { kind: 'exit', target: 'Thieves Town Big Key Door', mode: 'set', rule: hasItem(ITEM.bigKeyThievesTown) },
+  { kind: 'exit', target: 'Thieves Town Big Key Door', mode: 'set', rule: hasBigKey(ITEM.bigKeyThievesTown) },
   {
     kind: 'exit', target: 'Blind Fight', mode: 'set',
     rule: allOf(hasKeys(ITEM.smallKeyThievesTown, 3), bombs()),

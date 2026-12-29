@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Dieser Server kann noch keine Rennen.",
   "failure.rate-limited": "Zu viele Versuche. Warte einen Moment.",
   "failure.refused": "Der Gastgeber hat dich nicht zugelassen.",
+  "failure.setup-refused": "Der Server kennt dieses Spiel in einer anderen Version und lehnt das Rennen ab.",
   "failure.no-host-key": "Auf diesem Gerät fehlt der Gastgeber-Schlüssel der Lobby. Erstelle das Rennen neu.",
   "end.ended": "Rennen beendet",
   "chip.race-ended": "Vom Gastgeber beendet",

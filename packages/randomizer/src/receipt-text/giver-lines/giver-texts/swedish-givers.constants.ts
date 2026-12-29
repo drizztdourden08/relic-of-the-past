@@ -15,9 +15,9 @@ const SWEDISH_GIVERS: GiverTexts = {
     no: 'Tittar bara in',
   },
   zoraPrice: {
-    ask: ['Wah ha ha! Inget är gratis här. För 500 rupier: {item}.', 'För 500 rupier: {item}.'],
+    ask: ['Wah ha ha! Inget är gratis här. För {price} rupier: {item}.', 'För {price} rupier: {item}.'],
     prompt: ['Vad gör du?'],
-    yes: 'Betala 500 rupier',
+    yes: 'Betala {price} rupier',
     no: 'Nej, det räcker',
   },
   zoraSells: [
@@ -36,9 +36,10 @@ const SWEDISH_GIVERS: GiverTexts = {
     ['Uhh... Jag ville ge dig det här: {item}.', 'Till dig: {item}.'],
   ],
   stumpy: [['Då får du det här av mig: {item}. Lycka till!', 'Till dig: {item}.']],
+  mazeStart: [['Välkommen till labyrinten. Nå slutet inom {seconds} sekunder så får du det här: {item}.', 'Nå slutet inom {seconds} sekunder, så är det ditt: {item}.'], ['Tiden börjar nu. Spring!']],
   mazeRace: [['Du klarade det! Grattis! Här är ditt pris: {item}!', 'Grattis! Till dig: {item}!']],
   merchantOffers: {
-    ask: ['Kom och titta! Till salu för bara 100 rupier: {item}!', 'För 100 rupier: {item}!'],
+    ask: ['Kom och titta! Till salu för bara {price} rupier: {item}!', 'För {price} rupier: {item}!'],
     prompt: ['Intresserad?'],
     yes: 'Jag tar det',
     no: 'Behövs inte',

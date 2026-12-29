@@ -4,7 +4,7 @@ import { HudBox } from '../../../../primitives/HudBox';
 import { PauseHeroPortrait, POSE_ORIGIN } from '../../../../compounds/PauseHeroPortrait';
 import { useHeroAnchor } from '../../behavior/useHeroAnchor';
 import { useHeroIdle } from '../../behavior/useHeroIdle';
-import { useHeroWearing } from '../../behavior/useHeroWearing';
+import { useHeroWearing } from '@app/game/player-sheet/useHeroWearing';
 import { heroSpot } from './behavior/hero-spot';
 import type { PauseHeroLayerProps } from './PauseHeroLayer.type';
 

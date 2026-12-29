@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import type { MedallionId, Placement, PedestalGate } from '@rotp/randomizer';
+import type { MedallionAsked, Placement, PedestalGate } from '@rotp/randomizer';
 import { hasSword, ITEM_GROUP_IDS } from '@rotp/game-data';
 import type { CheckId, Requirement } from '@rotp/game-data';
 import { ALWAYS, LIGHT_WORLD_CLEARED, MOON_PEARL } from './record-row-inputs.constants';
@@ -17,9 +17,8 @@ const pedestalRequirement = (gate: PedestalGate | undefined): Requirement => {
   }
 };
 
-const medallionRequirement = (medallion: MedallionId): Requirement => ({
-  allOf: [{ itemId: MOON_PEARL }, hasSword, { itemId: medallion }],
-});
+const medallionRequirement = (asked: MedallionAsked): Requirement =>
+  (asked === 'open' ? ALWAYS : { allOf: [{ itemId: MOON_PEARL }, hasSword, { itemId: asked }] });
 
 const recordRowOverrides = (placement: Placement): Partial<Record<CheckId, Requirement>> => ({
   'check-312': pedestalRequirement(placement.stats.storyGates.pedestal),

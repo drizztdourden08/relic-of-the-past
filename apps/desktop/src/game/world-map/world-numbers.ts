@@ -1,0 +1,13 @@
+/* @layer renderer-lib @kind logic */
+import { hasBeenIn } from './has-been-in';
+import { otherSide } from './other-side';
+import type { WorldNumbersInput, WorldPage } from './world-page.type';
+
+const worldNumbers = ({ save, here, side, zoom, hasCursor }: WorldNumbersInput): WorldPage['numbers'] => ({
+  world_ready: 1,
+  map_zoom: zoom,
+  world_cursor: hasCursor ? 1 : 0,
+  other_world: side !== here || hasBeenIn(save, otherSide(here)) ? 1 : 0,
+});
+
+export { worldNumbers };
