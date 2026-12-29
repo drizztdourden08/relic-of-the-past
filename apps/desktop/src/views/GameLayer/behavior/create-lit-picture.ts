@@ -9,7 +9,7 @@ const createLitPicture = (canvas: HTMLCanvasElement): LitPicture | null => {
     renderer,
     live: createLiveScene(renderer),
     dispose: () => {
-      armLightScene('off');
+      armLightScene('picture', 'off');
       renderer.dispose();
     },
   };

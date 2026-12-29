@@ -30,7 +30,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
     createRenderer: createLitPicture,
     onFrame: ({ renderer: lit, fxCanvas, time }) => {
       const arm = (state: typeof armedRef.current): void => {
-        if (armedRef.current !== state) armLightScene(state);
+        if (armedRef.current !== state) armLightScene('picture', state);
         armedRef.current = state;
       };
       const { project } = useLightStudioStore.getState();

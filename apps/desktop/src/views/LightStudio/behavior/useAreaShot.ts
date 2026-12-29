@@ -17,8 +17,8 @@ const useAreaShot = (isGameRunning: boolean): { shot: AreaShot | null; readAgain
 
   useEffect(() => {
     if (!isGameRunning || readCoreLight()) return undefined;
-    armLightScene('record');
-    return () => armLightScene('off');
+    armLightScene('studio', 'record');
+    return () => armLightScene('studio', 'off');
   }, [isGameRunning]);
 
   return { shot, readAgain };
