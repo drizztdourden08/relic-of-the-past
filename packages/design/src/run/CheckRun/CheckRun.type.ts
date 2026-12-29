@@ -1,5 +1,8 @@
 /* @layer site-kit @kind types */
-import type { RunCardFacts, RunFileCheck, RunMark, RunProblem } from '@rotp/run-record';
+import type { ReactNode } from 'react';
+import type { RunBuild, RunCardFacts, RunFileCheck, RunMark, RunProblem } from '@rotp/run-record';
+
+type RenderBuilds = (builds: readonly RunBuild[]) => ReactNode;
 
 interface PickedRunFile {
   name: string;
@@ -18,6 +21,7 @@ interface CheckRunWords {
   game: string;
   marks: string;
   noMarks: string;
+  build: string;
   markNames: Readonly<Record<RunMark, string>>;
   problems: Readonly<Record<RunProblem, string>>;
   brokenAt: (entry: number) => string;
@@ -30,6 +34,7 @@ interface CheckRunWords {
 interface CheckRunFactsProps {
   words: CheckRunWords;
   facts: RunCardFacts;
+  renderBuilds?: RenderBuilds;
 }
 
 interface CheckRunCompareProps {
@@ -48,6 +53,7 @@ interface RunVerdict {
 interface CheckRunProps {
   words: CheckRunWords;
   onPick: () => Promise<PickedRunFile | null>;
+  renderBuilds?: RenderBuilds;
   className?: string;
 }
 
@@ -65,6 +71,7 @@ interface CheckRunResultProps {
   result: RunFileCheck;
   typed: string;
   setTyped: (typed: string) => void;
+  renderBuilds?: RenderBuilds;
 }
 
 export type { CheckRunCompareProps, CheckRunFactsProps, CheckRunProps, CheckRunResultProps, CheckRunState, CheckRunWords, PickedRunFile, RunVerdict };

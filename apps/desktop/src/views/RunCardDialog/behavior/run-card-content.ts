@@ -13,7 +13,7 @@ const seedLines = ({ seed, seedCode }: RunCardFacts, words: RunCardWords): RunCa
 const penaltyLines = ({ penaltyMs }: RunCardFacts, words: RunCardWords): RunCardFact[] =>
   penaltyMs > 0 ? [{ label: words.penalty, value: formatRunTime(penaltyMs) }] : [];
 
-const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly RunCardFact[]): RunCardContent => ({
+const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly RunCardFact[], builds: string | null): RunCardContent => ({
   heading: words.headings[facts.status],
   badge: words.badge,
   title: null,
@@ -27,6 +27,7 @@ const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly
     ...penaltyLines(facts, words),
     { label: words.vanillaSafe, value: facts.vanillaSafe ? words.on : words.off },
     { label: words.appRom, value: `${facts.app}, ${romLabel(facts.romSha1)}` },
+    ...(builds === null ? [] : [{ label: words.build, value: builds }]),
   ],
   chips: [...facts.chips.map((chip) => words.chips[chip]), words.sittingsChip(facts.sittings)],
   codeLabel: words.runCode,

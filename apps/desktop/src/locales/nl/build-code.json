@@ -1,0 +1,10 @@
+{
+  "build": "Build",
+  "code": "Buildcode",
+  "copy": "Volledige hash kopiëren",
+  "note": "Een gewijzigd programma kan ook veranderen wat hier staat.",
+  "state.changed": "Gewijzigde of eigen build",
+  "state.development": "Ontwikkelbuild",
+  "state.official": "Officiële build v{version}",
+  "state.unchecked": "Nog niet gecontroleerd"
+}
