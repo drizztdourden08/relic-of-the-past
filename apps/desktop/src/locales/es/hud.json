@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Todo en mayúsculas",
   "schema.glyph.press": "botón de menú",
   "schema.glyph.press.note": "Dibuja el botón que se ha asignado a esta pulsación de menú.",
+  "schema.glyph.tap": "qué hace un clic",
+  "schema.glyph.tap.note": "La pulsación de menú que envía un clic o un toque en la imagen. Vacío: la que dibuja.",
   "schema.repeat.list": "Lista",
   "schema.repeat.list.note": "Repite con datos reales del juego, como los objetos, en vez de un número.",
   "schema.part.page": "Zona de página",

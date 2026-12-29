@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Tutto maiuscolo",
   "schema.glyph.press": "pulsante del menu",
   "schema.glyph.press.note": "Disegna il pulsante impostato dal giocatore per questa azione del menu.",
+  "schema.glyph.tap": "cosa fa un clic",
+  "schema.glyph.tap.note": "L'azione del menu inviata da un clic o un tocco sull'immagine. Vuoto: quella disegnata.",
   "schema.repeat.list": "Elenco",
   "schema.repeat.list.note": "Ripeti su dati veri del gioco, come gli oggetti, al posto di un numero.",
   "schema.part.page": "Area della pagina",

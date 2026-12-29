@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "All capitals",
   "schema.glyph.press": "menu button",
   "schema.glyph.press.note": "Draws the button the player has set for this menu press.",
+  "schema.glyph.tap": "what a click does",
+  "schema.glyph.tap.note": "The menu press a click or a tap on the picture sends. Empty: the press it draws.",
   "schema.repeat.list": "List",
   "schema.repeat.list.note": "Repeat over real game data, like the items, in place of a number.",
   "schema.part.page": "Page area",

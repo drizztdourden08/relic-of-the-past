@@ -67,6 +67,10 @@ const PLAY_PARTS: Pick<
         type: 'choice', group: 'content', choices: HUD_PRESSES, label: { key: 'hud:schema.glyph.press' },
         note: { key: 'hud:schema.glyph.press.note' },
       },
+      tap: {
+        type: 'choice', group: 'content', choices: HUD_PRESSES, label: { key: 'hud:schema.glyph.tap' },
+        note: { key: 'hud:schema.glyph.tap.note' },
+      },
       cap: {
         type: 'object', of: 'cap', group: 'content', label: { key: 'hud:schema.glyph.cap' },
         note: { key: 'hud:schema.glyph.cap.note' },

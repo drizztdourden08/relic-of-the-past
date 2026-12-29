@@ -20,15 +20,16 @@ const positionAt = (raw: unknown, path: string, { issues }: NodeContext): GlyphS
   return null;
 };
 
-const pressAt = (raw: unknown, path: string, { issues, menu }: NodeContext): GlyphSource | null => {
+const pressAt = (value: Record<string, unknown>, path: string, { issues, menu }: NodeContext): GlyphSource | null => {
   if (!menu) issues.push({ path: `${path}.press`, message: ISSUE.menuOnly('presses') });
-  const press = oneOf(raw, choiceValues(HUD_PRESSES), `${path}.press`, issues);
-  return press ? { press } : null;
+  const press = oneOf(value.press, choiceValues(HUD_PRESSES), `${path}.press`, issues);
+  const tap = value.tap === undefined ? undefined : oneOf(value.tap, choiceValues(HUD_PRESSES), `${path}.tap`, issues);
+  return press ? { press, ...(tap ? { tap } : {}) } : null;
 };
 
 const sourceAt = (value: Record<string, unknown>, path: string, ctx: NodeContext): GlyphSource | null => {
   if (value.position !== undefined) return positionAt(value.position, path, ctx);
-  if (value.press !== undefined) return pressAt(value.press, path, ctx);
+  if (value.press !== undefined) return pressAt(value, path, ctx);
   if (value.slot === undefined) return {};
   const slot = slotValueAt(value.slot, `${path}.slot`, ctx);
   return slot === null ? null : { slot };
@@ -36,7 +37,7 @@ const sourceAt = (value: Record<string, unknown>, path: string, ctx: NodeContext
 
 const glyphSpec: SpecReader = (value, path, ctx) => {
   const { issues, menu } = ctx;
-  checkKeys(value, ['type', 'pack', ...fieldNames(LOOK_FIELDS), ...SOURCES], path, issues);
+  checkKeys(value, ['type', 'pack', 'tap', ...fieldNames(LOOK_FIELDS), ...SOURCES], path, issues);
   if (value.live !== undefined && value.position !== 'DPAD') issues.push({ path: `${path}.live`, message: ISSUE.position(value.position) });
   const named = SOURCES.filter((key) => value[key] !== undefined).length;
   if (named > 1 || (named === 0 && !menu)) {

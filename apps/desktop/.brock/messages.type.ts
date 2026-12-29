@@ -5856,6 +5856,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.letter-case.upper': Record<never, never>;
     'hud:schema.glyph.press': Record<never, never>;
     'hud:schema.glyph.press.note': Record<never, never>;
+    'hud:schema.glyph.tap': Record<never, never>;
+    'hud:schema.glyph.tap.note': Record<never, never>;
     'hud:schema.repeat.list': Record<never, never>;
     'hud:schema.repeat.list.note': Record<never, never>;
     'hud:schema.part.page': Record<never, never>;

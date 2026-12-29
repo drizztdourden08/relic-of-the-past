@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Enhanced Parts",
   "hud-enhanced-parts.description": "Choose which HUD components are replaced by the enhanced overlay. Parts not selected will continue using the original game rendering.",
   "hud-style.label": "Style",
-  "hud-style.description": "Original is the game's own HUD. Modern hands the HUD and the pause menu to the app and adds the modern control scheme. It needs a 16:9 or wider display.",
+  "hud-style.description": "Original is the game's own HUD. Modern hands the HUD and the pause menu to the app and adds the modern control scheme. It needs a 16:10 or wider display.",
   "hud-ratio.label": "Aspect Ratio",
   "hud-ratio.description": "Aspect ratio for the enhanced overlay. Match keeps it in sync with the game viewport.",
   "section.hud-main.title": "Main HUD",

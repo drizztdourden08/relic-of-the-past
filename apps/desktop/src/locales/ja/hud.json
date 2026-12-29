@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "すべて大文字",
   "schema.glyph.press": "メニューのボタン",
   "schema.glyph.press.note": "このメニュー操作に設定されているボタンを描きます。",
+  "schema.glyph.tap": "クリックの動作",
+  "schema.glyph.tap.note": "絵をクリックまたはタップしたときに送るメニュー操作です。空欄なら描いている操作を送ります。",
   "schema.repeat.list": "リスト",
   "schema.repeat.list.note": "数のかわりに、アイテムなど実際のゲームデータで繰り返します。",
   "schema.part.page": "ページの場所",

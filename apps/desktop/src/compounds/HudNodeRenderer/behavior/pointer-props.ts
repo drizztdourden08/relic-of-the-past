@@ -19,11 +19,10 @@ const pointerProps = (
   const { id } = placed;
   if (slotPress) return { onClick: slotPress, style: TOUCHED };
   if (!menu) return { style: {} };
-  if (!canFocus(placed, scope)) return { style: PASSED_THROUGH };
-  const { focus, onHover, onPress } = menu;
+  const { focus, onHover } = menu;
+  if (!onHover || !canFocus(placed, scope)) return { style: PASSED_THROUGH };
   return {
-    onClick: () => onPress?.(id),
-    onMouseMove: (event) => { if (id !== focus && hasMoved(event)) onHover?.(id); },
+    onMouseMove: (event) => { if (id !== focus && hasMoved(event)) onHover(id); },
     style: TOUCHED,
   };
 };

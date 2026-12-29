@@ -201,6 +201,25 @@ nothing for this:
 `onScreen` in `packages/hud/data/controllers/touch.json` holds the size a layout grows to and the
 room beside a touch button.
 
+### Mouse in a menu
+
+The mouse uses the same targets as a finger, so a layout needs nothing for it. A click selects, a
+second click on the same thing does what `confirm` does, and an item can be dragged to a button of
+the map. Page tabs, group pictures, hints and every `glyph` with a `press` can be clicked. The
+right button and Esc go back.
+
+The cursor follows the mouse only while the mouse moves. After a click it returns to the thing that
+was clicked when the mouse leaves the items, so the hints below are about that thing. In a list that
+goes round only a click moves the cursor.
+
+A glyph can show one button and send another press on a click. Majora's page arrow draws `left`, and
+its `"tap": "shoulder-left"` turns the page.
+
+### The narrowest picture
+
+An app-drawn HUD shows from 16:10 on, which is 384 by 240 SNES pixels. A narrower picture gets the
+Original HUD until it is wide again. The preview of the editor has a 16:10 shape to check a layout.
+
 ### Rupee
 
 The `rupee` element is a rupee whose colour follows the size of the wallet. It is green

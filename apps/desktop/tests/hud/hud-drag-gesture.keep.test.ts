@@ -6,6 +6,7 @@ import { OutlinePanel } from '@app/views/HudLayoutEditor/sub-components/OutlineP
 import type { HudLayout, HudNode } from '@rotp/hud';
 import { required } from '@rotp/asset-extraction/testing';
 import { createMountHarness } from './mount-harness';
+import { NO_PART_ACTIONS } from './no-part-actions.constants';
 
 const leaf = (id: string): HudNode => ({ id, kind: 'element', element: { type: 'spacer' } });
 
@@ -70,6 +71,7 @@ const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void)
     onSelect: () => {},
     onRemove: () => {},
     onDrop,
+    parts: NO_PART_ACTIONS,
   }));
 };
 
