@@ -146,6 +146,7 @@ const DEFAULT_SETTINGS: GameSettings = {
 
   hudMode: 'original',
   hudStyle: 'vanilla',
+  hudStyleWaits: false,
   hudRatio: 'match',
   customHudAspectW: 0,
   customHudAspectH: 0,

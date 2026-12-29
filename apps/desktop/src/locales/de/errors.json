@@ -11,5 +11,6 @@
   "msu.trackNotFound": "Titel nicht gefunden: {file}",
   "msu.noTracks": "Es wurden keine Titel zum Installieren gefunden.",
   "import.failed": "Der Import ist fehlgeschlagen.",
-  "download.failed": "Download fehlgeschlagen: HTTP {status}"
+  "download.failed": "Download fehlgeschlagen: HTTP {status}",
+  "download.unreachable": "Die Datei konnte nicht heruntergeladen werden. Prüfe die Adresse und die Verbindung."
 }

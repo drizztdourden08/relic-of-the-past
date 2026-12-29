@@ -15,8 +15,10 @@ const TouchControls = () => {
   const inputPaused = useInputPaused();
   const touchProfileActive = useTouchProfileActive();
   const editing = useTouchControlsStore((s) => s.editing);
+  const covered = useTouchControlsStore((s) => s.covered);
+  const isCovered = screenOpen || inputPaused || covered;
 
-  if (!editing && (!game.isRunning || screenOpen || inputPaused || !touchProfileActive)) return null;
+  if (!editing && (!game.isRunning || isCovered || !touchProfileActive)) return null;
   return <TouchSurface touch={touch} updateLayout={updateLayout} />;
 };
 

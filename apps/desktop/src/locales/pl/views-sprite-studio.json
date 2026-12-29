@@ -72,6 +72,7 @@
   "detail.where": "Gdzie się pojawia",
   "editor.changes": "{count, plural, one {# zmiana} few {# zmiany} many {# zmian} other {# zmian}}",
   "editor.crumb": "{pack} / {name}",
+  "editor.draw": "Rysuj",
   "editor.label": "Obrazy: {name}",
   "editor.tools": "Narzędzia",
   "editor.under": "Pod spodem",

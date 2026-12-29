@@ -10,16 +10,27 @@ const withHostDrawnOverlay = (patch: Partial<AppSettings>, settings: AppSettings
   return backToOriginal ? { ...patch, hudStyle: 'vanilla' } : patch;
 };
 
+const withChosenStyle = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
+  const isChoice = patch.hudStyle !== undefined || patch.hudMode === 'original';
+  return isChoice && settings.hudStyleWaits ? { hudStyleWaits: false, ...patch } : patch;
+};
+
 const withTallHud = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => ({ ...patch, ...tallHud({ ...settings, ...patch }) });
 
-const transformSettingsPatch = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
+const withoutExperiments = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
   const next = { ...settings, ...patch };
-  const gated = { ...patch };
-  if (!experimentalFeaturesEnabled(next)) {
-    if (next.experimentalFeaturesEnabled) gated.experimentalFeaturesEnabled = false;
-    if (next.hudStyle === 'modern') gated.hudStyle = 'vanilla';
-    if (next.extraDungeon) gated.extraDungeon = false;
-  }
+  if (experimentalFeaturesEnabled(next)) return patch;
+  return {
+    ...patch,
+    ...(next.experimentalFeaturesEnabled ? { experimentalFeaturesEnabled: false } : {}),
+    ...(next.hudStyle === 'modern' ? { hudStyle: 'vanilla' } : {}),
+    ...(next.hudStyleWaits ? { hudStyleWaits: false } : {}),
+    ...(next.extraDungeon ? { extraDungeon: false } : {}),
+  };
+};
+
+const transformSettingsPatch = (patch: Partial<AppSettings>, settings: AppSettings): Partial<AppSettings> => {
+  const gated = withoutExperiments(withChosenStyle(patch, settings), settings);
   return withAspectCascade(withTallHud(withHostDrawnOverlay(gated, settings), settings), settings);
 };
 

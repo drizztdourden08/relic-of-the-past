@@ -1,0 +1,5 @@
+/* @layer renderer-components @kind style */
+.phone-columns__column {
+  height: 100%;
+  overflow-y: auto;
+}

@@ -99,6 +99,16 @@
   border-radius: var(--radius-md);
 }
 
+.sprite-studio[data-phone] .sprite-studio__stage {
+  height: auto;
+  padding: var(--space-sm);
+}
+
+.sprite-studio[data-phone] .sprite-studio__canvases {
+  flex: none;
+  padding: var(--space-sm);
+}
+
 .sprite-studio__timeline-slot {
   padding: var(--space-md);
   background: var(--c-surface);

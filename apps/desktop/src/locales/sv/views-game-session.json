@@ -13,7 +13,7 @@
   "toast.languageUnbuilt": "Spelet kan inte visa \"{name}\" än och startar på {fallback}. {reason}",
   "toast.oldText": "Den nya texten kunde inte skapas. Spelet startar med den gamla texten. Orsak: {reason}",
   "toast.restartNeeded": "Vissa ändringar kräver att spelet startas om för att börja gälla",
-  "toast.enhancedFallback": "Den moderna HUD-stilen kräver en skärm i 16:9 eller bredare, så stilen har återgått till Original",
+  "toast.enhancedFallback": "Den moderna HUD:en behöver en bred bild. Den ursprungliga HUD:en visas tills bilden är bred igen.",
   "openFailed.message": "{name} importerades inte. {reason}",
   "openFailed.unreadable": "Appen kunde inte läsa filen. Den kan ha flyttats, eller så används den av ett annat program.",
   "openFailed.wrongKind": "Den här filen är inget paket som spelet kan använda.",

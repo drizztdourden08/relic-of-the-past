@@ -12,7 +12,9 @@ const CONTROL_STORE_KEYS: (keyof GameSettings)[] = [
   'hudStyle', 'hudMode', 'hudEnhancedParts',
 ];
 
-const ASPECT_KEYS: (keyof GameSettings)[] = ['hudStyle', 'aspectRatio', 'customAspectW', 'customAspectH', 'renderIntoNotch'];
+const ASPECT_KEYS: (keyof GameSettings)[] = [
+  'hudStyle', 'aspectRatio', 'customAspectW', 'customAspectH', 'renderIntoNotch', 'tallRendering',
+];
 
 const DIALOG_BOX_KEYS = [
   'dialogBox', 'dialogFont', 'dialogFontScale', 'dialogInkColor', 'dialogStrokeColor', 'dialogStrokeWidth',

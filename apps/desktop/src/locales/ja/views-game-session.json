@@ -13,7 +13,7 @@
   "toast.languageUnbuilt": "「{name}」はまだ表示できないため、ゲームは{fallback}で始まります。{reason}",
   "toast.oldText": "新しいテキストを作成できませんでした。ゲームは前のテキストで始まります。理由: {reason}",
   "toast.restartNeeded": "一部の変更は、ゲームを再起動すると反映されます",
-  "toast.enhancedFallback": "モダンステータス表示スタイルには16:9以上のワイドな画面が必要なため、スタイルをオリジナルに戻しました",
+  "toast.enhancedFallback": "モダンHUDには横長の画面が必要です。画面がふたたび横長になるまで、オリジナルのHUDを表示します。",
   "openFailed.message": "{name}を読み込めませんでした。{reason}",
   "openFailed.unreadable": "ファイルを読み取れませんでした。移動されたか、別のプログラムが使用している可能性があります。",
   "openFailed.wrongKind": "このファイルは、このゲームで使えるパックではありません。",

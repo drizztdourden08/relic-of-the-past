@@ -51,6 +51,7 @@
   "hud.style.modern": "Modern",
   "hud.style.no-sprites": "Voor deze ROM zijn geen HUD-sprites uitgepakt. Pak ze uit om de HUD te gebruiken.",
   "hud.style.too-narrow": "Modern vereist een scherm van 16:9 of breder. Vergroot de beeldverhouding in de beeldscherminstellingen.",
+  "hud.style.waits": "Modern heeft een breed beeld nodig. De originele HUD blijft in beeld tot het beeld weer breed is.",
   "hud.style.extract": "Sprites uitpakken",
   "hud.style.extracting": "Uitpakken...",
   "sprite.title": "Spelersprite",

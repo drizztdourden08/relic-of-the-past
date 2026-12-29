@@ -13,7 +13,7 @@
   "toast.languageUnbuilt": "The game cannot show \"{name}\" yet, so it starts in {fallback}. {reason}",
   "toast.oldText": "The new text could not be built. The game starts with the old text. Reason: {reason}",
   "toast.restartNeeded": "Some changes require a game restart to take effect",
-  "toast.enhancedFallback": "The Modern HUD style needs a 16:9 or wider display, so the style is back to Original",
+  "toast.enhancedFallback": "The Modern HUD needs a wide picture. The original HUD is shown until the picture is wide again.",
   "openFailed.message": "{name} was not imported. {reason}",
   "openFailed.unreadable": "The app could not read the file. It may have been moved, or another program may be using it.",
   "openFailed.wrongKind": "This file is not a pack that this game can use.",

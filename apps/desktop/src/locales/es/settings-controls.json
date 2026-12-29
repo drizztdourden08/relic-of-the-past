@@ -51,6 +51,7 @@
   "hud.style.modern": "Moderno",
   "hud.style.no-sprites": "No hay sprites de HUD extraídos para esta ROM. Extráelos para usar el HUD.",
   "hud.style.too-narrow": "Moderno requiere una pantalla de 16:9 o más ancha. Amplía la relación de aspecto en los ajustes de Pantalla.",
+  "hud.style.waits": "Moderno necesita una imagen ancha. Se muestra el HUD original hasta que la imagen vuelva a ser ancha.",
   "hud.style.extract": "Extraer sprites",
   "hud.style.extracting": "Extrayendo...",
   "sprite.title": "Sprite del jugador",

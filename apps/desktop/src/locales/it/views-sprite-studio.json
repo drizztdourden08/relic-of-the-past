@@ -72,6 +72,7 @@
   "detail.where": "Dove appare",
   "editor.changes": "{count, plural, one {# modifica} other {# modifiche}}",
   "editor.crumb": "{pack} / {name}",
+  "editor.draw": "Disegna",
   "editor.label": "Immagini di {name}",
   "editor.tools": "Strumenti",
   "editor.under": "Sotto",

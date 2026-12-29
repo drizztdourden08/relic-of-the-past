@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { clearTouchPad } from '@app/input/touch-pad/clear-touch-pad';
 import { publishTouchPad } from '@app/input/touch-pad/publish-touch-pad';
+import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { IDLE_VIEW } from '../TouchControls.constants';
 import type { TouchSession, TouchViewState } from '../TouchControls.type';
 import { deriveTouchState } from './derive-touch-state';
@@ -17,12 +18,13 @@ const useTouchPointers = (options: PointerOptions) => {
   const { layout, box, enabled, hold, onPress } = options;
   const sessions = useRef(new Map<number, TouchSession>());
   const [view, setView] = useState<TouchViewState>(IDLE_VIEW);
+  const dpadIsStick = useControlSchemeStore((s) => s.scheme === 'modern');
 
   const apply = useCallback(() => {
-    const next = deriveTouchState(sessions.current, layout, box);
+    const next = deriveTouchState(sessions.current, layout, box, dpadIsStick);
     publishTouchPad(next.pad);
     setView((prev) => (sameView(prev, next.view) ? prev : next.view));
-  }, [layout, box]);
+  }, [layout, box, dpadIsStick]);
 
   const { cancel: cancelHold } = hold;
   const reset = useCallback(() => {

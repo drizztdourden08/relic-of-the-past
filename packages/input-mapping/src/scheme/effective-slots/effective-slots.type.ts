@@ -6,6 +6,7 @@ interface SlotSource {
   core: CoreBindings;
   controls?: readonly ResolvedControl[];
   keyboard?: boolean;
+  order?: readonly string[];
   stored?: readonly ModernSlot[];
   layoutId?: string;
 }

@@ -10,6 +10,7 @@ interface HudSettings {
   hudMenuOrder: HudMenuOrder;
   hudMode: 'original' | 'enhanced';
   hudStyle: 'vanilla' | 'modern';
+  hudStyleWaits: boolean;
   hudRatio: 'match' | '4:3' | '3:2' | '16:9' | '16:10' | 'custom';
   customHudAspectW: number;
   customHudAspectH: number;

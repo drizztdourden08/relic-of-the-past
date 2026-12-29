@@ -6,11 +6,13 @@ import { HoldRing } from '@app/compounds/HoldRing';
 import { TouchButton } from '@app/compounds/TouchButton';
 import { TouchDpad } from '@app/compounds/TouchDpad';
 import { TouchStick } from '@app/compounds/TouchStick';
+import { useTouchControlsStore } from '@app/stores/touch-controls-store';
 import type { TouchPlayLayerProps } from './TouchPlayLayer.type';
 
 const TouchPlayLayer = (props: TouchPlayLayerProps) => {
   const t = useT();
   const { layout, box, strength, view, ring } = props;
+  const dressed = useTouchControlsStore((s) => s.dressed);
   const { size, radius, fixedBase } = layerGeometry(layout, box);
   const { movementType, movements } = layout;
   const stick = view.stick ?? (fixedBase ? { base: fixedBase, knob: fixedBase } : null);
@@ -26,6 +28,7 @@ const TouchPlayLayer = (props: TouchPlayLayerProps) => {
           center={toPx(button.at, box)}
           pressed={view.pressed.has(button.id)}
           strength={strength}
+          dressed={dressed.includes(button.id)}
         />
       ))}
       {stick && <TouchStick base={stick.base} knob={stick.knob} radiusPx={radius} strength={strength} active={view.stick !== null} />}
