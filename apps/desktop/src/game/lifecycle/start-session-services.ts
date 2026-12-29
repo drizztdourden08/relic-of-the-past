@@ -13,6 +13,7 @@ import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { startRunClock } from '../run';
 import { startSession } from '../session-tracker';
 import { startSramSync } from '../sram-sync';
+import { startLocalTogether } from '../together';
 import { initTrackerBridge } from '../tracker';
 import { initUIBridge } from '../ui-bridge';
 
@@ -41,6 +42,7 @@ const startSessionServices = (): void => {
   initUIBridge(useGameUIStore.getState()._setState);
   initDialogBridge(useDialogStore.getState()._setFrame);
   deliveryQueue.startProcessing();
+  startLocalTogether();
   startProfileServices();
 };
 

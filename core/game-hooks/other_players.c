@@ -99,9 +99,9 @@ static bool ValidPlayer(int player) {
 // Player |player| (0 to 6) as the packed pose |block| shows them; NULL takes them out of the picture. Returns
 // 1 when taken, 0 while the feature is off or for a block that fails a check, which leaves nobody there.
 EMSCRIPTEN_KEEPALIVE
-int WasmSetOtherPlayer(int player, const uint8 *block) {
+int WasmSetOtherPlayer(int player, const uint8 *block, int length) {
   if (!ValidPlayer(player)) return 0;
-  s_players[player].present = block != NULL && Pose_Unpack(block, &s_players[player].pose);
+  s_players[player].present = block != NULL && length == kPose_Bytes && Pose_Unpack(block, &s_players[player].pose);
   return s_players[player].present;
 }
 

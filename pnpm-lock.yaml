@@ -357,6 +357,9 @@ importers:
       '@rotp/packs':
         specifier: workspace:*
         version: link:../../packages/packs
+      '@rotp/play-together':
+        specifier: workspace:*
+        version: link:../../packages/play-together
       '@rotp/randomizer':
         specifier: workspace:*
         version: link:../../packages/randomizer

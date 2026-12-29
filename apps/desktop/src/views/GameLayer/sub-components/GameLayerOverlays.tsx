@@ -2,6 +2,7 @@
 import { useProfileSwitcher } from '../behavior/useProfileSwitcher';
 import { CheckToasts } from '../../CheckToasts';
 import { GameOverlay } from '../../GameOverlay';
+import { PlayerNames } from '../../PlayerNames';
 import type { GameLayerOverlaysProps } from './GameLayerOverlays.type';
 import { NavigationOverlay } from './NavigationOverlay';
 import { PauseLayer } from './PauseLayer';
@@ -25,6 +26,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
         />
       )}
       {running && <NavigationOverlay width={width} height={height} gameRunning={running} />}
+      {running && <PlayerNames width={width} height={height} />}
       {running && <GameOverlay width={width} height={height} profileId={profileId} />}
       {running && <CheckToasts width={width} height={height} />}
     </>
