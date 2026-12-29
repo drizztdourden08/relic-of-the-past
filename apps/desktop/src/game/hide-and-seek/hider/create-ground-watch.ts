@@ -2,9 +2,9 @@
 import { mayHiderBeAt } from '@rotp/play-modes';
 import type { HideRules, HidingFault, Spot } from '@rotp/play-modes';
 import { useHideStore } from '@app/stores/hide-store';
-import { CHECK_EVERY_MS, STANDS_AFTER_MS } from '../hide-and-seek.constants';
 import { readSpot } from '../read-spot';
 import { checkGround } from './check-ground';
+import { createStandWatch } from './create-stand-watch';
 import { groundMemory } from './ground-memory';
 import type { HiderTurn } from './hider.type';
 import { putBack } from './put-back';
@@ -14,10 +14,7 @@ const createGroundWatch = (round: string) => {
   let good = groundMemory.read(round);
   const isRestored = good !== null;
   let hid: Spot | null = null;
-  let seenAt = '';
-  let stoodSince = 0;
-  let checkedAt = -Infinity;
-  let isChecked = false;
+  const standing = createStandWatch();
   let isSomewhere = false;
   let screenId: string | null = null;
 
@@ -28,8 +25,7 @@ const createGroundWatch = (round: string) => {
   };
 
   const judge = ({ game, pose, at }: HiderTurn): HidingFault | null => {
-    checkedAt = at;
-    isChecked = true;
+    standing.checked(at);
     const check = checkGround(game.rules, pose);
     if (check === null) return 'not-standing';
     ({ screenId } = check);
@@ -43,16 +39,7 @@ const createGroundWatch = (round: string) => {
 
   return {
     look: (turn: HiderTurn): void => {
-      const { at, pose } = turn;
-      const { place, x, y } = readSpot(pose);
-      const here = `${place.world}:${place.screen}:${x}:${y}`;
-      if (here !== seenAt) {
-        seenAt = here;
-        stoodSince = at;
-        isChecked = false;
-      }
-      if (isChecked || !place.firm || at - stoodSince < STANDS_AFTER_MS || at - checkedAt < CHECK_EVERY_MS) return;
-      judge(turn);
+      if (standing.isDue(readSpot(turn.pose), turn.at)) judge(turn);
     },
     screenId: (): string | null => screenId,
     lastGood: (): Spot | null => good?.spot ?? null,
