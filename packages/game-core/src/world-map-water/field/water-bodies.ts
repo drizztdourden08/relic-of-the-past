@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { RIVER } from '../world-map-water.constants';
 import { spreadRegion } from './spread-region';
 
 const waterBodies = (water: Uint8Array, size: number): number[][] => {
@@ -8,9 +9,9 @@ const waterBodies = (water: Uint8Array, size: number): number[][] => {
     if (!isWater || seen.has(at)) return;
     const body = [...spreadRegion([at], water, size, size * size)];
     body.forEach((cell) => seen.add(cell));
-    bodies.push(body);
+    if (body.length >= RIVER.leastCells) bodies.push(body);
   });
-  return bodies;
+  return bodies.sort((a, b) => b.length - a.length);
 };
 
 export { waterBodies };

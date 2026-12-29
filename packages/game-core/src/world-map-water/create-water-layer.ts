@@ -2,12 +2,7 @@
 import { createWaterMotion } from './create-water-motion';
 import { waterProgram } from './water-program';
 import { TICKS_PER_SECOND } from './world-map-water.constants';
-import type { WaterEffectInput, WaterPicture, WaterTones } from './world-map-water.type';
-
-interface WaterLayer {
-  draw: (input: WaterEffectInput, strength: number) => void;
-  dispose: () => void;
-}
+import type { WaterLayer, WaterPicture, WaterTone } from './world-map-water.type';
 
 const levelTexture = (gl: WebGL2RenderingContext, size: number): WebGLTexture => {
   const texture = gl.createTexture();
@@ -18,7 +13,7 @@ const levelTexture = (gl: WebGL2RenderingContext, size: number): WebGLTexture =>
   return texture;
 };
 
-const share = (tone: WaterTones['deep']): [number, number, number] => [tone[0] / 255, tone[1] / 255, tone[2] / 255];
+const share = (tone: WaterTone): [number, number, number] => [tone[0] / 255, tone[1] / 255, tone[2] / 255];
 
 const createWaterLayer = (gl: WebGL2RenderingContext, picture: WaterPicture): WaterLayer | null => {
   const motion = createWaterMotion(picture);
@@ -62,4 +57,3 @@ const createWaterLayer = (gl: WebGL2RenderingContext, picture: WaterPicture): Wa
 };
 
 export { createWaterLayer };
-export type { WaterLayer };

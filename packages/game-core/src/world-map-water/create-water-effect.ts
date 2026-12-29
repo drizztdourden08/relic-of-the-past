@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { createWaterLayer } from './create-water-layer';
-import type { WaterLayer } from './create-water-layer';
-import type { WaterEffect, WaterEffectInput, WaterEffectOptions, WaterPicture } from './world-map-water.type';
+import type { WaterEffect, WaterEffectInput, WaterEffectOptions, WaterLayer, WaterPicture } from './world-map-water.type';
 
 const createWaterEffect = ({ strength, isStill }: WaterEffectOptions): WaterEffect => {
   const layers = new Map<WaterPicture, WaterLayer | null>();

@@ -1,12 +1,14 @@
 /* @layer bridge-wasm @kind logic */
-const STEPS = [-1, 0, 1];
-
 const neighboursOf = (at: number, size: number): number[] => {
   const x = at % size;
-  const y = Math.floor(at / size);
-  return STEPS.flatMap((dy) => STEPS.map((dx) => [x + dx, y + dy] as const))
-    .filter(([nx, ny]) => (nx !== x || ny !== y) && nx >= 0 && ny >= 0 && nx < size && ny < size)
-    .map(([nx, ny]) => ny * size + nx);
+  const found: number[] = [];
+  for (const row of [at - size, at, at + size]) {
+    if (row < 0 || row >= size * size) continue;
+    if (x > 0) found.push(row - 1);
+    if (row !== at) found.push(row);
+    if (x < size - 1) found.push(row + 1);
+  }
+  return found;
 };
 
 export { neighboursOf };
