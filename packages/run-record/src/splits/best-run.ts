@@ -8,6 +8,7 @@ const comparable = (run: RunRecord, to: RunRecord): boolean =>
   && run.status === 'finished'
   && !run.marks.includes('started-late')
   && sameList(run.setup.splits, to.setup.splits)
+  && run.setup.race?.code === to.setup.race?.code
   && sameSeed(run.setup.seed, to.setup.seed);
 
 const bestRun = (runs: readonly RunRecord[], to: RunRecord): RunRecord | null => {

@@ -3,6 +3,7 @@ import type { Demand, SliceKind } from '@rotp/stream-views';
 import { itemBook } from './books/item-book';
 import { noticeBook } from './books/notice-book';
 import { createFrameTap } from './frame-tap/create-frame-tap';
+import { raceAllowsSlice } from './race-allows-slice';
 import { createSliceSender } from './send/create-slice-sender';
 import { createSoundFeed } from './sound';
 import { sliceSources } from './sources/slice-sources';
@@ -35,7 +36,7 @@ const startStreamFeed = ({ port, sound }: StreamFeedDeps): StreamFeedRun => {
   });
   const follow = (demand: Demand): void => {
     state.demand = demand;
-    const wanted = new Set(demand.kinds);
+    const wanted = new Set(demand.kinds.filter(raceAllowsSlice));
     SLICE_KINDS.forEach((kind) => {
       if (wanted.has(kind) === live.has(kind)) return;
       if (wanted.has(kind)) open(kind);

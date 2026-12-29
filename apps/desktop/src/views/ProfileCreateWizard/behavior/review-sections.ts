@@ -8,18 +8,30 @@ import type { ProfileLanguage } from '@app/views/DataManager/sub-components/prof
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
 import { filledSeedRows } from './filled-seed-rows';
 import { profileRows } from './profile-rows';
+import { racePlayRows } from './race-play-rows';
+import { raceRows } from './race-rows';
 import { timerRows } from './timer-rows';
 
 const drawnSeedOf = (values: ProfileWizardValues, t: I18n['t']): string | null =>
   (wizardFactsOf(values).mode === 'local' ? t('data-manager:profile-wizard.random-seed') : null);
 
+const playSection = (section: WizardReviewSection, values: ProfileWizardValues, t: I18n['t']): WizardReviewSection => ({
+  ...section,
+  title: t('race:wizard.step.play'),
+  rows: values.race.on ? racePlayRows(values, t) : filledSeedRows(section.rows, drawnSeedOf(values, t)),
+});
+
+const rulesSection = (values: ProfileWizardValues, t: I18n['t']): WizardReviewSection => (values.race.on
+  ? { stepId: STEP_IDS.race, title: stepLabels(t).race, rows: raceRows(values, t) }
+  : { stepId: STEP_IDS.timer, title: stepLabels(t).timer, rows: timerRows(values, t) });
+
 const reviewSections = (
   values: ProfileWizardValues, languages: ReadonlyArray<ProfileLanguage>, t: I18n['t'], text: (value: Text) => string,
 ): WizardReviewSection[] => [
   { stepId: STEP_IDS.profile, title: stepLabels(t).profile, rows: profileRows(values, languages, t) },
-  { stepId: STEP_IDS.timer, title: stepLabels(t).timer, rows: timerRows(values, t) },
   ...randomizerReviewSections(values, text).map((section) =>
-    (section.stepId === RANDOMIZER_STEP_ID ? { ...section, rows: filledSeedRows(section.rows, drawnSeedOf(values, t)) } : section)),
+    (section.stepId === RANDOMIZER_STEP_ID ? playSection(section, values, t) : section)),
+  rulesSection(values, t),
 ];
 
 export { reviewSections };

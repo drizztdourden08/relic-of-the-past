@@ -363,6 +363,9 @@ importers:
       '@rotp/play-modes':
         specifier: workspace:*
         version: link:../../packages/play-modes
+      '@rotp/play-together':
+        specifier: workspace:*
+        version: link:../../packages/play-together
       '@rotp/randomizer':
         specifier: workspace:*
         version: link:../../packages/randomizer
@@ -792,6 +795,9 @@ importers:
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../hub-contracts
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
     devDependencies:
       '@rotp/asset-extraction':
         specifier: workspace:*
@@ -1004,6 +1010,12 @@ importers:
         version: 3.10.1
 
   packages/play-modes: {}
+
+  packages/play-together:
+    dependencies:
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
 
   packages/randomizer:
     dependencies:

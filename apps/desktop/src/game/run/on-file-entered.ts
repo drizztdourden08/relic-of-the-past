@@ -4,6 +4,7 @@ import { useRunStore } from '../../stores/run-store';
 import { activateRun } from './activate-run';
 import { applyToRun } from './apply-to-run';
 import { closeActiveRun } from './close-active-run';
+import { isCopy } from './is-copy';
 import { persistRun } from './persist-run';
 import { runForSlot } from './run-for-slot';
 import type { FileEntry } from './run-session.type';
@@ -11,14 +12,19 @@ import { setSlotEntry } from './set-slot-entry';
 import { syncRuleMarks } from './sync-rule-marks';
 
 const reenter = (file: FileEntry, at: number): void => {
-  const known = useRunStore.getState().index.slots[file.slot]?.fingerprint;
-  applyToRun({ kind: 'file-entered', at });
-  if (known !== file.hash) applyToRun({ kind: 'mark', mark: 'save-edited', at });
+  const { index } = useRunStore.getState();
+  const entry = index.slots[file.slot];
+  const isNewFile = entry?.runId === null;
+  applyToRun({ kind: 'file-entered', at, slot: file.slot });
+  if (isNewFile || entry?.fingerprint === file.hash) return;
+  applyToRun({ kind: 'mark', mark: isCopy(index, file) ? 'copied' : 'save-edited', at });
 };
 
 const onFileEntered = async (file: FileEntry, at: number): Promise<void> => {
   const { run } = useRunStore.getState();
-  if (run !== null && run.slot === file.slot && !isLocked(run)) {
+  const isRace = run?.setup.race !== undefined;
+  if (isRace && isLocked(run)) return;
+  if (run !== null && (isRace || run.slot === file.slot) && !isLocked(run)) {
     reenter(file, at);
   } else {
     if (run !== null) await closeActiveRun(at);

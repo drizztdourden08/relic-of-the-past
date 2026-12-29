@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
+import { DIALOG_FRAME_LOOK } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -127,22 +128,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   dialogFloatingGround: true,
   dialogIntroTelepathyGround: false,
   dialogGroundFade: true,
-  dialogBoxFit: 'full',
-  dialogGroundColor: '#000000',
-  dialogBorder: 'single',
-  dialogBorderThickness: 'thin',
-  dialogBorderColor: '#a6a6a6',
-  dialogCorner: 'chamfered',
-  dialogCornerMark: 'none',
-  dialogCornerMarkAngle: 315,
-  dialogTexture: 'triforce-filled',
-  dialogTextureColor: '#ffeb00',
-  dialogTextureOpacity: 0.25,
-  dialogTextureAnimation: 'drift',
-  dialogTextureSpeed: 'normal',
-  dialogTextureScale: 0.75,
-  dialogTextureDensity: 30,
-  dialogTextureScatter: 100,
+  ...DIALOG_FRAME_LOOK,
 
   hudMode: 'original',
   hudStyle: 'vanilla',

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { setWishPondLines, setWishPondRungs } from '../wish-pond-plan';
 import type { WishPondSessionPlan, WishPondWaterPlan } from '@rotp/randomizer';
@@ -16,7 +17,7 @@ const logWater = (water: WishPondWaterPlan, tag: string): void => {
     return;
   }
   const route = mode === 'vanilla-cost' ? 'vanilla ids through the npc table' : 'placed items, fire-reported';
-  log.randomizer(`${tag} ${label} armed as pond ${pond}: ${rungs.length} rungs, one per visit, ${route}: ${
+  logSeedSecret(`${tag} ${label} armed as pond ${pond}: ${rungs.length} rungs, one per visit, ${route}: ${
      rungs.map((row) => `"${row.location}" -> ${hex(row.newItem)} (fire ${row.fireId})`).join(', ')}`);
 };
 

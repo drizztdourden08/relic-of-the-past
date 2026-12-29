@@ -1,0 +1,40 @@
+/* @layer shared-together @kind types */
+interface PoseEntry {
+  dx: number;
+  dy: number;
+  tile: number;
+  attr: number;
+  large: boolean;
+}
+
+interface Gear {
+  sword: number;
+  shield: number;
+  outfit: number;
+  gloves: number;
+}
+
+interface Pose {
+  flags: number;
+  module: number;
+  submodule: number;
+  room: number;
+  area: number;
+  entrance: number;
+  palace: number;
+  x: number;
+  y: number;
+  z: number;
+  floor: number;
+  facing: number;
+  gear: Gear;
+  tiles: readonly number[];
+  entries: readonly PoseEntry[];
+}
+
+interface TileRange {
+  first: number;
+  last: number;
+}
+
+export type { Pose, PoseEntry, TileRange };

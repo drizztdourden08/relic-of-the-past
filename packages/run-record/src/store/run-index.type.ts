@@ -16,6 +16,7 @@ interface RunSummary {
   seedName: string | null;
   marks: RunMark[];
   code: string | null;
+  race?: string;
 }
 
 interface RunIndex {
