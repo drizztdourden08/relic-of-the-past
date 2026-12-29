@@ -10,6 +10,7 @@ type NeutralField =
   | 'settingBlocks';
 
 const NEUTRAL_CHOICES: Pick<RandomizerOptionChoices, NeutralField> = {
+  settingBlocks: settingBlockValuesOf({}),
   bigKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.bigKey,
   smallKeyShuffle: DEFAULT_DUNGEON_ITEM_SETTING.smallKey,
   compassShuffle: DEFAULT_DUNGEON_ITEM_SETTING.compass,
@@ -24,7 +25,6 @@ const NEUTRAL_CHOICES: Pick<RandomizerOptionChoices, NeutralField> = {
   darkRoomLightFireRod: DEFAULT_DARK_ROOM_SETTING.lights.fireRod,
   darkRoomLightBombos: DEFAULT_DARK_ROOM_SETTING.lights.bombos,
   darkRoomLightRedCane: DEFAULT_DARK_ROOM_SETTING.lights.redCane,
-  settingBlocks: settingBlockValuesOf({}),
 };
 
 export { NEUTRAL_CHOICES };

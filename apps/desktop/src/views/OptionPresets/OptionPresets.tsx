@@ -5,11 +5,12 @@ import { Button, ButtonRow, Grid, Stack, Text } from '@drizztdourden08/tessera/p
 import { ItemCard, OptionGroup } from '@drizztdourden08/tessera/composites';
 import { BUILT_IN_PRESETS } from '@rotp/randomizer';
 import { FORM_SCOPE } from '@app/option-presets';
+import type { PresetValues } from '@app/option-presets';
 import { CARD_MIN_WIDTH } from './OptionPresets.constants';
 import { ownPresetActions } from './behavior/own-preset-actions';
 import { usePresetShelf } from './behavior/usePresetShelf';
 import { PresetDialogs } from './sub-components/PresetDialogs';
-import type { OptionPresetsProps, PresetValues } from './OptionPresets.type';
+import type { OptionPresetsProps } from './OptionPresets.type';
 
 const OptionPresets = ({ values, onApply }: OptionPresetsProps) => {
   const t = useT();

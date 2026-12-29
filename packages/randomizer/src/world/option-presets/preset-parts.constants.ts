@@ -18,7 +18,6 @@ const medallions = (id: string): OptionValues => {
   return valuesOfSetting(MEDALLION_BLOCK, settingOfPreset(MEDALLION_BLOCK, preset));
 };
 
-/** Parts several presets share. */
 const PRESET_PART = {
   plainShopsAndPonds: {
     [SHOP_MODE_KEY]: 'vanilla',

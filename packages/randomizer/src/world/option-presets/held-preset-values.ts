@@ -10,7 +10,6 @@ const fits = (option: OptionDef, value: unknown): value is OptionValue => {
   return typeof value === 'number' && value >= min && value <= max;
 };
 
-/** What a preset still says today: options that exist, with a value they take, and that differs from the start value. */
 const heldPresetValues = (values: Readonly<Record<string, unknown>>, keys: ReadonlySet<string>): OptionValues =>
   Object.fromEntries(Object.entries(values).flatMap(([key, value]) => {
     const option = keys.has(key) ? optionByKey.get(key) : undefined;

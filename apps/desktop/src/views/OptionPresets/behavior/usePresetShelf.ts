@@ -3,11 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { heldPresetValues } from '@rotp/randomizer';
 import { isPresetInUse, presetFiles, presetScopeKeys, textOfPreset, withPresetValues } from '@app/option-presets';
-import type { OwnPreset, PresetDraft } from '@app/option-presets';
+import type { OwnPreset, PresetDraft, PresetValues } from '@app/option-presets';
 import { useOptionPresetsStore } from '@app/stores/option-presets-store';
-import type { PresetQuestion, PresetShelf, PresetShelfParams, PresetValues } from '../OptionPresets.type';
+import type { PresetQuestion, PresetShelf, PresetShelfParams } from '../OptionPresets.type';
 
-/** The player's presets of one scope, and all that can be done with them. */
 const usePresetShelf = ({ scope, values, onApply }: PresetShelfParams): PresetShelf => {
   const t = useT();
   const { presets, loaded, load, add, rename, remove } = useOptionPresetsStore();

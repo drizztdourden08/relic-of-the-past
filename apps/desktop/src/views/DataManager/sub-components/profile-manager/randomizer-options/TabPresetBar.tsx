@@ -7,7 +7,6 @@ import { PresetBar } from '@app/views/OptionPresets';
 import { PRESET_TABS } from './TabPresetBar.constants';
 import type { TabBlocksProps } from './OptionTabBody.type';
 
-/** Presets for the shops, the ponds and the capacity upgrades, which are older than the setting block. */
 const TabPresetBar = ({ tab, context }: TabBlocksProps) => {
   const t = useT();
   const { values, seed, edit } = context;

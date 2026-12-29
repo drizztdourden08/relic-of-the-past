@@ -7,4 +7,4 @@ export { presetOfText } from './preset-of-text';
 export { presetScopeKeys } from './preset-scope-keys';
 export { textOfPreset } from './text-of-preset';
 export { withPresetValues } from './with-preset-values';
-export type { OwnPreset, PresetDraft, PresetScope } from './option-presets.type';
+export type { OwnPreset, PresetDraft, PresetScope, PresetValues } from './option-presets.type';

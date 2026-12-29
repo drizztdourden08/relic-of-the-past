@@ -4,7 +4,6 @@ import { settingSeedsOf } from '../setting-pattern';
 import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
-/** Every option built with the shared setting block. A block listed here is in the catalog, the form, the races and the online files. */
 const SETTING_BLOCKS: readonly SettingBlock[] = [MEDALLION_BLOCK];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);
