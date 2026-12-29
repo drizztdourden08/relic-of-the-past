@@ -91,3 +91,13 @@ uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags) {
   flags = (uint8)((flags & ~kOamPaletteMask) | (palette << kOamPaletteShift));
   return (uint8)((flags & ~kOamPriorityMask) | (priority << kOamPriorityShift));
 }
+
+/**
+ * The smoke of a cannon and the spark its ball bursts in, at the depth of the fixtures.
+ *
+ * The engine draws both by the floor they are on, and the lower floor's level lies behind the
+ * room's own picture here, so neither was ever seen. The cartridge shows both over the walls.
+ */
+uint8 GbaAlttp_FixtureEffectOamFlags(uint8 flags) {
+  return GbaAlttp_RoomHasFixtures() ? flags | kOamPriorityMask : flags;
+}

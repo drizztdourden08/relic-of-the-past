@@ -79,6 +79,8 @@ MemBlk GbaAlttp_ChestTable(uint16 room, MemBlk table);
 uint16 GbaAlttp_DungeonItemPalace(uint16 palace_x2);
 int GbaAlttp_DungeonItemBit(int engine_bit);
 uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags);
+/* The same for the smoke and the spark of this dungeon's cannons. */
+uint8 GbaAlttp_FixtureEffectOamFlags(uint8 flags);
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second);
 /* The tags and floor overlays this dungeon adds past the base game's tables. */
 void GbaAlttp_RunRoomTags(void);

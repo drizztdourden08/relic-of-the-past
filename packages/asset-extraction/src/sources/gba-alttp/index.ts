@@ -2,6 +2,7 @@
 export {
   GbaAlttpDungeonSource,
   PALACE_BLOCKSET,
+  parseHeaderBytes,
 } from './dungeon-source';
 export type { GbaRoomObjectList } from './dungeon-source';
 export {
