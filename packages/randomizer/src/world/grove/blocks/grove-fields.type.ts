@@ -2,26 +2,16 @@
 import type { ListFields, PriceFields } from '../../minigames/blocks/block-fields.type';
 import type { NumberField, PickField, RangeField, TicksField, ValuesOfFields } from '../../setting-pattern';
 
-type GroveSharedFields = { way: PickField; opens: PickField };
-
 type GrovePrizeFields = { wins: PickField; every: NumberField } & Omit<ListFields, 'way'>;
 
-type GroveBallFields = GroveSharedFields & {
-  lose: NumberField;
-  speed: NumberField;
-  faster: NumberField;
-  after: PickField;
-} & GrovePrizeFields & PriceFields;
+type GroveSharedFields = { way: PickField; opens: PickField } & GrovePrizeFields & PriceFields;
 
-type GrovePotFields = GroveSharedFields & {
-  pots: RangeField;
-  moves: RangeField;
-  tricks: TicksField;
-  pays: PickField;
-} & GrovePrizeFields & PriceFields;
+type GroveBallFields = { lose: NumberField; speed: NumberField; faster: NumberField; after: PickField };
 
-type GroveBallValues = ValuesOfFields<GroveBallFields>;
-type GrovePotValues = ValuesOfFields<GrovePotFields>;
-type GrovePlaceValues = ValuesOfFields<GroveSharedFields & GrovePrizeFields & PriceFields>;
+type GrovePotFields = { pots: RangeField; moves: RangeField; tricks: TicksField; pays: PickField };
 
-export type { GroveBallFields, GroveBallValues, GrovePlaceValues, GrovePotFields, GrovePotValues, GrovePrizeFields };
+type GroveBallValues = ValuesOfFields<GroveSharedFields & GroveBallFields>;
+type GrovePotValues = ValuesOfFields<GroveSharedFields & GrovePotFields>;
+type GrovePlaceValues = ValuesOfFields<GroveSharedFields>;
+
+export type { GroveBallFields, GroveBallValues, GrovePlaceValues, GrovePotFields, GrovePotValues, GrovePrizeFields, GroveSharedFields };
