@@ -47,7 +47,7 @@ const SOFT_NAME = 'rgba(250, 248, 240, 0.86)';
 
 const SOFT_EDGE = 0.5;
 
-const FAR_NAMES = 8;
+const FAR_NAMES = 10;
 
 const NAMES_GROW = 1.6;
 
