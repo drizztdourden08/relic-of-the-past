@@ -440,6 +440,16 @@
       "sites": [
         "core/zelda3/src/overworld.c (OverworldOverlay_HandleRain, OverworldHandleTransitions, PreOverworld_LoadOverlays, Module09_LoadNewSprites) via area_graphics.c"
       ]
+    },
+    {
+      "id": "effectMemoryFix",
+      "name": "Overlapping effect memory",
+      "userMessage": "The ice rod, the lamp and the magic powder no longer change a boomerang in flight.",
+      "category": "gameplay-affecting",
+      "bundleFlag": "MiscBugFixes",
+      "sites": [
+        "core/zelda3/src/variables.h (ancilla_arr25), used by ancilla.c for the ice rod shot, the powder, the lamp and door debris"
+      ]
     }
   ]
 }
