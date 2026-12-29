@@ -19,13 +19,16 @@ type HudAction =
   | { do: 'wear' }
   | { do: 'use' }
   | { do: 'step-sort'; list: string }
-  | { do: 'step-choice'; choice: string }
+  | { do: 'step-choice'; choice: string; to?: Value }
   | { do: 'open-panel'; panel: string }
   | { do: 'toggle-panel'; panel: string }
   | { do: 'close-panel'; panel?: string }
   | { do: 'step-panel'; by: 1 | -1 }
   | { do: 'choose' }
   | { do: 'turn'; by: 1 | -1 }
+  | { do: 'step-floor'; by: 1 | -1 }
+  | { do: 'show-floor' }
+  | { do: 'step-zoom'; by: 1 | -1 }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }

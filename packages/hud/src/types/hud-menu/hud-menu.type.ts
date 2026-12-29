@@ -42,6 +42,7 @@ interface HudMenu {
   start?: string;
   remember?: boolean;
   roleButtons?: boolean;
+  mapPresses?: HudPress[];
   presses: HudPress[];
   veil?: HudMenuVeil;
   playHud?: 'keep' | 'hide' | string[];

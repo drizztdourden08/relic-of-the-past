@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { HUD_ENTRY_VARIABLES } from './entry-variables-table.constants';
+import { MAP_PAGE_VARIABLES } from './map-page-variables-table.constants';
 import { SIDE_VARIABLES } from './side-variables-table.constants';
 import type { HudVariableDef } from './variables.type';
 
@@ -54,6 +55,7 @@ const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [
     name: `picked_${name}`, note: { key: 'hud:variable.being-placed.note', values: { name } } as const,
   })),
   ...PROGRESS_VARIABLES,
+  ...MAP_PAGE_VARIABLES,
 ];
 
 export { HUD_MENU_VARIABLES };

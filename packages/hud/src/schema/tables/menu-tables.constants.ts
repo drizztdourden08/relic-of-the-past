@@ -100,6 +100,10 @@ const MENU_TABLE: HudFieldTable<HudMenu> = {
     type: 'objects', of: 'press', group: 'buttons', required: true, label: { key: 'hud:schema.menu.presses' },
     note: { key: 'hud:schema.menu.presses.note' },
   },
+  mapPresses: {
+    type: 'objects', of: 'press', group: 'buttons', label: { key: 'hud:schema.menu.map-presses' },
+    note: { key: 'hud:schema.menu.map-presses.note' },
+  },
   choices: {
     type: 'objects', of: 'choice', group: 'buttons', label: { key: 'hud:schema.menu.choices' },
     note: { key: 'hud:schema.menu.choices.note' },

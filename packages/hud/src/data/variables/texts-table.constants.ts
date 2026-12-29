@@ -29,6 +29,7 @@ const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
     name: `sort.${list}`, note: { key: 'hud:text.sort-of-list.note', values: { name: list } } as const,
   })),
   { name: 'dungeon_name', note: { key: 'hud:text.dungeon-name.note' } },
+  { name: 'floor_name', note: { key: 'hud:text.floor-name.note' } },
 ];
 
 const HUD_NOTICE_TEXTS: readonly HudVariableDef[] = [

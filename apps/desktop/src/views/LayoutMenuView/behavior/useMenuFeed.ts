@@ -1,11 +1,13 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
 import { useLocale, useT, useText } from '@drizztdourden08/brock-react';
+import { NO_MAP_PAGE } from '@rotp/hud';
+import type { MapPage } from '@app/game/map-view';
 import { buildMenuData } from '@app/hud/menu-data';
 import type { MenuFeed } from '../LayoutMenuView.type';
 import { useMenuGame } from './useMenuGame';
 
-const useMenuFeed = (scope: Readonly<Record<string, number>>): MenuFeed => {
+const useMenuFeed = (scope: Readonly<Record<string, number>>, page: MapPage | null = null): MenuFeed => {
   const game = useMenuGame();
   const t = useT();
   const text = useText();
@@ -13,8 +15,15 @@ const useMenuFeed = (scope: Readonly<Record<string, number>>): MenuFeed => {
   const built = useMemo(() => buildMenuData(game, { t, text, language }), [game, language, t, text]);
 
   return useMemo(
-    () => ({ game, data: { ...built, numbers: { ...scope, ...built.numbers } } }),
-    [built, game, scope],
+    () => ({
+      game,
+      data: {
+        lists: { ...built.lists, ...page?.lists },
+        numbers: { ...scope, ...built.numbers, ...NO_MAP_PAGE, ...page?.numbers },
+        texts: { ...built.texts, floor_name: '', ...page?.texts },
+      },
+    }),
+    [built, game, page, scope],
   );
 };
 
