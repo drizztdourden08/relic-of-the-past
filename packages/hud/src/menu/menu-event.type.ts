@@ -23,7 +23,9 @@ type HudMapEffect =
   | { do: 'step-floor' | 'step-zoom'; by: 1 | -1 }
   | { do: 'show-floor'; floor: string };
 
-type HudWorldEffect = { do: 'set-pin' | 'other-world' };
+type HudWorldEffect =
+  | { do: 'set-pin' | 'other-world' | 'fly' }
+  | { do: 'step-landing'; by: 1 | -1 };
 
 type HudMenuEffect =
   | HudMapEffect
