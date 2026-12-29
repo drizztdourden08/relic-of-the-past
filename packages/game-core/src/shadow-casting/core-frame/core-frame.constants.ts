@@ -4,7 +4,7 @@ const HEADER = {
   stage: 11, overlay: 12, mainModule: 13, submodule: 14, area: 15, isBig: 16, isFresh: 17, pendants: 18,
 } as const;
 const HEADER_WORDS = 19;
-const CAST_FIELDS = 8;
+const CAST_FIELDS = 10;
 const RAIN_OVERLAY = 0x9f;
 const AREA_STRIDE = 128;
 const SCREEN_TILES = 64;

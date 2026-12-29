@@ -1,10 +1,5 @@
 /* @layer renderer-components @kind constants */
-import type { ShadowQuality } from '@rotp/game-core';
-
-interface PictureStep {
-  quality: ShadowQuality;
-  longestSide: number;
-}
+import type { PictureStep } from './useShadowCastingLoop.type';
 
 const PICTURE_STEPS: readonly PictureStep[] = [
   { quality: 'high', longestSide: 3840 },

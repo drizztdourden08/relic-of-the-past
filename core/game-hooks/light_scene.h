@@ -27,9 +27,11 @@ enum {
 // Kinds 0 to 5 are the draws of sprite_replace.h.
 enum { kLightCast_Link = 16 };
 
+// |ground| is the row the game's own oval says the character stands on, or -1 without an oval.
 typedef struct LightCast {
   int16 kind, id, slot, height;
   int16 left, right, top, bottom;
+  int16 ground, spare;
 } LightCast;
 
 extern uint8 g_light_scene_flags;

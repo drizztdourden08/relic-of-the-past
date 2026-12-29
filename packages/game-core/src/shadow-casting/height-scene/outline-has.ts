@@ -1,6 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-const NIBBLE = 4;
-const HEX = 16;
+import { HEX, NIBBLE } from './height-scene.constants';
 
 const outlineHas = (outline: readonly string[], x: number, y: number): boolean => {
   const digit = outline[y]?.[Math.floor(x / NIBBLE)];

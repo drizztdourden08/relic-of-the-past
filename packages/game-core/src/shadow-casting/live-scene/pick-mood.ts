@@ -1,7 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import type { Story } from './live-scene.type';
 import type { MoodRule, ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
-
-type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
 const fits = ({ stages, isRaining, hasPendant }: MoodRule, story: Story): boolean =>
   (isRaining === null || isRaining === story.isRaining)

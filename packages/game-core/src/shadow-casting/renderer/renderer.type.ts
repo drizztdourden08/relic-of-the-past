@@ -43,6 +43,7 @@ interface ShadowRenderer {
 
 interface Passes {
   sun: GlPass;
+  soften: GlPass;
   shade: GlPass;
   lamps: GlPass;
   cast: GlPass;
@@ -58,6 +59,7 @@ interface SceneTextures {
 }
 
 interface Layers {
+  raw: Layer | null;
   light: Layer | null;
   shade: Layer | null;
   lamps: Layer | null;

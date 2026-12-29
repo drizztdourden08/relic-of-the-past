@@ -1,7 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import type { PassRun } from './gl-pass.type';
-
-type Place = (name: string) => WebGLUniformLocation | null;
+import type { PassRun, Place } from './gl-pass.type';
 
 const setVector = (gl: WebGL2RenderingContext, place: WebGLUniformLocation | null, values: readonly number[]): void => {
   if (values.length === 2) gl.uniform2fv(place, values);

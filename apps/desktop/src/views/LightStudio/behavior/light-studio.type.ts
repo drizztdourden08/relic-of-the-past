@@ -50,6 +50,11 @@ interface StageInk {
   shade: string;
 }
 
+interface SidePoint {
+  back: number;
+  up: number;
+}
+
 type LampPlace = ObjectLamp & { owner: string | null };
 
-export type { AreaShot, LampPlace, PartHandle, PickedPart, StageInk, StagePoint, StageView, StudioModel };
+export type { AreaShot, LampPlace, PartHandle, PickedPart, SidePoint, StageInk, StagePoint, StageView, StudioModel };

@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { ShadowPart } from '@rotp/game-core';
 import type { PartHandle } from './light-studio.type';
-
-const MIN_SIDE = 2;
+import { MIN_SIDE } from '../LightStudio.constants';
 
 const dragPart = (part: ShadowPart, handle: PartHandle['id'] | 'move', step: { x: number; y: number }): Partial<ShadowPart> => {
   const dx = Math.round(step.x), dy = Math.round(step.y);

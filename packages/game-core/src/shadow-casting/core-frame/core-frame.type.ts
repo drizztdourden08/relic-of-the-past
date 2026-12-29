@@ -11,6 +11,7 @@ interface CoreCast {
   right: number;
   top: number;
   bottom: number;
+  ground: number;
 }
 
 interface CoreLightFrame {

@@ -11,13 +11,14 @@ vec3 artAt(vec2 frame) {
 vec3 shine(vec3 art, Spot spot, vec2 area) {
   float wrap = 0.42;
   float facing = clamp((dot(spot.normal, u_sun) + wrap) / (u_sun.z + wrap), 0.0, 1.55);
+  facing = mix(facing, 1.0, 0.35 * spot.leaves);
   float sun = spot.lit * clouds(area) * facing * play(area, spot.leaves);
   vec3 light = u_shadeColor * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
-  light += u_sunColor * sun;
+  light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
   light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
   vec3 color = art * art * light;
   color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + art * art);
-  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.35 + art * 0.9);
+  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + art * art * 2.6);
   if (spot.water > 0.5) {
     vec2 cell = floor(area);
     float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));
@@ -31,7 +32,8 @@ vec3 shine(vec3 art, Spot spot, vec2 area) {
 
 vec3 graded(vec3 color, vec2 frame) {
   color *= u_grade.z;
-  color = color / (1.0 + max(vec3(0.0), color - 0.72) * 0.55);
+  float brightest = max(color.r, max(color.g, color.b));
+  if (brightest > 0.66) color *= (0.66 + 0.34 * (1.0 - exp((0.66 - brightest) / 0.55))) / brightest;
   color = sqrt(max(color, 0.0));
   float grey = dot(color, vec3(0.3, 0.55, 0.15));
   color = mix(vec3(grey), color, u_grade.x);
@@ -66,6 +68,8 @@ void main() {
     else spot = groundSpot(clamp(area, vec2(0.5), u_size - 0.5), frame);
     if (isOutside) spot.rim = 0.0;
     color = shine(art, spot, area);
+    vec2 past = max(-area, area - u_size);
+    color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame);
   color = graded(color, frame);

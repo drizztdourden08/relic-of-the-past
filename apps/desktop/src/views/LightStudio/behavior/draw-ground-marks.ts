@@ -1,8 +1,7 @@
 /* @layer renderer-components @kind logic */
 import { levelCells, screenOf, TILE } from '@app/light-editing';
 import type { MarkSheet } from './draw-marks.type';
-
-const LABEL_ZOOM = 2.4;
+import { LABEL_ZOOM } from '../LightStudio.constants';
 
 const drawGroundMarks = ({ ctx, model, stage, ink, box, spot }: MarkSheet): void => {
   const { shot, project } = model;

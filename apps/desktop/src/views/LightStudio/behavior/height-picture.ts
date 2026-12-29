@@ -1,11 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { LightScene } from '@rotp/game-core';
-
-const LOWEST = -24;
-const HIGHEST = 96;
-const LOW_COLOR = [22, 26, 62] as const;
-const MIDDLE_COLOR = [70, 122, 140] as const;
-const HIGH_COLOR = [255, 226, 150] as const;
+import { HIGHEST, HIGH_COLOR, LOWEST, LOW_COLOR, MIDDLE_COLOR } from '../LightStudio.constants';
 
 const heightPicture = ({ width, height, surface }: LightScene): HTMLCanvasElement => {
   const canvas = document.createElement('canvas');

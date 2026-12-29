@@ -1,19 +1,9 @@
 /* @layer renderer-components @kind logic */
 import { readCoreLight, viewOrigin } from '@rotp/game-core';
-import type { ShadowCastingProject } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
 import { litSize } from './lit-size';
 import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
-import type { LitPicture } from './useShadowCastingLoop.type';
-
-interface LitFrame {
-  lit: LitPicture;
-  project: ShadowCastingProject;
-  picture: HTMLCanvasElement;
-  canvas: HTMLCanvasElement;
-  step: number;
-  time: number;
-}
+import type { LitFrame } from './useShadowCastingLoop.type';
 
 const drawLitPicture = ({ lit, project, picture, canvas, step, time }: LitFrame): boolean => {
   const core = readCoreLight();

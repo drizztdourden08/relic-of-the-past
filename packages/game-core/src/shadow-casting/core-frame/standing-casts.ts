@@ -10,9 +10,9 @@ const groundUnder = ({ width, height, surface }: LightScene, x: number, y: numbe
 };
 
 const standingCasts = (casts: readonly CoreCast[], view: { left: number; top: number }, scene: LightScene): StandingCast[] =>
-  casts.flatMap(({ height, left, right, top, bottom }, at) => {
+  casts.flatMap(({ height, left, right, top, bottom, ground }, at) => {
     if (right < left) return [];
-    const x = view.left + (left + right + 1) / 2, foot = view.top + bottom + 1 + height;
+    const x = view.left + (left + right + 1) / 2, foot = view.top + (ground >= 0 ? ground : bottom + 1 + height);
     return [{ number: at + 1, x, foot, ground: groundUnder(scene, x, foot), halfWidth: (right - left + 1) / 2, height, top: view.top + top }];
   });
 

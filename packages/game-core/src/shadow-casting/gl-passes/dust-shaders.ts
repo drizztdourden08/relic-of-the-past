@@ -16,7 +16,8 @@ void main() {
   vec2 drift = vec2(u_time * 5.0 * speed, u_time * 1.6 * speed) + vec2(sin(u_time * 0.7 + a_seed * 5.0), cos(u_time * 0.5 + a_seed * 3.0)) * 7.0;
   vec2 area = home + drift;
   vec2 at = mod(area - u_view, u_frame + 24.0) - 12.0;
-  float lit = texture(u_light, clamp((at + u_view) / u_size, 0.0, 1.0)).r;
+  vec2 place = (at + u_view) / u_size;
+  float lit = place == clamp(place, 0.0, 1.0) ? texture(u_light, place).r : 0.0;
   v_bright = u_amount * lit * (0.35 + 0.65 * pow(0.5 + 0.5 * sin(u_time * speed * 1.7 + a_seed * 11.0), 2.0));
   gl_Position = vec4(at / u_frame * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
   gl_PointSize = u_pixel * (hash(a_seed + 5.0) > 0.72 ? 2.4 : 1.4);

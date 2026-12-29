@@ -1,10 +1,6 @@
 /* @layer renderer-components @kind logic */
 import type { ShadowPart } from '@rotp/game-core';
-
-interface SidePoint {
-  back: number;
-  up: number;
-}
+import type { SidePoint } from './light-studio.type';
 
 const roundSide = ({ height, rise, front, lift }: ShadowPart): SidePoint[] => {
   const tall = height / 2, up = Math.min(rise / 2, tall * 0.98), deep = Math.sqrt(tall * tall - up * up);

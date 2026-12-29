@@ -2,11 +2,9 @@
 import type { KeyboardEvent } from 'react';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
-import { ARROWS, TOOL_KEYS } from '../LightStudio.constants';
+import { ARROWS, COARSE, TOOL_KEYS } from '../LightStudio.constants';
 import type { StudioModel } from './light-studio.type';
 import { studioCommands } from './studio-commands';
-
-const COARSE = 8;
 
 const withControl = (key: string, isShifted: boolean, model: StudioModel, save: () => void): (() => void) | undefined => {
   const { undo, redo } = useLightStudioStore.getState();

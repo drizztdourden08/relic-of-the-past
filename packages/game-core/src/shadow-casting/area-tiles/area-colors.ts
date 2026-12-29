@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { AreaPixels } from './area-tiles.type';
-
-const CHANNEL_MASK = 31;
-const CHANNEL_SCALE = 255 / CHANNEL_MASK;
+import { CHANNEL_MASK, CHANNEL_SCALE } from './area-tiles.constants';
 
 const areaColors = ({ entries }: AreaPixels, cgram: Uint16Array): Uint8ClampedArray<ArrayBuffer> => {
   const out = new Uint8ClampedArray(entries.length * 4);

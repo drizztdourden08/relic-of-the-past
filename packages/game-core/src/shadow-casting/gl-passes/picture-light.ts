@@ -26,15 +26,33 @@ float riseAt(vec2 area) {
   return texelFetch(u_surface, ivec2(clamp(area, vec2(0.0), u_size - 1.0)), 0).y;
 }
 
+bool isApart(vec4 here, vec2 cell) {
+  vec4 there = texelFetch(u_surface, clamp(ivec2(cell), ivec2(0), ivec2(u_size) - 1), 0);
+  return abs(there.x - here.x) > 2.0 || distance(there.zw, here.zw) > 0.5;
+}
+
+vec2 ownLight(vec2 area, vec4 here) {
+  vec2 cell = floor(area);
+  vec2 side = sign(fract(area) - 0.5);
+  vec2 inside = clamp(area, cell + 0.25, cell + 0.75);
+  return vec2(
+    isApart(here, cell + vec2(side.x, 0.0)) ? inside.x : area.x,
+    isApart(here, cell + vec2(0.0, side.y)) ? inside.y : area.y
+  );
+}
+
 Spot groundSpot(vec2 area, vec2 frame) {
   Spot spot;
   vec4 surface = texelFetch(u_surface, ivec2(area), 0);
   vec4 marks = texelFetch(u_marks, ivec2(area), 0);
-  vec4 still = texture(u_light, area / u_size);
-  vec4 light = texture(u_light, (area + breeze(area, still.a * (0.3 + still.b * 2.0))) / u_size);
+  vec2 own = ownLight(area, surface);
+  vec4 still = texture(u_light, own / u_size);
+  vec2 moved = area + breeze(area, still.a * (0.3 + still.b * 2.0));
+  bool isStill = still.a * still.b < 0.004 || own != area;
+  vec4 light = isStill ? still : texture(u_light, moved / u_size);
   vec4 casts = texture(u_casts, frame / u_frame);
   spot.normal = vec3(surface.zw, sqrt(max(0.0, 1.0 - dot(surface.zw, surface.zw))));
-  spot.lit = light.r * (1.0 - casts.r);
+  spot.lit = light.r * (1.0 - casts.r) * (1.0 - 0.8 * casts.g);
   spot.corner = light.g * (1.0 - casts.g);
   spot.leaves = marks.r;
   spot.glow = marks.g;

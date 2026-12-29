@@ -61,6 +61,7 @@ static uint8 NumberOf(int kind, int id, int slot) {
     .right = -1,
     .top = 0x7fff,
     .bottom = -1,
+    .ground = -1,
   };
   return (uint8)++s_count;
 }
@@ -71,6 +72,20 @@ static bool IsOval(const OamEnt *entry, bool link) {
   if (entry->charnum == 0x6c) return true;
   if ((entry->flags & 1) != 0) return false;
   return entry->charnum == 0x38 || (link && entry->charnum == 0x28);
+}
+
+// The lowest row of the oval with a pixel in it, in rows of the picture.
+static int OvalRow(const Ppu *ppu, int slot) {
+  const OamEnt *entry = (const OamEnt *)&ppu->oam[slot * 2];
+  const bool large = (ppu->oam[0x100 + (slot >> 3)] >> ((slot & 7) * 2 + 1)) & 1;
+  const uint16 first = (entry->flags & 1) ? ppu->objTileAdr2 : ppu->objTileAdr1;
+  const int high = ppu->oamHighY[slot] ? (int8_t)(uint8_t)(ppu->oamHighY[slot] - 0x80) * 256 : 0;
+  for (int row = large ? 15 : 7; row >= 0; row--) {
+    const int word = first + entry->charnum * 16 + (row >> 3) * 256 + (row & 7);
+    if (ppu->vram[word & 0x7fff] | ppu->vram[(word + 8) & 0x7fff])
+      return entry->y + high + row + ppu->extraTopBottom + ppu->cameraLockShiftY;
+  }
+  return -1;
 }
 
 static void Hide(Ppu *ppu, int slot) {
@@ -91,11 +106,13 @@ void LightCast_Begin(Ppu *ppu) {
     const bool nobody = owner[0] == 0xff;
     const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
     if (nobody && !is_link) continue;
+    const uint8 number = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
     if (IsOval(entry, is_link)) {
+      if (number != kLightCast_None) s_cast[number - 1].ground = (int16)OvalRow(ppu, slot);
       if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
       continue;
     }
-    s_of_slot[slot] = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
+    s_of_slot[slot] = number;
   }
 }
 

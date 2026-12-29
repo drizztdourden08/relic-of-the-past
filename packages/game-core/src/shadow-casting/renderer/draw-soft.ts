@@ -2,8 +2,7 @@
 import { fitLayer } from '../gl-passes';
 import type { Layer } from '../gl-passes';
 import type { Renderer } from './renderer.type';
-
-const UNIT_BOX = [0, 0, 1, 1] as const;
+import { UNIT_BOX } from './renderer.constants';
 
 const drawSoft = (renderer: Renderer, small: Layer): { soft: Layer; glow: Layer } => {
   const { gl, layers, passes } = renderer;

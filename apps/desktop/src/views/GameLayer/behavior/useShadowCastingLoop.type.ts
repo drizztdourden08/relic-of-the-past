@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type React from 'react';
-import type { LiveScene, ShadowRenderer } from '@rotp/game-core';
+import type { LiveScene, ShadowCastingProject, ShadowQuality, ShadowRenderer } from '@rotp/game-core';
 
 interface ShadowLoopParams {
   status: string;
@@ -24,4 +24,18 @@ interface LitPace {
   step: number;
 }
 
-export type { LitPace, LitPicture, ShadowLoopParams };
+interface LitFrame {
+  lit: LitPicture;
+  project: ShadowCastingProject;
+  picture: HTMLCanvasElement;
+  canvas: HTMLCanvasElement;
+  step: number;
+  time: number;
+}
+
+interface PictureStep {
+  quality: ShadowQuality;
+  longestSide: number;
+}
+
+export type { LitFrame, LitPace, LitPicture, PictureStep, ShadowLoopParams };

@@ -41,7 +41,7 @@ void main() {
   for (int i = 0; i < 9; i += 1) shade += covered(middle + TAPS[i] * blur);
   shade *= along < -0.5 ? 0.0 : (1.0 / 9.0) * (1.0 - smoothstep(26.0, 60.0, along));
   float touch = length((at.xy - u_foot.xy) / vec2(u_foot.w * 0.62, u_foot.w * 0.36));
-  float contact = 0.6 * (1.0 - smoothstep(0.35, 1.0, touch)) * (1.0 - smoothstep(1.0, 5.0, max(0.0, abs(step) - 5.0)));
+  float contact = 0.85 * (1.0 - smoothstep(0.3, 1.05, touch)) * (1.0 - smoothstep(1.0, 5.0, max(0.0, abs(step) - 5.0)));
   o_shade = vec4(shade, contact, 0.0, 1.0);
 }
 `;
