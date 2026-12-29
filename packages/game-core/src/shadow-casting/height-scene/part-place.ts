@@ -17,15 +17,17 @@ const partPlace = (found: FoundObject, part: ShadowPart, area: AreaPixels, groun
   const width = object.cols * TILE_PX;
   const x = found.x + (isMirrored ? width - part.x - part.width : part.x);
   const y = found.y + part.y;
-  const isPainted = part.outline === 'pixels' && object.outline !== null;
-  const open = part.outline === 'box' || isPainted ? null : openGround(area, { x, y, width: part.width, height: part.height }, ground);
+  const painted = part.outline === 'pixels' ? object.outline : null;
+  const isPlain = part.outline === 'box' || painted !== null;
+  const open = isPlain ? null : openGround(area, { x, y, width: part.width, height: part.height }, ground);
+
+  const isInside = (px: number, py: number): boolean => {
+    if (part.outline === 'oval') return inOval(part, px - x, py - y);
+    return painted === null || outlineHas(painted, isMirrored ? width - 1 - (px - found.x) : px - found.x, py - found.y);
+  };
   const covers = (px: number, py: number): boolean => {
     if (px < x || py < y || px >= x + part.width || py >= y + part.height) return false;
-    if (open?.[(py - y) * part.width + px - x] === 1) return false;
-    if (part.outline === 'oval') return inOval(part, px - x, py - y);
-    if (!isPainted || !object.outline) return true;
-    const column = isMirrored ? width - 1 - (px - found.x) : px - found.x;
-    return outlineHas(object.outline, column, py - found.y);
+    return open?.[(py - y) * part.width + px - x] !== 1 && isInside(px, py);
   };
   return { part, x, y, covers };
 };
