@@ -205,7 +205,7 @@ jobs:
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');
@@ -499,7 +499,7 @@ jobs:
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');
@@ -807,7 +807,7 @@ jobs:
         id: brock-attest-files
         shell: node {0}
         env:
-          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json"
+          ATTEST_PATHS: "build/archipelago/*.apworld\nbuild/archipelago/archipelia.json\nbuild/archipelago/archipelia.world.json"
         run: |
           const { appendFileSync, copyFileSync, globSync, readFileSync, statSync, writeFileSync } = require('node:fs');
           const { join, sep } = require('node:path');

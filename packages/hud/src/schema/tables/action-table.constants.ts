@@ -101,6 +101,12 @@ const ACTION_TABLE: HudActionTable = {
       by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
     },
   },
+  'set-pin': {
+    label: { key: 'hud:schema.action.set-pin' }, note: { key: 'hud:schema.action.set-pin.note' }, fields: {},
+  },
+  'other-world': {
+    label: { key: 'hud:schema.action.other-world' }, note: { key: 'hud:schema.action.other-world.note' }, fields: {},
+  },
   save: {
     label: { key: 'hud:schema.action.save' },
     fields: { close: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.save-close' } } },

@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Este servidor ainda não hospeda corridas.",
   "failure.rate-limited": "Tentativas demais. Espere um pouco.",
   "failure.refused": "O anfitrião não deixou você entrar.",
+  "failure.setup-refused": "O servidor conhece este jogo em outra versão e recusa a corrida.",
   "failure.no-host-key": "Este aparelho não tem a chave de anfitrião da sala. Crie a corrida de novo.",
   "end.ended": "Corrida encerrada",
   "chip.race-ended": "Encerrada pelo anfitrião",

@@ -863,8 +863,10 @@ void LinkHop_HoppingSouthOW() {  // 87894e
       link_z_coord = 0;
       Link_SplashUponLanding();
       // This is the place that caused the water walking bug after bonk, 
-      // player_near_pit_state was not reset.
-      if (player_near_pit_state)
+      // player_near_pit_state was not reset. A dash that ends beside the hole keeps it as well, so with
+      // the fix on, a landing in deep water never goes by the mark.
+      if (player_near_pit_state &&
+          !((enhanced_features1 & kFeatures1_WalkOnWaterPitStateFix) && link_is_in_deep_water))
         link_player_handler_state = kPlayerState_FallingIntoHole;
       if (link_player_handler_state != kPlayerState_Swimming &&
           link_player_handler_state != kPlayerState_FallingIntoHole && !link_is_in_deep_water)
@@ -1029,8 +1031,29 @@ void Link_SetToDeepWater() {  // 878c44
   link_speed_setting = 0;
 }
 
-void LinkState_0F() {  // 878c69
-  assert(0);
+// States 15 and 16: a hop off a corner of a ledge. At the top of the jump the landing is moved down by
+// a fixed distance, 32 or 80 pixels, without looking at the ground there.
+void LinkState_0F() {  // 878c63
+  static const uint8 kCornerHop_VelX[2] = { 16, 24 };
+  static const uint8 kCornerHop_Drop[2] = { 32, 80 };
+  uint8 dir = sign8(link_actual_vel_x) ? 2 : 3;
+  link_last_direction_moved_towards = dir;
+  link_cant_change_direction = 0;
+  link_actual_vel_y = 0;
+  draw_water_ripples_or_grass = 0;
+  if (!link_incapacitated_timer && !link_actual_vel_z_mirror) {
+    int j = link_player_handler_state - 15;
+    link_actual_vel_x = (dir != 2) ? kCornerHop_VelX[j] : -kCornerHop_VelX[j];
+    uint8 z = link_z_coord;
+    if (z == 255) z = 0;
+    BYTE(link_z_coord_mirror) = BYTE(link_z_coord) = z + kCornerHop_Drop[j];
+    link_y_coord += kCornerHop_Drop[j];
+    link_y_coord_safe_return_lo = link_y_coord;
+    link_y_coord_safe_return_hi = link_y_coord >> 8;
+    if (!player_is_indoors)
+      link_is_on_lower_level = 2;
+  }
+  LinkState_HandlingJump();
 }
 
 uint8 Link_HoppingHorizontally_FindTile_X(uint8 o) {  // 878d2b

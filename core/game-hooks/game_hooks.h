@@ -870,6 +870,7 @@ void HudOverride_SetWantedDialogHidden(bool on);
 
 // ─── Host-owned pause menu (host_menu.c, host_menu_gear.c): host_menu_hooks.h ───
 #include "host_menu_hooks.h"
+#include "host_bird_map.h"
 
 // ─── Language screens (language_screens.c, language_screens_assets.c): language_screens.h ───
 #include "language_screens.h"
