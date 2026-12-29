@@ -27,7 +27,7 @@ const FlyingTileLayout *FlyingTiles_Layout(int design, int index) {
 
 // A width of 0 is a design without this layout. Returns the bytes read, 0 for a bad layout.
 static int ReadLayout(const uint8 *src, int left, FlyingTileLayout *out) {
-  *out = (FlyingTileLayout){ 0 };
+  *out = (FlyingTileLayout){0};
   if (left < 1 || src[0] == 0)
     return left < 1 ? 0 : 1;
   if (left < kHeadBytes)
@@ -37,7 +37,7 @@ static int ReadLayout(const uint8 *src, int left, FlyingTileLayout *out) {
   if (!fits || left < size)
     return 0;
   const uint8 *spots = src + kHeadBytes + cells;
-  *out = (FlyingTileLayout){ src[0], src[1], src[2], src[3], src + kHeadBytes, spots, spots + count * 2 };
+  *out = (FlyingTileLayout){src[0], src[1], src[2], src[3], src + kHeadBytes, spots, spots + count * 2};
   return size;
 }
 

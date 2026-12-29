@@ -43,7 +43,7 @@ bool FlyingTiles_FindPlace(int k, const FlyingTileLayout *layout, FlyingTilePlac
       if (score >= best)
         continue;
       best = score;
-      *place = (FlyingTilePlace){ (uint8)x, (uint8)y };
+      *place = (FlyingTilePlace){(uint8)x, (uint8)y};
     }
   }
   if (best == INT32_MAX)
