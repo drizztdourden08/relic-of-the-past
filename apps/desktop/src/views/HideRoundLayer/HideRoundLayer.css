@@ -8,18 +8,17 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-xs);
-  max-inline-size: 45%;
+  max-inline-size: 60%;
   transform: translateY(-50%);
   pointer-events: none;
 }
 
 .hide-round__picture {
-  aspect-ratio: 8 / 7;
   pointer-events: auto;
 }
 
 .hide-round__press {
-  inline-size: 100%;
+  block-size: 100%;
   padding: 0;
   border: none;
   background: none;

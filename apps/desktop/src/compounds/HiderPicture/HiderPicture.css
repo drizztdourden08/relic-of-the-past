@@ -1,7 +1,8 @@
 /* @layer renderer-components @kind style */
 .hider-picture {
-  inline-size: 100%;
-  aspect-ratio: 8 / 7;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  block-size: 100%;
   overflow: hidden;
   border: var(--border-width-thin) solid var(--c-border-strong);
   border-radius: var(--radius-sm);
@@ -10,7 +11,8 @@
 
 .hider-picture__canvas {
   display: block;
-  inline-size: 100%;
+  inline-size: auto;
+  max-inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
   image-rendering: pixelated;
