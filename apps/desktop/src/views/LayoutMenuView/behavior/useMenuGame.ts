@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useMemo } from 'react';
-import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
+import { getProfileId, isTrueQuarterMagic, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
 import { acquiredNow, isMushroomHeld } from '@app/game/acquired-items';
 import { playMinutes } from '@app/game/session-tracker';
 import { useTouchProfileActive } from '@app/input/touch-pad/useTouchProfileActive';
@@ -30,6 +30,7 @@ const useMenuGame = (): MenuGame => {
     ownedMax: ownedMax(),
     ...menuButtons(scheme === 'modern' ? bindings : null, assignments),
     prizesShuffled: sessionGateArmed('prizeShuffle'),
+    isTrueQuarter: isTrueQuarterMagic(),
     playMinutes: playMinutes(getProfileId()),
     mushroomHeld: isMushroomHeld(),
     acquired: acquiredNow(fileNumber),

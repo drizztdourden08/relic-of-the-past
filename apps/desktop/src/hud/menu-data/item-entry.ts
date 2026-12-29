@@ -24,7 +24,7 @@ const itemEntry = (cell: HeldCell, { game, i18n }: MenuSource): HudMenuEntry => 
       owned: flag(owned), has_pair: flag(hasPair(hudItem, game.inventory.shared)), worn: inUse, active: inUse,
       slot, side: flag(game.sideSlots.includes(slot)),
       acquired: owned ? acquiredPlace(game.acquired, id) : 0, group_order: groupOrderOf(id, saved),
-      ...amountOf(game, hudItem, owned), ...magicOf(id, game.hud.magicLevel),
+      ...amountOf(game, hudItem, owned), ...magicOf(id, game),
     },
   });
   return apart ? { ...entry, apart } : entry;
