@@ -56,6 +56,5 @@ interface AtlasFile {
 }
 
 export type {
-  AtlasAsk, AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasDirection, AtlasFile, AtlasMove, AtlasPlaceId, AtlasPlaceRecord, AtlasThing, AtlasWay,
-  AtlasWayKind,
+  AtlasBorder, AtlasCell, AtlasCheckRecord, AtlasFile, AtlasPlaceId, AtlasPlaceRecord, AtlasThing, AtlasWay, AtlasWayKind,
 };

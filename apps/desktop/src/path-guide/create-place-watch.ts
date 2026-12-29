@@ -20,7 +20,10 @@ const createPlaceWatch = (): PlaceWatch => {
       place = next;
       return hasMoved;
     },
-    wait: () => { still = -WAIT_FRAMES; },
+    wait: () => {
+      still = -WAIT_FRAMES;
+      return true;
+    },
     place: () => place,
     isSettled: () => still > SETTLE_FRAMES,
   };

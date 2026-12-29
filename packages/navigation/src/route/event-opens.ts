@@ -5,7 +5,7 @@ import type { Possessions } from './route.type';
 
 const eventOpens = (id: string, { items, done }: Possessions): boolean => {
   if (done.has(id as CheckId)) return true;
-  const { requirements } = getCheck(id as CheckId);
+  const { requirements } = getCheck(id);
   return requirements !== undefined && evaluateRequirement(requirements, items, done);
 };
 

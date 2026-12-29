@@ -19,9 +19,9 @@ const cellNeeds: LinkPlace = ({ asks = [], things = [] }, { nodes, span }, { nee
       need[node] = needs.numberOf([known, name].filter((part): part is string => Boolean(part)));
     }
   }
-  for (const thing of things) {
-    const number = needs.numberOf([thing[0]]);
-    for (const node of cellsUnder(thing, span).map((cell) => valueAt(nodes, cell, -1))) {
+  for (const obstacle of things) {
+    const number = needs.numberOf([obstacle[0]]);
+    for (const node of cellsUnder(obstacle, span).map((cell) => valueAt(nodes, cell, -1))) {
       if (node >= 0 && need[node] === 0) need[node] = number;
     }
   }

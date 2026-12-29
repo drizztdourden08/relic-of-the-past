@@ -4,38 +4,12 @@ import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { flyingTileDesignShown } from '@app/settings-controls/gameplay/flying-tile-design-shown';
 import { flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tile-set-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
+import { PATH_COLOUR_CHOICES, PATH_HIDDEN_CHOICES, PATH_LOOK_CHOICES } from '@app/settings-controls/gameplay/path-choices.constants';
+import { asCount, asMinutes, asPercent, asSeconds } from '@app/settings-controls/gameplay/setting-formats';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
 
-const turboKeywords = 'turbo fast forward speed up faster skip hold multiplier speedrun grind';
-
 const runKeywords = 'run timer speedrun clock splits real time game time';
-
-
-const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
-const asCount = (value: number): string => String(value);
-const asSeconds = (value: number): string => `${value}s`;
-const asPercent = (value: number): string => `${value}%`;
-
-const pathKeywords = 'path way route guide light ribbon band';
-
-const pathLooks = [
-  { value: 'pixels', label: msg('path:look.pixels') },
-  { value: 'soft', label: msg('path:look.soft') },
-];
-
-const pathColours = [
-  { value: 'gold', label: msg('path:colour.gold') },
-  { value: 'green', label: msg('path:colour.green') },
-  { value: 'blue', label: msg('path:colour.blue') },
-  { value: 'violet', label: msg('path:colour.violet') },
-  { value: 'hud', label: msg('path:colour.hud') },
-];
-
-const pathHiddens = [
-  { value: 'say', label: msg('path:hidden.say') },
-  { value: 'show', label: msg('path:hidden.show') },
-];
 
 const sections: SectionDef[] = [
   {
@@ -64,8 +38,8 @@ const sections: SectionDef[] = [
         id: 'turbo',
         title: msg('settings-gameplay:section.turbo.title'),
         items: [
-          { key: 'turboEnabled', label: msg('settings-gameplay:turbo-enabled.label'), description: msg('settings-gameplay:turbo-enabled.description'), keywords: turboKeywords },
-          { key: 'turboSpeed', label: msg('settings-gameplay:turbo-speed.label'), description: msg('settings-gameplay:turbo-speed.description'), hint: msg('settings-gameplay:turbo-speed.hint'), keywords: turboKeywords },
+          { key: 'turboEnabled', label: msg('settings-gameplay:turbo-enabled.label'), description: msg('settings-gameplay:turbo-enabled.description'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
+          { key: 'turboSpeed', label: msg('settings-gameplay:turbo-speed.label'), description: msg('settings-gameplay:turbo-speed.description'), hint: msg('settings-gameplay:turbo-speed.hint'), keywords: 'turbo fast forward speed up faster skip hold multiplier speedrun grind' },
         ],
       },
     ],
@@ -90,19 +64,15 @@ const sections: SectionDef[] = [
       { key: 'quietArrows', label: msg('settings-gameplay:quiet-arrows.label'), description: msg('settings-gameplay:quiet-arrows.description'), keywords: 'quiet arrows message received randomizer archipelago online hold up' },
     ],
   },
-  {
-    id: 'path',
-    title: msg('path:section.title'),
-    items: [
-      { key: 'pathOnClick', label: msg('path:on-click.label'), description: msg('path:on-click.description'), keywords: `${pathKeywords} click tracker check` },
-      { key: 'pathLook', label: msg('path:look.label'), description: msg('path:look.description'), keywords: `${pathKeywords} pixels soft light look`, control: { kind: 'choice', options: pathLooks } },
-      { key: 'pathColour', label: msg('path:colour.label'), description: msg('path:colour.description'), keywords: `${pathKeywords} colour color gold green blue violet`, control: { kind: 'choice', options: pathColours } },
-      { key: 'pathStrength', label: msg('path:strength.label'), description: msg('path:strength.description'), keywords: `${pathKeywords} strength bright faint`, control: { kind: 'range', min: 30, max: 130, step: 10, format: asPercent } },
-      { key: 'pathMoves', label: msg('path:moves.label'), description: msg('path:moves.description'), keywords: `${pathKeywords} moving still motion animation` },
-      { key: 'pathHidden', label: msg('path:hidden.label'), description: msg('path:hidden.description'), keywords: `${pathKeywords} hidden secret bomb wall rock`, control: { kind: 'choice', options: pathHiddens } },
-      { key: 'pathScreens', label: msg('path:screens.label'), description: msg('path:screens.description'), keywords: `${pathKeywords} screens count distance` },
-    ],
-  },
+  { id: 'path', title: msg('path:section.title'), items: [
+    { key: 'pathOnClick', label: msg('path:on-click.label'), description: msg('path:on-click.description'), keywords: 'path way route guide light ribbon click tracker check' },
+    { key: 'pathLook', label: msg('path:look.label'), description: msg('path:look.description'), keywords: 'path way route guide light ribbon pixels soft look', control: { kind: 'choice', options: PATH_LOOK_CHOICES } },
+    { key: 'pathColour', label: msg('path:colour.label'), description: msg('path:colour.description'), keywords: 'path way route ribbon colour color gold green blue violet', control: { kind: 'choice', options: PATH_COLOUR_CHOICES } },
+    { key: 'pathStrength', label: msg('path:strength.label'), description: msg('path:strength.description'), keywords: 'path way route ribbon strength bright faint', control: { kind: 'range', min: 30, max: 130, step: 10, format: asPercent } },
+    { key: 'pathMoves', label: msg('path:moves.label'), description: msg('path:moves.description'), keywords: 'path way route ribbon moving still motion animation' },
+    { key: 'pathHidden', label: msg('path:hidden.label'), description: msg('path:hidden.description'), keywords: 'path way route ribbon hidden secret bomb wall rock', control: { kind: 'choice', options: PATH_HIDDEN_CHOICES } },
+    { key: 'pathScreens', label: msg('path:screens.label'), description: msg('path:screens.description'), keywords: 'path way route screens count distance' },
+  ] },
   {
     id: 'movement',
     title: msg('settings-gameplay:section.movement.title'),

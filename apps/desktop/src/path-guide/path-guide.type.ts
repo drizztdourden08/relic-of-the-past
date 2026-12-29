@@ -88,7 +88,7 @@ interface LegDrawing {
 
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
-  wait: () => void;
+  wait: () => true;
   place: () => string;
   isSettled: () => boolean;
 }

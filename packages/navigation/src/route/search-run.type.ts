@@ -23,4 +23,4 @@ interface SearchTrail {
   traceBack: (step: SearchStep) => FoundPath;
 }
 
-export type { SearchMove, SearchRun, SearchStep, SearchTrail };
+export type { SearchMove, SearchRun, SearchTrail };

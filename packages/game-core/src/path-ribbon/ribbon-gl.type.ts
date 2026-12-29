@@ -30,4 +30,4 @@ interface MaskPicture {
   bytes: Uint8Array;
 }
 
-export type { MaskPicture, MeshBuffers, MeshStore, RibbonGround, RibbonUniform, RibbonUniforms };
+export type { MaskPicture, MeshBuffers, MeshStore, RibbonGround, RibbonUniforms };

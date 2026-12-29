@@ -39,13 +39,9 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
   };
 
   const look = async (target: string): Promise<void> => {
-    isDue = false;
     const reading = readStand(core);
-    if (!reading) {
-      isDue = true;
-      watch.wait();
-      return;
-    }
+    isDue = reading === null && watch.wait();
+    if (!reading) return;
     isBusy = true;
     const cover = readPathCover(core);
     setCover(cover && { ...cover, origin: reading.field.origin });

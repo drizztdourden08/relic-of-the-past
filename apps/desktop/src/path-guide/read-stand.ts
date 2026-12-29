@@ -13,7 +13,7 @@ const houseOf = (core: EmscriptenModule, { isIndoors, palaceIndex }: GameUIState
   if (!isIndoors) return { cameFrom: null, palace: null };
   const palace = palaceIndex & NO_PALACE;
   const door = readPathCameFrom(core);
-  return { cameFrom: door && door.area, palace: palace === NO_PALACE ? null : palace };
+  return { cameFrom: door?.area ?? null, palace: palace === NO_PALACE ? null : palace };
 };
 
 const readStand = (core: EmscriptenModule): StandReading | null => {

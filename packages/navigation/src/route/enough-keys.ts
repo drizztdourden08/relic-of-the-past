@@ -12,7 +12,7 @@ const enoughKeys = (graph: AtlasGraph, { nodes, by }: FoundPath, { keys, openDoo
   const palaceOf = new Map<string, number>();
   nodes.forEach((node, at) => needsOfStep(graph, node, valueAt(by, at)).forEach((need) => {
     const door = doorNeed(need);
-    if (door && door.kind === SMALL_KEY && !openDoors.has(door.key)) palaceOf.set(door.key, door.palace);
+    if (door?.kind === SMALL_KEY && !openDoors.has(door.key)) palaceOf.set(door.key, door.palace);
   }));
   const locked = [...palaceOf.values()];
   return locked.every((palace) => locked.filter((other) => other === palace).length <= valueOr(keys, palace));

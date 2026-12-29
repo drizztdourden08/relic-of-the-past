@@ -2,8 +2,7 @@
 import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
 import type { OpenTable } from './open-table.type';
-
-const SHUT = -1;
+import { SHUT } from './route.constants';
 
 const goesBlind = ({ places }: AtlasGraph, { sees }: OpenTable, here: number, there: number): boolean =>
   !sees && here !== there && places[there]?.isDarkRoom === true && places[here]?.isDarkRoom === false;
