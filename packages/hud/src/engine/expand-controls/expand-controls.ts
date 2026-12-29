@@ -1,10 +1,10 @@
 /* @layer shared-hud @kind logic */
-import { CONTROLLER_MAPS, sampleControls } from '../../data/controllers';
+import { sampleControls } from '../../data/controllers';
 import { pxOf } from '../measure/px-of';
 import { controlGroups } from './control-groups';
-import { controlMetrics } from './control-metrics';
+import { controlsPass } from './controls-pass';
 import { crossGroup } from './cross-group';
-import { LEAN, USUAL_FILL } from './expand-controls.constants';
+import { LEAN } from './expand-controls.constants';
 import { moreGroup } from './more-group';
 import { shownGroups } from './shown-groups';
 import { shrinkToRoom } from './shrink-to-room';
@@ -32,13 +32,7 @@ const expandControls = (
   const { scope } = state;
   const controls = state.controls ?? sampleControls(scope.slot_count ?? 0);
   const groups = shownGroups(controlGroups(controls, { lean: LEAN[spec.align ?? 'end'], roomy: spec.roomy === true }), spec, scope);
-  const keys = Number(controls.kind === 'keyboard');
-  const { fill = {} } = CONTROLLER_MAPS[controls.kind];
-  const pass: ControlsPass = {
-    id: node.id, suffix: state.pass?.suffix ?? '', spec, metrics: controlMetrics(spec, { ...scope, keys }), state,
-    count: controls.slots.length, keys, expandNode,
-    fillOf: (slot) => fill[controls.slots.find((one) => one.slot === slot)?.at ?? ''] ?? USUAL_FILL,
-  };
+  const pass = controlsPass({ id: node.id, spec, controls, state, expandNode });
   const face = crossGroup(pass, 'face', groups.face);
   const dpad = crossGroup(pass, 'dpad', groups.dpad);
   const isPad = spec.arrange === 'pad';

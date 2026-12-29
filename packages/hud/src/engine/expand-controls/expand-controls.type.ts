@@ -1,5 +1,5 @@
 /* @layer shared-hud @kind types */
-import type { HudControlSpot, HudControlsSpec } from '../../types/hud-controls';
+import type { HudControls, HudControlSpot, HudControlsSpec } from '../../types/hud-controls';
 import type { HudNode } from '../../types/hud-node';
 import type { ExpandState } from '../expand.type';
 
@@ -44,7 +44,9 @@ interface ButtonWay { x: number; y: number; dpad: number; cross: number }
 
 interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: ButtonWay }
 
+interface PassStart { id: string; spec: HudControlsSpec; controls: HudControls; state: ExpandState; expandNode: ExpandNode }
+
 export type {
   ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ControlTop, ExpandNode, FrameLook,
-  KeyFrameLook,
+  KeyFrameLook, PassStart,
 };
