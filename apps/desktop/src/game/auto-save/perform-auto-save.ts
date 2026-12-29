@@ -1,12 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import { log } from '../../log-bus';
 import * as savesStore from '../../storage/saves-store';
-import { activeRace } from '../race/active-race';
+import { mayAutoSave } from './may-auto-save';
 import { saveMusicPosition } from '../msu-save-glue';
 import { getModule, getProfileId, captureGameFrameBlob, AUTO_SAVE_SLOT } from '@rotp/game-core';
 import { withDialogState } from '../state-dialog';
 import type { AutoSaveTrigger } from '@rotp/game-core';
-import { isRoundRunning } from '../prepared-round/is-round-running';
 
 const captureScreenshot = async (): Promise<ArrayBuffer | undefined> => {
   const blob = await captureGameFrameBlob();
@@ -16,7 +15,7 @@ const captureScreenshot = async (): Promise<ArrayBuffer | undefined> => {
 const performAutoSave = async (trigger: AutoSaveTrigger): Promise<boolean> => {
   const mod = getModule();
   const profileId = getProfileId();
-  if (!mod || !profileId || isRoundRunning() || activeRace()?.allow.states === false) return false;
+  if (!mod || !profileId || !mayAutoSave()) return false;
 
   try {
     log.app(`[AutoSave] Creating ${trigger} auto-save...`);
