@@ -11,9 +11,9 @@ const unpackProof = (packed: Uint8Array): ProofLog | null => {
   const words = (count: number): Uint32Array => new Uint32Array(take(count * 4).buffer);
   const [size = 0] = words(1);
   try {
-    const { parts, ...rest } = JSON.parse(new TextDecoder().decode(take(size))) as PackedHead;
-    if (rest.v !== 1) return null;
-    return { ...rest, parts: parts.map((part) => ({ ...part, blobs: part.blobs.map(take), runs: words(part.runs), checks: words(part.checks) })) };
+    const { v, parts, ...rest } = JSON.parse(new TextDecoder().decode(take(size))) as PackedHead;
+    if (v !== 1) return null;
+    return { ...rest, v: 1, parts: parts.map((part) => ({ ...part, blobs: part.blobs.map(take), runs: words(part.runs), checks: words(part.checks) })) };
   } catch {
     return null;
   }

@@ -4,4 +4,3 @@ export { checkRaceProof } from './check-race-proof';
 export { endProof } from './end-proof';
 export { proofFiles } from './proof-files';
 export { saveProof } from './save-proof';
-export { startProof } from './start-proof';
