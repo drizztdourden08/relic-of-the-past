@@ -1,10 +1,9 @@
 /* @layer renderer-lib @kind logic */
 import type { ProofCore } from '@rotp/run-proof';
-import type { ProofJob } from './race-proof.type';
+import { FACTORY_NAME } from './race-proof.constants';
+import type { CoreFactory, ProofJob } from './race-proof.type';
 
-type CoreFactory = (options: object) => Promise<ProofCore>;
-
-const factoryHere = (): CoreFactory | undefined => Reflect.get(globalThis, 'Zelda3') as CoreFactory | undefined;
+const factoryHere = (): CoreFactory | undefined => Reflect.get(globalThis, FACTORY_NAME) as CoreFactory | undefined;
 
 const importHere = (glue: string): void => {
   const run: unknown = Reflect.get(globalThis, 'importScripts');
@@ -12,12 +11,17 @@ const importHere = (glue: string): void => {
   Reflect.apply(run, globalThis, [glue]);
 };
 
+const importAsModule = async (glue: string): Promise<void> => {
+  const text = await (await fetch(glue)).text();
+  const url = URL.createObjectURL(new Blob([`${text}\nglobalThis.${FACTORY_NAME} = ${FACTORY_NAME};`], { type: 'text/javascript' }));
+  await import(/* @vite-ignore */ url);
+};
+
 const loadGlue = async (glue: string): Promise<CoreFactory> => {
   try {
     importHere(glue);
   } catch {
-    const text = await (await fetch(glue)).text();
-    Reflect.set(globalThis, 'Zelda3', new Function(`${text}; return Zelda3;`)());
+    await importAsModule(glue);
   }
   const factory = factoryHere();
   if (factory === undefined) throw new Error('the core did not load');

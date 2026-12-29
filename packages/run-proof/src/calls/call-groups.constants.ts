@@ -27,4 +27,6 @@ const READ_NAME = /^Wasm(?:Get|Probe|Has|Is)[A-Z]/;
 
 const NEVER_NAME = /^Wasm(?:Cheat|Dev|Sim|Trigger)[A-Z]/;
 
-export { GROUP_OF_CALL, NEVER_NAME, READ_NAME, SETUP_NAME };
+const UNLOGGED_GROUPS: ReadonlySet<CallGroup> = new Set<CallGroup>(['read', 'pad', 'quiet']);
+
+export { GROUP_OF_CALL, NEVER_NAME, READ_NAME, SETUP_NAME, UNLOGGED_GROUPS };

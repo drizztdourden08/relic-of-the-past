@@ -1,7 +1,7 @@
 /* @layer shared-run @kind types */
 import type { ProofCore } from '../core/proof-core.type';
-import type { ProofBoot, ProofPart } from '../log/proof-log.type';
 import type { BlobStore } from '../log/blob-store.type';
+import type { ProofBoot, ProofCall, ProofPart } from '../log/proof-log.type';
 
 interface PartRecorderInput {
   core: ProofCore;
@@ -15,6 +15,18 @@ interface PartRecorder {
   read: () => ProofPart;
 }
 
-type CallLogger = (name: string, returns: string | null, types: string[], args: unknown[]) => unknown;
+type CallLogger = ProofCore['ccall'];
 
-export type { CallLogger, PartRecorder, PartRecorderInput };
+interface CallNotesInput extends Pick<PartRecorderInput, 'core' | 'store'> {
+  raw: CallLogger;
+  tickNow: () => number;
+}
+
+interface CallNotes {
+  calls: ProofCall[];
+  call: CallLogger;
+  memory: CallLogger;
+  file: (path: string, data: Uint8Array | string) => void;
+}
+
+export type { CallLogger, CallNotes, CallNotesInput, PartRecorder, PartRecorderInput };

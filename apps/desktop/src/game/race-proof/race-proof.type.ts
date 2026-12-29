@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { EmscriptenModule } from '@rotp/game-core';
-import type { PartRecorder, ProofLog, ProofResult } from '@rotp/run-proof';
+import type { PartRecorder, ProofCore, ProofLog, ProofResult } from '@rotp/run-proof';
 
 interface ProofBootInput {
   module: EmscriptenModule;
@@ -25,6 +25,8 @@ interface ProofJob {
   core: WebAssembly.Module;
 }
 
+type CoreFactory = (options: object) => Promise<ProofCore>;
+
 type ProofAnswer = { ok: true; result: ProofResult } | { ok: false; error: string };
 
-export type { LiveProof, ProofAnswer, ProofBootInput, ProofJob };
+export type { CoreFactory, LiveProof, ProofAnswer, ProofBootInput, ProofJob };

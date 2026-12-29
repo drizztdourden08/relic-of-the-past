@@ -1,18 +1,15 @@
 /* @layer shared-run @kind logic */
 import { CHECK_WORDS } from '../core/replay-counters.constants';
 import { hashOfBytes } from '../log/hash-of-bytes';
-import type { ProofLog } from '../log/proof-log.type';
-import { UNKNOWN_KINDS } from './unknown-kinds.constants';
-import { callFindings } from './call-findings';
+import type { ProofPart } from '../log/proof-log.type';
 import type { CheckInput } from './check-proof.type';
-import { firstDifference } from './first-difference';
+import { partFindings } from './part-findings';
 import type { ProofFinding, ProofResult, ProofState } from './proof-result.type';
 import { replayPart } from './replay-part';
-import { slowSpans } from './slow-spans';
+import { UNKNOWN_KINDS } from './unknown-kinds.constants';
 
-const saveOf = ({ parts }: ProofLog, part: number): number | null => {
-  const id = parts[part]?.boot.save ?? null;
-  const bytes = id === null ? undefined : parts[part]?.blobs[id];
+const saveOf = ({ blobs, boot: { save } }: ProofPart): number | null => {
+  const bytes = save === null ? undefined : blobs[save];
   return bytes === undefined ? null : hashOfBytes(bytes);
 };
 
@@ -25,19 +22,13 @@ const checkProof = async ({ log, here, now, ...replay }: CheckInput): Promise<Pr
   const from = now();
   const findings: ProofFinding[] = [];
   const totals = { frames: 0, checks: 0 };
-  if (log.core !== here.core || log.assets !== here.assets) {
-    findings.push({ kind: 'core', part: 0, from: 0, to: 0, detail: log.core === here.core ? 'assets' : 'core' });
-    return { ...totals, state: stateOf(findings), findings, tookMs: now() - from };
-  }
-  let saves: Set<number> | null = null;
-  for (const [index, part] of log.parts.entries()) {
-    const save = saveOf(log, index);
-    if (saves !== null && save !== null && !saves.has(save)) findings.push({ kind: 'save', part: index, from: 0, to: 0, detail: 'start' });
-    findings.push(...callFindings(part, index), ...slowSpans(part).map((span): ProofFinding => ({ ...span, kind: 'slow', part: index, detail: 'pace' })));
+  const isSameCore = log.core === here.core;
+  if (!isSameCore || log.assets !== here.assets) findings.push({ kind: 'core', part: 0, from: 0, to: 0, detail: isSameCore ? 'assets' : 'core' });
+  let savesBefore: Set<number> | null = null;
+  for (const [index, part] of findings.length > 0 ? [] : log.parts.entries()) {
     const played = await replayPart({ ...replay, part });
-    const difference = firstDifference(part.checks, played.checks);
-    if (difference !== null) findings.push({ ...difference, kind: 'memory', part: index, detail: 'memory' });
-    saves = played.saves;
+    findings.push(...partFindings({ part, index, played, savesBefore, save: saveOf(part) }));
+    savesBefore = played.saves;
     totals.frames += played.frames;
     totals.checks += part.checks.length / CHECK_WORDS;
   }
