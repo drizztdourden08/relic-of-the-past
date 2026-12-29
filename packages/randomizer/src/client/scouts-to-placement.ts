@@ -4,6 +4,7 @@ import { buildFillWorld } from '../world/fill/fill-world';
 import { fillOptionsFromSnapshot, shufflePrizesFromSnapshot } from '../world/fill/fill-options-from-snapshot';
 import { pondDemandsOfSnapshot } from '../world/fill/pond-demands-of-snapshot';
 import { ownItemsOf } from '../world/fill/own-items-of';
+import { isStartSpot } from '../world/start-of-game';
 import { startItemsOf } from '../world/fill/start-items-of';
 import { placementStatsOf } from '../world/fill/placement-stats';
 import { sweepPlacementSpheres } from '../world/fill/verify-placement';
@@ -64,7 +65,7 @@ const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
     }
   }
   const locations: Partial<Record<LocationKey, ItemKey>> = {};
-  for (const key of world.locationsByKey.keys()) {
+  for (const key of [...world.locationsByKey.keys()].filter((spot) => !isStartSpot(spot))) {
     const item = world.placedItems.get(key);
     if (item !== undefined) locations[key] = item;
   }
@@ -75,7 +76,7 @@ const scoutsToPlacement = (input: ScoutsToPlacementInput): Placement => {
     medallions: world.options.medallions,
     locations: placed,
     ownItems: ownItemsOf(fillWorld),
-    ...startItemsOf(fillWorld),
+    ...startItemsOf(fillWorld, 'server'),
     shopPrices,
     pondDemands,
     ...seedTwistsOf(seed, snapshot.values),
