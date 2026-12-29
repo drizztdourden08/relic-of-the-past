@@ -16,7 +16,7 @@ const RegionRules = ({ rules, onChange }: RulesFormProps) => {
     <>
       <Toggle checked={regions === null} onChange={(on) => choose(on ? null : offered.map(({ location }) => location.id))} label={t('hide-and-seek:rule.all-regions')} />
       {regions !== null && (
-        <TagPicker<string>
+        <TagPicker
           label={t('hide-and-seek:rule.regions')}
           value={[...regions]}
           groups={REGION_WORLDS.map((side) => ({

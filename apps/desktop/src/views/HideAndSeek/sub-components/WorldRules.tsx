@@ -25,7 +25,7 @@ const WorldRules = ({ rules, onChange }: RulesFormProps) => {
       <Toggle checked={seekersSeeEachOther} onChange={(on) => onChange({ ...rules, seekersSeeEachOther: on })} label={t('hide-and-seek:rule.see')} />
       <Toggle checked={items === 'all'} onChange={(on) => onChange({ ...rules, items: on ? 'all' : [...ROUND_ITEMS] })} label={t('hide-and-seek:rule.all-items')} />
       {items !== 'all' && (
-        <TagPicker<string>
+        <TagPicker
           label={t('hide-and-seek:rule.items')}
           value={[...items]}
           groups={[{ id: 'items', options: ROUND_ITEMS.map((item) => ({ value: item, label: t(`game-labels:inv.name.${ITEM_LABEL_KEYS[item]}`) })) }]}
