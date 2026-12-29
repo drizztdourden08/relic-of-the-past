@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# mål uppnått} other {# mål uppnådda}}",
   "notice.many.releases": "{count, plural, one {# släpp eller insamling} other {# släpp och insamlingar}}",
   "notice.many.deaths": "{count, plural, one {# död} other {# dödsfall}}",
-  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}"
+  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}",
+  "lobby.failure.setup-unavailable": "Inställningsdata kunde inte hämtas.",
+  "lobby.failure.setup-mismatch": "Inställningsdata stämmer inte med sin hash.",
+  "lobby.failure.setup-check": "Inställningen kunde inte kontrolleras.",
+  "lobby.failure.build-unanswered": "Servern bad om att få kontrollera det här bygget, och inget svar skickades.",
+  "lobby.failure.sign-failed": "Ett meddelande till lobbyn kunde inte signeras.",
+  "export.seedText.description": "Profilens seed som de förbestämda värdena slumpades från.",
+  "export.preRolled.description": "Värdena och världen som appen slumpade fram för profilen. Skrivs av appen.",
+  "lobby.code.placeholder": "XXXX"
 }

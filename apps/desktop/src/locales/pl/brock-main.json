@@ -12,6 +12,11 @@
   "dialog.cancel": "Anuluj",
   "boot.modules": "Uruchamianie modułów",
   "boot.window": "Przywracanie okna",
+  "boot.interface": "Ładowanie interfejsu",
+  "boot.stuck": "Interfejs nic nie przysłał od {seconds} s i chyba się zawiesił",
+  "boot.processGone": "Proces interfejsu zakończył się ({reason})",
+  "boot.notLoaded": "Nie wczytano {url}: {description} ({code})",
+  "boot.interfaceFailed": "Nie udało się wczytać interfejsu: {error}",
   "splash.starting": "Uruchamianie",
   "splash.loading": "Wczytywanie",
   "splash.retry": "Spróbuj ponownie",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} nie powiodło się",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Zezwól na dostęp do folderu",
+  "folder.question": "Zezwolić {name} na odczyt i zapis w folderze {folder}?",
+  "folder.allow": "Zezwól",
+  "folder.deny": "Nie teraz",
+  "storage.export.pickFolder": "Wybierz miejsce na folder eksportu"
 }

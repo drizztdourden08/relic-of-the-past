@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# obiettivo completato} other {# obiettivi completati}}",
   "notice.many.releases": "{count, plural, one {# rilascio o raccolta} other {# rilasci e raccolte}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# morti}}",
-  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}"
+  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}",
+  "lobby.failure.setup-unavailable": "Impossibile recuperare i dati di configurazione.",
+  "lobby.failure.setup-mismatch": "I dati di configurazione non corrispondono al loro hash.",
+  "lobby.failure.setup-check": "Impossibile controllare la configurazione.",
+  "lobby.failure.build-unanswered": "Il server ha chiesto di controllare questa build e non è stata inviata alcuna risposta.",
+  "lobby.failure.sign-failed": "Impossibile firmare un messaggio per la lobby.",
+  "export.seedText.description": "Il seed del profilo da cui sono stati estratti i valori decisi in anticipo.",
+  "export.preRolled.description": "I valori e il mondo che l'app ha estratto per questo profilo. Scritto dall'app.",
+  "lobby.code.placeholder": "XXXX"
 }
