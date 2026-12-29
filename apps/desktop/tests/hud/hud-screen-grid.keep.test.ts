@@ -1,16 +1,23 @@
 /* @layer test @kind test */
 import { describe, expect, it } from 'vitest';
 import { layoutHud, placedById, layoutById, validateLayout } from '@rotp/hud';
-import type { HudLayout, HudNode } from '@rotp/hud';
+import type { HudLayout, HudNode, Rect } from '@rotp/hud';
 
 const VIEW = { w: 398, h: 224 };
 const SCOPE = {
   life_max: 160, life_current: 96, magic_max: 128, magic_current: 64, half_magic: 1,
   armor: 1, arrow_current: 12, arrow_max: 30, bomb_current: 7, bomb_max: 10,
-  key_current: 3, rupee_current: 245, rupee_max: 999, silver_arrows: 1, slot_count: 8,
+  key_current: 3, rupee_current: 245, rupee_max: 999, silver_arrows: 1, slot_count: 8, button_size: 100,
 };
 
 const near = (value: number): number => expect.closeTo(value, 5) as number;
+
+const BLOCK = { scale: 0.68, wide: 49, top: 10, right: 8.2 };
+
+const inBlock = (x: number, y: number, w: number, h: number): Rect => ({
+  x: near(VIEW.w - BLOCK.right - BLOCK.wide * BLOCK.scale + x * BLOCK.scale), y: near(BLOCK.top + y * BLOCK.scale),
+  w: near(w * BLOCK.scale), h: near(h * BLOCK.scale),
+});
 
 describe('the shipped HUD keeps its corners and its button shapes', { tags: ['critical'] }, () => {
   const placed = layoutHud(layoutById('default') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
@@ -20,7 +27,7 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
     expect(rect('screen')).toEqual({ x: 0, y: 0, w: 398, h: 224 });
     expect(rect('vitals')).toEqual({ x: 8, y: 6, w: near(71.111), h: near(21.889) });
     expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(95.788), h: near(11.2) });
-    expect(rect('buttons')).toEqual({ x: 338, y: 13.5, w: 49, h: 105.5 });
+    expect(rect('buttons')).toEqual(inBlock(0, 0, 49, 105.5));
   });
 
   it('keeps the magic bar as wide as ten hearts', () => {
@@ -28,21 +35,21 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
   });
 
   it('keeps the face cluster a diamond, with the item on its button, not a flattened row', () => {
-    expect(rect('controls.face')).toEqual({ x: 342, y: 13.5, w: 45, h: 45 });
-    expect(rect('control#1')).toEqual({ x: 356.5, y: 13.5, w: 16, h: 16 });
-    expect(rect('control#2')).toEqual({ x: 342, y: 28, w: 16, h: 16 });
-    expect(rect('control#3')).toEqual({ x: 371, y: 28, w: 16, h: 16 });
-    expect(rect('control#4')).toEqual({ x: 356.5, y: 42.5, w: 16, h: 16 });
-    expect(rect('control-item#4')).toEqual({ x: near(357.389), y: near(52.989), w: 14.222, h: 14.222 });
-    expect(rect('control-letter#4')).toEqual({ x: near(353.83333), y: near(39.83333), w: near(21.33333), h: near(21.33333) });
+    expect(rect('controls.face')).toEqual(inBlock(4, 0, 45, 45));
+    expect(rect('control#1')).toEqual(inBlock(18.5, 0, 16, 16));
+    expect(rect('control#2')).toEqual(inBlock(4, 14.5, 16, 16));
+    expect(rect('control#3')).toEqual(inBlock(33, 14.5, 16, 16));
+    expect(rect('control#4')).toEqual(inBlock(18.5, 29, 16, 16));
+    expect(rect('control-item#4')).toEqual(inBlock(19.389, 39.489, 14.222, 14.222));
+    expect(rect('control-letter#4')).toEqual(inBlock(15.83333, 26.33333, 21.33333, 21.33333));
     const ids = placed.map((node) => node.id);
     expect(ids.indexOf('control-item#4')).toBeGreaterThan(ids.indexOf('control-letter#4'));
   });
 
   it('puts the d-pad cross right under the face buttons, on the same middle', () => {
-    expect(rect('controls.dpad')).toEqual({ x: 338, y: 70, w: 49, h: 49 });
-    expect(rect('control#5')).toEqual({ x: 354.5, y: 70, w: 16, h: 16 });
-    expect(rect('control#8')).toEqual({ x: 354.5, y: 103, w: 16, h: 16 });
+    expect(rect('controls.dpad')).toEqual(inBlock(0, 56.5, 49, 49));
+    expect(rect('control#5')).toEqual(inBlock(16.5, 56.5, 16, 16));
+    expect(rect('control#8')).toEqual(inBlock(16.5, 89.5, 16, 16));
   });
 });
 
