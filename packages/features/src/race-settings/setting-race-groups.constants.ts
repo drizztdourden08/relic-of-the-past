@@ -23,6 +23,9 @@ const SETTING_RACE_GROUPS = {
   archeryNeedsBow: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
   walkSpeed: 'gameplay',
+  flyingTilesMode: 'gameplay',
+  flyingTileDesign: 'gameplay',
+  flyingTileSet: 'gameplay',
   itemSwitchLR: 'gameplay',
   itemSwitchLRLimit: 'gameplay',
   quietRupees: 'gameplay',
@@ -50,6 +53,7 @@ const SETTING_RACE_GROUPS = {
   jaScreenEdges: 'gameplay',
   jaFallTouch: 'gameplay',
   jaBombRecoil: 'gameplay',
+  oppositeDirections: 'gameplay',
 
   jaFileSelectStyle: 'language',
   langMenuScreens: 'language',

@@ -26,6 +26,7 @@ import { meta as gameGameplayControlsCustomMeta } from '../src/screens/game/game
 import GameGameplayGameplaySettings, { meta as gameGameplayGameplaySettingsMeta } from '../src/screens/game/gameplay/gameplay.settings';
 import GameGameplayHudSettings, { meta as gameGameplayHudSettingsMeta } from '../src/screens/game/gameplay/hud.settings';
 import GameGameplayNotificationsSettings, { meta as gameGameplayNotificationsSettingsMeta } from '../src/screens/game/gameplay/notifications.settings';
+import { meta as gameGameplayTricksCustomMeta } from '../src/screens/game/gameplay/tricks.custom';
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
@@ -70,6 +71,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'gameplay', sections: GameGameplayGameplaySettings, meta: gameGameplayGameplaySettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'hud', sections: GameGameplayHudSettings, meta: gameGameplayHudSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'notifications', sections: GameGameplayNotificationsSettings, meta: gameGameplayNotificationsSettingsMeta },
+  { kind: 'custom', bucket: 'game', group: 'gameplay', id: 'tricks', component: lazyComponent(() => import('../src/screens/game/gameplay/tricks.custom')), meta: gameGameplayTricksCustomMeta },
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },

@@ -1,0 +1,7 @@
+/* @layer renderer-components @kind style */
+.tricks-settings {
+  padding: var(--space-lg);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
