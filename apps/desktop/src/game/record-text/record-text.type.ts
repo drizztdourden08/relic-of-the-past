@@ -1,7 +1,7 @@
 /* @layer renderer-app @kind types */
 import type { LanguageSet, PackNames } from '@rotp/languages';
 
-type RecordKind = 'check' | 'screen' | 'item' | 'place';
+type RecordKind = 'check' | 'screen' | 'item' | 'place' | 'sprite';
 
 type NamedRecord = { readonly id: string; readonly name: string };
 

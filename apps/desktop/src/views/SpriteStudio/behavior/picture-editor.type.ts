@@ -8,7 +8,7 @@ type PictureEditorParams = {
   target: SpriteTargetRecord;
   game: StudioArt;
   replacement: StudioReplacement | undefined;
-  onSave: (replacement: StudioReplacement) => void;
+  onSave: (replacement: StudioReplacement) => Promise<boolean>;
 };
 
 type PictureEditor = ReturnType<typeof usePictureEditor>;

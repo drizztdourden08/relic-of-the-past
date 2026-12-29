@@ -32,6 +32,7 @@ import app_fr_record_checks from '../../src/locales/fr/record-checks.json';
 import app_fr_record_items from '../../src/locales/fr/record-items.json';
 import app_fr_record_places from '../../src/locales/fr/record-places.json';
 import app_fr_record_screens from '../../src/locales/fr/record-screens.json';
+import app_fr_record_sprites from '../../src/locales/fr/record-sprites.json';
 import app_fr_rom_loader from '../../src/locales/fr/rom-loader.json';
 import app_fr_roms from '../../src/locales/fr/roms.json';
 import app_fr_save_fields from '../../src/locales/fr/save-fields.json';
@@ -126,6 +127,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'record-items', kind: 'app', messages: app_fr_record_items },
   { locale: 'fr', namespace: 'record-places', kind: 'app', messages: app_fr_record_places },
   { locale: 'fr', namespace: 'record-screens', kind: 'app', messages: app_fr_record_screens },
+  { locale: 'fr', namespace: 'record-sprites', kind: 'app', messages: app_fr_record_sprites },
   { locale: 'fr', namespace: 'rom-loader', kind: 'app', messages: app_fr_rom_loader },
   { locale: 'fr', namespace: 'roms', kind: 'app', messages: app_fr_roms },
   { locale: 'fr', namespace: 'save-fields', kind: 'app', messages: app_fr_save_fields },

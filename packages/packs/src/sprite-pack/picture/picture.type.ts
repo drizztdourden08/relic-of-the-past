@@ -5,6 +5,8 @@ type PictureLayout = { left: number; top: number; width: number; height: number;
 
 type PicturePoint = { x: number; y: number };
 
+type CellStep = { column: number; row: number };
+
 type PictureHit = { cell: string; index: number };
 
-export type { PictureHit, PictureLayout, PicturePoint, Placement };
+export type { CellStep, PictureHit, PictureLayout, PicturePoint, Placement };
