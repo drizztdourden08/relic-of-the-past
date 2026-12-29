@@ -44,6 +44,8 @@ export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
 export { priceLabelOf } from '../../world/shops/shop-price-native';
+export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
+export type { SellerTermsView } from '../../world/sellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';

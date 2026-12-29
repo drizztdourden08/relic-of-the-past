@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "No boss ever holds a key, a map or a compass.",
   "block.boss-items.preset.hearts": "Heart Containers",
   "block.boss-items.preset.hearts.help": "Every boss leaves its Heart Container, as in the original game.",
-  "block.boss-items.preview": "{way, select, any {{place}: any item.} container {{place}: a Heart Container.} other {{place}: any item, but never {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: any item.} container {{place}: a Heart Container.} other {{place}: any item, but never {kinds}.}}",
+  "block.sellers": "Sellers",
+  "block.sellers.help": "What King Zora and the bottle merchant say about their item, and what they ask for it.",
+  "block.sellers.king-zora": "King Zora",
+  "block.sellers.bottle-merchant": "Bottle merchant",
+  "block.sellers.says": "Before you buy",
+  "block.sellers.says.names": "Names the item",
+  "block.sellers.says.vague": "Says how good it is",
+  "block.sellers.says.silent": "Does not tell",
+  "block.sellers.price": "Price",
+  "block.sellers.rupees": "Rupees",
+  "block.sellers.preset.mystery": "Mystery",
+  "block.sellers.preset.mystery.help": "You only find out what it is after you pay.",
+  "block.sellers.preset.bargain": "Bargain",
+  "block.sellers.preset.bargain.help": "Both ask for 100 Rupees at most.",
+  "block.sellers.preview": "{place}: {says, select, names {names the item} vague {says how good the item is} other {does not tell what it is}}, {price, select, original {original price.} other {{from} to {to} Rupees.}}"
 }

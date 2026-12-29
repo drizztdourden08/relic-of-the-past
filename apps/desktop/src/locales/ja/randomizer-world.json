@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "ボスは カギも マップも コンパスも もたない。",
   "block.boss-items.preset.hearts": "ハートの うつわ",
   "block.boss-items.preset.hearts.help": "オリジナルと おなじく どの ボスも ハートの うつわを 落とす。",
-  "block.boss-items.preview": "{way, select, any {{place}: どの アイテムも ありうる。} container {{place}: ハートの うつわ。} other {{place}: {kinds} いがいの アイテム。}}"
+  "block.boss-items.preview": "{way, select, any {{place}: どの アイテムも ありうる。} container {{place}: ハートの うつわ。} other {{place}: {kinds} いがいの アイテム。}}",
+  "block.sellers": "うりて",
+  "block.sellers.help": "キングゾーラと あきびん商人が アイテムについて 話すことと そのねだん。",
+  "block.sellers.king-zora": "キングゾーラ",
+  "block.sellers.bottle-merchant": "あきびん商人",
+  "block.sellers.says": "買う前に",
+  "block.sellers.says.names": "名前を言う",
+  "block.sellers.says.vague": "良さだけ言う",
+  "block.sellers.says.silent": "何も言わない",
+  "block.sellers.price": "ねだん",
+  "block.sellers.rupees": "ルピー",
+  "block.sellers.preset.mystery": "ひみつ",
+  "block.sellers.preset.mystery.help": "お金を はらうまで 何か わからない。",
+  "block.sellers.preset.bargain": "お買い得",
+  "block.sellers.preset.bargain.help": "どちらも 100ルピー までで 買える。",
+  "block.sellers.preview": "{place}: {says, select, names {名前を言う} vague {良さだけ言う} other {何も言わない}}、 {price, select, original {もとの ねだん。} other {{from}から {to}ルピー。}}"
 }

@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Żaden boss nie ma klucza, mapy ani kompasu.",
   "block.boss-items.preset.hearts": "Pojemniki serca",
   "block.boss-items.preset.hearts.help": "Każdy boss zostawia pojemnik serca, jak w oryginale.",
-  "block.boss-items.preview": "{way, select, any {{place}: dowolny przedmiot.} container {{place}: pojemnik serca.} other {{place}: dowolny przedmiot, ale nigdy {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: dowolny przedmiot.} container {{place}: pojemnik serca.} other {{place}: dowolny przedmiot, ale nigdy {kinds}.}}",
+  "block.sellers": "Sprzedawcy",
+  "block.sellers.help": "Co król Zora i sprzedawca butelek mówią o swoim przedmiocie i ile za niego chcą.",
+  "block.sellers.king-zora": "Król Zora",
+  "block.sellers.bottle-merchant": "Sprzedawca butelek",
+  "block.sellers.says": "Przed zakupem",
+  "block.sellers.says.names": "Nazywa przedmiot",
+  "block.sellers.says.vague": "Mówi, jak jest dobry",
+  "block.sellers.says.silent": "Nic nie mówi",
+  "block.sellers.price": "Cena",
+  "block.sellers.rupees": "Rupie",
+  "block.sellers.preset.mystery": "Tajemnica",
+  "block.sellers.preset.mystery.help": "Dowiesz się, co to jest, dopiero po zapłaceniu.",
+  "block.sellers.preset.bargain": "Okazja",
+  "block.sellers.preset.bargain.help": "Obaj chcą najwyżej 100 rupii.",
+  "block.sellers.preview": "{place}: {says, select, names {nazywa przedmiot} vague {mówi, jak jest dobry} other {nic nie mówi}}, {price, select, original {cena oryginalna.} other {od {from} do {to} rupii.}}"
 }

@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Aucun boss ne garde de clé, de carte ni de boussole.",
   "block.boss-items.preset.hearts": "Réceptacles de cœur",
   "block.boss-items.preset.hearts.help": "Chaque boss laisse son réceptacle de cœur, comme dans l'original.",
-  "block.boss-items.preview": "{way, select, any {{place} : n'importe quel objet.} container {{place} : un réceptacle de cœur.} other {{place} : n'importe quel objet, mais jamais {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place} : n'importe quel objet.} container {{place} : un réceptacle de cœur.} other {{place} : n'importe quel objet, mais jamais {kinds}.}}",
+  "block.sellers": "Vendeurs",
+  "block.sellers.help": "Ce que le roi Zora et le marchand de flacons disent de leur objet, et ce qu'ils demandent.",
+  "block.sellers.king-zora": "Roi Zora",
+  "block.sellers.bottle-merchant": "Marchand de flacons",
+  "block.sellers.says": "Avant l'achat",
+  "block.sellers.says.names": "Nomme l'objet",
+  "block.sellers.says.vague": "Dit ce qu'il vaut",
+  "block.sellers.says.silent": "Ne dit rien",
+  "block.sellers.price": "Prix",
+  "block.sellers.rupees": "Rubis",
+  "block.sellers.preset.mystery": "Mystère",
+  "block.sellers.preset.mystery.help": "Tu ne découvres l'objet qu'après avoir payé.",
+  "block.sellers.preset.bargain": "Bonne affaire",
+  "block.sellers.preset.bargain.help": "Les deux demandent au plus 100 rubis.",
+  "block.sellers.preview": "{place} : {says, select, names {nomme l''objet} vague {dit ce qu''il vaut} other {ne dit rien}}, {price, select, original {prix d''origine.} other {de {from} à {to} rubis.}}"
 }

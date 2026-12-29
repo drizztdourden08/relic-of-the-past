@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Nessun boss ha mai una chiave, una mappa o una bussola.",
   "block.boss-items.preset.hearts": "Portacuori",
   "block.boss-items.preset.hearts.help": "Ogni boss lascia il suo portacuori, come nell'originale.",
-  "block.boss-items.preview": "{way, select, any {{place}: qualsiasi oggetto.} container {{place}: un portacuori.} other {{place}: qualsiasi oggetto, ma mai {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: qualsiasi oggetto.} container {{place}: un portacuori.} other {{place}: qualsiasi oggetto, ma mai {kinds}.}}",
+  "block.sellers": "Venditori",
+  "block.sellers.help": "Cosa dicono re Zora e il venditore di bottiglie del loro oggetto, e quanto chiedono.",
+  "block.sellers.king-zora": "Re Zora",
+  "block.sellers.bottle-merchant": "Venditore di bottiglie",
+  "block.sellers.says": "Prima dell'acquisto",
+  "block.sellers.says.names": "Nomina l'oggetto",
+  "block.sellers.says.vague": "Dice quanto è utile",
+  "block.sellers.says.silent": "Non dice nulla",
+  "block.sellers.price": "Prezzo",
+  "block.sellers.rupees": "Rupie",
+  "block.sellers.preset.mystery": "Mistero",
+  "block.sellers.preset.mystery.help": "Scopri cos'è solo dopo aver pagato.",
+  "block.sellers.preset.bargain": "Affare",
+  "block.sellers.preset.bargain.help": "Entrambi chiedono al massimo 100 rupie.",
+  "block.sellers.preview": "{place}: {says, select, names {nomina l''oggetto} vague {dice quanto è utile} other {non dice nulla}}, {price, select, original {prezzo originale.} other {da {from} a {to} rupie.}}"
 }

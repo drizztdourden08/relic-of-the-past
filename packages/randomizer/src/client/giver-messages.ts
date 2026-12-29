@@ -6,6 +6,8 @@ import { GIVER_LINES, giverLineOf } from '../receipt-text/giver-lines';
 import { ownedItemText, placedItemText } from '../receipt-text/hint-lines';
 import type { HintLineSources } from '../receipt-text/hint-lines';
 import { ENGLISH_VOICE } from '../receipt-text/receipt-voice';
+import { sellerItemText } from '../receipt-text/seller-words';
+import { SELLER_PLACES } from '../world/sellers';
 import type { Placement } from '../world/fill/placement.type';
 import type { LocationKey } from '../world/location-key';
 import { checkIdOfLocation } from '../world/location-record';
@@ -24,6 +26,9 @@ const givesAnotherItem = (location: LocationKey, placement: Placement, flags: Sc
   return others.length > 0 || only !== item;
 };
 
+const vanillaPriceOf = (location: LocationKey): number =>
+  SELLER_PLACES.find((seller) => seller.location === location)?.price ?? 0;
+
 const itemTextAt = (location: LocationKey, sources: HintLineSources, foreignItemOf?: ForeignItemOf): string => {
   const item = sources.items[location];
   if (item === undefined || !isForeignItem(item)) return placedItemText(location, sources);
@@ -36,9 +41,13 @@ const appendGiverLines = (placement: Placement, lines: ReceiptLine[], receiptSou
   const flags = scopeFlagsOfStats(placement.stats);
   const sources: HintLineSources = { items: placement.locations, voice, shownPlayerOf };
   return GIVER_LINES
-    .filter(({ location }) => givesAnotherItem(location, placement, flags))
-    .map(({ messageId, location, says, room }) => {
-      lines.push(giverLineOf(says, itemTextAt(location, sources, foreignItemOf), voice));
+    .filter(({ location, beforeSale }) => givesAnotherItem(location, placement, flags)
+      || (beforeSale === true && placement.sellers?.[location] !== undefined))
+    .map(({ messageId, location, says, room, beforeSale }) => {
+      const terms = placement.sellers?.[location];
+      const name = itemTextAt(location, sources, foreignItemOf);
+      const told = beforeSale === true ? sellerItemText(terms?.says ?? 'names', placement.locations[location], name, voice) : name;
+      lines.push(giverLineOf(says, told, terms?.price ?? vanillaPriceOf(location), voice));
       return { vanillaId: messageId, index: lines.length - 1, room };
     });
 };

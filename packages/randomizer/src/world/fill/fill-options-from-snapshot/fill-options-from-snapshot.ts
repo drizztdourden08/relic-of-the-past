@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { medallionsOfSeed } from '../../medallions';
+import { sellerTermsOfSeed } from '../../sellers';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -14,6 +15,7 @@ const fillOptionsFromSnapshot = (
   deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
   deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
   medallions: medallionsOfSeed(seed, snapshot.values),
+  sellers: sellerTermsOfSeed(seed, snapshot.values),
   ...pickers,
 });
 

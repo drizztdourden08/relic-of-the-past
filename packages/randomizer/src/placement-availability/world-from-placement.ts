@@ -37,6 +37,7 @@ const worldFromPlacement = (
     accessibility: stats.accessibility,
     fourSwordPalace: placement.fourSwordPalace === true,
     medallions: placement.medallions,
+    ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {

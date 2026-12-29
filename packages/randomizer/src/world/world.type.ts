@@ -7,6 +7,7 @@ import type { WorldDungeon, WorldEvent, WorldLocation, Region } from './region.t
 import type { ItemKey } from './item-ids';
 import type { LocationKey } from './location-key.type';
 import type { BossSpots } from './boss-spots/boss-spots.type';
+import type { SellerTermsView } from './sellers';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
@@ -57,6 +58,7 @@ interface WorldOptions {
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;
   bossSpots?: BossSpots;
+  sellers?: SellerTermsView;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
 }

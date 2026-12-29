@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Geen enkele baas heeft een sleutel, kaart of kompas.",
   "block.boss-items.preset.hearts": "Hartcontainers",
   "block.boss-items.preset.hearts.help": "Elke baas laat zijn hartcontainer achter, zoals in het origineel.",
-  "block.boss-items.preview": "{way, select, any {{place}: elk voorwerp.} container {{place}: een hartcontainer.} other {{place}: elk voorwerp, maar nooit {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: elk voorwerp.} container {{place}: een hartcontainer.} other {{place}: elk voorwerp, maar nooit {kinds}.}}",
+  "block.sellers": "Verkopers",
+  "block.sellers.help": "Wat koning Zora en de flessenverkoper over hun voorwerp zeggen, en wat ze ervoor vragen.",
+  "block.sellers.king-zora": "Koning Zora",
+  "block.sellers.bottle-merchant": "Flessenverkoper",
+  "block.sellers.says": "Voor de koop",
+  "block.sellers.says.names": "Noemt het voorwerp",
+  "block.sellers.says.vague": "Zegt hoe goed het is",
+  "block.sellers.says.silent": "Zegt niets",
+  "block.sellers.price": "Prijs",
+  "block.sellers.rupees": "Rupees",
+  "block.sellers.preset.mystery": "Mysterie",
+  "block.sellers.preset.mystery.help": "Je ontdekt pas wat het is nadat je betaald hebt.",
+  "block.sellers.preset.bargain": "Koopje",
+  "block.sellers.preset.bargain.help": "Allebei vragen ze hooguit 100 Rupees.",
+  "block.sellers.preview": "{place}: {says, select, names {noemt het voorwerp} vague {zegt hoe goed het is} other {zegt niets}}, {price, select, original {originele prijs.} other {{from} tot {to} Rupees.}}"
 }

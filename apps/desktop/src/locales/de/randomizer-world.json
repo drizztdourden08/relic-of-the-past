@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Kein Boss hält je einen Schlüssel, eine Karte oder einen Kompass.",
   "block.boss-items.preset.hearts": "Herzcontainer",
   "block.boss-items.preset.hearts.help": "Jeder Boss hinterlässt seinen Herzcontainer, wie im Original.",
-  "block.boss-items.preview": "{way, select, any {{place}: jeder Gegenstand.} container {{place}: ein Herzcontainer.} other {{place}: jeder Gegenstand, aber nie {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: jeder Gegenstand.} container {{place}: ein Herzcontainer.} other {{place}: jeder Gegenstand, aber nie {kinds}.}}",
+  "block.sellers": "Verkäufer",
+  "block.sellers.help": "Was König Zora und der Flaschenhändler über ihren Gegenstand sagen und was sie dafür verlangen.",
+  "block.sellers.king-zora": "König Zora",
+  "block.sellers.bottle-merchant": "Flaschenhändler",
+  "block.sellers.says": "Vor dem Kauf",
+  "block.sellers.says.names": "Nennt den Gegenstand",
+  "block.sellers.says.vague": "Sagt, wie gut er ist",
+  "block.sellers.says.silent": "Verrät nichts",
+  "block.sellers.price": "Preis",
+  "block.sellers.rupees": "Rubine",
+  "block.sellers.preset.mystery": "Geheimnis",
+  "block.sellers.preset.mystery.help": "Was es ist, erfährst du erst nach dem Bezahlen.",
+  "block.sellers.preset.bargain": "Schnäppchen",
+  "block.sellers.preset.bargain.help": "Beide verlangen höchstens 100 Rubine.",
+  "block.sellers.preview": "{place}: {says, select, names {nennt den Gegenstand} vague {sagt, wie gut er ist} other {verrät nichts}}, {price, select, original {Originalpreis.} other {{from} bis {to} Rubine.}}"
 }

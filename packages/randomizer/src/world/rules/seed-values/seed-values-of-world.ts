@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { writeShopPrices } from './write-shop-prices';
 import { writePondPrices } from './write-pond-prices';
+import { writeSellerPrices } from './write-seller-prices';
 import { writePondDemands } from './write-pond-demands';
 import type { World } from '../../world.type';
 import type { SeedTable } from '../rules.type';
@@ -8,6 +9,7 @@ import type { SeedTable } from '../rules.type';
 const seedValuesOfWorld = (world: World): SeedTable => {
   const table: SeedTable = new Map();
   writeShopPrices(world, table);
+  writeSellerPrices(world, table);
   writePondPrices(world, table);
   writePondDemands(world, table);
   return table;

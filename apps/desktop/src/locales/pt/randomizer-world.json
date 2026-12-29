@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Nenhum chefe guarda uma chave, um mapa ou uma bússola.",
   "block.boss-items.preset.hearts": "Recipientes de coração",
   "block.boss-items.preset.hearts.help": "Cada chefe deixa o seu recipiente de coração, como no original.",
-  "block.boss-items.preview": "{way, select, any {{place}: qualquer item.} container {{place}: um recipiente de coração.} other {{place}: qualquer item, mas nunca {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: qualquer item.} container {{place}: um recipiente de coração.} other {{place}: qualquer item, mas nunca {kinds}.}}",
+  "block.sellers": "Vendedores",
+  "block.sellers.help": "O que o rei Zora e o vendedor de garrafas dizem do item deles e quanto pedem por ele.",
+  "block.sellers.king-zora": "Rei Zora",
+  "block.sellers.bottle-merchant": "Vendedor de garrafas",
+  "block.sellers.says": "Antes da compra",
+  "block.sellers.says.names": "Diz o nome do item",
+  "block.sellers.says.vague": "Diz o quanto é bom",
+  "block.sellers.says.silent": "Não diz nada",
+  "block.sellers.price": "Preço",
+  "block.sellers.rupees": "Rupias",
+  "block.sellers.preset.mystery": "Mistério",
+  "block.sellers.preset.mystery.help": "Você só descobre o que é depois de pagar.",
+  "block.sellers.preset.bargain": "Pechincha",
+  "block.sellers.preset.bargain.help": "Os dois pedem no máximo 100 rupias.",
+  "block.sellers.preview": "{place}: {says, select, names {diz o nome do item} vague {diz o quanto é bom} other {não diz nada}}, {price, select, original {preço original.} other {de {from} a {to} rupias.}}"
 }

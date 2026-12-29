@@ -15,9 +15,9 @@ const FRENCH_GIVERS: GiverTexts = {
     no: 'Je passais par là',
   },
   zoraPrice: {
-    ask: ['Ouah ha ha! Ici, rien n\'est gratuit. Pour 500 Rubis: {item}.', 'Pour 500 Rubis: {item}.'],
+    ask: ['Ouah ha ha! Ici, rien n\'est gratuit. Pour {price} Rubis: {item}.', 'Pour {price} Rubis: {item}.'],
     prompt: ['Que fais-tu?'],
-    yes: 'Payer 500 Rubis',
+    yes: 'Payer {price} Rubis',
     no: 'Renoncer',
   },
   zoraSells: [
@@ -38,7 +38,7 @@ const FRENCH_GIVERS: GiverTexts = {
   stumpy: [['Alors je te donne ceci: {item}. Bonne chance!', 'C\'est pour toi: {item}.']],
   mazeRace: [['Tu es qualifié! Bravo! Voici ta récompense: {item}!', 'Bravo! C\'est à toi: {item}!']],
   merchantOffers: {
-    ask: ['Approchez! En vente au tout petit prix de 100 Rubis: {item}!', 'Pour 100 Rubis: {item}!'],
+    ask: ['Approchez! En vente au tout petit prix de {price} Rubis: {item}!', 'Pour {price} Rubis: {item}!'],
     prompt: ['Ça t\'intéresse?'],
     yes: 'Je le prends',
     no: 'Pas besoin',

@@ -243,5 +243,20 @@
   "block.boss-items.preset.none.help": "Ningún jefe guarda una llave, un mapa ni una brújula.",
   "block.boss-items.preset.hearts": "Contenedores de corazón",
   "block.boss-items.preset.hearts.help": "Cada jefe deja su contenedor de corazón, como en el original.",
-  "block.boss-items.preview": "{way, select, any {{place}: cualquier objeto.} container {{place}: un contenedor de corazón.} other {{place}: cualquier objeto, pero nunca {kinds}.}}"
+  "block.boss-items.preview": "{way, select, any {{place}: cualquier objeto.} container {{place}: un contenedor de corazón.} other {{place}: cualquier objeto, pero nunca {kinds}.}}",
+  "block.sellers": "Vendedores",
+  "block.sellers.help": "Lo que el rey Zora y el vendedor de botellas dicen de su objeto y lo que piden por él.",
+  "block.sellers.king-zora": "Rey Zora",
+  "block.sellers.bottle-merchant": "Vendedor de botellas",
+  "block.sellers.says": "Antes de comprar",
+  "block.sellers.says.names": "Nombra el objeto",
+  "block.sellers.says.vague": "Dice lo bueno que es",
+  "block.sellers.says.silent": "No dice nada",
+  "block.sellers.price": "Precio",
+  "block.sellers.rupees": "Rupias",
+  "block.sellers.preset.mystery": "Misterio",
+  "block.sellers.preset.mystery.help": "Solo descubres qué es después de pagar.",
+  "block.sellers.preset.bargain": "Ganga",
+  "block.sellers.preset.bargain.help": "Ambos piden 100 rupias como mucho.",
+  "block.sellers.preview": "{place}: {says, select, names {nombra el objeto} vague {dice lo bueno que es} other {no dice nada}}, {price, select, original {precio original.} other {de {from} a {to} rupias.}}"
 }
