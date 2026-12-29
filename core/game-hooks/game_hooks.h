@@ -607,6 +607,9 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── The digging game's odds and number of digs (digging_game.c) ───
 #include "digging_game.h"
 
+// The patterns of the rooms with flying floor tiles.
+#include "flying_tiles.h"
+
 // ─── Sprite packs: a cast member drawn with a pack's own cells and colors (sprite_replace.c) ───
 #include "sprite_replace.h"
 
