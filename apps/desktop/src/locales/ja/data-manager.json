@@ -494,5 +494,6 @@
   "lobby.seats-free": "{total}席中{free}席空き",
   "option-tabs.presets": "プリセット",
   "option-tabs.preset-start": "この項目の初期値です。",
-  "option-tabs.minigames": "ミニゲーム"
+  "option-tabs.minigames": "ミニゲーム",
+  "option-tabs.tricks": "テクニック"
 }

@@ -51,6 +51,7 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
+  tricks?: readonly string[];
   minigames?: MinigameWorld;
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];

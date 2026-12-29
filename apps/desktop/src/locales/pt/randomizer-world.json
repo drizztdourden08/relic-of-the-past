@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "Você começa com todas as chaves pequenas.",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: chaves pequenas uma a uma.} some {{place}: {count, plural, one {# chave pequena} other {# chaves pequenas}} no início, o resto uma a uma.} all {{place}: todas as chaves pequenas no início.} other {{place}: um molho de chaves para todas as fechaduras pequenas.}}",
   "block.dungeon-keys.preview.skeleton": "Em algum lugar há uma chave mestra para todas as fechaduras pequenas.",
-  "block.dungeon-keys.preview.big-skeleton": "Em algum lugar há uma chave mestra grande para todas as fechaduras grandes."
+  "block.dungeon-keys.preview.big-skeleton": "Em algum lugar há uma chave mestra grande para todas as fechaduras grandes.",
+  "block.tricks": "Truques",
+  "block.tricks.help": "A seed pode pedir estes truques. Cada lugar foi jogado neste jogo e funciona.",
+  "block.tricks.small": "Truques pequenos",
+  "block.tricks.small.help": "Atravesse um buraco pelo ar com as botas ou uma bomba.",
+  "block.tricks.overworld": "Através de penhascos",
+  "block.tricks.overworld.help": "Corra contra um penhasco ao ar livre e saia em uma beirada.",
+  "block.tricks.which": "Podem ser pedidos",
+  "block.tricks.preset.small": "Truques pequenos",
+  "block.tricks.preset.small.help": "Só atravessar buracos com as botas ou uma bomba.",
+  "block.tricks.preset.all": "Todos os truques",
+  "block.tricks.preset.all.help": "A seed pode pedir todos.",
+  "block.tricks.preview.none": "Nenhum truque é necessário.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Fica desligado com esta seed, porque remove um truque: {fixes}.",
+  "block.tricks.preview.on": "Ligado com esta seed, porque um truque precisa: {switches}.",
+  "block.tricks.preview.safe": "Original seguro não é possível com truques, então fica desligado nesta seed.",
+  "block.tricks.problem.none": "Marque pelo menos um truque ou desligue o grupo."
 }

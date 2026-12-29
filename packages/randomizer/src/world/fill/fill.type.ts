@@ -62,6 +62,7 @@ interface SnapshotFillFlags {
   dungeonItems: DungeonItemSetting;
   accessibility: AccessibilityMode;
   fourSwordPalace: boolean;
+  tricks: readonly string[] | undefined;
 }
 
 type FillPickers = Pick<FillWorldOptions, 'pickBottle' | 'pickWeapon' | 'pickFiller'>;

@@ -118,5 +118,6 @@
   "presets.add.other-part": "Deze preset hoort bij een ander deel van de opties.",
   "presets.preset": "Preset",
   "presets.own-setting": "Je eigen instelling",
-  "presets.more": "Presetacties"
+  "presets.more": "Presetacties",
+  "tracker.trick.title": "Alleen open met een truc: {tricks}"
 }

@@ -244,5 +244,6 @@
   "minigame.name.kakariko": "宝箱ゲーム（カカリコ村）",
   "minigame.name.lost-woods": "宝箱ゲーム（迷いの森）",
   "minigame.name.digging": "穴掘りゲーム",
-  "minigame.name.archery": "弓矢ゲーム"
+  "minigame.name.archery": "弓矢ゲーム",
+  "group.tricks": "テクニック"
 }

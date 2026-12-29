@@ -494,5 +494,6 @@
   "lobby.seats-free": "{free} av {total} platser lediga",
   "option-tabs.presets": "Förval",
   "option-tabs.preset-start": "Startvärdena för den här delen.",
-  "option-tabs.minigames": "Minispel"
+  "option-tabs.minigames": "Minispel",
+  "option-tabs.tricks": "Trick"
 }

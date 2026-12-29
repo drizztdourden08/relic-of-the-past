@@ -52,6 +52,7 @@ export type { SellerTermsView } from '../../world/sellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';
+export { LOGIC_TRICKS, trickNamesLine, tricksOf } from '../../world/tricks';
 export { SETTING_BLOCKS, SETTING_BLOCK_KEYS } from '../../world/setting-blocks';
 export { SHARED_PLACE, balancedShares, fieldValueIs, isSameSetting, settingKeysOf, settingOfPlace, settingOfPreset, settingOfValues, valuesOfSetting } from '../../world/setting-pattern';
 export type { BlockSetting, FieldValue, FieldValues, NumberField, RangeField, SettingBlock, SettingField, SettingFields } from '../../world/setting-pattern';

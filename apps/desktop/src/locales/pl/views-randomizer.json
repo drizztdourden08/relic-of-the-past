@@ -118,5 +118,6 @@
   "presets.add.other-part": "Ten preset dotyczy innej części opcji.",
   "presets.preset": "Preset",
   "presets.own-setting": "Własne ustawienie",
-  "presets.more": "Działania presetów"
+  "presets.more": "Działania presetów",
+  "tracker.trick.title": "Otwarte tylko dzięki sztuczce: {tricks}"
 }

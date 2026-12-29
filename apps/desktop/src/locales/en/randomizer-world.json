@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "You begin with every small key.",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: small keys one by one.} some {{place}: {count, plural, one {# small key} other {# small keys}} at the start, the rest one by one.} all {{place}: all small keys at the start.} other {{place}: one Key Ring for all small locks.}}",
   "block.dungeon-keys.preview.skeleton": "A Skeleton Key for every small lock hides somewhere.",
-  "block.dungeon-keys.preview.big-skeleton": "A Big Skeleton Key for every big lock hides somewhere."
+  "block.dungeon-keys.preview.big-skeleton": "A Big Skeleton Key for every big lock hides somewhere.",
+  "block.tricks": "Tricks",
+  "block.tricks.help": "The seed may ask you to use these tricks. Each place was played back in this game and works.",
+  "block.tricks.small": "Small tricks",
+  "block.tricks.small.help": "Cross a pit in the air with the boots or a bomb.",
+  "block.tricks.overworld": "Clips through cliffs",
+  "block.tricks.overworld.help": "Dash into a cliff outdoors and come out on a ledge.",
+  "block.tricks.which": "May be asked for",
+  "block.tricks.preset.small": "Small tricks",
+  "block.tricks.preset.small.help": "Only crossing pits with the boots or a bomb.",
+  "block.tricks.preset.all": "Every trick",
+  "block.tricks.preset.all.help": "The seed may ask for all of them.",
+  "block.tricks.preview.none": "No tricks are needed.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Stays off with this seed, because it removes a trick: {fixes}.",
+  "block.tricks.preview.on": "Turned on with this seed, because a trick needs it: {switches}.",
+  "block.tricks.preview.safe": "Vanilla Safe is not possible with tricks, so it is off for this seed.",
+  "block.tricks.problem.none": "Tick at least one trick, or turn the group off."
 }

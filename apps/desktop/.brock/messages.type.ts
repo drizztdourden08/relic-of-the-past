@@ -3504,6 +3504,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:option-tabs.presets': Record<never, never>;
     'data-manager:option-tabs.preset-start': Record<never, never>;
     'data-manager:option-tabs.minigames': Record<never, never>;
+    'data-manager:option-tabs.tricks': Record<never, never>;
     'errors:rom.usRequired': Record<never, never>;
     'errors:rom.fontMissing': { languages: readonly string[] };
     'errors:rom.notFound': { file: string | number };
@@ -6545,6 +6546,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.show-floor.note': Record<never, never>;
     'hud:schema.action.step-zoom': Record<never, never>;
     'hud:schema.action.step-zoom.note': Record<never, never>;
+    'hud:schema.action.set-pin': Record<never, never>;
+    'hud:schema.action.set-pin.note': Record<never, never>;
+    'hud:schema.action.other-world': Record<never, never>;
+    'hud:schema.action.other-world.note': Record<never, never>;
     'hud:text.floor-name.note': Record<never, never>;
     'hud:variable.map-left.note': Record<never, never>;
     'hud:variable.map-top.note': Record<never, never>;
@@ -6559,6 +6564,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.stairs-down.note': Record<never, never>;
     'hud:variable.map-ready.note': Record<never, never>;
     'hud:variable.world-ready.note': Record<never, never>;
+    'hud:variable.world-cursor.note': Record<never, never>;
+    'hud:variable.other-world.note': Record<never, never>;
     'hud:variable.map-x.note': Record<never, never>;
     'hud:variable.map-y.note': Record<never, never>;
     'hud:variable.map-width.note': Record<never, never>;
@@ -8196,6 +8203,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:minigame.name.lost-woods': Record<never, never>;
     'randomizer-rotp:minigame.name.digging': Record<never, never>;
     'randomizer-rotp:minigame.name.archery': Record<never, never>;
+    'randomizer-rotp:group.tricks': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
@@ -8580,6 +8588,23 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.dungeon-keys.preview': { place: string | number; count: number; way: 'keys' | 'some' | 'all' | (string & {}) };
     'randomizer-world:block.dungeon-keys.preview.skeleton': Record<never, never>;
     'randomizer-world:block.dungeon-keys.preview.big-skeleton': Record<never, never>;
+    'randomizer-world:block.tricks': Record<never, never>;
+    'randomizer-world:block.tricks.help': Record<never, never>;
+    'randomizer-world:block.tricks.small': Record<never, never>;
+    'randomizer-world:block.tricks.small.help': Record<never, never>;
+    'randomizer-world:block.tricks.overworld': Record<never, never>;
+    'randomizer-world:block.tricks.overworld.help': Record<never, never>;
+    'randomizer-world:block.tricks.which': Record<never, never>;
+    'randomizer-world:block.tricks.preset.small': Record<never, never>;
+    'randomizer-world:block.tricks.preset.small.help': Record<never, never>;
+    'randomizer-world:block.tricks.preset.all': Record<never, never>;
+    'randomizer-world:block.tricks.preset.all.help': Record<never, never>;
+    'randomizer-world:block.tricks.preview.none': Record<never, never>;
+    'randomizer-world:block.tricks.preview.trick': { trick: string | number; places: string | number };
+    'randomizer-world:block.tricks.preview.off': { fixes: string | number };
+    'randomizer-world:block.tricks.preview.on': { switches: string | number };
+    'randomizer-world:block.tricks.preview.safe': Record<never, never>;
+    'randomizer-world:block.tricks.problem.none': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;
@@ -13433,6 +13458,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:presets.preset': Record<never, never>;
     'views-randomizer:presets.own-setting': Record<never, never>;
     'views-randomizer:presets.more': Record<never, never>;
+    'views-randomizer:tracker.trick.title': { tricks: string | number };
     'views-shadow-editor:tool.select': Record<never, never>;
     'views-shadow-editor:tool.shape': Record<never, never>;
     'views-shadow-editor:tool.draw': Record<never, never>;

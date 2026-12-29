@@ -244,5 +244,6 @@
   "minigame.name.kakariko": "Jeu des coffres, Cocorico",
   "minigame.name.lost-woods": "Jeu des coffres, Bois perdus",
   "minigame.name.digging": "Jeu de creusage",
-  "minigame.name.archery": "Tir à l'arc"
+  "minigame.name.archery": "Tir à l'arc",
+  "group.tricks": "Astuces"
 }

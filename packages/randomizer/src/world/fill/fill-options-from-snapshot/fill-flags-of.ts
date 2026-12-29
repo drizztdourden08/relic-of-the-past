@@ -19,6 +19,7 @@ import { storyGatesFromSnapshot } from '../../story-gates/story-gate-from-snapsh
 import { dungeonKeysOf } from '../../dungeon-keys';
 import { bossSpotsOf } from '../../boss-spots/boss-spots-of';
 import { fourSwordPalaceOf } from '../../four-sword-palace';
+import { tricksOf } from '../../tricks';
 import { POND_SLOTS_FOLLOW_MODE_FROM_SNAPSHOT } from '../fill.constants';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
 import type { SnapshotFillFlags } from '../fill.type';
@@ -47,6 +48,7 @@ const fillFlagsOf = (snapshot: RandomizerOptionsSnapshot, shopSeed = ''): Snapsh
     fourSwordPalace: fourSwordPalaceOf(snapshot.values),
     dungeonKeys: dungeonKeysOf(snapshot.values),
     bossSpots: bossSpotsOf(snapshot.values),
+    tricks: tricksOf(snapshot.values),
   };
 };
 

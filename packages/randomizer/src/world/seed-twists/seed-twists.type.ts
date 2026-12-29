@@ -8,6 +8,7 @@ interface SeedTwists {
   minigames?: MinigameSettings;
   hideMedallionSigns?: boolean;
   sellers?: SellerTermsView;
+  tricks?: readonly string[];
 }
 
 export type { SeedTwists };

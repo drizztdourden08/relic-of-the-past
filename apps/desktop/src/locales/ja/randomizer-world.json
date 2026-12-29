@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "小さなカギを ぜんぶ もって はじまる。",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: 小さなカギが 一つずつ。} some {{place}: さいしょに 小さなカギ {count, plural, other {#こ}}、 のこりは 一つずつ。} all {{place}: さいしょから 小さなカギ ぜんぶ。} other {{place}: カギたば 一つで 小さな じょう ぜんぶ。}}",
   "block.dungeon-keys.preview.skeleton": "小さな じょう ぜんぶの ガイコツのカギが どこかに ある。",
-  "block.dungeon-keys.preview.big-skeleton": "大きな じょう ぜんぶの 大きな ガイコツのカギが どこかに ある。"
+  "block.dungeon-keys.preview.big-skeleton": "大きな じょう ぜんぶの 大きな ガイコツのカギが どこかに ある。",
+  "block.tricks": "テクニック",
+  "block.tricks.help": "シードがこれらのテクニックを求めることがあります。どの場所もこのゲームで再生して確かめました。",
+  "block.tricks.small": "小さなテクニック",
+  "block.tricks.small.help": "ブーツや爆弾で穴の上を渡ります。",
+  "block.tricks.overworld": "崖抜け",
+  "block.tricks.overworld.help": "屋外の崖にダッシュで入り込み、岩棚に出ます。",
+  "block.tricks.which": "求められるもの",
+  "block.tricks.preset.small": "小さなテクニック",
+  "block.tricks.preset.small.help": "ブーツや爆弾で穴を渡るものだけ。",
+  "block.tricks.preset.all": "すべてのテクニック",
+  "block.tricks.preset.all.help": "シードがすべてを求めることがあります。",
+  "block.tricks.preview.none": "テクニックは必要ありません。",
+  "block.tricks.preview.trick": "{trick}：{places}。",
+  "block.tricks.preview.off": "テクニックが使えなくなるため、このシードではオフのままです：{fixes}。",
+  "block.tricks.preview.on": "テクニックに必要なため、このシードではオンになります：{switches}。",
+  "block.tricks.preview.safe": "オリジナルセーフはテクニックと同時に使えないため、このシードではオフになります。",
+  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。"
 }

@@ -118,5 +118,6 @@
   "presets.add.other-part": "Det här förvalet gäller en annan del av alternativen.",
   "presets.preset": "Förval",
   "presets.own-setting": "Din egen inställning",
-  "presets.more": "Förvalsåtgärder"
+  "presets.more": "Förvalsåtgärder",
+  "tracker.trick.title": "Bara öppen med ett trick: {tricks}"
 }

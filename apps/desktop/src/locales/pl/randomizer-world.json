@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "Zaczynasz ze wszystkimi małymi kluczami.",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: małe klucze pojedynczo.} some {{place}: {count, plural, one {# mały klucz} few {# małe klucze} many {# małych kluczy} other {# małego klucza}} na początku, reszta pojedynczo.} all {{place}: wszystkie małe klucze na początku.} other {{place}: jeden pęk kluczy do wszystkich małych zamków.}}",
   "block.dungeon-keys.preview.skeleton": "Gdzieś jest ukryty klucz szkieletowy do wszystkich małych zamków.",
-  "block.dungeon-keys.preview.big-skeleton": "Gdzieś jest ukryty duży klucz szkieletowy do wszystkich dużych zamków."
+  "block.dungeon-keys.preview.big-skeleton": "Gdzieś jest ukryty duży klucz szkieletowy do wszystkich dużych zamków.",
+  "block.tricks": "Sztuczki",
+  "block.tricks.help": "Seed może wymagać tych sztuczek. Każde miejsce rozegrano w tej grze i działa.",
+  "block.tricks.small": "Małe sztuczki",
+  "block.tricks.small.help": "Przejdź nad dziurą dzięki butom albo bombie.",
+  "block.tricks.overworld": "Przez klify",
+  "block.tricks.overworld.help": "Wbiegnij w klif na zewnątrz i wyjdź na półce.",
+  "block.tricks.which": "Mogą być wymagane",
+  "block.tricks.preset.small": "Małe sztuczki",
+  "block.tricks.preset.small.help": "Tylko przechodzenie nad dziurami dzięki butom albo bombie.",
+  "block.tricks.preset.all": "Wszystkie sztuczki",
+  "block.tricks.preset.all.help": "Seed może wymagać wszystkich.",
+  "block.tricks.preview.none": "Żadne sztuczki nie są potrzebne.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Pozostaje wyłączone z tym seedem, bo usuwa sztuczkę: {fixes}.",
+  "block.tricks.preview.on": "Włączone z tym seedem, bo sztuczka tego potrzebuje: {switches}.",
+  "block.tricks.preview.safe": "Bezpieczny oryginalny nie działa ze sztuczkami, więc jest wyłączony dla tego seeda.",
+  "block.tricks.problem.none": "Zaznacz przynajmniej jedną sztuczkę albo wyłącz grupę."
 }

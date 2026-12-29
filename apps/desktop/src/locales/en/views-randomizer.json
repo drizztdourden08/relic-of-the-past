@@ -118,5 +118,6 @@
   "presets.add.other-part": "This preset is for another part of the options.",
   "presets.preset": "Preset",
   "presets.own-setting": "Your own setting",
-  "presets.more": "Preset actions"
+  "presets.more": "Preset actions",
+  "tracker.trick.title": "Open only with a trick: {tricks}"
 }

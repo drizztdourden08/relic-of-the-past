@@ -244,5 +244,6 @@
   "minigame.name.kakariko": "Juego de cofres, Kakariko",
   "minigame.name.lost-woods": "Juego de cofres, Bosque perdido",
   "minigame.name.digging": "Juego de cavar",
-  "minigame.name.archery": "Tiro con arco"
+  "minigame.name.archery": "Tiro con arco",
+  "group.tricks": "Trucos"
 }

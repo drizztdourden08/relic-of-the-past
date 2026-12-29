@@ -17,7 +17,8 @@ type RuleOptionKey =
   | 'itemPower.hammerLastFight' | 'itemPower.hammerTowerSeal'
   | 'progressive.swordless' | 'dungeonItems.keyFamilyPinned'
   | 'retroBow.enabled' | 'retroBow.quiverInPool' | 'retroBow.shotWalletNeed' | 'retroBow.walletNeed'
-  | 'medallions.mire' | 'medallions.turtleRock';
+  | 'medallions.mire' | 'medallions.turtleRock'
+  | `tricks.${string}`;
 
 type RuleCount = WorldRuleCount<RotpKeys>;
 

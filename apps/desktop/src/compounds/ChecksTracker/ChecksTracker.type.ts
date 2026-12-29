@@ -75,6 +75,7 @@ interface CheckCardProps {
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
+  tricks?: readonly string[];
   tailAt?: number;
 }
 
@@ -148,7 +149,13 @@ interface TrackerCheckRowProps {
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
+  tricks?: readonly string[];
   tailAt?: number;
+}
+
+interface TrickPillProps {
+  tricks?: readonly string[];
+  className?: string;
 }
 
 interface LeftOpenPillProps {
@@ -218,5 +225,5 @@ export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
   FilterSearchProps, GatheredChecks, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps,
   PlaceCardProps, PlaceCountPillProps, PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
-  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
+  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, TrickPillProps, ViewMode,
 };

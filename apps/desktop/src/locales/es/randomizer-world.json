@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "Empiezas con todas las llaves pequeñas.",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: llaves pequeñas una a una.} some {{place}: {count, plural, one {# llave pequeña} other {# llaves pequeñas}} al empezar, el resto una a una.} all {{place}: todas las llaves pequeñas al empezar.} other {{place}: un llavero para todas las cerraduras pequeñas.}}",
   "block.dungeon-keys.preview.skeleton": "En algún lugar hay una llave esqueleto para todas las cerraduras pequeñas.",
-  "block.dungeon-keys.preview.big-skeleton": "En algún lugar hay una llave esqueleto grande para todas las cerraduras grandes."
+  "block.dungeon-keys.preview.big-skeleton": "En algún lugar hay una llave esqueleto grande para todas las cerraduras grandes.",
+  "block.tricks": "Trucos",
+  "block.tricks.help": "La semilla puede pedirte estos trucos. Cada lugar se ha jugado en este juego y funciona.",
+  "block.tricks.small": "Trucos pequeños",
+  "block.tricks.small.help": "Cruza un foso por el aire con las botas o una bomba.",
+  "block.tricks.overworld": "A través de acantilados",
+  "block.tricks.overworld.help": "Corre contra un acantilado al aire libre y sal en una cornisa.",
+  "block.tricks.which": "Pueden pedirse",
+  "block.tricks.preset.small": "Trucos pequeños",
+  "block.tricks.preset.small.help": "Solo cruzar fosos con las botas o una bomba.",
+  "block.tricks.preset.all": "Todos los trucos",
+  "block.tricks.preset.all.help": "La semilla puede pedirlos todos.",
+  "block.tricks.preview.none": "No hace falta ningún truco.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Queda desactivado con esta semilla, porque quita un truco: {fixes}.",
+  "block.tricks.preview.on": "Se activa con esta semilla, porque un truco lo necesita: {switches}.",
+  "block.tricks.preview.safe": "Original seguro no es posible con trucos, así que está desactivado con esta semilla.",
+  "block.tricks.problem.none": "Marca al menos un truco o desactiva el grupo."
 }

@@ -66,6 +66,7 @@ interface WorldOptions {
   sellers?: SellerTermsView;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
+  tricks?: readonly string[];
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

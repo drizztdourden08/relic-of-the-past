@@ -40,6 +40,7 @@ const worldFromPlacement = (
     minigames: minigameWorldOf(placement.seed, placement.minigames),
     startItems: placement.startItems ?? [],
     medallions: placement.medallions,
+    tricks: placement.tricks,
     ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     deliverableCapacityLocations: placementPondSpots(placement),
   });

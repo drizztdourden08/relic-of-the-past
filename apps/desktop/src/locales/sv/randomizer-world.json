@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "Du börjar med alla små nycklar.",
   "block.dungeon-keys.preview": "{way, select, keys {{place}: små nycklar en och en.} some {{place}: {count, plural, one {# liten nyckel} other {# små nycklar}} från början, resten en och en.} all {{place}: alla små nycklar från början.} other {{place}: en nyckelknippa för alla små lås.}}",
   "block.dungeon-keys.preview.skeleton": "Någonstans finns en huvudnyckel för alla små lås.",
-  "block.dungeon-keys.preview.big-skeleton": "Någonstans finns en stor huvudnyckel för alla stora lås."
+  "block.dungeon-keys.preview.big-skeleton": "Någonstans finns en stor huvudnyckel för alla stora lås.",
+  "block.tricks": "Trick",
+  "block.tricks.help": "Fröet får kräva de här tricken. Varje plats har spelats upp i det här spelet och fungerar.",
+  "block.tricks.small": "Små trick",
+  "block.tricks.small.help": "Ta dig över ett hål i luften med stövlarna eller en bomb.",
+  "block.tricks.overworld": "Genom klippor",
+  "block.tricks.overworld.help": "Rusa in i en klippa utomhus och kom ut på en avsats.",
+  "block.tricks.which": "Får krävas",
+  "block.tricks.preset.small": "Små trick",
+  "block.tricks.preset.small.help": "Bara att ta sig över hål med stövlarna eller en bomb.",
+  "block.tricks.preset.all": "Alla trick",
+  "block.tricks.preset.all.help": "Fröet får kräva alla.",
+  "block.tricks.preview.none": "Inga trick behövs.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Förblir av med det här fröet, eftersom det tar bort ett trick: {fixes}.",
+  "block.tricks.preview.on": "Slås på med det här fröet, eftersom ett trick behöver det: {switches}.",
+  "block.tricks.preview.safe": "Original säker går inte ihop med trick och är därför av för det här fröet.",
+  "block.tricks.problem.none": "Kryssa i minst ett trick eller slå av gruppen."
 }

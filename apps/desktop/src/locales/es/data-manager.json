@@ -494,5 +494,6 @@
   "lobby.seats-free": "{free} de {total} plazas libres",
   "option-tabs.presets": "Ajustes guardados",
   "option-tabs.preset-start": "Los valores iniciales de esta parte.",
-  "option-tabs.minigames": "Minijuegos"
+  "option-tabs.minigames": "Minijuegos",
+  "option-tabs.tricks": "Trucos"
 }

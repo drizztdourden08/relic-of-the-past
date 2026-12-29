@@ -382,5 +382,22 @@
   "block.dungeon-keys.preset.unlocked.help": "Tu commences avec toutes les petites clés.",
   "block.dungeon-keys.preview": "{way, select, keys {{place} : petites clés une par une.} some {{place} : {count, plural, one {# petite clé} other {# petites clés}} au départ, le reste une par une.} all {{place} : toutes les petites clés au départ.} other {{place} : un trousseau pour toutes les petites serrures.}}",
   "block.dungeon-keys.preview.skeleton": "Une clé squelette pour toutes les petites serrures est cachée quelque part.",
-  "block.dungeon-keys.preview.big-skeleton": "Une grande clé squelette pour toutes les grandes serrures est cachée quelque part."
+  "block.dungeon-keys.preview.big-skeleton": "Une grande clé squelette pour toutes les grandes serrures est cachée quelque part.",
+  "block.tricks": "Astuces",
+  "block.tricks.help": "La graine peut vous demander ces astuces. Chaque lieu a été rejoué dans ce jeu et fonctionne.",
+  "block.tricks.small": "Petites astuces",
+  "block.tricks.small.help": "Traverser un trou en l'air avec les bottes ou une bombe.",
+  "block.tricks.overworld": "À travers les falaises",
+  "block.tricks.overworld.help": "Foncer dans une falaise dehors et ressortir sur une corniche.",
+  "block.tricks.which": "Peuvent être demandées",
+  "block.tricks.preset.small": "Petites astuces",
+  "block.tricks.preset.small.help": "Seulement traverser les trous avec les bottes ou une bombe.",
+  "block.tricks.preset.all": "Toutes les astuces",
+  "block.tricks.preset.all.help": "La graine peut toutes les demander.",
+  "block.tricks.preview.none": "Aucune astuce n'est demandée.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Reste désactivé avec cette graine, car il supprime une astuce : {fixes}.",
+  "block.tricks.preview.on": "Activé avec cette graine, car une astuce en a besoin : {switches}.",
+  "block.tricks.preview.safe": "Original sécurisé est impossible avec des astuces, il est donc désactivé pour cette graine.",
+  "block.tricks.problem.none": "Cochez au moins une astuce ou désactivez le groupe."
 }
