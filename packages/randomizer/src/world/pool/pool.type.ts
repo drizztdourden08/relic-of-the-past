@@ -38,7 +38,6 @@ interface PoolImpact {
 interface DungeonItemSets {
   dungeonItems: Map<string, readonly ItemKey[]>;
   escaped: ItemKey[];
-  /** Spots the dungeon items no longer fill. */
   freed: number;
 }
 

@@ -4,8 +4,7 @@ import { BOTTLE_MERCHANT, KING_ZORA } from '@rotp/randomizer';
 import type { SellerTermsView } from '@rotp/randomizer';
 import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { setSeedTableActive } from '../item-power';
-
-const NO_PRICE = -1;
+import { NO_PRICE } from './arm-seller-prices.constants';
 
 const armSellerPrices = (sellers: SellerTermsView | undefined): void => {
   const mod = getModule();

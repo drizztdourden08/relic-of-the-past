@@ -17,7 +17,7 @@ const lockScopeTables = (lockedScope: ReadonlySet<LocationKey>, into: Map<Locati
 };
 
 const lockedVanillaOf = (input: LockedVanillaInput): Map<LocationKey, ItemKey> => {
-  const { world, keyDropShuffle, lockedScope, lockedPondGrants, lockedCapacity, bossContainers } = input;
+  const { world, keyDropShuffle, lockedScope, lockedPondGrants, lockedCapacity, bossSpots } = input;
   const lockedVanilla = new Map<LocationKey, ItemKey>();
   if (!keyDropShuffle) {
     for (const [location, item] of KEY_DROP_LOCATIONS) lockedVanilla.set(location, item);
@@ -27,7 +27,7 @@ const lockedVanillaOf = (input: LockedVanillaInput): Map<LocationKey, ItemKey> =
   for (const [location, item] of CAPACITY_UPGRADE_LOCATIONS) {
     if (lockedCapacity.has(location) && world.locationsByKey.has(location)) lockedVanilla.set(location, item);
   }
-  for (const location of bossContainers) lockedVanilla.set(location, ITEM.bossHeartContainer);
+  for (const location of bossSpots?.containers ?? []) lockedVanilla.set(location, ITEM.bossHeartContainer);
   return lockedVanilla;
 };
 
