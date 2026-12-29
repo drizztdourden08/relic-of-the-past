@@ -20,7 +20,6 @@ const RaceCompany = ({ values, update }: PlayStepProps) => {
     ...(company === 'others' && via === 'archipelago' ? play.formPatch(values, { enabled: true }) : {}),
     online: { ...online, company, via, search: { kind: 'none' } },
   });
-  if (ways.length === 0) return null;
 
   return (
     <Stack gap="md">
@@ -28,7 +27,7 @@ const RaceCompany = ({ values, update }: PlayStepProps) => {
         label={t('race-lobby:with.label')}
         value={online.company}
         options={[{ value: 'alone', label: t('race-lobby:with.alone') }, { value: 'others', label: t('race-lobby:with.others') }]}
-        onChange={(company) => goThrough(ways.some(({ value }) => value === online.via) ? online.via : ways[0]?.value ?? online.via, company)}
+        onChange={(company) => goThrough(online.via, company)}
       />
       {online.company === 'others' && (
         <>
@@ -39,13 +38,15 @@ const RaceCompany = ({ values, update }: PlayStepProps) => {
             options={[{ value: 'host', label: t('race-lobby:role.host') }, { value: 'guest', label: t('race-lobby:role.guest') }]}
             onChange={(role) => change({ role, search: { kind: 'none' } })}
           />
-          <SegmentedControl<RaceVia>
-            label={t('race-lobby:via.label')}
-            description={t(`race-lobby:via.${online.via}.description`)}
-            value={online.via}
-            options={ways}
-            onChange={(via) => goThrough(via, 'others')}
-          />
+          {ways.length > 1 && (
+            <SegmentedControl<RaceVia>
+              label={t('race-lobby:via.label')}
+              description={t(`race-lobby:via.${online.via}.description`)}
+              value={online.via}
+              options={ways}
+              onChange={(via) => goThrough(via, 'others')}
+            />
+          )}
           {online.via === 'archipelago' ? <RoomServer online={online} onChange={change} /> : <RaceServer online={online} onChange={change} />}
           {online.role === 'guest' && <FindRace values={values} update={update} />}
         </>

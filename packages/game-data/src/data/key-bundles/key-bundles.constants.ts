@@ -19,12 +19,14 @@ const KEY_RING_OF_DUNGEON: Readonly<Partial<Record<DungeonId, ItemId>>> = {
 
 const SKELETON_KEY: ItemId = 'item-203';
 const BIG_SKELETON_KEY: ItemId = 'item-204';
+const UNIVERSAL_KEY: ItemId = 'item-163';
 
 const KEY_RING_VIRT_FIRST = 0xa0;
 
-const SKELETON_VIRT_ID: Readonly<Partial<Record<ItemId, number>>> = {
+const SHARED_KEY_VIRT_ID: Readonly<Partial<Record<ItemId, number>>> = {
   [SKELETON_KEY]: 0xce,
   [BIG_SKELETON_KEY]: 0xde,
+  [UNIVERSAL_KEY]: 0xcf,
 };
 
-export { BIG_SKELETON_KEY, KEY_RING_OF_DUNGEON, KEY_RING_VIRT_FIRST, SKELETON_KEY, SKELETON_VIRT_ID };
+export { BIG_SKELETON_KEY, KEY_RING_OF_DUNGEON, KEY_RING_VIRT_FIRST, SHARED_KEY_VIRT_ID, SKELETON_KEY, UNIVERSAL_KEY };
