@@ -16,6 +16,7 @@ import { appendGiverLines } from './giver-messages';
 import { appendGuideLines } from './guide-messages';
 import { appendHintLines } from './hint-messages';
 import { appendMazeLines } from './maze-messages';
+import { appendBeginLines, appendMinigameLines } from './minigame-session';
 import { appendPondDemandLines } from './pond-demand-messages';
 import { NO_POND_LINES } from './receipt-plan-messages.constants';
 import type { Placement } from '../world/fill/placement.type';
@@ -92,11 +93,13 @@ const buildPlanReceiptTexts = (
   const wishPondLines = wishLines.length === 0 ? { award: -1, closed: -1 } : { award: lines.length, closed: lines.length + 1 };
   lines.push(...wishLines);
   const pondDemandLines = appendPondDemandLines(placement, lines, voice);
+  const minigameLines = appendMinigameLines(placement, lines, voice);
   return {
-    lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines,
+    lines, indexByLocation, fallbackByLocation, rungIndexByFamily, fixedLines, pondLines, wishPondLines, pondDemandLines, minigameLines,
     hintLines: [
       ...appendHintLines(placement, lines, sources), ...appendGiverLines(placement, lines, sources),
       ...appendGuideLines(placement, lines, sources), ...appendMazeLines(placement, lines, sources),
+      ...appendBeginLines(placement, lines, voice),
     ],
   };
 };

@@ -1,12 +1,11 @@
 /* @layer shared-game @kind types */
-import type { DiggingGameRules } from '../digging-game';
-import type { MazeSettings } from '../minigames/maze';
+import type { MinigameSettings } from '../minigames/settings';
 
 interface SeedTwists {
   fluteDigSpot?: number;
-  diggingGame?: DiggingGameRules;
   fourSwordPalace?: boolean;
-  maze?: MazeSettings;
+  /** Only when the seed changes one of the minigames. */
+  minigames?: MinigameSettings;
 }
 
 export type { SeedTwists };

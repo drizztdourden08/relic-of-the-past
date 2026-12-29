@@ -605,8 +605,6 @@ bool GameHook_DrawDugUpItemOverride(int k, int x, int y);
 // ─── Hints on the telepathic tiles (telepathic_hints.c) ───
 #include "telepathic_hints.h"
 // ─── The digging game's odds and number of digs (digging_game.c) ───
-#include "digging_game.h"
-
 // ─── The minigames of a seed (minigames/) ───
 #include "minigames/archery_goals.h"
 #include "minigames/maze_field.h"

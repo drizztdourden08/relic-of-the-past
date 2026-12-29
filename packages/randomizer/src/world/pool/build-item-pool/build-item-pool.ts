@@ -10,6 +10,7 @@ import { capacityPlansOf } from '../../capacity/family-plan';
 import { capacityPoolItems } from '../capacity-pool-items';
 import { meterPoolItemsOf } from '../meter-pool-items-of';
 import { palacePoolItems } from '../../four-sword-palace';
+import { minigamePoolDelta } from '../../minigames/world-part';
 import { balanceFiller } from '../balance-filler';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
@@ -53,7 +54,8 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const extraCopies = applyCopyMultipliers(pool, modes, difficulty.copies);
   const pondSlots = (world.options.pondPairAsPrizes?.length ?? 0) + uncoveredGrants;
   balanceFiller(
-    pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots,
+    pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots
+      + minigamePoolDelta(world.options.minigames),
     pickFiller);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);

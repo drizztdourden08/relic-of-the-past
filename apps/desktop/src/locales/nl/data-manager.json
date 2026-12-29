@@ -489,5 +489,6 @@
   "package-names.need-change": "Je hebt in deze set nog geen naam gewijzigd. Wijzig er eerst een of kies \"Alle namen\".",
   "lobby.seats-free": "{free} van {total} plekken vrij",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "De beginwaarden van dit deel."
+  "option-tabs.preset-start": "De beginwaarden van dit deel.",
+  "option-tabs.minigames": "Minigames"
 }

@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { LocationKey, Placement, PhysicalPlan, ReceiptTextSources, SessionReceiptTexts } from '@rotp/randomizer';
-import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey } from '@rotp/randomizer';
+import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey, minigamePriceKey } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
 import { getCompletedChecks } from '../tracker';
@@ -69,6 +69,10 @@ const startSessionReceiptTexts = (
       const at = first.pondDemandLines.get(pondDemandLineKey(pond, rung));
       const idOf = (index: number | undefined): number => (index !== undefined ? idOrNative(index) : -1);
       return { askMessageId: idOf(at?.ask), refuseMessageId: idOf(at?.refuse), awardMessageId: idOf(at?.award) };
+    },
+    minigamePriceMessagesOf: (game, round) => {
+      const at = first.minigameLines.get(minigamePriceKey(game, round));
+      return { askMessageId: idOrNative(at?.ask ?? -1), refuseMessageId: idOrNative(at?.refuse ?? -1) };
     },
     hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index, room }) =>
       ({ vanillaId, messageId: itemAt(messageIds, index), room })),

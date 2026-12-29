@@ -26,6 +26,7 @@ type OptionGroupId =
   | 'dungeon-items'
   | 'items'
   | 'shops'
+  | 'minigames'
   | 'enemies'
   | 'session'
   | 'other';

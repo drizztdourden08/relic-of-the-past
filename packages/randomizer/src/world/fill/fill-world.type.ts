@@ -13,6 +13,7 @@ import type { CapacityBonusSetting } from '../capacity/bonus/capacity-bonus.type
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
 import type { StoryGateSetting } from '../story-gates/story-gate.type';
 import type { DifficultySetting } from '../difficulty/difficulty.type';
+import type { MinigameWorld } from '../minigames/world-part';
 import type { PondDemandView } from '../pond/pond-ask.type';
 import type { PondProfiles } from '../pond/pond-profiles.type';
 import type { ProgressiveModeSetting, ProgressiveSetting } from '../progressive/progressive.type';
@@ -47,6 +48,7 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
+  minigames?: MinigameWorld;
   medallions: {
     mire: MedallionId;
     turtleRock: MedallionId;

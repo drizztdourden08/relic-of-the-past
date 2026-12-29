@@ -10,8 +10,9 @@ import type { ReceiptTextSources } from './receipt-plan-messages.type';
 
 /** The woman at the start names the time and the prize. The original line has the original time in it. */
 const appendMazeLines = (
-  { seed, maze, locations }: Placement, lines: ReceiptLine[], { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf }: ReceiptTextSources,
+  { seed, minigames, locations }: Placement, lines: ReceiptLine[], { voice = ENGLISH_VOICE, shownPlayerOf, foreignItemOf }: ReceiptTextSources,
 ): PlanHintLine[] => {
+  const maze = minigames?.maze;
   if (maze === undefined) return [];
   const item = itemTextAt(MAZE_LOCATION, { items: locations, voice, shownPlayerOf }, foreignItemOf);
   const seconds = String(mazeOfSeed(seed, maze).clockSteps - 1);

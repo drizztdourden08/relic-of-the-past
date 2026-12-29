@@ -6751,7 +6751,7 @@ void DiggingGameGuy_AttemptPrizeSpawn() {  // 9dfd5c
     item_to_spawn = kDiggingGameGuy_Items[j];
     break;
   case 4:
-    if (beamos_x_hi[0] || !GameHook_DiggingGameWins(beamos_x_hi[1]))
+    if (beamos_x_hi[0] || beamos_x_hi[1] < 25 || GetRandomNumber() & 3)
       return;
     item_to_spawn = beamos_x_hi[0] = 0xeb;
     break;

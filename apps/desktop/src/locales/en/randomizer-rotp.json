@@ -236,5 +236,11 @@
   "notice.many.goals": "{count, plural, one {# goal completed} other {# goals completed}}",
   "notice.many.releases": "{count, plural, one {# release or collect} other {# releases and collects}}",
   "notice.many.deaths": "{count, plural, one {# death} other {# deaths}}",
-  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}"
+  "notice.many.chats": "{count, plural, one {# chat message} other {# chat messages}}",
+  "group.minigames": "Minigames",
+  "minigame.name.chest": "Chest Game, Village of Outcasts",
+  "minigame.name.kakariko": "Chest game, Kakariko",
+  "minigame.name.lost-woods": "Chest game, Lost Woods",
+  "minigame.name.digging": "Digging Game",
+  "minigame.name.archery": "Archery"
 }

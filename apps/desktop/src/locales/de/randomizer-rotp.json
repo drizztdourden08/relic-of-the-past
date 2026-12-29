@@ -236,5 +236,11 @@
   "notice.many.goals": "{count, plural, one {# Ziel erreicht} other {# Ziele erreicht}}",
   "notice.many.releases": "{count, plural, one {# Freigabe oder Einsammlung} other {# Freigaben und Einsammlungen}}",
   "notice.many.deaths": "{count, plural, one {# Tod} other {# Tode}}",
-  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}"
+  "notice.many.chats": "{count, plural, one {# Chatnachricht} other {# Chatnachrichten}}",
+  "group.minigames": "Minispiele",
+  "minigame.name.chest": "Truhenspiel, Dorf der Verstoßenen",
+  "minigame.name.kakariko": "Truhenspiel, Kakariko",
+  "minigame.name.lost-woods": "Truhenspiel, Verlorene Wälder",
+  "minigame.name.digging": "Grabespiel",
+  "minigame.name.archery": "Bogenschießen"
 }

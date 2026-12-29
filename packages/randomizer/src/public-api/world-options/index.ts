@@ -17,8 +17,8 @@ export { defaultDifficulty, difficultyOfValues, difficultyValuesOf } from '../..
 export { DIFFICULTY_OPTION_KEYS, HEART_CAP_KEY, difficultyCopiesKeyOf, isDifficultyOptionKey } from '../../world/difficulty/difficulty-option-keys';
 export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEARTS, asCopyMultiplier } from '../../world/difficulty/difficulty';
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
-export { DIGGING_GAME_KEY } from '../../world/digging-game';
-export type { DiggingGameRules } from '../../world/digging-game';
+export { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
+export { withRaceLuck } from '../../world/minigames/race-luck/with-race-luck';
 export { mazeOfSeed } from '../../world/minigames/maze';
 export type { MazeOfSeed, MazeSettings } from '../../world/minigames/maze';
 export { FINAL_FIGHT_SILVER_HITS } from '../../world/final-fight';

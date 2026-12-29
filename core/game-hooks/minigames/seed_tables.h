@@ -4,8 +4,7 @@
 #ifndef MINIGAMES_SEED_TABLES_H
 #define MINIGAMES_SEED_TABLES_H
 
-#include "digging_game.h"
-
-enum { kSeedTables_Gate = kDiggingGame_Gate };
+// Bit 18 of feature word 4.
+enum { kSeedTables_Gate = 1 << 18 };
 
 #endif  // MINIGAMES_SEED_TABLES_H

@@ -64,7 +64,7 @@ restock, the key drops):
 ```
 
 `requires` is `{ "always": true }` for a location every world
-holds, or `{ "present": "pond" }` / `{ "present": "shop" }` for one that exists only while the
+holds, or `{ "present": "pond" }` / `{ "present": "shop" }` / `{ "present": "minigame" }` for one that exists only while the
 world model lists it. `rule` is the engine's own rule tree (`packages/randomizer/src/world/rules/rule-node.type.ts`).
 
 ### regions.json
@@ -119,7 +119,7 @@ only for the package: `seed_text` (the profile seed) and `pre_rolled` (a dict, w
 
 Every option of the app is in this file. A randomizer change must work the same in a local seed, in
 an Archipelago room and in an Archipelia room, so no option is held back. An option that draws
-something from the seed (`flute_dig_spot`, `digging_game_shuffle`) needs no Python: its value and
+something from the seed (`flute_dig_spot`, the results and the maze of the minigames) needs no Python: its value and
 `seed_text` go out in the slot data as `options` and `seed`, and the app draws the result from them
 with the code a local seed uses (`packages/randomizer/src/world/seed-twists/`). An option whose
 result depends on where the items of every world ended up (`hints`) has a part in Python: the app
@@ -161,7 +161,7 @@ The game name, the world version and the key of the goal event (`goalEvent`, a k
   spends the meter is unusable on the meter's empty rung. `countGroup` is the raw count.
 - `option` tests and `{ "option": key }` arguments read `pre_rolled.world.readings`.
 - `seed` tests and `{ "seed": key }` arguments read `pre_rolled.world.seedValues`: each shelf's
-  price, each pond rung's demand, each pond slot's wallet price. The trees never carry a value, so
+  price, each pond rung's demand, each pond slot's wallet price, the dearest price of each minigame. The trees never carry a value, so
   one package serves every seed.
 - `exit` is looked up by name when asked, never inlined, because passages can refer to each other.
 - A progressive item also counts as its tier (`pre_rolled.world.tiers`), as the engine's collect does.

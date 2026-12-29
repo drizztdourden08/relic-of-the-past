@@ -1,6 +1,5 @@
 /* @layer core-game-hooks @kind native */
-// The digging game from the seed's list (kSeedTables_Gate). It takes the place of the odds of
-// digging_game.c, which stay for a seed that has only those.
+// The digging game from the seed's list (kSeedTables_Gate).
 //
 // A dig throws its result out of the hole as a sprite, as the vendored game does. A result the ground
 // has a pickup for is that pickup. Every other one, and every item of the seed, is the sprite of the
@@ -9,7 +8,6 @@
 #include "game_hooks_internal.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
-#include "digging_game.h"
 #include "minigame_lists.h"
 #include "minigame_play.h"
 

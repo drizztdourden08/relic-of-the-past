@@ -4,6 +4,8 @@ import type { PondId } from '../../world/pond/pond-instance.type';
 interface SaveCounters {
   soldAt: (shelf: number) => number;
   throwsAt: (pond: PondId) => number;
+  /** One bit per item the game has handed over. */
+  minigameItemsAt: (game: number) => number;
 }
 
 interface CounterCore {

@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { PRESET_PART } from './preset-parts.constants';
 import type { BuiltInPreset } from './option-preset.type';
 
-const { plainShopsAndPonds, keysAnywhere, tiersInAnyOrder, medallionsBySeed, medallionsOpen } = PRESET_PART;
+const { plainShopsAndPonds, keysAnywhere, tiersInAnyOrder, medallionsBySeed, medallionsOpen, minigamesBySeed } = PRESET_PART;
 
 const BUILT_IN_PRESETS: readonly BuiltInPreset[] = [
   {
@@ -57,7 +57,7 @@ const BUILT_IN_PRESETS: readonly BuiltInPreset[] = [
     help: msg('randomizer-world:preset.chaos.help'),
     values: {
       ...keysAnywhere, ...tiersInAnyOrder, ...medallionsBySeed,
-      flute_dig_spot: true, digging_game_shuffle: true, accessibility: 'items',
+      ...minigamesBySeed, flute_dig_spot: true, accessibility: 'items',
     },
   },
   {

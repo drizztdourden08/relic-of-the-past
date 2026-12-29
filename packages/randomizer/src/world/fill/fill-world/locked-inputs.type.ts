@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
 import type { CapacityProfile } from '../../capacity/capacity-profile.type';
+import type { MinigameWorld } from '../../minigames/world-part';
 import type { ItemKey } from '../../item-ids';
 import type { LocationKey } from '../../location-key';
 import type { PondVanillaSlots } from '../../pond/pond-vanilla-slots';
@@ -12,6 +13,7 @@ interface LockedScopeInput {
   deliverableNpcLocations?: ReadonlySet<LocationKey>;
   deliverableWorldLocations?: ReadonlySet<LocationKey>;
   pondSlots?: PondVanillaSlots;
+  minigames?: MinigameWorld;
 }
 
 interface LockedVanillaInput {

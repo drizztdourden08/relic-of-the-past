@@ -9,4 +9,7 @@ const WAY_SHARE: Readonly<Record<MazeLength, { from: number; to: number; winding
 
 const MOST_TRIES = 400;
 
-export { MOST_TRIES, WAY_SHARE };
+/** The cells of the field (field/maze-cells.ts). */
+const MAZE_CELLS = 124;
+
+export { MAZE_CELLS, MOST_TRIES, WAY_SHARE };

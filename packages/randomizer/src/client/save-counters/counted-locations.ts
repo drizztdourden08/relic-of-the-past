@@ -2,6 +2,7 @@
 import { CAPACITY_POND, POND_INSTANCES } from '../../world/pond/pond-instances';
 import { pondPlanOf } from '../../world/pond/pond-plan';
 import { ALL_SHOP_SLOT_LOCATIONS } from '../../world/shops/shop-slots';
+import { minigameItemKeysOf } from '../minigame-item-keys';
 import type { LocationKey } from '../../world/location-key';
 import type { Placement } from '../../world/fill/placement.type';
 import type { PondInstance } from '../../world/pond/pond-instance.type';
@@ -14,10 +15,16 @@ const giftsTaken = ({ throwsAt }: SaveCounters, { stats }: Placement, pond: Pond
   return throws.slice(0, taken).flatMap(({ prize }) => locations[prize] ?? []);
 };
 
+const minigameItemsTaken = ({ minigameItemsAt }: SaveCounters, { minigames }: Placement): LocationKey[] =>
+  (minigames === undefined ? [] : [...minigameItemKeysOf(minigames)]
+    .filter(([, { game, item }]) => (Math.floor(minigameItemsAt(game) / 2 ** item) % 2) === 1)
+    .map(([key]) => key));
+
 const countedLocations = (counters: SaveCounters, placement: Placement): LocationKey[] => [
   ...[...ALL_SHOP_SLOT_LOCATIONS.values()]
     .filter(({ slot, depthIndex }) => depthIndex < counters.soldAt(slot.canonicalIndex))
     .map(({ key }) => key),
+  ...minigameItemsTaken(counters, placement),
   ...POND_INSTANCES.flatMap((pond) => giftsTaken(counters, placement, pond)),
 ].filter((key) => placement.locations[key] !== undefined);
 

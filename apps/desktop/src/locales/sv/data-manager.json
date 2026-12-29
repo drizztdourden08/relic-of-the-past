@@ -489,5 +489,6 @@
   "package-names.need-change": "Du har inte ändrat något namn i den här uppsättningen än. Ändra ett först eller välj \"Alla namn\".",
   "lobby.seats-free": "{free} av {total} platser lediga",
   "option-tabs.presets": "Förval",
-  "option-tabs.preset-start": "Startvärdena för den här delen."
+  "option-tabs.preset-start": "Startvärdena för den här delen.",
+  "option-tabs.minigames": "Minispel"
 }

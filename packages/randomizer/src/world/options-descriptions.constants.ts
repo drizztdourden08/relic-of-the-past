@@ -79,7 +79,6 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
   crystals_needed_for_gt: { key: 'randomizer-world:desc.crystals_needed_for_gt' },
   crystals_needed_for_ganon: { key: 'randomizer-world:desc.crystals_needed_for_ganon' },
   flute_dig_spot: { key: 'randomizer-world:desc.flute_dig_spot' },
-  digging_game_shuffle: { key: 'randomizer-world:desc.digging_game_shuffle' },
   four_sword_palace: { key: 'randomizer-world:desc.four_sword_palace' },
   hints: { key: 'randomizer-world:desc.hints' },
   death_link: { key: 'randomizer-world:desc.death_link' },

@@ -1,16 +1,17 @@
 /* @layer shared-game @kind logic */
-import { diggingGameOfSeed } from '../digging-game';
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
+import { changesMinigames } from '../minigames/settings/changes-minigames';
+import { minigameSettingsOf } from '../minigames/settings';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
 const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values']): SeedTwists => {
   const fluteDigSpot = fluteDigSpotOfSeed(seed, values);
-  const diggingGame = diggingGameOfSeed(seed, values);
+  const minigames = minigameSettingsOf(values);
   return {
     ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
-    ...(diggingGame === undefined ? {} : { diggingGame }),
+    ...(changesMinigames(minigames) ? { minigames } : {}),
     ...(fourSwordPalaceOf(values) ? { fourSwordPalace: true } : {}),
   };
 };
