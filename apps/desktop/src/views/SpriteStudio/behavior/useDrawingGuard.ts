@@ -1,7 +1,7 @@
 /* @layer renderer-hooks @kind hook */
 import { useCallback, useEffect, useRef } from 'react';
 import { leaveGuards, quitGuards, useT } from '@drizztdourden08/brock-react';
-import { answerPageChange } from './answer-page-change';
+import { answerPageChange } from '@app/studio';
 import { askToLeave } from './ask-to-leave';
 import type { OpenDrawing } from './open-drawing.type';
 

@@ -5,13 +5,13 @@ import { litSize } from './lit-size';
 import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitFrame } from './useShadowCastingLoop.type';
 
-const drawLitPicture = ({ lit, project, picture, canvas, step, time }: LitFrame): boolean => {
+const drawLitPicture = ({ lit, project, picture, step, time }: LitFrame): boolean => {
   const core = readCoreLight();
   const viewport = wasmGetViewportInfo();
   const pictureStep = PICTURE_STEPS[step];
   if (!core || !viewport || !pictureStep) return false;
   const { viewLeft, viewTop } = viewOrigin(viewport);
-  const { width, height } = litSize(canvas, pictureStep.longestSide);
+  const { width, height } = litSize(picture, pictureStep.longestSide);
   lit.renderer.resize(width, height);
   lit.renderer.setQuality(pictureStep.quality);
   return lit.live.draw({

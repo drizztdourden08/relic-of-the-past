@@ -44,7 +44,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
         return;
       }
       if (armedRef.current === 'off') arm('record');
-      const isDrawn = drawLitPicture({ lit, project, picture, canvas: fxCanvas, step: pace.step, time });
+      const isDrawn = drawLitPicture({ lit, project, picture, step: pace.step, time });
       fxCanvas.hidden = !isDrawn;
       arm(isDrawn ? 'recordWithoutOvals' : 'record');
       if (isDrawn) keepPace(pace, time);

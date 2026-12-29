@@ -32,6 +32,19 @@ enum {
 
 static int32 s_header[kHeader_Words];
 
+// Where and when the drawn picture is. Kept with the frame, because a loaded state changes the memory a
+// moment before the first picture of it is drawn.
+void LightScene_KeepPlace(const Ppu *ppu) {
+  s_header[kHeader_Brightness] = ppu->forcedBlank ? 0 : ppu->brightness;
+  s_header[kHeader_Stage] = sram_progress_indicator;
+  s_header[kHeader_Overlay] = overlay_index;
+  s_header[kHeader_Module] = main_module_index;
+  s_header[kHeader_Submodule] = submodule_index;
+  s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
+  s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
+  s_header[kHeader_Pendants] = link_which_pendants;
+}
+
 // |flags| is a set of kLightScene_*; 0 ends the record and gives its memory back.
 EMSCRIPTEN_KEEPALIVE
 void WasmLightSceneArm(int flags) {
@@ -58,14 +71,6 @@ int WasmLightSceneFrame(void) {
   s_header[kHeader_Cgram] = (int32)(uintptr_t)ppu->cgram;
   s_header[kHeader_GroundTiles] = ppu->bgLayer[1].tileAdr;
   s_header[kHeader_Attributes] = (int32)(uintptr_t)GetMap8toTileAttr();
-  s_header[kHeader_Brightness] = ppu->forcedBlank ? 0 : ppu->brightness;
-  s_header[kHeader_Stage] = sram_progress_indicator;
-  s_header[kHeader_Overlay] = overlay_index;
-  s_header[kHeader_Module] = main_module_index;
-  s_header[kHeader_Submodule] = submodule_index;
-  s_header[kHeader_Area] = player_is_indoors ? -1 : overworld_area_index;
-  s_header[kHeader_IsBig] = BYTE(overworld_area_is_big) != 0;
   s_header[kHeader_IsFresh] = mask->fresh && mask->data != NULL;
-  s_header[kHeader_Pendants] = link_which_pendants;
   return (int)(uintptr_t)s_header;
 }

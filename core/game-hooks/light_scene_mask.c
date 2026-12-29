@@ -33,6 +33,7 @@ void GameHook_LightSceneBegin(Ppu *ppu, int rows) {
   const bool asked = (g_light_scene_flags & kLightScene_Record) != 0
                   && !(ppu->renderFlags & (kPpuRenderFlags_NoSprites | kPpuRenderFlags_NoBG3));
   if (!asked) return;
+  LightScene_KeepPlace(ppu);
   s_recording = (ppu->renderFlags & kPpuRenderFlags_NewRenderer) && ppu->mode != 7 && !ppu->forcedBlank
              && Fit(256 + ppu->extraLeftRight * 2, rows);
   s_mask.fresh = s_recording;

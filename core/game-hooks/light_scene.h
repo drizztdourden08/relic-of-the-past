@@ -45,6 +45,9 @@ void GameHook_LightSceneEnd(struct Ppu *ppu);
 void GameHook_LightSceneSprites(void);
 void GameHook_LightSceneLine(const struct Ppu *ppu, int y);
 
+// Notes the place, the story and the brightness of the frame about to be drawn (light_scene.c).
+void LightScene_KeepPlace(const struct Ppu *ppu);
+
 // The cast of the frame (light_scene_cast.c).
 void LightCast_Begin(struct Ppu *ppu);
 void LightCast_End(struct Ppu *ppu);

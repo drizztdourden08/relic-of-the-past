@@ -28,7 +28,6 @@ interface LitFrame {
   lit: LitPicture;
   project: ShadowCastingProject;
   picture: HTMLCanvasElement;
-  canvas: HTMLCanvasElement;
   step: number;
   time: number;
 }

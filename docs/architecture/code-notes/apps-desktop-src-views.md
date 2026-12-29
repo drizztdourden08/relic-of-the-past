@@ -136,6 +136,10 @@ The mirror pass uses a clean frame without the HUD. A pending save-state screens
 
 The profile switcher opens on an active profile change and hides itself after `AUTO_HIDE_MS`. With a single profile it never opens, because cycling never fires.
 
+## apps/desktop/src/views/GameLayer/behavior/draw-lit-picture.ts
+
+The size comes from the edge glow canvas, which is always laid out. The light's own canvas is `hidden` until its first picture, so it measures 0 there, and that first picture would be one pixel stretched over the screen.
+
 ## apps/desktop/src/views/GameLayer/behavior/useShadowCastingLoop.ts
 
 Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect stays off until the next start.

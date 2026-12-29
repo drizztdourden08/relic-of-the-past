@@ -1,7 +1,8 @@
 /* @layer renderer-hooks @kind hook */
 import { useEffect, useRef } from 'react';
-import { confirmSave, leaveGuards, quitGuards, useDialogStore, useT } from '@drizztdourden08/brock-react';
+import { confirmSave, leaveGuards, quitGuards, useT } from '@drizztdourden08/brock-react';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
+import { answerPageChange } from '@app/studio';
 
 const useLightGuard = (isDirty: boolean, save: () => Promise<boolean>): void => {
   const t = useT();
@@ -22,15 +23,8 @@ const useLightGuard = (isDirty: boolean, save: () => Promise<boolean>): void => 
       if (answer === 'discard') useLightStudioStore.getState().discard();
       return answer === 'discard';
     };
-    const answerPageChange = async (): Promise<void> => {
-      const { dialog } = useDialogStore.getState();
-      if (!dialog) return;
-      useDialogStore.setState({ dialog: null });
-      if (await mayLeave()) dialog.onConfirm();
-      else dialog.onCancel?.();
-    };
     const offLeave = leaveGuards.add(() => {
-      queueMicrotask(() => { void answerPageChange(); });
+      queueMicrotask(() => { void answerPageChange(mayLeave); });
       return true;
     });
     const offQuit = quitGuards.addAsync(async () => ((await mayLeave()) ? 'quit' : 'stay'));

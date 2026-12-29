@@ -72,12 +72,13 @@ void main() {
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame);
-  color = graded(color, frame);
+  float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
+  color = graded(color, frame) * seen;
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
   float far = abs(frame.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z;
   color = mix(color, texture(u_soft, frame / u_frame).rgb, soft);
-  color += texture(u_glow, frame / u_frame).rgb * u_more.z;
+  color += texture(u_glow, frame / u_frame).rgb * u_more.z * seen;
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }
 `;

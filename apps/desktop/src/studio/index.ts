@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind barrel */
+export { answerPageChange } from './answer-page-change';
 export { PhoneColumns } from './PhoneColumns';
 export type { PhoneColumn } from './PhoneColumns';
 export { StudioPane } from './StudioPane';

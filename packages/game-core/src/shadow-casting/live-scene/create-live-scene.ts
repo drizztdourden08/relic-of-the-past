@@ -5,7 +5,8 @@ import { standingCasts } from '../core-frame';
 import type { CoreLightFrame } from '../core-frame';
 import { buildLightScene } from '../height-scene';
 import type { LightScene } from '../height-scene';
-import { AREA_GRID, AREA_PX, FADE_PER_MS, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, PAUSE_MODULE } from './live-scene.constants';
+import { isCut } from './is-cut';
+import { AREA_GRID, AREA_PX, FADE_PER_MS, LIT_MODULES, LONGEST_STEP_MS, LOOK_EVERY_FRAMES, NO_AREA, PAUSE_MODULE } from './live-scene.constants';
 import type { LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { pickMood } from './pick-mood';
 import { sameWords } from './same-words';
@@ -16,7 +17,7 @@ const isLit = (project: ShadowCastingProject, { area, isFresh, mainModule, submo
 };
 
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
-  const state: LiveState = { area: -1, words: null, project: null, strength: 0, mood: null, lastTime: 0, sinceLook: 0 };
+  const state: LiveState = { area: NO_AREA, words: null, project: null, strength: 0, mood: null, lastTime: 0, sinceLook: 0 };
   const built: { scene: LightScene | null } = { scene: null };
 
   const look = (project: ShadowCastingProject, core: CoreLightFrame): void => {
@@ -39,8 +40,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   };
 
   const rest = (): void => {
-    if (state.strength === 0 && state.area === -1) return;
-    Object.assign(state, { area: -1, words: null, strength: 0 });
+    if (state.strength === 0 && state.area === NO_AREA) return;
+    Object.assign(state, { area: NO_AREA, words: null, strength: 0 });
     built.scene = null;
     renderer.setScene(null);
     renderer.clear();
@@ -50,7 +51,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
     rest,
     draw: ({ project, core, view, time }) => {
       const isWanted = isLit(project, core);
-      const isElsewhere = state.area !== -1 && state.area !== core.area;
+      if (isCut(state.area, core)) state.strength = 0;
+      const isElsewhere = state.area !== NO_AREA && state.area !== core.area;
       fade(isWanted && !isElsewhere, time);
       if (isWanted && (!isElsewhere || state.strength === 0)) look(project, core);
       const mood = pickMood(project, core) ?? state.mood;
