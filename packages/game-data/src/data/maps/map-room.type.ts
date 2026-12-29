@@ -55,6 +55,7 @@ interface MapRoom {
   screen: ScreenId | null;
   name?: string;
   dark?: true;
+  secret?: true;
   quarters: string;
   rows: MapRows;
   doors: readonly MapDoor[];

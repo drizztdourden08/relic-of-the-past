@@ -723,5 +723,10 @@
   "schema.map.key": "Drzwi na mały klucz",
   "schema.map.big-key": "Drzwi na duży klucz",
   "schema.map.slat": "Kraty",
-  "variable.map-floors.note": "Ile pięter lochu może pokazać mapa."
+  "variable.map-floors.note": "Ile pięter lochu może pokazać mapa.",
+  "map.floor.hall": "Sala",
+  "map.floor.dark": "Ciemne",
+  "map.floor.water": "Woda",
+  "map.floor.hidden": "Ukryte",
+  "variable.map-floors-named.note": "1, gdy piętra lochu mają nazwy zamiast numerów."
 }

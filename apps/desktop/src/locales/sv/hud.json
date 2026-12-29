@@ -723,5 +723,10 @@
   "schema.map.key": "Dörrar för små nycklar",
   "schema.map.big-key": "Dörrar för stora nyckeln",
   "schema.map.slat": "Fällgaller",
-  "variable.map-floors.note": "Hur många våningar av grottan kartan kan visa."
+  "variable.map-floors.note": "Hur många våningar av grottan kartan kan visa.",
+  "map.floor.hall": "Hall",
+  "map.floor.dark": "Mörkt",
+  "map.floor.water": "Vatten",
+  "map.floor.hidden": "Dolt",
+  "variable.map-floors-named.note": "1 när grottans våningar har namn i stället för nummer."
 }

@@ -723,5 +723,10 @@
   "schema.map.key": "小さなカギのとびら",
   "schema.map.big-key": "大きなカギのとびら",
   "schema.map.slat": "シャッター",
-  "variable.map-floors.note": "地図に出せるダンジョンの階の数。"
+  "variable.map-floors.note": "地図に出せるダンジョンの階の数。",
+  "map.floor.hall": "広間",
+  "map.floor.dark": "暗闇",
+  "map.floor.water": "水",
+  "map.floor.hidden": "隠し",
+  "variable.map-floors-named.note": "ダンジョンの階が番号ではなく名前のとき 1。"
 }
