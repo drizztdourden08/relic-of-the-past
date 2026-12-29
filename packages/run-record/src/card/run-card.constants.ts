@@ -8,6 +8,6 @@ const RULE_CHIPS: readonly (readonly [RunMark, RunChip, RunChip])[] = [
   ['cheats', 'cheats', 'no-cheats'],
 ];
 
-const WARNING_CHIPS: readonly RunChip[] = ['started-late', 'save-edited', 'crash', 'copied', 'dev-tools'];
+const WARNING_CHIPS: readonly RunChip[] = ['started-late', 'save-edited', 'crash', 'copied', 'dev-tools', 'rules-changed'];
 
 export { RULE_CHIPS, WARNING_CHIPS };

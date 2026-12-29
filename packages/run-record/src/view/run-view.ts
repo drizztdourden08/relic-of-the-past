@@ -29,6 +29,7 @@ const runView = (input: RunViewInput): RunView => {
     marks: run.marks,
     code: liveCode(run),
     seedName: run.setup.seed?.name ?? null,
+    race: run.setup.race ?? null,
     bestGapMs: bestGapOf(run, best, realMs),
   };
 };

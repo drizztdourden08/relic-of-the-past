@@ -32,6 +32,12 @@ interface RunCardWords {
   app: string;
   rom: string;
   runCode: string;
+  raceHeadings: Partial<Record<RunStatus, string>>;
+  raceCode: string;
+  raceRules: string;
+  rulesKept: string;
+  rulesBroken: string;
+  build: string;
   seedCode: string;
   changedOptions: string;
   more: (count: number) => string;

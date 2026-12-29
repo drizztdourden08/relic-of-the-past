@@ -5,7 +5,7 @@ import { resumeRun } from './resume-run';
 
 const enterFile = (run: RunRecord, event: RunEventOf<'file-entered'>): RunRecord => {
   const kept = new Set(run.savedSplits);
-  return { ...resumeRun(run, event), taken: run.taken.filter(({ id }) => kept.has(id)) };
+  return { ...resumeRun(run, event), slot: event.slot ?? run.slot, taken: run.taken.filter(({ id }) => kept.has(id)) };
 };
 
 export { enterFile };

@@ -1,6 +1,8 @@
 /* @layer renderer-components @kind logic */
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { FactsPanelFact } from '@drizztdourden08/tessera/composites';
+import { raceSeed } from '@rotp/run-record';
+import { shownSeed } from '@app/game/race/shown-seed';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 import { runTypeLabels } from './build-run-facts.constants';
 
@@ -15,7 +17,7 @@ const connectionFacts = (randomizer: ProfileRandomizerConfig, t: I18n['t']): Fac
 };
 
 const buildRunFacts = (randomizer: ProfileRandomizerConfig, t: I18n['t']): FactsPanelFact[] => [
-  { label: t('data-manager:profile-detail.run.seed'), value: randomizer.seed, mono: true, copyable: true },
+  { label: t('data-manager:profile-detail.run.seed'), value: shownSeed(randomizer.seed, t), mono: true, copyable: !raceSeed.is(randomizer.seed) },
   { label: t('data-manager:profile-detail.run.type'), value: runTypeLabels(t)[randomizer.mode] },
   ...(randomizer.mode === 'local' ? [] : connectionFacts(randomizer, t)),
 ];

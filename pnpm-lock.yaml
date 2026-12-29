@@ -773,6 +773,9 @@ importers:
       '@rotp/hub-contracts':
         specifier: workspace:*
         version: link:../hub-contracts
+      '@rotp/run-record':
+        specifier: workspace:*
+        version: link:../run-record
     devDependencies:
       '@rotp/asset-extraction':
         specifier: workspace:*

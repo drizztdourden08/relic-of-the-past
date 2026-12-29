@@ -1,7 +1,13 @@
 /* @layer shared-run @kind types */
 import type { RunCounts, RunMark, RunSeed, RunSetup, RunStatus } from '../record/run-record.type';
 
-type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools';
+type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools' | 'rules-changed';
+
+interface RunCardRace {
+  name: string;
+  code: string;
+  rulesKept: boolean;
+}
 
 interface RunCardFacts {
   status: RunStatus;
@@ -19,6 +25,8 @@ interface RunCardFacts {
   chips: RunChip[];
   marks: RunMark[];
   code: string;
+  race: RunCardRace | null;
+  build: string | null;
 }
 
 interface SeedCardFacts {
@@ -31,4 +39,4 @@ interface SeedCardFacts {
 
 type SeedSetup = Pick<RunSetup, 'seed' | 'options' | 'app' | 'romSha1'>;
 
-export type { RunCardFacts, RunChip, SeedCardFacts, SeedSetup };
+export type { RunCardFacts, RunCardRace, RunChip, SeedCardFacts, SeedSetup };

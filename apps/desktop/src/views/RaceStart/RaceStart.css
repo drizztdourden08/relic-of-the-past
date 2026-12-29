@@ -1,0 +1,34 @@
+/* @layer renderer-components @kind style */
+.race-start {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+
+.race-start__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--c-scrim);
+}
+
+.race-start__card {
+  position: relative;
+  max-inline-size: 28rem;
+  text-align: center;
+}
+
+.race-start__code {
+  color: var(--c-primary-text);
+  font-size: var(--text-lg);
+}
+
+.race-start__seconds {
+  color: var(--c-primary-text);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+}

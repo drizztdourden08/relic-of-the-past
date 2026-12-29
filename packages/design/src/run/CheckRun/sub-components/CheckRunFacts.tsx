@@ -1,12 +1,20 @@
 /* @layer site-kit @kind component */
+import { Fragment } from 'react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { formatRunTime } from '@rotp/run-record';
 import type { CheckRunFactsProps } from '../CheckRun.type';
+import { raceFacts } from '../behavior/race-facts';
 
 const CheckRunFacts = ({ words, facts }: CheckRunFactsProps) => {
   const { realMs, gameMs, marks } = facts;
   return (
     <Box as="dl" className="check-run__facts">
+      {raceFacts(facts, words).map(({ label, value }) => (
+        <Fragment key={label}>
+          <Text as="dt" variant="caption" tone="faint">{label}</Text>
+          <Text as="dd">{value}</Text>
+        </Fragment>
+      ))}
       <Text as="dt" variant="caption" tone="faint">{words.real}</Text>
       <Text as="dd" mono numeric>{formatRunTime(realMs)}</Text>
       <Text as="dt" variant="caption" tone="faint">{words.game}</Text>

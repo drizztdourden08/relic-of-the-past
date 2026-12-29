@@ -30,6 +30,12 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
   app: t('widgets:timer.card.app'),
   rom: t('widgets:timer.card.rom'),
   runCode: t('widgets:timer.card.runCode'),
+  raceHeadings: { finished: t('race:end.finished'), 'given-up': t('race:end.forfeited') },
+  raceCode: t('race:code.short'),
+  raceRules: t('race:rules-kept.label'),
+  rulesKept: t('race:rules-kept.yes'),
+  rulesBroken: t('race:rules-kept.no'),
+  build: t('race:build'),
   seedCode: t('widgets:timer.card.seedCode'),
   changedOptions: t('widgets:timer.card.changedOptions'),
   more: (count) => t('widgets:timer.card.more', { count }),
@@ -46,6 +52,7 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
     crash: t('widgets:timer.chip.crash'),
     copied: t('widgets:timer.chip.copied'),
     'dev-tools': t('widgets:timer.chip.dev-tools'),
+    'rules-changed': t('race:chip.rules-changed'),
   },
 });
 

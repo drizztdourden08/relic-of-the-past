@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind logic */
 import type { RandomizerGame } from '@drizztdourden08/brock-randomizer';
+import { raceSeed } from '@rotp/run-record';
 import { settledOptionsOf } from '@app/hooks/randomizer/settled-options-of';
 import { archipeliaFieldsOf } from '../options/archipelia-fields-of';
 import { frozenSettingsOf } from '../options/frozen-settings-of';
@@ -12,7 +13,7 @@ const rotpProfile: RandomizerGame['profile'] = {
     const frozenSettings = frozenSettingsOf(snapshot.values);
     return {
       mode: form.mode,
-      seed: form.seed.trim() || randomSeed(),
+      seed: raceSeed.open(form.seed.trim()) || randomSeed(),
       options: snapshot,
       ...(form.mode === 'archipelia' ? archipeliaFieldsOf(snapshot.values, values) : {}),
       ...(Object.keys(frozenSettings).length > 0 ? { frozenSettings } : {}),

@@ -14,6 +14,7 @@ import { HeroTools } from '@app/compounds/ProfileHero/sub-components/HeroTools';
 import { HubGameControls } from '../HubGameControls';
 import { HomeTabColumns } from './HomeTabColumns';
 import { HomeTabDialogs } from './HomeTabDialogs';
+import { buildRaceFacts } from './build-race-facts';
 import { buildRandomizerFacts } from './build-randomizer-facts';
 import { buildProfileFacts } from './build-summary-facts';
 import { deriveProfileMode } from './derive-profile-mode';
@@ -30,7 +31,7 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   const t = useT();
   const text = useText();
   const dates = useDateFormatOptions();
-  const { id: profileId, romFile, lastPlayed, created, randomizer } = profile;
+  const { id: profileId, romFile, lastPlayed, created, randomizer, race } = profile;
   const saves = useHomeTabSaves({ profileId, isGameRunning, onStartGame });
   const { heroSave, normalScreenshots, busyNormal, handleLoadNormal, handleImportSram } = saves;
   const { reveal, canReveal } = useRevealProfileFolder(profileId);
@@ -42,8 +43,8 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   const facts = useMemo(() => {
     const run = buildRandomizerFacts(t, randomizer, randomizerStatus);
     const own = factGroupOf(buildProfileFacts({ romFile, lastPlayed, created }, t, dates));
-    return run ? [own, factGroupOf(run)] : [own];
-  }, [romFile, lastPlayed, created, randomizer, randomizerStatus, t, dates]);
+    return [own, ...(run ? [factGroupOf(run)] : []), ...(race ? [factGroupOf(buildRaceFacts(race, t))] : [])];
+  }, [romFile, lastPlayed, created, randomizer, race, randomizerStatus, t, dates]);
 
   const handleImportSramClick = useCallback(() => void handleImportSram(), [handleImportSram]);
 
@@ -58,7 +59,7 @@ const HomeHeroContent = (props: HomeHeroContentProps) => {
   return (
     <>
       <Eyebrow>{t('profiles:home.mode')}</Eyebrow>
-      <Title>{text(MODE_BADGE_MESSAGES[mode])}</Title>
+      <Title>{race === undefined ? text(MODE_BADGE_MESSAGES[mode]) : t('race:title')}</Title>
       <Backdrop kind="node" node={backdrop} />
       {art !== null && <Art kind="image" src={art} alt="" pixelated />}
       <Actions>
