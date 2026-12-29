@@ -413,6 +413,7 @@
           {
             "kind": "element",
             "id": "pad-item",
+            "visible": {"from": "data", "expr": "filled == 1"},
             "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
             "size": {"w": {"px": 10}, "h": {"px": 10}},
             "margin": {"left": 0.5, "top": 0.5},
