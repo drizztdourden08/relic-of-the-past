@@ -119,5 +119,6 @@
   "presets.preset": "Förval",
   "presets.own-setting": "Din egen inställning",
   "presets.more": "Förvalsåtgärder",
-  "tracker.trick.title": "Bara öppen med ett trick: {tricks}"
+  "tracker.trick.title": "Bara öppen med ett trick: {tricks}",
+  "tracker.badge.trick": "trick"
 }

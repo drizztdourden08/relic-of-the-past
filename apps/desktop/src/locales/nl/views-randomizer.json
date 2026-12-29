@@ -119,5 +119,6 @@
   "presets.preset": "Preset",
   "presets.own-setting": "Je eigen instelling",
   "presets.more": "Presetacties",
-  "tracker.trick.title": "Alleen open met een truc: {tricks}"
+  "tracker.trick.title": "Alleen open met een truc: {tricks}",
+  "tracker.badge.trick": "truc"
 }

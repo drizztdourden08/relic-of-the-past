@@ -13572,6 +13572,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:presets.own-setting': Record<never, never>;
     'views-randomizer:presets.more': Record<never, never>;
     'views-randomizer:tracker.trick.title': { tricks: string | number };
+    'views-randomizer:tracker.badge.trick': Record<never, never>;
     'views-shadow-editor:tool.select': Record<never, never>;
     'views-shadow-editor:tool.shape': Record<never, never>;
     'views-shadow-editor:tool.draw': Record<never, never>;

@@ -55,6 +55,14 @@
   white-space: nowrap;
 }
 
+.tracker-check__trick {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--c-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .tracker-check__type {
   flex: none;
   color: var(--c-text-dim);

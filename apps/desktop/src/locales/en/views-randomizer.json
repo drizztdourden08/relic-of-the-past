@@ -119,5 +119,6 @@
   "presets.preset": "Preset",
   "presets.own-setting": "Your own setting",
   "presets.more": "Preset actions",
-  "tracker.trick.title": "Open only with a trick: {tricks}"
+  "tracker.trick.title": "Open only with a trick: {tricks}",
+  "tracker.badge.trick": "trick"
 }

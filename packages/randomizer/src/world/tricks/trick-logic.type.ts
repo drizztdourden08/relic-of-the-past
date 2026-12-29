@@ -15,4 +15,4 @@ interface TrickPassage extends RegionGraphRow {
   trick: LogicTrickId;
 }
 
-export type { LogicTrickId, TrickGroupId, TrickLogicGroup, TrickPassage };
+export type { LogicTrickId, TrickLogicGroup, TrickPassage };

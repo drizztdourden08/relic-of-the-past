@@ -119,5 +119,6 @@
   "presets.preset": "プリセット",
   "presets.own-setting": "自分の設定",
   "presets.more": "プリセットの操作",
-  "tracker.trick.title": "テクニックを使えば開きます：{tricks}"
+  "tracker.trick.title": "テクニックを使えば開きます：{tricks}",
+  "tracker.badge.trick": "テクニック"
 }

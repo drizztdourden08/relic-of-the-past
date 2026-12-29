@@ -119,5 +119,6 @@
   "presets.preset": "Vorlage",
   "presets.own-setting": "Eigene Einstellung",
   "presets.more": "Aktionen für Vorlagen",
-  "tracker.trick.title": "Nur mit einem Trick offen: {tricks}"
+  "tracker.trick.title": "Nur mit einem Trick offen: {tricks}",
+  "tracker.badge.trick": "Trick"
 }

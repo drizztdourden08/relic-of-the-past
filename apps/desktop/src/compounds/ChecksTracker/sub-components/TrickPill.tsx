@@ -8,7 +8,7 @@ const TrickPill = ({ tricks, className }: TrickPillProps) => {
   if (tricks === undefined || tricks === '') return null;
   return (
     <Status className={className} tone="warning" variant="pill" title={t('views-randomizer:tracker.trick.title', { tricks })}>
-      {tricks}
+      {t('views-randomizer:tracker.badge.trick')}
     </Status>
   );
 };

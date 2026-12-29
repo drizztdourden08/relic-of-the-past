@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind component */
-import { useText } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { getGroupValue } from '@rotp/game-data';
 import { checkName, groupValueText } from '@app/game/record-text';
@@ -9,11 +9,11 @@ import { CheckStatusIcon } from './CheckStatusIcon';
 import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
 import { PlaceName } from './PlaceName';
-import { TrickPill } from './TrickPill';
 import { SwapBadge } from './SwapBadge';
 import './TrackerCheckRow.css';
 
 const TrackerCheckRow = (props: TrackerCheckRowProps) => {
+  const t = useT();
   const text = useText();
   const { check, status, detailed, item, foreignItem, now, leftOpen, tricks, tailAt } = props;
   const { shownId, name } = displayItemOf(item, foreignItem);
@@ -26,12 +26,14 @@ const TrackerCheckRow = (props: TrackerCheckRowProps) => {
           {detailed && (
             <Text variant="caption" className="tracker-check__item" title={name}>{name ?? '-'}</Text>
           )}
+          {tricks && (
+            <Text variant="caption" className="tracker-check__trick" title={t('views-randomizer:tracker.trick.title', { tricks })}>{tricks}</Text>
+          )}
           <Text variant="caption" className="tracker-check__type">{text(groupValueText('type', getGroupValue(check, 'type')))}</Text>
         </Box>
       </Box>
       <NowPill now={now} status={status} />
       {leftOpen && <LeftOpenPill />}
-      <TrickPill tricks={tricks} />
       <SwapBadge check={check} shown={shownId} />
     </Box>
   );

@@ -119,5 +119,6 @@
   "presets.preset": "Preset",
   "presets.own-setting": "La tua impostazione",
   "presets.more": "Azioni dei preset",
-  "tracker.trick.title": "Aperto solo con un trucco: {tricks}"
+  "tracker.trick.title": "Aperto solo con un trucco: {tricks}",
+  "tracker.badge.trick": "trucco"
 }
