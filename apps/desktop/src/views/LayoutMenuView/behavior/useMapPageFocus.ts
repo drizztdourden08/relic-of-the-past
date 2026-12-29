@@ -1,13 +1,21 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect } from 'react';
 import { useMapPageStore } from '@app/stores/map-page-store';
-import { ROOM_ADDRESS } from '../LayoutMenuView.constants';
+import { FLOOR_ADDRESS, ROOM_ADDRESS } from '../LayoutMenuView.constants';
+
+const numberIn = (address: RegExp, focus: string | null): number | null => {
+  const found = focus === null ? undefined : address.exec(focus)?.[1];
+  return found === undefined ? null : Number(found);
+};
 
 const useMapPageFocus = (focus: string | null): void => {
-  const { lookAt, reset } = useMapPageStore.getState();
-  const room = focus === null ? undefined : ROOM_ADDRESS.exec(focus)?.[1];
+  const { lookAt, showFloor, reset } = useMapPageStore.getState();
+  const room = numberIn(ROOM_ADDRESS, focus);
+  const floor = numberIn(FLOOR_ADDRESS, focus);
 
-  useEffect(() => { if (room !== undefined) lookAt(Number(room)); }, [lookAt, room]);
+  useEffect(() => { if (room !== null) lookAt(room); }, [lookAt, room]);
+
+  useEffect(() => { if (floor !== null) showFloor(floor); }, [floor, showFloor]);
 
   useEffect(() => reset, [reset]);
 };

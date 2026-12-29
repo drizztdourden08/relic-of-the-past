@@ -8,8 +8,7 @@ const span = (starts: readonly number[]): Span => {
   const first = Math.min(...starts) / MAP_SCREEN_CELLS;
   const count = Math.max(...starts) / MAP_SCREEN_CELLS - first + 1;
   const missing = Math.max(0, LEAST_CELLS - count);
-  const from = Math.min(first, MAP_FLOOR_ROOMS - count - missing);
-  return { from: from * MAP_SCREEN_CELLS, size: (count + missing) * MAP_SCREEN_CELLS };
+  return { from: (first - missing / 2) * MAP_SCREEN_CELLS, size: (count + missing) * MAP_SCREEN_CELLS };
 };
 
 const usedCells = (corners: readonly CellPoint[]): MapBox => {

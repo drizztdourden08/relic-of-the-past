@@ -1,7 +1,8 @@
 /* @layer renderer-lib @kind logic */
 import type { MapState } from '@rotp/game-data';
 import type { MapPose } from '@app/compounds/HudMap';
-import { inGrid, roomCorner } from './room-corner';
+import { inGrid } from './in-grid';
+import { roomCorner } from './room-corner';
 import { CELL_PX, HERO_MIDDLE, ROOMS_PER_ROW, TURNS } from './map-view.constants';
 import type { MapFile } from './map-view.type';
 

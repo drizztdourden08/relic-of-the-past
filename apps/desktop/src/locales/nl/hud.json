@@ -708,5 +708,6 @@
   "schema.map.door": "Open deuren en treden",
   "schema.map.key": "Deuren voor kleine sleutels",
   "schema.map.big-key": "Deuren voor de grote sleutel",
-  "schema.map.slat": "Schuiven"
+  "schema.map.slat": "Schuiven",
+  "variable.map-floors.note": "Hoeveel verdiepingen van de kerker de kaart kan tonen."
 }

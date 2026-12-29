@@ -6420,6 +6420,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.key': Record<never, never>;
     'hud:schema.map.big-key': Record<never, never>;
     'hud:schema.map.slat': Record<never, never>;
+    'hud:variable.map-floors.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;

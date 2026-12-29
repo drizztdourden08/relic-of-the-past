@@ -13,7 +13,10 @@ const MAP_TONES: Omit<HudMapSpec, 'type' | 'view'> = {
   hero: '#ffe03a',
 };
 
-const MAP_PLATE: HudBoxStyle = { background: 'rgba(10, 16, 13, 0.86)', border: { width: 1, color: '#ffffff' }, radius: 100 };
+const PLATE_GROUND = 'rgba(10, 16, 13, 0.86)';
+const PLATE_LINE = '#ffffff';
+
+const MAP_PLATE: HudBoxStyle = { background: PLATE_GROUND, border: { width: 1, color: PLATE_LINE }, radius: 100 };
 
 const MAP_SIDE = 48;
 

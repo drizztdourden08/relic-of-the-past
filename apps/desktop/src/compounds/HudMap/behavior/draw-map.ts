@@ -26,7 +26,7 @@ const drawPieces = (drawing: MapDrawing): void => {
   ctx.translate(-sight.x, -sight.y);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  if (look.grid !== null && view.box) drawGrid(ctx, { box: view.box, sight, size: drawing.size, color: look.grid });
+  if (look.grid !== null) drawGrid(ctx, { sight, size: drawing.size, color: look.grid });
   pieces.forEach(({ piece, art }) => { if (art.edge) place(art.edge, piece); });
   pieces.forEach(({ piece, art }) => place(art.floor, piece));
   const door = Math.max(DOOR_CELLS, (sign * DOOR_OF_SIGN) / sight.scale);

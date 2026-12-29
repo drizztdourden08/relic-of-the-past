@@ -708,5 +708,6 @@
   "schema.map.door": "Öppna dörrar och trappsteg",
   "schema.map.key": "Dörrar för små nycklar",
   "schema.map.big-key": "Dörrar för stora nyckeln",
-  "schema.map.slat": "Fällgaller"
+  "schema.map.slat": "Fällgaller",
+  "variable.map-floors.note": "Hur många våningar av grottan kartan kan visa."
 }

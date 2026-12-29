@@ -708,5 +708,6 @@
   "schema.map.door": "開いたとびらと段",
   "schema.map.key": "小さなカギのとびら",
   "schema.map.big-key": "大きなカギのとびら",
-  "schema.map.slat": "シャッター"
+  "schema.map.slat": "シャッター",
+  "variable.map-floors.note": "地図に出せるダンジョンの階の数。"
 }

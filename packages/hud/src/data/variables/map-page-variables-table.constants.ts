@@ -17,6 +17,7 @@ const MAP_ENTRY_VARIABLES: readonly HudVariableDef[] = [
 ];
 
 const MAP_PAGE_VARIABLES: readonly HudVariableDef[] = [
+  { name: 'map_floors', note: { key: 'hud:variable.map-floors.note' } },
   { name: 'map_ready', note: { key: 'hud:variable.map-ready.note' } },
   { name: 'map_x', note: { key: 'hud:variable.map-x.note' } },
   { name: 'map_y', note: { key: 'hud:variable.map-y.note' } },
