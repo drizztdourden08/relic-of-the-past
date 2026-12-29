@@ -13,6 +13,7 @@
 #include "misc.h"
 #include "player_oam.h"
 #include "game_hooks.h"
+#include "shared_progress.h"
 #include "tagalong.h"
 #include "messaging.h"
 #include "assets.h"
@@ -2056,15 +2057,16 @@ void RoomBounds_SubA(RoomBounds *r) {
   r->a1 -= 0x100;
 }
 
+// A change of room counts the submodule up, it does not set it: a potion drunk on the same frame has
+// already moved it, and the count then lands on another mode, as on the cartridge. From 0 it is 1 and 2.
 void Dungeon_StartInterRoomTrans_Left() {
-  assert(submodule_index == 0);
   link_quadrant_x ^= 1;
   Dungeon_AdjustQuadrant();
   RoomBounds_SubA(&room_bounds_x);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_X(link_quadrant_x ^ 1);
   HandleEdgeTransition_AdjustCameraBoundaries(3);
-  submodule_index = 1;
+  submodule_index++;
   if (link_quadrant_x) {
     RoomBounds_SubB(&room_bounds_x);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2081,7 +2083,7 @@ void Dungeon_StartInterRoomTrans_Left() {
       }
       dungeon_room_index--;
     }
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -2100,14 +2102,13 @@ void Dung_StartInterRoomTrans_Left_Plus() {
 }
 
 void Dungeon_StartInterRoomTrans_Up() {
-  assert(submodule_index == 0);
   link_quadrant_y ^= 2;
   Dungeon_AdjustQuadrant();
   RoomBounds_SubA(&room_bounds_y);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_Y(link_quadrant_y ^ 2);
   HandleEdgeTransition_AdjustCameraBoundaries(1);
-  submodule_index = 1;
+  submodule_index++;
   if (link_quadrant_y) {
     RoomBounds_SubB(&room_bounds_y);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2130,7 +2131,7 @@ void Dungeon_StartInterRoomTrans_Up() {
     }
     BYTE(dungeon_room_index) -= 0x10;
     GbaAlttp_RetargetVerticalDoor(true);
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -2144,14 +2145,13 @@ void Dungeon_StartInterRoomTrans_Up() {
 }
 
 void Dungeon_StartInterRoomTrans_Down() {
-  assert(submodule_index == 0);
   link_quadrant_y ^= 2;
   Dungeon_AdjustQuadrant();
   RoomBounds_AddA(&room_bounds_y);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_Y(link_quadrant_y);
   HandleEdgeTransition_AdjustCameraBoundaries(0);
-  submodule_index = 1;
+  submodule_index++;
   if (!link_quadrant_y) {
     RoomBounds_AddB(&room_bounds_y);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2166,7 +2166,7 @@ void Dungeon_StartInterRoomTrans_Down() {
     }
     BYTE(dungeon_room_index) += 16;
     GbaAlttp_RetargetVerticalDoor(false);
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -2662,7 +2662,7 @@ void Dungeon_LoadRoom() {  // 81873a
 
   for (dung_load_ptr_offs = 0; dung_load_ptr_offs != 0x18C; dung_load_ptr_offs += 4) {
     MovableBlockData m = movable_block_datas[dung_load_ptr_offs >> 2];
-    if (m.room == dungeon_room_index)
+    if (m.room == dungeon_room_index && !GameHook_BlocksStayOut())
       DrawObjects_PushableBlock(m.tilemap, dung_load_ptr_offs);
   }
 
@@ -2719,7 +2719,7 @@ void RoomDraw_DrawAllObjects(const uint8 *level_data) {  // 8188e4
 }
 
 void RoomData_DrawObject_Door(uint16 a) {  // 818916
-  uint8 door_type = a >> 8;
+  uint8 door_type = GameHook_OpenDoorType(a >> 8);
   uint8 position = a >> 4 & 0xf;
 
   switch (a & 3) {
@@ -3647,7 +3647,7 @@ void RoomDraw_SinglePot(const uint16 *src, uint16 *dst, uint16 dsto) {  // 81b39
 }
 
 void RoomDraw_BombableFloor(const uint16 *src, uint16 *dst, uint16 dsto) {  // 81b3e1
-  if (dungeon_room_index == 101 && (dung_savegame_state_bits & 0x1000)) {
+  if (dungeon_room_index == 101 && (dung_savegame_state_bits & 0x1000) || GameHook_FloorsLieOpen()) {
     dung_draw_width_indicator = 0;
     dung_draw_height_indicator = 0;
     Object_Hole(SrcPtr(0x5aa), dst);
@@ -4146,6 +4146,7 @@ void Dungeon_LoadDoorAttribute() {  // 81be17
   }
   Dungeon_LoadSingleDoorTileAttribute();
   ChangeDoorToSwitch();
+  GameHook_PegsLieDown();
   overworld_map_state += 1;
 }
 
@@ -4315,6 +4316,8 @@ void ChangeDoorToSwitch() {  // 81c1ba
 }
 
 void Dungeon_FlipCrystalPegAttribute() {  // 81c22a
+  if (GameHook_PegsLieDown())
+    return;
   for (int i = 0xfff; i >= 0; i--) {
     if ((dung_bg2_attr_table[i] & ~1) == 0x66)
       dung_bg2_attr_table[i] ^= 1;
@@ -8049,14 +8052,13 @@ void HandleEdgeTransitionMovementEast_RightBy8() {  // 82b62e
 }
 
 void Dungeon_StartInterRoomTrans_Right() {  // 82b63a
-  assert(submodule_index == 0);
   link_quadrant_x ^= 1;
   Dungeon_AdjustQuadrant();
   RoomBounds_AddA(&room_bounds_x);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_X(link_quadrant_x);
   HandleEdgeTransition_AdjustCameraBoundaries(2);
-  submodule_index = 1;
+  submodule_index++;
   if (!link_quadrant_x) {
     RoomBounds_AddB(&room_bounds_x);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -8073,7 +8075,7 @@ void Dungeon_StartInterRoomTrans_Right() {  // 82b63a
       }
       dungeon_room_index += 1;
     }
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -8147,7 +8149,8 @@ void Dung_SaveDataForCurrentRoom() {  // 82b947
   (*SaveDungInfoFor(dungeon_room_index)) =
     (dung_savegame_state_bits >> 4) |
     (dung_door_opened & 0xf000) |
-    dung_quadrants_visited;
+    dung_quadrants_visited |
+    GameHook_SharedRoomFlags(dungeon_room_index);  // what a partner did here (shared_progress_room.c)
 }
 
 void HandleEdgeTransition_AdjustCameraBoundaries(uint8 arg) {  // 82b9dc
@@ -8845,7 +8848,7 @@ void Dungeon_LoadCustomTileAttr() {  // 8e942a
 void Link_CheckBunnyStatus() {  // 8ffd22
   if (link_player_handler_state == kPlayerState_RecoilWall) {
     link_player_handler_state =
-      !link_is_bunny_mirror ? kPlayerState_Ground :
+      !(GameHook_OriginalQuirk(kOriginalQuirk_SuperBunny) ? BYTE(BG1HOFS_copy2) : link_is_bunny_mirror) ? kPlayerState_Ground :
       link_item_moon_pearl ? kPlayerState_TempBunny : kPlayerState_PermaBunny;
   }
 }

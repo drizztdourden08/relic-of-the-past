@@ -115,5 +115,9 @@
   "controls.presetMessage": "Tilldela \"{deviceName}\" till den här profilen och använda dess standardmappningar? Det skriver över alla nuvarande tilldelningar.",
   "controls.deleteMessage": "Ta bort \"{profileName}\"? Det går inte att ångra.",
   "controls.inputConnected": "{name} är ansluten.",
-  "controls.inputNotConnected": "{name} är inte ansluten."
+  "controls.inputNotConnected": "{name} är inte ansluten.",
+  "overlay.direction.up": "Upp",
+  "overlay.direction.right": "Höger",
+  "overlay.direction.down": "Ner",
+  "overlay.direction.left": "Vänster"
 }

@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { FactsPanelFact } from '@drizztdourden08/tessera/composites';
-import type { ProfileModeId } from '@app/compounds/ModeBadge';
+import type { ProfileModeId } from '@app/profile-modes';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 import type { ProfileLanguage } from '../../profile-language.type';
 

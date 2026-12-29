@@ -4,6 +4,7 @@
 #include "sprite_main.h"
 #include "game_hooks.h"
 #include "gba_alttp.h"
+#include "game_hooks.h"
 
 uint16 Overlord_GetX(int k) { return (overlord_x_lo[k] | overlord_x_hi[k] << 8); }
 uint16 Overlord_GetY(int k) { return (overlord_y_lo[k] | overlord_y_hi[k] << 8); }
@@ -90,6 +91,8 @@ void Overlord_SpawnBoulder() {  // 89b714
 }
 
 void Overlord_Main() {  // 89b773
+  if (GameHook_OverlordsStayOut())
+    return;
   Overlord_ExecuteAll();
   Overlord_SpawnBoulder();
 }

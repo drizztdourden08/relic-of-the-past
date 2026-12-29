@@ -16,6 +16,7 @@ import { takePageData } from './take-page-report';
 import { watchOf } from './watch-of';
 
 const refuse = (socket: Duplex, line: string): void => {
+  socket.on('error', () => socket.destroy());
   socket.end(`HTTP/1.1 ${line}\r\nconnection: close\r\ncontent-length: 0\r\n\r\n`);
 };
 

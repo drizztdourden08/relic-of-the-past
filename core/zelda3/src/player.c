@@ -14,6 +14,7 @@
 #include "player_oam.h"
 #include "sprite_main.h"
 #include "game_hooks.h"
+#include "message_items.h"
 #include "gba_alttp.h"
 
 static bool g_ApplyLinksMovementToCamera_called;
@@ -173,6 +174,7 @@ void Link_Main() {  // 878000
 
 void Link_ControlHandler() {  // 87807f
   GameHook_ApKillApply();
+  GameHook_ShedHarm();
   if (link_give_damage) {
     if (link_cape_mode) {
       link_give_damage = 0;
@@ -285,7 +287,8 @@ void PlayerHandler_00_Ground_3() {  // 8781a0
 
   if (!Link_HandleToss()) {
     Link_HandleAPress();
-    if ((link_state_bits | link_grabbing_wall) == 0 && link_unk_master_sword == 0 && link_player_handler_state != kPlayerState_StartDash) {
+    if ((link_state_bits | link_grabbing_wall) == 0 && link_unk_master_sword == 0 &&
+        (link_player_handler_state != kPlayerState_StartDash || GameHook_OriginalQuirk(kOriginalQuirk_DashItems))) {
       Link_HandleYItem();
       // Ensure we're not handling potions. Things further
       // down don't assume this and change the module indexes randomly.
@@ -1531,6 +1534,8 @@ endif_1:
 
   // Initiate fall down
   if (player_near_pit_state != 2) {
+    if (GameHook_PitIsSpared())
+      return;
     if (link_item_moon_pearl) {
       link_need_for_poof_for_transform = 0;
       link_is_bunny = 0;
@@ -1558,7 +1563,8 @@ endif_1:
   link_give_damage = 0;
   link_is_transforming = 0;
   Link_ForceUnequipCape_quietly();
-  link_disable_sprite_damage++;
+  if (!GameHook_OriginalQuirk(kOriginalQuirk_FallTouch))
+    link_disable_sprite_damage++;
   if (!sign8(--byte_7E005C))
     return;
   uint8 x = ++link_this_controls_sprite_oam;
@@ -1738,7 +1744,7 @@ void PlayerHandler_04_Swimming() {  // 87963b
   link_spin_attack_step_counter = 0;
   link_state_bits = 0;
   link_picking_throw_state = 0;
-  if (!link_item_flippers)
+  if (!link_item_flippers && !GameHook_OriginalQuirk(kOriginalQuirk_SwimAnyone))
     return;
 
   Link_HandleDiving();
@@ -2551,7 +2557,7 @@ void LinkItem_Bottle() {  // 87a15b
   button_mask_b_y &= ~0x40;
   int btidx = link_item_bottle_index - 1;
   uint8 b = link_bottle_info[btidx];
-  if (b == 0)
+  if (b == 0 || GameHook_PotionWaitsForMessage(b))
     return;
   if (b < 3) {
 fail:
@@ -2720,7 +2726,7 @@ void LinkItem_Flute() {  // 87a3db
     return;
   flute_countdown = 128;
   Ancilla_Sfx2_Near(19);
-  if (player_is_indoors || overworld_screen_index & 0x40 || main_module_index == 11)
+  if (!GameHook_FluteIsHeard(!(player_is_indoors || overworld_screen_index & 0x40 || main_module_index == 11)))
     return;
   int i = 4;
   do {
@@ -3028,7 +3034,8 @@ void LinkItem_Mirror() {  // 87a91a
     return;
   }
 
-  DoSwordInteractionWithTiles_Mirror();
+  if (!GameHook_MirrorWaitsForMessage())
+    DoSwordInteractionWithTiles_Mirror();
 }
 
 void DoSwordInteractionWithTiles_Mirror() {  // 87a95c
@@ -3036,7 +3043,7 @@ void DoSwordInteractionWithTiles_Mirror() {  // 87a95c
     if (flag_block_link_menu)
       return;
     Mirror_SaveRoomData();
-    if (sound_effect_1 != 60) {
+    if (sound_effect_1 != 60 || GameHook_OriginalQuirk(kOriginalQuirk_MirrorBlocks)) {
       index_of_changable_dungeon_objs[0] = 0;
       index_of_changable_dungeon_objs[1] = 0;
     }

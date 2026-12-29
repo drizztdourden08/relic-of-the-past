@@ -115,5 +115,9 @@
   "controls.presetMessage": "\"{deviceName}\" aan dit profiel toewijzen en de standaardtoewijzingen toepassen? Hiermee worden alle huidige toewijzingen overschreven.",
   "controls.deleteMessage": "\"{profileName}\" verwijderen? Dit kan niet ongedaan worden gemaakt.",
   "controls.inputConnected": "{name} is verbonden.",
-  "controls.inputNotConnected": "{name} is niet verbonden."
+  "controls.inputNotConnected": "{name} is niet verbonden.",
+  "overlay.direction.up": "Omhoog",
+  "overlay.direction.right": "Rechts",
+  "overlay.direction.down": "Omlaag",
+  "overlay.direction.left": "Links"
 }

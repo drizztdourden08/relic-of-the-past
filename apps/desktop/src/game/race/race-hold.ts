@@ -44,6 +44,11 @@ const releaseAt = (startsAt: number): void => {
   timer.id = setTimeout(() => releaseAt(startsAt), left);
 };
 
-const raceHold = { hold, forget, release, releaseAt };
+const wait = (): void => {
+  stopTimer();
+  useRaceStore.setState({ phase: 'ready', startsAt: null });
+};
+
+const raceHold = { hold, forget, release, releaseAt, wait };
 
 export { raceHold };

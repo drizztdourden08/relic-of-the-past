@@ -6,6 +6,7 @@ const PauseLabel = ({ name, tiles, scale, spritesBase }: PauseLabelProps) => {
 
   return (
     <img
+      alt=""
       src={`${spritesBase}pause-label-${name}.png`}
       width={tile * tiles}
       height={tile}
