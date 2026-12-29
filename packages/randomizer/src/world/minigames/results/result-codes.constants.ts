@@ -1,6 +1,11 @@
 /* @layer shared-game @kind constants */
 const RESULT = { item: 0x80, bee: 0xfe, nothing: 0xff } as const;
 
+const PRIZE_IDS = [
+  'rupees-1', 'rupees-5', 'rupees-20', 'rupees-50', 'rupees-100', 'rupees-300', 'bombs-1', 'bombs-3', 'bombs-10',
+  'arrows-1', 'arrows-10', 'heart', 'magic', 'bee', 'nothing',
+] as const;
+
 const PRIZE_RESULT = {
   'rupees-1': 0x34,
   'rupees-5': 0x35,
@@ -17,6 +22,6 @@ const PRIZE_RESULT = {
   magic: 0x45,
   bee: RESULT.bee,
   nothing: RESULT.nothing,
-} as const;
+} as const satisfies Record<(typeof PRIZE_IDS)[number], number>;
 
-export { PRIZE_RESULT, RESULT };
+export { PRIZE_IDS, PRIZE_RESULT, RESULT };

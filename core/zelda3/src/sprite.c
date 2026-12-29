@@ -1075,7 +1075,7 @@ int Sprite_SpawnThrowableTerrain_silently(uint8 what, uint16 x, uint16 y) {  // 
 }
 
 void Sprite_SpawnSecret(int k) {  // 868264
-  if (!player_is_indoors && (GetRandomNumber() & 8))
+  if (!player_is_indoors && !GameHook_SecretIsSure() && (GetRandomNumber() & 8))
     return;
   int b = BYTE(dung_secrets_unk1);
   if (b == 0)
@@ -3953,6 +3953,7 @@ void Overworld_LoadSprites() {  // 89c4ac
     uint8 r5 = x & 0xf | y << 4;
     sprite_where_in_overworld[r5 | r6 << 8] = src[2] + 1;
   }
+  GameHook_GroveHostPlace();
 }
 
 void Sprite_ActivateAllProxima() {  // 89c55e

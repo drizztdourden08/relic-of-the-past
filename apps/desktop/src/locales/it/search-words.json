@@ -235,5 +235,6 @@
   "setting.minimapStrength": "mappa, cartina, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "mappa, cartina, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "mappa, cartina, Minimap, map turn rotate north",
-  "setting.hudButtonSize": "pulsanti, dimensione, grande, piccolo, button size scale"
+  "setting.hudButtonSize": "pulsanti, dimensione, grande, piccolo, button size scale",
+  "setting.groveGames": "radura, bosco, giochi, minigioco, palla, vasi, ragazzo del flauto, padre, bullo, amico, rupie, nuovo, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

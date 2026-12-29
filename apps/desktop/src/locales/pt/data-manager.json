@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Masmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Itens",
+  "option-tabs.minigames": "Minijogos",
   "option-tabs.panel": "opções do randomizador",
   "option-tabs.pond": "Fontes das fadas",
   "option-tabs.pool": "Pool de itens",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Este conjunto não tem nomes.",
   "package-names.need-change": "Ainda não mudou nenhum nome neste conjunto. Mude um primeiro ou escolha \"Todos os nomes\".",
   "lobby.seats-free": "{free} de {total} vagas livres",
+  "settings-sections.label.grove-games": "Jogos na clareira",
   "option-tabs.presets": "Presets",
   "option-tabs.preset-start": "Os valores iniciais desta parte.",
-  "option-tabs.minigames": "Minijogos",
   "option-tabs.tricks": "Truques"
 }

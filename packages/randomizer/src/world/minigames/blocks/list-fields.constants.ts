@@ -1,6 +1,6 @@
 /* @layer shared-game @kind constants */
 import type { FieldValues, SettingShares } from '../../setting-pattern';
-import { PRIZE_RESULT } from '../results/result-codes.constants';
+import { PRIZE_IDS } from '../results/result-codes.constants';
 import type { ListFields } from './block-fields.type';
 import { blockChoice } from './block-choice';
 import { blockText } from './block-text';
@@ -15,7 +15,7 @@ const isListed = ({ way }: FieldValues): boolean => way !== 'original';
 const LIST_FIELDS: ListFields = {
   way: {
     kind: 'pick', label: blockText('way'), start: 'original',
-    of: ['original', 'chance', 'sure', 'limit'].map((value) => blockChoice('way', value)),
+    of: (['original', 'chance', 'sure', 'limit'] as const).map((value) => blockChoice(`way.${value}`)),
   },
   items: { kind: 'number', label: blockText('items'), min: 0, max: 10, start: 1, shown: isListed },
   percent: {
@@ -25,7 +25,7 @@ const LIST_FIELDS: ListFields = {
   latest: { kind: 'number', label: blockText('latest'), min: 1, max: 60, start: 15, shown: ({ way }) => way === 'limit' },
   contents: {
     kind: 'shares', label: blockText('contents'), start: START_CONTENTS, shown: isListed,
-    of: Object.keys(PRIZE_RESULT).map((value) => blockChoice('prize', value)),
+    of: PRIZE_IDS.map((value) => blockChoice(`prize.${value}`)),
   },
 };
 

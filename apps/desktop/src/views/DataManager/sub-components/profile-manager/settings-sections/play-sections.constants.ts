@@ -43,6 +43,7 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
     { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
     { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
+    { key: 'groveGames', label: msg('data-manager:settings-sections.label.grove-games') },
     { key: 'flyingTilesMode', label: msg('data-manager:settings-sections.label.flying-tiles-mode'), format: formatFlyingTilesMode },
     { key: 'flyingTileDesign', label: msg('data-manager:settings-sections.label.flying-tile-design'), format: formatFlyingTileDesigns },
     { key: 'flyingTileSet', label: msg('data-manager:settings-sections.label.flying-tile-set'), format: formatFlyingTileDesigns },

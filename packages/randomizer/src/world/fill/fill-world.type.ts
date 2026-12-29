@@ -5,6 +5,7 @@ import type { LocationKey } from '../location-key';
 import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
 import type { SellerTermsView } from '../sellers';
+import type { StartGear } from '../start-of-game';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
@@ -55,6 +56,8 @@ interface FillWorldOptions {
   minigames?: MinigameWorld;
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];
+  openStart?: boolean;
+  startGear?: StartGear;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
   medallions: MedallionPair;

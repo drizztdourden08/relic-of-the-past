@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Loch",
   "option-tabs.goal": "Cel",
   "option-tabs.items": "Przedmioty",
+  "option-tabs.minigames": "Minigry",
   "option-tabs.panel": "opcje randomizera",
   "option-tabs.pond": "Wróżkowe fontanny",
   "option-tabs.pool": "Pula przedmiotów",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Ten zestaw nie ma nazw.",
   "package-names.need-change": "W tym zestawie nie zmieniono jeszcze żadnej nazwy. Najpierw zmień jedną albo wybierz \"Wszystkie nazwy\".",
   "lobby.seats-free": "wolne miejsca: {free} z {total}",
+  "settings-sections.label.grove-games": "Gry na polanie",
   "option-tabs.presets": "Presety",
   "option-tabs.preset-start": "Wartości początkowe tej części.",
-  "option-tabs.minigames": "Minigry",
   "option-tabs.tricks": "Sztuczki"
 }

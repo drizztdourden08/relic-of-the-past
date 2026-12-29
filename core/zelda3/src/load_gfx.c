@@ -632,6 +632,7 @@ void Gfx_LoadSpritesInner(uint8 *dst) {  // 80d706
   // full load puts the right ones back.
   GbaAlttp_SelectDungeonSpriteSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1,
                                      &sprite_gfx_subset_2, &sprite_gfx_subset_3);
+  GameHook_GroveSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1, &sprite_gfx_subset_2, &sprite_gfx_subset_3);
 
   len = Decomp_spr(dst, sprite_gfx_subset_0);
   assert(len == 0x600);
@@ -832,6 +833,7 @@ void Gfx_ReloadSpriteSheetsImmediate(void) {
   if (p[3]) sprite_gfx_subset_3 = p[3];
   GbaAlttp_SelectDungeonSpriteSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1,
                                      &sprite_gfx_subset_2, &sprite_gfx_subset_3);
+  GameHook_GroveSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1, &sprite_gfx_subset_2, &sprite_gfx_subset_3);
   LoadSpriteGraphics(&g_zenv.vram[0x5000], sprite_gfx_subset_0, &g_ram[0x7800]);
   LoadSpriteGraphics(&g_zenv.vram[0x5400], sprite_gfx_subset_1, &g_ram[0x7e00]);
   LoadSpriteGraphics(&g_zenv.vram[0x5800], sprite_gfx_subset_2, &g_ram[0x8400]);
@@ -848,6 +850,7 @@ void InitializeTilesets() {  // 80e19b
   if (p[3]) sprite_gfx_subset_3 = p[3];
   GbaAlttp_SelectDungeonSpriteSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1,
                                      &sprite_gfx_subset_2, &sprite_gfx_subset_3);
+  GameHook_GroveSheets(&sprite_gfx_subset_0, &sprite_gfx_subset_1, &sprite_gfx_subset_2, &sprite_gfx_subset_3);
 
   LoadSpriteGraphics(&g_zenv.vram[0x5000], sprite_gfx_subset_0, &g_ram[0x7800]);
   LoadSpriteGraphics(&g_zenv.vram[0x5400], sprite_gfx_subset_1, &g_ram[0x7e00]);

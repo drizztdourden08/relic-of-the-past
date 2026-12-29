@@ -7,7 +7,7 @@ const RAW_FEATURE_KEYS = [
   'widescreenSprites', 'widescreenVisualFixes', 'cameraLockToViewport', 'smoothTransitions',
   'perGroupVolume', 'autoSkipDialog',
   'prefillFileName', 'extendedLetters',
-  'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'wallmastersStayDefeated',
+  'coloredRupees', 'itemSheen', 'archeryNeedsBow', 'wallmastersStayDefeated', 'groveGames',
   'clearOldRoomEnemies', 'spriteReplacement',
   'jaFileSelectStyle', 'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',

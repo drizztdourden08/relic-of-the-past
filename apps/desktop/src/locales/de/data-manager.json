@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Ziel",
   "option-tabs.items": "Gegenstände",
+  "option-tabs.minigames": "Minispiele",
   "option-tabs.panel": "Randomizer-Optionen",
   "option-tabs.pond": "Feenteiche",
   "option-tabs.pool": "Gegenstandspool",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Dieses Set hat keine Namen.",
   "package-names.need-change": "Du hast in diesem Set noch keinen Namen geändert. Ändere erst einen oder wähle \"Alle Namen\".",
   "lobby.seats-free": "{free} von {total} Plätzen frei",
+  "settings-sections.label.grove-games": "Spiele auf der Lichtung",
   "option-tabs.presets": "Vorlagen",
   "option-tabs.preset-start": "Die Startwerte dieses Teils.",
-  "option-tabs.minigames": "Minispiele",
   "option-tabs.tricks": "Tricks"
 }

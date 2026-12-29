@@ -15,6 +15,8 @@ bool GameHook_MinigameCanPay(int game, int rupees);
 void GameHook_MinigamePay(int game, int rupees);
 // Both in one step, for a host that tests and takes in one expression.
 bool GameHook_MinigameTakeFee(int game, int rupees);
+// The Rupees the next round costs, |other| when its price is something else or nothing, or no price is set.
+int GameHook_MinigameRupees(int game, int other);
 // The line for a round that is not played: what is missing after a yes, |vendored| after a no.
 int GameHook_MinigameRefusal(int game, int vendored);
 

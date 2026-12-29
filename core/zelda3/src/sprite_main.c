@@ -1339,10 +1339,10 @@ void Sprite_EE_MovableMantle(int k) {
   Sprite_NullifyHookshotDrag();
   Sprite_RepelDash();
 
-  if (follower_indicator != 1 || !GameHook_MantleRequirementSatisfied() || link_is_running || sprite_G[k] == 0x90 || sign8(link_actual_vel_x - 24))
+  if (!GameHook_MantleMoves(follower_indicator == 1) || !GameHook_MantleRequirementSatisfied() || link_is_running || sprite_G[k] == 0x90 || sign8(link_actual_vel_x - 24))
     return;
 
-  which_starting_point = 4;
+  which_starting_point = GameHook_StartAtMantle(4);
   sprite_subtype2[k]++;
 
   if (!(sprite_subtype2[k] & 1))
@@ -5752,9 +5752,9 @@ void Uncle_InPassage(int k) {  // 85df19
     Link_ReceiveItem(0, 0);
     sprite_ai_state[k]++;
     sprite_graphics[k] = 1;
-    which_starting_point = 3;
+    which_starting_point = GameHook_StartAfterPassage(3);
     sram_progress_flags |= 1;
-    sram_progress_indicator = 1;
+    sram_progress_indicator = GameHook_StageAfterPassage(1);
     break;
   }
 }
@@ -12745,6 +12745,7 @@ void Sprite_ThiefHideoutGuy(int k) {  // 8dc308
 }
 
 void Sprite_FluteDad(int k) {  // 8dc343
+  if (GameHook_GroveHostIsAway(k)) return;
   FluteBoyFather_Draw(k);
   if (Sprite_ReturnIfInactive(k))
     return;
@@ -24832,10 +24833,11 @@ void Sprite_AD_OldMan(int k) {  // 9ee992
 }
 
 void Sprite_B8_DialogueTester(int k) {  // 9eeae7
-  assert(0);
+  GameHook_GroveHost(k);
 }
 
 void Sprite_B9_BullyAndPinkBall(int k) {  // 9eeb33
+  if (GameHook_GroveHostIsAway(k)) return;
   switch(sprite_subtype2[k]) {
   case 0: Sprite_PinkBall(k); return;
   case 1: PinkBall_Distress(k); return;

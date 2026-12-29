@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Fängelsehåla",
   "option-tabs.goal": "Mål",
   "option-tabs.items": "Föremål",
+  "option-tabs.minigames": "Minispel",
   "option-tabs.panel": "randomizer-alternativ",
   "option-tabs.pond": "Fefontäner",
   "option-tabs.pool": "Föremålspool",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Den här uppsättningen har inga namn.",
   "package-names.need-change": "Du har inte ändrat något namn i den här uppsättningen än. Ändra ett först eller välj \"Alla namn\".",
   "lobby.seats-free": "{free} av {total} platser lediga",
+  "settings-sections.label.grove-games": "Spel i gläntan",
   "option-tabs.presets": "Förval",
   "option-tabs.preset-start": "Startvärdena för den här delen.",
-  "option-tabs.minigames": "Minispel",
   "option-tabs.tricks": "Trick"
 }

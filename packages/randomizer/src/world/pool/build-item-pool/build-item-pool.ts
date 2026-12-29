@@ -23,6 +23,7 @@ import { isMeterLocked } from './is-meter-locked';
 import { openCapacitySpots } from './open-capacity-spots';
 import { poolSettingsOf } from './pool-settings-of';
 import { takeBossContainers } from './take-boss-containers';
+import { takeStartGear } from './take-start-gear';
 import { takeUncleForPool } from './take-uncle-for-pool';
 import { itemAt } from '../../../checked-access';
 import type { World } from '../../world.type';
@@ -58,6 +59,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
     pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots
       + minigamePoolDelta(world.options.minigames),
     pickFiller);
+  takeStartGear(pool, world);
   takeBossContainers(pool, world, lockedScope, pickFiller);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);

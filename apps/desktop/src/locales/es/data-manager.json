@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Mazmorra",
   "option-tabs.goal": "Objetivo",
   "option-tabs.items": "Objetos",
+  "option-tabs.minigames": "Minijuegos",
   "option-tabs.panel": "opciones del randomizer",
   "option-tabs.pond": "Fuentes de las hadas",
   "option-tabs.pool": "Pool de objetos",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Este conjunto no tiene nombres.",
   "package-names.need-change": "Todavía no has cambiado ningún nombre de este conjunto. Cambia uno primero o elige \"Todos los nombres\".",
   "lobby.seats-free": "{free} de {total} plazas libres",
+  "settings-sections.label.grove-games": "Juegos en el claro",
   "option-tabs.presets": "Ajustes guardados",
   "option-tabs.preset-start": "Los valores iniciales de esta parte.",
-  "option-tabs.minigames": "Minijuegos",
   "option-tabs.tricks": "Trucos"
 }

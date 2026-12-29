@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Obiettivo",
   "option-tabs.items": "Oggetti",
+  "option-tabs.minigames": "Minigiochi",
   "option-tabs.panel": "opzioni del randomizzatore",
   "option-tabs.pond": "Stagni delle fate",
   "option-tabs.pool": "Pool di oggetti",
@@ -492,8 +493,8 @@
   "package-names.need-names": "Questo set non ha nomi.",
   "package-names.need-change": "Non hai ancora cambiato nomi in questo set. Cambiane uno prima o scegli \"Tutti i nomi\".",
   "lobby.seats-free": "{free} posti liberi su {total}",
+  "settings-sections.label.grove-games": "Giochi nella radura",
   "option-tabs.presets": "Preset",
   "option-tabs.preset-start": "I valori di partenza di questa parte.",
-  "option-tabs.minigames": "Minigiochi",
   "option-tabs.tricks": "Trucchi"
 }

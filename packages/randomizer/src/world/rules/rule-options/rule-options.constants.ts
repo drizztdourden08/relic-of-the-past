@@ -49,6 +49,7 @@ const RULE_OPTIONS: Readonly<Record<RuleOptionKey, OptionReader>> = {
   'retroBow.quiverInPool': (world) => retroQuiverInPool(world.options.shops, world.options.retroBow),
   'retroBow.shotWalletNeed': (world) => retroNeed(world, retroShotWalletNeed),
   'retroBow.walletNeed': (world) => retroNeed(world, retroWalletNeed),
+  'start.open': (world) => world.options.openStart === true,
   'medallions.mire': (world) => world.options.medallions.mire,
   'medallions.turtleRock': (world) => world.options.medallions.turtleRock,
   ...TRICK_READERS,

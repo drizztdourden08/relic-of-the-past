@@ -17,6 +17,7 @@ export { defaultDifficulty, difficultyOfValues, difficultyValuesOf } from '../..
 export { DIFFICULTY_OPTION_KEYS, HEART_CAP_KEY, difficultyCopiesKeyOf, isDifficultyOptionKey } from '../../world/difficulty/difficulty-option-keys';
 export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEARTS, asCopyMultiplier } from '../../world/difficulty/difficulty';
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
+export type { GroveGames } from '../../world/grove';
 export { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
 export { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 export { withRaceLuck } from '../../world/minigames/race-luck/with-race-luck';
@@ -47,6 +48,9 @@ export type { CurrencyRow } from '../../world/shops/shop-price-options';
 export { rollShopPrices, shopPricePlanOf } from '../../world/shops/shop-price-plan';
 export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../world/shops/shop-price.type';
 export { priceLabelOf } from '../../world/shops/shop-price-native';
+export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
+export type { BushRules, SeedBushes } from '../../world/bushes';
+export { NEW_SEED_VALUES } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export type { SellerTermsView } from '../../world/sellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';

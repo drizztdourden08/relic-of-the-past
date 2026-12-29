@@ -13,6 +13,7 @@ const minigameWorldOf = (seed: string, settings: MinigameSettings = ORIGINAL_SET
   prices: Object.fromEntries(MINIGAME_IDS.map((game) => [game, dearestPricesOf(
     pricesOfGame(seed, game, settings)?.prices ?? [{ currency: 'rupees', amount: entryOf(MINIGAME_FEE, game) }],
   )])) as MinigameWorld['prices'],
+  opens: settings.opens ?? {},
 });
 
 export { minigameWorldOf };
