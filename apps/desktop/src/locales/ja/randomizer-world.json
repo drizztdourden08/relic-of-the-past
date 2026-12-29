@@ -508,5 +508,7 @@
   "block.gear.mail": "服",
   "block.gear.glove": "グローブ",
   "block.gear.bow": "弓",
-  "block.gear.ocarina": "オカリナ"
+  "block.gear.ocarina": "オカリナ",
+  "block.gear.empty": "空",
+  "block.gear.good-bee": "よいハチ"
 }

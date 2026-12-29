@@ -508,5 +508,7 @@
   "block.gear.mail": "Zbroja",
   "block.gear.glove": "Rękawice",
   "block.gear.bow": "Łuk",
-  "block.gear.ocarina": "Flet"
+  "block.gear.ocarina": "Flet",
+  "block.gear.empty": "Nic",
+  "block.gear.good-bee": "Dobra pszczoła"
 }

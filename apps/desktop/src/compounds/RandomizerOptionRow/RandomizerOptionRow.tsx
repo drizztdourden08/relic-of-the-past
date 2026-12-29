@@ -21,9 +21,11 @@ const RandomizerOptionRow = (props: RandomizerOptionRowProps) => {
         locked={disabled}
         forced={forced}
         control={<OptionControl option={option} value={value} frozen={disabled} readout={readout} onChange={onChange} />}
-        aside={impact !== undefined ? <PoolImpactCell cell={impact} /> : <Box />}
       />
-      <OptionDescription description={option.details ?? option.description} className="randomizer-option-row__description" />
+      <Box className="randomizer-option-row__under">
+        <OptionDescription description={option.details ?? option.description} className="randomizer-option-row__description" />
+        {impact !== undefined && <PoolImpactCell cell={impact} />}
+      </Box>
     </Box>
   );
 };

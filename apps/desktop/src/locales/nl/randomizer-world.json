@@ -508,5 +508,7 @@
   "block.gear.mail": "Harnas",
   "block.gear.glove": "Handschoenen",
   "block.gear.bow": "Boog",
-  "block.gear.ocarina": "Fluit"
+  "block.gear.ocarina": "Fluit",
+  "block.gear.empty": "Niets",
+  "block.gear.good-bee": "Goede bij"
 }

@@ -508,5 +508,7 @@
   "block.gear.mail": "Rüstung",
   "block.gear.glove": "Handschuhe",
   "block.gear.bow": "Bogen",
-  "block.gear.ocarina": "Flöte"
+  "block.gear.ocarina": "Flöte",
+  "block.gear.empty": "Nichts",
+  "block.gear.good-bee": "Gute Biene"
 }

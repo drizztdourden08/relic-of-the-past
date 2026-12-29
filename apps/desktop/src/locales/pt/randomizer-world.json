@@ -508,5 +508,7 @@
   "block.gear.mail": "Armadura",
   "block.gear.glove": "Luvas",
   "block.gear.bow": "Arco",
-  "block.gear.ocarina": "Flauta"
+  "block.gear.ocarina": "Flauta",
+  "block.gear.empty": "Nada",
+  "block.gear.good-bee": "Abelha boa"
 }

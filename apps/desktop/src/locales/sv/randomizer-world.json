@@ -508,5 +508,7 @@
   "block.gear.mail": "Rustning",
   "block.gear.glove": "Handskar",
   "block.gear.bow": "Båge",
-  "block.gear.ocarina": "Flöjt"
+  "block.gear.ocarina": "Flöjt",
+  "block.gear.empty": "Inget",
+  "block.gear.good-bee": "Snällt bi"
 }

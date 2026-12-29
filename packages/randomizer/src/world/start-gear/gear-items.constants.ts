@@ -1,4 +1,5 @@
 /* @layer shared-game @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ItemId } from '@rotp/game-data';
 import { itemNameText } from '../display-names/item-name-text';
 import { ITEM } from '../item-ids';
@@ -39,11 +40,17 @@ const GEAR_BOTTLES: Readonly<Record<string, ItemId>> = {
   'good-bee': ITEM.bottleGoodBee,
 };
 
-const choicesOf = (items: Readonly<Record<string, ItemId>>): readonly SettingChoice[] =>
-  Object.entries(items).map(([value, item]) => ({ value, get label() { return itemNameText(item); } }));
+const GEAR_ITEM_CHOICES: readonly SettingChoice[] =
+  Object.entries(GEAR_ITEMS).map(([value, item]) => ({ value, get label() { return itemNameText(item); } }));
 
-const GEAR_ITEM_CHOICES = choicesOf(GEAR_ITEMS);
-
-const GEAR_BOTTLE_CHOICES = choicesOf(GEAR_BOTTLES);
+const GEAR_BOTTLE_CHOICES: readonly SettingChoice[] = [
+  { value: 'empty', label: msg('randomizer-world:block.gear.empty') },
+  { value: 'red-potion', get label() { return itemNameText(ITEM.redPotion); } },
+  { value: 'green-potion', get label() { return itemNameText(ITEM.greenPotion); } },
+  { value: 'blue-potion', get label() { return itemNameText(ITEM.bluePotion); } },
+  { value: 'fairy', label: msg('randomizer-world:block.minigame.bottle.fairy') },
+  { value: 'bee', get label() { return itemNameText(ITEM.bee); } },
+  { value: 'good-bee', label: msg('randomizer-world:block.gear.good-bee') },
+];
 
 export { GEAR_BOTTLES, GEAR_BOTTLE_CHOICES, GEAR_ITEMS, GEAR_ITEM_CHOICES };
