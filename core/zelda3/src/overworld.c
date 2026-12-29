@@ -763,7 +763,7 @@ void Module09_00_PlayerControl() {  // 82a53c
 
     if (DidPressButtonForMap()) {
       overworld_map_state = 0;
-      submodule_index = 7;
+      submodule_index = GameHook_WorldMapSubmodule();
       saved_module_for_menu = main_module_index;
       main_module_index = 14;
       return;

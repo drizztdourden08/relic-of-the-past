@@ -18,6 +18,7 @@ import { useMenuPointer } from '../../behavior/useMenuPointer';
 import { useTouchTargets } from '../../behavior/useTouchTargets';
 import { usePressedSlot } from '../../behavior/usePressedSlot';
 import { useSessionDrawing } from '../../behavior/useSessionDrawing';
+import { useWorldPan } from '../../behavior/useWorldPan';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
 import { DragPicture } from '../DragPicture';
 import { TouchTargets } from '../TouchTargets';
@@ -40,6 +41,7 @@ const MenuSession = (props: MenuSessionProps) => {
   const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
   useMenuEscape(open, send);
   useMapPageFocus(focus);
+  useWorldPan({ open, placed, relay, world: world?.view ?? null });
   useMapOpening(menu, page !== null || world !== null, send);
   const drawing = useSessionDrawing({ menu, hero, snapshot, focus });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
