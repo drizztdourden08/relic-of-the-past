@@ -22,7 +22,8 @@ const partUpTo = (part: ProofPart, tick: number): ProofPart | null => {
 const logUpTo = (log: ProofLog, { part, tick }: Pick<ProofMark, 'part' | 'tick'>): ProofLog | null => {
   const current = log.parts[part];
   const cut = current === undefined ? null : partUpTo(current, tick);
-  return cut === null ? null : { ...log, parts: [...log.parts.slice(0, part), cut], seen: [] };
+  const { v, race, app, core, assets, parts } = log;
+  return cut === null ? null : { v, race, app, core, assets, parts: [...parts.slice(0, part), cut], seen: [] };
 };
 
 export { logUpTo };

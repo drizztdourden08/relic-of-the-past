@@ -5,7 +5,7 @@ import type { ReplayInput } from './replay-part.type';
 
 interface CheckInput extends Pick<ReplayInput, 'makeCore' | 'assets' | 'rest'> {
   log: ProofLog;
-  here: Pick<ProofLogHead, 'core' | 'assets'>;
+  here: Pick<ProofLogHead, 'race' | 'core' | 'assets'>;
   setups: readonly (RaceSetupCalls | null)[];
   now: () => number;
 }

@@ -21,6 +21,7 @@ interface LiveProof {
 
 interface ProofJob {
   log: ProofLog;
+  here: Pick<ProofLog, 'race' | 'core' | 'assets'>;
   setups: (RaceSetupCalls | null)[];
   assets: Uint8Array;
   glue: string;

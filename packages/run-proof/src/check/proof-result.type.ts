@@ -1,7 +1,7 @@
 /* @layer shared-run @kind types */
 type ProofState = 'confirmed' | 'different' | 'unchecked';
 
-type FindingKind = 'memory' | 'forbidden' | 'settings' | 'slow' | 'save' | 'core' | 'start' | 'setup' | 'no-setup' | 'mark' | 'no-mark';
+type FindingKind = 'memory' | 'forbidden' | 'settings' | 'slow' | 'save' | 'head' | 'start' | 'setup' | 'no-setup' | 'mark' | 'no-mark';
 
 interface ProofFinding {
   kind: FindingKind;

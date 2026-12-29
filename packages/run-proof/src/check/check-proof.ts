@@ -14,15 +14,13 @@ const stateOf = (findings: readonly ProofFinding[]): ProofState => {
   return findings.every(({ kind }) => UNKNOWN_KINDS.has(kind)) ? 'unchecked' : 'different';
 };
 
-const coreFindings = ({ log, here }: CheckInput): ProofFinding[] => {
-  const isSameCore = log.core === here.core;
-  return isSameCore && log.assets === here.assets ? [] : [{ kind: 'core', part: 0, from: 0, to: 0, detail: isSameCore ? 'assets' : 'core' }];
-};
+const headFindings = ({ log, here }: CheckInput): ProofFinding[] =>
+  (['race', 'core', 'assets'] as const).filter((key) => log[key] !== here[key]).map((detail) => ({ kind: 'head', part: 0, from: 0, to: 0, detail }));
 
 const checkProof = async (input: CheckInput): Promise<ProofResult> => {
   const { log, now, setups } = input;
   const from = now();
-  const findings = coreFindings(input);
+  const findings = headFindings(input);
   const totals = { frames: 0, checks: 0 };
   const parts = findings.length > 0 ? [] : log.parts;
   let savesBefore = new Set<number>();
