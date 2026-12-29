@@ -119,6 +119,7 @@ const parseGameUIBuffer = (heap: Uint8Array, ptr: number): GameUIState => {
       choice: u8(O.choice),
       waitTimer: u16(O.waitTimer),
       isActive: mainModule === MODULE.interface && subModule === INTERFACE_TEXT_SUBMODULE,
+      itemHeldUp: u8(O.itemHeldUp) === 1,
     },
     map: mapOf(reader),
     floorIndicator: { timer: floorTimer, floor: u8(O.currentFloor), isVisible: floorTimer > 0 && (mainModule === MODULE.dungeon) },

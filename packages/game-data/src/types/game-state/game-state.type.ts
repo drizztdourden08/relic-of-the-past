@@ -76,6 +76,7 @@ interface TextState {
   choice: number;
   waitTimer: number;
   isActive: boolean;
+  itemHeldUp: boolean;
 }
 
 interface MapState {

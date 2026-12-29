@@ -26,7 +26,7 @@ const DUNGEON_PROGRESS_FIELDS = [
 ] as const satisfies readonly (keyof DungeonProgressState)[];
 
 const TEXT_FIELDS = [
-  'messageId', 'isActive', 'renderPhase', 'choice', 'waitTimer', 'incrementalState',
+  'messageId', 'isActive', 'renderPhase', 'choice', 'waitTimer', 'incrementalState', 'itemHeldUp',
 ] as const satisfies readonly (keyof TextState)[];
 
 const MAP_FIELDS = [

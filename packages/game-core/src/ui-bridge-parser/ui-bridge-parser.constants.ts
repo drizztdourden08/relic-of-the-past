@@ -119,6 +119,7 @@ const UI_BUFFER = {
   walletUpgrades: 134,
   sharedSlots: 135,
   holding: 136,
+  itemHeldUp: 137,
 } as const;
 
 export {
