@@ -12167,6 +12167,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:moonwalk.how': Record<never, never>;
     'tricks:swim-stroke.name': Record<never, never>;
     'tricks:swim-stroke.how': Record<never, never>;
+    'tricks:pot-speed.name': Record<never, never>;
+    'tricks:pot-speed.how': Record<never, never>;
     'tricks:water-walk.name': Record<never, never>;
     'tricks:water-walk.how': Record<never, never>;
     'tricks:fake-flippers.name': Record<never, never>;
@@ -12181,6 +12183,16 @@ declare module '@drizztdourden08/brock-core/augment' {
     'tricks:teleport.how': Record<never, never>;
     'tricks:dmd.name': Record<never, never>;
     'tricks:dmd.how': Record<never, never>;
+    'tricks:spectacle-clip.name': Record<never, never>;
+    'tricks:spectacle-clip.how': Record<never, never>;
+    'tricks:floating-clip.name': Record<never, never>;
+    'tricks:floating-clip.how': Record<never, never>;
+    'tricks:desert-clip.name': Record<never, never>;
+    'tricks:desert-clip.how': Record<never, never>;
+    'tricks:bumper-clip.name': Record<never, never>;
+    'tricks:bumper-clip.how': Record<never, never>;
+    'tricks:turtle-clip.name': Record<never, never>;
+    'tricks:turtle-clip.how': Record<never, never>;
     'tricks:zip.name': Record<never, never>;
     'tricks:zip.how': Record<never, never>;
     'tricks:pixelport.name': Record<never, never>;
