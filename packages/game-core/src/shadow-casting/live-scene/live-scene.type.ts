@@ -26,6 +26,7 @@ interface LiveScene {
 
 interface LiveState {
   strength: number;
+  clearness: number;
   mood: ShadowMood | null;
   lastTime: number;
 }

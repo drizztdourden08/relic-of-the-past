@@ -74,6 +74,12 @@ Spot groundSpot(vec2 area, vec2 frame) {
   spot.rim = surface.x > 1.0 ? smoothstep(4.0, 14.0, drop) * light.r * (1.0 - 0.6 * marks.r) : 0.0;
   spot.lit = mix(spot.lit, 1.0, 0.3 * marks.r);
   spot.lamps = texture(u_lamps, area / u_size).rgb * 2.0;
+  if (marks.a > 0.5) {
+    spot.normal = vec3(0.0, 0.0, 1.0);
+    spot.lit = 1.0;
+    spot.corner = 1.0;
+    spot.rim = 0.0;
+  }
   return spot;
 }
 

@@ -142,7 +142,7 @@ The size comes from the edge glow canvas, which is always laid out. The light's 
 
 ## apps/desktop/src/views/GameLayer/behavior/useShadowCastingLoop.ts
 
-Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect stays off until the next start.
+Draws the lit picture over the edge glow canvas, at the size of the window instead of the size of the game's picture. The core records its mask only while the setting is on, and leaves the small ovals out only while a lit picture is on screen. Vanilla Safe turns it off here, whatever the setting says. `keepPace` counts slow frames: when half of ninety frames take longer than 24 ms it goes one step down in `PICTURE_STEPS`, and past the last step the effect rests. After a number of calm rounds it goes one step up again. That number doubles each time such a try is too slow again, so a computer that is too slow tries less and less often, and one that was busy for a minute gets its light back.
 
 ## apps/desktop/src/views/GameLayer/GameLayer.tsx
 

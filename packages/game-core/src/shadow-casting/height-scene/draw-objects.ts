@@ -3,6 +3,7 @@ import type { ScreenShadowData, ShadowCastingProject } from '../../shadow-castin
 import type { AreaPixels } from '../area-tiles';
 import { emptyDraft } from './empty-draft';
 import type { DrawnObjects } from './height-scene.type';
+import { markSky } from './mark-sky';
 import { markWater } from './mark-water';
 import { partPlace } from './part-place';
 import { rasterPart } from './raster-part';
@@ -12,6 +13,7 @@ import { screenObjects } from './screen-objects';
 const drawObjects = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): DrawnObjects => {
   const draft = emptyDraft(area.width, area.height);
   markWater(draft, area);
+  markSky(draft, screen.levels, area);
   const objects = screenObjects(project, screen, area);
   const ground = new Set(project.ground);
   for (const found of objects) {

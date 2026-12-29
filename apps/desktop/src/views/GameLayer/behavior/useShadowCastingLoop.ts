@@ -8,14 +8,14 @@ import { createLitPicture } from './create-lit-picture';
 import { drawLitPicture } from './draw-lit-picture';
 import { keepPace } from './keep-pace';
 import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
-import { PICTURE_STEPS } from './useShadowCastingLoop.constants';
+import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace, LitPicture, ShadowLoopParams } from './useShadowCastingLoop.type';
 
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef } = params;
   const litRef = useRef<LitPicture | null>(null);
   const armedRef = useRef<'off' | 'record' | 'recordWithoutOvals'>('off');
-  const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0 });
+  const paceRef = useRef<LitPace>({ slowFrames: 0, frames: 0, lastTime: 0, step: 0, calmRounds: 0, patience: FIRST_PATIENCE, isTrying: false });
 
   useCanvasOverlayLoop<LitPicture>({
     status,
@@ -36,8 +36,10 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const { project } = useLightStudioStore.getState();
       const picture = fxCanvasRef.current;
       const pace = paceRef.current;
-      const isWanted = shadowCastingRef.current && liveSettingsNow()?.vanillaSafe !== true && pace.step < PICTURE_STEPS.length;
-      if (!isWanted || !project || !picture) {
+      const isWanted = shadowCastingRef.current && liveSettingsNow()?.vanillaSafe !== true;
+      const isResting = pace.step >= PICTURE_STEPS.length;
+      if (isWanted && isResting) keepPace(pace, time);
+      if (!isWanted || isResting || !project || !picture) {
         arm('off');
         lit.live.rest();
         fxCanvas.hidden = true;

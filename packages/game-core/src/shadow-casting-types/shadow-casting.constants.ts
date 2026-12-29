@@ -2,7 +2,7 @@
 import type { ShadowCastingProject } from './shadow-casting.type';
 
 const EMPTY_SHADOW_PROJECT: ShadowCastingProject = {
-  version: 2, strength: 1,
+  version: 2, strength: 1, mistStrength: 1,
   ground: [],
   waterLevel: 0,
   objects: [],

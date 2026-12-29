@@ -2,9 +2,11 @@
 # Light and shadows
 
 > [!WARNING]
-> **In work.** Seventeen areas are finished: Hyrule Castle, Link's house and the areas west and south of it, Kakariko with the maze and the houses
+> **In work.** Twenty-five areas are finished: Hyrule Castle, Link's house and the areas west and south of it, Kakariko with the maze and the houses
 > south of it, the fortune teller, the Lost Woods and their outskirts, the woodcutters, the foot of Death Mountain, the pond beside it, the smithy,
-> the woods west of the castle, the Haunted Grove and the terrace below it. Every other area looks as it always did, with the setting on or off.
+> the woods west of the castle, the Haunted Grove and the terrace below it, the Sanctuary, the graveyard, the river bend, the witch's hut, the bridge
+> east of the castle, the mounds, the bridge to the eastern ruins and the ridge beside it. Every other area looks as it always did, with the setting
+> on or off.
 
 The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
@@ -22,8 +24,10 @@ Between two finished areas the light goes on while the picture scrolls. On the w
 The light follows the story: rain and night at the start, dawn after the rain, a clear day once you own a pendant, a late afternoon
 after the castle tower.
 
+In the mist of the Lost Woods the light holds back, so that enemies stay easy to see.
+
 It is off by default and always off with Vanilla Safe. When the computer cannot keep up, the picture lowers its own detail in three steps
-and then turns the light off until the next start. Stream pages show the picture without the light.
+and then turns the light off. After a calm while it tries again. Stream pages show the picture without the light.
 
 ## The Light Studio
 
@@ -57,15 +61,45 @@ the top.
 - **Outline** paints which pixels belong to the object. What you paint counts, also over the colors of the ground. **Take the outline from the pixels** makes a first one from the ground colors.
 - Drag an object from the list onto the area to place one by hand. Copies snap to the tiles; hold Shift to move by single pixels.
 
+### Your first object, step by step
+
+A grave is a good one to start with.
+
+1. Press 2 and drag a box around the grave. Stay close to its edge, but take all of it. The box snaps to the tiles.
+2. Give it a name. The list on the left says how many times it is here. When that is fewer than you see, open **Tiles** (3) and turn off
+   the tiles that show grass, a path or a neighbor.
+3. Pick the shape. A grave is a **Block**: a low wall in front and a flat top.
+4. Pull the yellow handle to the edge between front and top. The drawing shows that edge, on a grave it is the pale strip at the bottom. The
+   light changes along this line, so a wrong height shows as a line across the drawing.
+5. Press H and look at the height picture. The object should have its own outline. A box around it means that ground counts as object: open **Outline** (4) and paint it away.
+6. Press B a few times. The original and the lit picture should show the same drawing.
+
+For a building add a second part for the porch, with its own front. The higher part wins where two parts lie over each other.
+
+### A whole area, step by step
+
+1. **Heights first.** Take the ground tool (5) and use **Fill** on every plateau and every hollow. One cliff in the drawing is 18 pixels
+   high, a double one 36. Link's ground is 0, water lies lower by itself.
+2. Mark each stair, ramp and bridge. A bridge has the height of the two banks, else its deck sinks into the water.
+3. **Objects next.** Many are known already from other areas. Go through **Not set up yet** from the top: the entry that covers the most
+   ground comes first. An entry that has no height, such as a
+   path, becomes an object with the shape **Flat**.
+4. **Then the lamps** (6), in front of doors and windows.
+5. Look at the area in all four times of day. Long shadows of the late afternoon show a wrong height soonest, the night shows a missing lamp.
+6. Turn on **Show this area with light in the game**, save, and walk over all borders of the area. A shadow that is cut there comes from a neighbor
+   without heights.
+
 ### Ground
 
 The ground tool gives tiles a height. **Fill** raises everything up to the next cliff, **Slope** marks a ramp, and the cliffs between two
-heights slope by themselves.
+heights slope by themselves. **Sky** marks the sky beside a mountain, up to the next cliff: no shadow falls on it.
 
 ### Light
 
 Drag the sun in the circle at the top right: around for its direction, inwards for its height. The panel on the right holds the time of
 day, the color of sun and shade, and the air: clouds, rays, dust, glow.
+
+**Strength of the whole light** applies to every area and every time of day. **Share of it in mist** says how much of it is left in the mist.
 
 ### Keys
 
