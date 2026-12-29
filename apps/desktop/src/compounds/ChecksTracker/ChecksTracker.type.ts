@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
-import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, RunContext } from '@rotp/game-data';
+import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
 
@@ -86,10 +86,31 @@ interface PlaceNameProps {
   className?: string;
 }
 
+interface GatheredChecks {
+  place: SharedPlaceKey;
+  count: PlaceCount;
+  gifts: readonly CheckEntry[];
+}
+
 interface CheckEntry {
   key: string;
   check: CheckRecord;
   item?: ItemId;
+  gathered?: GatheredChecks;
+}
+
+interface PlaceCardProps {
+  gathered: GatheredChecks;
+  run?: RunContext;
+}
+
+interface PlaceRowProps extends PlaceCardProps {
+  detailed: boolean;
+}
+
+interface PlaceCountPillProps {
+  count: PlaceCount;
+  className?: string;
 }
 
 interface CheckRow {
@@ -195,6 +216,7 @@ interface TrackerSummaryProps {
 
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PlaceNameProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
+  FilterSearchProps, GatheredChecks, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps,
+  PlaceCardProps, PlaceCountPillProps, PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
   TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
 };
