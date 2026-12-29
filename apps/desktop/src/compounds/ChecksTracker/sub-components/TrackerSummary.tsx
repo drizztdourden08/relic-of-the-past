@@ -10,7 +10,7 @@ const TrackerSummary = (props: TrackerSummaryProps) => {
   const t = useT();
   const { completed, reachable, blocked, total } = props;
   const counts: Record<StatusKey, number> = { completed, reachable, blocked, total };
-  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const pct = total > 0 ? Math.floor((completed / total) * 100) : 0;
 
   return (
     <Box className="tracker-summary">

@@ -44,6 +44,17 @@ const POLISH_GIVERS: GiverTexts = {
     no: 'Nie potrzebuję',
   },
   merchantSoldOut: [['Wszystko sprzedane. Wróć później, dobrze?']],
+  smithsWelcome: {
+    ask: ['Hej, ty! Witaj! Proś nas, o co chcesz!'],
+    prompt: ['Czego chcesz?'],
+    yes: 'Zróbcie coś dla mnie',
+    no: 'Tylko tu zaglądam',
+  },
+  smithsAlone: [['Jeśli mój wspólnik wróci, znów będziemy pracować. Sam nic dla ciebie nie zrobię.']],
+  smithsTogether: [
+    ['Och! Cóż za szczęśliwy dzień! Mój wspólnik się odnalazł! Tak się cieszymy...'],
+    ['Zajrzyj tu znowu! Wtedy coś dla ciebie zrobimy!'],
+  ],
   smithsOffer: {
     ask: ['Zrobimy to dla ciebie: {item}. Duża zniżka! Tylko 10 rupii!', 'Za 10 rupii: {item}!'],
     prompt: ['Umowa stoi?'],

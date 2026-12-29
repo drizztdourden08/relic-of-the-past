@@ -44,6 +44,17 @@ const DUTCH_GIVERS: GiverTexts = {
     no: 'Niet nodig',
   },
   merchantSoldOut: [['Alles is uitverkocht. Kom later terug, oké?']],
+  smithsWelcome: {
+    ask: ['Hé, jij daar! Welkom! Vraag ons wat je wilt!'],
+    prompt: ['Wat wil je?'],
+    yes: 'Maak iets voor mij',
+    no: 'Ik kom alleen even langs',
+  },
+  smithsAlone: [['Als mijn maat terugkomt, kunnen we weer aan het werk. Alleen kan ik niets doen.']],
+  smithsTogether: [
+    ['Oh! Wat een blije dag! Je hebt mijn maat gevonden! We zijn zo gelukkig...'],
+    ['Kom nog eens langs! Dan maken we iets voor je!'],
+  ],
   smithsOffer: {
     ask: ['Dit maken wij voor jou: {item}. Grote korting! Maar 10 Rupees!', 'Voor 10 Rupees: {item}!'],
     prompt: ['Afgesproken?'],

@@ -44,6 +44,17 @@ const JAPANESE_GIVERS: GiverTexts = {
     no: 'いらない',
   },
   merchantSoldOut: [['ぜんぶ うりきれだ。 また あとで 来て くれよ。']],
+  smithsWelcome: {
+    ask: ['よう! よく 来たな! なんでも いって くれ!'],
+    prompt: ['なんの ようだ?'],
+    yes: 'なにか つくって',
+    no: 'よった だけ',
+  },
+  smithsAlone: [['なかまが いないと しごとに ならない。 いまは なにも できない。']],
+  smithsTogether: [
+    ['おお! なかまを 見つけて くれたのか! こんなに うれしい ことは ない!'],
+    ['また よって くれ! なにか つくって やろう!'],
+  ],
   smithsOffer: {
     ask: ['{item}を つくって やろう。 大まけで 10ルピーだ!', '{item}が 10ルピー!'],
     prompt: ['きまりか?'],

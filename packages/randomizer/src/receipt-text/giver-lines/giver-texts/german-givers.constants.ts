@@ -44,6 +44,17 @@ const GERMAN_GIVERS: GiverTexts = {
     no: 'Brauche ich nicht',
   },
   merchantSoldOut: [['Alles ausverkauft. Komm später wieder, ja?']],
+  smithsWelcome: {
+    ask: ['He, du! Willkommen! Was können wir für dich tun?'],
+    prompt: ['Was können wir tun?'],
+    yes: 'Macht etwas für mich',
+    no: 'Ich schaue nur vorbei',
+  },
+  smithsAlone: [['Kommt mein Partner zurück, können wir wieder arbeiten. Allein kann ich nichts tun.']],
+  smithsTogether: [
+    ['Oh! Was für ein Glückstag! Du hast meinen Partner gefunden! Wir sind so froh...'],
+    ['Komm wieder vorbei! Dann machen wir etwas für dich!'],
+  ],
   smithsOffer: {
     ask: ['Das machen wir für dich: {item}. Sonderpreis! Nur 10 Rubine!', 'Für 10 Rubine: {item}!'],
     prompt: ['Abgemacht?'],

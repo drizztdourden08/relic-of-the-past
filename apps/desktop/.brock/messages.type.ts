@@ -11976,6 +11976,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:tracker.badge.swap': Record<never, never>;
     'views-randomizer:tracker.badge.now': Record<never, never>;
     'views-randomizer:tracker.badge.not-now': Record<never, never>;
+    'views-randomizer:tracker.badge.left-open': Record<never, never>;
+    'views-randomizer:tracker.left-open.title': Record<never, never>;
     'views-randomizer:tracker.swap.already': { primary: string | number; standIn: string | number };
     'views-randomizer:tracker.swap.pending': { primary: string | number; standIn: string | number };
     'views-randomizer:tracker.facet-category.world': Record<never, never>;

@@ -44,6 +44,17 @@ const ITALIAN_GIVERS: GiverTexts = {
     no: 'Non mi serve',
   },
   merchantSoldOut: [['Ho venduto tutto. Torna più tardi, va bene?']],
+  smithsWelcome: {
+    ask: ['Ehi, tu! Benvenuto! Chiedici quello che vuoi!'],
+    prompt: ['Che cosa vuoi?'],
+    yes: 'Fate qualcosa per me',
+    no: 'Sono solo di passaggio',
+  },
+  smithsAlone: [['Se il mio socio torna, potremo lavorare di nuovo. Da solo non posso fare nulla.']],
+  smithsTogether: [
+    ['Oh! Che bella giornata! Hai trovato il mio socio! Siamo tanto felici...'],
+    ['Torna a trovarci! Faremo qualcosa per te!'],
+  ],
   smithsOffer: {
     ask: ['Per te possiamo fare questo: {item}. Gran sconto! Solo 10 Rupie!', 'Per 10 Rupie: {item}!'],
     prompt: ['Affare fatto?'],

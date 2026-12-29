@@ -19,7 +19,7 @@
 #include "game_hooks_internal.h"
 #include "telepathic_hints.h"
 
-enum { kHintSlots = 64,
+enum { kHintSlots = 96,
        kStorytellerPairRoom = 0x10e,
        kLeftStorytellerLine = 255,
        kRightStorytellerLine = 257,

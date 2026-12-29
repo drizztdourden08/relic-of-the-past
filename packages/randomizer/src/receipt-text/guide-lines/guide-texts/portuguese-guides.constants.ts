@@ -54,6 +54,55 @@ const PORTUGUESE_GUIDES: GuideTexts = {
     ['Quem o carrega mantém a sua forma no Mundo das Trevas. Não esqueça.'],
   ],
   tileZelda: [['Consegue me ouvir? Sou eu, Zelda. Sei que você faz o melhor que pode, mas venha depressa...']],
+  aginahBook: [
+    ['Eu sou Aginah. Sinto algo na Terra Dourada que os sete sábios selaram.'],
+    ['Deve ser um presságio do Grande Cataclismo previsto pelo povo de sangue hyliano.'],
+    ['A profecia diz que o Herói estará no deserto com isto: {book}.'],
+    ['Assim você poderá ler a língua dos Hylia. Se não o tem, continue procurando.'],
+  ],
+  aginahPendants: [
+    ['Você reuniu os três Pingentes.'],
+    ['Se você é mesmo o Herói, o que dorme na floresta será seu.'],
+  ],
+  aginahTrials: [['As provações deixaram você mais forte. O sangue do Herói deve correr em suas veias...']],
+  pedestalAwaits: [['Agora vá ao Bosque Perdido. Algo repousa no pedestal e espera o verdadeiro Herói.']],
+  pedestalStone: [
+    ['Na véspera do Cataclismo o Herói conquista os símbolos da virtude.'],
+    ['O que dorme nesta pedra ele tomará, fiel à linhagem dos Cavaleiros.'],
+  ],
+  lastPendant: [['Este é o último dos três Pingentes. Algo espera por você no Bosque Perdido.']],
+  villageLegend: {
+    ask: ['Os Hylia esconderam muitos tesouros nesta terra. Um deles dorme na floresta...'],
+    prompt: ['Você entende?'],
+    yes: 'Sim',
+    no: 'Nem um pouco',
+  },
+  oldManPearl: [
+    ['O mago enganou o Rei e agora tenta abrir o caminho para o Mundo das Trevas.'],
+    ['Para a sua missão você precisa disto: {item}. Se não o tem, procure.'],
+    ['Agora só posso aliviar o seu cansaço... Volte quando quiser.'],
+  ],
+  bullyPearl: [
+    ['O que você quer? Tem algo para me dizer, coelho bobo?'],
+    ['Vim buscar o Poder Dourado, mas agora sou um monstro e não posso voltar.'],
+    ['Se eu tivesse isto: {item}. Teria a minha forma de volta. Então cai fora. Xô.'],
+  ],
+  stumpyFlute: {
+    ask: ['Aqui fiquei com esta forma. No outro mundo eu tocava flauta. Eu a perdi lá...'],
+    prompt: ['Você procura a minha flauta?'],
+    yes: 'Sim',
+    no: 'De jeito nenhum',
+  },
+  neighbourZora: [
+    ['Oi. Desculpe o meu quintal cheio de mato. Vou contar uma história interessante.'],
+    ['Na nascente do rio há um lago cheio de Zoras, mas é difícil de achar.'],
+    ['Zora guarda um tesouro lá. He he he. Eu adoraria ver.'],
+  ],
+  gossipSwamp: [
+    ['He he. Obrigado. Na verdade, a magia dos monstros faz chover no pântano.'],
+    ['Lá a marca no chão mostra de qual magia você precisa. Então a chuva talvez pare.'],
+  ],
+  fortuneTower: [['Abracadabra. O verdadeiro Herói achará um tesouro na torre da montanha.']],
 };
 
 export { PORTUGUESE_GUIDES };

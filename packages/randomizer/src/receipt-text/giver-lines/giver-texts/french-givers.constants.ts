@@ -44,6 +44,17 @@ const FRENCH_GIVERS: GiverTexts = {
     no: 'Pas besoin',
   },
   merchantSoldOut: [['J\'ai tout vendu. Reviens plus tard, d\'accord?']],
+  smithsWelcome: {
+    ask: ['Hé, toi! Bienvenue! Demande-nous ce que tu veux!'],
+    prompt: ['Que veux-tu?'],
+    yes: 'Forgez-moi quelque chose',
+    no: 'Je ne fais que passer',
+  },
+  smithsAlone: [['Si mon ami perdu revient, on se remettra au travail. Seul, je ne peux rien pour toi.']],
+  smithsTogether: [
+    ['Oh! Quel beau jour! Tu as retrouvé mon ami! Nous sommes si heureux...'],
+    ['Repasse nous voir! On te préparera quelque chose!'],
+  ],
   smithsOffer: {
     ask: ['On te prépare ceci: {item}. Grosse remise! 10 Rubis seulement!', 'Pour 10 Rubis: {item}!'],
     prompt: ['Marché conclu?'],

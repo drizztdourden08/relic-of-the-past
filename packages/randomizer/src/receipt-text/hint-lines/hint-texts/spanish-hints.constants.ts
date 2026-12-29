@@ -8,7 +8,8 @@ const SPANISH_HINTS: HintTexts = {
   item: ['{item}. Escondite: {place}.', '{item}: {place}.'],
   owned: '{item} para {player}',
   ownedAlone: 'un objeto para {player}',
-  far: ['{item}. Escondite en el mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  far: ['{item}. Lugar en el mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  farGiver: ['{place}, en el mundo de {player}, tiene esto: {item}.', '{place}, mundo de {player}: {item}.'],
   farAlone: ['{item}. Escondite: el mundo de {player}.'],
   sign: {
     on: ['Las losas telepáticas a veces guardan una pista para ti.'],

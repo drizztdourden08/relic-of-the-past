@@ -9,6 +9,7 @@ const GERMAN_HINTS: HintTexts = {
   owned: '{item} für {player}',
   ownedAlone: 'ein Gegenstand für {player}',
   far: ['{item}. Fundort: {place}. Frag {player}.', '{item}: {place}. Frag {player}.'],
+  farGiver: ['{place} hat das hier: {item}. Frag {player}.', '{place}: {item}. Frag {player}.'],
   farAlone: ['{item}: Frag {player}.'],
   sign: {
     on: ['Die Telepathie-Platten haben manchmal einen Hinweis für dich.'],

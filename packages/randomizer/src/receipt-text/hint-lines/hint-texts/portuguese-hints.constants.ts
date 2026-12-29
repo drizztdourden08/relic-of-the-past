@@ -8,7 +8,8 @@ const PORTUGUESE_HINTS: HintTexts = {
   item: ['{item}. Esconderijo: {place}.', '{item}: {place}.'],
   owned: '{item} para {player}',
   ownedAlone: 'um item para {player}',
-  far: ['{item}. Esconderijo no mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  far: ['{item}. Lugar no mundo de {player}: {place}.', '{item}: {place}, mundo de {player}.'],
+  farGiver: ['{place}, no mundo de {player}, tem isto: {item}.', '{place}, mundo de {player}: {item}.'],
   farAlone: ['{item}. Esconderijo: o mundo de {player}.'],
   sign: {
     on: ['As placas telepáticas às vezes têm uma pista para você.'],

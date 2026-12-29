@@ -44,6 +44,17 @@ const SWEDISH_GIVERS: GiverTexts = {
     no: 'Behövs inte',
   },
   merchantSoldOut: [['Allt är slutsålt. Kom tillbaka senare, okej?']],
+  smithsWelcome: {
+    ask: ['Hallå där! Välkommen! Be oss om vad du vill!'],
+    prompt: ['Vad vill du?'],
+    yes: 'Gör något åt mig',
+    no: 'Jag tittade bara in',
+  },
+  smithsAlone: [['Om min kompanjon kommer tillbaka kan vi arbeta igen. Ensam kan jag inte göra något.']],
+  smithsTogether: [
+    ['Åh! Vilken lycklig dag! Du hittade min kompanjon! Vi är så glada...'],
+    ['Kom hit igen! Då gör vi något åt dig!'],
+  ],
   smithsOffer: {
     ask: ['Det här gör vi åt dig: {item}. Stor rabatt! Bara 10 rupier!', 'För 10 rupier: {item}!'],
     prompt: ['Är vi överens?'],

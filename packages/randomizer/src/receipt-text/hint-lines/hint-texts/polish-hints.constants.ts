@@ -8,7 +8,8 @@ const POLISH_HINTS: HintTexts = {
   item: ['{item}. Kryjówka: {place}.', '{item}: {place}.'],
   owned: '{item} dla {player}',
   ownedAlone: 'przedmiot dla {player}',
-  far: ['{item}. Kryjówka w świecie {player}: {place}.', '{item}: {place}, świat {player}.'],
+  far: ['{item}. Miejsce w świecie {player}: {place}.', '{item}: {place}, świat {player}.'],
+  farGiver: ['{place} w świecie {player} ma to: {item}.', '{place}, świat {player}: {item}.'],
   farAlone: ['{item}. Kryjówka: świat {player}.'],
   sign: {
     on: ['Telepatyczne płyty czasem mają dla ciebie wskazówkę.'],

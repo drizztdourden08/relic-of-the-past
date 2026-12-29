@@ -24,11 +24,11 @@ const pairOf: HintEntryReader = (raw) => {
 };
 
 const itemOf: HintEntryReader = (raw) => {
-  const { key, item, location, player } = raw;
+  const { key, item, location } = raw;
   if (typeof key === 'string') return { kind: 'item', location: key as LocationKey };
   if (typeof item !== 'string' || typeof location !== 'string') return undefined;
-  const far = { kind: 'far', item, place: location } as const;
-  return typeof player === 'string' ? { ...far, player } : far;
+  const { player, game } = foreignThingOf(raw) ?? {};
+  return { kind: 'far', item, place: location, player, game };
 };
 
 const fillerOf: HintEntryReader = ({ line }) =>

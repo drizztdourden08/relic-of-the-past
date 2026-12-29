@@ -8,7 +8,8 @@ const SWEDISH_HINTS: HintTexts = {
   item: ['{item}. Gömställe: {place}.', '{item}: {place}.'],
   owned: '{item} till {player}',
   ownedAlone: 'ett föremål till {player}',
-  far: ['{item}. Gömställe hos {player}: {place}.', '{item}: {place}, hos {player}.'],
+  far: ['{item}. Plats hos {player}: {place}.', '{item}: {place}, hos {player}.'],
+  farGiver: ['{place} hos {player} har det här: {item}.', '{place}, hos {player}: {item}.'],
   farAlone: ['{item}. Gömställe: hos {player}.'],
   sign: {
     on: ['De telepatiska plattorna har ibland en ledtråd åt dig.'],

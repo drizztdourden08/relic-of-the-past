@@ -16,7 +16,7 @@ export type { HintMessageArm } from '../../hint-messages.type';
 export type { PondDemandMessageIds, PondDemandMessagesOf, PondMessageIds, SessionReceiptTexts, WishPondMessageIds } from '../../receipt-text-refresh.type';
 export { receivedBatchOrder } from '../../received-batch-order';
 export { scoutsToPlacement } from '../../scouts-to-placement';
-export { computeTrackerSnapshot, trackerReading } from '../../tracker-availability';
+export { trackerReading } from '../../tracker-availability';
 export { VIRTUAL_PREFIX, eventCheckRecords, placementCheckRecords, virtualCheckIdOf, virtualChecksOf, virtualLocationOf } from '../../virtual-locations';
 export { wishPondSessionOf } from '../../wish-pond-rungs';
 export type { WishPondSessionPlan, WishPondWaterPlan } from '../../wish-pond-rungs';

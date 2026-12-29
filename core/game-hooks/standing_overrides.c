@@ -17,7 +17,6 @@
 // - draw: the prize renders as the ASSIGNED item via the receipt art pipeline, so what
 //   the player sees standing in the world is what the pickup will grant.
 #include "game_hooks_internal.h"
-#include "sprite_art_slots.h"
 #include "src/sprite.h"
 #include "src/sprite_main.h"
 
@@ -107,16 +106,7 @@ bool GameHook_OverrideBonkKeyGrant(int k) {
 
 bool GameHook_DrawStandingOverride(int k) {
   const StandingOverride *entry = FindStandingOverride(k);
-  if (entry == NULL) return false;
-  bool drawn = GameHook_DrawSpriteAsReceiptItem(k, entry->new_item, 0, 0);
-  // A capacity upgrade shows its own icon over the presentation's fresh decode.
-  if (drawn) GameHook_WriteUpgradeIconFor(entry->new_item);
-  // Last write before the upload, so the glint runs over the icon and the art.
-  if (drawn) GameHook_ApplyItemSheen();
-  // Finished picture into this sprite's own tiles, so a second one drawn later this frame
-  // cannot overwrite it (sprite_art_slots.c).
-  if (drawn) GameHook_CommitSpriteArt(k);
-  return drawn;
+  return entry != NULL && GameHook_DrawSpriteAsGrant(k, entry->new_item, 0, 0);
 }
 
 // Record-only setters, the same contract as the other override tables: the gate word
