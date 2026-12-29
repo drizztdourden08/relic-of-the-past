@@ -76,6 +76,7 @@
     "@rotp/msu": "workspace:*",
     "@rotp/navigation": "workspace:*",
     "@rotp/packs": "workspace:*",
+    "@rotp/play-modes": "workspace:*",
     "@rotp/play-together": "workspace:*",
     "@rotp/race-lobby": "workspace:*",
     "@rotp/randomizer": "workspace:*",
