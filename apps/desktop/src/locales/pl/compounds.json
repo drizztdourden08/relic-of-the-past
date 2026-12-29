@@ -281,9 +281,6 @@
   "wishing-pond-row.items-count": "{count, plural, =0 {brak, to nie kontrola} one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}",
   "wishing-pond-row.throws-count": "{count, plural, one {# rzut} few {# rzuty} many {# rzutów} other {# rzutu}}",
   "progressive-tiers-block.count": "{ticked, plural, =0 {brak w puli} other {{ticked} z {total} w puli}}",
-  "option-tag.not-in-version": "nie w tej wersji",
-  "option-tag.not-used": "tu nieużywane",
-  "option-tag.fixed": "stałe",
   "shop-prices-block.blocked-content": "{label} nie jest na sprzedaż: w kociołku jest potasowany przedmiot.",
   "studio-pane.actions": "{label}: akcje",
   "ffmpeg-install-step.hint-linux": "Brak ffmpeg w PATH. Zainstaluj pakiet \"ffmpeg\" menedżerem pakietów, a potem otwórz to okno ponownie.",
@@ -305,5 +302,8 @@
   "shop-slots-block.shop.potion-shop": "Chata sprzedawczyni eliksirów",
   "shop-slots-block.shop.red-shield-shop": "Sklep z czerwoną tarczą",
   "shop-slots-block.shop.village-of-outcasts-shop": "Sklep w Wiosce Wyrzutków",
-  "sprite-picker.group": "Grupa sprite'ów"
+  "sprite-picker.group": "Grupa sprite'ów",
+  "setting-block.details": "Szczegóły",
+  "setting-block.place": "Miejsce",
+  "setting-block.shared": "Jedno ustawienie dla wszystkich miejsc"
 }

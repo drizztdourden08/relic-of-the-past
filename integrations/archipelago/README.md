@@ -31,6 +31,7 @@ The data folder, the manifest and the build output are generated and gitignored.
 |---|---|
 | Rule trees, locations, regions, items, options | the package (`data/*.json`), the same for every player |
 | Which locations exist, the pool, locked spots, readings, seed values | the player file, `pre_rolled.world` |
+| Which items stay in the player's own world ("Own World" keys, maps and compasses) | the player file, `pre_rolled.world.localItems`; the package adds them to Archipelago's own local items |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
 | The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |
 | The telepathic hints themselves, with the real placement | the package (`hints.py`), written after the fill into the slot data as `telepathic_hints` |
@@ -47,7 +48,7 @@ profile seed with `--seed <text>` (it defaults to the slot name, so a rerun writ
 options with `--options <file.json|yaml>` (a flat `key: value` map), `--set key=value ...`, or both
 (`--set` wins). An unknown key or a value its option does not take fails with the list of valid ones.
 For example: `node tooling/apworld/write-player-file.mjs --name RotP-B --out RotP-B.yaml --set death_link=true
-pot_shuffle=true bush_shuffle=true killable_thieves=true`. It prints the written path.
+small_key_shuffle=own_world shop_item_slots=6`. It prints the written path.
 
 ## The JSON files
 

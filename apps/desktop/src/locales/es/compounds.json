@@ -281,9 +281,6 @@
   "wishing-pond-row.items-count": "{count, plural, =0 {ninguno, no es un check} one {# objeto} other {# objetos}}",
   "wishing-pond-row.throws-count": "{count, plural, one {# lanzamiento} other {# lanzamientos}}",
   "progressive-tiers-block.count": "{ticked, plural, =0 {ninguno en el pool} other {{ticked} de {total} en el pool}}",
-  "option-tag.not-in-version": "no en esta versión",
-  "option-tag.not-used": "no se usa aquí",
-  "option-tag.fixed": "fijo",
   "shop-prices-block.blocked-content": "{label} no está a la venta: su caldero tiene un objeto mezclado.",
   "studio-pane.actions": "{label}: acciones",
   "ffmpeg-install-step.hint-linux": "No hay ffmpeg en el PATH. Instala el paquete \"ffmpeg\" con tu gestor de paquetes y vuelve a abrir este diálogo.",
@@ -305,5 +302,8 @@
   "shop-slots-block.shop.potion-shop": "Cabaña de la vendedora de pociones",
   "shop-slots-block.shop.red-shield-shop": "Tienda del escudo rojo",
   "shop-slots-block.shop.village-of-outcasts-shop": "Tienda de la Aldea de los Marginados",
-  "sprite-picker.group": "Grupo de sprites"
+  "sprite-picker.group": "Grupo de sprites",
+  "setting-block.details": "Detalles",
+  "setting-block.place": "Lugar",
+  "setting-block.shared": "Un solo ajuste para todos los lugares"
 }
