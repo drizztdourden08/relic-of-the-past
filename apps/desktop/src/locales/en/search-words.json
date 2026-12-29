@@ -225,6 +225,8 @@
   "setting.miscBugFixes": "misc bug fixes all bundle",
   "setting.gameChangingBugFixes": "game changing fixes all bundle",
   "setting.hudMaps": "map minimap dungeon world screen original",
+  "setting.worldMapWater": "world map water river lake animation motion",
+  "setting.worldMapClouds": "world map clouds hide unseen unexplored fog",
   "setting.minimap": "map minimap corner radar",
   "setting.minimapShape": "map minimap round square shape",
   "setting.minimapCorner": "map minimap corner place position",
@@ -233,5 +235,6 @@
   "setting.minimapStrength": "map minimap opacity transparent strength",
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
   "setting.minimapTurns": "map minimap turn rotate north",
-  "setting.hudButtonSize": "button size buttons controller large small scale"
+  "setting.hudButtonSize": "button size buttons controller large small scale",
+  "setting.groveGames": "grove games minigame ball pots flute boy father bully friend rupees new"
 }

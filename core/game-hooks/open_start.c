@@ -42,6 +42,14 @@ void OpenStart_NewFile(uint8 *block) {
   printf("[Randomizer] New file begins after the rescue\n");
 }
 
+bool GameHook_MantleMoves(bool with_her) {
+  return with_her || (enhanced_features3 & kFeatures3_ItemOverrides) != 0;
+}
+
+uint8 GameHook_StartAtMantle(uint8 vendored) {
+  return follower_indicator == 1 ? vendored : which_starting_point;
+}
+
 uint8 GameHook_StageAfterPassage(uint8 vendored) {
   return OpenStart() && sram_progress_indicator > vendored ? sram_progress_indicator : vendored;
 }

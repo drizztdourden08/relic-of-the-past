@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Ten serwer nie obsługuje jeszcze wyścigów.",
   "failure.rate-limited": "Za dużo prób. Poczekaj chwilę.",
   "failure.refused": "Gospodarz cię nie wpuścił.",
+  "failure.setup-refused": "Serwer zna tę grę w innej wersji i odrzuca wyścig.",
   "failure.no-host-key": "To urządzenie nie ma klucza gospodarza tego lobby. Utwórz wyścig ponownie.",
   "end.ended": "Wyścig zakończony",
   "chip.race-ended": "Zakończony przez gospodarza",

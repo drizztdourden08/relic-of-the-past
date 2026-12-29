@@ -2,6 +2,7 @@
 import { log } from '../../log-bus';
 import { activeRace } from '../race/active-race';
 import { armFluteDigSpot } from '../flute-dig-spot';
+import { armGroveGames } from '../grove-games';
 import { armReceiptGates } from '../receipt-grants';
 import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
@@ -63,6 +64,7 @@ const armSessionFromPlacement = async (
   armTelepathicHints(receiptTexts.hintMessages);
   armMazeRace(placement);
   armMedallionGates(placement);
+  armGroveGames(placement.groveGames);
   armSellerPrices(placement.sellers);
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);

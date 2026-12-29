@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Dungeon",
   "option-tabs.goal": "Goal",
   "option-tabs.items": "Items",
+  "option-tabs.minigames": "Minigames",
   "option-tabs.panel": "randomizer options",
   "option-tabs.pond": "Fairy ponds",
   "option-tabs.pool": "Item pool",
@@ -492,7 +493,7 @@
   "package-names.need-names": "This set has no names.",
   "package-names.need-change": "You changed no name in this set yet. Change one first, or choose \"Every name\".",
   "lobby.seats-free": "{free} of {total} seats free",
+  "settings-sections.label.grove-games": "Games in the Grove",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "The start values of this part.",
-  "option-tabs.minigames": "Minigames"
+  "option-tabs.preset-start": "The start values of this part."
 }

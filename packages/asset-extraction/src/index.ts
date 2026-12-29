@@ -86,6 +86,7 @@ export { extractLangEntry } from './text/build-language-entry/extract-lang-entry
 export { kFontTypes } from './text/data/font-data';
 export { GLYPH_RAMP } from './text/data/glyph-ramp';
 export { usesNewFormat } from './text/data/language-data/uses-new-format';
+export { groveLines } from './text/data/grove-lines/grove-lines';
 export { plainQuarterMagicLines } from './text/data/quarter-magic-lines/plain-quarter-magic-lines';
 export type { QuarterMagicLanguage } from './text/data/quarter-magic-lines/quarter-magic-lines.type';
 export { quarterMagicText } from './text/data/quarter-magic-lines/quarter-magic-text';

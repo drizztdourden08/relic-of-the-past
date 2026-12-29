@@ -1,7 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { CoreVerb } from '@rotp/input-mapping';
-import type { SlotIndex, ItemCell, PauseScreen, PauseSection, PlayerSheet, Wearing } from '@rotp/game-data';
-import type { ResolvedRow } from '@rotp/packs';
+import type { SlotIndex, ItemCell, PauseScreen, PauseSection } from '@rotp/game-data';
 import type { GearLadder, GearRowCell } from '../../compounds/PauseGearScreen';
 import type { HudNodeContent } from '../../compounds/HudNodeRenderer';
 import type { DungeonItemCell } from '../../compounds/PauseStatusScreen';
@@ -21,12 +20,6 @@ interface ScreenPoint { x: number; y: number }
 interface GearModel {
   ladders: readonly GearLadder[];
   passives: readonly GearRowCell[];
-}
-
-interface HeroWearing {
-  sheet: PlayerSheet | null;
-  row: ResolvedRow | null;
-  wearing: Wearing;
 }
 
 interface ItemModel {
@@ -109,7 +102,7 @@ interface PauseButtonClusterProps {
 }
 
 export type {
-  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HeroWearing, HintWords, ItemModel, LegendRow,
+  BrowsingView, ButtonCluster, EnhancedPauseViewProps, GearModel, HintWords, ItemModel, LegendRow,
   LegendWords, PauseAssign,
   PauseButtonClusterProps, PauseCursor, PauseNavigation, PauseScreenLayerProps, PauseVitals, ScreenPoint,
 };

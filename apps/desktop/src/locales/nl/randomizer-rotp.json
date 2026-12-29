@@ -244,5 +244,7 @@
   "minigame.name.kakariko": "Kistenspel, Kakariko",
   "minigame.name.lost-woods": "Kistenspel, Verloren Woud",
   "minigame.name.digging": "Graafspel",
-  "minigame.name.archery": "Boogschieten"
+  "minigame.name.archery": "Boogschieten",
+  "minigame.name.grove-ball": "Balspel, Spookbos",
+  "minigame.name.grove-pots": "Potspel, Deprimerend bos"
 }

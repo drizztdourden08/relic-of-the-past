@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Etiquetas de mapas",
   "feature.langMapLabels.message": "Etiquetas del mapa de la mazmorra y de las plantas en el idioma. Desactivado muestra los gráficos de EE. UU.",
   "feature.langEndingCredits.label": "Final y créditos",
-  "feature.langEndingCredits.message": "Textos del final y créditos en el idioma. Desactivado muestra los gráficos de EE. UU."
+  "feature.langEndingCredits.message": "Textos del final y créditos en el idioma. Desactivado muestra los gráficos de EE. UU.",
+  "feature.groveGames.label": "Juegos en el claro",
+  "feature.groveGames.message": "Dos juegos nuevos donde se sentaba el niño de la flauta, cuando la flauta ha despertado: su padre tiene una pelota para ti en el Mundo de la Luz, y el matón esconde a su amigo en el Mundo Oscuro. En una semilla deciden las opciones del randomizer."
 }

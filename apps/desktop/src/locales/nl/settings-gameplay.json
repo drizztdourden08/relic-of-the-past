@@ -193,5 +193,8 @@
   "dialog-speed.instant": "Direct",
   "dialog-speed.original": "Origineel",
   "names-in-trackers.label": "Namenpakketten in trackers",
-  "names-in-trackers.description": "Trackers, meldingen en het pauzemenu tonen de namen uit de namenpakketten van dit profiel, als er een naam bestaat in de taal van de app. Uit toont de gewone namen."
+  "names-in-trackers.description": "Trackers, meldingen en het pauzemenu tonen de namen uit de namenpakketten van dit profiel, als er een naam bestaat in de taal van de app. Uit toont de gewone namen.",
+  "section.extra-games.title": "Nieuwe spellen",
+  "grove-games.label": "Spellen op de open plek",
+  "grove-games.description": "Twee nieuwe spellen waar de fluitjongen zat, zodra de fluit ontwaakt is: zijn vader heeft een bal voor je in de Lichte Wereld, en de pestkop verstopt zijn vriend in de Duistere Wereld. In een seed beslissen de randomizer-opties."
 }
