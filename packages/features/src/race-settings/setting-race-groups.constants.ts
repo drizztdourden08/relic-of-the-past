@@ -23,6 +23,8 @@ const SETTING_RACE_GROUPS = {
   archeryNeedsBow: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
   walkSpeed: 'gameplay',
+  flyingTiles: 'gameplay',
+  flyingTileFavorites: 'gameplay',
   itemSwitchLR: 'gameplay',
   itemSwitchLRLimit: 'gameplay',
   quietRupees: 'gameplay',

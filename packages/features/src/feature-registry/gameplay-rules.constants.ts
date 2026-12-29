@@ -54,6 +54,23 @@ const GAMEPLAY_RULE_FEATURES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'flyingTiles',
+    label: msg('features:feature.flyingTiles.label'),
+    description:
+      'The rooms whose floor tiles rise and fly run a pattern of the host: its hollows are pressed into the floor first, then the tiles rise in the rhythm of the pattern. The tile itself, the way the room clears and the length of the attack stay as shipped. The entry is requested when the `flyingTiles` setting is not `original`; the patterns and the allowed set travel apart (WasmSetFlyingTiles).',
+    userMessage: msg('features:feature.flyingTiles.message'),
+    group: 'Quality of life',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFlyingTiles_Gate',
+    word: 2,
+    bit: 65536,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { GAMEPLAY_RULE_FEATURES };

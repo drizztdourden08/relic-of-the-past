@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind constants */
 const FEATURES2_FLAGS = {
+  flyingTiles: 1 << 16,
   jaTitleScreen: 1 << 19,
   jaFileSelectStyle: 1 << 23,
   widescreenPlayArea: 1 << 24,

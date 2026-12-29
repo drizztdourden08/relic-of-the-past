@@ -8,6 +8,8 @@ const LIVE_SETTING_KEYS = [
   'allowDiving',
   'wallmastersStayDefeated',
   'walkSpeed',
+  'flyingTiles',
+  'flyingTileFavorites',
   'itemSwitchLR',
   'itemSwitchLRLimit',
   'mirrorToDarkworld',

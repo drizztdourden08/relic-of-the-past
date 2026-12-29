@@ -62,6 +62,14 @@ Field meanings:
 - `affectsVanillaParity`: true when the feature shifts render output or RAM. It gets the parity disclaimer and Vanilla Safe forces it off.
 - `live`: false when the feature needs a restart to take effect.
 
+## packages/features/src/flying-tiles/
+
+- The patterns of the rooms whose floor tiles rise and fly at the player. A pattern is drawn as rows of text: a dot is floor, a mark is a tile, and the marks (`0` to `9`, then `a` to `l`) give the order the tiles rise. No pattern has more than 22 tiles, the number the game sends.
+- `wide` goes into the open rooms. `narrow` is for a room where the wide one has no place, such as the room of spikes with six free columns. The core tries both, moved by a cell or two and mirrored.
+- `waits` are the frames from one tile to the next, repeated to the end of the pattern. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
+- `level` was measured: two simple players that dodge ran every pattern in all six rooms, and their hits, in total and per second, were set against those of the original.
+- `ORIGINAL_TILES` is the order of the game's own 22 tiles, for its picture only. The original runs the game's code.
+
 ## packages/features/src/gba-differences.constants.ts
 
 A read only catalogue of everything the Game Boy Advance release changes. It is `@kind data`, which is why the game's own proper names are allowed in it while code, labels and comments elsewhere stay neutral.

@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 import type { OnlineNoticeSettings } from '../archipelago/online-notice-settings/online-notice-settings.type';
 import type { QuietReceiptSettings } from '@rotp/game-data';
+import type { FlyingTilesSettings } from '../flying-tiles/flying-tiles.type';
 import type { AspectSettings } from './aspect-settings.type';
 import type { AudioSettings } from './audio-settings.type';
 import type { ControlSettings } from './control-settings.type';
@@ -20,6 +21,7 @@ interface GameSettings extends
   GraphicsSettings,
   GameplaySettings,
   CutContentSettings,
+  FlyingTilesSettings,
   AudioSettings,
   DialogSettings,
   HudSettings,
