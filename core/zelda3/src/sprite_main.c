@@ -1023,6 +1023,7 @@ void FortuneTeller_LightOrDarkWorld(int k, bool dark_world) {
   int j;
   static const uint8 kFortuneTeller_Prices[4] = {10, 15, 20, 30};
 
+  if (GameHook_TellerVisit(k)) return;
   switch (sprite_ai_state[k]) {
   case 0:  // WaitForInquiry
     sprite_graphics[k] = 0;

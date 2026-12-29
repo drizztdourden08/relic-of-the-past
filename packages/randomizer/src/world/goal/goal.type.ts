@@ -54,4 +54,4 @@ interface GoalBoss {
   world: Exclude<BossWorld, 'all'>;
 }
 
-export type { BossWorld, GoalBoss, GoalCommon, GoalCondition, GoalEnd, GoalFields, GoalPieces, SeedGoal };
+export type { BossWorld, GoalBoss, GoalCommon, GoalCondition, GoalFields, GoalPieces, SeedGoal };

@@ -4,6 +4,7 @@ import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
 import type { SeedGoal } from '../goal';
 import type { SellerTermsView } from '../sellers';
+import type { SeedTellers } from '../tellers';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -15,6 +16,7 @@ interface SeedTwists {
   openStart?: boolean;
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
+  tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
   goal?: SeedGoal;
 }

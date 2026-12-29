@@ -6,6 +6,10 @@ interface RulesFormProps {
   onChange: (rules: HideRules) => void;
 }
 
+interface NextGameProps {
+  game: HideGame | null;
+}
+
 interface TableProps {
   table: HideTable;
   game: HideGame;
@@ -16,4 +20,4 @@ interface TableViewProps extends TableProps {
   isIn: boolean;
 }
 
-export type { RulesFormProps, TableProps, TableViewProps };
+export type { NextGameProps, RulesFormProps, TableProps, TableViewProps };

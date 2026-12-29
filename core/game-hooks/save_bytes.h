@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4C8-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF49F, 0xF4A1-0xF4BF, 0xF4D4-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -183,6 +183,12 @@
 #define SRM_GROVE_RESULTS_READ 0xF4C6
 #define SRM_GROVE_RESULTS_READ_COUNT 2
 
+// ─── 0xF4C8-0xF4D3: teller_visits.c, what the fortune tellers of a seed sold ───
+// Bytes 0-3: how often each kind of help was sold (reading, hint, clear hint, way). Bytes 4-11: the
+// last four places they spoke of, a word each, the place's number plus one. Zero on a vanilla file.
+#define SRM_TELLER 0xF4C8
+#define SRM_TELLER_COUNT 12
+
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
 // the second cartridge's own byte (0x030038E3). SRM_PALACE_DONE: bits 0-3, the altar of that
@@ -245,8 +251,10 @@ _Static_assert(SRM_GROVE_WON >= SRM_START_ITEMS_GIVEN + 1,
                "the games in the grove overlap the start items");
 _Static_assert(SRM_GROVE_TRIES >= SRM_GROVE_WON + SRM_GROVE_WON_COUNT && SRM_GROVE_RESULTS_READ >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
                "the bytes of the games in the grove overlap each other");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COUNT,
-               "the Four Sword parts overlap the games in the grove");
+_Static_assert(SRM_TELLER >= SRM_GROVE_RESULTS_READ + SRM_GROVE_RESULTS_READ_COUNT,
+               "what the fortune tellers sold overlaps the games in the grove");
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_TELLER + SRM_TELLER_COUNT,
+               "the Four Sword parts overlap what the fortune tellers sold");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");
 _Static_assert(SRM_PALACE_DONE <= HOOK_SAVE_LAST,

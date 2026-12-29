@@ -28,6 +28,8 @@ import app_de_msu_studio from '../../src/locales/de/msu-studio.json';
 import app_de_msu from '../../src/locales/de/msu.json';
 import app_de_nav_labels from '../../src/locales/de/nav-labels.json';
 import app_de_path from '../../src/locales/de/path.json';
+import app_de_play_lobby from '../../src/locales/de/play-lobby.json';
+import app_de_play_together from '../../src/locales/de/play-together.json';
 import app_de_profiles from '../../src/locales/de/profiles.json';
 import app_de_race_lobby from '../../src/locales/de/race-lobby.json';
 import app_de_race from '../../src/locales/de/race.json';
@@ -130,6 +132,8 @@ const layers: readonly Layer[] = [
   { locale: 'de', namespace: 'msu', kind: 'app', messages: app_de_msu },
   { locale: 'de', namespace: 'nav-labels', kind: 'app', messages: app_de_nav_labels },
   { locale: 'de', namespace: 'path', kind: 'app', messages: app_de_path },
+  { locale: 'de', namespace: 'play-lobby', kind: 'app', messages: app_de_play_lobby },
+  { locale: 'de', namespace: 'play-together', kind: 'app', messages: app_de_play_together },
   { locale: 'de', namespace: 'profiles', kind: 'app', messages: app_de_profiles },
   { locale: 'de', namespace: 'race-lobby', kind: 'app', messages: app_de_race_lobby },
   { locale: 'de', namespace: 'race', kind: 'app', messages: app_de_race },

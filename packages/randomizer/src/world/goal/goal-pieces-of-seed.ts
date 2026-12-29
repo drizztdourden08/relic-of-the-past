@@ -8,7 +8,7 @@ import type { GoalPieces } from './goal.type';
 
 const goalPiecesOfSeed = (seed: string, values: PartialOptionValues): GoalPieces | undefined => {
   const goal = goalOfSeed(seed, values);
-  if (goal === undefined || !goal.conditions.includes('pieces')) return undefined;
+  if (goal?.conditions.includes('pieces') !== true) return undefined;
   const { hidden, where, on_boss: onBoss, per_dungeon: perDungeon } = settingOfValues(GOAL_BLOCK, values).common;
   return {
     hidden: Math.max(goal.pieces, drawRange(createRng(`${seed}:goal:hidden`), hidden)),

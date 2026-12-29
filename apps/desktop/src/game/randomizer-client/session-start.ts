@@ -16,6 +16,7 @@ import { armOpenStart } from '../open-start';
 import { armSellerPrices } from '../seller-prices';
 import { armStartItems } from '../start-items';
 import { armTelepathicHints } from '../telepathic-hints';
+import { armTellers } from '../tellers';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
@@ -69,6 +70,7 @@ const armSessionFromPlacement = async (
   armMedallionGates(placement);
   armGroveGames(placement.groveGames);
   armSellerPrices(placement.sellers);
+  armTellers(placement, { foreignItemOf, shownPlayerOf, voice });
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);
   armReceiptGates();
