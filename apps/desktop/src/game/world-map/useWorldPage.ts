@@ -5,6 +5,7 @@ import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { useMapPageStore } from '@app/stores/map-page-store';
 import { hiddenScreens } from './hidden-screens';
+import { useMarkPictures } from './useMarkPictures';
 import { worldPictures } from './world-pictures';
 import { worldSight } from './world-sight';
 import { worldSpot } from './world-spot';
@@ -18,6 +19,7 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
   const isOutside = isOn && area < SPECIAL_AREA;
   const facts = useMapFacts(isOutside);
   const pictures = useMemo(() => (isOutside ? worldPictures() : null), [isOutside]);
+  const pictureOf = useMarkPictures(isOutside);
   const zoom = useMapPageStore((s) => s.zoom);
 
   return useMemo(() => {
@@ -28,11 +30,11 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
     return {
       numbers: { world_ready: 1, map_zoom: zoom },
       view: {
-        pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full', movesWater,
+        pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full', movesWater, pictureOf,
         pins: [], marks: [{ id: 'hero', kind: 'hero', ...hero }], sight: () => worldSight(hero, zoom),
       },
     };
-  }, [area, facts, hidesUnseen, movesWater, pictures, zoom]);
+  }, [area, facts, hidesUnseen, movesWater, pictureOf, pictures, zoom]);
 };
 
 export { useWorldPage };

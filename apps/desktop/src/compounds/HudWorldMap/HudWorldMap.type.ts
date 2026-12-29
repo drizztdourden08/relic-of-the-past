@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { WaterEffect, WorldMapPicture, WorldMapQuality, WorldMapSide, WorldMapSight } from '@rotp/game-core';
+import type { WaterEffect, WorldMapPicture, WorldMapQuality, WorldMapSide, WorldMapSight, WorldSignName } from '@rotp/game-core';
 
 interface WorldPin { id: string; x: number; y: number; colour: string }
 
@@ -12,6 +12,7 @@ interface WorldMark {
   y: number;
   number?: number;
   turn?: number;
+  sign?: WorldSignName;
   isChosen?: boolean;
   isNext?: boolean;
 }

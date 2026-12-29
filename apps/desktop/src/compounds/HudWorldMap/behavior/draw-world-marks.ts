@@ -28,10 +28,11 @@ const drawWorldMarks = (ctx: CanvasRenderingContext2D, placed: readonly PlacedMa
     ctx.fillStyle = SHADOW;
     ctx.fill();
     if (!picture) return drawRound(ctx, one, size);
-    const tall = size * 2 * (one.mark.isChosen ? 1.15 : 1);
-    const wide = (tall * picture.width) / picture.height;
+    const wish = size * 2 * (one.mark.isChosen ? 1.15 : 1);
+    const step = Math.max(1, Math.round(wish / picture.height));
+    const [wide, tall] = [picture.width * step, picture.height * step];
     ctx.imageSmoothingEnabled = false;
-    return ctx.drawImage(picture.image, one.left - wide / 2, one.top - tall / 2, wide, tall);
+    return ctx.drawImage(picture.image, Math.round(one.left - wide / 2), Math.round(one.top - tall / 2), wide, tall);
   });
 };
 

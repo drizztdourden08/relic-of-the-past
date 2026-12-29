@@ -993,6 +993,13 @@ Shared WebGL helpers for every fullscreen post process pipeline (shadow casting,
 Filter and draw mode are parameters so each pipeline supplies only what differs; `label`
 prefixes compile and link errors.
 
+## packages/game-core/src/world-map-signs/
+
+- The pictures of the signs on the world map: pendants, crystal, sword, tower, mirror, story spot, the bird and the numbers 1 to 8. They come from the asset file of the running core, so from the player's own ROM; nothing is stored.
+- The signs lie in the second half of sprite sheet 5, the sheet the game loads for its map. The bird is sheet 0x58, which is compressed. The map sheet uses the upper half of a palette row, the bird the lower half.
+- `heroHeadPicture` takes the head tile of a player sheet, the one the maps of the game use, so it follows the mail and a chosen player sprite.
+- Every picture is 18 pixels wide and tall: the sign in the middle and one dark pixel around it.
+
 ## packages/game-core/src/world-map-water/
 
 - The moving water of the world map. `createWaterEffect` is the effect for the painter, `createPlainWater` gives whole pictures for a canvas without WebGL 2. Both read the same levels, so they look the same. Nothing of the map is stored: colours and mask come in with the picture.
