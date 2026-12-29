@@ -2,6 +2,7 @@
 import { seedTwistsOf } from '../../seed-twists';
 import { telepathicHintsOfSeed } from '../../telepathic-hints';
 import { placementStatsOf } from '../placement-stats';
+import { shownSpheresOf } from '../shown-spheres-of';
 import { startItemsOf } from '../start-items-of';
 import { verifiedLocationsOf } from '../verified-locations-of';
 import type { Placement } from '../placement.type';
@@ -21,7 +22,7 @@ const finishPlacement = ({ build, sweep, prep, request, attempts }: FinishedAtte
     pondDemands: prep.pondDemands,
     ...seedTwistsOf(seed, snapshot.values),
     ...(telepathicHints === undefined ? {} : { telepathicHints }),
-    spheres: sweep.spheres,
+    spheres: shownSpheresOf(sweep.spheres),
     stats: placementStatsOf({
       fillWorld, attempts, shufflePrizes, deliverable, sphereCount: sweep.spheres.length,
     }),

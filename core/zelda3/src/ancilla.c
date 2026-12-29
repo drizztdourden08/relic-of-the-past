@@ -1334,7 +1334,7 @@ void Ancilla_WeaponTink() {  // 888f89
 
   OamEnt *oam = GetOamCurPtr();
   static const uint8 kRepulseSpark_Flags[4] = {0x22, 0x12, 0x22, 0x22};
-  uint8 flags = kRepulseSpark_Flags[repulsespark_floor_status];
+  uint8 flags = GbaAlttp_FixtureEffectOamFlags(kRepulseSpark_Flags[repulsespark_floor_status]);
   if (repulsespark_timer >= 3) {
     SetOamPlain(oam, x, y, (repulsespark_timer < 9) ? 0x92 : 0x80, flags, 0);
     return;

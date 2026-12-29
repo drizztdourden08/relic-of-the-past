@@ -13,7 +13,7 @@ from .options import app_value_of
 
 MODEL_KEYS = (
     "options", "present", "locked", "prizes", "pool", "dungeonItems", "locationDungeon",
-    "classes", "readings", "seedValues", "tiers", "primitives", "forbidden", "localItems", "nonLocalItems", "fillerItem",
+    "classes", "readings", "seedValues", "tiers", "primitives", "forbidden", "localItems", "nonLocalItems", "fillerItem", "startGear",
 )
 
 

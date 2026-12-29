@@ -1207,6 +1207,10 @@ An alphabet entry that names a picture and does not spell a character: an arrow,
 heart piece, the ellipsis run. The modern font has no face for these, so a row renderer draws
 them from the glyph sheet.
 
+The Japanese alphabet has no name for its pictures (Link's face, the pad arrows, the hearts, the arrow
+before a choice). `glyphToChar` gives them a private sign, U+E000 plus the glyph number, and these
+count as pictures too.
+
 ## packages/game-data/src/events/
 
 Event names for the bridge between the game core and the React app.
