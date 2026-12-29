@@ -21,6 +21,7 @@ type SupplementContext = {
   source: GbaAlttpDungeonSource;
   rooms: ReturnType<GbaAlttpDungeonSource['palaceRooms']>;
   roomIds: ReadonlySet<number>;
+  cartridgeRoomIds: ReadonlySet<number>;
   paletteIds: number[];
   topology: ReturnType<GbaAlttpDungeonSource['palaceTopology']>;
   spriteGraphics: ReturnType<typeof extractDungeonSpriteGraphics>;

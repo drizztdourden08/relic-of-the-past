@@ -189,6 +189,7 @@ bool GbaAlttp_Ending_Run(void) {
     return false;
   int scene = (submodule_index - kEndingFirstSubmodule) >> 1;
   if (scene >= kEndingScenes || !IsOn()) {
+    GbaEnding_StartStaffRoll();
     submodule_index = kEndingStaffRoll;
     subsubmodule_index = 0;
     return false;

@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind hook */
-import { useGameUIStore } from '../stores/game-ui-store';
+import { dungeonItemPalaceOf, useGameUIStore } from '../stores/game-ui-store';
 import { getSpritesBase } from '@rotp/game-data';
 import type { PauseMenuConfig, PauseMenuData, UsePauseMenuResult } from './hooks.type';
 
@@ -9,7 +9,7 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
   const dungeon = useGameUIStore((s) => s.dungeonProgress);
   const hud = useGameUIStore((s) => s.hud);
   const saveMenu = useGameUIStore((s) => s.saveMenu);
-  const map = useGameUIStore((s) => s.map);
+  const palaceIndex = useGameUIStore(dungeonItemPalaceOf);
   const fourSword = useGameUIStore((s) => s.fourSword);
 
   const spritesBase = getSpritesBase();
@@ -31,11 +31,11 @@ const usePauseMenu = (scale: number): UsePauseMenuResult => {
     showCrystals: saveMenu.progressIndicator >= 3,
     progressIndicator: saveMenu.progressIndicator,
     heartPieces: equipment.heartPieces,
-    isInDungeon: map.palaceIndex !== 0xff,
+    isInDungeon: palaceIndex !== 0xff,
     bigKeys: dungeon.bigKeys,
     maps: dungeon.maps,
     compasses: dungeon.compasses,
-    palaceIndex: map.palaceIndex,
+    palaceIndex,
     bottles: inventory.bottles,
     fourSword,
   };

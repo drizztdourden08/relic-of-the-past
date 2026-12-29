@@ -7,11 +7,12 @@ const buildHeapReads = (mod: NonNullable<ReturnType<typeof getModule>>): HeapRea
   const heap = mod.HEAPU8;
   const roomPtr = mod.ccall('WasmGetRoomFlags', 'number', [], []);
   const livePtr = mod.ccall('WasmGetLiveRoomFlags', 'number', [], []);
+  const palacePtr = mod.ccall('WasmGetPalaceRoomFlags', 'number', [], []);
   const owPtr = mod.ccall('WasmGetOverworldFlags', 'number', [], []);
   const progPtr = mod.ccall('WasmGetProgressFlags', 'number', [], []);
   if (!roomPtr) return null;
   return {
-    roomWord: liveRoomWordReader(heap, roomPtr, livePtr),
+    roomWord: liveRoomWordReader({ heap, roomPtr, livePtr, palacePtr }),
     owByte: (owScreen) => (owPtr ? heap[owPtr + owScreen] ?? 0 : 0),
     progByte: (bufferIndex) => (progPtr ? heap[progPtr + bufferIndex] ?? 0 : 0),
   };

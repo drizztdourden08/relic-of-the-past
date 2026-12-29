@@ -9297,6 +9297,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-checks:check-661.name': Record<never, never>;
     'record-checks:check-662.name': Record<never, never>;
     'record-checks:check-663.name': Record<never, never>;
+    'record-checks:check-664.name': Record<never, never>;
+    'record-checks:check-665.name': Record<never, never>;
     'record-items:item-001.name': Record<never, never>;
     'record-items:item-002.name': Record<never, never>;
     'record-items:item-003.name': Record<never, never>;
@@ -9469,6 +9471,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-items:item-181.name': Record<never, never>;
     'record-items:item-182.name': Record<never, never>;
     'record-items:item-183.name': Record<never, never>;
+    'record-items:item-184.name': Record<never, never>;
+    'record-items:item-185.name': Record<never, never>;
     'record-items:item-190.name': Record<never, never>;
     'record-items:item-191.name': Record<never, never>;
     'record-items:item-192.name': Record<never, never>;
@@ -9514,6 +9518,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-places:dungeon-011.name': Record<never, never>;
     'record-places:dungeon-012.name': Record<never, never>;
     'record-places:dungeon-013.name': Record<never, never>;
+    'record-places:dungeon-014.name': Record<never, never>;
     'record-places:location-001.name': Record<never, never>;
     'record-places:location-002.name': Record<never, never>;
     'record-places:location-003.name': Record<never, never>;
@@ -10297,6 +10302,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'record-screens:screen-505.name': Record<never, never>;
     'record-screens:screen-506.name': Record<never, never>;
     'record-screens:screen-507.name': Record<never, never>;
+    'record-screens:screen-508.name': Record<never, never>;
+    'record-screens:screen-509.name': Record<never, never>;
     'record-sprites:target-uncle.name': Record<never, never>;
     'record-sprites:target-priest.name': Record<never, never>;
     'record-sprites:target-zelda.name': Record<never, never>;

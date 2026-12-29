@@ -13,7 +13,13 @@ enum {
   kOpenRows = kRoomCells / 2,
   kRepeat = 4,
   kVoidWord = 0x1c15,
+  kPriority = 0x2000,
 };
+
+/* The ceiling, whether or not it covers the player. */
+static bool IsVoid(uint16 word) {
+  return (word & ~kPriority) == kVoidWord;
+}
 
 /**
  * A room is open at a side when its rows arrive there in their repeat. A walled room can reach the
@@ -24,7 +30,7 @@ static bool SideIsOpen(const uint16 *room, int column, int inward) {
   int rows = 0;
   for (int y = 0; y < kRoomCells; y++) {
     const uint16 *cell = room + y * kRoomCells + column;
-    rows += cell[0] != kVoidWord && cell[0] == cell[inward * kRepeat];
+    rows += !IsVoid(cell[0]) && cell[0] == cell[inward * kRepeat];
   }
   return rows >= kOpenRows;
 }
@@ -34,11 +40,11 @@ void GbaAlttp_ContinueOpenSides(uint16 *world, int width, int room_x, int room_y
   for (int y = 0; (left || right) && y < kRoomCells; y++) {
     const uint16 *cells = room + y * kRoomCells;
     uint16 *row = world + (room_y + y) * width + room_x;
-    if (left && cells[0] != kVoidWord) {
+    if (left && !IsVoid(cells[0])) {
       for (int x = 1; x <= room_x; x++)
         row[-x] = cells[-x & (kRepeat - 1)];
     }
-    if (right && cells[kRoomCells - 1] != kVoidWord) {
+    if (right && !IsVoid(cells[kRoomCells - 1])) {
       for (int x = kRoomCells; room_x + x < width; x++)
         row[x] = cells[kRoomCells - kRepeat + (x & (kRepeat - 1))];
     }

@@ -57,7 +57,7 @@ static void HideSpritesOnTheWay(void) {
          kInsideLanding = 5,
          kBetweenRooms = 2,
          kFirstStepLoaded = 2,
-         kBetweenLanding = 12,
+         kBetweenLanding = 13,  /* the step before it still lacks the layer that covers the player */
          kSprites = 0x10 };
   if (main_module_index != kDungeonModule)
     return;

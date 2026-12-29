@@ -14,6 +14,7 @@
 // Gate: kLangGfx_Menus for the file select fonts, kLangGfx_Ending for the credits font. Off or with no font
 // from the set or the pack, the original upload runs.
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 #include "src/features.h"
 #include <stdlib.h>
 
@@ -65,7 +66,7 @@ static bool CreditsUseSetFont(void) {
 
 bool GameHook_TransferTilemapFont(uint16 *dst) {
   if (main_module_index == kModuleFileSelect) LanguageScreens_HoldMenus();
-  if (!LanguageScreens_On()) return false;
+  if (!LanguageScreens_On() || GbaAlttp_CreditsUseUsFont()) return false;
   bool menus = LanguageScreens_PieceOn(kLangGfx_Menus);
   if (menus && g_font_len >= kLatinFontBytes && main_module_index == kModuleFileSelect) {
     memcpy(dst, g_font, kLatinFontBytes);
