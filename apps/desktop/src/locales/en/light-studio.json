@@ -118,6 +118,7 @@
   "lamp.radius": "Reach",
   "lamp.height": "Height above the ground",
   "mood.title": "Time of day and weather",
+  "mood.whole": "Strength of the whole light",
   "mood.direction": "Where the sun stands",
   "mood.elevation": "How high the sun is",
   "mood.strength": "Strength of the sun",

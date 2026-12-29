@@ -16,11 +16,14 @@ vec3 shine(vec3 art, Spot spot, vec2 area) {
   vec3 light = u_shadeColor * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
   light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
   light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
-  vec3 color = art * art * light;
-  color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + art * art);
-  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + art * art * 2.6);
+  vec3 paint = art * art;
+  float pale = max(paint.r, max(paint.g, paint.b));
+  float over = max(0.0, max(light.r, max(light.g, light.b)) * u_grade.z - 1.0);
+  vec3 color = paint * light / (1.0 + over * pale);
+  color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + paint);
+  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
   if (spot.water > 0.5) {
-    vec2 cell = floor(area);
+    vec2 cell = floor(area + u_home);
     float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));
     float ripple = noise(cell / vec2(6.0, 1.6) + vec2(-u_time * 0.5, u_time * 0.8));
     float twinkle = hash(cell + floor(u_time * 5.0) * 7.0);
@@ -44,7 +47,7 @@ vec3 graded(vec3 color, vec2 frame) {
 
 float shafts(vec2 area, vec2 frame) {
   vec2 way = normalize(u_sun.xy);
-  float across = dot(area, vec2(-way.y, way.x));
+  float across = dot(area + u_home, vec2(-way.y, way.x));
   float beam = noise(vec2(across / 34.0, u_time * 0.04)) * 0.7 + noise(vec2(across / 13.0 + 4.0, u_time * 0.07)) * 0.3;
   float fall = clamp(1.0 - dot(frame / u_frame, vec2(0.55, 0.85)), 0.0, 1.0);
   return smoothstep(0.42, 0.95, beam) * fall * fall * u_air.x;

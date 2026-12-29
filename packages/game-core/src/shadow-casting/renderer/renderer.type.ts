@@ -19,12 +19,19 @@ interface FrameMask {
   height: number;
 }
 
+interface LitPlace {
+  left: number;
+  top: number;
+  home: readonly [x: number, y: number];
+  casts: readonly StandingCast[];
+}
+
 interface LightFrame {
   picture: TexImageSource;
   pictureBox?: readonly [left: number, top: number, width: number, height: number];
-  view: { left: number; top: number; width: number; height: number };
+  view: { width: number; height: number };
+  places: readonly LitPlace[];
   mask: FrameMask | null;
-  casts: readonly StandingCast[];
   mood: ShadowMood;
   time: number;
   strength: number;
@@ -33,7 +40,7 @@ interface LightFrame {
 type ShadowQuality = 'high' | 'low';
 
 interface ShadowRenderer {
-  setScene: (scene: LightScene | null) => void;
+  setScenes: (scenes: readonly LightScene[]) => void;
   setQuality: (quality: ShadowQuality) => void;
   resize: (width: number, height: number) => void;
   render: (frame: LightFrame) => void;
@@ -58,11 +65,14 @@ type SceneTextures = {
   marks: WebGLTexture;
 };
 
-type Layers = {
+type BakedLayers = {
   raw: Layer | null;
   light: Layer | null;
   shade: Layer | null;
   lamps: Layer | null;
+};
+
+type FrameLayers = {
   casts: Layer | null;
   small: Layer | null;
   softAcross: Layer | null;
@@ -70,6 +80,19 @@ type Layers = {
   glowAcross: Layer | null;
   glow: Layer | null;
 };
+
+interface SceneSlot {
+  scene: LightScene | null;
+  textures: SceneTextures;
+  layers: BakedLayers;
+  baked: { sun: string; lamps: boolean };
+}
+
+interface ShownPlace {
+  slot: SceneSlot;
+  scene: LightScene;
+  place: LitPlace;
+}
 
 interface SunLight {
   flat: readonly [number, number, number];
@@ -89,13 +112,13 @@ interface Renderer {
   quad: WebGLBuffer;
   dust: Dust;
   passes: Passes;
-  scene: LightScene | null;
-  textures: SceneTextures;
+  slots: SceneSlot[];
   picture: WebGLTexture;
   mask: WebGLTexture;
-  layers: Layers;
-  baked: { sun: string; lamps: boolean };
+  layers: FrameLayers;
   quality: ShadowQuality;
 }
 
-export type { Dust, FrameMask, Layers, LightFrame, Passes, Renderer, ShadowQuality, ShadowRenderer, StandingCast, SunLight };
+export type {
+  Dust, FrameLayers, FrameMask, LightFrame, LitPlace, Passes, Renderer, SceneSlot, ShadowQuality, ShadowRenderer, ShownPlace, StandingCast, SunLight,
+};

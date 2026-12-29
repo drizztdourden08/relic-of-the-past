@@ -2,6 +2,7 @@
 const DUST_VERT = `#version 300 es
 in float a_seed;
 uniform vec2 u_view;
+uniform vec2 u_home;
 uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_time;
@@ -15,7 +16,7 @@ void main() {
   vec2 home = vec2(hash(a_seed), hash(a_seed + 9.0)) * 640.0;
   vec2 drift = vec2(u_time * 5.0 * speed, u_time * 1.6 * speed) + vec2(sin(u_time * 0.7 + a_seed * 5.0), cos(u_time * 0.5 + a_seed * 3.0)) * 7.0;
   vec2 area = home + drift;
-  vec2 at = mod(area - u_view, u_frame + 24.0) - 12.0;
+  vec2 at = mod(area - u_view - u_home, u_frame + 24.0) - 12.0;
   vec2 place = (at + u_view) / u_size;
   float lit = place == clamp(place, 0.0, 1.0) ? texture(u_light, place).r : 0.0;
   v_bright = u_amount * lit * (0.35 + 0.65 * pow(0.5 + 0.5 * sin(u_time * speed * 1.7 + a_seed * 11.0), 2.0));

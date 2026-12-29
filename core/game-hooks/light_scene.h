@@ -24,8 +24,14 @@ enum {
   kLightCast_None = 0,
 };
 
-// Kinds 0 to 5 are the draws of sprite_replace.h.
-enum { kLightCast_Link = 16 };
+// Kinds 0 to 5 are the draws of sprite_replace.h; an Other is a player of another game (other_players.h).
+enum {
+  kLightCast_Link = 16,
+  kLightCast_Other = 17,
+};
+
+// An owner is an OAM slot and 1; the other players follow behind the last slot.
+enum { kLightOwner_Others = 129 };
 
 // |ground| is the row the game's own oval says the character stands on, or -1 without an oval.
 typedef struct LightCast {

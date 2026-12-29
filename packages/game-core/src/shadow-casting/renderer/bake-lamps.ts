@@ -2,10 +2,9 @@
 import { fitLayer } from '../gl-passes';
 import { colorOf } from './color-of';
 import { LAMP_LIMIT } from './renderer.constants';
-import type { Renderer } from './renderer.type';
+import type { Renderer, SceneSlot } from './renderer.type';
 
-const bakeLamps = (renderer: Renderer): void => {
-  const { gl, scene, textures, layers, passes, baked } = renderer;
+const bakeLamps = ({ gl, passes }: Renderer, { scene, textures, layers, baked }: SceneSlot): void => {
   if (!scene || baked.lamps) return;
   const { width, height } = scene;
   const lamps = scene.lamps.slice(0, LAMP_LIMIT);

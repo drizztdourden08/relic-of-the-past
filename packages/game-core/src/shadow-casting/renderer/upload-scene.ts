@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import type { Renderer } from './renderer.type';
+import type { SceneSlot } from './renderer.type';
 
-const uploadScene = ({ gl, scene, textures, baked }: Renderer): void => {
+const uploadScene = (gl: WebGL2RenderingContext, { scene, textures, baked }: SceneSlot): void => {
   if (!scene) return;
   const { width, height, surface, plan, marks } = scene;
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);

@@ -28,6 +28,7 @@ interface ScreenShadowData {
 
 interface ShadowCastingProject {
   version: 2;
+  strength: number;
   ground: number[];
   waterLevel: number;
   objects: ShadowObject[];

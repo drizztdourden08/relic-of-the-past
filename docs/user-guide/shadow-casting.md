@@ -2,7 +2,8 @@
 # Light and shadows
 
 > [!WARNING]
-> **In work.** One area is finished: the outside of Link's house. Every other area looks as it always did, with the setting on or off.
+> **In work.** Nine areas are finished: Link's house and the areas west, north (Hyrule Castle) and south of it, the Haunted Grove and the terrace
+> below it, the woods west of the castle, the outskirts of the Lost Woods, and the fortune teller north of Kakariko. Every other area looks as it always did, with the setting on or off.
 
 The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
@@ -11,9 +12,11 @@ own game, and the light lies over it.
 
 - The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
 - A roof has a bright side and a dark side, a tree is round, and corners are darker.
-- Link, people and enemies cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
+- Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
 - Windows glow, lamps light the ground in front of the door, water sparkles.
 - The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
+
+Between two finished areas the light goes on while the picture scrolls. On the way to an area without light it fades.
 
 The light follows the story: rain and night at the start, dawn after the rain, a clear day once you own a pendant, a late afternoon
 after the castle tower.

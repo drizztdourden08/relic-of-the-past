@@ -18,7 +18,7 @@
   "overworld-edge-effect.label": "端の効果",
   "overworld-edge-effect.description": "黒い縁を単色の黒ではなく、ぼかした鏡像とアニメーションする減衰効果で埋めます",
   "light-and-shadows.label": "光と影",
-  "light-and-shadows.description": "元の画像の上に、日の光、長い影、明かりのともる窓を重ねます。今のところ対応しているのはリンクの家の外だけで、ほかの場所はこれまでどおりです",
+  "light-and-shadows.description": "元の画像の上に、日の光、長い影、明かりのともる窓を重ねます。今のところ、ハイラル城、リンクの家のまわり、ほかのいくつかの場所が対応しています。それ以外の場所はこれまでどおりです",
   "section.enhancements-items.title": "ワールド上のアイテム",
   "colored-rupees.label": "色付きルピー",
   "colored-rupees.description": "ワールドに落ちているルピーを、金額が横に書かれた絵ではなく、値ごとに色の違う宝石で表示します",

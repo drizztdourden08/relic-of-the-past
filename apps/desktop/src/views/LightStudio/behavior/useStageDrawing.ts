@@ -16,15 +16,15 @@ const drawLight = (renderer: ShadowRenderer, model: StudioModel, size: { width: 
   renderer.resize(size.width, size.height);
   renderer.render({
     picture: model.shot.picture, pictureBox: [-view.left, -view.top, width, height],
-    view: { left: view.left, top: view.top, width: size.width / view.zoom, height: size.height / view.zoom },
-    mask: null, casts: [], mood: workLight(model.mood), time, strength: 1,
+    view: { width: size.width / view.zoom, height: size.height / view.zoom },
+    places: [{ left: view.left, top: view.top, home: [0, 0], casts: [] }], mask: null, mood: workLight(model.mood), time, strength: model.project.strength,
   });
 };
 
 const showScene = (renderer: ShadowRenderer, model: StudioModel, drawn: { scene: StudioModel['scene'] | null }): void => {
   if (drawn.scene === model.scene) return;
   drawn.scene = model.scene;
-  renderer.setScene(model.scene);
+  renderer.setScenes([model.scene]);
 };
 
 const useStageDrawing = (screen: StageScreen): void => {

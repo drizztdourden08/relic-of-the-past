@@ -3,10 +3,9 @@ import { fitLayer } from '../gl-passes';
 import type { Layer } from '../gl-passes';
 import { castFacing } from './cast-facing';
 import { CAST_REACH, CAST_SCALE } from './renderer.constants';
-import type { LightFrame, Renderer, StandingCast, SunLight } from './renderer.type';
+import type { LightFrame, LitPlace, Renderer, ShownPlace, StandingCast, SunLight } from './renderer.type';
 
-const reachOf = (cast: StandingCast, frame: LightFrame, sun: SunLight, target: Layer) => {
-  const { view } = frame;
+const reachOf = (cast: StandingCast, view: LitPlace & { width: number }, sun: SunLight, target: Layer) => {
   const scale = target.width / view.width;
   const tall = (cast.foot - cast.top) * CAST_REACH / sun.flat[2] + 6;
   const x = cast.x - view.left, y = cast.foot - view.top;
@@ -19,31 +18,32 @@ const reachOf = (cast: StandingCast, frame: LightFrame, sun: SunLight, target: L
   return to > from && below > above ? [from, above, to - from, below - above] as const : null;
 };
 
-const drawCasts = (renderer: Renderer, frame: LightFrame, sun: SunLight): void => {
-  const { gl, scene, textures, layers, passes, mask, quality } = renderer;
-  if (!scene) return;
-  const { view, casts } = frame;
+const drawCasts = (renderer: Renderer, frame: LightFrame, shown: readonly ShownPlace[], sun: SunLight): void => {
+  const { gl, layers, passes, mask, quality } = renderer;
+  const { width, height } = frame.view;
   const scale = CAST_SCALE[quality];
   const facing = castFacing(sun.flat);
-  const target = fitLayer(gl, layers.casts, Math.round(view.width * scale), Math.round(view.height * scale));
+  const target = fitLayer(gl, layers.casts, Math.round(width * scale), Math.round(height * scale));
   layers.casts = target;
   gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
   gl.clearColor(0, 0, 0, 1);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.enable(gl.BLEND);
   gl.blendEquation(gl.MAX);
-  for (const cast of casts) {
-    const scissor = reachOf(cast, frame, sun, target);
-    if (!scissor) continue;
-    passes.cast.run({
-      target, scissor, box: [0, 0, view.width, view.height],
-      textures: { u_surface: textures.surface, u_mask: mask },
-      vectors: {
-        u_view: [view.left, view.top], u_size: [scene.width, scene.height], u_sun: sun.flat,
-        u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth * 2], u_facing: facing,
-      },
-      uints: { u_cast: cast.number },
-    });
+  for (const { slot, scene, place } of shown) {
+    for (const cast of place.casts) {
+      const scissor = reachOf(cast, { ...place, width }, sun, target);
+      if (!scissor) continue;
+      passes.cast.run({
+        target, scissor, box: [0, 0, width, height],
+        textures: { u_surface: slot.textures.surface, u_mask: mask },
+        vectors: {
+          u_view: [place.left, place.top], u_size: [scene.width, scene.height], u_sun: sun.flat,
+          u_foot: [cast.x, cast.foot, cast.ground, cast.halfWidth * 2], u_facing: facing,
+        },
+        uints: { u_cast: cast.number },
+      });
+    }
   }
   gl.disable(gl.BLEND);
   gl.blendEquation(gl.FUNC_ADD);

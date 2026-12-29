@@ -118,6 +118,7 @@
   "lamp.radius": "Alcance",
   "lamp.height": "Altura sobre el suelo",
   "mood.title": "Hora y tiempo",
+  "mood.whole": "Fuerza de toda la luz",
   "mood.direction": "Dónde está el sol",
   "mood.elevation": "Altura del sol",
   "mood.strength": "Fuerza del sol",

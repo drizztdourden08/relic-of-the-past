@@ -1,17 +1,19 @@
 /* @layer bridge-wasm @kind logic */
 import { colorOf } from './color-of';
 import { DUST_COUNT } from './renderer.constants';
-import type { LightFrame, Renderer } from './renderer.type';
+import type { LightFrame, Renderer, ShownPlace } from './renderer.type';
 
-const drawDust = ({ gl, dust, layers, scene }: Renderer, { mood, view, time, strength }: LightFrame): void => {
+const drawDust = ({ gl, dust }: Renderer, { mood, view, time, strength }: LightFrame, { slot, scene, place: here }: ShownPlace): void => {
+  const { light } = slot.layers;
   const amount = mood.air.dust * strength;
-  if (amount <= 0 || !layers.light || !scene) return;
+  if (amount <= 0 || !light) return;
   const { program, seeds, place, at } = dust;
   gl.useProgram(program);
   gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, layers.light.texture);
+  gl.bindTexture(gl.TEXTURE_2D, light.texture);
   gl.uniform1i(at('u_light'), 0);
-  gl.uniform2f(at('u_view'), view.left, view.top);
+  gl.uniform2f(at('u_view'), here.left, here.top);
+  gl.uniform2f(at('u_home'), ...here.home);
   gl.uniform2f(at('u_frame'), view.width, view.height);
   gl.uniform2f(at('u_size'), scene.width, scene.height);
   gl.uniform1f(at('u_time'), time / 1000);

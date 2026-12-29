@@ -7137,6 +7137,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:lamp.radius': Record<never, never>;
     'light-studio:lamp.height': Record<never, never>;
     'light-studio:mood.title': Record<never, never>;
+    'light-studio:mood.whole': Record<never, never>;
     'light-studio:mood.direction': Record<never, never>;
     'light-studio:mood.elevation': Record<never, never>;
     'light-studio:mood.strength': Record<never, never>;

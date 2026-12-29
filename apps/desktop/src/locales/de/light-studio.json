@@ -118,6 +118,7 @@
   "lamp.radius": "Reichweite",
   "lamp.height": "Höhe über dem Boden",
   "mood.title": "Tageszeit und Wetter",
+  "mood.whole": "Stärke des ganzen Lichts",
   "mood.direction": "Wo die Sonne steht",
   "mood.elevation": "Wie hoch die Sonne steht",
   "mood.strength": "Stärke der Sonne",

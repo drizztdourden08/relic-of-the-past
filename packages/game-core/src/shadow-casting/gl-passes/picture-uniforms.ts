@@ -17,6 +17,7 @@ uniform sampler2D u_glow;
 uniform vec4 u_cast[49];
 uniform vec4 u_from;
 uniform vec2 u_view;
+uniform vec2 u_home;
 uniform vec2 u_frame;
 uniform vec2 u_size;
 uniform float u_zoom;

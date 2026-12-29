@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { ShadowCastingProject, ShadowMood } from '../../shadow-casting-types';
 import type { CoreLightFrame } from '../core-frame';
+import type { LightScene } from '../height-scene';
 import type { ShadowRenderer } from '../renderer';
 
 interface LiveView {
@@ -24,15 +25,25 @@ interface LiveScene {
 }
 
 interface LiveState {
-  area: number;
-  words: Uint16Array | null;
-  project: ShadowCastingProject | null;
   strength: number;
   mood: ShadowMood | null;
   lastTime: number;
-  sinceLook: number;
+}
+
+interface LivePlace {
+  area: number;
+  project: ShadowCastingProject;
+  scene: LightScene;
+  words: Uint16Array;
+}
+
+interface LivePlaces {
+  list: () => readonly LivePlace[];
+  area: () => number;
+  follow: (project: ShadowCastingProject, core: CoreLightFrame) => void;
+  clear: () => void;
 }
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-export type { LiveFrame, LiveScene, LiveState, ShadowRenderer, Story };
+export type { LiveFrame, LivePlace, LivePlaces, LiveScene, LiveState, ShadowRenderer, Story };

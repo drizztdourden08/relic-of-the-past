@@ -118,6 +118,7 @@
   "lamp.radius": "Portée",
   "lamp.height": "Hauteur au-dessus du sol",
   "mood.title": "Moment et météo",
+  "mood.whole": "Force de l'ensemble de la lumière",
   "mood.direction": "Où est le soleil",
   "mood.elevation": "Hauteur du soleil",
   "mood.strength": "Force du soleil",

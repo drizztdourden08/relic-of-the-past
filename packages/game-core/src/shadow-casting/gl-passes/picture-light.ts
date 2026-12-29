@@ -3,19 +3,20 @@ const PICTURE_LIGHT = `
 struct Spot { vec3 normal; float lit; float corner; float rim; float leaves; float glow; float water; vec3 lamps; };
 
 float clouds(vec2 area) {
-  vec2 at = area / 150.0 + vec2(u_time * 0.022, u_time * 0.009);
+  vec2 at = (area + u_home) / 150.0 + vec2(u_time * 0.022, u_time * 0.009);
   float field = noise(at) * 0.65 + noise(at * 2.3 + 7.0) * 0.35;
   return 1.0 - u_air.y * smoothstep(0.46, 0.68, field);
 }
 
-vec2 breeze(vec2 area, float strength) {
+vec2 breeze(vec2 place, float strength) {
+  vec2 area = place + u_home;
   float wave = noise(area / 22.0 + vec2(u_time * 0.55, u_time * 0.2)) - 0.5;
   float ripple = noise(area / 7.0 - vec2(u_time * 0.8, 0.0)) - 0.5;
   return vec2(wave * 5.0 + ripple * 2.2, wave * 2.4 + ripple * 1.4) * strength;
 }
 
 float play(vec2 area, float leaves) {
-  vec2 cell = floor(area) + 0.5;
+  vec2 cell = floor(area + u_home) + 0.5;
   float wide = noise(cell / 38.0) - 0.5;
   float gust = noise(cell / vec2(46.0, 30.0) - vec2(u_time * 0.34, u_time * 0.13)) - 0.5;
   float fine = noise(cell / 2.2 + vec2(u_time * 0.4 * leaves, 0.0)) - 0.5;

@@ -7,18 +7,20 @@
 // twelve that builder writes.
 #include "game_hooks_internal.h"
 #include "light_scene.h"
+#include "other_players.h"
 #include "sprite_replace.h"
 #include "sprite_replace_table.h"
 
 enum {
   kSlots = 128,
+  kOwners = kSlots + kOtherPlayers_Max,
   kLinkSlots = 12,
   kHidden = 0xf0,
 };
 
 static LightCast s_cast[kLightCast_Max];
 static int s_count;
-static uint8 s_of_slot[kSlots];
+static uint8 s_of_slot[kOwners];
 static uint16 s_hidden_word[kSlots];
 static uint8 s_hidden_high[kSlots];
 static uint8 s_hidden[kSlots];
@@ -30,7 +32,7 @@ const LightCast *LightCast_All(int *count) {
 }
 
 uint8 LightCast_OfSlot(int slot) {
-  return slot < 0 || slot >= kSlots ? kLightCast_None : s_of_slot[slot];
+  return slot < 0 || slot >= kOwners ? kLightCast_None : s_of_slot[slot];
 }
 
 void LightCast_Grow(uint8 cast, int x, int y) {
@@ -41,10 +43,12 @@ void LightCast_Grow(uint8 cast, int x, int y) {
   if (y > c->bottom) c->bottom = (int16)y;
 }
 
+static int JumpHeight(int z) { return z > 0 && z < 0xf0 ? z : 0; }
+
 static int HeightOf(int kind, int slot) {
   if (kind == kReplaceCast_Sprite) return sprite_z[slot & 15];
   if (kind == kReplaceCast_Ancilla) return slot < 10 ? ancilla_z[slot] : 0;
-  if (kind == kLightCast_Link) return (int16)link_z_coord > 0 && BYTE(link_z_coord) < 0xf0 ? BYTE(link_z_coord) : 0;
+  if (kind == kLightCast_Link) return JumpHeight((int16)link_z_coord > 0 ? BYTE(link_z_coord) : 0);
   return 0;
 }
 
@@ -68,10 +72,12 @@ static uint8 NumberOf(int kind, int id, int slot) {
 
 // The ovals the game draws under a character: Link's two halves and the large one use cell 0x6c, the small
 // one is 0x38 under a sprite and 0x28 or 0x38 under Link in the air.
+static bool IsOvalCell(uint8 cell, bool link) {
+  return cell == 0x6c || cell == 0x38 || (link && cell == 0x28);
+}
+
 static bool IsOval(const OamEnt *entry, bool link) {
-  if (entry->charnum == 0x6c) return true;
-  if ((entry->flags & 1) != 0) return false;
-  return entry->charnum == 0x38 || (link && entry->charnum == 0x28);
+  return entry->charnum == 0x6c || ((entry->flags & 1) == 0 && IsOvalCell(entry->charnum, link));
 }
 
 // The lowest row of the oval with a pixel in it, in rows of the picture.
@@ -96,6 +102,31 @@ static void Hide(Ppu *ppu, int slot) {
   ppu->oamHighY[slot] = 0;
 }
 
+// The lowest row of an other player's oval with a pixel in it, in rows of the picture.
+static int OtherOvalRow(const Ppu *ppu, const OtherSprite *oval) {
+  const int shift = ppu->lockShiftSomeFixed && ppu->oamLockFixed[OtherPlayers_Own().slot] ? 0 : ppu->cameraLockShiftY;
+  for (int row = oval->size - 1; row >= 0; row--) {
+    const uint16 *line = oval->cells[(row >> 3) * 2] + (row & 7);
+    if (line[0] | line[8]) return oval->y + row + ppu->extraTopBottom + shift;
+  }
+  return -1;
+}
+
+// They are drawn beside the OAM, so they get their numbers here; their ovals go like all others.
+static void AddOthers(const Ppu *ppu) {
+  if (!g_other_players_in_frame) return;
+  OtherSprite *sprite = OtherLine_All();
+  for (int i = OtherLine_Count(); i > 0; i--, sprite++) {
+    const uint8 number = NumberOf(kLightCast_Other, sprite->player, sprite->player);
+    if (number == kLightCast_None) continue;
+    s_of_slot[kSlots + sprite->player] = number;
+    s_cast[number - 1].height = (int16)JumpHeight(sprite->height);
+    if (!IsOvalCell(sprite->tile, true)) continue;
+    s_cast[number - 1].ground = (int16)OtherOvalRow(ppu, sprite);
+    if (g_light_scene_flags & kLightScene_HideOvals) sprite->size = 0;
+  }
+}
+
 void LightCast_Begin(Ppu *ppu) {
   const int link = sort_sprites_offset_into_oam_buffer >> 2;
   s_count = s_hidden_count = 0;
@@ -114,6 +145,7 @@ void LightCast_Begin(Ppu *ppu) {
     }
     s_of_slot[slot] = number;
   }
+  AddOthers(ppu);
 }
 
 void LightCast_End(Ppu *ppu) {

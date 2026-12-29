@@ -910,7 +910,11 @@ A character casts through its own pixels: the core's mask says whose sprite a pi
 
 `live-scene` follows the game: it reads the area's tiles every few frames and builds again when they changed (a cut bush), and it fades the light out when the area scrolls away.
 
-A scroll to the next area keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
+The renderer holds up to two places, each with its own maps and baked light. During a scroll between two finished areas both are drawn, every area over its own part of the picture. The tiles of the new area are complete at step 4 of the scroll, one frame each after steps 1 to 3, so the new place is built then. Clouds, wind, shafts and dust are counted from the corner of the world, not of the area, or they would jump at the seam.
+
+A pale surface keeps the drawing on it: the more light goes past full, the less a bright pixel takes of it. `strength` of the project mixes the whole light with the plain picture; it is the one number for all of it.
+
+A scroll to an area without light keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
 
 ## packages/game-core/src/simulation/types/room-section.type.ts
 

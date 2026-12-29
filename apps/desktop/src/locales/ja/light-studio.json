@@ -118,6 +118,7 @@
   "lamp.radius": "届く範囲",
   "lamp.height": "地面からの高さ",
   "mood.title": "時間と天気",
+  "mood.whole": "光全体の強さ",
   "mood.direction": "太陽の方向",
   "mood.elevation": "太陽の高さ",
   "mood.strength": "太陽の強さ",

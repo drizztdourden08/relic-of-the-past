@@ -5,15 +5,17 @@ import { bakeLamps } from './bake-lamps';
 import { bakeSun } from './bake-sun';
 import { createDust } from './create-dust';
 import { createPasses } from './create-passes';
+import { createSlot } from './create-slot';
 import { disposeRenderer } from './dispose-renderer';
 import { drawCasts } from './draw-casts';
 import { drawDust } from './draw-dust';
 import { drawPicture } from './draw-picture';
-import { EMPTY_LAYERS } from './renderer.constants';
+import { NO_LAYERS, SLOT_COUNT } from './renderer.constants';
 import type { LightFrame, Renderer, ShadowRenderer } from './renderer.type';
+import { setScenes } from './set-scenes';
+import { shownPlaces } from './shown-places';
 import { sunLight } from './sun-light';
 import { uploadFrame } from './upload-frame';
-import { uploadScene } from './upload-scene';
 
 const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null => {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false });
@@ -23,12 +25,11 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(QUAD_STRIP), gl.STATIC_DRAW);
   const passes = createPasses(gl, quad), dust = createDust(gl);
   if (!passes || !dust) return null;
-  const nearest = (): WebGLTexture => createTexture(gl, gl.NEAREST);
   const renderer: Renderer = {
-    gl, quad, dust, passes, scene: null, quality: 'high',
-    textures: { surface: nearest(), plan: createTexture(gl), marks: nearest() },
-    picture: createTexture(gl), mask: nearest(),
-    layers: { ...EMPTY_LAYERS }, baked: { sun: '', lamps: false },
+    gl, quad, dust, passes, quality: 'high',
+    slots: Array.from({ length: SLOT_COUNT }, () => createSlot(gl)),
+    picture: createTexture(gl), mask: createTexture(gl, gl.NEAREST),
+    layers: { ...NO_LAYERS },
   };
   const clear = (): void => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -36,24 +37,24 @@ const createShadowRenderer = (canvas: HTMLCanvasElement): ShadowRenderer | null 
     gl.clear(gl.COLOR_BUFFER_BIT);
   };
   return {
-    setScene: (scene) => {
-      renderer.scene = scene;
-      uploadScene(renderer);
-    },
+    setScenes: (scenes) => setScenes(renderer, scenes),
     setQuality: (quality) => { renderer.quality = quality; },
     resize: (width, height) => {
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
     },
     render: (frame: LightFrame) => {
-      if (gl.isContextLost() || !renderer.scene) return;
+      const shown = shownPlaces(renderer, frame);
+      if (gl.isContextLost() || shown.length === 0) return;
       const sun = sunLight(frame.mood);
       uploadFrame(renderer, frame);
-      bakeSun(renderer, sun);
-      bakeLamps(renderer);
-      drawCasts(renderer, frame, sun);
-      drawPicture(renderer, frame, sun);
-      drawDust(renderer, frame);
+      for (const { slot } of shown) {
+        bakeSun(renderer, slot, sun);
+        bakeLamps(renderer, slot);
+      }
+      drawCasts(renderer, frame, shown, sun);
+      drawPicture(renderer, frame, shown, sun);
+      for (const part of shown) drawDust(renderer, frame, part);
     },
     clear,
     dispose: () => disposeRenderer(renderer),

@@ -24,6 +24,10 @@ const MoodPanel = () => {
   return (
     <StudioSection title={t('light-studio:mood.title')}>
       <Stack gap="sm">
+        <SliderRow
+          label={t('light-studio:mood.whole')} value={project.strength} min={0} max={1.5} step={0.02}
+          onChange={(strength) => change({ ...project, strength }, 'whole')}
+        />
         <Select
           size="sm" aria-label={t('light-studio:mood.title')} value={mood.id} onChange={setMood}
           options={project.moods.map(({ id, name }) => ({ value: id, label: text(MOOD_NAMES[id] ?? name) }))}
