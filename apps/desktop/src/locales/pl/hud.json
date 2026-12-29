@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Otwarta duża skrzynia",
   "schema.map.sign.small-key-door": "Drzwi na mały klucz",
   "schema.map.sign.big-key-door": "Drzwi na duży klucz",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "Ustawienie Rozmiar przycisków w procentach, zwykle 100.",
+  "schema.map.grid": "Siatka",
+  "schema.map.grid.note": "Pola 5 na 5 piętra, jak na mapie gry.",
+  "schema.map.glow": "Blask zamkniętej skrzyni",
+  "schema.map.door": "Otwarte drzwi i stopnie",
+  "schema.map.key": "Drzwi na mały klucz",
+  "schema.map.big-key": "Drzwi na duży klucz",
+  "schema.map.slat": "Kraty"
 }

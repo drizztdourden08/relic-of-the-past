@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Open grote kist",
   "schema.map.sign.small-key-door": "Deur voor kleine sleutel",
   "schema.map.sign.big-key-door": "Deur voor de grote sleutel",
-  "schema.map.sign.boss": "Baas"
+  "schema.map.sign.boss": "Baas",
+  "variable.button-size.note": "De instelling Knopgrootte in procent, normaal 100.",
+  "schema.map.grid": "Raster",
+  "schema.map.grid.note": "De 5 bij 5 vakken van een verdieping, zoals op de kaart van het spel.",
+  "schema.map.glow": "Gloed van een gesloten kist",
+  "schema.map.door": "Open deuren en treden",
+  "schema.map.key": "Deuren voor kleine sleutels",
+  "schema.map.big-key": "Deuren voor de grote sleutel",
+  "schema.map.slat": "Schuiven"
 }

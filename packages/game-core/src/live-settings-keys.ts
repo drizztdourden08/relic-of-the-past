@@ -127,6 +127,7 @@ const LIVE_SETTING_KEYS = [
   'hudCountdownStyle',
   'mapMemory',
   'hudStreamerMode',
+  'hudButtonSize',
   'hudMaps',
   'minimap',
   'minimapShape',

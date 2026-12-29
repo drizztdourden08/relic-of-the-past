@@ -2851,6 +2851,8 @@
       {
         "kind": "container",
         "id": "buttons",
+        "$comment": "0.68 is the size of the whole block with everything in it. The setting Button size changes it by percent.",
+        "scale": {"from": "data", "expr": "0.68 * button_size / 100"},
         "direction": "column",
         "align": "end",
         "gap": {
@@ -2858,8 +2860,8 @@
           "y": 2.5
         },
         "margin": {
-          "top": 13.5,
-          "right": 11
+          "top": 10,
+          "right": 8.2
         },
         "place": {
           "column": 3,

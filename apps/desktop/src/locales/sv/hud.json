@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Öppen stor kista",
   "schema.map.sign.small-key-door": "Dörr för liten nyckel",
   "schema.map.sign.big-key-door": "Dörr för stora nyckeln",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "Inställningen Knappstorlek i procent, vanligen 100.",
+  "schema.map.grid": "Rutnät",
+  "schema.map.grid.note": "En vånings 5 gånger 5 fält, som på spelets egen karta.",
+  "schema.map.glow": "Sken från en stängd kista",
+  "schema.map.door": "Öppna dörrar och trappsteg",
+  "schema.map.key": "Dörrar för små nycklar",
+  "schema.map.big-key": "Dörrar för stora nyckeln",
+  "schema.map.slat": "Fällgaller"
 }

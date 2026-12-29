@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Coffres",
   "option.minimap-signs.name.label": "Nom du lieu",
   "minimap-turns.label": "La mini-carte tourne avec Link",
-  "minimap-turns.description": "Le haut est la direction du regard de Link. Désactivé, le nord reste en haut."
+  "minimap-turns.description": "Le haut est la direction du regard de Link. Désactivé, le nord reste en haut.",
+  "hud-button-size.label": "Taille des boutons",
+  "hud-button-size.description": "La taille des boutons avec tes objets."
 }

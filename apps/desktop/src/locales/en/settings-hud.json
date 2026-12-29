@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Chests",
   "option.minimap-signs.name.label": "Name of the place",
   "minimap-turns.label": "Minimap Turns with Link",
-  "minimap-turns.description": "The way Link looks is up. Off keeps north at the top."
+  "minimap-turns.description": "The way Link looks is up. Off keeps north at the top.",
+  "hud-button-size.label": "Button Size",
+  "hud-button-size.description": "How large the buttons with your items are."
 }

@@ -34,6 +34,7 @@ interface HudSettings extends MinimapSettings {
   hudCountLayout: 'centered' | 'original';
   hudCountdownStyle: 'pixel' | 'smooth';
   hudStreamerMode: boolean;
+  hudButtonSize: number;
   hudMaps: 'hud' | 'original';
   mapMemory: boolean;
   titleScreen: 'original' | 'reimagined';

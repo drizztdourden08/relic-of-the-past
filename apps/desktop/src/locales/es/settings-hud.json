@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Cofres",
   "option.minimap-signs.name.label": "Nombre del lugar",
   "minimap-turns.label": "El minimapa gira con Link",
-  "minimap-turns.description": "Arriba es hacia donde mira Link. Desactivado, el norte queda arriba."
+  "minimap-turns.description": "Arriba es hacia donde mira Link. Desactivado, el norte queda arriba.",
+  "hud-button-size.label": "Tamaño de los botones",
+  "hud-button-size.description": "Lo grandes que son los botones con tus objetos."
 }

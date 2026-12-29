@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Forziere grande aperto",
   "schema.map.sign.small-key-door": "Porta con chiave piccola",
   "schema.map.sign.big-key-door": "Porta con chiave grande",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "L'impostazione Dimensione dei pulsanti in percentuale, di norma 100.",
+  "schema.map.grid": "Griglia",
+  "schema.map.grid.note": "I campi 5 per 5 di un piano, come sulla mappa del gioco.",
+  "schema.map.glow": "Bagliore di un forziere chiuso",
+  "schema.map.door": "Porte aperte e gradini",
+  "schema.map.key": "Porte con chiave piccola",
+  "schema.map.big-key": "Porte con chiave grande",
+  "schema.map.slat": "Saracinesche"
 }

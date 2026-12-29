@@ -33,6 +33,7 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'notice_has_detail', note: { key: 'hud:variable.notice-has-detail.note' } },
   { name: 'notice_has_picture', note: { key: 'hud:variable.notice-has-picture.note' } },
   { name: 'streamer', note: { key: 'hud:variable.streamer.note' } },
+  { name: 'button_size', note: { key: 'hud:variable.button-size.note' } },
   ...MAP_VARIABLES,
   ...OWNED_VARIABLES,
   ...SLOT_VARIABLES,
@@ -44,4 +45,6 @@ const IDLE_COUNTDOWN: HudCountdownSource = { active: false, seconds: 0, frames: 
 
 const FULL_MAGIC = 128;
 
-export { FULL_MAGIC, HUD_SCOPE_EXTRAS, HUD_VARIABLES, IDLE_COUNTDOWN };
+const USUAL_BUTTON_SIZE = 100;
+
+export { FULL_MAGIC, HUD_SCOPE_EXTRAS, HUD_VARIABLES, IDLE_COUNTDOWN, USUAL_BUTTON_SIZE };

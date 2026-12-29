@@ -220,5 +220,6 @@
   "setting.minimapZoom": "mapa, plano, Minimap, map zoom near far room",
   "setting.minimapStrength": "mapa, plano, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "mapa, plano, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "mapa, plano, Minimap, map turn rotate north"
+  "setting.minimapTurns": "mapa, plano, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "botones, tamaño, grande, pequeño, button size scale"
 }

@@ -13,6 +13,7 @@ interface HudSettings {
   countLayout: 'centered' | 'original';
   countdownStyle: 'pixel' | 'smooth';
   streamer: boolean;
+  buttonSize: number;
   showMaxInYellow: boolean;
   pauseWords: boolean;
   minimap: MinimapSettings;

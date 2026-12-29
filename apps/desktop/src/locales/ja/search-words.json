@@ -220,5 +220,6 @@
   "setting.minimapZoom": "地図, マップ, ミニマップ, Minimap, map zoom near far room",
   "setting.minimapStrength": "地図, マップ, ミニマップ, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "地図, マップ, ミニマップ, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "地図, マップ, ミニマップ, Minimap, map turn rotate north"
+  "setting.minimapTurns": "地図, マップ, ミニマップ, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "ボタン, 大きさ, サイズ, button size scale"
 }

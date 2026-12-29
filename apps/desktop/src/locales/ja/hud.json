@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "開いた大きい宝箱",
   "schema.map.sign.small-key-door": "小さなカギのとびら",
   "schema.map.sign.big-key-door": "大きなカギのとびら",
-  "schema.map.sign.boss": "ボス"
+  "schema.map.sign.boss": "ボス",
+  "variable.button-size.note": "設定「ボタンの大きさ」の値(%)。ふつうは100。",
+  "schema.map.grid": "マス目",
+  "schema.map.grid.note": "階の5×5のマス目。ゲーム本来の地図と同じです。",
+  "schema.map.glow": "閉じた宝箱の光",
+  "schema.map.door": "開いたとびらと段",
+  "schema.map.key": "小さなカギのとびら",
+  "schema.map.big-key": "大きなカギのとびら",
+  "schema.map.slat": "シャッター"
 }

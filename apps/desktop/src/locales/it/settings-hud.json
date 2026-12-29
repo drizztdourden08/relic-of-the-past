@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Forzieri",
   "option.minimap-signs.name.label": "Nome del luogo",
   "minimap-turns.label": "La minimappa gira con Link",
-  "minimap-turns.description": "In alto c'è la direzione in cui guarda Link. Se disattivato, il nord resta in alto."
+  "minimap-turns.description": "In alto c'è la direzione in cui guarda Link. Se disattivato, il nord resta in alto.",
+  "hud-button-size.label": "Dimensione dei pulsanti",
+  "hud-button-size.description": "Quanto sono grandi i pulsanti con i tuoi oggetti."
 }

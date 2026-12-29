@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Offene große Truhe",
   "schema.map.sign.small-key-door": "Tür für kleinen Schlüssel",
   "schema.map.sign.big-key-door": "Tür für den großen Schlüssel",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "Die Einstellung Tastengröße in Prozent, normal 100.",
+  "schema.map.grid": "Raster",
+  "schema.map.grid.note": "Die 5 mal 5 Felder eines Stockwerks, wie auf der Karte des Spiels.",
+  "schema.map.glow": "Schein einer geschlossenen Truhe",
+  "schema.map.door": "Offene Türen und Stufen",
+  "schema.map.key": "Türen für kleine Schlüssel",
+  "schema.map.big-key": "Türen für den großen Schlüssel",
+  "schema.map.slat": "Falltore"
 }

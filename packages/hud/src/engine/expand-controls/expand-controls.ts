@@ -1,5 +1,6 @@
 /* @layer shared-hud @kind logic */
 import { sampleControls } from '../../data/controllers';
+import { resolveValue } from '../../data/resolve-value';
 import { pxOf } from '../measure/px-of';
 import { controlGroups } from './control-groups';
 import { controlsPass } from './controls-pass';
@@ -48,7 +49,7 @@ const expandControls = (
     direction: 'column',
     align: isPad ? 'center' : spec.align ?? 'end',
     gap: { x: 0, y: between },
-    ...(shrink < 1 ? { scale: shrink } : {}),
+    ...(shrink < 1 ? { scale: shrink * resolveValue(node.scale ?? 1, scope) } : {}),
     children,
   };
 };

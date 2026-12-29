@@ -143,6 +143,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudCountdownStyle: 'pixel',
   mapMemory: true,
   hudStreamerMode: false,
+  hudButtonSize: 100,
   hudMaps: 'hud',
   minimap: 'hud',
   minimapShape: 'hud',

@@ -220,5 +220,6 @@
   "setting.minimapZoom": "karta, översikt, Minimap, map zoom near far room",
   "setting.minimapStrength": "karta, översikt, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "karta, översikt, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "karta, översikt, Minimap, map turn rotate north"
+  "setting.minimapTurns": "karta, översikt, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale"
 }

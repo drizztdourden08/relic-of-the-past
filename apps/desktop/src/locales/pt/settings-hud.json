@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Baús",
   "option.minimap-signs.name.label": "Nome do lugar",
   "minimap-turns.label": "O minimapa gira com Link",
-  "minimap-turns.description": "Em cima fica a direção para onde Link olha. Desligado, o norte fica em cima."
+  "minimap-turns.description": "Em cima fica a direção para onde Link olha. Desligado, o norte fica em cima.",
+  "hud-button-size.label": "Tamanho dos botões",
+  "hud-button-size.description": "O tamanho dos botões com seus itens."
 }

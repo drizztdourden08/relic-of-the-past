@@ -6412,6 +6412,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.sign.small-key-door': Record<never, never>;
     'hud:schema.map.sign.big-key-door': Record<never, never>;
     'hud:schema.map.sign.boss': Record<never, never>;
+    'hud:variable.button-size.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
@@ -10826,6 +10827,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.minimapStrength': Record<never, never>;
     'search-words:setting.minimapSigns': Record<never, never>;
     'search-words:setting.minimapTurns': Record<never, never>;
+    'search-words:setting.hudButtonSize': Record<never, never>;
     'settings-audio:option.config-modes.auto.label': Record<never, never>;
     'settings-audio:option.config-modes.auto.hint': Record<never, never>;
     'settings-audio:option.config-modes.manual.label': Record<never, never>;
@@ -11357,6 +11359,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:option.minimap-signs.name.label': Record<never, never>;
     'settings-hud:minimap-turns.label': Record<never, never>;
     'settings-hud:minimap-turns.description': Record<never, never>;
+    'settings-hud:hud-button-size.label': Record<never, never>;
+    'settings-hud:hud-button-size.description': Record<never, never>;
     'settings-mobile:section.mobile.title': Record<never, never>;
     'settings-mobile:render-into-notch.label': Record<never, never>;
     'settings-mobile:render-into-notch.description': Record<never, never>;

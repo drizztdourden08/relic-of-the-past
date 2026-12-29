@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Grand coffre ouvert",
   "schema.map.sign.small-key-door": "Porte à petite clé",
   "schema.map.sign.big-key-door": "Porte à grande clé",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "Le réglage Taille des boutons en pourcentage, 100 en temps normal.",
+  "schema.map.grid": "Grille",
+  "schema.map.grid.note": "Les 5 cases sur 5 d'un étage, comme sur la carte du jeu.",
+  "schema.map.glow": "Lueur d'un coffre fermé",
+  "schema.map.door": "Portes ouvertes et marches",
+  "schema.map.key": "Portes à petite clé",
+  "schema.map.big-key": "Portes à grande clé",
+  "schema.map.slat": "Herses"
 }

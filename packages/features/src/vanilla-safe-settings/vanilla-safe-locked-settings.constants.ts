@@ -18,6 +18,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'hudMagicMode',
   'hudCountLayout',
   'hudCountdownStyle',
+  'hudButtonSize',
   'hudMaps',
   'minimap',
   'minimapShape',

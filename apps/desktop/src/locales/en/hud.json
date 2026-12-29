@@ -700,5 +700,13 @@
   "schema.map.sign.big-chest-open": "Open Big Chest",
   "schema.map.sign.small-key-door": "Door for a small key",
   "schema.map.sign.big-key-door": "Door for the Big Key",
-  "schema.map.sign.boss": "Boss"
+  "schema.map.sign.boss": "Boss",
+  "variable.button-size.note": "The setting Button Size in percent, 100 as a rule.",
+  "schema.map.grid": "Grid",
+  "schema.map.grid.note": "The 5 by 5 fields of a floor, as on the game's own map.",
+  "schema.map.glow": "Glow of a closed chest",
+  "schema.map.door": "Open doors and steps",
+  "schema.map.key": "Doors for a small key",
+  "schema.map.big-key": "Doors for the Big Key",
+  "schema.map.slat": "Shutters"
 }

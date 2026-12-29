@@ -208,5 +208,7 @@
   "option.minimap-signs.chests.label": "Skrzynie",
   "option.minimap-signs.name.label": "Nazwa miejsca",
   "minimap-turns.label": "Minimapa obraca się z Linkiem",
-  "minimap-turns.description": "Góra to kierunek, w którym patrzy Link. Wyłączone: północ jest u góry."
+  "minimap-turns.description": "Góra to kierunek, w którym patrzy Link. Wyłączone: północ jest u góry.",
+  "hud-button-size.label": "Rozmiar przycisków",
+  "hud-button-size.description": "Jak duże są przyciski z twoimi przedmiotami."
 }

@@ -40,7 +40,7 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
       store: useHudSettingsStore,
       keys: [
         'mode', 'style', 'ratio', 'customW', 'customH', 'enhancedParts', 'heartMode', 'magicMode', 'countLayout',
-        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'minimap', 'hasOwnMaps',
+        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'buttonSize', 'minimap', 'hasOwnMaps',
       ],
     }),
     mirrorStore({ name: 'map-memory', store: useMapMemoryStore, keys: ['memory'] }),
