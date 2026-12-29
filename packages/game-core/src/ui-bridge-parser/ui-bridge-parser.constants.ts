@@ -14,13 +14,16 @@ const MODULE = {
   gameOver: 18,
   attract: 20,
   saveAndQuit: 23,
+  triforceRoom: 25,
+  credits: 26,
+  startPointChoice: 27,
 } as const;
 
 const TITLE_MODULES: readonly number[] = [
   MODULE.intro, MODULE.fileSelect, MODULE.copyFile, MODULE.eraseFile, MODULE.nameFile, MODULE.attract,
 ];
 
-const LOADING_MODULES: readonly number[] = [5, 6, 8, 10, 15, 16];
+const LOADING_MODULES: readonly number[] = [5, 6, 8, 10, 15, 16, MODULE.startPointChoice];
 
 const INTERFACE_TEXT_SUBMODULE = 2;
 

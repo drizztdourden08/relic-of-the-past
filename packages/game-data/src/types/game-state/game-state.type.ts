@@ -9,6 +9,8 @@ type UIMode =
   | 'save_menu'
   | 'game_over'
   | 'save_and_quit'
+  | 'triforce_room'
+  | 'credits'
   | 'loading'
   | 'title';
 

@@ -22,6 +22,10 @@ const deriveUIMode = (mainModule: number, subModule: number, overworldScreenInde
       return 'game_over';
     case MODULE.saveAndQuit:
       return 'save_and_quit';
+    case MODULE.triforceRoom:
+      return 'triforce_room';
+    case MODULE.credits:
+      return 'credits';
     default:
       return 'gameplay';
   }

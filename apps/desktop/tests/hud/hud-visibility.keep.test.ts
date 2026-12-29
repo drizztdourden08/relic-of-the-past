@@ -12,7 +12,7 @@ describe('isMainHudVisibleForMode', { tags: ['critical'] }, () => {
   it('hides the main HUD during intro, loading, maps, and other menus', () => {
     const hidden: UIMode[] = [
       'title', 'loading', 'overworld_map', 'dungeon_map',
-      'flute_menu', 'save_menu', 'game_over', 'save_and_quit',
+      'flute_menu', 'save_menu', 'game_over', 'save_and_quit', 'triforce_room', 'credits',
     ];
     for (const mode of hidden) expect(isMainHudVisibleForMode(mode)).toBe(false);
   });
