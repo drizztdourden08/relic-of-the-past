@@ -2,9 +2,8 @@
 import type { MapRoom } from '../../data';
 import { isRevealed } from './is-revealed';
 import type { MapItems, MapSave } from './map-save.type';
+import { FIRST_CHEST_BIT } from './map-view.constants';
 import type { ChestView } from './map-view.type';
-
-const FIRST_CHEST_BIT = 0x10;
 
 const chestViews = (id: number, room: MapRoom, items: MapItems, save: MapSave): readonly ChestView[] => {
   if (!items.compass) return [];

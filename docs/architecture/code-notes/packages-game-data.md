@@ -381,6 +381,14 @@ What opens each dialogue entry, and for a prompt, where its options lead.
 
 - The drawings of every dungeon, both worlds, the special areas and all houses and caves, as the maps of the HUD use them. The JSON lies in `packages/game-data/data/maps/` and is read on demand, one file per dungeon or world.
 - A room is 64 rows of up to 64 signs, one per tile of 8 pixels. `map-sign.type.ts` lists the signs. Spaces at the end of a row are cut off.
+- The signs: space for nothing, `u` upper floor, `l` lower floor, `b` both floors, `~` deep water, `w` shallow water, `o` pit, `=` stairs, `>` ledge, `t` track of a moving platform, `*` bush, stone or peg, `p` warp tile.
+- A cell (`at`) is counted from the left and the top of its room or screen, 0 to 63. A run is a row with its first and last cell, both included.
+- `RevealRule`: `never` is a thing the game never shows. `doors` names door records as room and number, and one open record is enough. `area` is a flag in the event byte of an outdoor area, `room` a flag in the save word of a room, `seen` a thing the game has shown once. The `sign` of a hidden entry is what its runs become.
+- `MapDoor.to` is the room behind the door, the same room for an inner door, null for the way outside. `warp`: that room does not lie beside this one. `stairs`: stairs lie behind the door.
+- `MapHole.at` is the middle of the pit. `MapChest.at` is its upper left cell; a small chest is 2 by 2 cells, a big one 4 by 3. `index` is its number in the room and its bit in the save.
+- `quarters` has one digit per quarter, upper left, upper right, lower left, lower right: 1 where there is something to draw. `name` is set only for a room with no screen record. `checks` holds the checks without a chest, such as the prize of a boss.
+- A dungeon floor is a grid of 5 by 5 rooms, `cell` is column and row in it. `floors` runs from the lowest to the highest, and `floor` is the index into it. `palaceIndex` is the number of the game, always even.
+- Outdoor screens are keyed by the screen index of the game, eight to a row: 0 to 63 light, 64 to 127 dark, special areas from 128. `area` is the area a screen belongs to; a large area has four. `Whirlpool.to` is the area with the other end.
 - `dungeonMapKeyOf` takes the room and the palace index, because a room index alone can mean a castle room and a cave. The Palace of the Four Sword runs without a palace index, so its rooms are known by their number, from 0x200 up.
 - Everything the game hides carries a rule, `shows`. The rows hold the room as it is before that rule is met, and `hidden` holds the cells that come with it. Read a room through `mapRoomView`, never straight from the rows.
 - The rows of a room with an invisible floor show the pit, and the rule is `never`: the game does not draw that floor either.
@@ -1361,6 +1369,8 @@ and both are folded to frames the pose stays up: a counter that counts up to the
 - What a map may draw of a room or an outdoor screen. Pure functions; the facts of the file come in as `MapSave` and `MapItems`.
 - `mapRoomView` answers all of it at once. A quarter the player was in is drawn in full, any other quarter is one shape with the map and nothing without it. The quarter is the unit because the save remembers quarters, and the map screen of the game does the same.
 - A dark room counts as visited only once the player saw it with a light. Its shape is a filled box, because the outline would tell the way through.
+- `MapSave.roomWord` is the save word of a room: visited quarters in bits 0 to 3, chests from bit 4 up, doors from bit 15 down. Houses and caves have no `MapItems`.
+- In `MapRoomView.rows` the sign `s` is a cell of a shape. `standsOut` means the Big Key is held, for a big door and the big chest.
 - Chests need the compass. A chest that appears late is left out until it has appeared once, also when the game hides it again.
 - The kind of a locked door is known in the quarters the player was in, and everywhere with the compass. `kindKnown` is false for the others: draw those as an open way.
 - `livePitRows` puts the pits of the running room over the rows, for a floor that fell. It only ever turns ground into a pit. The other way round would show an invisible floor.

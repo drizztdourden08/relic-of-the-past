@@ -5,14 +5,21 @@ import type { MapItems, MapSave } from './map-save.type';
 import type { DoorView, QuarterViews } from './map-view.type';
 import { quarterOfCell } from './quarter-of-cell';
 
-const isLocked = (door: MapDoor): boolean => door.kind === 'small-key' || door.kind === 'big-key';
+const isLocked = ({ kind }: MapDoor): boolean => kind === 'small-key' || kind === 'big-key';
+
+const isPlain = ({ kind }: MapDoor): boolean => kind === 'open' || kind === 'exit';
+
+const doorView = (door: MapDoor, isSeen: boolean, items: MapItems): DoorView | null => {
+  const isLockShown = items.compass && isLocked(door);
+  if (!isSeen && !items.map && !isLockShown) return null;
+  const kindKnown = isSeen || isLockShown || isPlain(door);
+  return { door, kindKnown, standsOut: kindKnown && door.kind === 'big-key' && items.bigKey };
+};
 
 const doorViews = (room: MapRoom, views: QuarterViews, items: MapItems, save: MapSave): readonly DoorView[] =>
-  room.doors.flatMap((door) => {
-    const isSeen = views[quarterOfCell(door.at)] === 'full';
-    const kindKnown = isSeen || (items.compass && isLocked(door)) || door.kind === 'open' || door.kind === 'exit';
-    if (!isRevealed(door.shows, save) || !(isSeen || items.map || (items.compass && isLocked(door)))) return [];
-    return [{ door, kindKnown, standsOut: kindKnown && door.kind === 'big-key' && items.bigKey }];
-  });
+  room.doors
+    .filter(({ shows }) => isRevealed(shows, save))
+    .map((door) => doorView(door, views[quarterOfCell(door.at)] === 'full', items))
+    .filter((view) => view !== null);
 
 export { doorViews };
