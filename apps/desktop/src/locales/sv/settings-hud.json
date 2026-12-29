@@ -82,6 +82,8 @@
   "hud-count-layout.description": "Placering av räknarna för rupier, bomber, pilar och nycklar relativt skärmen.",
   "hud-countdown-style.label": "Nedräkningstimer",
   "hud-countdown-style.description": "Hur nedräkningen för tidsbestämda händelser, som grävspelet eller superbomben, ritas.",
+  "map-memory.label": "Kartminne",
+  "map-memory.description": "Kommer ihåg var du har varit utomhus och vad ett rum har visat dig, för HUD:ens kartor.",
   "hud-streamer-mode.label": "Streamerläge",
   "hud-streamer-mode.description": "Döljer seeds, spoilerloggen, namn på sparningar, serveradresser, rumskoder och andra spelares namn. Relic-HUD:en flyttar till en panel bredvid bilden.",
   "section.hud-dialog.title": "Dialogruta",

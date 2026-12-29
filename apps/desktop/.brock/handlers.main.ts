@@ -11,6 +11,7 @@ import { hubHandlers } from '../electron/handlers/hub-handlers';
 import { lanHandlers } from '../electron/handlers/lan-handlers';
 import { msuHandlers } from '../electron/handlers/msu-handlers';
 import { playViewHandlers } from '../electron/handlers/play-view-handlers';
+import { raceKeyHandlers } from '../electron/handlers/race-key-handlers';
 import { recommendationsHandlers } from '../electron/handlers/recommendations-handlers';
 import { sanctuaryHandlers } from '../electron/handlers/sanctuary-handlers';
 import { shadowCastingHandlers } from '../electron/handlers/shadow-casting-handlers';
@@ -18,6 +19,6 @@ import { storeHandlers } from '../electron/handlers/store-handlers';
 import { streamViewsHandlers } from '../electron/handlers/stream-views-handlers';
 import { testHandlers } from '../electron/handlers/test-handlers';
 
-const mainHandlers: HandlerGroup[] = [buildCodeHandlers, bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, playViewHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, streamViewsHandlers, testHandlers, ...devHandlers];
+const mainHandlers: HandlerGroup[] = [buildCodeHandlers, bxelHandlers, debugHandlers, debugReportHandlers, documentsHandlers, ffmpegHandlers, hubHandlers, lanHandlers, msuHandlers, playViewHandlers, raceKeyHandlers, recommendationsHandlers, sanctuaryHandlers, shadowCastingHandlers, storeHandlers, streamViewsHandlers, testHandlers, ...devHandlers];
 
 export { mainHandlers };

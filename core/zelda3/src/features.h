@@ -15,6 +15,9 @@ enum {
   // carries a dive in progress without the snapshot changing size.
   kRam_DiveTimer = 0x64b,
   kRam_Features0 = 0x64c,
+  // The switches of the open world a play mode sets (core/game-hooks/open_world.h), 0 for the plain game.
+  // One byte of the free gap named below, reconciled each frame through kCheatWramSlots.
+  kRam_OpenWorld = 0x65a,
   // Gates overflow features0 (>32 bits), so they continue in further recorded WRAM words taken from the
   // free 0x659-0x66f gap (msu/hud end at 0x658, next named var is 0x670). Recorded for determinism.
   kRam_Features1 = 0x65c,
@@ -117,6 +120,10 @@ enum {
 // throws if it ever grows past this floor, so the two ranges can never collide.
 enum {
   kFeatures2_HandAuthoredFloor  = 1u << 24,
+  // Which outdoor screens were walked on and what a room has shown, kept for the maps the host draws
+  // (core/game-hooks/map_memory.c). Only writes bytes the game never uses. The bits around it are in
+  // ja_graphics.h and language_screens.h.
+  kFeatures2_MapMemory          = 1u << 16,
   kFeatures2_WidescreenPlayArea = 1u << 24,
   kFeatures2_WidescreenIdleAI   = 1u << 25,
   // The host draws the title screen itself and the native one is kept off the picture
