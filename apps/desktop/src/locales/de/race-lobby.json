@@ -9,6 +9,8 @@
   "role.guest.description": "Der Gastgeber hat alles festgelegt. Du siehst es vor dem Beitritt.",
   "server.label": "Archipelia-Server",
   "server.found": "Gefunden oder schon benutzt",
+  "server.search": "Im Heimnetz suchen",
+  "server.searching": "Suche läuft",
   "server.typed": "Andere Adresse",
   "server.address": "Adresse",
   "server.placeholder": "192.168.1.20:38281",
