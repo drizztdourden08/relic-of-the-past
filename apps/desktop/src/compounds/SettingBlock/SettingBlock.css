@@ -56,8 +56,25 @@
 }
 
 .setting-block__ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
   min-width: 0;
   overflow-x: auto;
+}
+
+.setting-block__range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  column-gap: var(--space-md);
+  align-items: center;
+  min-width: 0;
+}
+
+.setting-block__range-value {
+  color: var(--c-primary-text);
+  font-size: var(--text-xs);
+  text-align: end;
 }
 
 .setting-block__shares {

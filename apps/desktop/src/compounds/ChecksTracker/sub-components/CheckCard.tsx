@@ -5,15 +5,17 @@ import { checkName } from '@app/game/record-text';
 import { readTextIn } from '@app/shell/text-bridge';
 import { cardSpriteOf } from '../behavior/card-sprite';
 import { displayItemOf } from '../behavior/display-item';
+import { pathPress } from '../behavior/path-press';
 import type { CheckCardProps } from '../ChecksTracker.type';
 import { CardSpritePlaceholder } from './CardSpritePlaceholder';
 import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
+import { PathPrice } from './PathPrice';
 import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt, path }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
   const text = useText();
@@ -22,7 +24,7 @@ const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: 
   const sprite = cardSpriteOf(isEvent, shownId);
 
   return (
-    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place}>
+    <Box className={`tracker-card tracker-card--${status}${isEvent ? ' tracker-card--event' : ''}`} title={place} {...pathPress(path, check, status)}>
       {sprite
         ? <Image className="tracker-card__sprite" src={sprite} alt={name ?? ''} draggable={false} fallback={<CardSpritePlaceholder />} />
         : <CardSpritePlaceholder />}
@@ -30,6 +32,7 @@ const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: 
         {isEvent ? <PlaceName className="tracker-card__item-name" name={place} tailAt={tailAt} /> : <Text className="tracker-card__item-name">{name ?? '???'}</Text>}
         {isEvent ? <Text className="tracker-card__check-name">{t('compounds:tracker.event')}</Text> : <PlaceName className="tracker-card__check-name" name={place} tailAt={tailAt} />}
       </Box>
+      <PathPrice path={path} checkId={check.id} />
       <NowPill className="tracker-card__now" now={now} status={status} />
       {leftOpen && <LeftOpenPill className="tracker-card__now" />}
       <SwapBadge check={check} shown={shownId} />

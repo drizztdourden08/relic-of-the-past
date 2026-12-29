@@ -6,11 +6,12 @@ import type { RaceStartValue } from './race-draft.type';
 import type { RaceLine } from './race-line.type';
 import { LINE_VALUES } from './race-line-values.constants';
 
-const allowedText = ({ states, turbo, cheats }: RaceAllow, t: I18n['t']): string => {
+const allowedText = ({ states, turbo, cheats, path }: RaceAllow, t: I18n['t']): string => {
   const allowed = [
     ...(states ? [t('race:allow.states')] : []),
     ...(turbo ? [t('race:allow.turbo')] : []),
     ...(cheats ? [t('race:allow.cheats')] : []),
+    ...(path === true ? [t('race:allow.path')] : []),
   ];
   return allowed.length === 0 ? t('race:line.off') : allowed.join(', ');
 };

@@ -93,5 +93,7 @@
   "widget-code": "Loppkod {code}",
   "history": "Lopp {code}",
   "chip.rules-changed": "Regler ändrade",
-  "check.clock-behind": "Mer har spelats än klockan medger, eller så har klockan ställts tillbaka."
+  "check.clock-behind": "Mer har spelats än klockan medger, eller så har klockan ställts tillbaka.",
+  "allow.path": "Vägen till en kontroll",
+  "allow.path.description": "Ett klick i spåraren ritar vägen till en kontroll i spelet."
 }

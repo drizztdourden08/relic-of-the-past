@@ -190,6 +190,7 @@
   "setting.linearFiltering": "filter, jämna ut, suddig, mjuk, pixlar, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "blixtrar, blinkande, epilepsi, tillgänglighet, minska, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "kant, glöd, spegling, oskärpa, övervärlden, bredbild, bred skärm, widescreen, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "ljus, skugga, sol, lampa, fönster, natt, regn, gryning, kväll, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "grön, blå, röd, guld, silver, lila, rupier, pengar, färg, nyans, färgsätta, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glänsa, glittra, skimra, framhäva, föremål, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "dölja, svart, bakgrund, hus, grotta, inomhus, vägg, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -236,5 +237,12 @@
   "setting.minimapSigns": "karta, översikt, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "karta, översikt, Minimap, map turn rotate north",
   "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale",
-  "setting.groveGames": "glänta, dunge, spel, minispel, boll, krukor, flöjtpojke, pappa, översittare, vän, rupier, nytt, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
+  "setting.groveGames": "glänta, dunge, spel, minispel, boll, krukor, flöjtpojke, pappa, översittare, vän, rupier, nytt, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new",
+  "setting.pathOnClick": "väg, stig, rutt, guide, ljusband, klick, spårare, kontroll, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "väg, stig, rutt, guide, ljusband, utseende, pixlar, mjukt ljus, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "väg, stig, rutt, guide, ljusband, färg, guld, grön, blå, violett, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "väg, stig, rutt, guide, ljusband, styrka, ljus, svag, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "väg, stig, rutt, guide, ljusband, rörelse, stilla, animation, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "väg, stig, rutt, guide, ljusband, dold, hemlig, vägg, bomb, sten, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "väg, stig, rutt, guide, ljusband, skärmar, antal, avstånd, path way route guide light ribbon band screens count distance"
 }

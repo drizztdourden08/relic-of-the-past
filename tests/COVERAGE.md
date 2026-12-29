@@ -22,7 +22,7 @@
 | Search palette and hub search | none in RotP | Brock owns them (brock-react search: buildCatalog, rankEntries), tested in Brock |
 | TrackerView (item/check tracker overlay) | none | none |
 | ProfileHub (the settings screens: HUD Style, Controls, Gameplay) | none | none. The e2e spec that drove the HUD Style row and the Controls screen was removed in the test clean-up (W3: panel layout and screenshots). The Controls layout still has its own review step, `apps/desktop/src/review/controls.step.ts`, run by every `--review` launch |
-| GameLayer + ShadowEditorOverlay (Shadow Editor kit) | none directly | partial. See the shadow-casting row below |
+| GameLayer + LightStudio | none directly | partial. See the shadow-casting row below |
 | SaveStateOverlay | apps/desktop/tests/e2e/state-{intro-bed,secret-passage,tag-room,throne-room}.keep.spec.ts (baseline parity only) | partial |
 | Home tab saves (the `SaveSlot` quick save grid and the Saves and Auto-saves ItemLists in `apps/desktop/src/views/ProfileHub/sub-components/home-tab/sections/`, the press twice confirm in `apps/desktop/src/compounds/ArmedActionButton/` and `SaveRowActions/`) | none | none. Rename, selection and the keys are Tessera's ItemList, tested there; the arming has no unit test; the e2e specs load their saves through `--auto-state`, never through these rows |
 | BootProgressBar / boot-progress-store | none | none |
@@ -240,7 +240,7 @@ compile path itself, which remains untested.
 | Area | Tests | Verdict |
 |---|---|---|
 | data-view-store | covered (via apps/desktop/tests/data-inspector) | covered |
-| boot-progress, delivery-queue, exclusive-insets, game-ui, hud-settings, location-notification, navigation-overlay, search, shadow-editor, simulator, sprite-availability (12 stores) | none directly | none |
+| boot-progress, delivery-queue, exclusive-insets, game-ui, hud-settings, location-notification, navigation-overlay, search, light-studio, light-stage, simulator, sprite-availability (13 stores) | none directly | none |
 | Sprite-set activation (which ROM the shared base points at, `packages/packs/src/sprite-apply/sprite-rom.ts`) | apps/desktop/tests/randomizer/pool-listing-sprites.keep.test.ts | covered: the no-active-profile fallback the creation form depends on |
 
 ## Not counted as app-feature coverage

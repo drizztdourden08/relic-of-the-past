@@ -5,11 +5,13 @@ The app builds the model from the same fill world its local generator builds
 locked where, the pool, the setting readings and seed values the rules read.
 This package never derives any of that from the options itself, so a player
 file without the model, or one whose options were edited after the app wrote
-it, is refused with a message that says so.
+it, is refused with a message that says so. A packed block (packed.py) brings its
+options along: the file may leave them out, and one it does set must fit.
 """
 from Options import OptionError
 
 from .options import app_value_of
+from .packed import unpack_options
 
 MODEL_KEYS = (
     "options", "present", "locked", "prizes", "pool", "dungeonItems", "locationDungeon",
@@ -17,9 +19,15 @@ MODEL_KEYS = (
 )
 
 
+def _is_unset(key: str, option) -> bool:
+    """True for an option at its default: beside a packed block the file need not list them."""
+    return app_value_of(key, option) == app_value_of(key, type(option).from_any(option.default))
+
+
 def model_of(world) -> dict:
     """The validated model, or an OptionError naming what is wrong."""
     player = world.player_name
+    is_packed = unpack_options(world)
     pre_rolled = world.options.pre_rolled.value or {}
     model = pre_rolled.get("world")
     if not isinstance(model, dict):
@@ -37,12 +45,14 @@ def model_of(world) -> dict:
         if option is None:
             continue
         actual = app_value_of(key, option)
-        if actual is not None and actual != expected:
+        if actual is not None and actual != expected and not (is_packed and _is_unset(key, option)):
             changed.append(f"{key}: file says {actual!r}, pre_rolled was built for {expected!r}")
     if changed:
         raise OptionError(
             f"{player}: options differ from the ones pre_rolled was built for. Save the files from the app "
             "again after changing options. " + "; ".join(changed[:5]))
+    if is_packed:
+        world.options.death_link.value = int(bool(model["options"].get("death_link", False)))
     return model
 
 

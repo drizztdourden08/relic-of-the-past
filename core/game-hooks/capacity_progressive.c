@@ -139,6 +139,16 @@ uint8 GameHook_ResolveProgressiveCapacityItem(uint8 item) {
   return presentation;
 }
 
+// The rungs the next pickup of a progressive id climbs, for a hand-over without a receipt. One
+// without an armed plan, none past the last planned rung.
+int GameHook_ProgressiveCapacityRungs(uint8 item) {
+  int family = GameHook_ProgressiveCapacityFamilyOf(item);
+  int target = 0;
+  int k = NextPickup(family, &target);
+  if (k < 0) return 1;
+  return k >= g_plan[family].count ? 0 : target - GameHook_CapacityRungOf(family);
+}
+
 // Record-only setters, the shared contract: nothing here tests a gate; the read side is
 // reached only through gated seams. Entries are pushed in plan order, so the count is the
 // highest index seen plus one.

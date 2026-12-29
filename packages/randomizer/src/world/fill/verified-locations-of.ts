@@ -2,6 +2,7 @@
 import { accessibilityFailures } from '../accessibility/accessibility-check';
 import { FillError } from '@drizztdourden08/brock-randomizer/world';
 import { isStartSpot } from '../start-of-game';
+import { isArmedAtStart } from '../pool/uncle-weapon';
 import { verifyStandardEscape } from './verify-standard';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
@@ -22,7 +23,9 @@ const verifiedLocationsOf = (fillWorld: FillWorld, sweep: PlacementSweep): Recor
   const locations = Object.fromEntries(
     [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)).map((key) => [key, world.placedItems.get(key) as ItemKey]),
   ) as Record<LocationKey, ItemKey>;
-  const escapeProblems = world.options.openStart === true ? [] : verifyStandardEscape(locations, capacity, retroBow.enabled);
+  const { openStart, startGear } = world.options;
+  const isFree = openStart === true || isArmedAtStart(startGear, capacity, retroBow.enabled);
+  const escapeProblems = isFree ? [] : verifyStandardEscape(locations, capacity, retroBow.enabled);
   if (escapeProblems.length > 0) throw new FillError('standard escape', escapeProblems.join('; '));
   return locations;
 };

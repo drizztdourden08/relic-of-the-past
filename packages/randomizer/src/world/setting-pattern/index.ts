@@ -15,5 +15,5 @@ export { valuesOfSetting } from './values-of-setting';
 export type { BlockSetting, SettingBlock, SettingPlace, SettingPreset } from './setting-block.type';
 export type {
   FieldValue, FieldValues, NumberField, PickField, RangeField, SettingChoice, SettingField, SettingFields,
-  SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
+  SettingRange, SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
 } from './setting-field.type';

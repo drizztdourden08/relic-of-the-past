@@ -1,0 +1,65 @@
+/* @layer core-game-hooks @kind native */
+// Light of the scene: what the host's light picture needs to know about a drawn frame that the finished
+// picture no longer says. For every pixel, which layer it came from and whose sprite it is; for every
+// character on screen, where its foot stands; and the tiles of the whole overworld area.
+//
+// Nothing here writes the game's memory. Off, no hook does more than test one flag, and the frame is the
+// same byte for byte. On, the picture differs in one thing, and only when the host asks for it: the small
+// oval shadows of the game are left out, because the characters cast shadows in their own shape then.
+#ifndef GAME_HOOKS_LIGHT_SCENE_H
+#define GAME_HOOKS_LIGHT_SCENE_H
+
+#include "src/types.h"
+
+struct Ppu;
+
+enum {
+  kLightScene_Record = 1,
+  kLightScene_HideOvals = 2,
+};
+
+enum {
+  kLightCast_Max = 48,
+  // Not a number of the cast: a sprite pixel of a drawing that is no character (a splash, a spark).
+  kLightCast_None = 0,
+};
+
+// Kinds 0 to 5 are the draws of sprite_replace.h; an Other is a player of another game (other_players.h).
+enum {
+  kLightCast_Link = 16,
+  kLightCast_Other = 17,
+};
+
+// An owner is an OAM slot and 1; the other players follow behind the last slot.
+enum { kLightOwner_Others = 129 };
+
+// |ground| is the row the game's own oval says the character stands on, or -1 without an oval.
+typedef struct LightCast {
+  int16 kind, id, slot, height;
+  int16 left, right, top, bottom;
+  int16 ground, spare;
+} LightCast;
+
+extern uint8 g_light_scene_flags;
+// The owner of each pixel of the sprite line being evaluated, or NULL while nothing is recorded.
+extern uint8 *g_light_owner_line;
+
+// Around the draw of a frame (ZeldaDrawPpuFrame).
+void GameHook_LightSceneBegin(struct Ppu *ppu, int rows);
+void GameHook_LightSceneEnd(struct Ppu *ppu);
+// Before a line's sprites are evaluated, and after its main screen is composed.
+void GameHook_LightSceneSprites(void);
+void GameHook_LightSceneLine(const struct Ppu *ppu, int y);
+
+// Notes the place, the story and the brightness of the frame about to be drawn (light_scene.c).
+void LightScene_KeepPlace(const struct Ppu *ppu);
+
+// The cast of the frame (light_scene_cast.c).
+void LightCast_Begin(struct Ppu *ppu);
+void LightCast_End(struct Ppu *ppu);
+// The cast number of an OAM slot, 1 and up, or kLightCast_None.
+uint8 LightCast_OfSlot(int slot);
+void LightCast_Grow(uint8 cast, int x, int y);
+const LightCast *LightCast_All(int *count);
+
+#endif  // GAME_HOOKS_LIGHT_SCENE_H

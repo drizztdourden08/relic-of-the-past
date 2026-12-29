@@ -47,7 +47,7 @@ void ShopMarkSold(const ShopSlotOverride *entry) {
 }
 
 bool ShopSlotSoldOut(const ShopSlotOverride *entry) {
-  return srm_shop_sold(entry->slot_index) >= entry->depth;
+  return entry->depth != 0 && srm_shop_sold(entry->slot_index) >= entry->depth;
 }
 
 // Record-only setter, the shared contract: gates latch a frame after the host writes

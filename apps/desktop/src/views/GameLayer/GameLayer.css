@@ -71,11 +71,6 @@
   max-height: 100%;
   pointer-events: none;
   z-index: var(--z-base);
-  mix-blend-mode: multiply;
-}
-
-.game-layer__shadow-canvas--normal-blend {
-  mix-blend-mode: normal;
 }
 
 .game-layer__shadow-canvas--hidden {

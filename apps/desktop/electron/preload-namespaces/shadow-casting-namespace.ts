@@ -7,7 +7,6 @@ const shadowCastingNamespace: PreloadNamespace = {
   build: ({ invoke }) => ({
     load: () => invoke('shadow-casting:load'),
     save: (data: InvokeArg<'shadow-casting:save'>) => invoke('shadow-casting:save', data),
-    getScreen: (screenId: InvokeArg<'shadow-casting:get-screen'>) => invoke('shadow-casting:get-screen', screenId),
   }),
 };
 
