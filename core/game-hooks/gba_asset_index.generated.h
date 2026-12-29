@@ -74,6 +74,7 @@ enum {
   kGbaAssetEnding,  // kGbaPalaceEnding: The ending after the last boss, per scene of 0x081709AC from 0x28 on: the exit or entrance record, scroll targets, speeds and length (0x08170820 on), sprite pack and palette, sprite places (0x08170DEC, 0x08170E84), then the caption of 0x08197DA0 as a tile map upload.
   kGbaAssetTextPortJa,  // kGbaAlttpTextPortJa: The app's own Japanese lines for the messages the base game lacks, one entry per message, empty where the port shows none.
   kGbaAssetRoomChests,  // kGbaPalaceRoomChests: The chests of the dungeon's two side chambers, which the app adds: room word and item byte per chest.
+  kGbaAssetStaffRoll,  // kGbaPalaceStaffRoll: The cartridge's own staff roll (0x08197320), as words: line count, the line of each number of the quest history, the place of each line in this record (0 for an empty one), then per line its column, byte length and tiles.
   kGbaAlttpAssetCount,
 };
 // clang-format on

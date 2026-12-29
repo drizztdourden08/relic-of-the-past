@@ -73,7 +73,7 @@ const hookSrcs = [
   'gba_room_object_replay', 'gba_room_tags', 'gba_arrow_pots', 'gba_hurt_pits', 'gba_push_blocks', 'gba_pot_secrets', 'gba_warp_fade', 'gba_quadrant_door',
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
-  'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own',
+  'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own', 'gba_staff_roll',
   'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_live_pits',
 ].map((f) => h(`${f}.c`));
 

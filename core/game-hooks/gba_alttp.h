@@ -37,6 +37,8 @@ enum {
   kGbaPalaceFlagTechnique = 2,
   /* A shield eater kept the mirror shield; the shield shop sells it back. */
   kGbaPalaceFlagMirrorShieldEaten = 4,
+  /* The staff roll under way follows the palace's ending (gba_staff_roll.c). Not saved. */
+  kGbaPalaceFlagStaffRoll = 8,
   /* Four-bit fields of the same word: the riddle the quest stands at, and what the basket
      holds. The cartridge does not save the basket's content, so neither does the port. */
   kGbaPalaceFieldRiddle = 4,
@@ -44,7 +46,8 @@ enum {
   /* What a spin attack under way is doing. It ends with the spin, so it is not saved. */
   kGbaPalaceFieldSpin = 12,
   kGbaPalaceFieldMask = 0xf,
-  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
+  kGbaPalaceUnsavedBits = kGbaPalaceFlagStaffRoll | kGbaPalaceFieldMask << kGbaPalaceFieldBasket
+    | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
 };
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
@@ -372,5 +375,10 @@ void GbaAlttp_ShowNameCard(void);
 bool GbaAlttp_Ending_PlaysAfterWin(void);
 void GbaAlttp_Ending_Start(void);
 bool GbaAlttp_Ending_Run(void);
+// The cartridge's staff roll after that ending (gba_staff_roll.c): the uploads of the next line,
+// written at |dst|, or NULL for the engine's own list; and whether the credits keep the US letters,
+// which the cartridge's text names, under another language's screens.
+uint16 *GbaAlttp_StaffRollLine(uint16 *dst);
+bool GbaAlttp_CreditsUseUsFont(void);
 
 #endif
