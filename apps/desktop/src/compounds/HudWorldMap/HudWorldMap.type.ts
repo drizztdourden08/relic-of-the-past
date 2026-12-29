@@ -29,7 +29,7 @@ interface WorldMark {
 
 interface PlacedMark { mark: WorldMark; left: number; top: number }
 
-interface WorldPlace { name: string; x: number; y: number }
+interface WorldPlace { name: string; x: number; y: number; isSmall?: boolean }
 
 interface PlacedLabel extends WorldPlace { half: number }
 

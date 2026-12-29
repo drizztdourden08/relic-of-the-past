@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import type { WorldMapSight } from '@rotp/game-core';
 import {
-  FADE_SPEED, FAR_NAMES, NAMES_GROW, PIN_EDGE, SOFT_EDGE, SOFT_NAME, SOFT_SIZE, WHOLE_SIGHT,
+  FADE_SPEED, FAR_NAMES, NAMES_GROW, PIN_EDGE, SMALL_FROM, SOFT_EDGE, SOFT_NAME, SOFT_SIZE, WHOLE_SIGHT,
 } from '../HudWorldMap.constants';
 import type { HudWorldView, PlacedLabel } from '../HudWorldMap.type';
 import { boxesMeet } from './boxes-meet';
@@ -23,8 +23,9 @@ const createNameLayer = (): NameLayer => {
     ctx.font = nameFont(ctx, tall);
     const size = pin * signGrowth(goal);
     const placed = placeMarks(marks, { width: 0, height: 0, sight: goal, size, scale: height / goal.tall });
-    const most = Math.round(FAR_NAMES * (WHOLE_SIGHT / goal.tall) ** NAMES_GROW);
-    const labels = placeLabels(places, {
+    const near = WHOLE_SIGHT / goal.tall;
+    const most = Math.round(FAR_NAMES * near ** NAMES_GROW);
+    const labels = placeLabels(places.filter(({ isSmall }) => !isSmall || near >= SMALL_FROM), {
       placed, pins, size, pin, tall, most, sight: goal, scale: height / goal.tall, widthOf: (name) => ctx.measureText(name).width,
     });
     Object.assign(kept, { key, of, labels });
