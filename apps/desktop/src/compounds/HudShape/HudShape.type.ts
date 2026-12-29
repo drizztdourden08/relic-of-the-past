@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { HudShapeSpec } from '@rotp/hud';
+import type { HudShapePictures, HudShapeSpec } from '@rotp/hud';
 import type { HeartMode } from '../../primitives/HudHeart';
 
 interface HudShapeProps {
@@ -9,10 +9,12 @@ interface HudShapeProps {
   scale: number;
 }
 
+interface PictureShapeProps extends HudShapeProps { pictures: HudShapePictures }
+
 interface DrawnOutline {
   width: number;
   color: string;
   rimWidth: number;
 }
 
-export type { DrawnOutline, HudShapeProps };
+export type { DrawnOutline, HudShapeProps, PictureShapeProps };

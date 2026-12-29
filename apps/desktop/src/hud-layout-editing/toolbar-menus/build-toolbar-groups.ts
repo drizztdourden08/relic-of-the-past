@@ -7,6 +7,7 @@ import rowsIcon from '@iconify-icons/lucide/rows';
 import layersIcon from '@iconify-icons/lucide/layers';
 import gridIcon from '@iconify-icons/lucide/grid-3x3';
 import layoutIcon from '@iconify-icons/lucide/layout';
+import mapIcon from '@iconify-icons/lucide/map';
 import moveHorizontalIcon from '@iconify-icons/lucide/move-horizontal';
 import typeIcon from '@iconify-icons/lucide/type';
 import circleDotIcon from '@iconify-icons/lucide/circle-dot';
@@ -17,7 +18,7 @@ import gemIcon from '@iconify-icons/lucide/gem';
 import zapIcon from '@iconify-icons/lucide/zap';
 import timerIcon from '@iconify-icons/lucide/timer';
 import {
-  newButton, newContainer, newControls, newCountdown, newElement, newGrid, newOverlap, newRepeat, newRing, newSwitch, newText,
+  newButton, newContainer, newControls, newCountdown, newElement, newGrid, newMap, newOverlap, newRepeat, newRing, newSwitch, newText,
 } from '../new-node';
 import { menuIcon } from './menu-icon';
 import { menuItems } from './menu-items';
@@ -37,6 +38,7 @@ const dynamicsItems = (deps: MenuDeps): MenuNode[] => ([
   { id: 'text', icon: menuIcon(typeIcon), label: deps.t('hud-editing:toolbar.text'), onSelect: () => deps.insert(newText(deps.t('hud-editing:new.text'))) },
   { id: 'controls', icon: menuIcon(gamepadIcon), label: deps.t('hud-editing:toolbar.controls'), onSelect: () => deps.insert(newControls()) },
   { id: 'rupee', icon: menuIcon(gemIcon), label: deps.t('hud-editing:toolbar.rupee'), onSelect: () => deps.insert(newElement({ type: 'rupee' })) },
+  { id: 'map', icon: menuIcon(mapIcon), label: deps.t('hud-editing:toolbar.map'), onSelect: () => deps.insert(newMap()) },
   { id: 'button', icon: menuIcon(circleDotIcon), label: deps.t('hud-editing:toolbar.button'), onSelect: () => deps.insert(newButton()) },
   { id: 'repeat', icon: menuIcon(repeatIcon), label: deps.t('hud-editing:toolbar.repeat'), onSelect: () => deps.insert(newRepeat()) },
   { id: 'switch', icon: menuIcon(gitBranchIcon), label: deps.t('hud-editing:toolbar.switch'), onSelect: () => deps.insert(newSwitch()) },

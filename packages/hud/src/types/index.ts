@@ -7,7 +7,7 @@ export type {
   HudControlSlot, HudControllerKind, HudControls, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec,
 } from './hud-controls';
 export type { HudClusterReveal, HudLayout } from './hud-layout';
-export type { HudMenu, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu } from './hud-menu';
+export type { HudMenu, HudMenuChoice, HudMenuVeil, HudPage, HudPanel, HudPanelSide, HudQuickMenu } from './hud-menu';
 export type {
   HudNoticeAnchor, HudNoticeKind, HudNoticePlace, HudNoticeShow, HudNoticeStack, HudNoticeTiming, HudNoticeTone,
   HudNoticeValues, HudNotices,
@@ -38,6 +38,7 @@ export type {
   HudBlend, HudBorder, HudBorderSides, HudBorderStyle, HudBoxStyle, HudCorner, HudFrame, HudFrameArt, HudOutline, HudRadius,
   HudShadow, HudStretched, HudTexture, HudTint, HudTintMode,
 } from './hud-style';
+export type { HudMapSight, HudMapSignName, HudMapSignSpec, HudMapSpec } from './hud-map';
 export type { HudRupeeRule, HudRupeeSpec } from './hud-rupee';
 export type { GradientStop, Paint, Value } from './hud-value';
 export type {
@@ -57,7 +58,7 @@ export type {
   HudButtonVerb,
 } from './hud-button';
 export type {
-  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec,
 } from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {

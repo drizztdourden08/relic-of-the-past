@@ -24,6 +24,10 @@ const NODE_TABLE: HudFieldTable<Omit<HudElement, 'kind' | 'element' | 'fit'>> = 
     type: 'object', of: 'focus', group: 'cursor', label: { key: 'hud:schema.node.focus' },
     note: { key: 'hud:schema.node.focus.note' },
   },
+  follows: {
+    type: 'choice', group: 'cursor', label: { key: 'hud:schema.node.follows' }, note: { key: 'hud:schema.node.follows.note' },
+    choices: [{ value: 'cursor', label: { key: 'hud:schema.follows.cursor' } }],
+  },
   states: {
     type: 'objects', of: 'state', group: 'look', label: { key: 'hud:schema.node.states' },
     note: { key: 'hud:schema.node.states.note' },

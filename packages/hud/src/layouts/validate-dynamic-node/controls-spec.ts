@@ -21,7 +21,8 @@ const controlsSpec = (
 ): HudControlsSpec | null => {
   const { issues, context } = ctx;
   checkKeys(value, ['type', ...fieldNames(CONTROLS_FIELDS)], path, issues);
-  const own = readFields<Omit<HudControlsSpec, 'type' | 'button'>>(value, CONTROLS_FIELDS, { path, ctx });
+  const measured = { ...ctx, context: { ...context, extraNames: [...context.extraNames ?? [], 'keys'] } };
+  const own = readFields<Omit<HudControlsSpec, 'type' | 'button'>>(value, CONTROLS_FIELDS, { path, ctx: measured });
   checkGroups(own.only, path, ctx);
   const names = HUD_CONTROL_VARIABLES.map(({ name }) => name);
   const inside = { ...context, insideRepeat: true, extraNames: [...context.extraNames ?? [], ...names] };

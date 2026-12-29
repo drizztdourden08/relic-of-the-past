@@ -10,10 +10,14 @@ const shownGroups = (groups: ControlGroups, { hide = 'more', only }: HudControls
     const { frame, held } = groups[group];
     return { frame, held: isWanted(group) ? held.filter(({ slot }) => hide !== 'all' || isFilled(slot)) : [] };
   };
+  const others = (slots: readonly number[]): number[] => (
+    isWanted('more') ? slots.filter((slot) => hide === 'none' || isFilled(slot)) : []
+  );
   return {
+    top: { left: others(groups.top.left), right: others(groups.top.right) },
     face: crossOf('face'),
     dpad: crossOf('dpad'),
-    more: isWanted('more') ? groups.more.filter((slot) => hide === 'none' || isFilled(slot)) : [],
+    more: others(groups.more),
   };
 };
 

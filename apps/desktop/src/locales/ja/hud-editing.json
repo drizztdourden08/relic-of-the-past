@@ -186,5 +186,7 @@
   "summary.image": "画像",
   "summary.linear": "線形",
   "summary.radial": "放射状",
-  "summary.inset": "内側"
+  "summary.inset": "内側",
+  "toolbar.map": "地図",
+  "toolbar.map.hint": "リンクのまわりの床、またはダンジョンの階。"
 }

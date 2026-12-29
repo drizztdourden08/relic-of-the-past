@@ -1,8 +1,9 @@
 /* @layer shared-hud @kind logic */
 import { armorPercent } from '../armor-percent';
+import { hudMapScope } from './hud-map-scope';
 import { NOTHING_OWNED } from './owned-variables-table.constants';
 import { NOTHING_ON_SLOTS } from './slot-variables-table.constants';
-import { FULL_MAGIC, IDLE_COUNTDOWN } from './variables-table.constants';
+import { FULL_MAGIC, IDLE_COUNTDOWN, USUAL_BUTTON_SIZE } from './variables-table.constants';
 import type { HudCountdownSource, HudVitalsSource } from './variables.type';
 
 const flag = (on?: boolean): number => (on ? 1 : 0);
@@ -29,6 +30,7 @@ const hudDataScope = (
   holding: flag(vitals.holding),
   slot_count: slotCount,
   pressed_slot: 0,
+  dpad_held: 0,
   countdown_active: countdown.active ? 1 : 0,
   countdown_seconds: countdown.active ? countdown.seconds : 0,
   countdown_frames: countdown.active ? countdown.frames : 0,
@@ -37,6 +39,8 @@ const hudDataScope = (
   notice_has_detail: 0,
   notice_has_picture: 0,
   streamer: streamer ? 1 : 0,
+  button_size: USUAL_BUTTON_SIZE,
+  ...hudMapScope(),
   ...NOTHING_OWNED,
   ...NOTHING_ON_SLOTS,
 });

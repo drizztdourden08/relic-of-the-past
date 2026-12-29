@@ -99,5 +99,9 @@
   "option.seconds": "Secondes à l'écran",
   "option.rows": "Lignes",
   "option.areas": "Par zone",
-  "option.columns": "Colonnes"
+  "option.columns": "Colonnes",
+  "route.minimap": "Mini-carte",
+  "route.map": "Carte du donjon",
+  "note.minimap": "Vide tant que la mini-carte est désactivée.",
+  "note.map": "Vide en dehors des donjons."
 }

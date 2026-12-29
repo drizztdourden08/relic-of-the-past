@@ -1,4 +1,6 @@
 /* @layer renderer-stores @kind types */
+import type { MinimapSettings } from '@rotp/features';
+
 interface HudSettings {
   mode: 'original' | 'enhanced';
   style: 'vanilla' | 'modern';
@@ -11,8 +13,11 @@ interface HudSettings {
   countLayout: 'centered' | 'original';
   countdownStyle: 'pixel' | 'smooth';
   streamer: boolean;
+  buttonSize: number;
   showMaxInYellow: boolean;
   pauseWords: boolean;
+  minimap: MinimapSettings;
+  hasOwnMaps: boolean;
 }
 
 interface HudSettingsStore extends HudSettings {

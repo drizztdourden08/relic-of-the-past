@@ -186,5 +186,7 @@
   "summary.image": "afbeelding",
   "summary.linear": "lineair",
   "summary.radial": "radiaal",
-  "summary.inset": "inwendig"
+  "summary.inset": "inwendig",
+  "toolbar.map": "Kaart",
+  "toolbar.map.hint": "De grond rond Link, of een verdieping van een kerker."
 }

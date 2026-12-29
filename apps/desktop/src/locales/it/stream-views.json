@@ -99,5 +99,9 @@
   "option.seconds": "Secondi a schermo",
   "option.rows": "Righe",
   "option.areas": "Per zona",
-  "option.columns": "Colonne"
+  "option.columns": "Colonne",
+  "route.minimap": "Minimappa",
+  "route.map": "Mappa del dungeon",
+  "note.minimap": "Vuoto finché la minimappa è disattivata.",
+  "note.map": "Vuoto fuori dai dungeon."
 }

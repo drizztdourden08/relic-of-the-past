@@ -93,6 +93,7 @@ const mapOf = ({ u8, u16 }: UiBufferReader): MapState => ({
   linkLayer: u8(O.linkLayer),
   linkX: u16(O.linkX),
   linkY: u16(O.linkY),
+  linkFacing: u8(O.linkFacing),
 });
 
 const parseGameUIBuffer = (heap: Uint8Array, ptr: number): GameUIState => {

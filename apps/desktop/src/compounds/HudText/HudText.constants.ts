@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import type { HudFontFamily, HudTextAlign, HudTextStroke } from '@rotp/hud';
 
 const FONT_VARS: Record<HudFontFamily, string> = {
-  game: 'var(--font-game)', sans: 'var(--font-sans)', mono: 'var(--font-mono)',
+  game: 'var(--font-game)', sans: 'var(--font-sans)', mono: 'var(--font-mono)', title: 'var(--font-title)',
 };
 
 const JUSTIFY_BY_ALIGN: Record<HudTextAlign, string> = {
