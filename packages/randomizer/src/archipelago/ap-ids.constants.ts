@@ -543,6 +543,8 @@ const AP_LOCATION_IDS: Readonly<Record<LocationKey, number>> = {
   'slot-minigame-grove-pots-8': 0x52500219,
   'slot-minigame-grove-pots-9': 0x5250021A,
   'slot-minigame-grove-pots-10': 0x5250021B,
+  'check-664': 0x52500220,
+  'check-665': 0x52500221,
 };
 
 const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
@@ -1086,6 +1088,8 @@ const AP_LOCATION_NAMES: Readonly<Record<number, string>> = {
   0x52500219: 'Grove Pot Game 8',
   0x5250021A: 'Grove Pot Game 9',
   0x5250021B: 'Grove Pot Game 10',
+  0x52500220: 'Palace of the Four Sword - Map Chest',
+  0x52500221: 'Palace of the Four Sword - Compass Chest',
 };
 
 const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
@@ -1372,6 +1376,8 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-181': 0x52510118,
   'item-182': 0x52510119,
   'item-183': 0x5251011A,
+  'item-184': 0x5251011B,
+  'item-185': 0x5251011C,
   'item-190': 0x52510120,
   'item-191': 0x52510121,
   'item-192': 0x52510122,
@@ -1673,6 +1679,8 @@ const AP_ITEM_NAMES: Readonly<Record<number, string>> = {
   0x52510118: 'Four Sword (Red)',
   0x52510119: 'Four Sword (Blue)',
   0x5251011A: 'Four Sword (Purple)',
+  0x5251011B: 'Map (Palace of the Four Sword)',
+  0x5251011C: 'Compass (Palace of the Four Sword)',
   0x52510120: 'Key Ring (Hyrule Castle)',
   0x52510121: 'Key Ring (Agahnims Tower)',
   0x52510122: 'Key Ring (Eastern Palace)',

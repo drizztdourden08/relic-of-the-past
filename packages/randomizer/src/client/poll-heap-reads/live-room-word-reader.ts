@@ -1,16 +1,16 @@
 /* @layer bridge-wasm @kind logic */
-const liveRoomWordReader = (heap: Uint8Array, roomPtr: number, livePtr: number): ((roomId: number) => number) => {
-  let liveRoomId = -1;
-  let liveFlags = 0;
-  if (livePtr) {
-    liveRoomId = (heap[livePtr] ?? 0) | ((heap[livePtr + 1] ?? 0) << 8);
-    liveFlags = (heap[livePtr + 2] ?? 0) | ((heap[livePtr + 3] ?? 0) << 8);
-  }
-  return (roomId) => {
-    const offset = roomPtr + roomId * 2;
-    const flags = (heap[offset] ?? 0) | ((heap[offset + 1] ?? 0) << 8);
-    return roomId === liveRoomId ? flags | liveFlags : flags;
+import { PALACE_FIRST_ROOM } from './poll-heap-reads.constants';
+import type { RoomWordSource } from './poll-heap-reads.type';
+
+const liveRoomWordReader = ({ heap, roomPtr, livePtr, palacePtr }: RoomWordSource): ((roomId: number) => number) => {
+  const wordAt = (offset: number): number => (heap[offset] ?? 0) | ((heap[offset + 1] ?? 0) << 8);
+  const liveRoomId = livePtr ? wordAt(livePtr) : -1;
+  const liveFlags = livePtr ? wordAt(livePtr + 2) : 0;
+  const savedWord = (roomId: number): number => {
+    if (roomId < PALACE_FIRST_ROOM) return wordAt(roomPtr + roomId * 2);
+    return palacePtr ? wordAt(palacePtr + (roomId - PALACE_FIRST_ROOM) * 2) : 0;
   };
+  return (roomId) => (roomId === liveRoomId ? savedWord(roomId) | liveFlags : savedWord(roomId));
 };
 
 export { liveRoomWordReader };
