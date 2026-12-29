@@ -77,19 +77,19 @@ static bool EntryShown(int i) {
   return !(g_link_hide_debug[0] & kHideByExtendedBits) || (shadow >= 0 && (i == shadow || i == shadow + 1));
 }
 
-static bool RowOnScreen(int row) { return row >= 0 && row < 0xf0; }
+// Shadow, grass and water ripples stay on the ground; every other piece rises with the player.
+static bool LiesOnGround(uint8 tile) {
+  return tile == 0x28 || tile == 0x38 || (tile >= 0x6c && tile <= 0x6f) || tile >= 0x7e;
+}
 
-// How far below the player an entry with the screen row |row| lies. The row is a byte. It is read as the PPU
-// reads it while the player shows on screen, on the ground or in the air above it, and otherwise as the row
-// nearest to the body.
-static int16 RowDistance(uint8 row) {
-  int base = (int16)(s_next_own.y - s_next_own.camera_y);
-  int height = link_z_coord < 0xf0 ? link_z_coord : 0;
-  if (RowOnScreen(base) || RowOnScreen(base - height)) {
-    int distance = (row < 0xf0 ? row : row - 0x100) - base;
-    if (distance >= -0x100 && distance < 0x100) return (int16)distance;
-  }
-  return (int16)((int8)(row - (uint8)(base - height)) - height);
+// How far below the player entry |oam| lies. Its row is a byte that wraps at the edges of this screen, which
+// says nothing on another one, so it is read as the row where such a piece can be: from a little above its
+// place to far below it, since the shadow of somebody falling waits most of a screen down.
+static int16 RowDistance(const OamEnt *oam) {
+  enum { kReachAbove = 64 };
+  int height = !LiesOnGround(oam->charnum) && link_z_coord < 0xf0 ? link_z_coord : 0;
+  uint8 place = (uint8)(s_next_own.y - s_next_own.camera_y - height);
+  return (int16)((uint8)(oam->y - place + kReachAbove) - kReachAbove - height);
 }
 
 static void ReadEntries(PlayerPose *pose) {
@@ -99,7 +99,7 @@ static void ReadEntries(PlayerPose *pose) {
     const OamEnt *oam = &oam_buf[s_next_own.slot + i];
     pose->entries[pose->count++] = (PoseEntry){
       .dx = (int8)(oam->x - s_base_x),
-      .dy = RowDistance(oam->y),
+      .dy = RowDistance(oam),
       .tile = oam->charnum,
       .attr = oam->flags & 0xfe,
       .large = (bytewise_extended_oam[s_next_own.slot + i] >> 1) & 1,
