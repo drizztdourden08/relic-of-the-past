@@ -22,6 +22,9 @@ bool GameHook_HostMenuHolds(void);
 // map of its own (host_map.c). `has_map` is the game's own condition, 0 back means nothing.
 int GameHook_DungeonMapSubmodule(bool has_map);
 
+// The same button outdoors: the game's world map, or the pause menu while the host has a world map of its own.
+int GameHook_WorldMapSubmodule(void);
+
 // Called from Hud_ChooseNextMode: true suppresses the native bottle sub-menu, which the 24-entry
 // item ids replace with four addressable bottle slots.
 bool GameHook_HostMenuSkipsBottleMenu(void);

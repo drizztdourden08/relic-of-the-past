@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind types */
 import type { HudMapSignName } from '@rotp/hud';
+import type { HudWorldView } from '../HudWorldMap';
 
 interface MapPiece {
   key: string;
@@ -33,7 +34,7 @@ interface HudMapView {
   camera?: MapCamera;
 }
 
-interface HudMapContent { around: HudMapView | null; floor: HudMapView | null }
+interface HudMapContent { around: HudMapView | null; floor: HudMapView | null; world?: HudWorldView | null }
 
 interface MapLook {
   high: string;

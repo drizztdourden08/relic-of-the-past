@@ -4249,10 +4249,11 @@
           "alignItems": "start",
           "children": [
             {"kind": "element", "id": "log-map", "element": {"type": "part", "name": "dungeon-map"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1, "colSpan": 3}, "visible": {"from": "data", "expr": "map_ready == 1 and choice_log_view == 1"}},
+            {"kind": "element", "id": "log-world", "element": {"type": "map", "view": "world", "sign": 7, "high": "#a8a8a8", "mid": "#787878", "low": "#545454", "step": "#3c3c3c", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#fff07a"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1, "colSpan": 3}, "style": {"radius": 3}, "visible": {"from": "data", "expr": "world_ready == 1 and choice_log_view == 1"}},
             {
               "kind": "container",
               "id": "log-rows-line",
-              "visible": {"from": "data", "expr": "map_ready == 0 or choice_log_view == 0"},
+              "visible": {"from": "data", "expr": "(map_ready == 0 and world_ready == 0) or choice_log_view == 0"},
               "direction": "row",
               "gap": {
                 "x": 0,
@@ -4588,7 +4589,7 @@
             {
               "kind": "element",
               "id": "log-group",
-              "visible": {"from": "data", "expr": "map_ready == 0 or choice_log_view == 0"},
+              "visible": {"from": "data", "expr": "(map_ready == 0 and world_ready == 0) or choice_log_view == 0"},
               "element": {
                 "type": "page",
                 "level": 1
@@ -4613,7 +4614,7 @@
             {
               "kind": "container",
               "id": "progress",
-              "visible": {"from": "data", "expr": "map_ready == 0 or choice_log_view == 0"},
+              "visible": {"from": "data", "expr": "(map_ready == 0 and world_ready == 0) or choice_log_view == 0"},
               "direction": "column",
               "gap": {
                 "x": 0,
@@ -4748,14 +4749,18 @@
           ]
         },
         "presses": [
+          {"on": "confirm", "act": {"do": "set-pin"}, "when": "world_ready == 1 and choice_log_view == 1 and world_cursor == 1", "hint": {"words": {"en": "Pin", "de": "Stecknadel", "es": "Chincheta", "fr": "Épingle", "it": "Puntina", "ja": "ピン", "nl": "Speld", "pl": "Pinezka", "pt": "Alfinete", "sv": "Nål"}}},
+          {"on": "trigger-right", "act": {"do": "step-zoom", "by": 1}, "when": "world_ready == 1 and choice_log_view == 1 and map_zoom < 5", "hint": {"words": {"en": "Nearer", "de": "Näher", "es": "Acercar", "fr": "Rapprocher", "it": "Avvicina", "ja": "近づく", "nl": "Dichterbij", "pl": "Bliżej", "pt": "Aproximar", "sv": "Närmare"}}},
+          {"on": "trigger-left", "act": {"do": "step-zoom", "by": -1}, "when": "world_ready == 1 and choice_log_view == 1 and map_zoom > 1", "hint": {"words": {"en": "Farther", "de": "Weiter weg", "es": "Alejar", "fr": "Éloigner", "it": "Allontana", "ja": "離れる", "nl": "Verder weg", "pl": "Dalej", "pt": "Afastar", "sv": "Längre bort"}}},
           {"on": "trigger-left", "act": {"do": "step-floor", "by": 1}, "when": "map_ready == 1 and choice_log_view == 1 and map_floors > 1", "hint": {"words": {"en": "Floor up", "de": "Stockwerk hoch", "es": "Piso arriba", "fr": "Étage du dessus", "it": "Piano su", "ja": "上の階", "nl": "Verdieping omhoog", "pl": "Piętro w górę", "pt": "Andar acima", "sv": "Våning upp"}}},
           {"on": "trigger-right", "act": {"do": "step-floor", "by": -1}, "when": "map_ready == 1 and choice_log_view == 1 and map_floors > 1", "hint": {"words": {"en": "Floor down", "de": "Stockwerk runter", "es": "Piso abajo", "fr": "Étage du dessous", "it": "Piano giù", "ja": "下の階", "nl": "Verdieping omlaag", "pl": "Piętro w dół", "pt": "Andar abaixo", "sv": "Våning ner"}}},
           {"on": "map", "act": {"do": "step-zoom", "by": -1}, "when": "map_ready == 1 and choice_log_view == 1 and map_zoom > 1", "hint": {"words": {"en": "Farther", "de": "Weiter weg", "es": "Alejar", "fr": "Éloigner", "it": "Allontana", "ja": "離れる", "nl": "Verder weg", "pl": "Dalej", "pt": "Afastar", "sv": "Längre bort"}}},
-          {"on": "face-top", "act": {"do": "step-choice", "choice": "log-view"}, "when": "map_ready == 1 and choice_log_view == 1", "hint": {"words": {"en": "Log", "de": "Notizen", "es": "Diario", "fr": "Journal", "it": "Diario", "ja": "記録", "nl": "Logboek", "pl": "Dziennik", "pt": "Diário", "sv": "Logg"}}},
-          {"on": "face-top", "act": {"do": "step-choice", "choice": "log-view"}, "when": "map_ready == 1 and choice_log_view == 0", "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
+          {"on": "map", "act": {"do": "other-world"}, "when": "world_ready == 1 and choice_log_view == 1 and other_world == 1", "hint": {"words": {"en": "Other world", "de": "Andere Welt", "es": "Otro mundo", "fr": "Autre monde", "it": "Altro mondo", "ja": "もう一つの世界", "nl": "Andere wereld", "pl": "Drugi świat", "pt": "Outro mundo", "sv": "Andra världen"}}},
+          {"on": "face-top", "act": {"do": "step-choice", "choice": "log-view"}, "when": "(map_ready == 1 or world_ready == 1) and choice_log_view == 1", "hint": {"words": {"en": "Log", "de": "Notizen", "es": "Diario", "fr": "Journal", "it": "Diario", "ja": "記録", "nl": "Logboek", "pl": "Dziennik", "pt": "Diário", "sv": "Logg"}}},
+          {"on": "face-top", "act": {"do": "step-choice", "choice": "log-view"}, "when": "(map_ready == 1 or world_ready == 1) and choice_log_view == 0", "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
           {
             "on": "up",
-            "when": "map_ready == 0 or choice_log_view == 0",
+            "when": "(map_ready == 0 and world_ready == 0) or choice_log_view == 0",
             "act": {
               "do": "step-page",
               "by": -1,
@@ -4765,7 +4770,7 @@
           },
           {
             "on": "down",
-            "when": "map_ready == 0 or choice_log_view == 0",
+            "when": "(map_ready == 0 and world_ready == 0) or choice_log_view == 0",
             "act": {
               "do": "step-page",
               "by": 1,

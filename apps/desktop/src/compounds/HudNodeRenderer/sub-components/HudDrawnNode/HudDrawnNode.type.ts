@@ -41,10 +41,17 @@ interface PicturePlateProps extends DrawnPartProps { look: Pick<HudBoxStyle, 'ba
 
 interface PartProps<T extends HudElementSpec['type']> extends DrawnPartProps { spec: Extract<HudElementSpec, { type: T }> }
 
+interface MapInsideProps {
+  spec: PartProps<'map'>['spec'];
+  map: NonNullable<HudNodeContent['map']>;
+  dataScope: StyleScope;
+  box: { width: number; height: number; sign: number };
+}
+
 interface HeroMoment { pose: HudHeroPose; tick: number }
 
 interface LinePoint { x: number; y: number }
 
 type Toward = NonNullable<HudBarSpec['toward']>;
 
-export type { ClipBoxProps, DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, PartProps, PicturePlateProps, Toward };
+export type { ClipBoxProps, DrawnPartProps, DrawnSurface, HeroMoment, HudDrawnNodeProps, LinePoint, MapInsideProps, PartProps, PicturePlateProps, Toward };

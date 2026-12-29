@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind types */
 import type { Paint, Value } from '../hud-value';
 
-type HudMapSight = 'around' | 'floor';
+type HudMapSight = 'around' | 'floor' | 'world';
 
 interface HudMapSpec {
   type: 'map';

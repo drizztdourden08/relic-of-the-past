@@ -6,7 +6,7 @@ import { pushItem } from './push-item';
 const reassertHostMenu = (): void => {
   wasmHostMenuSetTakeover(hostMenuState.wantedTakeover);
   wasmHostMenuShowPlayer(hostMenuState.wantedPlayer);
-  wasmHostMapSetWanted(hostMenuState.wantedMap);
+  wasmHostMapSetWanted(hostMenuState.wantedMaps);
   if (hostMenuState.wantedTakeover) pushItem(hostMenuState.wantedItem);
 };
 
