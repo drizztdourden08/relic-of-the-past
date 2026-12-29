@@ -863,8 +863,10 @@ void LinkHop_HoppingSouthOW() {  // 87894e
       link_z_coord = 0;
       Link_SplashUponLanding();
       // This is the place that caused the water walking bug after bonk, 
-      // player_near_pit_state was not reset.
-      if (player_near_pit_state)
+      // player_near_pit_state was not reset. A dash that ends beside the hole keeps it as well, so with
+      // the fix on, a landing in deep water never goes by the mark.
+      if (player_near_pit_state &&
+          !((enhanced_features1 & kFeatures1_WalkOnWaterPitStateFix) && link_is_in_deep_water))
         link_player_handler_state = kPlayerState_FallingIntoHole;
       if (link_player_handler_state != kPlayerState_Swimming &&
           link_player_handler_state != kPlayerState_FallingIntoHole && !link_is_in_deep_water)
