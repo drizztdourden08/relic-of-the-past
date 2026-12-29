@@ -1,15 +1,7 @@
 /* @layer shared-game @kind data */
-import { msg } from '@drizztdourden08/brock-core/i18n';
-import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { CopyMultiplier, CopyMultiplierSetting, DifficultySetting } from '../difficulty.type';
 
 const COPY_MULTIPLIERS: readonly CopyMultiplier[] = [1, 2, 3];
-
-const COPY_MULTIPLIER_LABELS: Readonly<Record<CopyMultiplier, Message>> = {
-  1: msg('randomizer-world:choice.normal'),
-  2: msg('randomizer-world:choice.double'),
-  3: msg('randomizer-world:choice.triple'),
-};
 
 const DEFAULT_COPY_MULTIPLIER: CopyMultiplier = 1;
 
@@ -37,7 +29,6 @@ const DEFAULT_DIFFICULTY: DifficultySetting = {
 
 export {
   COPY_MULTIPLIERS,
-  COPY_MULTIPLIER_LABELS,
   DEFAULT_COPY_MULTIPLIER,
   DEFAULT_DIFFICULTY,
   DEFAULT_HEART_CAP,
