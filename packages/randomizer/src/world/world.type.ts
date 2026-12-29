@@ -6,7 +6,7 @@ import type { CheckId, RegionId } from '@rotp/game-data';
 import type { WorldDungeon, WorldEvent, WorldLocation, Region } from './region.type';
 import type { ItemKey } from './item-ids';
 import type { LocationKey } from './location-key.type';
-import type { MedallionId } from './item-groups';
+import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
 import type { DungeonItemSetting } from './dungeon-items/dungeon-item.type';
@@ -56,10 +56,7 @@ interface WorldOptions {
   dungeonItems?: DungeonItemSetting;
   accessibility?: AccessibilityMode;
   actTokens?: ReadonlySet<ActToken>;
-  medallions: {
-    mire: MedallionId;
-    turtleRock: MedallionId;
-  };
+  medallions: MedallionPair;
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

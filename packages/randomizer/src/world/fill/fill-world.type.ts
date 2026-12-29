@@ -2,7 +2,7 @@
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
-import type { MedallionId } from '../item-groups';
+import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
 import type { World } from '../world.type';
@@ -47,10 +47,7 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
-  medallions: {
-    mire: MedallionId;
-    turtleRock: MedallionId;
-  };
+  medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;
   pickFiller?: FillerPicker;

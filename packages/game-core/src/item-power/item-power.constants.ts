@@ -12,7 +12,7 @@ const ITEM_POWER_BIT = {
   hammerBreaksSeal: 512,
   wishPondPlan: 8192,
   fluteDigSpot: 131072,
-  diggingGame: 262144,
+  seedTables: 262144,
   telepathicHints: 1048576,
 } as const;
 

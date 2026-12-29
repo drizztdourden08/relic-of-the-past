@@ -7,6 +7,7 @@ import { armDungeonItemGrants } from '../dungeon-item-grants';
 import { applyGearIcons } from '../gear-icons';
 import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
+import { armMedallionGates } from '../medallion-gates';
 import { armTelepathicHints } from '../telepathic-hints';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
@@ -54,6 +55,7 @@ const armSessionFromPlacement = async (
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
   armDiggingGame(placement.diggingGame);
+  armMedallionGates(placement);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);

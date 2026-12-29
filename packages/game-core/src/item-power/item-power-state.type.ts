@@ -1,11 +1,13 @@
 /* @layer bridge-wasm @kind types */
+type SeedTable = 'digging-game' | 'medallions';
+
 interface ItemPowerState {
   settingsWord: number;
   wishPondPlanArmed: boolean;
   fluteDigSpotArmed: boolean;
-  diggingGameArmed: boolean;
+  seedTables: Set<SeedTable>;
   telepathicHintsArmed: boolean;
   gameplayBits: number;
 }
 
-export type { ItemPowerState };
+export type { ItemPowerState, SeedTable };

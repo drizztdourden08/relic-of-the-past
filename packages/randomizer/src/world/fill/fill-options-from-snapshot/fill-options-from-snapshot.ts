@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { VANILLA_MEDALLIONS } from '../../item-groups';
+import { medallionsOfSeed } from '../../medallions';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -13,7 +13,7 @@ const fillOptionsFromSnapshot = (
   deliverableNpcLocations: deliverable.npc ?? EMPTY_DELIVERABLE,
   deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
   deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
-  medallions: { ...VANILLA_MEDALLIONS },
+  medallions: medallionsOfSeed(seed, snapshot.values),
   ...pickers,
 });
 

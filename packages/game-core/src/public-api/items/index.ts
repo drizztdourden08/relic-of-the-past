@@ -11,6 +11,7 @@ export { ownedMax } from '../../gear-ownership/owned-max';
 export { itemPowerState } from '../../item-power/item-power-state';
 export { itemPowerWordOf } from '../../item-power/item-power-word-of';
 export { ITEM_POWER_BIT, ITEM_POWER_GATE_WORD } from '../../item-power/item-power.constants';
+export type { SeedTable } from '../../item-power/item-power-state.type';
 export { PlayerState, playerStates } from '../../player-state-rules';
 export { clearQuiverIcon } from '../../quiver-icon/clear-quiver-icon';
 export { QUIVER_ICON_MEMFS_PATH } from '../../quiver-icon/quiver-icon.constants';
