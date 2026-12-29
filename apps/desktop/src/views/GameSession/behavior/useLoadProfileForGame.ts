@@ -4,7 +4,7 @@ import { log } from '@app/log-bus';
 import { textOf } from '@app/shell/text-bridge';
 import { resetGame, setAutoSaveConfig } from '@app/game';
 import { serializeToIni } from '@rotp/game-core';
-import { experimentalFeaturesEnabled } from '@rotp/features';
+import { mayPlayOnline } from '@app/game/race/may-play-online';
 import { raceSettingsForStart, raceTamper, withRacePacks } from '@app/game/race';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
@@ -62,8 +62,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     resetSession();
 
     if (profile.randomizer) {
-      const experimental = experimentalFeaturesEnabled(settings);
-      setOnlineAllowed(experimental);
+      setOnlineAllowed(mayPlayOnline(settings, profile.race));
       onlineSlotName.current = profile.randomizer.slotName ?? DEFAULT_SLOT_NAME;
       const gate = await gateRandomizerBoot(profile.id, profile.randomizer);
       if (!gate.ok) {

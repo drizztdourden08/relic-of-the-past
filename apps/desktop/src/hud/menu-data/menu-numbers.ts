@@ -42,6 +42,8 @@ const menuNumbers = ({ game, cells }: MenuSource): HudMenuData['numbers'] => ({
   play_hours: Math.floor(game.playMinutes / MINUTES_PER_HOUR),
   play_minutes_rest: game.playMinutes % MINUTES_PER_HOUR,
   file_number: game.fileNumber,
+  race_place: game.race?.place ?? 0,
+  race_racers: game.race?.racers ?? 0,
   by_touch: flag(game.byTouch),
   action_slot: slotOf(game, 'roles', ACTION_ROLE),
   cancel_slot: slotOf(game, 'roles', CANCEL_ROLE),

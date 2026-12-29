@@ -14,6 +14,7 @@ interface ControlSettings {
   haptics: HapticSettings;
   hapticsEnabled: boolean;
   inputWhileUnfocused: boolean;
+  oppositeDirections: boolean;
   cheatsEnabled: boolean;
   vanillaSafe: boolean;
   touchControls: TouchControlsSettings;

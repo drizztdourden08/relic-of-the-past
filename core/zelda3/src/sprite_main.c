@@ -12398,6 +12398,10 @@ void Fireball_SpawnTrailGarnish(int k) {  // 89b020
   if ((k ^ frame_counter) & 3)
     return;
   int j = GarnishAlloc();
+  // With every slot taken the cartridge writes past the visible slots, so no trail is drawn. Here -1
+  // would hit the type of the last slot and leave a type that does not exist.
+  if (j < 0)
+    return;
   garnish_type[j] = 8;
   garnish_active = 8;
   garnish_countdown[j] = 11;
@@ -23539,6 +23543,9 @@ void Firesnake_SpawnFireball(int j) {  // 9ed239
   if ((j ^ frame_counter) & 7)
     return;
   int k = GarnishAlloc();
+  // No free slot, no trail: see Fireball_SpawnTrailGarnish.
+  if (k < 0)
+    return;
   garnish_type[k] = 1;
   garnish_active = 1;
   garnish_x_lo[k] = sprite_x_lo[j];

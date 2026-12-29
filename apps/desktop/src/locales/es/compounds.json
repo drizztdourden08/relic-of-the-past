@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Activado: las filas tras una puerta con llave esperan a las llaves que cuenta la lógica. Desactivado: toda puerta de llave pequeña se considera abierta",
   "tracker.panels.flat": "Sin agrupar (lista plana)",
   "tracker.panels.remove": "Quitar agrupación por {name}",
+  "tracker.place.count": "{done} de {total}",
   "tracker.search.active": "{count, plural, one {# filtro activo} other {# filtros activos}}",
   "tracker.search.filters": "Filtros y opciones de vista",
   "tracker.search.label": "Buscar checks",

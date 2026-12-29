@@ -2,7 +2,7 @@
   "name": "@rotp/build-code",
   "version": "0.0.0",
   "private": true,
-  "description": "The hash of the program files, the list of official builds and the answer to a server's build question.",
+  "description": "The hash of the program files and the list of official builds.",
   "type": "module",
   "sideEffects": false,
   "exports": {

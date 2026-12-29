@@ -1,15 +1,18 @@
 /* @layer renderer-app @kind logic */
 import { createBrowserSocket } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { ArchipelagoSocket } from '@drizztdourden08/brock-randomizer/archipelago';
+import { watchRaceRoom } from '@app/game/race-room/watch-race-room';
 import { watchServerItems } from '@app/game/randomizer-client/server-gifts';
 
 const rotpApSocket = (url: string): ArchipelagoSocket => {
   const socket = createBrowserSocket(url);
   const watch = watchServerItems();
+  const watchRace = watchRaceRoom(socket.send);
   return {
     ...socket,
     onMessage: (listener) => socket.onMessage((text) => {
       watch(text);
+      watchRace?.(text);
       listener(text);
     }),
   };

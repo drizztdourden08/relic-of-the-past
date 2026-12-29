@@ -19,10 +19,11 @@ const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
 
   const tabControl = useMemo(() => ({ tab: optionTab, setTab: setOptionTab }), [optionTab, setOptionTab]);
 
+  const creating = wizard.busy;
   const handleExit = useCallback(() => {
     joinAttempt.cancel();
-    onCancel();
-  }, [onCancel]);
+    if (!creating) onCancel();
+  }, [creating, onCancel]);
 
   return (
     <OptionTabContext.Provider value={tabControl}>

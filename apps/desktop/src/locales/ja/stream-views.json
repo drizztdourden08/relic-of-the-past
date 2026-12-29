@@ -24,6 +24,8 @@
   "timing.in-step": "音に合わせる",
   "timing.fastest": "最速",
   "timing.note": "音に合わせると、届くのが遅い音をページが待ちます。",
+  "priority.switch": "ページを開いている間は優先度を上げる",
+  "priority.note": "重いゲームの動作中も映像が安定します。最後のページを閉じると、優先度は通常に戻ります。",
   "pages-open": "{count, plural, =0 {開いているページはありません} other {#ページを表示中}}",
   "from.this-computer": "このコンピューター",
   "from.network": "ローカルネットワーク",

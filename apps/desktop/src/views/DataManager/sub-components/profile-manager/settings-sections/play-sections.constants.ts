@@ -2,6 +2,8 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DEFAULT_TURBO_SPEED, formatTurboSpeed } from '@rotp/game-core';
 import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog-speed';
+import { formatFlyingTileDesigns } from '@app/settings-controls/gameplay/format-flying-tile-designs';
+import { formatFlyingTilesMode } from '@app/settings-controls/gameplay/format-flying-tiles-mode';
 import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';
@@ -41,6 +43,9 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
     { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
     { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
+    { key: 'flyingTilesMode', label: msg('data-manager:settings-sections.label.flying-tiles-mode'), format: formatFlyingTilesMode },
+    { key: 'flyingTileDesign', label: msg('data-manager:settings-sections.label.flying-tile-design'), format: formatFlyingTileDesigns },
+    { key: 'flyingTileSet', label: msg('data-manager:settings-sections.label.flying-tile-set'), format: formatFlyingTileDesigns },
     { key: 'disableLowHealthBeep', label: msg('data-manager:settings-sections.label.disable-low-health-beep') },
     { key: 'skipIntroOnKeypress', label: msg('data-manager:settings-sections.label.skip-intro-on-keypress') },
     { key: 'showMaxItemsInYellow', label: msg('data-manager:settings-sections.label.show-max-items-in-yellow') },
@@ -56,6 +61,14 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'largeHylianGlyphs', label: msg('data-manager:settings-sections.label.large-hylian-glyphs') },
     { key: 'wantedSignName', label: msg('data-manager:settings-sections.label.wanted-sign-name') },
     { key: 'originalEasternSymbol', label: msg('data-manager:settings-sections.label.original-eastern-symbol') },
+    { key: 'japaneseBehaviour', label: msg('settings-gameplay:japanese-behaviour.label') },
+    { key: 'jaDashItems', label: msg('settings-gameplay:ja-dash-items.label') },
+    { key: 'jaSwimAnyone', label: msg('settings-gameplay:ja-swim-anyone.label') },
+    { key: 'jaMirrorBlocks', label: msg('settings-gameplay:ja-mirror-blocks.label') },
+    { key: 'jaSuperBunny', label: msg('settings-gameplay:ja-super-bunny.label') },
+    { key: 'jaScreenEdges', label: msg('settings-gameplay:ja-screen-edges.label') },
+    { key: 'jaFallTouch', label: msg('settings-gameplay:ja-fall-touch.label') },
+    { key: 'jaBombRecoil', label: msg('settings-gameplay:ja-bomb-recoil.label') },
     { key: 'miscBugFixes', label: msg('data-manager:settings-sections.label.misc-bug-fixes') },
     { key: 'gameChangingBugFixes', label: msg('data-manager:settings-sections.label.game-changing-bug-fixes') },
     { key: 'cancelBirdTravel', label: msg('data-manager:settings-sections.label.cancel-bird-travel') },

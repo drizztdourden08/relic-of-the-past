@@ -24,4 +24,4 @@ interface BoundField {
   write: (value: FieldValue) => OptionValues;
 }
 
-export type { BoundField, FieldCodec, FieldRow };
+export type { BoundField, FieldCodec };

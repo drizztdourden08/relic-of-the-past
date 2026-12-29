@@ -76,7 +76,6 @@ export type {
   OptionDef,
   OptionGroup,
   OptionGroupId,
-  OptionImplementation,
   OptionRange,
   OptionValue,
   RandomizerOptionsSnapshot,

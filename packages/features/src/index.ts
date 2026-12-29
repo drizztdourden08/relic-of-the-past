@@ -3,12 +3,21 @@ export { ONLINE_NOTICE_KINDS } from './archipelago/online-notice-settings/online
 export type { OnlineNoticeKind, OnlineNoticeSettingKey, OnlineNoticeSettings } from './archipelago/online-notice-settings/online-notice-settings.type';
 export { BUNDLE_FIXES } from './bundle-fixes.constants';
 export { CUT_CONTENT_KEYS } from './cut-content/cut-content-keys.constants';
+export { ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from './original-quirks/original-quirk-keys.constants';
 export { CHEAT_ACTIONS, DEFAULT_FUNCTION_MAPPINGS, FUNCTION_ACTION_LABELS, SHORTCUT_ACTIONS } from './controls/functions/functions.constants';
 export type { FunctionAction, FunctionMapping } from './controls/functions/functions.type';
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
 export { FEATURES } from './feature-registry/features.constants';
 export type { GbaDifference, GbaGroup, GbaStatus } from './gba-difference.type';
 export { GBA_DIFFERENCES } from './gba-differences.constants';
+export { FLYING_TILE_DESIGNS } from './flying-tiles/flying-tile-designs.constants';
+export { flyingTileDesignsOn } from './flying-tiles/flying-tile-designs-on';
+export { FLYING_TILES_DEFAULTS } from './flying-tiles/flying-tiles.constants';
+export type { FlyingTileDesign, FlyingTileDesignId, FlyingTilesLevel, FlyingTilesMode, FlyingTilesSettings } from './flying-tiles/flying-tiles.type';
+export { drawingOf } from './flying-tiles/layout/drawing-of';
+export { drawnTiles } from './flying-tiles/layout/drawn-tiles';
+export { DRAW_STEPS } from './flying-tiles/layout/layout.constants';
+export { risingTiles } from './flying-tiles/layout/rising-tiles';
 export { controlSchemeOf } from './hud-style/control-scheme-of';
 export { hostDrawnHud } from './hud-style/host-drawn-hud';
 export { tallHud } from './hud-style/tall-hud';
@@ -43,4 +52,6 @@ export type {
 export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
+export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';
+export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';
