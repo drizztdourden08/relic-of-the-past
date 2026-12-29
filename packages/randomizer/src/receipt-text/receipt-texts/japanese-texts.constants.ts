@@ -35,10 +35,10 @@ const JAPANESE_TEXTS: TranslatedTexts = {
   flavours: JAPANESE_FLAVOURS,
   capacity: {
     climb: {
-      explosives: '[バクダンようりょう]が {tiers} 上がった。 {from} > {to}',
-      projectiles: '[矢ようりょう]が {tiers} 上がった。 {from} > {to}',
-      meter: '[魔力ようりょう]が {tiers} 上がった。 {from} > {to}',
-      wallet: '[さいふ]が {tiers} 大きく なった。 {from} > {to}ルピー',
+      explosives: '[バクダン]を もっと 持てる。 {from} > {to}こ',
+      projectiles: '[矢]を もっと 持てる。 {from} > {to}本',
+      meter: '[魔力]が 長もちする。 {from} > {to}',
+      wallet: '[さいふ]に もっと 入る。 {from} > {to}ルピー',
     },
     tiers: { other: '{count}だんかい' },
     atCeiling: '{climb} これで 最大だ。',
@@ -115,6 +115,7 @@ const JAPANESE_TEXTS: TranslatedTexts = {
     closingMore: 'まだ 何か あります。',
     closingLast: 'もう 何も ありません。',
     yes: '投げる',
+    show: '見せる',
     no: 'やめておく',
   },
   names: {

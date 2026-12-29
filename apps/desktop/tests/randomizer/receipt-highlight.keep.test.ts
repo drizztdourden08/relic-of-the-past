@@ -86,7 +86,7 @@ describe('widths ignore the markup', { tags: ['critical'] }, () => {
         expect(rows.map(stripHighlight).join(' ')).toBe(stripHighlight(text));
       }
     }
-    expect(wrapRows('Your wallet stretches 1 tier. 0 > 99 rupees', US.alphabet, WIDTHS).map(stripHighlight))
+    expect(wrapRows('Your wallet holds more now. 0 > 99 rupees', US.alphabet, WIDTHS).map(stripHighlight))
       .toContainEqual(expect.stringContaining('0 > 99'));
   });
 });
@@ -118,10 +118,10 @@ describe('every composer marks the item and the player', { tags: ['critical'] },
 
   it('a capacity page takes the verb that agrees with its family label', () => {
     const read = (line: ReceiptLine): string => stripHighlight(required(candidatesOf(line)[0], 'first candidate'));
-    expect(read(renderCapacityStep('projectiles', 1, 3, 8))).toMatch(/^Your arrows fill out 2 tiers\./);
-    expect(read(renderCapacityStep('explosives', 1, 2, 8))).toMatch(/^Your bomb bag swells 1 tier\./);
-    expect(read(renderCapacityStep('meter', 1, 2, 3))).toMatch(/^Your magic meter deepens 1 tier\./);
-    expect(read(renderCapacityStep('wallet', 0, 1, 100))).toMatch(/^Your wallet stretches 1 tier\./);
+    expect(read(renderCapacityStep('projectiles', 1, 3, 8))).toMatch(/^Your quiver holds more now\./);
+    expect(read(renderCapacityStep('explosives', 1, 2, 8))).toMatch(/^Your bomb bag holds more now\./);
+    expect(read(renderCapacityStep('meter', 1, 2, 3))).toMatch(/^Your magic meter goes deeper now\./);
+    expect(read(renderCapacityStep('wallet', 0, 1, 100))).toMatch(/^Your wallet holds more now\./);
   });
 });
 

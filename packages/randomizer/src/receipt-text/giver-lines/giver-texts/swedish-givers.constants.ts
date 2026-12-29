@@ -5,7 +5,7 @@ const SWEDISH_GIVERS: GiverTexts = {
   uncle: [
     ['Uhh... Jag ville inte blanda in dig... Jag sa ju att du skulle stanna hemma...'],
     ['Ta det här och lyssna: {item}.', '{item}. Ta det och lyssna.'],
-    ['Ett svärd kan samla kraft: håll in B-knappen och släpp den sedan.'],
+    ['Ett svärd kan samla kraft: håll kvar slaget och släpp det sedan.'],
     ['Du klarar det! Rädda Prinsessan... Zelda är din... ...'],
   ],
   zoraGreets: {

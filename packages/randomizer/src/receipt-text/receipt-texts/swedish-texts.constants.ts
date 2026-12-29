@@ -67,10 +67,10 @@ const SWEDISH_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Din [bombkapacitet] ökar {tiers}. {from} > {to}',
-      projectiles: 'Din [pilkapacitet] ökar {tiers}. {from} > {to}',
-      meter: 'Din [magikapacitet] ökar {tiers}. {from} > {to}',
-      wallet: 'Din [plånbok] växer {tiers}. {from} > {to} rupier',
+      explosives: 'Din [bombväska] rymmer mer nu. {from} > {to} bomber',
+      projectiles: 'Ditt [koger] rymmer mer nu. {from} > {to} pilar',
+      meter: 'Din [magi] räcker längre nu. {from} > {to}',
+      wallet: 'Din [plånbok] rymmer mer nu. {from} > {to} rupier',
     },
     tiers: { other: '{count} steg' },
     atCeiling: '{climb}. Det är det högsta.',
@@ -143,6 +143,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
     closingMore: 'Vattnet gömmer mer.',
     closingLast: 'Nu är vattnet tomt.',
     yes: 'Kasta i',
+    show: 'Visa',
     no: 'Inte nu',
   },
   names: {

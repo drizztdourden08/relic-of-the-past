@@ -65,10 +65,10 @@ const ENGLISH_TEXTS: ReceiptTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Your [bomb bag] swells {tiers}. {from} > {to}',
-      projectiles: 'Your [arrows] fill out {tiers}. {from} > {to}',
-      meter: 'Your [magic meter] deepens {tiers}. {from} > {to}',
-      wallet: 'Your [wallet] stretches {tiers}. {from} > {to} rupees',
+      explosives: 'Your [bomb bag] holds more now. {from} > {to} bombs',
+      projectiles: 'Your [quiver] holds more now. {from} > {to} arrows',
+      meter: 'Your [magic meter] goes deeper now. {from} > {to}',
+      wallet: 'Your [wallet] holds more now. {from} > {to} rupees',
     },
     tiers: { one: '{count} tier', other: '{count} tiers' },
     atCeiling: '{climb}. That is the ceiling.',
@@ -119,7 +119,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     itemAsk: [
       'The water holds a gift for you. Show it the {item} first. It goes straight back.',
       'The water holds a gift for you. Show it the {item} first.',
-      'Show me the {item}. Throw it in, and I will give it back.',
+      'Show me the {item}, and I will give it back.',
       'Show me the {item}.',
       'The {item}.',
     ],
@@ -144,6 +144,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     closingMore: 'The water holds more.',
     closingLast: 'The water is empty now.',
     yes: 'Throw {it} in',
+    show: 'Show it',
     no: 'Not now',
   },
 };

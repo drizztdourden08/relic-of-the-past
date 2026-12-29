@@ -25,7 +25,7 @@ const renderReceiptMessage = (params: ReceiptMessageParams): ReceiptLine => {
       return renderProgressive(itemClass.slot, voice);
     case 'junk':
     case 'money':
-      return renderJunk(itemClass.kind, itemName, voice);
+      return renderJunk(itemName, voice, itemClass.kind);
     case 'capacity':
     case 'capacity-progressive':
     case 'dungeon-item':

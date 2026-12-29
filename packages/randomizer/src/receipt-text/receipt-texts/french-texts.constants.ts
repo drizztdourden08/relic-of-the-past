@@ -67,10 +67,10 @@ const FRENCH_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Ta [capacité de bombes] gagne {tiers}. {from} > {to}',
-      projectiles: 'Ta [capacité de flèches] gagne {tiers}. {from} > {to}',
-      meter: 'Ta [capacité de magie] gagne {tiers}. {from} > {to}',
-      wallet: 'Ta [bourse] gagne {tiers}. {from} > {to} rubis',
+      explosives: 'Ton [sac de bombes] contient plus. {from} > {to} bombes',
+      projectiles: 'Ton [carquois] contient plus. {from} > {to} flèches',
+      meter: 'Ta [magie] dure plus longtemps. {from} > {to}',
+      wallet: 'Ta [bourse] contient plus. {from} > {to} rubis',
     },
     tiers: { one: '{count} palier', other: '{count} paliers' },
     atCeiling: '{climb}. C\'est le maximum.',
@@ -143,6 +143,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     closingMore: 'L\'eau en garde encore.',
     closingLast: 'L\'eau est vide maintenant.',
     yes: 'Jeter',
+    show: 'Montrer',
     no: 'Pas maintenant',
   },
   names: {

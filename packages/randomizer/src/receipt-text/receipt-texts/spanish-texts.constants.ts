@@ -68,10 +68,10 @@ const SPANISH_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Tu [capacidad de bombas] sube {tiers}. {from} > {to}',
-      projectiles: 'Tu [capacidad de flechas] sube {tiers}. {from} > {to}',
-      meter: 'Tu [capacidad de magia] sube {tiers}. {from} > {to}',
-      wallet: 'Tu [cartera] crece {tiers}. {from} > {to} rupias',
+      explosives: 'En tu [bolsa de bombas] cabe más. {from} > {to} bombas',
+      projectiles: 'En tu [carcaj] cabe más. {from} > {to} flechas',
+      meter: 'Tu [magia] dura más ahora. {from} > {to}',
+      wallet: 'En tu [cartera] cabe más. {from} > {to} rupias',
     },
     tiers: { one: '{count} escalón', other: '{count} escalones' },
     atCeiling: '{climb}. Es el máximo.',
@@ -145,6 +145,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     closingMore: 'El agua guarda más.',
     closingLast: 'El agua ya está vacía.',
     yes: 'Lanzar',
+    show: 'Enseñar',
     no: 'Ahora no',
   },
   names: {

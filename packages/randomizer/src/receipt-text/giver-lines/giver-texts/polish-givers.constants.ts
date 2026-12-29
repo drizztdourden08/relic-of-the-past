@@ -5,7 +5,7 @@ const POLISH_GIVERS: GiverTexts = {
   uncle: [
     ['Ach... Nie chciałem cię w to mieszać... Miałeś zostać w domu...'],
     ['Weź to i słuchaj: {item}.', '{item}. Weź i słuchaj.'],
-    ['W mieczu możesz skupić siłę: przytrzymaj przycisk B, a potem go puść.'],
+    ['W mieczu możesz skupić siłę: przytrzymaj cios, a potem go puść.'],
     ['Dasz radę! Uratuj Księżniczkę... Zelda jest twoją... ...'],
   ],
   zoraGreets: {

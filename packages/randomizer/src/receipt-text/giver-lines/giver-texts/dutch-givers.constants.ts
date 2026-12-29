@@ -5,7 +5,7 @@ const DUTCH_GIVERS: GiverTexts = {
   uncle: [
     ['Uhh... Ik wilde jou hier niet bij hebben... Je moest toch thuisblijven...'],
     ['Pak dit en luister: {item}.', '{item}. Pak het en luister.'],
-    ['Een zwaard kan kracht verzamelen: houd de B-knop vast en laat dan los.'],
+    ['Een zwaard kan kracht verzamelen: houd de slag vast en laat dan los.'],
     ['Je kunt het! Red de Prinses... Zelda is jouw... ...'],
   ],
   zoraGreets: {

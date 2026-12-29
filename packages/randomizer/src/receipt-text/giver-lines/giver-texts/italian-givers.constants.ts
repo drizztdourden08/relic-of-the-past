@@ -5,7 +5,7 @@ const ITALIAN_GIVERS: GiverTexts = {
   uncle: [
     ['Ahh... Non volevo coinvolgerti... Ti avevo detto di restare a casa...'],
     ['Prendi questo e ascolta: {item}.', '{item}. Prendi e ascolta.'],
-    ['La spada può concentrare la forza: tieni premuto il tasto B e poi lascialo.'],
+    ['La spada può concentrare la forza: trattieni il colpo e poi lascialo andare.'],
     ['Puoi farcela! Salva la Principessa... Zelda è la tua... ...'],
   ],
   zoraGreets: {

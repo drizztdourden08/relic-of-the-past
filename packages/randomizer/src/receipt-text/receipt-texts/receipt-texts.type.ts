@@ -92,6 +92,7 @@ interface DemandTexts {
   closingMore: string;
   closingLast: string;
   yes: string;
+  show: string;
   no: string;
 }
 

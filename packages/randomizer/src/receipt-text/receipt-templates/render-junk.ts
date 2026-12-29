@@ -3,7 +3,7 @@ import { primary } from '../highlight-markup/primary';
 import { ENGLISH_VOICE, fillLine, itemText } from '../receipt-voice';
 import type { ReceiptVoice } from '../receipt-voice';
 
-const renderJunk = (kind: 'junk' | 'money', item: string, voice: ReceiptVoice = ENGLISH_VOICE): string =>
+const renderJunk = (item: string, voice: ReceiptVoice = ENGLISH_VOICE, kind: 'junk' | 'money' = 'junk'): string =>
   fillLine(voice.texts.arrivals[kind], { item: primary(itemText(item, voice)) }, voice);
 
 export { renderJunk };
