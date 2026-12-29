@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Ce serveur ne sait pas encore héberger de courses.",
   "failure.rate-limited": "Trop d'essais. Attendez un moment.",
   "failure.refused": "L'hôte ne vous a pas laissé entrer.",
+  "failure.setup-refused": "Le serveur connaît ce jeu dans une autre version et refuse la course.",
   "failure.no-host-key": "Cet appareil n'a pas la clé d'hôte de ce salon. Recréez la course.",
   "end.ended": "Course terminée",
   "chip.race-ended": "Terminée par l'hôte",

@@ -23,6 +23,9 @@ reproducibly (the same inputs give the same bytes). It writes to `build/archipel
 its `file`, `sha256`, `size` and the name of its `.sigstore.json` signature bundle). The app build
 runs it first and ships the folder in `resources/archipelago`. Archipelago loads a world by its
 folder name, so a build saved for a host is named `relic_of_the_past.apworld`.
+The same build writes `archipelia.world.json`, the Archipelia world: it tells an Archipelia server how
+the game races, and names this apworld by folder and version for the options
+(`packages/race-lobby/src/world/`).
 The data folder, the manifest and the build output are generated and gitignored.
 
 ## Where each value comes from

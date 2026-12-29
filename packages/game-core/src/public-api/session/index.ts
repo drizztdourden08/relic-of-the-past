@@ -49,3 +49,17 @@ export { loadGlueScript } from '../../wasm-warmup/load-glue-script';
 export { warmupState } from '../../wasm-warmup/warmup-state';
 export type { ByteProgress, WarmPhase, WarmReport } from '../../wasm-warmup/wasm-warmup.type';
 export { wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResync, wasmSetRunClock } from '../../wasm-bridge';
+export { readWorldMap } from '../../world-map';
+export type { WorldMapPicture, WorldMapSide } from '../../world-map';
+export { createWorldMapPainter } from '../../world-map-painter';
+export { createPlainWater, createWaterEffect } from '../../world-map-water';
+export type { WaterEffect } from '../../world-map-water';
+export {
+  decodeWorldMapFacts, wasmGetWorldMapFacts, wasmHostBirdAsked, wasmHostBirdChoose, wasmHostBirdSetWanted,
+} from '../../bridge/world-map';
+export type { OutdoorPlace, StoryMark, WorldMapFacts } from '../../bridge/world-map';
+export { heroHeadPicture, readWorldSigns } from '../../world-map-signs';
+export type { SignPicture, WorldSignName, WorldSigns } from '../../world-map-signs';
+export type {
+  WorldMapEffect, WorldMapEffectInput, WorldMapFrame, WorldMapPainter, WorldMapPainterOptions, WorldMapQuality, WorldMapSight,
+} from '../../world-map-painter';

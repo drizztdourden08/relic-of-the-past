@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "このサーバーはまだレースに対応していません。",
   "failure.rate-limited": "回数が多すぎます。少し待ってください。",
   "failure.refused": "ホストが参加を認めませんでした。",
+  "failure.setup-refused": "サーバーのこのゲームの情報は別のバージョンのため、レースを開けません。",
   "failure.no-host-key": "この端末にはロビーのホスト用の鍵がありません。レースを作り直してください。",
   "end.ended": "レース終了",
   "chip.race-ended": "ホストが終了",

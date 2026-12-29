@@ -6512,6 +6512,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.view': Record<never, never>;
     'hud:schema.map.view.around': Record<never, never>;
     'hud:schema.map.view.floor': Record<never, never>;
+    'hud:schema.map.view.world': Record<never, never>;
     'hud:schema.map.reach': Record<never, never>;
     'hud:schema.map.reach.note': Record<never, never>;
     'hud:schema.map.sign': Record<never, never>;
@@ -6557,6 +6558,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.stairs-up.note': Record<never, never>;
     'hud:variable.stairs-down.note': Record<never, never>;
     'hud:variable.map-ready.note': Record<never, never>;
+    'hud:variable.world-ready.note': Record<never, never>;
     'hud:variable.map-x.note': Record<never, never>;
     'hud:variable.map-y.note': Record<never, never>;
     'hud:variable.map-width.note': Record<never, never>;
@@ -7848,6 +7850,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:failure.protocol-unsupported': Record<never, never>;
     'race-lobby:failure.rate-limited': Record<never, never>;
     'race-lobby:failure.refused': Record<never, never>;
+    'race-lobby:failure.setup-refused': Record<never, never>;
     'race-lobby:failure.no-host-key': Record<never, never>;
     'race-lobby:end.ended': Record<never, never>;
     'race-lobby:chip.race-ended': Record<never, never>;
@@ -11297,6 +11300,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.miscBugFixes': Record<never, never>;
     'search-words:setting.gameChangingBugFixes': Record<never, never>;
     'search-words:setting.hudMaps': Record<never, never>;
+    'search-words:setting.worldMapWater': Record<never, never>;
+    'search-words:setting.worldMapClouds': Record<never, never>;
     'search-words:setting.minimap': Record<never, never>;
     'search-words:setting.minimapShape': Record<never, never>;
     'search-words:setting.minimapCorner': Record<never, never>;
@@ -11863,6 +11868,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:section.hud-maps.title': Record<never, never>;
     'settings-hud:hud-maps.label': Record<never, never>;
     'settings-hud:hud-maps.description': Record<never, never>;
+    'settings-hud:world-map-water.label': Record<never, never>;
+    'settings-hud:world-map-water.description': Record<never, never>;
+    'settings-hud:world-map-clouds.label': Record<never, never>;
+    'settings-hud:world-map-clouds.description': Record<never, never>;
     'settings-hud:option.maps.hud.label': Record<never, never>;
     'settings-hud:option.maps.original.label': Record<never, never>;
     'settings-hud:minimap.label': Record<never, never>;

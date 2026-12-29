@@ -20,6 +20,9 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   pauseWords: true,
   minimap: USUAL_MINIMAP,
   hasOwnMaps: false,
+  movesMapWater: true,
+  hidesUnseenMap: false,
+  mapPins: [],
   setHudSettings: (patch) => set(patch),
 }));
 

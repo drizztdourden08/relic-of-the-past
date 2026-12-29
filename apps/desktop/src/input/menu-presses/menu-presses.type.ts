@@ -13,4 +13,13 @@ interface MenuControl extends MenuTap {
 
 type MenuTapListener = (tap: MenuTap) => void;
 
-export type { MenuControl, MenuTap, MenuTapListener };
+type MenuHeldListener = (presses: readonly HudMenuPress[]) => void;
+
+interface MenuReaderInput {
+  onTap: MenuTapListener;
+  onHeld?: MenuHeldListener;
+  onTilt?: (tilt: number) => void;
+  roleButtons?: boolean;
+}
+
+export type { MenuControl, MenuHeldListener, MenuReaderInput, MenuTap, MenuTapListener };

@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "This server cannot host races yet.",
   "failure.rate-limited": "Too many tries. Wait a moment.",
   "failure.refused": "The host did not let you in.",
+  "failure.setup-refused": "The server knows this game in another version and refuses the race.",
   "failure.no-host-key": "This computer has no host key for this lobby. Make the race again.",
   "end.ended": "Race ended",
   "chip.race-ended": "Ended by the host",
