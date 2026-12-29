@@ -4,6 +4,7 @@ import { ModuleStep } from '../ModuleStep';
 import { ProfileStep } from '../ProfileStep';
 import { RANDOMIZER_STEP_ID } from '@drizztdourden08/brock-randomizer/renderer';
 import { PlayStep } from '../PlayStep';
+import { RaceOthersStep } from '../RaceOthersStep';
 import { RaceRulesStep } from '../RaceRulesStep';
 import { ReviewStep } from '../ReviewStep';
 import { TimerStep } from '../TimerStep';
@@ -20,6 +21,8 @@ const StepBody = (props: StepBodyProps) => {
       return <TimerStep values={values} update={update} />;
     case STEP_IDS.race:
       return <RaceRulesStep values={values} update={update} languages={languages} msuPacks={msuPacks} />;
+    case STEP_IDS.others:
+      return <RaceOthersStep values={values} update={update} />;
     case RANDOMIZER_STEP_ID:
       return <PlayStep values={values} update={update} />;
     case STEP_IDS.review:

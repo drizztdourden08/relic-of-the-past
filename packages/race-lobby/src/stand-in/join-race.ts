@@ -1,16 +1,16 @@
 /* @layer packages @kind logic */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { RACE_LOBBY_AT_START } from '../port/race-lobby-at-start.constants';
 import type { RaceJoinConfig, RaceJoinDeps, RaceSession } from '../port/race-session.type';
 import { emit } from './emit';
 import { helloOf } from './hello-of';
 import { route } from './route';
 import { send } from './send';
-import { STATE_AT_START } from './stand-in.constants';
 import type { OpenWire, StandInCtx } from './stand-in.type';
 import { hostToolsOf, report, reportsOf } from './tools-of';
 
 const contextOf = (config: RaceJoinConfig, deps: RaceJoinDeps): StandInCtx => ({
-  config, deps, wire: null, state: { ...STATE_AT_START, token: config.token ?? null }, listeners: new Set(), seq: 1, counter: 0, nonce: null,
+  config, deps, wire: null, state: { ...RACE_LOBBY_AT_START, token: config.token ?? null }, listeners: new Set(), seq: 1, counter: 0, nonce: null,
   tail: Promise.resolve(), chunkBytes: 0, bestTrip: Number.POSITIVE_INFINITY, downloads: new Map(),
 });
 

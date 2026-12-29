@@ -2,11 +2,12 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta } from '@drizztdourden08/brock-react';
 import { isRaceProfile } from '@app/shell/show-rules';
+import { RaceLobby } from '@app/views/RaceLobby';
 import { RaceMenuPage } from '@app/views/RaceMenuPage';
 
 const meta: ScreenMeta = { title: msg('race:title'), icon: 'flag', when: isRaceProfile, keywords: ['race', 'clock', 'forfeit', 'rules', 'race code'] };
 
-const RaceCard = () => <RaceMenuPage />;
+const RaceCard = () => <RaceMenuPage players={<RaceLobby />} />;
 
 export default RaceCard;
 export { meta };

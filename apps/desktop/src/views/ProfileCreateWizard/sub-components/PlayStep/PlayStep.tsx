@@ -5,6 +5,7 @@ import { RACE_NAME_LENGTH } from '@rotp/run-record';
 import { wizardFactsOf } from '@app/randomizer/wizard/wizard-facts-of';
 import { play } from '../../behavior/play';
 import { itemOptions, playOptions } from './PlayStep.constants';
+import { RaceCompany } from './sub-components/RaceCompany';
 import type { PlayItems, PlayKind, PlayStepProps } from './PlayStep.type';
 
 const PlayStep = ({ values, update }: PlayStepProps) => {
@@ -14,6 +15,7 @@ const PlayStep = ({ values, update }: PlayStepProps) => {
   const { enabled, seed } = wizardFactsOf(values);
   const kind = play.kindOf(values);
   const isOnline = kind === 'online' || kind === 'archipelia';
+  const role = play.roleOf(values);
 
   const handleKind = (next: PlayKind): void => {
     const online = next === 'online' || next === 'archipelia';
@@ -27,20 +29,21 @@ const PlayStep = ({ values, update }: PlayStepProps) => {
   return (
     <Stack gap="md">
       <SegmentedControl label={t('race:wizard.step.play')} description={t(`race:play.${kind}.description`)} value={kind} options={playOptions(t, experimental)} onChange={handleKind} />
-      {!isOnline && (
-        <SegmentedControl label={t('race:items.label')} value={enabled ? 'randomizer' : 'original'} options={itemOptions(t)} onChange={handleItems} />
+      {kind === 'race' && <RaceCompany values={values} update={update} />}
+      {!isOnline && role !== 'guest' && (
+        <SegmentedControl label={t('race:items.label')} value={enabled ? 'randomizer' : 'original'} options={itemOptions(t, role === 'host')} onChange={handleItems} />
       )}
       {enabled && kind !== 'race' && (
         <Field label={t('randomizer:wizard.seedLabel')}>
           <TextInput type="text" placeholder={t('randomizer:wizard.seedPlaceholder')} value={seed} onChange={(e) => update(play.formPatch(values, { seed: e.target.value }))} />
         </Field>
       )}
-      {kind === 'race' && (
+      {kind === 'race' && role !== 'guest' && (
         <Field label={t('race:name.label')}>
           <TextInput type="text" maxLength={RACE_NAME_LENGTH} placeholder={values.name.trim() || t('race:name.placeholder')} value={race.name} onChange={(e) => update({ race: { ...race, name: e.target.value } })} />
         </Field>
       )}
-      {kind === 'race' && enabled && <Text variant="caption" tone="faint">{t('race:seed.note')}</Text>}
+      {kind === 'race' && enabled && role !== 'guest' && <Text variant="caption" tone="faint">{t('race:seed.note')}</Text>}
     </Stack>
   );
 };

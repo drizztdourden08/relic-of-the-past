@@ -6,15 +6,18 @@ const chosenPacks = ({ namePacks, spritePacks }: Pick<Profile, 'namePacks' | 'sp
   ...(spritePacks?.length ? { spritePacks } : {}),
 });
 
+const raceOf = ({ race, raceLobby }: Pick<Profile, 'race' | 'raceLobby'>): Pick<Profile, 'race' | 'raceLobby'> =>
+  (race === undefined ? {} : { race, ...(raceLobby === undefined ? {} : { raceLobby }) });
+
 const rotpProfileHooks: ProfileStoreHooks = {
-  build: ({ romFile, language, msuPack, namePacks, spritePacks, randomizer, race }) => {
+  build: ({ romFile, language, msuPack, namePacks, spritePacks, randomizer, race, raceLobby }) => {
     if (randomizer) randomizer.romFile = romFile ?? '';
     return {
       romFile: romFile ?? '',
       ...(language ? { language } : {}),
       ...(msuPack ? { msuPack } : {}),
       ...chosenPacks({ namePacks, spritePacks }),
-      ...(race ? { race } : {}),
+      ...raceOf({ race, raceLobby }),
     };
   },
   patchable: ['language', 'msuPack', 'namePacks', 'spritePacks'],

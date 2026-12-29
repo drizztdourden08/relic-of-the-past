@@ -2,13 +2,11 @@
 import type { RaceReport } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { RaceHostTools, RaceReports } from '../port/race-session.type';
 import { sendSigned } from './send';
-import type { SignedMessage, StandInCtx } from './stand-in.type';
-
-type Fields = RaceReport extends infer R ? R extends RaceReport ? Omit<R, 'type' | 'at' | 'counter' | 'sig' | 'seq'> : never : never;
+import type { ReportFields, SignedMessage, StandInCtx } from './stand-in.type';
 
 const serverNow = (ctx: StandInCtx): number => Math.round(Date.now() + (ctx.state.clock?.offset ?? 0));
 
-const report = (ctx: StandInCtx, fields: Fields): boolean =>
+const report = (ctx: StandInCtx, fields: ReportFields): boolean =>
   sendSigned(ctx, { type: 'race.report', at: serverNow(ctx), ...fields } as RaceReport);
 
 const asHost = (ctx: StandInCtx, message: SignedMessage): boolean => ctx.state.isHost && sendSigned(ctx, message);

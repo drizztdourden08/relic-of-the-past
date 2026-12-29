@@ -25,4 +25,8 @@ const startRace = (): void => {
   runJobNow((at) => startRaceAt(at + RACE_COUNTDOWN_MS));
 };
 
-export { startRace };
+const startRaceFrom = (startsAt: number): void => {
+  runJobNow(() => startRaceAt(Math.round(startsAt)));
+};
+
+export { startRace, startRaceFrom };

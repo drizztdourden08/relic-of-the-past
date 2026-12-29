@@ -13,5 +13,6 @@ export type {
   RaceHostTools, RaceJoinConfig, RaceJoinDeps, RaceLobbyState, RaceProblem, RaceReports, RaceSession, RaceSetupCheck, RaceSigner,
 } from './port/race-session.type';
 export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult } from './port/race-lobby-port.type';
+export { RACE_LOBBY_AT_START } from './port/race-lobby-at-start.constants';
 export { createStandIn } from './stand-in/create-stand-in';
 export type { OpenWire, Wire, WireEvents } from './stand-in/stand-in.type';

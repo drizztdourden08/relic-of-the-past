@@ -1,5 +1,5 @@
 /* @layer packages @kind logic */
-import type { PlayStateMember, StandingRow } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayStateMember, ResultRow, StandingRow } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { PlacesInput, RacePlace } from './race-places.type';
 import { STATE_ORDER } from './race-places.constants';
 
@@ -38,10 +38,19 @@ const withPlaces = (sorted: readonly RacePlace[]): RacePlace[] => sorted.map((ro
   return { ...row, place: (first === -1 ? index : first) + 1 };
 });
 
-const racePlacesOf = ({ members, rows, me }: PlacesInput): RacePlace[] => {
+const endedPlaces = (results: readonly ResultRow[], placeOf: (row: StandingRow) => RacePlace): RacePlace[] => results
+  .filter(({ state }) => state !== 'removed')
+  .map((row) => {
+    const isOver = row.state === 'finished' || row.state === 'forfeit';
+    return { ...placeOf(row), place: row.place, state: isOver ? row.state : 'unfinished' as const };
+  });
+
+const racePlacesOf = ({ members, rows, results, me }: PlacesInput): RacePlace[] => {
   const byId = new Map(members.map((member) => [member.id, member]));
+  const placeOf = (row: StandingRow): RacePlace => placeless(row, byId.get(row.member), me);
+  if (results !== null) return endedPlaces(results, placeOf);
   const seen = new Set(rows.map(({ member }) => member));
-  const shown = rows.map((row) => placeless(row, byId.get(row.member), me));
+  const shown = rows.filter(({ state }) => state !== 'removed').map(placeOf);
   const others = members.filter(({ id, admission }) => !seen.has(id) && admission !== 'removed').map((member) => unseen(member, me));
   return withPlaces([...shown, ...others].sort(ahead));
 };

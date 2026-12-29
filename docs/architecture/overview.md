@@ -48,7 +48,7 @@ few subpaths a package exports (`@rotp/build-code/node`, `@rotp/asset-extraction
 ## Dependency invariants
 
 1. Apps depend on packages, packages on lower packages, and nothing depends on an app.
-   The package order is asset-extraction, run-record, build-code, game-data, hub-contracts, features,
+   The package order is asset-extraction, run-record, build-code, race-lobby, game-data, hub-contracts, features,
    input-mapping, game-core, roms, languages, msu, hud, packs, randomizer, navigation,
    hub-server, hub-client, design.
 2. Domain packages hold no React and no Electron. React that two apps share lives in

@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind types */
 import type { RaceSetup } from '@rotp/run-record';
+import type { ProfileRaceLobby } from '@app/profiles/types';
 import type { ProfileCreateExtension, ProfileExtension, ProfilePatchExtension } from '@drizztdourden08/brock-core/augment';
 
 declare module '@drizztdourden08/brock-core/augment' {
@@ -10,6 +11,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     namePacks?: string[];
     spritePacks?: string[];
     race?: RaceSetup;
+    raceLobby?: ProfileRaceLobby;
   }
   interface ProfileCreateExtension {
     romFile?: string;
@@ -18,6 +20,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     namePacks?: string[];
     spritePacks?: string[];
     race?: RaceSetup;
+    raceLobby?: ProfileRaceLobby;
   }
   interface ProfilePatchExtension {
     language?: string | null;
