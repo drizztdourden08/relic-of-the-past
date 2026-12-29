@@ -44,6 +44,7 @@ interface PathLeg {
   lock: RouteLock | null;
   jumps: readonly number[];
   end: PathEnd;
+  atDoor: boolean;
   walk: number | null;
   screens: number;
   isDark: boolean;

@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { legMarks } from '@rotp/navigation';
 import type { AtlasGraph, Possessions, Route, RouteLeg } from '@rotp/navigation';
-import { DOOR_KINDS } from './path-guide.constants';
+import { DOOR_KINDS, DOOR_NEED } from './path-guide.constants';
 import type { PathEnd, PathLeg, PathSpot } from './path-guide.type';
 
 const spotOf = (cell: number, span: number): PathSpot => ({
@@ -15,6 +15,8 @@ const endOf = ({ exit }: RouteLeg): PathEnd => {
   return DOOR_KINDS.has(exit.kind) ? 'door' : 'jump';
 };
 
+const isAtDoor = ({ exit }: RouteLeg): boolean => (exit?.way?.needs ?? []).some((need) => need.startsWith(DOOR_NEED));
+
 const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | null => {
   const [leg] = legs;
   const place = leg && graph.places.find(({ id }) => id === leg.place);
@@ -27,6 +29,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     lock: null,
     jumps: leg.jumps,
     end: endOf(leg),
+    atDoor: isAtDoor(leg),
     walk: leg.exit?.way?.walk ?? null,
     screens: new Set(legs.map(({ place: id }) => id)).size - 1,
     isDark: place.isDarkRoom,

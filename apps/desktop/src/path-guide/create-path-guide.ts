@@ -3,17 +3,16 @@ import { readPathCover, setPathView } from '@rotp/game-core';
 import type { EmscriptenModule, RibbonCover, ViewportInfo } from '@rotp/game-core';
 import { onCompletedChecksChanged, onInventoryChanged } from '@app/game/tracker';
 import { usePathGuideStore } from '@app/stores/path-guide-store';
+import { confirmLeg } from './confirm-leg';
 import { createLegDrawing } from './create-leg-drawing';
 import { createPathFinder } from './create-path-finder';
 import { createPlaceWatch } from './create-place-watch';
 import { dropWhenTaken } from './drop-when-taken';
-import { legConfirmed } from './leg-confirmed';
 import { newsOf } from './news-of';
 import { FEET_DOWN, FEET_RIGHT } from './path-guide.constants';
 import type { PathGuide, PathReply } from './path-guide.type';
 import { readStand } from './read-stand';
 import type { StandReading } from './read-stand.type';
-import { withOpenWork } from './with-open-work';
 
 const feetOf = ({ linkX, linkY }: ViewportInfo) => ({ x: linkX + FEET_RIGHT, y: linkY + FEET_DOWN });
 
@@ -28,12 +27,12 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
   let stopsAtHidden = true;
 
   const showLeg = (reply: PathReply, { field }: StandReading): void => {
-    if (reply.kind !== 'leg' || !legConfirmed(field, reply.leg)) {
+    const leg = reply.kind === 'leg' ? confirmLeg(field, reply.leg) : null;
+    if (!leg) {
       drawing.leave();
       store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
       return;
     }
-    const leg = withOpenWork(field, reply.leg);
     store.getState().tell(newsOf(leg, stopsAtHidden), { screens: leg.screens, palace: leg.lock?.palace ?? null });
     drawing.show(leg, field.origin, stopsAtHidden);
   };
