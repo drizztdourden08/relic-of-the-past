@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Włączone: wiersze za drzwiami na klucz czekają na klucze liczone przez logikę. Wyłączone: każde drzwi na mały klucz uchodzą za otwarte",
   "tracker.panels.flat": "Bez grupowania (płaska lista)",
   "tracker.panels.remove": "Usuń grupowanie: {name}",
+  "tracker.place.count": "{done} z {total}",
   "tracker.search.active": "{count, plural, one {# aktywny filtr} few {# aktywne filtry} many {# aktywnych filtrów} other {# aktywnego filtra}}",
   "tracker.search.filters": "Filtry i opcje widoku",
   "tracker.search.label": "Szukaj kontroli",

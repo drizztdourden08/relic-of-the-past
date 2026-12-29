@@ -17,6 +17,7 @@ interface StreamViewsSettings {
   sound: StreamSound;
   keepLocalSound: boolean;
   timing: PictureTiming;
+  raisePriority: boolean;
   routes: Record<RouteId, RouteSettings>;
   scenes: readonly SceneDef[];
 }

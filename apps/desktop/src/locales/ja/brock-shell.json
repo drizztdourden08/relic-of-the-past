@@ -139,5 +139,8 @@
   "host.not-available": "このデバイスでは利用できません",
   "host.no-filesystem": "Filesystemプラグインがインストールされていません",
   "host.app-storage": "{system}（アプリの保存領域）",
-  "documents.no-profile": "復元用スナップショットには有効なプロフィールが必要です"
+  "documents.no-profile": "復元用スナップショットには有効なプロフィールが必要です",
+  "number.min": "最小 {value}",
+  "number.max": "最大 {value}",
+  "number.range": "{title}、{min}から{max}"
 }

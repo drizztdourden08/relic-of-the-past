@@ -3,6 +3,7 @@ export { ONLINE_NOTICE_KINDS } from './archipelago/online-notice-settings/online
 export type { OnlineNoticeKind, OnlineNoticeSettingKey, OnlineNoticeSettings } from './archipelago/online-notice-settings/online-notice-settings.type';
 export { BUNDLE_FIXES } from './bundle-fixes.constants';
 export { CUT_CONTENT_KEYS } from './cut-content/cut-content-keys.constants';
+export { ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from './original-quirks/original-quirk-keys.constants';
 export { CHEAT_ACTIONS, DEFAULT_FUNCTION_MAPPINGS, FUNCTION_ACTION_LABELS, SHORTCUT_ACTIONS } from './controls/functions/functions.constants';
 export type { FunctionAction, FunctionMapping } from './controls/functions/functions.type';
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';

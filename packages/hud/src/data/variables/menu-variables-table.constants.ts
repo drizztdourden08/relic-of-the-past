@@ -28,6 +28,8 @@ const PROGRESS_VARIABLES: readonly HudVariableDef[] = [
   { name: 'play_hours', note: { key: 'hud:variable.play-hours.note' } },
   { name: 'play_minutes_rest', note: { key: 'hud:variable.play-minutes-rest.note' } },
   { name: 'file_number', note: { key: 'hud:variable.file-number.note' } },
+  { name: 'race_place', note: { key: 'hud:variable.race-place.note' } },
+  { name: 'race_racers', note: { key: 'hud:variable.race-racers.note' } },
 ];
 
 const HUD_MENU_VARIABLES: readonly HudVariableDef[] = [

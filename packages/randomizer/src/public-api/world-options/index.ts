@@ -18,6 +18,7 @@ export { DIFFICULTY_OPTION_KEYS, HEART_CAP_KEY, difficultyCopiesKeyOf, isDifficu
 export { COPY_MULTIPLIERS, COPY_MULTIPLIER_LABELS, MAX_HEART_CAP, STARTING_HEARTS, asCopyMultiplier } from '../../world/difficulty/difficulty';
 export type { DifficultySetting } from '../../world/difficulty/difficulty.type';
 export { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
+export { MINIGAME_IDS } from '../../world/minigames/minigame-games.constants';
 export { withRaceLuck } from '../../world/minigames/race-luck/with-race-luck';
 export { mazeOfSeed } from '../../world/minigames/maze';
 export type { MazeOfSeed, MazeSettings } from '../../world/minigames/maze';

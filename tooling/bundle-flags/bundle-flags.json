@@ -1,5 +1,5 @@
 {
-  "total": 43,
+  "total": 44,
   "flags": {
     "medallionSpinAttackAbortFix": {
       "flag": "kFeatures1_MedallionSpinAttackAbortFix",
@@ -440,6 +440,16 @@
       "category": "visual-only",
       "sites": [
         "core/zelda3/src/overworld.c (OverworldOverlay_HandleRain, OverworldHandleTransitions, PreOverworld_LoadOverlays, Module09_LoadNewSprites) via area_graphics.c"
+      ]
+    },
+    "effectMemoryFix": {
+      "flag": "kFeatures2_EffectMemoryFix",
+      "word": 2,
+      "bit": 4096,
+      "bundleFlag": "MiscBugFixes",
+      "category": "gameplay-affecting",
+      "sites": [
+        "core/zelda3/src/variables.h (ancilla_arr25), used by ancilla.c for the ice rod shot, the powder, the lamp and door debris"
       ]
     }
   }

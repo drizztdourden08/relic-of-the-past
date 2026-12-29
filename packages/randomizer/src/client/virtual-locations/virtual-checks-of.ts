@@ -4,6 +4,8 @@ import { MINIGAME_PLACE_BY_LOCATION } from '../../world/minigames/places';
 import { KEY_DROP_LOCATIONS } from '../../world/scope-tables';
 import { checkIdOfLocation } from '../../world/location-record';
 import { locationDisplayName } from '../../world/display-names/location-display-name';
+import { minigameFactsOf } from './minigame-facts-of';
+import { pondFactsOf } from './pond-facts-of';
 import { virtualCheckIdOf } from './virtual-check-id-of';
 import { virtualScreenOf } from './virtual-screen-of';
 import { virtualChecksCache } from './virtual-checks-cache';
@@ -39,6 +41,8 @@ const virtualChecksOf = (placement: Placement): CheckRecord[] => {
       name: locationDisplayName(location),
       vanillaItemIds: vanillaItemIdsOf(location),
       isGuaranteedReward: true,
+      ...pondFactsOf(location),
+      ...minigameFactsOf(location),
     });
   }
   virtualChecksCache.entry = { placement, records };

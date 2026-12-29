@@ -120,6 +120,8 @@ export { isListedRow } from './logic/queries/check-grouping/is-listed-row';
 export { smallKeyDoorsOf } from './logic/queries/check-grouping/small-key-doors-of';
 export { getGroupValue } from './logic/queries/check-grouping/get-group-value';
 export { groupValueLabel } from './logic/queries/check-grouping/group-value-label';
+export { placeCountsOf, sharedPlaceOf } from './logic/queries/shared-place';
+export type { PlaceCount, PlaceCounts, SharedPlaceKey } from './logic/queries/shared-place';
 export { matchesFacet } from './logic/queries/check-grouping/matches-facet';
 export { chestSwapOf } from './logic/queries/chest-stand-ins/chest-swap-of';
 export { liveChestItems } from './logic/queries/chest-stand-ins/live-chest-items';

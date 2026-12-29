@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "On: rows past a key door wait for the keys the logic counts. Off: every small key door reads as open",
   "tracker.panels.flat": "No grouping (flat list)",
   "tracker.panels.remove": "Remove {name} grouping",
+  "tracker.place.count": "{done} of {total}",
   "tracker.search.active": "{count, plural, one {# filter active} other {# filters active}}",
   "tracker.search.filters": "Filters and view options",
   "tracker.search.label": "Search checks",
