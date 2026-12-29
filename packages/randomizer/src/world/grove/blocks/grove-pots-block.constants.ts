@@ -15,9 +15,9 @@ const GROVE_POTS_BLOCK = groveBlockOf<GrovePotFields>({
     pots: { kind: 'range', label: groveText('count'), help: groveText('count.help'), min: 3, max: 6, start: [3, 6], shown: isOn },
     moves: { kind: 'range', label: groveText('moves'), help: groveText('moves.help'), min: 2, max: 40, start: [6, 24], shown: isOn },
     tricks: {
-      kind: 'ticks', label: groveText('tricks'), of: ['pretend', 'two'].map((value) => groveChoice('tricks', value)), start: ['pretend', 'two'], shown: isOn,
+      kind: 'ticks', label: groveText('tricks'), of: [groveChoice('tricks.pretend'), groveChoice('tricks.two')], start: ['pretend', 'two'], shown: isOn,
     },
-    pays: { kind: 'pick', label: groveText('pays'), of: ['double', 'triple'].map((value) => groveChoice('pays', value)), start: 'double', shown: isOn },
+    pays: { kind: 'pick', label: groveText('pays'), of: [groveChoice('pays.double'), groveChoice('pays.triple')], start: 'double', shown: isOn },
   },
   price: groveText('stake'),
   originalPrice: groveText('stake.original'),
