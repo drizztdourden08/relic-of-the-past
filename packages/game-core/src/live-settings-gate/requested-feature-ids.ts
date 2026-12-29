@@ -16,7 +16,7 @@ const derivedFeatureIds = (s: GameSettings): string[] => {
   if (LANG_GRAPHICS_KEYS.some((key) => s[key] === true)) ids.push('languageScreens');
   if (s.widescreenPlayArea === true) ids.push('widescreenPlayArea');
   if (walkSpeedMode(s.walkSpeed) !== 0) ids.push('walkSpeed');
-  if (s.flyingTiles !== 'original') ids.push('flyingTiles');
+  if ((s.flyingTiles ?? 'original') !== 'original') ids.push('flyingTiles');
   return ids;
 };
 
