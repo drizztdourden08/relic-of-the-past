@@ -15,6 +15,7 @@ interface LiveProof {
   log: ProofLog;
   recorder: PartRecorder;
   assets: Uint8Array;
+  isArmed: boolean;
   timer: ReturnType<typeof setInterval>;
 }
 

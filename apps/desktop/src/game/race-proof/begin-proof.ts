@@ -34,6 +34,7 @@ const beginProof = ({ module, assets, config, save, files }: ProofBootInput): vo
   liveProof.current = {
     profileId, log, assets,
     recorder: createPartRecorder({ core: module, boot, store }),
+    isArmed: race.items === 'original',
     timer: setInterval(() => { void saveProof(); }, PROOF_SAVE_MS),
   };
   liveProof.job = liveProof.job.then(() => completeHead(log, profileId, assets));

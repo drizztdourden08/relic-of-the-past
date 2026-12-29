@@ -12,6 +12,7 @@ interface PartRecorderInput {
 interface PartRecorder {
   start: () => void;
   isStarted: () => boolean;
+  settle: () => void;
   read: () => ProofPart;
 }
 

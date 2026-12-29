@@ -3,7 +3,6 @@ import { callGroupOf } from '../calls/call-group-of';
 import { UNLOGGED_GROUPS } from '../calls/call-groups.constants';
 import { readWords } from '../core/read-words';
 import { CHECK_WORDS, REPLAY, RUN_WORDS } from '../core/replay-counters.constants';
-import type { ProofPart } from '../log/proof-log.type';
 import { createCallNotes } from './create-call-notes';
 import type { CallLogger, PartRecorder, PartRecorderInput } from './part-recorder.type';
 
@@ -13,7 +12,7 @@ const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecor
   const ask = (what: number): number => Number(raw('WasmReplayGet', 'number', ['number'], [what]));
   const notes = createCallNotes({ core, raw, store, tickNow: () => ask(REPLAY.ticks) });
   const pauses: number[] = [];
-  const state: Pick<ProofPart, 'startedAt' | 'setupCalls'> = { startedAt: null, setupCalls: 0 };
+  const state: { startedAt: number | null; setupCalls: number | null } = { startedAt: null, setupCalls: null };
 
   core.ccall = (name, returns, types, args) => {
     const group = callGroupOf(name);
@@ -27,14 +26,11 @@ const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecor
   };
 
   return {
-    start: () => {
-      if (state.startedAt !== null) return;
-      state.startedAt = ask(REPLAY.ticks);
-      state.setupCalls = notes.calls.length;
-    },
+    start: () => { state.startedAt ??= ask(REPLAY.ticks); },
     isStarted: () => state.startedAt !== null,
+    settle: () => { state.setupCalls ??= notes.calls.length; },
     read: () => ({
-      ...state, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], free: [],
+      startedAt: state.startedAt, setupCalls: state.setupCalls ?? notes.calls.length, boot, blobs: [...store.blobs], calls: [...notes.calls], pauses: [...pauses], free: [],
       runs: readWords(core, ask(REPLAY.runs), ask(REPLAY.runCount) * RUN_WORDS),
       checks: readWords(core, ask(REPLAY.checks), ask(REPLAY.checkCount) * CHECK_WORDS),
     }),
