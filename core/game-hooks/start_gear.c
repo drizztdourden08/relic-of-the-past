@@ -1,8 +1,7 @@
 /* @layer core-game-hooks @kind native */
 // The gear a file may begin with (start_items.c), each written the way its own receipt leaves it.
 //
-// Only gear with a single form is here. A sword, a glove or a bow has tiers and shares its place, so
-// those stay finds.
+// Only gear with a single form is here. What has levels or shares its place is in start_gear_tiers.c.
 #include "game_hooks_internal.h"
 #include "start_items.h"
 

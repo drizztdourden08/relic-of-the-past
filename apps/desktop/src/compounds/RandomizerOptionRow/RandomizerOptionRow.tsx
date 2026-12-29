@@ -6,23 +6,25 @@ import { OptionDescription } from '../OptionDescription';
 import { PoolImpactCell } from '../PoolImpactCell';
 import type { RandomizerOptionRowProps } from './RandomizerOptionRow.type';
 import { OptionControl } from './sub-components/OptionControl';
+import './RandomizerOptionRow.css';
 
 const RandomizerOptionRow = (props: RandomizerOptionRowProps) => {
   const text = useText();
   const { option, value, onChange, impact, disabled = false, note, readout = false } = props;
   const forced = note !== undefined && note !== '';
-  const description = option.details ?? option.description;
 
   return (
-    <OptionRow
-      label={text(option.displayName)}
-      description={description.length === 0 ? undefined : <OptionDescription description={description} />}
-      note={note}
-      locked={disabled}
-      forced={forced}
-      control={<OptionControl option={option} value={value} frozen={disabled} readout={readout} onChange={onChange} />}
-      aside={impact !== undefined ? <PoolImpactCell cell={impact} /> : <Box />}
-    />
+    <Box className="randomizer-option-row">
+      <OptionRow
+        label={text(option.displayName)}
+        note={note}
+        locked={disabled}
+        forced={forced}
+        control={<OptionControl option={option} value={value} frozen={disabled} readout={readout} onChange={onChange} />}
+        aside={impact !== undefined ? <PoolImpactCell cell={impact} /> : <Box />}
+      />
+      <OptionDescription description={option.details ?? option.description} className="randomizer-option-row__description" />
+    </Box>
   );
 };
 

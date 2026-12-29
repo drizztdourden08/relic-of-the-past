@@ -1,0 +1,14 @@
+/* @layer renderer-components @kind style */
+.randomizer-option-row {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.randomizer-option-row__description {
+  padding-block-end: var(--space-sm);
+  color: var(--c-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  overflow-wrap: break-word;
+}
