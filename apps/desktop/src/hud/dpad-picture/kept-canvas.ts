@@ -1,5 +1,5 @@
 /* @layer renderer-lib @kind logic */
-import { MAX_KEPT } from './glyph-cap.constants';
+import { MAX_KEPT } from './arm-pictures.constants';
 
 const kept = new Map<string, HTMLCanvasElement>();
 

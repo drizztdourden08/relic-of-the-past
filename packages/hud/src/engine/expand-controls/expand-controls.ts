@@ -42,9 +42,10 @@ const expandControls = (
   const { scope } = state;
   const controls = state.controls ?? sampleControls(scope.slot_count ?? 0);
   const groups = shownGroups(controlGroups(controls), spec, scope);
+  const keys = Number(controls.kind === 'keyboard');
   const pass: ControlsPass = {
-    id: node.id, suffix: state.pass?.suffix ?? '', spec, metrics: metricsOf(spec, scope), state,
-    count: controls.slots.length, keys: Number(controls.kind === 'keyboard'), expandNode,
+    id: node.id, suffix: state.pass?.suffix ?? '', spec, metrics: metricsOf(spec, { ...scope, keys }), state,
+    count: controls.slots.length, keys, expandNode,
   };
   const face = crossGroup(pass, 'face', groups.face);
   const dpad = crossGroup(pass, 'dpad', groups.dpad);

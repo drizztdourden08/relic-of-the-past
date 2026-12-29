@@ -1,7 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { fieldsOf } from './fields-of';
 import { ACTION_TABLE } from './tables/action-table.constants';
-import { CAP_COLOR_TABLE, CAP_LETTER_TABLE, CAP_TABLE, SHAPE_PICTURES_TABLE } from './tables/cap-tables.constants';
 import { FLEX_TABLE, GRID_TABLE, RING_TABLE } from './tables/container-tables.constants';
 import { CONTROL_PARTS, RUPEE_RULE_TABLE } from './tables/control-parts.constants';
 import { FOCUS_TABLE, NEIGHBOUR_TABLE, PRESS_TABLE, STATE_TABLE } from './tables/focus-tables.constants';
@@ -14,6 +13,7 @@ import {
   NOTICES_TABLE, NOTICE_PLACE_TABLE, NOTICE_SHOW_TABLE, NOTICE_TIMING_TABLE,
 } from './tables/notice-tables.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
+import { SHAPE_PICTURES_TABLE } from './tables/shape-pictures-table.constants';
 import { FRAME_TABLE, STRETCHED_TABLE, TEXTURE_TABLE } from './tables/style-tables.constants';
 import type { HudInputKind } from '../types';
 import type {
@@ -60,9 +60,6 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   'notice-place': fieldsOf(NOTICE_PLACE_TABLE),
   'notice-timing': fieldsOf(NOTICE_TIMING_TABLE),
   'rupee-rule': fieldsOf(RUPEE_RULE_TABLE),
-  cap: fieldsOf(CAP_TABLE),
-  'cap-color': fieldsOf(CAP_COLOR_TABLE),
-  'cap-letter': fieldsOf(CAP_LETTER_TABLE),
   'shape-pictures': fieldsOf(SHAPE_PICTURES_TABLE),
 };
 

@@ -45,7 +45,7 @@ const glyphSpec: SpecReader = (value, path, ctx) => {
     return null;
   }
   const source = sourceAt(value, path, ctx);
-  const look = readFields<Pick<GlyphSpec, 'cap' | 'live'>>(value, LOOK_FIELDS, { path, ctx });
+  const look = readFields<Pick<GlyphSpec, 'live'>>(value, LOOK_FIELDS, { path, ctx });
   return source && { type: 'glyph', ...source, ...(typeof value.pack === 'string' ? { pack: value.pack } : {}), ...look };
 };
 

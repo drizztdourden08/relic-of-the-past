@@ -1,7 +1,12 @@
 /* @layer renderer-lib @kind types */
 import type { DpadArm } from '@rotp/input-mapping';
-import type { CapPicture } from '../glyph-cap';
 
-interface DpadPictures { rest: CapPicture | null; arms: Partial<Record<DpadArm, CapPicture>> }
+interface ArmPicture {
+  src: string;
+  image: HTMLImageElement;
+  box: { x: number; y: number; w: number; h: number };
+}
 
-export type { DpadPictures };
+interface DpadPictures { rest: ArmPicture | null; arms: Partial<Record<DpadArm, ArmPicture>> }
+
+export type { ArmPicture, DpadPictures };

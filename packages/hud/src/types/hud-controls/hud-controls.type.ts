@@ -36,9 +36,7 @@ interface HudControllerMap {
   dpad: readonly HudControlSpot[];
   more: readonly string[];
   keys?: readonly (readonly string[])[];
-  pitch?: number;
-  colors: Readonly<Partial<Record<string, string>>> & { readonly rest: string };
-}
+  pitch?: number;}
 
 interface HudControlSlot { slot: number; at: string | null }
 

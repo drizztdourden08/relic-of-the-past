@@ -16,7 +16,7 @@ interface HudTouchPad {
 
 interface Move { from: Spot; to: Spot; by: number }
 
-interface ButtonHolder { slot: PlacedNode; holder: PlacedNode }
+interface ButtonHolder { slot: PlacedNode; holder: PlacedNode; button?: PlacedNode }
 
 interface Span { at: number; length: number }
 

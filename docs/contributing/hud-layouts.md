@@ -129,25 +129,14 @@ The same element is the play screen's button block and a menu's button map.
 `holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
 word on the action button from Lift to Throw.
 
-### Coloured buttons
+### Items on the buttons
 
-A `glyph` with a `cap` is drawn as a button of its controller. The button pictures are white with the
-letter cut out. The cap fills the body with a colour, and the letter gets its own colour and a dark
-edge. An empty `"cap": {}` uses the standard look.
+A `glyph` draws the button picture of the controller in use, or of the player's own pack, exactly as the
+file is. Majora and Modern draw it large and lay the item on it, a little outward, so that the letter in the
+middle still reads. The dark edge and the shadow belong to the item. About a quarter of a button picture is
+empty rim, so its `size` is a third larger than the button looks.
 
-| Field | What it does |
-|-------|--------------|
-| `color` | one colour for every button |
-| `colors` | a list of `{ "on": "xbox", "at": "SOUTH", "color": "#3f9c35" }` for single buttons |
-| `letter` | `color`, `edge`, `size` (1 is the drawn size), and `x` and `y`, a move in parts of the button's width |
-| `edge`, `edgeWidth` | the line around the button, its width also in parts of the button |
-| `light`, `shade` | light at the top and shade at the bottom, 0 to 1. Both at 0 make a flat button |
-| `pressed` | 1 draws it pushed in |
-
-Without `color` and `colors` the button takes the colour in `colors` of its controller file, by
-position, and `rest` for every other button. A picture that has colours of its own, from a player's own
-pack for example, is never filled. The numbers can be formulas: Majora moves the letter to the side
-that the item leaves free.
+`step`, `gap` and `rowGap` can be formulas with `keys`, for more room between the keys of a keyboard.
 
 ### The D-pad
 

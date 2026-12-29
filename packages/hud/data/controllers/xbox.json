@@ -1,6 +1,5 @@
 {
   "id": "xbox",
-  "colors": { "SOUTH": "#3f9c35", "EAST": "#c9302c", "WEST": "#2a66cc", "NORTH": "#dba011", "rest": "#454a57" },
   "face": [
     { "at": "NORTH", "x": 1, "y": 0 },
     { "at": "WEST", "x": 0, "y": 1 },

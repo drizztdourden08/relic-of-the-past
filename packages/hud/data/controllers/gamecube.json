@@ -1,6 +1,5 @@
 {
   "id": "gamecube",
-  "colors": { "SOUTH": "#2fa053", "WEST": "#c5332f", "EAST": "#8a8f9e", "NORTH": "#8a8f9e", "RIGHT_SHOULDER": "#4b46b8", "rest": "#6b7080" },
   "face": [
     { "at": "NORTH", "x": 0.95, "y": 0, "size": 0.95 },
     { "at": "WEST", "x": 0.1, "y": 2.15, "size": 0.85 },

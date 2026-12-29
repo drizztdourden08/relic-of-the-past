@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
-import type { CapPicture } from './glyph-cap.type';
+import type { ArmPicture } from './dpad-picture.type';
 
-const drawTrimmed = (ctx: CanvasRenderingContext2D, { image, box }: CapPicture, size: number): void => {
+const drawTrimmed = (ctx: CanvasRenderingContext2D, { image, box }: ArmPicture, size: number): void => {
   const by = size / Math.max(box.w, box.h);
   const w = box.w * by;
   const h = box.h * by;

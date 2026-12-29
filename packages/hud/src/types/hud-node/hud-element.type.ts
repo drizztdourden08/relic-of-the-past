@@ -1,7 +1,6 @@
 /* @layer shared-types @kind types */
 import type { SdlAxisName, SdlButtonName } from '@rotp/game-data';
 import type { HudButtonSpec } from '../hud-button';
-import type { HudCap } from '../hud-cap';
 import type { HudControlsSpec } from '../hud-controls';
 import type { HudCountdownSpec } from '../hud-countdown';
 import type {
@@ -32,7 +31,6 @@ interface HudGlyphElementSpec {
   press?: HudMenuPress;
   tap?: HudMenuPress;
   pack?: string;
-  cap?: HudCap;
   live?: boolean;
 }
 

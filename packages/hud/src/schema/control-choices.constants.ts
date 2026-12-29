@@ -1,6 +1,6 @@
 /* @layer shared-hud @kind constants */
 import { choicesOf } from './choices-of';
-import type { HudControllerKind, HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec } from '../types';
+import type { HudControlsArrange, HudControlsGroup, HudControlsHide, HudControlsSpec } from '../types';
 
 const HUD_CONTROL_GROUPS = choicesOf<HudControlsGroup>({
   face: { key: 'hud:schema.controls.group.face' },
@@ -25,17 +25,4 @@ const HUD_CONTROL_ALIGNS = choicesOf<NonNullable<HudControlsSpec['align']>>({
   end: { key: 'hud:schema.controls.align.end' },
 });
 
-const HUD_CONTROLLERS = choicesOf<HudControllerKind>({
-  xbox: { key: 'hud-editor:controller.xbox' },
-  playstation: { key: 'hud-editor:controller.playstation' },
-  snes: { key: 'hud-editor:controller.snes' },
-  gamecube: { key: 'hud-editor:controller.gamecube' },
-  'switch-pro': { key: 'hud-editor:controller.switch-pro' },
-  'switch-2': { key: 'hud-editor:controller.switch-2' },
-  joycon: { key: 'hud-editor:controller.joycon' },
-  generic: { key: 'hud-editor:controller.generic' },
-  keyboard: { key: 'hud-editor:controller.keyboard' },
-  touch: { key: 'hud-editor:controller.touch' },
-});
-
-export { HUD_CONTROLLERS, HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES };
+export { HUD_CONTROL_ALIGNS, HUD_CONTROL_ARRANGES, HUD_CONTROL_GROUPS, HUD_CONTROL_HIDES };
