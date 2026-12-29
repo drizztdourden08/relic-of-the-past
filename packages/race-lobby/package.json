@@ -10,8 +10,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@drizztdourden08/archipelia-lobby-protocol": "^1.8.0",
-    "@drizztdourden08/brock-core": "^0.132.0",
+    "@drizztdourden08/archipelia-lobby-protocol": "^1.9.0",
+    "@drizztdourden08/brock-core": "^0.134.0",
     "@rotp/run-record": "workspace:*"
   }
 }
