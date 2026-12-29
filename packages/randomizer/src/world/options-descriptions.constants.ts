@@ -38,7 +38,7 @@ const OPTION_DESCRIPTIONS: Readonly<Record<string, OptionDescriptionSource>> = {
   ],
 
   big_key_shuffle: PLACEMENT,
-  small_key_shuffle: PLACEMENT,
+  small_key_shuffle: { key: 'randomizer-world:desc.placement.small_key' },
   key_drop_shuffle: { key: 'randomizer-world:desc.key_drop_shuffle' },
   compass_shuffle: PLACEMENT,
   map_shuffle: PLACEMENT,
