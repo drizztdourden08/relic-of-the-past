@@ -3505,6 +3505,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'data-manager:settings-sections.label.grove-games': Record<never, never>;
     'data-manager:option-tabs.presets': Record<never, never>;
     'data-manager:option-tabs.preset-start': Record<never, never>;
+    'data-manager:option-tabs.tricks': Record<never, never>;
     'errors:rom.usRequired': Record<never, never>;
     'errors:rom.fontMissing': { languages: readonly string[] };
     'errors:rom.notFound': { file: string | number };
@@ -8425,6 +8426,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-rotp:minigame.name.archery': Record<never, never>;
     'randomizer-rotp:minigame.name.grove-ball': Record<never, never>;
     'randomizer-rotp:minigame.name.grove-pots': Record<never, never>;
+    'randomizer-rotp:group.tricks': Record<never, never>;
     'randomizer-world:choice.any_world': Record<never, never>;
     'randomizer-world:choice.free': Record<never, never>;
     'randomizer-world:choice.full': Record<never, never>;
@@ -9022,6 +9024,23 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.elsewhere.preview.all': { share: string | number };
     'randomizer-world:block.elsewhere.preview.kind': { kind: string | number; share: string | number };
     'randomizer-world:block.universal-keys.big-skeleton.help': Record<never, never>;
+    'randomizer-world:block.tricks': Record<never, never>;
+    'randomizer-world:block.tricks.help': Record<never, never>;
+    'randomizer-world:block.tricks.small': Record<never, never>;
+    'randomizer-world:block.tricks.small.help': Record<never, never>;
+    'randomizer-world:block.tricks.overworld': Record<never, never>;
+    'randomizer-world:block.tricks.overworld.help': Record<never, never>;
+    'randomizer-world:block.tricks.which': Record<never, never>;
+    'randomizer-world:block.tricks.preset.small': Record<never, never>;
+    'randomizer-world:block.tricks.preset.small.help': Record<never, never>;
+    'randomizer-world:block.tricks.preset.all': Record<never, never>;
+    'randomizer-world:block.tricks.preset.all.help': Record<never, never>;
+    'randomizer-world:block.tricks.preview.none': Record<never, never>;
+    'randomizer-world:block.tricks.preview.trick': { trick: string | number; places: string | number };
+    'randomizer-world:block.tricks.preview.off': { fixes: string | number };
+    'randomizer-world:block.tricks.preview.on': { switches: string | number };
+    'randomizer-world:block.tricks.preview.safe': Record<never, never>;
+    'randomizer-world:block.tricks.problem.none': Record<never, never>;
     'record-checks:check-001.name': Record<never, never>;
     'record-checks:check-002.name': Record<never, never>;
     'record-checks:check-003.name': Record<never, never>;
@@ -13896,6 +13915,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-randomizer:presets.preset': Record<never, never>;
     'views-randomizer:presets.own-setting': Record<never, never>;
     'views-randomizer:presets.more': Record<never, never>;
+    'views-randomizer:tracker.trick.title': { tricks: string | number };
+    'views-randomizer:tracker.badge.trick': Record<never, never>;
     'views-simulator:outcome.success': Record<never, never>;
     'views-simulator:outcome.reached': { name: string | number };
     'views-simulator:outcome.stop.fallback': Record<never, never>;

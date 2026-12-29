@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { KEY_DROP_LOCATIONS } from '../../scope-tables';
-import { allOf } from '../combinators';
+import { allOf, anyOf } from '../combinators';
 import type { CheckId } from '@rotp/game-data';
 import type { LocationKey } from '../../location-key.type';
 import type { World, Rule } from '../../world.type';
@@ -13,6 +13,10 @@ const applyRule = (registry: Map<string, Rule>, entry: RuleEntry): void => {
     return;
   }
   const existing = registry.get(target);
+  if (mode === 'or') {
+    if (existing !== undefined) registry.set(target, anyOf(existing, rule));
+    return;
+  }
   registry.set(target, existing === undefined ? rule : allOf(existing, rule));
 };
 

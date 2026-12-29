@@ -118,5 +118,7 @@
   "presets.add.other-part": "Ce préréglage concerne une autre partie des options.",
   "presets.preset": "Préréglage",
   "presets.own-setting": "Votre propre réglage",
-  "presets.more": "Actions des préréglages"
+  "presets.more": "Actions des préréglages",
+  "tracker.trick.title": "Ouvert seulement avec une astuce : {tricks}",
+  "tracker.badge.trick": "astuce"
 }

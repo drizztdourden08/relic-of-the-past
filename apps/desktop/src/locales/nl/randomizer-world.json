@@ -595,5 +595,22 @@
   "block.tellers.preset.expensive.help": "Alle vier soorten hulp, duur en zonder genezing.",
   "block.tellers.preset.ways": "Alleen wegen",
   "block.tellers.preset.ways.help": "Alleen de weg naar een voorwerp, vijf keer in de seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {verkoopt niets.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {verkoopt niets.} other {{help}.}}",
+  "block.tricks": "Trucs",
+  "block.tricks.help": "De seed mag deze trucs vragen. Elke plek is in dit spel nagespeeld en werkt.",
+  "block.tricks.small": "Kleine trucs",
+  "block.tricks.small.help": "Steek een gat over door de lucht, met de laarzen of een bom.",
+  "block.tricks.overworld": "Door kliffen",
+  "block.tricks.overworld.help": "Ren buiten in een klif en kom op een richel uit.",
+  "block.tricks.which": "Mogen gevraagd worden",
+  "block.tricks.preset.small": "Kleine trucs",
+  "block.tricks.preset.small.help": "Alleen gaten oversteken met de laarzen of een bom.",
+  "block.tricks.preset.all": "Alle trucs",
+  "block.tricks.preset.all.help": "De seed mag ze allemaal vragen.",
+  "block.tricks.preview.none": "Er zijn geen trucs nodig.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Blijft uit bij deze seed, omdat het een truc weghaalt: {fixes}.",
+  "block.tricks.preview.on": "Staat aan bij deze seed, omdat een truc het nodig heeft: {switches}.",
+  "block.tricks.preview.safe": "Origineel veilig kan niet samen met trucs en staat dus uit bij deze seed.",
+  "block.tricks.problem.none": "Vink minstens één truc aan of zet de groep uit."
 }

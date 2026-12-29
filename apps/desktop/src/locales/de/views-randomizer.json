@@ -118,5 +118,7 @@
   "presets.add.other-part": "Diese Vorlage gehört zu einem anderen Teil der Optionen.",
   "presets.preset": "Vorlage",
   "presets.own-setting": "Eigene Einstellung",
-  "presets.more": "Aktionen für Vorlagen"
+  "presets.more": "Aktionen für Vorlagen",
+  "tracker.trick.title": "Nur mit einem Trick offen: {tricks}",
+  "tracker.badge.trick": "Trick"
 }

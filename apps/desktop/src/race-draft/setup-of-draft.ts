@@ -5,6 +5,7 @@ import { appVersion } from '@app/game/run/app-version';
 import { romSha1Of } from '@app/game/run/rom-sha1-of';
 import { rollPlacement } from '@app/randomizer/roll/roll-placement';
 import { packsOfDraft } from './packs-of-draft';
+import { withSeedSettings } from './with-seed-settings';
 import type { RaceDraft, RaceSetupSource } from './race-draft.type';
 
 const itemsOf = (randomizer: RaceSetupSource['randomizer']): RaceItems => {
@@ -26,7 +27,7 @@ const setupOfDraft = async (draft: RaceDraft, source: RaceSetupSource): Promise<
     options: randomizer === undefined ? null : { ...randomizer.options.values },
     hiddenSeed: own?.seed ?? null,
     placement: own === undefined ? null : placementHash(rollPlacement(own)),
-    settings: { ...settings, extraDungeon: palace, ...randomizer?.frozenSettings },
+    settings: withSeedSettings({ ...settings, extraDungeon: palace }, randomizer),
     ownGroups,
     packs: await packsOfDraft(draft, source),
     widgets,

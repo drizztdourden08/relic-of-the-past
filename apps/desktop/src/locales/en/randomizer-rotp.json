@@ -246,5 +246,6 @@
   "minigame.name.digging": "Digging Game",
   "minigame.name.archery": "Archery",
   "minigame.name.grove-ball": "Ball game, Haunted Grove",
-  "minigame.name.grove-pots": "Pot game, Depressing Grove"
+  "minigame.name.grove-pots": "Pot game, Depressing Grove",
+  "group.tricks": "Tricks"
 }
