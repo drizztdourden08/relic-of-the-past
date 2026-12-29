@@ -204,5 +204,6 @@
   "boot.profiles.only": "Profil {name}",
   "boot.profiles.choose": "{count, plural, one {# profil att välja mellan} other {# profiler att välja mellan}}",
   "boot.profiles.resuming": "Återupptar {name}",
-  "boot.profiles.single": "Enda profilen {name}"
+  "boot.profiles.single": "Enda profilen {name}",
+  "bugReport.contact.placeholder": "du@example.com"
 }

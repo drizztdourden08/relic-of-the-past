@@ -435,5 +435,13 @@
   "notice.many.goals": "{count, plural, one {# osiągnięty cel} few {# osiągnięte cele} many {# osiągniętych celów} other {# osiągniętego celu}}",
   "notice.many.releases": "{count, plural, one {# uwolnienie lub zebranie} few {# uwolnienia i zebrania} many {# uwolnień i zebrań} other {# uwolnienia i zebrania}}",
   "notice.many.deaths": "{count, plural, one {# śmierć} few {# śmierci} many {# śmierci} other {# śmierci}}",
-  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}"
+  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}",
+  "lobby.failure.setup-unavailable": "Nie udało się pobrać danych konfiguracji.",
+  "lobby.failure.setup-mismatch": "Dane konfiguracji nie zgadzają się ze swoim skrótem.",
+  "lobby.failure.setup-check": "Nie udało się sprawdzić konfiguracji.",
+  "lobby.failure.build-unanswered": "Serwer poprosił o sprawdzenie tej kompilacji, a nie wysłano odpowiedzi.",
+  "lobby.failure.sign-failed": "Nie udało się podpisać wiadomości do lobby.",
+  "export.seedText.description": "Seed profilu, z którego wylosowano wartości z góry.",
+  "export.preRolled.description": "Wartości i świat, które aplikacja wylosowała dla tego profilu. Zapisuje je aplikacja.",
+  "lobby.code.placeholder": "XXXX"
 }

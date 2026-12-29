@@ -204,5 +204,6 @@
   "boot.profiles.only": "Profiel {name}",
   "boot.profiles.choose": "{count, plural, one {# profiel om uit te kiezen} other {# profielen om uit te kiezen}}",
   "boot.profiles.resuming": "{name} wordt hervat",
-  "boot.profiles.single": "Enig profiel {name}"
+  "boot.profiles.single": "Enig profiel {name}",
+  "bugReport.contact.placeholder": "jij@voorbeeld.nl"
 }
