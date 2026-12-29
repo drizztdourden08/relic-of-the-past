@@ -380,7 +380,7 @@
   "block.dungeon-keys.preset.skeleton.help": "ふつうの カギの ほかに ガイコツのカギが 二つ かくれて いる。",
   "block.dungeon-keys.preset.unlocked": "小さな じょう なし",
   "block.dungeon-keys.preset.unlocked.help": "小さなカギを ぜんぶ もって はじまる。",
-  "block.dungeon-keys.preview": "{way, select, keys {{place}: 小さなカギが 一つずつ。} some {{place}: さいしょに 小さなカギ {count}こ、 のこりは 一つずつ。} all {{place}: さいしょから 小さなカギ ぜんぶ。} other {{place}: カギたば 一つで 小さな じょう ぜんぶ。}}",
+  "block.dungeon-keys.preview": "{way, select, keys {{place}: 小さなカギが 一つずつ。} some {{place}: さいしょに 小さなカギ {count, plural, other {#こ}}、 のこりは 一つずつ。} all {{place}: さいしょから 小さなカギ ぜんぶ。} other {{place}: カギたば 一つで 小さな じょう ぜんぶ。}}",
   "block.dungeon-keys.preview.skeleton": "小さな じょう ぜんぶの ガイコツのカギが どこかに ある。",
   "block.dungeon-keys.preview.big-skeleton": "大きな じょう ぜんぶの 大きな ガイコツのカギが どこかに ある。"
 }
