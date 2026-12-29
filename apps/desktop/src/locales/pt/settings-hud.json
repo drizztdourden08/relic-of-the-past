@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "Final e créditos",
   "lang-ending-credits.description": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA.",
   "hud-layout.label": "Layout",
-  "hud-layout.description": "O layout do HUD moderno que o jogo mostra. Fica salvo com o perfil de controle ativo."
+  "hud-layout.description": "O layout do HUD moderno que o jogo mostra. Fica salvo com o perfil de controle ativo.",
+  "hud-button-size.label": "Tamanho dos botões",
+  "hud-button-size.description": "O tamanho dos botões com seus itens."
 }

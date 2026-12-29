@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "Finale e titoli di coda",
   "lang-ending-credits.description": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
   "hud-layout.label": "Layout",
-  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo di controllo attivo."
+  "hud-layout.description": "Il layout dell'HUD moderno mostrato dal gioco. Viene salvato con il profilo di controllo attivo.",
+  "hud-button-size.label": "Dimensione dei pulsanti",
+  "hud-button-size.description": "Quanto sono grandi i pulsanti con i tuoi oggetti."
 }

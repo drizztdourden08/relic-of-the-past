@@ -622,5 +622,6 @@
   "variable.sword-parts.note": "Combien de parties de l'Épée de Quatre vous avez.",
   "variable.in-four-sword.note": "1 tant que vous êtes dans le Palais de l'Épée de Quatre.",
   "variable.riddle-basket.note": "1 tant que le panier des énigmes contient une prise.",
-  "variable.sword-part.note": "1 dès que vous avez cette partie de l'Épée de Quatre."
+  "variable.sword-part.note": "1 dès que vous avez cette partie de l'Épée de Quatre.",
+  "variable.button-size.note": "Le réglage Taille des boutons en pourcentage, 100 en temps normal."
 }

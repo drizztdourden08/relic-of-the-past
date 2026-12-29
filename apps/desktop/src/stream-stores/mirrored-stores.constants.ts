@@ -38,7 +38,7 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
       store: useHudSettingsStore,
       keys: [
         'mode', 'style', 'ratio', 'customW', 'customH', 'enhancedParts', 'heartMode', 'magicMode', 'countLayout',
-        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords',
+        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'buttonSize',
       ],
     }),
     mirrorStore({ name: 'sprites', store: useSpriteAvailabilityStore, keys: ['available', 'revision'] }),

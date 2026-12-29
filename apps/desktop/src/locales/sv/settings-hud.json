@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "Slut och eftertexter",
   "lang-ending-credits.description": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
   "hud-layout.label": "Layout",
-  "hud-layout.description": "Layouten för den moderna HUD:en som spelet visar. Den sparas med den aktiva kontrollprofilen."
+  "hud-layout.description": "Layouten för den moderna HUD:en som spelet visar. Den sparas med den aktiva kontrollprofilen.",
+  "hud-button-size.label": "Knappstorlek",
+  "hud-button-size.description": "Hur stora knapparna med dina föremål är."
 }

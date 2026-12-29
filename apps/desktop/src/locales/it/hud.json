@@ -622,5 +622,6 @@
   "variable.sword-parts.note": "Quante parti della Spada Quadrupla possiedi.",
   "variable.in-four-sword.note": "1 mentre sei nel Palazzo della Spada Quadrupla.",
   "variable.riddle-basket.note": "1 finché il cesto degli indovinelli contiene una cattura.",
-  "variable.sword-part.note": "1 quando hai questa parte della Spada Quadrupla."
+  "variable.sword-part.note": "1 quando hai questa parte della Spada Quadrupla.",
+  "variable.button-size.note": "L'impostazione Dimensione dei pulsanti in percentuale, di norma 100."
 }

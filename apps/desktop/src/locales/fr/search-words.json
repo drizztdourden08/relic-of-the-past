@@ -210,5 +210,6 @@
   "screen.store.updates": "mettre à jour, nouvelle version, obsolète, actualiser, Updates, update new version outdated",
   "bug-fix": "bug, erreur, corriger, correctif, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle",
+  "setting.hudButtonSize": "boutons, taille, grand, petit, button size scale"
 }

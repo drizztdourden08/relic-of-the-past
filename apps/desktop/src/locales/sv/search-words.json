@@ -210,5 +210,6 @@
   "screen.store.updates": "uppdatera, ny version, föråldrad, Updates, update new version outdated",
   "bug-fix": "bugg, fel, rätta, laga, bug fix {origin} {id}",
   "setting.miscBugFixes": "bugg, fel, rätta, laga, alla, allt, på en gång, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bugg, fel, rätta, laga, alla, allt, på en gång, spelbeteende, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bugg, fel, rätta, laga, alla, allt, på en gång, spelbeteende, speedrun, game changing fixes all bundle",
+  "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale"
 }

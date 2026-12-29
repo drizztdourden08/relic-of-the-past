@@ -622,5 +622,6 @@
   "variable.sword-parts.note": "Quantas partes da Espada Quádrupla você tem.",
   "variable.in-four-sword.note": "1 enquanto você está no Palácio da Espada Quádrupla.",
   "variable.riddle-basket.note": "1 enquanto a cesta das charadas guarda uma captura.",
-  "variable.sword-part.note": "1 quando você tem esta parte da Espada Quádrupla."
+  "variable.sword-part.note": "1 quando você tem esta parte da Espada Quádrupla.",
+  "variable.button-size.note": "A opção Tamanho dos botões em porcentagem, normalmente 100."
 }

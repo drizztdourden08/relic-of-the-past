@@ -210,5 +210,6 @@
   "screen.store.updates": "bijwerken, nieuwe versie, verouderd, vernieuwen, update new version outdated",
   "bug-fix": "bug, fout, oplossen, herstellen, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle",
+  "setting.hudButtonSize": "knoppen, grootte, groot, klein, button size scale"
 }

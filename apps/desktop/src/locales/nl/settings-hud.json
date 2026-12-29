@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "Einde en aftiteling",
   "lang-ending-credits.description": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics.",
   "hud-layout.label": "Indeling",
-  "hud-layout.description": "De indeling van de moderne HUD in het spel. Die wordt bij het actieve besturingsprofiel bewaard."
+  "hud-layout.description": "De indeling van de moderne HUD in het spel. Die wordt bij het actieve besturingsprofiel bewaard.",
+  "hud-button-size.label": "Knopgrootte",
+  "hud-button-size.description": "Hoe groot de knoppen met je items zijn."
 }

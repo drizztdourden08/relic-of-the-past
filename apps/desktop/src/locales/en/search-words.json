@@ -210,5 +210,6 @@
   "screen.store.updates": "update new version outdated",
   "bug-fix": "bug fix {origin} {id}",
   "setting.miscBugFixes": "misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "game changing fixes all bundle",
+  "setting.hudButtonSize": "button size buttons controller large small scale"
 }

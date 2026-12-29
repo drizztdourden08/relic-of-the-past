@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "エンディングとスタッフロール",
   "lang-ending-credits.description": "エンディングの字幕とスタッフロールが言語に合います。オフにすると米国版の画像になります。",
   "hud-layout.label": "レイアウト",
-  "hud-layout.description": "ゲームに表示されるモダンステータス表示のレイアウトです。使用中の操作プロフィールに保存されます。"
+  "hud-layout.description": "ゲームに表示されるモダンステータス表示のレイアウトです。使用中の操作プロフィールに保存されます。",
+  "hud-button-size.label": "ボタンの大きさ",
+  "hud-button-size.description": "アイテムが付いたボタンの大きさ。"
 }

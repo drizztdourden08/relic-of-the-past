@@ -210,5 +210,6 @@
   "screen.store.updates": "更新, 新しいバージョン, 新版, 古い, Updates, update new version outdated",
   "bug-fix": "バグ, 不具合, 修正, bug fix {origin} {id}",
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
+  "setting.hudButtonSize": "ボタン, 大きさ, サイズ, button size scale"
 }

@@ -622,5 +622,6 @@
   "variable.sword-parts.note": "Wie viele Teile des Schwerts der Vier du besitzt.",
   "variable.in-four-sword.note": "1, solange du im Palast des Schwerts der Vier bist.",
   "variable.riddle-basket.note": "1, solange im Rätselkorb ein Fang liegt.",
-  "variable.sword-part.note": "1, sobald du diesen Teil des Schwerts der Vier hast."
+  "variable.sword-part.note": "1, sobald du diesen Teil des Schwerts der Vier hast.",
+  "variable.button-size.note": "Die Einstellung Tastengröße in Prozent, normal 100."
 }

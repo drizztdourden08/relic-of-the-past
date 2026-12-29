@@ -165,5 +165,7 @@
   "lang-ending-credits.label": "Fin et générique",
   "lang-ending-credits.description": "Légendes de fin et générique dans la langue. Désactivé, les graphismes US s'affichent.",
   "hud-layout.label": "Disposition",
-  "hud-layout.description": "La disposition du HUD moderne affichée en jeu. Elle est enregistrée avec le profil de commandes actif."
+  "hud-layout.description": "La disposition du HUD moderne affichée en jeu. Elle est enregistrée avec le profil de commandes actif.",
+  "hud-button-size.label": "Taille des boutons",
+  "hud-button-size.description": "La taille des boutons avec tes objets."
 }

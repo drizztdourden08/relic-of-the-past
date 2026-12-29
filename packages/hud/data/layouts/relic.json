@@ -1954,7 +1954,7 @@
                     "element": {
                       "type": "text",
                       "value": {"from": "data", "expr": "amount"},
-                      "face": {"from": "font", "family": "sans", "size": 5.4, "weight": 800},
+                      "face": {"from": "font", "family": "sans", "size": 6.3, "weight": 800},
                       "color": "$cream",
                       "stroke": {"width": 1.3, "color": "#1c1110"}
                     },
@@ -1974,7 +1974,7 @@
                     "element": {
                       "type": "text",
                       "value": {"from": "data", "expr": "amount"},
-                      "face": {"from": "font", "family": "sans", "size": 5.4, "weight": 800},
+                      "face": {"from": "font", "family": "sans", "size": 6.3, "weight": 800},
                       "color": "$cream",
                       "stroke": {"width": 1.3, "color": "#1c1110"}
                     },
@@ -2014,7 +2014,7 @@
                                   "sv": "Kasta"
                                 }
                               },
-                              "face": {"from": "font", "family": "sans", "size": 4.3, "weight": 700},
+                              "face": {"from": "font", "family": "sans", "size": 6, "weight": 700},
                               "color": "$cream",
                               "align": "center",
                               "stroke": {"width": 0.8, "color": "#1c1110"}
@@ -2022,7 +2022,7 @@
                             "place": {"column": 2, "row": 2},
                             "justifySelf": "center",
                             "alignSelf": "center",
-                            "max": {"w": 17},
+                            "max": {"w": 21},
                             "visible": {"from": "data", "expr": "action == 1"}
                           }
                         }
@@ -2046,7 +2046,7 @@
                               "sv": "Lyft"
                             }
                           },
-                          "face": {"from": "font", "family": "sans", "size": 4.3, "weight": 700},
+                          "face": {"from": "font", "family": "sans", "size": 6, "weight": 700},
                           "color": "$cream",
                           "align": "center",
                           "stroke": {"width": 0.8, "color": "#1c1110"}
@@ -2054,7 +2054,7 @@
                         "place": {"column": 2, "row": 2},
                         "justifySelf": "center",
                         "alignSelf": "center",
-                        "max": {"w": 17},
+                        "max": {"w": 21},
                         "visible": {"from": "data", "expr": "action == 1"}
                       }
                     }
@@ -2273,7 +2273,9 @@
         "kind": "element",
         "id": "buttons",
         "element": {"type": "part", "name": "live-buttons"},
-        "margin": {"top": 13.5, "right": 11},
+        "$comment": "0.68 is the size of the whole block with everything in it. The setting Button size changes it by percent.",
+        "scale": {"from": "data", "expr": "0.68 * button_size / 100"},
+        "margin": {"top": 10, "right": 8.2},
         "place": {"column": 3, "row": 1},
         "justifySelf": "end",
         "visible": {"from": "data", "expr": "streamer == 0"}
