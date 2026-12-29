@@ -18,6 +18,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     namePacks?: string[];
     spritePacks?: string[];
     race?: RaceSetup;
+    signal?: AbortSignal;
   }
   interface ProfilePatchExtension {
     language?: string | null;

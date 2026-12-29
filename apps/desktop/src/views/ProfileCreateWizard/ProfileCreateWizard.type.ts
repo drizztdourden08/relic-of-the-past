@@ -55,6 +55,7 @@ interface StepContext {
 interface CreateContext {
   experimental: boolean;
   modules: readonly ProfileWizardStepDef[];
+  signal: AbortSignal;
   onCreateProfile: (opts: CreateProfileOptions) => Promise<CreateProfileResult>;
 }
 

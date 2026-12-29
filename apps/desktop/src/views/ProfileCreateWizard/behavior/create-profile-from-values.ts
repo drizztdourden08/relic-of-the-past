@@ -9,7 +9,7 @@ import { timerConfigOf } from './timer-config-of';
 
 const createProfileFromValues = async (values: ProfileWizardValues, context: CreateContext): Promise<CreateOutcome> => {
   const { name, rom, preset, language, msuPack, palace } = values;
-  const { experimental, modules, onCreateProfile } = context;
+  const { experimental, modules, onCreateProfile, signal } = context;
   const overrides = { ...applyProfilePreset(preset), ...timerConfigOf(values), extraDungeon: palace };
   const opts: CreateProfileOptions = {
     name: name.trim(),
@@ -18,6 +18,7 @@ const createProfileFromValues = async (values: ProfileWizardValues, context: Cre
     msuPack: msuPack || undefined,
     ...wizardCreateOptions(modules, values),
     initialConfig: experimental ? { ...overrides, developerToolsEnabled: true, experimentalFeaturesEnabled: true } : overrides,
+    signal,
   };
   const result = await onCreateProfile(values.race.on ? await raceCreateOptions(values, opts) : opts);
   return result.success ? { success: true, id: result.profile.id } : { success: false, error: result.error };

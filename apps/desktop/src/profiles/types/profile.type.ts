@@ -31,6 +31,7 @@ interface CreateProfileOptions {
   randomizer?: ProfileRandomizerConfig;
   race?: RaceSetup;
   initialConfig?: Partial<GameSettings>;
+  signal?: AbortSignal;
 }
 
 type CreateProfileResult =
