@@ -55,6 +55,15 @@ const LW_TOWER_OF_HERA_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-005',
   },
+  {
+    id: 'item-194',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Tower of Hera)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-005',
+    poolClass: 'progression',
+  },
 ];
 
 export { LW_TOWER_OF_HERA_DUNGEON_ITEMS };

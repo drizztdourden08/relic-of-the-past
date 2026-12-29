@@ -1332,6 +1332,21 @@ const AP_ITEM_IDS: Readonly<Record<ItemKey, number>> = {
   'item-181': 0x52510118,
   'item-182': 0x52510119,
   'item-183': 0x5251011A,
+  'item-190': 0x52510120,
+  'item-191': 0x52510121,
+  'item-192': 0x52510122,
+  'item-193': 0x52510123,
+  'item-194': 0x52510124,
+  'item-195': 0x52510125,
+  'item-196': 0x52510126,
+  'item-197': 0x52510127,
+  'item-198': 0x52510128,
+  'item-199': 0x52510129,
+  'item-200': 0x5251012A,
+  'item-201': 0x5251012B,
+  'item-202': 0x5251012C,
+  'item-203': 0x5251012D,
+  'item-204': 0x5251012E,
 };
 
 const AP_ITEM_NAMES: Readonly<Record<number, string>> = {

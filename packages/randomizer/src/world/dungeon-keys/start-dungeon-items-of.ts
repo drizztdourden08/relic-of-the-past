@@ -7,8 +7,8 @@ import type { ItemKey } from '../item-ids';
 import type { StartDungeonItemsInput } from './start-dungeon-items-of.type';
 
 const startDungeonItemsOf = ({
-  keyDropShuffle, lockedScope, dungeonItems, dungeonKeys,
-}: StartDungeonItemsInput): readonly ItemKey[] => DUNGEON_ORDER.flatMap((id) => {
+  given, keyDropShuffle, lockedScope, dungeonItems, dungeonKeys,
+}: StartDungeonItemsInput): readonly ItemKey[] => given ?? DUNGEON_ORDER.flatMap((id) => {
   const dungeon = worldDungeonOf(id);
   let keysLeft = dungeonKeys.start.get(id) ?? 0;
   return dungeonItemsOf(dungeon, keyDropShuffle, lockedScope).filter((item) => {

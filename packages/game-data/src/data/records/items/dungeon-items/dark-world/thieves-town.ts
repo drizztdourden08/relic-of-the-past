@@ -55,6 +55,15 @@ const DW_THIEVES_TOWN_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-009',
   },
+  {
+    id: 'item-198',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Thieves Town)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-009',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_THIEVES_TOWN_DUNGEON_ITEMS };

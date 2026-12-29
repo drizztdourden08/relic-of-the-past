@@ -8217,7 +8217,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.minigame.mazeItem.in-time': Record<never, never>;
     'randomizer-world:block.minigame.mazeItem.always': Record<never, never>;
     'randomizer-world:block.minigame.again': Record<never, never>;
-    'randomizer-world:block.minigame.preview.list': { place: string | number; items: string | number; percent: string | number; from: string | number; to: string | number; rounds: string | number; way: 'original' | 'chance' | 'sure' | 'limit' | (string & {}) };
+    'randomizer-world:block.minigame.preview.list': { place: string | number; items: string | number; percent: string | number; from: string | number; to: string | number; rounds: string | number; way: 'original' | 'chance' | 'sure' | 'limit' | (string & {}); price: string | number };
     'randomizer-world:block.minigame.preview.price': { from: string | number; to: string | number; money: 'yes' | 'no' | (string & {}); rounds: string | number; price: 'original' | 'by-seed' | 'every-try' | 'rising' | (string & {}) };
     'randomizer-world:block.minigame.preview.archery': { items: string | number; goals: string | number; shots: string | number; way: 'original' | 'custom' | (string & {}) };
     'randomizer-world:block.minigame.preview.maze': { from: string | number; to: string | number; clock: 'way' | 'original' | (string & {}); item: 'in-time' | 'always' | (string & {}); way: 'original' | 'by-seed' | (string & {}) };

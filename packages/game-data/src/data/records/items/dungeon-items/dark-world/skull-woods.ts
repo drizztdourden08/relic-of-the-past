@@ -55,6 +55,15 @@ const DW_SKULL_WOODS_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-008',
   },
+  {
+    id: 'item-197',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Skull Woods)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-008',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_SKULL_WOODS_DUNGEON_ITEMS };
