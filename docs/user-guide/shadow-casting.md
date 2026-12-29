@@ -2,8 +2,9 @@
 # Light and shadows
 
 > [!WARNING]
-> **In work.** Nine areas are finished: Link's house and the areas west, north (Hyrule Castle) and south of it, the Haunted Grove and the terrace
-> below it, the woods west of the castle, the outskirts of the Lost Woods, and the fortune teller north of Kakariko. Every other area looks as it always did, with the setting on or off.
+> **In work.** Seventeen areas are finished: Hyrule Castle, Link's house and the areas west and south of it, Kakariko with the maze and the houses
+> south of it, the fortune teller, the Lost Woods and their outskirts, the woodcutters, the foot of Death Mountain, the pond beside it, the smithy,
+> the woods west of the castle, the Haunted Grove and the terrace below it. Every other area looks as it always did, with the setting on or off.
 
 The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
@@ -53,7 +54,7 @@ the top.
 
 - **Tiles** picks which tiles must match for the object to be found. Turn off a tile that differs from place to place, such as the grass
   next to a tree.
-- **Outline** paints which pixels belong to the object. **Take the outline from the pixels** makes a first one from the ground colors.
+- **Outline** paints which pixels belong to the object. What you paint counts, also over the colors of the ground. **Take the outline from the pixels** makes a first one from the ground colors.
 - Drag an object from the list onto the area to place one by hand. Copies snap to the tiles; hold Shift to move by single pixels.
 
 ### Ground

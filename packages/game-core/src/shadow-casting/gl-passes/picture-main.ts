@@ -1,5 +1,10 @@
 /* @layer bridge-wasm @kind data */
 const PICTURE_MAIN = `
+const float CEILING = 0.9;
+const vec2 PALE_TAPS[8] = vec2[8](
+  vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0), vec2(2.0), vec2(-2.0, 2.0), vec2(2.0, -2.0), vec2(-2.0)
+);
+
 vec3 artAt(vec2 frame) {
   vec2 texels = vec2(textureSize(u_picture, 0));
   vec2 at = (frame - u_from.xy) * texels / u_from.zw;
@@ -8,7 +13,20 @@ vec3 artAt(vec2 frame) {
   return texture(u_picture, (floor(at) + edge) / texels).rgb;
 }
 
-vec3 shine(vec3 art, Spot spot, vec2 area) {
+float topOf(vec3 color) { return max(color.r, max(color.g, color.b)); }
+
+float paleAround(vec2 frame, float own) {
+  float pale = own;
+  vec2 cell = floor(frame) + 0.5;
+  for (int at = 0; at < 8; at += 1) {
+    float there = topOf(texture(u_picture, (cell + PALE_TAPS[at] - u_from.xy) / u_from.zw).rgb);
+    float beside = there * there;
+    pale = max(pale, abs(beside - own) < 0.34 ? beside : own);
+  }
+  return pale;
+}
+
+vec3 shine(vec3 art, Spot spot, vec2 area, vec2 frame) {
   float wrap = 0.42;
   float facing = clamp((dot(spot.normal, u_sun) + wrap) / (u_sun.z + wrap), 0.0, 1.55);
   facing = mix(facing, 1.0, 0.35 * spot.leaves);
@@ -17,9 +35,8 @@ vec3 shine(vec3 art, Spot spot, vec2 area) {
   light += u_sunColor * (sun + 0.13 * max(0.0, spot.normal.y));
   light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
   vec3 paint = art * art;
-  float pale = max(paint.r, max(paint.g, paint.b));
-  float over = max(0.0, max(light.r, max(light.g, light.b)) * u_grade.z - 1.0);
-  vec3 color = paint * light / (1.0 + over * pale);
+  float over = max(0.0, topOf(light) * u_grade.z / CEILING - 1.0);
+  vec3 color = paint * light / (1.0 + over * paleAround(frame, topOf(paint)));
   color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + paint);
   color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.07 + paint * 2.6);
   if (spot.water > 0.5) {
@@ -35,8 +52,8 @@ vec3 shine(vec3 art, Spot spot, vec2 area) {
 
 vec3 graded(vec3 color, vec2 frame) {
   color *= u_grade.z;
-  float brightest = max(color.r, max(color.g, color.b));
-  if (brightest > 0.66) color *= (0.66 + 0.34 * (1.0 - exp((0.66 - brightest) / 0.55))) / brightest;
+  float brightest = topOf(color);
+  if (brightest > CEILING) color *= (CEILING + (1.0 - CEILING) * (1.0 - exp((CEILING - brightest) / (1.0 - CEILING)))) / brightest;
   color = sqrt(max(color, 0.0));
   float grey = dot(color, vec3(0.3, 0.55, 0.15));
   color = mix(vec3(grey), color, u_grade.x);
@@ -70,18 +87,19 @@ void main() {
     if (mask.r == 6u && mask.g > 0u) spot = castSpot(area, frame, int(mask.g));
     else spot = groundSpot(clamp(area, vec2(0.5), u_size - 0.5), frame);
     if (isOutside) spot.rim = 0.0;
-    color = shine(art, spot, area);
+    color = shine(art, spot, area, frame);
     vec2 past = max(-area, area - u_size);
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
-  if (mask.r != 5u) color += u_sunColor * shafts(area, frame);
+  if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));
   float seen = smoothstep(0.0, 0.03, max(art.r, max(art.g, art.b)));
   color = graded(color, frame) * seen;
   if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
   float far = abs(frame.y / u_frame.y - 0.52) * 2.0;
   float soft = smoothstep(0.62, 1.0, far) * u_air.z;
   color = mix(color, texture(u_soft, frame / u_frame).rgb, soft);
-  color += texture(u_glow, frame / u_frame).rgb * u_more.z * seen;
+  float room = max(0.0, 1.0 - topOf(color));
+  color += texture(u_glow, frame / u_frame).rgb * u_more.z * seen * room * room;
   o_color = vec4(mix(art, color, u_strength), 1.0);
 }
 `;

@@ -919,7 +919,7 @@ A character casts through its own pixels: the core's mask says whose sprite a pi
 
 The renderer holds up to two places, each with its own maps and baked light. During a scroll between two finished areas both are drawn, every area over its own part of the picture. The tiles of the new area are complete at step 4 of the scroll, one frame each after steps 1 to 3, so the new place is built then. Clouds, wind, shafts and dust are counted from the corner of the world, not of the area, or they would jump at the seam.
 
-A pale surface keeps the drawing on it: the more light goes past full, the less a bright pixel takes of it. `strength` of the project mixes the whole light with the plain picture; it is the one number for all of it.
+A pale surface keeps the drawing on it. Its light is held back by the brightest pixel around it, not by its own, so neighbors get the same gain and keep their difference; bloom and shafts only fill what is left to white. A cast shadow fades over the last 40 pixels before a border of the area, because the shadow of a thing beyond it is not known there. `strength` of the project mixes the whole light with the plain picture; it is the one number for all of it.
 
 A scroll to an area without light keeps the old one in the picture, so its light may fade there. A loaded state, a step indoors or a change of world is another picture at once, and the light ends with it (`is-cut.ts`).
 

@@ -17,12 +17,13 @@ const partPlace = (found: FoundObject, part: ShadowPart, area: AreaPixels, groun
   const width = object.cols * TILE_PX;
   const x = found.x + (isMirrored ? width - part.x - part.width : part.x);
   const y = found.y + part.y;
-  const open = openGround(area, { x, y, width: part.width, height: part.height }, ground);
+  const isPainted = part.outline === 'pixels' && object.outline !== null;
+  const open = part.outline === 'box' || isPainted ? null : openGround(area, { x, y, width: part.width, height: part.height }, ground);
   const covers = (px: number, py: number): boolean => {
     if (px < x || py < y || px >= x + part.width || py >= y + part.height) return false;
-    if (open[(py - y) * part.width + px - x] === 1) return false;
+    if (open?.[(py - y) * part.width + px - x] === 1) return false;
     if (part.outline === 'oval') return inOval(part, px - x, py - y);
-    if (part.outline === 'box' || !object.outline) return true;
+    if (!isPainted || !object.outline) return true;
     const column = isMirrored ? width - 1 - (px - found.x) : px - found.x;
     return outlineHas(object.outline, column, py - found.y);
   };
