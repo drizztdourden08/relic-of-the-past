@@ -81,6 +81,14 @@ static void ReleaseMask(void) {
   BG1VOFS_copy2 = BG2VOFS_copy2;
 }
 
+/* On the stairs down the picture is black while the room is loaded. Once it comes back, both maps
+   are this room's, and the cone is already on the player who has yet to step out. */
+static bool ArrivesByStairs(void) {
+  enum { kStairsSubmodule = 0x0e,
+         kPictureComesBack = 0x08 };
+  return submodule_index == kStairsSubmodule && subsubmodule_index >= kPictureComesBack;
+}
+
 void GbaAlttp_KeepDarkMaskRoom(void) {
   if (!GbaAlttp_IsDarkMaskRoom()) {
     if (GbaAlttp_IsBakedRoomActive())
@@ -91,7 +99,7 @@ void GbaAlttp_KeepDarkMaskRoom(void) {
   bool carries_light = GameHook_CarriesDarkRoomLight();
   /* The cone follows the player only once he has control: during the scroll in, the upper map
      still holds the walls of the room being left, and sliding it would tear them. */
-  if (carries_light && submodule_index == 0)
+  if (carries_light && (submodule_index == 0 || ArrivesByStairs()))
     hdr_dungeon_dark_with_lantern = 1;
   CGWSEL_copy = kMathFromSubscreen;
   CGADSUB_copy = lit ? kMathAverageUpperLayer : kMathNone;

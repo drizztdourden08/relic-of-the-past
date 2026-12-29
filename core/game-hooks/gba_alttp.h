@@ -165,6 +165,8 @@ void GbaAlttp_RegisterBakedTorches(uint16 room);
 uint8 GbaAlttp_BakedRoomLayout(uint16 room);
 /* Fill the engine's stair table from the objects the cartridge lists for a baked room. */
 void GbaAlttp_RegisterBakedStairs(uint16 room);
+/* The way between two rooms fades to black where the cartridge's does (gba_room_fade.c). */
+void GbaAlttp_FadeBetweenRooms(void);
 /* A north or south door whose grid neighbour is not a palace room goes where the room's header says. */
 void GbaAlttp_RetargetVerticalDoor(bool up);
 uint16 GbaAlttp_TorchDataOffset(uint16 offset);
@@ -202,6 +204,10 @@ bool GbaAlttp_IsExtraEntranceTilePair(uint16 lower_left, uint16 lower_right);
 bool GbaAlttp_RunBossSprite(int k);
 /* The arena's additions to a sprite the room just loaded. */
 void GbaAlttp_BossAfterPrep(int k);
+/* The music a boss room of this dungeon asks for on entry; true in all its rooms (gba_boss_music.c). */
+bool GbaAlttp_BossRoomMusic(void);
+/* The doors behind the player stay open until the second boss has spoken (gba_boss_blind_intro.c). */
+bool GbaAlttp_DoorsWaitForBoss(void);
 /* In the arenas a beaten boss is back on every visit. */
 bool GbaAlttp_BossAlwaysReturns(void);
 /* Whether a sword touch on this sprite shocks the player. */
