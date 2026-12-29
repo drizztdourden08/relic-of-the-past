@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { getModule } from '@rotp/game-core';
+import { getModule, wasmMapSetSwordGoal } from '@rotp/game-core';
 import { GOAL_CONDITIONS, GOAL_HAND_IN_LINE } from '@rotp/randomizer';
 import type { HintMessageArm, SeedGoal } from '@rotp/randomizer';
 import { log } from '../../log-bus';
@@ -15,6 +15,7 @@ const armSeedGoal = (goal?: SeedGoal, lines: readonly HintMessageArm[] = []): vo
   if (!mod) return;
   mod.ccall('WasmClearSeedGoal', null, [], []);
   setSeedTableActive('goal', goal !== undefined);
+  wasmMapSetSwordGoal(goal?.conditions.includes('pedestal') === true);
   if (goal === undefined) return;
   const { conditions, needs, pieces, crystals, pendants, bosses, bossWorld, end, isCounted } = goal;
   const wanted = bitsOf(conditions.map((condition) => GOAL_CONDITIONS.indexOf(condition)));
