@@ -56,6 +56,9 @@ uint16 DevWalkSim_Goal(const DevWalkSpot *from, int dir);
 int DevWalkPass_Take(int dir, DevWalkSpot *to);
 bool DevWalkGrid_Allocate(void);
 void DevWalkGrid_Fill(const DevArea *area);
+// Every spot he can walk to from where he stands, or NULL without a game. No gate: the callers have theirs.
+const uint8 *DevWalkField_Build(void);
+const uint8 *DevWalkGrid_Bytes(void);
 int DevWalkSim_Edge(const DevWalkSpot *from, int dir, DevWalkSpot *to);
 
 #endif // DEV_WALK_H

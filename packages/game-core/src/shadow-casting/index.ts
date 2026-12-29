@@ -1,3 +1,13 @@
 /* @layer bridge-wasm @kind barrel */
-export type { ShadowRenderer } from './shadow-casting.type';
+export { areaColors, isCliffAttribute, isStandingAttribute, readAreaPixels, TILE_PX } from './area-tiles';
+export type { AreaPixels, AreaTiles } from './area-tiles';
+export { armLightScene, readCoreLight, standingCasts } from './core-frame';
+export type { CoreLightFrame } from './core-frame';
+export { buildLightScene, openGround, outlineHas, screenObjects } from './height-scene';
+export type { LightScene } from './height-scene';
+export { createLiveScene, pickMood } from './live-scene';
+export type { LiveScene } from './live-scene';
+export { findObjects, tileKey } from './object-finding';
+export type { FoundObject } from './object-finding';
 export { createShadowRenderer } from './renderer';
+export type { LightFrame, ShadowQuality, ShadowRenderer, StandingCast } from './renderer';

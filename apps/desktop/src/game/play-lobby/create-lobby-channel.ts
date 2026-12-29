@@ -18,7 +18,7 @@ const createLobbyChannel = (session: LobbySession, routeFrame: FrameRouter): Cha
       return;
     }
     if (!isOpen) presence.forget();
-    const now = presence.of(members.filter(({ id, admission }) => admission === 'approved' && id !== memberId).map(({ id }) => id));
+    const now = presence.of(members.filter(({ id, admission }) => admission === 'approved' && id !== memberId));
     if (!isOpen) {
       isOpen = true;
       events.opened();

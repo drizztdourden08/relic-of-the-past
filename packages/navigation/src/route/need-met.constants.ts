@@ -1,0 +1,22 @@
+/* @layer bridge-wasm @kind constants */
+import type { CheckId } from '@rotp/game-data';
+import { valueAt } from '../atlas';
+import { eventOpens } from './event-opens';
+import type { NeedReader } from './need-met.type';
+import { NEED_PREFIX } from './route.constants';
+
+const PREFIXED_NEEDS: Readonly<Record<string, NeedReader>> = {
+  [NEED_PREFIX.event]: eventOpens,
+  [NEED_PREFIX.bit]: (value, { areaBits, deeds }) => {
+    const [area, mask] = value.split(':').map(Number);
+    return deeds === true || (valueAt(areaBits, area ?? 0) & (mask ?? 0)) !== 0;
+  },
+  [NEED_PREFIX.came]: (place, { cameFrom }) => cameFrom === place,
+  [NEED_PREFIX.done]: (id, { done }) => done.has(id as CheckId),
+  [NEED_PREFIX.later]: (id, has) => has.done.has(id as CheckId) || (has.deeds === true && eventOpens(id, has)),
+  [NEED_PREFIX.stage]: (value, { stage }) => stage >= Number(value),
+  [NEED_PREFIX.before]: (value, { stage }) => stage < Number(value),
+  [NEED_PREFIX.money]: (value, { rupees }) => rupees >= Number(value),
+};
+
+export { PREFIXED_NEEDS };

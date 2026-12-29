@@ -169,7 +169,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The place of the hider is sealed with the server and renewed while he hides. The seeker's app asks the server only once it sees the hider near, and the server compares the places. So neither app decides alone.
 - A pose without a place name reaches everybody the options allow, one with a name only who is in that place. A seeker sends both, the hider only the second, and nothing at all while he hides.
 - The server says when a round starts and ends for it, but the clock, the points and the rules are ours. Its hiding ends early with the seal marked as done.
-- Who sent nothing for 12 seconds counts as lost. The server's member list does not tell it before protocol 1.9.0.
+- A member the server calls away counts as lost at once. Servers before lobby protocol 1.9.0 do not say it, so who sent nothing for 12 seconds counts as lost too.
 
 ## apps/desktop/src/game/host-subscriptions/
 
@@ -301,10 +301,6 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - `playOriginalSound` is async only because the first call may have to load a core.
 - PROBE_SECONDS is long enough to tell a sound from silence without paying for the full window; a scan runs it for every id on a channel. Most channels carry unused ids. A cached full render already answers the probe.
 - `probeAudibleIds` returns an empty set when the core cannot render at all, which the caller tells apart with `canPreviewOriginals`.
-
-## apps/desktop/src/game/overworld-screen/overworld-screen-id.ts
-
-The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camera is found from the camera position plus half the view (128 by 112), divided by 512 and wrapped to the grid.
 
 ## apps/desktop/src/game/play-lobby/
 

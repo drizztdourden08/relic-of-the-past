@@ -4,10 +4,9 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../GameLayer.constants';
 import type { GameLayerCanvasesProps } from './GameLayerCanvases.type';
 
 const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
-  const { canvasKey, running, shadowDebugMode, canvasRef, fxCanvasRef, shadowCanvasRef } = props;
+  const { canvasKey, running, canvasRef, fxCanvasRef, shadowCanvasRef } = props;
   const fxHidden = running ? '' : ' game-layer__fx-canvas--hidden';
   const shadowHidden = running ? '' : ' game-layer__shadow-canvas--hidden';
-  const shadowBlend = shadowDebugMode ? ' game-layer__shadow-canvas--normal-blend' : '';
 
   return (
     <>
@@ -27,13 +26,15 @@ const GameLayerCanvases = (props: GameLayerCanvasesProps) => {
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
       />
-      <Canvas
-        key={`shadow-${canvasKey}`}
-        ref={shadowCanvasRef}
-        className={`game-layer__picture game-layer__shadow-canvas${shadowHidden}${shadowBlend}`}
-        width={CANVAS_WIDTH}
-        height={CANVAS_HEIGHT}
-      />
+      {shadowCanvasRef && (
+        <Canvas
+          key={`shadow-${canvasKey}`}
+          ref={shadowCanvasRef}
+          className={`game-layer__picture game-layer__shadow-canvas${shadowHidden}`}
+          width={CANVAS_WIDTH}
+          height={CANVAS_HEIGHT}
+        />
+      )}
     </>
   );
 };

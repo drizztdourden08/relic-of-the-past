@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@drizztdourden08/archipelia-client-kit": "^0.5.0",
-    "@drizztdourden08/archipelia-lobby-protocol": "^1.8.0",
+    "@drizztdourden08/archipelia-lobby-protocol": "^1.9.0",
     "@drizztdourden08/brock-core": "^0.133.0",
     "@drizztdourden08/brock-randomizer": "^0.133.0",
     "@rotp/asset-extraction": "workspace:*",

@@ -1,5 +1,5 @@
 /* @layer shared-types @kind types */
-import type { ShadowCastingProject, ScreenShadowData } from '@rotp/game-core';
+import type { ShadowCastingProject } from '@rotp/game-core';
 import type { SimRunConfig } from '@rotp/navigation';
 import type {
   DebugCaptureDeleteSessionResult, DebugCaptureFinalizeInput, DebugCaptureFinalizeResult, DebugCaptureSessionSummary,
@@ -32,7 +32,6 @@ interface DevToolsInvokeContract {
 
   'shadow-casting:load': () => Promise<ShadowCastingProject>;
   'shadow-casting:save': (data: ShadowCastingProject) => Promise<{ success: boolean }>;
-  'shadow-casting:get-screen': (screenId: number) => Promise<ScreenShadowData | null>;
 
   'debug-capture:finalizeSession': (input: DebugCaptureFinalizeInput) => Promise<DebugCaptureFinalizeResult>;
   'debug-capture:listSessions': (input: { profileId: string }) => Promise<DebugCaptureSessionSummary[]>;

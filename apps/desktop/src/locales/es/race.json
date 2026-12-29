@@ -93,5 +93,7 @@
   "widget-code": "Código de carrera {code}",
   "history": "Carrera {code}",
   "chip.rules-changed": "Reglas cambiadas",
-  "check.clock-behind": "Se jugó más de lo que permite el reloj, o se atrasó el reloj."
+  "check.clock-behind": "Se jugó más de lo que permite el reloj, o se atrasó el reloj.",
+  "allow.path": "El camino a un check",
+  "allow.path.description": "Un clic en el rastreador dibuja en el juego el camino a un check."
 }

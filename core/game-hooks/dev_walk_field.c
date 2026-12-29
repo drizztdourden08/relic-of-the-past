@@ -126,10 +126,9 @@ static void Expand(int at) {
   }
 }
 
-EMSCRIPTEN_KEEPALIVE
-int WasmDevWalkField(void) {
-  if (!DevTeleport_Gate() || DevTeleport_PlayState() == kDevTp_NoGame) return 0;
-  if (!Allocate() || !DevWalkGrid_Allocate() || !DevWalkSim_Open()) return 0;
+const uint8 *DevWalkField_Build(void) {
+  if (DevTeleport_PlayState() == kDevTp_NoGame) return NULL;
+  if (!Allocate() || !DevWalkGrid_Allocate() || !DevWalkSim_Open()) return NULL;
   g_area = DevTeleport_Area();
   g_count = g_sims = 0;
   memset(g_index, 0xff, kIndexCells * sizeof(uint16));
@@ -142,5 +141,10 @@ int WasmDevWalkField(void) {
   PutU16(g_field, 2, (uint16)g_area.ox);
   PutU16(g_field, 4, (uint16)g_area.oy);
   PutU16(g_field, 6, (uint16)g_sims);
-  return (int)(uintptr_t)g_field;
+  return g_field;
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmDevWalkField(void) {
+  return DevTeleport_Gate() ? (int)(uintptr_t)DevWalkField_Build() : 0;
 }

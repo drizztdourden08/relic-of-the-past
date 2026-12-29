@@ -25,7 +25,7 @@ const formOptions = (t: I18n['t']): SegmentOption<RaceRoomForm>[] => [
 ];
 
 const raceWays = (settings: AppSettings): SegmentOption<RaceVia>[] => [
-  ...(settings.developerToolsEnabled ? [{ value: 'archipelia' as const, label: 'Archipelia' }] : []),
+  { value: 'archipelia', label: 'Archipelia' },
   ...(experimentalFeaturesEnabled(settings) ? [{ value: 'archipelago' as const, label: 'Archipelago' }] : []),
 ];
 
