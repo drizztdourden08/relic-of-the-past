@@ -2,7 +2,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { alttpMsuConfig, createMsuEngine } from '@rotp/msu';
 import type { MsuEngine } from '@rotp/msu';
-import { readMsuTrackFile } from '@app/storage/msu-store';
+import { locateMsuTrackFile, readMsuTrackFile } from '@app/storage/msu-store';
 import { isCurrentSession } from './is-current-session';
 import { createPreviewReportStore } from './preview-report-store';
 import type { PreviewRun, PreviewSession } from './preview-session.type';
@@ -50,6 +50,7 @@ const usePreviewSession = (pack: string | null) => {
       loadBytes: async (fileName) => {
         try { return new Uint8Array(await readMsuTrackFile(pack, fileName)); } catch { return null; }
       },
+      locateTrack: (fileName) => locateMsuTrackFile(pack, fileName),
       config: alttpMsuConfig,
       musicVolume: () => 100,
       onError: setError,

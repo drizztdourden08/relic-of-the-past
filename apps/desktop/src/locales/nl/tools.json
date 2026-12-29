@@ -7,5 +7,11 @@
   "install.step.extract": "Uitpakken",
   "install.downloading": "{label} downloaden",
   "install.checking": "De checksum controleren",
-  "install.unpacking": "{label} uitpakken"
+  "install.unpacking": "{label} uitpakken",
+  "install.looking": "Het hulpmiddel wordt gezocht...",
+  "install.needsFfmpeg": "Hiervoor is ffmpeg nodig, dat niet bij de app zit.",
+  "install.oneTime": "Eén keer downloaden, gecontroleerd met de gepubliceerde controlesom en bewaard in de gegevensmap van de app.",
+  "install.fetching": "Ophalen...",
+  "install.get": "Hulpmiddel ophalen",
+  "install.retry": "Download opnieuw proberen"
 }

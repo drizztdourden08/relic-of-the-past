@@ -1,6 +1,7 @@
 /* @layer shared-game @kind types */
 import type { DeliverableSets } from '../../world/fill/fill-options-from-snapshot';
 import type { RandomizerOptionsSnapshot } from '../../world/options.type';
+import type { RacePlayerBlock } from '../slot-data.type';
 
 interface PlayerFileInput {
   slotName?: string;
@@ -10,6 +11,7 @@ interface PlayerFileInput {
   preRolled?: Record<string, unknown>;
   deliverable?: DeliverableSets;
   deathLink?: boolean;
+  race?: RacePlayerBlock;
 }
 
 export type { PlayerFileInput };

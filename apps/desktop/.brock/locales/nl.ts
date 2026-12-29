@@ -13,6 +13,7 @@ import app_nl_features from '../../src/locales/nl/features.json';
 import app_nl_game_labels from '../../src/locales/nl/game-labels.json';
 import app_nl_game_states from '../../src/locales/nl/game-states.json';
 import app_nl_gba_differences from '../../src/locales/nl/gba-differences.json';
+import app_nl_hide_and_seek from '../../src/locales/nl/hide-and-seek.json';
 import app_nl_hub_contracts from '../../src/locales/nl/hub-contracts.json';
 import app_nl_hud_editing from '../../src/locales/nl/hud-editing.json';
 import app_nl_hud_editor from '../../src/locales/nl/hud-editor.json';
@@ -26,6 +27,7 @@ import app_nl_msu_studio from '../../src/locales/nl/msu-studio.json';
 import app_nl_msu from '../../src/locales/nl/msu.json';
 import app_nl_nav_labels from '../../src/locales/nl/nav-labels.json';
 import app_nl_profiles from '../../src/locales/nl/profiles.json';
+import app_nl_race_lobby from '../../src/locales/nl/race-lobby.json';
 import app_nl_race from '../../src/locales/nl/race.json';
 import app_nl_randomizer_rotp from '../../src/locales/nl/randomizer-rotp.json';
 import app_nl_randomizer_world from '../../src/locales/nl/randomizer-world.json';
@@ -112,6 +114,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'game-labels', kind: 'app', messages: app_nl_game_labels },
   { locale: 'nl', namespace: 'game-states', kind: 'app', messages: app_nl_game_states },
   { locale: 'nl', namespace: 'gba-differences', kind: 'app', messages: app_nl_gba_differences },
+  { locale: 'nl', namespace: 'hide-and-seek', kind: 'app', messages: app_nl_hide_and_seek },
   { locale: 'nl', namespace: 'hub-contracts', kind: 'app', messages: app_nl_hub_contracts },
   { locale: 'nl', namespace: 'hud-editing', kind: 'app', messages: app_nl_hud_editing },
   { locale: 'nl', namespace: 'hud-editor', kind: 'app', messages: app_nl_hud_editor },
@@ -125,6 +128,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'msu', kind: 'app', messages: app_nl_msu },
   { locale: 'nl', namespace: 'nav-labels', kind: 'app', messages: app_nl_nav_labels },
   { locale: 'nl', namespace: 'profiles', kind: 'app', messages: app_nl_profiles },
+  { locale: 'nl', namespace: 'race-lobby', kind: 'app', messages: app_nl_race_lobby },
   { locale: 'nl', namespace: 'race', kind: 'app', messages: app_nl_race },
   { locale: 'nl', namespace: 'randomizer-rotp', kind: 'app', messages: app_nl_randomizer_rotp },
   { locale: 'nl', namespace: 'randomizer-world', kind: 'app', messages: app_nl_randomizer_world },

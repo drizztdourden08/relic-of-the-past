@@ -11,7 +11,7 @@ const HudImage = (props: HudImageProps) => {
     atOrigin && 'hud-image--at-origin',
   ].filter(Boolean).join(' ');
 
-  return <img draggable={false} className={classes || undefined} {...rest} />;
+  return <img alt="" draggable={false} className={classes || undefined} {...rest} />;
 };
 
 export { HudImage };

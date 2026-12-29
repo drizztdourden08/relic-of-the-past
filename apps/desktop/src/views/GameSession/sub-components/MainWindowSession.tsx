@@ -15,16 +15,20 @@ import { GameSessionOverlays } from './GameSessionOverlays';
 import { useGameLocale } from '../behavior/useGameLocale';
 import { useGameSessionValue } from '../behavior/useGameSessionValue';
 import { useMarkedRebuilds } from '../behavior/useMarkedRebuilds';
+import { useRaceLobbyLink } from '@app/shell/useRaceLobbyLink';
+import { useRaceRoomLink } from '@app/shell/useRaceRoomLink';
 import type { GameSessionProps } from '../GameSession.type';
 
 const MainWindowSession = (props: GameSessionProps) => {
   const { children } = props;
   const { settings } = useSettings<AppSettings>();
-  useShowFlags({ experimental: experimentalFeaturesEnabled(settings) });
+  useShowFlags({ experimental: experimentalFeaturesEnabled(settings), developer: settings.developerToolsEnabled });
   useOrientationLock();
   useLiveAspect();
   useMarkedRebuilds();
   useLeaveGuard();
+  useRaceLobbyLink();
+  useRaceRoomLink();
   useBuildInfoAtStart();
   const value = useGameSessionValue();
   useGameLocale(value.profileMgmt.activeProfile?.language);

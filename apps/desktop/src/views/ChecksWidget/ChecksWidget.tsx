@@ -10,7 +10,7 @@ const ChecksWidgetContent = () => {
     eventStatus,
     viewMode, setViewMode, grouping, setGrouping, filter, setFilter, snapshot, stats, groupTree, run,
     panels, setPanels, expandedGroups, toggleGroup,
-  } = useTrackerData({ prefKey: 'checks' });
+  } = useTrackerData({ prefKey: 'checks', gathersPlaces: true });
   const [stickyHeader] = useStickyHeader();
   const setOpen = useTrackerPresenceStore((s) => s.setOpen);
   useEffect(() => {

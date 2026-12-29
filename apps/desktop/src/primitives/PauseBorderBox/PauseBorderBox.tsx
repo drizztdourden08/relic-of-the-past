@@ -45,10 +45,10 @@ const PauseBorderBox = (props: PauseBorderBoxProps) => {
         {children}
       </div>
       <div className="pause-panel__border" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', filter: outlineFilter(scale) }}>
-        <img src={corner} style={{ ...cornerStyle, top: 0, left: 0 }} />
-        <img src={corner} style={{ ...cornerStyle, top: 0, right: 0, transform: 'scaleX(-1)' }} />
-        <img src={corner} style={{ ...cornerStyle, bottom: 0, left: 0, transform: 'scaleY(-1)' }} />
-        <img src={corner} style={{ ...cornerStyle, bottom: 0, right: 0, transform: 'scale(-1,-1)' }} />
+        <img alt="" src={corner} style={{ ...cornerStyle, top: 0, left: 0 }} />
+        <img alt="" src={corner} style={{ ...cornerStyle, top: 0, right: 0, transform: 'scaleX(-1)' }} />
+        <img alt="" src={corner} style={{ ...cornerStyle, bottom: 0, left: 0, transform: 'scaleY(-1)' }} />
+        <img alt="" src={corner} style={{ ...cornerStyle, bottom: 0, right: 0, transform: 'scale(-1,-1)' }} />
         <div style={{ ...edgeStyle, top: 0, left: T, width: cols * T, height: T, backgroundImage: `url("${hedge}")`, backgroundRepeat: 'repeat-x' }} />
         <div style={{ ...edgeStyle, bottom: 0, left: T, width: cols * T, height: T, backgroundImage: `url("${hedge}")`, backgroundRepeat: 'repeat-x', transform: 'scaleY(-1)' }} />
         <div style={{ ...edgeStyle, top: T, left: 0, width: T, height: rows * T, backgroundImage: `url("${vedge}")`, backgroundRepeat: 'repeat-y' }} />

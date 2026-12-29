@@ -1,7 +1,7 @@
 /* @layer shared-run @kind types */
 import type { RunBuild, RunCounts, RunMark, RunSeed, RunSetup, RunStatus } from '../record/run-record.type';
 
-type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools' | 'rules-changed';
+type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools' | 'rules-changed' | 'race-ended';
 
 interface RunCardRace {
   name: string;

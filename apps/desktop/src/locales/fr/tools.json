@@ -7,5 +7,11 @@
   "install.step.extract": "Décompression",
   "install.downloading": "Téléchargement de {label}",
   "install.checking": "Vérification de la somme de contrôle",
-  "install.unpacking": "Décompression de {label}"
+  "install.unpacking": "Décompression de {label}",
+  "install.looking": "Recherche de l'outil...",
+  "install.needsFfmpeg": "Il faut ffmpeg, qui n'est pas fourni avec l'application.",
+  "install.oneTime": "Un seul téléchargement, vérifié avec sa somme de contrôle publiée et gardé dans le dossier de données de l'application.",
+  "install.fetching": "Téléchargement...",
+  "install.get": "Obtenir l'outil",
+  "install.retry": "Réessayer le téléchargement"
 }

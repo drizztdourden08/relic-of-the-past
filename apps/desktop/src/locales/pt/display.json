@@ -52,5 +52,10 @@
   "dialog.cancel": "Cancelar",
   "dialog.note.stays": "A taxa continua até que algo a mude de volta. Escolha outra taxa aqui ou use as configurações de tela do seu sistema operacional.",
   "dialog.note.synced": "Para não mexer na sua área de trabalho, cancele e ative a taxa sincronizada em tela cheia. {name} passa a pegar a taxa emprestada só durante a tela cheia e a devolve quando ela termina.",
-  "dialog.note.others": "Outras janelas podem se mover ou mudar de tamanho quando a taxa muda, e algumas telas demoram um instante para se acertar."
+  "dialog.note.others": "Outras janelas podem se mover ou mudar de tamanho quando a taxa muda, e algumas telas demoram um instante para se acertar.",
+  "ratio.detected": "Detectada: {w}:{h}",
+  "ratio.calculated": "Calculada: {w}:{h}",
+  "ratio.calculatedCapped": "Calculada: {w}:{h} (cortada pelo limite do aplicativo)",
+  "ratio.width": "Largura da proporção",
+  "ratio.height": "Altura da proporção"
 }
