@@ -101,6 +101,22 @@ static void HideSheetInBlack(void) {
     TM_copy &= ~kUpperMap;
 }
 
+/* The sheet lies in front of every sprite. A piece drawn at the foremost priority, such as a
+   dropped rupee, would shine through it wherever it lies in the dark. */
+void GbaAlttp_KeepSpritesBehindSheet(void) {
+  enum { kOamSlots = 128,
+         kPriorityBits = 0x30,
+         kForemost = 0x30,
+         kBehindUpperMap = 0x20 };
+  if (!GbaAlttp_IsDarkMaskRoom() || CGADSUB_copy != kMathNone)
+    return;
+  for (int slot = 0; slot < kOamSlots; slot++) {
+    uint8 flags = oam_buf[slot].flags;
+    if ((flags & kPriorityBits) == kForemost)
+      oam_buf[slot].flags = (flags & ~kPriorityBits) | kBehindUpperMap;
+  }
+}
+
 void GbaAlttp_KeepDarkMaskRoom(void) {
   if (!GbaAlttp_IsDarkMaskRoom()) {
     if (GbaAlttp_IsBakedRoomActive())

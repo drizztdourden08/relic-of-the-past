@@ -172,6 +172,7 @@ void GbaAlttp_FadeBetweenRooms(void);
 bool GbaAlttp_FadesInsideRoom(void);
 bool GbaAlttp_WayFades(void);
 void GbaAlttp_HideSpritesOnTheWay(void);
+void GbaAlttp_KeepSpritesBehindSheet(void);
 bool GbaAlttp_RoomChangesInBlack(void);
 /* A north or south door whose grid neighbour is not a palace room goes where the room's header says. */
 void GbaAlttp_RetargetVerticalDoor(bool up);

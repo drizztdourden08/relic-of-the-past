@@ -6603,6 +6603,7 @@ skip:
   BG1VOFS_copy2 = bg1y;
 
   LinkOam_Main();
+  GbaAlttp_KeepSpritesBehindSheet();
   Hud_RefillLogic();
   Hud_FloorIndicator();
 }
