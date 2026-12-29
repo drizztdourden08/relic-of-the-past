@@ -1287,7 +1287,8 @@ void Hud_DrawEquipmentBox() {  // 8ded29
     {{0x24ad, 0x6484, 0x24ae, 0x6485}},
     {{0x24ad, 0x64ad, 0x24ae, 0x6485}},
   };
-  if (cur_palace_index_x2 == 0xff) {
+  uint16 palace_x2 = GbaAlttp_DungeonItemPalace(cur_palace_index_x2);
+  if (palace_x2 == 0xff) {
     for (int i = 0; i < 8; i++)
       dst[HUDXY(22 + i, 26)] = 0x24F5;
     Hud_DrawItem(dst + HUDXY(25, 27), &kHudItemHeartPieces[link_heart_pieces]);
@@ -1311,12 +1312,12 @@ void Hud_DrawEquipmentBox() {  // 8ded29
      (link_bigkey << (cur_palace_index_x2 >> 1)) & 0x8000) {
     Hud_DrawItem(dst + HUDXY(28, 27), &kHudItemPalaceItem[CheckPalaceItemPosession()]);
   }
-  if (cur_palace_index_x2 != 0xff &&
-     (link_dungeon_map << (cur_palace_index_x2 >> 1)) & 0x8000) {
+  if (palace_x2 != 0xff &&
+     (link_dungeon_map << (palace_x2 >> 1)) & 0x8000) {
     Hud_DrawItem(dst + HUDXY(22, 27), &kHudItemDungeonMap[0]);
   }
-  if (cur_palace_index_x2 != 0xff &&
-     (link_compass << (cur_palace_index_x2 >> 1)) & 0x8000) {
+  if (palace_x2 != 0xff &&
+     (link_compass << (palace_x2 >> 1)) & 0x8000) {
     Hud_DrawItem(dst + HUDXY(25, 27), &kHudItemDungeonCompass[0]);
   }
 }

@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { Box, Table, TableCell, TableRow, TableSection } from '@drizztdourden08/tessera/primitives';
 import { useT } from '@drizztdourden08/brock-react';
+import { palaceOn } from '@app/game/live-settings';
 import type { StudioTabProps } from '../../behavior/studio-tab.type';
 import { useCompletedChecks } from '../../behavior/useCompletedChecks';
 import { dungeonRows } from './behavior/dungeon-rows';
@@ -14,7 +15,8 @@ const DungeonsTab = ({ block, readOnly, change }: StudioTabProps) => {
   const t = useT();
   const [filter, setFilter] = useState<WorldFilter>('all');
   const completed = useCompletedChecks(block);
-  const rows = useMemo(() => dungeonRows(completed), [completed]);
+  const hasPalace = palaceOn();
+  const rows = useMemo(() => dungeonRows(completed, hasPalace), [completed, hasPalace]);
   const shown = filter === 'all' ? rows : rows.filter(({ world }) => world === filter);
   const edit = { block, readOnly, change };
 

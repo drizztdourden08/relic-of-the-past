@@ -8,6 +8,8 @@
 // the receipt would have redone: the HUD item box, the gear palettes, the ability flags.
 #include "game_hooks_internal.h"
 #include "cheat_inventory.h"
+#include "dungeon_item_ids.h"
+#include "gba_alttp.h"
 #include "src/load_gfx.h"
 
 // Save-RAM offset of each console slot (cheat_inventory.h). The values are variables.h's
@@ -153,7 +155,10 @@ EMSCRIPTEN_KEEPALIVE
 void WasmCheatSetDungeonItem(int kind, int palace_x2, int on) {
   if (!CheatGate(kFeatures3_CheatItemGrant)) return;
   if (!CheatConsole_InPlay()) return;
-  if (palace_x2 < 0 || palace_x2 > 0x1a || (palace_x2 & 1)) {
+  // The second cartridge's dungeon has a map and a compass and no big key (gba_dungeon_items.c).
+  bool keyless = palace_x2 == DUNGEON_ITEM_KEYLESS_PALACE * 2 && GbaAlttp_IsBakedRoomActive()
+              && kind != kCheatDungeonItem_BigKey;
+  if (!keyless && (palace_x2 < 0 || palace_x2 > 0x1a || (palace_x2 & 1))) {
     printf("[Cheat] SetDungeonItem: invalid palace %d\n", palace_x2);
     return;
   }

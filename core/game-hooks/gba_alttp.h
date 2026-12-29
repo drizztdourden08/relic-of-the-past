@@ -4,6 +4,7 @@
 
 #include "src/types.h"
 #include "gba_asset_index.generated.h"
+#include "gba_ending.h"
 
 extern const uint8 *g_gba_alttp_asset_ptrs[kGbaAlttpAssetCount];
 extern uint32 g_gba_alttp_asset_sizes[kGbaAlttpAssetCount];
@@ -37,6 +38,8 @@ enum {
   kGbaPalaceFlagTechnique = 2,
   /* A shield eater kept the mirror shield; the shield shop sells it back. */
   kGbaPalaceFlagMirrorShieldEaten = 4,
+  /* The staff roll under way follows the palace's ending (gba_staff_roll.c). Not saved. */
+  kGbaPalaceFlagStaffRoll = 8,
   /* Four-bit fields of the same word: the riddle the quest stands at, and what the basket
      holds. The cartridge does not save the basket's content, so neither does the port. */
   kGbaPalaceFieldRiddle = 4,
@@ -44,7 +47,8 @@ enum {
   /* What a spin attack under way is doing. It ends with the spin, so it is not saved. */
   kGbaPalaceFieldSpin = 12,
   kGbaPalaceFieldMask = 0xf,
-  kGbaPalaceUnsavedBits = kGbaPalaceFieldMask << kGbaPalaceFieldBasket | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
+  kGbaPalaceUnsavedBits = kGbaPalaceFlagStaffRoll | kGbaPalaceFieldMask << kGbaPalaceFieldBasket
+    | kGbaPalaceFieldMask << kGbaPalaceFieldSpin,
 };
 bool GbaAlttp_PalaceFileFlag(uint16 flag);
 void GbaAlttp_SetPalaceFileFlag(uint16 flag, bool on);
@@ -67,7 +71,24 @@ bool GbaAlttp_TeleportArrivalHoldsPlayer(void);
 bool GbaAlttp_TeleportLandingSnap(void);
 bool GbaAlttp_TeleportWalkTarget(uint8 *target);
 void GbaAlttp_TeleportArrivalDone(void);
+/* The sound of shutter |door|: |sound|, or none for one in a part of a palace room out of sight. */
+uint8 GbaAlttp_ShutterSound(int door, uint8 sound);
+/* The side chambers of the entrance corridor (gba_side_chambers.c): how far the current room's side
+   doors stand in from its edge, whether a way leads into or beside the corridor, the page step of a
+   player in a side doorway, the camera behind such a door, and the chest table of a room. Outside
+   this dungeon each leaves the engine's value. */
+int GbaAlttp_SideDoorsStandIn(void);
+bool GbaAlttp_ArrivesBesideCorridor(void);
+uint8 GbaAlttp_SideDoorStep(uint8 engine_step);
+void GbaAlttp_CentreOnSideDoor(uint8 stop);
+MemBlk GbaAlttp_ChestTable(uint16 room, MemBlk table);
+/* This dungeon's place among the dungeon items (gba_dungeon_items.c): the number the item menu reads
+   them with and the bit a map or a compass found here sets. */
+uint16 GbaAlttp_DungeonItemPalace(uint16 palace_x2);
+int GbaAlttp_DungeonItemBit(int engine_bit);
 uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags);
+/* The same for the smoke and the spark of this dungeon's cannons. */
+uint8 GbaAlttp_FixtureEffectOamFlags(uint8 flags);
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second);
 /* The tags and floor overlays this dungeon adds past the base game's tables. */
 void GbaAlttp_RunRoomTags(void);
@@ -347,13 +368,5 @@ bool GbaAlttp_HurricaneAgain(void);
 
 // Shows the extra dungeon's name when the entry spotlight has opened on one of its rooms.
 void GbaAlttp_ShowNameCard(void);
-
-// The cartridge's own ending after the last boss of the extra dungeon (gba_ending.c).
-// PlaysAfterWin is the one place that decides what the win leads to: the ending in a normal
-// file, nothing more in a randomizer file. Run is the credits module's hook; false leaves the
-// frame to the engine.
-bool GbaAlttp_Ending_PlaysAfterWin(void);
-void GbaAlttp_Ending_Start(void);
-bool GbaAlttp_Ending_Run(void);
 
 #endif
