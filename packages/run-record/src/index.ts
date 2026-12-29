@@ -49,17 +49,7 @@ export { emptyRunView } from './view/empty-run-view';
 export { runCardFacts } from './card/run-card-facts';
 export { seedCardFacts } from './card/seed-card-facts';
 export { runChips } from './card/run-chips';
-export { raceText } from './race/race-text';
-export { raceCode } from './race/race-code';
-export { raceSeed } from './race/race-seed';
-export { raceMismatch } from './race/race-mismatch';
-export { raceRulesKept } from './race/race-rules-kept';
-export { placementHash } from './race/placement-hash';
-export { parseRaceSetup } from './race/parse-race-setup';
-export { RACE_BLOCK_BYTES, RACE_COUNTDOWN_MS, RACE_GROUPS, RACE_ITEMS, RACE_NAME_LENGTH, RACE_VERSION } from './race/race.constants';
-export type {
-  RaceAllow, RaceGroup, RaceItems, RaceMismatch, RaceOptions, RacePack, RaceSetup, RaceSetupProblem, RaceSetupReading, RaceSurroundings,
-} from './race/race-setup.type';
+export * from './race';
 export { EMPTY_RUN_INDEX } from './store/run-index.constants';
 export { summaryOf } from './store/summary-of';
 export { indexWithRun } from './store/index-with-run';
