@@ -1546,7 +1546,7 @@
               "box": 12,
               "step": { "from": "data", "expr": "keys == 1 ? 12.4 : 10.4" },
               "gap": 16,
-              "rowGap": { "from": "data", "expr": "keys == 1 ? 12.5 : 3.5" },
+              "rowGap": { "from": "data", "expr": "keys == 1 ? 12.5 : 4.5" },
               "arrange": "pad",
               "hide": "none",
               "perRow": 7,
@@ -1714,7 +1714,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.667 + (action == 1 ? (y < 0 ? -6.1 : 6.1) : keys == 1 ? (y > 0 ? 6.2 : -6.2) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -7 : y * 6.2)"
+                          "expr": "5.667 + (action == 1 ? (y < 0 ? -6.1 : 6.1) : keys == 1 ? (y > 0 ? 6.2 : -6.2) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -7.4 : y * 7.2)"
                         }
                       },
                       {
@@ -1991,7 +1991,7 @@
               "row": 1
             },
             "margin": {
-              "top": 17
+              "top": 18.5
             }
           }
         ]
@@ -2736,7 +2736,7 @@
           "y": 2.5
         },
         "margin": {
-          "top": 10.5,
+          "top": 11.5,
           "right": 9
         },
         "place": {
@@ -2752,7 +2752,7 @@
               "type": "controls",
               "box": 16,
               "step": { "from": "data", "expr": "keys == 1 ? 16 : 13.3" },
-              "gap": { "from": "data", "expr": "keys == 1 ? 17 : 5" },
+              "gap": { "from": "data", "expr": "keys == 1 ? 17 : 6.5" },
               "rowGap": 1,
               "dpadGround": {
                 "kind": "element",
@@ -2878,7 +2878,7 @@
                       {
                         "px": {
                           "from": "data",
-                          "expr": "5.889 + (action == 1 ? (y < 0 ? -8.2 : 8.2) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -9.4 : y * 8.2)"
+                          "expr": "5.889 + (action == 1 ? (y < 0 ? -8.2 : 8.2) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -10 : y * 9.6)"
                         }
                       },
                       {
@@ -2962,7 +2962,7 @@
                           "type": "text", "value": { "from": "data", "expr": "amount" }, "face": { "from": "font", "family": "game", "size": 16 },
                           "color": "#f8f8f8", "stroke": { "width": 2, "color": "#000000" }, "align": "center"
                         },
-                        "place": { "column": 2, "row": 2 }, "scale": 0.44, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -2.6, "bottom": -1.6 },
+                        "place": { "column": 2, "row": 2 }, "scale": 0.44, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -3.4, "bottom": -1 },
                         "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
                       },
                       {
