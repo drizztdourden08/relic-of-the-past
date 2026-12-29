@@ -4,7 +4,7 @@ import { minigameSettingsOf } from '../../minigames/settings';
 import { minigameWorldOf } from '../../minigames/world-part';
 import { sellerTermsOfSeed } from '../../sellers';
 import { startPickersOf } from './start-pickers-of';
-import { startGearOfSeed } from '../../start-of-game';
+import { startGearOfSeed } from '../../start-gear';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -13,16 +13,19 @@ import type { DeliverableSets, FillPickers } from '../fill.type';
 
 const fillOptionsFromSnapshot = (
   snapshot: RandomizerOptionsSnapshot, deliverable: DeliverableSets, pickers: FillPickers = {}, seed = '',
-): FillWorldOptions => ({
-  ...fillFlagsOf(snapshot, seed),
-  deliverableNpcLocations: deliverable.npc ?? EMPTY_DELIVERABLE,
-  deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
-  deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
-  minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
-  medallions: medallionsOfSeed(seed, snapshot.values),
-  startGear: startGearOfSeed(seed, snapshot.values),
-  sellers: sellerTermsOfSeed(seed, snapshot.values),
-  ...startPickersOf(snapshot.values, pickers),
-});
+): FillWorldOptions => {
+  const flags = fillFlagsOf(snapshot, seed);
+  return {
+    ...flags,
+    deliverableNpcLocations: deliverable.npc ?? EMPTY_DELIVERABLE,
+    deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
+    deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
+    minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
+    medallions: medallionsOfSeed(seed, snapshot.values),
+    startGear: startGearOfSeed(seed, snapshot.values, flags),
+    sellers: sellerTermsOfSeed(seed, snapshot.values),
+    ...startPickersOf(snapshot.values, pickers),
+  };
+};
 
 export { fillOptionsFromSnapshot };
