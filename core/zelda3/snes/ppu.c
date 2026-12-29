@@ -8,6 +8,7 @@
 #include "ppu.h"
 #include "src/types.h"
 #include "cut_content.h"
+#include "light_scene.h"
 
 static const uint8 kSpriteSizes[8][2] = {
   {8, 16}, {8, 32}, {8, 64}, {16, 32},
@@ -234,6 +235,7 @@ void ppu_runLine(Ppu *ppu, int line) {
 
     // evaluate sprites
     ClearBackdrop(&ppu->objBuffer);
+    GameHook_LightSceneSprites();
     ppu->lineHasSprites = !ppu->forcedBlank && ppu_evaluateSprites(ppu, sl - 1);
 
     // Outside the visible band (top OR bottom extra beyond the loaded content) → black bar row.
@@ -1204,6 +1206,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
 
   // Render main screen
   PpuDrawBackgrounds(ppu, y, false);
+  GameHook_LightSceneLine(ppu, y);
 
   // Layer probe: for one chosen physical row, record the priority byte that painted each column. A pixel in
   // an extra band can come from any layer, and which one it is decides where the fix belongs; the priority
@@ -1763,8 +1766,11 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
           uint32 bits = plane >> shift;
           int pixel = (bits >> 0) & 1 | (bits >> 7) & 2 | (bits >> 14) & 4 | (bits >> 21) & 8;
           // draw it in the buffer if there is a pixel here, and the buffer there is still empty
-          if (pixel != 0 && (dst[0] & 0xff) == 0)
+          if (pixel != 0 && (dst[0] & 0xff) == 0) {
             dst[0] = z + pixel;
+            if (g_light_owner_line != NULL)
+              g_light_owner_line[dst - ppu->objBuffer.data] = (uint8)((index >> 1) + 1);
+          }
         }
       }
     }

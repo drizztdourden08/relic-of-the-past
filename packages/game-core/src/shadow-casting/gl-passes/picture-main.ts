@@ -1,0 +1,80 @@
+/* @layer bridge-wasm @kind data */
+const PICTURE_MAIN = `
+vec3 artAt(vec2 frame) {
+  vec2 texels = vec2(textureSize(u_picture, 0));
+  vec2 at = (frame - u_from.xy) * texels / u_from.zw;
+  float share = max(1.0, u_zoom * u_from.z / texels.x);
+  vec2 edge = clamp((fract(at) - 0.5) * share + 0.5, 0.0, 1.0);
+  return texture(u_picture, (floor(at) + edge) / texels).rgb;
+}
+
+vec3 shine(vec3 art, Spot spot, vec2 area) {
+  float wrap = 0.42;
+  float facing = clamp((dot(spot.normal, u_sun) + wrap) / (u_sun.z + wrap), 0.0, 1.55);
+  float sun = spot.lit * clouds(area) * facing * play(area, spot.leaves);
+  vec3 light = u_shadeColor * mix(0.5, 1.0, spot.corner) * (0.88 + 0.12 * spot.normal.y + 0.06 * spot.normal.z);
+  light += u_sunColor * sun;
+  light += spot.lamps * u_more.x * (0.94 + 0.06 * sin(u_time * 7.0) * noise(vec2(u_time * 3.0, 1.0)));
+  vec3 color = art * art * light;
+  color += u_sunColor * spot.rim * clouds(area) * u_air.w * (0.12 + art * art);
+  color += vec3(1.0, 0.62, 0.26) * spot.glow * u_more.x * (0.35 + art * 0.9);
+  if (spot.water > 0.5) {
+    vec2 cell = floor(area);
+    float swell = noise(cell / vec2(26.0, 9.0) + vec2(u_time * 0.3, u_time * 0.42));
+    float ripple = noise(cell / vec2(6.0, 1.6) + vec2(-u_time * 0.5, u_time * 0.8));
+    float twinkle = hash(cell + floor(u_time * 5.0) * 7.0);
+    color *= 0.82 + 0.3 * swell + 0.12 * ripple;
+    color += u_sunColor * u_more.y * smoothstep(0.62, 0.86, swell) * smoothstep(0.66, 0.9, ripple) * (0.25 + step(0.86, twinkle)) * spot.lit;
+  }
+  return color;
+}
+
+vec3 graded(vec3 color, vec2 frame) {
+  color *= u_grade.z;
+  color = color / (1.0 + max(vec3(0.0), color - 0.72) * 0.55);
+  color = sqrt(max(color, 0.0));
+  float grey = dot(color, vec3(0.3, 0.55, 0.15));
+  color = mix(vec3(grey), color, u_grade.x);
+  color = (color - 0.45) * u_grade.y + 0.45;
+  vec2 off = frame / u_frame - 0.5;
+  return color * (1.0 - u_grade.w * smoothstep(0.18, 0.72, dot(off, off) * 1.9));
+}
+
+float shafts(vec2 area, vec2 frame) {
+  vec2 way = normalize(u_sun.xy);
+  float across = dot(area, vec2(-way.y, way.x));
+  float beam = noise(vec2(across / 34.0, u_time * 0.04)) * 0.7 + noise(vec2(across / 13.0 + 4.0, u_time * 0.07)) * 0.3;
+  float fall = clamp(1.0 - dot(frame / u_frame, vec2(0.55, 0.85)), 0.0, 1.0);
+  return smoothstep(0.42, 0.95, beam) * fall * fall * u_air.x;
+}
+
+void main() {
+  vec2 frame = v_at;
+  uvec2 mask = texelFetch(u_mask, ivec2(clamp(frame, vec2(0.0), u_frame - 1.0)), 0).rg;
+  vec3 art = artAt(frame);
+  vec2 area = frame + u_view;
+  bool isHud = mask.r == 4u;
+  bool isOutside = any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
+  if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
+  vec3 color;
+  if (mask.r == 5u) {
+    color = art * art * u_shadeColor;
+  } else {
+    Spot spot;
+    if (mask.r == 6u && mask.g > 0u) spot = castSpot(area, frame, int(mask.g));
+    else spot = groundSpot(clamp(area, vec2(0.5), u_size - 0.5), frame);
+    if (isOutside) spot.rim = 0.0;
+    color = shine(art, spot, area);
+  }
+  if (!isOutside) color += u_sunColor * shafts(area, frame);
+  color = graded(color, frame);
+  if (IS_SMALL) { o_color = vec4(color, 1.0); return; }
+  float far = abs(frame.y / u_frame.y - 0.52) * 2.0;
+  float soft = smoothstep(0.62, 1.0, far) * u_air.z;
+  color = mix(color, texture(u_soft, frame / u_frame).rgb, soft);
+  color += texture(u_glow, frame / u_frame).rgb * u_more.z;
+  o_color = vec4(mix(art, color, u_strength), 1.0);
+}
+`;
+
+export { PICTURE_MAIN };

@@ -31,7 +31,7 @@ interface PictureEffectsParams extends Pick<EdgeGlowLoopParams, 'canvasRef' | 's
   picture: PictureSlice | undefined;
 }
 
-type PictureEffects = Record<'fxCanvasRef' | 'shadowCanvasRef', RefObject<HTMLCanvasElement | null>>;
+type PictureEffects = Record<'fxCanvasRef', RefObject<HTMLCanvasElement | null>>;
 
 type PictureBuffer = PictureSlice['buffer'];
 

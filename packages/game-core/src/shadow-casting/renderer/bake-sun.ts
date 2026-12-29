@@ -1,0 +1,27 @@
+/* @layer bridge-wasm @kind logic */
+import { fitLayer } from '../gl-passes';
+import { LIGHT_SCALE } from './renderer.constants';
+import type { Renderer, SunLight } from './renderer.type';
+
+const bakeSun = (renderer: Renderer, sun: SunLight): void => {
+  const { gl, scene, textures, layers, passes, baked, quality } = renderer;
+  const key = [...sun.flat, sun.softness, quality].join();
+  if (!scene || baked.sun === key) return;
+  const { width, height } = scene;
+  const scale = LIGHT_SCALE[quality];
+  layers.light = fitLayer(gl, layers.light, width * scale, height * scale);
+  layers.shade = fitLayer(gl, layers.shade, width, height);
+  const box = [0, 0, width, height] as const;
+  passes.sun.run({
+    target: layers.light, box,
+    textures: { u_surface: textures.surface, u_plan: textures.plan },
+    vectors: { u_size: [width, height], u_sun: sun.flat }, floats: { u_softness: sun.softness },
+  });
+  passes.shade.run({
+    target: layers.shade, box,
+    textures: { u_plan: textures.plan }, vectors: { u_size: [width, height], u_sun: sun.flat },
+  });
+  baked.sun = key;
+};
+
+export { bakeSun };

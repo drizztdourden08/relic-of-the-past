@@ -87,7 +87,6 @@ import app_nl_views_music from '../../src/locales/nl/views-music.json';
 import app_nl_views_navigation from '../../src/locales/nl/views-navigation.json';
 import app_nl_views_player_sprite_studio from '../../src/locales/nl/views-player-sprite-studio.json';
 import app_nl_views_randomizer from '../../src/locales/nl/views-randomizer.json';
-import app_nl_views_shadow_editor from '../../src/locales/nl/views-shadow-editor.json';
 import app_nl_views_simulator from '../../src/locales/nl/views-simulator.json';
 import app_nl_views_sprite_debug from '../../src/locales/nl/views-sprite-debug.json';
 import app_nl_views_sprite_studio from '../../src/locales/nl/views-sprite-studio.json';
@@ -184,7 +183,6 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'views-navigation', kind: 'app', messages: app_nl_views_navigation },
   { locale: 'nl', namespace: 'views-player-sprite-studio', kind: 'app', messages: app_nl_views_player_sprite_studio },
   { locale: 'nl', namespace: 'views-randomizer', kind: 'app', messages: app_nl_views_randomizer },
-  { locale: 'nl', namespace: 'views-shadow-editor', kind: 'app', messages: app_nl_views_shadow_editor },
   { locale: 'nl', namespace: 'views-simulator', kind: 'app', messages: app_nl_views_simulator },
   { locale: 'nl', namespace: 'views-sprite-debug', kind: 'app', messages: app_nl_views_sprite_debug },
   { locale: 'nl', namespace: 'views-sprite-studio', kind: 'app', messages: app_nl_views_sprite_studio },

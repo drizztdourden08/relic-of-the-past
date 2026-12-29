@@ -1,0 +1,72 @@
+/* @layer bridge-wasm @kind types */
+import type { ShadowPart } from '../../shadow-casting-types';
+
+interface SceneLamp {
+  x: number;
+  y: number;
+  height: number;
+  radius: number;
+  strength: number;
+  color: string;
+}
+
+interface LightScene {
+  width: number;
+  height: number;
+  surface: Float32Array;
+  plan: Float32Array;
+  marks: Uint8Array;
+  lamps: SceneLamp[];
+}
+
+interface SceneDraft {
+  width: number;
+  height: number;
+  ground: Float32Array;
+  rise: Float32Array;
+  footing: Float32Array;
+  normalX: Float32Array;
+  normalY: Float32Array;
+  plan: Float32Array;
+  leaves: Uint8Array;
+  planLeaves: Uint8Array;
+  glow: Uint8Array;
+  water: Uint8Array;
+}
+
+interface PartPlace {
+  part: ShadowPart;
+  x: number;
+  y: number;
+  covers: (x: number, y: number) => boolean;
+}
+
+interface PixelBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+interface PartColumn {
+  x: number;
+  top: number;
+  bottom: number;
+}
+
+interface ColumnProfile {
+  back: number;
+  depth: number;
+  heightAt: (row: number) => number;
+}
+
+interface SurfacePoint {
+  x: number;
+  y: number;
+  rise: number;
+  footing: number;
+  normalX: number;
+  normalY: number;
+}
+
+export type { ColumnProfile, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };

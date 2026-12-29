@@ -1,0 +1,106 @@
+/* @layer core-game-hooks @kind native */
+// Who stands in the picture: every OAM entry of the frame gets the number of the character that drew it,
+// and every character the box of its pixels and how high above the ground it is (light_scene.h).
+//
+// The owners come from the watch of the sprite packs (sprite_replace_watch.c). Link is not in it: the
+// player's own builder marks his body, and his sword, shield and shadow are the unowned entries of the
+// twelve that builder writes.
+#include "game_hooks_internal.h"
+#include "light_scene.h"
+#include "sprite_replace.h"
+#include "sprite_replace_table.h"
+
+enum { kSlots = 128,
+       kLinkSlots = 12,
+       kHidden = 0xf0 };
+
+static LightCast s_cast[kLightCast_Max];
+static int s_count;
+static uint8 s_of_slot[kSlots];
+static uint16 s_hidden_word[kSlots];
+static uint8 s_hidden_high[kSlots];
+static uint8 s_hidden[kSlots];
+static int s_hidden_count;
+
+const LightCast *LightCast_All(int *count) {
+  *count = s_count;
+  return s_cast;
+}
+
+uint8 LightCast_OfSlot(int slot) {
+  return slot < 0 || slot >= kSlots ? kLightCast_None : s_of_slot[slot];
+}
+
+void LightCast_Grow(uint8 cast, int x, int y) {
+  LightCast *c = &s_cast[cast - 1];
+  if (x < c->left) c->left = (int16)x;
+  if (x > c->right) c->right = (int16)x;
+  if (y < c->top) c->top = (int16)y;
+  if (y > c->bottom) c->bottom = (int16)y;
+}
+
+static int HeightOf(int kind, int slot) {
+  if (kind == kReplaceCast_Sprite) return sprite_z[slot & 15];
+  if (kind == kReplaceCast_Ancilla) return slot < 10 ? ancilla_z[slot] : 0;
+  if (kind == kLightCast_Link) return (int16)link_z_coord > 0 && BYTE(link_z_coord) < 0xf0 ? BYTE(link_z_coord) : 0;
+  return 0;
+}
+
+static uint8 NumberOf(int kind, int id, int slot) {
+  for (int i = 0; i < s_count; i++)
+    if (s_cast[i].kind == kind && s_cast[i].slot == slot) return (uint8)(i + 1);
+  if (s_count == kLightCast_Max) return kLightCast_None;
+  s_cast[s_count] = (LightCast){
+    .kind = (int16)kind,
+    .id = (int16)id,
+    .slot = (int16)slot,
+    .height = (int16)HeightOf(kind, slot),
+    .left = 0x7fff,
+    .right = -1,
+    .top = 0x7fff,
+    .bottom = -1,
+  };
+  return (uint8)++s_count;
+}
+
+// The ovals the game draws under a character: Link's two halves and the large one use cell 0x6c, the small
+// one is 0x38 under a sprite and 0x28 or 0x38 under Link in the air.
+static bool IsOval(const OamEnt *entry, bool link) {
+  if (entry->charnum == 0x6c) return true;
+  if ((entry->flags & 1) != 0) return false;
+  return entry->charnum == 0x38 || (link && entry->charnum == 0x28);
+}
+
+static void Hide(Ppu *ppu, int slot) {
+  s_hidden[s_hidden_count] = (uint8)slot;
+  s_hidden_word[s_hidden_count] = ppu->oam[slot * 2];
+  s_hidden_high[s_hidden_count++] = ppu->oamHighY[slot];
+  ppu->oam[slot * 2] = (uint16)(kHidden << 8 | (ppu->oam[slot * 2] & 0xff));
+  ppu->oamHighY[slot] = 0;
+}
+
+void LightCast_Begin(Ppu *ppu) {
+  const int link = sort_sprites_offset_into_oam_buffer >> 2;
+  s_count = s_hidden_count = 0;
+  memset(s_of_slot, kLightCast_None, sizeof(s_of_slot));
+  for (int slot = 0; slot < kSlots; slot++) {
+    const OamEnt *entry = (const OamEnt *)&ppu->oam[slot * 2];
+    const uint8 *owner = ReplaceWatch_Owner(slot);
+    const bool nobody = owner[0] == 0xff;
+    const bool is_link = g_oam_player[slot] || (nobody && slot >= link && slot < link + kLinkSlots);
+    if (nobody && !is_link) continue;
+    if (IsOval(entry, is_link)) {
+      if (g_light_scene_flags & kLightScene_HideOvals) Hide(ppu, slot);
+      continue;
+    }
+    s_of_slot[slot] = is_link ? NumberOf(kLightCast_Link, 0, 0) : NumberOf(owner[0], owner[1], owner[3]);
+  }
+}
+
+void LightCast_End(Ppu *ppu) {
+  for (int i = 0; i < s_hidden_count; i++) {
+    ppu->oam[s_hidden[i] * 2] = s_hidden_word[i];
+    ppu->oamHighY[s_hidden[i]] = s_hidden_high[i];
+  }
+  s_hidden_count = 0;
+}
