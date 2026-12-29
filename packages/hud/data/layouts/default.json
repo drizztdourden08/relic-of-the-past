@@ -3490,7 +3490,7 @@
                   "id": "order-name",
                   "element": {
                     "type": "text",
-                    "value": "{sort.name}",
+                    "value": "{sort.tools}",
                     "face": {
                       "from": "font",
                       "family": "game",

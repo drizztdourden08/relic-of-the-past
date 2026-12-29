@@ -282,6 +282,7 @@
   "text.notice-detail.note": "De tweede regel van de melding, leeg als er geen is.",
   "text.button.note": "In de lijst met voorwerpknoppen de naam van die knop.",
   "text.sort-name.note": "De naam van de volgorde op de open pagina.",
+  "text.sort-of-list.note": "De naam van de volgorde van de lijst {name}, waar de cursor ook staat.",
   "variable.acquired.note": "Als hoeveelste je het kreeg: 1 is het eerste. 0 als je het niet hebt.",
   "variable.name-order.note": "De plek op alfabet, in de taal van de speler.",
   "variable.group-order.note": "De plek als dingen van dezelfde soort bij elkaar staan.",

@@ -282,6 +282,7 @@
   "text.notice-detail.note": "Andra raden i aviseringen, tom när den saknas.",
   "text.button.note": "I listan över föremålsknappar, namnet på den knappen.",
   "text.sort-name.note": "Namnet på ordningen som används på den öppna sidan.",
+  "text.sort-of-list.note": "Namnet på ordningen i listan {name}, var markören än är.",
   "variable.acquired.note": "Vilken plats i ordningen du fick det: 1 är först. 0 när du inte har det.",
   "variable.name-order.note": "Platsen i alfabetisk ordning, på spelarens språk.",
   "variable.group-order.note": "Platsen när saker av samma slag står ihop.",

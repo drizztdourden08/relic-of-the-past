@@ -282,6 +282,7 @@
   "text.notice-detail.note": "通知の2行目。なければ空。",
   "text.button.note": "アイテムボタンのリストでの、そのボタンの名前です。",
   "text.sort-name.note": "開いているページで使っている並び順の名前です。",
+  "text.sort-of-list.note": "リスト {name} の並び順の名前です。カーソルの位置は関係ありません。",
   "variable.acquired.note": "手に入れた順番。1が最初。持っていなければ0。",
   "variable.name-order.note": "プレイヤーの言語での名前順の位置です。",
   "variable.group-order.note": "同じ種類をまとめたときの位置です。",

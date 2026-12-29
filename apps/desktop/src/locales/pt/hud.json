@@ -282,6 +282,7 @@
   "text.notice-detail.note": "A segunda linha da notificação, vazia quando não há.",
   "text.button.note": "Na lista de botões de item, o nome desse botão.",
   "text.sort-name.note": "O nome da ordem em uso na página aberta.",
+  "text.sort-of-list.note": "O nome da ordem da lista {name}, onde quer que esteja o cursor.",
   "variable.acquired.note": "Em que lugar você o conseguiu: 1 é o primeiro. 0 quando você não o tem.",
   "variable.name-order.note": "O lugar em ordem alfabética, no idioma do jogador.",
   "variable.group-order.note": "O lugar quando coisas do mesmo tipo ficam juntas.",

@@ -282,6 +282,7 @@
   "text.notice-detail.note": "The second line of the notice, empty when there is none.",
   "text.button.note": "In the list of item buttons, the name of that button.",
   "text.sort-name.note": "The name of the order in use on the open page.",
+  "text.sort-of-list.note": "The name of the order the list {name} is in, wherever the cursor is.",
   "variable.acquired.note": "The place in which you got it: 1 is the first. 0 when you do not own it.",
   "variable.name-order.note": "Its place in alphabetical order, in the player's language.",
   "variable.group-order.note": "Its place when things of one kind stand together.",

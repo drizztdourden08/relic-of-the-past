@@ -282,6 +282,7 @@
   "text.notice-detail.note": "Drugi wiersz powiadomienia, pusty gdy go nie ma.",
   "text.button.note": "Na liście przycisków przedmiotów nazwa tego przycisku.",
   "text.sort-name.note": "Nazwa kolejności użytej na otwartej stronie.",
+  "text.sort-of-list.note": "Nazwa kolejności listy {name}, niezależnie od miejsca kursora.",
   "variable.acquired.note": "Które z kolei zostało zdobyte: 1 to pierwsze. 0, gdy go nie masz.",
   "variable.name-order.note": "Miejsce w porządku alfabetycznym, w języku gracza.",
   "variable.group-order.note": "Miejsce, gdy rzeczy jednego rodzaju stoją razem.",

@@ -282,6 +282,7 @@
   "text.notice-detail.note": "Die zweite Zeile der Meldung, leer wenn es keine gibt.",
   "text.button.note": "In der Liste der Gegenstandstasten der Name dieser Taste.",
   "text.sort-name.note": "Der Name der Sortierung auf der offenen Seite.",
+  "text.sort-of-list.note": "Der Name der Sortierung der Liste {name}, egal wo der Cursor steht.",
   "variable.acquired.note": "Als wievielter er erhalten wurde: 1 ist der erste. 0, wenn du ihn nicht besitzt.",
   "variable.name-order.note": "Seine Stelle im Alphabet, in der Sprache des Spielers.",
   "variable.group-order.note": "Seine Stelle, wenn Gleichartiges beisammen steht.",

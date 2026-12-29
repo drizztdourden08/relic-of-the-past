@@ -282,6 +282,7 @@
   "text.notice-detail.note": "La seconda riga dell'avviso, vuota se non c'è.",
   "text.button.note": "Nell'elenco dei pulsanti oggetto, il nome di quel pulsante.",
   "text.sort-name.note": "Il nome dell'ordine in uso nella pagina aperta.",
+  "text.sort-of-list.note": "Il nome dell'ordine dell'elenco {name}, ovunque sia il cursore.",
   "variable.acquired.note": "Il posto in cui l'hai ottenuto: 1 è il primo. 0 se non ce l'hai.",
   "variable.name-order.note": "Il suo posto in ordine alfabetico, nella lingua del giocatore.",
   "variable.group-order.note": "Il suo posto quando le cose dello stesso tipo stanno insieme.",
