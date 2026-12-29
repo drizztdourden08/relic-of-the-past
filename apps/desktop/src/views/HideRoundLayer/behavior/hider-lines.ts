@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
-import type { RoundLine, RoundLinesRequest } from '../HideRound.type';
-import { roundClock } from './round-clock';
+import type { RoundLine, RoundLinesRequest } from '../HideRoundLayer.type';
+import { roundClock } from '@app/hide-draft';
 
 const groundLine = ({ store: { fault, putBack }, t }: RoundLinesRequest): RoundLine => {
   if (fault !== null) return { id: 'ground', values: { kind: 'place', tone: 'warning', title: t('hide-and-seek:fault.title'), detail: t(`hide-and-seek:fault.${fault}`) } };

@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useRef } from 'react';
 import { getInputManager } from '@app/game';
-import { PAD_QUIET_MS } from '../HideRound.constants';
+import { PAD_QUIET_MS } from '../HideRoundCard.constants';
 
 const usePadPress = (isOn: boolean, onPress: () => void): void => {
   const pressRef = useRef(onPress);

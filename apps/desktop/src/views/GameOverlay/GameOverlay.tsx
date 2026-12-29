@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { useLocationNotification } from '../../hooks/useLocationNotification';
 import { useDeliveryQueueSync } from './behavior/useDeliveryQueueSync';
 import { useEnhancedAspectWatch } from './behavior/useEnhancedAspectWatch';
-import { HideRoundLayer } from '../HideRound';
+import { HideRoundLayer } from '../HideRoundLayer';
 import { PlayerNames } from '../PlayerNames';
 import { MainHudLayer } from './sub-components/MainHudLayer';
 import { PictureLayers } from './sub-components/PictureLayers';

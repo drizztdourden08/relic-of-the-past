@@ -15,44 +15,42 @@ const createGroundWatch = () => {
   let stoodSince = 0;
   let checkedAt = -Infinity;
   let isChecked = false;
-  let fault: HidingFault | null = null;
   let screenId: string | null = null;
 
   const goBack = (why: HidingFault | null): void => {
     if (good === null || !putBack(good)) return;
     useHideStore.setState(({ putBack: times }) => ({ putBack: times + 1, fault: why }));
-    checkedAt = -Infinity;
   };
 
-  const look = ({ game, pose, at }: HiderTurn): void => {
-    const spot = readSpot(pose);
-    const here = `${spot.place.world}:${spot.place.screen}:${spot.x}:${spot.y}`;
-    if (here !== seenAt) {
-      seenAt = here;
-      stoodSince = at;
-      isChecked = false;
-    }
-    if (isChecked || !spot.place.firm || at - stoodSince < STANDS_AFTER_MS || at - checkedAt < CHECK_EVERY_MS) return;
+  const judge = ({ game, pose, at }: HiderTurn): HidingFault | null => {
     checkedAt = at;
-    const check = checkGround(game.rules, pose);
-    if (check === null) return;
     isChecked = true;
-    ({ fault, screenId } = check);
-    if (fault === null) good = { spot, entrance: pose.entrance };
-    useHideStore.setState({ fault });
+    const check = checkGround(game.rules, pose);
+    if (check === null) return 'not-standing';
+    ({ screenId } = check);
+    if (check.fault === null) good = { spot: readSpot(pose), entrance: pose.entrance };
+    useHideStore.setState({ fault: check.fault });
+    return check.fault;
   };
 
   return {
-    look,
+    look: (turn: HiderTurn): void => {
+      const { at, pose } = turn;
+      const { place, x, y } = readSpot(pose);
+      const here = `${place.world}:${place.screen}:${x}:${y}`;
+      if (here !== seenAt) {
+        seenAt = here;
+        stoodSince = at;
+        isChecked = false;
+      }
+      if (isChecked || !place.firm || at - stoodSince < STANDS_AFTER_MS || at - checkedAt < CHECK_EVERY_MS) return;
+      judge(turn);
+    },
     screenId: (): string | null => screenId,
     settle: (turn: HiderTurn): void => {
-      checkedAt = -Infinity;
-      stoodSince = -Infinity;
-      isChecked = false;
-      look(turn);
-      const now = readSpot(turn.pose);
-      if (good !== null && (!isChecked || fault !== null)) goBack(fault);
-      hid = good?.spot ?? now;
+      const fault = judge(turn);
+      if (fault !== null) goBack(fault);
+      hid = good?.spot ?? readSpot(turn.pose);
     },
     keepIn: ({ game, pose }: HiderTurn): void => {
       const now = readSpot(pose);

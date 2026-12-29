@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The points table of hide and seek: the place, the last round and all points of each player.',
   useWhen: ['After a round, over the held game and on the Hide and seek page.'],
-  avoidWhen: [{ case: 'The places of a race.', use: 'RaceStandings' }],
+  avoidWhen: [{ case: 'A table to sort and filter.', use: 'DataTable' }],
   rules: ['Whoever is ready for the next round has a check mark.', 'It counts nothing itself; the rules package does.'],
   a11y: ['Each column has a header.'],
   buildingBlock: true,

@@ -2,8 +2,8 @@
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { HudNotice } from '@app/compounds/HudNotice';
 import { useLayoutNotices } from '@app/hooks/useLayoutNotices';
-import { STEADY } from '../HideRound.constants';
-import type { RoundLinesProps } from '../HideRound.type';
+import { STEADY } from '../HideRoundLayer.constants';
+import type { RoundLinesProps } from '../HideRoundLayer.type';
 
 const RoundLines = ({ lines, height }: RoundLinesProps) => {
   const skin = useLayoutNotices(height);

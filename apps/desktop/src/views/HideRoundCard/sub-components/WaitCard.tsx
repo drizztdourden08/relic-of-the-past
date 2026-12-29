@@ -1,10 +1,10 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Card, Stack, Text } from '@drizztdourden08/tessera/primitives';
-import { roundClock } from '../behavior/round-clock';
-import type { RoundCardProps } from '../HideRound.type';
+import { roundClock } from '@app/hide-draft';
+import type { RoundCardProps } from '../HideRoundCard.type';
 
-const WaitCard = ({ game }: RoundCardProps) => {
+const WaitCard = ({ game }: Pick<RoundCardProps, 'game'>) => {
   const t = useT();
   const { round, rules } = game;
   const note = rules.picture.kind === 'words' ? 'hide-and-seek:wait.note-words' : 'hide-and-seek:wait.note';

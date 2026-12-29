@@ -9,7 +9,7 @@ interface HideRoundLayerProps {
 }
 
 interface RoundLinesRequest {
-  store: HideStore;
+  store: Pick<HideStore, 'clues' | 'warmth' | 'fault' | 'putBack' | 'close'>;
   game: HideGame;
   me: string;
   t: I18n['t'];
@@ -25,9 +25,16 @@ interface RoundLinesProps {
   height: number;
 }
 
-interface RoundCardProps {
+interface RoundPictureProps {
   game: HideGame;
-  me: string;
+  isHider: boolean;
+  height: number;
 }
 
-export type { HideRoundLayerProps, RoundCardProps, RoundLine, RoundLinesProps, RoundLinesRequest };
+interface PlayedRound {
+  me: string;
+  game: HideGame;
+  isHider: boolean;
+}
+
+export type { HideRoundLayerProps, PlayedRound, RoundLine, RoundLinesProps, RoundLinesRequest, RoundPictureProps };

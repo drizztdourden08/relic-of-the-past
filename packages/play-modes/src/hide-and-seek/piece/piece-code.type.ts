@@ -15,6 +15,14 @@ interface PieceRequestToWrite {
   step: number;
 }
 
+interface PieceHead {
+  round: number;
+  step: number;
+  width: number;
+  height: number;
+  colours: number;
+}
+
 interface DrawnPiece {
   round: number;
   step: number;
@@ -28,4 +36,4 @@ interface FewColours {
   marks: Uint8Array;
 }
 
-export type { DrawnPiece, FewColours, GamePicture, PieceRequestToWrite };
+export type { DrawnPiece, FewColours, GamePicture, PieceHead, PieceRequestToWrite };

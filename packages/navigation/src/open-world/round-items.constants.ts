@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind constants */
+import type { RoundItem } from './round-items.type';
+
 const BOTTLE_FIELDS = ['item.bottle-index', 'item.bottle.1', 'item.bottle.2', 'item.bottle.3', 'item.bottle.4'] as const;
 
 const FIELDS_OF_ITEM = {
@@ -24,9 +26,6 @@ const FIELDS_OF_ITEM = {
   'mirror': ['item.mirror'],
 } as const satisfies Record<string, readonly string[]>;
 
-type RoundItem = keyof typeof FIELDS_OF_ITEM;
-
 const ROUND_ITEMS = Object.keys(FIELDS_OF_ITEM) as readonly RoundItem[];
 
 export { FIELDS_OF_ITEM, ROUND_ITEMS };
-export type { RoundItem };

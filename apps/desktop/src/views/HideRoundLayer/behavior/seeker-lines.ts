@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind logic */
 import { msToNextStep } from '@rotp/play-modes';
-import type { RoundLine, RoundLinesRequest } from '../HideRound.type';
-import { clockText } from './clock-text';
+import type { RoundLine, RoundLinesRequest } from '../HideRoundLayer.type';
+import { clockText } from '@app/hide-draft';
 import { clueLines } from './clue-lines';
-import { roundClock } from './round-clock';
+import { roundClock } from '@app/hide-draft';
 
 const seekerLines = (request: RoundLinesRequest): RoundLine[] => {
   const { game, me, t } = request;

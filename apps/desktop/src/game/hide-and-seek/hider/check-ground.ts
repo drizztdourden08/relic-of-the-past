@@ -4,9 +4,8 @@ import type { HideRules } from '@rotp/play-modes';
 import type { Pose } from '@rotp/play-together';
 import { readHidingPlace } from '../read-hiding-place';
 import { readSpot } from '../read-spot';
+import { NO_AIR } from './check-ground.constants';
 import type { GroundCheck } from './hider.type';
-
-const NO_AIR = 0xffff;
 
 const isOnGround = ({ z }: Pose): boolean => z === 0 || z >= NO_AIR;
 

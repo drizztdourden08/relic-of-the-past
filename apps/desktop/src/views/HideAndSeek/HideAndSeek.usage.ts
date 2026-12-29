@@ -4,7 +4,7 @@ import type { ComponentUsage } from '@drizztdourden08/tessera';
 const usage = {
   job: 'The Hide and seek page: the rules of the host, the players, the start, and the points between the rounds.',
   useWhen: ['On its own page of the app menu, with Developer Tools on.'],
-  avoidWhen: [{ case: 'The round itself.', use: 'HideRound' }],
+  avoidWhen: [{ case: 'A question with an answer.', use: 'Dialog' }],
   rules: ['Only the host changes the rules, and only before he opens the game.', 'The connection belongs to the running game, not to this page.'],
   a11y: ['Every rule is a labelled control.'],
   buildingBlock: true,

@@ -3,14 +3,15 @@ import type { HideRules } from '@rotp/play-modes';
 
 type RuleGroup = 'round' | 'picture' | 'hider' | 'world' | 'points';
 
+type ValueKind = 'word' | 'time' | 'number' | 'count' | 'size';
+
 interface RuleChoice {
   id: string;
   group: RuleGroup;
   values: readonly string[];
-  isTime?: boolean;
-  isPlain?: boolean;
+  shows: ValueKind;
   read: (rules: HideRules) => string;
   write: (rules: HideRules, value: string) => HideRules;
 }
 
-export type { RuleChoice, RuleGroup };
+export type { RuleChoice, RuleGroup, ValueKind };

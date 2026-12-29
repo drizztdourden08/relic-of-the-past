@@ -1,17 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import { liveSettingsNow } from '@rotp/game-core';
-import { isRoundRunning } from '../prepared-round/is-round-running';
-import { refuseRunAction } from './refuse-run-action';
+import { statesRefused } from './states-refused';
 
-const stateSaveRefused = (): boolean => {
-  if (isRoundRunning()) {
-    refuseRunAction('round-state');
-    return true;
-  }
-  const settings = liveSettingsNow();
-  if (settings === null || !settings.runTimerEnabled || settings.runSaveStatesAllowed) return false;
-  refuseRunAction('state-save');
-  return true;
-};
+const stateSaveRefused = (): boolean => statesRefused('state-save');
 
 export { stateSaveRefused };
