@@ -17,10 +17,21 @@
 static uint8 *s_piece_frame = NULL;
 static size_t s_piece_size = 0;
 
-// Buffer pointer of g_snes_width x g_snes_height pixels in tight rows, or 0 without memory.
+// The size of the view, or of the console's own picture in a core without a window.
+EMSCRIPTEN_KEEPALIVE
+int WasmGetPieceFrameWidth(void) {
+  return g_snes_width ? g_snes_width : 256;
+}
+
+EMSCRIPTEN_KEEPALIVE
+int WasmGetPieceFrameHeight(void) {
+  return g_snes_height ? g_snes_height : 224;
+}
+
+// Buffer pointer of the picture in tight rows, or 0 without memory.
 EMSCRIPTEN_KEEPALIVE
 int WasmRenderPieceFrame(void) {
-  size_t pitch = (size_t)g_snes_width * 4, size = pitch * (size_t)g_snes_height;
+  size_t pitch = (size_t)WasmGetPieceFrameWidth() * 4, size = pitch * (size_t)WasmGetPieceFrameHeight();
   if (size != s_piece_size) {
     free(s_piece_frame);
     s_piece_frame = (uint8 *)calloc(size, 1);
@@ -30,14 +41,4 @@ int WasmRenderPieceFrame(void) {
   uint32 flags = ((uint32)g_ppu_render_flags & ~(uint32)kPpuRenderFlags_4x4Mode7) | kPpuRenderFlags_NoBG3;
   ZeldaDrawPpuFrame(s_piece_frame, pitch, flags);
   return (int)(uintptr_t)s_piece_frame;
-}
-
-EMSCRIPTEN_KEEPALIVE
-int WasmGetPieceFrameWidth(void) {
-  return g_snes_width;
-}
-
-EMSCRIPTEN_KEEPALIVE
-int WasmGetPieceFrameHeight(void) {
-  return g_snes_height;
 }

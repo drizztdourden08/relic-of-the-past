@@ -111,6 +111,11 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Doors, floors and blocks are read while a room loads. A room that is already on the screen keeps its own until Link leaves it.
 - Under Vanilla Safe the core runs with the byte at 0, whatever was asked for.
 
+## packages/game-core/src/bridge/render/wasm-render-piece-frame.ts
+
+- The picture of a hide and seek round, drawn once more without the third background layer. The HUD, text boxes and the menus are on that layer, and so are some fogs. The names over the players are drawn by the app and were never in it.
+- It has the size of the game's own picture, also when the screen shows the map in four times the detail.
+
 ## packages/game-core/src/bridge/player-state.ts
 
 - Live player-state bytes for the widget's state chips (WasmGetPlayerStateInfo). Byte layout mirrors state_queries.c.

@@ -41,3 +41,24 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 - Near counts the wider of the two distances between the players, in tiles of 16 pixels. Touching is one tile. A wall between them is not seen here.
 - After a change of screen the hider cannot be found for 5 seconds. A seeker who changes the screen has no wait, or he would stand beside the hider for 5 seconds.
 - `SHUT_ROOM_GROUPS` names every room no seeker can walk to, grouped by the reason, and `mayHideIn` refuses them all. `lastRoom` has no way out. `noWayIn` has no door that leads in. `caneOnly` is crossed only on platforms the cane makes. `blockedHole` needs a fall through a hole that stands behind blocks. `optionalPalace` is a palace that exists only when its own option is on. A room outside the list can still hold ground nobody reaches, which is what `lastGoodGround` is for.
+
+## packages/play-modes/src/hide-and-seek/table/
+
+- A table is the setup of a game and the ordered list of what happened. Every app replays the list and gets the same game, so nothing but the list travels.
+- Only the host adds to the list. The others ask, and `answerAsk` decides: the host alone starts and stops, the hider alone says that he is hidden and who found him, and a round starts by itself when everybody is ready. A server can take the place of the host with the same function.
+
+## packages/play-modes/src/hide-and-seek/wire/
+
+- The first byte `HIDE_MARK` keeps these messages apart from the ones of playing together, so both share one connection.
+- A note is read field by field and refused as a whole when one field is wrong. The rules go through `parseHideRules`.
+
+## packages/play-modes/src/hide-and-seek/piece/
+
+- A piece is a palette and one byte per pixel, packed with deflate. The game shows up to 256 colours at a time, and more only with fog or a fade. Then the low bits of the colours go first.
+- `msToNextPiece` keeps the stream at 32 KB a second: small pieces go 5 times a second, a whole screen about 3 times.
+- The unpacked length is known from the head, and a longer one is refused while it unpacks.
+
+## packages/play-modes/src/hide-and-seek/referee/
+
+- The hider's app judges, because it is the only app that knows both places. `mayGetPlace` says who may get whose place: the seekers send theirs to the hider, and the hider sends his only to a seeker in the same place or to one who already found him.
+- A wall counts with touch and near. With the same screen it does not, because the rule asks for no more than being there.
