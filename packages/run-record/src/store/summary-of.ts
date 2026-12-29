@@ -14,6 +14,7 @@ const summaryOf = (run: RunRecord, now: number): RunSummary => {
     seedName: setup.seed?.name ?? null,
     marks,
     code,
+    ...(setup.race === undefined ? {} : { race: setup.race.code }),
   };
 };
 

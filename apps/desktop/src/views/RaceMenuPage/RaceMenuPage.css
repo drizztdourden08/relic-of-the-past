@@ -1,0 +1,12 @@
+/* @layer renderer-components @kind style */
+.race-page {
+  inline-size: 100%;
+  max-inline-size: var(--race-page-w);
+  margin-inline: auto;
+  padding: var(--space-lg);
+}
+
+.race-page__clock {
+  color: var(--c-primary-text);
+  font-size: var(--text-2xl);
+}

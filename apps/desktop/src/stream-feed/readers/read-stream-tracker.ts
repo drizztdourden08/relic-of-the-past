@@ -4,6 +4,7 @@ import type { CheckId } from '@rotp/game-data';
 import { normalPlacement } from '@rotp/navigation';
 import { completedLocationKeys, locationKeyOfCheck } from '@rotp/randomizer';
 import type { TrackerSlice } from '@rotp/stream-views';
+import { activeRace } from '@app/game/race/active-race';
 import { firedLocations, getSessionState } from '@app/game/randomizer-client';
 import { getCompletedChecks, getCurrentInventory } from '@app/game/tracker';
 import { rotpKindOf } from '@app/randomizer/rotp-randomizer/rotp-tracker/rotp-tracker-kind-of';
@@ -13,6 +14,8 @@ import { checkCardNow } from './check-card-now';
 import { shownRun } from './shown-run';
 import { takenInOrder } from './taken-in-order';
 import { trackerAreas } from './tracker-areas';
+
+const isOpen = (widget: string): boolean => activeRace()?.widgets.includes(widget) !== false;
 
 const readStreamTracker = (): TrackerSlice => {
   const locations = Object.keys((getSessionState().placement ?? normalPlacement()).locations);
@@ -25,10 +28,10 @@ const readStreamTracker = (): TrackerSlice => {
   const areas = inGameLanguage(() => trackerAreas(locations, taken));
   const run = shownRun();
   return {
-    items: [...getCurrentInventory()],
+    items: isOpen('inventory') ? [...getCurrentInventory()] : [],
     taken: areas.reduce((sum, area) => sum + area.taken, 0),
     total: locations.length,
-    areas,
+    areas: isOpen('checks') ? areas : [],
     cards: inOrder.slice(-KEPT_ROWS).flatMap((id) => {
       const known = byId.get(id);
       return known === undefined ? [] : [checkCardNow(getCheck(known), run)];

@@ -8,6 +8,7 @@ const usage = {
   rules: [
     'Pass every text in words and a pick callback that returns the name and the text of the chosen file.',
     'It reads nothing itself and sends nothing anywhere: the check runs on the text it is handed.',
+    'Pass renderBuilds to show which build played the run; leave it out where the official builds cannot be looked up.',
     'No text may call a run verified. The check shows that a file was not changed, never that nobody cheated.',
   ],
   a11y: ['The result and the compare answer are status text, so a screen reader hears them when they change.'],

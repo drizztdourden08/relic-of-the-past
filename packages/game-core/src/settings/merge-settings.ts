@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-import type { GameSettings } from '@rotp/features';
-import { hostDrawnHud, tallHud } from '@rotp/features';
+import type { GameSettings, RaceSettingRules } from '@rotp/features';
+import { hostDrawnHud, lockedSettingsOf, tallHud } from '@rotp/features';
 import { DEFAULT_SETTINGS } from './default-settings';
 
 const forceOverlayForHostDrawnStyle = (merged: GameSettings): void => {
@@ -9,7 +9,7 @@ const forceOverlayForHostDrawnStyle = (merged: GameSettings): void => {
   merged.hudEnhancedParts = ['main', 'pause'];
 };
 
-const mergeSettings = (partial: Partial<GameSettings>): GameSettings => {
+const mergeSettings = (partial: Partial<GameSettings>, race?: RaceSettingRules): GameSettings => {
   const merged = { ...DEFAULT_SETTINGS, ...partial };
 
   if (!merged.developerToolsEnabled) merged.experimentalFeaturesEnabled = false;
@@ -24,7 +24,7 @@ const mergeSettings = (partial: Partial<GameSettings>): GameSettings => {
 
   merged.enableAudio = true;
 
-  return merged;
+  return race === undefined ? merged : { ...merged, ...lockedSettingsOf(race) };
 };
 
 export { mergeSettings };

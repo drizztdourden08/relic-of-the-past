@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { ShopSlotTarget } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { isArmableOverrideId, SHOP_SLOT_ARG_COUNT } from '@rotp/randomizer';
@@ -25,7 +26,7 @@ const setShopSlotOverride = (
     Array.from({ length: SHOP_SLOT_ARG_COUNT }, () => 'number'),
     [slotIndex, roomId, entrance, owArea, subtype, depthIndex, depth, currency, amount,
       newItem, messageId, fireId]);
-  log.randomizer(`[Randomizer] Shop slot override set: room 0x${roomId.toString(16)} area ${owArea} `
+  logSeedSecret(`[Randomizer] Shop slot override set: room 0x${roomId.toString(16)} area ${owArea} `
     + `subtype ${subtype} step ${depthIndex + 1}/${depth} -> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 

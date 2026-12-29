@@ -16,6 +16,7 @@ const giveUpNow = async (at: number): Promise<void> => {
   const wasPlaying = run.status === 'running';
   applyToRun({ kind: 'given-up', at });
   await persistRun();
+  if (run.setup.race !== undefined) return;
   const next = await openRunFor({ slot: run.slot, hash: wasmGetRunSlotHash() }, true, at);
   if (next === null) return;
   await activateRun(next);

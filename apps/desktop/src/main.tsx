@@ -29,6 +29,7 @@ import { closeRunBeforeQuit } from './game/run';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
+import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
 import { LEGAL_TEXT } from './legal.constants';
@@ -69,6 +70,7 @@ const App = () => {
   const showFlags = useHubShowFlags();
   const inputProfileMenu = useInputProfileMenu();
   const settings = useLiveSettings(SETTINGS);
+  const widgets = useRaceWidgets(appWidgets);
   return (
     <BrockApp<AppSettings>
       locales={appLocales}
@@ -82,7 +84,7 @@ const App = () => {
       modules={modules}
       onBeforeQuit={closeRunBeforeQuit}
       bootTasks={rendererBootTasks}
-      widgets={appWidgets}
+      widgets={widgets}
       widgetLayout={appWidgetLayout}
       widgetDisabled={useWidgetDisabled}
       review={appReview}

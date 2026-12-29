@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useCreateFlow } from '@app/hooks/useCreateFlow';
 import { readyRomsOf } from '../../behavior/ready-roms-of';
+import { useCopiedRace } from './useCopiedRace';
 import { useOpenCreateOnce } from './useOpenCreateOnce';
 import { useProfileLists } from './useProfileLists';
 import type { UseProfileManagerParams } from './profile-manager.type';
@@ -16,6 +17,7 @@ const useProfileManager = ({ profiles, romStatuses, createFirst, onRefresh }: Us
   const selectedProfile = profiles.find((p) => p.id === selected);
 
   useOpenCreateOnce(createFirst && readyRoms.length > 0, start);
+  const { copiedRace, forgetCopied } = useCopiedRace(readyRoms.length > 0, start);
 
   useEffect(() => {
     if (selected === null) return;
@@ -25,15 +27,26 @@ const useProfileManager = ({ profiles, romStatuses, createFirst, onRefresh }: Us
   }, [selected, selectedProfile, pendingId]);
 
   const finishCreating = useCallback((profileId: string) => {
+    forgetCopied();
     setPendingId(profileId);
     select(profileId);
     onRefresh();
-  }, [onRefresh, select]);
+  }, [forgetCopied, onRefresh, select]);
+
+  const startCreating = useCallback(() => {
+    forgetCopied();
+    start();
+  }, [forgetCopied, start]);
+
+  const stopCreating = useCallback(() => {
+    forgetCopied();
+    cancel();
+  }, [forgetCopied, cancel]);
 
   return {
     selected, select,
-    creating, startCreating: start, stopCreating: cancel, finishCreating,
-    listCollapsed, setListCollapsed, onBack,
+    creating, startCreating, stopCreating, finishCreating, copiedRace,
+    listCollapsed, setListCollapsed, onBack: onBack === undefined ? undefined : stopCreating,
     languages, msuPacks,
     settings,
     readyRoms,

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { StandingOverrideTarget } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
@@ -22,7 +23,7 @@ const setStandingOverride = (target: StandingOverrideTarget, newItem: number, me
   mod.ccall('WasmSetStandingOverride', null,
     ['number', 'number', 'number', 'number', 'number', 'number', 'number'],
     [area, indoors ? 1 : 0, sprite, half, newItem, messageId, fireId]);
-  log.randomizer(`[Randomizer] Standing override set: ${indoors ? 'room' : 'screen'} ${area} `
+  logSeedSecret(`[Randomizer] Standing override set: ${indoors ? 'room' : 'screen'} ${area} `
     + `sprite 0x${sprite.toString(16)} -> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 

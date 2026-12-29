@@ -25,8 +25,9 @@ const useMenuGame = (): MenuGame => {
   const dungeonItems = useStatusModel();
   const byTouch = useTouchProfileActive();
   const fed = useFedCoreStore(useShallow(({ fed: core }) => core && {
-    wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle, playMinutes: core.playMinutes,
-    mushroomHeld: core.mushroomHeld, acquired: core.acquired, functions: core.functions,
+    wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle,
+    isTrueQuarter: core.isTrueQuarter, playMinutes: core.playMinutes, mushroomHeld: core.mushroomHeld,
+    acquired: core.acquired, functions: core.functions,
   }));
 
   return useMemo(() => {

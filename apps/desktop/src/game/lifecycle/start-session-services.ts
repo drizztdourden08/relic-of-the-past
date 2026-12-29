@@ -13,6 +13,7 @@ import { reassertLiveFlagsAfterLoad } from '../live-settings';
 import { startRunClock } from '../run';
 import { startSession } from '../session-tracker';
 import { startSramSync } from '../sram-sync';
+import { localTogether } from '../together';
 import { initTrackerBridge } from '../tracker';
 import { initUIBridge } from '../ui-bridge';
 import { installStreamFeed } from '@app/stream-feed';
@@ -43,6 +44,7 @@ const startSessionServices = (): void => {
   initDialogBridge(useDialogStore.getState()._setFrame);
   deliveryQueue.startProcessing();
   installStreamFeed();
+  localTogether.start();
   startProfileServices();
 };
 
