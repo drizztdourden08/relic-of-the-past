@@ -26,4 +26,4 @@ interface HidingRegion {
   world: ScreenRecord['world'];
 }
 
-export type { HidingRegion, RuleChoice, RuleGroup, RuleId, ToldProblem };
+export type { HidingRegion, RuleChoice, RuleGroup, ToldProblem };
