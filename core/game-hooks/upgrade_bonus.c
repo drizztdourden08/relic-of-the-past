@@ -28,7 +28,7 @@
 // The hold-up receipt ancilla.
 #define ANCILLA_ITEM_RECEIPT 0x22
 #define ANCILLA_COUNT 10
-// The rupee ceilings hud.c MaxRupees chooses between before the wallet ladder lowers them.
+// The rupee ceilings hud.c MaxRupees chooses between without a wallet ladder.
 #define RUPEE_CEILING 999
 #define RUPEE_CEILING_EXTENDED 9999
 

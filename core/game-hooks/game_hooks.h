@@ -441,7 +441,7 @@ int GameHook_CapacityRungNow(int family);
 bool GameHook_CapacitySetRung(int family, int rung);
 
 // hud.c MaxRupees seam: |vanilla| back untouched unless a Custom wallet is armed under the
-// gate, in which case the ladder's cap (0, then 100 * index - 1) when that is lower. Never raises.
+// gate, in which case the ladder's cap (0, then 100 * index - 1), below or above |vanilla|.
 int GameHook_WalletMax(int vanilla);
 
 // The persisted wallet ladder index (SRM_WALLET_LADDER_INDEX, save_bytes.h); 0 on a vanilla file.
