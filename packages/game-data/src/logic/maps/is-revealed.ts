@@ -1,8 +1,7 @@
 /* @layer shared-game @kind logic */
 import type { RevealRule } from '../../data';
 import type { MapSave } from './map-save.type';
-
-const FIRST_DOOR_BIT = 0x8000;
+import { FIRST_DOOR_BIT } from './map-view.constants';
 
 const isRevealed = (rule: RevealRule | undefined, save: MapSave): boolean => {
   if (rule === undefined) return true;

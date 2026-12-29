@@ -11,9 +11,7 @@ type DungeonMapKey =
 
 type WorldMapKey = 'light' | 'dark' | 'special';
 
-/** A room of a dungeon, with its place in the grid of 5 by 5 rooms of its floor. */
 interface DungeonMapRoom extends MapRoom {
-  /** Index into `floors`. */
   floor: number;
   cell: readonly [column: number, row: number];
 }
@@ -21,13 +19,10 @@ interface DungeonMapRoom extends MapRoom {
 interface DungeonMap {
   key: DungeonMapKey;
   dungeon: DungeonId | null;
-  /** The game's own number of the dungeon, always even. */
   palaceIndex: number;
-  /** From the lowest to the highest: `B1`, `1F`. The Palace of the Four Sword has names of its own. */
   floors: readonly string[];
   bossRoom: number | null;
   entrances: readonly (MapEntrance & { room: number })[];
-  /** By room index. */
   rooms: Readonly<Record<number, DungeonMapRoom>>;
 }
 
@@ -36,24 +31,20 @@ interface InteriorMapRoom extends MapRoom {
 }
 
 interface InteriorMaps {
-  /** By room index. */
   rooms: Readonly<Record<number, InteriorMapRoom>>;
 }
 
-/** An entrance or a hole of the outdoors and the room it leads to. */
 interface OutdoorEntrance extends MapEntrance {
   room: number;
   shows?: RevealRule;
 }
 
-/** `to` is the outdoor area with the other end. */
 interface Whirlpool {
   at: MapCell;
   to: number;
 }
 
 interface OutdoorMapScreen {
-  /** The outdoor area this screen belongs to; a large area has four screens. */
   area: number;
   rows: MapRows;
   entrances: readonly OutdoorEntrance[];
@@ -64,7 +55,6 @@ interface OutdoorMapScreen {
 
 interface WorldMap {
   world: WorldMapKey;
-  /** By outdoor screen index: 0 to 63, 64 to 127, or the special areas from 128. Eight screens make a row. */
   screens: Readonly<Record<number, OutdoorMapScreen>>;
 }
 
