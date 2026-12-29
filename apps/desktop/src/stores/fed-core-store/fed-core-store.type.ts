@@ -18,6 +18,7 @@ interface FedCore {
   wantedItem: number;
   ownedMax: GearTiers;
   prizeShuffle: boolean;
+  isTrueQuarter: boolean;
   playMinutes: number;
   mushroomHeld: boolean;
   acquired: readonly string[];

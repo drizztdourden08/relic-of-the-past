@@ -23,9 +23,6 @@ interface LabelTexts {
 
 interface PlayerTexts {
   online: Lines;
-  junk: Lines;
-  money: Lines;
-  progressive: Lines;
   sentItem: string;
   sentAlone: string;
 }
@@ -34,6 +31,7 @@ interface ArrivalTexts extends PlayerTexts {
   delivered: Lines;
   fromServer: Lines;
   junk: Lines;
+  money: Lines;
   progressive: Lines;
   hidden: PlayerTexts;
 }

@@ -9,6 +9,7 @@ const NOTHING_FED: FedCore = {
   wantedItem: 0,
   ownedMax: { sword: 0, shield: 0, mail: 0, bow: 0, gloves: 0, boomerang: 0 },
   prizeShuffle: false,
+  isTrueQuarter: false,
   playMinutes: 0,
   mushroomHeld: false,
   acquired: [],
