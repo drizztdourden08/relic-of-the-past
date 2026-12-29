@@ -14,6 +14,7 @@
 #include "player_oam.h"
 #include "sprite_main.h"
 #include "game_hooks.h"
+#include "message_items.h"
 #include "gba_alttp.h"
 
 static bool g_ApplyLinksMovementToCamera_called;

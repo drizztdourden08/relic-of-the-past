@@ -6,6 +6,7 @@
 // keep, so the item waits and the message is read as usual. An item that would only buzz here (full
 // hearts, no magic missing, no palace to leave) still does.
 #include "game_hooks_internal.h"
+#include "message_items.h"
 
 enum {
   kModule_Message = 14,

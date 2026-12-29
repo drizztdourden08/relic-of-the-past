@@ -914,11 +914,6 @@ void GameHook_NotifyDamageTaken(uint8 damage_amount);
 // Called when the player uses a Y-button item.
 void GameHook_NotifyItemUsed(uint8 item_id);
 
-// True when an item would switch the module although the A button of this frame opened a message
-// (message_items.c). Call sites: player.c, LinkItem_Bottle and LinkItem_Mirror.
-bool GameHook_PotionWaitsForMessage(uint8 content);
-bool GameHook_MirrorWaitsForMessage(void);
-
 // Called for environmental haptic events (falling, landing, chest open, etc.)
 // event_type: 0=fall_into_pit, 1=land_from_ledge, 2=chest_open, 3=bomb_explode,
 //             4=enter_water, 5=mirror_warp, 6=quake, 7=boss_defeated
