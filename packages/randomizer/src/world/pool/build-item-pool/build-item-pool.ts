@@ -14,6 +14,7 @@ import { minigamePoolDelta } from '../../minigames/world-part';
 import { balanceFiller } from '../balance-filler';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
+import { addGoalPieces } from './add-goal-pieces';
 import { addShopBackfill } from './add-shop-backfill';
 import { baselinePoolOf } from './baseline-pool-of';
 import { classifiedPoolOf } from './classified-pool-of';
@@ -66,6 +67,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro, startGear: world.options.startGear });
   const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
   balanceFiller(pool, -freed, pickFiller);
+  addGoalPieces(pool, world, pickFiller);
   pool.push(...escaped);
   return classifiedPoolOf(pool, capacity, dungeonItems, uncleWeapon);
 };

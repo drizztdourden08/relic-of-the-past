@@ -728,5 +728,7 @@
   "map.floor.dark": "Buio",
   "map.floor.water": "Acqua",
   "map.floor.hidden": "Nascosto",
-  "variable.map-floors-named.note": "1 quando i piani del dungeon hanno un nome invece di un numero."
+  "variable.map-floors-named.note": "1 quando i piani del dungeon hanno un nome invece di un numero.",
+  "variable.goal-have.note": "A che punto sei con l'obiettivo del seed.",
+  "variable.goal-need.note": "Quanto chiede l'obiettivo del seed, 0 senza contatore."
 }

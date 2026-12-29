@@ -5,6 +5,7 @@ import type { LocationKey } from '../location-key';
 import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from '../elsewhere';
+import type { GoalPieces, SeedGoal } from '../goal';
 import type { SellerTermsView } from '../sellers';
 import type { UniversalKeys } from '../universal-keys';
 import type { StartGear } from '../start-of-game';
@@ -62,6 +63,8 @@ interface FillWorldOptions {
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
   universalKeys?: UniversalKeys | undefined;
+  goal?: SeedGoal | undefined;
+  goalPieces?: GoalPieces | undefined;
   elsewhere?: ElsewhereDungeons;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;

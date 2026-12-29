@@ -689,6 +689,10 @@ void GameHook_NotifyItemReceived(uint8 item_id, uint8 method);
 // the host-assigned completion id the arming call carried. -1 = no report.
 void GameHook_NotifyOverrideFired(int fire_id);
 
+// The sage's talk (core/game-hooks/seed_goal.c), called for him alone. True: the goal of the seed is met and
+// is handed in here, and the hook has spoken.
+bool GameHook_GoalAtSage(int k);
+
 // Shelf seam (core/game-hooks/shop_overrides.c), called at the top of the shopkeeper-family
 // sprite dispatch. True: this sprite is a randomized shelf and the hook has fully handled it
 // (drawn it as the assigned item, taken the payment, granted, or emptied a sold-out shelf),

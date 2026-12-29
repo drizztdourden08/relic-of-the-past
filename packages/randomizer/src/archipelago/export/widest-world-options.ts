@@ -4,6 +4,7 @@ import { capacityPondSpots } from '../../world/capacity/capacity-spots';
 import { POND_EXTRA_LOCATIONS, POND_PRIZE_LOCATIONS } from '../../world/pond/pond-rungs';
 import { MINIGAME_PLACES } from '../../world/minigames/places';
 import { minigameWorldOf } from '../../world/minigames/world-part';
+import { WIDEST_GOAL } from '../../world/goal';
 import { WIDEST_SHOP_SCOPE } from './widest-world.constants';
 import type { WorldOptions } from '../../world/world.type';
 
@@ -14,6 +15,7 @@ const widestWorldOptions = (): WorldOptions => ({
   pondPrizeLocations: POND_PRIZE_LOCATIONS,
   shops: WIDEST_SHOP_SCOPE,
   fourSwordPalace: true,
+  goal: WIDEST_GOAL,
   minigames: { ...minigameWorldOf(''), present: MINIGAME_PLACES.flatMap(({ locations }) => locations) },
 });
 

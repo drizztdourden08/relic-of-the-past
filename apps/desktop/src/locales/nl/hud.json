@@ -728,5 +728,7 @@
   "map.floor.dark": "Donker",
   "map.floor.water": "Water",
   "map.floor.hidden": "Geheim",
-  "variable.map-floors-named.note": "1 als de verdiepingen van de kerker namen hebben in plaats van nummers."
+  "variable.map-floors-named.note": "1 als de verdiepingen van de kerker namen hebben in plaats van nummers.",
+  "variable.goal-have.note": "Hoe ver je bent met het doel van de seed.",
+  "variable.goal-need.note": "Hoeveel het doel van de seed vraagt, 0 zonder teller."
 }

@@ -18,11 +18,12 @@ const ownLocations = (placement: Placement): Placement['locations'] =>
 const startSessionReceiptTexts = (
   plan: PhysicalPlan, placement: Placement, tag: string, sources: Omit<ReceiptTextSources, 'countOf'>,
 ): SessionReceiptTexts => {
-  const { stats, ownItems } = placement;
+  const { stats, ownItems, goal } = placement;
+  const triforceRequired = goal?.conditions.includes('pieces') === true ? goal.pieces : undefined;
   const locations = ownLocations(placement);
   const textsNow = () => buildPlanReceiptTexts(plan, placement, {
     ...sources, countOf: receiptCountsOf({
-      locations, keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems, gifts: giftsInSave(),
+      locations, keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems, gifts: giftsInSave(), triforceRequired,
     }),
   });
   const first = textsNow();

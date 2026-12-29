@@ -1,7 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import {
   dungeonItemReceiveIdOfRecord, fourSwordReceiveIdOfName, getItem, prizeReceiveIdOfName, progressiveReceiveIdOfName,
-  upgradeReceiveIdOfName,
+  TRIFORCE_PIECE, TRIFORCE_PIECE_RECEIVE_ID, upgradeReceiveIdOfName,
 } from '@rotp/game-data';
 import { itemKeyName } from '../../world/display-names/item-key-name';
 import { RETRO_QUIVER_GRANT_ITEM, RETRO_QUIVER_ITEM } from '../../world/retro/retro-bow.constants';
@@ -20,6 +20,7 @@ const resolveLocalItemId = (
     ?? upgradeReceiveIdOfName(standardItemName, walletTable);
   if (virtual !== undefined) return virtual;
   if (standardItemName === itemKeyName(RETRO_QUIVER_ITEM)) return receiveIdOf(getItem(RETRO_QUIVER_GRANT_ITEM));
+  if (standardItemName === itemKeyName(TRIFORCE_PIECE)) return TRIFORCE_PIECE_RECEIVE_ID;
   const record = itemByName(standardItemName);
   const targetedAtOwnDungeon = dungeonItemReceiveIdOfRecord(record);
   if (targetedAtOwnDungeon !== undefined) return targetedAtOwnDungeon;

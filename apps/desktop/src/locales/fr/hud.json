@@ -728,5 +728,7 @@
   "map.floor.dark": "Sombre",
   "map.floor.water": "Eau",
   "map.floor.hidden": "Caché",
-  "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro."
+  "variable.map-floors-named.note": "1 quand les étages du donjon ont un nom au lieu d'un numéro.",
+  "variable.goal-have.note": "Où tu en es avec le but de la seed.",
+  "variable.goal-need.note": "Combien le but de la seed demande, 0 sans compteur."
 }

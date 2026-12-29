@@ -25,6 +25,8 @@ const hudDataScope = (
   key_current: vitals.keys,
   rupee_current: vitals.rupees,
   rupee_max: vitals.maxRupees,
+  goal_have: 0,
+  goal_need: 0,
   wallet_upgrades: flag(vitals.walletUpgrades),
   silver_arrows: flag(vitals.hasSilverArrows),
   holding: flag(vitals.holding),

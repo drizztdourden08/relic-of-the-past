@@ -11264,6 +11264,7 @@ void Sprite_16_Elder_bounce(int k) {  // 86c08a
   Sprite_BehaveAsBarrier(k);
   switch (sprite_subtype2[k]) {
   case 0:
+    if (GameHook_GoalAtSage(k)) break;
     Sprite_Sahasrahla(k);
     break;
   case 1:

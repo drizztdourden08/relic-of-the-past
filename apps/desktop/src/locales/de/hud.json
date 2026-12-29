@@ -728,5 +728,7 @@
   "map.floor.dark": "Dunkel",
   "map.floor.water": "Wasser",
   "map.floor.hidden": "Geheim",
-  "variable.map-floors-named.note": "1, wenn die Stockwerke des Dungeons Namen statt Nummern haben."
+  "variable.map-floors-named.note": "1, wenn die Stockwerke des Dungeons Namen statt Nummern haben.",
+  "variable.goal-have.note": "Wie weit du mit dem Ziel des Seeds bist.",
+  "variable.goal-need.note": "Wie viel das Ziel des Seeds verlangt, 0 ohne Zähler."
 }

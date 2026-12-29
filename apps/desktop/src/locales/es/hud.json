@@ -728,5 +728,7 @@
   "map.floor.dark": "Oscuro",
   "map.floor.water": "Agua",
   "map.floor.hidden": "Oculto",
-  "variable.map-floors-named.note": "1 cuando los pisos de la mazmorra tienen nombre en vez de número."
+  "variable.map-floors-named.note": "1 cuando los pisos de la mazmorra tienen nombre en vez de número.",
+  "variable.goal-have.note": "Cuánto llevas del objetivo de la semilla.",
+  "variable.goal-need.note": "Cuánto pide el objetivo de la semilla, 0 sin contador."
 }

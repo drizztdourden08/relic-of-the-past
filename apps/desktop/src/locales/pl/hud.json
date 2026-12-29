@@ -728,5 +728,7 @@
   "map.floor.dark": "Ciemne",
   "map.floor.water": "Woda",
   "map.floor.hidden": "Ukryte",
-  "variable.map-floors-named.note": "1, gdy piętra lochu mają nazwy zamiast numerów."
+  "variable.map-floors-named.note": "1, gdy piętra lochu mają nazwy zamiast numerów.",
+  "variable.goal-have.note": "Ile masz już z celu seeda.",
+  "variable.goal-need.note": "Ile wymaga cel seeda, 0 bez licznika."
 }

@@ -728,5 +728,7 @@
   "map.floor.dark": "Dark",
   "map.floor.water": "Water",
   "map.floor.hidden": "Hidden",
-  "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers."
+  "variable.map-floors-named.note": "1 when the floors of the dungeon have names instead of numbers.",
+  "variable.goal-have.note": "How far you are with the goal of the seed.",
+  "variable.goal-need.note": "How much the goal of the seed asks for, 0 without a counter."
 }

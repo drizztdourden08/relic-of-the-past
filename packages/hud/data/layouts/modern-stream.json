@@ -3085,6 +3085,99 @@
                   "from": "data",
                   "expr": "key_current != 255"
                 }
+              },
+              {
+                "kind": "container",
+                "id": "goal-row",
+                "$comment": "What the goal of a seed counts, only while there is one.",
+                "direction": "row",
+                "align": "center",
+                "gap": {
+                  "x": 3.9,
+                  "y": 0
+                },
+                "children": [
+                  {
+                    "kind": "element",
+                    "id": "goal-icon",
+                    "element": {
+                      "type": "part",
+                      "name": "count-icon",
+                      "with": {
+                        "file": "art/goal/piece",
+                        "w": 12,
+                        "h": 12
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "goal-count",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "goal_have"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 10.5,
+                        "weight": 800
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 1,
+                        "color": "#000000"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "goal-of",
+                    "element": {
+                      "type": "text",
+                      "value": "/",
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 10.5,
+                        "weight": 800
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 1,
+                        "color": "#000000"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "element",
+                    "id": "goal-need",
+                    "element": {
+                      "type": "text",
+                      "value": {
+                        "from": "data",
+                        "expr": "goal_need"
+                      },
+                      "face": {
+                        "from": "font",
+                        "family": "sans",
+                        "size": 10.5,
+                        "weight": 800
+                      },
+                      "color": "#ffffff",
+                      "stroke": {
+                        "width": 1,
+                        "color": "#000000"
+                      }
+                    }
+                  }
+                ],
+                "visible": {
+                  "from": "data",
+                  "expr": "goal_need > 0"
+                }
               }
             ]
           },

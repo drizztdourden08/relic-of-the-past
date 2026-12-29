@@ -1,0 +1,12 @@
+/* @layer renderer-widgets @kind style */
+.goal-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  align-items: center;
+}
+
+.goal-line__title {
+  color: var(--c-text-muted);
+  font-size: var(--text-xs);
+}

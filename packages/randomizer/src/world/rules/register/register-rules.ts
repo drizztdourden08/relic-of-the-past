@@ -24,7 +24,9 @@ const registerRules = (world: World): RuleCoverageReport => {
   registerBunnyRules(world);
   for (const entry of buildItemRuleEntries(world)) {
     if (!world.locationsByKey.has(entry.location)) continue;
-    world.itemRules.set(entry.location, entry.allowed);
+    const before = world.itemRules.get(entry.location);
+    const { allowed } = entry;
+    world.itemRules.set(entry.location, before === undefined ? allowed : (item) => before(item) && allowed(item));
   }
   for (const entry of buildAlwaysAllowEntries(world)) {
     if (!world.locationsByKey.has(entry.location)) continue;
