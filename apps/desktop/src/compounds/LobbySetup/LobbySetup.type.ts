@@ -33,6 +33,7 @@ interface LobbySetupProps {
   lobby: LobbyLineState;
   access?: LobbyAccess;
   disabled?: boolean;
+  streamer?: boolean;
 }
 
 interface RefreshButtonProps {
@@ -49,6 +50,7 @@ interface LobbyRowsProps {
   picked: string | null;
   onPick: (lobby: LobbyRow) => void;
   disabled: boolean;
+  streamer: boolean;
 }
 
 interface LobbyCodeFieldProps {
@@ -65,6 +67,7 @@ interface ConnectionSectionProps {
   lobby: LobbyLineState;
   access?: LobbyAccess;
   disabled: boolean;
+  streamer: boolean;
 }
 
 interface ConnectModeProps {
@@ -78,6 +81,7 @@ interface RemoteAddressProps {
   value: PatternValue;
   onChange: (next: PatternValue) => void;
   disabled: boolean;
+  streamer: boolean;
 }
 
 interface SeatFieldProps {
@@ -85,10 +89,12 @@ interface SeatFieldProps {
   picked: string | null;
   onPick: (seat: string | null) => void;
   disabled: boolean;
+  streamer: boolean;
 }
 
 interface LobbyLineProps {
   state: LobbyLineState;
+  streamer: boolean;
 }
 
 type TextOf = (message: Message) => string;

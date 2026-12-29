@@ -7,13 +7,15 @@ import { namedPlacementView } from '../../game/randomizer-client';
 import type { PlacementView } from '../../game/randomizer-client';
 import { useLeftOpenStore } from '../../stores/left-open-store';
 import { useStreamerMode } from '../useStreamerMode';
+import { hideUnopened } from './hide-unopened';
 import { shownCheckTexts } from './shown-check-texts';
 import type { TrackerRun, TrackerRunInputs } from './use-tracker-data.type';
 
 const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
   const { session, runKind, checkRecords, inventory, completed } = inputs;
   const { placement } = session;
-  const foreignOwners = useStreamerMode() ? undefined : session.foreignOwners;
+  const streaming = useStreamerMode();
+  const foreignOwners = streaming ? undefined : session.foreignOwners;
   const text = useText();
   const leftOpen = useLeftOpenStore((state) => state.checkIds);
 
@@ -24,16 +26,15 @@ const useTrackerRun = (inputs: TrackerRunInputs): TrackerRun => {
     () => (runKind === 'normal' ? liveChestItems(checkRecords, inventory, completed) : undefined),
     [runKind, checkRecords, inventory, completed],
   );
-  const run: RunContext = useMemo(
-    () => (placement
-      ? {
-        kind: runKind, placedItems: placementView.itemByCheck,
-        foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
-        leftOpen, shownTexts: shownCheckTexts,
-      }
-      : { kind: runKind, liveItems, shownTexts: shownCheckTexts }),
-    [placement, runKind, placementView, liveItems, leftOpen],
-  );
+  const run: RunContext = useMemo(() => {
+    if (!placement) return { kind: runKind, liveItems, shownTexts: shownCheckTexts };
+    if (streaming) return { ...hideUnopened(placementView, completed), leftOpen, shownTexts: shownCheckTexts };
+    return {
+      kind: runKind, placedItems: placementView.itemByCheck,
+      foreignItems: placementView.foreignByCheck, spheres: placementView.sphereByCheck,
+      leftOpen, shownTexts: shownCheckTexts,
+    };
+  }, [placement, runKind, placementView, liveItems, streaming, completed, leftOpen]);
 
   return { placementView, run };
 };

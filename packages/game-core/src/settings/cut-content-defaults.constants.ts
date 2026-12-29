@@ -11,7 +11,7 @@ const CUT_CONTENT_DEFAULTS: CutContentSettings & Pick<GameSettings, 'bugFixToggl
   largeHylianGlyphs: true,
   wantedSignName: true,
   originalEasternSymbol: true,
-  bugFixToggles: { kholdstareShellPaletteRange: true },
+  bugFixToggles: { kholdstareShellPaletteRange: true, mountainGraphics: true },
 };
 
 export { CUT_CONTENT_DEFAULTS };

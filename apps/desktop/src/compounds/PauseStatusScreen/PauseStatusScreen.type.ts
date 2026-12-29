@@ -3,7 +3,7 @@ import type { HeartMode } from '../../primitives/HudHeart';
 
 type PauseAction = 'continue' | 'save-quit';
 
-type PauseStatusRowId = 'life' | 'pieces' | 'magic' | 'pendants' | 'crystals' | 'dungeon';
+type PauseStatusRowId = 'life' | 'pieces' | 'magic' | 'pendants' | 'crystals' | 'four-sword' | 'dungeon';
 
 interface PauseStatusLabels {
   rows: Readonly<Record<PauseStatusRowId, string>>;
@@ -25,6 +25,7 @@ interface PauseStatusScreenProps {
   halfMagic: boolean;
   pendants: number;
   crystals: number;
+  swordParts?: number;
   dungeonItems: readonly DungeonItemCell[];
   labels: PauseStatusLabels;
   cursor: number;
@@ -49,8 +50,18 @@ interface StatusLifeProps {
 interface StatusIconRowsProps {
   pendants: number;
   crystals: number;
+  swordParts?: number;
   dungeonItems: readonly DungeonItemCell[];
   labels: PauseStatusLabels['rows'];
+  scale: number;
+  spritesBase: string;
+}
+
+type PrizeRowsProps = Omit<StatusIconRowsProps, 'dungeonItems' | 'swordParts'>;
+
+interface SwordPartsRowProps {
+  parts: number;
+  label: string;
   scale: number;
   spritesBase: string;
 }
@@ -65,5 +76,6 @@ interface StatusActionsProps {
 }
 
 export type {
-  DungeonItemCell, PauseAction, PauseStatusLabels, PauseStatusScreenProps, StatusActionsProps, StatusIconRowsProps, StatusLifeProps,
+  DungeonItemCell, PauseAction, PauseStatusLabels, PauseStatusScreenProps, PrizeRowsProps, StatusActionsProps, StatusIconRowsProps,
+  StatusLifeProps, SwordPartsRowProps,
 };

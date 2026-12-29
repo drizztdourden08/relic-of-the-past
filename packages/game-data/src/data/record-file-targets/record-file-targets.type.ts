@@ -1,7 +1,7 @@
 /* @layer shared-game @kind types */
 import type {
-  AreaId, CheckId, CheckKind, DungeonId, EventGroup, InteriorKind, ItemRecord, ScreenGameId, ScreenId, ScreenKind,
-  ScreenWorld,
+  AreaId, CheckId, CheckKind, DungeonId, EventGroup, InteriorKind, ItemRecord, RegionRecord, ScreenGameId, ScreenId,
+  ScreenKind, ScreenWorld,
 } from '../types';
 
 interface FileTarget {
@@ -17,7 +17,9 @@ interface CheckHome {
   eventGroup?: EventGroup;
 }
 
-type ItemHome = Pick<ItemRecord, 'category'> & Partial<Pick<ItemRecord, 'dungeonId' | 'origin' | 'gameId'>>;
+type ItemHome = Pick<ItemRecord, 'category'> & Partial<Pick<ItemRecord, 'id' | 'dungeonId' | 'origin' | 'gameId'>>;
+
+type RegionHome = Pick<RegionRecord, 'world' | 'type' | 'dungeonId'> & Partial<Pick<RegionRecord, 'id'>>;
 
 interface ScreenHome {
   id?: ScreenId;
@@ -29,4 +31,4 @@ interface ScreenHome {
   position?: { floor?: number };
 }
 
-export type { CheckHome, FileTarget, ItemHome, ScreenHome };
+export type { CheckHome, FileTarget, ItemHome, RegionHome, ScreenHome };

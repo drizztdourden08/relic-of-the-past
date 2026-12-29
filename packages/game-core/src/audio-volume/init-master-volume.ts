@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
+import { applyMasterGain } from './apply-master-gain';
+import { applyMasterRoute } from './apply-master-route';
 import { PENDING_POLL_MS } from './audio-volume.constants';
 import { armGestureResume } from './arm-gesture-resume';
 import { clearPendingPoll } from './clear-pending-poll';
@@ -38,16 +40,19 @@ const initMasterVolume = (volume: number): void => {
   const { audioContext: ctx, scriptProcessorNode: source } = sdl2;
 
   if (volumeState.gainNode) {
-    volumeState.gainNode.gain.value = volume / 100;
+    applyMasterGain(volume);
     return;
   }
 
   const gainNode = ctx.createGain();
   volumeState.gainNode = gainNode;
-  gainNode.gain.value = volume / 100;
+  volumeState.packGainNode = ctx.createGain();
+  applyMasterGain(volume);
   source.disconnect();
   source.connect(gainNode);
-  gainNode.connect(ctx.destination);
+  volumeState.connectedTap = null;
+  volumeState.isLocalConnected = false;
+  applyMasterRoute();
 };
 
 export { initMasterVolume };

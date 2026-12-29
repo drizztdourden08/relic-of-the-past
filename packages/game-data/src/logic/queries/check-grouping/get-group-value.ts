@@ -2,6 +2,7 @@
 import type { CheckRecord } from '../../../data';
 import { getArea, getDungeon, getScreen, hasTagKey, labelOf } from '../../../data';
 import { OUTSIDE_SWEEP } from './check-grouping.constants';
+import { extraDungeonName } from './extra-dungeon-name';
 import type { GroupDimension, GroupValueOf as ValueOf, RunContext } from './check-grouping.type';
 
 const areaLabel = (check: CheckRecord): string => {
@@ -27,7 +28,7 @@ const worldValue: ValueOf = (check, screen) => {
 };
 
 const locationValue: ValueOf = (check, screen) => {
-  if (check.dungeonId) return 'Dungeon';
+  if (check.dungeonId || extraDungeonName(screen)) return 'Dungeon';
   if (screen?.interiorKind === 'cave') return 'Cave';
   if (screen?.interiorKind === 'house') return 'House';
   return 'Overworld';
@@ -51,7 +52,7 @@ const valueByDimension: Record<GroupDimension, ValueOf> = {
   world: worldValue,
   area: (check) => areaLabel(check),
   location: locationValue,
-  dungeon: (check) => (check.dungeonId ? getDungeon(check.dungeonId).name : 'Overworld'),
+  dungeon: (check, screen) => (check.dungeonId ? getDungeon(check.dungeonId).name : extraDungeonName(screen) ?? 'Overworld'),
   screen: (_check, screen) => screen?.name ?? 'Unknown',
   type: (check) => labelOf('check-kind', check.kind) ?? check.kind,
   content: contentValue,

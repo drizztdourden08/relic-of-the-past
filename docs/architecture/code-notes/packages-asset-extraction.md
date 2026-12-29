@@ -22,6 +22,7 @@ Facts about `packages/asset-extraction` that the code cannot say on its own. Eac
   - v3: eight more after that, a shelf's refusal per non-rupee currency (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_refusal.c`).
   - v4: one more after those, a shelf's thanks over a purchase's hold-up (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_overrides.c`).
   - v9: the template lines follow the set's language (`packages/asset-extraction/src/text/data/randomizer-templates/template-translations.constants.ts`).
+  - v10: four lines for quarter magic after the templates (`packages/asset-extraction/src/text/data/quarter-magic-lines`, shown by `core/game-hooks/cut_quarter_magic.c`).
 
 ## packages/asset-extraction/src/buffer/index.ts
 
@@ -659,6 +660,13 @@ Named ROM addresses used by asset extraction, which replace magic numbers from t
 - A player sees these lines on any set: shelf refusals and a shelf's thanks are always baked lines, and the receipt lines among them show when the session cannot compose its own.
 - Each row between two row commands fits the box's 164 px.
 - `template-language-of.constants.ts` picks the language by set id first, then by base code, because a set built on the US base keeps `us` as its base.
+
+## packages/asset-extraction/src/text/data/quarter-magic-lines/quarter-magic-lines.constants.ts
+
+- The four lines of quarter magic, one list per language, baked right behind the randomizer templates: the fortune teller's reading, then what the fairy of the Pyramid says when she gives, when something is missing and after the gift. `kQuarterMagicMsg_*` in `core/game-hooks/game_hooks.h` index them, so the order is fixed.
+- The fortune teller's line starts with `[Position 01]`, as all his lines do, which puts the box at the bottom.
+- An item or a place is written as a name reference, `[@magic-powder]`. `packages/languages/src/messages/compile/quarter-magic-texts.ts` fills in the name of the set or of a names pack. `quarter-magic-names.constants.ts` holds the name for a set without one, and `plain-quarter-magic-lines.ts` writes the lines with those.
+- Polish names the Pyramid as the subject of its sentence, because a name of a pack comes in one case only.
 
 ## packages/asset-extraction/src/text/data/randomizer-templates/encodable-templates.ts
 

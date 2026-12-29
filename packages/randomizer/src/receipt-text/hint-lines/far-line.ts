@@ -21,16 +21,18 @@ const farPlaceOf = ({ place, game }: HintOf<'far'>, voice: ReceiptVoice) => {
 
 const farLine = (hint: HintOf<'far'>, sources: HintLineSources): ReceiptLine => {
   const { voice } = sources;
-  const { far, farGiver, farAlone } = HINT_TEXTS[voice.language];
+  const texts = HINT_TEXTS[voice.language];
+  const shownPlayer = hintPlayerText(hint.player, sources);
   const { text, isGiver } = farPlaceOf(hint, voice);
+  const { far, farAlone } = shownPlayer === undefined ? texts.hidden : texts;
   const values = {
     item: numberedItemLabel(hint.item, undefined, voice),
     place: text,
-    player: hintPlayerText(hint.player, sources),
+    player: shownPlayer ?? '',
   };
   const isDrawn = text !== '' && (voice.draws?.(text) ?? true);
   if (!isDrawn) return fillLines(farAlone, values, voice);
-  return toldLineOf(isGiver ? farGiver : far, values, voice);
+  return toldLineOf(isGiver && shownPlayer !== undefined ? texts.farGiver : far, values, voice);
 };
 
 export { farLine };

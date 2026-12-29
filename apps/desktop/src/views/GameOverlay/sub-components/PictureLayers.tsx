@@ -1,0 +1,34 @@
+/* @layer renderer-components @kind component */
+import { QuickMenuLayer } from '@app/hud';
+import { ValueBox } from '@app/primitives/ValueBox';
+import { useDialogSettingsStore } from '@app/stores/dialog-settings-store';
+import { useTitleSettingsStore } from '@app/stores/title-settings-store';
+import { TitleView } from '@app/title';
+import { DeliveryQueueIndicator } from '../../DeliveryQueueIndicator';
+import { DialogView } from '../../DialogView';
+import { LocationNotification } from '../../LocationNotification';
+import { useHudRenderable } from '../behavior/useHudRenderable';
+import { useMenuSlide } from '../behavior/useMenuSlide';
+import type { PictureLayersProps } from '../GameOverlay.type';
+import { PauseLayer } from './PauseLayer';
+
+const PictureLayers = ({ width, height, profileId, mainHud }: PictureLayersProps) => {
+  const hud = useHudRenderable();
+  const enhancedDialogBox = useDialogSettingsStore((s) => s.box) === 'enhanced';
+  const reimaginedTitle = useTitleSettingsStore((s) => s.screen) === 'reimagined';
+  const slide = useMenuSlide(hud.enhancedHudMode && hud.spriteHudRenderable);
+
+  return (
+    <ValueBox className="game-layer__picture game-overlay" values={{ width, height }}>
+      {hud.showPauseMenu && <PauseLayer enhancedRenderable={hud.enhancedRenderable} slide={slide} />}
+      {hud.showMainSlot && mainHud(hud, slide)}
+      {hud.showMainSlot && hud.enhancedRenderable && <QuickMenuLayer />}
+      {reimaginedTitle && hud.gameMode === 'title' && <TitleView profileId={profileId} />}
+      {enhancedDialogBox && <DialogView />}
+      <LocationNotification height={height} />
+      <DeliveryQueueIndicator />
+    </ValueBox>
+  );
+};
+
+export { PictureLayers };

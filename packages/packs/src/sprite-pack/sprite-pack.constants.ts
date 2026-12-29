@@ -2,7 +2,7 @@
 const KiB = 1024;
 
 const SPRITE_PACK_LIMITS = {
-  entries: 300,
+  entries: 1100,
   manifestBytes: 512 * KiB,
   licenseBytes: 256 * KiB,
   sheetBytes: 256 * KiB,

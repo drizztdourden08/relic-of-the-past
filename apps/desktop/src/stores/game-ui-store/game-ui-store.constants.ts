@@ -20,6 +20,7 @@ const INITIAL_GAME_UI_STATE: GameUIState = {
   countdown: { seconds: 0xff, frames: 0, isRunning: false },
   saveMenu: { cursorPosition: 0, sourceModule: 0, progressIndicator: 0, fileNumber: 0 },
   hostMenu: { holding: false, activeItem: 0 },
+  fourSword: { isInside: false, parts: 0, basket: 0 },
 };
 
 export { INITIAL_GAME_UI_STATE };

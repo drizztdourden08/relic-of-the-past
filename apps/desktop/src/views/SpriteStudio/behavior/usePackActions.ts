@@ -28,9 +28,10 @@ const usePackActions = (host: SpriteStudioHost, pack: StudioPack | undefined, on
     void reorderPacks(movePack(packs.map((candidate) => candidate.id), packId, by));
   }, [packs, reorderPacks]);
 
-  const saveReplacement = useCallback((replacement: StudioReplacement) => {
-    if (pack) void savePack(packWith(pack, replacement));
-  }, [pack, savePack]);
+  const saveReplacement = useCallback(
+    async (replacement: StudioReplacement) => (pack ? savePack(packWith(pack, replacement)) : false),
+    [pack, savePack],
+  );
 
   const backToGameArt = useCallback((entryId: string) => {
     if (pack) void savePack(packWithout(pack, entryId));

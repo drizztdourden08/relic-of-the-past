@@ -124,7 +124,7 @@ static const uint8 kNoSecrets[] = {0xff, 0xff};
 
 const uint8 *GbaAlttp_GetRoomSprites(uint16 room) {
   if (!GbaAlttp_IsBankRoom(room))
-    return NULL;
+    return GbaAlttpQuestRoomSprites(room);
   int index = GbaAlttpFindRoom(room);
   return index >= 0 ? FindIndexInMemblk(GbaAlttpAsset(kGbaAssetRoomEntities), index).ptr : kNoSprites;
 }

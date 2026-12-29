@@ -30,17 +30,27 @@ enum {
   kTorchDataBytes = 0x180,
 };
 
-static uint16 g_torch_scan_end = kBaseTableBytes;
+/* The entries' end, read from the table itself: a save state brings the table back but none of this
+   file's variables, so the end cannot be remembered here. */
+static uint16 TorchScanEnd(void) {
+  if (!GbaAlttp_IsAvailable())
+    return kBaseTableBytes;
+  MemBlk entries = GbaAlttpAsset(kGbaAssetTorches);
+  if (entries.size == 0 || kBaseTableBytes + entries.size > kTorchDataBytes)
+    return kBaseTableBytes;
+  if (dung_torch_data[kBaseTableBytes / 2] != *(const uint16 *)entries.ptr)
+    return kBaseTableBytes;
+  return (uint16)(kBaseTableBytes + entries.size);
+}
 
 void GbaAlttp_AppendTorchData(void) {
-  g_torch_scan_end = kBaseTableBytes;
-  if (!GbaAlttp_IsAvailable())
+  GbaAlttp_AppendPushBlocks();
+  if (!GbaAlttp_IsAvailable() || !GbaAlttp_IsExtraDungeonEnabled())
     return;
   MemBlk entries = GbaAlttpAsset(kGbaAssetTorches);
   if (entries.size == 0 || kBaseTableBytes + entries.size > kTorchDataBytes)
     return;
   memcpy((uint8 *)dung_torch_data + kBaseTableBytes, entries.ptr, entries.size);
-  g_torch_scan_end = (uint16)(kBaseTableBytes + entries.size);
 }
 
 /**
@@ -52,7 +62,7 @@ void GbaAlttp_AppendTorchData(void) {
  * the appended range address themselves; everything else keeps the engine's own arithmetic.
  */
 uint16 GbaAlttp_TorchDataOffset(uint16 offset) {
-  if (offset >= kBaseTableBytes && offset < g_torch_scan_end)
+  if (offset >= kBaseTableBytes && offset < TorchScanEnd())
     return offset;
   return (uint16)(offset & 0xff);
 }
@@ -68,10 +78,11 @@ uint16 GbaAlttp_TorchDataOffset(uint16 offset) {
  */
 void GbaAlttp_RegisterBakedTorches(uint16 room) {
   dung_index_of_torches = dung_index_of_torches_start = dung_misc_objs_index;
-  for (uint16 at = 0; at < g_torch_scan_end;) {
+  uint16 end = TorchScanEnd();
+  for (uint16 at = 0; at < end;) {
     bool mine = dung_torch_data[at >> 1] == room;
     at += 2;
-    while (at < g_torch_scan_end && dung_torch_data[at >> 1] != 0xffff) {
+    while (at < end && dung_torch_data[at >> 1] != 0xffff) {
       if (mine)
         DrawObjects_LightableTorch(dung_torch_data[at >> 1], at);
       at += 2;
@@ -80,4 +91,17 @@ void GbaAlttp_RegisterBakedTorches(uint16 room) {
     if (mine)
       return;
   }
+}
+
+/**
+ * How long a torch burns once lit.
+ *
+ * The cartridge's lighting routine (ROM 0x0808a4cc) gives the torch of its water room 0xE0
+ * counts where every other room gets the base game's 0xC0 (the compare is at ROM 0x0808a510).
+ * A count is four frames, so the water stays slow for 896 frames, long enough to swim the
+ * channel against it.
+ */
+uint8 GbaAlttp_TorchBurnTime(uint8 vanilla) {
+  enum { kWaterRoomBurnTime = 0xe0 };
+  return GbaAlttp_IsWaterRoom() ? kWaterRoomBurnTime : vanilla;
 }

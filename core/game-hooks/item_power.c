@@ -38,7 +38,9 @@ uint8 GameHook_ByrnaBarrierGuard(void) {
 
 // player.c kCapeDepletionTimers: FRAMES between two meter units, so halving the count is what
 // "drains twice as fast" means. Clamped at one frame, since a zero would never reach the decrement.
+// At quarter magic the count may be the true quarter's first (cut_quarter_magic.c).
 uint8 GameHook_CapeDrainRate(uint8 frames) {
+  frames = CutQuarterMagic_CapeFrames(frames);
   if (!ItemPowerBit(kFeatures4_CapeDoubleMagic)) return frames;
   uint8 halved = (uint8)(frames >> 1);
   return halved != 0 ? halved : 1;

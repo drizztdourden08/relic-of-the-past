@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "tile_detect.h"
 #include "game_hooks.h"
+#include "gba_alttp.h"
 #include "player.h"
 #include "misc.h"
 #include "dungeon.h"
@@ -735,7 +736,7 @@ void Ancilla_ExecuteAll() {  // 88832b
   for (int i = 9; i >= 0; i--) {
     cur_object_index = i;
     if (ancilla_type[i])
-      Ancilla_ExecuteOne(ancilla_type[i], i);
+      GameHook_ReplaceRunAncilla(ancilla_type[i], i, &Ancilla_ExecuteOne);
   }
 }
 
@@ -949,6 +950,7 @@ void Ancilla02_FireRodShot(int k) {  // 8886d2
       ancilla_dir[k] &= ~0xC;
       if (((byte_7E0333 = ancilla_L[k]) & 0xf0) == 0xc0 || ((byte_7E0333 = ancilla_tile_attr[k]) & 0xf0) == 0xc0)
         Dungeon_LightTorch();
+      GbaAlttp_ShotBreaksPot(k);
     }
     FireShot_Draw(k);
   } else {
@@ -1386,6 +1388,8 @@ void Ancilla05_Boomerang(int k) {  // 8890fc
   // endif_2
   if (ancilla_G[k] && !(frame_counter & 1))
     AncillaAdd_SwordChargeSparkle(k);
+  if (ancilla_G[k])
+    GbaAlttp_ShotBreaksPot(k);
 
   if (ancilla_item_to_link[k]) {
     if (ancilla_K[k])
@@ -2024,6 +2028,8 @@ void Ancilla09_Arrow(int k) {  // 88a131
   Ancilla_MoveX(k);
   if (link_item_bow & 4 && !(frame_counter & 1))
     AncillaAdd_SilverArrowSparkle(k);
+  if (GbaAlttp_ArrowBreaksPot(k))
+    return;
   ancilla_S[k] = 255;
   if ((j = Ancilla_CheckSpriteCollision(k)) >= 0) {
     ancilla_x_vel[k] = ancilla_x_lo[k] - sprite_x_lo[j];
@@ -3113,6 +3119,8 @@ void Powder_ApplyDamageToSprites(int k) {  // 88bb58
     if (!CheckIfHitBoxesOverlap(&hb))
       continue;
 
+    if (GbaAlttp_CarvingPowdered(j))
+      continue;
     if ((a = sprite_type[j]) != 0xb || (a = player_is_indoors) == 0 || (a = dungeon_room_index2 - 1) != 0) {
       if (a != 0xd) {
         Ancilla_CheckDamageToSprite_preset(j, 10);

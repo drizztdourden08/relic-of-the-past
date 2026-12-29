@@ -2,6 +2,7 @@
 // The progress-flags buffer: the save-flag and inventory bytes the checks tracker polls and
 // the simulator reads while walking a route (FlagQueryGate, see game_hooks_internal.h).
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 
 // ─── Progress Flags Query ───
 // Layout: 31 bytes.
@@ -45,7 +46,10 @@
 //        completion fact for every prize slot past the two the native tier bytes cover.
 //   [31] link_item_flute (1 shovel, 2 flute, 3 flute activated): the flute-activation
 //        check's only observable fact, since releasing the bird writes no flag of its own.
-static uint8 g_progress_buf[32];
+//   [32] Palace of the Four Sword completion bits: 0x01, 0x02, 0x04, 0x08 the sword taken from
+//        the pedestal of rooms 0xCD, 0x69, 0xAD, 0xEC, 0x10 the last fight won. Held at 0 unless
+//        the dungeon is offered (gba_sword_parts.c).
+static uint8 g_progress_buf[33];
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetProgressFlags(void) {
@@ -103,5 +107,6 @@ int WasmGetProgressFlags(void) {
   // The flute climbs to 3 the moment the bird is released (ancilla.c), which is the whole
   // of what the activation spot leaves behind: no room flag, no progress bit.
   g_progress_buf[31] = link_item_flute;
+  g_progress_buf[32] = GbaAlttp_PalaceDoneBits();
   return (int)g_progress_buf;
 }

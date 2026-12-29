@@ -9,6 +9,7 @@ import { CAPACITY_UPGRADE_LOCATIONS } from '../../scope-tables';
 import { capacityPlansOf } from '../../capacity/family-plan';
 import { capacityPoolItems } from '../capacity-pool-items';
 import { meterPoolItemsOf } from '../meter-pool-items-of';
+import { palacePoolItems } from '../../four-sword-palace';
 import { balanceFiller } from '../balance-filler';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
@@ -54,6 +55,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   balanceFiller(
     pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots,
     pickFiller);
+  pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro });
   const { dungeonItems, escaped } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);

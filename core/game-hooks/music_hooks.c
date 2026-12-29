@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 // APUI00 and the APU write helpers: handing music back writes the control port directly.
 #include "snes/snes_regs.h"
 
@@ -168,6 +169,7 @@ int GameHook_MusicIsPlayingRemapped(uint8 track) {
 uint8 GameHook_EntranceMusic(int entrance, uint8 vanilla) {
   // A real door supersedes any spawn override, because the door IS the entrance from here on.
   s_spawn_entrance = -1;
+  vanilla = GbaAlttp_EntranceMusic(entrance, vanilla);
   if (!GameHook_MusicExternal() || !DeluxeEntranceHasTrack(entrance))
     return vanilla;
   if (vanilla != 0xf2 && !IsOverworldSong(vanilla))

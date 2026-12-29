@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { SpriteTargetRecord } from '@rotp/game-data';
 import type { SpriteStudioHost } from '../SpriteStudio.type';
-import { gameArtOf } from './game-art-of';
+import { loadedArt } from './loaded-art';
 import type { StudioArt } from './studio-art.type';
 
 const useGameArt = (load: SpriteStudioHost['loadGameArt'], targets: readonly SpriteTargetRecord[]) => {
@@ -10,14 +10,9 @@ const useGameArt = (load: SpriteStudioHost['loadGameArt'], targets: readonly Spr
 
   useEffect(() => {
     let live = true;
-    const run = async () => {
-      for (const target of targets) {
-        const extracted = await load(target).catch(() => null);
-        if (!live) return;
-        if (extracted) setArt((known) => ({ ...known, [target.id]: gameArtOf(extracted) }));
-      }
-    };
-    void run();
+    void Promise.all(targets.map((target) => loadedArt(load, target))).then((found) => {
+      if (live) setArt(Object.fromEntries(found.flat()));
+    });
     return () => {
       live = false;
     };

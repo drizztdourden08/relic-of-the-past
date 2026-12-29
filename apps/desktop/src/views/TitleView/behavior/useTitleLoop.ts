@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useMemo, useRef } from 'react';
-import { wasmGetTitleFrame, wasmGetTitleHidden, wasmGetTitlePalette, wasmGetTitlePoly, wasmSetTitleHidden } from '@rotp/game-core';
+import { wasmSetTitleHidden } from '@rotp/game-core';
 import { phaseOf } from '@rotp/game-data';
 import { buildScene } from '../../../title/scene/compose-scene';
 import { createTriforcePicture } from '../../../title/choreography/create-triforce-picture';
@@ -10,6 +10,7 @@ import { shinePixelsOf } from '../../../title/choreography/shine-pixels';
 import { createLogoSweep } from '../../../title/choreography/logo-sweep';
 import { DRIFT_PX_PER_SECOND } from '../TitleView.constants';
 import type { LoopOptions } from '../TitleView.type';
+import { titleNow } from './title-now';
 
 const reducedMotion = (): boolean =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,15 +51,15 @@ const useTitleLoop = (canvasRef: React.RefObject<HTMLCanvasElement | null>, opti
     wasmSetTitleHidden(true);
     const tick = (now: number): void => {
       raf = requestAnimationFrame(tick);
-      const frame = wasmGetTitleFrame();
-      if (!frame) return;
-      const coreTitleHidden = wasmGetTitleHidden();
+      const title = titleNow();
+      if (!title) return;
+      const { frame, hidden: coreTitleHidden, poly, palette } = title;
       const t = (now - t0) / 1000;
       const motion = live.current.moving && !still;
       drawTitleFrame(ctx, {
         frame, scene, sceneCanvas, pictures: assets.pictures, triforce, coreTitleHidden, shine, sweep,
         clock: { t, drift: motion ? t * DRIFT_PX_PER_SECOND : 0, moving: !still },
-        poly: wasmGetTitlePoly(), palette: wasmGetTitlePalette(), dimFlashes: live.current.dimFlashes,
+        poly, palette, dimFlashes: live.current.dimFlashes,
       });
       noteResting(coreTitleHidden && phaseOf(frame) === 'idle' && frame.module === 0);
     };

@@ -3,6 +3,7 @@ import type { BoxPlacement, DialogBorder, DialogFrame } from '@rotp/game-data';
 import type { activeAlphabet, getGlyphAtlas } from '@rotp/game-core';
 import type { CssRect } from '../../compounds/DialogBox';
 import type { ResolvedPrompt } from '../../compounds/DialogPrompts';
+import type { DialogBoxSettings } from '../../stores/dialog-settings-store';
 
 interface DialogGeometry {
   frame: CssRect;
@@ -75,4 +76,10 @@ interface DialogContent {
   itemSprite: string | null;
 }
 
-export type { DialogChrome, DialogContent, DialogGeometry, DialogScale, Grounding, ShownFrame, FadePresence, GeometryOptions, HighlightLook, HighlightLookParams };
+interface DialogPictureProps {
+  look: DialogBoxSettings;
+  shown: ShownFrame;
+  content: DialogContent;
+}
+
+export type { DialogChrome, DialogContent, DialogPictureProps, DialogGeometry, DialogScale, Grounding, ShownFrame, FadePresence, GeometryOptions, HighlightLook, HighlightLookParams };

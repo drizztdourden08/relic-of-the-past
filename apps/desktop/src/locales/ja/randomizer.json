@@ -371,5 +371,7 @@
   "name.item": "アイテム{id}",
   "name.location": "場所{id}",
   "name.server": "サーバー",
-  "name.someone": "誰か"
+  "name.someone": "誰か",
+  "streamer.hidden": "非表示",
+  "streamer.seedHidden": "シード非表示"
 }

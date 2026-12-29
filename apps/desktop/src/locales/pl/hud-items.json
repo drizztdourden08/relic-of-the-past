@@ -72,5 +72,8 @@
   "big-key.text": "Otwiera wielkie drzwi i wielką skrzynię.",
   "small-key.text": "Otwiera jedne zamknięte drzwi i znika.",
   "dungeon.place": "Wejście: {place}",
-  "dungeon.forest": "Kilka wejść w lesie"
+  "dungeon.forest": "Kilka wejść w lesie",
+  "sword-part.text": "Jedna z czterech, które łamią barierę pałacu.",
+  "basket.name": "Koszyk zagadek",
+  "basket.text": "Mieści to, co złapano jako odpowiedź na zagadkę."
 }

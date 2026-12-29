@@ -12,4 +12,6 @@ interface LogEntry {
 
 type LogListener = (entry: LogEntry) => void;
 
-export type { LogChannel, LogLevel, LogEntry, LogListener };
+type LineFilter = (message: string) => string;
+
+export type { LineFilter, LogChannel, LogLevel, LogEntry, LogListener };

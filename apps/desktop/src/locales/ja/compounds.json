@@ -96,6 +96,7 @@
   "lobby-setup.row.closed": "終了",
   "lobby-setup.row.no-build": "ビルドなし、{address}",
   "lobby-setup.seat": "席",
+  "lobby-setup.seat-number": "席{number}",
   "lobby-setup.server-address": "サーバーアドレス",
   "mode-badge.aria": "{mode}モード",
   "mode-badge.randomizer": "ランダマイザー",

@@ -72,5 +72,8 @@
   "big-key.text": "Abre las puertas grandes y el cofre grande.",
   "small-key.text": "Abre una puerta cerrada y se gasta.",
   "dungeon.place": "Entrada: {place}",
-  "dungeon.forest": "Varias entradas en el bosque"
+  "dungeon.forest": "Varias entradas en el bosque",
+  "sword-part.text": "Una de las cuatro que rompen la barrera del palacio.",
+  "basket.name": "Cesta de acertijos",
+  "basket.text": "Guarda lo que atrapaste como respuesta a un acertijo."
 }

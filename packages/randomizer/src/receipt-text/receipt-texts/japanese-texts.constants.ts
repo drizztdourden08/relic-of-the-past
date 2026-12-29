@@ -29,8 +29,16 @@ const JAPANESE_TEXTS: TranslatedTexts = {
     progressive: ['{item}が まえより 強く なった!', 'そうびが 強く なった!'],
     sentItem: '{player}に {item}を おくった!',
     sentAlone: '{player}に おくった!',
-    anotherPlayer: 'ほかの プレイヤー',
-    anotherSender: 'ほかの プレイヤー',
+    hidden: {
+      online: [
+        'ほかの プレイヤーが べつの 世界で {item}を 見つけて くれた!',
+        'ほかの プレイヤーから {item}が とどいた!',
+        'べつの 世界から {item}が とどいた!',
+        'べつの 世界から アイテムが とどいた!',
+      ],
+      sentItem: 'ほかの プレイヤーに {item}を おくった!',
+      sentAlone: 'ほかの プレイヤーに おくった!',
+    },
   },
   flavours: JAPANESE_FLAVOURS,
   capacity: {

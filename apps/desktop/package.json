@@ -19,7 +19,7 @@
   },
   "scripts": {
     "dev": "brock dev",
-    "build": "brock build",
+    "build": "brock build --no-sync",
     "package": "brock package",
     "start": "brock start",
     "start:headless": "brock start -- --no-focus --muted",
@@ -78,6 +78,7 @@
     "@rotp/randomizer": "workspace:*",
     "@rotp/roms": "workspace:*",
     "@rotp/run-record": "workspace:*",
+    "@rotp/stream-views": "workspace:*",
     "@tiptap/core": "^3.30.2",
     "@tiptap/extension-document": "^3.30.2",
     "@tiptap/extension-paragraph": "^3.30.2",

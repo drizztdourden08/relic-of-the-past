@@ -22,10 +22,11 @@ const ListScreen = ({ model }: StudioScreenProps) => {
   return (
     <StudioLayout
       editorLabel={t('views-sprite-studio:list.label')}
+      compactToolbar
       editorMinWidth={STUDIO_EDITOR_MIN_WIDTH}
       bar={{
-        title: t('views-sprite-studio:title'),
-        caption: pack?.name ?? t('views-sprite-studio:packs.none'),
+        title: pack?.name ?? t('views-sprite-studio:packs.none'),
+        caption: t('views-sprite-studio:packs.title'),
         status: (
           <Status tone="primary" variant="pill" size="sm">
             {t('views-sprite-studio:bar.replaced', { count, total: entries.length })}

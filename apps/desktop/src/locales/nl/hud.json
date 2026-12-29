@@ -571,5 +571,11 @@
   "schema.blend.multiply": "Maakt donkerder",
   "schema.blend.screen": "Maakt lichter",
   "schema.blend.overlay": "Meer contrast",
-  "schema.blend.soft-light": "Zacht"
+  "schema.blend.soft-light": "Zacht",
+  "schema.list-name.sword-parts": "Delen van het Vierzwaard",
+  "schema.list-name.basket": "Raadselmand",
+  "variable.sword-parts.note": "Hoeveel delen van het Vierzwaard je hebt.",
+  "variable.in-four-sword.note": "1 zolang je in het Paleis van het Vierzwaard bent.",
+  "variable.riddle-basket.note": "1 zolang er een vangst in de raadselmand zit.",
+  "variable.sword-part.note": "1 zodra je dit deel van het Vierzwaard hebt."
 }

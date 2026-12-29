@@ -40,4 +40,11 @@ const CRYSTAL_VARIABLES = [
   'crystal_1', 'crystal_2', 'crystal_3', 'crystal_4', 'crystal_5', 'crystal_6', 'crystal_7',
 ] as const;
 
-export { BOTTLE_VARIABLES, CRYSTAL_VARIABLES, GEAR_VARIABLES, ITEM_VARIABLES, PENDANT_VARIABLES };
+const SWORD_PART_VARIABLES: readonly (readonly [string, number])[] = [
+  ['sword_part_green', 1],
+  ['sword_part_red', 2],
+  ['sword_part_blue', 4],
+  ['sword_part_purple', 8],
+];
+
+export { BOTTLE_VARIABLES, CRYSTAL_VARIABLES, GEAR_VARIABLES, ITEM_VARIABLES, PENDANT_VARIABLES, SWORD_PART_VARIABLES };
