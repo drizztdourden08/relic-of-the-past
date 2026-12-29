@@ -24,6 +24,8 @@ type RoundRefusal =
   | 'bad-name'
   | 'state-refused';
 
+type BuiltRound = { ok: true; bytes: ArrayBuffer } | { ok: false; failure: RoundRefusal } | ManualSaveRefusal;
+
 type RoundStart = { ok: true } | { ok: false; failure: RoundRefusal } | ManualSaveRefusal;
 
-export type { HeldRound, PreparedRound, RoundRefusal, RoundStart, RoundWorldRules };
+export type { BuiltRound, HeldRound, PreparedRound, RoundRefusal, RoundStart, RoundWorldRules };

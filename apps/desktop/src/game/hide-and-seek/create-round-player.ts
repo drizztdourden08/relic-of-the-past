@@ -1,10 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import type { HideGame } from '@rotp/play-modes';
-import { endPreparedRound } from '@app/game/prepared-round';
+import { buildRound, endPreparedRound, isRoundRunning } from '@app/game/prepared-round';
+import type { BuiltRound } from '@app/game/prepared-round';
 import { useHideStore } from '@app/stores/hide-store';
 import { usePlayerNamesStore } from '@app/stores/player-names-store';
 import type { RoundMoment } from './create-player.type';
 import { enterRound } from './enter-round';
+import { START_PLACE } from './hide-and-seek.constants';
 import { createDoneHold } from './hider/create-done-hold';
 import { createHiderWork } from './hider/create-hider-work';
 import type { Keeper } from './keeper.type';
@@ -17,6 +19,7 @@ const createRoundPlayer = (keeper: Keeper) => {
   let entered = '';
   let isEntering = false;
   let work: ReturnType<typeof createHiderWork> | null = null;
+  let building: Promise<BuiltRound> | null = null;
   const doneHeld = createDoneHold();
 
   const enter = async (moment: RoundMoment, { rules }: HideGame): Promise<void> => {
@@ -24,7 +27,8 @@ const createRoundPlayer = (keeper: Keeper) => {
     entered = moment.key;
     work = moment.part === 'hider' ? createHiderWork(keeper, rules) : null;
     roundHold.set(false);
-    const isIn = await enterRound(keeper.me, rules);
+    const isIn = await enterRound({ playerName: keeper.me, place: START_PLACE, rules }, building ?? undefined);
+    building = null;
     isEntering = false;
     roundHold.set(isIn && moment.part === 'seeker' && last?.kind === 'hiding');
   };
@@ -40,6 +44,7 @@ const createRoundPlayer = (keeper: Keeper) => {
   const change = (moment: RoundMoment, game: HideGame): void => {
     usePlayerNamesStore.getState().setShown(moment.kind === 'waiting' || moment.kind === 'over');
     const isActive = moment.kind === 'hiding' || moment.kind === 'seeking';
+    if (moment.kind === 'waiting' && !isRoundRunning()) building = buildRound({ playerName: keeper.me, place: START_PLACE, rules: game.rules });
     if (isActive && moment.part !== 'none' && entered !== moment.key) void enter(moment, game);
     else if (moment.kind === 'seeking') roundHold.set(false);
     else if (moment.kind === 'over' && entered === moment.key) finish(moment);
@@ -70,6 +75,7 @@ const createRoundPlayer = (keeper: Keeper) => {
       last = null;
       entered = '';
       work = null;
+      building = null;
       endPreparedRound();
     },
   };

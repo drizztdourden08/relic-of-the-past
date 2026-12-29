@@ -14,7 +14,7 @@ const HideAndSeek = () => {
   const t = useT();
   const { me, table, game, isIn, problem } = useHideStore();
   if (me === null) return <EmptyState message={t('hide-and-seek:open.no-game')} />;
-  if (table === null || game === null) return <OpenTable />;
+  if (table === null || game === null || (game.end !== null && !isIn)) return <OpenTable />;
   const props = { table, game, me };
   return (
     <Stack gap="lg">

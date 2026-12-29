@@ -38,7 +38,7 @@ int WasmRenderPieceFrame(void) {
     s_piece_size = s_piece_frame ? size : 0;
   }
   if (!s_piece_frame) return 0;
-  uint32 flags = ((uint32)g_ppu_render_flags & ~(uint32)kPpuRenderFlags_4x4Mode7) | kPpuRenderFlags_NoBG3;
+  uint32 flags = ((uint32)g_ppu_render_flags & ~(uint32)kPpuRenderFlags_4x4Mode7) | kPpuRenderFlags_NewRenderer | kPpuRenderFlags_NoBG3;
   ZeldaDrawPpuFrame(s_piece_frame, pitch, flags);
   return (int)(uintptr_t)s_piece_frame;
 }
