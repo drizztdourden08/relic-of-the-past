@@ -21,6 +21,7 @@
 // same id the standing and drop seams pass. Any other id, a prize crystal included, keeps the
 // peek's answer.
 static int DrawGrantOf(uint8 vanilla_item) {
+  if (main_module_index == MODULE_CREDITS) return -1;
   int item = GameHook_PeekNpcGrantItem(vanilla_item);
   if (item < 0) return item;
   int raw = GameHook_PeekNpcGrantRaw(vanilla_item);
