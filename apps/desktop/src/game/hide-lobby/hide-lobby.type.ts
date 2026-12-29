@@ -20,10 +20,4 @@ interface OpenHideLobby {
   rules: HideRules;
 }
 
-interface JoinHideLobby {
-  server: string;
-  code: string;
-  name: string;
-}
-
-export type { JoinHideLobby, LobbyFind, LobbyPeople, OpenHideLobby };
+export type { LobbyFind, LobbyPeople, OpenHideLobby };

@@ -21,14 +21,9 @@ interface RuleChoice {
 
 type ToldProblem = 'no-game' | 'seed-in-play' | 'vanilla-safe' | 'timed-run' | 'bad-name';
 
-interface LobbyWho {
-  server: string;
-  name: string;
-}
-
 interface HidingRegion {
   location: LocationRecord;
   world: ScreenRecord['world'];
 }
 
-export type { HidingRegion, LobbyWho, RuleChoice, RuleGroup, ToldProblem };
+export type { HidingRegion, RuleChoice, RuleGroup, ToldProblem };

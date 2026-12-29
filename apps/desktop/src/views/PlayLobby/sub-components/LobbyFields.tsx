@@ -3,8 +3,8 @@ import { useT } from '@drizztdourden08/brock-react';
 import { PasswordInput } from '@drizztdourden08/tessera/composites';
 import { Field, Grid, Select, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useLanServers } from '@app/hooks/randomizer/lobby-setup';
-import { NAME_LENGTH } from '../HideAndSeek.constants';
-import type { LobbyFieldsProps } from '../HideAndSeek.type';
+import { NAME_LENGTH } from '../PlayLobby.constants';
+import type { LobbyFieldsProps } from '../PlayLobby.type';
 
 const LobbyFields = ({ draft, onChange }: LobbyFieldsProps) => {
   const t = useT();

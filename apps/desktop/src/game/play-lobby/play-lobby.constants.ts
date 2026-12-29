@@ -9,8 +9,13 @@ const CAPABILITIES: Readonly<Record<OpenLobby['play'], string[]>> = {
   together: CHANNELS,
 };
 
+const ROOMS = { seek: 'self', together: 'game' } as const;
+
 const RECONNECTS = 240;
+const ENTRY_KIND = 'together.entry';
+const PART_CHARS = 12_000;
+const MAX_PARTS = 16;
 const SILENT_MS = 12_000;
 const LOOK_EVERY_MS = 1000;
 
-export { CAPABILITIES, LOOK_EVERY_MS, RECONNECTS, SILENT_MS };
+export { CAPABILITIES, ENTRY_KIND, LOOK_EVERY_MS, MAX_PARTS, PART_CHARS, RECONNECTS, ROOMS, SILENT_MS };

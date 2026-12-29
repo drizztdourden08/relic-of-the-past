@@ -18,7 +18,7 @@ interface WorldReport extends WorldLabel {
 }
 
 interface WorldPlay {
-  play: 'race' | 'seek';
+  play: 'race' | 'seek' | 'together';
   rooms: readonly LobbyRoom[];
   forms?: readonly RaceForm[];
   finish?: WorldLabel;
