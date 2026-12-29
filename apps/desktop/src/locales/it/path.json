@@ -28,5 +28,8 @@
   "news.hidden": "Qui è nascosto qualcosa.",
   "news.unknown": "Per questo controllo non si conosce una via.",
   "news.money": "Ti servono più rupie per arrivarci.",
-  "price": "{price} rupie"
+  "price": "{price} rupie",
+  "news.key": "Prima ti serve una chiave.",
+  "news.work": "La via è chiusa qui. Si può aprire.",
+  "news.work-ahead": "La via è chiusa più avanti. Si può aprire."
 }

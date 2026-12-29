@@ -16,8 +16,7 @@ const PathLookControl = ({ settings, onChange, disabled }: PathLookControlProps)
   return (
     <Box className="path-look-control">
       <SegmentedControl<PathLook>
-        label={t('path:look.label')}
-        description={t('path:look.description')}
+        aria-label={t('path:look.label')}
         value={settings.pathLook}
         options={options}
         onChange={handleChange}

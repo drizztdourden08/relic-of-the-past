@@ -37,6 +37,7 @@ interface RibbonCover {
 
 interface RibbonFrame {
   view: { left: number; top: number; width: number; height: number };
+  black: { left: number; top: number; right: number; bottom: number };
   ways: readonly RibbonWay[];
   hudAt: RibbonPoint;
   seconds: number;

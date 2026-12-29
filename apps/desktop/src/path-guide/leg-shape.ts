@@ -13,10 +13,15 @@ const throughDoor = (last: RibbonPoint, { end, walk }: PathLeg): RibbonPoint[] =
   return step ? [{ x: last.x + step[0] * EXIT_PX, y: last.y + step[1] * EXIT_PX }] : [];
 };
 
+const cutOf = ({ hiddenAt, workAt }: PathLeg, stopsAtHidden: boolean): number | null => {
+  const cuts = [stopsAtHidden ? hiddenAt : null, workAt].filter((at) => at !== null);
+  return cuts.length > 0 ? Math.min(...cuts) : null;
+};
+
 const legShape = (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean): LegShape | null => {
-  const isCut = stopsAtHidden && leg.hiddenAt !== null;
-  const shown = isCut ? leg.cells.slice(0, leg.hiddenAt ?? 0) : leg.cells;
-  const points = shown.map((spot) => pointOf(spot, origin));
+  const cut = cutOf(leg, stopsAtHidden);
+  const isCut = cut !== null;
+  const points = leg.cells.slice(0, cut ?? leg.cells.length).map((spot) => pointOf(spot, origin));
   const last = points.at(-1);
   if (!last || points.length < 2) return null;
   const jumps: RibbonWhirl[] = leg.jumps

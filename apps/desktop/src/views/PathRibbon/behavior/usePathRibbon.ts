@@ -40,6 +40,7 @@ const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: Pat
       fitRibbonCanvas(canvas, pathLook, viewport, shown);
       renderer.draw({
         view: { left, top, width: viewport.snesWidth, height: viewport.snesHeight },
+        black: { left: viewport.blackLeft, top: viewport.blackTop, right: viewport.blackRight, bottom: viewport.blackBottom },
         hudAt: { x: left + viewport.extraLeftRight, y: top + viewport.extraTopBottom },
         ways, light, seconds: clock, colours: ribbonColours(chosen), strength: chosen.pathStrength / PERCENT, moves: isMoving,
       });

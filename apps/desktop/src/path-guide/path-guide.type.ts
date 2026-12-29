@@ -38,6 +38,8 @@ interface PathLeg {
   cells: readonly PathSpot[];
   free: number;
   hiddenAt: number | null;
+  workAt: number | null;
+  hasWork: boolean;
   jumps: readonly number[];
   end: PathEnd;
   walk: number | null;
@@ -45,7 +47,7 @@ interface PathLeg {
   isDark: boolean;
 }
 
-type PathReply = { kind: 'leg'; leg: PathLeg } | { kind: 'money' } | { kind: 'not-yet' } | { kind: 'unknown' };
+type PathReply = { kind: 'leg'; leg: PathLeg } | { kind: 'money' | 'key' | 'not-yet' | 'unknown' };
 
 interface PathReplySlip {
   id: number;
@@ -84,6 +86,7 @@ interface LegDrawing {
 
 interface PlaceWatch {
   look: (viewport: ViewportInfo) => boolean;
+  wait: () => void;
   place: () => string;
   isSettled: () => boolean;
 }

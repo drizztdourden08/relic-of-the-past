@@ -11,5 +11,6 @@ const PREVIEW_LINE: readonly RibbonPoint[] = [
 ];
 const PREVIEW_START = -40;
 const NO_HUD_AT: RibbonPoint = { x: 0, y: -1000 };
+const NO_BLACK = { left: 0, top: 0, right: 0, bottom: 0 } as const;
 
-export { NO_HUD_AT, PATH_LOOKS, PREVIEW_LINE, PREVIEW_PIXELS, PREVIEW_SIZE, PREVIEW_START };
+export { NO_BLACK, NO_HUD_AT, PATH_LOOKS, PREVIEW_LINE, PREVIEW_PIXELS, PREVIEW_SIZE, PREVIEW_START };

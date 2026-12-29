@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import type { ViewportInfo } from '@rotp/game-core';
 import { useGameUIStore } from '@app/stores/game-ui-store';
-import { SETTLE_FRAMES } from './path-guide.constants';
+import { SETTLE_FRAMES, WAIT_FRAMES } from './path-guide.constants';
 import type { PlaceWatch } from './path-guide.type';
 
 const placeNow = (): string => {
@@ -20,6 +20,7 @@ const createPlaceWatch = (): PlaceWatch => {
       place = next;
       return hasMoved;
     },
+    wait: () => { still = -WAIT_FRAMES; },
     place: () => place,
     isSettled: () => still > SETTLE_FRAMES,
   };

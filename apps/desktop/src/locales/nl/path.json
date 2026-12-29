@@ -28,5 +28,8 @@
   "news.hidden": "Hier is iets verborgen.",
   "news.unknown": "Voor deze check is geen weg bekend.",
   "news.money": "Je hebt meer rupees nodig om daar te komen.",
-  "price": "{price} rupees"
+  "price": "{price} rupees",
+  "news.key": "Je hebt eerst een sleutel nodig.",
+  "news.work": "De weg is hier dicht. Hij kan open.",
+  "news.work-ahead": "De weg is verderop dicht. Hij kan open."
 }

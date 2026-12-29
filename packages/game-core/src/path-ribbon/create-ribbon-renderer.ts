@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { createProgram, createTexture } from '../webgl/gl-helpers';
+import { clipToShown } from './clip-to-shown';
 import { createMeshStore } from './create-mesh-store';
 import { HUD_MASK, NO_GROUND, RIBBON_LABEL } from './path-ribbon.constants';
 import type { RibbonLook, RibbonRenderer } from './path-ribbon.type';
@@ -33,10 +34,12 @@ const createRibbonRenderer = (canvas: HTMLCanvasElement, look: RibbonLook): Ribb
     setHud: (bytes) => uploadMask(gl, { unit: 1, texture: hud, ...HUD_MASK, bytes }),
     draw: (frame) => {
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.disable(gl.SCISSOR_TEST);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       meshes.keepOnly(frame.ways.map(({ mesh }) => mesh));
       if (frame.ways.length === 0) return;
+      clipToShown(gl, frame);
       gl.useProgram(program);
       gl.enable(gl.BLEND);
       gl.blendEquation(brighter ? brighter.MAX_EXT : gl.FUNC_ADD);

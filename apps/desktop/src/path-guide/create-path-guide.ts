@@ -8,10 +8,12 @@ import { createPathFinder } from './create-path-finder';
 import { createPlaceWatch } from './create-place-watch';
 import { dropWhenTaken } from './drop-when-taken';
 import { legConfirmed } from './leg-confirmed';
+import { newsOf } from './news-of';
 import { FEET_DOWN, FEET_RIGHT } from './path-guide.constants';
 import type { PathGuide, PathReply } from './path-guide.type';
 import { readStand } from './read-stand';
 import type { StandReading } from './read-stand.type';
+import { withOpenWork } from './with-open-work';
 
 const feetOf = ({ linkX, linkY }: ViewportInfo) => ({ x: linkX + FEET_RIGHT, y: linkY + FEET_DOWN });
 
@@ -31,15 +33,19 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       store.getState().tell(reply.kind === 'leg' ? 'not-yet' : reply.kind);
       return;
     }
-    const { hiddenAt, screens } = reply.leg;
-    store.getState().tell(stopsAtHidden && hiddenAt !== null ? 'hidden' : 'shown', screens);
-    drawing.show(reply.leg, field.origin, stopsAtHidden);
+    const leg = withOpenWork(field, reply.leg);
+    store.getState().tell(newsOf(leg, stopsAtHidden), leg.screens);
+    drawing.show(leg, field.origin, stopsAtHidden);
   };
 
   const look = async (target: string): Promise<void> => {
     isDue = false;
     const reading = readStand(core);
-    if (!reading) return;
+    if (!reading) {
+      isDue = true;
+      watch.wait();
+      return;
+    }
     isBusy = true;
     const cover = readPathCover(core);
     setCover(cover && { ...cover, origin: reading.field.origin });

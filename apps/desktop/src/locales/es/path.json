@@ -28,5 +28,8 @@
   "news.hidden": "Aquí hay algo escondido.",
   "news.unknown": "No se conoce ningún camino a este check.",
   "news.money": "Necesitas más rupias para llegar allí.",
-  "price": "{price} rupias"
+  "price": "{price} rupias",
+  "news.key": "Primero necesitas una llave.",
+  "news.work": "El camino está cerrado aquí. Se puede abrir.",
+  "news.work-ahead": "El camino está cerrado más adelante. Se puede abrir."
 }

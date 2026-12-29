@@ -28,5 +28,8 @@
   "news.hidden": "Något är dolt här.",
   "news.unknown": "Ingen väg är känd till den här kontrollen.",
   "news.money": "Du behöver fler rupier för att komma dit.",
-  "price": "{price} rupier"
+  "price": "{price} rupier",
+  "news.key": "Du behöver en nyckel först.",
+  "news.work": "Vägen är stängd här. Den går att öppna.",
+  "news.work-ahead": "Vägen är stängd längre fram. Den går att öppna."
 }

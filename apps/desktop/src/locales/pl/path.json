@@ -28,5 +28,8 @@
   "news.hidden": "Coś jest tu ukryte.",
   "news.unknown": "Nie znamy drogi do tej kontroli.",
   "news.money": "Potrzebujesz więcej rupii, żeby się tam dostać.",
-  "price": "{price} rupii"
+  "price": "{price} rupii",
+  "news.key": "Najpierw potrzebujesz klucza.",
+  "news.work": "Droga jest tu zamknięta. Można ją otworzyć.",
+  "news.work-ahead": "Droga jest zamknięta dalej. Można ją otworzyć."
 }
