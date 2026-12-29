@@ -46,6 +46,15 @@ const LW_CASTLE_TOWER_DUNGEON_ITEMS: ItemRecord[] = [
       at: '2026-08-26T03:06:52.923Z',
     },
   },
+  {
+    id: 'item-191',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Agahnims Tower)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-002',
+    poolClass: 'progression',
+  },
 ];
 
 export { LW_CASTLE_TOWER_DUNGEON_ITEMS };

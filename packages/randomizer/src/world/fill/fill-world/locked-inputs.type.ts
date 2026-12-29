@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { BossSpots } from '../../boss-spots/boss-spots.type';
 import type { CapacityProfile } from '../../capacity/capacity-profile.type';
 import type { MinigameWorld } from '../../minigames/world-part';
 import type { ItemKey } from '../../item-ids';
@@ -22,7 +23,7 @@ interface LockedVanillaInput {
   lockedScope: ReadonlySet<LocationKey>;
   lockedPondGrants: ReadonlyMap<LocationKey, ItemKey>;
   lockedCapacity: ReadonlySet<LocationKey>;
-  bossContainers: readonly LocationKey[];
+  bossSpots: BossSpots | undefined;
 }
 
 export type { LockedScopeInput, LockedVanillaInput };

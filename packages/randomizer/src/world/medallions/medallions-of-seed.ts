@@ -11,8 +11,6 @@ import type { MedallionPlaceSetting } from './medallion-block.type';
 import type { MedallionAsked, MedallionPair } from './medallion-pair.type';
 import type { MedallionDraw } from './medallions-of-seed.type';
 
-const ORIGINAL: MedallionPair = VANILLA_MEDALLIONS;
-
 const idsOf = (values: readonly string[]) => values.flatMap((value) => MEDALLION_BY_VALUE[value] ?? []);
 
 const settledOf = ({ way, which }: MedallionPlaceSetting, original: MedallionAsked): MedallionAsked | undefined => {
@@ -24,8 +22,8 @@ const settledOf = ({ way, which }: MedallionPlaceSetting, original: MedallionAsk
 const medallionsOfSeed = (seed: string, values: PartialOptionValues): MedallionPair => {
   const setting = settingOfValues(MEDALLION_BLOCK, values);
   const places = [
-    { place: MIRE, original: ORIGINAL.mire, own: settingOfPlace(setting, MIRE) },
-    { place: TURTLE_ROCK, original: ORIGINAL.turtleRock, own: settingOfPlace(setting, TURTLE_ROCK) },
+    { place: MIRE, original: VANILLA_MEDALLIONS.mire, own: settingOfPlace(setting, MIRE) },
+    { place: TURTLE_ROCK, original: VANILLA_MEDALLIONS.turtleRock, own: settingOfPlace(setting, TURTLE_ROCK) },
   ];
   const asked = new Map(places.flatMap(({ place, original, own }) => {
     const settled = settledOf(own, original);
@@ -42,7 +40,7 @@ const medallionsOfSeed = (seed: string, values: PartialOptionValues): MedallionP
     const drawn = drawTicked(rng, free.length > 0 ? free : from);
     if (drawn !== undefined) asked.set(place, drawn);
   }
-  return { mire: asked.get(MIRE) ?? ORIGINAL.mire, turtleRock: asked.get(TURTLE_ROCK) ?? ORIGINAL.turtleRock };
+  return { mire: asked.get(MIRE) ?? VANILLA_MEDALLIONS.mire, turtleRock: asked.get(TURTLE_ROCK) ?? VANILLA_MEDALLIONS.turtleRock };
 };
 
 export { medallionsOfSeed };

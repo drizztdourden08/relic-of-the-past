@@ -79,6 +79,6 @@ type ValueOfField<F extends SettingField> =
 type ValuesOfFields<F extends SettingFields> = { readonly [K in keyof F]: ValueOfField<F[K]> };
 
 export type {
-  FieldKind, FieldValue, FieldValues, NumberField, PickField, RangeField, SettingChoice, SettingField, SettingFields,
-  SettingRange, SettingShares, SharesField, SwitchField, TicksField, ValueOfField, ValuesOfFields,
+  FieldValue, FieldValues, NumberField, PickField, RangeField, SettingChoice, SettingField, SettingFields,
+  SettingRange, SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
 };
