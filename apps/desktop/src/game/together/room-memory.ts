@@ -9,7 +9,11 @@ const roomMemory: RoomMemory = {
     return Uint8Array.from(atob(block), (letter) => letter.charCodeAt(0));
   },
   write: (room, block) => {
-    localStorage.setItem(MEMORY_KEY, `${encodeURIComponent(room)} ${btoa(String.fromCharCode(...block))}`);
+    try {
+      localStorage.setItem(MEMORY_KEY, `${encodeURIComponent(room)} ${btoa(String.fromCharCode(...block))}`);
+    } catch {
+      localStorage.removeItem(MEMORY_KEY);
+    }
   },
 };
 

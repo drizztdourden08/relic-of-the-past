@@ -23,6 +23,7 @@ const createSharedProgress = ({ me, game, list, choices, onFound, onKept, resume
   const start = (block: Uint8Array): Uint8Array => {
     const hasStart = events.record().hasStart();
     const from = kept !== null && hasStart && continues(kept, block) ? kept : block;
+    kept = null;
     tally.restart(from);
     if (!hasStart) events.send(counted.map((at) => ({ at, value: tally.last(at) ?? 0, causes: [START_CAUSE] })));
     return from;
@@ -51,7 +52,7 @@ const createSharedProgress = ({ me, game, list, choices, onFound, onKept, resume
       if (block === undefined) return;
       const isSame = before !== null && sameBytes(block, before);
       if (!events.takeHeard() && isSame) return;
-      report(before ?? start(block), block);
+      report(before !== null && continues(before, block) ? before : start(block), block);
       before = take(block);
       tally.note(before);
       onKept?.(before);
