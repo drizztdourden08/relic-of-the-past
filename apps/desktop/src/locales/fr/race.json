@@ -82,7 +82,6 @@
   "rules-kept.label": "Règles",
   "rules-kept.yes": "Respectées",
   "rules-kept.no": "Changées",
-  "build": "Code de build",
   "pause.label": "Chrono",
   "pause.runs": "Ne s'arrête jamais",
   "pause.stops": "S'arrête pendant une pause",

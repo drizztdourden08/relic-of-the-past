@@ -50,11 +50,16 @@ interface RunSetup {
   splits: readonly SplitDef[];
   rules: RunRules;
   race?: RunRace;
-  build?: string;
+}
+
+interface RunBuild {
+  version: string;
+  system: string;
+  hash: string | null;
 }
 
 interface RunLogEntry {
-  kind: 'split' | 'splits-matched' | 'mark' | 'finish' | 'forfeit';
+  kind: 'split' | 'splits-matched' | 'mark' | 'build' | 'finish' | 'forfeit';
   detail: string;
   realMs: number;
   frames: number;
@@ -106,6 +111,6 @@ interface StateStampRun {
 }
 
 export type {
-  OpenRunInput, RunCounts, RunEventId, RunLogEntry, RunMark, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot, RunStatus,
-  SplitDef, SplitTime, StateStampRun,
+  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot,
+  RunStatus, SplitDef, SplitTime, StateStampRun,
 };

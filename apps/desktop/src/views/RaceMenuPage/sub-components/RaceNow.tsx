@@ -3,12 +3,13 @@ import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { FactsPanel } from '@drizztdourden08/tessera/composites';
 import { raceCode, raceRulesKept } from '@rotp/run-record';
+import { useRaceBuild } from '../behavior/useRaceBuild';
 import type { RaceFactsProps } from '../RaceMenuPage.type';
 
 const RaceNow = ({ race, run, state }: RaceFactsProps) => {
   const t = useT();
   const code = useMemo(() => raceCode(race), [race]);
-  const build = run?.setup.build;
+  const build = useRaceBuild(run);
   return (
     <FactsPanel
       layout="rows"
@@ -17,7 +18,7 @@ const RaceNow = ({ race, run, state }: RaceFactsProps) => {
         { label: t('race:code.short'), value: code, mono: true, copyable: true },
         { label: t('race:items.label'), value: race.items === 'original' ? t('race:items.original') : t('race:items.randomizer-hidden') },
         ...(run === null ? [] : [{ label: t('race:rules-kept.label'), value: raceRulesKept(run) ? t('race:rules-kept.yes') : t('race:rules-kept.no') }]),
-        ...(build === undefined ? [] : [{ label: t('race:build'), value: build, mono: true }]),
+        ...(build === null ? [] : [{ label: t('build-code:build'), value: build }]),
       ]]}
     />
   );

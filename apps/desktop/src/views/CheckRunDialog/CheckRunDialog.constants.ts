@@ -14,6 +14,7 @@ const checkRunWords = (t: I18n['t']): CheckRunWords => ({
   game: t('widgets:timer.game'),
   marks: t('widgets:timer.check.marks'),
   noMarks: t('widgets:timer.check.noMarks'),
+  build: t('build-code:build'),
   markNames: {
     states: t('widgets:timer.chip.states'),
     turbo: t('widgets:timer.chip.turbo'),
@@ -41,7 +42,6 @@ const checkRunWords = (t: I18n['t']): CheckRunWords => ({
   raceRules: t('race:rules-kept.label'),
   rulesKept: t('race:rules-kept.yes'),
   rulesBroken: t('race:rules-kept.no'),
-  build: t('race:build'),
   forfeited: t('race:end.forfeited'),
   compare: t('widgets:timer.check.compare'),
   same: t('widgets:timer.check.same'),

@@ -82,7 +82,6 @@
   "rules-kept.label": "Rules",
   "rules-kept.yes": "Kept",
   "rules-kept.no": "Changed",
-  "build": "Build code",
   "pause.label": "Clock",
   "pause.runs": "Never stops",
   "pause.stops": "Stops in a pause",

@@ -1,0 +1,10 @@
+{
+  "build": "Bygge",
+  "code": "Byggkod",
+  "copy": "Kopiera hela hashen",
+  "note": "Ett ändrat program kan också ändra det som visas här.",
+  "state.changed": "Ändrat eller eget bygge",
+  "state.development": "Utvecklingsbygge",
+  "state.official": "Officiellt bygge v{version}",
+  "state.unchecked": "Inte kontrollerat än"
+}

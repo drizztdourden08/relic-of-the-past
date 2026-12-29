@@ -82,7 +82,6 @@
   "rules-kept.label": "Regler",
   "rules-kept.yes": "Följda",
   "rules-kept.no": "Ändrade",
-  "build": "Byggkod",
   "pause.label": "Klocka",
   "pause.runs": "Stannar aldrig",
   "pause.stops": "Stannar i en paus",

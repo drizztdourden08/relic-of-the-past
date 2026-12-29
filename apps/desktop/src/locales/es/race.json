@@ -82,7 +82,6 @@
   "rules-kept.label": "Reglas",
   "rules-kept.yes": "Cumplidas",
   "rules-kept.no": "Cambiadas",
-  "build": "Código de compilación",
   "pause.label": "Reloj",
   "pause.runs": "Nunca se detiene",
   "pause.stops": "Se detiene en una pausa",

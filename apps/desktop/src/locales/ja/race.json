@@ -82,7 +82,6 @@
   "rules-kept.label": "ルール",
   "rules-kept.yes": "順守",
   "rules-kept.no": "変更あり",
-  "build": "ビルドコード",
   "pause.label": "時計",
   "pause.runs": "止まらない",
   "pause.stops": "ポーズ中は止まる",

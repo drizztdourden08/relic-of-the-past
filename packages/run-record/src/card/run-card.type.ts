@@ -1,5 +1,5 @@
 /* @layer shared-run @kind types */
-import type { RunCounts, RunMark, RunSeed, RunSetup, RunStatus } from '../record/run-record.type';
+import type { RunBuild, RunCounts, RunMark, RunSeed, RunSetup, RunStatus } from '../record/run-record.type';
 
 type RunChip = 'no-states' | 'states' | 'no-turbo' | 'turbo' | 'no-cheats' | 'cheats' | 'started-late' | 'save-edited' | 'crash' | 'copied' | 'dev-tools' | 'rules-changed';
 
@@ -22,11 +22,11 @@ interface RunCardFacts {
   app: string;
   core: string;
   romSha1: string;
+  builds: RunBuild[];
   chips: RunChip[];
   marks: RunMark[];
   code: string;
   race: RunCardRace | null;
-  build: string | null;
 }
 
 interface SeedCardFacts {

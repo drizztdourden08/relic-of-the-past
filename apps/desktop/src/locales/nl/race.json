@@ -82,7 +82,6 @@
   "rules-kept.label": "Regels",
   "rules-kept.yes": "Nageleefd",
   "rules-kept.no": "Gewijzigd",
-  "build": "Buildcode",
   "pause.label": "Klok",
   "pause.runs": "Stopt nooit",
   "pause.stops": "Stopt in een pauze",

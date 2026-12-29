@@ -3,6 +3,7 @@ import type { Layer } from '@drizztdourden08/brock-core/i18n';
 import app_pl_brock_app from '../../src/locales/pl/brock-app.json';
 import app_pl_brock_settings from '../../src/locales/pl/brock-settings.json';
 import app_pl_brock_shell from '../../src/locales/pl/brock-shell.json';
+import app_pl_build_code from '../../src/locales/pl/build-code.json';
 import app_pl_catalog from '../../src/locales/pl/catalog.json';
 import app_pl_compounds from '../../src/locales/pl/compounds.json';
 import app_pl_data_manager from '../../src/locales/pl/data-manager.json';
@@ -100,6 +101,7 @@ const layers: readonly Layer[] = [
   { locale: 'pl', namespace: 'brock-app', kind: 'app', messages: app_pl_brock_app },
   { locale: 'pl', namespace: 'brock-settings', kind: 'app', messages: app_pl_brock_settings },
   { locale: 'pl', namespace: 'brock-shell', kind: 'app', messages: app_pl_brock_shell },
+  { locale: 'pl', namespace: 'build-code', kind: 'app', messages: app_pl_build_code },
   { locale: 'pl', namespace: 'catalog', kind: 'app', messages: app_pl_catalog },
   { locale: 'pl', namespace: 'compounds', kind: 'app', messages: app_pl_compounds },
   { locale: 'pl', namespace: 'data-manager', kind: 'app', messages: app_pl_data_manager },

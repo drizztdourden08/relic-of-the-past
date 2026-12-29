@@ -4,7 +4,6 @@ interface RaceLineWords {
   raceRules: string;
   rulesKept: string;
   rulesBroken: string;
-  build: string;
 }
 
 export type { RaceLineWords };

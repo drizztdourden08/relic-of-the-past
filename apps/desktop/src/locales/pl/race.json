@@ -82,7 +82,6 @@
   "rules-kept.label": "Zasady",
   "rules-kept.yes": "Zachowane",
   "rules-kept.no": "Zmienione",
-  "build": "Kod kompilacji",
   "pause.label": "Zegar",
   "pause.runs": "Nigdy się nie zatrzymuje",
   "pause.stops": "Zatrzymuje się podczas pauzy",
