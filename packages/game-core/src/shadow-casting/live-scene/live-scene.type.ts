@@ -10,6 +10,7 @@ interface LiveView {
   top: number;
   width: number;
   height: number;
+  drawnBox: readonly [left: number, top: number, right: number, bottom: number];
 }
 
 interface LiveFrame {

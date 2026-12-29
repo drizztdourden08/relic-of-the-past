@@ -33,6 +33,7 @@ interface ShadowCastingProject {
   strength: number;
   mistStrength: number;
   ground: number[];
+  skyColors: number[];
   waterLevel: number;
   objects: ShadowObject[];
   moods: ShadowMood[];

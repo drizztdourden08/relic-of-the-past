@@ -35,7 +35,8 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
   const show = (mood: ShadowMood, { project, core, view, time }: LiveFrame): void => {
     state.mood = mood;
     renderer.render({
-      picture: view.picture, view: { width: view.width, height: view.height }, mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
+      picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
+      mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
       places: places.list().map(({ area, scene }) => {
         const home = areaHome(area);
         const corner = { left: view.left - home[0], top: view.top - home[1] };

@@ -2,6 +2,14 @@
   "version": 2,
   "strength": 1,
   "mistStrength": 0.65,
+  "skyColors": [
+    0,
+    53,
+    55,
+    62,
+    125,
+    127
+  ],
   "ground": [
     38,
     0,

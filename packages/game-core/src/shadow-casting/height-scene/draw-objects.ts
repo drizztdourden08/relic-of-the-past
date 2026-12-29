@@ -13,7 +13,7 @@ import { screenObjects } from './screen-objects';
 const drawObjects = (project: ShadowCastingProject, screen: ScreenShadowData, area: AreaPixels): DrawnObjects => {
   const draft = emptyDraft(area.width, area.height);
   markWater(draft, area);
-  markSky(draft, screen.levels, area);
+  markSky(draft, screen.levels, project.skyColors, area);
   const objects = screenObjects(project, screen, area);
   const ground = new Set(project.ground);
   for (const found of objects) {
