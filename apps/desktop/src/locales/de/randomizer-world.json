@@ -6,6 +6,8 @@
   "choice.items": "Gegenstände",
   "choice.minimal": "Minimal",
   "choice.normal": "Normal",
+  "choice.double": "Doppelt",
+  "choice.triple": "Dreifach",
   "choice.off": "Aus",
   "choice.on": "An",
   "choice.order.progressive": "In Reihenfolge",

@@ -8439,6 +8439,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:choice.items': Record<never, never>;
     'randomizer-world:choice.minimal': Record<never, never>;
     'randomizer-world:choice.normal': Record<never, never>;
+    'randomizer-world:choice.double': Record<never, never>;
+    'randomizer-world:choice.triple': Record<never, never>;
     'randomizer-world:choice.off': Record<never, never>;
     'randomizer-world:choice.on': Record<never, never>;
     'randomizer-world:choice.order.progressive': Record<never, never>;
