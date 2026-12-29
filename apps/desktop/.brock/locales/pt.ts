@@ -13,6 +13,7 @@ import app_pt_features from '../../src/locales/pt/features.json';
 import app_pt_game_labels from '../../src/locales/pt/game-labels.json';
 import app_pt_game_states from '../../src/locales/pt/game-states.json';
 import app_pt_gba_differences from '../../src/locales/pt/gba-differences.json';
+import app_pt_hide_and_seek from '../../src/locales/pt/hide-and-seek.json';
 import app_pt_hub_contracts from '../../src/locales/pt/hub-contracts.json';
 import app_pt_hud_editing from '../../src/locales/pt/hud-editing.json';
 import app_pt_hud_editor from '../../src/locales/pt/hud-editor.json';
@@ -111,6 +112,7 @@ const layers: readonly Layer[] = [
   { locale: 'pt', namespace: 'game-labels', kind: 'app', messages: app_pt_game_labels },
   { locale: 'pt', namespace: 'game-states', kind: 'app', messages: app_pt_game_states },
   { locale: 'pt', namespace: 'gba-differences', kind: 'app', messages: app_pt_gba_differences },
+  { locale: 'pt', namespace: 'hide-and-seek', kind: 'app', messages: app_pt_hide_and_seek },
   { locale: 'pt', namespace: 'hub-contracts', kind: 'app', messages: app_pt_hub_contracts },
   { locale: 'pt', namespace: 'hud-editing', kind: 'app', messages: app_pt_hud_editing },
   { locale: 'pt', namespace: 'hud-editor', kind: 'app', messages: app_pt_hud_editor },

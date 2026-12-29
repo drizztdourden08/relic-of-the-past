@@ -20,7 +20,7 @@ import type { GameSessionProps } from '../GameSession.type';
 const MainWindowSession = (props: GameSessionProps) => {
   const { children } = props;
   const { settings } = useSettings<AppSettings>();
-  useShowFlags({ experimental: experimentalFeaturesEnabled(settings) });
+  useShowFlags({ experimental: experimentalFeaturesEnabled(settings), developer: settings.developerToolsEnabled });
   useOrientationLock();
   useLiveAspect();
   useMarkedRebuilds();

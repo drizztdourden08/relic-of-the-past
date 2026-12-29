@@ -13,6 +13,7 @@ import app_sv_features from '../../src/locales/sv/features.json';
 import app_sv_game_labels from '../../src/locales/sv/game-labels.json';
 import app_sv_game_states from '../../src/locales/sv/game-states.json';
 import app_sv_gba_differences from '../../src/locales/sv/gba-differences.json';
+import app_sv_hide_and_seek from '../../src/locales/sv/hide-and-seek.json';
 import app_sv_hub_contracts from '../../src/locales/sv/hub-contracts.json';
 import app_sv_hud_editing from '../../src/locales/sv/hud-editing.json';
 import app_sv_hud_editor from '../../src/locales/sv/hud-editor.json';
@@ -111,6 +112,7 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'game-labels', kind: 'app', messages: app_sv_game_labels },
   { locale: 'sv', namespace: 'game-states', kind: 'app', messages: app_sv_game_states },
   { locale: 'sv', namespace: 'gba-differences', kind: 'app', messages: app_sv_gba_differences },
+  { locale: 'sv', namespace: 'hide-and-seek', kind: 'app', messages: app_sv_hide_and_seek },
   { locale: 'sv', namespace: 'hub-contracts', kind: 'app', messages: app_sv_hub_contracts },
   { locale: 'sv', namespace: 'hud-editing', kind: 'app', messages: app_sv_hud_editing },
   { locale: 'sv', namespace: 'hud-editor', kind: 'app', messages: app_sv_hud_editor },

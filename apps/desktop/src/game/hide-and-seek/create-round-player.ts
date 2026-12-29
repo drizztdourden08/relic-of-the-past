@@ -2,8 +2,10 @@
 import type { HideGame } from '@rotp/play-modes';
 import { endPreparedRound } from '@app/game/prepared-round';
 import { useHideStore } from '@app/stores/hide-store';
+import { usePlayerNamesStore } from '@app/stores/player-names-store';
 import type { RoundMoment } from './create-player.type';
 import { enterRound } from './enter-round';
+import { createDoneHold } from './hider/create-done-hold';
 import { createHiderWork } from './hider/create-hider-work';
 import type { Keeper } from './keeper.type';
 import { momentOf } from './moment-of';
@@ -15,6 +17,7 @@ const createRoundPlayer = (keeper: Keeper) => {
   let entered = '';
   let isEntering = false;
   let work: ReturnType<typeof createHiderWork> | null = null;
+  const doneHeld = createDoneHold();
 
   const enter = async (moment: RoundMoment, { rules }: HideGame): Promise<void> => {
     isEntering = true;
@@ -35,6 +38,7 @@ const createRoundPlayer = (keeper: Keeper) => {
   };
 
   const change = (moment: RoundMoment, game: HideGame): void => {
+    usePlayerNamesStore.getState().setShown(moment.kind === 'waiting' || moment.kind === 'over');
     const isActive = moment.kind === 'hiding' || moment.kind === 'seeking';
     if (isActive && moment.part !== 'none' && entered !== moment.key) void enter(moment, game);
     else if (moment.kind === 'seeking') roundHold.set(false);
@@ -45,7 +49,10 @@ const createRoundPlayer = (keeper: Keeper) => {
     const { round } = game;
     const pose = work === null || isEntering ? null : ownPose();
     if (work === null || pose === null) return;
-    if (round.kind === 'hiding') work.hide({ game, pose, at });
+    if (round.kind === 'hiding') {
+      work.hide({ game, pose, at });
+      if (doneHeld(at)) keeper.ask('hidden');
+    }
     if (round.kind === 'seeking') work.seek(round, { game, pose, at });
   };
 
@@ -59,6 +66,7 @@ const createRoundPlayer = (keeper: Keeper) => {
     },
     leave: (): void => {
       roundHold.set(false);
+      usePlayerNamesStore.getState().setShown(true);
       last = null;
       entered = '';
       work = null;
