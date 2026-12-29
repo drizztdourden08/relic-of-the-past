@@ -1,5 +1,6 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
+import { areTellersOriginal } from './are-tellers-original';
 import { TELLER_COMMON, TELLER_FIELDS } from './teller-fields.constants';
 import { TELLER_PLACES } from './teller-places.constants';
 import { TELLER_PRESETS } from './teller-presets.constants';
@@ -16,6 +17,7 @@ const TELLER_BLOCK: SettingBlock<TellerFields, TellerCommon> = {
   places: TELLER_PLACES,
   fields: TELLER_FIELDS,
   common: TELLER_COMMON,
+  commonIdle: areTellersOriginal,
   presets: TELLER_PRESETS,
   preview: tellerPreview,
   problem: tellerProblem,
