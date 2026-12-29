@@ -44,4 +44,4 @@ interface OverRound extends RoundBase {
 
 type RoundState = WaitingRound | HidingRound | SeekingRound | OverRound;
 
-export type { Finding, HidingRound, OverRound, RoundEnd, RoundState, SeekingRound, WaitingRound };
+export type { Finding, HidingRound, OverRound, RoundEnd, RoundState, SeekingRound };

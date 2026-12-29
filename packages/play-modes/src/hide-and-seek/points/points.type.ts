@@ -24,4 +24,4 @@ interface Standing {
   isHere: boolean;
 }
 
-export type { FinderScore, FinderView, HiderScore, PlayedRound, Standing };
+export type { FinderScore, HiderScore, Standing };
