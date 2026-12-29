@@ -112,9 +112,11 @@ bool GbaAlttp_HurricaneMove(void) {
   return true;
 }
 
+enum { kNoItemRow = 0xff };
+
 static bool PayForTurn(const uint8 *spin) {
   int level = link_magic_consumption > kLastCostLevel ? kLastCostLevel : link_magic_consumption;
-  uint8 cost = GameHook_MagicCost(spin[kSpin_MagicCosts + level]);
+  uint8 cost = GameHook_MagicCost(kNoItemRow, spin[kSpin_MagicCosts + level]);
   uint8 left = link_magic_power;
   if (left && (left -= cost) < 0x80) {
     link_magic_power = left;
