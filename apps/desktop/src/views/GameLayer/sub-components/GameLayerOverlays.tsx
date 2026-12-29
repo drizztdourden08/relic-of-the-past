@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useSettings } from '@drizztdourden08/brock-react';
-import { pathOn } from '@app/path-guide';
 import type { AppSettings } from '@app/settings.type';
 import { useProfileSwitcher } from '../behavior/useProfileSwitcher';
+import { useWayShown } from '../behavior/useWayShown';
 import { CheckToasts } from '../../CheckToasts';
 import { GameOverlay } from '../../GameOverlay';
 import { PathRibbon } from '../../PathRibbon';
@@ -16,6 +16,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
   const running = status === 'running';
   const profileSwitcher = useProfileSwitcher(running);
   const { settings } = useSettings<AppSettings>();
+  const showsWay = useWayShown(settings);
 
   return (
     <>
@@ -29,7 +30,7 @@ const GameLayerOverlays = (props: GameLayerOverlaysProps) => {
           nextMapping={profileSwitcher.nextMapping}
         />
       )}
-      {running && pathOn(settings) && <PathRibbon width={width} height={height} />}
+      {running && showsWay && <PathRibbon width={width} height={height} />}
       {running && <NavigationOverlay width={width} height={height} gameRunning={running} />}
       {running && <GameOverlay width={width} height={height} profileId={profileId} />}
       {running && <CheckToasts width={width} height={height} />}

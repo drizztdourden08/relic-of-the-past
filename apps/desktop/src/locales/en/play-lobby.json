@@ -1,0 +1,15 @@
+{
+  "title": "Lobby",
+  "way.open": "Make a lobby",
+  "way.join": "Join with a code",
+  "status.connecting": "Connecting",
+  "status.joined": "Connected. Give this code to the others.",
+  "status.reconnecting": "The connection is lost. Trying again.",
+  "leave": "Leave the lobby",
+  "name-taken": "Another player in this lobby has this name.",
+  "open-refused": "This server opens no lobby for you.",
+  "join": "Join",
+  "game-first": "Start your game first. Then you can play with the others here.",
+  "locked": "The game is running and takes nobody now. Try again later.",
+  "unsupported": "This server cannot host this game yet."
+}

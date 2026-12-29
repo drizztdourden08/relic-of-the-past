@@ -1,0 +1,14 @@
+{
+  "title": "Giocare insieme",
+  "note": "Vedi gli altri nella tua partita. L'host sceglie cosa condividete.",
+  "game-of": "Partita di {name}",
+  "players": "Giocatori",
+  "share.label": "Cosa condividete",
+  "share.everything": "Tutto",
+  "share.items": "Oggetti",
+  "share.see": "Niente",
+  "share.everything.description": "Oggetti, cuori, chiavi, porte, storia e rupie valgono per tutti.",
+  "share.items.description": "Oggetti e cuori valgono per tutti. Ognuno apre le sue porte.",
+  "share.see.description": "Vi vedete e basta.",
+  "other-world": "Gli altri giocano con altre posizioni degli oggetti. Serve lo stesso seed per tutti."
+}

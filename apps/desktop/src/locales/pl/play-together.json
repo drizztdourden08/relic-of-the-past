@@ -1,0 +1,14 @@
+{
+  "title": "Wspólna gra",
+  "note": "Widzisz innych w swojej grze. Gospodarz wybiera, co dzielicie.",
+  "game-of": "Gra gracza {name}",
+  "players": "Gracze",
+  "share.label": "Co dzielicie",
+  "share.everything": "Wszystko",
+  "share.items": "Przedmioty",
+  "share.see": "Nic",
+  "share.everything.description": "Przedmioty, serca, klucze, drzwi, fabuła i rupie liczą się dla wszystkich.",
+  "share.items.description": "Przedmioty i serca liczą się dla wszystkich. Drzwi każdy otwiera sam.",
+  "share.see.description": "Tylko się widzicie.",
+  "other-world": "Inni grają z innym rozkładem przedmiotów. Wszyscy potrzebują tego samego ziarna."
+}
