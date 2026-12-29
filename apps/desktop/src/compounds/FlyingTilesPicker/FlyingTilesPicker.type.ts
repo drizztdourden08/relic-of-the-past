@@ -1,32 +1,42 @@
 /* @layer renderer-components @kind types */
-import type { FlyingTileMark } from '@app/compounds/FlyingTilePicture';
-
-interface FlyingTilesOption<T extends string> {
+interface FlyingTileCard<T extends string> {
   value: T;
   label: string;
-  hint?: string;
-  cells: readonly FlyingTileMark[];
+  level: string;
+  marks: number;
+  rows: readonly string[];
 }
 
 interface FlyingTilesPickerProps<T extends string> {
   label: string;
-  value: T;
-  options: readonly FlyingTilesOption<T>[];
+  cards: readonly FlyingTileCard<T>[];
+  chosen: readonly T[];
+  several?: boolean;
   disabled?: boolean;
-  onChange: (value: T) => void;
+  onPick: (value: T) => void;
 }
 
 interface FlyingTilesCardProps<T extends string> {
-  option: FlyingTilesOption<T>;
-  selected: boolean;
+  card: FlyingTileCard<T>;
+  chosen: boolean;
+  several: boolean;
+  tabbable: boolean;
   disabled: boolean;
-  onChange: (value: T) => void;
+  onPick: (value: T) => void;
 }
 
-interface ArrowPickParams<T extends string> {
+interface LevelMarksProps {
+  marks: number;
+}
+
+interface LevelLegendProps {
+  levels: readonly { level: string; marks: number }[];
+}
+
+interface CardArrowsParams<T extends string> {
   values: readonly T[];
-  value: T;
-  onChange: (value: T) => void;
+  several: boolean;
+  onPick: (value: T) => void;
 }
 
-export type { ArrowPickParams, FlyingTilesCardProps, FlyingTilesOption, FlyingTilesPickerProps };
+export type { CardArrowsParams, FlyingTileCard, FlyingTilesCardProps, FlyingTilesPickerProps, LevelLegendProps, LevelMarksProps };

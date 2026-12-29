@@ -1,14 +1,15 @@
 /* @layer renderer-app @kind logic */
 import { textOf } from '@app/shell/text-bridge';
-import type { FlyingTilesChoice } from '@rotp/features';
-import { FLYING_TILES_NAMES } from './flying-tiles.constants';
+import type { FlyingTileDesignId, FlyingTilesMode } from '@rotp/features';
+import { FLYING_TILES_MODE_NAMES, FLYING_TILE_NAMES } from './flying-tiles.constants';
 
-const isChoice = (value: unknown): value is FlyingTilesChoice => typeof value === 'string' && value in FLYING_TILES_NAMES;
+const isMode = (value: unknown): value is FlyingTilesMode => typeof value === 'string' && value in FLYING_TILES_MODE_NAMES;
 
-const formatFlyingTiles = (value: unknown): string =>
-  (Array.isArray(value) ? value : [value ?? 'original'])
-    .filter(isChoice)
-    .map((choice) => textOf(FLYING_TILES_NAMES[choice]))
-    .join(', ');
+const isDesign = (value: unknown): value is FlyingTileDesignId => typeof value === 'string' && value in FLYING_TILE_NAMES;
 
-export { formatFlyingTiles };
+const formatFlyingTilesMode = (value: unknown): string => textOf(FLYING_TILES_MODE_NAMES[isMode(value) ? value : 'vanilla']);
+
+const formatFlyingTileDesigns = (value: unknown): string =>
+  (Array.isArray(value) ? value : [value]).filter(isDesign).map((design) => textOf(FLYING_TILE_NAMES[design])).join(', ');
+
+export { formatFlyingTileDesigns, formatFlyingTilesMode };

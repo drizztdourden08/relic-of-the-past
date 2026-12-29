@@ -1,0 +1,10 @@
+/* @layer renderer-app @kind style */
+.flying-tiles-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.flying-tiles-rows__line {
+  color: var(--c-primary-bright);
+}

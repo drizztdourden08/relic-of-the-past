@@ -1,12 +1,7 @@
 /* @layer renderer-components @kind types */
-interface FlyingTileMark {
-  x: number;
-  y: number;
-}
-
 interface FlyingTilePictureProps {
-  cells: readonly FlyingTileMark[];
+  rows: readonly string[];
   className?: string;
 }
 
-export type { FlyingTileMark, FlyingTilePictureProps };
+export type { FlyingTilePictureProps };

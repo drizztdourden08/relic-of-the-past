@@ -2,73 +2,12 @@
 .flying-tile-picture {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
 }
 
 .flying-tile-picture__floor {
   fill: var(--c-sunken);
 }
 
-.flying-tile-picture__tile {
+.flying-tile-picture__hollow {
   fill: var(--c-primary);
-}
-
-.flying-tile-picture__tile[data-step='1'] {
-  opacity: 0.93;
-  animation-delay: 0.25s;
-}
-
-.flying-tile-picture__tile[data-step='2'] {
-  opacity: 0.86;
-  animation-delay: 0.5s;
-}
-
-.flying-tile-picture__tile[data-step='3'] {
-  opacity: 0.79;
-  animation-delay: 0.75s;
-}
-
-.flying-tile-picture__tile[data-step='4'] {
-  opacity: 0.72;
-  animation-delay: 1s;
-}
-
-.flying-tile-picture__tile[data-step='5'] {
-  opacity: 0.65;
-  animation-delay: 1.25s;
-}
-
-.flying-tile-picture__tile[data-step='6'] {
-  opacity: 0.58;
-  animation-delay: 1.5s;
-}
-
-.flying-tile-picture__tile[data-step='7'] {
-  opacity: 0.51;
-  animation-delay: 1.75s;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .flying-tiles-picker__cell:hover .flying-tile-picture__tile,
-  .flying-tiles-picker__cell:focus-visible .flying-tile-picture__tile {
-    animation-name: flying-tile-rise;
-    animation-duration: 2.6s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-}
-
-@keyframes flying-tile-rise {
-  0% {
-    transform: translateY(0);
-  }
-
-  8% {
-    transform: translateY(-5%);
-  }
-
-  20%,
-  100% {
-    transform: translateY(0);
-  }
 }

@@ -1,9 +1,7 @@
 /* @layer renderer-app @kind config */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
-import { FLYING_TILE_PATTERNS } from '@rotp/features';
-import { flyingTileFavoritesShown } from '@app/settings-controls/gameplay/flying-tile-favorites-shown';
-import { FLYING_TILES_NAMES } from '@app/settings-controls/gameplay/flying-tiles.constants';
+import { flyingTileDesignShown, flyingTileSetShown } from '@app/settings-controls/gameplay/flying-tiles-shown';
 import { itemSwitchOffered } from '@app/settings-controls/gameplay/item-switch-offered';
 
 const meta: ScreenMeta = { title: msg('data-manager:settings-sections.title.gameplay'), icon: 'gamepad-2', order: 1, keywords: ['gameplay', 'auto save', 'turbo', 'dialog', 'cheats', 'vanilla safe'] };
@@ -12,7 +10,6 @@ const turboKeywords = 'turbo fast forward speed up faster skip hold multiplier s
 
 const runKeywords = 'run timer speedrun clock splits real time game time';
 
-const flyingTilePatterns = FLYING_TILE_PATTERNS.map(({ id }) => ({ value: id, label: FLYING_TILES_NAMES[id] }));
 
 const asMinutes = (seconds: number): string => (seconds >= 60 ? `${Math.floor(seconds / 60)}m` : `${seconds}s`);
 const asCount = (value: number): string => String(value);
@@ -90,8 +87,9 @@ const sections: SectionDef[] = [
       { key: 'breakPotsWithSword', label: msg('settings-gameplay:break-pots-with-sword.label'), description: msg('settings-gameplay:break-pots-with-sword.description'), keywords: 'pots sword break level' },
       { key: 'moreActiveBombs', label: msg('settings-gameplay:more-active-bombs.label'), description: msg('settings-gameplay:more-active-bombs.description'), keywords: 'bombs active limit' },
       { key: 'wallmastersStayDefeated', label: msg('settings-gameplay:wallmasters-stay-defeated.label'), description: msg('settings-gameplay:wallmasters-stay-defeated.description'), keywords: 'wallmaster wall master hand ceiling respawn defeated kill dungeon' },
-      { key: 'flyingTiles', label: msg('settings-gameplay:flying-tiles.label'), description: msg('settings-gameplay:flying-tiles.description'), keywords: 'flying tiles floor tile pattern shape heart triforce skull cucco surprise random room trap' },
-      { key: 'flyingTileFavorites', label: msg('settings-gameplay:flying-tile-favorites.label'), description: msg('settings-gameplay:flying-tile-favorites.description'), keywords: 'flying tiles favorites favourites pattern list random', control: { kind: 'multi', options: flyingTilePatterns }, visible: flyingTileFavoritesShown },
+      { key: 'flyingTilesMode', label: msg('settings-gameplay:flying-tiles-mode.label'), description: msg('settings-gameplay:flying-tiles-mode.description'), keywords: 'flying tiles floor tile design pattern shape vanilla one set random room trap' },
+      { key: 'flyingTileDesign', label: msg('settings-gameplay:flying-tile-design.label'), description: msg('settings-gameplay:flying-tile-design.description'), keywords: 'flying tiles design triforce shield cucco majora', visible: flyingTileDesignShown },
+      { key: 'flyingTileSet', label: msg('settings-gameplay:flying-tile-set.label'), description: msg('settings-gameplay:flying-tile-set.description'), keywords: 'flying tiles designs set random all none list', visible: flyingTileSetShown },
     ],
   },
   {
