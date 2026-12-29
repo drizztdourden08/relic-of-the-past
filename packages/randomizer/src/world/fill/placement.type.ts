@@ -1,6 +1,7 @@
 /* @layer shared-game @kind types */
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
+import type { StartGear } from '../start-of-game';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
@@ -55,6 +56,7 @@ interface Placement extends SeedTwists {
   pondDemands: PondDemandView;
   ownItems?: readonly ItemKey[];
   startItems?: readonly ItemKey[];
+  startGear?: StartGear;
   telepathicHints?: readonly TelepathicHint[];
   spheres: PlacementSphere[];
   stats: PlacementStats;

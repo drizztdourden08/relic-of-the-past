@@ -138,6 +138,7 @@ void WasmClearCapacityProfile(void) {
 // file opens at 0 whatever the template says. Never runs on a file load.
 void GameHook_InitNewFileCounters(uint8 *block) {
   RunClock_NewFile();
+  OpenStart_NewFile(block);
   if (!ProfileOpen()) return;
   static const uint16 kTierByte[3] = {WRAM_BOMB_TIER, WRAM_ARROW_TIER, WRAM_METER_LEVEL};
   for (int family = kFamily_Explosives; family <= kFamily_Meter; family++) {
