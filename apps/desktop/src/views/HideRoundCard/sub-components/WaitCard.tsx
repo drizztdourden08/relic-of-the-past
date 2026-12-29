@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { Card, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { roundClock } from '@app/hide-draft';
 import type { RoundCardProps } from '../HideRoundCard.type';
+import { LeaveButton } from './LeaveButton';
 
 const WaitCard = ({ game }: Pick<RoundCardProps, 'game'>) => {
   const t = useT();
@@ -15,6 +16,7 @@ const WaitCard = ({ game }: Pick<RoundCardProps, 'game'>) => {
         <Text as="h2" variant="title">{t('hide-and-seek:wait.title', { name: round.hider })}</Text>
         <Text className="hide-card__clock" role="timer" mono numeric>{roundClock(game)}</Text>
         <Text as="p" variant="caption" tone="faint">{t(note)}</Text>
+        <LeaveButton />
       </Stack>
     </Card>
   );

@@ -12,7 +12,7 @@ const hiderLines = (request: RoundLinesRequest): RoundLine[] => {
   const { round } = game;
   const clock = roundClock(game);
   if (round.kind === 'hiding') {
-    return [{ id: 'now', values: { kind: 'place', tone: 'plain', title: t('hide-and-seek:round.hide-now', { time: clock }), detail: t('hide-and-seek:round.done-hint') } }, groundLine(request)];
+    return [{ id: 'now', values: { kind: 'place', tone: 'plain', title: t('hide-and-seek:round.hide-now', { time: clock }) } }, groundLine(request)];
   }
   if (round.kind !== 'seeking') return [];
   const found = t('hide-and-seek:round.found-by', { found: round.found.length, all: round.startCount });
