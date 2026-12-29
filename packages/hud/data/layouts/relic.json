@@ -1846,7 +1846,7 @@
           "type": "controls",
           "box": 16,
           "step": {"from": "data", "expr": "keys == 1 ? 16 : 13.3"},
-          "gap": {"from": "data", "expr": "keys == 1 ? 17 : 5"},
+          "gap": {"from": "data", "expr": "keys == 1 ? 17 : 6.5"},
           "rowGap": 1,
           "dpadGround": {
             "kind": "element",
@@ -1901,7 +1901,7 @@
                   {
                     "px": {
                       "from": "data",
-                      "expr": "5.889 + (action == 1 ? (y < 0 ? -7.6 : 7.6) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -9.4 : y * 8.2)"
+                      "expr": "5.889 + (action == 1 ? (y < 0 ? -7.6 : 7.6) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -10 : y * 9.6)"
                     }
                   },
                   {"px": 14.222}
@@ -1953,7 +1953,7 @@
                     "place": {"column": 2, "row": 2},
                     "justifySelf": "end",
                     "alignSelf": "end",
-                    "margin": {"right": -3.4, "bottom": -1.2},
+                    "margin": {"right": -4.2, "bottom": -0.6},
                     "visible": {
                       "from": "data",
                       "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)"
@@ -2245,7 +2245,7 @@
         "kind": "element",
         "id": "buttons",
         "element": {"type": "part", "name": "live-buttons"},
-        "margin": {"top": 10.5, "right": 9},
+        "margin": {"top": 11.5, "right": 9},
         "place": {"column": 3, "row": 1},
         "justifySelf": "end",
         "visible": {"from": "data", "expr": "streamer == 0"}
