@@ -1,11 +1,10 @@
 /* @layer packages @kind logic */
 import { join } from 'node:path';
-import { BUILD_RANGES_MAX, BUILD_RANGE_BYTES_MAX } from '@drizztdourden08/archipelia-lobby-protocol';
+import { BUILD_RANGES_MAX, BUILD_RANGE_BYTES_MAX, rangesProofOf } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { BuildChallenge, BuildRange } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { ChallengeAnswer, ChallengeRefusal } from '../challenge.type';
 import type { ProgramFolder } from './node.type';
 import { listProgramFiles } from './list-program-files';
-import { rangesProofOf } from './ranges-proof-of';
 import { readRange } from './read-range';
 
 const isRange = ({ file, offset, length }: Partial<BuildRange>): boolean =>

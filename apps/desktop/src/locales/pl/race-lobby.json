@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Ten serwer nie obsługuje jeszcze wyścigów.",
   "failure.rate-limited": "Za dużo prób. Poczekaj chwilę.",
   "failure.refused": "Gospodarz cię nie wpuścił.",
-  "failure.no-host-key": "To urządzenie nie ma klucza gospodarza tego lobby. Utwórz wyścig ponownie."
+  "failure.no-host-key": "To urządzenie nie ma klucza gospodarza tego lobby. Utwórz wyścig ponownie.",
+  "end.ended": "Wyścig zakończony",
+  "chip.race-ended": "Zakończony przez gospodarza",
+  "places.label": "Miejsca w wyścigu",
+  "places.any": "Bez limitu",
+  "start-at.label": "Godzina startu",
+  "start-at.button": "Start o tej godzinie",
+  "place.of": "Miejsce {place} z {racers}",
+  "place.level": "Remis z: {name}",
+  "place.ahead": "{count, plural, one {# check przed {name}} few {# checki przed {name}} many {# checków przed {name}} other {# checka przed {name}}}",
+  "place.behind": "{count, plural, one {{name} prowadzi o # check} few {{name} prowadzi o # checki} many {{name} prowadzi o # checków} other {{name} prowadzi o # checka}}"
 }

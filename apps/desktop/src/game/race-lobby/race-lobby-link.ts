@@ -6,6 +6,8 @@ import { useRaceLobbyStore } from '@app/stores/race-lobby-store';
 import { answerBuild } from './answer-build';
 import { checkRaceHere } from './check-race-here';
 import { NO_HOST_KEY } from './race-lobby.constants';
+import { endRace } from '@app/game/run';
+import { keepPlaces, saysFull } from './keep-places';
 import { followRaceStart } from './follow-race-start';
 import { raceJoinConfig } from './race-join-config';
 import type { LiveLink } from './race-lobby.type';
@@ -13,7 +15,7 @@ import { raceLobbyPort } from './race-lobby-port';
 import { raceReporter } from './race-reporter';
 import { raceSignerOf } from './race-signer-of';
 
-const live: LiveLink = { profileId: null, session: null, place: null, late: null };
+const live: LiveLink = { profileId: null, session: null, place: null, late: null, places: null };
 
 const keepToken = (profileId: string, { token, forgetToken }: RaceLobbyState): void => {
   const { place } = live;
@@ -30,20 +32,22 @@ const settleLate = ({ isHost, status, phase, lateJoin }: RaceLobbyState): void =
   if (late !== lateJoin) live.session?.host.allowLate(late);
 };
 
-const follow = (profileId: string) => (_event: unknown, state: RaceLobbyState): void => {
-  const { state: before } = useRaceLobbyStore.getState();
-  useRaceLobbyStore.setState({ profileId, state });
+const follow = (profileId: string) => (event: unknown, state: RaceLobbyState): void => {
+  const { state: before, isFull } = useRaceLobbyStore.getState();
+  useRaceLobbyStore.setState({ profileId, state, isFull: isFull || saysFull(event) });
   keepToken(profileId, state);
   followRaceStart(before, state);
   settleLate(state);
+  keepPlaces(state, live);
+  if (before?.results == null && state.results !== null) void endRace(profileId, state.results.endedAt - (state.clock?.offset ?? 0));
   raceReporter.tell();
 };
 
 const disconnect = (): void => {
   live.session?.close();
-  Object.assign(live, { profileId: null, session: null, place: null, late: null });
+  Object.assign(live, { profileId: null, session: null, place: null, late: null, places: null });
   raceReporter.stop();
-  useRaceLobbyStore.setState({ profileId: null, state: null });
+  useRaceLobbyStore.setState({ profileId: null, state: null, isFull: false });
 };
 
 const connect = async ({ id, race, raceLobby, romFile }: Profile): Promise<void> => {
@@ -67,6 +71,7 @@ const connect = async ({ id, race, raceLobby, romFile }: Profile): Promise<void>
   if (live.profileId !== id) return;
   live.place = place;
   live.late = raceLobby.choices.late;
+  live.places = raceLobby.choices.places ?? null;
   live.session = raceLobbyPort.join(config, { identity, checkSetup: checkRaceHere(romFile), answerBuild: answerBuild() });
   live.session.subscribe(follow(id));
   useRaceLobbyStore.setState({ profileId: id, state: live.session.state });

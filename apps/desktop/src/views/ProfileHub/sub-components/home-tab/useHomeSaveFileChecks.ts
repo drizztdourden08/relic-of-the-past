@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind hook */
 import { useEffect, useMemo, useState } from 'react';
 import { useStreamerMode } from '@app/hooks/useStreamerMode';
+import type { ProfileModeId } from '@app/profile-modes';
 import { computeSaveFileChecks } from './compute-save-file-checks';
-import type { ProfileModeId } from '../../../../compounds/ModeBadge';
 import { RUN_OF_MODE } from './home-tab.constants';
 import type { SaveFileChecks } from './home-tab.type';
 

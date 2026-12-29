@@ -18,7 +18,7 @@ Facts about `packages/build-code` that the code cannot say on its own. Each head
 
 ## packages/build-code/src/node/answer-build-challenge.ts
 
-- The hash follows the recipe of `rangesProofOf` in the lobby protocol, so the server and the app get the same one. The published protocol 1.6.0 does not export it yet; `ranges-proof-of.ts` is the same recipe and goes away with 1.6.1. A signature of a lobby message and a build answer can never be mistaken for each other, because both start with their own kind.
+- The hash is `rangesProofOf` of the lobby protocol, so the server and the app share one recipe. A signature of a lobby message and a build answer can never be mistaken for each other, because both start with their own kind.
 - A file must be named exactly as the hash list names it. The name is looked up in that list and never resolved as a path, so nothing outside the program can be asked for.
 - At most 16 ranges of 1 MB for one question, the limits of the protocol.
 

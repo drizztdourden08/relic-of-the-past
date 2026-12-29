@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { SegmentedControl, Stack, Text, Toggle } from '@drizztdourden08/tessera/primitives';
-import { COUNTDOWNS_MS, DOORS, SERVED_DOORS } from '@rotp/race-lobby';
+import { COUNTDOWNS_MS, DOORS, PLACE_CHOICES, SERVED_DOORS } from '@rotp/race-lobby';
 import type { LobbyChoices, LobbyDoor } from '@rotp/race-lobby';
 import type { PlayStepProps } from '../PlayStep/PlayStep.type';
 import { BUILD_RULES, VISIBILITIES } from './RaceOthersStep.constants';
@@ -19,6 +19,12 @@ const RaceOthersStep = ({ values, update }: PlayStepProps) => {
         value={choices.door}
         options={DOORS.map((door) => ({ value: door, label: t(`race-lobby:door.${door}`), disabled: SERVED_DOORS.has(door) ? false : t('race-lobby:door.later') }))}
         onChange={(door) => change({ door })}
+      />
+      <SegmentedControl
+        label={t('race-lobby:places.label')}
+        value={String(choices.places)}
+        options={PLACE_CHOICES.map((places) => ({ value: String(places), label: places === null ? t('race-lobby:places.any') : String(places) }))}
+        onChange={(places) => change({ places: places === 'null' ? null : Number(places) })}
       />
       <SegmentedControl<LobbyChoices['visibility']>
         label={t('race-lobby:visibility.label')}

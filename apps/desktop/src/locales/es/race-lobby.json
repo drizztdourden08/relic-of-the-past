@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Este servidor aún no puede alojar carreras.",
   "failure.rate-limited": "Demasiados intentos. Espera un momento.",
   "failure.refused": "El anfitrión no te dejó entrar.",
-  "failure.no-host-key": "Este equipo no tiene la clave de anfitrión de la sala. Crea la carrera de nuevo."
+  "failure.no-host-key": "Este equipo no tiene la clave de anfitrión de la sala. Crea la carrera de nuevo.",
+  "end.ended": "Carrera terminada",
+  "chip.race-ended": "Terminada por el anfitrión",
+  "places.label": "Plazas en la carrera",
+  "places.any": "Sin límite",
+  "start-at.label": "Hora de salida",
+  "start-at.button": "Salir a esta hora",
+  "place.of": "Puesto {place} de {racers}",
+  "place.level": "Empatado con {name}",
+  "place.ahead": "{count, plural, one {# check por delante de {name}} other {# checks por delante de {name}}}",
+  "place.behind": "{count, plural, one {{name} va # check por delante} other {{name} va # checks por delante}}"
 }

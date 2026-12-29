@@ -12,7 +12,7 @@ import { OwnTools } from './sub-components/OwnTools';
 const RaceLobby = () => {
   const t = useT();
   const profile = useProfilesStore((s) => s.active);
-  const { state, session, isPlaying, again } = useRaceLobby(profile);
+  const { state, session, isPlaying, isFull, again } = useRaceLobby(profile);
   const raceLobby = profile?.raceLobby;
   if (raceLobby === undefined) return null;
   const isWaiting = state?.phase === 'open' || state?.phase === 'countdown';
@@ -24,7 +24,7 @@ const RaceLobby = () => {
           { label: t('race-lobby:lobby.code'), value: raceLobby.code, mono: true, copyable: true },
           { label: t('race-lobby:server.label'), value: raceLobby.server },
         ]]} />
-        <LobbyNote state={state} isPlaying={isPlaying} onAgain={again} />
+        <LobbyNote state={state} isPlaying={isPlaying} isFull={isFull} onAgain={again} />
         {state !== null && session !== null && state.members.length > 0 && (
           <>
             {isWaiting

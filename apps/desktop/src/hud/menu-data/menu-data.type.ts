@@ -21,6 +21,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   prizesShuffled: boolean;
   isTrueQuarter: boolean;
   playMinutes: number;
+  race?: { place: number; racers: number } | null;
   mushroomHeld: boolean;
   byTouch: boolean;
   acquired: readonly string[];

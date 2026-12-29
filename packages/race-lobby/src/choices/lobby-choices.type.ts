@@ -9,6 +9,7 @@ interface LobbyChoices {
   countdownMs: number;
   late: boolean;
   builds: BuildRule;
+  places: number | null;
 }
 
 export type { LobbyChoices, LobbyDoor };

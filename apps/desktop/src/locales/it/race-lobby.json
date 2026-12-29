@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Questo server non può ancora ospitare gare.",
   "failure.rate-limited": "Troppi tentativi. Aspetta un momento.",
   "failure.refused": "Chi ospita non ti ha fatto entrare.",
-  "failure.no-host-key": "Questo dispositivo non ha la chiave di chi ospita la lobby. Crea di nuovo la gara."
+  "failure.no-host-key": "Questo dispositivo non ha la chiave di chi ospita la lobby. Crea di nuovo la gara.",
+  "end.ended": "Gara terminata",
+  "chip.race-ended": "Terminata da chi ospita",
+  "places.label": "Posti nella gara",
+  "places.any": "Senza limite",
+  "start-at.label": "Ora di partenza",
+  "start-at.button": "Parti a quest'ora",
+  "place.of": "Posizione {place} di {racers}",
+  "place.level": "Alla pari con {name}",
+  "place.ahead": "{count, plural, one {# check davanti a {name}} other {# check davanti a {name}}}",
+  "place.behind": "{count, plural, one {{name} è avanti di # check} other {{name} è avanti di # check}}"
 }

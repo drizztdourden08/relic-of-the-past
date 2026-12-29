@@ -4,10 +4,10 @@ import { Button, ButtonRow, Callout, Stack } from '@drizztdourden08/tessera/prim
 import type { LobbyNoteProps } from '../RaceLobby.type';
 import { noteOf } from '../behavior/note-of';
 
-const LobbyNote = ({ state, isPlaying, onAgain }: LobbyNoteProps) => {
+const LobbyNote = ({ state, isPlaying, isFull, onAgain }: LobbyNoteProps) => {
   const t = useT();
   const text = useText();
-  const note = noteOf(state, isPlaying);
+  const note = noteOf(state, { isPlaying, isFull });
   if (note === null) return null;
   return (
     <Stack gap="sm">

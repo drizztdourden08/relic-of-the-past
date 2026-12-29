@@ -15,6 +15,7 @@ export { runStamp } from './run-stamp';
 export { startRace, startRaceFrom } from './start-race';
 export { cancelRaceStart } from './cancel-race-start';
 export { forfeitRace } from './forfeit-race';
+export { endRace } from './end-race';
 export { storedRaceRun } from './stored-race-run';
 export { giveUpRun } from './give-up-run';
 export { takeManualSplit } from './take-manual-split';

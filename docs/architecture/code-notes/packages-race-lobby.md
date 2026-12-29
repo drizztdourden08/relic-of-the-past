@@ -20,7 +20,3 @@ Facts about `packages/race-lobby` that the code cannot say on its own. Each head
 ## packages/race-lobby/src/port/
 
 - The types are the ones of the lobby client in `brock-randomizer` (`openPlayLobby`, `joinPlayLobby`), as far as the app uses them. The app asks for the client in one place, `apps/desktop/src/game/race-lobby/race-lobby-port.ts`.
-
-## packages/race-lobby/src/stand-in/
-
-- A small client that is there until the one of `brock-randomizer` is released. It does not connect again by itself and keeps no waiting reports, so it is not meant for real races. The folder goes away with the change of `race-lobby-port.ts`.

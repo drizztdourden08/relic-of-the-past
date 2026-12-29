@@ -1,8 +1,7 @@
 /* @layer renderer-lib @kind logic */
-import { createStandIn } from '@rotp/race-lobby';
+import { joinPlayLobby, openPlayLobby } from '@drizztdourden08/brock-randomizer/archipelago';
 import type { RaceLobbyPort } from '@rotp/race-lobby';
-import { openWire } from './open-wire';
 
-const raceLobbyPort: RaceLobbyPort = createStandIn(openWire);
+const raceLobbyPort: RaceLobbyPort = { open: openPlayLobby, join: joinPlayLobby };
 
 export { raceLobbyPort };

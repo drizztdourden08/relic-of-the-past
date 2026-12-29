@@ -1,7 +1,7 @@
 /* @layer shared-run @kind types */
 type RunStatus = 'running' | 'break' | 'finished' | 'given-up';
 
-type RunMark = 'states' | 'turbo' | 'cheats' | 'dev-tools' | 'save-edited' | 'started-late' | 'copied' | 'crash' | 'rules-changed';
+type RunMark = 'states' | 'turbo' | 'cheats' | 'dev-tools' | 'save-edited' | 'started-late' | 'copied' | 'crash' | 'rules-changed' | 'race-ended';
 
 type RunEventId = string;
 

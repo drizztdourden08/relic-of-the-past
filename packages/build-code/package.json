@@ -14,7 +14,7 @@
     "write-list": "tsx src/cli/write-build-list.ts"
   },
   "dependencies": {
-    "@drizztdourden08/archipelia-lobby-protocol": "^1.6.0",
+    "@drizztdourden08/archipelia-lobby-protocol": "^1.6.1",
     "@rotp/run-record": "workspace:*"
   },
   "devDependencies": {

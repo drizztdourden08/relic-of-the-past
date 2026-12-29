@@ -27,6 +27,7 @@ interface LiveLink {
   session: RaceSession | null;
   place: RacePlaceTokens | null;
   late: boolean | null;
+  places: number | null;
 }
 
 interface ToldReports {

@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "This server cannot host races yet.",
   "failure.rate-limited": "Too many tries. Wait a moment.",
   "failure.refused": "The host did not let you in.",
-  "failure.no-host-key": "This computer has no host key for this lobby. Make the race again."
+  "failure.no-host-key": "This computer has no host key for this lobby. Make the race again.",
+  "end.ended": "Race ended",
+  "chip.race-ended": "Ended by the host",
+  "places.label": "Places in the race",
+  "places.any": "No limit",
+  "start-at.label": "Start time",
+  "start-at.button": "Start at this time",
+  "place.of": "Place {place} of {racers}",
+  "place.level": "Level with {name}",
+  "place.ahead": "{count, plural, one {# check ahead of {name}} other {# checks ahead of {name}}}",
+  "place.behind": "{count, plural, one {{name} is # check ahead} other {{name} is # checks ahead}}"
 }

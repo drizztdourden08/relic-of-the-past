@@ -269,6 +269,8 @@
   "variable.play-hours.note": "Heures entières jouées sur cette sauvegarde.",
   "variable.play-minutes-rest.note": "Minutes après la dernière heure entière, de 0 à 59.",
   "variable.file-number.note": "Le fichier de sauvegarde joué, de 1 à 3.",
+  "variable.race-place.note": "Votre place dans la course avec d'autres, 0 sans course.",
+  "variable.race-racers.note": "Combien courent avec vous, 0 sans course.",
   "variable.action.note": "1 quand ce bouton fait l'action : soulever, parler, lire, ouvrir.",
   "variable.slot-filled.note": "1 quand ce bouton porte un objet que vous possédez, l'épée ou l'action.",
   "variable.side.note": "1 quand il est sur un bouton qui tourne aussi les pages du menu.",

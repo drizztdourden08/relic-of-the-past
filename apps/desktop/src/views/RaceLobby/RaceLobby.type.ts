@@ -15,6 +15,10 @@ interface PlayersProps extends LobbyPartProps {
   onRemove: (member: string) => void;
 }
 
+interface StartAtProps {
+  onStart: (countdownMs: number) => void;
+}
+
 interface EndRaceProps {
   onEnd: () => void;
 }
@@ -30,10 +34,14 @@ interface LobbyMessage {
   canRetry: boolean;
 }
 
-interface LobbyNoteProps {
-  state: RaceLobbyState | null;
+interface LobbyNoteFacts {
   isPlaying: boolean;
+  isFull: boolean;
+}
+
+interface LobbyNoteProps extends LobbyNoteFacts {
+  state: RaceLobbyState | null;
   onAgain: () => void;
 }
 
-export type { EndRaceProps, HostToolsProps, LobbyMessage, LobbyNoteProps, LobbyPartProps, PlayersProps, RemovePlayerProps };
+export type { EndRaceProps, HostToolsProps, LobbyMessage, LobbyNoteFacts, LobbyNoteProps, LobbyPartProps, PlayersProps, RemovePlayerProps, StartAtProps };

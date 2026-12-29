@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "このサーバーはまだレースに対応していません。",
   "failure.rate-limited": "回数が多すぎます。少し待ってください。",
   "failure.refused": "ホストが参加を認めませんでした。",
-  "failure.no-host-key": "この端末にはロビーのホスト用の鍵がありません。レースを作り直してください。"
+  "failure.no-host-key": "この端末にはロビーのホスト用の鍵がありません。レースを作り直してください。",
+  "end.ended": "レース終了",
+  "chip.race-ended": "ホストが終了",
+  "places.label": "レースの定員",
+  "places.any": "制限なし",
+  "start-at.label": "スタート時刻",
+  "start-at.button": "この時刻にスタート",
+  "place.of": "{racers}人中 {place}位",
+  "place.level": "{name}と同じ",
+  "place.ahead": "{count, plural, other {{name}より#チェック先}}",
+  "place.behind": "{count, plural, other {{name}が#チェック先}}"
 }

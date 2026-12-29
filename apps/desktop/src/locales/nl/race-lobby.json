@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Deze server kan nog geen races hosten.",
   "failure.rate-limited": "Te veel pogingen. Wacht even.",
   "failure.refused": "De host heeft je niet toegelaten.",
-  "failure.no-host-key": "Dit apparaat heeft geen hostsleutel voor deze lobby. Maak de race opnieuw."
+  "failure.no-host-key": "Dit apparaat heeft geen hostsleutel voor deze lobby. Maak de race opnieuw.",
+  "end.ended": "Race beëindigd",
+  "chip.race-ended": "Beëindigd door de host",
+  "places.label": "Plaatsen in de race",
+  "places.any": "Geen limiet",
+  "start-at.label": "Starttijd",
+  "start-at.button": "Start op deze tijd",
+  "place.of": "Plaats {place} van {racers}",
+  "place.level": "Gelijk met {name}",
+  "place.ahead": "{count, plural, one {# check voor op {name}} other {# checks voor op {name}}}",
+  "place.behind": "{count, plural, one {{name} ligt # check voor} other {{name} ligt # checks voor}}"
 }

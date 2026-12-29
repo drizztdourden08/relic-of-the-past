@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Servern kan inte köra lopp än.",
   "failure.rate-limited": "För många försök. Vänta lite.",
   "failure.refused": "Värden släppte inte in dig.",
-  "failure.no-host-key": "Den här enheten saknar värdnyckeln till lobbyn. Skapa loppet igen."
+  "failure.no-host-key": "Den här enheten saknar värdnyckeln till lobbyn. Skapa loppet igen.",
+  "end.ended": "Loppet avslutat",
+  "chip.race-ended": "Avslutat av värden",
+  "places.label": "Platser i loppet",
+  "places.any": "Ingen gräns",
+  "start-at.label": "Starttid",
+  "start-at.button": "Starta vid den här tiden",
+  "place.of": "Plats {place} av {racers}",
+  "place.level": "Jämnt med {name}",
+  "place.ahead": "{count, plural, one {# check före {name}} other {# checkar före {name}}}",
+  "place.behind": "{count, plural, one {{name} leder med # check} other {{name} leder med # checkar}}"
 }

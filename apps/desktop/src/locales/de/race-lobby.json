@@ -108,5 +108,15 @@
   "failure.protocol-unsupported": "Dieser Server kann noch keine Rennen.",
   "failure.rate-limited": "Zu viele Versuche. Warte einen Moment.",
   "failure.refused": "Der Gastgeber hat dich nicht zugelassen.",
-  "failure.no-host-key": "Auf diesem Gerät fehlt der Gastgeber-Schlüssel der Lobby. Erstelle das Rennen neu."
+  "failure.no-host-key": "Auf diesem Gerät fehlt der Gastgeber-Schlüssel der Lobby. Erstelle das Rennen neu.",
+  "end.ended": "Rennen beendet",
+  "chip.race-ended": "Vom Gastgeber beendet",
+  "places.label": "Plätze im Rennen",
+  "places.any": "Unbegrenzt",
+  "start-at.label": "Startzeit",
+  "start-at.button": "Zu dieser Zeit starten",
+  "place.of": "Platz {place} von {racers}",
+  "place.level": "Gleichauf mit {name}",
+  "place.ahead": "{count, plural, one {# Check vor {name}} other {# Checks vor {name}}}",
+  "place.behind": "{count, plural, one {{name} ist # Check voraus} other {{name} ist # Checks voraus}}"
 }

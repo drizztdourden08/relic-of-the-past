@@ -20,4 +20,10 @@ interface PlacesInput {
   me: string | null;
 }
 
-export type { PlacesInput, RacePlace };
+interface OwnPlace {
+  place: number;
+  racers: number;
+  gap: { name: string; checks: number } | null;
+}
+
+export type { OwnPlace, PlacesInput, RacePlace };

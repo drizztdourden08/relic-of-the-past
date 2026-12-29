@@ -14,8 +14,13 @@ const seedLines = ({ seed, seedCode }: RunCardFacts, words: RunCardWords): RunCa
 const penaltyLines = ({ penaltyMs }: RunCardFacts, words: RunCardWords): RunCardFact[] =>
   penaltyMs > 0 ? [{ label: words.penalty, value: formatRunTime(penaltyMs) }] : [];
 
+const headingOf = ({ race, status, marks }: RunCardFacts, words: RunCardWords): string => {
+  if (race === null) return words.headings[status];
+  return marks.includes('race-ended') ? words.raceEnded : words.raceHeadings[status] ?? words.headings[status];
+};
+
 const runCardContent = (facts: RunCardFacts, words: RunCardWords, goal: readonly RunCardFact[], builds: string | null): RunCardContent => ({
-  heading: (facts.race === null ? undefined : words.raceHeadings[facts.status]) ?? words.headings[facts.status],
+  heading: headingOf(facts, words),
   badge: words.badge,
   title: facts.race?.name ?? null,
   clock: { large: formatRunTime(facts.realMs), small: words.gameTime(formatRunTime(facts.gameMs)) },
