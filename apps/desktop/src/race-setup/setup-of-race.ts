@@ -11,6 +11,7 @@ import { coreConfigIni } from '@app/game/core-config-ini';
 import { reassertLiveFlagsAfterLoad } from '@app/game/live-settings';
 import { pushPendingGameSprites } from '@app/game/sprite-packs';
 import { rotpApplier } from '@app/randomizer/rotp-randomizer/rotp-applier';
+import { rotpLog } from '@app/randomizer/rotp-randomizer/rotp-log';
 import { loadJapaneseGraphics } from '@app/views/GameSession/behavior/load-japanese-graphics';
 import { loadProfileText } from '@app/views/GameSession/behavior/load-profile-text';
 import { freeBits } from './free-bits';
@@ -53,7 +54,7 @@ const setupOfRace = async (input: SetupInput): Promise<RaceSetupCalls> => {
   primeLiveSettings(settings);
   startCore(core);
   if (placement !== null) {
-    const armed = await rotpApplier.apply(placement, { tag: SETUP_TAG, suppress: null, onLocation: () => undefined });
+    const armed = await rotpApplier.apply(placement, { tag: SETUP_TAG, log: rotpLog, suppress: () => undefined, reportCheck: () => undefined });
     if (!armed.ok) throw new Error('the items could not be placed');
   }
   const { calls, blobs } = recorder.read();

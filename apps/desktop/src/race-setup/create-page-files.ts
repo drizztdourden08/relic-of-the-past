@@ -6,12 +6,12 @@ import type { FileAnswer, FileAsk, ReadVerb, SetupJob } from './race-setup.type'
 const refuse = async (): Promise<never> => { throw new Error('the check of a race only reads'); };
 
 const createPageFiles = (port: MessagePort): { files: (profileId: string) => FileStore; take: (answer: FileAnswer) => void } => {
-  const waiting = new Map<number, (value: unknown) => void>();
+  const waiting = new Map<number, (value: FileAnswer['value']) => void>();
   let last = 0;
   const ask = <V extends ReadVerb>(verb: V, path: string): ReturnType<FileStore[V]> => {
     last += 1;
     const id = last;
-    return new Promise((resolve) => {
+    return new Promise<FileAnswer['value']>((resolve) => {
       waiting.set(id, resolve);
       port.postMessage({ kind: 'ask', id, verb, path } satisfies FileAsk);
     }) as ReturnType<FileStore[V]>;
