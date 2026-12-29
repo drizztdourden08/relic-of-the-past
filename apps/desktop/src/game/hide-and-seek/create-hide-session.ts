@@ -26,6 +26,8 @@ const createHideSession = (link: HideLink, me: string) => {
   const keeper = createKeeper(link, me, { note: hear, piece: (from, bytes) => { void draw(from, bytes); } });
   const player = createRoundPlayer(keeper);
 
+  let leftTable: string | null = null;
+
   const tick = (): void => {
     keeper.tick();
     const table = keeper.table();
@@ -35,7 +37,7 @@ const createHideSession = (link: HideLink, me: string) => {
       return;
     }
     const game = gameOfTable(table, keeper.now());
-    const isIn = game.players.some(({ id }) => id === me);
+    const isIn = table.id !== leftTable && game.players.some(({ id }) => id === me);
     if (store.isIn && !isIn) player.leave();
     if (isIn) player.play(table.id, game);
     if (store.table !== table || store.isIn !== isIn || !sameMoment(store.game, game)) useHideStore.setState({ table, game, isIn });
@@ -50,7 +52,11 @@ const createHideSession = (link: HideLink, me: string) => {
 
   return {
     open: (rules: HideRules): void => keeper.open(rules),
-    ask: (want: AskKind): void => keeper.ask(want),
+    ask: (want: AskKind): void => {
+      if (want === 'leave') leftTable = keeper.table()?.id ?? null;
+      if (want === 'join') leftTable = null;
+      keeper.ask(want);
+    },
     stop: (): void => {
       clearInterval(timer);
       keeper.ask('leave');

@@ -157,6 +157,7 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - The hider's place is checked when he stood still for a moment, not on every step: the check walks the whole room. `settle` runs once when the seeking starts, and it puts him back on his last good place when the one he stands on does not count.
 - The picture is not renewed while the game changes the screen, shows a menu, a map or a text. The last piece stays, so a map never shows in it. The random spot is drawn inside the visible part, never on the black sides of a small room.
 - Whether a place can be reached comes from the exits of the walk field. Without the navigation data of the developer tools it counts as reachable, and only the named rooms and the rules are left.
+- Leaving is kept by the app itself too, because a game that is over takes no more events.
 - The names over the players are hidden in a round, or a name would hang over the bush he hides behind.
 
 ## apps/desktop/src/game/host-subscriptions/
