@@ -20,10 +20,16 @@ bool SharedProgress_Quiet(void);
 
 // Room |room|'s flags word as the player sees it now: the saved one, and the live one for a loaded room.
 uint16 SharedRoom_Word(int room);
+// The flags of the loaded room that this game set itself or found on loading it, or -1 outside a room.
+int SharedRoom_Live(void);
 // Adds |bits| to it. For the loaded room they also wait beside the live copy (GameHook_SharedRoomFlags).
 void SharedRoom_Add(int room, uint16 bits);
 // Opens one chest or door of the loaded room that a partner opened. Called once a frame.
 void SharedRoom_FrameEnd(void);
+
+// The item of the screen that flag |bits| marks as taken goes from the ground (shared_progress_pickups.c). |half|
+// is the half of the room it lies in, -1 outdoors. True when there was one.
+bool SharedPickup_Remove(int half);
 
 // The flags partners added to |room| while it is loaded. Dung_SaveDataForCurrentRoom writes the live copy
 // over the saved word, and these with it, so leaving the room loses nothing.

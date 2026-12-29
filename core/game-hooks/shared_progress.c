@@ -19,6 +19,10 @@ enum {
   kKeySlots = 16,
   kStageAt = 0x3c5,
   kStepBytes = 4,
+  kLiveAt = kBlockBytes,  // the loaded room and its own flags, behind the block
+  kNoRoom = 0xffff,
+  kOverworldAt = 0x280,
+  kItemTaken = 0x40,
   kNoKeys = 0xff,
   kFullHeart = 8,
   kMaxHearts = 160,
@@ -35,7 +39,7 @@ enum {
   kStep_Kinds = 5,
 };
 
-static uint8 s_block[kBlockBytes];
+static uint8 s_block[kBlockBytes + 4];
 static uint8 s_stage;  // the stage that waits for the player to leave, 0 for none
 static uint16 s_stage_place;
 
@@ -98,11 +102,15 @@ static void WriteStep(uint8 kind, uint8 value, int at) {
   else if (kind == kStep_Set) *byte = value;
   else *byte = (uint8)clampi((at - kKeysAt == LiveKeySlot() ? link_num_keys : *byte) + (int8)value, 0, 0xfe);
   if (at - kKeysAt == LiveKeySlot()) link_num_keys = *byte;
-  if (*byte != before) AfterWrite(at);
+  if (*byte == before) return;
+  AfterWrite(at);
+  bool here = !player_is_indoors && at == kOverworldAt + (uint8)overworld_screen_index;
+  if (here && (*byte & ~before & kItemTaken)) SharedPickup_Remove(-1);
 }
 
 // Address of this game's progress: the 0x500 bytes of the save block, with the loaded room's flags and the
-// loaded dungeon's keys as they are now. 0 while the gate is clear or the game is not quiet.
+// loaded dungeon's keys as they are now, then two words: the loaded room (0xffff for none) and the flags this
+// game itself has for it, without a partner's. 0 while the gate is clear or the game is not quiet.
 EMSCRIPTEN_KEEPALIVE
 int WasmReadSharedProgress(void) {
   if (!SharedProgress_Open() || !SharedProgress_Quiet()) return 0;
@@ -111,6 +119,9 @@ int WasmReadSharedProgress(void) {
     PutU16(s_block, dungeon_room_index * 2, SharedRoom_Word(dungeon_room_index));
   int slot = LiveKeySlot();
   if (slot >= 0 && slot < kKeySlots) s_block[kKeysAt + slot] = link_num_keys;
+  int live = SharedRoom_Live();
+  PutU16(s_block, kLiveAt, live < 0 ? kNoRoom : dungeon_room_index);
+  PutU16(s_block, kLiveAt + 2, live < 0 ? 0 : (uint16)live);
   return (int)(uintptr_t)s_block;
 }
 

@@ -25,6 +25,8 @@ enum {
   kLastLocked = 0x2e,
   kFullyOpen = 4,
   kFlagRooms = 0x140,
+  kLeftItem = 0x400,  // an item on the ground was taken, by the half of the room it lay in
+  kRightItem = 0x200,
   kDoorOffset = 0x61,  // from a north or west door's place to the south or east one it leads to
 };
 
@@ -42,6 +44,11 @@ uint16 SharedRoom_Word(int room) {
   return word | (dung_savegame_state_bits >> 4) | (dung_door_opened & 0xf000) | (dung_quadrants_visited & 0xf);
 }
 
+int SharedRoom_Live(void) {
+  if (!IsLoaded(dungeon_room_index)) return -1;
+  return ((dung_savegame_state_bits >> 4) & 0xff0) | (dung_door_opened & 0xf000);
+}
+
 void SharedRoom_Add(int room, uint16 bits) {
   *SaveDungInfoFor(room) |= bits;
   s_look = true;
@@ -49,6 +56,8 @@ void SharedRoom_Add(int room, uint16 bits) {
   if (s_room != room) s_added = 0;
   s_room = room;
   s_added |= bits;
+  if ((bits & kLeftItem) && SharedPickup_Remove(0)) dung_savegame_state_bits |= kLeftItem << 4;
+  if ((bits & kRightItem) && SharedPickup_Remove(1)) dung_savegame_state_bits |= kRightItem << 4;
 }
 
 uint16 GameHook_SharedRoomFlags(int room) {
