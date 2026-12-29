@@ -13,7 +13,8 @@ const noHover = (): void => undefined;
 const DungeonItemsRow = ({ dungeon, scale, spritesBase, write }: DungeonItemsRowProps) => {
   const t = useT();
   const text = useText();
-  const { palaceIndex } = dungeon;
+  const { palaceIndex, hasBigKey } = dungeon;
+  const shown = DUNGEON_ITEMS.filter(({ kind }) => hasBigKey || kind !== 'bigKey');
   const tile = SNES_TILE * scale;
   const bit = DUNGEON_BIT_TOP >> (palaceIndex >> 1);
   const held: Record<DungeonItemKind, boolean> = {
@@ -27,7 +28,7 @@ const DungeonItemsRow = ({ dungeon, scale, spritesBase, write }: DungeonItemsRow
       <Box className="inventory-editor__at" style={{ top: tile * EQUIP_PANEL.labelRow, left: 0 }}>
         <PauseLabel name="dungeon-item" tiles={7} scale={scale} spritesBase={spritesBase} />
       </Box>
-      {DUNGEON_ITEMS.map(({ kind, type, col, label }) => (
+      {shown.map(({ kind, type, col, label }) => (
         <SlotCell
           key={kind}
           size={tile * 2}

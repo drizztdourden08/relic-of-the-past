@@ -6,7 +6,7 @@ import type { ConnectionId, RegionId } from '@rotp/game-data';
 import type { World } from '@rotp/randomizer';
 import { describeDataset } from '../../dataset-guard';
 import {
-  CROSSINGS_NO_PASSAGE_MAKES, DUNGEON_LOCATIONS, PASSAGES_WITH_A_CROSSING, PLACELESS_ROWS_AT_MOST,
+  CROSSINGS_NO_PASSAGE_MAKES, DUNGEON_LOCATIONS, PALACE_CHESTS, PASSAGES_WITH_A_CROSSING, PLACELESS_ROWS_AT_MOST,
   SCREENLESS_REGIONS_AT_MOST, SEED_LOCATIONS, WORLD_EVENTS, WORLD_LOCATIONS, WORLD_LOCATIONS_NO_KEY_DROPS,
 } from './world-from-records.constants';
 import { vanillaWorld } from './vanilla-world';
@@ -19,7 +19,8 @@ const pondRungKeys = () => POND_INSTANCES.flatMap((pond) => pond.slots.map((slot
 describeDataset('the records say which rows a seed fills', { tags: ['standard'] }, () => {
   it('picks the spots out of the collection, and gives every one of them a region', () => {
     const spots = all('check').filter(isSeedLocation);
-    expect(spots).toHaveLength(SEED_LOCATIONS);
+    expect(spots.filter((check) => PALACE_CHESTS.includes(check.id)).map((check) => check.id)).toEqual(PALACE_CHESTS);
+    expect(spots.filter((check) => !PALACE_CHESTS.includes(check.id))).toHaveLength(SEED_LOCATIONS);
     expect(spots.filter((check) => check.regionId === undefined).map((check) => check.id)).toEqual([]);
   });
 

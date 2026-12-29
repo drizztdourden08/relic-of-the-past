@@ -24,9 +24,12 @@ static bool TileHasVisiblePixels(uint16 map_word) {
  * The cartridge draws a floor, a middle layer and a top layer whose visible tiles cover the
  * player. What the middle layer is decides the stacking, and the room header says which:
  *
- * - Most rooms leave it empty, so the top layer takes the upper map with its priority bit.
+ * - Most rooms leave it empty, so the top layer takes the upper map with its priority bit. The
+ *   ceiling and the outer wall stand on both layers and cover the player from the lower map as
+ *   well, because a scroll from a room of another kind shows the upper one late.
  * - A water room (mode 4) uses it for the half-transparent surface, which the engine's
- *   translucent mode renders from the upper map; the top layer folds into the floor.
+ *   translucent mode renders from the upper map; the top layer folds into the floor with its
+ *   priority, so the player goes under the outer wall when he leaves.
  * - A room with a lower storey (mode 6) uses it for the floor seen through the gaps of the
  *   upper one. The engine shows the upper map behind the lower one in that mode, so the
  *   middle layer goes there alone and the top layer folds into the floor with its priority.
@@ -40,16 +43,15 @@ void GbaAlttpFoldLayers(const uint8 *header, const uint16 *bottom, const uint16 
   int mode = header ? header[0] >> 5 : 0;
   bool dark_mask = GbaAlttp_IsDarkMaskRoom();
   bool middle_alone = mode == kModeWater || mode == kModeLowerStorey || dark_mask;
-  uint16 top_bits = mode == kModeWater ? 0 : kPriority;
   uint16 middle_bits = dark_mask ? kPriority : 0;
   for (int i = 0; i < kCellsPerLayer; i++) {
     bool top_visible = TileHasVisiblePixels(top[i]);
-    uint16 covering = (uint16)(top[i] | top_bits);
+    uint16 covering = (uint16)(top[i] | kPriority);
     if (middle_alone) {
       dung_bg2[i] = top_visible ? covering : bottom[i];
       dung_bg1[i] = (uint16)(middle[i] | middle_bits);
     } else {
-      dung_bg2[i] = bottom[i];
+      dung_bg2[i] = top_visible && top[i] == bottom[i] ? covering : bottom[i];
       dung_bg1[i] = top_visible ? covering : middle[i];
     }
   }

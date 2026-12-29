@@ -20,6 +20,7 @@ const DUNGEON_LINES: HudItemLineTable = {
   'dungeon-11': { name: msg('record-places:dungeon-011.name'), rule: DARK, place: msg('record-places:location-026.name') },
   'dungeon-12': { name: msg('record-places:dungeon-012.name'), rule: DARK, place: DARK_MOUNTAIN },
   'dungeon-13': { name: msg('record-places:dungeon-013.name'), rule: DARK, place: DARK_MOUNTAIN },
+  'dungeon-14': { name: msg('record-places:dungeon-014.name'), rule: DARK, place: msg('record-places:location-022.name') },
 };
 
 export { DUNGEON_LINES };
