@@ -11,6 +11,6 @@ export { presetOf } from './rules/preset-of';
 export { SHARE_GROUPS, SHARE_PRESETS } from './rules/share-presets.constants';
 export { withNeededGroups } from './rules/with-needed-groups';
 export type { SharePresetId } from './rules/rules.type';
-export type { ProgressGame, ProgressStep, SharedProgress, ShareGroup, ShareRules } from './progress/progress.type';
+export type { ShareGroup, ShareRules } from './progress/progress.type';
 export { createSession } from './session/create-session';
 export type { Channel, ChannelEvents, OtherPlayer, Session } from './session/session.type';

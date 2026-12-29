@@ -1,5 +1,5 @@
 /* @layer shared-together @kind logic */
-import { FLAG_PLACES } from './flag-places';
+import { FLAG_PLACES } from './flag-places.constants';
 import { liveCauses } from './live-causes';
 import { placeOfRoom } from './place-of-room';
 import { BITS_PER_BYTE, FIRST_DOOR_BIT, PLACE, VISITED_BITS } from './progress.constants';

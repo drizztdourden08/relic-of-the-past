@@ -1,5 +1,5 @@
 /* @layer shared-together @kind logic */
-import { FLAG_PLACES } from './flag-places';
+import { FLAG_PLACES } from './flag-places.constants';
 import { READ_BYTES } from './progress.constants';
 import { sharedValue } from './shared-value';
 

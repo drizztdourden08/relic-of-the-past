@@ -17,19 +17,22 @@ const missingLatest = ({ at, value, record }: PlaceQuestion): ProgressStep[] => 
   return latest === value ? [] : setTo(at, latest);
 };
 
-const MISSING: Readonly<Record<Merge, (question: PlaceQuestion) => ProgressStep[]>> = {
-  either: missingBits,
-  highest: ({ at, record, tally }) => (record.merged(at) > tally.reached(at) ? setTo(at, record.merged(at)) : []),
-  steps: ({ at, record, tally }) => (record.total(at) === tally.reached(at) ? [] : setTo(at, record.total(at))),
-  change: ({ at, value, record }) => addSteps(at, record.total(at) - value),
-  latest: missingLatest,
-  own: () => [],
+const missingAt = (merge: Merge, question: PlaceQuestion): ProgressStep[] => {
+  const { at, value, record, tally } = question;
+  switch (merge) {
+    case 'either': return missingBits(question);
+    case 'highest': return record.merged(at) > tally.reached(at) ? setTo(at, record.merged(at)) : [];
+    case 'steps': return record.total(at) === tally.reached(at) ? [] : setTo(at, record.total(at));
+    case 'change': return addSteps(at, record.total(at) - value);
+    case 'latest': return missingLatest(question);
+    case 'own': return [];
+  }
 };
 
 const findMissing = (block: Uint8Array, record: ProgressRecord, tally: ProgressTally, places: readonly SharedPlace[]): ProgressStep[] =>
   places.flatMap(({ at, merge }) => {
     const value = sharedValue(block, at);
-    return value === null ? [] : MISSING[merge]({ at, value, record, tally });
+    return value === null ? [] : missingAt(merge, { at, value, record, tally });
   });
 
 export { findMissing };

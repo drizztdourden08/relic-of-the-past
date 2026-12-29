@@ -42,7 +42,7 @@ const FOUND_BITS: readonly { first: number; last: number; items: readonly number
 ];
 
 const FOUND_KEY = { first: 0x37c, last: 0x38b, item: 36 } as const;
-const FOUND_HEART = { piece: 23, container: 38, pieces: 4 } as const;
+const FOUND_HEART = { piece: 23, container: 38, pieces: 4 };
 const FOUND_BOTTLE = 22;
 
 export { FOUND_BITS, FOUND_BOTTLE, FOUND_HEART, FOUND_KEY, FOUND_LEVELS };

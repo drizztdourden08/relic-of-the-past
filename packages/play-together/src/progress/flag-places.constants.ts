@@ -1,4 +1,4 @@
-/* @layer shared-together @kind logic */
+/* @layer shared-together @kind constants */
 import { READ_BYTES, RULES } from './progress.constants';
 
 const FLAG_PLACES: readonly number[] = RULES.filter(({ merge, last, group }) => merge === 'either' && last < READ_BYTES && group !== 'items')
