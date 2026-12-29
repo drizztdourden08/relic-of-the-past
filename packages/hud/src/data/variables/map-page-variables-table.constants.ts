@@ -21,6 +21,7 @@ const MAP_PAGE_VARIABLES: readonly HudVariableDef[] = [
   { name: 'map_ready', note: { key: 'hud:variable.map-ready.note' } },
   { name: 'world_ready', note: { key: 'hud:variable.world-ready.note' } },
   { name: 'world_cursor', note: { key: 'hud:variable.world-cursor.note' } },
+  { name: 'bird_asked', note: { key: 'hud:variable.bird-asked.note' } },
   { name: 'other_world', note: { key: 'hud:variable.other-world.note' } },
   { name: 'map_x', note: { key: 'hud:variable.map-x.note' } },
   { name: 'map_y', note: { key: 'hud:variable.map-y.note' } },
