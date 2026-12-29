@@ -18,7 +18,7 @@ import { rotpCore } from './rotp-core';
 import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
-  localTogether.stop();
+  localTogether.leave();
   stopAutoSave();
   stopSramSync();
   followItems(null);

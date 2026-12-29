@@ -1360,7 +1360,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
-  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
+  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
   // features3: cheats (the master + all four per-category permission bits), the randomizer item-override
   // table, tracker notifications, the custom player sprite/palette, and the HUD override all diverge

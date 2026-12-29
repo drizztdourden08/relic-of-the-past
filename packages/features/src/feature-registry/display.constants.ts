@@ -184,6 +184,22 @@ const DISPLAY_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'mapMemory',
+    label: { key: 'features:feature.mapMemory.label' },
+    description: 'Keeps the outdoor screens walked on, the late chests that appeared, the cracked floors that broke and the dark rooms that were lit, in save bytes the game never uses. The maps the app draws read them; the game does not.',
+    userMessage: { key: 'features:feature.mapMemory.message' },
+    group: 'HUD',
+    kind: 'features0-bit',
+    origin: 'relic',
+    flag: 'kFeatures2_MapMemory',
+    word: 2,
+    bit: 65536,
+    default: true,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'offscreenAI',
     label: { key: 'features:feature.offscreenAI.label' },
     description:

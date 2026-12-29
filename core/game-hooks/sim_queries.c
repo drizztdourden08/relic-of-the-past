@@ -221,6 +221,8 @@ static uint8 SimDoorKind(uint8 t) {
     case 0x26: return 1;
     case 0x1e: return 2;
     case 0x28:
+    case 0x2a:
+    case 0x2e:
     case 0x30: return 3;
     case 0x18:
     case 0x32:
