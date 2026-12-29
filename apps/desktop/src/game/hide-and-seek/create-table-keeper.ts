@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { answerAsk, noteAway } from '@rotp/play-modes';
+import { answerAsk, gameOfTable, noteAway } from '@rotp/play-modes';
 import type { HideRules, HideTable } from '@rotp/play-modes';
 import { createClock } from './create-clock';
 import { HOST_LOST_MS, TABLE_EVERY_MS } from './hide-and-seek.constants';
@@ -12,6 +12,7 @@ const createTableKeeper = (me: string, tellTable: (told: ToldTable) => void): Ta
   let heardAt = 0;
 
   const isHost = (): boolean => table?.host === me;
+  const isRunning = (): boolean => table !== null && isHost() && gameOfTable(table, clock.now()).end === null;
   const publish = (next: HideTable): void => {
     table = next;
     toldAt = performance.now();
@@ -32,7 +33,7 @@ const createTableKeeper = (me: string, tellTable: (told: ToldTable) => void): Ta
       if (next !== table) publish(next);
     },
     hear: (from, told) => {
-      if (isHost() || told.table.host !== from) return;
+      if (isRunning() || told.table.host !== from) return;
       if (table?.id !== told.table.id) clock.forget();
       clock.follow(told.now);
       heardAt = performance.now();

@@ -24,6 +24,7 @@ interface HiderTurn {
 interface GoodGround {
   spot: Spot;
   entrance: number;
+  screenId: string | null;
 }
 
 interface GroundCheck {

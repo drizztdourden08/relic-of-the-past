@@ -4,8 +4,15 @@ import { turnMapPage } from '@app/game/map-view';
 import { turnWorldPage } from '@app/game/world-map';
 
 const performMapEffect = (effect: HudMapEffect | HudWorldEffect): void => {
-  if (effect.do === 'step-floor' || effect.do === 'show-floor' || effect.do === 'step-zoom') return turnMapPage(effect);
-  return turnWorldPage(effect);
+  switch (effect.do) {
+    case 'step-floor':
+    case 'show-floor':
+    case 'step-zoom': return turnMapPage(effect);
+    case 'set-pin':
+    case 'other-world':
+    case 'step-landing':
+    case 'fly': return turnWorldPage(effect);
+  }
 };
 
 export { performMapEffect };
