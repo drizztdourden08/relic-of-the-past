@@ -81,6 +81,11 @@ bool GameHook_MinigameTakeFee(int game, int rupees) {
   return true;
 }
 
+int GameHook_MinigameRupees(int game, int other) {
+  const MinigamePrice *price = NextPrice(game);
+  return price != NULL && price->demand.kind == kPondDemand_Rupees && price->demand.amount != 0 ? price->demand.amount : other;
+}
+
 int GameHook_MinigameRefusal(int game, int vendored) {
   const MinigamePrice *price = NextPrice(game);
   bool said_no = choice_in_multiselect_box != 0;

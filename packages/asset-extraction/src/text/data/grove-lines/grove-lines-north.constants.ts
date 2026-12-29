@@ -18,7 +18,6 @@ const GROVE_LINES_NORTH = {
     'Hmpf! Take them and go away.',
     'Ha ha! Wrong pot![2]Your Rupees are mine!',
     'F-four in a row? But... how?[2]......[3]Here, 300 Rupees. Say nothing!',
-    'That is [Number 02][Number 01][Number 00] Rupees a game.[2]    > Sure![3]       No[Choose]',
     'All six! [Number 02][Number 01][Number 00] Rupees so far.[2]Now a little faster!',
   ],
   de: [
@@ -39,7 +38,6 @@ const GROVE_LINES_NORTH = {
     'Pah! Nimm sie und geh.',
     'Ha ha! Falscher Krug![2]Deine Rubine gehören mir!',
     'V-viermal in Folge? Aber wie?[2]......[3]Hier, 300 Rubine. Kein Wort!',
-    'Das macht [Number 02][Number 01][Number 00] Rubine.[2]    > Klar![3]       Nein[Choose]',
     'Alle sechs! Bisher [Number 02][Number 01][Number 00] Rubine.[2]Jetzt etwas schneller!',
   ],
   nl: [
@@ -60,7 +58,6 @@ const GROVE_LINES_NORTH = {
     'Pff! Pak ze en ga weg.',
     'Ha ha! Verkeerde pot![2]Je Rupees zijn van mij!',
     'V-vier op rij? Maar... hoe?[2]......[3]Hier, 300 Rupees. Geen woord!',
-    'Dat kost [Number 02][Number 01][Number 00] Rupees.[2]    > Zeker![3]       Nee[Choose]',
     'Alle zes! Al [Number 02][Number 01][Number 00] Rupees.[2]Nu een beetje sneller!',
   ],
   pl: [
@@ -81,7 +78,6 @@ const GROVE_LINES_NORTH = {
     'Phi! Bierz je i idź sobie.',
     'Ha ha! Zły dzban![2]Twoje Rupie są moje!',
     'Cz-cztery z rzędu? Ale jak?[2]......[3]Masz 300 Rupii. Ani słowa!',
-    'To kosztuje [Number 02][Number 01][Number 00] Rupii.[2]    > Jasne![3]       Nie[Choose]',
     'Wszystkie! [Number 02][Number 01][Number 00] Rupii.[2]Teraz trochę szybciej!',
   ],
   sv: [
@@ -102,7 +98,6 @@ const GROVE_LINES_NORTH = {
     'Pytt! Ta dem och gå.',
     'Ha ha! Fel kruka![2]Dina Rupier är mina!',
     'F-fyra i rad? Men... hur?[2]......[3]Här, 300 Rupier. Inte ett ord!',
-    'Det kostar [Number 02][Number 01][Number 00] Rupier.[2]    > Visst![3]       Nej[Choose]',
     'Alla sex! [Number 02][Number 01][Number 00] Rupier hittills.[2]Nu lite snabbare!',
   ],
 } as const;

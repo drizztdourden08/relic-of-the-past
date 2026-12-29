@@ -76,6 +76,7 @@ typedef struct GroveState {
   uint16 pot, stake;
   uint16 rng;
   uint8 camera, note;
+  uint8 given;  // the seed's prize of this round was read
   union {
     GroveBall ball;
     GrovePots pots;
@@ -84,7 +85,8 @@ typedef struct GroveState {
 
 #define g_grove ((GroveState *)(g_ram + 0x1fe20))
 
-enum { kGrove_One = 1024 };
+enum { kGrove_One = 1024,
+       kGrove_Price = 20 };  // of a game while the seed names no other
 
 // When a host comes: at once, with the flute, or once its bird is awake.
 enum { kGroveOpens_Start,
@@ -105,7 +107,6 @@ typedef struct GrovePotRules {
   uint8 opens, fewest, most;
   uint8 moves, most_moves;  // in the first round, and never more than
   uint8 tricks, pays;       // kGroveTrick_*, and what a win multiplies the stake by
-  bool own_stake;           // the player picks the stake; without it the price list does
 } GrovePotRules;
 
 typedef struct GrovePoint {
@@ -131,7 +132,6 @@ enum {
   kGroveLine_PotsTaken,
   kGroveLine_PotsLost,
   kGroveLine_PotsGift,
-  kGroveLine_PotsPrice,   // with the price a seed fixed
   kGroveLine_BallOn,      // with the Rupees so far, when a seed leaves no choice
   kGroveLine_Count,
 };
@@ -160,6 +160,8 @@ void Grove_Say(int line);
 void Grove_SayNumber(int line, int number);
 bool Grove_Asked(int k, int line);
 bool Grove_AskedNumber(int k, int line, int number);
+// The refusal of a player who cannot pay: the seed's own line, or |line| with the plain price.
+void Grove_Refuse(int game, int line);
 void Grove_SetRecord(int rounds);
 bool Grove_Choice(int option);
 uint8 *Grove_LoadedText(uint8 *end);
@@ -219,12 +221,11 @@ void GrovePots_Draw(void);
 // grove_rules.c
 const GroveBallRules *Grove_BallRules(void);
 const GrovePotRules *Grove_PotRules(void);
-int Grove_Price(bool dark);
+int Grove_PrizeEvery(bool dark);
 void Grove_Seed(void);
 
-// grove_items.c
-void GroveItems_Clear(void);
-bool GroveItems_Give(bool dark, int round);
+// grove_items.c: the prize a seed set behind the round just won. True while Link takes it.
+bool GroveItems_Give(bool dark);
 
 // grove_save.c
 int Grove_Best(bool dark);

@@ -1,8 +1,6 @@
 /* @layer shared-game @kind types */
 type GroveOpens = 'start' | 'flute' | 'bird';
 
-type GrovePriceWay = 'original' | 'free' | 'by-seed' | 'every-try' | 'rising';
-
 type GroveTrick = 'pretend' | 'two';
 
 interface GroveBallRules {
@@ -11,7 +9,7 @@ interface GroveBallRules {
   speed: number;
   speedUp: number;
   choice: boolean;
-  prices: readonly number[];
+  prizeEvery: number;
 }
 
 interface GrovePotRules {
@@ -20,7 +18,7 @@ interface GrovePotRules {
   moves: readonly [first: number, most: number];
   tricks: readonly GroveTrick[];
   pays: number;
-  prices: readonly number[];
+  prizeEvery: number;
 }
 
 interface GroveGames {
@@ -29,4 +27,4 @@ interface GroveGames {
   pots?: GrovePotRules;
 }
 
-export type { GroveBallRules, GroveGames, GroveOpens, GrovePotRules, GrovePriceWay, GroveTrick };
+export type { GroveBallRules, GroveGames, GroveOpens, GrovePotRules, GroveTrick };

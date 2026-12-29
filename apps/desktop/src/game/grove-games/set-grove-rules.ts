@@ -18,12 +18,12 @@ const setGroveRules = (games: GroveGames | undefined): void => {
   call('WasmStartGroveRules', stream);
   if (ball) {
     call('WasmSetGroveBallRules', GROVE_OPENS[ball.opens], ball.balls, ball.speed, ball.speedUp, ball.choice ? 1 : 0);
-    ball.prices.forEach((rupees) => call('WasmAddGrovePrice', GROVE_LIST.ball, rupees));
+    call('WasmSetGrovePrizeEvery', GROVE_LIST.ball, ball.prizeEvery);
   }
   if (pots) {
     const tricks = pots.tricks.reduce((bits, trick) => bits + GROVE_TRICK[trick], 0);
-    call('WasmSetGrovePotRules', GROVE_OPENS[pots.opens], ...pots.pots, ...pots.moves, tricks, pots.pays, pots.prices.length === 0 ? 1 : 0);
-    pots.prices.forEach((rupees) => call('WasmAddGrovePrice', GROVE_LIST.pots, rupees));
+    call('WasmSetGrovePotRules', GROVE_OPENS[pots.opens], ...pots.pots, ...pots.moves, tricks, pots.pays);
+    call('WasmSetGrovePrizeEvery', GROVE_LIST.pots, pots.prizeEvery);
   }
   logSeedSecret(`[Randomizer] Games in the grove: ${JSON.stringify({ ball, pots })}`);
 };

@@ -6,8 +6,6 @@
 #include "grove_internal.h"
 
 enum {
-  kMostPrices = 20,
-  kPlainPrice = 20,
   kStream = 0x9e37,
 };
 
@@ -20,30 +18,18 @@ static const GrovePotRules kPlainPots = {
   .most_moves = 24,
   .tricks = kGroveTrick_All,
   .pays = 2,
-  .own_stake = true,
 };
-
-typedef struct PriceList {
-  uint8 count;
-  uint16 price[kMostPrices];
-} PriceList;
 
 static bool g_seeded;
 static uint32 g_seed;
 static GroveBallRules g_ball;
 static GrovePotRules g_pots;
-static PriceList g_prices[2];
+static uint8 g_prize_every[2];
 
 const GroveBallRules *Grove_BallRules(void) { return g_seeded ? &g_ball : &kPlainBall; }
 const GrovePotRules *Grove_PotRules(void) { return g_seeded ? &g_pots : &kPlainPots; }
 
-// What a game costs this time. The last price of a list stays for every game after it.
-int Grove_Price(bool dark) {
-  const PriceList *list = &g_prices[dark];
-  if (!g_seeded || list->count == 0) return kPlainPrice;
-  int at = g_ram[SRM_GROVE_TRIES + dark];
-  return list->price[at < list->count ? at : list->count - 1];
-}
+int Grove_PrizeEvery(bool dark) { return g_seeded ? g_prize_every[dark] : 1; }
 
 // Starts the stream of a game that begins, after it was counted.
 void Grove_Seed(void) {
@@ -60,11 +46,7 @@ void Grove_Seed(void) {
 }
 
 EMSCRIPTEN_KEEPALIVE
-void WasmClearGroveRules(void) {
-  g_seeded = false;
-  memset(g_prices, 0, sizeof(g_prices));
-  GroveItems_Clear();
-}
+void WasmClearGroveRules(void) { g_seeded = false; }
 
 // Starts a seed's rules. Both games keep the plain ones until their own call.
 EMSCRIPTEN_KEEPALIVE
@@ -73,6 +55,7 @@ void WasmStartGroveRules(uint32 seed) {
   g_seed = seed;
   g_ball = kPlainBall;
   g_pots = kPlainPots;
+  g_prize_every[0] = g_prize_every[1] = 1;
   g_seeded = true;
 }
 
@@ -83,17 +66,16 @@ void WasmSetGroveBallRules(int opens, int balls, int speed, int speed_up, int ch
 }
 
 EMSCRIPTEN_KEEPALIVE
-void WasmSetGrovePotRules(int opens, int fewest, int most, int moves, int most_moves, int tricks, int pays, int own_stake) {
+void WasmSetGrovePotRules(int opens, int fewest, int most, int moves, int most_moves, int tricks, int pays) {
   int least = clampi(fewest, 3, kGrove_MaxPots);
   int first = clampi(moves, 1, 40);
   g_pots = (GrovePotRules){(uint8)clampi(opens, 0, kGroveOpens_Bird), (uint8)least, (uint8)clampi(most, least, kGrove_MaxPots),
                            (uint8)first, (uint8)clampi(most_moves, first, 40), (uint8)(tricks & kGroveTrick_All),
-                           (uint8)clampi(pays, 2, 3), own_stake != 0};
+                           (uint8)clampi(pays, 2, 3)};
 }
 
-// Adds the price of the next game of a list, the ball's (0) or the pots' (1).
+// How many rounds in a row bring one prize of the seed's list, for the ball (0) or the pots (1).
 EMSCRIPTEN_KEEPALIVE
-void WasmAddGrovePrice(int game, int rupees) {
-  if (game < 0 || game > 1 || g_prices[game].count >= kMostPrices) return;
-  g_prices[game].price[g_prices[game].count++] = (uint16)clampi(rupees, 0, 999);
+void WasmSetGrovePrizeEvery(int game, int rounds) {
+  if (game >= 0 && game <= 1) g_prize_every[game] = (uint8)clampi(rounds, 1, 10);
 }

@@ -19,7 +19,6 @@ const GROVE_LINES_JAPANESE: readonly string[] = [
   'ちぇっ! もって かえれよ。',
   'ハハハ! はずれだ![2]ルピーは いただきだ!',
   'よ...4かいも? なんで...?[2]......[3]300ルピーやる。だまってろよ!',
-  `1かい [Number 02][Number 01][Number 00]ルピーだ。[2]  ${CURSOR}  やる![3]     やめておく[Choose]`,
   'ぜんぶ ひかった! [Number 02][Number 01][Number 00]ルピー![2]つぎは もっと はやいぞ!',
 ];
 

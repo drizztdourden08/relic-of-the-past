@@ -6,6 +6,7 @@
 #include "game_hooks_internal.h"
 #include "save_bytes.h"
 #include "grove/grove.h"
+#include "minigames/minigame_lists.h"
 #include "src/player.h"
 #include "src/sprite.h"
 

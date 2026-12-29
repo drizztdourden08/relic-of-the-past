@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
-// The result lists of the minigames (minigame_lists.c): what each opened chest and each dig holds.
+// The result lists of the minigames (minigame_lists.c): what each opened chest, each dig and
+// each won game of the grove holds.
 #ifndef MINIGAMES_MINIGAME_LISTS_H
 #define MINIGAMES_MINIGAME_LISTS_H
 
@@ -12,8 +13,9 @@ enum {
   kMinigame_LostWoods = 2,
   kMinigame_Digging = 3,
   kMinigame_Archery = 4,
-  kMinigames = 5,
-  kMinigames_WithList = 4,
+  kMinigame_GroveBall = 5,
+  kMinigame_GrovePots = 6,
+  kMinigames = 7,
 };
 
 // One result: a receive id of the game below kResult_Ids, an item of the seed as kResult_Item plus its
@@ -43,5 +45,7 @@ bool MinigameItem_Given(int game, int number);
 int MinigameItem_Picture(int game, int number);
 // Marks the item given, arms its line, tells the host and answers the receive id to hand over.
 uint8 MinigameItem_Give(int game, int number);
+// Link takes result |result| of |game| in his hands. False for a result that is nothing to hold.
+bool MinigameList_HandOver(int game, int result);
 
 #endif  // MINIGAMES_MINIGAME_LISTS_H

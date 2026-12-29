@@ -1,15 +1,11 @@
 /* @layer shared-game @kind logic */
-import { createRng } from '../../../rng';
 import type { GrovePotValues } from '../blocks/grove-fields.type';
-import type { GroveOpens, GrovePotRules, GrovePriceWay, GroveTrick } from '../grove.type';
-import { grovePricesOf } from './grove-prices-of';
+import type { GroveOpens, GrovePotRules, GroveTrick } from '../grove.type';
 
-const grovePotRulesOf = (seed: string, values: GrovePotValues): GrovePotRules | undefined => {
-  const { way, opens, pots, moves, tricks, pays, price, rupees } = values;
+const grovePotRulesOf = ({ way, opens, pots, moves, tricks, pays, every }: GrovePotValues): GrovePotRules | undefined => {
   if (way === 'original') return undefined;
   return {
-    opens: opens as GroveOpens, pots, moves, tricks: tricks as readonly GroveTrick[], pays: pays === 'triple' ? 3 : 2,
-    prices: grovePricesOf(createRng(`${seed}:grove:pots:prices`), price as GrovePriceWay, rupees),
+    opens: opens as GroveOpens, pots, moves, tricks: tricks as readonly GroveTrick[], pays: pays === 'triple' ? 3 : 2, prizeEvery: every,
   };
 };
 

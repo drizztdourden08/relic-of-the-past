@@ -39,6 +39,12 @@ bool Grove_AskedNumber(int k, int line, int number) {
   return Grove_Asked(k, line);
 }
 
+void Grove_Refuse(int game, int line) {
+  int own = GameHook_MinigameRefusal(game, -1);
+  if (own < 0) Grove_SayNumber(line, kGrove_Price);
+  else Sprite_ShowMessageUnconditional((uint16)own);
+}
+
 bool Grove_Choice(int option) { return choice_in_multiselect_box == option; }
 
 static bool IsLetter(const uint8 *p) { return ((Text_DecodeCmd(p[0], p + 1) >> 1) & 0x1f) == kCmd_IsLetter; }

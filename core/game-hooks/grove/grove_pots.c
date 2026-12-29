@@ -32,6 +32,7 @@ static void Deal(void) {
   for (int i = 0; i < p->count; i++) p->place[i] = (uint8)i;
   p->who = (uint8)(Grove_Random() * p->count >> 8);
   p->chosen = 0xff;
+  g_grove->given = 0;
   g_grove->timer = kDropFrames;
   g_grove->phase = kGrove_Ready;
 }
@@ -97,7 +98,7 @@ static void Reveal(void) {
 }
 
 static void Won(void) {
-  if (Sprite_CheckIfLinkIsBusy() || GroveItems_Give(true, g_grove->round)) return;
+  if (Sprite_CheckIfLinkIsBusy() || GroveItems_Give(true)) return;
   if (g_grove->round == kGiftRounds && Grove_FirstWin(true)) {
     Grove_Pay(kGift);
     Grove_Say(kGroveLine_PotsGift);
@@ -118,31 +119,44 @@ static void Answer(void) {
   g_grove->phase = kGrove_Wait;
 }
 
+// The question that names the price a seed set, or -1.
+static int SeedQuestion(void) { return GameHook_MinigameQuestion(kMinigame_GrovePots, -1); }
+
 static void Offer(void) {
   g_grove->phase = kGrove_Wait;
   if (!Grove_Choice(0)) {
     Grove_Say(kGroveLine_PotsNotNow);
   } else {
-    if (Grove_PotRules()->own_stake) Grove_Say(kGroveLine_PotsStake);
-    else Grove_SayNumber(kGroveLine_PotsPrice, Grove_Price(true));
+    int own = SeedQuestion();
+    if (own >= 0) Sprite_ShowMessageUnconditional((uint16)own);
+    else Grove_Say(kGroveLine_PotsStake);
     g_grove->phase = kGrove_Stake;
   }
 }
 
-// The stake of the answer, or -1 when he does not want to pay the price a seed fixed.
-static int StakeOfAnswer(void) {
-  if (Grove_PotRules()->own_stake) return kStake[choice_in_multiselect_box < 3 ? choice_in_multiselect_box : 0];
-  return Grove_Choice(0) ? Grove_Price(true) : -1;
+// Takes the stake the player picked, or the price of the seed. What the friend is worth is the stake, or
+// the Rupees of that price. 0 when nothing was paid, after the bully said why.
+static int TakeStake(void) {
+  if (SeedQuestion() >= 0) {
+    int worth = GameHook_MinigameRupees(kMinigame_GrovePots, kGrove_Price);
+    if (Grove_Choice(0) && GameHook_MinigameTakeFee(kMinigame_GrovePots, 0)) return worth;
+    if (Grove_Choice(0)) Grove_Refuse(kMinigame_GrovePots, kGroveLine_PotsNoRupees);
+    else Grove_Say(kGroveLine_PotsNotNow);
+    return 0;
+  }
+  int stake = kStake[choice_in_multiselect_box < 3 ? choice_in_multiselect_box : 0];
+  if (link_rupees_goal < stake) {
+    Grove_Say(kGroveLine_PotsNoRupees);
+    return 0;
+  }
+  link_rupees_goal -= stake;
+  return stake;
 }
 
 static void Stake(void) {
-  int stake = StakeOfAnswer();
+  int stake = TakeStake();
   g_grove->phase = kGrove_Wait;
-  if (stake < 0 || link_rupees_goal < stake) {
-    Grove_Say(stake < 0 ? kGroveLine_PotsNotNow : kGroveLine_PotsNoRupees);
-    return;
-  }
-  link_rupees_goal -= stake;
+  if (stake == 0) return;
   Grove_CountTry(true);
   Grove_Seed();
   g_grove->stake = g_grove->pot = (uint16)stake;

@@ -1,7 +1,7 @@
 /* @layer shared-game @kind types */
 import type { ShopBottleContent, ShopPrice } from '../shops/shop-price.type';
 
-type MinigameId = 'chest' | 'kakariko' | 'lost-woods' | 'digging' | 'archery';
+type MinigameId = 'chest' | 'kakariko' | 'lost-woods' | 'digging' | 'archery' | 'grove-ball' | 'grove-pots';
 
 type WinWay = 'original' | 'chance' | 'sure' | 'limit';
 

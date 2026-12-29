@@ -1314,9 +1314,10 @@ The numbers the setting is built from, each read off something real.
 
 - The two games in the grove of the flute boy, one setting block each: `grove_ball_*` and `grove_pots_*`. The start value of both is "not in the seed". The gameplay option of the plain game does not count in a seed.
 - `groveGamesOfSeed` turns the values into the rules the core gets. `stream` starts the numbers of the throws and the moves. The core mixes it with how often the game was played, so every player of a seed sees the same ones and loading a state changes nothing.
-- `speed` is in percent of the plain first round, `speedUp` what every round adds to it. `prices` holds what each game costs, the last one stays, and an empty list means the plain price (ball) or a stake the player picks (pots).
-- The rules reach the core through `apps/desktop/src/game/grove-games`. The core holds 20 prices a game (`core/game-hooks/grove/grove_rules.c`).
-- The core can also hand over up to ten items of the seed in each game, after a set number of rounds (`WasmAddGroveItem`, `core/game-hooks/grove/grove_items.c`). No location uses it yet.
+- `speed` is in percent of the plain first round, `speedUp` what every round adds to it. The rules reach the core through `apps/desktop/src/game/grove-games`.
+- Items, small prizes and prices are the shared tables of `minigames/`: both games are entries of `MINIGAME_IDS`, and `minigames/settings/grove-settings-of` turns the values of the two blocks into a list and a price. A won round reads one result of the list, or every `prizeEvery`th round in a row. The save counts the results, so a run that ends early loses no item.
+- With a price of the seed the pots game has no choice of stake. What the friend is worth is then the Rupees of that price, or 20 when the price is something else or nothing.
+- The logic asks for the way to the clearing, for the Flute or its awake bird when the host waits for one (`minigames/world-part` `opens`, `rules/minigame-rules/grove-opens-node`), and for the dearest price of each kind.
 
 ## packages/randomizer/src/world/display-names/item-key-name/
 

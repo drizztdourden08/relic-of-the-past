@@ -30,7 +30,7 @@ typedef struct {
   int16 msg, fire_id;
 } MinigameItem;
 
-static MinigameList g_lists[kMinigames_WithList];
+static MinigameList g_lists[kMinigames];
 static MinigameItem g_items[kMinigames][kMinigame_MaxItems];
 
 #define results_read(game) (*(uint16 *)(g_ram + SRM_MINIGAME_RESULTS_READ + (game) * 2))
@@ -45,7 +45,7 @@ void WasmClearMinigameLists(void) {
 // One byte per result (minigame_lists.h), and how many of the last ones repeat after the end.
 EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigameList(int game, const uint8 *bytes, int len, int tail) {
-  if (game < 0 || game >= kMinigames_WithList || bytes == NULL) return 0;
+  if (game < 0 || game >= kMinigames || bytes == NULL) return 0;
   if (len <= 0 || len > kMaxResults || tail <= 0 || tail > len) return 0;
   for (int i = 0; i < len; i++) {
     bool gives = bytes[i] < kResult_Ids || bytes[i] >= kResult_Bee;
@@ -66,7 +66,7 @@ int WasmSetMinigameItem(int game, int number, int new_item, int msg, int fire_id
 }
 
 bool MinigameList_On(int game) {
-  return (enhanced_features4 & kSeedTables_Gate) != 0 && game < kMinigames_WithList && g_lists[game].length > 0;
+  return (enhanced_features4 & kSeedTables_Gate) != 0 && game < kMinigames && g_lists[game].length > 0;
 }
 
 bool MinigameItem_Given(int game, int number) {
@@ -113,10 +113,19 @@ uint8 MinigameItem_Give(int game, int number) {
   return grant;
 }
 
+bool MinigameList_HandOver(int game, int result) {
+  if (!Result_IsItem(result) && result >= kResult_Ids) return false;
+  uint8 grant = Result_IsItem(result) ? MinigameItem_Give(game, result - kResult_Item) : (uint8)result;
+  item_receipt_method = 0;
+  GameHook_NpcOverrideBypassOnce();
+  Link_ReceiveItem(grant, 0);
+  return true;
+}
+
 // What the save says about |game|, for the host's own reads: results read, items given.
 EMSCRIPTEN_KEEPALIVE
 int WasmMinigameResultsRead(int game) {
-  return game >= 0 && game < kMinigames_WithList ? results_read(game) : 0;
+  return game >= 0 && game < kMinigames ? results_read(game) : 0;
 }
 
 EMSCRIPTEN_KEEPALIVE

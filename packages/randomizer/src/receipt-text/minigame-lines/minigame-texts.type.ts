@@ -8,6 +8,8 @@ interface MinigameTexts {
   chest: string;
   digging: string;
   archery: string;
+  ball: string;
+  pots: string;
   /** What it costs. */
   cost: string;
   show: string;

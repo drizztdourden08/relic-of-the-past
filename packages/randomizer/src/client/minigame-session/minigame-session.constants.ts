@@ -3,7 +3,7 @@ import type { MinigameId } from '../../world/minigames/minigame.type';
 
 /** What a round of the original games gives. */
 const ORIGINAL_ROUND = {
-  chests: { chest: 2, kakariko: 1, 'lost-woods': 1, digging: 0, archery: 0 } satisfies Record<MinigameId, number>,
+  chests: { chest: 2, kakariko: 1, 'lost-woods': 1, digging: 0, archery: 0, 'grove-ball': 0, 'grove-pots': 0 } satisfies Record<MinigameId, number>,
   seconds: 30,
   shots: 5,
 } as const;

@@ -55,6 +55,7 @@ void GroveBall_Toss(void) {
 
 static void StartRound(void) {
   g_grove->ball.lit = 0;
+  g_grove->given = 0;
   GroveBall_Toss();
 }
 
@@ -103,7 +104,7 @@ static void AfterRound(int k) {
     g_grove->timer--;
     return;
   }
-  if (Sprite_CheckIfLinkIsBusy() || GroveItems_Give(false, g_grove->round)) return;
+  if (Sprite_CheckIfLinkIsBusy() || GroveItems_Give(false)) return;
   bool story = g_grove->round == kStoryRound && Grove_FirstWin(false);
   Grove_NoteBest(false, g_grove->round);
   if (story) {
@@ -142,15 +143,13 @@ static void Answer(int k) {
 }
 
 static void Offer(void) {
-  int price = Grove_Price(false);
   if (!Grove_Choice(0)) {
     Grove_Say(kGroveLine_NotNow);
     g_grove->phase = kGrove_Wait;
-  } else if (link_rupees_goal < price) {
-    Grove_SayNumber(kGroveLine_NoRupees, price);
+  } else if (!GameHook_MinigameTakeFee(kMinigame_GroveBall, kGrove_Price)) {
+    Grove_Refuse(kMinigame_GroveBall, kGroveLine_NoRupees);
     g_grove->phase = kGrove_Wait;
   } else {
-    link_rupees_goal -= price;
     Grove_CountTry(false);
     Grove_Seed();
     g_grove->round = 1;
@@ -161,9 +160,11 @@ static void Offer(void) {
 }
 
 static void Wait(int k) {
-  int best = Grove_Best(false);
+  int best = Grove_Best(false), own = GameHook_MinigameQuestion(kMinigame_GroveBall, -1);
   Grove_SetRecord(best);
-  if (Grove_AskedNumber(k, best ? kGroveLine_BallAgain : kGroveLine_BallOffer, Grove_Price(false))) g_grove->phase = kGrove_Offer;
+  bool asked = own >= 0 ? (Sprite_ShowSolicitedMessage(k, (uint16)own) & 0x100) != 0
+                        : Grove_AskedNumber(k, best ? kGroveLine_BallAgain : kGroveLine_BallOffer, kGrove_Price);
+  if (asked) g_grove->phase = kGrove_Offer;
 }
 
 void GroveBall_Run(int k) {

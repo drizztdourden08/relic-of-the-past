@@ -1,13 +1,16 @@
 /* @layer shared-game @kind constants */
+import { priceProblem } from '../../minigames/blocks/price-problem';
 import type { SettingBlock } from '../../setting-pattern';
 import type { GrovePotFields } from './grove-fields.type';
 import { grovePotsPreview } from './grove-pots-preview';
 import { groveChoice } from './grove-choice';
 import { grovePreset } from './grove-preset';
+import { grovePriceFields } from './grove-price-fields';
 import { groveText } from './grove-text';
-import { GROVE_OPENS, GROVE_RUPEES, GROVE_WAY, isOn, NO_GROVE_PRESET } from './shared-fields.constants';
+import { GROVE_PRIZE_FIELDS } from './prize-fields.constants';
+import { GROVE_OPENS, GROVE_WAY, isOn, NO_GROVE_PRESET } from './shared-fields.constants';
 
-const POTS_PLACE = 'pots';
+const POTS_PLACE = 'grove-pots';
 
 const GROVE_POTS_BLOCK: SettingBlock<GrovePotFields> = {
   key: 'grove_pots',
@@ -24,19 +27,17 @@ const GROVE_POTS_BLOCK: SettingBlock<GrovePotFields> = {
       kind: 'ticks', label: groveText('tricks'), of: ['pretend', 'two'].map((value) => groveChoice('tricks', value)), start: ['pretend', 'two'], shown: isOn,
     },
     pays: { kind: 'pick', label: groveText('pays'), of: ['double', 'triple'].map((value) => groveChoice('pays', value)), start: 'double', shown: isOn },
-    price: {
-      kind: 'pick', label: groveText('stake'), start: 'original', shown: isOn,
-      of: [groveChoice('stake', 'original'), ...['by-seed', 'every-try', 'rising'].map((value) => groveChoice('price', value))],
-    },
-    rupees: GROVE_RUPEES,
+    ...GROVE_PRIZE_FIELDS,
+    ...grovePriceFields(groveText('stake'), groveText('stake.original')),
   },
   presets: [
     NO_GROVE_PRESET,
     grovePreset('plain', {}),
-    grovePreset('generous', { pots: [3, 4], moves: [4, 12], tricks: [], pays: 'triple' }),
-    grovePreset('hard', { pots: [4, 6], moves: [10, 30], price: 'rising', rupees: [20, 200] }),
+    { ...grovePreset('generous', { pots: [3, 4], moves: [4, 12], tricks: [], pays: 'triple', items: 5, at: [1, 5] }), help: groveText('preset.generous-pots.help') },
+    grovePreset('hard', { pots: [4, 6], moves: [10, 30], at: [2, 8], price: 'rising', rupees: [20, 200], rounds: 8 }),
   ],
   preview: grovePotsPreview,
+  problem: priceProblem,
 };
 
 export { GROVE_POTS_BLOCK, POTS_PLACE };

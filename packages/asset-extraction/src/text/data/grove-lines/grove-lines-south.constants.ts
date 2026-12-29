@@ -18,7 +18,6 @@ const GROVE_LINES_SOUTH = {
     '¡Bah! Tómalas y vete.',
     '¡Ja, ja! ¡Vasija equivocada![2]¡Tus Rupias son mías!',
     '¿C-cuatro seguidas? ¿Cómo?[2]......[3]Ten 300 Rupias. ¡Y silencio!',
-    'Son [Number 02][Number 01][Number 00] Rupias la partida.[2]    > ¡Claro![3]       No[Choose]',
     '¡Los seis! Llevas [Number 02][Number 01][Number 00] Rupias.[2]¡Ahora un poco más rápido!',
   ],
   fr: [
@@ -39,7 +38,6 @@ const GROVE_LINES_SOUTH = {
     'Pff ! Prends-les et va-t\'en.',
     'Ha ha ! Mauvais pot ![2]Tes Rubis sont à moi !',
     'Q-quatre de suite ? Mais...[2]......[3]Tiens, 300 Rubis. Pas un mot !',
-    'C\'est [Number 02][Number 01][Number 00] Rubis la partie.[2]    > Bien sûr ![3]       Non[Choose]',
     'Les six ! Déjà [Number 02][Number 01][Number 00] Rubis.[2]Maintenant, plus vite !',
   ],
   it: [
@@ -60,7 +58,6 @@ const GROVE_LINES_SOUTH = {
     'Bah! Prendile e vattene.',
     'Ah ah! Vaso sbagliato![2]Le tue Rupie sono mie!',
     'Q-quattro di fila? Ma come?[2]......[3]Ecco 300 Rupie. E zitto!',
-    'Sono [Number 02][Number 01][Number 00] Rupie a partita.[2]    > Certo![3]       No[Choose]',
     'Tutti e sei! Già [Number 02][Number 01][Number 00] Rupie.[2]Ora un po\' più veloce!',
   ],
   pt: [
@@ -81,7 +78,6 @@ const GROVE_LINES_SOUTH = {
     'Hum! Pegue e vá embora.',
     'Ha ha! Vaso errado![2]Suas Rupias são minhas!',
     'Q-quatro seguidas? Mas como?[2]......[3]Tome 300 Rupias. Nem um pio!',
-    'São [Number 02][Number 01][Number 00] Rupias por jogo.[2]    > Claro![3]       Não[Choose]',
     'As seis! Já são [Number 02][Number 01][Number 00] Rupias.[2]Agora um pouco mais rápido!',
   ],
 } as const;

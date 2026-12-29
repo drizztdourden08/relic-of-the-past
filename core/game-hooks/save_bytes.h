@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF49A-0xF4BF, 0xF4C8-0xF4FB) are free.
+// 0xF41F, 0xF4A6-0xF4BF, 0xF4C5-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -150,32 +150,29 @@
 #define SRM_MAP_SEEN 0xF476
 #define SRM_MAP_SEEN_COUNT 12
 
-// ─── 0xF482-0xF499: minigames/, what each minigame of a seed has given so far ───
-// SRM_MINIGAME_RESULTS_READ: two bytes per game with a result list (the three chest games, the
-// digging game), how many results were read from the front of it. SRM_MINIGAME_ROUNDS: one byte per
-// game, archery the last, the rounds paid for. SRM_ARCHERY_GOALS_REACHED: one bit per archery goal.
+// ─── 0xF482-0xF4A5: minigames/, what each minigame of a seed has given so far ───
+// SRM_MINIGAME_RESULTS_READ: two bytes per game, how many results of its
+// list were read from the front of it. SRM_MINIGAME_ROUNDS: one byte per
+// game, the rounds paid for. SRM_ARCHERY_GOALS_REACHED: one bit per archery goal.
 // SRM_MINIGAME_ITEMS_GIVEN: two bytes per game, one bit per item of the seed handed over. None of
 // them rewinds, so no result comes twice. All zero outside a seed.
 #define SRM_MINIGAME_RESULTS_READ 0xF482
-#define SRM_MINIGAME_RESULTS_READ_COUNT 8
-#define SRM_MINIGAME_ROUNDS 0xF48A
-#define SRM_MINIGAME_ROUNDS_COUNT 5
-#define SRM_ARCHERY_GOALS_REACHED 0xF48F
-#define SRM_MINIGAME_ITEMS_GIVEN 0xF490
-#define SRM_MINIGAME_ITEMS_GIVEN_COUNT 10
+#define SRM_MINIGAME_RESULTS_READ_COUNT 14
+#define SRM_MINIGAME_ROUNDS 0xF490
+#define SRM_MINIGAME_ROUNDS_COUNT 7
+#define SRM_ARCHERY_GOALS_REACHED 0xF497
+#define SRM_MINIGAME_ITEMS_GIVEN 0xF498
+#define SRM_MINIGAME_ITEMS_GIVEN_COUNT 14
 
-// ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
+// ─── 0xF4C0-0xF4C4: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // Two bytes with the most rounds won in a row, the Light World's game first; one with the first wins
 // already rewarded (bit 0 Light World, bit 1 Dark World); two that count the games played, which pick
-// the numbers of a seed's game; three with the seed's items already won there, ten bits a game, the
-// Light World's from bit 0 and the Dark World's from bit 12. Zero on a vanilla file.
+// the numbers of a seed's game. Zero on a vanilla file.
 #define SRM_GROVE_BEST 0xF4C0
 #define SRM_GROVE_BEST_COUNT 2
 #define SRM_GROVE_FIRST 0xF4C2
 #define SRM_GROVE_TRIES 0xF4C3
 #define SRM_GROVE_TRIES_COUNT 2
-#define SRM_GROVE_ITEMS 0xF4C5
-#define SRM_GROVE_ITEMS_COUNT 3
 
 // ─── 0xF4FC-0xF4FD: gba_sword_parts.c, the Four Sword of the extra dungeon ───
 // SRM_FOUR_SWORD_PARTS: bits 0-3, one per part of the sword the file holds, in the order of
@@ -235,9 +232,9 @@ _Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
                "minigame items given overlap the archery goals");
 _Static_assert(SRM_GROVE_BEST >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
                "the games in the grove overlap the minigame items given");
-_Static_assert(SRM_GROVE_FIRST >= SRM_GROVE_BEST + SRM_GROVE_BEST_COUNT && SRM_GROVE_TRIES >= SRM_GROVE_FIRST + 1 && SRM_GROVE_ITEMS >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
+_Static_assert(SRM_GROVE_FIRST >= SRM_GROVE_BEST + SRM_GROVE_BEST_COUNT && SRM_GROVE_TRIES >= SRM_GROVE_FIRST + 1,
                "the bytes of the games in the grove overlap each other");
-_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_ITEMS + SRM_GROVE_ITEMS_COUNT,
+_Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
                "the Four Sword parts overlap the games in the grove");
 _Static_assert(SRM_PALACE_DONE >= SRM_FOUR_SWORD_PARTS + 1,
                "the extra dungeon's done bits overlap the Four Sword parts");

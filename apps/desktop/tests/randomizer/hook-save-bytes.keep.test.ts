@@ -39,7 +39,6 @@ const CLAIMS: ReadonlyArray<readonly [string, string]> = [
   ['SRM_GROVE_BEST', 'SRM_GROVE_BEST_COUNT'],
   ['SRM_GROVE_FIRST', ''],
   ['SRM_GROVE_TRIES', 'SRM_GROVE_TRIES_COUNT'],
-  ['SRM_GROVE_ITEMS', 'SRM_GROVE_ITEMS_COUNT'],
   ['SRM_FOUR_SWORD_PARTS', ''],
   ['SRM_PALACE_DONE', ''],
 ];
