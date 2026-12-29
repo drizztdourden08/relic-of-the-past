@@ -6,6 +6,8 @@
   "choice.items": "Items",
   "choice.minimal": "Minimal",
   "choice.normal": "Normal",
+  "choice.double": "Double",
+  "choice.triple": "Triple",
   "choice.off": "Off",
   "choice.on": "On",
   "choice.order.progressive": "In order",

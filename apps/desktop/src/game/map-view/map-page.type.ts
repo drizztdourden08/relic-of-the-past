@@ -2,7 +2,7 @@
 import type { DungeonMap, DungeonMapRoom, MapRoomView, MapState } from '@rotp/game-data';
 import type { HudMenuData } from '@rotp/hud';
 import type { HudMapView, MapBox } from '@app/compounds/HudMap';
-import type { CellPoint, MapFacts } from './map-view.type';
+import type { BossSpot, CellPoint, MapFacts } from './map-view.type';
 
 interface FloorRoom {
   id: number;
@@ -17,6 +17,7 @@ interface FloorPlan {
   facts: MapFacts;
   floor: number;
   rooms: readonly FloorRoom[];
+  boss: BossSpot | null;
   box: MapBox;
 }
 

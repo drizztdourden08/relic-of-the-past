@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind component */
 import { useRef } from 'react';
+import { useT } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { orientationOf, toPx } from '@rotp/input-mapping';
 import { layerGeometry } from '@app/views/TouchControls/behavior/layer-geometry';
@@ -7,6 +8,7 @@ import { TouchButton } from '@app/compounds/TouchButton';
 import { TouchDpad } from '@app/compounds/TouchDpad';
 import { TouchStick } from '@app/compounds/TouchStick';
 import { TouchZone } from '@app/compounds/TouchZone';
+import { emitName } from '@app/input/emit-name';
 import { useOverlayBox } from '@app/views/TouchControls/behavior/useOverlayBox';
 import { boundControl } from '../../behavior/bound-control';
 import { useBindBoardPointers } from '../../behavior/useBindBoardPointers';
@@ -15,6 +17,7 @@ import type { TouchBindBoardProps } from './TouchBindBoard.type';
 import './TouchBindBoard.css';
 
 const TouchBindBoard = (props: TouchBindBoardProps) => {
+  const t = useT();
   const { touch, current, onPick } = props;
   const ref = useRef<HTMLDivElement>(null);
   const box = useOverlayBox(ref);
@@ -41,7 +44,7 @@ const TouchBindBoard = (props: TouchBindBoardProps) => {
           {layout.buttons.map((button) => (
             <TouchButton
               key={button.id}
-              label={button.label}
+              label={emitName(button.emit, t)}
               form={button}
               sizePx={size * button.scale}
               center={toPx(button.at, box)}
