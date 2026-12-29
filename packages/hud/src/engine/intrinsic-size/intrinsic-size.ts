@@ -16,6 +16,8 @@ const spriteSize = (spec: Extract<HudElementSpec, { type: 'sprite' }>): Size => 
 };
 
 const shapeSize = (spec: Extract<HudElementSpec, { type: 'shape' }>): Size => {
+  const drawn = spec.pictures && HUD_ART[spec.pictures.full];
+  if (drawn) return { w: drawn.w, h: drawn.h };
   if (spec.shape === 'heart') return { ...HEART_SHAPE_SIZE };
   return spec.look === 'flat' ? { ...FLAT_MAGIC_SIZE } : { ...MAGIC_SIZE };
 };

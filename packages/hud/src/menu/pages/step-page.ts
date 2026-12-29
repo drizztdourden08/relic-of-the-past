@@ -14,7 +14,7 @@ const stepPage = (ground: MenuGround, { by, wrap, level: asked }: StepPage, own:
   const at = pages.findIndex(({ id }) => id === current);
   const beyond = at < 0 && by < 0 ? pages.length - 1 : at + by;
   const next = wrap === false ? pages[beyond] : pages[(beyond + pages.length) % pages.length];
-  return next ? visit(ground, [...state.path.slice(0, level), next.id]) : state;
+  return next ? visit(ground, [...state.path.slice(0, level), next.id], by) : state;
 };
 
 export { stepPage };

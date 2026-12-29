@@ -95,6 +95,7 @@ interface MapState {
   linkLayer: number;
   linkX: number;
   linkY: number;
+  linkFacing: number;
 }
 
 interface FloorIndicatorState {

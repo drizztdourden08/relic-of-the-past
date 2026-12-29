@@ -48,6 +48,8 @@ const HUD_LISTS = choicesOf<HudListName>({
   crystals: { key: 'hud:schema.list-name.crystals' },
   'sword-parts': { key: 'hud:schema.list-name.sword-parts' },
   basket: { key: 'hud:schema.list-name.basket' },
+  'map-rooms': { key: 'hud:schema.list-name.map-rooms' },
+  'map-floors': { key: 'hud:schema.list-name.map-floors' },
   'dungeon-items': { key: 'hud:schema.list-name.dungeon-items' },
   slots: { key: 'hud:schema.list-name.slots' },
   roles: { key: 'hud:schema.list-name.roles' },

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="480" height="480">
+  <circle cx="12" cy="12" r="11.500" fill="#120d0c" fill-opacity=".92"/>
+  <circle cx="12" cy="12" r="10" fill="none" stroke="#ead9ab" stroke-width="1.100"/>
+  <circle cx="12" cy="12" r="8.200" fill="none" stroke="#ead9ab" stroke-opacity=".28" stroke-width=".5"/>
+  <path d="M12 .600L13.500 2L12 3.400L10.500 2ZM12 20.600L13.500 22L12 23.400L10.500 22ZM.600 12L2 10.500L3.400 12L2 13.500ZM20.600 12L22 10.500L23.400 12L22 13.500Z" fill="#f1e4bf"/>
+</svg>

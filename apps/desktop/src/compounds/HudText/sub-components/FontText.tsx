@@ -19,6 +19,8 @@ const FontText = (props: FontTextProps) => {
         fontFamily: FONT_VARS[face.family],
         fontSize: size,
         fontWeight: face.weight,
+        fontStyle: spec.slant ? 'italic' : undefined,
+        fontVariantCaps: spec.letterCase === 'small-caps' ? 'small-caps' : undefined,
         color,
         letterSpacing: spec.tracking !== undefined ? spec.tracking * scale : undefined,
         ...(breaks ? { ...wrapCss(spec.align, lines), ...breaks } : LINE_CSS),

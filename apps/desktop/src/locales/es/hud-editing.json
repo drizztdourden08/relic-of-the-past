@@ -186,5 +186,7 @@
   "summary.image": "imagen",
   "summary.linear": "lineal",
   "summary.radial": "radial",
-  "summary.inset": "interior"
+  "summary.inset": "interior",
+  "toolbar.map": "Mapa",
+  "toolbar.map.hint": "El suelo alrededor de Link o un piso de una mazmorra."
 }

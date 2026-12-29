@@ -130,6 +130,7 @@ const UI_BUFFER = {
   isInFourSwordPalace: 138,
   swordParts: 139,
   riddleBasket: 140,
+  linkFacing: 141,
 } as const;
 
 export {

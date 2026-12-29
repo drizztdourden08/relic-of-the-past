@@ -7,6 +7,7 @@ import { paintAt, validateStyle } from '../validate-style';
 import { validateValue } from '../validate-value';
 import { checkRange } from './check-range';
 import { namesAt } from './names-at';
+import { wholeNumbersAt } from './whole-numbers-at';
 import { wordsAt } from './words-at';
 import type { IssueName } from '../issue-texts';
 import type { FieldReader, FlatFieldType } from './validate-fields.type';
@@ -58,7 +59,9 @@ const FLAT_READERS: Readonly<Record<FlatFieldType, FieldReader>> = {
   picture: nameReader('picture'),
   art: (raw, _field, { path, ctx }) => artFileAt(raw, path, ctx.issues),
   'list-ref': (raw, _field, { path, ctx }) => oneOf(raw, choiceValues(HUD_LISTS), path, ctx.issues),
+  'menu-choice': nameReader('menu-choice'),
   names: (raw, _field, site) => namesAt(raw, site),
+  numbers: (raw, _field, site) => wholeNumbersAt(raw, site),
   'play-hud': (raw, _field, site) => (raw === 'keep' || raw === 'hide' ? raw : namesAt(raw, site)),
 };
 
