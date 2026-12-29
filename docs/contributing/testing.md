@@ -192,6 +192,18 @@ Call it with the MCP `tools/call` request, once or many times while the app runs
 
 The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. With Developer Tools off it is refused, like the tools below. Load a game and connect first.
 
+## Playing together on one computer
+
+A development build started with `--play-together=NAME` joins a shared game on this computer. The first copy holds the connection, and every other copy with the flag reaches it. Two copies need two worktrees, because one worktree has one development port. The players see each other, and share what the first one picked:
+
+| `--play-together-share=` | Shared |
+|---|---|
+| `everything` (without the flag) | items, hearts, keys, doors and chests, the story, Rupees and ammunition, bottle contents |
+| `items` | items and hearts |
+| `see` | nothing |
+
+The app tool `rotp_play_together` drives it while the app runs: `action` is `join`, `leave` or `read`, `name` is the name the others see, and `share` one of the three values above. A player who comes back under the same name goes on where he left, and what he did alone counts. The list of the shared game lives in the first copy and ends with it.
+
 ## Moving Link and reading the game without playing it
 
 Seven more app tools sit beside `rotp_check_location` on the same bridge, with the same availability: a running automation launch, a loaded game. They put Link on any screen, read and change memory and named statuses, and press buttons, so a test reaches its starting point in one call with no walking and no window. They need Developer Tools on for the profile (a created automation profile has it on). Every reply carries `state`, the game state after the call, so one call is enough to know whether it worked, and every error says what to do next.
