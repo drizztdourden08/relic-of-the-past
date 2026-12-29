@@ -23,6 +23,7 @@ interface WorldMapFacts {
   birdComes: boolean;
   birdPlaces: readonly { x: number; y: number }[];
   landings: BirdLandings;
+  swordGoal: OutdoorPlace | null;
   marksSide: OutdoorPlace['side'];
   marks: readonly StoryMark[];
 }
