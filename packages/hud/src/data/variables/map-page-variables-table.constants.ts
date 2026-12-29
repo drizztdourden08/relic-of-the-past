@@ -21,6 +21,7 @@ const MAP_PAGE_VARIABLES: readonly HudVariableDef[] = [
   { name: 'map_floors', note: { key: 'hud:variable.map-floors.note' } },
   { name: 'map_floors_named', note: { key: 'hud:variable.map-floors-named.note' } },
   { name: 'map_ready', note: { key: 'hud:variable.map-ready.note' } },
+  { name: 'map_alone', note: { key: 'hud:variable.map-alone.note' } },
   { name: 'world_ready', note: { key: 'hud:variable.world-ready.note' } },
   { name: 'world_cursor', note: { key: 'hud:variable.world-cursor.note' } },
   { name: 'bird_asked', note: { key: 'hud:variable.bird-asked.note' } },

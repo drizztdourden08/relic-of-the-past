@@ -6615,6 +6615,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:map.floor.hidden': Record<never, never>;
     'hud:variable.map-floors-named.note': Record<never, never>;
     'hud:variable.boss.note': Record<never, never>;
+    'hud:variable.map-alone.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;
