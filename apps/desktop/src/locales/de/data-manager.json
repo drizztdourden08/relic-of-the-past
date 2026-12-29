@@ -293,6 +293,8 @@
   "settings-sections.label.vsync": "V-Sync",
   "settings-sections.label.walk-speed": "Gehgeschwindigkeit",
   "settings-sections.label.wallmasters-stay-defeated": "Wallmaster bleiben besiegt",
+  "settings-sections.label.flying-tiles": "Fliegende Bodenplatten",
+  "settings-sections.label.flying-tile-favorites": "Favoriten der fliegenden Bodenplatten",
   "settings-sections.label.skull-statue": "Schädelstatue im Schädelwald",
   "settings-sections.label.quarter-magic": "Viertel Magie von der Pyramidenfee",
   "settings-sections.label.duck-wing-frame": "Flötenente schlägt ganz mit den Flügeln",

@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DEFAULT_TURBO_SPEED, formatTurboSpeed } from '@rotp/game-core';
 import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog-speed';
+import { formatFlyingTiles } from '@app/settings-controls/gameplay/format-flying-tiles';
 import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';
@@ -41,6 +42,8 @@ const GAMEPLAY_SECTION: SettingsSection = {
     { key: 'collectItemsWithSword', label: msg('data-manager:settings-sections.label.collect-items-with-sword') },
     { key: 'breakPotsWithSword', label: msg('data-manager:settings-sections.label.break-pots-with-sword') },
     { key: 'wallmastersStayDefeated', label: msg('data-manager:settings-sections.label.wallmasters-stay-defeated') },
+    { key: 'flyingTiles', label: msg('data-manager:settings-sections.label.flying-tiles'), format: formatFlyingTiles },
+    { key: 'flyingTileFavorites', label: msg('data-manager:settings-sections.label.flying-tile-favorites'), format: formatFlyingTiles },
     { key: 'disableLowHealthBeep', label: msg('data-manager:settings-sections.label.disable-low-health-beep') },
     { key: 'skipIntroOnKeypress', label: msg('data-manager:settings-sections.label.skip-intro-on-keypress') },
     { key: 'showMaxItemsInYellow', label: msg('data-manager:settings-sections.label.show-max-items-in-yellow') },

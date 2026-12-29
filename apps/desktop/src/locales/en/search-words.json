@@ -90,6 +90,8 @@
   "setting.breakPotsWithSword": "pots sword break level",
   "setting.moreActiveBombs": "bombs active limit",
   "setting.wallmastersStayDefeated": "wallmaster wall master hand ceiling respawn defeated kill dungeon",
+  "setting.flyingTiles": "flying tiles floor tile pattern shape heart triforce skull cucco surprise random room trap",
+  "setting.flyingTileFavorites": "flying tiles favorites favourites pattern list random",
   "setting.skullStatue": "skull statue skull woods unused cut content decoration",
   "setting.quarterMagic": "quarter magic pyramid fairy pond powder fortune teller half consumption unused cut content",
   "setting.duckWingFrame": "duck bird flute wing frame flap animation unused cut content",

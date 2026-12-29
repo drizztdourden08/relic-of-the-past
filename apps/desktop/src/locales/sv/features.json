@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Du går 1,5 eller 2 gånger så fort. Språng, simning och resten av världen behåller sin takt. Låt stå på Normal för vanillaparitet.",
   "feature.wallmastersStayDefeated.label": "Wallmasters förblir besegrade",
   "feature.wallmastersStayDefeated.message": "När du har besegrat en Wallmaster faller ingen ny från taket förrän du lämnar rummet. En som klättrar upp igen kommer fortfarande tillbaka.",
+  "feature.flyingTiles.label": "Flygande plattor",
+  "feature.flyingTiles.message": "Golvplattor som flyger mot dig följer ett mönster du väljer: först syns formen på golvet, sedan lyfter plattorna i sin egen takt. Låt stå på Original för att spela som originalspelet.",
   "feature.skullStatue.label": "Dödskallestaty i Dödskalleskogen",
   "feature.skullStatue.message": "Visar den stora dödskallen som finns i spelet men aldrig ritas, i de bakre rummen i Dödskalleskogen. Bara dekoration.",
   "feature.quarterMagic.label": "Kvarts magi från Pyramidfen",

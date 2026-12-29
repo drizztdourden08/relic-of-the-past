@@ -43,6 +43,8 @@
   "feature.walkSpeed.message": "Caminas 1,5 o 2 veces más rápido. La carrera, el nado y el resto del mundo mantienen su ritmo. Déjalo en Normal para igualar el vanilla.",
   "feature.wallmastersStayDefeated.label": "Los Wallmaster siguen derrotados",
   "feature.wallmastersStayDefeated.message": "Tras derrotar a un Wallmaster, no cae ninguno más del techo hasta que salgas de la sala. Uno que vuelve a subir sigue regresando.",
+  "feature.flyingTiles.label": "Baldosas voladoras",
+  "feature.flyingTiles.message": "Las baldosas que vuelan hacia ti siguen el patrón que elijas: primero se ve la forma en el suelo y luego se levantan a su propio ritmo. Déjalo en Original para jugar como en el juego original.",
   "feature.skullStatue.label": "Estatua de calavera en el Bosque de las Calaveras",
   "feature.skullStatue.message": "Muestra la gran calavera que está en el juego pero nunca se dibuja, en las salas del fondo del Bosque de las Calaveras. Solo decoración.",
   "feature.quarterMagic.label": "Un cuarto de magia con el hada de la Pirámide",
