@@ -4,13 +4,13 @@ import { useMemo } from 'react';
 import type { MouseEvent } from 'react';
 import { Box, Image } from '@drizztdourden08/tessera/primitives';
 import { PauseBorderBox } from '@app/primitives/PauseBorderBox';
-import { PauseLabel } from '@app/primitives/PauseLabel';
 import { PauseEquipSlot } from '@app/composites/PauseEquipSlot';
 import { EQUIP_PANEL, GEAR, HEART_PIECE_COLUMN, HEART_PIECE_MAX, SNES_TILE } from '../InventoryEditor.constants';
 import { isSlotOwned } from '../behavior/is-slot-owned';
 import { slotValueOf } from '../behavior/slot-value-of';
 import { specByGear } from '../behavior/spec-by-gear';
 import { DungeonItemsRow } from './DungeonItemsRow';
+import { EditorHeading } from './EditorHeading';
 import { SlotCell } from './SlotCell';
 import type { OpenVia, SlotPanelProps, SlotSpec } from '../InventoryEditor.type';
 
@@ -28,7 +28,7 @@ const EquipmentEditor = ({ view, specs, marked, scale, spritesBase, onHover, onO
   return (
     <PauseBorderBox color="yellow" cols={EQUIP_PANEL.cols} rows={EQUIP_PANEL.rows} scale={scale} spritesBase={spritesBase}>
       <Box className="inventory-editor__corner">
-        <PauseLabel name="equipment" tiles={5} scale={scale} spritesBase={spritesBase} />
+        <EditorHeading name="equipment" tiles={5} cols={EQUIP_PANEL.cols} scale={scale} spritesBase={spritesBase} />
       </Box>
 
       {GEAR.map(({ gear, col }) => {

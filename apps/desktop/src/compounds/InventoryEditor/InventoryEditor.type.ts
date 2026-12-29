@@ -2,6 +2,7 @@
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import type { DungeonItemKind } from '@rotp/game-core';
+import type { PauseLabelKey } from '@rotp/languages';
 
 type SlotKind = 'flag' | 'ladder' | 'byValue' | 'bottle';
 
@@ -134,6 +135,12 @@ type AbilityTextGridProps = PanelProps & {
   view: InventoryView;
 };
 
+type EditorHeadingProps = PanelProps & {
+  name: PauseLabelKey;
+  tiles: number;
+  cols: number;
+};
+
 type ItemGridCellProps = {
   slot: number;
   spec: SlotSpec;
@@ -187,7 +194,7 @@ type SlotCellLookParams = {
 };
 
 export type {
-  AbilityTextGridProps, DungeonItem, DungeonItemsRowProps, Flash, GearKey, GearSlot, HintKind, InventoryEditorProps, InventoryView,
+  AbilityTextGridProps, DungeonItem, DungeonItemsRowProps, EditorHeadingProps, Flash, GearKey, GearSlot, HintKind, InventoryEditorProps, InventoryView,
   ItemGridCellProps, ItemGridEditorProps, ItemNamePanelProps, OpenSlot, OpenVia, ProgressKind, ProgressView, SlotCellLook,
   SlotCellLookParams, SlotCellProps, SlotClickParams, SlotHint, SlotName, SlotPanelProps, SlotPlace, SlotSpec, SlotWrite, TierOption,
   WritePanelProps,

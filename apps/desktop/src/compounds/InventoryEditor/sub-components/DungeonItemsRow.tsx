@@ -2,9 +2,9 @@
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import type { DungeonItemKind } from '@rotp/game-core';
-import { PauseLabel } from '@app/primitives/PauseLabel';
 import { EQUIP_SPRITES, PauseEquipSlot } from '@app/composites/PauseEquipSlot';
 import { DUNGEON_BIT_TOP, DUNGEON_ITEMS, EQUIP_PANEL, SNES_TILE } from '../InventoryEditor.constants';
+import { EditorHeading } from './EditorHeading';
 import { SlotCell } from './SlotCell';
 import type { DungeonItemsRowProps } from '../InventoryEditor.type';
 
@@ -26,7 +26,7 @@ const DungeonItemsRow = ({ dungeon, scale, spritesBase, write }: DungeonItemsRow
   return (
     <>
       <Box className="inventory-editor__at" style={{ top: tile * EQUIP_PANEL.labelRow, left: 0 }}>
-        <PauseLabel name="dungeon-item" tiles={7} scale={scale} spritesBase={spritesBase} />
+        <EditorHeading name="dungeon-item" tiles={7} cols={EQUIP_PANEL.cols} scale={scale} spritesBase={spritesBase} />
       </Box>
       {shown.map(({ kind, type, col, label }) => (
         <SlotCell

@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind constants */
+import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import { GLYPH_SIZE } from '../../composites/PauseText';
 import type { PauseAbilityId } from './PauseAbilitiesPanel.type';
 
@@ -24,7 +25,16 @@ const ABILITY_GRID: readonly { id: PauseAbilityId; label: string; bit: number }[
   { id: 'swim', label: 'SWIM', bit: 1 },
 ];
 
+const ABILITY_MESSAGES = {
+  lift: 'views-game-layer:pause.ability.lift',
+  read: 'views-game-layer:pause.ability.read',
+  talk: 'views-game-layer:pause.ability.talk',
+  pull: 'views-game-layer:pause.ability.pull',
+  run: 'views-game-layer:pause.ability.run',
+  swim: 'views-game-layer:pause.ability.swim',
+} as const satisfies Record<PauseAbilityId, MessageKey>;
+
 export {
-  ABILITY_GRID, GRID_COLS, GRID_COLUMNS, GRID_INSET, HEADING_INSET, INNER_COLS, INNER_ROWS, LEVELLED_ABILITY, WORD_FIT,
-  WORD_GRID_COLS,
+  ABILITY_GRID, ABILITY_MESSAGES, GRID_COLS, GRID_COLUMNS, GRID_INSET, HEADING_INSET, INNER_COLS, INNER_ROWS, LEVELLED_ABILITY,
+  WORD_FIT, WORD_GRID_COLS,
 };
