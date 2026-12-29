@@ -1,8 +1,8 @@
 /* @layer shared-hud @kind constants */
-import { HUD_MAP_SIGHTS } from '../control-choices.constants';
+import { HUD_MAP_SIGHTS, HUD_MAP_SIGNS } from '../control-choices.constants';
 import type { HudElementTable } from '../schema.type';
 
-const MAP_PART: Pick<HudElementTable, 'map'> = {
+const MAP_PART: Pick<HudElementTable, 'map' | 'map-sign'> = {
   map: {
     family: 'art',
     label: { key: 'hud:schema.part.map' },
@@ -38,6 +38,21 @@ const MAP_PART: Pick<HudElementTable, 'map'> = {
         type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' },
       },
       hero: { type: 'paint', group: 'content', required: true, default: '#ffe03a', label: { key: 'hud:schema.map.hero' } },
+    },
+  },
+  'map-sign': {
+    family: 'art',
+    label: { key: 'hud:schema.part.map-sign' },
+    note: { key: 'hud:schema.part.map-sign.note' },
+    fields: {
+      sign: {
+        type: 'choice', group: 'content', required: true, choices: HUD_MAP_SIGNS, default: 'chest',
+        label: { key: 'hud:schema.map-sign.sign' },
+      },
+      mark: { type: 'paint', group: 'content', required: true, default: '#ffffff', label: { key: 'hud:schema.map.mark' } },
+      markEdge: {
+        type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' },
+      },
     },
   },
 };

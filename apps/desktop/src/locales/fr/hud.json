@@ -684,5 +684,21 @@
   "schema.action.choice-to": "Mettre à",
   "schema.action.choice-to.note": "Sans elle, chaque appui passe à la valeur suivante.",
   "schema.menu.map-presses": "Bouton de carte pendant le jeu",
-  "schema.menu.map-presses.note": "Ce qui se passe quand le bouton de carte ouvre le menu dans un donjon. Vide garde l'écran de carte du jeu."
+  "schema.menu.map-presses.note": "Ce qui se passe quand le bouton de carte ouvre le menu dans un donjon. Vide garde l'écran de carte du jeu.",
+  "variable.on-map.note": "1 pour une salle ou un étage de la carte du donjon.",
+  "schema.part.map-sign": "Signe de la carte",
+  "schema.part.map-sign.note": "Un signe des cartes à part, pour une liste ou une légende.",
+  "schema.map-sign.sign": "Signe",
+  "schema.map.sign.door": "Porte",
+  "schema.map.sign.way-in": "Maison ou grotte",
+  "schema.map.sign.hole": "Trou",
+  "schema.map.sign.warp": "Dalle de téléportation",
+  "schema.map.sign.stairs": "Escalier",
+  "schema.map.sign.chest": "Coffre",
+  "schema.map.sign.chest-open": "Coffre ouvert",
+  "schema.map.sign.big-chest": "Grand coffre",
+  "schema.map.sign.big-chest-open": "Grand coffre ouvert",
+  "schema.map.sign.small-key-door": "Porte à petite clé",
+  "schema.map.sign.big-key-door": "Porte à grande clé",
+  "schema.map.sign.boss": "Boss"
 }

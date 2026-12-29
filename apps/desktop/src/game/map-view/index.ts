@@ -4,5 +4,6 @@ export { turnMapPage } from './turn-map-page';
 export { useMapAround } from './useMapAround';
 export { useMapPage } from './useMapPage';
 export { usePlaceName } from './usePlaceName';
+export { zoomMapPage } from './zoom-map-page';
 export type { MapPage } from './map-page.type';
 export type { MapSignGroup } from './map-view.type';

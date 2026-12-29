@@ -1,4 +1,6 @@
 /* @layer renderer-hud @kind types */
+import type { HudMapSignName } from '@rotp/hud';
+
 interface MapPiece {
   key: string;
   x: number;
@@ -7,9 +9,7 @@ interface MapPiece {
   focus?: boolean;
 }
 
-type MapMarkKind =
-  | 'door' | 'way-in' | 'hole' | 'warp' | 'stairs' | 'chest' | 'chest-open' | 'big-chest' | 'big-chest-open'
-  | 'small-key-door' | 'big-key-door' | 'boss';
+type MapMarkKind = HudMapSignName;
 
 interface MapMark { kind: MapMarkKind; x: number; y: number }
 
@@ -59,9 +59,11 @@ type MapTone = 'high' | 'mid' | 'low' | 'step' | 'unseen';
 
 interface ToneRun { y: number; from: number; cells: number; tone: MapTone }
 
+interface HudMapSignProps { sign: MapMarkKind; mark: string; edge: string; side: number }
+
 interface PaintedPiece { floor: HTMLCanvasElement; edge: HTMLCanvasElement | null }
 
 export type {
-  HudMapContent, HudMapProps, HudMapView, MapBox, MapCamera, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight,
+  HudMapContent, HudMapProps, HudMapSignProps, HudMapView, MapBox, MapCamera, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight,
   MapTone, PaintedPiece, ToneRun,
 };

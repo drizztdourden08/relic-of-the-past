@@ -11,7 +11,7 @@ import type { FloorPlan, MapPage, PageInput, PagePlace } from './map-page.type';
 
 const floorEntries = ({ map, floor }: FloorPlan, floors: readonly number[], place: PagePlace): HudMenuEntry[] => floors.map((index) => ({
   id: `${FLOOR_ENTRY}${index}`,
-  numbers: { owned: 1, active: index === floor ? 1 : 0, here: map.rooms[place.room]?.floor === index ? 1 : 0 },
+  numbers: { on_map: 1, owned: 1, active: index === floor ? 1 : 0, here: map.rooms[place.room]?.floor === index ? 1 : 0 },
   texts: { name: map.floors[index] ?? '', text: '' },
 })).reverse();
 

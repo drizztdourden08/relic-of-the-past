@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind component */
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMapPage } from '@app/game/map-view';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { HudNodeRenderer } from '../../../../compounds/HudNodeRenderer';
@@ -7,6 +7,7 @@ import { useHudDrawing } from '../../../HudLayoutView/behavior/useHudDrawing';
 import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
 import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
+import { mapZoomHandlers } from '../../behavior/map-zoom-handlers';
 import { stayingNodes } from '../../behavior/staying-nodes';
 import { useMapOpening } from '../../behavior/useMapOpening';
 import { useMapPageFocus } from '../../behavior/useMapPageFocus';
@@ -35,6 +36,7 @@ const MenuSession = (props: MenuSessionProps) => {
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;
   const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
+  const [zoomHandlers] = useState(mapZoomHandlers);
   const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
   useMenuEscape(open, send);
   useMapPageFocus(focus);
@@ -65,7 +67,7 @@ const MenuSession = (props: MenuSessionProps) => {
       reacts={reacts}
       fade={fade}
       spills={showsButtons}
-      handlers={handlers}
+      handlers={page ? { ...handlers, ...zoomHandlers } : handlers}
     >
       <HudNodeRenderer nodes={nodes} {...art} content={content} dataScope={dataScope} menu={drawing} />
       {showsButtons && (

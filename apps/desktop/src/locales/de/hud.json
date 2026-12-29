@@ -684,5 +684,21 @@
   "schema.action.choice-to": "Setzen auf",
   "schema.action.choice-to.note": "Ohne ihn geht jeder Druck zum nächsten Wert.",
   "schema.menu.map-presses": "Kartentaste beim Spielen",
-  "schema.menu.map-presses.note": "Was geschieht, wenn die Kartentaste das Menü in einem Dungeon öffnet. Leer lässt den Kartenbildschirm des Spiels."
+  "schema.menu.map-presses.note": "Was geschieht, wenn die Kartentaste das Menü in einem Dungeon öffnet. Leer lässt den Kartenbildschirm des Spiels.",
+  "variable.on-map.note": "1 für einen Raum oder ein Stockwerk der Dungeonkarte.",
+  "schema.part.map-sign": "Kartenzeichen",
+  "schema.part.map-sign.note": "Ein einzelnes Zeichen der Karten, für eine Liste oder Legende.",
+  "schema.map-sign.sign": "Zeichen",
+  "schema.map.sign.door": "Tür",
+  "schema.map.sign.way-in": "Haus oder Höhle",
+  "schema.map.sign.hole": "Loch",
+  "schema.map.sign.warp": "Teleportfeld",
+  "schema.map.sign.stairs": "Treppe",
+  "schema.map.sign.chest": "Truhe",
+  "schema.map.sign.chest-open": "Offene Truhe",
+  "schema.map.sign.big-chest": "Große Truhe",
+  "schema.map.sign.big-chest-open": "Offene große Truhe",
+  "schema.map.sign.small-key-door": "Tür für kleinen Schlüssel",
+  "schema.map.sign.big-key-door": "Tür für den großen Schlüssel",
+  "schema.map.sign.boss": "Boss"
 }

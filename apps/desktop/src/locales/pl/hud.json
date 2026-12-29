@@ -684,5 +684,21 @@
   "schema.action.choice-to": "Ustaw na",
   "schema.action.choice-to.note": "Bez niej każde naciśnięcie przechodzi do następnej wartości.",
   "schema.menu.map-presses": "Przycisk mapy podczas gry",
-  "schema.menu.map-presses.note": "Co się dzieje, gdy przycisk mapy otwiera menu w lochu. Puste zostawia ekran mapy gry."
+  "schema.menu.map-presses.note": "Co się dzieje, gdy przycisk mapy otwiera menu w lochu. Puste zostawia ekran mapy gry.",
+  "variable.on-map.note": "1 dla pokoju lub piętra mapy lochu.",
+  "schema.part.map-sign": "Znak mapy",
+  "schema.part.map-sign.note": "Pojedynczy znak map, do listy lub legendy.",
+  "schema.map-sign.sign": "Znak",
+  "schema.map.sign.door": "Drzwi",
+  "schema.map.sign.way-in": "Dom lub jaskinia",
+  "schema.map.sign.hole": "Dziura",
+  "schema.map.sign.warp": "Pole teleportu",
+  "schema.map.sign.stairs": "Schody",
+  "schema.map.sign.chest": "Skrzynia",
+  "schema.map.sign.chest-open": "Otwarta skrzynia",
+  "schema.map.sign.big-chest": "Duża skrzynia",
+  "schema.map.sign.big-chest-open": "Otwarta duża skrzynia",
+  "schema.map.sign.small-key-door": "Drzwi na mały klucz",
+  "schema.map.sign.big-key-door": "Drzwi na duży klucz",
+  "schema.map.sign.boss": "Boss"
 }

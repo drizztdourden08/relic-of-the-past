@@ -14,6 +14,7 @@ const roomEntry = ({ id, room, view, box }: FloorRoom, place: PagePlace, words: 
   return {
     id: `${ROOM_ENTRY}${id}`,
     numbers: {
+      on_map: 1,
       map_left: box.x, map_top: box.y, map_wide: box.w, map_tall: box.h,
       here: flag(id === place.room), seen: flag(isSeen), owned: 1,
       chests: closed.filter(({ chest }) => chest.size === 'small').length,

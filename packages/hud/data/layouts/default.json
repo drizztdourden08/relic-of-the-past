@@ -16,6 +16,113 @@
     "focus-light": "#f8f8f8"
   },
   "parts": {
+    "dungeon-map": {
+      "$comment": "The map of the dungeon Link is in: the floors, the rooms with the cursor, the chosen room and the dungeon.",
+      "node": {
+        "kind": "container", "id": "dungeon-map", "layout": "grid", "columns": [{"px": 56}, "fill", {"px": 106}], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"},
+        "children": [
+          {"kind": "element", "id": "map-sheet", "element": {"type": "spacer"}, "size": {"w": "fill", "h": {"px": 146}}, "place": {"column": 1, "row": 1, "colSpan": 3}, "margin": {"top": 49.4}, "style": {"background": "rgba(8, 18, 10, 0.95)"}},
+          {
+            "kind": "container", "id": "map-floors", "direction": "column", "gap": {"y": 2.4}, "place": {"column": 1, "row": 1}, "margin": {"left": 12.6, "top": 53.4},
+            "children": [
+              {"kind": "element", "id": "map-floor-list", "element": {"type": "repeat", "list": {"from": "map-floors"}, "child": {"kind": "container", "id": "map-floor-cell", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 39}, "h": {"px": 14.5}}, "focus": {"presses": [{"on": "confirm", "act": {"do": "show-floor"}, "hint": {"words": {"en": "Show", "de": "Zeigen", "es": "Mostrar", "fr": "Montrer", "it": "Mostra", "ja": "表示", "nl": "Tonen", "pl": "Pokaż", "pt": "Mostrar", "sv": "Visa"}}}]}, "children": [{"kind": "element", "id": "map-floor-frame", "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}, "visible": {"from": "data", "expr": "active == 0"}}, {"kind": "element", "id": "map-floor-frame-on", "element": {"type": "part", "name": "panel-frame", "with": {"art": "green"}}, "visible": {"from": "data", "expr": "active == 1"}}, {"kind": "element", "id": "map-floor-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.6, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "center", "states": [{"if": "active == 1", "color": "$name"}]}, {"kind": "element", "id": "map-floor-cursor", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"border": {"width": 0.8, "color": "$focus-light"}}, "visible": {"from": "data", "expr": "focused == 1"}}, {"kind": "element", "id": "map-floor-here", "element": {"type": "spacer"}, "size": {"w": {"px": 2.6}, "h": {"px": 2.6}}, "place": {"column": 1, "row": 1}, "justifySelf": "end", "alignSelf": "center", "margin": {"right": 3}, "style": {"background": "#ffe03a", "radius": 2}, "visible": {"from": "data", "expr": "here == 1"}}]}}}
+            ]
+          },
+          {
+            "kind": "container", "id": "map-panel", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": {"px": 140}}, "place": {"column": 2, "row": 1}, "margin": {"left": 3, "right": 1, "top": 52.4},
+            "children": [
+              {"kind": "element", "id": "map-panel-frame", "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}},
+              {
+                "kind": "container", "id": "map-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 133}, "h": {"px": 136}}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "center",
+                "children": [
+                  {"kind": "element", "id": "map-floor", "element": {"type": "map", "view": "floor", "sign": 6.8, "high": "#969696", "mid": "#707070", "low": "#4e4e4e", "step": "#303030", "unseen": "#3a3a3a", "edge": "#101010", "focus": "$focus", "mark": "#f8f8f8", "markEdge": "#101010", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}},
+                  {"kind": "element", "id": "map-rooms", "element": {"type": "repeat", "list": {"from": "map-rooms"}, "child": {"kind": "container", "id": "map-room", "layout": "grid", "columns": [{"px": {"from": "data", "expr": "max(0, 66.5 + (map_left - map_x) * min(133 / map_width, 136 / map_height) * 0.97 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_wide * min(133 / map_width, 136 / map_height) * 0.97 * map_zoom)"}}], "rows": [{"px": {"from": "data", "expr": "max(0, 68 + (map_top - map_y) * min(133 / map_width, 136 / map_height) * 0.97 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_tall * min(133 / map_width, 136 / map_height) * 0.97 * map_zoom)"}}], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "map-room-spot", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 2, "row": 2}, "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "step-zoom", "by": 1}, "hint": {"words": {"en": "Closer", "de": "Näher", "es": "Acercar", "fr": "Rapprocher", "it": "Avvicina", "ja": "近づく", "nl": "Dichterbij", "pl": "Bliżej", "pt": "Aproximar", "sv": "Närmare"}}}]}}]}}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container", "id": "map-room-box", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 93}, "h": {"px": 64}}, "place": {"column": 3, "row": 1}, "justifySelf": "end", "margin": {"right": 8.4, "top": 53.4}, "visible": {"from": "data", "expr": "focus_map_wide > 0"},
+            "children": [
+              {"kind": "element", "id": "map-room-box-frame", "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}},
+              {
+                "kind": "container", "id": "map-room-box-words", "direction": "column", "gap": {"y": 3}, "size": {"w": "fill"}, "padding": {"left": 6, "right": 6, "top": 6, "bottom": 4}, "place": {"column": 1, "row": 1},
+                "children": [
+                  {"kind": "element", "id": "map-room-name", "element": {"type": "text", "value": "{focus.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$name", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.56, "max": {"w": 140}},
+                  {
+                    "kind": "container", "id": "map-room-big", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "focus_big_chests > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-big-label", "element": {"type": "text", "value": {"words": {"en": "Big Chest", "de": "Große Truhe", "es": "Cofre grande", "fr": "Grand coffre", "it": "Forziere grande", "ja": "大きい宝箱", "nl": "Grote kist", "pl": "Duża skrzynia", "pt": "Baú grande", "sv": "Stor kista"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-room-big-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_big_chests"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-chests", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "focus_chests > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-chests-label", "element": {"type": "text", "value": {"words": {"en": "Chests", "de": "Truhen", "es": "Cofres", "fr": "Coffres", "it": "Forzieri", "ja": "宝箱", "nl": "Kisten", "pl": "Skrzynie", "pt": "Baús", "sv": "Kistor"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-room-chests-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_chests"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-locked", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "focus_locked_doors > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-locked-label", "element": {"type": "text", "value": {"words": {"en": "Locked doors", "de": "Verschlossene Türen", "es": "Puertas cerradas", "fr": "Portes verrouillées", "it": "Porte chiuse", "ja": "カギのとびら", "nl": "Gesloten deuren", "pl": "Zamknięte drzwi", "pt": "Portas trancadas", "sv": "Låsta dörrar"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-room-locked-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_locked_doors"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-up", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "focus_stairs_up > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-up-label", "element": {"type": "text", "value": {"words": {"en": "Stairs up", "de": "Treppen hinauf", "es": "Escaleras arriba", "fr": "Escaliers montants", "it": "Scale in su", "ja": "上への階段", "nl": "Trappen omhoog", "pl": "Schody w górę", "pt": "Escadas para cima", "sv": "Trappor upp"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-room-up-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_stairs_up"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-down", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "focus_stairs_down > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-down-label", "element": {"type": "text", "value": {"words": {"en": "Stairs down", "de": "Treppen hinab", "es": "Escaleras abajo", "fr": "Escaliers descendants", "it": "Scale in giù", "ja": "下への階段", "nl": "Trappen omlaag", "pl": "Schody w dół", "pt": "Escadas para baixo", "sv": "Trappor ner"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-room-down-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_stairs_down"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container", "id": "map-dungeon-box", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 93}, "h": {"px": 68}}, "place": {"column": 3, "row": 1}, "justifySelf": "end", "margin": {"right": 8.4, "top": 124.4},
+            "children": [
+              {"kind": "element", "id": "map-dungeon-box-frame", "element": {"type": "part", "name": "panel-frame", "with": {"art": "grey"}}},
+              {
+                "kind": "container", "id": "map-dungeon-box-words", "direction": "column", "gap": {"y": 3}, "size": {"w": "fill"}, "padding": {"left": 6, "right": 6, "top": 6, "bottom": 4}, "place": {"column": 1, "row": 1},
+                "children": [
+                  {"kind": "element", "id": "map-dungeon-name", "element": {"type": "text", "value": "{dungeon_name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$name", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.56, "max": {"w": 140}},
+                  {
+                    "kind": "container", "id": "map-dungeon-chests", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "has_compass == 1"},
+                    "children": [
+                      {"kind": "element", "id": "map-dungeon-chests-label", "element": {"type": "text", "value": {"words": {"en": "Chests", "de": "Truhen", "es": "Cofres", "fr": "Coffres", "it": "Forzieri", "ja": "宝箱", "nl": "Kisten", "pl": "Skrzynie", "pt": "Baús", "sv": "Kistor"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-dungeon-chests-count", "element": {"type": "text", "value": {"words": {"en": "{dungeon_chests_open} of {dungeon_chests}", "de": "{dungeon_chests_open} von {dungeon_chests}", "es": "{dungeon_chests_open} de {dungeon_chests}", "fr": "{dungeon_chests_open} sur {dungeon_chests}", "it": "{dungeon_chests_open} di {dungeon_chests}", "ja": "{dungeon_chests_open} / {dungeon_chests}", "nl": "{dungeon_chests_open} van {dungeon_chests}", "pl": "{dungeon_chests_open} z {dungeon_chests}", "pt": "{dungeon_chests_open} de {dungeon_chests}", "sv": "{dungeon_chests_open} av {dungeon_chests}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-dungeon-keys", "layout": "grid", "columns": ["fill", "auto"], "rows": ["auto"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill"}, "visible": {"from": "data", "expr": "key_current < 255"},
+                    "children": [
+                      {"kind": "element", "id": "map-dungeon-keys-label", "element": {"type": "text", "value": {"words": {"en": "Small keys", "de": "Kleine Schlüssel", "es": "Llaves pequeñas", "fr": "Petites clés", "it": "Chiavi piccole", "ja": "小さなカギ", "nl": "Kleine sleutels", "pl": "Małe klucze", "pt": "Chaves pequenas", "sv": "Små nycklar"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 1, "row": 1}, "max": {"w": 128}},
+                      {"kind": "element", "id": "map-dungeon-keys-count", "element": {"type": "text", "value": {"from": "data", "expr": "key_current"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.46, "place": {"column": 2, "row": 1}}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-dungeon-things", "direction": "row", "gap": {"x": 4, "y": 2}, "wrap": true, "size": {"w": "fill"},
+                    "children": [
+                      {"kind": "element", "id": "map-dungeon-list", "element": {"type": "repeat", "list": {"from": "dungeon-items"}, "child": {"kind": "element", "id": "map-thing-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 0.6, "color": "$text-stroke"}}, "scale": 0.44, "states": [{"if": "owned == 0", "opacity": 0.35}], "max": {"w": 70}}}}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
     "minimap": {
       "node": {
         "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
@@ -25,12 +132,12 @@
             "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
             "children": [
               {"kind": "element", "id": "minimap-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "#0b0f0c", "frame": {"art": "grey"}}, "margin": {"left": -1, "right": -1, "top": -1, "bottom": -1}, "visible": {"from": "data", "expr": "minimap_shape != 1"}},
-              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 5, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1.8, "right": 1.8, "top": 1.8, "bottom": 1.8}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "minimap_shape != 1"}},
+              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 6.6, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1.8, "right": 1.8, "top": 1.8, "bottom": 1.8}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "minimap_shape != 1"}},
               {"kind": "element", "id": "minimap-plate-round", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "#0b0f0c", "border": {"width": 1, "color": "#6d6d78"}, "radius": 100, "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 0.6, "color": "#000000"}]}, "visible": {"from": "data", "expr": "minimap_shape == 1"}},
-              {"kind": "element", "id": "minimap-land-round", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 5, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": 100}, "visible": {"from": "data", "expr": "minimap_shape == 1"}}
+              {"kind": "element", "id": "minimap-land-round", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 6.6, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": 100}, "visible": {"from": "data", "expr": "minimap_shape == 1"}}
             ]
           },
-          {"kind": "element", "id": "minimap-place", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#f8f8f8", "stroke": {"width": 1.8, "color": "#000000"}, "align": "center"}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "scale": 0.5}
+          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}, "h": {"px": 14}}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#f8f8f8", "stroke": {"width": 1.8, "color": "#000000"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": "fill"}, "scale": 0.5}]}
         ]
       }
     },
@@ -3073,10 +3180,10 @@
           }
         ]
       },
-      {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 8, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
-      {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 86, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
-      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 8, "bottom": 18}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
-      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 8, "bottom": 5}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
+      {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 1, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
+      {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 11}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": -2}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",
@@ -3362,6 +3469,7 @@
     }
   },
   "menu": {
+    "mapPresses": [{"on": "map", "act": {"do": "page", "to": "map"}}],
     "$comment": "The start menu. Units are SNES pixels, 224 high. The left panels hang from the left edge, the name box from the right edge, Link and the hints stay in the middle.",
     "start": "items",
     "remember": true,
@@ -3455,7 +3563,7 @@
       "children": [
         {
           "kind": "element",
-          "id": "link",
+          "visible": {"from": "data", "expr": "page_index != 3"}, "id": "link",
           "$comment": "Link himself, four times his size, wearing what he wears. He walks on the spot, holds an item up while it is being put on a button, and swings his sword now and then on a piece of gear.",
           "element": {
             "type": "hero",
@@ -3728,6 +3836,8 @@
                 }
               }
             },
+            {"kind": "element", "id": "hint-trigger-left-each", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left"}}},
+            {"kind": "element", "id": "hint-trigger-right-each", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-right"}}},
             {
               "kind": "element",
               "id": "hint-map-each",
@@ -5754,7 +5864,8 @@
             }
           ]
         }
-      }
+      },
+      {"id": "map", "title": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}, "when": "map_ready == 1", "presses": [{"on": "trigger-left", "act": {"do": "step-floor", "by": 1}, "hint": {"words": {"en": "Floor up", "de": "Stockwerk hoch", "es": "Piso arriba", "fr": "Étage du dessus", "it": "Piano su", "ja": "上の階", "nl": "Verdieping omhoog", "pl": "Piętro w górę", "pt": "Andar acima", "sv": "Våning upp"}}}, {"on": "trigger-right", "act": {"do": "step-floor", "by": -1}, "hint": {"words": {"en": "Floor down", "de": "Stockwerk runter", "es": "Piso abajo", "fr": "Étage du dessous", "it": "Piano giù", "ja": "下の階", "nl": "Verdieping omlaag", "pl": "Piętro w dół", "pt": "Andar abaixo", "sv": "Våning ner"}}}], "root": {"kind": "container", "id": "map-page", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "children": [{"kind": "element", "id": "dungeon-map-here", "element": {"type": "part", "name": "dungeon-map"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}]}}
     ],
     "roleButtons": true
   }

@@ -684,5 +684,21 @@
   "schema.action.choice-to": "この値にする",
   "schema.action.choice-to.note": "なければ、押すたびに次の値になります。",
   "schema.menu.map-presses": "プレイ中の地図ボタン",
-  "schema.menu.map-presses.note": "ダンジョンで地図ボタンがメニューを開いたときの動き。空ならゲーム本来の地図画面です。"
+  "schema.menu.map-presses.note": "ダンジョンで地図ボタンがメニューを開いたときの動き。空ならゲーム本来の地図画面です。",
+  "variable.on-map.note": "ダンジョンの地図の部屋や階なら 1。",
+  "schema.part.map-sign": "地図のしるし",
+  "schema.part.map-sign.note": "地図のしるしを一つだけ。一覧や凡例に使います。",
+  "schema.map-sign.sign": "しるし",
+  "schema.map.sign.door": "とびら",
+  "schema.map.sign.way-in": "家やほら穴",
+  "schema.map.sign.hole": "穴",
+  "schema.map.sign.warp": "ワープ",
+  "schema.map.sign.stairs": "階段",
+  "schema.map.sign.chest": "宝箱",
+  "schema.map.sign.chest-open": "開いた宝箱",
+  "schema.map.sign.big-chest": "大きい宝箱",
+  "schema.map.sign.big-chest-open": "開いた大きい宝箱",
+  "schema.map.sign.small-key-door": "小さなカギのとびら",
+  "schema.map.sign.big-key-door": "大きなカギのとびら",
+  "schema.map.sign.boss": "ボス"
 }

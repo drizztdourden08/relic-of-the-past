@@ -1,22 +1,29 @@
 /* @layer renderer-lib @kind hook */
-import { useEffect, useMemo, useState } from 'react';
-import { wasmGetMapMemory, wasmGetMapMemoryKey } from '@rotp/game-core';
+import { useEffect, useMemo } from 'react';
+import { decodeMapMemory, isCoreReady, wasmGetMapMemoryBytes } from '@rotp/game-core';
+import { useMapMemoryStore } from '@app/stores/map-memory-store';
+import { bytesText } from '@app/stream-stores/bytes-text';
 import type { MapFacts } from './map-view.type';
 
 const LOOK_MS = 150;
 
+const lookAtMemory = (): void => {
+  if (!isCoreReady()) return;
+  const bytes = wasmGetMapMemoryBytes();
+  useMapMemoryStore.getState().remember(bytes && bytesText.write(bytes));
+};
+
 const useMapFacts = (wanted: boolean): MapFacts | null => {
-  const [key, setKey] = useState<number | null>(null);
+  const memory = useMapMemoryStore((s) => s.memory);
 
   useEffect(() => {
     if (!wanted) return undefined;
-    const look = (): void => setKey(wasmGetMapMemoryKey());
-    look();
-    const timer = setInterval(look, LOOK_MS);
+    lookAtMemory();
+    const timer = setInterval(lookAtMemory, LOOK_MS);
     return () => clearInterval(timer);
   }, [wanted]);
 
-  return useMemo(() => (wanted && key !== null ? wasmGetMapMemory() : null), [key, wanted]);
+  return useMemo(() => (wanted && memory !== null ? decodeMapMemory(bytesText.read(memory)) : null), [memory, wanted]);
 };
 
 export { useMapFacts };

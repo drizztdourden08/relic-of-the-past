@@ -6,6 +6,8 @@ import { useJapaneseGraphicsStore } from '@app/stores/japanese-graphics-store';
 import { useLanguageGraphicsStore } from '@app/stores/language-graphics-store';
 import { useLayoutMenuStore } from '@app/stores/layout-menu-store';
 import { useLocationNotificationStore } from '@app/stores/location-notification-store';
+import { useMapMemoryStore } from '@app/stores/map-memory-store';
+import { useMapPageStore } from '@app/stores/map-page-store';
 import { useNavigationOverlayStore } from '@app/stores/navigation-overlay-store';
 import { usePauseMenuStore } from '@app/stores/pause-menu-store';
 import { useSpriteAvailabilityStore } from '@app/stores/sprite-availability-store';
@@ -38,9 +40,11 @@ const MIRRORED_STORES: Readonly<Record<MirrorGroup, readonly MirroredStore[]>> =
       store: useHudSettingsStore,
       keys: [
         'mode', 'style', 'ratio', 'customW', 'customH', 'enhancedParts', 'heartMode', 'magicMode', 'countLayout',
-        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords',
+        'countdownStyle', 'streamer', 'showMaxInYellow', 'pauseWords', 'minimap', 'hasOwnMaps',
       ],
     }),
+    mirrorStore({ name: 'map-memory', store: useMapMemoryStore, keys: ['memory'] }),
+    mirrorStore({ name: 'map-page', store: useMapPageStore, keys: ['floor', 'room', 'zoom'] }),
     mirrorStore({ name: 'sprites', store: useSpriteAvailabilityStore, keys: ['available', 'revision'] }),
     mirrorStore({ name: 'language', store: useLanguageGraphicsStore, keys: ['pieces', 'japanese'] }),
     mirrorStore({

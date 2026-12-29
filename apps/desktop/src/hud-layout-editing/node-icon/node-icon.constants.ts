@@ -49,6 +49,7 @@ const NODE_ICONS: Readonly<Record<string, IconifyIcon>> = {
   controls: gamepadIcon,
   rupee: gemIcon,
   map: mapIcon,
+  'map-sign': mapIcon,
   part: puzzleIcon,
 };
 
