@@ -1,0 +1,108 @@
+/* @layer core-game-hooks @kind native */
+// What the drawn way to a check asks the core: where he may walk right now, and which pixels of the
+// ground lie under a roof or a tree top.
+//
+// Its own switch, apart from the developer tools, so it also works where those are locked off. It only
+// reads: the walk field moves a copy of him and puts everything back, and no byte of the game changes
+// with the switch on or off. Off, every export answers 0.
+#include "game_hooks_internal.h"
+#include "dev_teleport.h"
+#include "dev_walk.h"
+#include <stdlib.h>
+
+enum { kSaveBlock = 0xf000,
+       kSaveBytes = 0x500,
+       kRooms = 0x128,
+       kTile = 8,
+       kHead = 4,
+       kMaxSide = 1024,
+       kRoomTiles = 64,
+       kMapBlocks = 64,
+       kTileWords = 16,
+       kGroundTiles = 0x2000,
+       kFlipX = 0x4000,
+       kFlipY = 0x8000,
+       kOverHim = 0x2000 };
+
+static bool g_path_view_on;
+static uint8 *g_cover;
+
+EMSCRIPTEN_KEEPALIVE
+void WasmSetPathView(int on) { g_path_view_on = on != 0; }
+
+EMSCRIPTEN_KEEPALIVE
+int WasmPathWalkField(void) { return g_path_view_on ? (int)(uintptr_t)DevWalkField_Build() : 0; }
+
+EMSCRIPTEN_KEEPALIVE
+int WasmPathWalkGrid(void) { return g_path_view_on ? (int)(uintptr_t)DevWalkGrid_Bytes() : 0; }
+
+// A copy of the save block of the file in play as it stands right now: opened doors, event bits, keys.
+// The doors opened in the room he stands in are only written back when he leaves it, so they are added.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathSave(void) {
+  static uint8 save[kSaveBytes];
+  if (!g_path_view_on) return 0;
+  memcpy(save, &g_ram[kSaveBlock], kSaveBytes);
+  if (player_is_indoors && dungeon_room_index < kRooms) save[dungeon_room_index * 2 + 1] |= dung_door_opened >> 8 & 0xf0;
+  return (int)(uintptr_t)save;
+}
+
+// The outdoor position he goes back to when he leaves the house he stands in: area, x, y.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathCameFrom(void) {
+  static uint16 from[3];
+  if (!g_path_view_on) return 0;
+  from[0] = overworld_area_index_exit;
+  from[1] = link_x_coord_exit;
+  from[2] = link_y_coord_exit;
+  return (int)(uintptr_t)from;
+}
+
+static uint8 *RowOf(int tile_row, int tile_col, int y, int width) {
+  return g_cover + kHead + (tile_row * kTile + y) * width + tile_col * kTile;
+}
+
+static void CoverTile(uint16 word, int tile_row, int tile_col, int width) {
+  if (!(word & kOverHim)) return;
+  const uint16 *tile = &g_zenv.ppu->vram[kGroundTiles + (word & 0x3ff) * kTileWords];
+  for (int y = 0; y < kTile; y++) {
+    int line = word & kFlipY ? kTile - 1 - y : y;
+    uint8 used = tile[line] | tile[line] >> 8 | tile[line + kTile] | tile[line + kTile] >> 8;
+    uint8 *out = RowOf(tile_row, tile_col, y, width);
+    for (int x = 0; x < kTile; x++)
+      if (used >> (word & kFlipX ? x : kTile - 1 - x) & 1) out[x] = 255;
+  }
+}
+
+static void CoverRoom(void) {
+  for (int at = 0; at < kRoomTiles * kRoomTiles; at++) {
+    CoverTile(dung_bg2[at], at / kRoomTiles, at % kRoomTiles, kRoomTiles * kTile);
+    CoverTile(dung_bg1[at], at / kRoomTiles, at % kRoomTiles, kRoomTiles * kTile);
+  }
+}
+
+static void CoverArea(int side) {
+  int tiles = side / kTile;
+  for (int row = 0; row < tiles; row++) {
+    for (int col = 0; col < tiles; col++) {
+      const uint16 *block = kMap16ToMap8 + dung_bg2[(row >> 1) * kMapBlocks + (col >> 1)] * 4;
+      CoverTile(block[(row & 1) * 2 + (col & 1)], row, col, side);
+    }
+  }
+}
+
+// The covered pixels of the loaded place: its side as a word, two bytes free, then a byte per pixel.
+EMSCRIPTEN_KEEPALIVE
+int WasmPathCover(void) {
+  if (!g_path_view_on || DevTeleport_PlayState() == kDevTp_NoGame) return 0;
+  if (!g_cover) g_cover = malloc(kHead + kMaxSide * kMaxSide);
+  if (!g_cover) return 0;
+  DevArea area = DevTeleport_Area();
+  int side = player_is_indoors ? kRoomTiles * kTile : clampi(area.w, kTile, kMaxSide);
+  memset(g_cover, 0, kHead + side * side);
+  g_cover[0] = side & 0xff;
+  g_cover[1] = side >> 8;
+  if (player_is_indoors) CoverRoom();
+  else CoverArea(side);
+  return (int)(uintptr_t)g_cover;
+}
