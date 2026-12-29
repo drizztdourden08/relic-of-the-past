@@ -47,7 +47,10 @@ const useHudLayoutEditor = (props: HudLayoutEditorProps) => {
   const pressCore = useMemo(() => padCore(preview.controller, core), [core, preview.controller]);
 
   const base = useSampleState({ packId, packs, slots, preview });
-  const words = useHudWords();
+  const plainWords = useHudWords();
+  const words = useMemo(
+    () => ({ ...plainWords, texts: { place_name: base.mapPage?.texts.dungeon_name ?? '' } }), [base.mapPage, plainWords],
+  );
   const stage = useStagePlacing(
     { ...partView.stage, sample: base, words, preview, glyphs: { core: pressCore, packId, packs } },
     { doc: root.doc, selectedId: edits.selectedId },

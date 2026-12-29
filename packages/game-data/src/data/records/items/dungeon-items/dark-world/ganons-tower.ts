@@ -55,6 +55,15 @@ const DW_GANONS_TOWER_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-013',
   },
+  {
+    id: 'item-202',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Ganons Tower)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-013',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_GANONS_TOWER_DUNGEON_ITEMS };

@@ -52,7 +52,6 @@
   "group.items": "Przedmioty",
   "group.shops": "Sklepy",
   "group.enemies": "Wrogowie",
-  "group.timers": "Zegary",
   "group.session": "Wspólna sesja",
   "group.other": "Inne",
   "curvePreset.reference": "Wzorcowa",
@@ -122,7 +121,6 @@
   "impact.locUpgrades": "{loc} lok. · {upgrades, plural, one {# ulepszenie} few {# ulepszenia} many {# ulepszeń} other {# ulepszenia}}",
   "impact.locItems": "{loc} lok. · {items} przedm.",
   "impact.note.unused": "nieużywane",
-  "impact.note.unshuffled": "nie tasowane",
   "archipelago.not-allowed": "Archipelago wymaga funkcji eksperymentalnych w ustawieniach współtworzenia",
   "notice.refused.palace-off": "Ten slot zawiera Pałac Poczwórnego Miecza, ale w tym profilu opcja Dodatkowy loch jest wyłączona. Włącz ją w ustawieniach GBA, pozostaw opcję Bezpieczny oryginalny wyłączoną i uruchom grę ponownie.",
   "range.from-to": "od {low} do {high}",
@@ -240,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# osiągnięty cel} few {# osiągnięte cele} many {# osiągniętych celów} other {# osiągniętego celu}}",
   "notice.many.releases": "{count, plural, one {# uwolnienie lub zebranie} few {# uwolnienia i zebrania} many {# uwolnień i zebrań} other {# uwolnienia i zebrania}}",
   "notice.many.deaths": "{count, plural, one {# śmierć} few {# śmierci} many {# śmierci} other {# śmierci}}",
-  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}"
+  "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}",
+  "group.minigames": "Minigry",
+  "minigame.name.chest": "Gra w skrzynie, Wioska Wyrzutków",
+  "minigame.name.kakariko": "Gra w skrzynie, Kakariko",
+  "minigame.name.lost-woods": "Gra w skrzynie, Zagubiony Las",
+  "minigame.name.digging": "Gra w kopanie",
+  "minigame.name.archery": "Łucznictwo"
 }

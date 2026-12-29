@@ -55,6 +55,15 @@ const DW_ICE_PALACE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-010',
   },
+  {
+    id: 'item-199',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Ice Palace)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-010',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_ICE_PALACE_DUNGEON_ITEMS };

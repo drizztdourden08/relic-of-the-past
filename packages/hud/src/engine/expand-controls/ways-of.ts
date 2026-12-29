@@ -9,7 +9,9 @@ const wayOf = (at: number, middle: number): number => (Math.abs(at - middle) < S
 
 const waysOf = (frame: readonly HudControlSpot[]): ((spot: HudControlSpot) => Omit<ButtonWay, 'dpad'>) => {
   const middle = { x: middleOf(frame.map(({ x }) => x)), y: middleOf(frame.map(({ y }) => y)) };
-  const sideOf = ({ x, y }: HudControlSpot): { x: number; y: number } => ({ x: wayOf(x, middle.x), y: wayOf(y, middle.y) });
+  const sideOf = ({ x, y, way }: HudControlSpot): { x: number; y: number } => (
+    { x: way?.[0] ?? wayOf(x, middle.x), y: way?.[1] ?? wayOf(y, middle.y) }
+  );
   const isCross = frame.map(sideOf).every(({ x, y }) => (x === 0) !== (y === 0));
   return (spot) => ({ ...sideOf(spot), cross: isCross ? 1 : 0 });
 };

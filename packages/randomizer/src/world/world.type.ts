@@ -6,7 +6,11 @@ import type { CheckId, RegionId } from '@rotp/game-data';
 import type { WorldDungeon, WorldEvent, WorldLocation, Region } from './region.type';
 import type { ItemKey } from './item-ids';
 import type { LocationKey } from './location-key.type';
-import type { MedallionId } from './item-groups';
+import type { MinigameWorld } from './minigames/world-part';
+import type { BossSpots } from './boss-spots/boss-spots.type';
+import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
+import type { SellerTermsView } from './sellers';
+import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
 import type { DungeonItemSetting } from './dungeon-items/dungeon-item.type';
@@ -53,13 +57,15 @@ interface WorldOptions {
   itemPower?: ItemPowerSetting;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
+  minigames?: MinigameWorld;
   dungeonItems?: DungeonItemSetting;
+  dungeonKeys?: DungeonKeySetting;
+  startItems?: readonly ItemKey[];
   accessibility?: AccessibilityMode;
+  bossSpots?: BossSpots;
+  sellers?: SellerTermsView;
   actTokens?: ReadonlySet<ActToken>;
-  medallions: {
-    mire: MedallionId;
-    turtleRock: MedallionId;
-  };
+  medallions: MedallionPair;
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

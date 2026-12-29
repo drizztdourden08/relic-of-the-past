@@ -18,7 +18,7 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   sprite: spriteSpec,
   text: textSpec,
   button: (value, path, { issues }) => buttonSpec(value, path, issues),
-  shape: (value, path, { issues, context }) => shapeSpec(value, path, issues, context),
+  shape: shapeSpec,
   countdown: (value, path, { issues }) => countdownSpec(value, path, issues),
   repeat: repeatSpec,
   switch: switchSpec,
@@ -30,6 +30,8 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   controller: menuPartSpec('controller'),
   controls: controlsSpec,
   rupee: menuPartSpec('rupee'),
+  map: menuPartSpec('map'),
+  'map-sign': menuPartSpec('map-sign'),
   part: (_, path, { issues }) => { issues.push({ path, message: ISSUE.partOutside() }); return null; },
 };
 

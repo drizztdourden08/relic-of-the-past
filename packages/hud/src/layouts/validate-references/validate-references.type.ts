@@ -6,7 +6,8 @@ interface KnownNames {
   screen: ReadonlySet<string>;
   pages: ReadonlySet<string>;
   panels: ReadonlySet<string>;
-  colors: ReadonlySet<string>;
+  choices: ReadonlySet<string>;
+  colors:ReadonlySet<string>;
 }
 
 interface ReferenceSite { path: string; issues: Issues; known: KnownNames }

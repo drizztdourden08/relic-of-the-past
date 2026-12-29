@@ -17,7 +17,6 @@ const BASE_CHOICES: Omit<RandomizerOptionChoices, 'capacityEnabled' | 'capacity'
   shufflePrizes: false,
   fluteDigSpot: false,
   hints: 'off',
-  diggingGame: false,
   fourSwordPalace: false,
   shops: defaultShopScope(),
   shopPrices: {},

@@ -9,10 +9,12 @@ import {
 import { MAGIC_TRACK, PLAIN_BAR_COLORS } from './HudShape.constants';
 import { resolveOutline } from './behavior/resolve-outline';
 import { HeartShape } from './sub-components/HeartShape';
+import { PictureShape } from './sub-components/PictureShape';
 import type { HudShapeProps } from './HudShape.type';
 
 const HudShape = (props: HudShapeProps) => {
   const { spec, scope, scale } = props;
+  if (spec.pictures) return <PictureShape {...props} pictures={spec.pictures} />;
   if (spec.shape === 'heart') return <HeartShape {...props} />;
   const fill = resolveValue(spec.fill, scope);
 

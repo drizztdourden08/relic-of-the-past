@@ -2,7 +2,7 @@
   "id": "compact",
   "name": "Compact",
   "builtIn": true,
-  "$comment": "Everything in the two top corners and small. The menu is a dock that comes up from the bottom while the game stays in sight. The dock has two rows or one: set rows on the element dock-rows of the page items to 2 or 1.",
+  "$comment": "Everything in the two top corners and small. The menu is a dock that comes up from the bottom while the game stays in sight. The dock has two rows or one, and the player changes that with a button.",
   "palette": {
     "ink": "rgba(8, 10, 9, 0.66)",
     "ink-deep": "rgba(4, 6, 5, 0.82)",
@@ -18,6 +18,101 @@
     "name": "#f8d048"
   },
   "parts": {
+    "dungeon-map": {
+      "$comment": "The map of the dungeon Link is in, in a dock from below, so the game stays in sight.",
+      "node": {
+        "kind": "container", "id": "dungeon-map", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"},
+        "children": [
+          {
+            "kind": "container", "id": "map-dock", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": {"px": 114}}, "max": {"w": 340}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "end",
+            "children": [
+              {"kind": "element", "id": "map-dock-ground", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "rgba(8, 20, 10, 0.96)"}},
+              {"kind": "element", "id": "map-dock-lip", "element": {"type": "part", "name": "lip"}, "place": {"column": 1, "row": 1}},
+              {
+                "kind": "container", "id": "map-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 184}, "h": {"px": 92}}, "place": {"column": 1, "row": 1}, "justifySelf": "center", "margin": {"top": 5},
+                "children": [
+                  {"kind": "element", "id": "map-floor", "element": {"type": "map", "view": "floor", "sign": 5.2, "high": "#8e8e8e", "mid": "#707070", "low": "#525252", "step": "#383838", "unseen": "#3e3e3e", "focus": "$focus", "mark": "#ffffff", "markEdge": "#000000", "hero": "#ffe03a", "grid": "rgba(120, 150, 125, 0.28)", "glow": "#38e038", "door": "#f0f0f0", "key": "#e8b830", "bigKey": "#ffd028", "slat": "#989898"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}},
+                  {"kind": "element", "id": "map-rooms", "element": {"type": "repeat", "list": {"from": "map-rooms"}, "child": {"kind": "container", "id": "map-room", "layout": "grid", "columns": [{"px": {"from": "data", "expr": "max(0, 92 + (map_left - map_x) * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_wide * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}], "rows": [{"px": {"from": "data", "expr": "max(0, 46 + (map_top - map_y) * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}, {"px": {"from": "data", "expr": "max(1, map_tall * min(184 / map_width, 92 / map_height) * 0.95 * map_zoom)"}}], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "children": [{"kind": "element", "id": "map-room-spot", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 2, "row": 2}, "focus": {"start": "here == 1", "presses": [{"on": "confirm", "act": {"do": "step-zoom", "by": 1}, "hint": {"words": {"en": "Closer", "de": "Näher", "es": "Acercar", "fr": "Rapprocher", "it": "Avvicina", "ja": "近づく", "nl": "Dichterbij", "pl": "Bliżej", "pt": "Aproximar", "sv": "Närmare"}}}]}}]}}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+                ]
+              },
+              {
+                "kind": "container", "id": "map-floors", "direction": "row", "gap": {"x": 2, "y": 2}, "wrap": true, "size": {"w": {"px": 42}}, "place": {"column": 1, "row": 1}, "margin": {"left": 10, "top": 10},
+                "children": [
+                  {"kind": "element", "id": "map-floor-list", "element": {"type": "repeat", "list": {"from": "map-floors"}, "child": {"kind": "container", "id": "map-floor-cell", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": 19}, "h": {"px": 10}}, "focus": {"start": "active == 1", "presses": [{"on": "confirm", "act": {"do": "show-floor"}, "when": "focus_active == 0", "hint": {"words": {"en": "Show", "de": "Zeigen", "es": "Mostrar", "fr": "Montrer", "it": "Mostra", "ja": "表示", "nl": "Tonen", "pl": "Pokaż", "pt": "Mostrar", "sv": "Visa"}}}]}, "children": [{"kind": "element", "id": "map-floor-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"border": {"width": 0.6, "color": "#4c5a50"}}, "states": [{"if": "active == 1", "style": {"border": {"width": 0.6, "color": "$focus"}}}, {"if": "focused == 1", "style": {"border": {"width": 1, "color": "$focus-light"}}}]}, {"kind": "element", "id": "map-floor-name", "element": {"type": "text", "value": "{item.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "center", "states": [{"if": "active == 1", "color": "#ffc83a"}]}, {"kind": "element", "id": "map-floor-here", "element": {"type": "spacer"}, "size": {"w": {"px": 2.2}, "h": {"px": 2.2}}, "place": {"column": 1, "row": 1}, "justifySelf": "end", "alignSelf": "center", "margin": {"right": 1.4}, "style": {"background": "#ffe03a", "radius": 2}, "visible": {"from": "data", "expr": "here == 1"}}]}}}
+                ]
+              },
+              {
+                "kind": "container", "id": "map-words", "direction": "column", "gap": {"y": 2.4}, "size": {"w": {"px": 92}}, "place": {"column": 1, "row": 1}, "justifySelf": "end", "margin": {"right": 8, "top": 10},
+                "children": [
+                  {"kind": "element", "id": "map-room-name", "element": {"type": "text", "value": "{focus.name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "#ffc83a", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 180}, "visible": {"from": "data", "expr": "focus_map_wide > 0"}},
+                  {
+                    "kind": "container", "id": "map-room-big", "direction": "row", "gap": {"x": 4}, "visible": {"from": "data", "expr": "focus_big_chests > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-big-label", "element": {"type": "text", "value": {"words": {"en": "Big Chest", "de": "Große Truhe", "es": "Cofre grande", "fr": "Grand coffre", "it": "Forziere grande", "ja": "大きい宝箱", "nl": "Grote kist", "pl": "Duża skrzynia", "pt": "Baú grande", "sv": "Stor kista"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
+                      {"kind": "element", "id": "map-room-big-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_big_chests"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-chests", "direction": "row", "gap": {"x": 4}, "visible": {"from": "data", "expr": "focus_chests > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-chests-label", "element": {"type": "text", "value": {"words": {"en": "Chests", "de": "Truhen", "es": "Cofres", "fr": "Coffres", "it": "Forzieri", "ja": "宝箱", "nl": "Kisten", "pl": "Skrzynie", "pt": "Baús", "sv": "Kistor"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
+                      {"kind": "element", "id": "map-room-chests-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_chests"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
+                    ]
+                  },
+                  {
+                    "kind": "container", "id": "map-room-locked", "direction": "row", "gap": {"x": 4}, "visible": {"from": "data", "expr": "focus_locked_doors > 0"},
+                    "children": [
+                      {"kind": "element", "id": "map-room-locked-label", "element": {"type": "text", "value": {"words": {"en": "Locked doors", "de": "Verschlossene Türen", "es": "Puertas cerradas", "fr": "Portes verrouillées", "it": "Porte chiuse", "ja": "カギのとびら", "nl": "Gesloten deuren", "pl": "Zamknięte drzwi", "pt": "Portas trancadas", "sv": "Låsta dörrar"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
+                      {"kind": "element", "id": "map-room-locked-count", "element": {"type": "text", "value": {"from": "data", "expr": "focus_locked_doors"}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
+                    ]
+                  },
+                  {"kind": "element", "id": "map-dungeon-title", "element": {"type": "text", "value": {"words": {"en": "In this dungeon", "de": "In diesem Dungeon", "es": "En esta mazmorra", "fr": "Dans ce donjon", "it": "In questo dungeon", "ja": "このダンジョン", "nl": "In deze kerker", "pl": "W tym lochu", "pt": "Nesta masmorra", "sv": "I den här grottan"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#b8c4ba", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 180}, "visible": {"from": "data", "expr": "has_compass == 1"}},
+                  {
+                    "kind": "container", "id": "map-dungeon-chests", "direction": "row", "gap": {"x": 4}, "visible": {"from": "data", "expr": "has_compass == 1"},
+                    "children": [
+                      {"kind": "element", "id": "map-dungeon-chests-label", "element": {"type": "text", "value": {"words": {"en": "Chests", "de": "Truhen", "es": "Cofres", "fr": "Coffres", "it": "Forzieri", "ja": "宝箱", "nl": "Kisten", "pl": "Skrzynie", "pt": "Baús", "sv": "Kistor"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 110}},
+                      {"kind": "element", "id": "map-dungeon-chests-count", "element": {"type": "text", "value": {"words": {"en": "{dungeon_chests_open} of {dungeon_chests}", "de": "{dungeon_chests_open} von {dungeon_chests}", "es": "{dungeon_chests_open} de {dungeon_chests}", "fr": "{dungeon_chests_open} sur {dungeon_chests}", "it": "{dungeon_chests_open} di {dungeon_chests}", "ja": "{dungeon_chests_open} / {dungeon_chests}", "nl": "{dungeon_chests_open} van {dungeon_chests}", "pl": "{dungeon_chests_open} z {dungeon_chests}", "pt": "{dungeon_chests_open} de {dungeon_chests}", "sv": "{dungeon_chests_open} av {dungeon_chests}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "$text", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5}
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "container", "id": "map-hints", "direction": "row", "gap": {"x": 9}, "align": "center", "place": {"column": 1, "row": 1}, "justifySelf": "center", "alignSelf": "end", "margin": {"bottom": 4},
+                "children": [
+                  {"kind": "element", "id": "map-hint-confirm", "element": {"type": "part", "name": "hint", "with": {"press": "confirm"}}},
+                  {"kind": "element", "id": "map-hint-trigger-left", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left"}}},
+                  {"kind": "element", "id": "map-hint-trigger-right", "element": {"type": "part", "name": "hint", "with": {"press": "trigger-right"}}},
+                  {"kind": "element", "id": "map-hint-face-top", "element": {"type": "part", "name": "hint", "with": {"press": "face-top"}}},
+                  {"kind": "element", "id": "map-hint-pause", "element": {"type": "part", "name": "hint", "with": {"press": "pause"}}}
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "container", "id": "map-label", "direction": "row", "padding": {"left": 5, "right": 5, "top": 2, "bottom": 2}, "style": {"background": "$ink"}, "place": {"column": 1, "row": 1}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 28, "bottom": 115},
+            "children": [
+              {"kind": "element", "id": "map-title", "element": {"type": "text", "value": "{dungeon_name}", "face": {"from": "font", "family": "game", "size": 16}, "color": "#ffc83a", "stroke": {"width": 1.2, "color": "$text-stroke"}}, "scale": 0.5, "max": {"w": 220}}
+            ]
+          }
+        ]
+      }
+    },
+    "minimap": {
+      "node": {
+        "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
+        "kind": "container", "id": "minimap", "direction": "column", "align": "center", "gap": {"x": 0, "y": 2.4}, "opacity": {"from": "data", "expr": "minimap_strength / 100"},
+        "children": [
+          {
+            "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
+            "children": [
+              {"kind": "element", "id": "minimap-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "rgba(8, 20, 10, 0.86)", "border": {"width": 0.7, "color": "#38e038"}, "radius": {"from": "data", "expr": "minimap_shape == 1 ? 100 : 1.5"}, "shadow": [{"x": 0, "y": 0.8, "blur": 4, "color": "#000000", "opacity": 0.6}]}},
+              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 6.6, "high": "#8e8e8e", "mid": "#707070", "low": "#525252", "step": "#383838", "unseen": "#282828", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a", "glow": "#38e038", "door": "#ffffff", "key": "#e9b949", "bigKey": "#ffce3a", "slat": "#9aa09c"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 0.7, "right": 0.7, "top": 0.7, "bottom": 0.7}, "place": {"column": 1, "row": 1}, "style": {"radius": {"from": "data", "expr": "minimap_shape == 1 ? 100 : 1.5"}}}
+            ]
+          },
+          {"kind": "container", "id": "minimap-place", "direction": "column", "align": "center", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98 + 14"}}, "h": {"px": 14}}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "children": [{"kind": "element", "id": "minimap-place-name", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#f8f8f8", "stroke": {"width": 1.8, "color": "#000000"}, "align": "center", "wrap": true, "lines": 2}, "size": {"w": "fill"}, "scale": 0.45}]}
+        ]
+      }
+    },
     "notice-frame": {
       "inputs": {"tone": {"kind": "color"}},
       "node": {
@@ -413,6 +508,7 @@
           {
             "kind": "element",
             "id": "pad-item",
+            "visible": {"from": "data", "expr": "filled == 1"},
             "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
             "size": {"w": {"px": 10}, "h": {"px": 10}},
             "margin": {"left": 0.5, "top": 0.5},
@@ -1108,7 +1204,7 @@
       }
     },
     "dock-hints": {
-      "$comment": "What the buttons do right now: the order at the left, the item in the middle, Save and quit at the right.",
+      "$comment": "What the buttons do right now: the rows and the order at the left, the item in the middle, Save and quit at the right.",
       "node": {
         "kind": "container",
         "id": "dock-hints",
@@ -1127,9 +1223,15 @@
             "kind": "container",
             "id": "hints-left",
             "direction": "row",
+            "gap": {"x": 5},
             "place": {"column": 1, "row": 1},
             "justifySelf": "start",
             "children": [
+              {
+                "kind": "element",
+                "id": "hint-rows",
+                "element": {"type": "part", "name": "hint", "with": {"press": "trigger-left", "color": "$order"}}
+              },
               {
                 "kind": "element",
                 "id": "hint-order",
@@ -1142,7 +1244,7 @@
             "id": "hints-middle",
             "place": {"column": 2, "row": 1},
             "direction": "row",
-            "gap": {"x": 12},
+            "gap": {"x": 8},
             "align": "center",
             "children": [
               {
@@ -1212,6 +1314,12 @@
         "rows": ["fill"],
         "size": {"w": "fill", "h": {"px": 74}},
         "max": {"w": 352},
+        "transition": {
+          "properties": [],
+          "duration": 0,
+          "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
+          "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
+        },
         "children": [
           {
             "kind": "element",
@@ -1332,6 +1440,12 @@
         "columns": ["fill"],
         "rows": ["fill"],
         "size": {"w": "fill", "h": {"px": 60}},
+        "transition": {
+          "properties": [],
+          "duration": 0,
+          "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
+          "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
+        },
         "children": [
           {
             "kind": "element",
@@ -1486,8 +1600,8 @@
       }
     },
     "dock": {
-      "$comment": "The dock itself. rows is the one thing to change: 2 for two rows, 1 for one row with the chosen item large in the middle.",
-      "inputs": {"rows": {"kind": "value", "default": 2}},
+      "$comment": "The dock itself. rows is 2 for two rows, or 1 for one row with the chosen item large in the middle. Each form slides up from the bottom, when the menu opens and when the player changes the rows.",
+      "inputs": {"rows": {"kind": "expression", "default": "2"}},
       "node": {
         "kind": "element",
         "id": "dock-rows",
@@ -1504,11 +1618,13 @@
       }
     },
     "choice": {
-      "$comment": "One line to choose. The four corners of the window mark it, as they mark an item.",
+      "$comment": "One line to choose. The four corners of the window mark it, as they mark an item. While swap is not 0 it says other instead of words.",
       "inputs": {
         "start": {"kind": "expression", "default": null},
         "act": {"kind": "setting"},
-        "words": {"kind": "text"}
+        "words": {"kind": "text"},
+        "swap": {"kind": "expression", "default": "0"},
+        "other": {"kind": "text", "default": {"en": "-"}}
       },
       "node": {
         "kind": "container",
@@ -1556,11 +1672,31 @@
           {"kind": "element", "id": "choice-mark", "element": {"type": "part", "name": "focus-mark"}},
           {
             "kind": "element",
-            "id": "choice-word",
-            "element": {"type": "part", "name": "word", "with": {"words": {"words": "@words"}}},
-            "scale": 0.52,
-            "margin": {"left": 6, "right": 6},
-            "place": {"column": 1, "row": 1}
+            "id": "choice-says",
+            "element": {
+              "type": "switch",
+              "cases": [
+                {
+                  "when": "@swap",
+                  "node": {
+                    "kind": "element",
+                    "id": "choice-other",
+                    "element": {"type": "part", "name": "word", "with": {"words": {"words": "@other"}}},
+                    "scale": 0.52,
+                    "margin": {"left": 6, "right": 6},
+                    "place": {"column": 1, "row": 1}
+                  }
+                }
+              ],
+              "otherwise": {
+                "kind": "element",
+                "id": "choice-word",
+                "element": {"type": "part", "name": "word", "with": {"words": {"words": "@words"}}},
+                "scale": 0.52,
+                "margin": {"left": 6, "right": 6},
+                "place": {"column": 1, "row": 1}
+              }
+            }
           }
         ]
       }
@@ -1626,8 +1762,8 @@
             "id": "hearts",
             "direction": "row",
             "wrap": true,
-            "gap": {"x": 0.9, "y": 0.9},
-            "size": {"w": {"px": 58.3}},
+            "gap": {"x": 0, "y": 0},
+            "size": {"w": {"px": 59}},
             "children": [
               {
                 "kind": "element",
@@ -1637,45 +1773,87 @@
                   "count": {"from": "data", "expr": "ceil(life_max / 8)"},
                   "item": "min(max(life_current - index * 8, 0), 8) / 8",
                   "child": {
-                    "kind": "element",
-                    "id": "heart-shape",
-                    "element": {
-                      "type": "shape",
-                      "shape": "heart",
-                      "look": "flat",
-                      "fill": {"from": "data", "expr": "item"},
-                      "colors": {"fill": "#e0283c", "empty": "rgba(20, 4, 7, 0.45)", "rim": "#140407"},
-                      "outline": {
-                        "width": 0.55,
-                        "rimWidth": 1.2,
-                        "of": {"from": "data", "expr": "armor_percent"},
-                        "steps": [
-                          {"from": 0, "color": "#ffffff"},
-                          {"from": 25, "color": "#a9d4ff"},
-                          {"from": 50, "color": "#4f9dff"},
-                          {"from": 75, "color": "#ffc83d"},
-                          {"from": 100, "color": "#c98bff"}
-                        ]
+                    "kind": "container",
+                    "id": "heart-cell",
+                    "layout": "grid",
+                    "columns": ["fill"],
+                    "rows": ["fill"],
+                    "size": {"w": {"px": 5.9}, "h": {"px": 5.9}},
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "heart-shell",
+                        "$comment": "The shell follows the mail: clear, silver with the Blue Mail, gold with the Red Mail.",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {"when": "armor >= 2", "node": {"kind": "element", "id": "heart-shell-gold", "element": {"type": "sprite", "file": "art/modern/shell-gold"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}},
+                            {"when": "armor == 1", "node": {"kind": "element", "id": "heart-shell-silver", "element": {"type": "sprite", "file": "art/modern/shell-silver"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}}
+                          ],
+                          "otherwise": {"kind": "element", "id": "heart-shell-clear", "element": {"type": "sprite", "file": "art/modern/shell-clear"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}
+                        }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "heart-shape",
+                        "element": {
+                          "type": "shape",
+                          "shape": "heart",
+                          "look": "picture",
+                          "fill": {"from": "data", "expr": "item"},
+                          "pictures": {"full": "art/modern/heart", "empty": "art/modern/heart-empty", "from": 0.1883, "to": 0.8117}
+                        },
+                        "size": {"w": "fill", "h": "fill"},
+                        "place": {"column": 1, "row": 1}
                       }
-                    },
-                    "size": {"w": {"px": 5}, "h": {"px": 5}}
+                    ]
                   }
                 }
               }
             ]
           },
           {
-            "kind": "element",
-            "id": "magic-bar",
-            "element": {
-              "type": "shape",
-              "shape": "magic-bar",
-              "look": "flat",
-              "fill": {"from": "data", "expr": "magic_current / magic_max"},
-              "colors": {"fill": "#00d800", "empty": "rgba(16, 16, 16, 0.45)", "rim": "#101010"},
-              "outline": {"width": 0.5, "steps": [{"from": 0, "color": "rgba(244, 236, 236, 0.85)"}]}
-            },
-            "size": {"w": {"px": 57.9}}
+            "kind": "container",
+            "id": "magic",
+            "$comment": "The outer columns are the empty rim of a heart drawing, so the bar ends where the first and the tenth heart end.",
+            "layout": "grid",
+            "columns": [{"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}, "fill", {"px": {"from": "data", "expr": "armor == 0 ? 0.82 : 0.37"}}],
+            "rows": ["fill"],
+            "size": {"w": "fill", "h": {"px": 4.6}},
+            "children": [
+              {
+                "kind": "element",
+                "id": "magic-edge",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": "fill"},
+                "place": {"column": 2, "row": 1},
+                "style": {"border": {"width": 0.4, "color": "#101010"}, "radius": 999}
+              },
+              {
+                "kind": "element",
+                "id": "magic-line",
+                "element": {"type": "spacer"},
+                "size": {"w": "fill", "h": "fill"},
+                "margin": {"top": 0.3, "right": 0.3, "bottom": 0.3, "left": 0.3},
+                "place": {"column": 2, "row": 1},
+                "style": {"background": "rgba(16, 16, 16, 0.45)", "border": {"width": 0.36, "color": "rgba(244, 236, 236, 0.85)"}, "radius": 999}
+              },
+              {
+                "kind": "element",
+                "id": "magic-bar",
+                "element": {
+                  "type": "bar",
+                  "value": {"from": "data", "expr": "magic_current"},
+                  "max": {"from": "data", "expr": "magic_max"},
+                  "fill": "#00d800",
+                  "track": "rgba(0, 0, 0, 0)"
+                },
+                "size": {"w": "fill", "h": "fill"},
+                "margin": {"top": 0.95, "right": 0.95, "bottom": 0.95, "left": 0.95},
+                "place": {"column": 2, "row": 1},
+                "style": {"radius": 999}
+              }
+            ]
           },
           {
             "kind": "container",
@@ -1787,7 +1965,7 @@
                   "kind": "element",
                   "id": "cross",
                   "$comment": "The D-pad is one picture in the middle of its four items.",
-                  "element": {"type": "glyph", "position": "DPAD"},
+                  "element": {"type": "glyph", "position": "DPAD", "live": true},
                   "size": {"w": {"px": 14}, "h": {"px": 14}},
                   "place": {"column": 1, "row": 1},
                   "justifySelf": "center",
@@ -1799,6 +1977,10 @@
           }
         ]
       },
+      {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 1, "top": 44}, "visible": {"from": "data", "expr": "minimap == 1 and minimap_corner == 1"}},
+      {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 79, "top": 8}, "visible": {"from": "data", "expr": "minimap == 1 and minimap_corner == 2"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 1, "bottom": 17}, "visible": {"from": "data", "expr": "minimap == 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 1, "bottom": 4}, "visible": {"from": "data", "expr": "minimap == 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",
@@ -1812,7 +1994,7 @@
     ]
   },
   "notices": {
-    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 8, "insetY": 8, "max": 3},
+    "place": {"anchor": "bottom-right", "stack": "up", "gap": 3, "insetX": 8, "insetY": {"from": "data", "expr": "minimap == 1 and minimap_corner == 4 ? minimap_size * 3.98 + minimap_name * 10 + 15 : 8"}, "max": 3},
     "timing": {"stay": 5000, "enter": 200, "exit": 300, "slide": 2},
     "banner": {
       "place": {"anchor": "top", "stack": "down", "gap": 3, "insetX": 0, "insetY": 8, "max": 2},
@@ -1889,10 +2071,12 @@
     }
   },
   "menu": {
+    "mapPresses": [{"on": "map", "act": {"do": "page", "to": "map"}}],
     "$comment": "The start menu. A dock comes up from the bottom, the status comes down at the top, and the game stays in sight between them. Units are SNES pixels, 224 high.",
     "start": "items",
     "remember": true,
     "roleButtons": true,
+    "choices": [{"id": "rows", "values": [2, 1]}],
     "playHud": ["vitals", "buttons"],
     "exit": {"properties": ["opacity"], "duration": 200, "easing": "ease-in"},
     "presses": [
@@ -2049,22 +2233,59 @@
                       "align": "center",
                       "children": [
                         {
-                          "kind": "element",
-                          "id": "pendants-each",
-                          "element": {
-                            "type": "repeat",
-                            "list": {"from": "pendants"},
-                            "child": {
+                          "kind": "container",
+                          "id": "sword-parts",
+                          "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+                          "direction": "row",
+                          "gap": {"x": 2},
+                          "visible": {"from": "data", "expr": "in_four_sword == 1"},
+                          "children": [
+                            {
                               "kind": "element",
-                              "id": "pendant",
+                              "id": "sword-parts-each",
                               "element": {
-                                "type": "part",
-                                "name": "small-picture",
-                                "with": {"file": {"from": "data", "name": "item.picture"}, "size": 12}
-                              },
-                              "states": []
+                                "type": "repeat",
+                                "list": {"from": "sword-parts", "max": 4},
+                                "child": {
+                                  "kind": "element",
+                                  "id": "sword-part",
+                                  "element": {
+                                    "type": "sprite",
+                                    "file": {"from": "data", "name": "item.picture"},
+                                    "box": {"w": 16, "h": 16}
+                                  },
+                                  "size": {"w": {"px": 12}, "h": {"px": 12}}
+                                }
+                              }
                             }
-                          }
+                          ]
+                        },
+                        {
+                          "kind": "container",
+                          "id": "pendants",
+                          "direction": "row",
+                          "gap": {"x": 2},
+                          "visible": {"from": "data", "expr": "in_four_sword == 0"},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "pendants-each",
+                              "element": {
+                                "type": "repeat",
+                                "list": {"from": "pendants"},
+                                "child": {
+                                  "kind": "element",
+                                  "id": "pendant",
+                                  "element": {
+                                    "type": "part",
+                                    "name": "small-picture",
+                                    "with": {"file": {"from": "data", "name": "item.picture"}, "size": 12}
+                                  },
+                                  "states": []
+                                }
+                              }
+                            }
+                          ]
                         },
                         {
                           "kind": "element",
@@ -2141,6 +2362,32 @@
                             "with": {"words": "{heart_pieces}/{heart_pieces_max}"}
                           },
                           "scale": 0.48
+                        },
+                        {
+                          "kind": "container",
+                          "id": "basket",
+                          "direction": "row",
+                          "visible": {"from": "data", "expr": "riddle_basket == 1"},
+                          "children": [
+                            {
+                              "kind": "element",
+                              "id": "basket-each",
+                              "element": {
+                                "type": "repeat",
+                                "list": {"from": "basket", "max": 1},
+                                "child": {
+                                  "kind": "element",
+                                  "id": "riddle-basket",
+                                  "element": {
+                                    "type": "sprite",
+                                    "file": {"from": "data", "name": "item.picture"},
+                                    "box": {"w": 32, "h": 32}
+                                  },
+                                  "size": {"w": {"px": 12}, "h": {"px": 12}}
+                                }
+                              }
+                            }
+                          ]
                         }
                       ]
                     },
@@ -2149,6 +2396,7 @@
                       "id": "crystals",
                       "direction": "row",
                       "align": "center",
+                      "visible": {"from": "data", "expr": "in_four_sword == 0"},
                       "padding": {"left": 2.75, "right": 2.75},
                       "children": [
                         {
@@ -2352,6 +2600,7 @@
           }
         },
         "presses": [
+          {"on": "face-top", "act": {"do": "page", "to": "map"}, "when": "map_ready == 1 and carrying == 0", "hint": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}},
           {
             "on": "cancel",
             "when": "carrying == 1",
@@ -2376,6 +2625,44 @@
             "when": "carrying == 0",
             "act": {"do": "step-sort", "list": "tools"},
             "hint": "{sort.name}"
+          },
+          {
+            "on": "trigger-left",
+            "when": "trigger_left_free == 1 and carrying == 0 and choice_rows == 2",
+            "act": {"do": "step-choice", "choice": "rows"},
+            "hint": {
+              "words": {
+                "en": "One row",
+                "de": "Eine Reihe",
+                "es": "Una fila",
+                "fr": "Une rangée",
+                "it": "Una riga",
+                "ja": "1段",
+                "nl": "Eén rij",
+                "pl": "Jeden rząd",
+                "pt": "Uma fileira",
+                "sv": "En rad"
+              }
+            }
+          },
+          {
+            "on": "trigger-left",
+            "when": "trigger_left_free == 1 and carrying == 0 and choice_rows == 1",
+            "act": {"do": "step-choice", "choice": "rows"},
+            "hint": {
+              "words": {
+                "en": "Two rows",
+                "de": "Zwei Reihen",
+                "es": "Dos filas",
+                "fr": "Deux rangées",
+                "it": "Due righe",
+                "ja": "2段",
+                "nl": "Twee rijen",
+                "pl": "Dwa rzędy",
+                "pt": "Duas fileiras",
+                "sv": "Två rader"
+              }
+            }
           }
         ],
         "root": {
@@ -2389,29 +2676,24 @@
             {
               "kind": "container",
               "id": "dock",
-              "$comment": "The dock slides up from the bottom. Its rows are set on dock-rows below: 2 or 1.",
+              "$comment": "The dock at the bottom. Its rows are the choice of the player called rows: write 2 or 1 on dock-rows below to fix them.",
               "direction": "column",
               "align": "center",
               "size": {"w": "fill"},
               "place": {"column": 1, "row": 1},
               "alignSelf": "end",
-              "transition": {
-                "properties": [],
-                "duration": 0,
-                "enter": {"properties": ["position"], "duration": 220, "easing": "ease-out", "from": "bottom"},
-                "exit": {"properties": ["position"], "duration": 200, "easing": "ease-in", "from": "bottom"}
-              },
               "children": [
                 {
                   "kind": "element",
                   "id": "dock-rows",
-                  "element": {"type": "part", "name": "dock", "with": {"rows": 2}}
+                  "element": {"type": "part", "name": "dock", "with": {"rows": "choice_rows"}}
                 }
               ]
             }
           ]
         }
-      }
+      },
+      {"id": "map", "title": {"words": {"en": "Map", "de": "Karte", "es": "Mapa", "fr": "Carte", "it": "Mappa", "ja": "地図", "nl": "Kaart", "pl": "Mapa", "pt": "Mapa", "sv": "Karta"}}, "tab": false, "when": "map_ready == 1", "presses": [{"on": "trigger-left", "act": {"do": "step-floor", "by": 1}, "when": "map_floors > 1", "hint": {"words": {"en": "Floor up", "de": "Stockwerk hoch", "es": "Piso arriba", "fr": "Étage du dessus", "it": "Piano su", "ja": "上の階", "nl": "Verdieping omhoog", "pl": "Piętro w górę", "pt": "Andar acima", "sv": "Våning upp"}}}, {"on": "trigger-right", "act": {"do": "step-floor", "by": -1}, "when": "map_floors > 1", "hint": {"words": {"en": "Floor down", "de": "Stockwerk runter", "es": "Piso abajo", "fr": "Étage du dessous", "it": "Piano giù", "ja": "下の階", "nl": "Verdieping omlaag", "pl": "Piętro w dół", "pt": "Andar abaixo", "sv": "Våning ner"}}}, {"on": "face-top", "act": {"do": "page", "to": "items"}, "hint": {"words": {"en": "Items", "de": "Items", "es": "Objetos", "fr": "Objets", "it": "Oggetti", "ja": "アイテム", "nl": "Items", "pl": "Rzeczy", "pt": "Itens", "sv": "Föremål"}}}], "root": {"kind": "container", "id": "map-page", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": "fill", "h": "fill"}, "children": [{"kind": "element", "id": "dungeon-map-here", "element": {"type": "part", "name": "dungeon-map"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}}]}}
     ],
     "panels": [
       {
@@ -2560,7 +2842,7 @@
         "id": "name",
         "at": "up",
         "outside": "dock",
-        "when": "has_focus == 1 and carrying == 0",
+        "when": "has_focus == 1 and carrying == 0 and focus_on_map == 0",
         "focus": false,
         "gap": {"from": "data", "expr": "panels_open > 0 ? 10 + 21 * focus_count : 2"},
         "enter": {"properties": ["opacity"], "duration": 220, "easing": "ease-in"},
@@ -2654,7 +2936,7 @@
               "layout": "grid",
               "columns": ["auto"],
               "rows": ["auto"],
-              "margin": {"left": -3, "top": 78},
+              "margin": {"left": -3, "top": 64},
               "min": {"w": 96},
               "place": {"column": 1, "row": 1},
               "justifySelf": "start",
@@ -2770,6 +3052,51 @@
                             "pl": "Wstecz",
                             "pt": "Voltar",
                             "sv": "Tillbaka"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "element",
+                      "id": "save-line-rows",
+                      "element": {"type": "spacer"},
+                      "size": {"w": "fill", "h": {"px": 0.5}},
+                      "margin": {"left": 3, "right": 3, "top": 2, "bottom": 2},
+                      "style": {"background": "$line"}
+                    },
+                    {
+                      "kind": "element",
+                      "id": "save-rows",
+                      "$comment": "The rows of the dock once more, for a controller without triggers or with an item on the left one.",
+                      "element": {
+                        "type": "part",
+                        "name": "choice",
+                        "with": {
+                          "act": {"do": "step-choice", "choice": "rows"},
+                          "words": {
+                            "en": "One row",
+                            "de": "Eine Reihe",
+                            "es": "Una fila",
+                            "fr": "Une rangée",
+                            "it": "Una riga",
+                            "ja": "1段",
+                            "nl": "Eén rij",
+                            "pl": "Jeden rząd",
+                            "pt": "Uma fileira",
+                            "sv": "En rad"
+                          },
+                          "swap": "choice_rows == 1",
+                          "other": {
+                            "en": "Two rows",
+                            "de": "Zwei Reihen",
+                            "es": "Dos filas",
+                            "fr": "Deux rangées",
+                            "it": "Due righe",
+                            "ja": "2段",
+                            "nl": "Twee rijen",
+                            "pl": "Dwa rzędy",
+                            "pt": "Duas fileiras",
+                            "sv": "Två rader"
                           }
                         }
                       }

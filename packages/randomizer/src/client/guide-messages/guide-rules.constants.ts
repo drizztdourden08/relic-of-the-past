@@ -19,6 +19,12 @@ const towerUnlessCrystals: GuideSays = (placement) => (countsCrystals(placement)
 const sageThanks: GuideSays = ({ locations, stats }) =>
   (stats.storyGates.sahasrahla === 'easternPalace' && locations[EASTERN_PRIZE] !== ITEM.greenPendant ? 'sageThanks' : undefined);
 
+const swampGossip: GuideSays = ({ medallions, hideMedallionSigns }) => {
+  if (medallions.mire === 'open') return 'gossipSwampOpen';
+  if (hideMedallionSigns === true) return 'gossipSwampSecret';
+  return medallions.mire === VANILLA_MEDALLIONS.mire ? undefined : 'gossipSwamp';
+};
+
 const GUIDE_RULES: readonly GuideRule[] = [
   { messageId: 306, style: 'maiden', says: towerUnlessCrystals },
   { messageId: 311, style: 'maiden', says: unlessAt(TURTLE_ROCK_PRIZE, TOLD.crystals, 'maidenGoOn') },
@@ -48,7 +54,7 @@ const GUIDE_RULES: readonly GuideRule[] = [
   { messageId: 349, says: unlessAt(HERA_CHEST, TOLD.pearl, 'bullyPearl') },
   { messageId: 229, says: unlessAt(FLUTE_SPOT, TOLD.flutes, 'stumpyFlute') },
   { messageId: 386, says: unlessAt(KING_ZORA, TOLD.flippers, 'neighbourZora') },
-  { messageId: 259, says: ({ medallions }) => (medallions.mire === VANILLA_MEDALLIONS.mire ? undefined : 'gossipSwamp') },
+  { messageId: 259, says: swampGossip },
   { messageId: 239, style: 'fortune', says: unlessAt(HERA_CHEST, TOLD.pearl, 'fortuneTower') },
   { messageId: 180, style: 'tile', says: unlessAt(EASTERN_CHEST, TOLD.bows, 'tileTreasure') },
   { messageId: 181, style: 'tile', says: unlessAt(HERA_CHEST, TOLD.pearl, 'tilePearl') },

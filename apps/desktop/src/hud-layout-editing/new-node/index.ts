@@ -12,6 +12,7 @@ export { newFilling } from './new-filling';
 export { newGrid } from './new-grid';
 export { newHints } from './new-hints';
 export { newListRepeat } from './new-list-repeat';
+export { newMap } from './new-map';
 export { newOverlap } from './new-overlap';
 export { newRepeat } from './new-repeat';
 export { newRing } from './new-ring';

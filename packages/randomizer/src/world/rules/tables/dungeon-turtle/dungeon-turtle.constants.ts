@@ -2,7 +2,7 @@
 import { ITEM } from '../../../item-ids';
 import { REGION } from '../../../region-ids.constants';
 import {
-  allOf, always, anyOf, canReach, either, hasAnyItem, hasItem, hasKeys, placedAt, placedIn,
+  allOf, always, anyOf, canReach, either, hasAnyItem, hasBigKey, hasItem, hasKeys, placedAt, placedIn,
 } from '../../combinators';
 import {
   arrows, bombs, canBombOrBonk, hasBeamSword, kill,
@@ -45,7 +45,7 @@ const TURTLE_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'location', target: 'check-225', mode: 'set',
-    rule: allOf(hasItem(ITEM.bigKeyTurtleRock), anyOf(hasItem(ITEM.caneOfSomaria), hasItem(ITEM.hookshot))),
+    rule: allOf(hasBigKey(ITEM.bigKeyTurtleRock), anyOf(hasItem(ITEM.caneOfSomaria), hasItem(ITEM.hookshot))),
   },
   {
     kind: 'exit', target: 'Turtle Rock (Big Chest) (North)', mode: 'set',
@@ -53,7 +53,7 @@ const TURTLE_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'exit', target: 'Turtle Rock Big Key Door', mode: 'set',
-    rule: allOf(hasItem(ITEM.bigKeyTurtleRock), kill(10), canBombOrBonk),
+    rule: allOf(hasBigKey(ITEM.bigKeyTurtleRock), kill(10), canBombOrBonk),
   },
   {
     kind: 'location', target: 'check-223', mode: 'set',
@@ -72,7 +72,7 @@ const TURTLE_RULES: readonly RuleEntry[] = [
     kind: 'exit', target: 'Turtle Rock (Trinexx)', mode: 'set',
     rule: allOf(
       hasKeys(ITEM.smallKeyTurtleRock, 6),
-      hasItem(ITEM.bigKeyTurtleRock),
+      hasBigKey(ITEM.bigKeyTurtleRock),
       hasItem(ITEM.caneOfSomaria),
     ),
   },

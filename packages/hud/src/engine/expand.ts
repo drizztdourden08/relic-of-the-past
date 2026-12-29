@@ -4,6 +4,7 @@ import { MAX_EXPANDED_NODES, MAX_REPEAT_COUNT } from '../data/expand-limits.cons
 import { resolveValue } from '../data/resolve-value';
 import { rupeePicture } from '../data/rupees';
 import { expandControls } from './expand-controls';
+import { withSuffix } from './expand-controls/with-suffix';
 import { dressNode, enterEntry, enterNode, enterOutlet, enterRepeat, inMenu, startPass } from './menu-pass';
 import { resolveStates } from './resolve-states';
 import type { HudContainer, HudElement, HudNode, HudRepeatSpec, HudSwitchSpec } from '../types/hud-node';
@@ -11,8 +12,6 @@ import type { HudRupeeSpec } from '../types/hud-rupee';
 import type { Value } from '../types/hud-value';
 import type { MeasureContext, Scope } from './engine.type';
 import type { Budget, ExpandState } from './expand.type';
-
-const withIndex = (node: HudNode, index: number): HudNode => ({ ...node, id: `${node.id}#${index}` });
 
 const truthy = (expr: string, scope: Scope): boolean => resolveValue({ from: 'data', expr }, scope) !== 0;
 
@@ -50,7 +49,7 @@ const expandRepeat = (spec: HudRepeatSpec, state: ExpandState): HudNode[] => {
     const item = resolveValue({ from: 'data', expr: itemExpr }, passScope);
     const inner = pass && enterRepeat(pass, spec.child, String(index));
     const expanded = expandNode(spec.child, { ...state, scope: { ...passScope, item }, insideRepeat: true, pass: inner });
-    expanded.forEach((child) => out.push(pass ? child : withIndex(child, index)));
+    expanded.forEach((child) => out.push(pass ? child : withSuffix(child, `#${index}`)));
   }
   return out;
 };

@@ -186,5 +186,7 @@
   "summary.image": "imagem",
   "summary.linear": "linear",
   "summary.radial": "radial",
-  "summary.inset": "interna"
+  "summary.inset": "interna",
+  "toolbar.map": "Mapa",
+  "toolbar.map.hint": "O chão ao redor de Link ou um andar de uma masmorra."
 }

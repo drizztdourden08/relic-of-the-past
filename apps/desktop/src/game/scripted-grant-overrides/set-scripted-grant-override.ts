@@ -9,9 +9,8 @@ import { armCall } from './arm-call';
 
 const setScriptedGrantOverride = (target: ScriptedGrantSurface, newItem: number,
   messageId = -1, fireId = -1): void => {
-  if (target.surface === 'wish-pond') {
-    log.error('[Randomizer] Scripted grant override refused: a wish-pond rung arms with its whole table, '
-      + `never one at a time (pond ${target.pond}, rung ${target.rung})`);
+  if (target.surface === 'wish-pond' || target.surface === 'minigame-item') {
+    log.error(`[Randomizer] Scripted grant override refused: a ${target.surface} arms with its whole table, never one at a time`);
     return;
   }
   if (!isArmableOverrideId(newItem)) {

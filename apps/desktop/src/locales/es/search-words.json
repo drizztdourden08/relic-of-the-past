@@ -223,5 +223,15 @@
   "screen.store.updates": "actualizar, nueva versión, desactualizado, novedades, Updates, update new version outdated",
   "bug-fix": "error, fallo, corregir, arreglo, bug fix {origin} {id}",
   "setting.miscBugFixes": "error, fallo, corregir, arreglo, todos, a la vez, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "error, fallo, corregir, arreglo, todos, a la vez, jugabilidad, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "error, fallo, corregir, arreglo, todos, a la vez, jugabilidad, speedrun, game changing fixes all bundle",
+  "setting.hudMaps": "mapa, plano, Minimap, map dungeon world screen original",
+  "setting.minimap": "mapa, plano, Minimap, map corner radar",
+  "setting.minimapShape": "mapa, plano, Minimap, map round square shape",
+  "setting.minimapCorner": "mapa, plano, Minimap, map corner place position",
+  "setting.minimapSize": "mapa, plano, Minimap, map size large small",
+  "setting.minimapZoom": "mapa, plano, Minimap, map zoom near far room",
+  "setting.minimapStrength": "mapa, plano, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "mapa, plano, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "mapa, plano, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "botones, tamaño, grande, pequeño, button size scale"
 }

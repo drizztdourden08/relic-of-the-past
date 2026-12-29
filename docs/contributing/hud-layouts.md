@@ -97,19 +97,34 @@ same fields. `packages/hud/data/presets/` holds a ready-made example of most of 
 ### Buttons of the controller in use
 
 The `controls` element draws one button per slot, placed the way the controller in use has
-them. One file per controller family in `packages/hud/data/controllers/` says where the face
-buttons and the D-pad stand (`face`, `dpad`) and in which order the other buttons follow
-(`more`). A keyboard lists its rows of keys, and only the keys in use take room.
+them. One file per controller family in `packages/hud/data/controllers/` says how. From top to
+bottom the order is:
+
+1. `top`, the bumpers and triggers in one row, as on a controller seen from the front: those of the left
+   hand at the left end, those of the right hand at the right end. Without one that holds something
+   the row takes no room.
+2. `face`, the face buttons.
+3. `dpad`, the D-pad. With `arrange: "pad"` it stands to the left of the face buttons.
+4. `more`, the sticks, the paddles and the rest.
+
+A keyboard has six rows, from the function keys down to the space bar. `keys` in `keyboard.json` lists each
+row from left to right by the physical key. Only the keys in use are drawn, close together in the order they
+have on the keyboard, and a row without one is not there. The picture shows the player's own letter.
 
 The layout gives the look of one button in `button`, a node of its own. Inside it these
 numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
 `side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
 the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
-which leaves room there for the letters. `pressed` works in a menu.
+which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 on a keyboard, where the
+arrow keys are keys like the others and no D-pad. `fill` says how much of its square the button picture
+fills: 0.75 for most, 1 where the controller file says so.
 
 | Field | What it does |
 |-------|--------------|
 | `box`, `step`, `gap`, `rowGap` | the size of one button and the distances |
+| `rowStep`, `dpadStep` | the distance between keyboard rows, and the distance in the D-pad. Without them `step` counts |
+| `roomy` | takes the places in `roomy` of the controller file, for a layout that lays its items beside the buttons |
+| `roomWidth`, `roomHeight` | the room for all buttons together. When they need more, all are drawn smaller |
 | `arrange` | `stack` puts the D-pad under the face buttons, `pad` puts it to their left |
 | `hide` | which empty buttons disappear: `none`, `more` (the extra ones) or `all` |
 | `only` | draws only some of the groups |
@@ -117,8 +132,65 @@ which leaves room there for the letters. `pressed` works in a menu.
 
 The same element is the play screen's button block and a menu's button map.
 
+The play block has a `scale` for its size as a whole. `button_size` is the setting Button Size in percent, so
+`0.68 * button_size / 100` keeps every distance as it is.
+
 `holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
 word on the action button from Lift to Throw.
+
+### Items on the buttons
+
+A `glyph` draws the button picture of the controller in use, or of the player's own pack, exactly as the
+file is. Majora and Modern draw it large and lay the item on it, a little outward, so that the letter in the
+middle still reads. The item has a dark edge, and item and button each have a soft shadow in `style`, so both
+show on any ground. A `size` of `16 / fill` makes every button 16 wide, whatever the empty rim of its picture.
+
+An item reaches over the edge of its button, so the distances count the button together with its item, a count
+of two digits and the longest action word. `step` and `rowStep` can be formulas with `keys`, because a
+keyboard needs other distances than a pad.
+
+### The D-pad
+
+`{"type": "glyph", "position": "DPAD", "live": true}` draws the whole D-pad of the controller in use, from
+its glyph pack: white at rest, and each held direction in the pack's own red. Majora puts it in
+`dpadGround`, smaller than the group, so the items stand at the ends of the arms and the cross shows between
+them. A keyboard draws nothing there.
+
+A pack names the picture at rest in `dpad`. The four `DPAD_*` pictures show one direction pressed. The app joins
+the D-pad from both, one quarter per arm, so two directions can be red together. A player's pack
+with the four pictures and no `dpad` works too: an arm at rest comes from the picture of the opposite
+direction. `dpad_held` holds the pressed directions as a number: 1 up, 2 down, 4 left, 8 right.
+
+### Maps
+
+A `map` draws the ground Link can walk on, from the map data in `packages/game-data`. With
+`"view": "around"` it is the minimap: Link in the middle, the land moves under him, and `reach` says how many
+cells of 8 pixels fit from side to side. With `"view": "floor"` it is a floor of the dungeon for a menu page.
+The colors are fields: `high`, `mid`, `low` and `step` for the ground, `unseen` for rooms known from the
+dungeon map only, `grid`, `door`, `key`, `bigKey` and `slat` for what is drawn into it, `mark`, `glow` and
+`hero` for the signs and Link. The app gives the element only what the game has shown already, so a layout
+cannot give a secret away.
+
+The settings of the minimap reach a layout as `minimap` (0 off, 1 asked for, 2 the HUD decides),
+`minimap_corner`, `minimap_shape`, `minimap_size`, `minimap_reach`, `minimap_strength` and `minimap_name`.
+`{place_name}` is the place Link is in. The insets of the notices can be formulas, so Majora moves its notices
+up while the minimap stands in their corner.
+
+On a menu page the lists `map-rooms` and `map-floors` hold the rooms of the shown floor and the floors. A room
+knows its place in cells (`map_left`, `map_top`, `map_wide`, `map_tall`), so a layout lays a focusable box over
+each room, and the cursor, the mouse and a finger work as everywhere else. `step-floor`, `show-floor` and
+`step-zoom` turn the page. `mapPresses` of the menu says what the map button does in a dungeon; without it the
+game's own map opens. `map-sign` draws one sign alone, for a list beside the map.
+
+### Hearts and bars from drawings
+
+A `shape` with `"look": "picture"` fills a drawing. `pictures.full` is the full one and `pictures.empty`
+lies under it. `from` and `to` say where the fill starts and ends when the drawing has a margin. The heart
+setting (smooth or original) works on it as on a drawn heart. A frame that follows the mail is a `switch` on
+`armor` over the heart.
+
+A magic bar as wide as ten hearts needs no width of its own. The box of the hearts has the width of ten,
+the box around both has none, and the bar takes `"w": "fill"`.
 
 ### One button with two jobs
 
@@ -127,6 +199,10 @@ way: when the same button is an item button and the thing under the cursor has a
 that works right now, that press runs in its place. `takes_button` is 1 in that moment, so a layout
 can show another button for the page. Majora shows the arrows there, because its rows turn the page
 at their edge. `by_touch` is 1 while the game is played with the buttons on the screen.
+
+With a thing in the hand, an item button puts it on that button, also when the same button confirms.
+A press with `"keeps": true` keeps its job then. Relic uses it on `confirm`: on another place it swaps the
+two, and on the place the thing came from the button takes the thing.
 
 ### Why something is missing
 
@@ -145,6 +221,8 @@ nothing for this:
 - Every other direct child of `screen` keeps its side, grows until its text can be read, and
   moves aside for the touch buttons and the cutout of the phone. One from a lower corner goes to
   the top, because the thumbs are at the bottom.
+- Nothing leaves the screen: a block grows no wider than the screen, one that spans the middle of the lower edge
+  stands above the touch buttons there, and an item beside a touch button at the edge gets smaller, so it never covers the letter.
 - A menu keeps its places. A tap moves the cursor, a second tap does what `confirm` does. An item
   can be dragged to a button, and every hint and every page tab can be tapped.
 
@@ -191,9 +269,15 @@ node draws one. `style.picture` stretches a drawing between corners that keep th
 `cut` trims the background and the texture to that drawing. `style.texture` repeats a drawing
 over the box, with a size, an opacity and a way to mix.
 
-Drawings that ship with the app are SVG files in `apps/desktop/public/hud-art/<layout>/`, listed
+Drawings that ship with the app are files in `apps/desktop/public/hud-art/<layout>/`, listed
 with their size and corner widths in `packages/hud/data/art.json`. A layout names one as
 `art/<layout>/<name>`, in a picture field too. Only drawings made for this project go there.
+
+- A smooth drawing is an SVG file.
+- Pixel art is a PNG file with a palette and `"ext": "png"` in the list. Save it four times as large as it was drawn,
+  every pixel a block of 4 by 4, and list the size it was drawn in. The app scales it down smoothly. That
+  gives exact pixels at whole sizes and even ones between them. The hearts of Majora are 32 dots wide on
+  a 1080 line screen for this reason.
 
 ### Panels, versions and pages without a tab
 
@@ -206,7 +290,8 @@ list of swords in Compact stands on top of the dock. One with `focus: false` onl
 another panel. `enter` and `exit` say how it moves: `from` is the side of the screen, `distance` how far.
 
 A container inside the menu can have its own `transition` with `enter` and `exit`. It moves when the
-menu opens and closes, so one part can come from the bottom while another comes from the top.
+menu opens and closes, so one part can come from the bottom while another comes from the top. It also
+moves when a `switch` brings it or takes it away: Compact's two docks slide past each other.
 The `when` of a `transition` can read `delta`, how far a thing moved. A row that goes round uses it to
 glide by one place and to jump when an entry changes sides.
 
@@ -218,6 +303,67 @@ picks one and closes the panel. An entry's `versions` says how many the player h
 
 A page with `tab: false` stays out of the row of tabs. The action `page` opens it.
 
+### A cursor that glides
+
+`"follows": "cursor"` puts a part over the thing under the cursor. Its middle stands on the middle of
+that thing, at any place in the menu, and it goes away when nothing is under the cursor. With a
+`transition` of `position` it glides from one thing to the next. Its texts come from `focus.name`,
+`focus_amount` and the others. Relic draws its card of parchment this way: the card is drawn once, on
+top of the whole grid.
+
+### Tabs before and after
+
+`page_index` is the place of the open tab, from 0, `page_count` how many there are, and `page_step` is
+1 or -1, the way the last page change went. A list of `pages` with
+`"where": "index == (page_index + 1) % page_count"` draws only the next tab. The `distance` of an
+`enter` may be a formula: `20 * page_step` lets a title come from the side the player went to.
+
+A list of `pages` with `only` and `"where": "active == 1"` draws something on some pages of a level and
+not on others, in the shell. A `where` cannot read the thing under the cursor. Put such a condition in
+`visible` of the child.
+
+### Turning Link
+
+The action `turn` counts quarter turns in `turned`, 0 to 3. A `hero` with
+`"turn": {"from": "data", "expr": "turned"}` shows Link from that side. He looks at the player again
+each time the menu opens.
+
+### Title letters
+
+The font `title` is the decorated serif of `packages/design/game-text/font/title/`. Its README says how
+to put a font file in place of the serif of the system. Japanese has a Mincho face behind it. A text can be
+`slant`ed, and `letterCase` knows `small-caps`.
+
+### Choices of the player
+
+`menu.choices` holds what the player changes with a button while the menu is open. Each choice has an
+`id` and its `values`, a list of whole numbers:
+
+```json
+"choices": [{ "id": "rows", "values": [2, 1] }]
+```
+
+The first value counts until the player changes it. The action `step-choice` takes the next one, and
+after the last value it starts over:
+
+```json
+{ "on": "trigger-left", "when": "choice_rows == 2", "act": { "do": "step-choice", "choice": "rows" }, "hint": "..." }
+```
+
+- Every formula of the menu, its pages and its panels reads the value as `choice_` and the id. A `-` in
+  the id becomes `_`. The quick menu and the play screen cannot read it.
+- A part reads it through an input. An input of the kind `expression` takes `"choice_rows"`, one of
+  the kind `value` takes `{"from": "data", "expr": "choice_rows"}`.
+- Two presses on one button, each with its own `when`, give a hint that names what the button brings.
+- On a controller every shoulder button and trigger can be an item button too, and then a press of the
+  layout wins over putting an item there. `trigger_left_free` and `trigger_right_free` are 1 while that
+  trigger is there and is no item button. With it in the `when`, the press takes nothing away and its hint
+  hides too. Most controllers have an item on each trigger, so offer such a choice in a panel as well.
+  Compact does, below Save and quit.
+- When the choice puts another list on screen, the cursor stays on the same entry of the same list.
+- The value is kept in the profile beside the order of the lists (`hudMenuOrder`), by its id. A copy of
+  a layout therefore starts with the same choice. A kept value that is not in `values` is ignored.
+
 ### Lists that go round
 
 A container with `scroll: "round-x"` or `"round-y"` keeps the entry under the cursor in the
@@ -225,7 +371,8 @@ middle, and the first entry follows the last. A state such as
 `{"if": "focused", "scale": 1.6}` makes that entry larger.
 
 Compact has its dock in two forms. The element `dock-rows` on its page `items` takes `rows`: 2 for two
-rows that show everything, 1 for one row that goes round with the chosen item large in the middle.
+rows that show everything, 1 for one row that goes round with the chosen item large in the middle. It
+reads the choice `rows`, so the player changes it with a free left trigger or in the panel of Save and quit. Write `"2"` or `"1"` there to fix it.
 
 ## Glyph packs
 
@@ -237,6 +384,7 @@ claiming a control exists.
 interface GlyphPack {
   id: string; name: string; builtIn: boolean;
   glyphs: Partial<Record<SdlButtonName | SdlAxisName, GlyphSource>>;
+  dpad?: GlyphSource;
   fallbackPack?: string;
 }
 ```

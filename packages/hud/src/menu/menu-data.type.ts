@@ -17,6 +17,6 @@ interface HudMenuData {
 
 interface HudMenuScope { numbers: Readonly<Record<string, number>>; texts: Readonly<Record<string, string>> }
 
-interface HudWordsReader { language: string; say: (key: string) => string }
+interface HudWordsReader { language: string; say: (key: string) => string; texts?: Readonly<Record<string, string>> }
 
 export type { HudMenuData, HudMenuEntry, HudMenuScope, HudWordsReader };

@@ -32,6 +32,7 @@ interface HudBox {
   animation?: HudAnimation[];
   transition?: HudTransition;
   focus?: HudFocus;
+  follows?: 'cursor';
   states?: HudState[];
 }
 

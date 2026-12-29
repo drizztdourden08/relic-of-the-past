@@ -6,6 +6,7 @@ type HudMenuEvent =
   | { kind: 'press'; on: HudMenuPress; slot?: number }
   | { kind: 'point'; at: string }
   | { kind: 'page'; to: string }
+  | { kind: 'act'; press: HudPress }
   | { kind: 'closed' };
 
 type HudQuickEvent =
@@ -18,7 +19,12 @@ type HudEntryEffect = 'pick' | 'use' | 'refused';
 
 type HudPlainEffect = 'save' | 'save-quit' | 'close';
 
+type HudMapEffect =
+  | { do: 'step-floor' | 'step-zoom'; by: 1 | -1 }
+  | { do: 'show-floor'; floor: string };
+
 type HudMenuEffect =
+  | HudMapEffect
   | { do: 'assign'; list: HudListName; entry: string; slot: number; clear: number[] }
   | { do: 'unassign'; list: HudListName; entry: string; slot: number }
   | { do: 'wear'; list: HudListName; entry: string; on: boolean }
@@ -33,5 +39,5 @@ interface HudQuickStep { state: HudQuickState; effect: HudMenuEffect | null }
 interface HudPressMatch { press: HudPress; level: number }
 
 export type {
-  HudEntryEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
+  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
 };

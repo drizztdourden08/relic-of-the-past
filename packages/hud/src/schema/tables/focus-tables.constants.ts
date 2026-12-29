@@ -22,6 +22,9 @@ const PRESS_TABLE: HudFieldTable<HudPress> = {
   yields: {
     type: 'flag', group: 'buttons', label: { key: 'hud:schema.press.yields' }, note: { key: 'hud:schema.press.yields.note' },
   },
+  keeps: {
+    type: 'flag', group: 'buttons', label: { key: 'hud:schema.press.keeps' }, note: { key: 'hud:schema.press.keeps.note' },
+  },
   hint: {
     type: 'words', group: 'buttons', label: { key: 'hud:schema.press.hint' }, note: { key: 'hud:schema.press.hint.note' },
   },

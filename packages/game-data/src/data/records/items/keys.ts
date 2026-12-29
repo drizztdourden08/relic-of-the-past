@@ -16,6 +16,22 @@ const KEYS_ITEMS: ItemRecord[] = [
       at: '2026-08-26T03:06:52.923Z',
     },
   },
+  {
+    id: 'item-203',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Skeleton Key',
+    spriteId: 'sprite-receipt-small-key',
+    poolClass: 'progression',
+  },
+  {
+    id: 'item-204',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Big Skeleton Key',
+    spriteId: 'sprite-receipt-big-key',
+    poolClass: 'progression',
+  },
 ];
 
 export { KEYS_ITEMS };

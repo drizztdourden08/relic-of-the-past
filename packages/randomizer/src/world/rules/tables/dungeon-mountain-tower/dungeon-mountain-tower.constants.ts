@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys, placedAt,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, hasKeys, placedAt } from '../../combinators';
 import {
   arrows, canActivateCrystalSwitch, hasFireSource, hasMeleeWeapon,
 } from '../../helper-rules';
@@ -24,7 +22,7 @@ const MOUNTAIN_TOWER_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'exit', target: 'Tower of Hera Big Key Door', mode: 'set',
-    rule: allOf(canActivateCrystalSwitch, hasItem(ITEM.bigKeyTowerOfHera)),
+    rule: allOf(canActivateCrystalSwitch, hasBigKey(ITEM.bigKeyTowerOfHera)),
   },
   {
     kind: 'exit', target: 'Tower of Hera Big Key Door', mode: 'add',
@@ -35,7 +33,7 @@ const MOUNTAIN_TOWER_RULES: readonly RuleEntry[] = [
       hasItem(ITEM.caneOfSomaria),
     ),
   },
-  { kind: 'location', target: 'check-139', mode: 'set', rule: hasItem(ITEM.bigKeyTowerOfHera) },
+  { kind: 'location', target: 'check-139', mode: 'set', rule: hasBigKey(ITEM.bigKeyTowerOfHera) },
   { kind: 'location', target: 'check-137', mode: 'set', rule: hasFireSource },
   { kind: 'location', target: 'check-140', mode: 'add', rule: dungeonBossDefeat('dungeon-005') },
   { kind: 'location', target: 'check-141', mode: 'add', rule: dungeonBossDefeat('dungeon-005') },

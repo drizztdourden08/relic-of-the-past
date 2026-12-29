@@ -6,6 +6,8 @@ import type { Toward } from './HudDrawnNode.type';
 
 const FACINGS: Record<NonNullable<HudHeroSpec['facing']>, Facing> = { up: 0, down: 1, left: 2, right: 3 };
 
+const TURN_ORDER: readonly Facing[] = [FACINGS.down, FACINGS.left, FACINGS.up, FACINGS.right];
+
 const BAR_FLOW: Record<Toward, CSSProperties['flexDirection']> = {
   right: 'row', left: 'row-reverse', up: 'column-reverse', down: 'column',
 };
@@ -27,4 +29,4 @@ const KEY_EDGE = 35;
 
 const KEY_INK = 55;
 
-export { BAR_FLOW, CONTROLLER_LINE, FACINGS, FILL_EDGE, IDLE_PAD, KEY_EDGE, KEY_INK, PAD_EDGE };
+export { BAR_FLOW, CONTROLLER_LINE, FACINGS, FILL_EDGE, IDLE_PAD, KEY_EDGE, KEY_INK, PAD_EDGE, TURN_ORDER };

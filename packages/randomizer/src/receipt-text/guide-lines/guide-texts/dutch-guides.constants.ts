@@ -102,6 +102,11 @@ const DUTCH_GUIDES: GuideTexts = {
     ['He he. Dank je. Weet je, de magie van monsters laat het regenen in het moeras.'],
     ['Het teken op de grond daar toont welke magie de regen kan stoppen.'],
   ],
+  gossipSwampSecret: [
+    ['He he. Dank je. Weet je, de magie van monsters laat het regenen in het moeras.'],
+    ['Er is daar een teken op de grond, maar het is weggesleten. De juiste magie moet je zelf vinden.'],
+  ],
+  gossipSwampOpen: [['He he. Dank je. Het regent niet meer in het moeras. De ruïne daar staat open, zeggen ze.']],
   fortuneTower: [['Abracadabra. De ware Held vindt een schat in de toren op de berg.']],
 };
 
