@@ -166,6 +166,8 @@
   "schema.letter-case.upper": "Nur Großbuchstaben",
   "schema.glyph.press": "Menü-Taste",
   "schema.glyph.press.note": "Zeichnet die Taste, die der Spieler für diese Menü-Aktion eingestellt hat.",
+  "schema.glyph.tap": "was ein Klick tut",
+  "schema.glyph.tap.note": "Die Menü-Aktion, die ein Klick oder Tippen auf das Bild auslöst. Leer: die gezeichnete.",
   "schema.repeat.list": "Liste",
   "schema.repeat.list.note": "Über echte Spieldaten wiederholen, etwa die Gegenstände, statt über eine Zahl.",
   "schema.part.page": "Seitenbereich",

@@ -28,7 +28,6 @@ interface HudMenuDrawing {
   snapshot?: string | null;
   veil?: HudMenuVeil;
   onHover?: (id: string) => void;
-  onPress?: (id: string) => void;
 }
 
 export type { HudHeroFrame, HudHeroSpot, HudMenuDrawing, HudMenuHero };

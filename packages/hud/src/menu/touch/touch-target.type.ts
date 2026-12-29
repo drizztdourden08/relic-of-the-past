@@ -5,7 +5,7 @@ import type { HudMenuPress } from '../../types/hud-interact';
 import type { HudMenu } from '../../types/hud-menu';
 
 type HudTouchTarget =
-  | { kind: 'node'; at: string }
+  | { kind: 'node'; at: string; moves: boolean }
   | { kind: 'slot'; slot: number }
   | { kind: 'press'; on: HudMenuPress }
   | { kind: 'page'; to: string };

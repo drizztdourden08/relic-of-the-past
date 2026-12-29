@@ -70,7 +70,7 @@
   "hud-enhanced-parts.label": "Erweiterte Teile",
   "hud-enhanced-parts.description": "Wähle, welche HUD-Komponenten durch die erweiterte Überlagerung ersetzt werden. Nicht gewählte Teile nutzen weiter die Darstellung des Originalspiels.",
   "hud-style.label": "Stil",
-  "hud-style.description": "Original ist das HUD des Spiels selbst. Modern übergibt HUD und Pausenmenü an die App und fügt das moderne Steuerschema hinzu. Es braucht eine Anzeige mit 16:9 oder breiter.",
+  "hud-style.description": "Original ist das HUD des Spiels selbst. Modern übergibt HUD und Pausenmenü an die App und fügt das moderne Steuerschema hinzu. Es braucht eine Anzeige mit 16:10 oder breiter.",
   "hud-ratio.label": "Seitenverhältnis",
   "hud-ratio.description": "Seitenverhältnis der erweiterten Überlagerung. Anpassen hält es mit dem Spielbereich synchron.",
   "section.hud-main.title": "Haupt-HUD",

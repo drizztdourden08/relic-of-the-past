@@ -25,7 +25,7 @@ interface HudSwitchCase { when: string; node: HudNode }
 interface HudSwitchSpec { type: 'switch'; cases: HudSwitchCase[]; otherwise?: HudNode }
 
 type HudElementSpec =
-  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; pack?: string }
+  | { type: 'glyph'; position?: HudGlyphPosition; slot?: Value; press?: HudMenuPress; tap?: HudMenuPress; pack?: string }
   | { type: 'slot'; index: Value }
   | { type: 'sprite'; file: string | HudDataPicture; box?: { w: number; h: number }; outline?: boolean }
   | { type: 'spacer' }

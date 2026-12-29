@@ -95,7 +95,7 @@ Every title row but the switch describes the reimagined title, so the original o
 
 ## apps/desktop/src/settings-controls/HudStyleControl/HudStyleControl.tsx
 
-- Original and Modern both rebuild the SNES HUD from the active ROM's extracted sprites, so both are locked when none exist. Modern also needs a 16:9 or wider display, because its groups and its host-drawn menu live in the side bands a narrower view does not have. When sprites are missing a notice offers a one-click extract that unlocks every style once it succeeds.
+- Original and Modern both rebuild the SNES HUD from the active ROM's extracted sprites, so both are locked when none exist. Modern also needs a 16:10 or wider display, because its groups and its host-drawn menu live in the side bands a narrower view does not have. When sprites are missing a notice offers a one-click extract that unlocks every style once it succeeds.
 - Availability is checked again on mount, since sprites may have been extracted from the Data Manager.
 - The notice names only the condition the user can act on, one fix at a time: missing sprites is the blocking one (it locks both styles), and the aspect rule is only raised once the sprites are there. When neither applies there is no notice.
 

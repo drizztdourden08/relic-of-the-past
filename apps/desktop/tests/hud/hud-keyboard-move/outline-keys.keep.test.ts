@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, createElement as h } from 'react';
 import { OutlinePanel } from '@app/views/HudLayoutEditor/sub-components/OutlinePanel';
 import { DOC } from './keyboard-move.constants';
+import { NO_PART_ACTIONS } from '../no-part-actions.constants';
 import { installPanelHarness } from './install-panel-harness';
 import { required } from '@rotp/asset-extraction/testing';
 
@@ -26,7 +27,7 @@ const live = (): string => document.querySelector('.hud-outline__live')?.textCon
 const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void = () => {}): void => {
   mount(h(OutlinePanel, {
     doc: DOC, selectedId: null, slotNumbers: [], onSelect: () => {}, onRemove: () => {}, onDrop,
-    parts: { askMake: () => {}, edit: () => {}, unpack: () => {} },
+    parts: NO_PART_ACTIONS,
   }));
 };
 

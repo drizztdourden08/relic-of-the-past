@@ -7,7 +7,7 @@ Facts about `apps/desktop/src/views/HudLayoutEditor/` that the code cannot say o
 
 The editor's static choices.
 `SNES_LINES` is the console's line count; every ratio keeps that height and changes only the width, because the HUD is authored in SNES pixels.
-The ratios are the displays a layout must survive: 16:9 is the tightest a host drawn style runs at, 21:9 is where a corner group drifts furthest, and 4:3 is narrower than a host drawn style allows, on purpose, so single ratio layouts show while authoring.
+The ratios are the displays a layout must survive: 16:10 is the tightest a host drawn style runs at, 21:9 is where a corner group drifts furthest, and 4:3 is narrower than a host drawn style allows, on purpose, so single ratio layouts show while authoring.
 The grounds come from the extraction definitions, not a second list, and from the definitions instead of `SPRITE_MANIFEST`, which is empty in a checkout with no vault records.
 `GROUND_TILE` is one ground block in game pixels.
 `COUNT_STEP`, `ANGLE_STEP` and `MS_STEP` are steps that belong to the property, not the session: a count is whole children, an angle is degrees, and a duration is milliseconds, where a step of 8 would nudge a 200ms fade by 4% at a time.
