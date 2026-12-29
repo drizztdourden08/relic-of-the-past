@@ -11,6 +11,13 @@ import { useCanvasOverlayLoop } from './useCanvasOverlayLoop';
 import { FIRST_PATIENCE, PICTURE_STEPS } from './useShadowCastingLoop.constants';
 import type { LitPace, LitPicture, ShadowLoopParams } from './useShadowCastingLoop.type';
 
+const mayDraw = (isOn: boolean, pace: LitPace, time: number): boolean => {
+  if (!isOn || liveSettingsNow()?.vanillaSafe === true) return false;
+  const isResting = pace.step >= PICTURE_STEPS.length;
+  if (isResting) keepPace(pace, time);
+  return !isResting;
+};
+
 const useShadowCastingLoop = (params: ShadowLoopParams): void => {
   const { status, canvasKey, canvasRef, fxCanvasRef, shadowCanvasRef, shadowCastingRef } = params;
   const litRef = useRef<LitPicture | null>(null);
@@ -36,10 +43,7 @@ const useShadowCastingLoop = (params: ShadowLoopParams): void => {
       const { project } = useLightStudioStore.getState();
       const picture = fxCanvasRef.current;
       const pace = paceRef.current;
-      const isWanted = shadowCastingRef.current && liveSettingsNow()?.vanillaSafe !== true;
-      const isResting = pace.step >= PICTURE_STEPS.length;
-      if (isWanted && isResting) keepPace(pace, time);
-      if (!isWanted || isResting || !project || !picture) {
+      if (!mayDraw(shadowCastingRef.current, pace, time) || !project || !picture) {
         arm('off');
         lit.live.rest();
         fxCanvas.hidden = true;
