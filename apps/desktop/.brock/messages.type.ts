@@ -6545,6 +6545,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.action.show-floor.note': Record<never, never>;
     'hud:schema.action.step-zoom': Record<never, never>;
     'hud:schema.action.step-zoom.note': Record<never, never>;
+    'hud:schema.action.set-pin': Record<never, never>;
+    'hud:schema.action.set-pin.note': Record<never, never>;
+    'hud:schema.action.other-world': Record<never, never>;
+    'hud:schema.action.other-world.note': Record<never, never>;
     'hud:text.floor-name.note': Record<never, never>;
     'hud:variable.map-left.note': Record<never, never>;
     'hud:variable.map-top.note': Record<never, never>;
@@ -6559,6 +6563,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.stairs-down.note': Record<never, never>;
     'hud:variable.map-ready.note': Record<never, never>;
     'hud:variable.world-ready.note': Record<never, never>;
+    'hud:variable.world-cursor.note': Record<never, never>;
+    'hud:variable.other-world.note': Record<never, never>;
     'hud:variable.map-x.note': Record<never, never>;
     'hud:variable.map-y.note': Record<never, never>;
     'hud:variable.map-width.note': Record<never, never>;
