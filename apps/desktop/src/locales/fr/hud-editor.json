@@ -204,6 +204,7 @@
   "font.game": "Dialogue ALttP",
   "font.sans": "Sans-serif de l'interface",
   "font.mono": "Monospace de l'interface",
+  "font.title": "Serif des titres",
   "font-picker.label.size-game": "taille (×{step})",
   "font-picker.label.size": "taille",
   "grid.label": "Grille de {columns} par {rows}. Sélectionner une cellule ne modifie rien",

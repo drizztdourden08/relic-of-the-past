@@ -204,6 +204,7 @@
   "font.game": "Dialogi ALttP",
   "font.sans": "Bezszeryfowa UI",
   "font.mono": "Monospace UI",
+  "font.title": "Szeryfowa tytułów",
   "font-picker.label.size-game": "rozmiar (×{step})",
   "font-picker.label.size": "rozmiar",
   "grid.label": "Siatka {columns} na {rows}. Zaznaczenie komórki niczego nie edytuje",

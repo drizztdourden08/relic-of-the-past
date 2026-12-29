@@ -70,6 +70,12 @@ const ACTION_TABLE: HudActionTable = {
     },
   },
   choose: { label: { key: 'hud:schema.action.choose' }, note: { key: 'hud:schema.action.choose.note' }, fields: {} },
+  turn: {
+    label: { key: 'hud:schema.action.turn' }, note: { key: 'hud:schema.action.turn.note' },
+    fields: {
+      by: { type: 'step', group: 'buttons', required: true, default: 1, label: { key: 'hud:schema.action.by' } },
+    },
+  },
   save: {
     label: { key: 'hud:schema.action.save' },
     fields: { close: { type: 'flag', group: 'buttons', label: { key: 'hud:schema.action.save-close' } } },

@@ -12,6 +12,7 @@ import { pick } from './pick';
 import { place } from './place';
 import { stay } from './stay';
 import { stepSort } from './step-sort';
+import { turn } from './turn';
 import { unassign } from './unassign';
 import { use } from './use';
 import { wear } from './wear';
@@ -48,6 +49,7 @@ const HANDLERS: Handlers = {
   'close-panel': ({ panel }, { moment }) => stay(closePanel(moment, panel)),
   'step-panel': ({ by }, { moment }) => stay(stepPanel(moment, by)),
   choose: (_action, { moment }) => choose(moment),
+  turn: ({ by }, { moment }) => turn(moment, by),
   save: plain,
   'save-quit': plain,
   options: ({ to }, { moment }) => ({ state: moment.state, effect: { do: 'options', to } }),

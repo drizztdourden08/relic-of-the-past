@@ -204,6 +204,7 @@
   "font.game": "ALttP-dialog",
   "font.sans": "UI-sans",
   "font.mono": "UI-mono",
+  "font.title": "Titelserif",
   "font-picker.label.size-game": "storlek (×{step})",
   "font-picker.label.size": "storlek",
   "grid.label": "Rutnät {columns} gånger {rows}. Att välja en cell redigerar ingenting",

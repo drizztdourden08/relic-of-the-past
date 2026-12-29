@@ -204,6 +204,7 @@
   "font.game": "ALttP会話",
   "font.sans": "UIサンセリフ",
   "font.mono": "UI等幅",
+  "font.title": "見出しの明朝体",
   "font-picker.label.size-game": "サイズ（×{step}）",
   "font-picker.label.size": "サイズ",
   "grid.label": "{columns}×{rows}のグリッド。セルを選んでも何も編集されません",

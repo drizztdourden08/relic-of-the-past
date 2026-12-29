@@ -204,6 +204,7 @@
   "font.game": "ALttP-dialoog",
   "font.sans": "UI schreefloos",
   "font.mono": "UI mono",
+  "font.title": "Titelschreef",
   "font-picker.label.size-game": "grootte (×{step})",
   "font-picker.label.size": "grootte",
   "grid.label": "Raster van {columns} bij {rows}. Een cel kiezen bewerkt niets",

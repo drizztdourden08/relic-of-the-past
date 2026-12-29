@@ -204,6 +204,7 @@
   "font.game": "ALttP Dialogue",
   "font.sans": "UI sans",
   "font.mono": "UI mono",
+  "font.title": "Title serif",
   "font-picker.label.size-game": "size (×{step})",
   "font-picker.label.size": "size",
   "grid.label": "{columns} by {rows} grid. Selecting a cell edits nothing",

@@ -5,7 +5,7 @@ const PART_VALUES: Partial<Record<HudElementSpec['type'], readonly string[]>> = 
   bar: ['value', 'max', 'segments', 'gap'],
   controller: ['width'],
   glyph: ['slot'],
-  hero: ['zoom'],
+  hero: ['zoom', 'turn'],
   link: ['width', 'dot', 'slot'],
   slot: ['index'],
   snapshot: ['dim'],

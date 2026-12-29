@@ -20,6 +20,8 @@ interface HudMenuState extends HudArrangement {
   picked: HudPicked | null;
   panels: readonly HudOpenPanel[];
   panel: string | null;
+  pageStep?: 1 | -1;
+  turned?: number;
 }
 
 interface HudQuickState { open: boolean; entry: string | null; list?: HudListName | null }

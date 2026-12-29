@@ -4918,6 +4918,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:font.game': Record<never, never>;
     'hud-editor:font.sans': Record<never, never>;
     'hud-editor:font.mono': Record<never, never>;
+    'hud-editor:font.title': Record<never, never>;
     'hud-editor:font-picker.label.size-game': { step: string | number };
     'hud-editor:font-picker.label.size': Record<never, never>;
     'hud-editor:grid.label': { columns: string | number; rows: string | number };
@@ -5749,6 +5750,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.press.act': Record<never, never>;
     'hud:schema.press.when': Record<never, never>;
     'hud:schema.press.when.note': Record<never, never>;
+    'hud:schema.press.keeps': Record<never, never>;
+    'hud:schema.press.keeps.note': Record<never, never>;
     'hud:schema.press.yields': Record<never, never>;
     'hud:schema.press.yields.note': Record<never, never>;
     'hud:schema.press.hint': Record<never, never>;
@@ -6020,6 +6023,19 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.bar.gap': Record<never, never>;
     'hud:schema.sprite.outline': Record<never, never>;
     'hud:schema.sprite.outline.note': Record<never, never>;
+    'hud:schema.text.slant': Record<never, never>;
+    'hud:schema.letter-case.small-caps': Record<never, never>;
+    'hud:schema.node.follows': Record<never, never>;
+    'hud:schema.node.follows.note': Record<never, never>;
+    'hud:schema.follows.cursor': Record<never, never>;
+    'hud:schema.hero.turn': Record<never, never>;
+    'hud:schema.hero.turn.note': Record<never, never>;
+    'hud:schema.action.turn': Record<never, never>;
+    'hud:schema.action.turn.note': Record<never, never>;
+    'hud:variable.page-index.note': Record<never, never>;
+    'hud:variable.page-count.note': Record<never, never>;
+    'hud:variable.page-step.note': Record<never, never>;
+    'hud:variable.turned.note': Record<never, never>;
     'hud:schema.text.wrap': Record<never, never>;
     'hud:schema.text.wrap.note': Record<never, never>;
     'hud:schema.text.lines': Record<never, never>;

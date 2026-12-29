@@ -128,6 +128,10 @@ that works right now, that press runs in its place. `takes_button` is 1 in that 
 can show another button for the page. Majora shows the arrows there, because its rows turn the page
 at their edge. `by_touch` is 1 while the game is played with the buttons on the screen.
 
+With a thing in the hand, an item button puts it on that button, also when the same button confirms.
+A press with `"keeps": true` keeps its job then. Relic uses it on `confirm`: on another place it swaps the
+two, and on the place the thing came from the button takes the thing.
+
 ### Why something is missing
 
 `{focus.missing}` says why the thing under the cursor is not there: not found yet, or kept by the
@@ -217,6 +221,37 @@ two boomerangs, the shovel and the flute (`packages/hud/data/versions.json`). Th
 picks one and closes the panel. An entry's `versions` says how many the player has.
 
 A page with `tab: false` stays out of the row of tabs. The action `page` opens it.
+
+### A cursor that glides
+
+`"follows": "cursor"` puts a part over the thing under the cursor. Its middle stands on the middle of
+that thing, at any place in the menu, and it goes away when nothing is under the cursor. With a
+`transition` of `position` it glides from one thing to the next. Its texts come from `focus.name`,
+`focus_amount` and the others. Relic draws its card of parchment this way: the card is drawn once, on
+top of the whole grid.
+
+### Tabs before and after
+
+`page_index` is the place of the open tab, from 0, `page_count` how many there are, and `page_step` is
+1 or -1, the way the last page change went. A list of `pages` with
+`"where": "index == (page_index + 1) % page_count"` draws only the next tab. The `distance` of an
+`enter` may be a formula: `20 * page_step` lets a title come from the side the player went to.
+
+A list of `pages` with `only` and `"where": "active == 1"` draws something on some pages of a level and
+not on others, in the shell. A `where` cannot read the thing under the cursor. Put such a condition in
+`visible` of the child.
+
+### Turning Link
+
+The action `turn` counts quarter turns in `turned`, 0 to 3. A `hero` with
+`"turn": {"from": "data", "expr": "turned"}` shows Link from that side. He looks at the player again
+each time the menu opens.
+
+### Title letters
+
+The font `title` is the decorated serif of `packages/design/game-text/font/title/`. Its README says how
+to put a font file in place of the serif of the system. Japanese has a Mincho face behind it. A text can be
+`slant`ed, and `letterCase` knows `small-caps`.
 
 ### Lists that go round
 

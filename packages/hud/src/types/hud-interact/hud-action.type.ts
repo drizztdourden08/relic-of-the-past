@@ -24,6 +24,7 @@ type HudAction =
   | { do: 'close-panel'; panel?: string }
   | { do: 'step-panel'; by: 1 | -1 }
   | { do: 'choose' }
+  | { do: 'turn'; by: 1 | -1 }
   | { do: 'save'; close?: boolean }
   | { do: 'save-quit' }
   | { do: 'options'; to?: string }
@@ -34,6 +35,7 @@ interface HudPress {
   act: HudAction;
   when?: string;
   yields?: boolean;
+  keeps?: boolean;
   hint?: HudWords;
 }
 

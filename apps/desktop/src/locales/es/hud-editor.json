@@ -204,6 +204,7 @@
   "font.game": "Diálogo de ALttP",
   "font.sans": "Sans de la interfaz",
   "font.mono": "Mono de la interfaz",
+  "font.title": "Serif de títulos",
   "font-picker.label.size-game": "tamaño (×{step})",
   "font-picker.label.size": "tamaño",
   "grid.label": "Cuadrícula de {columns} por {rows}. Seleccionar una celda no edita nada",

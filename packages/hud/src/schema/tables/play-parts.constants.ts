@@ -30,8 +30,12 @@ const TEXT_PART: HudElementTable['text'] = {
     tracking: customField({ key: 'hud-editor:text-content.label.tracking' }),
     letterCase: {
       type: 'choice', group: 'content', label: { key: 'hud:schema.text.letter-case' },
-      choices: [{ value: 'upper', label: { key: 'hud:schema.letter-case.upper' } }],
+      choices: [
+        { value: 'upper', label: { key: 'hud:schema.letter-case.upper' } },
+        { value: 'small-caps', label: { key: 'hud:schema.letter-case.small-caps' } },
+      ],
     },
+    slant: { type: 'flag', group: 'content', label: { key: 'hud:schema.text.slant' } },
     wrap: {
       type: 'flag', group: 'content', label: { key: 'hud:schema.text.wrap' }, note: { key: 'hud:schema.text.wrap.note' },
     },
