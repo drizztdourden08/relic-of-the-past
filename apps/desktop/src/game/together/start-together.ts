@@ -3,6 +3,7 @@ import { wasmGetPlayerPose, wasmSetPlayTogether } from '@rotp/game-core';
 import { createSession, readPose, SHARE_PRESETS } from '@rotp/play-together';
 import type { OtherPlayer, RoomRules } from '@rotp/play-together';
 import { usePlayerNamesStore } from '@app/stores/player-names-store';
+import { isRoundRunning } from '../prepared-round/is-round-running';
 import { createPicture } from './create-picture';
 import { isSharedRoom } from './is-shared-room';
 import { nameSpots } from './name-spots';
@@ -35,7 +36,7 @@ const startTogether = ({ channel, list }: RoomLink, { name, share }: JoinChoice,
     const block = wasmGetPlayerPose();
     const own = block === null ? null : readPose(block);
     show(session.tick(own), own !== null && own.entries.length > 0);
-    progress.tick();
+    if (!isRoundRunning()) progress.tick();
     frame = requestAnimationFrame(loop);
   };
   frame = requestAnimationFrame(loop);

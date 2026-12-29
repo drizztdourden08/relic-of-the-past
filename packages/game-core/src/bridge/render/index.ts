@@ -2,6 +2,7 @@
 export { wasmGetViewportInfo } from './wasm-get-viewport-info';
 export { wasmRebuildPicture } from './wasm-rebuild-picture';
 export { wasmRenderCleanFrame } from './wasm-render-clean-frame';
+export { wasmRenderPieceFrame } from './wasm-render-piece-frame';
 export { wasmSetExtendedAspect } from './wasm-set-extended-aspect';
 export { wasmStreamBareFrame } from './wasm-stream-bare-frame';
 export { wasmStreamCleanFrame } from './wasm-stream-clean-frame';
