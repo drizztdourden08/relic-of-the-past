@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Tutti e quattro gli aiuti, cari e senza cure.",
   "block.tellers.preset.ways": "Solo vie",
   "block.tellers.preset.ways.help": "Solo la via per un oggetto, cinque volte nel seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {non vende niente.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {non vende niente.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Cuori",
+  "block.tellers.pay.item": "Un oggetto che Link mostra e tiene",
+  "block.tellers.shows": "Oggetti da mostrare",
+  "block.tellers.problem.pay": "Spunta che cosa chiedono gli indovini e, se serve, gli oggetti da mostrare."
 }

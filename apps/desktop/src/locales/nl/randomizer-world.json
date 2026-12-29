@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Alle vier soorten hulp, duur en zonder genezing.",
   "block.tellers.preset.ways": "Alleen wegen",
   "block.tellers.preset.ways.help": "Alleen de weg naar een voorwerp, vijf keer in de seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {verkoopt niets.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {verkoopt niets.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Harten",
+  "block.tellers.pay.item": "Een voorwerp dat Link toont en houdt",
+  "block.tellers.shows": "Voorwerpen om te tonen",
+  "block.tellers.problem.pay": "Vink aan wat de waarzeggers vragen, en de voorwerpen om te tonen als dat erbij hoort."
 }

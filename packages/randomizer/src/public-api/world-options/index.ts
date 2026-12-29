@@ -53,7 +53,7 @@ export type { BushRules, SeedBushes } from '../../world/bushes';
 export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export type { SellerTermsView } from '../../world/sellers';
-export { isMajorForTellers, nativePriceOf, priceNow } from '../../world/tellers';
+export { isMajorForTellers, nativePriceOf, priceNow, shownItemIdOf } from '../../world/tellers';
 export type { SeedTellers, Teller, TellerChoice, TellerHelp, TellerOffer, TellerPrice, TellerStay } from '../../world/tellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';

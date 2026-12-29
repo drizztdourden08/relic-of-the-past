@@ -14,6 +14,7 @@
 // brings its own count back.
 #include "game_hooks_internal.h"
 #include "minigames/seed_tables.h"
+#include "pond_toss.h"
 #include "save_bytes.h"
 #include "shop_payment.h"
 #include "teller_visits.h"
@@ -34,7 +35,9 @@ enum {
   kStep_Speaks = 0x22,  // a line was opened; this code runs again once it is closed
 };
 
-enum { kReport_Asked = 0, kReport_Answered = 1, kReport_Ended = 2 };
+enum { kReport_Asked = 0,
+       kReport_Answered = 1,
+       kReport_Ended = 2 };
 
 // Zero ends the list. An area is stored plus one, so area 0 can take part.
 static uint8 g_area_plus_one[kTellers];
@@ -45,8 +48,7 @@ static uint16 g_waited;
 
 static void Report(int what, int value) {
   EM_ASM({
-    if (typeof window !== 'undefined' && window.__onTellerVisit) window.__onTellerVisit($0, $1);
-  }, what, value);
+    if (typeof window !== 'undefined' && window.__onTellerVisit) window.__onTellerVisit($0, $1); }, what, value);
 }
 
 static void ForgetOrder(void) {
@@ -107,29 +109,29 @@ bool GameHook_TellerVisit(int k) {
     return false;
   }
   switch (sprite_ai_state[k]) {
-  case kStep_Waits:
-    FollowOrder(k);
-    break;
-  case kStep_Gazes:
-    sprite_graphics[k] = frame_counter >> 4 & 1;
-    if (!sprite_delay_main[k]) {
+    case kStep_Waits:
+      FollowOrder(k);
+      break;
+    case kStep_Gazes:
+      sprite_graphics[k] = frame_counter >> 4 & 1;
+      if (!sprite_delay_main[k]) {
+        sprite_graphics[k] = 0;
+        sprite_ai_state[k] = kStep_Waits;
+      }
+      break;
+    case kStep_Speaks:
+      sprite_ai_state[k] = kStep_Waits;
+      Report(kReport_Answered, choice_in_multiselect_box);
+      break;
+    default:
       sprite_graphics[k] = 0;
-      sprite_ai_state[k] = kStep_Waits;
-    }
-    break;
-  case kStep_Speaks:
-    sprite_ai_state[k] = kStep_Waits;
-    Report(kReport_Answered, choice_in_multiselect_box);
-    break;
-  default:
-    sprite_graphics[k] = 0;
-    if (Sprite_ShowSolicitedMessage(k, g_greeting) & 0x100) {
-      ForgetOrder();
-      flag_is_link_immobilized = 1;
-      sprite_ai_state[k] = kStep_Waits;
-      Report(kReport_Asked, AreaOutside());
-    }
-    break;
+      if (Sprite_ShowSolicitedMessage(k, g_greeting) & 0x100) {
+        ForgetOrder();
+        flag_is_link_immobilized = 1;
+        sprite_ai_state[k] = kStep_Waits;
+        Report(kReport_Asked, AreaOutside());
+      }
+      break;
   }
   return true;
 }
@@ -167,6 +169,10 @@ int WasmTellerTakes(int currency, int amount) {
   ShopTakePayment((uint8)currency, (uint16)amount);
   return 1;
 }
+
+// A price in items is paid by showing: Link keeps the item. |item| is its receive id (pond_demand_items.c).
+EMSCRIPTEN_KEEPALIVE
+int WasmTellerSees(int item) { return item >= 0 && item < 0x100 && PondItemHeld((uint8)item); }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmGetTellerByte(int at) { return at >= 0 && at < SRM_TELLER_COUNT ? g_ram[SRM_TELLER + at] : 0; }

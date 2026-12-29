@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Les quatre sortes d'aide, chères et sans soin.",
   "block.tellers.preset.ways": "Chemins seulement",
   "block.tellers.preset.ways.help": "Seulement le chemin vers un objet, cinq fois par seed.",
-  "block.tellers.preview": "{place} : {count, plural, =0 {ne vend rien.} other {{help}.}}"
+  "block.tellers.preview": "{place} : {count, plural, =0 {ne vend rien.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Cœurs",
+  "block.tellers.pay.item": "Un objet que Link montre et garde",
+  "block.tellers.shows": "Objets à montrer",
+  "block.tellers.problem.pay": "Coche ce que les diseurs demandent, et les objets à montrer si cela en fait partie."
 }

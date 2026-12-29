@@ -5,6 +5,7 @@ const POLISH_TELLERS: TellerTexts = {
   greeting: ['Widzę, co było i co będzie. Co chcesz wiedzieć?', 'Co chcesz wiedzieć?'],
   help: { reading: 'Wróżba', hint: 'Wskazówka', clear: 'Jasna wskazówka', way: 'Droga' },
   free: 'za darmo',
+  show: 'pokaż: {item}',
   more: 'Coś innego',
   leave: 'Nic',
   needed: ['Coś, czego potrzebujesz, czeka tutaj: {place}.', 'Potrzebujesz tego: {place}.'],

@@ -5,6 +5,7 @@ const SWEDISH_TELLERS: TellerTexts = {
   greeting: ['Jag ser det som var och det som kommer. Vad vill du veta?', 'Vad vill du veta?'],
   help: { reading: 'En spådom', hint: 'En ledtråd', clear: 'Tydlig ledtråd', way: 'Vägen' },
   free: 'gratis',
+  show: 'visa {item}',
   more: 'Något annat',
   leave: 'Inget',
   needed: ['Något du behöver väntar här: {place}.', 'Du behöver det här: {place}.'],

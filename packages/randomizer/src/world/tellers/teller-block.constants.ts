@@ -4,6 +4,7 @@ import { TELLER_COMMON, TELLER_FIELDS } from './teller-fields.constants';
 import { TELLER_PLACES } from './teller-places.constants';
 import { TELLER_PRESETS } from './teller-presets.constants';
 import { tellerPreview } from './teller-preview';
+import { tellerProblem } from './teller-problem';
 import type { SettingBlock } from '../setting-pattern';
 import type { TellerCommon, TellerFields } from './teller.type';
 
@@ -17,6 +18,7 @@ const TELLER_BLOCK: SettingBlock<TellerFields, TellerCommon> = {
   common: TELLER_COMMON,
   presets: TELLER_PRESETS,
   preview: tellerPreview,
+  problem: tellerProblem,
 };
 
 export { TELLER_BLOCK };

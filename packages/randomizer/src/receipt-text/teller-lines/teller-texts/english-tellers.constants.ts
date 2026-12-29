@@ -5,6 +5,7 @@ const ENGLISH_TELLERS: TellerTexts = {
   greeting: ['I see what was and what will be. What do you ask of me?', 'What do you ask of me?'],
   help: { reading: 'A reading', hint: 'A hint', clear: 'A clear hint', way: 'The way' },
   free: 'free',
+  show: 'show {item}',
   more: 'Something else',
   leave: 'Nothing',
   needed: ['Something you need waits in this place: {place}.', 'You need what lies here: {place}.'],

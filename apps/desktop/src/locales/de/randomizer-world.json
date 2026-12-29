@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Alle vier Arten von Hilfe, teuer und ohne Heilung.",
   "block.tellers.preset.ways": "Nur Wege",
   "block.tellers.preset.ways.help": "Nur der Weg zu einem Item, fünfmal im Seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {verkauft nichts.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {verkauft nichts.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Herzen",
+  "block.tellers.pay.item": "Ein Item, das Link zeigt und behält",
+  "block.tellers.shows": "Items zum Zeigen",
+  "block.tellers.problem.pay": "Wähle, was die Wahrsager verlangen, und die Items zum Zeigen, falls das dabei ist."
 }

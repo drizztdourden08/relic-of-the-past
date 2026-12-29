@@ -5,6 +5,7 @@ const FRENCH_TELLERS: TellerTexts = {
   greeting: ['Je vois ce qui fut et ce qui sera. Que veux-tu savoir?', 'Que veux-tu savoir?'],
   help: { reading: 'Une voyance', hint: 'Un indice', clear: 'Un indice clair', way: 'Le chemin' },
   free: 'gratuit',
+  show: 'montre {item}',
   more: 'Autre chose',
   leave: 'Rien',
   needed: ['Une chose dont tu as besoin t\'attend ici: {place}.', 'Il te le faut: {place}.'],

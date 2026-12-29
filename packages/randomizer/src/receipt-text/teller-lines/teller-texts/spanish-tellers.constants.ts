@@ -5,6 +5,7 @@ const SPANISH_TELLERS: TellerTexts = {
   greeting: ['Veo lo que fue y lo que será. ¿Qué quieres saber?', '¿Qué quieres saber?'],
   help: { reading: 'Un presagio', hint: 'Una pista', clear: 'Pista clara', way: 'El camino' },
   free: 'gratis',
+  show: 'muestra {item}',
   more: 'Otra cosa',
   leave: 'Nada',
   needed: ['Algo que necesitas te espera aquí: {place}.', 'Lo necesitas: {place}.'],

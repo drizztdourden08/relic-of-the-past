@@ -6,6 +6,7 @@ interface TellerTexts {
   greeting: Lines;
   help: Readonly<Record<TellerHelp, string>>;
   free: string;
+  show: string;
   more: string;
   leave: string;
   needed: Lines;

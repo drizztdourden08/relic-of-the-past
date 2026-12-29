@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "4つの 助け。 高くて 回復なし。",
   "block.tellers.preset.ways": "道だけ",
   "block.tellers.preset.ways.help": "アイテムへの 道だけ。 シードで 5回。",
-  "block.tellers.preview": "{place}: {count, plural, =0 {なにも 売らない。} other {{help}。}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {なにも 売らない。} other {{help}。}}",
+  "block.tellers.pay.hearts": "ハート",
+  "block.tellers.pay.item": "見せるだけの アイテム",
+  "block.tellers.shows": "見せる アイテム",
+  "block.tellers.problem.pay": "うらない師が ほしがるものを えらんで ください。 見せる アイテムも おねがいします。"
 }

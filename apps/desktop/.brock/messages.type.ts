@@ -8463,7 +8463,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.tellers.pay.rupees': Record<never, never>;
     'randomizer-world:block.tellers.pay.bombs': Record<never, never>;
     'randomizer-world:block.tellers.pay.arrows': Record<never, never>;
+    'randomizer-world:block.tellers.pay.hearts': Record<never, never>;
     'randomizer-world:block.tellers.pay.bottle': Record<never, never>;
+    'randomizer-world:block.tellers.pay.item': Record<never, never>;
+    'randomizer-world:block.tellers.shows': Record<never, never>;
+    'randomizer-world:block.tellers.problem.pay': Record<never, never>;
     'randomizer-world:block.tellers.stock.hint': Record<never, never>;
     'randomizer-world:block.tellers.stock.clear': Record<never, never>;
     'randomizer-world:block.tellers.stock.way': Record<never, never>;

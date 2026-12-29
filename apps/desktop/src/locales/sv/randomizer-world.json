@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Alla fyra sorters hjälp, dyrt och utan läkning.",
   "block.tellers.preset.ways": "Bara vägar",
   "block.tellers.preset.ways.help": "Bara vägen till ett föremål, fem gånger i seeden.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {säljer inget.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {säljer inget.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Hjärtan",
+  "block.tellers.pay.item": "Ett föremål som Link visar och behåller",
+  "block.tellers.shows": "Föremål att visa",
+  "block.tellers.problem.pay": "Kryssa för vad spåmännen vill ha, och föremålen att visa om det ingår."
 }

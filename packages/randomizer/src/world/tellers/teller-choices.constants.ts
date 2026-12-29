@@ -3,6 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ItemId } from '@rotp/game-data';
 import { itemNameText } from '../display-names/item-name-text';
 import { ITEM } from '../item-ids';
+import { UNHELD_ITEMS } from '../pond/holdable-items.constants';
 import { WAY } from '../setting-blocks/setting-words.constants';
 import type { SettingChoice } from '../setting-pattern';
 
@@ -17,7 +18,9 @@ const PAY_CHOICES: readonly SettingChoice[] = [
   { value: 'rupees', label: msg('randomizer-world:block.tellers.pay.rupees') },
   { value: 'bombs', label: msg('randomizer-world:block.tellers.pay.bombs') },
   { value: 'arrows', label: msg('randomizer-world:block.tellers.pay.arrows') },
+  { value: 'hearts', label: msg('randomizer-world:block.tellers.pay.hearts') },
   { value: 'bottle', label: msg('randomizer-world:block.tellers.pay.bottle') },
+  { value: 'item', label: msg('randomizer-world:block.tellers.pay.item') },
 ];
 
 const PICKED_CHOICES: readonly SettingChoice[] = [
@@ -72,6 +75,8 @@ const MAJOR_ITEM_CHOICES: readonly SettingChoice[] = Object.entries(MAJOR_ITEMS)
   value, get label() { return itemNameText(item); },
 }]));
 
+const SHOWN_ITEM_CHOICES = MAJOR_ITEM_CHOICES.filter(({ value }) => MAJOR_ITEMS[value]?.every((item) => !UNHELD_ITEMS.has(item)));
+
 export {
-  HELP_CHOICES, MAJOR_CHOICES, MAJOR_ITEMS, MAJOR_ITEM_CHOICES, PAY_CHOICES, PICKED_CHOICES, STAY_CHOICES, TELLS_CHOICES,
+  HELP_CHOICES, MAJOR_CHOICES, MAJOR_ITEMS, MAJOR_ITEM_CHOICES, PAY_CHOICES, PICKED_CHOICES, SHOWN_ITEM_CHOICES, STAY_CHOICES, TELLS_CHOICES,
 };

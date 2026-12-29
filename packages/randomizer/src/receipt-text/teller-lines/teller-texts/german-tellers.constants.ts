@@ -5,6 +5,7 @@ const GERMAN_TELLERS: TellerTexts = {
   greeting: ['Ich sehe, was war und was sein wird. Was willst du wissen?', 'Was willst du wissen?'],
   help: { reading: 'Weissagung', hint: 'Hinweis', clear: 'Klarer Hinweis', way: 'Der Weg' },
   free: 'gratis',
+  show: '{item} zeigen',
   more: 'Etwas anderes',
   leave: 'Nichts',
   needed: ['Etwas, das du brauchst, wartet an diesem Ort: {place}.', 'Das brauchst du: {place}.'],

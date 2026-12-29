@@ -1,7 +1,9 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { sells } from './sells';
-import { HELP_CHOICES, MAJOR_CHOICES, MAJOR_ITEM_CHOICES, PAY_CHOICES, PICKED_CHOICES, STAY_CHOICES, TELLS_CHOICES } from './teller-choices.constants';
+import {
+  HELP_CHOICES, MAJOR_CHOICES, MAJOR_ITEM_CHOICES, PAY_CHOICES, PICKED_CHOICES, SHOWN_ITEM_CHOICES, STAY_CHOICES, TELLS_CHOICES,
+} from './teller-choices.constants';
 import { PRICE_RANGE, STOCK_RANGE } from './teller-prices.constants';
 import type { FieldValues } from '../setting-pattern';
 import type { TellerCommon, TellerFields } from './teller.type';
@@ -19,6 +21,11 @@ const TELLER_FIELDS: TellerFields = {
   majorWay: { kind: 'range', label: msg('randomizer-world:block.tellers.price.major-way'), ...PRICE_RANGE, start: [200, 400], shown: sells('way') },
   rises: { kind: 'switch', label: msg('randomizer-world:block.tellers.rises'), start: true, shown: isMoreThanReading },
   pays: { kind: 'ticks', label: msg('randomizer-world:block.tellers.pays'), of: PAY_CHOICES, start: ['rupees'], shown: isMoreThanReading },
+  shows: {
+    kind: 'ticks', label: msg('randomizer-world:block.tellers.shows'), of: SHOWN_ITEM_CHOICES,
+    start: SHOWN_ITEM_CHOICES.map(({ value }) => value),
+    shown: (values) => isMoreThanReading(values) && Array.isArray(values.pays) && values.pays.includes('item'),
+  },
   hints: {
     kind: 'number', label: msg('randomizer-world:block.tellers.stock.hint'), ...STOCK_RANGE, start: 0, valueText: stockText, shown: sells('hint'),
   },

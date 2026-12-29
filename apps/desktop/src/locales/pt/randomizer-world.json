@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Os quatro tipos de ajuda, caros e sem cura.",
   "block.tellers.preset.ways": "Só caminhos",
   "block.tellers.preset.ways.help": "Só o caminho para um item, cinco vezes na seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {não vende nada.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {não vende nada.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Corações",
+  "block.tellers.pay.item": "Um item que o Link mostra e guarda",
+  "block.tellers.shows": "Itens a mostrar",
+  "block.tellers.problem.pay": "Marca o que os videntes pedem e, se for o caso, os itens a mostrar."
 }

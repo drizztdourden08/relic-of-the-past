@@ -5,6 +5,7 @@ const ITALIAN_TELLERS: TellerTexts = {
   greeting: ['Vedo ciò che fu e ciò che sarà. Che cosa vuoi sapere?', 'Che cosa vuoi sapere?'],
   help: { reading: 'Una profezia', hint: 'Un indizio', clear: 'Indizio chiaro', way: 'La via' },
   free: 'gratis',
+  show: 'mostra {item}',
   more: 'Altro',
   leave: 'Niente',
   needed: ['Qualcosa che ti serve ti aspetta qui: {place}.', 'Ti serve ciò che è qui: {place}.'],

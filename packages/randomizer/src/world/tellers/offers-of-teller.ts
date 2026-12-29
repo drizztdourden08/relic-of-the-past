@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { drawRange, drawTicked } from '../setting-pattern';
-import { HELP_CHOICES, PAY_CHOICES } from './teller-choices.constants';
+import { HELP_CHOICES, MAJOR_ITEMS, PAY_CHOICES } from './teller-choices.constants';
 import { priceIn } from './price-in';
 import { PRICE_RANGE, READING_PRICES } from './teller-prices.constants';
 import type { Rng } from '../../rng';
@@ -22,12 +22,16 @@ const readingOffer = (rng: Rng): TellerOffer => {
   return { help: 'reading', minor: asked, major: asked, stock: null };
 };
 
+const paysOf = ({ pays, shows }: TellerSetting): readonly TellerPay[] =>
+  PAY_CHOICES.map(({ value }) => value as TellerPay).filter((pay) => pays.includes(pay) && (pay !== 'item' || shows.length > 0));
+
 const offersOfTeller = (rng: Rng, setting: TellerSetting): readonly TellerOffer[] => {
   const ranges = rangesOf(setting);
-  const pays = PAY_CHOICES.map(({ value }) => value as TellerPay).filter((pay) => setting.pays.includes(pay));
+  const pays = paysOf(setting);
+  const shows = setting.shows.flatMap((item) => MAJOR_ITEMS[item]?.slice(0, 1) ?? []);
   const asked = (pay: TellerPay, range: SettingRange) => {
     const price = drawRange(rng, range, PRICE_RANGE.step);
-    return priceIn(rng, pay, setting.rises ? range : [price, price]);
+    return priceIn(rng, { pay, range: setting.rises ? range : [price, price], shows });
   };
   return HELP_CHOICES.map(({ value }) => value as TellerHelp).filter((help) => setting.sells.includes(help)).map((help) => {
     if (help === 'reading') return readingOffer(rng);

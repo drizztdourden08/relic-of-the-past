@@ -556,5 +556,9 @@
   "block.tellers.preset.expensive.help": "Wszystkie cztery rodzaje pomocy, drogo i bez leczenia.",
   "block.tellers.preset.ways": "Tylko drogi",
   "block.tellers.preset.ways.help": "Tylko droga do przedmiotu, pięć razy w seedzie.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {nic nie sprzedaje.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {nic nie sprzedaje.} other {{help}.}}",
+  "block.tellers.pay.hearts": "Serca",
+  "block.tellers.pay.item": "Przedmiot, który Link pokazuje i zachowuje",
+  "block.tellers.shows": "Przedmioty do pokazania",
+  "block.tellers.problem.pay": "Zaznacz, czego chcą wróżbici, a także przedmioty do pokazania, jeśli o nie proszą."
 }

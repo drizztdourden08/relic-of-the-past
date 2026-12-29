@@ -1,11 +1,13 @@
 /* @layer shared-game @kind types */
+import type { ItemId } from '@rotp/game-data';
 import type { ItemKey } from '../item-ids';
 import type { NumberField, PickField, RangeField, SwitchField, TicksField, ValuesOfFields } from '../setting-pattern';
+import type { SettingRange } from '../setting-pattern/setting-field.type';
 import type { ShopBottleContent } from '../shops/shop-price.type';
 
 type TellerHelp = 'reading' | 'hint' | 'clear' | 'way';
 
-type TellerPay = 'rupees' | 'bombs' | 'arrows' | 'bottle';
+type TellerPay = 'rupees' | 'bombs' | 'arrows' | 'hearts' | 'bottle' | 'item';
 
 type TellerChoice = 'next' | 'nearest' | 'by-seed';
 
@@ -19,6 +21,7 @@ type TellerFields = {
   majorWay: RangeField;
   rises: SwitchField;
   pays: TicksField;
+  shows: TicksField;
   hints: NumberField;
   clears: NumberField;
   ways: NumberField;
@@ -41,6 +44,13 @@ interface TellerPrice {
   step: number;
   last: number;
   bottle?: ShopBottleContent;
+  item?: ItemId;
+}
+
+interface TellerAsk {
+  pay: TellerPay;
+  range: SettingRange;
+  shows: readonly ItemId[];
 }
 
 interface TellerOffer {
@@ -66,6 +76,6 @@ interface SeedTellers {
 }
 
 export type {
-  SeedTellers, Teller, TellerChoice, TellerCommon, TellerFields, TellerHelp, TellerOffer, TellerPay, TellerPrice,
+  SeedTellers, Teller, TellerAsk, TellerChoice, TellerCommon, TellerFields, TellerHelp, TellerOffer, TellerPay, TellerPrice,
   TellerSetting, TellerStay,
 };

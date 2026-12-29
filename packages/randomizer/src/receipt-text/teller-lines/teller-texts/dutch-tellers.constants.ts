@@ -5,6 +5,7 @@ const DUTCH_TELLERS: TellerTexts = {
   greeting: ['Ik zie wat was en wat komt. Wat wil je weten?', 'Wat wil je weten?'],
   help: { reading: 'Voorspelling', hint: 'Een hint', clear: 'Duidelijke hint', way: 'De weg' },
   free: 'gratis',
+  show: 'toon {item}',
   more: 'Iets anders',
   leave: 'Niets',
   needed: ['Iets wat je nodig hebt, wacht hier: {place}.', 'Dit heb je nodig: {place}.'],
