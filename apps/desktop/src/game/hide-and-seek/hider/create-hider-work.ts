@@ -1,5 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import { cluesAtStep, createReferee, stepAt, warmthOf } from '@rotp/play-modes';
+import { hidePieces } from '@app/stores/hide-piece-feed';
 import { useHideStore } from '@app/stores/hide-store';
 import { CLUES_EVERY_MS, WARMTH_EVERY_MS } from '../hide-and-seek.constants';
 import type { Keeper } from '../keeper.type';
@@ -15,7 +16,7 @@ const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game'
   const ground = createGroundWatch();
   const referee = createReferee({ found: foundRules });
   const isWall = createWallTest();
-  const sendPiece = createPieceSender(keeper.sendPiece, (piece) => useHideStore.setState({ piece }));
+  const sendPiece = createPieceSender(keeper.sendPiece, hidePieces.set);
   const ways = new Map<string, number>();
   let isSettled = false;
   let cluesAt = -Infinity;

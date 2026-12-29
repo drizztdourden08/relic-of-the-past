@@ -1,8 +1,8 @@
 /* @layer renderer-stores @kind constants */
 import type { HideStore } from './hide-store.type';
 
-const HIDE_ROUND_AT_REST: Pick<HideStore, 'piece' | 'clues' | 'warmth' | 'revealed' | 'fault' | 'putBack' | 'close'> = {
-  piece: null, clues: {}, warmth: 'same', revealed: null, fault: null, putBack: 0, close: 0,
+const HIDE_ROUND_AT_REST: Pick<HideStore, 'clues' | 'warmth' | 'revealed' | 'fault' | 'putBack' | 'close'> = {
+  clues: {}, warmth: 'same', revealed: null, fault: null, putBack: 0, close: 0,
 };
 
 const HIDE_STORE_AT_REST: HideStore = {

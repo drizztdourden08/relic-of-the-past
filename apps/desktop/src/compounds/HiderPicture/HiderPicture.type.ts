@@ -1,8 +1,13 @@
 /* @layer renderer-components @kind types */
 import type { DrawnPiece } from '@rotp/play-modes';
 
+interface PieceFeed {
+  now: () => DrawnPiece | null;
+  subscribe: (listener: () => void) => () => void;
+}
+
 interface HiderPictureProps {
-  piece: DrawnPiece | null;
+  feed: PieceFeed;
   label: string;
 }
 

@@ -1,7 +1,5 @@
 /* @layer renderer-components @kind style */
 .hider-picture {
-  display: grid;
-  place-items: center;
   inline-size: 100%;
   aspect-ratio: 8 / 7;
   overflow: hidden;
@@ -11,14 +9,13 @@
 }
 
 .hider-picture__canvas {
-  max-inline-size: 100%;
-  max-block-size: 100%;
+  display: block;
   inline-size: 100%;
-  aspect-ratio: var(--piece-across) / var(--piece-down);
+  block-size: 100%;
   object-fit: contain;
   image-rendering: pixelated;
 }
 
-.hider-picture[data-empty] .hider-picture__canvas {
-  visibility: hidden;
+.hider-picture__canvas[hidden] {
+  display: none;
 }

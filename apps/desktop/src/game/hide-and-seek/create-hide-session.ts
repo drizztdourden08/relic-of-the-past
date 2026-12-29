@@ -1,26 +1,27 @@
 /* @layer bridge-wasm @kind logic */
 import { gameOfTable, readPiece } from '@rotp/play-modes';
 import type { AskKind, HideNote, HideRules } from '@rotp/play-modes';
+import { hidePieces } from '@app/stores/hide-piece-feed';
 import { HIDE_STORE_AT_REST, useHideStore } from '@app/stores/hide-store';
 import { createKeeper } from './create-keeper';
 import { createRoundPlayer } from './create-round-player';
 import type { HideLink } from './hide-link.type';
-import { TICK_MS } from './hide-and-seek.constants';
+import { ROUND_BYTE, TICK_MS } from './hide-and-seek.constants';
 import { sameMoment } from './same-moment';
 
 const createHideSession = (link: HideLink, me: string) => {
-  const hiderNow = (): string | null => useHideStore.getState().game?.round.hider ?? null;
+  const roundNow = () => useHideStore.getState().game?.round;
 
   const hear = (from: string, note: HideNote): void => {
-    if (from !== hiderNow()) return;
+    if (from !== roundNow()?.hider) return;
     if (note.kind === 'clues') useHideStore.setState({ clues: note.values });
     if (note.kind === 'warmth') useHideStore.setState({ warmth: note.warmth });
     if (note.kind === 'spot') useHideStore.setState({ revealed: note.screen });
   };
   const draw = async (from: string, bytes: Uint8Array): Promise<void> => {
-    if (from !== hiderNow()) return;
+    if (from !== roundNow()?.hider) return;
     const piece = await readPiece(bytes);
-    if (piece !== null) useHideStore.setState({ piece });
+    if (piece !== null && piece.round === ((roundNow()?.number ?? 0) & ROUND_BYTE)) hidePieces.set(piece);
   };
 
   const keeper = createKeeper(link, me, { note: hear, piece: (from, bytes) => { void draw(from, bytes); } });
