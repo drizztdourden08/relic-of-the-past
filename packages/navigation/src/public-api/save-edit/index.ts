@@ -10,3 +10,4 @@ export {
   dungeonsPlan, prizeFieldOf,
 } from '../../save-edit/writers';
 export type { ChecksPlan, DungeonPartField, DungeonPlanMode, PlannedWrite, WritePlan, WriteRefusal } from '../../save-edit/writers';
+export { openWorldBlock } from '../../open-world';

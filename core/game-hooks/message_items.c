@@ -1,10 +1,10 @@
 /* @layer core-game-hooks @kind native */
 // The A button can open a message (a sign, a plaque), and the item button of the same frame then runs an
-// item while the message module already owns the game. Three items switch the module a second time. The
-// original has no check for it: a potion and the prayer come back to submodule 0 of the message module,
-// which does nothing forever, and the mirror picks an entry past the end of the module's table. There is
-// no play to keep, so the item waits and the message is read as usual. An item that would only buzz here
-// (full hearts, no magic missing, no palace to leave) still does.
+// item while the message module already owns the game. Two items switch the module a second time. The
+// original has no check for it: a potion comes back to submodule 0 of the message module, which does
+// nothing forever, and the mirror picks an entry past the end of the module's table. There is no play to
+// keep, so the item waits and the message is read as usual. An item that would only buzz here (full
+// hearts, no magic missing, no palace to leave) still does.
 #include "game_hooks_internal.h"
 
 enum {
@@ -31,8 +31,4 @@ bool GameHook_PotionWaitsForMessage(uint8 content) {
 
 bool GameHook_MirrorWaitsForMessage(void) {
   return MessageIsOpen() && !(player_is_indoors && (uint8)cur_palace_index_x2 == kPalace_None);
-}
-
-bool GameHook_PrayerWaitsForMessage(void) {
-  return MessageIsOpen();
 }

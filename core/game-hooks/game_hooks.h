@@ -915,10 +915,9 @@ void GameHook_NotifyDamageTaken(uint8 damage_amount);
 void GameHook_NotifyItemUsed(uint8 item_id);
 
 // True when an item would switch the module although the A button of this frame opened a message
-// (message_items.c). Call sites: player.c, LinkItem_Bottle, LinkItem_Mirror and LinkItem_Book.
+// (message_items.c). Call sites: player.c, LinkItem_Bottle and LinkItem_Mirror.
 bool GameHook_PotionWaitsForMessage(uint8 content);
 bool GameHook_MirrorWaitsForMessage(void);
-bool GameHook_PrayerWaitsForMessage(void);
 
 // Called for environmental haptic events (falling, landing, chest open, etc.)
 // event_type: 0=fall_into_pit, 1=land_from_ledge, 2=chest_open, 3=bomb_explode,
@@ -1040,6 +1039,9 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 
 // ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
 #include "cut_content.h"
+
+// ─── Open world (open_world*.c): the switches a play mode sets for the whole round ───
+#include "open_world.h"
 #include "area_graphics.h"
 #include "original_quirks.h"
 

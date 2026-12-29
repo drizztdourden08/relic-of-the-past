@@ -2662,7 +2662,7 @@ void Dungeon_LoadRoom() {  // 81873a
 
   for (dung_load_ptr_offs = 0; dung_load_ptr_offs != 0x18C; dung_load_ptr_offs += 4) {
     MovableBlockData m = movable_block_datas[dung_load_ptr_offs >> 2];
-    if (m.room == dungeon_room_index)
+    if (m.room == dungeon_room_index && !GameHook_BlocksStayOut())
       DrawObjects_PushableBlock(m.tilemap, dung_load_ptr_offs);
   }
 
@@ -2719,7 +2719,7 @@ void RoomDraw_DrawAllObjects(const uint8 *level_data) {  // 8188e4
 }
 
 void RoomData_DrawObject_Door(uint16 a) {  // 818916
-  uint8 door_type = a >> 8;
+  uint8 door_type = GameHook_OpenDoorType(a >> 8);
   uint8 position = a >> 4 & 0xf;
 
   switch (a & 3) {
@@ -3647,7 +3647,7 @@ void RoomDraw_SinglePot(const uint16 *src, uint16 *dst, uint16 dsto) {  // 81b39
 }
 
 void RoomDraw_BombableFloor(const uint16 *src, uint16 *dst, uint16 dsto) {  // 81b3e1
-  if (dungeon_room_index == 101 && (dung_savegame_state_bits & 0x1000)) {
+  if (dungeon_room_index == 101 && (dung_savegame_state_bits & 0x1000) || GameHook_FloorsLieOpen()) {
     dung_draw_width_indicator = 0;
     dung_draw_height_indicator = 0;
     Object_Hole(SrcPtr(0x5aa), dst);
@@ -4146,6 +4146,7 @@ void Dungeon_LoadDoorAttribute() {  // 81be17
   }
   Dungeon_LoadSingleDoorTileAttribute();
   ChangeDoorToSwitch();
+  GameHook_PegsLieDown();
   overworld_map_state += 1;
 }
 
@@ -4315,6 +4316,8 @@ void ChangeDoorToSwitch() {  // 81c1ba
 }
 
 void Dungeon_FlipCrystalPegAttribute() {  // 81c22a
+  if (GameHook_PegsLieDown())
+    return;
   for (int i = 0xfff; i >= 0; i--) {
     if ((dung_bg2_attr_table[i] & ~1) == 0x66)
       dung_bg2_attr_table[i] ^= 1;
