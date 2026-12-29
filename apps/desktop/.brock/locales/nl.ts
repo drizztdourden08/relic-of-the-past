@@ -23,6 +23,7 @@ import app_nl_i18n from '../../src/locales/nl/i18n.json';
 import app_nl_input from '../../src/locales/nl/input.json';
 import app_nl_language_editor from '../../src/locales/nl/language-editor.json';
 import app_nl_language_names from '../../src/locales/nl/language-names.json';
+import app_nl_light_studio from '../../src/locales/nl/light-studio.json';
 import app_nl_msu_studio from '../../src/locales/nl/msu-studio.json';
 import app_nl_msu from '../../src/locales/nl/msu.json';
 import app_nl_nav_labels from '../../src/locales/nl/nav-labels.json';
@@ -92,7 +93,6 @@ import app_nl_views_music from '../../src/locales/nl/views-music.json';
 import app_nl_views_navigation from '../../src/locales/nl/views-navigation.json';
 import app_nl_views_player_sprite_studio from '../../src/locales/nl/views-player-sprite-studio.json';
 import app_nl_views_randomizer from '../../src/locales/nl/views-randomizer.json';
-import app_nl_views_shadow_editor from '../../src/locales/nl/views-shadow-editor.json';
 import app_nl_views_simulator from '../../src/locales/nl/views-simulator.json';
 import app_nl_views_sprite_debug from '../../src/locales/nl/views-sprite-debug.json';
 import app_nl_views_sprite_studio from '../../src/locales/nl/views-sprite-studio.json';
@@ -125,6 +125,7 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'input', kind: 'app', messages: app_nl_input },
   { locale: 'nl', namespace: 'language-editor', kind: 'app', messages: app_nl_language_editor },
   { locale: 'nl', namespace: 'language-names', kind: 'app', messages: app_nl_language_names },
+  { locale: 'nl', namespace: 'light-studio', kind: 'app', messages: app_nl_light_studio },
   { locale: 'nl', namespace: 'msu-studio', kind: 'app', messages: app_nl_msu_studio },
   { locale: 'nl', namespace: 'msu', kind: 'app', messages: app_nl_msu },
   { locale: 'nl', namespace: 'nav-labels', kind: 'app', messages: app_nl_nav_labels },
@@ -194,7 +195,6 @@ const layers: readonly Layer[] = [
   { locale: 'nl', namespace: 'views-navigation', kind: 'app', messages: app_nl_views_navigation },
   { locale: 'nl', namespace: 'views-player-sprite-studio', kind: 'app', messages: app_nl_views_player_sprite_studio },
   { locale: 'nl', namespace: 'views-randomizer', kind: 'app', messages: app_nl_views_randomizer },
-  { locale: 'nl', namespace: 'views-shadow-editor', kind: 'app', messages: app_nl_views_shadow_editor },
   { locale: 'nl', namespace: 'views-simulator', kind: 'app', messages: app_nl_views_simulator },
   { locale: 'nl', namespace: 'views-sprite-debug', kind: 'app', messages: app_nl_views_sprite_debug },
   { locale: 'nl', namespace: 'views-sprite-studio', kind: 'app', messages: app_nl_views_sprite_studio },

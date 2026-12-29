@@ -117,6 +117,7 @@ const LIVE_SETTING_KEYS = [
   'inputWhileUnfocused',
   'oppositeDirections',
   'overworldEdgeEffect',
+  'postProcessingShadows',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',
   'hudMode',

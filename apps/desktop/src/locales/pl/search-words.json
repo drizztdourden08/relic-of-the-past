@@ -190,6 +190,7 @@
   "setting.linearFiltering": "filtr, wygładzanie, rozmycie, piksele, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "błyski, migotanie, padaczka, epilepsja, dostępność, zmniejsz, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "krawędź, poświata, odbicie, rozmycie, świat zewnętrzny, szeroki ekran, panoramiczny, szerokość, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "światło, cień, słońce, lampa, okno, noc, deszcz, świt, wieczór, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "zielony, niebieski, czerwony, złoty, srebrny, fioletowy, rupie, pieniądze, kolor, barwa, odcień, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "błysk, lśnienie, migotanie, wyróżnienie, przedmioty, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "ukryj, czarny, tło, dom, jaskinia, wnętrze, ściana, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",

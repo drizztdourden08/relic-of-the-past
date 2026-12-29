@@ -1,6 +1,6 @@
 /* @layer shared-types @kind types */
 interface RacePlaceTokens {
-  joinToken: string;
+  joinToken?: string;
   hostToken?: string;
   token?: string;
 }

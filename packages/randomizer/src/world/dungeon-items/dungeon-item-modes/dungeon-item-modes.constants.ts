@@ -21,10 +21,6 @@ const DEFAULT_DUNGEON_ITEM_SETTING: DungeonItemSetting = {
   map: 'original_dungeon',
 };
 
-const REFUSED_MODES: Readonly<Record<string, string>> = {
-  universal: 'no shared-key currency exists in the core',
-};
-
 const RECORDED_FAMILIES = all('dungeon').flatMap((dungeon) => DUNGEON_ITEM_FAMILIES.flatMap((family) => {
   const item = dungeon.items[family];
   return item === null ? [] : [[item, family] as [ItemKey, DungeonItemFamily]];
@@ -36,5 +32,5 @@ const RING_FAMILIES = Object.values(KEY_RING_OF_DUNGEON)
 const FAMILY_BY_ITEM: ReadonlyMap<ItemKey, DungeonItemFamily> = new Map([...RECORDED_FAMILIES, ...RING_FAMILIES]);
 
 export {
-  DEFAULT_DUNGEON_ITEM_SETTING, DUNGEON_ITEM_FAMILIES, DUNGEON_ITEM_OPTION_KEYS, FAMILY_BY_ITEM, REFUSED_MODES,
+  DEFAULT_DUNGEON_ITEM_SETTING, DUNGEON_ITEM_FAMILIES, DUNGEON_ITEM_OPTION_KEYS, FAMILY_BY_ITEM,
 };

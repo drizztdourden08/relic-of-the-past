@@ -9,6 +9,8 @@
   "role.guest.description": "ホストが決めた内容です。参加する前に見られます。",
   "server.label": "Archipeliaサーバー",
   "server.found": "見つかった、または使ったことがある",
+  "server.search": "ネットワーク内を探す",
+  "server.searching": "探しています",
   "server.typed": "別のアドレス",
   "server.address": "アドレス",
   "server.placeholder": "192.168.1.20:38281",
