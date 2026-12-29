@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind data */
-import { CUT_CONTENT_KEYS } from '@rotp/features';
+import { CUT_CONTENT_KEYS, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { ONLINE_NOTICE_SETTING_KEYS } from './archipelago/online-notice-settings';
 
@@ -142,6 +142,8 @@ const LIVE_SETTING_KEYS = [
   'runTurboAllowed',
   'runCheatsAllowed',
   ...CUT_CONTENT_KEYS,
+  ORIGINAL_QUIRKS_MASTER,
+  ...ORIGINAL_QUIRK_KEYS,
   ...ONLINE_NOTICE_SETTING_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 

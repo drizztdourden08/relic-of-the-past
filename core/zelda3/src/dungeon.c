@@ -8837,7 +8837,7 @@ void Dungeon_LoadCustomTileAttr() {  // 8e942a
 void Link_CheckBunnyStatus() {  // 8ffd22
   if (link_player_handler_state == kPlayerState_RecoilWall) {
     link_player_handler_state =
-      !link_is_bunny_mirror ? kPlayerState_Ground :
+      !(GameHook_OriginalQuirk(kOriginalQuirk_SuperBunny) ? BYTE(BG1HOFS_copy2) : link_is_bunny_mirror) ? kPlayerState_Ground :
       link_item_moon_pearl ? kPlayerState_TempBunny : kPlayerState_PermaBunny;
   }
 }
