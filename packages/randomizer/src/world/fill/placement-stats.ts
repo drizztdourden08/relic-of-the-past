@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { NPC_SCOPE_LOCATIONS, WORLD_ITEM_SCOPE_LOCATIONS } from '../scope-tables';
 import { presentCapacitySpots } from '../capacity/capacity-spots';
+import { isStartSpot } from '../start-of-game';
 import type { LocationKey } from '../location-key';
 import type { PlacementStats } from './placement.type';
 import type { PlacementStatsInput } from './fill.type';
@@ -41,7 +42,7 @@ const placementStatsOf = (input: PlacementStatsInput): PlacementStats => {
     dungeonItems,
     accessibility,
     shops,
-    locationCount: world.locationsByKey.size,
+    locationCount: [...world.locationsByKey.keys()].filter((key) => !isStartSpot(key)).length,
     sphereCount,
   };
 };

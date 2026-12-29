@@ -5752,9 +5752,9 @@ void Uncle_InPassage(int k) {  // 85df19
     Link_ReceiveItem(0, 0);
     sprite_ai_state[k]++;
     sprite_graphics[k] = 1;
-    which_starting_point = 3;
+    which_starting_point = GameHook_StartAfterPassage(3);
     sram_progress_flags |= 1;
-    sram_progress_indicator = 1;
+    sram_progress_indicator = GameHook_StageAfterPassage(1);
     break;
   }
 }

@@ -10,6 +10,7 @@ import type { MinigameWorld } from './minigames/world-part';
 import type { BossSpots } from './boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
 import type { SellerTermsView } from './sellers';
+import type { StartGear } from './start-of-game';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
 import type { AccessibilityMode } from './accessibility/accessibility.type';
@@ -62,6 +63,8 @@ interface WorldOptions {
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];
   accessibility?: AccessibilityMode;
+  openStart?: boolean;
+  startGear?: StartGear;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
   actTokens?: ReadonlySet<ActToken>;
