@@ -1,9 +1,9 @@
 {
   "title": "Escondite",
   "open.note": "Uno se esconde y los demás buscan con una imagen que crece. Tus reglas valen para todos.",
-  "open.no-game": "Primero inicia tu partida. Después podrás jugar aquí con los demás.",
-  "open.no-link": "Jugar con los demás aún no está listo en esta versión.",
   "open.of": "Partida de {name}",
+  "lobby.wait": "El anfitrión abre la próxima partida.",
+  "lobby.again": "Jugar otra vez",
   "tool.open": "Abrir la partida",
   "tool.join": "Unirse",
   "tool.start": "Empezar",

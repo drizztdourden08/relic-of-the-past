@@ -1,0 +1,14 @@
+{
+  "title": "Samen spelen",
+  "note": "Je ziet de anderen in je spel. De host kiest wat jullie delen.",
+  "game-of": "Spel van {name}",
+  "players": "Spelers",
+  "share.label": "Wat jullie delen",
+  "share.everything": "Alles",
+  "share.items": "Voorwerpen",
+  "share.see": "Niets",
+  "share.everything.description": "Voorwerpen, harten, sleutels, deuren, verhaal en rupees tellen voor iedereen.",
+  "share.items.description": "Voorwerpen en harten tellen voor iedereen. Deuren opent ieder zelf.",
+  "share.see.description": "Jullie zien elkaar alleen.",
+  "other-world": "De anderen spelen met andere vindplaatsen. Iedereen heeft dezelfde seed nodig."
+}

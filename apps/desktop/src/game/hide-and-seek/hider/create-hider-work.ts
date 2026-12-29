@@ -2,18 +2,18 @@
 import { cluesAtStep, createReferee, stepAt, warmthOf } from '@rotp/play-modes';
 import { hidePieces } from '@app/stores/hide-piece-feed';
 import { useHideStore } from '@app/stores/hide-store';
-import { CLUES_EVERY_MS, WARMTH_EVERY_MS } from '../hide-and-seek.constants';
+import { CLUES_EVERY_MS, LAST_CHANCE_MS, WARMTH_EVERY_MS } from '../hide-and-seek.constants';
 import type { Keeper } from '../keeper.type';
 import { readSpot } from '../read-spot';
 import { clueValues } from './clue-values';
 import { createGroundWatch } from './create-ground-watch';
 import { createPieceSender } from './create-piece-sender';
-import type { HiderTurn, SeekingNow } from './hider.type';
+import type { HiderTurn, HidingNow, SeekingNow } from './hider.type';
 import { createWallTest } from './wall-test';
 import { wayBetween } from './way-between';
 
-const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game']['rules']) => {
-  const ground = createGroundWatch();
+const createHiderWork = (keeper: Keeper, { rules: { found: foundRules }, round: { number } }: HiderTurn['game']) => {
+  const ground = createGroundWatch(`${keeper.table()?.id ?? ''}:${number}`);
   const referee = createReferee({ found: foundRules });
   const isWall = createWallTest();
   const sendPiece = createPieceSender(keeper.sendPiece, hidePieces.set);
@@ -30,7 +30,7 @@ const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game'
       return seeker === undefined ? [] : [[name, readSpot(seeker)] as const];
     }));
     const { found, close } = referee({ hider, seekers, isWallBetween: (seeker) => isWall(hider, seeker), at });
-    for (const name of found) keeper.ask('found', name);
+    if (keeper.judge === null) for (const name of found) keeper.ask('found', name);
     useHideStore.setState({ close });
   };
 
@@ -52,16 +52,22 @@ const createHiderWork = (keeper: Keeper, { found: foundRules }: HiderTurn['game'
   };
 
   return {
-    hide: ground.look,
+    hide: ({ until }: HidingNow, turn: HiderTurn): void => {
+      ground.look(turn);
+      if (until !== null && until - turn.at < LAST_CHANCE_MS) ground.hideSomewhere(turn);
+      const spot = ground.lastGood();
+      if (spot !== null) keeper.judge?.seal(spot);
+    },
     seek: (round: SeekingNow, turn: HiderTurn): void => {
       if (!isSettled) {
         isSettled = true;
-        ground.settle(turn);
+        ground.settle(turn, keeper.judge !== null);
         return;
       }
       ground.look(turn);
       ground.keepIn(turn);
       judge(round, turn);
+      if (turn.game.rules.hiderMoves !== 'still' && readSpot(turn.pose).place.firm) keeper.judge?.seal(readSpot(turn.pose));
       tellClues(round, turn);
       const { game, at, pose } = turn;
       sendPiece({ game, round, step: stepAt(game.rules, at - round.since) }, readSpot(pose).place.firm);
