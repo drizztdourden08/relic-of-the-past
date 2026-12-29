@@ -6,7 +6,7 @@ import { MARK_EVERY_MS } from '../race-proof.constants';
 
 const makeMark = async (): Promise<void> => {
   const { current } = liveProof;
-  const log = current?.recorder.isStarted() === true ? logSoFar() : null;
+  const log = current?.recorder.isSettled() === true ? logSoFar() : null;
   const mark = log === null ? null : await nextMark(log);
   if (current !== null && mark !== null) current.mark = markText(mark);
 };
