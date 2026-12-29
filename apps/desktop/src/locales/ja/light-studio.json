@@ -141,5 +141,6 @@
   "moodName.day": "晴れた日",
   "moodName.evening": "夕方",
   "moodName.night": "雨の夜",
-  "moodName.dawn": "雨上がりの夜明け"
+  "moodName.dawn": "雨上がりの夜明け",
+  "object.actions": "操作"
 }

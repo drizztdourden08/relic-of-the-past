@@ -141,5 +141,6 @@
   "moodName.day": "Día despejado",
   "moodName.evening": "Última hora de la tarde",
   "moodName.night": "Lluvia y noche",
-  "moodName.dawn": "Amanecer tras la lluvia"
+  "moodName.dawn": "Amanecer tras la lluvia",
+  "object.actions": "Qué hacer con él"
 }

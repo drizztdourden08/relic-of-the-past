@@ -141,5 +141,6 @@
   "moodName.day": "Heldere dag",
   "moodName.evening": "Late middag",
   "moodName.night": "Regen en nacht",
-  "moodName.dawn": "Dageraad na de regen"
+  "moodName.dawn": "Dageraad na de regen",
+  "object.actions": "Wat ermee gebeurt"
 }

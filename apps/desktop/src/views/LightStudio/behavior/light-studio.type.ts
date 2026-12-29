@@ -19,10 +19,6 @@ interface StudioModel {
   mood: ShadowMood | null;
 }
 
-interface StudioProps {
-  model: StudioModel;
-}
-
 interface PickedPart {
   object: ShadowObject;
   part: ShadowPart;
@@ -56,4 +52,4 @@ interface StageInk {
 
 type LampPlace = ObjectLamp & { owner: string | null };
 
-export type { AreaShot, LampPlace, PartHandle, PickedPart, StageInk, StagePoint, StageView, StudioModel, StudioProps };
+export type { AreaShot, LampPlace, PartHandle, PickedPart, StageInk, StagePoint, StageView, StudioModel };

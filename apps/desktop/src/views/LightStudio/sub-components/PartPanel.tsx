@@ -5,12 +5,14 @@ import { SegmentedControl, Select, Stack } from '@drizztdourden08/tessera/primit
 import { changePart } from '@app/light-editing';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
+import { useStudio } from '../behavior/useStudio';
 import { LONGEST_FRONT, PART_MATERIALS, PART_OUTLINES, PART_SHAPES } from '../LightStudio.constants';
 import type { PartPanelProps } from './PartPanel.type';
 import { PartSide } from './PartSide';
 import { SliderRow } from './SliderRow';
 
-const PartPanel = ({ model, picked }: PartPanelProps) => {
+const PartPanel = ({ picked }: PartPanelProps) => {
+  const model = useStudio();
   const t = useT();
   const change = useLightStudioStore((s) => s.change);
   const { object, part } = picked;

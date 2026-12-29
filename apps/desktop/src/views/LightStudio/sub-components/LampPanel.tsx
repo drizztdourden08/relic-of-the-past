@@ -5,10 +5,12 @@ import { changeScreen, screenOf } from '@app/light-editing';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
 import { studioCommands } from '../behavior/studio-commands';
+import { useStudio } from '../behavior/useStudio';
 import { LampFields } from './LampFields';
 import type { LampPanelProps } from './LampPanel.type';
 
-const LampPanel = ({ model, id }: LampPanelProps) => {
+const LampPanel = ({ id }: LampPanelProps) => {
+  const model = useStudio();
   const t = useT();
   const change = useLightStudioStore((s) => s.change);
   const { project, shot } = model;

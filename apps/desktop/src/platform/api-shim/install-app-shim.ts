@@ -5,7 +5,7 @@ import { APP_EVENT_MAP, APP_INVOKE_MAP, APP_SEND_MAP } from '@app/ipc/contract.c
 import { readShippedLight } from './read-shipped-light';
 import { EMPTY_ARRAY_METHODS, SCREEN_EDITOR_STUB, STUB_RETURNS, answerStub } from './api-shim.constants';
 
-const shadowCastingStub = { load: readShippedLight, save: async () => {}, getScreen: () => Promise.resolve(null) };
+const shadowCastingStub = { load: readShippedLight, save: async () => {} };
 
 const installAppShim = (): void => {
   if (detectHost() === 'electron') return;

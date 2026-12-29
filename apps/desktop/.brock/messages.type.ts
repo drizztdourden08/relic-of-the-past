@@ -6843,6 +6843,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'light-studio:moodName.evening': Record<never, never>;
     'light-studio:moodName.night': Record<never, never>;
     'light-studio:moodName.dawn': Record<never, never>;
+    'light-studio:object.actions': Record<never, never>;
     'main:unsaved.message': Record<never, never>;
     'main:unsaved.detail': Record<never, never>;
     'main:unsaved.stay': Record<never, never>;

@@ -141,5 +141,6 @@
   "moodName.day": "Dia claro",
   "moodName.evening": "Fim de tarde",
   "moodName.night": "Chuva e noite",
-  "moodName.dawn": "Amanhecer depois da chuva"
+  "moodName.dawn": "Amanhecer depois da chuva",
+  "object.actions": "O que fazer com ele"
 }

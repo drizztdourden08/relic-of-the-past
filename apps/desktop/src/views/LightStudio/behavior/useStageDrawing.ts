@@ -5,6 +5,7 @@ import type { ShadowRenderer } from '@rotp/game-core';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { drawStageMarks } from './draw-stage-marks';
 import { stageView } from './stage-view';
+import { workLight } from './work-light';
 import type { StageScreen } from './stage-screen.type';
 import type { StudioModel } from './light-studio.type';
 
@@ -16,7 +17,7 @@ const drawLight = (renderer: ShadowRenderer, model: StudioModel, size: { width: 
   renderer.render({
     picture: model.shot.picture, pictureBox: [-view.left, -view.top, width, height],
     view: { left: view.left, top: view.top, width: size.width / view.zoom, height: size.height / view.zoom },
-    mask: null, casts: [], mood: model.mood, time, strength: 1,
+    mask: null, casts: [], mood: workLight(model.mood), time, strength: 1,
   });
 };
 

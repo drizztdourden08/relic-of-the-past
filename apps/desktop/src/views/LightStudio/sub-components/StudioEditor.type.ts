@@ -1,7 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { StudioProps } from '../behavior/light-studio.type';
-
-interface StudioEditorProps extends StudioProps {
+interface StudioEditorProps {
   onReadAgain: () => void;
 }
 

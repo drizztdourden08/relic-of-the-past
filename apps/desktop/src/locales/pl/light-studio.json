@@ -141,5 +141,6 @@
   "moodName.day": "Pogodny dzień",
   "moodName.evening": "Późne popołudnie",
   "moodName.night": "Deszcz i noc",
-  "moodName.dawn": "Świt po deszczu"
+  "moodName.dawn": "Świt po deszczu",
+  "object.actions": "Co z nim zrobić"
 }

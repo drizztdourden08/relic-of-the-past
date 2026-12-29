@@ -141,5 +141,6 @@
   "moodName.day": "Klar dag",
   "moodName.evening": "Sen eftermiddag",
   "moodName.night": "Regn och natt",
-  "moodName.dawn": "Gryning efter regnet"
+  "moodName.dawn": "Gryning efter regnet",
+  "object.actions": "Vad som ska göras"
 }

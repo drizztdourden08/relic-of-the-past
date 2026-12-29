@@ -3,7 +3,7 @@ import type { StagePoint, StageView } from './light-studio.type';
 
 const stageView = {
   fit: (stage: { width: number; height: number }, area: { width: number; height: number }): StageView => {
-    const zoom = Math.max(1, Math.min(stage.width / area.width, stage.height / area.height));
+    const zoom = Math.min(stage.width / area.width, stage.height / area.height);
     return { zoom, left: (area.width - stage.width / zoom) / 2, top: (area.height - stage.height / zoom) / 2 };
   },
   toArea: ({ left, top, zoom }: StageView, { x, y }: StagePoint): StagePoint => ({ x: left + x / zoom, y: top + y / zoom }),

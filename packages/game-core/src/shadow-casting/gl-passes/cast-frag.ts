@@ -33,14 +33,15 @@ void main() {
   float turn = u_sun.y * u_facing.x - u_sun.x * u_facing.y;
   float along = (way.y * u_facing.x - way.x * u_facing.y) / turn;
   float across = (u_sun.x * way.y - u_sun.y * way.x) / turn;
-  float up = at.z - u_foot.z + along * u_sun.z;
+  float step = at.z - u_foot.z;
+  float up = sign(step) * max(0.0, abs(step) - 7.0) + along * u_sun.z;
   vec2 middle = vec2(u_foot.x + across - u_view.x, u_foot.y - up - u_view.y);
   float blur = 0.45 + max(along, 0.0) * 0.05;
   float shade = 0.0;
   for (int i = 0; i < 9; i += 1) shade += covered(middle + TAPS[i] * blur);
   shade *= along < -0.5 ? 0.0 : (1.0 / 9.0) * (1.0 - smoothstep(26.0, 60.0, along));
   float touch = length((at.xy - u_foot.xy) / vec2(u_foot.w * 0.62, u_foot.w * 0.36));
-  float contact = 0.6 * (1.0 - smoothstep(0.35, 1.0, touch)) * (1.0 - smoothstep(1.0, 5.0, abs(at.z - u_foot.z)));
+  float contact = 0.6 * (1.0 - smoothstep(0.35, 1.0, touch)) * (1.0 - smoothstep(1.0, 5.0, max(0.0, abs(step) - 5.0)));
   o_shade = vec4(shade, contact, 0.0, 1.0);
 }
 `;

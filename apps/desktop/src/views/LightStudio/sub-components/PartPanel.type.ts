@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
-import type { PickedPart, StudioProps } from '../behavior/light-studio.type';
+import type { PickedPart } from '../behavior/light-studio.type';
 
-interface PartPanelProps extends StudioProps {
+interface PartPanelProps {
   picked: PickedPart;
 }
 

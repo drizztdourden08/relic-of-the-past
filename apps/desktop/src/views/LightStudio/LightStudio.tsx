@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, EmptyState, Icon } from '@drizztdourden08/tessera/primitives';
 import { loadLightProject } from '@app/light-project';
+import { StudioContext } from './behavior/studio-context';
 import { useAreaShot } from './behavior/useAreaShot';
 import { useStudioModel } from './behavior/useStudioModel';
 import { StudioEditor } from './sub-components/StudioEditor';
@@ -18,7 +19,7 @@ const LightStudio = ({ isGameRunning }: LightStudioProps) => {
   return (
     <Box className="light-studio">
       {model
-        ? <StudioEditor model={model} onReadAgain={readAgain} />
+        ? <StudioContext value={model}><StudioEditor onReadAgain={readAgain} /></StudioContext>
         : <EmptyState size="hero" icon={<Icon name="sun" />} title={t('light-studio:empty.title')} message={t(isGameRunning ? 'light-studio:empty.outside' : 'light-studio:empty.start')} />}
     </Box>
   );

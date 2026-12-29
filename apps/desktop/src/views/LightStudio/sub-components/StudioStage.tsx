@@ -8,9 +8,11 @@ import type { StageScreen } from '../behavior/stage-screen.type';
 import { useStageDrawing } from '../behavior/useStageDrawing';
 import { useStagePointer } from '../behavior/useStagePointer';
 import { useStudioKeys } from '../behavior/useStudioKeys';
+import { useStudio } from '../behavior/useStudio';
 import type { StudioStageProps } from './StudioStage.type';
 
-const StudioStage = ({ model, onSave }: StudioStageProps) => {
+const StudioStage = ({ onSave }: StudioStageProps) => {
+  const model = useStudio();
   const t = useT();
   const boxRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLCanvasElement>(null);

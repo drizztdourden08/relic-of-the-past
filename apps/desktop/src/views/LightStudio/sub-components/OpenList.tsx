@@ -7,10 +7,11 @@ import type { OpenPlace } from '@app/light-editing';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
-import type { StudioProps } from '../behavior/light-studio.type';
 import { rectImage } from '../behavior/object-image';
+import { useStudio } from '../behavior/useStudio';
 
-const OpenList = ({ model }: StudioProps) => {
+const OpenList = () => {
+  const model = useStudio();
   const t = useT();
   const { isOpenShown, toggleOpen, select, setTool } = useLightStageStore();
   const change = useLightStudioStore((s) => s.change);
@@ -32,6 +33,7 @@ const OpenList = ({ model }: StudioProps) => {
             key={place.key}
             name={t('light-studio:open.place', { x: place.x, y: place.y })}
             meta={t('light-studio:open.setUp')}
+            mediaWidth={56}
             media={<PixelThumbnail box={48} fit="contain" image={rectImage(shot, place)} />}
             onClick={() => setUp(place)}
           />

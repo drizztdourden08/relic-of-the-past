@@ -6,12 +6,13 @@ import { Disclosure, Select, Stack } from '@drizztdourden08/tessera/primitives';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
 import { changeMood } from '../behavior/change-mood';
-import type { StudioProps } from '../behavior/light-studio.type';
+import { useStudio } from '../behavior/useStudio';
 import { AIR_SLIDERS, COLOR_SLIDERS, MOOD_NAMES } from './MoodPanel.constants';
 import { ColorRow } from './ColorRow';
 import { SliderRow } from './SliderRow';
 
-const MoodPanel = ({ model }: StudioProps) => {
+const MoodPanel = () => {
+  const model = useStudio();
   const t = useT();
   const text = useText();
   const { change, setMood } = useLightStudioStore.getState();

@@ -6,11 +6,13 @@ import { useLightStageStore } from '@app/stores/light-stage-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
 import { studioCommands } from '../behavior/studio-commands';
+import { useStudio } from '../behavior/useStudio';
 import { ObjectLamps } from './ObjectLamps';
 import { PartPanel } from './PartPanel';
 import type { PartPanelProps } from './PartPanel.type';
 
-const ObjectPanel = ({ model, picked }: PartPanelProps) => {
+const ObjectPanel = ({ picked }: PartPanelProps) => {
+  const model = useStudio();
   const t = useT();
   const change = useLightStudioStore((s) => s.change);
   const { selection, setPart, select, setTool } = useLightStageStore();
@@ -53,6 +55,11 @@ const ObjectPanel = ({ model, picked }: PartPanelProps) => {
             <Button size="sm" variant="secondary" onClick={addPart}>{t('light-studio:object.addPart')}</Button>
             <Button size="sm" variant="ghost" disabled={object.parts.length < 2} onClick={removePart}>{t('light-studio:object.removePart')}</Button>
           </ButtonRow>
+        </Stack>
+      </StudioSection>
+      <PartPanel picked={picked} />
+      <StudioSection title={t('light-studio:object.actions')}>
+        <Stack gap="sm">
           <ButtonRow>
             <Button size="sm" variant="secondary" disabled={!place} onClick={takeOutline}>{t('light-studio:object.takeOutline')}</Button>
             <Button size="sm" variant="ghost" disabled={!object.outline} onClick={() => edit((known) => ({ ...known, outline: null }))}>{t('light-studio:object.dropOutline')}</Button>
@@ -68,7 +75,6 @@ const ObjectPanel = ({ model, picked }: PartPanelProps) => {
           </ButtonRow>
         </Stack>
       </StudioSection>
-      <PartPanel model={model} picked={picked} />
       {object.lamps.length > 0 && <ObjectLamps object={object} onChange={(lamps) => edit((known) => ({ ...known, lamps }), 'lamps')} />}
     </>
   );
