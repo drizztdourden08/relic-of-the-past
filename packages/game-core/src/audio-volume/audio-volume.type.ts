@@ -17,9 +17,14 @@ interface MasterAudioTarget {
   bufferMs: number;
 }
 
+interface MasterTap {
+  game: AudioNode;
+  pack: AudioNode;
+}
+
 interface MasterRoute {
-  tap: AudioNode | null;
+  tap: MasterTap | null;
   keepLocal: boolean;
 }
 
-export type { MasterRoute, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };
+export type { MasterRoute, MasterTap, Sdl2Audio, Sdl2ModuleAudio, MasterAudioTarget };

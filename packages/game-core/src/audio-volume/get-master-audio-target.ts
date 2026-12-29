@@ -10,7 +10,7 @@ const getMasterAudioTarget = (): MasterAudioTarget | null => {
   if (!sdl2) return null;
   if (!volumeState.gainNode) initMasterVolume(volumeState.pendingVolume ?? volumeState.lastRequestedVolume);
   const { audioContext: ctx, scriptProcessorNode } = sdl2;
-  return { ctx, node: volumeState.gainNode ?? ctx.destination, bufferMs: (scriptProcessorNode.bufferSize / ctx.sampleRate) * MS_PER_SECOND };
+  return { ctx, node: volumeState.packGainNode ?? ctx.destination, bufferMs: (scriptProcessorNode.bufferSize / ctx.sampleRate) * MS_PER_SECOND };
 };
 
 export { getMasterAudioTarget };

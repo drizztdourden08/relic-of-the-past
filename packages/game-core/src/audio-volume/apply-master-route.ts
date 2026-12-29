@@ -2,19 +2,25 @@
 import { volumeState } from './volume-state';
 
 const applyMasterRoute = (): void => {
-  const { gainNode, tap, keepLocal, connectedTap, isLocalConnected } = volumeState;
-  if (!gainNode) return;
-  const wantedTap = tap?.context === gainNode.context ? tap : null;
+  const { gainNode, packGainNode, tap, keepLocal, connectedTap, isLocalConnected } = volumeState;
+  if (!gainNode || !packGainNode) return;
+  const { destination } = gainNode.context;
+  const wantedTap = tap?.game.context === gainNode.context ? tap : null;
   const isLocalWanted = keepLocal || wantedTap === null;
 
   if (wantedTap !== connectedTap) {
-    if (wantedTap) gainNode.connect(wantedTap);
-    if (connectedTap) gainNode.disconnect(connectedTap);
+    if (wantedTap) {
+      gainNode.connect(wantedTap.game);
+      packGainNode.connect(wantedTap.pack);
+    }
+    if (connectedTap) {
+      gainNode.disconnect(connectedTap.game);
+      packGainNode.disconnect(connectedTap.pack);
+    }
     volumeState.connectedTap = wantedTap;
   }
   if (isLocalWanted === isLocalConnected) return;
-  if (isLocalWanted) gainNode.connect(gainNode.context.destination);
-  else gainNode.disconnect(gainNode.context.destination);
+  [gainNode, packGainNode].forEach((gain) => (isLocalWanted ? gain.connect(destination) : gain.disconnect(destination)));
   volumeState.isLocalConnected = isLocalWanted;
 };
 

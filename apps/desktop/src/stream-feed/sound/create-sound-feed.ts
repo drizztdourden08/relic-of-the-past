@@ -43,7 +43,7 @@ const createSoundFeed = (deps: SoundFeedDeps): SoundFeed => {
       return undefined;
     }
     if (state.tap && state.tap.context !== target.ctx) release();
-    if (state.tap) return routeMasterOutput({ tap: state.tap.node, keepLocal: state.want.keepLocal });
+    if (state.tap) return routeMasterOutput({ tap: state.tap.inputs, keepLocal: state.want.keepLocal });
     if (state.attaching !== target.ctx) void attach(target).then(sync);
     return undefined;
   };
