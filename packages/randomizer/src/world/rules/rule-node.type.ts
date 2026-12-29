@@ -32,7 +32,7 @@ type DerivedHelperName =
   | 'hasFireSource' | 'canMeltThings' | 'canShootArrows' | 'canUseBombs' | 'canBombOrBonk'
   | 'hasCrystals' | 'canActivateCrystalSwitch' | 'canKillMostThings' | 'canKillStandardStart'
   | 'canGetGoodBee' | 'canRetrieveTablet' | 'canUseMedallion' | 'hasMireMedallion'
-  | 'hasTurtleRockMedallion';
+  | 'hasTurtleRockMedallion' | 'canBuyKeys';
 
 type HelperName = PrimitiveHelperName | DerivedHelperName;
 

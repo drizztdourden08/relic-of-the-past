@@ -13,6 +13,7 @@ import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
 import { clearTelepathicHints } from '../../telepathic-hints';
+import { armUniversalKeys } from '../../universal-keys';
 import { seedLadders } from '../../together/seed-ladders';
 
 const disarmItemBehavior = (): void => {
@@ -28,6 +29,7 @@ const disarmItemBehavior = (): void => {
   armOpenStart();
   armBushes(undefined);
   armStartItems({});
+  armUniversalKeys();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();
