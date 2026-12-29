@@ -741,6 +741,7 @@
                   {
                     "kind": "element",
                     "id": "map-button-item",
+                    "visible": {"from": "data", "expr": "filled == 1"},
                     "style": {
                       "outline": {"width": 0.35, "color": "#0c0a10"},
                       "shadow": [{"x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7}]
@@ -1031,7 +1032,7 @@
             "layout": "grid",
             "columns": ["fill", {"px": 7.6}],
             "rows": [{"px": 12}],
-            "gap": {"x": 1.4},
+            "gap": {"x": 1.2},
             "justifyItems": "end",
             "alignItems": "center",
             "size": {"w": "fill", "h": {"px": 12}},
@@ -1990,6 +1991,7 @@
                   {
                     "kind": "element",
                     "id": "control-item",
+                    "visible": {"from": "data", "expr": "filled == 1"},
                     "style": {
                       "outline": {"width": 0.45, "color": "#0c0a10"},
                       "shadow": [{"x": 0, "y": 0.5, "blur": 1.4, "color": "#000000", "opacity": 0.7}]
@@ -2787,8 +2789,8 @@
             "kind": "element",
             "id": "panel-buttons",
             "element": {"type": "part", "name": "live-buttons", "with": {"align": "center"}},
-            "scale": 0.76,
-            "margin": {"top": 4}
+            "scale": 0.64,
+            "margin": {"top": 5.5, "bottom": -6}
           },
           {"kind": "element", "id": "panel-rule-row-3", "element": {"type": "part", "name": "streamer-rule"}},
           {
@@ -4330,7 +4332,7 @@
               "align": "end",
               "justify": "end",
               "size": {"w": {"px": 29.4}, "h": {"px": 52}},
-              "margin": {"left": 2, "top": 164},
+              "margin": {"left": 3.8, "top": 164},
               "place": {"column": 1, "row": 1},
               "transition": {
                 "properties": ["opacity"],
@@ -4982,7 +4984,7 @@
                       "element": {
                         "type": "part",
                         "name": "item-place",
-                        "with": {"start": "index == 0", "leftEdge": "index % 6 == 0", "rightEdge": "index % 6 == 5"}
+                        "with": {"start": "owned == 1", "leftEdge": "index % 6 == 0", "rightEdge": "index % 6 == 5"}
                       }
                     }
                   }

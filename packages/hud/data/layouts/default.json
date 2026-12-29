@@ -1855,6 +1855,7 @@
                       {
                         "kind": "element",
                         "id": "map-control-item",
+                        "visible": {"from": "data", "expr": "filled == 1"},
                         "style": { "outline": { "width": 0.35, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7 }] },
                         "element": {
                           "type": "slot",
@@ -3001,6 +3002,7 @@
                       {
                         "kind": "element",
                         "id": "control-item",
+                        "visible": {"from": "data", "expr": "filled == 1"},
                         "style": { "outline": { "width": 0.45, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.5, "blur": 1.4, "color": "#000000", "opacity": 0.7 }] },
                         "element": {
                           "type": "slot",

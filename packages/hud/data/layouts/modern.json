@@ -1409,6 +1409,7 @@
                   "type": "slot",
                   "index": "@slot"
                 },
+                "visible": { "from": "data", "expr": "slot_@slot_filled == 1" },
                 "size": {
                   "w": {
                     "px": 16
@@ -1556,6 +1557,7 @@
                   "type": "slot",
                   "index": "@slot"
                 },
+                "visible": { "from": "data", "expr": "slot_@slot_filled == 1" },
                 "size": {
                   "w": {
                     "px": 16
@@ -2386,7 +2388,7 @@
                     "margin": { "left": -5, "top": -5 }, "place": { "column": 1, "row": 1 },
                     "children": [
                   {
-                    "kind": "element", "id": "map-control-item",
+                    "kind": "element", "id": "map-control-item", "visible": { "from": "data", "expr": "filled == 1" },
                     "style": { "outline": { "width": 0.35, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7 }] },
                     "element": { "type": "slot", "index": { "from": "data", "expr": "slot" } },
                     "size": { "w": { "px": 8.889 }, "h": { "px": 8.889 } }, "place": { "column": 2, "row": 2 },
@@ -3150,7 +3152,7 @@
                     "margin": { "left": -5, "top": -5 }, "place": { "column": 1, "row": 1 },
                     "children": [
                   {
-                    "kind": "element", "id": "control-item",
+                    "kind": "element", "id": "control-item", "visible": { "from": "data", "expr": "filled == 1" },
                     "style": { "outline": { "width": 0.45, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.5, "blur": 1.4, "color": "#000000", "opacity": 0.7 }] },
                     "element": { "type": "slot", "index": { "from": "data", "expr": "slot" } },
                     "size": { "w": { "px": 14.222 }, "h": { "px": 14.222 } }, "place": { "column": 2, "row": 2 }
