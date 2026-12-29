@@ -41,6 +41,10 @@ void GameHook_DecodeReceiptTiles(uint8 gfx);
 // the hold-up owns the slot. The draw is false when no memo of |grant| stands for |k|.
 void GameHook_MemoSpriteArt(int k, int grant);
 bool GameHook_DrawSpriteArtFromMemo(int k, int grant, int x_adj, int y_adj);
+// The whole picture of a substituted world sprite: the receipt draw, a capacity upgrade's icon
+// over it, the glint, then its own tiles. While a hold-up owns the slot the sprite keeps the
+// picture of its last frame. False when |grant| is -1 or has no picture to show this frame.
+bool GameHook_DrawSpriteAsGrant(int k, int grant, int x_adj, int y_adj);
 
 // The armed contextual one-shot, consumed, for a seam that shows the line itself
 // (receipt_messages.c); -1 when the gate is down, nothing is armed, or the blob lacks it.
