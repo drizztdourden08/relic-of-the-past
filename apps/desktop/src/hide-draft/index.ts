@@ -1,4 +1,5 @@
 /* @layer renderer-app @kind barrel */
+export { allowedScreens } from './allowed-screens';
 export { clockText } from './clock-text';
 export { HIDE_AND_SEEK_SCREEN } from './hide-draft.constants';
 export { hidingRegions } from './hiding-regions';

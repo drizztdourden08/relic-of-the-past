@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Stack, Toggle, ToggleGroup } from '@drizztdourden08/tessera/primitives';
+import { Stack, TagPicker, Toggle, ToggleGroup } from '@drizztdourden08/tessera/primitives';
 import { ROUND_ITEMS } from '@rotp/navigation';
 import type { PlaceKind } from '@rotp/play-modes';
 import { ITEM_LABEL_KEYS, withPlaceKinds } from '@app/hide-draft';
@@ -25,10 +25,10 @@ const WorldRules = ({ rules, onChange }: RulesFormProps) => {
       <Toggle checked={seekersSeeEachOther} onChange={(on) => onChange({ ...rules, seekersSeeEachOther: on })} label={t('hide-and-seek:rule.see')} />
       <Toggle checked={items === 'all'} onChange={(on) => onChange({ ...rules, items: on ? 'all' : [...ROUND_ITEMS] })} label={t('hide-and-seek:rule.all-items')} />
       {items !== 'all' && (
-        <ToggleGroup
+        <TagPicker<string>
           label={t('hide-and-seek:rule.items')}
           value={[...items]}
-          options={ROUND_ITEMS.map((item) => ({ value: item, label: t(`game-labels:inv.name.${ITEM_LABEL_KEYS[item]}`) }))}
+          groups={[{ id: 'items', options: ROUND_ITEMS.map((item) => ({ value: item, label: t(`game-labels:inv.name.${ITEM_LABEL_KEYS[item]}`) })) }]}
           onChange={(next) => onChange({ ...rules, items: next })}
         />
       )}
