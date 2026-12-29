@@ -1,7 +1,6 @@
 /* @layer shared-game @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
-import { MOST_DRAWN, START_GEAR_CHOICES, START_RUPEES } from './start-gear.constants';
 import { startPreview } from './start-preview';
 import type { SettingBlock } from '../setting-pattern';
 import type { StartCommon, StartFields } from './start-of-game.type';
@@ -32,16 +31,6 @@ const START_BLOCK: SettingBlock<StartFields, StartCommon> = {
       ],
       start: 'anything',
       shown: ({ mode }) => mode === 'open',
-    },
-    items: { kind: 'ticks', label: msg('randomizer-world:block.start.items'), of: START_GEAR_CHOICES, start: [] },
-    more: {
-      kind: 'number', label: msg('randomizer-world:block.start.more'), help: msg('randomizer-world:block.start.more.help'),
-      min: 0, max: MOST_DRAWN, start: 0,
-    },
-    rupees: { kind: 'number', label: msg('randomizer-world:block.start.rupees'), ...START_RUPEES, start: 0 },
-    extra: {
-      kind: 'switch', label: msg('randomizer-world:block.start.extra'), help: msg('randomizer-world:block.start.extra.help'),
-      start: false,
     },
   },
   presets: [

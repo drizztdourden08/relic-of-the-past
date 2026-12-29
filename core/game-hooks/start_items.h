@@ -9,6 +9,13 @@
 bool StartGear_Holds(uint8 item);
 bool StartGear_Give(uint8 item);
 
+// The start items with levels or a shared place, by the id an assigned item has (start_gear_tiers.c).
+bool StartTiers_Holds(uint8 item);
+bool StartTiers_Give(uint8 item);
+
+// The rungs the next pickup of a progressive capacity id climbs (capacity_progressive.c).
+int GameHook_ProgressiveCapacityRungs(uint8 item);
+
 // Credits |item| to its own dungeon with no receipt (dungeon_item_grants.c).
 void DungeonItem_GiveSilently(uint8 item);
 

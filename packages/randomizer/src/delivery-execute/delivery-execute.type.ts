@@ -7,6 +7,8 @@ type GiveItemAction = Extract<DeliveryAction, { type: 'give_item' }>;
 
 type QuietReceiptAction = Extract<DeliveryAction, { type: 'quiet_receipt' }>;
 
+type StartItemAction = Extract<DeliveryAction, { type: 'start_item' }>;
+
 type TriggerNpcCheckAction = Extract<DeliveryAction, { type: 'trigger_npc_check' }>;
 
-export type { ExecuteOutcome, GiveItemAction, QuietReceiptAction, TriggerNpcCheckAction };
+export type { ExecuteOutcome, GiveItemAction, QuietReceiptAction, StartItemAction, TriggerNpcCheckAction };
