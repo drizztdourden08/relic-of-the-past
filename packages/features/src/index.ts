@@ -11,6 +11,7 @@ export { FEATURES } from './feature-registry/features.constants';
 export type { GbaDifference, GbaGroup, GbaStatus } from './gba-difference.type';
 export { GBA_DIFFERENCES } from './gba-differences.constants';
 export { FLYING_TILE_DESIGNS } from './flying-tiles/flying-tile-designs.constants';
+export { flyingTileDesignsOn } from './flying-tiles/flying-tile-designs-on';
 export { FLYING_TILES_DEFAULTS } from './flying-tiles/flying-tiles.constants';
 export type { FlyingTileDesign, FlyingTileDesignId, FlyingTilesLevel, FlyingTilesMode, FlyingTilesSettings } from './flying-tiles/flying-tiles.type';
 export { drawingOf } from './flying-tiles/layout/drawing-of';

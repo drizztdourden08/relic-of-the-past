@@ -1,11 +1,10 @@
 /* @layer renderer-app @kind component */
 import { useMemo } from 'react';
 import { useT, useText } from '@drizztdourden08/brock-react';
-import { Box, SegmentedControl, Text } from '@drizztdourden08/tessera/primitives';
+import { SegmentedControl, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { FLYING_TILES_MODES, FLYING_TILES_MODE_LINES, FLYING_TILES_MODE_NAMES } from './flying-tiles.constants';
 import { KeyedControlRow } from '../KeyedControlRow';
 import type { ControlContext } from '../settings-controls.type';
-import './FlyingTilesRows.css';
 
 const FlyingTilesModeRow = (props: ControlContext) => {
   const { settings, onChange, disabled } = props;
@@ -23,10 +22,10 @@ const FlyingTilesModeRow = (props: ControlContext) => {
     />
   );
   return (
-    <Box className="flying-tiles-rows">
+    <Stack gap="sm">
       <KeyedControlRow settingKey="flyingTilesMode" input={{ kind: 'custom', control, text: text(FLYING_TILES_MODE_NAMES[flyingTilesMode]) }} disabled={disabled} />
-      <Text as="p" variant="caption" className="flying-tiles-rows__line">{text(FLYING_TILES_MODE_LINES[flyingTilesMode])}</Text>
-    </Box>
+      <Text as="p" variant="caption" tone="accent">{text(FLYING_TILES_MODE_LINES[flyingTilesMode])}</Text>
+    </Stack>
   );
 };
 

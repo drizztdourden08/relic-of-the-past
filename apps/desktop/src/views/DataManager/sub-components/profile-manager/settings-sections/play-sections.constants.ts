@@ -2,7 +2,8 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DEFAULT_TURBO_SPEED, formatTurboSpeed } from '@rotp/game-core';
 import { formatDialogSpeed } from '@app/settings-controls/gameplay/format-dialog-speed';
-import { formatFlyingTileDesigns, formatFlyingTilesMode } from '@app/settings-controls/gameplay/format-flying-tiles';
+import { formatFlyingTileDesigns } from '@app/settings-controls/gameplay/format-flying-tile-designs';
+import { formatFlyingTilesMode } from '@app/settings-controls/gameplay/format-flying-tiles-mode';
 import { formatWalkSpeed } from '@app/settings-controls/gameplay/format-walk-speed';
 import { capitalizeSetting } from './capitalize-setting';
 import type { SettingsSection } from './settings-sections.type';

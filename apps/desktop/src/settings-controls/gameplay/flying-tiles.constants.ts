@@ -1,6 +1,7 @@
 /* @layer renderer-app @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
+import { FLYING_TILE_DESIGNS } from '@rotp/features';
 import type { FlyingTileDesignId, FlyingTilesLevel, FlyingTilesMode } from '@rotp/features';
 
 const FLYING_TILE_NAMES: Record<FlyingTileDesignId, Message> = {
@@ -33,6 +34,8 @@ const FLYING_TILE_NAMES: Record<FlyingTileDesignId, Message> = {
   sheikah: msg('settings-gameplay:flying-tile-design.option.sheikah'),
 };
 
+const ALL_FLYING_TILE_DESIGNS: readonly FlyingTileDesignId[] = FLYING_TILE_DESIGNS.map(({ id }) => id);
+
 const FLYING_TILES_MODES: readonly FlyingTilesMode[] = ['vanilla', 'one', 'set', 'random'];
 
 const FLYING_TILES_MODE_NAMES: Record<FlyingTilesMode, Message> = {
@@ -57,4 +60,4 @@ const FLYING_TILES_LEVEL_NAMES: Record<FlyingTilesLevel, Message> = {
   harder: msg('settings-gameplay:flying-tile-design.level.harder'),
 };
 
-export { FLYING_TILES_LEVELS, FLYING_TILES_LEVEL_NAMES, FLYING_TILES_MODES, FLYING_TILES_MODE_LINES, FLYING_TILES_MODE_NAMES, FLYING_TILE_NAMES };
+export { ALL_FLYING_TILE_DESIGNS, FLYING_TILES_LEVELS, FLYING_TILES_LEVEL_NAMES, FLYING_TILES_MODES, FLYING_TILES_MODE_LINES, FLYING_TILES_MODE_NAMES, FLYING_TILE_NAMES };

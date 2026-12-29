@@ -1,7 +1,9 @@
 /* @layer shared-features @kind constants */
-import type { FlyingTilesSettings } from './flying-tiles.type';
+import type { FlyingTilesMode, FlyingTilesSettings } from './flying-tiles.type';
 
 const HOLLOW_MARK = '#';
+
+const DESIGN_MODES: readonly FlyingTilesMode[] = ['one', 'set', 'random'];
 
 const FLYING_TILES_DEFAULTS: FlyingTilesSettings = {
   flyingTilesMode: 'vanilla',
@@ -9,4 +11,4 @@ const FLYING_TILES_DEFAULTS: FlyingTilesSettings = {
   flyingTileSet: ['triforce', 'shield', 'cucco'],
 };
 
-export { FLYING_TILES_DEFAULTS, HOLLOW_MARK };
+export { DESIGN_MODES, FLYING_TILES_DEFAULTS, HOLLOW_MARK };
