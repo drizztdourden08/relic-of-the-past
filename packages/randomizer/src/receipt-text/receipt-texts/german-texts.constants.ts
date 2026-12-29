@@ -18,6 +18,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Das Los kann grausam sein.'],
+    money: ['{item}. Gutes Geld für den Beutel.'],
     progressive: ['{item}: besser als zuvor.'],
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',

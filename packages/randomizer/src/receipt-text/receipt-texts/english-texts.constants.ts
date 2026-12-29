@@ -14,6 +14,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     fromServer: ['The server sent you {item}!'],
     online: ['{player} turned up your {item} over in their world.'],
     junk: ['It is {item}. The pool can be cruel.'],
+    money: ['It is {item}. Good money for your wallet.'],
     progressive: ['Your {item} is better than it was.'],
     sentItem: '{item} sent to {player}!',
     sentAlone: 'Sent to {player}!',

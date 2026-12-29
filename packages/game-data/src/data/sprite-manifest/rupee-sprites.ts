@@ -12,7 +12,7 @@ const RUPEE_SPRITE_DEFINITIONS: readonly SpriteDefinition[] = [
     extract: {
       method: 'palette-swap',
       baseFile: 'receipt-rupee-1',
-      colors: [{ from: GREEN_LIGHT, to: '#b594ff' }, { from: GREEN_DARK, to: '#5273ce' }],
+      colors: [{ from: GREEN_LIGHT, to: '#ffffff' }, { from: GREEN_DARK, to: '#b594ff' }],
     },
   },
   {

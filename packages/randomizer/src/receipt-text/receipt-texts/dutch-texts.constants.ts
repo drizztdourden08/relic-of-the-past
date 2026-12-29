@@ -18,6 +18,7 @@ const DUTCH_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Het lot kan wreed zijn.'],
+    money: ['{item}. Goed geld voor de beurs.'],
     progressive: ['{item}: beter dan eerst.'],
     sentItem: 'Verstuurd naar {player}: {item}!',
     sentAlone: 'Verstuurd naar {player}!',

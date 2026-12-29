@@ -19,6 +19,7 @@ const PORTUGUESE_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. A sorte pode ser cruel.'],
+    money: ['{item}. Um bom dinheiro para a carteira.'],
     progressive: ['{item}: melhor do que antes.'],
     sentItem: 'Enviado para {player}: {item}!',
     sentAlone: 'Enviado para {player}!',

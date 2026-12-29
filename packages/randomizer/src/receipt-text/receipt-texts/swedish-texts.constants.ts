@@ -18,6 +18,7 @@ const SWEDISH_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Lotten kan vara grym.'],
+    money: ['{item}. Bra pengar till pungen.'],
     progressive: ['{item}: bättre än förut.'],
     sentItem: 'Skickat till {player}: {item}!',
     sentAlone: 'Skickat till {player}!',

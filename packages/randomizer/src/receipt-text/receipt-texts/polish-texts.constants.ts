@@ -18,6 +18,7 @@ const POLISH_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Los bywa okrutny.'],
+    money: ['{item}. Ładna suma do sakiewki.'],
     progressive: ['{item}: lepiej niż przedtem.'],
     sentItem: 'Przesyłka dla {player}: {item}!',
     sentAlone: 'Przesyłka dla {player}!',
