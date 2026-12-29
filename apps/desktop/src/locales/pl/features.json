@@ -101,6 +101,8 @@
   "feature.coloredRupees.message": "Pokazuje rupie leżące w świecie jako zwykłe kolorowe klejnoty, osobny kolor dla każdej wartości, zamiast obrazka z kwotą zapisaną obok. Zmienia tylko wygląd, nigdy to, co dostajesz. Domyślnie włączone; nie ma tego w oryginalnej grze, więc wyłącz dla zgodności z oryginałem.",
   "feature.itemSheen.label": "Blask przedmiotów",
   "feature.itemSheen.message": "Sprawia, że przedmioty leżące w świecie co sekundę błyskają w świetle, więc znalezisko na ziemi wyróżnia się na tle otoczenia. Wyłącznie efekt wizualny. Nie ma tego w oryginalnej grze, więc zostaw wyłączone dla zgodności z oryginałem.",
+  "feature.mapMemory.label": "Pamięć mapy",
+  "feature.mapMemory.message": "Zapamiętuje, gdzie byłeś na zewnątrz i co pokazało ci pomieszczenie, na przykład skrzynię, która się pojawiła, albo podłogę, która się zapadła, aby mapy HUD mogły to narysować. Po wyłączeniu te mapy są niedostępne. Nie ma tego w oryginalnej grze, więc wyłącz, aby zachować oryginalne działanie.",
   "feature.showMaxItemsInYellow.label": "Oznacz maksymalne zasoby na żółto",
   "feature.showMaxItemsInYellow.message": "Pokazuje liczniki przedmiotów na żółto, gdy masz maksimum danego przedmiotu. Zmienia tylko kolor HUD i nie wpływa na rozgrywkę.",
   "feature.autoSkipDialog.label": "Automatyczne pomijanie dialogów",

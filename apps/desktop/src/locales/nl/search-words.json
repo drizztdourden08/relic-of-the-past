@@ -144,6 +144,7 @@
   "setting.hudMagicMode": "magie, magiemeter, magiebalk, mana, scherminformatie, interface, statusbalk, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "teller, indeling, positie, bommen, pijlen, sleutels, scherminformatie, interface, statusbalk, rupees, geld, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "klok, tijd, aftellen, superbom, graven, scherminformatie, interface, statusbalk, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "kaart geheugen minikaart kerker bezochte plaatsen geheimen onthouden",
   "setting.dialogBox": "verbeterd, origineel, stijl, uiterlijk, dialoog, tekstvak, bericht, gesprek, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "breedte, aanpassen, dialoog, tekstvak, bericht, gesprek, grootte, groot, klein, schaal, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "knophints, knoppen, hulp, uitleg, legenda, dialoog, tekstvak, bericht, gesprek, Button Prompts, dialog box button prompts controls hints legend guide",

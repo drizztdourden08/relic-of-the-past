@@ -99,6 +99,7 @@ const SETTING_RACE_GROUPS = {
   hudMagicMode: 'hud',
   hudCountLayout: 'hud',
   hudCountdownStyle: 'hud',
+  mapMemory: 'hud',
   showMaxItemsInYellow: 'hud',
   dialogBox: 'hud',
   dialogButtonPrompts: 'hud',

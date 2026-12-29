@@ -101,6 +101,8 @@
   "feature.coloredRupees.message": "Muestra las rupias del mundo como gemas de un solo color, un color por valor, en vez de la imagen con la cantidad escrita al lado. Solo cambia su aspecto, nunca lo que obtienes. Activado por defecto; no está en el juego original, así que desactívalo para igualar el vanilla.",
   "feature.itemSheen.label": "Brillo de objetos",
   "feature.itemSheen.message": "Hace que los objetos del mundo reflejen la luz cada segundo o así, para que lo que hay en el suelo destaque del paisaje. Es solo un efecto visual. No está en el juego original, así que déjalo desactivado para igualar el vanilla.",
+  "feature.mapMemory.label": "Memoria del mapa",
+  "feature.mapMemory.message": "Recuerda dónde has estado en el exterior y lo que una sala te ha mostrado, como un cofre que apareció o un suelo que se rompió, para que los mapas del HUD puedan dibujarlo. Si se desactiva, esos mapas no están disponibles. No está en el juego original, así que déjalo desactivado para el comportamiento original.",
   "feature.showMaxItemsInYellow.label": "Mostrar máximos en amarillo",
   "feature.showMaxItemsInYellow.message": "Muestra en amarillo los contadores de objetos cuando tienes el máximo. Solo cambia el color del HUD y no afecta a la jugabilidad.",
   "feature.autoSkipDialog.label": "Omitir diálogos automáticamente",

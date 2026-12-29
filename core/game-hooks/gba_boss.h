@@ -30,6 +30,9 @@ enum {
 /** The cartridge room id of the arena the player is in, or 0 outside the four arenas. */
 uint8 GbaBoss_ArenaRoom(void);
 
+/** The boss music starts (gba_boss_music.c). */
+void GbaBoss_StartMusic(void);
+
 /** One table of the boss tables asset. An empty block when the asset is absent. */
 MemBlk GbaBoss_Table(int index);
 

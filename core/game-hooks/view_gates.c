@@ -1,5 +1,6 @@
 /* @layer core-game-hooks @kind native */
 #include "game_hooks_internal.h"
+#include "gba_alttp.h"
 
 // ─── Light-Cone Extra-Width Gate ───
 //
@@ -33,6 +34,10 @@ bool GameHook_LightConeSuppressesExtraWidth(void) {
     s_cone_held = live;
     return live;
   }
+  // A way that fades to black leaves the mask behind while nothing is seen, so the next room fades in
+  // at its full width.
+  if (GbaAlttp_RoomChangesInBlack())
+    s_cone_held = false;
   // Held only for the wide view, the one thing that can expose the wrapped mask. Without it this
   // is the plain live test, so a 4:3 (or vertical-only) configuration behaves exactly as before.
   return Wide_Active() && s_cone_held;

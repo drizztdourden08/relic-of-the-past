@@ -1,0 +1,25 @@
+/* @layer renderer-components @kind style */
+.player-names {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.player-names__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.player-names__tag[data-busy='true'] {
+  opacity: 0.5;
+}
+
+.player-names__name {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: var(--c-text);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-shadow: 0 0 var(--size-2) var(--c-nav-marker-shadow), 0 0 var(--size-2) var(--c-nav-marker-shadow);
+}

@@ -205,6 +205,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `hideSpaceBeyondWalls` paints the space past the walls of a house, a cave or the sanctuary black. The core decides per frame (hide_space_beyond_walls.c), so dungeons and the overworld are never touched.
 - `clearOldRoomEnemies` drops the enemies of the room being left when the next room brings other enemy sheets (room_sprite_clear.c), so none is drawn from a sheet that is being replaced. A room change that keeps the sheets is untouched. Non vanilla, off by default.
 - `spriteReplacement` lets the sprite packs of the profile draw their own pictures and room changes. It opens two bits of gate word 4: bit 31 (sprite_replace.c) and bit 30 (room_patch.c). The pack list lives on the profile (`spritePacks`), so this switch turns every pack off at once without losing the list. Non vanilla, off by default.
+- `mapMemory` opens bit 16 of gate word 2 (map_memory.c): the core keeps the outdoor screens walked on and what a room has shown, in save bytes the game never uses. The maps of the HUD read it. Non vanilla, on by default.
 - `coloredRupees` draws a rupee reward lying in the world as the plain coloured gem, not the game's numbered picture. `itemSheen` sweeps a slow glint across a world item's pixels.
 
 ## packages/features/src/settings/haptic-settings.type.ts

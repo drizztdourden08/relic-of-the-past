@@ -20,6 +20,7 @@ interface HudSettings {
   hudCountLayout: 'centered' | 'original';
   hudCountdownStyle: 'pixel' | 'smooth';
   hudStreamerMode: boolean;
+  mapMemory: boolean;
   titleScreen: 'original' | 'reimagined';
   originalTitle: 'us' | 'ja';
   titleMotion: 'still' | 'drifting';

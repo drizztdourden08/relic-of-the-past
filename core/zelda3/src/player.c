@@ -2553,7 +2553,7 @@ void LinkItem_Bottle() {  // 87a15b
   button_mask_b_y &= ~0x40;
   int btidx = link_item_bottle_index - 1;
   uint8 b = link_bottle_info[btidx];
-  if (b == 0)
+  if (b == 0 || GameHook_PotionWaitsForMessage(b))
     return;
   if (b < 3) {
 fail:
@@ -2745,7 +2745,8 @@ void LinkItem_Book() {  // 87a471
     return;
   button_mask_b_y &= ~0x40;
   if (byte_7E02ED) {
-    Link_PerformDesertPrayer();
+    if (!GameHook_PrayerWaitsForMessage())
+      Link_PerformDesertPrayer();
   } else {
     Ancilla_Sfx2_Near(60);
   }
@@ -3030,7 +3031,8 @@ void LinkItem_Mirror() {  // 87a91a
     return;
   }
 
-  DoSwordInteractionWithTiles_Mirror();
+  if (!GameHook_MirrorWaitsForMessage())
+    DoSwordInteractionWithTiles_Mirror();
 }
 
 void DoSwordInteractionWithTiles_Mirror() {  // 87a95c

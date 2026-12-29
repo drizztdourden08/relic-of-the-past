@@ -144,6 +144,7 @@
   "setting.hudMagicMode": "magi, magimätare, magistapel, mana, gränssnitt, statusrad, mätare, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "räknare, placering, position, bomber, pilar, nycklar, gränssnitt, statusrad, mätare, rupier, pengar, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "klocka, tid, nedräkning, superbomb, gräva, gränssnitt, statusrad, mätare, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "karta minne minikarta grotta besökta platser hemligheter",
   "setting.dialogBox": "förbättrad, original, stil, utseende, dialog, textruta, meddelande, samtal, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "bredd, anpassa, dialog, textruta, meddelande, samtal, storlek, stor, liten, skala, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "knapptips, knappar, hjälp, guide, förklaring, dialog, textruta, meddelande, samtal, Button Prompts, dialog box button prompts controls hints legend guide",
