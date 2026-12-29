@@ -17,6 +17,7 @@ const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
   if (!view) return null;
   const { rect, node: { style } } = placed;
   const unit = placed.scale * scale;
+  const { reach = 0, sign = USUAL_SIGN } = spec;
 
   return (
     <HudBox
@@ -27,7 +28,7 @@ const MapArt = ({ spec, placed, surface }: PartProps<'map'>) => {
     >
       <HudMap
         view={view} look={look} follows={spec.view === 'around'}
-        reach={resolveValue(spec.reach ?? 0, dataScope)} sign={resolveValue(spec.sign ?? USUAL_SIGN, dataScope) * unit}
+        reach={resolveValue(reach, dataScope)} sign={resolveValue(sign, dataScope) * unit}
         width={rect.w * scale} height={rect.h * scale}
       />
     </HudBox>
