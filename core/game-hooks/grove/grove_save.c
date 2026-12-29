@@ -3,20 +3,25 @@
 // was played (save_bytes.h, SRM_GROVE_*). Also the Rupees a host hands over.
 #include "grove_internal.h"
 
-enum { kMostRounds = 99 };
+enum {
+  kBestShift = 10,       // above the bits of the seed's items (minigame_lists.c)
+  kMostRounds = 31,
+  kFirstWin = 1 << 15,
+};
 
-int Grove_Best(bool dark) { return g_ram[SRM_GROVE_BEST + dark]; }
+static uint16 *Won(bool dark) { return (uint16 *)(g_ram + SRM_GROVE_WON + dark * 2); }
+
+int Grove_Best(bool dark) { return *Won(dark) >> kBestShift & kMostRounds; }
 
 void Grove_NoteBest(bool dark, int rounds) {
   if (rounds > kMostRounds) rounds = kMostRounds;
-  if (rounds > Grove_Best(dark)) g_ram[SRM_GROVE_BEST + dark] = (uint8)rounds;
+  if (rounds > Grove_Best(dark)) *Won(dark) = (uint16)((*Won(dark) & ~(kMostRounds << kBestShift)) | rounds << kBestShift);
 }
 
 // True once per file and game: the first win of a kind was not taken before, and is now.
 bool Grove_FirstWin(bool dark) {
-  uint8 bit = dark ? 2 : 1;
-  if (g_ram[SRM_GROVE_FIRST] & bit) return false;
-  g_ram[SRM_GROVE_FIRST] |= bit;
+  if (*Won(dark) & kFirstWin) return false;
+  *Won(dark) |= kFirstWin;
   return true;
 }
 

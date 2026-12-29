@@ -22,7 +22,9 @@ typedef struct {
 static MinigamePrice g_prices[kMinigames][kMaxPrices];
 static int g_price_count[kMinigames], g_price_tail[kMinigames];
 
-#define rounds_paid(game) (g_ram[SRM_MINIGAME_ROUNDS + (game)])
+static uint8 *RoundsPaid(int game) {
+  return &g_ram[Minigame_InGrove(game) ? SRM_GROVE_TRIES + game - kMinigame_GroveBall : SRM_MINIGAME_ROUNDS + game];
+}
 
 EMSCRIPTEN_KEEPALIVE
 void WasmClearMinigamePrices(void) {
@@ -48,7 +50,7 @@ int WasmSetMinigamePrices(int game, const uint8 *bytes, int len, int tail) {
 }
 
 static const MinigamePrice *NextPrice(int game) {
-  int count = g_price_count[game], at = rounds_paid(game);
+  int count = g_price_count[game], at = *RoundsPaid(game);
   if (!(enhanced_features4 & kSeedTables_Gate) || count == 0) return NULL;
   if (at >= count) at = count - g_price_tail[game] + (at - count) % g_price_tail[game];
   return &g_prices[game][at];
@@ -72,7 +74,8 @@ void GameHook_MinigamePay(int game, int rupees) {
     return;
   }
   DemandTake(&price->demand);
-  if (rounds_paid(game) < 0xff) rounds_paid(game)++;
+  // The clearing counts every game it plays, also the ones without a price (grove_save.c).
+  if (!Minigame_InGrove(game) && *RoundsPaid(game) < 0xff) ++*RoundsPaid(game);
 }
 
 bool GameHook_MinigameTakeFee(int game, int rupees) {

@@ -33,8 +33,27 @@ typedef struct {
 static MinigameList g_lists[kMinigames];
 static MinigameItem g_items[kMinigames][kMinigame_MaxItems];
 
-#define results_read(game) (*(uint16 *)(g_ram + SRM_MINIGAME_RESULTS_READ + (game) * 2))
-#define items_given(game) (*(uint16 *)(g_ram + SRM_MINIGAME_ITEMS_GIVEN + (game) * 2))
+// The games in the clearing keep their word of items and their count in bytes of their own, and the count
+// is one byte. Their lists are short enough for it: past its end the count goes back by whole tails.
+enum { kItemBits = (1 << kMinigame_MaxItems) - 1,
+       kGrove_Tail = 64,
+       kGrove_MaxResults = 256 - kGrove_Tail };
+
+static uint16 *ItemsGiven(int game) {
+  int at = Minigame_InGrove(game) ? SRM_GROVE_WON + (game - kMinigame_GroveBall) * 2 : SRM_MINIGAME_ITEMS_GIVEN + game * 2;
+  return (uint16 *)(g_ram + at);
+}
+
+static int ResultsRead(int game) {
+  if (Minigame_InGrove(game)) return g_ram[SRM_GROVE_RESULTS_READ + game - kMinigame_GroveBall];
+  return *(uint16 *)(g_ram + SRM_MINIGAME_RESULTS_READ + game * 2);
+}
+
+static void CountResult(int game) {
+  int read = ResultsRead(game) + 1;
+  if (Minigame_InGrove(game)) g_ram[SRM_GROVE_RESULTS_READ + game - kMinigame_GroveBall] = (uint8)(read > 0xff ? kGrove_MaxResults : read);
+  else if (read <= 0xffff) *(uint16 *)(g_ram + SRM_MINIGAME_RESULTS_READ + game * 2) = (uint16)read;
+}
 
 EMSCRIPTEN_KEEPALIVE
 void WasmClearMinigameLists(void) {
@@ -47,6 +66,7 @@ EMSCRIPTEN_KEEPALIVE
 int WasmSetMinigameList(int game, const uint8 *bytes, int len, int tail) {
   if (game < 0 || game >= kMinigames || bytes == NULL) return 0;
   if (len <= 0 || len > kMaxResults || tail <= 0 || tail > len) return 0;
+  if (Minigame_InGrove(game) && (len > kGrove_MaxResults || kGrove_Tail % tail != 0)) return 0;
   for (int i = 0; i < len; i++) {
     bool gives = bytes[i] < kResult_Ids || bytes[i] >= kResult_Bee;
     if (!gives && !(Result_IsItem(bytes[i]) && i < len - tail)) return 0;
@@ -70,12 +90,12 @@ bool MinigameList_On(int game) {
 }
 
 bool MinigameItem_Given(int game, int number) {
-  return (items_given(game) >> number & 1) != 0;
+  return (*ItemsGiven(game) >> number & 1) != 0;
 }
 
 static int ItemOwed(int game, uint16 lying) {
   const MinigameList *list = &g_lists[game];
-  int read = results_read(game) < list->length ? results_read(game) : list->length;
+  int read = ResultsRead(game) < list->length ? ResultsRead(game) : list->length;
   for (int i = 0; i < read; i++) {
     if (!Result_IsItem(list->results[i])) continue;
     int number = list->results[i] - kResult_Item;
@@ -88,8 +108,8 @@ int MinigameList_Next(int game, uint16 lying) {
   const MinigameList *list = &g_lists[game];
   int owed = ItemOwed(game, lying);
   if (owed >= 0) return owed;
-  int at = results_read(game);
-  if (at < 0xffff) results_read(game) = (uint16)(at + 1);
+  int at = ResultsRead(game);
+  CountResult(game);
   if (at >= list->length) at = list->length - list->tail + (at - list->length) % list->tail;
   int result = list->results[at];
   if (!Result_IsItem(result)) return result < kResult_Ids ? GameHook_RetroMinigamePrize((uint8)result) : result;
@@ -104,7 +124,7 @@ int MinigameItem_Picture(int game, int number) {
 
 uint8 MinigameItem_Give(int game, int number) {
   const MinigameItem *item = &g_items[game][number];
-  items_given(game) |= 1 << number;
+  *ItemsGiven(game) |= 1 << number;
   if (item->msg >= 0) GameHook_ArmReceiptMessageIfClear(item->msg);
   uint8 grant = GameHook_ResolveGrantItem(item->new_item);
   if (item->msg < 0) GameHook_ArmReceiptClassMessage(grant, kReceiptMsg_Generic);
@@ -125,10 +145,10 @@ bool MinigameList_HandOver(int game, int result) {
 // What the save says about |game|, for the host's own reads: results read, items given.
 EMSCRIPTEN_KEEPALIVE
 int WasmMinigameResultsRead(int game) {
-  return game >= 0 && game < kMinigames ? results_read(game) : 0;
+  return game >= 0 && game < kMinigames ? ResultsRead(game) : 0;
 }
 
 EMSCRIPTEN_KEEPALIVE
 int WasmMinigameItemsGiven(int game) {
-  return game >= 0 && game < kMinigames ? items_given(game) : 0;
+  return game >= 0 && game < kMinigames ? *ItemsGiven(game) & kItemBits : 0;
 }

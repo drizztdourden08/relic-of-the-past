@@ -4,11 +4,16 @@ import type { GrovePlaceValues } from '../../grove/blocks/grove-fields.type';
 import { GROVE_POTS_BLOCK, POTS_PLACE } from '../../grove/blocks/grove-pots-block.constants';
 import type { GroveOpens } from '../../grove/grove.type';
 import type { OptionValues } from '../../options.type';
+import type { ListValues } from '../blocks/block-fields.type';
 import { settingOfPlace, settingOfValues } from '../../setting-pattern';
 import type { GroveGameSetting } from './grove-game-setting.type';
+import { LAST_GROVE_WIN } from './grove-settings-of.constants';
 import { listGameOf } from './list-game-of';
 import type { GroveGameId } from './minigame-settings.type';
 import { priceSettingOf } from './price-setting-of';
+
+const winsOf = (values: GrovePlaceValues): ListValues =>
+  (values.wins === 'chance' ? { ...values, way: 'limit', latest: LAST_GROVE_WIN } : { ...values, way: values.wins });
 
 const groveSettingsOf = (options: OptionValues): readonly GroveGameSetting[] => {
   const games: readonly (readonly [GroveGameId, GrovePlaceValues])[] = [
@@ -18,7 +23,7 @@ const groveSettingsOf = (options: OptionValues): readonly GroveGameSetting[] => 
   return games.filter(([, { way }]) => way !== 'original').map(([id, values]) => ({
     id,
     opens: values.opens as GroveOpens,
-    list: values.wins === 'none' ? undefined : listGameOf(id, { ...values, way: values.wins }),
+    list: values.wins === 'none' ? undefined : listGameOf(id, winsOf(values)),
     price: priceSettingOf(values, options),
   }));
 };

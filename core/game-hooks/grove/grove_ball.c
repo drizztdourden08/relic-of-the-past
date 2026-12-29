@@ -29,9 +29,10 @@ void GroveBall_Reset(void) {
   memset(g_grove->ball.keeper, 128, sizeof(g_grove->ball.keeper));
 }
 
-// Lays the ball beside the stump, on a side away from Link, and picks the way it will go.
+// Lays the ball beside the stump, on a side away from Link, and picks the way it will go. Never straight
+// up, where it would run between the stump and the tree above it.
 void GroveBall_Toss(void) {
-  static const int8 kWayX[8] = {0, 5, 7, 5, 0, -5, -7, -5}, kWayY[8] = {-7, -5, 0, 5, 7, 5, 0, -5};
+  static const int8 kWayX[8] = {3, 5, 7, 5, 0, -5, -7, -5}, kWayY[8] = {-7, -5, 0, 5, 7, 5, 0, -5};
   GroveBall *b = &g_grove->ball;
   int first = Grove_Random() & 7, way = first;
   int16 link_x, link_y;

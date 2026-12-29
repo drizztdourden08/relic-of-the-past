@@ -28,6 +28,9 @@ enum {
   kMinigame_MaxItems = 10,
 };
 
+// The two games in the clearing of the flute boy (grove/), whose save bytes are their own.
+static inline bool Minigame_InGrove(int game) { return game >= kMinigame_GroveBall; }
+
 static inline bool Result_IsItem(int result) {
   return result >= kResult_Item && result < kResult_Item + kMinigame_MaxItems;
 }

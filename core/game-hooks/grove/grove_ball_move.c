@@ -20,7 +20,8 @@ enum {
   kTurn = 128,          // how far off the true angle a bounce goes at most, half of it to each side
   kTurnStump = 512,     // the stump stands across from a tree, so it turns the ball more
   kLoss = 28,           // a bounce costs one part in this
-  kGrassShift = 9,      // rolling costs one part in 512
+  kGrassShift = 10,     // rolling costs one part in 1024, and 1/256 px every so many frames
+  kGrassRest = 2,
 };
 
 // Turns the ball around at a surface whose direction outwards is (nx, ny), a little off the true angle,
@@ -99,7 +100,7 @@ void GroveBall_Roll(void) {
   if (b->cool) b->cool--;
   b->x += b->dir_x * b->speed / kGrove_One;
   b->y += b->dir_y * b->speed / kGrove_One;
-  b->speed -= (b->speed >> kGrassShift) + (frame_counter & 1);
+  b->speed -= (b->speed >> kGrassShift) + (frame_counter % kGrassRest == 0);
   b->spin += b->speed >> 6;
   b->z_vel -= 1;
   int z = b->z + (b->z_vel >> 2);
