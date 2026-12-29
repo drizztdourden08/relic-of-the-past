@@ -2,6 +2,8 @@
 const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'cheatsEnabled',
   'pathOnClick',
+  'flyingTileDesign',
+  'flyingTileSet',
   'enableMSU',
   'resumeMSU',
   'resetMSUAtTitle',

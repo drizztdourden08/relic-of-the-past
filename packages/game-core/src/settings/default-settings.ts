@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind data */
 import { DEFAULT_DISPLAY_SETTINGS } from '@drizztdourden08/brock-display';
-import { DIALOG_FRAME_LOOK, PATH_DEFAULTS } from '@rotp/features';
+import { DIALOG_FRAME_LOOK, FLYING_TILES_DEFAULTS, PATH_DEFAULTS } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 import { DEFAULT_TURBO_SPEED } from '../turbo-speed';
 import { RUN_TIMER_DEFAULTS } from './run-timer-defaults.constants';
@@ -65,6 +65,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   allowDiving: false,
   wallmastersStayDefeated: false,
   walkSpeed: 1,
+  ...FLYING_TILES_DEFAULTS,
   itemSwitchLR: false,
   itemSwitchLRLimit: false,
   mirrorToDarkworld: false,
@@ -171,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   },
   hapticsEnabled: true,
   inputWhileUnfocused: false,
+  oppositeDirections: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,
