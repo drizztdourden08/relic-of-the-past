@@ -1,6 +1,8 @@
 /* @layer bridge-wasm @kind types */
-import type { AskKind, HideNote, HideRules, HideTable } from '@rotp/play-modes';
+import type { AskKind, HideNote, HideRules, HideTable, Spot } from '@rotp/play-modes';
 import type { Pose } from '@rotp/play-together';
+import type { createNames } from './create-names';
+import type { HideLink } from './hide-link.type';
 
 interface KeeperEvents {
   note: (from: string, note: HideNote) => void;
@@ -29,8 +31,30 @@ interface TableKeeper {
   tick: () => void;
 }
 
+interface RoundJudge {
+  seal: (spot: Spot) => void;
+  claim: (hider: string, spot: Spot) => void;
+}
+
+interface KeeperParts {
+  link: HideLink;
+  me: string;
+  events: KeeperEvents;
+  names: ReturnType<typeof createNames>;
+  tablesOf: (tellTable: (told: ToldTable) => void) => TableKeeper;
+  judge: RoundJudge | null;
+}
+
+type MakeKeeper = (events: KeeperEvents) => Keeper;
+
+interface HeldPose {
+  pose: Pose;
+  heardAt: number;
+}
+
 interface Keeper {
   me: string;
+  judge: RoundJudge | null;
   now: () => number;
   table: () => HideTable | null;
   open: (rules: HideRules) => void;
@@ -42,4 +66,4 @@ interface Keeper {
   close: () => void;
 }
 
-export type { AskedFor, Keeper, KeeperEvents, TableKeeper, ToldTable };
+export type { AskedFor, HeldPose, Keeper, KeeperEvents, KeeperParts, MakeKeeper, RoundJudge, TableKeeper, ToldTable };

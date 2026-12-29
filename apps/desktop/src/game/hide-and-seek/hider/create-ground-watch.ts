@@ -16,6 +16,7 @@ const createGroundWatch = () => {
   let stoodSince = 0;
   let checkedAt = -Infinity;
   let isChecked = false;
+  let isSomewhere = false;
   let screenId: string | null = null;
 
   const goBack = (why: HidingFault | null, rules: HideRules): void => {
@@ -49,7 +50,16 @@ const createGroundWatch = () => {
       judge(turn);
     },
     screenId: (): string | null => screenId,
-    settle: (turn: HiderTurn): void => {
+    lastGood: (): Spot | null => good?.spot ?? null,
+    hideSomewhere: ({ game: { rules } }: HiderTurn): void => {
+      if (good === null && !isSomewhere) isSomewhere = putSomewhere(rules);
+    },
+    settle: (turn: HiderTurn, isSealed: boolean): void => {
+      if (isSealed && good !== null) {
+        hid = good.spot;
+        if (!mayHiderBeAt({ hiderMoves: 'still' }, hid, readSpot(turn.pose))) goBack(null, turn.game.rules);
+        return;
+      }
       const fault = judge(turn);
       if (fault !== null) goBack(fault, turn.game.rules);
       hid = good?.spot ?? null;

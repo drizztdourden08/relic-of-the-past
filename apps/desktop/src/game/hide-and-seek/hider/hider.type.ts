@@ -7,6 +7,8 @@ interface VisiblePart {
   link: PicturePoint | null;
 }
 
+type HidingNow = Extract<RoundState, { kind: 'hiding' }>;
+
 type SeekingNow = Extract<RoundState, { kind: 'seeking' }>;
 
 interface PieceTurn {
@@ -32,4 +34,4 @@ interface GroundCheck {
   screenId: string | null;
 }
 
-export type { GoodGround, GroundCheck, HiderTurn, PieceTurn, SeekingNow, VisiblePart };
+export type { GoodGround, GroundCheck, HiderTurn, HidingNow, PieceTurn, SeekingNow, VisiblePart };
