@@ -48,7 +48,7 @@ few subpaths a package exports (`@rotp/asset-extraction/buffer`, `@rotp/asset-ex
 ## Dependency invariants
 
 1. Apps depend on packages, packages on lower packages, and nothing depends on an app.
-   The package order is asset-extraction, game-data, hub-contracts, features,
+   The package order is play-modes, asset-extraction, game-data, hub-contracts, features,
    input-mapping, game-core, roms, languages, msu, hud, packs, randomizer, navigation,
    hub-server, hub-client, design.
 2. Domain packages hold no React and no Electron. React that two apps share lives in
@@ -83,6 +83,7 @@ If a change would break an invariant, the code is in the wrong zone. Re-place it
 | Pathfinding, flood, simulator, tracker | `packages/navigation/` | |
 | Randomizer world or the room client | `packages/randomizer/` | |
 | Parses a ROM / builds assets | `packages/asset-extraction/src/` | One `compile-*` per domain; Node readers on `./node`. |
+| Rules of a game mode for several players (rounds, points, who hides next) | `packages/play-modes/` | Imports nothing, takes time and seed as values, so a server can run it. |
 | Contract read by the desktop app, a site and an API | `packages/hub-contracts/` | Types, schemas, rights, routes. |
 | Generic UI atom (Button, Select) | Tessera `@drizztdourden08/tessera/primitives` | use the part; a missing one is a Tessera proposal |
 | Generic structural combo (Card, Dialog, Overlay) | Tessera `@drizztdourden08/tessera/composites` | use the part; a missing one is a Tessera proposal |

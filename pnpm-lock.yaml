@@ -984,6 +984,8 @@ importers:
         specifier: ^3.10.1
         version: 3.10.1
 
+  packages/play-modes: {}
+
   packages/randomizer:
     dependencies:
       '@drizztdourden08/archipelia-client-kit':
