@@ -236,5 +236,6 @@
   "notice.many.goals": "{count, plural, one {# mål uppnått} other {# mål uppnådda}}",
   "notice.many.releases": "{count, plural, one {# släpp eller insamling} other {# släpp och insamlingar}}",
   "notice.many.deaths": "{count, plural, one {# död} other {# dödsfall}}",
-  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}"
+  "notice.many.chats": "{count, plural, one {# chattmeddelande} other {# chattmeddelanden}}",
+  "group.minigames": "Minispel"
 }

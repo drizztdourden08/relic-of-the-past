@@ -236,5 +236,6 @@
   "notice.many.goals": "{count, plural, one {# obiettivo completato} other {# obiettivi completati}}",
   "notice.many.releases": "{count, plural, one {# rilascio o raccolta} other {# rilasci e raccolte}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# morti}}",
-  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}"
+  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}",
+  "group.minigames": "Minigiochi"
 }

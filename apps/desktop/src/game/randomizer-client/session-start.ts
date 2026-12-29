@@ -55,7 +55,7 @@ const armSessionFromPlacement = async (
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
   armDiggingGame(placement.diggingGame);
-  armGroveGames();
+  armGroveGames(placement.groveGames);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);

@@ -635,8 +635,7 @@ enum {
   kQuarterMagicMsg_Gift = kReceiptMsgBase + 16,
   kQuarterMagicMsg_Missing = kReceiptMsgBase + 17,
   kQuarterMagicMsg_Closing = kReceiptMsgBase + 18,
-  // Positions 19 to 37 are what the two hosts in the clearing say (grove/grove_talk.c).
-  kGroveMsgBase = kReceiptMsgBase + 19,
+  // Positions 19 to 37 are what the two hosts in the clearing say (grove/grove_talk.c, kLineBase).
 };
 // The line a placed quiet rupee, bomb or arrow is armed with: no dialogue line has this id, and the
 // message seam shows no text for it (receipt_messages.c, kFeatures5_QuietMask). Mirrored by

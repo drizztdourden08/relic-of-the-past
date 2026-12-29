@@ -80,7 +80,7 @@ static void Reveal(void) {
   const GrovePots *p = &g_grove->pots;
   bool found = p->chosen == p->who;
   flag_is_link_immobilized = 1;
-  link_state_bits = 0x80;
+  if (!link_is_bunny_mirror) link_state_bits = 0x80;
   if (g_grove->timer == kRevealFrames - 20) sound_effect_2 = found ? 0x1b : 0x3c;
   if (--g_grove->timer) return;
   flag_is_link_immobilized = 0;

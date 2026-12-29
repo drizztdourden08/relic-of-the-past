@@ -490,5 +490,6 @@
   "package-names.need-change": "You changed no name in this set yet. Change one first, or choose \"Every name\".",
   "lobby.seats-free": "{free} of {total} seats free",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "The start values of this part."
+  "option-tabs.preset-start": "The start values of this part.",
+  "option-tabs.minigames": "Minigames"
 }

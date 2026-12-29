@@ -236,5 +236,6 @@
   "notice.many.goals": "{count, plural, one {# doel gehaald} other {# doelen gehaald}}",
   "notice.many.releases": "{count, plural, one {# keer vrijgegeven of verzameld} other {# keer vrijgegeven of verzameld}}",
   "notice.many.deaths": "{count, plural, one {# dood} other {# doden}}",
-  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}"
+  "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}",
+  "group.minigames": "Minigames"
 }

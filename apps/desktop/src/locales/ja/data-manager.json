@@ -490,5 +490,6 @@
   "package-names.need-change": "このセットの名前はまだ変更されていません。先に名前を変えるか、「すべての名前」を選んでください。",
   "lobby.seats-free": "{total}席中{free}席空き",
   "option-tabs.presets": "プリセット",
-  "option-tabs.preset-start": "この項目の初期値です。"
+  "option-tabs.preset-start": "この項目の初期値です。",
+  "option-tabs.minigames": "ミニゲーム"
 }

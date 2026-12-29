@@ -236,5 +236,6 @@
   "notice.many.goals": "ゴール達成{count, plural, other {#}}件",
   "notice.many.releases": "リリースとコレクト{count, plural, other {#}}件",
   "notice.many.deaths": "死亡{count, plural, other {#}}回",
-  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件"
+  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件",
+  "group.minigames": "ミニゲーム"
 }

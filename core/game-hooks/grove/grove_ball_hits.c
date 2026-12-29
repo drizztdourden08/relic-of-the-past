@@ -16,6 +16,7 @@ enum {
   kSpeedPerHit = 9,
   kMostRally = 24,
   kStrike = 30,          // the extra speed of a fresh hit
+  kSwordAtSmiths = 0xff,
   kUp = 8,               // the pad's bits
   kDown = 4,
   kLeft = 2,
@@ -73,6 +74,9 @@ static void Strike(GroveBall *b, int side_x, int side_y) {
 
 int GroveBall_SpeedOfRally(void) { return g_grove->ball.rally * kSpeedPerHit; }
 
+// Without a sword he plays with his feet: a ball that comes to his front, or a slow one, is kicked.
+static bool NoSword(void) { return link_sword_type == 0 || link_sword_type == kSwordAtSmiths; }
+
 // Runs the meeting of Link and the ball. True when it hit him.
 bool GroveBall_HitsLink(void) {
   GroveBall *b = &g_grove->ball;
@@ -90,7 +94,14 @@ bool GroveBall_HitsLink(void) {
   int look = (link_direction_facing >> 1) & 3;
   int front = Dot(side_x, side_y, kLookX[look] * kGrove_One, kLookY[look] * kGrove_One);
   bool blocked = link_shield_type && front >= kFrontal && !button_b_frames;
-  if (!blocked && b->speed >= kHurtsFrom) return true;
+  bool kicks = NoSword() && front >= kFrontal;
+  if (!blocked && !kicks && b->speed >= kHurtsFrom) return true;
+  if (NoSword()) {
+    b->cool = kCoolFrames;
+    b->still = 0;
+    Strike(b, side_x, side_y);
+    return false;
+  }
   b->dir_x = side_x;
   b->dir_y = side_y;
   b->speed = b->speed * 5 / 8;

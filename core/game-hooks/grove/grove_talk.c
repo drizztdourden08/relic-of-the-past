@@ -1,10 +1,10 @@
 /* @layer core-game-hooks @kind native */
 // What the two hosts say. Their lines are baked behind the others of this project (game_hooks.h,
-// kGroveMsgBase); a language blob without them keeps the clearing as it was (Grove_HasLines).
+// kReceiptMsgBase); a language blob without them keeps the clearing as it was (Grove_HasLines).
 #include "grove_internal.h"
 
 enum {
-  kLineBase = kGroveMsgBase,
+  kLineBase = kReceiptMsgBase + 19,
   kDigitZero = 0x34,     // the letter of a 0 in the loaded text (messaging.c, Text_LoadCharacterBuffer)
   kCmd_IsLetter = 25,
 };

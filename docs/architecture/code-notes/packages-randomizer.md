@@ -1308,6 +1308,14 @@ The numbers the setting is built from, each read off something real.
 - The prizes and the chance of each small prize stay as they are. The core rolls the main prize on one dig in eight, and `odds` applies to that roll.
 - The core refuses values outside 1 to 25 and 64 to 256 and then plays by the original rules.
 
+## packages/randomizer/src/world/grove/
+
+- The two games in the grove of the flute boy, one setting block each: `grove_ball_*` and `grove_pots_*`. The start value of both is "not in the seed". The gameplay option of the plain game does not count in a seed.
+- `groveGamesOfSeed` turns the values into the rules the core gets. `stream` starts the numbers of the throws and the moves. The core mixes it with how often the game was played, so every player of a seed sees the same ones and loading a state changes nothing.
+- `speed` is in percent of the plain first round, `speedUp` what every round adds to it. `prices` holds what each game costs, the last one stays, and an empty list means the plain price (ball) or a stake the player picks (pots).
+- The rules reach the core through `apps/desktop/src/game/grove-games`. The core holds 20 prices a game (`core/game-hooks/grove/grove_rules.c`).
+- The core can also hand over up to ten items of the seed in each game, after a set number of rounds (`WasmAddGroveItem`, `core/game-hooks/grove/grove_items.c`). No location uses it yet.
+
 ## packages/randomizer/src/world/display-names/item-key-name/
 
 The engine keys items by id. This is the only place a name is made, and only for something shown: a receipt line, a spoiler line, a tracker row. An item with no record carries its own name behind the unrecorded prefix (see `item-ids.constants.ts`), so one call answers for both. Another player's item from an online placement has no record either, and answers with the foreign item name.
