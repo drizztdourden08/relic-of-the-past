@@ -20,7 +20,7 @@ const inBlock = (x: number, y: number, w: number, h: number): Rect => ({
 });
 
 describe('the shipped HUD keeps its corners and its button shapes', { tags: ['critical'] }, () => {
-  const placed = layoutHud(layoutById('default') as HudLayout, VIEW, { scope: SCOPE, hearts: 20 });
+  const placed = layoutHud(layoutById('default') as HudLayout, VIEW, { scope: { ...SCOPE, slot_4_filled: 1 }, hearts: 20 });
   const rect = (id: string) => placedById(placed, id)?.rect;
 
   it('puts the screen at exactly the view and the three bands at their corners', () => {

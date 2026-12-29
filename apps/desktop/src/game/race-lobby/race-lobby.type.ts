@@ -44,10 +44,4 @@ interface Reporting {
   stop: () => void;
 }
 
-interface SocketEars {
-  open?: () => void;
-  message?: (text: string) => void;
-  close?: (code: number) => void;
-}
-
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting, SocketEars };
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting };
