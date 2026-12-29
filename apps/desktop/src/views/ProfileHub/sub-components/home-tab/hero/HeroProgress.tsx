@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
-import type { HeroProgressFile } from '../ProfileHero.type';
+import type { HeroProgressFile } from './hero.type';
 import { HeroProgressRow } from './HeroProgressRow';
 import './HeroProgress.css';
 

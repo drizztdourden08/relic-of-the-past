@@ -115,5 +115,9 @@
   "controls.presetMessage": "\"{deviceName}\" diesem Profil zuweisen und seine Standardzuordnungen anwenden? Dadurch werden alle aktuellen Belegungen überschrieben.",
   "controls.deleteMessage": "\"{profileName}\" löschen? Das kann nicht rückgängig gemacht werden.",
   "controls.inputConnected": "{name} ist verbunden.",
-  "controls.inputNotConnected": "{name} ist nicht verbunden."
+  "controls.inputNotConnected": "{name} ist nicht verbunden.",
+  "overlay.direction.up": "Oben",
+  "overlay.direction.right": "Rechts",
+  "overlay.direction.down": "Unten",
+  "overlay.direction.left": "Links"
 }

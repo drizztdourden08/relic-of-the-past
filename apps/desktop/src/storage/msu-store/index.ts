@@ -8,6 +8,7 @@ export { readMsuLoopSample } from './read-msu-loop-sample';
 export { deleteMsuPack } from './delete-msu-pack';
 export { canTrashMsuPack } from './can-trash-msu-pack';
 export { readMsuTrackFile } from './read-msu-track-file';
+export { locateMsuTrackFile } from './locate-msu-track-file';
 export { importMsuFile } from './import-msu-file';
 export { importMsu } from './import-msu';
 export { installMsulFile } from './install-msul-file';

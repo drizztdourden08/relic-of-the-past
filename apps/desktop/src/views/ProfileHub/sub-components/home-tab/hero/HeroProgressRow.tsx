@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { Box, ProgressBar, Text } from '@drizztdourden08/tessera/primitives';
-import type { HeroProgressFile } from '../ProfileHero.type';
+import type { HeroProgressFile } from './hero.type';
 
 const share = (count: number, total: number): number => (total > 0 ? (count / total) * 100 : 0);
 

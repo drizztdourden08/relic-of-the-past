@@ -45,6 +45,5 @@ reload (`udevadm control --reload-rules && udevadm trigger`).
 
 Xbox controllers work without the rules through SDL3's standard gamepad mode; the rules
 matter for the vendors SDL3 reads over raw `hidraw`/`usb` instead (Nintendo, Sony, 8BitDo).
-On Linux the app starts SDL3 with `SDL_JOYSTICK_HIDAPI_XBOX=0`, so an Xbox pad stays with
-its kernel driver and other programs can still use it. A value you set yourself for that
-variable, or for `SDL_JOYSTICK_HIDAPI`, is kept.
+An Xbox pad stays with its kernel driver while the app runs, so other programs can still
+use it.
