@@ -125,9 +125,10 @@ int WasmGetRoomChests(int room_id) {
   int drawn = current ? (int)(dung_num_chests_x2 >> 1)
                       : SimRoomScanChests(room_id, scan_cols, scan_rows);
   uint16 sram = (*SaveDungInfoFor(room_id));
-  const uint8 *cd = kDungeonRoomChests;
+  MemBlk chests = GbaAlttp_ChestTable(room_id, (MemBlk){kDungeonRoomChests, kDungeonRoomChests_SIZE});
+  const uint8 *cd = chests.ptr;
   uint8 count = 0;
-  for (int i = 0; i < (int)kDungeonRoomChests_SIZE && count < 6; i += 3, cd += 3) {
+  for (int i = 0; i < (int)chests.size && count < 6; i += 3, cd += 3) {
     uint16 chest_room = *(const uint16 *)cd;
     if ((chest_room & 0x7fff) != room_id) continue;
     if (count >= drawn) continue;

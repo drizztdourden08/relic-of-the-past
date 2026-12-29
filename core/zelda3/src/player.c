@@ -6237,6 +6237,7 @@ void HandleDoorTransitions() {  // 87e901
       link_x_page_movement_delta = (t >> 8) - link_x_coord_safe_return_hi;
     }
   }
+  link_x_page_movement_delta = GbaAlttp_SideDoorStep(link_x_page_movement_delta);
 
   if (link_x_page_movement_delta) {
     some_animation_timer = 0;

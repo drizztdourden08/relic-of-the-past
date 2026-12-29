@@ -29,6 +29,7 @@
 // the caller's own vanilla expression verbatim.
 #include "game_hooks_internal.h"
 #include "dungeon_item_ids.h"
+#include "gba_alttp.h"
 
 // The target banked by the resolver and consumed by whichever receipt seam owns that
 // family, or -1 for none. A plain static, not a save byte: arming and consuming
@@ -78,7 +79,7 @@ static int LiveKeySlot(void) {
 // The second sanctioned extension of the 76-entry native bound, alongside
 // GameHook_IsVirtualGrantId and GameHook_IsPrizeGrantId.
 bool GameHook_IsDungeonItemGrantId(uint8 item) {
-  return item >= DUNGEON_ITEM_VIRT_FIRST && DungeonItemPalaceOfId(item) < DUNGEON_ITEM_PALACE_COUNT;
+  return DungeonItemIdIsValid(item);
 }
 
 // Pure presentation lookup for the draw seams: a targeted id draws as its family's own
@@ -134,6 +135,7 @@ uint8 *GameHook_ReceiptTargetByte(int item, uint8 *vanilla) {
 // grant and the only answer with the gate down. With a target banked it is that dungeon's
 // bit instead, consumed so the next grant starts clean.
 int GameHook_DungeonItemBit(int vanilla_bit) {
+  vanilla_bit = GbaAlttp_DungeonItemBit(vanilla_bit);
   if (!DungeonItemGate() || g_pending_palace < 0) return vanilla_bit;
   if (g_pending_native == kDungeonItemNativeId[0]) return vanilla_bit;
   int palace = g_pending_palace;

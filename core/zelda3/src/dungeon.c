@@ -5786,8 +5786,9 @@ uint8 OpenChestForItem(uint8 tile, int *chest_position) {  // 81eb66
   } else {
     const uint8 *chest_data;
     int i;
-    chest_data = kDungeonRoomChests;
-    for (i = 0; i < kDungeonRoomChests_SIZE; i += 3, chest_data += 3) {
+    MemBlk chests = GbaAlttp_ChestTable(dungeon_room_index, (MemBlk){kDungeonRoomChests, kDungeonRoomChests_SIZE});
+    chest_data = chests.ptr;
+    for (i = 0; i < chests.size; i += 3, chest_data += 3) {
       chest_room = *(uint16 *)chest_data;
       if ((chest_room & 0x7fff) == dungeon_room_index && --chest_idx < 0) {
         data = chest_data[2];

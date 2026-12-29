@@ -159,6 +159,30 @@ const FOUR_SWORD_PALACE_SCREENS: ScreenRecord[] = [
     regionId: 'region-245',
     tags: ['tag-002'],
   },
+  {
+    id: 'screen-508',
+    gameId: { roomIndex: 647 },
+    kind: 'interior',
+    world: 'dark',
+    interiorKind: 'special',
+    name: 'Palace of the Four Sword (Map Chamber)',
+    areaId: 'area-006',
+    locationId: 'location-022',
+    regionId: 'region-240',
+    tags: ['tag-002'],
+  },
+  {
+    id: 'screen-509',
+    gameId: { roomIndex: 649 },
+    kind: 'interior',
+    world: 'dark',
+    interiorKind: 'special',
+    name: 'Palace of the Four Sword (Compass Chamber)',
+    areaId: 'area-006',
+    locationId: 'location-022',
+    regionId: 'region-240',
+    tags: ['tag-002'],
+  },
 ];
 
 export { FOUR_SWORD_PALACE_SCREENS };

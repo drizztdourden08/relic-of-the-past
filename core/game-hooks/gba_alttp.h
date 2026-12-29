@@ -67,6 +67,17 @@ bool GbaAlttp_TeleportArrivalHoldsPlayer(void);
 bool GbaAlttp_TeleportLandingSnap(void);
 bool GbaAlttp_TeleportWalkTarget(uint8 *target);
 void GbaAlttp_TeleportArrivalDone(void);
+/* The side chambers of the entrance corridor (gba_side_chambers.c): how far the current room's side
+   doors stand in from its edge, the page step of a player in a side doorway, the camera behind such
+   a door, and the chest table of a room. Outside this dungeon each leaves the engine's value. */
+int GbaAlttp_SideDoorsStandIn(void);
+uint8 GbaAlttp_SideDoorStep(uint8 engine_step);
+void GbaAlttp_CentreOnSideDoor(uint8 stop);
+MemBlk GbaAlttp_ChestTable(uint16 room, MemBlk table);
+/* This dungeon's place among the dungeon items (gba_dungeon_items.c): the number the item menu reads
+   them with and the bit a map or a compass found here sets. */
+uint16 GbaAlttp_DungeonItemPalace(uint16 palace_x2);
+int GbaAlttp_DungeonItemBit(int engine_bit);
 uint8 GbaAlttp_AdjustSpriteOamFlags(uint8 charnum, uint8 flags);
 void GbaAlttp_FilterRoomTags(uint8 *first, uint8 *second);
 /* The tags and floor overlays this dungeon adds past the base game's tables. */
