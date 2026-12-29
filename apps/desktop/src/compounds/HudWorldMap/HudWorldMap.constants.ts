@@ -27,15 +27,15 @@ const GROWTH = 0.65;
 
 const MOST_GROWTH = 2;
 
-const GLOW = 'rgba(255, 238, 170, 0.8)';
+const GLOW = 'rgba(255, 240, 175, 0.95)';
 
 const GLOW_EDGE = 'rgba(255, 236, 150, 0)';
 
 const GLOW_MS = 1100;
 
-const GLOW_REACH = 1.45;
+const GLOW_REACH = 1.75;
 
-const GLOW_CORE = 0.45;
+const GLOW_CORE = 0.55;
 
 const NAME_SIZE = 0.95;
 
