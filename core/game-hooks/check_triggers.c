@@ -36,9 +36,10 @@ static void TryVisualChestOpen(uint16 room_id, uint8 chest_index, bool console) 
     return;
   }
 
-  const uint8 *chest_data = kDungeonRoomChests;
+  MemBlk chests = GbaAlttp_ChestTable(room_id, (MemBlk){kDungeonRoomChests, kDungeonRoomChests_SIZE});
+  const uint8 *chest_data = chests.ptr;
   int target_idx = chest_index;
-  for (int i = 0; i < kDungeonRoomChests_SIZE; i += 3, chest_data += 3) {
+  for (size_t i = 0; i < chests.size; i += 3, chest_data += 3) {
     uint16 chest_room = *(uint16 *)chest_data;
     if ((chest_room & 0x7fff) == room_id) {
       if (target_idx == 0) {

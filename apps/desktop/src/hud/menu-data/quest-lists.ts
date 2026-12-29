@@ -34,10 +34,9 @@ const basketEntries = ({ game: { fourSword }, i18n }: MenuSource): HudMenuEntry[
   buildEntry({ id: 'basket', i18n, picture: `palace-basket-${fourSword.basket}`, numbers: { owned: 1 } }),
 ]);
 
-const dungeonItemEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => DUNGEON_ITEMS.map((id, index) => {
-  const cell = game.dungeonItems[index];
-  return buildEntry({ id, i18n, picture: cell?.sprite ?? '', numbers: { owned: flag(Boolean(cell?.owned)) } });
-});
+const dungeonItemEntries = ({ game, i18n }: MenuSource): HudMenuEntry[] => game.dungeonItems.map(({ sprite, owned }, index) => (
+  buildEntry({ id: DUNGEON_ITEMS[index] ?? '', i18n, picture: sprite, numbers: { owned: flag(owned) } })
+));
 
 const questLists = (source: MenuSource): HudMenuData['lists'] => ({
   pendants: pendantEntries(source),

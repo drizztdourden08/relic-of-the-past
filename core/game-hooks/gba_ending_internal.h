@@ -50,6 +50,9 @@ uint16 GbaEnding_Word(int scene, int word);
 /** The bytes a scene's offset word points at. */
 const uint8 *GbaEnding_Block(int scene, int offset_word);
 
+/** The scenes are over: the staff roll that starts now is the cartridge's (gba_staff_roll.c). */
+void GbaEnding_StartStaffRoll(void);
+
 /** One step of loading an outdoor scene. True once the scene is ready to play. */
 bool GbaEnding_LoadOverworld(int scene, int step);
 

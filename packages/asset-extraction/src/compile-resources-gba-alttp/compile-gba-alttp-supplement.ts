@@ -1,5 +1,6 @@
 /* @layer shared-asset-extraction @kind logic */
 import { AssetBuilder } from '../asset-builder';
+import { withSideChambers } from '../extensions/second-cartridge-chambers';
 import type { GbaRomReader } from '../rom/gba-rom';
 import type { RomData } from '../rom/rom-types';
 import {
@@ -25,7 +26,8 @@ import { textBuilders } from './supplement-builders/text-builders';
 
 const supplementContext = (rom: GbaRomReader, snes: RomData): SupplementContext => {
   const source = new GbaAlttpDungeonSource(rom);
-  const rooms = source.palaceRooms();
+  const cartridgeRooms = source.palaceRooms();
+  const rooms = withSideChambers(cartridgeRooms);
   const spriteGraphics = extractDungeonSpriteGraphics(rom, rooms.map(room => room.header.enemyBlockset));
   const text = extractGbaAlttpText(rom);
   const context: SupplementContext = {
@@ -35,6 +37,7 @@ const supplementContext = (rom: GbaRomReader, snes: RomData): SupplementContext 
     source,
     rooms,
     roomIds: new Set(rooms.map(room => room.id)),
+    cartridgeRoomIds: new Set(cartridgeRooms.map(room => room.id)),
     paletteIds: [...new Set(rooms.map(room => room.header.palette))].sort((a, b) => a - b),
     topology: source.palaceTopology(),
     spriteGraphics,

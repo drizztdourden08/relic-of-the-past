@@ -38,30 +38,44 @@ uint16 GbaAlttp_RoomLeft(void) {
          kEastDoorByte = 13,
          kBankMask = 0xff00 };
   const uint8 *header = g_teleport_arrival ? GbaAlttp_GetRoomHeader(dungeon_room_index) : NULL;
-  if (!header)
-    return dungeon_room_index_prev;
   uint8 door = g_teleport_arrival == kTeleportEnterRight ? kWestDoorByte : kEastDoorByte;
-  return (dungeon_room_index & kBankMask) | header[door];
+  /* The engine writes the low byte of the room before alone. It is a room of the same page. */
+  return (dungeon_room_index & kBankMask) | (header ? header[door] : BYTE(dungeon_room_index_prev));
 }
 
 void GbaAlttp_PlaceTeleportArrival(void) {
+  if (!g_teleport_arrival && GbaAlttp_ArrivesBesideCorridor())
+    GbaAlttp_ArmTeleportArrival(overworld_screen_transition == kTeleportEnterLeft);
   if (!g_teleport_arrival)
     return;
-  uint16 mouth = g_teleport_arrival == kTeleportEnterRight ? kTeleportWestMouthX : kTeleportEastMouthX;
+  int in_by = GbaAlttp_SideDoorsStandIn();
+  uint16 mouth = g_teleport_arrival == kTeleportEnterRight ? kTeleportWestMouthX + in_by : kTeleportEastMouthX - in_by;
   /* Anchor to the room's own column base: entering rightward the coordinate still sits in
      the 512px block west of the boundary, so masking the current position picks that block. */
-  link_x_coord = (uint16)((dungeon_room_index & 0xf) << 9) | mouth;
+  uint16 room_x = (uint16)((dungeon_room_index & 0xf) << 9);
+  link_x_coord = room_x | mouth;
+  /* The engine takes the room's origin from the camera, which stands at a room's edge when the
+     player leaves it. In the narrow corridor it stands over him, one room short of the next. The
+     item of a chest and the debris of a door are placed from this word. */
+  dung_loade_bgoffs_h_copy = room_x;
 }
 
 bool GbaAlttp_TeleportArrivalHoldsPlayer(void) {
   return g_teleport_arrival != 0;
 }
 
+/* Where the player comes to a stop, as the low byte of his position. */
+static uint8 StopBehindDoor(void) {
+  int in_by = GbaAlttp_SideDoorsStandIn();
+  return g_teleport_arrival == kTeleportEnterRight ? kTeleportWestStop + in_by : kTeleportEastStop - in_by;
+}
+
 bool GbaAlttp_TeleportLandingSnap(void) {
   if (!g_teleport_arrival)
     return false;
-  uint8 stop = g_teleport_arrival == kTeleportEnterRight ? kTeleportWestStop : kTeleportEastStop;
+  uint8 stop = StopBehindDoor();
   BYTE(link_x_coord) = g_teleport_arrival == kTeleportEnterRight ? stop - 8 : stop + 8;
+  GbaAlttp_CentreOnSideDoor(stop);
   link_visibility_status = 0;
   return true;
 }
@@ -69,7 +83,7 @@ bool GbaAlttp_TeleportLandingSnap(void) {
 bool GbaAlttp_TeleportWalkTarget(uint8 *target) {
   if (!g_teleport_arrival)
     return false;
-  *target = g_teleport_arrival == kTeleportEnterRight ? kTeleportWestStop : kTeleportEastStop;
+  *target = StopBehindDoor();
   return true;
 }
 
