@@ -12,7 +12,7 @@ import { useMenuSlide } from '../behavior/useMenuSlide';
 import type { PictureLayersProps } from '../GameOverlay.type';
 import { PauseLayer } from './PauseLayer';
 
-const PictureLayers = ({ width, height, profileId, mainHud }: PictureLayersProps) => {
+const PictureLayers = ({ width, height, profileId, mainHud, children }: PictureLayersProps) => {
   const hud = useHudRenderable();
   const enhancedDialogBox = useDialogSettingsStore((s) => s.box) === 'enhanced';
   const reimaginedTitle = useTitleSettingsStore((s) => s.screen) === 'reimagined';
@@ -20,6 +20,7 @@ const PictureLayers = ({ width, height, profileId, mainHud }: PictureLayersProps
 
   return (
     <ValueBox className="game-layer__picture game-overlay" values={{ width, height }}>
+      {children}
       {hud.showPauseMenu && <PauseLayer enhancedRenderable={hud.enhancedRenderable} slide={slide} />}
       {hud.showMainSlot && mainHud(hud, slide)}
       {hud.showMainSlot && hud.enhancedRenderable && <QuickMenuLayer />}

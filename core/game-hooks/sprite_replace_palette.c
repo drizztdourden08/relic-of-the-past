@@ -169,6 +169,12 @@ static void RestRange(int row, int from, int to, uint16 *ref) {
   memcpy(ref + from, (s_rest_known[row] & bit) ? s_rest[row] + from : aux + from, (to - from) * sizeof(uint16));
 }
 
+void ReplacePalette_RestRow(int row, uint16 *out) {
+  out[0] = 0;
+  RestRange(row, 1, kRowColors / 2, out);
+  RestRange(row, kRowColors / 2, kRowColors, out);
+}
+
 static bool Same(const uint16 *a, const uint16 *b, int from, int to) {
   return memcmp(a + from, b + from, (to - from) * sizeof(uint16)) == 0;
 }
