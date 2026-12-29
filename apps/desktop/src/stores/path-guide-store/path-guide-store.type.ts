@@ -14,7 +14,9 @@ interface PathGuideShown extends PathNewsFacts {
 
 interface PathGuideState extends PathGuideShown {
   asked: number;
+  sold: string | null;
   ask: (target: string, isOpen: boolean) => void;
+  sell: (target: string) => void;
   tell: (news: PathNews, facts?: PathNewsFacts) => void;
   drop: () => void;
 }

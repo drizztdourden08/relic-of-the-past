@@ -3,6 +3,7 @@ import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
 import type { SellerTermsView } from '../sellers';
+import type { SeedTellers } from '../tellers';
 
 interface SeedTwists {
   fluteDigSpot?: number;
@@ -13,6 +14,7 @@ interface SeedTwists {
   openStart?: boolean;
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
+  tellers?: SeedTellers;
 }
 
 export type { SeedTwists };

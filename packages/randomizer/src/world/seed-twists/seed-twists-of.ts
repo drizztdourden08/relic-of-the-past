@@ -8,6 +8,7 @@ import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { startOfGame } from '../start-of-game';
+import { tellersOfSeed } from '../tellers';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
@@ -17,6 +18,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
   const minigames = minigameSettingsOf(values);
   const sellers = sellerTermsOfSeed(seed, values);
   const bushes = bushesOfSeed(seed, values);
+  const tellers = tellersOfSeed(seed, values);
   return {
     ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
     ...(changesMinigames(minigames) ? { minigames } : {}),
@@ -26,6 +28,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     ...(startOfGame(values).openStart ? { openStart: true } : {}),
     ...(bushes === undefined ? {} : { bushes }),
     ...(Object.keys(sellers).length > 0 ? { sellers } : {}),
+    ...(tellers === undefined ? {} : { tellers }),
   };
 };
 
