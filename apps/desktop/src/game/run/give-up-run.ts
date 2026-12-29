@@ -4,6 +4,7 @@ import { wasmGetRunSlotHash, wasmRunClockResync } from '@rotp/game-core';
 import { useRunStore } from '../../stores/run-store';
 import { activateRun } from './activate-run';
 import { applyToRun } from './apply-to-run';
+import { noteRaceProof } from './note-race-proof';
 import { openRunFor } from './open-run-for';
 import { persistRun } from './persist-run';
 import { runJobNow } from './run-job-now';
@@ -16,6 +17,7 @@ const giveUpNow = async (at: number): Promise<void> => {
   const wasPlaying = run.status === 'running';
   applyToRun({ kind: 'given-up', at });
   await persistRun();
+  void noteRaceProof();
   if (run.setup.race !== undefined) return;
   const next = await openRunFor({ slot: run.slot, hash: wasmGetRunSlotHash() }, true, at);
   if (next === null) return;

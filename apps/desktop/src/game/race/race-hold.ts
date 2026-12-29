@@ -2,6 +2,7 @@
 import { coreHold, resumeAudio, suspendAudio, wasmSetPaused } from '@rotp/game-core';
 import { peekInputManager } from '@app/input/input-manager/peek-input-manager';
 import { RACE_STORE_AT_REST, useRaceStore } from '@app/stores/race-store';
+import { startProof } from '../race-proof/start-proof';
 import { activeRace } from './active-race';
 
 const timer: { id: ReturnType<typeof setTimeout> | null } = { id: null };
@@ -28,6 +29,7 @@ const forget = (): void => {
 const release = (): void => {
   if (!coreHold.on) return;
   forget();
+  startProof();
   const paused = peekInputManager()?.isPaused() ?? false;
   wasmSetPaused(paused);
   if (!paused) resumeAudio();
