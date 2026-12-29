@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import type { HTMLAttributes, TouchList } from 'react';
+import type { TouchList } from 'react';
 import { zoomMapPage } from '@app/game/map-view';
 import { WHEEL_SPEED } from '../LayoutMenuView.constants';
 import type { ZoomHandlers } from '../LayoutMenuView.type';

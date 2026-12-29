@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { isBindingDown, schemeRuntime, withRoleButtons } from '@rotp/input-mapping';
 import { menuControls } from './menu-controls';
-import { stickTilt } from './stick-tilt';
+import { tellTilt } from './tell-tilt';
 import type { ExtraVerbUse, MenuReader } from '@rotp/input-mapping';
 import type { MenuControl, MenuReaderInput } from './menu-presses.type';
 
@@ -28,8 +28,7 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
     onHeld?.(controls.filter((_, i) => down[i]).flatMap(({ presses }) => presses));
     const tapped = controls.filter((_, i) => down[i] && !before[i]);
     for (const { presses, slot } of tapped) onTap({ presses, slot });
-    const tilt = onTilt ? stickTilt(sample) : 0;
-    if (tilt !== 0) onTilt?.(tilt);
+    tellTilt(sample, onTilt);
   };
 };
 

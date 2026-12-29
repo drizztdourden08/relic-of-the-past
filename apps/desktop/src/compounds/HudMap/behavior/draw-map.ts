@@ -6,7 +6,7 @@ import { drawMark } from './draw-mark';
 import { drawSign } from './draw-sign';
 import { keptPiece } from './kept-piece';
 import { HERO_GLOW, HERO_PATH, MARK_SIZES } from './mark-paths.constants';
-import type { HudMapProps, MapDrawing, MapPiece, MapPose, MapSight } from '../HudMap.type';
+import type { MapDrawing, MapPiece, MapPose } from '../HudMap.type';
 
 const inSight = ({ x, y }: MapPiece, { sight, size }: MapDrawing): boolean => {
   const reach = Math.hypot(size.w, size.h) / 2 / sight.scale + SCREEN_CELLS * 0.75;
@@ -26,7 +26,7 @@ const drawPieces = (drawing: MapDrawing): void => {
   ctx.translate(-sight.x, -sight.y);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  if (look.grid !== null && view.box) drawGrid(ctx, { box: view.box, sight, size: drawing.size, color: look.grid });
+  if (look.grid !== null) drawGrid(ctx, { sight, size: drawing.size, color: look.grid });
   pieces.forEach(({ piece, art }) => { if (art.edge) place(art.edge, piece); });
   pieces.forEach(({ piece, art }) => place(art.floor, piece));
   const door = Math.max(DOOR_CELLS, (sign * DOOR_OF_SIGN) / sight.scale);

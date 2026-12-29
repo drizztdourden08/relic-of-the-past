@@ -6,4 +6,4 @@ interface WorldMapState {
   lookAt: (look: MapSpot | null) => void;
 }
 
-export type { MapSpot, WorldMapState };
+export type { WorldMapState };

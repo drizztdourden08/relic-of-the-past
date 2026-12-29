@@ -712,5 +712,6 @@
   "schema.map.door": "Porte aperte e gradini",
   "schema.map.key": "Porte con chiave piccola",
   "schema.map.big-key": "Porte con chiave grande",
-  "schema.map.slat": "Saracinesche"
+  "schema.map.slat": "Saracinesche",
+  "variable.map-floors.note": "Quanti piani del dungeon può mostrare la mappa."
 }

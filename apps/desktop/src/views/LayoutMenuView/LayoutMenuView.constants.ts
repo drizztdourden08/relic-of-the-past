@@ -1,6 +1,6 @@
 /* @layer renderer-hud @kind constants */
 import type { HudHeroPose, HudMenuPress, HudScreenSide } from '@rotp/hud';
-import { ROOM_ENTRY } from '@app/game/map-view';
+import { FLOOR_ENTRY, ROOM_ENTRY } from '@app/game/map-view';
 import type { GameSnapshot, MenuEngine } from './LayoutMenuView.type';
 
 const HERO_ACTIONS: readonly { pose: HudHeroPose; action: number; frame: number }[] = [
@@ -48,7 +48,10 @@ const TILT_SPEED = 0.04;
 
 const ROOM_ADDRESS = new RegExp(`#${ROOM_ENTRY}(\\d+)`);
 
+const FLOOR_ADDRESS = new RegExp(`#${FLOOR_ENTRY}(\\d+)`);
+
 export {
-  HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, LONGEST_PAN_MS, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE, PAN_PER_SECOND, PRESSED_MS,
-  QUICK_CANCEL, REPEAT_DELAY_MS, REPEAT_EVERY_MS, ROOM_ADDRESS, SHORTEST_STEP_MS, SLIDE_OUT, SLOW_STEP_MS, TILT_SPEED, WHEEL_SPEED,
+  FLOOR_ADDRESS, HERO_ACTIONS, HERO_FACING, HIDDEN_SCALE, LONGEST_PAN_MS, NOTHING_DRAWN, NOT_TAKEN, OPTIONS_PAGE, PAN_PER_SECOND,
+  PRESSED_MS, QUICK_CANCEL, REPEAT_DELAY_MS, REPEAT_EVERY_MS, ROOM_ADDRESS, SHORTEST_STEP_MS, SLIDE_OUT, SLOW_STEP_MS, TILT_SPEED,
+  WHEEL_SPEED,
 };

@@ -18,7 +18,7 @@ const useMapFile = (place: MapPlace | null): MapFile | null => {
     return () => { wanted.current = false; };
   }, [key, place]);
 
-  return loaded && loaded.key === key ? loaded.file : null;
+  return loaded?.key === key ? loaded.file : null;
 };
 
 export { useMapFile };

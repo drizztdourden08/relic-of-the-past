@@ -32,6 +32,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'minimapSigns',
   'minimapTurns',
   'hudMenuOrder',
+  'hudButtonSize',
   'modernScheme',
   'enhancedMode7',
   'noSpriteLimits',

@@ -712,5 +712,6 @@
   "schema.map.door": "Open doors and steps",
   "schema.map.key": "Doors for a small key",
   "schema.map.big-key": "Doors for the Big Key",
-  "schema.map.slat": "Shutters"
+  "schema.map.slat": "Shutters",
+  "variable.map-floors.note": "How many floors of the dungeon the map can show."
 }

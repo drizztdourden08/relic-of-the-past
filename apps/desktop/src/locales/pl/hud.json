@@ -712,5 +712,6 @@
   "schema.map.door": "Otwarte drzwi i stopnie",
   "schema.map.key": "Drzwi na mały klucz",
   "schema.map.big-key": "Drzwi na duży klucz",
-  "schema.map.slat": "Kraty"
+  "schema.map.slat": "Kraty",
+  "variable.map-floors.note": "Ile pięter lochu może pokazać mapa."
 }

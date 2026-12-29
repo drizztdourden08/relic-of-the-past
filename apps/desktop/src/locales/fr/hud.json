@@ -712,5 +712,6 @@
   "schema.map.door": "Portes ouvertes et marches",
   "schema.map.key": "Portes à petite clé",
   "schema.map.big-key": "Portes à grande clé",
-  "schema.map.slat": "Herses"
+  "schema.map.slat": "Herses",
+  "variable.map-floors.note": "Combien d'étages du donjon la carte peut montrer."
 }

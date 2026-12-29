@@ -69,4 +69,6 @@ const steps: DrawDoor = (ctx, look) => {
   }
 };
 
-export { broken, locked, passage, slats, steps };
+const doorDrawings = { broken, locked, passage, slats, steps };
+
+export { doorDrawings };

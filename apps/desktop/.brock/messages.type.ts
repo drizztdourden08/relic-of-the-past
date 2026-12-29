@@ -979,10 +979,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'input:overlay.leftStick': Record<never, never>;
     'input:overlay.rightStick': Record<never, never>;
     'input:overlay.dpad': Record<never, never>;
-    'input:overlay.direction.up': Record<never, never>;
-    'input:overlay.direction.right': Record<never, never>;
-    'input:overlay.direction.down': Record<never, never>;
-    'input:overlay.direction.left': Record<never, never>;
     'input:overlay.view': Record<never, never>;
     'input:overlay.menu': Record<never, never>;
     'input:overlay.share': Record<never, never>;
@@ -2203,11 +2199,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:lobby.failure.yaml-too-large': { size: string | number; limit: string | number };
     'randomizer:lobby.failure.upload-too-large': { size: string | number; limit: string | number };
     'randomizer:lobby.failure.not-stored': Record<never, never>;
-    'randomizer:lobby.failure.setup-unavailable': Record<never, never>;
-    'randomizer:lobby.failure.setup-mismatch': Record<never, never>;
-    'randomizer:lobby.failure.setup-check': Record<never, never>;
-    'randomizer:lobby.failure.build-unanswered': Record<never, never>;
-    'randomizer:lobby.failure.sign-failed': Record<never, never>;
     'randomizer:lobby.error.untrusted-app': { app: string | number };
     'randomizer:lobby.error.not-found': Record<never, never>;
     'randomizer:lobby.error.closed': Record<never, never>;
@@ -6436,6 +6427,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.map.key': Record<never, never>;
     'hud:schema.map.big-key': Record<never, never>;
     'hud:schema.map.slat': Record<never, never>;
+    'hud:variable.map-floors.note': Record<never, never>;
     'language-editor:actions.export.busy': Record<never, never>;
     'language-editor:actions.export.group': Record<never, never>;
     'language-editor:actions.export.rlang': Record<never, never>;

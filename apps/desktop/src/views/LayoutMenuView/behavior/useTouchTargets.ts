@@ -18,8 +18,9 @@ const useTouchTargets = (viewport: HudViewport, { ctx, art }: HudDrawing): Touch
 
   return useMemo(() => {
     if (!pad) return NO_TARGETS;
-    const { spots } = pad;
-    return { spots, nodes: onTouchButtons(buttons, spots.filter(({ slot }) => filled.some(({ index }) => index === slot))) };
+    const { spots, view } = pad;
+    const held = spots.filter(({ slot }) => filled.some(({ index }) => index === slot));
+    return { spots, nodes: onTouchButtons(buttons, held, view) };
   }, [buttons, filled, pad]);
 };
 

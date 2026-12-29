@@ -7,7 +7,6 @@ import { mapPage } from './map-page';
 import { pageWords } from './page-words';
 import { EVERY_SIGN, SAMPLE_ENTRANCE, SAMPLE_FACTS, SAMPLE_ROOM, SAMPLE_SPOT } from './sample-map.constants';
 import type { MapPage } from './map-page.type';
-import type { MapFacts, MapSignGroup } from './map-view.type';
 
 const sampleMap = (map: DungeonMap, now: MapState, notSeen: string): { around: HudMapView; page: MapPage } => {
   const pose = (): ReturnType<HudMapView['pose']> => SAMPLE_SPOT;

@@ -1,6 +1,6 @@
 /* @layer renderer-lib @kind logic */
-import type { DoorView, MapDoor, MapRoomView } from '@rotp/game-data';
-import type { MapDoorway, MapDoorwayKind } from '@app/compounds/HudMap';
+import type { DoorView, MapRoomView } from '@rotp/game-data';
+import type { MapDoorway } from '@app/compounds/HudMap';
 import { isUnlocked } from './door-lock';
 import { doorPoint } from './door-point';
 import { DRAWN_AS } from './map-view.constants';
