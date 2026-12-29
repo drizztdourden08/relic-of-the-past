@@ -25,6 +25,8 @@
   "screens.description": "A small line says how many screens lie ahead.",
   "news.screens": "{count, plural, one {# screen ahead} other {# screens ahead}}",
   "news.not-yet": "You cannot get there yet.",
+  "news.money": "You need more Rupees to get there.",
+  "price": "{price} Rupees",
   "news.hidden": "Something is hidden here.",
   "news.unknown": "No way is known for this check."
 }

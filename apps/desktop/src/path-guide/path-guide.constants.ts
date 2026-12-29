@@ -1,7 +1,10 @@
 /* @layer renderer-lib @kind constants */
 import type { ItemId } from '@rotp/game-data';
+import type { PathReply } from './path-guide.type';
 
 const PATH_ACTION = 'rotp-path-to-check';
+
+const NO_PATH_KNOWN: PathReply = { kind: 'unknown' };
 
 const LAMP: ItemId = 'item-019';
 const NO_PALACE = 0xff;
@@ -28,9 +31,10 @@ const SETTLE_FRAMES = 6;
 const LONGEST_STEP = 0.1;
 const PERCENT = 100;
 const NEWS_SECONDS = 4;
+const SECOND_MS = 1000;
 
 export {
   CELL_LIFT, CELL_PX, DARK_LIGHT, DOOR_KINDS, EXIT_PX, FADE_SECONDS, FEET_DOWN, FEET_RIGHT, GROW_PX_PER_SECOND, GROW_START, LAMP,
-  LONGEST_STEP, NEAR_CELLS, NEWS_SECONDS, NO_PALACE, PATH_ACTION, PERCENT, SETTLE_FRAMES, SKIP_PX, STRAY_PX, STRAY_SECONDS,
-  WALK_STEPS,
+  LONGEST_STEP, NEAR_CELLS, NEWS_SECONDS, NO_PALACE, NO_PATH_KNOWN, PATH_ACTION, PERCENT, SECOND_MS, SETTLE_FRAMES, SKIP_PX, STRAY_PX,
+  STRAY_SECONDS, WALK_STEPS,
 };

@@ -26,5 +26,7 @@
   "news.screens": "{count, plural, one {# skärm kvar} other {# skärmar kvar}}",
   "news.not-yet": "Du kan inte ta dig dit än.",
   "news.hidden": "Något är dolt här.",
-  "news.unknown": "Ingen väg är känd till den här kontrollen."
+  "news.unknown": "Ingen väg är känd till den här kontrollen.",
+  "news.money": "Du behöver fler rupier för att komma dit.",
+  "price": "{price} rupier"
 }

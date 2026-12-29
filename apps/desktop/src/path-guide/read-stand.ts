@@ -1,36 +1,29 @@
 /* @layer renderer-lib @kind logic */
 import { readPathCameFrom, readPathField, readPathSave } from '@rotp/game-core';
-import type { EmscriptenModule, WalkField } from '@rotp/game-core';
+import type { EmscriptenModule } from '@rotp/game-core';
+import type { GameUIState } from '@rotp/game-data';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { NO_PALACE } from './path-guide.constants';
 import type { PathOrder } from './path-guide.type';
 import { possessionsNow } from './possessions-now';
+import type { StandReading } from './read-stand.type';
 
-interface StandReading {
-  field: WalkField;
-  order: Omit<PathOrder, 'target'>;
-}
+const houseOf = (core: EmscriptenModule, { isIndoors, palaceIndex }: GameUIState['map']): Pick<PathOrder, 'cameFrom'> & { palace: number | null } => {
+  if (!isIndoors) return { cameFrom: null, palace: null };
+  const palace = palaceIndex & NO_PALACE;
+  const door = readPathCameFrom(core);
+  return { cameFrom: door && door.area, palace: palace === NO_PALACE ? null : palace };
+};
 
 const readStand = (core: EmscriptenModule): StandReading | null => {
   const { map } = useGameUIStore.getState();
-  const field = readPathField(core, !map.isIndoors);
-  const save = readPathSave(core);
+  const [field, save] = [readPathField(core, !map.isIndoors), readPathSave(core)];
   const here = field?.nodes[0];
   if (!field || !save || !here) return null;
-  const palace = map.palaceIndex & NO_PALACE;
-  return {
-    field,
-    order: {
-      stand: {
-        isIndoors: map.isIndoors,
-        index: map.isIndoors ? map.roomIndex : map.overworldAreaIndex,
-        spot: { floor: here.floor, row: here.row, column: here.col },
-      },
-      cameFrom: map.isIndoors ? readPathCameFrom(core)?.area ?? null : null,
-      has: possessionsNow(save, map.isIndoors && palace !== NO_PALACE ? palace : null),
-    },
-  };
+  const { cameFrom, palace } = houseOf(core, map);
+  const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
+  const spot = { floor: here.floor, row: here.row, column: here.col };
+  return { field, order: { stand: { isIndoors: map.isIndoors, index, spot }, cameFrom, has: possessionsNow(save, palace) } };
 };
 
 export { readStand };
-export type { StandReading };

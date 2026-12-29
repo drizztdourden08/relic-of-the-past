@@ -1,45 +1,44 @@
 /* @layer bridge-wasm @kind logic */
+import { valueAt } from '../atlas';
 import {
-  AREAS, CASTLE_PALACES, DOORS_KEPT, FIRST_DOOR_BIT, FIRST_KEY_BIT, NO_KEYS, PALACES, ROOMS, SAVE_AT,
+  AREAS, CASTLE_PALACES, DOORS_KEPT, FIRST_DOOR_BIT, FIRST_KEY_BIT, NO_KEYS, PALACE_IDS, ROOMS, SAVE_AT,
 } from './possessions.constants';
-import type { Possessions } from './route.type';
+import type { PossessionsOfSave } from './possessions-of-save.type';
 
-type FromSave = Pick<Possessions, 'areaBits' | 'openDoors' | 'keys' | 'bigKeys' | 'stage' | 'rupees' | 'hasFollower'>;
-
-const wordAt = (save: Uint8Array, at: number): number => (save[at] ?? 0) | ((save[at + 1] ?? 0) << 8);
+const wordAt = (save: Uint8Array, at: number): number => valueAt(save, at) | (valueAt(save, at + 1) << 8);
 
 const doorsOf = (save: Uint8Array): Set<string> => {
   const open = new Set<string>();
   for (let room = 0; room < ROOMS; room += 1) {
-    const doors = save[room * 2 + 1] ?? 0;
+    const doors = valueAt(save, room * 2 + 1);
     for (let door = 0; door < DOORS_KEPT; door += 1) if (doors & (FIRST_DOOR_BIT >> door)) open.add(`${room}:${door}`);
   }
   return open;
 };
 
-const keyCount = (value: number | undefined): number => (value === undefined || value === NO_KEYS ? 0 : value);
+const keyCount = (save: Uint8Array, at: number): number => valueAt(save, at) % NO_KEYS;
 
 const keysOf = (save: Uint8Array, palaceNow: number | null): Map<number, number> => {
-  const keys = new Map(Array.from({ length: PALACES }, (_none, nth) => [nth * 2, keyCount(save[SAVE_AT.keysOf + nth])] as const));
+  const keys = new Map(PALACE_IDS.map((palace, nth) => [palace, keyCount(save, SAVE_AT.keysOf + nth)]));
   if (palaceNow === null) return keys;
   const shared = CASTLE_PALACES.includes(palaceNow) ? CASTLE_PALACES : [palaceNow];
-  for (const palace of shared) keys.set(palace, keyCount(save[SAVE_AT.keysInHand]));
+  for (const palace of shared) keys.set(palace, keyCount(save, SAVE_AT.keysInHand));
   return keys;
 };
 
 const bigKeysOf = (save: Uint8Array): Set<number> => {
   const held = wordAt(save, SAVE_AT.bigKeys);
-  return new Set(Array.from({ length: PALACES }, (_none, nth) => nth * 2).filter((palace) => (held & (FIRST_KEY_BIT >> (palace / 2))) !== 0));
+  return new Set(PALACE_IDS.filter((_palace, nth) => (held & (FIRST_KEY_BIT >> nth)) !== 0));
 };
 
-const possessionsOfSave = (save: Uint8Array, palaceNow: number | null): FromSave => ({
+const possessionsOfSave = (save: Uint8Array, palaceNow: number | null): PossessionsOfSave => ({
   areaBits: save.slice(SAVE_AT.areaBits, SAVE_AT.areaBits + AREAS),
   openDoors: doorsOf(save),
   keys: keysOf(save, palaceNow),
   bigKeys: bigKeysOf(save),
-  stage: save[SAVE_AT.stage] ?? 0,
+  stage: valueAt(save, SAVE_AT.stage),
   rupees: wordAt(save, SAVE_AT.rupees),
-  hasFollower: (save[SAVE_AT.follower] ?? 0) !== 0,
+  hasFollower: valueAt(save, SAVE_AT.follower) !== 0,
 });
 
 export { possessionsOfSave };

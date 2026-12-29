@@ -2,8 +2,7 @@
 import type { KeyboardEvent } from 'react';
 import type { CheckRecord, CheckStatus } from '@rotp/game-data';
 import type { PathPress, TrackerPath } from '../ChecksTracker.type';
-
-const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
+import { PRESS_KEYS } from './path-press.constants';
 
 const pathPress = (path: TrackerPath | undefined, check: CheckRecord, status: CheckStatus): PathPress => {
   if (!path || status === 'completed') return {};

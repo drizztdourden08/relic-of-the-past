@@ -4,10 +4,8 @@ import type { RefObject } from 'react';
 import type { GameSettings } from '@rotp/features';
 import { createRibbonRenderer, getModule, viewOrigin, wasmGetPaused, wasmGetViewportInfo } from '@rotp/game-core';
 import type { RibbonLook, ViewportInfo } from '@rotp/game-core';
-import { LONGEST_STEP, PERCENT, createPathGuide, ribbonColours } from '@app/path-guide';
+import { LONGEST_STEP, PERCENT, SECOND_MS, createPathGuide, ribbonColours } from '@app/path-guide';
 import type { PathRibbonProps } from '../PathRibbon.type';
-
-const MS = 1000;
 
 const fitCanvas = (canvas: HTMLCanvasElement, look: RibbonLook, viewport: ViewportInfo, size: PathRibbonProps): void => {
   const [width, height] = look === 'pixels'
@@ -34,7 +32,7 @@ const usePathRibbon = (canvasRef: RefObject<HTMLCanvasElement | null>, size: Pat
 
     const draw = (now: number): void => {
       request = requestAnimationFrame(draw);
-      const seconds = wasmGetPaused() ? 0 : Math.min(LONGEST_STEP, (now - before) / MS);
+      const seconds = wasmGetPaused() ? 0 : Math.min(LONGEST_STEP, (now - before) / SECOND_MS);
       before = now;
       clock += seconds;
       const viewport = wasmGetViewportInfo();

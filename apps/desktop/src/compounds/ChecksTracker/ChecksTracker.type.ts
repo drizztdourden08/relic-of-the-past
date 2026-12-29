@@ -17,7 +17,13 @@ interface TrackerPanels {
   tags: boolean;
 }
 
+interface PathPriceProps {
+  path?: TrackerPath;
+  checkId: string;
+}
+
 interface TrackerPath {
+  prices: Readonly<Record<string, number>>;
   target: string | null;
   onAsk: (checkId: string, isOpen: boolean) => void;
 }
@@ -209,7 +215,7 @@ interface TrackerSummaryProps {
 
 export type {
   CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PathPress, PlaceNameProps, StatusKey,
+  FilterSearchProps, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PathPress, PathPriceProps, PlaceNameProps, StatusKey,
   SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
   TrackerLogicTogglesProps, TrackerPanels, TrackerPath, TrackerShape, TrackerSummaryProps, ViewMode,
 };

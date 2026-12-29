@@ -45,7 +45,7 @@ interface PathLeg {
   isDark: boolean;
 }
 
-type PathReply = { kind: 'leg'; leg: PathLeg } | { kind: 'not-yet' } | { kind: 'unknown' };
+type PathReply = { kind: 'leg'; leg: PathLeg } | { kind: 'money' } | { kind: 'not-yet' } | { kind: 'unknown' };
 
 interface PathReplySlip {
   id: number;
@@ -70,14 +70,26 @@ interface DrawnWay {
   isLeaving: boolean;
 }
 
-interface PathFrameInput {
-  viewport: ViewportInfo;
-  seconds: number;
-  hidden: PathHidden;
+interface PathShown {
+  ways: readonly DrawnWay[];
+  light: number;
+}
+
+interface LegDrawing {
+  show: (leg: PathLeg, origin: RibbonPoint, stopsAtHidden: boolean) => void;
+  leave: () => void;
+  move: (feet: RibbonPoint, seconds: number) => boolean;
+  shown: () => PathShown;
+}
+
+interface PlaceWatch {
+  look: (viewport: ViewportInfo) => boolean;
+  place: () => string;
+  isSettled: () => boolean;
 }
 
 interface PathGuide {
-  frame: (input: PathFrameInput) => { ways: readonly DrawnWay[]; light: number };
+  frame: (input: { viewport: ViewportInfo; seconds: number; hidden: PathHidden }) => PathShown;
   stop: () => void;
 }
 
@@ -87,5 +99,6 @@ interface PathFinder {
 }
 
 export type {
-  DrawnWay, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathFrameInput, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply, PathReplySlip, PathSpot, PathStand,
+  DrawnWay, LegDrawing, LegShape, PathAsk, PathAtlas, PathEnd, PathFinder, PathGuide, PathLeg, PathOrder, PathOrderSlip, PathReply,
+  PathReplySlip, PathSpot, PathStand, PlaceWatch,
 };

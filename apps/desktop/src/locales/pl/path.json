@@ -26,5 +26,7 @@
   "news.screens": "{count, plural, one {Jeszcze # ekran} few {Jeszcze # ekrany} many {Jeszcze # ekranów} other {Jeszcze # ekranu}}",
   "news.not-yet": "Jeszcze nie możesz tam dotrzeć.",
   "news.hidden": "Coś jest tu ukryte.",
-  "news.unknown": "Nie znamy drogi do tej kontroli."
+  "news.unknown": "Nie znamy drogi do tej kontroli.",
+  "news.money": "Potrzebujesz więcej rupii, żeby się tam dostać.",
+  "price": "{price} rupii"
 }

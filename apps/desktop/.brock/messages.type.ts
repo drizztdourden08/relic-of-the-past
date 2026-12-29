@@ -7119,6 +7119,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:screens.description': Record<never, never>;
     'path:news.screens': { count: number };
     'path:news.not-yet': Record<never, never>;
+    'path:news.money': Record<never, never>;
+    'path:price': { price: string | number };
     'path:news.hidden': Record<never, never>;
     'path:news.unknown': Record<never, never>;
     'profiles:controls.absent.note': Record<never, never>;

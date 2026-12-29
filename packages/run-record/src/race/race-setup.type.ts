@@ -16,7 +16,6 @@ interface RaceAllow {
   turbo: boolean;
   cheats: boolean;
   pause: boolean;
-  /** A click in the tracker draws the way to a check. Races made before it have no such line: off. */
   path?: boolean;
 }
 

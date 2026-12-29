@@ -1,51 +1,44 @@
 /* @layer bridge-wasm @kind logic */
-import type { AtlasEdgeList, AtlasGraph, AtlasPassage } from './atlas-graph.type';
+import type { AtlasPassage } from './atlas-graph.type';
+import type { AtlasEdge, AtlasEdgeList, EdgeTable } from './edge-list.type';
+import { valueAt } from './value-at';
 
-type EdgeTable = Pick<AtlasGraph, 'first' | 'to' | 'cost' | 'edgeNeed' | 'passage' | 'passages'>;
+const firstOf = (list: readonly AtlasEdge[], count: number): Uint32Array => {
+  const first = new Uint32Array(count + 1);
+  for (const { from } of list) first[from + 1] = valueAt(first, from + 1) + 1;
+  for (let at = 0; at < count; at += 1) first[at + 1] = valueAt(first, at + 1) + valueAt(first, at);
+  return first;
+};
 
-interface EdgeCollector extends AtlasEdgeList {
-  pack: (count: number) => EdgeTable;
-}
+const packed = (list: readonly AtlasEdge[], passages: readonly AtlasPassage[], count: number): EdgeTable => {
+  const first = firstOf(list, count);
+  const free = first.slice();
+  const table: EdgeTable = {
+    first,
+    to: new Uint32Array(list.length),
+    cost: new Uint16Array(list.length),
+    edgeNeed: new Uint16Array(list.length),
+    passage: new Uint16Array(list.length),
+    passages,
+  };
+  for (const { from, to, cost, need = 0, passage = 0 } of list) {
+    const slot = valueAt(free, from);
+    free[from] = slot + 1;
+    table.to[slot] = to;
+    table.cost[slot] = cost;
+    table.edgeNeed[slot] = need;
+    table.passage[slot] = passage;
+  }
+  return table;
+};
 
-const edgeList = (): EdgeCollector => {
-  const from: number[] = [];
-  const to: number[] = [];
-  const cost: number[] = [];
-  const need: number[] = [];
-  const passage: number[] = [];
+const edgeList = (): AtlasEdgeList => {
+  const list: AtlasEdge[] = [];
   const passages: AtlasPassage[] = [{ kind: 'edge', way: null }];
   return {
-    add: (source, target, price, needed = 0, by = 0) => {
-      from.push(source);
-      to.push(target);
-      cost.push(price);
-      need.push(needed);
-      passage.push(by);
-    },
+    add: (edge) => list.push(edge),
     passageOf: (entry) => passages.push(entry) - 1,
-    pack: (count) => {
-      const first = new Uint32Array(count + 1);
-      for (const source of from) first[source + 1] = (first[source + 1] ?? 0) + 1;
-      for (let at = 0; at < count; at += 1) first[at + 1] = (first[at + 1] ?? 0) + (first[at] ?? 0);
-      const free = first.slice();
-      const table: EdgeTable = {
-        first,
-        to: new Uint32Array(from.length),
-        cost: new Uint16Array(from.length),
-        edgeNeed: new Uint16Array(from.length),
-        passage: new Uint16Array(from.length),
-        passages,
-      };
-      from.forEach((source, edge) => {
-        const slot = free[source] ?? 0;
-        free[source] = slot + 1;
-        table.to[slot] = to[edge] ?? 0;
-        table.cost[slot] = cost[edge] ?? 0;
-        table.edgeNeed[slot] = need[edge] ?? 0;
-        table.passage[slot] = passage[edge] ?? 0;
-      });
-      return table;
-    },
+    pack: (count) => packed(list, passages, count),
   };
 };
 

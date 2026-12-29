@@ -1,28 +1,29 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasPlaceId } from '@rotp/game-data/world-atlas';
+import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
 import { needMet } from './need-met';
-import { FLOOR_GAP, NEAR_REACH } from './route.constants';
+import { FLOOR_GAP, NEAR_STEPS } from './route.constants';
 import type { Possessions, RouteSpot } from './route.type';
 
-const nearestNode = ({ places, placeOf, need, needs }: AtlasGraph, id: AtlasPlaceId, spot: RouteSpot, has: Possessions): number => {
-  const place = places[placeOf.get(id) ?? -1];
+const spotsAround = ({ floor, row, column }: RouteSpot, span: number): (RouteSpot & { gap: number })[] =>
+  [floor, 1 - floor].flatMap((level) => NEAR_STEPS.flatMap((down) => NEAR_STEPS.map((right) => ({
+    floor: level,
+    row: row + down,
+    column: column + right,
+    gap: Math.abs(down) + Math.abs(right) + (level === floor ? 0 : FLOOR_GAP),
+  })))).filter((spot) => Math.min(spot.row, spot.column) >= 0 && Math.max(spot.row, spot.column) < span);
+
+const nearestNode = ({ places, need, needs }: AtlasGraph, id: AtlasPlaceId, from: RouteSpot, has: Possessions): number => {
+  const place = places.find((candidate) => candidate.id === id);
   if (!place) return -1;
   const { span, nodes } = place;
-  const isOpen = (node: number): boolean => node >= 0 && needMet(needs[need[node] ?? 0] ?? '', has);
-  let best = { node: -1, gap: Number.POSITIVE_INFINITY };
-  for (const floor of [spot.floor, 1 - spot.floor]) {
-    for (let down = -NEAR_REACH; down <= NEAR_REACH; down += 1) {
-      for (let right = -NEAR_REACH; right <= NEAR_REACH; right += 1) {
-        const [row, column] = [spot.row + down, spot.column + right];
-        if (row < 0 || column < 0 || row >= span || column >= span) continue;
-        const node = nodes[(floor * span + row) * span + column] ?? -1;
-        const gap = Math.abs(down) + Math.abs(right) + (floor === spot.floor ? 0 : FLOOR_GAP);
-        if (gap < best.gap && isOpen(node)) best = { node, gap };
-      }
-    }
-  }
-  return best.node;
+  const isOpen = (node: number): boolean => node >= 0 && needMet(String(needs[valueAt(need, node)]), has);
+  const [best] = spotsAround(from, span)
+    .map(({ floor, row, column, gap }) => ({ gap, node: valueAt(nodes, (floor * span + row) * span + column, -1) }))
+    .filter(({ node }) => isOpen(node))
+    .sort((a, b) => a.gap - b.gap);
+  return best ? best.node : -1;
 };
 
 export { nearestNode };

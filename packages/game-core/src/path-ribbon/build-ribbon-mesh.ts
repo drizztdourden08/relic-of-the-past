@@ -1,10 +1,7 @@
 /* @layer bridge-wasm @kind logic */
-import { HALF_WIDTH_PX, TANGENT_REACH, WHIRL_HALF_PX } from './path-ribbon.constants';
+import { CORNERS, HALF_WIDTH_PX, TANGENT_REACH, WHIRL_HALF_PX, WHIRL_KIND } from './path-ribbon.constants';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl } from './path-ribbon.type';
 import { smoothLine } from './smooth-line';
-
-const WHIRL_KIND = 2;
-const CORNERS = [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const;
 
 const nearestOn = (line: readonly RibbonPoint[], { x, y }: RibbonPoint): { at: number; gap: number } => {
   let best = { at: 0, gap: Number.POSITIVE_INFINITY };

@@ -26,5 +26,7 @@
   "news.screens": "{count, plural, one {Ancora # schermata} other {Ancora # schermate}}",
   "news.not-yet": "Non puoi ancora arrivarci.",
   "news.hidden": "Qui è nascosto qualcosa.",
-  "news.unknown": "Per questo controllo non si conosce una via."
+  "news.unknown": "Per questo controllo non si conosce una via.",
+  "news.money": "Ti servono più rupie per arrivarci.",
+  "price": "{price} rupie"
 }

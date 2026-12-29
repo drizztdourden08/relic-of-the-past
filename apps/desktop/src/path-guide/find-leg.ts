@@ -3,6 +3,7 @@ import { checkNodes, findRoute, legMarks, nearestNode } from '@rotp/navigation';
 import type { AtlasGraph, Possessions, Route, RouteLeg } from '@rotp/navigation';
 import { DOOR_KINDS } from './path-guide.constants';
 import type { PathAtlas, PathEnd, PathLeg, PathOrder, PathReply, PathSpot, PathStand } from './path-guide.type';
+import { ANY_PRICE } from './path-prices.constants';
 
 const placeIdOf = ({ isIndoors, index }: Pick<PathStand, 'isIndoors' | 'index'>): string => `${isIndoors ? 'room' : 'overworld'}:${index}`;
 
@@ -19,7 +20,7 @@ const endOf = ({ exit }: RouteLeg): PathEnd => {
 
 const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | null => {
   const [leg] = legs;
-  const place = leg && graph.places[graph.placeOf.get(leg.place) ?? -1];
+  const place = leg && graph.places.find(({ id }) => id === leg.place);
   if (!leg || !place) return null;
   return {
     cells: leg.cells.map((cell) => spotOf(cell, place.span)),
@@ -36,9 +37,13 @@ const findLeg = ({ graph, checks }: PathAtlas, { target, stand, cameFrom, has: h
   const record = checks[target];
   if (!record) return { kind: 'unknown' };
   const has: Possessions = { ...held, cameFrom: cameFrom === null ? null : placeIdOf({ isIndoors: false, index: cameFrom }) };
-  const from = nearestNode(graph, placeIdOf(stand), stand.spot, has);
-  const answer = findRoute(graph, { from, targets: checkNodes(graph, record), has });
-  const leg = answer.kind === 'route' ? legOf(graph, answer.route, has) : null;
+  const query = { from: nearestNode(graph, placeIdOf(stand), stand.spot, has), targets: checkNodes(graph, record) };
+  const answer = findRoute(graph, { ...query, has });
+  if (answer.kind === 'not-yet') {
+    const isMoneyShort = has.rupees < ANY_PRICE && findRoute(graph, { ...query, has: { ...has, rupees: ANY_PRICE } }).kind === 'route';
+    return { kind: isMoneyShort ? 'money' : 'not-yet' };
+  }
+  const leg = legOf(graph, answer.route, has);
   return leg ? { kind: 'leg', leg } : { kind: 'not-yet' };
 };
 

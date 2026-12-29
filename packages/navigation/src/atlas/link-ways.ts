@@ -1,14 +1,13 @@
 /* @layer bridge-wasm @kind logic */
-import type { AtlasPlaceRecord } from '@rotp/game-data/world-atlas';
-import type { AtlasEdgeList, AtlasPlace, NodeAt } from './atlas-graph.type';
-import type { NeedTable } from './need-table';
+import type { LinkPlace } from './graph-parts.type';
+import { valueAt } from './value-at';
 
-const linkWays = (record: AtlasPlaceRecord, place: AtlasPlace, nodeAt: NodeAt, needs: NeedTable, edges: AtlasEdgeList): void => {
-  for (const way of record.ways) {
-    const source = place.nodes[way.from] ?? -1;
-    const target = nodeAt(way.to, way.land);
-    if (source < 0 || target < 0) continue;
-    edges.add(source, target, way.cost, needs.numberOf(way.needs ?? []), edges.passageOf({ kind: way.kind, way }));
+const linkWays: LinkPlace = ({ ways }, { nodes }, { edges, needs, nodeAt }) => {
+  for (const way of ways) {
+    const { kind, cost, needs: asked = [] } = way;
+    const [from, to] = [valueAt(nodes, way.from, -1), nodeAt(way.to, way.land)];
+    if (from < 0 || to < 0) continue;
+    edges.add({ from, to, cost, need: needs.numberOf(asked), passage: edges.passageOf({ kind, way }) });
   }
 };
 

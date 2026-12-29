@@ -16,6 +16,4 @@ const moveWay = (way: DrawnWay, feet: RibbonPoint, seconds: number): DrawnWay =>
 const moveWays = (ways: readonly DrawnWay[], feet: RibbonPoint, seconds: number): DrawnWay[] =>
   ways.map((way) => moveWay(way, feet, seconds)).filter(({ fade }) => fade > 0);
 
-const leaveWays = (ways: readonly DrawnWay[]): DrawnWay[] => ways.map((way) => (way.isLeaving ? way : { ...way, isLeaving: true }));
-
-export { leaveWays, moveWays };
+export { moveWays };

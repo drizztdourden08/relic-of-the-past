@@ -26,5 +26,7 @@
   "news.screens": "{count, plural, one {Nog # scherm} other {Nog # schermen}}",
   "news.not-yet": "Je kunt daar nog niet komen.",
   "news.hidden": "Hier is iets verborgen.",
-  "news.unknown": "Voor deze check is geen weg bekend."
+  "news.unknown": "Voor deze check is geen weg bekend.",
+  "news.money": "Je hebt meer rupees nodig om daar te komen.",
+  "price": "{price} rupees"
 }

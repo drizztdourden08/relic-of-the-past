@@ -1,8 +1,7 @@
 /* @layer renderer-lib @kind logic */
-import PathWorker from './path-worker?worker';
+import { NO_PATH_KNOWN } from './path-guide.constants';
 import type { PathFinder, PathReply, PathReplySlip } from './path-guide.type';
-
-const UNKNOWN: PathReply = { kind: 'unknown' };
+import PathWorker from './path-worker?worker';
 
 const createPathFinder = (): PathFinder => {
   let worker: Worker | null = null;
@@ -15,7 +14,7 @@ const createPathFinder = (): PathFinder => {
   };
 
   const giveUp = (): void => {
-    waiting.forEach((resolve) => resolve(UNKNOWN));
+    waiting.forEach((resolve) => resolve(NO_PATH_KNOWN));
     waiting.clear();
     worker?.terminate();
     worker = null;

@@ -31,6 +31,13 @@ interface RouteLeg {
   jumps: readonly number[];
 }
 
+interface OpenLeg {
+  place: AtlasPlaceId;
+  cells: AtlasCell[];
+  exit: AtlasPassage | null;
+  jumps: number[];
+}
+
 interface Route {
   legs: readonly RouteLeg[];
   cost: number;
@@ -50,4 +57,4 @@ interface FoundPath {
   cost: number;
 }
 
-export type { FoundPath, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery, RouteSpot };
+export type { FoundPath, OpenLeg, Possessions, Route, RouteAnswer, RouteLeg, RouteQuery, RouteSpot };

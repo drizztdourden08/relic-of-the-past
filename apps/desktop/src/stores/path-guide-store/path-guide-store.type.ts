@@ -1,5 +1,5 @@
 /* @layer renderer-stores @kind types */
-type PathNews = 'none' | 'looking' | 'shown' | 'hidden' | 'not-yet' | 'unknown';
+type PathNews = 'none' | 'looking' | 'shown' | 'hidden' | 'money' | 'not-yet' | 'unknown';
 
 interface PathGuideShown {
   target: string | null;

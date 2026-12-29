@@ -9,6 +9,7 @@ import type { TrackerCheckRowProps } from '../ChecksTracker.type';
 import { CheckStatusIcon } from './CheckStatusIcon';
 import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
+import { PathPrice } from './PathPrice';
 import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
 import './TrackerCheckRow.css';
@@ -29,6 +30,7 @@ const TrackerCheckRow = (props: TrackerCheckRowProps) => {
           <Text variant="caption" className="tracker-check__type">{text(groupValueText('type', getGroupValue(check, 'type')))}</Text>
         </Box>
       </Box>
+      <PathPrice path={path} checkId={check.id} />
       <NowPill now={now} status={status} />
       {leftOpen && <LeftOpenPill />}
       <SwapBadge check={check} shown={shownId} />

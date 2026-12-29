@@ -33,7 +33,6 @@ interface WalkField {
   cellAt: (floor: WalkFloor, row: number, col: number) => WalkCell;
 }
 
-/** The core exports a field is read through; each has its own gate. */
 interface WalkFieldExports {
   field: string;
   grid: string;

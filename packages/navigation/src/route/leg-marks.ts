@@ -1,36 +1,19 @@
 /* @layer bridge-wasm @kind logic */
+import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
-import { isDoorNeed, readDoorNeed } from './door-need';
-import { BOMBABLE, NEED_PREFIX } from './route.constants';
+import { isHiddenNeed } from './is-hidden-need';
+import type { LegMarks } from './leg-marks.type';
+import { needsOfStep } from './needs-of-step';
 import type { Possessions, RouteLeg } from './route.type';
 
-const BOMBED_FLOOR = 'bombs';
-
-const isHidden = (needs: readonly string[], { openDoors, done }: Possessions): boolean => needs.some((need) => {
-  if (need === BOMBED_FLOOR) return true;
-  if (isDoorNeed(need)) {
-    const { key, kind } = readDoorNeed(need);
-    return kind === BOMBABLE && !openDoors.has(key);
-  }
-  return need.startsWith(NEED_PREFIX.event) && !done.has(need.slice(NEED_PREFIX.event.length) as `check-${number}`);
-});
-
-interface LegMarks {
-  free: number;
-  hiddenAt: number | null;
-}
-
-const legMarks = ({ places, placeOf, need, needs }: AtlasGraph, leg: RouteLeg, has: Possessions): LegMarks => {
-  const place = places[placeOf.get(leg.place) ?? -1];
-  const asked = leg.cells.map((cell) => (needs[need[place?.nodes[cell] ?? -1] ?? 0] ?? '').split('+').filter((name) => name !== ''));
-  const blocked = asked.findIndex((names) => names.length > 0);
-  const hidden = asked.findIndex((names) => isHidden(names, has));
-  const isExitHidden = isHidden(leg.exit?.way?.needs ?? [], has);
-  return {
-    free: blocked < 0 ? leg.cells.length : blocked,
-    hiddenAt: hidden >= 0 ? hidden : isExitHidden ? leg.cells.length : null,
-  };
+const legMarks = (graph: AtlasGraph, { place: id, cells, exit }: RouteLeg, has: Possessions): LegMarks => {
+  const place = graph.places.find((candidate) => candidate.id === id);
+  if (!place) return { free: 0, hiddenAt: null };
+  const asked = cells.map((cell) => needsOfStep(graph, valueAt(place.nodes, cell, -1), 0));
+  const isHidden = (needs: readonly string[]): boolean => needs.some((need) => isHiddenNeed(need, has));
+  const [blocked, hidden] = [asked.findIndex((needs) => needs.length > 0), asked.findIndex(isHidden)];
+  const behindExit = isHidden(exit?.way?.needs ?? []) ? cells.length : null;
+  return { free: blocked < 0 ? cells.length : blocked, hiddenAt: hidden < 0 ? behindExit : hidden };
 };
 
 export { legMarks };
-export type { LegMarks };

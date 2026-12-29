@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { handleWidgetAction, useSettings } from '@drizztdourden08/brock-react';
 import { Box, Canvas } from '@drizztdourden08/tessera/primitives';
 import { useReducedMotion } from '@app/compounds/HudNodeRenderer';
+import { useStyleVars } from '@app/hooks/useStyleVars';
 import { PATH_ACTION } from '@app/path-guide';
 import type { PathAsk } from '@app/path-guide';
 import type { AppSettings } from '@app/settings.type';
@@ -16,7 +17,7 @@ const PathRibbon = ({ width, height }: PathRibbonProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { settings } = useSettings<AppSettings>();
   const isStill = useReducedMotion();
-  const style = useMemo(() => ({ width, height }), [width, height]);
+  const boxRef = useStyleVars(useMemo(() => ({ '--path-width': `${width}px`, '--path-height': `${height}px` }), [width, height]));
   usePathRibbon(canvasRef, { width, height }, settings, settings.pathMoves && !isStill);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ const PathRibbon = ({ width, height }: PathRibbonProps) => {
   }, []);
 
   return (
-    <Box className="game-layer__picture path-ribbon" style={style}>
+    <Box ref={boxRef} className="game-layer__picture path-ribbon">
       <Canvas key={settings.pathLook} ref={canvasRef} className="path-ribbon__canvas" />
       <PathNewsLine showsScreens={settings.pathScreens} />
     </Box>

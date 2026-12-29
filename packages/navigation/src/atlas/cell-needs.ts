@@ -1,30 +1,28 @@
 /* @layer bridge-wasm @kind logic */
-import type { AtlasPlaceRecord } from '@rotp/game-data/world-atlas';
-import type { AtlasPlace } from './atlas-graph.type';
-import type { NeedTable } from './need-table';
+import type { AtlasThing } from '@rotp/game-data/world-atlas';
+import { BODY } from './atlas.constants';
+import type { LinkPlace } from './graph-parts.type';
+import { valueAt } from './value-at';
 
-const BODY: readonly (readonly [row: number, column: number])[] = [[0, 0], [0, 1], [-1, 0], [-1, 1]];
+const cellsUnder = ([, floor, top, left, rows, columns]: AtlasThing, span: number): number[] => {
+  const isInside = (row: number, column: number): boolean => row >= 0 && column >= 0 && row < span && column < span;
+  return Array.from({ length: rows * columns }, (_none, at) => [top + Math.floor(at / columns), left + (at % columns)] as const)
+    .flatMap(([row, column]) => BODY.map(([down, right]) => [row - down, column - right] as const))
+    .filter(([row, column]) => isInside(row, column))
+    .map(([row, column]) => (floor * span + row) * span + column);
+};
 
-const cellNeeds = (record: AtlasPlaceRecord, { nodes, span }: AtlasPlace, needs: NeedTable, need: Uint16Array): void => {
-  for (const [name, cells] of record.asks ?? []) {
-    for (const cell of cells) {
-      const node = nodes[cell] ?? -1;
-      if (node < 0) continue;
-      const known = needs.names[need[node] ?? 0] ?? '';
-      need[node] = needs.numberOf(known === '' ? [name] : [known, name]);
+const cellNeeds: LinkPlace = ({ asks = [], things = [] }, { nodes, span }, { needs, need }) => {
+  for (const [name, cells] of asks) {
+    for (const node of cells.map((cell) => valueAt(nodes, cell, -1)).filter((found) => found >= 0)) {
+      const known = needs.names[valueAt(need, node)];
+      need[node] = needs.numberOf([known, name].filter((part): part is string => Boolean(part)));
     }
   }
-  for (const [name, floor, top, left, rows, columns] of record.things ?? []) {
-    const number = needs.numberOf([name]);
-    for (let row = top; row < top + rows; row += 1) {
-      for (let column = left; column < left + columns; column += 1) {
-        for (const [down, right] of BODY) {
-          const [atRow, atColumn] = [row - down, column - right];
-          if (atRow < 0 || atColumn < 0 || atRow >= span || atColumn >= span) continue;
-          const node = nodes[(floor * span + atRow) * span + atColumn] ?? -1;
-          if (node >= 0 && need[node] === 0) need[node] = number;
-        }
-      }
+  for (const thing of things) {
+    const number = needs.numberOf([thing[0]]);
+    for (const node of cellsUnder(thing, span).map((cell) => valueAt(nodes, cell, -1))) {
+      if (node >= 0 && need[node] === 0) need[node] = number;
     }
   }
 };

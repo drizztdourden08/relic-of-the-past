@@ -1,8 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-interface NeedTable {
-  numberOf: (names: readonly string[]) => number;
-  names: readonly string[];
-}
+import type { NeedTable } from './need-table.type';
 
 const needTable = (): NeedTable => {
   const names = [''];
@@ -21,4 +18,3 @@ const needTable = (): NeedTable => {
 };
 
 export { needTable };
-export type { NeedTable };

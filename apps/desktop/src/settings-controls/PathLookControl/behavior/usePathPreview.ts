@@ -3,10 +3,8 @@ import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import type { GameSettings, PathLook } from '@rotp/features';
 import { buildRibbonMesh, createRibbonRenderer } from '@rotp/game-core';
-import { PERCENT, ribbonColours } from '@app/path-guide';
+import { PERCENT, SECOND_MS, ribbonColours } from '@app/path-guide';
 import { PREVIEW_LINE, PREVIEW_PIXELS, PREVIEW_SIZE, PREVIEW_START } from '../PathLookControl.constants';
-
-const MS = 1000;
 
 const usePathPreview = (canvasRef: RefObject<HTMLCanvasElement | null>, look: PathLook, settings: GameSettings, moves: boolean): void => {
   const latest = useRef({ settings, moves });
@@ -27,7 +25,7 @@ const usePathPreview = (canvasRef: RefObject<HTMLCanvasElement | null>, look: Pa
     const draw = (now: number): void => {
       request = requestAnimationFrame(draw);
       const { settings: chosen, moves: isMoving } = latest.current;
-      renderer.draw({ view, ways, seconds: now / MS, colours: ribbonColours(chosen), strength: chosen.pathStrength / PERCENT, light: 1, moves: isMoving });
+      renderer.draw({ view, ways, seconds: now / SECOND_MS, colours: ribbonColours(chosen), strength: chosen.pathStrength / PERCENT, light: 1, moves: isMoving });
     };
     request = requestAnimationFrame(draw);
     return () => {

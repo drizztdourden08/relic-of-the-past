@@ -26,5 +26,7 @@
   "news.screens": "{count, plural, one {Queda # pantalla} other {Quedan # pantallas}}",
   "news.not-yet": "Todavía no puedes llegar allí.",
   "news.hidden": "Aquí hay algo escondido.",
-  "news.unknown": "No se conoce ningún camino a este check."
+  "news.unknown": "No se conoce ningún camino a este check.",
+  "news.money": "Necesitas más rupias para llegar allí.",
+  "price": "{price} rupias"
 }

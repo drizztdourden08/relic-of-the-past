@@ -2,13 +2,7 @@
 import type { AtlasPlaceId, AtlasPlaceRecord } from '@rotp/game-data/world-atlas';
 import type { AtlasPlace } from './atlas-graph.type';
 import { CELL_MARK, LIGHT_WORLD_AREAS, NO_PALACE, WORLD_AREAS } from './atlas.constants';
-
-interface PlaceNodes {
-  places: AtlasPlace[];
-  place: number[];
-  cell: number[];
-  swims: number[];
-}
+import type { PlaceNodes } from './read-places.type';
 
 const placeHead = (id: AtlasPlaceId, { origin, span, palace, dark, darkWorld }: AtlasPlaceRecord): AtlasPlace => {
   const [kind, number] = id.split(':');
@@ -45,4 +39,3 @@ const readPlaces = (records: readonly (readonly [AtlasPlaceId, AtlasPlaceRecord]
 };
 
 export { readPlaces };
-export type { PlaceNodes };

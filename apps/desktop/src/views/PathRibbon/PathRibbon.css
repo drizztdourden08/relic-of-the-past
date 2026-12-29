@@ -1,6 +1,11 @@
 /* @layer renderer-components @kind style */
 
 .path-ribbon {
+  --path-width: 100%;
+  --path-height: 100%;
+
+  width: var(--path-width);
+  height: var(--path-height);
   pointer-events: none;
 }
 

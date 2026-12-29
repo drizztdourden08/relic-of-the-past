@@ -1,21 +1,21 @@
 /* @layer bridge-wasm @kind logic */
+import { valueAt } from '../atlas';
 import type { AtlasGraph } from '../atlas';
-import { isDoorNeed, readDoorNeed } from './door-need';
+import { doorNeed } from './door-need';
+import { needsOfStep } from './needs-of-step';
 import { SMALL_KEY } from './route.constants';
 import type { FoundPath, Possessions } from './route.type';
+import { valueOr } from './value-or';
 
 const enoughKeys = (graph: AtlasGraph, { nodes, by }: FoundPath, { keys, openDoors, deeds }: Possessions): boolean => {
   if (deeds === true) return true;
-  const spent = new Map<number, Set<string>>();
-  nodes.forEach((node, at) => {
-    const passage = by[at] ?? 0;
-    const names = [graph.needs[graph.need[node] ?? 0] ?? '', ...(passage > 0 ? graph.passages[passage]?.way?.needs ?? [] : [])];
-    for (const name of names.flatMap((joined) => joined.split('+')).filter(isDoorNeed)) {
-      const { key, palace, kind } = readDoorNeed(name);
-      if (kind === SMALL_KEY && !openDoors.has(key)) spent.set(palace, (spent.get(palace) ?? new Set()).add(key));
-    }
-  });
-  return [...spent].every(([palace, doors]) => doors.size <= (keys.get(palace) ?? 0));
+  const palaceOf = new Map<string, number>();
+  nodes.forEach((node, at) => needsOfStep(graph, node, valueAt(by, at)).forEach((need) => {
+    const door = doorNeed(need);
+    if (door && door.kind === SMALL_KEY && !openDoors.has(door.key)) palaceOf.set(door.key, door.palace);
+  }));
+  const locked = [...palaceOf.values()];
+  return locked.every((palace) => locked.filter((other) => other === palace).length <= valueOr(keys, palace));
 };
 
 export { enoughKeys };

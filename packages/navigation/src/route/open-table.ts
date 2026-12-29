@@ -1,17 +1,11 @@
 /* @layer bridge-wasm @kind logic */
 import type { AtlasGraph } from '../atlas';
 import { needCost } from './need-cost';
-import { needMet, rabbitMeets } from './need-met';
+import { needMet } from './need-met';
+import type { OpenTable } from './open-table.type';
+import { rabbitMeets } from './rabbit-meets';
 import { ITEM } from './route.constants';
 import type { Possessions } from './route.type';
-
-interface OpenTable {
-  price: Int32Array;
-  rabbitPrice: Int32Array;
-  swims: boolean;
-  sees: boolean;
-  isRabbitIn: (place: number) => boolean;
-}
 
 const openTable = ({ needs, places }: AtlasGraph, has: Possessions): OpenTable => {
   const priced = (opens: (need: string) => boolean): Int32Array =>
@@ -27,4 +21,3 @@ const openTable = ({ needs, places }: AtlasGraph, has: Possessions): OpenTable =
 };
 
 export { openTable };
-export type { OpenTable };

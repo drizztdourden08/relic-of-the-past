@@ -15,8 +15,10 @@ const BORDER_COST = 8;
 const BORDER_REACH = 5;
 const DOOR_STEP_DEPTH = 4;
 
-const STEPS: readonly (readonly [row: number, column: number])[] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+const STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
+
+const BODY = [[0, 0], [0, 1], [-1, 0], [-1, 1]] as const;
 
 export {
-  BORDER_COST, BORDER_REACH, CELL_MARK, CELL_PX, DOOR_STEP_DEPTH, JUMP_COST, LIGHT_WORLD_AREAS, NO_PALACE, STEPS, STEP_COST, SWIM_COST, WORLD_AREAS, WORLD_CELLS,
+  BODY, BORDER_COST, BORDER_REACH, CELL_MARK, CELL_PX, DOOR_STEP_DEPTH, JUMP_COST, LIGHT_WORLD_AREAS, NO_PALACE, STEPS, STEP_COST, SWIM_COST, WORLD_AREAS, WORLD_CELLS,
 };

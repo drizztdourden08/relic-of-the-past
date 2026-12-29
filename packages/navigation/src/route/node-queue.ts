@@ -1,8 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-interface NodeQueue {
-  push: (cost: number, node: number) => void;
-  pop: () => [cost: number, node: number] | null;
-}
+import type { NodeQueue } from './node-queue.type';
 
 const nodeQueue = (): NodeQueue => {
   const lanes: (number[] | undefined)[] = [];
@@ -22,4 +19,3 @@ const nodeQueue = (): NodeQueue => {
 };
 
 export { nodeQueue };
-export type { NodeQueue };

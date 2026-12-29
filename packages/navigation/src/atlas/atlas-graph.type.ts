@@ -35,11 +35,6 @@ interface AtlasGraph {
   flights: readonly number[];
 }
 
-interface AtlasEdgeList {
-  add: (from: number, to: number, cost: number, need?: number, passage?: number) => void;
-  passageOf: (passage: AtlasPassage) => number;
-}
-
 type NodeAt = (place: AtlasPlaceId, cell: AtlasCell) => number;
 
-export type { AtlasEdgeList, AtlasGraph, AtlasPassage, AtlasPlace, NodeAt };
+export type { AtlasGraph, AtlasPassage, AtlasPlace, NodeAt };
