@@ -33,6 +33,11 @@ interface SceneDraft {
   water: Uint8Array;
 }
 
+interface DrawnObjects {
+  draft: SceneDraft;
+  lamps: SceneLamp[];
+}
+
 interface GroundBase {
   tiles: (number | null)[];
   heights: Float32Array;
@@ -75,4 +80,4 @@ interface SurfacePoint {
   normalY: number;
 }
 
-export type { ColumnProfile, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };
+export type { ColumnProfile, DrawnObjects, GroundBase, LightScene, PartColumn, PartPlace, PixelBox, SceneDraft, SceneLamp, SurfacePoint };

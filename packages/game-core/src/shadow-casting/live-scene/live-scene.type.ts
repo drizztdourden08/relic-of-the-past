@@ -37,6 +37,14 @@ interface LivePlace {
   words: Uint16Array;
 }
 
+interface ComingPlace {
+  area: number;
+  project: ShadowCastingProject;
+  words: Uint16Array;
+  scene: LightScene | null;
+  next: () => LightScene | null;
+}
+
 interface LivePlaces {
   list: () => readonly LivePlace[];
   area: () => number;
@@ -46,4 +54,4 @@ interface LivePlaces {
 
 type Story = Record<'isRaining' | 'hasPendant', boolean> & { stage: number };
 
-export type { LiveFrame, LivePlace, LivePlaces, LiveScene, LiveState, ShadowRenderer, Story };
+export type { ComingPlace, LiveFrame, LivePlace, LivePlaces, LiveScene, LiveState, ShadowRenderer, Story };
