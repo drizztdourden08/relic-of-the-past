@@ -2,6 +2,7 @@
 import { captureStateBuffer, wasmSetOpenWorld } from '@rotp/game-core';
 import type { OpenWorldSwitch } from '@rotp/game-core';
 import { dropSramSync, startSramSync } from '../sram-sync';
+import { stampStateBuffer } from '../state-stamp';
 import { loadStateFromBuffer } from '../state-buffers';
 import { buildRound } from './build-round';
 import type { BuiltRound, PreparedRound, RoundStart } from './prepared-round.type';
@@ -10,11 +11,12 @@ import { roundHolder } from './round-holder';
 import { roundRefusal } from './round-refusal';
 import { roundSwitches } from './round-switches';
 
-const enterRound = (state: ArrayBuffer, openWorld: readonly OpenWorldSwitch[]): RoundStart => {
+const enterRound = async (state: ArrayBuffer, openWorld: readonly OpenWorldSwitch[]): Promise<RoundStart> => {
   const failure = roundRefusal();
   if (failure) return { ok: false, failure };
-  const before = captureStateBuffer();
-  if (!before) return { ok: false, failure: 'capture-failed' };
+  const captured = captureStateBuffer();
+  if (!captured) return { ok: false, failure: 'capture-failed' };
+  const before = await stampStateBuffer(captured);
   dropSramSync();
   Object.assign(roundHolder, { before, state });
   wasmSetOpenWorld(openWorld);

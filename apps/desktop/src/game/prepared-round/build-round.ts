@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind logic */
 import { getProfileId } from '@rotp/game-core';
 import { buildState } from '../save-studio-build';
+import { stampStateBuffer } from '../state-stamp';
 import { ROUND_SLOT } from './prepared-round.constants';
 import type { BuiltRound, PreparedRound } from './prepared-round.type';
 import { roundRefusal } from './round-refusal';
@@ -14,7 +15,8 @@ const buildRound = async ({ playerName, place, rules }: PreparedRound): Promise<
   if (!profileId) return { ok: false, failure: 'no-game' };
   const sram = roundSram(playerName, rules.items);
   if (!sram) return { ok: false, failure: 'bad-name' };
-  return buildState({ sram, slot: ROUND_SLOT, place, profileId, openWorld: roundSwitches(rules) });
+  const built = await buildState({ sram, slot: ROUND_SLOT, place, profileId, openWorld: roundSwitches(rules) });
+  return built.ok ? { ok: true, bytes: await stampStateBuffer(built.bytes) } : built;
 };
 
 export { buildRound };

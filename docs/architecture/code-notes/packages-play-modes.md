@@ -54,6 +54,7 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 
 ## packages/play-modes/src/hide-and-seek/piece/
 
+- `GamePicture` holds the bytes as the core draws them: blue first, red third.
 - A piece is a palette and one byte per pixel, packed with deflate. The game shows up to 256 colours at a time, and more only with fog or a fade. Then the low bits of the colours go first.
 - `msToNextPiece` keeps the stream at 32 KB a second: small pieces go 5 times a second, a whole screen about 3 times.
 - The unpacked length is known from the head, and a longer one is refused while it unpacks.

@@ -2,7 +2,7 @@
 import { fewColours } from './few-colours';
 import { passThrough } from './pass-through';
 import type { PieceRequestToWrite } from './piece-code.type';
-import { COLOUR_BYTES, PIECE_HEAD_BYTES, PIXEL_BYTES, SQUEEZE } from './piece-code.constants';
+import { COLOUR_BYTES, PIECE_HEAD_BYTES, PIXEL_BYTES, RED_AT, SQUEEZE } from './piece-code.constants';
 
 const coloursOf = ({ picture: { data, pitch }, cut }: PieceRequestToWrite): Uint32Array => {
   const colours = new Uint32Array(cut.width * cut.height);
@@ -10,7 +10,7 @@ const coloursOf = ({ picture: { data, pitch }, cut }: PieceRequestToWrite): Uint
     const from = (cut.y + row) * pitch + cut.x * PIXEL_BYTES;
     for (let column = 0; column < cut.width; column += 1) {
       const at = from + column * PIXEL_BYTES;
-      colours[row * cut.width + column] = ((data[at] ?? 0) << 16) | ((data[at + 1] ?? 0) << 8) | (data[at + 2] ?? 0);
+      colours[row * cut.width + column] = ((data[at + RED_AT] ?? 0) << 16) | ((data[at + 1] ?? 0) << 8) | (data[at] ?? 0);
     }
   }
   return colours;
