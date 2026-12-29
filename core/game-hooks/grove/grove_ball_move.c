@@ -17,33 +17,35 @@ enum {
   kKeeperTo = 156,
   kSlowAt = 192,        // below 3/4 px a frame the ball runs out
   kHopFrames = 24,
+  kTurn = 128,          // how far off the true angle a bounce goes at most, half of it to each side
+  kTurnStump = 512,     // the stump stands across from a tree, so it turns the ball more
   kLoss = 28,           // a bounce costs one part in this
   kGrassShift = 9,      // rolling costs one part in 512
 };
 
 // Turns the ball around at a surface whose direction outwards is (nx, ny), a little off the true angle,
 // so that it never runs the same way for ever.
-static void Bounce(GroveBall *b, int nx, int ny) {
+static void Bounce(GroveBall *b, int nx, int ny, int turn) {
   int along = (b->dir_x * nx + b->dir_y * ny) / kGrove_One;
   if (along < 0) {
     b->dir_x -= 2 * along * nx / kGrove_One;
     b->dir_y -= 2 * along * ny / kGrove_One;
   }
-  int off = (Grove_Random() & 127) - 64;
+  int off = Grove_Random() * turn / 256 - turn / 2;
   Grove_Unit(b->dir_x - b->dir_y * off / kGrove_One, b->dir_y + b->dir_x * off / kGrove_One, &b->dir_x, &b->dir_y);
   b->speed -= b->speed / kLoss;
   b->z_vel = 6;
 }
 
 // Whether the ball touches the round thing at (cx, cy); then it is set beside it and turned around.
-static bool OffRound(GroveBall *b, int cx, int cy, int radius) {
+static bool OffRound(GroveBall *b, int cx, int cy, int radius, int turn) {
   int dx = (b->x >> 8) - cx, dy = (b->y >> 8) - cy, reach = radius + kBallRadius;
   if (dx * dx + dy * dy >= reach * reach) return false;
   int16 nx, ny;
   Grove_Unit(dx, dy, &nx, &ny);
   b->x = cx * 256 + nx * (reach + 1) / 4;
   b->y = cy * 256 + ny * (reach + 1) / 4;
-  Bounce(b, nx, ny);
+  Bounce(b, nx, ny, turn);
   return true;
 }
 
@@ -51,7 +53,7 @@ static bool OffTree(GroveBall *b, int i) {
   int middle = kGroveTree[i].y, y = b->y >> 8;
   y = y < middle - kCrownUp ? middle - kCrownUp : y > middle + kRootsDown ? middle + kRootsDown
                                                                           : y;
-  return OffRound(b, kGroveTree[i].x, y, kTreeRadius);
+  return OffRound(b, kGroveTree[i].x, y, kTreeRadius, kTurn);
 }
 
 static void OffKeepers(GroveBall *b) {
@@ -60,7 +62,7 @@ static void OffKeepers(GroveBall *b) {
     if (short_by <= 0) continue;
     b->x += short_by * kGroveNormal[i].x / 4;
     b->y += short_by * kGroveNormal[i].y / 4;
-    Bounce(b, kGroveNormal[i].x, kGroveNormal[i].y);
+    Bounce(b, kGroveNormal[i].x, kGroveNormal[i].y, kTurn);
     b->hop[i] = kHopFrames;
     sound_effect_2 = 0x32;
   }
@@ -104,7 +106,7 @@ void GroveBall_Roll(void) {
   b->z = z > 0 ? (uint8)z : 0;
   if (z <= 0) b->z_vel = b->z_vel < -4 ? (int8)(-b->z_vel / 2) : 0;
   OffKeepers(b);
-  if (OffRound(b, kStumpX, kStumpY, kStumpRadius)) {
+  if (OffRound(b, kStumpX, kStumpY, kStumpRadius, kTurnStump)) {
     g_grove->note = 20;
     sound_effect_2 = 0x32;
   }

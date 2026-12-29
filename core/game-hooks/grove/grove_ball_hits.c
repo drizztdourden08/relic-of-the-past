@@ -1,6 +1,6 @@
 /* @layer core-game-hooks @kind native */
 // Link and the ball: the sword sends it on, the shield and a slow ball only bump, and a fast one
-// anywhere else hits him.
+// that comes at him anywhere else hits him. A fast one that rolls away does nothing.
 #include "grove_internal.h"
 
 enum {
@@ -103,7 +103,8 @@ bool GroveBall_HitsLink(void) {
   if (dx * dx + dy * dy >= kBodyReach * kBodyReach) return false;
   bool blocked = link_shield_type && front >= kFrontal && !button_b_frames;
   bool kicks = NoSword() && front >= kFrontal;
-  if (!blocked && !kicks && b->speed >= kHurtsFrom) return true;
+  bool leaves = Dot(b->dir_x, b->dir_y, side_x, side_y) > 0;
+  if (!blocked && !kicks && b->speed >= kHurtsFrom) return !leaves;
   if (NoSword()) {
     b->cool = kCoolFrames;
     b->still = 0;
