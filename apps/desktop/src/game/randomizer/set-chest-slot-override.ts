@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
 import { getModule, setItemOverridesActive } from '@rotp/game-core';
@@ -18,7 +19,7 @@ const setChestSlotOverride = (roomId: number, slot: number, newItem: number, mes
   reassertGateWord3();
   mod.ccall('WasmSetChestSlotOverride', null, ['number', 'number', 'number', 'number'],
     [roomId, slot, newItem, messageId]);
-  log.randomizer(`[Randomizer] Override set: room ${roomId} slot ${slot} -> 0x${newItem.toString(16)} (msg ${messageId})`);
+  logSeedSecret(`[Randomizer] Override set: room ${roomId} slot ${slot} -> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 
 export { setChestSlotOverride };

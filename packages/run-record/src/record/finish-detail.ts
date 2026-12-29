@@ -4,7 +4,8 @@ import { canonicalJson } from '../code/canonical-json';
 
 const finishDetail = (run: RunRecord): string => {
   const { counts, penaltyMs, marks, taken, sittings } = run;
-  return canonicalJson({ counts, penaltyMs, marks: [...marks].sort(), taken, sittings: sittings.length });
+  const startedAt = run.setup.race === undefined ? undefined : sittings[0]?.from;
+  return canonicalJson({ counts, penaltyMs, marks: [...marks].sort(), taken, sittings: sittings.length, startedAt });
 };
 
 export { finishDetail };

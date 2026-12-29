@@ -1,6 +1,7 @@
 /* @layer shared-types @kind types */
 import type { RandomizerProfileConfig } from '@drizztdourden08/brock-randomizer';
 import type { GameSettings } from '@rotp/features';
+import type { RaceSetup } from '@rotp/run-record';
 import '@app/randomizer/rotp-randomizer/rotp-randomizer-augment.type';
 
 type ProfileRandomizerConfig = RandomizerProfileConfig;
@@ -17,6 +18,7 @@ interface Profile {
   spritePacks?: string[];
   automation?: boolean;
   randomizer?: ProfileRandomizerConfig;
+  race?: RaceSetup;
 }
 
 interface CreateProfileOptions {
@@ -24,7 +26,10 @@ interface CreateProfileOptions {
   romFile: string;
   language?: string;
   msuPack?: string;
+  namePacks?: string[];
+  spritePacks?: string[];
   randomizer?: ProfileRandomizerConfig;
+  race?: RaceSetup;
   initialConfig?: Partial<GameSettings>;
 }
 

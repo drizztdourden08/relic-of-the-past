@@ -31,7 +31,13 @@ interface RunCardWords {
   appRom: string;
   app: string;
   rom: string;
+  build: string;
   runCode: string;
+  raceHeadings: Partial<Record<RunStatus, string>>;
+  raceCode: string;
+  raceRules: string;
+  rulesKept: string;
+  rulesBroken: string;
   seedCode: string;
   changedOptions: string;
   more: (count: number) => string;
@@ -52,6 +58,7 @@ interface CardSource {
   face: CardFace;
   words: RunCardWords;
   text: TextOf;
+  builds: string | null;
 }
 
 interface RunCardDialogState {

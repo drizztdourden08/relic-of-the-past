@@ -54,6 +54,31 @@ const shipArchipelagoBuilds: WorkflowStep = {
   run: 'cp build/archipelago/* upload/',
 };
 
+const writeBuildList = (packages: string): string =>
+  `pnpm --filter @rotp/build-code write-list "$GITHUB_WORKSPACE/upload" "\${{ needs.prepare.outputs.version }}" ${packages}`;
+
+const listOfficialBuilds: WorkflowStep[] = [
+  { name: 'List the official Windows build', platforms: ['windows'], shell: 'bash', run: writeBuildList('"$GITHUB_WORKSPACE/apps/desktop/release/win-unpacked"') },
+  { name: 'List the official macOS build', platforms: ['macos'], shell: 'bash', run: writeBuildList('"$GITHUB_WORKSPACE"/apps/desktop/release/mac*/') },
+  {
+    name: 'List the official Linux builds',
+    platforms: ['linux'],
+    shell: 'bash',
+    run: `dpkg-deb -x "$APP_DIR"/release/*.deb "$RUNNER_TEMP/deb"
+chmod +x upload/*.AppImage
+(cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE"/upload/*.AppImage --appimage-extract > /dev/null)
+${writeBuildList('"$RUNNER_TEMP/deb" "$RUNNER_TEMP/squashfs-root"')}`,
+  },
+  { name: 'List the official Android build', platforms: ['android'], shell: 'bash', run: writeBuildList('"$GITHUB_WORKSPACE/upload/rotp-android.apk"') },
+  {
+    name: 'Attest the list of official builds',
+    jobs: ['build-windows', 'build-macos', 'build-linux'],
+    uses: 'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8',
+    with: { 'subject-path': 'upload/builds-*.json' },
+    permissions: { 'id-token': 'write', attestations: 'write' },
+  },
+];
+
 const bundleWorldProof: WorkflowStep = {
   name: 'Bundle the world proof beside each shipped apworld',
   shell: 'bash',
@@ -135,7 +160,7 @@ export default defineBrockConfig({
           { name: 'Analyze every file type', run: 'node tooling/analyze/analyze.mjs --ci' },
         ],
         beforePackage: [...wasmCoreSteps, linuxSdl3Soname, ...releaseInputSteps, macosBuildMemory],
-        afterPackage: [publishStateFormat, shipArchipelagoBuilds],
+        afterPackage: [publishStateFormat, shipArchipelagoBuilds, ...listOfficialBuilds],
       },
     },
     attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json'], perFile: true },

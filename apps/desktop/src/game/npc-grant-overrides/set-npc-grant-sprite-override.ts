@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind logic */
-import { log } from '../../log-bus';
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import { armNpcOverrideGate } from './arm-npc-override-gate';
 import { CLASS_TEMPLATE_MESSAGE, NPC_NO_FIRE_ID } from '@rotp/randomizer';
 import { refuseNpcOverride } from './refuse-npc-override';
@@ -12,7 +12,7 @@ const setNpcGrantSpriteOverride = (params: SetNpcGrantSpriteOverrideParams): voi
   if (!mod) return;
   mod.ccall('WasmSetNpcGrantSpriteOverride', null, ['number', 'number', 'number', 'number', 'number'],
     [spriteType, vanillaItem, newItem, messageId, fireId]);
-  log.randomizer(`[Randomizer] Npc override set: sprite 0x${spriteType.toString(16)} `
+  logSeedSecret(`[Randomizer] Npc override set: sprite 0x${spriteType.toString(16)} `
     + `item 0x${vanillaItem.toString(16)} -> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 

@@ -7,6 +7,8 @@ import { closeRunOnLeave } from './close-run-on-leave';
 import { handleClockEvent } from './handle-clock-event';
 import { keepRunSaved } from './keep-run-saved';
 import { SAVE_EVERY_MS } from './run.constants';
+import { racePauses } from './race-pauses';
+import { resumeRace } from './resume-race';
 import { runSession } from './run-session';
 import { runTimerChosen } from './run-timer-chosen';
 import { setRunClock } from './set-run-clock';
@@ -23,6 +25,8 @@ const startRunClock = (): void => {
       useRunStore.setState({ index: await runData.loadIndex(profileId) });
       armRunEvents(handleClockEvent);
       setRunClock(await runTimerChosen(profileId));
+      racePauses.follow();
+      await resumeRace();
     })
     .catch((error: unknown) => {
       log.error(`[Run] ${error instanceof Error ? error.message : String(error)}`);

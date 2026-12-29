@@ -3,6 +3,7 @@ import type { Layer } from '@drizztdourden08/brock-core/i18n';
 import app_fr_brock_app from '../../src/locales/fr/brock-app.json';
 import app_fr_brock_settings from '../../src/locales/fr/brock-settings.json';
 import app_fr_brock_shell from '../../src/locales/fr/brock-shell.json';
+import app_fr_build_code from '../../src/locales/fr/build-code.json';
 import app_fr_catalog from '../../src/locales/fr/catalog.json';
 import app_fr_compounds from '../../src/locales/fr/compounds.json';
 import app_fr_data_manager from '../../src/locales/fr/data-manager.json';
@@ -25,6 +26,7 @@ import app_fr_msu_studio from '../../src/locales/fr/msu-studio.json';
 import app_fr_msu from '../../src/locales/fr/msu.json';
 import app_fr_nav_labels from '../../src/locales/fr/nav-labels.json';
 import app_fr_profiles from '../../src/locales/fr/profiles.json';
+import app_fr_race from '../../src/locales/fr/race.json';
 import app_fr_randomizer_rotp from '../../src/locales/fr/randomizer-rotp.json';
 import app_fr_randomizer_world from '../../src/locales/fr/randomizer-world.json';
 import app_fr_randomizer from '../../src/locales/fr/randomizer.json';
@@ -99,6 +101,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'brock-app', kind: 'app', messages: app_fr_brock_app },
   { locale: 'fr', namespace: 'brock-settings', kind: 'app', messages: app_fr_brock_settings },
   { locale: 'fr', namespace: 'brock-shell', kind: 'app', messages: app_fr_brock_shell },
+  { locale: 'fr', namespace: 'build-code', kind: 'app', messages: app_fr_build_code },
   { locale: 'fr', namespace: 'catalog', kind: 'app', messages: app_fr_catalog },
   { locale: 'fr', namespace: 'compounds', kind: 'app', messages: app_fr_compounds },
   { locale: 'fr', namespace: 'data-manager', kind: 'app', messages: app_fr_data_manager },
@@ -121,6 +124,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'msu', kind: 'app', messages: app_fr_msu },
   { locale: 'fr', namespace: 'nav-labels', kind: 'app', messages: app_fr_nav_labels },
   { locale: 'fr', namespace: 'profiles', kind: 'app', messages: app_fr_profiles },
+  { locale: 'fr', namespace: 'race', kind: 'app', messages: app_fr_race },
   { locale: 'fr', namespace: 'randomizer-rotp', kind: 'app', messages: app_fr_randomizer_rotp },
   { locale: 'fr', namespace: 'randomizer-world', kind: 'app', messages: app_fr_randomizer_world },
   { locale: 'fr', namespace: 'randomizer', kind: 'app', messages: app_fr_randomizer },

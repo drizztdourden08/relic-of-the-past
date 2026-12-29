@@ -14,6 +14,8 @@ the app never calls a run verified.
 - The Runs list on the Home tab of a profile has the same button on every run.
 - Beside that list, **Check a run** opens a file, says whether it adds up, shows its code, both times and
   its marks, and compares the code with one you type in. The file is read on your computer and sent nowhere.
+  It also names the build the run was played in, and says whether that is an official one. For that the app
+  downloads the public list of builds of that version from the release page.
 
 A typed code is compared without dashes or spaces and in any letter case. The letter O counts as zero,
 and the letters I and L count as one.
@@ -77,6 +79,26 @@ link and the code. A change to the totals, the counters, the marks or the split 
 The chain holds no secret. Somebody who rebuilds every link by this method gets a file that adds up, with
 another code. That is why the code is shown on screen at the end of the run: the code in the video is the
 one that counts, and the file has to match it.
+
+## The build code
+
+The app works out a hash of its own program files, and the first twelve characters of it, written like a
+run code, are its build code. About shows it, and copies the full hash. A run keeps it as an entry of its
+log with the kind `build`, whose `detail` holds the `version`, the `system` and the `hash`. A run that goes on
+in another build gets a second entry. A `hash` of null is a development build.
+
+A release carries the hashes of its own packages, one list per system, such as `builds-windows.json`. A
+build is official when its hash is in the list of its version. Releases from before the build code have no list.
+
+| The app says | What it means |
+|---|---|
+| Official build | The hash is in the list of that version |
+| Changed or own build | There is a list, and the hash is not in it |
+| Development build | The app was started from its source |
+| Not checked yet | There was no connection, or that version has no list |
+
+A changed program can also change what it says about itself, and what it writes into a run file. The build
+code helps honest players see that they run the same build. It is no proof against somebody who edits the app.
 
 ## The seed code
 

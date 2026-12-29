@@ -10,9 +10,9 @@ import { syncRuleMarks } from './sync-rule-marks';
 
 const onStateLoaded = async (stamp: StateStampRun | undefined, at: number): Promise<void> => {
   const { run } = useRunStore.getState();
-  if (run !== null && stamp?.id === run.id) {
+  if (run !== null && (stamp?.id === run.id || run.setup.race !== undefined)) {
     applyToRun({ kind: 'resumed', at });
-    applyToRun({ kind: 'state-loaded', at, splits: stamp.splits });
+    applyToRun({ kind: 'state-loaded', at, splits: stamp?.splits ?? [] });
   } else {
     await switchToStampedRun(stamp, at);
   }

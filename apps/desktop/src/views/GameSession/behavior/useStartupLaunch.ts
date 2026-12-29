@@ -22,7 +22,7 @@ const useStartupLaunch = ({ activeProfile, loadProfileForGame }: StartupLaunchDe
     log.app(`[Startup] Starting the game with profile: ${activeProfile.name}`);
     await loadProfileForGame(activeProfile);
     nav.close();
-    if (startup.load.kind === 'none') return;
+    if (startup.load.kind === 'none' || activeProfile.race !== undefined) return;
     await waitForGameRunning(isCancelled);
     if (isCancelled()) return;
     if (await loadStartupState(activeProfile.id, startup.load)) await settleRender();

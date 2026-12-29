@@ -404,6 +404,15 @@ jobs:
         shell: bash
         run: "node tooling/state-format/check-state-format.mjs --emit upload"
 
+      - name: "List the official Windows build"
+        shell: bash
+        run: "pnpm --filter @rotp/build-code write-list \"$GITHUB_WORKSPACE/upload\" \"${{ needs.prepare.outputs.version }}\" \"$GITHUB_WORKSPACE/apps/desktop/release/win-unpacked\""
+
+      - name: "Attest the list of official builds"
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: "upload/builds-*.json"
+
       - uses: actions/upload-artifact@v7
         with:
           name: release-windows
@@ -685,6 +694,15 @@ jobs:
           cp "$APP_DIR"/release/*.dmg upload/
           cp "$APP_DIR"/release/*.zip upload/
           ls -l upload
+
+      - name: "List the official macOS build"
+        shell: bash
+        run: "pnpm --filter @rotp/build-code write-list \"$GITHUB_WORKSPACE/upload\" \"${{ needs.prepare.outputs.version }}\" \"$GITHUB_WORKSPACE\"/apps/desktop/release/mac*/"
+
+      - name: "Attest the list of official builds"
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: "upload/builds-*.json"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -992,6 +1010,19 @@ jobs:
         shell: bash
         run: "cp build/archipelago/* upload/"
 
+      - name: "List the official Linux builds"
+        shell: bash
+        run: |
+          dpkg-deb -x "$APP_DIR"/release/*.deb "$RUNNER_TEMP/deb"
+          chmod +x upload/*.AppImage
+          (cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE"/upload/*.AppImage --appimage-extract > /dev/null)
+          pnpm --filter @rotp/build-code write-list "$GITHUB_WORKSPACE/upload" "${{ needs.prepare.outputs.version }}" "$RUNNER_TEMP/deb" "$RUNNER_TEMP/squashfs-root"
+
+      - name: "Attest the list of official builds"
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: "upload/builds-*.json"
+
       - uses: actions/upload-artifact@v7
         with:
           name: release-linux
@@ -1090,6 +1121,10 @@ jobs:
         run: |
           mkdir -p upload
           pnpm --dir "$APP_DIR" exec brock mobile build --release --out "$GITHUB_WORKSPACE/upload/rotp-android.apk"
+
+      - name: "List the official Android build"
+        shell: bash
+        run: "pnpm --filter @rotp/build-code write-list \"$GITHUB_WORKSPACE/upload\" \"${{ needs.prepare.outputs.version }}\" \"$GITHUB_WORKSPACE/upload/rotp-android.apk\""
 
       - uses: actions/upload-artifact@v7
         with:

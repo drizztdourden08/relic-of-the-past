@@ -20,7 +20,7 @@ import { withStepFacts } from './with-step-facts';
 import { withTextLanguage } from './with-text-language';
 
 const useProfileWizard = (params: UseProfileWizardParams) => {
-  const { readyRoms, languages, onCreateProfile, onCreated } = params;
+  const { readyRoms, languages, onCreateProfile, onCreated, copiedRace = null } = params;
   const t = useT();
   const { settings } = useSettings<AppSettings>();
   const experimental = experimentalFeaturesEnabled(settings);
@@ -28,7 +28,7 @@ const useProfileWizard = (params: UseProfileWizardParams) => {
   const [optionTab, setOptionTab] = useState<PanelTab>(FIRST_OPTION_TAB);
   const joining = useRollProgress((state) => state.fraction);
   const modules = useMemo(() => moduleSteps.map(withStepFacts(t)), [moduleSteps, t]);
-  const [initialValues] = useState(() => initialProfileValues(modules));
+  const [initialValues] = useState(() => initialProfileValues(modules, copiedRace));
   const romLanguages = useRomLanguages(readyRoms);
   const text = useText();
   const steps = useMemo(() => profileWizardSteps({ joining, modules, t, text }), [joining, modules, t, text]);
