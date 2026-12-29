@@ -5,7 +5,7 @@ import { setProgressiveTiers } from '../../progressive-tiers';
 import { setRetroBow } from '../../retro-bow';
 import { setRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
-import { seedLadders } from '../../together';
+import { seedLadders } from '../../together/seed-ladders';
 import type { ItemBehaviorPlan } from '@rotp/randomizer';
 
 const armItemBehavior = (plan: ItemBehaviorPlan, tag: string): void => {
