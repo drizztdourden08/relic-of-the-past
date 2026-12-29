@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "上限のハート数",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {青い服と赤い服はダメージを減らしません。} other {青い服と赤い服の効き目はシードが決めます。}}",
   "block.enemy-damage.most.preview": "1回で減るハートは最大{most}個です。",
-  "block.enemy-damage.logic": "ダンジョンやボスの前に、十分なハートが手に入るようにロジックが計算します。",
+  "block.enemy-damage.logic": "場所によってはハートが最大{hearts}個必要です。行く前に必ず見つかります。",
   "block.enemy-damage.preset.gentle": "やさしい",
   "block.enemy-damage.preset.gentle.help": "ダメージが半分になります。",
   "block.enemy-damage.preset.hard": "むずかしい",

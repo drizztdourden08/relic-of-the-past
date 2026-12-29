@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Aldrig fler än så många hjärtan",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Blå och röd rustning minskar inte skadan.} other {Seeden avgör hur mycket blå och röd rustning minskar skadan.}}",
   "block.enemy-damage.most.preview": "Ingen träff kostar mer än {most, plural, one {# hjärta} other {# hjärtan}}.",
-  "block.enemy-damage.logic": "Logiken ger dig tillräckligt med hjärtan innan den skickar dig till en grotta eller en boss.",
+  "block.enemy-damage.logic": "Vissa platser kräver upp till {hearts} hjärtan. Du hittar dem alltid innan du måste dit.",
   "block.enemy-damage.preset.gentle": "Milt",
   "block.enemy-damage.preset.gentle.help": "Varje träff kostar hälften.",
   "block.enemy-damage.preset.hard": "Svårt",

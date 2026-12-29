@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Jamais plus de tant de cœurs",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Les tuniques bleue et rouge ne réduisent pas les dégâts.} other {Le seed décide de combien les tuniques bleue et rouge réduisent les dégâts.}}",
   "block.enemy-damage.most.preview": "Aucun coup ne coûte plus de {most, plural, one {# cœur} other {# cœurs}}.",
-  "block.enemy-damage.logic": "La logique vous donne assez de cœurs avant de vous envoyer dans un donjon ou face à un boss.",
+  "block.enemy-damage.logic": "Certains endroits demandent jusqu''à {hearts} cœurs. Vous les trouvez toujours avant de devoir y aller.",
   "block.enemy-damage.preset.gentle": "Doux",
   "block.enemy-damage.preset.gentle.help": "Chaque coup coûte moitié moins.",
   "block.enemy-damage.preset.hard": "Difficile",

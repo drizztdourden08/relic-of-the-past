@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Nie mehr als so viele Herzen",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Blaue und rote Rüstung senken den Schaden nicht.} other {Der Seed bestimmt, wie viel blaue und rote Rüstung abhalten.}}",
   "block.enemy-damage.most.preview": "Kein Treffer kostet mehr als {most, plural, one {# Herz} other {# Herzen}}.",
-  "block.enemy-damage.logic": "Die Logik gibt dir genug Herzen, bevor sie dich in einen Dungeon oder zu einem Boss schickt.",
+  "block.enemy-damage.logic": "Manche Orte brauchen bis zu {hearts} Herzen. Du findest sie immer, bevor du dorthin musst.",
   "block.enemy-damage.preset.gentle": "Sanft",
   "block.enemy-damage.preset.gentle.help": "Jeder Treffer kostet nur die Hälfte.",
   "block.enemy-damage.preset.hard": "Schwer",

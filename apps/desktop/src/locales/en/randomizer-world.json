@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Never more than so many hearts",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Blue and red mail do not lower the damage.} other {The seed decides how much blue and red mail lower the damage.}}",
   "block.enemy-damage.most.preview": "No hit costs more than {most, plural, one {# heart} other {# hearts}}.",
-  "block.enemy-damage.logic": "The logic gives you the hearts to survive before it sends you into a dungeon or to a boss.",
+  "block.enemy-damage.logic": "Some places need up to {hearts} hearts. You always find them before you have to go there.",
   "block.enemy-damage.preset.gentle": "Gentle",
   "block.enemy-damage.preset.gentle.help": "Every hit costs half as much.",
   "block.enemy-damage.preset.hard": "Hard",

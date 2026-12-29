@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Nigdy więcej niż tyle serc",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Niebieska i czerwona zbroja nie zmniejszają obrażeń.} other {Seed decyduje, ile dają niebieska i czerwona zbroja.}}",
   "block.enemy-damage.most.preview": "Żadne trafienie nie kosztuje więcej niż {most, plural, one {# serce} few {# serca} other {# serc}}.",
-  "block.enemy-damage.logic": "Logika daje ci dość serc, zanim wyśle cię do lochu lub na bossa.",
+  "block.enemy-damage.logic": "Niektóre miejsca wymagają do {hearts} serc. Zawsze znajdziesz je, zanim musisz tam iść.",
   "block.enemy-damage.preset.gentle": "Łagodnie",
   "block.enemy-damage.preset.gentle.help": "Każde trafienie kosztuje o połowę mniej.",
   "block.enemy-damage.preset.hard": "Trudno",

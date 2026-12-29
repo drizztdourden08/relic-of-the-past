@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Nunca más de tantos corazones",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Las cotas azul y roja no reducen el daño.} other {La seed decide cuánto reducen el daño las cotas azul y roja.}}",
   "block.enemy-damage.most.preview": "Ningún golpe cuesta más de {most, plural, one {# corazón} other {# corazones}}.",
-  "block.enemy-damage.logic": "La lógica te da corazones suficientes antes de enviarte a una mazmorra o contra un jefe.",
+  "block.enemy-damage.logic": "Algunos lugares piden hasta {hearts} corazones. Siempre los encuentras antes de tener que ir.",
   "block.enemy-damage.preset.gentle": "Suave",
   "block.enemy-damage.preset.gentle.help": "Cada golpe cuesta la mitad.",
   "block.enemy-damage.preset.hard": "Difícil",

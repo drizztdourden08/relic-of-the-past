@@ -9074,7 +9074,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.enemy-damage.most': Record<never, never>;
     'randomizer-world:block.enemy-damage.mail.preview': { mail: 'nothing' | (string & {}) };
     'randomizer-world:block.enemy-damage.most.preview': { most: number };
-    'randomizer-world:block.enemy-damage.logic': Record<never, never>;
+    'randomizer-world:block.enemy-damage.logic': { hearts: string | number };
     'randomizer-world:block.enemy-damage.preset.gentle': Record<never, never>;
     'randomizer-world:block.enemy-damage.preset.gentle.help': Record<never, never>;
     'randomizer-world:block.enemy-damage.preset.hard': Record<never, never>;

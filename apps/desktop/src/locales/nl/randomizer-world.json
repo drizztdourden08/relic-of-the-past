@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Nooit meer dan zoveel harten",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Het blauwe en rode harnas verlagen de schade niet.} other {De seed bepaalt hoeveel het blauwe en rode harnas tegenhouden.}}",
   "block.enemy-damage.most.preview": "Geen klap kost meer dan {most, plural, one {# hart} other {# harten}}.",
-  "block.enemy-damage.logic": "De logica geeft je genoeg harten voor ze je een kerker of naar een baas stuurt.",
+  "block.enemy-damage.logic": "Sommige plekken vragen tot {hearts} harten. Je vindt ze altijd voor je erheen moet.",
   "block.enemy-damage.preset.gentle": "Zacht",
   "block.enemy-damage.preset.gentle.help": "Elke klap kost half zoveel.",
   "block.enemy-damage.preset.hard": "Moeilijk",

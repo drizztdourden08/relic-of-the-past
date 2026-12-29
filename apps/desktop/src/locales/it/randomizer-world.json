@@ -643,7 +643,7 @@
   "block.enemy-damage.most": "Mai più di tanti cuori",
   "block.enemy-damage.mail.preview": "{mail, select, nothing {Le corazze blu e rossa non riducono i danni.} other {Il seed decide quanto le corazze blu e rossa riducono i danni.}}",
   "block.enemy-damage.most.preview": "Nessun colpo costa più di {most, plural, one {# cuore} other {# cuori}}.",
-  "block.enemy-damage.logic": "La logica ti dà abbastanza cuori prima di mandarti in un dungeon o da un boss.",
+  "block.enemy-damage.logic": "Alcuni luoghi richiedono fino a {hearts} cuori. Li trovi sempre prima di doverci andare.",
   "block.enemy-damage.preset.gentle": "Delicato",
   "block.enemy-damage.preset.gentle.help": "Ogni colpo costa la metà.",
   "block.enemy-damage.preset.hard": "Difficile",
