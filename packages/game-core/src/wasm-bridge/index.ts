@@ -19,6 +19,7 @@ export { wasmRunClockResync } from '../bridge/wasm-run-clock-resync';
 export { wasmSetRunClock } from '../bridge/wasm-set-run-clock';
 export { wasmGetPaused } from '../bridge/wasm-get-paused';
 export { wasmGetPendingSteps } from '../bridge/wasm-get-pending-steps';
+export { coreHold } from '../bridge/core-hold';
 export { wasmSetPaused } from '../bridge/wasm-set-paused';
 export { wasmStepFrames } from '../bridge/wasm-step-frames';
 export {
@@ -26,7 +27,7 @@ export {
   wasmHostSetActiveItem, wasmHostSetGear,
 } from '../bridge/host-menu';
 export {
-  wasmGetViewportInfo, wasmRebuildPicture, wasmRenderCleanFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
+  wasmGetViewportInfo, wasmRebuildPicture, wasmRenderCleanFrame, wasmRenderPieceFrame, wasmSetExtendedAspect, wasmStreamBareFrame, wasmStreamCleanFrame, wasmStreamFrame,
 } from '../bridge/render';
 export { wasmGetGameUIState, wasmSetUIOverlayMode, wasmGetUIOverlayMode, wasmGetMenuState } from '../bridge/ui-state';
 export {

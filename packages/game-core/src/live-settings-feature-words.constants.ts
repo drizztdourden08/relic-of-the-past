@@ -14,6 +14,7 @@ const FEATURES2_FLAGS = {
   langPauseWords: 1 << 15,
   langMapLabels: 1 << 17,
   langEndingCredits: 1 << 18,
+  mapMemory: 1 << 16,
 } as const;
 
 const BUG_FIX_WORD_FEATURES2 = 2;

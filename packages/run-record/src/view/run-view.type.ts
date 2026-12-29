@@ -1,5 +1,5 @@
 /* @layer shared-run @kind types */
-import type { RunCounts, RunMark, RunRecord, RunSlot, RunStatus } from '../record/run-record.type';
+import type { RunCounts, RunMark, RunRace, RunRecord, RunSlot, RunStatus } from '../record/run-record.type';
 import type { SplitRow } from '../splits/split.type';
 
 type RunViewStatus = RunStatus | 'none' | 'off';
@@ -17,6 +17,7 @@ interface RunView {
   marks: RunMark[];
   code: string | null;
   seedName: string | null;
+  race: RunRace | null;
   bestGapMs: number | null;
 }
 

@@ -12,17 +12,18 @@ import { StepBody } from './sub-components/StepBody';
 const ProfileCreateWizard = (props: ProfileCreateWizardProps) => {
   const t = useT();
   const layout = useWizardLayout();
-  const { readyRoms, languages, msuPacks, onCreateProfile, onCancel, onCreated } = props;
+  const { readyRoms, languages, msuPacks, onCreateProfile, onCancel, onCreated, copiedRace } = props;
   const { wizard, frame, modules, optionTab, setOptionTab, handleSubStepSelect } = useProfileWizard({
-    readyRoms, languages, onCreateProfile, onCreated,
+    readyRoms, languages, onCreateProfile, onCreated, copiedRace,
   });
 
   const tabControl = useMemo(() => ({ tab: optionTab, setTab: setOptionTab }), [optionTab, setOptionTab]);
 
+  const creating = wizard.busy;
   const handleExit = useCallback(() => {
     joinAttempt.cancel();
-    onCancel();
-  }, [onCancel]);
+    if (!creating) onCancel();
+  }, [creating, onCancel]);
 
   return (
     <OptionTabContext.Provider value={tabControl}>

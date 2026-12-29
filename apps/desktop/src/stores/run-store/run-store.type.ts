@@ -1,7 +1,7 @@
 /* @layer renderer-stores @kind types */
 import type { RunIndex, RunRecord } from '@rotp/run-record';
 
-type RunRefusalKind = 'state-save' | 'state-load' | 'turbo';
+type RunRefusalKind = 'state-save' | 'state-load' | 'turbo' | 'round-state';
 
 interface RunRefusal {
   kind: RunRefusalKind;

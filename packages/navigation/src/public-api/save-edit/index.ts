@@ -10,3 +10,5 @@ export {
   dungeonsPlan, prizeFieldOf,
 } from '../../save-edit/writers';
 export type { ChecksPlan, DungeonPartField, DungeonPlanMode, PlannedWrite, WritePlan, WriteRefusal } from '../../save-edit/writers';
+export { openWorldBlock, ROUND_ITEMS } from '../../open-world';
+export type { RoundItem } from '../../open-world';

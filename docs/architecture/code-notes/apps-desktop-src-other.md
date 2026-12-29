@@ -261,6 +261,10 @@ Mirrors the title screen settings into the overlay's store. Vanilla Safe masks t
 
 Show rules for pages, buckets and menu entries. `isRandomizerProfile` reads the active profile. `isSignedIn` reads the `signedIn` show flag, which `main.tsx` passes to `<BrockApp showFlags>` from the hub session store (`useHubShowFlags`). `show-flags.type.ts` declares the flag on Brock's `ShowFlags`, so `ctx.flags.signedIn` is typed.
 
+## apps/desktop/src/sprites/repair-pictures/
+
+A picture that does not load is hidden and keeps its room, and it is asked for again when the extracted set is ready. The browser never asks again by itself for the same address, so a picture drawn while the set was being made would stay broken until the next start. One listener on the document covers every picture. A picture with an alternative text is left alone, because that text is worth showing.
+
 ## apps/desktop/src/sprites/apply-sprites-for-rom.ts
 
 The enhanced HUD reads sprites from the shared base, so the base must always track the ROM

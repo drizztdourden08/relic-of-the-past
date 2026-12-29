@@ -99,11 +99,28 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Set gear `kind`: 0 blade (tiers 0 to 4), 1 guard (0 to 3), 2 armour (0 to 2), 3 arrow type (0 to 1). It repaints and re-derives in one call; the arrow write keeps the register's ammunition half.
 - Gear owned answers the best tier of a `kind` the file has held, 0 while the gate is shut.
 
+## packages/game-core/src/bridge/maps/
+
+- `wasmGetMapMemory` reads the facts the HUD maps need in one call: room, palace, outdoor area, dungeon items, the word of every room, the event bytes and what the player was shown. Null while the map memory is off, under Vanilla Safe included; the maps of the HUD are not available then.
+- The layout is written in `core/game-hooks/map_memory.c` and mirrored in `map-memory.constants.ts`.
+- `wasmGetLivePits` answers which tiles of the running room are pits now. Null outside of a room in play.
+
 ## packages/game-core/src/bridge/nav-tables/
 
 - Exit screen map: indoor room to overworld screen index.
 - Area heads: the 64-entry table that groups screens into big areas.
 - Entrance spawns carry playerX, playerY and startingBg; the starting layer is the high nibble of the fifth byte.
+
+## packages/game-core/src/bridge/open-world/
+
+- `OPEN_WORLD_SWITCH` mirrors the enum of `core/game-hooks/open_world.h`. The core keeps the wish outside the save state and copies it into one recorded WRAM byte each frame, so it stays on through a state load and must be cleared by hand when the round ends.
+- Doors, floors and blocks are read while a room loads. A room that is already on the screen keeps its own until Link leaves it.
+- Under Vanilla Safe the core runs with the byte at 0, whatever was asked for.
+
+## packages/game-core/src/bridge/render/wasm-render-piece-frame.ts
+
+- The picture of a hide and seek round, drawn once more without the third background layer. The HUD, text boxes and the menus are on that layer, and so are some fogs. The names over the players are drawn by the app and were never in it.
+- It has the size of the game's own picture, also when the screen shows the map in four times the detail.
 
 ## packages/game-core/src/bridge/player-state.ts
 

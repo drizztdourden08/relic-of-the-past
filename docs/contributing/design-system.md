@@ -15,7 +15,7 @@ fits in the wider app, see @docs/architecture/overview.md.
 packages/design/game-text/  @rotp/design/game-text.css, shared by the app and the sites
 ├── game-text.css           colours and geometry of text the game draws
 └── font/                   one folder per script (latin/ holds the dialogue face)
-apps/desktop/assets/        bundled pictures (mode badges, home hero, title scene)
+apps/desktop/assets/        bundled pictures (home hero, title scene)
 apps/desktop/src/
 ├── theme.css               RotP's own tokens, unlayered, imported after Tessera's
 ├── compounds/              tier 3 - domain presentational

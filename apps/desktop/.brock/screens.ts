@@ -27,13 +27,16 @@ import { meta as gameGameplayControlsCustomMeta } from '../src/screens/game/game
 import GameGameplayGameplaySettings, { meta as gameGameplayGameplaySettingsMeta } from '../src/screens/game/gameplay/gameplay.settings';
 import GameGameplayHudSettings, { meta as gameGameplayHudSettingsMeta } from '../src/screens/game/gameplay/hud.settings';
 import GameGameplayNotificationsSettings, { meta as gameGameplayNotificationsSettingsMeta } from '../src/screens/game/gameplay/notifications.settings';
+import { meta as gameGameplayTricksCustomMeta } from '../src/screens/game/gameplay/tricks.custom';
 import { meta as gameHomeHeroMeta } from '../src/screens/game/home.hero';
 import GameVideoCameraSettings, { meta as gameVideoCameraSettingsMeta } from '../src/screens/game/video/camera.settings';
 import GameVideoGraphicsSettings, { meta as gameVideoGraphicsSettingsMeta } from '../src/screens/game/video/graphics.settings';
 import GameVideoPictureSettings, { meta as gameVideoPictureSettingsMeta } from '../src/screens/game/video/picture.settings';
 import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '../src/screens/game/video/window.settings';
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
+import { meta as hideAndSeekCardMeta } from '../src/screens/hide-and-seek.card';
 import { meta as hudLayoutCardMeta } from '../src/screens/hud-layout.card';
+import { meta as raceCardMeta } from '../src/screens/race.card';
 import { meta as storeCatalogueBrowsePageMeta } from '../src/screens/store/catalogue/browse.page';
 import { meta as storeCatalogueCharacterPageMeta } from '../src/screens/store/catalogue/character.page';
 import { meta as storeCatalogueLanguagePageMeta } from '../src/screens/store/catalogue/language.page';
@@ -70,13 +73,16 @@ const screenTree = buildScreenTree(config, [
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'gameplay', sections: GameGameplayGameplaySettings, meta: gameGameplayGameplaySettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'hud', sections: GameGameplayHudSettings, meta: gameGameplayHudSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'gameplay', id: 'notifications', sections: GameGameplayNotificationsSettings, meta: gameGameplayNotificationsSettingsMeta },
+  { kind: 'custom', bucket: 'game', group: 'gameplay', id: 'tricks', component: lazyComponent(() => import('../src/screens/game/gameplay/tricks.custom')), meta: gameGameplayTricksCustomMeta },
   { kind: 'hero', bucket: 'game', id: 'home', component: lazyComponent(() => import('../src/screens/game/home.hero')), meta: gameHomeHeroMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'camera', sections: GameVideoCameraSettings, meta: gameVideoCameraSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'graphics', sections: GameVideoGraphicsSettings, meta: gameVideoGraphicsSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'picture', sections: GameVideoPictureSettings, meta: gameVideoPictureSettingsMeta },
   { kind: 'settings', bucket: 'game', group: 'video', id: 'window', sections: GameVideoWindowSettings, meta: gameVideoWindowSettingsMeta },
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },
+  { kind: 'card', id: 'hide-and-seek', component: lazyComponent(() => import('../src/screens/hide-and-seek.card')), meta: hideAndSeekCardMeta },
   { kind: 'card', id: 'hud-layout', component: lazyComponent(() => import('../src/screens/hud-layout.card')), meta: hudLayoutCardMeta },
+  { kind: 'card', id: 'race', component: lazyComponent(() => import('../src/screens/race.card')), meta: raceCardMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'browse', component: lazyComponent(() => import('../src/screens/store/catalogue/browse.page')), meta: storeCatalogueBrowsePageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'character', component: lazyComponent(() => import('../src/screens/store/catalogue/character.page')), meta: storeCatalogueCharacterPageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'language', component: lazyComponent(() => import('../src/screens/store/catalogue/language.page')), meta: storeCatalogueLanguagePageMeta },

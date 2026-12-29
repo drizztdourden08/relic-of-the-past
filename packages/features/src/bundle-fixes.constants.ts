@@ -750,6 +750,23 @@ const BUNDLE_FIXES: FeatureDef[] = [
     affectsVanillaParity: true,
     live: true,
   },
+  {
+    id: 'effectMemoryFix',
+    label: { key: 'features:feature.effectMemoryFix.label' },
+    description: "Bundled under MiscBugFixes. Upstream moved this array for good. Sites: core/zelda3/src/variables.h (ancilla_arr25), used by ancilla.c for the ice rod shot, the powder, the lamp and door debris",
+    userMessage: { key: 'features:feature.effectMemoryFix.message' },
+    group: 'Bug fixes',
+    kind: 'features0-bit',
+    origin: 'snesrev',
+    bundleOrigin: 'MiscBugFixes',
+    flag: 'kFeatures2_EffectMemoryFix',
+    word: 2,
+    bit: 4096,
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
 ];
 
 export { BUNDLE_FIXES };

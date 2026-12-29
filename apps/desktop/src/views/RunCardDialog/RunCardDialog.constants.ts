@@ -6,6 +6,8 @@ const SEED_OPTION_KEYS: readonly string[] = ['goal', 'mode', 'small_key_shuffle'
 
 const ROM_HASH_SHOWN = 8;
 
+const SEED_MASK = '******';
+
 const runCardWords = (t: I18n['t']): RunCardWords => ({
   badge: t('widgets:timer.card.badge'),
   headings: {
@@ -31,6 +33,12 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
   rom: t('widgets:timer.card.rom'),
   build: t('build-code:build'),
   runCode: t('widgets:timer.card.runCode'),
+  raceHeadings: { finished: t('race:end.finished'), 'given-up': t('race:end.forfeited') },
+  raceEnded: t('race-lobby:end.ended'),
+  raceCode: t('race:code.short'),
+  raceRules: t('race:rules-kept.label'),
+  rulesKept: t('race:rules-kept.yes'),
+  rulesBroken: t('race:rules-kept.no'),
   seedCode: t('widgets:timer.card.seedCode'),
   changedOptions: t('widgets:timer.card.changedOptions'),
   more: (count) => t('widgets:timer.card.more', { count }),
@@ -47,7 +55,9 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
     crash: t('widgets:timer.chip.crash'),
     copied: t('widgets:timer.chip.copied'),
     'dev-tools': t('widgets:timer.chip.dev-tools'),
+    'rules-changed': t('race:chip.rules-changed'),
+    'race-ended': t('race-lobby:chip.race-ended'),
   },
 });
 
-export { ROM_HASH_SHOWN, SEED_OPTION_KEYS, runCardWords };
+export { ROM_HASH_SHOWN, SEED_MASK, SEED_OPTION_KEYS, runCardWords };

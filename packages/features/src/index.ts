@@ -3,6 +3,7 @@ export { ONLINE_NOTICE_KINDS } from './archipelago/online-notice-settings/online
 export type { OnlineNoticeKind, OnlineNoticeSettingKey, OnlineNoticeSettings } from './archipelago/online-notice-settings/online-notice-settings.type';
 export { BUNDLE_FIXES } from './bundle-fixes.constants';
 export { CUT_CONTENT_KEYS } from './cut-content/cut-content-keys.constants';
+export { ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from './original-quirks/original-quirk-keys.constants';
 export { CHEAT_ACTIONS, DEFAULT_FUNCTION_MAPPINGS, FUNCTION_ACTION_LABELS, SHORTCUT_ACTIONS } from './controls/functions/functions.constants';
 export type { FunctionAction, FunctionMapping } from './controls/functions/functions.type';
 export { FEATURES_BY_ID } from './feature-registry/feature-registry.constants';
@@ -17,6 +18,16 @@ export { detectMsuPackProfile } from './msu-auto-config/detect-msu-pack-profile'
 export type { MsuPackProfile, ResolvedAudioConfig } from './msu-auto-config/msu-auto-config.type';
 export { resolveAudioConfig } from './msu-auto-config/resolve-audio-config';
 export { resolveMsuPlayback } from './msu-auto-config/resolve-msu-playback';
+export { DIALOG_FRAME_LOOK } from './settings/dialog-frame-look.constants';
+export { changedRaceKeys } from './race-settings/changed-race-keys';
+export { CHEATS_WIDGET, CLASSIC_RULES, RACE_WIDGETS } from './race-settings/classic-rules.constants';
+export { CLASSIC_SETTINGS } from './race-settings/classic-settings.constants';
+export { hostSettingsFrom } from './race-settings/host-settings-from';
+export { isRaceLockedSetting } from './race-settings/is-race-locked-setting';
+export { lockedSettingsOf } from './race-settings/locked-settings-of';
+export { raceGroupOf } from './race-settings/race-group-of';
+export type { RaceSettingRules, SettingRaceGroup } from './race-settings/race-settings.type';
+export { SETTING_RACE_GROUPS } from './race-settings/setting-race-groups.constants';
 export { requirementClosure } from './resolve-features/requirement-closure';
 export { resolveFeatures } from './resolve-features/resolve-features';
 export { suggestionsFor } from './resolve-features/suggestions-for';
@@ -33,4 +44,6 @@ export type {
 export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
+export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';
+export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';

@@ -115,5 +115,9 @@
   "controls.presetMessage": "Atribuir \"{deviceName}\" a este perfil e aplicar seus mapeamentos padrão? Isso vai sobrescrever todas as atribuições atuais.",
   "controls.deleteMessage": "Excluir \"{profileName}\"? Isso não pode ser desfeito.",
   "controls.inputConnected": "{name} está conectado.",
-  "controls.inputNotConnected": "{name} não está conectado."
+  "controls.inputNotConnected": "{name} não está conectado.",
+  "overlay.direction.up": "Cima",
+  "overlay.direction.right": "Direita",
+  "overlay.direction.down": "Baixo",
+  "overlay.direction.left": "Esquerda"
 }

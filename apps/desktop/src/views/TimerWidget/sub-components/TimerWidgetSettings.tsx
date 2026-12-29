@@ -6,6 +6,7 @@ import {
   giveUpHint, LARGE_CLOCK_DEFAULT, LARGE_CLOCK_PREF, largeClockOptions, SHOW_CODE_PREF, SPLIT_ROWS_DEFAULT, SPLIT_ROWS_MAX,
   SPLIT_ROWS_PREF, TIMER_PREF_KEY,
 } from '../TimerWidget.constants';
+import { useRunStore } from '@app/stores/run-store';
 import type { LargeClock } from '../TimerWidget.type';
 import { EditSplitsButton } from './EditSplitsButton';
 import { GiveUpButton } from './GiveUpButton';
@@ -16,6 +17,7 @@ const TimerWidgetSettings = () => {
   const [showCode, setShowCode] = useWidgetPref<boolean>(TIMER_PREF_KEY, SHOW_CODE_PREF, true);
   const [splitRows, setSplitRows] = useWidgetPref<number>(TIMER_PREF_KEY, SPLIT_ROWS_PREF, SPLIT_ROWS_DEFAULT);
 
+  const isRace = useRunStore((s) => s.run?.setup.race !== undefined);
   return (
     <>
       <ControlMenuRow label={t('widgets:timer.settings.large.label')}>
@@ -30,7 +32,7 @@ const TimerWidgetSettings = () => {
       <ControlMenuRow label={t('widgets:timer.settings.code.label')}>
         <Toggle checked={showCode} onChange={setShowCode} />
       </ControlMenuRow>
-      <ControlMenuRow label={t('widgets:timer.settings.giveUp.label')} hint={giveUpHint(t)}>
+      <ControlMenuRow label={isRace ? t('race:title') : t('widgets:timer.settings.giveUp.label')} hint={isRace ? undefined : giveUpHint(t)}>
         <GiveUpButton />
       </ControlMenuRow>
     </>

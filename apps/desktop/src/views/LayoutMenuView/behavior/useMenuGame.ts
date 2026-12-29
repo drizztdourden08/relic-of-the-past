@@ -8,6 +8,7 @@ import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
 import { usePadBindings } from '@app/hud/touch-pad-place';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
+import { useRacePlace } from '@app/stores/race-lobby-store';
 import { menuButtons } from './menu-buttons';
 import { menuCoreNow } from './menu-core-now';
 
@@ -24,6 +25,7 @@ const useMenuGame = (): MenuGame => {
   const bindings = usePadBindings();
   const dungeonItems = useStatusModel();
   const byTouch = useTouchProfileActive();
+  const race = useRacePlace();
   const fed = useFedCoreStore(useShallow(({ fed: core }) => core && {
     wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle,
     isTrueQuarter: core.isTrueQuarter, playMinutes: core.playMinutes, mushroomHeld: core.mushroomHeld,
@@ -33,7 +35,7 @@ const useMenuGame = (): MenuGame => {
   return useMemo(() => {
     const { wantedItem, prizeShuffle, ...core } = fed ?? menuCoreNow(fileNumber);
     return {
-      inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
+      inventory, equipment, hud, dungeonProgress, fourSword, palaceIndex, fileNumber, assignments, dungeonItems, byTouch, race,
       ...menuButtons(scheme === 'modern' ? bindings : null, assignments, fed?.functions),
       ...core,
       activeItem: wantedItem || activeItem,
@@ -41,7 +43,7 @@ const useMenuGame = (): MenuGame => {
     };
   }, [
     activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fed, fileNumber, fourSword, hud, inventory,
-    palaceIndex, scheme,
+    palaceIndex, race, scheme,
   ]);
 };
 

@@ -13,6 +13,7 @@ import app_fr_features from '../../src/locales/fr/features.json';
 import app_fr_game_labels from '../../src/locales/fr/game-labels.json';
 import app_fr_game_states from '../../src/locales/fr/game-states.json';
 import app_fr_gba_differences from '../../src/locales/fr/gba-differences.json';
+import app_fr_hide_and_seek from '../../src/locales/fr/hide-and-seek.json';
 import app_fr_hub_contracts from '../../src/locales/fr/hub-contracts.json';
 import app_fr_hud_editing from '../../src/locales/fr/hud-editing.json';
 import app_fr_hud_editor from '../../src/locales/fr/hud-editor.json';
@@ -27,6 +28,8 @@ import app_fr_msu_studio from '../../src/locales/fr/msu-studio.json';
 import app_fr_msu from '../../src/locales/fr/msu.json';
 import app_fr_nav_labels from '../../src/locales/fr/nav-labels.json';
 import app_fr_profiles from '../../src/locales/fr/profiles.json';
+import app_fr_race_lobby from '../../src/locales/fr/race-lobby.json';
+import app_fr_race from '../../src/locales/fr/race.json';
 import app_fr_randomizer_rotp from '../../src/locales/fr/randomizer-rotp.json';
 import app_fr_randomizer_world from '../../src/locales/fr/randomizer-world.json';
 import app_fr_randomizer from '../../src/locales/fr/randomizer.json';
@@ -72,6 +75,7 @@ import app_fr_sprite_packs from '../../src/locales/fr/sprite-packs.json';
 import app_fr_stream_views from '../../src/locales/fr/stream-views.json';
 import app_fr_tessera from '../../src/locales/fr/tessera.json';
 import app_fr_tools from '../../src/locales/fr/tools.json';
+import app_fr_tricks from '../../src/locales/fr/tricks.json';
 import app_fr_updater from '../../src/locales/fr/updater.json';
 import app_fr_views_bug_report_recordings from '../../src/locales/fr/views-bug-report-recordings.json';
 import app_fr_views_cheats from '../../src/locales/fr/views-cheats.json';
@@ -110,6 +114,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'game-labels', kind: 'app', messages: app_fr_game_labels },
   { locale: 'fr', namespace: 'game-states', kind: 'app', messages: app_fr_game_states },
   { locale: 'fr', namespace: 'gba-differences', kind: 'app', messages: app_fr_gba_differences },
+  { locale: 'fr', namespace: 'hide-and-seek', kind: 'app', messages: app_fr_hide_and_seek },
   { locale: 'fr', namespace: 'hub-contracts', kind: 'app', messages: app_fr_hub_contracts },
   { locale: 'fr', namespace: 'hud-editing', kind: 'app', messages: app_fr_hud_editing },
   { locale: 'fr', namespace: 'hud-editor', kind: 'app', messages: app_fr_hud_editor },
@@ -124,6 +129,8 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'msu', kind: 'app', messages: app_fr_msu },
   { locale: 'fr', namespace: 'nav-labels', kind: 'app', messages: app_fr_nav_labels },
   { locale: 'fr', namespace: 'profiles', kind: 'app', messages: app_fr_profiles },
+  { locale: 'fr', namespace: 'race-lobby', kind: 'app', messages: app_fr_race_lobby },
+  { locale: 'fr', namespace: 'race', kind: 'app', messages: app_fr_race },
   { locale: 'fr', namespace: 'randomizer-rotp', kind: 'app', messages: app_fr_randomizer_rotp },
   { locale: 'fr', namespace: 'randomizer-world', kind: 'app', messages: app_fr_randomizer_world },
   { locale: 'fr', namespace: 'randomizer', kind: 'app', messages: app_fr_randomizer },
@@ -169,6 +176,7 @@ const layers: readonly Layer[] = [
   { locale: 'fr', namespace: 'stream-views', kind: 'app', messages: app_fr_stream_views },
   { locale: 'fr', namespace: 'tessera', kind: 'app', messages: app_fr_tessera },
   { locale: 'fr', namespace: 'tools', kind: 'app', messages: app_fr_tools },
+  { locale: 'fr', namespace: 'tricks', kind: 'app', messages: app_fr_tricks },
   { locale: 'fr', namespace: 'updater', kind: 'app', messages: app_fr_updater },
   { locale: 'fr', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_fr_views_bug_report_recordings },
   { locale: 'fr', namespace: 'views-cheats', kind: 'app', messages: app_fr_views_cheats },

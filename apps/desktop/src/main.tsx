@@ -23,12 +23,14 @@ import { withOwnRowTabs } from './settings-controls/own-row-tabs';
 import { withSearchWords } from './search-words';
 import { rotpBugReport } from './bug-report/rotp-bug-report';
 import { installAppShim } from './platform/api-shim';
+import { installPictureRepair } from './sprites/repair-pictures';
 import { installWidgetMirror } from './widget-mirror';
 import { linkStreamerMode } from './randomizer/streamer/link-streamer-mode';
 import { closeRunBeforeQuit } from './game/run';
 import { rotpShellModule } from './shell/rotp-shell-module';
 import { rotpControllersModule } from './controller-report/rotp-controllers-module';
 import { rotpProfileHooks } from './profiles/rotp-profile-hooks';
+import { useRaceWidgets } from './widget-gates/useRaceWidgets';
 import { useWidgetDisabled } from './widget-gates/useWidgetDisabled';
 import { DEVELOPER_TOOLS, SETTINGS, VOLUME } from './main.constants';
 import { LEGAL_TEXT } from './legal.constants';
@@ -55,6 +57,7 @@ import './theme/store/store.css';
 installAppShim();
 provideWebLocales(appLocales);
 setIssueMessages(englishHud);
+installPictureRepair();
 installWidgetMirror();
 linkStreamerMode();
 
@@ -68,6 +71,7 @@ const App = () => {
   const showFlags = useHubShowFlags();
   const inputProfileMenu = useInputProfileMenu();
   const settings = useLiveSettings(SETTINGS);
+  const widgets = useRaceWidgets(appWidgets);
   return (
     <BrockApp<AppSettings>
       locales={appLocales}
@@ -81,7 +85,7 @@ const App = () => {
       modules={modules}
       onBeforeQuit={closeRunBeforeQuit}
       bootTasks={rendererBootTasks}
-      widgets={appWidgets}
+      widgets={widgets}
       widgetLayout={appWidgetLayout}
       widgetDisabled={useWidgetDisabled}
       review={appReview}

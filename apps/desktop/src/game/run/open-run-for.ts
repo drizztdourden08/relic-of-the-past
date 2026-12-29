@@ -1,15 +1,12 @@
 /* @layer bridge-wasm @kind logic */
 import { liveSettingsNow } from '@rotp/game-core';
 import { applyRunEvent, openRun } from '@rotp/run-record';
-import type { RunIndex, RunRecord } from '@rotp/run-record';
+import type { RunRecord } from '@rotp/run-record';
 import { useRunStore } from '../../stores/run-store';
 import { buildRunSetup } from './build-run-setup';
+import { isCopy } from './is-copy';
 import { makeRunId } from './make-run-id';
 import type { FileEntry } from './run-session.type';
-
-const isCopy = (index: RunIndex, file: FileEntry): boolean =>
-  file.hash !== 0
-  && Object.entries(index.slots).some(([slot, entry]) => Number(slot) !== file.slot && entry.fingerprint === file.hash);
 
 const openRunFor = async (file: FileEntry, late: boolean, at: number): Promise<RunRecord | null> => {
   const { profileId, index } = useRunStore.getState();

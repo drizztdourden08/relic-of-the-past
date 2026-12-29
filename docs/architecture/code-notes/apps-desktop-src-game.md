@@ -149,6 +149,18 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - It is handed to the core when a randomizer session arms, written to MEMFS and applied with WasmApplyGearIconsFile, the upgrade-icons pattern.
 - The core draws those tiles for a substituted world blade or shield under kFeatures3_GearArt, so a shelf shows the item it is selling instead of the gear the player carries. A set extracted before the binary existed, or no running module, leaves the vanilla art in place.
 
+## apps/desktop/src/game/hide-and-seek/
+
+- One connection carries both playing together and the round. `splitLink` shares it out, and it is the only place that decides who gets a pose: a pose holds the place of the player, so in a round it goes to the players `mayGetPlace` names and to nobody else.
+- The host's app keeps the table until a lobby server does. When no word came from the host for 15 seconds, the others leave the round and get their own game back.
+- The seekers stand still while the hider hides, held the way a race is held before its start. Everybody is held again when the round is over.
+- The hider's place is checked when he stood still for a moment, not on every step: the check walks the whole room. `settle` runs once when the seeking starts, and it puts him back on his last good place when the one he stands on does not count.
+- The picture is not renewed while the game changes the screen, shows a menu, a map or a text. The last piece stays, so a map never shows in it. The random spot is drawn inside the visible part, never on the black sides of a small room.
+- The pixels go through `stores/hide-piece-feed` and never through a React property or a store value a component reads. The development build of React copies every changed property into its timing log, and at five pictures a second it ran out of memory after some minutes.
+- Whether a place can be reached comes from the exits of the walk field. Without the navigation data of the developer tools it counts as reachable, and only the named rooms and the rules are left.
+- Leaving is kept by the app itself too, because a game that is over takes no more events.
+- The names over the players are hidden in a round, or a name would hang over the bush he hides behind.
+
 ## apps/desktop/src/game/host-subscriptions/
 
 - The host-side records and subscriptions a running core feeds, started with it.
@@ -340,6 +352,16 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - `setPondClosedMessage` sets the line an emptied pond shows instead of the native come back later refusal. -1 keeps that native line, which is also what a wallet too light for the current price still shows: only an exhausted pond speaks this one.
 - `setPondAwardMessage` sets the two lines a throw carrying a pool item shows in place of the native question asking which capacity family to climb: `more` while the water still holds a prize after this one, `last` for the throw that takes the final one. -1 keeps that question and its two way choice. The native line is one box and so is each of these, so the purchase asks for the same confirmations either way, and an empty seam would drop one.
 - `pondThrowsTaken` reads the throws taken on the live file: what the probes and the tracker read back.
+
+## apps/desktop/src/game/prepared-round/
+
+- `startPreparedRound` puts the running game into a fresh open world: it builds the state in a second core, keeps the state of the running game, sets the switches and loads the round. `endPreparedRound` clears the switches and loads the kept state. No button calls them; the round of a play mode does.
+- The battery file of the profile is not touched during a round. The sync is dropped and not stopped, because a stop writes once more. Auto-saves are refused for the same reason, also the one on quit.
+- A game that stops during a round forgets it. The battery file then still holds the save from before the round, but up to 5 seconds of play since the last sync are lost.
+- A seed or an online session refuses a round: its checks read the save, and a world with every chest taken would report them all to the server.
+- Vanilla Safe refuses a round, because the core keeps the switches off there and the shutters would shut the seekers out.
+- The refusal is asked twice, before the build and after it, because the game can stop or change its profile while the second core works.
+- The switches are set in the second core before it loads the place, so a round that starts inside a dungeon has its doors open from the first frame.
 
 ## apps/desktop/src/game/preview-core/preview-core.ts
 
@@ -692,6 +714,11 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - JS side arming for the in core stock change a retro seed with vanilla shops needs (core/game-hooks/retro_shelf.c). The quiver's shelf sells the quiver until it is owned and a refill after; every other arrow shelf sells the refill, each at its own vanilla price. A shuffled scope puts the quiver in the item pool instead and arms nothing here.
 - The write only records. The gate it answers to is the retro gate, which apps/desktop/src/game/retro-bow opens alongside the costs, so a shelf can never be stocked without the bow that needs it.
 - ENTRANCE_ANY and OW_AREA_ANY are the core's "match anything" values, for a shop the earlier fields already name.
+
+## apps/desktop/src/game/save-studio-build/
+
+- `BOOT_FRAMES` lets the intro of the second core run past its loading steps, which end on frame 12. With fewer frames the pictures of held items, rupees and crystal pegs and the text pointers stay empty, and a state built that way keeps them empty for good, because the game loads them only there.
+- `buildState` gives the bytes. `buildManualSave` writes them as a manual save of the profile.
 
 ## apps/desktop/src/game/save-states/
 

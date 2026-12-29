@@ -1,8 +1,8 @@
 /* @layer renderer-components @kind component */
 import { useT, useText } from '@drizztdourden08/brock-react';
 import { Stack } from '@drizztdourden08/tessera/primitives';
-import { MODE_BADGE_MESSAGES } from '@app/compounds/ModeBadge';
 import { useDateFormatOptions } from '@app/hooks/useDateFormatOptions';
+import { MODE_BADGE_MESSAGES } from '@app/profile-modes';
 import { buildProfileFacts } from './build-profile-facts';
 import { FactsSection } from './FactsSection';
 import { ProfileEditSection } from './ProfileEditSection';

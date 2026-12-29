@@ -49,5 +49,5 @@ def model_of(world) -> dict:
 def slot_pre_rolled(world) -> dict:
     """The rolled values the client reads back from slot data, as the app wrote them."""
     pre_rolled = world.options.pre_rolled.value or {}
-    keys = ("pondDemands", "shopPrices", "capacity", "deliverable")
+    keys = ("pondDemands", "shopPrices", "capacity", "deliverable", "race")
     return {key: pre_rolled[key] for key in keys if key in pre_rolled}

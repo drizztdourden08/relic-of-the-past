@@ -21,6 +21,7 @@ const startPackSession = (input: PackSessionInput): void => {
     manifest: effectivePackManifest(alttpMsuConfig, packName, manifest, tracks),
     variant,
     loadBytes: (fileName) => readTrackBytes(packName, fileName),
+    locateTrack: (fileName) => msuStore.locateMsuTrackFile(packName, fileName),
     musicVolume: () => groupVolume(live(), (s) => (s.musicMuted ? 0 : s.musicVolume)),
     sfxVolume: () => groupVolume(live(), (s) => (s.sfxMuted ? 0 : s.sfxVolume)),
     ambientVolume: () => groupVolume(live(), (s) => (s.ambientMuted ? 0 : s.ambientVolume)),

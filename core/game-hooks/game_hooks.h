@@ -1034,6 +1034,10 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 
 // ─── Cut content (cut_*.c): the options that show what the cartridge holds and never draws ───
 #include "cut_content.h"
+
+// ─── Open world (open_world*.c): the switches a play mode sets for the whole round ───
+#include "open_world.h"
 #include "area_graphics.h"
+#include "original_quirks.h"
 
 #endif // GAME_HOOKS_H

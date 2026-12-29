@@ -12,6 +12,7 @@ import type { PanelTab } from '@app/views/DataManager/sub-components/profile-man
 import type { ProfileWizardApi, ProfileWizardValues, UseProfileWizardParams } from '../ProfileCreateWizard.type';
 import { createProfileFromValues } from './create-profile-from-values';
 import { initialProfileValues } from './initial-profile-values';
+import { leavingStopsCreating } from './leaving-stops-creating';
 import { profileWizardSteps } from './profile-wizard-steps';
 import { useForgetCancelledJoin } from './useForgetCancelledJoin';
 import { useRomLanguages } from './useRomLanguages';
@@ -20,7 +21,7 @@ import { withStepFacts } from './with-step-facts';
 import { withTextLanguage } from './with-text-language';
 
 const useProfileWizard = (params: UseProfileWizardParams) => {
-  const { readyRoms, languages, onCreateProfile, onCreated } = params;
+  const { readyRoms, languages, onCreateProfile, onCreated, copiedRace = null } = params;
   const t = useT();
   const { settings } = useSettings<AppSettings>();
   const experimental = experimentalFeaturesEnabled(settings);
@@ -28,15 +29,15 @@ const useProfileWizard = (params: UseProfileWizardParams) => {
   const [optionTab, setOptionTab] = useState<PanelTab>(FIRST_OPTION_TAB);
   const joining = useRollProgress((state) => state.fraction);
   const modules = useMemo(() => moduleSteps.map(withStepFacts(t)), [moduleSteps, t]);
-  const [initialValues] = useState(() => initialProfileValues(modules));
+  const [initialValues] = useState(() => initialProfileValues(modules, copiedRace));
   const romLanguages = useRomLanguages(readyRoms);
   const text = useText();
   const steps = useMemo(() => profileWizardSteps({ joining, modules, t, text }), [joining, modules, t, text]);
 
-  const handleFinish = useCallback(async (values: ProfileWizardValues) => {
+  const handleFinish = useCallback(async (values: ProfileWizardValues, signal: AbortSignal) => {
     try {
       const romLanguage = romLanguages.get(values.rom) ?? await getRomLanguage(values.rom);
-      return await createProfileFromValues(withTextLanguage(values, { romLanguage, languages }), { experimental, modules, onCreateProfile });
+      return await createProfileFromValues(withTextLanguage(values, { romLanguage, languages }), { experimental, modules, onCreateProfile, signal, text });
     } catch (error) {
       return { success: false as const, error: text(errorText(error)) };
     }
@@ -48,7 +49,7 @@ const useProfileWizard = (params: UseProfileWizardParams) => {
     const romLanguage = romLanguages.get(api.values.rom) ?? null;
     return { ...api, values: withTextLanguage(api.values, { romLanguage, languages }) };
   }, [api, languages, romLanguages]);
-  const frame = useMemo(() => whileJoining(wizard, joining, t), [wizard, joining, t]);
+  const frame = useMemo(() => whileJoining(leavingStopsCreating(wizard), joining, t), [wizard, joining, t]);
 
   const handleSubStepSelect = useCallback((stepId: string, subStepId: string) => {
     if (stepId === OPTIONS_STEP_ID) setOptionTab(subStepId as PanelTab);

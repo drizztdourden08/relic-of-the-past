@@ -1026,6 +1026,7 @@ void FluteMenu_LoadSelectedScreen() {  // 8ab8c5
   save_ow_event_info[0x7b] &= ~0x20;
   save_dung_info[267] &= ~0x80;
   save_dung_info[40] &= ~0x100;
+  GameHook_KeepDamOpen();
 
   // This is kFeatures0_CancelBirdTravel
   if (!(some_menu_ctr & 0x40))

@@ -25,10 +25,21 @@ interface CheckRunWords {
   markNames: Readonly<Record<RunMark, string>>;
   problems: Readonly<Record<RunProblem, string>>;
   brokenAt: (entry: number) => string;
+  race: string;
+  raceCode: string;
+  raceRules: string;
+  rulesKept: string;
+  rulesBroken: string;
+  forfeited: string;
   compare: string;
   same: string;
   different: string;
   note: string;
+}
+
+interface RaceFact {
+  label: string;
+  value: string;
 }
 
 interface CheckRunFactsProps {
@@ -74,4 +85,4 @@ interface CheckRunResultProps {
   renderBuilds?: RenderBuilds;
 }
 
-export type { CheckRunCompareProps, CheckRunFactsProps, CheckRunProps, CheckRunResultProps, CheckRunState, CheckRunWords, PickedRunFile, RunVerdict };
+export type { CheckRunCompareProps, CheckRunFactsProps, CheckRunProps, CheckRunResultProps, CheckRunState, CheckRunWords, PickedRunFile, RaceFact, RunVerdict };

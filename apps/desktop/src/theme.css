@@ -25,7 +25,7 @@
   --duration-slice-exit: 0.5s;
   --duration-slice-pulse: 1.1s;
   --titlebar-btn-width: calc(46 * var(--size-1));
-  --mode-badge-d: calc(80 * var(--size-1));
+  --widget-options-w: min(var(--size-320), 100vw - 2 * var(--space-xs));
   --summary-fact-maxw: calc(220 * var(--size-1));
   --profile-hero-art-left: calc(232 * var(--size-1));
   --profile-hero-art-h: calc(256 * var(--size-1));
@@ -47,6 +47,8 @@
   --store-card-w-min: calc(200 * var(--size-1));
   --store-detail-w: calc(340 * var(--size-1));
   --store-sign-in-w: calc(480 * var(--size-1));
+  --race-page-w: calc(768 * var(--size-1));
+  --race-card-w: calc(448 * var(--size-1));
   --input-cal-byte-box: calc(38 * var(--size-1));
   --input-cal-input-min: calc(200 * var(--size-1));
   --input-cal-panel-max: calc(200 * var(--size-1));

@@ -39,6 +39,7 @@ interface PictureLayersProps {
   height: number;
   profileId: string | null;
   mainHud: (hud: HudRenderable, slide: MenuSlide) => ReactNode;
+  children?: ReactNode;
 }
 
 export type { GameOverlayProps, HudRenderable, MainHudLayerProps, MenuPhase, MenuSlide, PauseLayerProps, PictureLayersProps };

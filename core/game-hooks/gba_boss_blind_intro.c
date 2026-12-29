@@ -27,7 +27,6 @@ enum {
   kButtonA = 0x80,
   kTalkMessageCode = 0x1aa,
   kMessageCodeBias = 3,
-  kBossMusic = 21,
   kDoorSubmodule = 5,
 };
 
@@ -85,6 +84,12 @@ static void WaitForTalk(int k) {
   sprite_C[k] = kBlind_ShutDoors;
 }
 
+// The cartridge's door routine (0x0806D844) leaves this room's doors open on entry, as the base game
+// does for his room there. He shuts them himself, in the scene below.
+bool GbaAlttp_DoorsWaitForBoss(void) {
+  return GbaBoss_ArenaRoom() == kGbaBossRoomBlind;
+}
+
 static void ShutDoors(int k) {
   sprite_C[k] = kBlind_Appear;
   if (BYTE(dung_flag_trapdoors_down) == 0) {
@@ -94,7 +99,7 @@ static void ShutDoors(int k) {
     BYTE(door_animation_step_indicator) = 0;
     submodule_index = kDoorSubmodule;
   }
-  music_control = kBossMusic;
+  GbaBoss_StartMusic();
 }
 
 static void Appear(int k) {

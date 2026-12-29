@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { RunKind } from '@rotp/game-data';
 import type { ArmedAction } from '@app/compounds/ArmedActionButton';
-import type { ProfileModeId } from '../../../../compounds/ModeBadge';
+import type { ProfileModeId } from '@app/profile-modes';
 
 const QUICK_SAVE_SLOTS = 12;
 const BOOT_WAIT_MS = 120_000;

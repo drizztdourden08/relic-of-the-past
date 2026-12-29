@@ -1,0 +1,28 @@
+/* @layer packages @kind types */
+import type { BuildRule, LobbySetup } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { RaceJoinConfig, RaceJoinDeps, RaceProblem, RaceSession } from './race-session.type';
+
+interface RaceOpenConfig {
+  server: string;
+  name: string;
+  play: 'race';
+  room: 'self';
+  builds?: BuildRule;
+  setup: LobbySetup;
+  password?: string;
+}
+
+interface RaceLobbyRef {
+  code: string;
+  joinToken: string;
+  hostToken: string;
+}
+
+type RaceOpenResult = { ok: true; lobby: RaceLobbyRef } | { ok: false; failure: RaceProblem };
+
+interface RaceLobbyPort {
+  open: (config: RaceOpenConfig) => Promise<RaceOpenResult>;
+  join: (config: RaceJoinConfig, deps: RaceJoinDeps) => RaceSession;
+}
+
+export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult };

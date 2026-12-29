@@ -3,8 +3,9 @@ import { useCallback } from 'react';
 import { log } from '@app/log-bus';
 import { textOf } from '@app/shell/text-bridge';
 import { resetGame, setAutoSaveConfig } from '@app/game';
-import { serializeToIni, mergeSettings } from '@rotp/game-core';
-import { experimentalFeaturesEnabled } from '@rotp/features';
+import { serializeToIni } from '@rotp/game-core';
+import { mayPlayOnline } from '@app/game/race/may-play-online';
+import { raceSettingsForStart, raceTamper, withRacePacks } from '@app/game/race';
 import * as profileStore from '@app/storage/profile-store';
 import { loadMsuPack } from '@app/game/msu-pack-loader';
 import { loadSpritePacks } from '@app/game/sprite-packs';
@@ -24,14 +25,16 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     onGameClear();
     await resetGame();
 
-    const profile = (await profileStore.listProfiles()).find((p) => p.id === staleProfile.id) ?? staleProfile;
+    const stored = (await profileStore.listProfiles()).find((p) => p.id === staleProfile.id) ?? staleProfile;
+    const { profile, changed } = withRacePacks(stored);
+    if (changed) raceTamper.note(profile.id);
 
     setActiveProfile(staleProfile);
     setLoadingProfile(profile.name);
     log.app(`Loading profile: ${profile.name} (${profile.romFile})`);
 
     const savedSettings = await profileStore.readConfig(profile.id);
-    const settings = mergeSettings((savedSettings ?? {}));
+    const settings = await raceSettingsForStart(profile, savedSettings);
 
     await loadInputProfile(profile.id, settings);
     await loadMsuPack(profile, settings);
@@ -59,8 +62,7 @@ const useLoadProfileForGame = ({ onGameClear, onProfileLoaded, setActiveProfile,
     resetSession();
 
     if (profile.randomizer) {
-      const experimental = experimentalFeaturesEnabled(settings);
-      setOnlineAllowed(experimental);
+      setOnlineAllowed(mayPlayOnline(settings, profile.race));
       onlineSlotName.current = profile.randomizer.slotName ?? DEFAULT_SLOT_NAME;
       const gate = await gateRandomizerBoot(profile.id, profile.randomizer);
       if (!gate.ok) {

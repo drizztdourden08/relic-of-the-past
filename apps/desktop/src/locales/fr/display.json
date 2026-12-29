@@ -52,5 +52,10 @@
   "dialog.cancel": "Annuler",
   "dialog.note.stays": "La fréquence reste jusqu'à ce que quelque chose la rétablisse. Choisissez une autre fréquence ici, ou utilisez les paramètres d'affichage de votre système d'exploitation.",
   "dialog.note.synced": "Pour ne pas toucher à votre bureau, annulez et activez la fréquence synchronisée en plein écran. {name} n'emprunte alors la fréquence qu'en plein écran et la rend à la fin.",
-  "dialog.note.others": "D'autres fenêtres peuvent bouger ou changer de taille quand la fréquence change, et certains écrans mettent un moment à se stabiliser."
+  "dialog.note.others": "D'autres fenêtres peuvent bouger ou changer de taille quand la fréquence change, et certains écrans mettent un moment à se stabiliser.",
+  "ratio.detected": "Détecté : {w}:{h}",
+  "ratio.calculated": "Calculé : {w}:{h}",
+  "ratio.calculatedCapped": "Calculé : {w}:{h} (réduit par la limite de l'application)",
+  "ratio.width": "Largeur du format",
+  "ratio.height": "Hauteur du format"
 }

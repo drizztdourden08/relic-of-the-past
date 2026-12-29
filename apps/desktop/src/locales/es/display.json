@@ -52,5 +52,10 @@
   "dialog.cancel": "Cancelar",
   "dialog.note.stays": "La frecuencia se mantiene hasta que algo la cambie de nuevo. Elige otra aquí o usa los ajustes de pantalla de tu sistema operativo.",
   "dialog.note.synced": "Para no tocar el escritorio, cancela y activa la frecuencia sincronizada en pantalla completa. Así {name} toma prestada la frecuencia solo en pantalla completa y la devuelve al terminar.",
-  "dialog.note.others": "Otras ventanas pueden moverse o cambiar de tamaño cuando cambia la frecuencia, y algunas pantallas tardan un momento en estabilizarse."
+  "dialog.note.others": "Otras ventanas pueden moverse o cambiar de tamaño cuando cambia la frecuencia, y algunas pantallas tardan un momento en estabilizarse.",
+  "ratio.detected": "Detectada: {w}:{h}",
+  "ratio.calculated": "Calculada: {w}:{h}",
+  "ratio.calculatedCapped": "Calculada: {w}:{h} (recortada por el límite de la aplicación)",
+  "ratio.width": "Ancho de la proporción",
+  "ratio.height": "Alto de la proporción"
 }

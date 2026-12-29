@@ -245,6 +245,7 @@
   "settings-sections.label.clear-old-room-enemies": "部屋の移動時に敵を消す",
   "settings-sections.label.hud-count-layout": "カウンターの配置",
   "settings-sections.label.hud-countdown-style": "カウントダウンのスタイル",
+  "settings-sections.label.map-memory": "マップの記憶",
   "settings-sections.label.hud-streamer-mode": "配信者モード",
   "settings-sections.label.hud-heart-mode": "ハート",
   "settings-sections.label.hud-magic-mode": "魔力メーター",

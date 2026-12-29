@@ -5,13 +5,16 @@ import { ListItemRow } from '@drizztdourden08/tessera/composites';
 import type { ListItemColumn } from '@drizztdourden08/tessera/composites';
 import { ButtonRow, Icon, IconButton } from '@drizztdourden08/tessera/primitives';
 import { formatRunTime } from '@rotp/run-record';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { saveStoredRun } from '@app/storage/run-files';
 import { runStatusNames } from '../RunHistory.constants';
 import type { RunHistoryRowProps } from '../RunHistory.type';
 
 const RunHistoryRow = ({ profileId, run, narrow, onShow }: RunHistoryRowProps) => {
   const t = useT();
-  const { id, status, seedName, startedAt, realMs, gameMs, code } = run;
+  const streaming = useStreamerMode();
+  const { id, status, seedName, race, startedAt, realMs, gameMs, code } = run;
+  const seedText = streaming && seedName !== null ? t('views-game-layer:streamer.hidden') : seedName ?? t('profiles:home.runs.noSeed');
   const handleSave = useCallback(() => {
     void saveStoredRun(profileId, id);
   }, [profileId, id]);
@@ -28,7 +31,7 @@ const RunHistoryRow = ({ profileId, run, narrow, onShow }: RunHistoryRowProps) =
 
   return (
     <ListItemRow
-      name={seedName ?? t('profiles:home.runs.noSeed')}
+      name={race === undefined ? seedText : t('race:history', { code: race })}
       meta={`${runStatusNames(t)[status]}, ${new Date(startedAt).toLocaleDateString()}`}
       columns={columns}
       action={(

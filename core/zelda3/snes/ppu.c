@@ -9,6 +9,10 @@
 #include "src/types.h"
 #include "cut_content.h"
 #include "light_scene.h"
+#include "other_players.h"
+
+// A plain inline leaves the compiler free to keep one copy; these exist once per constant they are called with.
+#define ALWAYSINLINE inline __attribute__((always_inline))
 
 static const uint8 kSpriteSizes[8][2] = {
   {8, 16}, {8, 32}, {8, 64}, {16, 32},
@@ -1188,7 +1192,16 @@ static void PpuDrawBackgrounds(Ppu *ppu, int y, bool sub) {
   }
 }
 
-static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
+// The color of column |i| of a finished screen line. |others| is a constant at both callers of the line draw
+// below: only a line that holds another player (other_players_line.c) asks whose sprite pixel it is.
+static ALWAYSINLINE uint32 PpuLineColor(const Ppu *ppu, int sub, uint32 i, const bool others) {
+  PpuZbufType z = ppu->bgBuffers[sub].data[i];
+  if (others && (z & 0x500) == 0x400 && g_other_players_color[i])
+    return g_other_players_color[i] & 0x7fff;
+  return ppu->cgram[ZbufToCgram(z)];
+}
+
+static ALWAYSINLINE void PpuDrawWholeLineWith(Ppu *ppu, uint y, const bool others) {
   if (ppu->forcedBlank) {
     uint8 *dst = &ppu->renderBuffer[(y - 1 + (int)ppu->extraTopBottom) * ppu->renderPitch];
     size_t n = sizeof(uint32) * (256 + ppu->extraLeftRight * 2);
@@ -1261,7 +1274,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
           if (layer == 5 && cidx != 0) {  // the gap sentinel: a no-data gap, or a room's fill past its walls
             dst[0] = 0;
           } else {
-            uint32 color = ppu->cgram[ZbufToCgram(ppu->bgBuffers[0].data[i])];
+            uint32 color = PpuLineColor(ppu, 0, i, others);
             dst[0] = ppu->brightnessMult[color & clip_color_mask] << 16 |
                      ppu->brightnessMult[(color >> 5) & clip_color_mask] << 8 |
                      ppu->brightnessMult[(color >> 10) & clip_color_mask];
@@ -1269,7 +1282,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
         } while (dst++, ++i < right);
       } else {
         do {
-          uint32 color = ppu->cgram[ZbufToCgram(ppu->bgBuffers[0].data[i])];
+          uint32 color = PpuLineColor(ppu, 0, i, others);
           dst[0] = ppu->brightnessMult[color & clip_color_mask] << 16 |
                    ppu->brightnessMult[(color >> 5) & clip_color_mask] << 8 |
                    ppu->brightnessMult[(color >> 10) & clip_color_mask];
@@ -1287,7 +1300,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
         if ((ppu->renderFlags & kPpuRenderFlags_BlackBackdrop) && main_layer == 5 && cidx2 != 0) {  // the gap sentinel
           dst[0] = 0;
         } else {
-          uint32 color = ppu->cgram[ZbufToCgram(ppu->bgBuffers[0].data[i])], color2;
+          uint32 color = PpuLineColor(ppu, 0, i, others), color2;
           uint32 r = color & clip_color_mask;
           uint32 g = (color >> 5) & clip_color_mask;
           uint32 b = (color >> 10) & clip_color_mask;
@@ -1295,7 +1308,7 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
           if (math_enabled_cur & (1 << main_layer)) {
             if (math_enabled_cur & 0x100) {  // addSubscreen ?
               if ((ppu->bgBuffers[1].data[i] & 0xff) != 0)
-                color2 = ppu->cgram[ZbufToCgram(ppu->bgBuffers[1].data[i])], color_map = half_color_map;
+                color2 = PpuLineColor(ppu, 1, i, others), color_map = half_color_map;
               else  // Don't halve if ppu->addSubscreen && backdrop
                 color2 = fixed_color;
             } else {
@@ -1324,6 +1337,17 @@ static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
   if (ppu->extraLeftRight - ppu->extraRightCur != 0)
     memset(dst_org + (256 + ppu->extraLeftRight * 2 - (ppu->extraLeftRight - ppu->extraRightCur)), 0,
         sizeof(uint32) * (ppu->extraLeftRight - ppu->extraRightCur));
+}
+
+static NOINLINE void PpuDrawWholeLineOthers(Ppu *ppu, uint y) {
+  PpuDrawWholeLineWith(ppu, y, true);
+}
+
+static NOINLINE void PpuDrawWholeLine(Ppu *ppu, uint y) {
+  if (g_other_players_on_line)
+    PpuDrawWholeLineOthers(ppu, y);
+  else
+    PpuDrawWholeLineWith(ppu, y, false);
 }
 
 static void ppu_handlePixel(Ppu* ppu, int x, int y) {
@@ -1492,6 +1516,8 @@ static int ppu_getPixel(Ppu *ppu, int x, int y, bool sub, int *r, int *g, int *b
     }
   }
   uint16_t color = ppu->cgram[ZbufToCgram(pixel)];
+  if (layer == 4 && g_other_players_on_line && g_other_players_color[x + kPpuExtraLeftRight])
+    color = g_other_players_color[x + kPpuExtraLeftRight];
   *r = color & 0x1f;
   *g = (color >> 5) & 0x1f;
   *b = (color >> 10) & 0x1f;
@@ -1639,11 +1665,14 @@ int g_ppu_probe_row = -1;   // physical buffer row to probe, -1 = off
 uint8 g_ppu_probe_prio[256];
 uint16 g_ppu_sprite_budget_hits, g_ppu_tile_budget_hits;
 
-static bool ppu_evaluateSprites(Ppu* ppu, int line) {
+static ALWAYSINLINE bool ppu_evaluateSpritesWith(Ppu* ppu, int line, const bool others) {
   // TODO: iterate over oam normally to determine in-range sprites,
   //   then iterate those in-range sprites in reverse for tile-fetching
   // TODO: rectangular sprites, wierdness with sprites at -256
-  int index = 0, index_end = index;
+  int index = 0;
+  // Other players stand at given places of the order, and the loop below stops there for them. |others| is a
+  // constant at both callers, so a frame without any runs the plain loop to its end.
+  int index_end = others ? GameHook_OtherPlayersLine(ppu, line, 0) : 0;
   int spritesLeft = 32 + 1, tilesLeft = 34 + 1;
   uint8 spriteSizes[2] = { kSpriteSizes[ppu->objSize][0], kSpriteSizes[ppu->objSize][1] };
   int extra_left_right = ppu->extraLeftRight;
@@ -1652,6 +1681,7 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
     spritesLeft = tilesLeft = 1024;
   int tilesLeftOrg = tilesLeft;
 
+next_span:
   do {
     int yy = ppu->oam[index] >> 8;
     // The hide test has to know whether this Y is a tall-encoded coordinate, so read the marker first.
@@ -1741,7 +1771,7 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
         // break if we found 34 8*1 slivers already
         if (--tilesLeft == 0) {
           g_ppu_tile_budget_hits++;
-          return true;
+          goto spent;
         }
         // figure out which tile this uses, looping within 16x16 pages, and get it's data
         int usedCol = oam1 & 0x4000 ? spriteSize - 1 - col : col;
@@ -1775,7 +1805,22 @@ static bool ppu_evaluateSprites(Ppu* ppu, int line) {
       }
     }
   } while ((index = (index + 2) & 0xff) != index_end);
-  return (tilesLeft != tilesLeftOrg);
+  if (others && index_end != 0 && index == index_end) {
+    index_end = GameHook_OtherPlayersLine(ppu, line, index_end);
+    goto next_span;
+  }
+spent:
+  while (others && index_end != 0)
+    index_end = GameHook_OtherPlayersLine(ppu, line, index_end);
+  return tilesLeft != tilesLeftOrg || (others && g_other_players_on_line);
+}
+
+static NOINLINE bool ppu_evaluateSpritesAndOthers(Ppu* ppu, int line) {
+  return ppu_evaluateSpritesWith(ppu, line, true);
+}
+
+static bool ppu_evaluateSprites(Ppu* ppu, int line) {
+  return g_other_players_in_frame ? ppu_evaluateSpritesAndOthers(ppu, line) : ppu_evaluateSpritesWith(ppu, line, false);
 }
 
 uint8_t ppu_read(Ppu* ppu, uint8_t adr) {

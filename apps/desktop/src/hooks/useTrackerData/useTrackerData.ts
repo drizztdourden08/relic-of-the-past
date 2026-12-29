@@ -1,7 +1,7 @@
 /* @layer renderer-lib @kind hook */
 import { useCallback, useMemo } from 'react';
-import { buildGroupTree, filterChecks } from '@rotp/game-data';
-import type { CheckId, FilterState, GroupDimension, ItemId } from '@rotp/game-data';
+import { buildGroupTree, filterChecks, placeCountsOf } from '@rotp/game-data';
+import type { CheckId, FilterState, GroupDimension, ItemId, RunContext } from '@rotp/game-data';
 import { useTrackerFeed, useTrackerReading } from '@drizztdourden08/brock-randomizer/renderer';
 import { runKindOfSession } from '../../game/randomizer-client';
 import type { ViewMode, TrackerPanels } from '../../compounds/ChecksTracker';
@@ -19,7 +19,7 @@ import { useTrackerStatuses } from './useTrackerStatuses';
 import { countTrackerStats } from './count-tracker-stats';
 
 const useTrackerData = (options: TrackerDataOptions = {}) => {
-  const { initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null } = options;
+  const { initialGrouping = DEFAULT_GROUPING, initialViewMode = 'visual', prefKey = null, gathersPlaces = false } = options;
 
   const feed = useTrackerFeed();
   const eventStatus = useEventStatus();
@@ -45,9 +45,15 @@ const useTrackerData = (options: TrackerDataOptions = {}) => {
   const completed = (feed?.completed ?? NO_COMPLETED) as ReadonlySet<CheckId>;
 
   const { checkRecords, effectiveCheckRecords, snapshot } = useTrackerStatuses({ placement, reading });
-  const { placementView, run } = useTrackerRun({
-    session: sessionState, runKind, checkRecords, inventory, completed,
+  const opened = useMemo(() => new Set([...snapshot].flatMap(([id, status]) => (status === 'completed' ? [id] : []))), [snapshot]);
+  const { placementView, run: wholeRun } = useTrackerRun({
+    session: sessionState, runKind, checkRecords, inventory, completed, opened,
   });
+
+  const run: RunContext = useMemo(
+    () => (gathersPlaces ? { ...wholeRun, places: placeCountsOf(effectiveCheckRecords, snapshot) } : wholeRun),
+    [gathersPlaces, wholeRun, effectiveCheckRecords, snapshot],
+  );
 
   const stats = useMemo(
     () => countTrackerStats(effectiveCheckRecords, filter, run, snapshot),

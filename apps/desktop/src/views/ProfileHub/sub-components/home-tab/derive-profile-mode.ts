@@ -1,6 +1,6 @@
 /* @layer renderer-components @kind logic */
-import { MODE_OF_RANDOMIZER } from '../../../../compounds/ModeBadge';
-import type { ProfileModeId } from '../../../../compounds/ModeBadge';
+import { MODE_OF_RANDOMIZER } from '@app/profile-modes';
+import type { ProfileModeId } from '@app/profile-modes';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 
 const deriveProfileMode = (
