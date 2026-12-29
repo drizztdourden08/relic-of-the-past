@@ -5,14 +5,13 @@ import { useT } from '@drizztdourden08/brock-react';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { ZOOM_MAX, ZOOM_MIN, ZOOM_RATE } from '../LightStudio.constants';
-import { changeMood } from './change-mood';
-import { moveDrag } from './move-drag';
+import { goOnDrag } from './go-on-drag';
 import { selectHands } from './select-hands';
 import { stageHands } from './stage-hands';
 import type { StageScreen } from './stage-screen.type';
 import type { StageDrag, StagePress } from './stage-tool.type';
 import { stageView } from './stage-view';
-import { sunDial } from './sun-dial';
+import { startDrag } from './start-drag';
 
 const useStagePointer = ({ boxRef, hoverRef, draftRef, modelRef }: StageScreen) => {
   const t = useT();
@@ -30,12 +29,7 @@ const useStagePointer = ({ boxRef, hoverRef, draftRef, modelRef }: StageScreen) 
     };
   };
 
-  const turnSun = ({ model, px }: StagePress): void => {
-    const { mood, project } = model;
-    if (!mood) return;
-    const read = sunDial.read({ width: boxRef.current?.clientWidth ?? 0 }, px);
-    change(changeMood(project, mood.id, (known) => ({ ...known, sun: { ...known.sun, ...read } })), 'sun');
-  };
+  const dialWidth = (): number => boxRef.current?.clientWidth ?? 0;
 
   const keep = (drag: StageDrag | null): void => {
     dragRef.current = drag;
@@ -46,30 +40,13 @@ const useStagePointer = ({ boxRef, hoverRef, draftRef, modelRef }: StageScreen) 
     const press = pressOf(event);
     event.currentTarget.setPointerCapture(event.pointerId);
     event.currentTarget.focus();
-    if (event.button !== 0) {
-      keep({ kind: 'pan', last: press.px });
-      return;
-    }
-    if (press.stage.picture === 'light' && sunDial.holds({ width: boxRef.current?.clientWidth ?? 0 }, press.px)) {
-      keep({ kind: 'sun' });
-      turnSun(press);
-      return;
-    }
-    keep(stageHands[press.stage.tool].down(press));
+    keep(startDrag(press, event.button, dialWidth()));
   };
 
   const onPointerMove = (event: PointerEvent<HTMLElement>): void => {
     const press = pressOf(event);
-    const { stage, px, drag } = press;
     hoverRef.current = press.at;
-    if (!drag) return;
-    if (drag.kind === 'pan') {
-      const { view } = stage;
-      stage.setView({ ...view, left: view.left - (px.x - drag.last.x) / view.zoom, top: view.top - (px.y - drag.last.y) / view.zoom });
-      keep({ kind: 'pan', last: px });
-    } else if (drag.kind === 'sun') turnSun(press);
-    else if (drag.kind === 'draft' || drag.kind === 'paint') keep(stageHands[stage.tool].move?.(press) ?? drag);
-    else moveDrag(press, drag);
+    if (press.drag) keep(goOnDrag(press, press.drag, dialWidth()));
   };
 
   const onPointerUp = (event: PointerEvent<HTMLElement>): void => {

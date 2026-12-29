@@ -19,6 +19,8 @@ interface StudioModel {
   mood: ShadowMood | null;
 }
 
+type KnownObjects = Pick<StudioModel, 'project' | 'objects'>;
+
 interface PickedPart {
   object: ShadowObject;
   part: ShadowPart;
@@ -55,6 +57,14 @@ interface SidePoint {
   up: number;
 }
 
+interface SideFrame {
+  points: SidePoint[];
+  scale: number;
+  left: number;
+  ground: number;
+  long: number;
+}
+
 type LampPlace = ObjectLamp & { owner: string | null };
 
-export type { AreaShot, LampPlace, PartHandle, PickedPart, SidePoint, StageInk, StagePoint, StageView, StudioModel };
+export type { AreaShot, KnownObjects, LampPlace, PartHandle, PickedPart, SideFrame, SidePoint, StageInk, StagePoint, StageView, StudioModel };

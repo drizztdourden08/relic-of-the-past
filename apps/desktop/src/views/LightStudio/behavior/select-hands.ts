@@ -5,10 +5,9 @@ import { objectAt } from './object-at';
 import { partHandles } from './part-handles';
 import { partRect } from './part-rect';
 import { pickedPart } from './picked-part';
-import { useLightStageStore } from '@app/stores/light-stage-store';
 import { lampHands } from './lamp-hands';
 import { lampPlaces } from './lamp-places';
-import type { StageDrag, StagePress, StageToolHands } from './stage-tool.type';
+import type { StageDrag, StageHit, StagePress, StageToolHands } from './stage-tool.type';
 
 const placeHere = ({ model, stage, at, isAdding, change }: StagePress, objectId: string): null => {
   const { project, shot } = model;
@@ -32,24 +31,30 @@ const grabHandle = ({ model, stage, at }: StagePress): StageDrag | null => {
   return handle ? { kind: 'part', handle: handle.id, from: at, start: model.project } : null;
 };
 
+const grabPlaced = ({ model, stage, at, isAdding }: StagePress, { found, part }: StageHit): StageDrag => {
+  const known = stage.selection?.kind === 'placed' ? stage.selection.ids : [];
+  const others = isAdding ? known : [];
+  const ids = known.includes(found.key) ? known : [...others, found.key];
+  stage.select({ kind: 'placed', ids }, part.id);
+  return { kind: 'placed', from: at, start: model.project, ids };
+};
+
+const grabFound = ({ model, stage, at }: StagePress, { found, part }: StageHit): StageDrag | null => {
+  const { selection } = stage;
+  const isPicked = selection?.kind === 'object' && selection.place === found.key && stage.part === part.id;
+  stage.select({ kind: 'object', object: found.object.id, place: found.key }, part.id);
+  return isPicked ? { kind: 'part', handle: 'move', from: at, start: model.project } : null;
+};
+
 const grabObject = (press: StagePress): StageDrag | null => {
   const { model, stage, at, isAdding } = press;
   const hit = objectAt(model.objects, at);
-  if (!hit) {
-    if (!isAdding) stage.select(null);
-    return null;
+  if (hit) {
+    const placed = model.project.screens[model.shot.area]?.placed ?? [];
+    return placed.some(({ id }) => id === hit.found.key) ? grabPlaced(press, hit) : grabFound(press, hit);
   }
-  const { found, part } = hit;
-  const isPlaced = model.project.screens[model.shot.area]?.placed.some(({ id }) => id === found.key) ?? false;
-  if (isPlaced) {
-    const known = stage.selection?.kind === 'placed' ? stage.selection.ids : [];
-    const ids = known.includes(found.key) ? known : isAdding ? [...known, found.key] : [found.key];
-    stage.select({ kind: 'placed', ids }, part.id);
-    return { kind: 'placed', from: at, start: model.project, ids };
-  }
-  const isPicked = stage.selection?.kind === 'object' && stage.selection.place === found.key && useLightStageStore.getState().part === part.id;
-  stage.select({ kind: 'object', object: found.object.id, place: found.key }, part.id);
-  return isPicked ? { kind: 'part', handle: 'move', from: at, start: model.project } : null;
+  if (!isAdding) stage.select(null);
+  return null;
 };
 
 const isOverLamp = ({ model, stage, at }: StagePress): boolean => lampPlaces(model).some((lamp) => lamp.owner === null

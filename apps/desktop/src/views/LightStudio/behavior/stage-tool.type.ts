@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { ShadowCastingProject } from '@rotp/game-core';
+import type { FoundObject, ShadowCastingProject, ShadowPart } from '@rotp/game-core';
 import type { PixelRect } from '@app/light-editing';
 import type { useLightStageStore } from '@app/stores/light-stage-store';
 import type { PartHandle, StagePoint, StudioModel } from './light-studio.type';
@@ -24,10 +24,15 @@ interface StagePress {
   names: { object: string };
 }
 
+interface StageHit {
+  found: FoundObject;
+  part: ShadowPart;
+}
+
 interface StageToolHands {
   down: (press: StagePress) => StageDrag | null;
   move?: (press: StagePress) => StageDrag | null;
   up?: (press: StagePress) => void;
 }
 
-export type { StageDrag, StagePress, StageToolHands };
+export type { StageDrag, StageHit, StagePress, StageToolHands };

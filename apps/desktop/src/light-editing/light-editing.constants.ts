@@ -12,6 +12,7 @@ const NEW_PART: Omit<ShadowPart, 'id' | 'width' | 'height'> = {
   x: 0, y: 0, shape: 'block', outline: 'pixels', material: 'solid', front: 8, rise: 8, flatTop: 0, lift: 0,
 };
 
-const NEW_LAMP = { height: 14, radius: 64, strength: 1, color: '#ffb060' } as const;
+const LAMP_COLOR = '#ffb060';
+const NEW_LAMP = { height: 14, radius: 64, strength: 1, color: LAMP_COLOR } as const;
 
 export { GROUND_SHARE, HEX_NIBBLE, LEVEL_EDGE, NEW_LAMP, NEW_PART, OPEN_PLACES_SHOWN, SMALLEST_OPEN_TILES, TILE };

@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind data */
+/* @layer bridge-wasm @kind logic */
 import { PICTURE_LIGHT } from './picture-light';
 import { PICTURE_MAIN } from './picture-main';
 import { PICTURE_UNIFORMS } from './picture-uniforms';

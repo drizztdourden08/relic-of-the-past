@@ -8,8 +8,8 @@ const toggleTile = (object: ShadowObject, place: Pick<FoundObject, 'x' | 'y'>, a
   const x = col - place.x / TILE, y = row - place.y / TILE;
   if (x < 0 || y < 0 || x >= object.cols || y >= object.rows) return object;
   const cell = y * object.cols + x;
-  const key = tileKey(area.hashes[row * area.cols + col] ?? 0);
-  return { ...object, tiles: object.tiles.map((tile, at) => (at === cell ? (tile === null ? key : null) : tile)) };
+  const next = object.tiles[cell] === null ? tileKey(area.hashes[row * area.cols + col] ?? 0) : null;
+  return { ...object, tiles: object.tiles.map((tile, at) => (at === cell ? next : tile)) };
 };
 
 export { toggleTile };

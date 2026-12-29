@@ -1,7 +1,13 @@
 /* @layer renderer-components @kind logic */
 import { levelCells, screenOf, TILE } from '@app/light-editing';
 import type { MarkSheet } from './draw-marks.type';
+import type { StageInk } from './light-studio.type';
 import { LABEL_ZOOM } from '../LightStudio.constants';
+
+const levelColor = (level: number | null, ink: StageInk): string => {
+  if (level === null) return ink.warning;
+  return level < 0 ? ink.quiet : ink.accent;
+};
 
 const drawGroundMarks = ({ ctx, model, stage, ink, box, spot }: MarkSheet): void => {
   const { shot, project } = model;
@@ -12,7 +18,7 @@ const drawGroundMarks = ({ ctx, model, stage, ink, box, spot }: MarkSheet): void
   for (const [cell, level] of levelCells(screenOf(project, shot.area).levels, cols)) {
     const x = (cell % cols) * TILE, y = Math.floor(cell / cols) * TILE;
     ctx.globalAlpha = level === null ? 0.35 : 0.2 + Math.min(0.35, Math.abs(level) / 120);
-    ctx.fillStyle = level === null ? ink.warning : level < 0 ? ink.quiet : ink.accent;
+    ctx.fillStyle = levelColor(level, ink);
     ctx.fillRect(...box({ x, y, width: TILE, height: TILE }));
     if (!canLabel || level === null || (cell % 2) + (Math.floor(cell / cols) % 2) !== 0) continue;
     const at = spot({ x: x + TILE, y: y + TILE });

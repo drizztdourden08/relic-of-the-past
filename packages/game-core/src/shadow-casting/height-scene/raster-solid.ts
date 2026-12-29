@@ -9,6 +9,9 @@ import { writeSurface } from './write-surface';
 
 const slopeAt = (from: number, to: number): number => Math.max(-1, Math.min(1, (from - to) / 2));
 
+const bottomTurn = (columns: readonly PartColumn[], at: number, own: PartColumn) =>
+  unitNormal(slopeAt(columns[at - 1]?.bottom ?? own.bottom, columns[at + 1]?.bottom ?? own.bottom), 1, 0);
+
 const rasterSolid = (draft: SceneDraft, place: PartPlace): void => {
   const columns = partColumns(place);
   const shifted = { ...place.part, x: place.x, y: place.y };
@@ -16,8 +19,7 @@ const rasterSolid = (draft: SceneDraft, place: PartPlace): void => {
 
   const drawColumn = (column: PartColumn, profile: ColumnProfile, at: number): void => {
     const left = profiles[at - 1] ?? profile, right = profiles[at + 1] ?? profile;
-    const bottoms = [columns[at - 1]?.bottom ?? column.bottom, columns[at + 1]?.bottom ?? column.bottom] as const;
-    const turn = unitNormal(slopeAt(bottoms[0], bottoms[1]), 1, 0);
+    const turn = bottomTurn(columns, at, column);
     const { back, depth, heightAt } = profile;
     const front = (from: number, to: number, footing: number): void => {
       for (let y = from; y <= to; y += 1) {

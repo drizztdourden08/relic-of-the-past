@@ -21,6 +21,12 @@ const drawLight = (renderer: ShadowRenderer, model: StudioModel, size: { width: 
   });
 };
 
+const showScene = (renderer: ShadowRenderer, model: StudioModel, drawn: { scene: StudioModel['scene'] | null }): void => {
+  if (drawn.scene === model.scene) return;
+  drawn.scene = model.scene;
+  renderer.setScene(model.scene);
+};
+
 const useStageDrawing = (screen: StageScreen): void => {
   const { boxRef, lightRef, marksRef, modelRef } = screen;
 
@@ -37,12 +43,11 @@ const useStageDrawing = (screen: StageScreen): void => {
       const stage = useLightStageStore.getState();
       if (size.width === 0) return;
       if (stage.view.zoom === 0) stage.setView(stageView.fit(size, model.shot.pixels));
-      if (renderer && drawn.scene !== model.scene) {
-        drawn.scene = model.scene;
-        renderer.setScene(model.scene);
-      }
       light.hidden = stage.picture !== 'light' || !renderer;
-      if (renderer && !light.hidden) drawLight(renderer, model, size, time);
+      if (renderer) {
+        showScene(renderer, model, drawn);
+        if (!light.hidden) drawLight(renderer, model, size, time);
+      }
       drawStageMarks(marks, screen, size);
     };
     request = requestAnimationFrame(draw);

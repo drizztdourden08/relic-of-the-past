@@ -7,7 +7,7 @@ import type { OpenPlace } from '@app/light-editing';
 import { useLightStageStore } from '@app/stores/light-stage-store';
 import { useLightStudioStore } from '@app/stores/light-studio-store';
 import { StudioSection } from '@app/studio';
-import { rectImage } from '../behavior/object-image';
+import { rectImage } from '../behavior/rect-image';
 import { useStudio } from '../behavior/useStudio';
 
 const OpenList = () => {

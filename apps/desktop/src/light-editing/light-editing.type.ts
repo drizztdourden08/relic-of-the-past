@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind types */
-import type { AreaPixels, FoundObject, ScreenShadowData, ShadowCastingProject } from '@rotp/game-core';
+import type { AreaPixels, ShadowCastingProject } from '@rotp/game-core';
 
 interface PixelRect {
   x: number;
@@ -12,8 +12,6 @@ interface TilePoint {
   col: number;
   row: number;
 }
-
-type ScreenChange = (screen: ScreenShadowData) => ScreenShadowData;
 
 interface FromArea {
   project: ShadowCastingProject;

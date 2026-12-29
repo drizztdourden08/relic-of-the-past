@@ -1,37 +1,34 @@
 /* @layer renderer-components @kind component */
+import { useLayoutEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { Svg } from '@drizztdourden08/tessera/primitives';
-import { sideShape } from '../behavior/side-shape';
+import { Canvas } from '@drizztdourden08/tessera/primitives';
+import { drawPartSide } from '../behavior/draw-part-side';
+import { sideFrame } from '../behavior/side-frame';
 import type { PartSideProps } from './PartSide.type';
-import { SIDE_MARGIN } from '../LightStudio.constants';
 
 const PartSide = ({ part, onFront }: PartSideProps) => {
   const t = useT();
-  const points = sideShape(part);
-  const wide = Math.max(32, ...points.map(({ back }) => back)) + SIDE_MARGIN * 2;
-  const tall = Math.max(32, ...points.map(({ up }) => up)) + SIDE_MARGIN * 2;
-  const path = points.map(({ back, up }) => `${String(back + SIDE_MARGIN)},${String(tall - SIDE_MARGIN - up)}`).join(' ');
+  const ref = useRef<HTMLCanvasElement>(null);
 
-  const drag = (event: PointerEvent<SVGSVGElement>): void => {
+  useLayoutEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return undefined;
+    const watch = new ResizeObserver(() => drawPartSide(canvas, part));
+    watch.observe(canvas);
+    return () => watch.disconnect();
+  }, [part]);
+
+  const drag = (event: PointerEvent<HTMLCanvasElement>): void => {
     if (event.buttons !== 1) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const up = tall - SIDE_MARGIN - ((event.clientY - rect.top) / rect.height) * tall;
+    const { ground, scale } = sideFrame(part, rect);
+    const up = (ground - (event.clientY - rect.top)) / scale;
     onFront(Math.max(0, Math.min(part.height - 1, Math.round(up - part.lift))));
   };
 
   return (
-    <Svg
-      className="light-studio__side"
-      viewBox={`0 0 ${String(wide)} ${String(tall)}`}
-      role="img"
-      aria-label={t('light-studio:part.side')}
-      onPointerDown={drag}
-      onPointerMove={drag}
-    >
-      <line x1={0} x2={wide} y1={tall - SIDE_MARGIN} y2={tall - SIDE_MARGIN} className="light-studio__side-ground" />
-      <polygon points={path} className="light-studio__side-shape" />
-    </Svg>
+    <Canvas ref={ref} className="light-studio__side" role="img" aria-label={t('light-studio:part.side')} onPointerDown={drag} onPointerMove={drag} />
   );
 };
 

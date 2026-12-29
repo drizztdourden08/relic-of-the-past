@@ -39,12 +39,3 @@
   cursor: ns-resize;
   touch-action: none;
 }
-
-.light-studio__side-ground {
-  stroke: var(--c-border-strong);
-}
-
-.light-studio__side-shape {
-  fill: var(--c-primary-soft);
-  stroke: var(--c-primary);
-}

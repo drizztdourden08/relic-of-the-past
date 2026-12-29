@@ -1,15 +1,17 @@
 /* @layer renderer-components @kind logic */
 import type { StageSelection } from '@app/stores/light-stage-store';
-import type { PickedPart, StudioModel } from './light-studio.type';
+import type { KnownObjects, PickedPart } from './light-studio.type';
 
-const pickedPart = ({ project, objects }: Pick<StudioModel, 'project' | 'objects'>, selection: StageSelection | null, partId: string | null): PickedPart | null => {
+const pickedPart = ({ project, objects }: KnownObjects, selection: StageSelection | null, partId: string | null): PickedPart | null => {
   if (!selection || selection.kind === 'lamp') return null;
-  const key = selection.kind === 'object' ? selection.place : selection.ids[0];
+  const isPlaced = selection.kind === 'placed';
+  const key = isPlaced ? selection.ids[0] : selection.place;
   const place = objects.find((found) => found.key === key) ?? null;
-  const objectId = selection.kind === 'object' ? selection.object : place?.object.id;
+  const objectId = isPlaced ? place?.object.id : selection.object;
   const object = project.objects.find(({ id }) => id === objectId);
-  const part = object?.parts.find(({ id }) => id === partId) ?? object?.parts[0];
-  return object && part ? { object, part, place } : null;
+  if (!object) return null;
+  const part = object.parts.find(({ id }) => id === partId) ?? object.parts[0];
+  return part ? { object, part, place } : null;
 };
 
 export { pickedPart };

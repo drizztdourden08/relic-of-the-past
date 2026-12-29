@@ -41,7 +41,7 @@ interface ShadowRenderer {
   dispose: () => void;
 }
 
-interface Passes {
+type Passes = {
   sun: GlPass;
   soften: GlPass;
   shade: GlPass;
@@ -50,15 +50,15 @@ interface Passes {
   small: GlPass;
   blur: GlPass;
   picture: GlPass;
-}
+};
 
-interface SceneTextures {
+type SceneTextures = {
   surface: WebGLTexture;
   plan: WebGLTexture;
   marks: WebGLTexture;
-}
+};
 
-interface Layers {
+type Layers = {
   raw: Layer | null;
   light: Layer | null;
   shade: Layer | null;
@@ -69,7 +69,7 @@ interface Layers {
   soft: Layer | null;
   glowAcross: Layer | null;
   glow: Layer | null;
-}
+};
 
 interface SunLight {
   flat: readonly [number, number, number];
