@@ -60,6 +60,7 @@
         "src/profile.type.ts",
         "src/platform/rotp-platform-ports.type.ts",
         "src/shell/show-rules/show-flags.type.ts",
+        "src/game/prepared-round/index.ts",
         "src/screens/**/*.custom.tsx",
         "src/**/*.usage.ts",
         "tests/**/*.{ts,tsx}",

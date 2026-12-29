@@ -345,6 +345,16 @@ The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camer
 - `setPondAwardMessage` sets the two lines a throw carrying a pool item shows in place of the native question asking which capacity family to climb: `more` while the water still holds a prize after this one, `last` for the throw that takes the final one. -1 keeps that question and its two way choice. The native line is one box and so is each of these, so the purchase asks for the same confirmations either way, and an empty seam would drop one.
 - `pondThrowsTaken` reads the throws taken on the live file: what the probes and the tracker read back.
 
+## apps/desktop/src/game/prepared-round/
+
+- `startPreparedRound` puts the running game into a fresh open world: it builds the state in a second core, keeps the state of the running game, sets the switches and loads the round. `endPreparedRound` clears the switches and loads the kept state. No button calls them; the round of a play mode does.
+- The battery file of the profile is not touched during a round. The sync is dropped and not stopped, because a stop writes once more. Auto-saves are refused for the same reason, also the one on quit.
+- A game that stops during a round forgets it. The battery file then still holds the save from before the round, but up to 5 seconds of play since the last sync are lost.
+- A seed or an online session refuses a round: its checks read the save, and a world with every chest taken would report them all to the server.
+- Vanilla Safe refuses a round, because the core keeps the switches off there and the shutters would shut the seekers out.
+- The refusal is asked twice, before the build and after it, because the game can stop or change its profile while the second core works.
+- The switches are set in the second core before it loads the place, so a round that starts inside a dungeon has its doors open from the first frame.
+
 ## apps/desktop/src/game/preview-core/preview-core.ts
 
 - A core loaded only to render original sounds when no game is running. The preview chip is already independent of the running game (emscripten_sound_preview.c gives it its own SpcPlayer), but it reads the sound banks out of the parsed assets, and those are parsed only once a core has booted.
@@ -696,6 +706,11 @@ The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camer
 - JS side arming for the in core stock change a retro seed with vanilla shops needs (core/game-hooks/retro_shelf.c). The quiver's shelf sells the quiver until it is owned and a refill after; every other arrow shelf sells the refill, each at its own vanilla price. A shuffled scope puts the quiver in the item pool instead and arms nothing here.
 - The write only records. The gate it answers to is the retro gate, which apps/desktop/src/game/retro-bow opens alongside the costs, so a shelf can never be stocked without the bow that needs it.
 - ENTRANCE_ANY and OW_AREA_ANY are the core's "match anything" values, for a shop the earlier fields already name.
+
+## apps/desktop/src/game/save-studio-build/
+
+- `BOOT_FRAMES` lets the intro of the second core run past its loading steps, which end on frame 12. With fewer frames the pictures of held items, rupees and crystal pegs and the text pointers stay empty, and a state built that way keeps them empty for good, because the game loads them only there.
+- `buildState` gives the bytes. `buildManualSave` writes them as a manual save of the profile.
 
 ## apps/desktop/src/game/save-states/
 

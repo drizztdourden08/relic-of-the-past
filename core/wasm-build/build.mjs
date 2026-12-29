@@ -49,6 +49,7 @@ const hookSrcs = [
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
   'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'digging_game', 'room_sprite_clear', 'telepathic_hints',
+  'open_world', 'open_world_doors', 'open_world_floors', 'open_world_sprites', 'open_world_harm', 'open_world_flute',
   'cut_soldier_helmet', 'cut_duck_wing', 'cut_cannon_trooper', 'cut_eastern_symbol', 'cut_bully_friend',
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',
   'cheat_lighting', 'cheat_wallet', 'cheat_unblock', 'cheat_check_mark', 'cheat_inventory', 'gift_keep_tier', 'cheat_capacity', 'dev_frame_dump',

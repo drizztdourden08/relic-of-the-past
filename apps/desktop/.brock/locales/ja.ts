@@ -72,6 +72,7 @@ import app_ja_sprite_packs from '../../src/locales/ja/sprite-packs.json';
 import app_ja_stream_views from '../../src/locales/ja/stream-views.json';
 import app_ja_tessera from '../../src/locales/ja/tessera.json';
 import app_ja_tools from '../../src/locales/ja/tools.json';
+import app_ja_tricks from '../../src/locales/ja/tricks.json';
 import app_ja_updater from '../../src/locales/ja/updater.json';
 import app_ja_views_bug_report_recordings from '../../src/locales/ja/views-bug-report-recordings.json';
 import app_ja_views_cheats from '../../src/locales/ja/views-cheats.json';
@@ -170,6 +171,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'stream-views', kind: 'app', messages: app_ja_stream_views },
   { locale: 'ja', namespace: 'tessera', kind: 'app', messages: app_ja_tessera },
   { locale: 'ja', namespace: 'tools', kind: 'app', messages: app_ja_tools },
+  { locale: 'ja', namespace: 'tricks', kind: 'app', messages: app_ja_tricks },
   { locale: 'ja', namespace: 'updater', kind: 'app', messages: app_ja_updater },
   { locale: 'ja', namespace: 'views-bug-report-recordings', kind: 'app', messages: app_ja_views_bug_report_recordings },
   { locale: 'ja', namespace: 'views-cheats', kind: 'app', messages: app_ja_views_cheats },

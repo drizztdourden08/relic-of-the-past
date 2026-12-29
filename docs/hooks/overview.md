@@ -14,7 +14,7 @@ game fires out to JS. If you want to read or drive the running game, this is the
 flowchart LR
     JS["JS bridge & renderer"]
     C["C game core (WASM)"]
-    JS -->|"ccall('Wasm...') · 85 exports · JS drives/reads"| C
+    JS -->|"ccall('Wasm...') · 87 exports · JS drives/reads"| C
     C -->|"EM_ASM(window.__on...) · 3 events · game notifies JS"| JS
 ```
 
@@ -57,7 +57,7 @@ Full procedure: the `add-wasm-function` skill and [Adding a WASM Function](../co
 > `--dump-*`) instead of the interactive renderer, so they have no renderer `ccall` by design and
 > dead-code sweeps should not flag them.
 
-## The catalogue (85 exports, by category)
+## The catalogue (87 exports, by category)
 
 | Category | Count | Source |
 |----------|------:|--------|
@@ -71,6 +71,7 @@ Full procedure: the `add-wasm-function` skill and [Adding a WASM Function](../co
 | [Save / Load / I-O](save-load-io.md) | 7 | `emscripten_io.c` |
 | [Item Overrides](item-overrides.md) | 2 | `item_overrides.c` |
 | [Host Menu & Gear](host-menu.md) | 6 | `host_menu.c`, `host_menu_gear.c` |
+| [Open World Switches](open-world.md) | 2 | `open_world.c` |
 | [C to JS callbacks](callbacks.md) | 14 | `haptic_events.c`, `game_hooks.c`, `check_triggers.c`, `item_overrides.c`, `cheats.c` |
 
 ## Conventions used on every page

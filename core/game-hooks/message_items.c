@@ -6,6 +6,7 @@
 // keep, so the item waits and the message is read as usual. An item that would only buzz here (full
 // hearts, no magic missing, no palace to leave) still does.
 #include "game_hooks_internal.h"
+#include "message_items.h"
 
 enum {
   kModule_Message = 14,
@@ -25,8 +26,9 @@ bool GameHook_PotionWaitsForMessage(uint8 content) {
     return false;
   bool hurt = link_health_capacity != link_health_current;
   bool drained = link_magic_power != kMagic_Full;
-  return content == kBottle_Red && hurt || content == kBottle_Green && drained ||
-      content == kBottle_Blue && (hurt || drained);
+  if (content == kBottle_Blue)
+    return hurt || drained;
+  return content == kBottle_Red ? hurt : content == kBottle_Green && drained;
 }
 
 bool GameHook_MirrorWaitsForMessage(void) {

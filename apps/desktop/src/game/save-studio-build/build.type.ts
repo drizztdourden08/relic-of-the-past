@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind types */
-import type { EmscriptenModule, Facing, NormalSaveInfo, SramSlot, TeleportReport } from '@rotp/game-core';
+import type { EmscriptenModule, Facing, NormalSaveInfo, OpenWorldSwitch, SramSlot, TeleportReport } from '@rotp/game-core';
 
 interface BuilderCore {
   module: EmscriptenModule;
@@ -14,12 +14,16 @@ interface ManualSavePlace {
   facing?: Facing;
 }
 
-interface ManualSaveRequest {
+interface StateRequest {
   sram: Uint8Array;
   slot: SramSlot;
   place: ManualSavePlace;
-  name: string;
   profileId: string;
+  openWorld?: readonly OpenWorldSwitch[];
+}
+
+interface ManualSaveRequest extends StateRequest {
+  name: string;
 }
 
 type ManualSaveFailure =
@@ -44,5 +48,5 @@ type ManualSaveResult = { ok: true; save: NormalSaveInfo } | ManualSaveRefusal;
 type BuiltState = { ok: true; bytes: ArrayBuffer } | ManualSaveRefusal;
 
 export type {
-  BuilderCore, BuiltState, ManualSaveFailure, ManualSavePlace, ManualSaveRefusal, ManualSaveRequest, ManualSaveResult,
+  BuilderCore, BuiltState, ManualSaveFailure, ManualSavePlace, ManualSaveRefusal, ManualSaveRequest, ManualSaveResult, StateRequest,
 };

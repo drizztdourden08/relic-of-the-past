@@ -1459,6 +1459,7 @@ typedef struct {
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
   { kRam_OriginalQuirks, OriginalQuirks_WantedByte },  // the first Japanese version's behaviour
+  { kRam_OpenWorld, OpenWorld_WantedByte },      // the switches of an open world
 };
 
 // Re-asserts each cheat-owned WRAM byte from its host-side wanted value (see game-hooks/cheats.c),

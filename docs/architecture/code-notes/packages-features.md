@@ -17,7 +17,13 @@ The split bug fix toggles come from `bundle-fixes.constants.ts`, written by `too
 
 The behaviour of the first Japanese version travels apart from the feature words: `japaneseBehaviour` and the
 `ja*` switches of `original-quirks.constants.ts` become one mask (`buildOriginalQuirks`), sent with
-`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`).
+`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`). Its last
+bit is `oppositeDirections`: left with right, and up with down, reach the core.
+
+`tricks/tricks.constants.ts` is the one list of speedrun tricks the game allows. An entry enters it only with a
+recording that was replayed in the core. `needs` holds the items, `removedBy` the bug fixes that end the trick
+and `requires` the switch it cannot do without. `trickStanding` in `@rotp/game-core` turns that and the
+settings into possible, turned off or needs a switch.
 
 The rendering dependency chain is: extended rendering, then linear world tilemap, then ultrawide or tall. Camera lock needs extended rendering, and smooth transitions need camera lock.
 
