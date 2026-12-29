@@ -712,5 +712,6 @@
   "schema.map.door": "Puertas abiertas y escalones",
   "schema.map.key": "Puertas de llave pequeña",
   "schema.map.big-key": "Puertas de la llave grande",
-  "schema.map.slat": "Rejas"
+  "schema.map.slat": "Rejas",
+  "variable.map-floors.note": "Cuántos pisos de la mazmorra puede mostrar el mapa."
 }

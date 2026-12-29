@@ -26,6 +26,10 @@ const widthOf = (groups: readonly HudContainer[], gap: number, scope: Scope): nu
   groups.reduce((sum, { size }) => sum + gap + (pxOf(size?.w, { scope }) ?? 0), -gap)
 );
 
+const shrunk = ({ scale = 1 }: HudElement, shrink: number, scope: Scope): Pick<HudContainer, 'scale'> => (
+  shrink < 1 ? { scale: shrink * resolveValue(scale, scope) } : {}
+);
+
 const expandControls = (
   node: HudElement, spec: HudControlsSpec, state: ExpandState, expandNode: ExpandNode,
 ): HudContainer => {
@@ -49,7 +53,7 @@ const expandControls = (
     direction: 'column',
     align: isPad ? 'center' : spec.align ?? 'end',
     gap: { x: 0, y: between },
-    ...(shrink < 1 ? { scale: shrink * resolveValue(node.scale ?? 1, scope) } : {}),
+    ...shrunk(node, shrink, scope),
     children,
   };
 };

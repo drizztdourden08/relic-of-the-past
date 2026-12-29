@@ -712,5 +712,6 @@
   "schema.map.door": "Portas abertas e degraus",
   "schema.map.key": "Portas de chave pequena",
   "schema.map.big-key": "Portas da chave grande",
-  "schema.map.slat": "Grades"
+  "schema.map.slat": "Grades",
+  "variable.map-floors.note": "Quantos andares da masmorra o mapa pode mostrar."
 }

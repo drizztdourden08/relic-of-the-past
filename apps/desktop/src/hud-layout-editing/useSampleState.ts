@@ -48,9 +48,7 @@ const useSampleState = (args: SampleStateArgs): EditorSampleState => {
         controls: content.controls,
         dpad: content.dpad,
         countdown: {
-          variant: countdownStyle,
-          total: SAMPLE_COUNTDOWN.total,
-          remaining: SAMPLE_COUNTDOWN.remaining,
+          variant: countdownStyle, total: SAMPLE_COUNTDOWN.total, remaining: SAMPLE_COUNTDOWN.remaining,
           fractionLeft: SAMPLE_COUNTDOWN.fractionLeft,
         },
         map: { around: maps?.around ?? null, floor: maps?.page.view ?? null },

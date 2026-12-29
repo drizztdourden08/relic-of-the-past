@@ -14,22 +14,24 @@ const createMenuReader = ({ onTap, onHeld, onTilt, roleButtons = false }: MenuRe
   let controls: MenuControl[] = [];
   let held: boolean[] = [];
 
+  const readAgain = (use: ExtraVerbUse): boolean => {
+    if (isSameUse(read, use, roleButtons)) return false;
+    read = use;
+    controls = menuControls(roleButtons ? withRoleButtons(use) : use);
+    return true;
+  };
+
   return ({ sample, lens, fresh, others }) => {
-    if (!lens) return onHeld?.([]);
-    const use: ExtraVerbUse = { bindings: lens, scheme: schemeRuntime.assignments, others };
-    const moved = !isSameUse(read, use, roleButtons);
-    if (moved) {
-      read = use;
-      controls = menuControls(roleButtons ? withRoleButtons(use) : use);
-    }
+    if (!lens) return onHeld([]);
+    const moved = readAgain({ bindings: lens, scheme: schemeRuntime.assignments, others });
     const down = controls.map(({ binding }) => isBindingDown(binding, sample));
     const before = fresh || moved ? down : held;
     held = down;
-    onHeld?.(controls.filter((_, i) => down[i]).flatMap(({ presses }) => presses));
+    onHeld(controls.filter((_, i) => down[i]).flatMap(({ presses }) => presses));
     const tapped = controls.filter((_, i) => down[i] && !before[i]);
     for (const { presses, slot } of tapped) onTap({ presses, slot });
-    const tilt = onTilt ? stickTilt(sample) : 0;
-    if (tilt !== 0) onTilt?.(tilt);
+    const tilt = stickTilt(sample);
+    if (tilt !== 0) onTilt(tilt);
   };
 };
 

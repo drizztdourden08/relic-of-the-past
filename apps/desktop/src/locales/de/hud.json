@@ -712,5 +712,6 @@
   "schema.map.door": "Offene Türen und Stufen",
   "schema.map.key": "Türen für kleine Schlüssel",
   "schema.map.big-key": "Türen für den großen Schlüssel",
-  "schema.map.slat": "Falltore"
+  "schema.map.slat": "Falltore",
+  "variable.map-floors.note": "Wie viele Stockwerke des Dungeons die Karte zeigen kann."
 }

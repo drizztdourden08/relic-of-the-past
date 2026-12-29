@@ -15,6 +15,7 @@ interface MapDoor {
   warp?: true;
   stairs?: true;
   shows?: RevealRule;
+  index?: number;
 }
 
 interface MapStairs {

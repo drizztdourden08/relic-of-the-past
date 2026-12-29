@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind logic */
-import { CELL_PIXELS, EDGE_CELLS, PAD_CELLS, PIECE_SIDE, SCREEN_CELLS } from '../HudMap.constants';
+import { CELL_PIXELS, EDGE_CELLS, PAD_CELLS, PIECE_SIDE } from '../HudMap.constants';
 import { toneRuns } from './tone-runs';
 import type { MapLook, MapPiece, PaintedPiece, ToneRun } from '../HudMap.type';
 

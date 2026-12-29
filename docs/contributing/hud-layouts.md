@@ -221,6 +221,8 @@ nothing for this:
 - Every other direct child of `screen` keeps its side, grows until its text can be read, and
   moves aside for the touch buttons and the cutout of the phone. One from a lower corner goes to
   the top, because the thumbs are at the bottom.
+- Nothing leaves the screen: a block grows no wider than the screen, one that spans the middle of the lower edge
+  stands above the touch buttons there, and an item beside a touch button at the edge gets smaller, so it never covers the letter.
 - A menu keeps its places. A tap moves the cursor, a second tap does what `confirm` does. An item
   can be dragged to a button, and every hint and every page tab can be tapped.
 

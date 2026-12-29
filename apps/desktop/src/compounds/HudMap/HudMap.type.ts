@@ -74,7 +74,7 @@ interface ToneRun { y: number; from: number; cells: number; tone: MapTone }
 
 interface PaintedPiece { floor: HTMLCanvasElement; edge: HTMLCanvasElement | null }
 
-interface GridDrawing { box: MapBox; sight: MapSight; size: { w: number; h: number }; color: string }
+interface GridDrawing { sight: MapSight; size: { w: number; h: number }; color: string }
 
 type MapDrawing = Pick<HudMapProps, 'view' | 'look' | 'sign'> & {
   ctx: CanvasRenderingContext2D;

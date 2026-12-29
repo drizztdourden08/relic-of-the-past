@@ -1,6 +1,6 @@
 /* @layer renderer-app @kind component */
 import { useMemo } from 'react';
-import { Box } from '@drizztdourden08/tessera/primitives';
+import { HudBox } from '@app/primitives/HudBox';
 import { WholePage } from '../../parts/WholePage';
 import { useStreamStore } from '../../store/useStreamStore';
 import type { RoutePageProps } from '../../stream.type';
@@ -16,9 +16,9 @@ const MapRoute = ({ route }: RoutePageProps) => {
 
   return (
     <WholePage least={least}>
-      <Box style={{ position: 'relative', width: least.width, height: least.height }}>
+      <HudBox style={{ position: 'relative', width: least.width, height: least.height }}>
         {route === 'minimap' ? <MinimapBoard /> : <MapBoard />}
-      </Box>
+      </HudBox>
     </WholePage>
   );
 };
