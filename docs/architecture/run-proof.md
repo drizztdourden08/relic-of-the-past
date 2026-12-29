@@ -56,4 +56,5 @@ An export that nobody listed falls into `play`: it is logged and played again, s
 - The setup is taken from the log. The start of a race is guarded by the race code, but a log made by hand could hold another setup. The next step is a checker that builds the setup from the race itself.
 - It proves that these buttons give this run. It does not prove that a person pressed them. For that the lobby needs a hash of the log during the race.
 - Another build of the core cannot check a log. An old race needs its old core.
-- Not tried: a music pack, items from a room, Modern controls, Android.
+- A changed value that the game itself puts back before the next check is not seen. One example is the rupee counter on the screen, written without the purse behind it. The memory is then the same as before, so nothing is gained.
+- Only recorded, checked runs of random play and short runs in the app were tried, no run by a person from start to finish. Also not tried: a music pack, items from a room, Modern controls, Android.
