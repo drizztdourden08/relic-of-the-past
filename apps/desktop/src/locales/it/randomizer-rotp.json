@@ -238,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# obiettivo completato} other {# obiettivi completati}}",
   "notice.many.releases": "{count, plural, one {# rilascio o raccolta} other {# rilasci e raccolte}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# morti}}",
-  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}"
+  "notice.many.chats": "{count, plural, one {# messaggio di chat} other {# messaggi di chat}}",
+  "group.minigames": "Minigiochi",
+  "minigame.name.chest": "Gioco dei forzieri, Villaggio dei Reietti",
+  "minigame.name.kakariko": "Gioco dei forzieri, Calbarico",
+  "minigame.name.lost-woods": "Gioco dei forzieri, Bosco perduto",
+  "minigame.name.digging": "Gioco dello scavo",
+  "minigame.name.archery": "Tiro con l'arco"
 }

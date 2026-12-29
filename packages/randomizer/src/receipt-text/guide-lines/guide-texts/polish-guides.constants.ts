@@ -102,6 +102,11 @@ const POLISH_GUIDES: GuideTexts = {
     ['He he. Dziękuję. Tak naprawdę to magia potworów sprowadza deszcz na bagno.'],
     ['Znak na ziemi pokazuje tam, jakiej magii potrzebujesz. Wtedy deszcz może ustanie.'],
   ],
+  gossipSwampSecret: [
+    ['He he. Dziękuję. Tak naprawdę to magia potworów sprowadza deszcz na bagno.'],
+    ['Na ziemi jest tam znak, ale już się zatarł. Właściwą magię musisz znaleźć sam.'],
+  ],
+  gossipSwampOpen: [['He he. Dziękuję. Na bagnie już nie pada. Mówią, że ruiny stoją otworem.']],
   fortuneTower: [['Abrakadabra. Prawdziwy Bohater znajdzie skarb w wieży na górze.']],
 };
 

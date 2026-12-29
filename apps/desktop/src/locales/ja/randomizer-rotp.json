@@ -238,5 +238,11 @@
   "notice.many.goals": "ゴール達成{count, plural, other {#}}件",
   "notice.many.releases": "リリースとコレクト{count, plural, other {#}}件",
   "notice.many.deaths": "死亡{count, plural, other {#}}回",
-  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件"
+  "notice.many.chats": "チャットメッセージ{count, plural, other {#}}件",
+  "group.minigames": "ミニゲーム",
+  "minigame.name.chest": "宝箱ゲーム（はぐれ者の村）",
+  "minigame.name.kakariko": "宝箱ゲーム（カカリコ村）",
+  "minigame.name.lost-woods": "宝箱ゲーム（迷いの森）",
+  "minigame.name.digging": "穴掘りゲーム",
+  "minigame.name.archery": "弓矢ゲーム"
 }

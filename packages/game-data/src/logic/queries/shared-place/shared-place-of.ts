@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import type { CheckRecord } from '../../../data';
-import { UPGRADE_COUNT_BYTES, UPGRADE_POND } from './shared-place.constants';
+import { MINIGAME_OF_CHECK, UPGRADE_COUNT_BYTES, UPGRADE_POND } from './shared-place.constants';
 import type { SharedPlaceKey } from './shared-place.type';
 
 const pondOf = ({ pond, gameId }: CheckRecord): string | undefined =>
@@ -8,7 +8,9 @@ const pondOf = ({ pond, gameId }: CheckRecord): string | undefined =>
 
 const sharedPlaceOf = (check: CheckRecord): SharedPlaceKey | undefined => {
   const pond = pondOf(check);
-  return pond === undefined ? undefined : `pond:${pond}`;
+  if (pond !== undefined) return `pond:${pond}`;
+  const minigame = check.minigame ?? MINIGAME_OF_CHECK.get(check.id);
+  return minigame === undefined ? undefined : `minigame:${minigame}`;
 };
 
 export { sharedPlaceOf };

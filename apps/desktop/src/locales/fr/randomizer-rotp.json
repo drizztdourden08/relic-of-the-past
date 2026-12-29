@@ -238,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# objectif atteint} other {# objectifs atteints}}",
   "notice.many.releases": "{count, plural, one {# libération ou récupération} other {# libérations et récupérations}}",
   "notice.many.deaths": "{count, plural, one {# mort} other {# morts}}",
-  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}"
+  "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}",
+  "group.minigames": "Mini-jeux",
+  "minigame.name.chest": "Jeu des coffres, village des Hors-la-loi",
+  "minigame.name.kakariko": "Jeu des coffres, Cocorico",
+  "minigame.name.lost-woods": "Jeu des coffres, Bois perdus",
+  "minigame.name.digging": "Jeu de creusage",
+  "minigame.name.archery": "Tir à l'arc"
 }

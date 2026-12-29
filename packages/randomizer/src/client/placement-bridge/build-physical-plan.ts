@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { minigameItemKeysOf } from '../minigame-item-keys';
 import { scopeFlagsOfStats } from '../plan-scope-flags';
 import { classifyLocation } from './classify-location';
 import type { LocationKey } from '../../world/location-key';
@@ -9,7 +10,11 @@ const isPlanError = (row: PlanEntry | PlanError): row is PlanError =>
   'reason' in row;
 
 const buildPhysicalPlan = (placement: Placement): PhysicalPlan => {
-  const flags = { ...scopeFlagsOfStats(placement.stats), shopPrices: placement.shopPrices };
+  const flags = {
+    ...scopeFlagsOfStats(placement.stats),
+    shopPrices: placement.shopPrices,
+    ...(placement.minigames === undefined ? {} : { minigameItems: minigameItemKeysOf(placement.minigames) }),
+  };
   const entries: PlanEntry[] = [];
   const errors: PlanError[] = [];
   for (const [where, item] of Object.entries(placement.locations)) {

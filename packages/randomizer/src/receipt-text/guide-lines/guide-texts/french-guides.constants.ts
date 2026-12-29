@@ -102,6 +102,11 @@ const FRENCH_GUIDES: GuideTexts = {
     ['Hé hé. Merci. En fait, c\'est la magie des monstres qui fait pleuvoir sur le marais.'],
     ['Là-bas, la marque au sol montre quelle magie peut arrêter la pluie.'],
   ],
+  gossipSwampSecret: [
+    ['Hé hé. Merci. En fait, c\'est la magie des monstres qui fait pleuvoir sur le marais.'],
+    ['Là-bas, il y a une marque au sol, mais elle est effacée. À toi de trouver la bonne magie.'],
+  ],
+  gossipSwampOpen: [['Hé hé. Merci. La pluie a cessé sur le marais. On dit que les ruines y sont ouvertes.']],
   fortuneTower: [['Abracadabra. Le vrai Héros trouvera un trésor dans la tour de la montagne.']],
 };
 

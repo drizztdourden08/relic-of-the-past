@@ -26,6 +26,7 @@ type OptionGroupId =
   | 'dungeon-items'
   | 'items'
   | 'shops'
+  | 'minigames'
   | 'enemies'
   | 'session'
   | 'other';
@@ -76,7 +77,6 @@ export type {
   OptionDef,
   OptionGroup,
   OptionGroupId,
-  OptionImplementation,
   OptionRange,
   OptionValue,
   RandomizerOptionsSnapshot,

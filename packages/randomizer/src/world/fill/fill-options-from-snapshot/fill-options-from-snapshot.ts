@@ -1,5 +1,8 @@
 /* @layer shared-game @kind logic */
-import { VANILLA_MEDALLIONS } from '../../item-groups';
+import { medallionsOfSeed } from '../../medallions';
+import { minigameSettingsOf } from '../../minigames/settings';
+import { minigameWorldOf } from '../../minigames/world-part';
+import { sellerTermsOfSeed } from '../../sellers';
 import { EMPTY_DELIVERABLE } from '../fill.constants';
 import { fillFlagsOf } from './fill-flags-of';
 import type { RandomizerOptionsSnapshot } from '../../options.type';
@@ -13,7 +16,9 @@ const fillOptionsFromSnapshot = (
   deliverableNpcLocations: deliverable.npc ?? EMPTY_DELIVERABLE,
   deliverableWorldLocations: deliverable.world ?? EMPTY_DELIVERABLE,
   deliverableCapacityLocations: deliverable.capacity ?? EMPTY_DELIVERABLE,
-  medallions: { ...VANILLA_MEDALLIONS },
+  minigames: minigameWorldOf(seed, minigameSettingsOf(snapshot.values)),
+  medallions: medallionsOfSeed(seed, snapshot.values),
+  sellers: sellerTermsOfSeed(seed, snapshot.values),
   ...pickers,
 });
 

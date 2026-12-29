@@ -493,5 +493,6 @@
   "package-names.need-change": "Ainda não mudou nenhum nome neste conjunto. Mude um primeiro ou escolha \"Todos os nomes\".",
   "lobby.seats-free": "{free} de {total} vagas livres",
   "option-tabs.presets": "Presets",
-  "option-tabs.preset-start": "Os valores iniciais desta parte."
+  "option-tabs.preset-start": "Os valores iniciais desta parte.",
+  "option-tabs.minigames": "Minijogos"
 }

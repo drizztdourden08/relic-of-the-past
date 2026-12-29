@@ -7,6 +7,8 @@ const CHOICE_LABELS: Readonly<Record<string, Message>> = {
   own_dungeons: msg('randomizer-world:choice.own_dungeons'),
   own_world: msg('randomizer-world:choice.own_world'),
   any_world: msg('randomizer-world:choice.any_world'),
+  different_world: msg('randomizer-world:choice.different_world'),
+  start_with: msg('randomizer-world:choice.start_with'),
   off: msg('randomizer-world:choice.off'),
   on: msg('randomizer-world:choice.on'),
   full: msg('randomizer-world:choice.full'),

@@ -5,6 +5,7 @@ import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
 import { getCompletedChecks } from '../tracker';
 import { followCounts } from './follow-counts';
+import { minigameMessagesOf } from './minigame-messages-of';
 import { firedLocations } from './override-fire-registry';
 import { giftsInSave } from './server-gifts';
 import { itemAt } from '@app/checked-access';
@@ -70,6 +71,7 @@ const startSessionReceiptTexts = (
       const idOf = (index: number | undefined): number => (index !== undefined ? idOrNative(index) : -1);
       return { askMessageId: idOf(at?.ask), refuseMessageId: idOf(at?.refuse), awardMessageId: idOf(at?.award) };
     },
+    minigamePriceMessagesOf: minigameMessagesOf(first.minigameLines, idOrNative),
     hintMessages: messageIds === null ? [] : first.hintLines.map(({ vanillaId, index, room }) =>
       ({ vanillaId, messageId: itemAt(messageIds, index), room })),
     stop,

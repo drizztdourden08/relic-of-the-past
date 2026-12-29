@@ -12,12 +12,8 @@ const canBombOrBonk = helperRule('canBombOrBonk');
 const canActivateCrystalSwitch = helperRule('canActivateCrystalSwitch');
 const canGetGoodBee = helperRule('canGetGoodBee');
 const canRetrieveTablet = helperRule('canRetrieveTablet');
-const canUseMedallion = helperRule('canUseMedallion');
-const hasMireMedallion = helperRule('hasMireMedallion');
-const hasTurtleRockMedallion = helperRule('hasTurtleRockMedallion');
 
 export {
   canActivateCrystalSwitch, canBombOrBonk, canGetGoodBee, canLiftHeavyRocks, canLiftRocks, canMeltThings,
-  canRetrieveTablet, canUseMedallion, hasBeamSword, hasFireSource, hasMeleeWeapon, hasMireMedallion, hasSword,
-  hasTurtleRockMedallion,
+  canRetrieveTablet, hasBeamSword, hasFireSource, hasMeleeWeapon, hasSword,
 };

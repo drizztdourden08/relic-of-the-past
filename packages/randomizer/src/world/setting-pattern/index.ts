@@ -11,10 +11,9 @@ export { settingOfPlace } from './setting-of-place';
 export { settingOfPreset } from './setting-of-preset';
 export { settingOfValues } from './setting-of-values';
 export { settingSeedsOf } from './setting-seeds-of';
-export { startSettingOf } from './start-setting-of';
 export { valuesOfSetting } from './values-of-setting';
 export type { BlockSetting, SettingBlock, SettingPlace, SettingPreset } from './setting-block.type';
 export type {
   FieldValue, FieldValues, NumberField, PickField, RangeField, SettingChoice, SettingField, SettingFields,
-  SettingRange, SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
+  SettingShares, SharesField, SwitchField, TicksField, ValuesOfFields,
 } from './setting-field.type';

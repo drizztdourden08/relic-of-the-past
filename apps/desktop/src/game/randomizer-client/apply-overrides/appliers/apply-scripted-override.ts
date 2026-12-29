@@ -7,8 +7,8 @@ import type { OverrideApplier } from './override-applier.type';
 const applyScriptedOverride: OverrideApplier = (entry, context) => {
   if (entry.scriptedOverride === undefined) return;
   const { target, targetLocalId } = entry.scriptedOverride;
-  const armedWithEveryPondRung = target.surface === 'wish-pond';
-  if (armedWithEveryPondRung) return;
+  const armedWithItsTable = target.surface === 'wish-pond' || target.surface === 'minigame-item';
+  if (armedWithItsTable) return;
   setScriptedGrantOverride(target, targetLocalId, context.receiptLineOf(entry.location, targetLocalId), allocateFireId(entry.location));
   logOverride(context.tag, entry, 'scripted grant', targetLocalId);
 };

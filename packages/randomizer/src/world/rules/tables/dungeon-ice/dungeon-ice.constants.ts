@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, hasItem, hasKeys,
-} from '../../combinators';
+import { allOf, anyOf, hasBigKey, hasItem, hasKeys } from '../../combinators';
 import { bombs, canLiftRocks, canMeltThings } from '../../helper-rules';
 import { dungeonBossDefeat } from '../bosses';
 import type { RuleEntry } from '../../rule-entry.type';
@@ -20,13 +18,13 @@ const ICE_RULES: readonly RuleEntry[] = [
     rule: allOf(canMeltThings, hasKeys(ITEM.smallKeyIcePalace, 1), BOMBS),
   },
   { kind: 'exit', target: 'Ice Palace (Main)', mode: 'set', rule: hasKeys(ITEM.smallKeyIcePalace, 2) },
-  { kind: 'location', target: 'check-197', mode: 'set', rule: hasItem(ITEM.bigKeyIcePalace) },
+  { kind: 'location', target: 'check-197', mode: 'set', rule: hasBigKey(ITEM.bigKeyIcePalace) },
   {
     kind: 'exit', target: 'Ice Palace (Kholdstare)', mode: 'set',
     rule: allOf(
       canLiftRocks,
       hasItem(ITEM.hammer),
-      hasItem(ITEM.bigKeyIcePalace),
+      hasBigKey(ITEM.bigKeyIcePalace),
       anyOf(
         hasKeys(ITEM.smallKeyIcePalace, 6),
         allOf(hasItem(ITEM.caneOfSomaria), hasKeys(ITEM.smallKeyIcePalace, 5)),

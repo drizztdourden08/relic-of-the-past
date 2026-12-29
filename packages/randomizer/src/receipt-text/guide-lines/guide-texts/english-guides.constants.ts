@@ -102,6 +102,11 @@ const ENGLISH_GUIDES: GuideTexts = {
     ['Heh heh. Thank you. As a matter of fact, monster magic is making it rain in the swamp.'],
     ['The mark on the ground there shows which magic you need. Then the rain may stop.'],
   ],
+  gossipSwampSecret: [
+    ['Heh heh. Thank you. As a matter of fact, monster magic is making it rain in the swamp.'],
+    ['There is a mark on the ground there, but it is worn away. You must find the right magic yourself.'],
+  ],
+  gossipSwampOpen: [['Heh heh. Thank you. The rain in the swamp has stopped. The ruins there stand open, they say.']],
   fortuneTower: [['Hocus pocus. The true Hero will find a treasure in the mountain tower.']],
 };
 

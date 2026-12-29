@@ -1,9 +1,7 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
 import { REGION } from '../../../region-ids.constants';
-import {
-  allOf, hasItem, hasKeys,
-} from '../../combinators';
+import { allOf, hasBigKey, hasItem, hasKeys } from '../../combinators';
 import { canLiftRocks, hasFireSource, kill } from '../../helper-rules';
 import { actGate } from '../../../events';
 import { compileRule } from '../../rule-eval';
@@ -18,7 +16,7 @@ const PRIZE_GUARD = compileRule(any(
 
 const BOSS_ACCESS = allOf(
   hasKeys(ITEM.smallKeyDesertPalace, 4),
-  hasItem(ITEM.bigKeyDesertPalace),
+  hasBigKey(ITEM.bigKeyDesertPalace),
   hasFireSource,
   dungeonBossDefeat('dungeon-004'),
 );
@@ -29,7 +27,7 @@ const DESERT_PALACE_RULES: readonly RuleEntry[] = [
   { kind: 'exit', target: 'Desert Ledge Return Rocks', mode: 'set', rule: canLiftRocks },
   {
     kind: 'location', target: 'check-125', mode: 'set',
-    rule: hasItem(ITEM.bigKeyDesertPalace),
+    rule: hasBigKey(ITEM.bigKeyDesertPalace),
   },
   { kind: 'location', target: 'check-126', mode: 'set', rule: hasItem(ITEM.pegasusBoots) },
   { kind: 'exit', target: 'Desert Palace East Wing', mode: 'set', rule: hasKeys(ITEM.smallKeyDesertPalace, 4) },

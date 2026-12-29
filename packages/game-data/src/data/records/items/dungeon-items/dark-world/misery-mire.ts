@@ -55,6 +55,15 @@ const DW_MISERY_MIRE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-011',
   },
+  {
+    id: 'item-200',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Misery Mire)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-011',
+    poolClass: 'progression',
+  },
 ];
 
 export { DW_MISERY_MIRE_DUNGEON_ITEMS };

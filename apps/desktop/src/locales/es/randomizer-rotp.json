@@ -238,5 +238,11 @@
   "notice.many.goals": "{count, plural, one {# objetivo completado} other {# objetivos completados}}",
   "notice.many.releases": "{count, plural, one {# liberación o recogida} other {# liberaciones y recogidas}}",
   "notice.many.deaths": "{count, plural, one {# muerte} other {# muertes}}",
-  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}"
+  "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}",
+  "group.minigames": "Minijuegos",
+  "minigame.name.chest": "Juego de cofres, Aldea de los Marginados",
+  "minigame.name.kakariko": "Juego de cofres, Kakariko",
+  "minigame.name.lost-woods": "Juego de cofres, Bosque perdido",
+  "minigame.name.digging": "Juego de cavar",
+  "minigame.name.archery": "Tiro con arco"
 }

@@ -2,7 +2,6 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import { DARK_ROOM_OPTION_SEEDS } from '../dark-rooms/dark-room-options.constants';
 import { STORY_GATE_OPTION_SEEDS } from '../story-gates/story-gate-options.constants';
-import { DIGGING_GAME_KEY } from '../digging-game/digging-game.constants';
 import { FOUR_SWORD_PALACE_KEY } from '../four-sword-palace/four-sword-palace.constants';
 import { FLUTE_DIG_SPOT_KEY } from '../flute-dig-spot/flute-dig-spot.constants';
 import { choiceSeed } from './choice-seed';
@@ -20,7 +19,6 @@ const WORLD_OPTION_SEEDS: readonly OptionSeed[] = [
   ...DARK_ROOM_OPTION_SEEDS,
   ...STORY_GATE_OPTION_SEEDS,
   toggleSeed({ key: FLUTE_DIG_SPOT_KEY, displayName: msg('randomizer-world:option.flute_dig_spot'), group: 'world', synthetic: true }, false),
-  toggleSeed({ key: DIGGING_GAME_KEY, displayName: msg('randomizer-world:option.digging_game_shuffle'), group: 'world', synthetic: true }, false),
   toggleSeed({ key: FOUR_SWORD_PALACE_KEY, displayName: msg('randomizer-world:option.four_sword_palace'), group: 'scope', synthetic: true }, false),
   choiceSeed({ key: 'big_key_shuffle', displayName: msg('randomizer-world:option.big_key_shuffle'), group: 'dungeon-items' }, DUNGEON_ITEM_CHOICES, 'original_dungeon'),
   choiceSeed({ key: 'small_key_shuffle', displayName: msg('randomizer-world:option.small_key_shuffle'), group: 'dungeon-items' }, DUNGEON_ITEM_CHOICES, 'original_dungeon'),

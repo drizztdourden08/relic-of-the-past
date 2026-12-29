@@ -493,5 +493,6 @@
   "package-names.need-change": "Aucun nom de ce jeu n'a encore été changé. Changez-en un d'abord ou choisissez \"Tous les noms\".",
   "lobby.seats-free": "{free} places libres sur {total}",
   "option-tabs.presets": "Préréglages",
-  "option-tabs.preset-start": "Les valeurs de départ de cette partie."
+  "option-tabs.preset-start": "Les valeurs de départ de cette partie.",
+  "option-tabs.minigames": "Mini-jeux"
 }
