@@ -1,6 +1,5 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect, useRef } from 'react';
-import type { RefObject } from 'react';
 import { createWorldMapPainter } from '@rotp/game-core';
 import type { WorldMapSight } from '@rotp/game-core';
 import { createWorldWater } from './create-world-water';
@@ -9,9 +8,9 @@ import { drawWorldPins } from './draw-world-pins';
 import { easedWorldSight } from './eased-world-sight';
 import { paintStillWorld } from './paint-still-world';
 import { placeMarks } from './place-marks';
+import { signGrowth } from './sign-growth';
 import type { HudWorldMapProps } from '../HudWorldMap.type';
-
-interface WorldCanvases { land: RefObject<HTMLCanvasElement | null>; signs: RefObject<HTMLCanvasElement | null> }
+import type { WorldCanvases } from './world-painter.type';
 
 const useWorldPainter = ({ land, signs }: WorldCanvases, props: HudWorldMapProps): void => {
   const latest = useRef(props);
@@ -35,8 +34,9 @@ const useWorldPainter = ({ land, signs }: WorldCanvases, props: HudWorldMapProps
       const time = Math.max(0, now - run.start) / 1000;
       painter?.paint({ sight: run.sight, side: view.side, time, hidden: view.hidden });
       if (plain) paintStillWorld(plain, water.plainPicture(view.pictures[view.side], time), run.sight);
-      const size = pinSize * (over.canvas.width / width);
-      drawWorldPins(over, view.pins, run.sight, size);
+      const pin = pinSize * (over.canvas.width / width);
+      drawWorldPins(over, view.pins, run.sight, pin);
+      const size = pin * signGrowth(run.sight);
       const board = { width: over.canvas.width, height: over.canvas.height, sight: run.sight, size };
       drawWorldMarks(over, placeMarks(view.marks, board), { size, now, pictureOf: view.pictureOf });
     };

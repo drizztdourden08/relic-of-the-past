@@ -1,9 +1,7 @@
 /* @layer renderer-hud @kind logic */
-import type { WorldMapSight } from '@rotp/game-core';
 import { APART, APART_TURNS } from '../HudWorldMap.constants';
 import type { PlacedMark, WorldMark } from '../HudWorldMap.type';
-
-interface MarkBoard { width: number; height: number; sight: WorldMapSight; size: number }
+import type { MarkBoard } from './world-painter.type';
 
 const pushApart = (one: PlacedMark, other: PlacedMark, reach: number): void => {
   const [across, down] = [other.left - one.left || 0.01, other.top - one.top];

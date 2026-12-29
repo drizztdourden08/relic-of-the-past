@@ -1,8 +1,7 @@
 /* @layer renderer-hud @kind logic */
 import { DOT, NEXT_DOT, PIN_EDGE, SHADOW } from '../HudWorldMap.constants';
-import type { PlacedMark, WorldMarkPictures } from '../HudWorldMap.type';
-
-interface MarkBrush { size: number; now: number; pictureOf?: WorldMarkPictures }
+import type { PlacedMark } from '../HudWorldMap.type';
+import type { MarkBrush } from './world-painter.type';
 
 const drawRound = (ctx: CanvasRenderingContext2D, { left, top, mark }: PlacedMark, size: number): void => {
   ctx.beginPath();

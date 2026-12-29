@@ -10831,6 +10831,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'search-words:setting.gameChangingBugFixes': Record<never, never>;
     'search-words:setting.hudMaps': Record<never, never>;
     'search-words:setting.worldMapWater': Record<never, never>;
+    'search-words:setting.worldMapClouds': Record<never, never>;
     'search-words:setting.minimap': Record<never, never>;
     'search-words:setting.minimapShape': Record<never, never>;
     'search-words:setting.minimapCorner': Record<never, never>;
@@ -11335,6 +11336,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-hud:hud-maps.description': Record<never, never>;
     'settings-hud:world-map-water.label': Record<never, never>;
     'settings-hud:world-map-water.description': Record<never, never>;
+    'settings-hud:world-map-clouds.label': Record<never, never>;
+    'settings-hud:world-map-clouds.description': Record<never, never>;
     'settings-hud:option.maps.hud.label': Record<never, never>;
     'settings-hud:option.maps.original.label': Record<never, never>;
     'settings-hud:minimap.label': Record<never, never>;
