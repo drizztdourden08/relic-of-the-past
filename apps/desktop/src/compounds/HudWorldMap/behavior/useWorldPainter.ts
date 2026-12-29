@@ -3,9 +3,11 @@ import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import { createWorldMapPainter } from '@rotp/game-core';
 import type { WorldMapSight } from '@rotp/game-core';
+import { drawWorldMarks } from './draw-world-marks';
 import { drawWorldPins } from './draw-world-pins';
 import { easedWorldSight } from './eased-world-sight';
 import { paintStillWorld } from './paint-still-world';
+import { placeMarks } from './place-marks';
 import type { HudWorldMapProps } from '../HudWorldMap.type';
 
 interface WorldCanvases { land: RefObject<HTMLCanvasElement | null>; signs: RefObject<HTMLCanvasElement | null> }
@@ -29,7 +31,10 @@ const useWorldPainter = ({ land, signs }: WorldCanvases, props: HudWorldMapProps
       run.at = now;
       painter?.paint({ sight: run.sight, side: view.side, time: (now - run.start) / 1000, hidden: view.hidden });
       if (plain) paintStillWorld(plain, view.pictures[view.side], run.sight);
-      drawWorldPins(over, view.pins, run.sight, pinSize * (over.canvas.width / width));
+      const size = pinSize * (over.canvas.width / width);
+      drawWorldPins(over, view.pins, run.sight, size);
+      const board = { width: over.canvas.width, height: over.canvas.height, sight: run.sight, size };
+      drawWorldMarks(over, placeMarks(view.marks, board), { size, now, pictureOf: view.pictureOf });
     };
     tick(performance.now());
     return () => {

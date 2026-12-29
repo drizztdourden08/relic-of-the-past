@@ -5,4 +5,14 @@ const SMALLEST_STEP = 0.001;
 
 const PIN_EDGE = '#141018';
 
-export { EASE_MS, PIN_EDGE, SMALLEST_STEP };
+const APART_TURNS = 8;
+
+const APART = 2.1;
+
+const DOT = '#ffffff';
+
+const NEXT_DOT = '#ffd76a';
+
+const SHADOW = 'rgba(12, 14, 30, 0.45)';
+
+export { APART, APART_TURNS, DOT, EASE_MS, NEXT_DOT, PIN_EDGE, SHADOW, SMALLEST_STEP };

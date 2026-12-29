@@ -8,7 +8,7 @@ import { hiddenScreens } from './hidden-screens';
 import { worldPictures } from './world-pictures';
 import { worldSight } from './world-sight';
 import { worldSpot } from './world-spot';
-import { DARK_AREA, HERO_PIN, SPECIAL_AREA } from './world-page.constants';
+import { DARK_AREA, SPECIAL_AREA } from './world-page.constants';
 import type { WorldPage } from './world-page.type';
 
 const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
@@ -28,7 +28,7 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
       numbers: { world_ready: 1, map_zoom: zoom },
       view: {
         pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full',
-        pins: [{ id: 'hero', ...hero, colour: HERO_PIN }], sight: () => worldSight(hero, zoom),
+        pins: [], marks: [{ id: 'hero', kind: 'hero', ...hero }], sight: () => worldSight(hero, zoom),
       },
     };
   }, [area, facts, hidesUnseen, pictures, zoom]);
