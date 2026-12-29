@@ -5,9 +5,10 @@ import type { TouchButtonProps } from './TouchButton.type';
 import './TouchButton.css';
 
 const TouchButton = (props: TouchButtonProps) => {
-  const { label, form, sizePx, center, pressed, strength, selected = false } = props;
+  const { label, form, sizePx, center, pressed, strength, selected = false, dressed = false } = props;
   const width = sizePx * form.width;
   const height = sizePx * form.height;
+  const shape = width === height ? 'round' : 'wide';
   const style = {
     left: center.x - width / 2,
     top: center.y - height / 2,
@@ -24,6 +25,7 @@ const TouchButton = (props: TouchButtonProps) => {
       style={style}
       data-pressed={pressed || undefined}
       data-selected={selected || undefined}
+      data-dressed={dressed ? shape : undefined}
     >
       <Text className="touch-button__label">{label}</Text>
     </Box>

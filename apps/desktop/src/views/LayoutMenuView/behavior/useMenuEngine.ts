@@ -42,7 +42,9 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
     const now = live.current;
     try {
       const { view } = layoutMenu(menu, now.state, now.input);
-      const { state: next, effect } = reduceMenu(now.state, eventOf(now.state, view), view);
+      const event = eventOf(now.state, view);
+      if (!event) return;
+      const { state: next, effect } = reduceMenu(now.state, event, view);
       if (!leaveFor(next.open, effect)) return;
       live.current = { ...now, state: next };
       setState(next);

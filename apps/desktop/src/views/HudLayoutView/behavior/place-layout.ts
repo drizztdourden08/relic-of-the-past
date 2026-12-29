@@ -18,16 +18,15 @@ const placeLayout = (doc: HudLayout, view: Size, ctx: MeasureContext): PlacedLay
   const { screen, bands } = layoutHudBands(doc, view, ctx);
   const all: PlacedNode[] = [...screen];
   const buttons: PlacedNode[] = [];
-  const rest: PlacedNode[] = [...screen];
-
-  bands.forEach((placed) => {
+  const others = bands.map((placed) => {
     all.push(...placed);
     const slotted = new Set(placed.slice(0, 1).flatMap((band) => buttonNodeIds(band.node)));
-    placed.forEach((node) => (slotted.has(node.id) ? buttons : rest).push(node));
+    buttons.push(...placed.filter(({ id }) => slotted.has(id)));
+    return placed.filter(({ id }) => !slotted.has(id));
   });
 
   const ink = buttons.filter((placed) => placed.node.kind === 'element');
-  return { all, buttons, rest, bounds: unionOf(ink) };
+  return { all, buttons, bands: others, rest: [...screen, ...others.flat()], bounds: unionOf(ink) };
 };
 
 export { placeLayout };

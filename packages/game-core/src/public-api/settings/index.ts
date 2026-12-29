@@ -26,7 +26,7 @@ export { allowedRatio, extraViewFor, rendersExtended, rendersWide } from '../../
 export { clearRetroBow } from '../../retro-bow/clear-retro-bow';
 export { clearRetroShelves } from '../../retro-shelf/clear-retro-shelves';
 export { ENTRANCE_ANY, OW_AREA_ANY, RETRO_SHELF_ARG_COUNT } from '../../retro-shelf/retro-shelf.constants';
-export { DEFAULT_SETTINGS, enhancedAspectAllowed, mergeSettings, serializeToIni } from '../../settings';
+export { DEFAULT_SETTINGS, enhancedAspectAllowed, hudStyleForPicture, mergeSettings, serializeToIni } from '../../settings';
 export { EMPTY_SHADOW_PROJECT } from '../../shadow-casting-types';
 export type { HeightmapElement, LightSource, ScreenLightingConfig, ScreenShadowData, ShadowCastingProject, ShapeDefinition } from '../../shadow-casting-types';
 export { createShadowRenderer } from '../../shadow-casting';

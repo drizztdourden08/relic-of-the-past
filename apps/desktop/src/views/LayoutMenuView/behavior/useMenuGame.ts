@@ -5,6 +5,7 @@ import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
+import { usePadBindings } from '@app/hud/touch-pad-place';
 import { useStatusModel } from '../../EnhancedPauseView/behavior/useStatusModel';
 import { menuButtons } from './menu-buttons';
 import { menuCoreNow } from './menu-core-now';
@@ -17,7 +18,8 @@ const useMenuGame = (): MenuGame => {
   const palaceIndex = useGameUIStore((s) => s.map.palaceIndex);
   const fileNumber = useGameUIStore((s) => s.saveMenu.fileNumber);
   const activeItem = useGameUIStore((s) => s.hostMenu.activeItem);
-  const { scheme, bindings, assignments } = useControlSchemeStore();
+  const { scheme, assignments } = useControlSchemeStore();
+  const bindings = usePadBindings();
   const dungeonItems = useStatusModel();
   const fed = useFedCoreStore(useShallow(({ fed: core }) => core && {
     wantedItem: core.wantedItem, ownedMax: core.ownedMax, prizeShuffle: core.prizeShuffle, playMinutes: core.playMinutes,

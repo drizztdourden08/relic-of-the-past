@@ -1,21 +1,17 @@
 /* @layer renderer-components @kind hook */
 import { useEffect } from 'react';
 import { liveSettingsNow } from '@app/game/live-settings';
-import { enhancedAspectAllowed, requestEnhancedFallback } from '@rotp/game-core';
-import { hostDrawnHud } from '@rotp/features';
+import { hudStyleForPicture, requestEnhancedFallback } from '@rotp/game-core';
 import { RESIZE_SETTLE_MS } from '../GameOverlay.constants';
 
 const useEnhancedAspectWatch = (): void => {
   useEffect(() => {
-    let timer = 0;
-
     const check = (): void => {
       const settings = liveSettingsNow();
-      if (!settings || !hostDrawnHud(settings.hudStyle)) return;
-      if (enhancedAspectAllowed(settings)) return;
-      requestEnhancedFallback();
+      if (settings && hudStyleForPicture(settings)) requestEnhancedFallback();
     };
 
+    let timer = window.setTimeout(check, RESIZE_SETTLE_MS);
     const onResize = (): void => {
       window.clearTimeout(timer);
       timer = window.setTimeout(check, RESIZE_SETTLE_MS);

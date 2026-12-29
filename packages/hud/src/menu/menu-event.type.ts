@@ -5,6 +5,7 @@ import type { HudMenuState, HudQuickState } from './menu-state.type';
 type HudMenuEvent =
   | { kind: 'press'; on: HudMenuPress; slot?: number }
   | { kind: 'point'; at: string }
+  | { kind: 'page'; to: string }
   | { kind: 'closed' };
 
 type HudQuickEvent =

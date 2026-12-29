@@ -72,6 +72,7 @@
   "detail.where": "Waar het voorkomt",
   "editor.changes": "{count, plural, one {# wijziging} other {# wijzigingen}}",
   "editor.crumb": "{pack} / {name}",
+  "editor.draw": "Tekenen",
   "editor.label": "Afbeeldingen van {name}",
   "editor.tools": "Gereedschap",
   "editor.under": "Eronder",

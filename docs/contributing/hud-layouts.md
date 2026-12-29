@@ -117,6 +117,23 @@ which leaves room there for the letters. `pressed` works in a menu.
 
 The same element is the play screen's button block and a menu's button map.
 
+### Touch controls
+
+With touch controls the buttons are on the screen, so a play screen draws no second set. The layout
+and its menu use the whole screen, also where the picture leaves room around it. A layout needs
+nothing for this:
+
+- Each slot that holds something is taken out of the button block and drawn on its touch button,
+  in the layout's own look.
+- Every other direct child of `screen` keeps its side, grows until its text can be read, and
+  moves aside for the touch buttons and the cutout of the phone. One from a lower corner goes to
+  the top, because the thumbs are at the bottom.
+- A menu keeps its places. A tap moves the cursor, a second tap does what `confirm` does. An item
+  can be dragged to a button, and every hint and every page tab can be tapped.
+
+`onScreen` in `packages/hud/data/controllers/touch.json` holds the size a layout grows to and the
+room beside a touch button.
+
 ### Rupee
 
 The `rupee` element is a rupee whose colour follows the size of the wallet. It is green
@@ -294,7 +311,7 @@ reader, the writer and the store in `packages/packs/src/hud-pack/`.
   The main window takes the failure and shows it in a toast. `.msul` is read in the renderer and shows
   the same toast. `packFileProblemOf` in `@rotp/packs` turns the errors of the readers into reasons. It
   matches the texts of the `.rnames` and `.msul` readers, so a changed text there needs a changed pattern.
-- Deleting a pack points each control profile that used it back at the default layout.
+- Deleting a pack points each control profile that used it back at Majora.
 
 ## Adding a new HUD element
 

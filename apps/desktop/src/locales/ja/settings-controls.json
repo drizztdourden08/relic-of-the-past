@@ -51,6 +51,7 @@
   "hud.style.modern": "モダン",
   "hud.style.no-sprites": "このROMにはステータス表示スプライトが抽出されていません。ステータス表示を使うには抽出してください。",
   "hud.style.too-narrow": "モダンには16:9以上のワイドな表示が必要です。表示設定でアスペクト比を広げてください。",
+  "hud.style.waits": "モダンには横長の画面が必要です。画面がふたたび横長になるまで、オリジナルのHUDを表示します。",
   "hud.style.extract": "スプライトを抽出",
   "hud.style.extracting": "抽出中...",
   "sprite.title": "プレイヤースプライト",

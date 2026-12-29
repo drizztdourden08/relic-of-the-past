@@ -5,7 +5,7 @@ import type { GameSettings } from '@rotp/features';
 
 const hudLayoutOffered = (values: Readonly<Record<string, unknown>>): boolean => {
   const settings: GameSettings = { ...DEFAULT_SETTINGS, ...values };
-  return experimentalFeaturesEnabled(settings) && enhancedAspectAllowed(settings);
+  return experimentalFeaturesEnabled(settings) && (settings.hudStyleWaits || enhancedAspectAllowed(settings));
 };
 
 export { hudLayoutOffered };

@@ -26,6 +26,18 @@
   opacity: 1;
 }
 
+.touch-button[data-dressed='round']:not([data-pressed]) {
+  opacity: 0;
+}
+
+.touch-button[data-dressed][data-pressed] {
+  opacity: 0.35;
+}
+
+.touch-button[data-dressed] > .touch-button__label {
+  visibility: hidden;
+}
+
 .touch-button__label {
   font-size: min(var(--text-md), calc(var(--touch-height) * 0.6));
   line-height: 1;

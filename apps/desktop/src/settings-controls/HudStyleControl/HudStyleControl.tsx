@@ -5,6 +5,7 @@ import type { GameSettings } from '@rotp/features';
 import { experimentalFeaturesEnabled } from '@rotp/features';
 import { SegmentedControl, Button, Box, Text } from '@drizztdourden08/tessera/primitives';
 import { useSpriteExtraction } from '@app/hooks/useSpriteExtraction';
+import { isMobileHost } from '@app/platform/is-mobile-host';
 import { enhancedAspectAllowed } from '@rotp/game-core';
 import * as spritesStore from '@app/storage/sprites-store';
 import type { HudStyleControlProps } from './HudStyleControl.type';
@@ -14,6 +15,7 @@ const HudStyleControl = ({ value, settings, onChange }: HudStyleControlProps) =>
   const t = useT();
   const { available, romFile, extracting, extract: handleExtract, setAvailability } = useSpriteExtraction();
   const wideEnough = enhancedAspectAllowed(settings);
+  const canWait = settings.hudStyleWaits || isMobileHost();
   const experimental = experimentalFeaturesEnabled(settings);
 
   useEffect(() => {
@@ -23,10 +25,10 @@ const HudStyleControl = ({ value, settings, onChange }: HudStyleControlProps) =>
 
   const options = useMemo(() => [
     { value: 'vanilla' as const, label: t('settings-controls:hud.style.original'), disabled: !available },
-    { value: 'modern' as const, label: t('settings-controls:hud.style.modern'), disabled: !available || !wideEnough || !experimental },
-  ], [available, wideEnough, experimental, t]);
+    { value: 'modern' as const, label: t('settings-controls:hud.style.modern'), disabled: !available || !(wideEnough || canWait) || !experimental },
+  ], [available, wideEnough, canWait, experimental, t]);
 
-  const tooNarrow = wideEnough ? null : t('settings-controls:hud.style.too-narrow');
+  const tooNarrow = wideEnough ? null : t(canWait ? 'settings-controls:hud.style.waits' : 'settings-controls:hud.style.too-narrow');
   const notice = available ? tooNarrow : t('settings-controls:hud.style.no-sprites');
 
   const handleChange = useCallback((v: string) => onChange(v as GameSettings['hudStyle']), [onChange]);
@@ -36,7 +38,7 @@ const HudStyleControl = ({ value, settings, onChange }: HudStyleControlProps) =>
       <SegmentedControl
         label={t('settings-controls:hud.style.label')}
         description={t('settings-controls:hud.style.description')}
-        value={value}
+        value={settings.hudStyleWaits ? 'modern' : value}
         options={options}
         onChange={handleChange}
       />

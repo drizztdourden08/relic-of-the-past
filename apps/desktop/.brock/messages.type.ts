@@ -3501,6 +3501,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'errors:msu.noTracks': Record<never, never>;
     'errors:import.failed': Record<never, never>;
     'errors:download.failed': { status: string | number };
+    'errors:download.unreachable': Record<never, never>;
     'features:feature.perGroupVolume.label': Record<never, never>;
     'features:feature.perGroupVolume.message': Record<never, never>;
     'features:feature.miscBugFixes.label': Record<never, never>;
@@ -5157,7 +5158,6 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:glyph-pack.name.snes': Record<never, never>;
     'hud-editor:glyph-pack.name.generic': Record<never, never>;
     'hud-editor:glyph-pack.name.arrows': Record<never, never>;
-    'hud-editor:layout.name.default': Record<never, never>;
     'hud-editor:layout.name.compact': Record<never, never>;
     'hud-editor:layout.name.modern-stream': Record<never, never>;
     'hud-editor:preset-bar.meta.built-in': Record<never, never>;
@@ -10394,6 +10394,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'settings-controls:hud.style.modern': Record<never, never>;
     'settings-controls:hud.style.no-sprites': Record<never, never>;
     'settings-controls:hud.style.too-narrow': Record<never, never>;
+    'settings-controls:hud.style.waits': Record<never, never>;
     'settings-controls:hud.style.extract': Record<never, never>;
     'settings-controls:hud.style.extracting': Record<never, never>;
     'settings-controls:sprite.title': Record<never, never>;
@@ -12372,6 +12373,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'views-sprite-studio:detail.where': Record<never, never>;
     'views-sprite-studio:editor.changes': { count: number };
     'views-sprite-studio:editor.crumb': { pack: string | number; name: string | number };
+    'views-sprite-studio:editor.draw': Record<never, never>;
     'views-sprite-studio:editor.label': { name: string | number };
     'views-sprite-studio:editor.tools': Record<never, never>;
     'views-sprite-studio:editor.under': Record<never, never>;

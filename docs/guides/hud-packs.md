@@ -28,7 +28,7 @@ does the file when you export it. A copy of a copy still names that first HUD. T
 A pack with markup or an address in its texts, its name or its author is refused. The description may
 hold a plain `https` address.
 
-Delete it from the same list. A profile that used it goes back to the default HUD.
+Delete it from the same list. A profile that used it goes back to Majora, the first built-in HUD.
 
 ## Export your HUD
 

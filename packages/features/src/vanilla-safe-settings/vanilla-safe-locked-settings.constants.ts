@@ -12,6 +12,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'hudMode',
   'hudEnhancedParts',
   'hudStyle',
+  'hudStyleWaits',
   'hudRatio',
   'hudHeartMode',
   'hudMagicMode',

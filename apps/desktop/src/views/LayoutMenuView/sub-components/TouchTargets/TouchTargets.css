@@ -1,0 +1,21 @@
+/* @layer renderer-hud @kind style */
+.touch-targets {
+  --unit: var(--size-1);
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.touch-targets__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--size-2) solid var(--c-text);
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
+  color: var(--c-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+  pointer-events: auto;
+}
