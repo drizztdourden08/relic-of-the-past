@@ -12,6 +12,11 @@
   "dialog.cancel": "Annuleren",
   "boot.modules": "Modules starten",
   "boot.window": "Het venster herstellen",
+  "boot.interface": "De interface wordt geladen",
+  "boot.stuck": "De interface heeft {seconds} s niets gestuurd en lijkt vast te zitten",
+  "boot.processGone": "Het proces van de interface is gestopt ({reason})",
+  "boot.notLoaded": "{url} is niet geladen: {description} ({code})",
+  "boot.interfaceFailed": "De interface kon niet worden geladen: {error}",
   "splash.starting": "Starten",
   "splash.loading": "Laden",
   "splash.retry": "Opnieuw proberen",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} is mislukt",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Maptoegang toestaan",
+  "folder.question": "Mag {name} de map {folder} lezen en beschrijven?",
+  "folder.allow": "Toestaan",
+  "folder.deny": "Niet nu",
+  "storage.export.pickFolder": "Kies waar de exportmap komt"
 }

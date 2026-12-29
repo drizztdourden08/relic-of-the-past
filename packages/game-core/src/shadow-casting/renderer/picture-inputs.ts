@@ -26,6 +26,7 @@ const pictureInputs = (renderer: Renderer, frame: LightFrame, { slot, scene, pla
     floats: { u_time: time / 1000, u_strength: strength },
     vectors: {
       u_from: frame.pictureBox ?? [0, 0, view.width, view.height],
+      u_drawn: frame.drawnBox ?? [0, 0, view.width, view.height],
       u_view: [place.left, place.top], u_home: place.home, u_frame: [view.width, view.height], u_size: [scene.width, scene.height],
       u_sun: sun.vector, u_sunColor: colorOf(mood.sun.color, mood.sun.strength), u_shadeColor: colorOf(colors.shade, colors.shadeStrength),
       u_grade: [colors.saturation, colors.contrast, colors.exposure, colors.vignette],

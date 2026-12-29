@@ -12,6 +12,11 @@
   "dialog.cancel": "Annulla",
   "boot.modules": "Avvio dei moduli",
   "boot.window": "Ripristino della finestra",
+  "boot.interface": "Caricamento dell'interfaccia",
+  "boot.stuck": "L'interfaccia non invia nulla da {seconds} s e sembra bloccata",
+  "boot.processGone": "Il processo dell'interfaccia si è fermato ({reason})",
+  "boot.notLoaded": "{url} non è stato caricato: {description} ({code})",
+  "boot.interfaceFailed": "Impossibile caricare l'interfaccia: {error}",
   "splash.starting": "Avvio",
   "splash.loading": "Caricamento",
   "splash.retry": "Riprova",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} non è riuscito",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Consenti accesso alla cartella",
+  "folder.question": "Consentire a {name} di leggere e scrivere nella cartella {folder}?",
+  "folder.allow": "Consenti",
+  "folder.deny": "Non ora",
+  "storage.export.pickFolder": "Scegli dove mettere la cartella di esportazione"
 }

@@ -14,6 +14,7 @@ import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
 import { localTogether } from '../together';
+import { togetherLobby } from '../together-lobby';
 import { destroyTrackerBridge } from '../tracker';
 import { stopUIBridge } from '../ui-bridge';
 import { rotpCore } from './rotp-core';
@@ -21,6 +22,7 @@ import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
   hideLobby.stop();
+  togetherLobby.stop();
   localTogether.leave();
   stopAutoSave();
   stopSramSync();

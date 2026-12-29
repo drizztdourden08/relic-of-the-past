@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Button, Icon, SegmentedControl } from '@drizztdourden08/tessera/primitives';
 import { itemFilterOptions, NESTED_PATHS, TAG_PATHS } from '../ChecksTracker.constants';
-import type { FilterControlsProps } from '../ChecksTracker.type';
+import type { FilterControlsProps } from './TrackerFilters.type';
 import { statusOptions, viewModeOptions } from './TrackerFilters.constants';
 import { TrackerLogicToggles } from './TrackerLogicToggles';
 

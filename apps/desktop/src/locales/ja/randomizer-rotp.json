@@ -246,5 +246,6 @@
   "minigame.name.digging": "穴掘りゲーム",
   "minigame.name.archery": "弓矢ゲーム",
   "minigame.name.grove-ball": "ボール遊び（おばけの林）",
-  "minigame.name.grove-pots": "ツボ遊び（憂鬱な林）"
+  "minigame.name.grove-pots": "ツボ遊び（憂鬱な林）",
+  "group.tricks": "テクニック"
 }

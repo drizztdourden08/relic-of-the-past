@@ -1,7 +1,7 @@
 /* @layer renderer-stores @kind types */
 type StageTool = 'select' | 'object' | 'tiles' | 'outline' | 'ground' | 'lamp';
 type StagePicture = 'light' | 'plain' | 'height';
-type GroundMode = 'brush' | 'fill' | 'slope' | 'erase';
+type GroundMode = 'brush' | 'fill' | 'slope' | 'sky' | 'erase';
 
 type StageSelection =
   | { kind: 'object'; object: string; place: string }

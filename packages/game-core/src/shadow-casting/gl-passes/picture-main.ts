@@ -77,7 +77,8 @@ void main() {
   vec3 art = artAt(frame);
   vec2 area = frame + u_view;
   bool isHud = mask.r == 4u;
-  bool isOutside = any(lessThan(area, vec2(0.0))) || any(greaterThanEqual(area, u_size));
+  vec2 low = max(vec2(0.0), u_drawn.xy + u_view), high = min(u_size, u_drawn.zw + u_view);
+  bool isOutside = any(lessThan(area, low)) || any(greaterThanEqual(area, high));
   if (isHud) { o_color = vec4(IS_SMALL ? vec3(0.0) : art, IS_SMALL ? 0.0 : 1.0); return; }
   vec3 color;
   if (mask.r == 5u) {
@@ -85,10 +86,10 @@ void main() {
   } else {
     Spot spot;
     if (mask.r == 6u && mask.g > 0u) spot = castSpot(area, frame, int(mask.g));
-    else spot = groundSpot(clamp(area, vec2(0.5), u_size - 0.5), frame);
+    else spot = groundSpot(clamp(area, low + 0.5, high - 0.5), frame);
     if (isOutside) spot.rim = 0.0;
     color = shine(art, spot, area, frame);
-    vec2 past = max(-area, area - u_size);
+    vec2 past = max(low - area, area - high);
     color = mix(color, art * art * (u_shadeColor + u_sunColor * 0.55), smoothstep(0.0, 26.0, max(past.x, past.y)));
   }
   if (mask.r != 5u) color += u_sunColor * shafts(area, frame) * max(0.0, 1.0 - topOf(color));

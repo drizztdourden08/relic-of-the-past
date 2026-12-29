@@ -24,10 +24,13 @@ import app_es_input from '../../src/locales/es/input.json';
 import app_es_language_editor from '../../src/locales/es/language-editor.json';
 import app_es_language_names from '../../src/locales/es/language-names.json';
 import app_es_light_studio from '../../src/locales/es/light-studio.json';
+import app_es_mcp from '../../src/locales/es/mcp.json';
 import app_es_msu_studio from '../../src/locales/es/msu-studio.json';
 import app_es_msu from '../../src/locales/es/msu.json';
 import app_es_nav_labels from '../../src/locales/es/nav-labels.json';
 import app_es_path from '../../src/locales/es/path.json';
+import app_es_play_lobby from '../../src/locales/es/play-lobby.json';
+import app_es_play_together from '../../src/locales/es/play-together.json';
 import app_es_profiles from '../../src/locales/es/profiles.json';
 import app_es_race_lobby from '../../src/locales/es/race-lobby.json';
 import app_es_race from '../../src/locales/es/race.json';
@@ -126,10 +129,13 @@ const layers: readonly Layer[] = [
   { locale: 'es', namespace: 'language-editor', kind: 'app', messages: app_es_language_editor },
   { locale: 'es', namespace: 'language-names', kind: 'app', messages: app_es_language_names },
   { locale: 'es', namespace: 'light-studio', kind: 'app', messages: app_es_light_studio },
+  { locale: 'es', namespace: 'mcp', kind: 'app', messages: app_es_mcp },
   { locale: 'es', namespace: 'msu-studio', kind: 'app', messages: app_es_msu_studio },
   { locale: 'es', namespace: 'msu', kind: 'app', messages: app_es_msu },
   { locale: 'es', namespace: 'nav-labels', kind: 'app', messages: app_es_nav_labels },
   { locale: 'es', namespace: 'path', kind: 'app', messages: app_es_path },
+  { locale: 'es', namespace: 'play-lobby', kind: 'app', messages: app_es_play_lobby },
+  { locale: 'es', namespace: 'play-together', kind: 'app', messages: app_es_play_together },
   { locale: 'es', namespace: 'profiles', kind: 'app', messages: app_es_profiles },
   { locale: 'es', namespace: 'race-lobby', kind: 'app', messages: app_es_race_lobby },
   { locale: 'es', namespace: 'race', kind: 'app', messages: app_es_race },

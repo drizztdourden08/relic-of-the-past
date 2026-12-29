@@ -22,6 +22,9 @@ interface LitPace {
   frames: number;
   lastTime: number;
   step: number;
+  calmRounds: number;
+  patience: number;
+  isTrying: boolean;
 }
 
 interface LitFrame {

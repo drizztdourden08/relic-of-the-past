@@ -11,17 +11,18 @@ import { menuShowsWorldMap } from './menu-shows-world-map';
 const useBirdPage = (menu: HudMenu): boolean => {
   const hasPage = useMemo(() => Boolean(menu.mapPresses?.length) && menuShowsWorldMap(menu), [menu]);
   const isAsked = useBirdMap(useHudSettingsStore((s) => s.hasOwnMaps) && hasPage);
-  const { chooseLanding } = useWorldMapStore.getState();
+  const { chooseLanding, reset } = useWorldMapStore.getState();
 
   useEffect(() => {
     if (!isAsked) return undefined;
+    reset();
     chooseLanding(FIRST_LANDING);
     setMenuRouting(true);
     return () => {
       setMenuRouting(false);
       chooseLanding(null);
     };
-  }, [chooseLanding, isAsked]);
+  }, [chooseLanding, isAsked, reset]);
 
   return isAsked;
 };
