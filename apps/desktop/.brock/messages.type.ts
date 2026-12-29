@@ -8055,6 +8055,12 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:via.label': Record<never, never>;
     'race-lobby:via.archipelia.description': Record<never, never>;
     'race-lobby:via.archipelago.description': Record<never, never>;
+    'race-lobby:hosted.shared': Record<never, never>;
+    'race-lobby:hosted.own-copy': Record<never, never>;
+    'race-lobby:hosted.making': Record<never, never>;
+    'race-lobby:hosted.failed': { reason: string | number };
+    'race-lobby:hosted.failed-host': { reason: string | number };
+    'race-lobby:hosted.refused': Record<never, never>;
     'race-lobby:room.title': Record<never, never>;
     'race-lobby:room.slot': Record<never, never>;
     'race-lobby:room.connection': Record<never, never>;

@@ -3,6 +3,7 @@ import { createLobbyClientInfo, lobbyPlatformOf } from '@drizztdourden08/brock-r
 import { buildInfoOf } from '@rotp/build-code';
 import { GAME_ID } from '@rotp/race-lobby';
 import type { RaceJoinConfig } from '@rotp/race-lobby';
+import { DEFAULT_AP_VERSION } from '@rotp/randomizer';
 import { programBuild } from '@app/build-code';
 import { appVersion } from '@app/game/run/app-version';
 import { ROTP_LOBBY_CLIENT } from '@app/randomizer/rotp-randomizer/rotp-archipelia.constants';
@@ -19,6 +20,7 @@ const raceJoinConfig = async (
     client: createLobbyClientInfo(ROTP_LOBBY_CLIENT, { version, signed: false, platform: lobbyPlatformOf(...hostSystem()) }),
     game: { id: GAME_ID, version },
     buildCode: buildCode ?? DEVELOPMENT_BUILD,
+    archipelago: { version: DEFAULT_AP_VERSION },
   };
 };
 

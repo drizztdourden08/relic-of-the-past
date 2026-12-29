@@ -3,6 +3,7 @@ import { useT } from '@drizztdourden08/brock-react';
 import { SegmentedControl, Stack, Text, Toggle } from '@drizztdourden08/tessera/primitives';
 import { COUNTDOWNS_MS, DOORS, PLACE_CHOICES, SERVED_DOORS } from '@rotp/race-lobby';
 import type { LobbyChoices, LobbyDoor } from '@rotp/race-lobby';
+import { play } from '../../behavior/play';
 import type { PlayStepProps } from '../PlayStep/PlayStep.type';
 import { BUILD_RULES, VISIBILITIES } from './RaceOthersStep.constants';
 
@@ -44,7 +45,7 @@ const RaceOthersStep = ({ values, update }: PlayStepProps) => {
         options={BUILD_RULES.map((value) => ({ value, label: t(`race-lobby:builds.${value}`) }))}
         onChange={(builds) => change({ builds })}
       />
-      <Toggle label={t('race-lobby:late.label')} description={t('race-lobby:late.description')} checked={choices.late} onChange={(late) => change({ late })} />
+      {!play.inHostedRoom(values) && <Toggle label={t('race-lobby:late.label')} description={t('race-lobby:late.description')} checked={choices.late} onChange={(late) => change({ late })} />}
       <Text variant="caption" tone="faint">{t('race-lobby:pause.note')}</Text>
     </Stack>
   );

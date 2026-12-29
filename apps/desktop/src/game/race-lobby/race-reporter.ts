@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind logic */
 import { runFileText, sha256Hex } from '@rotp/run-record';
 import type { RunRecord } from '@rotp/run-record';
+import { isHostedRace } from '@rotp/race-lobby';
 import type { RaceSession } from '@rotp/race-lobby';
 import { peekInputManager } from '@app/input/input-manager/peek-input-manager';
 import { useRunStore } from '@app/stores/run-store';
@@ -10,17 +11,19 @@ import { raceProgressNow } from './race-progress-now';
 
 const current: { reporting: Reporting | null } = { reporting: null };
 
-const tellEnd = ({ report }: RaceSession, run: RunRecord): boolean => {
+const tellEnd = ({ report, state }: RaceSession, run: RunRecord): boolean => {
   if (run.status === 'given-up') return report.forfeit();
+  if (isHostedRace(state)) return run.status === 'finished';
   return run.status === 'finished' && report.finished({ timeMs: run.realMs, runHash: sha256Hex(runFileText(run)) });
 };
 
-const progressNow = ({ session: { report }, told }: Reporting): boolean => {
+const progressNow = ({ session: { report, state }, told }: Reporting): boolean => {
   const paused = peekInputManager()?.isPaused() ?? false;
   if (paused !== told.paused) {
     told.paused = report.paused(paused) ? paused : told.paused;
     return true;
   }
+  if (isHostedRace(state)) return false;
   const values = raceProgressNow();
   if (values[0] === told.done || !report.progress({ values })) return false;
   [told.done] = values;

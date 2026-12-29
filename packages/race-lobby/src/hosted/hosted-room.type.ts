@@ -2,7 +2,7 @@
 import type { RoomTls } from '@drizztdourden08/archipelia-lobby-protocol';
 
 interface HostedStart {
-  room: { host: string; port: number; tls: RoomTls; password?: string; localAddress?: string };
+  room: { address: string; host: string; port: number; tls: RoomTls; password?: string; localAddress?: string };
   slots: { name: string }[];
 }
 

@@ -2,7 +2,9 @@
 import type { LobbySetup } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { LobbyChoices, RaceJoinDeps, RaceSession } from '@rotp/race-lobby';
+import type { RaceRoomForm } from '@rotp/randomizer';
 import type { RaceSetup } from '@rotp/run-record';
+import type { ProfileRandomizerConfig } from '@app/profiles/types';
 import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 
 type CheckSetup = NonNullable<RaceJoinDeps['checkSetup']>;
@@ -14,9 +16,10 @@ interface OpenLobbyInput {
   server: string;
   password: string;
   choices: LobbyChoices;
+  hosted: { form: RaceRoomForm; randomizer: ProfileRandomizerConfig } | null;
 }
 
-type OpenOptions = LobbySetup['options'];
+type OpenSetup = Pick<LobbySetup, 'form' | 'options'>;
 
 interface FindRaceInput {
   server: string;
@@ -48,4 +51,4 @@ interface Reporting {
   stop: () => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenOptions, Reporting };
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenSetup, Reporting };
