@@ -34,3 +34,5 @@ export type { DarkRoomLightField, DarkRoomLights, DarkRoomSetting } from '../../
 export type { ItemPowerSetting } from '../../world/item-power/item-power.type';
 export { armRunEvents, decodeRunEvent, disarmRunEvents } from '../../run-events';
 export type { RunClockEvent, RunClockHandler } from '../../run-events';
+export { openWorldBits, wasmSetOpenWorld } from '../../bridge/open-world';
+export type { OpenWorldSwitch } from '../../bridge/open-world';

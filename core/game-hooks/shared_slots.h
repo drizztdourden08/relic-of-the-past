@@ -18,6 +18,8 @@ enum {
 };
 
 uint8 GameHook_SharedSlotsHeld(void);
+// The tier held of family |family|, in the order of progressive_grants.c.
+int GameHook_ProgressiveTierHeld(int family);
 uint8 GameHook_SlotReceiptValue(uint8 item, uint8 held, int arriving);
 bool GameHook_SetSharedSlot(int hud_item, int value);
 void GameHook_SharedSlotSetExactly(uint8 hud_item);
