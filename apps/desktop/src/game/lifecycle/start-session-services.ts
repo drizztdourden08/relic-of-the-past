@@ -15,6 +15,7 @@ import { startRunClock } from '../run';
 import { startSession } from '../session-tracker';
 import { startSramSync } from '../sram-sync';
 import { localTogether } from '../together';
+import { togetherLobby } from '../together-lobby';
 import { initTrackerBridge } from '../tracker';
 import { initUIBridge } from '../ui-bridge';
 import { installStreamFeed } from '@app/stream-feed';
@@ -46,7 +47,7 @@ const startSessionServices = (): void => {
   deliveryQueue.startProcessing();
   installStreamFeed();
   localTogether.start();
-  void hideLobby.resume();
+  void hideLobby.resume().then(togetherLobby.resume);
   startProfileServices();
 };
 

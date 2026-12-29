@@ -1,7 +1,8 @@
 /* @layer renderer-stores @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 
-interface HideLobbyStore {
+interface PlayLobbyStore {
+  play: 'seek' | 'together' | null;
   status: 'off' | 'connecting' | 'joined' | 'reconnecting';
   server: string;
   code: string;
@@ -10,4 +11,4 @@ interface HideLobbyStore {
   failure: Text | null;
 }
 
-export type { HideLobbyStore };
+export type { PlayLobbyStore };

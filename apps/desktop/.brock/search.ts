@@ -36,6 +36,7 @@ const searchIndex = buildSearchIndex(config, [
   {"kind":"base","id":"game-view","title":{"key":"views-game-layer:screen.title"},"icon":"gamepad-2"},
   {"kind":"card","id":"hide-and-seek","title":{"key":"hide-and-seek:title"},"icon":"eye-off","keywords":["hide","seek","round","players","picture"]},
   {"kind":"card","id":"hud-layout","title":{"key":"hud-editor:screen.title"},"icon":"layout-list","keywords":["hud","layout","editor","glyphs","slots"]},
+  {"kind":"card","id":"play-together","title":{"key":"play-together:title"},"icon":"users","keywords":["together","co-op","players","shared","lobby"]},
   {"kind":"card","id":"race","title":{"key":"race:title"},"icon":"flag","keywords":["race","clock","forfeit","rules","code"]},
   {"kind":"page","id":"browse","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.browse"},"icon":"layout-grid","keywords":["catalogue","store","every","pack","all","packs"]},
   {"kind":"page","id":"character","bucket":"store","group":"catalogue","title":{"key":"views-store:screen.characters"},"icon":"person-standing","keywords":["sprites","player","sprite","skins"]},

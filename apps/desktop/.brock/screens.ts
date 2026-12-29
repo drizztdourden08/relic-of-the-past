@@ -35,6 +35,7 @@ import GameVideoWindowSettings, { meta as gameVideoWindowSettingsMeta } from '..
 import { meta as gameViewBaseMeta } from '../src/screens/game-view.base';
 import { meta as hideAndSeekCardMeta } from '../src/screens/hide-and-seek.card';
 import { meta as hudLayoutCardMeta } from '../src/screens/hud-layout.card';
+import { meta as playTogetherCardMeta } from '../src/screens/play-together.card';
 import { meta as raceCardMeta } from '../src/screens/race.card';
 import { meta as storeCatalogueBrowsePageMeta } from '../src/screens/store/catalogue/browse.page';
 import { meta as storeCatalogueCharacterPageMeta } from '../src/screens/store/catalogue/character.page';
@@ -80,6 +81,7 @@ const screenTree = buildScreenTree(config, [
   { kind: 'base', id: 'game-view', component: lazyComponent(() => import('../src/screens/game-view.base')), meta: gameViewBaseMeta },
   { kind: 'card', id: 'hide-and-seek', component: lazyComponent(() => import('../src/screens/hide-and-seek.card')), meta: hideAndSeekCardMeta },
   { kind: 'card', id: 'hud-layout', component: lazyComponent(() => import('../src/screens/hud-layout.card')), meta: hudLayoutCardMeta },
+  { kind: 'card', id: 'play-together', component: lazyComponent(() => import('../src/screens/play-together.card')), meta: playTogetherCardMeta },
   { kind: 'card', id: 'race', component: lazyComponent(() => import('../src/screens/race.card')), meta: raceCardMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'browse', component: lazyComponent(() => import('../src/screens/store/catalogue/browse.page')), meta: storeCatalogueBrowsePageMeta },
   { kind: 'page', bucket: 'store', group: 'catalogue', id: 'character', component: lazyComponent(() => import('../src/screens/store/catalogue/character.page')), meta: storeCatalogueCharacterPageMeta },

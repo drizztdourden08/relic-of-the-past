@@ -1,6 +1,6 @@
-/* @layer renderer-app @kind logic */
-import { LOBBY_KEY } from './hide-draft.constants';
-import type { LobbyWho } from './hide-draft.type';
+/* @layer renderer-components @kind logic */
+import { LOBBY_KEY } from '../PlayLobby.constants';
+import type { LobbyWho } from '../PlayLobby.type';
 
 const lastLobby = {
   read: (): LobbyWho => {

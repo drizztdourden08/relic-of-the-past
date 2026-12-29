@@ -1,0 +1,14 @@
+{
+  "title": "Spela tillsammans",
+  "note": "Du ser de andra i ditt spel. Värden väljer vad ni delar.",
+  "game-of": "Spelet av {name}",
+  "players": "Spelare",
+  "share.label": "Vad ni delar",
+  "share.everything": "Allt",
+  "share.items": "Föremål",
+  "share.see": "Inget",
+  "share.everything.description": "Föremål, hjärtan, nycklar, dörrar, berättelse och rupier gäller för alla.",
+  "share.items.description": "Föremål och hjärtan gäller för alla. Dörrar öppnar var och en själv.",
+  "share.see.description": "Ni ser bara varandra.",
+  "other-world": "De andra spelar med andra platser för föremålen. Alla behöver samma seed."
+}

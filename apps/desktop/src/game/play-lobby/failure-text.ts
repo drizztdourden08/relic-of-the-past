@@ -1,4 +1,4 @@
-/* @layer bridge-wasm @kind logic */
+/* @layer renderer-lib @kind logic */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { RaceProblem } from '@rotp/race-lobby';
 import { failureText as knownText } from '../race-lobby/failure-text';
