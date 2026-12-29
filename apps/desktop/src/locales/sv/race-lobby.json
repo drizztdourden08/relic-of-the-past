@@ -9,6 +9,8 @@
   "role.guest.description": "Värden har gjort valen. Du ser dem innan du går med.",
   "server.label": "Archipelia-server",
   "server.found": "Hittad eller använd förut",
+  "server.search": "Sök i mitt nätverk",
+  "server.searching": "Söker",
   "server.typed": "Annan adress",
   "server.address": "Adress",
   "server.placeholder": "192.168.1.20:38281",

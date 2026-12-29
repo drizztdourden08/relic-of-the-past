@@ -9,6 +9,8 @@
   "role.guest.description": "Chi ospita ha già deciso. Lo vedi prima di entrare.",
   "server.label": "Server Archipelia",
   "server.found": "Trovato o già usato",
+  "server.search": "Cerca nella mia rete",
+  "server.searching": "Ricerca in corso",
   "server.typed": "Altro indirizzo",
   "server.address": "Indirizzo",
   "server.placeholder": "192.168.1.20:38281",
