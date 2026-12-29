@@ -186,5 +186,7 @@
   "summary.image": "image",
   "summary.linear": "linear",
   "summary.radial": "radial",
-  "summary.inset": "inset"
+  "summary.inset": "inset",
+  "toolbar.map": "Map",
+  "toolbar.map.hint": "The ground around Link, or a floor of a dungeon."
 }

@@ -377,6 +377,17 @@ What opens each dialogue entry, and for a prompt, where its options lead.
   the dataset record for `spriteType`, or null when none covers that type yet.
 - Ids 1 and 5 have no row.
 
+## packages/game-data/src/data/maps/
+
+- The drawings of every dungeon, both worlds, the special areas and all houses and caves, as the maps of the HUD use them. The JSON lies in `packages/game-data/data/maps/` and is read on demand, one file per dungeon or world.
+- A room is 64 rows of up to 64 signs, one per tile of 8 pixels. `map-sign.type.ts` lists the signs. Spaces at the end of a row are cut off.
+- `dungeonMapKeyOf` takes the room and the palace index, because a room index alone can mean a castle room and a cave. The Palace of the Four Sword runs without a palace index, so its rooms are known by their number, from 0x200 up.
+- Everything the game hides carries a rule, `shows`. The rows hold the room as it is before that rule is met, and `hidden` holds the cells that come with it. Read a room through `mapRoomView`, never straight from the rows.
+- The rows of a room with an invisible floor show the pit, and the rule is `never`: the game does not draw that floor either.
+- A door record has a bit in the save for its first four entries only. A wall between two rooms opens from both sides, so its rule names the record of each room.
+- A wall that slides away keeps its state in the save word of its room, as bit 0x100 for the first room tag and 0x80 for the second.
+- In the Palace of the Four Sword the cells to the left and to the right of room 0x288 are free: two rooms are to come there.
+
 ## packages/game-data/src/data/native-tables/player-pose-atlas.type.ts
 
 - The JSON transcribes six tables of the decompilation (player_oam.c, misc.c); regenerate it
@@ -1344,6 +1355,15 @@ and both are folded to frames the pose stays up: a counter that counts up to the
   `kLinkSpinDelays`, a count down timer, so plus one.
 - Raising the blade (`link_unk_master_sword`, action 0x17): the engine drives it off a cutscene
   counter, not a table. Three frames a pose is the rate that counter runs at.
+
+## packages/game-data/src/logic/maps/
+
+- What a map may draw of a room or an outdoor screen. Pure functions; the facts of the file come in as `MapSave` and `MapItems`.
+- `mapRoomView` answers all of it at once. A quarter the player was in is drawn in full, any other quarter is one shape with the map and nothing without it. The quarter is the unit because the save remembers quarters, and the map screen of the game does the same.
+- A dark room counts as visited only once the player saw it with a light. Its shape is a filled box, because the outline would tell the way through.
+- Chests need the compass. A chest that appears late is left out until it has appeared once, also when the game hides it again.
+- The kind of a locked door is known in the quarters the player was in, and everywhere with the compass. `kindKnown` is false for the others: draw those as an open way.
+- `livePitRows` puts the pits of the running room over the rows, for a floor that fell. It only ever turns ground into a pit. The other way round would show an invisible floor.
 
 ## packages/game-data/src/logic/pause/
 

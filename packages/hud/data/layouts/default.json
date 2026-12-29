@@ -16,6 +16,24 @@
     "focus-light": "#f8f8f8"
   },
   "parts": {
+    "minimap": {
+      "node": {
+        "$comment": "The land around Link, with the name of the place under it. The settings of the minimap set its size, shape, strength and zoom.",
+        "kind": "container", "id": "minimap", "direction": "column", "align": "center", "gap": {"x": 0, "y": 2.6}, "opacity": {"from": "data", "expr": "minimap_strength / 100"},
+        "children": [
+          {
+            "kind": "container", "id": "minimap-window", "layout": "grid", "columns": ["fill"], "rows": ["fill"], "justifyItems": "start", "alignItems": "start", "size": {"w": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}, "h": {"px": {"from": "data", "expr": "minimap_size * 3.98"}}},
+            "children": [
+              {"kind": "element", "id": "minimap-plate", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "#0b0f0c", "frame": {"art": "grey"}}, "margin": {"left": -1, "right": -1, "top": -1, "bottom": -1}, "visible": {"from": "data", "expr": "minimap_shape != 1"}},
+              {"kind": "element", "id": "minimap-land", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 5, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1.8, "right": 1.8, "top": 1.8, "bottom": 1.8}, "place": {"column": 1, "row": 1}, "visible": {"from": "data", "expr": "minimap_shape != 1"}},
+              {"kind": "element", "id": "minimap-plate-round", "element": {"type": "spacer"}, "size": {"w": "fill", "h": "fill"}, "place": {"column": 1, "row": 1}, "style": {"background": "#0b0f0c", "border": {"width": 1, "color": "#6d6d78"}, "radius": 100, "shadow": [{"x": 0, "y": 0, "blur": 0, "spread": 0.6, "color": "#000000"}]}, "visible": {"from": "data", "expr": "minimap_shape == 1"}},
+              {"kind": "element", "id": "minimap-land-round", "element": {"type": "map", "view": "around", "reach": {"from": "data", "expr": "minimap_reach"}, "sign": 5, "high": "#a0a0a0", "mid": "#747474", "low": "#505050", "step": "#323232", "unseen": "#242424", "edge": "#101010", "mark": "#ffffff", "markEdge": "#0c130f", "hero": "#ffe03a"}, "size": {"w": "fill", "h": "fill"}, "margin": {"left": 1, "right": 1, "top": 1, "bottom": 1}, "place": {"column": 1, "row": 1}, "style": {"radius": 100}, "visible": {"from": "data", "expr": "minimap_shape == 1"}}
+            ]
+          },
+          {"kind": "element", "id": "minimap-place", "element": {"type": "text", "value": {"words": {"en": "{place_name}"}}, "face": {"from": "font", "family": "game", "size": 16}, "color": "#f8f8f8", "stroke": {"width": 1.8, "color": "#000000"}, "align": "center"}, "visible": {"from": "data", "expr": "minimap_name == 1"}, "scale": 0.5}
+        ]
+      }
+    },
     "row-label": {
       "inputs": {
         "words": {
@@ -3057,6 +3075,10 @@
           }
         ]
       },
+      {"kind": "element", "id": "minimap-top-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "start", "margin": {"left": 8, "top": 32}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 1"}},
+      {"kind": "element", "id": "minimap-top-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "start", "margin": {"right": 86, "top": 8}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 2"}},
+      {"kind": "element", "id": "minimap-bottom-left", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "start", "alignSelf": "end", "margin": {"left": 8, "bottom": 18}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 3"}},
+      {"kind": "element", "id": "minimap-bottom-right", "element": {"type": "part", "name": "minimap"}, "place": {"column": 1, "row": 1, "colSpan": 3, "rowSpan": 3}, "justifySelf": "end", "alignSelf": "end", "margin": {"right": 8, "bottom": 5}, "visible": {"from": "data", "expr": "minimap >= 1 and minimap_corner == 4"}},
       {
         "kind": "element",
         "id": "countdown",

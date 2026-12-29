@@ -3,6 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
 
 const DISABLED_SETTING_MESSAGES: Record<string, Message> = {
+  race: msg('race:lock.setting'),
   vanillaSafe: msg('settings-controls:disabled.vanilla-safe'),
   randomizer: msg('settings-controls:disabled.randomizer'),
   cheatsEnabled: msg('settings-controls:disabled.cheats-enabled'),

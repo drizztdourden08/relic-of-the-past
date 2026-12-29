@@ -186,5 +186,7 @@
   "summary.image": "Bild",
   "summary.linear": "linear",
   "summary.radial": "radial",
-  "summary.inset": "innen"
+  "summary.inset": "innen",
+  "toolbar.map": "Karte",
+  "toolbar.map.hint": "Der Boden um Link oder ein Stockwerk eines Dungeons."
 }

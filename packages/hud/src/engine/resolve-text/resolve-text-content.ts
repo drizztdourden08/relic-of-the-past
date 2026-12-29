@@ -16,7 +16,7 @@ const formatNumber = (n: number, format?: HudTextFormat): string => {
 
 const contentOf = ({ value, format }: HudTextSpec, scope: Scope, reader?: HudWordsReader): string => {
   if (typeof value === 'string') return value;
-  if (isWords(value)) return fillWords(value, { numbers: scope, texts: {} }, reader);
+  if (isWords(value)) return fillWords(value, { numbers: scope, texts: reader?.texts ?? {} }, reader);
   return formatNumber(resolveValue(value, scope), format);
 };
 

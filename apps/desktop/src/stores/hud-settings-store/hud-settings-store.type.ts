@@ -1,4 +1,6 @@
 /* @layer renderer-stores @kind types */
+import type { MinimapSettings } from '@rotp/features';
+
 interface HudSettings {
   mode: 'original' | 'enhanced';
   style: 'vanilla' | 'modern';
@@ -13,6 +15,8 @@ interface HudSettings {
   streamer: boolean;
   showMaxInYellow: boolean;
   pauseWords: boolean;
+  minimap: MinimapSettings;
+  hasOwnMaps: boolean;
 }
 
 interface HudSettingsStore extends HudSettings {

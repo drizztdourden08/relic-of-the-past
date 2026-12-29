@@ -37,4 +37,8 @@ const HUD_NOTICE_TEXTS: readonly HudVariableDef[] = [
   { name: 'picture', note: { key: 'hud:text.picture.note' } },
 ];
 
-export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS };
+const HUD_PLAY_TEXTS: readonly HudVariableDef[] = [
+  { name: 'place_name', note: { key: 'hud:text.place-name.note' } },
+];
+
+export { HUD_ENTRY_TEXTS, HUD_MENU_TEXTS, HUD_NOTICE_TEXTS, HUD_PLAY_TEXTS };

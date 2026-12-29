@@ -1,0 +1,15 @@
+{
+  "name": "@rotp/play-together",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Other players in the picture: the pose they send, where they are, their movement between two messages, and their sheets.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@rotp/run-record": "workspace:*"
+  }
+}

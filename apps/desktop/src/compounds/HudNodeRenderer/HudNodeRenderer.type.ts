@@ -1,6 +1,7 @@
 /* @layer renderer-hud @kind types */
 import type { HeartMode } from '../../primitives/HudHeart';
 import type { HudCountdownVariant } from '../HudCountdown';
+import type { HudMapContent } from '../HudMap';
 import type { PlacedNode, HudControls, HudElementSpec, HudWordsReader } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
 import type { DpadGlyph, GlyphSource } from '@rotp/input-mapping';
@@ -60,6 +61,7 @@ interface HudNodeContent {
   controls?: HudControls;
   countdown?: HudCountdownContent;
   controller?: HudControllerContent;
+  map?: HudMapContent;
 }
 
 interface HudNodeRendererProps {

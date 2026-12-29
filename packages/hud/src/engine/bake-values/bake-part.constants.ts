@@ -7,6 +7,7 @@ const PART_VALUES: Partial<Record<HudElementSpec['type'], readonly string[]>> = 
   glyph: ['slot'],
   hero: ['zoom', 'turn'],
   link: ['width', 'dot', 'slot'],
+  map: ['reach', 'sign'],
   slot: ['index'],
   snapshot: ['dim'],
 };

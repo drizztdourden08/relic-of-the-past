@@ -6,15 +6,18 @@ import { followItems } from '../acquired-items';
 import { stopAutoSave } from '../auto-save';
 import { resetMasterVolume, resetHostGates, stopDialogBridge, clearGlyphAtlas, destroyTransitionEventsBridge, setModule, setProfileId, setState, lifecycleState } from '@rotp/game-core';
 import { deliveryQueue } from '../delivery-queue';
+import { raceHold } from '../race/race-hold';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
+import { localTogether } from '../together';
 import { destroyTrackerBridge } from '../tracker';
 import { stopUIBridge } from '../ui-bridge';
 import { rotpCore } from './rotp-core';
 import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
+  localTogether.stop();
   stopAutoSave();
   stopSramSync();
   followItems(null);
@@ -40,6 +43,7 @@ const resetGame = async (): Promise<void> => {
   await endSession();
   stopSessionServices();
   rotpCore.stop();
+  raceHold.forget();
   setModule(null);
   setProfileId(null);
   Object.assign(window, { __zelda3Module: null });

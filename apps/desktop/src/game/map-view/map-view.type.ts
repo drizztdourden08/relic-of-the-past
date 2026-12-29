@@ -1,0 +1,22 @@
+/* @layer renderer-lib @kind types */
+import type { DungeonMap, DungeonMapKey, InteriorMaps, MapItems, MapSave, WorldMap, WorldMapKey } from '@rotp/game-data';
+
+type MapPlace =
+  | { kind: 'dungeon'; key: DungeonMapKey; room: number }
+  | { kind: 'interior'; room: number }
+  | { kind: 'outdoor'; key: WorldMapKey };
+
+type MapFile =
+  | { kind: 'dungeon'; map: DungeonMap }
+  | { kind: 'interior'; map: InteriorMaps }
+  | { kind: 'outdoor'; map: WorldMap };
+
+type MapSignGroup = 'doors' | 'caves' | 'stairs' | 'chests';
+
+interface MapFacts { save: MapSave; itemsOf: (palaceIndex: number) => MapItems }
+
+interface MapScene { place: MapPlace; file: MapFile; facts: MapFacts; signs: ReadonlySet<MapSignGroup> }
+
+interface CellPoint { x: number; y: number }
+
+export type { CellPoint, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup };

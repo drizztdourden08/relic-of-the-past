@@ -1,6 +1,7 @@
 /* @layer package @kind barrel */
 export { openRun } from './record/open-run';
 export { recoverRun } from './record/recover-run';
+export { runBuilds } from './record/run-builds';
 export { EMPTY_COUNTS, RUN_MARKS, RUN_VERSION } from './record/run-record.constants';
 export { applyRunEvent } from './events/apply-run-event';
 export { FRAMES_PER_SECOND } from './clock/clock.constants';
@@ -48,6 +49,7 @@ export { emptyRunView } from './view/empty-run-view';
 export { runCardFacts } from './card/run-card-facts';
 export { seedCardFacts } from './card/seed-card-facts';
 export { runChips } from './card/run-chips';
+export * from './race';
 export { EMPTY_RUN_INDEX } from './store/run-index.constants';
 export { summaryOf } from './store/summary-of';
 export { indexWithRun } from './store/index-with-run';
@@ -59,12 +61,12 @@ export { readStateCounts } from './counts/read-state-counts';
 export type { RunIndex, RunSummary, SlotRun } from './store/run-index.type';
 export type { StateCountKind, StateCounts } from './counts/state-counts.type';
 export type {
-  OpenRunInput, RunCounts, RunEventId, RunLogEntry, RunMark, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot, RunStatus,
-  SplitDef, SplitTime, StateStampRun,
+  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot,
+  RunStatus, SplitDef, SplitTime, StateStampRun,
 } from './record/run-record.type';
 export type { RunEvent } from './events/run-event.type';
 export type { ShownTimes } from './clock/clock.type';
 export type { ListedSplit, SplitList, SplitLists, SplitRow } from './splits/split.type';
 export type { RunCheck, RunFileCheck, RunProblem } from './code/check-run.type';
 export type { RunView, RunViewInput, RunViewStatus } from './view/run-view.type';
-export type { RunCardFacts, RunChip, SeedCardFacts, SeedSetup } from './card/run-card.type';
+export type { RunCardFacts, RunCardRace, RunChip, SeedCardFacts, SeedSetup } from './card/run-card.type';

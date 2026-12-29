@@ -42,13 +42,13 @@ flowchart TD
 ```
 
 Packages are imported by name, through their barrel (`@rotp/<subject>`) or one of the
-few subpaths a package exports (`@rotp/asset-extraction/buffer`, `@rotp/asset-extraction/node`, `@rotp/asset-extraction/rom-release`, `@rotp/hub-contracts/node`,
+few subpaths a package exports (`@rotp/build-code/node`, `@rotp/asset-extraction/buffer`, `@rotp/asset-extraction/node`, `@rotp/asset-extraction/rom-release`, `@rotp/hub-contracts/node`,
 `@rotp/design/packs`). Inside the desktop app, `@app/*` points at `apps/desktop/src/`.
 
 ## Dependency invariants
 
 1. Apps depend on packages, packages on lower packages, and nothing depends on an app.
-   The package order is asset-extraction, game-data, hub-contracts, features,
+   The package order is asset-extraction, run-record, build-code, game-data, hub-contracts, features,
    input-mapping, game-core, roms, languages, msu, hud, packs, randomizer, navigation,
    hub-server, hub-client, design.
 2. Domain packages hold no React and no Electron. React that two apps share lives in

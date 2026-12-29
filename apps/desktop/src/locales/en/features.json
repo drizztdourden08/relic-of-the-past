@@ -101,6 +101,8 @@
   "feature.coloredRupees.message": "Shows rupees waiting in the world as plain colored gems, a color for each value, instead of the picture with the amount written beside it. Only changes how they look, never what you get. On by default; not in the original game, so turn it off for vanilla parity.",
   "feature.itemSheen.label": "Item sheen",
   "feature.itemSheen.message": "Makes items waiting in the world catch the light every second or so, so a pickup on the floor stands out from the scenery. Purely a visual effect. Not in the original game, so leave off for vanilla parity.",
+  "feature.mapMemory.label": "Map memory",
+  "feature.mapMemory.message": "Remembers where you were outside and what a room has shown you, such as a chest that appeared or a floor that broke, so the maps of the HUD can draw it. Off, those maps are not available. Not in the original game, so leave off for vanilla parity.",
   "feature.showMaxItemsInYellow.label": "Show max items in yellow",
   "feature.showMaxItemsInYellow.message": "Shows item counts in yellow when you have the max of that item. This only changes HUD color and does not affect gameplay.",
   "feature.autoSkipDialog.label": "Auto-skip dialog",

@@ -136,6 +136,7 @@
   "setting.hudMagicMode": "magie, jauge de magie, barre de magie, mana, interface, affichage, barre d'état, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "compteur, disposition, position, bombes, flèches, clés, interface, affichage, barre d'état, rubis, argent, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "horloge, temps, minuteur, compte à rebours, super bombe, creuser, interface, affichage, barre d'état, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "carte mémoire minicarte donjon lieux visités secrets retenir",
   "setting.dialogBox": "amélioré, original, style, apparence, dialogue, boîte de texte, bulle, message, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "largeur, ajuster, dialogue, boîte de texte, bulle, message, taille, grand, petit, échelle, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "indications, boutons, touches, aide, guide, légende, dialogue, boîte de texte, bulle, message, Button Prompts, dialog box button prompts controls hints legend guide",
@@ -210,5 +211,14 @@
   "screen.store.updates": "mettre à jour, nouvelle version, obsolète, actualiser, Updates, update new version outdated",
   "bug-fix": "bug, erreur, corriger, correctif, bug fix {origin} {id}",
   "setting.miscBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "bug, erreur, corriger, correctif, tous, tout, en une fois, gameplay, speedrun, game changing fixes all bundle",
+  "setting.hudMaps": "carte, plan, Minimap, map dungeon world screen original",
+  "setting.minimap": "carte, plan, Minimap, map corner radar",
+  "setting.minimapShape": "carte, plan, Minimap, map round square shape",
+  "setting.minimapCorner": "carte, plan, Minimap, map corner place position",
+  "setting.minimapSize": "carte, plan, Minimap, map size large small",
+  "setting.minimapZoom": "carte, plan, Minimap, map zoom near far room",
+  "setting.minimapStrength": "carte, plan, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "carte, plan, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "carte, plan, Minimap, map turn rotate north"
 }

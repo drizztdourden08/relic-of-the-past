@@ -1,5 +1,6 @@
 /* @layer renderer-stores @kind logic */
 import { create } from 'zustand';
+import { USUAL_MINIMAP } from './hud-settings-store.constants';
 import type { HudSettingsStore } from './hud-settings-store.type';
 
 const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
@@ -16,6 +17,8 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   streamer: false,
   showMaxInYellow: false,
   pauseWords: true,
+  minimap: USUAL_MINIMAP,
+  hasOwnMaps: false,
   setHudSettings: (patch) => set(patch),
 }));
 

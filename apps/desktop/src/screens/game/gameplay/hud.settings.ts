@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ScreenMeta, SectionDef } from '@drizztdourden08/brock-react';
 import { hudLayoutOffered } from '@app/settings-controls/hud/hud-layout-offered';
+import { minimapSection } from '@app/settings-controls/hud/minimap-section';
 
 const meta: ScreenMeta = { title: msg('settings-hud:screen.title'), icon: 'layout-grid', order: 3, keywords: ['hud', 'hearts', 'magic', 'dialog box', 'title screen', 'overlay'] };
 
@@ -74,8 +75,10 @@ const sections: SectionDef[] = [
       { key: 'hudMagicMode', label: msg('settings-hud:hud-magic-mode.label'), description: msg('settings-hud:hud-magic-mode.description'), keywords: 'magic meter style bar accurate', control: { kind: 'choice', options: magicModes } },
       { key: 'hudCountLayout', label: msg('settings-hud:hud-count-layout.label'), description: msg('settings-hud:hud-count-layout.description'), keywords: 'counter layout position center original rupee bomb arrow key', control: { kind: 'choice', options: countLayouts } },
       { key: 'hudCountdownStyle', label: msg('settings-hud:hud-countdown-style.label'), description: msg('settings-hud:hud-countdown-style.description'), keywords: 'countdown timer pie pixel smooth digging super bomb', control: { kind: 'choice', options: countdownStyles } },
+      { key: 'mapMemory', label: msg('settings-hud:map-memory.label'), description: msg('settings-hud:map-memory.description'), keywords: 'map memory minimap dungeon map visited places secrets remember' },
     ],
   },
+  minimapSection,
   {
     id: 'hud-dialog',
     title: msg('settings-hud:section.hud-dialog.title'),

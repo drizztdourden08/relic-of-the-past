@@ -136,6 +136,7 @@
   "setting.hudMagicMode": "魔法, 魔力, まほう, 魔力メーター, ゲージ, 画面表示, UI, Magic Meter, magic meter style bar accurate",
   "setting.hudCountLayout": "数, カウンター, 配置, 位置, ばくだん, や, カギ, 画面表示, ゲージ, UI, ルピー, お金, Counter Layout, counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "タイマー, 時間, 残り時間, カウントダウン, 巨大ばくだん, 穴掘り, 画面表示, ゲージ, UI, Countdown Timer, countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "マップ 記憶 ミニマップ ダンジョンマップ 訪れた場所 秘密",
   "setting.dialogBox": "拡張, オリジナル, スタイル, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, Box, dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "幅, 合わせる, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, 大きさ, サイズ, 大きい, 小さい, 拡大, Size, dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "ボタン表示, 操作ガイド, ヒント, 説明, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, Button Prompts, dialog box button prompts controls hints legend guide",
@@ -210,5 +211,14 @@
   "screen.store.updates": "更新, 新しいバージョン, 新版, 古い, Updates, update new version outdated",
   "bug-fix": "バグ, 不具合, 修正, bug fix {origin} {id}",
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
-  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle"
+  "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
+  "setting.hudMaps": "地図, マップ, ミニマップ, Minimap, map dungeon world screen original",
+  "setting.minimap": "地図, マップ, ミニマップ, Minimap, map corner radar",
+  "setting.minimapShape": "地図, マップ, ミニマップ, Minimap, map round square shape",
+  "setting.minimapCorner": "地図, マップ, ミニマップ, Minimap, map corner place position",
+  "setting.minimapSize": "地図, マップ, ミニマップ, Minimap, map size large small",
+  "setting.minimapZoom": "地図, マップ, ミニマップ, Minimap, map zoom near far room",
+  "setting.minimapStrength": "地図, マップ, ミニマップ, Minimap, map opacity transparent strength",
+  "setting.minimapSigns": "地図, マップ, ミニマップ, Minimap, map signs doors caves stairs chests name",
+  "setting.minimapTurns": "地図, マップ, ミニマップ, Minimap, map turn rotate north"
 }

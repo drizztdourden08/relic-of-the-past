@@ -185,6 +185,9 @@ int WasmGetGameUIState(void) {
   // ─── Bytes 138-140: The extra dungeon (gba_menu_state.c) ───
   GbaAlttp_FillMenuState(b + 138);
 
+  // ─── Byte 141: The way the player looks (0 up, 1 down, 2 left, 3 right), for the arrow on a map ───
+  b[141] = link_direction_facing >> 1;
+
   return (int)g_ui_state_buf;
 }
 

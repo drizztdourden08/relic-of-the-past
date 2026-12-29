@@ -6,6 +6,7 @@ import type { HudCountdownSpec } from '../hud-countdown';
 import type {
   HudBarSpec, HudControllerSpec, HudHeroSpec, HudLinkSpec, HudList, HudMenuPress, HudPageOutletSpec, HudSnapshotSpec,
 } from '../hud-interact';
+import type { HudMapSpec } from '../hud-map';
 import type { HudPartSpec } from '../hud-part';
 import type { HudRupeeSpec } from '../hud-rupee';
 import type { HudShapeSpec } from '../hud-shape';
@@ -53,6 +54,7 @@ type HudElementSpec =
   | HudControllerSpec
   | HudControlsSpec
   | HudRupeeSpec
+  | HudMapSpec
   | HudPartSpec;
 
 interface HudElement extends HudBox {

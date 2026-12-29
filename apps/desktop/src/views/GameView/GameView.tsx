@@ -3,6 +3,7 @@ import { I18nProvider, bugReport } from '@drizztdourden08/brock-react';
 import { Box, Image } from '@drizztdourden08/tessera/primitives';
 import { GameLayer } from '@app/views/GameLayer';
 import { HudStreamerPanel } from '@app/views/HudLayoutView';
+import { RaceStart } from '@app/views/RaceStart';
 import { SaveStateOverlay } from '@app/views/SaveStateOverlay/SaveStateOverlay';
 import { DebugFloatingControls } from '@app/compounds/DebugFloatingControls';
 import { useGameSession } from '@app/hooks/useGameSession';
@@ -38,6 +39,7 @@ const GameView = () => {
           hints={saveOverlay.hints}
         />
       </I18nProvider>
+      {game.isRunning && <RaceStart />}
       <DebugFloatingControls profileId={profileId ?? null} gameRunning={game.isRunning} onOpenReport={bugReport.open} />
     </Box>
   );

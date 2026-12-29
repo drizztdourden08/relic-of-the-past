@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { PondPrizeArm } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
@@ -18,7 +19,7 @@ const setPondPrize = (arm: PondPrizeArm): void => {
   }
   mod.ccall('WasmSetPondPrize', null, ['number', 'number', 'number', 'number'],
     [prize, newItem, messageId, fireId]);
-  log.randomizer(`[Randomizer] Pond prize ${prize} -> 0x${newItem.toString(16)} (msg ${messageId})`);
+  logSeedSecret(`[Randomizer] Pond prize ${prize} -> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 
 export { setPondPrize };
