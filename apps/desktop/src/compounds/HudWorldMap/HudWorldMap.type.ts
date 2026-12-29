@@ -1,6 +1,14 @@
 /* @layer renderer-hud @kind types */
 import type { WaterEffect, WorldMapPicture, WorldMapQuality, WorldMapSide, WorldMapSight, WorldSignName } from '@rotp/game-core';
 
+interface WorldSpotPress { x: number; y: number }
+
+interface WorldMoves {
+  moveBy: (x: number, y: number) => void;
+  zoomBy: (factor: number, at: WorldSpotPress) => void;
+  press: (at: WorldSpotPress) => void;
+}
+
 interface WorldPin { id: string; x: number; y: number; colour: string }
 
 type WorldMarkKind = 'hero' | 'goal' | 'mirror' | 'bird';
@@ -33,6 +41,7 @@ interface HudWorldView {
   sight: () => WorldMapSight;
   quality: WorldMapQuality;
   movesWater: boolean;
+  moves?: WorldMoves;
 }
 
 interface WorldWater {
@@ -43,5 +52,6 @@ interface WorldWater {
 interface HudWorldMapProps { view: HudWorldView; width: number; height: number; pinSize: number }
 
 export type {
-  HudWorldMapProps, HudWorldView, MarkPicture, PlacedMark, WorldMark, WorldMarkKind, WorldMarkPictures, WorldPin, WorldWater,
+  HudWorldMapProps, HudWorldView, MarkPicture, PlacedMark, WorldMark, WorldMarkKind, WorldMarkPictures, WorldMoves,
+  WorldPin, WorldSpotPress, WorldWater,
 };
