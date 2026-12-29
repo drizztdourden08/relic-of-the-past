@@ -2,6 +2,7 @@
 import { USEFUL_ITEMS } from '../../world/pool/item-classes.constants';
 import { isProgressionUnder } from '../../world/pool/progression-class';
 import { modeOfDungeonItem, staysInOwnDungeon } from '../../world/dungeon-items/dungeon-item-modes';
+import { localItemsOf } from './local-items-of';
 import { PINNED_SORT_BONUS } from './model-items.constants';
 import type { FillWorld } from '../../world/fill/fill-world.type';
 import type { ItemKey } from '../../world/item-ids';
@@ -67,6 +68,7 @@ const itemHalfOf = (input: ItemHalfInput): ItemHalf => {
     dungeonItems,
     classes: Object.fromEntries([...every].sort().map((item) => [item, classOf(item)])),
     forbidden: forbiddenOf(fillWorld, fillable, placeable),
+    localItems: localItemsOf(fillWorld, poolItems),
     fillerItem: commonestFiller(pool.filler),
   };
 };
