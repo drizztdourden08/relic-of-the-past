@@ -1,12 +1,12 @@
 /* @layer renderer-lib @kind logic */
-import type { MapMark } from '@app/compounds/HudMap';
+interface Spot { kind: string; x: number; y: number }
 
 const NEAR = 2;
 
-const onePerSpot = (marks: readonly MapMark[]): MapMark[] => marks.reduce<MapMark[]>((kept, mark) => {
-  const at = kept.findIndex(({ x, y }) => Math.abs(x - mark.x) <= NEAR && Math.abs(y - mark.y) <= NEAR);
-  if (at < 0) return [...kept, mark];
-  return kept[at]?.kind === 'door' ? kept.map((old, index) => (index === at ? mark : old)) : kept;
+const onePerSpot = <T extends Spot>(spots: readonly T[], weakest: T['kind']): T[] => spots.reduce<T[]>((kept, spot) => {
+  const at = kept.findIndex(({ x, y }) => Math.abs(x - spot.x) <= NEAR && Math.abs(y - spot.y) <= NEAR);
+  if (at < 0) return [...kept, spot];
+  return kept[at]?.kind === weakest ? kept.map((old, index) => (index === at ? spot : old)) : kept;
 }, []);
 
 export { onePerSpot };

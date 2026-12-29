@@ -18,6 +18,12 @@ interface HudMapSpec {
   mark: Paint;
   markEdge: Paint;
   hero: Paint;
+  grid?: Paint;
+  glow?: Paint;
+  door?: Paint;
+  key?: Paint;
+  bigKey?: Paint;
+  slat?: Paint;
 }
 
 type HudMapSignName =

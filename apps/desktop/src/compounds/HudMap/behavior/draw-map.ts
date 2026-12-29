@@ -1,8 +1,11 @@
 /* @layer renderer-hud @kind logic */
-import { CELL_PIXELS, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
+import { CELL_PIXELS, DOOR_CELLS, PAD_CELLS, SCREEN_CELLS, SIGN_BOX } from '../HudMap.constants';
+import { drawDoorway } from './draw-doorway';
+import { drawGrid } from './draw-grid';
 import { drawMark } from './draw-mark';
+import { drawSign } from './draw-sign';
 import { keptPiece } from './kept-piece';
-import { HERO_GLOW, HERO_PATH, MARK_PATHS, MARK_SIZES } from './mark-paths.constants';
+import { HERO_GLOW, HERO_PATH, MARK_SIZES } from './mark-paths.constants';
 import type { HudMapProps, MapPiece, MapPose, MapSight } from '../HudMap.type';
 
 type Drawing = Pick<HudMapProps, 'view' | 'look' | 'sign'> & {
@@ -29,8 +32,17 @@ const drawPieces = (drawing: Drawing): void => {
   ctx.translate(-sight.x, -sight.y);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
+  if (look.grid !== null && view.box) drawGrid(ctx, view.box, sight, look.grid);
   pieces.forEach(({ piece, art }) => { if (art.edge) place(art.edge, piece); });
   pieces.forEach(({ piece, art }) => place(art.floor, piece));
+  view.doors.forEach((doorway) => {
+    ctx.save();
+    ctx.translate(doorway.x, doorway.y);
+    if (doorway.along === 'y') ctx.rotate(Math.PI / 2);
+    ctx.scale(DOOR_CELLS, DOOR_CELLS);
+    drawDoorway(ctx, doorway, look);
+    ctx.restore();
+  });
   ctx.restore();
 };
 
@@ -65,7 +77,7 @@ const drawMap = (drawing: Drawing, pose: MapPose | null): void => {
   ctx.translate(size.w / 2, size.h / 2);
   drawPieces(drawing);
   view.marks.forEach((mark) => atPoint(drawing, mark, (sign / SIGN_BOX) * (MARK_SIZES[mark.kind] ?? 1), () => {
-    drawMark(ctx, MARK_PATHS[mark.kind], { mark: look.mark, edge: look.markEdge });
+    drawSign(ctx, mark.kind, look, sign / SIGN_BOX);
   }));
   if (pose) drawHero(drawing, pose);
 };

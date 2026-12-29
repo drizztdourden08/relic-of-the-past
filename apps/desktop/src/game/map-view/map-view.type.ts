@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { DungeonMap, DungeonMapKey, InteriorMaps, MapItems, MapSave, WorldMap, WorldMapKey } from '@rotp/game-data';
+import type { MapDoorway, MapMark, MapPiece } from '@app/compounds/HudMap';
 
 type MapPlace =
   | { kind: 'dungeon'; key: DungeonMapKey; room: number }
@@ -17,6 +18,8 @@ interface MapFacts { save: MapSave; itemsOf: (palaceIndex: number) => MapItems }
 
 interface MapScene { place: MapPlace; file: MapFile; facts: MapFacts; signs: ReadonlySet<MapSignGroup> }
 
+interface MapAround { pieces: MapPiece[]; marks: MapMark[]; doors: MapDoorway[] }
+
 interface CellPoint { x: number; y: number }
 
-export type { CellPoint, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup };
+export type { CellPoint, MapAround, MapFacts, MapFile, MapPlace, MapScene, MapSignGroup };

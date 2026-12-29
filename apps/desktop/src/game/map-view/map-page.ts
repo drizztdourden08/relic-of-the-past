@@ -2,7 +2,7 @@
 import type { HudMenuEntry } from '@rotp/hud';
 import type { MapPose } from '@app/compounds/HudMap';
 import { chestCount } from './chest-count';
-import { floorMarks } from './floor-marks';
+import { floorDoors, floorMarks } from './floor-marks';
 import { pageCamera } from './page-camera';
 import { poseOf } from './pose-of';
 import { roomEntry } from './room-entry';
@@ -30,7 +30,7 @@ const mapPage = ({ plan, floors, place, wish, words, mapNow }: PageInput): MapPa
     texts: { floor_name: map.floors[floor] ?? '', dungeon_name: words.dungeonName },
     view: {
       pieces: rooms.map(({ id, view, corner }) => ({ key: `${map.key}:${id}`, ...corner, rows: view.rows, focus: id === wish.room })),
-      marks: floorMarks(plan, place), pose: heroPose, box, camera,
+      marks: floorMarks(plan), doors: floorDoors(plan, place), pose: heroPose, box, camera,
     },
   };
 };

@@ -38,6 +38,12 @@ const MAP_PART: Pick<HudElementTable, 'map' | 'map-sign'> = {
         type: 'paint', group: 'content', required: true, default: '#0c130f', label: { key: 'hud:schema.map.mark-edge' },
       },
       hero: { type: 'paint', group: 'content', required: true, default: '#ffe03a', label: { key: 'hud:schema.map.hero' } },
+      grid: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.grid' }, note: { key: 'hud:schema.map.grid.note' } },
+      glow: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.glow' } },
+      door: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.door' } },
+      key: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.key' } },
+      bigKey: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.big-key' } },
+      slat: { type: 'paint', group: 'content', label: { key: 'hud:schema.map.slat' } },
     },
   },
   'map-sign': {
