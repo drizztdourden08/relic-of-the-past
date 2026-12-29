@@ -18,7 +18,7 @@ const clearOfTouch = (bands: readonly (readonly PlacedNode[])[], pad: HudTouchPa
     if (!box) return [...band];
     const place = bandPlace(box, pad, taken);
     taken.push(place);
-    return moveNodes(band, { from: box, to: place.rect, by: pad.zoom });
+    return moveNodes(band, { from: box, to: place.rect, by: place.rect.w / box.w });
   });
 };
 
