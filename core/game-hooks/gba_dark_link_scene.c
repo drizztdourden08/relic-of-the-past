@@ -3,6 +3,7 @@
 
 #include "src/ancilla.h"
 #include "src/dungeon.h"
+#include "src/misc.h"
 
 /**
  * The four swords after the last of the four is beaten: the cartridge's routine at 0x08124D04,
@@ -117,8 +118,12 @@ static void Flash(int k) {
     GbaDarkLink_Whiten(frames < kFlashHalf ? frames : kFlashEnd - frames);
   if (frames == kFlashHalf)
     link_force_hold_sword_up = 1;
-  if (frames == kEndingMusicAt && GbaAlttp_Ending_PlaysAfterWin())
+  if (frames == kEndingMusicAt && GbaAlttp_Ending_PlaysAfterWin()) {
+    /* The ending's songs are a bank of their own. The Triforce room loads it on the usual way there;
+       with the dungeon's songs the ending would fall silent after half a minute. */
+    LoadCreditsSongs();
     music_control = kMusic_Ending;
+  }
   if (frames <= kSceneEnd)
     return;
   if (!GbaAlttp_Ending_PlaysAfterWin()) {
