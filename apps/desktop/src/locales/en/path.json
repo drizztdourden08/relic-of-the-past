@@ -27,6 +27,8 @@
   "news.not-yet": "You cannot get there yet.",
   "news.money": "You need more Rupees to get there.",
   "news.key": "You need a key first.",
+  "news.small-key": "A small key is missing on this way: {place}.",
+  "news.big-key": "The big key is missing on this way: {place}.",
   "news.work": "The way is closed here. It can be opened.",
   "news.work-ahead": "The way is closed further on. It can be opened.",
   "price": "{price} Rupees",

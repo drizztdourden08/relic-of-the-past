@@ -7,6 +7,7 @@ import { LEAST_CELLS, NO_PALACE } from './path-guide.constants';
 import type { PathOrder } from './path-guide.type';
 import { possessionsNow } from './possessions-now';
 import type { StandReading } from './read-stand.type';
+import { seenRooms } from './seen-rooms';
 
 const houseOf = (core: EmscriptenModule, { isIndoors, palaceIndex }: GameUIState['map']): Pick<PathOrder, 'cameFrom'> & { palace: number | null } => {
   if (!isIndoors) return { cameFrom: null, palace: null };
@@ -23,7 +24,8 @@ const readStand = (core: EmscriptenModule): StandReading | null => {
   const { cameFrom, palace } = houseOf(core, map);
   const index = map.isIndoors ? map.roomIndex : map.overworldAreaIndex;
   const spot = { floor: here.floor, row: here.row, column: here.col };
-  return { field, order: { stand: { isIndoors: map.isIndoors, index, spot }, cameFrom, has: possessionsNow(save, palace) } };
+  const stand = { isIndoors: map.isIndoors, index, spot };
+  return { field, order: { stand, cameFrom, seenRooms: seenRooms(save), has: possessionsNow(save, palace) } };
 };
 
 export { readStand };

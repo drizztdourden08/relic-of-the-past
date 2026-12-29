@@ -2,10 +2,15 @@
 import type { PathNews } from '@app/stores/path-guide-store';
 import type { PathLeg } from './path-guide.type';
 
-const newsOf = ({ hiddenAt, workAt, hasWork }: PathLeg, stopsAtHidden: boolean): PathNews => {
+const closedNews = ({ workAt, lock }: PathLeg): PathNews => {
+  if (lock) return lock.isBig ? 'big-key' : 'small-key';
+  return workAt === null ? 'work-ahead' : 'work';
+};
+
+const newsOf = (leg: PathLeg, stopsAtHidden: boolean): PathNews => {
+  const { hiddenAt, workAt, hasWork } = leg;
   if (stopsAtHidden && hiddenAt !== null && hiddenAt <= (workAt ?? hiddenAt)) return 'hidden';
-  if (workAt !== null) return 'work';
-  return hasWork ? 'work-ahead' : 'shown';
+  return hasWork ? closedNews(leg) : 'shown';
 };
 
 export { newsOf };

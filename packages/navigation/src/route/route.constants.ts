@@ -41,6 +41,7 @@ const ITEM_NEEDS: Readonly<Record<string, Requirement>> = {
 
 const HANDS = 'hands';
 const DEED = 'deed';
+const GUESS = 'guess';
 const ALONE = 'alone';
 
 const NEED_PREFIX = {
@@ -62,9 +63,10 @@ const RABBIT_PREFIXES: readonly string[] = [
 const SMALL_KEY = 'small-key';
 const BIG_KEY = 'big-key';
 const BOMBABLE = 'bombable';
+const ONE_SIDED = 'one-sided';
 
 const NEED_COST: Readonly<Record<string, number>> = {
-  'hands': 6, 'rock': 8, 'dark-rock': 10, 'peg': 6, 'bombs': 20, 'boots': 10, 'bombs-or-boots': 10, 'book': 30, 'deed': 120, 'hookshot': 6,
+  'hands': 6, 'rock': 8, 'dark-rock': 10, 'peg': 6, 'bombs': 20, 'boots': 10, 'bombs-or-boots': 10, 'book': 30, 'deed': 120, 'guess': 120, 'hookshot': 6,
 };
 const EVENT_COST = 12;
 const DOOR_COST = 12;
@@ -82,6 +84,6 @@ const NOT_REACHED = 0xffffffff;
 const BOMBED_FLOOR = 'bombs';
 
 export {
-  ALONE, BIG_KEY, BOMBABLE, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
-  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, RABBIT_PREFIXES, SMALL_KEY,
+  ALONE, BIG_KEY, BOMBABLE, BOMBED_FLOOR, BY_FLUTE, BY_MIRROR, DEED, DOOR_COST, EVENT_COST, FLOOR_GAP, FLUTE_COST, GUESS, HANDS, ITEM, ITEM_NEEDS, KEY_COST, MIRROR_COST,
+  NEAR_STEPS, NEED_COST, NEED_PREFIX, NOT_REACHED, ONE_SIDED, RABBIT_PREFIXES, SMALL_KEY,
 };

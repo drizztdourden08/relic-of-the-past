@@ -7298,6 +7298,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'path:news.not-yet': Record<never, never>;
     'path:news.money': Record<never, never>;
     'path:news.key': Record<never, never>;
+    'path:news.small-key': { place: string | number };
+    'path:news.big-key': { place: string | number };
     'path:news.work': Record<never, never>;
     'path:news.work-ahead': Record<never, never>;
     'path:price': { price: string | number };

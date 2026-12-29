@@ -31,5 +31,7 @@
   "price": "{price} rubis",
   "news.key": "Il te faut d'abord une clé.",
   "news.work": "Le chemin est fermé ici. On peut l'ouvrir.",
-  "news.work-ahead": "Le chemin est fermé plus loin. On peut l'ouvrir."
+  "news.work-ahead": "Le chemin est fermé plus loin. On peut l'ouvrir.",
+  "news.small-key": "Il manque une petite clé sur ce chemin : {place}.",
+  "news.big-key": "Il manque la grande clé sur ce chemin : {place}."
 }

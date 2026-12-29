@@ -31,5 +31,7 @@
   "price": "{price} rupias",
   "news.key": "Primero necesitas una llave.",
   "news.work": "El camino está cerrado aquí. Se puede abrir.",
-  "news.work-ahead": "El camino está cerrado más adelante. Se puede abrir."
+  "news.work-ahead": "El camino está cerrado más adelante. Se puede abrir.",
+  "news.small-key": "Falta una llave pequeña en este camino: {place}.",
+  "news.big-key": "Falta la llave grande en este camino: {place}."
 }

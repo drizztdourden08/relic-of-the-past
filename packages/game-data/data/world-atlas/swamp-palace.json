@@ -123,10 +123,10 @@
    "asks": [["door:40:0:10:small-key",[335,399]]],
    "ways": [
     {"kind":"door","from":3871,"walk":1,"to":"overworld:123","land":1967,"cost":12,"entrance":37},
-    {"kind":"door","from":335,"walk":0,"to":"room:56","land":464,"cost":12,"needs":["deed"]},
+    {"kind":"door","from":335,"walk":0,"to":"room:56","land":464,"cost":12,"needs":["guess"]},
     {"kind":"door","from":335,"walk":0,"to":"room:56","land":527,"cost":40,"needs":["door:40:0:10:small-key"]},
-    {"kind":"edge","from":6610,"walk":0,"to":"room:40","land":2450,"cost":1,"needs":["deed"]},
-    {"kind":"edge","from":2450,"walk":0,"to":"room:40","land":6610,"cost":1,"needs":["deed"]}
+    {"kind":"edge","from":6610,"walk":0,"to":"room:40","land":2450,"cost":1,"needs":["guess"]},
+    {"kind":"edge","from":2450,"walk":0,"to":"room:40","land":6610,"cost":1,"needs":["guess"]}
    ]
   },
   "room:56": {
@@ -332,13 +332,13 @@
     {"kind":"door","from":2319,"walk":0,"to":"room:55","land":1807,"cost":10,"needs":["door:55:2:10:small-key"]},
     {"kind":"door","from":1081,"walk":3,"to":"room:56","land":1029,"cost":22,"needs":["door:55:1:10:bombable"]},
     {"kind":"door","from":3131,"walk":3,"to":"room:56","land":3075,"cost":18,"needs":["door:55:3:10:small-key"]},
-    {"kind":"door","from":1026,"walk":2,"to":"room:54","land":1081,"cost":12,"needs":["deed"]},
+    {"kind":"door","from":1026,"walk":2,"to":"room:54","land":1081,"cost":12,"needs":["guess"]},
     {"kind":"door","from":2383,"walk":0,"to":"room:55","land":1807,"cost":16,"needs":["door:55:2:10:small-key"]},
     {"kind":"door","from":3075,"walk":2,"to":"room:54","land":3131,"cost":18},
-    {"kind":"edge","from":6989,"walk":0,"to":"room:55","land":2829,"cost":1,"needs":["deed"]},
-    {"kind":"edge","from":2829,"walk":0,"to":"room:55","land":6989,"cost":1,"needs":["deed"]},
-    {"kind":"edge","from":6996,"walk":0,"to":"room:55","land":2836,"cost":1,"needs":["deed"]},
-    {"kind":"edge","from":2836,"walk":0,"to":"room:55","land":6996,"cost":1,"needs":["deed"]}
+    {"kind":"edge","from":6989,"walk":0,"to":"room:55","land":2829,"cost":1,"needs":["guess"]},
+    {"kind":"edge","from":2829,"walk":0,"to":"room:55","land":6989,"cost":1,"needs":["guess"]},
+    {"kind":"edge","from":6996,"walk":0,"to":"room:55","land":2836,"cost":1,"needs":["guess"]},
+    {"kind":"edge","from":2836,"walk":0,"to":"room:55","land":6996,"cost":1,"needs":["guess"]}
    ]
   },
   "room:54": {
@@ -416,7 +416,7 @@
    "asks": [["door:54:0:10:bombable",[953,1017,1081,1082,1083,1084,1145]],["door:54:1:10:small-key",[287,351,415]],["door:54:2:10:small-key",[1025,1026,1027,1028]]],
    "ways": [
     {"kind":"door","from":1081,"walk":3,"to":"room:55","land":1029,"cost":22,"needs":["door:54:0:10:bombable"]},
-    {"kind":"door","from":287,"walk":0,"to":"room:38","land":3871,"cost":12,"needs":["deed"]},
+    {"kind":"door","from":287,"walk":0,"to":"room:38","land":3871,"cost":12,"needs":["guess"]},
     {"kind":"door","from":1093,"walk":2,"to":"room:53","land":1083,"cost":21,"needs":["door:54:2:10:small-key"]},
     {"kind":"door","from":3013,"walk":2,"to":"room:53","land":3131,"cost":21},
     {"kind":"door","from":3065,"walk":3,"to":"room:55","land":3075,"cost":22},
@@ -431,8 +431,8 @@
     {"kind":"hookshot","from":2017,"walk":3,"to":"room:54","land":2029,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1633,"walk":0,"to":"room:54","land":865,"cost":14,"needs":["hookshot"]},
     {"kind":"hookshot","from":1631,"walk":0,"to":"room:54","land":863,"cost":14,"needs":["hookshot"]},
-    {"kind":"edge","from":688,"walk":0,"to":"room:54","land":694,"cost":6,"needs":["deed"]},
-    {"kind":"edge","from":694,"walk":0,"to":"room:54","land":688,"cost":6,"needs":["deed"]}
+    {"kind":"edge","from":688,"walk":0,"to":"room:54","land":694,"cost":6,"needs":["guess"]},
+    {"kind":"edge","from":694,"walk":0,"to":"room:54","land":688,"cost":6,"needs":["guess"]}
    ]
   },
   "room:38": {
@@ -825,10 +825,10 @@
     {"kind":"door","from":1083,"walk":3,"to":"room:54","land":1027,"cost":18,"needs":["door:53:0:10:small-key"]},
     {"kind":"door","from":2415,"walk":0,"to":"room:53","land":1839,"cost":16},
     {"kind":"door","from":3065,"walk":3,"to":"room:54","land":3075,"cost":22},
-    {"kind":"door","from":1026,"walk":2,"to":"room:52","land":1083,"cost":12,"needs":["deed"]},
+    {"kind":"door","from":1026,"walk":2,"to":"room:52","land":1083,"cost":12,"needs":["guess"]},
     {"kind":"door","from":3075,"walk":2,"to":"room:52","land":3131,"cost":18},
-    {"kind":"edge","from":7502,"walk":0,"to":"room:53","land":3470,"cost":1,"needs":["deed"]},
-    {"kind":"edge","from":3470,"walk":0,"to":"room:53","land":7502,"cost":1,"needs":["deed"]}
+    {"kind":"edge","from":7502,"walk":0,"to":"room:53","land":3470,"cost":1,"needs":["guess"]},
+    {"kind":"edge","from":3470,"walk":0,"to":"room:53","land":7502,"cost":1,"needs":["guess"]}
    ]
   },
   "room:70": {
@@ -1015,7 +1015,7 @@
    "ways": [
     {"kind":"stairs","from":431,"walk":0,"to":"room:102","land":559,"cost":43},
     {"kind":"door","from":2415,"walk":0,"to":"room:22","land":1839,"cost":18},
-    {"kind":"door","from":682,"walk":0,"to":"room:6","land":3663,"cost":12,"needs":["deed"]}
+    {"kind":"door","from":682,"walk":0,"to":"room:6","land":3663,"cost":12,"needs":["guess"]}
    ]
   },
   "room:52": {

@@ -2,7 +2,7 @@
 import type { AtlasCheckRecord } from '@rotp/game-data/world-atlas';
 import type { PathHidden } from '@rotp/features';
 import type { RibbonMesh, RibbonPoint, RibbonWhirl, ViewportInfo } from '@rotp/game-core';
-import type { AtlasGraph, Possessions } from '@rotp/navigation';
+import type { AtlasGraph, Possessions, RouteLock } from '@rotp/navigation';
 
 interface PathAsk {
   target: string;
@@ -25,6 +25,7 @@ interface PathOrder {
   target: string;
   stand: PathStand;
   cameFrom: number | null;
+  seenRooms: readonly number[];
   has: Omit<Possessions, 'cameFrom'>;
 }
 
@@ -40,6 +41,7 @@ interface PathLeg {
   hiddenAt: number | null;
   workAt: number | null;
   hasWork: boolean;
+  lock: RouteLock | null;
   jumps: readonly number[];
   end: PathEnd;
   walk: number | null;

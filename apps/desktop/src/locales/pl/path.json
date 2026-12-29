@@ -31,5 +31,7 @@
   "price": "{price} rupii",
   "news.key": "Najpierw potrzebujesz klucza.",
   "news.work": "Droga jest tu zamknięta. Można ją otworzyć.",
-  "news.work-ahead": "Droga jest zamknięta dalej. Można ją otworzyć."
+  "news.work-ahead": "Droga jest zamknięta dalej. Można ją otworzyć.",
+  "news.small-key": "Na tej drodze brakuje małego klucza: {place}.",
+  "news.big-key": "Na tej drodze brakuje dużego klucza: {place}."
 }

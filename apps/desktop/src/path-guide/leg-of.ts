@@ -24,6 +24,7 @@ const legOf = (graph: AtlasGraph, { legs }: Route, has: Possessions): PathLeg | 
     ...legMarks(graph, leg, has),
     workAt: null,
     hasWork: false,
+    lock: null,
     jumps: leg.jumps,
     end: endOf(leg),
     walk: leg.exit?.way?.walk ?? null,

@@ -1,17 +1,22 @@
 /* @layer renderer-stores @kind types */
-type PathNews = 'none' | 'looking' | 'shown' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'money' | 'not-yet' | 'unknown';
+type PathNews =
+  | 'none' | 'looking' | 'shown' | 'hidden' | 'work' | 'work-ahead' | 'key' | 'small-key' | 'big-key' | 'money' | 'not-yet' | 'unknown';
 
-interface PathGuideShown {
+interface PathNewsFacts {
+  screens: number;
+  palace: number | null;
+}
+
+interface PathGuideShown extends PathNewsFacts {
   target: string | null;
   news: PathNews;
-  screens: number;
 }
 
 interface PathGuideState extends PathGuideShown {
   asked: number;
   ask: (target: string, isOpen: boolean) => void;
-  tell: (news: PathNews, screens?: number) => void;
+  tell: (news: PathNews, facts?: PathNewsFacts) => void;
   drop: () => void;
 }
 
-export type { PathGuideShown, PathGuideState, PathNews };
+export type { PathGuideShown, PathGuideState, PathNews, PathNewsFacts };

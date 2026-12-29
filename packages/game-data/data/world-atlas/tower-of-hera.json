@@ -80,7 +80,7 @@
     {"kind":"stairs","from":6865,"walk":0,"to":"room:135","land":2705,"cost":41},
     {"kind":"stairs","from":6893,"walk":0,"to":"room:49","land":2669,"cost":40},
     {"kind":"door","from":4623,"walk":0,"to":"room:135","land":527,"cost":40,"needs":["door:119:0:20:small-key"]},
-    {"kind":"door","from":5013,"walk":0,"to":"room:167","land":725,"cost":12,"needs":["deed"]}
+    {"kind":"door","from":5013,"walk":0,"to":"room:167","land":725,"cost":12,"needs":["guess"]}
    ]
   },
   "room:135": {

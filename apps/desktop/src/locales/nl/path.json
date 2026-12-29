@@ -31,5 +31,7 @@
   "price": "{price} rupees",
   "news.key": "Je hebt eerst een sleutel nodig.",
   "news.work": "De weg is hier dicht. Hij kan open.",
-  "news.work-ahead": "De weg is verderop dicht. Hij kan open."
+  "news.work-ahead": "De weg is verderop dicht. Hij kan open.",
+  "news.small-key": "Op deze weg ontbreekt een kleine sleutel: {place}.",
+  "news.big-key": "Op deze weg ontbreekt de grote sleutel: {place}."
 }

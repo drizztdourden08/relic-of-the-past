@@ -2081,7 +2081,8 @@
     {"kind":"border","from":961,"walk":2,"to":"overworld:19","land":1020,"cost":12},
     {"kind":"border","from":1596,"walk":3,"to":"overworld:21","land":1538,"cost":12},
     {"kind":"entrance","from":867,"walk":0,"to":"room:283","land":3887,"cost":12,"entrance":82},
-    {"kind":"border","from":1020,"walk":3,"to":"overworld:21","land":962,"cost":12}
+    {"kind":"border","from":1020,"walk":3,"to":"overworld:21","land":962,"cost":12},
+    {"kind":"hole","from":1480,"walk":0,"to":"room:17","land":2354,"cost":40,"entrance":129}
    ]
   },
   "overworld:22": {

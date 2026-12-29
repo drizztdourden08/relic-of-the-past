@@ -31,5 +31,7 @@
   "price": "{price} rupier",
   "news.key": "Du behöver en nyckel först.",
   "news.work": "Vägen är stängd här. Den går att öppna.",
-  "news.work-ahead": "Vägen är stängd längre fram. Den går att öppna."
+  "news.work-ahead": "Vägen är stängd längre fram. Den går att öppna.",
+  "news.small-key": "En liten nyckel saknas på den här vägen: {place}.",
+  "news.big-key": "Den stora nyckeln saknas på den här vägen: {place}."
 }

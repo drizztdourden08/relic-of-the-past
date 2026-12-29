@@ -3,12 +3,12 @@ import { evaluateRequirement } from '@rotp/game-data';
 import { doorNeed } from './door-need';
 import { doorOpens } from './door-opens';
 import { PREFIXED_NEEDS } from './need-met.constants';
-import { ALONE, DEED, HANDS, ITEM_NEEDS } from './route.constants';
+import { ALONE, DEED, GUESS, HANDS, ITEM_NEEDS } from './route.constants';
 import type { Possessions } from './route.type';
 
 const plainMet = (need: string, has: Possessions): boolean => {
   if (need === '' || need === HANDS) return true;
-  if (need === DEED) return has.deeds === true;
+  if (need === DEED || need === GUESS) return has.deeds === true;
   if (need === ALONE) return !has.hasFollower;
   const asked = ITEM_NEEDS[need];
   return asked !== undefined && evaluateRequirement(asked, has.items, has.done);

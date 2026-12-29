@@ -34,7 +34,7 @@ const createPathGuide = (core: EmscriptenModule, setCover: (cover: RibbonCover |
       return;
     }
     const leg = withOpenWork(field, reply.leg);
-    store.getState().tell(newsOf(leg, stopsAtHidden), leg.screens);
+    store.getState().tell(newsOf(leg, stopsAtHidden), { screens: leg.screens, palace: leg.lock?.palace ?? null });
     drawing.show(leg, field.origin, stopsAtHidden);
   };
 
