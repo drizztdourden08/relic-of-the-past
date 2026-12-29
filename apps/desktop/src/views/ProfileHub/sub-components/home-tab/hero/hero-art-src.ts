@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind logic */
-import type { ProfileModeId } from '../../ModeBadge';
+import type { ProfileModeId } from '@app/profile-modes';
 import { HERO_FILES } from './hero-art-src.constants';
 
 const heroArtSrc = (mode: ProfileModeId): string | null => {

@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { Box, Button, Image, Text } from '@drizztdourden08/tessera/primitives';
 import { DateText } from '@drizztdourden08/tessera/composites';
-import type { HeroLastSave } from '../ProfileHero.type';
+import type { HeroLastSave } from './hero.type';
 import './HeroLastSaveTile.css';
 
 const HeroLastSaveTile = (props: { save: HeroLastSave }) => {

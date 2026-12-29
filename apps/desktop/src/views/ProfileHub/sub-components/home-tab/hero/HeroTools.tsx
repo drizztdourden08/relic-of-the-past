@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
 import { Button, Icon } from '@drizztdourden08/tessera/primitives';
-import type { HeroToolsProps } from '../ProfileHero.type';
+import type { HeroToolsProps } from './hero.type';
 
 const HeroTools = ({ canRevealFolder, onOpenFolder, onImportSram }: HeroToolsProps) => {
   const t = useT();

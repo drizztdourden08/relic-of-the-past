@@ -1,7 +1,7 @@
-/* @layer renderer-components @kind constants */
+/* @layer renderer-app @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Message } from '@drizztdourden08/brock-core/i18n';
-import type { ProfileModeId } from './ModeBadge.type';
+import type { ProfileModeId } from './profile-mode-id.type';
 
 const MODE_BADGE_MESSAGES: Record<ProfileModeId, Message> = {
   'vanilla': msg('compounds:mode-badge.vanilla'),
