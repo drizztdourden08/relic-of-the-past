@@ -75,7 +75,10 @@ static int SortPlayers(int *order) {
 }
 
 void GameHook_OtherPlayersHandOver(Ppu *ppu) {
-  enum { kFalling, kBefore, kAfter, kParts };
+  enum { kFalling,
+         kBefore,
+         kAfter,
+         kParts };
   if (!OtherPlayers_IsOpen()) return;
   OwnPlayer own = OtherPlayers_Own();
   int order[kOtherPlayers_Max];
@@ -87,7 +90,8 @@ void GameHook_OtherPlayersHandOver(Ppu *ppu) {
     int from = OtherLine_Count();
     for (int i = 0; i < count; i++) {
       const PlayerPose *pose = &s_players[order[i]].pose;
-      int mine = pose->flags & kPoseFlag_InFront ? kFalling : Nearer(pose, own.floor, own.y) > 0 ? kBefore : kAfter;
+      int mine = pose->flags & kPoseFlag_InFront ? kFalling : Nearer(pose, own.floor, own.y) > 0 ? kBefore
+                                                                                                 : kAfter;
       if (mine == part) AddSprites(ppu, order[i], &own);
     }
     OtherLine_Range(at[part], from, OtherLine_Count());

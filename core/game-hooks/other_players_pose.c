@@ -56,7 +56,9 @@ static void ReadOutfit(void) {
     if (!WearsOutfit(row, colors)) continue;
     uint16 hand = row[kGlovesColorIndex];
     s_outfit = (uint8)outfit;
-    s_gloves = hand == colors[kGlovesColorIndex] ? 0 : hand == kGlovesColor[0] ? 1 : hand == kGlovesColor[1] ? 2 : 0;
+    s_gloves = hand == colors[kGlovesColorIndex] ? 0 : hand == kGlovesColor[0] ? 1
+                                                   : hand == kGlovesColor[1]   ? 2
+                                                                               : 0;
     return;
   }
 }

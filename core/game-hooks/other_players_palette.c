@@ -44,7 +44,8 @@ static void GearColors(const PlayerPose *pose, int row, uint16 *colors) {
 
 const uint16 *OtherPalette_Row(const Ppu *ppu, int player, const PlayerPose *pose, int row) {
   bool swapped = (pose->flags & kPoseFlag_Swapped) != 0;
-  int kind = row == (swapped ? 0 : 7) ? 0 : row == (swapped ? 3 : 5) ? 1 : -1;
+  int kind = row == (swapped ? 0 : 7) ? 0 : row == (swapped ? 3 : 5) ? 1
+                                                                     : -1;
   if (kind == 1 && (pose->flags & kPoseFlag_BareGear)) kind = -1;
   if (kind < 0) return &ppu->cgram[0x80 + row * kRowColors];
   uint16 *shown = s_rows[player][kind];
