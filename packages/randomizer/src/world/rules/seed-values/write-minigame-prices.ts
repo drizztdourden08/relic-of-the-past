@@ -8,9 +8,10 @@ import type { World } from '../../world.type';
 import type { SeedTable } from '../rules.type';
 
 const writeMinigamePrices = (world: World, table: SeedTable): void => {
-  const { prices } = world.options.minigames ?? minigameWorldOf('');
+  const { prices, opens } = world.options.minigames ?? minigameWorldOf('');
   for (const game of MINIGAME_IDS) {
     for (const slot of PRICE_SLOTS) writePrice(table, seedKey.minigamePrice(game, slot), entryOf(prices, game)[slot]);
+    if (game === 'grove-ball' || game === 'grove-pots') table.set(seedKey.minigameOpens(game), opens[game] ?? 'start');
   }
 };
 

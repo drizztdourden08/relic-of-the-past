@@ -22,6 +22,7 @@ const SETTING_RACE_GROUPS = {
   bugFixToggles: 'gameplay',
   archeryNeedsBow: 'gameplay',
   wallmastersStayDefeated: 'gameplay',
+  groveGames: 'gameplay',
   walkSpeed: 'gameplay',
   flyingTilesMode: 'gameplay',
   flyingTileDesign: 'gameplay',

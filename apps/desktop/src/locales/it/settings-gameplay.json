@@ -193,5 +193,8 @@
   "dialog-speed.instant": "Istantaneo",
   "dialog-speed.original": "Originale",
   "names-in-trackers.label": "Pacchetti di nomi nei tracker",
-  "names-in-trackers.description": "I tracker, le notifiche e il menu di pausa mostrano i nomi dei pacchetti di nomi di questo profilo, quando esiste un nome nella lingua dell'app. Disattivato mostra i nomi abituali."
+  "names-in-trackers.description": "I tracker, le notifiche e il menu di pausa mostrano i nomi dei pacchetti di nomi di questo profilo, quando esiste un nome nella lingua dell'app. Disattivato mostra i nomi abituali.",
+  "section.extra-games.title": "Nuovi giochi",
+  "grove-games.label": "Giochi nella radura",
+  "grove-games.description": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer."
 }

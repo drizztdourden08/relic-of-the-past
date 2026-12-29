@@ -14,6 +14,7 @@
   "include": [
     "apps/desktop/src/**/*",
     "apps/desktop/electron/**/*",
+    "apps/desktop/.brock/*.ts",
     "packages/*/src/**/*"
   ],
   "exclude": [

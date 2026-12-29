@@ -235,5 +235,6 @@
   "setting.minimapStrength": "karta, översikt, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "karta, översikt, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "karta, översikt, Minimap, map turn rotate north",
-  "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale"
+  "setting.hudButtonSize": "knappar, storlek, stor, liten, button size scale",
+  "setting.groveGames": "glänta, dunge, spel, minispel, boll, krukor, flöjtpojke, pappa, översittare, vän, rupier, nytt, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

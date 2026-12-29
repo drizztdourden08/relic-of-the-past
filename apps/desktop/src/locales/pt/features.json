@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Rótulos de mapas",
   "feature.langMapLabels.message": "Rótulos do mapa da masmorra e dos andares no idioma. Desativado mostra os gráficos dos EUA.",
   "feature.langEndingCredits.label": "Final e créditos",
-  "feature.langEndingCredits.message": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA."
+  "feature.langEndingCredits.message": "Legendas do final e créditos no idioma. Desativado mostra os gráficos dos EUA.",
+  "feature.groveGames.label": "Jogos na clareira",
+  "feature.groveGames.message": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo das Trevas. Em uma seed, as opções do randomizer decidem."
 }

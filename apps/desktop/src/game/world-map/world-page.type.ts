@@ -6,6 +6,6 @@ import type { HudWorldView } from '@app/compounds/HudWorldMap';
 
 interface WorldPage { numbers: HudMenuData['numbers']; view: HudWorldView }
 
-interface WorldNumbersInput { save: MapSave; here: WorldMapSide; side: WorldMapSide; zoom: number; hasCursor: boolean }
+interface WorldNumbersInput { save: MapSave; here: WorldMapSide; side: WorldMapSide; zoom: number; hasCursor: boolean; isBirdAsked: boolean }
 
 export type { WorldNumbersInput, WorldPage };

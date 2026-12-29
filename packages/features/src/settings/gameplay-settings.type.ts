@@ -23,6 +23,7 @@ interface GameplaySettings {
   archeryNeedsBow: boolean;
   extraDungeon: boolean;
   wallmastersStayDefeated: boolean;
+  groveGames: boolean;
   walkSpeed: number;
   itemSwitchLR: boolean;
   itemSwitchLRLimit: boolean;

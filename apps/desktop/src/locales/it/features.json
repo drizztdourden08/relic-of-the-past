@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Etichette delle mappe",
   "feature.langMapLabels.message": "Etichette della mappa del dungeon e dei piani nella lingua. Se disattivato, mostra la grafica US.",
   "feature.langEndingCredits.label": "Finale e titoli di coda",
-  "feature.langEndingCredits.message": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US."
+  "feature.langEndingCredits.message": "Didascalie del finale e titoli di coda nella lingua. Se disattivato, mostra la grafica US.",
+  "feature.groveGames.label": "Giochi nella radura",
+  "feature.groveGames.message": "Due nuovi giochi dove sedeva il ragazzo del flauto, quando il flauto si è risvegliato: suo padre ha una palla per te nel Mondo della Luce, e il bullo nasconde il suo amico nel Mondo Oscuro. In un seed decidono le opzioni del randomizer."
 }

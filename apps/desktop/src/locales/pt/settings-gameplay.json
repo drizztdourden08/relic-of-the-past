@@ -193,5 +193,8 @@
   "dialog-speed.instant": "Instantâneo",
   "dialog-speed.original": "Original",
   "names-in-trackers.label": "Pacotes de nomes nos trackers",
-  "names-in-trackers.description": "Os trackers, as notificações e o menu de pausa mostram os nomes dos pacotes de nomes deste perfil, quando existe um nome no idioma da aplicação. Desligado mostra os nomes habituais."
+  "names-in-trackers.description": "Os trackers, as notificações e o menu de pausa mostram os nomes dos pacotes de nomes deste perfil, quando existe um nome no idioma da aplicação. Desligado mostra os nomes habituais.",
+  "section.extra-games.title": "Jogos novos",
+  "grove-games.label": "Jogos na clareira",
+  "grove-games.description": "Dois jogos novos onde o menino da flauta sentava, quando a flauta despertar: o pai dele tem uma bola para você no Mundo da Luz, e o valentão esconde o amigo no Mundo das Trevas. Em uma seed, as opções do randomizer decidem."
 }

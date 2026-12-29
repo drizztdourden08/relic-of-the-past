@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { useHudLayoutStore } from '@app/stores/hud-layout-store';
 import { menuShowsSnapshot } from './behavior/menu-shows-snapshot';
+import { useBirdPage } from './behavior/useBirdPage';
 import { useCoversTouch } from './behavior/useCoversTouch';
 import { useGameSnapshot } from './behavior/useGameSnapshot';
 import { useMapWanted } from './behavior/useMapWanted';
@@ -17,7 +18,8 @@ const LayoutMenuView = (props: LayoutMenuViewProps) => {
   const { menu } = props;
 
   const layoutId = useHudLayoutStore((s) => s.layout.id);
-  const open = useMenuOpen();
+  const isBirdAsked = useBirdPage(menu);
+  const open = useMenuOpen() || isBirdAsked;
   const relay = useMenuTaps(menu.roleButtons);
   const { drawn, session, style } = useMenuFade({ open, enter: menu.enter, exit: menu.exit });
   const hero = useMenuHero(drawn);

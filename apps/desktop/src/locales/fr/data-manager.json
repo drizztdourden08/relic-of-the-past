@@ -49,6 +49,7 @@
   "option-tabs.dungeon": "Donjon",
   "option-tabs.goal": "Objectif",
   "option-tabs.items": "Objets",
+  "option-tabs.minigames": "Mini-jeux",
   "option-tabs.panel": "options du randomizer",
   "option-tabs.pond": "Fontaines des fées",
   "option-tabs.pool": "Réserve d'objets",
@@ -492,7 +493,7 @@
   "package-names.need-names": "Ce jeu ne contient aucun nom.",
   "package-names.need-change": "Aucun nom de ce jeu n'a encore été changé. Changez-en un d'abord ou choisissez \"Tous les noms\".",
   "lobby.seats-free": "{free} places libres sur {total}",
+  "settings-sections.label.grove-games": "Jeux dans la clairière",
   "option-tabs.presets": "Préréglages",
-  "option-tabs.preset-start": "Les valeurs de départ de cette partie.",
-  "option-tabs.minigames": "Mini-jeux"
+  "option-tabs.preset-start": "Les valeurs de départ de cette partie."
 }
