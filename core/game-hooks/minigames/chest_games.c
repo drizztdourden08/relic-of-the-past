@@ -24,10 +24,10 @@ void WasmSetMinigameChests(int game, int chests) {
 
 static int GameHere(void) {
   switch (dungeon_room_index) {
-  case kRoom_Chest: return kMinigame_Chest;
-  case kRoom_Kakariko: return kMinigame_Kakariko;
-  case kRoom_LostWoods: return kMinigame_LostWoods;
-  default: return -1;
+    case kRoom_Chest: return kMinigame_Chest;
+    case kRoom_Kakariko: return kMinigame_Kakariko;
+    case kRoom_LostWoods: return kMinigame_LostWoods;
+    default: return -1;
   }
 }
 

@@ -61,8 +61,7 @@ void GameHook_MedallionEnds(uint8 medallion) {
     const MedallionGate *gate = &kGate[i];
     uint8 asks = MedallionGates_Asks(i);
     if ((asks == kGateAsks_Original ? gate->original : asks) != medallion) continue;
-    if (BYTE(overworld_screen_index) == gate->screen && !(save_ow_event_info[gate->screen] & kOpenedBit) &&
-        Ancilla_CheckForEntranceTrigger(gate->spot)) {
+    if (BYTE(overworld_screen_index) == gate->screen && !(save_ow_event_info[gate->screen] & kOpenedBit) && Ancilla_CheckForEntranceTrigger(gate->spot)) {
       trigger_special_entrance = gate->scene;
       subsubmodule_index = 0;
       BYTE(R16) = 0;

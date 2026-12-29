@@ -11,7 +11,8 @@
 #include "seed_tables.h"
 #include "minigame_prices.h"
 
-enum { kMaxPrices = 64, kPriceBytes = 8 };
+enum { kMaxPrices = 64,
+       kPriceBytes = 8 };
 
 typedef struct {
   PondDemand demand;

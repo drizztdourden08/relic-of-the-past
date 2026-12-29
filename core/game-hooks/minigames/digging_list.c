@@ -36,13 +36,19 @@ uint8 GameHook_DigSeconds(uint8 vendored) {
 
 bool GameHook_IsDugItem(int k) {
   return MinigameList_On(kMinigame_Digging) && !player_is_indoors && BYTE(overworld_screen_index) == kArea_Digging
-    && sprite_type[k] == kSprite_MainPrize && dug_result(k) != 0;
+      && sprite_type[k] == kSprite_MainPrize && dug_result(k) != 0;
 }
 
 // A pickup of the ground for a receive id, 0 when there is none.
 static uint8 GroundPickup(int result) {
   static const uint8 kPickups[][2] = {
-    {0x34, 0xd9}, {0x35, 0xda}, {0x36, 0xdb}, {0x27, 0xdc}, {0x42, 0xd8}, {0x45, 0xdf}, {0x44, 0xe2},
+    {0x34, 0xd9},
+    {0x35, 0xda},
+    {0x36, 0xdb},
+    {0x27, 0xdc},
+    {0x42, 0xd8},
+    {0x45, 0xdf},
+    {0x44, 0xe2},
   };
   for (int i = 0; i < countof(kPickups); i++)
     if (kPickups[i][0] == result) return kPickups[i][1];
