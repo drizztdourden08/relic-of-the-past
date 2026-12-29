@@ -11,5 +11,7 @@
   "join": "Partecipa",
   "game-first": "Avvia prima la partita. Poi potrai giocare qui con gli altri.",
   "locked": "La partita è in corso e ora non accetta nessuno. Riprova più tardi.",
-  "unsupported": "Questo server non gestisce ancora questo gioco."
+  "unsupported": "Questo server non gestisce ancora questo gioco.",
+  "server.example": "192.168.1.20:38290",
+  "young": "Nuovo e ancora giovane: se qualcosa va storto, esci dalla stanza e creane un'altra. Serve la stessa versione dell'app per tutti."
 }

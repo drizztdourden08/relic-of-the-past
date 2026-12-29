@@ -7437,6 +7437,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'play-lobby:game-first': Record<never, never>;
     'play-lobby:locked': Record<never, never>;
     'play-lobby:unsupported': Record<never, never>;
+    'play-lobby:server.example': Record<never, never>;
+    'play-lobby:young': Record<never, never>;
     'play-together:title': Record<never, never>;
     'play-together:note': Record<never, never>;
     'play-together:game-of': { name: string | number };

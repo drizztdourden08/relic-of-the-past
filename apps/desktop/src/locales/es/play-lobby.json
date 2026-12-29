@@ -11,5 +11,7 @@
   "join": "Unirse",
   "game-first": "Primero inicia tu partida. Después podrás jugar aquí con los demás.",
   "locked": "La partida está en marcha y no admite a nadie ahora. Prueba más tarde.",
-  "unsupported": "Este servidor aún no admite este juego."
+  "unsupported": "Este servidor aún no admite este juego.",
+  "server.example": "192.168.1.20:38290",
+  "young": "Nuevo y aún joven: si algo falla, sal de la sala y crea otra. Todos necesitan la misma versión de la app."
 }

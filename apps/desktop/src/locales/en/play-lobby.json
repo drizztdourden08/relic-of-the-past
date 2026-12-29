@@ -11,5 +11,7 @@
   "join": "Join",
   "game-first": "Start your game first. Then you can play with the others here.",
   "locked": "The game is running and takes nobody now. Try again later.",
-  "unsupported": "This server cannot host this game yet."
+  "unsupported": "This server cannot host this game yet.",
+  "server.example": "192.168.1.20:38290",
+  "young": "New and still young: if something goes wrong, leave the lobby and make a new one. Everybody needs the same version of the app."
 }
