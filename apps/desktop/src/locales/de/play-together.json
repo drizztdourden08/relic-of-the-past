@@ -1,0 +1,14 @@
+{
+  "title": "Zusammen spielen",
+  "note": "Du siehst die anderen in deinem Spiel. Der Gastgeber wählt, was ihr teilt.",
+  "game-of": "Spiel von {name}",
+  "players": "Spieler",
+  "share.label": "Was ihr teilt",
+  "share.everything": "Alles",
+  "share.items": "Gegenstände",
+  "share.see": "Nichts",
+  "share.everything.description": "Gegenstände, Herzen, Schlüssel, Türen, Geschichte und Rubine zählen für alle.",
+  "share.items.description": "Gegenstände und Herzen zählen für alle. Türen öffnet jeder selbst.",
+  "share.see.description": "Ihr seht euch nur.",
+  "other-world": "Die anderen spielen mit anderen Fundorten. Alle brauchen denselben Seed."
+}

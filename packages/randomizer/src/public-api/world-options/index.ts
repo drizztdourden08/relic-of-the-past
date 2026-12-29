@@ -56,6 +56,8 @@ export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export { KEY_SHOPS } from '../../world/universal-keys';
 export type { UniversalKeys } from '../../world/universal-keys';
 export type { SellerTermsView } from '../../world/sellers';
+export { isMajorForTellers, nativePriceOf, priceNow, shownItemIdOf } from '../../world/tellers';
+export type { SeedTellers, Teller, TellerChoice, TellerHelp, TellerOffer, TellerPrice, TellerStay } from '../../world/tellers';
 export type { MedallionAsked, MedallionPair } from '../../world/medallions';
 export { BUILT_IN_PRESETS, heldPresetValues } from '../../world/option-presets';
 export type { BuiltInPreset } from '../../world/option-presets';

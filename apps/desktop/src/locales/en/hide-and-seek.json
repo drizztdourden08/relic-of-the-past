@@ -1,9 +1,9 @@
 {
   "title": "Hide and seek",
   "open.note": "One player hides, the others seek with a picture that grows. Your rules count for all.",
-  "open.no-game": "Start your game first. Then you can play with the others here.",
-  "open.no-link": "Playing with others is not ready in this version yet.",
   "open.of": "Game of {name}",
+  "lobby.wait": "The host opens the next game.",
+  "lobby.again": "Play again",
   "tool.open": "Open the game",
   "tool.join": "Join",
   "tool.start": "Start",

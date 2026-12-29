@@ -15,6 +15,7 @@ interface Possessions {
   stage: number;
   rupees: number;
   hasFollower: boolean;
+  movesOrnament?: boolean;
   deeds?: boolean;
 }
 

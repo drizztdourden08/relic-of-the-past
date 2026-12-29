@@ -909,7 +909,7 @@ The light project. An object is a pattern of 8 px tiles, each named by a hash of
 
 ## packages/game-core/src/shadow-casting/
 
-The picture of the game is seen from the south, slanted: a point at height z over the ground point (x, y) is drawn at (x, y - z). `height-scene` turns the parts into two maps from that: `plan`, the height above every ground point, which casts the shadows, and `surface`, the height and direction of what each pixel of the picture shows. Ground levels are the exception: the game draws all sides of a cliff, so a level lifts the ground without moving it in the picture.
+The picture of the game is seen from the south, slanted: a point at height z over the ground point (x, y) is drawn at (x, y - z). `height-scene` turns the parts into two maps from that: `plan`, the height above every ground point, which casts the shadows, and `surface`, the height and direction of what each pixel of the picture shows. Ground levels are the exception: the game draws all sides of a cliff, so a level lifts the ground without moving it in the picture. An area whose ground has the level `sky` is a mountain in the clouds: every pixel in one of the project's `skyColors` takes no shadow and no shape, and the area has no water, because cloud edges carry the collision number of deep water.
 
 The sun and the lamps are baked once per scene and per sun into area sized textures, so a frame only reads them. The sun is nine rays over the sun's disc through `plan`; the angle of the highest thing on a ray decides, which makes a shadow softer with its distance. `SHADE_HEIGHT` keeps how high the shade reaches above each ground point, so a character is lit from the knees up when it stands at the edge of a shadow.
 

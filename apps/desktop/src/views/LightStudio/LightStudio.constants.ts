@@ -4,7 +4,8 @@ import type { GroundMode, StagePicture, StageTool } from '@app/stores/light-stag
 
 const STAGE_TOOLS: readonly StageTool[] = ['select', 'object', 'tiles', 'outline', 'ground', 'lamp'];
 const STAGE_PICTURES: readonly StagePicture[] = ['light', 'plain', 'height'];
-const GROUND_MODES: readonly GroundMode[] = ['brush', 'fill', 'slope', 'erase'];
+const GROUND_MODES: readonly GroundMode[] = ['brush', 'fill', 'slope', 'sky', 'erase'];
+const AREA_MODES: ReadonlySet<GroundMode> = new Set(['fill', 'sky']);
 const PART_SHAPES: readonly PartShape[] = ['block', 'roof', 'round', 'upright', 'flat'];
 const PART_OUTLINES: readonly PartOutline[] = ['pixels', 'box', 'oval'];
 const PART_MATERIALS: readonly PartMaterial[] = ['solid', 'leaves', 'water', 'glow'];
@@ -41,13 +42,13 @@ const COARSE = 8;
 
 const LABEL_ZOOM = 2.4;
 
-const GROUND_VALUES = { brush: 'level', fill: 'level', slope: null, erase: 'none' } as const;
+const GROUND_VALUES = { brush: 'level', fill: 'level', slope: null, sky: 'sky', erase: 'none' } as const;
 
 const SIDE_MARGIN = 8;
 const SIDE_SMALLEST = 32;
 
 export {
-  ARROWS, COARSE, DEGREE, DETAIL_PANEL_WIDTH, GROUND_MODES, GROUND_VALUES, HANDLE_PX, HIGHEST, HIGH_COLOR, LABEL_ZOOM, LAMP_PICK_PX,
+  AREA_MODES, ARROWS, COARSE, DEGREE, DETAIL_PANEL_WIDTH, GROUND_MODES, GROUND_VALUES, HANDLE_PX, HIGHEST, HIGH_COLOR, LABEL_ZOOM, LAMP_PICK_PX,
   LONGEST_FRONT, LONGEST_REACH, LOWEST, LOW_COLOR, MIDDLE_COLOR, MIN_SIDE, OBJECT_PANEL_WIDTH, PART_MATERIALS, PART_OUTLINES,
   PART_SHAPES, READ_EVERY_MS, SIDE_MARGIN, SIDE_SMALLEST, STAGE_PICTURES, STAGE_TOOLS, SUN_HIGHEST, SUN_LOWEST, SUN_MARGIN_PX,
   SUN_RADIUS_PX, TOOL_KEYS, ZOOM_MAX, ZOOM_MIN, ZOOM_RATE,

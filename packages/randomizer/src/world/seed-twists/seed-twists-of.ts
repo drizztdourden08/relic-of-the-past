@@ -9,31 +9,30 @@ import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import { sellerTermsOfSeed } from '../sellers';
 import { universalKeysOfSeed } from '../universal-keys';
-import { given } from './given';
 import { startOfGame } from '../start-of-game';
+import { tellersOfSeed } from '../tellers';
 import type { RandomizerOptionsSnapshot } from '../options.type';
 import type { SeedTwists } from './seed-twists.type';
 
+const isSet = ([, twist]: [string, unknown]): boolean => twist !== undefined;
+
 const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values']): SeedTwists => {
-  const fluteDigSpot = fluteDigSpotOfSeed(seed, values);
-  const groveGames = groveGamesOfSeed(seed, values);
   const minigames = minigameSettingsOf(values);
   const sellers = sellerTermsOfSeed(seed, values);
-  const bushes = bushesOfSeed(seed, values);
-  const universalKeys = universalKeysOfSeed(seed, values);
-  const flying = flyingOfSeed(seed, values);
-  return {
-    ...given('fluteDigSpot', fluteDigSpot),
-    ...(changesMinigames(minigames) ? { minigames } : {}),
-    ...(fourSwordPalaceOf(values) ? { fourSwordPalace: true } : {}),
-    ...given('groveGames', groveGames),
-    ...(hidesMedallionSigns(values) ? { hideMedallionSigns: true } : {}),
-    ...(startOfGame(values).openStart ? { openStart: true } : {}),
-    ...given('bushes', bushes),
-    ...given('universalKeys', universalKeys),
-    ...given('flying', flying),
-    ...(Object.keys(sellers).length > 0 ? { sellers } : {}),
+  const twists: { [K in keyof Required<SeedTwists>]: SeedTwists[K] | undefined } = {
+    fluteDigSpot: fluteDigSpotOfSeed(seed, values),
+    minigames: changesMinigames(minigames) ? minigames : undefined,
+    fourSwordPalace: fourSwordPalaceOf(values) || undefined,
+    groveGames: groveGamesOfSeed(seed, values),
+    hideMedallionSigns: hidesMedallionSigns(values) || undefined,
+    openStart: startOfGame(values).openStart || undefined,
+    bushes: bushesOfSeed(seed, values),
+    universalKeys: universalKeysOfSeed(seed, values),
+    flying: flyingOfSeed(seed, values),
+    sellers: Object.keys(sellers).length > 0 ? sellers : undefined,
+    tellers: tellersOfSeed(seed, values),
   };
+  return Object.fromEntries(Object.entries(twists).filter(isSet));
 };
 
 export { seedTwistsOf };

@@ -9,14 +9,17 @@ import { FADE_PER_MS, LONGEST_STEP_MS } from './live-scene.constants';
 import type { LiveFrame, LiveScene, LiveState, ShadowRenderer } from './live-scene.type';
 import { pickMood } from './pick-mood';
 
+const toward = (value: number, goal: number, step: number): number => (value < goal ? Math.min(goal, value + step) : Math.max(goal, value - step));
+
 const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
-  const state: LiveState = { strength: 0, mood: null, lastTime: 0 };
+  const state: LiveState = { strength: 0, clearness: 1, mood: null, lastTime: 0 };
   const places = createLivePlaces(renderer);
 
-  const fade = (isWanted: boolean, time: number): void => {
+  const fade = (isWanted: boolean, clearness: number, time: number): void => {
     const step = Math.min(LONGEST_STEP_MS, time - state.lastTime) * FADE_PER_MS;
     state.lastTime = time;
-    state.strength = Math.min(1, Math.max(0, state.strength + (isWanted ? step : -step)));
+    state.clearness = state.strength === 0 ? clearness : toward(state.clearness, clearness, step);
+    state.strength = toward(state.strength, isWanted ? 1 : 0, step);
   };
 
   const follow = ({ project, core, time }: LiveFrame): void => {
@@ -26,13 +29,14 @@ const createLiveScene = (renderer: ShadowRenderer): LiveScene => {
       places.clear();
     }
     if (isWanted) places.follow(project, core);
-    fade(isWanted && places.list().length > 0, time);
+    fade(isWanted && places.list().length > 0, core.isMisty ? project.mistStrength : 1, time);
   };
 
   const show = (mood: ShadowMood, { project, core, view, time }: LiveFrame): void => {
     state.mood = mood;
     renderer.render({
-      picture: view.picture, view: { width: view.width, height: view.height }, mask: core.mask, mood, time, strength: state.strength * project.strength,
+      picture: view.picture, view: { width: view.width, height: view.height }, drawnBox: view.drawnBox,
+      mask: core.mask, mood, time, strength: state.strength * state.clearness * project.strength,
       places: places.list().map(({ area, scene }) => {
         const home = areaHome(area);
         const corner = { left: view.left - home[0], top: view.top - home[1] };
