@@ -36,6 +36,13 @@ const INTERFACE_SUBMODULE_MODES: Record<number, UIMode> = {
   11: 'save_menu',
 };
 
+const SCENE_MODES: Readonly<Partial<Record<number, UIMode>>> = {
+  [MODULE.gameOver]: 'game_over',
+  [MODULE.saveAndQuit]: 'save_and_quit',
+  [MODULE.triforceRoom]: 'triforce_room',
+  [MODULE.credits]: 'credits',
+};
+
 const OVERWORLD_SPECIAL_AREA_SCREEN_MIN = 128;
 
 const COUNTDOWN_IDLE_BIT = 0x80;
@@ -128,6 +135,7 @@ export {
   LOADING_MODULES,
   INTERFACE_TEXT_SUBMODULE,
   INTERFACE_SUBMODULE_MODES,
+  SCENE_MODES,
   OVERWORLD_SPECIAL_AREA_SCREEN_MIN,
   COUNTDOWN_IDLE_BIT,
   SWORD_AT_THE_SMITHS,

@@ -8,14 +8,21 @@ const trimmed = (text: string, trimAt?: number): string => (
     : text
 );
 
+const naturalSplit = (title: string, splitAt: number): [string, string] | null => {
+  const [, head = '', rest = ''] = HEAD_AND_REST.exec(title) ?? [];
+  return rest && head.length <= splitAt ? [head, rest] : null;
+};
+
+const wordSplit = (title: string, splitAt: number): [string, string] | null => {
+  const cut = title.length > splitAt * WHOLE_UP_TO ? title.lastIndexOf(' ', splitAt) : 0;
+  return cut > 0 ? [title.slice(0, cut), title.slice(cut + 1)] : null;
+};
+
 const splitTitle = (values: HudNoticeValues, splitAt?: number): HudNoticeValues => {
   const { title, detail } = values;
   if (splitAt === undefined || detail || title.length <= splitAt) return values;
-  const [, head = '', rest = ''] = HEAD_AND_REST.exec(title) ?? [];
-  if (rest && head.length <= splitAt) return { ...values, title: head, detail: rest };
-  if (title.length <= splitAt * WHOLE_UP_TO) return values;
-  const cut = title.lastIndexOf(' ', splitAt);
-  return cut > 0 ? { ...values, title: title.slice(0, cut), detail: title.slice(cut + 1) } : values;
+  const parts = naturalSplit(title, splitAt) ?? wordSplit(title, splitAt);
+  return parts ? { ...values, title: parts[0], detail: parts[1] } : values;
 };
 
 const splitNotice = (values: HudNoticeValues, { splitAt, trimAt }: HudNotices): HudNoticeValues => {

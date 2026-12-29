@@ -5,6 +5,7 @@ import {
   LOADING_MODULES,
   MODULE,
   OVERWORLD_SPECIAL_AREA_SCREEN_MIN,
+  SCENE_MODES,
   TITLE_MODULES,
 } from './ui-bridge-parser.constants';
 
@@ -18,16 +19,8 @@ const deriveUIMode = (mainModule: number, subModule: number, overworldScreenInde
     }
     case MODULE.interface:
       return INTERFACE_SUBMODULE_MODES[subModule] ?? 'gameplay';
-    case MODULE.gameOver:
-      return 'game_over';
-    case MODULE.saveAndQuit:
-      return 'save_and_quit';
-    case MODULE.triforceRoom:
-      return 'triforce_room';
-    case MODULE.credits:
-      return 'credits';
     default:
-      return 'gameplay';
+      return SCENE_MODES[mainModule] ?? 'gameplay';
   }
 };
 

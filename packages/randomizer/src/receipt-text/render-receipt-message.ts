@@ -4,7 +4,24 @@ import { flavourKeyOf, giverFlavourOf } from './receipt-flavour';
 import { numberedItemLabel } from './numbered-item-label';
 import { renderDelivered, renderFoundItem, renderJunk, renderProgressive } from './receipt-templates';
 import type { ReceiptLine } from '@rotp/game-core';
+import type { ReceiptItemClass } from './receipt-item-class.type';
+import type { ReceiptVoice } from './receipt-voice';
 import type { ReceiptMessageParams } from './render-receipt-message.type';
+
+const plainLineOf = (itemClass: ReceiptItemClass, itemName: string, voice: ReceiptVoice | undefined): ReceiptLine | null => {
+  switch (itemClass.kind) {
+    case 'progressive':
+      return renderProgressive(itemClass.slot, voice);
+    case 'junk':
+    case 'money':
+      return renderJunk(itemName, voice, itemClass.kind);
+    case 'capacity':
+    case 'capacity-progressive':
+    case 'dungeon-item':
+    case 'standard':
+      return null;
+  }
+};
 
 const renderReceiptMessage = (params: ReceiptMessageParams): ReceiptLine => {
   const { kind, itemName, locationName, fromGiver = false, count, voice } = params;
@@ -19,19 +36,7 @@ const renderReceiptMessage = (params: ReceiptMessageParams): ReceiptLine => {
     count,
     voice,
   });
-  if (count !== undefined) return found();
-  switch (itemClass.kind) {
-    case 'progressive':
-      return renderProgressive(itemClass.slot, voice);
-    case 'junk':
-    case 'money':
-      return renderJunk(itemName, voice, itemClass.kind);
-    case 'capacity':
-    case 'capacity-progressive':
-    case 'dungeon-item':
-    case 'standard':
-      return found();
-  }
+  return count === undefined ? plainLineOf(itemClass, itemName, voice) ?? found() : found();
 };
 
 export { renderReceiptMessage };
