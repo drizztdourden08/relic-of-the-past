@@ -6,7 +6,8 @@ import type { CreateProfileOptions, ProfileRaceLobby } from '@app/profiles/types
 import type { RaceOnlineDraft } from '@app/race-online';
 import { rollPlacement } from '@app/randomizer/roll/roll-placement';
 import type { OnlineOptions, ProfileWizardValues } from '../ProfileCreateWizard.type';
-import { raceCreateOptions, withRace } from './race-create-options';
+import { raceCreateOptions } from './race-create-options';
+import { withRace } from './with-race';
 
 const lobbyOf = ({ role, server, playerName, choices }: RaceOnlineDraft, code: string): ProfileRaceLobby =>
   ({ role, server: server.trim(), playerName: playerName.trim(), choices, code });

@@ -9,7 +9,4 @@ const keepPlaces = ({ isHost, status, members, phase }: RaceLobbyState, { sessio
   for (const member of membersOver(members, places)) session?.host.removeMember(member, FULL_REASON);
 };
 
-const saysFull = (event: unknown): boolean =>
-  typeof event === 'object' && event !== null && 'type' in event && event.type === 'admission' && 'reason' in event && event.reason === FULL_REASON;
-
-export { keepPlaces, saysFull };
+export { keepPlaces };

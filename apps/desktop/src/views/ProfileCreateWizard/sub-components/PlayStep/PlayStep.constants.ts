@@ -31,6 +31,8 @@ const raceWays = (settings: AppSettings): SegmentOption<RaceVia>[] => [
 
 const LOBBY_CODE_LENGTH = 9;
 
+const PLAYER_NAME_LENGTH = 32;
+
 const SLOT_NAME_LENGTH = 16;
 
-export { formOptions, itemOptions, LOBBY_CODE_LENGTH, playOptions, raceWays, SLOT_NAME_LENGTH };
+export { formOptions, itemOptions, LOBBY_CODE_LENGTH, PLAYER_NAME_LENGTH, playOptions, raceWays, SLOT_NAME_LENGTH };

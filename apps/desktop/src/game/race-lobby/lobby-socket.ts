@@ -10,7 +10,7 @@ const quietly = (sent: Promise<unknown>): void => {
 };
 
 const lobbySocket = (url: string): ArchipelagoSocket => {
-  const api = hostApi()?.randomizer?.lobbySocket;
+  const api = hostApi()?.randomizer.lobbySocket;
   if (api === undefined) return createBrowserSocket(url);
   const id = `race-${crypto.randomUUID()}`;
   const ears: SocketEars = {};

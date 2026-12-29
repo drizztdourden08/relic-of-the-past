@@ -50,4 +50,4 @@ interface SocketEars {
   close?: (code: number) => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting, SocketEars, ToldReports };
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting, SocketEars };

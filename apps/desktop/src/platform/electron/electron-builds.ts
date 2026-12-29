@@ -5,7 +5,6 @@ import type { BuildsPort } from '../builds-port.type';
 const createElectronBuilds = (): BuildsPort => ({
   program: () => requireHostApi().getProgramBuild(),
   stateOf: (build) => requireHostApi().checkBuild(build),
-  answer: (challenge) => requireHostApi().answerBuildChallenge(challenge),
 });
 
 export { createElectronBuilds };

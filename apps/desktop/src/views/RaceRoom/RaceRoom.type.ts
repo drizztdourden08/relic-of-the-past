@@ -1,8 +1,13 @@
 /* @layer renderer-components @kind types */
-import type { RoomRules } from '@rotp/race-lobby';
+import type { RacePlace, RoomRules } from '@rotp/race-lobby';
 
 interface RoomRulesNoteProps {
   rules: RoomRules;
+}
+
+interface RoomPeopleProps extends RoomRulesNoteProps {
+  places: readonly RacePlace[];
+  isReady: boolean;
 }
 
 interface RoomStartProps {
@@ -13,4 +18,4 @@ interface RoomFilesProps {
   profile: Profile;
 }
 
-export type { RoomFilesProps, RoomRulesNoteProps, RoomStartProps };
+export type { RoomFilesProps, RoomPeopleProps, RoomRulesNoteProps, RoomStartProps };

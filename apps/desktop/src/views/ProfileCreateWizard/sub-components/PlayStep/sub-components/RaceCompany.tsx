@@ -8,6 +8,7 @@ import type { PlayStepProps } from '../PlayStep.type';
 import { raceWays } from '../PlayStep.constants';
 import { FindRace } from './FindRace';
 import { RaceServer } from './RaceServer';
+import { RoomServer } from './RoomServer';
 
 const RaceCompany = ({ values, update }: PlayStepProps) => {
   const t = useT();
@@ -45,7 +46,7 @@ const RaceCompany = ({ values, update }: PlayStepProps) => {
             options={ways}
             onChange={(via) => goThrough(via, 'others')}
           />
-          <RaceServer online={online} onChange={change} />
+          {online.via === 'archipelago' ? <RoomServer online={online} onChange={change} /> : <RaceServer online={online} onChange={change} />}
           {online.role === 'guest' && <FindRace values={values} update={update} />}
         </>
       )}

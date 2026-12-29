@@ -11,7 +11,7 @@ const loadPhoneKey = async (profileId: string): Promise<PhoneKey | null> => {
   const name = `${KEY_SECRET}${profileId}`;
   const { value } = await SECRET_STORE.get({ name });
   if (value !== null) return phoneKeyOf(JSON.parse(value) as JsonWebKey);
-  const pair = await crypto.subtle.generateKey(KEY_KIND, true, ['sign', 'verify']) as CryptoKeyPair;
+  const pair = await crypto.subtle.generateKey(KEY_KIND, true, ['sign', 'verify']);
   const key = await crypto.subtle.exportKey('jwk', pair.privateKey);
   await SECRET_STORE.set({ name, value: JSON.stringify(key) });
   return phoneKeyOf(key);

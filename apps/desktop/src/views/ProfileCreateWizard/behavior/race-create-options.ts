@@ -1,16 +1,10 @@
 /* @layer renderer-components @kind logic */
-import { lockedSettingsOf } from '@rotp/features';
 import { raceSeed } from '@rotp/run-record';
 import type { RaceSetup } from '@rotp/run-record';
 import type { CreateProfileOptions } from '@app/profiles/types';
 import { setupOfDraft } from '@app/race-draft';
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
-
-const withRace = (opts: CreateProfileOptions, race: RaceSetup): CreateProfileOptions => ({
-  ...opts,
-  race,
-  initialConfig: { ...opts.initialConfig, ...race.settings, ...lockedSettingsOf(race) },
-});
+import { withRace } from './with-race';
 
 const raceCreateOptions = async (values: ProfileWizardValues, opts: CreateProfileOptions): Promise<CreateProfileOptions & { race: RaceSetup }> => {
   const { race, name, rom, language, msuPack, palace } = values;
@@ -23,4 +17,4 @@ const raceCreateOptions = async (values: ProfileWizardValues, opts: CreateProfil
   };
 };
 
-export { raceCreateOptions, withRace };
+export { raceCreateOptions };

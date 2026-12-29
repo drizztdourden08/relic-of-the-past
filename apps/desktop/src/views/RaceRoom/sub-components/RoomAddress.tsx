@@ -13,7 +13,7 @@ const RoomAddress = () => {
       <Field label={t('race-lobby:room.address')}>
         <TextInput type="text" spellCheck={false} placeholder={t('race-lobby:server.placeholder')} value={address} onChange={(e) => setAddress(e.target.value)} />
       </Field>
-      <Button variant="secondary" disabled={address.trim() === ''} onClick={() => { patch({ serverUrl: address.trim() }); }}>{t('race-lobby:room.connect')}</Button>
+      <Button variant="secondary" disabled={address.trim() === ''} onClick={() => { void patch({ serverUrl: address.trim() }); }}>{t('race-lobby:room.connect')}</Button>
     </Flex>
   );
 };

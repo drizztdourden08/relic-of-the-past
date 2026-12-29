@@ -38,7 +38,6 @@ const APP_CHANNELS = defineChannels({
   capturePlayView: invoke<RotpInvoke['playView:capture']>()('playView:capture'),
   getProgramBuild: invoke<RotpInvoke['build:program']>()('build:program'),
   checkBuild: invoke<RotpInvoke['build:check']>()('build:check'),
-  answerBuildChallenge: invoke<RotpInvoke['build:challenge']>()('build:challenge'),
   getRacePublicKey: invoke<RotpInvoke['race:publicKey']>()('race:publicKey'),
   signForRace: invoke<RotpInvoke['race:sign']>()('race:sign'),
   readRacePlace: invoke<RotpInvoke['race:readPlace']>()('race:readPlace'),

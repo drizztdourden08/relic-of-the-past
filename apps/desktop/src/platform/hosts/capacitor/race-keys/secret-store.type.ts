@@ -15,4 +15,4 @@ interface PhoneKey {
   signing: CryptoKey;
 }
 
-export type { PhoneKey, SecretStorePlugin, StoredSecret };
+export type { PhoneKey, SecretStorePlugin };

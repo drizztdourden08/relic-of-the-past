@@ -1,15 +1,16 @@
 /* @layer renderer-lib @kind logic */
+import { hostBuildAnswer } from '@drizztdourden08/brock-randomizer/renderer';
 import { getPlatform } from '@drizztdourden08/brock-react';
-import { sharedRaceOf } from '@rotp/race-lobby';
 import type { RaceLobbyState, RaceSession } from '@rotp/race-lobby';
+import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 import { useRaceLobbyStore } from '@app/stores/race-lobby-store';
-import { answerBuild } from './answer-build';
 import { checkRaceHere } from './check-race-here';
 import { NO_HOST_KEY } from './race-lobby.constants';
 import { endRace } from '@app/game/run';
-import { keepPlaces, saysFull } from './keep-places';
+import { keepPlaces } from './keep-places';
+import { linkConfig } from './link-config';
+import { saysFull } from './says-full';
 import { followRaceStart } from './follow-race-start';
-import { raceJoinConfig } from './race-join-config';
 import type { LiveLink } from './race-lobby.type';
 import { raceLobbyPort } from './race-lobby-port';
 import { raceReporter } from './race-reporter';
@@ -50,32 +51,34 @@ const disconnect = (): void => {
   useRaceLobbyStore.setState({ profileId: null, state: null, isFull: false });
 };
 
+const readPlace = async (id: string): Promise<RacePlaceTokens | null> => await getPlatform().raceKeys?.readPlace(id) ?? null;
+
+const showLostKey = (id: string): void => {
+  if (live.profileId === id) useRaceLobbyStore.setState({ profileId: id, state: NO_HOST_KEY });
+};
+
+const open = (id: string, session: RaceSession): void => {
+  live.session = session;
+  session.subscribe(follow(id));
+  useRaceLobbyStore.setState({ profileId: id, state: session.state });
+  raceReporter.start(id, session);
+};
+
 const connect = async ({ id, race, raceLobby, romFile }: Profile): Promise<void> => {
   disconnect();
   if (race === undefined || raceLobby === undefined) return;
   live.profileId = id;
-  const place = await getPlatform().raceKeys?.readPlace(id) ?? null;
-  if (raceLobby.role === 'host' && place === null) {
-    if (live.profileId === id) useRaceLobbyStore.setState({ profileId: id, state: NO_HOST_KEY });
+  const { role, choices } = raceLobby;
+  const place = await readPlace(id);
+  if (role === 'host' && place === null) {
+    showLostKey(id);
     return;
   }
-  const config = await raceJoinConfig({
-    server: raceLobby.server,
-    displayName: raceLobby.playerName,
-    lobby: place === null ? { code: raceLobby.code } : { joinToken: place.joinToken },
-    hostToken: place?.hostToken,
-    token: place?.token ?? null,
-    ...(raceLobby.role === 'host' ? { setupData: sharedRaceOf(race).data } : {}),
-  });
+  const config = await linkConfig(race, raceLobby, place);
   const identity = await raceSignerOf(id);
   if (live.profileId !== id) return;
-  live.place = place;
-  live.late = raceLobby.choices.late;
-  live.places = raceLobby.choices.places ?? null;
-  live.session = raceLobbyPort.join(config, { identity, checkSetup: checkRaceHere(romFile), answerBuild: answerBuild() });
-  live.session.subscribe(follow(id));
-  useRaceLobbyStore.setState({ profileId: id, state: live.session.state });
-  raceReporter.start(id, live.session);
+  Object.assign(live, { place, late: choices.late, places: choices.places });
+  open(id, raceLobbyPort.join(config, { identity, checkSetup: checkRaceHere(romFile), answerBuild: hostBuildAnswer() }));
 };
 
 const raceLobbyLink = { connect, disconnect, session: (): RaceSession | null => live.session };

@@ -1,12 +1,11 @@
 /* @layer renderer-app @kind logic */
 import type { ProfileStoreHooks } from '@drizztdourden08/brock-core';
+import type { RaceParts } from './rotp-profile-hooks.type';
 
 const chosenPacks = ({ namePacks, spritePacks }: Pick<Profile, 'namePacks' | 'spritePacks'>): Pick<Profile, 'namePacks' | 'spritePacks'> => ({
   ...(namePacks?.length ? { namePacks } : {}),
   ...(spritePacks?.length ? { spritePacks } : {}),
 });
-
-type RaceParts = Pick<Profile, 'race' | 'raceLobby' | 'raceRoom'>;
 
 const raceOf = ({ race, raceLobby, raceRoom }: RaceParts): RaceParts => (race === undefined ? {} : {
   race,

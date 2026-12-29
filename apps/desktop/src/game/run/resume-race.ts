@@ -11,7 +11,7 @@ import { activateRun } from './activate-run';
 import { persistRun } from './persist-run';
 import { raceRunOfProfile } from './race-run-of-profile';
 import { raceWasChanged } from './race-was-changed';
-import { startRaceFrom } from './start-race';
+import { startRaceFrom } from './start-race-from';
 import { syncRuleMarks } from './sync-rule-marks';
 
 const askReady = async ({ id, race, romFile }: Profile): Promise<void> => {

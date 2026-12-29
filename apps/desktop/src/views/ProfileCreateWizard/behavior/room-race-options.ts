@@ -3,7 +3,8 @@ import type { CreateProfileOptions, ProfileRandomizerConfig } from '@app/profile
 import { namesOf } from '@app/race-online';
 import type { RaceOnlineDraft } from '@app/race-online';
 import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
-import { raceCreateOptions, withRace } from './race-create-options';
+import { raceCreateOptions } from './race-create-options';
+import { withRace } from './with-race';
 
 const connected = (randomizer: ProfileRandomizerConfig, { server, playerName, password }: RaceOnlineDraft): ProfileRandomizerConfig => ({
   ...randomizer,

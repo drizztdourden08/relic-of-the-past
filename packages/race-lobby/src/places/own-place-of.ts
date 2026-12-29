@@ -5,7 +5,7 @@ const checksOf = ({ done }: RacePlace): number => done ?? 0;
 
 const ownPlaceOf = (places: readonly RacePlace[]): OwnPlace | null => {
   const me = places.find(({ isMe }) => isMe);
-  if (me === undefined || me.place === null) return null;
+  if (typeof me?.place !== 'number') return null;
   const racing = places.filter(({ state }) => state === 'running' || state === 'paused');
   const others = racing.filter(({ isMe }) => !isMe).sort((left, right) => checksOf(right) - checksOf(left));
   const ahead = others.filter((other) => checksOf(other) > checksOf(me)).at(-1);

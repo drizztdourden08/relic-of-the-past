@@ -3,8 +3,7 @@ import { raceText } from '@rotp/run-record';
 import type { RacePlayerBlock } from '@rotp/randomizer';
 import type { ProfileRandomizerConfig } from '@app/profiles/types';
 import { archipelagoYamlOf } from './archipelago-yaml-of';
-
-const DOCUMENT_BREAK = '\n---\n';
+import { DOCUMENT_BREAK } from './race-yaml-of.constants';
 
 const raceYamlOf = ({ race, raceRoom }: Pick<Profile, 'race' | 'raceRoom'>, config: ProfileRandomizerConfig, appVersion: string) => {
   if (race === undefined || raceRoom === undefined) return archipelagoYamlOf(config, appVersion);

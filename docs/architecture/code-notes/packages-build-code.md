@@ -11,16 +11,11 @@ Facts about `packages/build-code` that the code cannot say on its own. Each head
 ## packages/build-code/src/node/list-program-files.ts
 
 - On a computer the program is the whole `resources` folder of the installed app: `app.asar` (main, preload, renderer, workers, the WASM core), `app.asar.unpacked` (native modules) and the helper files. A file added to the folder changes the hash as much as an edited one.
+- A name in the list starts with the folder itself, `resources/app.asar`. A lobby that asks for a proof names files that way, and Brock's `hostBuildAnswer` answers it from the same folder.
 - `app.asar` is read as one file. The app must pass the `original-fs` of Electron, because its normal `fs` shows an asar as a folder.
 - Two files at the top of the folder are left out: `app-update.yml` and `package-type`. electron-builder writes them for some package forms, so the Debian package has them and the AppImage does not. They hold no code.
 - The Electron runtime beside the folder (the executable, its libraries, the locales) is not part of the hash. Neither are settings and user data, which live elsewhere.
 - On Android the program is the installed APK. `ProgramFilesPlugin.java` hashes it, and Android keeps the file as it was downloaded, so the list holds the one line of `base.apk`.
-
-## packages/build-code/src/node/answer-build-challenge.ts
-
-- The hash is `rangesProofOf` of the lobby protocol, so the server and the app share one recipe. A signature of a lobby message and a build answer can never be mistaken for each other, because both start with their own kind.
-- A file must be named exactly as the hash list names it. The name is looked up in that list and never resolved as a path, so nothing outside the program can be asked for.
-- At most 16 ranges of 1 MB for one question, the limits of the protocol.
 
 ## packages/build-code/src/official/
 
