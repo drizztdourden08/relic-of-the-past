@@ -6,6 +6,10 @@ import { MEDALLION_BLOCK } from '../medallions/medallion-block.constants';
 import { MINIGAME_BLOCKS } from '../minigames/blocks';
 import { SELLER_BLOCK } from '../sellers/seller-block.constants';
 import { BUSH_BLOCK } from '../bushes/bush-block.constants';
+import { DROP_BLOCK } from '../drops/drop-block.constants';
+import { HARM_BLOCK } from '../enemy-numbers/blocks/harm-block.constants';
+import { HEALTH_BLOCK } from '../enemy-numbers/blocks/health-block.constants';
+import { THIEF_BLOCK } from '../thieves/thief-block.constants';
 import { GEAR_BLOCK } from '../start-gear/gear-block.constants';
 import { START_BLOCK } from '../start-of-game/start-block.constants';
 import { ELSEWHERE_BLOCK } from '../elsewhere/elsewhere-block.constants';
@@ -16,7 +20,7 @@ import type { OptionSeed } from '../options.type';
 
 const SETTING_BLOCKS: readonly SettingBlock[] = [
   START_BLOCK, GEAR_BLOCK, BUSH_BLOCK, DUNGEON_KEY_BLOCK, UNIVERSAL_KEY_BLOCK, ELSEWHERE_BLOCK, MEDALLION_BLOCK, BOSS_SPOT_BLOCK, SELLER_BLOCK,
-  ...MINIGAME_BLOCKS, ...GROVE_BLOCKS,
+  HEALTH_BLOCK, HARM_BLOCK, DROP_BLOCK, THIEF_BLOCK, ...MINIGAME_BLOCKS, ...GROVE_BLOCKS,
 ];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);

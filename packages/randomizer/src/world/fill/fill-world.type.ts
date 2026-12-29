@@ -6,6 +6,7 @@ import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
 import type { ElsewhereDungeons } from '../elsewhere';
 import type { SellerTermsView } from '../sellers';
+import type { EnemyNumbers } from '../enemy-numbers';
 import type { UniversalKeys } from '../universal-keys';
 import type { StartGear } from '../start-of-game';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
@@ -62,6 +63,7 @@ interface FillWorldOptions {
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
   universalKeys?: UniversalKeys | undefined;
+  enemyNumbers?: EnemyNumbers | undefined;
   elsewhere?: ElsewhereDungeons;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;

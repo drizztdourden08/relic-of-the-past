@@ -50,6 +50,10 @@ export type { ShopBottleContent, ShopCountedCurrency, ShopPrice } from '../../wo
 export { priceLabelOf } from '../../world/shops/shop-price-native';
 export { BUSH_CONTENTS, BUSH_ENEMIES } from '../../world/bushes';
 export type { BushRules, SeedBushes } from '../../world/bushes';
+export { DROP_PLACES, DROPS_PER_LIST } from '../../world/drops';
+export type { DropId, SeedDrops } from '../../world/drops';
+export { ENEMY_GROUPS, ORIGINAL_PERCENT } from '../../world/enemy-numbers';
+export type { SeedTwists } from '../../world/seed-twists';
 export { NEW_SEED_VALUES, NO_START_GEAR } from '../../world/start-of-game';
 export { BOTTLE_MERCHANT, KING_ZORA } from '../../world/sellers';
 export { KEY_SHOPS } from '../../world/universal-keys';

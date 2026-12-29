@@ -12,6 +12,7 @@ import { meterPoolItemsOf } from '../meter-pool-items-of';
 import { palacePoolItems } from '../../four-sword-palace';
 import { minigamePoolDelta } from '../../minigames/world-part';
 import { balanceFiller } from '../balance-filler';
+import { isProgressionUnder } from '../progression-class';
 import { removeScopeLockedFromPool } from '../remove-scope-locked-from-pool';
 import { removePondGrantsFromPool } from '../pond-grant-subtraction';
 import { addShopBackfill } from './add-shop-backfill';
@@ -63,11 +64,12 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   takeStartGear(pool, world);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
-  const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro, startGear: world.options.startGear });
+  const { startGear, enemyNumbers } = world.options;
+  const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro, startGear, enemyNumbers });
   const { dungeonItems, escaped, freed } = dungeonItemSetsOf(world, lockedScope, dungeonItemSetting);
   balanceFiller(pool, -freed, pickFiller);
   pool.push(...escaped);
-  return classifiedPoolOf(pool, capacity, dungeonItems, uncleWeapon);
+  return classifiedPoolOf({ pool, isProgression: isProgressionUnder(capacity, enemyNumbers), dungeonItems, uncleWeapon });
 };
 
 export { buildItemPool };
