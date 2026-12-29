@@ -25,7 +25,7 @@
   --duration-slice-exit: 0.5s;
   --duration-slice-pulse: 1.1s;
   --titlebar-btn-width: calc(46 * var(--size-1));
-  --mode-badge-d: calc(80 * var(--size-1));
+  --widget-options-w: min(var(--size-320), 100vw - 2 * var(--space-xs));
   --summary-fact-maxw: calc(220 * var(--size-1));
   --profile-hero-art-left: calc(232 * var(--size-1));
   --profile-hero-art-h: calc(256 * var(--size-1));
