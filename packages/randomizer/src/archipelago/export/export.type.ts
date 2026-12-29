@@ -50,6 +50,7 @@ interface WorldModel {
   localItems: string[];
   nonLocalItems: string[];
   fillerItem: string;
+  startGear: string[];
 }
 
 interface WorldModelInput {

@@ -70,6 +70,9 @@ class RotpWorld(World):
             location.place_locked_item(make_event_item(key, self.player))
         for key, item in model["locked"].items():
             self._place(key, self.create_item_by_key(item))
+        # The gear a player begins with: Archipelago hands it over at the first connection.
+        for key in model["startGear"]:
+            self.multiworld.push_precollected(self.create_item_by_key(key))
         for key, count in model["pool"].items():
             self.multiworld.itempool += [self.create_item_by_key(key) for _ in range(count)]
 
