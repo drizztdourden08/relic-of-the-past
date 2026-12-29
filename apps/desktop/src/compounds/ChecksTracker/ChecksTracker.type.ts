@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
 import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
-import type { TrackerPath } from './tracker-path.type';
+import type { TrackerPath } from './behavior/tracker-path.type';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
 

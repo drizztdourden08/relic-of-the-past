@@ -1,7 +1,7 @@
 /* @layer renderer-components @kind logic */
 import type { KeyboardEvent } from 'react';
 import type { CheckRecord, CheckStatus } from '@rotp/game-data';
-import type { PathPress, TrackerPath } from '../tracker-path.type';
+import type { PathPress, TrackerPath } from './tracker-path.type';
 import { PRESS_KEYS } from './path-press.constants';
 
 const pathPress = (path: TrackerPath | undefined, check: CheckRecord, status: CheckStatus): PathPress => {
