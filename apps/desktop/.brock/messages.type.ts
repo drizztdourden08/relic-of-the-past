@@ -7815,6 +7815,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:failure.protocol-unsupported': Record<never, never>;
     'race-lobby:failure.rate-limited': Record<never, never>;
     'race-lobby:failure.refused': Record<never, never>;
+    'race-lobby:failure.setup-refused': Record<never, never>;
     'race-lobby:failure.no-host-key': Record<never, never>;
     'race-lobby:end.ended': Record<never, never>;
     'race-lobby:chip.race-ended': Record<never, never>;
