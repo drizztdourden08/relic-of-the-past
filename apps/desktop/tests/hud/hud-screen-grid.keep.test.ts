@@ -20,7 +20,7 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
     expect(rect('screen')).toEqual({ x: 0, y: 0, w: 398, h: 224 });
     expect(rect('vitals')).toEqual({ x: 8, y: 6, w: near(71.111), h: near(21.889) });
     expect(rect('counts')).toEqual({ x: 8, y: near(208.8), w: near(95.788), h: near(11.2) });
-    expect(rect('buttons')).toEqual({ x: near(346.4), y: 11.5, w: near(42.6), h: near(91.7) });
+    expect(rect('buttons')).toEqual({ x: 338, y: 13.5, w: 49, h: 105.5 });
   });
 
   it('keeps the magic bar as wide as ten hearts', () => {
@@ -28,21 +28,21 @@ describe('the shipped HUD keeps its corners and its button shapes', { tags: ['cr
   });
 
   it('keeps the face cluster a diamond, with the item on its button, not a flattened row', () => {
-    expect(rect('controls.face')).toEqual({ x: near(346.4), y: 11.5, w: near(42.6), h: near(42.6) });
-    expect(rect('control#1')).toEqual({ x: near(359.7), y: 11.5, w: 16, h: 16 });
-    expect(rect('control#2')).toEqual({ x: near(346.4), y: near(24.8), w: 16, h: 16 });
-    expect(rect('control#3')).toEqual({ x: near(373), y: near(24.8), w: 16, h: 16 });
-    expect(rect('control#4')).toEqual({ x: near(359.7), y: near(38.1), w: 16, h: 16 });
-    expect(rect('control-item#4')).toEqual({ x: near(360.589), y: near(48.589), w: 14.222, h: 14.222 });
-    expect(rect('control-letter#4')).toEqual({ x: near(357.033), y: near(35.433), w: 21.333, h: 21.333 });
+    expect(rect('controls.face')).toEqual({ x: 342, y: 13.5, w: 45, h: 45 });
+    expect(rect('control#1')).toEqual({ x: 356.5, y: 13.5, w: 16, h: 16 });
+    expect(rect('control#2')).toEqual({ x: 342, y: 28, w: 16, h: 16 });
+    expect(rect('control#3')).toEqual({ x: 371, y: 28, w: 16, h: 16 });
+    expect(rect('control#4')).toEqual({ x: 356.5, y: 42.5, w: 16, h: 16 });
+    expect(rect('control-item#4')).toEqual({ x: near(357.389), y: near(52.989), w: 14.222, h: 14.222 });
+    expect(rect('control-letter#4')).toEqual({ x: near(353.83333), y: near(39.83333), w: near(21.33333), h: near(21.33333) });
     const ids = placed.map((node) => node.id);
     expect(ids.indexOf('control-item#4')).toBeGreaterThan(ids.indexOf('control-letter#4'));
   });
 
   it('puts the d-pad cross right under the face buttons, on the same middle', () => {
-    expect(rect('controls.dpad')).toEqual({ x: near(346.4), y: near(60.6), w: near(42.6), h: near(42.6) });
-    expect(rect('control#5')).toEqual({ x: near(359.7), y: near(60.6), w: 16, h: 16 });
-    expect(rect('control#8')).toEqual({ x: near(359.7), y: near(87.2), w: 16, h: 16 });
+    expect(rect('controls.dpad')).toEqual({ x: 338, y: 70, w: 49, h: 49 });
+    expect(rect('control#5')).toEqual({ x: 354.5, y: 70, w: 16, h: 16 });
+    expect(rect('control#8')).toEqual({ x: 354.5, y: 103, w: 16, h: 16 });
   });
 });
 

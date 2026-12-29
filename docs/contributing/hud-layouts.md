@@ -107,18 +107,24 @@ bottom the order is:
 3. `dpad`, the D-pad. With `arrange: "pad"` it stands to the left of the face buttons.
 4. `more`, the sticks, the paddles and the rest.
 
-A keyboard lists its rows of keys, and only the keys in use take room.
+A keyboard has six rows, from the function keys down to the space bar. `keys` in `keyboard.json` lists each
+row from left to right by the physical key. Only the keys in use are drawn, close together in the order they
+have on the keyboard, and a row without one is not there. The picture shows the player's own letter.
 
 The layout gives the look of one button in `button`, a node of its own. Inside it these
 numbers describe the button being drawn: `slot`, `filled`, `action`, `amount`, `has_amount`,
 `side`, `pressed`, `size`, `index`, `count`, `dpad`, and `x` and `y`, which say on which side of its group
 the button stands (-1, 0 or 1). `cross` is 1 when the buttons of the group stand around an empty middle,
 which leaves room there for the letters. `pressed` works in a menu. `keys` is 1 on a keyboard, where the
-arrow keys are four buttons and no D-pad.
+arrow keys are keys like the others and no D-pad. `fill` says how much of its square the button picture
+fills: 0.75 for most, 1 where the controller file says so.
 
 | Field | What it does |
 |-------|--------------|
 | `box`, `step`, `gap`, `rowGap` | the size of one button and the distances |
+| `rowStep`, `dpadStep` | the distance between keyboard rows, and the distance in the D-pad. Without them `step` counts |
+| `roomy` | takes the places in `roomy` of the controller file, for a layout that lays its items beside the buttons |
+| `roomWidth`, `roomHeight` | the room for all buttons together. When they need more, all are drawn smaller |
 | `arrange` | `stack` puts the D-pad under the face buttons, `pad` puts it to their left |
 | `hide` | which empty buttons disappear: `none`, `more` (the extra ones) or `all` |
 | `only` | draws only some of the groups |
@@ -133,16 +139,19 @@ word on the action button from Lift to Throw.
 
 A `glyph` draws the button picture of the controller in use, or of the player's own pack, exactly as the
 file is. Majora and Modern draw it large and lay the item on it, a little outward, so that the letter in the
-middle still reads. The dark edge and the shadow belong to the item. About a quarter of a button picture is
-empty rim, so its `size` is a third larger than the button looks.
+middle still reads. The item has a dark edge, and item and button each have a soft shadow in `style`, so both
+show on any ground. A `size` of `16 / fill` makes every button 16 wide, whatever the empty rim of its picture.
 
-`step`, `gap` and `rowGap` can be formulas with `keys`, for more room between the keys of a keyboard.
+An item reaches over the edge of its button, so the distances count the button together with its item, a count
+of two digits and the longest action word. `step` and `rowStep` can be formulas with `keys`, because a
+keyboard needs other distances than a pad.
 
 ### The D-pad
 
 `{"type": "glyph", "position": "DPAD", "live": true}` draws the whole D-pad of the controller in use, from
 its glyph pack: white at rest, and each held direction in the pack's own red. Majora puts it in
-`dpadGround` and lays the items on the arms. A keyboard draws nothing there.
+`dpadGround`, smaller than the group, so the items stand at the ends of the arms and the cross shows between
+them. A keyboard draws nothing there.
 
 A pack names the picture at rest in `dpad`. The four `DPAD_*` pictures show one direction pressed. The app joins
 the D-pad from both, one quarter per arm, so two directions can be red together. A player's pack

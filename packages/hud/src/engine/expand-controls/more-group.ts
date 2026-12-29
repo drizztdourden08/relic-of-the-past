@@ -11,14 +11,20 @@ const linesOf = (slots: readonly number[], perRow: number): number[][] => {
 
 const moreGroup = (pass: ControlsPass, slots: readonly number[]): HudContainer[] => {
   if (slots.length === 0) return [];
-  const { id, suffix, spec: { arrange, align = 'end' }, metrics: { rowGap, perRow } } = pass;
+  const { id, suffix, spec, metrics: { box, gap, rowGap, perRow } } = pass;
+  const { arrange, align = 'end' } = spec;
+  const isPad = arrange === 'pad';
+  const lines = linesOf(slots, perRow);
+  const reach = (count: number): { px: number } => ({ px: count * (box + rowGap) - rowGap });
   return [{
     kind: 'container',
     id: `${id}.more${suffix}`,
     direction: 'column',
-    align: arrange === 'pad' ? 'center' : align,
+    align: isPad ? 'center' : align,
     gap: { x: 0, y: rowGap },
-    children: linesOf(slots, perRow).map((line, at) => ({
+    ...(isPad && gap > rowGap && spec.roomy ? { margin: { top: gap - rowGap } } : {}),
+    size: { w: reach(Math.max(...lines.map((line) => line.length))), h: reach(lines.length) },
+    children: lines.map((line, at) => ({
       kind: 'container',
       id: `${id}.more-${at + 1}${suffix}`,
       direction: 'row',

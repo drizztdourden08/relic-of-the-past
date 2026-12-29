@@ -63,6 +63,7 @@
                   "type": "glyph",
                   "press": "@press"
                 },
+                "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                 "size": {
                   "w": {
                     "px": 10
@@ -341,6 +342,7 @@
                 "expr": "@slot"
               }
             },
+            "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.4, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.5, "blur": 0.9, "color": "#000000", "opacity": 0.65 }] },
             "size": {
               "w": "fill",
               "h": "fill"
@@ -1246,6 +1248,7 @@
               "type": "glyph",
               "slot": "@slot"
             },
+            "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
             "size": {
               "w": {
                 "px": 10
@@ -1392,6 +1395,7 @@
               "type": "glyph",
               "slot": "@slot"
             },
+            "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
             "size": {
               "w": {
                 "px": 10
@@ -2072,7 +2076,7 @@
         ],
         "rows": [
           {
-            "px": 62
+            "px": 70
           }
         ],
         "justifyItems": "start",
@@ -2080,7 +2084,7 @@
         "size": {
           "w": "fill",
           "h": {
-            "px": 62
+            "px": 70
           }
         },
         "children": [
@@ -2154,34 +2158,41 @@
             "id": "map-controls",
             "element": {
               "type": "controls",
-              "box": 11,
-              "step": { "from": "data", "expr": "keys == 1 ? 10.8 : 9.6" },
-              "gap": 20,
-              "rowGap": { "from": "data", "expr": "keys == 1 ? 12 : 3" },
+              "box": 10,
+              "roomy": true,
+              "step": { "from": "data", "expr": "keys == 1 ? 10 : 9.1" },
+              "rowStep": { "from": "data", "expr": "keys == 1 ? 13.6 : 9.1" },
+              "dpadStep": 10.3,
+              "gap": 16,
+              "rowGap": 7.2,
+              "roomWidth": 104,
+              "roomHeight": 48,
               "arrange": "pad",
               "align": "center",
               "hide": "none",
-              "perRow": 8,
+              "perRow": 6,
               "dpadGround": {
                 "kind": "element", "id": "map-cross", "element": { "type": "glyph", "position": "DPAD", "live": true },
-                "size": { "w": { "pct": 92 }, "h": { "pct": 92 } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 }
+                "size": { "w": { "pct": 57 }, "h": { "pct": 57 } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 },
+                "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] }
               },
               "button": {
                 "kind": "container",
                 "id": "map-control",
                 "layout": "grid",
-                "columns": [{ "px": 11 }],
-                "rows": [{ "px": 11 }],
+                "columns": [{ "px": 10 }],
+                "rows": [{ "px": 10 }],
                 "justifyItems": "start",
                 "alignItems": "start",
-                "size": { "w": { "px": 11 }, "h": { "px": 11 } },
+                "size": { "w": { "px": 10 }, "h": { "px": 10 } },
                 "children": [
                   {
                     "kind": "element", "id": "map-control-letter",
                     "element": {
                       "type": "glyph", "slot": { "from": "data", "expr": "slot" }
                     },
-                    "size": { "w": { "px": 14.667 }, "h": { "px": 14.667 } }, "margin": { "left": -1.833, "top": -1.833 }, "place": { "column": 1, "row": 1 },
+                    "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
+                    "size": { "w": { "px": { "from": "data", "expr": "10 / fill" } }, "h": { "px": { "from": "data", "expr": "10 / fill" } } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 },
                     "visible": { "from": "data", "expr": "dpad == 0 or keys == 1" },
                     "states": [{ "if": "filled == 0", "opacity": 0.7 }]
                   },
@@ -2256,36 +2267,36 @@
                   },
                   {
                     "kind": "container", "id": "map-control-held", "layout": "grid",
-                    "columns": [{ "px": { "from": "data", "expr": "5.167 +(1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.2 : 6.5))" } }, { "px": 10.667 }],
-                    "rows": [{ "px": { "from": "data", "expr": "5.167 +(action == 1 ? (y < 0 ? -5.2 : 5.2) : keys == 1 ? (y > 0 ? 5 : -5.4) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -6.6 : y * 6.6)" } }, { "px": 10.667 }],
+                    "columns": [{ "px": { "from": "data", "expr": "5.555 + (keys == 1 or dpad == 1 ? 0 : x * (action == 1 ? 2.5 : 5.75))" } }, { "px": 8.889 }],
+                    "rows": [{ "px": { "from": "data", "expr": "5.555 + (dpad == 1 ? 0 : action == 1 ? (keys == 0 and y > 0 ? 5 : -5) : keys == 1 ? -6.25 : x == 0 and y == 0 ? -7.4 : y * 6)" } }, { "px": 8.889 }],
                     "margin": { "left": -5, "top": -5 }, "place": { "column": 1, "row": 1 },
                     "children": [
                   {
                     "kind": "element", "id": "map-control-item",
                     "style": { "outline": { "width": 0.35, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7 }] },
                     "element": { "type": "slot", "index": { "from": "data", "expr": "slot" } },
-                    "size": { "w": { "px": 10.667 }, "h": { "px": 10.667 } }, "place": { "column": 2, "row": 2 },
+                    "size": { "w": { "px": 8.889 }, "h": { "px": 8.889 } }, "place": { "column": 2, "row": 2 },
                     "states": [{ "if": "focused == 1", "opacity": 0.2 }]
                   },
                   {
                     "kind": "element", "id": "map-control-count",
                     "element": {
                       "type": "text", "value": { "from": "data", "expr": "amount" },
-                      "face": { "from": "font", "family": "sans", "size": 4.8, "weight": 800 },
-                      "color": "#ffffff", "stroke": { "width": 1.2, "color": "#000000" }
+                      "face": { "from": "font", "family": "sans", "size": 4.2, "weight": 800 },
+                      "color": "#ffffff", "stroke": { "width": 1.1, "color": "#000000" }
                     },
-                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -0.9, "bottom": -2.2 },
-                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))" }
+                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -0.5, "bottom": -1.8 },
+                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and not (keys == 1 or x == 0 and dpad == 0)" }
                   },
                   {
                     "kind": "element", "id": "map-control-count-corner",
                     "element": {
                       "type": "text", "value": { "from": "data", "expr": "amount" },
-                      "face": { "from": "font", "family": "sans", "size": 4.8, "weight": 800 },
-                      "color": "#ffffff", "stroke": { "width": 1.2, "color": "#000000" }
+                      "face": { "from": "font", "family": "sans", "size": 4.2, "weight": 800 },
+                      "color": "#ffffff", "stroke": { "width": 1.1, "color": "#000000" }
                     },
-                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -3.2, "bottom": -1 },
-                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
+                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -1.5, "bottom": -0.5 },
+                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and (keys == 1 or x == 0 and dpad == 0)" }
                   },
                   {
                     "kind": "element",
@@ -2334,7 +2345,7 @@
                             "justifySelf": "center",
                             "alignSelf": "center",
                             "max": {
-                              "w": 17
+                              "w": 12
                             },
                             "visible": {
                               "from": "data",
@@ -2382,7 +2393,7 @@
                         "justifySelf": "center",
                         "alignSelf": "center",
                         "max": {
-                          "w": 17
+                          "w": 12
                         },
                         "visible": {
                           "from": "data",
@@ -2444,7 +2455,7 @@
             },
             "justifySelf": "center",
             "margin": {
-              "top": 15
+              "top": 16
             }
           }
         ]
@@ -2969,8 +2980,8 @@
           "y": 1.3
         },
         "margin": {
-          "top": 14.5,
-          "right": 11.5
+          "top": 17,
+          "right": 14
         },
         "place": {
           "column": 3,
@@ -2984,13 +2995,18 @@
             "element": {
               "type": "controls",
               "box": 20.8,
-              "step": { "from": "data", "expr": "keys == 1 ? 20.8 : 17.3" },
-              "gap": { "from": "data", "expr": "keys == 1 ? 22 : 8.5" },
-              "rowGap": 1.3,
+              "roomy": true,
+              "step": { "from": "data", "expr": "keys == 1 ? 19.5 : 18.9" },
+              "rowStep": { "from": "data", "expr": "keys == 1 ? 27.6 : 18.9" },
+              "dpadStep": 21.5,
+              "gap": 15,
+              "rowGap": 4.6,
+              "roomWidth": 170,
+              "roomHeight": 180,
               "dpadGround": {
                 "kind": "element", "id": "control-cross", "element": { "type": "glyph", "position": "DPAD", "live": true },
-                "size": { "w": { "pct": 90 }, "h": { "pct": 90 } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 },
-                "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.6, "color": "#000000", "opacity": 0.9 }, { "x": 0, "y": 0.5, "blur": 1, "color": "#000000", "opacity": 0.45 }] }
+                "size": { "w": { "pct": 57 }, "h": { "pct": 57 } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 },
+                "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.7, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 1, "blur": 1.9, "color": "#000000", "opacity": 0.65 }] }
               },
               "button": {
                 "kind": "container",
@@ -3003,17 +3019,18 @@
                 "children": [
                   {
                     "kind": "element", "id": "control-letter",
-                    "$comment": "The picture of the button, as the controller in use has it. A quarter of its width is empty rim, so it is larger than its place.",
+                    "$comment": "The picture of the button, as the controller in use has it. Most pictures have an empty rim, so they are larger than their place.",
                     "element": { "type": "glyph", "slot": { "from": "data", "expr": "slot" } },
-                    "size": { "w": { "px": 27.733 }, "h": { "px": 27.733 } }, "margin": { "left": -3.467, "top": -3.467 }, "place": { "column": 1, "row": 1 },
+                    "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.7, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 1, "blur": 1.9, "color": "#000000", "opacity": 0.65 }] },
+                    "size": { "w": { "px": { "from": "data", "expr": "20.8 / fill" } }, "h": { "px": { "from": "data", "expr": "20.8 / fill" } } }, "justifySelf": "center", "alignSelf": "center", "place": { "column": 1, "row": 1 },
                     "visible": { "from": "data", "expr": "dpad == 0 or keys == 1" },
                     "states": [{ "if": "filled == 0", "opacity": 0.7 }]
                   },
                   {
                     "kind": "container", "id": "control-held", "layout": "grid",
                     "$comment": "The item, moved out from the middle of its group. The count stands on its foot, and the action word takes the place of the item.",
-                    "columns": [{ "px": { "from": "data", "expr": "6.178 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 2 : 12))" } }, { "px": 18.444 }],
-                    "rows": [{ "px": { "from": "data", "expr": "6.178 + (action == 1 ? (y < 0 ? -9.8 : 9.8) : keys == 1 ? (y > 0 ? 10.7 : -10.7) : dpad == 1 ? y * 2 : x == 0 and y == 0 ? -13 : y * 12.4)" } }, { "px": 18.444 }],
+                    "columns": [{ "px": { "from": "data", "expr": "6.178 + (keys == 1 or dpad == 1 ? 0 : x * (action == 1 ? 5.2 : 12))" } }, { "px": 18.444 }],
+                    "rows": [{ "px": { "from": "data", "expr": "6.178 + (dpad == 1 ? 0 : action == 1 ? (keys == 0 and y > 0 ? 10.4 : -10.4) : keys == 1 ? -13 : x == 0 and y == 0 ? -15.6 : y * 12.4)" } }, { "px": 18.444 }],
                     "margin": { "left": -5, "top": -5 }, "place": { "column": 1, "row": 1 },
                     "children": [
                   {
@@ -3030,7 +3047,7 @@
                       "color": "#ffffff", "stroke": { "width": 1.7, "color": "#000000" }
                     },
                     "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -1, "bottom": -3.4 },
-                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))" }
+                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and not (keys == 1 or x == 0 and dpad == 0)" }
                   },
                   {
                     "kind": "element", "id": "control-count-corner",
@@ -3040,8 +3057,8 @@
                       "face": { "from": "font", "family": "sans", "size": 7.4, "weight": 800 },
                       "color": "#ffffff", "stroke": { "width": 1.7, "color": "#000000" }
                     },
-                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -5.6, "bottom": -0.8 },
-                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
+                    "place": { "column": 2, "row": 2 }, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -2.8, "bottom": -1 },
+                    "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and (keys == 1 or x == 0 and dpad == 0)" }
                   },
                   {
                     "kind": "element",
@@ -3529,6 +3546,7 @@
                     {
                       "kind": "element",
                       "id": "tabs-previous",
+                      "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                       "element": {
                         "type": "glyph",
                         "press": "shoulder-left"
@@ -3650,6 +3668,7 @@
                     {
                       "kind": "element",
                       "id": "tabs-next",
+                      "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                       "element": {
                         "type": "glyph",
                         "press": "shoulder-right"
@@ -3857,6 +3876,7 @@
                         {
                           "kind": "element",
                           "id": "hint-move-button",
+                          "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                           "element": {
                             "type": "glyph",
                             "press": "up"
@@ -3932,6 +3952,7 @@
                         {
                           "kind": "element",
                           "id": "hint-take-off-button",
+                          "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                           "element": {
                             "type": "glyph",
                             "slot": {
@@ -5711,6 +5732,7 @@
                 {
                   "kind": "element",
                   "id": "groups-previous",
+                  "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                   "element": {
                     "type": "glyph",
                     "press": "trigger-left"
@@ -5893,6 +5915,7 @@
                 {
                   "kind": "element",
                   "id": "groups-next",
+                  "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                   "element": {
                     "type": "glyph",
                     "press": "trigger-right"
@@ -5978,7 +6001,7 @@
                 "expr": "has_focus == 1 and carrying == 0"
               },
               "margin": {
-                "top": 11.7,
+                "top": 3.7,
                 "right": 8
               },
               "place": {
@@ -6046,6 +6069,7 @@
                 {
                   "kind": "element",
                   "id": "card-action-button",
+                  "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
                   "element": {
                     "type": "glyph",
                     "slot": {
@@ -6675,7 +6699,7 @@
                 "expr": "carrying == 1"
               },
               "margin": {
-                "top": 11.7,
+                "top": 3.7,
                 "right": 8
               },
               "place": {
@@ -6866,7 +6890,7 @@
               ],
               "rows": [
                 {
-                  "px": 62
+                  "px": 70
                 }
               ],
               "justifyItems": "start",
@@ -6874,7 +6898,7 @@
               "size": {
                 "w": "fill",
                 "h": {
-                  "px": 62
+                  "px": 70
                 }
               },
               "visible": {
@@ -6882,7 +6906,7 @@
                 "expr": "slot_count >= 1"
               },
               "margin": {
-                "top": 108.7,
+                "top": 100.7,
                 "right": 8
               },
               "place": {
@@ -10208,6 +10232,7 @@
             {
               "kind": "element",
               "id": "quick-hint-button",
+              "style": { "shadow": [{ "x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55 }, { "x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65 }] },
               "element": {
                 "type": "glyph",
                 "position": "LEFT_STICK"

@@ -49,6 +49,7 @@ const GC_FILES: Record<string, string> = {
 
 const GENERIC_FILES: Record<string, string> = {
   'generic-btn': 'generic_button', 'generic-btn-circle': 'generic_button_circle',
+  'generic-btn-circle-fill': 'generic_button_circle_fill',
   'generic-btn-square': 'generic_button_square',
   'generic-trigger-a': 'generic_button_trigger_a', 'generic-trigger-b': 'generic_button_trigger_b',
   'generic-trigger-a-fill': 'generic_button_trigger_a_fill',
