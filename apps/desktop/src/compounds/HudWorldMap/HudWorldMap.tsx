@@ -3,14 +3,15 @@ import { useRef } from 'react';
 import { HudLayerCanvas } from '../../primitives/HudLayerCanvas';
 import { useWorldGestures } from './behavior/useWorldGestures';
 import { useWorldPainter } from './behavior/useWorldPainter';
-import type { HudWorldMapProps } from './HudWorldMap.type';
+import type { HudWorldMapProps, WorldSpotPress } from './HudWorldMap.type';
 
 const HudWorldMap = (props: HudWorldMapProps) => {
   const { width, height } = props;
   const land = useRef<HTMLCanvasElement>(null);
   const signs = useRef<HTMLCanvasElement>(null);
-  useWorldPainter({ land, signs }, props);
-  useWorldGestures(signs, props.view);
+  const hover = useRef<WorldSpotPress | null>(null);
+  useWorldPainter({ land, signs, hover }, props);
+  useWorldGestures({ signs, hover }, props.view);
 
   return (
     <>

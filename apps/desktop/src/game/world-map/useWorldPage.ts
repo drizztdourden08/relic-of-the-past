@@ -7,13 +7,16 @@ import { useMapPageStore } from '@app/stores/map-page-store';
 import { useWorldMapStore } from '@app/stores/world-map-store';
 import { hiddenScreens } from './hidden-screens';
 import { pinsOf } from './pins-of';
+import { placeNameAt } from './place-name-at';
+import { sideHere } from './side-here';
 import { useMarkPictures } from './useMarkPictures';
 import { useWorldLists } from './useWorldLists';
 import { worldMoves } from './world-moves';
+import { worldNumbers } from './world-numbers';
 import { worldPictures } from './world-pictures';
 import { worldSight } from './world-sight';
 import { worldSpot } from './world-spot';
-import { DARK_AREA, SPECIAL_AREA } from './world-page.constants';
+import { SPECIAL_AREA } from './world-page.constants';
 import type { WorldMapSight } from '@rotp/game-core';
 import type { WorldPage } from './world-page.type';
 
@@ -24,26 +27,28 @@ const useWorldPage = (): WorldPage | null => {
   const facts = useMapFacts(isOutside);
   const pictures = useMemo(() => (isOutside ? worldPictures() : null), [isOutside]);
   const pictureOf = useMarkPictures(isOutside);
-  const lists = useWorldLists(isOutside);
   const zoom = useMapPageStore((s) => s.zoom);
-  const { look, lookAt } = useWorldMapStore();
+  const { look, cursor, side: asked, reset } = useWorldMapStore();
+  const here = sideHere(area);
+  const side = asked ?? here;
+  const lists = useWorldLists(isOutside, { side });
+  const save = facts?.save ?? null;
+  const nameAt = useMemo(() => (save ? placeNameAt(save, side) : undefined), [save, side]);
 
-  useEffect(() => () => lookAt(null), [lookAt]);
+  useEffect(() => reset, [reset]);
 
   return useMemo(() => {
-    if (!facts || !pictures || !lists) return null;
-    const side = area < DARK_AREA ? 'light' : 'dark';
+    if (!save || !pictures || !lists) return null;
     const { linkX, linkY } = useGameUIStore.getState().map;
-    const hero = worldSpot(linkX, linkY);
-    const sight = (): WorldMapSight => worldSight(look ?? hero, zoom);
+    const sight = (): WorldMapSight => worldSight(look ?? worldSpot(linkX, linkY), zoom);
     return {
-      numbers: { world_ready: 1, map_zoom: zoom },
+      numbers: worldNumbers({ save, here, side, zoom, hasCursor: cursor !== null }),
       view: {
-        pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
-        pins: pinsOf(mapPins, side), moves: worldMoves(side, sight), sight, marks: lists.marks,
+        pictures, side, hidden: hiddenScreens(save, side, hidesUnseenMap), quality: 'full', movesWater: movesMapWater, pictureOf,
+        pins: pinsOf(mapPins, side), moves: worldMoves(side, sight), sight, marks: lists.marks, cursor, nameAt,
       },
     };
-  }, [area, facts, hidesUnseenMap, lists, look, mapPins, movesMapWater, pictureOf, pictures, zoom]);
+  }, [cursor, here, hidesUnseenMap, lists, look, mapPins, movesMapWater, nameAt, pictureOf, pictures, save, side, zoom]);
 };
 
 export { useWorldPage };

@@ -4,8 +4,9 @@
 //
 // The rules are WorldMap_HandleSprites' (messaging.c): a mark belongs to the story stage, a done prize
 // has none, and nothing shows once the hole of the pyramid is open. The prize shuffle speaks through the
-// same two hooks the game's map asks (map_prize_marks.c). The positions are a copy of the game's tables,
-// which are private to messaging.c.
+// same two hooks the game's map asks (map_prize_marks.c), and a shuffled prize is a plain spot until the
+// player holds the map of its dungeon. The positions are a copy of the game's tables, which are private to
+// messaging.c.
 //
 // Gate: kFeatures2_MapMemory, the switch of the host's maps. Reads only.
 #include "game_hooks_internal.h"
@@ -130,7 +131,7 @@ static void PutMarks(BufW *b) {
     int sprite = kFirstMarkSprite - i;
     uint8 flags = (uint8)mark.picture, tile = mark.picture >> 8;
     if (tile) GameHook_MapMarkIsNumber(&sprite, &flags, &tile, false);
-    uint8 sign = SignOf(tile, flags);
+    uint8 sign = MapMark_PrizeIsTold(i) ? SignOf(tile, flags) : kSign_Spot;
     b->p[count_at]++;
     BufW_U16(b, mark.x);
     BufW_U16(b, mark.y);

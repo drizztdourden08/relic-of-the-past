@@ -20,6 +20,8 @@ const MAP_PAGE_VARIABLES: readonly HudVariableDef[] = [
   { name: 'map_floors', note: { key: 'hud:variable.map-floors.note' } },
   { name: 'map_ready', note: { key: 'hud:variable.map-ready.note' } },
   { name: 'world_ready', note: { key: 'hud:variable.world-ready.note' } },
+  { name: 'world_cursor', note: { key: 'hud:variable.world-cursor.note' } },
+  { name: 'other_world', note: { key: 'hud:variable.other-world.note' } },
   { name: 'map_x', note: { key: 'hud:variable.map-x.note' } },
   { name: 'map_y', note: { key: 'hud:variable.map-y.note' } },
   { name: 'map_width', note: { key: 'hud:variable.map-width.note' } },

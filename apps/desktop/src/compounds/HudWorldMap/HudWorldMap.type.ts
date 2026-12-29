@@ -5,6 +5,8 @@ interface WorldSpotPress { x: number; y: number }
 
 interface WorldMoves {
   moveBy: (x: number, y: number) => void;
+  steerBy: (x: number, y: number, start: WorldSpotPress) => void;
+  dropCursor: () => void;
   zoomBy: (factor: number, at: WorldSpotPress) => void;
   press: (at: WorldSpotPress) => void;
 }
@@ -42,6 +44,8 @@ interface HudWorldView {
   quality: WorldMapQuality;
   movesWater: boolean;
   moves?: WorldMoves;
+  cursor?: WorldSpotPress | null;
+  nameAt?: (spot: WorldSpotPress) => string | null;
 }
 
 interface WorldWater {
