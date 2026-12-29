@@ -47,6 +47,10 @@ Facts about `packages/play-modes` that the code cannot say on its own. Each head
 - A table is the setup of a game and the ordered list of what happened. Every app replays the list and gets the same game, so nothing but the list travels.
 - Only the host adds to the list. The others ask, and `answerAsk` decides: the host alone starts and stops, the hider alone says that he is hidden and who found him, and a round starts by itself when everybody is ready. A server can take the place of the host with the same function.
 
+## packages/play-modes/src/hide-and-seek/lobby/
+
+- The table as rows of a lobby's event list, and the options a lobby needs from the rules. `findRange` gets a few pixels more than the rule, because the sealed place lags behind a hider who walks.
+
 ## packages/play-modes/src/hide-and-seek/wire/
 
 - The first byte `HIDE_MARK` keeps these messages apart from the ones of playing together, so both share one connection.

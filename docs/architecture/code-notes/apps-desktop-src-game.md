@@ -163,6 +163,14 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 - Leaving is kept by the app itself too, because a game that is over takes no more events.
 - The names over the players are hidden in a round, or a name would hang over the bush he hides behind.
 
+## apps/desktop/src/game/hide-lobby/
+
+- A round over an Archipelia lobby. The lobby keeps the order of events, and only the host adds to it: a new table (`hide.open`), one event (`hide.event`), who is ready (`hide.ready`). Everybody else builds the table from that list; the host goes on from his own copy at once, or two answers at the same moment would lose one.
+- The place of the hider is sealed with the server and renewed while he hides. The seeker's app asks the server only once it sees the hider near, and the server compares the places. So neither app decides alone.
+- A pose without a place name reaches everybody the options allow, one with a name only who is in that place. A seeker sends both, the hider only the second, and nothing at all while he hides.
+- The server says when a round starts and ends for it, but the clock, the points and the rules are ours. Its hiding ends early with the seal marked as done.
+- Who sent nothing for 12 seconds counts as lost. The server's member list does not tell it before protocol 1.9.0.
+
 ## apps/desktop/src/game/host-subscriptions/
 
 - The host-side records and subscriptions a running core feeds, started with it.
@@ -297,6 +305,12 @@ Facts about `apps/desktop/src/game/` that the code cannot say on its own. Each h
 ## apps/desktop/src/game/overworld-screen/overworld-screen-id.ts
 
 The overworld is an 8 by 8 grid of 512 pixel screens. The screen under the camera is found from the camera position plus half the view (128 by 112), divided by 512 and wrapped to the grid.
+
+## apps/desktop/src/game/play-lobby/
+
+- What every way to play over an Archipelia lobby shares: making one, joining, coming back, leaving. The protocol and the socket are Brock's (`openPlayLobby`, `joinPlayLobby`, `createMainSocket`).
+- The place in a lobby is kept so that a restart leads back into it: address, code and name in the local storage, the tokens with the race keys, because they are secrets. A guest has no join token, so the code stands in for it.
+- An entry of the shared list is cut into parts, because one event takes at most 16 KB. A part that was sent but not heard back when the connection broke is sent again.
 
 ## apps/desktop/src/game/play-quiet.ts
 
@@ -923,6 +937,11 @@ the fallback for any grant without a pre-rendered line.
 - The default is the event reading, everywhere. A file with no seed arms every scene gate and the ledger, and leaves the count gates at the original numbers.
 - Vanilla Safe alone forces the whole word to zero, which the core also enforces in its own parity mask.
 - A seed arms exactly its own choices and replaces the settings half while it runs; null hands the word back to the settings half.
+
+## apps/desktop/src/game/together-lobby/
+
+- Playing together over a lobby. The mark of the item places goes into the facts of the lobby, and a guest with another mark is told so and leaves again: shared progress between two different seeds would give items nobody found.
+- The first entry of the list holds the rules, so what the host chose counts for everybody.
 
 ## apps/desktop/src/game/tracker/bridge/
 
