@@ -36,12 +36,13 @@ interface RandomizerOptionChoices {
   darkRoomLightFireRod: boolean;
   darkRoomLightBombos: boolean;
   darkRoomLightRedCane: boolean;
+  settingBlocks: Readonly<Record<string, OptionValue>>;
 }
 
 type ChoiceField = Exclude<
   keyof RandomizerOptionChoices,
   'capacity' | 'capacityBonus' | 'capacityEnabled' | 'capacityProgressive' | 'difficulty' | 'itemPower' | 'ponds'
-  | 'pondShare' | 'progressiveTiers' | 'progressiveModes' | 'retroBow' | 'shopPrices' | 'shops' | 'storyGates'
+  | 'pondShare' | 'progressiveTiers' | 'progressiveModes' | 'retroBow' | 'settingBlocks' | 'shopPrices' | 'shops' | 'storyGates'
 >;
 
 export type { ChoiceField, RandomizerOptionChoices };

@@ -5,7 +5,7 @@ const usage = {
   job: 'One randomizer option: its label, description, control and the impact on the item pool.',
   useWhen: ['In the sections of the randomizer settings.'],
   avoidWhen: [{ case: 'A setting outside the randomizer.', use: 'FormRow' }],
-  rules: ['The control follows the option kind: toggle, choice, range or text.', 'Locked options show a tag and cannot change.'],
+  rules: ['The control follows the option kind: toggle, choice, range or text.', 'Pass disabled with a note when another option decides the value.'],
   a11y: ['The control is labelled by the option name.'],
   buildingBlock: true,
   example: `import type { ComponentProps } from 'react';

@@ -2,6 +2,7 @@
 import { capacityBonusOfValues, capacityEnabledOf, capacityProgressiveOf, parseCapacityProfile, darkRoomSettingOfValues, difficultyOfValues, itemPowerOfValues, parsePondProfiles, progressiveSettingOfValues, progressiveModesOfValues, retroBowOfValues, SHOP_PRICE_BLOCK_KEYS, shopScopeOfValues, storyGatesOfValues } from '@rotp/randomizer';
 import { withDarkRoomSetting } from './dark-room-choices';
 import { PLAIN_FIELD_BY_KEY } from './randomizer-choices';
+import { settingBlockValuesOf } from './setting-block-choices';
 import type { ChoiceField, RandomizerOptionChoices } from './randomizer-choices';
 import type { OptionValue, RandomizerOptionsSnapshot } from '@rotp/randomizer';
 
@@ -36,6 +37,7 @@ const choicesOfSnapshot = (snapshot: RandomizerOptionsSnapshot, seed: string): R
     difficulty: difficultyOfValues(values),
     itemPower: itemPowerOfValues(values),
     storyGates: storyGatesOfValues(values),
+    settingBlocks: settingBlockValuesOf(values),
   };
   return withDarkRoomSetting(choices, darkRoomSettingOfValues(values));
 };
