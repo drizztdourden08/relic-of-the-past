@@ -20,6 +20,7 @@ const createGroundWatch = () => {
 
   const goBack = (why: HidingFault | null, rules: HideRules): void => {
     if (!(good === null ? putSomewhere(rules) : putBack(good))) return;
+    screenId = good?.screenId ?? null;
     useHideStore.setState(({ putBack: times }) => ({ putBack: times + 1, fault: why }));
   };
 
@@ -29,7 +30,7 @@ const createGroundWatch = () => {
     const check = checkGround(game.rules, pose);
     if (check === null) return 'not-standing';
     ({ screenId } = check);
-    if (check.fault === null) good = { spot: readSpot(pose), entrance: pose.entrance };
+    if (check.fault === null) good = { spot: readSpot(pose), entrance: pose.entrance, screenId };
     useHideStore.setState({ fault: check.fault });
     return check.fault;
   };
