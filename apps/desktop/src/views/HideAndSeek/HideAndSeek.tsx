@@ -1,9 +1,10 @@
 /* @layer renderer-components @kind component */
 import { useT } from '@drizztdourden08/brock-react';
-import { Callout, Card, EmptyState, Stack, Title } from '@drizztdourden08/tessera/primitives';
+import { Callout, Card, Stack, Title } from '@drizztdourden08/tessera/primitives';
 import { RoundPoints } from '@app/compounds/RoundPoints';
 import { problemText } from '@app/hide-draft';
 import { useHideStore } from '@app/stores/hide-store';
+import { NoGame } from './sub-components/NoGame';
 import { OpenTable } from './sub-components/OpenTable';
 import { Players } from './sub-components/Players';
 import { RulesList } from './sub-components/RulesList';
@@ -13,7 +14,7 @@ import './HideAndSeek.css';
 const HideAndSeek = () => {
   const t = useT();
   const { me, table, game, isIn, problem } = useHideStore();
-  if (me === null) return <EmptyState message={t('hide-and-seek:open.no-game')} />;
+  if (me === null) return <NoGame />;
   if (table === null || game === null || (game.end !== null && !isIn)) return <OpenTable />;
   const props = { table, game, me };
   return (

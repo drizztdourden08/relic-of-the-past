@@ -1,6 +1,6 @@
-/* @layer renderer-widgets @kind logic */
+/* @layer renderer-lib @kind logic */
 import type { InputProfile } from '@rotp/input-mapping';
-import type { MappingSource } from '@app/input/snes-button-glyph.type';
+import type { MappingSource } from './snes-button-glyph.type';
 
 const schemeIconSource = (profile: InputProfile | null): MappingSource => {
   const assigned = profile?.assignedDevice;
