@@ -17,13 +17,13 @@ const MAZE_BLOCK: SettingBlock<MazeFields> = {
   places: [{ id: 'maze', label: blockText('place.maze') }],
   fields: {
     way: { kind: 'pick', label: blockText('theMaze'), of: [WAY.original, { ...WAY.bySeed, label: blockText('theMaze.by-seed') }], start: 'original' },
-    length: { kind: 'pick', label: blockText('length'), of: ['short', 'normal', 'long'].map((value) => blockChoice('length', value)), start: 'normal', shown: isNew },
+    length: { kind: 'pick', label: blockText('length'), of: (['short', 'normal', 'long'] as const).map((value) => blockChoice(`length.${value}`)), start: 'normal', shown: isNew },
     loops: { kind: 'number', label: blockText('loops'), min: 0, max: 30, start: 6, shown: isNew },
     bushes: { kind: 'number', label: blockText('bushes'), min: 0, max: 100, start: 70, shown: isNew },
     finds: { kind: 'switch', label: blockText('finds'), start: true, shown: isNew },
-    clock: { kind: 'pick', label: blockText('clock'), of: ['way', 'original'].map((value) => blockChoice('clock', value)), start: 'way', shown: isNew },
+    clock: { kind: 'pick', label: blockText('clock'), of: [blockChoice('clock.way'), blockChoice('clock.original')], start: 'way', shown: isNew },
     extra: { kind: 'number', label: blockText('extra'), min: 0, max: 120, start: 15, shown: (values) => isNew(values) && values['clock'] === 'way' },
-    item: { kind: 'pick', label: blockText('mazeItem'), of: ['in-time', 'always'].map((value) => blockChoice('mazeItem', value)), start: 'in-time', shown: isNew },
+    item: { kind: 'pick', label: blockText('mazeItem'), of: [blockChoice('mazeItem.in-time'), blockChoice('mazeItem.always')], start: 'in-time', shown: isNew },
     again: { kind: 'switch', label: blockText('again'), start: true, shown: isNew },
   },
   presets: [

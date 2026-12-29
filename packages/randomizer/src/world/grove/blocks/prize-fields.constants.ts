@@ -20,7 +20,7 @@ const ONLY_ITEMS: SettingShares = Object.fromEntries(SMALL_THINGS.map(({ value }
 const GROVE_PRIZE_FIELDS: GrovePrizeFields = {
   wins: {
     kind: 'pick', label: groveText('wins'), start: 'sure', shown: isOn,
-    of: [groveChoice('wins', 'none'), ...['sure', 'chance', 'limit'].map((value) => blockChoice('way', value))],
+    of: [groveChoice('wins.none'), blockChoice('way.sure'), blockChoice('way.chance'), blockChoice('way.limit')],
   },
   items: { ...items, start: 3, shown: hasPrizes },
   at: { ...at, label: groveText('at'), start: [1, 3], shown: winsBy('sure') },
