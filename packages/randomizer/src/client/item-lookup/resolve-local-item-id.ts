@@ -10,16 +10,18 @@ import { flavorBaseName } from './flavor-base-name';
 import { itemByName } from './item-by-name';
 import { receiveIdOf } from './receive-id-of';
 
+const ownGrantIdOf = (name: string, walletTable: readonly number[]): number | undefined =>
+  prizeReceiveIdOfName(name)
+    ?? progressiveReceiveIdOfName(name)
+    ?? fourSwordReceiveIdOfName(name)
+    ?? triforcePieceReceiveIdOfName(name)
+    ?? upgradeReceiveIdOfName(name, walletTable);
+
 const resolveLocalItemId = (
   standardItemName: string, walletTable: readonly number[] = sessionWalletTable(),
 ): number | undefined => {
-  const crystalOrPrize = prizeReceiveIdOfName(standardItemName);
-  if (crystalOrPrize !== undefined) return crystalOrPrize;
-  const virtual = progressiveReceiveIdOfName(standardItemName)
-    ?? fourSwordReceiveIdOfName(standardItemName)
-    ?? triforcePieceReceiveIdOfName(standardItemName)
-    ?? upgradeReceiveIdOfName(standardItemName, walletTable);
-  if (virtual !== undefined) return virtual;
+  const ownGrant = ownGrantIdOf(standardItemName, walletTable);
+  if (ownGrant !== undefined) return ownGrant;
   if (standardItemName === itemKeyName(RETRO_QUIVER_ITEM)) return receiveIdOf(getItem(RETRO_QUIVER_GRANT_ITEM));
   const record = itemByName(standardItemName);
   const targetedAtOwnDungeon = dungeonItemReceiveIdOfRecord(record);

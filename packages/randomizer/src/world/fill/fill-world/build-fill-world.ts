@@ -59,9 +59,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
       dungeonItems, accessibility, difficulty,
     },
   };
-  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, {
-    pickBottle, pickWeapon, pickFiller,
-  });
+  const pool = buildItemPool(poolView, { scope: lockedScope, capacity: lockedCapacity }, { pickBottle, pickWeapon, pickFiller });
   const lockedVanilla = lockedVanillaOf({
     world, keyDropShuffle, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity, bossSpots,
   });
@@ -71,9 +69,8 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const { locationDungeon, itemDungeon } = dungeonOwnershipOf(world);
   return {
     world, keyDropShuffle, includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
-    shops, shopPrices,
-    ponds, pondSlotsFollowMode, pondLocations, darkRooms, storyGates, progressiveTiers, progressiveModes, itemPower, retroBow,
-    dungeonItems, accessibility, difficulty,
+    shops, shopPrices, ponds, pondSlotsFollowMode, pondLocations, darkRooms, storyGates,
+    progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility, difficulty,
     capacityCounts: capacityPoolCountsOf(
       capacity, checkSpotCount(capacity, pondLocations, lockedCapacity, lockedScope)),
     pool, lockedVanilla, locationDungeon, itemDungeon,
