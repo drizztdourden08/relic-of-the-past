@@ -4,6 +4,7 @@ export { sharedRaceOf } from './block/shared-race-of';
 export type { SharedRace } from './block/shared-race.type';
 export { checkRace } from './check/check-race';
 export type { RaceCheck, RaceHere, RaceRefusal } from './check/check-race.type';
+export { raceRefusalOf } from './check/race-refusal-of';
 export { isRaceSignText } from './identity/is-race-sign-text';
 export { racePlacesOf } from './places/race-places-of';
 export { ownPlaceOf } from './places/own-place-of';
@@ -15,4 +16,10 @@ export type {
   RaceHostTools, RaceJoinConfig, RaceJoinDeps, RaceLobbyState, RaceProblem, RaceReports, RaceSession, RaceSetupCheck, RaceSigner,
 } from './port/race-session.type';
 export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult } from './port/race-lobby-port.type';
+export { roomCountdownOf } from './room/room-countdown-of';
+export { roomPackets } from './room/room-packets';
+export { roomPlacesOf } from './room/room-places-of';
+export type { RoomPlayer, RoomRules } from './room/room-race.type';
+export { roomRulesOf } from './room/room-rules-of';
+export { RACE_MODE_KEY, ROOM_COUNTDOWN_S, RULES_UNKNOWN } from './room/room.constants';
 export { RACE_LOBBY_AT_START } from './port/race-lobby-at-start.constants';

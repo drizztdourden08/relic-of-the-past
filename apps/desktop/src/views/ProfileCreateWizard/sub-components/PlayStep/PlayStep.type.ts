@@ -4,7 +4,7 @@ import type { ProfileWizardValues, UpdateValues } from '../../ProfileCreateWizar
 
 type PlayKind = 'normal' | 'online' | 'archipelia' | 'race';
 
-type PlayItems = 'original' | 'randomizer' | 'own-copy' | 'shared';
+type PlayItems = 'original' | 'randomizer';
 
 interface PlayStepProps {
   values: ProfileWizardValues;

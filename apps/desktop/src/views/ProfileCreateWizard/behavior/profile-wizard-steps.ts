@@ -36,7 +36,7 @@ const profileWizardSteps = ({ joining, modules, t, text }: StepContext): readonl
       {
         id: STEP_IDS.others,
         label: stepLabels(t).others,
-        when: (values) => play.roleOf(values) === 'host',
+        when: (values) => play.roleOf(values) === 'host' && !play.inRoom(values),
         summary: ({ online }) => t(`race-lobby:visibility.${online.choices.visibility}`),
       },
       {

@@ -20,11 +20,16 @@ const roleOf = (values: ProfileWizardValues): RaceRole | null => {
   return 'role' in online && online.role === 'guest' ? 'guest' : 'host';
 };
 
+const inRoom = (values: ProfileWizardValues): boolean => {
+  const { online } = values;
+  return roleOf(values) !== null && typeof online === 'object' && online !== null && 'via' in online && online.via === 'archipelago';
+};
+
 const formPatch = (values: ProfileWizardValues, patch: { enabled?: boolean; mode?: string; seed?: string }): Partial<ProfileWizardValues> => {
   const form = values[RANDOMIZER_SLICE];
   return { [RANDOMIZER_SLICE]: { ...(typeof form === 'object' ? form : {}), ...patch } };
 };
 
-const play = { kindOf: playKindOf, isRace: isRaceOn, roleOf, formPatch };
+const play = { kindOf: playKindOf, isRace: isRaceOn, roleOf, inRoom, formPatch };
 
 export { play };

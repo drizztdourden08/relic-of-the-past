@@ -1,5 +1,6 @@
 /* @layer renderer-lib @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
+import type { RaceRoomForm } from '@rotp/randomizer';
 import type { LobbyChoices } from '@rotp/race-lobby';
 import type { RaceSetup } from '@rotp/run-record';
 
@@ -7,11 +8,16 @@ type RaceCompany = 'alone' | 'others';
 
 type RaceRole = 'host' | 'guest';
 
-type RaceSearch = { kind: 'none' } | { kind: 'looking' } | { kind: 'found'; race: RaceSetup } | { kind: 'refused'; text: Text };
+type RaceVia = 'archipelia' | 'archipelago';
+
+type RaceSearch = { kind: 'none' } | { kind: 'looking' } | { kind: 'found'; race: RaceSetup; seed?: string } | { kind: 'refused'; text: Text };
 
 interface RaceOnlineDraft {
   company: RaceCompany;
   role: RaceRole;
+  via: RaceVia;
+  form: RaceRoomForm;
+  players: string;
   server: string;
   password: string;
   playerName: string;
@@ -20,4 +26,4 @@ interface RaceOnlineDraft {
   choices: LobbyChoices;
 }
 
-export type { RaceCompany, RaceOnlineDraft, RaceRole, RaceSearch };
+export type { RaceCompany, RaceOnlineDraft, RaceRole, RaceSearch, RaceVia };

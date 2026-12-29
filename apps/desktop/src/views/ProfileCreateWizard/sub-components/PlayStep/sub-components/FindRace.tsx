@@ -17,9 +17,9 @@ const FindRace = ({ values, update }: PlayStepProps) => {
   return (
     <Stack gap="md">
       <Flex gap="md" align="end">
-        <Field label={t('race-lobby:code.label')}>
+        {online.via === 'archipelia' && <Field label={t('race-lobby:code.label')}>
           <TextInput type="text" spellCheck={false} maxLength={LOBBY_CODE_LENGTH} value={code} onChange={(e) => update({ online: { ...online, code: e.target.value.toUpperCase(), search: { kind: 'none' } } })} />
-        </Field>
+        </Field>}
         <Button variant="secondary" disabled={!canFind} onClick={find}>{t(search.kind === 'looking' ? 'race-lobby:finding' : 'race-lobby:find')}</Button>
       </Flex>
       {search.kind === 'refused' && <Callout tone="warning">{text(search.text)}</Callout>}

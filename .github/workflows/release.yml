@@ -791,9 +791,6 @@ jobs:
         shell: bash
         run: "pnpm run ensure-apworld"
 
-      - name: "Make the Linux SDL3 runtime loadable"
-        run: "node tooling/ensure-linux-sdl3-soname.mjs"
-
       - name: "Fetch the private dataset"
         shell: bash
         env:

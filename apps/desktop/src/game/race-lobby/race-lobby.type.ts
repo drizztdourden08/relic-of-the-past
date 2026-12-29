@@ -6,7 +6,7 @@ import type { RacePlaceTokens } from '@app/ipc/race-keys-contract.type';
 
 type CheckSetup = NonNullable<RaceJoinDeps['checkSetup']>;
 
-type FoundRace = { ok: true; race: RaceSetup } | { ok: false; text: Text };
+type FoundRace = { ok: true; race: RaceSetup; seed?: undefined } | { ok: false; text: Text };
 
 interface OpenLobbyInput {
   race: RaceSetup;
@@ -44,4 +44,10 @@ interface Reporting {
   stop: () => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting, ToldReports };
+interface SocketEars {
+  open?: () => void;
+  message?: (text: string) => void;
+  close?: (code: number) => void;
+}
+
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting, SocketEars, ToldReports };

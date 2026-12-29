@@ -6,7 +6,7 @@ import type { ProfileWizardValues } from '../ProfileCreateWizard.type';
 
 const copiedRaceValues = (copied: RaceSetup): Partial<ProfileWizardValues> => ({
   ...startOfSetup(copied).play,
-  [RANDOMIZER_SLICE]: { enabled: copied.items === 'randomizer', seed: '', mode: 'local' },
+  [RANDOMIZER_SLICE]: { enabled: copied.items !== 'original', seed: '', mode: 'local' },
   [OPTIONS_SLICE]: { overrides: { ...copied.options } },
 });
 

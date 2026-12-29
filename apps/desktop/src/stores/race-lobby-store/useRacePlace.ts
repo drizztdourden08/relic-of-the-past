@@ -1,15 +1,15 @@
 /* @layer renderer-stores @kind hook */
 import { useMemo } from 'react';
-import { useShallow } from 'zustand/react/shallow';
+import { ownPlaceOf } from '@rotp/race-lobby';
+import type { OwnPlace } from '@rotp/race-lobby';
+import { useRaceRoomStore } from '../race-room-store';
 import { ownRacePlace } from './own-race-place';
 import { useRaceLobbyStore } from './useRaceLobbyStore';
 
-const useRacePlace = (): { place: number; racers: number } | null => {
-  const { place, racers } = useRaceLobbyStore(useShallow((s) => {
-    const own = ownRacePlace(s);
-    return { place: own?.place ?? 0, racers: own?.racers ?? 0 };
-  }));
-  return useMemo(() => (place === 0 ? null : { place, racers }), [place, racers]);
+const useRacePlace = (): OwnPlace | null => {
+  const state = useRaceLobbyStore((s) => s.state);
+  const places = useRaceRoomStore((s) => s.places);
+  return useMemo(() => ownRacePlace({ state }) ?? (places.length > 1 ? ownPlaceOf(places) : null), [places, state]);
 };
 
 export { useRacePlace };

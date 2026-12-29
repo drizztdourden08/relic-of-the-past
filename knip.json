@@ -26,8 +26,7 @@
         "brock.workspace.mjs",
         "standards.config.mjs",
         ".markdownlint-cli2.mjs",
-        "core/wasm-build/*.mjs",
-        "tooling/ensure-linux-sdl3-soname.mjs"
+        "core/wasm-build/*.mjs"
       ],
       "ignoreDependencies": [
         "clang-format-node"
