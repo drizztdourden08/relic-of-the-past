@@ -2056,15 +2056,16 @@ void RoomBounds_SubA(RoomBounds *r) {
   r->a1 -= 0x100;
 }
 
+// A change of room counts the submodule up, it does not set it: a potion drunk on the same frame has
+// already moved it, and the count then lands on another mode, as on the cartridge. From 0 it is 1 and 2.
 void Dungeon_StartInterRoomTrans_Left() {
-  assert(submodule_index == 0);
   link_quadrant_x ^= 1;
   Dungeon_AdjustQuadrant();
   RoomBounds_SubA(&room_bounds_x);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_X(link_quadrant_x ^ 1);
   HandleEdgeTransition_AdjustCameraBoundaries(3);
-  submodule_index = 1;
+  submodule_index++;
   if (link_quadrant_x) {
     RoomBounds_SubB(&room_bounds_x);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2081,7 +2082,7 @@ void Dungeon_StartInterRoomTrans_Left() {
       }
       dungeon_room_index--;
     }
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -2100,14 +2101,13 @@ void Dung_StartInterRoomTrans_Left_Plus() {
 }
 
 void Dungeon_StartInterRoomTrans_Up() {
-  assert(submodule_index == 0);
   link_quadrant_y ^= 2;
   Dungeon_AdjustQuadrant();
   RoomBounds_SubA(&room_bounds_y);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_Y(link_quadrant_y ^ 2);
   HandleEdgeTransition_AdjustCameraBoundaries(1);
-  submodule_index = 1;
+  submodule_index++;
   if (link_quadrant_y) {
     RoomBounds_SubB(&room_bounds_y);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2130,7 +2130,7 @@ void Dungeon_StartInterRoomTrans_Up() {
     }
     BYTE(dungeon_room_index) -= 0x10;
     GbaAlttp_RetargetVerticalDoor(true);
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -2144,14 +2144,13 @@ void Dungeon_StartInterRoomTrans_Up() {
 }
 
 void Dungeon_StartInterRoomTrans_Down() {
-  assert(submodule_index == 0);
   link_quadrant_y ^= 2;
   Dungeon_AdjustQuadrant();
   RoomBounds_AddA(&room_bounds_y);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_Y(link_quadrant_y);
   HandleEdgeTransition_AdjustCameraBoundaries(0);
-  submodule_index = 1;
+  submodule_index++;
   if (!link_quadrant_y) {
     RoomBounds_AddB(&room_bounds_y);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -2166,7 +2165,7 @@ void Dungeon_StartInterRoomTrans_Down() {
     }
     BYTE(dungeon_room_index) += 16;
     GbaAlttp_RetargetVerticalDoor(false);
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
@@ -8043,14 +8042,13 @@ void HandleEdgeTransitionMovementEast_RightBy8() {  // 82b62e
 }
 
 void Dungeon_StartInterRoomTrans_Right() {  // 82b63a
-  assert(submodule_index == 0);
   link_quadrant_x ^= 1;
   Dungeon_AdjustQuadrant();
   RoomBounds_AddA(&room_bounds_x);
   Dung_SaveDataForCurrentRoom();
   DungeonTransition_AdjustCamera_X(link_quadrant_x);
   HandleEdgeTransition_AdjustCameraBoundaries(2);
-  submodule_index = 1;
+  submodule_index++;
   if (!link_quadrant_x) {
     RoomBounds_AddB(&room_bounds_x);
     BYTE(dungeon_room_index_prev) = dungeon_room_index;
@@ -8067,7 +8065,7 @@ void Dungeon_StartInterRoomTrans_Right() {  // 82b63a
       }
       dungeon_room_index += 1;
     }
-    submodule_index = 2;
+    submodule_index++;
     if (room_transitioning_flags & 1) {
       link_is_on_lower_level ^= 1;
       link_is_on_lower_level_mirror = link_is_on_lower_level;
