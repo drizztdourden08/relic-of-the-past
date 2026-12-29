@@ -23,4 +23,4 @@ interface SellerPlace {
 
 type SellerTermsView = Readonly<Partial<Record<LocationKey, SellerTerms>>>;
 
-export type { SellerCommon, SellerFields, SellerPlace, SellerSetting, SellerTerms, SellerTermsView, SellerWords };
+export type { SellerCommon, SellerFields, SellerPlace, SellerSetting, SellerTermsView, SellerWords };

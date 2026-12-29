@@ -1,0 +1,23 @@
+/* @layer renderer-components @kind style */
+.hider-picture {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--c-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--c-bg);
+}
+
+.hider-picture__canvas {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.hider-picture__canvas[hidden] {
+  display: none;
+}

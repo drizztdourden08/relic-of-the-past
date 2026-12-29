@@ -11,7 +11,7 @@ import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
 import { setSessionStoryGates } from '../../story-gates';
 import { clearTelepathicHints } from '../../telepathic-hints';
-import { seedLadders } from '../../together';
+import { seedLadders } from '../../together/seed-ladders';
 
 const disarmItemBehavior = (): void => {
   setSessionStoryGates(null);

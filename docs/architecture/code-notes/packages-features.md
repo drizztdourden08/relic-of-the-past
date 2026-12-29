@@ -17,7 +17,13 @@ The split bug fix toggles come from `bundle-fixes.constants.ts`, written by `too
 
 The behaviour of the first Japanese version travels apart from the feature words: `japaneseBehaviour` and the
 `ja*` switches of `original-quirks.constants.ts` become one mask (`buildOriginalQuirks`), sent with
-`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`).
+`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`). Its last
+bit is `oppositeDirections`: left with right, and up with down, reach the core.
+
+`tricks/tricks.constants.ts` is the one list of speedrun tricks the game allows. An entry enters it only with a
+recording that was replayed in the core. `needs` holds the items, `removedBy` the bug fixes that end the trick
+and `requires` the switch it cannot do without. `trickStanding` in `@rotp/game-core` turns that and the
+settings into possible, turned off or needs a switch.
 
 The rendering dependency chain is: extended rendering, then linear world tilemap, then ultrawide or tall. Camera lock needs extended rendering, and smooth transitions need camera lock.
 
@@ -65,6 +71,15 @@ Field meanings:
 - `suggests`: soft companions the suggestion card offers when the feature is turned on, without forcing them.
 - `affectsVanillaParity`: true when the feature shifts render output or RAM. It gets the parity disclaimer and Vanilla Safe forces it off.
 - `live`: false when the feature needs a restart to take effect.
+
+## packages/features/src/flying-tiles/
+
+- The designs of the rooms whose floor tiles rise and fly at the player, all from The Legend of Zelda. A design is drawn as rows of text, one mark for each small tile of 8 pixels: a `#` is pressed into the floor, a dot is floor.
+- `wide` is 20 by 18, the floor of every one of these rooms, so it fills the room and stands in its middle. `small` is 12 by 14, the floor that is free between the spikes of one room and beside the cut corner of another. A design that cannot be read that small has `null`, and another one comes in those rooms.
+- `draws` is the way the drawing is pressed in, `rises` the order its big tiles (16 pixels) fly in. At most 22 fly, the number the game sends. They are picked evenly from the drawing, whole ones first.
+- `waits` are the frames from one tile to the next, repeated to the end. Tiles a few frames apart fly as one group, and one step to the side dodges them all.
+- `level` was measured: two simple players that dodge ran every design in all six rooms, and their hits, in total and per second, were set against those of the original.
+- A small tile with pressed ones on all four sides takes the inside look, the hollow's texture with no edge. The others take the quarter of the hollow whose edge lies outward.
 
 ## packages/features/src/gba-differences.constants.ts
 

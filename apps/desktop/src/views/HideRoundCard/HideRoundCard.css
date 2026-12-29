@@ -1,0 +1,35 @@
+/* @layer renderer-components @kind style */
+.hide-card {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+
+.hide-card__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--c-scrim);
+}
+
+.hide-card__card {
+  position: relative;
+  max-inline-size: var(--race-card-w);
+  text-align: center;
+}
+
+.hide-card__card--wide {
+  inline-size: 100%;
+  max-inline-size: calc(1.4 * var(--race-card-w));
+  text-align: start;
+}
+
+.hide-card__clock {
+  color: var(--c-primary-text);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+}
