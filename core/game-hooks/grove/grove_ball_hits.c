@@ -7,6 +7,9 @@ enum {
   kBallBox = 16,         // the ball's box against the sword, a little larger than its picture
   kBodyReach = 12,       // how near the ball's middle comes to his before it touches him
   kCoolFrames = 14,
+  kSwingFrames = 8,
+  kSwingFront = 350,
+  kSwingReach = 24,
   kHurtsFrom = 300,      // a slower ball only bumps into him, in 1/256 px a frame
   kLookPart = 9,         // of 16: how much of the new way is where he looks, the rest is the ball's side
   kSidePart = 7,
@@ -35,6 +38,11 @@ static bool BladeTouches(const GroveBall *b) {
   int bx = (hb.r0_xlo | hb.r8_xhi << 8) - kGrove_OriginX, by = (hb.r1_ylo | hb.r9_yhi << 8) - kGrove_OriginY;
   int x = (b->x >> 8) - kBallBox / 2, y = (b->y >> 8) - b->z / 2 - kBallBox / 2;
   return x < bx + hb.r2 && bx < x + kBallBox && y < by + hb.r3 && by < y + kBallBox;
+}
+
+// The blade needs a few frames to come round. A ball right before him counts as hit from the first one.
+static bool InSwing(int distance2, int front) {
+  return button_b_frames >= 1 && button_b_frames <= kSwingFrames && front >= kSwingFront && distance2 < kSwingReach * kSwingReach;
 }
 
 // Turns the way toward the tree still dark that lies closest to it, halfway there.
@@ -67,7 +75,7 @@ static void Strike(GroveBall *b, int side_x, int side_y) {
   HelpAim(b);
   if (b->rally < kMostRally) b->rally++;
   b->speed = (int16)(GroveBall_Speed() + kStrike);
-  b->z_vel = 14;
+  b->z_vel = 8;
   g_grove->pot++;
   sound_effect_2 = 0x32;
 }
@@ -83,16 +91,16 @@ bool GroveBall_HitsLink(void) {
   int dx = (b->x >> 8) - Grove_LinkX(), dy = (b->y >> 8) - Grove_LinkY();
   int16 side_x, side_y;
   Grove_Unit(dx, dy, &side_x, &side_y);
+  int look = (link_direction_facing >> 1) & 3;
+  int front = Dot(side_x, side_y, kLookX[look] * kGrove_One, kLookY[look] * kGrove_One);
   if (b->cool) return false;
-  if (BladeTouches(b)) {
+  if (BladeTouches(b) || InSwing(dx * dx + dy * dy, front)) {
     b->cool = kCoolFrames;
     b->still = 0;
     Strike(b, side_x, side_y);
     return false;
   }
   if (dx * dx + dy * dy >= kBodyReach * kBodyReach) return false;
-  int look = (link_direction_facing >> 1) & 3;
-  int front = Dot(side_x, side_y, kLookX[look] * kGrove_One, kLookY[look] * kGrove_One);
   bool blocked = link_shield_type && front >= kFrontal && !button_b_frames;
   bool kicks = NoSword() && front >= kFrontal;
   if (!blocked && !kicks && b->speed >= kHurtsFrom) return true;

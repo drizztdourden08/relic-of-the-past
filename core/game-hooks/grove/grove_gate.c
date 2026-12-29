@@ -10,6 +10,7 @@ enum {
   kFluteAwake = 3,       // link_item_flute after the bird came out of the weathervane
   kListFather = 0x0fe,   // the place of the host in the list of the area: the row and column of 16 px tiles
   kListBully = 0x1f1,
+  kListCells = 0x600,    // the part of the list a small area fills
   kSheetAnimals = 78,    // the boy's animals, missing before the princess is saved
   kSheetFather = 74,     // the father at his table
   kSheetBully = 20,      // the bully and his friend
@@ -54,9 +55,19 @@ bool Grove_IsHost(int k) {
   return sprite_type[k] == kGrove_HostType && sprite_state[k] == 9 && g_grove->magic == kMagic && g_grove->host == k;
 }
 
+// The flute boy and his animals are not in the list while his father sits there. He only appears to a
+// player without the flute, so this matters in a seed whose game opens before it.
+static void ClearTheBoy(void) {
+  static const uint8 kHis[4] = {0x2e, 0x9e, 0x9f, 0xa0};
+  for (int at = 0; at < kListCells; at++)
+    for (int i = 0; i < 4; i++)
+      if (sprite_where_in_overworld[at] == kHis[i] + 1) sprite_where_in_overworld[at] = 0;
+}
+
 void GameHook_GroveHostPlace(void) {
   if (!IsGrove(overworld_area_index) || !Grove_OpenHere()) return;
   g_grove->magic = 0;
+  if (!Grove_InDark()) ClearTheBoy();
   sprite_where_in_overworld[Grove_InDark() ? kListBully : kListFather] = kGrove_HostType + 1;
 }
 

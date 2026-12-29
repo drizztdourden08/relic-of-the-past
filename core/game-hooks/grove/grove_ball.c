@@ -46,7 +46,7 @@ void GroveBall_Toss(void) {
   b->speed = (int16)(GroveBall_Speed() * 4 / 5);
   b->rally = b->still = 0;
   b->z = 0;
-  b->z_vel = 20;
+  b->z_vel = 12;
   g_grove->timer = kTossFrames;
   g_grove->phase = kGrove_Ready;
   g_grove->note = 24;

@@ -10,7 +10,6 @@ enum {
   kFatherHeadUp = 0xc4,
   kFatherHead = 0xc6,
   kFatherBody = 0xc8,
-  kBallFlags = 0x22,
   kSpareX = 17,
   kLightFlags = 0x3c,    // in front of the leaves
   kLightLarge = 0xaa,
@@ -31,11 +30,20 @@ static void DrawFather(void) {
   Grove_Picture(kStumpX, kFatherFoot + 1, hop + (beat == 2 ? 9 : 8 - beat), beat == 2 ? kFatherHeadUp : kFatherHead, kFatherFlags);
 }
 
+// Every ball has a colour of its own, so the one in play is not taken for the ones beside him. The first
+// of the three is red, then come blue and gold.
+static void DrawOneBall(int ball, int x, int foot, int z, uint8 turn) {
+  static const uint8 kColors[3] = {0x22, 0x24, 0x2c};
+  int color = (kGrove_Trees - ball) % 3;
+  uint8 tile = Grove_BallTile(color);
+  if (tile) Grove_Picture(x, foot, z, tile, kColors[color] | turn);
+}
+
 // The balls he can still throw lie beside him; the one in play is not among them.
-static void DrawSpares(uint8 tile) {
+static void DrawSpares(void) {
   int spare = g_grove->phase >= kGrove_Ready ? g_grove->lives - 1 : 2;
-  if (spare > 0) Grove_Picture(kStumpX - kSpareX, kFatherFoot + 3, 0, tile, kBallFlags);
-  if (spare > 1) Grove_Picture(kStumpX + kSpareX, kFatherFoot + 3, 0, tile, kBallFlags);
+  if (spare > 0) DrawOneBall(spare, kStumpX - kSpareX, kFatherFoot + 3, 0, 0);
+  if (spare > 1) DrawOneBall(spare - 1, kStumpX + kSpareX, kFatherFoot + 3, 0, 0);
 }
 
 static void DrawLights(int tree) {
@@ -79,22 +87,21 @@ static void DrawAnimal(int gap) {
   else Grove_Picture(s.x, y, z, z ? (frame_counter & 4 ? 0x8e : 0xac) : 0x86, (uint8)(kBirdFlags | flip));
 }
 
-static void DrawBall(uint8 tile) {
+static void DrawBall(void) {
   const GroveBall *b = &g_grove->ball;
   if (g_grove->phase < kGrove_Ready || g_grove->phase > kGrove_Won) return;
   if (g_grove->phase == kGrove_Won && (g_grove->timer & 2)) return;
   int x = b->x >> 8, y = b->y >> 8;
   Grove_Shadow(x, y + 7, true);
-  Grove_Picture(x, y + 7, b->z, tile, kBallFlags | kBallTurns[b->spin >> 5 & 3]);
+  DrawOneBall(g_grove->lives, x, y + 7, b->z, kBallTurns[b->spin >> 5 & 3]);
 }
 
 void GroveBall_Draw(void) {
-  uint8 ball = Grove_BallTile();
   DrawFather();
-  if (ball) DrawSpares(ball);
+  DrawSpares();
   for (int i = 0; i < kGrove_Trees; i++) {
     DrawAnimal(i);
     if (g_grove->ball.lit & (1 << i)) DrawLights(i);
   }
-  if (ball) DrawBall(ball);
+  DrawBall();
 }

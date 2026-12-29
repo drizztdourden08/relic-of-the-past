@@ -32,7 +32,7 @@ static void Bounce(GroveBall *b, int nx, int ny) {
   int off = (Grove_Random() & 127) - 64;
   Grove_Unit(b->dir_x - b->dir_y * off / kGrove_One, b->dir_y + b->dir_x * off / kGrove_One, &b->dir_x, &b->dir_y);
   b->speed -= b->speed / kLoss;
-  b->z_vel = 10;
+  b->z_vel = 6;
 }
 
 // Whether the ball touches the round thing at (cx, cy); then it is set beside it and turned around.

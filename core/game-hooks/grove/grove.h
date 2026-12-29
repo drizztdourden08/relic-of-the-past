@@ -210,7 +210,7 @@ void Grove_Shadow(int x, int y, bool large);
 void Grove_Small(int x, int y, int z, uint8 tile, uint8 flags);
 void Grove_StageEnd(void);
 // grove_art.c
-uint8 Grove_BallTile(void);
+uint8 Grove_BallTile(int color);
 uint8 Grove_PotTile(void);
 // grove_ball_draw.c, grove_pots_draw.c
 void GroveBall_Draw(void);

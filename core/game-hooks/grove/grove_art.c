@@ -18,11 +18,11 @@ enum {
   kSheetBytes = 0x4000,
   kSide = 16,
   kInk = 5,             // the black of a picture's outline
-  kShade = 2,           // the colour the dark side of the ball gets
+  kBalls = 3,
 };
 
 static uint8 g_ball_sheet[kSheetBytes];
-static uint8 g_ball_art[SPRITE_ART_BYTES];
+static uint8 g_ball_art[kBalls][SPRITE_ART_BYTES];
 static bool g_ball_ready;
 
 // The pixels of the 16x16 picture at |place| of a sheet.
@@ -54,15 +54,20 @@ static bool OnEdge(uint8 px[kSide][kSide], int x, int y) {
   return !px[y][x - 1] || !px[y][x + 1] || !px[y - 1][x] || !px[y + 1][x];
 }
 
-// The ball's dark side is as black as its outline and would read as half a ball, so it gets a colour.
+// The ball's dark side is as black as its outline and would read as half a ball, so it gets a darker
+// colour of the palette each ball is drawn in: red, blue and gold (grove_ball_draw.c).
+static const uint8 kShade[kBalls] = {2, 2, 7};
+
 static void MakeBall(void) {
   uint8 px[kSide][kSide], lit[kSide][kSide];
   Decompress(g_ball_sheet, kSprGfx(kBallSheet).ptr);
   Read(px, g_ball_sheet, kBallPlace);
-  for (int y = 0; y < kSide; y++)
-    for (int x = 0; x < kSide; x++)
-      lit[y][x] = px[y][x] == kInk && !OnEdge(px, x, y) ? kShade : px[y][x];
-  Write(g_ball_art, lit, false);
+  for (int ball = 0; ball < kBalls; ball++) {
+    for (int y = 0; y < kSide; y++)
+      for (int x = 0; x < kSide; x++)
+        lit[y][x] = px[y][x] == kInk && !OnEdge(px, x, y) ? kShade[ball] : px[y][x];
+    Write(g_ball_art[ball], lit, false);
+  }
   g_ball_ready = true;
 }
 
@@ -73,10 +78,10 @@ static uint8 Lend(int owner, const uint8 *art) {
   return block;
 }
 
-// The tile of the ball or the pot this frame, 0 when every block is lent out.
-uint8 Grove_BallTile(void) {
+// The tile of ball |color| or the pot this frame, 0 when every block is lent out.
+uint8 Grove_BallTile(int color) {
   if (!g_ball_ready) MakeBall();
-  return Lend(kBallOwner, g_ball_art);
+  return Lend(kBallOwner + color, g_ball_art[color]);
 }
 
 uint8 Grove_PotTile(void) {
