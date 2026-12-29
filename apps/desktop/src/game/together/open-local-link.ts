@@ -18,16 +18,19 @@ const openLocalLink = (port: number): RoomLink => {
     socket.send(framed);
   };
 
+  const takers: Readonly<Record<number, (from: string, body: Uint8Array) => void>> = {
+    [NOTE.message]: (from, body) => events?.message(from, body),
+    [NOTE.joined]: (from) => events?.joined(from),
+    [NOTE.left]: (from) => events?.left(from),
+    [NOTE.listed]: (_from, body) => ears?.heard(readEntry(body)),
+    [NOTE.caughtUp]: () => ears?.caughtUp(),
+  };
+
   socket.addEventListener('open', () => events?.opened());
   socket.addEventListener('message', ({ data }: MessageEvent<unknown>) => {
     if (!(data instanceof ArrayBuffer)) return;
-    const bytes = new Uint8Array(data);
-    const from = String(bytes[1]);
-    if (bytes[0] === NOTE.message) events?.message(from, bytes.subarray(2));
-    if (bytes[0] === NOTE.joined) events?.joined(from);
-    if (bytes[0] === NOTE.left) events?.left(from);
-    if (bytes[0] === NOTE.listed) ears?.heard(readEntry(bytes.subarray(2)));
-    if (bytes[0] === NOTE.caughtUp) ears?.caughtUp();
+    const [note = 0, from = 0, ...body] = new Uint8Array(data);
+    takers[note]?.(String(from), Uint8Array.from(body));
   });
 
   return {
