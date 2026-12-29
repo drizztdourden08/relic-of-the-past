@@ -32,6 +32,7 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
   build: t('build-code:build'),
   runCode: t('widgets:timer.card.runCode'),
   raceHeadings: { finished: t('race:end.finished'), 'given-up': t('race:end.forfeited') },
+  raceEnded: t('race-lobby:end.ended'),
   raceCode: t('race:code.short'),
   raceRules: t('race:rules-kept.label'),
   rulesKept: t('race:rules-kept.yes'),
@@ -53,6 +54,7 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
     copied: t('widgets:timer.chip.copied'),
     'dev-tools': t('widgets:timer.chip.dev-tools'),
     'rules-changed': t('race:chip.rules-changed'),
+    'race-ended': t('race-lobby:chip.race-ended'),
   },
 });
 

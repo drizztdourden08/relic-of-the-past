@@ -1,6 +1,7 @@
 /* @layer renderer-lib @kind barrel */
 export { classicStart } from './classic-start';
 export { freshRaceDraft } from './fresh-race-draft';
+export { itemsText } from './items-text';
 export { lastRaceOf } from './last-race-of';
 export { setupOfDraft } from './setup-of-draft';
 export { startOfProfile } from './start-of-profile';

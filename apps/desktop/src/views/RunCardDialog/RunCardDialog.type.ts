@@ -33,6 +33,7 @@ interface RunCardWords {
   rom: string;
   build: string;
   runCode: string;
+  raceEnded: string;
   raceHeadings: Partial<Record<RunStatus, string>>;
   raceCode: string;
   raceRules: string;

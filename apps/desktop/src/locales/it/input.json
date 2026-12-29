@@ -115,5 +115,9 @@
   "controls.presetMessage": "Assegnare \"{deviceName}\" a questo profilo e applicarne le mappature predefinite? Questo sovrascrive tutte le assegnazioni attuali.",
   "controls.deleteMessage": "Eliminare \"{profileName}\"? L'operazione non si può annullare.",
   "controls.inputConnected": "{name} è collegato.",
-  "controls.inputNotConnected": "{name} non è collegato."
+  "controls.inputNotConnected": "{name} non è collegato.",
+  "overlay.direction.up": "Su",
+  "overlay.direction.right": "Destra",
+  "overlay.direction.down": "Giù",
+  "overlay.direction.left": "Sinistra"
 }
