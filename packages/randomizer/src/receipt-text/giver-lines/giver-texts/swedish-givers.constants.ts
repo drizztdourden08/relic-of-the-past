@@ -36,6 +36,7 @@ const SWEDISH_GIVERS: GiverTexts = {
     ['Uhh... Jag ville ge dig det här: {item}.', 'Till dig: {item}.'],
   ],
   stumpy: [['Då får du det här av mig: {item}. Lycka till!', 'Till dig: {item}.']],
+  mazeStart: [['Välkommen till labyrinten. Nå slutet inom {seconds} sekunder så får du det här: {item}.', 'Nå slutet inom {seconds} sekunder, så är det ditt: {item}.'], ['Tiden börjar nu. Spring!']],
   mazeRace: [['Du klarade det! Grattis! Här är ditt pris: {item}!', 'Grattis! Till dig: {item}!']],
   merchantOffers: {
     ask: ['Kom och titta! Till salu för bara 100 rupier: {item}!', 'För 100 rupier: {item}!'],

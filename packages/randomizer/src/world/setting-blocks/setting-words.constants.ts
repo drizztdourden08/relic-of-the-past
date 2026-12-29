@@ -2,7 +2,6 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { SettingChoice } from '../setting-pattern';
 
-/** The ways a place can be set, in the words every block uses. */
 const WAY = {
   original: { value: 'original', label: msg('randomizer-world:block.way.original') },
   bySeed: { value: 'by-seed', label: msg('randomizer-world:block.way.by-seed') },

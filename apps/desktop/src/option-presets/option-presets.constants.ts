@@ -2,7 +2,6 @@
 
 const FORM_SCOPE = 'form';
 
-/** Starts the text of a shared preset. The number is the version of the text. */
 const PRESET_TEXT_HEAD = 'rotp-preset-1.';
 
 const PRESET_FILE_EXTENSION = 'rpreset';

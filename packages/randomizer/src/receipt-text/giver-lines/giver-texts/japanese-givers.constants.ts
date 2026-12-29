@@ -36,6 +36,7 @@ const JAPANESE_GIVERS: GiverTexts = {
     ['うう。 これを わたしたかった。 {item}じゃ。', '{item}を あげよう。'],
   ],
   stumpy: [['それなら {item}を あげよう。 がんばって!', '{item}を あげよう。']],
+  mazeStart: [['めいろへ ようこそ! {seconds}びょう いないに ゴールすれば {item}を さしあげます!', '{seconds}びょう いないに ゴールで {item}!'], ['では スタート!']],
   mazeRace: [['ごうかくです! おめでとう! {item}を さしあげます!', 'おめでとう! {item}を どうぞ!']],
   merchantOffers: {
     ask: ['さあ いらっしゃい! {item}が たったの 100ルピーだよ!', '{item}が 100ルピー!'],

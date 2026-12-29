@@ -1,5 +1,5 @@
 /* @layer shared-asset-extraction @kind constants */
-const CURRENT_BAKE_VERSION = 11;
+const CURRENT_BAKE_VERSION = 13;
 
 const STAMP_OFFSET = 48;
 const STAMP_MAGIC = 'RPBK';

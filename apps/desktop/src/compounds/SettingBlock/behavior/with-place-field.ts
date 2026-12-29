@@ -1,11 +1,6 @@
 /* @layer renderer-components @kind logic */
-import type { BlockSetting, FieldValue } from '@rotp/randomizer';
-
-interface PlaceFieldEdit {
-  place: string;
-  field: string;
-  value: FieldValue;
-}
+import type { BlockSetting } from '@rotp/randomizer';
+import type { PlaceFieldEdit } from './with-place-field.type';
 
 const withPlaceField = (setting: BlockSetting, { place, field, value }: PlaceFieldEdit): BlockSetting => ({
   ...setting,

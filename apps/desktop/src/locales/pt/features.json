@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Mostra as rupias no mundo como gemas coloridas simples, uma cor por valor, em vez da imagem com o valor escrito ao lado. Só muda a aparência, nunca o que você recebe. Ligado por padrão; não existe no jogo original, então desligue para manter a paridade com o original.",
   "feature.itemSheen.label": "Brilho de itens",
   "feature.itemSheen.message": "Faz os itens no mundo refletirem a luz a cada segundo ou so, para que um item no chão se destaque do cenário. Puramente visual. Não existe no jogo original, então deixe desligado para manter a paridade com o original.",
+  "feature.mapMemory.label": "Memória do mapa",
+  "feature.mapMemory.message": "Lembra onde você esteve ao ar livre e o que uma sala mostrou, como um baú que apareceu ou um chão que quebrou, para que os mapas do HUD possam desenhar isso. Desativada, esses mapas não ficam disponíveis. Não existe no jogo original, então deixe desativada para o comportamento original.",
   "feature.showMaxItemsInYellow.label": "Mostrar máximos em amarelo",
   "feature.showMaxItemsInYellow.message": "Mostra a quantidade de itens em amarelo quando você tem o máximo daquele item. Só muda a cor do HUD e não afeta a jogabilidade.",
   "feature.autoSkipDialog.label": "Pular diálogo automaticamente",

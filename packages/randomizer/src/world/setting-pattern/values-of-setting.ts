@@ -1,6 +1,6 @@
 /* @layer shared-game @kind logic */
 import { entryOf } from '../../checked-access';
-import { codecOf } from './fields/codec-of';
+import { boundField } from './fields/bound-field';
 import { placesOfBlock } from './places-of-block';
 import { settingKeys } from './setting-keys';
 import type { OptionValue, OptionValues } from '../options.type';
@@ -8,7 +8,7 @@ import type { BlockSetting, SettingBlock } from './setting-block.type';
 import type { FieldValues, SettingFields } from './setting-field.type';
 
 const writeFields = (fields: SettingFields, held: FieldValues, keyOf: (field: string) => string): [string, OptionValue][] =>
-  Object.entries(fields).flatMap(([id, field]) => Object.entries(codecOf(field).write(field, entryOf(held, id)))
+  Object.entries(fields).flatMap(([id, field]) => Object.entries(boundField(field).write(entryOf(held, id)))
     .map(([suffix, value]): [string, OptionValue] => [`${keyOf(id)}${suffix}`, value]));
 
 const valuesOfSetting = (block: SettingBlock, { shared, common, places }: BlockSetting): OptionValues => ({

@@ -172,6 +172,7 @@
   "notice.item-sent": "Envoyé à {player} : {item}",
   "notice.own-check": "Vous avez trouvé votre objet : {item}",
   "notice.other-found": "{player} a trouvé son objet : {item}",
+  "notice.partner-found": "{player} a trouvé : {item}",
   "notice.other-sent": "{player} a envoyé {item} à {other}",
   "notice.joined-playing": "{player} a rejoint la salle et joue à {game}",
   "notice.joined": "{player} a rejoint la salle",
@@ -185,6 +186,7 @@
   "notice.hidden.item-received": "Reçu de la part d'un autre joueur : {item}",
   "notice.hidden.item-sent": "Envoyé à un autre joueur : {item}",
   "notice.hidden.other-found": "Un autre joueur a trouvé son objet : {item}",
+  "notice.hidden.partner-found": "Un autre joueur a trouvé : {item}",
   "notice.hidden.other-sent": "Un joueur a envoyé {item} à un autre joueur",
   "notice.hidden.joined-playing": "Un autre joueur a rejoint la salle et joue à {game}",
   "notice.hidden.joined": "Un autre joueur a rejoint la salle",
@@ -237,5 +239,10 @@
   "notice.many.releases": "{count, plural, one {# libération ou récupération} other {# libérations et récupérations}}",
   "notice.many.deaths": "{count, plural, one {# mort} other {# morts}}",
   "notice.many.chats": "{count, plural, one {# message de discussion} other {# messages de discussion}}",
-  "group.minigames": "Mini-jeux"
+  "group.minigames": "Mini-jeux",
+  "minigame.name.chest": "Jeu des coffres, village des Hors-la-loi",
+  "minigame.name.kakariko": "Jeu des coffres, Cocorico",
+  "minigame.name.lost-woods": "Jeu des coffres, Bois perdus",
+  "minigame.name.digging": "Jeu de creusage",
+  "minigame.name.archery": "Tir à l'arc"
 }

@@ -236,6 +236,7 @@
   "settings-sections.label.clear-old-room-enemies": "Clear enemies between rooms",
   "settings-sections.label.hud-count-layout": "Counter layout",
   "settings-sections.label.hud-countdown-style": "Countdown style",
+  "settings-sections.label.map-memory": "Map memory",
   "settings-sections.label.hud-streamer-mode": "Streamer mode",
   "settings-sections.label.hud-heart-mode": "Hearts",
   "settings-sections.label.hud-magic-mode": "Magic meter",

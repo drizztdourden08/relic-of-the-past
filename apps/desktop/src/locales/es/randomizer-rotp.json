@@ -172,6 +172,7 @@
   "notice.item-sent": "Enviado a {player}: {item}",
   "notice.own-check": "Has encontrado tu objeto: {item}",
   "notice.other-found": "{player} ha encontrado su objeto: {item}",
+  "notice.partner-found": "{player} ha encontrado {item}",
   "notice.other-sent": "{player} ha enviado {item} a {other}",
   "notice.joined-playing": "{player} se ha unido y juega a {game}",
   "notice.joined": "{player} se ha unido",
@@ -185,6 +186,7 @@
   "notice.hidden.item-received": "Has recibido {item} de otro jugador",
   "notice.hidden.item-sent": "Enviado a otro jugador: {item}",
   "notice.hidden.other-found": "Otro jugador ha encontrado su objeto: {item}",
+  "notice.hidden.partner-found": "Otro jugador ha encontrado {item}",
   "notice.hidden.other-sent": "Un jugador ha enviado {item} a otro jugador",
   "notice.hidden.joined-playing": "Otro jugador se ha unido y juega a {game}",
   "notice.hidden.joined": "Otro jugador se ha unido",
@@ -237,5 +239,10 @@
   "notice.many.releases": "{count, plural, one {# liberación o recogida} other {# liberaciones y recogidas}}",
   "notice.many.deaths": "{count, plural, one {# muerte} other {# muertes}}",
   "notice.many.chats": "{count, plural, one {# mensaje de chat} other {# mensajes de chat}}",
-  "group.minigames": "Minijuegos"
+  "group.minigames": "Minijuegos",
+  "minigame.name.chest": "Juego de cofres, Aldea de los Marginados",
+  "minigame.name.kakariko": "Juego de cofres, Kakariko",
+  "minigame.name.lost-woods": "Juego de cofres, Bosque perdido",
+  "minigame.name.digging": "Juego de cavar",
+  "minigame.name.archery": "Tiro con arco"
 }

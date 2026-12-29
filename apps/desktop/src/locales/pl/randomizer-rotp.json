@@ -172,6 +172,7 @@
   "notice.item-sent": "Wysłano do gracza {player}: {item}",
   "notice.own-check": "Znaleziono twój przedmiot: {item}",
   "notice.other-found": "{player} znajduje swój przedmiot: {item}",
+  "notice.partner-found": "{player} znajduje: {item}",
   "notice.other-sent": "{player} wysyła do gracza {other}: {item}",
   "notice.joined-playing": "{player} dołącza i gra w {game}",
   "notice.joined": "{player} dołącza",
@@ -185,6 +186,7 @@
   "notice.hidden.item-received": "Otrzymano od innego gracza: {item}",
   "notice.hidden.item-sent": "Wysłano do innego gracza: {item}",
   "notice.hidden.other-found": "Inny gracz znajduje swój przedmiot: {item}",
+  "notice.hidden.partner-found": "Inny gracz znajduje: {item}",
   "notice.hidden.other-sent": "Jeden z graczy wysyła innemu graczowi: {item}",
   "notice.hidden.joined-playing": "Inny gracz dołącza i gra w {game}",
   "notice.hidden.joined": "Inny gracz dołącza",
@@ -237,5 +239,10 @@
   "notice.many.releases": "{count, plural, one {# uwolnienie lub zebranie} few {# uwolnienia i zebrania} many {# uwolnień i zebrań} other {# uwolnienia i zebrania}}",
   "notice.many.deaths": "{count, plural, one {# śmierć} few {# śmierci} many {# śmierci} other {# śmierci}}",
   "notice.many.chats": "{count, plural, one {# wiadomość na czacie} few {# wiadomości na czacie} many {# wiadomości na czacie} other {# wiadomości na czacie}}",
-  "group.minigames": "Minigry"
+  "group.minigames": "Minigry",
+  "minigame.name.chest": "Gra w skrzynie, Wioska Wyrzutków",
+  "minigame.name.kakariko": "Gra w skrzynie, Kakariko",
+  "minigame.name.lost-woods": "Gra w skrzynie, Zagubiony Las",
+  "minigame.name.digging": "Gra w kopanie",
+  "minigame.name.archery": "Łucznictwo"
 }

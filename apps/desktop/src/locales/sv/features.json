@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Visar rupier som ligger i världen som enkla färgade juveler, en färg för varje värde, i stället för bilden med beloppet skrivet bredvid. Ändrar bara utseendet, aldrig vad du får. På som standard; finns inte i originalspelet, så slå av för vanillaparitet.",
   "feature.itemSheen.label": "Föremålsglans",
   "feature.itemSheen.message": "Får föremål som ligger i världen att fånga ljuset ungefär varje sekund, så att ett föremål på marken sticker ut från omgivningen. Enbart en visuell effekt. Finns inte i originalspelet, så låt vara av för vanillaparitet.",
+  "feature.mapMemory.label": "Kartminne",
+  "feature.mapMemory.message": "Kommer ihåg var du har varit utomhus och vad ett rum har visat dig, som en kista som dök upp eller ett golv som brast, så att HUD:ens kartor kan rita det. Avstängt är de kartorna inte tillgängliga. Finns inte i originalspelet, så låt det vara avstängt för originalets beteende.",
   "feature.showMaxItemsInYellow.label": "Visa maxade föremål i gult",
   "feature.showMaxItemsInYellow.message": "Visar föremålsantal i gult när du har max av det föremålet. Ändrar bara HUD-färgen och påverkar inte spelet.",
   "feature.autoSkipDialog.label": "Hoppa över dialog automatiskt",

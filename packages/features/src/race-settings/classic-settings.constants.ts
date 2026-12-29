@@ -92,6 +92,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   hudMagicMode: 'original',
   hudCountLayout: 'original',
   hudCountdownStyle: 'pixel',
+  mapMemory: false,
   showMaxItemsInYellow: false,
   dialogBox: 'original',
   dialogButtonPrompts: false,

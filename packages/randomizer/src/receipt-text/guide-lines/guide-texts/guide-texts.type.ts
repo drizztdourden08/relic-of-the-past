@@ -26,6 +26,8 @@ interface GuideTexts {
   stumpyFlute: Question;
   neighbourZora: Speech;
   gossipSwamp: Speech;
+  gossipSwampSecret: Speech;
+  gossipSwampOpen: Speech;
   fortuneTower: Speech;
 }
 

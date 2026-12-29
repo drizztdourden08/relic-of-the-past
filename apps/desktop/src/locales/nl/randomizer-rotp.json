@@ -172,6 +172,7 @@
   "notice.item-sent": "{item} verstuurd naar {player}",
   "notice.own-check": "Je hebt je eigen voorwerp gevonden: {item}",
   "notice.other-found": "{player} heeft het eigen voorwerp gevonden: {item}",
+  "notice.partner-found": "{player} heeft gevonden: {item}",
   "notice.other-sent": "{player} heeft {item} naar {other} gestuurd",
   "notice.joined-playing": "{player} doet mee en speelt {game}",
   "notice.joined": "{player} doet mee",
@@ -185,6 +186,7 @@
   "notice.hidden.item-received": "{item} ontvangen van een andere speler",
   "notice.hidden.item-sent": "{item} verstuurd naar een andere speler",
   "notice.hidden.other-found": "Een andere speler heeft het eigen voorwerp gevonden: {item}",
+  "notice.hidden.partner-found": "Een andere speler heeft gevonden: {item}",
   "notice.hidden.other-sent": "Een speler heeft {item} naar een andere speler gestuurd",
   "notice.hidden.joined-playing": "Een andere speler doet mee en speelt {game}",
   "notice.hidden.joined": "Een andere speler doet mee",
@@ -237,5 +239,10 @@
   "notice.many.releases": "{count, plural, one {# keer vrijgegeven of verzameld} other {# keer vrijgegeven of verzameld}}",
   "notice.many.deaths": "{count, plural, one {# dood} other {# doden}}",
   "notice.many.chats": "{count, plural, one {# chatbericht} other {# chatberichten}}",
-  "group.minigames": "Minigames"
+  "group.minigames": "Minigames",
+  "minigame.name.chest": "Kistenspel, Dorp der Verstotenen",
+  "minigame.name.kakariko": "Kistenspel, Kakariko",
+  "minigame.name.lost-woods": "Kistenspel, Verloren Woud",
+  "minigame.name.digging": "Graafspel",
+  "minigame.name.archery": "Boogschieten"
 }

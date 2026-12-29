@@ -23,7 +23,7 @@ Facts about `packages/asset-extraction` that the code cannot say on its own. Eac
   - v4: one more after those, a shelf's thanks over a purchase's hold-up (`packages/asset-extraction/src/text/data/randomizer-templates`, shown by `core/game-hooks/shop_overrides.c`).
   - v9: the template lines follow the set's language (`packages/asset-extraction/src/text/data/randomizer-templates/template-translations.constants.ts`).
   - v10: four lines for quarter magic after the templates (`packages/asset-extraction/src/text/data/quarter-magic-lines`, shown by `core/game-hooks/cut_quarter_magic.c`).
-  - v11: nineteen lines for the hosts of the two games in the grove after those (`packages/asset-extraction/src/text/data/grove-lines`, shown by `core/game-hooks/grove/grove_talk.c`).
+  - v13: nineteen lines for the hosts of the two games in the grove after those (`packages/asset-extraction/src/text/data/grove-lines`, shown by `core/game-hooks/grove/grove_talk.c`).
 
 ## packages/asset-extraction/src/buffer/index.ts
 

@@ -36,6 +36,7 @@ const DUTCH_GIVERS: GiverTexts = {
     ['Uhh... Dit wilde ik je geven: {item}.', 'Voor jou: {item}.'],
   ],
   stumpy: [['Dan geef ik je dit: {item}. Veel succes!', 'Voor jou: {item}.']],
+  mazeStart: [['Welkom in het doolhof. Bereik het einde binnen {seconds} seconden en je krijgt dit: {item}.', 'Het einde binnen {seconds} seconden, en dit is voor jou: {item}.'], ['De tijd gaat nu in. Rennen!']],
   mazeRace: [['Gehaald! Gefeliciteerd! Dit is je prijs: {item}!', 'Gefeliciteerd! Voor jou: {item}!']],
   merchantOffers: {
     ask: ['Kom maar kijken! Nu te koop voor maar 100 Rupees: {item}!', 'Voor 100 Rupees: {item}!'],

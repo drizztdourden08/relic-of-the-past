@@ -18,11 +18,9 @@ interface SettingChoice {
 interface FieldBase {
   label: Text;
   help?: Text;
-  /** Leaves the field out of the form while another field of the same place makes it idle. */
   shown?: (values: FieldValues) => boolean;
 }
 
-/** One choice out of a few. The way of a place (original, by seed, custom) is a pick too. */
 interface PickField extends FieldBase {
   kind: 'pick';
   of: readonly SettingChoice[];
@@ -38,7 +36,6 @@ interface NumberField extends FieldBase {
   valueText?: (value: number) => Text;
 }
 
-/** Two ends. The same value at both ends is fixed, apart lets the seed pick inside. */
 interface RangeField extends FieldBase {
   kind: 'range';
   min: number;
@@ -53,14 +50,12 @@ interface SwitchField extends FieldBase {
   start: boolean;
 }
 
-/** What may take part. */
 interface TicksField extends FieldBase {
   kind: 'ticks';
   of: readonly SettingChoice[];
   start: readonly string[];
 }
 
-/** How often each part comes, in percent. The shares always make 100 together. */
 interface SharesField extends FieldBase {
   kind: 'shares';
   of: readonly SettingChoice[];

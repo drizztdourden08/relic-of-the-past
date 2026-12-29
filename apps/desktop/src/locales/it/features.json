@@ -103,6 +103,8 @@
   "feature.coloredRupees.message": "Mostra le rupie nel mondo come semplici gemme colorate, un colore per ogni valore, invece dell'immagine con l'importo scritto accanto. Cambia solo l'aspetto, mai ciò che ottieni. Attivo di default; non presente nel gioco originale, quindi disattivalo per la parità con l'originale.",
   "feature.itemSheen.label": "Lucentezza oggetti",
   "feature.itemSheen.message": "Fa brillare gli oggetti nel mondo ogni secondo circa, così un oggetto a terra risalta dallo scenario. Solo un effetto visivo. Non presente nel gioco originale, quindi lascialo disattivato per la parità con l'originale.",
+  "feature.mapMemory.label": "Memoria della mappa",
+  "feature.mapMemory.message": "Ricorda dove sei stato all'aperto e che cosa ti ha mostrato una stanza, come un forziere apparso o un pavimento crollato, così le mappe dell'HUD possono disegnarlo. Se disattivata, quelle mappe non sono disponibili. Non è nel gioco originale, quindi lasciala disattivata per il comportamento originale.",
   "feature.showMaxItemsInYellow.label": "Mostra massimi in giallo",
   "feature.showMaxItemsInYellow.message": "Mostra i contatori degli oggetti in giallo quando ne hai il massimo. Cambia solo il colore dell'HUD e non influisce sul gioco.",
   "feature.autoSkipDialog.label": "Salta dialoghi automaticamente",

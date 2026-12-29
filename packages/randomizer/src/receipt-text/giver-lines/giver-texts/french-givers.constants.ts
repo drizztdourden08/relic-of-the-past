@@ -36,6 +36,7 @@ const FRENCH_GIVERS: GiverTexts = {
     ['Euh... Je voulais te donner ceci: {item}.', 'C\'est pour toi: {item}.'],
   ],
   stumpy: [['Alors je te donne ceci: {item}. Bonne chance!', 'C\'est pour toi: {item}.']],
+  mazeStart: [['Bienvenue dans le labyrinthe. Trouve la sortie en {seconds} secondes et tu gagnes ceci: {item}.', 'La sortie en {seconds} secondes, et c\'est à toi: {item}.'], ['Le temps commence maintenant. Vas-y!']],
   mazeRace: [['Tu es qualifié! Bravo! Voici ta récompense: {item}!', 'Bravo! C\'est à toi: {item}!']],
   merchantOffers: {
     ask: ['Approchez! En vente au tout petit prix de 100 Rubis: {item}!', 'Pour 100 Rubis: {item}!'],

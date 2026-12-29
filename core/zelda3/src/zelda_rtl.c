@@ -342,7 +342,11 @@ static bool BuildDungeonWorldTilemap(bool in_transition) {
   if (in_transition) {
     if (!g_dun_src_valid && subsubmodule_index == 0)
       ZeldaSnapshotDungeonTransitionSource();
-    if (subsubmodule_index >= 2 || g_dun_fade_in > 0)
+    // A way that fades to black shows the room being left until it is black, and the incoming one
+    // alone after that.
+    if (GbaAlttp_RoomChangesInBlack())
+      g_dun_src_valid = false;
+    else if (!GbaAlttp_WayFades() && (subsubmodule_index >= 2 || g_dun_fade_in > 0))
       g_dun_fade_in++;
     g_dun_fade_out = kDunFadeFrames;
   } else if (g_dun_fade_out > 0) {
@@ -707,6 +711,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // developer tools that read them are on.
   g_ppu_diag = (enhanced_features0 & kFeatures0_DeveloperTools) ? 1 : 0;
 
+  GameHook_MedallionSigns(g_zenv.ppu->vram);  // the seed's medallion on the ground (medallion_signs.c)
   GameHook_DialogHighlightDrawBegin();  // undone by the End call after the draw (dialog_highlight_draw.c)
   GameHook_ReplaceHandOver(g_zenv.ppu, render_flags);  // undone by GameHook_ReplaceDrawEnd after the draw
   PpuBeginDrawing(g_zenv.ppu, pixel_buffer, pitch, render_flags);
@@ -1356,7 +1361,7 @@ static const uint32 kGateWordParityMask[kGateWordCount] = {
   kFeatures2_WidescreenLinkHideViaOffscreenY | kFeatures2_SaveMenuLockoutAfterMedallionFix |
   kFeatures2_FixBunnyPaletteAfterMap | kFeatures2_MountainGraphics |
   kFeatures2_WidescreenPlayArea | kFeatures2_WidescreenIdleAI | kFeatures2_TitleOverride |
-  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens,
+  kFeatures2_HostMenu | kFeatures2_ModernControls | kFeatures2_LanguageScreens | kFeatures2_MapMemory,
 
   // features3: cheats (the master + all four per-category permission bits), the randomizer item-override
   // table, tracker notifications, the custom player sprite/palette, and the HUD override all diverge
@@ -1454,6 +1459,7 @@ typedef struct {
 
 static const CheatWramSlot kCheatWramSlots[] = {
   { 0x37F, GameHook_GetWantedIgnoreCollision },  // cheatWalkThroughWalls
+  { kRam_OpenWorld, OpenWorld_WantedByte },      // the switches of an open world
   { kRam_GroveGames, GameHook_GroveWantedByte },  // the games in the clearing of the flute boy
 };
 

@@ -250,7 +250,7 @@ const uint8 *GetMap8toTileAttr() {
 }
 
 const uint16 *GetMap16toMap8Table() {
-  return kMap16ToMap8;
+  return GameHook_Map16Table(kMap16ToMap8, kMap16ToMap8_SIZE);
 }
 
 bool LookupInOwEntranceTab(uint16 r0, uint16 r2) {
@@ -900,6 +900,7 @@ void Module09_LoadAuxGFX() {  // 82ab88
   save_ow_event_info[0x7b] &= ~0x20;
   save_dung_info[267] &= ~0x80;
   save_dung_info[40] &= ~0x100;
+  GameHook_KeepDamOpen();
   LoadTransAuxGFX();
   PrepTransAuxGfx();
   nmi_disable_core_updates = nmi_subroutine_index = 9;
@@ -2007,7 +2008,7 @@ void Overworld_LoadBirdTravelPos(int k) {  // 82ec47
   overworld_unk3 = kBirdTravel_Unk3[k];
   overworld_unk1_neg = -overworld_unk1;
   overworld_unk3_neg = -overworld_unk3;
-  overworld_area_index = overworld_screen_index = kBirdTravel_ScreenIndex[k];
+  overworld_area_index = overworld_screen_index = GameHook_BirdLanding(k, kBirdTravel_ScreenIndex[k]);
 
   map16_load_src_off = kBirdTravel_Map16LoadSrcOff[k];
   map16_load_var2 = (map16_load_src_off - 0x400 & 0xf80) >> 7;
@@ -2117,6 +2118,7 @@ void Overworld_HandleOverlaysAndBombDoors() {  // 82ef29
     dung_bg2[pos + 1] = 0xdb5;
   }
   GbaAlttp_ApplyPyramidEntrance();
+  GameHook_MazeFieldApply(dung_bg2, overworld_screen_index);
 }
 
 void TriggerAndFinishMapLoadStripe_Y(int n) {  // 82ef7a
@@ -3574,6 +3576,13 @@ uint16 Overworld_RevealSecret(uint16 pos) {  // 9bc8a4
 
   if (overworld_screen_index >= 0x80) {
 fail:
+    AdjustSecretForPowder();
+    return 0;
+  }
+
+  int maze_secret = GameHook_MazeSecret(pos);
+  if (maze_secret >= 0) {
+    BYTE(dung_secrets_unk1) = maze_secret;
     AdjustSecretForPowder();
     return 0;
   }

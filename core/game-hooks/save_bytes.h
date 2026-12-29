@@ -19,7 +19,7 @@
 //
 // ADDING A CLAIM. Insert it in ASCENDING address order, give it a base and a count, name
 // the owner and the meaning, and add the two matching asserts. The gaps (0xF406-0xF40F,
-// 0xF41F, 0xF465-0xF4BF, 0xF4C8-0xF4FB) are free.
+// 0xF41F, 0xF49A-0xF4BF, 0xF4C8-0xF4FB) are free.
 //
 // THE TS MIRROR. packages/game-core/src/save-file/hook-save-bytes.ts restates these
 // addresses for the offline save-file reader;
@@ -138,6 +138,32 @@
 // took, so a reload in the middle of a batch does not take them again. Zero on a vanilla file.
 #define SRM_AP_TAKEN_AHEAD 0xF464
 
+// ─── 0xF465-0xF475: map_memory.c, outdoor screens walked on ───
+// One bit per outdoor screen of either world, then one per special area. Written only while
+// kFeatures2_MapMemory is set. Zero on a vanilla file.
+#define SRM_MAP_SCREENS 0xF465
+#define SRM_MAP_SCREENS_COUNT 17
+
+// ─── 0xF476-0xF481: map_memory.c, things a room has shown ───
+// One bit per entry of kMapSeen: a chest that appeared, a cracked floor that was opened, a dark room
+// that was lit. The same gate. Zero on a vanilla file.
+#define SRM_MAP_SEEN 0xF476
+#define SRM_MAP_SEEN_COUNT 12
+
+// ─── 0xF482-0xF499: minigames/, what each minigame of a seed has given so far ───
+// SRM_MINIGAME_RESULTS_READ: two bytes per game with a result list (the three chest games, the
+// digging game), how many results were read from the front of it. SRM_MINIGAME_ROUNDS: one byte per
+// game, archery the last, the rounds paid for. SRM_ARCHERY_GOALS_REACHED: one bit per archery goal.
+// SRM_MINIGAME_ITEMS_GIVEN: two bytes per game, one bit per item of the seed handed over. None of
+// them rewinds, so no result comes twice. All zero outside a seed.
+#define SRM_MINIGAME_RESULTS_READ 0xF482
+#define SRM_MINIGAME_RESULTS_READ_COUNT 8
+#define SRM_MINIGAME_ROUNDS 0xF48A
+#define SRM_MINIGAME_ROUNDS_COUNT 5
+#define SRM_ARCHERY_GOALS_REACHED 0xF48F
+#define SRM_MINIGAME_ITEMS_GIVEN 0xF490
+#define SRM_MINIGAME_ITEMS_GIVEN_COUNT 10
+
 // ─── 0xF4C0-0xF4C7: grove/grove_save.c, the two games in the clearing of the flute boy ───
 // Two bytes with the most rounds won in a row, the Light World's game first; one with the first wins
 // already rewarded (bit 0 Light World, bit 1 Dark World); two that count the games played, which pick
@@ -195,8 +221,20 @@ _Static_assert(SRM_SHARED_SLOTS >= SRM_GEAR_OWNED + SRM_GEAR_OWNED_COUNT,
                "shared slots overlap the owned gear");
 _Static_assert(SRM_AP_TAKEN_AHEAD >= SRM_SHARED_SLOTS + 1,
                "online items taken ahead overlap the shared slots");
-_Static_assert(SRM_GROVE_BEST >= SRM_AP_TAKEN_AHEAD + 1,
-               "the games in the grove overlap the online items taken ahead");
+_Static_assert(SRM_MAP_SCREENS >= SRM_AP_TAKEN_AHEAD + 1,
+               "the walked screens overlap the online items taken ahead");
+_Static_assert(SRM_MAP_SEEN >= SRM_MAP_SCREENS + SRM_MAP_SCREENS_COUNT,
+               "the things a room has shown overlap the walked screens");
+_Static_assert(SRM_MINIGAME_RESULTS_READ >= SRM_MAP_SEEN + SRM_MAP_SEEN_COUNT,
+               "minigame results read overlap the things a room has shown");
+_Static_assert(SRM_MINIGAME_ROUNDS >= SRM_MINIGAME_RESULTS_READ + SRM_MINIGAME_RESULTS_READ_COUNT,
+               "minigame rounds overlap the minigame results read");
+_Static_assert(SRM_ARCHERY_GOALS_REACHED >= SRM_MINIGAME_ROUNDS + SRM_MINIGAME_ROUNDS_COUNT,
+               "archery goals overlap the minigame rounds");
+_Static_assert(SRM_MINIGAME_ITEMS_GIVEN >= SRM_ARCHERY_GOALS_REACHED + 1,
+               "minigame items given overlap the archery goals");
+_Static_assert(SRM_GROVE_BEST >= SRM_MINIGAME_ITEMS_GIVEN + SRM_MINIGAME_ITEMS_GIVEN_COUNT,
+               "the games in the grove overlap the minigame items given");
 _Static_assert(SRM_GROVE_FIRST >= SRM_GROVE_BEST + SRM_GROVE_BEST_COUNT && SRM_GROVE_TRIES >= SRM_GROVE_FIRST + 1 && SRM_GROVE_ITEMS >= SRM_GROVE_TRIES + SRM_GROVE_TRIES_COUNT,
                "the bytes of the games in the grove overlap each other");
 _Static_assert(SRM_FOUR_SWORD_PARTS >= SRM_GROVE_ITEMS + SRM_GROVE_ITEMS_COUNT,

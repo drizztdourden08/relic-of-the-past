@@ -1,21 +1,17 @@
 /* @layer shared-game @kind logic */
+import { WHOLE } from './balanced-shares.constants';
 import type { SettingShares } from '../setting-field.type';
+import type { SharePart } from './balanced-shares.type';
 
-const WHOLE = 100;
-
-type Part = readonly [part: string, share: number];
-
-/** Splits `room` over the other parts as they stood, in whole percents. The rounding goes to the largest of them. */
-const splitOf = (others: readonly Part[], room: number): SettingShares => {
+const splitOf = (others: readonly SharePart[], room: number): SettingShares => {
   const held = others.reduce((sum, [, share]) => sum + share, 0);
-  const split = others.map(([part, share]): Part =>
+  const split = others.map(([part, share]): SharePart =>
     [part, Math.floor(held === 0 ? room / others.length : (share / held) * room)]);
   const rest = room - split.reduce((sum, [, share]) => sum + share, 0);
-  const largest = split.reduce<Part | undefined>((top, each) => (top === undefined || each[1] > top[1] ? each : top), undefined);
+  const largest = split.reduce<SharePart | undefined>((top, each) => (top === undefined || each[1] > top[1] ? each : top), undefined);
   return Object.fromEntries(split.map(([part, share]) => [part, part === largest?.[0] ? share + rest : share]));
 };
 
-/** Sets one share and lets the others give or take, so the whole stays 100. */
 const balancedShares = (shares: SettingShares, changed: string, next: number): SettingShares => {
   const others = Object.entries(shares).filter(([part]) => part !== changed);
   const held = others.length === 0 ? WHOLE : Math.min(WHOLE, Math.max(0, next));

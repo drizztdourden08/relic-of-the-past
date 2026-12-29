@@ -11,7 +11,6 @@ const countedOf = (block: SettingBlock, setting: BlockSetting): string => JSON.s
   ...block.places.map(({ id }) => countedFields(block.fields, settingOfPlace(setting, id))),
 ]);
 
-/** True when two settings lead to the same seed. A field that is idle, and a place that shares, do not count. */
 const isSameSetting = (block: SettingBlock, one: BlockSetting, other: BlockSetting): boolean =>
   countedOf(block, one) === countedOf(block, other);
 

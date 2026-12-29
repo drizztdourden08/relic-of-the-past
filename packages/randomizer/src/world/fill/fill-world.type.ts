@@ -2,7 +2,7 @@
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
-import type { MedallionId } from '../item-groups';
+import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
 import type { World } from '../world.type';
@@ -13,6 +13,7 @@ import type { CapacityBonusSetting } from '../capacity/bonus/capacity-bonus.type
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
 import type { StoryGateSetting } from '../story-gates/story-gate.type';
 import type { DifficultySetting } from '../difficulty/difficulty.type';
+import type { MinigameWorld } from '../minigames/world-part';
 import type { PondDemandView } from '../pond/pond-ask.type';
 import type { PondProfiles } from '../pond/pond-profiles.type';
 import type { ProgressiveModeSetting, ProgressiveSetting } from '../progressive/progressive.type';
@@ -47,10 +48,8 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
-  medallions: {
-    mire: MedallionId;
-    turtleRock: MedallionId;
-  };
+  minigames?: MinigameWorld;
+  medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;
   pickFiller?: FillerPicker;

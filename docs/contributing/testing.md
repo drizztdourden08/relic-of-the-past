@@ -79,7 +79,7 @@ The slot data RotP reads (`parseSlotData`): `worldVersion` (must equal the app's
 
 ```text
 accessibility big_key_shuffle compass_shuffle dark_room_light_required death_link
-difficulty_heart_cap digging_game_shuffle dungeon_prize_shuffle flute_dig_spot four_sword_palace
+difficulty_heart_cap dungeon_prize_shuffle flute_dig_spot four_sword_palace
 hints include_npc_checks include_world_items key_drop_shuffle map_shuffle retro_arrow_cost_silver
 retro_arrow_cost_wood retro_bow shop_item_slots shop_price_bottle shop_price_modifier
 shop_shuffle_mode shop_slot_depth small_key_shuffle
@@ -87,7 +87,7 @@ shop_shuffle_mode shop_slot_depth small_key_shuffle
 
 Two more families are generated, not listed: `capacity_upgrades_enabled`, `capacity_progressive` and every key matching `capacity_(explosives|projectiles|meter|wallet)_(mode|start|max|count|curve|jumps)` (`world/capacity/capacity-option-keys/`), and `pond_share` with the per-pond ask keys of `pondAskKeysOf` (`world/pond/pond-ask-keys/`). Every option of the app works in an online seed. With `hints` on or full the slot data also holds `telepathic_hints`, the 21 hint lines the world wrote after the fill (`integrations/archipelago/README.md` lists the fields); the app reads them into the placement (`parseTelepathicHints`, `onlineHintsOf`), and a slot without the key keeps the game's own text.
 
-A randomizer change works the same in a local seed, in an Archipelago room and in an Archipelia room. An option that draws something from the seed (`flute_dig_spot`, `digging_game_shuffle`, the two games in the grove) sends only its own value and the `seed`. The app draws the result from those two on both sides, through `seedTwistsOf` (`packages/randomizer/src/world/seed-twists/`).
+A randomizer change works the same in a local seed, in an Archipelago room and in an Archipelia room. An option that draws something from the seed (`flute_dig_spot`, the minigame blocks) sends only its own value and the `seed`. The app draws the result from those two on both sides, through `seedTwistsOf` (`packages/randomizer/src/world/seed-twists/`).
 
 **`--lobby-join`** uses an Archipelia profile, picked the same way as for `--ap-connect`: `--profile-name=NAME` names it exactly; without that the active profile when it is an Archipelia profile, otherwise the one called `RotP-` plus the first four characters of the lobby code. A missing profile is created and joins the lobby through the code the profile form runs. Its name is also its slot name, so it must be a valid slot name (at most 16 characters, no braces). The lobby's `lobby.info` reply fixes the server, code and Archipelago build; it carries no per-slot options, so a created profile starts from the form's default options. The host and port are the lobby's, and the code is the eight-character lobby code, written with or without its dash. The port is optional and defaults to the lobby port. The launch waits (up to 15 minutes) for the lobby to start its room; when that happens the profile becomes an online profile for the room, and the game boots connected to it. A profile that already joined this lobby (same server and code) resumes its saved membership instead of joining again, also after the room started, so a relaunch with the same `--lobby-join` rejoins the same session; a profile that belongs to another lobby stops the launch with the reason. A relaunch without `--lobby-join` resumes the membership too, and the game reconnects to the room the profile points at. `--ap-connect` and `--lobby-join` cannot be combined, and neither boots the game by itself: add `--auto-state=NAME` or `--auto-start` (without one, `--lobby-join` only joins and waits).
 
@@ -186,6 +186,18 @@ Call it with the MCP `tools/call` request, once or many times while the app runs
 ```
 
 The name is matched, ignoring case, against the AP location names (`AP_LOCATION_NAMES`). An unknown name returns an error listing near matches. It also fails with a message when the game core is not running, when the location has no chest or event to open (shop and pond slots), or when its completion is a counter the console will not fake. With Developer Tools off it is refused, like the tools below. Load a game and connect first.
+
+## Playing together on one computer
+
+A development build started with `--play-together=NAME` joins a shared game on this computer. The first copy holds the connection, and every other copy with the flag reaches it. Two copies need two worktrees, because one worktree has one development port. The players see each other, and share what the first one picked:
+
+| `--play-together-share=` | Shared |
+|---|---|
+| `everything` (without the flag) | items, hearts, keys, doors and chests, the story, Rupees and ammunition, bottle contents |
+| `items` | items and hearts |
+| `see` | nothing |
+
+The app tool `rotp_play_together` drives it while the app runs: `action` is `join`, `leave` or `read`, `name` is the name the others see, and `share` one of the three values above. A player who comes back under the same name goes on where he left, and what he did alone counts. The list of the shared game lives in the first copy and ends with it.
 
 ## Moving Link and reading the game without playing it
 

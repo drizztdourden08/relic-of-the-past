@@ -1697,6 +1697,7 @@ void Module07_16_UpdatePegs_Step2() {  // 82974d
 }
 
 void Dungeon_UpdatePegGFXBuffer(int x, int y) {  // 829773
+  GameHook_PegPictures(&x, &y);
   uint16 *src = (uint16 *)&g_ram[0xb340];
   for (int i = 0; i < 64; i++)
     messaging_buf[i] = src[(x >> 1) + i];

@@ -172,6 +172,7 @@
   "notice.item-sent": "Enviado para {player}: {item}",
   "notice.own-check": "Você encontrou seu item: {item}",
   "notice.other-found": "{player} encontrou o próprio item: {item}",
+  "notice.partner-found": "{player} encontrou {item}",
   "notice.other-sent": "{player} enviou {item} para {other}",
   "notice.joined-playing": "{player} entrou e está jogando {game}",
   "notice.joined": "{player} entrou",
@@ -185,6 +186,7 @@
   "notice.hidden.item-received": "Você recebeu {item} de outro jogador",
   "notice.hidden.item-sent": "Enviado para outro jogador: {item}",
   "notice.hidden.other-found": "Outro jogador encontrou o próprio item: {item}",
+  "notice.hidden.partner-found": "Outro jogador encontrou {item}",
   "notice.hidden.other-sent": "Um jogador enviou {item} para outro jogador",
   "notice.hidden.joined-playing": "Outro jogador entrou e está jogando {game}",
   "notice.hidden.joined": "Outro jogador entrou",
@@ -237,5 +239,10 @@
   "notice.many.releases": "{count, plural, one {# liberação ou coleta} other {# liberações e coletas}}",
   "notice.many.deaths": "{count, plural, one {# morte} other {# mortes}}",
   "notice.many.chats": "{count, plural, one {# mensagem de chat} other {# mensagens de chat}}",
-  "group.minigames": "Minijogos"
+  "group.minigames": "Minijogos",
+  "minigame.name.chest": "Jogo dos baús, Vila dos Excluídos",
+  "minigame.name.kakariko": "Jogo dos baús, Kakariko",
+  "minigame.name.lost-woods": "Jogo dos baús, Bosque Perdido",
+  "minigame.name.digging": "Jogo de cavar",
+  "minigame.name.archery": "Arco e flecha"
 }
