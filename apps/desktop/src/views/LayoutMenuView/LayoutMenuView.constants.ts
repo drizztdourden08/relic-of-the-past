@@ -11,7 +11,9 @@ const HERO_ACTIONS: readonly { pose: HudHeroPose; action: number; frame: number 
 
 const HERO_FACING = 1;
 
-const NOTHING_DRAWN: Omit<MenuEngine, 'send'> = { placed: [], focus: null, numbers: {} };
+const NOTHING_DRAWN: Omit<MenuEngine, 'send'> = {
+  placed: [], focus: null, numbers: {}, canPress: () => false,
+};
 
 const NOT_TAKEN: GameSnapshot = { url: null, taken: false };
 

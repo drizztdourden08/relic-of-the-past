@@ -1,36 +1,30 @@
 /* @layer shared-game @kind types */
-import type { Lines } from '../../receipt-texts/receipt-texts.type';
-
-type GiverSpeech = readonly Lines[];
-
-interface GiverQuestion {
-  ask: Lines;
-  prompt: Lines;
-  yes: string;
-  no: string;
-}
+import type { Question, Speech } from '../../spoken-line';
 
 interface GiverTexts {
-  uncle: GiverSpeech;
-  zoraGreets: GiverQuestion;
-  zoraPrice: GiverQuestion;
-  zoraSells: GiverSpeech;
-  sickKid: GiverSpeech;
-  oldMan: GiverSpeech;
-  stumpy: GiverSpeech;
-  mazeRace: GiverSpeech;
-  merchantOffers: GiverQuestion;
-  merchantSoldOut: GiverSpeech;
-  smithsOffer: GiverQuestion;
-  smithsAskAgain: GiverQuestion;
-  smithsDone: GiverSpeech;
-  generousGuy: GiverSpeech;
-  capeSign: GiverSpeech;
-  tablet: GiverSpeech;
-  bombShop: GiverSpeech;
-  bombShopWithSuperBomb: GiverSpeech;
+  uncle: Speech;
+  zoraGreets: Question;
+  zoraPrice: Question;
+  zoraSells: Speech;
+  sickKid: Speech;
+  oldMan: Speech;
+  stumpy: Speech;
+  mazeRace: Speech;
+  merchantOffers: Question;
+  merchantSoldOut: Speech;
+  smithsWelcome: Question;
+  smithsAlone: Speech;
+  smithsTogether: Speech;
+  smithsOffer: Question;
+  smithsAskAgain: Question;
+  smithsDone: Speech;
+  generousGuy: Speech;
+  capeSign: Speech;
+  tablet: Speech;
+  bombShop: Speech;
+  bombShopWithSuperBomb: Speech;
 }
 
 type GiverTextKey = keyof GiverTexts;
 
-export type { GiverQuestion, GiverSpeech, GiverTextKey, GiverTexts };
+export type { GiverTextKey, GiverTexts };

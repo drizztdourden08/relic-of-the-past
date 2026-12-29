@@ -4,6 +4,7 @@ import { act, createElement as h } from 'react';
 import { OutlinePanel } from '@app/views/HudLayoutEditor/sub-components/OutlinePanel';
 import { useHudEditorViewStore } from '../../../src/stores/hud-editor-view-store';
 import { createMountHarness } from '../mount-harness';
+import { NO_PART_ACTIONS } from '../no-part-actions.constants';
 import { DOC, ROW, VIEW } from './drag-timers.constants';
 import { createFrameQueue } from './frame-queue';
 import { outlineDom } from './outline-dom';
@@ -47,6 +48,7 @@ const installOutlineRig = () => {
   const mountOutline = (onDrop: (ids: readonly string[], intent: unknown) => void = () => {}): void => {
     mount(h(OutlinePanel, {
       doc: DOC, selectedId: null, slotNumbers: [], onSelect: () => {}, onRemove: () => {}, onDrop,
+      parts: NO_PART_ACTIONS,
     }));
   };
 

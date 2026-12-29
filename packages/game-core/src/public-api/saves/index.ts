@@ -11,6 +11,7 @@ export { blockOffsetOf } from '../../save-file/block-offset-of';
 export { encodePlayerName } from '../../save-file/encode-player-name';
 export * as mirror from '../../save-file/hook-save-bytes';
 export { SRM_EVENT_LEDGER, SRM_MUSHROOM_BEHIND_POWDER, SRM_POND_THROWS, SRM_SHARED_SLOTS, SRM_SHOP_SOLD, SRM_SWORD_AT_SMITHS, SRM_WISH_POND_THROWS } from '../../save-file/hook-save-bytes';
+export { INVENTORY_OFFSETS } from '../../save-file/offline-inventory.constants';
 export { offlinePlayerName } from '../../save-file/offline-player-name';
 export { NAME_LENGTH } from '../../save-file/offline-player-name.constants';
 export { OW_EVENT_BASE, PROGRESS_OFFSETS, ROOM_FLAGS_BASE } from '../../save-file/progress-offsets';
@@ -25,7 +26,7 @@ export {
   ALL_SAVE_FIELDS, INVENTORY_SLOT, fieldAtOffset, fieldById, fieldWidth, fieldsAtOffset, inventoryOffset, readField, writeField,
 } from '../../save-file/save-fields';
 export {
-  BIG_KEY_OFFSET, COMPASS_OFFSET, DUNGEON_KEYS_OFFSET, MAP_OFFSET,
+  BIG_KEY_OFFSET, BOMB_UPGRADES_OFFSET, COMPASS_OFFSET, DUNGEON_KEYS_OFFSET, MAP_OFFSET,
 } from '../../save-file/save-fields/save-field-offsets.constants';
 export type { FieldWrite, SaveField, SaveFieldChoice, SaveFieldGroup, SaveFieldKind } from '../../save-file/save-fields';
 export { settleAbilities, settleBottles, slotOffset } from '../../save-file/save-links';

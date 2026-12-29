@@ -51,6 +51,8 @@
   "tracker.badge.swap": "ruil",
   "tracker.badge.now": "nu",
   "tracker.badge.not-now": "nu niet",
+  "tracker.badge.left-open": "nog daar",
+  "tracker.left-open.title": "Verzameld via de multiworld. Link kan het nog openen, maar het voorwerp is al geteld.",
   "tracker.swap.already": "Deze kist bevat: {primary}. Je hebt er al een, dus hij geeft: {standIn}.",
   "tracker.swap.pending": "Deze kist bevat: {primary}. Zodra je er een hebt, geeft hij in plaats daarvan: {standIn}.",
   "tracker.facet-category.world": "Wereld",

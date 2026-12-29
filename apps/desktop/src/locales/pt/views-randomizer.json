@@ -51,6 +51,8 @@
   "tracker.badge.swap": "troca",
   "tracker.badge.now": "agora",
   "tracker.badge.not-now": "agora não",
+  "tracker.badge.left-open": "ainda lá",
+  "tracker.left-open.title": "Coletado pelo multiworld. Link ainda pode abrir, mas o item já foi contado.",
   "tracker.swap.already": "Este baú contém: {primary}. Você já tem um, então ele dá: {standIn}.",
   "tracker.swap.pending": "Este baú contém: {primary}. Quando você já tiver um, ele dá em seu lugar: {standIn}.",
   "tracker.facet-category.world": "Mundo",

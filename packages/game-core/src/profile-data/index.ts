@@ -9,6 +9,8 @@ export { saveAcquired } from './save-acquired';
 export { loadAcquired } from './load-acquired';
 export { saveRandomizer } from './save-randomizer';
 export { loadRandomizer } from './load-randomizer';
+export { saveRoom } from './save-room';
+export { loadRoom } from './load-room';
 export { readInputProfiles } from './read-input-profiles';
 export { writeInputProfiles } from './write-input-profiles';
 export { loadRunIndex } from './load-run-index';

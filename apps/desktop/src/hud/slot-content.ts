@@ -24,6 +24,9 @@ const equippedSwordSprite = (tier: number): string => {
 const fixedGearSprite = (assignment: SlotAssignment, swordSprite: string): string | null =>
   (assignment.kind === 'sword' ? (swordSprite || null) : null);
 
+const isDimmed = (kind: SlotAssignment['kind'], isOwned: boolean, swordTier: number): boolean =>
+  kind === 'none' || (kind === 'item' && !isOwned) || (kind === 'sword' && swordTier === 0);
+
 const buildSlotContent = (input: SlotContentInput): SlotContent => {
   const { slots, assignments, items, bottles, shared, swordTier, packId, packs, family, kind } = input;
   const itemCells = new Map(buildItemCells(items, bottles, shared).map((cell) => [cell.hudItem, cell]));
@@ -41,7 +44,7 @@ const buildSlotContent = (input: SlotContentInput): SlotContent => {
     content[slot.index] = {
       itemSprite,
       role: assignment.kind,
-      dimmed: assignment.kind === 'none' || (assignment.kind === 'item' && !cell?.owned),
+      dimmed: isDimmed(assignment.kind, Boolean(cell?.owned), swordTier),
     };
     glyphs.set(slot.index, packSlotGlyph({ slot, order, packId, family, packs }));
     if (assignment.kind !== 'none') filledSlots.push(slot.index);

@@ -64,7 +64,7 @@ typedef struct {
 // One entry per rupee receipt the game can hand out, smallest value first. The three
 // small values keep the gem's own indices and only pick their row, exactly as the
 // cartridge does; the three large ones borrow a pair from a resident row:
-//   row 4 index 6/7   = #b594ff over #5273ce, the violet pair
+//   row 4 index 9/6   = #ffffff over #b594ff, the violet pair
 //   row 1 index 14/15 = #bdbdce over #7b7b8c, the grey pair
 //   row 4 index 14/15 = #ffd639 over #bd8c21, the gold pair, the magic jar's own gold
 static const RupeeGem kRupeeGems[] = {
@@ -72,7 +72,7 @@ static const RupeeGem kRupeeGems[] = {
   {0x35, 2, GEM_LIGHT, GEM_DARK},  // 5: blue
   {0x36, 1, GEM_LIGHT, GEM_DARK},  // 20: red
   {0x47, 1, GEM_LIGHT, GEM_DARK},  // 20: red (the second native id for the same value)
-  {0x41, 4, 6, 7},                 // 50: violet
+  {0x41, 4, 9, 6},                 // 50: violet
   {0x40, 1, 14, 15},               // 100: silver
   {0x46, 4, 14, 15},               // 300: gold
 };

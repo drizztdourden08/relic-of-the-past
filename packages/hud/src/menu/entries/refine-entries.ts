@@ -4,6 +4,7 @@ import { resolveValue } from '../../data/resolve-value';
 import { holds } from '../holds';
 import { chosenSort } from '../sorting';
 import { completeEntry } from './complete-entry';
+import { ownPlace } from './own-place';
 import type { HudList } from '../../types/hud-interact';
 import type { HudMenuEntry } from '../menu-data.type';
 import type { MenuGround } from '../moment.type';
@@ -24,9 +25,12 @@ const sorted = (list: HudList, entries: HudMenuEntry[], { state, numbers }: Menu
 };
 
 const refineEntries = (list: HudList, source: readonly HudMenuEntry[], ground: MenuGround): HudMenuEntry[] => {
-  const complete = source
-    .filter(({ apart }) => !apart || list.apart === true)
-    .map((entry, index) => completeEntry(list, entry, index, ground));
+  const listed = source.filter(({ apart }) => !apart || list.apart === true);
+  const ids = listed.map(({ id }) => id);
+  const complete = listed.map((entry, index) => {
+    const { numbers, ...rest } = completeEntry(list, entry, index, ground);
+    return { ...rest, numbers: { ...numbers, custom_order: ownPlace(ground.state.orders[list.from], ids, index) } };
+  });
   const count = complete.length;
   const kept = chosen(complete, list.only)
     .map((entry) => ({ ...entry, numbers: { ...entry.numbers, count } }))

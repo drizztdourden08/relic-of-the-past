@@ -26,6 +26,7 @@ interface ArrivalTexts {
   fromServer: Lines;
   online: Lines;
   junk: Lines;
+  money: Lines;
   progressive: Lines;
   sentItem: string;
   sentAlone: string;
@@ -91,6 +92,7 @@ interface DemandTexts {
   closingMore: string;
   closingLast: string;
   yes: string;
+  show: string;
   no: string;
 }
 

@@ -8,6 +8,7 @@ import {
   INVENTORY_ITEM_COUNT,
   INVENTORY_ORDER_COUNT,
   MODULE,
+  SWORD_AT_THE_SMITHS,
   UI_BUFFER as O,
 } from './ui-bridge-parser.constants';
 import type { UiBufferReader } from './ui-bridge-parser.type';
@@ -40,6 +41,7 @@ const hudOf = ({ u8, u16 }: UiBufferReader): HUDState => ({
   arrowFiller: u8(O.arrowFiller),
   maxRupees: u16(O.maxRupees),
   walletUpgrades: u8(O.walletUpgrades) === 1,
+  holding: u8(O.holding) === 1,
   maxBombs: u8(O.maxBombs),
   maxArrows: u8(O.maxArrows),
 });
@@ -51,8 +53,12 @@ const inventoryOf = ({ run, u8 }: UiBufferReader): InventoryState => ({
   shared: u8(O.sharedSlots),
 });
 
+const swordOf = (level: number): Pick<EquipmentState, 'sword' | 'swordAtSmiths'> => (
+  level === SWORD_AT_THE_SMITHS ? { sword: 0, swordAtSmiths: 1 } : { sword: level, swordAtSmiths: 0 }
+);
+
 const equipmentOf = ({ u8 }: UiBufferReader): EquipmentState => ({
-  sword: u8(O.sword),
+  ...swordOf(u8(O.sword)),
   shield: u8(O.shield),
   armor: u8(O.armor),
   gloves: u8(O.gloves),
@@ -113,6 +119,7 @@ const parseGameUIBuffer = (heap: Uint8Array, ptr: number): GameUIState => {
       choice: u8(O.choice),
       waitTimer: u16(O.waitTimer),
       isActive: mainModule === MODULE.interface && subModule === INTERFACE_TEXT_SUBMODULE,
+      itemHeldUp: u8(O.itemHeldUp) === 1,
     },
     map: mapOf(reader),
     floorIndicator: { timer: floorTimer, floor: u8(O.currentFloor), isVisible: floorTimer > 0 && (mainModule === MODULE.dungeon) },

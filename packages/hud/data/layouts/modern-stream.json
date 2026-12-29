@@ -1912,42 +1912,105 @@
       },
       "node": {
         "kind": "element",
-        "id": "slot-word",
-        "$comment": "The word on the button that does the action.",
+        "id": "slot-word-now",
         "element": {
-          "type": "text",
-          "value": {
-            "words": "@words"
-          },
-          "face": {
-            "from": "font",
-            "family": "sans",
-            "size": "@size",
-            "weight": 800
-          },
-          "align": "center",
-          "color": "#ffffff",
-          "stroke": {
-            "width": 0.8,
-            "color": "#000000"
+          "type": "switch",
+          "cases": [
+            {
+              "when": "holding == 1",
+              "node": {
+                "kind": "element",
+                "id": "slot-word-throw",
+                "$comment": "The word on the button that does the action.",
+                "element": {
+                  "type": "text",
+                  "value": {
+                    "words": {
+                      "en": "Throw",
+                      "de": "Werfen",
+                      "es": "Lanzar",
+                      "fr": "Lancer",
+                      "it": "Lancia",
+                      "ja": "なげる",
+                      "nl": "Gooien",
+                      "pl": "Rzuć",
+                      "pt": "Jogar",
+                      "sv": "Kasta"
+                    }
+                  },
+                  "face": {
+                    "from": "font",
+                    "family": "sans",
+                    "size": "@size",
+                    "weight": 800
+                  },
+                  "align": "center",
+                  "color": "#ffffff",
+                  "stroke": {
+                    "width": 0.8,
+                    "color": "#000000"
+                  }
+                },
+                "place": {
+                  "column": 1,
+                  "row": 1
+                },
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "margin": {
+                  "left": 2.6,
+                  "top": 2.6
+                },
+                "max": {
+                  "w": "@room"
+                },
+                "visible": {
+                  "from": "data",
+                  "expr": "slot_@slot_action == 1"
+                }
+              }
+            }
+          ],
+          "otherwise": {
+            "kind": "element",
+            "id": "slot-word",
+            "$comment": "The word on the button that does the action.",
+            "element": {
+              "type": "text",
+              "value": {
+                "words": "@words"
+              },
+              "face": {
+                "from": "font",
+                "family": "sans",
+                "size": "@size",
+                "weight": 800
+              },
+              "align": "center",
+              "color": "#ffffff",
+              "stroke": {
+                "width": 0.8,
+                "color": "#000000"
+              }
+            },
+            "place": {
+              "column": 1,
+              "row": 1
+            },
+            "justifySelf": "center",
+            "alignSelf": "center",
+            "margin": {
+              "left": 2.6,
+              "top": 2.6
+            },
+            "max": {
+              "w": "@room"
+            },
+            "visible": {
+              "from": "data",
+              "expr": "slot_@slot_action == 1"
+            }
           }
-        },
-        "place": {
-          "column": 1,
-          "row": 1
-        },
-        "justifySelf": "center",
-        "alignSelf": "center",
-        "margin": {
-          "left": 2.6,
-          "top": 2.6
-        },
-        "max": {
-          "w": "@room"
-        },
-        "visible": {
-          "from": "data",
-          "expr": "slot_@slot_action == 1"
         }
       }
     },
@@ -2322,52 +2385,114 @@
                   },
                   {
                     "kind": "element",
-                    "id": "map-control-word",
+                    "id": "map-control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Action",
-                          "de": "Aktion",
-                          "es": "Acción",
-                          "fr": "Action",
-                          "it": "Azione",
-                          "ja": "行動",
-                          "nl": "Actie",
-                          "pl": "Akcja",
-                          "pt": "Ação",
-                          "sv": "Agera"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "map-control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "sans",
+                                "size": 4.6,
+                                "weight": 800
+                              },
+                              "color": "#ffffff",
+                              "align": "center",
+                              "stroke": {
+                                "width": 0.8,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2,
+                              "top": 2
+                            },
+                            "max": {
+                              "w": 17
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            }
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "sans",
-                        "size": 4.6,
-                        "weight": 800
-                      },
-                      "color": "#ffffff",
-                      "align": "center",
-                      "stroke": {
-                        "width": 0.8,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "map-control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Action",
+                              "de": "Aktion",
+                              "es": "Acción",
+                              "fr": "Action",
+                              "it": "Azione",
+                              "ja": "行動",
+                              "nl": "Actie",
+                              "pl": "Akcja",
+                              "pt": "Ação",
+                              "sv": "Agera"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "sans",
+                            "size": 4.6,
+                            "weight": 800
+                          },
+                          "color": "#ffffff",
+                          "align": "center",
+                          "stroke": {
+                            "width": 0.8,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2,
+                          "top": 2
+                        },
+                        "max": {
+                          "w": 17
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        }
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "max": {
-                      "w": 17
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
                     }
                   }
                 ],
@@ -3212,52 +3337,114 @@
                   },
                   {
                     "kind": "element",
-                    "id": "control-word",
+                    "id": "control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Action",
-                          "de": "Aktion",
-                          "es": "Acción",
-                          "fr": "Action",
-                          "it": "Azione",
-                          "ja": "行動",
-                          "nl": "Actie",
-                          "pl": "Akcja",
-                          "pt": "Ação",
-                          "sv": "Agera"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "sans",
+                                "size": 5,
+                                "weight": 800
+                              },
+                              "color": "#ffffff",
+                              "align": "center",
+                              "stroke": {
+                                "width": 0.8,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2.6,
+                              "top": 2.6
+                            },
+                            "max": {
+                              "w": 18
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            }
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "sans",
-                        "size": 5,
-                        "weight": 800
-                      },
-                      "color": "#ffffff",
-                      "align": "center",
-                      "stroke": {
-                        "width": 0.8,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Action",
+                              "de": "Aktion",
+                              "es": "Acción",
+                              "fr": "Action",
+                              "it": "Azione",
+                              "ja": "行動",
+                              "nl": "Actie",
+                              "pl": "Akcja",
+                              "pt": "Ação",
+                              "sv": "Agera"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "sans",
+                            "size": 5,
+                            "weight": 800
+                          },
+                          "color": "#ffffff",
+                          "align": "center",
+                          "stroke": {
+                            "width": 0.8,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2.6,
+                          "top": 2.6
+                        },
+                        "max": {
+                          "w": 18
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        }
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2.6,
-                      "top": 2.6
-                    },
-                    "max": {
-                      "w": 18
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
                     }
                   }
                 ]
@@ -6050,20 +6237,7 @@
                   "id": "card-missing",
                   "element": {
                     "type": "text",
-                    "value": {
-                      "words": {
-                        "en": "Not found yet",
-                        "de": "Noch nicht gefunden",
-                        "es": "Aún no encontrado",
-                        "fr": "Pas encore trouvé",
-                        "it": "Non ancora trovato",
-                        "ja": "まだ見つけていない",
-                        "nl": "Nog niet gevonden",
-                        "pl": "Jeszcze nie znaleziono",
-                        "pt": "Ainda não encontrado",
-                        "sv": "Inte hittad än"
-                      }
-                    },
+                    "value": "{focus.missing}",
                     "face": {
                       "from": "font",
                       "family": "sans",

@@ -12,6 +12,7 @@ interface RunContext {
   foreignItems?: ReadonlyMap<string, string>;
   spheres?: ReadonlyMap<string, number>;
   liveItems?: ReadonlyMap<string, ItemId>;
+  leftOpen?: ReadonlySet<string>;
   shownTexts?: (check: CheckRecord, items: readonly ItemId[]) => readonly string[];
 }
 

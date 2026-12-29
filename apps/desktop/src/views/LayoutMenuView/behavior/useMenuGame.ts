@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { getProfileId, ownedMax, sessionGateArmed, wantedActiveItem } from '@rotp/game-core';
 import { acquiredNow, isMushroomHeld } from '@app/game/acquired-items';
 import { playMinutes } from '@app/game/session-tracker';
+import { useTouchProfileActive } from '@app/input/touch-pad/useTouchProfileActive';
 import { useControlSchemeStore } from '@app/stores/control-scheme-store';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import type { MenuGame } from '@app/hud/menu-data';
@@ -21,9 +22,10 @@ const useMenuGame = (): MenuGame => {
   const { scheme, assignments } = useControlSchemeStore();
   const bindings = usePadBindings();
   const dungeonItems = useStatusModel();
+  const byTouch = useTouchProfileActive();
 
   return useMemo(() => ({
-    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems,
+    inventory, equipment, hud, dungeonProgress, palaceIndex, fileNumber, assignments, dungeonItems, byTouch,
     activeItem: wantedActiveItem() || activeItem,
     ownedMax: ownedMax(),
     ...menuButtons(scheme === 'modern' ? bindings : null, assignments),
@@ -32,7 +34,7 @@ const useMenuGame = (): MenuGame => {
     mushroomHeld: isMushroomHeld(),
     acquired: acquiredNow(fileNumber),
   }), [
-    activeItem, assignments, bindings, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
+    activeItem, assignments, bindings, byTouch, dungeonItems, dungeonProgress, equipment, fileNumber, hud, inventory,
     palaceIndex, scheme,
   ]);
 };

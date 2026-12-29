@@ -6,7 +6,10 @@ const ENTRY_TEXTS = [
   { name: 'text', note: { key: 'hud:text.text.note' } },
   { name: 'picture', note: { key: 'hud:text.picture.note' } },
   { name: 'group', note: { key: 'hud:text.group.note' } },
+  { name: 'missing', note: { key: 'hud:text.missing.note' } },
 ] as const;
+
+const SORTED_LISTS = ['tools', 'items', 'bottles', 'medallions'] as const;
 
 const textsOf = (subject: string): readonly HudVariableDef[] =>
   ENTRY_TEXTS.map(({ name, note }) => ({ name: `${subject}.${name}`, note }));
@@ -22,6 +25,9 @@ const HUD_MENU_TEXTS: readonly HudVariableDef[] = [
   { name: 'page.title', note: { key: 'hud:text.page-title.note' } },
   { name: 'slot.name', note: { key: 'hud:text.slot-name.note' } },
   { name: 'sort.name', note: { key: 'hud:text.sort-name.note' } },
+  ...SORTED_LISTS.map((list) => ({
+    name: `sort.${list}`, note: { key: 'hud:text.sort-of-list.note', values: { name: list } } as const,
+  })),
   { name: 'dungeon_name', note: { key: 'hud:text.dungeon-name.note' } },
 ];
 

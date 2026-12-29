@@ -6,12 +6,13 @@ import { cardSpriteOf } from '../behavior/card-sprite';
 import { displayItemOf } from '../behavior/display-item';
 import type { CheckCardProps } from '../ChecksTracker.type';
 import { CardSpritePlaceholder } from './CardSpritePlaceholder';
+import { LeftOpenPill } from './LeftOpenPill';
 import { NowPill } from './NowPill';
 import { PlaceName } from './PlaceName';
 import { SwapBadge } from './SwapBadge';
 import './CheckCard.css';
 
-const CheckCard = ({ check, status, item, foreignItem, now, tailAt }: CheckCardProps) => {
+const CheckCard = ({ check, status, item, foreignItem, now, leftOpen, tailAt }: CheckCardProps) => {
   const t = useT();
   const isEvent = check.kind === 'event';
   const place = checkName(check);
@@ -28,6 +29,7 @@ const CheckCard = ({ check, status, item, foreignItem, now, tailAt }: CheckCardP
         {isEvent ? <Text className="tracker-card__check-name">{t('compounds:tracker.event')}</Text> : <PlaceName className="tracker-card__check-name" name={place} tailAt={tailAt} />}
       </Box>
       <NowPill className="tracker-card__now" now={now} status={status} />
+      {leftOpen && <LeftOpenPill className="tracker-card__now" />}
       <SwapBadge check={check} shown={shownId} />
     </Box>
   );

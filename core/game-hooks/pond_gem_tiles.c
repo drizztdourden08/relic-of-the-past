@@ -24,7 +24,7 @@
 //     same gem remapped to indices 14/15 gives a second picture: row 1 reads #bdbdce over
 //     #7b7b8c, the silver, and row 4 reads #ffd63a over #bd8c21, the gold.
 //   - Row 3's indices 11 and 12 are dead, both the outline colour in the cartridge's own
-//     table. Pointing them at row 4's 6 and 7 (#b594ff over #5273ce) makes row 3 the violet.
+//     table. Pointing them at row 4's 9 and 6 (#ffffff over #b594ff) makes row 3 the violet.
 //
 //   picture                    row 1     row 2    row 3      row 4
 //   left  (0x24/0x34) 11/12    red 20    blue 5   violet 50  green 1
@@ -63,8 +63,8 @@
 // The row the violet is written into, and the row its pair is copied from.
 #define VIOLET_ROW 3
 #define VIOLET_SRC_ROW 4
-#define VIOLET_SRC_LIGHT 6
-#define VIOLET_SRC_DARK 7
+#define VIOLET_SRC_LIGHT 9
+#define VIOLET_SRC_DARK 6
 
 // Which picture and which row each denomination reads in. |column| is the tile offset from the
 // draw's own 0x24/0x34: 0 the decoded gem, 1 the remapped copy beside it.

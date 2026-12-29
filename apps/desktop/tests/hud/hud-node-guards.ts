@@ -10,7 +10,7 @@ const containerOf = (node: HudNode | undefined, what: string): HudContainer => {
 
 const flexOf = (node: HudNode | undefined, what: string): HudFlexContainer => {
   const found = containerOf(node, what);
-  if (found.layout === 'grid') throw new Error(`test expected ${what} to be a flex container`);
+  if (found.layout === 'grid' || found.layout === 'ring') throw new Error(`test expected ${what} to be a flex container`);
   return found;
 };
 

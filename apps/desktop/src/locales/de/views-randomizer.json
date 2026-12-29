@@ -51,6 +51,8 @@
   "tracker.badge.swap": "Tausch",
   "tracker.badge.now": "jetzt",
   "tracker.badge.not-now": "nicht jetzt",
+  "tracker.badge.left-open": "noch da",
+  "tracker.left-open.title": "Über die Multiworld eingesammelt. Link kann es noch öffnen, der Gegenstand ist aber schon gezählt.",
   "tracker.swap.already": "Diese Truhe enthält: {primary}. Du hast schon einen, also gibt sie: {standIn}.",
   "tracker.swap.pending": "Diese Truhe enthält: {primary}. Sobald du einen hast, gibt sie stattdessen: {standIn}.",
   "tracker.facet-category.world": "Welt",

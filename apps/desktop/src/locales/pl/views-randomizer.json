@@ -51,6 +51,8 @@
   "tracker.badge.swap": "zamiana",
   "tracker.badge.now": "teraz",
   "tracker.badge.not-now": "nie teraz",
+  "tracker.badge.left-open": "wciąż tam",
+  "tracker.left-open.title": "Zebrane przez multiworld. Link nadal może to otworzyć, ale przedmiot jest już policzony.",
   "tracker.swap.already": "W tej skrzyni jest: {primary}. Masz już jeden, więc daje: {standIn}.",
   "tracker.swap.pending": "W tej skrzyni jest: {primary}. Gdy będziesz już mieć jeden, da zamiast tego: {standIn}.",
   "tracker.facet-category.world": "Świat",

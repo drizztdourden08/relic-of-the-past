@@ -1,7 +1,7 @@
 /* @layer shared-hud @kind logic */
 import { fillWords } from '../../engine/resolve-text';
 import { ENTRY_NUMBERS, FOCUS_PREFIX, PICKED_PREFIX } from '../menu.constants';
-import { openSort } from '../sorting';
+import { openSort, sortNames } from '../sorting';
 import { withPrefix } from '../with-prefix';
 import { slotName } from './slot-name';
 import type { HudWords } from '../../types/hud-interact';
@@ -33,6 +33,7 @@ const scopeAt = (ground: MenuGround, located: LocatedNode | null): HudMenuScope 
       ...texts,
       'page.title': said(chain.at(-1)?.title),
       'sort.name': said(openSort(ground, located)?.name),
+      ...Object.fromEntries(sortNames(ground).map(([name, sort]) => [name, said(sort)])),
       'slot.name': slotName(data, located?.entry?.numbers.slot ?? 0),
     },
   };

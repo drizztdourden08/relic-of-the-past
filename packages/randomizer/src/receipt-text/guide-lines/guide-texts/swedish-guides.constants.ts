@@ -54,6 +54,55 @@ const SWEDISH_GUIDES: GuideTexts = {
     ['Den som bär det behåller sin skepnad i Mörkervärlden. Glöm det inte.'],
   ],
   tileZelda: [['Hör du mig? Det är jag, Zelda. Jag vet att du gör ditt bästa, men skynda dig...']],
+  aginahBook: [
+    ['Jag är Aginah. Jag känner något i det Gyllene Landet som de sju vise förseglade.'],
+    ['Det måste vara ett omen om den Stora Katastrofen som Hyliafolket förutsade.'],
+    ['Profetian säger att Hjälten ska stå i öknen med det här: {book}.'],
+    ['Med det kan du läsa Hyliafolkets språk. Har du det inte, leta vidare.'],
+  ],
+  aginahPendants: [
+    ['Du har samlat de tre Hängsmyckena.'],
+    ['Är du Hjälten med Vishet, Mod och Kraft blir det som sover i skogen ditt.'],
+  ],
+  aginahTrials: [['Dina prövningar har gjort dig starkare. Hjältens blod måste rinna i dina ådror...']],
+  pedestalAwaits: [['Gå till den Förlorade Skogen. Det som vilar i piedestalen väntar på Hjälten.']],
+  pedestalStone: [
+    ['På Katastrofens afton vinner Hjälten dygdens tecken.'],
+    ['Det som sover i den här stenen tar han då, trogen Riddarnas ätt.'],
+  ],
+  lastPendant: [['Det här är det sista av de tre Hängsmyckena. Något väntar på dig i den Förlorade Skogen.']],
+  villageLegend: {
+    ask: ['Hyliafolket gömde många skatter i det här landet. En av dem sover djupt i skogen...'],
+    prompt: ['Förstår du?'],
+    yes: 'Ja',
+    no: 'Inte alls',
+  },
+  oldManPearl: [
+    ['Trollkarlen har lurat Kungen och försöker nu öppna vägen till Mörkervärlden.'],
+    ['För ditt uppdrag behöver du det här: {item}. Har du det inte, leta vidare.'],
+    ['Nu kan jag bara lindra din trötthet... Kom tillbaka när du vill.'],
+  ],
+  bullyPearl: [
+    ['Vad vill du? Har du något att säga mig, din dumma kanin?'],
+    ['Jag kom hit för den Gyllene Kraften. Nu är jag ett monster och kommer inte hem.'],
+    ['Om jag bara hade det här: {item}. Då fick jag min skepnad åter. Så stick. Schas.'],
+  ],
+  stumpyFlute: {
+    ask: ['Här fick jag den här skepnaden. Min flöjt tappade jag i den andra världen...'],
+    prompt: ['Letar du efter min flöjt?'],
+    yes: 'Ja',
+    no: 'Aldrig i livet',
+  },
+  neighbourZora: [
+    ['Hej. Ursäkta min igenvuxna trädgård. Jag ska berätta en spännande historia.'],
+    ['Vid flodens källa finns en sjö full av Zoror, men den är svår att hitta.'],
+    ['Zora vaktar en skatt där. He he he. Den skulle jag gärna se.'],
+  ],
+  gossipSwamp: [
+    ['He he. Tack. Det är faktiskt monstrens magi som får det att regna i träsket.'],
+    ['Märket på marken där visar vilken magi du behöver. Då kanske regnet slutar.'],
+  ],
+  fortuneTower: [['Abrakadabra. Den sanne Hjälten hittar en skatt i tornet på berget.']],
 };
 
 export { SWEDISH_GUIDES };

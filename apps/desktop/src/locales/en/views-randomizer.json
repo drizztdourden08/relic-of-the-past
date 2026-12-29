@@ -51,6 +51,8 @@
   "tracker.badge.swap": "swap",
   "tracker.badge.now": "now",
   "tracker.badge.not-now": "not now",
+  "tracker.badge.left-open": "still there",
+  "tracker.left-open.title": "Collected through the multiworld. Link can still open it, but the item is counted already.",
   "tracker.swap.already": "This chest holds the {primary}. You already have one, so it pays {standIn}.",
   "tracker.swap.pending": "This chest holds the {primary}. Once you have one it pays {standIn} instead.",
   "tracker.facet-category.world": "World",

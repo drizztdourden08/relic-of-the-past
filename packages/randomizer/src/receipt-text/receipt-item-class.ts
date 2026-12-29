@@ -3,7 +3,7 @@ import { upgradeItemOfName, progressiveCapacityFamilyOf } from '@rotp/game-data'
 import { PROGRESSION_ITEMS, USEFUL_ITEMS } from '../world/pool/item-classes.constants';
 import { itemKeyOfName } from '../world/display-names/item-key-name';
 import { DUNGEON_ITEM_RE, PROGRESSIVE_PREFIX } from './receipt-text.constants';
-import { PIECE_BY_BASE } from './receipt-item-class.constants';
+import { GOOD_MONEY, PIECE_BY_BASE } from './receipt-item-class.constants';
 import type { ItemId } from '@rotp/game-data';
 import type { ReceiptItemClass } from './receipt-item-class.type';
 
@@ -29,6 +29,7 @@ const classifyReceiptItem = (itemName: string): ReceiptItemClass => {
   if (dungeonItem !== null) return dungeonItem;
   const upgrade = upgradeItemOfName(itemName);
   if (upgrade !== undefined) return { kind: 'capacity', family: upgrade.family, jump: upgrade.jump };
+  if (GOOD_MONEY.has(itemName)) return { kind: 'money' };
   if (isJunkName(itemName)) return { kind: 'junk' };
   return { kind: 'standard' };
 };

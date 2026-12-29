@@ -54,6 +54,55 @@ const ITALIAN_GUIDES: GuideTexts = {
     ['Chi lo porta mantiene il suo aspetto nel Mondo delle Tenebre. Non dimenticarlo.'],
   ],
   tileZelda: [['Mi senti? Sono io, Zelda. So che fai del tuo meglio, ma ti prego, fai presto...']],
+  aginahBook: [
+    ['Sono Aginah. Sento qualcosa nella Terra d\'Oro che i sette saggi hanno sigillato.'],
+    ['Dev\'essere un presagio del Grande Cataclisma predetto dal popolo di sangue hylian.'],
+    ['La profezia dice che l\'Eroe starà nel deserto con questo: {book}.'],
+    ['Così potrai leggere la lingua degli Hylia. Se non ce l\'hai, continua a cercare.'],
+  ],
+  aginahPendants: [
+    ['Hai raccolto i tre Ciondoli.'],
+    ['Se sei l\'Eroe con Saggezza, Coraggio e Potere, ciò che dorme nella foresta sarà tuo.'],
+  ],
+  aginahTrials: [['Le prove ti hanno reso più forte. Nelle tue vene deve scorrere il sangue dell\'Eroe...']],
+  pedestalAwaits: [['Ora vai nel Bosco Perduto. Qualcosa riposa nel piedistallo e aspetta il vero Eroe.']],
+  pedestalStone: [
+    ['Alla vigilia del Cataclisma l\'Eroe vince i simboli della virtù.'],
+    ['Ciò che dorme in questa pietra lui lo prenderà, fedele alla stirpe dei Cavalieri.'],
+  ],
+  lastPendant: [['Questo è l\'ultimo dei tre Ciondoli. Qualcosa ti aspetta nel Bosco Perduto.']],
+  villageLegend: {
+    ask: ['Gli Hylia nascosero molti tesori in questa terra. Uno di loro dorme nella foresta...'],
+    prompt: ['Hai capito?'],
+    yes: 'Sì',
+    no: 'Per niente',
+  },
+  oldManPearl: [
+    ['Il mago ha ingannato il Re e ora vuole aprire la via per il Mondo delle Tenebre.'],
+    ['Per la tua missione ti serve questo: {item}. Se non ce l\'hai, continua a cercare.'],
+    ['Ora posso solo dare sollievo alla tua stanchezza... Torna quando vuoi.'],
+  ],
+  bullyPearl: [
+    ['Che cosa vuoi? Hai qualcosa da dirmi, sciocco coniglio?'],
+    ['Venni qui per il Potere d\'Oro, ma ora sono un mostro e non posso tornare.'],
+    ['Se solo avessi questo: {item}. Riavrei il mio aspetto. Quindi vattene. Sciò.'],
+  ],
+  stumpyFlute: {
+    ask: ['Qui ho preso questa forma. Nell\'altro mondo suonavo il flauto. L\'ho perso là...'],
+    prompt: ['Cercherai il mio flauto?'],
+    yes: 'Sì',
+    no: 'Neanche per sogno',
+  },
+  neighbourZora: [
+    ['Ciao. Scusa per il giardino incolto. Ti racconto una storia interessante.'],
+    ['Alla sorgente del fiume c\'è un lago pieno di Zora, ma è difficile da trovare.'],
+    ['Là Zora custodisce un tesoro. Eh eh eh. Mi piacerebbe vederlo.'],
+  ],
+  gossipSwamp: [
+    ['Eh eh. Grazie. In realtà è la magia dei mostri che fa piovere sulla palude.'],
+    ['Là il segno per terra mostra quale magia ti serve. Allora forse la pioggia smetterà.'],
+  ],
+  fortuneTower: [['Abracadabra. Il vero Eroe troverà un tesoro nella torre della montagna.']],
 };
 
 export { ITALIAN_GUIDES };

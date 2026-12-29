@@ -7,6 +7,7 @@ import { OutlinePanel } from '@app/views/HudLayoutEditor/sub-components/OutlineP
 import { PlatformContext } from '@drizztdourden08/brock-react';
 import { DOC } from './ghost-doc.constants';
 import { required } from '@rotp/asset-extraction/testing';
+import { NO_PART_ACTIONS } from '../no-part-actions.constants';
 import { WINDOWS_PLATFORM } from '../windows-platform';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -73,6 +74,7 @@ describe('the outline, with a ghost on it', { tags: ['standard'] }, () => {
       onSelect: () => {},
       onRemove: () => {},
       onDrop,
+      parts: NO_PART_ACTIONS,
     })));
   };
 

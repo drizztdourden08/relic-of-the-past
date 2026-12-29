@@ -21,6 +21,7 @@ interface MenuGame extends Pick<GameUIState, 'inventory' | 'equipment' | 'hud' |
   prizesShuffled: boolean;
   playMinutes: number;
   mushroomHeld: boolean;
+  byTouch: boolean;
   acquired: readonly string[];
 }
 
@@ -44,6 +45,7 @@ interface EntrySpec {
   picture: string;
   textId?: string;
   textAmount?: number;
+  missing?: Message;
   numbers: HudMenuEntry['numbers'];
 }
 

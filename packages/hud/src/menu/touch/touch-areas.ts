@@ -1,6 +1,8 @@
 /* @layer shared-hud @kind logic */
 import { entryAt } from '../../engine/menu-pass';
+import { idsWithin } from '../../engine/menu-pass/ids-within';
 import { OFF } from '../layout/focusables-of.constants';
+import { ADDRESS_MARK } from '../moment/moment.constants';
 import type { PlacedNode } from '../../engine/engine.type';
 import type { HudMenuPress } from '../../types/hud-interact';
 import type { HudMenu, HudPage } from '../../types/hud-menu';
@@ -27,18 +29,30 @@ const elementTarget = ({ node }: PlacedNode): HudTouchTarget | null => {
   if (node.kind === 'container') return null;
   const { element } = node;
   if (element.type === 'slot' && typeof element.index === 'number') return { kind: 'slot', slot: element.index };
-  return element.type === 'glyph' && element.press ? { kind: 'press', on: element.press } : null;
+  return element.type === 'glyph' && element.press ? { kind: 'press', on: element.tap ?? element.press } : null;
 };
 
-const targetOf = (menu: HudMenu, placed: PlacedNode): HudTouchTarget | null => {
-  const { node, id } = placed;
-  if (node.focus && node.focus.when !== OFF) return { kind: 'node', at: id };
-  return listTarget(menu, id) ?? elementTarget(placed);
+const mapButton = ({ node, id }: PlacedNode): HudTouchTarget | null => {
+  const slot = Number(id.split(ADDRESS_MARK).at(-1));
+  const takesItem = node.focus?.presses?.some(({ act }) => act.do === 'assign') ?? false;
+  return takesItem && slot > 0 ? { kind: 'slot', slot } : null;
 };
 
-const touchAreas = (menu: HudMenu, placed: readonly PlacedNode[]): TouchArea[] => placed.flatMap((one) => {
-  const target = targetOf(menu, one);
-  return target ? [{ rect: one.rect, target }] : [];
-});
+const roundIds =(placed: readonly PlacedNode[]): ReadonlySet<string> => new Set(placed.flatMap(({ node }) => (
+  node.kind === 'container' && node.scroll?.startsWith('round') ? [...idsWithin(node)] : []
+)));
+
+const touchAreas = (menu: HudMenu, placed: readonly PlacedNode[]): TouchArea[] => {
+  const round = roundIds(placed);
+  const targetOf = (one: PlacedNode): HudTouchTarget | null => {
+    const { node, id } = one;
+    if (node.focus && node.focus.when !== OFF) return { kind: 'node', at: id, moves: round.has(id) };
+    return listTarget(menu, id) ?? mapButton(one) ?? elementTarget(one);
+  };
+  return placed.flatMap((one) => {
+    const target = targetOf(one);
+    return target ? [{ rect: one.rect, target }] : [];
+  });
+};
 
 export { touchAreas };

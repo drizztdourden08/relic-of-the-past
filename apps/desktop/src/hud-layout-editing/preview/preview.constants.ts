@@ -3,12 +3,13 @@ import type { MessageKey } from '@drizztdourden08/brock-core/i18n';
 import type { PreviewShape } from './preview.type';
 
 const SNES_LINES = 224;
-const MIN_PREVIEW_WIDTH = 398;
+const MIN_PREVIEW_WIDTH = 358;
 const MAX_PREVIEW_WIDTH = 796;
 const FREE_SHAPE = 'free';
 
 const PREVIEW_SHAPES: readonly PreviewShape[] = [
-  { id: '16:9', view: { w: MIN_PREVIEW_WIDTH, h: SNES_LINES } },
+  { id: '16:9', view: { w: 398, h: SNES_LINES } },
+  { id: '16:10', view: { w: MIN_PREVIEW_WIDTH, h: SNES_LINES } },
   { id: '21:9', view: { w: 523, h: SNES_LINES } },
   { id: '32:9', view: { w: MAX_PREVIEW_WIDTH, h: SNES_LINES } },
 ];

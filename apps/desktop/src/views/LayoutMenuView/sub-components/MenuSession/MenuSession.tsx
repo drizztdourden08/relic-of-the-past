@@ -7,10 +7,11 @@ import { useHudViewport } from '../../../HudLayoutView/behavior/useHudViewport';
 import { HudSessionBox } from '../../../HudLayoutView/sub-components/HudSessionBox';
 import { eventOfTap } from '../../behavior/event-of-tap';
 import { stayingNodes } from '../../behavior/staying-nodes';
-import { useMenuTouch } from '../../behavior/useMenuTouch';
-import { useTouchTargets } from '../../behavior/useTouchTargets';
 import { useMenuEngine } from '../../behavior/useMenuEngine';
+import { useMenuEscape } from '../../behavior/useMenuEscape';
 import { useMenuFeed } from '../../behavior/useMenuFeed';
+import { useMenuPointer } from '../../behavior/useMenuPointer';
+import { useTouchTargets } from '../../behavior/useTouchTargets';
 import { usePressedSlot } from '../../behavior/usePressedSlot';
 import { useSessionDrawing } from '../../behavior/useSessionDrawing';
 import type { MenuSessionProps } from '../../LayoutMenuView.type';
@@ -30,8 +31,9 @@ const MenuSession = (props: MenuSessionProps) => {
   const engine = useMenuEngine({ menu, feed, size: view, ctx });
   const { placed, focus, numbers, send } = engine;
   const { spots, nodes: onButtons } = useTouchTargets(viewport, hud);
-  const { drag, showsButtons, handlers } = useMenuTouch({ ...engine, menu, open, scale, spots, containerRef });
-  const drawing = useSessionDrawing({ menu, hero, snapshot, open, focus, send });
+  const { drag, reacts, showsButtons, handlers } = useMenuPointer({ ...engine, menu, open, scale, spots, containerRef });
+  useMenuEscape(open, send);
+  const drawing = useSessionDrawing({ menu, hero, snapshot, focus });
   const dataScope = useMemo(() => ({ ...art.dataScope, ...numbers }), [art.dataScope, numbers]);
   const nodes = useMemo(() => {
     if (!isMeasured) return [];
@@ -48,7 +50,14 @@ const MenuSession = (props: MenuSessionProps) => {
   }, [notePress, open, relay, send]);
 
   return (
-    <HudSessionBox ref={containerRef} touchable={open} fade={fade} spills={showsButtons} handlers={handlers}>
+    <HudSessionBox
+      ref={containerRef}
+      touchable={open}
+      reacts={reacts}
+      fade={fade}
+      spills={showsButtons}
+      handlers={handlers}
+    >
       <HudNodeRenderer nodes={nodes} {...art} dataScope={dataScope} menu={drawing} />
       {showsButtons && (
         <TouchTargets spots={spots} scale={scale}><HudNodeRenderer nodes={onButtons} {...art} /></TouchTargets>

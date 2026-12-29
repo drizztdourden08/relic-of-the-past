@@ -474,6 +474,10 @@
         },
         "list": {
           "kind": "list"
+        },
+        "assigns": {
+          "kind": "expression",
+          "default": "0"
         }
       },
       "node": {
@@ -552,6 +556,46 @@
                           "sv": "Utrusta"
                         }
                       }
+                    },
+                    {
+                      "on": "slot-any",
+                      "act": {
+                        "do": "assign",
+                        "toggle": true
+                      },
+                      "when": "@assigns",
+                      "hint": {
+                        "words": {
+                          "en": "Press a button to put it there",
+                          "de": "Zum Belegen eine Taste drücken",
+                          "es": "Pulsa un botón para ponerlo ahí",
+                          "fr": "Appuyez sur un bouton pour l'y mettre",
+                          "it": "Premi un pulsante per metterlo lì",
+                          "ja": "ボタンを押すとそこに入る",
+                          "nl": "Druk op een knop om het daar te zetten",
+                          "pl": "Naciśnij przycisk, aby go tam dać",
+                          "pt": "Aperte um botão para pôr nele",
+                          "sv": "Tryck på en knapp och lägg det där"
+                        }
+                      }
+                    },
+                    {
+                      "on": "left",
+                      "act": {
+                        "do": "step-page",
+                        "by": -1,
+                        "wrap": true
+                      },
+                      "when": "index == 0 and carrying == 0"
+                    },
+                    {
+                      "on": "right",
+                      "act": {
+                        "do": "step-page",
+                        "by": 1,
+                        "wrap": true
+                      },
+                      "when": "index == count - 1 and carrying == 0"
                     }
                   ]
                 },
@@ -656,6 +700,12 @@
     "item-cell": {
       "inputs": {
         "start": {
+          "kind": "expression"
+        },
+        "leftEdge": {
+          "kind": "expression"
+        },
+        "rightEdge": {
           "kind": "expression"
         }
       },
@@ -787,6 +837,24 @@
                   "sv": "Tryck på en knapp och lägg det där"
                 }
               }
+            },
+            {
+              "on": "left",
+              "act": {
+                "do": "step-page",
+                "by": -1,
+                "wrap": true
+              },
+              "when": "@leftEdge"
+            },
+            {
+              "on": "right",
+              "act": {
+                "do": "step-page",
+                "by": 1,
+                "wrap": true
+              },
+              "when": "@rightEdge"
             }
           ],
           "when": "carrying == 0 or can_swap == 1"
@@ -1232,20 +1300,7 @@
                     "id": "text-missing",
                     "element": {
                       "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Not found yet",
-                          "de": "Noch nicht gefunden",
-                          "es": "Aún no encontrado",
-                          "fr": "Pas encore trouvé",
-                          "it": "Non ancora trovato",
-                          "ja": "まだ みつけていない",
-                          "nl": "Nog niet gevonden",
-                          "pl": "Jeszcze nie znaleziono",
-                          "pt": "Ainda não encontrado",
-                          "sv": "Inte hittad än"
-                        }
-                      },
+                      "value": "{focus.missing}",
                       "face": {
                         "from": "font",
                         "family": "game",
@@ -1687,53 +1742,115 @@
                   },
                   {
                     "kind": "element",
-                    "id": "map-control-word",
+                    "id": "map-control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Lift",
-                          "de": "Heben",
-                          "es": "Alzar",
-                          "fr": "Lever",
-                          "it": "Alza",
-                          "ja": "もつ",
-                          "nl": "Tillen",
-                          "pl": "Unieś",
-                          "pt": "Erguer",
-                          "sv": "Lyft"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "map-control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "game",
+                                "size": 16
+                              },
+                              "color": "$text",
+                              "align": "center",
+                              "stroke": {
+                                "width": 1,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2,
+                              "top": 2
+                            },
+                            "max": {
+                              "w": 14
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            },
+                            "scale": 0.4
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "$text",
-                      "align": "center",
-                      "stroke": {
-                        "width": 1,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "map-control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Lift",
+                              "de": "Heben",
+                              "es": "Alzar",
+                              "fr": "Lever",
+                              "it": "Alza",
+                              "ja": "もつ",
+                              "nl": "Tillen",
+                              "pl": "Unieś",
+                              "pt": "Erguer",
+                              "sv": "Lyft"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {
+                            "width": 1,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2,
+                          "top": 2
+                        },
+                        "max": {
+                          "w": 14
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        },
+                        "scale": 0.4
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "max": {
-                      "w": 14
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
-                    },
-                    "scale": 0.4
+                    }
                   },
                   {
                     "kind": "element",
@@ -1805,7 +1922,7 @@
                 },
                 "states": [
                   {
-                    "if": "side == 1 and carrying == 0",
+                    "if": "side == 1 and carrying == 0 and takes_button == 0",
                     "opacity": 0.5
                   }
                 ]
@@ -2579,53 +2696,115 @@
                   },
                   {
                     "kind": "element",
-                    "id": "control-word",
+                    "id": "control-word-now",
                     "element": {
-                      "type": "text",
-                      "value": {
-                        "words": {
-                          "en": "Lift",
-                          "de": "Heben",
-                          "es": "Alzar",
-                          "fr": "Lever",
-                          "it": "Alza",
-                          "ja": "もつ",
-                          "nl": "Tillen",
-                          "pl": "Unieś",
-                          "pt": "Erguer",
-                          "sv": "Lyft"
+                      "type": "switch",
+                      "cases": [
+                        {
+                          "when": "holding == 1",
+                          "node": {
+                            "kind": "element",
+                            "id": "control-word-throw",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Throw",
+                                  "de": "Werfen",
+                                  "es": "Lanzar",
+                                  "fr": "Lancer",
+                                  "it": "Lancia",
+                                  "ja": "なげる",
+                                  "nl": "Gooien",
+                                  "pl": "Rzuć",
+                                  "pt": "Jogar",
+                                  "sv": "Kasta"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "game",
+                                "size": 16
+                              },
+                              "color": "$text",
+                              "align": "center",
+                              "stroke": {
+                                "width": 1,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "margin": {
+                              "left": 2,
+                              "top": 2
+                            },
+                            "max": {
+                              "w": 20
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            },
+                            "scale": 0.4
+                          }
                         }
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "$text",
-                      "align": "center",
-                      "stroke": {
-                        "width": 1,
-                        "color": "#000000"
+                      ],
+                      "otherwise": {
+                        "kind": "element",
+                        "id": "control-word",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "words": {
+                              "en": "Lift",
+                              "de": "Heben",
+                              "es": "Alzar",
+                              "fr": "Lever",
+                              "it": "Alza",
+                              "ja": "もつ",
+                              "nl": "Tillen",
+                              "pl": "Unieś",
+                              "pt": "Erguer",
+                              "sv": "Lyft"
+                            }
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "$text",
+                          "align": "center",
+                          "stroke": {
+                            "width": 1,
+                            "color": "#000000"
+                          }
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        },
+                        "justifySelf": "center",
+                        "alignSelf": "center",
+                        "margin": {
+                          "left": 2,
+                          "top": 2
+                        },
+                        "max": {
+                          "w": 20
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "action == 1"
+                        },
+                        "scale": 0.4
                       }
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "justifySelf": "center",
-                    "alignSelf": "center",
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "max": {
-                      "w": 20
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "action == 1"
-                    },
-                    "scale": 0.4
+                    }
                   },
                   {
                     "kind": "element",
@@ -3012,6 +3191,7 @@
       {
         "on": "shoulder-left",
         "when": "carrying == 0",
+        "yields": true,
         "act": {
           "do": "step-page",
           "by": -1,
@@ -3021,6 +3201,7 @@
       {
         "on": "shoulder-right",
         "when": "carrying == 0",
+        "yields": true,
         "act": {
           "do": "step-page",
           "by": 1,
@@ -3127,16 +3308,46 @@
             {
               "kind": "element",
               "id": "tabs-left",
+              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
               "element": {
-                "type": "glyph",
-                "press": "shoulder-left"
-              },
-              "size": {
-                "w": {
-                  "px": 10.5
-                },
-                "h": {
-                  "px": 10.5
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
+                    "node": {
+                      "kind": "element",
+                      "id": "tabs-left-edge",
+                      "element": {
+                        "type": "glyph",
+                        "press": "left",
+                        "tap": "shoulder-left"
+                      },
+                      "size": {
+                        "w": {
+                          "px": 10.5
+                        },
+                        "h": {
+                          "px": 10.5
+                        }
+                      }
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "tabs-left-button",
+                  "element": {
+                    "type": "glyph",
+                    "press": "shoulder-left"
+                  },
+                  "size": {
+                    "w": {
+                      "px": 10.5
+                    },
+                    "h": {
+                      "px": 10.5
+                    }
+                  }
                 }
               }
             },
@@ -3211,16 +3422,46 @@
             {
               "kind": "element",
               "id": "tabs-right",
+              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
               "element": {
-                "type": "glyph",
-                "press": "shoulder-right"
-              },
-              "size": {
-                "w": {
-                  "px": 10.5
-                },
-                "h": {
-                  "px": 10.5
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
+                    "node": {
+                      "kind": "element",
+                      "id": "tabs-right-edge",
+                      "element": {
+                        "type": "glyph",
+                        "press": "right",
+                        "tap": "shoulder-right"
+                      },
+                      "size": {
+                        "w": {
+                          "px": 10.5
+                        },
+                        "h": {
+                          "px": 10.5
+                        }
+                      }
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "tabs-right-button",
+                  "element": {
+                    "type": "glyph",
+                    "press": "shoulder-right"
+                  },
+                  "size": {
+                    "w": {
+                      "px": 10.5
+                    },
+                    "h": {
+                      "px": 10.5
+                    }
+                  }
                 }
               }
             }
@@ -3375,7 +3616,7 @@
                   "id": "order-name",
                   "element": {
                     "type": "text",
-                    "value": "{sort.name}",
+                    "value": "{sort.tools}",
                     "face": {
                       "from": "font",
                       "family": "game",
@@ -3519,7 +3760,9 @@
                             "type": "part",
                             "name": "item-cell",
                             "with": {
-                              "start": "index == 0"
+                              "start": "index == 0",
+                              "leftEdge": "index % 5 == 0 and carrying == 0",
+                              "rightEdge": "(index % 5 == 4 or index == count - 1) and carrying == 0"
                             }
                           }
                         }
@@ -3677,7 +3920,9 @@
                             "type": "part",
                             "name": "item-cell",
                             "with": {
-                              "start": null
+                              "start": null,
+                              "leftEdge": "index == 0 and carrying == 0",
+                              "rightEdge": "index == count - 1 and carrying == 0"
                             }
                           }
                         }
@@ -3961,6 +4206,24 @@
                                         "sv": "Tryck på en knapp och lägg det där"
                                       }
                                     }
+                                  },
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
                                   }
                                 ]
                               },
@@ -4083,7 +4346,8 @@
                             "pt": "Arco",
                             "sv": "Båge"
                           },
-                          "list": "bows"
+                          "list": "bows",
+                          "assigns": "owned == 1"
                         }
                       }
                     },
@@ -4153,7 +4417,28 @@
                                   "px": 18
                                 }
                               },
-                              "focus": {},
+                              "focus": {
+                                "presses": [
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
+                                  }
+                                ]
+                              },
                               "children": [
                                 {
                                   "kind": "element",
@@ -4285,6 +4570,24 @@
                                         "sv": "Tryck på knappen du vill ha"
                                       }
                                     }
+                                  },
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
                                   }
                                 ]
                               },

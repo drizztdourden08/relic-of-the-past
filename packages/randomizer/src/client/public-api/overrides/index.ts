@@ -9,6 +9,7 @@ export { onDeliveryReady } from '../../delivery-ready';
 export { FIRE_REPORTED_CLASSES } from '../../fire-reported-classes';
 export { probeDeliverableNpcLocations, probeDeliverablePondLocations, probeDeliverableWorldLocations, undeliverableCapacityLocations, undeliverableNpcLocations, undeliverableWorldLocations } from '../../npc-capability';
 export { allocateFireId } from '../../override-fire-registry/allocate-fire-id';
+export { collectedLocations } from '../../override-fire-registry/collected-locations';
 export { disarmFireReporting } from '../../override-fire-registry/disarm-fire-reporting';
 export { forgetFired } from '../../override-fire-registry/forget-fired';
 export { fireRegistryState } from '../../override-fire-registry/fire-registry-state';

@@ -14,6 +14,7 @@ const guideValuesOf = (placement: Placement, voice: ReceiptVoice): Readonly<Reco
   return {
     pendant: numberedItemLabel(itemKeyName(ITEM.greenPendant), undefined, voice),
     item: numberedItemLabel(itemKeyName(ITEM.moonPearl), undefined, voice),
+    book: numberedItemLabel(itemKeyName(ITEM.bookOfMudora), undefined, voice),
     dungeon: dungeonText(dungeon, voice),
     place: locationTextOf(ICE_ROD_CAVE, voice),
     tower: dungeonText(GANONS_TOWER, voice),

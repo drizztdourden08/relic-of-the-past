@@ -51,6 +51,8 @@
   "tracker.badge.swap": "入替",
   "tracker.badge.now": "今",
   "tracker.badge.not-now": "今はない",
+  "tracker.badge.left-open": "まだある",
+  "tracker.left-open.title": "マルチワールドで回収済みです。リンクはまだ開けられますが、アイテムはすでに数えられています。",
   "tracker.swap.already": "この宝箱には「{primary}」が入っています。すでに持っているので「{standIn}」がもらえます。",
   "tracker.swap.pending": "この宝箱には「{primary}」が入っています。1つ持つと、代わりに「{standIn}」がもらえます。",
   "tracker.facet-category.world": "ワールド",

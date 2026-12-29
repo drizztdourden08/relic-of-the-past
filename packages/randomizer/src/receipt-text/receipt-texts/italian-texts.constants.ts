@@ -18,6 +18,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. La sorte sa essere crudele.'],
+    money: ['{item}. Una bella somma per la borsa.'],
     progressive: ['{item}: meglio di prima.'],
     sentItem: 'Inviato a {player}: {item}!',
     sentAlone: 'Inviato a {player}!',
@@ -66,10 +67,10 @@ const ITALIAN_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'La tua [capacità bombe] sale di {tiers}. {from} > {to}',
-      projectiles: 'La tua [capacità frecce] sale di {tiers}. {from} > {to}',
-      meter: 'La tua [capacità magia] sale di {tiers}. {from} > {to}',
-      wallet: 'Il tuo [portafoglio] cresce di {tiers}. {from} > {to} rupie',
+      explosives: 'La tua [borsa bombe] contiene di più. {from} > {to} bombe',
+      projectiles: 'La tua [faretra] contiene di più. {from} > {to} frecce',
+      meter: 'La tua [magia] dura di più. {from} > {to}',
+      wallet: 'Il tuo [portafoglio] contiene di più. {from} > {to} rupie',
     },
     tiers: { one: '{count} gradino', other: '{count} gradini' },
     atCeiling: '{climb}. È il massimo.',
@@ -142,6 +143,7 @@ const ITALIAN_TEXTS: TranslatedTexts = {
     closingMore: 'L\'acqua serba ancora altro.',
     closingLast: 'Ora l\'acqua è vuota.',
     yes: 'Getta',
+    show: 'Mostra',
     no: 'Non ora',
   },
   names: {

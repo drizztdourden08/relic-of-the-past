@@ -1,5 +1,6 @@
 /* @layer shared-game @kind barrel */
 export { drawableLines } from './drawable-lines';
+export { englishName } from './english-name';
 export { ENGLISH_VOICE } from './english-voice.constants';
 export { fillLine } from './fill-line';
 export { fillLines } from './fill-lines';

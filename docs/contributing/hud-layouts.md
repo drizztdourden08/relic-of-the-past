@@ -117,6 +117,23 @@ which leaves room there for the letters. `pressed` works in a menu.
 
 The same element is the play screen's button block and a menu's button map.
 
+`holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
+word on the action button from Lift to Throw.
+
+### One button with two jobs
+
+A shoulder button often turns the page and holds an item too. A press with `"yields": true` gives
+way: when the same button is an item button and the thing under the cursor has a `slot-any` press
+that works right now, that press runs in its place. `takes_button` is 1 in that moment, so a layout
+can show another button for the page. Majora shows the arrows there, because its rows turn the page
+at their edge. `by_touch` is 1 while the game is played with the buttons on the screen.
+
+### Why something is missing
+
+`{focus.missing}` says why the thing under the cursor is not there: not found yet, or kept by the
+smiths while they work on the sword. `{sort.tools}` is the name of the order of one list, wherever
+the cursor is.
+
 ### Touch controls
 
 With touch controls the buttons are on the screen, so a play screen draws no second set. The layout
@@ -133,6 +150,25 @@ nothing for this:
 
 `onScreen` in `packages/hud/data/controllers/touch.json` holds the size a layout grows to and the
 room beside a touch button.
+
+### Mouse in a menu
+
+The mouse uses the same targets as a finger, so a layout needs nothing for it. A click selects, a
+second click on the same thing does what `confirm` does, and an item can be dragged to a button of
+the map. Page tabs, group pictures, hints and every `glyph` with a `press` can be clicked. The
+right button and Esc go back.
+
+The cursor follows the mouse only while the mouse moves. After a click it returns to the thing that
+was clicked when the mouse leaves the items, so the hints below are about that thing. In a list that
+goes round only a click moves the cursor.
+
+A glyph can show one button and send another press on a click. Majora's page arrow draws `left`, and
+its `"tap": "shoulder-left"` turns the page.
+
+### The narrowest picture
+
+An app-drawn HUD shows from 16:10 on, which is 384 by 240 SNES pixels. A narrower picture gets the
+Original HUD until it is wide again. The preview of the editor has a 16:10 shape to check a layout.
 
 ### Rupee
 

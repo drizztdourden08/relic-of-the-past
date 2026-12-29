@@ -85,7 +85,7 @@ const readPage = (rows: readonly string[]): string => stripHighlight(rows.filter
 
 const WALLET = progressiveCapacityItemName('wallet');
 const WALLET_STEP = renderCapacityStep('wallet', 0, 1, 100);
-const WALLET_STEP_TEXT = 'Your wallet stretches 1 tier. 0 > 99 rupees. 9999 is the ceiling.';
+const WALLET_STEP_TEXT = 'Your wallet holds more now. 0 > 99 rupees. 9999 is the ceiling.';
 
 describe('a receipt with a detail page', { tags: ['critical'] }, () => {
   it('reads the incoming line first and the climb on the next page, from a player and from the server', () => {
@@ -111,11 +111,11 @@ describe('a receipt with a detail page', { tags: ['critical'] }, () => {
   it('gives every family its climb on the page after the same first line', () => {
     const steps: readonly [string, ReceiptLine, string][] = [
       [progressiveCapacityItemName('explosives'), renderCapacityStep('explosives', 1, 2, 8),
-        'Your bomb bag swells 1 tier. 10 > 15. 50 is the ceiling.'],
+        'Your bomb bag holds more now. 10 > 15 bombs. 50 is the ceiling.'],
       [progressiveCapacityItemName('projectiles'), renderCapacityStep('projectiles', 1, 3, 8),
-        'Your arrows fill out 2 tiers. 30 > 40. 70 is the ceiling.'],
+        'Your quiver holds more now. 30 > 40 arrows. 70 is the ceiling.'],
       [progressiveCapacityItemName('meter'), renderCapacityStep('meter', 1, 2, 3),
-        'Your magic meter deepens 1 tier. Normal > half. Quarter is the ceiling.'],
+        'Your magic meter goes deeper now. Normal > half. Quarter is the ceiling.'],
     ];
     for (const [item, step, text] of steps) {
       const pages = pagesOf(joined(renderOnline('Zelda', item), step));

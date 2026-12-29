@@ -28,6 +28,7 @@ interface HudVitalsContent {
   rupees: number;
   maxRupees: number;
   walletUpgrades?: boolean;
+  holding?: boolean;
   showMaxInYellow: boolean;
 }
 

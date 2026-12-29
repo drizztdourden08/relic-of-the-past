@@ -18,6 +18,7 @@ const POLISH_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Los bywa okrutny.'],
+    money: ['{item}. Ładna suma do sakiewki.'],
     progressive: ['{item}: lepiej niż przedtem.'],
     sentItem: 'Przesyłka dla {player}: {item}!',
     sentAlone: 'Przesyłka dla {player}!',
@@ -66,10 +67,10 @@ const POLISH_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Twoja [pojemność bomb] rośnie o {tiers}. {from} > {to}',
-      projectiles: 'Twoja [pojemność strzał] rośnie o {tiers}. {from} > {to}',
-      meter: 'Twoja [pojemność magii] rośnie o {tiers}. {from} > {to}',
-      wallet: 'Twój [portfel] rośnie o {tiers}. Rupie: {from} > {to}',
+      explosives: 'Twoja [torba na bomby] mieści więcej. Bomby: {from} > {to}',
+      projectiles: 'Twój [kołczan] mieści więcej. Strzały: {from} > {to}',
+      meter: 'Twoja [magia] starcza na dłużej. {from} > {to}',
+      wallet: 'Twój [portfel] mieści więcej. Rupie: {from} > {to}',
     },
     tiers: { one: '{count} stopień', few: '{count} stopnie', other: '{count} stopni' },
     atCeiling: '{climb}. To już maksimum.',
@@ -142,6 +143,7 @@ const POLISH_TEXTS: TranslatedTexts = {
     closingMore: 'Woda kryje coś jeszcze.',
     closingLast: 'Woda jest już pusta.',
     yes: 'Wrzuć',
+    show: 'Pokaż',
     no: 'Nie teraz',
   },
   names: {

@@ -5,7 +5,7 @@ const GERMAN_GIVERS: GiverTexts = {
   uncle: [
     ['Uhh... Ich wollte dich nicht hineinziehen... Du solltest doch im Haus bleiben...'],
     ['Nimm das und hör zu: {item}.', '{item}. Nimm es und hör zu.'],
-    ['Im Schwert kannst du Kraft sammeln: B-Knopf halten und dann loslassen.'],
+    ['Im Schwert kannst du Kraft sammeln: den Schlag halten und dann loslassen.'],
     ['Du schaffst es! Rette die Prinzessin... Zelda ist deine... ...'],
   ],
   zoraGreets: {
@@ -44,6 +44,17 @@ const GERMAN_GIVERS: GiverTexts = {
     no: 'Brauche ich nicht',
   },
   merchantSoldOut: [['Alles ausverkauft. Komm später wieder, ja?']],
+  smithsWelcome: {
+    ask: ['He, du! Willkommen! Was können wir für dich tun?'],
+    prompt: ['Was können wir tun?'],
+    yes: 'Macht etwas für mich',
+    no: 'Ich schaue nur vorbei',
+  },
+  smithsAlone: [['Kommt mein Partner zurück, können wir wieder arbeiten. Allein kann ich nichts tun.']],
+  smithsTogether: [
+    ['Oh! Was für ein Glückstag! Du hast meinen Partner gefunden! Wir sind so froh...'],
+    ['Komm wieder vorbei! Dann machen wir etwas für dich!'],
+  ],
   smithsOffer: {
     ask: ['Das machen wir für dich: {item}. Sonderpreis! Nur 10 Rubine!', 'Für 10 Rubine: {item}!'],
     prompt: ['Abgemacht?'],

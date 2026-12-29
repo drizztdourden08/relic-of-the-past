@@ -5,7 +5,7 @@ const PORTUGUESE_GIVERS: GiverTexts = {
   uncle: [
     ['Ahh... Eu não queria envolver você nisto... Eu disse para ficar em casa...'],
     ['Pegue isto e escute: {item}.', '{item}. Pegue e escute.'],
-    ['A espada pode concentrar sua força: segure o botão B e depois solte.'],
+    ['A espada pode concentrar sua força: segure o golpe e depois solte.'],
     ['Você consegue! Salve a Princesa... Zelda é a sua... ...'],
   ],
   zoraGreets: {
@@ -44,6 +44,17 @@ const PORTUGUESE_GIVERS: GiverTexts = {
     no: 'Não preciso',
   },
   merchantSoldOut: [['Vendi tudo. Volte mais tarde, está bem?']],
+  smithsWelcome: {
+    ask: ['Ei, você! Bem-vindo! Peça o que quiser!'],
+    prompt: ['O que você quer?'],
+    yes: 'Façam algo para mim',
+    no: 'Só estou de passagem',
+  },
+  smithsAlone: [['Se o meu parceiro voltar, poderemos trabalhar de novo. Sozinho não posso fazer nada.']],
+  smithsTogether: [
+    ['Oh! Que dia feliz! Você achou o meu parceiro! Estamos muito contentes...'],
+    ['Volte aqui! Então faremos algo para você!'],
+  ],
   smithsOffer: {
     ask: ['Nós fazemos isto para você: {item}. Grande desconto! Só 10 Rupias!', 'Por 10 Rupias: {item}!'],
     prompt: ['Negócio fechado?'],

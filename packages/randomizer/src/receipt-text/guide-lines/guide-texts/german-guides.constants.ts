@@ -54,6 +54,55 @@ const GERMAN_GUIDES: GuideTexts = {
     ['Wer es trägt, behält in der Schattenwelt seine Gestalt. Vergiss es nicht.'],
   ],
   tileZelda: [['Kannst du mich hören? Ich bin es, Zelda. Ich weiß, du gibst dein Bestes, aber bitte beeile dich...']],
+  aginahBook: [
+    ['Ich bin Aginah. Im Goldenen Land, das die sieben Weisen versiegelten, regt sich etwas.'],
+    ['Das muss ein Vorzeichen der Großen Katastrophe sein, von der das Volk der Hylia sprach.'],
+    ['Der Held, so heißt es, wird in der Wüste stehen und das hier haben: {book}.'],
+    ['Damit kannst du die Sprache der Hylia lesen. Hast du es nicht, suche danach.'],
+  ],
+  aginahPendants: [
+    ['Du hast die drei Amulette gesammelt.'],
+    ['Bist du der Held mit Weisheit, Mut und Kraft, wird dir gehören, was im Wald schläft.'],
+  ],
+  aginahTrials: [['Deine Prüfungen haben dich stärker gemacht. In dir muss das Blut des Helden fließen...']],
+  pedestalAwaits: [['Geh in die Verlorenen Wälder. Was dort im Sockel ruht, wartet auf den Helden.']],
+  pedestalStone: [
+    ['Am Vorabend der Katastrophe gewinnt der Held die Zeichen der Tugend.'],
+    ['Was in diesem Stein schläft, holt er dann heraus, treu dem Geschlecht der Ritter.'],
+  ],
+  lastPendant: [['Das ist das letzte Amulett. In den Verlorenen Wäldern wartet etwas auf dich.']],
+  villageLegend: {
+    ask: ['Die Hylia versteckten viele Schätze in diesem Land. Einer davon schläft tief im Wald...'],
+    prompt: ['Verstehst du das?'],
+    yes: 'Ja',
+    no: 'Gar nicht',
+  },
+  oldManPearl: [
+    ['Der Zauberer hat den König getäuscht. Nun will er den Weg in die Schattenwelt öffnen.'],
+    ['Für deine Aufgabe brauchst du das hier: {item}. Hast du es nicht, suche danach.'],
+    ['Ich kann jetzt nur deine Müdigkeit lindern... Komm jederzeit wieder.'],
+  ],
+  bullyPearl: [
+    ['Was willst du? Hast du mir etwas zu sagen, du dummer Hase?'],
+    ['Ich wollte die Goldene Macht. Nun bin ich ein Scheusal und kann nicht zurück.'],
+    ['Hätte ich nur das hier: {item}. Dann wäre ich wieder ich. Hau ab. Husch.'],
+  ],
+  stumpyFlute: {
+    ask: ['Hier bekam ich diese Gestalt. In der anderen Welt spielte ich Flöte. Dort verlor ich sie...'],
+    prompt: ['Suchst du meine Flöte?'],
+    yes: 'Ja',
+    no: 'Auf keinen Fall',
+  },
+  neighbourZora: [
+    ['Hallo. Entschuldige den wilden Garten. Ich erzähle dir eine spannende Geschichte.'],
+    ['An der Quelle des Flusses liegt ein See voller Zoras, aber er ist schwer zu finden.'],
+    ['Dort hütet Zora einen Schatz. He he he. Den würde ich gern sehen.'],
+  ],
+  gossipSwamp: [
+    ['He he. Danke. Weißt du, die Magie der Monster lässt es im Sumpf regnen.'],
+    ['Das Zeichen auf dem Boden dort zeigt, welche Magie den Regen beenden kann.'],
+  ],
+  fortuneTower: [['Abrakadabra. Der wahre Held wird im Turm auf dem Berg einen Schatz finden.']],
 };
 
 export { GERMAN_GUIDES };

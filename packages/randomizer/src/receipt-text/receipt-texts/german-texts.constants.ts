@@ -18,6 +18,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
       '{player}: {item}',
     ],
     junk: ['{item}. Das Los kann grausam sein.'],
+    money: ['{item}. Gutes Geld für den Beutel.'],
     progressive: ['{item}: besser als zuvor.'],
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',
@@ -66,10 +67,10 @@ const GERMAN_TEXTS: TranslatedTexts = {
   },
   capacity: {
     climb: {
-      explosives: 'Deine [Bombenkapazität] steigt um {tiers}. {from} > {to}',
-      projectiles: 'Deine [Pfeilkapazität] steigt um {tiers}. {from} > {to}',
-      meter: 'Deine [Magiekapazität] steigt um {tiers}. {from} > {to}',
-      wallet: 'Deine [Geldbörse] wächst um {tiers}. {from} > {to} Rubine',
+      explosives: 'Deine [Bombentasche] fasst jetzt mehr. {from} > {to} Bomben',
+      projectiles: 'Dein [Köcher] fasst jetzt mehr. {from} > {to} Pfeile',
+      meter: 'Deine [Magieleiste] reicht jetzt weiter. {from} > {to}',
+      wallet: 'Deine [Geldbörse] fasst jetzt mehr. {from} > {to} Rubine',
     },
     tiers: { one: '{count} Stufe', other: '{count} Stufen' },
     atCeiling: '{climb}. Mehr geht nicht.',
@@ -145,6 +146,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     closingMore: 'Das Wasser birgt noch mehr.',
     closingLast: 'Das Wasser ist nun leer.',
     yes: 'Hineinwerfen',
+    show: 'Zeigen',
     no: 'Jetzt nicht',
   },
   names: {

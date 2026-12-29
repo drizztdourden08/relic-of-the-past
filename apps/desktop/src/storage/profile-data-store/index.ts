@@ -7,5 +7,7 @@ export { saveAcquired } from './save-acquired';
 export { loadAcquired } from './load-acquired';
 export { saveRandomizerState } from './save-randomizer-state';
 export { loadRandomizerState } from './load-randomizer-state';
+export { saveRoomState } from './save-room-state';
+export { loadRoomState } from './load-room-state';
 export { readInputProfiles } from './read-input-profiles';
 export { writeInputProfiles } from './write-input-profiles';

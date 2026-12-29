@@ -3,7 +3,6 @@ import type { McpArgs, McpImage } from '@drizztdourden08/brock-mcp';
 import { wasmSetPaused } from '@rotp/game-core';
 import type { DevCore } from '@rotp/game-core';
 import { toolArg } from '../dev-tools/tool-arg';
-import { openReport } from './open-report';
 import { parseCommands } from './parse-commands';
 import { passFade } from './pass-fade';
 import { PICTURE_NAME, REDRAW_FRAMES, SETTLE_CAUSES, SETTLE_FRAMES } from './play-turn.constants';
@@ -16,7 +15,6 @@ import { watchedPad } from './watched-pad';
 import { withPad } from './with-pad';
 
 const playTurn = async (core: DevCore, args: McpArgs, images: McpImage[]): Promise<TurnReport> => {
-  openReport(core);
   const name = toolArg.text(args.name) ?? PICTURE_NAME;
   if (!NAME_SHAPE.test(name)) return { ok: false, error: 'name is letters, digits, - and _, at most 64' };
   const parsed = parseCommands(toolArg.text(args.commands));

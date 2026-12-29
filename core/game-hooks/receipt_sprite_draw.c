@@ -152,3 +152,15 @@ bool GameHook_DrawSpriteArtFromMemo(int k, int grant, int x_adj, int y_adj) {
   WriteReceiptOam(k, grant, &info, x_adj, y_adj, art, memo->pal, memo->ext, fits);
   return true;
 }
+
+// The glint runs last, over the icon and the art; the block and the memo then take the
+// finished picture, so a second substituted sprite drawn later this frame cannot overwrite it.
+bool GameHook_DrawSpriteAsGrant(int k, int grant, int x_adj, int y_adj) {
+  if (GameHook_HoldUpReceiptLive()) return GameHook_DrawSpriteArtFromMemo(k, grant, x_adj, y_adj);
+  if (!GameHook_DrawSpriteAsReceiptItem(k, grant, x_adj, y_adj)) return false;
+  GameHook_WriteUpgradeIconFor((uint8)grant);
+  GameHook_ApplyItemSheen();
+  GameHook_CommitSpriteArt(k);
+  GameHook_MemoSpriteArt(k, grant);
+  return true;
+}
