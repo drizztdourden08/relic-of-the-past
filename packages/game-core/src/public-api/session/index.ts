@@ -51,6 +51,8 @@ export { wasmGetRunFrames, wasmGetRunSlot, wasmGetRunSlotHash, wasmRunClockResyn
 export { readWorldMap } from '../../world-map';
 export type { WorldMapPicture, WorldMapSide } from '../../world-map';
 export { createWorldMapPainter } from '../../world-map-painter';
+export { createPlainWater, createWaterEffect } from '../../world-map-water';
+export type { WaterEffect } from '../../world-map-water';
 export type {
   WorldMapEffect, WorldMapEffectInput, WorldMapFrame, WorldMapPainter, WorldMapPainterOptions, WorldMapQuality, WorldMapSight,
 } from '../../world-map-painter';

@@ -171,6 +171,8 @@
   "section.hud-maps.title": "Kartor",
   "hud-maps.label": "Kartor",
   "hud-maps.description": "Vilken grottkarta som öppnas: HUD:ens eller spelets egen skärm.",
+  "world-map-water.label": "Rörligt vatten på världskartan",
+  "world-map-water.description": "Floderna rinner och sjön har långsamma vågor. Står stilla när systemet ber om mindre rörelse.",
   "option.maps.hud.label": "HUD:ens",
   "option.maps.original.label": "Original",
   "minimap.label": "Minikarta",

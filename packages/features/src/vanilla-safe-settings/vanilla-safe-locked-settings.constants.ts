@@ -19,6 +19,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'hudCountLayout',
   'hudCountdownStyle',
   'hudMaps',
+  'worldMapWater',
   'minimap',
   'minimapShape',
   'minimapCorner',

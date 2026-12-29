@@ -23,6 +23,7 @@ const syncHudStore = (s: GameSettings): void => {
     countdownStyle: s.hudCountdownStyle,
     streamer: s.hudStreamerMode,
     minimap: minimapSettings(s),
+    movesMapWater: s.worldMapWater,
     hasOwnMaps: !vanilla && s.mapMemory && s.hudMaps === 'hud',
     showMaxInYellow: s.showMaxItemsInYellow,
     pauseWords: !vanilla && s.langPauseWords,

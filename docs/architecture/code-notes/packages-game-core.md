@@ -993,6 +993,14 @@ Shared WebGL helpers for every fullscreen post process pipeline (shadow casting,
 Filter and draw mode are parameters so each pipeline supplies only what differs; `label`
 prefixes compile and link errors.
 
+## packages/game-core/src/world-map-water/
+
+- The moving water of the world map. `createWaterEffect` is the effect for the painter, `createPlainWater` gives whole pictures for a canvas without WebGL 2. Both read the same levels, so they look the same. Nothing of the map is stored: colours and mask come in with the picture.
+- `createWaterMotion` makes a field once per picture and one level per pixel for each step in time, ten steps a second. A level lies between the two tones the water has in the picture; 0 leaves the pixel alone. Every pattern repeats after 320 steps, so the loop has no jump.
+- The field: a body of water is a lake (wide, or small and round), a river or a fall. The course of a river is its distance to the largest lake, across bridges of up to 14 pixels, and dashes move towards a smaller distance. Lanes run along the banks. A fall is a tile with 20 light pixels, and its light pixels run down inside the tile.
+- The rim of the water keeps its picture. Only a stream two pixels wide moves as a whole. The shader drops every fragment whose own map pixel does not move, so nothing outside the mask can change at any zoom.
+- The tones of the dark world lie close together. `toneReach` makes the steps larger there.
+
 ## packages/game-core/src/world/dark-rooms/dark-room.type.ts
 
 What the file assumes about an unlit room. The reference asks this as one three-way choice (`Options.py` `DarkRoomLogic`: lamp, torches, none), which mixes two questions: must a room be lit at all, and which items count as a light. The app asks them apart, because only the second is a matter of taste: a player who accepts feeling their way through the dark wants it said once, not spelled into every item list. `DarkRoomLightField` lists the four things a player can carry into an unlit room and still see by. With `requireLight` true an unlit room is passable only while an accepted light is carried; with it false the room counts as passable in the dark, so the seed may send the player through blind. Accepting no light reads as requiring none.

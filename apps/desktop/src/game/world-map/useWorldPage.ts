@@ -13,6 +13,7 @@ import type { WorldPage } from './world-page.type';
 
 const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
   const isOn = useHudSettingsStore((s) => s.hasOwnMaps);
+  const movesWater = useHudSettingsStore((s) => s.movesMapWater);
   const area = useGameUIStore((s) => (s.map.isIndoors ? SPECIAL_AREA : s.map.overworldScreenIndex));
   const isOutside = isOn && area < SPECIAL_AREA;
   const facts = useMapFacts(isOutside);
@@ -27,11 +28,11 @@ const useWorldPage = (hidesUnseen: boolean): WorldPage | null => {
     return {
       numbers: { world_ready: 1, map_zoom: zoom },
       view: {
-        pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full',
+        pictures, side, hidden: hiddenScreens(facts.save, side, hidesUnseen), quality: 'full', movesWater,
         pins: [{ id: 'hero', ...hero, colour: HERO_PIN }], sight: () => worldSight(hero, zoom),
       },
     };
-  }, [area, facts, hidesUnseen, pictures, zoom]);
+  }, [area, facts, hidesUnseen, movesWater, pictures, zoom]);
 };
 
 export { useWorldPage };

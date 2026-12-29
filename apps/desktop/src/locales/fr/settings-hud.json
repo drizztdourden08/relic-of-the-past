@@ -171,6 +171,8 @@
   "section.hud-maps.title": "Cartes",
   "hud-maps.label": "Cartes",
   "hud-maps.description": "Quelle carte de donjon s'ouvre : celle du HUD ou l'écran du jeu.",
+  "world-map-water.label": "Eau animée sur la carte du monde",
+  "world-map-water.description": "Les rivières coulent et le lac a des vagues lentes. S'arrête si le système demande moins de mouvement.",
   "option.maps.hud.label": "Du HUD",
   "option.maps.original.label": "Originale",
   "minimap.label": "Mini-carte",

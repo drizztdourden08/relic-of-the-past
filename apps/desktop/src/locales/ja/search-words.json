@@ -213,6 +213,7 @@
   "setting.miscBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, misc bug fixes all bundle",
   "setting.gameChangingBugFixes": "バグ, 不具合, 修正, すべて, 全部, 一括, ゲームの動作, スピードラン, game changing fixes all bundle",
   "setting.hudMaps": "地図, マップ, ミニマップ, Minimap, map dungeon world screen original",
+  "setting.worldMapWater": "ワールドマップ 水 川 湖 アニメーション 動き",
   "setting.minimap": "地図, マップ, ミニマップ, Minimap, map corner radar",
   "setting.minimapShape": "地図, マップ, ミニマップ, Minimap, map round square shape",
   "setting.minimapCorner": "地図, マップ, ミニマップ, Minimap, map corner place position",

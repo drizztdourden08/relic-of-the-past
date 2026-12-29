@@ -17,6 +17,7 @@ interface HudSettings {
   pauseWords: boolean;
   minimap: MinimapSettings;
   hasOwnMaps: boolean;
+  movesMapWater: boolean;
 }
 
 interface HudSettingsStore extends HudSettings {

@@ -171,6 +171,8 @@
   "section.hud-maps.title": "Maps",
   "hud-maps.label": "Maps",
   "hud-maps.description": "Which dungeon map opens: the one of the HUD or the game's own screen.",
+  "world-map-water.label": "Moving Water on the World Map",
+  "world-map-water.description": "Rivers flow and the lake has slow waves. Stands still when the system asks for less motion.",
   "option.maps.hud.label": "Of the HUD",
   "option.maps.original.label": "Original",
   "minimap.label": "Minimap",

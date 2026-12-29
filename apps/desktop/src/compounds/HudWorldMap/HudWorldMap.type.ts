@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { WorldMapPicture, WorldMapQuality, WorldMapSide, WorldMapSight } from '@rotp/game-core';
+import type { WaterEffect, WorldMapPicture, WorldMapQuality, WorldMapSide, WorldMapSight } from '@rotp/game-core';
 
 interface WorldPin { id: string; x: number; y: number; colour: string }
 
@@ -10,8 +10,14 @@ interface HudWorldView {
   pins: readonly WorldPin[];
   sight: () => WorldMapSight;
   quality: WorldMapQuality;
+  movesWater: boolean;
+}
+
+interface WorldWater {
+  effect: WaterEffect;
+  plainPicture: (picture: WorldMapPicture, time: number) => ImageData;
 }
 
 interface HudWorldMapProps { view: HudWorldView; width: number; height: number; pinSize: number }
 
-export type { HudWorldMapProps, HudWorldView, WorldPin };
+export type { HudWorldMapProps, HudWorldView, WorldPin, WorldWater };

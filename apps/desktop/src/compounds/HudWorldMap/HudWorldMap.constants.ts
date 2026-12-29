@@ -5,4 +5,8 @@ const SMALLEST_STEP = 0.001;
 
 const PIN_EDGE = '#141018';
 
-export { EASE_MS, PIN_EDGE, SMALLEST_STEP };
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+const WATER_STRENGTH = 1;
+
+export { EASE_MS, PIN_EDGE, SMALLEST_STEP, REDUCED_MOTION, WATER_STRENGTH };
