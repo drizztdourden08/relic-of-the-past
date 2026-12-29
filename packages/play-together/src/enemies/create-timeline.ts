@@ -21,7 +21,7 @@ const createTimeline = (core: RoomCore, moments: readonly [Moments, Moments], se
     if (side === seat) verdicts.note(at, `${i}`, isTaken);
   });
 
-  const turn = (at: number, block: Uint8Array): void => {
+  const turn = (at: number, block: Uint8Array): Uint8Array => {
     before.set(at, block);
     guessed.set(at, partner.playerAt(at));
     before.delete(at - HISTORY);
@@ -29,7 +29,7 @@ const createTimeline = (core: RoomCore, moments: readonly [Moments, Moments], se
     core.write(block);
     moments.forEach((side, i) => strike(at, i, side.find(at)?.blows ?? []));
     core.turn(moments.map((side) => side.playerAt(at)).filter((player) => player !== null), at);
-    now = core.read();
+    return core.read() ?? block;
   };
 
   return {
@@ -42,7 +42,7 @@ const createTimeline = (core: RoomCore, moments: readonly [Moments, Moments], se
       frame = at;
     },
     advance: (): void => {
-      if (now !== null) turn(frame, now);
+      if (now !== null) now = turn(frame, now);
       frame += 1;
       verdicts.settle(frame);
     },
@@ -56,10 +56,11 @@ const createTimeline = (core: RoomCore, moments: readonly [Moments, Moments], se
       const first = dirty;
       dirty = Infinity;
       if (first >= frame || from === undefined || shown === null) return;
-      now = from;
-      for (let at = first; at < frame; at += 1) turn(at, now ?? from);
+      let block = from;
+      for (let at = first; at < frame; at += 1) block = turn(at, block);
+      now = block;
       corrected.corrections += 1;
-      if (farthestJump(shown, now ?? from) >= SHORT_JUMP) corrected.jumps += 1;
+      if (farthestJump(shown, block) >= SHORT_JUMP) corrected.jumps += 1;
     },
     counts: () => ({ ...corrected, ...verdicts.counts() }),
   };

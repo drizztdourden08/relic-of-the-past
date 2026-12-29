@@ -18,7 +18,7 @@ const createFollowSide = ({ core, send }: EnemyWaySetup) => {
   const show = (whole: Uint8Array): void => {
     if (heard.length === 0) return;
     const now = clock.at(local);
-    const from = heard.findLast(({ frame }) => frame <= now) ?? heard[0];
+    const from = heard.filter(({ frame }) => frame <= now).at(-1) ?? heard[0];
     const to = heard.find(({ frame }) => frame > now);
     if (from === undefined) return;
     const block = whole.slice();
@@ -26,7 +26,7 @@ const createFollowSide = ({ core, send }: EnemyWaySetup) => {
     for (const { slot, bytes } of from.moving) {
       columnBytes.write(block, slot, MOVING, bytes);
       const next = to?.moving.find((other) => other.slot === slot);
-      if (to !== undefined && next !== undefined) blendSlot(block, slot, next.bytes, (now - from.frame) / (to.frame - from.frame));
+      if (to !== undefined && next !== undefined) blendSlot(block, slot, { bytes: next.bytes, part: (now - from.frame) / (to.frame - from.frame) });
     }
     core.write(block);
     shown = block;

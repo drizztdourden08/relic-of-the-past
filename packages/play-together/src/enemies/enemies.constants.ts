@@ -7,12 +7,12 @@ const BLOW_BYTES = 10;
 const SEND_EVERY = 2;
 
 const COLUMN = {
-  objPriority: 2, yLow: 13, xLow: 14, yHigh: 15, xHigh: 16, aiState: 21, a: 22, c: 24, graphics: 25, state: 26, d: 27, delayMain: 28, delayAux: 29,
+  objPriority: 2, yLow: 13, xLow: 14, yHigh: 15, xHigh: 16, mood: 21, a: 22, c: 24, graphics: 25, state: 26, d: 27, delayMain: 28, delayAux: 29,
   type: 31, health: 34, stride: 37, f: 39, headDirection: 40, hitTimer: 44, floor: 47, oamFlags: 50, z: 52,
 } as const;
 
 const MOVING: readonly number[] = [
-  COLUMN.type, COLUMN.xLow, COLUMN.xHigh, COLUMN.yLow, COLUMN.yHigh, COLUMN.z, COLUMN.aiState, COLUMN.c, COLUMN.graphics, COLUMN.d, COLUMN.delayMain,
+  COLUMN.type, COLUMN.xLow, COLUMN.xHigh, COLUMN.yLow, COLUMN.yHigh, COLUMN.z, COLUMN.mood, COLUMN.c, COLUMN.graphics, COLUMN.d, COLUMN.delayMain,
   COLUMN.delayAux, COLUMN.health, COLUMN.stride, COLUMN.f, COLUMN.headDirection, COLUMN.hitTimer, COLUMN.floor, COLUMN.oamFlags, COLUMN.objPriority,
 ];
 

@@ -38,6 +38,11 @@ interface SlotBytes {
   bytes: Uint8Array;
 }
 
+interface Goal {
+  bytes: Uint8Array;
+  part: number;
+}
+
 interface LeadMessage {
   term: number;
   frame: number;
@@ -76,4 +81,4 @@ interface WholePart {
   bytes: Uint8Array;
 }
 
-export type { Blow, EnemyCounts, EnemyWay, EnemyWaySetup, FollowMessage, LeadMessage, Moment, RoomCore, SameMessage, Seat, SlotBytes, WholePart };
+export type { Blow, EnemyCounts, EnemyWay, EnemyWaySetup, FollowMessage, Goal, LeadMessage, Moment, RoomCore, SameMessage, Seat, SlotBytes, WholePart };
