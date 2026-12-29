@@ -1,0 +1,15 @@
+/* @layer renderer-components @kind constants */
+import type { PictureStep } from './useShadowCastingLoop.type';
+
+const PICTURE_STEPS: readonly PictureStep[] = [
+  { quality: 'high', longestSide: 3840 },
+  { quality: 'low', longestSide: 1920 },
+  { quality: 'low', longestSide: 1280 },
+  { quality: 'low', longestSide: 852 },
+];
+const PACE_FRAMES = 90;
+const SLOW_FRAME_MS = 24;
+const SLOW_SHARE = 0.5;
+const FIRST_PATIENCE = 5;
+
+export { FIRST_PATIENCE, PACE_FRAMES, PICTURE_STEPS, SLOW_FRAME_MS, SLOW_SHARE };

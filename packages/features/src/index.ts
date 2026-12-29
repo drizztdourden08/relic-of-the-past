@@ -44,6 +44,8 @@ export type { ControlSchemeId, RemapResult } from './scheme/remap.type';
 export type { OffscreenEnemyMode } from './settings/aspect-settings.type';
 export type { CutContentSettings } from './settings/cut-content-settings.type';
 export type { HapticSettings } from './settings/haptic-settings.type';
+export { PATH_DEFAULTS } from './settings/path-settings.constants';
+export type { PathColour, PathHidden, PathLook, PathSettings } from './settings/path-settings.type';
 export type {
   DynamicStick, FixedStick, MovementType, OrientationLayout, SnapCell, TouchButton, TouchButtonForm,
   TouchControlsSettings, TouchDpad, TouchEmit, TouchGroup, TouchMovements, TouchOrientation, TouchPoint,
@@ -54,5 +56,10 @@ export type { GameSettings } from './settings/settings.type';
 export { experimentalFeaturesEnabled } from './settings/experimental-features-enabled';
 export { extraDungeonOn } from './settings/extra-dungeon-on';
 export type { Trick, TrickGroup, TrickNeed, TrickSwitch } from './tricks/trick.type';
+export type { TrickLocks } from './tricks/trick-locks.type';
+export { frozenByTricks } from './tricks/frozen-by-tricks';
+export { togglesWithTricks } from './tricks/toggles-with-tricks';
+export { trickLocksOf } from './tricks/trick-locks-of';
+export { withTrickSettings } from './tricks/with-trick-settings';
 export { TRICKS } from './tricks/tricks.constants';
 export { isVanillaSafeLockedSetting } from './vanilla-safe-settings/is-vanilla-safe-locked-setting';

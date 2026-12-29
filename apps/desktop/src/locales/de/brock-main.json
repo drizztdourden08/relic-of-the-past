@@ -12,6 +12,11 @@
   "dialog.cancel": "Abbrechen",
   "boot.modules": "Module werden gestartet",
   "boot.window": "Fenster wird wiederhergestellt",
+  "boot.interface": "Die Oberfläche wird geladen",
+  "boot.stuck": "Die Oberfläche hat seit {seconds} s nichts gesendet und scheint festzuhängen",
+  "boot.processGone": "Der Prozess der Oberfläche wurde beendet ({reason})",
+  "boot.notLoaded": "{url} wurde nicht geladen: {description} ({code})",
+  "boot.interfaceFailed": "Die Oberfläche konnte nicht geladen werden: {error}",
   "splash.starting": "Wird gestartet",
   "splash.loading": "Wird geladen",
   "splash.retry": "Erneut versuchen",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} ist fehlgeschlagen",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Ordnerzugriff erlauben",
+  "folder.question": "Darf {name} den Ordner {folder} lesen und beschreiben?",
+  "folder.allow": "Erlauben",
+  "folder.deny": "Nicht jetzt",
+  "storage.export.pickFolder": "Ziel für den Exportordner wählen"
 }

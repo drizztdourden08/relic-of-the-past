@@ -16,6 +16,7 @@ import { armOpenStart } from '../open-start';
 import { armSellerPrices } from '../seller-prices';
 import { armStartItems } from '../start-items';
 import { armTelepathicHints } from '../telepathic-hints';
+import { armTellers } from '../tellers';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
 import { startSessionReceiptTexts } from './receipt-text-refresh';
@@ -27,6 +28,7 @@ import { armPondSession } from './arm-pond-session';
 import { disarmPondSession } from './disarm-pond-session';
 import { armItemBehavior, disarmItemBehavior, itemBehaviorOf } from './item-behavior-session';
 import { allocateFireId, armFireReporting } from './override-fire-registry';
+import { armUniversalKeys } from '../universal-keys';
 import { armWishPondSession } from './wish-pond-session';
 import { armPondDemandSession } from './pond-demand-session';
 import type { Placement, PhysicalPlan, SessionArmResult, SessionStartHooks } from '@rotp/randomizer';
@@ -66,6 +68,7 @@ const armSessionFromPlacement = async (
   armMedallionGates(placement);
   armGroveGames(placement.groveGames);
   armSellerPrices(placement.sellers);
+  armTellers(placement, { foreignItemOf, shownPlayerOf, voice });
   armOpenStart(placement.openStart);
   armBushes(placement.bushes);
   armReceiptGates();
@@ -78,6 +81,7 @@ const armSessionFromPlacement = async (
   armPondSession(pondSessionOf(placement, receiptTexts.pondMessages), tag);
   armFireReporting(hooks.reporter);
   applyOverrides(plan, messageIdOf, tag);
+  armUniversalKeys(placement.universalKeys);
   armWishPondSession(wishPondSessionOf(placement, plan, { messageIdOf, fireIdOf: allocateFireId, lines: receiptTexts.wishPondMessages }), tag);
   armPondDemandSession(pondDemandSessionOf(placement, resolveLocalItemId, receiptTexts.pondDemandMessagesOf), tag);
   armMinigameTables(minigameSessionOf(placement, plan, {

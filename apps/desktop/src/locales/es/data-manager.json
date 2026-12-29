@@ -262,7 +262,7 @@
   "settings-sections.label.pack-replace-ambient": "El pack reemplaza el ambiente",
   "settings-sections.label.pack-replace-sfx": "El pack reemplaza los efectos",
   "settings-sections.label.pixel-perfect": "Píxel perfecto",
-  "settings-sections.label.post-processing-shadows": "Sombras",
+  "settings-sections.label.post-processing-shadows": "Luz y sombras",
   "settings-sections.label.prefill-file-name": "Rellenar nombre de archivo",
   "settings-sections.label.reset-msu-at-title": "Reiniciar MSU en el título",
   "settings-sections.label.resume-msu": "Reanudar MSU",
@@ -495,5 +495,6 @@
   "lobby.seats-free": "{free} de {total} plazas libres",
   "settings-sections.label.grove-games": "Juegos en el claro",
   "option-tabs.presets": "Ajustes guardados",
-  "option-tabs.preset-start": "Los valores iniciales de esta parte."
+  "option-tabs.preset-start": "Los valores iniciales de esta parte.",
+  "option-tabs.tricks": "Trucos"
 }

@@ -1,8 +1,11 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
 import type { SellerTermsView } from '../sellers';
+import type { SeedTellers } from '../tellers';
+import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
   fluteDigSpot?: number;
@@ -13,6 +16,9 @@ interface SeedTwists {
   openStart?: boolean;
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
+  tricks?: readonly LogicTrickId[];
+  tellers?: SeedTellers;
+  universalKeys?: UniversalKeys;
 }
 
 export type { SeedTwists };

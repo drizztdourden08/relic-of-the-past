@@ -19,6 +19,9 @@ int GameHook_ProgressiveCapacityRungs(uint8 item);
 // Credits |item| to its own dungeon with no receipt (dungeon_item_grants.c).
 void DungeonItem_GiveSilently(uint8 item);
 
+// Frame end: one key count for all dungeons in a seed with universal keys (universal_keys.c).
+void DungeonItem_FrameEnd(void);
+
 // Frame end (GameHook_ModuleFrameEnd): hands the items over once per file, without a word.
 void StartItems_FrameEnd(void);
 

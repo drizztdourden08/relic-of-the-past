@@ -20,7 +20,7 @@ typedef struct WatchOwner {
 
 static WatchOwner s_now[kWatchSlots], s_last[kWatchSlots], s_open_owner;
 static uint8 s_before[kWatchBytes], s_item_bytes[kWatchSlots][4];
-static bool s_on, s_open;
+static bool s_on, s_open, s_tool, s_light;
 
 bool ReplaceWatch_Open(int kind, int id, int subtype, int slot) {
   if (!s_on || s_open) return false;
@@ -57,15 +57,27 @@ void ReplaceWatch_FrameEnd(void) {
   memset(s_now, kWatchNobody, sizeof(s_now));
 }
 
+static void Listen(bool tool, bool light) {
+  s_tool = tool;
+  s_light = light;
+  s_on = tool || light;
+  s_open = false;
+  memset(s_now, kWatchNobody, sizeof(s_now));
+  memset(s_last, kWatchNobody, sizeof(s_last));
+}
+
+void ReplaceWatch_SetLight(bool on) {
+  if (on != s_light) Listen(s_tool, on);
+}
+
+const uint8 *ReplaceWatch_Owner(int slot) { return &s_last[slot].kind; }
+
 // Starts the record when |on| is set and ends it when it is not. Returns the address of the last frame's
 // 128 owners, four bytes each: cast kind, id, subtype and slot, 0xff where nobody drew. 0 without Developer
 // Tools.
 EMSCRIPTEN_KEEPALIVE
 int WasmDevWatchSpriteDraws(int on) {
   if (!(g_wanted_gate_words[0] & kFeatures0_DeveloperTools)) return 0;
-  s_on = on != 0;
-  s_open = false;
-  memset(s_now, kWatchNobody, sizeof(s_now));
-  memset(s_last, kWatchNobody, sizeof(s_last));
+  Listen(on != 0, s_light);
   return (int)(uintptr_t)s_last;
 }

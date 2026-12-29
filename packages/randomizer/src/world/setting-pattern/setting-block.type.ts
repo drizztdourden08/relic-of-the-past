@@ -1,6 +1,6 @@
 /* @layer shared-game @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-import type { OptionGroupId } from '../options.type';
+import type { OptionGroupId, PartialOptionValues } from '../options.type';
 import type { FieldValues, SettingFields, ValuesOfFields } from './setting-field.type';
 
 interface SettingPlace {
@@ -29,8 +29,10 @@ interface SettingBlock<P extends SettingFields = SettingFields, C extends Settin
   group: OptionGroupId;
   places: readonly SettingPlace[];
   sharedStart?: boolean;
+  used?: (values: PartialOptionValues) => boolean;
   fields: P;
   common?: C;
+  commonIdle?: (setting: BlockSetting) => boolean;
   presets: readonly SettingPreset[];
   preview: (setting: BlockSetting) => readonly Text[];
   problem?: (setting: BlockSetting) => Text | null;

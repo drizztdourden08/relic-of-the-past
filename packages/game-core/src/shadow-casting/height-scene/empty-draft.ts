@@ -1,0 +1,21 @@
+/* @layer bridge-wasm @kind logic */
+import type { SceneDraft } from './height-scene.type';
+
+const emptyDraft = (width: number, height: number): SceneDraft => {
+  const cells = width * height;
+  return {
+    width, height,
+    rise: new Float32Array(cells),
+    footing: new Float32Array(cells),
+    normalX: new Float32Array(cells),
+    normalY: new Float32Array(cells),
+    plan: new Float32Array(cells),
+    leaves: new Uint8Array(cells),
+    planLeaves: new Uint8Array(cells),
+    glow: new Uint8Array(cells),
+    sky: new Uint8Array(cells),
+    water: new Uint8Array(cells),
+  };
+};
+
+export { emptyDraft };

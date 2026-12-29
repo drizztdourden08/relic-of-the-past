@@ -1,0 +1,19 @@
+/* @layer bridge-wasm @kind constants */
+const SMOOTHING_ROUNDS = 240;
+const MIN_DEPTH = 1;
+const WALL_DROP = 2.5;
+const SLOPE_BLUR_PX = 5;
+const STEEPEST_ROOF = 0.05;
+const MARK_CHANNELS = 4;
+const SURFACE_CHANNELS = 4;
+const PLAN_CHANNELS = 2;
+const FULL_MARK = 255;
+const SKY_LEVEL = 72;
+
+const NIBBLE = 4;
+const HEX = 16;
+
+export {
+  FULL_MARK, HEX, MARK_CHANNELS, MIN_DEPTH, NIBBLE, PLAN_CHANNELS, SKY_LEVEL, SLOPE_BLUR_PX, SMOOTHING_ROUNDS, STEEPEST_ROOF, SURFACE_CHANNELS,
+  WALL_DROP,
+};

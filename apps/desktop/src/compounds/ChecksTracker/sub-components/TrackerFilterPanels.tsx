@@ -5,7 +5,7 @@ import type { GroupDimension } from '@rotp/game-data';
 import { GROUP_DIMENSIONS } from '@rotp/game-data';
 import { Box, Button, Card, Icon, IconButton, SegmentedControl, Text, TagPicker } from '@drizztdourden08/tessera/primitives';
 import { CLOSE_PATHS, MAX_DIMENSIONS, tagGroups, tagModeOptions } from '../ChecksTracker.constants';
-import type { TrackerFilterPanelsProps } from '../ChecksTracker.type';
+import type { TrackerFilterPanelsProps } from './TrackerFilters.type';
 import './TrackerFilterPanels.css';
 
 const TrackerFilterPanels = (props: TrackerFilterPanelsProps) => {

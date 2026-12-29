@@ -52,6 +52,8 @@
   "allow.cheats.description": "The player may use the cheats.",
   "allow.pause": "A pause stops the clock",
   "allow.pause.description": "The clock also stops while the app is closed.",
+  "allow.path": "The way to a check",
+  "allow.path.description": "A click in the tracker draws the way to a check in the game.",
   "widgets.label": "Widgets you may use",
   "widgets.description": "Checks hides the item of a check until it is opened.",
   "widgets.short": "Widgets",

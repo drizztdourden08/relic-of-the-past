@@ -23,9 +23,14 @@ import app_sv_i18n from '../../src/locales/sv/i18n.json';
 import app_sv_input from '../../src/locales/sv/input.json';
 import app_sv_language_editor from '../../src/locales/sv/language-editor.json';
 import app_sv_language_names from '../../src/locales/sv/language-names.json';
+import app_sv_light_studio from '../../src/locales/sv/light-studio.json';
+import app_sv_mcp from '../../src/locales/sv/mcp.json';
 import app_sv_msu_studio from '../../src/locales/sv/msu-studio.json';
 import app_sv_msu from '../../src/locales/sv/msu.json';
 import app_sv_nav_labels from '../../src/locales/sv/nav-labels.json';
+import app_sv_path from '../../src/locales/sv/path.json';
+import app_sv_play_lobby from '../../src/locales/sv/play-lobby.json';
+import app_sv_play_together from '../../src/locales/sv/play-together.json';
 import app_sv_profiles from '../../src/locales/sv/profiles.json';
 import app_sv_race_lobby from '../../src/locales/sv/race-lobby.json';
 import app_sv_race from '../../src/locales/sv/race.json';
@@ -91,7 +96,6 @@ import app_sv_views_music from '../../src/locales/sv/views-music.json';
 import app_sv_views_navigation from '../../src/locales/sv/views-navigation.json';
 import app_sv_views_player_sprite_studio from '../../src/locales/sv/views-player-sprite-studio.json';
 import app_sv_views_randomizer from '../../src/locales/sv/views-randomizer.json';
-import app_sv_views_shadow_editor from '../../src/locales/sv/views-shadow-editor.json';
 import app_sv_views_simulator from '../../src/locales/sv/views-simulator.json';
 import app_sv_views_sprite_debug from '../../src/locales/sv/views-sprite-debug.json';
 import app_sv_views_sprite_studio from '../../src/locales/sv/views-sprite-studio.json';
@@ -124,9 +128,14 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'input', kind: 'app', messages: app_sv_input },
   { locale: 'sv', namespace: 'language-editor', kind: 'app', messages: app_sv_language_editor },
   { locale: 'sv', namespace: 'language-names', kind: 'app', messages: app_sv_language_names },
+  { locale: 'sv', namespace: 'light-studio', kind: 'app', messages: app_sv_light_studio },
+  { locale: 'sv', namespace: 'mcp', kind: 'app', messages: app_sv_mcp },
   { locale: 'sv', namespace: 'msu-studio', kind: 'app', messages: app_sv_msu_studio },
   { locale: 'sv', namespace: 'msu', kind: 'app', messages: app_sv_msu },
   { locale: 'sv', namespace: 'nav-labels', kind: 'app', messages: app_sv_nav_labels },
+  { locale: 'sv', namespace: 'path', kind: 'app', messages: app_sv_path },
+  { locale: 'sv', namespace: 'play-lobby', kind: 'app', messages: app_sv_play_lobby },
+  { locale: 'sv', namespace: 'play-together', kind: 'app', messages: app_sv_play_together },
   { locale: 'sv', namespace: 'profiles', kind: 'app', messages: app_sv_profiles },
   { locale: 'sv', namespace: 'race-lobby', kind: 'app', messages: app_sv_race_lobby },
   { locale: 'sv', namespace: 'race', kind: 'app', messages: app_sv_race },
@@ -192,7 +201,6 @@ const layers: readonly Layer[] = [
   { locale: 'sv', namespace: 'views-navigation', kind: 'app', messages: app_sv_views_navigation },
   { locale: 'sv', namespace: 'views-player-sprite-studio', kind: 'app', messages: app_sv_views_player_sprite_studio },
   { locale: 'sv', namespace: 'views-randomizer', kind: 'app', messages: app_sv_views_randomizer },
-  { locale: 'sv', namespace: 'views-shadow-editor', kind: 'app', messages: app_sv_views_shadow_editor },
   { locale: 'sv', namespace: 'views-simulator', kind: 'app', messages: app_sv_views_simulator },
   { locale: 'sv', namespace: 'views-sprite-debug', kind: 'app', messages: app_sv_views_sprite_debug },
   { locale: 'sv', namespace: 'views-sprite-studio', kind: 'app', messages: app_sv_views_sprite_studio },

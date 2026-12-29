@@ -1,10 +1,13 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from '../tricks/trick-logic.type';
 import type { ActToken } from '../events/event-gate.type';
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
 import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from '../dungeon-keys/dungeon-keys.type';
+import type { ElsewhereDungeons } from '../elsewhere';
 import type { SellerTermsView } from '../sellers';
+import type { UniversalKeys } from '../universal-keys';
 import type { StartGear } from '../start-of-game';
 import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
@@ -52,6 +55,7 @@ interface FillWorldOptions {
   accessibility?: AccessibilityMode;
   unlitEscapeExempt?: boolean;
   fourSwordPalace?: boolean;
+  tricks?: readonly LogicTrickId[];
   minigames?: MinigameWorld;
   dungeonKeys?: DungeonKeySetting;
   startItems?: readonly ItemKey[];
@@ -59,6 +63,8 @@ interface FillWorldOptions {
   startGear?: StartGear;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
+  universalKeys?: UniversalKeys | undefined;
+  elsewhere?: ElsewhereDungeons;
   medallions: MedallionPair;
   pickBottle?: BottlePicker;
   pickWeapon?: WeaponPicker;

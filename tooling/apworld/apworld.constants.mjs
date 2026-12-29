@@ -15,7 +15,7 @@ const DESCRIPTION = path.join(RELEASE_ASSETS_DIR, 'archipelia-description.md');
 
 const AUTHORS = ['Relic of the Past'];
 const EN_LOCALE_DIR = path.join(ROOT, 'apps', 'desktop', 'src', 'locales', 'en');
-const EN_RANDOMIZER_MESSAGES = ['randomizer-rotp.json', 'randomizer-world.json'].map((file) => path.join(EN_LOCALE_DIR, file));
+const EN_RANDOMIZER_MESSAGES = ['tricks.json', 'randomizer-rotp.json', 'randomizer-world.json'].map((file) => path.join(EN_LOCALE_DIR, file));
 
 export {
   APP_PACKAGE_JSON, AUTHORS, DESCRIPTION, EN_RANDOMIZER_MESSAGES, MODULE_NAME, OUT_DIR, PACKAGE_DIR, PUBLIC_DIR, RELEASE_ASSETS_DIR, ROOT, THUMBNAIL,

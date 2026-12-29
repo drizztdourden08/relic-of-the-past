@@ -34,4 +34,10 @@ interface PlacePickerProps {
   onChange: (place: string) => void;
 }
 
-export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps };
+interface TickListProps {
+  choices: Extract<SettingField, { kind: 'ticks' }>['of'];
+  ticked: readonly string[];
+  onChange?: (ticked: readonly string[]) => void;
+}
+
+export type { FieldControlProps, FieldListProps, PlaceFieldsProps, PlacePickerProps, SettingBlockProps, TickListProps };

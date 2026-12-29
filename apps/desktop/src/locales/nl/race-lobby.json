@@ -9,6 +9,8 @@
   "role.guest.description": "De host heeft alles gekozen. Je ziet het voor je meedoet.",
   "server.label": "Archipelia-server",
   "server.found": "Gevonden of eerder gebruikt",
+  "server.search": "Zoek in mijn netwerk",
+  "server.searching": "Bezig met zoeken",
   "server.typed": "Ander adres",
   "server.address": "Adres",
   "server.placeholder": "192.168.1.20:38281",

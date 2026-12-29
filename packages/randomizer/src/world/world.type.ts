@@ -1,4 +1,5 @@
 /* @layer shared-game @kind types */
+import type { LogicTrickId } from './tricks/trick-logic.type';
 import type {
   ItemRule as WorldItemRule, SeedValue, World as BaseWorld,
 } from '@drizztdourden08/brock-randomizer/world';
@@ -9,7 +10,9 @@ import type { LocationKey } from './location-key.type';
 import type { MinigameWorld } from './minigames/world-part';
 import type { BossSpots } from './boss-spots/boss-spots.type';
 import type { DungeonKeySetting } from './dungeon-keys/dungeon-keys.type';
+import type { ElsewhereDungeons } from './elsewhere';
 import type { SellerTermsView } from './sellers';
+import type { UniversalKeys } from './universal-keys';
 import type { StartGear } from './start-of-game';
 import type { MedallionPair } from './medallions/medallion-pair.type';
 import type { ActToken } from './events/event-gate.type';
@@ -67,8 +70,11 @@ interface WorldOptions {
   startGear?: StartGear;
   bossSpots?: BossSpots;
   sellers?: SellerTermsView;
+  universalKeys?: UniversalKeys | undefined;
+  elsewhere?: ElsewhereDungeons | undefined;
   actTokens?: ReadonlySet<ActToken>;
   medallions: MedallionPair;
+  tricks?: readonly LogicTrickId[];
 }
 
 interface RotpWorld extends BaseWorld<RotpKeys> {

@@ -1,32 +1,121 @@
 <!-- @layer docs @kind doc -->
-# Shadow Casting
+# Light and shadows
 
-> [!WARNING]
-> **Heavy development.** Shadow casting is experimental and actively changing. Expect rough edges and incomplete per-screen data. It's fine to leave it off.
+> [!NOTE]
+> The whole Light World is finished, with the grove of the sword, the place under the bridge and the river of the Zoras. The Dark World, houses,
+> caves and dungeons look as they always did, with the setting on or off.
 
-An optional post-processing effect that adds **heightmap-based dynamic shadows and lighting** over the
-game canvas, authored per screen. It's a visual enhancement plus a dev-facing editor.
+The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
+own game, and the light lies over it.
 
-## What it does
+## What you see
 
-Each screen can carry a **heightmap** (shapes with a height) and one or more **light sources**. At
-runtime the app computes a shadow/lighting mask from the light positions and composites it onto the
-frame, giving overworld scenes depth and ambient lighting.
+- The sun casts long shadows. They start sharp at the foot of a tree or a wall and get softer with the distance.
+- A roof has a bright side and a dark side, a tree is round, and corners are darker.
+- Link, people, enemies and the other players of a shared game cast a shadow in their own shape and walk through sun and shade. The small oval under them goes.
+- Windows glow, lamps light the ground in front of the door, water sparkles.
+- The top and the bottom of the picture are slightly blurred. The part where you play stays sharp.
 
-## The Shadow Editor (dev tool)
+Between two finished areas the light goes on while the picture scrolls. On the way to an area without light it fades.
 
-Open it from Widgets, Shadow Editor, Open kit (developer tools on, a game running). The kit docks the Shadow Editor panel and the Shadow Elements list around the game and draws the shapes over the picture. It lets you author the per-screen data:
+The light follows the story: rain and night at the start, dawn after the rain, a clear day once you own a pendant, a late afternoon
+after the castle tower.
 
-- **Tools:** select, heightmap, and light editing.
-- **Heightmap elements:** rectangles, polygons, freehand shapes; per-element height (presets
-  Low/Mid/High/Wall or custom) and a smoothing radius.
-- **Lights:** position, intensity, radius, falloff/colour; plus global defaults for the screen.
-- **Preview:** see the effect live on the canvas; a debug mode visualizes the heightmap and light projection.
-- **Undo/redo:** 20-level history.
+In the mist of the Lost Woods the light holds back, so that enemies stay easy to see.
 
-Projects are stored per screen and saved through the Electron `shadow-casting` IPC domain; editor
-state lives in `apps/desktop/src/stores/shadow-editor-store`. Runtime loads each screen's heightmap + lighting and
-renders the overlay.
+It is off by default and always off with Vanilla Safe. When the computer cannot keep up, the picture lowers its own detail in three steps
+and then turns the light off. After a calm while it tries again. Stream pages show the picture without the light.
 
-> Heavier than the other enhancements. Leave it off if you want pixel-pure output. See
-> [Display & Graphics](display-graphics.md) and [Visual Enhancements](visual-enhancements.md).
+## The Light Studio
+
+The studio is where an area gets its light. It needs Developer Tools, a running game and a window of 1920 by 1080 or larger. Walk outside
+in the game, then open **Data, Light Studio**. The whole area is on one page, with its light, and every change shows at once.
+
+### An object once, found everywhere
+
+An object is a tree, a bush, a post or a house. Take **New object** and drag a box around one of them. The studio remembers its tiles and
+finds the same object everywhere in this area and in every other one. A bush that Link cuts loses its shadow, because the studio looks at
+the ground as it is now.
+
+The list on the left holds the known objects with their pictures. Under it, **Not set up yet** lists what still stands in the area without
+a height: click an entry and it becomes an object.
+
+Every object has one or more parts, and each part has a shape:
+
+| Shape | For |
+|---|---|
+| Block | A wall in front and a flat top: a rock, a chest |
+| House with a roof | A wall in front and a roof that rises behind it |
+| Round | A tree crown, a bush, a round stone |
+| Thin and upright | A fence, a post, a sign |
+| Flat | No height, only what it is made of: a window that glows |
+
+The yellow handle, the slider and the side view all change the height of the front: how many pixels of the picture are wall. The rest is
+the top.
+
+- **Tiles** picks which tiles must match for the object to be found. Turn off a tile that differs from place to place, such as the grass
+  next to a tree.
+- **Outline** paints which pixels belong to the object. What you paint counts, also over the colors of the ground. **Take the outline from the pixels** makes a first one from the ground colors.
+- Drag an object from the list onto the area to place one by hand. Copies snap to the tiles; hold Shift to move by single pixels.
+
+### Your first object, step by step
+
+A grave is a good one to start with.
+
+1. Press 2 and drag a box around the grave. Stay close to its edge, but take all of it. The box snaps to the tiles.
+2. Give it a name. The list on the left says how many times it is here. When that is fewer than you see, open **Tiles** (3) and turn off
+   the tiles that show grass, a path or a neighbor.
+3. Pick the shape. A grave is a **Block**: a low wall in front and a flat top.
+4. Pull the yellow handle to the edge between front and top. The drawing shows that edge, on a grave it is the pale strip at the bottom. The
+   light changes along this line, so a wrong height shows as a line across the drawing.
+5. Press H and look at the height picture. The object should have its own outline. A box around it means that ground counts as object: open **Outline** (4) and paint it away.
+6. Press B a few times. The original and the lit picture should show the same drawing.
+
+For a building add a second part for the porch, with its own front. The higher part wins where two parts lie over each other.
+
+### A whole area, step by step
+
+1. **Heights first.** Take the ground tool (5) and use **Fill** on every plateau and every hollow. One cliff in the drawing is 18 pixels
+   high, a double one 36. Link's ground is 0, water lies lower by itself.
+2. Mark each stair, ramp and bridge. A bridge has the height of the two banks, else its deck sinks into the water.
+3. **Objects next.** Many are known already from other areas. Go through **Not set up yet** from the top: the entry that covers the most
+   ground comes first. An entry that has no height, such as a
+   path, becomes an object with the shape **Flat**.
+4. **Then the lamps** (6), in front of doors and windows.
+5. Look at the area in all four times of day. Long shadows of the late afternoon show a wrong height soonest, the night shows a missing lamp.
+6. Turn on **Show this area with light in the game**, save, and walk over all borders of the area. A shadow that is cut there comes from a neighbor
+   without heights.
+
+### Ground
+
+The ground tool gives tiles a height. **Fill** raises everything up to the next cliff, **Slope** marks a ramp, and the cliffs between two
+heights slope by themselves. **Sky** marks the sky beside a mountain, up to the next cliff: no shadow falls on it.
+
+### Light
+
+Drag the sun in the circle at the top right: around for its direction, inwards for its height. The panel on the right holds the time of
+day, the color of sun and shade, and the air: clouds, rays, dust, glow.
+
+**Strength of the whole light** applies to every area and every time of day. **Share of it in mist** says how much of it is left in the mist.
+
+### Keys
+
+| Key | What it does |
+|---|---|
+| 1 to 6 | Select, New object, Tiles, Outline, Ground, Lamp |
+| B | The original picture and back |
+| H | The height picture and back |
+| G | Grid |
+| 0 | The whole area |
+| Arrows | Move by one pixel, with Shift by eight |
+| + and - | Height of the front, or of the ground brush |
+| M | Mirror a placed object |
+| Ctrl+D, Delete | Copy, remove |
+| Ctrl+Z, Ctrl+Y | Undo, redo |
+| Ctrl+S | Save |
+
+The wheel zooms and the right mouse button moves the view.
+
+**Show this area with light in the game** marks an area as finished. Until then the game shows nothing of it, because half an effect would
+look like a mistake. Saving writes `apps/desktop/public/data/shadow-casting.json` and works in a development build. Leaving the page with
+changes asks first.

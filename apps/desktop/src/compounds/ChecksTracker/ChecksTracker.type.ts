@@ -1,6 +1,7 @@
 /* @layer renderer-components @kind types */
 import type { ReactNode } from 'react';
 import type { CheckRecord, ItemId, CheckStatus, FilterState, GroupDimension, GroupDimensionDef, GroupNode, PlaceCount, RunContext, SharedPlaceKey } from '@rotp/game-data';
+import type { TrackerPath } from './behavior/tracker-path.type';
 
 type ViewMode = 'compact' | 'detailed' | 'visual';
 
@@ -18,6 +19,7 @@ interface TrackerPanels {
 }
 
 interface ChecksTrackerProps {
+  path?: TrackerPath;
   stats: TrackerStats;
   filter: FilterState;
   onFilterChange: (filter: FilterState) => void;
@@ -39,42 +41,15 @@ interface ChecksTrackerProps {
   className?: string;
 }
 
-interface TrackerFiltersProps {
-  filter: FilterState;
-  onFilterChange: (filter: FilterState) => void;
-  grouping: GroupDimension[];
-  onGroupingChange: (dims: GroupDimension[]) => void;
-  viewMode: ViewMode;
-  onViewModeChange: (mode: ViewMode) => void;
-  dimensions?: readonly GroupDimensionDef[];
-  panels?: TrackerPanels;
-  onPanelsChange?: (next: TrackerPanels) => void;
-  run?: RunContext;
-}
-
-interface TrackerFilterPanelsProps {
-  filter: FilterState;
-  onFilterChange: (filter: FilterState) => void;
-  grouping: GroupDimension[];
-  onGroupingChange: (dims: GroupDimension[]) => void;
-  showTagFilter: boolean;
-  showGroupConfig: boolean;
-  dimensions?: readonly GroupDimensionDef[];
-}
-
-interface TrackerLogicTogglesProps {
-  filter: FilterState;
-  onFilterChange: (filter: FilterState) => void;
-  run?: RunContext;
-}
-
 interface CheckCardProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   item?: ItemId;
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
+  tricks?: string;
   tailAt?: number;
 }
 
@@ -119,6 +94,7 @@ interface CheckRow {
 }
 
 interface CheckRowViewProps {
+  path?: TrackerPath;
   row: CheckRow;
   columns: number;
   statuses: ReadonlyMap<string, CheckStatus>;
@@ -141,6 +117,7 @@ interface SwapBadgeProps {
 }
 
 interface TrackerCheckRowProps {
+  path?: TrackerPath;
   check: CheckRecord;
   status: CheckStatus;
   detailed?: boolean;
@@ -148,7 +125,13 @@ interface TrackerCheckRowProps {
   foreignItem?: string;
   now?: boolean;
   leftOpen?: boolean;
+  tricks?: string;
   tailAt?: number;
+}
+
+interface TrickPillProps {
+  tricks?: string;
+  className?: string;
 }
 
 interface LeftOpenPillProps {
@@ -161,26 +144,8 @@ interface NowPillProps {
   className?: string;
 }
 
-interface FilterSearchProps {
-  filter: FilterState;
-  onFilterChange: (filter: FilterState) => void;
-  activeCount: number;
-  filtersOpen: boolean;
-  onToggleFilters: () => void;
-}
-
-interface FilterControlsProps {
-  filter: FilterState;
-  onFilterChange: (filter: FilterState) => void;
-  grouping: GroupDimension[];
-  viewMode: ViewMode;
-  onViewModeChange: (mode: ViewMode) => void;
-  run?: RunContext;
-  onToggleTags: () => void;
-  onToggleGroupConfig: () => void;
-}
-
 interface TrackerGroupTreeProps {
+  path?: TrackerPath;
   node: GroupNode;
   statuses: ReadonlyMap<string, CheckStatus>;
   eventStatus?: ReadonlyMap<string, boolean>;
@@ -215,8 +180,8 @@ interface TrackerSummaryProps {
 }
 
 export type {
-  CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, FilterControlsProps,
-  FilterSearchProps, GatheredChecks, GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps,
-  PlaceCardProps, PlaceCountPillProps, PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerFilterPanelsProps, TrackerFiltersProps, TrackerGroupTreeProps,
-  TrackerLogicTogglesProps, TrackerPanels, TrackerShape, TrackerSummaryProps, ViewMode,
+  CheckCardProps, CheckEntry, CheckRow, CheckRowViewProps, CheckStatusIconProps, ChecksTrackerProps, GatheredChecks,
+  GroupCountsProps, GroupNodeLook, LeftOpenPillProps, NameTails, NowPillProps, PlaceCardProps, PlaceCountPillProps,
+  PlaceNameProps, PlaceRowProps, StatusKey, SwapBadgeProps, TrackerCheckRowProps, TrackerGroupTreeProps,
+  TrackerPanels, TrackerShape, TrackerSummaryProps, TrickPillProps, ViewMode,
 };

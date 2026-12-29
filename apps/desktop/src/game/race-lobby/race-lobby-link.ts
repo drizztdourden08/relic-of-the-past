@@ -21,7 +21,7 @@ const live: LiveLink = { profileId: null, session: null, place: null, late: null
 const keepToken = (profileId: string, { token, forgetToken }: RaceLobbyState): void => {
   const { place } = live;
   const next = forgetToken ? undefined : token ?? undefined;
-  if (place === null || place.token === next) return;
+  if (place?.token === next) return;
   live.place = { ...place, token: next };
   void getPlatform().raceKeys?.keepPlace(profileId, live.place);
 };

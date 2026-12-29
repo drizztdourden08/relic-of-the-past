@@ -1,20 +1,20 @@
 /* @layer bridge-wasm @kind logic */
 import type { AskKind, HideRules } from '@rotp/play-modes';
 import { createHideSession } from './create-hide-session';
-import type { HideLink } from './hide-link.type';
+import type { MakeKeeper } from './keeper.type';
 
 const createHideAndSeek = () => {
   let session: ReturnType<typeof createHideSession> | null = null;
 
-  const stop = (): void => {
-    session?.stop();
+  const stop = (isLeaving = true): void => {
+    session?.stop(isLeaving);
     session = null;
   };
 
   return {
-    start: (link: HideLink, me: string): void => {
+    start: (makeKeeper: MakeKeeper, me: string): void => {
       stop();
-      session = createHideSession(link, me);
+      session = createHideSession(makeKeeper, me);
     },
     stop,
     open: (rules: HideRules): void => session?.open(rules),

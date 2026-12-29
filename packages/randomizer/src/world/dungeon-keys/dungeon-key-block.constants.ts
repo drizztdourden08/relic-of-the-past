@@ -4,6 +4,7 @@ import { ORIGINAL_PRESET } from '../setting-blocks/setting-words.constants';
 import { MOST_KEYS_ASKED } from '../small-keys';
 import { DUNGEON_KEY_SETTING_PLACES } from './dungeon-key-places.constants';
 import { dungeonKeyPreview } from './dungeon-key-preview';
+import { isUniversalKeys } from '../universal-keys/is-universal-keys';
 import type { SettingBlock } from '../setting-pattern';
 import type { DungeonKeyCommon, DungeonKeyFields } from './dungeon-keys.type';
 
@@ -12,6 +13,7 @@ const DUNGEON_KEY_BLOCK: SettingBlock<DungeonKeyFields, DungeonKeyCommon> = {
   label: msg('randomizer-world:block.dungeon-keys'),
   help: msg('randomizer-world:block.dungeon-keys.help'),
   group: 'dungeon-items',
+  used: (values) => !isUniversalKeys(values),
   places: DUNGEON_KEY_SETTING_PLACES,
   fields: {
     small: {
