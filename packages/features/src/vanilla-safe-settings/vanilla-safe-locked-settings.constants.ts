@@ -1,6 +1,7 @@
 /* @layer shared-features @kind data */
 const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'cheatsEnabled',
+  'pathOnClick',
   'flyingTileDesign',
   'flyingTileSet',
   'enableMSU',
@@ -39,6 +40,7 @@ const VANILLA_SAFE_LOCKED_SETTINGS: readonly string[] = [
   'enhancedMode7',
   'noSpriteLimits',
   'hideSpaceBeyondWalls',
+  'postProcessingShadows',
   'dialogSpeed',
   'dialogHoldSpeed',
   'dialogHoldToAccelerate',

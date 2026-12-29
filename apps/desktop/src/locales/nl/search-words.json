@@ -190,6 +190,7 @@
   "setting.linearFiltering": "filter, vervagen, glad, zacht, pixels, Linear Filtering, filter smooth pixel crisp bilinear",
   "setting.dimFlashes": "knipperen, flitsen, epilepsie, toegankelijkheid, verminderen, Dim Flashes, flash dim reduce epilepsy accessibility",
   "setting.overworldEdgeEffect": "rand, gloed, spiegelen, vervagen, bovenwereld, breedbeeld, breed scherm, Edge Effect, edge glow mirror blur voronoi overworld widescreen border",
+  "setting.postProcessingShadows": "licht, schaduw, zon, lamp, raam, nacht, regen, ochtend, avond, Light and shadows, light shadow shadows sun lamp window night rain dawn evening 2d hd",
   "setting.coloredRupees": "groen, blauw, rood, goud, zilver, paars, rupees, geld, kleur, tint, inkleuren, Colored Rupees, rupee rupees colour color gem gold silver purple money drop",
   "setting.itemSheen": "glanzen, glinsteren, fonkelen, schitteren, items, Item Sheen, sheen shine glint sparkle shimmer highlight item drop",
   "setting.hideSpaceBeyondWalls": "verbergen, zwart, achtergrond, huis, grot, binnen, muur, Hide Space Beyond Walls, hide space beyond walls backdrop background black indoor house cave sanctuary surround",
@@ -236,5 +237,12 @@
   "setting.minimapSigns": "kaart, plattegrond, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "kaart, plattegrond, Minimap, map turn rotate north",
   "setting.hudButtonSize": "knoppen, grootte, groot, klein, button size scale",
-  "setting.groveGames": "open plek, bosje, spellen, minispel, bal, potten, fluitjongen, vader, pestkop, vriend, rupees, nieuw, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
+  "setting.groveGames": "open plek, bosje, spellen, minispel, bal, potten, fluitjongen, vader, pestkop, vriend, rupees, nieuw, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new",
+  "setting.pathOnClick": "weg, pad, route, gids, lint van licht, klik, tracker, check, path way route guide light ribbon band click tracker check",
+  "setting.pathLook": "weg, pad, route, gids, lint van licht, uiterlijk, pixels, zacht licht, path way route guide light ribbon band pixels soft light look",
+  "setting.pathColour": "weg, pad, route, gids, lint van licht, kleur, goud, groen, blauw, violet, path way route guide light ribbon band colour color gold green blue violet",
+  "setting.pathStrength": "weg, pad, route, gids, lint van licht, sterkte, helder, zwak, path way route guide light ribbon band strength bright faint",
+  "setting.pathMoves": "weg, pad, route, gids, lint van licht, beweging, stil, animatie, path way route guide light ribbon band moving still motion animation",
+  "setting.pathHidden": "weg, pad, route, gids, lint van licht, verborgen, geheim, muur, bom, rots, path way route guide light ribbon band hidden secret bomb wall rock",
+  "setting.pathScreens": "weg, pad, route, gids, lint van licht, schermen, aantal, afstand, path way route guide light ribbon band screens count distance"
 }

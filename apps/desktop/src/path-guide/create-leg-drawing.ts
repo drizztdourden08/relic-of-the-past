@@ -1,0 +1,42 @@
+/* @layer renderer-lib @kind logic */
+import { buildRibbonMesh } from '@rotp/game-core';
+import type { RibbonPoint } from '@rotp/game-core';
+import { legShape } from './leg-shape';
+import { leaveWays } from './leave-ways';
+import { moveWays } from './move-ways';
+import { DARK_LIGHT, GROW_START, STRAY_PX, STRAY_SECONDS } from './path-guide.constants';
+import type { DrawnWay, LegDrawing } from './path-guide.type';
+
+const createLegDrawing = (): LegDrawing => {
+  let ways: DrawnWay[] = [];
+  let feet: RibbonPoint = { x: 0, y: 0 };
+  let strayed = 0;
+  let light = 1;
+  return {
+    show: (leg, origin, stopsAtHidden) => {
+      ways = leaveWays(ways);
+      const shape = legShape(leg, origin, stopsAtHidden);
+      if (!shape) return;
+      const mesh = buildRibbonMesh(shape.points, shape.whirls);
+      const from = mesh.along(feet);
+      light = leg.isDark ? DARK_LIGHT : 1;
+      ways = [...ways, { mesh, from, grown: from + GROW_START, fade: 1, isLeaving: false }];
+    },
+    leave: () => {
+      ways = leaveWays(ways);
+      strayed = 0;
+    },
+    move: (next, seconds) => {
+      feet = next;
+      ways = moveWays(ways, feet, seconds);
+      const way = ways.find(({ isLeaving }) => !isLeaving);
+      strayed = way && way.mesh.beside(feet) > STRAY_PX ? strayed + seconds : 0;
+      const isLost = strayed > STRAY_SECONDS;
+      if (isLost) strayed = 0;
+      return isLost;
+    },
+    shown: () => ({ ways, light }),
+  };
+};
+
+export { createLegDrawing };

@@ -28,9 +28,9 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
   const status = running ? 'running' : 'idle';
   const { bufSize, setBufSize } = useCanvasBufferSize(canvasRef, status, CANVAS_KEY);
   const fitSize = usePictureFit({ containerRef, bufSize, picture, isBeside: panel !== undefined, scale: Number(options.scale ?? 0) });
-  const { fxCanvasRef, shadowCanvasRef } = usePictureEffects({ canvasRef, status, picture, setBufSize });
+  const { fxCanvasRef } = usePictureEffects({ canvasRef, status, picture, setBufSize });
 
-  useCanvasDisplaySize([canvasRef, fxCanvasRef, shadowCanvasRef], fitSize, status, CANVAS_KEY);
+  useCanvasDisplaySize([canvasRef, fxCanvasRef], fitSize, status, CANVAS_KEY);
   usePublishFitSize(fitSize);
 
   return (
@@ -39,10 +39,8 @@ const GameRoute = ({ route, options }: RoutePageProps) => {
         <GameLayerCanvases
           canvasKey={CANVAS_KEY}
           running={running}
-          shadowDebugMode={false}
           canvasRef={canvasRef}
           fxCanvasRef={fxCanvasRef}
-          shadowCanvasRef={shadowCanvasRef}
         />
         {running && <StreamOverlays width={fitSize.width} height={fitSize.height} withHud={withHud} />}
       </Box>

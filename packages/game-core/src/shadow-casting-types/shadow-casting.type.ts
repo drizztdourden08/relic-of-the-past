@@ -1,67 +1,40 @@
 /* @layer shared-types @kind types */
-interface ShapeDefinition {
+import type { ObjectLamp, ShadowObject } from './shadow-object.type';
+import type { MoodRule, ShadowMood } from './shadow-mood.type';
+
+interface PlacedObject {
   id: string;
-  type: 'polygon' | 'freehand';
-  sides?: number;
-  cornerRadius?: number;
-  scaleX?: number;
-  scaleY?: number;
-  rotation?: number;
+  object: string;
   x: number;
   y: number;
-  width: number;
-  height: number;
-  points?: { x: number; y: number }[];
+  isMirrored: boolean;
 }
 
-interface HeightmapElement {
-  id: string;
-  shape: ShapeDefinition;
-  height: number;
-  smoothing: number;
-}
+type TileRun = [row: number, from: number, to: number];
 
-interface LightSource {
-  id: string;
-  type: 'point' | 'shape';
-  x: number;
-  y: number;
-  intensity: number;
-  radius: number;
-  color: string;
-  shape?: ShapeDefinition;
-  castShadows: boolean;
-}
-
-interface ScreenLightingConfig {
-  sunEnabled: boolean;
-  sunAngle: number;
-  sunElevation: number;
-  sunIntensity: number;
-  ambientIntensity: number;
-  dayNightCycle: boolean;
-  cycleSpeed: number;
-  shadowSoftness: number;
+interface GroundLevel {
+  level: number | null;
+  runs: TileRun[];
 }
 
 interface ScreenShadowData {
   screenId: number;
-  heightmap: HeightmapElement[];
-  lights: LightSource[];
-  lighting: ScreenLightingConfig;
+  isFinished: boolean;
+  levels: GroundLevel[];
+  placed: PlacedObject[];
+  ignored: string[];
+  lamps: ObjectLamp[];
 }
 
 interface ShadowCastingProject {
-  version: 1;
+  version: 2;
+  strength: number;
+  ground: number[];
+  waterLevel: number;
+  objects: ShadowObject[];
+  moods: ShadowMood[];
+  rules: MoodRule[];
   screens: Record<number, ScreenShadowData>;
-  globalDefaults: ScreenLightingConfig;
 }
 
-export type {
-  ShapeDefinition,
-  HeightmapElement,
-  LightSource,
-  ScreenLightingConfig,
-  ScreenShadowData,
-  ShadowCastingProject,
-};
+export type { GroundLevel, PlacedObject, ScreenShadowData, ShadowCastingProject, TileRun };

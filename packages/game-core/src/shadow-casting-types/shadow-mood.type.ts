@@ -1,0 +1,45 @@
+/* @layer shared-types @kind types */
+interface MoodSun {
+  direction: number;
+  elevation: number;
+  strength: number;
+  color: string;
+  softness: number;
+}
+
+interface MoodColors {
+  shade: string;
+  shadeStrength: number;
+  saturation: number;
+  contrast: number;
+  exposure: number;
+  vignette: number;
+}
+
+interface MoodAir {
+  shafts: number;
+  clouds: number;
+  dust: number;
+  bloom: number;
+  depth: number;
+  rim: number;
+  sparkle: number;
+}
+
+interface ShadowMood {
+  id: string;
+  name: string;
+  sun: MoodSun;
+  colors: MoodColors;
+  air: MoodAir;
+  lamps: number;
+}
+
+interface MoodRule {
+  mood: string;
+  stages: number[];
+  isRaining: boolean | null;
+  hasPendant: boolean | null;
+}
+
+export type { MoodRule, ShadowMood };

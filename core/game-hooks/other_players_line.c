@@ -8,6 +8,7 @@
 // They stand outside the hardware's count of sprites per line, so nobody's visit makes an enemy flicker.
 #include "game_hooks_internal.h"
 #include "other_players.h"
+#include "light_scene.h"
 
 enum {
   kMaxSprites = kOtherPlayers_Max * kPose_Entries,
@@ -28,6 +29,8 @@ void OtherLine_Begin(void) {
 }
 
 int OtherLine_Count(void) { return s_sprite_count; }
+
+OtherSprite *OtherLine_All(void) { return s_sprites; }
 
 OtherSprite *OtherLine_Add(void) {
   return s_sprite_count < kMaxSprites ? &s_sprites[s_sprite_count++] : NULL;
@@ -60,6 +63,7 @@ static void DrawSprite(Ppu *ppu, const OtherSprite *sprite, int row, int x) {
       StartLine();
       *dst = (PpuZbufType)(sprite->z + pixel);
       g_other_players_color[from + px] = kOwnColor | sprite->colors[pixel];
+      if (g_light_owner_line != NULL) g_light_owner_line[from + px] = (uint8)(kLightOwner_Others + sprite->player);
     }
   }
 }
