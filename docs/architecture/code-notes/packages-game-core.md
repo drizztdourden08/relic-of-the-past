@@ -99,6 +99,12 @@ Facts about `packages/game-core` that the code cannot say on its own. Each headi
 - Set gear `kind`: 0 blade (tiers 0 to 4), 1 guard (0 to 3), 2 armour (0 to 2), 3 arrow type (0 to 1). It repaints and re-derives in one call; the arrow write keeps the register's ammunition half.
 - Gear owned answers the best tier of a `kind` the file has held, 0 while the gate is shut.
 
+## packages/game-core/src/bridge/maps/
+
+- `wasmGetMapMemory` reads the facts the HUD maps need in one call: room, palace, outdoor area, dungeon items, the word of every room, the event bytes and what the player was shown. Null while the map memory is off, under Vanilla Safe included; the maps of the HUD are not available then.
+- The layout is written in `core/game-hooks/map_memory.c` and mirrored in `map-memory.constants.ts`.
+- `wasmGetLivePits` answers which tiles of the running room are pits now. Null outside of a room in play.
+
 ## packages/game-core/src/bridge/nav-tables/
 
 - Exit screen map: indoor room to overworld screen index.

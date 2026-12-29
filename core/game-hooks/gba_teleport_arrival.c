@@ -30,6 +30,20 @@ void GbaAlttp_ArmTeleportArrival(uint8 entering_left) {
   g_teleport_arrival = entering_left ? kTeleportEnterLeft : kTeleportEnterRight;
 }
 
+/* The engine calls the grid neighbour of the new room the room before, also behind one of these
+   doors. The room the player left is the one the new room's own door leads back to, and its
+   header names it: byte 12 for its west door, byte 13 for its east door. */
+uint16 GbaAlttp_RoomLeft(void) {
+  enum { kWestDoorByte = 12,
+         kEastDoorByte = 13,
+         kBankMask = 0xff00 };
+  const uint8 *header = g_teleport_arrival ? GbaAlttp_GetRoomHeader(dungeon_room_index) : NULL;
+  if (!header)
+    return dungeon_room_index_prev;
+  uint8 door = g_teleport_arrival == kTeleportEnterRight ? kWestDoorByte : kEastDoorByte;
+  return (dungeon_room_index & kBankMask) | header[door];
+}
+
 void GbaAlttp_PlaceTeleportArrival(void) {
   if (!g_teleport_arrival)
     return;

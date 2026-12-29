@@ -143,6 +143,7 @@
   "setting.hudMagicMode": "magic meter style bar accurate",
   "setting.hudCountLayout": "counter layout position center original rupee bomb arrow key",
   "setting.hudCountdownStyle": "countdown timer pie pixel smooth digging super bomb",
+  "setting.mapMemory": "map memory minimap dungeon map visited places secrets remember",
   "setting.dialogBox": "dialog box message text overlay enhanced original",
   "setting.dialogBoxFit": "dialog box frame fit full message width shrink size",
   "setting.dialogButtonPrompts": "dialog box button prompts controls hints legend guide",

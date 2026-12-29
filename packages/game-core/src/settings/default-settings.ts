@@ -141,6 +141,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   hudMagicMode: 'original',
   hudCountLayout: 'centered',
   hudCountdownStyle: 'pixel',
+  mapMemory: true,
   hudStreamerMode: false,
   hudMenuOrder: { sorts: {}, orders: {} },
 

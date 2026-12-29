@@ -81,17 +81,67 @@ static void ReleaseMask(void) {
   BG1VOFS_copy2 = BG2VOFS_copy2;
 }
 
+/* On the stairs down and at a side door the picture is black while the room is loaded. Once it
+   comes back, both maps are this room's, and the cone is already on the player who has yet to step
+   out. */
+static bool PictureComesBack(void) {
+  enum { kStairsSubmodule = 0x0e,
+         kStairsStep = 0x08,
+         kDoorSubmodule = 0x02,
+         kDoorStep = 0x0c };
+  return (submodule_index == kStairsSubmodule && subsubmodule_index >= kStairsStep)
+      || (submodule_index == kDoorSubmodule && subsubmodule_index >= kDoorStep);
+}
+
+/* The sheet's own two colours are none of those a fade takes down, so the rim of the cone would
+   stay on the black picture. The upper map comes back with the landing in the next room. */
+static void HideSheetInBlack(void) {
+  enum { kUpperMap = 0x01 };
+  if (GbaAlttp_RoomChangesInBlack())
+    TM_copy &= ~kUpperMap;
+}
+
+/* How far each cone of the cartridge's sheet lies from where the engine puts its own: what its two
+   tables at 0x081536CE and 0x081536D6 hold more than the engine's, by direction (up, down, left,
+   right). The rest of its routine (0x0808AB9C) is the engine's. */
+int GbaAlttp_LampConeShiftX(uint8 direction) {
+  static const int8 kShift[4] = {1, 1, -4, 4};
+  return GbaAlttp_IsDarkMaskRoom() ? kShift[direction & 3] : 0;
+}
+
+int GbaAlttp_LampConeShiftY(uint8 direction) {
+  static const int8 kShift[4] = {-4, 12, 0, 0};
+  return GbaAlttp_IsDarkMaskRoom() ? kShift[direction & 3] : 0;
+}
+
+/* The sheet lies in front of every sprite. A piece drawn at the foremost priority, such as a
+   dropped rupee, would shine through it wherever it lies in the dark. */
+void GbaAlttp_KeepSpritesBehindSheet(void) {
+  enum { kOamSlots = 128,
+         kPriorityBits = 0x30,
+         kForemost = 0x30,
+         kBehindUpperMap = 0x20 };
+  if (!GbaAlttp_IsDarkMaskRoom() || CGADSUB_copy != kMathNone)
+    return;
+  for (int slot = 0; slot < kOamSlots; slot++) {
+    uint8 flags = oam_buf[slot].flags;
+    if ((flags & kPriorityBits) == kForemost)
+      oam_buf[slot].flags = (flags & ~kPriorityBits) | kBehindUpperMap;
+  }
+}
+
 void GbaAlttp_KeepDarkMaskRoom(void) {
   if (!GbaAlttp_IsDarkMaskRoom()) {
     if (GbaAlttp_IsBakedRoomActive())
       ReleaseMask();
+    HideSheetInBlack();
     return;
   }
   bool lit = PlayerHalfIsLit();
   bool carries_light = GameHook_CarriesDarkRoomLight();
   /* The cone follows the player only once he has control: during the scroll in, the upper map
      still holds the walls of the room being left, and sliding it would tear them. */
-  if (carries_light && submodule_index == 0)
+  if (carries_light && (submodule_index == 0 || PictureComesBack()))
     hdr_dungeon_dark_with_lantern = 1;
   CGWSEL_copy = kMathFromSubscreen;
   CGADSUB_copy = lit ? kMathAverageUpperLayer : kMathNone;
@@ -101,4 +151,5 @@ void GbaAlttp_KeepDarkMaskRoom(void) {
      stays during a scroll, which still shows the room being left. */
   bool floor_shown = lit || carries_light || submodule_index != 0;
   TM_copy = floor_shown ? kMainEverything : kMainWithoutFloor;
+  HideSheetInBlack();
 }
