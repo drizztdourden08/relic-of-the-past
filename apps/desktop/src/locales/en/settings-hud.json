@@ -82,6 +82,8 @@
   "hud-count-layout.description": "Position of the rupee, bomb, arrow, and key counters relative to the screen.",
   "hud-countdown-style.label": "Countdown Timer",
   "hud-countdown-style.description": "How the countdown for timed events, such as the digging game or the super bomb, is drawn.",
+  "map-memory.label": "Map memory",
+  "map-memory.description": "Remembers where you were outside and what a room has shown you, for the maps of the HUD.",
   "hud-streamer-mode.label": "Streamer Mode",
   "hud-streamer-mode.description": "Hides seeds, the spoiler log, save names, server addresses, room codes and other players' names. The Relic HUD moves to a panel beside the picture.",
   "section.hud-dialog.title": "Dialog Box",
