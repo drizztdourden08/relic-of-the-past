@@ -132,6 +132,9 @@ fills: 0.75 for most, 1 where the controller file says so.
 
 The same element is the play screen's button block and a menu's button map.
 
+The play block has a `scale` for its size as a whole. `button_size` is the setting Button Size in percent, so
+`0.68 * button_size / 100` keeps every distance as it is.
+
 `holding` is 1 while Link holds something over his head. The built-in layouts use it to change the
 word on the action button from Lift to Throw.
 
@@ -157,6 +160,27 @@ A pack names the picture at rest in `dpad`. The four `DPAD_*` pictures show one 
 the D-pad from both, one quarter per arm, so two directions can be red together. A player's pack
 with the four pictures and no `dpad` works too: an arm at rest comes from the picture of the opposite
 direction. `dpad_held` holds the pressed directions as a number: 1 up, 2 down, 4 left, 8 right.
+
+### Maps
+
+A `map` draws the ground Link can walk on, from the map data in `packages/game-data`. With
+`"view": "around"` it is the minimap: Link in the middle, the land moves under him, and `reach` says how many
+cells of 8 pixels fit from side to side. With `"view": "floor"` it is a floor of the dungeon for a menu page.
+The colors are fields: `high`, `mid`, `low` and `step` for the ground, `unseen` for rooms known from the
+dungeon map only, `grid`, `door`, `key`, `bigKey` and `slat` for what is drawn into it, `mark`, `glow` and
+`hero` for the signs and Link. The app gives the element only what the game has shown already, so a layout
+cannot give a secret away.
+
+The settings of the minimap reach a layout as `minimap` (0 off, 1 asked for, 2 the HUD decides),
+`minimap_corner`, `minimap_shape`, `minimap_size`, `minimap_reach`, `minimap_strength` and `minimap_name`.
+`{place_name}` is the place Link is in. The insets of the notices can be formulas, so Majora moves its notices
+up while the minimap stands in their corner.
+
+On a menu page the lists `map-rooms` and `map-floors` hold the rooms of the shown floor and the floors. A room
+knows its place in cells (`map_left`, `map_top`, `map_wide`, `map_tall`), so a layout lays a focusable box over
+each room, and the cursor, the mouse and a finger work as everywhere else. `step-floor`, `show-floor` and
+`step-zoom` turn the page. `mapPresses` of the menu says what the map button does in a dungeon; without it the
+game's own map opens. `map-sign` draws one sign alone, for a list beside the map.
 
 ### Hearts and bars from drawings
 

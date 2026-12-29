@@ -49,7 +49,7 @@ const MARK_PATHS: Readonly<Record<MapMarkKind, readonly MarkPath[]>> = {
 };
 
 const MARK_SIZES: Partial<Record<MapMarkKind, number>> = {
-  door: 1, 'big-chest': 1.35, 'big-chest-open': 1.35, 'big-key-door': 1.2, 'way-in': 0.8,
+  chest: 1.2, 'chest-open': 0.9, 'big-chest': 1.75, 'big-chest-open': 1.3, 'big-key-door': 1.2, 'way-in': 0.8,
 };
 
 const HERO_GLOW = 25;

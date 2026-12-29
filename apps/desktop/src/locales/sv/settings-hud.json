@@ -212,5 +212,7 @@
   "option.minimap-signs.chests.label": "Kistor",
   "option.minimap-signs.name.label": "Platsens namn",
   "minimap-turns.label": "Minikartan vrids med Link",
-  "minimap-turns.description": "Uppåt är dit Link tittar. Av håller norr uppåt."
+  "minimap-turns.description": "Uppåt är dit Link tittar. Av håller norr uppåt.",
+  "hud-button-size.label": "Knappstorlek",
+  "hud-button-size.description": "Hur stora knapparna med dina föremål är."
 }

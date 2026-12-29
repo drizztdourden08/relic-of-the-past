@@ -97,5 +97,9 @@
   "option.seconds": "Seconds on screen",
   "option.rows": "Rows",
   "option.areas": "By area",
-  "option.columns": "Columns"
+  "option.columns": "Columns",
+  "route.minimap": "Minimap",
+  "route.map": "Dungeon map",
+  "note.minimap": "Empty while the minimap is off.",
+  "note.map": "Empty outside of dungeons."
 }

@@ -18,6 +18,7 @@ const useHudDrawing = (scale: number, glyphPack: string = AUTO_PACK_ID): HudDraw
   const { vitals, hearts, spritesBase } = useVitalsContent(scale);
   const { countdown, source } = useCountdownContent();
   const streamer = useHudSettingsStore((s) => s.streamer);
+  const buttonSize = useHudSettingsStore((s) => s.buttonSize);
   const owned = useOwnedScope();
   const plainWords = useHudWords();
   const { scope: mapScope, around, placeName } = useMinimap();
@@ -26,8 +27,8 @@ const useHudDrawing = (scale: number, glyphPack: string = AUTO_PACK_ID): HudDraw
 
   const slotCount = Object.keys(slots).length;
   const dataScope = useMemo(
-    () => ({ ...hudDataScope(vitals, slotCount, source, streamer), ...mapScope, ...owned, ...held, dpad_held: dpadHeld }),
-    [dpadHeld, held, mapScope, owned, slotCount, source, streamer, vitals],
+    () => ({ ...hudDataScope(vitals, slotCount, source, streamer), ...mapScope, ...owned, ...held, dpad_held: dpadHeld, button_size: buttonSize }),
+    [buttonSize, dpadHeld, held, mapScope, owned, slotCount, source, streamer, vitals],
   );
   const ctx = useMemo(
     () => ({ hearts, filledSlots, controls, scope: dataScope, words }),

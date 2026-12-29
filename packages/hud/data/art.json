@@ -18,6 +18,7 @@
   "art/relic/change": { "w": 16, "h": 16 },
   "art/relic/frame": { "w": 60, "h": 48, "edges": [18, 20, 0, 20] },
   "art/relic/icon-dungeon": { "w": 32, "h": 32 },
+  "art/relic/icon-map": { "w": 32, "h": 32 },
   "art/relic/icon-gear": { "w": 32, "h": 32 },
   "art/relic/icon-items": { "w": 32, "h": 32 },
   "art/relic/icon-magic": { "w": 32, "h": 32 },

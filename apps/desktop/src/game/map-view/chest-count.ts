@@ -1,7 +1,6 @@
 /* @layer renderer-lib @kind logic */
+import { FIRST_CHEST_BIT } from './map-view.constants';
 import type { FloorPlan } from './map-page.type';
-
-const FIRST_CHEST_BIT = 0x10;
 
 const chestCount = ({ map, facts: { save } }: FloorPlan): { open: number; all: number } => {
   const chests = Object.entries(map.rooms).flatMap(([id, { chests: own = [] }]) => own.map(({ index }) => ({ id: Number(id), index })));

@@ -18,6 +18,8 @@ const ROUTE_PAGES: Partial<Record<RouteId, RoutePage>> = {
   inventory: loadPage(async () => (await import('./InventoryRoute')).InventoryRoute),
   items: loadPage(async () => (await import('./ItemsRoute')).ItemsRoute),
   controls: loadPage(async () => (await import('./ControlsRoute')).ControlsRoute),
+  minimap: loadPage(async () => (await import('./MapRoute')).MapRoute),
+  map: loadPage(async () => (await import('./MapRoute')).MapRoute),
   music: loadPage(async () => (await import('./MusicRoute')).MusicRoute),
 };
 

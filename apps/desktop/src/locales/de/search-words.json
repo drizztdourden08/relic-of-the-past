@@ -222,5 +222,6 @@
   "setting.minimapZoom": "Karte, Landkarte, Übersicht, Minimap, map zoom near far room",
   "setting.minimapStrength": "Karte, Landkarte, Übersicht, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "Karte, Landkarte, Übersicht, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "Karte, Landkarte, Übersicht, Minimap, map turn rotate north"
+  "setting.minimapTurns": "Karte, Landkarte, Übersicht, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "Tasten, Knöpfe, Größe, groß, klein, button size scale"
 }

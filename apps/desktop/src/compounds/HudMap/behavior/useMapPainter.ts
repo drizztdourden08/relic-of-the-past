@@ -3,13 +3,11 @@ import { useCallback, useEffect, useRef } from 'react';
 import { drawMap } from './draw-map';
 import { easedSight } from './eased-sight';
 import { sightOf } from './sight-of';
-import type { HudMapProps, MapSight } from '../HudMap.type';
-
-interface Shown { sight: MapSight | null; at: number; key: string }
+import type { HudMapProps, MapSight, ShownSight } from '../HudMap.type';
 
 const useMapPainter = (props: HudMapProps): ((ctx: CanvasRenderingContext2D, now: number) => void) => {
   const latest = useRef(props);
-  const shown = useRef<Shown>({ sight: null, at: 0, key: '' });
+  const shown = useRef<ShownSight>({ sight: null, at: 0, key: '' });
   useEffect(() => {
     latest.current = props;
     shown.current.key = '';

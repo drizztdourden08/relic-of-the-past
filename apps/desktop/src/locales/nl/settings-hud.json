@@ -212,5 +212,7 @@
   "option.minimap-signs.chests.label": "Kisten",
   "option.minimap-signs.name.label": "Naam van de plek",
   "minimap-turns.label": "Minikaart draait met Link mee",
-  "minimap-turns.description": "Boven is de kant waar Link kijkt. Uit houdt het noorden boven."
+  "minimap-turns.description": "Boven is de kant waar Link kijkt. Uit houdt het noorden boven.",
+  "hud-button-size.label": "Knopgrootte",
+  "hud-button-size.description": "Hoe groot de knoppen met je items zijn."
 }

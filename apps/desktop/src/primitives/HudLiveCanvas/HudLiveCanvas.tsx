@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { HudLiveCanvasProps } from './HudLiveCanvas.type';
 
-const HudLiveCanvas = ({ width, height, paint }: HudLiveCanvasProps) => {
+const HudLiveCanvas = ({ width, height, still = false, paint }: HudLiveCanvasProps) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [w, h] = [width, height].map((side) => Math.max(1, Math.round(side * window.devicePixelRatio)));
 
@@ -12,11 +12,11 @@ const HudLiveCanvas = ({ width, height, paint }: HudLiveCanvasProps) => {
     const frame = { id: 0 };
     const tick = (now: number): void => {
       paint(ctx, now);
-      frame.id = requestAnimationFrame(tick);
+      if (!still) frame.id = requestAnimationFrame(tick);
     };
     tick(performance.now());
     return () => cancelAnimationFrame(frame.id);
-  }, [h, paint, w]);
+  }, [h, paint, still, w]);
 
   return <canvas ref={canvas} width={w} height={h} style={{ display: 'block', width: '100%', height: '100%' }} />;
 };

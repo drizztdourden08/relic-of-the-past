@@ -15,6 +15,7 @@ const useHudSettingsStore = create<HudSettingsStore>()((set) => ({
   countLayout: 'centered',
   countdownStyle: 'pixel',
   streamer: false,
+  buttonSize: 100,
   showMaxInYellow: false,
   pauseWords: true,
   minimap: USUAL_MINIMAP,

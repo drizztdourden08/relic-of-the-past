@@ -22,6 +22,7 @@ const syncHudStore = (s: GameSettings): void => {
     countLayout: s.hudCountLayout,
     countdownStyle: s.hudCountdownStyle,
     streamer: s.hudStreamerMode,
+    buttonSize: s.hudButtonSize,
     minimap: minimapSettings(s),
     movesMapWater: s.worldMapWater,
     hidesUnseenMap: s.worldMapClouds,

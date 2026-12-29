@@ -212,5 +212,7 @@
   "option.minimap-signs.chests.label": "Truhen",
   "option.minimap-signs.name.label": "Name des Ortes",
   "minimap-turns.label": "Minikarte dreht sich mit Link",
-  "minimap-turns.description": "Links Blickrichtung ist oben. Aus behält Norden oben."
+  "minimap-turns.description": "Links Blickrichtung ist oben. Aus behält Norden oben.",
+  "hud-button-size.label": "Tastengröße",
+  "hud-button-size.description": "Wie groß die Tasten mit deinen Items sind."
 }

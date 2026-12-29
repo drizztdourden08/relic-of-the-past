@@ -222,5 +222,6 @@
   "setting.minimapZoom": "mapa, planta, Minimap, map zoom near far room",
   "setting.minimapStrength": "mapa, planta, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "mapa, planta, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "mapa, planta, Minimap, map turn rotate north"
+  "setting.minimapTurns": "mapa, planta, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "botões, tamanho, grande, pequeno, button size scale"
 }

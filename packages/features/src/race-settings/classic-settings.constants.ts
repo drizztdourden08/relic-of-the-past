@@ -92,6 +92,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   hudCountLayout: 'original',
   hudCountdownStyle: 'pixel',
   mapMemory: false,
+  hudButtonSize: 100,
   hudMaps: 'original',
   worldMapWater: true,
   worldMapClouds: false,

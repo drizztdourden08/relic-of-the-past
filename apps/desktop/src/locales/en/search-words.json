@@ -222,5 +222,6 @@
   "setting.minimapZoom": "map minimap zoom near far room",
   "setting.minimapStrength": "map minimap opacity transparent strength",
   "setting.minimapSigns": "map minimap signs doors caves stairs chests name",
-  "setting.minimapTurns": "map minimap turn rotate north"
+  "setting.minimapTurns": "map minimap turn rotate north",
+  "setting.hudButtonSize": "button size buttons controller large small scale"
 }

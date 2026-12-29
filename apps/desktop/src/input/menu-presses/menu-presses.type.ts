@@ -18,6 +18,7 @@ type MenuHeldListener = (presses: readonly HudMenuPress[]) => void;
 interface MenuReaderInput {
   onTap: MenuTapListener;
   onHeld?: MenuHeldListener;
+  onTilt?: (tilt: number) => void;
   roleButtons?: boolean;
 }
 

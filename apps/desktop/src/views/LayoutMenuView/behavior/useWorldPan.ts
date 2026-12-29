@@ -15,7 +15,13 @@ const useWorldPan = ({ open, placed, relay, world }: WorldPanInput): void => {
   useEffect(() => { live.current = world; }, [world]);
 
   useEffect(() => {
-    if (!isOn) return;
+    if (!isOn) return undefined;
+    relay.zoomWith((factor) => live.current?.moves?.zoomBy(factor, live.current.sight()));
+    return () => relay.zoomWith(null);
+  }, [isOn, relay]);
+
+  useEffect(() => {
+    if (!isOn) return undefined;
     let last = performance.now();
     const step = (now: number): void => {
       const passed = Math.min(LONGEST_PAN_MS, now - last);

@@ -5,8 +5,7 @@ import { useTouchProfileActive } from '@app/input/touch-pad/useTouchProfileActiv
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
 import { minimapSource } from './minimap-source';
-
-const NO_PALACE = 0xff;
+import { NO_PALACE } from './minimap-source.constants';
 
 const useMinimapSource = (): HudMapSource => {
   const settings = useHudSettingsStore((s) => s.minimap);

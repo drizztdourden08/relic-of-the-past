@@ -16,6 +16,13 @@ const mapLook = (spec: HudMapSpec): MapLook => ({
   mark: lineColor(spec.mark),
   markEdge: lineColor(spec.markEdge),
   hero: lineColor(spec.hero),
+  grid: colorOrNull(spec.grid),
+  glow: colorOrNull(spec.glow),
+  door: lineColor(spec.door ?? spec.mark),
+  doorEdge: lineColor(spec.markEdge),
+  key: lineColor(spec.key ?? spec.mark),
+  bigKey: lineColor(spec.bigKey ?? spec.key ?? spec.mark),
+  slat: lineColor(spec.slat ?? spec.mark),
 });
 
 export { mapLook };

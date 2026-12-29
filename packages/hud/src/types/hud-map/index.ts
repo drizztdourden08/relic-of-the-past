@@ -1,2 +1,2 @@
 /* @layer shared-hud @kind barrel */
-export type { HudMapSight, HudMapSpec } from './hud-map.type';
+export type { HudMapSight, HudMapSignName, HudMapSignSpec, HudMapSpec } from './hud-map.type';

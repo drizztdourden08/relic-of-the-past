@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind hook */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { layoutMenu, menuScope, reduceMenu, resolvePress } from '@rotp/hud';
 import type { HudMenuLayoutInput, HudMenuPress, HudMenuState } from '@rotp/hud';
 import { useFedCoreStore } from '@app/stores/fed-core-store';
@@ -24,7 +24,7 @@ const useMenuEngine = ({ menu, feed, size, ctx }: MenuEngineInput): MenuEngine =
   );
   const live = useRef({ state, input, game });
 
-  useEffect(() => { live.current = { state, input, game }; }, [game, input, state]);
+  useLayoutEffect(() => { live.current = { state, input, game }; }, [game, input, state]);
   useEffect(() => { menuMemory.set(menu, state); }, [menu, state]);
 
   const drawn = useMemo(() => {

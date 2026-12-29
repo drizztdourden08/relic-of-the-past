@@ -222,5 +222,6 @@
   "setting.minimapZoom": "kaart, plattegrond, Minimap, map zoom near far room",
   "setting.minimapStrength": "kaart, plattegrond, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "kaart, plattegrond, Minimap, map signs doors caves stairs chests name",
-  "setting.minimapTurns": "kaart, plattegrond, Minimap, map turn rotate north"
+  "setting.minimapTurns": "kaart, plattegrond, Minimap, map turn rotate north",
+  "setting.hudButtonSize": "knoppen, grootte, groot, klein, button size scale"
 }

@@ -9,7 +9,7 @@ const useMenuTaps = (roleButtons = false): TapRelay => {
   const [relay] = useState(createTapRelay);
 
   useEffect(() => {
-    setMenuSinkReader(createMenuReader({ onTap: relay.onTap, onHeld: relay.onHeld, roleButtons }));
+    setMenuSinkReader(createMenuReader({ ...relay, roleButtons }));
     return () => setMenuSinkReader(null);
   }, [relay, roleButtons]);
 

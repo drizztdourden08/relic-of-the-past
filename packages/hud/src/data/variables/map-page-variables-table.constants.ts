@@ -2,6 +2,7 @@
 import type { HudVariableDef } from './variables.type';
 
 const MAP_ENTRY_VARIABLES: readonly HudVariableDef[] = [
+  { name: 'on_map', note: { key: 'hud:variable.on-map.note' } },
   { name: 'map_left', note: { key: 'hud:variable.map-left.note' } },
   { name: 'map_top', note: { key: 'hud:variable.map-top.note' } },
   { name: 'map_wide', note: { key: 'hud:variable.map-wide.note' } },

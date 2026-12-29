@@ -1,12 +1,10 @@
 /* @layer renderer-lib @kind logic */
 import type { MapDoor } from '@rotp/game-data';
+import { HALF_ROOM, WHOLE_ROOM } from './map-view.constants';
 import type { CellPoint } from './map-view.type';
 
-const HALF = 32;
-const WHOLE = 64;
-
-const lineBefore = (at: number): number => (at >= HALF ? HALF : 0);
-const lineAfter = (at: number): number => (at < HALF ? HALF : WHOLE);
+const lineBefore = (at: number): number => (at >= HALF_ROOM ? HALF_ROOM : 0);
+const lineAfter = (at: number): number => (at < HALF_ROOM ? HALF_ROOM : WHOLE_ROOM);
 
 const doorPoint = ({ side, kind, at: [x, y], warp, stairs }: MapDoor): CellPoint => {
   if (kind === 'exit' || warp || stairs) return { x: x + 1, y: y + 1 };

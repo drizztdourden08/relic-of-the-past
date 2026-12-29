@@ -23,7 +23,7 @@ export type { ActiveDialogue } from '../../session-dialogue/active-dialogue.type
 export { ARRIVAL_SLOTS, releaseSlot, takeSlot } from '../../session-dialogue/arrival-ring';
 export { toDialogueText } from '../../session-dialogue/dialogue-text';
 export { sessionCharset } from '../../session-dialogue/extra-glyphs';
-export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryKey } from '../../bridge/maps';
+export { decodeLivePits, decodeMapMemory, wasmGetLivePits, wasmGetMapMemory, wasmGetMapMemoryBytes } from '../../bridge/maps';
 export type { LivePits, MapMemory } from '../../bridge/maps';
 export { wasmGetPlayerPose, wasmSetOtherPlayer, wasmSetOtherPlayerSheet, wasmSetPlayTogether } from '../../bridge/play-together';
 export { wasmApplySharedProgress, wasmReadSharedProgress, wasmSharedDoorTwin } from '../../bridge/shared-progress';

@@ -1,9 +1,7 @@
 /* @layer renderer-hud @kind hook */
 import { useEffect } from 'react';
-import { ROOM_ENTRY } from '@app/game/map-view';
 import { useMapPageStore } from '@app/stores/map-page-store';
-
-const ROOM_ADDRESS = new RegExp(`#${ROOM_ENTRY}(\\d+)`);
+import { ROOM_ADDRESS } from '../LayoutMenuView.constants';
 
 const useMapPageFocus = (focus: string | null): void => {
   const { lookAt, reset } = useMapPageStore.getState();

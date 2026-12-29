@@ -92,6 +92,7 @@ const SETTING_RACE_GROUPS = {
   hudCountLayout: 'hud',
   hudCountdownStyle: 'hud',
   mapMemory: 'hud',
+  hudButtonSize: 'hud',
   hudMaps: 'hud',
   worldMapWater: 'hud',
   worldMapClouds: 'hud',

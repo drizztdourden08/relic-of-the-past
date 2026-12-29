@@ -1,4 +1,5 @@
 /* @layer renderer-hud @kind types */
+import type { HudMapSignName } from '@rotp/hud';
 import type { HudWorldView } from '../HudWorldMap';
 
 interface MapPiece {
@@ -9,11 +10,13 @@ interface MapPiece {
   focus?: boolean;
 }
 
-type MapMarkKind =
-  | 'door' | 'way-in' | 'hole' | 'warp' | 'stairs' | 'chest' | 'chest-open' | 'big-chest' | 'big-chest-open'
-  | 'small-key-door' | 'big-key-door' | 'boss';
+type MapMarkKind = HudMapSignName;
 
 interface MapMark { kind: MapMarkKind; x: number; y: number }
+
+type MapDoorwayKind = 'open' | 'entry' | 'small-key' | 'big-key' | 'shutter' | 'broken' | 'stairs';
+
+interface MapDoorway { kind: MapDoorwayKind; x: number; y: number; along: 'x' | 'y'; isUnlocked?: boolean }
 
 interface MapPose { x: number; y: number; turn: number }
 
@@ -24,6 +27,7 @@ interface MapCamera { x: number; y: number; zoom: number }
 interface HudMapView {
   pieces: readonly MapPiece[];
   marks: readonly MapMark[];
+  doors: readonly MapDoorway[];
   pose: () => MapPose | null;
   turns?: boolean;
   box?: MapBox;
@@ -43,6 +47,13 @@ interface MapLook {
   mark: string;
   markEdge: string;
   hero: string;
+  grid: string | null;
+  glow: string | null;
+  door: string;
+  doorEdge: string;
+  key: string;
+  bigKey: string;
+  slat: string;
 }
 
 interface MapSight { x: number; y: number; scale: number; turn: number }
@@ -63,7 +74,24 @@ interface ToneRun { y: number; from: number; cells: number; tone: MapTone }
 
 interface PaintedPiece { floor: HTMLCanvasElement; edge: HTMLCanvasElement | null }
 
+interface GridDrawing { box: MapBox; sight: MapSight; size: { w: number; h: number }; color: string }
+
+type MapDrawing = Pick<HudMapProps, 'view' | 'look' | 'sign'> & {
+  ctx: CanvasRenderingContext2D;
+  sight: MapSight;
+  size: { w: number; h: number };
+};
+
+type SightArgs = Pick<HudMapProps, 'view' | 'follows' | 'reach' | 'width' | 'height'>;
+
+interface ShownSight { sight: MapSight | null; at: number; key: string }
+
+type DrawDoor = (ctx: CanvasRenderingContext2D, look: MapLook, along: MapDoorway['along']) => void;
+
+type DoorSize = readonly [number, number];
+
 export type {
-  HudMapContent, HudMapProps, HudMapView, MapBox, MapCamera, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight,
-  MapTone, PaintedPiece, ToneRun,
+  DoorSize, DrawDoor, GridDrawing, HudMapContent, HudMapProps, HudMapView, MapBox, MapCamera, MapDoorway,
+  MapDoorwayKind, MapDrawing, MapLook, MapMark, MapMarkKind, MapPiece, MapPose, MapSight, MapTone, PaintedPiece, ShownSight,
+  SightArgs, ToneRun,
 };

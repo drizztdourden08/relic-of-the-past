@@ -212,5 +212,7 @@
   "option.minimap-signs.chests.label": "宝箱",
   "option.minimap-signs.name.label": "場所の名前",
   "minimap-turns.label": "リンクの向きに回す",
-  "minimap-turns.description": "リンクの向いている方が上になります。オフなら北が上のままです。"
+  "minimap-turns.description": "リンクの向いている方が上になります。オフなら北が上のままです。",
+  "hud-button-size.label": "ボタンの大きさ",
+  "hud-button-size.description": "アイテムが付いたボタンの大きさ。"
 }

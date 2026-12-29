@@ -1,5 +1,5 @@
 /* @layer renderer-hud @kind types */
-import type { CSSProperties } from 'react';
+import type { CSSProperties, HTMLAttributes } from 'react';
 import type {
   HudElementSpec, HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
 } from '@rotp/hud';
@@ -39,8 +39,10 @@ interface GameSnapshot {
 interface TapRelay {
   onTap: MenuTapListener;
   onHeld: MenuHeldListener;
+  onTilt: (tilt: number) => void;
   heldNow: () => readonly HudMenuPress[];
   listen: (listener: ((tap: MenuTap) => void) | null) => void;
+  zoomWith: (zoomer: ((factor: number) => void) | null) => void;
 }
 
 interface MenuSessionProps {
@@ -83,7 +85,9 @@ interface MenuEngine {
   send: (eventOf: MenuEventOf) => void;
 }
 
+type ZoomHandlers = Pick<HTMLAttributes<HTMLElement>, 'onWheel' | 'onTouchMove' | 'onTouchEnd'>;
+
 export type {
   ElementTest, GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
-  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay, WorldPanInput,
+  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay, WorldPanInput, ZoomHandlers,
 };
