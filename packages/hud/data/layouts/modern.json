@@ -16,10 +16,6 @@
     "card": "rgba(214, 255, 228, 0.05)",
     "card-rim": "rgba(233, 234, 231, 0.25)",
     "bar-track": "rgba(233, 234, 231, 0.3)",
-    "magic": "#6ee3d4",
-    "heart": "#e0283c",
-    "heart-empty": "rgba(20, 4, 7, 0.45)",
-    "heart-rim": "#140407",
     "clear": "rgba(0, 0, 0, 0)",
     "glow-fill": "rgba(245, 238, 140, 0.04)",
     "glow-in": "rgba(245, 238, 140, 0.42)",
@@ -9235,8 +9231,8 @@
                       "direction": "row",
                       "wrap": true,
                       "gap": {
-                        "x": 1.8,
-                        "y": 1.8
+                        "x": 0.8,
+                        "y": 0.4
                       },
                       "size": {
                         "w": {
@@ -9263,102 +9259,136 @@
                             },
                             "item": "min(max(life_current - index * 8, 0), 8) / 8",
                             "child": {
-                              "kind": "element",
-                              "id": "file-heart-shape",
-                              "element": {
-                                "type": "shape",
-                                "shape": "heart",
-                                "look": "flat",
-                                "fill": {
-                                  "from": "data",
-                                  "expr": "item"
-                                },
-                                "colors": {
-                                  "fill": "$heart",
-                                  "empty": "$heart-empty",
-                                  "rim": "$heart-rim"
-                                },
-                                "outline": {
-                                  "width": 0.55,
-                                  "rimWidth": 1.2,
-                                  "of": {
-                                    "from": "data",
-                                    "expr": "armor_percent"
-                                  },
-                                  "steps": [
-                                    {
-                                      "from": 0,
-                                      "color": "#ffffff"
-                                    },
-                                    {
-                                      "from": 25,
-                                      "color": "#a9d4ff"
-                                    },
-                                    {
-                                      "from": 50,
-                                      "color": "#4f9dff"
-                                    },
-                                    {
-                                      "from": 75,
-                                      "color": "#ffc83d"
-                                    },
-                                    {
-                                      "from": 100,
-                                      "color": "#c98bff"
+                              "kind": "container",
+                              "id": "file-heart-cell",
+                              "layout": "grid",
+                              "columns": ["fill"],
+                              "rows": ["fill"],
+                              "size": {"w": {"px": 8.1}, "h": {"px": 8.1}},
+                              "children": [
+                                {
+                                  "kind": "element",
+                                  "id": "file-heart-shell",
+                                  "$comment": "The shell follows the mail: clear, silver with the Blue Mail, gold with the Red Mail.",
+                                  "element": {
+                                    "type": "switch",
+                                    "cases": [
+                                      {
+                                        "when": "armor >= 2",
+                                        "node": {
+                                          "kind": "element",
+                                          "id": "file-heart-shell-gold",
+                                          "element": {"type": "sprite", "file": "art/modern/shell-gold"},
+                                          "size": {"w": "fill", "h": "fill"},
+                                          "place": {"column": 1, "row": 1}
+                                        }
+                                      },
+                                      {
+                                        "when": "armor == 1",
+                                        "node": {
+                                          "kind": "element",
+                                          "id": "file-heart-shell-silver",
+                                          "element": {"type": "sprite", "file": "art/modern/shell-silver"},
+                                          "size": {"w": "fill", "h": "fill"},
+                                          "place": {"column": 1, "row": 1}
+                                        }
+                                      }
+                                    ],
+                                    "otherwise": {
+                                      "kind": "element",
+                                      "id": "file-heart-shell-clear",
+                                      "element": {"type": "sprite", "file": "art/modern/shell-clear"},
+                                      "size": {"w": "fill", "h": "fill"},
+                                      "place": {"column": 1, "row": 1}
                                     }
-                                  ]
-                                }
-                              },
-                              "size": {
-                                "w": {
-                                  "px": 7.1
+                                  }
                                 },
-                                "h": {
-                                  "px": 7.1
+                                {
+                                  "kind": "element",
+                                  "id": "file-heart-shape",
+                                  "element": {
+                                    "type": "shape",
+                                    "shape": "heart",
+                                    "look": "picture",
+                                    "fill": {"from": "data", "expr": "item"},
+                                    "pictures": {
+                                      "full": "art/modern/heart",
+                                      "empty": "art/modern/heart-empty",
+                                      "from": 0.1883,
+                                      "to": 0.8117
+                                    }
+                                  },
+                                  "size": {"w": "fill", "h": "fill"},
+                                  "place": {"column": 1, "row": 1}
                                 }
-                              }
+                              ]
                             }
                           }
                         }
                       ]
                     },
                     {
-                      "kind": "element",
+                      "kind": "container",
                       "id": "file-magic",
-                      "element": {
-                        "type": "bar",
-                        "value": {
-                          "from": "data",
-                          "expr": "magic_current"
+                      "layout": "grid",
+                      "columns": [{"px": 0.51}, "fill", {"px": 0.51}],
+                      "rows": ["fill"],
+                      "size": {"w": {"px": 88.2}, "h": {"px": 4.4}},
+                      "visible": {"from": "data", "expr": "magic_max > 0"},
+                      "children": [
+                        {
+                          "kind": "element",
+                          "id": "file-magic-edge",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "place": {"column": 2, "row": 1},
+                          "style": {"background": "#12080c", "radius": 1.2}
                         },
-                        "max": {
-                          "from": "data",
-                          "expr": "magic_max"
+                        {
+                          "kind": "element",
+                          "id": "file-magic-line",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "margin": {"top": 0.444, "right": 0.444, "bottom": 0.444, "left": 0.444},
+                          "place": {"column": 2, "row": 1},
+                          "style": {"background": "#f4f1ea", "radius": 0.85}
                         },
-                        "fill": "$magic",
-                        "track": "$bar-track",
-                        "toward": "right"
-                      },
-                      "size": {
-                        "w": {
-                          "px": 82.4
+                        {
+                          "kind": "element",
+                          "id": "file-magic-bed",
+                          "element": {"type": "spacer"},
+                          "size": {"w": "fill", "h": "fill"},
+                          "margin": {"top": 0.889, "right": 0.889, "bottom": 0.889, "left": 0.889},
+                          "place": {"column": 2, "row": 1},
+                          "style": {"background": "#10130f", "radius": 0.55}
                         },
-                        "h": {
-                          "px": 1.9
+                        {
+                          "kind": "element",
+                          "id": "file-magic-bar",
+                          "element": {
+                            "type": "bar",
+                            "value": {"from": "data", "expr": "magic_current"},
+                            "max": {"from": "data", "expr": "magic_max"},
+                            "track": "$clear",
+                            "fill": {
+                              "gradient": "linear",
+                              "angle": 180,
+                              "stops": [
+                                {"at": 0, "color": "#9cf0ad"},
+                                {"at": 0.17, "color": "#93e6a5"},
+                                {"at": 0.17, "color": "#42da62"},
+                                {"at": 1, "color": "#13a63a"}
+                              ]
+                            }
+                          },
+                          "size": {"w": "fill", "h": "fill"},
+                          "margin": {"top": 1.111, "right": 1.111, "bottom": 1.111, "left": 1.111},
+                          "place": {"column": 2, "row": 1},
+                          "style": {"radius": 0.4}
                         }
-                      },
-                      "visible": {
-                        "from": "data",
-                        "expr": "magic_max > 0"
-                      },
-                      "margin": {
-                        "left": 1,
-                        "top": 46
-                      },
-                      "place": {
-                        "column": 1,
-                        "row": 1
-                      }
+                      ],
+                      "margin": {"left": 1, "top": 44.8},
+                      "place": {"column": 1, "row": 1}
                     },
                     {
                       "kind": "element",
