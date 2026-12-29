@@ -1,11 +1,13 @@
 /* @layer shared-hud @kind logic */
 import { sampleControls } from '../../data/controllers';
 import { resolveValue } from '../../data/resolve-value';
+import { pxOf } from '../measure/px-of';
 import { controlGroups } from './control-groups';
 import { crossGroup } from './cross-group';
 import { DEFAULT_BOX, DEFAULT_GAP, DEFAULT_ROW_GAP } from './expand-controls.constants';
 import { moreGroup } from './more-group';
 import { shownGroups } from './shown-groups';
+import { topGroup } from './top-group';
 import type { HudControlsSpec } from '../../types/hud-controls';
 import type { HudContainer, HudElement } from '../../types/hud-node';
 import type { Scope } from '../engine.type';
@@ -29,6 +31,10 @@ const sideBySide = ({ id, suffix, metrics: { gap } }: ControlsPass, children: Hu
   }]
 );
 
+const widthOf = (groups: readonly HudContainer[], gap: number, scope: Scope): number => (
+  groups.reduce((sum, { size }) => sum + gap + (pxOf(size?.w, { scope }) ?? 0), -gap)
+);
+
 const expandControls = (
   node: HudElement, spec: HudControlsSpec, state: ExpandState, expandNode: ExpandNode,
 ): HudContainer => {
@@ -36,21 +42,23 @@ const expandControls = (
   const { scope } = state;
   const controls = state.controls ?? sampleControls(scope.slot_count ?? 0);
   const groups = shownGroups(controlGroups(controls), spec, scope);
+  const keys = Number(controls.kind === 'keyboard');
   const pass: ControlsPass = {
-    id: node.id, suffix: state.pass?.suffix ?? '', spec, metrics: metricsOf(spec, scope), state,
-    count: controls.slots.length, expandNode,
+    id: node.id, suffix: state.pass?.suffix ?? '', spec, metrics: metricsOf(spec, { ...scope, keys }), state,
+    count: controls.slots.length, keys, expandNode,
   };
   const face = crossGroup(pass, 'face', groups.face);
   const dpad = crossGroup(pass, 'dpad', groups.dpad);
   const isPad = spec.arrange === 'pad';
   const { gap, rowGap } = pass.metrics;
+  const across = widthOf(isPad ? [...dpad, ...face] : face, gap, scope);
+  const main = isPad ? sideBySide(pass, [...dpad, ...face]) : [...face, ...dpad];
   return {
     ...box,
     kind: 'container',
     direction: 'column',
-    align: isPad ? 'center' : spec.align ?? 'end',
-    gap: { x: 0, y: isPad ? rowGap : gap },
-    children: [...(isPad ? sideBySide(pass, [...dpad, ...face]) : [...face, ...dpad]), ...moreGroup(pass, groups.more)],
+    ...(isPad ? { align: 'center', gap: { x: 0, y: rowGap } } : { align: spec.align ?? 'end', gap: { x: 0, y: gap } }),
+    children: [...topGroup(pass, groups.top, across), ...main, ...moreGroup(pass, groups.more)],
   };
 };
 

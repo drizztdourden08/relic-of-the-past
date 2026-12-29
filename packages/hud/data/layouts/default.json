@@ -991,10 +991,10 @@
             },
             "size": {
               "w": {
-                "px": 6.6
+                "px": 7.6
               },
               "h": {
-                "px": 6.6
+                "px": 7.6
               }
             },
             "place": {
@@ -1469,14 +1469,14 @@
             "px": 108
           },
           "h": {
-            "px": 72
+            "px": 78
           }
         },
         "justifySelf": "end",
         "alignSelf": "start",
         "margin": {
           "right": 8.4,
-          "top": 124
+          "top": 118
         },
         "place": {
           "column": 1,
@@ -1543,62 +1543,118 @@
             "id": "map-controls",
             "element": {
               "type": "controls",
-              "box": 13,
-              "step": 12,
+              "box": 12,
+              "step": { "from": "data", "expr": "keys == 1 ? 12.4 : 10.4" },
               "gap": 16,
-              "rowGap": 1.5,
+              "rowGap": { "from": "data", "expr": "keys == 1 ? 12.5 : 3.5" },
               "arrange": "pad",
               "hide": "none",
               "perRow": 7,
+              "dpadGround": {
+                "kind": "element",
+                "id": "map-cross",
+                "element": {
+                  "type": "glyph",
+                  "position": "DPAD",
+                  "live": true
+                },
+                "size": {
+                  "w": {
+                    "pct": 92
+                  },
+                  "h": {
+                    "pct": 92
+                  }
+                },
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "place": {
+                  "column": 1,
+                  "row": 1
+                }
+              },
               "button": {
                 "kind": "container",
                 "id": "map-control",
                 "layout": "grid",
                 "columns": [
                   {
-                    "px": 13
+                    "px": 12
                   }
                 ],
                 "rows": [
                   {
-                    "px": 13
+                    "px": 12
                   }
                 ],
                 "justifyItems": "start",
                 "alignItems": "start",
                 "size": {
                   "w": {
-                    "px": 13
+                    "px": 12
                   },
                   "h": {
-                    "px": 13
+                    "px": 12
                   }
                 },
                 "children": [
                   {
                     "kind": "element",
+                    "id": "map-control-letter",
+                    "element": {
+                      "type": "glyph",
+                      "slot": {
+                        "from": "data",
+                        "expr": "slot"
+                      }
+                    },
+                    "size": {
+                      "w": {
+                        "px": 16
+                      },
+                      "h": {
+                        "px": 16
+                      }
+                    },
+                    "margin": {
+                      "left": -2,
+                      "top": -2
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    },
+                    "visible": {
+                      "from": "data",
+                      "expr": "dpad == 0 or keys == 1"
+                    },
+                    "states": [
+                      {
+                        "if": "filled == 0",
+                        "opacity": 0.7
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "element",
                     "id": "map-control-plate",
+                    "$comment": "Only a ring: it marks the button of the thing under the cursor and the button just pressed.",
                     "element": {
                       "type": "spacer"
                     },
                     "size": {
                       "w": {
-                        "px": 11
+                        "px": 14
                       },
                       "h": {
-                        "px": 11
+                        "px": 14
                       }
                     },
                     "margin": {
-                      "left": 2,
-                      "top": 2
+                      "left": -1,
+                      "top": -1
                     },
                     "style": {
-                      "background": "rgba(10, 12, 28, 0.42)",
-                      "border": {
-                        "width": 0.5,
-                        "color": "rgba(248, 248, 248, 0.85)"
-                      },
                       "radius": 999
                     },
                     "place": {
@@ -1609,7 +1665,7 @@
                       {
                         "if": "focus_slot == slot or picked_slot == slot",
                         "style": {
-                          "background": "rgba(0, 216, 0, 0.3)",
+                          "background": "rgba(0, 216, 0, 0.2)",
                           "border": {
                             "width": 1,
                             "color": "$focus"
@@ -1619,7 +1675,7 @@
                       {
                         "if": "pressed == 1",
                         "style": {
-                          "background": "rgba(0, 216, 0, 0.55)",
+                          "background": "rgba(0, 216, 0, 0.4)",
                           "border": {
                             "width": 1,
                             "color": "$focus-light"
@@ -1640,35 +1696,219 @@
                     ]
                   },
                   {
-                    "kind": "element",
-                    "id": "map-control-item",
-                    "element": {
-                      "type": "slot",
-                      "index": {
-                        "from": "data",
-                        "expr": "slot"
-                      }
-                    },
-                    "size": {
-                      "w": {
-                        "px": 8
+                    "kind": "container",
+                    "id": "map-control-held",
+                    "layout": "grid",
+                    "columns": [
+                      {
+                        "px": {
+                          "from": "data",
+                          "expr": "5.667 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.2 : 7))"
+                        }
                       },
-                      "h": {
-                        "px": 8
+                      {
+                        "px": 10.667
                       }
-                    },
+                    ],
+                    "rows": [
+                      {
+                        "px": {
+                          "from": "data",
+                          "expr": "5.667 + (action == 1 ? (y < 0 ? -6.1 : 6.1) : keys == 1 ? (y > 0 ? 6.2 : -6.2) : dpad == 1 ? y * 1.2 : x == 0 and y == 0 ? -7 : y * 6.2)"
+                        }
+                      },
+                      {
+                        "px": 10.667
+                      }
+                    ],
                     "margin": {
-                      "left": 3.5,
-                      "top": 3.5
+                      "left": -5,
+                      "top": -5
                     },
                     "place": {
                       "column": 1,
                       "row": 1
                     },
-                    "states": [
+                    "children": [
                       {
-                        "if": "focused == 1",
-                        "opacity": 0.2
+                        "kind": "element",
+                        "id": "map-control-item",
+                        "style": { "outline": { "width": 0.35, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7 }] },
+                        "element": {
+                          "type": "slot",
+                          "index": {
+                            "from": "data",
+                            "expr": "slot"
+                          }
+                        },
+                        "size": {
+                          "w": {
+                            "px": 10.667
+                          },
+                          "h": {
+                            "px": 10.667
+                          }
+                        },
+                        "place": {
+                          "column": 2,
+                          "row": 2
+                        },
+                        "states": [
+                          {
+                            "if": "focused == 1",
+                            "opacity": 0.2
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "element",
+                        "id": "map-control-count",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "from": "data",
+                            "expr": "amount"
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "#f8f8f8",
+                          "stroke": {
+                            "width": 1.8,
+                            "color": "#000000"
+                          },
+                          "align": "center"
+                        },
+                        "place": {
+                          "column": 2,
+                          "row": 2
+                        },
+                        "scale": 0.36,
+                        "justifySelf": "end",
+                        "alignSelf": "end",
+                        "margin": {
+                          "right": -0.8,
+                          "bottom": -2.4
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
+                        }
+                      },
+                      {
+                        "kind": "element", "id": "map-control-count-corner",
+                        "element": {
+                          "type": "text", "value": { "from": "data", "expr": "amount" }, "face": { "from": "font", "family": "game", "size": 16 },
+                          "color": "#f8f8f8", "stroke": { "width": 1.8, "color": "#000000" }, "align": "center"
+                        },
+                        "place": { "column": 2, "row": 2 }, "scale": 0.36, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -2.2, "bottom": -1.3 },
+                        "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "map-control-word-now",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {
+                              "when": "holding == 1",
+                              "node": {
+                                "kind": "element",
+                                "id": "map-control-word-throw",
+                                "element": {
+                                  "type": "text",
+                                  "value": {
+                                    "words": {
+                                      "en": "Throw",
+                                      "de": "Werfen",
+                                      "es": "Lanzar",
+                                      "fr": "Lancer",
+                                      "it": "Lancia",
+                                      "ja": "なげる",
+                                      "nl": "Gooien",
+                                      "pl": "Rzuć",
+                                      "pt": "Jogar",
+                                      "sv": "Kasta"
+                                    }
+                                  },
+                                  "face": {
+                                    "from": "font",
+                                    "family": "game",
+                                    "size": 16
+                                  },
+                                  "color": "$text",
+                                  "align": "center",
+                                  "stroke": {
+                                    "width": 1.2,
+                                    "color": "#000000"
+                                  }
+                                },
+                                "place": {
+                                  "column": 2,
+                                  "row": 2
+                                },
+                                "justifySelf": "center",
+                                "alignSelf": "center",
+                                "max": {
+                                  "w": 14
+                                },
+                                "visible": {
+                                  "from": "data",
+                                  "expr": "action == 1"
+                                },
+                                "scale": 0.38
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "kind": "element",
+                            "id": "map-control-word",
+                            "element": {
+                              "type": "text",
+                              "value": {
+                                "words": {
+                                  "en": "Lift",
+                                  "de": "Heben",
+                                  "es": "Alzar",
+                                  "fr": "Lever",
+                                  "it": "Alza",
+                                  "ja": "もつ",
+                                  "nl": "Tillen",
+                                  "pl": "Unieś",
+                                  "pt": "Erguer",
+                                  "sv": "Lyft"
+                                }
+                              },
+                              "face": {
+                                "from": "font",
+                                "family": "game",
+                                "size": 16
+                              },
+                              "color": "$text",
+                              "align": "center",
+                              "stroke": {
+                                "width": 1.2,
+                                "color": "#000000"
+                              }
+                            },
+                            "place": {
+                              "column": 2,
+                              "row": 2
+                            },
+                            "justifySelf": "center",
+                            "alignSelf": "center",
+                            "max": {
+                              "w": 14
+                            },
+                            "visible": {
+                              "from": "data",
+                              "expr": "action == 1"
+                            },
+                            "scale": 0.38
+                          }
+                        }
                       }
                     ]
                   },
@@ -1695,8 +1935,8 @@
                       }
                     },
                     "margin": {
-                      "left": 2.5,
-                      "top": 1.5
+                      "left": 1,
+                      "top": 0
                     },
                     "place": {
                       "column": 1,
@@ -1705,188 +1945,6 @@
                     "visible": {
                       "from": "data",
                       "expr": "carrying == 1 and focused == 1"
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "map-control-letter",
-                    "element": {
-                      "type": "glyph",
-                      "slot": {
-                        "from": "data",
-                        "expr": "slot"
-                      }
-                    },
-                    "size": {
-                      "w": {
-                        "px": 6
-                      },
-                      "h": {
-                        "px": 6
-                      }
-                    },
-                    "margin": {
-                      "left": 0,
-                      "top": 0
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "states": [
-                      {
-                        "if": "filled == 0",
-                        "opacity": 0.45
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "element",
-                    "id": "map-control-word-now",
-                    "element": {
-                      "type": "switch",
-                      "cases": [
-                        {
-                          "when": "holding == 1",
-                          "node": {
-                            "kind": "element",
-                            "id": "map-control-word-throw",
-                            "element": {
-                              "type": "text",
-                              "value": {
-                                "words": {
-                                  "en": "Throw",
-                                  "de": "Werfen",
-                                  "es": "Lanzar",
-                                  "fr": "Lancer",
-                                  "it": "Lancia",
-                                  "ja": "なげる",
-                                  "nl": "Gooien",
-                                  "pl": "Rzuć",
-                                  "pt": "Jogar",
-                                  "sv": "Kasta"
-                                }
-                              },
-                              "face": {
-                                "from": "font",
-                                "family": "game",
-                                "size": 16
-                              },
-                              "color": "$text",
-                              "align": "center",
-                              "stroke": {
-                                "width": 1,
-                                "color": "#000000"
-                              }
-                            },
-                            "place": {
-                              "column": 1,
-                              "row": 1
-                            },
-                            "justifySelf": "center",
-                            "alignSelf": "center",
-                            "margin": {
-                              "left": 2,
-                              "top": 2
-                            },
-                            "max": {
-                              "w": 14
-                            },
-                            "visible": {
-                              "from": "data",
-                              "expr": "action == 1"
-                            },
-                            "scale": 0.4
-                          }
-                        }
-                      ],
-                      "otherwise": {
-                        "kind": "element",
-                        "id": "map-control-word",
-                        "element": {
-                          "type": "text",
-                          "value": {
-                            "words": {
-                              "en": "Lift",
-                              "de": "Heben",
-                              "es": "Alzar",
-                              "fr": "Lever",
-                              "it": "Alza",
-                              "ja": "もつ",
-                              "nl": "Tillen",
-                              "pl": "Unieś",
-                              "pt": "Erguer",
-                              "sv": "Lyft"
-                            }
-                          },
-                          "face": {
-                            "from": "font",
-                            "family": "game",
-                            "size": 16
-                          },
-                          "color": "$text",
-                          "align": "center",
-                          "stroke": {
-                            "width": 1,
-                            "color": "#000000"
-                          }
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        },
-                        "justifySelf": "center",
-                        "alignSelf": "center",
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "max": {
-                          "w": 14
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "action == 1"
-                        },
-                        "scale": 0.4
-                      }
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "map-control-count",
-                    "element": {
-                      "type": "text",
-                      "value": {
-                        "from": "data",
-                        "expr": "amount"
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "#f8f8f8",
-                      "stroke": {
-                        "width": 1.8,
-                        "color": "#000000"
-                      },
-                      "align": "center"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "scale": 0.42,
-                    "justifySelf": "end",
-                    "alignSelf": "end",
-                    "margin": {
-                      "right": -0.6,
-                      "bottom": -0.8
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "has_amount == 1 and filled == 1"
                     }
                   }
                 ],
@@ -1933,7 +1991,7 @@
               "row": 1
             },
             "margin": {
-              "top": 14
+              "top": 17
             }
           }
         ]
@@ -1962,13 +2020,14 @@
         "id": "vitals",
         "direction": "column",
         "gap": {
-          "x": 2,
-          "y": 2
+          "x": 0,
+          "y": 1
         },
         "margin": {
           "left": 8,
           "top": 6
         },
+        "$comment": "The hearts set the width, ten in a row, and the bar below fills it. A heart is 32 dots wide on a 1080 line screen with 240 game lines, the size it was drawn in.",
         "place": {
           "column": 1,
           "row": 1
@@ -1980,12 +2039,12 @@
             "direction": "row",
             "wrap": true,
             "gap": {
-              "x": 1,
-              "y": 1
+              "x": 0,
+              "y": 0
             },
             "size": {
               "w": {
-                "px": 70
+                "px": 71.111
               }
             },
             "children": [
@@ -2000,108 +2059,253 @@
                   },
                   "item": "min(max(life_current - index * 8, 0), 8) / 8",
                   "child": {
-                    "kind": "element",
-                    "id": "heart-shape",
-                    "element": {
-                      "type": "shape",
-                      "shape": "heart",
-                      "look": "flat",
-                      "fill": {
-                        "from": "data",
-                        "expr": "item"
-                      },
-                      "colors": {
-                        "fill": "#e0283c",
-                        "empty": "rgba(20, 4, 7, 0.45)",
-                        "rim": "#140407"
-                      },
-                      "outline": {
-                        "width": 0.55,
-                        "rimWidth": 1.2,
-                        "of": {
-                          "from": "data",
-                          "expr": "armor_percent"
-                        },
-                        "steps": [
-                          {
-                            "from": 0,
-                            "color": "#ffffff"
-                          },
-                          {
-                            "from": 25,
-                            "color": "#a9d4ff"
-                          },
-                          {
-                            "from": 50,
-                            "color": "#4f9dff"
-                          },
-                          {
-                            "from": 75,
-                            "color": "#ffc83d"
-                          },
-                          {
-                            "from": 100,
-                            "color": "#c98bff"
-                          }
-                        ]
-                      }
-                    },
+                    "kind": "container",
+                    "id": "heart-cell",
+                    "layout": "grid",
+                    "columns": [
+                      "fill"
+                    ],
+                    "rows": [
+                      "fill"
+                    ],
                     "size": {
                       "w": {
-                        "px": 6
+                        "px": 7.111
                       },
                       "h": {
-                        "px": 6
+                        "px": 7.111
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "heart-shape",
+                        "element": {
+                          "type": "shape",
+                          "shape": "heart",
+                          "look": "picture",
+                          "fill": {
+                            "from": "data",
+                            "expr": "item"
+                          },
+                          "pictures": {
+                            "full": "art/majora/heart",
+                            "empty": "art/majora/heart-empty",
+                            "from": 0.1875,
+                            "to": 0.8125
+                          }
+                        },
+                        "size": {
+                          "w": "fill",
+                          "h": "fill"
+                        },
+                        "place": {
+                          "column": 1,
+                          "row": 1
+                        }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "heart-frame",
+                        "$comment": "The frame follows the mail: white, Blue Mail, Red Mail.",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {
+                              "when": "armor >= 2",
+                              "node": {
+                                "kind": "element",
+                                "id": "heart-frame-red",
+                                "element": {
+                                  "type": "sprite",
+                                  "file": "art/majora/frame-red"
+                                },
+                                "size": {
+                                  "w": "fill",
+                                  "h": "fill"
+                                },
+                                "place": {
+                                  "column": 1,
+                                  "row": 1
+                                }
+                              }
+                            },
+                            {
+                              "when": "armor == 1",
+                              "node": {
+                                "kind": "element",
+                                "id": "heart-frame-blue",
+                                "element": {
+                                  "type": "sprite",
+                                  "file": "art/majora/frame-blue"
+                                },
+                                "size": {
+                                  "w": "fill",
+                                  "h": "fill"
+                                },
+                                "place": {
+                                  "column": 1,
+                                  "row": 1
+                                }
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "kind": "element",
+                            "id": "heart-frame-white",
+                            "element": {
+                              "type": "sprite",
+                              "file": "art/majora/frame-white"
+                            },
+                            "size": {
+                              "w": "fill",
+                              "h": "fill"
+                            },
+                            "place": {
+                              "column": 1,
+                              "row": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }
             ]
           },
           {
-            "kind": "element",
-            "id": "magic-bar",
-            "element": {
-              "type": "bar",
-              "value": {
-                "from": "data",
-                "expr": "magic_current"
+            "kind": "container",
+            "id": "magic",
+            "$comment": "The outer columns are the empty dots beside a heart frame, so the bar ends where the first and the tenth frame end.",
+            "layout": "grid",
+            "columns": [
+              {
+                "px": {
+                  "from": "data",
+                  "expr": "max(2 - armor, 0) * 0.2222"
+                }
               },
-              "max": {
-                "from": "data",
-                "expr": "magic_max"
-              },
-              "fill": "#00d800",
-              "track": "rgba(16, 16, 16, 0.45)"
-            },
+              "fill",
+              {
+                "px": {
+                  "from": "data",
+                  "expr": "max(2 - armor, 0) * 0.2222"
+                }
+              }
+            ],
+            "rows": [
+              "fill"
+            ],
             "size": {
-              "w": {
-                "px": 69
-              },
+              "w": "fill",
               "h": {
-                "px": 4.4
+                "px": 6.667
               }
             },
-            "margin": {
-              "top": 0.6,
-              "left": 0.4
-            },
-            "style": {
-              "border": {
-                "width": 0.8,
-                "color": "#101010"
-              },
-              "shadow": [
-                {
-                  "x": 0,
-                  "y": 0,
-                  "blur": 0,
-                  "spread": 0.5,
-                  "color": "rgba(244, 236, 236, 0.85)"
+            "children": [
+              {
+                "kind": "element",
+                "id": "magic-bar",
+                "element": {
+                  "type": "bar",
+                  "value": {
+                    "from": "data",
+                    "expr": "magic_current"
+                  },
+                  "max": {
+                    "from": "data",
+                    "expr": "magic_max"
+                  },
+                  "fill": {
+                    "gradient": "linear",
+                    "angle": 180,
+                    "stops": [
+                      {
+                        "at": 0,
+                        "color": "#86f77b"
+                      },
+                      {
+                        "at": 0.15,
+                        "color": "#86f77b"
+                      },
+                      {
+                        "at": 0.15,
+                        "color": "#62e760"
+                      },
+                      {
+                        "at": 0.2,
+                        "color": "#62e760"
+                      },
+                      {
+                        "at": 0.2,
+                        "color": "#18c828"
+                      },
+                      {
+                        "at": 0.8,
+                        "color": "#18c828"
+                      },
+                      {
+                        "at": 0.8,
+                        "color": "#0d9721"
+                      },
+                      {
+                        "at": 0.85,
+                        "color": "#0d9721"
+                      },
+                      {
+                        "at": 0.85,
+                        "color": "#077f1e"
+                      },
+                      {
+                        "at": 1,
+                        "color": "#077f1e"
+                      }
+                    ]
+                  },
+                  "track": "rgba(8, 7, 12, 0.745)"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": "fill"
+                },
+                "margin": {
+                  "top": 1.111,
+                  "right": 1.111,
+                  "bottom": 1.111,
+                  "left": 1.111
+                },
+                "place": {
+                  "column": 2,
+                  "row": 1
+                },
+                "style": {
+                  "radius": 0.7,
+                  "corner": "cut"
                 }
-              ]
-            }
+              },
+              {
+                "kind": "element",
+                "id": "magic-frame",
+                "element": {
+                  "type": "spacer"
+                },
+                "size": {
+                  "w": "fill",
+                  "h": "fill"
+                },
+                "place": {
+                  "column": 2,
+                  "row": 1
+                },
+                "style": {
+                  "picture": {
+                    "file": "art/majora/magic-frame",
+                    "zoom": 0.2222
+                  }
+                }
+              }
+            ]
           }
         ]
       },
@@ -2532,8 +2736,8 @@
           "y": 2.5
         },
         "margin": {
-          "top": 6,
-          "right": 6
+          "top": 10.5,
+          "right": 9
         },
         "place": {
           "column": 3,
@@ -2546,124 +2750,80 @@
             "id": "controls",
             "element": {
               "type": "controls",
-              "box": 13,
-              "step": 12,
-              "gap": 4,
+              "box": 16,
+              "step": { "from": "data", "expr": "keys == 1 ? 16 : 13.3" },
+              "gap": { "from": "data", "expr": "keys == 1 ? 17 : 5" },
               "rowGap": 1,
+              "dpadGround": {
+                "kind": "element",
+                "id": "control-cross",
+                "element": {
+                  "type": "glyph",
+                  "position": "DPAD",
+                  "live": true
+                },
+                "size": {
+                  "w": {
+                    "pct": 90
+                  },
+                  "h": {
+                    "pct": 90
+                  }
+                },
+                "style": {
+                  "shadow": [
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "blur": 0.6,
+                      "color": "#000000",
+                      "opacity": 0.9
+                    },
+                    {
+                      "x": 0,
+                      "y": 0.5,
+                      "blur": 1,
+                      "color": "#000000",
+                      "opacity": 0.5
+                    }
+                  ]
+                },
+                "justifySelf": "center",
+                "alignSelf": "center",
+                "place": {
+                  "column": 1,
+                  "row": 1
+                }
+              },
               "button": {
                 "kind": "container",
                 "id": "control",
                 "layout": "grid",
                 "columns": [
                   {
-                    "px": 13
+                    "px": 16
                   }
                 ],
                 "rows": [
                   {
-                    "px": 13
+                    "px": 16
                   }
                 ],
                 "justifyItems": "start",
                 "alignItems": "start",
                 "size": {
                   "w": {
-                    "px": 13
+                    "px": 16
                   },
                   "h": {
-                    "px": 13
+                    "px": 16
                   }
                 },
                 "children": [
                   {
                     "kind": "element",
-                    "id": "control-plate",
-                    "element": {
-                      "type": "spacer"
-                    },
-                    "size": {
-                      "w": {
-                        "px": 11
-                      },
-                      "h": {
-                        "px": 11
-                      }
-                    },
-                    "margin": {
-                      "left": 2,
-                      "top": 2
-                    },
-                    "style": {
-                      "background": "rgba(10, 12, 28, 0.42)",
-                      "border": {
-                        "width": 0.5,
-                        "color": "rgba(248, 248, 248, 0.85)"
-                      },
-                      "radius": 999
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "states": [
-                      {
-                        "if": "filled == 0",
-                        "opacity": 0.4
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "element",
-                    "id": "control-item",
-                    "element": {
-                      "type": "slot",
-                      "index": {
-                        "from": "data",
-                        "expr": "slot"
-                      }
-                    },
-                    "size": {
-                      "w": {
-                        "px": 8
-                      },
-                      "h": {
-                        "px": 8
-                      }
-                    },
-                    "margin": {
-                      "left": 3.5,
-                      "top": 3.5
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    }
-                  },
-                  {
-                    "kind": "element",
                     "id": "control-letter",
-                    "style": {
-                      "outline": {
-                        "width": 1,
-                        "color": "#000000"
-                      },
-                      "shadow": [
-                        {
-                          "x": 0,
-                          "y": 0,
-                          "blur": 0.6,
-                          "color": "#000000",
-                          "opacity": 0.9
-                        },
-                        {
-                          "x": 0,
-                          "y": 0.3,
-                          "blur": 0.6,
-                          "color": "#000000",
-                          "opacity": 0.7
-                        }
-                      ]
-                    },
+                    "$comment": "The picture of the button, as the controller in use has it. A quarter of its width is empty rim, so it is larger than its place.",
                     "element": {
                       "type": "glyph",
                       "slot": {
@@ -2673,52 +2833,211 @@
                     },
                     "size": {
                       "w": {
-                        "px": 6
+                        "px": 21.333
                       },
                       "h": {
-                        "px": 6
+                        "px": 21.333
                       }
                     },
                     "margin": {
-                      "left": 0,
-                      "top": 0
+                      "left": -2.667,
+                      "top": -2.667
                     },
                     "place": {
                       "column": 1,
                       "row": 1
                     },
+                    "visible": {
+                      "from": "data",
+                      "expr": "dpad == 0 or keys == 1"
+                    },
                     "states": [
                       {
                         "if": "filled == 0",
-                        "opacity": 0.45
+                        "opacity": 0.7
                       }
                     ]
                   },
                   {
-                    "kind": "element",
-                    "id": "control-word-now",
-                    "element": {
-                      "type": "switch",
-                      "cases": [
-                        {
-                          "when": "holding == 1",
-                          "node": {
+                    "kind": "container",
+                    "id": "control-held",
+                    "$comment": "The item, moved out from the middle of its group. The count stands on its foot, and the action word takes the place of the item.",
+                    "layout": "grid",
+                    "columns": [
+                      {
+                        "px": {
+                          "from": "data",
+                          "expr": "5.889 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.5 : 9.2))"
+                        }
+                      },
+                      {
+                        "px": 14.222
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "px": {
+                          "from": "data",
+                          "expr": "5.889 + (action == 1 ? (y < 0 ? -8.2 : 8.2) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -9.4 : y * 8.2)"
+                        }
+                      },
+                      {
+                        "px": 14.222
+                      }
+                    ],
+                    "margin": {
+                      "left": -5,
+                      "top": -5
+                    },
+                    "place": {
+                      "column": 1,
+                      "row": 1
+                    },
+                    "children": [
+                      {
+                        "kind": "element",
+                        "id": "control-item",
+                        "style": { "outline": { "width": 0.45, "color": "#0c0a10" }, "shadow": [{ "x": 0, "y": 0.5, "blur": 1.4, "color": "#000000", "opacity": 0.7 }] },
+                        "element": {
+                          "type": "slot",
+                          "index": {
+                            "from": "data",
+                            "expr": "slot"
+                          }
+                        },
+                        "size": {
+                          "w": {
+                            "px": 14.222
+                          },
+                          "h": {
+                            "px": 14.222
+                          }
+                        },
+                        "place": {
+                          "column": 2,
+                          "row": 2
+                        }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "control-count",
+                        "element": {
+                          "type": "text",
+                          "value": {
+                            "from": "data",
+                            "expr": "amount"
+                          },
+                          "face": {
+                            "from": "font",
+                            "family": "game",
+                            "size": 16
+                          },
+                          "color": "#f8f8f8",
+                          "stroke": {
+                            "width": 2,
+                            "color": "#000000"
+                          },
+                          "align": "center"
+                        },
+                        "place": {
+                          "column": 2,
+                          "row": 2
+                        },
+                        "scale": 0.44,
+                        "justifySelf": "end",
+                        "alignSelf": "end",
+                        "margin": {
+                          "right": -0.8,
+                          "bottom": -3
+                        },
+                        "visible": {
+                          "from": "data",
+                          "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
+                        }
+                      },
+                      {
+                        "kind": "element", "id": "control-count-corner",
+                        "$comment": "The same count where the letter stands under the item: further out to the right, clear of the letter.",
+                        "element": {
+                          "type": "text", "value": { "from": "data", "expr": "amount" }, "face": { "from": "font", "family": "game", "size": 16 },
+                          "color": "#f8f8f8", "stroke": { "width": 2, "color": "#000000" }, "align": "center"
+                        },
+                        "place": { "column": 2, "row": 2 }, "scale": 0.44, "justifySelf": "end", "alignSelf": "end", "margin": { "right": -2.6, "bottom": -1.6 },
+                        "visible": { "from": "data", "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)" }
+                      },
+                      {
+                        "kind": "element",
+                        "id": "control-word-now",
+                        "element": {
+                          "type": "switch",
+                          "cases": [
+                            {
+                              "when": "holding == 1",
+                              "node": {
+                                "kind": "element",
+                                "id": "control-word-throw",
+                                "element": {
+                                  "type": "text",
+                                  "value": {
+                                    "words": {
+                                      "en": "Throw",
+                                      "de": "Werfen",
+                                      "es": "Lanzar",
+                                      "fr": "Lancer",
+                                      "it": "Lancia",
+                                      "ja": "なげる",
+                                      "nl": "Gooien",
+                                      "pl": "Rzuć",
+                                      "pt": "Jogar",
+                                      "sv": "Kasta"
+                                    }
+                                  },
+                                  "face": {
+                                    "from": "font",
+                                    "family": "game",
+                                    "size": 16
+                                  },
+                                  "color": "$text",
+                                  "align": "center",
+                                  "stroke": {
+                                    "width": 1.4,
+                                    "color": "#000000"
+                                  }
+                                },
+                                "place": {
+                                  "column": 2,
+                                  "row": 2
+                                },
+                                "justifySelf": "center",
+                                "alignSelf": "center",
+                                "max": {
+                                  "w": 17
+                                },
+                                "visible": {
+                                  "from": "data",
+                                  "expr": "action == 1"
+                                },
+                                "scale": 0.46
+                              }
+                            }
+                          ],
+                          "otherwise": {
                             "kind": "element",
-                            "id": "control-word-throw",
+                            "id": "control-word",
                             "element": {
                               "type": "text",
                               "value": {
                                 "words": {
-                                  "en": "Throw",
-                                  "de": "Werfen",
-                                  "es": "Lanzar",
-                                  "fr": "Lancer",
-                                  "it": "Lancia",
-                                  "ja": "なげる",
-                                  "nl": "Gooien",
-                                  "pl": "Rzuć",
-                                  "pt": "Jogar",
-                                  "sv": "Kasta"
+                                  "en": "Lift",
+                                  "de": "Heben",
+                                  "es": "Alzar",
+                                  "fr": "Lever",
+                                  "it": "Alza",
+                                  "ja": "もつ",
+                                  "nl": "Tillen",
+                                  "pl": "Unieś",
+                                  "pt": "Erguer",
+                                  "sv": "Lyft"
                                 }
                               },
                               "face": {
@@ -2729,119 +3048,28 @@
                               "color": "$text",
                               "align": "center",
                               "stroke": {
-                                "width": 1,
+                                "width": 1.4,
                                 "color": "#000000"
                               }
                             },
                             "place": {
-                              "column": 1,
-                              "row": 1
+                              "column": 2,
+                              "row": 2
                             },
                             "justifySelf": "center",
                             "alignSelf": "center",
-                            "margin": {
-                              "left": 2,
-                              "top": 2
-                            },
                             "max": {
-                              "w": 20
+                              "w": 17
                             },
                             "visible": {
                               "from": "data",
                               "expr": "action == 1"
                             },
-                            "scale": 0.4
+                            "scale": 0.46
                           }
                         }
-                      ],
-                      "otherwise": {
-                        "kind": "element",
-                        "id": "control-word",
-                        "element": {
-                          "type": "text",
-                          "value": {
-                            "words": {
-                              "en": "Lift",
-                              "de": "Heben",
-                              "es": "Alzar",
-                              "fr": "Lever",
-                              "it": "Alza",
-                              "ja": "もつ",
-                              "nl": "Tillen",
-                              "pl": "Unieś",
-                              "pt": "Erguer",
-                              "sv": "Lyft"
-                            }
-                          },
-                          "face": {
-                            "from": "font",
-                            "family": "game",
-                            "size": 16
-                          },
-                          "color": "$text",
-                          "align": "center",
-                          "stroke": {
-                            "width": 1,
-                            "color": "#000000"
-                          }
-                        },
-                        "place": {
-                          "column": 1,
-                          "row": 1
-                        },
-                        "justifySelf": "center",
-                        "alignSelf": "center",
-                        "margin": {
-                          "left": 2,
-                          "top": 2
-                        },
-                        "max": {
-                          "w": 20
-                        },
-                        "visible": {
-                          "from": "data",
-                          "expr": "action == 1"
-                        },
-                        "scale": 0.4
                       }
-                    }
-                  },
-                  {
-                    "kind": "element",
-                    "id": "control-count",
-                    "element": {
-                      "type": "text",
-                      "value": {
-                        "from": "data",
-                        "expr": "amount"
-                      },
-                      "face": {
-                        "from": "font",
-                        "family": "game",
-                        "size": 16
-                      },
-                      "color": "#f8f8f8",
-                      "stroke": {
-                        "width": 1.8,
-                        "color": "#000000"
-                      },
-                      "align": "center"
-                    },
-                    "place": {
-                      "column": 1,
-                      "row": 1
-                    },
-                    "scale": 0.42,
-                    "justifySelf": "end",
-                    "alignSelf": "end",
-                    "margin": {
-                      "right": -0.6,
-                      "bottom": -0.8
-                    },
-                    "visible": {
-                      "from": "data",
-                      "expr": "has_amount == 1 and filled == 1"
-                    }
+                    ]
                   }
                 ]
               }

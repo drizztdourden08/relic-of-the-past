@@ -18,7 +18,7 @@ const SPEC_READERS: Readonly<Record<HudElementType, NodeSpecReader>> = {
   sprite: spriteSpec,
   text: textSpec,
   button: (value, path, { issues }) => buttonSpec(value, path, issues),
-  shape: (value, path, { issues, context }) => shapeSpec(value, path, issues, context),
+  shape: shapeSpec,
   countdown: (value, path, { issues }) => countdownSpec(value, path, issues),
   repeat: repeatSpec,
   switch: switchSpec,

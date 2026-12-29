@@ -57,7 +57,7 @@ export type {
   HudButtonVerb,
 } from './hud-button';
 export type {
-  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapeSpec,
+  HudShapeColors, HudShapeKind, HudShapeLook, HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec,
 } from './hud-shape';
 export type { HudCountdownSpec, HudCountdownVariantChoice } from './hud-countdown';
 export type {

@@ -74,7 +74,7 @@ export type {
   HudNoticeTiming, HudNoticeTone, HudNoticeValues, HudNotices, HudOutline, HudPage, HudPageOutletSpec, HudPart,
   HudPartInput, HudPartSpec, HudPartTree, HudPlace, HudPress, HudQuickMenu, HudRadius, HudRepeatSpec, HudRingContainer,
   HudBlend, HudPanel, HudPanelSide, HudScreenSide, HudScroll, HudShadow, HudShapeColors, HudShapeKind, HudShapeLook,
-  HudShapeOutline, HudShapeOutlineStep, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
+  HudShapeOutline, HudShapeOutlineStep, HudShapePictures, HudShapeSpec, HudStretched, HudTexture, HudWordsByLanguage, Paint, Value,
   HudControlSlot, HudControllerKind, HudControllerSpec, HudControls, HudControlsSpec, HudRupeeRule, HudRupeeSpec,
   HudSnapshotSpec, HudState, HudSwitchCase, HudSwitchSpec, HudTextAlign, HudTextFace, HudTextPad, HudTextSpec,
   HudTextSpriteSet, HudTextStroke, HudTint, HudTintMode, HudTransition, HudTransitionProperty, HudWords,

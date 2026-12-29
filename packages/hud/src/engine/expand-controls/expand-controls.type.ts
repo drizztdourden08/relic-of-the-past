@@ -7,7 +7,9 @@ interface HeldSpot extends HudControlSpot { slot: number }
 
 interface ControlCross { frame: readonly HudControlSpot[]; held: readonly HeldSpot[] }
 
-interface ControlGroups { face: ControlCross; dpad: ControlCross; more: readonly number[] }
+interface ControlTop { left: readonly number[]; right: readonly number[] }
+
+interface ControlGroups { top: ControlTop; face: ControlCross; dpad: ControlCross; more: readonly number[] }
 
 interface ControlMetrics { box: number; step: number; gap: number; rowGap: number; perRow: number }
 
@@ -20,6 +22,7 @@ interface ControlsPass {
   metrics: ControlMetrics;
   state: ExpandState;
   count: number;
+  keys: number;
   expandNode: ExpandNode;
 }
 
@@ -28,5 +31,5 @@ interface ButtonWay { x: number; y: number; dpad: number; cross: number }
 interface ButtonPlace { slot: number; size: number; left: number; top: number; way?: ButtonWay }
 
 export type {
-  ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ExpandNode,
+  ButtonPlace, ButtonWay, ControlCross, ControlGroups, ControlMetrics, ControlsPass, ControlTop, ExpandNode,
 };

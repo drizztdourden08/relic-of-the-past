@@ -1,9 +1,9 @@
 /* @layer renderer-hud @kind types */
 import type { HeartMode } from '../../primitives/HudHeart';
 import type { HudCountdownVariant } from '../HudCountdown';
-import type { PlacedNode, HudElementSpec, HudWordsReader } from '@rotp/hud';
+import type { PlacedNode, HudControls, HudElementSpec, HudWordsReader } from '@rotp/hud';
 import type { SlotIndex } from '@rotp/game-data';
-import type { GlyphSource } from '@rotp/input-mapping';
+import type { DpadGlyph, GlyphSource } from '@rotp/input-mapping';
 import type { PadLook, PadPart } from '@app/input/pad-art';
 import type { HudMenuDrawing } from './behavior/hud-menu-drawing.type';
 
@@ -56,6 +56,8 @@ interface HudNodeContent {
   vitals: HudVitalsContent;
   slots: Readonly<Record<SlotIndex, HudSlotContent>>;
   glyph: (spec: HudGlyphSpec) => GlyphSource | null;
+  dpad?: DpadGlyph | null;
+  controls?: HudControls;
   countdown?: HudCountdownContent;
   controller?: HudControllerContent;
 }

@@ -13,4 +13,6 @@ const PART_VALUES: Partial<Record<HudElementSpec['type'], readonly string[]>> = 
 
 const POSE_VALUES: readonly string[] = ['time', 'step'];
 
-export { PART_VALUES, POSE_VALUES };
+const PICTURES_VALUES: readonly string[] = ['from', 'to'];
+
+export { PART_VALUES, PICTURES_VALUES, POSE_VALUES };

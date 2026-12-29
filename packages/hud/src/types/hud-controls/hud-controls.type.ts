@@ -31,12 +31,12 @@ interface HudControlSpot { at: string; x: number; y: number; size?: number }
 
 interface HudControllerMap {
   id: string;
+  top?: { left: readonly string[]; right: readonly string[] };
   face: readonly HudControlSpot[];
   dpad: readonly HudControlSpot[];
   more: readonly string[];
   keys?: readonly (readonly string[])[];
-  pitch?: number;
-}
+  pitch?: number;}
 
 interface HudControlSlot { slot: number; at: string | null }
 

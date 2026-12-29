@@ -23,6 +23,7 @@ const HUD_VARIABLES: readonly HudVariableDef[] = [
   { name: 'holding', note: { key: 'hud:variable.holding.note' } },
   { name: 'slot_count', note: { key: 'hud:variable.slot-count.note' } },
   { name: 'pressed_slot', note: { key: 'hud:variable.pressed-slot.note' } },
+  { name: 'dpad_held', note: { key: 'hud:variable.dpad-held.note' } },
   { name: 'countdown_active', note: { key: 'hud:variable.countdown-active.note' } },
   { name: 'countdown_seconds', note: { key: 'hud:variable.countdown-seconds.note' } },
   { name: 'countdown_frames', note: { key: 'hud:variable.countdown-frames.note' } },

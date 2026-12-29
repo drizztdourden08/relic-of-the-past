@@ -5326,6 +5326,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud-editor:shape-content.label.look': Record<never, never>;
     'hud-editor:shape-look.glossy': Record<never, never>;
     'hud-editor:shape-look.flat': Record<never, never>;
+    'hud-editor:shape-look.picture': Record<never, never>;
     'hud-editor:shape-color.fill': Record<never, never>;
     'hud-editor:shape-color.empty': Record<never, never>;
     'hud-editor:shape-color.rim': Record<never, never>;
@@ -6248,6 +6249,15 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.controls.button': Record<never, never>;
     'hud:schema.controls.face-ground': Record<never, never>;
     'hud:schema.controls.dpad-ground': Record<never, never>;
+    'hud:schema.glyph.live': Record<never, never>;
+    'hud:schema.glyph.live.note': Record<never, never>;
+    'hud:variable.control-keys.note': Record<never, never>;
+    'hud:variable.dpad-held.note': Record<never, never>;
+    'hud:schema.shape-pictures.full': Record<never, never>;
+    'hud:schema.shape-pictures.empty': Record<never, never>;
+    'hud:schema.shape-pictures.from': Record<never, never>;
+    'hud:schema.shape-pictures.from.note': Record<never, never>;
+    'hud:schema.shape-pictures.to': Record<never, never>;
     'hud:schema.rupee.rules': Record<never, never>;
     'hud:schema.rupee.rules.note': Record<never, never>;
     'hud:schema.rupee.up-to': Record<never, never>;

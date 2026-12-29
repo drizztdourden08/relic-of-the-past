@@ -13,6 +13,7 @@ import {
   NOTICES_TABLE, NOTICE_PLACE_TABLE, NOTICE_SHOW_TABLE, NOTICE_TIMING_TABLE,
 } from './tables/notice-tables.constants';
 import { PLAY_PARTS } from './tables/play-parts.constants';
+import { SHAPE_PICTURES_TABLE } from './tables/shape-pictures-table.constants';
 import { FRAME_TABLE, STRETCHED_TABLE, TEXTURE_TABLE } from './tables/style-tables.constants';
 import type { HudInputKind } from '../types';
 import type {
@@ -59,6 +60,7 @@ const HUD_TABLES: Readonly<Record<HudTableName, readonly HudField[]>> = {
   'notice-place': fieldsOf(NOTICE_PLACE_TABLE),
   'notice-timing': fieldsOf(NOTICE_TIMING_TABLE),
   'rupee-rule': fieldsOf(RUPEE_RULE_TABLE),
+  'shape-pictures': fieldsOf(SHAPE_PICTURES_TABLE),
 };
 
 export { HUD_ACTIONS, HUD_CONTAINER_FIELDS, HUD_ELEMENT_KINDS, HUD_INPUT_KINDS, HUD_NODE_FIELDS, HUD_TABLES };
