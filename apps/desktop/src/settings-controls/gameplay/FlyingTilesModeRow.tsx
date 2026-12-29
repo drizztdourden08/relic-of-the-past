@@ -24,7 +24,7 @@ const FlyingTilesModeRow = (props: ControlContext) => {
   return (
     <Stack gap="sm">
       <KeyedControlRow settingKey="flyingTilesMode" input={{ kind: 'custom', control, text: text(FLYING_TILES_MODE_NAMES[flyingTilesMode]) }} disabled={disabled} />
-      <Text as="p" variant="caption" tone="accent">{text(FLYING_TILES_MODE_LINES[flyingTilesMode])}</Text>
+      <Text as="p" variant="caption" tone="primary">{text(FLYING_TILES_MODE_LINES[flyingTilesMode])}</Text>
     </Stack>
   );
 };
