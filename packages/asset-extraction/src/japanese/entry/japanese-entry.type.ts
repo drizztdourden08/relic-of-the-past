@@ -2,6 +2,7 @@
 interface JapaneseEntryParams {
   readonly code: string;
   readonly texts: readonly string[];
+  readonly quarterMagic?: readonly string[];
 }
 
 interface JapanesePackedEntry {

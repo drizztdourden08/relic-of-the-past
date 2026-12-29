@@ -24,6 +24,9 @@ const drop = (fileKey: string): void => {
 
 const glyphUrlCache = {
   get: (fileKey: string): string | null => urlCache.get(fileKey) ?? null,
+  put: (fileKey: string, url: string): void => {
+    urlCache.set(fileKey, url);
+  },
   load,
   drop,
 };

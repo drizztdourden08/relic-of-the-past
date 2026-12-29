@@ -571,5 +571,11 @@
   "schema.blend.multiply": "Assombrit",
   "schema.blend.screen": "Éclaircit",
   "schema.blend.overlay": "Plus de contraste",
-  "schema.blend.soft-light": "Doux"
+  "schema.blend.soft-light": "Doux",
+  "schema.list-name.sword-parts": "Parties de l'Épée de Quatre",
+  "schema.list-name.basket": "Panier des énigmes",
+  "variable.sword-parts.note": "Combien de parties de l'Épée de Quatre vous avez.",
+  "variable.in-four-sword.note": "1 tant que vous êtes dans le Palais de l'Épée de Quatre.",
+  "variable.riddle-basket.note": "1 tant que le panier des énigmes contient une prise.",
+  "variable.sword-part.note": "1 dès que vous avez cette partie de l'Épée de Quatre."
 }

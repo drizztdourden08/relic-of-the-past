@@ -11,15 +11,17 @@
 // features.h, flute_dig_spot.h and digging_game.h; GameHook_ParityMask strips this one under Vanilla Safe.
 enum { kSpriteReplace_Gate = 1u << 31 };
 
-// Who draws: a sprite slot (its type is the cast id), the follower (its kind is the id), or a whole
-// scene of the credits or of the intro (the scene number is the id). The values are the table's.
+// Who draws: a sprite slot (its type is the cast id), the follower (its kind is the id), a whole
+// scene of the credits or of the intro (the scene number is the id), or an ancilla (its type is the id),
+// as the flute's bird is one. The values are the table's.
 enum {
   kReplaceCast_Sprite = 0,
   kReplaceCast_Follower = 1,
   kReplaceCast_Credits = 2,
   kReplaceCast_Intro = 3,
   kReplaceCast_Item = 4,
-  kReplaceCast_Kinds = 5,
+  kReplaceCast_Ancilla = 5,
+  kReplaceCast_Kinds = 6,
 };
 
 // Runs sprite slot |k|'s handler and tags the OAM entries it writes when a pack casts that sprite.
@@ -27,6 +29,8 @@ enum {
 void GameHook_ReplaceRunSprite(int k, void (*run)(int k));
 // The same around a draw routine that takes no argument: the follower, a credits scene, an intro scene.
 void GameHook_ReplaceRun(int kind, int id, void (*run)(void));
+// The same around ancilla slot |k|'s handler.
+void GameHook_ReplaceRunAncilla(int type, int k, void (*run)(uint8 type, int k));
 
 // Frame end (GameHook_ModuleFrameEnd): a frame in which no cast member drew drops the old tags.
 void GameHook_ReplaceFrameEnd(void);

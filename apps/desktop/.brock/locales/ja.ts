@@ -3,6 +3,7 @@ import type { Layer } from '@drizztdourden08/brock-core/i18n';
 import app_ja_brock_app from '../../src/locales/ja/brock-app.json';
 import app_ja_brock_settings from '../../src/locales/ja/brock-settings.json';
 import app_ja_brock_shell from '../../src/locales/ja/brock-shell.json';
+import app_ja_build_code from '../../src/locales/ja/build-code.json';
 import app_ja_catalog from '../../src/locales/ja/catalog.json';
 import app_ja_compounds from '../../src/locales/ja/compounds.json';
 import app_ja_data_manager from '../../src/locales/ja/data-manager.json';
@@ -32,6 +33,7 @@ import app_ja_record_checks from '../../src/locales/ja/record-checks.json';
 import app_ja_record_items from '../../src/locales/ja/record-items.json';
 import app_ja_record_places from '../../src/locales/ja/record-places.json';
 import app_ja_record_screens from '../../src/locales/ja/record-screens.json';
+import app_ja_record_sprites from '../../src/locales/ja/record-sprites.json';
 import app_ja_rom_loader from '../../src/locales/ja/rom-loader.json';
 import app_ja_roms from '../../src/locales/ja/roms.json';
 import app_ja_save_fields from '../../src/locales/ja/save-fields.json';
@@ -66,6 +68,7 @@ import app_ja_settings_picture from '../../src/locales/ja/settings-picture.json'
 import app_ja_settings_startup from '../../src/locales/ja/settings-startup.json';
 import app_ja_settings_window from '../../src/locales/ja/settings-window.json';
 import app_ja_sprite_packs from '../../src/locales/ja/sprite-packs.json';
+import app_ja_stream_views from '../../src/locales/ja/stream-views.json';
 import app_ja_tessera from '../../src/locales/ja/tessera.json';
 import app_ja_tools from '../../src/locales/ja/tools.json';
 import app_ja_updater from '../../src/locales/ja/updater.json';
@@ -97,6 +100,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'brock-app', kind: 'app', messages: app_ja_brock_app },
   { locale: 'ja', namespace: 'brock-settings', kind: 'app', messages: app_ja_brock_settings },
   { locale: 'ja', namespace: 'brock-shell', kind: 'app', messages: app_ja_brock_shell },
+  { locale: 'ja', namespace: 'build-code', kind: 'app', messages: app_ja_build_code },
   { locale: 'ja', namespace: 'catalog', kind: 'app', messages: app_ja_catalog },
   { locale: 'ja', namespace: 'compounds', kind: 'app', messages: app_ja_compounds },
   { locale: 'ja', namespace: 'data-manager', kind: 'app', messages: app_ja_data_manager },
@@ -126,6 +130,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'record-items', kind: 'app', messages: app_ja_record_items },
   { locale: 'ja', namespace: 'record-places', kind: 'app', messages: app_ja_record_places },
   { locale: 'ja', namespace: 'record-screens', kind: 'app', messages: app_ja_record_screens },
+  { locale: 'ja', namespace: 'record-sprites', kind: 'app', messages: app_ja_record_sprites },
   { locale: 'ja', namespace: 'rom-loader', kind: 'app', messages: app_ja_rom_loader },
   { locale: 'ja', namespace: 'roms', kind: 'app', messages: app_ja_roms },
   { locale: 'ja', namespace: 'save-fields', kind: 'app', messages: app_ja_save_fields },
@@ -160,6 +165,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'settings-startup', kind: 'app', messages: app_ja_settings_startup },
   { locale: 'ja', namespace: 'settings-window', kind: 'app', messages: app_ja_settings_window },
   { locale: 'ja', namespace: 'sprite-packs', kind: 'app', messages: app_ja_sprite_packs },
+  { locale: 'ja', namespace: 'stream-views', kind: 'app', messages: app_ja_stream_views },
   { locale: 'ja', namespace: 'tessera', kind: 'app', messages: app_ja_tessera },
   { locale: 'ja', namespace: 'tools', kind: 'app', messages: app_ja_tools },
   { locale: 'ja', namespace: 'updater', kind: 'app', messages: app_ja_updater },

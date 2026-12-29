@@ -33,15 +33,16 @@ const reportLocalCheck = (location: string, entry: PlanEntry | undefined, messag
     return;
   }
   const note = COMPLETION_NOTE[entry.planClass];
+  const item = deliveryItemText(entry.item);
   if (note !== undefined) {
-    log.randomizer(`[Local] Check completed: ${location}: "${entry.item}" ${note}`);
+    log.randomizer(`[Local] Check completed: ${location}: "${item}" ${note}`);
     return;
   }
   if (entry.planClass === 'vanilla-locked') {
-    log.randomizer(`[Local] Check completed: ${location}: vanilla "${entry.item}" (locked, no action)`);
+    log.randomizer(`[Local] Check completed: ${location}: vanilla "${item}" (locked, no action)`);
     return;
   }
-  log.randomizer(`[Local] Check completed: ${location}: delivering "${entry.item}"`);
+  log.randomizer(`[Local] Check completed: ${location}: delivering "${item}"`);
   deliverEntry(entry, messageIdOf(location));
 };
 

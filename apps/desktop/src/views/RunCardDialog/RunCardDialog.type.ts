@@ -31,6 +31,7 @@ interface RunCardWords {
   appRom: string;
   app: string;
   rom: string;
+  build: string;
   runCode: string;
   seedCode: string;
   changedOptions: string;
@@ -52,6 +53,7 @@ interface CardSource {
   face: CardFace;
   words: RunCardWords;
   text: TextOf;
+  builds: string | null;
 }
 
 interface RunCardDialogState {

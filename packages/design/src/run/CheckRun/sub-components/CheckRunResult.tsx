@@ -5,7 +5,7 @@ import type { CheckRunResultProps } from '../CheckRun.type';
 import { CheckRunCompare } from './CheckRunCompare';
 import { CheckRunFacts } from './CheckRunFacts';
 
-const CheckRunResult = ({ words, name, result, typed, setTyped }: CheckRunResultProps) => {
+const CheckRunResult = ({ words, name, result, typed, setTyped, renderBuilds }: CheckRunResultProps) => {
   const { check, facts } = result;
   const { code, brokenAt } = check;
   const verdict = verdictOf(check, words);
@@ -22,7 +22,7 @@ const CheckRunResult = ({ words, name, result, typed, setTyped }: CheckRunResult
           <Text as="span" className="check-run__code-text" mono>{code}</Text>
         </Box>
       )}
-      {facts !== null && <CheckRunFacts words={words} facts={facts} />}
+      {facts !== null && <CheckRunFacts words={words} facts={facts} renderBuilds={renderBuilds} />}
       {code !== null && <CheckRunCompare words={words} code={code} typed={typed} setTyped={setTyped} />}
     </Box>
   );

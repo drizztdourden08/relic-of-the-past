@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { MS_PER_SECOND } from './audio-volume.constants';
 import type { MasterAudioTarget } from './audio-volume.type';
 import { getSDL2Audio } from './get-sdl2-audio';
 import { initMasterVolume } from './init-master-volume';
@@ -8,7 +9,8 @@ const getMasterAudioTarget = (): MasterAudioTarget | null => {
   const sdl2 = getSDL2Audio();
   if (!sdl2) return null;
   if (!volumeState.gainNode) initMasterVolume(volumeState.pendingVolume ?? volumeState.lastRequestedVolume);
-  return { ctx: sdl2.audioContext, node: volumeState.gainNode ?? sdl2.audioContext.destination };
+  const { audioContext: ctx, scriptProcessorNode } = sdl2;
+  return { ctx, node: volumeState.packGainNode ?? ctx.destination, bufferMs: (scriptProcessorNode.bufferSize / ctx.sampleRate) * MS_PER_SECOND };
 };
 
 export { getMasterAudioTarget };

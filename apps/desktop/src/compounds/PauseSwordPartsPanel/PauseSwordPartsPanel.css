@@ -1,0 +1,11 @@
+/* @layer renderer-hud @kind style */
+.pause-sword-parts {
+  position: absolute;
+  inset-block-start: calc(100% * 4 / 7);
+  inset-inline-start: 0;
+  display: flex;
+}
+
+.pause-sword-parts > * {
+  flex: none;
+}

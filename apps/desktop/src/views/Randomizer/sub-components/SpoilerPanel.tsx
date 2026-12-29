@@ -1,14 +1,17 @@
 /* @layer renderer-components @kind component */
 import { useMemo } from 'react';
 import { useT } from '@drizztdourden08/brock-react';
-import { Box, Text } from '@drizztdourden08/tessera/primitives';
+import { Text } from '@drizztdourden08/tessera/primitives';
 import { ChecksTracker } from '@app/compounds/ChecksTracker';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { useTrackerData } from '../../../hooks/useTrackerData';
+import { SpoilerHint } from './SpoilerHint';
 import { SPOILER_DIMENSIONS } from './SpoilerPanel.constants';
 import './SpoilerPanel.css';
 
 const SpoilerPanel = () => {
   const t = useT();
+  const streaming = useStreamerMode();
   const {
     viewMode, setViewMode, grouping, setGrouping, filter, setFilter,
     snapshot, stats, groupTree, run, placement, placementView,
@@ -33,15 +36,8 @@ const SpoilerPanel = () => {
     );
   }, [placementView, t]);
 
-  if (!placement) {
-    return (
-      <Box className="randomizer-page__scroll">
-        <Box className="randomizer-page__panel">
-          <Text className="randomizer-page__hint">{t('views-randomizer:spoiler.noPlacement')}</Text>
-        </Box>
-      </Box>
-    );
-  }
+  if (!placement) return <SpoilerHint text={t('views-randomizer:spoiler.noPlacement')} />;
+  if (streaming) return <SpoilerHint text={t('views-game-layer:streamer.spoiler')} />;
 
   return (
     <ChecksTracker

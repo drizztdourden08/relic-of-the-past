@@ -16,7 +16,7 @@ const CUT_CONTENT_ROWS: readonly Pick<FeatureDef, 'id' | 'label' | 'userMessage'
     id: 'quarterMagic',
     label: msg('features:feature.quarterMagic.label'),
     userMessage: msg('features:feature.quarterMagic.message'),
-    description: 'The bat writes 2 to the magic consumption byte on a visit made with half magic already owned, and the magic costs take their third column. Off while a randomizer session runs, local or online (core/game-hooks/cut_quarter_magic.c).',
+    description: 'The fairy of the pond in the Pyramid writes 2 to the magic consumption byte when a Link with half magic throws the powder in, and the magic costs take their third column, with a true quarter for the lamp and the cape. The fortune teller has a reading about it. Off while a randomizer session runs, local or online (core/game-hooks/cut_quarter_magic.c).',
     flag: 'kCutContent_QuarterMagic',
     bit: 4194304,
     default: false,

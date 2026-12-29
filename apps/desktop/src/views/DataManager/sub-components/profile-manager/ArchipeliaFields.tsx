@@ -6,12 +6,14 @@ import {
   browseServersOf, connectModeOf, lobbyRefOf, lobbyServerOf, sameLobbyCheck, useBrowsedLobbies, useBundledVersions, useLanServers,
   useLobbyCheck, useNetworkAccess,
 } from '@app/hooks/randomizer/lobby-setup';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { lobbyLineOf } from './lobby-line-of';
 import { lobbyRowsOf } from './lobby-rows-of';
 import type { ArchipeliaFieldsProps } from './ArchipeliaFields.type';
 
 const ArchipeliaFields = ({ value, onChange, joining = false }: ArchipeliaFieldsProps) => {
   const t = useT();
+  const streamer = useStreamerMode();
   const draft = value.lobby;
   const auto = connectModeOf(draft) === 'auto';
   const [refresh, setRefresh] = useState(0);
@@ -43,6 +45,7 @@ const ArchipeliaFields = ({ value, onChange, joining = false }: ArchipeliaFields
       lobby={lobbyLineOf(check)}
       access={{ refreshing: loading, onRefresh, blocked: network.status === 'blocked', onAllow }}
       disabled={joining}
+      streamer={streamer}
     />
   );
 };

@@ -8,7 +8,7 @@ import type { TargetAnimation, TargetPose } from './target-pose.type';
 
 type SpriteTargetId = `target-${string}`;
 
-type SpriteTargetKind = 'character' | 'boss' | 'item' | 'icon';
+type SpriteTargetKind = 'character' | 'animal' | 'enemy' | 'boss' | 'object' | 'item' | 'icon';
 
 type TargetCell = { id: string; source: CellSource; palette: string; also?: CellSource[] };
 
@@ -16,6 +16,7 @@ type SpriteTargetRecord = {
   id: SpriteTargetId;
   name: string;
   kind: SpriteTargetKind;
+  partOf?: readonly SpriteTargetId[];
   cast: TargetCast[];
   cells: TargetCell[];
   palettes: TargetPalette[];

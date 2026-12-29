@@ -1,0 +1,27 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+}
+
+#play {
+  padding: 0.75em 1.5em;
+  border: 0;
+  border-radius: 0.5em;
+  background: #e8a33d;
+  color: #12100e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#play[hidden] {
+  display: none;
+}

@@ -15,6 +15,7 @@ const usePauseWords = (): PauseWords => {
 
   return useMemo(() => ({
     headings: followsSet ? headingWords(label, t) : {},
+    swordHeading: t('views-game-layer:pause.header.four-sword'),
     abilities: followsSet ? abilityWords(ability, t) : undefined,
     screen: screenWords(t),
   }), [ability, followsSet, label, t]);

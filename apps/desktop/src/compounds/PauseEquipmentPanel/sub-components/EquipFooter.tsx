@@ -1,5 +1,6 @@
 /* @layer renderer-hud @kind component */
 import { HudBox } from '../../../primitives/HudBox';
+import { HudImage } from '../../../primitives/HudImage';
 import { PauseHeading } from '../../../composites/PauseHeading';
 import { GLYPH_SIZE } from '../../../composites/PauseText';
 import { PANEL_COLS } from '../PauseEquipmentPanel.constants';
@@ -7,14 +8,21 @@ import { PauseEquipSlot } from '../../../composites/PauseEquipSlot';
 import type { EquipFooterProps } from '../PauseEquipmentPanel.type';
 
 const EquipFooter = (props: EquipFooterProps) => {
-  const { isInDungeon, heartPieces, hasMap, hasCompass, hasBigKey, headingWord, scale, spritesBase } = props;
+  const { isInDungeon, heartPieces, basket, hasMap, hasCompass, hasBigKey, headingWord, scale, spritesBase } = props;
   const tile = 8 * scale;
 
   if (!isInDungeon) {
     return (
-      <HudBox style={{ position: 'absolute', top: tile * 5, left: tile * 3 }}>
-        <PauseEquipSlot type="heartPiece" level={heartPieces} scale={scale} spritesBase={spritesBase} />
-      </HudBox>
+      <>
+        <HudBox style={{ position: 'absolute', top: tile * 5, left: tile * (basket === 0 ? 3 : 1) }}>
+          <PauseEquipSlot type="heartPiece" level={heartPieces} scale={scale} spritesBase={spritesBase} />
+        </HudBox>
+        {basket !== 0 && (
+          <HudBox style={{ position: 'absolute', top: tile * 4, left: tile * 4 }}>
+            <HudImage src={`${spritesBase}palace-basket-${basket}.png`} width={tile * 4} height={tile * 4} block pixelated />
+          </HudBox>
+        )}
+      </>
     );
   }
 

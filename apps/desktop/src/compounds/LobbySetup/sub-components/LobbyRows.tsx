@@ -5,12 +5,14 @@ import { ListItemRow } from '@drizztdourden08/tessera/composites';
 import { NO_LOBBIES_HINT } from '../LobbySetup.constants';
 import type { LobbyRow, LobbyRowsProps } from '../LobbySetup.type';
 
-const LobbyRows = ({ lobbies, picked, onPick, disabled }: LobbyRowsProps) => {
+const LobbyRows = ({ lobbies, picked, onPick, disabled, streamer }: LobbyRowsProps) => {
   const t = useT();
   const text = useText();
+  const shown = (secret: string): string => (streamer && secret !== '' ? t('views-game-layer:streamer.hidden') : secret);
   const metaOf = (lobby: LobbyRow): string => {
-    if (!lobby.supported) return t('compounds:lobby-setup.row.no-build', { address: lobby.address });
-    return [lobby.address, lobby.seats, lobby.open ? '' : t('compounds:lobby-setup.row.closed')].filter((part) => part !== '').join(', ');
+    const address = shown(lobby.address);
+    if (!lobby.supported) return t('compounds:lobby-setup.row.no-build', { address });
+    return [address, lobby.seats, lobby.open ? '' : t('compounds:lobby-setup.row.closed')].filter((part) => part !== '').join(', ');
   };
 
   return (
@@ -23,7 +25,7 @@ const LobbyRows = ({ lobbies, picked, onPick, disabled }: LobbyRowsProps) => {
             key={lobby.id}
             className={joinable ? undefined : 'lobby-setup__row--closed'}
             icon={<Icon name="server" />}
-            name={lobby.name}
+            name={shown(lobby.name)}
             meta={metaOf(lobby)}
             selected={picked === lobby.id}
             onClick={disabled || !joinable ? undefined : () => onPick(lobby)}

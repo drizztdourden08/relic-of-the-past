@@ -431,6 +431,16 @@
       "sites": [
         "core/zelda3/src/messaging.c (WorldMap_ExitMap, DungeonMap_RecoverGFX) via GameHook_MapClosed"
       ]
+    },
+    "mountainGraphics": {
+      "flag": "kFeatures2_MountainGraphics",
+      "word": 2,
+      "bit": 2048,
+      "bundleFlag": "MiscBugFixes",
+      "category": "visual-only",
+      "sites": [
+        "core/zelda3/src/overworld.c (OverworldOverlay_HandleRain, OverworldHandleTransitions, PreOverworld_LoadOverlays, Module09_LoadNewSprites) via area_graphics.c"
+      ]
     }
   }
 }

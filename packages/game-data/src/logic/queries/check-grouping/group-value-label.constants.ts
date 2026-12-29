@@ -2,6 +2,7 @@
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { OUTSIDE_SWEEP } from './check-grouping.constants';
+import { EXTRA_DUNGEON_NAME } from './extra-dungeon-name.constants';
 
 const FIXED_GROUP_VALUE_LABELS: Record<string, Text> = {
   'Light World': msg('game-labels:group.lightWorld'),
@@ -17,6 +18,7 @@ const FIXED_GROUP_VALUE_LABELS: Record<string, Text> = {
   Other: msg('game-labels:group.other'),
   Unknown: msg('game-labels:group.unknown'),
   'All Checks': msg('game-labels:group.allChecks'),
+  [EXTRA_DUNGEON_NAME]: msg('game-labels:group.extraDungeon'),
   [OUTSIDE_SWEEP]: msg('game-labels:group.outsideSweep'),
 };
 

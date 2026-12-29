@@ -37,6 +37,9 @@ const CRYSTAL_DUNGEONS: readonly number[] = [11, 6, 10, 12, 7, 9, 8];
 const FILLED_CRYSTAL = 'pause-crystal-filled';
 const EMPTY_CRYSTAL = 'pause-crystal-empty';
 
+const SWORD_PARTS: readonly string[] = ['green', 'red', 'blue', 'purple'];
+const MISSING_SWORD_PART = 'palace-sword-missing';
+
 const DUNGEON_ITEMS: readonly string[] = ['map', 'compass', 'big-key'];
 const NO_PALACE = 0xff;
 
@@ -49,4 +52,5 @@ export {
   BOMB_ITEM, BOOMERANG_ITEM, BOW_ITEM, CRYSTAL_DUNGEONS, DUNGEON_ITEMS, EMPTY_CRYSTAL, EMPTY_PENDANT, FILLED_CRYSTAL, FIRST_BOTTLE,
   FIRST_MEDALLION, GEAR_LADDERS, HEART, HEARTS_MAX, HEART_PIECES_MAX, ITEM_IDS, LAST_MEDALLION,
   MINUTES_PER_HOUR, MUSHROOM, MUSHROOM_RECORD, MUSHROOM_VALUE, NO_PALACE, PENDANTS, POWDER_ITEM, POWDER_RECORD,
+  MISSING_SWORD_PART, SWORD_PARTS,
 };

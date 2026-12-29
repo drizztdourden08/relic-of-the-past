@@ -4,6 +4,7 @@ import { ItemList } from '@drizztdourden08/tessera/composites';
 import type { ItemListCreate, ItemListRowState } from '@drizztdourden08/tessera/composites';
 import type { NormalSaveInfo } from '@rotp/game-core';
 import { SaveRowActions } from '@app/compounds/SaveRowActions';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { useT, useText } from '@drizztdourden08/brock-react';
 import type { HomeTabColumnsProps } from '../home-tab.type';
 import { useArmedRow } from '../useArmedRow';
@@ -17,6 +18,7 @@ const NormalSavesSection = (props: HomeTabColumnsProps) => {
   const { saves, isGameRunning } = props;
   const t = useT();
   const text = useText();
+  const streaming = useStreamerMode();
   const { normalSaves, normalScreenshots, busyNormal } = saves;
   const { handleCreateNormalSave, handleLoadNormal, handleOverwriteNormal, handleDeleteNormal, handleRenameNormal } = saves;
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -69,8 +71,8 @@ const NormalSavesSection = (props: HomeTabColumnsProps) => {
       createLabel={t('profiles:home.saves.new')}
       selectedId={selectedId}
       onSelect={setSelectedId}
-      onRename={handleRename}
-      renameInline
+      onRename={streaming ? undefined : handleRename}
+      renameInline={!streaming}
       empty={t('profiles:home.saves.empty')}
     />
   );

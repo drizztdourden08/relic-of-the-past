@@ -4,6 +4,7 @@ import { Box, Callout, Flex, Status, Text } from '@drizztdourden08/tessera/primi
 import { FactsPanel } from '@drizztdourden08/tessera/composites';
 import type { FactsPanelGroup } from '@drizztdourden08/tessera/composites';
 import { useT } from '@drizztdourden08/brock-react';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { StudioSection } from '@app/studio';
 import { SlotStatusChip } from '../SlotStatusChip';
 import { EmptyFile } from './sub-components/EmptyFile';
@@ -15,7 +16,9 @@ const FileTab = (props: FileTabProps) => {
   const { profileName, entry, locked, busy, onRename, onCreate, onDuplicate, onImport, onErase, onManualSave } = props;
   const { status, facts, mirrorMatches } = entry;
   const t = useT();
+  const streaming = useStreamerMode();
   const writable = !locked && !busy;
+  const shownName = streaming && entry.name !== null ? t('views-game-layer:streamer.hidden') : entry.name;
 
   const stats = useMemo<FactsPanelGroup[]>(() => [[
     { label: t('save-studio:facts.hearts'), value: facts?.hearts ?? 0, mono: true },
@@ -41,7 +44,7 @@ const FileTab = (props: FileTabProps) => {
     <Flex gap="sm" align="center" wrap>
       <Text variant="title">
         {t('save-studio:file.heading', {
-          profile: profileName, file: entry.slot + 1, name: entry.name ?? t('save-studio:slot.empty'),
+          profile: profileName, file: entry.slot + 1, name: shownName ?? t('save-studio:slot.empty'),
         })}
       </Text>
       <SlotStatusChip status={status} />
@@ -63,7 +66,7 @@ const FileTab = (props: FileTabProps) => {
       {status === 'mirror-only' && <Callout tone="warning">{t('save-studio:file.mirror-only')}</Callout>}
       <FactsPanel groups={stats} layout="boxed" label={t('save-studio:facts.label')} />
       <StudioSection title={t('save-studio:file.title')}>
-        <FileNameField name={entry.name ?? ''} writable={writable} onRename={onRename} />
+        <FileNameField name={streaming ? '' : entry.name ?? ''} writable={writable} onRename={onRename} />
         <FactsPanel groups={copies} layout="rows" label={t('save-studio:file.copies')} />
         <Text variant="caption" tone="muted">{t('save-studio:file.checksum.note')}</Text>
         <FileActions

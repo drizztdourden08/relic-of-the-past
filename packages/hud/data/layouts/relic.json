@@ -5286,6 +5286,76 @@
           {"kind": "element", "id": "panel-rule-row-4", "element": {"type": "part", "name": "streamer-rule"}},
           {
             "kind": "container",
+            "id": "panel-sword-parts",
+            "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+            "direction": "row",
+            "gap": {"x": 4, "y": 4},
+            "visible": {"from": "data", "expr": "in_four_sword == 1"},
+            "children": [
+              {
+                "kind": "element",
+                "id": "panel-sword-part-green",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_green",
+                    "found": "palace-sword-green",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-red",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_red",
+                    "found": "palace-sword-red",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-blue",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_blue",
+                    "found": "palace-sword-blue",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              },
+              {
+                "kind": "element",
+                "id": "panel-sword-part-purple",
+                "element": {
+                  "type": "part",
+                  "name": "prize",
+                  "with": {
+                    "prize": "sword_part_purple",
+                    "found": "palace-sword-purple",
+                    "missing": "palace-sword-missing",
+                    "width": 13,
+                    "height": 13
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "container",
             "id": "panel-pendants",
             "direction": "row",
             "gap": {"x": 9, "y": 9},
@@ -5335,7 +5405,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "visible": {"from": "data", "expr": "in_four_sword == 0"}
           },
           {
             "kind": "container",
@@ -5448,7 +5519,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "visible": {"from": "data", "expr": "in_four_sword == 0"}
           }
         ]
       }
@@ -6657,6 +6729,42 @@
                 {"kind": "element", "id": "status-left-plate", "element": {"type": "part", "name": "panel-plate"}},
                 {
                   "kind": "element",
+                  "id": "sword-parts-label",
+                  "$comment": "In place of the pendants and the crystals while Link is in the Palace of the Four Sword.",
+                  "element": {
+                    "type": "part",
+                    "name": "section-label",
+                    "with": {
+                      "words": {
+                        "en": "Four Sword",
+                        "de": "Schwert der Vier",
+                        "es": "Espada Cuádruple",
+                        "fr": "Épée de Quatre",
+                        "it": "Spada Quadrupla",
+                        "ja": "フォーソード",
+                        "nl": "Vierzwaard",
+                        "pl": "Poczwórny Miecz",
+                        "pt": "Espada Quádrupla",
+                        "sv": "Fyrsvärdet"
+                      }
+                    }
+                  },
+                  "margin": {"left": 6, "top": 9},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
+                },
+                {
+                  "kind": "element",
+                  "id": "sword-parts-row",
+                  "element": {
+                    "type": "part",
+                    "name": "ring-row",
+                    "with": {"list": "sword-parts", "max": 4, "cellFocus": null, "ringStates": null}
+                  },
+                  "margin": {"left": 44, "top": 9},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
+                },
+                {
+                  "kind": "element",
                   "id": "pendants-label",
                   "element": {
                     "type": "part",
@@ -6676,7 +6784,8 @@
                       }
                     }
                   },
-                  "margin": {"left": 6, "top": 9}
+                  "margin": {"left": 6, "top": 9},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
                 },
                 {
                   "kind": "element",
@@ -6686,7 +6795,8 @@
                     "name": "ring-row",
                     "with": {"list": "pendants", "max": 3, "cellFocus": null, "ringStates": null}
                   },
-                  "margin": {"left": 44, "top": 9}
+                  "margin": {"left": 44, "top": 9},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
                 },
                 {
                   "kind": "element",
@@ -6709,7 +6819,8 @@
                       }
                     }
                   },
-                  "margin": {"left": 6, "top": 38}
+                  "margin": {"left": 6, "top": 38},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
                 },
                 {
                   "kind": "container",
@@ -6774,7 +6885,8 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
                 },
                 {
                   "kind": "element",
@@ -6945,6 +7057,29 @@
                   "max": {"w": 68},
                   "margin": {"left": 74, "top": 75},
                   "place": {"column": 1, "row": 1}
+                },
+                {
+                  "kind": "container",
+                  "id": "basket-row",
+                  "direction": "row",
+                  "margin": {"left": 106, "top": 65},
+                  "place": {"column": 1, "row": 1},
+                  "children": [
+                    {
+                      "kind": "element",
+                      "id": "basket-each",
+                      "element": {
+                        "type": "repeat",
+                        "list": {"from": "basket", "max": 1},
+                        "child": {
+                          "kind": "element",
+                          "id": "riddle-basket",
+                          "element": {"type": "sprite", "file": {"from": "data", "name": "item.picture"}, "box": {"w": 32, "h": 32}},
+                          "size": {"w": {"px": 28}, "h": {"px": 28}}
+                        }
+                      }
+                    }
+                  ]
                 },
                 {
                   "kind": "element",
@@ -7128,7 +7263,7 @@
                   "size": {"w": {"px": 132}, "h": {"px": 8.4}},
                   "margin": {"left": 7, "top": 119},
                   "place": {"column": 1, "row": 1},
-                  "visible": {"from": "data", "expr": "in_dungeon == 0"}
+                  "visible": {"from": "data", "expr": "in_dungeon == 0 and in_four_sword == 0"}
                 }
               ]
             },
@@ -7150,7 +7285,17 @@
                   "element": {"type": "sprite", "file": "hud-crystal"},
                   "size": {"w": {"px": 40}, "h": {"px": 40}},
                   "margin": {"left": 29, "top": 1},
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
+                },
+                {
+                  "kind": "element",
+                  "id": "about-sword-parts-picture",
+                  "element": {"type": "sprite", "file": "palace-sword-green"},
+                  "size": {"w": {"px": 32}, "h": {"px": 32}},
+                  "margin": {"left": 33, "top": 5},
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
                 },
                 {
                   "kind": "element",
@@ -7177,7 +7322,36 @@
                     }
                   },
                   "size": {"w": {"px": 90}, "h": {"px": 12.6}},
-                  "margin": {"left": 4, "top": 39}
+                  "margin": {"left": 4, "top": 39},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
+                },
+                {
+                  "kind": "element",
+                  "id": "about-sword-parts-name",
+                  "element": {
+                    "type": "part",
+                    "name": "about-name",
+                    "with": {
+                      "value": {
+                        "words": {
+                          "en": "Four Sword",
+                          "de": "Schwert der Vier",
+                          "es": "Espada Cuádruple",
+                          "fr": "Épée de Quatre",
+                          "it": "Spada Quadrupla",
+                          "ja": "フォーソード",
+                          "nl": "Vierzwaard",
+                          "pl": "Poczwórny Miecz",
+                          "pt": "Espada Quádrupla",
+                          "sv": "Fyrsvärdet"
+                        }
+                      },
+                      "faceSize": 8
+                    }
+                  },
+                  "size": {"w": {"px": 90}, "h": {"px": 12.6}},
+                  "margin": {"left": 4, "top": 39},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
                 },
                 {
                   "kind": "element",
@@ -7212,7 +7386,37 @@
                   },
                   "size": {"w": {"px": 90}, "h": {"px": 9.6}},
                   "margin": {"left": 4, "top": 63},
-                  "place": {"column": 1, "row": 1}
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 0"}
+                },
+                {
+                  "kind": "element",
+                  "id": "about-sword-parts-count",
+                  "element": {
+                    "type": "text",
+                    "value": {
+                      "words": {
+                        "en": "{sword_parts} of {sword_parts_max} found",
+                        "de": "{sword_parts} von {sword_parts_max} gefunden",
+                        "es": "{sword_parts} de {sword_parts_max} encontradas",
+                        "fr": "{sword_parts} sur {sword_parts_max} trouvées",
+                        "it": "{sword_parts} di {sword_parts_max} trovate",
+                        "ja": "{sword_parts_max}本中 {sword_parts}本",
+                        "nl": "{sword_parts} van {sword_parts_max} gevonden",
+                        "pl": "Znaleziono {sword_parts} z {sword_parts_max}",
+                        "pt": "{sword_parts} de {sword_parts_max} encontradas",
+                        "sv": "{sword_parts} av {sword_parts_max} hittade"
+                      }
+                    },
+                    "face": {"from": "font", "family": "sans", "size": 8, "weight": 700},
+                    "color": "$text",
+                    "align": "center",
+                    "stroke": {"width": 0.6, "color": "$edge"}
+                  },
+                  "size": {"w": {"px": 90}, "h": {"px": 9.6}},
+                  "margin": {"left": 4, "top": 63},
+                  "place": {"column": 1, "row": 1},
+                  "visible": {"from": "data", "expr": "in_four_sword == 1"}
                 },
                 {
                   "kind": "element",

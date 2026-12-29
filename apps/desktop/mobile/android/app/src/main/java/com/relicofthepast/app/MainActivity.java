@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(ProgramFilesPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Players use a controller and may never tap the screen, so the WebView must

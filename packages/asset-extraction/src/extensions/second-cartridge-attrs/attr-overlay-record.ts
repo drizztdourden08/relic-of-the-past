@@ -1,14 +1,12 @@
 /* @layer shared-asset-extraction @kind logic */
 import type { DungeonRoomRecord } from '../../dungeon/model';
 import type { AttrOverlayCell } from './second-cartridge-attrs.type';
-import { ENTRANCE_CHAMBER_ROOM, HUB_ROOM, OVERLAY_RECORD_BYTES } from './second-cartridge-attrs.constants';
+import { ENTRANCE_CHAMBER_ROOM, OVERLAY_RECORD_BYTES } from './second-cartridge-attrs.constants';
 import { entranceChamberOverlay } from './entrance-chamber-overlay';
-import { hubOverlay } from './hub-overlay';
 import { ledgeOverlay } from './ledge-overlay';
 import { waterOverlay } from './water-overlay';
 
 const roomOverlays: Readonly<Record<number, () => AttrOverlayCell[]>> = {
-  [HUB_ROOM]: hubOverlay,
   [ENTRANCE_CHAMBER_ROOM]: entranceChamberOverlay,
 };
 

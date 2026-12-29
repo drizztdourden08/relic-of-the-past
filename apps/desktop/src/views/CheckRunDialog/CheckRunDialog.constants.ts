@@ -14,6 +14,7 @@ const checkRunWords = (t: I18n['t']): CheckRunWords => ({
   game: t('widgets:timer.game'),
   marks: t('widgets:timer.check.marks'),
   noMarks: t('widgets:timer.check.noMarks'),
+  build: t('build-code:build'),
   markNames: {
     states: t('widgets:timer.chip.states'),
     turbo: t('widgets:timer.chip.turbo'),

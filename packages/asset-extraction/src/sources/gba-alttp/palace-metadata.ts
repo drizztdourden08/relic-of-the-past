@@ -7,10 +7,10 @@ const PALACE_BOSS_ROOMS = {
 } as const;
 
 const GBA_NEW_ENTITY_HANDLERS = {
-  0xf5: { purpose: 'Palace entrance gatekeeper', main: 0x080e5570 },
-  0xf6: { purpose: 'Riddle Quest actor; outside Palace scope', main: 0x080e57fc },
-  0xf7: { purpose: 'Riddle Quest actor; outside Palace scope', main: 0x080d6478 },
-  0xf8: { purpose: 'Palace marker with no normal dispatch entry; semantic handler unresolved', main: null },
+  0xf5: { purpose: 'Palace entrance gatekeeper', main: 0x08111bb8 },
+  0xf6: { purpose: 'Final boss of the Palace, placed in room 0x8a', main: 0x0811374c },
+  0xf7: { purpose: 'Riddle Quest actor; outside Palace scope', main: 0x081142b4 },
+  0xf8: { purpose: 'Palace marker; what its handler does is not worked out yet', main: 0x08113f80 },
 } as const;
 
 const PALACE_ROOM_TAGS = {

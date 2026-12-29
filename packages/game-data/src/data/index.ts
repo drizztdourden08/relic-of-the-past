@@ -40,6 +40,7 @@ export {
 export {
   isProgressiveReceiveId, progressiveReceiveIdOfItem, progressiveReceiveIdOfName,
 } from './progressive-receive-id';
+export { fourSwordReceiveIdOfItem, fourSwordReceiveIdOfName, isFourSwordReceiveId } from './four-sword-receive-id';
 export {
   isPrizeReceiveId, prizeReceiveIdOfName, vanillaPrizeGrantIdOfName,
 } from './prize-receive-id';

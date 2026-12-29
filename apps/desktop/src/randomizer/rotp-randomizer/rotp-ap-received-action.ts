@@ -6,11 +6,10 @@ import type { ReceiptLine } from '@rotp/game-core';
 import type { DeliveryAction } from '@rotp/randomizer';
 import type { ArchipelagoGame } from '@drizztdourden08/brock-randomizer';
 import { rotpApIsFromServer } from './rotp-ap-is-from-server';
-import { shownPlayerOf } from './rotp-ap-shown-player';
 import { isTakenAhead, noteTakenAhead } from './taken-ahead';
 import { deliveryItemText } from '@app/game/delivery-api/delivery-item-text';
 import { isGrantable } from '@app/game/delivery-api/is-grantable';
-import { receiptVoiceState } from '@app/game/randomizer-client/receipt-voice';
+import { receiptVoiceState, shownSenderOf } from '@app/game/randomizer-client/receipt-voice';
 import { appendSessionReceiptMessage, releaseSessionReceiptMessage } from '@app/game/session-dialogue';
 
 const rotpApReceivedAction: ArchipelagoGame<unknown, DeliveryAction>['receivedAction'] = (item) => {
@@ -18,8 +17,8 @@ const rotpApReceivedAction: ArchipelagoGame<unknown, DeliveryAction>['receivedAc
   if (localId === undefined || !isGrantable(localId)) return null;
   const message = deliveryItemText(itemKeyOfName(item.itemName));
   if (isTakenAhead(item.index)) return { message, action: { type: 'already_held' } };
-  const lineNow = (): ReceiptLine =>
-    arrivalLineOf(rotpApIsFromServer(item) ? null : shownPlayerOf(item.senderName), item.itemName, receiptVoiceState.current);
+  const sender = rotpApIsFromServer(item) ? null : item.senderName;
+  const lineNow = (): ReceiptLine => arrivalLineOf(shownSenderOf(sender), item.itemName, receiptVoiceState.current);
   let arrival: number | null = null;
   const messageOf = (): number => {
     arrival ??= appendSessionReceiptMessage(lineNow());

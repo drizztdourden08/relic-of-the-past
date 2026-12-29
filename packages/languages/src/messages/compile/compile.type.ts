@@ -1,5 +1,6 @@
 /* @layer shared-game @kind types */
-import type { PackedLangEntry, ScreenPayload } from '@rotp/asset-extraction';
+import type { PackedLangEntry, QuarterMagicLanguage, ScreenPayload } from '@rotp/asset-extraction';
+import type { GlyphMetrics } from '../layout/types';
 import type { FitResult } from '../names/fit/fit.type';
 import type { GrammarRules } from '../names/grammar/grammar.type';
 import type { NameIndex } from '../names/resolve/name-index.type';
@@ -23,6 +24,13 @@ type NameBake = { index: NameIndex; rules: GrammarRules };
 
 type NameBakeOptions = { namePacks?: PackNames[]; onReport?: (report: FitResult[]) => void };
 
+type QuarterMagicTextsParams = {
+  set: LanguageSet;
+  packs: PackNames[];
+  language: QuarterMagicLanguage;
+  metrics: GlyphMetrics | null;
+};
+
 type BakedNamedTexts = { texts: string[]; report: FitResult[] };
 
 type BakedMenuNames = { screens: ScreenPayload | undefined; report: FitResult[] };
@@ -33,5 +41,6 @@ type BakedLanguages = {
 };
 
 export type {
-  BakedLanguages, BakedMenuNames, BakedNamedTexts, NameBake, NameBakeOptions, SetBakeInput, SetFont,
+  BakedLanguages, BakedMenuNames, BakedNamedTexts, NameBake, NameBakeOptions, QuarterMagicTextsParams, SetBakeInput,
+  SetFont,
 };

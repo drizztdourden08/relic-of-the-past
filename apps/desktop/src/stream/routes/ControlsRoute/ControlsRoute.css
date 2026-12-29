@@ -1,0 +1,16 @@
+/* @layer renderer-app @kind style */
+.stream-whole .controls-widget {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.stream-whole .key-set__others {
+  display: none;
+}
+
+.stream-whole .controls-widget,
+.stream-whole .controls-stage,
+.stream-whole .compact-input {
+  box-sizing: border-box;
+  padding: var(--space-2xs);
+}

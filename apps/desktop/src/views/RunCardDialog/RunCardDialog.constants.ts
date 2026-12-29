@@ -29,6 +29,7 @@ const runCardWords = (t: I18n['t']): RunCardWords => ({
   appRom: t('widgets:timer.card.appRom'),
   app: t('widgets:timer.card.app'),
   rom: t('widgets:timer.card.rom'),
+  build: t('build-code:build'),
   runCode: t('widgets:timer.card.runCode'),
   seedCode: t('widgets:timer.card.seedCode'),
   changedOptions: t('widgets:timer.card.changedOptions'),

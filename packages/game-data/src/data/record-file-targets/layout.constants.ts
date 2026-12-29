@@ -40,4 +40,6 @@ const SPLIT_BY_HALF: Readonly<Record<string, readonly string[]>> = {
 
 const PLACELESS = 'interiors/special';
 
-export { AREA_FOLDERS, DUNGEON_FLOORS, PLACELESS, SPLIT_BY_HALF };
+const EXTRA_DUNGEON = { firstRoom: 0x200, fileStem: 'four-sword-palace' } as const;
+
+export { AREA_FOLDERS, DUNGEON_FLOORS, EXTRA_DUNGEON, PLACELESS, SPLIT_BY_HALF };

@@ -8,6 +8,7 @@ interface LayoutNoticesProps {
   skin: LayoutNoticeSkin;
   checks: readonly CheckToastEntry[];
   notices: readonly NoticeEntry[];
+  shown: readonly string[];
   run: RunContext;
   onDismiss: (id: string) => void;
 }

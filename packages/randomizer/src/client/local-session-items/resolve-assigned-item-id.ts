@@ -1,9 +1,12 @@
 /* @layer bridge-wasm @kind logic */
-import { dungeonItemReceiveIdOfRecord, getItem, progressiveReceiveIdOfItem, upgradeReceiveIdOfItem } from '@rotp/game-data';
+import {
+  dungeonItemReceiveIdOfRecord, fourSwordReceiveIdOfItem, getItem, progressiveReceiveIdOfItem, upgradeReceiveIdOfItem,
+} from '@rotp/game-data';
 import { receiveIdOf } from '../item-lookup/receive-id-of';
 
 const resolveAssignedItemId = (itemId: string): number | undefined => {
-  const virtual = progressiveReceiveIdOfItem(itemId) ?? upgradeReceiveIdOfItem(itemId);
+  const virtual = progressiveReceiveIdOfItem(itemId) ?? fourSwordReceiveIdOfItem(itemId)
+    ?? upgradeReceiveIdOfItem(itemId);
   if (virtual !== undefined) return virtual;
   const record = getItem(itemId);
   const targetedAtOwnDungeon = dungeonItemReceiveIdOfRecord(record);

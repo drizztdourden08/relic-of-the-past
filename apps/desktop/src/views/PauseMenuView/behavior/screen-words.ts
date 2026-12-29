@@ -41,6 +41,7 @@ const screenWords = (t: I18n['t']): PauseScreenWords => ({
       magic: t('views-game-layer:pause.status.magic'),
       pendants: t('views-game-layer:pause.status.pendants'),
       crystals: t('views-game-layer:pause.status.crystals'),
+      'four-sword': t('views-game-layer:pause.status.four-sword'),
       dungeon: t('views-game-layer:pause.status.dungeon'),
     },
     actions: {

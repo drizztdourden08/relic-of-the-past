@@ -1,0 +1,131 @@
+/* @layer renderer-app @kind style */
+html,
+.stream-body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--stream-bg, transparent);
+}
+
+.stream-body > div {
+  position: absolute;
+  inset: 0;
+}
+
+.stream-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--c-text);
+}
+
+.stream-game.game-layer {
+  inset: 0 var(--game-view-panel) 0 0;
+  background: transparent;
+}
+
+.stream-game .game-layer__pause-overlay {
+  animation: none;
+}
+
+.stream-picture-space {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  overflow: hidden;
+}
+
+.stream-picture-space--shifted {
+  bottom: auto;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
+}
+
+.stream-whole {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stream-whole__drawn {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+
+.stream-list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xs);
+  overflow: hidden;
+}
+
+.stream-list .play-area-notices {
+  position: static;
+  flex: none;
+  margin-top: auto;
+}
+
+@keyframes stream-notice-in {
+  from { opacity: 0; }
+}
+
+.stream-list .play-area-notice {
+  animation: stream-notice-in 0.2s ease-out;
+}
+
+.stream-list .play-area-notice__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stream-list .check-toast,
+.stream-list .online-notice-toast {
+  min-width: 0;
+  max-width: none;
+}
+
+.stream-music {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--space-sm);
+}
+
+.stream-stage .play-area-notice button {
+  display: none;
+}
+
+.stream-stage .tracker-card__item-name,
+.stream-stage .tracker-card__check-name,
+.stream-stage .split-rows__name,
+.stream-stage .now-playing__title,
+.stream-stage .now-playing__pack {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.stream-size-canvas {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stream-card {
+  position: absolute;
+  inset: var(--space-2xs);
+  display: flex;
+}
+
+.stream-card__card {
+  box-sizing: border-box;
+  inline-size: calc(420 * var(--size-1));
+}
