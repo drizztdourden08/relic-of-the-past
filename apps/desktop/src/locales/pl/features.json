@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Podpisy map",
   "feature.langMapLabels.message": "Podpisy map lochów i pięter w danym języku. Wyłączone pokazuje grafiki US.",
   "feature.langEndingCredits.label": "Zakończenie i napisy końcowe",
-  "feature.langEndingCredits.message": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US."
+  "feature.langEndingCredits.message": "Podpisy zakończenia i napisy końcowe w danym języku. Wyłączone pokazuje grafiki US.",
+  "feature.groveGames.label": "Gry na polanie",
+  "feature.groveGames.message": "Dwie nowe gry tam, gdzie siedział chłopiec z fletem, gdy flet się przebudzi: jego ojciec ma dla ciebie piłkę w Świecie Światła, a łobuz chowa przyjaciela w Mrocznym Świecie. W seedzie decydują opcje randomizera."
 }

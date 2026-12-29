@@ -49,6 +49,7 @@ const hookSrcs = [
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
   'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'medallion_gates', 'medallion_signs', 'room_sprite_clear', 'telepathic_hints', 'seller_prices', 'flying_tiles', 'flying_tiles_table', 'flying_tiles_place', 'flying_tiles_floor',
+  'grove/grove_gate', 'grove/grove_host', 'grove/grove_talk', 'grove/grove_save', 'grove/grove_rules', 'grove/grove_items', 'grove/grove_math', 'grove/grove_stage', 'grove/grove_art', 'grove/grove_camera', 'grove/grove_ring', 'grove/grove_ball', 'grove/grove_ball_move', 'grove/grove_ball_hits', 'grove/grove_ball_draw', 'grove/grove_pots', 'grove/grove_pots_mix', 'grove/grove_pots_draw',
   'open_world', 'open_world_doors', 'open_world_floors', 'open_world_sprites', 'open_world_harm', 'open_world_flute',
   'cut_soldier_helmet', 'cut_duck_wing', 'cut_cannon_trooper', 'cut_eastern_symbol', 'cut_bully_friend',
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',
@@ -74,7 +75,7 @@ const hookSrcs = [
   'gba_sword_parts', 'gba_altar_sword', 'gba_sword_receipt', 'gba_sword_world_art', 'gba_menu_parts', 'gba_menu_state',
   'gba_ending', 'gba_ending_places', 'gba_ending_caption', 'gba_ending_cast', 'gba_ending_cast_outdoors', 'gba_ending_cast_rooms',
   'gba_ending_scripts', 'gba_ending_script_events', 'gba_ending_actors', 'gba_ending_actors_own',
-  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_live_pits',
+  'ap_received_index', 'ap_room_hash', 'foreign_item', 'foreign_icon', 'foreign_icon_bank', 'sprite_replace', 'sprite_replace_tags', 'sprite_replace_table', 'sprite_replace_watch', 'sprite_replace_palette', 'sprite_replace_items', 'sprite_replace_icons', 'room_patch', 'death_link', 'run_clock', 'map_memory', 'map_live_pits', 'world_map_facts', 'host_bird_map',
 ].map((f) => h(`${f}.c`));
 
 const emMain = [

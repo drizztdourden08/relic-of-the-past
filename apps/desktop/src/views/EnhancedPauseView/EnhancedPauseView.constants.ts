@@ -1,7 +1,7 @@
 /* @layer renderer-hud @kind constants */
 import { HUD_EDGE_INSET, VITALS_RESERVE } from '@rotp/hud';
 import { SDL_AXIS } from '@rotp/game-data';
-import type { GearLadderKind, PauseSection, HeroPose, OutfitId } from '@rotp/game-data';
+import type { GearLadderKind, PauseSection, HeroPose } from '@rotp/game-data';
 import type { SdlPosition } from '@rotp/input-mapping';
 import type { GearSection } from '../../compounds/PauseGearScreen';
 import type { PauseHintId } from '../PauseMenuView';
@@ -26,9 +26,6 @@ const SECTION_OF: Record<GearLadderKind, GearSection> = {
 const PASSIVE_RECORDS: readonly (readonly string[])[] = [
   ['item-028', 'item-029'], ['item-076'], ['item-031'], ['item-032'],
 ];
-
-const ARMOUR_OUTFITS: readonly [OutfitId, ...OutfitId[]] = ['green', 'blue', 'red'];
-const MAX_GLOVES = 2;
 
 const STICK_OF_AXIS: Record<number, SdlPosition> = {
   [SDL_AXIS.LEFT_X]: 'LEFT_X', [SDL_AXIS.LEFT_Y]: 'LEFT_Y',
@@ -55,7 +52,7 @@ const PAUSE_HERO_PLACE: PauseHeroPlace = 'centre';
 const AT_REST: HeroPose = { action: 0x00, frame: 0, facing: 1, offsetX: 0, offsetY: 0 };
 
 export {
-  ARMOUR_OUTFITS, AT_REST, CLUSTER_INSET, CLUSTER_TOP, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINTS, HINT_COLUMNS,
-  MAX_GLOVES, MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PAUSE_HERO_PLACE, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
+  AT_REST, CLUSTER_INSET, CLUSTER_TOP, DUNGEON_RECORDS, FIRST_CELL, GAME_FPS, GEAR_HINTS, HINT_COLUMNS,
+  MENU_INSET, NO_PALACE, PASSIVE_RECORDS, PAUSE_HERO_PLACE, PICKED_SPRITE_SIZE, REFUSE_MS, SCREEN_Y, SECTION_OF,
   STICK_OF_AXIS, TABS_X, TABS_Y, TOP_BIT,
 };

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind barrel */
+export type { WantedMaps } from './wanted-maps.type';
 export { wasmHostGearOwned } from './wasm-host-gear-owned';
 export { wasmHostMapAsked } from './wasm-host-map-asked';
 export { wasmHostMapSetWanted } from './wasm-host-map-set-wanted';

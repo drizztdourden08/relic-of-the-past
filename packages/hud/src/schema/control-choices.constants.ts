@@ -28,6 +28,7 @@ const HUD_CONTROL_ALIGNS = choicesOf<NonNullable<HudControlsSpec['align']>>({
 const HUD_MAP_SIGHTS = choicesOf<HudMapSight>({
   around: { key: 'hud:schema.map.view.around' },
   floor: { key: 'hud:schema.map.view.floor' },
+  world: { key: 'hud:schema.map.view.world' },
 });
 
 const HUD_MAP_SIGNS = choicesOf<HudMapSignName>({

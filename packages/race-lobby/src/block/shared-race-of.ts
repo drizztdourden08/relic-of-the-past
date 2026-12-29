@@ -2,13 +2,13 @@
 import type { LobbySetup } from '@drizztdourden08/archipelia-lobby-protocol';
 import { raceCode, raceText, sha256Hex } from '@rotp/run-record';
 import type { RaceSetup } from '@rotp/run-record';
-import { FACT, GAME_ID, YES } from './race-block.constants';
+import { FACT, GAME_ID, NO, YES } from './race-block.constants';
 import type { SharedRace } from './shared-race.type';
 
 const factsOf = (race: RaceSetup): LobbySetup['facts'] => [
   { name: FACT.rom, value: race.romSha1 },
   { name: FACT.race, value: raceCode(race) },
-  ...(race.settings.extraDungeon === true ? [{ name: FACT.palace, value: YES }] : []),
+  { name: FACT.palace, value: race.settings.extraDungeon === true ? YES : NO },
 ];
 
 const sharedRaceOf = (race: RaceSetup): SharedRace => {

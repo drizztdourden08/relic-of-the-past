@@ -645,6 +645,7 @@ enum {
   kQuarterMagicMsg_Gift = kReceiptMsgBase + 16,
   kQuarterMagicMsg_Missing = kReceiptMsgBase + 17,
   kQuarterMagicMsg_Closing = kReceiptMsgBase + 18,
+  // Positions 19 to 37 are what the two hosts in the clearing say (grove/grove_talk.c, kLineBase).
 };
 // The line a placed quiet rupee, bomb or arrow is armed with: no dialogue line has this id, and the
 // message seam shows no text for it (receipt_messages.c, kFeatures5_QuietMask). Mirrored by
@@ -870,6 +871,7 @@ void HudOverride_SetWantedDialogHidden(bool on);
 
 // ─── Host-owned pause menu (host_menu.c, host_menu_gear.c): host_menu_hooks.h ───
 #include "host_menu_hooks.h"
+#include "host_bird_map.h"
 
 // ─── Language screens (language_screens.c, language_screens_assets.c): language_screens.h ───
 #include "language_screens.h"
@@ -1049,5 +1051,8 @@ void GameHook_StreamFramePresented(const uint8 *pixels, int pitch, int width, in
 #include "open_world.h"
 #include "area_graphics.h"
 #include "original_quirks.h"
+
+// ─── The two games in the clearing of the flute boy (grove/) ───
+#include "grove/grove.h"
 
 #endif // GAME_HOOKS_H

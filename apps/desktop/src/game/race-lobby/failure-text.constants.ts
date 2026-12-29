@@ -18,6 +18,7 @@ const FAILURE_TEXTS: Readonly<Record<string, Message>> = {
   'password-wrong': msg('race-lobby:failure.password-wrong'),
   'protocol-unsupported': msg('race-lobby:failure.protocol-unsupported'),
   'rate-limited': msg('race-lobby:failure.rate-limited'),
+  'setup-refused': msg('race-lobby:failure.setup-refused'),
   refused: msg('race-lobby:failure.refused'),
 };
 

@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Questo server non può ancora ospitare gare.",
   "failure.rate-limited": "Troppi tentativi. Aspetta un momento.",
   "failure.refused": "Chi ospita non ti ha fatto entrare.",
+  "failure.setup-refused": "Il server conosce questo gioco in un'altra versione e rifiuta la gara.",
   "failure.no-host-key": "Questo dispositivo non ha la chiave di chi ospita la lobby. Crea di nuovo la gara.",
   "end.ended": "Gara terminata",
   "chip.race-ended": "Terminata da chi ospita",

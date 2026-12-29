@@ -1,10 +1,11 @@
 /* @layer renderer-hud @kind types */
 import type { CSSProperties, HTMLAttributes } from 'react';
 import type {
-  HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
+  HudElementSpec, HudEnterExitTransition, HudMenu, HudMenuData, HudMenuEvent, HudMenuPress, HudMenuState, HudMenuView, PlacedNode, Size,
 } from '@rotp/hud';
-import type { MenuTap, MenuTapListener } from '@app/input/menu-presses';
+import type { MenuHeldListener, MenuTap, MenuTapListener } from '@app/input/menu-presses';
 import type { MenuGame } from '@app/hud/menu-data';
+import type { HudWorldView } from '../../compounds/HudWorldMap';
 import type { HudMenuHero } from '../../compounds/HudNodeRenderer';
 import type { HudDrawing } from '../HudLayoutView/HudLayoutView.type';
 
@@ -37,7 +38,11 @@ interface GameSnapshot {
 
 interface TapRelay {
   onTap: MenuTapListener;
+  onHeld: MenuHeldListener;
+  onTilt: (tilt: number) => void;
+  heldNow: () => readonly HudMenuPress[];
   listen: (listener: ((tap: MenuTap) => void) | null) => void;
+  zoomWith: (zoomer: ((factor: number) => void) | null) => void;
 }
 
 interface MenuSessionProps {
@@ -48,6 +53,15 @@ interface MenuSessionProps {
   hero: HudMenuHero | null;
   snapshot: string | null;
 }
+
+interface WorldPanInput {
+  open: boolean;
+  relay: TapRelay;
+  placed: readonly PlacedNode[];
+  world: HudWorldView | null;
+}
+
+type ElementTest = (element: HudElementSpec) => boolean;
 
 interface MenuFeed {
   game: MenuGame;
@@ -74,6 +88,6 @@ interface MenuEngine {
 type ZoomHandlers = Pick<HTMLAttributes<HTMLElement>, 'onWheel' | 'onTouchMove' | 'onTouchEnd'>;
 
 export type {
-  GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade, MenuFadeInput,
-  MenuFeed, MenuSessionProps, TapRelay, ZoomHandlers,
+  ElementTest, GameSnapshot, GameSnapshotInput, LayoutMenuViewProps, MenuEngine, MenuEngineInput, MenuEventOf, MenuFade,
+  MenuFadeInput, MenuFeed, MenuSessionProps, TapRelay, WorldPanInput, ZoomHandlers,
 };

@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Kaartlabels",
   "feature.langMapLabels.message": "Labels van de dungeonkaart en de verdiepingen in de taal. Uit toont de US-graphics.",
   "feature.langEndingCredits.label": "Einde en aftiteling",
-  "feature.langEndingCredits.message": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics."
+  "feature.langEndingCredits.message": "Onderschriften van het einde en de aftiteling in de taal. Uit toont de US-graphics.",
+  "feature.groveGames.label": "Spellen op de open plek",
+  "feature.groveGames.message": "Twee nieuwe spellen waar de fluitjongen zat, zodra de fluit ontwaakt is: zijn vader heeft een bal voor je in de Lichte Wereld, en de pestkop verstopt zijn vriend in de Duistere Wereld. In een seed beslissen de randomizer-opties."
 }

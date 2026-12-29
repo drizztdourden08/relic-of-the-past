@@ -241,5 +241,7 @@
   "feature.langMapLabels.label": "Kartetiketter",
   "feature.langMapLabels.message": "Etiketter på fängelsehålans karta och våningarna på språket. Av visar USA-grafiken.",
   "feature.langEndingCredits.label": "Slut och eftertexter",
-  "feature.langEndingCredits.message": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken."
+  "feature.langEndingCredits.message": "Bildtexter i slutet och eftertexter på språket. Av visar USA-grafiken.",
+  "feature.groveGames.label": "Spel i gläntan",
+  "feature.groveGames.message": "Två nya spel där flöjtpojken satt, när flöjten har vaknat: hans pappa har en boll till dig i Ljusa världen, och översittaren gömmer sin vän i Mörka världen. I en seed bestämmer randomizerns val."
 }

@@ -13,6 +13,7 @@ void GameHook_ForeignSceneEnds(void);
 int GameHook_NpcGrantForRoom(uint16 room, uint8 vanilla_item);
 bool GameHook_PalacePrizeTaken(int palace);
 bool GameHook_MapMarkDone(int mark, bool vanilla_done);
+bool MapMark_PrizeIsTold(int mark);
 bool GameHook_MapMarkIsNumber(int *spr, uint8 *flags, uint8 *ch, bool vanilla_number);
 
 #endif  // GAME_HOOKS_PRIZE_SCENE_H

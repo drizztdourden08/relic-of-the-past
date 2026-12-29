@@ -244,5 +244,7 @@
   "minigame.name.kakariko": "Juego de cofres, Kakariko",
   "minigame.name.lost-woods": "Juego de cofres, Bosque perdido",
   "minigame.name.digging": "Juego de cavar",
-  "minigame.name.archery": "Tiro con arco"
+  "minigame.name.archery": "Tiro con arco",
+  "minigame.name.grove-ball": "Juego de pelota, Arboleda encantada",
+  "minigame.name.grove-pots": "Juego de vasijas, Arboleda deprimente"
 }

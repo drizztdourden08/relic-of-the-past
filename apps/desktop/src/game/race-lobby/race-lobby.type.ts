@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind types */
+import type { LobbySetup } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { LobbyChoices, RaceJoinDeps, RaceSession } from '@rotp/race-lobby';
 import type { RaceSetup } from '@rotp/run-record';
@@ -14,6 +15,8 @@ interface OpenLobbyInput {
   password: string;
   choices: LobbyChoices;
 }
+
+type OpenOptions = LobbySetup['options'];
 
 interface FindRaceInput {
   server: string;
@@ -44,4 +47,4 @@ interface Reporting {
   stop: () => void;
 }
 
-export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, Reporting };
+export type { CheckSetup, FindRaceInput, FoundRace, LiveLink, OpenLobbyInput, OpenOptions, Reporting };

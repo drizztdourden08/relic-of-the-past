@@ -225,6 +225,8 @@
   "setting.miscBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, misc bug fixes all bundle",
   "setting.gameChangingBugFixes": "bug, fout, oplossen, herstellen, alle, alles, in één keer, spelgedrag, speedrun, game changing fixes all bundle",
   "setting.hudMaps": "kaart, plattegrond, Minimap, map dungeon world screen original",
+  "setting.worldMapWater": "wereldkaart, water, rivier, meer, animatie, beweging",
+  "setting.worldMapClouds": "wereldkaart, wolken, verbergen, onbekend, onverkend, mist",
   "setting.minimap": "kaart, plattegrond, Minimap, map corner radar",
   "setting.minimapShape": "kaart, plattegrond, Minimap, map round square shape",
   "setting.minimapCorner": "kaart, plattegrond, Minimap, map corner place position",
@@ -233,5 +235,6 @@
   "setting.minimapStrength": "kaart, plattegrond, Minimap, map opacity transparent strength",
   "setting.minimapSigns": "kaart, plattegrond, Minimap, map signs doors caves stairs chests name",
   "setting.minimapTurns": "kaart, plattegrond, Minimap, map turn rotate north",
-  "setting.hudButtonSize": "knoppen, grootte, groot, klein, button size scale"
+  "setting.hudButtonSize": "knoppen, grootte, groot, klein, button size scale",
+  "setting.groveGames": "open plek, bosje, spellen, minispel, bal, potten, fluitjongen, vader, pestkop, vriend, rupees, nieuw, Games in the Grove, grove games minigame ball pots flute boy father bully friend rupees new"
 }

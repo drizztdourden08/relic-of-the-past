@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import type { HudMenuHero } from '../../../compounds/HudNodeRenderer';
 import { useHeroAnchor } from '../../EnhancedPauseView/behavior/useHeroAnchor';
-import { useHeroWearing } from '../../EnhancedPauseView/behavior/useHeroWearing';
+import { useHeroWearing } from '@app/game/player-sheet/useHeroWearing';
 import { heroPoses } from './hero-poses';
 
 const useMenuHero = (active: boolean): HudMenuHero | null => {

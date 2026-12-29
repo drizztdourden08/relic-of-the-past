@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Servern kan inte köra lopp än.",
   "failure.rate-limited": "För många försök. Vänta lite.",
   "failure.refused": "Värden släppte inte in dig.",
+  "failure.setup-refused": "Servern känner till spelet i en annan version och nekar loppet.",
   "failure.no-host-key": "Den här enheten saknar värdnyckeln till lobbyn. Skapa loppet igen.",
   "end.ended": "Loppet avslutat",
   "chip.race-ended": "Avslutat av värden",

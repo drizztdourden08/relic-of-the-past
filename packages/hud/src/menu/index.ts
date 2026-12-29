@@ -17,7 +17,7 @@ export type {
   ResolvePress, ResolveStates, WithPalette,
 } from './menu-engine.type';
 export type {
-  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
+  HudEntryEffect, HudMapEffect, HudMenuEffect, HudMenuEvent, HudMenuStep, HudPlainEffect, HudWorldEffect, HudPressMatch, HudQuickEvent, HudQuickStep,
 } from './menu-event.type';
 export type { HudArrangement, HudMenuState, HudMenuTarget, HudQuickState } from './menu-state.type';
 export type {
