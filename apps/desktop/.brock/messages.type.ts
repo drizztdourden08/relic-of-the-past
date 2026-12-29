@@ -9060,6 +9060,10 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer-world:block.flying.preview.once-been': Record<never, never>;
     'randomizer-world:block.flying.preview.pearl': { level: 'both' | (string & {}); pearl: 'needed' | 'rabbit' | (string & {}) };
     'randomizer-world:block.flying.problem.mire': Record<never, never>;
+    'randomizer-world:block.flying.preset.dark': Record<never, never>;
+    'randomizer-world:block.flying.preset.both': Record<never, never>;
+    'randomizer-world:block.flying.crossing.help': Record<never, never>;
+    'randomizer-world:block.flying.pearl.help': Record<never, never>;
     'randomizer-world:block.flying.light.1': Record<never, never>;
     'randomizer-world:block.flying.light.2': Record<never, never>;
     'randomizer-world:block.flying.light.3': Record<never, never>;

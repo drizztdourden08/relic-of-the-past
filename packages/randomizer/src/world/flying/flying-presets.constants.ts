@@ -6,13 +6,13 @@ import type { SettingPreset } from '../setting-pattern';
 const FLYING_PRESETS: readonly SettingPreset[] = [
   {
     id: 'dark',
-    label: msg('randomizer-world:block.flying.level.dark'),
+    label: msg('randomizer-world:block.flying.preset.dark'),
     help: msg('randomizer-world:block.flying.preset.dark.help'),
     common: { level: 'dark' },
   },
   {
     id: 'both',
-    label: msg('randomizer-world:block.flying.level.both'),
+    label: msg('randomizer-world:block.flying.preset.both'),
     help: msg('randomizer-world:block.flying.preset.both.help'),
     common: { level: BOTH_LEVEL },
   },

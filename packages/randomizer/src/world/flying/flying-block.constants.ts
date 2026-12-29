@@ -45,14 +45,16 @@ const FLYING_BLOCK: SettingBlock<FlyingFields, FlyingCommon> = {
       ],
     },
     crossing: {
-      kind: 'pick', label: msg('randomizer-world:block.flying.crossing'), start: 'any-time', shown: ({ level }) => level === BOTH_LEVEL,
+      kind: 'pick', label: msg('randomizer-world:block.flying.crossing'), help: msg('randomizer-world:block.flying.crossing.help'),
+      start: 'any-time', shown: ({ level }) => level === BOTH_LEVEL,
       of: [
         { value: 'any-time', label: msg('randomizer-world:block.flying.crossing.any-time') },
         { value: 'once-been', label: msg('randomizer-world:block.flying.crossing.once-been') },
       ],
     },
     pearl: {
-      kind: 'pick', label: msg('randomizer-world:block.flying.pearl'), start: 'needed', shown: isRicher,
+      kind: 'pick', label: msg('randomizer-world:block.flying.pearl'), help: msg('randomizer-world:block.flying.pearl.help'),
+      start: 'needed', shown: isRicher,
       of: [
         { value: 'needed', label: msg('randomizer-world:block.flying.pearl.needed') },
         { value: 'rabbit', label: msg('randomizer-world:block.flying.pearl.rabbit') },

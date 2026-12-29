@@ -5,10 +5,11 @@ import { linkStatus } from '../link-status';
 import { ownsItem } from '../owns-item';
 import { sceneText } from '../scene-text';
 import {
-  AT_WEATHERVANE, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_RAM, HANDS_FULL, INDOORS, NO_FLUTE, NOT_OFFERED, SPECIAL_AREA,
+  AT_WEATHERVANE, BUNNY, DARK_WORLD, FLUTE, FLUTE_ASLEEP, FLUTE_RAM, HANDS_FULL, INDOORS, NO_FLUTE, SPECIAL_AREA,
   WEATHERVANE,
 } from './fly.constants';
 import type { FlyRun } from './fly.type';
+import { placeNotOffered } from './place-not-offered';
 import { SPECIAL_AREAS_FROM } from '../hand-play.constants';
 
 const isAtWeathervane = ({ index, world }: TeleportReport): boolean => index === WEATHERVANE.area
@@ -28,12 +29,12 @@ const linkRefusal = ({ core }: FlyRun, landings: BirdLandings | null): string | 
 };
 
 const flyRefusal = (run: FlyRun, report: TeleportReport): string | null => {
-  const { core, landing, world } = run;
+  const { core } = run;
   const landings = readLandings(core);
   const refusal = sceneText(core, report) ?? placeRefusal(report, landings) ?? linkRefusal(run, landings);
   if (refusal) return refusal;
   if (devMemory.read(core, 'ram', FLUTE_RAM) === FLUTE_ASLEEP && isAtWeathervane(report)) return AT_WEATHERVANE;
-  return landings === null || landings[world].includes(landing) ? null : NOT_OFFERED;
+  return placeNotOffered(run);
 };
 
 export { flyRefusal };
