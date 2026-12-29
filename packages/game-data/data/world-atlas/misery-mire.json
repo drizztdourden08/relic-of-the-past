@@ -1118,12 +1118,30 @@
    ],
    "walls": [[469,1]],
    "moves": [[600,665,1],[1616,1679,1],[1614,1679,1],[582,645,1],[1871,2383,10],[2319,1807,10],[2510,2447,1],[2512,2447,1],[3033,3098,1],[3161,3098,1],[3101,3107,10],[3106,3099,10],[3526,3461,1],[3544,3481,1],[3045,3108,1],[3173,3108,1]],
-   "things": [["deed",0,20,12,6,2],["deed",0,20,18,6,2],["deed",0,40,12,6,2],["deed",0,40,18,6,2]],
+   "things": [["guess",0,20,12,6,2],["guess",0,20,18,6,2],["guess",0,40,12,6,2],["guess",0,40,18,6,2]],
    "ways": [
     {"kind":"stairs","from":405,"walk":0,"to":"room:209","land":533,"cost":43},
     {"kind":"door","from":3107,"walk":2,"to":"room:151","land":3099,"cost":17},
     {"kind":"door","from":2383,"walk":0,"to":"room:151","land":1807,"cost":18},
-    {"kind":"hole","from":533,"walk":1,"to":"room:209","land":597,"cost":34}
+    {"kind":"hole","from":533,"walk":1,"to":"room:209","land":597,"cost":34},
+    {"kind":"edge","from":1418,"walk":3,"to":"room:151","land":1422,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1422,"walk":2,"to":"room:151","land":1418,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2570,"walk":3,"to":"room:151","land":2574,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2574,"walk":2,"to":"room:151","land":2570,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2826,"walk":3,"to":"room:151","land":2830,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2830,"walk":2,"to":"room:151","land":2826,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1428,"walk":2,"to":"room:151","land":1424,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2580,"walk":2,"to":"room:151","land":2576,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2836,"walk":2,"to":"room:151","land":2832,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1290,"walk":3,"to":"room:151","land":1294,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1294,"walk":2,"to":"room:151","land":1290,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1546,"walk":3,"to":"room:151","land":1550,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1550,"walk":2,"to":"room:151","land":1546,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2698,"walk":3,"to":"room:151","land":2702,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2702,"walk":2,"to":"room:151","land":2698,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1300,"walk":2,"to":"room:151","land":1296,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":1556,"walk":2,"to":"room:151","land":1552,"cost":40,"needs":["deed"]},
+    {"kind":"edge","from":2708,"walk":2,"to":"room:151","land":2704,"cost":40,"needs":["deed"]}
    ]
   },
   "room:161": {

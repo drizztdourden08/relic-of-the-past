@@ -66,7 +66,7 @@ const BOMBABLE = 'bombable';
 const ONE_SIDED = 'one-sided';
 
 const NEED_COST: Readonly<Record<string, number>> = {
-  'hands': 6, 'rock': 8, 'dark-rock': 10, 'peg': 6, 'bombs': 20, 'boots': 10, 'bombs-or-boots': 10, 'book': 30, 'deed': 120, 'guess': 120, 'hookshot': 6,
+  'hands': 6, 'rock': 8, 'dark-rock': 10, 'peg': 6, 'bombs': 20, 'boots': 10, 'bombs-or-boots': 10, 'book': 30, 'deed': 120, 'guess': 5000, 'hookshot': 6,
 };
 const EVENT_COST = 12;
 const DOOR_COST = 12;
