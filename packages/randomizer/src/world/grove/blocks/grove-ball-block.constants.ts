@@ -15,7 +15,7 @@ const GROVE_BALL_BLOCK = groveBlockOf<GroveBallFields>({
     lose: { kind: 'number', label: groveText('lose'), min: 0, max: 5, start: 2, shown: isOn },
     speed: { kind: 'number', label: groveText('speed'), min: 50, max: 200, step: 5, start: 100, shown: isOn },
     faster: { kind: 'number', label: groveText('faster'), min: 0, max: 40, start: 16, shown: isOn },
-    after: { kind: 'pick', label: groveText('after'), of: ['choose', 'on'].map((value) => groveChoice('after', value)), start: 'choose', shown: isOn },
+    after: { kind: 'pick', label: groveText('after'), of: [groveChoice('after.choose'), groveChoice('after.on')], start: 'choose', shown: isOn },
   },
   price: groveText('price'),
   originalPrice: groveText('price.original'),
