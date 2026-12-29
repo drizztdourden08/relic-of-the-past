@@ -23,6 +23,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     sentItem: 'Enviado a {player}: {item}.',
     sentAlone: 'Enviado a {player}.',
     anotherPlayer: 'otro jugador',
+    anotherSender: 'Otro jugador',
   },
   flavours: {
     'small-key': {
@@ -62,6 +63,7 @@ const SPANISH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}. Ahora el arco sirve de algo: {place}.', '{item}. {place}.', '{item}.'] },
     standard: { plain: ['{item}. Aquí estuvo todo este tiempo: {place}.', '{item}. {place}.', '{item}.'] },
+    giver: { plain: ['{item}. {place} lo tuvo todo este tiempo.', '{item}. De: {place}.', '{item}.'] },
   },
   capacity: {
     climb: {

@@ -6,6 +6,11 @@ interface FloorSwitch {
   under: string | null;
 }
 
+interface RoomTorch {
+  position: WorldPoint;
+  framesLeft: number;
+}
+
 interface RoomFacts {
   smallKeys: number;
   hasBigKey: boolean;
@@ -15,6 +20,8 @@ interface RoomFacts {
   switches: readonly FloorSwitch[];
   pitRoom: number | null;
   weights: readonly WorldPoint[];
+  torches: readonly RoomTorch[];
+  torchFrames: number;
 }
 
-export type { FloorSwitch, RoomFacts };
+export type { FloorSwitch, RoomFacts, RoomTorch };

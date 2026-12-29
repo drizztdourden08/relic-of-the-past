@@ -3,14 +3,13 @@ import type { LocationKey, Placement, PhysicalPlan, ReceiptTextSources, SessionR
 import { receiptCountsOf, receiptLineKey, isForeignItem, completedLocationKeys, buildPlanReceiptTexts, pondDemandLineKey } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { setSessionReceiptMessages } from '../session-dialogue';
-import { getCompletedChecks, onCompletedChecksChanged } from '../tracker';
-import { firedLocations, onFiredLocation } from './override-fire-registry';
+import { getCompletedChecks } from '../tracker';
+import { followCounts } from './follow-counts';
+import { firedLocations } from './override-fire-registry';
+import { giftsInSave } from './server-gifts';
 import { itemAt } from '@app/checked-access';
-import { onStreamerModeChanged } from '@app/hooks/on-streamer-mode-changed';
-import type { CheckId } from '@rotp/game-data';
 
-const completedKeysOf = (checks: ReadonlySet<CheckId>): Set<LocationKey> =>
-  completedLocationKeys(checks, firedLocations());
+const completedKeys = (): Set<LocationKey> => completedLocationKeys(getCompletedChecks(), firedLocations());
 
 const ownLocations = (placement: Placement): Placement['locations'] =>
   Object.fromEntries(Object.entries(placement.locations).filter(([, item]) => !isForeignItem(item)));
@@ -18,18 +17,20 @@ const ownLocations = (placement: Placement): Placement['locations'] =>
 const startSessionReceiptTexts = (
   plan: PhysicalPlan, placement: Placement, tag: string, sources: Omit<ReceiptTextSources, 'countOf'>,
 ): SessionReceiptTexts => {
-  const { stats } = placement;
+  const { stats, ownItems } = placement;
   const locations = ownLocations(placement);
-  const textsFor = (completed: ReadonlySet<LocationKey>) => buildPlanReceiptTexts(plan, placement, {
-    ...sources, countOf: receiptCountsOf({ locations, keyDropShuffle: stats.keyDropShuffle, completed }),
+  const textsNow = () => buildPlanReceiptTexts(plan, placement, {
+    ...sources, countOf: receiptCountsOf({
+      locations, keyDropShuffle: stats.keyDropShuffle, completed: completedKeys(), ownItems, gifts: giftsInSave(),
+    }),
   });
-  const first = textsFor(completedKeysOf(getCompletedChecks()));
+  const first = textsNow();
   const messageIds = setSessionReceiptMessages(first.lines);
   let lastKeys = first.lines.map(receiptLineKey);
 
-  const refresh = (checks: ReadonlySet<CheckId>): void => {
+  const refresh = (): void => {
     if (messageIds === null) return;
-    const next = textsFor(completedKeysOf(checks));
+    const next = textsNow();
     const keys = next.lines.map(receiptLineKey);
     const changed = keys.filter((key, i) => key !== lastKeys[i]).length;
     if (changed === 0) return;
@@ -40,9 +41,7 @@ const startSessionReceiptTexts = (
     }
     log.randomizer(`${tag} Receipt text: ${changed} line(s) re-composed`);
   };
-  const refreshNow = (): void => refresh(getCompletedChecks());
-  const unsubscribes = [onCompletedChecksChanged(refresh), onFiredLocation(refreshNow), onStreamerModeChanged(refreshNow)];
-  const stop = (): void => { for (const unsubscribe of unsubscribes) unsubscribe(); };
+  const stop = followCounts(refresh);
 
   const idAt = (index: number | undefined): number | undefined =>
     (messageIds !== null && index !== undefined ? messageIds[index] : undefined);

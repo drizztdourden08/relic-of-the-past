@@ -22,6 +22,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     sentItem: 'An {player} geschickt: {item}!',
     sentAlone: 'An {player} geschickt!',
     anotherPlayer: 'jemand anderen',
+    anotherSender: 'Jemand anderes',
   },
   flavours: {
     'small-key': {
@@ -61,6 +62,7 @@ const GERMAN_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! Jetzt lohnt sich der Bogen: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Die ganze Zeit hier versteckt: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} hatte das die ganze Zeit.', '{item}! Von: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

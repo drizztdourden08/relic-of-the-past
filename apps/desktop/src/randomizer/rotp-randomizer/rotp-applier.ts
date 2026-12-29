@@ -1,5 +1,5 @@
 /* @layer renderer-app @kind logic */
-import { scoutedTextsState } from '@rotp/randomizer';
+import { baselineEntriesOf, scoutedTextsState } from '@rotp/randomizer';
 import type { DeliveryAction, Placement } from '@rotp/randomizer';
 import type { SeedApplier } from '@drizztdourden08/brock-randomizer/session';
 import { logLocalArmed } from '@app/game/randomizer-client/local-armed-log';
@@ -10,7 +10,7 @@ import { armSessionFromPlacement } from '@app/game/randomizer-client/session-sta
 import { disarmSession } from '@app/game/randomizer-client/session-stop';
 import { armedSeedOf } from './armed-seed-of';
 import { rotpApForeignHooks } from './rotp-ap-foreign';
-import { rotpApServerGrants } from './rotp-ap-server-grants';
+import { rotpApGrantedInWorld } from './rotp-ap-granted-in-world';
 
 const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
   apply: async (placement, ctx) => {
@@ -21,14 +21,14 @@ const rotpApplier: SeedApplier<Placement, DeliveryAction> = {
       return { ok: false, refusal: `${armed.plan.errors.length} plan errors`, counts: { ...armed.plan.counts } };
     }
     suppressSink.current = ctx.suppress;
-    const seed = armedSeedOf(armed);
     if (ctx.foreign === undefined) {
       localStats.current = armed.plan.counts;
       logLocalArmed(armed.plan.counts);
-      return { ok: true, armed: seed };
+      return { ok: true, armed: armedSeedOf(armed) };
     }
     scoutedTextsState.active = armed.receiptTexts;
-    return { ok: true, armed: { ...seed, serverGrants: rotpApServerGrants(armed.plan) } };
+    const seed = armedSeedOf({ ...armed, pollEntries: [...armed.pollEntries, ...baselineEntriesOf(armed.plan)] });
+    return { ok: true, armed: { ...seed, serverGrants: rotpApGrantedInWorld(armed.plan) } };
   },
   revert: disarmSession,
 };

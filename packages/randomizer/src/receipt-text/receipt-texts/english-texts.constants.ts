@@ -18,6 +18,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
     sentItem: '{item} sent to {player}!',
     sentAlone: 'Sent to {player}!',
     anotherPlayer: 'another player',
+    anotherSender: 'Another player',
   },
   flavours: {
     'small-key': {
@@ -59,6 +60,7 @@ const ENGLISH_TEXTS: ReceiptTexts = {
       plain: ['{item}! Out of {place}, and the bow is worth carrying now.', '{item}! From {place}.', '{item}!'],
     },
     standard: { plain: ['{item}! Hidden in {place} all this time.', '{item}! From {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} had it all this time.', '{item}! From {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

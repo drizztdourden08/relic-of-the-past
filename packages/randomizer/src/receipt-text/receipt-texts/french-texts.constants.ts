@@ -22,6 +22,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     sentItem: 'Envoyé à {player}: {item}!',
     sentAlone: 'Envoyé à {player}!',
     anotherPlayer: 'un autre joueur',
+    anotherSender: 'Un autre joueur',
   },
   flavours: {
     'small-key': {
@@ -61,6 +62,7 @@ const FRENCH_TEXTS: TranslatedTexts = {
     },
     quiver: { plain: ['{item}! L\'arc sert enfin à quelque chose: {place}.', '{item}! {place}.', '{item}!'] },
     standard: { plain: ['{item}! Caché ici depuis toujours: {place}.', '{item}! {place}.', '{item}!'] },
+    giver: { plain: ['{item}! {place} l\'avait depuis toujours.', '{item}! De: {place}.', '{item}!'] },
   },
   capacity: {
     climb: {

@@ -3,6 +3,7 @@ import type { HintTexts } from './hint-texts.type';
 
 const POLISH_HINTS: HintTexts = {
   place: ['{place}. W środku: {item}.', '{place}: {item}.'],
+  giver: ['{place} ma to: {item}.', '{place}: {item}.'],
   pair: ['{dungeon}, dwie skrzynie na zachodzie: {first} i {second}.', '{dungeon}, na zachodzie: {first}, {second}.'],
   item: ['{item}. Kryjówka: {place}.', '{item}: {place}.'],
   owned: '{item} dla {player}',
