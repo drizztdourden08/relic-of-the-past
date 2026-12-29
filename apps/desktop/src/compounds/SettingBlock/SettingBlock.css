@@ -55,6 +55,11 @@
   letter-spacing: calc(0.5 * var(--size-1));
 }
 
+.setting-block__ticks {
+  min-width: 0;
+  overflow-x: auto;
+}
+
 .setting-block__shares {
   display: flex;
   flex-direction: column;
