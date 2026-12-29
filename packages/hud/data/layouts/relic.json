@@ -580,39 +580,60 @@
         "id": "button-map",
         "element": {
           "type": "controls",
-          "box": 14,
-          "step": {"from": "data", "expr": "keys == 1 ? 13.9 : 11.8"},
-          "gap": {"from": "data", "expr": "keys == 1 ? 18 : 12"},
-          "rowGap": {"from": "data", "expr": "keys == 1 ? 12 : 2.5"},
+          "box": 10,
+          "roomy": true,
+          "step": {"from": "data", "expr": "keys == 1 ? 10 : 9.1"},
+          "rowStep": {"from": "data", "expr": "keys == 1 ? 13.6 : 9.1"},
+          "dpadStep": 10.3,
+          "gap": 16,
+          "rowGap": 7.2,
+          "roomWidth": 104,
+          "roomHeight": 48,
           "arrange": "pad",
           "align": "center",
           "hide": "none",
-          "perRow": 8,
+          "perRow": 6,
           "dpadGround": {
             "kind": "element",
             "id": "map-cross",
             "element": {"type": "glyph", "position": "DPAD", "live": true},
-            "size": {"w": {"pct": 92}, "h": {"pct": 92}},
+            "size": {"w": {"pct": 57}, "h": {"pct": 57}},
             "justifySelf": "center",
             "alignSelf": "center",
-            "place": {"column": 1, "row": 1}
+            "place": {"column": 1, "row": 1},
+            "style": {
+              "shadow": [
+                {"x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55},
+                {"x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65}
+              ]
+            }
           },
           "button": {
             "kind": "container",
             "id": "map-button",
             "layout": "grid",
-            "columns": [{"px": 14}],
-            "rows": [{"px": 14}],
+            "columns": [{"px": 10}],
+            "rows": [{"px": 10}],
             "justifyItems": "start",
             "alignItems": "start",
-            "size": {"w": {"px": 14}, "h": {"px": 14}},
+            "size": {"w": {"px": 10}, "h": {"px": 10}},
             "children": [
               {
                 "kind": "element",
                 "id": "map-button-letter",
                 "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
-                "size": {"w": {"px": 18.667}, "h": {"px": 18.667}},
-                "margin": {"left": -2.333, "top": -2.333},
+                "style": {
+                  "shadow": [
+                    {"x": 0, "y": 0, "blur": 0.5, "color": "#000000", "opacity": 0.55},
+                    {"x": 0, "y": 0.6, "blur": 1.1, "color": "#000000", "opacity": 0.65}
+                  ]
+                },
+                "size": {
+                  "w": {"px": {"from": "data", "expr": "10 / fill"}},
+                  "h": {"px": {"from": "data", "expr": "10 / fill"}}
+                },
+                "justifySelf": "center",
+                "alignSelf": "center",
                 "place": {"column": 1, "row": 1},
                 "visible": {"from": "data", "expr": "dpad == 0 or keys == 1"},
                 "states": [{"if": "filled == 0", "opacity": 0.7}]
@@ -622,8 +643,8 @@
                 "id": "map-button-plate",
                 "$comment": "Only a ring: it marks the button of the thing under the cursor and the button just pressed.",
                 "element": {"type": "spacer"},
-                "size": {"w": {"px": 17}, "h": {"px": 17}},
-                "margin": {"left": -1.5, "top": -1.5},
+                "size": {"w": {"px": 14}, "h": {"px": 14}},
+                "margin": {"left": -1, "top": -1},
                 "style": {"radius": 999},
                 "place": {"column": 1, "row": 1},
                 "states": [
@@ -631,22 +652,19 @@
                     "if": "(focus_slot == slot and focus_owned == 1) or picked_slot == slot",
                     "style": {
                       "background": "rgba(31, 138, 230, 0.35)",
-                      "border": {"width": 1, "color": "$blue-top"}
+                      "border": {"width": 0.8, "color": "$blue-top"}
                     }
                   },
                   {
                     "if": "pressed == 1",
-                    "style": {
-                      "background": "rgba(88, 185, 255, 0.5)",
-                      "border": {"width": 1.2, "color": "#ffffff"}
-                    }
+                    "style": {"background": "rgba(88, 185, 255, 0.5)", "border": {"width": 1, "color": "#ffffff"}}
                   },
                   {
                     "if": "focused == 1",
                     "style": {
                       "background": "$paper",
-                      "border": {"width": 1, "color": "$paper-line"},
-                      "shadow": [{"x": 0, "y": 1.2, "blur": 3, "color": "rgba(0, 0, 0, 0.7)"}]
+                      "border": {"width": 0.8, "color": "$paper-line"},
+                      "shadow": [{"x": 0, "y": 1, "blur": 2.4, "color": "rgba(0, 0, 0, 0.7)"}]
                     }
                   }
                 ]
@@ -659,19 +677,19 @@
                   {
                     "px": {
                       "from": "data",
-                      "expr": "5.4 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.527 : 8.273))"
+                      "expr": "5.555 + (keys == 1 or dpad == 1 ? 0 : x * (action == 1 ? 2.5 : 5.75))"
                     }
                   },
-                  {"px": 13.2}
+                  {"px": 8.889}
                 ],
                 "rows": [
                   {
                     "px": {
                       "from": "data",
-                      "expr": "5.4 + (action == 1 ? (y < 0 ? -6.618 : 6.618) : keys == 1 ? (y > 0 ? 6.364 : -6.873) : dpad == 1 ? y * 1.527 : x == 0 and y == 0 ? -8.145 : y * 7.382)"
+                      "expr": "5.555 + (dpad == 1 ? 0 : action == 1 ? (keys == 0 and y > 0 ? 5 : -5) : keys == 1 ? -6.25 : x == 0 and y == 0 ? -7.4 : y * 6)"
                     }
                   },
-                  {"px": 13.2}
+                  {"px": 8.889}
                 ],
                 "margin": {"left": -5, "top": -5},
                 "place": {"column": 1, "row": 1},
@@ -684,7 +702,7 @@
                       "shadow": [{"x": 0, "y": 0.4, "blur": 1.1, "color": "#000000", "opacity": 0.7}]
                     },
                     "element": {"type": "slot", "index": {"from": "data", "expr": "slot"}},
-                    "size": {"w": {"px": 13.2}, "h": {"px": 13.2}},
+                    "size": {"w": {"px": 8.889}, "h": {"px": 8.889}},
                     "place": {"column": 2, "row": 2},
                     "states": [{"if": "focused == 1", "opacity": 0.2}]
                   },
@@ -694,17 +712,17 @@
                     "element": {
                       "type": "text",
                       "value": {"from": "data", "expr": "amount"},
-                      "face": {"from": "font", "family": "sans", "size": 5, "weight": 800},
+                      "face": {"from": "font", "family": "sans", "size": 3.8, "weight": 800},
                       "color": "$cream",
-                      "stroke": {"width": 1.1, "color": "#1c1110"}
+                      "stroke": {"width": 1, "color": "#1c1110"}
                     },
                     "place": {"column": 2, "row": 2},
                     "justifySelf": "end",
                     "alignSelf": "end",
-                    "margin": {"right": -0.7, "bottom": -2},
+                    "margin": {"right": -0.5, "bottom": -1.7},
                     "visible": {
                       "from": "data",
-                      "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
+                      "expr": "has_amount == 1 and filled == 1 and not (keys == 1 or x == 0 and dpad == 0)"
                     }
                   },
                   {
@@ -713,17 +731,17 @@
                     "element": {
                       "type": "text",
                       "value": {"from": "data", "expr": "amount"},
-                      "face": {"from": "font", "family": "sans", "size": 5, "weight": 800},
+                      "face": {"from": "font", "family": "sans", "size": 3.8, "weight": 800},
                       "color": "$cream",
-                      "stroke": {"width": 1.1, "color": "#1c1110"}
+                      "stroke": {"width": 1, "color": "#1c1110"}
                     },
                     "place": {"column": 2, "row": 2},
                     "justifySelf": "end",
                     "alignSelf": "end",
-                    "margin": {"right": -2.7, "bottom": -1},
+                    "margin": {"right": -1.4, "bottom": -0.5},
                     "visible": {
                       "from": "data",
-                      "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)"
+                      "expr": "has_amount == 1 and filled == 1 and (keys == 1 or x == 0 and dpad == 0)"
                     }
                   },
                   {
@@ -753,7 +771,7 @@
                                   "sv": "Kasta"
                                 }
                               },
-                              "face": {"from": "font", "family": "sans", "size": 4.6, "weight": 700},
+                              "face": {"from": "font", "family": "sans", "size": 4, "weight": 700},
                               "color": "$cream",
                               "align": "center",
                               "stroke": {"width": 0.8, "color": "#1c1110"}
@@ -761,7 +779,7 @@
                             "place": {"column": 2, "row": 2},
                             "justifySelf": "center",
                             "alignSelf": "center",
-                            "max": {"w": 16.5},
+                            "max": {"w": 12},
                             "visible": {"from": "data", "expr": "action == 1"}
                           }
                         }
@@ -785,7 +803,7 @@
                               "sv": "Lyft"
                             }
                           },
-                          "face": {"from": "font", "family": "sans", "size": 4.6, "weight": 700},
+                          "face": {"from": "font", "family": "sans", "size": 4, "weight": 700},
                           "color": "$cream",
                           "align": "center",
                           "stroke": {"width": 0.8, "color": "#1c1110"}
@@ -793,7 +811,7 @@
                         "place": {"column": 2, "row": 2},
                         "justifySelf": "center",
                         "alignSelf": "center",
-                        "max": {"w": 16.5},
+                        "max": {"w": 12},
                         "visible": {"from": "data", "expr": "action == 1"}
                       }
                     }
@@ -804,8 +822,8 @@
                 "kind": "element",
                 "id": "map-carried",
                 "element": {"type": "sprite", "file": {"from": "data", "name": "picked.picture"}},
-                "size": {"w": {"px": 12}, "h": {"px": 12}},
-                "margin": {"left": 1, "top": 1},
+                "size": {"w": {"px": 11}, "h": {"px": 11}},
+                "margin": {"left": 1, "top": 0},
                 "place": {"column": 1, "row": 1},
                 "visible": {"from": "data", "expr": "carrying == 1 and focused == 1"}
               }
@@ -838,7 +856,8 @@
             "states": [{"if": "side == 1 and carrying == 0", "opacity": 0.5}]
           }
         },
-        "$comment": "The buttons of the controller in use, as on the play screen. A blue ring: the one the thing under the cursor is on."
+        "$comment": "The buttons of the controller in use, as on the play screen. A blue ring: the one the thing under the cursor is on.",
+        "scale": 1.22
       }
     },
     "button-mark": {
@@ -1845,21 +1864,26 @@
         "element": {
           "type": "controls",
           "box": 16,
-          "step": {"from": "data", "expr": "keys == 1 ? 16 : 13.3"},
-          "gap": {"from": "data", "expr": "keys == 1 ? 17 : 6.5"},
-          "rowGap": 1,
+          "roomy": true,
+          "step": {"from": "data", "expr": "keys == 1 ? 15 : 14.5"},
+          "rowStep": {"from": "data", "expr": "keys == 1 ? 21.2 : 14.5"},
+          "dpadStep": 16.5,
+          "gap": 11.5,
+          "rowGap": 3.5,
+          "roomWidth": 150,
+          "roomHeight": 165,
           "dpadGround": {
             "kind": "element",
             "id": "control-cross",
             "element": {"type": "glyph", "position": "DPAD", "live": true},
-            "size": {"w": {"pct": 90}, "h": {"pct": 90}},
+            "size": {"w": {"pct": 57}, "h": {"pct": 57}},
             "justifySelf": "center",
             "alignSelf": "center",
             "place": {"column": 1, "row": 1},
             "style": {
               "shadow": [
-                {"x": 0, "y": 0, "blur": 0.6, "color": "#000000", "opacity": 0.9},
-                {"x": 0, "y": 0.5, "blur": 1, "color": "#000000", "opacity": 0.45}
+                {"x": 0, "y": 0, "blur": 0.6, "color": "#000000", "opacity": 0.55},
+                {"x": 0, "y": 0.8, "blur": 1.5, "color": "#000000", "opacity": 0.65}
               ]
             }
           },
@@ -1875,10 +1899,20 @@
               {
                 "kind": "element",
                 "id": "control-letter",
-                "$comment": "The picture of the button, as the controller in use has it. A quarter of its width is empty rim, so it is larger than its place.",
+                "$comment": "The picture of the button, as the controller in use has it. Most pictures have an empty rim, so they are larger than their place.",
                 "element": {"type": "glyph", "slot": {"from": "data", "expr": "slot"}},
-                "size": {"w": {"px": 21.333}, "h": {"px": 21.333}},
-                "margin": {"left": -2.667, "top": -2.667},
+                "style": {
+                  "shadow": [
+                    {"x": 0, "y": 0, "blur": 0.6, "color": "#000000", "opacity": 0.55},
+                    {"x": 0, "y": 0.8, "blur": 1.5, "color": "#000000", "opacity": 0.65}
+                  ]
+                },
+                "size": {
+                  "w": {"px": {"from": "data", "expr": "16 / fill"}},
+                  "h": {"px": {"from": "data", "expr": "16 / fill"}}
+                },
+                "justifySelf": "center",
+                "alignSelf": "center",
                 "place": {"column": 1, "row": 1},
                 "visible": {"from": "data", "expr": "dpad == 0 or keys == 1"},
                 "states": [{"if": "filled == 0", "opacity": 0.7}]
@@ -1892,7 +1926,7 @@
                   {
                     "px": {
                       "from": "data",
-                      "expr": "5.889 + (1 - action) * (keys == 1 ? 0 : x * (dpad == 1 ? 1.5 : 9.2))"
+                      "expr": "5.889 + (keys == 1 or dpad == 1 ? 0 : x * (action == 1 ? 4 : 9.2))"
                     }
                   },
                   {"px": 14.222}
@@ -1901,7 +1935,7 @@
                   {
                     "px": {
                       "from": "data",
-                      "expr": "5.889 + (action == 1 ? (y < 0 ? -7.6 : 7.6) : keys == 1 ? (y > 0 ? 8.2 : -8.2) : dpad == 1 ? y * 1.5 : x == 0 and y == 0 ? -10 : y * 9.6)"
+                      "expr": "5.889 + (dpad == 1 ? 0 : action == 1 ? (keys == 0 and y > 0 ? 8 : -8) : keys == 1 ? -10 : x == 0 and y == 0 ? -12 : y * 9.6)"
                     }
                   },
                   {"px": 14.222}
@@ -1936,7 +1970,7 @@
                     "alignSelf": "end",
                     "visible": {
                       "from": "data",
-                      "expr": "has_amount == 1 and filled == 1 and not (y <= 0 and (keys == 1 or x == 0 and dpad == 0))"
+                      "expr": "has_amount == 1 and filled == 1 and not (keys == 1 or x == 0 and dpad == 0)"
                     }
                   },
                   {
@@ -1953,10 +1987,10 @@
                     "place": {"column": 2, "row": 2},
                     "justifySelf": "end",
                     "alignSelf": "end",
-                    "margin": {"right": -4.2, "bottom": -0.6},
+                    "margin": {"right": -2.2, "bottom": -0.8},
                     "visible": {
                       "from": "data",
-                      "expr": "has_amount == 1 and filled == 1 and y <= 0 and (keys == 1 or x == 0 and dpad == 0)"
+                      "expr": "has_amount == 1 and filled == 1 and (keys == 1 or x == 0 and dpad == 0)"
                     }
                   },
                   {
@@ -2245,7 +2279,7 @@
         "kind": "element",
         "id": "buttons",
         "element": {"type": "part", "name": "live-buttons"},
-        "margin": {"top": 11.5, "right": 9},
+        "margin": {"top": 13.5, "right": 11},
         "place": {"column": 3, "row": 1},
         "justifySelf": "end",
         "visible": {"from": "data", "expr": "streamer == 0"}
