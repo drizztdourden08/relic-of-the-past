@@ -1,10 +1,10 @@
 /* @layer shared-run @kind types */
-import type { RunBuild, RunMark, RunRecord } from '../record/run-record.type';
+import type { RunBuild, RunMark, RunRecord, RunSlot } from '../record/run-record.type';
 
 type CountedEvent = 'death' | 'save-quit' | 'reset' | 'state-saved';
 
 type RunEvent =
-  | { kind: 'file-entered'; at: number }
+  | { kind: 'file-entered'; at: number; slot?: RunSlot }
   | { kind: 'resumed'; at: number }
   | { kind: 'closed'; at: number }
   | { kind: 'state-loaded'; at: number; splits: readonly string[] }
@@ -14,6 +14,7 @@ type RunEvent =
   | { kind: 'build'; build: RunBuild; at: number }
   | { kind: 'finished'; at: number }
   | { kind: 'given-up'; at: number }
+  | { kind: 'new-file'; at: number }
   | { kind: 'frames'; frames: number }
   | { kind: CountedEvent };
 

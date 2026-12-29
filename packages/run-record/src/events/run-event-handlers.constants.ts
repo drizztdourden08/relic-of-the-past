@@ -9,6 +9,7 @@ import { enterFile } from './enter-file';
 import { finishRun } from './finish-run';
 import { giveUpRun } from './give-up-run';
 import { loadState } from './load-state';
+import { newFile } from './new-file';
 import { resumeRun } from './resume-run';
 import { saveGame } from './save-game';
 import { takeSplit } from './take-split';
@@ -24,6 +25,7 @@ const RUN_EVENT_HANDLERS: RunEventHandlers = {
   build: addBuild,
   finished: finishRun,
   'given-up': giveUpRun,
+  'new-file': newFile,
   frames: addFrames,
   death: addCount,
   'save-quit': addCount,

@@ -1,4 +1,5 @@
 /* @layer bridge-wasm @kind logic */
+import { logSeedSecret } from '@app/game/race/log-seed-secret';
 import type { ScriptedGrantSurface } from '@rotp/randomizer';
 import { log } from '../../log-bus';
 import { isArmableOverrideId } from '@rotp/randomizer';
@@ -29,7 +30,7 @@ const setScriptedGrantOverride = (target: ScriptedGrantSurface, newItem: number,
     reassertGateWord3();
   }
   armCall({ mod, target, newItem, messageId, fireId });
-  log.randomizer(`[Randomizer] Scripted grant override set: ${target.surface} `
+  logSeedSecret(`[Randomizer] Scripted grant override set: ${target.surface} `
     + `-> 0x${newItem.toString(16)} (msg ${messageId})`);
 };
 

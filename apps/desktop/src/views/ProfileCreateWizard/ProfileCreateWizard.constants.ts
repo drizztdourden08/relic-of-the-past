@@ -6,12 +6,14 @@ import type { ProfilePresetId } from '@app/views/DataManager/sub-components/prof
 const STEP_IDS = {
   profile: 'profile',
   timer: 'timer',
+  race: 'race',
   review: 'review',
 } as const;
 
 const stepLabels = (t: I18n['t']) => ({
   profile: t('wizards:profile.steps.profile'),
   timer: t('wizards:profile.steps.timer'),
+  race: t('race:wizard.step.rules'),
   review: t('wizards:profile.steps.review'),
 }) as const;
 

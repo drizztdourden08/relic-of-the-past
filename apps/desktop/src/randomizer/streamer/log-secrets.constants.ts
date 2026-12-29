@@ -21,4 +21,6 @@ const LOG_SECRET_PATTERNS: readonly RegExp[] = [
   /\b(?:localhost|(?:\d{1,3}\.){3}\d{1,3}|(?:[a-z0-9-]+\.)+[a-z]{2,}):\d{2,5}\b/gi,
 ];
 
-export { LOG_SECRET_PATTERNS, MIN_SECRET_LENGTH };
+const SPHERE_COUNT = /, \d+ spheres/;
+
+export { LOG_SECRET_PATTERNS, MIN_SECRET_LENGTH, SPHERE_COUNT };

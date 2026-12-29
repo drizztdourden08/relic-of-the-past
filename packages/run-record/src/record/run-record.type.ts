@@ -1,7 +1,7 @@
 /* @layer shared-run @kind types */
 type RunStatus = 'running' | 'break' | 'finished' | 'given-up';
 
-type RunMark = 'states' | 'turbo' | 'cheats' | 'dev-tools' | 'save-edited' | 'started-late' | 'copied' | 'crash';
+type RunMark = 'states' | 'turbo' | 'cheats' | 'dev-tools' | 'save-edited' | 'started-late' | 'copied' | 'crash' | 'rules-changed';
 
 type RunEventId = string;
 
@@ -34,6 +34,12 @@ interface RunSeed {
   placement: string | null;
 }
 
+interface RunRace {
+  name: string;
+  code: string;
+  pauseStops: boolean;
+}
+
 interface RunSetup {
   app: string;
   core: string;
@@ -43,6 +49,7 @@ interface RunSetup {
   seed: RunSeed | null;
   splits: readonly SplitDef[];
   rules: RunRules;
+  race?: RunRace;
 }
 
 interface RunBuild {
@@ -52,7 +59,7 @@ interface RunBuild {
 }
 
 interface RunLogEntry {
-  kind: 'split' | 'splits-matched' | 'mark' | 'build' | 'finish';
+  kind: 'split' | 'splits-matched' | 'mark' | 'build' | 'finish' | 'forfeit';
   detail: string;
   realMs: number;
   frames: number;
@@ -104,6 +111,6 @@ interface StateStampRun {
 }
 
 export type {
-  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot, RunStatus,
-  SplitDef, SplitTime, StateStampRun,
+  OpenRunInput, RunBuild, RunCounts, RunEventId, RunLogEntry, RunMark, RunRace, RunRecord, RunRules, RunSeed, RunSetup, RunSitting, RunSlot,
+  RunStatus, SplitDef, SplitTime, StateStampRun,
 };
