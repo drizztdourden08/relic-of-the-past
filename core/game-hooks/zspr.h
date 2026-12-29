@@ -24,4 +24,7 @@ typedef struct ZsprSheet {
 // Reads |data|, checking every offset. False when it is no well-formed ZSPR player sheet.
 bool Zspr_Parse(const uint8 *data, size_t len, ZsprSheet *out);
 
+// The game's own player tiles, also while a custom sheet stands in their place (player_sprite.c).
+const uint8 *PlayerSprite_StockTiles(void);
+
 #endif  // GAME_HOOKS_ZSPR_H
