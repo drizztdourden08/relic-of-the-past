@@ -8,6 +8,8 @@ const TILES_AT = 24;
 const ENTRY_BYTES = 5;
 const MAX_ENTRIES = 12;
 const TILE_STEP = 0x20;
+const LARGE_BIT = 1;
+const NINTH_BIT = 2;
 
 const POSE_FLAG = { drawn: 1, indoors: 2, firm: 4, busy: 8, swapped: 16, inFront: 32, bareGear: 64 } as const;
 
@@ -22,5 +24,6 @@ const TILE_RANGES: readonly TileRange[] = [
 ];
 
 export {
-  ENTRIES_AT, ENTRY_BYTES, MAX_ENTRIES, POSE_BLOCK_BYTES, POSE_FLAG, POSE_LIMIT, POSE_VERSION, TILE_RANGES, TILE_STEP, TILES_AT,
+  ENTRIES_AT, ENTRY_BYTES, LARGE_BIT, MAX_ENTRIES, NINTH_BIT, POSE_BLOCK_BYTES, POSE_FLAG, POSE_LIMIT, POSE_VERSION, TILE_RANGES,
+  TILE_STEP, TILES_AT,
 };

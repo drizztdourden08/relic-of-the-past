@@ -9,14 +9,14 @@ import { deliveryQueue } from '../delivery-queue';
 import { countRunReset, stopRunClock } from '../run';
 import { endSession } from '../session-tracker';
 import { stopSramSync } from '../sram-sync';
-import { stopLocalTogether } from '../together';
+import { localTogether } from '../together';
 import { destroyTrackerBridge } from '../tracker';
 import { stopUIBridge } from '../ui-bridge';
 import { rotpCore } from './rotp-core';
 import { saveBeforeQuit } from './save-before-quit';
 
 const stopSessionServices = (): void => {
-  stopLocalTogether();
+  localTogether.stop();
   stopAutoSave();
   stopSramSync();
   followItems(null);

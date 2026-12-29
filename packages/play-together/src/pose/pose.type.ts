@@ -14,7 +14,6 @@ interface Gear {
   gloves: number;
 }
 
-/** One finished drawing of a player and where it stands, as the core packs it (core/game-hooks/other_players.h). */
 interface Pose {
   flags: number;
   module: number;

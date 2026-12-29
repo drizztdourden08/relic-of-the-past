@@ -1,6 +1,6 @@
 /* @layer shared-together @kind logic */
 import { writePose } from '../pose/write-pose';
-import { hashToBytes } from './hash-bytes';
+import { hashToBytes } from './hash-to-bytes';
 import { MAX_NAME_BYTES, MESSAGE_CODE, MESSAGE_VERSION, POSE_HEAD_BYTES } from './message.constants';
 import type { Message, PoseMessage } from './message.type';
 import { trimName } from './trim-name';

@@ -4,18 +4,24 @@ import { startupFlag } from '@app/launch-flags/startup-flag';
 import { openLocalChannel } from './open-local-channel';
 import { startTogether } from './start-together';
 
-let stop: (() => void) | null = null;
+const createLocalTogether = () => {
+  let leave: (() => void) | null = null;
 
-const stopLocalTogether = (): void => {
-  stop?.();
-  stop = null;
+  const stop = (): void => {
+    leave?.();
+    leave = null;
+  };
+
+  const start = (): void => {
+    const name = startupFlag('play-together');
+    if (!import.meta.env.DEV || typeof name !== 'string') return;
+    stop();
+    leave = startTogether(openLocalChannel(portFor('together')), name);
+  };
+
+  return { start, stop };
 };
 
-const startLocalTogether = (): void => {
-  const name = startupFlag('play-together');
-  if (!import.meta.env.DEV || typeof name !== 'string') return;
-  stopLocalTogether();
-  stop = startTogether(openLocalChannel(portFor('together')), name);
-};
+const localTogether = createLocalTogether();
 
-export { startLocalTogether, stopLocalTogether };
+export { localTogether };

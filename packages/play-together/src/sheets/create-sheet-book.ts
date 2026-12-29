@@ -1,9 +1,7 @@
 /* @layer shared-together @kind logic */
 import { sheetHash } from './sheet-hash';
+import { ASK_AGAIN_MS, MAX_SHEETS } from './sheets.constants';
 import type { SheetBook } from './sheets.type';
-
-const MAX_SHEETS = 32;
-const ASK_AGAIN_MS = 4000;
 
 const createSheetBook = (): SheetBook => {
   const sheets = new Map<string, Uint8Array<ArrayBuffer>>();

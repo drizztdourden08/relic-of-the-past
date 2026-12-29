@@ -1,5 +1,5 @@
 /* @layer shared-together @kind logic */
-import { ENTRIES_AT, ENTRY_BYTES, POSE_VERSION, TILES_AT } from './pose.constants';
+import { ENTRIES_AT, ENTRY_BYTES, LARGE_BIT, NINTH_BIT, POSE_VERSION, TILES_AT } from './pose.constants';
 import type { Pose } from './pose.type';
 
 const writePose = (pose: Pose): Uint8Array<ArrayBuffer> => {
@@ -11,7 +11,7 @@ const writePose = (pose: Pose): Uint8Array<ArrayBuffer> => {
   bytes.set([pose.floor, pose.facing, gear.sword, gear.shield, gear.outfit, gear.gloves, entries.length, pose.palace], 16);
   tiles.forEach((tile, i) => view.setUint16(TILES_AT + i * 2, tile, true));
   entries.forEach(({ dx, dy, tile, attr, large }, i) => {
-    bytes.set([dx, dy, tile, attr, (large ? 1 : 0) | (dy < 0 ? 2 : 0)], ENTRIES_AT + i * ENTRY_BYTES);
+    bytes.set([dx, dy, tile, attr, (large ? LARGE_BIT : 0) | (dy < 0 ? NINTH_BIT : 0)], ENTRIES_AT + i * ENTRY_BYTES);
   });
   return bytes;
 };

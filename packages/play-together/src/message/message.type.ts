@@ -1,7 +1,6 @@
 /* @layer shared-together @kind types */
 import type { Pose } from '../pose/pose.type';
 
-/** How a player looks and stands. |at| is the sender's own clock, |seq| counts its poses. */
 interface PoseMessage {
   kind: 'pose';
   seq: number;
@@ -9,7 +8,6 @@ interface PoseMessage {
   pose: Pose;
 }
 
-/** Who a player is; |sheet| names the sheet they wear, null for the game's own. */
 interface HelloMessage {
   kind: 'hello';
   name: string;

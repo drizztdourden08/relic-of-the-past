@@ -2,13 +2,18 @@
 import type { OtherPlayer } from '@rotp/play-together';
 import type { NameSpot } from './name-spots.type';
 
-const spots = new Map<string, NameSpot>();
+const createNameSpots = () => {
+  const spots = new Map<string, NameSpot>();
 
-const setNameSpots = (players: readonly OtherPlayer[]): void => {
-  spots.clear();
-  for (const { id, pose } of players) spots.set(id, { x: pose.x, y: pose.y });
+  return {
+    keep: (players: readonly OtherPlayer[]): void => {
+      spots.clear();
+      for (const { id, pose } of players) spots.set(id, { x: pose.x, y: pose.y });
+    },
+    find: (id: string): NameSpot | undefined => spots.get(id),
+  };
 };
 
-const nameSpot = (id: string): NameSpot | undefined => spots.get(id);
+const nameSpots = createNameSpots();
 
-export { nameSpot, setNameSpots };
+export { nameSpots };

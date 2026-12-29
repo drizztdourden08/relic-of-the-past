@@ -5,7 +5,7 @@ import type { Channel, OtherPlayer } from '@rotp/play-together';
 import { usePlayerNamesStore } from '@app/stores/player-names-store';
 import { createPicture } from './create-picture';
 import { isSharedRoom } from './is-shared-room';
-import { setNameSpots } from './name-spots';
+import { nameSpots } from './name-spots';
 import { readWornSheet } from './read-worn-sheet';
 
 const publishNames = (players: readonly OtherPlayer[]): void => {
@@ -23,7 +23,7 @@ const startTogether = (channel: Channel, name: string): (() => void) => {
 
   const show = (players: readonly OtherPlayer[]): void => {
     draw(players);
-    setNameSpots(players);
+    nameSpots.keep(players);
     publishNames(players);
   };
   const loop = (): void => {

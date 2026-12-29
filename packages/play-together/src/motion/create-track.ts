@@ -5,11 +5,12 @@ import { isScrolling } from '../place/is-scrolling';
 import { POSE_FLAG } from '../pose/pose.constants';
 import type { Pose } from '../pose/pose.type';
 import { createClock } from './create-clock';
-import { missAt, missOf, NO_MISS } from './fade-miss';
-import { BUFFER_MS, KEEP_SNAPSHOTS, LOADING_MS, RESTART_MS, SILENT_MS } from './motion.constants';
+import { missAt } from './miss-at';
+import { missOf } from './miss-of';
+import { BUFFER_MS, KEEP_SNAPSHOTS, LOADING_MS, NO_MISS, RESTART_MS, SILENT_MS } from './motion.constants';
 import type { Snapshot, Spot, Track, TrackView } from './motion.type';
 import { placeAt } from './place-at';
-import { onWorld } from './signed-gap';
+import { onWorld } from './on-world';
 
 const isSettled = (pose: Pose): boolean => (pose.flags & (POSE_FLAG.firm | POSE_FLAG.busy)) !== 0 || isScrolling(pose);
 

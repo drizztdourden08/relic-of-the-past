@@ -9,7 +9,6 @@ interface Member {
 }
 
 interface Roster {
-  /** The member, taken in when there is room. Null when seven others are here already. */
   meet: (id: string) => Member | null;
   drop: (id: string) => void;
   members: () => readonly (readonly [string, Member])[];

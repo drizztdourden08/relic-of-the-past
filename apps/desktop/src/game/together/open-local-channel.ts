@@ -1,8 +1,6 @@
 /* @layer bridge-wasm @kind logic */
 import type { Channel, ChannelEvents } from '@rotp/play-together';
-
-const NOTE = { message: 0, joined: 1, left: 2 } as const;
-const TO_ALL = 0xff;
+import { NOTE, TO_ALL } from './open-local-channel.constants';
 
 const openLocalChannel = (port: number): Channel => {
   const socket = new WebSocket(`ws://127.0.0.1:${port}`);

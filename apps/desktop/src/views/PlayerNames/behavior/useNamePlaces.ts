@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import { viewOrigin } from '@rotp/game-core';
 import { wasmGetViewportInfo } from '@app/game';
-import { nameSpot } from '@app/game/together';
+import { nameSpots } from '@app/game/together';
 import { BODY_MIDDLE_PX, HEAD_ABOVE_PX } from '../PlayerNames.constants';
 import type { PlayerNamesProps } from '../PlayerNames.type';
 
@@ -16,7 +16,7 @@ const useNamePlaces = ({ width, height }: PlayerNamesProps, count: number): RefO
     const place = (): void => {
       const vp = wasmGetViewportInfo();
       for (const tag of layerRef.current?.querySelectorAll<HTMLElement>('[data-player]') ?? []) {
-        const spot = nameSpot(tag.dataset.player ?? '');
+        const spot = nameSpots.find(tag.dataset.player ?? '');
         tag.hidden = vp === null || spot === undefined;
         if (vp === null || spot === undefined) continue;
         const { viewLeft, viewTop } = viewOrigin(vp);
