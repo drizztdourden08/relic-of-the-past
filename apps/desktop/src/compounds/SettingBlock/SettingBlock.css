@@ -63,6 +63,13 @@
   overflow-x: auto;
 }
 
+.setting-block__tick-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
 .setting-block__range {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, max-content);

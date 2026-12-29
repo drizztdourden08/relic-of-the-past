@@ -495,5 +495,6 @@
   "lobby.seats-free": "{free} posti liberi su {total}",
   "settings-sections.label.grove-games": "Giochi nella radura",
   "option-tabs.presets": "Preset",
-  "option-tabs.preset-start": "I valori di partenza di questa parte."
+  "option-tabs.preset-start": "I valori di partenza di questa parte.",
+  "option-tabs.tricks": "Trucchi"
 }

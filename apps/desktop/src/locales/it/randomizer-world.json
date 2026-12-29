@@ -595,5 +595,22 @@
   "block.tellers.preset.expensive.help": "Tutti e quattro gli aiuti, cari e senza cure.",
   "block.tellers.preset.ways": "Solo vie",
   "block.tellers.preset.ways.help": "Solo la via per un oggetto, cinque volte nel seed.",
-  "block.tellers.preview": "{place}: {count, plural, =0 {non vende niente.} other {{help}.}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {non vende niente.} other {{help}.}}",
+  "block.tricks": "Trucchi",
+  "block.tricks.help": "Il seed può chiederti questi trucchi. Ogni luogo è stato giocato in questo gioco e funziona.",
+  "block.tricks.small": "Piccoli trucchi",
+  "block.tricks.small.help": "Attraversa una fossa in aria con gli stivali o una bomba.",
+  "block.tricks.overworld": "Attraverso le scogliere",
+  "block.tricks.overworld.help": "Scatta contro una scogliera all'aperto ed esci su una sporgenza.",
+  "block.tricks.which": "Possono essere richiesti",
+  "block.tricks.preset.small": "Piccoli trucchi",
+  "block.tricks.preset.small.help": "Solo attraversare fosse con gli stivali o una bomba.",
+  "block.tricks.preset.all": "Tutti i trucchi",
+  "block.tricks.preset.all.help": "Il seed può richiederli tutti.",
+  "block.tricks.preview.none": "Non serve nessun trucco.",
+  "block.tricks.preview.trick": "{trick}: {places}.",
+  "block.tricks.preview.off": "Resta disattivato con questo seed, perché toglie un trucco: {fixes}.",
+  "block.tricks.preview.on": "Attivato con questo seed, perché un trucco ne ha bisogno: {switches}.",
+  "block.tricks.preview.safe": "Originale sicura non è possibile con i trucchi, quindi è disattivata per questo seed.",
+  "block.tricks.problem.none": "Seleziona almeno un trucco o disattiva il gruppo."
 }

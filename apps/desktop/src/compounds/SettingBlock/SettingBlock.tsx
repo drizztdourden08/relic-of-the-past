@@ -28,7 +28,7 @@ const SettingBlock = (props: SettingBlockProps) => {
         {problem !== null && <Text className="setting-block__line" tone="danger">{text(problem)}</Text>}
       </Box>
       <Disclosure size="sm" summary={t('compounds:setting-block.details')} defaultOpen={places.length <= OPEN_PLACE_LIMIT}>
-        <PlaceFields block={block} setting={setting} onChange={onChange} />
+        {places.length > 0 && <PlaceFields block={block} setting={setting} onChange={onChange} />}
         {common !== undefined && (
           <FieldList
             fields={common}

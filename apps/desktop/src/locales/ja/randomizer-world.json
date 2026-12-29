@@ -595,5 +595,22 @@
   "block.tellers.preset.expensive.help": "4つの 助け。 高くて 回復なし。",
   "block.tellers.preset.ways": "道だけ",
   "block.tellers.preset.ways.help": "アイテムへの 道だけ。 シードで 5回。",
-  "block.tellers.preview": "{place}: {count, plural, =0 {なにも 売らない。} other {{help}。}}"
+  "block.tellers.preview": "{place}: {count, plural, =0 {なにも 売らない。} other {{help}。}}",
+  "block.tricks": "テクニック",
+  "block.tricks.help": "シードがこれらのテクニックを求めることがあります。どの場所もこのゲームで再生して確かめました。",
+  "block.tricks.small": "小さなテクニック",
+  "block.tricks.small.help": "ブーツや爆弾で穴の上を渡ります。",
+  "block.tricks.overworld": "崖抜け",
+  "block.tricks.overworld.help": "屋外の崖にダッシュで入り込み、岩棚に出ます。",
+  "block.tricks.which": "求められるもの",
+  "block.tricks.preset.small": "小さなテクニック",
+  "block.tricks.preset.small.help": "ブーツや爆弾で穴を渡るものだけ。",
+  "block.tricks.preset.all": "すべてのテクニック",
+  "block.tricks.preset.all.help": "シードがすべてを求めることがあります。",
+  "block.tricks.preview.none": "テクニックは必要ありません。",
+  "block.tricks.preview.trick": "{trick}：{places}。",
+  "block.tricks.preview.off": "テクニックが使えなくなるため、このシードではオフのままです：{fixes}。",
+  "block.tricks.preview.on": "テクニックに必要なため、このシードではオンになります：{switches}。",
+  "block.tricks.preview.safe": "オリジナルセーフはテクニックと同時に使えないため、このシードではオフになります。",
+  "block.tricks.problem.none": "テクニックを一つ以上選ぶか、グループをオフにしてください。"
 }

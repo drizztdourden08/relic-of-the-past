@@ -495,5 +495,6 @@
   "lobby.seats-free": "{free} av {total} platser lediga",
   "settings-sections.label.grove-games": "Spel i gläntan",
   "option-tabs.presets": "Förval",
-  "option-tabs.preset-start": "Startvärdena för den här delen."
+  "option-tabs.preset-start": "Startvärdena för den här delen.",
+  "option-tabs.tricks": "Trick"
 }

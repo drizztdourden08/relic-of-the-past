@@ -2,7 +2,7 @@
 import { useT } from '@drizztdourden08/brock-react';
 import { smallKeyDoorsOf } from '@rotp/game-data';
 import { Button } from '@drizztdourden08/tessera/primitives';
-import type { TrackerLogicTogglesProps } from '../ChecksTracker.type';
+import type { TrackerLogicTogglesProps } from './TrackerFilters.type';
 
 const TrackerLogicToggles = ({ filter, onFilterChange, run }: TrackerLogicTogglesProps) => {
   const t = useT();
