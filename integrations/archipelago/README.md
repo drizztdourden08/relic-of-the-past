@@ -33,6 +33,7 @@ The data folder, the manifest and the build output are generated and gitignored.
 | Which locations exist, the pool, locked spots, readings, seed values | the player file, `pre_rolled.world` |
 | Which items stay in the player's own world ("Own World" keys, maps and compasses) | the player file, `pre_rolled.world.localItems`; the package adds them to Archipelago's own local items |
 | Pond demands, shelf prices, capacity profile (for the client) | the player file, `pre_rolled` |
+| The rules of a race | the player file, `pre_rolled.race`, handed back unchanged in the slot data as `preRolled.race` |
 | The plan of the telepathic hints (spots, awkward places, hinted items, filler order) | the player file, `pre_rolled.hints`, only while `hints` is on |
 | The telepathic hints themselves, with the real placement | the package (`hints.py`), written after the fill into the slot data as `telepathic_hints` |
 
@@ -49,6 +50,16 @@ options with `--options <file.json|yaml>` (a flat `key: value` map), `--set key=
 (`--set` wins). An unknown key or a value its option does not take fails with the list of valid ones.
 For example: `node tooling/apworld/write-player-file.mjs --name RotP-B --out RotP-B.yaml --set death_link=true
 small_key_shuffle=own_world shop_item_slots=6`. It prints the written path.
+
+## A race in an Archipelago room
+
+A race profile that plays in an Archipelago room writes its rules into the player file as
+`pre_rolled.race`: `form` (`shared` for one world, `own-copy` for a room per player) and `text`, the
+race as `raceText` of `@rotp/run-record` writes it. In a shared world the file holds one document per
+player, each with its own slot name and the same rules. The package only passes the block on. The app
+of a participant reads it back from the slot data and locks the same settings. The server knows
+nothing about a race: the game follows its `!countdown`, reads `_read_race_mode` and the release and
+collect permissions to warn about them, and says the time in the room at the end.
 
 ## The JSON files
 

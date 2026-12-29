@@ -12,7 +12,7 @@ import type { PlayerFileInput } from '../player-file/player-file.type';
 const preRolledOf = (input: PlayerFileInput, options: RandomizerOptionsSnapshot): Record<string, unknown> | undefined => {
   if (input.seedText === undefined) return undefined;
   const sets = input.deliverable ?? {};
-  return { ...preRolledOfSnapshot(input.seedText, options, sets), deliverable: deliverableListsOf(sets) };
+  return { ...preRolledOfSnapshot(input.seedText, options, sets), deliverable: deliverableListsOf(sets), ...(input.race === undefined ? {} : { race: input.race }) };
 };
 
 const rotpPlayerFileOf = (input: PlayerFileInput): PlayerFile => {

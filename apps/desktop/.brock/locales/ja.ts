@@ -27,6 +27,7 @@ import app_ja_msu from '../../src/locales/ja/msu.json';
 import app_ja_nav_labels from '../../src/locales/ja/nav-labels.json';
 import app_ja_path from '../../src/locales/ja/path.json';
 import app_ja_profiles from '../../src/locales/ja/profiles.json';
+import app_ja_race_lobby from '../../src/locales/ja/race-lobby.json';
 import app_ja_race from '../../src/locales/ja/race.json';
 import app_ja_randomizer_rotp from '../../src/locales/ja/randomizer-rotp.json';
 import app_ja_randomizer_world from '../../src/locales/ja/randomizer-world.json';
@@ -126,6 +127,7 @@ const layers: readonly Layer[] = [
   { locale: 'ja', namespace: 'nav-labels', kind: 'app', messages: app_ja_nav_labels },
   { locale: 'ja', namespace: 'path', kind: 'app', messages: app_ja_path },
   { locale: 'ja', namespace: 'profiles', kind: 'app', messages: app_ja_profiles },
+  { locale: 'ja', namespace: 'race-lobby', kind: 'app', messages: app_ja_race_lobby },
   { locale: 'ja', namespace: 'race', kind: 'app', messages: app_ja_race },
   { locale: 'ja', namespace: 'randomizer-rotp', kind: 'app', messages: app_ja_randomizer_rotp },
   { locale: 'ja', namespace: 'randomizer-world', kind: 'app', messages: app_ja_randomizer_world },

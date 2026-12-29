@@ -11,6 +11,6 @@ export { DEATH_LINK_KEY } from '@drizztdourden08/brock-randomizer/archipelago';
 export type { PlayerFile, WorldExport } from '@drizztdourden08/brock-randomizer/archipelago';
 export { FOREIGN_ITEM_KEY, FOREIGN_ITEM_NAME, isForeignItem } from './foreign-item';
 export { parseSlotData } from './parse-slot-data';
-export type { ParsedSlotData, RotpSlotData } from './slot-data.type';
+export type { ParsedSlotData, RacePlayerBlock, RaceRoomForm, RotpSlotData } from './slot-data.type';
 export { snapshotOfPlainOptions } from './player-file';
 export type { PlayerFileInput } from './player-file';

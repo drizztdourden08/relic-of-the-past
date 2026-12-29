@@ -9,6 +9,7 @@ export { namesOfRecord } from './names-of-record';
 export { recordNameMatches } from './record-name-matches';
 export { screenLabel } from './screen-label';
 export { screenName } from './screen-name';
+export { sharedPlaceName } from './shared-place-name';
 export { slotItemName } from './slot-item-name';
 export { slotLocationText } from './slot-location-text';
 export { spriteName } from './sprite-name';

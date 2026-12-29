@@ -351,6 +351,10 @@ Wraps a store call into the answer `store:duplicate` gives: its data, or why not
 
 Resolves the pinned ffmpeg asset name against BtbN's `latest` release right before every install, since that release's bytes (and so its checksum) change whenever BtbN rebuilds it. BtbN prunes its dated releases, so `latest` is the one tag that never returns 404. The GitHub REST API returns the asset's own published sha256 digest alongside its size and download URL in one call, which the tools module checks before anything is unpacked. Nothing here computes or guesses a checksum: it relays what BtbN published for the exact bytes about to be fetched.
 
+## apps/desktop/electron/stream-views/priority/
+
+While a stream page is open, every process of the app runs one step above the normal priority, so OBS gets a steady picture beside a heavy game. The server reports about once a second while pages are open, and each report looks at all processes again: Chromium sets a renderer back when its window is covered, and new processes start at normal. The last page that closes, the switch and the end of the app bring back the old priority, never one below normal. On Linux only a user with that right may raise it; the first refusal is logged and ends the try until the next page opens. Other systems are left alone.
+
 ## apps/desktop/electron/tools/ffmpeg-tool.ts
 
 The ffmpeg tool definition: the `ffmpeg` and `ffprobe` binaries, one version folder, and a download only on Windows. Linux builds ship as `.tar.xz` on a platform that has a package manager, so Linux reads PATH and the hint names the package to install. A copy found on PATH is the user's own and is used as it is, with no checksum.

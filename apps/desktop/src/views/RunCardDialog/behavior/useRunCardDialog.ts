@@ -6,6 +6,7 @@ import { runBuilds, splitRows } from '@rotp/run-record';
 import type { RunRecord, SeedCardFacts } from '@rotp/run-record';
 import { useBuildsText } from '@app/build-code';
 import { splitLineOf } from '@app/game/split-text';
+import { useStreamerMode } from '@app/hooks/useStreamerMode';
 import { saveRunFile } from '@app/storage/run-files';
 import { runCardWords } from '../RunCardDialog.constants';
 import type { CardFace, CardNotice, RunCardDialogState } from '../RunCardDialog.type';
@@ -13,10 +14,12 @@ import { cardOf } from './card-of';
 import { copyCardPicture } from './copy-card-picture';
 import { copyCardText } from './copy-card-text';
 import { seedOfRun } from './seed-of-run';
+import { withoutSeed } from './without-seed';
 
 const useRunCardDialog = (run: RunRecord | null, given: SeedCardFacts | null): RunCardDialogState => {
   const t = useT();
   const text = useText();
+  const streaming = useStreamerMode();
   const [face, setFace] = useState<CardFace>('run');
   const [showSplits, setShowSplits] = useState(false);
   const [notice, setNotice] = useState<CardNotice>('none');
@@ -24,7 +27,10 @@ const useRunCardDialog = (run: RunRecord | null, given: SeedCardFacts | null): R
   const seed = useMemo(() => given ?? seedOfRun(run), [given, run]);
   const played = useMemo(() => (run === null ? [] : runBuilds(run)), [run]);
   const builds = useBuildsText(played);
-  const card = useMemo(() => cardOf({ run, seed, face, words, text, builds }), [run, seed, face, words, text, builds]);
+  const card = useMemo(() => {
+    const whole = cardOf({ run, seed, face, words, text, builds });
+    return streaming && whole !== null ? withoutSeed(whole, words) : whole;
+  }, [run, seed, face, words, text, builds, streaming]);
   const lines = useMemo(() => (run === null ? [] : splitRows(run, null).map((row) => splitLineOf(row, 'real', t))), [run, t]);
   const tell = useCallback((done: boolean) => setNotice(done ? 'copied' : 'failed'), []);
 

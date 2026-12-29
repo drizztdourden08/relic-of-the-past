@@ -1,5 +1,5 @@
 /* @layer renderer-components @kind types */
-import type { RaceMismatch } from '@rotp/run-record';
+import type { RaceMismatch, RaceSetup } from '@rotp/run-record';
 
 interface RaceReadyCardProps {
   name: string;
@@ -17,4 +17,11 @@ interface RaceCountdownCardProps {
   startsAt: number;
 }
 
-export type { RaceCountdownCardProps, RaceReadyCardProps };
+interface RaceWaitingProps {
+  race: RaceSetup;
+  code: string;
+  mismatch: readonly RaceMismatch[];
+  withOthers: boolean;
+}
+
+export type { RaceCountdownCardProps, RaceReadyCardProps, RaceWaitingProps };

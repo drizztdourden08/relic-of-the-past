@@ -1,5 +1,5 @@
 /* @layer bridge-wasm @kind constants */
-import { CUT_CONTENT_KEYS } from '@rotp/features';
+import { CUT_CONTENT_KEYS, ORIGINAL_QUIRK_KEYS, ORIGINAL_QUIRKS_MASTER } from '@rotp/features';
 import type { GameSettings } from '@rotp/features';
 
 const RAW_FEATURE_KEYS = [
@@ -12,6 +12,8 @@ const RAW_FEATURE_KEYS = [
   'jaFileSelectStyle', 'mapMemory',
   'langMenuScreens', 'langPauseWords', 'langMapLabels', 'langEndingCredits',
   ...CUT_CONTENT_KEYS,
+  ORIGINAL_QUIRKS_MASTER,
+  ...ORIGINAL_QUIRK_KEYS,
 ] as const satisfies readonly (keyof GameSettings)[];
 
 const WIDESCREEN_FIX_BUNDLE = 'WidescreenVisualFixes';

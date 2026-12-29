@@ -1,10 +1,10 @@
 /* @layer renderer-app @kind types */
-import type { SegmentOption } from '@drizztdourden08/tessera/primitives';
+import type { SettingsOption } from '@drizztdourden08/tessera/composites';
 
 interface AspectChoices {
-  options: SegmentOption[];
-  widePresets: SegmentOption[];
-  tallPresets?: SegmentOption[];
+  options: SettingsOption[];
+  widePresets: SettingsOption[];
+  tallPresets?: SettingsOption[];
 }
 
 interface RefreshAdvisory {

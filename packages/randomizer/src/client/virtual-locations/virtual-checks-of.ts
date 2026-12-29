@@ -4,6 +4,7 @@ import { KEY_DROP_LOCATIONS } from '../../world/scope-tables';
 import { checkIdOfLocation } from '../../world/location-record';
 import { locationDisplayName } from '../../world/display-names/location-display-name';
 import { getCheck } from '@rotp/game-data';
+import { pondFactsOf } from './pond-facts-of';
 import { virtualCheckIdOf } from './virtual-check-id-of';
 import { virtualChecksCache } from './virtual-checks-cache';
 import type { LocationKey } from '../../world/location-key';
@@ -36,6 +37,7 @@ const virtualChecksOf = (placement: Placement): CheckRecord[] => {
       name: locationDisplayName(location),
       vanillaItemIds: vanillaItemIdsOf(location),
       isGuaranteedReward: true,
+      ...pondFactsOf(location),
     });
   }
   virtualChecksCache.entry = { placement, records };

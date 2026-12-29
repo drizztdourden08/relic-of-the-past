@@ -115,5 +115,9 @@
   "controls.presetMessage": "Attribuer « {deviceName} » à ce profil et appliquer ses associations par défaut ? Cela écrasera toutes les assignations actuelles.",
   "controls.deleteMessage": "Supprimer « {profileName} » ? Cette action est irréversible.",
   "controls.inputConnected": "{name} est connectée.",
-  "controls.inputNotConnected": "{name} n'est pas connectée."
+  "controls.inputNotConnected": "{name} n'est pas connectée.",
+  "overlay.direction.up": "Haut",
+  "overlay.direction.right": "Droite",
+  "overlay.direction.down": "Bas",
+  "overlay.direction.left": "Gauche"
 }

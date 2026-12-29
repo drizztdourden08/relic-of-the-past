@@ -184,6 +184,20 @@ const sections: SectionDef[] = [
     ],
   },
   {
+    id: 'original-quirks',
+    title: msg('settings-gameplay:section.original-quirks.title'),
+    items: [
+      { key: 'japaneseBehaviour', label: msg('settings-gameplay:japanese-behaviour.label'), description: msg('settings-gameplay:japanese-behaviour.description'), keywords: 'japanese original first version 1.0 behaviour glitch speedrun quirks cartridge' },
+      { key: 'jaDashItems', label: msg('settings-gameplay:ja-dash-items.label'), description: msg('settings-gameplay:ja-dash-items.description'), keywords: 'item dash hook dash spinspeed super speed boots glitch japanese 1.0' },
+      { key: 'jaSwimAnyone', label: msg('settings-gameplay:ja-swim-anyone.label'), description: msg('settings-gameplay:ja-swim-anyone.description'), keywords: 'fake flippers swim deep water glitch japanese 1.0' },
+      { key: 'jaMirrorBlocks', label: msg('settings-gameplay:ja-mirror-blocks.label'), description: msg('settings-gameplay:ja-mirror-blocks.description'), keywords: 'mirror block erase push block glitch japanese 1.0' },
+      { key: 'jaSuperBunny', label: msg('settings-gameplay:ja-super-bunny.label'), description: msg('settings-gameplay:ja-super-bunny.description'), keywords: 'super bunny moon pearl entrance glitch japanese 1.0' },
+      { key: 'jaScreenEdges', label: msg('settings-gameplay:ja-screen-edges.label'), description: msg('settings-gameplay:ja-screen-edges.description'), keywords: 'mirror wrap screen wrap bottle adventure yba edge glitch japanese 1.0' },
+      { key: 'jaFallTouch', label: msg('settings-gameplay:ja-fall-touch.label'), description: msg('settings-gameplay:ja-fall-touch.description'), keywords: 'pit fall enemy touch mothula glitch japanese 1.0' },
+      { key: 'jaBombRecoil', label: msg('settings-gameplay:ja-bomb-recoil.label'), description: msg('settings-gameplay:ja-bomb-recoil.description'), keywords: 'bomb recoil blast direction glitch japanese 1.0' },
+    ],
+  },
+  {
     id: 'cheats',
     title: msg('settings-gameplay:section.cheats.title'),
     items: [

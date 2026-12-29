@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Sì: le righe oltre una porta con chiave aspettano le chiavi che la logica conta. No: ogni porta con piccola chiave risulta aperta",
   "tracker.panels.flat": "Nessun raggruppamento (elenco piatto)",
   "tracker.panels.remove": "Rimuovi raggruppamento {name}",
+  "tracker.place.count": "{done} di {total}",
   "tracker.search.active": "{count, plural, one {# filtro attivo} other {# filtri attivi}}",
   "tracker.search.filters": "Filtri e opzioni di vista",
   "tracker.search.label": "Cerca controlli",

@@ -13,7 +13,11 @@ Facts about `packages/features` that the code cannot say on its own. Each headin
 
 The registry lists every feature that departs from vanilla, one data file per settings group, joined in a fixed order by `features.constants.ts`. `FEATURES_BY_ID` indexes the joined list.
 
-The 42 split bug fix toggles come from `bundle-fixes.constants.ts`, written by `tooling/bundle-flags/gen-bundle-flags.mjs` from `tooling/bundle-flags/bundle-settings.json`, so they stay in step with the C gate sites.
+The split bug fix toggles come from `bundle-fixes.constants.ts`, written by `tooling/bundle-flags/gen-bundle-flags.mjs` from `tooling/bundle-flags/bundle-settings.json`, so they stay in step with the C gate sites.
+
+The behaviour of the first Japanese version travels apart from the feature words: `japaneseBehaviour` and the
+`ja*` switches of `original-quirks.constants.ts` become one mask (`buildOriginalQuirks`), sent with
+`WasmSetOriginalQuirks` and kept in one recorded WRAM byte (`core/game-hooks/original_quirks.h`).
 
 The rendering dependency chain is: extended rendering, then linear world tilemap, then ultrawide or tall. Camera lock needs extended rendering, and smooth transitions need camera lock.
 
@@ -178,7 +182,7 @@ This is the TS settings pipeline. The C side mirror that cannot be bypassed is `
 - `prefillFileName` names a new file Link with the naming strip parked on End. Non vanilla.
 - `allowDiving` lets B while swimming duck under for a moment, as the handheld port allows. Non vanilla. The extra dungeon forces it on, because its water room is built around it.
 - `miscBugFixes` and `gameChangingBugFixes` are bundle masters that enable all split fixes of the MiscBugFixes and GameChangingBugFixes origin unless overridden.
-- `bugFixToggles` holds per-fix overrides for the 42 split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
+- `bugFixToggles` holds per-fix overrides for the split bug fixes, keyed by feature id (see packages/features/src). Unset inherits the bundle master; an explicit true or false overrides it.
 - `archeryNeedsBow` lets the archery host refuse the fee when the shots it buys could not be fired.
 - A new profile starts with two fixes on, set in `CUT_CONTENT_DEFAULTS` of packages/game-core: `bugFixToggles.kholdstareShellPaletteRange` (the melting shell of the Ice Palace boss) and `bugFixToggles.mountainGraphics` (Death Mountain reached before the story allows it, or over its edge).
 - `wallmastersStayDefeated` stops the ceiling hands of a room once one is defeated, until the room is loaded again. Non vanilla, off by default.

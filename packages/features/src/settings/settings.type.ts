@@ -11,6 +11,7 @@ import type { GameplaySettings } from './gameplay-settings.type';
 import type { GeneralSettings } from './general-settings.type';
 import type { GraphicsSettings } from './graphics-settings.type';
 import type { HudSettings } from './hud-settings.type';
+import type { OriginalQuirkSettings } from './original-quirk-settings.type';
 import type { PathSettings } from './path-settings.type';
 
 interface GameSettings extends
@@ -21,6 +22,7 @@ interface GameSettings extends
   GraphicsSettings,
   GameplaySettings,
   CutContentSettings,
+  OriginalQuirkSettings,
   AudioSettings,
   DialogSettings,
   HudSettings,

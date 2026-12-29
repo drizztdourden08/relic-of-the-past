@@ -183,6 +183,7 @@
   "tracker.logic.small-keys-title": "Aan: rijen voorbij een sleuteldeur wachten op de sleutels die de logica telt. Uit: elke deur met kleine sleutel telt als open",
   "tracker.panels.flat": "Geen groepering (platte lijst)",
   "tracker.panels.remove": "Groepering {name} verwijderen",
+  "tracker.place.count": "{done} van {total}",
   "tracker.search.active": "{count, plural, one {# filter actief} other {# filters actief}}",
   "tracker.search.filters": "Filters en weergaveopties",
   "tracker.search.label": "Checks zoeken",

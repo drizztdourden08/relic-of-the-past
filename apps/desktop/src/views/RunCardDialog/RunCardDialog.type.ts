@@ -33,6 +33,7 @@ interface RunCardWords {
   rom: string;
   build: string;
   runCode: string;
+  raceEnded: string;
   raceHeadings: Partial<Record<RunStatus, string>>;
   raceCode: string;
   raceRules: string;
@@ -80,4 +81,6 @@ interface RunCardActionsProps {
   canSave: boolean;
 }
 
-export type { CardFace, CardNotice, CardSource, RunCardActionsProps, RunCardDialogProps, RunCardDialogState, RunCardWords, SeedOptionValues, TextOf };
+type SeedLabels = Pick<RunCardWords, 'seed' | 'seedCode'>;
+
+export type { CardFace, CardNotice, CardSource, RunCardActionsProps, RunCardDialogProps, RunCardDialogState, RunCardWords, SeedLabels, SeedOptionValues, TextOf };
