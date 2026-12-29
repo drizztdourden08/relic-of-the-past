@@ -2,13 +2,12 @@
 import { FACT } from '../block/race-block.constants';
 import type { ArchipeliaWorldFile, WorldPlay } from './world.type';
 
-const WORLD_FILE = 'archipelia.world.json';
-
 const WORLD_FORMAT = 1;
 
 const RACE_PLAY: WorldPlay = {
   play: 'race',
-  rooms: ['self'],
+  rooms: ['self', 'archipelago'],
+  forms: ['own-copy', 'shared'],
   finish: { label: 'Triforce Room', description: 'The race ends when the picture begins to fade before the Triforce Room.' },
   reports: [
     { index: 0, label: 'Checks', kind: 'count' },
@@ -24,4 +23,4 @@ const WORLD_FACTS: ArchipeliaWorldFile['facts'] = [
 
 const RULES_LABEL = 'Race rules';
 
-export { RACE_PLAY, RULES_LABEL, WORLD_FACTS, WORLD_FILE, WORLD_FORMAT };
+export { RACE_PLAY, RULES_LABEL, WORLD_FACTS, WORLD_FORMAT };
