@@ -2,11 +2,11 @@
 # Light and shadows
 
 > [!WARNING]
-> **In work.** Twenty-five areas are finished: Hyrule Castle, Link's house and the areas west and south of it, Kakariko with the maze and the houses
+> **In work.** Thirty-three areas are finished: Hyrule Castle, Link's house and the areas west and south of it, Kakariko with the maze and the houses
 > south of it, the fortune teller, the Lost Woods and their outskirts, the woodcutters, the foot of Death Mountain, the pond beside it, the smithy,
 > the woods west of the castle, the Haunted Grove and the terrace below it, the Sanctuary, the graveyard, the river bend, the witch's hut, the bridge
-> east of the castle, the mounds, the bridge to the eastern ruins and the ridge beside it. Every other area looks as it always did, with the setting
-> on or off.
+> east of the castle, the mounds, the bridge to the eastern ruins, the ridge beside it, Lake Hylia, the great swamp and its watergate, the ridge below the Zoras,
+> the eastern dead end, the Octoroks' shore and the ice cave. Every other area looks as it always did, with the setting on or off.
 
 The setting **Light and shadows** (Graphics, Enhancements) puts light on the picture of the game. The art stays the original: every pixel comes from your
 own game, and the light lies over it.
