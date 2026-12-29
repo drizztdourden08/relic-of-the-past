@@ -1224,6 +1224,7 @@ void Sprite_Get16BitCoords(int k) {  // 8684c1
 void Sprite_ExecuteSingle(int k) {  // 8684e2
   if (GbaAlttp_RiddleCatch(k))
     return;
+  GameHook_SpriteStaysOut(k);
   uint8 st = sprite_state[k];
   if (st != 0)
     Sprite_TimersAndOam(k);
@@ -2674,7 +2675,7 @@ bool Sprite_CheckDamageToLink_ignore_layer(int k) {  // 86f15c
   if (sign8(sprite_flags2[k]))
     return carry;
 
-  if (!carry || link_auxiliary_state)
+  if (!carry || link_auxiliary_state || GameHook_TouchIsHarmless())
     return false;
 
   if (link_is_bunny_mirror || sign8(link_state_bits) || !(sprite_flags5[k] & 0x20) || !link_shield_type)
@@ -2845,7 +2846,7 @@ void Sprite_AttemptDamageToLinkPlusRecoil(int k) {  // 86f3db
   // through the check above, so a diving player has to be refused here as well. This is the path
   // that carries the shove: it sets the recoil before the damage, so a sprite that could not hurt
   // the player could still throw them across the room.
-  if (countdown_for_blink | link_disable_sprite_damage | Sprite_BandSuppressed(k) || g_ram[kRam_DiveTimer])
+  if (countdown_for_blink | link_disable_sprite_damage | Sprite_BandSuppressed(k) || g_ram[kRam_DiveTimer] || GameHook_TouchIsHarmless())
     return;
   link_incapacitated_timer = 19;
   Sprite_ApplyRecoilToLink(k, 24);

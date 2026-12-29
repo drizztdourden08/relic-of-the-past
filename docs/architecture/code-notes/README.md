@@ -24,6 +24,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [packages/msu](packages-msu.md) | 39 |
 | [packages/navigation](packages-navigation.md) | 167 |
 | [packages/packs](packages-packs.md) | 14 |
+| [packages/play-modes](packages-play-modes.md) | 6 |
 | [packages/randomizer](packages-randomizer.md) | 405 |
 | [packages/roms](packages-roms.md) | 7 |
 | [packages/run-record](packages-run-record.md) | 5 |
