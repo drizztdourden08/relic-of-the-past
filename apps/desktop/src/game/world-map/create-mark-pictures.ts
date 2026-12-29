@@ -2,8 +2,9 @@
 import type { MarkPicture, WorldMark, WorldMarkPictures } from '@app/compounds/HudWorldMap/HudWorldMap.type';
 import type { SignPicture, WorldSigns } from '@rotp/game-core';
 import { drawPointer } from './draw-pointer';
-import { markSign, numberSign } from './mark-sign';
+import { markSign } from './mark-sign';
 import { NUMBER_SHIFT, SHEET_SIZE } from './mark-pictures.constants';
+import { numberSign } from './number-sign';
 
 const putSign = (ctx: OffscreenCanvasRenderingContext2D, { size, colours }: SignPicture, shift: number): void => {
   const stamp = new OffscreenCanvas(size, size);

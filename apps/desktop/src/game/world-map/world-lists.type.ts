@@ -9,15 +9,22 @@ interface WorldPlaceName {
   y: number;
 }
 
-interface WorldLists {
-  side: WorldMapSide;
-  marks: readonly WorldMark[];
-  names: readonly WorldPlaceName[];
-}
-
 interface BirdMap {
   isAsked: boolean;
   choose: (landing: number | null) => boolean;
 }
 
-export type { BirdMap, WorldLists, WorldPlaceName };
+interface WorldWish {
+  side?: WorldMapSide;
+  landing?: number | null;
+  takesBird?: boolean;
+}
+
+interface WorldLists {
+  side: WorldMapSide;
+  marks: readonly WorldMark[];
+  names: readonly WorldPlaceName[];
+  bird: BirdMap;
+}
+
+export type { BirdMap, WorldLists, WorldPlaceName, WorldWish };

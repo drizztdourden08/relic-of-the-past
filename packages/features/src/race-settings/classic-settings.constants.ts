@@ -79,7 +79,7 @@ const CLASSIC_SETTINGS: RaceSettings = {
   titleFollowsProgress: false,
   titleSword: 'progress',
 
-  hudMenuOrder: { sorts: {}, orders: {} },
+  hudMenuOrder: { sorts: {}, orders: {}, choices: {} },
   hudMode: 'original',
   hudStyle: 'vanilla',
   hudStyleWaits: false,

@@ -9,13 +9,16 @@ const sideOf = (flag: number | undefined): OutdoorPlace['side'] => (flag ? 'dark
 const placeAt = (bytes: Uint8Array, at: number): OutdoorPlace | null =>
   (bytes[at] ? { side: sideOf(bytes[at + 1]), x: wordAt(bytes, at + 2), y: wordAt(bytes, at + 4) } : null);
 
-const markAt = (bytes: Uint8Array, at: number): StoryMark => ({
-  x: wordAt(bytes, at),
-  y: wordAt(bytes, at + 2),
-  sign: SIGN_OF_CODE[bytes[at + 4] ?? 0] ?? 'spot',
-  number: bytes[at + 5] || null,
-  isNext: bytes[at + 6] === 1,
-});
+const markAt = (bytes: Uint8Array, at: number): StoryMark => {
+  const number = bytes[at + 5] ?? 0;
+  return {
+    x: wordAt(bytes, at),
+    y: wordAt(bytes, at + 2),
+    sign: SIGN_OF_CODE[bytes[at + 4] ?? 0] ?? 'spot',
+    number: number > 0 ? number : null,
+    isNext: bytes[at + 6] === 1,
+  };
+};
 
 const decodeWorldMapFacts = (bytes: Uint8Array): WorldMapFacts => ({
   hero: placeAt(bytes, 0),

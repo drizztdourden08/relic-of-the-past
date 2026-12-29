@@ -37,12 +37,18 @@ interface Landing {
   gap: number;
 }
 
-interface WaterSight { x: number; y: number; tall: number }
+type WaterBodies = readonly (readonly number[])[];
+
+interface WaterGround {
+  water: Uint8Array;
+  depth: Uint8Array;
+  size: number;
+}
 
 interface WaterEffectInput {
   gl: WebGL2RenderingContext;
   picture: WaterPicture;
-  frame: { sight: WaterSight; time: number };
+  frame: { sight: { x: number; y: number; tall: number }; time: number };
   width: number;
   height: number;
 }
@@ -58,6 +64,6 @@ interface WaterEffect {
 }
 
 export type {
-  Landing, WaterEffect, WaterEffectInput, WaterEffectOptions, WaterField, WaterLayer, WaterMotion, WaterPicture, WaterSight,
-  WaterTone, WaterTones,
+  Landing, WaterBodies, WaterEffect, WaterEffectInput, WaterEffectOptions, WaterField, WaterGround, WaterLayer, WaterMotion,
+  WaterPicture, WaterTone, WaterTones,
 };

@@ -3,32 +3,31 @@ import { useMemo } from 'react';
 import { useMapFacts } from '@app/game/map-view/useMapFacts';
 import { useGameUIStore } from '@app/stores/game-ui-store';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
-import type { WorldMapSide } from '@rotp/game-core';
 import { birdMarks } from './bird-marks';
+import { heroMarks } from './hero-marks';
 import { placeNames } from './place-names';
 import { storyMarks } from './story-marks';
+import { useBirdMap } from './useBirdMap';
 import { useHeroPlace } from './useHeroPlace';
 import { useWorldFacts } from './useWorldFacts';
-import { worldSpot } from './world-spot';
 import { FACING_TURN } from './world-lists.constants';
-import type { WorldLists } from './world-lists.type';
+import type { WorldLists, WorldWish } from './world-lists.type';
 
-const useWorldLists = (isWanted: boolean, asked?: WorldMapSide, landing: number | null = null): WorldLists | null => {
+const useWorldLists = (isWanted: boolean, { side: asked, landing = null, takesBird = false }: WorldWish = {}): WorldLists | null => {
   const isOn = useHudSettingsStore((s) => s.hasOwnMaps) && isWanted;
   const facts = useWorldFacts(isOn);
   const save = useMapFacts(isOn)?.save ?? null;
   const hero = useHeroPlace(facts);
-  const facing = useGameUIStore((s) => s.map.linkFacing);
-  const isIndoors = useGameUIStore((s) => s.map.isIndoors);
+  const turn = useGameUIStore((s) => (s.map.isIndoors ? undefined : FACING_TURN[s.map.linkFacing]));
+  const bird = useBirdMap(takesBird);
+  const side = asked ?? hero?.side ?? 'light';
+  const names = useMemo(() => (save ? placeNames(save, side) : []), [save, side]);
 
   return useMemo(() => {
-    if (!facts || !save) return null;
-    const side = asked ?? hero?.side ?? 'light';
-    const turn = isIndoors ? {} : { turn: FACING_TURN[facing] ?? 0 };
-    const own = hero?.side === side ? [{ id: 'hero', kind: 'hero' as const, ...worldSpot(hero.x, hero.y), ...turn }] : [];
+    if (!facts) return null;
     const birds = facts.birdComes ? birdMarks(facts, side, landing) : [];
-    return { side, marks: [...storyMarks(facts, side), ...birds, ...own], names: placeNames(save, side) };
-  }, [asked, facing, facts, hero, isIndoors, landing, save]);
+    return { side, marks: [...storyMarks(facts, side), ...birds, ...heroMarks(hero, side, turn)], names, bird };
+  }, [bird, facts, hero, landing, names, side, turn]);
 };
 
 export { useWorldLists };

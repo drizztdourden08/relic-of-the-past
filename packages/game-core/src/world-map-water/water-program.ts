@@ -14,7 +14,6 @@ const waterProgram = (gl: WebGL2RenderingContext): WebGLProgram | null => {
   }
   gl.linkProgram(program);
   if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-  console.error('[WorldMapWater] shader:', gl.getProgramInfoLog(program));
   gl.deleteProgram(program);
   return null;
 };
