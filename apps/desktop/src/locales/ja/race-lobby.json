@@ -130,7 +130,7 @@
   "room.address": "ルームのアドレス",
   "room.address-later": "ルームを開いた後で入力できます。",
   "room.password": "ルームのパスワード",
-  "room.connect": "接続",
+  "room.connect": "このアドレスを使う",
   "room.files-shared": "全員で1つのルーム。プレイヤーファイルに全員が入ります。",
   "room.files-own-copy": "プレイヤーごとに1つのルーム。すべて同じゲームから開きます。",
   "room.others": "ほかのプレイヤー",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "レースを棄権",
   "room.unreachable": "ルームを読み取れません: {reason}",
   "room.no-race": "このルームにレースはありません。ホストにプレイヤーファイルをもらってください。",
-  "problem.no-others": "ほかのプレイヤーを1人以上入力してください。"
+  "problem.no-others": "ほかのプレイヤーを1人以上入力してください。",
+  "room.on-play": "プレイを押すと接続します。"
 }

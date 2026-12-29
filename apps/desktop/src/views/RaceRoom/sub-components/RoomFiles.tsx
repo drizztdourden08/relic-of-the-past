@@ -8,7 +8,7 @@ const RoomFiles = ({ profile: { randomizer, raceRoom } }: RoomFilesProps) => {
   const t = useT();
   if (randomizer === undefined || raceRoom === undefined) return null;
   return (
-    <Stack gap="sm">
+    <Stack gap="sm" align="start">
       <Text variant="caption" tone="faint">{t(`race-lobby:room.files-${raceRoom.form}`)}</Text>
       <ArchipelagoFiles config={randomizer} />
     </Stack>

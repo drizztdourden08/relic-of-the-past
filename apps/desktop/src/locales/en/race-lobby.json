@@ -130,7 +130,7 @@
   "room.address": "Address of the room",
   "room.address-later": "You can add it later, when the room is open.",
   "room.password": "Room password",
-  "room.connect": "Connect",
+  "room.connect": "Use this address",
   "room.files-shared": "One room for all. The player file holds every player of the race.",
   "room.files-own-copy": "A room of its own for each player, all opened from the same game.",
   "room.others": "Other players",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Gave up the race",
   "room.unreachable": "The room could not be read: {reason}",
   "room.no-race": "This room carries no race. Ask the host for the player file of the race.",
-  "problem.no-others": "Name at least one other player."
+  "problem.no-others": "Name at least one other player.",
+  "room.on-play": "The game connects when you press Play."
 }

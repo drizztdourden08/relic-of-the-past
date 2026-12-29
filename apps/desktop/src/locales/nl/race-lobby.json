@@ -130,7 +130,7 @@
   "room.address": "Adres van de kamer",
   "room.address-later": "Je kunt het later invullen, als de kamer open is.",
   "room.password": "Wachtwoord van de kamer",
-  "room.connect": "Verbinden",
+  "room.connect": "Dit adres gebruiken",
   "room.files-shared": "Een kamer voor iedereen. Het spelersbestand bevat alle spelers van de race.",
   "room.files-own-copy": "Een eigen kamer voor elke speler, allemaal geopend vanuit hetzelfde spel.",
   "room.others": "Andere spelers",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Race opgegeven",
   "room.unreachable": "De kamer kon niet worden gelezen: {reason}",
   "room.no-race": "Deze kamer bevat geen race. Vraag de host om het spelersbestand.",
-  "problem.no-others": "Noem minstens een andere speler."
+  "problem.no-others": "Noem minstens een andere speler.",
+  "room.on-play": "Het spel verbindt als je op Spelen drukt."
 }

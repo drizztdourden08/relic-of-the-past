@@ -130,7 +130,7 @@
   "room.address": "Adres pokoju",
   "room.address-later": "Możesz dodać go później, gdy pokój będzie otwarty.",
   "room.password": "Hasło pokoju",
-  "room.connect": "Połącz",
+  "room.connect": "Użyj tego adresu",
   "room.files-shared": "Jeden pokój dla wszystkich. Plik gracza zawiera wszystkich graczy wyścigu.",
   "room.files-own-copy": "Osobny pokój dla każdego gracza, wszystkie z tej samej gry.",
   "room.others": "Inni gracze",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Wyścig poddany",
   "room.unreachable": "Nie udało się odczytać pokoju: {reason}",
   "room.no-race": "Ten pokój nie zawiera wyścigu. Poproś gospodarza o plik gracza.",
-  "problem.no-others": "Podaj co najmniej jednego innego gracza."
+  "problem.no-others": "Podaj co najmniej jednego innego gracza.",
+  "room.on-play": "Gra połączy się, gdy naciśniesz Graj."
 }

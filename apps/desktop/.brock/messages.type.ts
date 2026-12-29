@@ -7552,6 +7552,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'race-lobby:room.unreachable': { reason: string | number };
     'race-lobby:room.no-race': Record<never, never>;
     'race-lobby:problem.no-others': Record<never, never>;
+    'race-lobby:room.on-play': Record<never, never>;
     'race:title': Record<never, never>;
     'race:wizard.step.play': Record<never, never>;
     'race:wizard.step.play-description': Record<never, never>;
