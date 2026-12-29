@@ -33,6 +33,7 @@ interface HudPress {
   on: HudMenuPress;
   act: HudAction;
   when?: string;
+  yields?: boolean;
   hint?: HudWords;
 }
 

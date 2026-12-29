@@ -474,6 +474,10 @@
         },
         "list": {
           "kind": "list"
+        },
+        "assigns": {
+          "kind": "expression",
+          "default": "0"
         }
       },
       "node": {
@@ -552,6 +556,46 @@
                           "sv": "Utrusta"
                         }
                       }
+                    },
+                    {
+                      "on": "slot-any",
+                      "act": {
+                        "do": "assign",
+                        "toggle": true
+                      },
+                      "when": "@assigns",
+                      "hint": {
+                        "words": {
+                          "en": "Press a button to put it there",
+                          "de": "Zum Belegen eine Taste drücken",
+                          "es": "Pulsa un botón para ponerlo ahí",
+                          "fr": "Appuyez sur un bouton pour l'y mettre",
+                          "it": "Premi un pulsante per metterlo lì",
+                          "ja": "ボタンを押すとそこに入る",
+                          "nl": "Druk op een knop om het daar te zetten",
+                          "pl": "Naciśnij przycisk, aby go tam dać",
+                          "pt": "Aperte um botão para pôr nele",
+                          "sv": "Tryck på en knapp och lägg det där"
+                        }
+                      }
+                    },
+                    {
+                      "on": "left",
+                      "act": {
+                        "do": "step-page",
+                        "by": -1,
+                        "wrap": true
+                      },
+                      "when": "index == 0 and carrying == 0"
+                    },
+                    {
+                      "on": "right",
+                      "act": {
+                        "do": "step-page",
+                        "by": 1,
+                        "wrap": true
+                      },
+                      "when": "index == count - 1 and carrying == 0"
                     }
                   ]
                 },
@@ -656,6 +700,12 @@
     "item-cell": {
       "inputs": {
         "start": {
+          "kind": "expression"
+        },
+        "leftEdge": {
+          "kind": "expression"
+        },
+        "rightEdge": {
           "kind": "expression"
         }
       },
@@ -787,6 +837,24 @@
                   "sv": "Tryck på en knapp och lägg det där"
                 }
               }
+            },
+            {
+              "on": "left",
+              "act": {
+                "do": "step-page",
+                "by": -1,
+                "wrap": true
+              },
+              "when": "@leftEdge"
+            },
+            {
+              "on": "right",
+              "act": {
+                "do": "step-page",
+                "by": 1,
+                "wrap": true
+              },
+              "when": "@rightEdge"
             }
           ],
           "when": "carrying == 0 or can_swap == 1"
@@ -1792,7 +1860,7 @@
                 },
                 "states": [
                   {
-                    "if": "side == 1 and carrying == 0",
+                    "if": "side == 1 and carrying == 0 and takes_button == 0",
                     "opacity": 0.5
                   }
                 ]
@@ -2999,6 +3067,7 @@
       {
         "on": "shoulder-left",
         "when": "carrying == 0",
+        "yields": true,
         "act": {
           "do": "step-page",
           "by": -1,
@@ -3008,6 +3077,7 @@
       {
         "on": "shoulder-right",
         "when": "carrying == 0",
+        "yields": true,
         "act": {
           "do": "step-page",
           "by": 1,
@@ -3114,16 +3184,45 @@
             {
               "kind": "element",
               "id": "tabs-left",
+              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
               "element": {
-                "type": "glyph",
-                "press": "shoulder-left"
-              },
-              "size": {
-                "w": {
-                  "px": 10.5
-                },
-                "h": {
-                  "px": 10.5
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
+                    "node": {
+                      "kind": "element",
+                      "id": "tabs-left-edge",
+                      "element": {
+                        "type": "glyph",
+                        "press": "left"
+                      },
+                      "size": {
+                        "w": {
+                          "px": 10.5
+                        },
+                        "h": {
+                          "px": 10.5
+                        }
+                      }
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "tabs-left-button",
+                  "element": {
+                    "type": "glyph",
+                    "press": "shoulder-left"
+                  },
+                  "size": {
+                    "w": {
+                      "px": 10.5
+                    },
+                    "h": {
+                      "px": 10.5
+                    }
+                  }
                 }
               }
             },
@@ -3198,16 +3297,45 @@
             {
               "kind": "element",
               "id": "tabs-right",
+              "$comment": "The page button. While the cursor is on something that goes on a button, that button is taken and the edge of the row turns the page.",
               "element": {
-                "type": "glyph",
-                "press": "shoulder-right"
-              },
-              "size": {
-                "w": {
-                  "px": 10.5
-                },
-                "h": {
-                  "px": 10.5
+                "type": "switch",
+                "cases": [
+                  {
+                    "when": "takes_button == 1 and carrying == 0 and by_touch == 0",
+                    "node": {
+                      "kind": "element",
+                      "id": "tabs-right-edge",
+                      "element": {
+                        "type": "glyph",
+                        "press": "right"
+                      },
+                      "size": {
+                        "w": {
+                          "px": 10.5
+                        },
+                        "h": {
+                          "px": 10.5
+                        }
+                      }
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "kind": "element",
+                  "id": "tabs-right-button",
+                  "element": {
+                    "type": "glyph",
+                    "press": "shoulder-right"
+                  },
+                  "size": {
+                    "w": {
+                      "px": 10.5
+                    },
+                    "h": {
+                      "px": 10.5
+                    }
+                  }
                 }
               }
             }
@@ -3506,7 +3634,9 @@
                             "type": "part",
                             "name": "item-cell",
                             "with": {
-                              "start": "index == 0"
+                              "start": "index == 0",
+                              "leftEdge": "index % 5 == 0 and carrying == 0",
+                              "rightEdge": "(index % 5 == 4 or index == count - 1) and carrying == 0"
                             }
                           }
                         }
@@ -3664,7 +3794,9 @@
                             "type": "part",
                             "name": "item-cell",
                             "with": {
-                              "start": null
+                              "start": null,
+                              "leftEdge": "index == 0 and carrying == 0",
+                              "rightEdge": "index == count - 1 and carrying == 0"
                             }
                           }
                         }
@@ -3948,6 +4080,24 @@
                                         "sv": "Tryck på en knapp och lägg det där"
                                       }
                                     }
+                                  },
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
                                   }
                                 ]
                               },
@@ -4070,7 +4220,8 @@
                             "pt": "Arco",
                             "sv": "Båge"
                           },
-                          "list": "bows"
+                          "list": "bows",
+                          "assigns": "owned == 1"
                         }
                       }
                     },
@@ -4140,7 +4291,28 @@
                                   "px": 18
                                 }
                               },
-                              "focus": {},
+                              "focus": {
+                                "presses": [
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
+                                  }
+                                ]
+                              },
                               "children": [
                                 {
                                   "kind": "element",
@@ -4272,6 +4444,24 @@
                                         "sv": "Tryck på knappen du vill ha"
                                       }
                                     }
+                                  },
+                                  {
+                                    "on": "left",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": -1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == 0 and carrying == 0"
+                                  },
+                                  {
+                                    "on": "right",
+                                    "act": {
+                                      "do": "step-page",
+                                      "by": 1,
+                                      "wrap": true
+                                    },
+                                    "when": "index == count - 1 and carrying == 0"
                                   }
                                 ]
                               },

@@ -39,6 +39,7 @@ const sampleMenuGame = (
     prizesShuffled: false,
     playMinutes: SAMPLE_PLAY_MINUTES,
     mushroomHeld: !isEmptyHanded,
+    byTouch: false,
     acquired: isEmptyHanded ? [] : SAMPLE_ACQUIRED,
   };
 };

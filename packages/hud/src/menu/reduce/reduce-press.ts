@@ -33,7 +33,8 @@ const reducePress = (step: PressStep): HudMenuStep => {
   if (on === 'pause') return state.picked ? stay(endAssigning(step)) : leave(state);
   if (state.picked && slot > 0) return placeOnButton(step, findPress('slot-any', moment));
   const match = findPress(on, moment);
-  if (match) return act(step, match);
+  const place = match?.press.yields && slot > 0 ? findPress('slot-any', moment) : null;
+  if (match) return act(step, place ?? match);
   if (slot > 0) return placeAtOnce(step);
   return isDirection(on) ? moveCursor(step, on) : stay(state);
 };

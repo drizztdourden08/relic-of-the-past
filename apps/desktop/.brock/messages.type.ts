@@ -5749,6 +5749,8 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:schema.press.act': Record<never, never>;
     'hud:schema.press.when': Record<never, never>;
     'hud:schema.press.when.note': Record<never, never>;
+    'hud:schema.press.yields': Record<never, never>;
+    'hud:schema.press.yields.note': Record<never, never>;
     'hud:schema.press.hint': Record<never, never>;
     'hud:schema.press.hint.note': Record<never, never>;
     'hud:schema.focus.when': Record<never, never>;
@@ -5974,6 +5976,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'hud:variable.group-order.note': Record<never, never>;
     'hud:variable.custom-order.note': Record<never, never>;
     'hud:variable.carrying.note': Record<never, never>;
+    'hud:variable.takes-button.note': Record<never, never>;
     'hud:variable.action-slot.note': Record<never, never>;
     'hud:variable.cancel-slot.note': Record<never, never>;
     'hud:variable.slot-side.note': Record<never, never>;
