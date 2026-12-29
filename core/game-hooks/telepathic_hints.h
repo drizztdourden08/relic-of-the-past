@@ -6,7 +6,7 @@
 #include "src/types.h"
 
 // This feature's bit in the WRAM gate word kRam_Features4. The bits below it are listed in
-// features.h, flute_dig_spot.h and digging_game.h (bit 19 is kFeatures4_ClearOldRoomEnemies);
+// features.h, flute_dig_spot.h and minigames/seed_tables.h (bit 19 is kFeatures4_ClearOldRoomEnemies);
 // GameHook_ParityMask strips this one under Vanilla Safe.
 enum { kTelepathicHints_Gate = 1u << 20 };
 

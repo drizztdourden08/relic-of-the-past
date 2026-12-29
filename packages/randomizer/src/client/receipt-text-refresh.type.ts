@@ -1,6 +1,7 @@
 /* @layer bridge-wasm @kind types */
 import type { CapacityFixedLineArm } from '../capacity-fixed-lines/capacity-fixed-lines.type';
 import type { MessageIdOf } from './apply-overrides/apply-overrides.type';
+import type { MinigamePriceMessagesOf } from './minigame-session';
 import type { HintMessageArm } from './hint-messages.type';
 import type { RungMessageIdOf } from './capacity-rung-messages.type';
 
@@ -33,6 +34,7 @@ interface SessionReceiptTexts {
   pondMessages: PondMessageIds;
   wishPondMessages: WishPondMessageIds;
   pondDemandMessagesOf: PondDemandMessagesOf;
+  minigamePriceMessagesOf: MinigamePriceMessagesOf;
   hintMessages: readonly HintMessageArm[];
   stop: () => void;
 }

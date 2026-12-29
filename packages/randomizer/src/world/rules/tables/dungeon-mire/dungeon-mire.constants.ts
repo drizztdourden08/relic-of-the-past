@@ -1,8 +1,6 @@
 /* @layer shared-game @kind constants */
 import { ITEM } from '../../../item-ids';
-import {
-  allOf, anyOf, either, hasItem, hasKeys, placedAt,
-} from '../../combinators';
+import { allOf, anyOf, either, hasBigKey, hasItem, hasKeys, placedAt } from '../../combinators';
 import {
   arrows, bombs, canActivateCrystalSwitch, hasFireSource, hasSword, hearts,
 } from '../../helper-rules';
@@ -32,9 +30,9 @@ const MIRE_RULES: readonly RuleEntry[] = [
   },
   {
     kind: 'location', target: 'check-218', mode: 'set',
-    rule: anyOf(hasItem(ITEM.bigKeyMiseryMire), hasKeys(ITEM.smallKeyMiseryMire, 4)),
+    rule: anyOf(hasBigKey(ITEM.bigKeyMiseryMire), hasKeys(ITEM.smallKeyMiseryMire, 4)),
   },
-  { kind: 'location', target: 'check-208', mode: 'set', rule: hasItem(ITEM.bigKeyMiseryMire) },
+  { kind: 'location', target: 'check-208', mode: 'set', rule: hasBigKey(ITEM.bigKeyMiseryMire) },
   {
     kind: 'location', target: 'check-212', mode: 'set',
     rule: anyOf(
@@ -43,7 +41,7 @@ const MIRE_RULES: readonly RuleEntry[] = [
       hasItem(ITEM.cape),
     ),
   },
-  { kind: 'exit', target: 'Misery Mire Big Key Door', mode: 'set', rule: hasItem(ITEM.bigKeyMiseryMire) },
+  { kind: 'exit', target: 'Misery Mire Big Key Door', mode: 'set', rule: hasBigKey(ITEM.bigKeyMiseryMire) },
   {
     kind: 'location', target: 'check-209', mode: 'set',
     rule: anyOf(

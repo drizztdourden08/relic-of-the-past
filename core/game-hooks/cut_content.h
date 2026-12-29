@@ -6,7 +6,7 @@
 
 #include "src/types.h"
 
-// The bits below 21 are listed in features.h, flute_dig_spot.h and digging_game.h (20 is free,
+// The bits below 21 are listed in features.h, flute_dig_spot.h and minigames/seed_tables.h (20 is free,
 // 30 and 31 are the sprite packs). GameHook_ParityMask strips every bit here under Vanilla Safe,
 // so with the option off or Vanilla Safe on each hook below hands back what the vendored code gave it.
 enum {

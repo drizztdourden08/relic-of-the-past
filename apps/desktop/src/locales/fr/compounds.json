@@ -282,9 +282,6 @@
   "wishing-pond-row.items-count": "{count, plural, =0 {aucun, pas un check} one {# objet} other {# objets}}",
   "wishing-pond-row.throws-count": "{count, plural, one {# lancer} other {# lancers}}",
   "progressive-tiers-block.count": "{ticked, plural, =0 {aucun dans la réserve} other {{ticked} sur {total} dans la réserve}}",
-  "option-tag.not-in-version": "pas dans cette version",
-  "option-tag.not-used": "inutilisé ici",
-  "option-tag.fixed": "fixe",
   "shop-prices-block.blocked-content": "{label} n'est pas en vente : son chaudron contient un objet mélangé.",
   "studio-pane.actions": "{label} : actions",
   "ffmpeg-install-step.hint-linux": "Aucun ffmpeg dans le PATH. Installez le paquet « ffmpeg » avec votre gestionnaire de paquets, puis rouvrez cette fenêtre.",
@@ -306,5 +303,8 @@
   "shop-slots-block.shop.potion-shop": "Cabane de la marchande de potions",
   "shop-slots-block.shop.red-shield-shop": "Boutique du bouclier rouge",
   "shop-slots-block.shop.village-of-outcasts-shop": "Boutique du Village des Parias",
-  "sprite-picker.group": "Groupe de sprites"
+  "sprite-picker.group": "Groupe de sprites",
+  "setting-block.details": "Détails",
+  "setting-block.place": "Lieu",
+  "setting-block.shared": "Un seul réglage pour tous les lieux"
 }

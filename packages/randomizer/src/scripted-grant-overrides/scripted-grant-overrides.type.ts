@@ -6,9 +6,10 @@ type ScriptedGrantSurface =
   | { surface: 'pond'; prize: number }
   | { surface: 'wish-pond'; pond: number; rung: number }
   | { surface: 'bat' }
-  | { surface: 'minigame'; roomId: number };
+  | { surface: 'minigame'; roomId: number }
+  | { surface: 'minigame-item'; game: number; item: number };
 
-type SingleArmSurface = Exclude<ScriptedGrantSurface, { surface: 'wish-pond' }>;
+type SingleArmSurface = Exclude<ScriptedGrantSurface, { surface: 'wish-pond' | 'minigame-item' }>;
 
 type LiveModule = NonNullable<ReturnType<typeof getModule>>;
 

@@ -55,6 +55,15 @@ const LW_EASTERN_PALACE_DUNGEON_ITEMS: ItemRecord[] = [
     spriteId: 'sprite-receipt-big-key',
     dungeonId: 'dungeon-003',
   },
+  {
+    id: 'item-192',
+    origin: 'randomizer',
+    category: 'key',
+    name: 'Key Ring (Eastern Palace)',
+    spriteId: 'sprite-receipt-small-key',
+    dungeonId: 'dungeon-003',
+    poolClass: 'progression',
+  },
 ];
 
 export { LW_EASTERN_PALACE_DUNGEON_ITEMS };

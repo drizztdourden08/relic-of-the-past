@@ -1,50 +1,41 @@
 /* @layer renderer-components @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { buildOptionsSnapshot } from '@rotp/randomizer';
+import { choicesOfSnapshot } from '@app/hooks/randomizer/choices-of-snapshot';
+import { OptionPresets } from '@app/views/OptionPresets';
 import { CapacityTabBody } from './CapacityTabBody';
 import { OptionGroupList } from './OptionGroupList';
-import { SubjectFixedRows } from './SubjectFixedRows';
+import { SettingBlocks } from './SettingBlocks';
 import { TabLeadBlocks } from './TabLeadBlocks';
+import { TabPresetBar } from './TabPresetBar';
 import { TabTrailBlocks } from './TabTrailBlocks';
-import { UpcomingTabBody } from './UpcomingTabBody';
-import { isUpcomingTab } from './is-upcoming-tab';
 import { listViewOf } from './list-view-of';
 import { optionTabContextOf } from './option-tab-context-of';
-import type { OptionDef } from '@rotp/randomizer';
 import type { OptionTabBodyProps } from './OptionTabBody.type';
 
 const OptionTabBody = (props: OptionTabBodyProps) => {
-  const t = useT();
-  const {
-    tab, groups, lockedGroups, values, valueOf, cellOf, notes, fillerHeadroom, onRowChange, onChange,
-  } = props;
+  const { tab, groups, values, seed, valueOf, cellOf, notes, fillerHeadroom, onRowChange, onChange } = props;
 
   const context = optionTabContextOf(props);
-  const { choices, rule, capacity, walletFloor, readout } = context;
-  const fixedValueOf = (option: OptionDef) => values[option.key] ?? option.baseline;
+  const { choices, rule, capacity, walletFloor, readout, edit } = context;
+
+  if (tab === 'presets') {
+    return <OptionPresets values={values} onApply={edit((next: typeof values) => choicesOfSnapshot(buildOptionsSnapshot(next), seed))} />;
+  }
 
   if (tab === 'capacity') {
     return (
-      <CapacityTabBody
-        choices={choices}
-        rule={rule}
-        capacity={capacity}
-        walletFloor={walletFloor}
-        notes={notes}
-        fillerHeadroom={fillerHeadroom}
-        onChange={onChange}
-      />
-    );
-  }
-
-  if (isUpcomingTab(tab)) {
-    return (
-      <UpcomingTabBody
-        title={t('data-manager:option-tabs.upcoming')}
-        groups={lockedGroups[tab]}
-        valueOf={fixedValueOf}
-        cellOf={cellOf}
-        readout={readout}
-      />
+      <>
+        <TabPresetBar tab={tab} context={context} />
+        <CapacityTabBody
+          choices={choices}
+          rule={rule}
+          capacity={capacity}
+          walletFloor={walletFloor}
+          notes={notes}
+          fillerHeadroom={fillerHeadroom}
+          onChange={onChange}
+        />
+      </>
     );
   }
 
@@ -52,6 +43,7 @@ const OptionTabBody = (props: OptionTabBodyProps) => {
 
   return (
     <>
+      <TabPresetBar tab={tab} context={context} />
       <TabLeadBlocks tab={tab} context={context} />
       <OptionGroupList
         groups={list.groups}
@@ -63,14 +55,8 @@ const OptionTabBody = (props: OptionTabBodyProps) => {
         readout={readout}
         live
       />
+      <SettingBlocks tab={tab} context={context} />
       <TabTrailBlocks tab={tab} context={context} />
-      <SubjectFixedRows
-        tab={tab}
-        lockedGroups={lockedGroups}
-        valueOf={fixedValueOf}
-        cellOf={cellOf}
-        readout={readout}
-      />
     </>
   );
 };
