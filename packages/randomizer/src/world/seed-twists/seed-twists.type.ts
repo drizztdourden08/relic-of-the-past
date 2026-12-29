@@ -4,6 +4,7 @@ import type { GroveGames } from '../grove';
 import type { MinigameSettings } from '../minigames/settings';
 import type { SeedBushes } from '../bushes';
 import type { SellerTermsView } from '../sellers';
+import type { SeedTellers } from '../tellers';
 import type { UniversalKeys } from '../universal-keys';
 
 interface SeedTwists {
@@ -16,6 +17,7 @@ interface SeedTwists {
   bushes?: SeedBushes;
   sellers?: SellerTermsView;
   tricks?: readonly LogicTrickId[];
+  tellers?: SeedTellers;
   universalKeys?: UniversalKeys;
 }
 

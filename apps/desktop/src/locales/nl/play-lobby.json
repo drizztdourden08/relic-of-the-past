@@ -1,0 +1,15 @@
+{
+  "title": "Lobby",
+  "way.open": "Lobby maken",
+  "way.join": "Meedoen met een code",
+  "status.connecting": "Verbinden",
+  "status.joined": "Verbonden. Geef deze code aan de anderen.",
+  "status.reconnecting": "De verbinding is weg. Nieuwe poging.",
+  "leave": "Lobby verlaten",
+  "name-taken": "Een andere speler in deze lobby heeft deze naam.",
+  "open-refused": "Deze server opent geen lobby voor jou.",
+  "join": "Meedoen",
+  "game-first": "Start eerst je spel. Daarna kun je hier met de anderen spelen.",
+  "locked": "Het spel loopt en neemt nu niemand op. Probeer het later opnieuw.",
+  "unsupported": "Deze server kan dit spel nog niet."
+}

@@ -3,13 +3,12 @@ import { gameOfTable, readPiece } from '@rotp/play-modes';
 import type { AskKind, HideNote, HideRules } from '@rotp/play-modes';
 import { hidePieces } from '@app/stores/hide-piece-feed';
 import { HIDE_STORE_AT_REST, useHideStore } from '@app/stores/hide-store';
-import { createKeeper } from './create-keeper';
 import { createRoundPlayer } from './create-round-player';
-import type { HideLink } from './hide-link.type';
 import { ROUND_BYTE, TICK_MS } from './hide-and-seek.constants';
+import type { MakeKeeper } from './keeper.type';
 import { sameMoment } from './same-moment';
 
-const createHideSession = (link: HideLink, me: string) => {
+const createHideSession = (makeKeeper: MakeKeeper, me: string) => {
   const roundNow = () => useHideStore.getState().game?.round;
 
   const hear = (from: string, note: HideNote): void => {
@@ -24,7 +23,7 @@ const createHideSession = (link: HideLink, me: string) => {
     if (piece !== null && piece.round === ((roundNow()?.number ?? 0) & ROUND_BYTE)) hidePieces.set(piece);
   };
 
-  const keeper = createKeeper(link, me, { note: hear, piece: (from, bytes) => { void draw(from, bytes); } });
+  const keeper = makeKeeper({ note: hear, piece: (from, bytes) => { void draw(from, bytes); } });
   const player = createRoundPlayer(keeper);
 
   let leftTable: string | null = null;
@@ -58,9 +57,9 @@ const createHideSession = (link: HideLink, me: string) => {
       if (want === 'join') leftTable = null;
       keeper.ask(want);
     },
-    stop: (): void => {
+    stop: (isLeaving: boolean): void => {
       clearInterval(timer);
-      keeper.ask('leave');
+      if (isLeaving) keeper.ask('leave');
       keeper.close();
       leave();
       useHideStore.setState({ me: null });

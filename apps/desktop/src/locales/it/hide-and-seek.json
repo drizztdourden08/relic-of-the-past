@@ -1,9 +1,9 @@
 {
   "title": "Nascondino",
   "open.note": "Uno si nasconde, gli altri cercano con un'immagine che cresce. Le tue regole valgono per tutti.",
-  "open.no-game": "Avvia prima la partita. Poi potrai giocare qui con gli altri.",
-  "open.no-link": "In questa versione non si può ancora giocare con gli altri.",
   "open.of": "Partita di {name}",
+  "lobby.wait": "L'host apre la prossima partita.",
+  "lobby.again": "Gioca ancora",
   "tool.open": "Apri la partita",
   "tool.join": "Partecipa",
   "tool.start": "Inizia",

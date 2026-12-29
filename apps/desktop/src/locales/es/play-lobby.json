@@ -1,0 +1,15 @@
+{
+  "title": "Sala",
+  "way.open": "Crear una sala",
+  "way.join": "Entrar con un código",
+  "status.connecting": "Conectando",
+  "status.joined": "Conectado. Da este código a los demás.",
+  "status.reconnecting": "Se perdió la conexión. Probando otra vez.",
+  "leave": "Salir de la sala",
+  "name-taken": "Otro jugador de esta sala tiene ese nombre.",
+  "open-refused": "Este servidor no te abre ninguna sala.",
+  "join": "Unirse",
+  "game-first": "Primero inicia tu partida. Después podrás jugar aquí con los demás.",
+  "locked": "La partida está en marcha y no admite a nadie ahora. Prueba más tarde.",
+  "unsupported": "Este servidor aún no admite este juego."
+}
