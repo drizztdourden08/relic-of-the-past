@@ -228,5 +228,20 @@
   "preset.chaos": "Chaos",
   "preset.chaos.help": "Rusza się wszystko, co może: klucze leżą gdziekolwiek, ulepszenia przychodzą w dowolnej kolejności, zmienia się nawet miejsce fletu i gra w kopanie.",
   "preset.race-ready": "Gotowy do wyścigu",
-  "preset.race-ready.help": "Uczciwie dla wszystkich: bez podpowiedzi, zwykłe sklepy i stawy, klucze wrogów i z garnków są wymieszane, a medaliony wybiera seed."
+  "preset.race-ready.help": "Uczciwie dla wszystkich: bez podpowiedzi, zwykłe sklepy i stawy, klucze wrogów i z garnków są wymieszane, a medaliony wybiera seed.",
+  "block.dungeon-item.map": "Mapa",
+  "block.dungeon-item.compass": "Kompas",
+  "block.dungeon-item.small-key": "Mały klucz",
+  "block.dungeon-item.big-key": "Duży klucz",
+  "block.boss-items": "Co zostawiają bossowie",
+  "block.boss-items.help": "Przedmiot, który upuszcza każdy boss lochu.",
+  "block.boss-items.reward": "Przedmiot",
+  "block.boss-items.reward.shuffled": "Wymieszany",
+  "block.boss-items.reward.container": "Zawsze pojemnik serca",
+  "block.boss-items.refused": "Nigdy nie zawiera",
+  "block.boss-items.preset.none": "Bez przedmiotów z lochów",
+  "block.boss-items.preset.none.help": "Żaden boss nie ma klucza, mapy ani kompasu.",
+  "block.boss-items.preset.hearts": "Pojemniki serca",
+  "block.boss-items.preset.hearts.help": "Każdy boss zostawia pojemnik serca, jak w oryginale.",
+  "block.boss-items.preview": "{way, select, any {{place}: dowolny przedmiot.} container {{place}: pojemnik serca.} other {{place}: dowolny przedmiot, ale nigdy {kinds}.}}"
 }

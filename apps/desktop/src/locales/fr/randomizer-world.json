@@ -228,5 +228,20 @@
   "preset.chaos": "Chaos",
   "preset.chaos.help": "Tout ce qui peut bouger bouge : les clés sont n'importe où, les améliorations arrivent dans le désordre, et même l'emplacement de la flûte et le jeu de fouille changent.",
   "preset.race-ready": "Prêt pour la course",
-  "preset.race-ready.help": "Équitable pour tous : aucun indice, boutiques et fontaines ordinaires, les clés des ennemis et des pots sont mélangées, et la seed choisit les médaillons."
+  "preset.race-ready.help": "Équitable pour tous : aucun indice, boutiques et fontaines ordinaires, les clés des ennemis et des pots sont mélangées, et la seed choisit les médaillons.",
+  "block.dungeon-item.map": "Carte",
+  "block.dungeon-item.compass": "Boussole",
+  "block.dungeon-item.small-key": "Petite clé",
+  "block.dungeon-item.big-key": "Grande clé",
+  "block.boss-items": "Ce que laissent les boss",
+  "block.boss-items.help": "L'objet que chaque boss de donjon laisse tomber.",
+  "block.boss-items.reward": "Objet",
+  "block.boss-items.reward.shuffled": "Mélangé",
+  "block.boss-items.reward.container": "Toujours un réceptacle de cœur",
+  "block.boss-items.refused": "Ne contient jamais",
+  "block.boss-items.preset.none": "Aucun objet de donjon",
+  "block.boss-items.preset.none.help": "Aucun boss ne garde de clé, de carte ni de boussole.",
+  "block.boss-items.preset.hearts": "Réceptacles de cœur",
+  "block.boss-items.preset.hearts.help": "Chaque boss laisse son réceptacle de cœur, comme dans l'original.",
+  "block.boss-items.preview": "{way, select, any {{place} : n'importe quel objet.} container {{place} : un réceptacle de cœur.} other {{place} : n'importe quel objet, mais jamais {kinds}.}}"
 }

@@ -21,7 +21,7 @@ import type { FillWorld, FillWorldOptions } from '../fill-world.type';
 const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const {
     keyDropShuffle, deliverableNpcLocations, deliverableWorldLocations, deliverableCapacityLocations, medallions,
-    pondDemands, unlitEscapeExempt, fourSwordPalace, actTokens, pickBottle, pickWeapon, pickFiller,
+    pondDemands, unlitEscapeExempt, fourSwordPalace, bossSpots, actTokens, pickBottle, pickWeapon, pickFiller,
   } = options;
   const {
     includeNpcChecks, includeWorldItems, capacity, capacityProgressive, capacityBonus,
@@ -33,7 +33,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   const pondSlots = pondVanillaSlotsOf(ponds, deliverableCapacityLocations, pondSlotsFollowMode);
   const world = buildWorld({
     keyDropShuffle: true, capacity, medallions, shops, shopPrices, ponds, darkRooms, unlitEscapeExempt,
-    storyGates, fourSwordPalace,
+    storyGates, fourSwordPalace, bossSpots,
     ...(actTokens === undefined ? {} : { actTokens }),
     progressiveTiers, progressiveModes, itemPower, retroBow, dungeonItems, accessibility,
     ...(pondDemands === undefined ? {} : { pondDemands }),
@@ -63,6 +63,7 @@ const buildFillWorld = (options: FillWorldOptions): FillWorld => {
   });
   const lockedVanilla = lockedVanillaOf({
     world, keyDropShuffle, lockedScope, lockedPondGrants: pondSlots.locked, lockedCapacity,
+    bossContainers: bossSpots?.containers ?? [],
   });
   for (const [location, item] of lockedVanilla) world.placedItems.set(location, item);
   if (pool.uncleWeapon !== undefined) world.placedItems.set(UNCLE_LOCATION, pool.uncleWeapon);

@@ -228,5 +228,20 @@
   "preset.chaos": "Chaos",
   "preset.chaos.help": "Alles, was sich bewegen kann, bewegt sich: Schlüssel liegen überall, Aufwertungen kommen in beliebiger Reihenfolge, und sogar die Flötenstelle und das Grabespiel ändern sich.",
   "preset.race-ready": "Bereit fürs Rennen",
-  "preset.race-ready.help": "Fair für alle: keine Hinweise, gewöhnliche Läden und Teiche, die Schlüssel von Gegnern und Töpfen sind gemischt, und der Seed wählt die Medaillons."
+  "preset.race-ready.help": "Fair für alle: keine Hinweise, gewöhnliche Läden und Teiche, die Schlüssel von Gegnern und Töpfen sind gemischt, und der Seed wählt die Medaillons.",
+  "block.dungeon-item.map": "Karte",
+  "block.dungeon-item.compass": "Kompass",
+  "block.dungeon-item.small-key": "Kleiner Schlüssel",
+  "block.dungeon-item.big-key": "Großer Schlüssel",
+  "block.boss-items": "Was Bosse hinterlassen",
+  "block.boss-items.help": "Der Gegenstand, den jeder Dungeonboss fallen lässt.",
+  "block.boss-items.reward": "Gegenstand",
+  "block.boss-items.reward.shuffled": "Gemischt",
+  "block.boss-items.reward.container": "Immer ein Herzcontainer",
+  "block.boss-items.refused": "Hält nie",
+  "block.boss-items.preset.none": "Keine Dungeongegenstände",
+  "block.boss-items.preset.none.help": "Kein Boss hält je einen Schlüssel, eine Karte oder einen Kompass.",
+  "block.boss-items.preset.hearts": "Herzcontainer",
+  "block.boss-items.preset.hearts.help": "Jeder Boss hinterlässt seinen Herzcontainer, wie im Original.",
+  "block.boss-items.preview": "{way, select, any {{place}: jeder Gegenstand.} container {{place}: ein Herzcontainer.} other {{place}: jeder Gegenstand, aber nie {kinds}.}}"
 }

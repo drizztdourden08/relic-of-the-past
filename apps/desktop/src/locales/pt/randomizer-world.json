@@ -228,5 +228,20 @@
   "preset.chaos": "Caos",
   "preset.chaos.help": "Tudo o que pode mudar muda: chaves em qualquer lugar, melhorias em qualquer ordem, e até o lugar da flauta e o jogo de cavar mudam.",
   "preset.race-ready": "Pronto para corrida",
-  "preset.race-ready.help": "Justo para todos: sem dicas, lojas e fontes comuns, as chaves de inimigos e potes são misturadas, e a seed escolhe os medalhões."
+  "preset.race-ready.help": "Justo para todos: sem dicas, lojas e fontes comuns, as chaves de inimigos e potes são misturadas, e a seed escolhe os medalhões.",
+  "block.dungeon-item.map": "Mapa",
+  "block.dungeon-item.compass": "Bússola",
+  "block.dungeon-item.small-key": "Chave pequena",
+  "block.dungeon-item.big-key": "Chave grande",
+  "block.boss-items": "O que os chefes deixam",
+  "block.boss-items.help": "O item que cada chefe de masmorra solta.",
+  "block.boss-items.reward": "Item",
+  "block.boss-items.reward.shuffled": "Embaralhado",
+  "block.boss-items.reward.container": "Sempre um recipiente de coração",
+  "block.boss-items.refused": "Nunca contém",
+  "block.boss-items.preset.none": "Sem itens de masmorra",
+  "block.boss-items.preset.none.help": "Nenhum chefe guarda uma chave, um mapa ou uma bússola.",
+  "block.boss-items.preset.hearts": "Recipientes de coração",
+  "block.boss-items.preset.hearts.help": "Cada chefe deixa o seu recipiente de coração, como no original.",
+  "block.boss-items.preview": "{way, select, any {{place}: qualquer item.} container {{place}: um recipiente de coração.} other {{place}: qualquer item, mas nunca {kinds}.}}"
 }

@@ -9,6 +9,7 @@ import type { Rng } from '../../rng';
 import type { OptionValues, RandomizerOptionsSnapshot } from '../options.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DungeonItemSetting } from '../dungeon-items/dungeon-item.type';
+import type { BossSpots } from '../boss-spots/boss-spots.type';
 import type { CapacityProfile } from '../capacity/capacity-profile.type';
 import type { CapacityBonusSetting } from '../capacity/bonus/capacity-bonus.type';
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
@@ -53,6 +54,7 @@ interface SnapshotFillFlags {
   difficulty: DifficultySetting;
   progressiveTiers: ProgressiveSetting;
   progressiveModes: ProgressiveModeSetting;
+  bossSpots: BossSpots;
   retroBow: RetroBowSetting;
   itemPower: ItemPowerSetting;
   dungeonItems: DungeonItemSetting;

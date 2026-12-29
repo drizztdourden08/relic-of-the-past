@@ -1,10 +1,11 @@
 /* @layer shared-game @kind constants */
+import { BOSS_SPOT_BLOCK } from '../boss-spots/boss-spot-block.constants';
 import { MEDALLION_BLOCK } from '../medallions/medallion-block.constants';
 import { settingSeedsOf } from '../setting-pattern';
 import type { SettingBlock } from '../setting-pattern';
 import type { OptionSeed } from '../options.type';
 
-const SETTING_BLOCKS: readonly SettingBlock[] = [MEDALLION_BLOCK];
+const SETTING_BLOCKS: readonly SettingBlock[] = [MEDALLION_BLOCK, BOSS_SPOT_BLOCK];
 
 const SETTING_BLOCK_SEEDS: readonly OptionSeed[] = SETTING_BLOCKS.flatMap(settingSeedsOf);
 

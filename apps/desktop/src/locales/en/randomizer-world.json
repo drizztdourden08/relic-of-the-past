@@ -228,5 +228,20 @@
   "preset.chaos": "Chaos",
   "preset.chaos.help": "Everything that can move does: keys lie anywhere, upgrades come in any order, and even the flute spot and the Digging Game change.",
   "preset.race-ready": "Race Ready",
-  "preset.race-ready.help": "Fair for everyone: no hints, plain shops and ponds, keys of enemies and pots in the shuffle, and the seed picks the medallions."
+  "preset.race-ready.help": "Fair for everyone: no hints, plain shops and ponds, keys of enemies and pots in the shuffle, and the seed picks the medallions.",
+  "block.dungeon-item.map": "Map",
+  "block.dungeon-item.compass": "Compass",
+  "block.dungeon-item.small-key": "Small Key",
+  "block.dungeon-item.big-key": "Big Key",
+  "block.boss-items": "What bosses leave",
+  "block.boss-items.help": "The item each dungeon boss drops.",
+  "block.boss-items.reward": "Item",
+  "block.boss-items.reward.shuffled": "Shuffled",
+  "block.boss-items.reward.container": "Always a Heart Container",
+  "block.boss-items.refused": "Never holds",
+  "block.boss-items.preset.none": "No dungeon items",
+  "block.boss-items.preset.none.help": "No boss ever holds a key, a map or a compass.",
+  "block.boss-items.preset.hearts": "Heart Containers",
+  "block.boss-items.preset.hearts.help": "Every boss leaves its Heart Container, as in the original game.",
+  "block.boss-items.preview": "{way, select, any {{place}: any item.} container {{place}: a Heart Container.} other {{place}: any item, but never {kinds}.}}"
 }

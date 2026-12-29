@@ -228,5 +228,20 @@
   "preset.chaos": "Kaos",
   "preset.chaos.help": "Allt som kan flyttas flyttas: nycklar ligger var som helst, uppgraderingar kommer i valfri ordning, och även flöjtplatsen och grävspelet ändras.",
   "preset.race-ready": "Redo för tävling",
-  "preset.race-ready.help": "Rättvist för alla: inga ledtrådar, vanliga butiker och dammar, nycklar från fiender och krukor blandas, och seeden väljer medaljongerna."
+  "preset.race-ready.help": "Rättvist för alla: inga ledtrådar, vanliga butiker och dammar, nycklar från fiender och krukor blandas, och seeden väljer medaljongerna.",
+  "block.dungeon-item.map": "Karta",
+  "block.dungeon-item.compass": "Kompass",
+  "block.dungeon-item.small-key": "Liten nyckel",
+  "block.dungeon-item.big-key": "Stor nyckel",
+  "block.boss-items": "Vad bossarna lämnar",
+  "block.boss-items.help": "Föremålet som varje grottboss släpper.",
+  "block.boss-items.reward": "Föremål",
+  "block.boss-items.reward.shuffled": "Blandat",
+  "block.boss-items.reward.container": "Alltid en hjärtbehållare",
+  "block.boss-items.refused": "Innehåller aldrig",
+  "block.boss-items.preset.none": "Inga grottföremål",
+  "block.boss-items.preset.none.help": "Ingen boss har en nyckel, en karta eller en kompass.",
+  "block.boss-items.preset.hearts": "Hjärtbehållare",
+  "block.boss-items.preset.hearts.help": "Varje boss lämnar sin hjärtbehållare, som i originalet.",
+  "block.boss-items.preview": "{way, select, any {{place}: vilket föremål som helst.} container {{place}: en hjärtbehållare.} other {{place}: vilket föremål som helst, men aldrig {kinds}.}}"
 }

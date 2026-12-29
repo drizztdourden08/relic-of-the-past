@@ -228,5 +228,20 @@
   "preset.chaos": "Chaos",
   "preset.chaos.help": "Alles wat kan bewegen, beweegt: sleutels liggen overal, upgrades komen in elke volgorde, en zelfs de fluitplek en het graafspel veranderen.",
   "preset.race-ready": "Klaar voor de race",
-  "preset.race-ready.help": "Eerlijk voor iedereen: geen hints, gewone winkels en vijvers, sleutels van vijanden en potten zijn gehusseld, en de seed kiest de medaillons."
+  "preset.race-ready.help": "Eerlijk voor iedereen: geen hints, gewone winkels en vijvers, sleutels van vijanden en potten zijn gehusseld, en de seed kiest de medaillons.",
+  "block.dungeon-item.map": "Kaart",
+  "block.dungeon-item.compass": "Kompas",
+  "block.dungeon-item.small-key": "Kleine sleutel",
+  "block.dungeon-item.big-key": "Grote sleutel",
+  "block.boss-items": "Wat bazen achterlaten",
+  "block.boss-items.help": "Het voorwerp dat elke kerkerbaas laat vallen.",
+  "block.boss-items.reward": "Voorwerp",
+  "block.boss-items.reward.shuffled": "Geschud",
+  "block.boss-items.reward.container": "Altijd een hartcontainer",
+  "block.boss-items.refused": "Bevat nooit",
+  "block.boss-items.preset.none": "Geen kerkervoorwerpen",
+  "block.boss-items.preset.none.help": "Geen enkele baas heeft een sleutel, kaart of kompas.",
+  "block.boss-items.preset.hearts": "Hartcontainers",
+  "block.boss-items.preset.hearts.help": "Elke baas laat zijn hartcontainer achter, zoals in het origineel.",
+  "block.boss-items.preview": "{way, select, any {{place}: elk voorwerp.} container {{place}: een hartcontainer.} other {{place}: elk voorwerp, maar nooit {kinds}.}}"
 }

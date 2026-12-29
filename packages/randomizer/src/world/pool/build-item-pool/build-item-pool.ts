@@ -21,6 +21,7 @@ import { dungeonItemSetsOf } from './dungeon-item-sets-of';
 import { isMeterLocked } from './is-meter-locked';
 import { openCapacitySpots } from './open-capacity-spots';
 import { poolSettingsOf } from './pool-settings-of';
+import { takeBossContainers } from './take-boss-containers';
 import { takeUncleForPool } from './take-uncle-for-pool';
 import { itemAt } from '../../../checked-access';
 import type { World } from '../../world.type';
@@ -55,6 +56,7 @@ const buildItemPool = (world: World, locks: PoolLocks = {}, pickers: PoolPickers
   balanceFiller(
     pool, upgrades.length - openCapacitySpots(world, lockedCapacityLocations) + extraCopies + pondSlots,
     pickFiller);
+  takeBossContainers(pool, world, lockedScope, pickFiller);
   pool.push(...palacePoolItems(world));
   addShopBackfill(pool, world, retro);
   const uncleWeapon = takeUncleForPool(pool, { pickWeapon, lockedScope, capacity, retro });

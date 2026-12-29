@@ -228,5 +228,20 @@
   "preset.chaos": "カオス",
   "preset.chaos.help": "動かせるものはすべて動きます。カギはどこにでもあり、強化は順不同で、オカリナの場所や穴掘りゲームまで変わります。",
   "preset.race-ready": "レース向け",
-  "preset.race-ready.help": "全員に公平です。ヒントなし、店と泉は元のまま、敵やツボのカギもシャッフルされ、メダルはシードが選びます。"
+  "preset.race-ready.help": "全員に公平です。ヒントなし、店と泉は元のまま、敵やツボのカギもシャッフルされ、メダルはシードが選びます。",
+  "block.dungeon-item.map": "マップ",
+  "block.dungeon-item.compass": "コンパス",
+  "block.dungeon-item.small-key": "小さなカギ",
+  "block.dungeon-item.big-key": "大きなカギ",
+  "block.boss-items": "ボスが落とすもの",
+  "block.boss-items.help": "ダンジョンの ボスが 落とす アイテム。",
+  "block.boss-items.reward": "アイテム",
+  "block.boss-items.reward.shuffled": "シャッフル",
+  "block.boss-items.reward.container": "いつも ハートの うつわ",
+  "block.boss-items.refused": "入らないもの",
+  "block.boss-items.preset.none": "ダンジョンの アイテムなし",
+  "block.boss-items.preset.none.help": "ボスは カギも マップも コンパスも もたない。",
+  "block.boss-items.preset.hearts": "ハートの うつわ",
+  "block.boss-items.preset.hearts.help": "オリジナルと おなじく どの ボスも ハートの うつわを 落とす。",
+  "block.boss-items.preview": "{way, select, any {{place}: どの アイテムも ありうる。} container {{place}: ハートの うつわ。} other {{place}: {kinds} いがいの アイテム。}}"
 }
