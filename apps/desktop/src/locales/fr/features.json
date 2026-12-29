@@ -211,6 +211,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Corrige le blocage hors du menu de sauvegarde quand vous mourez juste après avoir invoqué un médaillon.",
   "feature.fixBunnyPaletteAfterMap.label": "Couleurs du lapin après la carte",
   "feature.fixBunnyPaletteAfterMap.message": "Corrige le lapin qui garde les couleurs de la cotte de Link après la fermeture de l'écran de carte dans le Monde des Ténèbres.",
+  "feature.mountainGraphics.label": "Graphismes de la Montagne de la Mort",
+  "feature.mountainGraphics.message": "La Montagne de la Mort garde ses propres graphismes quand vous y arrivez en volant alors qu'il pleut encore, ou quand vous franchissez son bord à pied.",
   "controls.function.saveState": "Sauvegarder l'état {slot}",
   "controls.function.loadState": "Charger l'état {slot}",
   "controls.function.pause": "Pause",

@@ -211,6 +211,8 @@
   "feature.saveMenuLockoutAfterMedallionFix.message": "Naprawia zablokowanie menu zapisu, gdy giniesz zaraz po rzuceniu medalionu.",
   "feature.fixBunnyPaletteAfterMap.label": "Kolory królika po mapie",
   "feature.fixBunnyPaletteAfterMap.message": "Naprawia zachowywanie przez królika kolorów zbroi Linka po zamknięciu ekranu mapy w Mrocznym Świecie.",
+  "feature.mountainGraphics.label": "Grafika Góry Śmierci",
+  "feature.mountainGraphics.message": "Góra Śmierci zachowuje własną grafikę, gdy polecisz tam, kiedy jeszcze pada deszcz, albo gdy przejdziesz pieszo przez jej krawędź.",
   "controls.function.saveState": "Zapisz stan {slot}",
   "controls.function.loadState": "Wczytaj stan {slot}",
   "controls.function.pause": "Pauza",
