@@ -2,7 +2,6 @@
 import { partSuffixOf } from './fields/part-suffix-of';
 import type { SettingBlock } from './setting-block.type';
 
-/** The option keys of a block, without the suffix a field with several rows adds. */
 const settingKeys = {
   shared: ({ key }: SettingBlock): string => `${key}_shared`,
   common: ({ key }: SettingBlock, field: string): string => `${key}${partSuffixOf(field)}`,

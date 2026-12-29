@@ -5,7 +5,6 @@ import type { BlockSetting, FieldValue, FieldValues, SettingBlock, SettingField,
 interface SettingBlockProps {
   block: SettingBlock;
   setting: BlockSetting;
-  /** The preset bar, which belongs to the view because it reads and writes the player's own presets. */
   presets?: ReactNode;
   onChange?: (next: BlockSetting) => void;
 }
@@ -16,11 +15,11 @@ interface FieldListProps {
   onChange?: (field: string, value: FieldValue) => void;
 }
 
-interface FieldControlProps<F extends SettingField = SettingField, V extends FieldValue = FieldValue> {
-  field: F;
-  value: V;
+interface FieldControlProps {
+  field: SettingField;
+  value: FieldValue;
   label: string;
-  onChange?: (value: V) => void;
+  onChange?: (value: FieldValue) => void;
 }
 
 interface PlaceFieldsProps {

@@ -5,7 +5,6 @@ import { tabOfOption } from '@app/hooks/randomizer/option-tab-model/tab-of-optio
 import { FORM_SCOPE } from './option-presets.constants';
 import type { PresetScope } from './option-presets.type';
 
-/** The switches of an online session, such as Death Link, are the player's own and never part of a preset. */
 const isShareable = ({ group, locked }: OptionDef): boolean => group !== 'session' && !locked;
 
 const presetScopeKeys = (scope: PresetScope): ReadonlySet<string> => {

@@ -48,7 +48,7 @@ const hookSrcs = [
   'host_gates', 'hud_override', 'dialog_pacing', 'dialog_mirror', 'dialog_measure', 'dialog_presence', 'dialog_suppress', 'dialog_show_native', 'dialog_hook_state', 'dialog_glyphs', 'dialog_highlight', 'dialog_highlight_draw', 'dialog_extra_glyphs', 'dialog_letter_bank', 'dialog_wide_glyphs', 'running_man', 'music_hooks', 'sound_hooks',
   'view_gates', 'attract_view', 'spotlight_growth', 'attract_sprites', 'iris_wide', 'hide_space_beyond_walls', 'fixed_picture_edges',
   'room_clear_reach', 'sprite_room_reach', 'world_scroll_carry', 'mirror_wave_view', 'world_range_rows', 'entrance_fade_view', 'world_map_view', 'south_rows', 'scroll_both_areas',
-  'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'room_sprite_clear', 'telepathic_hints',
+  'wallmaster_gate', 'walk_speed', 'turn_dash_end', 'bunny_receipt', 'flute_dig_spot', 'minigames/maze_field', 'minigames/maze_race', 'minigames/minigame_lists', 'minigames/minigame_prices', 'minigames/demand_payment', 'minigames/chest_games', 'minigames/digging_list', 'minigames/archery_goals', 'medallion_gates', 'medallion_signs', 'room_sprite_clear', 'telepathic_hints',
   'open_world', 'open_world_doors', 'open_world_floors', 'open_world_sprites', 'open_world_harm', 'open_world_flute',
   'cut_soldier_helmet', 'cut_duck_wing', 'cut_cannon_trooper', 'cut_eastern_symbol', 'cut_bully_friend',
   'cut_quarter_magic', 'cut_text_load', 'cut_wanted_sign', 'cut_hylian_glyphs', 'cut_skull_statue',

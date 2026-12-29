@@ -1,5 +1,5 @@
 /* @layer shared-game @kind logic */
-import { codecOf } from './fields/codec-of';
+import { boundField } from './fields/bound-field';
 import { placesOfBlock } from './places-of-block';
 import { settingKeys } from './setting-keys';
 import type { PartialOptionValues } from '../options.type';
@@ -8,9 +8,8 @@ import type { FieldValues, SettingFields } from './setting-field.type';
 
 const readFields = (fields: SettingFields, values: PartialOptionValues, keyOf: (field: string) => string): FieldValues =>
   Object.fromEntries(Object.entries(fields)
-    .map(([id, field]) => [id, codecOf(field).read(field, (suffix) => values[`${keyOf(id)}${suffix}`])]));
+    .map(([id, field]) => [id, boundField(field).read((suffix) => values[`${keyOf(id)}${suffix}`])]));
 
-/** The setting a snapshot holds. A missing or impossible value reads as the start value. */
 const settingOfValues = <P extends SettingFields, C extends SettingFields>(
   block: SettingBlock<P, C>, values: PartialOptionValues,
 ): BlockSetting<P, C> => {

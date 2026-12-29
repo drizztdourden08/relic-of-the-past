@@ -35,6 +35,8 @@ void GameHook_ModuleFrameEnd(void) {
   GbaAlttp_BasketFrameEnd();
   CutQuarterMagic_FrameEnd();
   CutSoldierHelmet_FrameEnd();
+  // A dungeon that asks for no medallion in this seed stands open (medallion_gates.c).
+  MedallionGates_FrameEnd();
   // This hook runs after a module has finished building its frame and before the frame is
   // rasterised, so anything that needs to EDIT what the module produced belongs here and not at a
   // call-site of its own. The host menu's player-sprite blank is one such tenant; it resolves its

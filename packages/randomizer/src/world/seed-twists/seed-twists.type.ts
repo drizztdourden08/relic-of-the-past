@@ -6,6 +6,7 @@ interface SeedTwists {
   fourSwordPalace?: boolean;
   /** Only when the seed changes one of the minigames. */
   minigames?: MinigameSettings;
+  hideMedallionSigns?: boolean;
 }
 
 export type { SeedTwists };

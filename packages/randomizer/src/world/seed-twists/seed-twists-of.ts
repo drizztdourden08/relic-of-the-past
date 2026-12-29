@@ -1,6 +1,7 @@
 /* @layer shared-game @kind logic */
 import { fluteDigSpotOfSeed } from '../flute-dig-spot';
 import { fourSwordPalaceOf } from '../four-sword-palace';
+import { hidesMedallionSigns } from '../medallions';
 import { changesMinigames } from '../minigames/settings/changes-minigames';
 import { minigameSettingsOf } from '../minigames/settings';
 import type { RandomizerOptionsSnapshot } from '../options.type';
@@ -13,6 +14,7 @@ const seedTwistsOf = (seed: string, values: RandomizerOptionsSnapshot['values'])
     ...(fluteDigSpot === undefined ? {} : { fluteDigSpot }),
     ...(changesMinigames(minigames) ? { minigames } : {}),
     ...(fourSwordPalaceOf(values) ? { fourSwordPalace: true } : {}),
+    ...(hidesMedallionSigns(values) ? { hideMedallionSigns: true } : {}),
   };
 };
 

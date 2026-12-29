@@ -3,6 +3,7 @@ import { clearFluteDigSpot } from '../../flute-dig-spot';
 import { clearItemPower } from '../../item-power';
 import { clearMazeRace } from '../../maze-field';
 import { clearMinigameTables } from '../../minigames';
+import { clearMedallionGates } from '../../medallion-gates';
 import { clearProgressiveTiers } from '../../progressive-tiers';
 import { clearRetroBow } from '../../retro-bow';
 import { clearRetroShelves } from '../../retro-shelf';
@@ -18,6 +19,7 @@ const disarmItemBehavior = (): void => {
   clearTelepathicHints();
   clearMinigameTables();
   clearMazeRace();
+  clearMedallionGates();
   clearItemPower();
   clearRetroShelves();
   clearRetroBow();

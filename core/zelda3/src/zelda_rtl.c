@@ -711,6 +711,7 @@ void ZeldaDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
   // developer tools that read them are on.
   g_ppu_diag = (enhanced_features0 & kFeatures0_DeveloperTools) ? 1 : 0;
 
+  GameHook_MedallionSigns(g_zenv.ppu->vram);  // the seed's medallion on the ground (medallion_signs.c)
   GameHook_DialogHighlightDrawBegin();  // undone by the End call after the draw (dialog_highlight_draw.c)
   GameHook_ReplaceHandOver(g_zenv.ppu, render_flags);  // undone by GameHook_ReplaceDrawEnd after the draw
   PpuBeginDrawing(g_zenv.ppu, pixel_buffer, pitch, render_flags);

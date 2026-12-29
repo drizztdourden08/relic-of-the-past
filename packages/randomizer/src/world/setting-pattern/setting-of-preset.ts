@@ -2,7 +2,6 @@
 import { startSettingOf } from './start-setting-of';
 import type { BlockSetting, SettingBlock, SettingPreset } from './setting-block.type';
 
-/** The start setting with what the preset changes, for every place alike. */
 const settingOfPreset = (block: SettingBlock, { place, common }: SettingPreset): BlockSetting => {
   const start = startSettingOf(block);
   return {

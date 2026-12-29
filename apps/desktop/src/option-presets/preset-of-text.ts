@@ -18,7 +18,6 @@ const parsedOf = (text: string): unknown => {
   }
 };
 
-/** Reads a shared preset. Options this version does not know, or values they do not take, are left out. */
 const presetOfText = (text: string): PresetRead => {
   const parsed = parsedOf(text);
   if (!isRecord(parsed)) return { ok: false };

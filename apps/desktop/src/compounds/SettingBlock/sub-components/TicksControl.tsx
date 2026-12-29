@@ -1,11 +1,12 @@
 /* @layer renderer-components @kind component */
 import { useText } from '@drizztdourden08/brock-react';
 import { ToggleGroup } from '@drizztdourden08/tessera/primitives';
-import type { TicksField } from '@rotp/randomizer';
+import { fieldValueIs } from '@rotp/randomizer';
 import type { FieldControlProps } from '../SettingBlock.type';
 
-const TicksControl = ({ field, value, onChange }: FieldControlProps<TicksField, readonly string[]>) => {
+const TicksControl = ({ field, value, onChange }: FieldControlProps) => {
   const text = useText();
+  if (field.kind !== 'ticks' || !fieldValueIs.list(value)) return null;
   return (
     <ToggleGroup
       size="sm"

@@ -1,7 +1,7 @@
 /* @layer shared-game @kind types */
 import type { ItemKey } from '../item-ids';
 import type { LocationKey } from '../location-key';
-import type { MedallionId } from '../item-groups';
+import type { MedallionPair } from '../medallions/medallion-pair.type';
 import type { AccessibilityMode } from '../accessibility/accessibility.type';
 import type { DarkRoomSetting, ItemPowerSetting } from '@rotp/game-core';
 import type { StoryGateSetting } from '../story-gates/story-gate.type';
@@ -49,10 +49,7 @@ interface PlacementStats {
 
 interface Placement extends SeedTwists {
   seed: string;
-  medallions: {
-    mire: MedallionId;
-    turtleRock: MedallionId;
-  };
+  medallions: MedallionPair;
   locations: Record<LocationKey, ItemKey>;
   shopPrices: ShopPriceView;
   pondDemands: PondDemandView;

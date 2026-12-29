@@ -9,6 +9,7 @@ import { applyQuiverIcon } from '../quiver-icon';
 import { applyCurrencySymbols } from '../currency-symbols';
 import { armMazeRace } from '../maze-field';
 import { armMinigameTables } from '../minigames';
+import { armMedallionGates } from '../medallion-gates';
 import { armTelepathicHints } from '../telepathic-hints';
 import { buildPhysicalPlan, withForeignIcons, pondSessionOf, resolveLocalItemId, pondDemandSessionOf, wishPondSessionOf, minigameSessionOf, withRaceLuck } from '@rotp/randomizer';
 import { logPlanSummary } from './plan-summary-log';
@@ -57,6 +58,7 @@ const armSessionFromPlacement = async (
   armFluteDigSpot(placement.fluteDigSpot);
   armTelepathicHints(receiptTexts.hintMessages);
   armMazeRace(placement);
+  armMedallionGates(placement);
   armReceiptGates();
   armDungeonItemGrants();
   await armCapacitySession(capacity, tag, receiptTexts);

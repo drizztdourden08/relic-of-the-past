@@ -1,15 +1,16 @@
 /* @layer renderer-views @kind view */
 import { useMemo } from 'react';
 import { useT, useText } from '@drizztdourden08/brock-react';
-import { Button, ButtonRow, Grid, Text } from '@drizztdourden08/tessera/primitives';
+import { Button, ButtonRow, Grid, Stack, Text } from '@drizztdourden08/tessera/primitives';
 import { ItemCard, OptionGroup } from '@drizztdourden08/tessera/composites';
 import { BUILT_IN_PRESETS } from '@rotp/randomizer';
 import { FORM_SCOPE } from '@app/option-presets';
+import type { PresetValues } from '@app/option-presets';
 import { CARD_MIN_WIDTH } from './OptionPresets.constants';
 import { ownPresetActions } from './behavior/own-preset-actions';
 import { usePresetShelf } from './behavior/usePresetShelf';
 import { PresetDialogs } from './sub-components/PresetDialogs';
-import type { OptionPresetsProps, PresetValues } from './OptionPresets.type';
+import type { OptionPresetsProps } from './OptionPresets.type';
 
 const OptionPresets = ({ values, onApply }: OptionPresetsProps) => {
   const t = useT();
@@ -38,22 +39,24 @@ const OptionPresets = ({ values, onApply }: OptionPresetsProps) => {
         </Grid>
       </OptionGroup>
       <OptionGroup title={t('views-randomizer:presets.own')} tone="live">
-        <Text variant="caption">{own.length === 0 ? t('views-randomizer:presets.own.empty') : t('views-randomizer:presets.kept')}</Text>
-        <ButtonRow>
-          <Button size="sm" variant="primary" disabled={!loaded} onClick={() => ask({ kind: 'save' })}>{t('views-randomizer:presets.save')}</Button>
-          <Button size="sm" variant="secondary" disabled={!loaded} onClick={() => ask({ kind: 'add' })}>{t('views-randomizer:presets.add')}</Button>
-        </ButtonRow>
-        <Grid minColWidth={CARD_MIN_WIDTH} gap="sm">
-          {own.map((preset) => (
-            <ItemCard
-              key={preset.id}
-              title={preset.name}
-              details={t('views-randomizer:presets.changed', { count: Object.keys(preset.values).length })}
-              {...factsOf(preset.values)}
-              actions={ownPresetActions(preset, shelf, t)}
-            />
-          ))}
-        </Grid>
+        <Stack gap="sm">
+          <Text variant="caption">{own.length === 0 ? t('views-randomizer:presets.own.empty') : t('views-randomizer:presets.kept')}</Text>
+          <ButtonRow align="start">
+            <Button size="sm" variant="primary" disabled={!loaded} onClick={() => ask({ kind: 'save' })}>{t('views-randomizer:presets.save')}</Button>
+            <Button size="sm" variant="secondary" disabled={!loaded} onClick={() => ask({ kind: 'add' })}>{t('views-randomizer:presets.add')}</Button>
+          </ButtonRow>
+          <Grid minColWidth={CARD_MIN_WIDTH} gap="sm">
+            {own.map((preset) => (
+              <ItemCard
+                key={preset.id}
+                title={preset.name}
+                details={t('views-randomizer:presets.changed', { count: Object.keys(preset.values).length })}
+                {...factsOf(preset.values)}
+                actions={ownPresetActions(preset, shelf, t)}
+              />
+            ))}
+          </Grid>
+        </Stack>
       </OptionGroup>
       <PresetDialogs shelf={shelf} scope={FORM_SCOPE} />
     </>

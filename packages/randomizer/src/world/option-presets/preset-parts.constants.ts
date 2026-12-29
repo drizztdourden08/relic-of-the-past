@@ -20,7 +20,6 @@ const presetValues = (block: SettingBlock, id: string): OptionValues => {
   return valuesOfSetting(block, settingOfPreset(block, preset));
 };
 
-/** Parts several presets share. */
 const PRESET_PART = {
   plainShopsAndPonds: {
     [SHOP_MODE_KEY]: 'vanilla',

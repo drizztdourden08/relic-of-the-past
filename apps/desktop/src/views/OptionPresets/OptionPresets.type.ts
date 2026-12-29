@@ -1,12 +1,8 @@
 /* @layer renderer-components @kind types */
-import type { OptionValue } from '@rotp/randomizer';
-import type { OwnPreset, PresetDraft, PresetScope } from '@app/option-presets';
-
-type PresetValues = Readonly<Record<string, OptionValue>>;
+import type { OwnPreset, PresetDraft, PresetScope, PresetValues } from '@app/option-presets';
 
 interface OptionPresetsProps {
   values: PresetValues;
-  /** Left out for a seed that is already rolled: its options can be saved, not replaced. */
   onApply?: (values: PresetValues) => void;
 }
 
@@ -51,5 +47,5 @@ interface PresetDialogsProps {
 }
 
 export type {
-  OptionPresetsProps, PresetBarProps, PresetDialogsProps, PresetQuestion, PresetShelf, PresetShelfParams, PresetValues, ReadyPreset,
+  OptionPresetsProps, PresetBarProps, PresetDialogsProps, PresetQuestion, PresetShelf, PresetShelfParams, ReadyPreset,
 };
