@@ -19,7 +19,8 @@ export type { RaceLobbyPort, RaceLobbyRef, RaceOpenConfig, RaceOpenResult } from
 export { roomCountdownOf } from './room/room-countdown-of';
 export { roomPackets } from './room/room-packets';
 export { roomPlacesOf } from './room/room-places-of';
-export type { RoomPlayer, RoomRules } from './room/room-race.type';
+export type { RoomPacket, RoomPlayer, RoomRules } from './room/room-race.type';
 export { roomRulesOf } from './room/room-rules-of';
+export { roomSlotOf } from './room/room-slot-of';
 export { RACE_MODE_KEY, ROOM_COUNTDOWN_S, RULES_UNKNOWN } from './room/room.constants';
 export { RACE_LOBBY_AT_START } from './port/race-lobby-at-start.constants';

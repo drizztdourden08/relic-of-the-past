@@ -130,7 +130,7 @@
   "room.address": "Dirección de la sala",
   "room.address-later": "Puedes añadirla después, cuando la sala esté abierta.",
   "room.password": "Contraseña de la sala",
-  "room.connect": "Conectar",
+  "room.connect": "Usar esta dirección",
   "room.files-shared": "Una sala para todos. El archivo de jugador contiene a todos los jugadores.",
   "room.files-own-copy": "Una sala propia para cada jugador, todas abiertas desde el mismo juego.",
   "room.others": "Otros jugadores",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Carrera abandonada",
   "room.unreachable": "No se pudo leer la sala: {reason}",
   "room.no-race": "Esta sala no contiene ninguna carrera. Pide al anfitrión el archivo de jugador.",
-  "problem.no-others": "Nombra al menos a otro jugador."
+  "problem.no-others": "Nombra al menos a otro jugador.",
+  "room.on-play": "El juego se conecta cuando pulsas Jugar."
 }

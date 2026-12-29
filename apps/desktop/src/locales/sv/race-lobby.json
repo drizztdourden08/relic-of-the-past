@@ -130,7 +130,7 @@
   "room.address": "Rummets adress",
   "room.address-later": "Du kan fylla i den senare, när rummet är öppet.",
   "room.password": "Rummets lösenord",
-  "room.connect": "Anslut",
+  "room.connect": "Använd adressen",
   "room.files-shared": "Ett rum för alla. Spelarfilen innehåller alla spelare i loppet.",
   "room.files-own-copy": "Ett eget rum för varje spelare, alla öppnade från samma spel.",
   "room.others": "Andra spelare",
@@ -144,5 +144,6 @@
   "room.said-forfeit": "Gav upp loppet",
   "room.unreachable": "Rummet kunde inte läsas: {reason}",
   "room.no-race": "Rummet innehåller inget lopp. Be värden om spelarfilen.",
-  "problem.no-others": "Ange minst en annan spelare."
+  "problem.no-others": "Ange minst en annan spelare.",
+  "room.on-play": "Spelet ansluter när du trycker på Spela."
 }
