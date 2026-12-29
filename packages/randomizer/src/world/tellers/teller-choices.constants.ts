@@ -3,7 +3,6 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ItemId } from '@rotp/game-data';
 import { itemNameText } from '../display-names/item-name-text';
 import { ITEM } from '../item-ids';
-import { START_GEAR } from '../start-of-game/start-gear.constants';
 import { WAY } from '../setting-blocks/setting-words.constants';
 import type { SettingChoice } from '../setting-pattern';
 
@@ -43,7 +42,23 @@ const STAY_CHOICES: readonly SettingChoice[] = [
 ];
 
 const MAJOR_ITEMS: Readonly<Record<string, readonly ItemId[]>> = {
-  ...Object.fromEntries(Object.entries(START_GEAR).map(([value, item]) => [value, [item]] as const)),
+  'lamp': [ITEM.lamp],
+  'boots': [ITEM.pegasusBoots],
+  'flippers': [ITEM.flippers],
+  'hookshot': [ITEM.hookshot],
+  'hammer': [ITEM.hammer],
+  'fire-rod': [ITEM.fireRod],
+  'ice-rod': [ITEM.iceRod],
+  'book': [ITEM.bookOfMudora],
+  'net': [ITEM.bugCatchingNet],
+  'mirror': [ITEM.magicMirror],
+  'moon-pearl': [ITEM.moonPearl],
+  'cape': [ITEM.cape],
+  'somaria': [ITEM.caneOfSomaria],
+  'byrna': [ITEM.caneOfByrna],
+  'bombos': [ITEM.bombos],
+  'ether': [ITEM.ether],
+  'quake': [ITEM.quake],
   bow: [ITEM.bow, ITEM.silverBow, ITEM.progressiveBow, ITEM.progressiveBowAlt],
   gloves: [ITEM.powerGlove, ITEM.titansMitts, ITEM.progressiveGlove],
   sword: [ITEM.fighterSword, ITEM.masterSword, ITEM.temperedSword, ITEM.goldenSword, ITEM.progressiveSword],
