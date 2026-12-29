@@ -38,6 +38,20 @@ const INPUT_FEATURES: FeatureDef[] = [
     live: true,
   },
   {
+    id: 'oppositeDirections',
+    label: msg('profiles:controls.directions.opposite.label'),
+    description:
+      'The core gets left and right, or up and down, in one frame (GameHook_PadDirections, core/game-hooks/original_quirks.c). Without it both are dropped at the start of ZeldaRunFrame.',
+    userMessage: msg('profiles:controls.directions.opposite.description'),
+    group: 'Input',
+    kind: 'host-event',
+    origin: 'relic',
+    default: false,
+    requires: [],
+    affectsVanillaParity: true,
+    live: true,
+  },
+  {
     id: 'haptics',
     label: msg('features:feature.haptics.label'),
     description: 'Emits rumble/haptic events to the host on game events (damage, pickups, etc.).',

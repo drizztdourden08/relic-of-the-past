@@ -107,6 +107,7 @@
   "setting.jaScreenEdges": "画面の端での鏡と薬, Mirror and potion at a screen edge, mirror wrap screen wrap bottle adventure yba edge glitch japanese 1.0",
   "setting.jaFallTouch": "落ちるリンクに敵が当たる, Enemies touch a falling Link, pit fall enemy touch mothula glitch japanese 1.0",
   "setting.jaBombRecoil": "昔の爆弾の反動, Old bomb recoil, bomb recoil blast direction glitch japanese 1.0",
+  "setting.oppositeDirections": "左右の同時押し, Left and right together, left right up down together both opposite directions",
   "setting.dialogSpeed": "文字の速さ, 表示速度, 瞬時, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, 速度, 速さ, 速い, 遅い, スピード, Text Speed, dialog text speed fast slow instant pacing multiplier",
   "setting.dialogHoldToAccelerate": "Aボタン, 長押し, 早送り, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, 速度, 速さ, 速い, 遅い, スピード, Hold A to Accelerate, dialog hold a accelerate fast forward speed button",
   "setting.dialogFillOnB": "Bボタン, 全文表示, スキップ, 飛ばす, 会話, セリフ, メッセージ, テキスト, メッセージウィンドウ, B Completes the Box, dialog b complete fill box skip typing advance",
