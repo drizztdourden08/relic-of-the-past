@@ -114,6 +114,7 @@ const LIVE_SETTING_KEYS = [
   'modernScheme',
   'mapOnSelect',
   'inputWhileUnfocused',
+  'oppositeDirections',
   'overworldEdgeEffect',
   'hideSpaceBeyondWalls',
   'clearOldRoomEnemies',

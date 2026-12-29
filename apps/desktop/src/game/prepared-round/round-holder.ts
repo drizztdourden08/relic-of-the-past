@@ -1,4 +1,6 @@
 /* @layer bridge-wasm @kind logic */
-const roundHolder: { before: ArrayBuffer | null } = { before: null };
+import type { HeldRound } from './prepared-round.type';
+
+const roundHolder: HeldRound = { before: null, state: null };
 
 export { roundHolder };

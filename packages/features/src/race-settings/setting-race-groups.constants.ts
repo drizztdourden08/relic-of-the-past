@@ -53,6 +53,7 @@ const SETTING_RACE_GROUPS = {
   jaScreenEdges: 'gameplay',
   jaFallTouch: 'gameplay',
   jaBombRecoil: 'gameplay',
+  oppositeDirections: 'gameplay',
 
   jaFileSelectStyle: 'language',
   langMenuScreens: 'language',

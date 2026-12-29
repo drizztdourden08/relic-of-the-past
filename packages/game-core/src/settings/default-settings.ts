@@ -172,6 +172,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   },
   hapticsEnabled: true,
   inputWhileUnfocused: false,
+  oppositeDirections: false,
 
   cheatsEnabled: false,
   vanillaSafe: false,
