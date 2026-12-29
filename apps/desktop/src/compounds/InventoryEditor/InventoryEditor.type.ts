@@ -135,11 +135,7 @@ type AbilityTextGridProps = PanelProps & {
   view: InventoryView;
 };
 
-type EditorHeadingProps = PanelProps & {
-  name: PauseLabelKey;
-  tiles: number;
-  cols: number;
-};
+type EditorHeadingProps = PanelProps & { name: PauseLabelKey; tiles: number; cols: number };
 
 type ItemGridCellProps = {
   slot: number;
