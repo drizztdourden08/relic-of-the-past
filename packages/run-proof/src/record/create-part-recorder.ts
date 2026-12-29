@@ -63,6 +63,7 @@ const createPartRecorder = ({ core, boot, store }: PartRecorderInput): PartRecor
       state.startedAt = ask(REPLAY.ticks);
       state.setupCalls = calls.length;
     },
+    isStarted: () => state.startedAt !== null,
     read: () => ({
       boot, blobs: [...store.blobs], calls: [...calls], pauses: [...pauses], free: [], ...state,
       runs: readWords(core, ask(REPLAY.runs), ask(REPLAY.runCount) * RUN_WORDS),

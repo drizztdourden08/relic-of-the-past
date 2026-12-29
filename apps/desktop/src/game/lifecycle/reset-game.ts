@@ -39,12 +39,12 @@ const stopSessionServices = (): void => {
 };
 
 const resetGame = async (): Promise<void> => {
+  await endProof();
   await saveBeforeQuit();
   countRunReset();
   await stopRunClock();
   await endSession();
   stopSessionServices();
-  await endProof();
   rotpCore.stop();
   raceHold.forget();
   setModule(null);
