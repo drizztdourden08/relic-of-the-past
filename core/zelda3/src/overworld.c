@@ -3580,7 +3580,7 @@ fail:
     return 0;
   }
 
-  int maze_secret = GameHook_MazeSecret(pos);
+  int maze_secret = GameHook_SecretUnder(pos);
   if (maze_secret >= 0) {
     BYTE(dung_secrets_unk1) = maze_secret;
     AdjustSecretForPowder();
