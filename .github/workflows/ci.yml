@@ -30,8 +30,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: "Install libusb and pkg-config (Linux)"
-        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev pkg-config"
+      - name: "Install libusb, libudev and pkg-config (Linux)"
+        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev libudev-dev pkg-config"
 
       # pnpm/action-setup takes the version from packageManager in the root package.json.
       # Naming a version here as well fails the step.
@@ -110,8 +110,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: "Install libusb and pkg-config (Linux)"
-        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev pkg-config"
+      - name: "Install libusb, libudev and pkg-config (Linux)"
+        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev libudev-dev pkg-config"
 
       # pnpm/action-setup takes the version from packageManager in the root package.json.
       # Naming a version here as well fails the step.
@@ -180,8 +180,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: "Install libusb and pkg-config (Linux)"
-        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev pkg-config"
+      - name: "Install libusb, libudev and pkg-config (Linux)"
+        run: "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev libudev-dev pkg-config"
 
       # pnpm/action-setup takes the version from packageManager in the root package.json.
       # Naming a version here as well fails the step.
