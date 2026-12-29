@@ -4,6 +4,7 @@ import type { CounterCore, SaveCounters } from './save-counters.type';
 
 const liveSaveCounters = (core: CounterCore): SaveCounters => ({
   soldAt: (shelf) => Number(core.ccall('WasmGetShopSlotSold', 'number', ['number'], [shelf])),
+  minigameItemsAt: (game) => Number(core.ccall('WasmMinigameItemsGiven', 'number', ['number'], [game])),
   throwsAt: (id) => {
     const water = WISH_POND_WATERS.find(({ instance }) => instance.id === id);
     return Number(water === undefined

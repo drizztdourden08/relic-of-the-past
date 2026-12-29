@@ -1,6 +1,6 @@
 /* @layer bridge-wasm @kind types */
-import type { MedallionId } from '../../world/item-groups';
+import type { MedallionPair } from '../../world/medallions';
 
-type Medallions = { mire: MedallionId; turtleRock: MedallionId };
+type Medallions = MedallionPair;
 
 export type { Medallions };

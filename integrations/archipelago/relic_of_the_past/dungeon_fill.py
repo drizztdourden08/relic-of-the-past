@@ -9,9 +9,11 @@ pinned item kept to its own dungeon by the location's item rule (set in
 __init__.set_rules).
 
 Some prize orders leave no placement for the keys (a crystal that opens a
-dungeon sitting behind that dungeon's own boss). The engine answers that by
-retrying the whole attempt on a derived seed, and so does this pass: a fresh
-prize order and a fresh shuffle, up to the engine's own attempt count.
+dungeon sitting behind that dungeon's own boss), and some lock themselves with
+no dungeon item to place at all (a pendant behind an item its owner trades only
+for that pendant). The engine answers both by retrying the whole attempt on a
+derived seed, and so does this pass: a fresh prize order and a fresh shuffle, up
+to the engine's own attempt count.
 """
 from BaseClasses import CollectionState
 from Fill import fill_restrictive
@@ -30,6 +32,28 @@ def _place_prizes(world, prizes: dict, by_key: dict) -> list:
     return [by_key[slot] for slot in slots]
 
 
+def _whole_pool_state(world) -> CollectionState:
+    """The engine's assumed state: the whole pool held, and what is already placed (events,
+    locked spots, the prizes) only once it is reached. get_all_state would hand the prizes
+    over for free, and a prize order that locks itself would then pass."""
+    state = CollectionState(world.multiworld)
+    for item in world.multiworld.itempool:
+        state.collect(item, True)
+    state.sweep_for_advancements()
+    return state
+
+
+def _stands(world) -> bool:
+    """Whether the goal can be met, and what is placed so far be had, with the whole pool in hand."""
+    state = _whole_pool_state(world)
+    if not world.multiworld.completion_condition[world.player](state):
+        return False
+    if world.options.accessibility == "minimal":
+        return True
+    return all(location.can_reach(state) for location in world.multiworld.get_filled_locations(world.player)
+               if location.advancement)
+
+
 def _fill_dungeons(world, entries: list, candidates: list) -> list:
     """One shuffle; returns the items it could not place (empty when every item found a spot)."""
     items = [world.create_item_by_key(entry["item"]) for entry in entries]
@@ -37,14 +61,7 @@ def _fill_dungeons(world, entries: list, candidates: list) -> list:
         return []
     locations = list(candidates)
     world.random.shuffle(locations)
-    # The engine's assumed state: the whole pool held, and what is already placed (events,
-    # locked spots, the prizes) only once it is reached. get_all_state would hand the prizes
-    # over for free, and a prize order that locks itself would then pass.
-    state = CollectionState(world.multiworld)
-    for item in world.multiworld.itempool:
-        state.collect(item, True)
-    state.sweep_for_advancements()
-    fill_restrictive(world.multiworld, state, locations, items, single_player_placement=True, lock=True,
+    fill_restrictive(world.multiworld, _whole_pool_state(world), locations, items, single_player_placement=True, lock=True,
                      allow_excluded=True, allow_partial=True, name="Relic of the Past dungeon items")
     return items
 
@@ -65,8 +82,8 @@ def prefill(world, model: dict, by_key: dict) -> None:
     for _ in range(ATTEMPTS):
         prize_slots = _place_prizes(world, model["prizes"], by_key)
         left = _fill_dungeons(world, entries, candidates)
-        if not left:
+        if not left and _stands(world):
             return
         _clear(candidates + prize_slots)
-    raise RuntimeError(f"relic_of_the_past: no prize order left room for the dungeon items in {ATTEMPTS} "
-                       f"attempts, last left over: {[item.name for item in left]}")
+    raise RuntimeError(f"relic_of_the_past: no prize order can be finished in {ATTEMPTS} attempts, "
+                       f"dungeon items last left over: {[item.name for item in left]}")

@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Este servidor aún no puede alojar carreras.",
   "failure.rate-limited": "Demasiados intentos. Espera un momento.",
   "failure.refused": "El anfitrión no te dejó entrar.",
+  "failure.setup-refused": "El servidor conoce este juego en otra versión y rechaza la carrera.",
   "failure.no-host-key": "Este equipo no tiene la clave de anfitrión de la sala. Crea la carrera de nuevo.",
   "end.ended": "Carrera terminada",
   "chip.race-ended": "Terminada por el anfitrión",

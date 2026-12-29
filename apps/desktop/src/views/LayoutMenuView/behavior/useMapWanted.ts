@@ -1,16 +1,18 @@
 /* @layer renderer-hud @kind hook */
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { setMapWanted } from '@rotp/game-core';
 import type { HudMenu } from '@rotp/hud';
 import { useHudSettingsStore } from '@app/stores/hud-settings-store';
+import { menuShowsWorldMap } from './menu-shows-world-map';
 
-const useMapWanted = ({ mapPresses = [] }: HudMenu): void => {
-  const wanted = useHudSettingsStore((s) => s.hasOwnMaps) && mapPresses.length > 0;
+const useMapWanted = (menu: HudMenu): void => {
+  const isWanted = useHudSettingsStore((s) => s.hasOwnMaps) && Boolean(menu.mapPresses?.length);
+  const hasWorld = useMemo(() => menuShowsWorldMap(menu), [menu]);
 
   useEffect(() => {
-    setMapWanted(wanted);
-    return () => setMapWanted(false);
-  }, [wanted]);
+    setMapWanted({ dungeon: isWanted, world: isWanted && hasWorld });
+    return () => setMapWanted({ dungeon: false, world: false });
+  }, [hasWorld, isWanted]);
 };
 
 export { useMapWanted };

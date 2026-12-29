@@ -1370,7 +1370,7 @@ void Sprite_GoodOrBadArcheryTarget(int k) {
     if (sprite_delay_aux2[k]) {
       if (sprite_delay_aux2[k] == 96 && !submodule_index) {
         sprite_delay_main[0] = 112;
-        link_rupees_goal += kArcheryGame_CashPrize[sprite_B[k] - 1];
+        link_rupees_goal += GameHook_ArcheryPay(sprite_B[k], kArcheryGame_CashPrize[sprite_B[k] - 1]);
       }
       sprite_flags2[k] |= 5;
       ArcheryGame_DrawPrize(k);
@@ -1815,19 +1815,19 @@ void ArcheryGame_Host(int k) {  // 858217
     sprite_flags4[k] = 10;
     if (Sprite_CheckDamageToLink_same_layer(k) && filtered_joypad_L & 0x80) {
       sprite_ai_state[k] = 1;
-      ArcheryGameGuy_ShowMsg(k, 0x85);
+      ArcheryGameGuy_ShowMsg(k, GameHook_MinigameQuestion(kMinigame_Archery, 0x85));
     }
     break;
   case 1:
   case 3:
-    if (GameHook_ArcheryHostAccepts(!choice_in_multiselect_box && link_rupees_goal >= 20)) {
+    if (GameHook_ArcheryHostAccepts(!choice_in_multiselect_box && GameHook_MinigameCanPay(kMinigame_Archery, 20))) {
       sprite_head_dir[k] = 0;
       byte_7E0B88 = 0;
       sprite_ai_state[k] = 2;
       ArcheryGameGuy_ShowMsg(k, 0x86);
     } else {
       sprite_ai_state[k] = 0;
-      ArcheryGameGuy_ShowMsg(k, GameHook_ArcheryRefusalMessage(0x87));
+      ArcheryGameGuy_ShowMsg(k, GameHook_ArcheryRefusalMessage(GameHook_MinigameRefusal(kMinigame_Archery, 0x87)));
     }
     break;
   case 2:
@@ -1850,10 +1850,10 @@ void ArcheryGame_Host_ProctorGame(int k) {  // 8582d4
   static const uint8 kArcheryGame_Flags[18] = { 0x33, 0x33, 0xb3, 0xb3, 0x73, 0x73, 0xf3, 0xf3, 0x32, 0x32, 0x32, 0x32, 0x32, 0x32, 0x32, 0x32, 0x32, 0x32 };
 
   if (!sprite_head_dir[k]) {
-    archery_game_arrows_left = 5;
+    archery_game_arrows_left = GameHook_ArcheryArrows(5);
     Sprite_InitializeSecondaryItemMinigame(2);
     sprite_delay_aux1[k] = 39;
-    link_rupees_goal -= 20;
+    GameHook_MinigamePay(kMinigame_Archery, 20);
     sprite_head_dir[k]++;
   }
   Oam_AllocateFromRegionA(0x34);
@@ -1862,7 +1862,7 @@ void ArcheryGame_Host_ProctorGame(int k) {  // 8582d4
     return;
   OamEnt *oam = GetOamCurPtr();
   int i = sprite_delay_aux1[k] ? kArcheryGame_NumSpr[sprite_delay_aux1[k] >> 3] : archery_game_arrows_left;
-  i = i * 2 + 7;
+  i = GameHook_ArcheryArrowsShown(i) * 2 + 7;
   do {
     SetOamPlain(oam, info.x - 20 + kArcheryGame_X[i] + 1, info.y - 48 + kArcheryGame_Y[i] + 1,
                  kArcheryGame_Char[i], kArcheryGame_Flags[i], 0);
@@ -1871,9 +1871,11 @@ void ArcheryGame_Host_ProctorGame(int k) {  // 8582d4
   if (archery_game_arrows_left | sprite_delay_aux4[k] |
       ancilla_type[0] | ancilla_type[1] | ancilla_type[2] | ancilla_type[3] | ancilla_type[4])
     return;
+  if (GameHook_ArcheryGives())
+    return;
   sprite_flags4[k] = 0xA;
   if (Sprite_CheckDamageToLink_same_layer(k) && filtered_joypad_L & 0x80) {
-    ArcheryGameGuy_ShowMsg(k, 0x88);
+    ArcheryGameGuy_ShowMsg(k, GameHook_MinigameQuestion(kMinigame_Archery, 0x88));
     sprite_ai_state[k] = 3;
   }
 }
@@ -1885,6 +1887,8 @@ void ArcheryGame_DrawPrize(int k) {  // 8584cf
   static const int8 kGoodArcheryTarget_Draw_Flags[5] = {0x38, 0x38, 0x34, 0x35, 0x35};
   static const uint8 kGoodArcheryTarget_Draw_Char3[6] = {0x12, 0x32, 0x31, 3, 0x22, 0x33};
   static const uint8 kGoodArcheryTarget_Draw_Char4[6] = {0x7c, 0x7c, 0x22, 2, 0x12, 0x33};
+  if (GameHook_ArcheryDrawPay(k))
+    return;
   PrepOamCoordsRet info;
   if (Sprite_PrepOamCoordOrDoubleRet(k, &info))
     return;
@@ -3033,8 +3037,8 @@ void Sprite_52_KingZora(int k) {  // 85995b
         sprite_delay_main[k] = 0x30;
       }
     } else if (j == 78) {
-      if (choice_in_multiselect_box == 0 && link_rupees_goal >= 500) {
-        link_rupees_goal -= 500;
+      if (choice_in_multiselect_box == 0 && link_rupees_goal >= GameHook_SellerPrice(kSeller_KingZora, 500)) {
+        link_rupees_goal -= GameHook_SellerPrice(kSeller_KingZora, 500);
         dialogue_message_index = 0x144;
         Sprite_ShowMessageMinimal();
         sprite_E[k] = 1;
@@ -6205,7 +6209,7 @@ void Sprite_BottleVendor(int k) {  // 85ea79
       sprite_ai_state[k] = 1;
     break;
   case 1:  // selling
-    if (choice_in_multiselect_box == 0 && link_rupees_goal >= 100) {
+    if (choice_in_multiselect_box == 0 && link_rupees_goal >= GameHook_SellerPrice(kSeller_BottleMerchant, 100)) {
       Sprite_ShowMessageUnconditional(0xd2);
       sprite_ai_state[k] = 2;
     } else {
@@ -6217,7 +6221,7 @@ void Sprite_BottleVendor(int k) {  // 85ea79
     item_receipt_method = 0;
     Link_ReceiveItem(0x16, 0);
     sram_progress_indicator_3 |= 2;
-    link_rupees_goal -= 100;
+    link_rupees_goal -= GameHook_SellerPrice(kSeller_BottleMerchant, 100);
     sprite_ai_state[k] = 0;
     break;
   case 3:  // buying
@@ -6488,9 +6492,12 @@ void Sprite_HeartContainer(int k) {  // 85ef47
 
 void Sprite_HeartPiece(int k) {  // 85f020
   static const uint16 kHeartPieceMsg[4] = {0x158, 0x155, 0x156, 0x157};
+  if (GameHook_MazeItemWaits())
+    return;
   if (!sprite_ai_state[k]) {
     sprite_ai_state[k]++;
-    HeartUpgrade_CheckIfAlreadyObtained(k);
+    if (!GameHook_IsDugItem(k))
+      HeartUpgrade_CheckIfAlreadyObtained(k);
     if (!sprite_state[k])
       return;
   }
@@ -7626,6 +7633,7 @@ void SpritePrep_ArrowGame_bounce(int k) {  // 868ba2
     sprite_floor[i] = link_is_on_lower_level;
     sprite_subtype2[i] = GetRandomNumber();
   }
+  GameHook_ArcheryTargets();
   sprite_ignore_projectile[k]++;
   sprite_subtype[k] = link_num_arrows;
 }
@@ -12991,6 +12999,8 @@ void Sprite_MazeGameLady(int k) {  // 8dcb5c
     sprite_ai_state[k] = 2;
     break;
   case 2:  // accumulate time
+    if (GameHook_MazeStartsAgain(k))
+      break;
     if (++sprite_A[k] == 63) {
       sprite_A[k] = 0;
       word_7FFE00 += 1;
@@ -13038,7 +13048,7 @@ void Sprite_MazeGameGuy(int k) {  // 8dcbf2
     if (save_ow_event_info[BYTE(overworld_screen_index)] & 0x40) {
       Sprite_ShowMessageUnconditional(0xcf);
       sprite_ai_state[k] = 4;
-    } else if (word_7FFE04 < 16) {
+    } else if (word_7FFE04 < GameHook_MazeLimit(16)) {
       Sprite_ShowMessageUnconditional(0xcd);
       sprite_D[k] = sprite_head_dir[k] = (uint8)link_player_handler_state;  // wtf
       sprite_ai_state[k] = 3;
@@ -19246,7 +19256,7 @@ void Sprite_D5_DigGameGuy(int k) {  // 9dfc38
   case 0:  // intro
     if ((uint8)(sprite_y_lo[k] + 7) < BYTE(link_y_coord) && Sprite_DirectionToFaceLink(k, NULL) == 2) {
       if (follower_indicator == 0) {
-        if (Sprite_ShowSolicitedMessage(k, 0x187) & 0x100)
+        if (Sprite_ShowSolicitedMessage(k, GameHook_MinigameQuestion(kMinigame_Digging, 0x187)) & 0x100)
           sprite_ai_state[k]++;
       } else {
         Sprite_ShowSolicitedMessage(k, 0x18c);
@@ -19254,8 +19264,7 @@ void Sprite_D5_DigGameGuy(int k) {  // 9dfc38
     }
     break;
   case 1:  // do you want to play
-    if (choice_in_multiselect_box == 0 && link_rupees_goal >= 80) {
-      link_rupees_goal -= 80;
+    if (choice_in_multiselect_box == 0 && GameHook_MinigameTakeFee(kMinigame_Digging, 80)) {
       Sprite_ShowMessageUnconditional(0x188);
       sprite_ai_state[k] = 2;
       sprite_graphics[k] = 1;
@@ -19266,7 +19275,7 @@ void Sprite_D5_DigGameGuy(int k) {  // 9dfc38
       Sprite_InitializeSecondaryItemMinigame(1);
       music_control = 14;
     } else {
-      Sprite_ShowMessageUnconditional(0x189);
+      Sprite_ShowMessageUnconditional(GameHook_MinigameRefusal(kMinigame_Digging, 0x189));
       sprite_ai_state[k] = 0;
     }
     break;
@@ -19284,7 +19293,7 @@ void Sprite_D5_DigGameGuy(int k) {  // 9dfc38
   case 3:  // start timer
     sprite_ai_state[k]++;
     super_bomb_indicator_unk1 = 0;
-    super_bomb_indicator_unk2 = 30;
+    super_bomb_indicator_unk2 = GameHook_DigSeconds(30);
     break;
   case 4:  // terminate
     if ((int8)super_bomb_indicator_unk2 > 0 || link_position_mode & 1)
@@ -25116,16 +25125,16 @@ void ChestGameGuy(int k) {  // 9eef90
   sprite_oam_flags[k] = (sprite_oam_flags[k] & 63) | (frame_counter << 3 & 64);
   switch (sprite_ai_state[k]) {
   case 0:
-    if ((uint8)(minigame_credits - 1) >= 2 && Sprite_ShowSolicitedMessage(k, 0x160) & 0x100)
+    if ((uint8)(minigame_credits - 1) >= GameHook_MinigameChests(kMinigame_Chest, 2) && Sprite_ShowSolicitedMessage(k, GameHook_MinigameQuestion(kMinigame_Chest, 0x160)) & 0x100)
       sprite_ai_state[k] = 1;
     break;
   case 1:
-    if (choice_in_multiselect_box == 0 && ShopItem_HandleCost(30)) {
-      minigame_credits = 2;
+    if (choice_in_multiselect_box == 0 && GameHook_MinigameTakeFee(kMinigame_Chest, 30)) {
+      minigame_credits = GameHook_MinigameChests(kMinigame_Chest, 2);
       Sprite_ShowMessageUnconditional(0x164);
       sprite_ai_state[k] = 2;
     } else {
-      Sprite_ShowMessageUnconditional(0x161);
+      Sprite_ShowMessageUnconditional(GameHook_MinigameRefusal(kMinigame_Chest, 0x161));
       sprite_ai_state[k] = 0;
     }
     break;
@@ -25182,16 +25191,16 @@ void MiniChestGameGuy(int k) {  // 9ef078
   Sprite_BehaveAsBarrier(k);
   switch (sprite_ai_state[k]) {
   case 0:
-    if ((uint8)(minigame_credits - 1) >= 2 && Sprite_ShowSolicitedMessage(k, 0x17e) & 0x100)
+    if ((uint8)(minigame_credits - 1) >= GameHook_MinigameChests(kMinigame_Kakariko, 2) && Sprite_ShowSolicitedMessage(k, GameHook_MinigameQuestion(kMinigame_Kakariko, 0x17e)) & 0x100)
       sprite_ai_state[k] = 1;
     break;
   case 1:
-    if (choice_in_multiselect_box == 0 && ShopItem_HandleCost(20)) {
-      minigame_credits = 1;
+    if (choice_in_multiselect_box == 0 && GameHook_MinigameTakeFee(kMinigame_Kakariko, 20)) {
+      minigame_credits = GameHook_MinigameChests(kMinigame_Kakariko, 1);
       Sprite_ShowMessageUnconditional(0x17f);
       sprite_ai_state[k] = 2;
     } else {
-      Sprite_ShowMessageUnconditional(0x180);
+      Sprite_ShowMessageUnconditional(GameHook_MinigameRefusal(kMinigame_Kakariko, 0x180));
       sprite_ai_state[k] = 0;
     }
     break;
@@ -25209,16 +25218,16 @@ void LostWoodsChestGameGuy(int k) {  // 9ef0f3
   Sprite_BehaveAsBarrier(k);
   switch (sprite_ai_state[k]) {
   case 0:
-    if ((uint8)(minigame_credits - 1) >= 2 && Sprite_ShowSolicitedMessage(k, 0x181) & 0x100)
+    if ((uint8)(minigame_credits - 1) >= GameHook_MinigameChests(kMinigame_LostWoods, 2) && Sprite_ShowSolicitedMessage(k, GameHook_MinigameQuestion(kMinigame_LostWoods, 0x181)) & 0x100)
       sprite_ai_state[k] = 1;
     break;
   case 1:
-    if (choice_in_multiselect_box == 0 && ShopItem_HandleCost(100)) {
-      minigame_credits = 1;
+    if (choice_in_multiselect_box == 0 && GameHook_MinigameTakeFee(kMinigame_LostWoods, 100)) {
+      minigame_credits = GameHook_MinigameChests(kMinigame_LostWoods, 1);
       Sprite_ShowMessageUnconditional(0x17f);
       sprite_ai_state[k] = 2;
     } else {
-      Sprite_ShowMessageUnconditional(0x180);
+      Sprite_ShowMessageUnconditional(GameHook_MinigameRefusal(kMinigame_LostWoods, 0x180));
       sprite_ai_state[k] = 0;
     }
     break;

@@ -102,6 +102,11 @@ const SWEDISH_GUIDES: GuideTexts = {
     ['He he. Tack. Det är faktiskt monstrens magi som får det att regna i träsket.'],
     ['Märket på marken där visar vilken magi du behöver. Då kanske regnet slutar.'],
   ],
+  gossipSwampSecret: [
+    ['He he. Tack. Det är faktiskt monstrens magi som får det att regna i träsket.'],
+    ['Det finns ett märke på marken där, men det är utslitet. Rätt magi måste du hitta själv.'],
+  ],
+  gossipSwampOpen: [['He he. Tack. Det har slutat regna i träsket. Ruinen där står öppen, sägs det.']],
   fortuneTower: [['Abrakadabra. Den sanne Hjälten hittar en skatt i tornet på berget.']],
 };
 

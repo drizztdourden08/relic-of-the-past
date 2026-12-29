@@ -4,6 +4,7 @@ import { markWorldZones } from '../world-zones';
 import { worldEventsOf } from '../events/world-events';
 import { regionRecords } from '../world-from-records';
 import { palaceKeepsLocation, palacePassagesOf } from '../four-sword-palace';
+import { minigameKeepsLocation, minigameSlotsOfRegion } from '../minigames/world-part';
 import { PASSAGES_BY_SOURCE } from './build-world.constants';
 import { buildLocation } from './build-location';
 import { buildShopLocation } from './build-shop-location';
@@ -25,8 +26,9 @@ const wiredRegionsOf = (options: WorldOptions): Map<RegionId, Region> => {
       .map((key) => buildLocation(key, record.id))
       .filter((location) => (keyDropShuffle || !location.kdsOnly)
         && (!location.pondSlot || pondPresent.has(location.key))
-        && palaceKeepsLocation(options, location.key));
-    for (const key of shopLocations.get(record.id) ?? []) {
+        && palaceKeepsLocation(options, location.key)
+        && minigameKeepsLocation(options.minigames, location.key));
+    for (const key of [...shopLocations.get(record.id) ?? [], ...minigameSlotsOfRegion(options.minigames, record.id)]) {
       locations.push(buildShopLocation(key, record.id));
     }
     const exits: Exit[] = [...(PASSAGES_BY_SOURCE.get(record.id) ?? []), ...palacePassagesOf(options, record.id)]

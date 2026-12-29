@@ -29,7 +29,6 @@ interface LockedOptionGroup {
 interface CatalogByLock {
   unlocked: OptionDef[];
   unlockedGroups: LockedOptionGroup[];
-  lockedGroups: LockedOptionGroup[];
 }
 
 export type { CatalogByLock, LockedOptionGroup, OptionControlProps, RandomizerOptionRowProps };

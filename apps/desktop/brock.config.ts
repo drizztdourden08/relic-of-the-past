@@ -156,7 +156,7 @@ export default defineBrockConfig({
         afterPackage: [publishStateFormat, shipArchipelagoBuilds, ...listOfficialBuilds],
       },
     },
-    attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json'], perFile: true },
+    attest: { stage: 'beforePackage', paths: ['build/archipelago/*.apworld', 'build/archipelago/archipelia.json', 'build/archipelago/archipelia.world.json'], perFile: true },
     afterAttest: [bundleWorldProof],
   },
 });

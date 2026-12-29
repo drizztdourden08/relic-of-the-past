@@ -45,6 +45,13 @@ bool GameHook_MapMarkDone(int mark, bool vanilla_done) {
   return dungeon ? GameHook_PalacePrizeTaken(dungeon->palace) : vanilla_done;
 }
 
+// A shuffled prize is told by the map of its dungeon. Asked for a map the host draws; the game's own map
+// names every prize.
+bool MapMark_PrizeIsTold(int mark) {
+  const MarkedDungeon *dungeon = DungeonOfMark(mark);
+  return dungeon == NULL || (link_dungeon_map & kUpperBitmasks[dungeon->palace]) != 0;
+}
+
 bool GameHook_MapMarkIsNumber(int *spr, uint8 *flags, uint8 *ch, bool vanilla_number) {
   bool is_mark = *spr >= kLastMarkSprite && *spr <= kFirstMarkSprite;
   const MarkedDungeon *dungeon = is_mark ? DungeonOfMark(kFirstMarkSprite - *spr) : NULL;

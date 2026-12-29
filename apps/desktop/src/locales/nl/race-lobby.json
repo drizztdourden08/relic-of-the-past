@@ -107,6 +107,7 @@
   "failure.protocol-unsupported": "Deze server kan nog geen races hosten.",
   "failure.rate-limited": "Te veel pogingen. Wacht even.",
   "failure.refused": "De host heeft je niet toegelaten.",
+  "failure.setup-refused": "De server kent dit spel in een andere versie en weigert de race.",
   "failure.no-host-key": "Dit apparaat heeft geen hostsleutel voor deze lobby. Maak de race opnieuw.",
   "end.ended": "Race beëindigd",
   "chip.race-ended": "Beëindigd door de host",

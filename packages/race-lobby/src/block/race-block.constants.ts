@@ -5,4 +5,6 @@ const FACT = { rom: 'rom-sha1', race: 'race-code', palace: 'extra-dungeon' } as 
 
 const YES = 'yes';
 
-export { FACT, GAME_ID, YES };
+const NO = 'no';
+
+export { FACT, GAME_ID, NO, YES };

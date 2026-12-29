@@ -1,5 +1,6 @@
 /* @layer shared-game @kind logic */
 import { buildFillWorld } from '../world/fill/fill-world';
+import { minigameWorldOf } from '../world/minigames/world-part';
 import { placementPondSpots } from './placement-pond-spots';
 import type { World } from '../world/world.type';
 import type { ActToken } from '../world/events/event-gate.type';
@@ -36,7 +37,10 @@ const worldFromPlacement = (
     dungeonItems: stats.dungeonItems,
     accessibility: stats.accessibility,
     fourSwordPalace: placement.fourSwordPalace === true,
+    minigames: minigameWorldOf(placement.seed, placement.minigames),
+    startItems: placement.startItems ?? [],
     medallions: placement.medallions,
+    ...(placement.sellers === undefined ? {} : { sellers: placement.sellers }),
     deliverableCapacityLocations: placementPondSpots(placement),
   });
   for (const [location, item] of Object.entries(placement.locations)) {
