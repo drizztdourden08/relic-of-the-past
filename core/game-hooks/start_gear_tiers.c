@@ -79,9 +79,7 @@ static bool IsUpgrade(uint8 item) {
 }
 
 bool StartTiers_Holds(uint8 item) {
-  return GameHook_IsProgressiveVirtualId(item) || GameHook_IsProgressiveCapacityId(item) || IsUpgrade(item) || IsPouch(item) ||
-         FindTier(item) != NULL || IndexOf(kStartBottles, countof(kStartBottles), item) >= 0 ||
-         IndexOf(kStartHearts, countof(kStartHearts), item) >= 0;
+  return GameHook_IsProgressiveVirtualId(item) || GameHook_IsProgressiveCapacityId(item) || IsUpgrade(item) || IsPouch(item) || FindTier(item) != NULL || IndexOf(kStartBottles, countof(kStartBottles), item) >= 0 || IndexOf(kStartHearts, countof(kStartHearts), item) >= 0;
 }
 
 static void GiveTier(const StartTier *tier) {
@@ -118,7 +116,8 @@ static void Climb(int family, int rungs) {
 }
 
 static void GiveUpgrade(uint8 item) {
-  int family = item >= kUpgrade_FirstMagic ? 2 : item >= kUpgrade_FirstArrows ? 1 : 0;
+  int family = item >= kUpgrade_FirstMagic ? 2 : item >= kUpgrade_FirstArrows ? 1
+                                                                              : 0;
   Climb(family, (item & 7) + 1);
 }
 
