@@ -54,6 +54,55 @@ const ENGLISH_GUIDES: GuideTexts = {
     ['Whoever holds it keeps his form in the Dark World. Do not forget it.'],
   ],
   tileZelda: [['Can you hear me? It is me, Zelda. I know you are doing your best, but please hurry...']],
+  aginahBook: [
+    ['I am Aginah. I sense something in the Golden Land that the seven wise men sealed.'],
+    ['It must be an omen of the Great Cataclysm foretold by the people of Hylian blood.'],
+    ['The prophecy says that the Hero will stand in the desert with this: {book}.'],
+    ['With it you can read the language of the Hylia. If you do not have it, look for it.'],
+  ],
+  aginahPendants: [
+    ['You have collected the three Pendants.'],
+    ['If you are the Hero, what sleeps in the forest will be yours.'],
+  ],
+  aginahTrials: [['Your trials have made you stronger. The blood of the Hero must be in your veins...']],
+  pedestalAwaits: [['Now go to the Lost Woods. What rests in the pedestal awaits the true Hero.']],
+  pedestalStone: [
+    ['The Hero wins the symbols of virtue on Cataclysm\'s Eve.'],
+    ['What sleeps in this stone he will then retrieve, keeping the Knights\' line true.'],
+  ],
+  lastPendant: [['This is the last of the three Pendants. Something awaits you in the Lost Woods.']],
+  villageLegend: {
+    ask: ['The Hylia hid many treasures in this land. One of them sleeps deep in the forest...'],
+    prompt: ['Do you understand?'],
+    yes: 'Yes',
+    no: 'Not at all',
+  },
+  oldManPearl: [
+    ['The wizard has deceived the King. Now he wants to open the way to the Dark World.'],
+    ['To complete your quest you need this: {item}. If you do not have it, look for it.'],
+    ['All I can do for you now is to comfort your weariness... Come back here any time.'],
+  ],
+  bullyPearl: [
+    ['What do you want? Do you have something to say to me, silly rabbit?'],
+    ['I came here to get the Power Of Gold, but now I\'m a freak and I can\'t go back.'],
+    ['If only I had this: {item}. It would give me back my shape. So back off. Shoo shoo.'],
+  ],
+  stumpyFlute: {
+    ask: ['I turned into this shape here. In the other world I played the flute. I lost it there...'],
+    prompt: ['Will you look for my flute?'],
+    yes: 'Yes',
+    no: 'No way',
+  },
+  neighbourZora: [
+    ['Hi. Sorry about my yard, it\'s a little overgrown. I\'ll tell you an interesting story.'],
+    ['There is a lake full of Zoras at the source of the river, but it is hard to find.'],
+    ['Zora keeps a treasure there. Heh heh heh. I\'d love to see it.'],
+  ],
+  gossipSwamp: [
+    ['Heh heh. Thank you. As a matter of fact, monster magic is making it rain in the swamp.'],
+    ['The mark on the ground there shows which magic you need. Then the rain may stop.'],
+  ],
+  fortuneTower: [['Hocus pocus. The true Hero will find a treasure in the mountain tower.']],
 };
 
 export { ENGLISH_GUIDES };
